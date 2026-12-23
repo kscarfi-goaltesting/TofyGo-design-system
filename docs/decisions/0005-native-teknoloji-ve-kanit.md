@@ -6,8 +6,9 @@
 
 - Hareket Reanimated ve Gesture Handler ile yazılır; ikisi de arayüz iş parçacığında çalışır.
 - Kütüphane Expo'ya bağlanmaz. Expo'ya özgü paket istemez, düz React Native uygulamasına da kurulur.
-- Ses ve titreşim kütüphanede çalınmaz. `onSound` ve `onHaptic` uygulamaya haber verir, çalan uygulamadır.
-- Native modüller (Reanimated, Gesture Handler, SVG, Lottie) eş bağımlılıktır; sürümünü uygulama belirler.
+- **Efekt ve titreşimi kütüphane çalmaz.** `onSound` ve `onHaptic` uygulamaya haber verir.
+- **Kelime ve hikâye sesini uygulamanın verdiği çalıcı oynatır.** İki platformda da böyledir. Web'de çalıcı verilmezse tarayıcının `audio` öğesi kullanılır.
+- Native modüller eş bağımlılıktır, sürümünü uygulama belirler: Reanimated, Worklets, Gesture Handler, SVG, Lottie ve klavye için `react-native-keyboard-controller`.
 
 ## Sürüm neden soruluyor
 
@@ -22,21 +23,30 @@ Her Expo sürümü bu paketleri kendi sabitlediği sürümle getirir. Reanimated
 
 Kaynak: her Expo paketinin içindeki `bundledNativeModules.json`, 23 Aralık 2026.
 
-**Öneri: Expo 58.** Güncel kararlı sürüm. Expo 59 henüz ön sürüm; getirdiği React Native Web 0.22, Storybook'un desteklediği aralığın (0.19 ile 0.21) dışında. Uygulama zaten varsa onun sürümüne uyulur, öneri düşer.
+**En düşük cihaz:** Dört sürüm de en az iOS ve iPadOS 16.4 ister (`Expo.podspec`). Okullarda daha eski iPad varsa bu listeden seçilemez.
+
+**Öneri.** Marka belgeleri bugün mağazada bir uygulama olduğunu yazıyor (`tofygo-marka-tr.md:429` ve `:1800`). O sürecekse onun sürümüne uyulur. Baştan yazılacaksa Expo 58 ile başlanır; güncel kararlı sürüm odur. Expo 59 henüz ön sürüm; getirdiği React Native Web 0.22, Storybook'un desteklediği aralığın (0.19 ile 0.21) dışında.
 
 ## Native kanıt nerede üretilecek
 
-React Native Web görünümü kanıt sayılmaz. Bu çalışma ortamında telefon benzetici açılamıyor: sanallaştırma kapalı, macOS yok. Bağlı bir bilgisayar da yok.
+React Native Web görünümü kanıt sayılmaz. Bu çalışma ortamında simülatör açılamıyor: sanallaştırma kapalı, macOS yok. Bağlı bir bilgisayar da yok.
 
 | Yol | Ne sağlar | Bedeli |
 |---|---|---|
-| **GitHub Actions (öneri)** | Android benzetici ve iPhone/iPad simülatörü. Ekran görüntüsünü buradan açıp bakabilirim | Ücretsiz hesapta ayda 12 dolarlık kullanım: yalnızca Android çalışırsa yaklaşık 2.000, yalnızca iOS çalışırsa yaklaşık 190 dakika |
+| **GitHub Actions (öneri)** | Android emülatörü, iPhone ve iPad simülatörü | Ücretsiz hesapta ayda 12 dolarlık kullanım: yalnızca Android çalışırsa yaklaşık 2.000, yalnızca iOS çalışırsa yaklaşık 190 dakika |
 | Senin bilgisayarın | Simülatör ve gerçek cihaz. En hızlı geri bildirim | Bilgisayarın açık ve bağlı kalmalı; iOS için Mac gerekir |
 | Bulut cihaz hizmeti | Gerçek cihaz çeşitliliği | Uygulama dış servise yüklenir, ayrı onay ister |
 
-Öneri ayrıntısı: Android her PR'da, iOS yalnızca faz sonunda çalışır. Böylece ücretsiz pay aşılmaz. Pay dolarsa ve hesapta ödeme yöntemi yoksa çalışma durur, ücret çıkmaz.
+Android, native kodu değiştiren her gönderimde çalışır. iOS faz sonunda çalışır.
 
-**Sınırı:** Benzetici dokunma hissini, titreşimi ve orta sınıf bir telefonun hızını göstermez. Saniyede 60 kare ölçümü ve cihaz videosu gerçek bir Android telefon ve iPad ister (Faz 5).
+**Bilinmeyen iki şey var, ilk çalışmada ölçülüp buraya yazılacak:**
+
+1. **Süre.** Bir çalışmanın ne kadar sürdüğü ölçülmedi. Faz 3'te 68 bileşen, yani 68 commit var. Hepsi bir ayda biterse Android çalışması başına 29 dakikadan fazlası ücretsiz payı aşar.
+2. **Ekran görüntüsünü alma yolu.** Actions'ın çıktı dosyaları `*.blob.core.windows.net` adresinden iner. Bu ortamın ağ ayarı orayı kapatıyor. Görüntüler ya depoda ayrı bir dala konur ya da bu adrese izin istenir.
+
+**Ücret riski.** Hesapta kart kayıtlıysa pay aşılınca ücret kesilir. Bunu durdurmak için GitHub'da bir bütçe açıp "Stop usage when budget limit is reached" seçeneği işaretlenir.
+
+**Sınırı:** Simülatör dokunma hissini, titreşimi ve orta sınıf bir telefonun hızını göstermez. Saniyede 60 kare ölçümü ve cihaz videosu gerçek bir Android telefon ve iPad ister (Faz 5).
 
 ## Denetim
 
@@ -45,4 +55,4 @@ React Native Web görünümü kanıt sayılmaz. Bu çalışma ortamında telefon
 
 ## Kaynak
 
-[Actions fiyatları](https://docs.github.com/en/billing/reference/actions-runner-pricing), [dahil kullanım](https://docs.github.com/en/billing/reference/product-usage-included), [Actions makineleri](https://docs.github.com/en/actions/reference/runners/github-hosted-runners)
+[Actions fiyatları](https://docs.github.com/en/billing/reference/actions-runner-pricing), [dahil kullanım ve bütçe](https://docs.github.com/en/billing/reference/product-usage-included), [Actions makineleri](https://docs.github.com/en/actions/reference/runners/github-hosted-runners)

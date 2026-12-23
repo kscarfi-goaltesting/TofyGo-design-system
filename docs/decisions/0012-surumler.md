@@ -7,7 +7,8 @@
 - Bütün paketler tam sürümle sabitlenir. Aralık (`^`, `~`) yazılmaz.
 - Yayınlanalı 24 saat olmamış sürüm kurulmaz. Kötü niyetli sürümler çoğunlukla ilk saat içinde kaldırılıyor ([pnpm belgesi](https://pnpm.io/settings/dependency-resolution#minimumreleaseage)).
 - Kurulum betikleri kapalıdır; gereken paket tek tek açılır.
-- Uyum denetimi `pnpm peers check` ile yapılır. `pnpm install` ilk denemede hata verip kilit dosyasını yine de yazıyor, ikinci denemede sessizce geçiyor. Tek başına kapı olamaz.
+- Uyum iki yerde denetlenir: kurulumda `strictPeerDependencies: true`, ayrıca `pnpm peers check`. pnpm 12.30.1 uyumsuz kurulumu her denemede durdurdu. Eski pnpm 10.28 ikinci denemede sessizce geçiyordu; ikinci adım bu yüzden kalıyor.
+- Node 22.22.2 ve üstü ya da 24.15.0 ve üstü istenir. Denemeler Node 22.24.0 ile yapıldı.
 
 ## Expo 58 için denenen set
 
@@ -27,19 +28,26 @@
 | | React Native Web | 0.21.4 |
 | Derleme | Vite | 8.4.5 |
 | Test | Vitest | 5.1.2 |
-| | Jest | 30.5.2 |
+| | Jest, `@babel/runtime` | 30.5.2, 7.29.20 |
 | | Playwright | 1.66.1 |
 | Denetim | ESLint, typescript-eslint | 10.17.0, 8.77.0 |
 | | Stylelint | 18.2.0 |
 | Token | Terrazzo | 2.11.0 |
 
-Bu set katı kurallarla kuruldu ve gerçekten çalıştırıldı: iki Storybook derlendi, tarayıcı testleri, Jest, tip denetimi, ESLint ve Stylelint geçti. Aynı deneme düz React Native 0.89.1 ile de yapıldı ve geçti. **Android ve iPhone derlemesi denenmedi.**
+Bu set katı kurallarla kuruldu ve birer küçük örnekle çalıştırıldı. İki Storybook derlendi; bir tarayıcı testi, bir Jest testi, tip denetimi, ESLint ve Stylelint geçti. Jest ilk çalıştırmada düştü, `@babel/runtime` eklenince geçti. Aynı deneme düz React Native 0.89.1 ile de geçti. **Android ve iPhone derlemesi denenmedi.**
 
 ## Neden en yenisi değil
 
 | Paket | En yeni | Kalan sürüm | Neden |
 |---|---|---|---|
 | React | 19.3.1 | 19.3.0 | Expo 58 bunu sabitliyor. React ile React DOM'un sürümü bire bir aynı olmak zorunda, yoksa açılmıyor |
+| Expo | 58.1.5 | 58.1.4 | Yayınlanalı 24 saat olmamıştı |
+| React Native | 0.89.1 | 0.88.2 | Expo 58 bunu sabitliyor |
+| Reanimated | 4.9.0 | 4.7.1 | Expo 58 bunu sabitliyor |
+| Worklets | 0.15.0 | 0.13.3 | Expo 58 bunu sabitliyor |
+| Gesture Handler | 3.5.2 | 3.3.0 | Expo 58 bunu sabitliyor |
+| Lottie | 7.5.3 | 7.5.2 | Yayınlanalı 24 saat olmamıştı |
+| Stylelint | 18.3.0 | 18.2.0 | Yayınlanalı 24 saat olmamıştı |
 | React Native Web | 0.22.0 | 0.21.4 | Storybook 11.1 en çok 0.21 destekliyor |
 | TypeScript | 7.1.2 | 6.0.3 | typescript-eslint 7'yi desteklemiyor |
 | Babel | 8.1.9 | 7.29.21 | React Native'in Jest ayarı 7 istiyor |

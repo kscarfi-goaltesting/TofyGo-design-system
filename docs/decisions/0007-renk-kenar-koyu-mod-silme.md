@@ -4,29 +4,38 @@
 
 ## Sorun
 
-Görev dosyasındaki yedi oranı yeniden hesapladım, yedisi de doğru. Hesap iki açık daha gösterdi: önerilen kenar üç açık zeminde yetmiyor, Dusk metin en yüksek koyu yüzeyde küçük yazı için yetmiyor.
+Görev dosyasındaki yedi oranı yeniden hesapladım, yedisi de doğru. Hesap üç açık daha gösterdi:
 
-| Çift | Oran | Gereken |
-|---|---|---|
-| Önerilen kenar `#8E74C4`, açık lila `#D7CBF7` üstünde | 2,53 | 3 |
-| Aynı kenar, açık lila `#E3DDFC` üstünde | 2,94 | 3 |
-| Aynı kenar, açık mercan `#FFD4CC` üstünde | 2,85 | 3 |
-| Dusk `#B596E9` metin, en yüksek koyu yüzey `#4A3175` üstünde | 4,28 | 4,5 |
+1. Önerilen kenar `#8E74C4` iki açık zeminde yetmiyor: açık lilada 2,94, açık mercanda 2,85. Gereken 3.
+2. Dusk `#B596E9` metin, en yüksek koyu yüzeyde 4,28. Küçük yazı için gereken 4,5.
+3. Açık modun koyu tonları koyu modda kayboluyor. Night Train zemin 1,00 ile 1,27 arasında, koyu yeşil en çok 2,60, koyu sarı en çok 2,67.
 
 ## Karar
 
-**Etkileşimli kenar `#8066B4`.** Aynı rengin biraz koyusu. Markanın dokuz açık zemininin hepsinde en az 3,08:1. Tek kenar tonu yeter, zemine göre seçim gerekmez.
+Metin açık modda Night Train, koyu modda Morning'dir. Aşağıdaki tonlar yalnızca kenar ve ikon içindir. Sayılar en kötü zemindeki orandır.
 
-**"Henüz değil" için `#765E04`.** Street Light'ın koyusu; adı `yellow-ink`. Açık sarıda 5,31, Street Light üstünde 4,56, beyazda 6,23. Kenar, ikon ve metin aynı tonu kullanır. "Doğru" için markada zaten `green-ink` var: `#2F6B3B`, açık yeşilde 5,12.
+| Rol | Açık mod | Koyu mod |
+|---|---|---|
+| Etkileşimli kenar | **`#8066B4`**, 3,43 | `#9C86CC`, 3,37 |
+| Doğru | `#2F6B3B`, açık yeşilde 5,12 | `#57B269`, 4,01 |
+| Henüz değil | **`#765E04`**, açık sarıda 5,31 | `#FFD966`, 7,73 |
+| Bilgi | Passport, açık lilada 3,88 | Dusk, 4,28 |
+| Dolu çubuk ve açık anahtar | Passport, boş kısma karşı 3,34 | Dusk, boş kısma karşı 3,28 |
+| Odak halkası, 4 px | Night Train, 9,66 | Street Light, 7,73 |
+| Silme butonu | Night Train zemin, beyaz metin, 13,05 | Morning zemin, Night Train metin, 12,10 |
 
-**Koyu mod** görev dosyasındaki öneriyle başlar:
+**Yeni tonlar.** `#8066B4` ve `#765E04` markada yok. İlki görev dosyasındaki kenarın biraz koyusu; markanın sekiz açık zemininde ve Street Light üstünde yetiyor. İkincisi Street Light'ın koyusu; adı `yellow-ink`. "Doğru" için markada zaten `green-ink` var. Koyu modun çubuk boşluğu `#5B4386`, marka sitesinin koyu çizgi rengi.
 
-- Yüzeyler `#241640`, `#2F1D52`, `#3A2462`, `#4A3175`. Kenar `#9C86CC`, dördünde de en az 3,37.
-- Yardımcı metin `#D7CBF7`, dördünde de en az 6,93. Markanın `#5F5180` tonu koyuda okunmaz (en çok 2,35).
+**Koyu yüzeyler** görev dosyasındaki gibi: `#241640`, `#2F1D52`, `#3A2462`, `#4A3175`.
+
+- Yardımcı metin `#D7CBF7`, en az 6,93. Markanın `#5F5180` tonu koyuda okunmaz (en çok 2,35).
 - Dusk metin `#4A3175` üstünde yalnızca büyük yazıda kullanılır.
-- Komşu iki yüzey arasındaki fark küçüktür: 1,12 ile 1,24 arası. Açılır katman bu yüzden yalnızca renkle ayrılmaz, kenar çizgisi de taşır.
+- Komşu iki yüzeyin farkı küçüktür: 1,12 ile 1,24 arası. Açılır katman bu yüzden kenar çizgisi de taşır.
+- Durum anlatan yüzey koyu kalır, renklenmez. Durumu kenar, ikon ve kelime söyler.
 
-**Silme (`critical`) yeni bir renk almaz.** Açık modda Night Train zemin, beyaz metin, çöp kutusu ikonu ve açık bir fiil: "Sil". Her zaman ikinci bir onay adımı ister ve yalnızca `adult` ekranında bulunur.
+**Odak halkası** markanınkidir: 4 px, 3 px boşlukla. Koyu yüzeyde ve Passport üstünde Street Light olur (Passport üstünde 3,73).
+
+**Silme (`critical`) yeni bir renk almaz.** Çöp kutusu ikonu ve "Sil" fiili taşır. Her zaman ikinci bir onay ister ve yalnızca `adult` ekranında bulunur.
 
 ## Değerlendirilen seçenekler
 
@@ -38,10 +47,18 @@ Görev dosyasındaki yedi oranı yeniden hesapladım, yedisi de doğru. Hesap ik
 
 ## Renk körlüğü
 
-Döteranopi benzetiminde açık yeşil ile açık mercan arasındaki fark 9,6'dan 1,1'e iner (OKLab, 100 ölçeği). Tritanopide açık yeşil ile açık lila da yaklaşır: 4,6. Oyun kartında renk yalnızca süs olur.
+Fark OKLab'da, 100 ölçeğinde ölçüldü.
+
+- **Protanopi:** açık yeşil ile açık sarı 7,3'ten 4,0'a iner. Bunlar "doğru" ve "henüz değil" zeminleridir. Durumu bu yüzden zemin değil ikon, kelime ve kenar anlatır.
+- **Döteranopi:** açık yeşil ile açık mercan 9,6'dan 1,1'e iner. Oyun kartında renk yalnızca süs olur.
+- **Tritanopi:** açık yeşil ile açık lila 4,6'ya iner.
+
+Renkli oyun kartı yalnızca oyun seçme ekranında durur. Soru ekranında sarı kart "henüz değil" gibi okunabilir.
 
 ## Denetim
 
 Bu sayfadaki bütün sayılar `node docs/olcumler/renk.mjs` ile yeniden hesaplanır.
 
 Kontrast çözücü her modda her gerekli çifti ölçer, biri düşerse derleme durur. Düzeltmeyi önerir, marka rengini kendisi değiştirmez.
+
+**Görülmedi:** Yeni tonlar ve koyu mod henüz bir ekranda denenmedi. Son karar DUR 2'de.

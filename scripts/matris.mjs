@@ -68,7 +68,8 @@ Web'de ${count((c) => c.web)}, native'de ${count((c) => c.native)} bileşen var.
 - **Web ve Native** sütunu bileşenin neyin üstüne kurulduğunu söyler. "Davranış katmanı" [karar 0004](decisions/0004-web-davranis-katmani.md) ile seçilen kütüphanedir.
 - **xs*** yalnızca yetişkin modunda, masaüstü tablo ve araç çubuğunda kullanılır.
 - **Durumlar** varsayılan hâlin dışındakilerdir. \`not-yet\`, başka sistemlerdeki hata durumunun yerini tutar.
-- **Hareket** sütunundaki süreler [görev dosyasının](BRIEF.md) 10. bölümünden gelir. "Yok" yazan bileşen kıpırdamaz.
+- **Hareket** sütunundaki eğriler ve bütçeler [görev dosyasının](BRIEF.md) 10. ve 11. bölümünden gelir. Parmak, yol, bekleme ve pencere süreleri (340, 110, 170, 480 ve 3000 ms) marka belgelerindendir. "Yok" yazan bileşen kıpırdamaz.
+- **Faz 1'in soru ekranında** şık grubu, soru başlığı ve dinle butonu geçici koddur. Bileşenleri Faz 4'te gelir.
 
 ${groups
   .map(

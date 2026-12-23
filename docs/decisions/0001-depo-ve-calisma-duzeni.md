@@ -13,7 +13,7 @@
 
 Görev dosyası depoyu `goal-testing-development` altında istiyordu. Bu oturumdan orada depo açılamadı, sen de kişisel hesabında açtın. Kod açısından fark yok. İki yerde fark eder:
 
-1. **Paket adı.** GitHub Packages, paket adının başında deponun sahibini ister. Ayrıntı: [0010](0010-yayin-ve-paket-adi.md).
+1. **Paket yayını.** GitHub Packages'ta paket, adının başında yazan hesapta durur. Depo da aynı hesaptaysa otomatik yayın kolaylaşır; değilse ayrı bir erişim anahtarı gerekir. Ayrıntı: [0010](0010-yayin-ve-paket-adi.md).
 2. **Erişim.** Kuruluştaki ekip bu depoyu kendiliğinden görmez; kişi kişi eklenir.
 
 Depo ileride kuruluşa taşınabilir. GitHub eski bağlantıları yeni adrese yönlendirir. Taşımanın en kolay zamanı ilk paket yayınından öncesidir.

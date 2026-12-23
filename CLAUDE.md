@@ -35,7 +35,7 @@ Bir kural işi durduruyorsa sessizce dolanma: hangisi olduğunu yaz, seçenek ö
 
 - **Fikir:** Her biçim, hareket ve cümle pati izinden gelir. Dört parmağın sırası değişmez: reading, listening, speaking, writing.
 - **Ad:** Uygulama `TofyGo`, ayı `Tofy`, yaş `Ages 8+`. `TOFYGO` ve `TOFY Go!` yazılmaz. TOEFL çocuk ekranında, kod adında ve rotada geçmez.
-- **Yüzey:** Gradyan, gölge, parlama, cam efekti, kontur ve kabarık buton yok. Yükseklik renkle anlatılır.
+- **Yüzey:** Gradyan, gölge, parlama, cam efekti, çizimde kontur ve kabarık buton yok. Yükseklik renkle anlatılır.
 - **Kırmızı yok:** Yanlış cevap `not-yet`, silme işlemi `critical`. Reef bir hata rengi değildir.
 - **Metin rengi:** Açık zeminde Night Train. Beyaz yalnızca Passport ve Night Train üstünde. Yeşil ve sarı üstüne beyaz yazılmaz.
 - **Vurgu:** Ekranda en fazla bir Street Light alanı, tek ana buton ve o da altta.

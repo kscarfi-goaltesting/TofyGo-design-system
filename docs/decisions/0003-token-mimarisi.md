@@ -23,6 +23,10 @@ Böylece sekiz ayrı set yerine dört renk ve iki ölçü seti yeter. Bir token 
 
 **CSS'te her eksenin kendi anahtarı vardır.** Değer, her mod sınırında bu anahtarlardan yeniden hesaplanır. Bileşen tokenı da aynı sınırlarda yeniden bildirilir.
 
+**Kökte üç eksenin de varsayılanı yazılır:** `light`, `normal`, `child`. Yazılmazsa, uygulama bir ekseni belirtmediğinde renk kaybolur.
+
+**Açılan katman modunu taşır.** Dialog, Popover ve Select listesi sayfanın sonuna taşınır, içinden açıldığı bölümün modunu kaybeder. Bu yüzden tetikleyicinin üç modu da katmana yazılır. Leeward'da koyu bölümden açılan Dialog açık renkte geliyor.
+
 **Derleyici Terrazzo.** İki aday aynı küçük token setiyle, tema ve kitle modlarında denendi:
 
 | | Terrazzo 2.11.0 | Style Dictionary 5.8.1 |
@@ -36,18 +40,26 @@ Leeward'da ölçüleri 16 kat küçülten hata, Style Dictionary dönüştürüc
 
 ## Neden bu CSS yolu
 
-Kök 12 modun birinde (tema `light`, `dark`, `auto` × kontrast × kitle), içinde iki katman daha: 15.552 yerleşim. Hepsi, sistem açıkken ve koyuyken ayrı denendi: toplam 31.104 deneme (Chromium 159).
+Aynı yerleşimler, sistem açıkken ve koyuyken ayrı denendi (Chromium 159). Kök üç ekseni de yazar, içinde iki ya da üç katman daha vardır.
 
-| Teknik | Yanlış mod |
-|---|---|
-| Birleşim seçicileri, bileşen tokenı yalnızca kökte | 25.504 |
-| Birleşim seçicileri, bileşen tokenı her sınırda | 9.864 |
-| Bağımsız anahtarlar | **0** |
-| `light-dark()` işlevi | **0** |
+| Teknik | İki iç katman, 31.104 deneme | Üç iç katman, 20.736 deneme |
+|---|---|---|
+| Birleşim seçicileri, bileşen tokenı yalnızca kökte | 25.504 yanlış | 14.688 yanlış |
+| Birleşim seçicileri, bileşen tokenı her sınırda | 9.864 | 7.980 |
+| Aynısı, tek öğedeki iki öznitelik öncelikli | 2.160 | 2.424 |
+| Aynısı, üç basamaklı seçicilerle | 0 | 1.008 |
+| `light-dark()` işlevi | **0** | **0** |
+| Bağımsız anahtarlar | **0** | **0** |
 
-Bağımsız anahtarlar seçildi. CSS değişkeni destekleyen her tarayıcıda çalışır. `light-dark()` daha kısa ama iPadOS 17.5 ister; okuldaki eski iPad'ler dışarıda kalır.
+Birleşim seçicileri de düzeltilebiliyor. Ama her yeni iç katman yeni seçici istiyor; anahtarlar istemiyor.
 
-Deney: `docs/olcumler/ic-ice-mod.mjs`. Safari ve Firefox'ta denenmedi, Faz 1'de denenecek.
+`light-dark()` daha kısa, ama iPadOS 17.5 ister. Okullarda hangi cihazların olduğunu bilmiyoruz, bu yüzden bağımsız anahtarlar seçildi. Yalnızca CSS değişkeni isterler; Safari'de 9.1'den beri vardır.
+
+**Boyut da bunu destekliyor.** Leeward'ın gerçek token'ları üç yolla yazıldı (gzip): birleşimler 15,5 KB, `light-dark()` 8,9 KB, bağımsız anahtarlar 8,7 KB. Sınırımız 15 KB.
+
+Kök bir ekseni yazmayınca ne olduğu da denendi: varsayılan yokken 2.592 denemenin 672'si yanlış, 432'sinde renk hiç yok. Varsayılanla ikisi de 0.
+
+Deney: `docs/olcumler/ic-ice-mod.mjs`. **Yalnızca Chromium'da koştu.** Safari ve Firefox Faz 1'de denenecek. Yöntem `--tg-d: ;` içindeki boşluğa dayanır; derleme o boşluğu silmemelidir.
 
 ## Native
 
@@ -55,7 +67,9 @@ Aynı adlar `ThemeProvider` ve `useTokens()` ile gelir. En yakın sağlayıcı k
 
 ## Denetim
 
-- Yukarıdaki 31.104 deneme test olarak kalır.
+- Yukarıdaki denemeler test olarak kalır.
+- Her açılır bileşen, ters modlu bir kabın içinden açılıp rengi ölçülür.
 - Aynı adlı iki token grubu derlemeyi durdurur.
 - `ref.passport.500` değişince web, native, Storybook ve Figma çıktısının birlikte değiştiği testle kanıtlanır.
 - Derlenmiş ölçü kaynakla karşılaştırılır.
+- Denetlenen renk çifti sayısı beklenen sayıya eşit değilse derleme durur.
