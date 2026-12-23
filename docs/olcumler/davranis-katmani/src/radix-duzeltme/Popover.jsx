@@ -3,7 +3,7 @@ import * as P from "radix-ui/popover";
 import { useDeger } from "../ortak/deger.js";
 import { useKap } from "../ortak/kap.jsx";
 import { tetikHaric, useCikis } from "./cikis.js";
-import { useDisariKapat } from "./disari.js";
+import { useDisariKapat } from "../ortak/disari.js";
 export function Popover({ trigger, label, children, open, defaultOpen = false, onOpenChange }) {
   const [acik, setAcik] = useDeger(open, defaultOpen, onOpenChange);
   const [duruyor, icerik] = useCikis(acik);

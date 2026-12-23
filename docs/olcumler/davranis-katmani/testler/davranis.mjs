@@ -296,7 +296,7 @@ dokunma("Sheet: parmakla sürükleyerek kapatma", "SheetKaydirmali", async ({ p,
     await parmak(cdp, cizgi(m, [m[0], m[1] + yol], yol === 100 ? 4 : 15), ayar); await bekle(900);
     s[ad] = (await p.locator(".cekmece, .tabaka-govde").count()) ? "açık kaldı" : "kapandı";
   }
-  return { gecti: s["hızlı 100 px"] === "kapandı" && s["yavaş 30 px"] === "açık kaldı", not: Object.entries(s).map(([k, v]) => `${k}: ${v}`).join(", ") };
+  return { gecti: s["hızlı 100 px"] === "kapandı" && s["yavaş 200 px"] === "kapandı" && s["yavaş 30 px"] === "açık kaldı", not: Object.entries(s).map(([k, v]) => `${k}: ${v}`).join(", ") };
 }, { kumeler: ["aria", "karma-radix", "karma-aria", "karma-aria-el"], sorgu: "sure=300" });
 for (const ornek of ["Popover", "Select", "DropdownMenu"])
   dokunma(`${ornek}: ekran okuyucuyla seçmeden kapatma yolu`, ornek, async ({ p, cdp }) => {

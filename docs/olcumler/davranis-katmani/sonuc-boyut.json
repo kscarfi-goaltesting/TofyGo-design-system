@@ -441,30 +441,30 @@
       "gzipKB": 0.31,
       "brotliKB": 0.25
     },
-    "Switch: yerel": {
-      "hamKB": 0.35,
-      "gzipKB": 0.24,
-      "brotliKB": 0.19
-    },
-    "PinInput: el yazımı": {
-      "hamKB": 1.09,
-      "gzipKB": 0.63,
-      "brotliKB": 0.55
-    },
-    "react-aria useButton tek başına": {
-      "hamKB": 26.5,
-      "gzipKB": 9.29,
-      "brotliKB": 8.4
+    "RadioGroup: yerel": {
+      "hamKB": 0.64,
+      "gzipKB": 0.38,
+      "brotliKB": 0.33
     },
     "react-aria usePress tek başına": {
       "hamKB": 17.5,
       "gzipKB": 6.3,
       "brotliKB": 5.71
     },
-    "RadioGroup: yerel": {
-      "hamKB": 0.64,
-      "gzipKB": 0.38,
-      "brotliKB": 0.33
+    "Switch: yerel": {
+      "hamKB": 0.35,
+      "gzipKB": 0.24,
+      "brotliKB": 0.19
+    },
+    "react-aria useButton tek başına": {
+      "hamKB": 26.5,
+      "gzipKB": 9.29,
+      "brotliKB": 8.4
+    },
+    "PinInput: el yazımı": {
+      "hamKB": 1.09,
+      "gzipKB": 0.63,
+      "brotliKB": 0.55
     },
     "Combobox: cmdk + Radix Popover": {
       "hamKB": 94.6,
@@ -481,15 +481,15 @@
       "gzipKB": 32.09,
       "brotliKB": 28.67
     },
-    "Calendar: react-day-picker": {
-      "hamKB": 76.33,
-      "gzipKB": 23.39,
-      "brotliKB": 20.46
-    },
     "DatePicker: react-day-picker + Radix Popover": {
       "hamKB": 154.47,
       "gzipKB": 51.13,
       "brotliKB": 44.74
+    },
+    "Calendar: react-day-picker": {
+      "hamKB": 76.33,
+      "gzipKB": 23.39,
+      "brotliKB": 20.46
     }
   },
   "toplam": {
@@ -642,15 +642,15 @@
     },
     "f2t_matris_react_aria_tum_diller": {
       "ne": "matris_aria, uygulama dil süzgecini kurmazsa",
-      "hamKB": 521.21,
-      "gzipKB": 154.86,
-      "brotliKB": 123.6,
+      "hamKB": 521.73,
+      "gzipKB": 155.03,
+      "brotliKB": 123.9,
       "paketPaylariHamKB": {
         "react-aria": 307.75,
         "react-aria-components": 85.35,
         "react-stately": 67.55,
         "@internationalized/date": 28.56,
-        "bizim kod": 20.88,
+        "bizim kod": 21.41,
         "@internationalized/number": 6.86,
         "@internationalized/string": 1.76,
         "use-sync-external-store": 0.82,
@@ -693,15 +693,15 @@
     },
     "matris_aria": {
       "ne": "Matris dağılımı, 30 bileşen. React Aria",
-      "hamKB": 393.99,
-      "gzipKB": 124.95,
-      "brotliKB": 103.28,
+      "hamKB": 394.51,
+      "gzipKB": 125.1,
+      "brotliKB": 103.41,
       "paketPaylariHamKB": {
         "react-aria": 204.79,
         "react-aria-components": 74.12,
         "react-stately": 54.5,
         "@internationalized/date": 28.56,
-        "bizim kod": 20.88,
+        "bizim kod": 21.41,
         "@internationalized/number": 6.86,
         "@internationalized/string": 1.76,
         "use-sync-external-store": 0.82,
@@ -711,14 +711,14 @@
     },
     "matris_aria-el": {
       "ne": "Matris dağılımı, 30 bileşen. React Aria; Calendar, Combobox, DatePicker, TagInput ve TimePicker elle",
-      "hamKB": 272.32,
-      "gzipKB": 86.86,
-      "brotliKB": 73.09,
+      "hamKB": 273.39,
+      "gzipKB": 87.17,
+      "brotliKB": 73.51,
       "paketPaylariHamKB": {
         "react-aria": 156.46,
         "react-aria-components": 56.7,
+        "bizim kod": 27.79,
         "react-stately": 27.02,
-        "bizim kod": 26.72,
         "@internationalized/string": 1.76,
         "@internationalized/number": 1.14,
         "use-sync-external-store": 0.82,
@@ -768,14 +768,14 @@
     },
     "esit25_aria": {
       "ne": "Matris dağılımı, Calendar, Combobox, DatePicker, TagInput, TimePicker çıkarılmış (25 bileşen). aria",
-      "hamKB": 262.79,
-      "gzipKB": 83.23,
-      "brotliKB": 70.36,
+      "hamKB": 263.31,
+      "gzipKB": 83.41,
+      "brotliKB": 70.45,
       "paketPaylariHamKB": {
         "react-aria": 156.46,
         "react-aria-components": 56.7,
         "react-stately": 27.02,
-        "bizim kod": 17.27,
+        "bizim kod": 17.8,
         "@internationalized/string": 1.76,
         "@internationalized/number": 1.14,
         "use-sync-external-store": 0.82,
@@ -785,14 +785,14 @@
     },
     "cocuk_aria": {
       "ne": "Kitlesinde çocuk olan 18 bileşen. aria",
-      "hamKB": 243.21,
-      "gzipKB": 77.14,
-      "brotliKB": 65.92,
+      "hamKB": 243.73,
+      "gzipKB": 77.28,
+      "brotliKB": 66,
       "paketPaylariHamKB": {
         "react-aria": 149.95,
         "react-aria-components": 51.29,
         "react-stately": 25.52,
-        "bizim kod": 11.22,
+        "bizim kod": 11.75,
         "@internationalized/string": 1.76,
         "@internationalized/number": 1.14,
         "use-sync-external-store": 0.82,
@@ -818,13 +818,13 @@
     },
     "soru_sheet_aria": {
       "ne": "Aynı ekran + Sheet: dar kapta Popover, Sheet olur. aria",
-      "hamKB": 111.97,
-      "gzipKB": 37.55,
-      "brotliKB": 33.36,
+      "hamKB": 112.49,
+      "gzipKB": 37.72,
+      "brotliKB": 33.49,
       "paketPaylariHamKB": {
         "react-aria": 79.99,
         "react-aria-components": 23.32,
-        "bizim kod": 3.56,
+        "bizim kod": 4.09,
         "@internationalized/string": 1.76,
         "react-stately": 1.21,
         "use-sync-external-store": 0.82,
@@ -911,12 +911,12 @@
       "aria": 1.31
     },
     "Button": {
-      "aria": 0,
-      "radix": 0
+      "radix": 0,
+      "aria": 0
     },
     "Calendar": {
-      "aria": 0.52,
-      "radix": 0.12
+      "radix": 0.12,
+      "aria": 0.52
     },
     "Checkbox": {
       "radix": -0.01,
@@ -927,24 +927,24 @@
       "aria": 0.79
     },
     "Combobox": {
-      "aria": 5.03,
-      "radix": 0.81
+      "radix": 0.81,
+      "aria": 5.03
     },
     "ContextMenu": {
-      "aria": 0.23,
-      "radix": 1.03
+      "radix": 1.03,
+      "aria": 0.23
     },
     "DatePicker": {
-      "aria": 2.26,
-      "radix": 0.53
+      "radix": 0.53,
+      "aria": 2.26
     },
     "Dialog": {
-      "aria": 0.18,
-      "radix": -0.38
+      "radix": -0.38,
+      "aria": 0.18
     },
     "DropdownMenu": {
-      "aria": 0.12,
-      "radix": 0.63
+      "radix": 0.63,
+      "aria": 0.12
     },
     "FileUpload": {
       "radix": 0.45,
@@ -963,8 +963,8 @@
       "aria": 0.34
     },
     "Popover": {
-      "aria": 0.1,
-      "radix": 0.04
+      "radix": 0.04,
+      "aria": 0.1
     },
     "RadioGroup": {
       "radix": 1.62,
@@ -1028,7 +1028,7 @@
     }
   },
   "tahmin": {
-    "ne": "Tahmindir. Ölçülen bileşenler + kalan bileşen sayısı × örnek ortalama + ürün kodunun fazlası + bileşen içi ikonlar. Tofy oynatıcısı ve hareketleri, token CSS'i hariç.",
+    "ne": "Tahmindir. Ölçülen bileşenler + kalan bileşen sayısı × örnek ortalama + ürün kodunun fazlası + bileşen içi ikonlar. Yalnızca JavaScript; bileşen stilleri, token CSS'i, Tofy oynatıcısı ve hareketleri hariç.",
     "webBileseni": 111,
     "olculen": 30,
     "kalan": 81,
@@ -1053,9 +1053,27 @@
         "brotliKB": 0.47
       },
       "urunFazlasi": {
-        "ne": "Aynı 25 bileşende Leeward'ın kodu ile bu düzenekteki kodun farkı: ürün kodu ölçüm kodundan uzundur",
-        "gzipKB": 3.88,
-        "brotliKB": 3.46
+        "ne": "Aynı bileşenlerde Leeward'ın kodu ile bu düzenekteki kodun farkı: ürün kodu ölçüm kodundan uzundur",
+        "hepsi": {
+          "sayi": 25,
+          "gzipKB": 3.88,
+          "brotliKB": 3.46
+        },
+        "cocuk": {
+          "sayi": 18,
+          "gzipKB": 2.78,
+          "brotliKB": 2.43
+        },
+        "soru": {
+          "sayi": 6,
+          "gzipKB": 1.53,
+          "brotliKB": 1.38
+        }
+      },
+      "stil": {
+        "ne": "Leeward'ın 66 bileşeninin CSS'i, token CSS'i hariç. Boyut sınırına girmez",
+        "gzipKB": 9.96,
+        "brotliKB": 8.5
       },
       "ikon": {
         "ne": "Bileşenlerin içinde kullanılan 17 ikonun çizimi, tek kalınlık",
@@ -1065,27 +1083,27 @@
     },
     "butunKutuphane": {
       "aria": {
-        "gzipKB": 163.9,
-        "brotliKB": 137.3,
+        "gzipKB": 164,
+        "brotliKB": 137.4,
         "kolayOrtalamayla": {
-          "gzipKB": 158.2,
-          "brotliKB": 133.3
+          "gzipKB": 158.3,
+          "brotliKB": 133.4
         },
         "zorOrtalamayla": {
-          "gzipKB": 174.4,
-          "brotliKB": 147
+          "gzipKB": 174.5,
+          "brotliKB": 147.2
         }
       },
       "aria-el": {
-        "gzipKB": 125.8,
-        "brotliKB": 107.1,
+        "gzipKB": 126.1,
+        "brotliKB": 107.5,
         "kolayOrtalamayla": {
-          "gzipKB": 120.1,
-          "brotliKB": 103.1
+          "gzipKB": 120.4,
+          "brotliKB": 103.5
         },
         "zorOrtalamayla": {
-          "gzipKB": 136.3,
-          "brotliKB": 116.8
+          "gzipKB": 136.6,
+          "brotliKB": 117.3
         }
       },
       "radix-paket": {
@@ -1115,29 +1133,61 @@
     },
     "cocugaGiden": {
       "aria": {
-        "gzipKB": 111.3,
-        "brotliKB": 95.8,
+        "gzipKB": 110.3,
+        "brotliKB": 94.8,
         "kolayOrtalamayla": {
-          "gzipKB": 106.4,
-          "brotliKB": 92.3
+          "gzipKB": 105.5,
+          "brotliKB": 91.4
         },
         "zorOrtalamayla": {
-          "gzipKB": 120.2,
-          "brotliKB": 104
+          "gzipKB": 119.3,
+          "brotliKB": 103.1
         }
       },
       "radix": {
-        "gzipKB": 90.1,
-        "brotliKB": 78.3,
+        "gzipKB": 89,
+        "brotliKB": 77.2,
         "kolayOrtalamayla": {
-          "gzipKB": 85.3,
-          "brotliKB": 74.8
+          "gzipKB": 84.2,
+          "brotliKB": 73.8
         },
         "zorOrtalamayla": {
-          "gzipKB": 99.1,
-          "brotliKB": 86.5
+          "gzipKB": 98,
+          "brotliKB": 85.5
         }
       }
+    },
+    "soruEkrani": {
+      "ne": "Ölçülen 6 bileşen ve 15 bileşen daha: QuestionHeader, LearningImage, AnswerOption, AnswerGroup, FeedbackBar, HintButton, LessonProgress, AudioButton, TofyStage, Heading, Text, Icon, Stack, Spinner, ScreenTransition",
+      "aria": {
+        "gzipKB": 47.9,
+        "brotliKB": 42.3,
+        "kolayOrtalamayla": {
+          "gzipKB": 46.8,
+          "brotliKB": 41.6
+        },
+        "zorOrtalamayla": {
+          "gzipKB": 49.8,
+          "brotliKB": 44.1
+        }
+      },
+      "radix": {
+        "gzipKB": 40.7,
+        "brotliKB": 35.9,
+        "kolayOrtalamayla": {
+          "gzipKB": 39.7,
+          "brotliKB": 35.1
+        },
+        "zorOrtalamayla": {
+          "gzipKB": 42.7,
+          "brotliKB": 37.7
+        }
+      }
+    },
+    "bilesenStilleri": {
+      "ne": "Leeward oranıyla bütün kütüphanenin CSS'i",
+      "gzipKB": 16.8,
+      "brotliKB": 14.3
     }
   },
   "ikinciDerleyici": {
@@ -1154,16 +1204,16 @@
         "brotliKB": 122.03
       },
       "matris_radix": {
-        "hamKB": 263.71,
+        "hamKB": 263.7,
         "gzipKB": 71.25,
         "brotliKB": 58.57
       },
       "matris_aria": {
-        "hamKB": 504.19,
-        "gzipKB": 134.96,
-        "brotliKB": 106.82
+        "hamKB": 504.73,
+        "gzipKB": 135.11,
+        "brotliKB": 106.92
       }
     }
   },
-  "sureSaniye": 37.2
+  "sureSaniye": 29.4
 }

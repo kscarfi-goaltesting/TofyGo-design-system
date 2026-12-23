@@ -120,7 +120,7 @@ Web'de 111, native'de 114 bileşen var. Faz 1: 13, Faz 3: 68, Faz 4: 34.
 | **ProgressBar** | 3 | `progress` ya da rol progressbar | `View`, rol progressbar | Çocuk, Yetişkin | sm, md, lg | indeterminate, done | `translateX`, `flow` 360 ms | Yanında sayı durur. Yüzde yalnızca `adult` ekranında. |
 | **Spinner** | 1 | SVG | SVG + Reanimated | Çocuk, Yetişkin | sm, md, lg | loading | Dört parmak sırayla dolar, parmak başına 480 ms | İlk 1 saniye hiçbir şey göstermez. Dönen halka yok. |
 | **Skeleton** | 3 | `div` | `View` | Çocuk, Yetişkin | - | loading | Yok | Sabit açık lila. Parlama yok. |
-| **EmptyState** | 3 | `section` | `View` | Çocuk, Yetişkin | md, lg | - | Yok | Eksik değil, başlangıç: tek cümle ve bir sonraki adım. "No data" yazılmaz. |
+| **EmptyState** | 3 | `section` | `View` | Çocuk, Yetişkin | md, lg | - | Yok; `child` için isteğe bağlı `giris` | Eksik değil, başlangıç: tek cümle ve bir sonraki adım. "No data" yazılmaz. |
 | **Collapsible** | 3 | Davranış katmanı | `Pressable` + ölçülen yükseklik | Çocuk, Yetişkin | - | open, closing | Accordion gibi | Accordion'un tek parçası. Tek başına "devamını göster" için. |
 | **Carousel** | 3 | Yerli kaydırma + `scroll-snap` | `FlatList`, sayfalı | Çocuk, Yetişkin | - | focus, dragging | Parmağı izler, `flow` ile oturur | Kendiliğinden ilerlemez. Önceki ve sonraki butonu var. |
 | **DescriptionList** | 3 | `dl` | `View` | Yetişkin | sm, md | empty | Yok | Ad ve değer çiftleri. Dar kapta alt alta. |
@@ -134,9 +134,9 @@ Web'de 111, native'de 114 bileşen var. Faz 1: 13, Faz 3: 68, Faz 4: 34.
 | **QuestionHeader** | 4 | `header` | `View` | Çocuk | lg | - | Yok | Soru cümlesi ve dinle butonu. Soru 20 px, en fazla 8 kelime. |
 | **LearningImage** | 4 | `figure` | `Image` + `Text` | Çocuk | md, lg | loading, empty | Yüklenince 150 ms `opacity` | Cümle görselin altında metin olarak durur. Alt metin cevabı söylemez. Görselde Tofy bulunmaz. |
 | **ProcessFrames** | 4 | `ol` | `FlatList` ya da `View` | Çocuk | md, lg | hover, selected, focus, pressed, dragging, correct, not-yet | Kart yerine `settle` 240 ms | Süreç kareleri. Sıralama sorusunda numara gösterilmez, sürüklemenin buton karşılığı var. |
-| **AnswerOption** | 1 | `input type=radio` + `label` | `Pressable`, rol radio | Çocuk | lg, xl | hover, focus, pressed, selected, correct, not-yet, revealed, disabled | Renk 100 ms içinde, sonra işaret; henüz değilde ok bir tur, 420 ms | İlk yanlışta doğru şık açılmaz. Durum ikon, kelime ve en az 3:1 kenarla okunur. Kart sallanmaz. |
+| **AnswerOption** | 1 | `input type=radio` + `label` | `Pressable`, rol radio | Çocuk | lg, xl | hover, focus, pressed, selected, correct, not-yet, revealed, disabled | Renk 100 ms içinde, sonra işaret; henüz değilde ok bir tur, 420 ms | Dokunuş, Boşluk ve Enter cevaptır; ok tuşu yalnızca odağı taşır. İlk yanlışta doğru şık açılmaz. Durum ikon, kelime ve en az 3:1 kenarla okunur. Kart sallanmaz. |
 | **AnswerGroup** | 4 | `fieldset`, rol radiogroup | `View`, rol radiogroup | Çocuk | lg, xl | idle, correct, not-yet, hint, revealed | Yok | Deneme sayısını ve sırayı yönetir: yeniden dinle, ipucu, cevap. |
-| **FeedbackBar** | 1 | `section`, canlı bölge | `View`, canlı bölge | Çocuk | lg | correct, not-yet, hint, revealed | Alttan `flow` 280 ms, ardından Tofy: doğru 900, henüz değil 1500 ms | Zemin beyaz, renk ikonda. Odak butona geçer, sonuç duyurulur. Buton ilk andan dokunulur. |
+| **FeedbackBar** | 1 | `section`, canlı bölge | `View`, canlı bölge | Çocuk | lg | correct, not-yet, hint, revealed | Alttan `flow` 280 ms. Tofy arayüz durunca başlar: doğruda çubuktan, henüz değilde okun turundan sonra. Doğru 900, henüz değil 1500 ms | Zemin beyaz, renk ikonda. Odak butona geçer, sonuç duyurulur. Buton ilk andan dokunulur. |
 | **HintButton** | 4 | `button` | `Pressable` | Çocuk | md, lg | hover, focus, pressed, disabled, revealed | Basış 100 ms; ipucu açılırken `dusun` | İkinci yanlıştan sonra görünür. Hak saymaz, bedeli yoktur. |
 | **LessonProgress** | 1 | rol progressbar | `View`, rol progressbar | Çocuk | lg | done | `translateX`, `flow` 360 ms | 20 px çubuk ve "6 / 10". Geri gitmez, yüzde yazmaz. |
 

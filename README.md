@@ -35,6 +35,12 @@ node docs/olcumler/renk.mjs
 node docs/olcumler/ic-ice-mod.mjs
 ```
 
+Şık grubunun klavye denemesini yeniden koşturur (Playwright ve Chromium ister, birkaç saniye):
+
+```bash
+node docs/olcumler/sik-klavyesi.mjs
+```
+
 Radix ve React Aria ölçümünü yeniden koşturur (Playwright ister, yaklaşık yedi dakika; ayrıntı [kendi belgesinde](docs/olcumler/davranis-katmani/README.md)):
 
 ```bash

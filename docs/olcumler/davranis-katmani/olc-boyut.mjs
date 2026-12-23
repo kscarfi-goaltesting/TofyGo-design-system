@@ -57,6 +57,9 @@ const karmaAria = (b) => (YEREL.includes(b) ? "yerel" : b === "Table" ? "karma-a
 const SORU = ["Button", "IconButton", "RadioGroup", "Popover", "Dialog"];
 // Kitle ve platform, bileşen matrisinden okunur.
 const MATRIS = JSON.parse(readFileSync(path.join(KOK, "../../bilesen-matrisi.json"), "utf8")).components.filter((x) => x.web);
+// Soru ekranının ölçülmeyen kalanı: yeri tahminle doldurulur. Ad matriste yoksa betik durur.
+const SORU_KALAN = ["QuestionHeader", "LearningImage", "AnswerOption", "AnswerGroup", "FeedbackBar", "HintButton", "LessonProgress", "AudioButton", "TofyStage", "Heading", "Text", "Icon", "Stack", "Spinner", "ScreenTransition"];
+for (const b of SORU_KALAN) if (!MATRIS.some((x) => x.name === b)) throw new Error(`${b} matriste yok`);
 const COCUK = BILESENLER.filter((b) => MATRIS.find((x) => x.name === b)?.audience.includes("child"));
 // Matris dağılımıyla bir yolun derlenecek kaynağı. React Aria yolları iki ortak parçasını da taşır.
 const yolla = (liste, yol) => topla(liste, matris(yol)) + (yol.startsWith("aria") ? `\n${ARIA_ARAC}` : "");
@@ -130,16 +133,24 @@ if (LEEWARD) {
         b.onLoad({ filter: /icons\.generated\.ts$/ }, (a) => ({ loader: "js", contents: adlariBos(a.path) }));
       } }],
     });
-    return boyut(c.outputFiles.find((f) => f.path.endsWith(".js")).contents);
+    const stil = c.outputFiles.find((f) => f.path.endsWith(".css"));
+    return { ...boyut(c.outputFiles.find((f) => f.path.endsWith(".js")).contents), stil: boyut(stil?.contents ?? Buffer.from("")) };
   };
   const klasor = (d) => readdirSync(`${LEEWARD}/${d}`, { withFileTypes: true }).filter((x) => x.isDirectory()).map((x) => x.name);
   const parca = klasor("components"), aktar = (l) => l.map((b) => `export * from "./components/${b}/${b}.tsx";`).join("\n");
   const ortak = BILESENLER.filter((b) => parca.includes(b)), kolay = parca.filter((b) => !BILESENLER.includes(b) && b !== "Field"), n = parca.length + klasor("patterns").length;
   const DISARIDA = [...REACT_DISARIDA, ...["radix-ui", "@radix-ui"].flatMap((x) => [x, `${x}/*`])];
-  const [tumu, zor, basit, bizim] = await Promise.all([
-    kendi(`export * from "./index.ts";`), kendi(`${aktar(ortak)}\nexport { OTPInput } from "./patterns/OTPInput/OTPInput.tsx";`), kendi(aktar(kolay)),
-    derle(topla([...ortak, "PinInput"], matris("radix")), { disarida: DISARIDA }).then((x) => boyut(x.kod)),
-  ]);
+  // Leeward'ın ürün kodu ile bu düzenekteki kodun farkı, istenen bileşen listesi için. PinInput'un Leeward'daki adı OTPInput.
+  const fazlasi = async (liste) => {
+    const l = ortak.filter((b) => liste.includes(b)), pin = liste.includes("PinInput");
+    const [onun, bizim] = await Promise.all([
+      kendi(`${aktar(l)}${pin ? `\nexport { OTPInput } from "./patterns/OTPInput/OTPInput.tsx";` : ""}`),
+      derle(topla([...l, ...(pin ? ["PinInput"] : [])], matris("radix")), { disarida: DISARIDA }).then((x) => boyut(x.kod)),
+    ]);
+    return { sayi: l.length + Number(pin), onun, fark: (a) => onun[a] - bizim[a] };
+  };
+  const [tumu, basit, hepsi, cocuk, soru] = await Promise.all([kendi(`export * from "./index.ts";`), kendi(aktar(kolay)), fazlasi(BILESENLER), fazlasi(COCUK), fazlasi([...SORU, "Sheet"])]);
+  const zor = hepsi.onun;
   // Leeward bileşenlerinin içinde adı geçen ikonlar, tek kalınlık (Bold)
   const adlar = new Set();
   const gez = (d) => { for (const x of readdirSync(d, { withFileTypes: true })) { const y = path.join(d, x.name); if (x.isDirectory()) gez(y); else if (/\.tsx$/.test(x.name) && !/stories|test/.test(x.name)) for (const m of readFileSync(y, "utf8").matchAll(/<Icon\b[^>]*?\bname=(?:"([\w-]+)"|\{([^}]*)\})/g)) for (const q of m[1] ? [m[1]] : [...m[2].matchAll(/"([\w-]+)"/g)].map((z) => z[1])) adlar.add(q); } };
@@ -151,8 +162,9 @@ if (LEEWARD) {
   const iki = (f) => ({ gzipKB: kb(f("gzip")), brotliKB: kb(f("brotli")) });
   ornek = {
     ne: "Leeward'ın kendi kodu, Radix ve ikon verisi hariç. Bileşen başına ortalama.", bilesenSayisi: n,
-    ortalama: iki((a) => tumu[a] / n), kolay: { sayi: kolay.length, ...iki((a) => basit[a] / kolay.length) }, zor: { sayi: ortak.length + 1, ...iki((a) => zor[a] / (ortak.length + 1)) },
-    urunFazlasi: { ne: `Aynı ${ortak.length + 1} bileşende Leeward'ın kodu ile bu düzenekteki kodun farkı: ürün kodu ölçüm kodundan uzundur`, ...iki((a) => zor[a] - bizim[a]) },
+    ortalama: iki((a) => tumu[a] / n), kolay: { sayi: kolay.length, ...iki((a) => basit[a] / kolay.length) }, zor: { sayi: hepsi.sayi, ...iki((a) => zor[a] / hepsi.sayi) },
+    urunFazlasi: { ne: "Aynı bileşenlerde Leeward'ın kodu ile bu düzenekteki kodun farkı: ürün kodu ölçüm kodundan uzundur", ...Object.fromEntries(Object.entries({ hepsi, cocuk, soru }).map(([k, f]) => [k, { sayi: f.sayi, ...iki(f.fark) }])) },
+    stil: { ne: `Leeward'ın ${n} bileşeninin CSS'i, token CSS'i hariç. Boyut sınırına girmez`, ...iki((a) => tumu.stil[a]) },
     ikon: { ne: `Bileşenlerin içinde kullanılan ${Object.keys(bold).length} ikonun çizimi, tek kalınlık`, ...iki((a) => ikon[a]) },
   };
 }
@@ -160,16 +172,18 @@ let tahmin = null;
 if (ornek) {
   const kalan = MATRIS.length - BILESENLER.length, cocukHepsi = MATRIS.filter((x) => x.audience.includes("child")).length, cocukKalan = cocukHepsi - COCUK.length;
   const y1 = (x) => Math.round(x * 10) / 10;
-  const hesap = (olculenKB, adet, o) => {
-    const t = (a) => olculenKB[a] + ornek.urunFazlasi[a] + ornek.ikon[a];
+  const hesap = (olculenKB, adet, kume) => {
+    const t = (a) => olculenKB[a] + ornek.urunFazlasi[kume][a] + ornek.ikon[a];
     const c = (x) => ({ gzipKB: y1(t("gzipKB") + adet * ornek[x].gzipKB), brotliKB: y1(t("brotliKB") + adet * ornek[x].brotliKB) });
     return { ...c("ortalama"), kolayOrtalamayla: c("kolay"), zorOrtalamayla: c("zor") };
   };
   tahmin = {
-    ne: "Tahmindir. Ölçülen bileşenler + kalan bileşen sayısı × örnek ortalama + ürün kodunun fazlası + bileşen içi ikonlar. Tofy oynatıcısı ve hareketleri, token CSS'i hariç.",
+    ne: "Tahmindir. Ölçülen bileşenler + kalan bileşen sayısı × örnek ortalama + ürün kodunun fazlası + bileşen içi ikonlar. Yalnızca JavaScript; bileşen stilleri, token CSS'i, Tofy oynatıcısı ve hareketleri hariç.",
     webBileseni: MATRIS.length, olculen: BILESENLER.length, kalan, cocukBileseni: cocukHepsi, cocukOlculen: COCUK.length, cocukKalan, ornek,
-    butunKutuphane: Object.fromEntries(Object.keys(YOLLAR).map((y) => [y, hesap(olculen[`matris_${y}`], kalan)])),
-    cocugaGiden: Object.fromEntries(["aria", "radix"].map((y) => [y, hesap(olculen[`cocuk_${y}`], cocukKalan)])),
+    butunKutuphane: Object.fromEntries(Object.keys(YOLLAR).map((y) => [y, hesap(olculen[`matris_${y}`], kalan, "hepsi")])),
+    cocugaGiden: Object.fromEntries(["aria", "radix"].map((y) => [y, hesap(olculen[`cocuk_${y}`], cocukKalan, "cocuk")])),
+    soruEkrani: { ne: `Ölçülen 6 bileşen ve ${SORU_KALAN.length} bileşen daha: ${SORU_KALAN.join(", ")}`, ...Object.fromEntries(["aria", "radix"].map((y) => [y, hesap(olculen[`soru_sheet_${y}`], SORU_KALAN.length, "soru")])) },
+    bilesenStilleri: { ne: "Leeward oranıyla bütün kütüphanenin CSS'i", gzipKB: y1((ornek.stil.gzipKB / ornek.bilesenSayisi) * MATRIS.length), brotliKB: y1((ornek.stil.brotliKB / ornek.bilesenSayisi) * MATRIS.length) },
   };
 }
 

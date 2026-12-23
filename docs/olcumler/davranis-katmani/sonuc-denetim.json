@@ -86,7 +86,7 @@
       },
       "karma-aria-el": {
         "kapandi": true,
-        "alttakiBasildi": 1
+        "alttakiBasildi": 0
       }
     },
     "DatePicker": {
@@ -144,45 +144,45 @@
       "karma-radix": [
         332,
         332,
-        331,
-        348,
-        331
+        332,
+        330,
+        332
       ],
       "karma-aria": [
         32,
         32,
-        31,
+        32,
         32,
         32
       ]
     },
     "Select": {
       "karma-radix": [
-        400,
-        398,
         382,
-        399,
-        381
+        382,
+        382,
+        382,
+        382
       ],
       "karma-aria": [
+        66,
         82,
-        82,
-        82,
-        99,
-        82
+        83,
+        66,
+        65
       ]
     },
     "DropdownMenu": {
       "karma-radix": [
+        349,
+        347,
         348,
         349,
-        348,
-        348,
-        331
+        345
       ],
       "karma-aria": [
-        49,
-        49,
+        48,
+        32,
         49,
         48,
         49

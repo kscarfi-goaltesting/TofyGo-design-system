@@ -6,7 +6,7 @@ import { useDeger } from "../ortak/deger.js";
 import { useDil } from "../ortak/dil.jsx";
 import { useKap } from "../ortak/kap.jsx";
 import { yaziya, yazilandan } from "../ortak/tarih.js";
-import { useDisariKapat } from "./disari.js";
+import { useDisariKapat } from "../ortak/disari.js";
 export function DatePicker({ label, value, defaultValue = null, onValueChange, min, max }) {
   const { yerel, m } = useDil();
   const id = useId();

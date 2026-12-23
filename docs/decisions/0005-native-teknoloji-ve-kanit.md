@@ -39,10 +39,9 @@ React Native Web görünümü kanıt sayılmaz. Bu çalışma ortamında simüla
 
 Android, native kodu değiştiren her gönderimde çalışır. iOS faz sonunda çalışır.
 
-**Bilinmeyen iki şey var, ilk çalışmada ölçülüp buraya yazılacak:**
+**Süre bilinmiyor, ilk çalışmada ölçülüp buraya yazılacak.** Faz 3'te 68 bileşen, yani 68 commit var. Hepsi bir ayda biterse Android çalışması başına 29 dakikadan fazlası ücretsiz payı aşar.
 
-1. **Süre.** Bir çalışmanın ne kadar sürdüğü ölçülmedi. Faz 3'te 68 bileşen, yani 68 commit var. Hepsi bir ayda biterse Android çalışması başına 29 dakikadan fazlası ücretsiz payı aşar.
-2. **Ekran görüntüsünü alma yolu.** Actions'ın çıktı dosyaları `*.blob.core.windows.net` adresinden iner. Bu ortamın ağ ayarı orayı kapatıyor. Görüntüler ya depoda ayrı bir dala konur ya da bu adrese izin istenir.
+**Ekran görüntüleri depoda ayrı bir dala konur** (`native-goruntuler`). Actions'ın çıktı dosyaları `*.blob.core.windows.net` adresinden iner ve bu ortamın ağ ayarı orayı kapatıyor. Ayrı dal, ağ izni istemez. Dal `main` ile birleşmez, her çalışmada baştan yazılır; depo büyümez.
 
 **Ücret riski.** Hesapta kart kayıtlıysa pay aşılınca ücret kesilir. Bunu durdurmak için GitHub'da bir bütçe açıp "Stop usage when budget limit is reached" seçeneği işaretlenir.
 

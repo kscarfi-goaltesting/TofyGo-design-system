@@ -3,11 +3,12 @@ import { useEffect, useId, useRef, useState } from "react";
 import { Popover } from "react-aria-components/Popover";
 import { useDeger } from "../ortak/deger.js";
 import { useDil } from "../ortak/dil.jsx";
+import { useDisariKapat } from "../ortak/disari.js";
 import { icerir } from "../ortak/katla.js";
 export function Combobox({ label, options, value, defaultValue = null, onValueChange, placeholder, disabled, name }) {
   const { m } = useDil();
   const id = useId();
-  const kutu = useRef(null);
+  const kutu = useRef(null), icerik = useRef(null);
   const [secili, ayarla] = useDeger(value, defaultValue, onValueChange);
   const [sorgu, setSorgu] = useState(null);
   const [acik, setAcik] = useState(false);
@@ -15,6 +16,7 @@ export function Combobox({ label, options, value, defaultValue = null, onValueCh
   const sonuc = sorgu ? options.filter((o) => icerir(o.label, sorgu)) : options;
   const kapat = () => { setAcik(false); setSorgu(null); };
   const ac = () => { setAktif(Math.max(0, options.findIndex((o) => o.value === secili))); setAcik(true); };
+  useDisariKapat(acik, kapat, [kutu, icerik]);
   useEffect(() => { if (acik) document.getElementById(`${id}-${aktif}`)?.scrollIntoView({ block: "nearest" }); }, [acik]);
   const sec = (o) => { ayarla(o.value); kapat(); };
   const git = (i) => {
@@ -46,7 +48,7 @@ export function Combobox({ label, options, value, defaultValue = null, onValueCh
         </div>
         {name && <input type="hidden" name={name} value={secili ?? ""} />}
       </div>
-      <Popover id={`${id}-k`} className="katman liste" triggerRef={kutu} isNonModal placement="bottom start" offset={4} isOpen={acik} onOpenChange={(a) => (a ? ac() : kapat())}>
+      <Popover ref={icerik} id={`${id}-k`} className="katman liste" triggerRef={kutu} isNonModal placement="bottom start" offset={4} isOpen={acik} onOpenChange={(a) => (a ? ac() : kapat())}>
         <div id={`${id}-l`} role="listbox" aria-label={label}>
           {sonuc.map((o, i) => (
             <div key={o.value} id={`${id}-${i}`} role="option" aria-selected={o.value === secili} data-highlighted={i === aktif ? "" : undefined} className="secenek"

@@ -9,7 +9,7 @@
   "ortam": "Chromium (Playwright), geliştirme derlemesi, StrictMode. Dokunma: Pixel 7 öykünmesi, CDP dokunuş olayları. Gerçek cihaz değildir.",
   "davranis": {
     "Basış: fareyle dışarı kayınca sayılmaz": {
-      "karma-aria-el": {
+      "karma-radix": {
         "gecti": true,
         "not": "dışarıda bırakınca 0, geri dönüp bırakınca 1 basış",
         "deneme": 1
@@ -19,17 +19,17 @@
         "not": "dışarıda bırakınca 0, geri dönüp bırakınca 1 basış",
         "deneme": 1
       },
-      "karma-radix": {
-        "gecti": true,
-        "not": "dışarıda bırakınca 0, geri dönüp bırakınca 1 basış",
-        "deneme": 1
-      },
-      "karma-aria": {
+      "karma-aria-el": {
         "gecti": true,
         "not": "dışarıda bırakınca 0, geri dönüp bırakınca 1 basış",
         "deneme": 1
       },
       "aria": {
+        "gecti": true,
+        "not": "dışarıda bırakınca 0, geri dönüp bırakınca 1 basış",
+        "deneme": 1
+      },
+      "karma-aria": {
         "gecti": true,
         "not": "dışarıda bırakınca 0, geri dönüp bırakınca 1 basış",
         "deneme": 1
@@ -78,12 +78,12 @@
         "not": "uzun basış 1, çift dokunuş 2 basış",
         "deneme": 1
       },
-      "karma-aria-el": {
+      "karma-aria": {
         "gecti": true,
         "not": "uzun basış 1, çift dokunuş 2 basış",
         "deneme": 1
       },
-      "karma-aria": {
+      "karma-aria-el": {
         "gecti": true,
         "not": "uzun basış 1, çift dokunuş 2 basış",
         "deneme": 1
@@ -95,12 +95,12 @@
         "not": "12 px oynayınca 1, 40 px oynayınca 0 basış",
         "deneme": 1
       },
-      "karma-radix": {
+      "aria": {
         "gecti": null,
         "not": "12 px oynayınca 1, 40 px oynayınca 0 basış",
         "deneme": 1
       },
-      "aria": {
+      "karma-radix": {
         "gecti": null,
         "not": "12 px oynayınca 1, 40 px oynayınca 0 basış",
         "deneme": 1
@@ -119,22 +119,22 @@
     "Kaydırma DropdownMenu tetikleyicisinde başlayınca açılmaz": {
       "aria": {
         "gecti": true,
-        "not": "açılmadı, sayfa 169 px kaydı",
+        "not": "açılmadı, sayfa 177 px kaydı",
         "deneme": 1
       },
       "karma-radix": {
         "gecti": true,
-        "not": "açılmadı, sayfa 169 px kaydı",
+        "not": "açılmadı, sayfa 170 px kaydı",
         "deneme": 1
       },
       "karma-aria": {
         "gecti": true,
-        "not": "açılmadı, sayfa 166 px kaydı",
+        "not": "açılmadı, sayfa 173 px kaydı",
         "deneme": 1
       },
       "karma-aria-el": {
         "gecti": true,
-        "not": "açılmadı, sayfa 175 px kaydı",
+        "not": "açılmadı, sayfa 172 px kaydı",
         "deneme": 1
       },
       "radix": {
@@ -146,76 +146,22 @@
     "Kaydırma Select tetikleyicisinde başlayınca açılmaz": {
       "radix": {
         "gecti": true,
-        "not": "açılmadı, sayfa 179 px kaydı",
-        "deneme": 1
-      },
-      "aria": {
-        "gecti": true,
-        "not": "açılmadı, sayfa 135 px kaydı",
-        "deneme": 1
-      },
-      "karma-radix": {
-        "gecti": true,
         "not": "açılmadı, sayfa 174 px kaydı",
         "deneme": 1
       },
-      "karma-aria": {
-        "gecti": true,
-        "not": "açılmadı, sayfa 173 px kaydı",
-        "deneme": 1
-      },
-      "karma-aria-el": {
-        "gecti": true,
-        "not": "açılmadı, sayfa 167 px kaydı",
-        "deneme": 1
-      }
-    },
-    "Kaydırma Popover tetikleyicisinde başlayınca açılmaz": {
-      "radix": {
+      "aria": {
         "gecti": true,
         "not": "açılmadı, sayfa 164 px kaydı",
         "deneme": 1
       },
-      "aria": {
+      "karma-aria": {
         "gecti": true,
-        "not": "açılmadı, sayfa 166 px kaydı",
+        "not": "açılmadı, sayfa 177 px kaydı",
         "deneme": 1
       },
       "karma-radix": {
         "gecti": true,
-        "not": "açılmadı, sayfa 168 px kaydı",
-        "deneme": 1
-      },
-      "karma-aria": {
-        "gecti": true,
-        "not": "açılmadı, sayfa 135 px kaydı",
-        "deneme": 1
-      },
-      "karma-aria-el": {
-        "gecti": true,
-        "not": "açılmadı, sayfa 164 px kaydı",
-        "deneme": 1
-      }
-    },
-    "Kaydırma Dialog tetikleyicisinde başlayınca açılmaz": {
-      "radix": {
-        "gecti": true,
-        "not": "açılmadı, sayfa 176 px kaydı",
-        "deneme": 1
-      },
-      "karma-radix": {
-        "gecti": true,
-        "not": "açılmadı, sayfa 169 px kaydı",
-        "deneme": 1
-      },
-      "aria": {
-        "gecti": true,
-        "not": "açılmadı, sayfa 174 px kaydı",
-        "deneme": 1
-      },
-      "karma-aria": {
-        "gecti": true,
-        "not": "açılmadı, sayfa 178 px kaydı",
+        "not": "açılmadı, sayfa 175 px kaydı",
         "deneme": 1
       },
       "karma-aria-el": {
@@ -224,57 +170,111 @@
         "deneme": 1
       }
     },
-    "Kaydırma Combobox tetikleyicisinde başlayınca açılmaz": {
+    "Kaydırma Popover tetikleyicisinde başlayınca açılmaz": {
+      "radix": {
+        "gecti": true,
+        "not": "açılmadı, sayfa 180 px kaydı",
+        "deneme": 1
+      },
+      "aria": {
+        "gecti": true,
+        "not": "açılmadı, sayfa 174 px kaydı",
+        "deneme": 1
+      },
+      "karma-radix": {
+        "gecti": true,
+        "not": "açılmadı, sayfa 170 px kaydı",
+        "deneme": 1
+      },
+      "karma-aria": {
+        "gecti": true,
+        "not": "açılmadı, sayfa 172 px kaydı",
+        "deneme": 1
+      },
+      "karma-aria-el": {
+        "gecti": true,
+        "not": "açılmadı, sayfa 177 px kaydı",
+        "deneme": 1
+      }
+    },
+    "Kaydırma Dialog tetikleyicisinde başlayınca açılmaz": {
       "radix": {
         "gecti": true,
         "not": "açılmadı, sayfa 166 px kaydı",
         "deneme": 1
       },
-      "aria": {
-        "gecti": true,
-        "not": "açılmadı, sayfa 186 px kaydı",
-        "deneme": 1
-      },
       "karma-radix": {
         "gecti": true,
-        "not": "açılmadı, sayfa 174 px kaydı",
+        "not": "açılmadı, sayfa 172 px kaydı",
+        "deneme": 1
+      },
+      "aria": {
+        "gecti": true,
+        "not": "açılmadı, sayfa 167 px kaydı",
         "deneme": 1
       },
       "karma-aria-el": {
         "gecti": true,
-        "not": "açılmadı, sayfa 190 px kaydı",
+        "not": "açılmadı, sayfa 174 px kaydı",
         "deneme": 1
       },
       "karma-aria": {
         "gecti": true,
-        "not": "açılmadı, sayfa 169 px kaydı",
+        "not": "açılmadı, sayfa 175 px kaydı",
+        "deneme": 1
+      }
+    },
+    "Kaydırma Combobox tetikleyicisinde başlayınca açılmaz": {
+      "radix": {
+        "gecti": true,
+        "not": "açılmadı, sayfa 170 px kaydı",
+        "deneme": 1
+      },
+      "karma-radix": {
+        "gecti": true,
+        "not": "açılmadı, sayfa 170 px kaydı",
+        "deneme": 1
+      },
+      "aria": {
+        "gecti": true,
+        "not": "açılmadı, sayfa 172 px kaydı",
+        "deneme": 1
+      },
+      "karma-aria": {
+        "gecti": true,
+        "not": "açılmadı, sayfa 171 px kaydı",
+        "deneme": 1
+      },
+      "karma-aria-el": {
+        "gecti": true,
+        "not": "açılmadı, sayfa 180 px kaydı",
         "deneme": 1
       }
     },
     "Kaydırma DatePicker tetikleyicisinde başlayınca açılmaz": {
       "radix": {
         "gecti": true,
-        "not": "açılmadı, sayfa 167 px kaydı",
-        "deneme": 1
-      },
-      "karma-radix": {
-        "gecti": true,
-        "not": "açılmadı, sayfa 171 px kaydı",
-        "deneme": 1
-      },
-      "aria": {
-        "gecti": true,
-        "not": "açılmadı, sayfa 167 px kaydı",
+        "not": "açılmadı, sayfa 169 px kaydı",
         "deneme": 1
       },
       "karma-aria": {
         "gecti": true,
-        "not": "açılmadı, sayfa 178 px kaydı",
+        "not": "açılmadı, sayfa 170 px kaydı",
+        "deneme": 1
+      },
+      "karma-radix": {
+        "gecti": true,
+        "not": "açılmadı, sayfa 175 px kaydı",
+        "deneme": 1
+      },
+      "aria": {
+        "gecti": true,
+        "not": "açılmadı, sayfa 172 px kaydı",
         "deneme": 1
       },
       "karma-aria-el": {
         "gecti": true,
-        "not": "açılmadı, sayfa 167 px kaydı",
+        "not": "açılmadı, sayfa 195 px kaydı",
         "deneme": 1
       }
     },
@@ -289,7 +289,7 @@
         "not": "ilk odak input, 16 Tab'da 0 kaçış",
         "deneme": 1
       },
-      "karma-aria": {
+      "aria": {
         "gecti": true,
         "not": "ilk odak section[role=dialog], 16 Tab'da 0 kaçış",
         "deneme": 1
@@ -299,7 +299,7 @@
         "not": "ilk odak section[role=dialog], 16 Tab'da 0 kaçış",
         "deneme": 1
       },
-      "aria": {
+      "karma-aria": {
         "gecti": true,
         "not": "ilk odak section[role=dialog], 16 Tab'da 0 kaçış",
         "deneme": 1
@@ -311,12 +311,12 @@
         "not": "kapandı, odak tetikleyicide",
         "deneme": 1
       },
-      "karma-radix": {
+      "aria": {
         "gecti": true,
         "not": "kapandı, odak tetikleyicide",
         "deneme": 1
       },
-      "aria": {
+      "karma-radix": {
         "gecti": true,
         "not": "kapandı, odak tetikleyicide",
         "deneme": 1
@@ -338,12 +338,12 @@
         "not": "arka plan gizli (aria-hidden), pencere adı \"Örnek başlık\", modal false",
         "deneme": 1
       },
-      "karma-radix": {
+      "aria": {
         "gecti": true,
         "not": "arka plan gizli (inert), pencere adı \"Örnek başlık\", modal false",
         "deneme": 1
       },
-      "aria": {
+      "karma-radix": {
         "gecti": true,
         "not": "arka plan gizli (inert), pencere adı \"Örnek başlık\", modal false",
         "deneme": 1
@@ -365,22 +365,22 @@
         "not": "arka plan gizli (aria-hidden), pencere adı \"Örnek başlık\", modal false",
         "deneme": 1
       },
-      "karma-radix": {
-        "gecti": true,
-        "not": "arka plan gizli (inert), pencere adı \"Örnek başlık\", modal false",
-        "deneme": 1
-      },
       "aria": {
         "gecti": true,
         "not": "arka plan gizli (inert), pencere adı \"Örnek başlık\", modal false",
         "deneme": 1
       },
-      "karma-aria": {
+      "karma-radix": {
         "gecti": true,
         "not": "arka plan gizli (inert), pencere adı \"Örnek başlık\", modal false",
         "deneme": 1
       },
       "karma-aria-el": {
+        "gecti": true,
+        "not": "arka plan gizli (inert), pencere adı \"Örnek başlık\", modal false",
+        "deneme": 1
+      },
+      "karma-aria": {
         "gecti": true,
         "not": "arka plan gizli (inert), pencere adı \"Örnek başlık\", modal false",
         "deneme": 1
@@ -424,17 +424,17 @@
         "not": "perdeden 0 px, pencereden 0 px; perdede kaydırınca pencere açık kaldı",
         "deneme": 1
       },
+      "karma-radix": {
+        "gecti": true,
+        "not": "perdeden 0 px, pencereden 0 px; perdede kaydırınca pencere açık kaldı",
+        "deneme": 1
+      },
       "karma-aria-el": {
         "gecti": true,
         "not": "perdeden 0 px, pencereden 0 px; perdede kaydırınca pencere açık kaldı",
         "deneme": 1
       },
       "karma-aria": {
-        "gecti": true,
-        "not": "perdeden 0 px, pencereden 0 px; perdede kaydırınca pencere açık kaldı",
-        "deneme": 1
-      },
-      "karma-radix": {
         "gecti": true,
         "not": "perdeden 0 px, pencereden 0 px; perdede kaydırınca pencere açık kaldı",
         "deneme": 1
@@ -456,12 +456,12 @@
         "not": "kapandı, alttaki düğme 0 kez basıldı",
         "deneme": 1
       },
-      "karma-aria": {
+      "karma-aria-el": {
         "gecti": true,
         "not": "kapandı, alttaki düğme 0 kez basıldı",
         "deneme": 1
       },
-      "karma-aria-el": {
+      "karma-aria": {
         "gecti": true,
         "not": "kapandı, alttaki düğme 0 kez basıldı",
         "deneme": 1
@@ -473,17 +473,17 @@
         "not": "9 seçenek okunuyor, değer izmir, pencere açık kaldı, odak Select'e döndü",
         "deneme": 1
       },
-      "karma-radix": {
-        "gecti": true,
-        "not": "9 seçenek okunuyor, değer izmir, pencere açık kaldı, odak Select'e döndü",
-        "deneme": 1
-      },
       "aria": {
         "gecti": true,
         "not": "9 seçenek okunuyor, değer izmir, pencere açık kaldı, odak Select'e döndü",
         "deneme": 1
       },
       "karma-aria": {
+        "gecti": true,
+        "not": "9 seçenek okunuyor, değer izmir, pencere açık kaldı, odak Select'e döndü",
+        "deneme": 1
+      },
+      "karma-radix": {
         "gecti": true,
         "not": "9 seçenek okunuyor, değer izmir, pencere açık kaldı, odak Select'e döndü",
         "deneme": 1
@@ -495,17 +495,17 @@
       }
     },
     "Dialog içinde Popover: içi kullanılır, Escape yalnızca onu kapatır": {
+      "radix": {
+        "gecti": true,
+        "not": "iç düğme okunuyor, 1 basış, pencere açık kaldı, odak tetikleyiciye döndü",
+        "deneme": 1
+      },
       "karma-radix": {
         "gecti": true,
         "not": "iç düğme okunuyor, 1 basış, pencere açık kaldı, odak tetikleyiciye döndü",
         "deneme": 1
       },
       "aria": {
-        "gecti": true,
-        "not": "iç düğme okunuyor, 1 basış, pencere açık kaldı, odak tetikleyiciye döndü",
-        "deneme": 1
-      },
-      "radix": {
         "gecti": true,
         "not": "iç düğme okunuyor, 1 basış, pencere açık kaldı, odak tetikleyiciye döndü",
         "deneme": 1
@@ -527,12 +527,12 @@
         "not": "11/11 doğru",
         "deneme": 1
       },
-      "karma-aria-el": {
+      "karma-aria": {
         "gecti": true,
         "not": "11/11 doğru",
         "deneme": 1
       },
-      "karma-aria": {
+      "karma-aria-el": {
         "gecti": true,
         "not": "11/11 doğru",
         "deneme": 1
@@ -635,12 +635,12 @@
         "not": "15/15 doğru",
         "deneme": 1
       },
-      "karma-radix": {
+      "aria": {
         "gecti": true,
         "not": "15/15 doğru",
         "deneme": 1
       },
-      "aria": {
+      "karma-radix": {
         "gecti": true,
         "not": "15/15 doğru",
         "deneme": 1
@@ -747,17 +747,17 @@
     "Slider: üstünden dikey kaydırma": {
       "karma-radix": {
         "gecti": true,
-        "not": "sayfa 169 px kaydı, değer 50'de kaldı; sonraki sürükleme 20",
+        "not": "sayfa 172 px kaydı, değer 50'de kaldı; sonraki sürükleme 20",
         "deneme": 1
       },
       "karma-aria": {
         "gecti": true,
-        "not": "sayfa 170 px kaydı, değer 50'de kaldı; sonraki sürükleme 20",
+        "not": "sayfa 171 px kaydı, değer 50'de kaldı; sonraki sürükleme 20",
         "deneme": 1
       },
       "karma-aria-el": {
         "gecti": true,
-        "not": "sayfa 157 px kaydı, değer 50'de kaldı; sonraki sürükleme 20",
+        "not": "sayfa 162 px kaydı, değer 50'de kaldı; sonraki sürükleme 20",
         "deneme": 1
       },
       "radix": {
@@ -777,33 +777,28 @@
         "not": "ilk topuzda End: [60,60], adlar: Yaş aralığı, En az / Yaş aralığı, En çok",
         "deneme": 1
       },
-      "aria": {
-        "gecti": true,
-        "not": "ilk topuzda End: [60,60], adlar: En az Yaş aralığı / En çok Yaş aralığı",
-        "deneme": 1
-      },
       "karma-radix": {
         "gecti": true,
         "not": "ilk topuzda End: [60,60], adlar: Yaş aralığı, En az / Yaş aralığı, En çok",
         "deneme": 1
       },
-      "karma-aria": {
+      "aria": {
         "gecti": true,
         "not": "ilk topuzda End: [60,60], adlar: En az Yaş aralığı / En çok Yaş aralığı",
         "deneme": 1
       },
       "karma-aria-el": {
+        "gecti": true,
+        "not": "ilk topuzda End: [60,60], adlar: En az Yaş aralığı / En çok Yaş aralığı",
+        "deneme": 1
+      },
+      "karma-aria": {
         "gecti": true,
         "not": "ilk topuzda End: [60,60], adlar: En az Yaş aralığı / En çok Yaş aralığı",
         "deneme": 1
       }
     },
     "RadioGroup: ok tuşları seçer ve döner": {
-      "radix": {
-        "gecti": true,
-        "not": "seçili sıra: 1 → 2 → 3 → 0 → 3",
-        "deneme": 1
-      },
       "karma-radix": {
         "gecti": true,
         "not": "seçili sıra: 1 → 2 → 3 → 0 → 3",
@@ -814,15 +809,20 @@
         "not": "seçili sıra: 1 → 2 → 3 → 0 → 3",
         "deneme": 1
       },
+      "karma-aria-el": {
+        "gecti": true,
+        "not": "seçili sıra: 1 → 2 → 3 → 0 → 3",
+        "deneme": 1
+      },
       "karma-aria": {
         "gecti": true,
         "not": "seçili sıra: 1 → 2 → 3 → 0 → 3",
         "deneme": 1
       },
-      "karma-aria-el": {
+      "radix": {
         "gecti": true,
         "not": "seçili sıra: 1 → 2 → 3 → 0 → 3",
-        "deneme": 1
+        "deneme": 2
       }
     },
     "SegmentedControl, Tabs, Toolbar: ok tuşları, tek Tab durağı": {
@@ -858,22 +858,22 @@
         "not": "Checkbox çalışıyor, CheckboxGroup çalışıyor, Switch çalışıyor",
         "deneme": 1
       },
-      "karma-radix": {
-        "gecti": true,
-        "not": "Checkbox çalışıyor, CheckboxGroup çalışıyor, Switch çalışıyor",
-        "deneme": 1
-      },
       "aria": {
         "gecti": true,
         "not": "Checkbox çalışıyor, CheckboxGroup çalışıyor, Switch çalışıyor",
         "deneme": 1
       },
-      "karma-aria": {
+      "karma-radix": {
         "gecti": true,
         "not": "Checkbox çalışıyor, CheckboxGroup çalışıyor, Switch çalışıyor",
         "deneme": 1
       },
       "karma-aria-el": {
+        "gecti": true,
+        "not": "Checkbox çalışıyor, CheckboxGroup çalışıyor, Switch çalışıyor",
+        "deneme": 1
+      },
+      "karma-aria": {
         "gecti": true,
         "not": "Checkbox çalışıyor, CheckboxGroup çalışıyor, Switch çalışıyor",
         "deneme": 1
@@ -936,7 +936,7 @@
     "Dialog: çıkış sürerken yeniden açılır": {
       "aria": {
         "gecti": true,
-        "not": "açık kaldı; dönüşte opaklık 0.67 iken tek karede 0.01 sıçradı",
+        "not": "açık kaldı; dönüşte opaklık 0.67 iken tek karede 0.02 sıçradı",
         "deneme": 1
       },
       "karma-radix": {
@@ -946,7 +946,7 @@
       },
       "karma-aria": {
         "gecti": true,
-        "not": "açık kaldı; dönüşte opaklık 0.67 iken tek karede 0.02 sıçradı",
+        "not": "açık kaldı; dönüşte opaklık 0.67 iken tek karede 0.01 sıçradı",
         "deneme": 1
       },
       "karma-aria-el": {
@@ -963,7 +963,7 @@
     "Sheet: çıkış sürerken yeniden açılır": {
       "aria": {
         "gecti": true,
-        "not": "açık kaldı; dönüşte opaklık 0.67 iken tek karede 0.02 sıçradı",
+        "not": "açık kaldı; dönüşte opaklık 0.64 iken tek karede 0.01 sıçradı",
         "deneme": 1
       },
       "karma-radix": {
@@ -973,12 +973,12 @@
       },
       "karma-aria": {
         "gecti": true,
-        "not": "açık kaldı; dönüşte opaklık 0.67 iken tek karede 0.00 sıçradı",
+        "not": "açık kaldı; dönüşte opaklık 0.64 iken tek karede 0.00 sıçradı",
         "deneme": 1
       },
       "karma-aria-el": {
         "gecti": true,
-        "not": "açık kaldı; dönüşte opaklık 0.67 iken tek karede 0.01 sıçradı",
+        "not": "açık kaldı; dönüşte opaklık 0.67 iken tek karede 0.02 sıçradı",
         "deneme": 1
       },
       "radix": {
@@ -990,12 +990,12 @@
     "Popover: çıkış sürerken yeniden açılır": {
       "aria": {
         "gecti": true,
-        "not": "açık kaldı; dönüşte opaklık 0.67 iken tek karede 0.02 sıçradı",
+        "not": "açık kaldı; dönüşte opaklık 0.67 iken tek karede 0.01 sıçradı",
         "deneme": 1
       },
       "karma-radix": {
         "gecti": true,
-        "not": "açık kaldı; dönüşte opaklık 0.67 iken tek karede 0.00 sıçradı",
+        "not": "açık kaldı; dönüşte opaklık 0.64 iken tek karede 0.01 sıçradı",
         "deneme": 1
       },
       "karma-aria": {
@@ -1005,12 +1005,12 @@
       },
       "karma-aria-el": {
         "gecti": true,
-        "not": "açık kaldı; dönüşte opaklık 0.67 iken tek karede 0.00 sıçradı",
+        "not": "açık kaldı; dönüşte opaklık 0.67 iken tek karede 0.03 sıçradı",
         "deneme": 1
       },
       "radix": {
         "gecti": false,
-        "not": "açık kaldı; dönüşte opaklık 0.67 iken tek karede 0.64 sıçradı",
+        "not": "açık kaldı; dönüşte opaklık 0.69 iken tek karede 0.65 sıçradı",
         "deneme": 2
       }
     },
@@ -1022,17 +1022,17 @@
       },
       "karma-radix": {
         "gecti": true,
-        "not": "açık kaldı; dönüşte opaklık 0.67 iken tek karede 0.01 sıçradı",
+        "not": "açık kaldı; dönüşte opaklık 0.67 iken tek karede 0.00 sıçradı",
         "deneme": 1
       },
       "karma-aria": {
         "gecti": true,
-        "not": "açık kaldı; dönüşte opaklık 0.67 iken tek karede 0.03 sıçradı",
+        "not": "açık kaldı; dönüşte opaklık 0.67 iken tek karede 0.02 sıçradı",
         "deneme": 1
       },
       "karma-aria-el": {
         "gecti": true,
-        "not": "açık kaldı; dönüşte opaklık 0.67 iken tek karede 0.03 sıçradı",
+        "not": "açık kaldı; dönüşte opaklık 0.67 iken tek karede 0.02 sıçradı",
         "deneme": 1
       },
       "radix": {
@@ -1044,12 +1044,12 @@
     "Select: çıkış sürerken yeniden açılır": {
       "aria": {
         "gecti": true,
-        "not": "açık kaldı; dönüşte opaklık 0.64 iken tek karede 0.03 sıçradı",
+        "not": "açık kaldı; dönüşte opaklık 0.67 iken tek karede 0.05 sıçradı",
         "deneme": 1
       },
       "karma-radix": {
         "gecti": true,
-        "not": "açık kaldı; dönüşte opaklık 0.67 iken tek karede 0.03 sıçradı",
+        "not": "açık kaldı; dönüşte opaklık 0.67 iken tek karede 0.01 sıçradı",
         "deneme": 1
       },
       "karma-aria": {
@@ -1059,7 +1059,7 @@
       },
       "karma-aria-el": {
         "gecti": true,
-        "not": "açık kaldı; dönüşte opaklık 0.67 iken tek karede 0.05 sıçradı",
+        "not": "açık kaldı; dönüşte opaklık 0.67 iken tek karede 0.03 sıçradı",
         "deneme": 1
       },
       "radix": {
@@ -1071,7 +1071,7 @@
     "Dialog: kapanır kapanmaz arka plan kullanılır": {
       "aria": {
         "gecti": true,
-        "not": "100 ms sonraki dokunuş sayıldı; arka plan 0 ms gizli, kaydırma 0 ms kilitli, odak 128 ms içeride (çıkış 600 ms)",
+        "not": "100 ms sonraki dokunuş sayıldı; arka plan 0 ms gizli, kaydırma 0 ms kilitli, odak 136 ms içeride (çıkış 600 ms)",
         "deneme": 1
       },
       "karma-aria": {
@@ -1081,121 +1081,121 @@
       },
       "karma-aria-el": {
         "gecti": true,
-        "not": "100 ms sonraki dokunuş sayıldı; arka plan 0 ms gizli, kaydırma 0 ms kilitli, odak 124 ms içeride (çıkış 600 ms)",
+        "not": "100 ms sonraki dokunuş sayıldı; arka plan 0 ms gizli, kaydırma 0 ms kilitli, odak 115 ms içeride (çıkış 600 ms)",
         "deneme": 1
       },
       "radix": {
         "gecti": false,
-        "not": "100 ms sonraki dokunuş sayıldı; arka plan 632 ms gizli, kaydırma 632 ms kilitli, odak 116 ms içeride (çıkış 600 ms)",
+        "not": "100 ms sonraki dokunuş sayıldı; arka plan 634 ms gizli, kaydırma 634 ms kilitli, odak 117 ms içeride (çıkış 600 ms)",
         "deneme": 2
       },
       "karma-radix": {
         "gecti": false,
-        "not": "100 ms sonraki dokunuş sayıldı; arka plan 0 ms gizli, kaydırma 625 ms kilitli, odak 123 ms içeride (çıkış 600 ms)",
+        "not": "100 ms sonraki dokunuş sayıldı; arka plan 0 ms gizli, kaydırma 633 ms kilitli, odak 116 ms içeride (çıkış 600 ms)",
         "deneme": 2
       }
     },
     "Popover: kapanır kapanmaz arka plan kullanılır": {
       "radix": {
         "gecti": true,
-        "not": "100 ms sonraki dokunuş sayıldı; arka plan 0 ms gizli, kaydırma 0 ms kilitli, odak 135 ms içeride (çıkış 600 ms)",
+        "not": "100 ms sonraki dokunuş sayıldı; arka plan 0 ms gizli, kaydırma 0 ms kilitli, odak 133 ms içeride (çıkış 600 ms)",
         "deneme": 1
       },
       "aria": {
         "gecti": true,
-        "not": "100 ms sonraki dokunuş sayıldı; arka plan 0 ms gizli, kaydırma 0 ms kilitli, odak 125 ms içeride (çıkış 600 ms)",
+        "not": "100 ms sonraki dokunuş sayıldı; arka plan 0 ms gizli, kaydırma 0 ms kilitli, odak 120 ms içeride (çıkış 600 ms)",
         "deneme": 1
       },
       "karma-radix": {
         "gecti": true,
-        "not": "100 ms sonraki dokunuş sayıldı; arka plan 0 ms gizli, kaydırma 0 ms kilitli, odak 130 ms içeride (çıkış 600 ms)",
+        "not": "100 ms sonraki dokunuş sayıldı; arka plan 0 ms gizli, kaydırma 0 ms kilitli, odak 125 ms içeride (çıkış 600 ms)",
         "deneme": 1
       },
       "karma-aria": {
         "gecti": true,
-        "not": "100 ms sonraki dokunuş sayıldı; arka plan 0 ms gizli, kaydırma 0 ms kilitli, odak 150 ms içeride (çıkış 600 ms)",
+        "not": "100 ms sonraki dokunuş sayıldı; arka plan 0 ms gizli, kaydırma 0 ms kilitli, odak 118 ms içeride (çıkış 600 ms)",
         "deneme": 1
       },
       "karma-aria-el": {
         "gecti": true,
-        "not": "100 ms sonraki dokunuş sayıldı; arka plan 0 ms gizli, kaydırma 0 ms kilitli, odak 120 ms içeride (çıkış 600 ms)",
+        "not": "100 ms sonraki dokunuş sayıldı; arka plan 0 ms gizli, kaydırma 0 ms kilitli, odak 132 ms içeride (çıkış 600 ms)",
         "deneme": 1
       }
     },
     "DropdownMenu: kapanır kapanmaz arka plan kullanılır": {
       "aria": {
         "gecti": true,
-        "not": "100 ms sonraki dokunuş sayıldı; arka plan 0 ms gizli, kaydırma 0 ms kilitli, odak 122 ms içeride (çıkış 600 ms)",
+        "not": "100 ms sonraki dokunuş sayıldı; arka plan 0 ms gizli, kaydırma 0 ms kilitli, odak 126 ms içeride (çıkış 600 ms)",
         "deneme": 1
       },
       "karma-aria": {
         "gecti": true,
-        "not": "100 ms sonraki dokunuş sayıldı; arka plan 0 ms gizli, kaydırma 0 ms kilitli, odak 125 ms içeride (çıkış 600 ms)",
+        "not": "100 ms sonraki dokunuş sayıldı; arka plan 0 ms gizli, kaydırma 0 ms kilitli, odak 133 ms içeride (çıkış 600 ms)",
         "deneme": 1
       },
       "karma-aria-el": {
         "gecti": true,
-        "not": "100 ms sonraki dokunuş sayıldı; arka plan 0 ms gizli, kaydırma 0 ms kilitli, odak 128 ms içeride (çıkış 600 ms)",
+        "not": "100 ms sonraki dokunuş sayıldı; arka plan 0 ms gizli, kaydırma 0 ms kilitli, odak 131 ms içeride (çıkış 600 ms)",
         "deneme": 1
       },
       "radix": {
         "gecti": false,
-        "not": "100 ms sonraki dokunuş sayıldı; arka plan 612 ms gizli, kaydırma 612 ms kilitli, odak 126 ms içeride (çıkış 600 ms)",
+        "not": "100 ms sonraki dokunuş sayıldı; arka plan 608 ms gizli, kaydırma 608 ms kilitli, odak 125 ms içeride (çıkış 600 ms)",
         "deneme": 2
       },
       "karma-radix": {
         "gecti": false,
-        "not": "100 ms sonraki dokunuş sayıldı; arka plan 0 ms gizli, kaydırma 623 ms kilitli, odak 121 ms içeride (çıkış 600 ms)",
+        "not": "100 ms sonraki dokunuş sayıldı; arka plan 0 ms gizli, kaydırma 614 ms kilitli, odak 114 ms içeride (çıkış 600 ms)",
         "deneme": 2
       }
     },
     "Select: kapanır kapanmaz arka plan kullanılır": {
       "aria": {
         "gecti": true,
-        "not": "100 ms sonraki dokunuş sayıldı; arka plan 0 ms gizli, kaydırma 0 ms kilitli, odak 134 ms içeride (çıkış 600 ms)",
+        "not": "100 ms sonraki dokunuş sayıldı; arka plan 0 ms gizli, kaydırma 0 ms kilitli, odak 139 ms içeride (çıkış 600 ms)",
         "deneme": 1
       },
       "karma-aria": {
         "gecti": true,
-        "not": "100 ms sonraki dokunuş sayıldı; arka plan 0 ms gizli, kaydırma 0 ms kilitli, odak 138 ms içeride (çıkış 600 ms)",
+        "not": "100 ms sonraki dokunuş sayıldı; arka plan 0 ms gizli, kaydırma 0 ms kilitli, odak 134 ms içeride (çıkış 600 ms)",
         "deneme": 1
       },
       "karma-aria-el": {
         "gecti": true,
-        "not": "100 ms sonraki dokunuş sayıldı; arka plan 0 ms gizli, kaydırma 0 ms kilitli, odak 149 ms içeride (çıkış 600 ms)",
+        "not": "100 ms sonraki dokunuş sayıldı; arka plan 0 ms gizli, kaydırma 0 ms kilitli, odak 148 ms içeride (çıkış 600 ms)",
         "deneme": 1
       },
       "radix": {
         "gecti": false,
-        "not": "100 ms sonraki dokunuş yutuldu; arka plan 665 ms gizli, kaydırma 665 ms kilitli, odak 124 ms içeride (çıkış 600 ms)",
+        "not": "100 ms sonraki dokunuş yutuldu; arka plan 645 ms gizli, kaydırma 645 ms kilitli, odak 133 ms içeride (çıkış 600 ms)",
         "deneme": 2
       },
       "karma-radix": {
         "gecti": false,
-        "not": "100 ms sonraki dokunuş sayıldı; arka plan 0 ms gizli, kaydırma 672 ms kilitli, odak 133 ms içeride (çıkış 600 ms)",
+        "not": "100 ms sonraki dokunuş sayıldı; arka plan 0 ms gizli, kaydırma 685 ms kilitli, odak 123 ms içeride (çıkış 600 ms)",
         "deneme": 2
       }
     },
     "Sheet: parmakla sürükleyerek kapatma": {
-      "aria": {
-        "gecti": true,
-        "not": "hızlı 100 px: kapandı, yavaş 200 px: açık kaldı, yavaş 30 px: açık kaldı",
-        "deneme": 1
-      },
-      "karma-aria": {
-        "gecti": true,
-        "not": "hızlı 100 px: kapandı, yavaş 200 px: açık kaldı, yavaş 30 px: açık kaldı",
-        "deneme": 1
-      },
-      "karma-aria-el": {
-        "gecti": true,
-        "not": "hızlı 100 px: kapandı, yavaş 200 px: açık kaldı, yavaş 30 px: açık kaldı",
-        "deneme": 1
-      },
       "karma-radix": {
         "gecti": true,
         "not": "hızlı 100 px: kapandı, yavaş 200 px: kapandı, yavaş 30 px: açık kaldı",
         "deneme": 1
+      },
+      "karma-aria": {
+        "gecti": true,
+        "not": "hızlı 100 px: kapandı, yavaş 200 px: kapandı, yavaş 30 px: açık kaldı",
+        "deneme": 1
+      },
+      "aria": {
+        "gecti": false,
+        "not": "hızlı 100 px: kapandı, yavaş 200 px: açık kaldı, yavaş 30 px: açık kaldı",
+        "deneme": 2
+      },
+      "karma-aria-el": {
+        "gecti": true,
+        "not": "hızlı 100 px: kapandı, yavaş 200 px: kapandı, yavaş 30 px: açık kaldı",
+        "deneme": 2
       }
     },
     "Popover: ekran okuyucuyla seçmeden kapatma yolu": {
@@ -1204,14 +1204,14 @@
         "not": "tetikleyici ağaçta duruyor",
         "deneme": 1
       },
-      "aria": {
-        "gecti": true,
-        "not": "ağaçta Kapat düğmesi var, basınca kapandı",
-        "deneme": 1
-      },
       "karma-radix": {
         "gecti": true,
         "not": "tetikleyici ağaçta duruyor",
+        "deneme": 1
+      },
+      "aria": {
+        "gecti": true,
+        "not": "ağaçta Kapat düğmesi var, basınca kapandı",
         "deneme": 1
       },
       "karma-aria": {
@@ -1253,12 +1253,12 @@
       }
     },
     "DropdownMenu: ekran okuyucuyla seçmeden kapatma yolu": {
-      "karma-radix": {
+      "aria": {
         "gecti": true,
         "not": "ağaçta Kapat düğmesi var, basınca kapandı",
         "deneme": 1
       },
-      "aria": {
+      "karma-radix": {
         "gecti": true,
         "not": "ağaçta Kapat düğmesi var, basınca kapandı",
         "deneme": 1
@@ -1415,6 +1415,11 @@
       }
     },
     "PinInput: yazma, silme, yapıştırma": {
+      "radix": {
+        "gecti": true,
+        "not": "yazınca 123456, silince \"\", yapıştırınca 987654; 6 gerçek alan",
+        "deneme": 1
+      },
       "aria": {
         "gecti": true,
         "not": "yazınca 123456, silince \"\", yapıştırınca 987654; 1 gerçek alan",
@@ -1423,11 +1428,6 @@
       "karma-radix": {
         "gecti": true,
         "not": "yazınca 123456, silince \"\", yapıştırınca 987654; 1 gerçek alan",
-        "deneme": 1
-      },
-      "radix": {
-        "gecti": true,
-        "not": "yazınca 123456, silince \"\", yapıştırınca 987654; 6 gerçek alan",
         "deneme": 1
       },
       "karma-aria": {
@@ -1452,12 +1452,12 @@
         "not": "\"3,5\" → 3.5, yukarı ok → 4, \"99\" → 10",
         "deneme": 1
       },
-      "karma-aria": {
+      "aria": {
         "gecti": true,
         "not": "\"3,5\" → 3.5, yukarı ok → 4, \"99\" → 10",
         "deneme": 1
       },
-      "aria": {
+      "karma-aria": {
         "gecti": true,
         "not": "\"3,5\" → 3.5, yukarı ok → 4, \"99\" → 10",
         "deneme": 1
@@ -1469,11 +1469,6 @@
       }
     },
     "NumberInput: artır düğmesini basılı tutma": {
-      "karma-radix": {
-        "gecti": null,
-        "not": "900 ms'de 1 adım",
-        "deneme": 1
-      },
       "radix": {
         "gecti": null,
         "not": "900 ms'de 1 adım",
@@ -1484,12 +1479,17 @@
         "not": "900 ms'de 7 adım",
         "deneme": 1
       },
-      "karma-aria": {
+      "karma-radix": {
         "gecti": null,
         "not": "900 ms'de 1 adım",
         "deneme": 1
       },
       "karma-aria-el": {
+        "gecti": null,
+        "not": "900 ms'de 1 adım",
+        "deneme": 1
+      },
+      "karma-aria": {
         "gecti": null,
         "not": "900 ms'de 1 adım",
         "deneme": 1
@@ -1506,14 +1506,14 @@
         "not": "sağ, aşağı: 15 → 16 → 23; Home/End haftanın başı ve sonu; sonraki ay 2027-01-27; sınırda 2027-02-20 (en çok 2027-02-20)",
         "deneme": 1
       },
-      "aria": {
-        "gecti": true,
-        "not": "sağ, aşağı: 15 → 16 → 23; Home/End ayın başı ve sonu; sonraki ay 2027-01-31; sınırda 2027-02-20 (en çok 2027-02-20)",
-        "deneme": 1
-      },
       "karma-aria-el": {
         "gecti": true,
         "not": "sağ, aşağı: 15 → 16 → 23; Home/End haftanın başı ve sonu; sonraki ay 2027-01-27; sınırda 2027-02-20 (en çok 2027-02-20)",
+        "deneme": 1
+      },
+      "aria": {
+        "gecti": true,
+        "not": "sağ, aşağı: 15 → 16 → 23; Home/End ayın başı ve sonu; sonraki ay 2027-01-31; sınırda 2027-02-20 (en çok 2027-02-20)",
         "deneme": 1
       },
       "karma-aria": {
@@ -1528,17 +1528,17 @@
         "not": "yazınca 2027-02-03, takvimden 2027-02-04, kapandı, odak alana döndü",
         "deneme": 1
       },
+      "aria": {
+        "gecti": true,
+        "not": "yazınca 2027-02-03, takvimden 2027-02-04, kapandı, odak alana döndü",
+        "deneme": 1
+      },
       "karma-radix": {
         "gecti": true,
         "not": "yazınca 2027-02-03, takvimden 2027-02-04, kapandı, odak alana döndü",
         "deneme": 1
       },
       "karma-aria-el": {
-        "gecti": true,
-        "not": "yazınca 2027-02-03, takvimden 2027-02-04, kapandı, odak alana döndü",
-        "deneme": 1
-      },
-      "aria": {
         "gecti": true,
         "not": "yazınca 2027-02-03, takvimden 2027-02-04, kapandı, odak alana döndü",
         "deneme": 1
@@ -1560,12 +1560,12 @@
         "not": "\"1430\" → 14:30, yukarı ok → 14:31",
         "deneme": 1
       },
-      "karma-aria-el": {
+      "aria": {
         "gecti": true,
         "not": "\"1430\" → 14:30, yukarı ok → 14:31",
         "deneme": 1
       },
-      "aria": {
+      "karma-aria-el": {
         "gecti": true,
         "not": "\"1430\" → 14:30, yukarı ok → 14:31",
         "deneme": 1
@@ -1582,14 +1582,14 @@
         "not": "ekleyince 3, silince 2 etiket, odak \"Örnek 2 etiketini kaldır\", boş alanda Geri tuşu son etiketi sildi, duyuru: Örnek 3 kaldırıldı",
         "deneme": 1
       },
-      "aria": {
-        "gecti": true,
-        "not": "ekleyince 3, silince 2 etiket, odak \"Örnek 2\", boş alanda Geri tuşu son etiketi sildi, duyuru: Örnek 1×Örnek 2× | Örnek 3 kaldırıldı",
-        "deneme": 1
-      },
       "karma-radix": {
         "gecti": true,
         "not": "ekleyince 3, silince 2 etiket, odak \"Örnek 2 etiketini kaldır\", boş alanda Geri tuşu son etiketi sildi, duyuru: Örnek 3 kaldırıldı",
+        "deneme": 1
+      },
+      "aria": {
+        "gecti": true,
+        "not": "ekleyince 3, silince 2 etiket, odak \"Örnek 2\", boş alanda Geri tuşu son etiketi sildi, duyuru: Örnek 1×Örnek 2× | Örnek 3 kaldırıldı",
         "deneme": 1
       },
       "karma-aria-el": {
@@ -1614,12 +1614,12 @@
         "not": "Örnek Ç, Örnek I, Örnek İ, Örnek Z; aria-sort ascending; 4 satır seçildi",
         "deneme": 1
       },
-      "karma-aria": {
+      "aria": {
         "gecti": true,
         "not": "Örnek Ç, Örnek I, Örnek İ, Örnek Z; aria-sort ascending; 4 satır seçildi",
         "deneme": 1
       },
-      "aria": {
+      "karma-aria": {
         "gecti": true,
         "not": "Örnek Ç, Örnek I, Örnek İ, Örnek Z; aria-sort ascending; 4 satır seçildi",
         "deneme": 1
@@ -1641,9 +1641,9 @@
         "not": "canlı roller: alertdialog, alert; kısayol tuşu (F6) bildirime götürdü",
         "deneme": 1
       },
-      "karma-aria-el": {
+      "karma-radix": {
         "gecti": true,
-        "not": "canlı roller: alertdialog, alert; kısayol tuşu (F6) bildirime götürdü",
+        "not": "canlı roller: status; kısayol tuşu (F8) bildirime götürdü",
         "deneme": 1
       },
       "karma-aria": {
@@ -1651,9 +1651,9 @@
         "not": "canlı roller: alertdialog, alert; kısayol tuşu (F6) bildirime götürdü",
         "deneme": 1
       },
-      "karma-radix": {
+      "karma-aria-el": {
         "gecti": true,
-        "not": "canlı roller: status; kısayol tuşu (F8) bildirime götürdü",
+        "not": "canlı roller: alertdialog, alert; kısayol tuşu (F6) bildirime götürdü",
         "deneme": 1
       }
     },
@@ -1725,6 +1725,38 @@
   },
   "hydration": {},
   "axe": {
+    "Button": {
+      "radix": {
+        "kapali": {
+          "ihlal": [],
+          "belirsiz": []
+        }
+      },
+      "aria": {
+        "kapali": {
+          "ihlal": [],
+          "belirsiz": []
+        }
+      },
+      "karma-radix": {
+        "kapali": {
+          "ihlal": [],
+          "belirsiz": []
+        }
+      },
+      "karma-aria": {
+        "kapali": {
+          "ihlal": [],
+          "belirsiz": []
+        }
+      },
+      "karma-aria-el": {
+        "kapali": {
+          "ihlal": [],
+          "belirsiz": []
+        }
+      }
+    },
     "Accordion": {
       "radix": {
         "kapali": {
@@ -1774,219 +1806,6 @@
         "acik": {
           "ihlal": [],
           "belirsiz": []
-        }
-      }
-    },
-    "Button": {
-      "radix": {
-        "kapali": {
-          "ihlal": [],
-          "belirsiz": []
-        }
-      },
-      "aria": {
-        "kapali": {
-          "ihlal": [],
-          "belirsiz": []
-        }
-      },
-      "karma-radix": {
-        "kapali": {
-          "ihlal": [],
-          "belirsiz": []
-        }
-      },
-      "karma-aria": {
-        "kapali": {
-          "ihlal": [],
-          "belirsiz": []
-        }
-      },
-      "karma-aria-el": {
-        "kapali": {
-          "ihlal": [],
-          "belirsiz": []
-        }
-      }
-    },
-    "DatePicker": {
-      "radix": {
-        "kapali": {
-          "ihlal": [],
-          "belirsiz": [
-            {
-              "kural": "color-contrast",
-              "wcag": true,
-              "etki": "serious",
-              "ornek": "<button type=\"button\" aria-haspopup=\"dialog\" aria-expanded=\"false\" data-state=\"closed\" class=\"dugme\" aria-label=\"Tarih seç: Tarih\">▾</button>",
-              "sayi": 1
-            },
-            {
-              "kural": "label-content-name-mismatch",
-              "wcag": true,
-              "etki": "serious",
-              "ornek": "<button type=\"button\" aria-haspopup=\"dialog\" aria-expanded=\"false\" data-state=\"closed\" class=\"dugme\" aria-label=\"Tarih seç: Tarih\">▾</button>",
-              "sayi": 1
-            }
-          ]
-        },
-        "acik": {
-          "ihlal": [],
-          "belirsiz": [
-            {
-              "kural": "color-contrast",
-              "wcag": true,
-              "etki": "serious",
-              "ornek": "<button type=\"button\" aria-haspopup=\"dialog\" aria-expanded=\"true\" data-state=\"open\" class=\"dugme\" aria-label=\"Tarih seç: Tarih\" aria-controls=\"radix-_r_1_\">▾</b",
-              "sayi": 1
-            },
-            {
-              "kural": "label-content-name-mismatch",
-              "wcag": true,
-              "etki": "serious",
-              "ornek": "<button type=\"button\" aria-haspopup=\"dialog\" aria-expanded=\"true\" data-state=\"open\" class=\"dugme\" aria-label=\"Tarih seç: Tarih\" aria-controls=\"radix-_r_1_\">▾</b",
-              "sayi": 3
-            }
-          ]
-        }
-      },
-      "aria": {
-        "kapali": {
-          "ihlal": [],
-          "belirsiz": [
-            {
-              "kural": "color-contrast",
-              "wcag": true,
-              "etki": "serious",
-              "ornek": "<button id=\"react-aria4782510706...\" class=\"dugme\" data-rac=\"\" type=\"button\" tabindex=\"0\" data-react-aria-pres...=\"true\" aria-describedby=\"react-aria-descripti.",
-              "sayi": 1
-            },
-            {
-              "kural": "label-content-name-mismatch",
-              "wcag": true,
-              "etki": "serious",
-              "ornek": "<button id=\"react-aria4782510706...\" class=\"dugme\" data-rac=\"\" type=\"button\" tabindex=\"0\" data-react-aria-pres...=\"true\" aria-describedby=\"react-aria-descripti.",
-              "sayi": 1
-            }
-          ]
-        },
-        "acik": {
-          "ihlal": [],
-          "belirsiz": [
-            {
-              "kural": "label-content-name-mismatch",
-              "wcag": true,
-              "etki": "serious",
-              "ornek": "<button class=\"dugme\" data-rac=\"\" type=\"button\" tabindex=\"0\" data-react-aria-pressable=\"true\" aria-label=\"Önceki\" id=\"react-aria4782510706-_r_u_\" slot=\"previous",
-              "sayi": 2
-            }
-          ]
-        }
-      },
-      "karma-radix": {
-        "kapali": {
-          "ihlal": [],
-          "belirsiz": [
-            {
-              "kural": "color-contrast",
-              "wcag": true,
-              "etki": "serious",
-              "ornek": "<button type=\"button\" aria-haspopup=\"dialog\" aria-expanded=\"false\" data-state=\"closed\" class=\"dugme\" aria-label=\"Tarih seç: Tarih\">▾</button>",
-              "sayi": 1
-            },
-            {
-              "kural": "label-content-name-mismatch",
-              "wcag": true,
-              "etki": "serious",
-              "ornek": "<button type=\"button\" aria-haspopup=\"dialog\" aria-expanded=\"false\" data-state=\"closed\" class=\"dugme\" aria-label=\"Tarih seç: Tarih\">▾</button>",
-              "sayi": 1
-            }
-          ]
-        },
-        "acik": {
-          "ihlal": [],
-          "belirsiz": [
-            {
-              "kural": "color-contrast",
-              "wcag": true,
-              "etki": "serious",
-              "ornek": "<button type=\"button\" aria-haspopup=\"dialog\" aria-expanded=\"true\" data-state=\"open\" class=\"dugme\" aria-label=\"Tarih seç: Tarih\" aria-controls=\"radix-_r_1_\">▾</b",
-              "sayi": 1
-            },
-            {
-              "kural": "label-content-name-mismatch",
-              "wcag": true,
-              "etki": "serious",
-              "ornek": "<button type=\"button\" aria-haspopup=\"dialog\" aria-expanded=\"true\" data-state=\"open\" class=\"dugme\" aria-label=\"Tarih seç: Tarih\" aria-controls=\"radix-_r_1_\">▾</b",
-              "sayi": 3
-            }
-          ]
-        }
-      },
-      "karma-aria": {
-        "kapali": {
-          "ihlal": [],
-          "belirsiz": [
-            {
-              "kural": "color-contrast",
-              "wcag": true,
-              "etki": "serious",
-              "ornek": "<button id=\"react-aria8711949661...\" class=\"dugme\" data-rac=\"\" type=\"button\" tabindex=\"0\" data-react-aria-pres...=\"true\" aria-describedby=\"react-aria-descripti.",
-              "sayi": 1
-            },
-            {
-              "kural": "label-content-name-mismatch",
-              "wcag": true,
-              "etki": "serious",
-              "ornek": "<button id=\"react-aria8711949661...\" class=\"dugme\" data-rac=\"\" type=\"button\" tabindex=\"0\" data-react-aria-pres...=\"true\" aria-describedby=\"react-aria-descripti.",
-              "sayi": 1
-            }
-          ]
-        },
-        "acik": {
-          "ihlal": [],
-          "belirsiz": [
-            {
-              "kural": "label-content-name-mismatch",
-              "wcag": true,
-              "etki": "serious",
-              "ornek": "<button class=\"dugme\" data-rac=\"\" type=\"button\" tabindex=\"0\" data-react-aria-pressable=\"true\" aria-label=\"Önceki\" id=\"react-aria8711949661-_r_u_\" slot=\"previous",
-              "sayi": 2
-            }
-          ]
-        }
-      },
-      "karma-aria-el": {
-        "kapali": {
-          "ihlal": [],
-          "belirsiz": [
-            {
-              "kural": "color-contrast",
-              "wcag": true,
-              "etki": "serious",
-              "ornek": "<button type=\"button\" class=\"dugme\" aria-label=\"Tarih seç: Tarih\" aria-expanded=\"false\" aria-haspopup=\"dialog\">▾</button>",
-              "sayi": 1
-            },
-            {
-              "kural": "label-content-name-mismatch",
-              "wcag": true,
-              "etki": "serious",
-              "ornek": "<button type=\"button\" class=\"dugme\" aria-label=\"Tarih seç: Tarih\" aria-expanded=\"false\" aria-haspopup=\"dialog\">▾</button>",
-              "sayi": 1
-            }
-          ]
-        },
-        "acik": {
-          "ihlal": [],
-          "belirsiz": [
-            {
-              "kural": "label-content-name-mismatch",
-              "wcag": true,
-              "etki": "serious",
-              "ornek": "<button type=\"button\" class=\"dugme\" aria-label=\"Önceki ay\">‹</button>",
-              "sayi": 2
-            }
-          ]
         }
       }
     },
@@ -2133,6 +1952,291 @@
         }
       }
     },
+    "Calendar": {
+      "radix": {
+        "kapali": {
+          "ihlal": [],
+          "belirsiz": [
+            {
+              "kural": "label-content-name-mismatch",
+              "wcag": true,
+              "etki": "serious",
+              "ornek": "<button type=\"button\" class=\"dugme\" aria-label=\"Önceki ay\">‹</button>",
+              "sayi": 2
+            }
+          ]
+        }
+      },
+      "aria": {
+        "kapali": {
+          "ihlal": [],
+          "belirsiz": [
+            {
+              "kural": "label-content-name-mismatch",
+              "wcag": true,
+              "etki": "serious",
+              "ornek": "<button class=\"dugme\" data-rac=\"\" type=\"button\" tabindex=\"0\" data-react-aria-pressable=\"true\" aria-label=\"Önceki\" id=\"react-aria3853180014-_r_2_\" slot=\"previous",
+              "sayi": 2
+            }
+          ]
+        }
+      },
+      "karma-radix": {
+        "kapali": {
+          "ihlal": [],
+          "belirsiz": [
+            {
+              "kural": "label-content-name-mismatch",
+              "wcag": true,
+              "etki": "serious",
+              "ornek": "<button type=\"button\" class=\"dugme\" aria-label=\"Önceki ay\">‹</button>",
+              "sayi": 2
+            }
+          ]
+        }
+      },
+      "karma-aria": {
+        "kapali": {
+          "ihlal": [],
+          "belirsiz": [
+            {
+              "kural": "label-content-name-mismatch",
+              "wcag": true,
+              "etki": "serious",
+              "ornek": "<button class=\"dugme\" data-rac=\"\" type=\"button\" tabindex=\"0\" data-react-aria-pressable=\"true\" aria-label=\"Önceki\" id=\"react-aria2689520305-_r_2_\" slot=\"previous",
+              "sayi": 2
+            }
+          ]
+        }
+      },
+      "karma-aria-el": {
+        "kapali": {
+          "ihlal": [],
+          "belirsiz": [
+            {
+              "kural": "label-content-name-mismatch",
+              "wcag": true,
+              "etki": "serious",
+              "ornek": "<button type=\"button\" class=\"dugme\" aria-label=\"Önceki ay\">‹</button>",
+              "sayi": 2
+            }
+          ]
+        }
+      }
+    },
+    "CheckboxGroup": {
+      "radix": {
+        "kapali": {
+          "ihlal": [],
+          "belirsiz": []
+        }
+      },
+      "aria": {
+        "kapali": {
+          "ihlal": [],
+          "belirsiz": []
+        }
+      },
+      "karma-radix": {
+        "kapali": {
+          "ihlal": [],
+          "belirsiz": []
+        }
+      },
+      "karma-aria": {
+        "kapali": {
+          "ihlal": [],
+          "belirsiz": []
+        }
+      },
+      "karma-aria-el": {
+        "kapali": {
+          "ihlal": [],
+          "belirsiz": []
+        }
+      }
+    },
+    "DatePicker": {
+      "radix": {
+        "kapali": {
+          "ihlal": [],
+          "belirsiz": [
+            {
+              "kural": "color-contrast",
+              "wcag": true,
+              "etki": "serious",
+              "ornek": "<button type=\"button\" aria-haspopup=\"dialog\" aria-expanded=\"false\" data-state=\"closed\" class=\"dugme\" aria-label=\"Tarih seç: Tarih\">▾</button>",
+              "sayi": 1
+            },
+            {
+              "kural": "label-content-name-mismatch",
+              "wcag": true,
+              "etki": "serious",
+              "ornek": "<button type=\"button\" aria-haspopup=\"dialog\" aria-expanded=\"false\" data-state=\"closed\" class=\"dugme\" aria-label=\"Tarih seç: Tarih\">▾</button>",
+              "sayi": 1
+            }
+          ]
+        },
+        "acik": {
+          "ihlal": [],
+          "belirsiz": [
+            {
+              "kural": "color-contrast",
+              "wcag": true,
+              "etki": "serious",
+              "ornek": "<button type=\"button\" aria-haspopup=\"dialog\" aria-expanded=\"true\" data-state=\"open\" class=\"dugme\" aria-label=\"Tarih seç: Tarih\" aria-controls=\"radix-_r_1_\">▾</b",
+              "sayi": 1
+            },
+            {
+              "kural": "label-content-name-mismatch",
+              "wcag": true,
+              "etki": "serious",
+              "ornek": "<button type=\"button\" aria-haspopup=\"dialog\" aria-expanded=\"true\" data-state=\"open\" class=\"dugme\" aria-label=\"Tarih seç: Tarih\" aria-controls=\"radix-_r_1_\">▾</b",
+              "sayi": 3
+            }
+          ]
+        }
+      },
+      "aria": {
+        "kapali": {
+          "ihlal": [],
+          "belirsiz": [
+            {
+              "kural": "color-contrast",
+              "wcag": true,
+              "etki": "serious",
+              "ornek": "<button id=\"react-aria2088623034...\" class=\"dugme\" data-rac=\"\" type=\"button\" tabindex=\"0\" data-react-aria-pres...=\"true\" aria-describedby=\"react-aria-descripti.",
+              "sayi": 1
+            },
+            {
+              "kural": "label-content-name-mismatch",
+              "wcag": true,
+              "etki": "serious",
+              "ornek": "<button id=\"react-aria2088623034...\" class=\"dugme\" data-rac=\"\" type=\"button\" tabindex=\"0\" data-react-aria-pres...=\"true\" aria-describedby=\"react-aria-descripti.",
+              "sayi": 1
+            }
+          ]
+        },
+        "acik": {
+          "ihlal": [],
+          "belirsiz": [
+            {
+              "kural": "label-content-name-mismatch",
+              "wcag": true,
+              "etki": "serious",
+              "ornek": "<button class=\"dugme\" data-rac=\"\" type=\"button\" tabindex=\"0\" data-react-aria-pressable=\"true\" aria-label=\"Önceki\" id=\"react-aria2088623034-_r_u_\" slot=\"previous",
+              "sayi": 2
+            }
+          ]
+        }
+      },
+      "karma-radix": {
+        "kapali": {
+          "ihlal": [],
+          "belirsiz": [
+            {
+              "kural": "color-contrast",
+              "wcag": true,
+              "etki": "serious",
+              "ornek": "<button type=\"button\" aria-haspopup=\"dialog\" aria-expanded=\"false\" data-state=\"closed\" class=\"dugme\" aria-label=\"Tarih seç: Tarih\">▾</button>",
+              "sayi": 1
+            },
+            {
+              "kural": "label-content-name-mismatch",
+              "wcag": true,
+              "etki": "serious",
+              "ornek": "<button type=\"button\" aria-haspopup=\"dialog\" aria-expanded=\"false\" data-state=\"closed\" class=\"dugme\" aria-label=\"Tarih seç: Tarih\">▾</button>",
+              "sayi": 1
+            }
+          ]
+        },
+        "acik": {
+          "ihlal": [],
+          "belirsiz": [
+            {
+              "kural": "color-contrast",
+              "wcag": true,
+              "etki": "serious",
+              "ornek": "<button type=\"button\" aria-haspopup=\"dialog\" aria-expanded=\"true\" data-state=\"open\" class=\"dugme\" aria-label=\"Tarih seç: Tarih\" aria-controls=\"radix-_r_1_\">▾</b",
+              "sayi": 1
+            },
+            {
+              "kural": "label-content-name-mismatch",
+              "wcag": true,
+              "etki": "serious",
+              "ornek": "<button type=\"button\" aria-haspopup=\"dialog\" aria-expanded=\"true\" data-state=\"open\" class=\"dugme\" aria-label=\"Tarih seç: Tarih\" aria-controls=\"radix-_r_1_\">▾</b",
+              "sayi": 3
+            }
+          ]
+        }
+      },
+      "karma-aria": {
+        "kapali": {
+          "ihlal": [],
+          "belirsiz": [
+            {
+              "kural": "color-contrast",
+              "wcag": true,
+              "etki": "serious",
+              "ornek": "<button id=\"react-aria2633991622...\" class=\"dugme\" data-rac=\"\" type=\"button\" tabindex=\"0\" data-react-aria-pres...=\"true\" aria-describedby=\"react-aria-descripti.",
+              "sayi": 1
+            },
+            {
+              "kural": "label-content-name-mismatch",
+              "wcag": true,
+              "etki": "serious",
+              "ornek": "<button id=\"react-aria2633991622...\" class=\"dugme\" data-rac=\"\" type=\"button\" tabindex=\"0\" data-react-aria-pres...=\"true\" aria-describedby=\"react-aria-descripti.",
+              "sayi": 1
+            }
+          ]
+        },
+        "acik": {
+          "ihlal": [],
+          "belirsiz": [
+            {
+              "kural": "label-content-name-mismatch",
+              "wcag": true,
+              "etki": "serious",
+              "ornek": "<button class=\"dugme\" data-rac=\"\" type=\"button\" tabindex=\"0\" data-react-aria-pressable=\"true\" aria-label=\"Önceki\" id=\"react-aria2633991622-_r_u_\" slot=\"previous",
+              "sayi": 2
+            }
+          ]
+        }
+      },
+      "karma-aria-el": {
+        "kapali": {
+          "ihlal": [],
+          "belirsiz": [
+            {
+              "kural": "color-contrast",
+              "wcag": true,
+              "etki": "serious",
+              "ornek": "<button type=\"button\" class=\"dugme\" aria-label=\"Tarih seç: Tarih\" aria-expanded=\"false\" aria-haspopup=\"dialog\">▾</button>",
+              "sayi": 1
+            },
+            {
+              "kural": "label-content-name-mismatch",
+              "wcag": true,
+              "etki": "serious",
+              "ornek": "<button type=\"button\" class=\"dugme\" aria-label=\"Tarih seç: Tarih\" aria-expanded=\"false\" aria-haspopup=\"dialog\">▾</button>",
+              "sayi": 1
+            }
+          ]
+        },
+        "acik": {
+          "ihlal": [],
+          "belirsiz": [
+            {
+              "kural": "label-content-name-mismatch",
+              "wcag": true,
+              "etki": "serious",
+              "ornek": "<button type=\"button\" class=\"dugme\" aria-label=\"Önceki ay\">‹</button>",
+              "sayi": 2
+            }
+          ]
+        }
+      }
+    },
     "Combobox": {
       "radix": {
         "kapali": {
@@ -2190,14 +2294,14 @@
               "kural": "color-contrast",
               "wcag": true,
               "etki": "serious",
-              "ornek": "<button id=\"react-aria3053077647-_r_0_\" class=\"dugme\" data-rac=\"\" type=\"button\" tabindex=\"-1\" data-react-aria-pressable=\"true\" aria-label=\"Önerileri göster\" ari",
+              "ornek": "<button id=\"react-aria4217549589-_r_0_\" class=\"dugme\" data-rac=\"\" type=\"button\" tabindex=\"-1\" data-react-aria-pressable=\"true\" aria-label=\"Önerileri göster\" ari",
               "sayi": 1
             },
             {
               "kural": "label-content-name-mismatch",
               "wcag": true,
               "etki": "serious",
-              "ornek": "<button id=\"react-aria3053077647-_r_0_\" class=\"dugme\" data-rac=\"\" type=\"button\" tabindex=\"-1\" data-react-aria-pressable=\"true\" aria-label=\"Önerileri göster\" ari",
+              "ornek": "<button id=\"react-aria4217549589-_r_0_\" class=\"dugme\" data-rac=\"\" type=\"button\" tabindex=\"-1\" data-react-aria-pressable=\"true\" aria-label=\"Önerileri göster\" ari",
               "sayi": 1
             }
           ]
@@ -2222,7 +2326,7 @@
               "kural": "region",
               "wcag": false,
               "etki": "moderate",
-              "ornek": "<div id=\"react-aria3053077647...\" class=\"react-aria-ListBox\" data-rac=\"\" aria-labelledby=\"react-aria3053077647...\" aria-label=\"Öneriler\" role=\"listbox\" aria-ori",
+              "ornek": "<div id=\"react-aria4217549589...\" class=\"react-aria-ListBox\" data-rac=\"\" aria-labelledby=\"react-aria4217549589...\" aria-label=\"Öneriler\" role=\"listbox\" aria-ori",
               "sayi": 1
             }
           ],
@@ -2231,7 +2335,7 @@
               "kural": "color-contrast",
               "wcag": true,
               "etki": "serious",
-              "ornek": "<button id=\"react-aria3053077647...\" class=\"dugme\" data-rac=\"\" type=\"button\" tabindex=\"-1\" data-react-aria-pres...=\"true\" aria-label=\"Önerileri göster\" aria-lab",
+              "ornek": "<button id=\"react-aria4217549589...\" class=\"dugme\" data-rac=\"\" type=\"button\" tabindex=\"-1\" data-react-aria-pres...=\"true\" aria-label=\"Önerileri göster\" aria-lab",
               "sayi": 2
             }
           ]
@@ -2293,14 +2397,14 @@
               "kural": "color-contrast",
               "wcag": true,
               "etki": "serious",
-              "ornek": "<button id=\"react-aria7106607332-_r_0_\" class=\"dugme\" data-rac=\"\" type=\"button\" tabindex=\"-1\" data-react-aria-pressable=\"true\" aria-label=\"Önerileri göster\" ari",
+              "ornek": "<button id=\"react-aria2129222007-_r_0_\" class=\"dugme\" data-rac=\"\" type=\"button\" tabindex=\"-1\" data-react-aria-pressable=\"true\" aria-label=\"Önerileri göster\" ari",
               "sayi": 1
             },
             {
               "kural": "label-content-name-mismatch",
               "wcag": true,
               "etki": "serious",
-              "ornek": "<button id=\"react-aria7106607332-_r_0_\" class=\"dugme\" data-rac=\"\" type=\"button\" tabindex=\"-1\" data-react-aria-pressable=\"true\" aria-label=\"Önerileri göster\" ari",
+              "ornek": "<button id=\"react-aria2129222007-_r_0_\" class=\"dugme\" data-rac=\"\" type=\"button\" tabindex=\"-1\" data-react-aria-pressable=\"true\" aria-label=\"Önerileri göster\" ari",
               "sayi": 1
             }
           ]
@@ -2318,7 +2422,7 @@
               "kural": "region",
               "wcag": false,
               "etki": "moderate",
-              "ornek": "<div id=\"react-aria7106607332...\" class=\"react-aria-ListBox\" data-rac=\"\" aria-labelledby=\"react-aria7106607332...\" aria-label=\"Öneriler\" role=\"listbox\" aria-ori",
+              "ornek": "<div id=\"react-aria2129222007...\" class=\"react-aria-ListBox\" data-rac=\"\" aria-labelledby=\"react-aria2129222007...\" aria-label=\"Öneriler\" role=\"listbox\" aria-ori",
               "sayi": 1
             }
           ],
@@ -2369,110 +2473,6 @@
               "etki": "serious",
               "ornek": "<button type=\"button\" class=\"dugme\" tabindex=\"-1\" aria-label=\"Listeyi aç: Şehir\">▾</button>",
               "sayi": 1
-            }
-          ]
-        }
-      }
-    },
-    "CheckboxGroup": {
-      "radix": {
-        "kapali": {
-          "ihlal": [],
-          "belirsiz": []
-        }
-      },
-      "aria": {
-        "kapali": {
-          "ihlal": [],
-          "belirsiz": []
-        }
-      },
-      "karma-radix": {
-        "kapali": {
-          "ihlal": [],
-          "belirsiz": []
-        }
-      },
-      "karma-aria": {
-        "kapali": {
-          "ihlal": [],
-          "belirsiz": []
-        }
-      },
-      "karma-aria-el": {
-        "kapali": {
-          "ihlal": [],
-          "belirsiz": []
-        }
-      }
-    },
-    "Calendar": {
-      "radix": {
-        "kapali": {
-          "ihlal": [],
-          "belirsiz": [
-            {
-              "kural": "label-content-name-mismatch",
-              "wcag": true,
-              "etki": "serious",
-              "ornek": "<button type=\"button\" class=\"dugme\" aria-label=\"Önceki ay\">‹</button>",
-              "sayi": 2
-            }
-          ]
-        }
-      },
-      "aria": {
-        "kapali": {
-          "ihlal": [],
-          "belirsiz": [
-            {
-              "kural": "label-content-name-mismatch",
-              "wcag": true,
-              "etki": "serious",
-              "ornek": "<button class=\"dugme\" data-rac=\"\" type=\"button\" tabindex=\"0\" data-react-aria-pressable=\"true\" aria-label=\"Önceki\" id=\"react-aria7370507728-_r_2_\" slot=\"previous",
-              "sayi": 2
-            }
-          ]
-        }
-      },
-      "karma-radix": {
-        "kapali": {
-          "ihlal": [],
-          "belirsiz": [
-            {
-              "kural": "label-content-name-mismatch",
-              "wcag": true,
-              "etki": "serious",
-              "ornek": "<button type=\"button\" class=\"dugme\" aria-label=\"Önceki ay\">‹</button>",
-              "sayi": 2
-            }
-          ]
-        }
-      },
-      "karma-aria": {
-        "kapali": {
-          "ihlal": [],
-          "belirsiz": [
-            {
-              "kural": "label-content-name-mismatch",
-              "wcag": true,
-              "etki": "serious",
-              "ornek": "<button class=\"dugme\" data-rac=\"\" type=\"button\" tabindex=\"0\" data-react-aria-pressable=\"true\" aria-label=\"Önceki\" id=\"react-aria874274719-_r_2_\" slot=\"previous\"",
-              "sayi": 2
-            }
-          ]
-        }
-      },
-      "karma-aria-el": {
-        "kapali": {
-          "ihlal": [],
-          "belirsiz": [
-            {
-              "kural": "label-content-name-mismatch",
-              "wcag": true,
-              "etki": "serious",
-              "ornek": "<button type=\"button\" class=\"dugme\" aria-label=\"Önceki ay\">‹</button>",
-              "sayi": 2
             }
           ]
         }
@@ -2681,6 +2681,78 @@
         }
       }
     },
+    "IconButton": {
+      "radix": {
+        "kapali": {
+          "ihlal": [],
+          "belirsiz": [
+            {
+              "kural": "label-content-name-mismatch",
+              "wcag": true,
+              "etki": "serious",
+              "ornek": "<button aria-label=\"Devam et\" type=\"button\" class=\"dugme\"><span aria-hidden=\"true\">▶</span></button>",
+              "sayi": 1
+            }
+          ]
+        }
+      },
+      "aria": {
+        "kapali": {
+          "ihlal": [],
+          "belirsiz": [
+            {
+              "kural": "label-content-name-mismatch",
+              "wcag": true,
+              "etki": "serious",
+              "ornek": "<button class=\"dugme\" data-rac=\"\" type=\"button\" tabindex=\"0\" data-react-aria-pressable=\"true\" aria-label=\"Devam et\" id=\"react-aria7566969556-_r_0_\"><span aria-h",
+              "sayi": 1
+            }
+          ]
+        }
+      },
+      "karma-radix": {
+        "kapali": {
+          "ihlal": [],
+          "belirsiz": [
+            {
+              "kural": "label-content-name-mismatch",
+              "wcag": true,
+              "etki": "serious",
+              "ornek": "<button aria-label=\"Devam et\" type=\"button\" class=\"dugme\"><span aria-hidden=\"true\">▶</span></button>",
+              "sayi": 1
+            }
+          ]
+        }
+      },
+      "karma-aria": {
+        "kapali": {
+          "ihlal": [],
+          "belirsiz": [
+            {
+              "kural": "label-content-name-mismatch",
+              "wcag": true,
+              "etki": "serious",
+              "ornek": "<button aria-label=\"Devam et\" type=\"button\" class=\"dugme\"><span aria-hidden=\"true\">▶</span></button>",
+              "sayi": 1
+            }
+          ]
+        }
+      },
+      "karma-aria-el": {
+        "kapali": {
+          "ihlal": [],
+          "belirsiz": [
+            {
+              "kural": "label-content-name-mismatch",
+              "wcag": true,
+              "etki": "serious",
+              "ornek": "<button aria-label=\"Devam et\" type=\"button\" class=\"dugme\"><span aria-hidden=\"true\">▶</span></button>",
+              "sayi": 1
+            }
+          ]
+        }
+      }
+    },
     "NumberInput": {
       "radix": {
         "kapali": {
@@ -2711,14 +2783,14 @@
               "kural": "color-contrast",
               "wcag": true,
               "etki": "serious",
-              "ornek": "<button id=\"react-aria2630734151-_r_7_\" class=\"dugme\" data-rac=\"\" type=\"button\" tabindex=\"-1\" data-react-aria-pressable=\"true\" aria-label=\"azalt\" aria-labelledb",
+              "ornek": "<button id=\"react-aria8917005664-_r_7_\" class=\"dugme\" data-rac=\"\" type=\"button\" tabindex=\"-1\" data-react-aria-pressable=\"true\" aria-label=\"azalt\" aria-labelledb",
               "sayi": 1
             },
             {
               "kural": "label-content-name-mismatch",
               "wcag": true,
               "etki": "serious",
-              "ornek": "<button id=\"react-aria2630734151-_r_7_\" class=\"dugme\" data-rac=\"\" type=\"button\" tabindex=\"-1\" data-react-aria-pressable=\"true\" aria-label=\"azalt\" aria-labelledb",
+              "ornek": "<button id=\"react-aria8917005664-_r_7_\" class=\"dugme\" data-rac=\"\" type=\"button\" tabindex=\"-1\" data-react-aria-pressable=\"true\" aria-label=\"azalt\" aria-labelledb",
               "sayi": 2
             }
           ]
@@ -2788,30 +2860,38 @@
         }
       }
     },
-    "IconButton": {
+    "Popover": {
       "radix": {
         "kapali": {
           "ihlal": [],
-          "belirsiz": [
-            {
-              "kural": "label-content-name-mismatch",
-              "wcag": true,
-              "etki": "serious",
-              "ornek": "<button aria-label=\"Devam et\" type=\"button\" class=\"dugme\"><span aria-hidden=\"true\">▶</span></button>",
-              "sayi": 1
-            }
-          ]
+          "belirsiz": []
+        },
+        "acik": {
+          "ihlal": [],
+          "belirsiz": []
         }
       },
       "aria": {
         "kapali": {
           "ihlal": [],
+          "belirsiz": []
+        },
+        "acik": {
+          "ihlal": [
+            {
+              "kural": "region",
+              "wcag": false,
+              "etki": "moderate",
+              "ornek": "<div style=\"display: contents;\">",
+              "sayi": 1
+            }
+          ],
           "belirsiz": [
             {
-              "kural": "label-content-name-mismatch",
+              "kural": "aria-prohibited-attr",
               "wcag": true,
               "etki": "serious",
-              "ornek": "<button class=\"dugme\" data-rac=\"\" type=\"button\" tabindex=\"0\" data-react-aria-pressable=\"true\" aria-label=\"Devam et\" id=\"react-aria2412067440-_r_0_\"><span aria-h",
+              "ornek": "<div dir=\"ltr\" class=\"katman\" data-rac=\"\" aria-labelledby=\"react-aria6324284909...\" data-trigger=\"DialogTrigger\" style=\"position: absolute; ...\" data-placement=",
               "sayi": 1
             }
           ]
@@ -2820,26 +2900,34 @@
       "karma-radix": {
         "kapali": {
           "ihlal": [],
-          "belirsiz": [
-            {
-              "kural": "label-content-name-mismatch",
-              "wcag": true,
-              "etki": "serious",
-              "ornek": "<button aria-label=\"Devam et\" type=\"button\" class=\"dugme\"><span aria-hidden=\"true\">▶</span></button>",
-              "sayi": 1
-            }
-          ]
+          "belirsiz": []
+        },
+        "acik": {
+          "ihlal": [],
+          "belirsiz": []
         }
       },
       "karma-aria": {
         "kapali": {
           "ihlal": [],
+          "belirsiz": []
+        },
+        "acik": {
+          "ihlal": [
+            {
+              "kural": "region",
+              "wcag": false,
+              "etki": "moderate",
+              "ornek": "<div style=\"display: contents;\">",
+              "sayi": 1
+            }
+          ],
           "belirsiz": [
             {
-              "kural": "label-content-name-mismatch",
+              "kural": "aria-prohibited-attr",
               "wcag": true,
               "etki": "serious",
-              "ornek": "<button aria-label=\"Devam et\" type=\"button\" class=\"dugme\"><span aria-hidden=\"true\">▶</span></button>",
+              "ornek": "<div dir=\"ltr\" class=\"katman\" data-rac=\"\" aria-labelledby=\"react-aria5546944300...\" data-trigger=\"DialogTrigger\" style=\"position: absolute; ...\" data-placement=",
               "sayi": 1
             }
           ]
@@ -2848,12 +2936,24 @@
       "karma-aria-el": {
         "kapali": {
           "ihlal": [],
+          "belirsiz": []
+        },
+        "acik": {
+          "ihlal": [
+            {
+              "kural": "region",
+              "wcag": false,
+              "etki": "moderate",
+              "ornek": "<div style=\"display: contents;\">",
+              "sayi": 1
+            }
+          ],
           "belirsiz": [
             {
-              "kural": "label-content-name-mismatch",
+              "kural": "aria-prohibited-attr",
               "wcag": true,
               "etki": "serious",
-              "ornek": "<button aria-label=\"Devam et\" type=\"button\" class=\"dugme\"><span aria-hidden=\"true\">▶</span></button>",
+              "ornek": "<div dir=\"ltr\" class=\"katman\" data-rac=\"\" aria-labelledby=\"react-aria3720515594...\" data-trigger=\"DialogTrigger\" style=\"position: absolute; ...\" data-placement=",
               "sayi": 1
             }
           ]
@@ -2892,139 +2992,7 @@
         }
       }
     },
-    "Popover": {
-      "radix": {
-        "kapali": {
-          "ihlal": [],
-          "belirsiz": []
-        },
-        "acik": {
-          "ihlal": [],
-          "belirsiz": []
-        }
-      },
-      "aria": {
-        "kapali": {
-          "ihlal": [],
-          "belirsiz": []
-        },
-        "acik": {
-          "ihlal": [
-            {
-              "kural": "region",
-              "wcag": false,
-              "etki": "moderate",
-              "ornek": "<div style=\"display: contents;\">",
-              "sayi": 1
-            }
-          ],
-          "belirsiz": [
-            {
-              "kural": "aria-prohibited-attr",
-              "wcag": true,
-              "etki": "serious",
-              "ornek": "<div dir=\"ltr\" class=\"katman\" data-rac=\"\" aria-labelledby=\"react-aria6883537204...\" data-trigger=\"DialogTrigger\" style=\"position: absolute; ...\" data-placement=",
-              "sayi": 1
-            }
-          ]
-        }
-      },
-      "karma-radix": {
-        "kapali": {
-          "ihlal": [],
-          "belirsiz": []
-        },
-        "acik": {
-          "ihlal": [],
-          "belirsiz": []
-        }
-      },
-      "karma-aria": {
-        "kapali": {
-          "ihlal": [],
-          "belirsiz": []
-        },
-        "acik": {
-          "ihlal": [
-            {
-              "kural": "region",
-              "wcag": false,
-              "etki": "moderate",
-              "ornek": "<div style=\"display: contents;\">",
-              "sayi": 1
-            }
-          ],
-          "belirsiz": [
-            {
-              "kural": "aria-prohibited-attr",
-              "wcag": true,
-              "etki": "serious",
-              "ornek": "<div dir=\"ltr\" class=\"katman\" data-rac=\"\" aria-labelledby=\"react-aria1728296893...\" data-trigger=\"DialogTrigger\" style=\"position: absolute; ...\" data-placement=",
-              "sayi": 1
-            }
-          ]
-        }
-      },
-      "karma-aria-el": {
-        "kapali": {
-          "ihlal": [],
-          "belirsiz": []
-        },
-        "acik": {
-          "ihlal": [
-            {
-              "kural": "region",
-              "wcag": false,
-              "etki": "moderate",
-              "ornek": "<div style=\"display: contents;\">",
-              "sayi": 1
-            }
-          ],
-          "belirsiz": [
-            {
-              "kural": "aria-prohibited-attr",
-              "wcag": true,
-              "etki": "serious",
-              "ornek": "<div dir=\"ltr\" class=\"katman\" data-rac=\"\" aria-labelledby=\"react-aria2141142644...\" data-trigger=\"DialogTrigger\" style=\"position: absolute; ...\" data-placement=",
-              "sayi": 1
-            }
-          ]
-        }
-      }
-    },
     "RadioGroup": {
-      "radix": {
-        "kapali": {
-          "ihlal": [],
-          "belirsiz": []
-        }
-      },
-      "aria": {
-        "kapali": {
-          "ihlal": [],
-          "belirsiz": []
-        }
-      },
-      "karma-radix": {
-        "kapali": {
-          "ihlal": [],
-          "belirsiz": []
-        }
-      },
-      "karma-aria": {
-        "kapali": {
-          "ihlal": [],
-          "belirsiz": []
-        }
-      },
-      "karma-aria-el": {
-        "kapali": {
-          "ihlal": [],
-          "belirsiz": []
-        }
-      }
-    },
-    "SegmentedControl": {
       "radix": {
         "kapali": {
           "ihlal": [],
@@ -3104,31 +3072,15 @@
         }
       }
     },
-    "Sheet": {
+    "SegmentedControl": {
       "radix": {
         "kapali": {
           "ihlal": [],
           "belirsiz": []
-        },
-        "acik": {
-          "ihlal": [],
-          "belirsiz": [
-            {
-              "kural": "aria-hidden-focus",
-              "wcag": true,
-              "etki": "serious",
-              "ornek": "<span data-radix-focus-guard=\"\" tabindex=\"0\" style=\"outline: none; opacity: 0; position: fixed; pointer-events: none;\" data-aria-hidden=\"true\" aria-hidden=\"true",
-              "sayi": 3
-            }
-          ]
         }
       },
       "aria": {
         "kapali": {
-          "ihlal": [],
-          "belirsiz": []
-        },
-        "acik": {
           "ihlal": [],
           "belirsiz": []
         }
@@ -3137,28 +3089,16 @@
         "kapali": {
           "ihlal": [],
           "belirsiz": []
-        },
-        "acik": {
-          "ihlal": [],
-          "belirsiz": []
         }
       },
       "karma-aria": {
         "kapali": {
           "ihlal": [],
           "belirsiz": []
-        },
-        "acik": {
-          "ihlal": [],
-          "belirsiz": []
         }
       },
       "karma-aria-el": {
         "kapali": {
-          "ihlal": [],
-          "belirsiz": []
-        },
-        "acik": {
           "ihlal": [],
           "belirsiz": []
         }
@@ -3275,6 +3215,66 @@
         }
       }
     },
+    "Sheet": {
+      "radix": {
+        "kapali": {
+          "ihlal": [],
+          "belirsiz": []
+        },
+        "acik": {
+          "ihlal": [],
+          "belirsiz": [
+            {
+              "kural": "aria-hidden-focus",
+              "wcag": true,
+              "etki": "serious",
+              "ornek": "<span data-radix-focus-guard=\"\" tabindex=\"0\" style=\"outline: none; opacity: 0; position: fixed; pointer-events: none;\" data-aria-hidden=\"true\" aria-hidden=\"true",
+              "sayi": 3
+            }
+          ]
+        }
+      },
+      "aria": {
+        "kapali": {
+          "ihlal": [],
+          "belirsiz": []
+        },
+        "acik": {
+          "ihlal": [],
+          "belirsiz": []
+        }
+      },
+      "karma-radix": {
+        "kapali": {
+          "ihlal": [],
+          "belirsiz": []
+        },
+        "acik": {
+          "ihlal": [],
+          "belirsiz": []
+        }
+      },
+      "karma-aria": {
+        "kapali": {
+          "ihlal": [],
+          "belirsiz": []
+        },
+        "acik": {
+          "ihlal": [],
+          "belirsiz": []
+        }
+      },
+      "karma-aria-el": {
+        "kapali": {
+          "ihlal": [],
+          "belirsiz": []
+        },
+        "acik": {
+          "ihlal": [],
+          "belirsiz": []
+        }
+      }
+    },
     "Slider": {
       "radix": {
         "kapali": {
@@ -3339,7 +3339,7 @@
         }
       }
     },
-    "Tabs": {
+    "Table": {
       "radix": {
         "kapali": {
           "ihlal": [],
@@ -3371,7 +3371,7 @@
         }
       }
     },
-    "Table": {
+    "Tabs": {
       "radix": {
         "kapali": {
           "ihlal": [],
@@ -3458,7 +3458,7 @@
               "kural": "label-content-name-mismatch",
               "wcag": true,
               "etki": "serious",
-              "ornek": "<button id=\"react-aria8286617721-_r_c_\" class=\"dugme\" data-rac=\"\" type=\"button\" tabindex=\"0\" data-react-aria-pressable=\"true\" aria-label=\"Kaldır\" aria-labelledb",
+              "ornek": "<button id=\"react-aria3947049015-_r_c_\" class=\"dugme\" data-rac=\"\" type=\"button\" tabindex=\"0\" data-react-aria-pressable=\"true\" aria-label=\"Kaldır\" aria-labelledb",
               "sayi": 2
             }
           ]
@@ -3486,7 +3486,7 @@
               "kural": "label-content-name-mismatch",
               "wcag": true,
               "etki": "serious",
-              "ornek": "<button id=\"react-aria4160741134-_r_c_\" class=\"dugme\" data-rac=\"\" type=\"button\" tabindex=\"0\" data-react-aria-pressable=\"true\" aria-label=\"Kaldır\" aria-labelledb",
+              "ornek": "<button id=\"react-aria3829956220-_r_c_\" class=\"dugme\" data-rac=\"\" type=\"button\" tabindex=\"0\" data-react-aria-pressable=\"true\" aria-label=\"Kaldır\" aria-labelledb",
               "sayi": 2
             }
           ]
@@ -3504,38 +3504,6 @@
               "sayi": 2
             }
           ]
-        }
-      }
-    },
-    "TimePicker": {
-      "radix": {
-        "kapali": {
-          "ihlal": [],
-          "belirsiz": []
-        }
-      },
-      "aria": {
-        "kapali": {
-          "ihlal": [],
-          "belirsiz": []
-        }
-      },
-      "karma-radix": {
-        "kapali": {
-          "ihlal": [],
-          "belirsiz": []
-        }
-      },
-      "karma-aria": {
-        "kapali": {
-          "ihlal": [],
-          "belirsiz": []
-        }
-      },
-      "karma-aria-el": {
-        "kapali": {
-          "ihlal": [],
-          "belirsiz": []
         }
       }
     },
@@ -3570,7 +3538,7 @@
               "kural": "label-content-name-mismatch",
               "wcag": true,
               "etki": "serious",
-              "ornek": "<button class=\"dugme\" data-rac=\"\" type=\"button\" tabindex=\"0\" data-react-aria-pressable=\"true\" aria-label=\"Kapat\" id=\"react-aria8326886544-_r_4_\" slot=\"close\">×<",
+              "ornek": "<button class=\"dugme\" data-rac=\"\" type=\"button\" tabindex=\"0\" data-react-aria-pressable=\"true\" aria-label=\"Kapat\" id=\"react-aria8468965463-_r_4_\" slot=\"close\">×<",
               "sayi": 1
             }
           ]
@@ -3606,7 +3574,7 @@
               "kural": "label-content-name-mismatch",
               "wcag": true,
               "etki": "serious",
-              "ornek": "<button class=\"dugme\" data-rac=\"\" type=\"button\" tabindex=\"0\" data-react-aria-pressable=\"true\" aria-label=\"Kapat\" id=\"react-aria5861304912-_r_2_\" slot=\"close\">×<",
+              "ornek": "<button class=\"dugme\" data-rac=\"\" type=\"button\" tabindex=\"0\" data-react-aria-pressable=\"true\" aria-label=\"Kapat\" id=\"react-aria9195886428-_r_2_\" slot=\"close\">×<",
               "sayi": 1
             }
           ]
@@ -3624,10 +3592,42 @@
               "kural": "label-content-name-mismatch",
               "wcag": true,
               "etki": "serious",
-              "ornek": "<button class=\"dugme\" data-rac=\"\" type=\"button\" tabindex=\"0\" data-react-aria-pressable=\"true\" aria-label=\"Kapat\" id=\"react-aria3556484978-_r_2_\" slot=\"close\">×<",
+              "ornek": "<button class=\"dugme\" data-rac=\"\" type=\"button\" tabindex=\"0\" data-react-aria-pressable=\"true\" aria-label=\"Kapat\" id=\"react-aria6507527322-_r_2_\" slot=\"close\">×<",
               "sayi": 1
             }
           ]
+        }
+      }
+    },
+    "TimePicker": {
+      "radix": {
+        "kapali": {
+          "ihlal": [],
+          "belirsiz": []
+        }
+      },
+      "aria": {
+        "kapali": {
+          "ihlal": [],
+          "belirsiz": []
+        }
+      },
+      "karma-radix": {
+        "kapali": {
+          "ihlal": [],
+          "belirsiz": []
+        }
+      },
+      "karma-aria": {
+        "kapali": {
+          "ihlal": [],
+          "belirsiz": []
+        }
+      },
+      "karma-aria-el": {
+        "kapali": {
+          "ihlal": [],
+          "belirsiz": []
         }
       }
     },
@@ -3701,7 +3701,7 @@
               "kural": "region",
               "wcag": false,
               "etki": "moderate",
-              "ornek": "<div data-overlay-container=\"true\"><div id=\"react-aria6856850057-_r_0_\" class=\"ipucu\" data-rac=\"\" role=\"tooltip\" data-placement=\"top\" style=\"position: absolute;",
+              "ornek": "<div data-overlay-container=\"true\"><div id=\"react-aria8037813420-_r_0_\" class=\"ipucu\" data-rac=\"\" role=\"tooltip\" data-placement=\"top\" style=\"position: absolute;",
               "sayi": 1
             }
           ],
@@ -3745,7 +3745,7 @@
               "kural": "region",
               "wcag": false,
               "etki": "moderate",
-              "ornek": "<div data-overlay-container=\"true\"><div id=\"react-aria6762625009-_r_0_\" class=\"ipucu\" data-rac=\"\" role=\"tooltip\" data-placement=\"top\" style=\"position: absolute;",
+              "ornek": "<div data-overlay-container=\"true\"><div id=\"react-aria3202577746-_r_0_\" class=\"ipucu\" data-rac=\"\" role=\"tooltip\" data-placement=\"top\" style=\"position: absolute;",
               "sayi": 1
             }
           ],
@@ -3771,7 +3771,7 @@
               "kural": "region",
               "wcag": false,
               "etki": "moderate",
-              "ornek": "<div data-overlay-container=\"true\"><div id=\"react-aria8964177838-_r_0_\" class=\"ipucu\" data-rac=\"\" role=\"tooltip\" data-placement=\"top\" style=\"position: absolute;",
+              "ornek": "<div data-overlay-container=\"true\"><div id=\"react-aria1047119852-_r_0_\" class=\"ipucu\" data-rac=\"\" role=\"tooltip\" data-placement=\"top\" style=\"position: absolute;",
               "sayi": 1
             }
           ],
@@ -3788,5 +3788,5 @@
       }
     }
   },
-  "sureSaniye": 111.4
+  "sureSaniye": 107.5
 }

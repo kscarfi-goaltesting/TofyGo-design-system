@@ -30,7 +30,7 @@ Birkaç ölçü için iki ayrı değer var. Token tek değer ister.
 
 ## Kitlenin değiştirdiği
 
-`size` verilmezse geçerli olan boy budur. Yükseklik ve köşe tablosu iki kitlede de görev dosyasındakidir.
+`size` verilmezse geçerli olan boy budur. Yükseklik tablosu ve boşluklar iki kitlede de aynıdır. Köşede şık ve giriş alanı için yukarıdaki 16 px sınırı geçerlidir.
 
 | | `child` | `adult` |
 |---|---|---|

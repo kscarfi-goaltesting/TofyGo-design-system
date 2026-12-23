@@ -1,4 +1,4 @@
-// Açık katmanın dışına basınca Radix katmanı kapatır, ama aynı basışın click olayını durdurmaz; alttaki düğme de basılır.
+// Açık katmanın dışına basınca Radix ve React Aria'nın modal olmayan katmanı kapanır, ama aynı basışın click olayı sürer; alttaki düğme de basılır.
 // Bu ek o click'i yutar. İç içe açılmış Radix katmanına basmak "dışarı" sayılmaz.
 import { useEffect } from "react";
 export function useDisariKapat(acik, kapat, icinde) {

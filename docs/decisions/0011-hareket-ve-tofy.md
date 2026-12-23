@@ -24,15 +24,25 @@ Marka kitabı hareket konusunda net, ama dört yerde kurallar birbirine sığmı
 
 İki seçenek daha var: Tofy'nin hareketini kısaltmak ya da çubukla üst üste bindirmek. Üçü DUR 2'de ekranda gösterilecek.
 
+**Cevap dokunuşla, fareyle, Boşluk ya da Enter ile verilir.** Ayrı bir "kontrol et" butonu yoktur.
+
+- Ok tuşu yalnızca odağı taşır; şıkkı işaretlemez, cevap sayılmaz. Tarayıcının kendi radyo düğmesinde ok tuşu seçer. Öyle bırakılsa klavye kullanan çocuk şıkları gezerken cevap vermiş olurdu (WCAG 3.2.2). Chromium'da denendi, yedi denemenin yedisi doğru: `docs/olcumler/sik-klavyesi.mjs`.
+- `selected`, seçilen ama sonucu henüz gelmeyen şıktır.
+- "Henüz değil"den sonra öbür şıklar açık kalır, çocuk yeniden dener.
+
 **Dokunuş hareketi son durumuna getirir.** Ekranı değiştiren dokunuş değil, butondur. Marka "sıradaki ekran gelir" diyor (`tofygo-marka-tr.md:1115`), görev dosyası "sonraki duruma geçer". Biz ikincisini uyguladık: çocuk geri bildirimi okumadan geçmez.
 
 **Çubuk beyaz kalır.** Markanın canlı örneğinde çubuk da açık sarı ya da açık yeşil. Biz rengi yalnızca seçilen şıkta ve çubuğun ikonunda bırakıyoruz; göz tek yere gider. "Tek alan" kuralı dolu Street Light `#FFD966` için geçerlidir, açık tonu `#FFECB3` için değil. Alan, dolu zemindir; kenar, ikon ve odak halkası sayılmaz.
 
-**Tofy cevaptan sonra gelir.** Soru ekranında yalnızca geri bildirim çubuğunda ve ipucunda görünür. Dinleme ve konuşma hareketleri sorudan önceki yönerge ekranında oynar.
+**Tofy cevaptan sonra gelir.** Soru ekranında yalnızca geri bildirim çubuğunda ve ipucunda görünür.
 
-**Bağlantı kopunca Tofy görünmez.** Bu temkinli olan seçenek: çocuk sorunu ona bağlamasın. Boş ekranda durabilir; kitap buna izin veriyor (`:960`).
+**Dinleme, konuşma ve gösterme hareketleri yalnızca soru ve şık görünmeyen yerde oynar:** sorudan önceki dinleme, yönerge, hikâye. Marka `dinle` için "ses çalarken", `konus` için "Tofy cümleyi söylerken" diyor (`tofygo-hareket-ses-tr.md:51-52`). Bu karar akışa yeni ekran eklemez; öyle bir yer yoksa o görevde Tofy cevaptan sonra gelir.
 
-**Raporda Tofy yok.** Kitap istemiyor (`:963`), tasarım notları yalnızca "evde dene" kartında izin veriyor (`:62`). Kitap geçerli sayıldı.
+**Yüklemede Tofy yok, yalnızca dört parmak dolar.** Marka orada yürüyen Tofy'yi de gösteriyor (`tofygo-hareket-ses-tr.md:61`). Ama o hareketin dosyası 123 KB; bekleme göstergesi kendi dosyasını bekletmemeli.
+
+**Bağlantı kopunca Tofy görünmez.** Bu temkinli olan seçenek: çocuk sorunu ona bağlamasın. Boş ekranda durabilir; kitap buna izin veriyor (`tofygo-marka-tr.md:960`).
+
+**Raporda Tofy yok.** Kitap istemiyor (`tofygo-marka-tr.md:963`), tasarım notları yalnızca "evde dene" kartında izin veriyor (`tofygo-tasarim-sistemi-tr.md:62`). Kitap geçerli sayıldı.
 
 **Azaltılmış harekette arayüz son durumuna geçer, Tofy en anlamlı karesine.** Görev dosyası "son kare" diyor. Ama tek seferlik hareketler aynı duruşta bitiyor; son kare "doğru" ile "henüz değil"i aynı gösterirdi. Kitap da "Hareketin en anlamlı karesi" istiyor. İkisi de 150 ms'lik `opacity` ile belirir.
 
@@ -64,11 +74,11 @@ Dosya adı markanınkidir, değişmez. Prop değeri İngilizcedir; eşleme `core
 | Dosya | Prop değeri | Nerede |
 |---|---|---|
 | `merhaba` | `hello` | Karşılama |
-| `giris` | `peek-in` | Kart ve hikâye kenarı |
+| `giris` | `peek-in` | Kart, hikâye ve boş ekran kenarı |
 | `nefes` | `breathe` | `TofyStage`, iki hareket arasında en az 400 ms |
-| `dinle` | `listen` | Sorudan önceki yönerge ekranı |
-| `konus` | `speak` | Aynı ekran; kayıtlı İngilizce cümleyle başlar ve biter |
-| `goster` | `point` | Aynı ekran |
+| `dinle` | `listen` | Ses çalarken; soru ve şık görünmeyen yerde |
+| `konus` | `speak` | Aynı yerlerde; kayıtlı İngilizce cümleyle başlar ve biter |
+| `goster` | `point` | Aynı yerlerde; sıradaki adımı ya da ilk kez görülen butonu gösterir |
 | `dogru` | `correct` | `FeedbackBar` |
 | `henuz-degil` | `not-yet` | `FeedbackBar` |
 | `dusun` | `think` | `HintButton`, ipucu açılırken |

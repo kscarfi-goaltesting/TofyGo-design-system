@@ -6,6 +6,7 @@
 
 - Geliştirme bağımlılıkları ve pakete giren bağımlılıklar tam sürümle sabitlenir. Aralık (`^`, `~`) yazılmaz.
 - **Eş bağımlılıkta aralık yazılır**, çünkü sürümü uygulama belirler ([0005](0005-native-teknoloji-ve-kanit.md)). Aralık yalnızca denediğimiz sürümleri kapsar.
+- `react-aria-components` uygulamaya ayrıca kurulmaz; kodu web paketinin içine derlenir ([0004](0004-web-davranis-katmani.md)). Lisans metni (Apache-2.0) `LICENSE-THIRD-PARTY.md` içinde durur.
 - Yayınlanalı 24 saat olmamış sürüm kurulmaz. Kötü niyetli sürümler çoğunlukla ilk saat içinde kaldırılıyor ([pnpm belgesi](https://pnpm.io/settings/dependency-resolution#minimumreleaseage)).
 - Kurulum betikleri kapalıdır; gereken paket tek tek açılır.
 - Uyum iki yerde denetlenir: kurulumda `strictPeerDependencies: true`, ayrıca `pnpm peers check`. pnpm 12.30.1 uyumsuz kurulumu her denemede durdurdu. Eski pnpm 10.28 ikinci denemede sessizce geçiyordu; ikinci adım bu yüzden kalıyor.

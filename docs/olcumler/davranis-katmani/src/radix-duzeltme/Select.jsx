@@ -7,7 +7,7 @@ import { useYazarakSec } from "../ortak/yazarakSec.js";
 import { useKap } from "../ortak/kap.jsx";
 import { GizliKapat } from "./GizliKapat.jsx";
 import { tetikHaric, useCikis, useRadixArka } from "./cikis.js";
-import { useDisariKapat } from "./disari.js";
+import { useDisariKapat } from "../ortak/disari.js";
 export function Select({ label, options, value, defaultValue, onValueChange, placeholder, disabled, name, open, onOpenChange }) {
   const id = useId();
   const [secili, ayarla] = useDeger(value, defaultValue, onValueChange);

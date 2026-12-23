@@ -4,12 +4,19 @@ Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
 ## Faz 0
 
+**Doğru sayı, yanlış ad.** Onay sayfası "çocuğun soru ekranı 38 KB" diyordu. Sayı doğruydu, ama ölçülen ekran değil, altı çıplak bileşendi. Şıklar, geri bildirim çubuğu ve Tofy içinde yoktu; tamamı için tahmin 48 KB. Koyduğum 45 KB sınırı ilk günden aşılacaktı. Aynı incelemede çıkan öbür dersler:
+
+- *Bir test isteğin yarısına bakıyordu.* Matris "sürükleyerek de kapanır" diyor. Test, tabaka yavaş çekilince açık kaldığını yazıyor, yine de geçiyordu. Açığı bir ekle kapattım, test artık onu da arıyor. Kural: geçme ölçüsü, matristeki cümleyle yan yana okunur.
+- *"Hepsi hazır" doğru değildi.* TagInput'un ekleme alanını ve duyurusunu ölçümde kendim yazmıştım, kararda hazır saymışım. Kural: "hazır" demeden önce düzenekteki dosyaya bakılır.
+- *Bir seçeneği söylememiştim.* React Aria üstüne beş bileşeni elle yazan yol bütün testleri geçmişti; kararda yalnızca boyutu yazıyordu. Kural: denenen her yolun sonucu tabloda durur.
+- *Sayfadaki arama Türkçe harfe takıldı.* `Icon`, Türkçe küçük harfe çevrilince `ıcon` oluyor; "icon" yazan bulamıyordu. Kural: arama iki yanda da `ı` ile `i`yi eşitler. `core` içindeki ortak arama bunu zaten yapacak.
+
 **Kararı olduğundan güçlü anlatmıştım.** Son denetçi, React Aria önerisinin gerekçesinde dört hata buldu. Karar aynı kaldı, ama gerekçesi ve sayıları değişti:
 
 - *Bütçe yanlış ölçüyle yazılmıştı.* Görev dosyasının boyutları gzip, benimkiler brotli idi. "150 KB yeter" demiştim; aynı ölçüyle 180 KB gerekiyor. Kural: bir sınır, yazıldığı ölçüyle karşılaştırılır ve ölçü her sayının yanında durur.
 - *Radix en güçlü hâliyle denenmemişti.* Dışına dokunma açığını onun zayıflığı diye yazmıştım. 14 satırlık bir ek açığı kapatıyor. "En güçlü hâli denenir" kuralını kendim yazıp ikinci kez çiğnedim; artık elenen seçeneğin ekleri de düzenekte duruyor.
 - *Karşı görüş saklı kalmıştı.* Ölçen ajan da denetleyen ajan da Radix demişti. Sayfada bu yazmıyordu. Kural: önerimle çelişen denetim sonucu, önerinin yanında yazar.
-- *Satırlar iki yolda farklı sayılmıştı.* Radix'te bütün dosyalar, React Aria'da yalnızca ekler sayılıyordu: 165'e karşı 563. Eşit sayınca 392'ye karşı 716. Sayımı artık betik yapıyor.
+- *Satırlar iki yolda farklı sayılmıştı.* Radix'te bütün dosyalar, React Aria'da yalnızca ekler sayılıyordu: 165'e karşı 563. Eşit sayınca, o günkü kodla 392'ye karşı 716. Sayımı artık betik yapıyor.
 
 **Eşit olmayan iki iş karşılaştırılıyordu.** Radix ile React Aria ölçümünde fark 47 KB (brotli) görünüyordu. Radix tarafında beş bileşen elle yazılmıştı, öbür tarafta kütüphaneden geliyordu. Bağımsız denetçi buldu; aynı 25 bileşende fark 17 KB (brotli), gzip ile 20 KB. Kural: iki seçenek ölçülürken ikisi de aynı işi yapar, yapmıyorsa fark yanına yazılır.
 

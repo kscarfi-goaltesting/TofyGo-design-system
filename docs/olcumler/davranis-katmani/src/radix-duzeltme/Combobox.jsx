@@ -5,7 +5,7 @@ import { useDeger } from "../ortak/deger.js";
 import { useDil } from "../ortak/dil.jsx";
 import { useKap } from "../ortak/kap.jsx";
 import { icerir } from "../ortak/katla.js";
-import { useDisariKapat } from "./disari.js";
+import { useDisariKapat } from "../ortak/disari.js";
 export function Combobox({ label, options, value, defaultValue = null, onValueChange, placeholder, disabled, name }) {
   const { m } = useDil();
   const id = useId();

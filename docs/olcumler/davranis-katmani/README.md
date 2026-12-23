@@ -47,7 +47,7 @@ Beş küme aynı prop sözleşmesini uygular ve aynı örnek sayfayı (`src/demo
 - `src/el-yazimi`: kütüphanenin vermediği bileşenler.
 - `src/radix-duzeltme`, `src/karma-aria`: kütüphanenin eksiğini kapatan ekler.
 - `src/aria-el-yazimi`: elle yazılan beş bileşenin React Aria katmanı üstündeki hâli.
-- `src/ortak`: iki yolun da kullandığı işlevler. Türkçe arama ve dokunma ekleri buradadır.
+- `src/ortak`: iki yolun da kullandığı işlevler. Türkçe arama, dokunma ve dışına dokunma ekleri buradadır.
 - `src/paket`: `cmdk` ve `react-day-picker` ile yazılanlar, yalnızca boyut için.
 - `testler`: davranış testleri ve parmak, klavye, erişilebilirlik ağacı yardımcıları.
 
@@ -62,9 +62,10 @@ Beş küme aynı prop sözleşmesini uygular ve aynı örnek sayfayı (`src/demo
 - 1 KB = 1024 bayt. `gzip` düzeyi 9, `brotli` düzeyi 11. `react` ve `react-dom` boyuta girmez.
 - Toplamlar tek pakette ölçülür. Bileşenler ortak kodu paylaşır, tek tek boyutlar toplanmaz.
 - Davranışta `null` değeri bilgi demektir: geçti ya da kaldı denmez.
+- Karardaki "60 testin 57'si" gibi sayılar, yalnızca iki sütunda da geçti ya da kaldı denen testleri sayar. Kendi hâlinde `radix` ile `aria`, eklerle `karma-radix` ile `karma-aria` karşılaştırılır. Dosyadaki bütün satırları saymak başka sayı verir.
 - `axe` sonucunda `wcag: true` olanlar WCAG ihlalidir. Kalanı öneridir ve örnek sayfanın düzeninden gelir.
 - Hızda ortanca ve çeyrekler yazılır. Çeyrekler örtüşüyorsa sonuç berabere sayılır.
-- `tahmin` bir ölçüm değildir. Ölçülen bileşenlere, kalan bileşen sayısı × Leeward ortalaması, ürün kodunun fazlası ve ikonlar eklenir. Kolay ve zor bileşen ortalaması aralığı verir.
+- `tahmin` bir ölçüm değildir. Ölçülen bileşenlere, kalan bileşen sayısı × Leeward ortalaması, ürün kodunun fazlası ve ikonlar eklenir. Kolay ve zor bileşen ortalaması aralığı verir. Yalnızca JavaScript'i sayar; bileşen stilleri `bilesenStilleri` satırında ayrı durur.
 - Leeward'ın `packages/react/src` klasörü `LEEWARD_SRC` değişkeniyle verilir. Bulunamazsa sonuç dosyasındaki önceki ortalama kullanılır. O depo yalnızca okunur.
 - Süre ölçümleri Escape'e basınca başlar; 280 ms'lik çıkış hareketi sürenin içindedir.
 

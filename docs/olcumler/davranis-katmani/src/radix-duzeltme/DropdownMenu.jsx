@@ -6,7 +6,7 @@ import { useYazarakSec } from "../ortak/yazarakSec.js";
 import { useKap } from "../ortak/kap.jsx";
 import { GizliKapat } from "./GizliKapat.jsx";
 import { tetikHaric, useCikis, useRadixArka } from "./cikis.js";
-import { useDisariKapat } from "./disari.js";
+import { useDisariKapat } from "../ortak/disari.js";
 export function DropdownMenu({ trigger, items, onAction, open, onOpenChange }) {
   const [acik, setAcik] = useDeger(open, false, onOpenChange);
   const [duruyor, icerik] = useCikis(acik);

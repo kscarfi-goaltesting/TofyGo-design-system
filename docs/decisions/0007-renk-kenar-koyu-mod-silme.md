@@ -41,9 +41,11 @@ Metin açık modda Night Train, koyu modda Morning'dir. Aşağıdaki tonlar yaln
 
 Marka bu değerleri vermiyor. Faz 1'de öneririm, DUR 2'de ekran üstünde onaylarsın.
 
-- Koyu modda ikincil buton, basılı, üzerine gelinmiş, pasif ve seçili hâlin tonları.
+- Açık modda üzerine gelinmiş ve seçili hâl, `critical` butonun basılı tonu, `surface.raised` ve `surface.overlay`.
+- Koyu modda ikincil buton, basılı, üzerine gelinmiş, pasif ve seçili hâl.
 - Card, Spinner ve TofyStage boyları.
-- **Yüksek kontrast.** Hedef, metinde 7:1, kenar ve ikonda 4,5:1. Tonları Faz 2'de belirlenir. Faz 1'de `high` modu vardır ama değerleri `normal` ile aynıdır.
+
+**Yüksek kontrast sonra gelir.** Hedef, metinde 7:1, kenar ve ikonda 4,5:1. Tonlarını Faz 2'de öneririm; onaylayacağın yer o fazın PR'ıdır. Faz 1'de `high` modu vardır ama değerleri `normal` ile aynıdır.
 
 ## Değerlendirilen seçenekler
 
