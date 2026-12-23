@@ -1,0 +1,18 @@
+{
+  "$description": "Surface: marka yüzeyi ve dev iz",
+  "surface": {
+    "padding": {
+      "$type": "dimension",
+      "md": {
+        "$value": "{space.md}"
+      },
+      "lg": {
+        "$value": "{space.lg}"
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.card}"
+    }
+  }
+}

@@ -1,0 +1,609 @@
+{
+  "$description": "Her modda ölçülen renk çiftleri. Sayı beklenenden farklıysa derleme durur: bir çift sessizce kaybolmasın.",
+  "expected": 866,
+  "minimum": {
+    "normal": {
+      "text": 4.5,
+      "large": 3,
+      "ui": 3
+    },
+    "high": {
+      "text": 7,
+      "large": 4.5,
+      "ui": 4.5
+    }
+  },
+  "groups": [
+    {
+      "what": "Ana metin",
+      "kind": "text",
+      "fg": [
+        "text.default"
+      ],
+      "on": [
+        "surface.canvas",
+        "surface.default",
+        "surface.raised",
+        "surface.overlay",
+        "surface.sunken",
+        "surface.selected",
+        "surface.paper",
+        "fill.correct.subtle",
+        "fill.not-yet.subtle",
+        "fill.info.subtle",
+        "fill.primary.subtle",
+        "fill.primary.subtlest",
+        "fill.neutral.default",
+        "game.1",
+        "game.2",
+        "game.3",
+        "game.4",
+        "tone.morning.surface",
+        "tone.morning.paw",
+        "tone.lilac.surface",
+        "tone.lilac.paw",
+        "tone.paper.surface",
+        "tone.paper.paw",
+        "tone.sun.surface",
+        "tone.sun.paw",
+        "tone.mint.surface",
+        "tone.mint.paw",
+        "tone.coral.surface",
+        "tone.coral.paw"
+      ]
+    },
+    {
+      "what": "Dusk yüzeyde ana metin. Dev iz üstüne yalnızca büyük yazı gelir",
+      "kind": "text",
+      "fg": [
+        "text.default"
+      ],
+      "on": [
+        "tone.dusk.surface"
+      ]
+    },
+    {
+      "what": "Dusk yüzeyin izi üstünde başlık",
+      "kind": "large",
+      "fg": [
+        "text.default"
+      ],
+      "on": [
+        "tone.dusk.paw"
+      ]
+    },
+    {
+      "what": "Yardımcı metin",
+      "kind": "text",
+      "fg": [
+        "text.soft"
+      ],
+      "on": [
+        "surface.canvas",
+        "surface.default",
+        "surface.raised",
+        "surface.overlay",
+        "surface.sunken",
+        "surface.selected",
+        "surface.paper",
+        "fill.info.subtle",
+        "tone.morning.surface",
+        "tone.morning.paw",
+        "tone.paper.surface",
+        "tone.paper.paw",
+        "tone.sun.surface",
+        "tone.sun.paw",
+        "tone.lilac.surface"
+      ]
+    },
+    {
+      "what": "Bağlantı",
+      "kind": "text",
+      "fg": [
+        "text.link"
+      ],
+      "on": [
+        "surface.canvas",
+        "surface.default",
+        "surface.raised",
+        "surface.overlay",
+        "surface.sunken",
+        "surface.selected",
+        "surface.paper"
+      ]
+    },
+    {
+      "what": "Pasif kontrol okunur kalır",
+      "kind": "text",
+      "fg": [
+        "text.disabled"
+      ],
+      "on": [
+        "fill.disabled"
+      ]
+    },
+    {
+      "what": "Ters zemin",
+      "kind": "text",
+      "fg": [
+        "text.inverse"
+      ],
+      "on": [
+        "surface.inverse"
+      ]
+    },
+    {
+      "what": "primary zeminin yazısı",
+      "kind": "text",
+      "fg": [
+        "text.on-primary"
+      ],
+      "on": [
+        "fill.primary.default",
+        "fill.primary.pressed",
+        "fill.primary.strong"
+      ]
+    },
+    {
+      "what": "primary-subtle zeminin yazısı",
+      "kind": "text",
+      "fg": [
+        "text.on-primary-subtle"
+      ],
+      "on": [
+        "fill.primary.subtle",
+        "fill.primary.subtlest"
+      ]
+    },
+    {
+      "what": "secondary zeminin yazısı",
+      "kind": "text",
+      "fg": [
+        "text.on-secondary"
+      ],
+      "on": [
+        "fill.secondary.default",
+        "fill.secondary.pressed"
+      ]
+    },
+    {
+      "what": "neutral zeminin yazısı",
+      "kind": "text",
+      "fg": [
+        "text.on-neutral"
+      ],
+      "on": [
+        "fill.neutral.default",
+        "fill.neutral.pressed"
+      ]
+    },
+    {
+      "what": "neutral-strong zeminin yazısı",
+      "kind": "text",
+      "fg": [
+        "text.on-neutral-strong"
+      ],
+      "on": [
+        "fill.neutral.strong"
+      ]
+    },
+    {
+      "what": "correct zeminin yazısı",
+      "kind": "text",
+      "fg": [
+        "text.on-correct"
+      ],
+      "on": [
+        "fill.correct.default"
+      ]
+    },
+    {
+      "what": "correct-strong zeminin yazısı",
+      "kind": "text",
+      "fg": [
+        "text.on-correct-strong"
+      ],
+      "on": [
+        "fill.correct.strong"
+      ]
+    },
+    {
+      "what": "correct-subtle zeminin yazısı",
+      "kind": "text",
+      "fg": [
+        "text.on-correct-subtle"
+      ],
+      "on": [
+        "fill.correct.subtle"
+      ]
+    },
+    {
+      "what": "not-yet zeminin yazısı",
+      "kind": "text",
+      "fg": [
+        "text.on-not-yet"
+      ],
+      "on": [
+        "fill.not-yet.default"
+      ]
+    },
+    {
+      "what": "not-yet-strong zeminin yazısı",
+      "kind": "text",
+      "fg": [
+        "text.on-not-yet-strong"
+      ],
+      "on": [
+        "fill.not-yet.strong"
+      ]
+    },
+    {
+      "what": "not-yet-subtle zeminin yazısı",
+      "kind": "text",
+      "fg": [
+        "text.on-not-yet-subtle"
+      ],
+      "on": [
+        "fill.not-yet.subtle"
+      ]
+    },
+    {
+      "what": "info zeminin yazısı",
+      "kind": "text",
+      "fg": [
+        "text.on-info"
+      ],
+      "on": [
+        "fill.info.default"
+      ]
+    },
+    {
+      "what": "info-subtle zeminin yazısı",
+      "kind": "text",
+      "fg": [
+        "text.on-info-subtle"
+      ],
+      "on": [
+        "fill.info.subtle"
+      ]
+    },
+    {
+      "what": "accent zeminin yazısı",
+      "kind": "text",
+      "fg": [
+        "text.on-accent"
+      ],
+      "on": [
+        "fill.accent.default",
+        "fill.accent.pressed"
+      ]
+    },
+    {
+      "what": "critical zeminin yazısı",
+      "kind": "text",
+      "fg": [
+        "text.on-critical"
+      ],
+      "on": [
+        "fill.critical.default",
+        "fill.critical.pressed"
+      ]
+    },
+    {
+      "what": "critical-subtle zeminin yazısı",
+      "kind": "text",
+      "fg": [
+        "text.on-critical-subtle"
+      ],
+      "on": [
+        "fill.critical.subtle"
+      ]
+    },
+    {
+      "what": "inverse zeminin yazısı",
+      "kind": "text",
+      "fg": [
+        "text.on-inverse"
+      ],
+      "on": [
+        "fill.inverse.default"
+      ]
+    },
+    {
+      "what": "media zeminin yazısı",
+      "kind": "text",
+      "fg": [
+        "text.on-media"
+      ],
+      "on": [
+        "surface.media"
+      ]
+    },
+    {
+      "what": "Kontrol kenarı",
+      "kind": "ui",
+      "fg": [
+        "border.control",
+        "border.control-hover"
+      ],
+      "on": [
+        "surface.canvas",
+        "surface.default",
+        "surface.raised",
+        "surface.overlay",
+        "surface.sunken",
+        "surface.selected",
+        "surface.paper",
+        "tone.morning.surface",
+        "tone.lilac.surface",
+        "tone.paper.surface",
+        "tone.sun.surface",
+        "tone.mint.surface",
+        "tone.coral.surface"
+      ]
+    },
+    {
+      "what": "Açılır katmanın kenarı",
+      "kind": "ui",
+      "fg": [
+        "border.overlay"
+      ],
+      "on": [
+        "surface.overlay",
+        "surface.default",
+        "surface.canvas"
+      ]
+    },
+    {
+      "what": "Seçili kenar",
+      "kind": "ui",
+      "fg": [
+        "border.selected"
+      ],
+      "on": [
+        "surface.default",
+        "surface.raised",
+        "surface.selected",
+        "surface.canvas"
+      ]
+    },
+    {
+      "what": "Doğru",
+      "kind": "ui",
+      "fg": [
+        "border.correct",
+        "icon.correct"
+      ],
+      "on": [
+        "fill.correct.subtle",
+        "surface.canvas",
+        "surface.default",
+        "surface.raised",
+        "surface.overlay"
+      ]
+    },
+    {
+      "what": "Henüz değil",
+      "kind": "ui",
+      "fg": [
+        "border.not-yet",
+        "icon.not-yet"
+      ],
+      "on": [
+        "fill.not-yet.subtle",
+        "surface.canvas",
+        "surface.default",
+        "surface.raised",
+        "surface.overlay"
+      ]
+    },
+    {
+      "what": "Bilgi",
+      "kind": "ui",
+      "fg": [
+        "border.info",
+        "icon.info"
+      ],
+      "on": [
+        "fill.info.subtle",
+        "surface.canvas",
+        "surface.default",
+        "surface.raised"
+      ]
+    },
+    {
+      "what": "Silme",
+      "kind": "ui",
+      "fg": [
+        "border.critical"
+      ],
+      "on": [
+        "surface.default",
+        "surface.raised",
+        "surface.overlay"
+      ]
+    },
+    {
+      "what": "İkon",
+      "kind": "ui",
+      "fg": [
+        "icon.default",
+        "icon.soft",
+        "icon.primary",
+        "icon.ink"
+      ],
+      "on": [
+        "surface.canvas",
+        "surface.default",
+        "surface.raised",
+        "surface.overlay",
+        "surface.sunken",
+        "surface.paper"
+      ]
+    },
+    {
+      "what": "Pasif ikon",
+      "kind": "ui",
+      "fg": [
+        "icon.disabled"
+      ],
+      "on": [
+        "fill.disabled"
+      ]
+    },
+    {
+      "what": "Boş damga yeri",
+      "kind": "ui",
+      "fg": [
+        "border.empty-stamp"
+      ],
+      "on": [
+        "surface.paper",
+        "surface.default"
+      ]
+    },
+    {
+      "what": "İlerlemenin dolu ve boş kısmı",
+      "kind": "ui",
+      "fg": [
+        "fill.progress.full"
+      ],
+      "on": [
+        "fill.progress.empty",
+        "surface.canvas",
+        "surface.default",
+        "surface.raised"
+      ]
+    },
+    {
+      "what": "Yıldız",
+      "kind": "ui",
+      "fg": [
+        "fill.star.full"
+      ],
+      "on": [
+        "fill.star.empty",
+        "surface.canvas",
+        "surface.default"
+      ]
+    },
+    {
+      "what": "Topuz",
+      "kind": "ui",
+      "fg": [
+        "fill.knob"
+      ],
+      "on": [
+        "fill.progress.full"
+      ],
+      "only": [
+        "light",
+        "light-high"
+      ]
+    },
+    {
+      "what": "Rapor çubuğu",
+      "kind": "ui",
+      "fg": [
+        "chart.first",
+        "chart.rest-border"
+      ],
+      "on": [
+        "surface.default",
+        "surface.raised"
+      ]
+    },
+    {
+      "what": "Odak halkası",
+      "kind": "ui",
+      "fg": [
+        "border.focus"
+      ],
+      "on": [
+        "surface.canvas",
+        "surface.default",
+        "surface.raised",
+        "surface.overlay",
+        "surface.sunken",
+        "surface.selected",
+        "surface.paper",
+        "tone.morning.surface",
+        "tone.morning.paw",
+        "tone.lilac.surface",
+        "tone.lilac.paw",
+        "tone.paper.surface",
+        "tone.paper.paw",
+        "tone.sun.surface",
+        "tone.sun.paw",
+        "tone.mint.surface",
+        "tone.mint.paw",
+        "tone.coral.surface",
+        "tone.coral.paw",
+        "tone.dusk.surface"
+      ]
+    },
+    {
+      "what": "Passport ve Night Train yüzeyin içi koyu mod sayılır",
+      "kind": "text",
+      "scope": "dark",
+      "fg": [
+        "text.default",
+        "text.soft"
+      ],
+      "on": [
+        "tone.night.surface",
+        "tone.night.paw"
+      ]
+    },
+    {
+      "what": "Passport yüzeyde metin",
+      "kind": "text",
+      "scope": "dark",
+      "fg": [
+        "text.default"
+      ],
+      "on": [
+        "tone.passport.surface",
+        "tone.passport.paw"
+      ]
+    },
+    {
+      "what": "Koyu yüzeyde odak",
+      "kind": "ui",
+      "scope": "dark",
+      "fg": [
+        "border.focus"
+      ],
+      "on": [
+        "tone.passport.surface",
+        "tone.passport.paw",
+        "tone.night.surface",
+        "tone.night.paw"
+      ]
+    },
+    {
+      "what": "Street Light yüzeyin içi açık mod sayılır",
+      "kind": "text",
+      "scope": "light",
+      "fg": [
+        "text.default"
+      ],
+      "on": [
+        "tone.street-light.surface",
+        "tone.street-light.paw"
+      ]
+    },
+    {
+      "what": "Street Light yüzeyde odak",
+      "kind": "ui",
+      "scope": "light",
+      "fg": [
+        "border.focus"
+      ],
+      "on": [
+        "tone.street-light.surface",
+        "tone.street-light.paw"
+      ]
+    }
+  ]
+}

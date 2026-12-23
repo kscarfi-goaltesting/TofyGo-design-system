@@ -1,0 +1,267 @@
+{
+  "$description": "Marka deposundaki değerlerin kopyası, elle değiştirilmez. Kaynak: tofygo-branding-website, dal ogretim-cizimi, commit 6942ec9, site/kit/degerler/TofyGo-degerler.json (marka kiti 5.2).",
+  "color": {
+    "passport": {
+      "$type": "color",
+      "$value": "#8350DA",
+      "$description": "The brand itself. “Go”, giant prints, store ground. The colour of the passport cover.",
+      "$extensions": {
+        "com.tofygo": {
+          "rgb": "131 80 218",
+          "cmykApprox": "65 69 0 0"
+        }
+      }
+    },
+    "night-train": {
+      "$type": "color",
+      "$value": "#3A2462",
+      "$description": "All text, Tofy’s paws, dark ground. It stands in for black.",
+      "$extensions": {
+        "com.tofygo": {
+          "rgb": "58 36 98",
+          "cmykApprox": "85 93 0 40"
+        }
+      }
+    },
+    "street-light": {
+      "$type": "color",
+      "$value": "#FFD966",
+      "$description": "Accent and “not yet”. One area per screen at most.",
+      "$extensions": {
+        "com.tofygo": {
+          "rgb": "255 217 102",
+          "cmykApprox": "4 15 68 0"
+        }
+      }
+    },
+    "paper": {
+      "$type": "color",
+      "$value": "#FFF4E0",
+      "$description": "Stamp and passport ground, Tofy’s paper edge.",
+      "$extensions": {
+        "com.tofygo": {
+          "rgb": "255 244 224",
+          "cmykApprox": "3 4 15 0"
+        }
+      }
+    },
+    "morning": {
+      "$type": "color",
+      "$value": "#F7F5FF",
+      "$description": "The quiet ground of every digital surface.",
+      "$extensions": {
+        "com.tofygo": {
+          "rgb": "247 245 255",
+          "cmykApprox": "5 4 2 0"
+        }
+      }
+    },
+    "dusk": {
+      "$type": "color",
+      "$value": "#B596E9",
+      "$description": "Secondary surface, dashed lines, “Go” on dark.",
+      "$extensions": {
+        "com.tofygo": {
+          "rgb": "181 150 233",
+          "cmykApprox": "38 43 0 0"
+        }
+      }
+    },
+    "city-park": {
+      "$type": "color",
+      "$value": "#57B269",
+      "$description": "Right answers and confirmation.",
+      "$extensions": {
+        "com.tofygo": {
+          "rgb": "87 178 105",
+          "cmykApprox": "65 1 72 4"
+        }
+      }
+    },
+    "reef": {
+      "$type": "color",
+      "$value": "#F2695A",
+      "$description": "Tofy’s cheek, a small warm touch. Not an error colour.",
+      "$extensions": {
+        "com.tofygo": {
+          "rgb": "242 105 90",
+          "cmykApprox": "0 71 61 0"
+        }
+      }
+    },
+    "tofy": {
+      "$type": "color",
+      "$value": "#CF8B5C",
+      "$description": "Tofy’s body only. Nowhere else.",
+      "$extensions": {
+        "com.tofygo": {
+          "rgb": "207 139 92",
+          "cmykApprox": "13 48 65 9"
+        }
+      }
+    },
+    "white": {
+      "$type": "color",
+      "$value": "#FFFFFF",
+      "$description": "White ground",
+      "$extensions": {
+        "com.tofygo": {
+          "rgb": "255 255 255",
+          "cmykApprox": "0 0 0 0"
+        }
+      }
+    },
+    "passport-dark": {
+      "$type": "color",
+      "$value": "#7345C4",
+      "$description": "Dark tone of Passport: giant prints and patterns"
+    },
+    "passport-deep": {
+      "$type": "color",
+      "$value": "#633DA4",
+      "$description": "Deepest purple tone"
+    },
+    "lilac-1": {
+      "$type": "color",
+      "$value": "#EFE8FB",
+      "$description": "Lightest lilac, quiet ground"
+    },
+    "lilac-2": {
+      "$type": "color",
+      "$value": "#E3DDFC",
+      "$description": "Light lilac, second ground"
+    },
+    "lilac-3": {
+      "$type": "color",
+      "$value": "#D7CBF7",
+      "$description": "Lilac, lines and dashes"
+    },
+    "yellow-1": {
+      "$type": "color",
+      "$value": "#FFECB3",
+      "$description": "Light yellow ground"
+    },
+    "green-1": {
+      "$type": "color",
+      "$value": "#C8F0D0",
+      "$description": "Light green ground"
+    },
+    "coral-1": {
+      "$type": "color",
+      "$value": "#FFD4CC",
+      "$description": "Light coral ground"
+    },
+    "text-soft": {
+      "$type": "color",
+      "$value": "#5F5180",
+      "$description": "Helper text, footnotes"
+    },
+    "green-ink": {
+      "$type": "color",
+      "$value": "#2F6B3B",
+      "$description": "Text on light green"
+    }
+  },
+  "font": {
+    "title": {
+      "$type": "fontFamily",
+      "$value": [
+        "Baloo 2",
+        "system-ui",
+        "sans-serif"
+      ],
+      "$description": "Headlines only"
+    },
+    "text": {
+      "$type": "fontFamily",
+      "$value": [
+        "Atkinson Hyperlegible Next",
+        "system-ui",
+        "sans-serif"
+      ],
+      "$description": "Everything else"
+    }
+  },
+  "weight": {
+    "title": {
+      "$type": "fontWeight",
+      "$value": 800
+    },
+    "text": {
+      "$type": "fontWeight",
+      "$value": 400
+    },
+    "text-bold": {
+      "$type": "fontWeight",
+      "$value": 700
+    }
+  },
+  "ease": {
+    "lift": {
+      "$type": "cubicBezier",
+      "$value": [
+        0.3,
+        0,
+        0.2,
+        1
+      ],
+      "$description": "Lift slowly, 120-240 ms"
+    },
+    "press": {
+      "$type": "cubicBezier",
+      "$value": [
+        0.6,
+        0,
+        1,
+        0.6
+      ],
+      "$description": "Press fast, 60-100 ms"
+    },
+    "settle": {
+      "$type": "cubicBezier",
+      "$value": [
+        0.2,
+        1.4,
+        0.4,
+        1
+      ],
+      "$description": "Settle: position, rotation and scale only, 180-320 ms"
+    },
+    "flow": {
+      "$type": "cubicBezier",
+      "$value": [
+        0.45,
+        0,
+        0.2,
+        1
+      ],
+      "$description": "Flow, 280-450 ms"
+    }
+  },
+  "time": {
+    "lift": {
+      "$type": "duration",
+      "$value": "180ms"
+    },
+    "press": {
+      "$type": "duration",
+      "$value": "80ms"
+    },
+    "settle": {
+      "$type": "duration",
+      "$value": "240ms"
+    },
+    "flow": {
+      "$type": "duration",
+      "$value": "360ms"
+    },
+    "beat": {
+      "$type": "duration",
+      "$value": "480ms"
+    },
+    "reduced": {
+      "$type": "duration",
+      "$value": "150ms"
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "$description": "Card",
+  "card": {
+    "padding": {
+      "$type": "dimension",
+      "md": {
+        "$value": "{space.sm}"
+      },
+      "lg": {
+        "$value": "{space.md}"
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.card}"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}"
+    },
+    "$type": "color",
+    "fill": {
+      "$value": "{surface.default}"
+    },
+    "pressed": {
+      "$value": "{fill.neutral.default}"
+    },
+    "selected-fill": {
+      "$value": "{surface.selected}"
+    },
+    "selected-border": {
+      "$value": "{border.selected}"
+    },
+    "border": {
+      "$value": "{border.control}",
+      "$description": "Yalnızca dokunulan kartta"
+    }
+  }
+}

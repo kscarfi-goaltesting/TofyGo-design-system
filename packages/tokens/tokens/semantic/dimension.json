@@ -1,0 +1,204 @@
+{
+  "space": {
+    "$type": "dimension",
+    "$description": "Bileşenler arası boşluk. Hep 8’in katı.",
+    "none": {
+      "$value": "{ref.space.0}"
+    },
+    "xs": {
+      "$value": "{ref.space.2}",
+      "$description": "İkon ile yazı, iki küçük parça arası"
+    },
+    "sm": {
+      "$value": "{ref.space.4}",
+      "$description": "Kart içi satırlar"
+    },
+    "md": {
+      "$value": "{ref.space.6}",
+      "$description": "Kart iç boşluğu, telefonda ekran kenarı"
+    },
+    "lg": {
+      "$value": "{ref.space.8}",
+      "$description": "Kartlar arası, tablette ekran kenarı"
+    },
+    "xl": {
+      "$value": "{ref.space.12}",
+      "$description": "Bölümler arası"
+    },
+    "2xl": {
+      "$value": "{ref.space.16}",
+      "$description": "Geniş ekranda bölümler arası"
+    }
+  },
+  "size": {
+    "control": {
+      "$type": "dimension",
+      "$description": "Bütün kontroller aynı boyda aynı yüksekliktedir.",
+      "xs": {
+        "$value": "{ref.size.32}",
+        "$description": "Yalnızca adult: masaüstü tablo ve araç çubuğu"
+      },
+      "sm": {
+        "$value": "{ref.size.40}",
+        "$description": "Kart içi, ikincil iş"
+      },
+      "md": {
+        "$value": "{ref.size.48}",
+        "$description": "Form"
+      },
+      "lg": {
+        "$value": "{ref.size.56}",
+        "$description": "Çocuk ekranının ana butonu"
+      },
+      "xl": {
+        "$value": "{ref.size.64}",
+        "$description": "Karşılama ve bitiş ekranı"
+      }
+    },
+    "touch": {
+      "$type": "dimension",
+      "$value": "{ref.size.48}",
+      "$description": "En küçük dokunma alanı"
+    },
+    "icon": {
+      "$type": "dimension",
+      "sm": {
+        "$value": "{ref.size.24}"
+      },
+      "md": {
+        "$value": "{ref.size.32}"
+      },
+      "lg": {
+        "$value": "{ref.size.48}"
+      }
+    },
+    "content": {
+      "$type": "dimension",
+      "$description": "İçerik sütununun en büyük genişliği.",
+      "narrow": {
+        "$value": "{ref.size.480}",
+        "$description": "Tek sütun form ve soru"
+      },
+      "default": {
+        "$value": "{ref.size.680}",
+        "$description": "Okuma sütunu"
+      },
+      "wide": {
+        "$value": "{ref.size.1280}",
+        "$description": "Panel"
+      }
+    }
+  },
+  "radius": {
+    "control": {
+      "$type": "dimension",
+      "$description": "Buton köşesi: yüksekliğin yaklaşık %36’sı.",
+      "xs": {
+        "$value": "{ref.radius.12}"
+      },
+      "sm": {
+        "$value": "{ref.radius.14}"
+      },
+      "md": {
+        "$value": "{ref.radius.16}"
+      },
+      "lg": {
+        "$value": "{ref.radius.20}"
+      },
+      "xl": {
+        "$value": "{ref.radius.24}"
+      }
+    },
+    "field": {
+      "$type": "dimension",
+      "$description": "Giriş alanı ve şık köşesi: 16 px’i geçmez.",
+      "xs": {
+        "$value": "{ref.radius.12}"
+      },
+      "sm": {
+        "$value": "{ref.radius.14}"
+      },
+      "md": {
+        "$value": "{ref.radius.16}"
+      },
+      "lg": {
+        "$value": "{ref.radius.16}"
+      },
+      "xl": {
+        "$value": "{ref.radius.16}"
+      }
+    },
+    "card": {
+      "$type": "dimension",
+      "$value": "{ref.radius.24}"
+    },
+    "inner": {
+      "$type": "dimension",
+      "$value": "{ref.radius.16}",
+      "$description": "Kartın içindeki parça"
+    },
+    "full": {
+      "$type": "dimension",
+      "$value": "{ref.radius-full}",
+      "$description": "Etiket, çip, ilerleme"
+    }
+  },
+  "line-width": {
+    "$type": "dimension",
+    "control": {
+      "$value": "{ref.line-width.2}",
+      "$description": "Giriş alanı, şık, sessiz buton"
+    },
+    "divider": {
+      "$value": "{ref.line-width.2}",
+      "$description": "Süs çizgisi"
+    },
+    "selected": {
+      "$value": "{ref.line-width.3}",
+      "$description": "Seçili ve sonucu belli olan"
+    },
+    "focus": {
+      "$value": "{ref.line-width.4}",
+      "$description": "Odak halkası"
+    }
+  },
+  "offset": {
+    "$type": "dimension",
+    "focus": {
+      "$value": "{ref.line-width.3}",
+      "$description": "Odak halkası ile kontrol arası"
+    },
+    "press": {
+      "$value": "{ref.size.2}",
+      "$description": "Basınca inen mesafe"
+    },
+    "enter": {
+      "$value": "{ref.size.16}",
+      "$description": "Yerine kayan parçanın yolu"
+    },
+    "touch": {
+      "$value": "{ref.space.2}",
+      "$description": "İki dokunma hedefi arası"
+    }
+  },
+  "breakpoint": {
+    "$type": "dimension",
+    "$description": "Kabın genişliği. Ekranın değil.",
+    "sm": {
+      "$value": "{ref.size.480}",
+      "$description": "Büyük telefon, yatay telefon"
+    },
+    "md": {
+      "$value": "{ref.size.600}",
+      "$description": "Küçük tablet"
+    },
+    "lg": {
+      "$value": "{ref.size.840}",
+      "$description": "Tablet ve pencere"
+    },
+    "xl": {
+      "$value": "{ref.size.1280}",
+      "$description": "Masaüstü"
+    }
+  }
+}

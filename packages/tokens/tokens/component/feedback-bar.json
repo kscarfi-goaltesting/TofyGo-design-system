@@ -1,0 +1,42 @@
+{
+  "$description": "FeedbackBar: cevaptan sonra alttan gelen çubuk",
+  "feedback-bar": {
+    "padding": {
+      "$type": "dimension",
+      "$value": "{space.md}"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.card}"
+    },
+    "tofy-size": {
+      "$type": "dimension",
+      "$value": {
+        "value": 96,
+        "unit": "px"
+      },
+      "$description": "Tam figür en az 96 px"
+    },
+    "$type": "color",
+    "fill": {
+      "$value": "{surface.raised}",
+      "$description": "Zemin beyaz kalır, renk ikondadır (karar 0011)"
+    },
+    "border": {
+      "$value": "{border.divider}"
+    },
+    "correct-icon": {
+      "$value": "{icon.correct}"
+    },
+    "not-yet-icon": {
+      "$value": "{icon.not-yet}"
+    },
+    "hint-icon": {
+      "$value": "{icon.info}"
+    }
+  }
+}

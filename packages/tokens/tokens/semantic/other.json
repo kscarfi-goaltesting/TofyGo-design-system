@@ -1,0 +1,103 @@
+{
+  "opacity": {
+    "$type": "number",
+    "hover": {
+      "$value": "{ref.opacity.50}",
+      "$description": "Üzerine gelince basılı tonun yarısı görünür"
+    },
+    "pressed": {
+      "$value": "{ref.opacity.100}"
+    },
+    "hidden": {
+      "$value": "{ref.opacity.0}"
+    },
+    "waiting": {
+      "$value": "{ref.opacity.60}",
+      "$description": "Sırası gelmemiş süs"
+    }
+  },
+  "layer": {
+    "$type": "number",
+    "$description": "Katman sırası.",
+    "base": {
+      "$value": "{ref.layer.0}"
+    },
+    "raised": {
+      "$value": "{ref.layer.10}"
+    },
+    "sticky": {
+      "$value": "{ref.layer.100}"
+    },
+    "header": {
+      "$value": "{ref.layer.200}"
+    },
+    "overlay": {
+      "$value": "{ref.layer.1000}"
+    },
+    "popover": {
+      "$value": "{ref.layer.1100}"
+    },
+    "toast": {
+      "$value": "{ref.layer.1200}"
+    },
+    "tooltip": {
+      "$value": "{ref.layer.1300}"
+    },
+    "skip-link": {
+      "$value": "{ref.layer.1400}"
+    }
+  },
+  "sound": {
+    "$type": "number",
+    "$description": "Ses düzeyi, LUFS. Varsayılan kapalıdır, İngilizce kelime çalarken efekt çalmaz.",
+    "voice": {
+      "$value": "{ref.loudness.minus-16}",
+      "$description": "Kelime sesi. Ölçünün başlangıcı"
+    },
+    "city-done": {
+      "$value": "{ref.loudness.minus-15}"
+    },
+    "task-done": {
+      "$value": "{ref.loudness.minus-18}"
+    },
+    "music": {
+      "$value": "{ref.loudness.minus-20}",
+      "$description": "Kelime çalarken 12 dB iner"
+    },
+    "correct": {
+      "$value": "{ref.loudness.minus-22}"
+    },
+    "not-yet": {
+      "$value": "{ref.loudness.minus-28}"
+    },
+    "button": {
+      "$value": "{ref.loudness.minus-30}"
+    },
+    "tap": {
+      "$value": "{ref.loudness.minus-38}"
+    }
+  },
+  "haptic": {
+    "$type": "string",
+    "$description": "Titreşim türü. Varsayılan kapalıdır.",
+    "tap": {
+      "$value": "selection"
+    },
+    "press": {
+      "$value": "impact-light"
+    },
+    "correct": {
+      "$value": "notification-success"
+    },
+    "not-yet": {
+      "$value": "impact-light",
+      "$description": "Uyarı titreşimi değil: yanlış cevap cezalandırılmaz"
+    },
+    "stamp": {
+      "$value": "impact-heavy"
+    },
+    "celebrate": {
+      "$value": "notification-success"
+    }
+  }
+}

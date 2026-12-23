@@ -1,0 +1,33 @@
+{
+  "$description": "Spinner: sırayla dolan dört parmak",
+  "spinner": {
+    "size": {
+      "$type": "dimension",
+      "sm": {
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        }
+      },
+      "md": {
+        "$value": {
+          "value": 48,
+          "unit": "px"
+        }
+      },
+      "lg": {
+        "$value": {
+          "value": 96,
+          "unit": "px"
+        }
+      }
+    },
+    "$type": "color",
+    "full": {
+      "$value": "{fill.progress.full}"
+    },
+    "empty": {
+      "$value": "{fill.progress.empty}"
+    }
+  }
+}

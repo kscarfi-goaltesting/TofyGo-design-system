@@ -1,0 +1,185 @@
+{
+  "$description": "Button ve IconButton",
+  "button": {
+    "height": {
+      "$type": "dimension",
+      "$extensions": {
+        "com.tofygo.default-size": true
+      },
+      "xs": {
+        "$value": "{size.control.xs}"
+      },
+      "sm": {
+        "$value": "{size.control.sm}"
+      },
+      "md": {
+        "$value": "{size.control.md}"
+      },
+      "lg": {
+        "$value": "{size.control.lg}"
+      },
+      "xl": {
+        "$value": "{size.control.xl}"
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$extensions": {
+        "com.tofygo.default-size": true
+      },
+      "xs": {
+        "$value": "{radius.control.xs}"
+      },
+      "sm": {
+        "$value": "{radius.control.sm}"
+      },
+      "md": {
+        "$value": "{radius.control.md}"
+      },
+      "lg": {
+        "$value": "{radius.control.lg}"
+      },
+      "xl": {
+        "$value": "{radius.control.xl}"
+      }
+    },
+    "type": {
+      "$type": "typography",
+      "$extensions": {
+        "com.tofygo.default-size": true
+      },
+      "xs": {
+        "$value": "{type.control.xs}"
+      },
+      "sm": {
+        "$value": "{type.control.sm}"
+      },
+      "md": {
+        "$value": "{type.control.md}"
+      },
+      "lg": {
+        "$value": "{type.control.lg}"
+      },
+      "xl": {
+        "$value": "{type.control.xl}"
+      }
+    },
+    "padding": {
+      "$type": "dimension",
+      "$description": "Yan boşluk",
+      "$extensions": {
+        "com.tofygo.default-size": true
+      },
+      "xs": {
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        }
+      },
+      "sm": {
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        }
+      },
+      "md": {
+        "$value": {
+          "value": 20,
+          "unit": "px"
+        }
+      },
+      "lg": {
+        "$value": {
+          "value": 28,
+          "unit": "px"
+        }
+      },
+      "xl": {
+        "$value": {
+          "value": 32,
+          "unit": "px"
+        }
+      }
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.xs}",
+      "$description": "İkon ile yazı arası"
+    },
+    "icon-size": {
+      "$type": "dimension",
+      "$value": "{size.icon.sm}"
+    },
+    "primary": {
+      "$type": "color",
+      "fill": {
+        "$value": "{fill.primary.default}"
+      },
+      "pressed": {
+        "$value": "{fill.primary.pressed}"
+      },
+      "text": {
+        "$value": "{text.on-primary}"
+      }
+    },
+    "secondary": {
+      "$type": "color",
+      "fill": {
+        "$value": "{fill.secondary.default}"
+      },
+      "pressed": {
+        "$value": "{fill.secondary.pressed}"
+      },
+      "text": {
+        "$value": "{text.on-secondary}"
+      }
+    },
+    "quiet": {
+      "$type": "color",
+      "border": {
+        "$value": "{border.control}"
+      },
+      "pressed": {
+        "$value": "{fill.neutral.default}"
+      },
+      "text": {
+        "$value": "{text.link}"
+      }
+    },
+    "accent": {
+      "$type": "color",
+      "fill": {
+        "$value": "{fill.accent.default}",
+        "$description": "Yalnızca Passport ve Night Train yüzeyde"
+      },
+      "pressed": {
+        "$value": "{fill.accent.pressed}"
+      },
+      "text": {
+        "$value": "{text.on-accent}"
+      }
+    },
+    "critical": {
+      "$type": "color",
+      "fill": {
+        "$value": "{fill.critical.default}",
+        "$description": "Yalnızca adult. Çöp kutusu ikonu ve fiille"
+      },
+      "pressed": {
+        "$value": "{fill.critical.pressed}"
+      },
+      "text": {
+        "$value": "{text.on-critical}"
+      }
+    },
+    "disabled": {
+      "$type": "color",
+      "fill": {
+        "$value": "{fill.disabled}"
+      },
+      "text": {
+        "$value": "{text.disabled}"
+      }
+    }
+  }
+}

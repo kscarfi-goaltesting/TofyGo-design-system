@@ -1,0 +1,27 @@
+{
+  "$description": "TofyStage",
+  "tofy-stage": {
+    "size": {
+      "$type": "dimension",
+      "sm": {
+        "$value": {
+          "value": 96,
+          "unit": "px"
+        },
+        "$description": "Tam figürün en küçük boyu"
+      },
+      "md": {
+        "$value": {
+          "value": 160,
+          "unit": "px"
+        }
+      },
+      "lg": {
+        "$value": {
+          "value": 280,
+          "unit": "px"
+        }
+      }
+    }
+  }
+}

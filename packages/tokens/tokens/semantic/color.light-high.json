@@ -1,0 +1,187 @@
+{
+  "$description": "Açık mod, yüksek kontrast: yalnızca normalden ayrılanlar",
+  "text": {
+    "soft": {
+      "$type": "color",
+      "$value": "{ref.night-train.600}",
+      "$description": "Yardımcı metin"
+    },
+    "disabled": {
+      "$type": "color",
+      "$value": "{ref.night-train.600}",
+      "$description": "Pasif kontrolün yazısı. Okunur kalır"
+    },
+    "link": {
+      "$type": "color",
+      "$value": "{ref.night-train.700}",
+      "$description": "Bağlantı ve sessiz buton. Bağlantının altı çizilidir"
+    }
+  },
+  "fill": {
+    "primary": {
+      "default": {
+        "$type": "color",
+        "$value": "{ref.passport.700}",
+        "$description": "Ana buton. Ekranda bir tane"
+      },
+      "pressed": {
+        "$type": "color",
+        "$value": "{ref.night-train.600}",
+        "$description": "Basılan ana buton: bir ton koyu"
+      },
+      "strong": {
+        "$type": "color",
+        "$value": "{ref.night-train.700}"
+      }
+    },
+    "neutral": {
+      "strong": {
+        "$type": "color",
+        "$value": "{ref.night-train.600}"
+      }
+    },
+    "correct": {
+      "default": {
+        "$type": "color",
+        "$value": "{ref.city-park.100}",
+        "$description": "Doğru cevap ve onay"
+      },
+      "strong": {
+        "$type": "color",
+        "$value": "{ref.city-park.900}"
+      }
+    },
+    "not-yet": {
+      "strong": {
+        "$type": "color",
+        "$value": "{ref.street-light.900}"
+      }
+    },
+    "info": {
+      "default": {
+        "$type": "color",
+        "$value": "{ref.passport.700}"
+      }
+    },
+    "progress": {
+      "full": {
+        "$type": "color",
+        "$value": "{ref.passport.700}",
+        "$description": "Dolan çubuk, açık anahtar, dolu parmak"
+      }
+    }
+  },
+  "border": {
+    "control": {
+      "$type": "color",
+      "$value": "{ref.night-train.600}",
+      "$description": "Şık, giriş alanı, sessiz buton"
+    },
+    "control-hover": {
+      "$type": "color",
+      "$value": "{ref.night-train.700}"
+    },
+    "disabled": {
+      "$type": "color",
+      "$value": "{ref.dusk.600}"
+    },
+    "divider": {
+      "$type": "color",
+      "$value": "{ref.dusk.600}",
+      "$description": "Yalnızca süs çizgisi"
+    },
+    "overlay": {
+      "$type": "color",
+      "$value": "{ref.night-train.600}",
+      "$description": "Açılır katmanın kenarı"
+    },
+    "selected": {
+      "$type": "color",
+      "$value": "{ref.passport.700}"
+    },
+    "correct": {
+      "$type": "color",
+      "$value": "{ref.city-park.900}"
+    },
+    "not-yet": {
+      "$type": "color",
+      "$value": "{ref.street-light.900}"
+    },
+    "info": {
+      "$type": "color",
+      "$value": "{ref.passport.700}"
+    },
+    "empty-stamp": {
+      "$type": "color",
+      "$value": "{ref.night-train.600}",
+      "$description": "Boş damga yerinin kesik çizgisi"
+    }
+  },
+  "icon": {
+    "soft": {
+      "$type": "color",
+      "$value": "{ref.night-train.600}"
+    },
+    "primary": {
+      "$type": "color",
+      "$value": "{ref.passport.700}"
+    },
+    "correct": {
+      "$type": "color",
+      "$value": "{ref.city-park.900}"
+    },
+    "not-yet": {
+      "$type": "color",
+      "$value": "{ref.street-light.900}"
+    },
+    "info": {
+      "$type": "color",
+      "$value": "{ref.passport.700}"
+    },
+    "ink": {
+      "$type": "color",
+      "$value": "{ref.passport.700}",
+      "$description": "Mürekkep damlası"
+    },
+    "disabled": {
+      "$type": "color",
+      "$value": "{ref.night-train.600}"
+    }
+  },
+  "chart": {
+    "first": {
+      "$type": "color",
+      "$value": "{ref.passport.700}",
+      "$description": "Rapordaki en uzun çubuk"
+    },
+    "rest-border": {
+      "$type": "color",
+      "$value": "{ref.night-train.600}",
+      "$description": "Kalan çubukların kenarı: Dusk tek başına 3:1 vermez"
+    }
+  },
+  "tone": {
+    "dusk": {
+      "surface": {
+        "$type": "color",
+        "$value": "{ref.dusk.200}",
+        "$description": "Karşılama ekranı"
+      },
+      "paw": {
+        "$type": "color",
+        "$value": "{ref.dusk.300}"
+      }
+    },
+    "passport": {
+      "surface": {
+        "$type": "color",
+        "$value": "{ref.passport.700}",
+        "$description": "Yolculuk ekranı. İçi koyu mod sayılır"
+      },
+      "paw": {
+        "$type": "color",
+        "$value": "{ref.night-train.600}"
+      }
+    }
+  }
+}

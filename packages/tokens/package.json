@@ -5,22 +5,38 @@
   "description": "TofyGo token'ları: DTCG kaynak; CSS, TypeScript, React Native ve Figma çıktısı.",
   "license": "UNLICENSED",
   "type": "module",
-  "sideEffects": ["*.css"],
+  "sideEffects": [
+    "*.css"
+  ],
   "exports": {
-    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
     "./css": "./dist/tokens.css",
     "./tokens.css": "./dist/tokens.css",
     "./fonts.css": "./dist/fonts.css",
-    "./native": { "types": "./dist/native.d.ts", "default": "./dist/native.js" },
-    "./postcss": { "types": "./build/postcss.d.ts", "default": "./build/postcss.js" },
+    "./native": {
+      "types": "./dist/native.d.ts",
+      "default": "./dist/native.js"
+    },
+    "./postcss": {
+      "types": "./build/postcss.d.ts",
+      "default": "./build/postcss.js"
+    },
     "./meta.json": "./dist/meta.json",
     "./figma.json": "./dist/figma.json",
     "./package.json": "./package.json"
   },
-  "files": ["dist", "tokens", "build/postcss.js", "build/postcss.d.ts"],
+  "files": [
+    "dist",
+    "tokens",
+    "build/postcss.js",
+    "build/postcss.d.ts"
+  ],
   "scripts": {
     "build": "node build/build.ts",
-    "contrast": "node build/contrast-report.ts",
+    "color": "node build/set-color.ts",
     "typecheck": "tsc -p tsconfig.json",
     "test": "node --test \"test/*.test.ts\""
   },

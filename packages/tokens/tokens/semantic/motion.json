@@ -1,0 +1,242 @@
+{
+  "motion": {
+    "$type": "transition",
+    "$description": "Hazır hareketler: süre, gecikme ve eğri birlikte.",
+    "press-in": {
+      "$value": {
+        "duration": "{ref.duration.60}",
+        "delay": "{ref.duration.0}",
+        "timingFunction": "{ref.easing.press}"
+      },
+      "$description": "Buton iner, bir ton koyulaşır"
+    },
+    "press-out": {
+      "$value": {
+        "duration": "{ref.duration.180}",
+        "delay": "{ref.duration.0}",
+        "timingFunction": "{ref.easing.settle}"
+      },
+      "$description": "Buton geri döner"
+    },
+    "state": {
+      "$value": {
+        "duration": "{ref.duration.100}",
+        "delay": "{ref.duration.0}",
+        "timingFunction": "{ref.easing.lift}"
+      },
+      "$description": "Durum rengi belirir"
+    },
+    "fade": {
+      "$value": {
+        "duration": "{ref.duration.150}",
+        "delay": "{ref.duration.0}",
+        "timingFunction": "{ref.easing.lift}"
+      },
+      "$description": "Belirme, görsel yüklenmesi"
+    },
+    "check": {
+      "$value": {
+        "duration": "{ref.duration.180}",
+        "delay": "{ref.duration.0}",
+        "timingFunction": "{ref.easing.settle}"
+      },
+      "$description": "Onay işareti, radyo noktası"
+    },
+    "toggle": {
+      "$value": {
+        "duration": "{ref.duration.240}",
+        "delay": "{ref.duration.0}",
+        "timingFunction": "{ref.easing.settle}"
+      },
+      "$description": "Anahtar topuzu, biten adım"
+    },
+    "place": {
+      "$value": {
+        "duration": "{ref.duration.240}",
+        "delay": "{ref.duration.0}",
+        "timingFunction": "{ref.easing.settle}"
+      },
+      "$description": "Kart ya da harf yerine oturur"
+    },
+    "open": {
+      "$value": {
+        "duration": "{ref.duration.280}",
+        "delay": "{ref.duration.0}",
+        "timingFunction": "{ref.easing.flow}"
+      },
+      "$description": "Panel, liste, çubuk açılır"
+    },
+    "close": {
+      "$value": {
+        "duration": "{ref.duration.180}",
+        "delay": "{ref.duration.0}",
+        "timingFunction": "{ref.easing.lift}"
+      },
+      "$description": "Panel kapanır"
+    },
+    "slide": {
+      "$value": {
+        "duration": "{ref.duration.280}",
+        "delay": "{ref.duration.0}",
+        "timingFunction": "{ref.easing.flow}"
+      },
+      "$description": "Seçim işareti kayar, ay değişir"
+    },
+    "screen": {
+      "$value": {
+        "duration": "{ref.duration.280}",
+        "delay": "{ref.duration.0}",
+        "timingFunction": "{ref.easing.flow}"
+      },
+      "$description": "Ekran pasaport sayfası gibi yana kayar"
+    },
+    "sheet": {
+      "$value": {
+        "duration": "{ref.duration.360}",
+        "delay": "{ref.duration.0}",
+        "timingFunction": "{ref.easing.flow}"
+      },
+      "$description": "Alt panel"
+    },
+    "progress": {
+      "$value": {
+        "duration": "{ref.duration.360}",
+        "delay": "{ref.duration.0}",
+        "timingFunction": "{ref.easing.flow}"
+      },
+      "$description": "Çubuk dolar"
+    },
+    "flip": {
+      "$value": {
+        "duration": "{ref.duration.360}",
+        "delay": "{ref.duration.0}",
+        "timingFunction": "{ref.easing.flow}"
+      },
+      "$description": "Kelime kartı döner"
+    },
+    "flip-small": {
+      "$value": {
+        "duration": "{ref.duration.280}",
+        "delay": "{ref.duration.0}",
+        "timingFunction": "{ref.easing.flow}"
+      },
+      "$description": "Hafıza taşı döner"
+    },
+    "icon": {
+      "$value": {
+        "duration": "{ref.duration.420}",
+        "delay": "{ref.duration.0}",
+        "timingFunction": "{ref.easing.flow}"
+      },
+      "$description": "İkonun tek turu. Üst sınır"
+    },
+    "reduced": {
+      "$value": {
+        "duration": "{ref.duration.150}",
+        "delay": "{ref.duration.0}",
+        "timingFunction": "{ref.easing.lift}"
+      },
+      "$description": "Azaltılmış harekette tek geçiş"
+    },
+    "paw-lift": {
+      "$value": {
+        "duration": "{ref.duration.120}",
+        "delay": "{ref.duration.0}",
+        "timingFunction": "{ref.easing.lift}"
+      }
+    },
+    "paw-press": {
+      "$value": {
+        "duration": "{ref.duration.80}",
+        "delay": "{ref.duration.0}",
+        "timingFunction": "{ref.easing.press}"
+      }
+    },
+    "paw-settle": {
+      "$value": {
+        "duration": "{ref.duration.140}",
+        "delay": "{ref.duration.0}",
+        "timingFunction": "{ref.easing.settle}"
+      },
+      "$description": "settle alt sınırının tek istisnası (karar 0011)"
+    }
+  },
+  "ease": {
+    "$type": "cubicBezier",
+    "lift": {
+      "$value": "{ref.easing.lift}",
+      "$description": "Ağır kalkar"
+    },
+    "press": {
+      "$value": "{ref.easing.press}",
+      "$description": "Hızlı basar"
+    },
+    "settle": {
+      "$value": "{ref.easing.settle}",
+      "$description": "Yerine oturur"
+    },
+    "flow": {
+      "$value": "{ref.easing.flow}",
+      "$description": "Akar"
+    }
+  },
+  "delay": {
+    "$type": "duration",
+    "spinner": {
+      "$value": "{ref.duration.1000}",
+      "$description": "İlk saniyede bekleme göstergesi çıkmaz"
+    },
+    "long": {
+      "$value": "{ref.duration.8000}",
+      "$description": "Uzun beklemede ne yapılabileceği söylenir"
+    },
+    "tooltip": {
+      "$value": "{ref.duration.500}"
+    },
+    "toast": {
+      "$value": "{ref.duration.6000}",
+      "$description": "Haberin ekranda kaldığı süre"
+    },
+    "breath": {
+      "$value": "{ref.duration.400}",
+      "$description": "Tofy’nin iki hareketi arası"
+    },
+    "toe": {
+      "$value": "{ref.duration.110}",
+      "$description": "İki parmak arası"
+    },
+    "step": {
+      "$value": "{ref.duration.170}",
+      "$description": "Haritada iki adım arası"
+    },
+    "loading-toe": {
+      "$value": "{ref.duration.480}",
+      "$description": "Beklemede parmak başına"
+    }
+  },
+  "budget": {
+    "$type": "duration",
+    "$description": "Bir anın en uzun süresi.",
+    "press": {
+      "$value": "{ref.duration.100}"
+    },
+    "screen": {
+      "$value": "{ref.duration.280}"
+    },
+    "correct": {
+      "$value": "{ref.duration.900}"
+    },
+    "not-yet": {
+      "$value": "{ref.duration.1500}"
+    },
+    "task-done": {
+      "$value": "{ref.duration.1900}"
+    },
+    "city-done": {
+      "$value": "{ref.duration.2800}"
+    },
+    "icon": {
+      "$value": "{ref.duration.420}"
+    }
+  }
+}

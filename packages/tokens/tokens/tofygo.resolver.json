@@ -1,0 +1,144 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/resolver.json",
+  "name": "TofyGo",
+  "version": "2025.10",
+  "description": "Ham → anlamsal → bileşen. Renk modu (tema × kontrast) ve kitle iki bağımsız eksendir.",
+  "sets": {
+    "ref": {
+      "description": "Ham değerler",
+      "sources": [
+        {
+          "$ref": "./ref/color.json"
+        },
+        {
+          "$ref": "./ref/dimension.json"
+        },
+        {
+          "$ref": "./ref/type.json"
+        },
+        {
+          "$ref": "./ref/motion.json"
+        },
+        {
+          "$ref": "./ref/other.json"
+        }
+      ]
+    },
+    "semantic": {
+      "description": "Moddan etkilenmeyen anlamsal değerler",
+      "sources": [
+        {
+          "$ref": "./semantic/dimension.json"
+        },
+        {
+          "$ref": "./semantic/type.json"
+        },
+        {
+          "$ref": "./semantic/motion.json"
+        },
+        {
+          "$ref": "./semantic/other.json"
+        }
+      ]
+    },
+    "component": {
+      "description": "Bileşen değerleri. Her dosyayı yalnızca o bileşen okur",
+      "sources": [
+        {
+          "$ref": "./component/answer-option.json"
+        },
+        {
+          "$ref": "./component/button.json"
+        },
+        {
+          "$ref": "./component/card.json"
+        },
+        {
+          "$ref": "./component/feedback-bar.json"
+        },
+        {
+          "$ref": "./component/field.json"
+        },
+        {
+          "$ref": "./component/progress.json"
+        },
+        {
+          "$ref": "./component/spinner.json"
+        },
+        {
+          "$ref": "./component/surface.json"
+        },
+        {
+          "$ref": "./component/tofy-stage.json"
+        }
+      ]
+    }
+  },
+  "modifiers": {
+    "color": {
+      "description": "Tema × kontrast",
+      "default": "light",
+      "contexts": {
+        "light": [
+          {
+            "$ref": "./semantic/color.light.json"
+          }
+        ],
+        "dark": [
+          {
+            "$ref": "./semantic/color.dark.json"
+          }
+        ],
+        "light-high": [
+          {
+            "$ref": "./semantic/color.light.json"
+          },
+          {
+            "$ref": "./semantic/color.light-high.json"
+          }
+        ],
+        "dark-high": [
+          {
+            "$ref": "./semantic/color.dark.json"
+          },
+          {
+            "$ref": "./semantic/color.dark-high.json"
+          }
+        ]
+      }
+    },
+    "audience": {
+      "description": "Kitle",
+      "default": "child",
+      "contexts": {
+        "child": [
+          {
+            "$ref": "./semantic/audience.child.json"
+          }
+        ],
+        "adult": [
+          {
+            "$ref": "./semantic/audience.adult.json"
+          }
+        ]
+      }
+    }
+  },
+  "resolutionOrder": [
+    {
+      "$ref": "#/sets/ref"
+    },
+    {
+      "$ref": "#/sets/semantic"
+    },
+    {
+      "$ref": "#/modifiers/color"
+    },
+    {
+      "$ref": "#/modifiers/audience"
+    },
+    {
+      "$ref": "#/sets/component"
+    }
+  ]
+}

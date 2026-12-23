@@ -1,0 +1,197 @@
+{
+  "type": {
+    "$type": "typography",
+    "$description": "Yazı stilleri.",
+    "display": {
+      "narrow": {
+        "$value": {
+          "fontFamily": "{ref.font-family.title}",
+          "fontSize": "{ref.font-size.36}",
+          "fontWeight": "{ref.font-weight.bold}",
+          "lineHeight": "{ref.line-height.110}",
+          "letterSpacing": "{ref.letter-spacing.0}"
+        },
+        "$description": "Ekran başlığı, 840 px’ten dar kapta"
+      }
+    },
+    "title": {
+      "narrow": {
+        "$value": {
+          "fontFamily": "{ref.font-family.title}",
+          "fontSize": "{ref.font-size.28}",
+          "fontWeight": "{ref.font-weight.bold}",
+          "lineHeight": "{ref.line-height.110}",
+          "letterSpacing": "{ref.letter-spacing.0}"
+        },
+        "$description": "Bölüm başlığı"
+      }
+    },
+    "card": {
+      "narrow": {
+        "$value": {
+          "fontFamily": "{ref.font-family.title}",
+          "fontSize": "{ref.font-size.22}",
+          "fontWeight": "{ref.font-weight.bold}",
+          "lineHeight": "{ref.line-height.120}",
+          "letterSpacing": "{ref.letter-spacing.0}"
+        },
+        "$description": "Kart adı"
+      }
+    },
+    "word": {
+      "$value": {
+        "fontFamily": "{ref.font-family.text}",
+        "fontSize": "{ref.font-size.36}",
+        "fontWeight": "{ref.font-weight.bold}",
+        "lineHeight": "{ref.line-height.120}",
+        "letterSpacing": "{ref.letter-spacing.0}"
+      },
+      "$description": "Öğretilen kelime"
+    },
+    "body": {
+      "$value": {
+        "fontFamily": "{ref.font-family.text}",
+        "fontSize": "{ref.font-size.18}",
+        "fontWeight": "{ref.font-weight.regular}",
+        "lineHeight": "{ref.line-height.150}",
+        "letterSpacing": "{ref.letter-spacing.0}"
+      },
+      "$description": "Metin"
+    },
+    "body-strong": {
+      "$value": {
+        "fontFamily": "{ref.font-family.text}",
+        "fontSize": "{ref.font-size.18}",
+        "fontWeight": "{ref.font-weight.bold}",
+        "lineHeight": "{ref.line-height.150}",
+        "letterSpacing": "{ref.letter-spacing.0}"
+      },
+      "$description": "Metin içinde vurgu"
+    },
+    "label": {
+      "$value": {
+        "fontFamily": "{ref.font-family.text}",
+        "fontSize": "{ref.font-size.18}",
+        "fontWeight": "{ref.font-weight.bold}",
+        "lineHeight": "{ref.line-height.130}",
+        "letterSpacing": "{ref.letter-spacing.0}"
+      },
+      "$description": "Form etiketi, liste satırının adı"
+    },
+    "helper": {
+      "$value": {
+        "fontFamily": "{ref.font-family.text}",
+        "fontSize": "{ref.font-size.15}",
+        "fontWeight": "{ref.font-weight.regular}",
+        "lineHeight": "{ref.line-height.140}",
+        "letterSpacing": "{ref.letter-spacing.0}"
+      },
+      "$description": "Yardımcı metin. En küçük yazı"
+    },
+    "helper-strong": {
+      "$value": {
+        "fontFamily": "{ref.font-family.text}",
+        "fontSize": "{ref.font-size.15}",
+        "fontWeight": "{ref.font-weight.bold}",
+        "lineHeight": "{ref.line-height.140}",
+        "letterSpacing": "{ref.letter-spacing.0}"
+      },
+      "$description": "Etiket ve sayaç"
+    },
+    "control": {
+      "xs": {
+        "$value": {
+          "fontFamily": "{ref.font-family.text}",
+          "fontSize": "{ref.font-size.15}",
+          "fontWeight": "{ref.font-weight.bold}",
+          "lineHeight": "{ref.line-height.120}",
+          "letterSpacing": "{ref.letter-spacing.0}"
+        }
+      },
+      "sm": {
+        "$value": {
+          "fontFamily": "{ref.font-family.text}",
+          "fontSize": "{ref.font-size.16}",
+          "fontWeight": "{ref.font-weight.bold}",
+          "lineHeight": "{ref.line-height.120}",
+          "letterSpacing": "{ref.letter-spacing.0}"
+        }
+      },
+      "md": {
+        "$value": {
+          "fontFamily": "{ref.font-family.text}",
+          "fontSize": "{ref.font-size.18}",
+          "fontWeight": "{ref.font-weight.bold}",
+          "lineHeight": "{ref.line-height.120}",
+          "letterSpacing": "{ref.letter-spacing.0}"
+        }
+      },
+      "lg": {
+        "$value": {
+          "fontFamily": "{ref.font-family.text}",
+          "fontSize": "{ref.font-size.20}",
+          "fontWeight": "{ref.font-weight.bold}",
+          "lineHeight": "{ref.line-height.120}",
+          "letterSpacing": "{ref.letter-spacing.0}"
+        }
+      },
+      "xl": {
+        "$value": {
+          "fontFamily": "{ref.font-family.text}",
+          "fontSize": "{ref.font-size.20}",
+          "fontWeight": "{ref.font-weight.bold}",
+          "lineHeight": "{ref.line-height.120}",
+          "letterSpacing": "{ref.letter-spacing.0}"
+        }
+      }
+    },
+    "field": {
+      "xs": {
+        "$value": {
+          "fontFamily": "{ref.font-family.text}",
+          "fontSize": "{ref.font-size.16}",
+          "fontWeight": "{ref.font-weight.regular}",
+          "lineHeight": "{ref.line-height.120}",
+          "letterSpacing": "{ref.letter-spacing.0}"
+        },
+        "$description": "16 px altına inmez: iOS Safari sayfayı büyütür"
+      },
+      "sm": {
+        "$value": {
+          "fontFamily": "{ref.font-family.text}",
+          "fontSize": "{ref.font-size.16}",
+          "fontWeight": "{ref.font-weight.regular}",
+          "lineHeight": "{ref.line-height.120}",
+          "letterSpacing": "{ref.letter-spacing.0}"
+        }
+      },
+      "md": {
+        "$value": {
+          "fontFamily": "{ref.font-family.text}",
+          "fontSize": "{ref.font-size.18}",
+          "fontWeight": "{ref.font-weight.regular}",
+          "lineHeight": "{ref.line-height.120}",
+          "letterSpacing": "{ref.letter-spacing.0}"
+        }
+      },
+      "lg": {
+        "$value": {
+          "fontFamily": "{ref.font-family.text}",
+          "fontSize": "{ref.font-size.18}",
+          "fontWeight": "{ref.font-weight.regular}",
+          "lineHeight": "{ref.line-height.120}",
+          "letterSpacing": "{ref.letter-spacing.0}"
+        }
+      },
+      "xl": {
+        "$value": {
+          "fontFamily": "{ref.font-family.text}",
+          "fontSize": "{ref.font-size.20}",
+          "fontWeight": "{ref.font-weight.regular}",
+          "lineHeight": "{ref.line-height.120}",
+          "letterSpacing": "{ref.letter-spacing.0}"
+        }
+      }
+    }
+  }
+}

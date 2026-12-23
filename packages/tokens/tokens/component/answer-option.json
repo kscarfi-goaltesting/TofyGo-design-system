@@ -1,0 +1,81 @@
+{
+  "$description": "AnswerOption: soru şıkkı",
+  "answer-option": {
+    "height": {
+      "$type": "dimension",
+      "lg": {
+        "$value": "{size.control.lg}"
+      },
+      "xl": {
+        "$value": "{size.control.xl}"
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.field.lg}"
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{space.sm}"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.xs}"
+    },
+    "type": {
+      "$type": "typography",
+      "$value": "{type.question}"
+    },
+    "fill": {
+      "$type": "color",
+      "default": {
+        "$value": "{surface.raised}"
+      },
+      "pressed": {
+        "$value": "{fill.neutral.default}"
+      },
+      "selected": {
+        "$value": "{surface.selected}"
+      },
+      "correct": {
+        "$value": "{fill.correct.subtle}"
+      },
+      "not-yet": {
+        "$value": "{fill.not-yet.subtle}"
+      },
+      "disabled": {
+        "$value": "{fill.disabled}"
+      }
+    },
+    "border": {
+      "$type": "color",
+      "default": {
+        "$value": "{border.control}"
+      },
+      "hover": {
+        "$value": "{border.control-hover}"
+      },
+      "selected": {
+        "$value": "{border.selected}"
+      },
+      "correct": {
+        "$value": "{border.correct}"
+      },
+      "not-yet": {
+        "$value": "{border.not-yet}"
+      },
+      "disabled": {
+        "$value": "{border.disabled}"
+      }
+    },
+    "icon": {
+      "$type": "color",
+      "correct": {
+        "$value": "{icon.correct}"
+      },
+      "not-yet": {
+        "$value": "{icon.not-yet}"
+      }
+    }
+  }
+}

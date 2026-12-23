@@ -1,0 +1,135 @@
+{
+  "$description": "Bütün form alanlarının ortak kabı: TextField, Textarea, SearchField, NumberInput, Select, Combobox, DatePicker, PasswordField, TimePicker, TagInput",
+  "field": {
+    "height": {
+      "$type": "dimension",
+      "xs": {
+        "$value": "{size.control.xs}"
+      },
+      "sm": {
+        "$value": "{size.control.sm}"
+      },
+      "md": {
+        "$value": "{size.control.md}"
+      },
+      "lg": {
+        "$value": "{size.control.lg}"
+      },
+      "xl": {
+        "$value": "{size.control.xl}"
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "xs": {
+        "$value": "{radius.field.xs}"
+      },
+      "sm": {
+        "$value": "{radius.field.sm}"
+      },
+      "md": {
+        "$value": "{radius.field.md}"
+      },
+      "lg": {
+        "$value": "{radius.field.lg}"
+      },
+      "xl": {
+        "$value": "{radius.field.xl}"
+      }
+    },
+    "type": {
+      "$type": "typography",
+      "xs": {
+        "$value": "{type.field.xs}"
+      },
+      "sm": {
+        "$value": "{type.field.sm}"
+      },
+      "md": {
+        "$value": "{type.field.md}"
+      },
+      "lg": {
+        "$value": "{type.field.lg}"
+      },
+      "xl": {
+        "$value": "{type.field.xl}"
+      }
+    },
+    "padding": {
+      "$type": "dimension",
+      "$description": "Yan boşluk",
+      "xs": {
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        }
+      },
+      "sm": {
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        }
+      },
+      "md": {
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        }
+      },
+      "lg": {
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        }
+      },
+      "xl": {
+        "$value": {
+          "value": 20,
+          "unit": "px"
+        }
+      }
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.xs}",
+      "$description": "Etiket, alan ve yardımcı metin arası"
+    },
+    "$type": "color",
+    "fill": {
+      "$value": "{surface.raised}"
+    },
+    "border": {
+      "$value": "{border.control}"
+    },
+    "border-hover": {
+      "$value": "{border.control-hover}"
+    },
+    "border-focus": {
+      "$value": "{border.selected}"
+    },
+    "text": {
+      "$value": "{text.default}"
+    },
+    "placeholder": {
+      "$value": "{text.soft}"
+    },
+    "read-only-fill": {
+      "$value": "{surface.sunken}"
+    },
+    "disabled-fill": {
+      "$value": "{fill.disabled}"
+    },
+    "disabled-text": {
+      "$value": "{text.disabled}"
+    },
+    "disabled-border": {
+      "$value": "{border.disabled}"
+    },
+    "correct-border": {
+      "$value": "{border.correct}"
+    },
+    "not-yet-border": {
+      "$value": "{border.not-yet}"
+    }
+  }
+}
