@@ -1,0 +1,26 @@
+name: Denetim
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: denetim-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  belgeler:
+    name: Matris ve renk oranları
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Bileşen matrisi görev dosyasıyla aynı mı
+        run: node scripts/matris.mjs --check
+      - name: Renk oranları
+        run: node docs/olcumler/renk.mjs
+      - name: Android emülatörü için donanım hızlandırma var mı
+        run: ls -l /dev/kvm && nproc && free -g | sed -n 2p
