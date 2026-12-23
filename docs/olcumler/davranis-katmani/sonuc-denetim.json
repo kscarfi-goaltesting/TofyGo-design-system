@@ -1,0 +1,229 @@
+{
+  "tarih": "2026-12-23",
+  "disinaDokunma": {
+    "Popover": {
+      "radix": {
+        "kapandi": true,
+        "alttakiBasildi": 1
+      },
+      "aria": {
+        "kapandi": true,
+        "alttakiBasildi": 0
+      },
+      "karma-radix": {
+        "kapandi": true,
+        "alttakiBasildi": 1
+      },
+      "karma-aria": {
+        "kapandi": true,
+        "alttakiBasildi": 0
+      }
+    },
+    "Select": {
+      "radix": {
+        "kapandi": true,
+        "alttakiBasildi": 1
+      },
+      "aria": {
+        "kapandi": true,
+        "alttakiBasildi": 0
+      },
+      "karma-radix": {
+        "kapandi": true,
+        "alttakiBasildi": 1
+      },
+      "karma-aria": {
+        "kapandi": true,
+        "alttakiBasildi": 0
+      }
+    },
+    "DropdownMenu": {
+      "radix": {
+        "kapandi": true,
+        "alttakiBasildi": 1
+      },
+      "aria": {
+        "kapandi": true,
+        "alttakiBasildi": 0
+      },
+      "karma-radix": {
+        "kapandi": true,
+        "alttakiBasildi": 1
+      },
+      "karma-aria": {
+        "kapandi": true,
+        "alttakiBasildi": 0
+      }
+    },
+    "Combobox": {
+      "radix": {
+        "kapandi": true,
+        "alttakiBasildi": 1
+      },
+      "aria": {
+        "kapandi": true,
+        "alttakiBasildi": 1
+      },
+      "karma-radix": {
+        "kapandi": true,
+        "alttakiBasildi": 1
+      },
+      "karma-aria": {
+        "kapandi": true,
+        "alttakiBasildi": 0
+      }
+    },
+    "DatePicker": {
+      "radix": {
+        "kapandi": true,
+        "alttakiBasildi": 1
+      },
+      "aria": {
+        "kapandi": true,
+        "alttakiBasildi": 0
+      },
+      "karma-radix": {
+        "kapandi": true,
+        "alttakiBasildi": 1
+      },
+      "karma-aria": {
+        "kapandi": true,
+        "alttakiBasildi": 0
+      }
+    }
+  },
+  "yenidenEnter": {
+    "radix": {
+      "once": "Şişli",
+      "sonra": "Işık Köyü",
+      "degismedi": false
+    },
+    "aria": {
+      "once": "Şişli",
+      "sonra": "Şişli",
+      "degismedi": true
+    },
+    "karma-radix": {
+      "once": "Şişli",
+      "sonra": "Işık Köyü",
+      "degismedi": false
+    },
+    "karma-aria": {
+      "once": "Şişli",
+      "sonra": "Şişli",
+      "degismedi": true
+    }
+  },
+  "kapanistanSonraKaymaMs": {
+    "Dialog": {
+      "karma-radix": [
+        348,
+        332,
+        332,
+        332,
+        331
+      ],
+      "karma-aria": [
+        31,
+        32,
+        32,
+        32,
+        32
+      ]
+    },
+    "Select": {
+      "karma-radix": [
+        399,
+        398,
+        382,
+        382,
+        398
+      ],
+      "karma-aria": [
+        65,
+        82,
+        65,
+        65,
+        82
+      ]
+    },
+    "DropdownMenu": {
+      "karma-radix": [
+        348,
+        349,
+        349,
+        350,
+        348
+      ],
+      "karma-aria": [
+        49,
+        48,
+        48,
+        48,
+        49
+      ]
+    }
+  },
+  "icIce": {
+    "pencere radix, içindeki radix": {
+      "gecen": 6,
+      "toplam": 6,
+      "ayrinti": {
+        "Select fareyle": true,
+        "Select klavyeyle": true,
+        "Popover içindeki alana yazma": true,
+        "DatePicker takvimi": true,
+        "Combobox": true,
+        "Escape yalnızca üsttekini kapatır": true
+      }
+    },
+    "pencere aria, içindeki aria": {
+      "gecen": 6,
+      "toplam": 6,
+      "ayrinti": {
+        "Select fareyle": true,
+        "Select klavyeyle": true,
+        "Popover içindeki alana yazma": true,
+        "DatePicker takvimi": true,
+        "Combobox": true,
+        "Escape yalnızca üsttekini kapatır": true
+      }
+    },
+    "pencere radix, içindeki aria": {
+      "gecen": 2,
+      "toplam": 6,
+      "ayrinti": {
+        "Select fareyle": false,
+        "Select klavyeyle": true,
+        "Popover içindeki alana yazma": false,
+        "DatePicker takvimi": false,
+        "Combobox": true,
+        "Escape yalnızca üsttekini kapatır": false
+      }
+    },
+    "pencere aria, içindeki radix": {
+      "gecen": 1,
+      "toplam": 6,
+      "ayrinti": {
+        "Select fareyle": false,
+        "Select klavyeyle": false,
+        "Popover içindeki alana yazma": false,
+        "DatePicker takvimi": false,
+        "Combobox": false,
+        "Escape yalnızca üsttekini kapatır": true
+      }
+    }
+  },
+  "esitIs": {
+    "radix": {
+      "bilesen": 25,
+      "gzipKB": 62.81,
+      "brotliKB": 54.08
+    },
+    "aria": {
+      "bilesen": 25,
+      "gzipKB": 84,
+      "brotliKB": 70.99
+    }
+  }
+}

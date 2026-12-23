@@ -1,0 +1,129 @@
+{
+  "tarih": "2026-12-23",
+  "acilmaMs": {
+    "Combobox": {
+      "radix": [
+        42,
+        24,
+        23
+      ],
+      "aria": [
+        689,
+        662,
+        668
+      ]
+    },
+    "Select": {
+      "radix": [
+        106,
+        62,
+        73
+      ],
+      "aria": [
+        79,
+        57,
+        66
+      ]
+    },
+    "Popover": {
+      "radix": [
+        55,
+        23,
+        25
+      ],
+      "aria": [
+        67,
+        69,
+        70
+      ]
+    },
+    "DropdownMenu": {
+      "radix": [
+        42,
+        28,
+        33
+      ],
+      "aria": [
+        80,
+        58,
+        66
+      ]
+    }
+  },
+  "oynayanParmak": {
+    "yerel": {
+      "auto": {
+        "düz": 1,
+        "yatay": 0,
+        "dikey": 0,
+        "dışarı": 0
+      },
+      "pan-y": {
+        "düz": 1,
+        "yatay": 0,
+        "dikey": 0,
+        "dışarı": 0
+      },
+      "none": {
+        "düz": 1,
+        "yatay": 0,
+        "dikey": 0,
+        "dışarı": 0
+      }
+    },
+    "yerel + ek": {
+      "auto": {
+        "düz": 1,
+        "yatay": 0,
+        "dikey": 0,
+        "dışarı": 0
+      },
+      "pan-y": {
+        "düz": 1,
+        "yatay": 1,
+        "dikey": 0,
+        "dışarı": 0
+      },
+      "none": {
+        "düz": 1,
+        "yatay": 1,
+        "dikey": 1,
+        "dışarı": 0
+      }
+    },
+    "React Aria": {
+      "auto": {
+        "düz": 1,
+        "yatay": 0,
+        "dikey": 0,
+        "dışarı": 0
+      },
+      "pan-y": {
+        "düz": 1,
+        "yatay": 1,
+        "dikey": 0,
+        "dışarı": 0
+      },
+      "none": {
+        "düz": 1,
+        "yatay": 1,
+        "dikey": 1,
+        "dışarı": 0
+      }
+    }
+  },
+  "metin": {
+    "hazir": "5 seçenekler kullanılabilir.",
+    "bizim": "5 sonuç"
+  },
+  "satir": {
+    "yalnızca Radix yolunda el yazımı (Calendar, TimePicker, TagInput, Combobox, DatePicker)": 299,
+    "Radix düzeltmeleri": 212,
+    "React Aria düzeltmeleri": 113,
+    "iki yolda ortak ekler": 52
+  },
+  "ekranOkuyucuNotu": {
+    "radix": 0,
+    "aria": 41
+  }
+}

@@ -4,10 +4,23 @@ Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
 ## Faz 0
 
+**Eşit olmayan iki iş karşılaştırılıyordu.** Radix ile React Aria ölçümünde fark 47 KB görünüyordu. Radix tarafında beş bileşen elle yazılmıştı, öbür tarafta kütüphaneden geliyordu. Bağımsız denetçi buldu; aynı 25 bileşende fark 17 KB. Kural: iki seçenek ölçülürken ikisi de aynı işi yapar, yapmıyorsa fark yanına yazılır.
+
+**Testler geçti, hata duruyordu.** Elle yazılan Combobox kendi testlerinden geçmişti. Denetçi listeyi yeniden açıp Enter'a basınca seçimin sessizce değiştiğini gördü. Dışına dokunma testi de alttaki butona basılsa bile geçiyordu. Kural: bir testin neyi yakalayamadığı da yazılır; test, olmaması gereken şeyi de sayar.
+
+**Denetçilerin bulduğu yanlışlar.** Üç bağımsız denetçi, onay sayfası ve kararlar üzerinde 75 bulgu yazdı. Onaya sunulsaydı en çok zarar verecek dördü:
+
+- *GitHub'ın paket kuralını yanlış yazmıştım.* Deponun paket adıyla aynı hesapta durması gerektiğini söylüyordum; bu şart yok. Eski sunucu sürümünün belgesini güncel sanmışım. Kural: belge okurken hangi sürüm için yazıldığına bakılır.
+- *Tutulamayacak bir süre yazmıştım.* Cevap anı "toplam 900 ms" diyordu, oysa Tofy'nin dosyası tek başına 900 ms. Kural: süre bütçesi yazılırken parçaların süresi toplanır.
+- *"En iyi hâliyle" sözü doğru değildi.* Alışılmış CSS yolunun 9.864 yanlış verdiğini yazmıştım. Daha iyi kurulunca iki katmanda sıfıra iniyor, üç katmanda yine yanılıyor. Kural: bir seçenek elenirken en güçlü hâli denenir, denenmediyse öyle yazılır.
+- *Koyu mod eksikti.* Silme, doğru, henüz değil ve odak renkleri yalnızca açık mod için yazılmıştı. Faz 1 ikisini de istiyor.
+
+**Sayfa tablette taşıyordu.** Onay sayfasını 1280, 390 ve 320 px'te denemiştim; 761 ile 995 px arasında tablo dışarı çıkıyordu. Kural: sayfa 320, 390, 600, 768, 840, 1024 ve 1280 px'in hepsinde ölçülür.
+
 **Proje adı dış servise gitti.** Paket adının boş olup olmadığına bakarken npm kaydına içinde proje adı geçen altı sorgu gönderdim. Paket ya da hesap açılmadı, ama ad npm'in erişim kayıtlarına düşmüş olabilir ve bu geri alınamaz. Bütün komutları tarayıp başka böyle bir istek olmadığını doğruladım. Kural: proje, şirket ve kişi adı GitHub'daki kendi depoların dışında hiçbir sorguya yazılmaz.
 
 **Eksik okunan tablo.** Eski kenar renginin "iki açık zeminde" yetmediğini yazmıştım; hesap çıktısında üç zemin vardı. Sayfayı çıktıyla yan yana koyunca gördüm. Kural: sayı içeren cümle yazılırken betiğin çıktısı açık durur.
 
-**Haksız karşılaştırma.** İç içe mod denemesinde alışılmış CSS yolunu eksik seçicilerle kurmuştum, 729 yerleşimin 604'ünde yanlış çıktı. Örnek hataya bakınca yöntemin değil denemenin bozuk olduğunu gördüm. Yolu en iyi hâliyle yeniden kurup kökü de sekiz modda denedim. Kural: bir seçenek çok kötü çıkarsa önce ölçümden şüphelen.
+**Haksız karşılaştırma.** İç içe mod denemesinde alışılmış CSS yolunu eksik seçicilerle kurmuştum, 729 yerleşimin 604'ünde yanlış çıktı. Örnek hataya bakınca yöntemin değil denemenin bozuk olduğunu gördüm. Yolu daha iyi kurup kökü de on iki modda denedim. Kural: bir seçenek çok kötü çıkarsa önce ölçümden şüphelen.
 
 **Yarıda kalan komut zinciri.** Leeward dosyalarını sayarken `wc` bir klasöre takıldı ve `&&` zincirinin geri kalanı çalışmadı. Eksik çıktıyı görünce kalan komutları ayrı çalıştırdım. Kural: dosya sayan komuta yalnızca dosya ver (`find -type f`).

@@ -1,0 +1,1067 @@
+{
+  "tarih": "2026-12-23",
+  "surumler": {
+    "radix-ui": "1.9.1",
+    "react-aria-components": "1.23.0",
+    "react-aria": "3.54.0",
+    "react-stately": "3.52.0",
+    "@internationalized/date": "3.12.4",
+    "react": "19.3.1",
+    "esbuild": "0.28.2",
+    "vite": "8.4.5",
+    "cmdk": "1.1.1",
+    "react-day-picker": "10.0.3"
+  },
+  "not": "Küçültülmüş, üretim. React ve React DOM dışarıda. gzip 9, brotli 11. KB = 1024 bayt. React Aria: yalnızca tr-TR ve en-US metinleri (c2 hariç).",
+  "bilesen": {
+    "Accordion": {
+      "radix": {
+        "hamKB": 27.54,
+        "gzipKB": 9.34,
+        "brotliKB": 8.34
+      },
+      "radixKaynak": "radix-ui",
+      "aria": {
+        "hamKB": 43.14,
+        "gzipKB": 14.63,
+        "brotliKB": 13.24
+      },
+      "ariaKaynak": "react-aria-components"
+    },
+    "Button": {
+      "radix": {
+        "hamKB": 0.25,
+        "gzipKB": 0.18,
+        "brotliKB": 0.15
+      },
+      "radixKaynak": "yerel öge",
+      "aria": {
+        "hamKB": 37.45,
+        "gzipKB": 12.98,
+        "brotliKB": 11.76
+      },
+      "ariaKaynak": "react-aria-components"
+    },
+    "Calendar": {
+      "radix": {
+        "hamKB": 4.06,
+        "gzipKB": 1.9,
+        "brotliKB": 1.72
+      },
+      "radixKaynak": "el yazımı",
+      "aria": {
+        "hamKB": 93.96,
+        "gzipKB": 31.85,
+        "brotliKB": 28.46
+      },
+      "ariaKaynak": "react-aria-components"
+    },
+    "Checkbox": {
+      "radix": {
+        "hamKB": 17.53,
+        "gzipKB": 6.32,
+        "brotliKB": 5.65
+      },
+      "radixKaynak": "radix-ui",
+      "aria": {
+        "hamKB": 43.79,
+        "gzipKB": 14.86,
+        "brotliKB": 13.5
+      },
+      "ariaKaynak": "react-aria-components"
+    },
+    "CheckboxGroup": {
+      "radix": {
+        "hamKB": 18.07,
+        "gzipKB": 6.55,
+        "brotliKB": 5.85
+      },
+      "radixKaynak": "el yazımı",
+      "aria": {
+        "hamKB": 49.39,
+        "gzipKB": 16.44,
+        "brotliKB": 14.83
+      },
+      "ariaKaynak": "react-aria-components"
+    },
+    "Combobox": {
+      "radix": {
+        "hamKB": 79.92,
+        "gzipKB": 28.84,
+        "brotliKB": 25.61
+      },
+      "radixKaynak": "el yazımı",
+      "aria": {
+        "hamKB": 175.71,
+        "gzipKB": 55.79,
+        "brotliKB": 48.68
+      },
+      "ariaKaynak": "react-aria-components"
+    },
+    "ContextMenu": {
+      "radix": {
+        "hamKB": 96.26,
+        "gzipKB": 33.82,
+        "brotliKB": 29.9
+      },
+      "radixKaynak": "radix-ui",
+      "aria": {
+        "hamKB": 144.89,
+        "gzipKB": 45.41,
+        "brotliKB": 40.28
+      },
+      "ariaKaynak": "react-aria-components"
+    },
+    "DatePicker": {
+      "radix": {
+        "hamKB": 82.04,
+        "gzipKB": 29.56,
+        "brotliKB": 26.29
+      },
+      "radixKaynak": "el yazımı",
+      "aria": {
+        "hamKB": 188.71,
+        "gzipKB": 62.36,
+        "brotliKB": 53.32
+      },
+      "ariaKaynak": "react-aria-components"
+    },
+    "Dialog": {
+      "radix": {
+        "hamKB": 52.68,
+        "gzipKB": 18.12,
+        "brotliKB": 16.2
+      },
+      "radixKaynak": "radix-ui",
+      "aria": {
+        "hamKB": 84.44,
+        "gzipKB": 28.26,
+        "brotliKB": 25.24
+      },
+      "ariaKaynak": "react-aria-components"
+    },
+    "DropdownMenu": {
+      "radix": {
+        "hamKB": 95.59,
+        "gzipKB": 33.51,
+        "brotliKB": 29.7
+      },
+      "radixKaynak": "radix-ui",
+      "aria": {
+        "hamKB": 144.58,
+        "gzipKB": 45.3,
+        "brotliKB": 40.2
+      },
+      "ariaKaynak": "react-aria-components"
+    },
+    "FileUpload": {
+      "radix": {
+        "hamKB": 2.56,
+        "gzipKB": 1.28,
+        "brotliKB": 1.15
+      },
+      "radixKaynak": "el yazımı",
+      "aria": {
+        "hamKB": 62.5,
+        "gzipKB": 20.94,
+        "brotliKB": 18.83
+      },
+      "ariaKaynak": "react-aria-components"
+    },
+    "IconButton": {
+      "radix": {
+        "hamKB": 0.4,
+        "gzipKB": 0.25,
+        "brotliKB": 0.2
+      },
+      "radixKaynak": "yerel öge",
+      "aria": {
+        "hamKB": 37.61,
+        "gzipKB": 13.05,
+        "brotliKB": 11.81
+      },
+      "ariaKaynak": "react-aria-components"
+    },
+    "NumberInput": {
+      "radix": {
+        "hamKB": 3.05,
+        "gzipKB": 1.49,
+        "brotliKB": 1.36
+      },
+      "radixKaynak": "el yazımı",
+      "aria": {
+        "hamKB": 72.26,
+        "gzipKB": 24.15,
+        "brotliKB": 21.65
+      },
+      "ariaKaynak": "react-aria-components"
+    },
+    "PinInput": {
+      "radix": {
+        "hamKB": 31.68,
+        "gzipKB": 11.1,
+        "brotliKB": 9.98
+      },
+      "radixKaynak": "radix-ui",
+      "aria": {
+        "hamKB": 1.09,
+        "gzipKB": 0.63,
+        "brotliKB": 0.55
+      },
+      "ariaKaynak": "el yazımı"
+    },
+    "Popover": {
+      "radix": {
+        "hamKB": 76.5,
+        "gzipKB": 27.31,
+        "brotliKB": 24.25
+      },
+      "radixKaynak": "radix-ui",
+      "aria": {
+        "hamKB": 75.01,
+        "gzipKB": 25.44,
+        "brotliKB": 22.76
+      },
+      "ariaKaynak": "react-aria-components"
+    },
+    "RadioGroup": {
+      "radix": {
+        "hamKB": 32.17,
+        "gzipKB": 11.04,
+        "brotliKB": 9.87
+      },
+      "radixKaynak": "radix-ui",
+      "aria": {
+        "hamKB": 53.55,
+        "gzipKB": 17.9,
+        "brotliKB": 16.18
+      },
+      "ariaKaynak": "react-aria-components"
+    },
+    "RangeSlider": {
+      "radix": {
+        "hamKB": 33.36,
+        "gzipKB": 12.25,
+        "brotliKB": 11.04
+      },
+      "radixKaynak": "radix-ui",
+      "aria": {
+        "hamKB": 43.93,
+        "gzipKB": 15.33,
+        "brotliKB": 13.92
+      },
+      "ariaKaynak": "react-aria-components"
+    },
+    "SegmentedControl": {
+      "radix": {
+        "hamKB": 25.9,
+        "gzipKB": 9.01,
+        "brotliKB": 8.07
+      },
+      "radixKaynak": "radix-ui",
+      "aria": {
+        "hamKB": 48.78,
+        "gzipKB": 16.46,
+        "brotliKB": 14.91
+      },
+      "ariaKaynak": "react-aria-components"
+    },
+    "Select": {
+      "radix": {
+        "hamKB": 97.89,
+        "gzipKB": 34.45,
+        "brotliKB": 30.58
+      },
+      "radixKaynak": "radix-ui",
+      "aria": {
+        "hamKB": 166.14,
+        "gzipKB": 52.67,
+        "brotliKB": 45.74
+      },
+      "ariaKaynak": "react-aria-components"
+    },
+    "Sheet": {
+      "radix": {
+        "hamKB": 52.76,
+        "gzipKB": 18.14,
+        "brotliKB": 16.25
+      },
+      "radixKaynak": "radix-ui",
+      "aria": {
+        "hamKB": 84.52,
+        "gzipKB": 28.29,
+        "brotliKB": 25.27
+      },
+      "ariaKaynak": "react-aria-components"
+    },
+    "Slider": {
+      "radix": {
+        "hamKB": 31.93,
+        "gzipKB": 11.64,
+        "brotliKB": 10.46
+      },
+      "radixKaynak": "radix-ui",
+      "aria": {
+        "hamKB": 42.5,
+        "gzipKB": 14.7,
+        "brotliKB": 13.34
+      },
+      "ariaKaynak": "react-aria-components"
+    },
+    "Switch": {
+      "radix": {
+        "hamKB": 14.26,
+        "gzipKB": 5.3,
+        "brotliKB": 4.74
+      },
+      "radixKaynak": "radix-ui",
+      "aria": {
+        "hamKB": 41.97,
+        "gzipKB": 14.4,
+        "brotliKB": 13.09
+      },
+      "ariaKaynak": "react-aria-components"
+    },
+    "Table": {
+      "radix": {
+        "hamKB": 20.4,
+        "gzipKB": 7.55,
+        "brotliKB": 6.77
+      },
+      "radixKaynak": "el yazımı",
+      "aria": {
+        "hamKB": 174.3,
+        "gzipKB": 51.92,
+        "brotliKB": 45.63
+      },
+      "ariaKaynak": "react-aria-components"
+    },
+    "Tabs": {
+      "radix": {
+        "hamKB": 28.21,
+        "gzipKB": 9.77,
+        "brotliKB": 8.71
+      },
+      "radixKaynak": "radix-ui",
+      "aria": {
+        "hamKB": 105.62,
+        "gzipKB": 32.39,
+        "brotliKB": 28.87
+      },
+      "ariaKaynak": "react-aria-components"
+    },
+    "TagInput": {
+      "radix": {
+        "hamKB": 2.59,
+        "gzipKB": 1.32,
+        "brotliKB": 1.21
+      },
+      "radixKaynak": "el yazımı",
+      "aria": {
+        "hamKB": 131.85,
+        "gzipKB": 41.28,
+        "brotliKB": 36.36
+      },
+      "ariaKaynak": "react-aria-components"
+    },
+    "TextField": {
+      "radix": {
+        "hamKB": 0.58,
+        "gzipKB": 0.37,
+        "brotliKB": 0.31
+      },
+      "radixKaynak": "yerel öge",
+      "aria": {
+        "hamKB": 32.89,
+        "gzipKB": 11.41,
+        "brotliKB": 10.34
+      },
+      "ariaKaynak": "react-aria-components"
+    },
+    "TimePicker": {
+      "radix": {
+        "hamKB": 3.02,
+        "gzipKB": 1.5,
+        "brotliKB": 1.37
+      },
+      "radixKaynak": "el yazımı",
+      "aria": {
+        "hamKB": 120.94,
+        "gzipKB": 39.76,
+        "brotliKB": 35.01
+      },
+      "ariaKaynak": "react-aria-components"
+    },
+    "Toast": {
+      "radix": {
+        "hamKB": 48.97,
+        "gzipKB": 16.41,
+        "brotliKB": 14.79
+      },
+      "radixKaynak": "radix-ui",
+      "aria": {
+        "hamKB": 55.55,
+        "gzipKB": 18.85,
+        "brotliKB": 17.02
+      },
+      "ariaKaynak": "react-aria-components"
+    },
+    "Toolbar": {
+      "radix": {
+        "hamKB": 27.72,
+        "gzipKB": 9.43,
+        "brotliKB": 8.45
+      },
+      "radixKaynak": "radix-ui",
+      "aria": {
+        "hamKB": 58.95,
+        "gzipKB": 19.61,
+        "brotliKB": 17.71
+      },
+      "ariaKaynak": "react-aria-components"
+    },
+    "Tooltip": {
+      "radix": {
+        "hamKB": 58.12,
+        "gzipKB": 20.94,
+        "brotliKB": 18.63
+      },
+      "radixKaynak": "radix-ui",
+      "aria": {
+        "hamKB": 37.6,
+        "gzipKB": 13.66,
+        "brotliKB": 12.4
+      },
+      "ariaKaynak": "react-aria-components"
+    }
+  },
+  "ek": {
+    "Checkbox: yerel": {
+      "hamKB": 0.49,
+      "gzipKB": 0.31,
+      "brotliKB": 0.25
+    },
+    "react-aria usePress tek başına": {
+      "hamKB": 17.5,
+      "gzipKB": 6.3,
+      "brotliKB": 5.71
+    },
+    "react-aria useButton tek başına": {
+      "hamKB": 26.5,
+      "gzipKB": 9.29,
+      "brotliKB": 8.4
+    },
+    "PinInput: el yazımı": {
+      "hamKB": 1.09,
+      "gzipKB": 0.63,
+      "brotliKB": 0.55
+    },
+    "RadioGroup: yerel": {
+      "hamKB": 0.64,
+      "gzipKB": 0.38,
+      "brotliKB": 0.33
+    },
+    "Switch: yerel": {
+      "hamKB": 0.35,
+      "gzipKB": 0.24,
+      "brotliKB": 0.19
+    },
+    "Combobox: cmdk + Radix Popover": {
+      "hamKB": 94.6,
+      "gzipKB": 33.66,
+      "brotliKB": 29.47
+    },
+    "TagInput: React Aria, TokenField ile": {
+      "hamKB": 49.75,
+      "gzipKB": 16.86,
+      "brotliKB": 15.27
+    },
+    "Sheet: React Aria, kaydırarak kapanan": {
+      "hamKB": 95.9,
+      "gzipKB": 32.09,
+      "brotliKB": 28.67
+    },
+    "Calendar: react-day-picker": {
+      "hamKB": 76.33,
+      "gzipKB": 23.39,
+      "brotliKB": 20.46
+    },
+    "DatePicker: react-day-picker + Radix Popover": {
+      "hamKB": 154.47,
+      "gzipKB": 51.13,
+      "brotliKB": 44.74
+    }
+  },
+  "toplam": {
+    "a_radix_parcalari": {
+      "ne": "Yalnızca Radix'in verdiği parçalar (21 bileşen; Button, IconButton ve TextField yerel öge)",
+      "hamKB": 202.18,
+      "gzipKB": 65.65,
+      "brotliKB": 55.73,
+      "butceninKalaniKB": {
+        "gzip": 44.35,
+        "brotli": 54.27
+      },
+      "paketPaylariHamKB": {
+        "@radix-ui/*": 159.55,
+        "@floating-ui/*": 21.04,
+        "bizim kod": 9.82,
+        "react-remove-scroll": 5.84,
+        "react-remove-scroll-bar": 2.19,
+        "use-sidecar": 1.16,
+        "react-style-singleton": 0.74,
+        "tslib": 0.73,
+        "use-callback-ref": 0.67,
+        "get-nonce": 0.1
+      }
+    },
+    "b1_radix_el_yazimi": {
+      "ne": "Radix + boşluklar için Leeward kalıbında el yazımı kod (30 bileşen)",
+      "hamKB": 216.67,
+      "gzipKB": 71.04,
+      "brotliKB": 59.96,
+      "butceninKalaniKB": {
+        "gzip": 38.96,
+        "brotli": 50.04
+      },
+      "paketPaylariHamKB": {
+        "@radix-ui/*": 159.78,
+        "bizim kod": 23.94,
+        "@floating-ui/*": 21.04,
+        "react-remove-scroll": 5.84,
+        "react-remove-scroll-bar": 2.19,
+        "use-sidecar": 1.16,
+        "react-style-singleton": 0.74,
+        "tslib": 0.73,
+        "use-callback-ref": 0.67,
+        "get-nonce": 0.1
+      }
+    },
+    "b1d_radix_duzeltilmis": {
+      "ne": "b1 + küçük düzeltmelerimiz: çıkış kancası, durgun arka plan, Türkçe yazarak seçme, dokunma ekleri, sürüklenen Sheet (30 bileşen)",
+      "hamKB": 220.88,
+      "gzipKB": 72.6,
+      "brotliKB": 61.41,
+      "butceninKalaniKB": {
+        "gzip": 37.4,
+        "brotli": 48.59
+      },
+      "paketPaylariHamKB": {
+        "@radix-ui/*": 159.78,
+        "bizim kod": 28.15,
+        "@floating-ui/*": 21.04,
+        "react-remove-scroll": 5.84,
+        "react-remove-scroll-bar": 2.19,
+        "use-sidecar": 1.16,
+        "react-style-singleton": 0.74,
+        "tslib": 0.73,
+        "use-callback-ref": 0.67,
+        "get-nonce": 0.1
+      }
+    },
+    "b2_radix_paket": {
+      "ne": "Radix + cmdk + react-day-picker, kalanı el yazımı (30 bileşen)",
+      "hamKB": 299.27,
+      "gzipKB": 97.16,
+      "brotliKB": 81.61,
+      "butceninKalaniKB": {
+        "gzip": 12.84,
+        "brotli": 28.39
+      },
+      "paketPaylariHamKB": {
+        "@radix-ui/*": 159.88,
+        "react-day-picker": 41.56,
+        "date-fns": 28.18,
+        "@floating-ui/*": 21.04,
+        "bizim kod": 20.45,
+        "cmdk": 11.42,
+        "react-remove-scroll": 5.84,
+        "@date-fns/tz": 4.73,
+        "react-remove-scroll-bar": 2.19,
+        "use-sidecar": 1.16,
+        "react-style-singleton": 0.74,
+        "tslib": 0.73,
+        "use-callback-ref": 0.67,
+        "get-nonce": 0.1
+      }
+    },
+    "c_react_aria": {
+      "ne": "React Aria, yalnızca Türkçe ve İngilizce metin (30 bileşen)",
+      "hamKB": 472.19,
+      "gzipKB": 145.29,
+      "brotliKB": 118.34,
+      "butceninKalaniKB": {
+        "gzip": -35.29,
+        "brotli": -8.34
+      },
+      "paketPaylariHamKB": {
+        "react-aria": 254.3,
+        "react-aria-components": 95.42,
+        "react-stately": 67.14,
+        "@internationalized/date": 28.56,
+        "bizim kod": 15.68,
+        "@internationalized/number": 6.86,
+        "@internationalized/string": 1.76,
+        "use-sync-external-store": 0.82,
+        "clsx": 0.36,
+        "@react-aria/optimize-locales-plugin": 0.01
+      }
+    },
+    "c2_react_aria_tum_diller": {
+      "ne": "React Aria, dil süzgeci olmadan (30 bileşen)",
+      "hamKB": 730.59,
+      "gzipKB": 195.98,
+      "brotliKB": 153.82,
+      "butceninKalaniKB": {
+        "gzip": -85.98,
+        "brotli": -43.82
+      },
+      "paketPaylariHamKB": {
+        "react-aria": 488.48,
+        "react-aria-components": 106.6,
+        "react-stately": 80.19,
+        "@internationalized/date": 28.56,
+        "bizim kod": 15.68,
+        "@internationalized/number": 6.86,
+        "@internationalized/string": 1.76,
+        "use-sync-external-store": 0.82,
+        "clsx": 0.36
+      }
+    },
+    "d1_karma_radix": {
+      "ne": "Yerel basit denetimler + Radix + el yazımı (30 bileşen)",
+      "hamKB": 204.02,
+      "gzipKB": 67.33,
+      "brotliKB": 57.65,
+      "butceninKalaniKB": {
+        "gzip": 42.67,
+        "brotli": 52.35
+      },
+      "paketPaylariHamKB": {
+        "@radix-ui/*": 147.04,
+        "bizim kod": 24.02,
+        "@floating-ui/*": 21.04,
+        "react-remove-scroll": 5.84,
+        "react-remove-scroll-bar": 2.19,
+        "use-sidecar": 1.16,
+        "react-style-singleton": 0.74,
+        "tslib": 0.73,
+        "use-callback-ref": 0.67,
+        "get-nonce": 0.1
+      }
+    },
+    "d2_karma_react_aria": {
+      "ne": "Yerel basit denetimler + React Aria (30 bileşen)",
+      "hamKB": 457.46,
+      "gzipKB": 141.5,
+      "brotliKB": 115.74,
+      "butceninKalaniKB": {
+        "gzip": -31.5,
+        "brotli": -5.74
+      },
+      "paketPaylariHamKB": {
+        "react-aria": 246.69,
+        "react-aria-components": 89.3,
+        "react-stately": 65.4,
+        "@internationalized/date": 28.56,
+        "bizim kod": 16.41,
+        "@internationalized/number": 6.86,
+        "@internationalized/string": 1.76,
+        "use-sync-external-store": 0.82,
+        "clsx": 0.36,
+        "@react-aria/optimize-locales-plugin": 0.01
+      }
+    },
+    "f1_matris_radix": {
+      "ne": "Bileşen matrisindeki dağılım: basit denetimler, NumberInput, PinInput, FileUpload ve Table yerel; kalanı Radix + düzeltmeler + el yazımı (30 bileşen; testlerdeki karma-radix)",
+      "hamKB": 200.49,
+      "gzipKB": 66.25,
+      "brotliKB": 56.78,
+      "butceninKalaniKB": {
+        "gzip": 43.75,
+        "brotli": 53.22
+      },
+      "paketPaylariHamKB": {
+        "@radix-ui/*": 138.8,
+        "bizim kod": 28.74,
+        "@floating-ui/*": 21.04,
+        "react-remove-scroll": 5.84,
+        "react-remove-scroll-bar": 2.19,
+        "use-sidecar": 1.16,
+        "react-style-singleton": 0.74,
+        "tslib": 0.73,
+        "use-callback-ref": 0.67,
+        "get-nonce": 0.1
+      }
+    },
+    "f2_matris_react_aria": {
+      "ne": "Aynı dağılım, kalanı React Aria + düzeltmeler (30 bileşen; testlerdeki karma-aria)",
+      "hamKB": 396.66,
+      "gzipKB": 125.74,
+      "brotliKB": 103.85,
+      "butceninKalaniKB": {
+        "gzip": -15.74,
+        "brotli": 6.15
+      },
+      "paketPaylariHamKB": {
+        "react-aria": 205.21,
+        "react-aria-components": 75.64,
+        "react-stately": 55.31,
+        "@internationalized/date": 28.56,
+        "bizim kod": 20.84,
+        "@internationalized/number": 6.86,
+        "@internationalized/string": 1.76,
+        "use-sync-external-store": 0.82,
+        "clsx": 0.36,
+        "@react-aria/optimize-locales-plugin": 0.01
+      }
+    },
+    "f2t_matris_react_aria_tum_diller": {
+      "ne": "f2, uygulama dil süzgecini kurmazsa",
+      "hamKB": 523.88,
+      "gzipKB": 155.63,
+      "brotliKB": 124.33,
+      "butceninKalaniKB": {
+        "gzip": -45.63,
+        "brotli": -14.33
+      },
+      "paketPaylariHamKB": {
+        "react-aria": 308.17,
+        "react-aria-components": 86.86,
+        "react-stately": 68.36,
+        "@internationalized/date": 28.56,
+        "bizim kod": 20.84,
+        "@internationalized/number": 6.86,
+        "@internationalized/string": 1.76,
+        "use-sync-external-store": 0.82,
+        "clsx": 0.36
+      }
+    },
+    "f3_matris_react_aria_tarihsiz": {
+      "ne": "f2'den Calendar, DatePicker, TimePicker ve TagInput çıkarılmış (26 bileşen)",
+      "hamKB": 284.67,
+      "gzipKB": 89.81,
+      "brotliKB": 75.46,
+      "butceninKalaniKB": {
+        "gzip": 20.19,
+        "brotli": 34.54
+      },
+      "paketPaylariHamKB": {
+        "react-aria": 166.87,
+        "react-aria-components": 61.83,
+        "react-stately": 32.26,
+        "bizim kod": 18.39,
+        "@internationalized/string": 1.76,
+        "@internationalized/number": 1.14,
+        "use-sync-external-store": 0.82,
+        "clsx": 0.36,
+        "@react-aria/optimize-locales-plugin": 0.01
+      }
+    },
+    "f4_matris_radix_tarihsiz": {
+      "ne": "f1'den aynı dört bileşen çıkarılmış (26 bileşen)",
+      "hamKB": 193.47,
+      "gzipKB": 63.67,
+      "brotliKB": 54.68,
+      "butceninKalaniKB": {
+        "gzip": 46.33,
+        "brotli": 55.32
+      },
+      "paketPaylariHamKB": {
+        "@radix-ui/*": 138.8,
+        "bizim kod": 21.79,
+        "@floating-ui/*": 21.04,
+        "react-remove-scroll": 5.84,
+        "react-remove-scroll-bar": 2.19,
+        "use-sidecar": 1.16,
+        "react-style-singleton": 0.74,
+        "tslib": 0.73,
+        "use-callback-ref": 0.67,
+        "get-nonce": 0.1
+      }
+    },
+    "g1_cocuk_radix": {
+      "ne": "Kitlesi çocuk olan 18 bileşen, f1 dağılımı",
+      "hamKB": 167.88,
+      "gzipKB": 56.12,
+      "brotliKB": 48.77,
+      "butceninKalaniKB": {
+        "gzip": 53.88,
+        "brotli": 61.23
+      },
+      "paketPaylariHamKB": {
+        "@radix-ui/*": 122.3,
+        "@floating-ui/*": 21.04,
+        "bizim kod": 12.81,
+        "react-remove-scroll": 5.84,
+        "react-remove-scroll-bar": 2.19,
+        "use-sidecar": 1.16,
+        "react-style-singleton": 0.74,
+        "tslib": 0.73,
+        "use-callback-ref": 0.67,
+        "get-nonce": 0.1
+      }
+    },
+    "g2_cocuk_react_aria": {
+      "ne": "Kitlesi çocuk olan 18 bileşen, f2 dağılımı",
+      "hamKB": 247.74,
+      "gzipKB": 78.19,
+      "brotliKB": 66.73,
+      "butceninKalaniKB": {
+        "gzip": 31.81,
+        "brotli": 43.27
+      },
+      "paketPaylariHamKB": {
+        "react-aria": 152.25,
+        "react-aria-components": 52.78,
+        "react-stately": 26.33,
+        "bizim kod": 11.18,
+        "@internationalized/string": 1.76,
+        "@internationalized/number": 1.14,
+        "use-sync-external-store": 0.82,
+        "clsx": 0.36,
+        "@react-aria/optimize-locales-plugin": 0.01
+      }
+    },
+    "e1_soru_ekrani_radix": {
+      "ne": "Çocuk soru ekranı: Button, IconButton, RadioGroup, Popover, Dialog; Radix",
+      "hamKB": 102.89,
+      "gzipKB": 35.26,
+      "brotliKB": 31.2,
+      "butceninKalaniKB": {
+        "gzip": 74.74,
+        "brotli": 78.8
+      },
+      "paketPaylariHamKB": {
+        "@radix-ui/*": 67.34,
+        "@floating-ui/*": 21.02,
+        "react-remove-scroll": 5.82,
+        "bizim kod": 3.04,
+        "react-remove-scroll-bar": 2.19,
+        "use-sidecar": 1.16,
+        "react-style-singleton": 0.74,
+        "tslib": 0.73,
+        "use-callback-ref": 0.67,
+        "get-nonce": 0.1
+      }
+    },
+    "e2_soru_ekrani_react_aria": {
+      "ne": "Aynı ekran; React Aria",
+      "hamKB": 110.37,
+      "gzipKB": 36.77,
+      "brotliKB": 32.54,
+      "butceninKalaniKB": {
+        "gzip": 73.23,
+        "brotli": 77.46
+      },
+      "paketPaylariHamKB": {
+        "react-aria": 84.98,
+        "react-aria-components": 14.79,
+        "react-stately": 3.91,
+        "bizim kod": 2.85,
+        "@internationalized/string": 1.76,
+        "use-sync-external-store": 0.82,
+        "clsx": 0.36,
+        "@react-aria/optimize-locales-plugin": 0.01
+      }
+    },
+    "e3_soru_ekrani_karma_radix": {
+      "ne": "Aynı ekran; yerel + Radix + düzeltmeler",
+      "hamKB": 85.95,
+      "gzipKB": 30.05,
+      "brotliKB": 26.59,
+      "butceninKalaniKB": {
+        "gzip": 79.95,
+        "brotli": 83.41
+      },
+      "paketPaylariHamKB": {
+        "@radix-ui/*": 49.26,
+        "@floating-ui/*": 21.02,
+        "react-remove-scroll": 5.82,
+        "bizim kod": 4.18,
+        "react-remove-scroll-bar": 2.19,
+        "use-sidecar": 1.16,
+        "react-style-singleton": 0.74,
+        "tslib": 0.73,
+        "use-callback-ref": 0.67,
+        "get-nonce": 0.1
+      }
+    },
+    "e4_soru_ekrani_karma_react_aria": {
+      "ne": "Aynı ekran; yerel + React Aria",
+      "hamKB": 99.13,
+      "gzipKB": 33.34,
+      "brotliKB": 29.59,
+      "butceninKalaniKB": {
+        "gzip": 76.66,
+        "brotli": 80.41
+      },
+      "paketPaylariHamKB": {
+        "react-aria": 79.32,
+        "react-aria-components": 11.64,
+        "bizim kod": 3.13,
+        "@internationalized/string": 1.76,
+        "react-stately": 1.21,
+        "use-sync-external-store": 0.82,
+        "clsx": 0.36,
+        "@react-aria/optimize-locales-plugin": 0.01
+      }
+    }
+  },
+  "cikincaDusenGzipKB": {
+    "Accordion": {
+      "radix": 1.68,
+      "aria": 1.31
+    },
+    "Button": {
+      "radix": 0,
+      "aria": 0
+    },
+    "Calendar": {
+      "radix": 0.12,
+      "aria": 0.52
+    },
+    "Checkbox": {
+      "radix": -0.01,
+      "aria": 0.01
+    },
+    "CheckboxGroup": {
+      "radix": 0.15,
+      "aria": 0.79
+    },
+    "Combobox": {
+      "radix": 0.81,
+      "aria": 5.03
+    },
+    "ContextMenu": {
+      "radix": 1.03,
+      "aria": 0.23
+    },
+    "DatePicker": {
+      "radix": 0.53,
+      "aria": 2.26
+    },
+    "Dialog": {
+      "radix": -0.38,
+      "aria": 0.18
+    },
+    "DropdownMenu": {
+      "radix": 0.63,
+      "aria": 0.12
+    },
+    "FileUpload": {
+      "radix": 0.45,
+      "aria": 5.09
+    },
+    "IconButton": {
+      "radix": 0.06,
+      "aria": 0.06
+    },
+    "NumberInput": {
+      "radix": 0.52,
+      "aria": 3.67
+    },
+    "PinInput": {
+      "radix": 2.93,
+      "aria": 0.34
+    },
+    "Popover": {
+      "radix": 0.04,
+      "aria": 0.1
+    },
+    "RadioGroup": {
+      "radix": 1.62,
+      "aria": 1.69
+    },
+    "RangeSlider": {
+      "radix": 0.05,
+      "aria": 0.08
+    },
+    "SegmentedControl": {
+      "radix": 0.14,
+      "aria": 0.23
+    },
+    "Select": {
+      "radix": 5.6,
+      "aria": 2.72
+    },
+    "Sheet": {
+      "radix": 0.03,
+      "aria": 0.05
+    },
+    "Slider": {
+      "radix": 0.07,
+      "aria": 0.18
+    },
+    "Switch": {
+      "radix": 1.06,
+      "aria": 0.52
+    },
+    "Table": {
+      "radix": 0.59,
+      "aria": 14.62
+    },
+    "Tabs": {
+      "radix": 0.77,
+      "aria": 2.34
+    },
+    "TagInput": {
+      "radix": 0.4,
+      "aria": 3.62
+    },
+    "TextField": {
+      "radix": 0.17,
+      "aria": 0.12
+    },
+    "TimePicker": {
+      "radix": 0.62,
+      "aria": 0.71
+    },
+    "Toast": {
+      "radix": 3.76,
+      "aria": 3.61
+    },
+    "Toolbar": {
+      "radix": 0.66,
+      "aria": 0.41
+    },
+    "Tooltip": {
+      "radix": 2.56,
+      "aria": 1.67
+    }
+  },
+  "kendiKodTahmini": {
+    "ne": "Leeward'ın kendi kodu, Radix ve ikon verisi hariç",
+    "bilesenSayisi": 66,
+    "gzipKB": 26.47,
+    "brotliKB": 23.23,
+    "bilesenBasinaGzipKB": 0.4,
+    "bilesenBasinaBrotliKB": 0.35
+  },
+  "ikinciDerleyici": {
+    "ad": "vite 8.4.5",
+    "sonuc": {
+      "b1_radix_el_yazimi": {
+        "hamKB": 284.84,
+        "gzipKB": 76.17,
+        "brotliKB": 61.81
+      },
+      "c_react_aria": {
+        "hamKB": 602.92,
+        "gzipKB": 157.14,
+        "brotliKB": 122.03
+      },
+      "f1_matris_radix": {
+        "hamKB": 262.32,
+        "gzipKB": 71.01,
+        "brotliKB": 58.28
+      },
+      "f2_matris_react_aria": {
+        "hamKB": 507.72,
+        "gzipKB": 135.9,
+        "brotliKB": 107.44
+      }
+    }
+  },
+  "sureSaniye": 28.7
+}

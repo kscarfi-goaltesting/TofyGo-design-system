@@ -1,0 +1,343 @@
+{
+  "tarih": "2026-12-23",
+  "surumler": {
+    "radix-ui": "1.9.1",
+    "react-aria-components": "1.23.0",
+    "react": "19.3.1"
+  },
+  "makine": "4 çekirdek, yük ortalaması 2.6 / 2.2 / 2.0; başka işler de çalışıyordu",
+  "not": "ms. Üretim derlemesi, Chromium. karma-radix sütunu Checkbox ve RadioGroup için yerel ögedir. 4 kat yavaş satırlar 25 örnekle ölçüldü.",
+  "sonuc": {
+    "100 Checkbox, ilk çizim": {
+      "radix": {
+        "ortanca": 12.4,
+        "ceyrek1": 11.4,
+        "ceyrek3": 16.2,
+        "enAz": 10.6,
+        "enCok": 24.3,
+        "tur": 15
+      },
+      "aria": {
+        "ortanca": 35.8,
+        "ceyrek1": 32.8,
+        "ceyrek3": 40.9,
+        "enAz": 32,
+        "enCok": 53.5,
+        "tur": 15
+      },
+      "karma-radix": {
+        "ortanca": 3.4,
+        "ceyrek1": 3.2,
+        "ceyrek3": 4.5,
+        "enAz": 3,
+        "enCok": 5.7,
+        "tur": 15
+      },
+      "radixAriaBerabere": false
+    },
+    "100 Checkbox, güncelleme": {
+      "radix": {
+        "ortanca": 8.4,
+        "ceyrek1": 7.6,
+        "ceyrek3": 11.3,
+        "enAz": 6.8,
+        "enCok": 15,
+        "tur": 15
+      },
+      "aria": {
+        "ortanca": 11.8,
+        "ceyrek1": 11.2,
+        "ceyrek3": 18.3,
+        "enAz": 10.8,
+        "enCok": 22.5,
+        "tur": 15
+      },
+      "karma-radix": {
+        "ortanca": 1.5,
+        "ceyrek1": 1.4,
+        "ceyrek3": 1.9,
+        "enAz": 1.2,
+        "enCok": 3.5,
+        "tur": 15
+      },
+      "radixAriaBerabere": true
+    },
+    "100 RadioGroup, ilk çizim": {
+      "radix": {
+        "ortanca": 70.8,
+        "ceyrek1": 68,
+        "ceyrek3": 73.1,
+        "enAz": 66.6,
+        "enCok": 74.7,
+        "tur": 15
+      },
+      "aria": {
+        "ortanca": 120.7,
+        "ceyrek1": 113.6,
+        "ceyrek3": 130.6,
+        "enAz": 109.8,
+        "enCok": 143.1,
+        "tur": 15
+      },
+      "karma-radix": {
+        "ortanca": 15.3,
+        "ceyrek1": 14.1,
+        "ceyrek3": 19,
+        "enAz": 13.4,
+        "enCok": 24.9,
+        "tur": 15
+      },
+      "radixAriaBerabere": false
+    },
+    "100 RadioGroup, güncelleme": {
+      "radix": {
+        "ortanca": 36.5,
+        "ceyrek1": 35.2,
+        "ceyrek3": 39.3,
+        "enAz": 33.4,
+        "enCok": 62.7,
+        "tur": 15
+      },
+      "aria": {
+        "ortanca": 56.7,
+        "ceyrek1": 55.3,
+        "ceyrek3": 60.7,
+        "enAz": 53.4,
+        "enCok": 67.1,
+        "tur": 15
+      },
+      "karma-radix": {
+        "ortanca": 4.9,
+        "ceyrek1": 4.6,
+        "ceyrek3": 5.5,
+        "enAz": 4.3,
+        "enCok": 7.3,
+        "tur": 15
+      },
+      "radixAriaBerabere": false
+    },
+    "100 Select, ilk çizim": {
+      "radix": {
+        "ortanca": 164.8,
+        "ceyrek1": 160.2,
+        "ceyrek3": 166.9,
+        "enAz": 153.8,
+        "enCok": 211.3,
+        "tur": 15
+      },
+      "aria": {
+        "ortanca": 108.5,
+        "ceyrek1": 105.5,
+        "ceyrek3": 113.1,
+        "enAz": 101.2,
+        "enCok": 123.6,
+        "tur": 15
+      },
+      "radixAriaBerabere": false
+    },
+    "100 Select, güncelleme": {
+      "radix": {
+        "ortanca": 54.5,
+        "ceyrek1": 51.6,
+        "ceyrek3": 57.4,
+        "enAz": 49.1,
+        "enCok": 83,
+        "tur": 15
+      },
+      "aria": {
+        "ortanca": 88.7,
+        "ceyrek1": 85.8,
+        "ceyrek3": 95,
+        "enAz": 78.9,
+        "enCok": 103.5,
+        "tur": 15
+      },
+      "radixAriaBerabere": false
+    },
+    "25 Checkbox, ilk çizim, işlemci 4 kat yavaş": {
+      "radix": {
+        "ortanca": 12.3,
+        "ceyrek1": 7.3,
+        "ceyrek3": 17.7,
+        "enAz": 2.9,
+        "enCok": 21.7,
+        "tur": 15
+      },
+      "aria": {
+        "ortanca": 40.3,
+        "ceyrek1": 36.1,
+        "ceyrek3": 45.1,
+        "enAz": 27,
+        "enCok": 50,
+        "tur": 15
+      },
+      "karma-radix": {
+        "ortanca": 6.2,
+        "ceyrek1": 3.9,
+        "ceyrek3": 7.2,
+        "enAz": 1.3,
+        "enCok": 7.7,
+        "tur": 15
+      },
+      "radixAriaBerabere": false
+    },
+    "25 Checkbox, güncelleme, işlemci 4 kat yavaş": {
+      "radix": {
+        "ortanca": 13,
+        "ceyrek1": 10.2,
+        "ceyrek3": 14.7,
+        "enAz": 3,
+        "enCok": 17.3,
+        "tur": 15
+      },
+      "aria": {
+        "ortanca": 14.1,
+        "ceyrek1": 11.9,
+        "ceyrek3": 16.9,
+        "enAz": 10,
+        "enCok": 20,
+        "tur": 15
+      },
+      "karma-radix": {
+        "ortanca": 0.6,
+        "ceyrek1": 0.5,
+        "ceyrek3": 2.3,
+        "enAz": 0.4,
+        "enCok": 4.2,
+        "tur": 15
+      },
+      "radixAriaBerabere": true
+    },
+    "25 RadioGroup, ilk çizim, işlemci 4 kat yavaş": {
+      "radix": {
+        "ortanca": 87.8,
+        "ceyrek1": 72.8,
+        "ceyrek3": 103.8,
+        "enAz": 58.6,
+        "enCok": 110.9,
+        "tur": 15
+      },
+      "aria": {
+        "ortanca": 154.7,
+        "ceyrek1": 141.1,
+        "ceyrek3": 171.2,
+        "enAz": 111.3,
+        "enCok": 193.6,
+        "tur": 15
+      },
+      "karma-radix": {
+        "ortanca": 19.2,
+        "ceyrek1": 16.4,
+        "ceyrek3": 20.9,
+        "enAz": 10.9,
+        "enCok": 29,
+        "tur": 15
+      },
+      "radixAriaBerabere": false
+    },
+    "25 RadioGroup, güncelleme, işlemci 4 kat yavaş": {
+      "radix": {
+        "ortanca": 40.7,
+        "ceyrek1": 38.3,
+        "ceyrek3": 43.6,
+        "enAz": 34.3,
+        "enCok": 53.9,
+        "tur": 15
+      },
+      "aria": {
+        "ortanca": 51.8,
+        "ceyrek1": 48.9,
+        "ceyrek3": 54.1,
+        "enAz": 43.7,
+        "enCok": 62.3,
+        "tur": 15
+      },
+      "karma-radix": {
+        "ortanca": 3,
+        "ceyrek1": 2.4,
+        "ceyrek3": 5.8,
+        "enAz": 1.8,
+        "enCok": 8.7,
+        "tur": 15
+      },
+      "radixAriaBerabere": false
+    },
+    "25 Select, ilk çizim, işlemci 4 kat yavaş": {
+      "radix": {
+        "ortanca": 180.1,
+        "ceyrek1": 176.2,
+        "ceyrek3": 209.6,
+        "enAz": 142.8,
+        "enCok": 228.8,
+        "tur": 15
+      },
+      "aria": {
+        "ortanca": 142,
+        "ceyrek1": 131.4,
+        "ceyrek3": 156.2,
+        "enAz": 113.7,
+        "enCok": 182.6,
+        "tur": 15
+      },
+      "radixAriaBerabere": false
+    },
+    "25 Select, güncelleme, işlemci 4 kat yavaş": {
+      "radix": {
+        "ortanca": 50.7,
+        "ceyrek1": 46.1,
+        "ceyrek3": 54.6,
+        "enAz": 41.8,
+        "enCok": 63.5,
+        "tur": 15
+      },
+      "aria": {
+        "ortanca": 105.6,
+        "ceyrek1": 99.8,
+        "ceyrek3": 111.4,
+        "enAz": 86.9,
+        "enCok": 140.1,
+        "tur": 15
+      },
+      "radixAriaBerabere": false
+    },
+    "100 seçenekli Select açma, dokunuştan görünmesine, işlemci 4 kat yavaş": {
+      "radix": {
+        "ortanca": 77.3,
+        "ceyrek1": 70.3,
+        "ceyrek3": 86.4,
+        "enAz": 60.1,
+        "enCok": 94.2,
+        "tur": 15
+      },
+      "aria": {
+        "ortanca": 123.7,
+        "ceyrek1": 116.3,
+        "ceyrek3": 130.1,
+        "enAz": 97.2,
+        "enCok": 143.3,
+        "tur": 15
+      },
+      "radixAriaBerabere": false
+    },
+    "Dialog açma, dokunuştan görünmesine, işlemci 4 kat yavaş": {
+      "radix": {
+        "ortanca": 10.6,
+        "ceyrek1": 8.1,
+        "ceyrek3": 11.4,
+        "enAz": 2.3,
+        "enCok": 13.7,
+        "tur": 15
+      },
+      "aria": {
+        "ortanca": 14.2,
+        "ceyrek1": 12.9,
+        "ceyrek3": 16.4,
+        "enAz": 4.9,
+        "enCok": 19.7,
+        "tur": 15
+      },
+      "radixAriaBerabere": false
+    }
+  },
+  "sureSaniye": 47.3
+}

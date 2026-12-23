@@ -1,0 +1,56 @@
+/* Yalnızca ölçüm için: dokunma alanı, katman yeri ve giriş çıkış hareketi. Tasarım değildir. */
+:root { --sure: 0ms; font-family: sans-serif; line-height: 1.5; color: #1d1233; background: #fff; }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; } h1 { overflow-wrap: anywhere; } h2 { margin: 0; font-size: 1rem; } main { padding: 1rem; max-width: 60rem; }
+.sabit { position: fixed; inset: 0 0 auto 0; display: flex; justify-content: space-between; padding: .5rem; background: #ede7fb; z-index: 1; }
+.dugme, .giris, .hedef { min-height: 48px; min-width: 48px; font: inherit; padding: .5rem 1rem; border: 2px solid #6b5a94; border-radius: 16px; background: #fff; color: inherit; }
+.dugme[aria-checked=true], .dugme[aria-pressed=true], .dugme[aria-selected=true], .dugme[data-state=on], .dugme[data-state=active] { background: #e2d8f8; }
+.dugme:disabled, .dugme[data-disabled] { opacity: .5; }
+.hedef { min-height: 160px; width: 100%; -webkit-touch-callout: none; user-select: none; }
+.alan { display: grid; gap: .5rem; justify-items: start; border: 0; padding: 0; margin: 0; }
+.sira { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.secim { display: flex; align-items: center; gap: .5rem; min-height: 48px; }
+.kutu { width: 28px; height: 28px; flex: none; border: 2px solid #6b5a94; border-radius: 8px; background: #fff; display: grid; place-items: center; padding: 0; margin: 0; }
+.yuvarlak { border-radius: 50%; } .anahtar { width: 52px; border-radius: 14px; }
+.isaret { width: 14px; height: 14px; border-radius: 4px; }
+[data-state=checked] > .isaret, [data-state=indeterminate] > .isaret, [data-selected] > .kutu > .isaret, [data-indeterminate] > .kutu > .isaret { background: #6b38c8; }
+.perde { position: fixed; inset: 0; background: rgb(36 22 64 / .5); z-index: 10; }
+.pencere, .cekmece { position: fixed; z-index: 11; background: #fff; padding: 1.5rem; max-height: 85dvh; overflow: auto; }
+.pencere { left: 50%; top: 50%; translate: -50% -50%; width: min(90vw, 28rem); border-radius: 24px; } .cekmece { inset: auto 0 0 0; border-radius: 24px 24px 0 0; }
+.tutamak { height: 48px; margin: -1.5rem -1.5rem 0; touch-action: none; }
+.tabaka { z-index: 10; } .tabaka-perde { background: rgb(36 22 64 / .5); } .tabaka-govde { width: 100%; background: #fff; border-radius: 24px 24px 0 0; padding: 1.5rem; min-height: 320px; }
+.katman { background: #fff; border: 2px solid #6b5a94; border-radius: 16px; padding: .5rem; z-index: 20; max-width: min(20rem, calc(100vw - 24px)); overflow: auto; }
+.katman:has(.gun) { max-width: calc(100vw - 24px); }
+/* Yüksekliği Radix değişkenle verir, React Aria satır içi stil olarak kendisi yazar. */
+.katman[data-radix-popper-content-wrapper], .katman[data-side] { max-height: var(--radix-popover-content-available-height, var(--radix-select-content-available-height, var(--radix-dropdown-menu-content-available-height, var(--radix-context-menu-content-available-height)))); }
+.secenek { min-height: 48px; padding: .75rem 1rem; border-radius: 10px; cursor: default; } .secenek[data-highlighted], .secenek[data-focused] { background: #e2d8f8; } .secenek[data-disabled] { color: #6a6280; }
+.ipucu { background: #241640; color: #fff; padding: .5rem .75rem; border-radius: 10px; z-index: 30; }
+.surgu { position: relative; display: flex; align-items: center; width: 300px; max-width: 100%; height: 48px; touch-action: pan-y; }
+.ray { position: relative; flex: 1; height: 12px; border-radius: 6px; background: #d9cff0; } .dolu { position: absolute; height: 100%; border-radius: 6px; background: #6b38c8; }
+.topuz { display: block; width: 32px; height: 32px; border-radius: 50%; background: #3a2462; } .react-aria-SliderTrack .topuz, .ray > .topuz { top: 50%; }
+.gun { width: 44px; height: 44px; border-radius: 12px; border: 0; background: none; font: inherit; color: inherit; display: grid; place-items: center; } .gun[data-secili], .gun[data-selected] { background: #6b38c8; color: #fff; } .gun[aria-disabled=true], .gun[data-disabled] { color: #6a6280; }
+.takvim-ust { display: flex; justify-content: space-between; align-items: center; }
+.pin { position: relative; display: flex; gap: .5rem; } .pin-giris { position: absolute; inset: 0; opacity: 0; font-size: 16px; width: 100%; } .pin-kutu { width: 44px; height: 52px; border: 2px solid #6b5a94; border-radius: 12px; display: grid; place-items: center; text-align: center; font: inherit; }
+.zaman { display: inline-flex; gap: .125rem; align-items: center; } .parca { padding: .125rem .25rem; border-radius: 6px; outline-offset: 2px; }
+.etiketler { display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; margin: 0; list-style: none; } .etiket { display: flex; align-items: center; gap: .25rem; padding-left: .75rem; border-radius: 24px; background: #ede7fb; }
+.birakma { display: grid; gap: .5rem; padding: 1.5rem; border: 2px dashed #6b5a94; border-radius: 16px; }
+.bildirimler { position: fixed; inset: auto 12px 12px auto; display: grid; gap: .5rem; margin: 0; padding: 0; list-style: none; z-index: 40; } .bildirim { display: flex; gap: 1rem; align-items: center; background: #fff; border: 2px solid #6b5a94; border-radius: 16px; padding: .75rem; }
+.gizli { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.tablo { border-collapse: collapse; } .tablo th, .tablo td { padding: .25rem .5rem; text-align: start; border-bottom: 1px solid #b9a9e0; }
+.ayrac { width: 2px; height: 32px; background: #b9a9e0; }
+
+/* Hareket. Radix çıkışta yalnızca @keyframes bekler; React Aria geçiş (transition) de bekler. Her kütüphane kendi önerdiği yolla. */
+@keyframes gir { from { opacity: 0 } to { opacity: 1 } } @keyframes cik { from { opacity: 1 } to { opacity: 0 } }
+:is(.perde, .pencere, .cekmece, .katman, .ipucu)[data-state]:not([data-state=closed]) { animation: gir var(--sure) linear; }
+:is(.perde, .pencere, .cekmece, .katman, .ipucu)[data-state=closed] { animation: cik var(--sure) linear forwards; }
+:is(.perde, .pencere, .cekmece, .katman, .ipucu, .tabaka-perde, .tabaka-govde):not([data-state]) { transition: opacity var(--sure) linear; } :is(.perde, .pencere, .cekmece, .katman, .ipucu, .tabaka-perde, .tabaka-govde):is([data-entering], [data-exiting]) { opacity: 0; }
+/* Kapanan katman dokunuşu tutmasın: iki kütüphanede de bu satır bizim işimiz. */
+:is(.perde, .pencere, .cekmece, .katman, .tabaka, .tabaka-perde, .tabaka-govde):is([data-state=closed], [data-exiting]) { pointer-events: none !important; }
+/* Radix katmanı bir konum kutusunun içindedir; kutu da dokunuşu bırakmalı. */
+[data-radix-popper-content-wrapper]:has(> [data-state=closed]) { pointer-events: none !important; }
+/* radix-duzeltme: keyframes yerine geçiş. Select'in gövde kilidini de çıkışta gevşetir. */
+.gecis[data-state] { animation: none !important; transition: opacity var(--sure) linear; opacity: 1; } .gecis[data-state=closed] { opacity: 0; }
+@starting-style { .gecis[data-state]:not([data-state=closed]) { opacity: 0; } }
+body:has(.gecis.liste[data-state=closed]) { pointer-events: auto !important; }
+[data-hareketsiz] *, [data-hareketsiz] *::before { animation: none !important; transition: none !important; }
+.birakma { position: relative; } .dosya-giris { position: absolute; inset: 0; width: 100%; opacity: 0; }

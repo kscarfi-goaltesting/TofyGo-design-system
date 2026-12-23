@@ -29,4 +29,16 @@ Renk kararındaki sayıları yeniden hesaplar:
 node docs/olcumler/renk.mjs
 ```
 
+İç içe tema denemesini yeniden koşturur (Playwright ve Chromium ister, yaklaşık 15 saniye):
+
+```bash
+node docs/olcumler/ic-ice-mod.mjs
+```
+
+Radix ve React Aria ölçümünü yeniden koşturur (yaklaşık altı dakika; ayrıntı [kendi belgesinde](docs/olcumler/davranis-katmani/README.md)):
+
+```bash
+cd docs/olcumler/davranis-katmani && npm ci && npm run olc
+```
+
 Bu depo özeldir. Paketler onaysız yayınlanmaz.

@@ -1,0 +1,30 @@
+{
+  "name": "davranis-katmani-olcumu",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "radix-ui ve react-aria-components karsilastirma olcumu. Urun kodu degildir.",
+  "scripts": {
+    "boyut": "node olc-boyut.mjs",
+    "davranis": "node olc-davranis.mjs",
+    "hiz": "node olc-hiz.mjs",
+    "olc": "node olc-boyut.mjs && node olc-davranis.mjs && node ek-olcumler.mjs && node denetim.mjs && node olc-hiz.mjs",
+    "ek": "node ek-olcumler.mjs",
+    "denetim": "node denetim.mjs"
+  },
+  "dependencies": {
+    "@internationalized/date": "3.12.4",
+    "@internationalized/string": "3.2.10",
+    "@react-aria/optimize-locales-plugin": "2.1.1",
+    "axe-core": "4.14.1",
+    "cmdk": "1.1.1",
+    "esbuild": "0.28.2",
+    "radix-ui": "1.9.1",
+    "react": "19.3.1",
+    "react-aria-components": "1.23.0",
+    "react-day-picker": "10.0.3",
+    "react-dom": "19.3.1",
+    "rollup": "5.2.1",
+    "vite": "8.4.5"
+  }
+}

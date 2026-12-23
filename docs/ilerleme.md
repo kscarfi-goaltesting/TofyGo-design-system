@@ -8,9 +8,11 @@ Yeni oturum buradan devam eder.
 
 | Soru | Önerim | Ayrıntı |
 |---|---|---|
-| Uygulama Expo mu, düz React Native mi, hangi sürümde? | Uygulama yoksa Expo 58 | [0005](decisions/0005-native-teknoloji-ve-kanit.md) |
+| Mağazadaki uygulama sürecek mi? Expo mu, düz React Native mi, hangi sürümde? | Baştan yazılacaksa Expo 58 | [0005](decisions/0005-native-teknoloji-ve-kanit.md) |
 | Paketler nereye, hangi adla? | GitHub Packages, `@tofygo/...` | [0010](decisions/0010-yayin-ve-paket-adi.md) |
 | Native bileşenler nerede denenecek? | GitHub Actions | [0005](decisions/0005-native-teknoloji-ve-kanit.md) |
+
+İlk yanıt Faz 1'den önce gerekir. Üçüncüsü DUR 2'den, ikincisi yayından önce.
 
 ## Faz 0
 
@@ -19,17 +21,20 @@ Yeni oturum buradan devam eder.
 | Depo, erişim, `CLAUDE.md` | Bitti |
 | Bileşen matrisi | [115 bileşen](bilesen-matrisi.md), görev dosyasıyla birebir |
 | Duolingo karşılaştırması | [Bitti](benchmark-duolingo.md) |
-| Radix ve React Aria ölçümü | [0004](decisions/0004-web-davranis-katmani.md) |
-| Karar kayıtları | [12 kayıt](decisions/), hepsi öneri |
+| Radix ve React Aria ölçümü | [0004](decisions/0004-web-davranis-katmani.md): öneri React Aria, 110 KB kesinse Radix |
+| Karar kayıtları | [12 kayıt](decisions/), hepsi onayını ya da yanıtını bekliyor |
 | Hata günlüğü | [build-log](build-log.md) |
+| Okuma notları | [Marka çelişkileri](arastirma/marka.md), [Leeward dersleri](arastirma/leeward.md), [paket sürümleri](arastirma/surumler.md) |
 
 ## Onaydan sonra: Faz 1
 
 Dikey dilim. Token çekirdeği, 13 bileşen, web ve native, açık ve koyu; bir tam belge sayfası ve bir soru ekranı. Sonunda DUR 2.
 
+Görev dosyası sekiz bileşen sayıyor. Bunlar Heading, Text, Icon, Stack ve Spinner olmadan kurulamadığı için sayı 13 oldu. Soru ekranının şık grubu, başlığı ve dinle butonu geçici koddur; bileşenleri Faz 4'te gelir.
+
 ## Henüz denenmeyenler
 
-- Native: burada benzetici açılmıyor.
+- Native: burada simülatör açılmıyor.
 - Safari ve Firefox.
 - Gerçek ekran okuyucu.
 - Yeni renk tonlarının ve koyu modun ekrandaki görünüşü.
