@@ -13,15 +13,20 @@ Marka kitabı hareket konusunda net, ama dört yerde kurallar birbirine sığmı
 
 ## Karar
 
-**Sıra: renk, işaret ve çubuk, en son Tofy.** Renk 100 ms içinde, çubuk 280 ms'de gelir. Tofy ondan sonra oynar.
+**Sıra: renk, işaret ve çubuk, en son Tofy.** Tofy, arayüz durunca oynar.
 
-**Bütçe Tofy'nin hareketi içindir:** doğru 900, henüz değil 1500 ms. Arayüz ondan önce, en geç 380 ms'de yerindedir. Toplam yaklaşık 1,3 ve 1,9 saniye olur. Çocuk beklemez: buton çubukla gelir ve ilk andan başlayarak dokunulur.
+| An | Renk | Arayüzün son hareketi | Tofy | Toplam |
+|---|---|---|---|---|
+| Doğru | 100 ms | Çubuk, 280 ms | 900 ms | yaklaşık 1,3 sn |
+| Henüz değil | 100 ms | Okun bir turu, 420 ms (`tofygo-tasarim-sistemi-tr.md:174`) | 1500 ms | yaklaşık 2,0 sn |
 
-İki seçenek daha var: Tofy'nin hareketini kısaltmak ya da çubukla üst üste bindirmek. DUR 2'de ekranda gösterilecek.
+**Görev dosyasındaki 900 ve 1500 ms, Tofy'nin hareketinin süresi sayılır.** Bu yüzden toplam ondan uzundur. Çocuk beklemez: buton çubukla gelir ve ilk andan başlayarak dokunulur.
 
-**Dokunuş hareketi son durumuna getirir.** Ekranı değiştiren dokunuş değil, butondur. Böylece çocuk geri bildirimi okumadan geçmez.
+İki seçenek daha var: Tofy'nin hareketini kısaltmak ya da çubukla üst üste bindirmek. Üçü DUR 2'de ekranda gösterilecek.
 
-**Çubuk beyaz kalır.** Markanın canlı örneğinde çubuk da açık sarı ya da açık yeşil. Biz rengi yalnızca seçilen şıkta ve çubuğun ikonunda bırakıyoruz; göz tek yere gider. "Tek alan" kuralı dolu Street Light `#FFD966` için sayılır, açık tonu `#FFECB3` için değil.
+**Dokunuş hareketi son durumuna getirir.** Ekranı değiştiren dokunuş değil, butondur. Marka "sıradaki ekran gelir" diyor (`tofygo-marka-tr.md:1115`), görev dosyası "sonraki duruma geçer". Biz ikincisini uyguladık: çocuk geri bildirimi okumadan geçmez.
+
+**Çubuk beyaz kalır.** Markanın canlı örneğinde çubuk da açık sarı ya da açık yeşil. Biz rengi yalnızca seçilen şıkta ve çubuğun ikonunda bırakıyoruz; göz tek yere gider. "Tek alan" kuralı dolu Street Light `#FFD966` için geçerlidir, açık tonu `#FFECB3` için değil. Alan, dolu zemindir; kenar, ikon ve odak halkası sayılmaz.
 
 **Tofy cevaptan sonra gelir.** Soru ekranında yalnızca geri bildirim çubuğunda ve ipucunda görünür. Dinleme ve konuşma hareketleri sorudan önceki yönerge ekranında oynar.
 
@@ -35,10 +40,11 @@ Marka kitabı hareket konusunda net, ama dört yerde kurallar birbirine sığmı
 
 ## Teknik
 
-- Faz 1'de `TofyStage` web'de de Lottie kullanır. Markanın iskelet kodu Faz 2'de ölçülür; kazanırsa yalnızca bileşenin içi değişir.
+- Faz 1'de `TofyStage` web'de de Lottie kullanır. Oynatıcı `lottie-web`'in hafif sürümüdür ve paketle gelir; çalışırken dış adresten bir şey indirilmez. Markanın iskelet kodu Faz 2'de ölçülür; kazanırsa yalnızca bileşenin içi değişir.
 - **Dört parmak ve damga Lottie değil, SVG'dir.** Dört parmağın rengi token'dan gelir. Damga marka dosyasındaki çizimdir, rengi değişmez. Native'de ikisini de Reanimated oynatır.
 - Basılı ton ve dolu parmak, ayrı bir katmanın `opacity` değeriyle gelir. Böylece yalnızca `transform` ve `opacity` canlanır.
 - Tofy dosyalarında yol biçimi canlanır. Bu dosyalar yukarıdaki kuralın yazılı istisnasıdır.
+- Parmağın dolması 340 ms sürer: `lift` 120, `press` 80, `settle` 140 (`tofygo-tasarim-sistemi-tr.md:271`). 140 ms, `settle` için yazılan 180 ms alt sınırının tek istisnasıdır.
 
 ## Süre bütçesini aşan anlar
 
@@ -53,25 +59,32 @@ Hepsi dokununca kesilir.
 
 ## 16 hareketin yeri
 
-| Hareket | Nerede |
-|---|---|
-| `merhaba`, `giris` | Karşılama; kart ve hikâye kenarı |
-| `nefes` | `TofyStage`, iki hareket arasında en az 400 ms |
-| `dinle`, `konus`, `goster` | Sorudan önceki yönerge ekranı. `konus` kayıtlı İngilizce cümleyle başlar ve biter |
-| `dogru`, `henuz-degil` | `FeedbackBar` |
-| `dusun` | `HintButton`, ipucu açılırken |
-| `sasir` | `HiddenObject` |
-| `damga`, `cak` | `Celebration`, görev bitince dönüşümlü |
-| `zipla` | `Celebration`, yalnızca şehir bitince |
-| `yuru` | `JourneyMap` |
-| `gecis` | `ScreenTransition`, dar ekranda yeni şehre geçerken |
-| `mola` | `DayDone` |
+Dosya adı markanınkidir, değişmez. Prop değeri İngilizcedir; eşleme `core` içinde bir kez yazılır.
+
+| Dosya | Prop değeri | Nerede |
+|---|---|---|
+| `merhaba` | `hello` | Karşılama |
+| `giris` | `peek-in` | Kart ve hikâye kenarı |
+| `nefes` | `breathe` | `TofyStage`, iki hareket arasında en az 400 ms |
+| `dinle` | `listen` | Sorudan önceki yönerge ekranı |
+| `konus` | `speak` | Aynı ekran; kayıtlı İngilizce cümleyle başlar ve biter |
+| `goster` | `point` | Aynı ekran |
+| `dogru` | `correct` | `FeedbackBar` |
+| `henuz-degil` | `not-yet` | `FeedbackBar` |
+| `dusun` | `think` | `HintButton`, ipucu açılırken |
+| `sasir` | `found` | `HiddenObject` |
+| `damga` | `stamp` | `Celebration`, görev bitince `cak` ile dönüşümlü |
+| `cak` | `high-five` | `Celebration`, görev bitince `damga` ile dönüşümlü |
+| `zipla` | `jump` | `Celebration`, yalnızca şehir bitince |
+| `yuru` | `walk` | `JourneyMap` |
+| `gecis` | `pass-by` | `ScreenTransition`, dar ekranda yeni şehre geçerken |
+| `mola` | `rest` | `DayDone` |
 
 Uzun sessizlikte Tofy gelmez, çünkü cevap henüz verilmemiştir. "Take your time." yalnızca yazı ve sesle gelir.
 
 ## Denetim
 
 - `TofyStage` sahneyi kendisi kilitler. İkinci bir Tofy açılırsa geliştirme modunda uyarı verir ve ilki durur.
-- Her soru durumunda sarı alan sayısı ekran görüntüsünde ölçülür.
+- Her soru durumunda dolu sarı zemin sayısı ekran görüntüsünde ölçülür; kenar, ikon ve odak halkası sayılmaz.
 - Yarıda kesme testi: hareketin her karesinde dokununca son durum gelir.
 - Azaltılmış harekette yalnızca 150 ms'lik `opacity` oynar.

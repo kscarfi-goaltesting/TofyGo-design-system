@@ -2,7 +2,7 @@
 import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { gzipSync } from "node:zlib";
-import { BILESENLER, KOK, RADIX_BOSLUK, RADIX_YEREL, REACT_DISARIDA, YEREL, boyut, derle, disaAktar, kb, surum } from "./ortak-derleme.mjs";
+import { ARIA_ARAC, BES, BILESENLER, KOK, RADIX_BOSLUK, RADIX_YEREL, REACT_DISARIDA, YEREL, boyut, derle, disaAktar, ekli, kb, matris, surum } from "./ortak-derleme.mjs";
 
 const bas = performance.now();
 const olc = async (kaynak, ayar) => {
@@ -50,44 +50,41 @@ await Promise.all(Object.entries(ekler).map(async ([ad, k]) => { ek[ad] = soyle(
 // 3. Toplamlar
 const topla = (liste, yol) => liste.map(disaAktar(yol)).join("\n");
 const radixParcalari = BILESENLER.filter((b) => !RADIX_BOSLUK.includes(b));
-// Davranış testlerinde karma-radix ve karma-aria kümelerinin kullandığı küçük düzeltmeler.
-const DUZELTME = { radix: ["radix-duzeltme", ["Dialog", "Sheet", "Popover", "DropdownMenu", "Select", "ContextMenu", "Slider", "RangeSlider", "Tooltip"]], aria: ["karma-aria", ["Select", "Toast", "Toolbar", "Slider", "RangeSlider", "Tooltip", "Combobox", "Sheet"]] };
-const duzeltilmis = (yol) => (b) => { const [klasor, liste] = DUZELTME[yol(b)] ?? []; return liste?.includes(b) ? klasor : yol(b); };
 const paketli = (b) => (["Calendar", "DatePicker", "Combobox"].includes(b) ? "paket" : "radix");
 const karmaRadix = (b) => (YEREL.includes(b) || b === "Table" ? "yerel" : "radix");
 // Tablo bileşik bir araçtır, bu senaryoda kütüphaneden gelir; içindeki seçim kutusu yereldir.
 const karmaAria = (b) => (YEREL.includes(b) ? "yerel" : b === "Table" ? "karma-aria" : "aria");
-// Bileşen matrisi bu dördünü de yerel öge olarak istiyor: NumberInput, PinInput, FileUpload, Table.
-const MATRIS_YEREL = ["NumberInput", "PinInput", "FileUpload"];
-const matris = (kut) => (b) => (YEREL.includes(b) || b === "Table" ? "yerel" : MATRIS_YEREL.includes(b) ? "el-yazimi" : kut);
-const TARIH_ETIKET = ["Calendar", "DatePicker", "TimePicker", "TagInput"];
 const SORU = ["Button", "IconButton", "RadioGroup", "Popover", "Dialog"];
-// Matriste kitlesi "Çocuk" olan bileşenler
-const COCUK = ["Button", "IconButton", "TextField", "Checkbox", "CheckboxGroup", "RadioGroup", "Switch", "PinInput", "Slider", "SegmentedControl", "Select", "Tabs", "Dialog", "Sheet", "Popover", "Tooltip", "Toast", "Accordion"];
+// Kitle ve platform, bileşen matrisinden okunur.
+const MATRIS = JSON.parse(readFileSync(path.join(KOK, "../../bilesen-matrisi.json"), "utf8")).components.filter((x) => x.web);
+const COCUK = BILESENLER.filter((b) => MATRIS.find((x) => x.name === b)?.audience.includes("child"));
+// Matris dağılımıyla bir yolun derlenecek kaynağı. React Aria yolları iki ortak parçasını da taşır.
+const yolla = (liste, yol) => topla(liste, matris(yol)) + (yol.startsWith("aria") ? `\n${ARIA_ARAC}` : "");
+const YOLLAR = { aria: "React Aria", "aria-el": "React Aria; Calendar, Combobox, DatePicker, TagInput ve TimePicker elle", "radix-paket": "Radix + cmdk + react-day-picker; TagInput ve TimePicker elle", radix: "Radix; aynı beşi elle" };
 const senaryo = {
   a_radix_parcalari: { ne: `Yalnızca Radix'in verdiği parçalar (${radixParcalari.length} bileşen; Button, IconButton ve TextField yerel öge)`, kaynak: topla(radixParcalari, () => "radix") },
   b1_radix_el_yazimi: { ne: "Radix + boşluklar için Leeward kalıbında el yazımı kod (30 bileşen)", kaynak: topla(BILESENLER, () => "radix") },
-  b1d_radix_duzeltilmis: { ne: "b1 + küçük düzeltmelerimiz: çıkış kancası, durgun arka plan, Türkçe yazarak seçme, dokunma ekleri, sürüklenen Sheet (30 bileşen)", kaynak: topla(BILESENLER, duzeltilmis(() => "radix")) },
+  b1d_radix_duzeltilmis: { ne: "b1 + küçük düzeltmelerimiz: çıkış kancası, durgun arka plan, dışına dokunma, Türkçe yazarak seçme, dokunma ekleri, sürüklenen Sheet (30 bileşen)", kaynak: topla(BILESENLER, ekli("radix")) },
   b2_radix_paket: { ne: "Radix + cmdk + react-day-picker, kalanı el yazımı (30 bileşen)", kaynak: topla(BILESENLER, paketli) },
   c_react_aria: { ne: "React Aria, yalnızca Türkçe ve İngilizce metin (30 bileşen)", kaynak: topla(BILESENLER, () => "aria") },
   c2_react_aria_tum_diller: { ne: "React Aria, dil süzgeci olmadan (30 bileşen)", kaynak: topla(BILESENLER, () => "aria"), diller: null },
   d1_karma_radix: { ne: "Yerel basit denetimler + Radix + el yazımı (30 bileşen)", kaynak: topla(BILESENLER, karmaRadix) },
   d2_karma_react_aria: { ne: "Yerel basit denetimler + React Aria (30 bileşen)", kaynak: topla(BILESENLER, karmaAria) },
-  f1_matris_radix: { ne: "Bileşen matrisindeki dağılım: basit denetimler, NumberInput, PinInput, FileUpload ve Table yerel; kalanı Radix + düzeltmeler + el yazımı (30 bileşen; testlerdeki karma-radix)", kaynak: topla(BILESENLER, duzeltilmis(matris("radix"))) },
-  f2_matris_react_aria: { ne: "Aynı dağılım, kalanı React Aria + düzeltmeler (30 bileşen; testlerdeki karma-aria)", kaynak: topla(BILESENLER, duzeltilmis(matris("aria"))) },
-  f2t_matris_react_aria_tum_diller: { ne: "f2, uygulama dil süzgecini kurmazsa", kaynak: topla(BILESENLER, duzeltilmis(matris("aria"))), diller: null },
-  f3_matris_react_aria_tarihsiz: { ne: "f2'den Calendar, DatePicker, TimePicker ve TagInput çıkarılmış (26 bileşen)", kaynak: topla(BILESENLER.filter((b) => !TARIH_ETIKET.includes(b)), duzeltilmis(matris("aria"))) },
-  f4_matris_radix_tarihsiz: { ne: "f1'den aynı dört bileşen çıkarılmış (26 bileşen)", kaynak: topla(BILESENLER.filter((b) => !TARIH_ETIKET.includes(b)), duzeltilmis(matris("radix"))) },
-  g1_cocuk_radix: { ne: `Kitlesi çocuk olan ${COCUK.length} bileşen, f1 dağılımı`, kaynak: topla(COCUK, duzeltilmis(matris("radix"))) },
-  g2_cocuk_react_aria: { ne: `Kitlesi çocuk olan ${COCUK.length} bileşen, f2 dağılımı`, kaynak: topla(COCUK, duzeltilmis(matris("aria"))) },
-  e1_soru_ekrani_radix: { ne: "Çocuk soru ekranı: Button, IconButton, RadioGroup, Popover, Dialog; Radix", kaynak: topla(SORU, () => "radix") },
-  e2_soru_ekrani_react_aria: { ne: "Aynı ekran; React Aria", kaynak: topla(SORU, () => "aria") },
-  e3_soru_ekrani_karma_radix: { ne: "Aynı ekran; yerel + Radix + düzeltmeler", kaynak: topla(SORU, duzeltilmis(karmaRadix)) },
-  e4_soru_ekrani_karma_react_aria: { ne: "Aynı ekran; yerel + React Aria", kaynak: topla(SORU, karmaAria) },
+  f2t_matris_react_aria_tum_diller: { ne: "matris_aria, uygulama dil süzgecini kurmazsa", kaynak: yolla(BILESENLER, "aria"), diller: null },
+  e1_soru_ekrani_radix: { ne: "Soru ekranı (Button, IconButton, RadioGroup, Popover, Dialog), kütüphanenin kendi hâli; Radix", kaynak: topla(SORU, () => "radix") },
+  e2_soru_ekrani_react_aria: { ne: "Aynı ekran, kütüphanenin kendi hâli; React Aria", kaynak: topla(SORU, () => "aria") },
 };
+// Matris dağılımıyla dört yol. Son iki yol yalnızca yetişkin bileşenlerinde ayrıldığı için çocuk ve soru ekranı satırı iki kütüphane için yazılır.
+for (const [yol, ad] of Object.entries(YOLLAR)) senaryo[`matris_${yol}`] = { ne: `Matris dağılımı, 30 bileşen. ${ad}`, kaynak: yolla(BILESENLER, yol) };
+for (const yol of ["aria", "radix"]) {
+  senaryo[`esit25_${yol}`] = { ne: `Matris dağılımı, ${BES.join(", ")} çıkarılmış (${BILESENLER.length - BES.length} bileşen). ${yol}`, kaynak: yolla(BILESENLER.filter((b) => !BES.includes(b)), yol) };
+  senaryo[`cocuk_${yol}`] = { ne: `Kitlesinde çocuk olan ${COCUK.length} bileşen. ${yol}`, kaynak: yolla(COCUK, yol) };
+  senaryo[`soru_${yol}`] = { ne: `Soru ekranı, matris dağılımı. ${yol}`, kaynak: yolla(SORU, yol) };
+  senaryo[`soru_sheet_${yol}`] = { ne: `Aynı ekran + Sheet: dar kapta Popover, Sheet olur. ${yol}`, kaynak: yolla([...SORU, "Sheet"], yol) };
+}
 const olculen = Object.fromEntries(await Promise.all(Object.entries(senaryo).map(async ([k, { ne, kaynak, diller }]) => {
   const s = await olc(kaynak, diller === undefined ? {} : { diller });
-  return [k, { ne, ...soyle(s), butceninKalaniKB: { gzip: kb(110 * 1024 - s.gzipKB * 1024), brotli: kb(110 * 1024 - s.brotliKB * 1024) }, paketPaylariHamKB: paylar(s.meta) }];
+  return [k, { ne, ...soyle(s), paketPaylariHamKB: paylar(s.meta) }];
 })));
 const toplam = Object.fromEntries(Object.keys(senaryo).map((k) => [k, olculen[k]]));
 
@@ -113,35 +110,77 @@ const viteOlc = async (kaynak) => {
   return { hamKB: kb(b.ham), gzipKB: kb(b.gzip), brotliKB: kb(b.brotli) };
 };
 const ikinci = {};
-for (const k of ["b1_radix_el_yazimi", "c_react_aria", "f1_matris_radix", "f2_matris_react_aria"]) {
+for (const k of ["b1_radix_el_yazimi", "c_react_aria", "matris_radix", "matris_aria"]) {
   try { ikinci[k] = await viteOlc(senaryo[k].kaynak); } catch (e) { ikinci[k] = { hata: String(e.message).slice(0, 300) }; }
 }
 
-// 5. Kendi kodumuza ne kadar yer gerekir? Leeward'ın kendi kodu (Radix ve ikon verisi hariç) örnek alınır. Kaynağı yalnızca okunur, çıktı bellekte kalır.
-const LEEWARD = process.env.LEEWARD_SRC ?? path.join(KOK, "../../../../leeward-design-system/packages/react/src");
-let kendiKod = null;
-if (existsSync(LEEWARD)) {
+// 5. Bütün kütüphanenin tahmini. Ölçülmeyen bileşenlerin yeri için Leeward'ın kendi kodu örnek alınır (Radix ve ikon verisi hariç).
+// Leeward yalnızca okunur, çıktı bellekte kalır. Kaynağı yoksa önceki örnek değerler korunur.
+const LEEWARD = [process.env.LEEWARD_SRC, path.join(KOK, "../../../../leeward-design-system/packages/react/src"), path.join(KOK, "../../../../kscarfi/leeward-design-system/packages/react/src")].find((x) => x && existsSync(x));
+const cikti = path.join(KOK, "sonuc-boyut.json");
+let ornek = existsSync(cikti) ? (JSON.parse(readFileSync(cikti, "utf8")).tahmin?.ornek ?? null) : null;
+if (LEEWARD) {
   const { build } = await import("esbuild");
-  const s = await build({
-    entryPoints: [`${LEEWARD}/index.ts`], bundle: true, write: false, outdir: "/yazilmaz", minify: true, format: "esm", target: "es2022", jsx: "automatic", logLevel: "silent", define: { "process.env.NODE_ENV": '"production"' },
-    plugins: [{ name: "disarida", setup(b) {
-      b.onResolve({ filter: /^[^./]/ }, (a) => (a.kind === "entry-point" ? undefined : { path: a.path, external: true }));
-      b.onLoad({ filter: /icons\.generated\.ts$/ }, (a) => ({ loader: "js", contents: [...readFileSync(a.path, "utf8").matchAll(/export (?:const|function) (\w+)/g)].map((m) => `export const ${m[1]} = {};`).join("\n") }));
-    } }],
-  });
-  const b = boyut(s.outputFiles.find((f) => f.path.endsWith(".js")).contents), klasor = (d) => readdirSync(`${LEEWARD}/${d}`, { withFileTypes: true }).filter((x) => x.isDirectory()).length;
-  const n = klasor("components") + klasor("patterns");
-  kendiKod = { ne: "Leeward'ın kendi kodu, Radix ve ikon verisi hariç", bilesenSayisi: n, gzipKB: kb(b.gzip), brotliKB: kb(b.brotli), bilesenBasinaGzipKB: kb(b.gzip / n), bilesenBasinaBrotliKB: kb(b.brotli / n) };
+  const adlariBos = (p) => [...readFileSync(p, "utf8").matchAll(/export (?:const|function) (\w+)/g)].map((m) => `export const ${m[1]} = {};`).join("\n");
+  const kendi = async (kaynak) => {
+    const c = await build({
+      stdin: { contents: kaynak, resolveDir: LEEWARD, loader: "ts", sourcefile: "giris.ts" }, bundle: true, write: false, outdir: "/yazilmaz", minify: true, format: "esm", target: "es2022", jsx: "automatic", logLevel: "silent", define: { "process.env.NODE_ENV": '"production"' },
+      plugins: [{ name: "disarida", setup(b) {
+        b.onResolve({ filter: /^[^./]/ }, (a) => (a.kind === "entry-point" ? undefined : { path: a.path, external: true }));
+        b.onLoad({ filter: /icons\.generated\.ts$/ }, (a) => ({ loader: "js", contents: adlariBos(a.path) }));
+      } }],
+    });
+    return boyut(c.outputFiles.find((f) => f.path.endsWith(".js")).contents);
+  };
+  const klasor = (d) => readdirSync(`${LEEWARD}/${d}`, { withFileTypes: true }).filter((x) => x.isDirectory()).map((x) => x.name);
+  const parca = klasor("components"), aktar = (l) => l.map((b) => `export * from "./components/${b}/${b}.tsx";`).join("\n");
+  const ortak = BILESENLER.filter((b) => parca.includes(b)), kolay = parca.filter((b) => !BILESENLER.includes(b) && b !== "Field"), n = parca.length + klasor("patterns").length;
+  const DISARIDA = [...REACT_DISARIDA, ...["radix-ui", "@radix-ui"].flatMap((x) => [x, `${x}/*`])];
+  const [tumu, zor, basit, bizim] = await Promise.all([
+    kendi(`export * from "./index.ts";`), kendi(`${aktar(ortak)}\nexport { OTPInput } from "./patterns/OTPInput/OTPInput.tsx";`), kendi(aktar(kolay)),
+    derle(topla([...ortak, "PinInput"], matris("radix")), { disarida: DISARIDA }).then((x) => boyut(x.kod)),
+  ]);
+  // Leeward bileşenlerinin içinde adı geçen ikonlar, tek kalınlık (Bold)
+  const adlar = new Set();
+  const gez = (d) => { for (const x of readdirSync(d, { withFileTypes: true })) { const y = path.join(d, x.name); if (x.isDirectory()) gez(y); else if (/\.tsx$/.test(x.name) && !/stories|test/.test(x.name)) for (const m of readFileSync(y, "utf8").matchAll(/<Icon\b[^>]*?\bname=(?:"([\w-]+)"|\{([^}]*)\})/g)) for (const q of m[1] ? [m[1]] : [...m[2].matchAll(/"([\w-]+)"/g)].map((z) => z[1])) adlar.add(q); } };
+  gez(`${LEEWARD}/components`); gez(`${LEEWARD}/patterns`);
+  const ik = await build({ entryPoints: [`${LEEWARD}/components/Icon/icons.generated.ts`], bundle: true, write: false, format: "esm", platform: "node", logLevel: "silent" });
+  const veri = Object.values(await import(`data:text/javascript;base64,${Buffer.from(ik.outputFiles[0].contents).toString("base64")}`)).find((v) => v?.check || v?.bold?.check);
+  const bold = Object.fromEntries([...adlar].map((a) => { const x = veri[a] ?? veri.bold?.[a]; return [a, typeof x === "string" ? x : (x?.bold ?? x)]; }).filter(([, v]) => v));
+  const ikon = boyut(Buffer.from(`export const i=${JSON.stringify(bold)}`));
+  const iki = (f) => ({ gzipKB: kb(f("gzip")), brotliKB: kb(f("brotli")) });
+  ornek = {
+    ne: "Leeward'ın kendi kodu, Radix ve ikon verisi hariç. Bileşen başına ortalama.", bilesenSayisi: n,
+    ortalama: iki((a) => tumu[a] / n), kolay: { sayi: kolay.length, ...iki((a) => basit[a] / kolay.length) }, zor: { sayi: ortak.length + 1, ...iki((a) => zor[a] / (ortak.length + 1)) },
+    urunFazlasi: { ne: `Aynı ${ortak.length + 1} bileşende Leeward'ın kodu ile bu düzenekteki kodun farkı: ürün kodu ölçüm kodundan uzundur`, ...iki((a) => zor[a] - bizim[a]) },
+    ikon: { ne: `Bileşenlerin içinde kullanılan ${Object.keys(bold).length} ikonun çizimi, tek kalınlık`, ...iki((a) => ikon[a]) },
+  };
+}
+let tahmin = null;
+if (ornek) {
+  const kalan = MATRIS.length - BILESENLER.length, cocukHepsi = MATRIS.filter((x) => x.audience.includes("child")).length, cocukKalan = cocukHepsi - COCUK.length;
+  const y1 = (x) => Math.round(x * 10) / 10;
+  const hesap = (olculenKB, adet, o) => {
+    const t = (a) => olculenKB[a] + ornek.urunFazlasi[a] + ornek.ikon[a];
+    const c = (x) => ({ gzipKB: y1(t("gzipKB") + adet * ornek[x].gzipKB), brotliKB: y1(t("brotliKB") + adet * ornek[x].brotliKB) });
+    return { ...c("ortalama"), kolayOrtalamayla: c("kolay"), zorOrtalamayla: c("zor") };
+  };
+  tahmin = {
+    ne: "Tahmindir. Ölçülen bileşenler + kalan bileşen sayısı × örnek ortalama + ürün kodunun fazlası + bileşen içi ikonlar. Tofy oynatıcısı ve hareketleri, token CSS'i hariç.",
+    webBileseni: MATRIS.length, olculen: BILESENLER.length, kalan, cocukBileseni: cocukHepsi, cocukOlculen: COCUK.length, cocukKalan, ornek,
+    butunKutuphane: Object.fromEntries(Object.keys(YOLLAR).map((y) => [y, hesap(olculen[`matris_${y}`], kalan)])),
+    cocugaGiden: Object.fromEntries(["aria", "radix"].map((y) => [y, hesap(olculen[`cocuk_${y}`], cocukKalan)])),
+  };
 }
 
 const sonuc = {
   tarih: new Date().toISOString().slice(0, 10),
   surumler: Object.fromEntries(["radix-ui", "react-aria-components", "react-aria", "react-stately", "@internationalized/date", "react", "esbuild", "vite", "cmdk", "react-day-picker"].map((p) => [p, surum(p)])),
   not: "Küçültülmüş, üretim. React ve React DOM dışarıda. gzip 9, brotli 11. KB = 1024 bayt. React Aria: yalnızca tr-TR ve en-US metinleri (c2 hariç).",
-  bilesen: Object.fromEntries(BILESENLER.map((b) => [b, bilesen[b]])), ek, toplam, cikincaDusenGzipKB: Object.fromEntries(BILESENLER.map((b) => [b, cikinca[b]])), kendiKodTahmini: kendiKod, ikinciDerleyici: { ad: `vite ${surum("vite")}`, sonuc: ikinci },
+  bilesen: Object.fromEntries(BILESENLER.map((b) => [b, bilesen[b]])), ek, toplam, cikincaDusenGzipKB: Object.fromEntries(BILESENLER.map((b) => [b, cikinca[b]])), tahmin, ikinciDerleyici: { ad: `vite ${surum("vite")}`, sonuc: ikinci },
   sureSaniye: Math.round((performance.now() - bas) / 100) / 10,
 };
-writeFileSync(path.join(KOK, "sonuc-boyut.json"), JSON.stringify(sonuc, null, 2));
+writeFileSync(cikti, JSON.stringify(sonuc, null, 2));
 
 const s = (n) => String(n?.toFixed?.(2) ?? n).padStart(8);
 console.log("Bileşen".padEnd(18), "Radix gz", "   br", "   | Aria gz", "   br");
@@ -150,5 +189,5 @@ console.log("\nTek tek"); for (const [k, v] of Object.entries(ek)) console.log(k
 console.log("\nToplam"); for (const [k, v] of Object.entries(toplam)) console.log(k.padEnd(34), s(v.gzipKB), s(v.brotliKB), " ", v.ne);
 console.log("\nÇıkınca düşen (gzip KB), React Aria'da en ağır on"); for (const [k, v] of Object.entries(cikinca).sort((x, y) => y[1].aria - x[1].aria).slice(0, 10)) console.log(k.padEnd(18), `aria ${s(v.aria)}  radix ${s(v.radix)}`);
 console.log(`\n${sonuc.ikinciDerleyici.ad}`); for (const [k, v] of Object.entries(ikinci)) console.log(k.padEnd(34), v.hata ?? `${s(v.gzipKB)} ${s(v.brotliKB)}`);
-console.log("\nKendi kodumuz için örnek", JSON.stringify(kendiKod));
+console.log("\nTahmin", JSON.stringify(tahmin, null, 1));
 console.log(`\n${sonuc.sureSaniye} sn, sonuc-boyut.json yazıldı`);

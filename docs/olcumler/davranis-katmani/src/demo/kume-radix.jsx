@@ -6,3 +6,5 @@ export * from "../radix/Slider.jsx"; export * from "../radix/Switch.jsx"; export
 export * from "../radix/TimePicker.jsx"; export * from "../radix/Toast.jsx"; export * from "../radix/Toolbar.jsx"; export * from "../radix/Tooltip.jsx";
 import { DilBaglami } from "../ortak/dil.jsx";
 export const Saglayici = ({ dil, children }) => <DilBaglami value={dil}>{children}</DilBaglami>;
+// Kaydırma çubuğu kalkınca sabit şerit kaymasın: Radix bu işi bu sınıfla yapar. Örnek sayfanın kurulumudur, ek değildir.
+export const sabitSinifi = "sabit right-scroll-bar-position";

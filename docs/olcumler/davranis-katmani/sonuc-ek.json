@@ -3,50 +3,50 @@
   "acilmaMs": {
     "Combobox": {
       "radix": [
-        42,
-        24,
-        23
+        43,
+        41,
+        37
       ],
       "aria": [
-        689,
-        662,
-        668
+        701,
+        667,
+        663
       ]
     },
     "Select": {
       "radix": [
-        106,
-        62,
-        73
+        99,
+        81,
+        82
       ],
       "aria": [
-        79,
-        57,
-        66
+        92,
+        60,
+        63
       ]
     },
     "Popover": {
       "radix": [
-        55,
+        50,
         23,
         25
       ],
       "aria": [
-        67,
-        69,
-        70
+        73,
+        60,
+        62
       ]
     },
     "DropdownMenu": {
       "radix": [
-        42,
-        28,
-        33
+        59,
+        36,
+        22
       ],
       "aria": [
-        80,
-        58,
-        66
+        100,
+        61,
+        65
       ]
     }
   },
@@ -117,10 +117,43 @@
     "bizim": "5 sonuç"
   },
   "satir": {
-    "yalnızca Radix yolunda el yazımı (Calendar, TimePicker, TagInput, Combobox, DatePicker)": 299,
-    "Radix düzeltmeleri": 212,
-    "React Aria düzeltmeleri": 113,
-    "iki yolda ortak ekler": 52
+    "ne": "Davranış katmanına değen 18 bileşen için bizim yazdığımız dosyaların toplam satırı",
+    "bilesen": [
+      "Accordion",
+      "Calendar",
+      "Combobox",
+      "ContextMenu",
+      "DatePicker",
+      "Dialog",
+      "DropdownMenu",
+      "Popover",
+      "RangeSlider",
+      "Select",
+      "Sheet",
+      "Slider",
+      "Tabs",
+      "TagInput",
+      "TimePicker",
+      "Toast",
+      "Toolbar",
+      "Tooltip"
+    ],
+    "aria": {
+      "satir": 392,
+      "dosya": 27
+    },
+    "aria-el": {
+      "satir": 614,
+      "dosya": 29
+    },
+    "radix-paket": {
+      "satir": 595,
+      "dosya": 31
+    },
+    "radix": {
+      "satir": 716,
+      "dosya": 32
+    }
   },
   "ekranOkuyucuNotu": {
     "radix": 0,

@@ -5,6 +5,7 @@ body { margin: 0; } h1 { overflow-wrap: anywhere; } h2 { margin: 0; font-size: 1
 .sabit { position: fixed; inset: 0 0 auto 0; display: flex; justify-content: space-between; padding: .5rem; background: #ede7fb; z-index: 1; }
 .dugme, .giris, .hedef { min-height: 48px; min-width: 48px; font: inherit; padding: .5rem 1rem; border: 2px solid #6b5a94; border-radius: 16px; background: #fff; color: inherit; }
 .dugme[aria-checked=true], .dugme[aria-pressed=true], .dugme[aria-selected=true], .dugme[data-state=on], .dugme[data-state=active] { background: #e2d8f8; }
+.bolme { position: relative; display: inline-flex; align-items: center; } .bolme:has(:checked) { background: #e2d8f8; } .bolme:has(:focus-visible) { outline: 3px solid #3a2462; outline-offset: 2px; }
 .dugme:disabled, .dugme[data-disabled] { opacity: .5; }
 .hedef { min-height: 160px; width: 100%; -webkit-touch-callout: none; user-select: none; }
 .alan { display: grid; gap: .5rem; justify-items: start; border: 0; padding: 0; margin: 0; }

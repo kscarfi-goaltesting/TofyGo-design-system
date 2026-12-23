@@ -12,9 +12,13 @@
       },
       "karma-radix": {
         "kapandi": true,
-        "alttakiBasildi": 1
+        "alttakiBasildi": 0
       },
       "karma-aria": {
+        "kapandi": true,
+        "alttakiBasildi": 0
+      },
+      "karma-aria-el": {
         "kapandi": true,
         "alttakiBasildi": 0
       }
@@ -30,9 +34,13 @@
       },
       "karma-radix": {
         "kapandi": true,
-        "alttakiBasildi": 1
+        "alttakiBasildi": 0
       },
       "karma-aria": {
+        "kapandi": true,
+        "alttakiBasildi": 0
+      },
+      "karma-aria-el": {
         "kapandi": true,
         "alttakiBasildi": 0
       }
@@ -48,9 +56,13 @@
       },
       "karma-radix": {
         "kapandi": true,
-        "alttakiBasildi": 1
+        "alttakiBasildi": 0
       },
       "karma-aria": {
+        "kapandi": true,
+        "alttakiBasildi": 0
+      },
+      "karma-aria-el": {
         "kapandi": true,
         "alttakiBasildi": 0
       }
@@ -66,11 +78,15 @@
       },
       "karma-radix": {
         "kapandi": true,
-        "alttakiBasildi": 1
+        "alttakiBasildi": 0
       },
       "karma-aria": {
         "kapandi": true,
         "alttakiBasildi": 0
+      },
+      "karma-aria-el": {
+        "kapandi": true,
+        "alttakiBasildi": 1
       }
     },
     "DatePicker": {
@@ -84,9 +100,13 @@
       },
       "karma-radix": {
         "kapandi": true,
-        "alttakiBasildi": 1
+        "alttakiBasildi": 0
       },
       "karma-aria": {
+        "kapandi": true,
+        "alttakiBasildi": 0
+      },
+      "karma-aria-el": {
         "kapandi": true,
         "alttakiBasildi": 0
       }
@@ -105,10 +125,15 @@
     },
     "karma-radix": {
       "once": "Şişli",
-      "sonra": "Işık Köyü",
-      "degismedi": false
+      "sonra": "Şişli",
+      "degismedi": true
     },
     "karma-aria": {
+      "once": "Şişli",
+      "sonra": "Şişli",
+      "degismedi": true
+    },
+    "karma-aria-el": {
       "once": "Şişli",
       "sonra": "Şişli",
       "degismedi": true
@@ -117,33 +142,33 @@
   "kapanistanSonraKaymaMs": {
     "Dialog": {
       "karma-radix": [
+        332,
+        332,
+        331,
         348,
-        332,
-        332,
-        332,
         331
       ],
       "karma-aria": [
+        32,
+        32,
         31,
-        32,
-        32,
         32,
         32
       ]
     },
     "Select": {
       "karma-radix": [
-        399,
+        400,
         398,
         382,
-        382,
-        398
+        399,
+        381
       ],
       "karma-aria": [
-        65,
         82,
-        65,
-        65,
+        82,
+        82,
+        99,
         82
       ]
     },
@@ -151,14 +176,14 @@
       "karma-radix": [
         348,
         349,
-        349,
-        350,
-        348
+        348,
+        348,
+        331
       ],
       "karma-aria": [
         49,
-        48,
-        48,
+        49,
+        49,
         48,
         49
       ]
@@ -212,18 +237,30 @@
         "Combobox": false,
         "Escape yalnızca üsttekini kapatır": true
       }
-    }
-  },
-  "esitIs": {
-    "radix": {
-      "bilesen": 25,
-      "gzipKB": 62.81,
-      "brotliKB": 54.08
     },
-    "aria": {
-      "bilesen": 25,
-      "gzipKB": 84,
-      "brotliKB": 70.99
+    "pencere radix, içindeki aria, kaplı": {
+      "gecen": 5,
+      "toplam": 6,
+      "ayrinti": {
+        "Select fareyle": true,
+        "Select klavyeyle": true,
+        "Popover içindeki alana yazma": true,
+        "DatePicker takvimi": true,
+        "Combobox": true,
+        "Escape yalnızca üsttekini kapatır": false
+      }
+    },
+    "pencere aria, içindeki radix, kaplı": {
+      "gecen": 6,
+      "toplam": 6,
+      "ayrinti": {
+        "Select fareyle": true,
+        "Select klavyeyle": true,
+        "Popover içindeki alana yazma": true,
+        "DatePicker takvimi": true,
+        "Combobox": true,
+        "Escape yalnızca üsttekini kapatır": true
+      }
     }
   }
 }

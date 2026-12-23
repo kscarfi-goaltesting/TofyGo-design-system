@@ -8,101 +8,118 @@ Dialog, Select ve Calendar gibi bileşenler odak, klavye, dokunma ve ekran okuyu
 
 ## Karar
 
-1. **Yerel HTML yetiyorsa kütüphane kullanılmaz.** Button, TextField, Checkbox, RadioGroup, Switch, SegmentedControl, NumberInput, PinInput, FileUpload ve Table böyle yazılır.
+1. **Yerel HTML yetiyorsa kütüphane kullanılmaz.** Button, TextField, Checkbox, CheckboxGroup, RadioGroup, Switch, SegmentedControl, NumberInput, PinInput, FileUpload ve Table böyle yazılır.
 2. **Kalan 19 web bileşeni React Aria üstüne kurulur** (`react-aria-components`). [Matriste](../bilesen-matrisi.md) "Davranış katmanı" diye geçerler.
-3. **Boyut bütçesi büyür.** Bütün kütüphane için sınır 110 KB'tan 150 KB'a çıkar. Görev dosyası bütçenin ilk ölçümden sonra gerekçesiyle değişmesine izin veriyor.
-4. **İki kütüphane birlikte kullanılmaz.** Birinin listesi ötekinin penceresi içinde bozuluyor.
+3. **Boyut bütçesi büyür.** Bütün kütüphane için sınır 110 KB'tan 180 KB'a çıkar. Görev dosyası bütçenin ilk ölçümden sonra gerekçesiyle değişmesine izin veriyor.
+4. **Her katman çizileceği kabı prop olarak alır.** Karar sonradan değişirse bileşenler tek tek geçirilebilsin.
 
-**110 KB kalsın dersen Radix kurulur.** O zaman Calendar, DatePicker, TimePicker, Combobox ve TagInput'un klavye ve ekran okuyucu davranışını biz yazarız.
+**İki seçenek birbirine yakın.** Ölçümü yapan ajan 110 KB'a bakıp Radix dedi. Onu denetleyen ajan, bütçe büyüse de Radix dedi. Son denetçi React Aria kararını çürütemedi. En güçlü itirazlar "Karşı görüş" bölümünde.
+
+**Radix dersen** sınır 120 KB olur. O zaman Calendar, DatePicker, TimePicker, Combobox ve TagInput'un klavye ve ekran okuyucu davranışını biz yazarız. 110 KB kesinse tek aday Radix'tir ve o da sınırdadır.
 
 Bu seçim Faz 1'i durdurmaz: Faz 1'deki 13 bileşenin hiçbiri bu katmanı kullanmıyor.
 
-## Ölçüm
+## Dört yol
 
-Aynı 30 bileşen, aynı prop'lar, aynı örnek sayfa, aynı testler. `react-aria-components` 1.23.0, `radix-ui` 1.9.1, Chromium 159. Basit denetimler iki yolda da yerel HTML.
+Bütün boyutlar gzip ile sıkıştırılmış, React hariç. Basit kontroller dört yolda da yerel HTML.
 
-| Boyut, brotli, React hariç | React Aria | Radix |
+| Yol | Davranışını bizim yazdığımız | Ölçülen 30 bileşen | Bütün kütüphane, **tahmin** | Bizim yazdığımız satır |
+|---|---|---|---|---|
+| **React Aria** | Yok | 125 KB | 164 KB (158-174) | 392 |
+| React Aria, beşi elle | Beş bileşen | 87 KB | 126 KB (120-136) | 614 |
+| Radix, `cmdk` ve `react-day-picker` | TimePicker, TagInput | 93 KB | 132 KB (126-142) | 595 |
+| Radix, beşi elle | Beş bileşen | 67 KB | 106 KB (100-116) | 716 |
+
+- "Beş": Calendar, DatePicker, TimePicker, Combobox, TagInput. Beşi de yalnızca yetişkin ekranlarında.
+- Satır, davranış katmanına değen 18 bileşen için dört yolda aynı kuralla sayıldı.
+- Tahmin: ölçülen 30 bileşen, kalan 81 bileşen için Leeward'ın ortalaması, ürün kodunun fazlası ve bileşen içi ikonlar.
+- Üçüncü yolun davranışı denenmedi, yalnızca boyutu ölçüldü.
+- Beşi çıkınca kalan 25 bileşende, yani eşit işte: React Aria 83 KB, Radix 63 KB.
+
+## Çocuğun indirdiği
+
+| | React Aria | Radix |
 |---|---|---|
-| Çocuğun soru ekranı (Button, IconButton, RadioGroup, Popover, Dialog) | 29,6 KB | 26,6 KB |
-| Çocuk ekranlarında geçen 18 bileşen | 66,7 KB | 48,8 KB |
-| İkisinin de verdiği 25 bileşen | 71,0 KB | 54,1 KB |
-| 30 bileşenin hepsi; beşi Radix'te elle yazıldı | 103,9 KB | 56,8 KB |
-| Bütün kütüphane, **tahmin** | 138 KB | 91 KB |
+| Soru ekranı: Button, IconButton, RadioGroup, Popover, Dialog | 33,6 KB | 30,2 KB |
+| Aynı ekran ve Sheet (dar telefonda Popover, Sheet olur) | 37,6 KB | 30,6 KB |
+| Çocuk ekranlarındaki 18 ölçülen bileşen | 77,1 KB | 56,0 KB |
+| Çocuk ekranlarındaki 87 bileşen, **tahmin** | 111 KB | 90 KB |
 
-gzip ile 30 bileşen 125,7 ve 66,3 KB. Tahmin, kalan 81 bileşen ile bileşenlerin içindeki ikonlar için Leeward'ın kendi kodunu örnek alır.
+## Davranış
 
-| Davranış | React Aria | Radix |
+Aynı testler, aynı örnek sayfa. `react-aria-components` 1.23.0, `radix-ui` 1.9.1, Chromium 159.
+
+| | React Aria | Radix |
 |---|---|---|
-| Kendi hâliyle geçen test | 59 testin 54'ü | 59 testin 41'i |
-| Bizim eklerimizle geçen test | 60 testin 60'ı | 60 testin 57'si |
-| Eklerle bile, açık katmanın dışına dokununca alttaki butona da basılıyor | 5 katmanın hiçbirinde | 5 katmanın 5'inde |
-| Kapanırken yeniden dokunmak | Yeniden açılıyor | Açılmıyor, ek gerekiyor |
-| Kapandıktan sonra sayfanın yeniden kayması (280 ms'lik çıkışla) | 31-82 ms | 331-399 ms |
-| Türkçe klavye ve arayüzle yazarak seçmek | 11 denemenin 11'i | 11 denemenin 5'i |
-| axe ile WCAG ihlali olan bileşen, eklerden önce | 2 | 3 |
-| Bizim yazacağımız satır, ölçümdeki hâliyle | 165 | 563 |
+| Kendi hâliyle geçen test | 59 testin 54'ü | 59 testin 42'si |
+| **Eklerimizle geçen test** | 60 testin 60'ı | 60 testin 57'si |
+| axe ile WCAG ihlali olan bileşen | 2, eklerle 0 | 3, eklerle 0 |
+| Dışına dokununca alttaki butona da basılan katman, beşte | 1, eklerle 0 | 5, eklerle 0 |
+| Türkçe klavye ve arayüzle yazarak seçme, 11 denemede | 11, eklerle 11 | 5, eklerle 11 |
+| Kapatınca sayfanın yeniden kaydırılabilmesi, 280 ms çıkış dahil | 31-99 ms | 331-400 ms |
+
+Radix'te kalan üç test son satırdandır: Dialog, Select ve DropdownMenu kapanırken sayfa, çıkış bitene kadar kilitli kalıyor.
 
 ## Neden React Aria
 
-- **Görev dosyasının ölçütü bu:** "Odak, klavye ve ekran okuyucu yeniden yazılmaz." Radix'te beş yetişkin bileşeni yok. Ölçüm için yazdığımız Combobox'ta sessiz bir hata çıktı: yeniden açıp Enter'a basınca seçim değişiyor. Leeward'ınkinde de dört hata bulunmuştu.
-- **Öncelik sırası bunu söylüyor.** Çocuğun güvenliği ve erişilebilirlik birinci, performans dördüncü sırada.
-- **Yanlış dokunuşu önlüyor.** Soru ekranında açık bir katmanı kapatan dokunuş alttaki şıkkı seçmemeli.
-- **"Dokunuş hareketi yarıda keser" kuralı onda hazır.** Radix'te Dialog, Sheet, Select ve DropdownMenu için ayrı kod gerekiyor.
-- **Çocuk ekranında bedeli küçük.** Soru ekranında fark 3 KB.
+- **Görev dosyasının ölçütü bu:** "Odak, klavye ve ekran okuyucu yeniden yazılmaz." React Aria'da 19 bileşenin hepsi hazır, Radix'te beşi yok.
+- **Elle yazmak gerçekten hata getirdi.** Ölçüm için yazdığımız Combobox, yeniden açılıp Enter'a basılınca seçimi sessizce değiştiriyordu. Testlerimiz bunu yakalamadı, denetçi buldu. Leeward'ınkinde de dört hata bulunmuştu.
+- **Bakacağımız kod daha az:** 392 satıra karşı 716.
+- **Bedeli taşınabilir.** Soru ekranında 7 KB, çocuğa giden bütün bileşenlerde 21 KB. Tek bir Tofy hareketi 23-241 KB.
 
 ## Karşı görüş
 
-Bu dengeli bir seçim. Ölçümü yapan ajan da, onu denetleyen ikinci ajan da 110 KB'ı esas alıp Radix dedi. Haklı oldukları yerler:
-
-- Radix'in açıkları kendi kodumuzla kapanıyor; dışına dokunma açığı da. Geriye yalnızca kapanıştan sonraki kaydırma gecikmesi kalıyor.
-- Eşit işte Radix 17 KB küçük. Uzun listeyi açmada da daha hızlı.
-- Prop adları bizimkine daha yakın.
-
-Yine de Radix'in ekleri `data-aria-hidden` gibi iç işaretlere dayanıyor. Bir güncelleme bunları sessizce bozabilir. React Aria'nın ekleri açık API'yi kullanıyor.
-
-Arada bir yol daha var: React Aria alınır, eksik beş bileşen yine elle yazılır. Tahmin 108 KB. Sınırda kalıyor ve "yeniden yazılmaz" kuralını deliyor; önermiyorum.
+- **Kazanç yalnızca yetişkinin gördüğü beş bileşende, bedelini ise çocuğun ekranı da ödüyor.** En güçlü itiraz bu.
+- Eklerimizden sonra ölçülen erişilebilirlik iki yolda eşit. Kalan fark, elle yazılan beş bileşenin gerçek ekran okuyucudaki riskidir. Onu ölçemedik.
+- Yavaşlatılmış işlemcide 100 seçenekli liste Radix'te 77 ms'de, React Aria'da 124 ms'de açılıyor. Pencerede fark küçük: 11 ve 14 ms.
+- Radix'in prop adları bizimkine daha yakın.
+- İki yolun ekleri de iç işaretlere ya da kararsız parçalara dayanıyor. React Aria'da bunlar `aria-hidden` işareti, `UNSTABLE_` ön ekli Toast ve `UNSAFE_` ön ekli kaptır. Sürüm sabitlenir, testler korur.
 
 ## Bütçe
 
-| Ölçü | Görev dosyası | Öneri |
-|---|---|---|
-| Yalnızca Button | 6 KB | 6 KB |
-| Çocuğun soru ekranı | - | 45 KB |
-| Kütüphanenin tamamı | 110 KB | 150 KB |
+| Ölçü | Görev dosyası | Bugün | Öneri |
+|---|---|---|---|
+| Yalnızca Button | 6 KB | 0,2 KB, örnek sayfadaki yalın hâli | 6 KB |
+| Çocuğun soru ekranı, Sheet dahil | Yok | 37,6 KB | 45 KB |
+| Kütüphanenin tamamı | 110 KB | Tahmin 164 KB, en çok 174 | 180 KB |
 
-- Ölçü: esbuild ile küçültülmüş, brotli 11, React hariç. Görev dosyası sıkıştırma türünü yazmıyor; brotli, tarayıcıların aldığı biçim olduğu için seçildi.
-- **Tofy'nin oynatıcısı bu sayıların dışındadır** ve Tofy ekrana gelince yüklenir. `lottie-web` hafif sürümü 39 KB, markanın `tofy.js` dosyası 18 KB. Hangisi olacağı Faz 2'de ölçülür. Radix seçilse de bu yük aynıdır.
+- **Ölçü gzip'tir:** düzey 9, esbuild ile küçültülmüş, React hariç. Görev dosyasının denetlenebilen boyutları da gzip çıkıyor. brotli bu sayılardan yüzde 11-17 küçüktür.
+- **Tofy'nin oynatıcısı bu sayıların dışındadır** ve Tofy ekrana gelince yüklenir. `lottie-web` hafif sürümü 46 KB, markanın `tofy.js` dosyası 20 KB. Hangisi olacağı Faz 2'de ölçülür. Radix seçilse de bu yük aynıdır.
 
 ## Bizim ekleyeceklerimiz
 
-| Bileşen | Eksik | Karşılığı |
+| Bileşen | Eksik | Ne yapıyoruz |
 |---|---|---|
+| Dialog, Sheet, Popover, DropdownMenu | Yerel butonla açılmıyorlar | Buton, kütüphanenin `Pressable` parçasıyla sarılır (+0,2 KB) |
+| Açılan her katman | Gövdeye çizilince temasını ve kitlesini yitirir | Tetikleyicinin üç modu katmana taşınır ([0003](0003-token-mimarisi.md)) |
 | Select | İngilizce arayüzde "ışık" Sivas'a gidiyor | `core` içinde ortak Türkçe arama; ölçümde bütün denemeler doğru çıktı |
 | Combobox | Hazır süzgeç "isik", "sisli" gibi yazışları bulmuyor | Aynı ortak arama |
-| Combobox | Açıkken arka planda odaklanılabilen öğe kalıyor | Arka plan `inert` olur |
+| Combobox | Açıkken arka planda odaklanılabilen öğe kalıyor, dışına dokunuş alttaki butona geçiyor | Arka plan `inert` olur, ikisi birden çözülür |
 | Slider, RangeSlider | Üstünden dikey kaydırınca değer değişiyor | `touch-action: pan-y`, değer geri alınır |
 | Tooltip | Dokununca açılmıyor | Dokunuşla aç ve kapat |
 | Toast | Parmak üstündeyken kapanıyor, parça `UNSTABLE_` ön ekli | Süre parmak kalkana kadar durur; parça değişirse yerine kendi canlı bölgemiz geçer |
 | ContextMenu | Uzun basış denenemedi | Aynı eylemler zaten görünen menü butonunda |
 | Toolbar | Açık-kapalı buton grubu bir axe ihlali veriyor | Butonlar yerel, gezinme kütüphaneden |
 | Hepsi | Hazır Türkçe metin hatalı: "5 seçenekler kullanılabilir." | Metin bizim sözlüğümüzden gelir ([0009](0009-dil.md)) |
-| Hepsi | 34 dilin metnini taşıyor: +20 KB | Yalnızca Türkçe ve İngilizce kalır; süzgeç bizim derlememizde kurulur |
+| Hepsi | 34 dilin metnini taşıyor: +30 KB | Yalnızca Türkçe ve İngilizce kalır; süzgeç bizim derlememizde kurulur |
 
 ## Kararı ne değiştirir
 
-- **Faz 3 başlarken gerçek cihaz denemesi yapılır.** Dialog, Select, Popover ve TimePicker, iPhone'da VoiceOver ve Android'de TalkBack ile denenir. React Aria orada sorun çıkarırsa karar yeniden açılır.
-- **Dönüş toptan olur.** Prop tipleri `core` içinde durduğu için uygulamanın kodu değişmez. Ama iki kütüphane iç içe çalışmadığından bileşenler tek tek geçirilemez: 6 davranıştan bir yönde 2'si, öbür yönde 1'i geçti. Bu yüzden deneme, bileşenler yazılmadan önce yapılır.
+- **Faz 3 başlarken gerçek cihaz denemesi yapılır.** Dialog, Select, Popover ve TimePicker, iPhone'da VoiceOver ve Android'de TalkBack ile denenir. Bunun için bir iPhone ve bir Android telefon gerekir.
+- **React Aria orada sorun çıkarırsa karar yeniden açılır.** Prop tipleri `core` içinde durduğu için uygulamanın kodu değişmez.
+- **Geçiş parça parça yapılabilir.** İçteki katman pencerenin içindeki kaba çizilince iki kütüphane iç içe çalıştı: 6 davranıştan bir yönde 5'i, öbür yönde 6'sı. Kap verilmeyince 2'si ve 1'i çalışıyordu. Kalan sorun Escape'tir: liste ile pencereyi birlikte kapatıyor.
+- **Geçiş dışında tek kütüphane kullanılır.** İkisini birden taşımak boyutu büyütür.
 
 ## Ölçülmeyen
 
 - Safari, Firefox, gerçek telefon ve gerçek ekran okuyucu.
+- `cmdk` ve `react-day-picker` yolunun davranışı.
 - Yerel `dialog` öğesi ve `popover` özniteliği.
+- Collapsible. Accordion ile aynı parçayı kullanacağı için ayrıca ölçülmedi.
 - Combobox'ın telefonda açılma süresi. React Aria ekran klavyesini en çok 600 ms bekliyor; bu tarayıcıda klavye hiç açılmadığı için hep o kadar sürdü.
 
 ## Denetim
 
-- Testler depoda: `docs/olcumler/davranis-katmani`. Ölçüm temiz bir kopyada yeniden koştu; boyutlar ve test sonuçları aynı çıktı.
-- İkinci ajanın koşusunda React Aria'nın bir testi makine yükü altında kaldı, tek başına üç koşuda da geçti.
+- Testler, dört yol ve tahminin hesabı depoda: `docs/olcumler/davranis-katmani`. Yukarıdaki sayılar oradaki `sonuc-*.json` dosyalarındandır.
 - Faz 3'te bu testler gerçek bileşenlere taşınır. Dışına dokunma testi, alttaki butona basılırsa kalır.
-- Her katman çizileceği kabı prop olarak alır.
 - `pnpm verify` üç bütçeyi de ölçer, aşan derlemeyi durdurur.

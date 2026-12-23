@@ -37,7 +37,7 @@ export async function agacta(cdp) {
 export const basisSayisi = (p, ad) => p.evaluate((ad) => window.__olaylar.filter((o) => o.ad === ad).length, ad);
 export const sonDeger = (p, ad = "deger") => p.evaluate((ad) => window.__olaylar.filter((o) => o.ad === ad).at(-1)?.deger, ad);
 export const temizle = (p) => p.evaluate(() => { window.__olaylar.length = 0; });
-export const odak = (p) => p.evaluate(() => { const e = document.activeElement; return { etiket: e.tagName.toLowerCase(), rol: e.getAttribute("role"), metin: (e.getAttribute("aria-label") ?? e.textContent ?? "").trim().slice(0, 40) }; });
+export const odak = (p) => p.evaluate(() => { const e = document.activeElement; return { etiket: e.tagName.toLowerCase(), rol: e.getAttribute("role"), metin: (e.getAttribute("aria-label") ?? e.labels?.[0]?.textContent ?? e.textContent ?? "").trim().slice(0, 40) }; });
 
 // Her karede katmanın opaklığını ve arka planın durumunu yazar.
 export const izle = (p, katman) => p.evaluate((katman) => {

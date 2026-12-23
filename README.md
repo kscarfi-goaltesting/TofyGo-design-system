@@ -35,10 +35,10 @@ node docs/olcumler/renk.mjs
 node docs/olcumler/ic-ice-mod.mjs
 ```
 
-Radix ve React Aria ölçümünü yeniden koşturur (yaklaşık altı dakika; ayrıntı [kendi belgesinde](docs/olcumler/davranis-katmani/README.md)):
+Radix ve React Aria ölçümünü yeniden koşturur (Playwright ister, yaklaşık yedi dakika; ayrıntı [kendi belgesinde](docs/olcumler/davranis-katmani/README.md)):
 
 ```bash
-cd docs/olcumler/davranis-katmani && npm ci && npm run olc
+cd docs/olcumler/davranis-katmani && npm ci && NODE_PATH=$(npm root -g) npm run olc
 ```
 
 Bu depo özeldir. Paketler onaysız yayınlanmaz.

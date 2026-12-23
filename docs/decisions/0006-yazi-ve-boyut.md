@@ -28,6 +28,19 @@ Birkaç ölçü için iki ayrı değer var. Token tek değer ister.
 - **Satır uzunluğu** `child` için en fazla 45 karakter (`tofygo-marka-tr.md:1772`), `adult` için 680 px (`:1377`).
 - **Dokunma alanı 48 px.** `xs` ve `sm` kontrollerin görünmeyen alanı 48 px'e tamamlanır ve komşuyla çakışmaz. Bu yüzden aralarındaki boşluk her ekranda `xs` için 24, `sm` için 16 px'tir (48 px alan + 8 px ara).
 
+## Kitlenin değiştirdiği
+
+`size` verilmezse geçerli olan boy budur. Yükseklik ve köşe tablosu iki kitlede de görev dosyasındakidir.
+
+| | `child` | `adult` |
+|---|---|---|
+| Button ve IconButton | `lg`, 56 px | `md`, 48 px |
+| Giriş alanı, Select, SegmentedControl | `md`, 48 px | `md`, 48 px |
+| AnswerOption | `lg`, 56 px | Kullanılmaz |
+| Soru ve buton yazısı | 20 px | 18 px |
+| Başlık takımı | Kabın genişliğine göre | Her genişlikte dar takım |
+| Satır uzunluğu | 45 karakter | 680 px |
+
 ## Fontlar
 
 Baloo 2 yalnızca 700, Atkinson Hyperlegible Next 400 ve 700. İngilizce, Türkçe ve Batı Avrupa harfleri, `font-display: swap`. Üç dosya WOFF2 olarak toplam 39,7 KB (ilk deneme, Faz 2'de kesinleşir). Bütçe 55 KB.

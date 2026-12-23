@@ -14,6 +14,8 @@ Yeni oturum buradan devam eder.
 
 İlk yanıt Faz 1'den önce gerekir. Üçüncüsü DUR 2'den, ikincisi yayından önce.
 
+Kararlar içinde en yakın seçim [0004](decisions/0004-web-davranis-katmani.md): React Aria ya da Radix. Faz 1 onu beklemez, Faz 3 bekler.
+
 ## Faz 0
 
 | İş | Sonuç |
@@ -21,7 +23,7 @@ Yeni oturum buradan devam eder.
 | Depo, erişim, `CLAUDE.md` | Bitti |
 | Bileşen matrisi | [115 bileşen](bilesen-matrisi.md), görev dosyasıyla birebir |
 | Duolingo karşılaştırması | [Bitti](benchmark-duolingo.md) |
-| Radix ve React Aria ölçümü | [0004](decisions/0004-web-davranis-katmani.md): öneri React Aria, 110 KB kesinse Radix |
+| Radix ve React Aria ölçümü | [0004](decisions/0004-web-davranis-katmani.md): öneri React Aria, sınır 180 KB. Radix dersen 120 KB |
 | Karar kayıtları | [12 kayıt](decisions/), hepsi onayını ya da yanıtını bekliyor |
 | Hata günlüğü | [build-log](build-log.md) |
 | Okuma notları | [Marka çelişkileri](arastirma/marka.md), [Leeward dersleri](arastirma/leeward.md), [paket sürümleri](arastirma/surumler.md) |
@@ -36,5 +38,5 @@ Görev dosyası sekiz bileşen sayıyor. Bunlar Heading, Text, Icon, Stack ve Sp
 
 - Native: burada simülatör açılmıyor.
 - Safari ve Firefox.
-- Gerçek ekran okuyucu.
+- Gerçek ekran okuyucu ve gerçek telefonda dokunma.
 - Yeni renk tonlarının ve koyu modun ekrandaki görünüşü.

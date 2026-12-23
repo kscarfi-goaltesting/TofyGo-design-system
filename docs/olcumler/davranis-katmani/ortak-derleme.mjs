@@ -51,7 +51,27 @@ export const BILESENLER = [
 // Radix'in parçası olmayan, bizim yazdığımız bileşenler.
 export const RADIX_BOSLUK = ["Calendar", "CheckboxGroup", "Combobox", "DatePicker", "FileUpload", "NumberInput", "Table", "TagInput", "TimePicker"];
 export const RADIX_YEREL = ["Button", "IconButton", "TextField"];
-export const YEREL = ["Button", "IconButton", "Checkbox", "CheckboxGroup", "RadioGroup", "Switch", "TextField"];
+export const YEREL = ["Button", "IconButton", "Checkbox", "CheckboxGroup", "RadioGroup", "SegmentedControl", "Switch", "TextField"];
+
+// Bileşen matrisindeki dağılım. Basit denetimler yerel ögedir; yollar yalnızca kalanda ayrılır.
+//   radix        Radix, vermediği beşi elle            aria     React Aria, beşi de ondan
+//   radix-paket  Radix, üçü cmdk ve react-day-picker   aria-el  React Aria, beşi elle
+export const BES = ["Calendar", "Combobox", "DatePicker", "TagInput", "TimePicker"];
+const EKLI = {
+  radix: ["radix-duzeltme", ["Combobox", "ContextMenu", "DatePicker", "Dialog", "DropdownMenu", "Popover", "RangeSlider", "Select", "Sheet", "Slider", "Tooltip"]],
+  aria: ["karma-aria", ["Combobox", "RangeSlider", "Select", "Sheet", "Slider", "Toast", "Toolbar", "Tooltip"]],
+};
+export const ekli = (kut) => (b) => (EKLI[kut][1].includes(b) ? EKLI[kut][0] : kut);
+export const MATRIS_DISI = [...YEREL, "Table", "NumberInput", "PinInput", "FileUpload"]; // davranış katmanına değmeyenler
+export const matris = (yol) => (b) => {
+  if (YEREL.includes(b) || b === "Table") return "yerel";
+  if (MATRIS_DISI.includes(b)) return "el-yazimi";
+  if (yol === "aria-el" && BES.includes(b)) return "aria-el-yazimi";
+  if (yol === "radix-paket" && ["Calendar", "Combobox", "DatePicker"].includes(b)) return "paket";
+  return ekli(yol.split("-")[0])(b);
+};
+// React Aria yolunda her uygulamanın ayrıca taşıdığı iki parça: dil sağlayıcı ve yerel düğmeyi tetikleyici yapan sargı.
+export const ARIA_ARAC = `export { I18nProvider } from "react-aria-components/I18nProvider"; export { Pressable } from "react-aria-components/Pressable";`;
 
 export const adlar = (b) => (b === "Toast" ? "ToastProvider, useToast" : b);
 export const disaAktar = (yol) => (b) => `export { ${adlar(b)} } from "./src/${yol(b)}/${b}.jsx";`;

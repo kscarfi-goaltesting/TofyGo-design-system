@@ -3,6 +3,7 @@ import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { LocalizedStringDictionary } from "@internationalized/string";
 import { getLocalizationScript } from "react-aria-components/i18n";
 import tr from "./node_modules/react-aria-components/i18n/tr-TR.mjs";
+import { BILESENLER, MATRIS_DISI, derle, disaAktar, matris } from "./ortak-derleme.mjs";
 import { chromium, davranisGirisi, sunucuAc } from "./ortak-tarayici.mjs";
 import { basisSayisi, bekle, cizgi, dokun, parmak, temizle, yaz } from "./testler/araclar.mjs";
 
@@ -65,14 +66,15 @@ for (const [ad, betik] of [["hazir", null], ["bizim", getLocalizationScript("tr-
 }
 await t.close(); await s.kapat();
 
-// 4. Boş ve yorum satırları sayılmaz.
-const say = (yollar) => yollar.reduce((n, y) => n + readFileSync(`src/${y}`, "utf8").split("\n").filter((x) => x.trim() && !x.trim().startsWith("//")).length, 0);
-const hepsi = (k) => readdirSync(`src/${k}`).map((x) => `${k}/${x}`);
-sonuc.satir = {
-  "yalnızca Radix yolunda el yazımı (Calendar, TimePicker, TagInput, Combobox, DatePicker)": say(["el-yazimi/Calendar.jsx", "el-yazimi/TimePicker.jsx", "el-yazimi/TagInput.jsx", "radix/Combobox.jsx", "radix/DatePicker.jsx"]),
-  "Radix düzeltmeleri": say(hepsi("radix-duzeltme")), "React Aria düzeltmeleri": say(hepsi("karma-aria").filter((x) => !x.endsWith("Table.jsx"))),
-  "iki yolda ortak ekler": say(["ortak/yazarakSec.js", "ortak/dokunma.js", "ortak/durgunArka.js"]),
-};
+// 4. Eşit sayım: davranış katmanına değen bileşenlerin derlemesine giren bütün kendi dosyalarımız. Boş ve yorum satırları sayılmaz.
+const DEGEN = BILESENLER.filter((b) => !MATRIS_DISI.includes(b));
+const satirSay = (y) => readFileSync(y, "utf8").split("\n").filter((x) => x.trim() && !x.trim().startsWith("//")).length;
+sonuc.satir = { ne: `Davranış katmanına değen ${DEGEN.length} bileşen için bizim yazdığımız dosyaların toplam satırı`, bilesen: DEGEN };
+for (const yol of ["aria", "aria-el", "radix-paket", "radix"]) {
+  const { meta } = await derle(DEGEN.map(disaAktar(matris(yol))).join("\n"), { meta: true });
+  const dosyalar = Object.keys(meta.inputs).filter((x) => !x.includes("node_modules") && /(^|\/)src\//.test(x));
+  sonuc.satir[yol] = { satir: dosyalar.reduce((n, y) => n + satirSay(y), 0), dosya: dosyalar.length };
+}
 
 // 5. Yayımlanan kodda ekran okuyucu adı geçen satır (VoiceOver, TalkBack, NVDA, JAWS). Kalite ölçüsü değil, özel yol yazılıp yazılmadığının izi.
 const gez = (d) => readdirSync(d, { withFileTypes: true }).flatMap((x) => (x.isDirectory() ? gez(`${d}/${x.name}`) : x.name.endsWith(".mjs") ? [`${d}/${x.name}`] : []));

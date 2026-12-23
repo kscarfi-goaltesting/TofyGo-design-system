@@ -4,7 +4,8 @@
 
 ## Karar
 
-- Bütün paketler tam sürümle sabitlenir. Aralık (`^`, `~`) yazılmaz.
+- Geliştirme bağımlılıkları ve pakete giren bağımlılıklar tam sürümle sabitlenir. Aralık (`^`, `~`) yazılmaz.
+- **Eş bağımlılıkta aralık yazılır**, çünkü sürümü uygulama belirler ([0005](0005-native-teknoloji-ve-kanit.md)). Aralık yalnızca denediğimiz sürümleri kapsar.
 - Yayınlanalı 24 saat olmamış sürüm kurulmaz. Kötü niyetli sürümler çoğunlukla ilk saat içinde kaldırılıyor ([pnpm belgesi](https://pnpm.io/settings/dependency-resolution#minimumreleaseage)).
 - Kurulum betikleri kapalıdır; gereken paket tek tek açılır.
 - Uyum iki yerde denetlenir: kurulumda `strictPeerDependencies: true`, ayrıca `pnpm peers check`. pnpm 12.30.1 uyumsuz kurulumu her denemede durdurdu. Eski pnpm 10.28 ikinci denemede sessizce geçiyordu; ikinci adım bu yüzden kalıyor.
@@ -23,6 +24,8 @@
 | | Gesture Handler | 3.3.0 |
 | | SVG | 15.16.2 |
 | | Lottie | 7.5.2 |
+| Web | `react-aria-components` ([0004](0004-web-davranis-katmani.md)) | 1.23.0 |
+| | `lottie-web` | 5.13.0 |
 | Storybook | Storybook, web ve React Native Web | 11.1.0 |
 | | Cihazdaki Storybook | 11.0.1 |
 | | React Native Web | 0.21.4 |
@@ -34,7 +37,7 @@
 | | Stylelint | 18.2.0 |
 | Token | Terrazzo | 2.11.0 |
 
-Bu set katı kurallarla kuruldu ve birer küçük örnekle çalıştırıldı. İki Storybook derlendi; bir tarayıcı testi, bir Jest testi, tip denetimi, ESLint ve Stylelint geçti. Jest ilk çalıştırmada düştü, `@babel/runtime` eklenince geçti. Aynı deneme düz React Native 0.89.1 ile de geçti. **Android ve iPhone derlemesi denenmedi.**
+Web'in iki satırı dışındaki set katı kurallarla kuruldu ve birer küçük örnekle çalıştırıldı. İki Storybook derlendi; bir tarayıcı testi, bir Jest testi, tip denetimi, ESLint ve Stylelint geçti. Jest ilk çalıştırmada düştü, `@babel/runtime` eklenince geçti. Aynı deneme düz React Native 0.89.1 ile de geçti. `react-aria-components` ayrı bir düzenekte, React 19.3.1 ile ölçüldü. `lottie-web` henüz çalıştırılmadı. **Android ve iPhone derlemesi denenmedi.**
 
 ## Neden en yenisi değil
 

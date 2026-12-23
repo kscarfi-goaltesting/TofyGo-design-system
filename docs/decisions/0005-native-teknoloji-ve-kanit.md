@@ -46,7 +46,10 @@ Android, native kodu değiştiren her gönderimde çalışır. iOS faz sonunda �
 
 **Ücret riski.** Hesapta kart kayıtlıysa pay aşılınca ücret kesilir. Bunu durdurmak için GitHub'da bir bütçe açıp "Stop usage when budget limit is reached" seçeneği işaretlenir.
 
-**Sınırı:** Simülatör dokunma hissini, titreşimi ve orta sınıf bir telefonun hızını göstermez. Saniyede 60 kare ölçümü ve cihaz videosu gerçek bir Android telefon ve iPad ister (Faz 5).
+**Sınırı:** Simülatör dokunma hissini, titreşimi ve orta sınıf bir telefonun hızını göstermez. İki noktada gerçek cihaz gerekir:
+
+- **Faz 3 başında** bir iPhone ve bir Android telefon: ekran okuyucu denemesi ([0004](0004-web-davranis-katmani.md)).
+- **Faz 5'te** bir Android telefon ve bir iPad: saniyede 60 kare ölçümü ve cihaz videosu.
 
 ## Denetim
 

@@ -10,7 +10,8 @@ import testler from "./testler/davranis.mjs";
 const require = createRequire(import.meta.url);
 const bas = performance.now();
 // radix, aria: kütüphanenin kendi hâli. karma-*: matristeki dağılım (basit denetimler yerel) + bizim küçük düzeltmelerimiz.
-const KUMELER = ["radix", "aria", "karma-radix", "karma-aria"];
+// karma-aria-el: karma-aria, ama Radix yolunda elle yazılan beş bileşen burada da elle.
+const KUMELER = ["radix", "aria", "karma-radix", "karma-aria", "karma-aria-el"];
 const yalniz = process.argv[2]; // örnek: node olc-davranis.mjs Dialog
 const ESZAMANLI = 8;
 

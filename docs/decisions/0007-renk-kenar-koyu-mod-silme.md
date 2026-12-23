@@ -20,7 +20,7 @@ Metin açık modda Night Train, koyu modda Morning'dir. Aşağıdaki tonlar yaln
 | Doğru | `#2F6B3B`, açık yeşilde 5,12 | `#57B269`, 4,01 |
 | Henüz değil | **`#765E04`**, açık sarıda 5,31 | `#FFD966`, 7,73 |
 | Bilgi | Passport, açık lilada 3,88 | Dusk, 4,28 |
-| Dolu çubuk ve açık anahtar | Passport, boş kısma karşı 3,34 | Dusk, boş kısma karşı 3,28 |
+| Dolu çubuk ve açık anahtar | Passport; boş kısım `#D7CBF7`, 3,34 | Dusk; boş kısım `#5B4386`, 3,28 |
 | Odak halkası, 4 px | Night Train, 9,66 | Street Light, 7,73 |
 | Silme butonu | Night Train zemin, beyaz metin, 13,05 | Morning zemin, Night Train metin, 12,10 |
 
@@ -36,6 +36,14 @@ Metin açık modda Night Train, koyu modda Morning'dir. Aşağıdaki tonlar yaln
 **Odak halkası** markanınkidir: 4 px, 3 px boşlukla. Koyu yüzeyde ve Passport üstünde Street Light olur (Passport üstünde 3,73).
 
 **Silme (`critical`) yeni bir renk almaz.** Çöp kutusu ikonu ve "Sil" fiili taşır. Her zaman ikinci bir onay ister ve yalnızca `adult` ekranında bulunur.
+
+## Faz 1'de önerilecekler
+
+Marka bu değerleri vermiyor. Faz 1'de öneririm, DUR 2'de ekran üstünde onaylarsın.
+
+- Koyu modda ikincil buton, basılı, üzerine gelinmiş, pasif ve seçili hâlin tonları.
+- Card, Spinner ve TofyStage boyları.
+- **Yüksek kontrast.** Hedef, metinde 7:1, kenar ve ikonda 4,5:1. Tonları Faz 2'de belirlenir. Faz 1'de `high` modu vardır ama değerleri `normal` ile aynıdır.
 
 ## Değerlendirilen seçenekler
 

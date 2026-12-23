@@ -6,7 +6,7 @@ const ac = (p) => p.locator("#ornek .dugme").first();
 const gorunur = (p, s = KATMAN) => p.locator(s).last().isVisible().catch(() => false);
 const icinde = (p, s) => p.evaluate((s) => !!document.activeElement.closest(s), s);
 const testler = [];
-const HEPSI = ["radix", "aria", "karma-radix", "karma-aria"];
+const HEPSI = ["radix", "aria", "karma-radix", "karma-aria", "karma-aria-el"];
 const test = (ad, ornek, kos, ek = {}) => testler.push({ ad, ornek, kos, ortam: "masa", kumeler: HEPSI, ...ek });
 const dokunma = (ad, ornek, kos, ek = {}) => test(ad, ornek, kos, { ortam: "dokunma", ...ek });
 
@@ -297,7 +297,7 @@ dokunma("Sheet: parmakla sürükleyerek kapatma", "SheetKaydirmali", async ({ p,
     s[ad] = (await p.locator(".cekmece, .tabaka-govde").count()) ? "açık kaldı" : "kapandı";
   }
   return { gecti: s["hızlı 100 px"] === "kapandı" && s["yavaş 30 px"] === "açık kaldı", not: Object.entries(s).map(([k, v]) => `${k}: ${v}`).join(", ") };
-}, { kumeler: ["aria", "karma-radix", "karma-aria"], sorgu: "sure=300" });
+}, { kumeler: ["aria", "karma-radix", "karma-aria", "karma-aria-el"], sorgu: "sure=300" });
 for (const ornek of ["Popover", "Select", "DropdownMenu"])
   dokunma(`${ornek}: ekran okuyucuyla seçmeden kapatma yolu`, ornek, async ({ p, cdp }) => {
     await dokun(cdp, ac(p)); await bekleKi(() => gorunur(p, ".katman")); await bekle(120);

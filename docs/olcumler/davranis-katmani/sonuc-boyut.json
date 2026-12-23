@@ -441,30 +441,30 @@
       "gzipKB": 0.31,
       "brotliKB": 0.25
     },
-    "react-aria usePress tek başına": {
-      "hamKB": 17.5,
-      "gzipKB": 6.3,
-      "brotliKB": 5.71
-    },
-    "react-aria useButton tek başına": {
-      "hamKB": 26.5,
-      "gzipKB": 9.29,
-      "brotliKB": 8.4
+    "Switch: yerel": {
+      "hamKB": 0.35,
+      "gzipKB": 0.24,
+      "brotliKB": 0.19
     },
     "PinInput: el yazımı": {
       "hamKB": 1.09,
       "gzipKB": 0.63,
       "brotliKB": 0.55
     },
+    "react-aria useButton tek başına": {
+      "hamKB": 26.5,
+      "gzipKB": 9.29,
+      "brotliKB": 8.4
+    },
+    "react-aria usePress tek başına": {
+      "hamKB": 17.5,
+      "gzipKB": 6.3,
+      "brotliKB": 5.71
+    },
     "RadioGroup: yerel": {
       "hamKB": 0.64,
       "gzipKB": 0.38,
       "brotliKB": 0.33
-    },
-    "Switch: yerel": {
-      "hamKB": 0.35,
-      "gzipKB": 0.24,
-      "brotliKB": 0.19
     },
     "Combobox: cmdk + Radix Popover": {
       "hamKB": 94.6,
@@ -498,10 +498,6 @@
       "hamKB": 202.18,
       "gzipKB": 65.65,
       "brotliKB": 55.73,
-      "butceninKalaniKB": {
-        "gzip": 44.35,
-        "brotli": 54.27
-      },
       "paketPaylariHamKB": {
         "@radix-ui/*": 159.55,
         "@floating-ui/*": 21.04,
@@ -520,10 +516,6 @@
       "hamKB": 216.67,
       "gzipKB": 71.04,
       "brotliKB": 59.96,
-      "butceninKalaniKB": {
-        "gzip": 38.96,
-        "brotli": 50.04
-      },
       "paketPaylariHamKB": {
         "@radix-ui/*": 159.78,
         "bizim kod": 23.94,
@@ -538,17 +530,13 @@
       }
     },
     "b1d_radix_duzeltilmis": {
-      "ne": "b1 + küçük düzeltmelerimiz: çıkış kancası, durgun arka plan, Türkçe yazarak seçme, dokunma ekleri, sürüklenen Sheet (30 bileşen)",
-      "hamKB": 220.88,
-      "gzipKB": 72.6,
-      "brotliKB": 61.41,
-      "butceninKalaniKB": {
-        "gzip": 37.4,
-        "brotli": 48.59
-      },
+      "ne": "b1 + küçük düzeltmelerimiz: çıkış kancası, durgun arka plan, dışına dokunma, Türkçe yazarak seçme, dokunma ekleri, sürüklenen Sheet (30 bileşen)",
+      "hamKB": 221.91,
+      "gzipKB": 72.88,
+      "brotliKB": 61.55,
       "paketPaylariHamKB": {
         "@radix-ui/*": 159.78,
-        "bizim kod": 28.15,
+        "bizim kod": 29.19,
         "@floating-ui/*": 21.04,
         "react-remove-scroll": 5.84,
         "react-remove-scroll-bar": 2.19,
@@ -564,10 +552,6 @@
       "hamKB": 299.27,
       "gzipKB": 97.16,
       "brotliKB": 81.61,
-      "butceninKalaniKB": {
-        "gzip": 12.84,
-        "brotli": 28.39
-      },
       "paketPaylariHamKB": {
         "@radix-ui/*": 159.88,
         "react-day-picker": 41.56,
@@ -590,10 +574,6 @@
       "hamKB": 472.19,
       "gzipKB": 145.29,
       "brotliKB": 118.34,
-      "butceninKalaniKB": {
-        "gzip": -35.29,
-        "brotli": -8.34
-      },
       "paketPaylariHamKB": {
         "react-aria": 254.3,
         "react-aria-components": 95.42,
@@ -612,10 +592,6 @@
       "hamKB": 730.59,
       "gzipKB": 195.98,
       "brotliKB": 153.82,
-      "butceninKalaniKB": {
-        "gzip": -85.98,
-        "brotli": -43.82
-      },
       "paketPaylariHamKB": {
         "react-aria": 488.48,
         "react-aria-components": 106.6,
@@ -630,16 +606,12 @@
     },
     "d1_karma_radix": {
       "ne": "Yerel basit denetimler + Radix + el yazımı (30 bileşen)",
-      "hamKB": 204.02,
-      "gzipKB": 67.33,
-      "brotliKB": 57.65,
-      "butceninKalaniKB": {
-        "gzip": 42.67,
-        "brotli": 52.35
-      },
+      "hamKB": 204.15,
+      "gzipKB": 67.31,
+      "brotliKB": 57.73,
       "paketPaylariHamKB": {
         "@radix-ui/*": 147.04,
-        "bizim kod": 24.02,
+        "bizim kod": 24.15,
         "@floating-ui/*": 21.04,
         "react-remove-scroll": 5.84,
         "react-remove-scroll-bar": 2.19,
@@ -652,63 +624,15 @@
     },
     "d2_karma_react_aria": {
       "ne": "Yerel basit denetimler + React Aria (30 bileşen)",
-      "hamKB": 457.46,
-      "gzipKB": 141.5,
-      "brotliKB": 115.74,
-      "butceninKalaniKB": {
-        "gzip": -31.5,
-        "brotli": -5.74
-      },
+      "hamKB": 457.5,
+      "gzipKB": 141.55,
+      "brotliKB": 115.72,
       "paketPaylariHamKB": {
         "react-aria": 246.69,
         "react-aria-components": 89.3,
         "react-stately": 65.4,
         "@internationalized/date": 28.56,
-        "bizim kod": 16.41,
-        "@internationalized/number": 6.86,
-        "@internationalized/string": 1.76,
-        "use-sync-external-store": 0.82,
-        "clsx": 0.36,
-        "@react-aria/optimize-locales-plugin": 0.01
-      }
-    },
-    "f1_matris_radix": {
-      "ne": "Bileşen matrisindeki dağılım: basit denetimler, NumberInput, PinInput, FileUpload ve Table yerel; kalanı Radix + düzeltmeler + el yazımı (30 bileşen; testlerdeki karma-radix)",
-      "hamKB": 200.49,
-      "gzipKB": 66.25,
-      "brotliKB": 56.78,
-      "butceninKalaniKB": {
-        "gzip": 43.75,
-        "brotli": 53.22
-      },
-      "paketPaylariHamKB": {
-        "@radix-ui/*": 138.8,
-        "bizim kod": 28.74,
-        "@floating-ui/*": 21.04,
-        "react-remove-scroll": 5.84,
-        "react-remove-scroll-bar": 2.19,
-        "use-sidecar": 1.16,
-        "react-style-singleton": 0.74,
-        "tslib": 0.73,
-        "use-callback-ref": 0.67,
-        "get-nonce": 0.1
-      }
-    },
-    "f2_matris_react_aria": {
-      "ne": "Aynı dağılım, kalanı React Aria + düzeltmeler (30 bileşen; testlerdeki karma-aria)",
-      "hamKB": 396.66,
-      "gzipKB": 125.74,
-      "brotliKB": 103.85,
-      "butceninKalaniKB": {
-        "gzip": -15.74,
-        "brotli": 6.15
-      },
-      "paketPaylariHamKB": {
-        "react-aria": 205.21,
-        "react-aria-components": 75.64,
-        "react-stately": 55.31,
-        "@internationalized/date": 28.56,
-        "bizim kod": 20.84,
+        "bizim kod": 16.45,
         "@internationalized/number": 6.86,
         "@internationalized/string": 1.76,
         "use-sync-external-store": 0.82,
@@ -717,121 +641,27 @@
       }
     },
     "f2t_matris_react_aria_tum_diller": {
-      "ne": "f2, uygulama dil süzgecini kurmazsa",
-      "hamKB": 523.88,
-      "gzipKB": 155.63,
-      "brotliKB": 124.33,
-      "butceninKalaniKB": {
-        "gzip": -45.63,
-        "brotli": -14.33
-      },
+      "ne": "matris_aria, uygulama dil süzgecini kurmazsa",
+      "hamKB": 521.21,
+      "gzipKB": 154.86,
+      "brotliKB": 123.6,
       "paketPaylariHamKB": {
-        "react-aria": 308.17,
-        "react-aria-components": 86.86,
-        "react-stately": 68.36,
+        "react-aria": 307.75,
+        "react-aria-components": 85.35,
+        "react-stately": 67.55,
         "@internationalized/date": 28.56,
-        "bizim kod": 20.84,
+        "bizim kod": 20.88,
         "@internationalized/number": 6.86,
         "@internationalized/string": 1.76,
         "use-sync-external-store": 0.82,
         "clsx": 0.36
       }
     },
-    "f3_matris_react_aria_tarihsiz": {
-      "ne": "f2'den Calendar, DatePicker, TimePicker ve TagInput çıkarılmış (26 bileşen)",
-      "hamKB": 284.67,
-      "gzipKB": 89.81,
-      "brotliKB": 75.46,
-      "butceninKalaniKB": {
-        "gzip": 20.19,
-        "brotli": 34.54
-      },
-      "paketPaylariHamKB": {
-        "react-aria": 166.87,
-        "react-aria-components": 61.83,
-        "react-stately": 32.26,
-        "bizim kod": 18.39,
-        "@internationalized/string": 1.76,
-        "@internationalized/number": 1.14,
-        "use-sync-external-store": 0.82,
-        "clsx": 0.36,
-        "@react-aria/optimize-locales-plugin": 0.01
-      }
-    },
-    "f4_matris_radix_tarihsiz": {
-      "ne": "f1'den aynı dört bileşen çıkarılmış (26 bileşen)",
-      "hamKB": 193.47,
-      "gzipKB": 63.67,
-      "brotliKB": 54.68,
-      "butceninKalaniKB": {
-        "gzip": 46.33,
-        "brotli": 55.32
-      },
-      "paketPaylariHamKB": {
-        "@radix-ui/*": 138.8,
-        "bizim kod": 21.79,
-        "@floating-ui/*": 21.04,
-        "react-remove-scroll": 5.84,
-        "react-remove-scroll-bar": 2.19,
-        "use-sidecar": 1.16,
-        "react-style-singleton": 0.74,
-        "tslib": 0.73,
-        "use-callback-ref": 0.67,
-        "get-nonce": 0.1
-      }
-    },
-    "g1_cocuk_radix": {
-      "ne": "Kitlesi çocuk olan 18 bileşen, f1 dağılımı",
-      "hamKB": 167.88,
-      "gzipKB": 56.12,
-      "brotliKB": 48.77,
-      "butceninKalaniKB": {
-        "gzip": 53.88,
-        "brotli": 61.23
-      },
-      "paketPaylariHamKB": {
-        "@radix-ui/*": 122.3,
-        "@floating-ui/*": 21.04,
-        "bizim kod": 12.81,
-        "react-remove-scroll": 5.84,
-        "react-remove-scroll-bar": 2.19,
-        "use-sidecar": 1.16,
-        "react-style-singleton": 0.74,
-        "tslib": 0.73,
-        "use-callback-ref": 0.67,
-        "get-nonce": 0.1
-      }
-    },
-    "g2_cocuk_react_aria": {
-      "ne": "Kitlesi çocuk olan 18 bileşen, f2 dağılımı",
-      "hamKB": 247.74,
-      "gzipKB": 78.19,
-      "brotliKB": 66.73,
-      "butceninKalaniKB": {
-        "gzip": 31.81,
-        "brotli": 43.27
-      },
-      "paketPaylariHamKB": {
-        "react-aria": 152.25,
-        "react-aria-components": 52.78,
-        "react-stately": 26.33,
-        "bizim kod": 11.18,
-        "@internationalized/string": 1.76,
-        "@internationalized/number": 1.14,
-        "use-sync-external-store": 0.82,
-        "clsx": 0.36,
-        "@react-aria/optimize-locales-plugin": 0.01
-      }
-    },
     "e1_soru_ekrani_radix": {
-      "ne": "Çocuk soru ekranı: Button, IconButton, RadioGroup, Popover, Dialog; Radix",
+      "ne": "Soru ekranı (Button, IconButton, RadioGroup, Popover, Dialog), kütüphanenin kendi hâli; Radix",
       "hamKB": 102.89,
       "gzipKB": 35.26,
       "brotliKB": 31.2,
-      "butceninKalaniKB": {
-        "gzip": 74.74,
-        "brotli": 78.8
-      },
       "paketPaylariHamKB": {
         "@radix-ui/*": 67.34,
         "@floating-ui/*": 21.02,
@@ -846,14 +676,10 @@
       }
     },
     "e2_soru_ekrani_react_aria": {
-      "ne": "Aynı ekran; React Aria",
+      "ne": "Aynı ekran, kütüphanenin kendi hâli; React Aria",
       "hamKB": 110.37,
       "gzipKB": 36.77,
       "brotliKB": 32.54,
-      "butceninKalaniKB": {
-        "gzip": 73.23,
-        "brotli": 77.46
-      },
       "paketPaylariHamKB": {
         "react-aria": 84.98,
         "react-aria-components": 14.79,
@@ -865,20 +691,55 @@
         "@react-aria/optimize-locales-plugin": 0.01
       }
     },
-    "e3_soru_ekrani_karma_radix": {
-      "ne": "Aynı ekran; yerel + Radix + düzeltmeler",
-      "hamKB": 85.95,
-      "gzipKB": 30.05,
-      "brotliKB": 26.59,
-      "butceninKalaniKB": {
-        "gzip": 79.95,
-        "brotli": 83.41
-      },
+    "matris_aria": {
+      "ne": "Matris dağılımı, 30 bileşen. React Aria",
+      "hamKB": 393.99,
+      "gzipKB": 124.95,
+      "brotliKB": 103.28,
       "paketPaylariHamKB": {
-        "@radix-ui/*": 49.26,
-        "@floating-ui/*": 21.02,
-        "react-remove-scroll": 5.82,
-        "bizim kod": 4.18,
+        "react-aria": 204.79,
+        "react-aria-components": 74.12,
+        "react-stately": 54.5,
+        "@internationalized/date": 28.56,
+        "bizim kod": 20.88,
+        "@internationalized/number": 6.86,
+        "@internationalized/string": 1.76,
+        "use-sync-external-store": 0.82,
+        "clsx": 0.36,
+        "@react-aria/optimize-locales-plugin": 0.01
+      }
+    },
+    "matris_aria-el": {
+      "ne": "Matris dağılımı, 30 bileşen. React Aria; Calendar, Combobox, DatePicker, TagInput ve TimePicker elle",
+      "hamKB": 272.32,
+      "gzipKB": 86.86,
+      "brotliKB": 73.09,
+      "paketPaylariHamKB": {
+        "react-aria": 156.46,
+        "react-aria-components": 56.7,
+        "react-stately": 27.02,
+        "bizim kod": 26.72,
+        "@internationalized/string": 1.76,
+        "@internationalized/number": 1.14,
+        "use-sync-external-store": 0.82,
+        "clsx": 0.36,
+        "@react-aria/optimize-locales-plugin": 0.01
+      }
+    },
+    "matris_radix-paket": {
+      "ne": "Matris dağılımı, 30 bileşen. Radix + cmdk + react-day-picker; TagInput ve TimePicker elle",
+      "hamKB": 283.99,
+      "gzipKB": 92.61,
+      "brotliKB": 78.63,
+      "paketPaylariHamKB": {
+        "@radix-ui/*": 138.93,
+        "react-day-picker": 41.57,
+        "date-fns": 28.15,
+        "bizim kod": 26.12,
+        "@floating-ui/*": 21.04,
+        "cmdk": 11.44,
+        "react-remove-scroll": 5.84,
+        "@date-fns/tz": 4.73,
         "react-remove-scroll-bar": 2.19,
         "use-sidecar": 1.16,
         "react-style-singleton": 0.74,
@@ -887,17 +748,65 @@
         "get-nonce": 0.1
       }
     },
-    "e4_soru_ekrani_karma_react_aria": {
-      "ne": "Aynı ekran; yerel + React Aria",
-      "hamKB": 99.13,
-      "gzipKB": 33.34,
-      "brotliKB": 29.59,
-      "butceninKalaniKB": {
-        "gzip": 76.66,
-        "brotli": 80.41
-      },
+    "matris_radix": {
+      "ne": "Matris dağılımı, 30 bileşen. Radix; aynı beşi elle",
+      "hamKB": 201.65,
+      "gzipKB": 66.57,
+      "brotliKB": 57.1,
       "paketPaylariHamKB": {
-        "react-aria": 79.32,
+        "@radix-ui/*": 138.8,
+        "bizim kod": 29.9,
+        "@floating-ui/*": 21.04,
+        "react-remove-scroll": 5.84,
+        "react-remove-scroll-bar": 2.19,
+        "use-sidecar": 1.16,
+        "react-style-singleton": 0.74,
+        "tslib": 0.73,
+        "use-callback-ref": 0.67,
+        "get-nonce": 0.1
+      }
+    },
+    "esit25_aria": {
+      "ne": "Matris dağılımı, Calendar, Combobox, DatePicker, TagInput, TimePicker çıkarılmış (25 bileşen). aria",
+      "hamKB": 262.79,
+      "gzipKB": 83.23,
+      "brotliKB": 70.36,
+      "paketPaylariHamKB": {
+        "react-aria": 156.46,
+        "react-aria-components": 56.7,
+        "react-stately": 27.02,
+        "bizim kod": 17.27,
+        "@internationalized/string": 1.76,
+        "@internationalized/number": 1.14,
+        "use-sync-external-store": 0.82,
+        "clsx": 0.36,
+        "@react-aria/optimize-locales-plugin": 0.01
+      }
+    },
+    "cocuk_aria": {
+      "ne": "Kitlesinde çocuk olan 18 bileşen. aria",
+      "hamKB": 243.21,
+      "gzipKB": 77.14,
+      "brotliKB": 65.92,
+      "paketPaylariHamKB": {
+        "react-aria": 149.95,
+        "react-aria-components": 51.29,
+        "react-stately": 25.52,
+        "bizim kod": 11.22,
+        "@internationalized/string": 1.76,
+        "@internationalized/number": 1.14,
+        "use-sync-external-store": 0.82,
+        "clsx": 0.36,
+        "@react-aria/optimize-locales-plugin": 0.01
+      }
+    },
+    "soru_aria": {
+      "ne": "Soru ekranı, matris dağılımı. aria",
+      "hamKB": 99.84,
+      "gzipKB": 33.55,
+      "brotliKB": 29.83,
+      "paketPaylariHamKB": {
+        "react-aria": 79.99,
         "react-aria-components": 11.64,
         "bizim kod": 3.13,
         "@internationalized/string": 1.76,
@@ -905,6 +814,94 @@
         "use-sync-external-store": 0.82,
         "clsx": 0.36,
         "@react-aria/optimize-locales-plugin": 0.01
+      }
+    },
+    "soru_sheet_aria": {
+      "ne": "Aynı ekran + Sheet: dar kapta Popover, Sheet olur. aria",
+      "hamKB": 111.97,
+      "gzipKB": 37.55,
+      "brotliKB": 33.36,
+      "paketPaylariHamKB": {
+        "react-aria": 79.99,
+        "react-aria-components": 23.32,
+        "bizim kod": 3.56,
+        "@internationalized/string": 1.76,
+        "react-stately": 1.21,
+        "use-sync-external-store": 0.82,
+        "clsx": 0.36,
+        "@react-aria/optimize-locales-plugin": 0.01
+      }
+    },
+    "esit25_radix": {
+      "ne": "Matris dağılımı, Calendar, Combobox, DatePicker, TagInput, TimePicker çıkarılmış (25 bileşen). radix",
+      "hamKB": 191.74,
+      "gzipKB": 62.95,
+      "brotliKB": 54.22,
+      "paketPaylariHamKB": {
+        "@radix-ui/*": 138.57,
+        "@floating-ui/*": 21.04,
+        "bizim kod": 20.29,
+        "react-remove-scroll": 5.84,
+        "react-remove-scroll-bar": 2.19,
+        "use-sidecar": 1.16,
+        "react-style-singleton": 0.74,
+        "tslib": 0.73,
+        "use-callback-ref": 0.67,
+        "get-nonce": 0.1
+      }
+    },
+    "cocuk_radix": {
+      "ne": "Kitlesinde çocuk olan 18 bileşen. radix",
+      "hamKB": 165.91,
+      "gzipKB": 56.01,
+      "brotliKB": 48.43,
+      "paketPaylariHamKB": {
+        "@radix-ui/*": 119.51,
+        "@floating-ui/*": 21.04,
+        "bizim kod": 13.64,
+        "react-remove-scroll": 5.84,
+        "react-remove-scroll-bar": 2.19,
+        "use-sidecar": 1.16,
+        "react-style-singleton": 0.74,
+        "tslib": 0.73,
+        "use-callback-ref": 0.67,
+        "get-nonce": 0.1
+      }
+    },
+    "soru_radix": {
+      "ne": "Soru ekranı, matris dağılımı. radix",
+      "hamKB": 86.6,
+      "gzipKB": 30.23,
+      "brotliKB": 26.77,
+      "paketPaylariHamKB": {
+        "@radix-ui/*": 49.26,
+        "@floating-ui/*": 21.02,
+        "react-remove-scroll": 5.82,
+        "bizim kod": 4.82,
+        "react-remove-scroll-bar": 2.19,
+        "use-sidecar": 1.16,
+        "react-style-singleton": 0.74,
+        "tslib": 0.73,
+        "use-callback-ref": 0.67,
+        "get-nonce": 0.1
+      }
+    },
+    "soru_sheet_radix": {
+      "ne": "Aynı ekran + Sheet: dar kapta Popover, Sheet olur. radix",
+      "hamKB": 87.43,
+      "gzipKB": 30.57,
+      "brotliKB": 27.04,
+      "paketPaylariHamKB": {
+        "@radix-ui/*": 49.26,
+        "@floating-ui/*": 21.02,
+        "react-remove-scroll": 5.82,
+        "bizim kod": 5.65,
+        "react-remove-scroll-bar": 2.19,
+        "use-sidecar": 1.16,
+        "react-style-singleton": 0.74,
+        "tslib": 0.73,
+        "use-callback-ref": 0.67,
+        "get-nonce": 0.1
       }
     }
   },
@@ -914,12 +911,12 @@
       "aria": 1.31
     },
     "Button": {
-      "radix": 0,
-      "aria": 0
+      "aria": 0,
+      "radix": 0
     },
     "Calendar": {
-      "radix": 0.12,
-      "aria": 0.52
+      "aria": 0.52,
+      "radix": 0.12
     },
     "Checkbox": {
       "radix": -0.01,
@@ -930,24 +927,24 @@
       "aria": 0.79
     },
     "Combobox": {
-      "radix": 0.81,
-      "aria": 5.03
+      "aria": 5.03,
+      "radix": 0.81
     },
     "ContextMenu": {
-      "radix": 1.03,
-      "aria": 0.23
+      "aria": 0.23,
+      "radix": 1.03
     },
     "DatePicker": {
-      "radix": 0.53,
-      "aria": 2.26
+      "aria": 2.26,
+      "radix": 0.53
     },
     "Dialog": {
-      "radix": -0.38,
-      "aria": 0.18
+      "aria": 0.18,
+      "radix": -0.38
     },
     "DropdownMenu": {
-      "radix": 0.63,
-      "aria": 0.12
+      "aria": 0.12,
+      "radix": 0.63
     },
     "FileUpload": {
       "radix": 0.45,
@@ -966,8 +963,8 @@
       "aria": 0.34
     },
     "Popover": {
-      "radix": 0.04,
-      "aria": 0.1
+      "aria": 0.1,
+      "radix": 0.04
     },
     "RadioGroup": {
       "radix": 1.62,
@@ -1030,13 +1027,118 @@
       "aria": 1.67
     }
   },
-  "kendiKodTahmini": {
-    "ne": "Leeward'ın kendi kodu, Radix ve ikon verisi hariç",
-    "bilesenSayisi": 66,
-    "gzipKB": 26.47,
-    "brotliKB": 23.23,
-    "bilesenBasinaGzipKB": 0.4,
-    "bilesenBasinaBrotliKB": 0.35
+  "tahmin": {
+    "ne": "Tahmindir. Ölçülen bileşenler + kalan bileşen sayısı × örnek ortalama + ürün kodunun fazlası + bileşen içi ikonlar. Tofy oynatıcısı ve hareketleri, token CSS'i hariç.",
+    "webBileseni": 111,
+    "olculen": 30,
+    "kalan": 81,
+    "cocukBileseni": 87,
+    "cocukOlculen": 18,
+    "cocukKalan": 69,
+    "ornek": {
+      "ne": "Leeward'ın kendi kodu, Radix ve ikon verisi hariç. Bileşen başına ortalama.",
+      "bilesenSayisi": 66,
+      "ortalama": {
+        "gzipKB": 0.4,
+        "brotliKB": 0.35
+      },
+      "kolay": {
+        "sayi": 29,
+        "gzipKB": 0.33,
+        "brotliKB": 0.3
+      },
+      "zor": {
+        "sayi": 25,
+        "gzipKB": 0.53,
+        "brotliKB": 0.47
+      },
+      "urunFazlasi": {
+        "ne": "Aynı 25 bileşende Leeward'ın kodu ile bu düzenekteki kodun farkı: ürün kodu ölçüm kodundan uzundur",
+        "gzipKB": 3.88,
+        "brotliKB": 3.46
+      },
+      "ikon": {
+        "ne": "Bileşenlerin içinde kullanılan 17 ikonun çizimi, tek kalınlık",
+        "gzipKB": 2.63,
+        "brotliKB": 2.22
+      }
+    },
+    "butunKutuphane": {
+      "aria": {
+        "gzipKB": 163.9,
+        "brotliKB": 137.3,
+        "kolayOrtalamayla": {
+          "gzipKB": 158.2,
+          "brotliKB": 133.3
+        },
+        "zorOrtalamayla": {
+          "gzipKB": 174.4,
+          "brotliKB": 147
+        }
+      },
+      "aria-el": {
+        "gzipKB": 125.8,
+        "brotliKB": 107.1,
+        "kolayOrtalamayla": {
+          "gzipKB": 120.1,
+          "brotliKB": 103.1
+        },
+        "zorOrtalamayla": {
+          "gzipKB": 136.3,
+          "brotliKB": 116.8
+        }
+      },
+      "radix-paket": {
+        "gzipKB": 131.5,
+        "brotliKB": 112.7,
+        "kolayOrtalamayla": {
+          "gzipKB": 125.9,
+          "brotliKB": 108.6
+        },
+        "zorOrtalamayla": {
+          "gzipKB": 142,
+          "brotliKB": 122.4
+        }
+      },
+      "radix": {
+        "gzipKB": 105.5,
+        "brotliKB": 91.1,
+        "kolayOrtalamayla": {
+          "gzipKB": 99.8,
+          "brotliKB": 87.1
+        },
+        "zorOrtalamayla": {
+          "gzipKB": 116,
+          "brotliKB": 100.9
+        }
+      }
+    },
+    "cocugaGiden": {
+      "aria": {
+        "gzipKB": 111.3,
+        "brotliKB": 95.8,
+        "kolayOrtalamayla": {
+          "gzipKB": 106.4,
+          "brotliKB": 92.3
+        },
+        "zorOrtalamayla": {
+          "gzipKB": 120.2,
+          "brotliKB": 104
+        }
+      },
+      "radix": {
+        "gzipKB": 90.1,
+        "brotliKB": 78.3,
+        "kolayOrtalamayla": {
+          "gzipKB": 85.3,
+          "brotliKB": 74.8
+        },
+        "zorOrtalamayla": {
+          "gzipKB": 99.1,
+          "brotliKB": 86.5
+        }
+      }
+    }
   },
   "ikinciDerleyici": {
     "ad": "vite 8.4.5",
@@ -1051,17 +1153,17 @@
         "gzipKB": 157.14,
         "brotliKB": 122.03
       },
-      "f1_matris_radix": {
-        "hamKB": 262.32,
-        "gzipKB": 71.01,
-        "brotliKB": 58.28
+      "matris_radix": {
+        "hamKB": 263.71,
+        "gzipKB": 71.25,
+        "brotliKB": 58.57
       },
-      "f2_matris_react_aria": {
-        "hamKB": 507.72,
-        "gzipKB": 135.9,
-        "brotliKB": 107.44
+      "matris_aria": {
+        "hamKB": 504.19,
+        "gzipKB": 134.96,
+        "brotliKB": 106.82
       }
     }
   },
-  "sureSaniye": 28.7
+  "sureSaniye": 37.2
 }

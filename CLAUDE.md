@@ -2,7 +2,7 @@
 
 TofyGo, 8 yaş ve üstü çocuklar için ücretsiz bir İngilizce uygulaması. Bu depo onun tasarım sistemi: tek token kaynağı, React ve React Native için aynı ad ve prop'larla iki kütüphane, tek Storybook, Tofy'nin hareketleri.
 
-Bu dosya özettir. Kuralların tamamı `docs/BRIEF.md` içindedir; ikisi çelişirse `docs/BRIEF.md` geçerlidir.
+Bu dosya özettir. Kuralların tamamı `docs/BRIEF.md` içindedir; ikisi çelişirse `docs/BRIEF.md` geçerlidir. Onaylanmış bir karar, görev dosyasındaki ilgili satırın yerine geçer.
 
 ## Her oturumun başında
 

@@ -17,9 +17,11 @@ Tek kaynak iki kütüphaneyi, Storybook'u ve Figma'yı besleyecek. Üç mod ekse
 | Eksen | Değiştirdiği |
 |---|---|
 | Tema × kontrast | Yalnızca renk |
-| Kitle | Yazı boyu, boşluk, yükseklik, köşe |
+| Kitle | Varsayılan kontrol boyu, yazı boyu, boşluk |
 
-Böylece sekiz ayrı set yerine dört renk ve iki ölçü seti yeter. Bir token iki eksende birden değişirse derleme durur.
+Böylece sekiz ayrı set yerine dört renk ve iki ölçü seti yeter. Bir token hem renk hem kitle ekseninde değişirse derleme durur. Tema ile kontrast aynı eksen sayılır.
+
+**Kitle bileşenin boyunu küçültmez.** `xs`-`xl` tablosu iki kitlede aynıdır. `size` verilmeyen bileşen `default` takımını okur; onu kitle belirler ([0006](0006-yazi-ve-boyut.md)). Bileşen kodu hangi kitlede olduğunu bilmez.
 
 **CSS'te her eksenin kendi anahtarı vardır.** Değer, her mod sınırında bu anahtarlardan yeniden hesaplanır. Bileşen tokenı da aynı sınırlarda yeniden bildirilir.
 

@@ -29,7 +29,7 @@ Web'de 111, native'de 114 bileşen var. Faz 1: 13, Faz 3: 68, Faz 4: 34.
 | **Icon** | 1 | SVG | `react-native-svg` | Çocuk, Yetişkin | 24, 32, 48 | - | Yalnızca durum anlatan ikonlar, en çok 420 ms | Solar Bold ve TofyGo ikonları tek listede. Anlam taşıyorsa ad ister, süsse gizlenir. |
 | **Stack** | 1 | `div`, flex | `View` | Çocuk, Yetişkin | - | - | Yok | Boşluk yalnızca token adıyla verilir. Yön, kabın genişliğine göre değişebilir. |
 | **Card** | 1 | `article`, `div` ya da `button` | `View` ya da `Pressable` | Çocuk, Yetişkin | md, lg | hover, focus, pressed, selected, disabled | Dokunulan kartta basış: 2 px iner | Köşe 24, iç boşluk 24, tek ikon, tek cümle. Gölge yok, ayrım zemin rengiyle. |
-| **Divider** | 3 | `hr` | `View` | Çocuk, Yetişkin | - | - | Yok | `#D7CBF7` yalnızca burada ve süs çizgisinde kalır. |
+| **Divider** | 3 | `hr` | `View` | Çocuk, Yetişkin | - | - | Yok | `#D7CBF7` yalnızca burada, süs çizgisinde ve ilerlemenin boş kısmında kalır. |
 | **Image** | 3 | `img` | `Image` | Çocuk, Yetişkin | - | loading, empty | Yüklenince 150 ms `opacity` | Alt metin zorunlu. Soru görseli için LearningImage kullanılır. |
 | **Avatar** | 3 | `img` ya da SVG | `Image` ya da SVG | Çocuk, Yetişkin | sm, md, lg | empty | Yok | Fotoğraf yok. Çocuk damga çerçevesi, eldeki nesne ve mürekkep rengiyle kişiselleşir; Tofy değişmez. |
 | **AvatarGroup** | 3 | `ul` | `View` | Yetişkin | sm, md, lg | - | Yok | Sınıf ya da aile. Sıralama anlamı taşımaz, taşan kişi sayıyla yazılır. |
@@ -117,7 +117,7 @@ Web'de 111, native'de 114 bileşen var. Faz 1: 13, Faz 3: 68, Faz 4: 34.
 | **ListItem** | 3 | `li`, `a` ya da `button` | `Pressable` | Çocuk, Yetişkin | sm, md, lg | hover, focus, pressed, disabled, selected | Basış 100 ms | Tek satır, tek iş. Satırın tamamı dokunulur. |
 | **Table** | 3 | `table` | Kart listesi | Yetişkin | xs, sm, md | hover, focus, selected, loading, empty | Yok | Dar kapta kart listesi. Çocuk adıyla başarı sıralaması yapılmaz. |
 | **Accordion** | 3 | `details` ya da davranış katmanı | `Pressable` + ölçülen yükseklik | Çocuk, Yetişkin | md, lg | hover, focus, pressed, disabled, open | İçerik `opacity`, ok döner: 280 ms | Yükseklik canlanmaz, içerik belirir. |
-| **ProgressBar** | 3 | `progress` ya da rol progressbar | `View`, rol progressbar | Çocuk, Yetişkin | sm, md, lg | indeterminate, done | `scaleX`, `flow` 360 ms | Yanında sayı durur. Yüzde yalnızca `adult` ekranında. |
+| **ProgressBar** | 3 | `progress` ya da rol progressbar | `View`, rol progressbar | Çocuk, Yetişkin | sm, md, lg | indeterminate, done | `translateX`, `flow` 360 ms | Yanında sayı durur. Yüzde yalnızca `adult` ekranında. |
 | **Spinner** | 1 | SVG | SVG + Reanimated | Çocuk, Yetişkin | sm, md, lg | loading | Dört parmak sırayla dolar, parmak başına 480 ms | İlk 1 saniye hiçbir şey göstermez. Dönen halka yok. |
 | **Skeleton** | 3 | `div` | `View` | Çocuk, Yetişkin | - | loading | Yok | Sabit açık lila. Parlama yok. |
 | **EmptyState** | 3 | `section` | `View` | Çocuk, Yetişkin | md, lg | - | Yok | Eksik değil, başlangıç: tek cümle ve bir sonraki adım. "No data" yazılmaz. |
@@ -138,7 +138,7 @@ Web'de 111, native'de 114 bileşen var. Faz 1: 13, Faz 3: 68, Faz 4: 34.
 | **AnswerGroup** | 4 | `fieldset`, rol radiogroup | `View`, rol radiogroup | Çocuk | lg, xl | idle, correct, not-yet, hint, revealed | Yok | Deneme sayısını ve sırayı yönetir: yeniden dinle, ipucu, cevap. |
 | **FeedbackBar** | 1 | `section`, canlı bölge | `View`, canlı bölge | Çocuk | lg | correct, not-yet, hint, revealed | Alttan `flow` 280 ms, ardından Tofy: doğru 900, henüz değil 1500 ms | Zemin beyaz, renk ikonda. Odak butona geçer, sonuç duyurulur. Buton ilk andan dokunulur. |
 | **HintButton** | 4 | `button` | `Pressable` | Çocuk | md, lg | hover, focus, pressed, disabled, revealed | Basış 100 ms; ipucu açılırken `dusun` | İkinci yanlıştan sonra görünür. Hak saymaz, bedeli yoktur. |
-| **LessonProgress** | 1 | rol progressbar | `View`, rol progressbar | Çocuk | lg | done | `scaleX`, `flow` 360 ms | 20 px çubuk ve "6 / 10". Geri gitmez, yüzde yazmaz. |
+| **LessonProgress** | 1 | rol progressbar | `View`, rol progressbar | Çocuk | lg | done | `translateX`, `flow` 360 ms | 20 px çubuk ve "6 / 10". Geri gitmez, yüzde yazmaz. |
 
 ## Ses ve konuşma
 
@@ -196,6 +196,6 @@ Web'de 111, native'de 114 bileşen var. Faz 1: 13, Faz 3: 68, Faz 4: 34.
 | Bileşen | Faz | Web | Native | Kitle | Boylar | Durumlar | Hareket | Not |
 |---|---|---|---|---|---|---|---|---|
 | **ReportCard** | 4 | `article` | `View` | Yetişkin | md, lg | loading, empty | Yok | Yapılacak tek işle biter. Kayıp dili, düşen ok ve Tofy yok. |
-| **ReportBars** | 4 | `table` + SVG | `View` + erişilebilir özet | Yetişkin | md, lg | loading, empty | `scaleX`, `flow` 360 ms, bir kez | En uzun çubuk Passport, kalanı koyu kenarlı Dusk. Sayı yanında, eksen ve ızgara yok. |
+| **ReportBars** | 4 | `table` + SVG | `View` + erişilebilir özet | Yetişkin | md, lg | loading, empty | `translateX`, `flow` 360 ms, bir kez | En uzun çubuk Passport, kalanı koyu kenarlı Dusk. Sayı yanında, eksen ve ızgara yok. |
 | **ChildRow** | 4 | `li` içinde `a` ya da `button` | `Pressable` | Yetişkin | sm, md, lg | hover, focus, pressed, disabled, selected | Basış 100 ms | Ad ve son yapılan iş. Sıralama ve karşılaştırma yok. |
 | **ActivityRow** | 4 | `li` içinde `a` ya da `button` | `View` ya da `Pressable` | Yetişkin | sm, md, lg | hover, focus, pressed | Basış 100 ms | Ne yapıldı, ne zaman. Sonuç kelimeyle yazılır. |

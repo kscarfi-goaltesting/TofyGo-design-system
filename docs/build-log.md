@@ -4,7 +4,14 @@ Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
 ## Faz 0
 
-**Eşit olmayan iki iş karşılaştırılıyordu.** Radix ile React Aria ölçümünde fark 47 KB görünüyordu. Radix tarafında beş bileşen elle yazılmıştı, öbür tarafta kütüphaneden geliyordu. Bağımsız denetçi buldu; aynı 25 bileşende fark 17 KB. Kural: iki seçenek ölçülürken ikisi de aynı işi yapar, yapmıyorsa fark yanına yazılır.
+**Kararı olduğundan güçlü anlatmıştım.** Son denetçi, React Aria önerisinin gerekçesinde dört hata buldu. Karar aynı kaldı, ama gerekçesi ve sayıları değişti:
+
+- *Bütçe yanlış ölçüyle yazılmıştı.* Görev dosyasının boyutları gzip, benimkiler brotli idi. "150 KB yeter" demiştim; aynı ölçüyle 180 KB gerekiyor. Kural: bir sınır, yazıldığı ölçüyle karşılaştırılır ve ölçü her sayının yanında durur.
+- *Radix en güçlü hâliyle denenmemişti.* Dışına dokunma açığını onun zayıflığı diye yazmıştım. 14 satırlık bir ek açığı kapatıyor. "En güçlü hâli denenir" kuralını kendim yazıp ikinci kez çiğnedim; artık elenen seçeneğin ekleri de düzenekte duruyor.
+- *Karşı görüş saklı kalmıştı.* Ölçen ajan da denetleyen ajan da Radix demişti. Sayfada bu yazmıyordu. Kural: önerimle çelişen denetim sonucu, önerinin yanında yazar.
+- *Satırlar iki yolda farklı sayılmıştı.* Radix'te bütün dosyalar, React Aria'da yalnızca ekler sayılıyordu: 165'e karşı 563. Eşit sayınca 392'ye karşı 716. Sayımı artık betik yapıyor.
+
+**Eşit olmayan iki iş karşılaştırılıyordu.** Radix ile React Aria ölçümünde fark 47 KB (brotli) görünüyordu. Radix tarafında beş bileşen elle yazılmıştı, öbür tarafta kütüphaneden geliyordu. Bağımsız denetçi buldu; aynı 25 bileşende fark 17 KB (brotli), gzip ile 20 KB. Kural: iki seçenek ölçülürken ikisi de aynı işi yapar, yapmıyorsa fark yanına yazılır.
 
 **Testler geçti, hata duruyordu.** Elle yazılan Combobox kendi testlerinden geçmişti. Denetçi listeyi yeniden açıp Enter'a basınca seçimin sessizce değiştiğini gördü. Dışına dokunma testi de alttaki butona basılsa bile geçiyordu. Kural: bir testin neyi yakalayamadığı da yazılır; test, olmaması gereken şeyi de sayar.
 
@@ -15,11 +22,11 @@ Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 - *"En iyi hâliyle" sözü doğru değildi.* Alışılmış CSS yolunun 9.864 yanlış verdiğini yazmıştım. Daha iyi kurulunca iki katmanda sıfıra iniyor, üç katmanda yine yanılıyor. Kural: bir seçenek elenirken en güçlü hâli denenir, denenmediyse öyle yazılır.
 - *Koyu mod eksikti.* Silme, doğru, henüz değil ve odak renkleri yalnızca açık mod için yazılmıştı. Faz 1 ikisini de istiyor.
 
-**Sayfa tablette taşıyordu.** Onay sayfasını 1280, 390 ve 320 px'te denemiştim; 761 ile 995 px arasında tablo dışarı çıkıyordu. Kural: sayfa 320, 390, 600, 768, 840, 1024 ve 1280 px'in hepsinde ölçülür.
+**Sayfa tablette taşıyordu.** Onay sayfasını 1280, 390 ve 320 px'te denemiştim; 761 ile 995 px arasında tablo dışarı çıkıyordu. Kural: sayfa 320, 390, 600, 768, 840, 1024 ve 1280 px'in hepsinde ölçülür. Sonradan dört sütunlu bir tabloda hücreler telefonda bir kelimelik genişliğe indi. Taşma olmadığı için ölçüm geçti, görüntüye bakınca gördüm. Artık hücre genişliği de ölçülüyor.
 
 **Proje adı dış servise gitti.** Paket adının boş olup olmadığına bakarken npm kaydına içinde proje adı geçen altı sorgu gönderdim. Paket ya da hesap açılmadı, ama ad npm'in erişim kayıtlarına düşmüş olabilir ve bu geri alınamaz. Bütün komutları tarayıp başka böyle bir istek olmadığını doğruladım. Kural: proje, şirket ve kişi adı GitHub'daki kendi depoların dışında hiçbir sorguya yazılmaz.
 
-**Eksik okunan tablo.** Eski kenar renginin "iki açık zeminde" yetmediğini yazmıştım; hesap çıktısında üç zemin vardı. Sayfayı çıktıyla yan yana koyunca gördüm. Kural: sayı içeren cümle yazılırken betiğin çıktısı açık durur.
+**Eksik okunan tablo.** Eski kenar renginin "iki açık zeminde" yetmediğini yazmıştım; hesap çıktısında üç zemin vardı. Sayfayı çıktıyla yan yana koyunca gördüm. (O gün çizgi rengi `#D7CBF7` de zemin sayılıyordu; listeden çıkınca iki zemin kaldı.) Kural: sayı içeren cümle yazılırken betiğin çıktısı açık durur.
 
 **Haksız karşılaştırma.** İç içe mod denemesinde alışılmış CSS yolunu eksik seçicilerle kurmuştum, 729 yerleşimin 604'ünde yanlış çıktı. Örnek hataya bakınca yöntemin değil denemenin bozuk olduğunu gördüm. Yolu daha iyi kurup kökü de on iki modda denedim. Kural: bir seçenek çok kötü çıkarsa önce ölçümden şüphelen.
 
