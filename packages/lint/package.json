@@ -1,0 +1,24 @@
+{
+  "name": "@tofygo/lint",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TofyGo lint kuralları: ham değer, bilinmeyen token, yasak kalıp ve kelime.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.js",
+    "./stylelint": "./src/stylelint.js",
+    "./words": "./src/words.js",
+    "./package.json": "./package.json"
+  },
+  "files": ["src"],
+  "scripts": {
+    "test": "node --test \"test/*.test.js\""
+  },
+  "devDependencies": {
+    "eslint": "catalog:",
+    "stylelint": "catalog:",
+    "typescript": "catalog:",
+    "typescript-eslint": "catalog:"
+  }
+}

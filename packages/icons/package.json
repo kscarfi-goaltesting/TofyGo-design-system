@@ -1,0 +1,37 @@
+{
+  "name": "@tofygo/icons",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TofyGo ikonları: Solar Bold alt kümesi ve TofyGo'nun kendi ikonları, iki platform için tek veri.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./meta": "./src/meta.ts",
+    "./svg/*": "./svg/*",
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "exports": {
+      ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+      "./meta": { "types": "./dist/meta.d.ts", "default": "./dist/meta.js" },
+      "./svg/*": "./svg/*",
+      "./package.json": "./package.json"
+    }
+  },
+  "files": ["dist", "svg", "LICENSE-THIRD-PARTY.md"],
+  "scripts": {
+    "generate": "node build/generate.ts",
+    "build": "tsdown",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "node --test \"test/*.test.ts\""
+  },
+  "devDependencies": {
+    "@iconify-json/solar": "catalog:",
+    "@types/node": "catalog:",
+    "svgo": "catalog:",
+    "tsdown": "catalog:",
+    "typescript": "catalog:"
+  }
+}

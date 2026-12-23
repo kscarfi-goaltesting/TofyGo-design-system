@@ -1,0 +1,69 @@
+{
+  "name": "@tofygo/react",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TofyGo web bileşenleri (React).",
+  "license": "UNLICENSED",
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    ".": "./src/index.ts",
+    "./styles.css": "./src/styles.css",
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "./styles.css": "./dist/styles.css",
+      "./package.json": "./package.json"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsdown && node build/css.ts",
+    "size": "node build/size.ts",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "dependencies": {
+    "@tofygo/art": "workspace:*",
+    "@tofygo/core": "workspace:*",
+    "@tofygo/icons": "workspace:*",
+    "@tofygo/motion": "workspace:*",
+    "@tofygo/tokens": "workspace:*"
+  },
+  "devDependencies": {
+    "@internationalized/date": "catalog:",
+    "@react-aria/optimize-locales-plugin": "catalog:",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@vitejs/plugin-react": "catalog:",
+    "@vitest/browser-playwright": "catalog:",
+    "axe-core": "catalog:",
+    "esbuild": "catalog:",
+    "lightningcss": "catalog:",
+    "lottie-web": "catalog:",
+    "playwright": "catalog:",
+    "postcss": "catalog:",
+    "react": "catalog:",
+    "react-aria-components": "catalog:",
+    "react-dom": "catalog:",
+    "tsdown": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vitest": "catalog:",
+    "vitest-browser-react": "catalog:"
+  }
+}

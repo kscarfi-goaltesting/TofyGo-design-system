@@ -1,0 +1,44 @@
+{
+  "name": "@tofygo/docs",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "storybook": "storybook dev -p 6006 --no-open --ci",
+    "build": "storybook build -o storybook-static --quiet",
+    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.native.json"
+  },
+  "dependencies": {
+    "@tofygo/art": "workspace:*",
+    "@tofygo/core": "workspace:*",
+    "@tofygo/icons": "workspace:*",
+    "@tofygo/motion": "workspace:*",
+    "@tofygo/react": "workspace:*",
+    "@tofygo/react-native": "workspace:*",
+    "@tofygo/tokens": "workspace:*",
+    "react": "catalog:",
+    "react-dom": "catalog:"
+  },
+  "devDependencies": {
+    "@react-native/metro-config": "catalog:",
+    "@storybook/addon-a11y": "catalog:",
+    "@storybook/addon-docs": "catalog:",
+    "@storybook/react-vite": "catalog:",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@vitejs/plugin-react": "catalog:",
+    "lottie-react-native": "catalog:",
+    "react-native": "catalog:",
+    "react-native-gesture-handler": "catalog:",
+    "react-native-keyboard-controller": "catalog:",
+    "react-native-reanimated": "catalog:",
+    "react-native-safe-area-context": "catalog:",
+    "react-native-svg": "catalog:",
+    "react-native-worklets": "catalog:",
+    "shiki": "catalog:",
+    "storybook": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:"
+  }
+}

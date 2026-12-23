@@ -1,0 +1,37 @@
+{
+  "name": "tofygo-design-system",
+  "version": "0.0.0",
+  "private": true,
+  "description": "TofyGo tasarım sistemi: tek token kaynağı, React ve React Native için aynı bileşenler.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "packageManager": "pnpm@12.30.1",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "tokens": "pnpm --filter @tofygo/tokens build",
+    "typecheck": "pnpm -r --parallel --if-present typecheck && tsc -p scripts/tsconfig.json",
+    "lint": "eslint . --max-warnings 0 && stylelint \"packages/**/*.css\" \"apps/**/*.css\"",
+    "test": "pnpm -r --if-present --workspace-concurrency=2 test",
+    "build": "pnpm --filter \"./packages/*\" --if-present build",
+    "storybook": "pnpm --filter @tofygo/docs storybook",
+    "storybook:native": "pnpm --filter @tofygo/docs-native storybook",
+    "build:site": "node scripts/build-site.ts",
+    "matris": "node scripts/matris.mjs",
+    "verify": "node scripts/verify.ts"
+  },
+  "devDependencies": {
+    "@changesets/cli": "catalog:",
+    "@tofygo/lint": "workspace:*",
+    "@tofygo/tokens": "workspace:*",
+    "@types/node": "catalog:",
+    "eslint": "catalog:",
+    "eslint-plugin-react-hooks": "catalog:",
+    "playwright": "catalog:",
+    "stylelint": "catalog:",
+    "stylelint-config-standard": "catalog:",
+    "typescript": "catalog:",
+    "typescript-eslint": "catalog:"
+  }
+}

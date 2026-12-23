@@ -1,0 +1,42 @@
+{
+  "name": "@tofygo/art",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Marka çizimleri, değiştirilmeden: logo, şehir damgaları, şehir sahneleri, kelime çizimleri ve fontlar.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "sideEffects": ["*.css"],
+  "exports": {
+    ".": "./src/index.ts",
+    "./native": "./src/native.ts",
+    "./fonts.css": "./assets/font/fonts.css",
+    "./assets/*": "./assets/*",
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "exports": {
+      ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+      "./native": { "types": "./dist/native.d.ts", "default": "./dist/native.js" },
+      "./fonts.css": "./assets/font/fonts.css",
+      "./assets/*": "./assets/*",
+      "./package.json": "./package.json"
+    }
+  },
+  "files": ["dist", "assets", "LICENSE-THIRD-PARTY.md"],
+  "scripts": {
+    "generate": "node build/generate.ts",
+    "build": "tsdown",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "node --test \"test/*.test.ts\""
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "@types/pngjs": "catalog:",
+    "playwright": "catalog:",
+    "pngjs": "catalog:",
+    "subset-font": "catalog:",
+    "svgo": "catalog:",
+    "tsdown": "catalog:",
+    "typescript": "catalog:"
+  }
+}

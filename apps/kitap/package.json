@@ -1,0 +1,25 @@
+{
+  "name": "@tofygo/kitap",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node src/build.ts",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "node --test \"test/*.test.ts\""
+  },
+  "dependencies": {
+    "@tofygo/art": "workspace:*",
+    "@tofygo/icons": "workspace:*",
+    "@tofygo/motion": "workspace:*",
+    "@tofygo/tokens": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/markdown-it": "catalog:",
+    "@types/node": "catalog:",
+    "esbuild": "catalog:",
+    "markdown-it": "catalog:",
+    "shiki": "catalog:",
+    "typescript": "catalog:"
+  }
+}

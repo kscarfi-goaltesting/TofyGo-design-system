@@ -1,0 +1,64 @@
+{
+  "name": "@tofygo/motion",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Tofy'nin 16 hareketi, damga ve dört parmak: Lottie, canlı SVG, duran kare, ses ve liste dosyası.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./manifest.json": "./manifest.json",
+    "./lottie/*": "./assets/lottie/*",
+    "./dotlottie/*": "./assets/dotlottie/*",
+    "./svg/*": "./assets/svg/*",
+    "./still/*": "./assets/still/*",
+    "./sound/*": "./assets/sound/*",
+    "./package.json": "./package.json",
+    "./native": "./src/native.ts"
+  },
+  "publishConfig": {
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "./manifest.json": "./manifest.json",
+      "./lottie/*": "./assets/lottie/*",
+      "./dotlottie/*": "./assets/dotlottie/*",
+      "./svg/*": "./assets/svg/*",
+      "./still/*": "./assets/still/*",
+      "./sound/*": "./assets/sound/*",
+      "./package.json": "./package.json",
+      "./native": {
+        "types": "./dist/native.d.ts",
+        "default": "./dist/native.js"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "assets",
+    "manifest.json"
+  ],
+  "scripts": {
+    "generate": "node build/generate.ts",
+    "build": "tsdown",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "node --test \"test/*.test.ts\""
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "@types/pngjs": "catalog:",
+    "fflate": "catalog:",
+    "lottie-web": "catalog:",
+    "pixelmatch": "catalog:",
+    "playwright": "catalog:",
+    "pngjs": "catalog:",
+    "tsdown": "catalog:",
+    "typescript": "catalog:"
+  },
+  "dependencies": {
+    "@tofygo/core": "workspace:*"
+  }
+}

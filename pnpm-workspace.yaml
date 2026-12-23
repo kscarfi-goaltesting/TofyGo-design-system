@@ -1,0 +1,88 @@
+packages:
+  - packages/*
+  - apps/*
+
+# Sürümler burada bir kez yazılır, paketler "catalog:" ile okur. Neden bu sürümler: docs/decisions/0012.
+catalog:
+  '@babel/core': 7.29.21
+  '@babel/runtime': 7.29.20
+  '@changesets/cli': 3.2.0
+  '@gorhom/bottom-sheet': 5.2.14
+  '@iconify-json/solar': 1.2.18
+  '@internationalized/date': 3.12.4
+  '@modelcontextprotocol/client': 2.6.0
+  '@modelcontextprotocol/server': 2.6.0
+  '@react-aria/optimize-locales-plugin': 2.1.1
+  '@react-native/babel-preset': 0.88.2
+  '@react-native/jest-preset': 0.88.2
+  '@react-native/metro-config': 0.88.2
+  '@storybook/addon-a11y': 11.1.0
+  '@storybook/addon-docs': 11.1.0
+  '@storybook/addon-vitest': 11.1.0
+  '@storybook/react-native': 11.0.1
+  '@storybook/react-native-web-vite': 11.1.0
+  '@storybook/react-vite': 11.1.0
+  '@terrazzo/parser': 2.11.0
+  '@testing-library/react-native': 14.1.1
+  '@types/jest': 30.0.0
+  '@types/markdown-it': 14.2.0
+  '@types/node': 22.20.8
+  '@types/pngjs': 6.0.5
+  '@types/react': 19.3.4
+  '@types/react-dom': 19.3.0
+  '@vitejs/plugin-react': 6.4.0
+  '@vitest/browser-playwright': 5.1.2
+  axe-core: 4.14.1
+  colorjs.io: 0.7.1
+  esbuild: 0.28.2
+  eslint: 10.17.0
+  eslint-plugin-react-hooks: 7.1.1
+  expo: 58.1.4
+  fflate: 0.8.4
+  jest: 30.5.2
+  lightningcss: 1.33.0
+  lottie-react-native: 7.5.2
+  lottie-web: 5.13.0
+  markdown-it: 15.2.0
+  pixelmatch: 8.0.0
+  playwright: 1.66.1
+  pngjs: 7.0.0
+  postcss: 8.5.35
+  react: 19.3.0
+  react-aria-components: 1.23.0
+  react-dom: 19.3.0
+  react-native: 0.88.2
+  react-native-gesture-handler: 3.3.0
+  react-native-keyboard-controller: 1.22.7
+  react-native-reanimated: 4.7.1
+  react-native-safe-area-context: 5.11.1
+  react-native-svg: 15.16.2
+  react-native-web: 0.21.4
+  react-native-worklets: 0.13.3
+  shiki: 4.8.2
+  storybook: 11.1.0
+  stylelint: 18.2.0
+  stylelint-config-standard: 41.1.0
+  subset-font: 2.10.0
+  svgo: 4.1.0
+  test-renderer: 1.3.3
+  tsdown: 0.23.11
+  typescript: 6.0.3
+  typescript-eslint: 8.77.0
+  vite: 8.4.5
+  vitest: 5.1.2
+  vitest-browser-react: 2.3.0
+  zod: 4.6.7
+
+autoInstallPeers: false
+strictPeerDependencies: true
+engineStrict: true
+minimumReleaseAge: 1440
+minimumReleaseAgeStrict: true
+allowBuilds:
+  '@parcel/watcher': false
+  esbuild: false
+  unrs-resolver: false
+permissions:
+  tsdown:
+    skills: false

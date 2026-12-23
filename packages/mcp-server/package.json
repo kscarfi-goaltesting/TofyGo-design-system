@@ -1,0 +1,24 @@
+{
+  "name": "@tofygo/mcp-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Yapay zekâ araçlarına TofyGo bileşen, token ve kural bilgisini veren MCP sunucusu.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "bin": { "tofygo-mcp": "./src/server.ts" },
+  "exports": { ".": "./src/index.ts", "./package.json": "./package.json" },
+  "scripts": {
+    "start": "node src/server.ts",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "node --test \"test/*.test.ts\""
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "catalog:",
+    "@types/node": "catalog:",
+    "typescript": "catalog:"
+  }
+}
