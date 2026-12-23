@@ -1,0 +1,67 @@
+.tg-stack {
+  display: flex;
+  flex-flow: column nowrap;
+  gap: var(--_gap);
+  padding: var(--_padding);
+  --_gap: var(--tg-space-sm);
+  --_padding: 0px;
+}
+
+.tg-stack:where([data-direction='horizontal']) {
+  flex-direction: row;
+  align-items: center;
+}
+
+.tg-stack:where([data-wrap]) {
+  flex-wrap: wrap;
+}
+
+.tg-stack:where([data-grow]) {
+  flex: 1 1 0%;
+  min-inline-size: 0;
+}
+
+/* Dikey dizide parçalar kabı doldurur, taşmaz. */
+.tg-stack > * {
+  min-inline-size: 0;
+}
+
+.tg-stack:where([data-gap='none']) { --_gap: 0px; }
+.tg-stack:where([data-gap='xs']) { --_gap: var(--tg-space-xs); }
+.tg-stack:where([data-gap='md']) { --_gap: var(--tg-space-md); }
+.tg-stack:where([data-gap='lg']) { --_gap: var(--tg-space-lg); }
+.tg-stack:where([data-gap='xl']) { --_gap: var(--tg-space-xl); }
+.tg-stack:where([data-gap='2xl']) { --_gap: var(--tg-space-2xl); }
+
+.tg-stack:where([data-padding='xs']) { --_padding: var(--tg-space-xs); }
+.tg-stack:where([data-padding='sm']) { --_padding: var(--tg-space-sm); }
+.tg-stack:where([data-padding='md']) { --_padding: var(--tg-space-md); }
+.tg-stack:where([data-padding='lg']) { --_padding: var(--tg-space-lg); }
+.tg-stack:where([data-padding='xl']) { --_padding: var(--tg-space-xl); }
+.tg-stack:where([data-padding='2xl']) { --_padding: var(--tg-space-2xl); }
+
+.tg-stack:where([data-align='start']) { align-items: flex-start; }
+.tg-stack:where([data-align='center']) { align-items: center; }
+.tg-stack:where([data-align='end']) { align-items: flex-end; }
+.tg-stack:where([data-align='stretch']) { align-items: stretch; }
+.tg-stack:where([data-align='baseline']) { align-items: baseline; }
+
+.tg-stack:where([data-justify='center']) { justify-content: center; }
+.tg-stack:where([data-justify='end']) { justify-content: flex-end; }
+.tg-stack:where([data-justify='between']) { justify-content: space-between; }
+
+@container (min-width: tg(breakpoint.sm)) {
+  .tg-stack:where([data-from='sm']) { flex-direction: row; }
+}
+
+@container (min-width: tg(breakpoint.md)) {
+  .tg-stack:where([data-from='md']) { flex-direction: row; }
+}
+
+@container (min-width: tg(breakpoint.lg)) {
+  .tg-stack:where([data-from='lg']) { flex-direction: row; }
+}
+
+@container (min-width: tg(breakpoint.xl)) {
+  .tg-stack:where([data-from='xl']) { flex-direction: row; }
+}

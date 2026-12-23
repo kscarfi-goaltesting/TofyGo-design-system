@@ -7,6 +7,12 @@
           "unit": "ms"
         }
       },
+      "40": {
+        "$value": {
+          "value": 40,
+          "unit": "ms"
+        }
+      },
       "60": {
         "$value": {
           "value": 60,

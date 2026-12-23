@@ -18,6 +18,14 @@
       },
       "$description": "Buton geri döner"
     },
+    "trace": {
+      "$value": {
+        "duration": "{ref.duration.180}",
+        "delay": "{ref.duration.0}",
+        "timingFunction": "{ref.easing.flow}"
+      },
+      "$description": "Basılan yerin tonu yavaşça silinir: iz bırakır"
+    },
     "state": {
       "$value": {
         "duration": "{ref.duration.100}",
@@ -204,6 +212,18 @@
     "toe": {
       "$value": "{ref.duration.110}",
       "$description": "İki parmak arası"
+    },
+    "pair": {
+      "$value": "{ref.duration.80}",
+      "$description": "Eşleşen iki kart arası: iki pati arka arkaya basar"
+    },
+    "bar": {
+      "$value": "{ref.duration.60}",
+      "$description": "Raporda iki çubuk arası"
+    },
+    "letter": {
+      "$value": "{ref.duration.40}",
+      "$description": "Biten kelimede iki harf arası"
     },
     "step": {
       "$value": "{ref.duration.170}",

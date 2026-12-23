@@ -1,0 +1,12 @@
+// Üretilen dosya; elle değiştirme. Kaynak: source/icons.json, komut: pnpm icons:build
+import type { IconData } from '../types.ts';
+
+export const BellIcon: IconData = {
+  name: 'bell',
+  grid: 24,
+  paths: [
+    { d: 'M8.35 20.24A4.6 4.6 0 0 0 12 22c1.49 0 2.8-.69 3.65-1.76q-3.65.5-7.3 0' },
+    { d: 'M18.75 9v.7c0 .85.24 1.68.7 2.38l1.1 1.72a2.8 2.8 0 0 1-1.52 4.21 26 26 0 0 1-14.06 0 2.8 2.8 0 0 1-1.52-4.2l1.1-1.73c.46-.7.7-1.53.7-2.38V9c0-3.87 3.02-7 6.75-7a6.9 6.9 0 0 1 6.75 7' },
+  ],
+  motion: 'select',
+};

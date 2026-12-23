@@ -1,0 +1,58 @@
+.tg-text {
+  margin: 0;
+  max-inline-size: var(--tg-measure);
+  color: inherit;
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+  font: var(--tg-type-body);
+}
+
+.tg-text:where([data-size='word']) {
+  font: var(--tg-type-word);
+}
+
+.tg-text:where([data-size='question']) {
+  font: var(--tg-type-question);
+}
+
+.tg-text:where([data-size='label']) {
+  font: var(--tg-type-label);
+}
+
+.tg-text:where([data-size='helper']) {
+  font: var(--tg-type-helper);
+}
+
+.tg-text:where([data-size='body'][data-strong]) {
+  font: var(--tg-type-body-strong);
+}
+
+.tg-text:where([data-size='helper'][data-strong]) {
+  font: var(--tg-type-helper-strong);
+}
+
+.tg-text:where([data-tone='soft']) {
+  color: var(--tg-text-soft);
+}
+
+.tg-text:where([data-align='center']) {
+  margin-inline: auto;
+  text-align: center;
+}
+
+.tg-text:where([data-align='end']) {
+  margin-inline-start: auto;
+  text-align: end;
+}
+
+.tg-text:where([data-clamp]) {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--_lines);
+}
+
+/* Cümle içindeki parça: çevresinin boyunu ve satır uzunluğunu bozmaz. */
+.tg-text:where(span) {
+  max-inline-size: none;
+}

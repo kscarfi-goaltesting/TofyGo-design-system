@@ -1,0 +1,31 @@
+.tg-tofy {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  inline-size: var(--_size);
+  aspect-ratio: 1 / 1;
+  --_size: var(--tg-tofy-stage-size-md);
+}
+
+.tg-tofy:where([data-size='sm']) {
+  --_size: var(--tg-tofy-stage-size-sm);
+}
+
+.tg-tofy:where([data-size='lg']) {
+  --_size: var(--tg-tofy-stage-size-lg);
+}
+
+.tg-tofy__still,
+.tg-tofy__lottie {
+  position: absolute;
+  inset: 0;
+}
+
+.tg-tofy__still :where(svg) {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.tg-tofy__lottie:where([data-hidden='true']) {
+  visibility: hidden;
+}

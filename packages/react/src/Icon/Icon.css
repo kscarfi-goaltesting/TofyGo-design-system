@@ -1,0 +1,51 @@
+.tg-icon {
+  display: inline-block;
+  flex: none;
+  inline-size: var(--_size);
+  block-size: var(--_size);
+  color: var(--_color);
+  fill: currentcolor;
+  overflow: visible;
+  --_size: var(--tg-size-icon-sm);
+  --_color: var(--tg-icon-default);
+}
+
+.tg-icon:where([data-size='md']) {
+  --_size: var(--tg-size-icon-md);
+}
+
+.tg-icon:where([data-size='lg']) {
+  --_size: var(--tg-size-icon-lg);
+}
+
+.tg-icon:where([data-tone='soft']) {
+  --_color: var(--tg-icon-soft);
+}
+
+.tg-icon:where([data-tone='primary']) {
+  --_color: var(--tg-icon-primary);
+}
+
+.tg-icon:where([data-tone='correct']) {
+  --_color: var(--tg-icon-correct);
+}
+
+.tg-icon:where([data-tone='not-yet']) {
+  --_color: var(--tg-icon-not-yet);
+}
+
+.tg-icon:where([data-tone='info']) {
+  --_color: var(--tg-icon-info);
+}
+
+.tg-icon:where([data-tone='ink']) {
+  --_color: var(--tg-icon-ink);
+}
+
+.tg-icon:where([data-tone='inherit']) {
+  --_color: currentcolor;
+}
+
+.tg-icon :where(path[data-tone='ink']) {
+  fill: var(--tg-icon-ink);
+}

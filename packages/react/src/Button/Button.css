@@ -1,0 +1,205 @@
+/* Basış hızlı, iz yavaş: koyu ton hemen gelir, parmak kalkınca yavaşça silinir. */
+.tg-button {
+  position: relative;
+  isolation: isolate;
+  display: inline-grid;
+  grid-template-areas: 'content';
+  place-items: center;
+  min-block-size: var(--_height);
+  max-inline-size: 100%;
+  margin: 0;
+  padding: var(--tg-button-padding-block) var(--_padding);
+  border: 0 solid transparent;
+  border-radius: var(--_radius);
+  background-color: var(--_fill);
+  color: var(--_text);
+  font: var(--_type);
+  text-align: center;
+  text-decoration: none;
+  overflow-wrap: break-word;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  appearance: none;
+  transition: transform var(--tg-motion-press-out);
+  --_height: var(--tg-button-height-default);
+  --_radius: var(--tg-button-radius-default);
+  --_padding: var(--tg-button-padding-default);
+  --_type: var(--tg-button-type-default);
+  --_fill: var(--tg-button-primary-fill);
+  --_pressed: var(--tg-button-primary-pressed);
+  --_text: var(--tg-button-primary-text);
+}
+
+/* Basılı ton */
+.tg-button::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background-color: var(--_pressed);
+  opacity: 0;
+  content: '';
+  transition: opacity var(--tg-motion-trace);
+}
+
+/* Dokunma alanı: küçük boylar da en az 48 px'lik alana basılır. */
+.tg-button::after {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  inline-size: max(100%, var(--tg-size-touch));
+  block-size: max(100%, var(--tg-size-touch));
+  transform: translate(-50%, -50%);
+  content: '';
+}
+
+.tg-button__content,
+.tg-button__loading {
+  display: inline-flex;
+  grid-area: content;
+  gap: var(--tg-button-gap);
+  align-items: center;
+  justify-content: center;
+  max-inline-size: 100%;
+}
+
+.tg-button__label {
+  min-inline-size: 0;
+  text-wrap: balance;
+}
+
+.tg-button__loading {
+  visibility: hidden;
+}
+
+@media (hover: hover) {
+  .tg-button:hover::before {
+    opacity: var(--tg-opacity-hover);
+  }
+}
+
+.tg-button:active {
+  transform: translateY(var(--tg-offset-press));
+  transition: transform var(--tg-motion-press-in);
+}
+
+.tg-button:active::before {
+  opacity: var(--tg-opacity-pressed);
+  transition: opacity var(--tg-motion-press-in);
+}
+
+.tg-button:where([data-variant='secondary']) {
+  --_fill: var(--tg-button-secondary-fill);
+  --_pressed: var(--tg-button-secondary-pressed);
+  --_text: var(--tg-button-secondary-text);
+}
+
+.tg-button:where([data-variant='quiet']) {
+  border-width: var(--tg-line-width-control);
+  border-color: var(--tg-button-quiet-border);
+  --_fill: transparent;
+  --_pressed: var(--tg-button-quiet-pressed);
+  --_text: var(--tg-button-quiet-text);
+}
+
+/* Kenarlı butonda ton katmanı kenarın altından başlar, köşe açığı kalmaz. */
+.tg-button:where([data-variant='quiet'])::before {
+  inset: calc(-1 * var(--tg-line-width-control));
+}
+
+.tg-button:where([data-variant='accent']) {
+  --_fill: var(--tg-button-accent-fill);
+  --_pressed: var(--tg-button-accent-pressed);
+  --_text: var(--tg-button-accent-text);
+}
+
+.tg-button:where([data-variant='critical']) {
+  --_fill: var(--tg-button-critical-fill);
+  --_pressed: var(--tg-button-critical-pressed);
+  --_text: var(--tg-button-critical-text);
+}
+
+.tg-button:where([data-size='xs']) {
+  --_height: var(--tg-button-height-xs);
+  --_radius: var(--tg-button-radius-xs);
+  --_padding: var(--tg-button-padding-xs);
+  --_type: var(--tg-button-type-xs);
+}
+
+.tg-button:where([data-size='sm']) {
+  --_height: var(--tg-button-height-sm);
+  --_radius: var(--tg-button-radius-sm);
+  --_padding: var(--tg-button-padding-sm);
+  --_type: var(--tg-button-type-sm);
+}
+
+.tg-button:where([data-size='md']) {
+  --_height: var(--tg-button-height-md);
+  --_radius: var(--tg-button-radius-md);
+  --_padding: var(--tg-button-padding-md);
+  --_type: var(--tg-button-type-md);
+}
+
+.tg-button:where([data-size='lg']) {
+  --_height: var(--tg-button-height-lg);
+  --_radius: var(--tg-button-radius-lg);
+  --_padding: var(--tg-button-padding-lg);
+  --_type: var(--tg-button-type-lg);
+}
+
+.tg-button:where([data-size='xl']) {
+  --_height: var(--tg-button-height-xl);
+  --_radius: var(--tg-button-radius-xl);
+  --_padding: var(--tg-button-padding-xl);
+  --_type: var(--tg-button-type-xl);
+}
+
+.tg-button:where([data-full-width]) {
+  display: grid;
+  inline-size: 100%;
+}
+
+.tg-button:where([data-icon-position='end']) .tg-button__content {
+  flex-direction: row-reverse;
+}
+
+/* Sürerken yazı yerinde kalır, genişlik değişmez. */
+.tg-button:where([data-loading]) {
+  cursor: progress;
+}
+
+.tg-button:where([data-loading]) .tg-button__content {
+  visibility: hidden;
+}
+
+.tg-button:where([data-loading]) .tg-button__loading {
+  visibility: visible;
+}
+
+.tg-button:where([data-loading]:active) {
+  transform: none;
+}
+
+.tg-button:where(:disabled) {
+  border-color: var(--tg-border-disabled);
+  cursor: not-allowed;
+  transform: none;
+  --_fill: var(--tg-button-disabled-fill);
+  --_text: var(--tg-button-disabled-text);
+}
+
+.tg-button:where(:disabled, [data-loading])::before {
+  display: none;
+}
+
+@media (forced-colors: active) {
+  .tg-button {
+    border: var(--tg-line-width-control) solid ButtonText;
+  }
+
+  .tg-button:where(:disabled) {
+    border-color: GrayText;
+  }
+}

@@ -1,0 +1,168 @@
+import { useEffect, useRef } from 'react';
+import type { AudioSource } from '../components/shared.ts';
+import { useLatest, useMachine, type MachineSpec } from './machine.ts';
+import { soundGate, type SoundGate } from './sound-gate.ts';
+
+/** Çalıcının bildirdikleri. Süreler saniyedir. */
+export type AudioAdapterEvent =
+  | { type: 'ready'; duration: number }
+  | { type: 'playing' }
+  | { type: 'waiting' }
+  | { type: 'time'; position: number }
+  | { type: 'ended' }
+  | { type: 'error' };
+
+/** Platformun çalıcısı. Çekirdek onu yalnızca bu arayüzle tanır. */
+export interface AudioAdapter {
+  play(): void;
+  pause(): void;
+  seek(position: number): void;
+  setRate(rate: number): void;
+  /** Sesi bırakır. Bundan sonra olay gelmez. */
+  dispose(): void;
+}
+
+/** Çalıcıyı kuran işlev. İlk dokunuşta çağrılır; ses önceden indirilmez. */
+export type CreateAudio = (source: AudioSource, emit: (event: AudioAdapterEvent) => void) => AudioAdapter;
+
+/** Sesin hâli. */
+export type AudioPhase = 'idle' | 'loading' | 'playing' | 'paused' | 'ended' | 'error';
+
+/** Çalıcının durumu. */
+export interface AudioPlayerState {
+  phase: AudioPhase;
+  /** Bulunduğu saniye. */
+  position: number;
+  /** Toplam saniye; daha bilinmiyorsa `null`. */
+  duration: number | null;
+  rate: number;
+}
+
+/** Çalıcıda olabilecekler: dokunuşlar ve çalıcının bildirdikleri. `reset`: başka bir ses geldi. */
+export type AudioPlayerEvent =
+  | { type: 'play' }
+  | { type: 'pause' }
+  | { type: 'reset' }
+  | { type: 'seek'; position: number }
+  | { type: 'rate'; rate: number }
+  | AudioAdapterEvent;
+
+/** Seçilebilecek hızlar. İlki yavaş dinlemedir. */
+export const audioRates = [0.75, 1, 1.25] as const;
+
+/** Ses geliyor ya da gelmek üzere mi? Efektler bu sürede susar. */
+export function isAudioBusy(phase: AudioPhase): boolean {
+  return phase === 'loading' || phase === 'playing';
+}
+
+/** Tek sesin çalınması. */
+export function audioPlayer(rate = 1): MachineSpec<AudioPlayerState, AudioPlayerEvent> {
+  return {
+    initial: { phase: 'idle', position: 0, duration: null, rate },
+    reduce(state, event) {
+      switch (event.type) {
+        case 'play':
+          if (isAudioBusy(state.phase)) return state;
+          return { ...state, phase: 'loading', position: state.phase === 'ended' ? 0 : state.position };
+        case 'pause':
+          return isAudioBusy(state.phase) ? { ...state, phase: 'paused' } : state;
+        case 'reset':
+          return { phase: 'idle', position: 0, duration: null, rate: state.rate };
+        case 'seek': {
+          const position = Math.min(state.duration ?? Number.POSITIVE_INFINITY, Math.max(0, event.position));
+          if (!Number.isFinite(position)) return state;
+          return { ...state, position, phase: state.phase === 'ended' ? 'paused' : state.phase };
+        }
+        case 'rate':
+          return event.rate === state.rate ? state : { ...state, rate: Math.min(2, Math.max(0.5, event.rate)) };
+        case 'ready':
+          return Number.isFinite(event.duration) && event.duration > 0 ? { ...state, duration: event.duration } : state;
+        case 'playing':
+          // Çocuk bu arada durdurduysa geç gelen "başladı" haberi sayılmaz.
+          return state.phase === 'loading' ? { ...state, phase: 'playing' } : state;
+        case 'waiting':
+          return state.phase === 'playing' ? { ...state, phase: 'loading' } : state;
+        case 'time':
+          return state.phase === 'idle' || state.phase === 'ended' || event.position === state.position ? state : { ...state, position: event.position };
+        case 'ended':
+          return isAudioBusy(state.phase) ? { ...state, phase: 'ended', position: state.duration ?? state.position } : state;
+        case 'error':
+          return state.phase === 'error' ? state : { ...state, phase: 'error' };
+      }
+    },
+  };
+}
+
+/** `useAudioPlayer` ayarları. */
+export interface AudioPlayerOptions {
+  source: AudioSource;
+  createAudio: CreateAudio;
+  /** Başlangıç hızı. Sonradan değişirse çalan sese de uygulanır. */
+  rate?: number | undefined;
+  onPhaseChange?: ((phase: AudioPhase) => void) | undefined;
+  gate?: SoundGate | undefined;
+}
+
+/** Tek sesi çalar. Başka bir kelime başlayınca bu durur. */
+export function useAudioPlayer(options: AudioPlayerOptions) {
+  const { source, createAudio, rate = 1, onPhaseChange, gate = soundGate } = options;
+  const held = useRef<{ adapter: AudioAdapter | null; release: (() => void) | null }>({ adapter: null, release: null });
+  const create = useLatest(createAudio);
+  const [state, send] = useMachine(audioPlayer(rate), (next, previous) => {
+    if (!isAudioBusy(next.phase)) {
+      held.current.release?.();
+      held.current.release = null;
+    }
+    if (next.phase !== previous.phase) onPhaseChange?.(next.phase);
+  });
+
+  useEffect(() => {
+    const current = held.current;
+    return () => {
+      current.adapter?.dispose();
+      current.adapter = null;
+      send({ type: 'reset' });
+    };
+  }, [source, send]);
+  useEffect(() => {
+    held.current.adapter?.setRate(rate);
+    send({ type: 'rate', rate });
+  }, [rate, send]);
+
+  const pause = () => {
+    held.current.adapter?.pause();
+    send({ type: 'pause' });
+  };
+  const play = () => {
+    if (isAudioBusy(state.phase)) return;
+    const current = held.current;
+    current.release = gate.speak(pause);
+    // Önce durum değişir; çalıcı "başladı" haberini hemen verirse kaçmaz.
+    send({ type: 'play' });
+    if (state.phase === 'error') {
+      current.adapter?.dispose();
+      current.adapter = null;
+    }
+    if (current.adapter === null) {
+      current.adapter = create.current(source, send);
+      current.adapter.setRate(state.rate);
+    }
+    if (state.phase === 'ended') current.adapter.seek(0);
+    current.adapter.play();
+  };
+  return {
+    ...state,
+    isBusy: isAudioBusy(state.phase),
+    play,
+    pause,
+    toggle: () => (isAudioBusy(state.phase) ? pause() : play()),
+    seek: (position: number) => {
+      held.current.adapter?.seek(position);
+      send({ type: 'seek', position });
+    },
+    setRate: (next: number) => {
+      held.current.adapter?.setRate(next);
+      send({ type: 'rate', rate: next });
+    },
+  };
+}

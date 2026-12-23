@@ -1,0 +1,122 @@
+.tg-icon-button {
+  display: inline-grid;
+  place-items: center;
+  position: relative;
+  isolation: isolate;
+  inline-size: var(--_size);
+  block-size: var(--_size);
+  border: 0;
+  border-radius: var(--tg-button-radius-default);
+  background-color: var(--_fill);
+  color: var(--_color);
+  cursor: pointer;
+  transition: transform var(--tg-motion-press-out);
+  --_size: var(--tg-button-height-default);
+  --_fill: transparent;
+  --_pressed: var(--tg-button-quiet-pressed);
+  --_color: var(--tg-icon-default);
+}
+
+.tg-icon-button::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background-color: var(--_pressed);
+  opacity: 0;
+  content: '';
+  transition: opacity var(--tg-motion-trace);
+}
+
+.tg-icon-button::after {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  inline-size: max(100%, var(--tg-size-touch));
+  block-size: max(100%, var(--tg-size-touch));
+  transform: translate(-50%, -50%);
+  content: '';
+}
+
+.tg-icon-button:where([data-round]) {
+  border-radius: 50%;
+}
+
+.tg-icon-button:where([data-variant='secondary']) {
+  --_fill: var(--tg-button-secondary-fill);
+  --_pressed: var(--tg-button-secondary-pressed);
+}
+
+.tg-icon-button:where([data-variant='primary']) {
+  --_fill: var(--tg-button-primary-fill);
+  --_pressed: var(--tg-button-primary-pressed);
+  --_color: var(--tg-button-primary-text);
+}
+
+.tg-icon-button:where([data-variant='accent']) {
+  --_fill: var(--tg-button-accent-fill);
+  --_pressed: var(--tg-button-accent-pressed);
+  --_color: var(--tg-button-accent-text);
+}
+
+.tg-icon-button:where([data-variant='critical']) {
+  --_fill: var(--tg-button-critical-fill);
+  --_pressed: var(--tg-button-critical-pressed);
+  --_color: var(--tg-button-critical-text);
+}
+
+@media (hover: hover) {
+  .tg-icon-button:hover::before {
+    opacity: var(--tg-opacity-hover);
+  }
+}
+
+.tg-icon-button:active {
+  transform: translateY(var(--tg-offset-press));
+  transition: transform var(--tg-motion-press-in);
+}
+
+.tg-icon-button:active::before {
+  opacity: var(--tg-opacity-pressed);
+  transition: opacity var(--tg-motion-press-in);
+}
+
+.tg-icon-button:where([data-selected]) {
+  --_color: var(--tg-icon-primary);
+}
+
+.tg-icon-button:where(:disabled) {
+  --_color: var(--tg-icon-disabled);
+  cursor: not-allowed;
+  transform: none;
+}
+
+.tg-icon-button:where(:disabled)::before {
+  display: none;
+}
+
+.tg-icon-button:where([data-size='xs']) {
+  --_size: var(--tg-button-height-xs);
+  border-radius: var(--tg-button-radius-xs);
+}
+
+.tg-icon-button:where([data-size='sm']) {
+  --_size: var(--tg-button-height-sm);
+  border-radius: var(--tg-button-radius-sm);
+}
+
+.tg-icon-button:where([data-size='lg']) {
+  --_size: var(--tg-button-height-lg);
+  border-radius: var(--tg-button-radius-lg);
+}
+
+.tg-icon-button:where([data-size='xl']) {
+  --_size: var(--tg-button-height-xl);
+  border-radius: var(--tg-button-radius-xl);
+}
+
+@media (forced-colors: active) {
+  .tg-icon-button {
+    border: var(--tg-line-width-control) solid ButtonText;
+  }
+}

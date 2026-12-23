@@ -1,0 +1,80 @@
+/* Dört parmak sırayla dolar, hepsi dolunca birlikte silinir. Azaltılmış harekette sabit durur. */
+.tg-spinner {
+  display: inline-block;
+  flex: none;
+  inline-size: var(--_size);
+  aspect-ratio: 480 / 384;
+  color: var(--_color);
+  --_size: var(--tg-spinner-size-md);
+  --_color: currentcolor;
+}
+
+.tg-spinner:where([data-size='sm']) {
+  --_size: var(--tg-spinner-size-sm);
+}
+
+.tg-spinner:where([data-size='lg']) {
+  --_size: var(--tg-spinner-size-lg);
+}
+
+.tg-spinner__pad {
+  fill: var(--_color);
+  opacity: 0.35;
+}
+
+.tg-spinner__toe {
+  fill: var(--_color);
+  opacity: 0.3;
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: tg-spinner-toe calc(var(--tg-delay-loading-toe) * 5) var(--tg-ease-flow) infinite both;
+  animation-delay: calc(var(--tg-delay-loading-toe) * var(--_index));
+}
+
+.tg-spinner__toe[data-index='0'] {
+  --_index: 0;
+}
+
+.tg-spinner__toe[data-index='1'] {
+  --_index: 1;
+}
+
+.tg-spinner__toe[data-index='2'] {
+  --_index: 2;
+}
+
+.tg-spinner__toe[data-index='3'] {
+  --_index: 3;
+}
+
+@keyframes tg-spinner-toe {
+  0%,
+  8% {
+    opacity: 0.3;
+    transform: scale(0.82);
+  }
+
+  18%,
+  80% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  96%,
+  100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tg-spinner__toe {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+.tg-spinner:where([data-motion='reduce']) .tg-spinner__toe {
+  animation: none;
+  opacity: 1;
+}

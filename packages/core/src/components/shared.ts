@@ -1,0 +1,106 @@
+import type { IconData } from '@tofygo/icons';
+
+/** Bütün kontrollerin ortak boyları: 32, 40, 48, 56, 64 px. `xs` yalnızca `adult` ekranında kullanılır. */
+export const controlSizes = ['xs', 'sm', 'md', 'lg', 'xl'] as const;
+export type ControlSize = (typeof controlSizes)[number];
+
+/** Boşluk adları: 0, 8, 16, 24, 32, 48, 64 px. */
+export const spaceNames = ['none', 'xs', 'sm', 'md', 'lg', 'xl', '2xl'] as const;
+export type SpaceName = (typeof spaceNames)[number];
+
+/** Kabın genişlik basamakları: 480, 600, 840, 1280 px. */
+export const breakpointNames = ['sm', 'md', 'lg', 'xl'] as const;
+export type BreakpointName = (typeof breakpointNames)[number];
+
+/** Anlam taşıyan renkler. Renk tek başına anlam taşımaz: yanında ikon ya da kelime durur. */
+export const messageTones = ['info', 'correct', 'not-yet', 'critical'] as const;
+export type MessageTone = (typeof messageTones)[number];
+
+/** İçeriğin dili. Ekran okuyucu doğru sesle okur. */
+export type ContentLanguage = 'en' | 'tr';
+
+/** Yalnızca yazı kabul eden yerler. JSX içinde `{count} words` gibi parçalı yazılabilir. */
+export type TextContent = string | number | readonly (string | number)[];
+
+/** Görselin yeri. Web'de adres; native'de adres ya da `require('./cat.png')`. */
+export type ImageSource = string | number;
+
+/** Sesin yeri. Web'de adres; native'de adres ya da `require('./cat.mp3')`. */
+export type AudioSource = string | number;
+
+/** Her bileşende bulunan prop'lar. */
+export interface CommonProps {
+  /** Testte bileşeni bulmak için ad. Web'de `data-testid` olur. */
+  testID?: string | undefined;
+}
+
+/** Görünen yazısı olmayan ya da yazısı yetmeyen parçalar. */
+export interface NamedProps {
+  /** Ekran okuyucunun söylediği ad. Verilmezse görünen yazı okunur. */
+  accessibilityLabel?: string | undefined;
+}
+
+/** Form alanının sonucu. */
+export const fieldStatuses = ['default', 'correct', 'not-yet'] as const;
+export type FieldStatus = (typeof fieldStatuses)[number];
+
+/** Bütün form alanlarının ortak prop'ları. */
+export interface FieldProps extends CommonProps {
+  /** Alanın adı. Hep görünür; kaybolan yer tutucu etiketin yerine geçmez. */
+  label: string;
+  /** Etiketi görünmez yapar, ekran okuyucuya bırakır. Yalnızca anlamı çevresinden belli olan alanda. */
+  hideLabel?: boolean | undefined;
+  /** Etiketin altındaki kısa açıklama. Yazmaya başlamadan önce okunur. */
+  description?: string | undefined;
+  /** Alanın altındaki cümle. `status` ile birlikte sonucu ve ne yapılacağını söyler. */
+  message?: string | undefined;
+  /** Alanın sonucu. Kenar rengiyle birlikte ikon da değişir. */
+  status?: FieldStatus | undefined;
+  /** Boş bırakılabiliyorsa etiketin yanına "optional" yazar. Zorunlu alan yıldızla işaretlenmez. */
+  optional?: boolean | undefined;
+  /** Şu an kullanılamıyor. Yazısı okunur kalır. */
+  disabled?: boolean | undefined;
+  /** Değer okunur ve kopyalanır, değiştirilmez. */
+  readOnly?: boolean | undefined;
+}
+
+/** Seçenekli alanlarda bir seçenek. */
+export interface ChoiceOption {
+  /** Seçilince `onChange` ile gelen değer. */
+  value: string;
+  label: string;
+  /** Adın altındaki kısa açıklama. */
+  description?: string | undefined;
+  icon?: IconData | undefined;
+  disabled?: boolean | undefined;
+}
+
+/** Alt menüde ve yan menüde bir sayfa. */
+export interface NavigationItem {
+  id: string;
+  label: string;
+  icon: IconData;
+  /** Seçiliyken görünen ikon. Verilmezse aynı ikon kalır. */
+  selectedIcon?: IconData | undefined;
+  /** Yalnızca web: sayfanın adresi. Verilirse öğe bağlantı olur. */
+  href?: string | undefined;
+  /** Yeni bir şey olduğunu gösteren nokta. Yazı ekran okuyucuya söylenir. */
+  notice?: string | undefined;
+}
+
+/** Menüde bir satır, ayırıcı ya da başlık. */
+export type MenuEntry =
+  | {
+      type?: 'item' | undefined;
+      id: string;
+      label: string;
+      icon?: IconData | undefined;
+      onPress: () => void;
+      /** `critical` silme içindir: en sonda durur, ikonu vardır. */
+      tone?: 'default' | 'critical' | undefined;
+      /** Verilirse satır açılıp kapanan bir seçim olur. */
+      selected?: boolean | undefined;
+      disabled?: boolean | undefined;
+    }
+  | { type: 'separator'; id: string }
+  | { type: 'heading'; id: string; label: string };

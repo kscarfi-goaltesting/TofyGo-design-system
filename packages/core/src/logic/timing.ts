@@ -1,0 +1,45 @@
+/**
+ * Mantığın kullandığı süreler, milisaniye.
+ * Her birinin `motion` token'ında bir karşılığı vardır. Bileşen süreyi token'dan okur; burası yalnızca
+ * sıra ve bekleme içindir. İkisinin aynı kaldığı testle denetlenir.
+ */
+export const timing = {
+  /** Yükleme göstergesi ilk bir saniye görünmez. */
+  loadingShow: 1000,
+  /** Bekleme bu süreyi geçince ne yapılabileceği yazılır. */
+  loadingLong: 8000,
+  /** Birden çok parmak bu arayla dolar. */
+  pawStagger: 110,
+  /** Bir parmağın dolması: kaldır 120, bas 80, otur 140. */
+  pawFill: 340,
+  /** Dördüncü parmaktan sonra şehir kutlamasına kadar geçen süre. */
+  cityWait: 400,
+  /** Tofy'nin iki hareketi arasındaki en kısa nefes. */
+  tofyBreath: 400,
+  /** Cevaptan sonra rengin geldiği süre. */
+  answerColor: 100,
+  /** Geri bildirim çubuğunun gelişi. */
+  answerBar: 280,
+  /** "Henüz değil" okunun bir turu. */
+  answerRetryTurn: 420,
+  /** Tofy'nin doğru cevap hareketi. */
+  tofyCorrect: 900,
+  /** Tofy'nin "henüz değil" hareketi. */
+  tofyNotYet: 1500,
+  /** Görev bitti kutlaması. */
+  taskCelebration: 1900,
+  /** Şehir bitti kutlaması. */
+  cityCelebration: 2800,
+  /** Haritada bir adım. */
+  journeyStep: 170,
+  /** Eşleşmeyen iki kartın açık kaldığı süre. Çocuk ikisini de okuyabilmeli. */
+  memoryHold: 1200,
+  /** Kısa haberin ekranda kaldığı süre. */
+  toast: 6000,
+  /** İçinde eylem olan haber daha uzun kalır. */
+  toastWithAction: 10_000,
+  /** Yazarak seçmede iki tuş arasındaki en uzun ara. */
+  typeahead: 1000,
+  /** Art arda artan sayı bu kadar bekleyip bir kez duyurulur. */
+  inkBatch: 600,
+} as const;

@@ -101,6 +101,14 @@
         }
       }
     },
+    "padding-block": {
+      "$type": "dimension",
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      },
+      "$description": "Yazı iki satıra inince üstte ve altta kalan boşluk"
+    },
     "gap": {
       "$type": "dimension",
       "$value": "{space.xs}",

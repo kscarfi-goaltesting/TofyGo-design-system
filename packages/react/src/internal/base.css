@@ -1,0 +1,36 @@
+/* Bütün bileşenlerin ortak zemini. Seçiciler `:where` içinde: uygulamanın tek sınıfı her zaman kazanır. */
+:where([class^='tg-'], [class*=' tg-'], [class^='tg-']::before, [class^='tg-']::after) {
+  box-sizing: border-box;
+}
+
+:where([class^='tg-'], [class*=' tg-']):focus-visible {
+  outline: var(--tg-line-width-focus) solid var(--tg-border-focus);
+  outline-offset: var(--tg-offset-focus);
+}
+
+/* Kapsam: en yakın mod kazansın diye yazı rengi her sınırda yeniden verilir. */
+:where(.tg-scope) {
+  color: var(--tg-text-default);
+  font: var(--tg-type-body);
+}
+
+:where(.tg-root) {
+  container: tg / inline-size;
+  min-block-size: 100%;
+  background-color: var(--tg-surface-canvas);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Yalnızca ekran okuyucunun okuduğu yazı. `clip-path` yer kaplamaz ve taşma yaratmaz. */
+:where(.tg-hidden) {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}

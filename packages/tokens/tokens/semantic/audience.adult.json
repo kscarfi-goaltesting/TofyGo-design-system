@@ -66,5 +66,12 @@
       "$value": "md",
       "$description": "`size` verilmeyen liste satırı"
     }
+  },
+  "tilt": {
+    "$type": "number",
+    "mark": {
+      "$value": "{ref.angle.0}",
+      "$description": "Yetişkin ekranında işaret düz gelir"
+    }
   }
 }

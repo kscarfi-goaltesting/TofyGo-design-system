@@ -47,6 +47,18 @@
       "$value": "{ref.layer.1400}"
     }
   },
+  "tilt": {
+    "$type": "number",
+    "$description": "Eğim, derece. CSS'te `calc(var(--tg-tilt-mark) * 1deg)`.",
+    "stamp": {
+      "$value": "{ref.angle.9}",
+      "$description": "Damganın en çok döndüğü açı, iki yöne"
+    },
+    "paw": {
+      "$value": "{ref.angle.16}",
+      "$description": "Dev pati izinin duruşu"
+    }
+  },
   "sound": {
     "$type": "number",
     "$description": "Ses düzeyi, LUFS. Varsayılan kapalıdır, İngilizce kelime çalarken efekt çalmaz.",

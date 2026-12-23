@@ -1,0 +1,17 @@
+import type { CommonProps } from './shared.ts';
+
+export const letterTileSizes = ['lg', 'xl'] as const;
+export type LetterTileSize = (typeof letterTileSizes)[number];
+export const letterTileStatuses = ['idle', 'placed', 'correct', 'not-yet', 'disabled'] as const;
+export type LetterTileStatus = (typeof letterTileStatuses)[number];
+
+/** Bir harf. Yazısı Atkinson'dır: büyük I ile küçük l ayrılır. */
+export interface LetterTileProps extends CommonProps {
+  letter: string;
+  /** `placed`: harf kelimedeki yerine gitti, tepside boşluğu kaldı. */
+  status?: LetterTileStatus | undefined;
+  onPress?: (() => void) | undefined;
+  /** Harfin yeri: "Letter 2 of 5". */
+  position?: string | undefined;
+  size?: LetterTileSize | undefined;
+}

@@ -1,0 +1,12 @@
+import type { CommonProps } from './shared.ts';
+
+/** Görevin neresinde olunduğu: çubuk ve "6 / 10". Geri gitmez, yüzde yazmaz. */
+export interface LessonProgressProps extends CommonProps {
+  /** Biten soru sayısı. */
+  value: number;
+  total: number;
+  /** Verilmezse "Questions" okunur. */
+  label?: string | undefined;
+  /** Yeni göreve geçince değişir; çubuk baştan başlar. */
+  lessonId?: string | number | undefined;
+}

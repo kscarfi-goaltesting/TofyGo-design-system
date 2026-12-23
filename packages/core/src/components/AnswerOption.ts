@@ -1,0 +1,23 @@
+import type { WordName } from '@tofygo/art';
+import type { AnswerFlowOptionStatus } from '../logic/answer-flow.ts';
+import type { CommonProps, ImageSource } from './shared.ts';
+
+export const answerOptionSizes = ['lg', 'xl'] as const;
+export type AnswerOptionSize = (typeof answerOptionSizes)[number];
+export const answerOptionStatuses = ['idle', 'selected', 'correct', 'not-yet', 'revealed', 'disabled'] as const satisfies readonly AnswerFlowOptionStatus[];
+
+/** Sorunun bir şıkkı. Dokunuş, Boşluk ve Enter cevaptır; ok tuşu yalnızca gezdirir. */
+export interface AnswerOptionProps extends CommonProps {
+  /** Şıkkın kimliği. */
+  value: string;
+  /** Şıkkın yazısı. Görselli şıkta da yazılır. */
+  label: string;
+  /** Durum kenar, ikon ve kelimeyle birlikte görünür. `revealed`: cevap sakince gösterildi. */
+  status?: AnswerFlowOptionStatus | undefined;
+  onChoose?: ((value: string) => void) | undefined;
+  /** TofyGo'nun kelime çizimi. */
+  word?: WordName | undefined;
+  /** Uygulamanın görseli. */
+  source?: ImageSource | undefined;
+  size?: AnswerOptionSize | undefined;
+}

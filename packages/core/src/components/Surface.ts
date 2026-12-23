@@ -1,0 +1,21 @@
+import type { ReactNode } from 'react';
+import type { CommonProps } from './shared.ts';
+
+export const surfaceTones = ['morning', 'lilac', 'dusk', 'paper', 'sun', 'mint', 'coral', 'passport', 'night', 'street-light'] as const;
+export type SurfaceTone = (typeof surfaceTones)[number];
+export const surfacePaws = ['none', 'top-left', 'top-right', 'bottom-left', 'bottom-right'] as const;
+export type SurfacePaw = (typeof surfacePaws)[number];
+
+/** Markanın tek renkli büyük yüzeyi ve üstündeki dev pati izi. */
+export interface SurfaceProps extends CommonProps {
+  children: ReactNode;
+  /** `passport` ve `night` içindeki her bileşen kendiliğinden koyu moda geçer. */
+  tone?: SurfaceTone | undefined;
+  /** Dev izin taştığı köşe. Yüzeyde tek iz olur, metnin altına gelmez. */
+  paw?: SurfacePaw | undefined;
+  padding?: 'none' | 'md' | 'lg' | undefined;
+  /** Kart gibi yuvarlak köşe. Tam ekran yüzeyde kapalıdır. */
+  rounded?: boolean | undefined;
+  /** Bulunduğu alanın bütün yüksekliğini kaplar. */
+  fill?: boolean | undefined;
+}

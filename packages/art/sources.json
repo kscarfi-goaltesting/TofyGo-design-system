@@ -1,0 +1,2104 @@
+{
+  "repository": "goal-testing-development/tofygo-branding-website",
+  "branch": "ogretim-cizimi",
+  "commit": "6942ec92c2cb834e9c0c2087d411dde291713f41",
+  "files": [
+    {
+      "file": "assets/logo/primary.svg",
+      "source": "site/kit/logo/TofyGo-logo-ana.svg",
+      "sourceSha256": "127b08e41b03048df1124c05a6f24e2c8c7c98a87526564ab3c3bb574f2dc789",
+      "sha256": "94e7912da6b05b64a3d008f7b1d0d52f71dda9c125027e9019a5081fecb5fab6",
+      "bytes": 3301,
+      "gzip": 1152,
+      "work": "minified",
+      "difference": {
+        "width": 1280,
+        "changed": 0,
+        "lost": 0,
+        "mean": 0.014
+      }
+    },
+    {
+      "file": "assets/native/logo/primary@3x.webp",
+      "source": "site/kit/logo/TofyGo-logo-ana.svg",
+      "sourceSha256": "127b08e41b03048df1124c05a6f24e2c8c7c98a87526564ab3c3bb574f2dc789",
+      "sha256": "d88d97959f2302e1888619bda8c6be466a3621b50331b290279d332c4056be04",
+      "bytes": 9038,
+      "work": "drawn at 960 × 312, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/logo/on-dark.svg",
+      "source": "site/kit/logo/TofyGo-logo-koyu-zemin.svg",
+      "sourceSha256": "46aaddc00e583593ed4f8efe9b3ae4b7a8a030fbfaed5335b180ebedfdeca6cf",
+      "sha256": "8fcef64574b04b1afcb0868501a3fc8280937b8f7a3a2c291ad7c942455b9c63",
+      "bytes": 3298,
+      "gzip": 1153,
+      "work": "minified",
+      "difference": {
+        "width": 1280,
+        "changed": 0,
+        "lost": 0,
+        "mean": 0.007
+      }
+    },
+    {
+      "file": "assets/native/logo/on-dark@3x.webp",
+      "source": "site/kit/logo/TofyGo-logo-koyu-zemin.svg",
+      "sourceSha256": "46aaddc00e583593ed4f8efe9b3ae4b7a8a030fbfaed5335b180ebedfdeca6cf",
+      "sha256": "f5d9b4ae1dfb14f7c80f3f7f9843ccdc0e1aec4a16cf636b454fc5a9b127bfd6",
+      "bytes": 9018,
+      "work": "drawn at 960 × 312, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/logo/mono-light.svg",
+      "source": "site/kit/logo/TofyGo-logo-tek-renk-beyaz.svg",
+      "sourceSha256": "1dc589de8d641daf507fc93c7c876e2531cc6ed728de4c87055188cf2858b8b1",
+      "sha256": "47de5a2239591dfbcda9e813266c644c8d20268392f6e3f844e17e936b4c2865",
+      "bytes": 3295,
+      "gzip": 1146,
+      "work": "minified",
+      "difference": {
+        "width": 1280,
+        "changed": 0,
+        "lost": 0,
+        "mean": 0.011
+      }
+    },
+    {
+      "file": "assets/native/logo/mono-light@3x.webp",
+      "source": "site/kit/logo/TofyGo-logo-tek-renk-beyaz.svg",
+      "sourceSha256": "1dc589de8d641daf507fc93c7c876e2531cc6ed728de4c87055188cf2858b8b1",
+      "sha256": "0f9e50ca97da33fd7d9c51241b1b6c13e43a526083febbc6991e7ed7eb445ea5",
+      "bytes": 8108,
+      "work": "drawn at 960 × 312, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/logo/mono-dark.svg",
+      "source": "site/kit/logo/TofyGo-logo-tek-renk-koyu.svg",
+      "sourceSha256": "4bf4ffb4f46c4e2649bb66580cc80bb1e21b4d2ebf5a0b4ce58ddf71516e7e7b",
+      "sha256": "8d125120b59e66e36f589e16265984ced24285055ca3f16e816faafffe7e9bed",
+      "bytes": 3301,
+      "gzip": 1146,
+      "work": "minified",
+      "difference": {
+        "width": 1280,
+        "changed": 0,
+        "lost": 0,
+        "mean": 0.02
+      }
+    },
+    {
+      "file": "assets/native/logo/mono-dark@3x.webp",
+      "source": "site/kit/logo/TofyGo-logo-tek-renk-koyu.svg",
+      "sourceSha256": "4bf4ffb4f46c4e2649bb66580cc80bb1e21b4d2ebf5a0b4ce58ddf71516e7e7b",
+      "sha256": "015600a5cf2fd9c9db5ae3972a93a5420496f47b7ff957ac7fdc8a42fec7e6bb",
+      "bytes": 8144,
+      "work": "drawn at 960 × 312, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/lockup/horizontal.svg",
+      "source": "site/kit/logo/TofyGo-logo-ikonlu-yatay.svg",
+      "sourceSha256": "5566fbf8f52e205627a89c79a05fc7236f1d77bee2ea2b9c9207ba8fdb43fb78",
+      "sha256": "0b70c2dfd992cb3c5629d696dedbc683a18dea73e076c16ef7e0070c1ac4d072",
+      "bytes": 8114,
+      "gzip": 2652,
+      "work": "simplified: 3021 → 206 segments",
+      "difference": {
+        "width": 1804,
+        "changed": 0.000921,
+        "lost": 0,
+        "mean": 0.09
+      }
+    },
+    {
+      "file": "assets/native/lockup/horizontal@3x.webp",
+      "source": "site/kit/logo/TofyGo-logo-ikonlu-yatay.svg",
+      "sourceSha256": "5566fbf8f52e205627a89c79a05fc7236f1d77bee2ea2b9c9207ba8fdb43fb78",
+      "sha256": "8f59761f488b07060944f6d6b725b9bef3521b1235c09b48eeccb7230be01528",
+      "bytes": 12128,
+      "work": "drawn at 960 × 222, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/lockup/horizontal-on-dark.svg",
+      "source": "site/kit/logo/TofyGo-logo-ikonlu-yatay-koyu-zemin.svg",
+      "sourceSha256": "96e14fdb634b85256c6d93ce38380de5cb08f75fa062be38762adada67b287d4",
+      "sha256": "8185331a63546ce4dc938d2dec4a566f042f13af0abba2e53b8552b59c0b6204",
+      "bytes": 8111,
+      "gzip": 2654,
+      "work": "simplified: 3021 → 206 segments",
+      "difference": {
+        "width": 1804,
+        "changed": 0.000921,
+        "lost": 0,
+        "mean": 0.085
+      }
+    },
+    {
+      "file": "assets/native/lockup/horizontal-on-dark@3x.webp",
+      "source": "site/kit/logo/TofyGo-logo-ikonlu-yatay-koyu-zemin.svg",
+      "sourceSha256": "96e14fdb634b85256c6d93ce38380de5cb08f75fa062be38762adada67b287d4",
+      "sha256": "1a2cf23cb130802ab7a58849d870ae2718435c9706e5d46322f62f239de72023",
+      "bytes": 12270,
+      "work": "drawn at 960 × 222, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/lockup/stacked.svg",
+      "source": "site/kit/logo/TofyGo-logo-ikonlu-dikey.svg",
+      "sourceSha256": "4c98eb483114f6ccf10c07f11814e59ec047ec06cc2018f5dc9e6506714dd67f",
+      "sha256": "acece1748dabacc9458c1e53ddd50ed3fa8af510504cc5651ce0fa4558e21486",
+      "bytes": 8106,
+      "gzip": 2656,
+      "work": "simplified: 3021 → 206 segments",
+      "difference": {
+        "width": 1280,
+        "changed": 0.001275,
+        "lost": 0.000007,
+        "mean": 0.081
+      }
+    },
+    {
+      "file": "assets/native/lockup/stacked@3x.webp",
+      "source": "site/kit/logo/TofyGo-logo-ikonlu-dikey.svg",
+      "sourceSha256": "4c98eb483114f6ccf10c07f11814e59ec047ec06cc2018f5dc9e6506714dd67f",
+      "sha256": "e8857ddfc5a4683dcff3c2a12e5172d081c19958377102aec9792168e7586bbf",
+      "bytes": 32302,
+      "work": "drawn at 960 × 873, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/lockup/stacked-on-dark.svg",
+      "source": "site/kit/logo/TofyGo-logo-ikonlu-dikey-koyu-zemin.svg",
+      "sourceSha256": "215d8cf64571c676a0f481e3765d7db5c9f8703c912125f56d0993a5d987ef17",
+      "sha256": "db9c5d76c03c931fa4ad5099176cb30c723f7bf9e8b6f3e1f9e44c023e66d701",
+      "bytes": 8103,
+      "gzip": 2658,
+      "work": "simplified: 3021 → 206 segments",
+      "difference": {
+        "width": 1280,
+        "changed": 0.001275,
+        "lost": 0.000007,
+        "mean": 0.081
+      }
+    },
+    {
+      "file": "assets/native/lockup/stacked-on-dark@3x.webp",
+      "source": "site/kit/logo/TofyGo-logo-ikonlu-dikey-koyu-zemin.svg",
+      "sourceSha256": "215d8cf64571c676a0f481e3765d7db5c9f8703c912125f56d0993a5d987ef17",
+      "sha256": "c8ef5a4587c2287dc1e273d30cfbc2c809e3957f7383084e210c0432517f72aa",
+      "bytes": 32482,
+      "work": "drawn at 960 × 873, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/lockup/app-icon.svg",
+      "source": "site/kit/logo/TofyGo-logo-ikonlu-yatay.svg",
+      "sourceSha256": "5566fbf8f52e205627a89c79a05fc7236f1d77bee2ea2b9c9207ba8fdb43fb78",
+      "sha256": "023699e1258909738ae5c30b7a8808f45bf0c9077889e283725a4f19283a1fa1",
+      "bytes": 4836,
+      "gzip": 1522,
+      "work": "simplified: 3021 → 206 segments",
+      "difference": {
+        "width": 512,
+        "changed": 0.00407,
+        "lost": 0.000015,
+        "mean": 0.307
+      }
+    },
+    {
+      "file": "assets/native/lockup/app-icon@3x.webp",
+      "source": "site/kit/logo/TofyGo-logo-ikonlu-yatay.svg",
+      "sourceSha256": "5566fbf8f52e205627a89c79a05fc7236f1d77bee2ea2b9c9207ba8fdb43fb78",
+      "sha256": "d971961300ca74a390936ae70593b02d6b39999154727357627f3fa4075690de",
+      "bytes": 9834,
+      "work": "drawn at 384 × 384, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/stamp/cairo.svg",
+      "source": "site/kit/damga/duz/TofyGo-damga-kahire-duz.svg",
+      "sourceSha256": "99743b0f3fdfc8fde2cdcb8f6a7522394102d354f4e953d761c4144a03520bb1",
+      "sha256": "8b2591cb63a43263c468f77312f2c78c533eb74d81feb3659322f5eaf413216b",
+      "bytes": 13323,
+      "gzip": 5876,
+      "work": "simplified: 3512 → 791 segments",
+      "difference": {
+        "width": 800,
+        "changed": 0.004748,
+        "lost": 0.000009,
+        "mean": 0.314
+      }
+    },
+    {
+      "file": "assets/native/stamp/cairo@3x.webp",
+      "source": "site/kit/damga/duz/TofyGo-damga-kahire-duz.svg",
+      "sourceSha256": "99743b0f3fdfc8fde2cdcb8f6a7522394102d354f4e953d761c4144a03520bb1",
+      "sha256": "42887068c82682f8f4b8150bd7f616859c732411f72abe8dad9f04caceba9fb8",
+      "bytes": 31828,
+      "work": "drawn at 720 × 720, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/stamp/istanbul.svg",
+      "source": "site/kit/damga/duz/TofyGo-damga-istanbul-duz.svg",
+      "sourceSha256": "5290d2a01fa7ddfa81a3c7a8f903063c8c92da212c9fba9c3b0e52aeed83a8d3",
+      "sha256": "67119b740c5eca9e7622dcfe765aaed41f79a2c8093d994e41454911763b35ed",
+      "bytes": 5326,
+      "gzip": 919,
+      "work": "minified",
+      "difference": {
+        "width": 800,
+        "changed": 0,
+        "lost": 0,
+        "mean": 0
+      }
+    },
+    {
+      "file": "assets/native/stamp/istanbul@3x.webp",
+      "source": "site/kit/damga/duz/TofyGo-damga-istanbul-duz.svg",
+      "sourceSha256": "5290d2a01fa7ddfa81a3c7a8f903063c8c92da212c9fba9c3b0e52aeed83a8d3",
+      "sha256": "6b9e258b79df85d237d01ee875a389126b0f2c0dfc5c43f91fbca8042ac1770a",
+      "bytes": 23746,
+      "work": "drawn at 720 × 720, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/stamp/lisbon.svg",
+      "source": "site/kit/damga/duz/TofyGo-damga-lizbon-duz.svg",
+      "sourceSha256": "8970342ebbb84df8f84b4ba938f2252e1ddc0a91cdc806cc83727570c3a4db57",
+      "sha256": "8ae52dfecfd6180a82fa94d9b874a5f32d4125cd6601d8f1e9469cf68f383d2f",
+      "bytes": 17526,
+      "gzip": 7616,
+      "work": "simplified: 4665 → 1080 segments",
+      "difference": {
+        "width": 800,
+        "changed": 0.00547,
+        "lost": 0.000053,
+        "mean": 0.385
+      }
+    },
+    {
+      "file": "assets/native/stamp/lisbon@3x.webp",
+      "source": "site/kit/damga/duz/TofyGo-damga-lizbon-duz.svg",
+      "sourceSha256": "8970342ebbb84df8f84b4ba938f2252e1ddc0a91cdc806cc83727570c3a4db57",
+      "sha256": "ccd0832fe4702ca9a10edaf77722e265d78e02abd3fa4c83647aaf87075680fe",
+      "bytes": 34264,
+      "work": "drawn at 720 × 720, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/stamp/london.svg",
+      "source": "site/kit/damga/duz/TofyGo-damga-londra-duz.svg",
+      "sourceSha256": "e82006e9728c7eccc526f49a53fe2bcf216abbe710ac1b78c6a348668c1a1f13",
+      "sha256": "82b70e51738fc808459a004e423e9ee239dece83f0e10a9f8854f7d65765b576",
+      "bytes": 4258,
+      "gzip": 817,
+      "work": "minified",
+      "difference": {
+        "width": 800,
+        "changed": 0,
+        "lost": 0,
+        "mean": 0
+      }
+    },
+    {
+      "file": "assets/native/stamp/london@3x.webp",
+      "source": "site/kit/damga/duz/TofyGo-damga-londra-duz.svg",
+      "sourceSha256": "e82006e9728c7eccc526f49a53fe2bcf216abbe710ac1b78c6a348668c1a1f13",
+      "sha256": "8dd1fb4987d5081d6cc0719c5233d41ed587df65300174ef4aa8660d8e963fb6",
+      "bytes": 25420,
+      "work": "drawn at 720 × 720, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/stamp/new-york.svg",
+      "source": "site/kit/damga/duz/TofyGo-damga-new-york-duz.svg",
+      "sourceSha256": "a0dfc3b152d2cae8fd54102b0b8ea21260d44c71c78ad8f3442175fccb459939",
+      "sha256": "27f6700027984021004f5630866dc2a9cf9cdef041396caa15682c05658a7e0b",
+      "bytes": 4688,
+      "gzip": 773,
+      "work": "minified",
+      "difference": {
+        "width": 800,
+        "changed": 0,
+        "lost": 0,
+        "mean": 0
+      }
+    },
+    {
+      "file": "assets/native/stamp/new-york@3x.webp",
+      "source": "site/kit/damga/duz/TofyGo-damga-new-york-duz.svg",
+      "sourceSha256": "a0dfc3b152d2cae8fd54102b0b8ea21260d44c71c78ad8f3442175fccb459939",
+      "sha256": "6ca6d49e14198c89f210a40bf378154a38244b7dae0ec37c9009e1988d2c5f55",
+      "bytes": 21180,
+      "work": "drawn at 720 × 720, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/stamp/rio.svg",
+      "source": "site/kit/damga/duz/TofyGo-damga-rio-duz.svg",
+      "sourceSha256": "5a10ebe257a7e6f44f8a5372c819c34b684da62a1732f87786c9926969116a46",
+      "sha256": "e5ea8c986d4e2c448986ab3f699f3c9d1e4cbefb5c504b9a1bf34707a6956cd8",
+      "bytes": 10813,
+      "gzip": 4781,
+      "work": "simplified: 2877 → 629 segments",
+      "difference": {
+        "width": 800,
+        "changed": 0.002561,
+        "lost": 0.000028,
+        "mean": 0.196
+      }
+    },
+    {
+      "file": "assets/native/stamp/rio@3x.webp",
+      "source": "site/kit/damga/duz/TofyGo-damga-rio-duz.svg",
+      "sourceSha256": "5a10ebe257a7e6f44f8a5372c819c34b684da62a1732f87786c9926969116a46",
+      "sha256": "b167ff3563e8f2cb7ab499b1d03c4057f69b07873eb37c60016e1bc95a98f074",
+      "bytes": 27122,
+      "work": "drawn at 720 × 720, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/stamp/seoul.svg",
+      "source": "site/kit/damga/duz/TofyGo-damga-seul-duz.svg",
+      "sourceSha256": "7f6f3c5edb13ed8a9cb2e8f2097594522bb40c8c5e6d5368e193e2d81dbe49ba",
+      "sha256": "38c156ae8e11f3e4757139111bee271d2d40278b27d070de673dd1537db62cf5",
+      "bytes": 13556,
+      "gzip": 5982,
+      "work": "simplified: 3736 → 826 segments",
+      "difference": {
+        "width": 800,
+        "changed": 0.004206,
+        "lost": 0.000028,
+        "mean": 0.295
+      }
+    },
+    {
+      "file": "assets/native/stamp/seoul@3x.webp",
+      "source": "site/kit/damga/duz/TofyGo-damga-seul-duz.svg",
+      "sourceSha256": "7f6f3c5edb13ed8a9cb2e8f2097594522bb40c8c5e6d5368e193e2d81dbe49ba",
+      "sha256": "7845a6b0d6c3a52a412e0b438d763eec7373514faba513fd514b8d0bd3b91bea",
+      "bytes": 29382,
+      "work": "drawn at 720 × 720, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/stamp/tokyo.svg",
+      "source": "site/kit/damga/duz/TofyGo-damga-tokyo-duz.svg",
+      "sourceSha256": "54053189ffa6791fc367e3c207596d63c1a960ddf773a1b779a206c9e740a0a9",
+      "sha256": "98dedf478152b0fc3acd26db9260b53fa020fa92664aa4c46b488ed1e3a64d56",
+      "bytes": 2575,
+      "gzip": 761,
+      "work": "minified",
+      "difference": {
+        "width": 800,
+        "changed": 0,
+        "lost": 0,
+        "mean": 0
+      }
+    },
+    {
+      "file": "assets/native/stamp/tokyo@3x.webp",
+      "source": "site/kit/damga/duz/TofyGo-damga-tokyo-duz.svg",
+      "sourceSha256": "54053189ffa6791fc367e3c207596d63c1a960ddf773a1b779a206c9e740a0a9",
+      "sha256": "465aacc1ddc6ae2dc19719dfe3c43ca87885da40ddc8fbd122dcb985bd302b97",
+      "bytes": 25210,
+      "work": "drawn at 720 × 720, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/printed-stamp/cairo.svg",
+      "source": "site/kit/damga/TofyGo-damga-kahire.svg",
+      "sourceSha256": "fb3afa53c14ed8c996f90f0a411b2e71eb69efff6498cfcfb98abedf25c77e04",
+      "sha256": "b0ca473425961f4a770b821bb8835d5633052eb2d54c3f0b6268ee17b4197554",
+      "bytes": 13834,
+      "gzip": 6163,
+      "work": "simplified: 3512 → 791 segments",
+      "difference": {
+        "width": 800,
+        "changed": 0.004561,
+        "lost": 0.000023,
+        "mean": 0.304
+      }
+    },
+    {
+      "file": "assets/native/printed-stamp/cairo@3x.webp",
+      "source": "site/kit/damga/TofyGo-damga-kahire.svg",
+      "sourceSha256": "fb3afa53c14ed8c996f90f0a411b2e71eb69efff6498cfcfb98abedf25c77e04",
+      "sha256": "93e73a8705255a5c5afd01d8822a9debbb1bc54b1f9378ba3b4e684a0b4d3dce",
+      "bytes": 78392,
+      "work": "drawn at 720 × 720, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/printed-stamp/istanbul.svg",
+      "source": "site/kit/damga/TofyGo-damga-istanbul.svg",
+      "sourceSha256": "467a64c4f037a162c819007c36786049ae09de22ca1474e49c9517a525fe4c7f",
+      "sha256": "fd7a8e6d379a5e09430df5deb0f475799d17490a3a263a87b398be57131d6611",
+      "bytes": 5843,
+      "gzip": 1145,
+      "work": "minified",
+      "difference": {
+        "width": 800,
+        "changed": 0,
+        "lost": 0,
+        "mean": 0
+      }
+    },
+    {
+      "file": "assets/native/printed-stamp/istanbul@3x.webp",
+      "source": "site/kit/damga/TofyGo-damga-istanbul.svg",
+      "sourceSha256": "467a64c4f037a162c819007c36786049ae09de22ca1474e49c9517a525fe4c7f",
+      "sha256": "4ee43cd6bd6369e179aa7260adf6380b53554a6e5b6dd9c137881e0edd245708",
+      "bytes": 73302,
+      "work": "drawn at 720 × 720, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/printed-stamp/lisbon.svg",
+      "source": "site/kit/damga/TofyGo-damga-lizbon.svg",
+      "sourceSha256": "642865bae11126421dae2976632273d8f52940778f20c7e52ae148a62e3440c6",
+      "sha256": "354145babf6751c567dc0e4ebd3a03cd352adfefbeea6ff080a9a5efd28f01fa",
+      "bytes": 18039,
+      "gzip": 7908,
+      "work": "simplified: 4665 → 1080 segments",
+      "difference": {
+        "width": 800,
+        "changed": 0.005217,
+        "lost": 0.000056,
+        "mean": 0.372
+      }
+    },
+    {
+      "file": "assets/native/printed-stamp/lisbon@3x.webp",
+      "source": "site/kit/damga/TofyGo-damga-lizbon.svg",
+      "sourceSha256": "642865bae11126421dae2976632273d8f52940778f20c7e52ae148a62e3440c6",
+      "sha256": "c0e57c1614a6c6af8a9133cb68fb314eece4f9ede0c2a2ecbeee0e1fd2208854",
+      "bytes": 83564,
+      "work": "drawn at 720 × 720, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/printed-stamp/london.svg",
+      "source": "site/kit/damga/TofyGo-damga-londra.svg",
+      "sourceSha256": "72fa964af2ebf9d784b3ec3d42eb13d6b4d74ec279b7ed97dec1d7f7e8620651",
+      "sha256": "b2980ec42be7d0efe22d22e4c9e0223d5fb8164e1fbc8ca2457de3e412d9d638",
+      "bytes": 4771,
+      "gzip": 1043,
+      "work": "minified",
+      "difference": {
+        "width": 800,
+        "changed": 0,
+        "lost": 0,
+        "mean": 0
+      }
+    },
+    {
+      "file": "assets/native/printed-stamp/london@3x.webp",
+      "source": "site/kit/damga/TofyGo-damga-londra.svg",
+      "sourceSha256": "72fa964af2ebf9d784b3ec3d42eb13d6b4d74ec279b7ed97dec1d7f7e8620651",
+      "sha256": "f20d0f7b7e32c5daa1f979b0afdf0314d1ed2bba8265ff33b82fa24ef353ed57",
+      "bytes": 75984,
+      "work": "drawn at 720 × 720, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/printed-stamp/new-york.svg",
+      "source": "site/kit/damga/TofyGo-damga-new-york.svg",
+      "sourceSha256": "fa7d121bbcb85a677188beac2811cee27d1f524f61a8ef918ac2f5871ffbaeaa",
+      "sha256": "c5eff58b29e802938c8efaf785f769053f30694931eb1111d62a16b6d6c4d701",
+      "bytes": 5205,
+      "gzip": 1002,
+      "work": "minified",
+      "difference": {
+        "width": 800,
+        "changed": 0,
+        "lost": 0,
+        "mean": 0
+      }
+    },
+    {
+      "file": "assets/native/printed-stamp/new-york@3x.webp",
+      "source": "site/kit/damga/TofyGo-damga-new-york.svg",
+      "sourceSha256": "fa7d121bbcb85a677188beac2811cee27d1f524f61a8ef918ac2f5871ffbaeaa",
+      "sha256": "336db2d2add35703e68807864a0c4d9934d622271dbf7bd20c5ed7248f8fc7cc",
+      "bytes": 74418,
+      "work": "drawn at 720 × 720, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/printed-stamp/rio.svg",
+      "source": "site/kit/damga/TofyGo-damga-rio.svg",
+      "sourceSha256": "9220f9b1a38dcb1dd214bc03299e169b2886bf5f103e21e331d436d31f207a39",
+      "sha256": "10e507a561a2a31672066b5e243ffd339a9db9038f907254c4e9fe1392d68b2e",
+      "bytes": 11320,
+      "gzip": 5069,
+      "work": "simplified: 2877 → 629 segments",
+      "difference": {
+        "width": 800,
+        "changed": 0.002433,
+        "lost": 0.000028,
+        "mean": 0.19
+      }
+    },
+    {
+      "file": "assets/native/printed-stamp/rio@3x.webp",
+      "source": "site/kit/damga/TofyGo-damga-rio.svg",
+      "sourceSha256": "9220f9b1a38dcb1dd214bc03299e169b2886bf5f103e21e331d436d31f207a39",
+      "sha256": "37be99a052f6bd24e0edc2ddff69ec4ae4793ac7c91ebea51e166ebe52544258",
+      "bytes": 74182,
+      "work": "drawn at 720 × 720, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/printed-stamp/seoul.svg",
+      "source": "site/kit/damga/TofyGo-damga-seul.svg",
+      "sourceSha256": "0825d8bb6b32669da3262c8b7efeaac0a15dcb1e4d06378251caa7dc69461a39",
+      "sha256": "ea61b06837997737be8f512deb754cc1eed50ec7e146c9d7d0bcd167eb373790",
+      "bytes": 14067,
+      "gzip": 6272,
+      "work": "simplified: 3736 → 826 segments",
+      "difference": {
+        "width": 800,
+        "changed": 0.004039,
+        "lost": 0.000059,
+        "mean": 0.286
+      }
+    },
+    {
+      "file": "assets/native/printed-stamp/seoul@3x.webp",
+      "source": "site/kit/damga/TofyGo-damga-seul.svg",
+      "sourceSha256": "0825d8bb6b32669da3262c8b7efeaac0a15dcb1e4d06378251caa7dc69461a39",
+      "sha256": "344167193679c3c185815c8c5c597dfa35802472e47d607591557f9fbc5cd073",
+      "bytes": 76392,
+      "work": "drawn at 720 × 720, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/printed-stamp/tokyo.svg",
+      "source": "site/kit/damga/TofyGo-damga-tokyo.svg",
+      "sourceSha256": "6a6cec74d3dd11eb9025e72333a9b13cc6dfe9949bd6910fcf40a901d98d5177",
+      "sha256": "640105e50095760c7fe0421e2b6caa1236a7106bac32452187a6439c03b2fbcc",
+      "bytes": 3086,
+      "gzip": 989,
+      "work": "minified",
+      "difference": {
+        "width": 800,
+        "changed": 0,
+        "lost": 0,
+        "mean": 0
+      }
+    },
+    {
+      "file": "assets/native/printed-stamp/tokyo@3x.webp",
+      "source": "site/kit/damga/TofyGo-damga-tokyo.svg",
+      "sourceSha256": "6a6cec74d3dd11eb9025e72333a9b13cc6dfe9949bd6910fcf40a901d98d5177",
+      "sha256": "89c64b8fb63755d5da7e69af23311b9aab486a13e41a99caf666ec4c28902ffe",
+      "bytes": 74458,
+      "work": "drawn at 720 × 720, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/scene/cairo.svg",
+      "source": "site/kit/sahne/TofyGo-sahne-kahire.svg",
+      "sourceSha256": "274a6c75208c12c3022b726cd8841df4cd7a0fefe613d8c038a601471cb2fd8c",
+      "sha256": "73bc3405df473dd5bf16f988f29a5029a889c9d015c0d953e803098b4e88ec2a",
+      "bytes": 96658,
+      "gzip": 41258,
+      "work": "simplified: 41099 → 6121 segments",
+      "difference": {
+        "width": 1672,
+        "changed": 0.00109,
+        "lost": 0,
+        "mean": 0.302
+      }
+    },
+    {
+      "file": "assets/native/scene/cairo@3x.webp",
+      "source": "site/kit/sahne/TofyGo-sahne-kahire.svg",
+      "sourceSha256": "274a6c75208c12c3022b726cd8841df4cd7a0fefe613d8c038a601471cb2fd8c",
+      "sha256": "bff668f66f5c451d5ee077730f4298e1217f81aa6679cbf54d87c4950e268472",
+      "bytes": 98680,
+      "work": "drawn at 1671 × 940, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/scene/istanbul.svg",
+      "source": "site/kit/sahne/TofyGo-sahne-istanbul.svg",
+      "sourceSha256": "538c02b6635a04c68a056e0877f122884fd6a87dd7a5f922423200d91f1cc4e4",
+      "sha256": "0654bfd9cd36e575c4dcf98306d3f0cddec527935db5967fb072d56b59224e4c",
+      "bytes": 109125,
+      "gzip": 44948,
+      "work": "simplified: 33694 → 6865 segments",
+      "difference": {
+        "width": 1672,
+        "changed": 0.001639,
+        "lost": 0.000004,
+        "mean": 0.348
+      }
+    },
+    {
+      "file": "assets/native/scene/istanbul@3x.webp",
+      "source": "site/kit/sahne/TofyGo-sahne-istanbul.svg",
+      "sourceSha256": "538c02b6635a04c68a056e0877f122884fd6a87dd7a5f922423200d91f1cc4e4",
+      "sha256": "670fc1aa0d7cd494780f747d036325a0d69c317b44d5b2666b8de7f20b26b44f",
+      "bytes": 95708,
+      "work": "drawn at 1671 × 940, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/scene/lisbon.svg",
+      "source": "site/kit/sahne/TofyGo-sahne-lizbon.svg",
+      "sourceSha256": "5b2fbf769824751839bc4ea89d2f93049f5d190f8cad74d16c26b7325c41d8ac",
+      "sha256": "122f2a0bfcaf321cdbae52536d0424603831aa6f4b2f81f88218d574be36e741",
+      "bytes": 112862,
+      "gzip": 47783,
+      "work": "simplified: 45930 → 7272 segments",
+      "difference": {
+        "width": 1672,
+        "changed": 0.001544,
+        "lost": 0.000008,
+        "mean": 0.376
+      }
+    },
+    {
+      "file": "assets/native/scene/lisbon@3x.webp",
+      "source": "site/kit/sahne/TofyGo-sahne-lizbon.svg",
+      "sourceSha256": "5b2fbf769824751839bc4ea89d2f93049f5d190f8cad74d16c26b7325c41d8ac",
+      "sha256": "75bb912f9397b97f1ee793a32019d8f9048648ef724df15accddb29d1a9f13ec",
+      "bytes": 109752,
+      "work": "drawn at 1671 × 940, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/scene/london.svg",
+      "source": "site/kit/sahne/TofyGo-sahne-londra.svg",
+      "sourceSha256": "75d1006a6aef597578ecfd326c7b67d567c8ae4bc046c1e6b6705d7b70c75072",
+      "sha256": "2dc327b8ca61d5f360651cd8a109ea9da955562f2305188212f2fd7d8fa12098",
+      "bytes": 96610,
+      "gzip": 39941,
+      "work": "simplified: 37377 → 6277 segments",
+      "difference": {
+        "width": 1672,
+        "changed": 0.000808,
+        "lost": 0,
+        "mean": 0.277
+      }
+    },
+    {
+      "file": "assets/native/scene/london@3x.webp",
+      "source": "site/kit/sahne/TofyGo-sahne-londra.svg",
+      "sourceSha256": "75d1006a6aef597578ecfd326c7b67d567c8ae4bc046c1e6b6705d7b70c75072",
+      "sha256": "4aa0208f5790dcb233d910e2061ec32d49f82c4a7ab29ffe75bb05bb29b6dbfb",
+      "bytes": 80922,
+      "work": "drawn at 1671 × 941, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/scene/new-york.svg",
+      "source": "site/kit/sahne/TofyGo-sahne-new-york.svg",
+      "sourceSha256": "d9a847d50998a362b656a6eac4c31493240bcc1f8505886402b5c5c87e220bf9",
+      "sha256": "54caa99cc470c54e212a5c5b1040bdd2b2159b910e5d3d87a7f1318ebb922669",
+      "bytes": 114873,
+      "gzip": 45863,
+      "work": "simplified: 40778 → 7402 segments",
+      "difference": {
+        "width": 1672,
+        "changed": 0.001149,
+        "lost": 0,
+        "mean": 0.328
+      }
+    },
+    {
+      "file": "assets/native/scene/new-york@3x.webp",
+      "source": "site/kit/sahne/TofyGo-sahne-new-york.svg",
+      "sourceSha256": "d9a847d50998a362b656a6eac4c31493240bcc1f8505886402b5c5c87e220bf9",
+      "sha256": "153de7f3ed3e1ba4cc6b4f290e42a19ba7b4c1b5c42e110c37b17a42f3467c99",
+      "bytes": 94540,
+      "work": "drawn at 1671 × 942, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/scene/rio.svg",
+      "source": "site/kit/sahne/TofyGo-sahne-rio.svg",
+      "sourceSha256": "54219a521b05beab23fc44a842fd059dbc6b31d1ec564ec58410f863c690364d",
+      "sha256": "971e13d3006ccc45d1f25c3f0d8efe74cadcefbf023a5f90971d93dd4bfc1f3d",
+      "bytes": 95468,
+      "gzip": 40331,
+      "work": "simplified: 37905 → 5994 segments",
+      "difference": {
+        "width": 1672,
+        "changed": 0.001576,
+        "lost": 0,
+        "mean": 0.344
+      }
+    },
+    {
+      "file": "assets/native/scene/rio@3x.webp",
+      "source": "site/kit/sahne/TofyGo-sahne-rio.svg",
+      "sourceSha256": "54219a521b05beab23fc44a842fd059dbc6b31d1ec564ec58410f863c690364d",
+      "sha256": "348c3287915226ece372728a274ca7d7464f19138b04517eca711cd083fae677",
+      "bytes": 97538,
+      "work": "drawn at 1671 × 940, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/scene/seoul.svg",
+      "source": "site/kit/sahne/TofyGo-sahne-seul.svg",
+      "sourceSha256": "60c68b648a6eccecc73c3e82775c0ea86d9406398ccf61f05a7960603484a9d9",
+      "sha256": "3e575f28725fd88d66c057935e68142d1b19b3c9f79e161000aaf68179688843",
+      "bytes": 89764,
+      "gzip": 38510,
+      "work": "simplified: 39484 → 5767 segments",
+      "difference": {
+        "width": 1672,
+        "changed": 0.002403,
+        "lost": 0.000024,
+        "mean": 0.35
+      }
+    },
+    {
+      "file": "assets/native/scene/seoul@3x.webp",
+      "source": "site/kit/sahne/TofyGo-sahne-seul.svg",
+      "sourceSha256": "60c68b648a6eccecc73c3e82775c0ea86d9406398ccf61f05a7960603484a9d9",
+      "sha256": "8fa2463606a3089e975f00b17bdd31778a57a173032d61776bf92923c476e019",
+      "bytes": 95408,
+      "work": "drawn at 1671 × 940, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/scene/tokyo.svg",
+      "source": "site/kit/sahne/TofyGo-sahne-tokyo.svg",
+      "sourceSha256": "5c764687c447a442478434317f2410ea87817fda5d7970feddf5059ad7cf8047",
+      "sha256": "3c3e883f31d8d97ea612dcecddc0260ca20965e80d9d0bfc4947217edd16d4d5",
+      "bytes": 113793,
+      "gzip": 47122,
+      "work": "simplified: 41980 → 7450 segments",
+      "difference": {
+        "width": 1672,
+        "changed": 0.002213,
+        "lost": 0.000048,
+        "mean": 0.387
+      }
+    },
+    {
+      "file": "assets/native/scene/tokyo@3x.webp",
+      "source": "site/kit/sahne/TofyGo-sahne-tokyo.svg",
+      "sourceSha256": "5c764687c447a442478434317f2410ea87817fda5d7970feddf5059ad7cf8047",
+      "sha256": "f1ee0eb5c64ae2d256ba4883d02583c721e56c8297b35ee4607c46e323075efa",
+      "bytes": 98102,
+      "work": "drawn at 1671 × 941, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/scene/night-train.svg",
+      "source": "site/kit/sahne/TofyGo-gece-treni.svg",
+      "sourceSha256": "c42005aff997de5a3331cd427383fdcf5b7988baca22a685033d582d9ef734d1",
+      "sha256": "6dd7d1387a244b906e6f5e9c2e2d8bdc46f51866e6c67d03a51ac113c8c93c24",
+      "bytes": 45773,
+      "gzip": 20305,
+      "work": "simplified: 41796 → 2854 segments",
+      "difference": {
+        "width": 1672,
+        "changed": 0.000904,
+        "lost": 0.000001,
+        "mean": 0.262
+      }
+    },
+    {
+      "file": "assets/native/scene/night-train@3x.webp",
+      "source": "site/kit/sahne/TofyGo-gece-treni.svg",
+      "sourceSha256": "c42005aff997de5a3331cd427383fdcf5b7988baca22a685033d582d9ef734d1",
+      "sha256": "1913c4c2132e78e9e8944fc7ed82300ac1db1c2b1d43ba15cb364387954e9f10",
+      "bytes": 67694,
+      "work": "drawn at 1671 × 940, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/scene/world-map.svg",
+      "source": "site/kit/sahne/TofyGo-dunya-haritasi.svg",
+      "sourceSha256": "eb980abf6fcd20741a76767bafdcff539211d50af158990f270dffc3d96ba8a9",
+      "sha256": "89ddb41eb3ba4e348aa1865288cc6cc4292e8d3904dbd35bd551027a6db7592c",
+      "bytes": 55373,
+      "gzip": 24217,
+      "work": "simplified: 29175 → 3049 segments",
+      "difference": {
+        "width": 1672,
+        "changed": 0.001184,
+        "lost": 0,
+        "mean": 0.192
+      }
+    },
+    {
+      "file": "assets/native/scene/world-map@3x.webp",
+      "source": "site/kit/sahne/TofyGo-dunya-haritasi.svg",
+      "sourceSha256": "eb980abf6fcd20741a76767bafdcff539211d50af158990f270dffc3d96ba8a9",
+      "sha256": "e316c4a44b155ea9c7df17bd4a1c0d88d34806bbd93f9c216c54dcde108007fc",
+      "bytes": 71444,
+      "work": "drawn at 1671 × 940, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/city-view/cairo.svg",
+      "source": "site/kit/sahne/TofyGo-sahne-kahire.svg",
+      "sourceSha256": "274a6c75208c12c3022b726cd8841df4cd7a0fefe613d8c038a601471cb2fd8c",
+      "sha256": "57bc35585dfa0e8df94179f484a4f1650d4eca1faf058fafd840f3f164f2d143",
+      "bytes": 44035,
+      "gzip": 18708,
+      "work": "simplified: 26161 → 2835 segments",
+      "difference": {
+        "width": 525,
+        "changed": 0.00479,
+        "lost": 0,
+        "mean": 0.692
+      }
+    },
+    {
+      "file": "assets/native/city-view/cairo@3x.webp",
+      "source": "site/kit/sahne/TofyGo-sahne-kahire.svg",
+      "sourceSha256": "274a6c75208c12c3022b726cd8841df4cd7a0fefe613d8c038a601471cb2fd8c",
+      "sha256": "84d391d523af9f99e3655282542c2f8343b99feb2f7dadd048689ee39a6b64f7",
+      "bytes": 33972,
+      "work": "drawn at 525 × 600, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/city-view/istanbul.svg",
+      "source": "site/kit/sahne/TofyGo-sahne-istanbul.svg",
+      "sourceSha256": "538c02b6635a04c68a056e0877f122884fd6a87dd7a5f922423200d91f1cc4e4",
+      "sha256": "a8b3299bb39226fa150a9abc5d29d9d9db9bdd1d3e7e1a145ada60fe5dd2a59e",
+      "bytes": 46286,
+      "gzip": 19333,
+      "work": "simplified: 22806 → 2939 segments",
+      "difference": {
+        "width": 525,
+        "changed": 0.006171,
+        "lost": 0.00006,
+        "mean": 0.753
+      }
+    },
+    {
+      "file": "assets/native/city-view/istanbul@3x.webp",
+      "source": "site/kit/sahne/TofyGo-sahne-istanbul.svg",
+      "sourceSha256": "538c02b6635a04c68a056e0877f122884fd6a87dd7a5f922423200d91f1cc4e4",
+      "sha256": "6fe902d6171675a330f0b6a1cb81dd4446da81bc3c3c44c7969a037d25ca8d82",
+      "bytes": 30590,
+      "work": "drawn at 525 × 600, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/city-view/lisbon.svg",
+      "source": "site/kit/sahne/TofyGo-sahne-lizbon.svg",
+      "sourceSha256": "5b2fbf769824751839bc4ea89d2f93049f5d190f8cad74d16c26b7325c41d8ac",
+      "sha256": "8ede09b947f6d712ce13b91645905bb874e0635a7d58343f91ee9ace46413605",
+      "bytes": 48298,
+      "gzip": 20640,
+      "work": "simplified: 29283 → 3151 segments",
+      "difference": {
+        "width": 525,
+        "changed": 0.007003,
+        "lost": 0.000114,
+        "mean": 0.92
+      }
+    },
+    {
+      "file": "assets/native/city-view/lisbon@3x.webp",
+      "source": "site/kit/sahne/TofyGo-sahne-lizbon.svg",
+      "sourceSha256": "5b2fbf769824751839bc4ea89d2f93049f5d190f8cad74d16c26b7325c41d8ac",
+      "sha256": "5bd439757b83ab9586542f607f7c0c5e1a194061c371b3764b95022375b1d0ee",
+      "bytes": 35646,
+      "work": "drawn at 525 × 600, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/city-view/london.svg",
+      "source": "site/kit/sahne/TofyGo-sahne-londra.svg",
+      "sourceSha256": "75d1006a6aef597578ecfd326c7b67d567c8ae4bc046c1e6b6705d7b70c75072",
+      "sha256": "e98dd788e3409a3ad9263fde456a39449cff939f29d93300c78f7bd1b701c228",
+      "bytes": 40807,
+      "gzip": 17246,
+      "work": "simplified: 24288 → 2645 segments",
+      "difference": {
+        "width": 525,
+        "changed": 0.004394,
+        "lost": 0,
+        "mean": 0.664
+      }
+    },
+    {
+      "file": "assets/native/city-view/london@3x.webp",
+      "source": "site/kit/sahne/TofyGo-sahne-londra.svg",
+      "sourceSha256": "75d1006a6aef597578ecfd326c7b67d567c8ae4bc046c1e6b6705d7b70c75072",
+      "sha256": "43382b12b603627ebb047c965b5787a66585a2beb7eef30c2b76368eb85beb36",
+      "bytes": 28846,
+      "work": "drawn at 525 × 600, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/city-view/new-york.svg",
+      "source": "site/kit/sahne/TofyGo-sahne-new-york.svg",
+      "sourceSha256": "d9a847d50998a362b656a6eac4c31493240bcc1f8505886402b5c5c87e220bf9",
+      "sha256": "e26079d35e23a86801d066a306f93fc030464e0a18c9480100d0244a42437fc2",
+      "bytes": 45232,
+      "gzip": 18521,
+      "work": "simplified: 25970 → 2953 segments",
+      "difference": {
+        "width": 525,
+        "changed": 0.004289,
+        "lost": 0.000003,
+        "mean": 0.62
+      }
+    },
+    {
+      "file": "assets/native/city-view/new-york@3x.webp",
+      "source": "site/kit/sahne/TofyGo-sahne-new-york.svg",
+      "sourceSha256": "d9a847d50998a362b656a6eac4c31493240bcc1f8505886402b5c5c87e220bf9",
+      "sha256": "1ba06c4e800df05ecdf8ae7d0b2d199166c85362f63db06532a4658f734fd75f",
+      "bytes": 28142,
+      "work": "drawn at 525 × 600, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/city-view/rio.svg",
+      "source": "site/kit/sahne/TofyGo-sahne-rio.svg",
+      "sourceSha256": "54219a521b05beab23fc44a842fd059dbc6b31d1ec564ec58410f863c690364d",
+      "sha256": "9a65e41cee497f83a52e16708281dddc2522b35a04f3db27ee258bbc34daa7ee",
+      "bytes": 41691,
+      "gzip": 17779,
+      "work": "simplified: 26344 → 2647 segments",
+      "difference": {
+        "width": 525,
+        "changed": 0.0072,
+        "lost": 0,
+        "mean": 0.817
+      }
+    },
+    {
+      "file": "assets/native/city-view/rio@3x.webp",
+      "source": "site/kit/sahne/TofyGo-sahne-rio.svg",
+      "sourceSha256": "54219a521b05beab23fc44a842fd059dbc6b31d1ec564ec58410f863c690364d",
+      "sha256": "61b46f1704182edfcfd418981c8321168f4415a281f9d5b928c58e36f85c0a5f",
+      "bytes": 30528,
+      "work": "drawn at 525 × 600, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/city-view/seoul.svg",
+      "source": "site/kit/sahne/TofyGo-sahne-seul.svg",
+      "sourceSha256": "60c68b648a6eccecc73c3e82775c0ea86d9406398ccf61f05a7960603484a9d9",
+      "sha256": "15982abbb1e6d3f06de7cd5a2b41e5954a771e03017f2a4ffaedc43035c25368",
+      "bytes": 43962,
+      "gzip": 18823,
+      "work": "simplified: 28115 → 2836 segments",
+      "difference": {
+        "width": 525,
+        "changed": 0.009394,
+        "lost": 0.000295,
+        "mean": 0.945
+      }
+    },
+    {
+      "file": "assets/native/city-view/seoul@3x.webp",
+      "source": "site/kit/sahne/TofyGo-sahne-seul.svg",
+      "sourceSha256": "60c68b648a6eccecc73c3e82775c0ea86d9406398ccf61f05a7960603484a9d9",
+      "sha256": "f11059f333781f44d7abfadf56a271f8f4849615ec1a0d1905b4bffe043ef34a",
+      "bytes": 33762,
+      "work": "drawn at 525 × 600, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/city-view/tokyo.svg",
+      "source": "site/kit/sahne/TofyGo-sahne-tokyo.svg",
+      "sourceSha256": "5c764687c447a442478434317f2410ea87817fda5d7970feddf5059ad7cf8047",
+      "sha256": "f2627b1481cfb92637ffef507d085e6b1b8225f3cc8ab43d411450f263458bd5",
+      "bytes": 51235,
+      "gzip": 21216,
+      "work": "simplified: 29793 → 3378 segments",
+      "difference": {
+        "width": 525,
+        "changed": 0.007695,
+        "lost": 0.000311,
+        "mean": 0.876
+      }
+    },
+    {
+      "file": "assets/native/city-view/tokyo@3x.webp",
+      "source": "site/kit/sahne/TofyGo-sahne-tokyo.svg",
+      "sourceSha256": "5c764687c447a442478434317f2410ea87817fda5d7970feddf5059ad7cf8047",
+      "sha256": "29adac71ac0008147bf831f973e954f4018f3128e857b4af4461d2b5a65ccf7e",
+      "bytes": 34886,
+      "work": "drawn at 525 × 600, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/word/apple.svg",
+      "source": "site/kit/cizim/kelime/svg/TofyGo-kelime-apple.svg",
+      "sourceSha256": "8881674ec970c0aa16fc66af97d0f5c8213e319c899a6d6d4b073639b56d7f64",
+      "sha256": "495c0b297d63c53135f7414c8c42b5ce79e76763fb6b88c2c5a0d8210edf3da7",
+      "bytes": 2051,
+      "gzip": 1021,
+      "work": "simplified: 1072 → 91 segments",
+      "difference": {
+        "width": 900,
+        "changed": 0.001995,
+        "lost": 0,
+        "mean": 0.145
+      }
+    },
+    {
+      "file": "assets/native/word/apple@3x.webp",
+      "source": "site/kit/cizim/kelime/svg/TofyGo-kelime-apple.svg",
+      "sourceSha256": "8881674ec970c0aa16fc66af97d0f5c8213e319c899a6d6d4b073639b56d7f64",
+      "sha256": "36fe7d3290d82103efb951575ccf27980b7004859749b29f87bc77a20d92e762",
+      "bytes": 19196,
+      "work": "drawn at 720 × 745, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/word/backpack.svg",
+      "source": "site/kit/cizim/kelime/svg/TofyGo-kelime-backpack.svg",
+      "sourceSha256": "c839a59cfcbc5d90d96a675ed7563b744f159d471e5eb2b9a3a1c06c152961ec",
+      "sha256": "5a10bdad9cdd6247755413871f00218350ec22faf901214dc50f41282b7f9c0a",
+      "bytes": 4057,
+      "gzip": 1900,
+      "work": "simplified: 1913 → 223 segments",
+      "difference": {
+        "width": 900,
+        "changed": 0.003096,
+        "lost": 0,
+        "mean": 0.194
+      }
+    },
+    {
+      "file": "assets/native/word/backpack@3x.webp",
+      "source": "site/kit/cizim/kelime/svg/TofyGo-kelime-backpack.svg",
+      "sourceSha256": "c839a59cfcbc5d90d96a675ed7563b744f159d471e5eb2b9a3a1c06c152961ec",
+      "sha256": "13b7898467d9055585b07f6cdee454bb82619dfccd3ccd90cd0fd71a6a6f9728",
+      "bytes": 24410,
+      "work": "drawn at 720 × 762, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/word/ball.svg",
+      "source": "site/kit/cizim/kelime/svg/TofyGo-kelime-ball.svg",
+      "sourceSha256": "e3f1010df12c454daf71dd3e2f270c1bf67be3d641924117ce081a8e64f141f6",
+      "sha256": "520f434fc45fedd66537e417c787bc8a89aa7d23ee220448dc34554c6db90158",
+      "bytes": 3017,
+      "gzip": 1465,
+      "work": "simplified: 1214 → 156 segments",
+      "difference": {
+        "width": 900,
+        "changed": 0.001855,
+        "lost": 0,
+        "mean": 0.126
+      }
+    },
+    {
+      "file": "assets/native/word/ball@3x.webp",
+      "source": "site/kit/cizim/kelime/svg/TofyGo-kelime-ball.svg",
+      "sourceSha256": "e3f1010df12c454daf71dd3e2f270c1bf67be3d641924117ce081a8e64f141f6",
+      "sha256": "1134cb8501e2f3dc7e1257502fe11394b737206561032dcfc03ef4b2dc286ec6",
+      "bytes": 21134,
+      "work": "drawn at 720 × 716, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/word/bench.svg",
+      "source": "site/kit/cizim/kelime/svg/TofyGo-kelime-bench.svg",
+      "sourceSha256": "7e617a230e6e31e62e7b786b9d6b91fdd2b8f670ea7c7d6ec4533ef3f7048289",
+      "sha256": "4fb55ee34c9e4da0b3808d9ef7dcc05405a19d10d45fa7974c7a1ce84d0e47ec",
+      "bytes": 2704,
+      "gzip": 1342,
+      "work": "simplified: 1886 → 165 segments",
+      "difference": {
+        "width": 900,
+        "changed": 0.001189,
+        "lost": 0.000004,
+        "mean": 0.093
+      }
+    },
+    {
+      "file": "assets/native/word/bench@3x.webp",
+      "source": "site/kit/cizim/kelime/svg/TofyGo-kelime-bench.svg",
+      "sourceSha256": "7e617a230e6e31e62e7b786b9d6b91fdd2b8f670ea7c7d6ec4533ef3f7048289",
+      "sha256": "d327efbed80928431e6439a2cc9bb16034cbface0a27980d7381bf6d95d5f86f",
+      "bytes": 13428,
+      "work": "drawn at 720 × 467, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/word/bicycle.svg",
+      "source": "site/kit/cizim/kelime/svg/TofyGo-kelime-bicycle.svg",
+      "sourceSha256": "e46de704fc77bca618acb75e52a13e9a4e5c3008d40cbace56e516defab3afc0",
+      "sha256": "303661bc364ffacc1f779b9468fbf9acfacda8cff6f7e4648769907d75812c7d",
+      "bytes": 4738,
+      "gzip": 2232,
+      "work": "simplified: 2228 → 247 segments",
+      "difference": {
+        "width": 900,
+        "changed": 0.003534,
+        "lost": 0,
+        "mean": 0.295
+      }
+    },
+    {
+      "file": "assets/native/word/bicycle@3x.webp",
+      "source": "site/kit/cizim/kelime/svg/TofyGo-kelime-bicycle.svg",
+      "sourceSha256": "e46de704fc77bca618acb75e52a13e9a4e5c3008d40cbace56e516defab3afc0",
+      "sha256": "7de03f84f17891c1d244de8541f3fa1cdc07cdf6adbf3a0f095d0e9cf032c2af",
+      "bytes": 23734,
+      "work": "drawn at 720 × 505, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/word/boots.svg",
+      "source": "site/kit/cizim/kelime/svg/TofyGo-kelime-boots.svg",
+      "sourceSha256": "3f848299da9d925059624c427c11b0f8d29259d045049f7967b8d19213843946",
+      "sha256": "e020f32ad7bc88769948e1d4d0e0f12b053426255609ee3a66a7e91d845efe45",
+      "bytes": 4533,
+      "gzip": 2138,
+      "work": "simplified: 1941 → 266 segments",
+      "difference": {
+        "width": 900,
+        "changed": 0.002498,
+        "lost": 0,
+        "mean": 0.196
+      }
+    },
+    {
+      "file": "assets/native/word/boots@3x.webp",
+      "source": "site/kit/cizim/kelime/svg/TofyGo-kelime-boots.svg",
+      "sourceSha256": "3f848299da9d925059624c427c11b0f8d29259d045049f7967b8d19213843946",
+      "sha256": "cf94f31202965628d213400a69122daacbf343e2b5bfebdf9dc5cb00800d5dbd",
+      "bytes": 17450,
+      "work": "drawn at 720 × 538, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/word/bottle.svg",
+      "source": "site/kit/cizim/kelime/svg/TofyGo-kelime-bottle.svg",
+      "sourceSha256": "fec662dfbedb3ffdcff1659a80271fb8e175e4cd758cf267dcd4abec64ef83c7",
+      "sha256": "3fbb43c0bd5a63388c74a1e1658d7f597f959fac89ce59b34ac366d2f3d793bf",
+      "bytes": 2434,
+      "gzip": 1166,
+      "work": "simplified: 1031 → 131 segments",
+      "difference": {
+        "width": 900,
+        "changed": 0.002112,
+        "lost": 0.000004,
+        "mean": 0.121
+      }
+    },
+    {
+      "file": "assets/native/word/bottle@3x.webp",
+      "source": "site/kit/cizim/kelime/svg/TofyGo-kelime-bottle.svg",
+      "sourceSha256": "fec662dfbedb3ffdcff1659a80271fb8e175e4cd758cf267dcd4abec64ef83c7",
+      "sha256": "cec70455f3e32fa13e0d65827a4c311b1b5c9648c3cafa98941fcda1a233fce3",
+      "bytes": 19256,
+      "work": "drawn at 720 × 1132, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/word/bread.svg",
+      "source": "site/kit/cizim/kelime/svg/TofyGo-kelime-bread.svg",
+      "sourceSha256": "85e27a02296878ddf0be6bf450ce8a7ef112c3659dedfba0ec564c4f7991c71b",
+      "sha256": "3cad86896078ed44504f27abfbd6fcf9d3f98a1284383533fcd9397c16803e39",
+      "bytes": 1653,
+      "gzip": 867,
+      "work": "simplified: 898 → 84 segments",
+      "difference": {
+        "width": 900,
+        "changed": 0.000969,
+        "lost": 0,
+        "mean": 0.08
+      }
+    },
+    {
+      "file": "assets/native/word/bread@3x.webp",
+      "source": "site/kit/cizim/kelime/svg/TofyGo-kelime-bread.svg",
+      "sourceSha256": "85e27a02296878ddf0be6bf450ce8a7ef112c3659dedfba0ec564c4f7991c71b",
+      "sha256": "2282b9ae8d0cfbb30f3b73aee10b2c09ba81d5183063578deb8c4f865647b5ac",
+      "bytes": 12558,
+      "work": "drawn at 720 × 387, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/word/bus.svg",
+      "source": "site/kit/cizim/kelime/svg/TofyGo-kelime-bus.svg",
+      "sourceSha256": "f376771410355afa433b36f62a180046c33b69b9eaf1216c358831311e1d92df",
+      "sha256": "2a7a92bb00b7c0d5d1464acb4268ad5325642be96e85f3e6ca05cfd0edd79a7a",
+      "bytes": 3178,
+      "gzip": 1533,
+      "work": "simplified: 2079 → 182 segments",
+      "difference": {
+        "width": 900,
+        "changed": 0.002794,
+        "lost": 0,
+        "mean": 0.192
+      }
+    },
+    {
+      "file": "assets/native/word/bus@3x.webp",
+      "source": "site/kit/cizim/kelime/svg/TofyGo-kelime-bus.svg",
+      "sourceSha256": "f376771410355afa433b36f62a180046c33b69b9eaf1216c358831311e1d92df",
+      "sha256": "cb1b78bc273b953a1e952a315997c5150ff9c733b05ab6a38c38f598b6821792",
+      "bytes": 18174,
+      "work": "drawn at 720 × 465, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/word/camera.svg",
+      "source": "site/kit/cizim/kelime/svg/TofyGo-kelime-camera.svg",
+      "sourceSha256": "f172059ffed20bd82a37409dbfd9faec7c11e797dd21481a62bd84877d45a216",
+      "sha256": "b8d6949e128865c8aee4c8737cf6925fb1c0ec7f0f039850258d65bb4a363e6f",
+      "bytes": 2627,
+      "gzip": 1234,
+      "work": "simplified: 1528 → 130 segments",
+      "difference": {
+        "width": 900,
+        "changed": 0.002412,
+        "lost": 0,
+        "mean": 0.157
+      }
+    },
+    {
+      "file": "assets/native/word/camera@3x.webp",
+      "source": "site/kit/cizim/kelime/svg/TofyGo-kelime-camera.svg",
+      "sourceSha256": "f172059ffed20bd82a37409dbfd9faec7c11e797dd21481a62bd84877d45a216",
+      "sha256": "ef4c9cc902cd7f97374ed0c9d6e6df8006b498421ffcdf75ed54afd97fbec5dd",
+      "bytes": 17192,
+      "work": "drawn at 720 × 571, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/word/cheese.svg",
+      "source": "site/kit/cizim/kelime/svg/TofyGo-kelime-cheese.svg",
+      "sourceSha256": "11a3c7402d30c4e7af996b22015777aa844fabb02b555175fde39f486405991b",
+      "sha256": "ec3d7082c58f771cf076f1269bc0e20338beedf2bc684ab701ecc390a109fd2f",
+      "bytes": 1533,
+      "gzip": 811,
+      "work": "simplified: 960 → 81 segments",
+      "difference": {
+        "width": 900,
+        "changed": 0.000975,
+        "lost": 0,
+        "mean": 0.056
+      }
+    },
+    {
+      "file": "assets/native/word/cheese@3x.webp",
+      "source": "site/kit/cizim/kelime/svg/TofyGo-kelime-cheese.svg",
+      "sourceSha256": "11a3c7402d30c4e7af996b22015777aa844fabb02b555175fde39f486405991b",
+      "sha256": "bbcfcc060644ec4a9323384e3e132027cda3d90c2627706e48d416be02f07640",
+      "bytes": 14920,
+      "work": "drawn at 720 × 631, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/word/clock.svg",
+      "source": "site/kit/cizim/kelime/svg/TofyGo-kelime-clock.svg",
+      "sourceSha256": "bd3d3b4005a41dc8b623b3a1b92b2a17b931a91115a761fea8f1a6fec182c22b",
+      "sha256": "67096750b897651bf98de9bcf7c262ae4e97b9f0c1fbabdcb771a647a62fe4cc",
+      "bytes": 4428,
+      "gzip": 2081,
+      "work": "simplified: 1914 → 223 segments",
+      "difference": {
+        "width": 900,
+        "changed": 0.003827,
+        "lost": 0.000005,
+        "mean": 0.236
+      }
+    },
+    {
+      "file": "assets/native/word/clock@3x.webp",
+      "source": "site/kit/cizim/kelime/svg/TofyGo-kelime-clock.svg",
+      "sourceSha256": "bd3d3b4005a41dc8b623b3a1b92b2a17b931a91115a761fea8f1a6fec182c22b",
+      "sha256": "d7754189d52021ff05f393c890ce62d065593a40cabf96e79a8dc1b58217470d",
+      "bytes": 27202,
+      "work": "drawn at 720 × 780, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/word/flower.svg",
+      "source": "site/kit/cizim/kelime/svg/TofyGo-kelime-flower.svg",
+      "sourceSha256": "54669446a8714db15bef07249a65df26a10c5843c7684f7b448c5a48556cfed6",
+      "sha256": "4ab3b6204f480da598c5b4835382236feb300b814e6c432da4b999ffd449d77f",
+      "bytes": 2800,
+      "gzip": 1303,
+      "work": "simplified: 1271 → 139 segments",
+      "difference": {
+        "width": 900,
+        "changed": 0.001945,
+        "lost": 0,
+        "mean": 0.137
+      }
+    },
+    {
+      "file": "assets/native/word/flower@3x.webp",
+      "source": "site/kit/cizim/kelime/svg/TofyGo-kelime-flower.svg",
+      "sourceSha256": "54669446a8714db15bef07249a65df26a10c5843c7684f7b448c5a48556cfed6",
+      "sha256": "0b21d9ede757c760c31a9c4b1da9b3e95b85cbebae26d427d4e09c41106611e8",
+      "bytes": 21952,
+      "work": "drawn at 720 × 1001, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/word/hat.svg",
+      "source": "site/kit/cizim/kelime/svg/TofyGo-kelime-hat.svg",
+      "sourceSha256": "acf39032e687994dab59a1c2290f6eb62dfd9efc5d212c10000b2c3063270520",
+      "sha256": "f00c1e45cc0e78d7e34545936329d8cae3c920ebe194426126c16532a591851d",
+      "bytes": 2656,
+      "gzip": 1254,
+      "work": "simplified: 1198 → 130 segments",
+      "difference": {
+        "width": 900,
+        "changed": 0.001498,
+        "lost": 0,
+        "mean": 0.113
+      }
+    },
+    {
+      "file": "assets/native/word/hat@3x.webp",
+      "source": "site/kit/cizim/kelime/svg/TofyGo-kelime-hat.svg",
+      "sourceSha256": "acf39032e687994dab59a1c2290f6eb62dfd9efc5d212c10000b2c3063270520",
+      "sha256": "519d9a9d28beb2b7ac20097c1e35dd96283b942a404b611da348bbfc45d3d671",
+      "bytes": 13868,
+      "work": "drawn at 720 × 462, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/word/ice-cream.svg",
+      "source": "site/kit/cizim/kelime/svg/TofyGo-kelime-ice-cream.svg",
+      "sourceSha256": "f5bcb225b9624679fa920d33bc08aefbb712d995edace65a21bfa03e70479bb1",
+      "sha256": "ca286135f03ac51a44d530434aac2dcc1301b2f694ab8ba43e0761c51bac7d9a",
+      "bytes": 2757,
+      "gzip": 1309,
+      "work": "simplified: 1042 → 131 segments",
+      "difference": {
+        "width": 900,
+        "changed": 0.001631,
+        "lost": 0,
+        "mean": 0.107
+      }
+    },
+    {
+      "file": "assets/native/word/ice-cream@3x.webp",
+      "source": "site/kit/cizim/kelime/svg/TofyGo-kelime-ice-cream.svg",
+      "sourceSha256": "f5bcb225b9624679fa920d33bc08aefbb712d995edace65a21bfa03e70479bb1",
+      "sha256": "401097854a59eab1388d09ea0c68270f83cf85f3977405bace9740b1f01d30b2",
+      "bytes": 21238,
+      "work": "drawn at 720 × 961, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/word/key.svg",
+      "source": "site/kit/cizim/kelime/svg/TofyGo-kelime-key.svg",
+      "sourceSha256": "42f9a440bc63d4e33aef57047174ab2050cc9518d5c7583ad2d7c735af9d0b18",
+      "sha256": "db008433f162f45664709724164410cb4c1fa2b0cf928c53e93e10b844041edf",
+      "bytes": 2781,
+      "gzip": 1362,
+      "work": "simplified: 1290 → 143 segments",
+      "difference": {
+        "width": 900,
+        "changed": 0.001569,
+        "lost": 0,
+        "mean": 0.111
+      }
+    },
+    {
+      "file": "assets/native/word/key@3x.webp",
+      "source": "site/kit/cizim/kelime/svg/TofyGo-kelime-key.svg",
+      "sourceSha256": "42f9a440bc63d4e33aef57047174ab2050cc9518d5c7583ad2d7c735af9d0b18",
+      "sha256": "76145e79885b2622d6ecd780883196268711c993d32bd444b27fcca5824266cb",
+      "bytes": 19614,
+      "work": "drawn at 720 × 766, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/word/lamp.svg",
+      "source": "site/kit/cizim/kelime/svg/TofyGo-kelime-lamp.svg",
+      "sourceSha256": "ac514547d8d5722dc407d98c1b9fed83fb29e3f0be51a404818724cb95b6bf77",
+      "sha256": "6da96ef1d9b2e442c58c62e944526ecfb1d4a768747055c5916be3f17ba4c190",
+      "bytes": 2543,
+      "gzip": 1244,
+      "work": "simplified: 1148 → 136 segments",
+      "difference": {
+        "width": 900,
+        "changed": 0.002544,
+        "lost": 0,
+        "mean": 0.169
+      }
+    },
+    {
+      "file": "assets/native/word/lamp@3x.webp",
+      "source": "site/kit/cizim/kelime/svg/TofyGo-kelime-lamp.svg",
+      "sourceSha256": "ac514547d8d5722dc407d98c1b9fed83fb29e3f0be51a404818724cb95b6bf77",
+      "sha256": "352482ed1fb0a361035725ad003066a701fa1f84d0e5b250d16796d12543d591",
+      "bytes": 31294,
+      "work": "drawn at 720 × 1675, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/word/letter.svg",
+      "source": "site/kit/cizim/kelime/svg/TofyGo-kelime-letter.svg",
+      "sourceSha256": "fea123e01c9bbd668740a40036be1608c47beb4be78bf5ec135f38e4e0f62e08",
+      "sha256": "0d38dd8f725ff91f25b5c1c72a54fc845555501916399a9a20e1685aff3d3abb",
+      "bytes": 2803,
+      "gzip": 1309,
+      "work": "simplified: 1421 → 141 segments",
+      "difference": {
+        "width": 900,
+        "changed": 0.001126,
+        "lost": 0,
+        "mean": 0.095
+      }
+    },
+    {
+      "file": "assets/native/word/letter@3x.webp",
+      "source": "site/kit/cizim/kelime/svg/TofyGo-kelime-letter.svg",
+      "sourceSha256": "fea123e01c9bbd668740a40036be1608c47beb4be78bf5ec135f38e4e0f62e08",
+      "sha256": "253c81ed013cbd144a234a62ae47d036eacb0fdb29defe5630a16c3a4003763b",
+      "bytes": 16806,
+      "work": "drawn at 720 × 700, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/word/map.svg",
+      "source": "site/kit/cizim/kelime/svg/TofyGo-kelime-map.svg",
+      "sourceSha256": "35ae441151cbaff7ae7d88f6b99ef90ab7076d322c5a89eaec5eb678daed6294",
+      "sha256": "cff79251a791953f4be701fc9aec202b250514161f5ef21a54e17b655abb861f",
+      "bytes": 4349,
+      "gzip": 2051,
+      "work": "simplified: 2238 → 234 segments",
+      "difference": {
+        "width": 900,
+        "changed": 0.003201,
+        "lost": 0,
+        "mean": 0.205
+      }
+    },
+    {
+      "file": "assets/native/word/map@3x.webp",
+      "source": "site/kit/cizim/kelime/svg/TofyGo-kelime-map.svg",
+      "sourceSha256": "35ae441151cbaff7ae7d88f6b99ef90ab7076d322c5a89eaec5eb678daed6294",
+      "sha256": "38f8e2dd7671176131f1eb3e2d6c1742ee7ae4bb8b08855cc04d1655f96fa13b",
+      "bytes": 21988,
+      "work": "drawn at 720 × 600, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/word/orange.svg",
+      "source": "site/kit/cizim/kelime/svg/TofyGo-kelime-orange.svg",
+      "sourceSha256": "9b8db63aedfd12372a94863449e663f94ca9d6b06570c3bd54fde23252d24b5d",
+      "sha256": "8b13e0d9607a43f520c52e6ce64e4bf2e2a52a0f229ad27e3d2eb671e2211157",
+      "bytes": 3216,
+      "gzip": 1561,
+      "work": "simplified: 1488 → 165 segments",
+      "difference": {
+        "width": 900,
+        "changed": 0.003056,
+        "lost": 0,
+        "mean": 0.157
+      }
+    },
+    {
+      "file": "assets/native/word/orange@3x.webp",
+      "source": "site/kit/cizim/kelime/svg/TofyGo-kelime-orange.svg",
+      "sourceSha256": "9b8db63aedfd12372a94863449e663f94ca9d6b06570c3bd54fde23252d24b5d",
+      "sha256": "f733fc895dd98e7fb906dceaf63485a2ebd14777291e077950f42bce2bfa33d3",
+      "bytes": 21198,
+      "work": "drawn at 720 × 658, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/word/suitcase.svg",
+      "source": "site/kit/cizim/kelime/svg/TofyGo-kelime-suitcase.svg",
+      "sourceSha256": "6e13a113fcd854ede3ba8bf27ab37fce0037bda86c27c0f694eab582a8deeb14",
+      "sha256": "afd4cc60b050526414d71666c116f327d89fab8e343cff4c3de0415c9cdaee54",
+      "bytes": 3085,
+      "gzip": 1471,
+      "work": "simplified: 1674 → 162 segments",
+      "difference": {
+        "width": 900,
+        "changed": 0.002096,
+        "lost": 0,
+        "mean": 0.122
+      }
+    },
+    {
+      "file": "assets/native/word/suitcase@3x.webp",
+      "source": "site/kit/cizim/kelime/svg/TofyGo-kelime-suitcase.svg",
+      "sourceSha256": "6e13a113fcd854ede3ba8bf27ab37fce0037bda86c27c0f694eab582a8deeb14",
+      "sha256": "2caa59c6edb99924ab928d0738debc33471043369009c6099f2df44ffd294670",
+      "bytes": 19556,
+      "work": "drawn at 720 × 709, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/word/tea.svg",
+      "source": "site/kit/cizim/kelime/svg/TofyGo-kelime-tea.svg",
+      "sourceSha256": "c832ceee295b314dcb38b9d1c0ec9e5d5c991fe85b7da4fccaf800fb3248c366",
+      "sha256": "937b16226350db2947238888d47ba2c5c006bfc1bf8d27a030c7566e2d3756d4",
+      "bytes": 3424,
+      "gzip": 1636,
+      "work": "simplified: 1570 → 176 segments",
+      "difference": {
+        "width": 900,
+        "changed": 0.001886,
+        "lost": 0,
+        "mean": 0.135
+      }
+    },
+    {
+      "file": "assets/native/word/tea@3x.webp",
+      "source": "site/kit/cizim/kelime/svg/TofyGo-kelime-tea.svg",
+      "sourceSha256": "c832ceee295b314dcb38b9d1c0ec9e5d5c991fe85b7da4fccaf800fb3248c366",
+      "sha256": "ba7122593e0ee72a2c9e62ffb47e8f8dbdd547e1a47013739e0301b953283177",
+      "bytes": 20228,
+      "work": "drawn at 720 × 737, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/word/ticket.svg",
+      "source": "site/kit/cizim/kelime/svg/TofyGo-kelime-ticket.svg",
+      "sourceSha256": "4aeab7aaaab6319328fe3581794661359feeddab8edfe11ab2b49a8637c54ecb",
+      "sha256": "6ce73b40c193fbe819f7001120c3daba79f0e7967a308e97aca664f664af5859",
+      "bytes": 2221,
+      "gzip": 1117,
+      "work": "simplified: 1438 → 126 segments",
+      "difference": {
+        "width": 900,
+        "changed": 0.002408,
+        "lost": 0,
+        "mean": 0.146
+      }
+    },
+    {
+      "file": "assets/native/word/ticket@3x.webp",
+      "source": "site/kit/cizim/kelime/svg/TofyGo-kelime-ticket.svg",
+      "sourceSha256": "4aeab7aaaab6319328fe3581794661359feeddab8edfe11ab2b49a8637c54ecb",
+      "sha256": "9853f881caa7807bfa76c06711ee045438416d3d853097c3a1c22818c7b19457",
+      "bytes": 14910,
+      "work": "drawn at 720 × 535, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/word/umbrella.svg",
+      "source": "site/kit/cizim/kelime/svg/TofyGo-kelime-umbrella.svg",
+      "sourceSha256": "73c5378a13922a37aab4ce103aecea5d942041a14fda087c5496b83a8d25ff44",
+      "sha256": "dbbc6697ac681c4cf78a2d5766caeb0a949dc56c028356559246fe417afe0ed5",
+      "bytes": 2820,
+      "gzip": 1349,
+      "work": "simplified: 1386 → 138 segments",
+      "difference": {
+        "width": 900,
+        "changed": 0.002052,
+        "lost": 0,
+        "mean": 0.132
+      }
+    },
+    {
+      "file": "assets/native/word/umbrella@3x.webp",
+      "source": "site/kit/cizim/kelime/svg/TofyGo-kelime-umbrella.svg",
+      "sourceSha256": "73c5378a13922a37aab4ce103aecea5d942041a14fda087c5496b83a8d25ff44",
+      "sha256": "3d9dee895786cb7f6bc59382067065ec35d87880c40de6126ebd8607b68c73b8",
+      "bytes": 18390,
+      "work": "drawn at 720 × 753, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/neighbour/child-on-bicycle.svg",
+      "source": "site/kit/cizim/komsu/svg/TofyGo-komsu-bisikletli-cocuk.svg",
+      "sourceSha256": "1af0aa42b3a9c8eb902dba70539fee79c28abe78b0de927170e9e4d20f8397cf",
+      "sha256": "088d6dfb4acb490f5fcc0702061f6c9dbd8df82decca8c94047349d9d52e2ac7",
+      "bytes": 9605,
+      "gzip": 4359,
+      "work": "simplified: 3699 → 540 segments",
+      "difference": {
+        "width": 900,
+        "changed": 0.003381,
+        "lost": 0,
+        "mean": 0.284
+      }
+    },
+    {
+      "file": "assets/native/neighbour/child-on-bicycle@3x.webp",
+      "source": "site/kit/cizim/komsu/svg/TofyGo-komsu-bisikletli-cocuk.svg",
+      "sourceSha256": "1af0aa42b3a9c8eb902dba70539fee79c28abe78b0de927170e9e4d20f8397cf",
+      "sha256": "e07e61d753b00d8dcd9e1f24b54dea832de2b4ab835d7a91215ff502094609c4",
+      "bytes": 32138,
+      "work": "drawn at 720 × 854, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/neighbour/father-and-child.svg",
+      "source": "site/kit/cizim/komsu/svg/TofyGo-komsu-baba-ve-cocuk.svg",
+      "sourceSha256": "ba21c9593f401dee770f30d160e5f8cbadbeb0d660b3fbeccf180e1a3bd8fbd1",
+      "sha256": "6f9a6ceeb66dcd3f2bc3381ded592f2b4efca6c75c3a7e4c8aa29df2dc20bc44",
+      "bytes": 9610,
+      "gzip": 4350,
+      "work": "simplified: 3218 → 545 segments",
+      "difference": {
+        "width": 900,
+        "changed": 0.003565,
+        "lost": 0.000004,
+        "mean": 0.254
+      }
+    },
+    {
+      "file": "assets/native/neighbour/father-and-child@3x.webp",
+      "source": "site/kit/cizim/komsu/svg/TofyGo-komsu-baba-ve-cocuk.svg",
+      "sourceSha256": "ba21c9593f401dee770f30d160e5f8cbadbeb0d660b3fbeccf180e1a3bd8fbd1",
+      "sha256": "cdc3b9026bc3df97fbcb9eada20554115a6564f5f939c9c1101a28f0f8209ea2",
+      "bytes": 47762,
+      "work": "drawn at 720 × 1624, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/neighbour/girl-with-umbrella.svg",
+      "source": "site/kit/cizim/komsu/svg/TofyGo-komsu-semsiyeli-kiz.svg",
+      "sourceSha256": "2b381353fa905344a0fd440adb2f99c47743449fc2ca20558865260896d467c7",
+      "sha256": "ea912f88cf49cb149add142b965113d5ccf336aaa4ef8019bf9bafe5f0fda9eb",
+      "bytes": 11614,
+      "gzip": 5152,
+      "work": "simplified: 4010 → 648 segments",
+      "difference": {
+        "width": 900,
+        "changed": 0.003086,
+        "lost": 0,
+        "mean": 0.258
+      }
+    },
+    {
+      "file": "assets/native/neighbour/girl-with-umbrella@3x.webp",
+      "source": "site/kit/cizim/komsu/svg/TofyGo-komsu-semsiyeli-kiz.svg",
+      "sourceSha256": "2b381353fa905344a0fd440adb2f99c47743449fc2ca20558865260896d467c7",
+      "sha256": "5df409b435166e961a78218cbdf3ae9a024a32f82003309aa3c53dce71143ee5",
+      "bytes": 39074,
+      "work": "drawn at 720 × 1032, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/neighbour/grandfather-reading.svg",
+      "source": "site/kit/cizim/komsu/svg/TofyGo-komsu-kitap-okuyan-dede.svg",
+      "sourceSha256": "9339d66b17cd08963b88a237c94541c09d15b73860fb8c02087ddf82796ccb1b",
+      "sha256": "f80922f3931324015ab7d205e1fed9fbc8e31d4de27bd975285498c9248c4170",
+      "bytes": 10748,
+      "gzip": 4909,
+      "work": "simplified: 3981 → 636 segments",
+      "difference": {
+        "width": 900,
+        "changed": 0.002438,
+        "lost": 0,
+        "mean": 0.222
+      }
+    },
+    {
+      "file": "assets/native/neighbour/grandfather-reading@3x.webp",
+      "source": "site/kit/cizim/komsu/svg/TofyGo-komsu-kitap-okuyan-dede.svg",
+      "sourceSha256": "9339d66b17cd08963b88a237c94541c09d15b73860fb8c02087ddf82796ccb1b",
+      "sha256": "92ecfbba0aeeb344625bf5b18ac8812dd5ec3edbc6aafc0225151fc247d4c1f5",
+      "bytes": 27700,
+      "work": "drawn at 720 × 847, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/neighbour/grandmother-with-flowers.svg",
+      "source": "site/kit/cizim/komsu/svg/TofyGo-komsu-cicek-sulayan-nine.svg",
+      "sourceSha256": "5737f21f9fc85930215cf6a2291b95e07df83244825a618486709c6346909387",
+      "sha256": "4bb787bc7e30125c70ec87599800c451105908da9a49883f3a899160a525ead0",
+      "bytes": 10538,
+      "gzip": 4681,
+      "work": "simplified: 3624 → 589 segments",
+      "difference": {
+        "width": 900,
+        "changed": 0.002012,
+        "lost": 0.000002,
+        "mean": 0.182
+      }
+    },
+    {
+      "file": "assets/native/neighbour/grandmother-with-flowers@3x.webp",
+      "source": "site/kit/cizim/komsu/svg/TofyGo-komsu-cicek-sulayan-nine.svg",
+      "sourceSha256": "5737f21f9fc85930215cf6a2291b95e07df83244825a618486709c6346909387",
+      "sha256": "35c585e8ad9adfefb977e87fff7150f8c6aedad80239bcc761c7bfab64cf99df",
+      "bytes": 31246,
+      "work": "drawn at 720 × 987, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/neighbour/teen-with-ball.svg",
+      "source": "site/kit/cizim/komsu/svg/TofyGo-komsu-basketbolcu-genc.svg",
+      "sourceSha256": "c8657e5ae4e36da1d807fafc550ac1dfb46aa705ca866a1efdbd47caca633f10",
+      "sha256": "26f0c9b259480282f7d6398fefff65e2f43467c5f29090820d00b1bdfa68ebe5",
+      "bytes": 10615,
+      "gzip": 4737,
+      "work": "simplified: 3481 → 605 segments",
+      "difference": {
+        "width": 900,
+        "changed": 0.003543,
+        "lost": 0.000005,
+        "mean": 0.262
+      }
+    },
+    {
+      "file": "assets/native/neighbour/teen-with-ball@3x.webp",
+      "source": "site/kit/cizim/komsu/svg/TofyGo-komsu-basketbolcu-genc.svg",
+      "sourceSha256": "c8657e5ae4e36da1d807fafc550ac1dfb46aa705ca866a1efdbd47caca633f10",
+      "sha256": "356e26123235b255fa16ab0db526be0be1fcaff06ed2a22c948cdb88b0f14b42",
+      "bytes": 46924,
+      "work": "drawn at 720 × 1462, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/neighbour/woman-at-market.svg",
+      "source": "site/kit/cizim/komsu/svg/TofyGo-komsu-pazardaki-kadin.svg",
+      "sourceSha256": "1ce518c069c5ca0fbdc053965c7010539f2fde96a10cec2ff17a804c9dbe7454",
+      "sha256": "691cdf29f5133a79bad7c9680c842116d4ac64cc185ce737478906a3c68f5ae1",
+      "bytes": 11933,
+      "gzip": 5319,
+      "work": "simplified: 3899 → 674 segments",
+      "difference": {
+        "width": 900,
+        "changed": 0.003593,
+        "lost": 0.000008,
+        "mean": 0.25
+      }
+    },
+    {
+      "file": "assets/native/neighbour/woman-at-market@3x.webp",
+      "source": "site/kit/cizim/komsu/svg/TofyGo-komsu-pazardaki-kadin.svg",
+      "sourceSha256": "1ce518c069c5ca0fbdc053965c7010539f2fde96a10cec2ff17a804c9dbe7454",
+      "sha256": "c459d30db79f153b5f83222223c4e84f2873485087201239013147876f32867e",
+      "bytes": 47892,
+      "work": "drawn at 720 × 1384, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/neighbour/woman-with-bread.svg",
+      "source": "site/kit/cizim/komsu/svg/TofyGo-komsu-ekmek-alan-kadin.svg",
+      "sourceSha256": "1a8a4efb2afa22db4d3d056e9619acb1f903809af186911477920cc876690ad1",
+      "sha256": "dbcd7a7c4213c7f58c19ba912295e94f0c5fc62a303782788c01479de0c506de",
+      "bytes": 7905,
+      "gzip": 3564,
+      "work": "simplified: 2744 → 446 segments",
+      "difference": {
+        "width": 900,
+        "changed": 0.00335,
+        "lost": 0.000002,
+        "mean": 0.232
+      }
+    },
+    {
+      "file": "assets/native/neighbour/woman-with-bread@3x.webp",
+      "source": "site/kit/cizim/komsu/svg/TofyGo-komsu-ekmek-alan-kadin.svg",
+      "sourceSha256": "1a8a4efb2afa22db4d3d056e9619acb1f903809af186911477920cc876690ad1",
+      "sha256": "af29acf10696bda5ccde6a0cde7516b74c5bdc6bd666a2695ba5e54db7120f70",
+      "bytes": 39478,
+      "work": "drawn at 720 × 1403, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/pattern/day.svg",
+      "source": "site/kit/iz/TofyGo-desen-gunduz.svg",
+      "sourceSha256": "51901ca86ae09895fae739610cfd2931e6bff3110e55a660bfc819a099f7e6fb",
+      "sha256": "2c9e5c30294e0eb6fd907bf7c1d59a0c176dc5ef230c914d2859de2eb46d9094",
+      "bytes": 15875,
+      "gzip": 789,
+      "work": "minified",
+      "difference": {
+        "width": 704,
+        "changed": 0,
+        "lost": 0,
+        "mean": 0.002
+      }
+    },
+    {
+      "file": "assets/native/pattern/day@3x.webp",
+      "source": "site/kit/iz/TofyGo-desen-gunduz.svg",
+      "sourceSha256": "51901ca86ae09895fae739610cfd2931e6bff3110e55a660bfc819a099f7e6fb",
+      "sha256": "54ef0477fa6619a391365b3e9929c614505291138decf187d553973002a36c08",
+      "bytes": 58126,
+      "work": "drawn at 1056 × 828, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/pattern/night.svg",
+      "source": "site/kit/iz/TofyGo-desen-gece.svg",
+      "sourceSha256": "9b043d2e821f5b1bfb1b4b1ea942d9c60b02c8581f7b2904d3684062bf8a0f3b",
+      "sha256": "c185d280fb71ea11bbaf794d5f10b67ae55133e3cce8c8a17b222ae745d3fc65",
+      "bytes": 15875,
+      "gzip": 787,
+      "work": "minified",
+      "difference": {
+        "width": 704,
+        "changed": 0.000003,
+        "lost": 0,
+        "mean": 0.003
+      }
+    },
+    {
+      "file": "assets/native/pattern/night@3x.webp",
+      "source": "site/kit/iz/TofyGo-desen-gece.svg",
+      "sourceSha256": "9b043d2e821f5b1bfb1b4b1ea942d9c60b02c8581f7b2904d3684062bf8a0f3b",
+      "sha256": "b77a559b61fe1331462540d2d6f25fce5ac741460fa11fb3ccddcd7a7e2f2d2d",
+      "bytes": 60056,
+      "work": "drawn at 1056 × 828, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/arrow/straight.svg",
+      "source": "site/kit/ogretim/TofyGo-ogretim-ok-duz.svg",
+      "sourceSha256": "708a86f5a0a95f1c79ff7ec2f02e44aface15b173e882956803e49fc67696796",
+      "sha256": "0fdfdf2c1d52f5e9e8668ff90d219fc9fb373af195746eefcf4ca0c9480b193c",
+      "bytes": 486,
+      "gzip": 214,
+      "work": "minified",
+      "difference": {
+        "width": 800,
+        "changed": 0,
+        "lost": 0,
+        "mean": 0
+      }
+    },
+    {
+      "file": "assets/arrow/curved.svg",
+      "source": "site/kit/ogretim/TofyGo-ogretim-ok-kavisli.svg",
+      "sourceSha256": "95a4f14b8f3366f6544f51c34ca96cd62edb53d2efad76c9b9e582d673ea20c5",
+      "sha256": "02abd64672b143e2af747ef1a46af736da6b46da3fcfbd86d40e7e2c4bd03d94",
+      "bytes": 528,
+      "gzip": 230,
+      "work": "minified",
+      "difference": {
+        "width": 800,
+        "changed": 0,
+        "lost": 0,
+        "mean": 0
+      }
+    },
+    {
+      "file": "assets/arrow/short.svg",
+      "source": "site/kit/ogretim/TofyGo-ogretim-ok-kisa.svg",
+      "sourceSha256": "38622ab7b7fb642f8914929c32933958616fd87d7fc9196584c6389a6bb8d790",
+      "sha256": "a93a87e7d1ac50fe8e57d8f88209e259e87db3cd91f27b51994836de0af41fe6",
+      "bytes": 486,
+      "gzip": 215,
+      "work": "minified",
+      "difference": {
+        "width": 800,
+        "changed": 0,
+        "lost": 0,
+        "mean": 0
+      }
+    },
+    {
+      "file": "assets/paw-window/empty.webp",
+      "source": "site/kit/iz/TofyGo-pencere-bos.png",
+      "sourceSha256": "4b8764d58d6cd000f3f7dc19e543844333006c8be6129d84bce29afafcd935aa",
+      "sha256": "feeee06491fa7fdcf8ca272668b22237df4dbae10885726a47b3dff61aef67ad",
+      "bytes": 86748,
+      "work": "resized to 1200 × 1010, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/paw-window/tofy.webp",
+      "source": "site/kit/iz/TofyGo-pencere-tofy.png",
+      "sourceSha256": "d2b5ab0c9a79cc866d30ff2109fff4fbfa5382178578a91f82ed1ed2b47baa2e",
+      "sha256": "a3f11bf4e863b0a420ce12fef5b8dbf639f2f108ced0555d6b644d267bcb1404",
+      "bytes": 110412,
+      "work": "resized to 1200 × 1010, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/paw-window/tofy-light-pad.webp",
+      "source": "site/kit/iz/TofyGo-pencere-tofy-acik-yastik.png",
+      "sourceSha256": "b9e62874b6b1f2702123d1d6569563fe65b932b15e37b81cf3afaeccecfa4612",
+      "sha256": "2ee395b5786838da89970ff0905a99ce573b68f0ae07fcdfa7b5e592fdfdfa05",
+      "bytes": 110194,
+      "work": "resized to 1200 × 1010, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/teaching/ant-nest.webp",
+      "source": "site/kit/ogretim/TofyGo-ogretim-karinca-yuvasi.jpg",
+      "sourceSha256": "1a172170720c87cddd4bc8ec7540409fc6bcf75c255ffa98608f601b9b21399b",
+      "sha256": "691dc34f5d2914cad82fa4363c03345e7052edd1199172f9f03fe8e0aea8c09e",
+      "bytes": 50164,
+      "work": "resized to 1200 × 900, WebP, quality 86"
+    },
+    {
+      "file": "assets/teaching/greenhouse.webp",
+      "source": "site/kit/ogretim/TofyGo-ogretim-botanik-bahcesi.jpg",
+      "sourceSha256": "32cbc5d1bb551bbfcfb8711a240fa3155056970ac0435a8f9f2f531489daba09",
+      "sha256": "118b003efff0766149733abaca702feb859c24444fda50c3852d76a8f04c7cb0",
+      "bytes": 63122,
+      "work": "resized to 1200 × 900, WebP, quality 86"
+    },
+    {
+      "file": "assets/teaching/museum.webp",
+      "source": "site/kit/ogretim/TofyGo-ogretim-louvre.jpg",
+      "sourceSha256": "735e97337ab105e3dacbd970fba72201c374cd9a120e17730ee9b8e75a8dbcda",
+      "sha256": "c0640b934e534ef1134dbcf240fd08457050525af0ffe01bc72d6286ae672424",
+      "bytes": 41618,
+      "work": "resized to 1200 × 900, WebP, quality 86"
+    },
+    {
+      "file": "assets/teaching/station.webp",
+      "source": "site/kit/ogretim/TofyGo-ogretim-tren-istasyonu.jpg",
+      "sourceSha256": "c6145e6b826f878a991ea67ef65e44e5f9cd74065f2fa377f310b17c52a4aa52",
+      "sha256": "6afe30862997971cd5ff4d09449142f45fc7d6790509a2701756cf433f07903b",
+      "bytes": 63408,
+      "work": "resized to 1200 × 900, WebP, quality 86"
+    },
+    {
+      "file": "assets/teaching/telescope.webp",
+      "source": "site/kit/ogretim/TofyGo-ogretim-gece-teleskop.jpg",
+      "sourceSha256": "89a282bd1ad32f6f0b96eff754125a3c4f15a4c4c5b7688db76ecf32fd26c6ee",
+      "sha256": "c5f280a49f3ddd9043ac8abfab94153a1aec52a6be7cf3ee83f430458a573932",
+      "bytes": 48182,
+      "work": "resized to 1200 × 900, WebP, quality 86"
+    },
+    {
+      "file": "assets/teaching/lake-van-1.webp",
+      "source": "site/kit/ogretim/TofyGo-ogretim-van-golu-1.jpg",
+      "sourceSha256": "2f1681ccfc1af8256fb20b7d57a1e6e63d64949e85edf5e93fd026fab2ab3213",
+      "sha256": "ba76a728f68c4712ef6b902a4374cd5ae450a40b8fddb7813e33a9a4195aeeec",
+      "bytes": 41312,
+      "work": "resized to 1200 × 900, WebP, quality 86"
+    },
+    {
+      "file": "assets/teaching/lake-van-2.webp",
+      "source": "site/kit/ogretim/TofyGo-ogretim-van-golu-2.jpg",
+      "sourceSha256": "74ebf5a8eb7f60306eaf7a3c451069d5a1eddc5bb256f394b271cfa6d42f06bd",
+      "sha256": "525272bf5960bf82dc1dfb57de792c4ef0613ca2e3f94b0309711e19d7f7f924",
+      "bytes": 51352,
+      "work": "resized to 1200 × 900, WebP, quality 86"
+    },
+    {
+      "file": "assets/teaching/lake-van-3.webp",
+      "source": "site/kit/ogretim/TofyGo-ogretim-van-golu-3.jpg",
+      "sourceSha256": "a03d8e0a79c1b2019604cba8c294d13bd2f3fd5c1ca30ec6856828eea975aeee",
+      "sha256": "08894f0e37af98847d140defa935cb45321ef0bbe666e22e525a3f45948624f3",
+      "bytes": 45406,
+      "work": "resized to 1200 × 900, WebP, quality 86"
+    },
+    {
+      "file": "assets/teaching/lake-van-4.webp",
+      "source": "site/kit/ogretim/TofyGo-ogretim-van-golu-4.jpg",
+      "sourceSha256": "ac24703d3eaecc635a046e75a937b0fb80b38c4bfb5dc5f87972512a151b5123",
+      "sha256": "30ad18cf7a94447d16b1f875fd66551b9df103b91e71b7a3c6418635b1892e10",
+      "bytes": 40834,
+      "work": "resized to 1200 × 900, WebP, quality 86"
+    },
+    {
+      "file": "assets/app-icon/ios-1024.png",
+      "source": "site/kit/uygulama-ikonu/TofyGo-ikon-ios-1024.png",
+      "sourceSha256": "5ae0ff018d4da15d0e36f3555d1c083570456d78addde4bfbd0c40bade4f81e5",
+      "sha256": "5ae0ff018d4da15d0e36f3555d1c083570456d78addde4bfbd0c40bade4f81e5",
+      "bytes": 138564,
+      "work": "copied"
+    },
+    {
+      "file": "assets/app-icon/ios-dark-1024.png",
+      "source": "site/kit/uygulama-ikonu/TofyGo-ikon-ios-koyu-1024.png",
+      "sourceSha256": "9fa020091d315cbf4c5a890ad191eb596389be28e1b8002fc374b24bbb33ab6b",
+      "sha256": "9fa020091d315cbf4c5a890ad191eb596389be28e1b8002fc374b24bbb33ab6b",
+      "bytes": 83133,
+      "work": "copied"
+    },
+    {
+      "file": "assets/app-icon/ios-tinted-1024.png",
+      "source": "site/kit/uygulama-ikonu/TofyGo-ikon-ios-renkli-1024.png",
+      "sourceSha256": "9aedc2438a61fc831909bac3debb7cce7a54d542b1bb098ddad6305f3662386a",
+      "sha256": "9aedc2438a61fc831909bac3debb7cce7a54d542b1bb098ddad6305f3662386a",
+      "bytes": 74611,
+      "work": "copied"
+    },
+    {
+      "file": "assets/app-icon/android-foreground-432.png",
+      "source": "site/kit/uygulama-ikonu/TofyGo-ikon-android-on-katman-432.png",
+      "sourceSha256": "962362c45d61a24af2567678f5b71b4d9372c4f56e5de8064e1dd91537bdcd4c",
+      "sha256": "962362c45d61a24af2567678f5b71b4d9372c4f56e5de8064e1dd91537bdcd4c",
+      "bytes": 46034,
+      "work": "copied"
+    },
+    {
+      "file": "assets/app-icon/android-background-432.png",
+      "source": "site/kit/uygulama-ikonu/TofyGo-ikon-android-arka-katman-432.png",
+      "sourceSha256": "c706ad8a45b29050f33ce2129196824936c7c5a4e1128b561c54642ec104d0af",
+      "sha256": "c706ad8a45b29050f33ce2129196824936c7c5a4e1128b561c54642ec104d0af",
+      "bytes": 1400,
+      "work": "copied"
+    },
+    {
+      "file": "assets/app-icon/android-monochrome-432.png",
+      "source": "site/kit/uygulama-ikonu/TofyGo-ikon-android-tek-renk-432.png",
+      "sourceSha256": "435eca8f82765eaf75c7770223ce79ba0a71b9e49d505ecaf168c7befc7641ec",
+      "sha256": "435eca8f82765eaf75c7770223ce79ba0a71b9e49d505ecaf168c7befc7641ec",
+      "bytes": 17321,
+      "work": "copied"
+    },
+    {
+      "file": "assets/app-icon/google-play-512.png",
+      "source": "site/kit/uygulama-ikonu/TofyGo-ikon-google-play-512.png",
+      "sourceSha256": "2996f0ccffe432cf80418d4199c65da03ff0eab9bacb0392950f16b47ae4c58a",
+      "sha256": "2996f0ccffe432cf80418d4199c65da03ff0eab9bacb0392950f16b47ae4c58a",
+      "bytes": 67526,
+      "work": "copied"
+    },
+    {
+      "file": "assets/app-icon/favicon.svg",
+      "source": "site/kit/favicon/favicon.svg",
+      "sourceSha256": "bdba93ee7baab2a799f7f33e26c3a97211182101cf3eed576ea45c75b349d3d6",
+      "sha256": "bdba93ee7baab2a799f7f33e26c3a97211182101cf3eed576ea45c75b349d3d6",
+      "bytes": 616,
+      "gzip": 334,
+      "work": "copied"
+    },
+    {
+      "file": "assets/app-icon/favicon.ico",
+      "source": "site/kit/favicon/favicon.ico",
+      "sourceSha256": "d59c23035b05256d198e16cfcbf12728beab137e3c747eacf6295607ac64d781",
+      "sha256": "d59c23035b05256d198e16cfcbf12728beab137e3c747eacf6295607ac64d781",
+      "bytes": 3202,
+      "work": "copied"
+    },
+    {
+      "file": "assets/app-icon/apple-touch-icon.png",
+      "source": "site/kit/favicon/apple-touch-icon.png",
+      "sourceSha256": "9480fa540ae2dbb314dfbdbbf4c28cc5ccbd29c63e009201d8b4fe502b016db7",
+      "sha256": "9480fa540ae2dbb314dfbdbbf4c28cc5ccbd29c63e009201d8b4fe502b016db7",
+      "bytes": 12652,
+      "work": "copied"
+    },
+    {
+      "file": "assets/app-icon/icon-192.png",
+      "source": "site/kit/favicon/icon-192.png",
+      "sourceSha256": "10f2e766c9e359e1be9d7fda93e208bcc47570df0ac0ad0d82c8c99fc6d1d981",
+      "sha256": "10f2e766c9e359e1be9d7fda93e208bcc47570df0ac0ad0d82c8c99fc6d1d981",
+      "bytes": 13638,
+      "work": "copied"
+    },
+    {
+      "file": "assets/app-icon/icon-512.png",
+      "source": "site/kit/favicon/icon-512.png",
+      "sourceSha256": "92c31ffb94fd2b1223a6bc69b8705ff33470eaba2cc1180e29a0a9f963ccfb2f",
+      "sha256": "92c31ffb94fd2b1223a6bc69b8705ff33470eaba2cc1180e29a0a9f963ccfb2f",
+      "bytes": 38588,
+      "work": "copied"
+    },
+    {
+      "file": "assets/app-icon/icon-maskable-192.png",
+      "source": "site/kit/favicon/icon-maskable-192.png",
+      "sourceSha256": "619c8a8601110a422bc5d1eb2471cd09c6f38f2849b6ee4f6c4a54f44831b3fe",
+      "sha256": "619c8a8601110a422bc5d1eb2471cd09c6f38f2849b6ee4f6c4a54f44831b3fe",
+      "bytes": 10687,
+      "work": "copied"
+    },
+    {
+      "file": "assets/app-icon/icon-maskable-512.png",
+      "source": "site/kit/favicon/icon-maskable-512.png",
+      "sourceSha256": "a1b5263d0770582449807296b36e606b1f8873c155672fb3a37e74f6431b687c",
+      "sha256": "a1b5263d0770582449807296b36e606b1f8873c155672fb3a37e74f6431b687c",
+      "bytes": 30732,
+      "work": "copied"
+    },
+    {
+      "file": "assets/font/Baloo2-Bold.woff2",
+      "source": "site/kit/font/ttf/Baloo2-Bold.ttf",
+      "sourceSha256": "efb01c9c002ef85ffdc00b18b0f966f1e598154cdb835efbe46f82abd4137116",
+      "sha256": "ad7180ff1d529651ff9afc724e4122ffb187b9315750d05c13acc493b4660a9f",
+      "bytes": 19780,
+      "work": "subset: English, Turkish, Western Europe"
+    },
+    {
+      "file": "assets/font/Baloo2-Bold-ext.woff2",
+      "source": "site/kit/font/ttf/Baloo2-Bold.ttf",
+      "sourceSha256": "efb01c9c002ef85ffdc00b18b0f966f1e598154cdb835efbe46f82abd4137116",
+      "sha256": "3006595f1b2f02a47637b3aef5dfae75b0c2060fb97e3823798b3f071abdcea2",
+      "bytes": 7476,
+      "work": "subset: other Latin letters"
+    },
+    {
+      "file": "assets/font/native/Baloo2-Bold.ttf",
+      "source": "site/kit/font/ttf/Baloo2-Bold.ttf",
+      "sourceSha256": "efb01c9c002ef85ffdc00b18b0f966f1e598154cdb835efbe46f82abd4137116",
+      "sha256": "b86691c50ec89a6844580f5477778f073151be4591589258a4d3f02963b33d10",
+      "bytes": 101288,
+      "work": "subset: all Latin letters"
+    },
+    {
+      "file": "assets/font/AtkinsonNext-Regular.woff2",
+      "source": "site/kit/font/ttf/AtkinsonHyperlegibleNext-Regular.ttf",
+      "sourceSha256": "45a1e0d40ad3df31c8d856a70a0b7f7b2a9ef42649909c00068a2edfc609ff2e",
+      "sha256": "da9d0b5869b61b7b8bb6742fe78226490f02719389ffd19b80eb22310181b40e",
+      "bytes": 11452,
+      "work": "subset: English, Turkish, Western Europe"
+    },
+    {
+      "file": "assets/font/AtkinsonNext-Regular-ext.woff2",
+      "source": "site/kit/font/ttf/AtkinsonHyperlegibleNext-Regular.ttf",
+      "sourceSha256": "45a1e0d40ad3df31c8d856a70a0b7f7b2a9ef42649909c00068a2edfc609ff2e",
+      "sha256": "ad8e421259b199fe3469be2ede1ad60b44130b8795a2e7cad83533c29e656a82",
+      "bytes": 5092,
+      "work": "subset: other Latin letters"
+    },
+    {
+      "file": "assets/font/native/AtkinsonNext-Regular.ttf",
+      "source": "site/kit/font/ttf/AtkinsonHyperlegibleNext-Regular.ttf",
+      "sourceSha256": "45a1e0d40ad3df31c8d856a70a0b7f7b2a9ef42649909c00068a2edfc609ff2e",
+      "sha256": "f6f4e643d26bb8c7c81e9613b1ed4ca01e16834feda3a5a9001285ad85ec60dc",
+      "bytes": 44764,
+      "work": "subset: all Latin letters"
+    },
+    {
+      "file": "assets/font/AtkinsonNext-Bold.woff2",
+      "source": "site/kit/font/ttf/AtkinsonHyperlegibleNext-Bold.ttf",
+      "sourceSha256": "e54d2ba0d6b359266fae2c2cf2fc98ee4ef04cfc5ef46bc7f5963a1db3d5510c",
+      "sha256": "f4dff1704b5ba1b2829741e42f64378d14ef53c415699ccfb6f11997f71e9264",
+      "bytes": 12056,
+      "work": "subset: English, Turkish, Western Europe"
+    },
+    {
+      "file": "assets/font/AtkinsonNext-Bold-ext.woff2",
+      "source": "site/kit/font/ttf/AtkinsonHyperlegibleNext-Bold.ttf",
+      "sourceSha256": "e54d2ba0d6b359266fae2c2cf2fc98ee4ef04cfc5ef46bc7f5963a1db3d5510c",
+      "sha256": "6b77ffa41c49da08a2234b408779eeb8b4c7fbbf757f6bb3c41dbda515d01c08",
+      "bytes": 5288,
+      "work": "subset: other Latin letters"
+    },
+    {
+      "file": "assets/font/native/AtkinsonNext-Bold.ttf",
+      "source": "site/kit/font/ttf/AtkinsonHyperlegibleNext-Bold.ttf",
+      "sourceSha256": "e54d2ba0d6b359266fae2c2cf2fc98ee4ef04cfc5ef46bc7f5963a1db3d5510c",
+      "sha256": "61d4aa816306c6b14348c6a94d930539d5ea32af0ad1ec78fb12fb046f9f67dc",
+      "bytes": 44652,
+      "work": "subset: all Latin letters"
+    }
+  ]
+}

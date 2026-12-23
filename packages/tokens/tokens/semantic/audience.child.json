@@ -66,5 +66,12 @@
       "$value": "lg",
       "$description": "`size` verilmeyen liste satırı"
     }
+  },
+  "tilt": {
+    "$type": "number",
+    "mark": {
+      "$value": "{ref.angle.8}",
+      "$description": "İşaret damga gibi eğik gelir, düz oturur"
+    }
   }
 }

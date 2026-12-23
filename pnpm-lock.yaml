@@ -655,6 +655,13 @@ importers:
         version: 6.0.3
 
   packages/core:
+    dependencies:
+      '@tofygo/art':
+        specifier: workspace:*
+        version: link:../art
+      '@tofygo/icons':
+        specifier: workspace:*
+        version: link:../icons
     devDependencies:
       '@types/react':
         specifier: 'catalog:'

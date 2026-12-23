@@ -1,0 +1,22 @@
+import type { ReactNode } from 'react';
+import type { CommonProps } from './shared.ts';
+
+export const reportCardSizes = ['md', 'lg'] as const;
+export type ReportCardSize = (typeof reportCardSizes)[number];
+
+/** Raporun bir kartı. Yapılacak tek işle biter. Kayıp dili, düşen ok ve Tofy yoktur. @adult */
+export interface ReportCardProps extends CommonProps {
+  title: string;
+  /** Ne öğrenildiği, bir cümle. */
+  summary?: string | undefined;
+  /** ReportBars, PawProgress ya da liste. */
+  children?: ReactNode | undefined;
+  /** Yapılacak tek iş: "Next lesson: listening, 10 minutes." */
+  nextStep: string;
+  /** O işi başlatan buton. */
+  action?: ReactNode | undefined;
+  loading?: boolean | undefined;
+  /** Bilgi yokken görünen cümle. Verilirse `children` yerine yazılır. */
+  emptyText?: string | undefined;
+  size?: ReportCardSize | undefined;
+}

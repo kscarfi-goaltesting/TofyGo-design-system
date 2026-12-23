@@ -72,6 +72,22 @@
       "minus-38": {
         "$value": -38
       }
+    },
+    "angle": {
+      "$type": "number",
+      "$description": "Eğim, derece.",
+      "0": {
+        "$value": 0
+      },
+      "8": {
+        "$value": 8
+      },
+      "9": {
+        "$value": 9
+      },
+      "16": {
+        "$value": 16
+      }
     }
   }
 }

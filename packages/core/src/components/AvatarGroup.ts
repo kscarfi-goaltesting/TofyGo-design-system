@@ -1,0 +1,12 @@
+import type { AvatarProps, AvatarSize } from './Avatar.ts';
+import type { CommonProps } from './shared.ts';
+
+/** Sınıf ya da aile. Sıra başarı anlatmaz. */
+export interface AvatarGroupProps extends CommonProps {
+  /** Grubun adı: "Class 4A". Ekran okuyucu söyler. */
+  label: string;
+  avatars: readonly (Pick<AvatarProps, 'name' | 'ink' | 'city' | 'item'> & { id: string })[];
+  /** Bu sayıdan fazlası "+3" diye yazılır. */
+  max?: number | undefined;
+  size?: AvatarSize | undefined;
+}

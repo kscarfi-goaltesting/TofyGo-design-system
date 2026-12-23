@@ -1,0 +1,34 @@
+/* Boyu kabın genişliği belirler. En yakın kap: Card, Surface, Dialog ya da uygulamanın dış kabı. */
+.tg-heading {
+  margin: 0;
+  color: inherit;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  font: var(--tg-type-title-narrow);
+}
+
+.tg-heading:where([data-size='display']) {
+  font: var(--tg-type-display-narrow);
+}
+
+.tg-heading:where([data-size='card']) {
+  font: var(--tg-type-card-narrow);
+}
+
+.tg-heading:where([data-align='center']) {
+  text-align: center;
+}
+
+@container (min-width: tg(breakpoint.lg)) {
+  .tg-heading {
+    font: var(--tg-type-title-wide);
+  }
+
+  .tg-heading:where([data-size='display']) {
+    font: var(--tg-type-display-wide);
+  }
+
+  .tg-heading:where([data-size='card']) {
+    font: var(--tg-type-card-wide);
+  }
+}
