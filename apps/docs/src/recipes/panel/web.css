@@ -1,0 +1,41 @@
+.panel {
+  inset-block: auto 0;
+  inline-size: 100%;
+  max-inline-size: none;
+  margin: 0;
+  padding: var(--tg-space-lg) var(--tg-space-md);
+  border: 0;
+  border-radius: var(--tg-radius-card) var(--tg-radius-card) 0 0;
+  background-color: var(--tg-surface-overlay);
+  color: var(--tg-text-default);
+  opacity: 0;
+  transform: translateY(100%);
+
+  /* Kapanırken: yerinden kalkar gibi hızla iner. */
+  transition:
+    transform var(--tg-motion-close),
+    opacity var(--tg-motion-close),
+    display var(--tg-motion-close) allow-discrete,
+    overlay var(--tg-motion-close) allow-discrete;
+}
+
+.panel[open] {
+  opacity: 1;
+  transform: none;
+
+  /* Açılırken: alttan akar. */
+  transition:
+    transform var(--tg-motion-sheet),
+    opacity var(--tg-motion-fade),
+    display var(--tg-motion-sheet) allow-discrete,
+    overlay var(--tg-motion-sheet) allow-discrete;
+
+  @starting-style {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+}
+
+.panel::backdrop {
+  background-color: var(--tg-scrim);
+}

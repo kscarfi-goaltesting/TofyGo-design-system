@@ -1,0 +1,64 @@
+import { useEffect, useState } from 'react';
+import { Button } from '@tofygo/react';
+import { SegmentedControl } from './controls.tsx';
+import { CheckCircleIcon, CopyIcon } from '@tofygo/icons';
+import type { ExampleCode } from './data.ts';
+
+/** Kopyala. Kopyalandığını yazıyla söyler, ekran okuyucu da duyar. */
+export function CopyButton({ text }: { text: string }) {
+  const [copied, setCopied] = useState(false);
+  useEffect(() => {
+    if (!copied) return;
+    const back = window.setTimeout(() => setCopied(false), 2000);
+    return () => window.clearTimeout(back);
+  }, [copied]);
+  return (
+    <span className="doc-copy">
+      <Button size="sm" variant="quiet" icon={copied ? CheckCircleIcon : CopyIcon} onPress={() => void navigator.clipboard.writeText(text).then(() => setCopied(true))}>
+        {copied ? 'Kopyalandı' : 'Kopyala'}
+      </Button>
+      <span className="tg-hidden" aria-live="polite">
+        {copied && 'Kod kopyalandı'}
+      </span>
+    </span>
+  );
+}
+
+/** Derleme sırasında renklendirilmiş kod. */
+export function CodeBlock({ html, text }: { html: string; text: string }) {
+  return (
+    <div className="doc-source">
+      <div dangerouslySetInnerHTML={{ __html: html }} />
+      <div className="doc-source__copy" data-theme="dark">
+        <CopyButton text={text} />
+      </div>
+    </div>
+  );
+}
+
+/** Aynı örnek, iki paket. Seçilen sekme bütün sayfalarda hatırlanır. */
+export function CodeTabs({ code, web = true, native = true }: { code: ExampleCode; web?: boolean; native?: boolean }) {
+  const [platform, setPlatform] = useState<string>(() => (web && (localStorage.getItem('tofygo-docs-platform') ?? 'web')) || 'native');
+  const shown = !native ? 'web' : !web ? 'native' : platform;
+  return (
+    <div className="doc-tabs">
+      {web && native && (
+        <SegmentedControl
+          label="Platform"
+          hideLabel
+          size="sm"
+          value={shown}
+          onChange={(next) => {
+            setPlatform(next);
+            localStorage.setItem('tofygo-docs-platform', next);
+          }}
+          options={[
+            { value: 'web', label: 'React (web)' },
+            { value: 'native', label: 'React Native' },
+          ]}
+        />
+      )}
+      <CodeBlock {...code[shown as 'web' | 'native']} />
+    </div>
+  );
+}

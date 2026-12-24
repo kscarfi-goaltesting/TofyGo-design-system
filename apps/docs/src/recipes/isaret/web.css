@@ -1,0 +1,21 @@
+.mark {
+  display: inline-grid;
+  color: var(--tg-icon-correct);
+
+  /* İşaret eğik ve küçük gelir, düz oturur. Damga gibi. */
+  animation:
+    mark-press var(--tg-motion-check) both,
+    mark-fade var(--tg-motion-fade) both;
+}
+
+@keyframes mark-press {
+  from {
+    transform: rotate(calc(var(--tg-tilt-mark) * -1)) scale(var(--tg-scale-mark));
+  }
+}
+
+@keyframes mark-fade {
+  from {
+    opacity: 0;
+  }
+}

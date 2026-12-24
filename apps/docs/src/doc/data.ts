@@ -1,0 +1,66 @@
+import { use } from 'react';
+import type { ComponentApi } from '../../../../scripts/lib/api.ts';
+import type { ComponentDoc, RuleExamples } from '../doc.ts';
+import matrix from '../../../../docs/bilesen-matrisi.json';
+
+export type { ComponentApi, PropApi, TypeApi } from '../../../../scripts/lib/api.ts';
+
+/** `packages/tokens/dist/meta.json` içindeki bir satır. */
+export interface TokenMeta {
+  id: string;
+  type: string;
+  layer: 'ref' | 'semantic' | 'component';
+  file: string;
+  description?: string;
+  /** Ham katman ve kırılımlar CSS'e yazılmaz. */
+  css?: string;
+  js: string;
+  dependsOn: string;
+  value: string | Record<string, string>;
+  chain: string[];
+}
+export interface ExampleCode {
+  web: { text: string; html: string };
+  native: { text: string; html: string };
+}
+
+const pathOf = (path: string) => path.split('/').at(-2)!;
+const byName = <T,>(files: Record<string, T>) => Object.fromEntries(Object.entries(files).map(([path, value]) => [pathOf(path), value]));
+
+const docs = byName(import.meta.glob<ComponentDoc>('../components/*/*.doc.ts', { import: 'default' }));
+const rules = byName(import.meta.glob<RuleExamples>(['../components/*/*.rules.tsx', '!../components/*/*.native.rules.tsx'], { import: 'default' }));
+const examples = byName(import.meta.glob<ExampleCode>('../components/*/*.example.tsx', { import: 'default', query: '?code' }));
+
+export interface ComponentData {
+  doc: ComponentDoc;
+  rules: RuleExamples;
+  example: ExampleCode | undefined;
+  api: ComponentApi;
+  tokens: TokenMeta[];
+  row: MatrixRow;
+}
+export type MatrixRow = (typeof matrix.components)[number];
+export const rows = matrix.components;
+export const kebab = (name: string) => name.replace(/(?<=[a-z])(?=[A-Z])/g, '-').toLowerCase();
+
+let tokens: Promise<TokenMeta[]> | undefined;
+export const loadTokens = () => (tokens ??= import('@tofygo/tokens/meta.json').then((m) => m.default as unknown as TokenMeta[]));
+
+const cache = new Map<string, Promise<ComponentData | null>>();
+/** Bir bileşenin belgesi için gereken her şey. Belgesi henüz yazılmamışsa `null`. */
+function loadComponent(name: string): Promise<ComponentData | null> {
+  const known = cache.get(name);
+  if (known) return known;
+  const load = (async () => {
+    const doc = docs[name];
+    const row = rows.find((component) => component.name === name);
+    if (!doc || !row) return null;
+    const [docData, ruleData, example, api, allTokens] = await Promise.all([doc(), rules[name]?.() ?? {}, examples[name]?.(), import('virtual:tofygo/api').then((m) => m.default), loadTokens()]);
+    return { doc: docData, rules: ruleData, example, api: api[name]!, tokens: allTokens, row };
+  })();
+  cache.set(name, load);
+  return load;
+}
+
+export const useComponentData = (name: string) => use(loadComponent(name));
+export const useTokenMeta = () => use(loadTokens());

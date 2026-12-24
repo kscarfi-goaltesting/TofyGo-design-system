@@ -1,0 +1,78 @@
+import type { ComponentType, ReactNode } from 'react';
+import { composeStory } from '@storybook/react-vite';
+import { TofyProvider } from '@tofygo/react';
+import { useDocGlobals, type DocGlobals } from './scope.tsx';
+
+type Args = Record<string, unknown>;
+
+/** Bir hikâyenin sayfada çizilebilir hâli. Kap sorguları çalışsın diye çerçeve (iframe) kullanılmaz. */
+export interface LiveStory {
+  id: string;
+  /** Dışa aktarım adı: `Overview`. */
+  key: string;
+  args: Args;
+  /** Kendi çizimi varsa prop değiştirmek onu değiştirmez. */
+  fixed: boolean;
+  bleed: boolean;
+  audience: 'child' | 'adult' | undefined;
+  View: ComponentType<Args>;
+}
+
+interface CsfFile {
+  moduleExports: Record<string, unknown> & { default: { args?: Args; parameters?: Args } };
+  stories: Record<string, { id: string; moduleExport: { args?: Args; render?: unknown; parameters?: Args } }>;
+}
+
+const cache = new WeakMap<object, LiveStory[]>();
+/** `order`: hikâyelerin dosyada yazıldığı sıra. Modülün kendisi adları alfabetik verir. */
+export function readStories(csf: unknown, order: string[]): LiveStory[] {
+  const { moduleExports, stories } = csf as CsfFile;
+  const known = cache.get(moduleExports);
+  if (known) return known;
+  const meta = moduleExports.default;
+  const sorted = Object.values(stories).sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
+  const live = sorted.map(({ id, moduleExport: story }): LiveStory => {
+    const parameters = { ...meta.parameters, ...story.parameters };
+    return {
+      id,
+      key: Object.keys(moduleExports).find((name) => moduleExports[name] === story) ?? id,
+      args: { ...meta.args, ...story.args },
+      fixed: Boolean(story.render),
+      bleed: Boolean(parameters.bleed),
+      audience: parameters.audience as LiveStory['audience'],
+      View: composeStory(story as never, meta as never) as unknown as ComponentType<Args>,
+    };
+  });
+  cache.set(moduleExports, live);
+  return live;
+}
+
+export interface LiveProps {
+  children: ReactNode;
+  theme?: DocGlobals['theme'] | undefined;
+  audience?: DocGlobals['audience'] | undefined;
+  /** Kenardan kenara duran örnek: iç boşluk yok. */
+  bleed?: boolean | undefined;
+  /** Zemini çevresinden alır. */
+  bare?: boolean | undefined;
+}
+
+/** Canlı örneğin kapsamı: araç çubuğundaki ayarlar, istenirse başka tema. */
+export function Live({ theme, audience, bleed, bare, children }: LiveProps) {
+  const globals = useDocGlobals();
+  return (
+    <TofyProvider theme={theme ?? globals.theme} audience={audience ?? globals.audience} contrast={globals.contrast} motion={globals.motion} locale={globals.locale}>
+      <div className="doc-live" data-bleed={bleed || undefined} data-bare={bare || undefined} lang={globals.locale}>
+        {children}
+      </div>
+    </TofyProvider>
+  );
+}
+
+export function LiveView({ story, args, theme, audience }: { story: LiveStory; args?: Args | undefined; theme?: DocGlobals['theme'] | undefined; audience?: DocGlobals['audience'] | undefined }) {
+  return (
+    <Live theme={theme} audience={story.audience ?? audience} bleed={story.bleed}>
+      <story.View {...args} />
+    </Live>
+  );
+}
