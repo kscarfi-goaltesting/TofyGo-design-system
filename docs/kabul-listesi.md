@@ -30,7 +30,7 @@ Kullanıcının 23-24 Aralık 2026'da yazdığı istekler. İş, bu listenin ve 
 | 16 | Bileşen ve ikon mikro etkileşimleri. Kolay kullanım | Durum anlatan ikonlar canlı. Kod tek tıkla kopyalanıyor | ✅ 60 canlı ikon. 236 kod kutusu dosyanın aynısını kopyaladı |
 | 17 | Performanslı, yükleme süresini artırmıyor | Boyut sınırları `pnpm verify` içinde | ⚠️ Button 4,4 KB, soru ekranı 29,4 KB. Bütün kütüphane 189,1 KB: görev dosyasının 110 KB hedefi tutmadı, sınır 190 KB |
 | 18 | Solar ikonları. Yetmediğinde Solar gibi ikon üreten bir düzen | `pnpm icons:new` ve denetleyicisi örnek ikonla deneniyor | ✅ 225 ikon. `pnpm icons:new` örnek ikonla deneniyor, 36 test |
-| 19 | GitBook düzeninde kitap ve Storybook aynı sitede açık | Pages adresi açılıyor, bağlantılar kırık değil | ✅ 187 sayfada kırık bağlantı 0. Yayın: [koşu](https://github.com/kscarfi-goaltesting/TofyGo-design-system/actions/runs/51668068185) |
+| 19 | GitBook düzeninde kitap ve Storybook aynı sitede açık | Pages adresi açılıyor, bağlantılar kırık değil | ✅ 187 sayfada kırık bağlantı 0. Yayın: [koşu](https://github.com/kscarfi-goaltesting/TofyGo-design-system/actions/runs/51671700200) |
 | 20 | Kendi testlerimden sonra uçtan uca son deneme ve rapor | Bu tablo dolu | ✅ Bu tablo ve [rapor](rapor.md) |
 
 ## Kaynak bağlantılar

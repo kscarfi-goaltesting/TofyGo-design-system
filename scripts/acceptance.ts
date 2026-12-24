@@ -409,7 +409,8 @@ async function screens(): Promise<Outcome> {
     if (most > 1) problems.push(`${where}: aynı anda ${most} Tofy görünüyor (${which})`);
     page.off('pageerror', failed);
   }, { hasTouch: true });
-  return { summary: `Altı ekranın akışı iki platformda, dik ve yatay telefonda, tablette ve bilgisayarda, açık ve koyu modda baştan sona oynandı; taşma yok, odak örtülmüyor, aynı anda en fazla bir Tofy var (${steps} adım)`, problems };
+  const played = [...new Set(jobs.map(({ id }) => id))];
+  return { summary: `${played.length} ekranın akışı (${played.join(', ')}) iki platformda, dik ve yatay telefonda, tablette ve bilgisayarda, açık ve koyu modda baştan sona oynandı; taşma yok, odak örtülmüyor, aynı anda en fazla bir Tofy var (${steps} adım)`, problems };
 }
 
 /** Soru yalnızca klavyeyle çözülür: oklar gezer, boşluk seçer, odak geri bildirime geçer. */

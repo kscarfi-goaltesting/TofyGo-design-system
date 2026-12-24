@@ -1,6 +1,6 @@
 # Rapor
 
-24 Aralık 2026. [Görev dosyası](BRIEF.md) ve sonradan yazılan [20 istek](kabul-listesi.md) burada kapanır.
+25 Aralık 2026. [Görev dosyası](BRIEF.md) ve sonradan yazılan [20 istek](kabul-listesi.md) burada kapanır.
 
 ## Nerede ne var
 
@@ -35,7 +35,8 @@ Görev dosyası "kusursuz" sözünü bu kapıların geçmesi olarak tanımlıyor
 | Native | Birim testi, cihazda Storybook, elle VoiceOver ve TalkBack | ⚠️ 595 birim testi geçiyor. Android emülatöründe [636 hikâye hatasız, 14 dokunma senaryosu geçti](https://github.com/kscarfi-goaltesting/TofyGo-design-system/actions/runs/51660097794). iPhone simülatöründe [472 hikâye hatasız, 14 senaryonun 9'u geçti](https://github.com/kscarfi-goaltesting/TofyGo-design-system/actions/runs/51653224642): düşenlerin biri gerçek ses hatasıydı, dördü denemenin hatası. Beşi de düzeltildi, iPhone'da yeniden koşmadı. Elle VoiceOver ve TalkBack yapılmadı |
 | Kapsam | Her bileşenin kodu, belgesi, hikâyesi, testi | ✅ 120 bileşen |
 | Örnekler | Belgedeki her kod bloğu derleniyor | ✅ Kitaptaki tam örneklerin hepsi ve her bileşenin örneği |
-| Paket | Boş web ve telefon projesinde çalışıyor | ✅ Web'de kurulup oynandı. Telefon projesinde derlenip paketlendi, cihazda açılmadı |
+| Paket | Boş web ve telefon projesinde çalışıyor | ✅ Yayındaki adresten, kitaptaki komut ve kodla. Web'de oynandı; telefon projesi iPhone ve Android için paketlendi, cihazda açılmadı |
+| Yayın | Görev dosyasında yok | ✅ Her yayından sonra GitHub açık adresi tarayıcıda dener: kitabın sayfaları, iki Storybook, araç çubuğu, iki platformda soru ekranı. [Son deneme](https://github.com/kscarfi-goaltesting/TofyGo-design-system/actions/runs/51671700200) geçti. Ben bu ortamdan açamıyorum |
 
 ## Görev dosyasına göre
 
@@ -54,7 +55,7 @@ Görev dosyası "kusursuz" sözünü bu kapıların geçmesi olarak tanımlıyor
 | 11. İkon | Yaklaşık 150 Solar Bold, 19 TofyGo ikonu, üretici | 225 ikon ve `pnpm icons:new` |
 | 12. Duolingo | Hissi incelenir, görüntüsü alınmaz | [Karşılaştırma](benchmark-duolingo.md) |
 | 13. Belge | Bileşen başına 11 bölüm, altı ekran, yapay zekâ katmanı | 143 belge sayfası, altı ekran, MCP sunucusu, `AGENTS.md`, `DESIGN.md`, `llms.txt` |
-| 14. Kapılar | `pnpm verify`, biri düşerse iş bitmemiştir | ✅ 22 adım. Son yeşil koşu: [51668068185](https://github.com/kscarfi-goaltesting/TofyGo-design-system/actions/runs/51668068185) |
+| 14. Kapılar | `pnpm verify`, biri düşerse iş bitmemiştir | ✅ 22 adım. Son yeşil koşu: [51671700200](https://github.com/kscarfi-goaltesting/TofyGo-design-system/actions/runs/51671700200) |
 | 15. Fazlar | Üç yerde durup onay almak | Hepsi tek seferde yapıldı; durmamamı siz istediniz |
 | 16. Çalışma biçimi | Faz başına PR | Ana dala doğrudan yazıldı; bunu siz istediniz |
 | 17. Yapma | Gölge, gradyan, cam, kırmızı, emoji ikon, TOEFL, "wrong" | Lint ve marka denetçisi her gönderimde tarıyor: 0 |
@@ -100,6 +101,7 @@ Sistemi yapmayan bir yapay zekâ ajanı ekranlara yalnızca görüntüden baktı
 
 - iPhone Safari'de web videosunun tam ekran butonu görünmez; Safari bu izni sayfaya vermez.
 - Ana buton çubuğu ile gezinme çubuğu alt alta gelince, çentikli iPhone'da aralarında 10 px fazla boşluk kalır. Koyu temada ikisinin zemini farklı tondadır.
+- iPhone'da bir başlık kendi `View`'ı içindeyken yanındaki yazıya taban çizgisiyle hizalanırsa birkaç punto kayabilir. Başlığı satıra doğrudan koyun. Bunu koddan okudum, denemedim.
 - `SpellRow` telefonda fiziksel klavyeden harf almaz, harfe dokunulur. Kelimeyi kendiliğinden de çalmaz.
 - `AudioPlayer` o an söylenen cümleyi işaretlemez.
 - Çok uzun listeler parça parça çizilmez: `Select` 1000 seçenekte yaklaşık 0,7 saniyede açılır ve geliştiriciyi uyarır. Uzun liste için `Combobox` kullanın.
