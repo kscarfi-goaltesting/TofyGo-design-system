@@ -3,6 +3,7 @@ import { commonTexts, useMessages, type ControlSize, type FieldProps } from '@to
 import { CheckCircleIcon, NotYetIcon } from '@tofygo/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { useTofy } from '../TofyProvider/context.ts';
+import { useAdultOnly } from './adult-only.ts';
 import { cx } from './cx.ts';
 
 type FieldText = Pick<FieldProps, 'label' | 'hideLabel' | 'description' | 'message' | 'status' | 'optional'>;
@@ -84,6 +85,7 @@ export interface FieldBoxProps {
 
 /** Girişin kutusu. İkona, birime ya da boşluğa basınca da yazı alanı odaklanır; `data-target` bu yüzden bütün kutudur. */
 export function FieldBox({ size = 'md', status = 'default', disabled, readOnly, multiline, className, children }: FieldBoxProps) {
+  useAdultOnly('xs', size === 'xs');
   return (
     <span
       className={cx('tg-field__box', className)}

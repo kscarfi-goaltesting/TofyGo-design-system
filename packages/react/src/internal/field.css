@@ -149,10 +149,12 @@
   background-clip: text;
 }
 
+/* Birim yazıldığı kadar yer alır, daralan giriştir. Yalnızca kutunun yarısını aşan birim alt satıra iner. */
 .tg-field__suffix {
-  flex: 0 1 auto;
-  min-inline-size: 0;
+  flex: none;
+  max-inline-size: 50%;
   color: var(--tg-text-soft);
+  overflow-wrap: anywhere;
 }
 
 .tg-field__box:where([data-disabled]) :where(.tg-field__suffix) {
@@ -183,9 +185,14 @@
 
 .tg-field__aside {
   flex: none;
-  max-inline-size: 50%;
+  max-inline-size: 100%;
   margin-inline-start: auto;
   color: var(--tg-text-soft);
+}
+
+/* İleti varsa satırı paylaşırlar. */
+.tg-field__message:not(:empty) ~ .tg-field__aside {
+  max-inline-size: 50%;
 }
 
 @media (forced-colors: active) {

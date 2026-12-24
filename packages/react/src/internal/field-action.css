@@ -6,8 +6,8 @@
   display: inline-grid;
   flex: none;
   place-items: center;
-  inline-size: calc(var(--_height) - var(--_line) * 2);
-  block-size: calc(var(--_height) - var(--_line) * 2);
+  inline-size: var(--_side);
+  block-size: var(--_side);
   margin: 0;
   padding: 0;
   border: 0 solid transparent;
@@ -15,6 +15,7 @@
   background-color: var(--_ground);
   color: var(--_ink);
   --_line: calc(var(--tg-line-width-control) + var(--tg-field-action-inset-md));
+  --_side: calc(var(--_height) - var(--_line) * 2);
   --_ground: transparent;
   --_pressed: var(--tg-field-action-quiet-pressed);
   --_ink: var(--tg-field-action-quiet-icon);
@@ -32,12 +33,22 @@
   --_line: calc(var(--tg-line-width-control) + var(--tg-field-action-inset-lg));
 }
 
-/* Kutunun yan boşluğu yazı içindir; buton kenara daha yakın durur. */
-.tg-field-action:where([data-at='start']) {
+/* Kenara göre ikon hizalanır, buton değil: alt alta duran alanlarda bütün ikonlar aynı dikey çizgidedir. */
+.tg-field-action:where([data-at='end']) {
+  margin-inline-end: calc((var(--tg-size-icon-sm) - var(--_side)) / 2);
+}
+
+/* Arkasından bir buton daha geliyor: 48 px'lik iki dokunma alanının arasında da boşluk kalır. */
+.tg-field-action:where([data-at='middle']) {
+  margin-inline-end: calc(var(--tg-size-touch) - var(--_side) + var(--tg-offset-touch) - var(--tg-field-gap));
+}
+
+/* Zemini görünen buton kutunun kenarına eşit payla oturur. */
+.tg-field-action:where([data-look='step'][data-at='start']) {
   margin-inline-start: calc(var(--_line) - var(--_padding));
 }
 
-.tg-field-action:where([data-at='end']) {
+.tg-field-action:where([data-look='step'][data-at='end']) {
   margin-inline-end: calc(var(--_line) - var(--_padding));
 }
 

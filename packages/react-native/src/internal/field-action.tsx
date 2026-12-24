@@ -14,18 +14,21 @@ export interface FieldActionProps {
   size: Exclude<ControlSize, 'xl'>;
   /** `step` zemini hep görünen buton: azalt ve artır. */
   look?: 'quiet' | 'step' | undefined;
-  /** Kutunun hangi ucunda duruyor? */
-  at?: 'start' | 'end' | undefined;
+  /** Kutunun hangi ucunda duruyor? `middle`: arkasından bir buton daha geliyor. */
+  at?: 'start' | 'middle' | 'end' | undefined;
   inactive?: boolean | undefined;
 }
 
-/** Alanın içindeki küçük buton. Boyunu, köşesini ve yerini kutudan alır; iki köşe eşmerkezlidir. */
+/** Alanın içindeki küçük buton. Boyunu, köşesini ve yerini kutudan alır. */
 export function FieldAction({ icon, label, onPress, size, look = 'quiet', at = 'end', inactive }: FieldActionProps) {
   const t = useTokens();
   const { quiet, step, disabled } = t.fieldAction;
   const edge = t.lineWidth.control + t.fieldAction.inset[size];
   const side = t.field.height[size] - edge * 2;
-  const pull = edge - t.field.padding[size];
+  // Zemini görünen buton kutunun kenarına eşit payla oturur. Sessiz butonda ikon hizalanır: alt alta duran alanlarda hepsi aynı çizgidedir.
+  const pull = look === 'step' ? edge - t.field.padding[size] : (t.size.icon.sm - side) / 2;
+  // Arkasından buton geliyorsa 48 px'lik iki dokunma alanının arasında da boşluk kalır.
+  const margin = { start: { marginStart: pull }, middle: { marginEnd: t.size.touch - side + t.offset.touch - t.field.gap }, end: { marginEnd: pull } }[at];
   const fill = look === 'quiet' ? 'transparent' : inactive ? disabled.fill : step.fill;
   return (
     <PressBox
@@ -35,7 +38,7 @@ export function FieldAction({ icon, label, onPress, size, look = 'quiet', at = '
       pressedFill={look === 'quiet' ? quiet.pressed : step.pressed}
       radius={t.field.radius[size] - edge}
       touch={{ width: side, height: side }}
-      style={[styles.box, { width: side, height: side, backgroundColor: fill }, at === 'start' ? { marginStart: pull } : { marginEnd: pull }]}
+      style={[styles.box, { width: side, height: side, backgroundColor: fill }, margin]}
     >
       <InkContext value={inactive ? disabled.icon : look === 'quiet' ? quiet.icon : step.icon}>
         <Icon icon={icon} tone="inherit" />

@@ -1,5 +1,5 @@
 import type { ReactNode, Ref } from 'react';
-import { StyleSheet, Text, useWindowDimensions, View, type HostInstance } from 'react-native';
+import { StyleSheet, Text, View, type HostInstance } from 'react-native';
 import Animated from 'react-native-reanimated';
 import type { FieldStatus, SoundName } from '@tofygo/core';
 import { CheckIcon, MinusIcon, type IconData } from '@tofygo/icons';
@@ -8,6 +8,7 @@ import { Icon } from '../Icon/Icon.tsx';
 import { TokensContext, useTokens } from '../TofyProvider/context.ts';
 import { restOfRow } from './container.tsx';
 import { InkContext } from './ink.ts';
+import { BesideLine } from './line-box.tsx';
 import { Mark } from './Mark.tsx';
 import { transitions } from './motion.ts';
 import { PressBox } from './press.tsx';
@@ -37,16 +38,18 @@ export function ChoiceBox({ kind = 'checkbox', checked, indeterminate = false, s
   const side = token.box[size];
   const line = t.lineWidth.control;
   const radius = radio ? side / 2 : token.boxRadius;
-  const ink = disabled ? token.mark.disabled : token.mark.default;
+  // Doğru rengi yalnızca seçilendedir: boş kutu yeşil olsaydı yanlış şık doğru görünürdü.
+  const correct = status === 'correct' && filled;
+  const ink = disabled ? token.mark.disabled : correct ? token.mark.correct : token.mark.default;
   const mark = [styles.mark, { transform: [{ scale: token.markScale[size] }] }];
   const icon = size === 'lg' ? 'md' : 'sm';
-  const border = disabled ? token.border.disabled : status === 'correct' ? token.border.correct : status === 'not-yet' ? token.border.notYet : token.border.default;
+  const border = disabled ? token.border.disabled : status === 'not-yet' ? token.border.notYet : token.border.default;
   return (
     <View
       aria-hidden
       style={{ width: side, height: side, borderWidth: line, borderColor: border, borderRadius: radius, backgroundColor: disabled ? token.fill.disabled : readOnly ? token.fill.readOnly : token.fill.default }}
     >
-      <StateLayer visible={filled} fill={disabled ? token.fill.disabled : token.fill.selected} border={disabled ? border : undefined} line={line} radius={radius} boxLine={line} />
+      <StateLayer visible={filled} fill={disabled ? token.fill.disabled : correct ? token.fill.correct : token.fill.selected} border={disabled ? border : undefined} line={line} radius={radius} boxLine={line} />
       <InkContext value={ink}>
         {radio ? (
           <View style={styles.mark}>
@@ -111,16 +114,15 @@ export interface ChoiceProps {
 /** Seçilen satır: çizim, ad ve açıklama. Satırın tamamı basılır ve ekran okuyucu için tek öğedir. */
 export function Choice({ role, checked, label, hideLabel, description, hint, position, icon, size = 'md', disabled, readOnly, onPress, sound = 'select', control, controlAt = 'start', inline, testID, ref }: ChoiceProps) {
   const outer = useTokens();
-  const { fontScale } = useWindowDimensions();
   const t = disabled ? inactiveTokens(outer) : outer;
   const token = t.choice;
   const type = token.type[size];
   // Kutu yazının ilk satırıyla ortalanır; yazı uzayınca kutu aşağı kaymaz.
   const side = (
-    <View style={[styles.side, { gap: token.gap, height: type.lineHeight * fontScale }]}>
+    <BesideLine type={type} gap={token.gap}>
       {control}
       {icon && <Icon icon={icon} tone="primary" />}
-    </View>
+    </BesideLine>
   );
   return (
     <TokensContext value={t}>
@@ -171,7 +173,6 @@ const styles = StyleSheet.create({
   row: { justifyContent: 'center' },
   inline: { flexShrink: 1, maxWidth: '100%' },
   content: { flexDirection: 'row', alignItems: 'flex-start' },
-  side: { flexDirection: 'row', alignItems: 'center' },
   text: restOfRow,
   fit: { flexShrink: 1 },
   mark: { ...StyleSheet.absoluteFill, alignItems: 'center', justifyContent: 'center' },

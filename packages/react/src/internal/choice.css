@@ -14,12 +14,23 @@
   contain: layout;
 }
 
-/* Yan yana dizi dar kapta alt alta kalır. İki basılı tonun arasında da dokunma boşluğu kalır. */
-@container (min-width: tg(breakpoint.sm)) {
-  .tg-choices:where([data-orientation='horizontal']) {
-    flex-flow: row wrap;
-    column-gap: calc(2 * var(--tg-choice-bleed) + var(--tg-choice-spacing));
-  }
+/* İki basılı tonun arasında da dokunma boşluğu kalır. */
+.tg-choices:where([data-orientation='horizontal']) {
+  flex-flow: row wrap;
+  column-gap: calc(2 * var(--tg-choice-bleed) + var(--tg-choice-spacing));
+}
+
+/* Ya hepsi yan yanadır ya hepsi alt alta: bir satırda iki, altında bir seçenek kalmaz (`internal/fit.ts`). */
+.tg-choices:where([data-fit='stack']) {
+  flex-flow: column;
+}
+
+.tg-choices:where([data-measure]) {
+  flex-wrap: nowrap;
+}
+
+.tg-choices:where([data-measure]) .tg-choice {
+  flex: none;
 }
 
 .tg-choice {
@@ -93,12 +104,25 @@
   }
 }
 
+/* Doğru rengi yalnızca seçilendedir: boş kutu yeşil olsaydı yanlış şık doğru görünürdü. */
 .tg-choice:where([data-status='correct']) {
-  --_box-border: var(--tg-choice-border-correct);
+  --_box-selected: var(--tg-choice-fill-correct);
+  --_box-mark: var(--tg-choice-mark-correct);
 }
 
-.tg-choice:where([data-status='not-yet']) {
+/* Tek kutuda düzeltilecek yer kutunun kendisidir. Grupta ise tek tek kutular değil, seçimin tamamıdır: çerçeveyi grup taşır. */
+.tg-choice:where([data-status='not-yet']:not(.tg-choices *)) {
   --_box-border: var(--tg-choice-border-not-yet);
+}
+
+.tg-choices:where([data-status='not-yet'])::before {
+  position: absolute;
+  inset-block: 0;
+  inset-inline: calc(-1 * var(--tg-choice-bleed));
+  border: var(--tg-line-width-control) solid var(--tg-choice-border-not-yet);
+  border-radius: var(--tg-choice-radius);
+  content: '';
+  pointer-events: none;
 }
 
 /* Boşluk tuşu girişi basılı sayar ama satırı saymaz; klavyede de aynı his olsun. */

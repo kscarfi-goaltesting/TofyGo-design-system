@@ -5,6 +5,7 @@ import { CheckCircleIcon, NotYetIcon } from '@tofygo/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { useTokens } from '../TofyProvider/context.ts';
 import { VisuallyHidden } from '../VisuallyHidden/VisuallyHidden.tsx';
+import { useAdultOnly } from './adult-only.ts';
 import { useAnnounce } from './announce.ts';
 import { useRowItem, useWideItem } from './container.tsx';
 import { useDisplayType } from './font-line.ts';
@@ -72,7 +73,7 @@ export function FieldShell({ label, hideLabel, description, message, status = 'd
               <Text style={[t.type.helper, styles.shrink, { color: t.text.default }]}>{message}</Text>
             </View>
           )}
-          {aside && <View style={styles.aside}>{aside}</View>}
+          {aside && <View style={[styles.aside, message ? styles.half : null]}>{aside}</View>}
         </View>
       )}
     </View>
@@ -95,6 +96,7 @@ export interface FieldBoxProps {
 /** Girişin kutusu. Kendisi okunmaz ve odak almaz; içindeki giriş okunur. */
 export function FieldBox({ size = 'md', status = 'default', disabled, readOnly, multiline, focused, onPress, children }: FieldBoxProps) {
   const t = useTokens();
+  useAdultOnly('xs', size === 'xs');
   const [hovered, setHovered] = useState(false);
   const height = t.field.height[size];
   const slop = touchSlop(t.size.touch, height);
@@ -132,7 +134,8 @@ const styles = StyleSheet.create({
   foot: { flexDirection: 'row', alignItems: 'flex-start' },
   message: { flexDirection: 'row', alignItems: 'center', flexShrink: 1 },
   shrink: { flexShrink: 1 },
-  aside: { marginStart: 'auto', maxWidth: '50%' },
+  aside: { marginStart: 'auto' },
+  half: { maxWidth: '50%' },
   box: { flexDirection: 'row', alignItems: 'center' },
   top: { alignItems: 'flex-start' },
 });
