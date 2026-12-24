@@ -25,6 +25,8 @@ function useFit(scene: RefObject<HTMLElement | null>, name: RefObject<HTMLElemen
     const [box, text] = [scene.current, name.current];
     if (!box || !text) return;
     const observer = new ResizeObserver(() => {
+      // Kapalı sekmede genişlik 0'dır: son karar durur, sekme açılınca şehirler yeniden yüklenmez.
+      if (!box.offsetWidth) return;
       const isWide = box.offsetWidth >= pawWindow.minWidth;
       const isInside = text.scrollWidth <= text.clientWidth && text.offsetHeight <= box.offsetHeight * padRoom;
       setFit((last) => (last.isWide === isWide && last.isInside === isInside ? last : { isWide, isInside }));

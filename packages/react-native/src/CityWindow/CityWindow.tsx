@@ -91,7 +91,7 @@ export function CityWindow({ city, label, onEnter, size = 'lg', testID, style, r
       }}
       style={[styles.window, { width: token.width[size] }, style]}
     >
-      <View aria-hidden style={[styles.scene, { borderRadius: token.radius }]} onLayout={({ nativeEvent }) => setWidth(Math.round(nativeEvent.layout.width))}>
+      <View aria-hidden style={[styles.scene, { borderRadius: token.radius }]} onLayout={({ nativeEvent }) => setWidth((last) => Math.round(nativeEvent.layout.width) || last)}>
         <Animated.View style={[StyleSheet.absoluteFill, { transformOrigin: origin }, isWide && phase === 'inside' && inside, isWide && entering && animate([zoom, motion])]}>
           {width > 0 && (
             <Lit on>

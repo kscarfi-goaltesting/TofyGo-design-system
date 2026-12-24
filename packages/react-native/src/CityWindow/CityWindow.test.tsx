@@ -41,6 +41,13 @@ describe('CityWindow', () => {
     expect(getAllByText('London', { includeHiddenElements: true }).length).toBeGreaterThan(0);
   });
 
+  it('kapanan sekmede ölçü 0 gelse de çizim yerinde durur', async () => {
+    const { button, toJSON } = await show(600, () => {});
+    const before = JSON.stringify(toJSON());
+    await fireEvent(button.children.at(-1) as Element, 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 0, height: 0 } } });
+    expect(JSON.stringify(toJSON())).toBe(before);
+  });
+
   it('dar yerde dört parmak dört ayrı tondadır', async () => {
     const { toJSON } = await show(340, () => {});
     const { day } = getTokens().cityWindow;

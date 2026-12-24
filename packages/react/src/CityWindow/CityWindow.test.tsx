@@ -39,6 +39,22 @@ describe('CityWindow', () => {
     expect(enter).toHaveBeenCalledTimes(2);
   });
 
+  it('kapanıp açılan sekmede şehirler yeniden yüklenmez', async () => {
+    const { container } = await render(
+      <Wide>
+        <CityWindow city="london" label="Open London" onEnter={() => {}} />
+      </Wide>,
+    );
+    await expect.poll(() => container.querySelectorAll('image').length).toBe(4);
+    const [tab, view] = [container.querySelector<HTMLElement>('div')!, container.querySelector('image')];
+    const frame = () => new Promise(requestAnimationFrame);
+    for (const display of ['none', '']) {
+      tab.style.display = display;
+      for (let n = 0; n < 3; n++) await frame();
+    }
+    expect(container.querySelector('image')).toBe(view);
+  });
+
   it('dar yerde düz pati kalır, Tofy geçer', async () => {
     const enter = vi.fn();
     const { container, getByRole } = await render(
