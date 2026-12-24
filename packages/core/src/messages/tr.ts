@@ -182,6 +182,8 @@ export const Tooltip: Messages['Tooltip'] = { label: 'Daha fazla bilgi' };
 export const Carousel: Messages['Carousel'] = {
   role: 'kaydırmalı dizi',
   slide: 'parça',
+  position: (item, count) => `${count} içinden ${item}`,
+  short: (stop, count) => `${stop} / ${count}`,
   go: (label) => `Git: ${label}`,
 };
 

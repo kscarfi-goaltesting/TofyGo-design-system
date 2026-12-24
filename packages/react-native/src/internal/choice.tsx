@@ -85,6 +85,7 @@ export interface ChoiceProps {
   role: 'checkbox' | 'radio' | 'switch';
   checked: boolean | 'mixed';
   label: string;
+  hideLabel?: boolean | undefined;
   description?: string | undefined;
   /** Adın ve açıklamanın dışında kalan, ekran okuyucunun söylediği cümle. */
   hint?: string | undefined;
@@ -107,7 +108,7 @@ export interface ChoiceProps {
 }
 
 /** Seçilen satır: çizim, ad ve açıklama. Satırın tamamı basılır ve ekran okuyucu için tek öğedir. */
-export function Choice({ role, checked, label, description, hint, position, icon, size = 'md', disabled, readOnly, onPress, sound = 'select', control, controlAt = 'start', inline, testID, ref }: ChoiceProps) {
+export function Choice({ role, checked, label, hideLabel, description, hint, position, icon, size = 'md', disabled, readOnly, onPress, sound = 'select', control, controlAt = 'start', inline, testID, ref }: ChoiceProps) {
   const outer = useTokens();
   const { fontScale } = useWindowDimensions();
   const t = disabled ? inactiveTokens(outer) : outer;
@@ -152,10 +153,12 @@ export function Choice({ role, checked, label, description, hint, position, icon
       >
         <View style={[styles.content, { gap: token.gap }]}>
           {controlAt === 'start' && side}
-          <View style={[controlAt === 'end' || !inline ? styles.text : styles.fit, { gap: token.textGap, maxWidth: t.measure }]}>
-            <Text style={[type, { color: disabled ? t.text.disabled : t.text.default }]}>{label}</Text>
-            {description && <Text style={[t.type.helper, { color: t.text.soft }]}>{description}</Text>}
-          </View>
+          {!hideLabel && (
+            <View style={[controlAt === 'end' || !inline ? styles.text : styles.fit, { gap: token.textGap, maxWidth: t.measure }]}>
+              <Text style={[type, { color: disabled ? t.text.disabled : t.text.default }]}>{label}</Text>
+              {description && <Text style={[t.type.helper, { color: t.text.soft }]}>{description}</Text>}
+            </View>
+          )}
           {controlAt === 'end' && side}
         </View>
       </PressBox>

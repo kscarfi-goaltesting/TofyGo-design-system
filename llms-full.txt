@@ -4238,6 +4238,7 @@ Related: CheckboxGroup, Switch, RadioGroup, Fieldset
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
 | label (required) | `string` |  | İşaretlenince ne olacağı. Olumsuz cümle kurulmaz. |
+| hideLabel | `boolean` |  | Etiketi ekranda gizler, ekran okuyucu yine okur. Yalnızca ne seçildiği yanındaki satırdan belliyse. |
 | description | `string` |  | Etiketin altındaki kısa açıklama. |
 | checked | `boolean` |  | İşaretli mi? Verilirse siz yönetirsiniz. |
 | defaultChecked | `boolean` | `false` | İlk hâli işaretli olsun mu? |
@@ -4267,6 +4268,7 @@ Also takes: testID, className, id, ref, style.
 - Uzun metin: Ad ve açıklama alt satıra iner. Kutu ilk satırın hizasında kalır.
 - Geniş kap: Yazı en çok 680 px yer kaplar. Satır geniş ekranda uzayıp gitmez.
 - Yarım işaret: `indeterminate` verilince onay yerine çizgi durur: listenin bir kısmı seçilidir. Dokununca `onChange(true)` gelir, çizgiyi ekran kaldırır.
+- Gizli ad: `hideLabel` adı ekrandan kaldırır, ekran okuyucu yine okur. Tablo satırındaki kutu böyledir.
 - Sonuç: `message` satırın altına gelir. İkonu kutunun, cümlesi adın hizasındadır.
 - Kapalıyken: Yazı okunur kalır. Web’de Tab kapalı kutuyu atlar, native’de ekran okuyucu onu kapalı diye okur.
 - Boy: Verilmezse `md`. Kutu 24, 28 ya da 32 px olur.

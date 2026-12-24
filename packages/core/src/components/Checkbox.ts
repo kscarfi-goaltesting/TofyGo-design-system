@@ -7,6 +7,8 @@ export type CheckboxSize = (typeof checkboxSizes)[number];
 export interface CheckboxProps extends CommonProps {
   /** İşaretlenince ne olacağı. Olumsuz cümle kurulmaz. */
   label: string;
+  /** Etiketi ekranda gizler, ekran okuyucu yine okur. Yalnızca ne seçildiği yanındaki satırdan belliyse. */
+  hideLabel?: boolean | undefined;
   /** Etiketin altındaki kısa açıklama. */
   description?: string | undefined;
   /** İşaretli mi? Verilirse siz yönetirsiniz. */

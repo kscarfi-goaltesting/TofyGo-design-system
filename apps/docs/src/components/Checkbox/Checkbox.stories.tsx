@@ -18,6 +18,8 @@ export const Indeterminate: Story = { args: { label: 'Whole class', description:
 export const NotYet: Story = { args: { label: 'I agree to the terms', status: 'not-yet', message: 'Tick this box to go on.' }, parameters: { audience: 'adult' } };
 export const Correct: Story = { args: { label: 'I read it out loud', status: 'correct', message: 'Good reading.', defaultChecked: true } };
 export const Disabled: Story = { args: { disabled: true } };
+/** Adı yanındaki satır söylüyor: ekranda görünmez, ekran okuyucu okur. */
+export const HiddenLabel: Story = { args: { label: 'Select Deniz', hideLabel: true }, parameters: { audience: 'adult' } };
 
 /** Bütün boylar ve durumlar. */
 export const Overview: Story = {

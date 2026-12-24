@@ -28,6 +28,7 @@ export default {
     { topic: 'Uzun metin', text: 'Ad ve açıklama alt satıra iner. Kutu ilk satırın hizasında kalır.' },
     { topic: 'Geniş kap', text: 'Yazı en çok 680 px yer kaplar. Satır geniş ekranda uzayıp gitmez.' },
     { topic: 'Yarım işaret', text: '`indeterminate` verilince onay yerine çizgi durur: listenin bir kısmı seçilidir. Dokununca `onChange(true)` gelir, çizgiyi ekran kaldırır.' },
+    { topic: 'Gizli ad', text: '`hideLabel` adı ekrandan kaldırır, ekran okuyucu yine okur. Tablo satırındaki kutu böyledir.' },
     { topic: 'Sonuç', text: '`message` satırın altına gelir. İkonu kutunun, cümlesi adın hizasındadır.' },
     { topic: 'Kapalıyken', text: 'Yazı okunur kalır. Web’de Tab kapalı kutuyu atlar, native’de ekran okuyucu onu kapalı diye okur.' },
     { topic: 'Boy', text: 'Verilmezse `md`. Kutu 24, 28 ya da 32 px olur.' },

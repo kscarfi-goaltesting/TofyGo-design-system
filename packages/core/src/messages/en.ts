@@ -218,6 +218,10 @@ export const Tooltip = { label: 'More info' };
 export const Carousel = {
   role: 'carousel',
   slide: 'slide',
+  /** Ekran okuyucunun duyduğu sıra. */
+  position: (item: number, count: number) => `${item} of ${count}`,
+  /** Sekizden çok durakta noktaların yerine görünen yazı. */
+  short: (stop: number, count: number) => `${stop} / ${count}`,
   go: (label: string) => `Go to ${label}`,
 };
 
