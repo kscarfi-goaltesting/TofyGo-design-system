@@ -1,16 +1,24 @@
 import type { CSSProperties } from 'react';
-import { LessonProgressTexts, mostPrints, useLessonProgress, useMessages, type LessonProgressProps as CoreLessonProgressProps } from '@tofygo/core';
+import { commonTexts, LessonProgressTexts, mostPrints, useLessonProgress, useMessages, type LessonProgressProps as CoreLessonProgressProps } from '@tofygo/core';
+import { CloseIcon } from '@tofygo/icons';
+import { IconButton } from '../IconButton/IconButton.tsx';
 import { cx } from '../internal/cx.ts';
 import { PawGlyph } from '../internal/paw.tsx';
 import type { WebProps } from '../internal/web-props.ts';
 
 export interface LessonProgressProps extends CoreLessonProgressProps, WebProps<HTMLDivElement> {}
 
-export function LessonProgress({ value: asked, total: count, label, lessonId, testID, className, id, ref }: LessonProgressProps) {
+export function LessonProgress({ value: asked, total: count, label, lessonId, onClose, testID, className, id, ref }: LessonProgressProps) {
   const messages = useMessages(LessonProgressTexts);
+  const { close } = useMessages(commonTexts);
   const { value, total, ratio } = useLessonProgress({ value: asked, total: count, lessonId });
   return (
     <div ref={ref} id={id} className={cx('tg-lesson-progress', className)} data-testid={testID}>
+      {onClose && (
+        <span className="tg-lesson-progress__close">
+          <IconButton icon={CloseIcon} label={close} size="md" onPress={onClose} />
+        </span>
+      )}
       <div
         className="tg-lesson-progress__track"
         role="progressbar"
@@ -24,7 +32,7 @@ export function LessonProgress({ value: asked, total: count, label, lessonId, te
         <span className="tg-lesson-progress__fill" />
         {total <= mostPrints
           ? Array.from({ length: total }, (_, index) => (
-              <span key={index} className="tg-lesson-progress__print" data-visible={index < value || undefined} style={{ '--_at': (index + 1) / total } as CSSProperties}>
+              <span key={index} className="tg-lesson-progress__print" data-visible={index < value || undefined} style={{ '--_at': (index + 0.5) / total } as CSSProperties}>
                 <PawGlyph flat />
               </span>
             ))

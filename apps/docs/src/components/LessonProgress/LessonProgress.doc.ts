@@ -10,8 +10,9 @@ export default {
     { text: 'Yıldızlar gösterilecekse', use: 'TaskStars' },
   ],
   anatomy: {
-    story: 'Default',
+    story: 'WithClose',
     parts: [
+      { name: 'Kapatma', selector: '.tg-lesson-progress__close .tg-icon-button', text: '`onClose` verilince çıkar. Soru ekranından buradan çıkılır.' },
       { name: 'Çubuk', selector: '.tg-lesson-progress__track', text: '20 px yüksekliğinde. Boyu görevdeki soru sayısına bölünür.' },
       { name: 'Dolan kısım', selector: '.tg-lesson-progress__fill', text: 'Yalnızca ileri gider.' },
       { name: 'Pati izi', selector: '.tg-lesson-progress__print', text: 'Biten her soru bir iz bırakır. Ondan çok soruda izin yerini ince bir çentik alır.' },
@@ -27,6 +28,7 @@ export default {
     { topic: 'Geri gitmez', text: 'Daha küçük bir `value` gelirse çubuk olduğu yerde kalır.' },
     { topic: 'Pati izleri', text: 'On soruya kadar her biten soru bir iz bırakır. Daha uzun görevde izler sıkışır; o zaman çubuk çentiklere bölünür.' },
     { topic: 'Yeni ders', text: '`lessonId` değişince çubuk baştan başlar.' },
+    { topic: 'Kenar hizası', text: 'Çarpı, altındaki içeriğin sol kenarıyla aynı dikey çizgidedir. Basılı tonu kenara taşar.' },
     { topic: 'Dar kap', text: 'Çubuk kısalır, sayı tam görünür. İki basamaklı sayı gelince çubuk zıplamaz.' },
     { topic: 'Uzun metin', text: 'Yoktur: yalnızca sayı yazar. `label` görünmez, ekran okuyucu söyler.' },
     { topic: 'Boş hâl', text: 'Derse başlarken çubuk boştur ve “0 / 10” yazar.' },
@@ -44,6 +46,13 @@ export default {
     rules: ['Yanına söz yazılmaz. Sayı yeter.', '`label` yalnızca ekran okuyucu içindir.'],
     examples: [{ audience: 'child', good: '6 / 10', bad: '60% complete' }],
   },
-  accessibility: { keyboard: [], says: ['Questions, 6 of 10, progress bar'], notes: ['Yan yana duran sayı okuyucuya ikinci kez okunmaz.', 'Her soruda ayrıca duyurulmaz; çocuk istediğinde bakar.'] },
+  accessibility: {
+    keyboard: [
+      { keys: 'Tab', does: 'Kapatma butonuna geçer. Çubuk odak almaz.' },
+      { keys: 'Enter ya da Boşluk', does: 'Soru ekranını kapatır.' },
+    ],
+    says: ['Close, button', 'Questions, 6 of 10, progress bar'],
+    notes: ['Yan yana duran sayı okuyucuya ikinci kez okunmaz.', 'Her soruda ayrıca duyurulmaz; çocuk istediğinde bakar.'],
+  },
   related: ['PawProgress', 'ProgressBar', 'Stepper'],
 } satisfies ComponentDoc;

@@ -1,6 +1,5 @@
 import { useState } from 'react';
-import { CloseIcon } from '@tofygo/icons';
-import { AnswerGroup, Celebration, commonTexts, FeedbackBar, HintButton, IconButton, LessonProgress, QuestionHeader, SafeAreaScreen, ScreenTransition, Stack, useAnswerFlow, useAtLeast, useAudio, useMessages, type AudioSource, type CityName } from '@tofygo/ui';
+import { AnswerGroup, Celebration, FeedbackBar, HintButton, LessonProgress, QuestionHeader, SafeAreaScreen, ScreenTransition, Stack, useAnswerFlow, useAtLeast, useAudio, type AudioSource, type CityName } from '@tofygo/ui';
 
 export interface TalkQuestion {
   id: string;
@@ -26,8 +25,6 @@ export function Question({ questions, city, onClose }: QuestionProps) {
   const [firstTries, setFirstTries] = useState(0);
   // Yer varken şıklar büyür ve dev izin parmakları pencere olur. Yatay telefonda iz düz kalır.
   const tall = useAtLeast('md', 'height');
-  // Hazır sözler sağlayıcının dilinde gelir.
-  const { close } = useMessages(commonTexts);
   const question = questions[Math.min(index, questions.length - 1)]!;
   const talk = useAudio(question.audio);
   const flow = useAnswerFlow({
@@ -53,12 +50,7 @@ export function Question({ questions, city, onClose }: QuestionProps) {
 
   return (
     <SafeAreaScreen paw="bottom-right" city={tall && !hinting ? city : undefined} scroll footer={<FeedbackBar kind={flow.feedback} playKey={flow.attempts} onAction={next} />}>
-      <Stack direction="horizontal" gap="sm">
-        <IconButton icon={CloseIcon} label={close} onPress={onClose} />
-        <Stack grow>
-          <LessonProgress value={index + (flow.isFinished ? 1 : 0)} total={questions.length} />
-        </Stack>
-      </Stack>
+      <LessonProgress value={index + (flow.isFinished ? 1 : 0)} total={questions.length} onClose={onClose} />
       <ScreenTransition screenKey={question.id}>
         <Stack gap="md" grow>
           <QuestionHeader audio={talk} position={`Question ${index + 1} of ${questions.length}`}>

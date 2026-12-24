@@ -59,9 +59,10 @@
       "$description": "Biten sorunun dolu kısımda bıraktığı pati izi",
       "size": {
         "$value": {
-          "value": 12,
+          "value": 16,
           "unit": "px"
-        }
+        },
+        "$description": "Patinin görünen eni 14 px kadardır, kalanı çizimin kendi payıdır"
       },
       "sway": {
         "$value": {
@@ -74,6 +75,14 @@
     "print-color": {
       "$value": "{text.on-primary}",
       "$description": "Pati izi. Süstür, bilgiyi sayı taşır"
+    },
+    "close-pull": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$description": "Çarpının kendi kutusundaki boşluk: bu kadar dışarı çekilince çarpı içeriğin kenarına hizalanır"
     }
   }
 }

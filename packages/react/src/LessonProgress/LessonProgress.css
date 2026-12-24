@@ -6,6 +6,12 @@
   min-inline-size: 0;
 }
 
+/* Kapatma butonunun kutusu değil çarpısı içeriğin kenarına hizalanır, sayfa başlığındaki geri oku gibi. */
+.tg-lesson-progress__close {
+  flex: none;
+  margin-inline: calc(-1 * var(--tg-progress-close-pull)) calc(var(--tg-space-xs) - var(--tg-space-sm));
+}
+
 .tg-lesson-progress__track {
   position: relative;
   flex: 1 1 auto;
@@ -25,10 +31,13 @@
   transition: transform var(--tg-motion-progress);
 }
 
+/* İz her sorunun payının ortasına basar: dar çubukta da uçta kesilmez. */
 .tg-lesson-progress__print {
   position: absolute;
   inset-block-start: calc(50% - var(--tg-progress-print-size) / 2);
-  inset-inline-start: calc(var(--_at) * 100% - var(--tg-progress-height-lg) / 2 - var(--tg-progress-print-size) / 2);
+  inset-inline-start: calc(var(--_at) * 100% - var(--tg-progress-print-size) / 2);
+  display: grid;
+  align-items: center;
   inline-size: var(--tg-progress-print-size);
   block-size: var(--tg-progress-print-size);
   opacity: 0;

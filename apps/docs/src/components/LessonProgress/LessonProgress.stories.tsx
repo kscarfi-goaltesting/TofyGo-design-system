@@ -12,6 +12,8 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
+/** Soru ekranının üst satırı: çarpı içeriğin sol kenarındadır. */
+export const WithClose: Story = { args: { onClose: () => {} } };
 export const Moving: Story = {
   render: function Render(args) {
     const [value, setValue] = useState(3);
