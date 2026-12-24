@@ -1,0 +1,18 @@
+import type { BadgeProps as CoreBadgeProps, BadgeTone, IconTone } from '@tofygo/core';
+import { Icon } from '../Icon/Icon.tsx';
+import { cx } from '../internal/cx.ts';
+import type { WebProps } from '../internal/web-props.ts';
+
+export interface BadgeProps extends CoreBadgeProps, WebProps<HTMLSpanElement> {}
+
+/** Yumuşak zeminde ikon durumun rengini taşır; öbür tonlarda yazının rengindedir. */
+const iconTones: Partial<Record<BadgeTone, IconTone>> = { primary: 'primary', correct: 'correct', 'not-yet': 'not-yet', info: 'info' };
+
+export function Badge({ children, tone = 'neutral', emphasis = 'subtle', icon, size = 'md', testID, className, id, ref }: BadgeProps) {
+  return (
+    <span ref={ref} id={id} className={cx('tg-badge', className)} data-tone={tone} data-emphasis={emphasis} data-size={size} data-icon={icon ? '' : undefined} data-testid={testID}>
+      {icon && <Icon icon={icon} tone={(emphasis === 'subtle' && iconTones[tone]) || 'inherit'} />}
+      <span className="tg-badge__label">{children}</span>
+    </span>
+  );
+}
