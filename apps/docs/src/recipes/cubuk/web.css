@@ -1,7 +1,7 @@
 .bar {
   overflow: clip;
-  inline-size: 16rem;
-  block-size: 20px;
+  inline-size: 16rem; /* token-dışı: örneğin ölçüsü */
+  block-size: 20px; /* token-dışı: örneğin ölçüsü */
   border-radius: var(--tg-radius-full);
   background-color: var(--tg-fill-progress-empty);
 }

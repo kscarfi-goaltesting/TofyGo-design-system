@@ -21,11 +21,13 @@ export default function StampPress() {
     <View style={{ alignItems: 'center', justifyContent: 'center' }}>
       <Animated.View
         style={[
+          // token-dışı: örnek damganın ölçüsü
           { position: 'absolute', width: 128, height: 128, borderRadius: t.radius.full, borderWidth: t.lineWidth.focus, borderColor: t.tone.paper.paw },
           animate([ring, t.motion.stampRing]),
         ]}
       />
       <Animated.View style={animate([press, t.motion.stampPress], [fade, t.motion.fade])}>
+        {/* token-dışı: örnek damganın ölçüsü */}
         <Image source={stampSources.istanbul} accessibilityLabel="Istanbul stamp" style={{ width: 128, height: 128 }} />
       </Animated.View>
     </View>

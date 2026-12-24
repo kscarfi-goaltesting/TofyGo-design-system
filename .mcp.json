@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "tofygo": {
+      "command": "node",
+      "args": ["packages/mcp-server/src/server.ts"]
+    }
+  }
+}

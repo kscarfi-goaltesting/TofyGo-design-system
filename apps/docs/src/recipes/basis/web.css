@@ -1,4 +1,6 @@
 .press {
+  position: relative;
+  isolation: isolate;
   min-block-size: var(--tg-size-control-lg);
   padding-inline: var(--tg-space-md);
   border: 0;
@@ -7,16 +9,30 @@
   color: var(--tg-text-on-primary);
   font: var(--tg-type-control-lg);
 
-  /* Bırakınca: yerine döner, koyu ton biraz geç silinir. */
-  transition:
-    transform var(--tg-motion-press-out),
-    background-color var(--tg-motion-trace);
+  /* Bırakınca: yerine döner. */
+  transition: transform var(--tg-motion-press-out);
+}
+
+/* Koyu ton ayrı bir katmandır: biraz geç silinir. */
+.press::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background-color: var(--tg-fill-primary-pressed);
+  opacity: 0;
+  content: '';
+  transition: opacity var(--tg-motion-trace);
 }
 
 .press:active {
-  background-color: var(--tg-fill-primary-pressed);
   transform: translateY(var(--tg-offset-press));
 
   /* Basınca: hızlı iner. */
   transition: transform var(--tg-motion-press-in);
+}
+
+.press:active::before {
+  opacity: 1;
+  transition: none;
 }

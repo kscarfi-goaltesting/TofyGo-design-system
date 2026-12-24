@@ -1,13 +1,8 @@
 // Belge verisini denetler: 11 bölüm dolu mu, dil kurallarına uyuyor mu, adı geçen token ve bileşen var mı?
 import { existsSync, readFileSync } from 'node:fs';
+import { brandSpelling, childWords, countWords, longDash, sentences, wordLimits } from '@tofygo/lint/words';
 import type { ComponentDoc } from '../../apps/docs/src/doc.ts';
 import { components, root, type Component } from './components.ts';
-
-const words = (text: string) => text.replace(/`[^`]*`/g, 'x').split(/\s+/).filter((word) => /[\p{L}\d]/u.test(word)).length;
-const sentences = (text: string) => text.split(/(?<=[.!?…])\s+/).filter(Boolean);
-/** Çocuğa denmeyenler. Kelime sınırıyla aranır. */
-const banned = /\b(wrong|lost|lose|fail(?:ed|ure)?|hurry|last chance|miss(?:ed)? you|genius|perfect|incorrect|error|oops|TOEFL)\b/i;
-const brand = /TOFYGO|TOFY Go|Tofygo\b|tofygo'|(?<!@|`)\btofygo\b/;
 
 export async function checkDocs(targets: Component[]): Promise<string[]> {
   const meta = JSON.parse(readFileSync(`${root}packages/tokens/dist/meta.json`, 'utf8')) as { id: string }[];
@@ -37,13 +32,13 @@ export async function checkDocs(targets: Component[]): Promise<string[]> {
 
     const prose = [doc.summary, ...doc.when, ...doc.whenNot.map((x) => x.text), ...doc.anatomy.parts.map((x) => x.text), ...doc.rules.flatMap((x) => [x.do, x.dont, x.why]), ...doc.behavior.map((x) => x.text), ...doc.motion.moments.flatMap((x) => [x.when, x.what]), ...doc.writing.rules, ...doc.accessibility.keyboard.map((x) => x.does), ...(doc.accessibility.notes ?? [])];
     for (const text of prose) {
-      for (const sentence of sentences(text)) if (words(sentence) > 22) say(`cümle ${words(sentence)} kelime, en çok 22: "${sentence.slice(0, 80)}…"`);
-      if (/—|–/.test(text)) say(`uzun çizgi kullanma: "${text.slice(0, 60)}…"`);
-      if (brand.test(text)) say(`marka adı yanlış: "${text.slice(0, 60)}…"`);
+      for (const sentence of sentences(text)) if (countWords(sentence) > wordLimits.adult) say(`cümle ${countWords(sentence)} kelime, en çok ${wordLimits.adult}: "${sentence.slice(0, 80)}…"`);
+      if (longDash.test(text)) say(`uzun çizgi kullanma: "${text.slice(0, 60)}…"`);
+      if (brandSpelling.test(text)) say(`marka adı yanlış: "${text.slice(0, 60)}…"`);
     }
     for (const { audience, good } of doc.writing.examples) {
-      if (audience === 'child' && banned.test(good)) say(`çocuğa denmeyen kelime: "${good}"`);
-      if (audience === 'child') for (const sentence of sentences(good)) if (words(sentence) > 8) say(`çocuk cümlesi en çok 8 kelime: "${good}"`);
+      if (audience === 'child' && childWords.test(good)) say(`çocuğa denmeyen kelime: "${good}"`);
+      if (audience === 'child') for (const sentence of sentences(good)) if (countWords(sentence) > wordLimits.child) say(`çocuk cümlesi en çok ${wordLimits.child} kelime: "${good}"`);
     }
     for (const name of [...doc.related, ...doc.whenNot.flatMap((x) => (x.use ? [x.use] : []))]) if (!names.has(name)) say(`"${name}" diye bir bileşen yok`);
     if (doc.related.includes(c.name)) say('related kendisini göstermez');
