@@ -89,6 +89,17 @@
   animation: tg-stamp-ring var(--tg-motion-stamp-ring) both;
 }
 
+/* Zorunlu renkte boş yer yazının rengiyle beklenir: kesik kenar ve ortasında pati. */
+@media (forced-colors: active) {
+  .tg-stamp__place {
+    --_empty: currentcolor;
+  }
+
+  .tg-stamp__place :where(svg:first-child) path {
+    stroke: currentcolor;
+  }
+}
+
 @keyframes tg-stamp-press {
   from {
     transform: scale(var(--tg-scale-stamp));

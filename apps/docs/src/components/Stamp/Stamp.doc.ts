@@ -26,6 +26,9 @@ export default {
     { topic: 'Dar kap', text: 'Damga kabın genişliğine küçülür, oranı bozulmaz.' },
     { topic: 'Yetişkin ekranı', text: 'Damga orada da eğik durur: eğim damganın kendi biçimidir, süs hareketi değil.' },
     { topic: 'Yeniden açılınca', text: '`animated` yalnızca kazanıldığı anda verilir. Aynı şehir bir daha basılmaz.' },
+    { topic: 'Uzun metin', text: 'Yoktur: şehrin adı çizimin içindedir ve onunla birlikte küçülür.' },
+    { topic: 'Boş hâl', text: '`state="empty"` damganın yerini ve soluk bir pati izini gösterir.' },
+    { topic: 'Hata hâli', text: 'Yoktur: basılan damga geri alınmaz, eksik damga suçlamaz.' },
   ],
   motion: {
     story: 'Pressing',
