@@ -41,7 +41,7 @@ export function Icon({ icon, size = 'sm', tone = 'default', label, playing = fal
   );
 
   return (
-    <View ref={ref} testID={testID} style={[{ width: px, height: px }, style]} {...(label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': true })}>
+    <View ref={ref} testID={testID} style={[{ width: px, height: px }, style]} {...(label ? { role: 'img', 'aria-label': label, accessible: true } : { 'aria-hidden': true })}>
       {motion ? <Moving key={`${playKey}|${playing}`} icon={icon} scale={px / icon.grid} loop={playing} motion={motion} draw={draw} /> : draw(icon.paths)}
     </View>
   );
