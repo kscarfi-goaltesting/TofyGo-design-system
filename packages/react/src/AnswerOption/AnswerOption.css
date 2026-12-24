@@ -93,6 +93,11 @@
   animation: tg-fade var(--tg-motion-fade) var(--_delay) backwards;
 }
 
+/* Cevap yokken sonucun yeri de yoktur: dar kapta boş bir satır açıp yazıyı yukarı itmez. */
+.tg-answer-option:where([data-status='idle']) .tg-answer-option__result {
+  display: none;
+}
+
 /* İki işaret aynı yerdedir, hangisi gerekirse o görünür. */
 .tg-answer-option__marks {
   display: grid;
@@ -102,7 +107,7 @@
   grid-area: 1 / 1;
 }
 
-.tg-answer-option:where([data-status='idle'], [data-status='disabled'], [data-status='selected']) .tg-answer-option__marks {
+.tg-answer-option:where([data-status='disabled'], [data-status='selected']) .tg-answer-option__marks {
   display: none;
 }
 
