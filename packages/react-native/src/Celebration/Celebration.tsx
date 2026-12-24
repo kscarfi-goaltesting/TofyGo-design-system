@@ -1,0 +1,145 @@
+import { useEffect, useEffectEvent, useRef, useState, type ReactNode } from 'react';
+import { StyleSheet, View, type HostInstance } from 'react-native';
+import Animated from 'react-native-reanimated';
+import { celebrationDuration, celebrationMoments, celebrationMotion, useCelebrationMoments, useMessages, type CelebrationProps as CoreCelebrationProps } from '@tofygo/core';
+import { InkIcon } from '@tofygo/icons';
+import { tofyMotions } from '@tofygo/motion';
+import type { Tokens } from '@tofygo/tokens/native';
+import { Button } from '../Button/Button.tsx';
+import { Heading } from '../Heading/Heading.tsx';
+import { Icon } from '../Icon/Icon.tsx';
+import { Stamp } from '../Stamp/Stamp.tsx';
+import { TaskStars } from '../TaskStars/TaskStars.tsx';
+import { Text } from '../Text/Text.tsx';
+import { useEffects, useReducedMotion, useTokens } from '../TofyProvider/context.ts';
+import { TofyStage } from '../TofyStage/TofyStage.tsx';
+import { moveFocus } from '../internal/announce.ts';
+import { useRowItem } from '../internal/container.tsx';
+import { useMoment } from '../internal/moment.ts';
+import { animate, fade, rise, type Keyframes } from '../internal/motion.ts';
+import type { NativeProps } from '../internal/native-props.ts';
+import { PawPrint } from '../internal/paw.tsx';
+import { StateScreen } from '../internal/state-screen.tsx';
+import { fromTokens } from '../internal/styles.ts';
+import { stampIn } from '../internal/word-face.tsx';
+
+export interface CelebrationProps extends CoreCelebrationProps, NativeProps {}
+
+export function Celebration(props: CelebrationProps) {
+  // Yeni görev ya da yeni şehir yeni bir kutlamadır: baştan oynar.
+  return <Show key={`${props.kind}|${props.taskNumber}|${props.city}`} {...props} />;
+}
+
+const inkRise = fromTokens((t: Tokens) => rise(t.offset.enter));
+
+function Show({ kind, title, stars, city, ink, taskNumber, actionLabel, onAction, testID, style, ref }: CelebrationProps) {
+  const messages = useMessages().Celebration;
+  const effects = useEffects();
+  const t = useTokens();
+  const token = t.celebration;
+  const reduced = useReducedMotion();
+  const rowItem = useRowItem();
+  const heading = useRef<HostInstance>(null);
+  const isCity = kind === 'city';
+  const tone = isCity ? 'paper' : 'passport';
+  const motion = celebrationMotion(kind, taskNumber);
+  const { playing } = useMoment(reduced ? null : 'show', celebrationDuration(kind));
+  const { reached, shown } = useCelebrationMoments(celebrationMoments(motion, tofyMotions[motion].cues[0] ?? 0, stars ?? 0), playing);
+
+  const cheer = useEffectEvent(() => {
+    effects.sound(isCity ? 'city-done' : 'task-done');
+    effects.haptic('celebrate');
+  });
+  const open = useEffectEvent(() => {
+    if (reduced) cheer();
+    moveFocus(heading.current);
+  });
+  useEffect(() => open(), []);
+  // Atlanan kutlamanın sesi de susar.
+  useEffect(() => {
+    if (reached === 2) cheer();
+  }, [reached]);
+
+  return (
+    <Animated.View ref={ref} testID={testID} style={[styles.screen, { backgroundColor: t.tone[tone].surface }, rowItem, reduced && animate([fade, t.motion.reduced]), style]}>
+      <GiantPaw left={isCity} color={t.tone[tone].paw} playing={playing} />
+      <StateScreen
+        tone={tone}
+        style={styles.clear}
+        action={
+          <Button variant={isCity ? 'primary' : 'accent'} fullWidth onPress={onAction}>
+            {actionLabel ?? messages.action}
+          </Button>
+        }
+      >
+        <View style={styles.scene}>
+          {isCity && city && <Stamp city={city} size="xl" animated={playing} />}
+          <View style={isCity ? { marginBottom: -token.trim.city, marginStart: -token.overlap, marginEnd: -token.trim.side } : { marginVertical: -token.trim.task }}>
+            {/* Şehirde Tofy damgayı bekler, sonra zıplar. */}
+            <TofyStage motion={isCity && !reduced && reached < 1 ? 'breathe' : motion} size={isCity ? 'md' : 'lg'} />
+          </View>
+        </View>
+        {!isCity && stars && (
+          <Part shown={shown >= 1}>
+            <TaskStars key={shown >= 1 ? 'shown' : 'wait'} value={stars} size="lg" animated={playing && shown >= 1} />
+          </Part>
+        )}
+        <View style={[styles.text, { gap: t.stateScreen.textGap }]}>
+          {/* Başlık sayfaya basılır: eğik gelir, düz oturur. */}
+          <Part shown={shown >= 2} motion={playing && animate([stampIn(t), t.motion.place], [fade, t.motion.fade])}>
+            <Heading ref={heading} level={1} align="center">
+              {title}
+            </Heading>
+          </Part>
+          {ink !== undefined && ink > 0 && (
+            <Part shown={shown >= 3} motion={playing && animate([inkRise(t), t.motion.open], [fade, t.motion.fade])}>
+              <View style={[styles.ink, { gap: t.space.xs }]}>
+                <Icon icon={InkIcon} />
+                <Text strong>{messages.ink(ink)}</Text>
+              </View>
+            </Part>
+          )}
+        </View>
+      </StateScreen>
+    </Animated.View>
+  );
+}
+
+/** Yeri baştan ayrılır: gelince hiçbir şey kaymaz. */
+const Part = ({ shown, motion, children }: { shown: boolean; motion?: ReturnType<typeof animate> | false; children: ReactNode }) => (
+  <Animated.View style={[styles.part, { opacity: shown ? 1 : 0 }, shown && motion]}>{children}</Animated.View>
+);
+
+const settle = fromTokens((t: Tokens): Record<'left' | 'right', Keyframes> => {
+  const from = (side: number) => ({ from: { transform: [{ rotate: `${side * t.tilt.paw * 2.5}deg` }, { scale: t.scale.pressed }] }, to: { transform: [{ rotate: `${side * t.tilt.paw}deg` }, { scale: 1 }] } });
+  return { left: from(1), right: from(-1) };
+});
+
+/** Tek dev iz: ilk karede köşededir, birkaç derece dönerek yerleşir. */
+function GiantPaw({ left, color, playing }: { left: boolean; color: string; playing: boolean }) {
+  const t = useTokens();
+  const [box, setBox] = useState({ width: 0, height: 0 });
+  const side = Math.min(box.width, box.height);
+  const place = left ? 'left' : 'right';
+  return (
+    <View aria-hidden onLayout={({ nativeEvent: { layout } }) => setBox({ width: layout.width, height: layout.height })} style={styles.paw}>
+      {side > 0 && (
+        <Animated.View style={[styles.print, { top: side * -0.22, [place]: side * -0.34, transform: [{ rotate: `${left ? t.tilt.paw : -t.tilt.paw}deg` }, { scale: 1 }] }, playing && animate([settle(t)[place], t.motion.place])]}>
+          <PawPrint size={side * (box.width >= t.breakpoint.md ? 0.9 : 1.2)} color={color} />
+        </Animated.View>
+      )}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  // 320 px telefonda Tofy karesinin saydam payı ekrandan taşar.
+  screen: { flexGrow: 1, width: '100%', overflow: 'hidden' },
+  clear: { backgroundColor: 'transparent' },
+  paw: { ...StyleSheet.absoluteFill, overflow: 'hidden', pointerEvents: 'none' },
+  print: { position: 'absolute' },
+  scene: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'center' },
+  part: { maxWidth: '100%', alignItems: 'center' },
+  text: { alignItems: 'center' },
+  ink: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center' },
+});
