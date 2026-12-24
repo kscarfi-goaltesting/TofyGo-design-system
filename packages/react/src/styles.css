@@ -12,7 +12,10 @@
 @import './internal/menu.css';
 @import './internal/notice.css';
 @import './internal/options.css';
+@import './internal/section.css';
 @import './internal/slide.css';
+@import './internal/slider.css';
+@import './Accordion/Accordion.css';
 @import './Alert/Alert.css';
 @import './AnswerGroup/AnswerGroup.css';
 @import './AnswerOption/AnswerOption.css';
@@ -25,6 +28,7 @@
 @import './Card/Card.css';
 @import './Checkbox/Checkbox.css';
 @import './Chip/Chip.css';
+@import './Collapsible/Collapsible.css';
 @import './ContextMenu/ContextMenu.css';
 @import './DescriptionList/DescriptionList.css';
 @import './Dialog/Dialog.css';
@@ -56,9 +60,12 @@
 @import './SkipLink/SkipLink.css';
 @import './Spinner/Spinner.css';
 @import './Stack/Stack.css';
+@import './Stepper/Stepper.css';
 @import './Surface/Surface.css';
 @import './Switch/Switch.css';
+@import './Tabs/Tabs.css';
 @import './Text/Text.css';
 @import './Textarea/Textarea.css';
+@import './Toast/Toast.css';
 @import './TofyStage/TofyStage.css';
 @import './Tooltip/Tooltip.css';
