@@ -8,6 +8,7 @@ import { browserAudio } from '../internal/audio.ts';
 import { cx } from '../internal/cx.ts';
 import { useDisabled } from '../internal/disabled.ts';
 import { usePress } from '../internal/press.ts';
+import { withWord } from '../internal/spoken.tsx';
 import type { WebProps } from '../internal/web-props.ts';
 
 export interface AudioButtonProps extends CoreAudioButtonProps, WebProps<HTMLButtonElement> {}
@@ -55,10 +56,10 @@ export function AudioButton({ text, label, source, onPress, playing: given, load
           className="tg-audio-button__press tg-press"
           data-disabled={disabled || undefined}
           data-testid={testID}
-          aria-label={label ?? (slow ? messages.slowText(text) : messages.playText(text))}
           aria-busy={loading || undefined}
           aria-disabled={disabled || undefined}
         >
+          <span className="tg-hidden">{label ?? withWord(slow ? messages.slowText : messages.playText, text)}</span>
           <span className="tg-audio-button__icon" data-hidden={late || undefined}>
             <Icon icon={failed ? SoundOffIcon : slow ? SlowIcon : ListenIcon} size={quiet} tone="inherit" playKey={wave.count} />
           </span>

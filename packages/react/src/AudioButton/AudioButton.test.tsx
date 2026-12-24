@@ -150,4 +150,12 @@ describe('AudioButton', () => {
     );
     await expectNoAxeProblems(container);
   });
+
+  it('adında kelime İngilizce, gerisi arayüzün dilinde okunur', async () => {
+    const { getByRole } = await render(<AudioButton text="cat" onPress={() => {}} />, { locale: 'tr' });
+    const button = getByRole('button').element();
+    expect(button.hasAttribute('aria-label')).toBe(false);
+    expect([...button.querySelectorAll('[lang=en]')].map((node) => node.textContent)).toEqual(['cat']);
+    await expect.element(getByRole('button', { name: /cat/ })).toBeVisible();
+  });
 });
