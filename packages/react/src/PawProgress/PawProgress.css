@@ -1,0 +1,140 @@
+.tg-paw-progress {
+  display: inline-flex;
+  flex: none;
+  flex-direction: column;
+  gap: var(--tg-paw-progress-gap);
+  align-items: center;
+  max-inline-size: 100%;
+  vertical-align: middle;
+  --_size: var(--tg-paw-progress-size-md);
+  --_full: var(--tg-paw-progress-full);
+  --_empty: var(--tg-paw-progress-empty);
+}
+
+.tg-paw-progress:where([data-size='sm']) {
+  --_size: var(--tg-paw-progress-size-sm);
+}
+
+.tg-paw-progress:where([data-size='lg']) {
+  --_size: var(--tg-paw-progress-size-lg);
+}
+
+.tg-paw-progress:where([data-size='xl']) {
+  --_size: var(--tg-paw-progress-size-xl);
+}
+
+.tg-paw-progress__paw {
+  display: block;
+  inline-size: var(--_size);
+  max-inline-size: 100%;
+  aspect-ratio: 5 / 4;
+}
+
+.tg-paw-progress :where([data-full]) .tg-paw__full,
+.tg-paw-progress:where([data-done]) .tg-paw__pad .tg-paw__full {
+  opacity: 1;
+}
+
+/* Parmak 340 ms: ağır kalkar, hızlı basar, oturur. Renk basarken gelir. */
+.tg-paw-progress:where([data-playing='press']) :where([data-turn]),
+.tg-paw-progress:where([data-playing='press'][data-done]) .tg-paw__pad {
+  animation: tg-paw-progress-press var(--_fill-time) var(--_delay) both;
+}
+
+.tg-paw-progress:where([data-playing='press']) :where([data-turn]) .tg-paw__full,
+.tg-paw-progress:where([data-playing='press'][data-done]) .tg-paw__pad .tg-paw__full {
+  animation: tg-paw-progress-fill var(--_fill-time) var(--_delay) both;
+}
+
+.tg-paw-progress:where([data-playing='fade']) :where([data-turn]) .tg-paw__full,
+.tg-paw-progress:where([data-playing='fade'][data-done]) .tg-paw__pad .tg-paw__full {
+  animation: tg-fade var(--tg-motion-reduced) both;
+}
+
+.tg-paw-progress :where(.tg-paw__pad) {
+  --_delay: var(--_pad-delay);
+}
+
+.tg-paw-progress :where([data-turn]) {
+  --_delay: calc(var(--tg-delay-toe) * var(--_turn));
+}
+
+.tg-paw-progress :where([data-turn='0']) {
+  --_turn: 0;
+}
+
+.tg-paw-progress :where([data-turn='1']) {
+  --_turn: 1;
+}
+
+.tg-paw-progress :where([data-turn='2']) {
+  --_turn: 2;
+}
+
+.tg-paw-progress :where([data-turn='3']) {
+  --_turn: 3;
+}
+
+/* Kaldır 120, bas 80, otur 140. */
+@keyframes tg-paw-progress-press {
+  0% {
+    transform: none;
+    animation-timing-function: tg(ease.lift);
+  }
+
+  35.3% {
+    transform: scale(var(--tg-scale-lifted));
+    animation-timing-function: tg(ease.press);
+  }
+
+  58.8% {
+    transform: scale(var(--tg-scale-pressed));
+    animation-timing-function: tg(ease.settle);
+  }
+
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes tg-paw-progress-fill {
+  0%,
+  35.3% {
+    opacity: 0;
+  }
+
+  58.8%,
+  100% {
+    opacity: 1;
+  }
+}
+
+.tg-paw-progress__labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--tg-paw-progress-gap);
+  justify-content: center;
+}
+
+.tg-paw-progress__label {
+  display: grid;
+  gap: var(--tg-paw-progress-label-gap);
+  justify-items: center;
+  color: var(--tg-text-soft);
+  font: var(--tg-type-helper);
+}
+
+/* İkon parmağıyla aynı renktedir: hangi adın hangi parmak olduğu renkten de okunur. */
+.tg-paw-progress__icon {
+  display: grid;
+  color: var(--_empty);
+}
+
+.tg-paw-progress__label:where([data-full]) .tg-paw-progress__icon {
+  color: var(--_full);
+}
+
+.tg-paw-progress__label:where([data-full]) {
+  color: var(--tg-text-default);
+  font: var(--tg-type-helper-strong);
+}

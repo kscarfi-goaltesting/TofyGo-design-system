@@ -1,0 +1,93 @@
+import { useEffect, useEffectEvent } from 'react';
+import { StyleSheet, Text, View } from 'react-native';
+import { pawSkills, timing, useMessages, usePawProgress, type PawProgressProps as CorePawProgressProps, type PawSkill } from '@tofygo/core';
+import { ListeningIcon, ReadingIcon, SpeakingIcon, WritingIcon } from '@tofygo/icons';
+import { Icon } from '../Icon/Icon.tsx';
+import { useEffects, useReducedMotion, useTokens } from '../TofyProvider/context.ts';
+import { InkContext } from '../internal/ink.ts';
+import { useMoment } from '../internal/moment.ts';
+import { animate, curve, fade, type Keyframes } from '../internal/motion.ts';
+import type { NativeProps } from '../internal/native-props.ts';
+import { PawGlyph } from '../internal/paw.tsx';
+import { fromTokens } from '../internal/styles.ts';
+
+export interface PawProgressProps extends CorePawProgressProps, NativeProps {}
+
+const icons = { reading: ReadingIcon, listening: ListeningIcon, speaking: SpeakingIcon, writing: WritingIcon };
+
+/** Kaldır 120, bas 80, otur 140. Kareler `PawProgress.css` ile aynıdır. */
+const press = fromTokens<Keyframes>((t) => ({
+  '0%': { transform: [{ scale: 1 }], animationTimingFunction: curve(t.ease.lift) },
+  '35.3%': { transform: [{ scale: t.scale.lifted }], animationTimingFunction: curve(t.ease.press) },
+  '58.8%': { transform: [{ scale: t.scale.pressed }], animationTimingFunction: curve(t.ease.settle) },
+  '100%': { transform: [{ scale: 1 }] },
+}));
+const fill: Keyframes = { '0%': { opacity: 0 }, '35.3%': { opacity: 0 }, '58.8%': { opacity: 1 }, '100%': { opacity: 1 } };
+
+export function PawProgress({ skills, size = 'md', city, cityId, showLabels, testID, style, ref }: PawProgressProps) {
+  const messages = useMessages().PawProgress;
+  const effects = useEffects();
+  const t = useTokens();
+  const token = t.pawProgress;
+  const reduced = useReducedMotion();
+  const { done, filling, duration, isDone, has } = usePawProgress({ skills, cityId });
+  // Yastık son parmaktan sonra dolar.
+  const { playing } = useMoment(filling.length > 0 ? `${cityId}|${done.join()}` : null, duration + (isDone ? timing.pawFill : 0));
+
+  const land = useEffectEvent((skill: PawSkill) => {
+    effects.sound(`paw-${skill}`);
+    effects.haptic('stamp');
+  });
+  useEffect(() => {
+    if (!playing) return;
+    // Nota parmak yere değerken çalar: kalkış ve basışın ortası.
+    const timers = filling.map(({ skill, delay }) => setTimeout(land, delay + timing.pawFill / 2, skill));
+    return () => timers.forEach(clearTimeout);
+  }, [playing, filling]);
+
+  const moment = { duration: timing.pawFill, delay: 0, easing: t.ease.lift };
+  const pressing = (delay: number) => (reduced ? null : animate([press(t), moment, { delay }]));
+  const coloring = (delay: number) => (reduced ? animate([fade, t.motion.reduced]) : animate([fill, moment, { delay }]));
+  const delayOf = (index: number) => (playing ? filling.find(({ skill }) => skill === pawSkills[index])?.delay : undefined);
+  return (
+    <View ref={ref} testID={testID} role="img" accessible aria-label={messages.summary(done, city)} style={[styles.box, { gap: token.gap }, style]}>
+      <PawGlyph
+        size={token.size[size]}
+        empty={token.empty}
+        full={token.full}
+        toeStyle={(index) => {
+          const delay = delayOf(index);
+          return delay === undefined ? null : pressing(delay);
+        }}
+        fullStyle={(index) => {
+          const delay = delayOf(index);
+          return [has(pawSkills[index]!) && styles.full, delay !== undefined && coloring(delay)];
+        }}
+        padStyle={[styles.pad, playing && isDone && pressing(duration)]}
+        padFullStyle={[isDone && styles.full, playing && isDone && coloring(duration)]}
+      />
+      {showLabels && (
+        <View style={[styles.labels, { gap: token.gap }]}>
+          {pawSkills.map((skill) => (
+            <View key={skill} style={[styles.label, { gap: token.labelGap }]}>
+              {/* İkon parmağıyla aynı renktedir: hangi adın hangi parmak olduğu renkten de okunur. */}
+              <InkContext value={has(skill) ? token.full : token.empty}>
+                <Icon icon={icons[skill]} tone="inherit" />
+              </InkContext>
+              <Text style={has(skill) ? [t.type.helperStrong, { color: t.text.default }] : [t.type.helper, { color: t.text.soft }]}>{messages[skill]}</Text>
+            </View>
+          ))}
+        </View>
+      )}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  box: { alignItems: 'center', maxWidth: '100%' },
+  labels: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center' },
+  label: { alignItems: 'center' },
+  full: { opacity: 1 },
+  // Yastık kendi ortasından büyür.
+  pad: { transformOrigin: '50% 69%' },
+});

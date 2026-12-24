@@ -1,0 +1,49 @@
+{
+  "$description": "PawProgress: dört beceri, dört parmak",
+  "paw-progress": {
+    "size": {
+      "$type": "dimension",
+      "sm": {
+        "$value": {
+          "value": 48,
+          "unit": "px"
+        }
+      },
+      "md": {
+        "$value": {
+          "value": 96,
+          "unit": "px"
+        }
+      },
+      "lg": {
+        "$value": {
+          "value": 160,
+          "unit": "px"
+        }
+      },
+      "xl": {
+        "$value": {
+          "value": 280,
+          "unit": "px"
+        }
+      }
+    },
+    "full": {
+      "$type": "color",
+      "$value": "{fill.progress.full}"
+    },
+    "empty": {
+      "$type": "color",
+      "$value": "{fill.progress.empty}"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$description": "Pati ile beceri adlarının arası",
+      "$value": "{space.sm}"
+    },
+    "label-gap": {
+      "$type": "dimension",
+      "$value": "{space.xs}"
+    }
+  }
+}
