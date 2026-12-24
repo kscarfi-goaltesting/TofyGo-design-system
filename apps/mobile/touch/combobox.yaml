@@ -1,0 +1,20 @@
+# Panel yazmak için açılır: klavye kendiliğinden gelir, arama kutusu ve sonuç onun üstünde kalır. Yeri görüntüden bakılır.
+appId: com.tofygo.designsystem
+name: Combobox’ta yazarak aranır ve seçilir
+---
+- runFlow:
+    file: common/open.yaml
+    env:
+      STORY: combobox--default
+- tapOn: Type a city
+- assertVisible: Adana
+- waitForAnimationToEnd
+- takeScreenshot: arama-acik
+- inputText: izm
+- assertVisible: İzmir
+- assertNotVisible: Adana
+- takeScreenshot: arama
+- tapOn: İzmir
+- waitForAnimationToEnd
+- assertVisible: .*İzmir
+- takeScreenshot: arama-secildi

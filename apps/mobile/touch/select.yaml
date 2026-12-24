@@ -1,0 +1,17 @@
+# Seçili satır on altıncıdır. Liste oradan açılırsa sonuncusu kaydırmadan görünür, ilki görünmez.
+appId: com.tofygo.designsystem
+name: Select uzun listeyi seçili satırdan açar
+---
+- runFlow:
+    file: common/open.yaml
+    env:
+      STORY: select--long
+- tapOn: Şanlıurfa
+- assertVisible: Van
+- assertNotVisible: Adana
+- waitForAnimationToEnd
+- takeScreenshot: uzun-liste
+- tapOn: Van
+- waitForAnimationToEnd
+- assertVisible: .*Van
+- assertNotVisible: Trabzon
