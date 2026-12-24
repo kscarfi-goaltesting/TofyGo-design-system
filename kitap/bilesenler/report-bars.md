@@ -64,7 +64,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/report-bars/no-verdict-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/report-bars/no-verdict-yap.webp" alt="Yap: Yalnızca en uzun çubuk koyu."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/report-bars/no-verdict-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/report-bars/no-verdict-yap.png" alt="Yap: Yalnızca en uzun çubuk koyu."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Yalnızca en uzun çubuk koyu.
@@ -74,7 +74,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/report-bars/no-verdict-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/report-bars/no-verdict-yapma.webp" alt="Yapma: Çubukların arasında &quot;best&quot; ve &quot;worst&quot; yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/report-bars/no-verdict-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/report-bars/no-verdict-yapma.png" alt="Yapma: Çubukların arasında &quot;best&quot; ve &quot;worst&quot; yazıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Çubukların arasında "best" ve "worst" yazıyor.
@@ -88,7 +88,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/report-bars/say-what-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/report-bars/say-what-yap.webp" alt="Yap: Neyin sayıldığı yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/report-bars/say-what-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/report-bars/say-what-yap.png" alt="Yap: Neyin sayıldığı yazıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Neyin sayıldığı yazıyor.
@@ -98,7 +98,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/report-bars/say-what-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/report-bars/say-what-yapma.webp" alt="Yapma: Yalnızca &quot;Results&quot; yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/report-bars/say-what-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/report-bars/say-what-yapma.png" alt="Yapma: Yalnızca &quot;Results&quot; yazıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Yalnızca "Results" yazıyor.
@@ -112,7 +112,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/report-bars/no-children-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/report-bars/no-children-yap.webp" alt="Yap: Satırlar soru türleri."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/report-bars/no-children-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/report-bars/no-children-yap.png" alt="Yap: Satırlar soru türleri."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Satırlar soru türleri.
@@ -122,7 +122,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/report-bars/no-children-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/report-bars/no-children-yapma.webp" alt="Yapma: Satırlar çocukların adları."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/report-bars/no-children-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/report-bars/no-children-yapma.png" alt="Yapma: Satırlar çocukların adları."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Satırlar çocukların adları.
@@ -138,7 +138,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/report-bars/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/report-bars/parcalar.webp" alt="ReportBars bileşeninin numaralı parçaları: 1 Neyin sayısı, 2 Ad, 3 Çubuk, 4 Sıfır çizgisi, 5 Sayı"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/report-bars/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/report-bars/parcalar.png" alt="ReportBars bileşeninin numaralı parçaları: 1 Neyin sayısı, 2 Ad, 3 Çubuk, 4 Sayı"></picture></figure>
 
 {% endcolumn %}
 
@@ -146,9 +146,8 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 1. **Neyin sayısı.** Çubukların neyi saydığını söyler. Birim burada yazar.
 2. **Ad.** Dar kapta çubuğun üstünde, geniş kapta solundadır.
-3. **Çubuk.** En uzunu mor ve dolu, kalanı açık ve koyu kenarlıdır.
-4. **Sıfır çizgisi.** Çubuk değildir, ölçeğin başladığı yeri gösterir.
-5. **Sayı.** Çubuğun yanında yazar. Bu yüzden eksen ve ızgara gerekmez.
+3. **Çubuk.** En uzunu belirgin mor, kalanı daha sakin bir tondadır.
+4. **Sayı.** Çubuğun ya da son izin yanında yazar. Bu yüzden eksen ve ızgara gerekmez.
 
 {% endcolumn %}
 {% endcolumns %}
@@ -165,14 +164,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | Durum | Ne olur |
 | --- | --- |
 | **Ölçek** | En büyük sayı bütün yeri kaplar. `max` verilirse çubuklar ona göre uzar. |
-| **Pati izi** | `marks="paw"` her işi bir izle gösterir. Ölçek ondan büyükse ya da sayı kesirliyse satır yine çubukla çizilir. |
+| **Pati izi** | `marks="paw"` her işi bir izle gösterir, sayı son izin hemen yanındadır. Ölçek ondan büyükse ya da sayı kesirliyse satır yine çubukla çizilir. |
 | **Eşitlik** | En büyük sayı iki satırda varsa ikisi de koyu olur. |
-| **Boş hâl** | Satır yoksa “The bars start after the first lesson.” yazar. Sıfır olan satırda ince bir iz kalır. |
+| **Boş hâl** | Satır yoksa “The bars start after the first lesson.” yazar. Sıfır olan satırda çubuk çizilmez, yalnızca 0 yazar. |
 | **Küçük değer** | Sıfırdan büyük en küçük sayının çubuğu 8 px olur. Sıfırla karışmaz. |
 | **Sıra** | Satırlar verildiği sırada çizilir. Çoktan aza sıralamak uygulamanın işidir. |
 | **Uzun ad** | Alt satıra iner, kesilmez. Çubuklar yine aynı yerden başlar ve aynı ölçekte kalır. |
 | **Boylar** | `md` kartın içindir. `lg` çubukları ve aralarını büyütür, sayfanın ana raporunda kullanılır. |
-| **Dar kap** | Çubuklar kapla kısalır, oranları korunur. Sayı bölünmez. |
+| **Dar kap** | Çubuklar kapla kısalır, oranları korunur. Pati izleri birlikte küçülür. Sayı bölünmez. |
 | **Hata hâli** | Yoktur: yalnızca okunur. Sayılar gelemezse çubukların yerine `Alert` konur. |
 
 ## Hareket
@@ -363,7 +362,7 @@ export default function Toes() {
 
 - Web'de gerçek bir tablodur: ekran okuyucu satır satır gezer. Çubuklar ve izler süstür, okunmaz.
 - iOS ve Android'de her satır tek seferde okunur.
-- Gri tonda da ayrılır: en uzun çubuk doludur, kalanı kenarlıdır.
+- Renk tek işaret değildir: çubuğun boyu ve yanındaki sayı aynı şeyi söyler.
 
 ## Kod
 
@@ -452,7 +451,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>ReportBars okur: 23 bileşen token'ı</summary>
+<summary>ReportBars okur: 21 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
@@ -460,11 +459,10 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `report-bars.bar.lg` | 28 px |  |
 | `report-bars.bar-radius.md` | 8 px |  |
 | `report-bars.bar-radius.lg` | 12 px |  |
-| `report-bars.border` | açık `#8066b4`, koyu `#9c86cc` | `chart.rest-border` |
 | `report-bars.caption` | Atkinson Hyperlegible Next 400, 15/1.4 | `type.helper` |
 | `report-bars.caption-gap` | 16 px | `space.sm` |
 | `report-bars.fill.first` | açık `#8350da`, koyu `#b596e9` | `chart.first` |
-| `report-bars.fill.rest` | açık `#b596e9`, koyu `#5b4386` | `chart.rest` |
+| `report-bars.fill.rest` | açık `#9c86cc`, koyu `#876eba` | `chart.rest` |
 | `report-bars.label` | Atkinson Hyperlegible Next 400, 18/1.5 | `type.body` |
 | `report-bars.label-gap` | 4 px | `inner.xs` |
 | `report-bars.least` | 8 px |  |
@@ -473,12 +471,11 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `report-bars.print.gap` | 4 px | `inner.xs` |
 | `report-bars.print.size.md` | 24 px |  |
 | `report-bars.print.size.lg` | 32 px |  |
+| `report-bars.print.value-gap` | 12 px | `inner.md` |
 | `report-bars.row-gap.md` | 16 px | `space.sm` |
 | `report-bars.row-gap.lg` | 20 px | `inner.xl` |
 | `report-bars.space` | 16 px | `space.sm` |
 | `report-bars.value` | Atkinson Hyperlegible Next 700, 18/1.3 | `type.label` |
-| `report-bars.zero.fill` | açık `#8066b4`, koyu `#9c86cc` | `border.control` |
-| `report-bars.zero.width` | 2 px | `line-width.control` |
 
 </details>
 

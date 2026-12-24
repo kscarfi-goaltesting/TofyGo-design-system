@@ -66,7 +66,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/side-navigation/one-menu-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/side-navigation/one-menu-yap.webp" alt="Yap: Yalnızca öğretmenin sayfaları."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/side-navigation/one-menu-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/side-navigation/one-menu-yap.png" alt="Yap: Yalnızca öğretmenin sayfaları."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Yalnızca öğretmenin sayfaları.
@@ -76,7 +76,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/side-navigation/one-menu-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/side-navigation/one-menu-yapma.webp" alt="Yapma: Çocuğun sayfaları da aynı menüde."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/side-navigation/one-menu-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/side-navigation/one-menu-yapma.png" alt="Yapma: Çocuğun sayfaları da aynı menüde."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Çocuğun sayfaları da aynı menüde.
@@ -90,7 +90,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/side-navigation/no-main-action-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/side-navigation/no-main-action-yap.webp" alt="Yap: Menüde yalnızca sayfalar var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/side-navigation/no-main-action-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/side-navigation/no-main-action-yap.png" alt="Yap: Menüde yalnızca sayfalar var."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Menüde yalnızca sayfalar var.
@@ -100,7 +100,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/side-navigation/no-main-action-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/side-navigation/no-main-action-yapma.webp" alt="Yapma: Yazdırma butonu menünün altında."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/side-navigation/no-main-action-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/side-navigation/no-main-action-yapma.png" alt="Yapma: Yazdırma butonu menünün altında."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Yazdırma butonu menünün altında.
@@ -114,7 +114,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/side-navigation/open-first-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/side-navigation/open-first-yap.webp" alt="Yap: Menü açık başlar, isteyen daraltır."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/side-navigation/open-first-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/side-navigation/open-first-yap.png" alt="Yap: Menü açık başlar, isteyen daraltır."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Menü açık başlar, isteyen daraltır.
@@ -124,7 +124,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/side-navigation/open-first-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/side-navigation/open-first-yapma.webp" alt="Yapma: Yalnızca ikonlar var, genişletme butonu yok."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/side-navigation/open-first-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/side-navigation/open-first-yapma.png" alt="Yapma: Yalnızca ikonlar var, genişletme butonu yok."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Yalnızca ikonlar var, genişletme butonu yok.
@@ -140,7 +140,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/side-navigation/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/side-navigation/parcalar.webp" alt="SideNavigation bileşeninin numaralı parçaları: 1 Üst bölüm, 2 Seçili sayfa, 3 Alt bölüm, 4 Daraltma butonu"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/side-navigation/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/side-navigation/parcalar.png" alt="SideNavigation bileşeninin numaralı parçaları: 1 Üst bölüm, 2 Seçili sayfa, 3 Alt bölüm, 4 Daraltma butonu"></picture></figure>
 
 {% endcolumn %}
 

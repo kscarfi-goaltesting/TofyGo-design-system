@@ -66,7 +66,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/dialog/say-what-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/dialog/say-what-yap.webp" alt="Yap: Başlık ve butonlar işi söylüyor: &quot;Delete Class 4B?&quot;, &quot;Delete class&quot;, &quot;Keep class&quot;."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/dialog/say-what-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/dialog/say-what-yap.png" alt="Yap: Başlık ve butonlar işi söylüyor: &quot;Delete Class 4B?&quot;, &quot;Delete class&quot;, &quot;Keep class&quot;."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Başlık ve butonlar işi söylüyor: "Delete Class 4B?", "Delete class", "Keep class".
@@ -76,7 +76,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/dialog/say-what-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/dialog/say-what-yapma.webp" alt="Yapma: &quot;Are you sure?&quot; ve altında &quot;Yes&quot;, &quot;No&quot;."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/dialog/say-what-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/dialog/say-what-yapma.png" alt="Yapma: &quot;Are you sure?&quot; ve altında &quot;Yes&quot;, &quot;No&quot;."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** "Are you sure?" ve altında "Yes", "No".
@@ -90,7 +90,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/dialog/two-actions-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/dialog/two-actions-yap.webp" alt="Yap: En çok iki buton."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/dialog/two-actions-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/dialog/two-actions-yap.png" alt="Yap: En çok iki buton."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** En çok iki buton.
@@ -100,7 +100,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/dialog/two-actions-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/dialog/two-actions-yapma.webp" alt="Yapma: Yan yana üç dört seçenek."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/dialog/two-actions-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/dialog/two-actions-yapma.png" alt="Yapma: Yan yana üç dört seçenek."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Yan yana üç dört seçenek.
@@ -114,7 +114,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/dialog/child-leaves-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/dialog/child-leaves-yap.webp" alt="Yap: Çocuk çıkınca ekran kapanıyor, yolculuk yerinde duruyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/dialog/child-leaves-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/dialog/child-leaves-yap.png" alt="Yap: Çocuk çıkınca ekran kapanıyor, yolculuk yerinde duruyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Çocuk çıkınca ekran kapanıyor, yolculuk yerinde duruyor.
@@ -124,7 +124,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/dialog/child-leaves-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/dialog/child-leaves-yapma.webp" alt="Yapma: Çocuğa çıkarken &quot;Are you sure?&quot; diye soruluyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/dialog/child-leaves-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/dialog/child-leaves-yapma.png" alt="Yapma: Çocuğa çıkarken &quot;Are you sure?&quot; diye soruluyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Çocuğa çıkarken "Are you sure?" diye soruluyor.
@@ -140,7 +140,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/dialog/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/dialog/parcalar.webp" alt="Dialog bileşeninin numaralı parçaları: 1 Başlık, 2 Kapatma, 3 İçerik, 4 Butonlar"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/dialog/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/dialog/parcalar.png" alt="Dialog bileşeninin numaralı parçaları: 1 Başlık, 2 Kapatma, 3 İçerik, 4 Butonlar"></picture></figure>
 
 {% endcolumn %}
 

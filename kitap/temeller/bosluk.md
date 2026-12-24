@@ -22,7 +22,7 @@ Sarı alan, iki parça arasındaki boşluktur.
 
 Aynı boydaki bütün kontroller aynı yüksekliktedir. Yan yana konunca çizgi bozulmaz.
 
-<figure><picture><source srcset="../.gitbook/assets/temel/bosluk/yukseklikler-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/bosluk/yukseklikler.webp" alt="Beş boyda buton, ikon butonu ve metin alanı yan yana"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/temel/bosluk/yukseklikler-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/bosluk/yukseklikler.png" alt="Beş boyda buton, ikon butonu ve metin alanı yan yana"></picture></figure>
 
 - Çocuk ekranında ana buton `lg` (56 px), karşılama ve bitişte `xl` (64 px).
 - Yetişkin ekranında buton ve alan `md` (48 px).
@@ -66,7 +66,7 @@ Sıra token’la verilir. Kimse 9999 yazmaz.
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/temel/bosluk/ayni-boy-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/bosluk/ayni-boy-yap.webp" alt="Yap: Yan yana duran kontroller aynı boyda."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/temel/bosluk/ayni-boy-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/bosluk/ayni-boy-yap.png" alt="Yap: Yan yana duran kontroller aynı boyda."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Yan yana duran kontroller aynı boyda.
@@ -76,7 +76,7 @@ Sıra token’la verilir. Kimse 9999 yazmaz.
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/temel/bosluk/ayni-boy-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/bosluk/ayni-boy-yapma.webp" alt="Yapma: Her kontrol başka boyda."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/temel/bosluk/ayni-boy-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/bosluk/ayni-boy-yapma.png" alt="Yapma: Her kontrol başka boyda."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Her kontrol başka boyda.

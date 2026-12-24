@@ -64,7 +64,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/password-field/rules-first-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/password-field/rules-first-yap.webp" alt="Yap: Kurallar yazmadan önce görünüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/password-field/rules-first-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/password-field/rules-first-yap.png" alt="Yap: Kurallar yazmadan önce görünüyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Kurallar yazmadan önce görünüyor.
@@ -74,7 +74,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/password-field/rules-first-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/password-field/rules-first-yapma.webp" alt="Yapma: Kural ancak gönderince söyleniyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/password-field/rules-first-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/password-field/rules-first-yapma.png" alt="Yapma: Kural ancak gönderince söyleniyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Kural ancak gönderince söyleniyor.
@@ -88,7 +88,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/password-field/one-field-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/password-field/one-field-yap.webp" alt="Yap: Tek alan ve göster butonu var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/password-field/one-field-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/password-field/one-field-yap.png" alt="Yap: Tek alan ve göster butonu var."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Tek alan ve göster butonu var.
@@ -98,7 +98,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/password-field/one-field-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/password-field/one-field-yapma.webp" alt="Yapma: Aynı şifre iki kez yazdırılıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/password-field/one-field-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/password-field/one-field-yapma.png" alt="Yapma: Aynı şifre iki kez yazdırılıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Aynı şifre iki kez yazdırılıyor.
@@ -112,7 +112,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/password-field/few-rules-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/password-field/few-rules-yap.webp" alt="Yap: İki kural var: uzunluk ve sayı."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/password-field/few-rules-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/password-field/few-rules-yap.png" alt="Yap: İki kural var: uzunluk ve sayı."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** İki kural var: uzunluk ve sayı.
@@ -122,7 +122,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/password-field/few-rules-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/password-field/few-rules-yapma.webp" alt="Yapma: Altı kural var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/password-field/few-rules-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/password-field/few-rules-yapma.png" alt="Yapma: Altı kural var."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Altı kural var.
@@ -138,7 +138,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/password-field/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/password-field/parcalar.webp" alt="PasswordField bileşeninin numaralı parçaları: 1 Etiket, 2 Göster, 3 Kurallar"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/password-field/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/password-field/parcalar.png" alt="PasswordField bileşeninin numaralı parçaları: 1 Etiket, 2 Göster, 3 Kurallar"></picture></figure>
 
 {% endcolumn %}
 

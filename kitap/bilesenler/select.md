@@ -67,7 +67,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/select/show-few-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/select/show-few-yap.webp" alt="Yap: İki seçenek göz önünde duruyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/select/show-few-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/select/show-few-yap.png" alt="Yap: İki seçenek göz önünde duruyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** İki seçenek göz önünde duruyor.
@@ -77,7 +77,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/select/show-few-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/select/show-few-yapma.webp" alt="Yapma: İki seçenek listenin arkasında."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/select/show-few-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/select/show-few-yapma.png" alt="Yapma: İki seçenek listenin arkasında."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** İki seçenek listenin arkasında.
@@ -91,7 +91,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/select/order-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/select/order-yap.webp" alt="Yap: Sınıflar bilinen sırada."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/select/order-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/select/order-yap.png" alt="Yap: Sınıflar bilinen sırada."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Sınıflar bilinen sırada.
@@ -101,7 +101,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/select/order-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/select/order-yapma.webp" alt="Yapma: Sınıflar eklendikleri sırada."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/select/order-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/select/order-yapma.png" alt="Yapma: Sınıflar eklendikleri sırada."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Sınıflar eklendikleri sırada.
@@ -115,7 +115,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/select/say-next-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/select/say-next-yap.webp" alt="Yap: Yer tutucu ve mesaj ne yapılacağını söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/select/say-next-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/select/say-next-yap.png" alt="Yap: Yer tutucu ve mesaj ne yapılacağını söylüyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Yer tutucu ve mesaj ne yapılacağını söylüyor.
@@ -125,7 +125,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/select/say-next-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/select/say-next-yapma.webp" alt="Yapma: Yer tutucu etiketi yineliyor, mesaj yalnızca eksiği söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/select/say-next-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/select/say-next-yapma.png" alt="Yapma: Yer tutucu etiketi yineliyor, mesaj yalnızca eksiği söylüyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Yer tutucu etiketi yineliyor, mesaj yalnızca eksiği söylüyor.
@@ -139,7 +139,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/select/not-for-answers-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/select/not-for-answers-yap.webp" alt="Yap: Şıklar soruyla birlikte görünüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/select/not-for-answers-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/select/not-for-answers-yap.png" alt="Yap: Şıklar soruyla birlikte görünüyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Şıklar soruyla birlikte görünüyor.
@@ -149,7 +149,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/select/not-for-answers-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/select/not-for-answers-yapma.webp" alt="Yapma: Şıklar açılan listede."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/select/not-for-answers-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/select/not-for-answers-yapma.png" alt="Yapma: Şıklar açılan listede."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Şıklar açılan listede.
@@ -165,7 +165,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/select/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/select/parcalar.webp" alt="Select bileşeninin numaralı parçaları: 1 Etiket, 2 Değer, 3 Ok"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/select/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/select/parcalar.png" alt="Select bileşeninin numaralı parçaları: 1 Etiket, 2 Değer, 3 Ok"></picture></figure>
 
 {% endcolumn %}
 

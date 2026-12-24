@@ -65,7 +65,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/audio-button/word-near-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/audio-button/word-near-yap.webp" alt="Yap: Buton kelimenin hemen altında."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/audio-button/word-near-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/audio-button/word-near-yap.png" alt="Yap: Buton kelimenin hemen altında."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Buton kelimenin hemen altında.
@@ -75,7 +75,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/audio-button/word-near-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/audio-button/word-near-yapma.webp" alt="Yapma: Kelime bir kartta, butonu ötekinde."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/audio-button/word-near-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/audio-button/word-near-yapma.png" alt="Yapma: Kelime bir kartta, butonu ötekinde."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Kelime bir kartta, butonu ötekinde.
@@ -89,7 +89,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/audio-button/slow-small-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/audio-button/slow-small-yap.webp" alt="Yap: Yavaş dinleme küçük ve sakin."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/audio-button/slow-small-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/audio-button/slow-small-yap.png" alt="Yap: Yavaş dinleme küçük ve sakin."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Yavaş dinleme küçük ve sakin.
@@ -99,7 +99,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/audio-button/slow-small-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/audio-button/slow-small-yapma.webp" alt="Yapma: İki büyük mor buton yan yana."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/audio-button/slow-small-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/audio-button/slow-small-yapma.png" alt="Yapma: İki büyük mor buton yan yana."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** İki büyük mor buton yan yana.
@@ -113,7 +113,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/audio-button/hide-answer-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/audio-button/hide-answer-yap.webp" alt="Yap: `label` &quot;Listen to the word&quot; diyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/audio-button/hide-answer-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/audio-button/hide-answer-yap.png" alt="Yap: `label` &quot;Listen to the word&quot; diyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** `label` "Listen to the word" diyor.
@@ -123,7 +123,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/audio-button/hide-answer-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/audio-button/hide-answer-yapma.webp" alt="Yapma: Dinleme sorusunda buton cevabı okuyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/audio-button/hide-answer-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/audio-button/hide-answer-yapma.png" alt="Yapma: Dinleme sorusunda buton cevabı okuyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Dinleme sorusunda buton cevabı okuyor.
@@ -139,7 +139,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/audio-button/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/audio-button/parcalar.webp" alt="AudioButton bileşeninin numaralı parçaları: 1 Yastık, 2 İkon, 3 İz"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/audio-button/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/audio-button/parcalar.png" alt="AudioButton bileşeninin numaralı parçaları: 1 Yastık, 2 İkon, 3 İz"></picture></figure>
 
 {% endcolumn %}
 

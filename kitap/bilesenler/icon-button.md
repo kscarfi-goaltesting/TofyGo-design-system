@@ -67,7 +67,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/icon-button/known-icons-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/icon-button/known-icons-yap.webp" alt="Yap: Dinle ikonu: ses çıkaran her yerde aynı."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/icon-button/known-icons-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/icon-button/known-icons-yap.png" alt="Yap: Dinle ikonu: ses çıkaran her yerde aynı."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Dinle ikonu: ses çıkaran her yerde aynı.
@@ -77,7 +77,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/icon-button/known-icons-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/icon-button/known-icons-yapma.webp" alt="Yapma: Anlamı belirsiz ikon, yazısı yok."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/icon-button/known-icons-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/icon-button/known-icons-yapma.png" alt="Yapma: Anlamı belirsiz ikon, yazısı yok."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Anlamı belirsiz ikon, yazısı yok.
@@ -91,7 +91,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/icon-button/name-the-thing-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/icon-button/name-the-thing-yap.webp" alt="Yap: Adı &quot;Listen to apple&quot;."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/icon-button/name-the-thing-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/icon-button/name-the-thing-yap.png" alt="Yap: Adı &quot;Listen to apple&quot;."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Adı "Listen to apple".
@@ -101,7 +101,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/icon-button/name-the-thing-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/icon-button/name-the-thing-yapma.webp" alt="Yapma: Adı &quot;button&quot; ya da &quot;icon&quot;."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/icon-button/name-the-thing-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/icon-button/name-the-thing-yapma.png" alt="Yapma: Adı &quot;button&quot; ya da &quot;icon&quot;."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Adı "button" ya da "icon".
@@ -115,7 +115,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/icon-button/shape-shows-state-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/icon-button/shape-shows-state-yap.webp" alt="Yap: Seçilince ikon da değişiyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/icon-button/shape-shows-state-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/icon-button/shape-shows-state-yap.png" alt="Yap: Seçilince ikon da değişiyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Seçilince ikon da değişiyor.
@@ -125,7 +125,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/icon-button/shape-shows-state-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/icon-button/shape-shows-state-yapma.webp" alt="Yapma: Seçilince yalnızca renk değişiyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/icon-button/shape-shows-state-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/icon-button/shape-shows-state-yapma.png" alt="Yapma: Seçilince yalnızca renk değişiyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Seçilince yalnızca renk değişiyor.
@@ -141,7 +141,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/icon-button/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/icon-button/parcalar.webp" alt="IconButton bileşeninin numaralı parçaları: 1 Zemin, 2 İkon"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/icon-button/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/icon-button/parcalar.png" alt="IconButton bileşeninin numaralı parçaları: 1 Zemin, 2 İkon"></picture></figure>
 
 {% endcolumn %}
 

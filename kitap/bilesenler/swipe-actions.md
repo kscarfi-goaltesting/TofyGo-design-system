@@ -59,7 +59,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/swipe-actions/name-the-row-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/swipe-actions/name-the-row-yap.webp" alt="Yap: Menünün adında satırın adı var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/swipe-actions/name-the-row-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/swipe-actions/name-the-row-yap.png" alt="Yap: Menünün adında satırın adı var."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Menünün adında satırın adı var.
@@ -69,7 +69,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/swipe-actions/name-the-row-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/swipe-actions/name-the-row-yapma.webp" alt="Yapma: Her menünün adı &quot;More&quot;."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/swipe-actions/name-the-row-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/swipe-actions/name-the-row-yapma.png" alt="Yapma: Her menünün adı &quot;More&quot;."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Her menünün adı "More".
@@ -83,7 +83,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/swipe-actions/not-the-main-job-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/swipe-actions/not-the-main-job-yap.webp" alt="Yap: Ana iş görünen bir buton."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/swipe-actions/not-the-main-job-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/swipe-actions/not-the-main-job-yap.png" alt="Yap: Ana iş görünen bir buton."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Ana iş görünen bir buton.
@@ -93,7 +93,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/swipe-actions/not-the-main-job-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/swipe-actions/not-the-main-job-yapma.webp" alt="Yapma: Ana iş kaydırmanın arkasında."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/swipe-actions/not-the-main-job-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/swipe-actions/not-the-main-job-yapma.png" alt="Yapma: Ana iş kaydırmanın arkasında."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Ana iş kaydırmanın arkasında.
@@ -107,7 +107,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/swipe-actions/same-in-every-row-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/swipe-actions/same-in-every-row-yap.webp" alt="Yap: Her satırda aynı işler var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/swipe-actions/same-in-every-row-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/swipe-actions/same-in-every-row-yap.png" alt="Yap: Her satırda aynı işler var."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Her satırda aynı işler var.
@@ -117,7 +117,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/swipe-actions/same-in-every-row-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/swipe-actions/same-in-every-row-yapma.webp" alt="Yapma: Yalnızca bir satır kayıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/swipe-actions/same-in-every-row-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/swipe-actions/same-in-every-row-yapma.png" alt="Yapma: Yalnızca bir satır kayıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Yalnızca bir satır kayıyor.

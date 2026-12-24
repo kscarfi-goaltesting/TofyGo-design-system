@@ -66,7 +66,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/stepper/few-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stepper/few-yap.webp" alt="Yap: Üç adım var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/stepper/few-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stepper/few-yap.png" alt="Yap: Üç adım var."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Üç adım var.
@@ -76,7 +76,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/stepper/few-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stepper/few-yapma.webp" alt="Yapma: Sekiz adım var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/stepper/few-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stepper/few-yapma.png" alt="Yapma: Sekiz adım var."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Sekiz adım var.
@@ -90,7 +90,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/stepper/verbs-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stepper/verbs-yap.webp" alt="Yap: Adımlar yapılacak işi söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/stepper/verbs-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stepper/verbs-yap.png" alt="Yap: Adımlar yapılacak işi söylüyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Adımlar yapılacak işi söylüyor.
@@ -100,7 +100,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/stepper/verbs-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stepper/verbs-yapma.webp" alt="Yapma: Adımlar &quot;Step 1&quot;, &quot;Step 2&quot;."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/stepper/verbs-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stepper/verbs-yapma.png" alt="Yapma: Adımlar &quot;Step 1&quot;, &quot;Step 2&quot;."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Adımlar "Step 1", "Step 2".
@@ -114,7 +114,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/stepper/not-a-lesson-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stepper/not-a-lesson-yap.webp" alt="Yap: Kurulum için kullanılıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/stepper/not-a-lesson-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stepper/not-a-lesson-yap.png" alt="Yap: Kurulum için kullanılıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Kurulum için kullanılıyor.
@@ -124,7 +124,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/stepper/not-a-lesson-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stepper/not-a-lesson-yapma.webp" alt="Yapma: Dersin soruları için kullanılıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/stepper/not-a-lesson-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stepper/not-a-lesson-yapma.png" alt="Yapma: Dersin soruları için kullanılıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Dersin soruları için kullanılıyor.
@@ -140,7 +140,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/stepper/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stepper/parcalar.webp" alt="Stepper bileşeninin numaralı parçaları: 1 Biten adım, 2 Bulunulan adım, 3 Çizgi, 4 Adımın adı"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/stepper/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stepper/parcalar.png" alt="Stepper bileşeninin numaralı parçaları: 1 Biten adım, 2 Bulunulan adım, 3 Çizgi, 4 Adımın adı"></picture></figure>
 
 {% endcolumn %}
 

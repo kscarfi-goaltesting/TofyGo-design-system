@@ -65,7 +65,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/speech-bubble/two-sentences-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/speech-bubble/two-sentences-yap.webp" alt="Yap: İki kısa cümle."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/speech-bubble/two-sentences-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/speech-bubble/two-sentences-yap.png" alt="Yap: İki kısa cümle."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** İki kısa cümle.
@@ -75,7 +75,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/speech-bubble/two-sentences-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/speech-bubble/two-sentences-yapma.webp" alt="Yapma: Dört cümlelik açıklama."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/speech-bubble/two-sentences-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/speech-bubble/two-sentences-yapma.png" alt="Yapma: Dört cümlelik açıklama."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Dört cümlelik açıklama.
@@ -89,7 +89,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/speech-bubble/next-to-tofy-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/speech-bubble/next-to-tofy-yap.webp" alt="Yap: Balon Tofy'nin hemen yanında."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/speech-bubble/next-to-tofy-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/speech-bubble/next-to-tofy-yap.png" alt="Yap: Balon Tofy'nin hemen yanında."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Balon Tofy'nin hemen yanında.
@@ -99,7 +99,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/speech-bubble/next-to-tofy-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/speech-bubble/next-to-tofy-yapma.webp" alt="Yapma: Balon Tofy'den uzakta."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/speech-bubble/next-to-tofy-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/speech-bubble/next-to-tofy-yapma.png" alt="Yapma: Balon Tofy'den uzakta."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Balon Tofy'den uzakta.
@@ -113,7 +113,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/speech-bubble/only-tofy-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/speech-bubble/only-tofy-yap.webp" alt="Yap: Rapor bilgisi düz yazıyla."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/speech-bubble/only-tofy-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/speech-bubble/only-tofy-yap.png" alt="Yap: Rapor bilgisi düz yazıyla."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Rapor bilgisi düz yazıyla.
@@ -123,7 +123,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/speech-bubble/only-tofy-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/speech-bubble/only-tofy-yapma.webp" alt="Yapma: Rapor bilgisi balonda."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/speech-bubble/only-tofy-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/speech-bubble/only-tofy-yapma.png" alt="Yapma: Rapor bilgisi balonda."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Rapor bilgisi balonda.
@@ -139,7 +139,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/speech-bubble/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/speech-bubble/parcalar.webp" alt="SpeechBubble bileşeninin numaralı parçaları: 1 Söz"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/speech-bubble/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/speech-bubble/parcalar.png" alt="SpeechBubble bileşeninin numaralı parçaları: 1 Söz"></picture></figure>
 
 {% endcolumn %}
 
@@ -322,7 +322,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `speech-bubble.fill` | açık `#fff4e0`, koyu `#4e353d` | `surface.paper` |
+| `speech-bubble.fill` | açık `#fff4e0`, koyu `#3a2462` | `surface.paper` |
 | `speech-bubble.padding.md` | 16 px | `inner.lg` |
 | `speech-bubble.padding.lg` | 20 px | `inner.xl` |
 | `speech-bubble.padding-inline.md` | 20 px | `inner.xl` |

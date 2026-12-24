@@ -65,7 +65,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/passport-page/page-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/passport-page/page-yap.webp" alt="Yap: Damgalar tek bir kâğıt sayfaya basılı."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/passport-page/page-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/passport-page/page-yap.png" alt="Yap: Damgalar tek bir kâğıt sayfaya basılı."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Damgalar tek bir kâğıt sayfaya basılı.
@@ -75,7 +75,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/passport-page/page-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/passport-page/page-yapma.webp" alt="Yapma: Her damga kendi kartının içinde."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/passport-page/page-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/passport-page/page-yapma.png" alt="Yapma: Her damga kendi kartının içinde."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Her damga kendi kartının içinde.
@@ -89,7 +89,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/passport-page/next-few-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/passport-page/next-few-yap.webp" alt="Yap: Bir iki boş yer bekler."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/passport-page/next-few-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/passport-page/next-few-yap.png" alt="Yap: Bir iki boş yer bekler."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Bir iki boş yer bekler.
@@ -99,7 +99,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/passport-page/next-few-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/passport-page/next-few-yapma.webp" alt="Yapma: Sayfada bir damga ve beş boş yer var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/passport-page/next-few-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/passport-page/next-few-yapma.png" alt="Yapma: Sayfada bir damga ve beş boş yer var."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Sayfada bir damga ve beş boş yer var.
@@ -113,7 +113,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/passport-page/one-press-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/passport-page/one-press-yap.webp" alt="Yap: Yalnızca yeni damga basılır."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/passport-page/one-press-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/passport-page/one-press-yap.png" alt="Yap: Yalnızca yeni damga basılır."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Yalnızca yeni damga basılır.
@@ -123,7 +123,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/passport-page/one-press-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/passport-page/one-press-yapma.webp" alt="Yapma: Sayfa her açılınca bütün damgalar yeniden basılıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/passport-page/one-press-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/passport-page/one-press-yapma.png" alt="Yapma: Sayfa her açılınca bütün damgalar yeniden basılıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Sayfa her açılınca bütün damgalar yeniden basılıyor.
@@ -139,7 +139,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/passport-page/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/passport-page/parcalar.webp" alt="PassportPage bileşeninin numaralı parçaları: 1 Başlık, 2 Damga, 3 Ad ve tarih, 4 Yeni damga, 5 Boş yer"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/passport-page/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/passport-page/parcalar.png" alt="PassportPage bileşeninin numaralı parçaları: 1 Başlık, 2 Damga, 3 Ad ve tarih, 4 Yeni damga, 5 Boş yer"></picture></figure>
 
 {% endcolumn %}
 
@@ -444,7 +444,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `passport-page.note.md` | Atkinson Hyperlegible Next 400, 15/1.4 | `type.helper` |
 | `passport-page.note.lg` | Atkinson Hyperlegible Next 400, 15/1.4 | `type.helper` |
 | `passport-page.note.xl` | Atkinson Hyperlegible Next 400, 18/1.5 | `type.body` |
-| `passport-page.pressed` | açık `#ffe7bf`, koyu `#593d46` | `tone.paper.paw` |
+| `passport-page.pressed` | açık `#ffe7bf`, koyu `#3a2462` | `tone.paper.paw` |
 | `passport-page.radius` | 16 px | `radius.inner` |
 | `passport-page.row-gap` | 24 px | `space.md` |
 | `passport-page.text-gap.md` | 8 px | `space.xs` |

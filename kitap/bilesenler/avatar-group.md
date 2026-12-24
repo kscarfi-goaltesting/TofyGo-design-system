@@ -64,7 +64,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/avatar-group/no-rank-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/avatar-group/no-rank-yap.webp" alt="Yap: Sıra alfabetik."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/avatar-group/no-rank-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/avatar-group/no-rank-yap.png" alt="Yap: Sıra alfabetik."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Sıra alfabetik.
@@ -74,7 +74,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/avatar-group/no-rank-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/avatar-group/no-rank-yapma.webp" alt="Yapma: Öne en çok yıldız alan konmuş."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/avatar-group/no-rank-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/avatar-group/no-rank-yapma.png" alt="Yapma: Öne en çok yıldız alan konmuş."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Öne en çok yıldız alan konmuş.
@@ -88,7 +88,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/avatar-group/few-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/avatar-group/few-yap.webp" alt="Yap: Beş kişi ve kalan sayı."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/avatar-group/few-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/avatar-group/few-yap.png" alt="Yap: Beş kişi ve kalan sayı."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Beş kişi ve kalan sayı.
@@ -98,7 +98,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/avatar-group/few-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/avatar-group/few-yapma.webp" alt="Yapma: Yirmi dört işaret arka arkaya."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/avatar-group/few-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/avatar-group/few-yapma.png" alt="Yapma: Yirmi dört işaret arka arkaya."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Yirmi dört işaret arka arkaya.
@@ -112,7 +112,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/avatar-group/label-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/avatar-group/label-yap.webp" alt="Yap: Hangi sınıf olduğu yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/avatar-group/label-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/avatar-group/label-yap.png" alt="Yap: Hangi sınıf olduğu yazıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Hangi sınıf olduğu yazıyor.
@@ -122,7 +122,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/avatar-group/label-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/avatar-group/label-yapma.webp" alt="Yapma: İşaretler tek başına duruyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/avatar-group/label-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/avatar-group/label-yapma.png" alt="Yapma: İşaretler tek başına duruyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** İşaretler tek başına duruyor.
@@ -138,7 +138,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/avatar-group/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/avatar-group/parcalar.webp" alt="AvatarGroup bileşeninin numaralı parçaları: 1 Kişi, 2 Kalanlar"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/avatar-group/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/avatar-group/parcalar.png" alt="AvatarGroup bileşeninin numaralı parçaları: 1 Kişi, 2 Kalanlar"></picture></figure>
 
 {% endcolumn %}
 

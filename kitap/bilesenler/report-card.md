@@ -64,7 +64,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/report-card/one-step-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/report-card/one-step-yap.webp" alt="Yap: Yapılacak iş tek ve belli."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/report-card/one-step-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/report-card/one-step-yap.png" alt="Yap: Yapılacak iş tek ve belli."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Yapılacak iş tek ve belli.
@@ -74,7 +74,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/report-card/one-step-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/report-card/one-step-yapma.webp" alt="Yapma: Üç öneri birden var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/report-card/one-step-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/report-card/one-step-yapma.png" alt="Yapma: Üç öneri birden var."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Üç öneri birden var.
@@ -88,7 +88,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/report-card/no-loss-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/report-card/no-loss-yap.webp" alt="Yap: Neyin öğrenildiği yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/report-card/no-loss-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/report-card/no-loss-yap.png" alt="Yap: Neyin öğrenildiği yazıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Neyin öğrenildiği yazıyor.
@@ -98,7 +98,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/report-card/no-loss-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/report-card/no-loss-yapma.webp" alt="Yapma: Yüzde kaç düştüğü yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/report-card/no-loss-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/report-card/no-loss-yapma.png" alt="Yapma: Yüzde kaç düştüğü yazıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Yüzde kaç düştüğü yazıyor.
@@ -112,7 +112,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/report-card/no-compare-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/report-card/no-compare-yap.webp" alt="Yap: Kart yalnızca bir çocuğu anlatıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/report-card/no-compare-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/report-card/no-compare-yap.png" alt="Yap: Kart yalnızca bir çocuğu anlatıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Kart yalnızca bir çocuğu anlatıyor.
@@ -122,7 +122,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/report-card/no-compare-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/report-card/no-compare-yapma.webp" alt="Yapma: Çocuk sınıfla karşılaştırılıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/report-card/no-compare-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/report-card/no-compare-yapma.png" alt="Yapma: Çocuk sınıfla karşılaştırılıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Çocuk sınıfla karşılaştırılıyor.
@@ -138,7 +138,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/report-card/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/report-card/parcalar.webp" alt="ReportCard bileşeninin numaralı parçaları: 1 Başlık, 2 Özet, 3 İçerik, 4 Yapılacak iş"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/report-card/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/report-card/parcalar.png" alt="ReportCard bileşeninin numaralı parçaları: 1 Başlık, 2 Özet, 3 İçerik, 4 Yapılacak iş"></picture></figure>
 
 {% endcolumn %}
 
@@ -164,7 +164,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | Durum | Ne olur |
 | --- | --- |
 | **Boylar** | `md` yan yana duran kartlar içindir. `lg` sayfanın ana raporudur, başlığı ve iç boşluğu büyüktür. |
-| **Dar kap** | Buton yapılacak işin altına iner. Kart 480 pikselden genişse yanında durur. |
+| **Dar kap** | Buton yazısını bölmeden cümlenin yanına sığıyorsa orada durur. Sığmıyorsa alt satıra iner. |
 | **Buton** | Sayfada tek rapor kartı varsa butonu ana butondur. Yan yana birkaç kart varsa yalnızca birinde buton olur. |
 | **Yan yana kartlar** | Boyları eşitlenirse yapılacak işler hep en altta, aynı hizada kalır. |
 | **Yüklenirken** | Başlık yazar, içeriğin yerini sabit çizgiler tutar. Yapılacak iş veri gelince görünür. |
@@ -313,7 +313,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>ReportCard okur: 15 bileşen token'ı</summary>
+<summary>ReportCard okur: 16 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
@@ -326,6 +326,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `report-card.next.padding` | 16 px | `space.sm` |
 | `report-card.next.radius` | 16 px | `radius.inner` |
 | `report-card.next.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-neutral` |
+| `report-card.next.text-basis` | 240 px |  |
 | `report-card.next.text-gap` | 4 px | `inner.xs` |
 | `report-card.next.type` | Atkinson Hyperlegible Next 700, 18/1.5 | `type.body-strong` |
 | `report-card.padding.md` | 24 px | `space.md` |

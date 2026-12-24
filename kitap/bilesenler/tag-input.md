@@ -66,7 +66,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/tag-input/short-tags-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tag-input/short-tags-yap.webp" alt="Yap: Etiketler bir iki kelime."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/tag-input/short-tags-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tag-input/short-tags-yap.png" alt="Yap: Etiketler bir iki kelime."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Etiketler bir iki kelime.
@@ -76,7 +76,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/tag-input/short-tags-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tag-input/short-tags-yapma.webp" alt="Yapma: Etiketler cümle uzunluğunda."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/tag-input/short-tags-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tag-input/short-tags-yapma.png" alt="Yapma: Etiketler cümle uzunluğunda."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Etiketler cümle uzunluğunda.
@@ -90,7 +90,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/tag-input/known-list-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tag-input/known-list-yap.webp" alt="Yap: Belli günler işaretleniyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/tag-input/known-list-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tag-input/known-list-yap.png" alt="Yap: Belli günler işaretleniyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Belli günler işaretleniyor.
@@ -100,7 +100,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/tag-input/known-list-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tag-input/known-list-yapma.webp" alt="Yapma: Belli günler elle yazılıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/tag-input/known-list-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tag-input/known-list-yapma.png" alt="Yapma: Belli günler elle yazılıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Belli günler elle yazılıyor.
@@ -114,7 +114,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/tag-input/say-limit-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tag-input/say-limit-yap.webp" alt="Yap: En çok kaç etiket olduğu baştan yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/tag-input/say-limit-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tag-input/say-limit-yap.png" alt="Yap: En çok kaç etiket olduğu baştan yazıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** En çok kaç etiket olduğu baştan yazıyor.
@@ -124,7 +124,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/tag-input/say-limit-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tag-input/say-limit-yapma.webp" alt="Yapma: Sınır ancak aşınca öğreniliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/tag-input/say-limit-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tag-input/say-limit-yapma.png" alt="Yapma: Sınır ancak aşınca öğreniliyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Sınır ancak aşınca öğreniliyor.
@@ -138,7 +138,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/tag-input/many-only-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tag-input/many-only-yap.webp" alt="Yap: Tek değer için TextField."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/tag-input/many-only-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tag-input/many-only-yap.png" alt="Yap: Tek değer için TextField."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Tek değer için TextField.
@@ -148,7 +148,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/tag-input/many-only-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tag-input/many-only-yapma.webp" alt="Yapma: Tek değer için etiket alanı."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/tag-input/many-only-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tag-input/many-only-yapma.png" alt="Yapma: Tek değer için etiket alanı."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Tek değer için etiket alanı.
@@ -164,7 +164,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/tag-input/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tag-input/parcalar.webp" alt="TagInput bileşeninin numaralı parçaları: 1 Etiket, 2 İpucu, 3 Eklenen, 4 Kaldır, 5 Alan"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/tag-input/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tag-input/parcalar.png" alt="TagInput bileşeninin numaralı parçaları: 1 Etiket, 2 İpucu, 3 Eklenen, 4 Kaldır, 5 Alan"></picture></figure>
 
 {% endcolumn %}
 

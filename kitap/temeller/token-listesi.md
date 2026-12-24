@@ -23,7 +23,7 @@ Web’de adın başına `--tg-` gelir, nokta tire olur: `space.md` için `--tg-s
 | `text.on-accent` | `#3a2462` | Street Light dolgunun üstünde |
 | `text.on-correct` | `#3a2462` | City Park üstünde. Beyaz yazılmaz |
 | `text.on-correct-strong` | açık `#ffffff`, koyu `#3a2462` | Koyu yeşil dolgunun üstünde |
-| `text.on-correct-subtle` | açık `#3a2462`, koyu `#f7f5ff` | Açık yeşil zeminde |
+| `text.on-correct-subtle` | `#3a2462` | Açık yeşil zeminde |
 | `text.on-critical` | açık `#ffffff`, koyu `#3a2462` | Silme butonunun üstünde |
 | `text.on-critical-subtle` | açık `#3a2462`, koyu `#f7f5ff` | Sakin silme etiketinde |
 | `text.on-info` | açık `#ffffff`, koyu `#3a2462` | Bilgi dolgusunun üstünde |
@@ -34,7 +34,7 @@ Web’de adın başına `--tg-` gelir, nokta tire olur: `space.md` için `--tg-s
 | `text.on-neutral-strong` | açık `#ffffff`, koyu `#3a2462` | Koyu nötr etikette |
 | `text.on-not-yet` | `#3a2462` | Street Light üstünde. Beyaz yazılmaz |
 | `text.on-not-yet-strong` | açık `#ffffff`, koyu `#3a2462` | Koyu "henüz değil" dolgusunun üstünde. Uygulamanın kendi parçası için |
-| `text.on-not-yet-subtle` | açık `#3a2462`, koyu `#f7f5ff` | Sarı "henüz değil" zemininde |
+| `text.on-not-yet-subtle` | `#3a2462` | Sarı "henüz değil" zemininde |
 | `text.on-primary` | açık `#ffffff`, koyu `#3a2462` | Ana buton üstünde |
 | `text.on-primary-subtle` | açık `#3a2462`, koyu `#f7f5ff` | Açık mor yastığın üstünde |
 | `text.on-secondary` | açık `#3a2462`, koyu `#f7f5ff` | İkincil butonun ve çipin üstünde |
@@ -48,7 +48,7 @@ Web’de adın başına `--tg-` gelir, nokta tire olur: `space.md` için `--tg-s
 | `fill.accent.pressed` | `#f5c94a` | Basılı vurgu butonu |
 | `fill.correct.default` | `#57b269` | Doğru cevap ve onay |
 | `fill.correct.strong` | açık `#2f6b3b`, koyu `#c8f0d0` | Doğru işaretlenen kutu ve yuvarlak |
-| `fill.correct.subtle` | açık `#c8f0d0`, koyu `#194829` | Doğru şıkkın zemini. Koyu modda renklenmez |
+| `fill.correct.subtle` | `#c8f0d0` | Doğru şıkkın zemini. Her temada açıktır, yazısı Night Train |
 | `fill.critical.default` | açık `#3a2462`, koyu `#f7f5ff` | Silme. Yalnızca adult, çöp kutusu ikonu ve fiille |
 | `fill.critical.pressed` | açık `#241640`, koyu `#d7cbf7` | Basılı silme butonu |
 | `fill.critical.subtle` | açık `#efe8fb`, koyu `#4a3175` | Silme etiketinin sakin zemini |
@@ -63,7 +63,7 @@ Web’de adın başına `--tg-` gelir, nokta tire olur: `space.md` için `--tg-s
 | `fill.neutral.strong` | açık `#5f5180`, koyu `#d7cbf7` | Koyu nötr etiket |
 | `fill.not-yet.default` | `#ffd966` | Henüz değil. Ekranda en fazla bir alan |
 | `fill.not-yet.strong` | açık `#765e04`, koyu `#ffecb3` | "Henüz değil" için koyu dolgu. Uygulamanın kendi parçası için |
-| `fill.not-yet.subtle` | açık `#ffecb3`, koyu `#4f390f` | Henüz değil şıkkının zemini. Koyu modda renklenmez |
+| `fill.not-yet.subtle` | `#ffecb3` | Henüz değil şıkkının zemini. Her temada açıktır, yazısı Night Train |
 | `fill.primary.default` | açık `#8350da`, koyu `#b596e9` | Ana buton. Ekranda bir tane |
 | `fill.primary.pressed` | açık `#7345c4`, koyu `#a98ae0` | Basılan ana buton: bir ton koyu |
 | `fill.primary.strong` | açık `#633da4`, koyu `#d7cbf7` | En koyu ana dolgu. Uygulamanın kendi parçası için |
@@ -86,7 +86,8 @@ Web’de adın başına `--tg-` gelir, nokta tire olur: `space.md` için `--tg-s
 | `surface.lifted` | açık `#ffffff`, koyu `#4a3175` | Oyuğun içinde kalkan parça: SegmentedControl'ün seçimi. Her modda oyuktan açık |
 | `surface.media` | `#241640` | Videonun arkası |
 | `surface.overlay` | açık `#ffffff`, koyu `#3a2462` | Açılır katman: Dialog, Sheet, Popover, Toast |
-| `surface.paper` | açık `#fff4e0`, koyu `#4e353d` | Pasaport sayfası ve konuşma balonu |
+| `surface.paper` | açık `#fff4e0`, koyu `#3a2462` | Pasaport sayfası ve konuşma balonu |
+| `surface.picture` | açık `#d7cbf7`, koyu `#4a3175` | Kelime çiziminin arkasındaki leke. Krem kenar beyaz kartta silinmesin diye |
 | `surface.raised` | açık `#ffffff`, koyu `#3a2462` | Kartın üstünde duran parça: şık, giriş alanı, geri bildirim çubuğu |
 | `surface.selected` | açık `#efe8fb`, koyu `#4a3175` | Seçili satır ve şık zemini |
 | `surface.sunken` | açık `#efe8fb`, koyu `#241640` | Kartın içindeki çukur zemin, seçilebilir satır alanı |
@@ -125,26 +126,26 @@ Web’de adın başına `--tg-` gelir, nokta tire olur: `space.md` için `--tg-s
 
 | Token | Değer | Ne için |
 | --- | --- | --- |
-| `tone.coral.paw` | açık `#ffc2b7`, koyu `#6b2f49` | Mercan zeminin dev izi |
-| `tone.coral.surface` | açık `#ffd4cc`, koyu `#5f2840` | Mercan zemin |
+| `tone.coral.paw` | açık `#ffc2b7`, koyu `#3a2462` | Mercan zeminin dev izi |
+| `tone.coral.surface` | açık `#ffd4cc`, koyu `#2f1d52` | Mercan zemin |
 | `tone.dusk.paw` | açık `#a98ae0`, koyu `#5b4386` | Dusk zeminin dev izi |
 | `tone.dusk.surface` | açık `#b596e9`, koyu `#4a3175` | Karşılama ekranı |
 | `tone.lilac.paw` | açık `#d7cbf7`, koyu `#3a2462` | Lila zeminin dev izi |
 | `tone.lilac.surface` | açık `#e3ddfc`, koyu `#2f1d52` | Yükleniyor ekranı |
-| `tone.mint.paw` | açık `#b0e4bb`, koyu `#1d502e` | Yeşil zeminin dev izi |
-| `tone.mint.surface` | açık `#c8f0d0`, koyu `#194829` | Yeşil zemin |
+| `tone.mint.paw` | açık `#b0e4bb`, koyu `#3a2462` | Yeşil zeminin dev izi |
+| `tone.mint.surface` | açık `#c8f0d0`, koyu `#2f1d52` | Yeşil zemin |
 | `tone.morning.paw` | açık `#efe8fb`, koyu `#2f1d52` | Yüzeyin dev izi: zeminin bir ton yanı |
 | `tone.morning.surface` | açık `#f7f5ff`, koyu `#241640` | Marka yüzeyi |
 | `tone.night.paw` | `#4a3175` | Gece zemininin dev izi |
 | `tone.night.surface` | `#3a2462` | İlk damga ve gün bitti ekranı. İçi koyu mod sayılır |
-| `tone.paper.paw` | açık `#ffe7bf`, koyu `#593d46` | Pasaport kâğıdının dev izi |
-| `tone.paper.surface` | açık `#fff4e0`, koyu `#4e353d` | Pasaport ve boş ekran |
+| `tone.paper.paw` | açık `#ffe7bf`, koyu `#3a2462` | Pasaport kâğıdının dev izi |
+| `tone.paper.surface` | açık `#fff4e0`, koyu `#2f1d52` | Pasaport ve boş ekran |
 | `tone.passport.paw` | açık `#7345c4`, koyu `#633da4` | Passport zeminin dev izi |
 | `tone.passport.surface` | açık `#8350da`, koyu `#7345c4` | Yolculuk ekranı. İçi koyu mod sayılır |
 | `tone.street-light.paw` | `#f5c94a` | Street Light zeminin dev izi |
 | `tone.street-light.surface` | `#ffd966` | Tek vurgu alanı. İçi açık mod sayılır |
-| `tone.sun.paw` | açık `#ffe292`, koyu `#594112` | Sarı zeminin dev izi |
-| `tone.sun.surface` | açık `#ffecb3`, koyu `#4f390f` | Ebeveyn kapısı ve bağlantı yok ekranı |
+| `tone.sun.paw` | açık `#ffe292`, koyu `#3a2462` | Sarı zeminin dev izi |
+| `tone.sun.surface` | açık `#ffecb3`, koyu `#2f1d52` | Ebeveyn kapısı ve bağlantı yok ekranı |
 
 ## Yazı stili
 
@@ -395,8 +396,7 @@ Web’de adın başına `--tg-` gelir, nokta tire olur: `space.md` için `--tg-s
 | Token | Değer | Ne için |
 | --- | --- | --- |
 | `chart.first` | açık `#8350da`, koyu `#b596e9` | Rapordaki en uzun çubuk |
-| `chart.rest` | açık `#b596e9`, koyu `#5b4386` | Kalan çubuklar |
-| `chart.rest-border` | açık `#8066b4`, koyu `#9c86cc` | Kalan çubukların kenarı: Dusk tek başına 3:1 vermez |
+| `chart.rest` | açık `#9c86cc`, koyu `#876eba` | Kalan çubuklar |
 
 ## default-size
 
@@ -410,10 +410,10 @@ Web’de adın başına `--tg-` gelir, nokta tire olur: `space.md` için `--tg-s
 
 | Token | Değer | Ne için |
 | --- | --- | --- |
-| `game.1` | açık `#ffecb3`, koyu `#4f390f` | Oyun kartı, yalnızca süs |
-| `game.2` | açık `#c8f0d0`, koyu `#194829` | Oyun kartı, yalnızca süs |
-| `game.3` | açık `#ffd4cc`, koyu `#5f2840` | Oyun kartı, yalnızca süs |
-| `game.4` | açık `#e3ddfc`, koyu `#5b4386` | Oyun kartı, yalnızca süs |
+| `game.1` | açık `#ffecb3`, koyu `#3a2462` | Oyun kartı, yalnızca süs |
+| `game.2` | açık `#c8f0d0`, koyu `#3a2462` | Oyun kartı, yalnızca süs |
+| `game.3` | açık `#ffd4cc`, koyu `#3a2462` | Oyun kartı, yalnızca süs |
+| `game.4` | açık `#e3ddfc`, koyu `#3a2462` | Oyun kartı, yalnızca süs |
 
 ## ink
 
@@ -461,4 +461,4 @@ Web’de adın başına `--tg-` gelir, nokta tire olur: `space.md` için `--tg-s
 
 ## Bileşen token’ları
 
-1436 bileşen token'ı daha var. Her biri kendi bileşeninin sayfasında, en alttadır.
+1437 bileşen token'ı daha var. Her biri kendi bileşeninin sayfasında, en alttadır.

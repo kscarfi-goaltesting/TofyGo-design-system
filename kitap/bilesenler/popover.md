@@ -66,7 +66,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/popover/little-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/popover/little-yap.webp" alt="Yap: Panelde tek bir bilgi var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/popover/little-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/popover/little-yap.png" alt="Yap: Panelde tek bir bilgi var."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Panelde tek bir bilgi var.
@@ -76,7 +76,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/popover/little-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/popover/little-yapma.webp" alt="Yapma: Panelin içinde uzun bir metin var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/popover/little-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/popover/little-yapma.png" alt="Yapma: Panelin içinde uzun bir metin var."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Panelin içinde uzun bir metin var.
@@ -90,7 +90,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/popover/title-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/popover/title-yap.webp" alt="Yap: Başlık, dokunulan kelimeyi yineliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/popover/title-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/popover/title-yap.png" alt="Yap: Başlık, dokunulan kelimeyi yineliyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Başlık, dokunulan kelimeyi yineliyor.
@@ -100,7 +100,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/popover/title-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/popover/title-yapma.webp" alt="Yapma: Başlık &quot;Info&quot; diyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/popover/title-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/popover/title-yapma.png" alt="Yapma: Başlık &quot;Info&quot; diyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Başlık "Info" diyor.
@@ -114,7 +114,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/popover/no-second-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/popover/no-second-yap.webp" alt="Yap: Panelde ikinci bir panel açılmıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/popover/no-second-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/popover/no-second-yap.png" alt="Yap: Panelde ikinci bir panel açılmıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Panelde ikinci bir panel açılmıyor.
@@ -124,7 +124,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/popover/no-second-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/popover/no-second-yapma.webp" alt="Yapma: Panelin içindeki buton bir panel daha açıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/popover/no-second-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/popover/no-second-yapma.png" alt="Yapma: Panelin içindeki buton bir panel daha açıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Panelin içindeki buton bir panel daha açıyor.
@@ -140,7 +140,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/popover/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/popover/parcalar.webp" alt="Popover bileşeninin numaralı parçaları: 1 Başlık, 2 Kapatma butonu, 3 İçerik"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/popover/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/popover/parcalar.png" alt="Popover bileşeninin numaralı parçaları: 1 Başlık, 2 Kapatma butonu, 3 İçerik"></picture></figure>
 
 {% endcolumn %}
 

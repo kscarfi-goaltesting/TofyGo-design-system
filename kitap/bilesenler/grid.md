@@ -65,7 +65,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/grid/same-shape-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/grid/same-shape-yap.webp" alt="Yap: Bütün parçalar aynı türden."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/grid/same-shape-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/grid/same-shape-yap.png" alt="Yap: Bütün parçalar aynı türden."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Bütün parçalar aynı türden.
@@ -75,7 +75,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/grid/same-shape-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/grid/same-shape-yapma.webp" alt="Yapma: Kart, buton ve yazı aynı ızgarada."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/grid/same-shape-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/grid/same-shape-yapma.png" alt="Yapma: Kart, buton ve yazı aynı ızgarada."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Kart, buton ve yazı aynı ızgarada.
@@ -89,7 +89,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/grid/breathing-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/grid/breathing-yap.webp" alt="Yap: Parça, içindekini rahat gösteriyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/grid/breathing-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/grid/breathing-yap.png" alt="Yap: Parça, içindekini rahat gösteriyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Parça, içindekini rahat gösteriyor.
@@ -99,7 +99,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/grid/breathing-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/grid/breathing-yapma.webp" alt="Yapma: Kartlar sıkışmış, kelime ikiye bölünmüş."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/grid/breathing-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/grid/breathing-yapma.png" alt="Yapma: Kartlar sıkışmış, kelime ikiye bölünmüş."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Kartlar sıkışmış, kelime ikiye bölünmüş.
@@ -113,7 +113,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/grid/left-over-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/grid/left-over-yap.webp" alt="Yap: Tek kalan kart sütununda duruyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/grid/left-over-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/grid/left-over-yap.png" alt="Yap: Tek kalan kart sütununda duruyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Tek kalan kart sütununda duruyor.
@@ -123,7 +123,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/grid/left-over-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/grid/left-over-yapma.webp" alt="Yapma: Tek kalan kart bütün satırı kaplıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/grid/left-over-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/grid/left-over-yapma.png" alt="Yapma: Tek kalan kart bütün satırı kaplıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Tek kalan kart bütün satırı kaplıyor.
@@ -139,7 +139,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/grid/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/grid/parcalar.webp" alt="Grid bileşeninin numaralı parçaları: 1 Izgara"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/grid/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/grid/parcalar.png" alt="Grid bileşeninin numaralı parçaları: 1 Izgara"></picture></figure>
 
 {% endcolumn %}
 

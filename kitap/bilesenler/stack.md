@@ -66,7 +66,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/stack/near-means-related-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stack/near-means-related-yap.webp" alt="Yap: Ad ile açıklaması yakın, iki grup uzak."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/stack/near-means-related-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stack/near-means-related-yap.png" alt="Yap: Ad ile açıklaması yakın, iki grup uzak."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Ad ile açıklaması yakın, iki grup uzak.
@@ -76,7 +76,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/stack/near-means-related-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stack/near-means-related-yapma.webp" alt="Yapma: Bütün satırların arası aynı."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/stack/near-means-related-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stack/near-means-related-yapma.png" alt="Yapma: Bütün satırların arası aynı."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Bütün satırların arası aynı.
@@ -90,7 +90,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/stack/wrap-buttons-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stack/wrap-buttons-yap.webp" alt="Yap: Sığmayan buton alt satıra iniyor: `wrap`."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/stack/wrap-buttons-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stack/wrap-buttons-yap.png" alt="Yap: Sığmayan buton alt satıra iniyor: `wrap`."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Sığmayan buton alt satıra iniyor: `wrap`.
@@ -100,7 +100,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/stack/wrap-buttons-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stack/wrap-buttons-yapma.webp" alt="Yapma: Butonlar sıkışmış, yazıları bölünmüş."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/stack/wrap-buttons-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stack/wrap-buttons-yapma.png" alt="Yapma: Butonlar sıkışmış, yazıları bölünmüş."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Butonlar sıkışmış, yazıları bölünmüş.
@@ -114,7 +114,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/stack/targets-apart-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stack/targets-apart-yap.webp" alt="Yap: Butonların arası 16 px."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/stack/targets-apart-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stack/targets-apart-yap.png" alt="Yap: Butonların arası 16 px."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Butonların arası 16 px.
@@ -124,7 +124,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/stack/targets-apart-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stack/targets-apart-yapma.webp" alt="Yapma: Butonlar birbirine değiyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/stack/targets-apart-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stack/targets-apart-yapma.png" alt="Yapma: Butonlar birbirine değiyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Butonlar birbirine değiyor.
@@ -140,7 +140,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/stack/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stack/parcalar.webp" alt="Stack bileşeninin numaralı parçaları: 1 Dizi"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/stack/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stack/parcalar.png" alt="Stack bileşeninin numaralı parçaları: 1 Dizi"></picture></figure>
 
 {% endcolumn %}
 

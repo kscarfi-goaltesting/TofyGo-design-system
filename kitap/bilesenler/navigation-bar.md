@@ -66,7 +66,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/navigation-bar/same-weight-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/navigation-bar/same-weight-yap.webp" alt="Yap: Her gün açılan üç sayfa."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/navigation-bar/same-weight-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/navigation-bar/same-weight-yap.png" alt="Yap: Her gün açılan üç sayfa."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Her gün açılan üç sayfa.
@@ -76,7 +76,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/navigation-bar/same-weight-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/navigation-bar/same-weight-yapma.webp" alt="Yapma: Ayarlar ve yardım da çubukta."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/navigation-bar/same-weight-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/navigation-bar/same-weight-yapma.png" alt="Yapma: Ayarlar ve yardım da çubukta."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Ayarlar ve yardım da çubukta.
@@ -90,7 +90,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/navigation-bar/short-words-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/navigation-bar/short-words-yap.webp" alt="Yap: Her sayfa tek kelime."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/navigation-bar/short-words-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/navigation-bar/short-words-yap.png" alt="Yap: Her sayfa tek kelime."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Her sayfa tek kelime.
@@ -100,7 +100,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/navigation-bar/short-words-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/navigation-bar/short-words-yapma.webp" alt="Yapma: Kelimeler cümle olmuş."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/navigation-bar/short-words-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/navigation-bar/short-words-yapma.png" alt="Yapma: Kelimeler cümle olmuş."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Kelimeler cümle olmuş.
@@ -114,7 +114,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/navigation-bar/notice-with-meaning-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/navigation-bar/notice-with-meaning-yap.webp" alt="Yap: Nokta yalnızca yeni damga olan yerde."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/navigation-bar/notice-with-meaning-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/navigation-bar/notice-with-meaning-yap.png" alt="Yap: Nokta yalnızca yeni damga olan yerde."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Nokta yalnızca yeni damga olan yerde.
@@ -124,7 +124,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/navigation-bar/notice-with-meaning-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/navigation-bar/notice-with-meaning-yapma.webp" alt="Yapma: Her sayfada nokta."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/navigation-bar/notice-with-meaning-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/navigation-bar/notice-with-meaning-yapma.png" alt="Yapma: Her sayfada nokta."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Her sayfada nokta.
@@ -138,7 +138,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/navigation-bar/no-closed-door-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/navigation-bar/no-closed-door-yap.webp" alt="Yap: Yalnızca açılabilen sayfalar."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/navigation-bar/no-closed-door-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/navigation-bar/no-closed-door-yap.png" alt="Yap: Yalnızca açılabilen sayfalar."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Yalnızca açılabilen sayfalar.
@@ -148,7 +148,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/navigation-bar/no-closed-door-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/navigation-bar/no-closed-door-yapma.webp" alt="Yapma: Kapalı sayfa kilitle gösteriliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/navigation-bar/no-closed-door-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/navigation-bar/no-closed-door-yapma.png" alt="Yapma: Kapalı sayfa kilitle gösteriliyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Kapalı sayfa kilitle gösteriliyor.
@@ -164,7 +164,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/navigation-bar/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/navigation-bar/parcalar.webp" alt="NavigationBar bileşeninin numaralı parçaları: 1 Yastık, 2 İkon, 3 Kelime, 4 Nokta"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/navigation-bar/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/navigation-bar/parcalar.png" alt="NavigationBar bileşeninin numaralı parçaları: 1 Yastık, 2 İkon, 3 Kelime, 4 Nokta"></picture></figure>
 
 {% endcolumn %}
 

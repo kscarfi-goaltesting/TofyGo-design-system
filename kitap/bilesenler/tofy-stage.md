@@ -68,7 +68,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/tofy-stage/after-the-answer-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tofy-stage/after-the-answer-yap.webp" alt="Yap: Tofy cevaptan sonra, çubukta."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/tofy-stage/after-the-answer-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tofy-stage/after-the-answer-yap.png" alt="Yap: Tofy cevaptan sonra, çubukta."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Tofy cevaptan sonra, çubukta.
@@ -78,7 +78,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/tofy-stage/after-the-answer-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tofy-stage/after-the-answer-yapma.webp" alt="Yapma: Tofy şıkların yanında bekliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/tofy-stage/after-the-answer-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tofy-stage/after-the-answer-yapma.png" alt="Yapma: Tofy şıkların yanında bekliyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Tofy şıkların yanında bekliyor.
@@ -92,7 +92,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/tofy-stage/one-tofy-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tofy-stage/one-tofy-yap.webp" alt="Yap: Ekranda tek Tofy."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/tofy-stage/one-tofy-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tofy-stage/one-tofy-yap.png" alt="Yap: Ekranda tek Tofy."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Ekranda tek Tofy.
@@ -102,7 +102,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/tofy-stage/one-tofy-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tofy-stage/one-tofy-yapma.webp" alt="Yapma: Yan yana iki Tofy."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/tofy-stage/one-tofy-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tofy-stage/one-tofy-yapma.png" alt="Yapma: Yan yana iki Tofy."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Yan yana iki Tofy.
@@ -116,7 +116,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/tofy-stage/big-enough-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tofy-stage/big-enough-yap.webp" alt="Yap: Tofy en az 96 px, tam boy."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/tofy-stage/big-enough-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tofy-stage/big-enough-yap.png" alt="Yap: Tofy en az 96 px, tam boy."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Tofy en az 96 px, tam boy.
@@ -126,7 +126,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/tofy-stage/big-enough-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tofy-stage/big-enough-yapma.webp" alt="Yapma: Tofy bir rozet gibi yazının içinde."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/tofy-stage/big-enough-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tofy-stage/big-enough-yapma.png" alt="Yapma: Tofy bir rozet gibi yazının içinde."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Tofy bir rozet gibi yazının içinde.
@@ -142,7 +142,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/tofy-stage/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tofy-stage/parcalar.webp" alt="TofyStage bileşeninin numaralı parçaları: 1 Duran kare, 2 Hareket"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/tofy-stage/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tofy-stage/parcalar.png" alt="TofyStage bileşeninin numaralı parçaları: 1 Duran kare, 2 Hareket"></picture></figure>
 
 {% endcolumn %}
 

@@ -75,7 +75,7 @@ const list = (items: string[]) => items.map((item) => `- ${item}`).join('\n');
 const attribute = (text: string) => text.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
 /** Açık ve koyu görseli olan çizim. */
 const figure = (up: string, path: string, alt: string) =>
-  `<figure><picture><source srcset="${up}.gitbook/assets/${path}-koyu.webp" media="(prefers-color-scheme: dark)"><img src="${up}.gitbook/assets/${path}.webp" alt="${attribute(alt)}"></picture></figure>`;
+  `<figure><picture><source srcset="${up}.gitbook/assets/${path}-koyu.png" media="(prefers-color-scheme: dark)"><img src="${up}.gitbook/assets/${path}.png" alt="${attribute(alt)}"></picture></figure>`;
 /** Yol dosyaya göre yazılır: aynı klasörde `button.md`, üst klasörde `../temeller/renk.md`. */
 export const relative = (from: string, to: string): string => {
   const [fromFolder, toFolder] = [from, to].map((path) => (path.includes('/') ? path.slice(0, path.lastIndexOf('/')) : ''));
@@ -255,7 +255,7 @@ function groupPage(group: Group, docs: Map<string, ComponentDoc>): string {
   return page(
     front({ description: group.text, icon: group.icon, tone: group.tone }) + `\n# ${group.name}`,
     `Bu grupta ${members.length} bileşen var. Birini seçin, örneğini ve kurallarını görün.`,
-    cards(path, members.map(({ name, id, web }) => ({ title: name, text: docs.get(name)!.summary, to: `bilesenler/${id}.md`, cover: `kapak/${id}--${firstStory(name)}-${web ? 'dar' : 'native'}.webp` }))),
+    cards(path, members.map(({ name, id, web }) => ({ title: name, text: docs.get(name)!.summary, to: `bilesenler/${id}.md`, cover: `kapak/${id}--${firstStory(name)}-${web ? 'dar' : 'native'}.png` }))),
     '## Hangisini seçmeli',
     'Aklınızdaki bileşen soldaysa ve durum buna uyuyorsa sağdakini alın.',
     table(['Şunun yerine', 'Durum buysa', 'Bunu alın'], choices),
@@ -520,7 +520,7 @@ export async function pages(): Promise<Map<string, string>> {
     page(
       front({ description: 'Bileşenlerin bir araya gelmiş hâli. Kopyalayın, kendi verinizi koyun.', icon: 'mobile-screen', tone: 'night' }) + '\n# Örnek ekranlar',
       'Bir bileşenin nasıl durduğunu en iyi ekran anlatır. Buradaki ekranlar iki platformda da aynı koddan çizilir.',
-      cards('ekranlar/README.md', ready.map(({ id, title, text, story }) => ({ title, text, to: `ekranlar/${id}.md`, cover: `kapak/${story}-dar.webp` }))),
+      cards('ekranlar/README.md', ready.map(({ id, title, text, story }) => ({ title, text, to: `ekranlar/${id}.md`, cover: `kapak/${story}-dar.png` }))),
       '## Ekranların ortak kuralları',
       list(['Ekranda tek ana iş vardır, butonu en alttadır.', 'Renk, ölçü ve hareket bileşenden gelir. Ekran kodunda ham değer yoktur.', 'Aynı ekran telefonda, tablette ve masaüstünde kabına göre yerleşir.', 'Ekrandaki ad ve sayılar örnektir.']),
     ),

@@ -65,7 +65,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/language-switch/own-name-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/language-switch/own-name-yap.webp" alt="Yap: Türkçe’nin adı Türkçe yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/language-switch/own-name-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/language-switch/own-name-yap.png" alt="Yap: Türkçe’nin adı Türkçe yazıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Türkçe’nin adı Türkçe yazıyor.
@@ -75,7 +75,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/language-switch/own-name-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/language-switch/own-name-yapma.webp" alt="Yapma: Türkçe’nin adı İngilizce yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/language-switch/own-name-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/language-switch/own-name-yapma.png" alt="Yapma: Türkçe’nin adı İngilizce yazıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Türkçe’nin adı İngilizce yazıyor.
@@ -89,7 +89,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/language-switch/no-flags-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/language-switch/no-flags-yap.webp" alt="Yap: Dilin adı yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/language-switch/no-flags-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/language-switch/no-flags-yap.png" alt="Yap: Dilin adı yazıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Dilin adı yazıyor.
@@ -99,7 +99,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/language-switch/no-flags-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/language-switch/no-flags-yapma.webp" alt="Yapma: Dilin yerine bayrak duruyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/language-switch/no-flags-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/language-switch/no-flags-yapma.png" alt="Yapma: Dilin yerine bayrak duruyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Dilin yerine bayrak duruyor.
@@ -113,7 +113,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/language-switch/app-language-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/language-switch/app-language-yap.webp" alt="Yap: Uygulamanın dili seçiliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/language-switch/app-language-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/language-switch/app-language-yap.png" alt="Yap: Uygulamanın dili seçiliyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Uygulamanın dili seçiliyor.
@@ -123,7 +123,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/language-switch/app-language-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/language-switch/app-language-yapma.webp" alt="Yapma: Öğrenilen dil aynı parçayla seçiliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/language-switch/app-language-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/language-switch/app-language-yapma.png" alt="Yapma: Öğrenilen dil aynı parçayla seçiliyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Öğrenilen dil aynı parçayla seçiliyor.
@@ -137,7 +137,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/language-switch/show-two-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/language-switch/show-two-yap.webp" alt="Yap: İki dil yan yana."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/language-switch/show-two-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/language-switch/show-two-yap.png" alt="Yap: İki dil yan yana."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** İki dil yan yana.
@@ -147,7 +147,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/language-switch/show-two-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/language-switch/show-two-yapma.webp" alt="Yapma: İki dil listenin arkasında."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/language-switch/show-two-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/language-switch/show-two-yapma.png" alt="Yapma: İki dil listenin arkasında."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** İki dil listenin arkasında.
@@ -163,7 +163,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/language-switch/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/language-switch/parcalar.webp" alt="LanguageSwitch bileşeninin numaralı parçaları: 1 Etiket, 2 Dil, 3 Seçili zemin"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/language-switch/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/language-switch/parcalar.png" alt="LanguageSwitch bileşeninin numaralı parçaları: 1 Etiket, 2 Dil, 3 Seçili zemin"></picture></figure>
 
 {% endcolumn %}
 

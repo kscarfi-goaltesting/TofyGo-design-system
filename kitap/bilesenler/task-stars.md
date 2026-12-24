@@ -65,7 +65,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/task-stars/after-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/task-stars/after-yap.webp" alt="Yap: Yıldızlar görev bitince görünür."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/task-stars/after-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/task-stars/after-yap.png" alt="Yap: Yıldızlar görev bitince görünür."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Yıldızlar görev bitince görünür.
@@ -75,7 +75,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/task-stars/after-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/task-stars/after-yapma.webp" alt="Yapma: Yıldızlar soru sorulurken ekranda."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/task-stars/after-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/task-stars/after-yapma.png" alt="Yapma: Yıldızlar soru sorulurken ekranda."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Yıldızlar soru sorulurken ekranda.
@@ -89,7 +89,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/task-stars/no-comment-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/task-stars/no-comment-yap.webp" alt="Yap: Kaç yıldız olduğu yazmaz ya da &quot;3 stars&quot; yazar."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/task-stars/no-comment-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/task-stars/no-comment-yap.png" alt="Yap: Kaç yıldız olduğu yazmaz ya da &quot;3 stars&quot; yazar."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Kaç yıldız olduğu yazmaz ya da "3 stars" yazar.
@@ -99,7 +99,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/task-stars/no-comment-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/task-stars/no-comment-yapma.webp" alt="Yapma: &quot;1 star missing&quot; yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/task-stars/no-comment-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/task-stars/no-comment-yapma.png" alt="Yapma: &quot;1 star missing&quot; yazıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** "1 star missing" yazıyor.
@@ -113,7 +113,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/task-stars/stars-once-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/task-stars/stars-once-yap.webp" alt="Yap: Yıldızlar yalnızca kazanıldığı anda oynar."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/task-stars/stars-once-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/task-stars/stars-once-yap.png" alt="Yap: Yıldızlar yalnızca kazanıldığı anda oynar."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Yıldızlar yalnızca kazanıldığı anda oynar.
@@ -123,7 +123,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/task-stars/stars-once-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/task-stars/stars-once-yapma.webp" alt="Yapma: Listede her açılışta yıldızlar yeniden dökülüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/task-stars/stars-once-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/task-stars/stars-once-yapma.png" alt="Yapma: Listede her açılışta yıldızlar yeniden dökülüyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Listede her açılışta yıldızlar yeniden dökülüyor.
@@ -139,7 +139,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/task-stars/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/task-stars/parcalar.webp" alt="TaskStars bileşeninin numaralı parçaları: 1 Dolu yıldız, 2 Yıldızın yeri"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/task-stars/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/task-stars/parcalar.png" alt="TaskStars bileşeninin numaralı parçaları: 1 Dolu yıldız, 2 Yıldızın yeri"></picture></figure>
 
 {% endcolumn %}
 

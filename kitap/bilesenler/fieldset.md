@@ -65,7 +65,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/fieldset/short-legend-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/fieldset/short-legend-yap.webp" alt="Yap: Başlık iki kelime, alanlar kendi adını taşıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/fieldset/short-legend-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/fieldset/short-legend-yap.png" alt="Yap: Başlık iki kelime, alanlar kendi adını taşıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Başlık iki kelime, alanlar kendi adını taşıyor.
@@ -75,7 +75,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/fieldset/short-legend-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/fieldset/short-legend-yapma.webp" alt="Yapma: Her alan grubun adını yineliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/fieldset/short-legend-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/fieldset/short-legend-yapma.png" alt="Yapma: Her alan grubun adını yineliyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Her alan grubun adını yineliyor.
@@ -89,7 +89,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/fieldset/one-topic-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/fieldset/one-topic-yap.webp" alt="Yap: Bir grupta tek konu var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/fieldset/one-topic-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/fieldset/one-topic-yap.png" alt="Yap: Bir grupta tek konu var."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Bir grupta tek konu var.
@@ -99,7 +99,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/fieldset/one-topic-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/fieldset/one-topic-yapma.webp" alt="Yapma: Çocuğun adı ile ödeme aynı grupta."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/fieldset/one-topic-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/fieldset/one-topic-yapma.png" alt="Yapma: Çocuğun adı ile ödeme aynı grupta."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Çocuğun adı ile ödeme aynı grupta.
@@ -113,7 +113,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/fieldset/say-why-closed-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/fieldset/say-why-closed-yap.webp" alt="Yap: Kapalı grup nedenini yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/fieldset/say-why-closed-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/fieldset/say-why-closed-yap.png" alt="Yap: Kapalı grup nedenini yazıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Kapalı grup nedenini yazıyor.
@@ -123,7 +123,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/fieldset/say-why-closed-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/fieldset/say-why-closed-yapma.webp" alt="Yapma: Alanlar soluk, nedeni yok."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/fieldset/say-why-closed-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/fieldset/say-why-closed-yapma.png" alt="Yapma: Alanlar soluk, nedeni yok."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Alanlar soluk, nedeni yok.
@@ -139,7 +139,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/fieldset/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/fieldset/parcalar.webp" alt="Fieldset bileşeninin numaralı parçaları: 1 Başlık, 2 Açıklama, 3 Alanlar"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/fieldset/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/fieldset/parcalar.png" alt="Fieldset bileşeninin numaralı parçaları: 1 Başlık, 2 Açıklama, 3 Alanlar"></picture></figure>
 
 {% endcolumn %}
 

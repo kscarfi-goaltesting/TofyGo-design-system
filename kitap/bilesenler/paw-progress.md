@@ -66,7 +66,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/paw-progress/four-skills-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/paw-progress/four-skills-yap.webp" alt="Yap: Her parmak bir beceriyi anlatır."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/paw-progress/four-skills-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/paw-progress/four-skills-yap.png" alt="Yap: Her parmak bir beceriyi anlatır."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Her parmak bir beceriyi anlatır.
@@ -76,7 +76,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/paw-progress/four-skills-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/paw-progress/four-skills-yapma.webp" alt="Yapma: Pati beş sorunun ilerlemesini gösteriyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/paw-progress/four-skills-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/paw-progress/four-skills-yapma.png" alt="Yapma: Pati beş sorunun ilerlemesini gösteriyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Pati beş sorunun ilerlemesini gösteriyor.
@@ -90,7 +90,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/paw-progress/no-percent-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/paw-progress/no-percent-yap.webp" alt="Yap: Pati tek başına yeter."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/paw-progress/no-percent-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/paw-progress/no-percent-yap.png" alt="Yap: Pati tek başına yeter."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Pati tek başına yeter.
@@ -100,7 +100,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/paw-progress/no-percent-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/paw-progress/no-percent-yapma.webp" alt="Yapma: Patinin altında &quot;50%&quot; yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/paw-progress/no-percent-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/paw-progress/no-percent-yapma.png" alt="Yapma: Patinin altında &quot;50%&quot; yazıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Patinin altında "50%" yazıyor.
@@ -114,7 +114,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/paw-progress/one-next-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/paw-progress/one-next-yap.webp" alt="Yap: Sıradaki parmak kesik kenarla bekliyor, adı kalın."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/paw-progress/one-next-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/paw-progress/one-next-yap.png" alt="Yap: Sıradaki parmak kesik kenarla bekliyor, adı kalın."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Sıradaki parmak kesik kenarla bekliyor, adı kalın.
@@ -124,7 +124,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/paw-progress/one-next-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/paw-progress/one-next-yapma.webp" alt="Yapma: Sıradaki işi patinin altındaki bir cümle anlatıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/paw-progress/one-next-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/paw-progress/one-next-yapma.png" alt="Yapma: Sıradaki işi patinin altındaki bir cümle anlatıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Sıradaki işi patinin altındaki bir cümle anlatıyor.
@@ -138,7 +138,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/paw-progress/labels-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/paw-progress/labels-yap.webp" alt="Yap: İlk karşılaşmada beceri adları yazılı."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/paw-progress/labels-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/paw-progress/labels-yap.png" alt="Yap: İlk karşılaşmada beceri adları yazılı."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** İlk karşılaşmada beceri adları yazılı.
@@ -148,7 +148,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/paw-progress/labels-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/paw-progress/labels-yapma.webp" alt="Yapma: Yalnızca pati var, ne olduğu yazmıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/paw-progress/labels-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/paw-progress/labels-yapma.png" alt="Yapma: Yalnızca pati var, ne olduğu yazmıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Yalnızca pati var, ne olduğu yazmıyor.
@@ -164,7 +164,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/paw-progress/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/paw-progress/parcalar.webp" alt="PawProgress bileşeninin numaralı parçaları: 1 Parmaklar, 2 Yastık, 3 Sıradaki, 4 Beceri adları"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/paw-progress/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/paw-progress/parcalar.png" alt="PawProgress bileşeninin numaralı parçaları: 1 Parmaklar, 2 Yastık, 3 Sıradaki, 4 Beceri adları"></picture></figure>
 
 {% endcolumn %}
 

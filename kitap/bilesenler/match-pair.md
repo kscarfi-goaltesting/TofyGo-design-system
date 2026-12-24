@@ -64,7 +64,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/match-pair/few-pairs-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/match-pair/few-pairs-yap.webp" alt="Yap: Üç çift var, hepsi ekrana sığıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/match-pair/few-pairs-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/match-pair/few-pairs-yap.png" alt="Yap: Üç çift var, hepsi ekrana sığıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Üç çift var, hepsi ekrana sığıyor.
@@ -74,7 +74,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/match-pair/few-pairs-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/match-pair/few-pairs-yapma.webp" alt="Yapma: Yedi çift var, çocuk kaydırarak arıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/match-pair/few-pairs-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/match-pair/few-pairs-yapma.png" alt="Yapma: Yedi çift var, çocuk kaydırarak arıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Yedi çift var, çocuk kaydırarak arıyor.
@@ -88,7 +88,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/match-pair/mixed-order-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/match-pair/mixed-order-yap.webp" alt="Yap: Kelimeler çizimlerle farklı sırada."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/match-pair/mixed-order-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/match-pair/mixed-order-yap.png" alt="Yap: Kelimeler çizimlerle farklı sırada."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Kelimeler çizimlerle farklı sırada.
@@ -98,7 +98,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/match-pair/mixed-order-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/match-pair/mixed-order-yapma.webp" alt="Yapma: Her kelime çiziminin tam karşısında."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/match-pair/mixed-order-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/match-pair/mixed-order-yapma.png" alt="Yapma: Her kelime çiziminin tam karşısında."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Her kelime çiziminin tam karşısında.
@@ -112,7 +112,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/match-pair/one-answer-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/match-pair/one-answer-yap.webp" alt="Yap: Her çizimin tek bir kelimesi var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/match-pair/one-answer-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/match-pair/one-answer-yap.png" alt="Yap: Her çizimin tek bir kelimesi var."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Her çizimin tek bir kelimesi var.
@@ -122,7 +122,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/match-pair/one-answer-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/match-pair/one-answer-yapma.webp" alt="Yapma: Aynı kelime sağda iki kez yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/match-pair/one-answer-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/match-pair/one-answer-yapma.png" alt="Yapma: Aynı kelime sağda iki kez yazıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Aynı kelime sağda iki kez yazıyor.
@@ -138,7 +138,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/match-pair/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/match-pair/parcalar.webp" alt="MatchPair bileşeninin numaralı parçaları: 1 Sol sütun, 2 Parça, 3 Cümle"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/match-pair/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/match-pair/parcalar.png" alt="MatchPair bileşeninin numaralı parçaları: 1 Sol sütun, 2 Parça, 3 Cümle"></picture></figure>
 
 {% endcolumn %}
 
@@ -405,9 +405,9 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `word-face.border.default` | açık `#8066b4`, koyu `#9c86cc` | `border.control` |
 | `word-face.border.not-yet` | açık `#765e04`, koyu `#ffd966` | `border.not-yet` |
 | `word-face.border.selected` | açık `#8350da`, koyu `#b596e9` | `border.selected` |
-| `word-face.fill.correct` | açık `#c8f0d0`, koyu `#194829` | `fill.correct.subtle` |
+| `word-face.fill.correct` | `#c8f0d0` | `fill.correct.subtle` |
 | `word-face.fill.default` | açık `#ffffff`, koyu `#2f1d52` | `surface.default` |
-| `word-face.fill.not-yet` | açık `#ffecb3`, koyu `#4f390f` | `fill.not-yet.subtle` |
+| `word-face.fill.not-yet` | `#ffecb3` | `fill.not-yet.subtle` |
 | `word-face.fill.pressed` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
 | `word-face.fill.selected` | açık `#efe8fb`, koyu `#4a3175` | `surface.selected` |
 

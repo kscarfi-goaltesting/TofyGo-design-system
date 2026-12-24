@@ -67,7 +67,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/toast/short-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toast/short-yap.webp" alt="Yap: Haber bir cümle."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/toast/short-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toast/short-yap.png" alt="Yap: Haber bir cümle."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Haber bir cümle.
@@ -77,7 +77,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/toast/short-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toast/short-yapma.webp" alt="Yapma: Haber bir paragraf."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/toast/short-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toast/short-yapma.png" alt="Yapma: Haber bir paragraf."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Haber bir paragraf.
@@ -91,7 +91,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/toast/not-an-error-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toast/not-an-error-yap.webp" alt="Yap: Sorun kendi alanında yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/toast/not-an-error-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toast/not-an-error-yap.png" alt="Yap: Sorun kendi alanında yazıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Sorun kendi alanında yazıyor.
@@ -101,7 +101,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/toast/not-an-error-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toast/not-an-error-yapma.webp" alt="Yapma: Sorun haberle söyleniyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/toast/not-an-error-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toast/not-an-error-yapma.png" alt="Yapma: Sorun haberle söyleniyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Sorun haberle söyleniyor.
@@ -115,7 +115,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/toast/not-for-answers-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toast/not-for-answers-yap.webp" alt="Yap: Cevabın sonucu alttaki çubukta."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/toast/not-for-answers-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toast/not-for-answers-yap.png" alt="Yap: Cevabın sonucu alttaki çubukta."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Cevabın sonucu alttaki çubukta.
@@ -125,7 +125,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/toast/not-for-answers-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toast/not-for-answers-yapma.webp" alt="Yapma: Cevabın sonucu yukarıdaki haberde."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/toast/not-for-answers-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toast/not-for-answers-yapma.png" alt="Yapma: Cevabın sonucu yukarıdaki haberde."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Cevabın sonucu yukarıdaki haberde.
@@ -141,7 +141,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/toast/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toast/parcalar.webp" alt="Toast bileşeninin numaralı parçaları: 1 Haber, 2 Eylem, 3 Kapat"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/toast/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toast/parcalar.png" alt="Toast bileşeninin numaralı parçaları: 1 Haber, 2 Eylem, 3 Kapat"></picture></figure>
 
 {% endcolumn %}
 

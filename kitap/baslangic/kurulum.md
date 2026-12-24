@@ -214,7 +214,7 @@ Mor bir buton gördüyseniz kurulum bitti.
 {% endstep %}
 {% endstepper %}
 
-<figure><picture><source srcset="../.gitbook/assets/kapak/button--primary-dar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/kapak/button--primary-dar.webp" alt="Mor Continue butonu"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/kapak/button--primary-dar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/kapak/button--primary-dar.png" alt="Mor Continue butonu"></picture></figure>
 
 ## React Native için ek paketler
 

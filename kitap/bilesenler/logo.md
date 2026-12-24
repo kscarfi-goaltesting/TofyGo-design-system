@@ -65,7 +65,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/logo/space-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/logo/space-yap.webp" alt="Yap: Dört yanında bir &quot;o&quot; kadar boşluk var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/logo/space-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/logo/space-yap.png" alt="Yap: Dört yanında bir &quot;o&quot; kadar boşluk var."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Dört yanında bir "o" kadar boşluk var.
@@ -75,7 +75,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/logo/space-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/logo/space-yapma.webp" alt="Yapma: Yazı logoya yapışmış."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/logo/space-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/logo/space-yapma.png" alt="Yapma: Yazı logoya yapışmış."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Yazı logoya yapışmış.
@@ -89,7 +89,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/logo/once-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/logo/once-yap.webp" alt="Yap: Logo ekranda bir kez duruyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/logo/once-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/logo/once-yap.png" alt="Yap: Logo ekranda bir kez duruyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Logo ekranda bir kez duruyor.
@@ -99,7 +99,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/logo/once-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/logo/once-yapma.webp" alt="Yapma: Her kartın başında logo var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/logo/once-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/logo/once-yapma.png" alt="Yapma: Her kartın başında logo var."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Her kartın başında logo var.
@@ -113,7 +113,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/logo/typed-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/logo/typed-yap.webp" alt="Yap: Logo dosyadan geliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/logo/typed-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/logo/typed-yap.png" alt="Yap: Logo dosyadan geliyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Logo dosyadan geliyor.
@@ -123,7 +123,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/logo/typed-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/logo/typed-yapma.webp" alt="Yapma: Logo klavyeyle yazılmış."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/logo/typed-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/logo/typed-yapma.png" alt="Yapma: Logo klavyeyle yazılmış."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Logo klavyeyle yazılmış.
@@ -139,7 +139,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/logo/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/logo/parcalar.webp" alt="Logo bileşeninin numaralı parçaları: 1 Uygulama simgesi, 2 Yazı"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/logo/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/logo/parcalar.png" alt="Logo bileşeninin numaralı parçaları: 1 Uygulama simgesi, 2 Yazı"></picture></figure>
 
 {% endcolumn %}
 

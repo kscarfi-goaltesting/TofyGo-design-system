@@ -66,7 +66,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/slider/show-the-unit-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/slider/show-the-unit-yap.webp" alt="Yap: Değer birimiyle yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/slider/show-the-unit-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/slider/show-the-unit-yap.png" alt="Yap: Değer birimiyle yazıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Değer birimiyle yazıyor.
@@ -76,7 +76,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/slider/show-the-unit-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/slider/show-the-unit-yapma.webp" alt="Yapma: Yalnızca bir sayı yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/slider/show-the-unit-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/slider/show-the-unit-yapma.png" alt="Yapma: Yalnızca bir sayı yazıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Yalnızca bir sayı yazıyor.
@@ -90,7 +90,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/slider/not-exact-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/slider/not-exact-yap.webp" alt="Yap: Sınıf mevcudu için sayı alanı kullanılıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/slider/not-exact-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/slider/not-exact-yap.png" alt="Yap: Sınıf mevcudu için sayı alanı kullanılıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Sınıf mevcudu için sayı alanı kullanılıyor.
@@ -100,7 +100,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/slider/not-exact-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/slider/not-exact-yapma.webp" alt="Yapma: Doğum yılı şeritle seçiliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/slider/not-exact-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/slider/not-exact-yapma.png" alt="Yapma: Doğum yılı şeritle seçiliyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Doğum yılı şeritle seçiliyor.
@@ -114,7 +114,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/slider/direction-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/slider/direction-yap.webp" alt="Yap: Sağa gidince değer artıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/slider/direction-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/slider/direction-yap.png" alt="Yap: Sağa gidince değer artıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Sağa gidince değer artıyor.
@@ -124,7 +124,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/slider/direction-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/slider/direction-yapma.webp" alt="Yapma: Sağa gidince değer azalıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/slider/direction-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/slider/direction-yapma.png" alt="Yapma: Sağa gidince değer azalıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Sağa gidince değer azalıyor.
@@ -140,7 +140,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/slider/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/slider/parcalar.webp" alt="Slider bileşeninin numaralı parçaları: 1 Etiket, 2 Değer, 3 Topuz, 4 Adım"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/slider/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/slider/parcalar.png" alt="Slider bileşeninin numaralı parçaları: 1 Etiket, 2 Değer, 3 Topuz, 4 Adım"></picture></figure>
 
 {% endcolumn %}
 

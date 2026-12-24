@@ -64,7 +64,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/child-row/last-work-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/child-row/last-work-yap.webp" alt="Yap: Son yaptığı iş yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/child-row/last-work-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/child-row/last-work-yap.png" alt="Yap: Son yaptığı iş yazıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Son yaptığı iş yazıyor.
@@ -74,7 +74,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/child-row/last-work-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/child-row/last-work-yapma.webp" alt="Yapma: Puanı ve sırası yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/child-row/last-work-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/child-row/last-work-yapma.png" alt="Yapma: Puanı ve sırası yazıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Puanı ve sırası yazıyor.
@@ -88,7 +88,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/child-row/no-absence-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/child-row/no-absence-yap.webp" alt="Yap: Sırada ne olduğu yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/child-row/no-absence-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/child-row/no-absence-yap.png" alt="Yap: Sırada ne olduğu yazıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Sırada ne olduğu yazıyor.
@@ -98,7 +98,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/child-row/no-absence-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/child-row/no-absence-yapma.webp" alt="Yapma: Kaç gündür gelmediği yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/child-row/no-absence-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/child-row/no-absence-yapma.png" alt="Yapma: Kaç gündür gelmediği yazıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Kaç gündür gelmediği yazıyor.
@@ -112,7 +112,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/child-row/calm-avatar-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/child-row/calm-avatar-yap.webp" alt="Yap: Şehir damgası var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/child-row/calm-avatar-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/child-row/calm-avatar-yap.png" alt="Yap: Şehir damgası var."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Şehir damgası var.
@@ -122,7 +122,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/child-row/calm-avatar-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/child-row/calm-avatar-yapma.webp" alt="Yapma: Çocuğun baş harfi uyarı işaretiyle değişmiş."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/child-row/calm-avatar-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/child-row/calm-avatar-yapma.png" alt="Yapma: Çocuğun baş harfi uyarı işaretiyle değişmiş."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Çocuğun baş harfi uyarı işaretiyle değişmiş.
@@ -138,7 +138,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/child-row/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/child-row/parcalar.webp" alt="ChildRow bileşeninin numaralı parçaları: 1 İşaret, 2 Ad, 3 Son iş, 4 Ok"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/child-row/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/child-row/parcalar.png" alt="ChildRow bileşeninin numaralı parçaları: 1 İşaret, 2 Ad, 3 Son iş, 4 Ok"></picture></figure>
 
 {% endcolumn %}
 

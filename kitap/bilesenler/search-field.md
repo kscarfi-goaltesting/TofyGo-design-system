@@ -66,7 +66,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/search-field/say-what-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/search-field/say-what-yap.webp" alt="Yap: Etiket neyin arandığını söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/search-field/say-what-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/search-field/say-what-yap.png" alt="Yap: Etiket neyin arandığını söylüyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Etiket neyin arandığını söylüyor.
@@ -76,7 +76,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/search-field/say-what-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/search-field/say-what-yapma.webp" alt="Yapma: Etiket yalnızca &quot;ara&quot; diyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/search-field/say-what-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/search-field/say-what-yapma.png" alt="Yapma: Etiket yalnızca &quot;ara&quot; diyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Etiket yalnızca "ara" diyor.
@@ -90,7 +90,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/search-field/next-step-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/search-field/next-step-yap.webp" alt="Yap: Sonuç yokken ne yapılacağı yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/search-field/next-step-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/search-field/next-step-yap.png" alt="Yap: Sonuç yokken ne yapılacağı yazıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Sonuç yokken ne yapılacağı yazıyor.
@@ -100,7 +100,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/search-field/next-step-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/search-field/next-step-yapma.webp" alt="Yapma: Yalnızca sonuç olmadığı yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/search-field/next-step-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/search-field/next-step-yapma.png" alt="Yapma: Yalnızca sonuç olmadığı yazıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Yalnızca sonuç olmadığı yazıyor.
@@ -114,7 +114,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/search-field/search-to-find-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/search-field/search-to-find-yap.webp" alt="Yap: Bilgi TextField ile alınıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/search-field/search-to-find-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/search-field/search-to-find-yap.png" alt="Yap: Bilgi TextField ile alınıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Bilgi TextField ile alınıyor.
@@ -124,7 +124,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/search-field/search-to-find-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/search-field/search-to-find-yapma.webp" alt="Yapma: Bilgi arama alanıyla alınıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/search-field/search-to-find-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/search-field/search-to-find-yapma.png" alt="Yapma: Bilgi arama alanıyla alınıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Bilgi arama alanıyla alınıyor.
@@ -138,7 +138,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/search-field/calm-loading-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/search-field/calm-loading-yap.webp" alt="Yap: Bekleme alanın içinde, küçük bir patiyle."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/search-field/calm-loading-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/search-field/calm-loading-yap.png" alt="Yap: Bekleme alanın içinde, küçük bir patiyle."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Bekleme alanın içinde, küçük bir patiyle.
@@ -148,7 +148,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/search-field/calm-loading-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/search-field/calm-loading-yapma.webp" alt="Yapma: Her harfte bütün liste yerine büyük pati geliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/search-field/calm-loading-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/search-field/calm-loading-yapma.png" alt="Yapma: Her harfte bütün liste yerine büyük pati geliyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Her harfte bütün liste yerine büyük pati geliyor.
@@ -164,7 +164,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/search-field/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/search-field/parcalar.webp" alt="SearchField bileşeninin numaralı parçaları: 1 Etiket, 2 Büyüteç, 3 Yazı, 4 Sil"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/search-field/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/search-field/parcalar.png" alt="SearchField bileşeninin numaralı parçaları: 1 Etiket, 2 Büyüteç, 3 Yazı, 4 Sil"></picture></figure>
 
 {% endcolumn %}
 

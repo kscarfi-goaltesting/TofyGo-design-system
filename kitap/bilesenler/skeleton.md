@@ -66,7 +66,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/skeleton/same-shape-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/skeleton/same-shape-yap.webp" alt="Yap: Biçim gelecek içeriğe benziyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/skeleton/same-shape-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/skeleton/same-shape-yap.png" alt="Yap: Biçim gelecek içeriğe benziyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Biçim gelecek içeriğe benziyor.
@@ -76,7 +76,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/skeleton/same-shape-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/skeleton/same-shape-yapma.webp" alt="Yapma: Yerine büyük bir kutu konmuş."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/skeleton/same-shape-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/skeleton/same-shape-yapma.png" alt="Yapma: Yerine büyük bir kutu konmuş."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Yerine büyük bir kutu konmuş.
@@ -90,7 +90,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/skeleton/one-label-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/skeleton/one-label-yap.webp" alt="Yap: Ekranda bir tanesi &quot;Loading reports&quot; diyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/skeleton/one-label-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/skeleton/one-label-yap.png" alt="Yap: Ekranda bir tanesi &quot;Loading reports&quot; diyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Ekranda bir tanesi "Loading reports" diyor.
@@ -100,7 +100,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/skeleton/one-label-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/skeleton/one-label-yapma.webp" alt="Yapma: Her parça ayrı ayrı &quot;Loading&quot; diyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/skeleton/one-label-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/skeleton/one-label-yapma.png" alt="Yapma: Her parça ayrı ayrı &quot;Loading&quot; diyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Her parça ayrı ayrı "Loading" diyor.
@@ -114,7 +114,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/skeleton/known-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/skeleton/known-yap.webp" alt="Yap: Bilinen başlık hemen görünüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/skeleton/known-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/skeleton/known-yap.png" alt="Yap: Bilinen başlık hemen görünüyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Bilinen başlık hemen görünüyor.
@@ -124,7 +124,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/skeleton/known-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/skeleton/known-yapma.webp" alt="Yapma: Başlık da gri çizgi olmuş."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/skeleton/known-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/skeleton/known-yapma.png" alt="Yapma: Başlık da gri çizgi olmuş."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Başlık da gri çizgi olmuş.
@@ -140,7 +140,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/skeleton/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/skeleton/parcalar.webp" alt="Skeleton bileşeninin numaralı parçaları: 1 Blok, 2 Satır"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/skeleton/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/skeleton/parcalar.png" alt="Skeleton bileşeninin numaralı parçaları: 1 Blok, 2 Satır"></picture></figure>
 
 {% endcolumn %}
 

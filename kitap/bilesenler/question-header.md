@@ -64,7 +64,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/question-header/short-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/question-header/short-yap.webp" alt="Yap: Dört kelimelik soru."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/question-header/short-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/question-header/short-yap.png" alt="Yap: Dört kelimelik soru."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Dört kelimelik soru.
@@ -74,7 +74,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/question-header/short-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/question-header/short-yapma.webp" alt="Yapma: İki satırı aşan yönerge."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/question-header/short-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/question-header/short-yapma.png" alt="Yapma: İki satırı aşan yönerge."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** İki satırı aşan yönerge.
@@ -88,7 +88,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/question-header/no-tofy-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/question-header/no-tofy-yap.webp" alt="Yap: Soru tek başına duruyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/question-header/no-tofy-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/question-header/no-tofy-yap.png" alt="Yap: Soru tek başına duruyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Soru tek başına duruyor.
@@ -98,7 +98,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/question-header/no-tofy-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/question-header/no-tofy-yapma.webp" alt="Yapma: Sorunun yanında Tofy var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/question-header/no-tofy-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/question-header/no-tofy-yapma.png" alt="Yapma: Sorunun yanında Tofy var."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Sorunun yanında Tofy var.
@@ -112,7 +112,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/question-header/font-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/question-header/font-yap.webp" alt="Yap: Soru Atkinson ile yazılmış."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/question-header/font-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/question-header/font-yap.png" alt="Yap: Soru Atkinson ile yazılmış."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Soru Atkinson ile yazılmış.
@@ -122,7 +122,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/question-header/font-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/question-header/font-yapma.webp" alt="Yapma: Soru başlık yazısıyla yazılmış."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/question-header/font-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/question-header/font-yapma.png" alt="Yapma: Soru başlık yazısıyla yazılmış."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Soru başlık yazısıyla yazılmış.
@@ -136,7 +136,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/question-header/listen-again-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/question-header/listen-again-yap.webp" alt="Yap: Çocuk istediği kadar dinler."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/question-header/listen-again-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/question-header/listen-again-yap.png" alt="Yap: Çocuk istediği kadar dinler."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Çocuk istediği kadar dinler.
@@ -146,7 +146,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/question-header/listen-again-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/question-header/listen-again-yapma.webp" alt="Yapma: Kalan dinleme sayısı yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/question-header/listen-again-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/question-header/listen-again-yapma.png" alt="Yapma: Kalan dinleme sayısı yazıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Kalan dinleme sayısı yazıyor.
@@ -162,7 +162,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/question-header/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/question-header/parcalar.webp" alt="QuestionHeader bileşeninin numaralı parçaları: 1 Dinle butonu, 2 Soru"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/question-header/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/question-header/parcalar.png" alt="QuestionHeader bileşeninin numaralı parçaları: 1 Dinle butonu, 2 Soru"></picture></figure>
 
 {% endcolumn %}
 

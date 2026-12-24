@@ -65,7 +65,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/avatar/no-photo-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/avatar/no-photo-yap.webp" alt="Yap: Kişiyi eşyası ve rengi anlatıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/avatar/no-photo-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/avatar/no-photo-yap.png" alt="Yap: Kişiyi eşyası ve rengi anlatıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Kişiyi eşyası ve rengi anlatıyor.
@@ -75,7 +75,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/avatar/no-photo-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/avatar/no-photo-yapma.webp" alt="Yapma: Çocuğun fotoğrafı isteniyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/avatar/no-photo-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/avatar/no-photo-yapma.png" alt="Yapma: Çocuğun fotoğrafı isteniyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Çocuğun fotoğrafı isteniyor.
@@ -89,7 +89,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/avatar/name-near-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/avatar/name-near-yap.webp" alt="Yap: Ad işaretin yanında yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/avatar/name-near-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/avatar/name-near-yap.png" alt="Yap: Ad işaretin yanında yazıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Ad işaretin yanında yazıyor.
@@ -99,7 +99,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/avatar/name-near-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/avatar/name-near-yapma.webp" alt="Yapma: İki kişi yalnızca renkle ayrılıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/avatar/name-near-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/avatar/name-near-yapma.png" alt="Yapma: İki kişi yalnızca renkle ayrılıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** İki kişi yalnızca renkle ayrılıyor.
@@ -113,7 +113,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/avatar/say-once-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/avatar/say-once-yap.webp" alt="Yap: Ad yazıyorsa işaret susuyor: `decorative`."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/avatar/say-once-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/avatar/say-once-yap.png" alt="Yap: Ad yazıyorsa işaret susuyor: `decorative`."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Ad yazıyorsa işaret susuyor: `decorative`.
@@ -123,7 +123,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/avatar/say-once-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/avatar/say-once-yapma.webp" alt="Yapma: Ad iki kez okunuyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/avatar/say-once-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/avatar/say-once-yapma.png" alt="Yapma: Ad iki kez okunuyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Ad iki kez okunuyor.
@@ -139,7 +139,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/avatar/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/avatar/parcalar.webp" alt="Avatar bileşeninin numaralı parçaları: 1 Damga çerçevesi, 2 Baş harf"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/avatar/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/avatar/parcalar.png" alt="Avatar bileşeninin numaralı parçaları: 1 Damga çerçevesi, 2 Baş harf"></picture></figure>
 
 {% endcolumn %}
 

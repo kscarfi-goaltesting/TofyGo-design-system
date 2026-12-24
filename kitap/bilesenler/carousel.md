@@ -66,7 +66,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/carousel/no-hidden-task-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/carousel/no-hidden-task-yap.webp" alt="Yap: Günün işi kaydırmanın dışında, altta."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/carousel/no-hidden-task-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/carousel/no-hidden-task-yap.png" alt="Yap: Günün işi kaydırmanın dışında, altta."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Günün işi kaydırmanın dışında, altta.
@@ -76,7 +76,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/carousel/no-hidden-task-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/carousel/no-hidden-task-yapma.webp" alt="Yapma: Dersi başlatan buton ikinci kartta saklı."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/carousel/no-hidden-task-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/carousel/no-hidden-task-yapma.png" alt="Yapma: Dersi başlatan buton ikinci kartta saklı."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Dersi başlatan buton ikinci kartta saklı.
@@ -90,7 +90,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/carousel/same-kind-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/carousel/same-kind-yap.webp" alt="Yap: Bütün kartlar şehir."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/carousel/same-kind-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/carousel/same-kind-yap.png" alt="Yap: Bütün kartlar şehir."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Bütün kartlar şehir.
@@ -100,7 +100,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/carousel/same-kind-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/carousel/same-kind-yapma.webp" alt="Yapma: Şehir, ayar ve kelime yan yana."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/carousel/same-kind-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/carousel/same-kind-yapma.png" alt="Yapma: Şehir, ayar ve kelime yan yana."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Şehir, ayar ve kelime yan yana.
@@ -114,7 +114,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/carousel/few-in-grid-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/carousel/few-in-grid-yap.webp" alt="Yap: İki kart birlikte görünüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/carousel/few-in-grid-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/carousel/few-in-grid-yap.png" alt="Yap: İki kart birlikte görünüyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** İki kart birlikte görünüyor.
@@ -124,7 +124,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/carousel/few-in-grid-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/carousel/few-in-grid-yapma.webp" alt="Yapma: İki kart için kaydırma kurulmuş."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/carousel/few-in-grid-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/carousel/few-in-grid-yapma.png" alt="Yapma: İki kart için kaydırma kurulmuş."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** İki kart için kaydırma kurulmuş.
@@ -140,7 +140,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/carousel/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/carousel/parcalar.webp" alt="Carousel bileşeninin numaralı parçaları: 1 Öndeki kart, 2 Sıradakinin ucu, 3 Önceki ve sonraki, 4 Noktalar"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/carousel/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/carousel/parcalar.png" alt="Carousel bileşeninin numaralı parçaları: 1 Öndeki kart, 2 Sıradakinin ucu, 3 Önceki ve sonraki, 4 Noktalar"></picture></figure>
 
 {% endcolumn %}
 

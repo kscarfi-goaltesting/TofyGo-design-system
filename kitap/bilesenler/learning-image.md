@@ -65,7 +65,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/learning-image/alt-keeps-answer-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/learning-image/alt-keeps-answer-yap.webp" alt="Yap: Anlatım ipucu veriyor, kelimeyi söylemiyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/learning-image/alt-keeps-answer-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/learning-image/alt-keeps-answer-yap.png" alt="Yap: Anlatım ipucu veriyor, kelimeyi söylemiyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Anlatım ipucu veriyor, kelimeyi söylemiyor.
@@ -75,7 +75,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/learning-image/alt-keeps-answer-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/learning-image/alt-keeps-answer-yapma.webp" alt="Yapma: Anlatım cevabın kendisi."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/learning-image/alt-keeps-answer-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/learning-image/alt-keeps-answer-yapma.png" alt="Yapma: Anlatım cevabın kendisi."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Anlatım cevabın kendisi.
@@ -89,7 +89,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/learning-image/one-sentence-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/learning-image/one-sentence-yap.webp" alt="Yap: Görselin altında tek cümle var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/learning-image/one-sentence-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/learning-image/one-sentence-yap.png" alt="Yap: Görselin altında tek cümle var."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Görselin altında tek cümle var.
@@ -99,7 +99,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/learning-image/one-sentence-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/learning-image/one-sentence-yapma.webp" alt="Yapma: Bir paragraf var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/learning-image/one-sentence-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/learning-image/one-sentence-yapma.png" alt="Yapma: Bir paragraf var."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Bir paragraf var.
@@ -113,7 +113,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/learning-image/one-picture-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/learning-image/one-picture-yap.webp" alt="Yap: Görsel tek başına."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/learning-image/one-picture-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/learning-image/one-picture-yap.png" alt="Yap: Görsel tek başına."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Görsel tek başına.
@@ -123,7 +123,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/learning-image/one-picture-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/learning-image/one-picture-yapma.webp" alt="Yapma: Yanında Tofy bir yeri gösteriyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/learning-image/one-picture-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/learning-image/one-picture-yapma.png" alt="Yapma: Yanında Tofy bir yeri gösteriyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Yanında Tofy bir yeri gösteriyor.
@@ -139,7 +139,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/learning-image/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/learning-image/parcalar.webp" alt="LearningImage bileşeninin numaralı parçaları: 1 Görsel, 2 Cümle"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/learning-image/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/learning-image/parcalar.png" alt="LearningImage bileşeninin numaralı parçaları: 1 Görsel, 2 Cümle"></picture></figure>
 
 {% endcolumn %}
 
@@ -164,7 +164,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | --- | --- |
 | **Boylar** | `md` en çok 280 px, `lg` en çok 560 px genişler. Dar kapta ikisi de kabı doldurur. |
 | **Kaynak** | Uygulamanın görseli `source` ile gelir. TofyGo çizimi için `word` ya da `scene` verilir. |
-| **Oran** | Verilmezse 4:3, sahnede 16:9. Kelime çizimi kırpılmaz, beyaz zeminde ortalanır. |
+| **Oran** | Verilmezse 4:3, sahnede 16:9. Kelime çizimi kırpılmaz, lila zeminde ortalanır. |
 | **Hata hâli** | Görsel gelmezse aynı yerde açık lila zemin ve anlatım yazar. Ekran kaymaz, soru cevaplanabilir kalır. |
 | **Dar kap** | Kabını doldurur ve oranını korur. Altındaki cümle alt satıra iner. |
 | **Uzun metin** | Yalnızca `caption` görünür, uzunsa alt satıra iner. Tek cümle yeğlenir. |

@@ -65,7 +65,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/ink-counter/only-up-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/ink-counter/only-up-yap.webp" alt="Yap: Sayaç yalnızca toplamı gösterir."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/ink-counter/only-up-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/ink-counter/only-up-yap.png" alt="Yap: Sayaç yalnızca toplamı gösterir."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Sayaç yalnızca toplamı gösterir.
@@ -75,7 +75,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/ink-counter/only-up-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/ink-counter/only-up-yapma.webp" alt="Yapma: Yanlış cevapta &quot;2 drops gone&quot; yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/ink-counter/only-up-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/ink-counter/only-up-yapma.png" alt="Yapma: Yanlış cevapta &quot;2 drops gone&quot; yazıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Yanlış cevapta "2 drops gone" yazıyor.
@@ -89,7 +89,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/ink-counter/no-price-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/ink-counter/no-price-yap.webp" alt="Yap: Mürekkep tek başına durur."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/ink-counter/no-price-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/ink-counter/no-price-yap.png" alt="Yap: Mürekkep tek başına durur."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Mürekkep tek başına durur.
@@ -99,7 +99,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/ink-counter/no-price-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/ink-counter/no-price-yapma.webp" alt="Yapma: Yanında &quot;Buy&quot; butonu var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/ink-counter/no-price-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/ink-counter/no-price-yapma.png" alt="Yapma: Yanında &quot;Buy&quot; butonu var."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Yanında "Buy" butonu var.
@@ -113,7 +113,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/ink-counter/calm-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/ink-counter/calm-yap.webp" alt="Yap: Ekranda tek sayaç var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/ink-counter/calm-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/ink-counter/calm-yap.png" alt="Yap: Ekranda tek sayaç var."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Ekranda tek sayaç var.
@@ -123,7 +123,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/ink-counter/calm-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/ink-counter/calm-yapma.webp" alt="Yapma: Mürekkep, yıldız ve gün sayısı yan yana dizilmiş."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/ink-counter/calm-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/ink-counter/calm-yapma.png" alt="Yapma: Mürekkep, yıldız ve gün sayısı yan yana dizilmiş."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Mürekkep, yıldız ve gün sayısı yan yana dizilmiş.
@@ -139,7 +139,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/ink-counter/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/ink-counter/parcalar.webp" alt="InkCounter bileşeninin numaralı parçaları: 1 Damla, 2 Sayı"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/ink-counter/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/ink-counter/parcalar.png" alt="InkCounter bileşeninin numaralı parçaları: 1 Damla, 2 Sayı"></picture></figure>
 
 {% endcolumn %}
 

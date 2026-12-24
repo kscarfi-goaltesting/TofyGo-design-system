@@ -66,7 +66,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/answer-group/not-yet-first-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/answer-group/not-yet-first-yap.webp" alt="Yap: İlk yanlışta doğru şık kapalı kalıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/answer-group/not-yet-first-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/answer-group/not-yet-first-yap.png" alt="Yap: İlk yanlışta doğru şık kapalı kalıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** İlk yanlışta doğru şık kapalı kalıyor.
@@ -76,7 +76,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/answer-group/not-yet-first-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/answer-group/not-yet-first-yapma.webp" alt="Yapma: İlk yanlışta doğru şık açılmış."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/answer-group/not-yet-first-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/answer-group/not-yet-first-yapma.png" alt="Yapma: İlk yanlışta doğru şık açılmış."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** İlk yanlışta doğru şık açılmış.
@@ -90,7 +90,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/answer-group/few-options-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/answer-group/few-options-yap.webp" alt="Yap: Üç şık."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/answer-group/few-options-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/answer-group/few-options-yap.png" alt="Yap: Üç şık."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Üç şık.
@@ -100,7 +100,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/answer-group/few-options-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/answer-group/few-options-yapma.webp" alt="Yapma: Altı şık."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/answer-group/few-options-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/answer-group/few-options-yapma.png" alt="Yapma: Altı şık."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Altı şık.
@@ -114,7 +114,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/answer-group/same-kind-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/answer-group/same-kind-yap.webp" alt="Yap: Bütün şıklar çizimli."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/answer-group/same-kind-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/answer-group/same-kind-yap.png" alt="Yap: Bütün şıklar çizimli."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Bütün şıklar çizimli.
@@ -124,7 +124,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/answer-group/same-kind-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/answer-group/same-kind-yapma.webp" alt="Yapma: Bir şık çizimli, ikisi yazı."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/answer-group/same-kind-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/answer-group/same-kind-yapma.png" alt="Yapma: Bir şık çizimli, ikisi yazı."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Bir şık çizimli, ikisi yazı.
@@ -140,7 +140,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/answer-group/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/answer-group/parcalar.webp" alt="AnswerGroup bileşeninin numaralı parçaları: 1 Grup, 2 Şık"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/answer-group/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/answer-group/parcalar.png" alt="AnswerGroup bileşeninin numaralı parçaları: 1 Grup, 2 Şık"></picture></figure>
 
 {% endcolumn %}
 

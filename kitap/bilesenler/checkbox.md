@@ -67,7 +67,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox/positive-label-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox/positive-label-yap.webp" alt="Yap: Ad, işaretlenince ne olacağını söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox/positive-label-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox/positive-label-yap.png" alt="Yap: Ad, işaretlenince ne olacağını söylüyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Ad, işaretlenince ne olacağını söylüyor.
@@ -77,7 +77,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox/positive-label-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox/positive-label-yapma.webp" alt="Yapma: Ad olumsuz kurulmuş."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox/positive-label-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox/positive-label-yapma.png" alt="Yapma: Ad olumsuz kurulmuş."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Ad olumsuz kurulmuş.
@@ -91,7 +91,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox/starts-empty-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox/starts-empty-yap.webp" alt="Yap: İzin kutusu boş geliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox/starts-empty-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox/starts-empty-yap.png" alt="Yap: İzin kutusu boş geliyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** İzin kutusu boş geliyor.
@@ -101,7 +101,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox/starts-empty-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox/starts-empty-yapma.webp" alt="Yapma: İzin kutusu işaretli geliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox/starts-empty-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox/starts-empty-yapma.png" alt="Yapma: İzin kutusu işaretli geliyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** İzin kutusu işaretli geliyor.
@@ -115,7 +115,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox/one-question-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox/one-question-yap.webp" alt="Yap: Her kutu tek şey soruyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox/one-question-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox/one-question-yap.png" alt="Yap: Her kutu tek şey soruyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Her kutu tek şey soruyor.
@@ -125,7 +125,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox/one-question-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox/one-question-yapma.webp" alt="Yapma: Bir kutu iki şeyi birden soruyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox/one-question-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox/one-question-yapma.png" alt="Yapma: Bir kutu iki şeyi birden soruyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Bir kutu iki şeyi birden soruyor.
@@ -139,7 +139,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox/say-what-is-missing-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox/say-what-is-missing-yap.webp" alt="Yap: Buton açık, eksik kutunun altında ne yapılacağı yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox/say-what-is-missing-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox/say-what-is-missing-yap.png" alt="Yap: Buton açık, eksik kutunun altında ne yapılacağı yazıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Buton açık, eksik kutunun altında ne yapılacağı yazıyor.
@@ -149,7 +149,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox/say-what-is-missing-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox/say-what-is-missing-yapma.webp" alt="Yapma: Buton kapalı, nedeni yazmıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox/say-what-is-missing-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox/say-what-is-missing-yapma.png" alt="Yapma: Buton kapalı, nedeni yazmıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Buton kapalı, nedeni yazmıyor.
@@ -165,7 +165,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox/parcalar.webp" alt="Checkbox bileşeninin numaralı parçaları: 1 Kutu, 2 Ad, 3 Açıklama"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox/parcalar.png" alt="Checkbox bileşeninin numaralı parçaları: 1 Kutu, 2 Ad, 3 Açıklama"></picture></figure>
 
 {% endcolumn %}
 

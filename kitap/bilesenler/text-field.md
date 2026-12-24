@@ -66,7 +66,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/text-field/label-stays-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/text-field/label-stays-yap.webp" alt="Yap: Etiket kutunun üstünde."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/text-field/label-stays-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/text-field/label-stays-yap.png" alt="Yap: Etiket kutunun üstünde."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Etiket kutunun üstünde.
@@ -76,7 +76,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/text-field/label-stays-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/text-field/label-stays-yapma.webp" alt="Yapma: Etiket yok, yalnızca örnek yazı var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/text-field/label-stays-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/text-field/label-stays-yapma.png" alt="Yapma: Etiket yok, yalnızca örnek yazı var."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Etiket yok, yalnızca örnek yazı var.
@@ -90,7 +90,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/text-field/say-the-fix-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/text-field/say-the-fix-yap.webp" alt="Yap: Mesaj ne yapılacağını söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/text-field/say-the-fix-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/text-field/say-the-fix-yap.png" alt="Yap: Mesaj ne yapılacağını söylüyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Mesaj ne yapılacağını söylüyor.
@@ -100,7 +100,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/text-field/say-the-fix-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/text-field/say-the-fix-yapma.webp" alt="Yapma: Mesaj yalnızca &quot;geçersiz&quot; diyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/text-field/say-the-fix-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/text-field/say-the-fix-yapma.png" alt="Yapma: Mesaj yalnızca &quot;geçersiz&quot; diyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Mesaj yalnızca "geçersiz" diyor.
@@ -114,7 +114,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/text-field/width-fits-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/text-field/width-fits-yap.webp" alt="Yap: Birim kutunun içinde yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/text-field/width-fits-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/text-field/width-fits-yap.png" alt="Yap: Birim kutunun içinde yazıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Birim kutunun içinde yazıyor.
@@ -124,7 +124,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/text-field/width-fits-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/text-field/width-fits-yapma.webp" alt="Yapma: Birim etikette unutulmuş, sayı çıplak."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/text-field/width-fits-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/text-field/width-fits-yapma.png" alt="Yapma: Birim etikette unutulmuş, sayı çıplak."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Birim etikette unutulmuş, sayı çıplak.
@@ -140,7 +140,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/text-field/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/text-field/parcalar.webp" alt="TextField bileşeninin numaralı parçaları: 1 Etiket, 2 Kutu, 3 Yazı, 4 Mesaj"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/text-field/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/text-field/parcalar.png" alt="TextField bileşeninin numaralı parçaları: 1 Etiket, 2 Kutu, 3 Yazı, 4 Mesaj"></picture></figure>
 
 {% endcolumn %}
 

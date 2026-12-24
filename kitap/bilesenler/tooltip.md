@@ -65,7 +65,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/tooltip/extra-only-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tooltip/extra-only-yap.webp" alt="Yap: Açıklama, zaten anlaşılan şeye ek bilgi veriyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/tooltip/extra-only-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tooltip/extra-only-yap.png" alt="Yap: Açıklama, zaten anlaşılan şeye ek bilgi veriyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Açıklama, zaten anlaşılan şeye ek bilgi veriyor.
@@ -75,7 +75,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/tooltip/extra-only-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tooltip/extra-only-yapma.webp" alt="Yapma: Bilmeden devam edilemeyecek kural balonda saklı."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/tooltip/extra-only-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tooltip/extra-only-yapma.png" alt="Yapma: Bilmeden devam edilemeyecek kural balonda saklı."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Bilmeden devam edilemeyecek kural balonda saklı.
@@ -89,7 +89,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/tooltip/not-the-name-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tooltip/not-the-name-yap.webp" alt="Yap: Balon yeni bir şey söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/tooltip/not-the-name-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tooltip/not-the-name-yap.png" alt="Yap: Balon yeni bir şey söylüyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Balon yeni bir şey söylüyor.
@@ -99,7 +99,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/tooltip/not-the-name-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tooltip/not-the-name-yapma.webp" alt="Yapma: Balon, butonun yazısını yineliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/tooltip/not-the-name-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tooltip/not-the-name-yapma.png" alt="Yapma: Balon, butonun yazısını yineliyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Balon, butonun yazısını yineliyor.
@@ -113,7 +113,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/tooltip/one-sentence-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tooltip/one-sentence-yap.webp" alt="Yap: Tek kısa cümle."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/tooltip/one-sentence-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tooltip/one-sentence-yap.png" alt="Yap: Tek kısa cümle."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Tek kısa cümle.
@@ -123,7 +123,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/tooltip/one-sentence-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tooltip/one-sentence-yapma.webp" alt="Yapma: Bir paragraf."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/tooltip/one-sentence-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tooltip/one-sentence-yapma.png" alt="Yapma: Bir paragraf."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Bir paragraf.
@@ -139,7 +139,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/tooltip/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tooltip/parcalar.webp" alt="Tooltip bileşeninin numaralı parçaları: 1 Balon, 2 Buton"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/tooltip/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tooltip/parcalar.png" alt="Tooltip bileşeninin numaralı parçaları: 1 Balon, 2 Buton"></picture></figure>
 
 {% endcolumn %}
 

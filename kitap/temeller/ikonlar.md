@@ -67,7 +67,7 @@ import { Button, Icon } from '@tofygo/react-native';
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/temel/ikonlar/yazili-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/ikonlar/yazili-yap.webp" alt="Yap: İkon yazının yanında, ona yardım ediyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/temel/ikonlar/yazili-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/ikonlar/yazili-yap.png" alt="Yap: İkon yazının yanında, ona yardım ediyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** İkon yazının yanında, ona yardım ediyor.
@@ -77,7 +77,7 @@ import { Button, Icon } from '@tofygo/react-native';
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/temel/ikonlar/yazili-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/ikonlar/yazili-yapma.webp" alt="Yapma: İkon tek başına; ne yaptığı belli değil."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/temel/ikonlar/yazili-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/ikonlar/yazili-yapma.png" alt="Yapma: İkon tek başına; ne yaptığı belli değil."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** İkon tek başına; ne yaptığı belli değil.

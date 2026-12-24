@@ -12,7 +12,7 @@ keywords:
 
 Tarayıcının kendi çalıcısı vardır, web’de `source` vermek yeter. Telefonda çalıcıyı uygulama seçer. Kütüphane onu tek bir işlevle tanır, böylece hiçbir paketi size dayatmaz.
 
-<figure><picture><source srcset="../.gitbook/assets/kapak/audio-player--default-dar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/kapak/audio-player--default-dar.webp" alt="Ses çalar: ilerleme çizgisi, oynat butonu, on saniye ileri ve geri, hız ve metin"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/kapak/audio-player--default-dar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/kapak/audio-player--default-dar.png" alt="Ses çalar: ilerleme çizgisi, oynat butonu, on saniye ileri ve geri, hız ve metin"></picture></figure>
 
 | İşlev | Kim kullanır | Verilmezse |
 | --- | --- | --- |

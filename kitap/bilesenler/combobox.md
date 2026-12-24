@@ -66,7 +66,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/combobox/long-list-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/combobox/long-list-yap.webp" alt="Yap: İki sınıf için Select."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/combobox/long-list-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/combobox/long-list-yap.png" alt="Yap: İki sınıf için Select."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** İki sınıf için Select.
@@ -76,7 +76,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/combobox/long-list-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/combobox/long-list-yapma.webp" alt="Yapma: İki sınıf için yazılan alan."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/combobox/long-list-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/combobox/long-list-yapma.png" alt="Yapma: İki sınıf için yazılan alan."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** İki sınıf için yazılan alan.
@@ -90,7 +90,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/combobox/next-step-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/combobox/next-step-yap.webp" alt="Yap: Boş sonuç ne deneneceğini söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/combobox/next-step-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/combobox/next-step-yap.png" alt="Yap: Boş sonuç ne deneneceğini söylüyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Boş sonuç ne deneneceğini söylüyor.
@@ -100,7 +100,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/combobox/next-step-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/combobox/next-step-yapma.webp" alt="Yapma: Boş sonuç yalnızca sayıyı söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/combobox/next-step-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/combobox/next-step-yapma.png" alt="Yapma: Boş sonuç yalnızca sayıyı söylüyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Boş sonuç yalnızca sayıyı söylüyor.
@@ -114,7 +114,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/combobox/only-listed-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/combobox/only-listed-yap.webp" alt="Yap: Serbest ad TextField ile alınıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/combobox/only-listed-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/combobox/only-listed-yap.png" alt="Yap: Serbest ad TextField ile alınıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Serbest ad TextField ile alınıyor.
@@ -124,7 +124,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/combobox/only-listed-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/combobox/only-listed-yapma.webp" alt="Yapma: Serbest ad listeden isteniyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/combobox/only-listed-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/combobox/only-listed-yapma.png" alt="Yapma: Serbest ad listeden isteniyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Serbest ad listeden isteniyor.
@@ -138,7 +138,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/combobox/say-what-to-type-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/combobox/say-what-to-type-yap.webp" alt="Yap: Yer tutucu ne yazılacağını söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/combobox/say-what-to-type-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/combobox/say-what-to-type-yap.png" alt="Yap: Yer tutucu ne yazılacağını söylüyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Yer tutucu ne yazılacağını söylüyor.
@@ -148,7 +148,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/combobox/say-what-to-type-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/combobox/say-what-to-type-yapma.webp" alt="Yapma: Yer tutucu alanın nasıl çalıştığını anlatıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/combobox/say-what-to-type-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/combobox/say-what-to-type-yapma.png" alt="Yapma: Yer tutucu alanın nasıl çalıştığını anlatıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Yer tutucu alanın nasıl çalıştığını anlatıyor.
@@ -164,7 +164,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/combobox/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/combobox/parcalar.webp" alt="Combobox bileşeninin numaralı parçaları: 1 Etiket, 2 Alan, 3 Temizle, 4 Aç"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/combobox/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/combobox/parcalar.png" alt="Combobox bileşeninin numaralı parçaları: 1 Etiket, 2 Alan, 3 Temizle, 4 Aç"></picture></figure>
 
 {% endcolumn %}
 

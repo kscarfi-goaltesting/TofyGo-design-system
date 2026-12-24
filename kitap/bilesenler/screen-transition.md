@@ -66,7 +66,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/screen-transition/has-heading-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/screen-transition/has-heading-yap.webp" alt="Yap: Her ekranın bir başlığı var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/screen-transition/has-heading-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/screen-transition/has-heading-yap.png" alt="Yap: Her ekranın bir başlığı var."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Her ekranın bir başlığı var.
@@ -76,7 +76,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/screen-transition/has-heading-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/screen-transition/has-heading-yapma.webp" alt="Yapma: Ekran başlıksız geliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/screen-transition/has-heading-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/screen-transition/has-heading-yapma.png" alt="Yapma: Ekran başlıksız geliyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Ekran başlıksız geliyor.
@@ -90,7 +90,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/screen-transition/ready-screen-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/screen-transition/ready-screen-yap.webp" alt="Yap: Hazır ekran geliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/screen-transition/ready-screen-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/screen-transition/ready-screen-yap.png" alt="Yap: Hazır ekran geliyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Hazır ekran geliyor.
@@ -100,7 +100,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/screen-transition/ready-screen-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/screen-transition/ready-screen-yapma.webp" alt="Yapma: Dönen bir işaret kayarak geliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/screen-transition/ready-screen-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/screen-transition/ready-screen-yapma.png" alt="Yapma: Dönen bir işaret kayarak geliyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Dönen bir işaret kayarak geliyor.
@@ -114,7 +114,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/screen-transition/whole-screen-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/screen-transition/whole-screen-yap.webp" alt="Yap: Ekranın bütünü kayıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/screen-transition/whole-screen-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/screen-transition/whole-screen-yap.png" alt="Yap: Ekranın bütünü kayıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Ekranın bütünü kayıyor.
@@ -124,7 +124,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/screen-transition/whole-screen-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/screen-transition/whole-screen-yapma.webp" alt="Yapma: Yalnızca bir buton kayıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/screen-transition/whole-screen-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/screen-transition/whole-screen-yapma.png" alt="Yapma: Yalnızca bir buton kayıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Yalnızca bir buton kayıyor.
@@ -140,7 +140,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/screen-transition/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/screen-transition/parcalar.webp" alt="ScreenTransition bileşeninin numaralı parçaları: 1 Ekran"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/screen-transition/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/screen-transition/parcalar.png" alt="ScreenTransition bileşeninin numaralı parçaları: 1 Ekran"></picture></figure>
 
 {% endcolumn %}
 

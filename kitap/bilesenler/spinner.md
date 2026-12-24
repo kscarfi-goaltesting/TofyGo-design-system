@@ -67,7 +67,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/spinner/say-what-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/spinner/say-what-yap.webp" alt="Yap: Altında ne beklendiği yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/spinner/say-what-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/spinner/say-what-yap.png" alt="Yap: Altında ne beklendiği yazıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Altında ne beklendiği yazıyor.
@@ -77,7 +77,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/spinner/say-what-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/spinner/say-what-yapma.webp" alt="Yapma: Yalnızca gösterge var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/spinner/say-what-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/spinner/say-what-yapma.png" alt="Yapma: Yalnızca gösterge var."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Yalnızca gösterge var.
@@ -91,7 +91,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/spinner/one-at-a-time-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/spinner/one-at-a-time-yap.webp" alt="Yap: Ekranda tek gösterge."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/spinner/one-at-a-time-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/spinner/one-at-a-time-yap.png" alt="Yap: Ekranda tek gösterge."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Ekranda tek gösterge.
@@ -101,7 +101,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/spinner/one-at-a-time-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/spinner/one-at-a-time-yapma.webp" alt="Yapma: Her kartta ayrı gösterge."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/spinner/one-at-a-time-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/spinner/one-at-a-time-yapma.png" alt="Yapma: Her kartta ayrı gösterge."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Her kartta ayrı gösterge.
@@ -115,7 +115,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/spinner/no-percent-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/spinner/no-percent-yap.webp" alt="Yap: Parmaklar doluyor, sayı yok."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/spinner/no-percent-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/spinner/no-percent-yap.png" alt="Yap: Parmaklar doluyor, sayı yok."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Parmaklar doluyor, sayı yok.
@@ -125,7 +125,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/spinner/no-percent-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/spinner/no-percent-yapma.webp" alt="Yapma: Yanında yüzde yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/spinner/no-percent-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/spinner/no-percent-yapma.png" alt="Yapma: Yanında yüzde yazıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Yanında yüzde yazıyor.
@@ -141,7 +141,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/spinner/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/spinner/parcalar.webp" alt="Spinner bileşeninin numaralı parçaları: 1 Pati izi"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/spinner/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/spinner/parcalar.png" alt="Spinner bileşeninin numaralı parçaları: 1 Pati izi"></picture></figure>
 
 {% endcolumn %}
 

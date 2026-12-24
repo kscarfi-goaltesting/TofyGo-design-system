@@ -67,7 +67,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/action-bar/one-main-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/action-bar/one-main-yap.webp" alt="Yap: Tek dolu buton, yanındaki sessiz."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/action-bar/one-main-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/action-bar/one-main-yap.png" alt="Yap: Tek dolu buton, yanındaki sessiz."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Tek dolu buton, yanındaki sessiz.
@@ -77,7 +77,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/action-bar/one-main-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/action-bar/one-main-yapma.webp" alt="Yapma: İki dolu buton yan yana."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/action-bar/one-main-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/action-bar/one-main-yapma.png" alt="Yapma: İki dolu buton yan yana."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** İki dolu buton yan yana.
@@ -91,7 +91,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/action-bar/say-the-step-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/action-bar/say-the-step-yap.webp" alt="Yap: Buton olacak işi söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/action-bar/say-the-step-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/action-bar/say-the-step-yap.png" alt="Yap: Buton olacak işi söylüyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Buton olacak işi söylüyor.
@@ -101,7 +101,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/action-bar/say-the-step-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/action-bar/say-the-step-yapma.webp" alt="Yapma: Buton yalnızca onaylıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/action-bar/say-the-step-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/action-bar/say-the-step-yapma.png" alt="Yapma: Buton yalnızca onaylıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Buton yalnızca onaylıyor.
@@ -115,7 +115,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/action-bar/keep-in-place-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/action-bar/keep-in-place-yap.webp" alt="Yap: Ana buton hep sonda."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/action-bar/keep-in-place-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/action-bar/keep-in-place-yap.png" alt="Yap: Ana buton hep sonda."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Ana buton hep sonda.
@@ -125,7 +125,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/action-bar/keep-in-place-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/action-bar/keep-in-place-yapma.webp" alt="Yapma: Ana buton başta, &quot;Skip&quot; sonda."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/action-bar/keep-in-place-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/action-bar/keep-in-place-yapma.png" alt="Yapma: Ana buton başta, &quot;Skip&quot; sonda."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Ana buton başta, "Skip" sonda.
@@ -141,7 +141,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/action-bar/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/action-bar/parcalar.webp" alt="ActionBar bileşeninin numaralı parçaları: 1 Çubuk, 2 İkincil buton, 3 Ana buton"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/action-bar/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/action-bar/parcalar.png" alt="ActionBar bileşeninin numaralı parçaları: 1 Çubuk, 2 İkincil buton, 3 Ana buton"></picture></figure>
 
 {% endcolumn %}
 

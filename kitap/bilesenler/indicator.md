@@ -66,7 +66,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/indicator/visible-edge-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/indicator/visible-edge-yap.webp" alt="Yap: Nokta, zemini görünen butonun kenarında."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/indicator/visible-edge-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/indicator/visible-edge-yap.png" alt="Yap: Nokta, zemini görünen butonun kenarında."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Nokta, zemini görünen butonun kenarında.
@@ -76,7 +76,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/indicator/visible-edge-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/indicator/visible-edge-yapma.webp" alt="Yapma: Nokta, zemini olmayan butonun köşesinde havada."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/indicator/visible-edge-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/indicator/visible-edge-yapma.png" alt="Yapma: Nokta, zemini olmayan butonun köşesinde havada."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Nokta, zemini olmayan butonun köşesinde havada.
@@ -90,7 +90,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/indicator/no-number-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/indicator/no-number-yap.webp" alt="Yap: Çocuk ekranında yalnızca nokta var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/indicator/no-number-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/indicator/no-number-yap.png" alt="Yap: Çocuk ekranında yalnızca nokta var."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Çocuk ekranında yalnızca nokta var.
@@ -100,7 +100,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/indicator/no-number-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/indicator/no-number-yapma.webp" alt="Yapma: Çocuk ekranında okunmamış sayısı var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/indicator/no-number-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/indicator/no-number-yapma.png" alt="Yapma: Çocuk ekranında okunmamış sayısı var."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Çocuk ekranında okunmamış sayısı var.
@@ -114,7 +114,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/indicator/few-dots-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/indicator/few-dots-yap.webp" alt="Yap: Yalnızca yeni şehirde nokta var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/indicator/few-dots-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/indicator/few-dots-yap.png" alt="Yap: Yalnızca yeni şehirde nokta var."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Yalnızca yeni şehirde nokta var.
@@ -124,7 +124,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/indicator/few-dots-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/indicator/few-dots-yapma.webp" alt="Yapma: Her şehirde nokta var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/indicator/few-dots-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/indicator/few-dots-yapma.png" alt="Yapma: Her şehirde nokta var."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Her şehirde nokta var.
@@ -140,7 +140,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/indicator/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/indicator/parcalar.webp" alt="Indicator bileşeninin numaralı parçaları: 1 Parça, 2 Nokta"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/indicator/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/indicator/parcalar.png" alt="Indicator bileşeninin numaralı parçaları: 1 Parça, 2 Nokta"></picture></figure>
 
 {% endcolumn %}
 

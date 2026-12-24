@@ -66,7 +66,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/progress-bar/count-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/progress-bar/count-yap.webp" alt="Yap: Çocuk sayabildiği bir şey görüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/progress-bar/count-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/progress-bar/count-yap.png" alt="Yap: Çocuk sayabildiği bir şey görüyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Çocuk sayabildiği bir şey görüyor.
@@ -76,7 +76,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/progress-bar/count-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/progress-bar/count-yapma.webp" alt="Yapma: Çocuğa yüzde yazılmış."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/progress-bar/count-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/progress-bar/count-yapma.png" alt="Yapma: Çocuğa yüzde yazılmış."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Çocuğa yüzde yazılmış.
@@ -90,7 +90,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/progress-bar/one-thing-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/progress-bar/one-thing-yap.webp" alt="Yap: Çubuk tek bir işi gösteriyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/progress-bar/one-thing-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/progress-bar/one-thing-yap.png" alt="Yap: Çubuk tek bir işi gösteriyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Çubuk tek bir işi gösteriyor.
@@ -100,7 +100,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/progress-bar/one-thing-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/progress-bar/one-thing-yapma.webp" alt="Yapma: Bir çubukta üç ayrı iş var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/progress-bar/one-thing-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/progress-bar/one-thing-yapma.png" alt="Yapma: Bir çubukta üç ayrı iş var."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Bir çubukta üç ayrı iş var.
@@ -114,7 +114,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/progress-bar/no-debt-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/progress-bar/no-debt-yap.webp" alt="Yap: Biten sayı yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/progress-bar/no-debt-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/progress-bar/no-debt-yap.png" alt="Yap: Biten sayı yazıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Biten sayı yazıyor.
@@ -124,7 +124,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/progress-bar/no-debt-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/progress-bar/no-debt-yapma.webp" alt="Yapma: Eksik kalan yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/progress-bar/no-debt-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/progress-bar/no-debt-yapma.png" alt="Yapma: Eksik kalan yazıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Eksik kalan yazıyor.
@@ -140,7 +140,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/progress-bar/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/progress-bar/parcalar.webp" alt="ProgressBar bileşeninin numaralı parçaları: 1 Ad, 2 Sayı, 3 Çubuk"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/progress-bar/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/progress-bar/parcalar.png" alt="ProgressBar bileşeninin numaralı parçaları: 1 Ad, 2 Sayı, 3 Çubuk"></picture></figure>
 
 {% endcolumn %}
 

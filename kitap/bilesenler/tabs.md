@@ -67,7 +67,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/tabs/same-level-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tabs/same-level-yap.webp" alt="Yap: Üçü de pasaportun parçası."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/tabs/same-level-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tabs/same-level-yap.png" alt="Yap: Üçü de pasaportun parçası."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Üçü de pasaportun parçası.
@@ -77,7 +77,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/tabs/same-level-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tabs/same-level-yapma.webp" alt="Yapma: Pasaportun yanında ayarlar duruyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/tabs/same-level-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tabs/same-level-yapma.png" alt="Yapma: Pasaportun yanında ayarlar duruyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Pasaportun yanında ayarlar duruyor.
@@ -91,7 +91,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/tabs/short-names-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tabs/short-names-yap.webp" alt="Yap: Sekmeler tek kelime."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/tabs/short-names-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tabs/short-names-yap.png" alt="Yap: Sekmeler tek kelime."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Sekmeler tek kelime.
@@ -101,7 +101,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/tabs/short-names-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tabs/short-names-yapma.webp" alt="Yapma: Sekmeler cümle gibi."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/tabs/short-names-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tabs/short-names-yapma.png" alt="Yapma: Sekmeler cümle gibi."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Sekmeler cümle gibi.
@@ -115,7 +115,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/tabs/no-hidden-work-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tabs/no-hidden-work-yap.webp" alt="Yap: Ana buton panelin altında, her sekmede yerinde."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/tabs/no-hidden-work-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tabs/no-hidden-work-yap.png" alt="Yap: Ana buton panelin altında, her sekmede yerinde."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Ana buton panelin altında, her sekmede yerinde.
@@ -125,7 +125,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/tabs/no-hidden-work-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tabs/no-hidden-work-yapma.webp" alt="Yapma: Yazdır butonu yalnızca son sekmede."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/tabs/no-hidden-work-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tabs/no-hidden-work-yapma.png" alt="Yapma: Yazdır butonu yalnızca son sekmede."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Yazdır butonu yalnızca son sekmede.
@@ -141,7 +141,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/tabs/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tabs/parcalar.webp" alt="Tabs bileşeninin numaralı parçaları: 1 Sekme, 2 İkon, 3 İşaret, 4 Panel"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/tabs/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tabs/parcalar.png" alt="Tabs bileşeninin numaralı parçaları: 1 Sekme, 2 İkon, 3 İşaret, 4 Panel"></picture></figure>
 
 {% endcolumn %}
 

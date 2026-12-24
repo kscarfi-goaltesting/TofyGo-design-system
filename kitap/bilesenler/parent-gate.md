@@ -65,7 +65,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/parent-gate/no-lock-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/parent-gate/no-lock-yap.webp" alt="Yap: Kime sorulacağı yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/parent-gate/no-lock-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/parent-gate/no-lock-yap.png" alt="Yap: Kime sorulacağı yazıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Kime sorulacağı yazıyor.
@@ -75,7 +75,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/parent-gate/no-lock-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/parent-gate/no-lock-yapma.webp" alt="Yapma: &quot;Locked&quot; yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/parent-gate/no-lock-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/parent-gate/no-lock-yapma.png" alt="Yapma: &quot;Locked&quot; yazıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** "Locked" yazıyor.
@@ -89,7 +89,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/parent-gate/new-question-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/parent-gate/new-question-yap.webp" alt="Yap: Tutmayınca yeni soru geliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/parent-gate/new-question-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/parent-gate/new-question-yap.png" alt="Yap: Tutmayınca yeni soru geliyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Tutmayınca yeni soru geliyor.
@@ -99,7 +99,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/parent-gate/new-question-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/parent-gate/new-question-yapma.webp" alt="Yapma: Tutmayınca kalan deneme sayılıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/parent-gate/new-question-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/parent-gate/new-question-yapma.png" alt="Yapma: Tutmayınca kalan deneme sayılıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Tutmayınca kalan deneme sayılıyor.
@@ -113,7 +113,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/parent-gate/plain-gate-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/parent-gate/plain-gate-yap.webp" alt="Yap: Kapı sade."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/parent-gate/plain-gate-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/parent-gate/plain-gate-yap.png" alt="Yap: Kapı sade."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Kapı sade.
@@ -123,7 +123,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/parent-gate/plain-gate-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/parent-gate/plain-gate-yapma.webp" alt="Yapma: Kapıda Tofy var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/parent-gate/plain-gate-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/parent-gate/plain-gate-yapma.png" alt="Yapma: Kapıda Tofy var."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Kapıda Tofy var.
@@ -139,7 +139,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/parent-gate/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/parent-gate/parcalar.webp" alt="ParentGate bileşeninin numaralı parçaları: 1 Başlık, 2 Açıklama, 3 Soru, 4 Tuşlar, 5 Kapatma butonu"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/parent-gate/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/parent-gate/parcalar.png" alt="ParentGate bileşeninin numaralı parçaları: 1 Başlık, 2 Açıklama, 3 Soru, 4 Tuşlar, 5 Kapatma butonu"></picture></figure>
 
 {% endcolumn %}
 

@@ -65,7 +65,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/offline-state/no-blame-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/offline-state/no-blame-yap.webp" alt="Yap: &quot;No internet right now.&quot; yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/offline-state/no-blame-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/offline-state/no-blame-yap.png" alt="Yap: &quot;No internet right now.&quot; yazıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** "No internet right now." yazıyor.
@@ -75,7 +75,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/offline-state/no-blame-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/offline-state/no-blame-yapma.webp" alt="Yapma: &quot;Connection error 503&quot; yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/offline-state/no-blame-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/offline-state/no-blame-yapma.png" alt="Yapma: &quot;Connection error 503&quot; yazıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** "Connection error 503" yazıyor.
@@ -89,7 +89,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/offline-state/what-stays-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/offline-state/what-stays-yap.webp" alt="Yap: Damgaların durduğu yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/offline-state/what-stays-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/offline-state/what-stays-yap.png" alt="Yap: Damgaların durduğu yazıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Damgaların durduğu yazıyor.
@@ -99,7 +99,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/offline-state/what-stays-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/offline-state/what-stays-yapma.webp" alt="Yapma: Neyin kaybolabileceği yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/offline-state/what-stays-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/offline-state/what-stays-yapma.png" alt="Yapma: Neyin kaybolabileceği yazıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Neyin kaybolabileceği yazıyor.
@@ -113,7 +113,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/offline-state/one-button-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/offline-state/one-button-yap.webp" alt="Yap: Denerken aynı buton bekliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/offline-state/one-button-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/offline-state/one-button-yap.png" alt="Yap: Denerken aynı buton bekliyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Denerken aynı buton bekliyor.
@@ -123,7 +123,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/offline-state/one-button-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/offline-state/one-button-yapma.webp" alt="Yapma: Denerken buton kapanıyor, yanına dönen bir gösterge geliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/offline-state/one-button-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/offline-state/one-button-yapma.png" alt="Yapma: Denerken buton kapanıyor, yanına dönen bir gösterge geliyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Denerken buton kapanıyor, yanına dönen bir gösterge geliyor.
@@ -139,7 +139,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/offline-state/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/offline-state/parcalar.webp" alt="OfflineState bileşeninin numaralı parçaları: 1 Tofy, 2 Cümle, 3 Buton"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/offline-state/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/offline-state/parcalar.png" alt="OfflineState bileşeninin numaralı parçaları: 1 Tofy, 2 Cümle, 3 Buton"></picture></figure>
 
 {% endcolumn %}
 

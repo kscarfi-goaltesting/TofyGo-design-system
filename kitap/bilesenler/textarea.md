@@ -66,7 +66,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/textarea/concrete-prompt-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/textarea/concrete-prompt-yap.webp" alt="Yap: Etiket tek bir şey soruyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/textarea/concrete-prompt-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/textarea/concrete-prompt-yap.png" alt="Yap: Etiket tek bir şey soruyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Etiket tek bir şey soruyor.
@@ -76,7 +76,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/textarea/concrete-prompt-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/textarea/concrete-prompt-yapma.webp" alt="Yapma: Etiket yalnızca &quot;yaz&quot; diyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/textarea/concrete-prompt-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/textarea/concrete-prompt-yapma.png" alt="Yapma: Etiket yalnızca &quot;yaz&quot; diyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Etiket yalnızca "yaz" diyor.
@@ -90,7 +90,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/textarea/room-for-answer-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/textarea/room-for-answer-yap.webp" alt="Yap: Kısa cevap tek satırlık alanda."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/textarea/room-for-answer-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/textarea/room-for-answer-yap.png" alt="Yap: Kısa cevap tek satırlık alanda."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Kısa cevap tek satırlık alanda.
@@ -100,7 +100,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/textarea/room-for-answer-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/textarea/room-for-answer-yapma.webp" alt="Yapma: Kısa cevap üç satırlık alanda."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/textarea/room-for-answer-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/textarea/room-for-answer-yapma.png" alt="Yapma: Kısa cevap üç satırlık alanda."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Kısa cevap üç satırlık alanda.
@@ -114,7 +114,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/textarea/limit-first-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/textarea/limit-first-yap.webp" alt="Yap: Kalan harf yazarken görünüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/textarea/limit-first-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/textarea/limit-first-yap.png" alt="Yap: Kalan harf yazarken görünüyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Kalan harf yazarken görünüyor.
@@ -124,7 +124,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/textarea/limit-first-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/textarea/limit-first-yapma.webp" alt="Yapma: Sınır yazı bitince söyleniyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/textarea/limit-first-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/textarea/limit-first-yapma.png" alt="Yapma: Sınır yazı bitince söyleniyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Sınır yazı bitince söyleniyor.
@@ -138,7 +138,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/textarea/label-stays-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/textarea/label-stays-yap.webp" alt="Yap: Soru etikette."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/textarea/label-stays-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/textarea/label-stays-yap.png" alt="Yap: Soru etikette."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Soru etikette.
@@ -148,7 +148,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/textarea/label-stays-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/textarea/label-stays-yapma.webp" alt="Yapma: Soru yer tutucuda."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/textarea/label-stays-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/textarea/label-stays-yapma.png" alt="Yapma: Soru yer tutucuda."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Soru yer tutucuda.
@@ -164,7 +164,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/textarea/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/textarea/parcalar.webp" alt="Textarea bileşeninin numaralı parçaları: 1 Etiket, 2 Kutu, 3 Kalan harf"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/textarea/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/textarea/parcalar.png" alt="Textarea bileşeninin numaralı parçaları: 1 Etiket, 2 Kutu, 3 Kalan harf"></picture></figure>
 
 {% endcolumn %}
 

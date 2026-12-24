@@ -67,7 +67,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/segmented-control/few-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/segmented-control/few-yap.webp" alt="Yap: Üç seçenek yan yana duruyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/segmented-control/few-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/segmented-control/few-yap.png" alt="Yap: Üç seçenek yan yana duruyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Üç seçenek yan yana duruyor.
@@ -77,7 +77,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/segmented-control/few-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/segmented-control/few-yapma.webp" alt="Yapma: Yedi seçenek üst üste sıkışmış."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/segmented-control/few-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/segmented-control/few-yapma.png" alt="Yapma: Yedi seçenek üst üste sıkışmış."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Yedi seçenek üst üste sıkışmış.
@@ -91,7 +91,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/segmented-control/same-kind-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/segmented-control/same-kind-yap.webp" alt="Yap: Seçeneklerin hepsi düzey."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/segmented-control/same-kind-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/segmented-control/same-kind-yap.png" alt="Yap: Seçeneklerin hepsi düzey."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Seçeneklerin hepsi düzey.
@@ -101,7 +101,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/segmented-control/same-kind-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/segmented-control/same-kind-yapma.webp" alt="Yapma: Düzey ile ayar aynı satırda."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/segmented-control/same-kind-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/segmented-control/same-kind-yapma.png" alt="Yapma: Düzey ile ayar aynı satırda."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Düzey ile ayar aynı satırda.
@@ -115,7 +115,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/segmented-control/short-words-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/segmented-control/short-words-yap.webp" alt="Yap: Her parça tek kelime."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/segmented-control/short-words-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/segmented-control/short-words-yap.png" alt="Yap: Her parça tek kelime."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Her parça tek kelime.
@@ -125,7 +125,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/segmented-control/short-words-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/segmented-control/short-words-yapma.webp" alt="Yapma: Parçalar cümle gibi."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/segmented-control/short-words-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/segmented-control/short-words-yapma.png" alt="Yapma: Parçalar cümle gibi."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Parçalar cümle gibi.
@@ -141,7 +141,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/segmented-control/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/segmented-control/parcalar.webp" alt="SegmentedControl bileşeninin numaralı parçaları: 1 Etiket, 2 Oyuk, 3 Kayan zemin, 4 Parça"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/segmented-control/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/segmented-control/parcalar.png" alt="SegmentedControl bileşeninin numaralı parçaları: 1 Etiket, 2 Oyuk, 3 Kayan zemin, 4 Parça"></picture></figure>
 
 {% endcolumn %}
 

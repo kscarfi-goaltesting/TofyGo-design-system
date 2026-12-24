@@ -35,7 +35,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 5 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/safe-area-screen--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+[Storybook'ta 6 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/safe-area-screen--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
 ## Ne zaman kullanılır
 
@@ -66,7 +66,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/safe-area-screen/one-screen-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/safe-area-screen/one-screen-yap.webp" alt="Yap: Ekranda tek dış kap var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/safe-area-screen/one-screen-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/safe-area-screen/one-screen-yap.png" alt="Yap: Ekranda tek dış kap var."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Ekranda tek dış kap var.
@@ -76,7 +76,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/safe-area-screen/one-screen-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/safe-area-screen/one-screen-yapma.webp" alt="Yapma: Kabın içinde ikinci bir kap."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/safe-area-screen/one-screen-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/safe-area-screen/one-screen-yapma.png" alt="Yapma: Kabın içinde ikinci bir kap."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Kabın içinde ikinci bir kap.
@@ -90,7 +90,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/safe-area-screen/color-to-the-edge-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/safe-area-screen/color-to-the-edge-yap.webp" alt="Yap: Renk ekranın kenarına kadar uzanıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/safe-area-screen/color-to-the-edge-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/safe-area-screen/color-to-the-edge-yap.png" alt="Yap: Renk ekranın kenarına kadar uzanıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Renk ekranın kenarına kadar uzanıyor.
@@ -100,7 +100,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/safe-area-screen/color-to-the-edge-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/safe-area-screen/color-to-the-edge-yapma.webp" alt="Yapma: Renk ekranın içinde bir kutu."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/safe-area-screen/color-to-the-edge-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/safe-area-screen/color-to-the-edge-yapma.png" alt="Yapma: Renk ekranın içinde bir kutu."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Renk ekranın içinde bir kutu.
@@ -114,7 +114,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/safe-area-screen/one-paw-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/safe-area-screen/one-paw-yap.webp" alt="Yap: Ekranda tek büyük pati izi."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/safe-area-screen/one-paw-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/safe-area-screen/one-paw-yap.png" alt="Yap: Ekranda tek büyük pati izi."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Ekranda tek büyük pati izi.
@@ -124,7 +124,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/safe-area-screen/one-paw-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/safe-area-screen/one-paw-yapma.webp" alt="Yapma: Ekranda ve içindeki yüzeyde iki iz."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/safe-area-screen/one-paw-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/safe-area-screen/one-paw-yapma.png" alt="Yapma: Ekranda ve içindeki yüzeyde iki iz."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Ekranda ve içindeki yüzeyde iki iz.
@@ -140,7 +140,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/safe-area-screen/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/safe-area-screen/parcalar.webp" alt="SafeAreaScreen bileşeninin numaralı parçaları: 1 İçerik, 2 Alt parça"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/safe-area-screen/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/safe-area-screen/parcalar.png" alt="SafeAreaScreen bileşeninin numaralı parçaları: 1 İçerik, 2 Alt parça"></picture></figure>
 
 {% endcolumn %}
 
@@ -160,6 +160,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Pay bir kez bırakılır** | İçerideki bileşenler bırakılmış payı sıfır görür. Bırakılmayan kenarı kendileri öğrenir. |
 | **Şehir penceresi** | `paw` ile birlikte `city` verilince dev izin parmaklarından şehirler görünür. İçeriğin yarım bıraktığı ekrana dersin şehrini getirir. |
 | **Alt parça** | `footer` ekranın kenarına kadar uzanır ve güvenli payını kendi bırakır. `NavigationBar` bunu yapar. |
+| **İki alt çubuk** | Ana buton menünün üstünde duracaksa `footer` içine önce `ActionBar`, sonra `NavigationBar` yazılır. Alt alta durur, içerik kayarken yerlerinde kalırlar. |
 | **Kaydırma** | Telefonda `scroll` verilince içerik kayar, alt parça yerinde durur. Web’de sayfa zaten kayar. |
 | **Alttan çubuk gelince** | Telefonda içerik kısalır. Basılan yer dışarıda kalacaksa ekran onu çubuğun üstüne kaydırır. |
 | **Geniş ekran** | İçerik 680 pikselde durur ve ortalanır. Tablolu yetişkin ekranına `width="wide"` verilir, sınır 1280 olur. |
@@ -289,6 +290,8 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `safe-area-screen.width.wide` | 1280 px | `size.content.wide` |
 
 </details>
+
+Doğrudan okuduğu anlamsal değerler: `layer.sticky`
 
 ## Yakın bileşenler
 

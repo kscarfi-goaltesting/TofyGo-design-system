@@ -65,7 +65,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/pagination/after-list-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pagination/after-list-yap.webp" alt="Yap: Sayfalar listenin altında."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/pagination/after-list-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pagination/after-list-yap.png" alt="Yap: Sayfalar listenin altında."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Sayfalar listenin altında.
@@ -75,7 +75,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/pagination/after-list-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pagination/after-list-yapma.webp" alt="Yapma: Sayfalar listeden önce geliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/pagination/after-list-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pagination/after-list-yapma.png" alt="Yapma: Sayfalar listeden önce geliyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Sayfalar listeden önce geliyor.
@@ -89,7 +89,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/pagination/not-steps-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pagination/not-steps-yap.webp" alt="Yap: Kurulumda tek bir devam butonu var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/pagination/not-steps-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pagination/not-steps-yap.png" alt="Yap: Kurulumda tek bir devam butonu var."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Kurulumda tek bir devam butonu var.
@@ -99,7 +99,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/pagination/not-steps-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pagination/not-steps-yapma.webp" alt="Yapma: Kurulum adımları sayfa numarasıyla gösteriliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/pagination/not-steps-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pagination/not-steps-yapma.png" alt="Yapma: Kurulum adımları sayfa numarasıyla gösteriliyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Kurulum adımları sayfa numarasıyla gösteriliyor.
@@ -113,7 +113,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/pagination/one-only-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pagination/one-only-yap.webp" alt="Yap: Listenin tek bir sayfa çubuğu var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/pagination/one-only-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pagination/one-only-yap.png" alt="Yap: Listenin tek bir sayfa çubuğu var."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Listenin tek bir sayfa çubuğu var.
@@ -123,7 +123,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/pagination/one-only-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pagination/one-only-yapma.webp" alt="Yapma: Aynı çubuk üstte de altta da duruyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/pagination/one-only-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pagination/one-only-yapma.png" alt="Yapma: Aynı çubuk üstte de altta da duruyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Aynı çubuk üstte de altta da duruyor.
@@ -139,7 +139,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/pagination/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pagination/parcalar.webp" alt="Pagination bileşeninin numaralı parçaları: 1 Önceki, 2 Yer"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/pagination/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pagination/parcalar.png" alt="Pagination bileşeninin numaralı parçaları: 1 Önceki, 2 Yer"></picture></figure>
 
 {% endcolumn %}
 

@@ -64,7 +64,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/feedback-bar/say-next-step-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/feedback-bar/say-next-step-yap.webp" alt="Yap: &quot;Not yet. Listen once more.&quot; ve Listen."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/feedback-bar/say-next-step-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/feedback-bar/say-next-step-yap.png" alt="Yap: &quot;Not yet. Listen once more.&quot; ve Listen."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** "Not yet. Listen once more." ve Listen.
@@ -74,7 +74,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/feedback-bar/say-next-step-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/feedback-bar/say-next-step-yapma.webp" alt="Yapma: &quot;Wrong!&quot; ve yalnızca Next."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/feedback-bar/say-next-step-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/feedback-bar/say-next-step-yapma.png" alt="Yapma: &quot;Wrong!&quot; ve yalnızca Next."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** "Wrong!" ve yalnızca Next.
@@ -88,7 +88,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/feedback-bar/quiet-hint-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/feedback-bar/quiet-hint-yap.webp" alt="Yap: İpucu kısa ve cevabı söylemiyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/feedback-bar/quiet-hint-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/feedback-bar/quiet-hint-yap.png" alt="Yap: İpucu kısa ve cevabı söylemiyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** İpucu kısa ve cevabı söylemiyor.
@@ -98,7 +98,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/feedback-bar/quiet-hint-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/feedback-bar/quiet-hint-yapma.webp" alt="Yapma: İpucu cevabın kendisi."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/feedback-bar/quiet-hint-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/feedback-bar/quiet-hint-yapma.png" alt="Yapma: İpucu cevabın kendisi."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** İpucu cevabın kendisi.
@@ -112,7 +112,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/feedback-bar/one-praise-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/feedback-bar/one-praise-yap.webp" alt="Yap: Sade bir &quot;Yes!&quot;."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/feedback-bar/one-praise-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/feedback-bar/one-praise-yap.png" alt="Yap: Sade bir &quot;Yes!&quot;."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Sade bir "Yes!".
@@ -122,7 +122,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/feedback-bar/one-praise-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/feedback-bar/one-praise-yapma.webp" alt="Yapma: Her doğruda büyük övgü."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/feedback-bar/one-praise-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/feedback-bar/one-praise-yapma.png" alt="Yapma: Her doğruda büyük övgü."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Her doğruda büyük övgü.
@@ -138,7 +138,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/feedback-bar/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/feedback-bar/parcalar.webp" alt="FeedbackBar bileşeninin numaralı parçaları: 1 Tofy, 2 Sonuç, 3 Açıklama, 4 Ana buton"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/feedback-bar/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/feedback-bar/parcalar.png" alt="FeedbackBar bileşeninin numaralı parçaları: 1 Tofy, 2 Sonuç, 3 Açıklama, 4 Ana buton"></picture></figure>
 
 {% endcolumn %}
 

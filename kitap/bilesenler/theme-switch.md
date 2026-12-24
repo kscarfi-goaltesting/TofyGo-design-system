@@ -64,7 +64,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/theme-switch/keep-auto-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/theme-switch/keep-auto-yap.webp" alt="Yap: Cihazın ayarı da seçilebiliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/theme-switch/keep-auto-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/theme-switch/keep-auto-yap.png" alt="Yap: Cihazın ayarı da seçilebiliyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Cihazın ayarı da seçilebiliyor.
@@ -74,7 +74,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/theme-switch/keep-auto-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/theme-switch/keep-auto-yapma.webp" alt="Yapma: Yalnızca açık ve koyu var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/theme-switch/keep-auto-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/theme-switch/keep-auto-yapma.png" alt="Yapma: Yalnızca açık ve koyu var."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Yalnızca açık ve koyu var.
@@ -88,7 +88,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/theme-switch/not-a-switch-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/theme-switch/not-a-switch-yap.webp" alt="Yap: Üç adın üçü de görünüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/theme-switch/not-a-switch-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/theme-switch/not-a-switch-yap.png" alt="Yap: Üç adın üçü de görünüyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Üç adın üçü de görünüyor.
@@ -98,7 +98,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/theme-switch/not-a-switch-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/theme-switch/not-a-switch-yapma.webp" alt="Yapma: Tema bir anahtarla açılıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/theme-switch/not-a-switch-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/theme-switch/not-a-switch-yapma.png" alt="Yapma: Tema bir anahtarla açılıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Tema bir anahtarla açılıyor.
@@ -112,7 +112,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/theme-switch/in-settings-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/theme-switch/in-settings-yap.webp" alt="Yap: Tema ayarların içinde."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/theme-switch/in-settings-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/theme-switch/in-settings-yap.png" alt="Yap: Tema ayarların içinde."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Tema ayarların içinde.
@@ -122,7 +122,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/theme-switch/in-settings-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/theme-switch/in-settings-yapma.webp" alt="Yapma: Tema sorunun yanında."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/theme-switch/in-settings-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/theme-switch/in-settings-yapma.png" alt="Yapma: Tema sorunun yanında."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Tema sorunun yanında.
@@ -138,7 +138,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/theme-switch/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/theme-switch/parcalar.webp" alt="ThemeSwitch bileşeninin numaralı parçaları: 1 Etiket, 2 Seçenek, 3 Seçili zemin"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/theme-switch/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/theme-switch/parcalar.png" alt="ThemeSwitch bileşeninin numaralı parçaları: 1 Etiket, 2 Seçenek, 3 Seçili zemin"></picture></figure>
 
 {% endcolumn %}
 

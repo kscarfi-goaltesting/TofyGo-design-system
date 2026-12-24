@@ -66,7 +66,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/dropdown-menu/critical-last-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/dropdown-menu/critical-last-yap.webp" alt="Yap: Silme en sonda, ayrı bölümde ve ikonuyla duruyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/dropdown-menu/critical-last-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/dropdown-menu/critical-last-yap.png" alt="Yap: Silme en sonda, ayrı bölümde ve ikonuyla duruyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Silme en sonda, ayrı bölümde ve ikonuyla duruyor.
@@ -76,7 +76,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/dropdown-menu/critical-last-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/dropdown-menu/critical-last-yapma.webp" alt="Yapma: Silme, öbür satırların arasında."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/dropdown-menu/critical-last-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/dropdown-menu/critical-last-yapma.png" alt="Yapma: Silme, öbür satırların arasında."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Silme, öbür satırların arasında.
@@ -90,7 +90,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/dropdown-menu/verbs-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/dropdown-menu/verbs-yap.webp" alt="Yap: Satırlar işi söylüyor: &quot;Rename&quot;, &quot;Print&quot;."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/dropdown-menu/verbs-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/dropdown-menu/verbs-yap.png" alt="Yap: Satırlar işi söylüyor: &quot;Rename&quot;, &quot;Print&quot;."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Satırlar işi söylüyor: "Rename", "Print".
@@ -100,7 +100,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/dropdown-menu/verbs-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/dropdown-menu/verbs-yapma.webp" alt="Yapma: Satırlar adla başlıyor: &quot;Name&quot;, &quot;Printer&quot;."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/dropdown-menu/verbs-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/dropdown-menu/verbs-yapma.png" alt="Yapma: Satırlar adla başlıyor: &quot;Name&quot;, &quot;Printer&quot;."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Satırlar adla başlıyor: "Name", "Printer".
@@ -114,7 +114,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/dropdown-menu/few-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/dropdown-menu/few-yap.webp" alt="Yap: Menüde yedi ya da daha az satır var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/dropdown-menu/few-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/dropdown-menu/few-yap.png" alt="Yap: Menüde yedi ya da daha az satır var."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Menüde yedi ya da daha az satır var.
@@ -124,7 +124,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/dropdown-menu/few-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/dropdown-menu/few-yapma.webp" alt="Yapma: Menü uzun, aynı işin üç hâli ayrı satırda."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/dropdown-menu/few-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/dropdown-menu/few-yapma.png" alt="Yapma: Menü uzun, aynı işin üç hâli ayrı satırda."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Menü uzun, aynı işin üç hâli ayrı satırda.
@@ -140,7 +140,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/dropdown-menu/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/dropdown-menu/parcalar.webp" alt="DropdownMenu bileşeninin numaralı parçaları: 1 Satır, 2 İkon, 3 Bölüm"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/dropdown-menu/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/dropdown-menu/parcalar.png" alt="DropdownMenu bileşeninin numaralı parçaları: 1 Satır, 2 İkon, 3 Bölüm"></picture></figure>
 
 {% endcolumn %}
 

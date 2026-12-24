@@ -64,7 +64,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/day-done/closing-wins-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/day-done/closing-wins-yap.webp" alt="Yap: Tek buton var, o da kapatıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/day-done/closing-wins-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/day-done/closing-wins-yap.png" alt="Yap: Tek buton var, o da kapatıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Tek buton var, o da kapatıyor.
@@ -74,7 +74,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/day-done/closing-wins-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/day-done/closing-wins-yapma.webp" alt="Yapma: &quot;One more&quot; butonu öne çıkıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/day-done/closing-wins-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/day-done/closing-wins-yapma.png" alt="Yapma: &quot;One more&quot; butonu öne çıkıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** "One more" butonu öne çıkıyor.
@@ -88,7 +88,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/day-done/no-numbers-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/day-done/no-numbers-yap.webp" alt="Yap: Bugün ne yaptığı yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/day-done/no-numbers-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/day-done/no-numbers-yap.png" alt="Yap: Bugün ne yaptığı yazıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Bugün ne yaptığı yazıyor.
@@ -98,7 +98,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/day-done/no-numbers-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/day-done/no-numbers-yapma.webp" alt="Yapma: Üst üste kaç gün geldiği yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/day-done/no-numbers-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/day-done/no-numbers-yapma.png" alt="Yapma: Üst üste kaç gün geldiği yazıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Üst üste kaç gün geldiği yazıyor.
@@ -112,7 +112,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/day-done/gentle-break-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/day-done/gentle-break-yap.webp" alt="Yap: Mola öneriliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/day-done/gentle-break-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/day-done/gentle-break-yap.png" alt="Yap: Mola öneriliyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Mola öneriliyor.
@@ -122,7 +122,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/day-done/gentle-break-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/day-done/gentle-break-yapma.webp" alt="Yapma: Süre doldu deniyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/day-done/gentle-break-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/day-done/gentle-break-yapma.png" alt="Yapma: Süre doldu deniyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Süre doldu deniyor.
@@ -138,7 +138,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/day-done/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/day-done/parcalar.webp" alt="DayDone bileşeninin numaralı parçaları: 1 Gece yüzeyi, 2 Tofy, 3 Başlık, 4 Buton"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/day-done/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/day-done/parcalar.png" alt="DayDone bileşeninin numaralı parçaları: 1 Gece yüzeyi, 2 Tofy, 3 Başlık, 4 Buton"></picture></figure>
 
 {% endcolumn %}
 

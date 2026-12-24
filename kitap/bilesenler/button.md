@@ -67,7 +67,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/button/one-primary-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/button/one-primary-yap.webp" alt="Yap: Ekranda tek ana buton var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/button/one-primary-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/button/one-primary-yap.png" alt="Yap: Ekranda tek ana buton var."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Ekranda tek ana buton var.
@@ -77,7 +77,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/button/one-primary-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/button/one-primary-yapma.webp" alt="Yapma: İki ana buton yan yana duruyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/button/one-primary-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/button/one-primary-yapma.png" alt="Yapma: İki ana buton yan yana duruyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** İki ana buton yan yana duruyor.
@@ -91,7 +91,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/button/verb-first-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/button/verb-first-yap.webp" alt="Yap: Yazı ne olacağını söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/button/verb-first-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/button/verb-first-yap.png" alt="Yap: Yazı ne olacağını söylüyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Yazı ne olacağını söylüyor.
@@ -101,7 +101,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/button/verb-first-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/button/verb-first-yapma.webp" alt="Yapma: Yazı yalnızca onay veriyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/button/verb-first-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/button/verb-first-yapma.png" alt="Yapma: Yazı yalnızca onay veriyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Yazı yalnızca onay veriyor.
@@ -115,7 +115,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/button/keep-enabled-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/button/keep-enabled-yap.webp" alt="Yap: Buton açık, eksik olan alanın altında yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/button/keep-enabled-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/button/keep-enabled-yap.png" alt="Yap: Buton açık, eksik olan alanın altında yazıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Buton açık, eksik olan alanın altında yazıyor.
@@ -125,7 +125,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/button/keep-enabled-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/button/keep-enabled-yapma.webp" alt="Yapma: Buton kapalı, nedeni yazmıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/button/keep-enabled-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/button/keep-enabled-yapma.png" alt="Yapma: Buton kapalı, nedeni yazmıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Buton kapalı, nedeni yazmıyor.
@@ -139,7 +139,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/button/accent-on-dark-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/button/accent-on-dark-yap.webp" alt="Yap: Sarı buton koyu yüzeyde."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/button/accent-on-dark-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/button/accent-on-dark-yap.png" alt="Yap: Sarı buton koyu yüzeyde."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Sarı buton koyu yüzeyde.
@@ -149,7 +149,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/button/accent-on-dark-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/button/accent-on-dark-yapma.webp" alt="Yapma: Sarı buton açık yüzeyde."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/button/accent-on-dark-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/button/accent-on-dark-yapma.png" alt="Yapma: Sarı buton açık yüzeyde."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Sarı buton açık yüzeyde.
@@ -165,7 +165,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/button/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/button/parcalar.webp" alt="Button bileşeninin numaralı parçaları: 1 Zemin, 2 İkon, 3 Yazı"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/button/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/button/parcalar.png" alt="Button bileşeninin numaralı parçaları: 1 Zemin, 2 İkon, 3 Yazı"></picture></figure>
 
 {% endcolumn %}
 

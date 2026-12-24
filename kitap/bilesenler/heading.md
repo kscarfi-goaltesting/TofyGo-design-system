@@ -67,7 +67,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/heading/one-big-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/heading/one-big-yap.webp" alt="Yap: Bir büyük başlık, altında sade yazı."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/heading/one-big-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/heading/one-big-yap.png" alt="Yap: Bir büyük başlık, altında sade yazı."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Bir büyük başlık, altında sade yazı.
@@ -77,7 +77,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/heading/one-big-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/heading/one-big-yapma.webp" alt="Yapma: Üst üste iki büyük başlık."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/heading/one-big-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/heading/one-big-yapma.png" alt="Yapma: Üst üste iki büyük başlık."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Üst üste iki büyük başlık.
@@ -91,7 +91,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/heading/name-not-sentence-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/heading/name-not-sentence-yap.webp" alt="Yap: Başlık kısa bir ad."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/heading/name-not-sentence-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/heading/name-not-sentence-yap.png" alt="Yap: Başlık kısa bir ad."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Başlık kısa bir ad.
@@ -101,7 +101,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/heading/name-not-sentence-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/heading/name-not-sentence-yapma.webp" alt="Yapma: Başlık uzun bir cümle."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/heading/name-not-sentence-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/heading/name-not-sentence-yapma.png" alt="Yapma: Başlık uzun bir cümle."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Başlık uzun bir cümle.
@@ -115,7 +115,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/heading/size-not-level-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/heading/size-not-level-yap.webp" alt="Yap: Küçük görünsün diye `size` değişmiş, düzey sırasında."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/heading/size-not-level-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/heading/size-not-level-yap.png" alt="Yap: Küçük görünsün diye `size` değişmiş, düzey sırasında."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Küçük görünsün diye `size` değişmiş, düzey sırasında.
@@ -125,7 +125,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/heading/size-not-level-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/heading/size-not-level-yapma.webp" alt="Yapma: Küçük görünsün diye düzey 2’den 5’e atlanmış."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/heading/size-not-level-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/heading/size-not-level-yapma.png" alt="Yapma: Küçük görünsün diye düzey 2’den 5’e atlanmış."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Küçük görünsün diye düzey 2’den 5’e atlanmış.
@@ -141,7 +141,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/heading/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/heading/parcalar.webp" alt="Heading bileşeninin numaralı parçaları: 1 Başlık"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/heading/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/heading/parcalar.png" alt="Heading bileşeninin numaralı parçaları: 1 Başlık"></picture></figure>
 
 {% endcolumn %}
 

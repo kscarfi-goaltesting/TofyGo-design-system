@@ -2,8 +2,11 @@
 // Her şema iki genişlikte çizilir: `ad.svg` ve telefon için `ad-dar.svg`.
 // Renkler `var(--tg-…, #…)` biçimindedir: dosya tek başına açık temada, sitenin içinde seçili temada görünür.
 import { readFileSync } from 'node:fs';
-// eslint-disable-next-line tofygo/no-deep-import -- Paketin girişinde bileşen de var; Node .tsx dosyasını çalıştırmaz.
+// Paketin girişinde bileşen de var; Node .tsx dosyasını çalıştırmaz.
+/* eslint-disable tofygo/no-deep-import */
+import { litTones, type SurfaceTone } from '../../../packages/core/src/components/Surface.ts';
 import { answerMoment } from '../../../packages/core/src/logic/answer-flow.ts';
+/* eslint-enable tofygo/no-deep-import */
 import { iconCategories, iconMeta } from '@tofygo/icons/meta';
 import { sounds } from '@tofygo/motion';
 import { components, root } from '../../../scripts/lib/components.ts';
@@ -92,6 +95,10 @@ function lines(content: string, width: number, size = 17, bold = false): string[
   }
   return rows;
 }
+/** Sarı, yeşil, mercan ve kâğıt kart koyu temada da ışıklıdır (karar 0007): zemini, yazısı ve içindekiler açık temanındır. */
+export const isLit = (tone: SurfaceTone) => litTones.includes(tone);
+const lit = (body: string) => `<g data-lit>${body}</g>`;
+const card = (tone: SurfaceTone, body: string) => (isLit(tone) ? lit(body) : body);
 /** Bölünmüş metin ve kapladığı yükseklik. */
 function block(x: number, y: number, width: number, content: string, style: TextStyle = {}): { body: string; height: number } {
   const size = style.size ?? 17;
@@ -305,7 +312,10 @@ const chapterIcon: Record<string, [tone: (typeof tones)[number], icon: string]> 
 /** İlk sayfadaki sayıların altında duran küçük örnekler: sayının neyi saydığı görünür. */
 const samples: Record<'bileşen' | 'token' | 'ikon' | 'hareket', (x: number, y: number) => string> = {
   bileşen: (x, y) => rect(x, y, 56, 24, color('fill.primary.default'), 9) + icon('play', x + 20, y + 4, 16, color('text.on-primary')) + rect(x + 65, y + 1, 42, 22, color('fill.primary.default'), 11) + `<circle cx="${n(x + 96)}" cy="${n(y + 12)}" r="8" fill="${color('fill.knob')}"/>`,
-  token: (x, y) => (['passport', 'dusk', 'mint', 'street-light', 'coral'] as const).map((tone, index) => `<circle cx="${n(x + 12 + index * 20)}" cy="${n(y + 12)}" r="12" fill="${color(`tone.${tone}.surface`)}" stroke="${color('tone.lilac.surface')}" stroke-width="3"/>`).join(''),
+  token: (x, y) => (['passport', 'dusk', 'mint', 'street-light', 'coral'] as const).map((tone, index) => {
+    const dot = (r: number, fill: string) => `<circle cx="${n(x + 12 + index * 20)}" cy="${n(y + 12)}" r="${r}" fill="${fill}"/>`;
+    return dot(13.5, color('tone.lilac.surface')) + card(tone, dot(10.5, color(`tone.${tone}.surface`)));
+  }).join(''),
   ikon: (x, y) => ['listen', 'reading', 'passport', 'star'].map((name, index) => icon(name, x + index * 28, y, 24)).join(''),
   hareket: (x, y) => [0, 1, 2, 3].map((index) => paw(x + index * 28, y + (index % 2 ? 0 : 5), 22, color('fill.primary.default'), 90)).join(''),
 };
@@ -327,7 +337,7 @@ export const drawings: Record<string, Drawing> = {
         12,
         152,
         ([count, name, tone], x, y, w) =>
-          rect(x, y, w, 152, color(`tone.${tone}.surface`), 24) + text(x + 20, y + 68, String(count), { title: true, size: 48 }) + text(x + 20, y + 98, name) + samples[name](x + 20, y + 112),
+          card(tone, rect(x, y, w, 152, color(`tone.${tone}.surface`), 24) + text(x + 20, y + 68, String(count), { title: true, size: 48 }) + text(x + 20, y + 98, name) + samples[name](x + 20, y + 112)),
       ),
   },
   'performans/butce': {
@@ -515,8 +525,8 @@ export const drawings: Record<string, Drawing> = {
     alt: 'Baloo 2 yalnızca başlıkta: kalın ve yuvarlak. Atkinson Hyperlegible Next kalan her şeyde: benzeyen harfler karışmaz.',
     draw: (width, narrow) => {
       const w = narrow ? width : (width - 16) / 2;
-      const one = (x: number, y: number, tone: string, title: boolean, name: string, use: string) =>
-        clipped(x, y, w, 260, 24, rect(x, y, w, 260, color(`tone.${tone}.surface`)) + text(x + w - 8, y + 244, 'ğ', { size: 260, title, bold: true, fill: color(`tone.${tone}.paw`), anchor: 'end' })) + text(x + 24, y + 116, 'Aa', { size: 112, title, bold: true }) + text(x + 24, y + 168, name, { size: 24, title, bold: true }) + block(x + 24, y + 182, w - 48, use).body;
+      const one = (x: number, y: number, tone: 'paper' | 'lilac', title: boolean, name: string, use: string) =>
+        card(tone, clipped(x, y, w, 260, 24, rect(x, y, w, 260, color(`tone.${tone}.surface`)) + text(x + w - 8, y + 244, 'ğ', { size: 260, title, bold: true, fill: color(`tone.${tone}.paw`), anchor: 'end' })) + text(x + 24, y + 116, 'Aa', { size: 112, title, bold: true }) + text(x + 24, y + 168, name, { size: 24, title, bold: true }) + block(x + 24, y + 182, w - 48, use).body);
       return { height: narrow ? 536 : 260, body: one(0, 0, 'paper', true, 'Baloo 2', 'Yalnızca başlıkta. Kalın, yuvarlak, neşeli.') + one(narrow ? 0 : w + 16, narrow ? 276 : 0, 'lilac', false, 'Atkinson', 'Kalan her şeyde. Harfler birbirine karışmaz.') };
     },
   },
@@ -679,7 +689,7 @@ export const drawings: Record<string, Drawing> = {
         const list = Object.values(sounds).filter((sound) => sound.kind === kind);
         const tone = (['sun', 'paper', 'lilac', 'mint'] as const)[index]!;
         const level = (value: number) => ((value + 40) / 26) * (w - 40);
-        return rect(x, y, w, 132, color(`tone.${tone}.surface`), 24) + text(x + 20, y + 42, name, { title: true, size: 28 }) + text(x + w - 20, y + 40, `${list.length} ses`, { anchor: 'end', bold: true }) + text(x + 20, y + 70, use) + rect(x + 20, y + 92, w - 40, 16, color(`tone.${tone}.paw`), 8) + list.map((sound) => `<circle cx="${n(x + 20 + level(sound.level))}" cy="${y + 100}" r="6" fill="${ink}"/>`).join('');
+        return card(tone, rect(x, y, w, 132, color(`tone.${tone}.surface`), 24) + text(x + 20, y + 42, name, { title: true, size: 28 }) + text(x + w - 20, y + 40, `${list.length} ses`, { anchor: 'end', bold: true }) + text(x + 20, y + 70, use) + rect(x + 20, y + 92, w - 40, 16, color(`tone.${tone}.paw`), 8) + list.map((sound) => `<circle cx="${n(x + 20 + level(sound.level))}" cy="${y + 100}" r="6" fill="${ink}"/>`).join(''));
       }),
   },
   'dil/cumle': {
@@ -746,14 +756,15 @@ export const drawings: Record<string, Drawing> = {
     alt: 'Sürüm numarası üç parçadır. Büyük: kodunuzu değiştirmeniz gerekir. Küçük: yeni bir şey eklenir. Yama: bir hata düzelir.',
     draw: (width, narrow) =>
       grid([['1', 'Büyük', 'Kodunuzu değiştirmeniz gerekir.', 'coral'], ['0', 'Küçük', 'Yeni bir şey eklenir, eskisi çalışır.', 'sun'], ['0', 'Yama', 'Bir hata düzelir.', 'mint']] as const, narrow ? 1 : 3, width, 12, narrow ? 124 : 236, ([digit, name, use, tone], x, y, w) =>
-        rect(x, y, w, narrow ? 124 : 236, color(`tone.${tone}.surface`), 24) + (narrow ? text(x + 28, y + 84, digit, { title: true, size: 72 }) + text(x + 96, y + 40, name, { title: true, size: 24 }) + block(x + 96, y + 52, w - 112, use, { size: 16 }).body : text(x + 24, y + 104, digit, { title: true, size: 104 }) + text(x + 24, y + 152, name, { title: true, size: 24 }) + block(x + 24, y + 166, w - 40, use).body),
+        card(tone, rect(x, y, w, narrow ? 124 : 236, color(`tone.${tone}.surface`), 24) + (narrow ? text(x + 28, y + 84, digit, { title: true, size: 72 }) + text(x + 96, y + 40, name, { title: true, size: 24 }) + block(x + 96, y + 52, w - 112, use, { size: 16 }).body : text(x + 24, y + 104, digit, { title: true, size: 104 }) + text(x + 24, y + 152, name, { title: true, size: 24 }) + block(x + 24, y + 166, w - 40, use).body)),
       ),
   },
   'metin/basamak': {
     alt: 'Yanlış cevaptan sonra sıra: yeniden dinle, ipucu, cevap. Doğru şık ilk yanlışta açılmaz.',
     draw: (width, narrow) =>
       grid([['listen', 'Yeniden dinle', 'Not yet. Listen once more.'], ['lightbulb', 'İpucu', 'Here is a hint.'], ['check-circle', 'Cevap', 'This one is it.']] as const, narrow ? 1 : 3, width, 12, narrow ? 104 : 168, ([name, title, sample], x, y, w, index) =>
-        rect(x, y, w, narrow ? 104 : 168, color(['fill.not-yet.subtle', 'fill.info.subtle', 'fill.correct.subtle'][index]!), 24) + icon(name, x + 20, y + (narrow ? 32 : 24), 40) + text(x + (narrow ? 80 : 20), y + (narrow ? 44 : 100), `${index + 1}. ${title}`, { title: true, size: 24 }) + block(x + (narrow ? 80 : 20), y + (narrow ? 58 : 112), w - (narrow ? 90 : 28), sample, { size: 16 }).body,
+        // İpucunun kutusu sayfanın temasındadır, sonuç kutuları ışıklıdır.
+        (index === 1 ? String : lit)(rect(x, y, w, narrow ? 104 : 168, color(['fill.not-yet.subtle', 'fill.info.subtle', 'fill.correct.subtle'][index]!), 24) + icon(name, x + 20, y + (narrow ? 32 : 24), 40) + text(x + (narrow ? 80 : 20), y + (narrow ? 44 : 100), `${index + 1}. ${title}`, { title: true, size: 24 }) + block(x + (narrow ? 80 : 20), y + (narrow ? 58 : 112), w - (narrow ? 90 : 28), sample, { size: 16 }).body),
       ),
   },
   'katki/yol': {

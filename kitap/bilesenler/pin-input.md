@@ -65,7 +65,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/pin-input/where-is-it-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pin-input/where-is-it-yap.webp" alt="Yap: Kodun nerede olduğu yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/pin-input/where-is-it-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pin-input/where-is-it-yap.png" alt="Yap: Kodun nerede olduğu yazıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Kodun nerede olduğu yazıyor.
@@ -75,7 +75,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/pin-input/where-is-it-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pin-input/where-is-it-yapma.webp" alt="Yapma: Yalnızca &quot;Code&quot; yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/pin-input/where-is-it-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pin-input/where-is-it-yapma.png" alt="Yapma: Yalnızca &quot;Code&quot; yazıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Yalnızca "Code" yazıyor.
@@ -89,7 +89,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/pin-input/no-button-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pin-input/no-button-yap.webp" alt="Yap: Son karakterden sonra kendiliğinden devam ediyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/pin-input/no-button-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pin-input/no-button-yap.png" alt="Yap: Son karakterden sonra kendiliğinden devam ediyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Son karakterden sonra kendiliğinden devam ediyor.
@@ -99,7 +99,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/pin-input/no-button-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pin-input/no-button-yapma.webp" alt="Yapma: Kod dolunca ayrıca bir butona basılıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/pin-input/no-button-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pin-input/no-button-yapma.png" alt="Yapma: Kod dolunca ayrıca bir butona basılıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Kod dolunca ayrıca bir butona basılıyor.
@@ -113,7 +113,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/pin-input/keep-the-code-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pin-input/keep-the-code-yap.webp" alt="Yap: Yanlış kod yerinde duruyor ve ne yapılacağı yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/pin-input/keep-the-code-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pin-input/keep-the-code-yap.png" alt="Yap: Yanlış kod yerinde duruyor ve ne yapılacağı yazıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Yanlış kod yerinde duruyor ve ne yapılacağı yazıyor.
@@ -123,7 +123,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/pin-input/keep-the-code-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pin-input/keep-the-code-yapma.webp" alt="Yapma: Yanlış kod silinip alan boşalıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/pin-input/keep-the-code-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pin-input/keep-the-code-yapma.png" alt="Yapma: Yanlış kod silinip alan boşalıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Yanlış kod silinip alan boşalıyor.
@@ -139,7 +139,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/pin-input/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pin-input/parcalar.webp" alt="PinInput bileşeninin numaralı parçaları: 1 Etiket, 2 Açıklama, 3 Kutular"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/pin-input/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pin-input/parcalar.png" alt="PinInput bileşeninin numaralı parçaları: 1 Etiket, 2 Açıklama, 3 Kutular"></picture></figure>
 
 {% endcolumn %}
 

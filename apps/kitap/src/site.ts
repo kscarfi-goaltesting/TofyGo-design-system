@@ -44,6 +44,8 @@ function open(box: HTMLElement, focus: boolean): void {
   frame.src = `${box.dataset.adres}&globals=theme:${isDark() ? 'dark' : 'light'}`;
   const poster = one('.canli__kapak', box)!;
   frame.style.blockSize = `${poster.offsetHeight}px`;
+  // Yan yana duran ekranlar açılınca da aynı boyda kalır, içleri telefondaki gibi kayar.
+  if (box.closest('.sutunlar')) frame.style.maxBlockSize = frame.style.blockSize;
   box.append(frame);
   frame.addEventListener('load', () => void ready(box, frame, focus));
 }

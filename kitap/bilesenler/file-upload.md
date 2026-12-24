@@ -64,7 +64,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/file-upload/say-limits-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/file-upload/say-limits-yap.webp" alt="Yap: Tür ve en büyük boy alanda yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/file-upload/say-limits-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/file-upload/say-limits-yap.png" alt="Yap: Tür ve en büyük boy alanda yazıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Tür ve en büyük boy alanda yazıyor.
@@ -74,7 +74,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/file-upload/say-limits-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/file-upload/say-limits-yapma.webp" alt="Yapma: Alan neyi aldığını söylemiyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/file-upload/say-limits-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/file-upload/say-limits-yapma.png" alt="Yapma: Alan neyi aldığını söylemiyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Alan neyi aldığını söylemiyor.
@@ -88,7 +88,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/file-upload/say-next-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/file-upload/say-next-yap.webp" alt="Yap: Satır ne yapılacağını söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/file-upload/say-next-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/file-upload/say-next-yap.png" alt="Yap: Satır ne yapılacağını söylüyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Satır ne yapılacağını söylüyor.
@@ -98,7 +98,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/file-upload/say-next-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/file-upload/say-next-yapma.webp" alt="Yapma: Satırda hata kodu var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/file-upload/say-next-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/file-upload/say-next-yapma.png" alt="Yapma: Satırda hata kodu var."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Satırda hata kodu var.
@@ -112,7 +112,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/file-upload/say-what-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/file-upload/say-what-yap.webp" alt="Yap: Ad dosyanın ne olduğunu, açıklama içini söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/file-upload/say-what-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/file-upload/say-what-yap.png" alt="Yap: Ad dosyanın ne olduğunu, açıklama içini söylüyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Ad dosyanın ne olduğunu, açıklama içini söylüyor.
@@ -122,7 +122,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/file-upload/say-what-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/file-upload/say-what-yapma.webp" alt="Yapma: Ad yalnızca &quot;Upload&quot;."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/file-upload/say-what-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/file-upload/say-what-yapma.png" alt="Yapma: Ad yalnızca &quot;Upload&quot;."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Ad yalnızca "Upload".
@@ -138,7 +138,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/file-upload/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/file-upload/parcalar.webp" alt="FileUpload bileşeninin numaralı parçaları: 1 Ad, 2 Dosya yeri, 3 Sınırlar, 4 Dosya satırı, 5 İlerleme, 6 Kaldır"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/file-upload/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/file-upload/parcalar.png" alt="FileUpload bileşeninin numaralı parçaları: 1 Ad, 2 Dosya yeri, 3 Sınırlar, 4 Dosya satırı, 5 İlerleme, 6 Kaldır"></picture></figure>
 
 {% endcolumn %}
 

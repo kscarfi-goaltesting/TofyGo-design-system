@@ -64,7 +64,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/celebration/says-what-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/celebration/says-what-yap.webp" alt="Yap: Başlık yapılan işi söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/celebration/says-what-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/celebration/says-what-yap.png" alt="Yap: Başlık yapılan işi söylüyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Başlık yapılan işi söylüyor.
@@ -74,7 +74,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/celebration/says-what-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/celebration/says-what-yapma.webp" alt="Yapma: Başlık art arda övüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/celebration/says-what-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/celebration/says-what-yapma.png" alt="Yapma: Başlık art arda övüyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Başlık art arda övüyor.
@@ -88,7 +88,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/celebration/no-score-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/celebration/no-score-yap.webp" alt="Yap: Yalnızca yıldız ve mürekkep var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/celebration/no-score-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/celebration/no-score-yap.png" alt="Yap: Yalnızca yıldız ve mürekkep var."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Yalnızca yıldız ve mürekkep var.
@@ -98,7 +98,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/celebration/no-score-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/celebration/no-score-yapma.webp" alt="Yapma: Yüzde ve doğru sayısı yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/celebration/no-score-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/celebration/no-score-yapma.png" alt="Yapma: Yüzde ve doğru sayısı yazıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Yüzde ve doğru sayısı yazıyor.
@@ -112,7 +112,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/celebration/one-moment-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/celebration/one-moment-yap.webp" alt="Yap: Şehir bitince tam ekran geliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/celebration/one-moment-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/celebration/one-moment-yap.png" alt="Yap: Şehir bitince tam ekran geliyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Şehir bitince tam ekran geliyor.
@@ -122,7 +122,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/celebration/one-moment-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/celebration/one-moment-yapma.webp" alt="Yapma: Her soruda tam ekran geliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/celebration/one-moment-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/celebration/one-moment-yapma.png" alt="Yapma: Her soruda tam ekran geliyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Her soruda tam ekran geliyor.
@@ -138,7 +138,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/celebration/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/celebration/parcalar.webp" alt="Celebration bileşeninin numaralı parçaları: 1 Dev iz, 2 Tofy, 3 Yıldızlar, 4 Başlık, 5 Buton"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/celebration/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/celebration/parcalar.png" alt="Celebration bileşeninin numaralı parçaları: 1 Dev iz, 2 Tofy, 3 Yıldızlar, 4 Başlık, 5 Buton"></picture></figure>
 
 {% endcolumn %}
 

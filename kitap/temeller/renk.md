@@ -51,19 +51,19 @@ Aynı üç şık, üç farklı gözle. Biçim, ikon ve kelime ne olduğunu renk 
 {% columns %}
 {% column %}
 
-<figure><picture><source srcset="../.gitbook/assets/temel/renk/gorme-normal-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/renk/gorme-normal.webp" alt="Seçili, doğru ve henüz değil şıkları"></picture><figcaption><p>Normal görüş</p></figcaption></figure>
+<figure><picture><source srcset="../.gitbook/assets/temel/renk/gorme-normal-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/renk/gorme-normal.png" alt="Seçili, doğru ve henüz değil şıkları"></picture><figcaption><p>Normal görüş</p></figcaption></figure>
 
 {% endcolumn %}
 
 {% column %}
 
-<figure><picture><source srcset="../.gitbook/assets/temel/renk/gorme-doteranopi-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/renk/gorme-doteranopi.webp" alt="Aynı şıklar, yeşili ayırt edemeyen gözle"></picture><figcaption><p>Yeşili görmeyen</p></figcaption></figure>
+<figure><picture><source srcset="../.gitbook/assets/temel/renk/gorme-doteranopi-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/renk/gorme-doteranopi.png" alt="Aynı şıklar, yeşili ayırt edemeyen gözle"></picture><figcaption><p>Yeşili görmeyen</p></figcaption></figure>
 
 {% endcolumn %}
 
 {% column %}
 
-<figure><picture><source srcset="../.gitbook/assets/temel/renk/gorme-gri-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/renk/gorme-gri.webp" alt="Aynı şıklar, gri tonda"></picture><figcaption><p>Gri ton</p></figcaption></figure>
+<figure><picture><source srcset="../.gitbook/assets/temel/renk/gorme-gri-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/renk/gorme-gri.png" alt="Aynı şıklar, gri tonda"></picture><figcaption><p>Gri ton</p></figcaption></figure>
 
 {% endcolumn %}
 {% endcolumns %}
@@ -73,7 +73,7 @@ Aynı üç şık, üç farklı gözle. Biçim, ikon ve kelime ne olduğunu renk 
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/temel/renk/tek-buton-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/renk/tek-buton-yap.webp" alt="Yap: Bir ekranda tek ana buton ve tek vurgu var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/temel/renk/tek-buton-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/renk/tek-buton-yap.png" alt="Yap: Bir ekranda tek ana buton ve tek vurgu var."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Bir ekranda tek ana buton ve tek vurgu var.
@@ -83,7 +83,7 @@ Aynı üç şık, üç farklı gözle. Biçim, ikon ve kelime ne olduğunu renk 
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/temel/renk/tek-buton-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/renk/tek-buton-yapma.webp" alt="Yapma: Üç dolu buton aynı anda sesleniyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/temel/renk/tek-buton-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/renk/tek-buton-yapma.png" alt="Yapma: Üç dolu buton aynı anda sesleniyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Üç dolu buton aynı anda sesleniyor.
@@ -97,7 +97,7 @@ Aynı üç şık, üç farklı gözle. Biçim, ikon ve kelime ne olduğunu renk 
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/temel/renk/kelime-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/renk/kelime-yap.webp" alt="Yap: Yanlış cevap sarı, dönen ok ve cümleyle anlatılıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/temel/renk/kelime-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/renk/kelime-yap.png" alt="Yap: Yanlış cevap sarı, dönen ok ve cümleyle anlatılıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Yanlış cevap sarı, dönen ok ve cümleyle anlatılıyor.
@@ -107,7 +107,7 @@ Aynı üç şık, üç farklı gözle. Biçim, ikon ve kelime ne olduğunu renk 
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/temel/renk/kelime-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/renk/kelime-yapma.webp" alt="Yapma: Yalnızca renk değişiyor, neden belli değil."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/temel/renk/kelime-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/renk/kelime-yapma.png" alt="Yapma: Yalnızca renk değişiyor, neden belli değil."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Yalnızca renk değişiyor, neden belli değil.
@@ -121,7 +121,7 @@ Aynı üç şık, üç farklı gözle. Biçim, ikon ve kelime ne olduğunu renk 
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/temel/renk/sari-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/renk/sari-yap.webp" alt="Yap: Sarı zeminde koyu mor yazı."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/temel/renk/sari-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/renk/sari-yap.png" alt="Yap: Sarı zeminde koyu mor yazı."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Sarı zeminde koyu mor yazı.
@@ -131,7 +131,7 @@ Aynı üç şık, üç farklı gözle. Biçim, ikon ve kelime ne olduğunu renk 
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/temel/renk/sari-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/renk/sari-yapma.webp" alt="Yapma: Sarı zeminde beyaz yazı."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/temel/renk/sari-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/renk/sari-yapma.png" alt="Yapma: Sarı zeminde beyaz yazı."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Sarı zeminde beyaz yazı.

@@ -64,7 +64,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/journey-map/three-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/journey-map/three-yap.webp" alt="Yap: Gezilen, bulunulan ve sıradaki şehir bir arada."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/journey-map/three-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/journey-map/three-yap.png" alt="Yap: Gezilen, bulunulan ve sıradaki şehir bir arada."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Gezilen, bulunulan ve sıradaki şehir bir arada.
@@ -74,7 +74,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/journey-map/three-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/journey-map/three-yapma.webp" alt="Yapma: Yalnızca bulunulan şehir görünüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/journey-map/three-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/journey-map/three-yapma.png" alt="Yapma: Yalnızca bulunulan şehir görünüyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Yalnızca bulunulan şehir görünüyor.
@@ -88,7 +88,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/journey-map/no-lock-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/journey-map/no-lock-yap.webp" alt="Yap: Sıradaki şehir adıyla bekler."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/journey-map/no-lock-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/journey-map/no-lock-yap.png" alt="Yap: Sıradaki şehir adıyla bekler."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Sıradaki şehir adıyla bekler.
@@ -98,7 +98,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/journey-map/no-lock-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/journey-map/no-lock-yapma.webp" alt="Yapma: Altında &quot;Locked&quot; yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/journey-map/no-lock-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/journey-map/no-lock-yapma.png" alt="Yapma: Altında &quot;Locked&quot; yazıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Altında "Locked" yazıyor.
@@ -112,7 +112,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/journey-map/city-only-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/journey-map/city-only-yap.webp" alt="Yap: Durakta şehrin adı yazar."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/journey-map/city-only-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/journey-map/city-only-yap.png" alt="Yap: Durakta şehrin adı yazar."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Durakta şehrin adı yazar.
@@ -122,7 +122,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/journey-map/city-only-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/journey-map/city-only-yapma.webp" alt="Yapma: Ülkenin adı da yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/journey-map/city-only-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/journey-map/city-only-yapma.png" alt="Yapma: Ülkenin adı da yazıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Ülkenin adı da yazıyor.
@@ -138,7 +138,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/journey-map/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/journey-map/parcalar.webp" alt="JourneyMap bileşeninin numaralı parçaları: 1 Gezilen şehir, 2 Bulunulan şehir, 3 Sıradaki şehir, 4 Yol"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/journey-map/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/journey-map/parcalar.png" alt="JourneyMap bileşeninin numaralı parçaları: 1 Gezilen şehir, 2 Bulunulan şehir, 3 Sıradaki şehir, 4 Yol"></picture></figure>
 
 {% endcolumn %}
 

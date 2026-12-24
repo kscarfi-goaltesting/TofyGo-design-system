@@ -17,16 +17,25 @@
   --k-ara: calc(var(--tg-space-2xl) * 1.5);
   --k-egim: calc(var(--tg-tilt-paw) * 1deg);
 
-  /* Çukur kutu ve kod kutusu. Koyu temada sayfayla aynı ton kalmasın diye bir basamak açılır. */
-  /* stylelint-disable-next-line tofygo/known-token -- token dosyasının kendi tema anahtarları */
-  --k-kutu: var(--tg-l, var(--tg-surface-sunken)) var(--tg-d, var(--tg-surface-default));
+  /* Kod kutusu ve aşağıdaki çukur kutu. Koyu temada sayfayla aynı ton kalmasın diye bir basamak açılır. */
   /* stylelint-disable-next-line tofygo/known-token -- token dosyasının kendi tema anahtarları */
   --k-kodluk: var(--tg-l, var(--tg-surface-media)) var(--tg-d, var(--tg-surface-default));
-  --k-odak: var(--tg-line-width-focus) solid var(--tg-border-focus);
   interpolate-size: allow-keywords;
   scroll-padding-block-start: calc(var(--k-ust) + var(--tg-space-md));
   -webkit-text-size-adjust: none;
   text-size-adjust: none;
+}
+
+/* Işıklı kartın içinde (`data-lit`) yeniden okunur. Kartın kendi odak halkası dışarıda, sayfanın temasında kalır. */
+:root,
+[data-lit] {
+  /* stylelint-disable-next-line tofygo/known-token -- token dosyasının kendi tema anahtarları */
+  --k-kutu: var(--tg-l, var(--tg-surface-sunken)) var(--tg-d, var(--tg-surface-default));
+}
+
+:root,
+[data-lit] > * {
+  --k-odak: var(--tg-line-width-focus) solid var(--tg-border-focus);
 }
 
 *,
@@ -838,6 +847,7 @@ figcaption {
   padding: var(--tg-space-sm) var(--tg-space-md);
   border-radius: var(--tg-radius-card);
   background-color: var(--tg-fill-info-subtle);
+  color: var(--tg-text-default);
 }
 
 .not > div {
@@ -1781,21 +1791,34 @@ tbody tr {
   background-color: var(--tg-surface-canvas);
 }
 
-/* Bileşen duvarı: her parça gerçek bir bileşenin kendi görüntüsüdür. */
+/*
+ * Bileşen duvarı: her parça gerçek bir bileşenin kendi görüntüsüdür. Genişlikleri kendi oranlarıyla paylaşılır,
+ * hepsi aynı yükseklikte ve tek hizada durur. Kapaktaki kenar payı kesilir: kutunun kenarı parçanın kendi kenarıdır.
+ */
 .govde--genis .kart__resim:has(> span) {
-  grid-template-rows: none;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  display: flex;
   gap: var(--tg-space-sm);
-  align-items: start;
-  padding: var(--tg-space-md);
+  align-items: flex-end;
+  padding: 0 var(--tg-space-md) var(--tg-space-md);
 }
 
-.govde--genis .kart__resim > span:nth-child(even) {
-  margin-block-start: calc(var(--tg-space-xl) * -1);
+.govde--genis .kart__resim > span {
+  flex: var(--oran) 1 0%;
+  overflow: clip;
+  min-block-size: 0;
+  aspect-ratio: var(--oran);
+  border-radius: var(--tg-radius-inner);
+}
+
+/* Dar kartta iki parça büyük durur. */
+.govde--genis .kart__resim > span:nth-child(n + 3) {
+  display: none;
 }
 
 .govde--genis .kart__resim > span img {
-  inline-size: 100%;
+  inline-size: calc(100% + 2 * var(--pay));
+  max-inline-size: none;
+  margin: calc(var(--pay) * -1);
 }
 
 /* Masaüstü ekranı sol üst köşesinden başlar, sağa ve aşağıya taşar. */
@@ -1867,10 +1890,14 @@ tbody tr {
 }
 
 .govde--genis .sutunlar > div:has(> .gorsel) > .gorsel {
-  block-size: 9rem; /* token-dışı: üç sözün çizimi aynı boyda */
+  display: block;
+  overflow: visible;
+  block-size: var(--_boy);
   margin: 0;
   padding: 0;
+  border-radius: 0;
   background: none;
+  --_boy: 9rem; /* token-dışı: üç sözün çizimi aynı boyda */
 }
 
 .govde--genis .sutunlar > div > .gorsel[data-tur] img {
@@ -1879,7 +1906,16 @@ tbody tr {
   block-size: 100%;
   max-block-size: none;
   margin: 0;
+  border-radius: 0;
   background: none;
+}
+
+/* Tofy'nin karesinde saydam pay vardır. Pay kutudan taşar: Tofy bütün görünür, öteki iki çizimle aynı boyda ve aynı sol hizada durur. */
+.govde--genis .sutunlar > div > .gorsel[data-tur='tofy'] img {
+  block-size: var(--_kare);
+  margin-block-start: calc(var(--_kare) * var(--tg-tofy-stage-trim-top) * -1);
+  margin-inline-start: calc(var(--_kare) * var(--tg-feedback-bar-tofy-trim-start) * -1);
+  --_kare: calc(var(--_boy) / (1 - var(--tg-tofy-stage-trim-top) - var(--tg-tofy-stage-trim-bottom)));
 }
 
 /* Siz kimsiniz: tek yüzey, dört kapı. */
@@ -1967,16 +2003,12 @@ tbody tr {
   }
 
   .govde--genis .kart__resim:has(> span) {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    padding-block-start: 0;
-  }
-
-  .govde--genis .kart__resim > span:nth-child(even) {
-    margin-block-start: 0;
+    gap: var(--tg-space-md);
+    padding: 0 var(--tg-space-lg) var(--tg-space-lg);
   }
 
   .govde--genis .kart__resim > span:nth-child(n + 3) {
-    margin-block-start: var(--tg-space-xl);
+    display: block;
   }
 
   .govde--genis .kart {

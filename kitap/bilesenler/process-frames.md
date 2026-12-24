@@ -64,7 +64,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/process-frames/no-number-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/process-frames/no-number-yap.webp" alt="Yap: Karıştırılmış karelerde numara yok."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/process-frames/no-number-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/process-frames/no-number-yap.png" alt="Yap: Karıştırılmış karelerde numara yok."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Karıştırılmış karelerde numara yok.
@@ -74,7 +74,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/process-frames/no-number-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/process-frames/no-number-yapma.webp" alt="Yapma: Karelerin üstünde adım numarası var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/process-frames/no-number-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/process-frames/no-number-yapma.png" alt="Yapma: Karelerin üstünde adım numarası var."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Karelerin üstünde adım numarası var.
@@ -88,7 +88,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/process-frames/buttons-stay-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/process-frames/buttons-stay-yap.webp" alt="Yap: Her karede taşıma butonu var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/process-frames/buttons-stay-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/process-frames/buttons-stay-yap.png" alt="Yap: Her karede taşıma butonu var."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Her karede taşıma butonu var.
@@ -98,7 +98,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/process-frames/buttons-stay-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/process-frames/buttons-stay-yapma.webp" alt="Yapma: Yalnızca sürükleme anlatılıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/process-frames/buttons-stay-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/process-frames/buttons-stay-yapma.png" alt="Yapma: Yalnızca sürükleme anlatılıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Yalnızca sürükleme anlatılıyor.
@@ -112,7 +112,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/process-frames/same-shape-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/process-frames/same-shape-yap.webp" alt="Yap: Cümleler benzer uzunlukta."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/process-frames/same-shape-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/process-frames/same-shape-yap.png" alt="Yap: Cümleler benzer uzunlukta."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Cümleler benzer uzunlukta.
@@ -122,7 +122,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/process-frames/same-shape-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/process-frames/same-shape-yapma.webp" alt="Yapma: Bir kare uzun, öbürü tek kelime."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/process-frames/same-shape-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/process-frames/same-shape-yapma.png" alt="Yapma: Bir kare uzun, öbürü tek kelime."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Bir kare uzun, öbürü tek kelime.
@@ -138,7 +138,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/process-frames/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/process-frames/parcalar.webp" alt="ProcessFrames bileşeninin numaralı parçaları: 1 Kare, 2 Görsel ve cümle, 3 Taşıma butonları"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/process-frames/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/process-frames/parcalar.png" alt="ProcessFrames bileşeninin numaralı parçaları: 1 Kare, 2 Görsel ve cümle, 3 Taşıma butonları"></picture></figure>
 
 {% endcolumn %}
 
@@ -463,8 +463,8 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `word-face.border.correct` | açık `#2f6b3b`, koyu `#57b269` | `border.correct` |
 | `word-face.border.not-yet` | açık `#765e04`, koyu `#ffd966` | `border.not-yet` |
 | `word-face.border.selected` | açık `#8350da`, koyu `#b596e9` | `border.selected` |
-| `word-face.fill.correct` | açık `#c8f0d0`, koyu `#194829` | `fill.correct.subtle` |
-| `word-face.fill.not-yet` | açık `#ffecb3`, koyu `#4f390f` | `fill.not-yet.subtle` |
+| `word-face.fill.correct` | `#c8f0d0` | `fill.correct.subtle` |
+| `word-face.fill.not-yet` | `#ffecb3` | `fill.not-yet.subtle` |
 | `word-face.fill.selected` | açık `#efe8fb`, koyu `#4a3175` | `surface.selected` |
 
 </details>

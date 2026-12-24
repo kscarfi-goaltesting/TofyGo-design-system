@@ -64,7 +64,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/speak-button/no-score-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/speak-button/no-score-yap.webp" alt="Yap: Duyduğunu söylüyor: &quot;I heard you.&quot;"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/speak-button/no-score-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/speak-button/no-score-yap.png" alt="Yap: Duyduğunu söylüyor: &quot;I heard you.&quot;"></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Duyduğunu söylüyor: "I heard you."
@@ -74,7 +74,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/speak-button/no-score-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/speak-button/no-score-yapma.webp" alt="Yapma: Yanında söyleyiş puanı yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/speak-button/no-score-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/speak-button/no-score-yapma.png" alt="Yapma: Yanında söyleyiş puanı yazıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Yanında söyleyiş puanı yazıyor.
@@ -88,7 +88,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/speak-button/other-way-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/speak-button/other-way-yap.webp" alt="Yap: İzin yokken &quot;Listen instead&quot; var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/speak-button/other-way-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/speak-button/other-way-yap.png" alt="Yap: İzin yokken &quot;Listen instead&quot; var."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** İzin yokken "Listen instead" var.
@@ -98,7 +98,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/speak-button/other-way-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/speak-button/other-way-yapma.webp" alt="Yapma: İzin yokken çocuk bu ekranda kalıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/speak-button/other-way-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/speak-button/other-way-yapma.png" alt="Yapma: İzin yokken çocuk bu ekranda kalıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** İzin yokken çocuk bu ekranda kalıyor.
@@ -112,7 +112,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/speak-button/sentence-near-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/speak-button/sentence-near-yap.webp" alt="Yap: Söylenecek cümle butonun üstünde."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/speak-button/sentence-near-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/speak-button/sentence-near-yap.png" alt="Yap: Söylenecek cümle butonun üstünde."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Söylenecek cümle butonun üstünde.
@@ -122,7 +122,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/speak-button/sentence-near-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/speak-button/sentence-near-yapma.webp" alt="Yapma: Ekranda yalnızca mikrofon var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/speak-button/sentence-near-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/speak-button/sentence-near-yapma.png" alt="Yapma: Ekranda yalnızca mikrofon var."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Ekranda yalnızca mikrofon var.
@@ -138,7 +138,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/speak-button/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/speak-button/parcalar.webp" alt="SpeakButton bileşeninin numaralı parçaları: 1 Buton, 2 Zemin, 3 Cümle, 4 Yardımcı satır"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/speak-button/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/speak-button/parcalar.png" alt="SpeakButton bileşeninin numaralı parçaları: 1 Buton, 2 Zemin, 3 Cümle, 4 Yardımcı satır"></picture></figure>
 
 {% endcolumn %}
 

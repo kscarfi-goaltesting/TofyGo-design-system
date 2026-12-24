@@ -64,7 +64,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/letter-tile/keep-gap-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/letter-tile/keep-gap-yap.webp" alt="Yap: Giden harfin yuvası boş duruyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/letter-tile/keep-gap-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/letter-tile/keep-gap-yap.png" alt="Yap: Giden harfin yuvası boş duruyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Giden harfin yuvası boş duruyor.
@@ -74,7 +74,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/letter-tile/keep-gap-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/letter-tile/keep-gap-yapma.webp" alt="Yapma: Giden harfin yeri kapanmış, taşlar kaymış."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/letter-tile/keep-gap-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/letter-tile/keep-gap-yapma.png" alt="Yapma: Giden harfin yeri kapanmış, taşlar kaymış."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Giden harfin yeri kapanmış, taşlar kaymış.
@@ -88,7 +88,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/letter-tile/one-letter-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/letter-tile/one-letter-yap.webp" alt="Yap: Her taşta tek harf var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/letter-tile/one-letter-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/letter-tile/one-letter-yap.png" alt="Yap: Her taşta tek harf var."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Her taşta tek harf var.
@@ -98,7 +98,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/letter-tile/one-letter-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/letter-tile/one-letter-yapma.webp" alt="Yapma: Taşlarda hece ve kelime var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/letter-tile/one-letter-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/letter-tile/one-letter-yapma.png" alt="Yapma: Taşlarda hece ve kelime var."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Taşlarda hece ve kelime var.
@@ -112,7 +112,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/letter-tile/lower-case-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/letter-tile/lower-case-yap.webp" alt="Yap: Harfler kelimedeki gibi küçük."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/letter-tile/lower-case-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/letter-tile/lower-case-yap.png" alt="Yap: Harfler kelimedeki gibi küçük."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Harfler kelimedeki gibi küçük.
@@ -122,7 +122,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/letter-tile/lower-case-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/letter-tile/lower-case-yapma.webp" alt="Yapma: Harfler büyük, kelime küçük yazılıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/letter-tile/lower-case-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/letter-tile/lower-case-yapma.png" alt="Yapma: Harfler büyük, kelime küçük yazılıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Harfler büyük, kelime küçük yazılıyor.
@@ -138,7 +138,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/letter-tile/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/letter-tile/parcalar.webp" alt="LetterTile bileşeninin numaralı parçaları: 1 Yuva, 2 Taş, 3 İşaret"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/letter-tile/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/letter-tile/parcalar.png" alt="LetterTile bileşeninin numaralı parçaları: 1 Yuva, 2 Taş, 3 İşaret"></picture></figure>
 
 {% endcolumn %}
 

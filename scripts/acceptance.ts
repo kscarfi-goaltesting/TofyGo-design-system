@@ -112,6 +112,8 @@ const rgb = (hex: string) => `rgb(${[1, 3, 5].map((at) => parseInt(hex.slice(at,
 async function token(): Promise<Outcome> {
   const problems: string[] = [];
   const source = join(root, 'packages/tokens');
+  // Yeni kopyalanan depoda bu klasör yoktur.
+  mkdirSync(join(root, '.gorsel'), { recursive: true });
   const copy = mkdtempSync(join(root, '.gorsel/token-'));
   const next = '#7f4dd6';
   const run = (...args: string[]) => execFileSync('node', args, { cwd: copy, stdio: 'pipe' }).toString();

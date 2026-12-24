@@ -67,7 +67,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/icon/next-to-word-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/icon/next-to-word-yap.webp" alt="Yap: İkonun yanında kelimesi var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/icon/next-to-word-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/icon/next-to-word-yap.png" alt="Yap: İkonun yanında kelimesi var."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** İkonun yanında kelimesi var.
@@ -77,7 +77,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/icon/next-to-word-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/icon/next-to-word-yapma.webp" alt="Yapma: İkonlar tek başına duruyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/icon/next-to-word-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/icon/next-to-word-yapma.png" alt="Yapma: İkonlar tek başına duruyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** İkonlar tek başına duruyor.
@@ -91,7 +91,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/icon/one-per-line-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/icon/one-per-line-yap.webp" alt="Yap: Satırda tek ikon."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/icon/one-per-line-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/icon/one-per-line-yap.png" alt="Yap: Satırda tek ikon."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Satırda tek ikon.
@@ -101,7 +101,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/icon/one-per-line-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/icon/one-per-line-yapma.webp" alt="Yapma: Aynı satırda üç ikon."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/icon/one-per-line-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/icon/one-per-line-yapma.png" alt="Yapma: Aynı satırda üç ikon."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Aynı satırda üç ikon.
@@ -115,7 +115,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/icon/shape-too-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/icon/shape-too-yap.webp" alt="Yap: İki durum iki ayrı biçim."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/icon/shape-too-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/icon/shape-too-yap.png" alt="Yap: İki durum iki ayrı biçim."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** İki durum iki ayrı biçim.
@@ -125,7 +125,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/icon/shape-too-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/icon/shape-too-yapma.webp" alt="Yapma: İki durum aynı biçimin iki rengi."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/icon/shape-too-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/icon/shape-too-yapma.png" alt="Yapma: İki durum aynı biçimin iki rengi."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** İki durum aynı biçimin iki rengi.
@@ -141,7 +141,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/icon/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/icon/parcalar.webp" alt="Icon bileşeninin numaralı parçaları: 1 Çizim"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/icon/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/icon/parcalar.png" alt="Icon bileşeninin numaralı parçaları: 1 Çizim"></picture></figure>
 
 {% endcolumn %}
 

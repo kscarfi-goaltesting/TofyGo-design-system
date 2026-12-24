@@ -64,7 +64,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/city-window/one-window-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/city-window/one-window-yap.webp" alt="Yap: Ekranda tek pencere var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/city-window/one-window-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/city-window/one-window-yap.png" alt="Yap: Ekranda tek pencere var."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Ekranda tek pencere var.
@@ -74,7 +74,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/city-window/one-window-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/city-window/one-window-yapma.webp" alt="Yapma: İki pencere üst üste duruyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/city-window/one-window-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/city-window/one-window-yapma.png" alt="Yapma: İki pencere üst üste duruyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** İki pencere üst üste duruyor.
@@ -88,7 +88,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/city-window/open-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/city-window/open-yap.webp" alt="Yap: Zemin düz bir renk."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/city-window/open-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/city-window/open-yap.png" alt="Yap: Zemin düz bir renk."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Zemin düz bir renk.
@@ -98,7 +98,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/city-window/open-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/city-window/open-yapma.webp" alt="Yapma: Pencere bir kartın içinde."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/city-window/open-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/city-window/open-yapma.png" alt="Yapma: Pencere bir kartın içinde."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Pencere bir kartın içinde.
@@ -112,7 +112,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/city-window/label-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/city-window/label-yap.webp" alt="Yap: Butonun adı ne olacağını söyler: &quot;Open London&quot;."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/city-window/label-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/city-window/label-yap.png" alt="Yap: Butonun adı ne olacağını söyler: &quot;Open London&quot;."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Butonun adı ne olacağını söyler: "Open London".
@@ -122,7 +122,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/city-window/label-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/city-window/label-yapma.webp" alt="Yapma: Altında uzun bir açıklama var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/city-window/label-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/city-window/label-yapma.png" alt="Yapma: Altında uzun bir açıklama var."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Altında uzun bir açıklama var.
@@ -138,7 +138,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/city-window/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/city-window/parcalar.webp" alt="CityWindow bileşeninin numaralı parçaları: 1 Şehrin parmağı, 2 Öbür parmaklar, 3 Yastık"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/city-window/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/city-window/parcalar.png" alt="CityWindow bileşeninin numaralı parçaları: 1 Şehrin parmağı, 2 Öbür parmaklar, 3 Yastık"></picture></figure>
 
 {% endcolumn %}
 
@@ -344,7 +344,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `city-window.day.afternoon` | açık `#ffc2b7`, koyu `#6b2f49` | `tone.coral.paw` |
+| `city-window.day.afternoon` | açık `#ffc2b7`, koyu `#3a2462` | `tone.coral.paw` |
 | `city-window.day.evening` | `#4a3175` | `tone.night.paw` |
 | `city-window.day.morning` | `#ffd966` | `tone.street-light.surface` |
 | `city-window.day.noon` | `#b596e9` | `ink.dusk.fill` |

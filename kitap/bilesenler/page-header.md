@@ -66,7 +66,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/page-header/one-action-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/page-header/one-action-yap.webp" alt="Yap: Sağda yalnızca yazdırma var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/page-header/one-action-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/page-header/one-action-yap.png" alt="Yap: Sağda yalnızca yazdırma var."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Sağda yalnızca yazdırma var.
@@ -76,7 +76,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/page-header/one-action-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/page-header/one-action-yapma.webp" alt="Yapma: Sağda iki ikon yan yana."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/page-header/one-action-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/page-header/one-action-yapma.png" alt="Yapma: Sağda iki ikon yan yana."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Sağda iki ikon yan yana.
@@ -90,7 +90,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/page-header/name-the-place-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/page-header/name-the-place-yap.webp" alt="Yap: Başlık yerin adı."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/page-header/name-the-place-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/page-header/name-the-place-yap.png" alt="Yap: Başlık yerin adı."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Başlık yerin adı.
@@ -100,7 +100,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/page-header/name-the-place-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/page-header/name-the-place-yapma.webp" alt="Yapma: Başlık sayfayı anlatan bir cümle."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/page-header/name-the-place-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/page-header/name-the-place-yapma.png" alt="Yapma: Başlık sayfayı anlatan bir cümle."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Başlık sayfayı anlatan bir cümle.
@@ -114,7 +114,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/page-header/main-button-below-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/page-header/main-button-below-yap.webp" alt="Yap: Ana buton ekranın altında."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/page-header/main-button-below-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/page-header/main-button-below-yap.png" alt="Yap: Ana buton ekranın altında."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Ana buton ekranın altında.
@@ -124,7 +124,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/page-header/main-button-below-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/page-header/main-button-below-yapma.webp" alt="Yapma: Ana buton başlığın yanında."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/page-header/main-button-below-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/page-header/main-button-below-yapma.png" alt="Yapma: Ana buton başlığın yanında."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Ana buton başlığın yanında.
@@ -140,7 +140,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/page-header/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/page-header/parcalar.webp" alt="PageHeader bileşeninin numaralı parçaları: 1 Geri, 2 Başlık, 3 Açıklama, 4 Yan iş"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/page-header/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/page-header/parcalar.png" alt="PageHeader bileşeninin numaralı parçaları: 1 Geri, 2 Başlık, 3 Açıklama, 4 Yan iş"></picture></figure>
 
 {% endcolumn %}
 

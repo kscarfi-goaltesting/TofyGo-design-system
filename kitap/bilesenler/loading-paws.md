@@ -66,7 +66,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/loading-paws/no-percent-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/loading-paws/no-percent-yap.webp" alt="Yap: Ne yapıldığı yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/loading-paws/no-percent-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/loading-paws/no-percent-yap.png" alt="Yap: Ne yapıldığı yazıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Ne yapıldığı yazıyor.
@@ -76,7 +76,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/loading-paws/no-percent-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/loading-paws/no-percent-yapma.webp" alt="Yapma: Yüzde yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/loading-paws/no-percent-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/loading-paws/no-percent-yapma.png" alt="Yapma: Yüzde yazıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Yüzde yazıyor.
@@ -90,7 +90,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/loading-paws/way-out-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/loading-paws/way-out-yap.webp" alt="Yap: Uzun beklemede çıkış butonu var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/loading-paws/way-out-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/loading-paws/way-out-yap.png" alt="Yap: Uzun beklemede çıkış butonu var."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Uzun beklemede çıkış butonu var.
@@ -100,7 +100,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/loading-paws/way-out-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/loading-paws/way-out-yapma.webp" alt="Yapma: Uzun beklemede yalnızca &quot;Please wait&quot; yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/loading-paws/way-out-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/loading-paws/way-out-yapma.png" alt="Yapma: Uzun beklemede yalnızca &quot;Please wait&quot; yazıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Uzun beklemede yalnızca "Please wait" yazıyor.
@@ -114,7 +114,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/loading-paws/still-tofy-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/loading-paws/still-tofy-yap.webp" alt="Yap: Tofy valiziyle duruyor, yalnızca parmaklar kıpırdıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/loading-paws/still-tofy-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/loading-paws/still-tofy-yap.png" alt="Yap: Tofy valiziyle duruyor, yalnızca parmaklar kıpırdıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Tofy valiziyle duruyor, yalnızca parmaklar kıpırdıyor.
@@ -124,7 +124,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/loading-paws/still-tofy-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/loading-paws/still-tofy-yapma.webp" alt="Yapma: Beklerken Tofy de yürüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/loading-paws/still-tofy-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/loading-paws/still-tofy-yapma.png" alt="Yapma: Beklerken Tofy de yürüyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Beklerken Tofy de yürüyor.
@@ -140,7 +140,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/loading-paws/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/loading-paws/parcalar.webp" alt="LoadingPaws bileşeninin numaralı parçaları: 1 Tofy, 2 Dört parmak, 3 Cümle, 4 Yardım"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/loading-paws/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/loading-paws/parcalar.png" alt="LoadingPaws bileşeninin numaralı parçaları: 1 Tofy, 2 Dört parmak, 3 Cümle, 4 Yardım"></picture></figure>
 
 {% endcolumn %}
 

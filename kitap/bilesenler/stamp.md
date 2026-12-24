@@ -65,7 +65,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/stamp/tilt-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stamp/tilt-yap.webp" alt="Yap: Damga kendi açısıyla eğik durur."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/stamp/tilt-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stamp/tilt-yap.png" alt="Yap: Damga kendi açısıyla eğik durur."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Damga kendi açısıyla eğik durur.
@@ -75,7 +75,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/stamp/tilt-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stamp/tilt-yapma.webp" alt="Yapma: Bütün damgalar aynı açıya çevrilmiş."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/stamp/tilt-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stamp/tilt-yapma.png" alt="Yapma: Bütün damgalar aynı açıya çevrilmiş."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Bütün damgalar aynı açıya çevrilmiş.
@@ -89,7 +89,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/stamp/empty-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stamp/empty-yap.webp" alt="Yap: Boş yer kesik çizgiyle bekler."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/stamp/empty-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stamp/empty-yap.png" alt="Yap: Boş yer kesik çizgiyle bekler."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Boş yer kesik çizgiyle bekler.
@@ -99,7 +99,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/stamp/empty-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stamp/empty-yapma.webp" alt="Yapma: Boş yerin altında &quot;Missing&quot; yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/stamp/empty-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stamp/empty-yapma.png" alt="Yapma: Boş yerin altında &quot;Missing&quot; yazıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Boş yerin altında "Missing" yazıyor.
@@ -113,7 +113,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/stamp/one-new-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stamp/one-new-yap.webp" alt="Yap: Yalnızca yeni kazanılan damga büyük."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/stamp/one-new-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stamp/one-new-yap.png" alt="Yap: Yalnızca yeni kazanılan damga büyük."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Yalnızca yeni kazanılan damga büyük.
@@ -123,7 +123,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/stamp/one-new-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stamp/one-new-yapma.webp" alt="Yapma: Ekranda üç büyük damga yan yana."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/stamp/one-new-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stamp/one-new-yapma.png" alt="Yapma: Ekranda üç büyük damga yan yana."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Ekranda üç büyük damga yan yana.
@@ -139,7 +139,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/stamp/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stamp/parcalar.webp" alt="Stamp bileşeninin numaralı parçaları: 1 Damga, 2 Boş yer"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/stamp/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stamp/parcalar.png" alt="Stamp bileşeninin numaralı parçaları: 1 Damga, 2 Boş yer"></picture></figure>
 
 {% endcolumn %}
 

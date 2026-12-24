@@ -65,7 +65,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/empty-state/beginning-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/empty-state/beginning-yap.webp" alt="Yap: Ne geleceğini söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/empty-state/beginning-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/empty-state/beginning-yap.png" alt="Yap: Ne geleceğini söylüyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Ne geleceğini söylüyor.
@@ -75,7 +75,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/empty-state/beginning-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/empty-state/beginning-yapma.webp" alt="Yapma: &quot;No data&quot; yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/empty-state/beginning-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/empty-state/beginning-yapma.png" alt="Yapma: &quot;No data&quot; yazıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** "No data" yazıyor.
@@ -89,7 +89,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/empty-state/one-step-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/empty-state/one-step-yap.webp" alt="Yap: Tek buton var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/empty-state/one-step-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/empty-state/one-step-yap.png" alt="Yap: Tek buton var."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Tek buton var.
@@ -99,7 +99,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/empty-state/one-step-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/empty-state/one-step-yapma.webp" alt="Yapma: Üç yol birden sunuluyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/empty-state/one-step-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/empty-state/one-step-yapma.png" alt="Yapma: Üç yol birden sunuluyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Üç yol birden sunuluyor.
@@ -113,7 +113,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/empty-state/calm-adult-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/empty-state/calm-adult-yap.webp" alt="Yap: Yetişkin ekranında ikon var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/empty-state/calm-adult-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/empty-state/calm-adult-yap.png" alt="Yap: Yetişkin ekranında ikon var."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Yetişkin ekranında ikon var.
@@ -123,7 +123,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/empty-state/calm-adult-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/empty-state/calm-adult-yapma.webp" alt="Yapma: Yetişkin raporunda Tofy var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/empty-state/calm-adult-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/empty-state/calm-adult-yapma.png" alt="Yapma: Yetişkin raporunda Tofy var."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Yetişkin raporunda Tofy var.
@@ -139,7 +139,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/empty-state/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/empty-state/parcalar.webp" alt="EmptyState bileşeninin numaralı parçaları: 1 Boş damga yeri, 2 Cümle, 3 İlk adım"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/empty-state/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/empty-state/parcalar.png" alt="EmptyState bileşeninin numaralı parçaları: 1 Boş damga yeri, 2 Cümle, 3 İlk adım"></picture></figure>
 
 {% endcolumn %}
 

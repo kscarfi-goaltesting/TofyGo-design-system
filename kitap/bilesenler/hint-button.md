@@ -64,7 +64,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/hint-button/no-answer-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/hint-button/no-answer-yap.webp" alt="Yap: Bakılacak yeri söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/hint-button/no-answer-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/hint-button/no-answer-yap.png" alt="Yap: Bakılacak yeri söylüyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Bakılacak yeri söylüyor.
@@ -74,7 +74,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/hint-button/no-answer-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/hint-button/no-answer-yapma.webp" alt="Yapma: Cevabı söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/hint-button/no-answer-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/hint-button/no-answer-yapma.png" alt="Yapma: Cevabı söylüyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Cevabı söylüyor.
@@ -88,7 +88,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/hint-button/no-price-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/hint-button/no-price-yap.webp" alt="Yap: İpucu her zaman bedelsiz."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/hint-button/no-price-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/hint-button/no-price-yap.png" alt="Yap: İpucu her zaman bedelsiz."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** İpucu her zaman bedelsiz.
@@ -98,7 +98,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/hint-button/no-price-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/hint-button/no-price-yapma.webp" alt="Yapma: Kalan ipucu sayısı yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/hint-button/no-price-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/hint-button/no-price-yapma.png" alt="Yapma: Kalan ipucu sayısı yazıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Kalan ipucu sayısı yazıyor.
@@ -112,7 +112,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/hint-button/quiet-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/hint-button/quiet-yap.webp" alt="Yap: İpucu butonu ikinci planda."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/hint-button/quiet-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/hint-button/quiet-yap.png" alt="Yap: İpucu butonu ikinci planda."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** İpucu butonu ikinci planda.
@@ -122,7 +122,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/hint-button/quiet-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/hint-button/quiet-yapma.webp" alt="Yapma: İki ana buton yan yana."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/hint-button/quiet-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/hint-button/quiet-yapma.png" alt="Yapma: İki ana buton yan yana."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** İki ana buton yan yana.
@@ -138,7 +138,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/hint-button/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/hint-button/parcalar.webp" alt="HintButton bileşeninin numaralı parçaları: 1 Buton, 2 Tofy, 3 Söz"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/hint-button/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/hint-button/parcalar.png" alt="HintButton bileşeninin numaralı parçaları: 1 Buton, 2 Tofy, 3 Söz"></picture></figure>
 
 {% endcolumn %}
 

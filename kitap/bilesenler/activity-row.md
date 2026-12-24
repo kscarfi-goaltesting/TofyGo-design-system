@@ -64,7 +64,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/activity-row/words-not-score-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/activity-row/words-not-score-yap.webp" alt="Yap: Sonuç kelimeyle yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/activity-row/words-not-score-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/activity-row/words-not-score-yap.png" alt="Yap: Sonuç kelimeyle yazıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Sonuç kelimeyle yazıyor.
@@ -74,7 +74,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/activity-row/words-not-score-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/activity-row/words-not-score-yapma.webp" alt="Yapma: Sonuç yüzde olarak yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/activity-row/words-not-score-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/activity-row/words-not-score-yapma.png" alt="Yapma: Sonuç yüzde olarak yazıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Sonuç yüzde olarak yazıyor.
@@ -88,7 +88,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/activity-row/what-first-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/activity-row/what-first-yap.webp" alt="Yap: Yapılan iş başlıkta."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/activity-row/what-first-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/activity-row/what-first-yap.png" alt="Yap: Yapılan iş başlıkta."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Yapılan iş başlıkta.
@@ -98,7 +98,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/activity-row/what-first-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/activity-row/what-first-yapma.webp" alt="Yapma: Saat başlıkta."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/activity-row/what-first-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/activity-row/what-first-yapma.png" alt="Yapma: Saat başlıkta."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Saat başlıkta.
@@ -112,7 +112,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/activity-row/skill-icon-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/activity-row/skill-icon-yap.webp" alt="Yap: İkon beceriyi gösteriyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/activity-row/skill-icon-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/activity-row/skill-icon-yap.png" alt="Yap: İkon beceriyi gösteriyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** İkon beceriyi gösteriyor.
@@ -122,7 +122,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/activity-row/skill-icon-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/activity-row/skill-icon-yapma.webp" alt="Yapma: İkon sonucu gösteriyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/activity-row/skill-icon-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/activity-row/skill-icon-yapma.png" alt="Yapma: İkon sonucu gösteriyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** İkon sonucu gösteriyor.
@@ -138,7 +138,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/activity-row/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/activity-row/parcalar.webp" alt="ActivityRow bileşeninin numaralı parçaları: 1 Beceri ikonu, 2 Ne yapıldı, 3 Ne zaman, 4 Sonuç"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/activity-row/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/activity-row/parcalar.png" alt="ActivityRow bileşeninin numaralı parçaları: 1 Beceri ikonu, 2 Ne yapıldı, 3 Ne zaman, 4 Sonuç"></picture></figure>
 
 {% endcolumn %}
 
@@ -227,6 +227,7 @@ const t = useTokens(); // bileşenin içinde
 
 - Ad beceri ve şehirdir, en fazla dört kelime.
 - Sonuç ne yapıldığını söyler. Yüzde, not ve yargı yazılmaz.
+- Bir listedeki sonuçlar bir iki kelimedir, hepsi sağda durur. Ayrıntı satırın açtığı yerde yazar.
 
 | Kime | Yazın | Yazmayın |
 | --- | --- | --- |

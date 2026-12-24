@@ -66,7 +66,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/visited-days/total-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/visited-days/total-yap.webp" alt="Yap: Toplam gün yazılır."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/visited-days/total-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/visited-days/total-yap.png" alt="Yap: Toplam gün yazılır."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Toplam gün yazılır.
@@ -76,7 +76,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/visited-days/total-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/visited-days/total-yapma.webp" alt="Yapma: &quot;3 day streak&quot; yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/visited-days/total-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/visited-days/total-yapma.png" alt="Yapma: &quot;3 day streak&quot; yazıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** "3 day streak" yazıyor.
@@ -90,7 +90,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/visited-days/quiet-gap-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/visited-days/quiet-gap-yap.webp" alt="Yap: Gelinmeyen gün soluk kalır."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/visited-days/quiet-gap-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/visited-days/quiet-gap-yap.png" alt="Yap: Gelinmeyen gün soluk kalır."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Gelinmeyen gün soluk kalır.
@@ -100,7 +100,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/visited-days/quiet-gap-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/visited-days/quiet-gap-yapma.webp" alt="Yapma: Altında &quot;You missed Tuesday&quot; yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/visited-days/quiet-gap-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/visited-days/quiet-gap-yapma.png" alt="Yapma: Altında &quot;You missed Tuesday&quot; yazıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Altında "You missed Tuesday" yazıyor.
@@ -114,7 +114,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/visited-days/first-task-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/visited-days/first-task-yap.webp" alt="Yap: Bugünün izi ilk görev bitince basılır."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/visited-days/first-task-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/visited-days/first-task-yap.png" alt="Yap: Bugünün izi ilk görev bitince basılır."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Bugünün izi ilk görev bitince basılır.
@@ -124,7 +124,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/visited-days/first-task-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/visited-days/first-task-yapma.webp" alt="Yapma: Bugün gelinmiş ama izi günün sonunu bekliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/visited-days/first-task-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/visited-days/first-task-yapma.png" alt="Yapma: Bugün gelinmiş ama izi günün sonunu bekliyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Bugün gelinmiş ama izi günün sonunu bekliyor.
@@ -140,7 +140,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/visited-days/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/visited-days/parcalar.webp" alt="VisitedDays bileşeninin numaralı parçaları: 1 Toplam, 2 İz, 3 Bugün"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/visited-days/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/visited-days/parcalar.png" alt="VisitedDays bileşeninin numaralı parçaları: 1 Toplam, 2 İz, 3 Bugün"></picture></figure>
 
 {% endcolumn %}
 

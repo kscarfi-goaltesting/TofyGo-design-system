@@ -66,7 +66,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/date-picker/say-what-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/date-picker/say-what-yap.webp" alt="Yap: Ad ve açıklama günün neye yaradığını söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/date-picker/say-what-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/date-picker/say-what-yap.png" alt="Yap: Ad ve açıklama günün neye yaradığını söylüyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Ad ve açıklama günün neye yaradığını söylüyor.
@@ -76,7 +76,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/date-picker/say-what-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/date-picker/say-what-yapma.webp" alt="Yapma: Ad yalnızca &quot;Date&quot;."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/date-picker/say-what-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/date-picker/say-what-yapma.png" alt="Yapma: Ad yalnızca &quot;Date&quot;."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Ad yalnızca "Date".
@@ -90,7 +90,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/date-picker/say-limit-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/date-picker/say-limit-yap.webp" alt="Yap: Cümle hangi günden sonrasının olduğunu yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/date-picker/say-limit-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/date-picker/say-limit-yap.png" alt="Yap: Cümle hangi günden sonrasının olduğunu yazıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Cümle hangi günden sonrasının olduğunu yazıyor.
@@ -100,7 +100,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/date-picker/say-limit-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/date-picker/say-limit-yapma.webp" alt="Yapma: Cümle yalnızca tarihin geçersiz olduğunu söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/date-picker/say-limit-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/date-picker/say-limit-yapma.png" alt="Yapma: Cümle yalnızca tarihin geçersiz olduğunu söylüyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Cümle yalnızca tarihin geçersiz olduğunu söylüyor.
@@ -114,7 +114,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/date-picker/few-choices-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/date-picker/few-choices-yap.webp" alt="Yap: İki hafta arasında parçalı seçim var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/date-picker/few-choices-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/date-picker/few-choices-yap.png" alt="Yap: İki hafta arasında parçalı seçim var."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** İki hafta arasında parçalı seçim var.
@@ -124,7 +124,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/date-picker/few-choices-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/date-picker/few-choices-yapma.webp" alt="Yapma: Hafta seçmek için takvim açılıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/date-picker/few-choices-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/date-picker/few-choices-yapma.png" alt="Yapma: Hafta seçmek için takvim açılıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Hafta seçmek için takvim açılıyor.
@@ -138,7 +138,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/date-picker/no-text-field-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/date-picker/no-text-field-yap.webp" alt="Yap: Tarih kendi alanında duruyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/date-picker/no-text-field-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/date-picker/no-text-field-yap.png" alt="Yap: Tarih kendi alanında duruyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Tarih kendi alanında duruyor.
@@ -148,7 +148,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/date-picker/no-text-field-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/date-picker/no-text-field-yapma.webp" alt="Yapma: Tarih düz yazı alanına yazılıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/date-picker/no-text-field-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/date-picker/no-text-field-yapma.png" alt="Yapma: Tarih düz yazı alanına yazılıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Tarih düz yazı alanına yazılıyor.
@@ -164,7 +164,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/date-picker/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/date-picker/parcalar.webp" alt="DatePicker bileşeninin numaralı parçaları: 1 Ad, 2 Alan, 3 Takvim butonu, 4 Takvim, 5 Sil"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/date-picker/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/date-picker/parcalar.png" alt="DatePicker bileşeninin numaralı parçaları: 1 Ad, 2 Alan, 3 Takvim butonu, 4 Takvim, 5 Sil"></picture></figure>
 
 {% endcolumn %}
 

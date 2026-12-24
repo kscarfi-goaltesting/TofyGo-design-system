@@ -2,6 +2,37 @@
 
 Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
+## Bağımsız tasarım eleştirisi (24 Aralık, gece)
+
+Sistemi yapmayan bir ajan altı ekrana, 34 bileşene ve kitaba yalnızca görüntüden baktı: 10 üzerinden 7 verdi, 12 bulgu yazdı. Bir insan tasarımcı değildir. Bulgular düzeldi, iki öneri bilerek yapılmadı:
+
+- **"Henüz değil" hareketinde uzanan pati, çocuk dokunana kadar dursun.** Marka kuralı bir kez oynayan her hareketin başladığı duruşta bitmesini istiyor. Azaltılmış harekette pati zaten duruyor.
+- **Tofy'nin elindeki pasaportun kapağına pati konsun.** Tofy'yi yeniden çizmek yasak; bu marka ekibinin işi.
+
+### Renk
+
+**Koyu temada renkli kartlar çamura dönüyordu.** Sarı zeytin rengi, mercan bordo oluyordu. Renkli yüzeylerin hepsini aynı kuralla karartmıştım. Artık oda kararır, kart ışıklı kalır: renkli kart, balon ve sonuçlanan şık açık temanın rengini taşır, yalnızca bütün ekranı kaplayan zemin geceye döner. Kural: kontrastın geçmesi rengin güzel durduğunu göstermez, koyu temaya gözle de bakılır.
+
+**Çizimin krem parçaları beyaz kartta siliniyordu.** Anahtarın halkası ve çayın buharı görünmüyordu; o ekranda resim cevabın kendisiydi. Çizime dokunulmaz, arkasına lila bir leke kondu.
+
+**Kitabın görselleri lekeliydi.** Kayıplı sıkıştırma düz morun üstünde bulut, butonun kenarında gölge bırakıyordu. Gölgesiz bir markanın vitrini gölgeli görünüyordu. Görseller artık küçük paletli PNG'dir: renk tam, dosya hâlâ küçük.
+
+### Yerleşim
+
+**Soru ekranı kimsenin ekranıydı.** Logo kapanınca geriye mor bir buton kalıyordu. Dev izin parmakları artık dersin şehrine açılan pencerelerdir, şıklar ekrana yayılır.
+
+**En büyük an en küçük kareydi.** Şehir damgasının kutlaması görev kutlamasından küçüktü, pasaportta damgalar telefonda 94 px kalıyordu. Damga artık yerinin onda dokuzunu doldurur.
+
+**Söz ile resim tutmuyordu.** Karşılamada Tofy el sallarken "This is your passport." yazıyordu, pasaport daha yoktu. Kural: ekrandaki söz, o andaki kareyle birlikte okunur.
+
+**Öğretmenin ana butonu üstteydi.** Alta alınca ikinci bir hata çıktı: iki yapışan çubuk üst üste biniyordu. Çubukları taşıyan kap artık kendisi yapışır.
+
+**Çarpı içeriğin kenarında değildi, patiler kırıntı gibiydi.** Soru ekranının üst satırı iki bileşenle kuruluyordu, çarpı 20 px içeride kalıyordu. Satır artık tek bileşendir: `LessonProgress onClose`. Pati izleri de büyüdü.
+
+**Kitabın ana sayfasında üç ekran üç ayrı boydaydı.** Kapakların boyu içeriğe göre değişiyordu. Hepsi artık aynı boyda çekilir, uzun ekran kendi içinde kayar.
+
+**Sayı, saydığı patiden 150 px uzaktaydı.** Rapor çubuğunda sayı sağ kenara yaslıydı. Artık son patinin yanında durur. Sıfırda çizgi yok, ikincil çubuğun kenarı yok.
+
 ## Son tur (24 Aralık, akşam)
 
 **İki kat yazıda kelimeler ortadan bölünüyordu.** "Continu/e", "Wednes/day", "Flash/cards" gibi. Taşma olmadığı için hiçbir denetim görmedi. Dar telefon turunun 127 görüntüsüne tek tek bakınca gördüm. Denetçiye `word` kuralını ekledim; web'de 36 yer buldu. Neden hep aynıydı: esnek kutudaki yazıya `min-inline-size: 0` verilmişti, yazı yanındaki ikona yer açmak için kendi kelimesinden dar oluyordu. Artık yazı ya da yanındaki parça alta iner. Tek kelimelik ad da biraz küçülür, 15 px'in altına inmez. Kural: "taşmıyor" yetmez, kelimenin bütün kaldığı da ölçülür.

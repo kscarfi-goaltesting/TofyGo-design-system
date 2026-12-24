@@ -66,7 +66,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/video-player/poster-says-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/video-player/poster-says-yap.webp" alt="Yap: Kapak videonun konusunu gösterir."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/video-player/poster-says-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/video-player/poster-says-yap.png" alt="Yap: Kapak videonun konusunu gösterir."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Kapak videonun konusunu gösterir.
@@ -76,7 +76,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/video-player/poster-says-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/video-player/poster-says-yapma.webp" alt="Yapma: Kapaksız, yalnızca süslü bir zemin."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/video-player/poster-says-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/video-player/poster-says-yapma.png" alt="Yapma: Kapaksız, yalnızca süslü bir zemin."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Kapaksız, yalnızca süslü bir zemin.
@@ -90,7 +90,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/video-player/one-video-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/video-player/one-video-yap.webp" alt="Yap: Ekranda tek video."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/video-player/one-video-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/video-player/one-video-yap.png" alt="Yap: Ekranda tek video."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Ekranda tek video.
@@ -100,7 +100,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/video-player/one-video-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/video-player/one-video-yapma.webp" alt="Yapma: Yan yana iki video."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/video-player/one-video-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/video-player/one-video-yapma.png" alt="Yapma: Yan yana iki video."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Yan yana iki video.
@@ -114,7 +114,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/video-player/title-names-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/video-player/title-names-yap.webp" alt="Yap: Başlık neyi izleyeceğini söyler."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/video-player/title-names-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/video-player/title-names-yap.png" alt="Yap: Başlık neyi izleyeceğini söyler."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Başlık neyi izleyeceğini söyler.
@@ -124,7 +124,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/video-player/title-names-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/video-player/title-names-yapma.webp" alt="Yapma: Başlık yalnızca bir sıra numarası."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/video-player/title-names-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/video-player/title-names-yapma.png" alt="Yapma: Başlık yalnızca bir sıra numarası."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Başlık yalnızca bir sıra numarası.
@@ -140,7 +140,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/video-player/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/video-player/parcalar.webp" alt="VideoPlayer bileşeninin numaralı parçaları: 1 Görüntü, 2 Oynat, 3 Şerit"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/video-player/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/video-player/parcalar.png" alt="VideoPlayer bileşeninin numaralı parçaları: 1 Görüntü, 2 Oynat, 3 Şerit"></picture></figure>
 
 {% endcolumn %}
 

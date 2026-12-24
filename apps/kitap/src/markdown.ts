@@ -4,6 +4,7 @@ import MarkdownIt from 'markdown-it';
 import { createCssVariablesTheme, createHighlighter } from 'shiki';
 import { root } from '../../../scripts/lib/components.ts';
 import { address, type Tone } from './sayfalar.ts';
+import { isLit } from './sema.ts';
 
 export interface Page {
   /** `kitap/` altındaki yol: `bilesenler/button.md` */
@@ -103,7 +104,7 @@ export const pawSymbol = `<svg class="gizli" aria-hidden="true"><symbol id="pati
 
 // ─── Görseller ─────────────────────────────────────────────────────
 
-/** WebP ve SVG'nin doğal boyu: yer baştan ayrılır, sayfa zıplamaz. */
+/** PNG ve SVG'nin doğal boyu: yer baştan ayrılır, sayfa zıplamaz. */
 export function sizeOf(file: string): [number, number] {
   const data = readFileSync(file);
   if (file.endsWith('.svg')) {
@@ -111,11 +112,8 @@ export function sizeOf(file: string): [number, number] {
     if (!box) throw new Error(`${file}: viewBox yok`);
     return [Math.round(Number(box[1])), Math.round(Number(box[2]))];
   }
-  const kind = data.toString('latin1', 12, 16);
-  const [width, height] =
-    kind === 'VP8X' ? [data.readUIntLE(24, 3) + 1, data.readUIntLE(27, 3) + 1] : kind === 'VP8L' ? [(data.readUInt32LE(21) & 0x3fff) + 1, ((data.readUInt32LE(21) >> 14) & 0x3fff) + 1] : [data.readUInt16LE(26) & 0x3fff, data.readUInt16LE(28) & 0x3fff];
   // Görseller iki kat yoğunlukta çekilir.
-  return [Math.round(width / 2), Math.round(height / 2)];
+  return [Math.round(data.readUInt32BE(16) / 2), Math.round(data.readUInt32BE(20) / 2)];
 }
 export interface Context {
   page: Page;
@@ -127,15 +125,18 @@ export const resolve = (from: string, to: string) => decodeURIComponent(new URL(
 const assetOf = ({ page }: Context, source: string) => resolve(page.path, source).replace(/^\.gitbook\/assets\//, '');
 /** Çalışırken henüz çekilmemiş görseller. Yayın derlemesinde boş kalmak zorundadır: eksik görsel derlemeyi durdurur. */
 export const missingPictures = { allowed: false, paths: new Set<string>() };
-const image = (up: string, path: string, alt: string, extra = '') => {
+const boxOf = (path: string): [number, number] => {
   const lost = missingPictures.allowed && !existsSync(assets + path);
   if (lost) missingPictures.paths.add(path);
-  const [width, height] = lost ? [640, 360] : sizeOf(assets + path);
+  return lost ? [640, 360] : sizeOf(assets + path);
+};
+const image = (up: string, path: string, alt: string, extra = '') => {
+  const [width, height] = boxOf(path);
   return `<img src="${up}gorsel/${path}" alt="${alt}" width="${width}" height="${height}" loading="lazy" decoding="async"${extra}>`;
 };
 /** Koyu hâli varsa ikisi de yazılır; görünmeyen inmez. */
-export function pair(up: string, path: string, alt: string, dark = path.replace(/\.webp$/, '-koyu.webp')): string {
-  return path.endsWith('.webp') && existsSync(assets + dark) ? image(up, path, alt, ' class="acik"') + image(up, dark, alt, ' class="koyu"') : image(up, path, alt);
+export function pair(up: string, path: string, alt: string, dark = path.replace(/\.png$/, '-koyu.png')): string {
+  return path.endsWith('.png') && existsSync(assets + dark) ? image(up, path, alt, ' class="acik"') + image(up, dark, alt, ' class="koyu"') : image(up, path, alt);
 }
 let drawn = 0;
 export const restart = () => {
@@ -185,6 +186,14 @@ let marks: Marks = new Map();
 export const setMarks = (next: Marks) => {
   marks = next;
 };
+/** Bileşen kapağında parçanın çevresindeki pay. Site payı keser, parçalar kendi oranlarıyla yan yana dizilir. */
+const edge = 24;
+function piece(up: string, path: string): string {
+  const [width, height] = boxOf(path);
+  const inner = width - 2 * edge;
+  return `<span style="--oran:${(inner / (height - 2 * edge)).toFixed(3)};--pay:${((100 * edge) / inner).toFixed(2)}%">${pair(up, path, '')}</span>`;
+}
+const lit = (tone: Tone) => (isLit(tone) ? ' data-lit' : '');
 function cards(html: string, context: Context): string {
   const rows = [...html.matchAll(/<tr><td>(.*?)<\/td><td>(.*?)<\/td><td><a href="([^"]+)">.*?<\/a><\/td><td>((?:<a href="[^"]+">.*?<\/a>)*)<\/td><\/tr>/gs)];
   if (rows.length === 0) throw new Error(`${context.page.path}: kart tablosu okunamadı`);
@@ -194,8 +203,10 @@ function cards(html: string, context: Context): string {
     const paths = [...covers!.matchAll(/<a href="([^"]+)"/g)].map(([, file]) => assetOf(context, file!));
     const path = paths[0] ?? '';
     const kind = !path ? 'yazi' : path.startsWith('sema/kapak/') ? 'yuzey' : 'resim';
-    const picture = kind === 'yuzey' ? `<span class="kart__isaret" data-ton="${page.tone}"${page.tone === 'passport' ? '' : ' data-theme="light"'}>${icon(marks.get(path.slice(11, -4)) ?? 'paw')}</span>${paw}` : kind === 'resim' ? `<span class="kart__resim">${path.startsWith('sema/') ? still(path.replace('.svg', '-dar.svg')) : paths.length > 1 ? paths.map((file) => `<span>${pair(context.up, file, '')}</span>`).join('') : pair(context.up, path, '')}</span>` : '';
-    return `<li><a class="kart" data-tur="${kind}" data-ton="${page.tone}" href="${context.up}${page.slug || './'}">${picture}<span class="kart__yazi"><strong>${title!.replace(/<\/?strong>/g, '')}</strong><span>${text}</span></span></a></li>`;
+    const picture = kind === 'yuzey' ? `<span class="kart__isaret" data-ton="${page.tone}"${page.tone === 'passport' ? '' : ' data-theme="light"'}>${icon(marks.get(path.slice(11, -4)) ?? 'paw')}</span>${paw}` : kind === 'resim' ? `<span class="kart__resim">${path.startsWith('sema/') ? still(path.replace('.svg', '-dar.svg')) : paths.length > 1 ? paths.map((file) => piece(context.up, file)).join('') : pair(context.up, path, '')}</span>` : '';
+    // Kendi zemini renkli olan kart: iç sayfada pati izli, kapakta görüntülü olan. Ötekiler sayfanın temasındadır.
+    const colored = kind === 'yuzey' || (kind === 'resim' && context.page.slug === '');
+    return `<li><a class="kart" data-tur="${kind}" data-ton="${page.tone}"${colored ? lit(page.tone) : ''} href="${context.up}${page.slug || './'}">${picture}<span class="kart__yazi"><strong>${title!.replace(/<\/?strong>/g, '')}</strong><span>${text}</span></span></a></li>`;
   });
   return `<ul class="kartlar">${items.join('')}</ul>`;
 }
@@ -294,7 +305,7 @@ export function render(page: Page, pages: Map<string, Page>, up: string): Render
     })
     .replace(/<table data-view="cards">[\s\S]*?<\/table>/g, (html) => cards(html, context))
     .replace(/<figure>[\s\S]*?<\/figure>/g, (html) => figure(html, context))
-    .replace(/(?:<p>)?((?:\s*<img src="[^"]+" alt="[^"]*" data-size="line">)+)(?:\s*<\/p>)?/g, (_, images: string) => `<ul class="galeri">${[...images.matchAll(/<img src="([^"]+)" alt="([^"]*)"/g)].map(([, src, alt]) => `<li>${image(up, assetOf(context, src!), alt!)}</li>`).join('')}</ul>`);
+    .replace(/(?:<p>)?((?:\s*<img src="[^"]+" alt="[^"]*" data-size="line">)+)(?:\s*<\/p>)?/g, (_, images: string) => `<ul class="galeri">${[...images.matchAll(/<img src="([^"]+)" alt="([^"]*)"/g)].map(([, src, alt]) => `<li data-lit>${image(up, assetOf(context, src!), alt!)}</li>`).join('')}</ul>`);
 
   const inner = (children: Node[]) => children.map(node).join('');
   const node = (item: Node): string => {
@@ -303,7 +314,7 @@ export function render(page: Page, pages: Map<string, Page>, up: string): Render
     switch (tag) {
       case 'hint': {
         const kind = attributes.style ?? 'info';
-        return `<aside class="not" data-tur="${kind}">${icon({ info: 'info', success: 'check-circle', warning: 'lightbulb', danger: 'close-circle' }[kind] ?? 'info')}<div>${inner(children)}</div></aside>`;
+        return `<aside class="not" data-tur="${kind}"${kind === 'success' || kind === 'warning' ? ' data-lit' : ''}>${icon({ info: 'info', success: 'check-circle', warning: 'lightbulb', danger: 'close-circle' }[kind] ?? 'info')}<div>${inner(children)}</div></aside>`;
       }
       case 'columns': {
         const parts = children.filter((child): child is Block => typeof child !== 'string');
@@ -321,7 +332,7 @@ export function render(page: Page, pages: Map<string, Page>, up: string): Render
         return raw(item).replace(/^\s*```(\w*)\n([\s\S]*?)\n```\s*$/, (_, lang: string, code: string) => codeBox(code, lang, attributes.title));
       case 'content-ref': {
         const target = pageAt(context, attributes.url!);
-        return `<a class="git" data-ton="${target.tone}" href="${up}${target.slug || './'}"><span><strong>${target.title}</strong><span>${target.description}</span></span>${icon('arrow-right')}</a>`;
+        return `<a class="git" data-ton="${target.tone}"${lit(target.tone)} href="${up}${target.slug || './'}"><span><strong>${target.title}</strong><span>${target.description}</span></span>${icon('arrow-right')}</a>`;
       }
       case 'embed':
         return live(attributes.url!, '');
@@ -355,7 +366,7 @@ export function render(page: Page, pages: Map<string, Page>, up: string): Render
     const story = new URL(url).searchParams.get('id')!;
     const native = url.includes('/native/');
     // Telefon kapağıyla aynı olan kapak saklanmaz, onun yerine telefon kapağı durur.
-    const shot = (ending: string) => pair(up, `kapak/${story}${existsSync(`${assets}kapak/${story}${ending}.webp`) ? ending : '-dar'}.webp`, '');
+    const shot = (ending: string) => pair(up, `kapak/${story}${existsSync(`${assets}kapak/${story}${ending}.png`) ? ending : '-dar'}.png`, '');
     const picture = native ? shot('-native') : `<span class="genis">${shot('')}</span><span class="dar">${shot('-dar')}</span>`;
     return `<div class="canli" data-adres="${href.replaceAll('&', '&amp;')}" data-ad="${attribute(page.title)}${platform ? `, ${platform}` : ''}"${native ? ' data-telefon' : ''}><a class="canli__kapak" href="${href.replaceAll('&', '&amp;')}"><span class="canli__resim">${picture}</span><span class="canli__ac">${icon('play')} Canlı aç</span></a></div>`;
   };

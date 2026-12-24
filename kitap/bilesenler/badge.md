@@ -67,7 +67,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/badge/say-it-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/badge/say-it-yap.webp" alt="Yap: Kelime durumu söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/badge/say-it-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/badge/say-it-yap.png" alt="Yap: Kelime durumu söylüyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Kelime durumu söylüyor.
@@ -77,7 +77,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/badge/say-it-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/badge/say-it-yapma.webp" alt="Yapma: Yeşil zemin bittiğini anlatsın diye bekleniyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/badge/say-it-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/badge/say-it-yapma.png" alt="Yapma: Yeşil zemin bittiğini anlatsın diye bekleniyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Yeşil zemin bittiğini anlatsın diye bekleniyor.
@@ -91,7 +91,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/badge/one-strong-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/badge/one-strong-yap.webp" alt="Yap: Yalnızca yeni olan dolu renkte."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/badge/one-strong-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/badge/one-strong-yap.png" alt="Yap: Yalnızca yeni olan dolu renkte."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Yalnızca yeni olan dolu renkte.
@@ -101,7 +101,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/badge/one-strong-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/badge/one-strong-yapma.webp" alt="Yapma: Üç etiket birden dolu renkte."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/badge/one-strong-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/badge/one-strong-yapma.png" alt="Yapma: Üç etiket birden dolu renkte."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Üç etiket birden dolu renkte.
@@ -115,7 +115,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/badge/two-words-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/badge/two-words-yap.webp" alt="Yap: Etiket iki kelime, açıklama altında."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/badge/two-words-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/badge/two-words-yap.png" alt="Yap: Etiket iki kelime, açıklama altında."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Etiket iki kelime, açıklama altında.
@@ -125,7 +125,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/badge/two-words-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/badge/two-words-yapma.webp" alt="Yapma: Etiketin içinde bir cümle var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/badge/two-words-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/badge/two-words-yapma.png" alt="Yapma: Etiketin içinde bir cümle var."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Etiketin içinde bir cümle var.
@@ -139,7 +139,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/badge/kind-status-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/badge/kind-status-yap.webp" alt="Yap: Yarım kalan iş &quot;Not yet&quot; diyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/badge/kind-status-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/badge/kind-status-yap.png" alt="Yap: Yarım kalan iş &quot;Not yet&quot; diyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Yarım kalan iş "Not yet" diyor.
@@ -149,7 +149,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/badge/kind-status-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/badge/kind-status-yapma.webp" alt="Yapma: Yarım kalan iş uyarı gibi duruyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/badge/kind-status-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/badge/kind-status-yapma.png" alt="Yapma: Yarım kalan iş uyarı gibi duruyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Yarım kalan iş uyarı gibi duruyor.
@@ -165,7 +165,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/badge/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/badge/parcalar.webp" alt="Badge bileşeninin numaralı parçaları: 1 Zemin, 2 İkon, 3 Yazı"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/badge/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/badge/parcalar.png" alt="Badge bileşeninin numaralı parçaları: 1 Zemin, 2 İkon, 3 Yazı"></picture></figure>
 
 {% endcolumn %}
 
@@ -373,11 +373,11 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `badge.strong.secondary.fill` | açık `#d7cbf7`, koyu `#6b529b` | `fill.secondary.pressed` |
 | `badge.strong.secondary.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-secondary` |
 | `badge.subtle.accent.border` | `#ffd966` | `fill.accent.default` |
-| `badge.subtle.accent.fill` | açık `#ffecb3`, koyu `#4f390f` | `tone.sun.surface` |
+| `badge.subtle.accent.fill` | açık `#ffecb3`, koyu `#2f1d52` | `tone.sun.surface` |
 | `badge.subtle.accent.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
 | `badge.subtle.correct.border` | `#57b269` | `fill.correct.default` |
-| `badge.subtle.correct.fill` | açık `#c8f0d0`, koyu `#194829` | `fill.correct.subtle` |
-| `badge.subtle.correct.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-correct-subtle` |
+| `badge.subtle.correct.fill` | `#c8f0d0` | `fill.correct.subtle` |
+| `badge.subtle.correct.text` | `#3a2462` | `text.on-correct-subtle` |
 | `badge.subtle.critical.border` | açık `#3a2462`, koyu `#f7f5ff` | `border.critical` |
 | `badge.subtle.critical.fill` | açık `#efe8fb`, koyu `#4a3175` | `fill.critical.subtle` |
 | `badge.subtle.critical.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-critical-subtle` |
@@ -388,8 +388,8 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `badge.subtle.neutral.fill` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
 | `badge.subtle.neutral.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-neutral` |
 | `badge.subtle.not-yet.border` | `#ffd966` | `fill.not-yet.default` |
-| `badge.subtle.not-yet.fill` | açık `#ffecb3`, koyu `#4f390f` | `fill.not-yet.subtle` |
-| `badge.subtle.not-yet.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-not-yet-subtle` |
+| `badge.subtle.not-yet.fill` | `#ffecb3` | `fill.not-yet.subtle` |
+| `badge.subtle.not-yet.text` | `#3a2462` | `text.on-not-yet-subtle` |
 | `badge.subtle.primary.border` | açık `#d7cbf7`, koyu `#6b529b` | `fill.secondary.pressed` |
 | `badge.subtle.primary.fill` | açık `#e3ddfc`, koyu `#4a3175` | `fill.primary.subtle` |
 | `badge.subtle.primary.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-primary-subtle` |

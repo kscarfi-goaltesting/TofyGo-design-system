@@ -445,7 +445,7 @@ Surfaces:
 | `surface.sunken` | `#efe8fb` | `#241640` | A sunken area inside a card |
 | `surface.selected` | `#efe8fb` | `#4a3175` | Selected row or option |
 | `surface.overlay` | `#ffffff` | `#3a2462` | Dialog, Sheet, Popover, Toast |
-| `surface.paper` | `#fff4e0` | `#4e353d` | Passport page and speech bubble |
+| `surface.paper` | `#fff4e0` | `#3a2462` | Passport page and speech bubble |
 | `surface.inverse` | `#3a2462` | `#f7f5ff` | Inverse background: Tooltip |
 | `surface.media` | `#241640` | `#241640` | Behind a video |
 | `scrim` | `#241640a3` | `#241640cc` | The cover behind an overlay |
@@ -477,9 +477,9 @@ Fills:
 | `fill.accent.default` | `#ffd966` | `#ffd966` | Accent button, only on passport and night surfaces |
 | `fill.neutral.default` | `#efe8fb` | `#4a3175` | Badge, chip and icon button background |
 | `fill.correct.default` | `#57b269` | `#57b269` | Correct answer and confirmation |
-| `fill.correct.subtle` | `#c8f0d0` | `#194829` | Background of the correct option |
+| `fill.correct.subtle` | `#c8f0d0` | `#c8f0d0` | Background of the correct option |
 | `fill.not-yet.default` | `#ffd966` | `#ffd966` | Not yet; at most one area on a screen |
-| `fill.not-yet.subtle` | `#ffecb3` | `#4f390f` | Background of the not-yet option |
+| `fill.not-yet.subtle` | `#ffecb3` | `#ffecb3` | Background of the not-yet option |
 | `fill.info.default` | `#8350da` | `#b596e9` | Information |
 | `fill.critical.default` | `#3a2462` | `#f7f5ff` | Delete; adult screens only, with a trash icon and a verb |
 | `fill.disabled` | `#efe8fb` | `#3a2462` | Disabled control |
@@ -512,10 +512,10 @@ Brand surfaces, used through `<Surface tone="…">` and `<SafeAreaScreen tone="�
 | `morning` | `#f7f5ff` | `#241640` | Brand surface, very light |
 | `lilac` | `#e3ddfc` | `#2f1d52` | Loading screen |
 | `dusk` | `#b596e9` | `#4a3175` | Welcome screen |
-| `paper` | `#fff4e0` | `#4e353d` | Passport and empty screen |
-| `sun` | `#ffecb3` | `#4f390f` | Parent gate and offline screen |
-| `mint` | `#c8f0d0` | `#194829` | Green surface |
-| `coral` | `#ffd4cc` | `#5f2840` | Coral surface; decoration, never an error |
+| `paper` | `#fff4e0` | `#2f1d52` | Passport and empty screen |
+| `sun` | `#ffecb3` | `#2f1d52` | Parent gate and offline screen |
+| `mint` | `#c8f0d0` | `#2f1d52` | Green surface |
+| `coral` | `#ffd4cc` | `#2f1d52` | Coral surface; decoration, never an error |
 | `passport` | `#8350da` | `#7345c4` | Journey screen; parts inside it use dark mode |
 | `night` | `#3a2462` | `#3a2462` | First stamp and end of the day; parts inside it use dark mode |
 | `street-light` | `#ffd966` | `#ffd966` | The one highlighted area; parts inside it use light mode |
@@ -2671,6 +2671,7 @@ Also takes: testID, className, id, ref, style.
 - Pay bir kez bırakılır: İçerideki bileşenler bırakılmış payı sıfır görür. Bırakılmayan kenarı kendileri öğrenir.
 - Şehir penceresi: `paw` ile birlikte `city` verilince dev izin parmaklarından şehirler görünür. İçeriğin yarım bıraktığı ekrana dersin şehrini getirir.
 - Alt parça: `footer` ekranın kenarına kadar uzanır ve güvenli payını kendi bırakır. `NavigationBar` bunu yapar.
+- İki alt çubuk: Ana buton menünün üstünde duracaksa `footer` içine önce `ActionBar`, sonra `NavigationBar` yazılır. Alt alta durur, içerik kayarken yerlerinde kalırlar.
 - Kaydırma: Telefonda `scroll` verilince içerik kayar, alt parça yerinde durur. Web’de sayfa zaten kayar.
 - Alttan çubuk gelince: Telefonda içerik kısalır. Basılan yer dışarıda kalacaksa ekran onu çubuğun üstüne kaydırır.
 - Geniş ekran: İçerik 680 pikselde durur ve ortalanır. Tablolu yetişkin ekranına `width="wide"` verilir, sınır 1280 olur.
@@ -2759,12 +2760,12 @@ Related: Card, Celebration, DayDone, EmptyState
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
 | children (required) | `ReactNode` |  | İçerik. |
-| tone | `'morning' \| 'lilac' \| 'dusk' \| 'paper' \| 'sun' \| 'mint' \| 'coral' \| 'passport' \| 'night' \| 'street-light'` | `'morning'` | `passport` ve `night` içindeki her bileşen kendiliğinden koyu moda geçer. |
+| tone | `'morning' \| 'lilac' \| 'dusk' \| 'paper' \| 'sun' \| 'mint' \| 'coral' \| 'passport' \| 'night' \| 'street-light'` | `'morning'` | `passport` ve `night` içindeki her bileşen kendiliğinden koyu moda geçer. `paper`, `sun`, `mint` ve `coral` kart koyu temada da ışıklı kalır. |
 | paw | `'none' \| 'top-left' \| 'top-right' \| 'bottom-left' \| 'bottom-right'` | `'none'` | Dev izin taştığı köşe. Yüzeyde tek iz olur, metnin altına gelmez. |
 | city | `'cairo' \| 'istanbul' \| 'lisbon' \| 'london' \| 'new-york' \| 'rio' \| 'seoul' \| 'tokyo'` |  | Dev izin parmakları pencere olur: bir günün dört şehri. Verilen şehir kendi saatinin parmağındadır. Tam ekranda, `paw` ile birlikte verilir. |
 | padding | `'none' \| 'md' \| 'lg'` | `'lg'` | İç boşluk. |
 | rounded | `boolean` |  | Kart gibi yuvarlak köşe. Tam ekran yüzeyde kapalıdır. |
-| fill | `boolean` |  | Bulunduğu alanın bütün yüksekliğini kaplar. |
+| fill | `boolean` |  | Bulunduğu alanın bütün yüksekliğini kaplar. Tam ekran zemin koyu temada gecedir. |
 
 Also takes: testID, className, id, ref, style.
 
@@ -2780,6 +2781,8 @@ Also takes: testID, className, id, ref, style.
 - Dar kap: İz kısa kenara göre ölçülür. Dar telefonda da en az iki parmağı görünür.
 - Şehir penceresi: `city` verilince izin parmaklarından bir günün dört şehri görünür. Verilen şehir kendi saatinin parmağındadır. İz en az 480 pikseldir, bu yüzden yalnızca tam ekranda kullanılır.
 - Koyu ve açık yüzey: `passport` ve `night` içindeki her bileşen koyu moda, `street-light` içindeki açık moda geçer.
+- Koyu temada kart: `paper`, `sun`, `mint` ve `coral` kart ışıklı kalır: zemini, yazısı ve butonu açık temanındır. Karartılmış sarı ve yeşil çamura döner.
+- Koyu temada tam ekran: Aynı ton `fill` ile bütün ekranı kaplayınca geceye döner. Geniş ve parlak alan gözü yorar.
 - Passport üstünde ana buton: Zeminin tersine, beyaza yakın bir renge geçer. Lila buton mor zeminde kapalı gibi durur, zemine kontrastı 2,11 kalırdı.
 - İç içe: En yakın yüzey kazanır. Koyu yüzeyin içindeki açık yüzey yine açıktır.
 - Aynı tonun içinde: Kart görünmezdi, yalnızca girintisi kalırdı. Bu yüzden zemini, köşesi, iç boşluğu ve izi çizilmez. Araya Card girerse kart yine çizilir.
@@ -9715,10 +9718,10 @@ Also takes: testID, className, id, ref, style.
 
 ### Behavior
 
-- Dar kap: 600 px altında her satır bir karttır. Başlığı `primary` sütunudur, öbür sütunların adı değerin yanında yazar.
+- Dar kap: 600 px altında her satır bir karttır. Başlığı `primary` sütunudur, öbür sütunların adı değerin yanında yazar. Seçme ve sıralama kartların üstünde tek satırdır.
 - Boylar: Satır 40, 48 ya da 56 px’tir. İçine konan bir Badge satırı uzatmaz.
-- Sıralama: Geniş kapta başlığa basılır. Dar kapta sütun listeden, yön yanındaki butondan seçilir. Satırları uygulama sıralar.
-- Seçme: `selected` verilince kutular gelir. Başka sayfada seçilen satırlar korunur.
+- Sıralama: Geniş kapta başlığa basılır. Dar kapta sütun listeden, yön yanındaki butondan seçilir. Büyük yazıda bu ikisi alt satıra iner. Satırları uygulama sıralar.
+- Seçme: `selected` verilince kutular gelir. Hepsini seçen kutu, satırların kutularıyla aynı sütunda en üsttedir. Başka sayfada seçilen satırlar korunur.
 - Yüklenirken: Satır yoksa dört yer tutucu durur. Satır varsa yenisi gelene kadar yerinde kalır.
 - Boş hâl: Kayıt yoksa `empty` görünür. Verilmezse “No rows yet.” yazar.
 - Uzun metin: Hücredeki yazı alt satıra iner, kesilmez. Tablo yana kaymaz.
@@ -9742,6 +9745,7 @@ Also takes: testID, className, id, ref, style.
 - Enter ya da Boşluk: Sütunu sıralar. Yeniden basınca ters çevirir.
 - Boşluk: Satırı seçer ya da bırakır.
 - Geniş kapta gerçek `table`, dar kapta liste ve ad değer çiftleri çizilir. İkisi de kendi rolüyle okunur.
+- Dar kapta “Sort by” ve “Select all rows” yazmaz, ama ekran okuyucu ikisini de söyler.
 - Native ekran okuyucusu tablo gezinmesi sunmaz: hücreler sırayla okunur.
 
 ### Example
@@ -11172,7 +11176,7 @@ Also takes: testID, className, id, ref, style.
 
 - Boylar: `md` en çok 280 px, `lg` en çok 560 px genişler. Dar kapta ikisi de kabı doldurur.
 - Kaynak: Uygulamanın görseli `source` ile gelir. TofyGo çizimi için `word` ya da `scene` verilir.
-- Oran: Verilmezse 4:3, sahnede 16:9. Kelime çizimi kırpılmaz, beyaz zeminde ortalanır.
+- Oran: Verilmezse 4:3, sahnede 16:9. Kelime çizimi kırpılmaz, lila zeminde ortalanır.
 - Hata hâli: Görsel gelmezse aynı yerde açık lila zemin ve anlatım yazar. Ekran kaymaz, soru cevaplanabilir kalır.
 - Dar kap: Kabını doldurur ve oranını korur. Altındaki cümle alt satıra iner.
 - Uzun metin: Yalnızca `caption` görünür, uzunsa alt satıra iner. Tek cümle yeğlenir.
@@ -11427,6 +11431,7 @@ Also takes: testID, className, id, ref, style.
 - Dokununca: Renk 100 ms içinde değişir, sonra işaret gelir. Şık, çizimi ve yazısı yerinden oynamaz.
 - Sonucun yeri: Alt alta dizilen şıkta satırın sağ ucundadır. Izgaradaki şıkta öbür kartlardaki gibi sağ üst köşeye basılır.
 - Uzun yazı: İkinci satıra iner, kutu uzar. Sonuç kelimesi yazının üstüne binmez.
+- Koyu tema: Bekleyen şık koyudur. Sonuçlanan şıkkın ışığı yanar: zemini açık yeşil ya da açık sarı, yazısı koyu olur.
 - Denenmiş şık: Bir daha seçilmez ama okunur. Öbür şıklar açık kalır.
 - Boylar: `lg` 56 px, `xl` 64 px. İkisi de çocuk parmağı içindir.
 - Dar kap: Kabını doldurur. Sonuç kelimesi sığmazsa yazının altına iner, ikon yerinde kalır.
@@ -11924,6 +11929,7 @@ Related: PawProgress, ProgressBar, Stepper
 | total (required) | `number` |  | Görevdeki soru sayısı. |
 | label | `string` |  | Verilmezse "Questions" okunur. |
 | lessonId | `string \| number` |  | Yeni göreve geçince değişir; çubuk baştan başlar. |
+| onClose | `() => void` |  | Verilirse çubuğun solunda kapatma butonu çıkar: soru ekranından buradan çıkılır. |
 
 Also takes: testID, className, id, ref, style.
 
@@ -11938,6 +11944,7 @@ Also takes: testID, className, id, ref, style.
 - Geri gitmez: Daha küçük bir `value` gelirse çubuk olduğu yerde kalır.
 - Pati izleri: On soruya kadar her biten soru bir iz bırakır. Daha uzun görevde izler sıkışır; o zaman çubuk çentiklere bölünür.
 - Yeni ders: `lessonId` değişince çubuk baştan başlar.
+- Kenar hizası: Çarpı, altındaki içeriğin sol kenarıyla aynı dikey çizgidedir. Basılı tonu kenara taşar.
 - Dar kap: Çubuk kısalır, sayı tam görünür. İki basamaklı sayı gelince çubuk zıplamaz.
 - Uzun metin: Yoktur: yalnızca sayı yazar. `label` görünmez, ekran okuyucu söyler.
 - Boş hâl: Derse başlarken çubuk boştur ve “0 / 10” yazar.
@@ -11951,7 +11958,10 @@ Also takes: testID, className, id, ref, style.
 
 ### Accessibility
 
+- Screen reader says: "Close, button"
 - Screen reader says: "Questions, 6 of 10, progress bar"
+- Tab: Kapatma butonuna geçer. Çubuk odak almaz.
+- Enter ya da Boşluk: Soru ekranını kapatır.
 - Yan yana duran sayı okuyucuya ikinci kez okunmaz.
 - Her soruda ayrıca duyurulmaz; çocuk istediğinde bakar.
 
@@ -13337,6 +13347,7 @@ Also takes: testID, className, id, ref, style.
 - Boylar: `md` ikon üstte, yazı altta durur; ızgara içindir. `lg` satırı kaplar, yazı solda, çizim sağdadır.
 - Pati izi: Yazının durmadığı köşededir: `md` boyda sağ üstte, `lg` boyda çizimin altında. Yer kalmayınca çizilmez.
 - Dokunulmayan kart: `onPress` ve `href` verilmezse kart sakin zeminde durur, basılmaz ama okunur.
+- Koyu tema: Açık oyunun kartı ışıklı kalır, sırası gelmemiş oyunun kartı geceye karışır. Hangi oyunun oynandığı ilk bakışta görünür.
 - Biten oyun: İşaret alır ve yeniden oynanabilir. Kart darsa ya da yazı büyükse işaretin yalnızca ikonu kalır.
 - Uzun ad: Ad alt satıra iner, kart uzar.
 - Bağlantı: Web’de `href` verilince kart bağlantı olur. Çocuk ekranında uygulama dışına çıkan adres açılmaz.
@@ -15283,7 +15294,7 @@ Also takes: testID, className, id, ref, style.
 ### Behavior
 
 - Boylar: `md` yan yana duran kartlar içindir. `lg` sayfanın ana raporudur, başlığı ve iç boşluğu büyüktür.
-- Dar kap: Buton yapılacak işin altına iner. Kart 480 pikselden genişse yanında durur.
+- Dar kap: Buton yazısını bölmeden cümlenin yanına sığıyorsa orada durur. Sığmıyorsa alt satıra iner.
 - Buton: Sayfada tek rapor kartı varsa butonu ana butondur. Yan yana birkaç kart varsa yalnızca birinde buton olur.
 - Yan yana kartlar: Boyları eşitlenirse yapılacak işler hep en altta, aynı hizada kalır.
 - Yüklenirken: Başlık yazar, içeriğin yerini sabit çizgiler tutar. Yapılacak iş veri gelince görünür.
@@ -15413,14 +15424,14 @@ Also takes: testID, className, id, ref, style.
 ### Behavior
 
 - Ölçek: En büyük sayı bütün yeri kaplar. `max` verilirse çubuklar ona göre uzar.
-- Pati izi: `marks="paw"` her işi bir izle gösterir. Ölçek ondan büyükse ya da sayı kesirliyse satır yine çubukla çizilir.
+- Pati izi: `marks="paw"` her işi bir izle gösterir, sayı son izin hemen yanındadır. Ölçek ondan büyükse ya da sayı kesirliyse satır yine çubukla çizilir.
 - Eşitlik: En büyük sayı iki satırda varsa ikisi de koyu olur.
-- Boş hâl: Satır yoksa “The bars start after the first lesson.” yazar. Sıfır olan satırda ince bir iz kalır.
+- Boş hâl: Satır yoksa “The bars start after the first lesson.” yazar. Sıfır olan satırda çubuk çizilmez, yalnızca 0 yazar.
 - Küçük değer: Sıfırdan büyük en küçük sayının çubuğu 8 px olur. Sıfırla karışmaz.
 - Sıra: Satırlar verildiği sırada çizilir. Çoktan aza sıralamak uygulamanın işidir.
 - Uzun ad: Alt satıra iner, kesilmez. Çubuklar yine aynı yerden başlar ve aynı ölçekte kalır.
 - Boylar: `md` kartın içindir. `lg` çubukları ve aralarını büyütür, sayfanın ana raporunda kullanılır.
-- Dar kap: Çubuklar kapla kısalır, oranları korunur. Sayı bölünmez.
+- Dar kap: Çubuklar kapla kısalır, oranları korunur. Pati izleri birlikte küçülür. Sayı bölünmez.
 - Hata hâli: Yoktur: yalnızca okunur. Sayılar gelemezse çubukların yerine `Alert` konur.
 
 ### Writing
@@ -15436,7 +15447,7 @@ Also takes: testID, className, id, ref, style.
 - Screen reader says: "Reading, 25 min"
 - Web'de gerçek bir tablodur: ekran okuyucu satır satır gezer. Çubuklar ve izler süstür, okunmaz.
 - iOS ve Android'de her satır tek seferde okunur.
-- Gri tonda da ayrılır: en uzun çubuk doludur, kalanı kenarlıdır.
+- Renk tek işaret değildir: çubuğun boyu ve yanındaki sayı aynı şeyi söyler.
 
 ### Example
 
@@ -15661,6 +15672,7 @@ Also takes: testID, className, id, ref, style.
 
 - Ad beceri ve şehirdir, en fazla dört kelime.
 - Sonuç ne yapıldığını söyler. Yüzde, not ve yargı yazılmaz.
+- Bir listedeki sonuçlar bir iki kelimedir, hepsi sağda durur. Ayrıntı satırın açtığı yerde yazar.
 - For the adult, write "8 of 10 words" and not "80%"
 - For the adult, write "Said it twice" and not "Poor speaking"
 
@@ -16549,7 +16561,7 @@ export default function MyScene() {
 
 Cevap anının iki hâli yan yana: doğru ve henüz değil.
 
-Uses: Stack, SafeAreaScreen, IconButton, QuestionHeader, AnswerGroup, FeedbackBar, LessonProgress.
+Uses: Stack, SafeAreaScreen, QuestionHeader, AnswerGroup, FeedbackBar, LessonProgress.
 
 - İki anın ağırlığı eşit: Doğruda konfeti, henüz değilde kırmızı ve titreme yoktur. İkisi de aynı çubukla, aynı yerde olur.
 - Tofy çubuğun arkasından bakar: Tofy şıkların yanında durmaz, cevaptan sonra çubuğun üstünden uzanır. İki cevapta da aynı yerdedir, yalnızca yüzü değişir.
@@ -16559,8 +16571,7 @@ Uses: Stack, SafeAreaScreen, IconButton, QuestionHeader, AnswerGroup, FeedbackBa
 
 ```tsx
 import { useEffect, useEffectEvent } from 'react';
-import { CloseIcon } from '@tofygo/icons';
-import { AnswerGroup, commonTexts, FeedbackBar, IconButton, LessonProgress, QuestionHeader, SafeAreaScreen, Stack, useAnswerFlow, useAtLeast, useAudio, useMessages, type AudioSource, type WordName } from '@tofygo/react';
+import { AnswerGroup, FeedbackBar, LessonProgress, QuestionHeader, SafeAreaScreen, Stack, useAnswerFlow, useAtLeast, useAudio, type AudioSource, type WordName } from '@tofygo/react';
 
 export interface AnswerProps {
   title: string;
@@ -16580,7 +16591,6 @@ export function Answer({ title, audio, options, answer, start, progress, onNext,
   const talk = useAudio(audio);
   const flow = useAnswerFlow({ answer, hasHint: false });
   const tall = useAtLeast('md', 'height');
-  const { close } = useMessages(commonTexts);
   const choose = useEffectEvent(() => start && flow.choose(start));
   useEffect(() => {
     choose();
@@ -16594,12 +16604,7 @@ export function Answer({ title, audio, options, answer, start, progress, onNext,
 
   return (
     <SafeAreaScreen paw="bottom-right" scroll footer={<FeedbackBar kind={flow.feedback} playKey={flow.attempts} onAction={next} />}>
-      <Stack direction="horizontal" gap="sm">
-        <IconButton icon={CloseIcon} label={close} onPress={onClose} />
-        <Stack grow>
-          <LessonProgress value={progress.done + (flow.isFinished ? 1 : 0)} total={progress.total} />
-        </Stack>
-      </Stack>
+      <LessonProgress value={progress.done + (flow.isFinished ? 1 : 0)} total={progress.total} onClose={onClose} />
       <Stack gap="md" grow>
         <QuestionHeader audio={talk}>{title}</QuestionHeader>
         <AnswerGroup label={title} layout="grid" size={tall ? 'xl' : 'lg'} options={options.map((option) => ({ ...option, word: option.value }))} flow={flow} />
@@ -16615,7 +16620,8 @@ Ebeveynin haftalık raporu: çocuk ne yaptı, evde ne yapılabilir.
 
 Uses: Heading, Text, Stack, Card, Image, Grid, SafeAreaScreen, Surface, Chip, SegmentedControl, PageHeader, Sheet, ReportBars, ActivityRow.
 
-- Kıyas yok: Yüzde, sıralama ve düşen ok bulunmaz. Çubuklar yalnızca biten görevleri sayar.
+- Kıyas yok: Yüzde, sıralama ve düşen ok bulunmaz. Pati izleri yalnızca biten görevleri sayar.
+- Kısa sonuç: Satırın sonunda bir iki kelime yazar. Ayrıntısı satıra basınca açılır.
 - Tek işle biter: Raporun sonunda yapılacak tek iş vardır. Ebeveyn uzun bir listeyle baş başa kalmaz.
 - Evde, ekransız: Sarı kart uygulama istemeyen küçük bir iş önerir. Ekrandaki tek vurgu odur.
 - Raporda Tofy yok: Rapor yetişkinle yetişkin gibi konuşur. Ev kartını kelimelerin kendi çizimleri anlatır.
@@ -16634,7 +16640,8 @@ export interface FamilyWeek {
   /** O işin iki çizimi: ebeveyn ne arayacağını okumadan görür. */
   pictures: ImageSource[];
   skills: { id: string; label: string; value: number }[];
-  tasks: { id: string; title: string; time: string; result: string; icon: IconData; words: string[] }[];
+  /** `result` satırın sonunda kısa durur. Söyleyecek daha çok şey varsa `detail` açılan panelde yazar. */
+  tasks: { id: string; title: string; time: string; result: string; detail?: string; icon: IconData; words: string[] }[];
 }
 
 export interface FamilyReportProps {
@@ -16691,7 +16698,7 @@ export function FamilyReport({ name, weeks }: FamilyReportProps) {
         </Stack>
         {/* Rapor tek işle biter. Raporda Tofy durmaz (karar 0011); kartı çizimler ve iz taşır. */}
         <Stack grow>
-          <Surface tone="sun" paw="bottom-right" padding="lg" rounded>
+          <Surface tone="sun" paw="bottom-right" padding="md" rounded>
             <Stack gap="md">
               <Stack gap="xs">
                 <Heading level={2} size="title">
@@ -16708,7 +16715,7 @@ export function FamilyReport({ name, weeks }: FamilyReportProps) {
           </Surface>
         </Stack>
       </Stack>
-      <Sheet open={isOpen} onOpenChange={setOpen} title={task?.title ?? ''} description={task && `${task.time}. ${task.result}.`}>
+      <Sheet open={isOpen} onOpenChange={setOpen} title={task?.title ?? ''} description={task && `${task.time}. ${task.detail ?? task.result}.`}>
         <Stack gap="sm">
           <Text strong>New words in this task</Text>
           <Stack direction="horizontal" gap="xs" wrap>
@@ -16900,7 +16907,7 @@ function Moment({ wide, title, art, note, action }: { wide: boolean; title: stri
 
 Bir görevin soruları: dinle, seç, gerekirse ipucu al, sürdür.
 
-Uses: Stack, SafeAreaScreen, IconButton, QuestionHeader, AnswerGroup, FeedbackBar, HintButton, LessonProgress, Celebration, ScreenTransition.
+Uses: Stack, SafeAreaScreen, QuestionHeader, AnswerGroup, FeedbackBar, HintButton, LessonProgress, Celebration, ScreenTransition.
 
 - Bekleyen ekran sakindir: Cevap verilmeden önce Tofy görünmez, hiçbir şey kıpırdamaz. Tofy yalnızca geri bildirim çubuğunda ve ipucunda durur.
 - Dersin şehri pencerede: Dev izin parmaklarından bir günün dört şehri görünür, dersin şehri aralarındadır. Pencere kıpırdamaz ve cevabı ele vermez.
@@ -16913,8 +16920,7 @@ Uses: Stack, SafeAreaScreen, IconButton, QuestionHeader, AnswerGroup, FeedbackBa
 
 ```tsx
 import { useState } from 'react';
-import { CloseIcon } from '@tofygo/icons';
-import { AnswerGroup, Celebration, commonTexts, FeedbackBar, HintButton, IconButton, LessonProgress, QuestionHeader, SafeAreaScreen, ScreenTransition, Stack, useAnswerFlow, useAtLeast, useAudio, useMessages, type AudioSource, type CityName } from '@tofygo/react';
+import { AnswerGroup, Celebration, FeedbackBar, HintButton, LessonProgress, QuestionHeader, SafeAreaScreen, ScreenTransition, Stack, useAnswerFlow, useAtLeast, useAudio, type AudioSource, type CityName } from '@tofygo/react';
 
 export interface TalkQuestion {
   id: string;
@@ -16940,8 +16946,6 @@ export function Question({ questions, city, onClose }: QuestionProps) {
   const [firstTries, setFirstTries] = useState(0);
   // Yer varken şıklar büyür ve dev izin parmakları pencere olur. Yatay telefonda iz düz kalır.
   const tall = useAtLeast('md', 'height');
-  // Hazır sözler sağlayıcının dilinde gelir.
-  const { close } = useMessages(commonTexts);
   const question = questions[Math.min(index, questions.length - 1)]!;
   const talk = useAudio(question.audio);
   const flow = useAnswerFlow({
@@ -16967,12 +16971,7 @@ export function Question({ questions, city, onClose }: QuestionProps) {
 
   return (
     <SafeAreaScreen paw="bottom-right" city={tall && !hinting ? city : undefined} scroll footer={<FeedbackBar kind={flow.feedback} playKey={flow.attempts} onAction={next} />}>
-      <Stack direction="horizontal" gap="sm">
-        <IconButton icon={CloseIcon} label={close} onPress={onClose} />
-        <Stack grow>
-          <LessonProgress value={index + (flow.isFinished ? 1 : 0)} total={questions.length} />
-        </Stack>
-      </Stack>
+      <LessonProgress value={index + (flow.isFinished ? 1 : 0)} total={questions.length} onClose={onClose} />
       <ScreenTransition screenKey={question.id}>
         <Stack gap="md" grow>
           <QuestionHeader audio={talk} position={`Question ${index + 1} of ${questions.length}`}>
@@ -16991,17 +16990,17 @@ export function Question({ questions, city, onClose }: QuestionProps) {
 
 Öğretmenin paneli: sınıf listesi, sınıfın ortak ihtiyacı ve görev verme.
 
-Uses: Heading, Text, Stack, Card, Grid, SafeAreaScreen, Surface, Logo, Button, Select, NavigationBar, PageHeader, SideNavigation, Dialog, ListItem, Table, ReportCard, ReportBars.
+Uses: Heading, Text, Stack, Card, Grid, SafeAreaScreen, Surface, Logo, Button, Select, NavigationBar, PageHeader, SideNavigation, ActionBar, Dialog, ListItem, Table, ReportCard, ReportBars.
 
 - Yalnızca ada göre dizilir: Puan sütunu ve puana göre sıralama yoktur. Çocuklar birbiriyle karşılaştırılmaz.
-- Buton ne yapacağını söyler: “Give a task to 3 children” kimi etkileyeceğini açıkça yazar.
+- Buton ne yapacağını söyler: “Give a task to 3 children” kimi etkileyeceğini açıkça yazar. Telefonda ekranın dibinde durur, liste kayarken de görünür.
 - Rapor derse dönüşür: En çok yardım istenen soru türü önce gelir. Altında tek öneri ve tek buton durur.
 - İyi haber de rapordur: Yeşil kart, sınıfta iyi giden şeyi söyler. Rapor yalnızca eksikleri saymaz.
 
 ```tsx
 import { useState } from 'react';
 import { ChartIcon, ClassIcon, PrinterIcon } from '@tofygo/icons';
-import { Button, Card, Dialog, Grid, Heading, List, ListItem, Logo, NavigationBar, PageHeader, ReportBars, ReportCard, SafeAreaScreen, Select, SideNavigation, Stack, Surface, Table, Text, useAtLeast, useToast, type TableColumn, type TableSort } from '@tofygo/react';
+import { ActionBar, Button, Card, Dialog, Grid, Heading, List, ListItem, Logo, NavigationBar, PageHeader, ReportBars, ReportCard, SafeAreaScreen, Select, SideNavigation, Stack, Surface, Table, Text, useAtLeast, useToast, type TableColumn, type TableSort } from '@tofygo/react';
 
 export interface ClassChild {
   id: string;
@@ -17051,6 +17050,8 @@ export function TeacherPanel({ className, subject, children, questionTypes, next
   const count = selected.length || children.length;
   const who = `${count} ${count === 1 ? 'child' : 'children'}`;
   const menu = { items: pages, value: page, onChange: setPage };
+  // Telefonda ekranın dibinde durur: çocuk seçildikçe sayısı değişir, liste kayarken de görünür.
+  const giveTask = <Button size="md" onPress={() => setGiving(true)}>{`Give a task to ${who}`}</Button>;
 
   const give = () => {
     setGiving(false);
@@ -17062,10 +17063,22 @@ export function TeacherPanel({ className, subject, children, questionTypes, next
   return (
     <Stack direction="horizontal" align="stretch" gap="none" grow>
       {wide && <SideNavigation {...menu} header={<Logo size="sm" />} />}
-      <SafeAreaScreen key={page} width="wide" scroll footer={wide ? undefined : <NavigationBar {...menu} />}>
+      <SafeAreaScreen
+        key={page}
+        width="wide"
+        scroll
+        footer={
+          !wide && (
+            <>
+              {page === 'class' && <ActionBar>{giveTask}</ActionBar>}
+              <NavigationBar {...menu} />
+            </>
+          )
+        }
+      >
         {page === 'class' && (
           <>
-            <PageHeader title={className} description={`${children.length} children · ${subject}`} action={<Button size="md" onPress={() => setGiving(true)}>{`Give a task to ${who}`}</Button>} />
+            <PageHeader title={className} description={`${children.length} children · ${subject}`} action={wide && giveTask} />
             <Table
               caption="Children"
               columns={columns}
@@ -17177,8 +17190,8 @@ export function Welcome({ onDone }: WelcomeProps) {
   return (
     <ScreenTransition screenKey={step}>
       {step === 'hello' && (
-        <Scene tone="dusk" title="Hi! I’m Tofy." text="This is your passport." action={{ children: 'Open it', onPress: () => setStep('where') }}>
-          {/* Önce el sallar, sonra pasaportu uzatır. */}
+        <Scene tone="dusk" title="Hi! I’m Tofy." text="I have a passport for you." action={{ children: 'Open it', onPress: () => setStep('where') }}>
+          {/* Önce el sallar, sonra pasaportu uzatır. Söz ikisinde de doğrudur: pasaport henüz görünmüyorken “This is” denmez. */}
           <TofyStage motion="hello" pose="passport" size="xl" />
         </Scene>
       )}
@@ -17289,8 +17302,7 @@ function Scene({ tone, title, text, action, children }: { tone: 'dusk' | 'night'
 - budget.screen: 280 ms. CSS var(--tg-budget-screen), native t.budget.screen. Ekran değişimi
 - budget.task-done: 1900 ms. CSS var(--tg-budget-task-done), native t.budget.taskDone. Görev bitti kutlaması
 - chart.first: light #8350da, dark #b596e9, light-high #633da4, dark-high #d7cbf7. CSS var(--tg-chart-first), native t.chart.first. Rapordaki en uzun çubuk
-- chart.rest: light #b596e9, dark #5b4386, light-high #b596e9, dark-high #5b4386. CSS var(--tg-chart-rest), native t.chart.rest. Kalan çubuklar
-- chart.rest-border: light #8066b4, dark #9c86cc, light-high #4a3175, dark-high #d7cbf7. CSS var(--tg-chart-rest-border), native t.chart.restBorder. Kalan çubukların kenarı: Dusk tek başına 3:1 vermez
+- chart.rest: light #9c86cc, dark #876eba, light-high #8066b4, dark-high #a98ae0. CSS var(--tg-chart-rest), native t.chart.rest. Kalan çubuklar
 - default-size.button: child lg, adult md. not in CSS, native t.defaultSize.button. `size` verilmeyen Button ve IconButton
 - default-size.field: md. not in CSS, native t.defaultSize.field. `size` verilmeyen form alanı
 - default-size.row: child lg, adult md. not in CSS, native t.defaultSize.row. `size` verilmeyen liste satırı
@@ -17319,7 +17331,7 @@ function Scene({ tone, title, text, action, children }: { tone: 'dusk' | 'night'
 - fill.accent.pressed: #f5c94a. CSS var(--tg-fill-accent-pressed), native t.fill.accent.pressed. Basılı vurgu butonu
 - fill.correct.default: light #57b269, dark #57b269, light-high #c8f0d0, dark-high #c8f0d0. CSS var(--tg-fill-correct-default), native t.fill.correct.default. Doğru cevap ve onay
 - fill.correct.strong: light #2f6b3b, dark #c8f0d0, light-high #1d502e, dark-high #c8f0d0. CSS var(--tg-fill-correct-strong), native t.fill.correct.strong. Doğru işaretlenen kutu ve yuvarlak
-- fill.correct.subtle: light #c8f0d0, dark #194829, light-high #c8f0d0, dark-high #194829. CSS var(--tg-fill-correct-subtle), native t.fill.correct.subtle. Doğru şıkkın zemini. Koyu modda renklenmez
+- fill.correct.subtle: #c8f0d0. CSS var(--tg-fill-correct-subtle), native t.fill.correct.subtle. Doğru şıkkın zemini. Her temada açıktır, yazısı Night Train
 - fill.critical.default: light #3a2462, dark #f7f5ff, light-high #3a2462, dark-high #f7f5ff. CSS var(--tg-fill-critical-default), native t.fill.critical.default. Silme. Yalnızca adult, çöp kutusu ikonu ve fiille
 - fill.critical.pressed: light #241640, dark #d7cbf7, light-high #241640, dark-high #d7cbf7. CSS var(--tg-fill-critical-pressed), native t.fill.critical.pressed. Basılı silme butonu
 - fill.critical.subtle: light #efe8fb, dark #4a3175, light-high #efe8fb, dark-high #4a3175. CSS var(--tg-fill-critical-subtle), native t.fill.critical.subtle. Silme etiketinin sakin zemini
@@ -17334,7 +17346,7 @@ function Scene({ tone, title, text, action, children }: { tone: 'dusk' | 'night'
 - fill.neutral.strong: light #5f5180, dark #d7cbf7, light-high #4a3175, dark-high #e3ddfc. CSS var(--tg-fill-neutral-strong), native t.fill.neutral.strong. Koyu nötr etiket
 - fill.not-yet.default: #ffd966. CSS var(--tg-fill-not-yet-default), native t.fill.notYet.default. Henüz değil. Ekranda en fazla bir alan
 - fill.not-yet.strong: light #765e04, dark #ffecb3, light-high #594112, dark-high #ffecb3. CSS var(--tg-fill-not-yet-strong), native t.fill.notYet.strong. "Henüz değil" için koyu dolgu. Uygulamanın kendi parçası için
-- fill.not-yet.subtle: light #ffecb3, dark #4f390f, light-high #ffecb3, dark-high #4f390f. CSS var(--tg-fill-not-yet-subtle), native t.fill.notYet.subtle. Henüz değil şıkkının zemini. Koyu modda renklenmez
+- fill.not-yet.subtle: #ffecb3. CSS var(--tg-fill-not-yet-subtle), native t.fill.notYet.subtle. Henüz değil şıkkının zemini. Her temada açıktır, yazısı Night Train
 - fill.primary.default: light #8350da, dark #b596e9, light-high #633da4, dark-high #d7cbf7. CSS var(--tg-fill-primary-default), native t.fill.primary.default. Ana buton. Ekranda bir tane
 - fill.primary.pressed: light #7345c4, dark #a98ae0, light-high #4a3175, dark-high #e3ddfc. CSS var(--tg-fill-primary-pressed), native t.fill.primary.pressed. Basılan ana buton: bir ton koyu
 - fill.primary.strong: light #633da4, dark #d7cbf7, light-high #3a2462, dark-high #e3ddfc. CSS var(--tg-fill-primary-strong), native t.fill.primary.strong. En koyu ana dolgu. Uygulamanın kendi parçası için
@@ -17346,10 +17358,10 @@ function Scene({ tone, title, text, action, children }: { tone: 'dusk' | 'night'
 - fill.secondary.pressed: light #d7cbf7, dark #6b529b, light-high #d7cbf7, dark-high #4a3175. CSS var(--tg-fill-secondary-pressed), native t.fill.secondary.pressed. Basılı ikincil buton ve basılı çip
 - fill.star.empty: light #d7cbf7, dark #5b4386, light-high #d7cbf7, dark-high #5b4386. CSS var(--tg-fill-star-empty), native t.fill.star.empty. Boş yıldız: gri değil, açık lila
 - fill.star.full: light #3a2462, dark #ffd966, light-high #3a2462, dark-high #ffd966. CSS var(--tg-fill-star-full), native t.fill.star.full. Dolu yıldız
-- game.1: light #ffecb3, dark #4f390f, light-high #ffecb3, dark-high #4f390f. CSS var(--tg-game-1), native t.game[1]. Oyun kartı, yalnızca süs
-- game.2: light #c8f0d0, dark #194829, light-high #c8f0d0, dark-high #194829. CSS var(--tg-game-2), native t.game[2]. Oyun kartı, yalnızca süs
-- game.3: light #ffd4cc, dark #5f2840, light-high #ffd4cc, dark-high #5f2840. CSS var(--tg-game-3), native t.game[3]. Oyun kartı, yalnızca süs
-- game.4: light #e3ddfc, dark #5b4386, light-high #e3ddfc, dark-high #5b4386. CSS var(--tg-game-4), native t.game[4]. Oyun kartı, yalnızca süs
+- game.1: light #ffecb3, dark #3a2462, light-high #ffecb3, dark-high #3a2462. CSS var(--tg-game-1), native t.game[1]. Oyun kartı, yalnızca süs
+- game.2: light #c8f0d0, dark #3a2462, light-high #c8f0d0, dark-high #3a2462. CSS var(--tg-game-2), native t.game[2]. Oyun kartı, yalnızca süs
+- game.3: light #ffd4cc, dark #3a2462, light-high #ffd4cc, dark-high #3a2462. CSS var(--tg-game-3), native t.game[3]. Oyun kartı, yalnızca süs
+- game.4: light #e3ddfc, dark #3a2462, light-high #e3ddfc, dark-high #3a2462. CSS var(--tg-game-4), native t.game[4]. Oyun kartı, yalnızca süs
 - haptic.celebrate: notification-success. not in CSS, native t.haptic.celebrate. Görev ya da şehir bitince
 - haptic.correct: notification-success. not in CSS, native t.haptic.correct. Doğru cevapta
 - haptic.not-yet: impact-light. not in CSS, native t.haptic.notYet. Uyarı titreşimi değil: yanlış cevap cezalandırılmaz
@@ -17483,7 +17495,8 @@ function Scene({ tone, title, text, action, children }: { tone: 'dusk' | 'night'
 - surface.lifted: light #ffffff, dark #4a3175, light-high #ffffff, dark-high #4a3175. CSS var(--tg-surface-lifted), native t.surface.lifted. Oyuğun içinde kalkan parça: SegmentedControl'ün seçimi. Her modda oyuktan açık
 - surface.media: #241640. CSS var(--tg-surface-media), native t.surface.media. Videonun arkası
 - surface.overlay: light #ffffff, dark #3a2462, light-high #ffffff, dark-high #3a2462. CSS var(--tg-surface-overlay), native t.surface.overlay. Açılır katman: Dialog, Sheet, Popover, Toast
-- surface.paper: light #fff4e0, dark #4e353d, light-high #fff4e0, dark-high #4e353d. CSS var(--tg-surface-paper), native t.surface.paper. Pasaport sayfası ve konuşma balonu
+- surface.paper: light #fff4e0, dark #3a2462, light-high #fff4e0, dark-high #3a2462. CSS var(--tg-surface-paper), native t.surface.paper. Pasaport sayfası ve konuşma balonu
+- surface.picture: light #d7cbf7, dark #4a3175, light-high #d7cbf7, dark-high #4a3175. CSS var(--tg-surface-picture), native t.surface.picture. Kelime çiziminin arkasındaki leke. Krem kenar beyaz kartta silinmesin diye
 - surface.raised: light #ffffff, dark #3a2462, light-high #ffffff, dark-high #3a2462. CSS var(--tg-surface-raised), native t.surface.raised. Kartın üstünde duran parça: şık, giriş alanı, geri bildirim çubuğu
 - surface.selected: light #efe8fb, dark #4a3175, light-high #efe8fb, dark-high #4a3175. CSS var(--tg-surface-selected), native t.surface.selected. Seçili satır ve şık zemini
 - surface.sunken: light #efe8fb, dark #241640, light-high #efe8fb, dark-high #241640. CSS var(--tg-surface-sunken), native t.surface.sunken. Kartın içindeki çukur zemin, seçilebilir satır alanı
@@ -17494,7 +17507,7 @@ function Scene({ tone, title, text, action, children }: { tone: 'dusk' | 'night'
 - text.on-accent: #3a2462. CSS var(--tg-text-on-accent), native t.text.onAccent. Street Light dolgunun üstünde
 - text.on-correct: #3a2462. CSS var(--tg-text-on-correct), native t.text.onCorrect. City Park üstünde. Beyaz yazılmaz
 - text.on-correct-strong: light #ffffff, dark #3a2462, light-high #ffffff, dark-high #3a2462. CSS var(--tg-text-on-correct-strong), native t.text.onCorrectStrong. Koyu yeşil dolgunun üstünde
-- text.on-correct-subtle: light #3a2462, dark #f7f5ff, light-high #3a2462, dark-high #f7f5ff. CSS var(--tg-text-on-correct-subtle), native t.text.onCorrectSubtle. Açık yeşil zeminde
+- text.on-correct-subtle: #3a2462. CSS var(--tg-text-on-correct-subtle), native t.text.onCorrectSubtle. Açık yeşil zeminde
 - text.on-critical: light #ffffff, dark #3a2462, light-high #ffffff, dark-high #3a2462. CSS var(--tg-text-on-critical), native t.text.onCritical. Silme butonunun üstünde
 - text.on-critical-subtle: light #3a2462, dark #f7f5ff, light-high #3a2462, dark-high #f7f5ff. CSS var(--tg-text-on-critical-subtle), native t.text.onCriticalSubtle. Sakin silme etiketinde
 - text.on-info: light #ffffff, dark #3a2462, light-high #ffffff, dark-high #3a2462. CSS var(--tg-text-on-info), native t.text.onInfo. Bilgi dolgusunun üstünde
@@ -17505,7 +17518,7 @@ function Scene({ tone, title, text, action, children }: { tone: 'dusk' | 'night'
 - text.on-neutral-strong: light #ffffff, dark #3a2462, light-high #ffffff, dark-high #3a2462. CSS var(--tg-text-on-neutral-strong), native t.text.onNeutralStrong. Koyu nötr etikette
 - text.on-not-yet: #3a2462. CSS var(--tg-text-on-not-yet), native t.text.onNotYet. Street Light üstünde. Beyaz yazılmaz
 - text.on-not-yet-strong: light #ffffff, dark #3a2462, light-high #ffffff, dark-high #3a2462. CSS var(--tg-text-on-not-yet-strong), native t.text.onNotYetStrong. Koyu "henüz değil" dolgusunun üstünde. Uygulamanın kendi parçası için
-- text.on-not-yet-subtle: light #3a2462, dark #f7f5ff, light-high #3a2462, dark-high #f7f5ff. CSS var(--tg-text-on-not-yet-subtle), native t.text.onNotYetSubtle. Sarı "henüz değil" zemininde
+- text.on-not-yet-subtle: #3a2462. CSS var(--tg-text-on-not-yet-subtle), native t.text.onNotYetSubtle. Sarı "henüz değil" zemininde
 - text.on-primary: light #ffffff, dark #3a2462, light-high #ffffff, dark-high #3a2462. CSS var(--tg-text-on-primary), native t.text.onPrimary. Ana buton üstünde
 - text.on-primary-subtle: light #3a2462, dark #f7f5ff, light-high #3a2462, dark-high #f7f5ff. CSS var(--tg-text-on-primary-subtle), native t.text.onPrimarySubtle. Açık mor yastığın üstünde
 - text.on-secondary: light #3a2462, dark #f7f5ff, light-high #3a2462, dark-high #f7f5ff. CSS var(--tg-text-on-secondary), native t.text.onSecondary. İkincil butonun ve çipin üstünde
@@ -17513,26 +17526,26 @@ function Scene({ tone, title, text, action, children }: { tone: 'dusk' | 'night'
 - tilt.mark: child 8, adult 0. CSS var(--tg-tilt-mark), native t.tilt.mark. İşaret damga gibi eğik gelir, düz oturur
 - tilt.paw: 16. CSS var(--tg-tilt-paw), native t.tilt.paw. Dev pati izinin duruşu
 - tilt.stamp: 9. CSS var(--tg-tilt-stamp), native t.tilt.stamp. Damganın en çok döndüğü açı, iki yöne
-- tone.coral.paw: light #ffc2b7, dark #6b2f49, light-high #ffc2b7, dark-high #6b2f49. CSS var(--tg-tone-coral-paw), native t.tone.coral.paw. Mercan zeminin dev izi
-- tone.coral.surface: light #ffd4cc, dark #5f2840, light-high #ffd4cc, dark-high #5f2840. CSS var(--tg-tone-coral-surface), native t.tone.coral.surface. Mercan zemin
+- tone.coral.paw: light #ffc2b7, dark #3a2462, light-high #ffc2b7, dark-high #3a2462. CSS var(--tg-tone-coral-paw), native t.tone.coral.paw. Mercan zeminin dev izi
+- tone.coral.surface: light #ffd4cc, dark #2f1d52, light-high #ffd4cc, dark-high #2f1d52. CSS var(--tg-tone-coral-surface), native t.tone.coral.surface. Mercan zemin
 - tone.dusk.paw: light #a98ae0, dark #5b4386, light-high #b596e9, dark-high #5b4386. CSS var(--tg-tone-dusk-paw), native t.tone.dusk.paw. Dusk zeminin dev izi
 - tone.dusk.surface: light #b596e9, dark #4a3175, light-high #d7cbf7, dark-high #4a3175. CSS var(--tg-tone-dusk-surface), native t.tone.dusk.surface. Karşılama ekranı
 - tone.lilac.paw: light #d7cbf7, dark #3a2462, light-high #d7cbf7, dark-high #3a2462. CSS var(--tg-tone-lilac-paw), native t.tone.lilac.paw. Lila zeminin dev izi
 - tone.lilac.surface: light #e3ddfc, dark #2f1d52, light-high #e3ddfc, dark-high #2f1d52. CSS var(--tg-tone-lilac-surface), native t.tone.lilac.surface. Yükleniyor ekranı
-- tone.mint.paw: light #b0e4bb, dark #1d502e, light-high #b0e4bb, dark-high #1d502e. CSS var(--tg-tone-mint-paw), native t.tone.mint.paw. Yeşil zeminin dev izi
-- tone.mint.surface: light #c8f0d0, dark #194829, light-high #c8f0d0, dark-high #194829. CSS var(--tg-tone-mint-surface), native t.tone.mint.surface. Yeşil zemin
+- tone.mint.paw: light #b0e4bb, dark #3a2462, light-high #b0e4bb, dark-high #3a2462. CSS var(--tg-tone-mint-paw), native t.tone.mint.paw. Yeşil zeminin dev izi
+- tone.mint.surface: light #c8f0d0, dark #2f1d52, light-high #c8f0d0, dark-high #2f1d52. CSS var(--tg-tone-mint-surface), native t.tone.mint.surface. Yeşil zemin
 - tone.morning.paw: light #efe8fb, dark #2f1d52, light-high #efe8fb, dark-high #2f1d52. CSS var(--tg-tone-morning-paw), native t.tone.morning.paw. Yüzeyin dev izi: zeminin bir ton yanı
 - tone.morning.surface: light #f7f5ff, dark #241640, light-high #f7f5ff, dark-high #241640. CSS var(--tg-tone-morning-surface), native t.tone.morning.surface. Marka yüzeyi
 - tone.night.paw: #4a3175. CSS var(--tg-tone-night-paw), native t.tone.night.paw. Gece zemininin dev izi
 - tone.night.surface: #3a2462. CSS var(--tg-tone-night-surface), native t.tone.night.surface. İlk damga ve gün bitti ekranı. İçi koyu mod sayılır
-- tone.paper.paw: light #ffe7bf, dark #593d46, light-high #ffe7bf, dark-high #593d46. CSS var(--tg-tone-paper-paw), native t.tone.paper.paw. Pasaport kâğıdının dev izi
-- tone.paper.surface: light #fff4e0, dark #4e353d, light-high #fff4e0, dark-high #4e353d. CSS var(--tg-tone-paper-surface), native t.tone.paper.surface. Pasaport ve boş ekran
+- tone.paper.paw: light #ffe7bf, dark #3a2462, light-high #ffe7bf, dark-high #3a2462. CSS var(--tg-tone-paper-paw), native t.tone.paper.paw. Pasaport kâğıdının dev izi
+- tone.paper.surface: light #fff4e0, dark #2f1d52, light-high #fff4e0, dark-high #2f1d52. CSS var(--tg-tone-paper-surface), native t.tone.paper.surface. Pasaport ve boş ekran
 - tone.passport.paw: light #7345c4, dark #633da4, light-high #4a3175, dark-high #4a3175. CSS var(--tg-tone-passport-paw), native t.tone.passport.paw. Passport zeminin dev izi
 - tone.passport.surface: light #8350da, dark #7345c4, light-high #633da4, dark-high #633da4. CSS var(--tg-tone-passport-surface), native t.tone.passport.surface. Yolculuk ekranı. İçi koyu mod sayılır
 - tone.street-light.paw: #f5c94a. CSS var(--tg-tone-street-light-paw), native t.tone.streetLight.paw. Street Light zeminin dev izi
 - tone.street-light.surface: #ffd966. CSS var(--tg-tone-street-light-surface), native t.tone.streetLight.surface. Tek vurgu alanı. İçi açık mod sayılır
-- tone.sun.paw: light #ffe292, dark #594112, light-high #ffe292, dark-high #594112. CSS var(--tg-tone-sun-paw), native t.tone.sun.paw. Sarı zeminin dev izi
-- tone.sun.surface: light #ffecb3, dark #4f390f, light-high #ffecb3, dark-high #4f390f. CSS var(--tg-tone-sun-surface), native t.tone.sun.surface. Ebeveyn kapısı ve bağlantı yok ekranı
+- tone.sun.paw: light #ffe292, dark #3a2462, light-high #ffe292, dark-high #3a2462. CSS var(--tg-tone-sun-paw), native t.tone.sun.paw. Sarı zeminin dev izi
+- tone.sun.surface: light #ffecb3, dark #2f1d52, light-high #ffecb3, dark-high #2f1d52. CSS var(--tg-tone-sun-surface), native t.tone.sun.surface. Ebeveyn kapısı ve bağlantı yok ekranı
 - type.body: Atkinson Hyperlegible Next 400, 18/1.5. CSS var(--tg-type-body), native t.type.body. Metin
 - type.body-strong: Atkinson Hyperlegible Next 700, 18/1.5. CSS var(--tg-type-body-strong), native t.type.bodyStrong. Metin içinde vurgu
 - type.card.narrow: Baloo 2 700, 22/1.2. CSS var(--tg-type-card-narrow), native t.type.card.narrow. Kart adı

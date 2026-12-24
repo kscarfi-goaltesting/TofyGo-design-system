@@ -68,7 +68,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/alert/next-step-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/alert/next-step-yap.webp" alt="Yap: Ne olduğu ve ne yapılabileceği yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/alert/next-step-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/alert/next-step-yap.png" alt="Yap: Ne olduğu ve ne yapılabileceği yazıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Ne olduğu ve ne yapılabileceği yazıyor.
@@ -78,7 +78,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/alert/next-step-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/alert/next-step-yapma.webp" alt="Yapma: Yalnızca sorun yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/alert/next-step-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/alert/next-step-yapma.png" alt="Yapma: Yalnızca sorun yazıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Yalnızca sorun yazıyor.
@@ -92,7 +92,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/alert/quiet-action-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/alert/quiet-action-yap.webp" alt="Yap: İçindeki eylem sessiz buton."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/alert/quiet-action-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/alert/quiet-action-yap.png" alt="Yap: İçindeki eylem sessiz buton."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** İçindeki eylem sessiz buton.
@@ -102,7 +102,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/alert/quiet-action-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/alert/quiet-action-yapma.webp" alt="Yapma: İçindeki eylem dolu mor buton."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/alert/quiet-action-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/alert/quiet-action-yapma.png" alt="Yapma: İçindeki eylem dolu mor buton."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** İçindeki eylem dolu mor buton.
@@ -116,7 +116,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/alert/one-box-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/alert/one-box-yap.webp" alt="Yap: Aynı konudaki bilgiler tek kutuda."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/alert/one-box-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/alert/one-box-yap.png" alt="Yap: Aynı konudaki bilgiler tek kutuda."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Aynı konudaki bilgiler tek kutuda.
@@ -126,7 +126,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/alert/one-box-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/alert/one-box-yapma.webp" alt="Yapma: Her cümle kendi kutusunda."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/alert/one-box-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/alert/one-box-yapma.png" alt="Yapma: Her cümle kendi kutusunda."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Her cümle kendi kutusunda.
@@ -140,7 +140,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/alert/critical-rare-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/alert/critical-rare-yap.webp" alt="Yap: `critical` yalnızca geri dönüşü olmayan işte."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/alert/critical-rare-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/alert/critical-rare-yap.png" alt="Yap: `critical` yalnızca geri dönüşü olmayan işte."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** `critical` yalnızca geri dönüşü olmayan işte.
@@ -150,7 +150,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/alert/critical-rare-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/alert/critical-rare-yapma.webp" alt="Yapma: Sıradan bir uyarı da `critical`."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/alert/critical-rare-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/alert/critical-rare-yapma.png" alt="Yapma: Sıradan bir uyarı da `critical`."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Sıradan bir uyarı da `critical`.
@@ -166,7 +166,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/alert/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/alert/parcalar.webp" alt="Alert bileşeninin numaralı parçaları: 1 Zemin, 2 İkon yastığı, 3 Başlık, 4 Açıklama, 5 Eylem"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/alert/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/alert/parcalar.png" alt="Alert bileşeninin numaralı parçaları: 1 Zemin, 2 İkon yastığı, 3 Başlık, 4 Açıklama, 5 Eylem"></picture></figure>
 
 {% endcolumn %}
 

@@ -64,7 +64,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/description-list/empty-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/description-list/empty-yap.webp" alt="Yap: Boş değerin yerinde &quot;Not added yet&quot; yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/description-list/empty-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/description-list/empty-yap.png" alt="Yap: Boş değerin yerinde &quot;Not added yet&quot; yazıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Boş değerin yerinde "Not added yet" yazıyor.
@@ -74,7 +74,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/description-list/empty-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/description-list/empty-yapma.webp" alt="Yapma: Değerin yeri boş ya da tire."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/description-list/empty-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/description-list/empty-yapma.png" alt="Yapma: Değerin yeri boş ya da tire."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Değerin yeri boş ya da tire.
@@ -88,7 +88,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/description-list/short-term-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/description-list/short-term-yap.webp" alt="Yap: Ad bir iki kelime."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/description-list/short-term-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/description-list/short-term-yap.png" alt="Yap: Ad bir iki kelime."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Ad bir iki kelime.
@@ -98,7 +98,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/description-list/short-term-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/description-list/short-term-yapma.webp" alt="Yapma: Ad bir cümle."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/description-list/short-term-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/description-list/short-term-yapma.png" alt="Yapma: Ad bir cümle."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Ad bir cümle.
@@ -112,7 +112,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/description-list/order-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/description-list/order-yap.webp" alt="Yap: En çok aranan bilgi üstte."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/description-list/order-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/description-list/order-yap.png" alt="Yap: En çok aranan bilgi üstte."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** En çok aranan bilgi üstte.
@@ -122,7 +122,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/description-list/order-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/description-list/order-yapma.webp" alt="Yapma: Bilgiler veritabanı sırasında."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/description-list/order-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/description-list/order-yapma.png" alt="Yapma: Bilgiler veritabanı sırasında."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Bilgiler veritabanı sırasında.
@@ -138,7 +138,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/description-list/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/description-list/parcalar.webp" alt="DescriptionList bileşeninin numaralı parçaları: 1 Ad, 2 Değer"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/description-list/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/description-list/parcalar.png" alt="DescriptionList bileşeninin numaralı parçaları: 1 Ad, 2 Değer"></picture></figure>
 
 {% endcolumn %}
 

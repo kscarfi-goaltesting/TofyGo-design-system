@@ -65,7 +65,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/scroll-area/cut-a-line-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/scroll-area/cut-a-line-yap.webp" alt="Yap: Son satır yarım görünüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/scroll-area/cut-a-line-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/scroll-area/cut-a-line-yap.png" alt="Yap: Son satır yarım görünüyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Son satır yarım görünüyor.
@@ -75,7 +75,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/scroll-area/cut-a-line-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/scroll-area/cut-a-line-yapma.webp" alt="Yapma: Alan tam satır arasında bitiyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/scroll-area/cut-a-line-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/scroll-area/cut-a-line-yapma.png" alt="Yapma: Alan tam satır arasında bitiyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Alan tam satır arasında bitiyor.
@@ -89,7 +89,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/scroll-area/one-scroll-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/scroll-area/one-scroll-yap.webp" alt="Yap: Ekranda tek kayan alan var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/scroll-area/one-scroll-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/scroll-area/one-scroll-yap.png" alt="Yap: Ekranda tek kayan alan var."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Ekranda tek kayan alan var.
@@ -99,7 +99,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/scroll-area/one-scroll-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/scroll-area/one-scroll-yapma.webp" alt="Yapma: Kayan sayfanın içinde iki kayan alan var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/scroll-area/one-scroll-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/scroll-area/one-scroll-yapma.png" alt="Yapma: Kayan sayfanın içinde iki kayan alan var."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Kayan sayfanın içinde iki kayan alan var.
@@ -113,7 +113,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/scroll-area/not-main-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/scroll-area/not-main-yap.webp" alt="Yap: Soru ekranda, liste alanda."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/scroll-area/not-main-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/scroll-area/not-main-yap.png" alt="Yap: Soru ekranda, liste alanda."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Soru ekranda, liste alanda.
@@ -123,7 +123,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/scroll-area/not-main-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/scroll-area/not-main-yapma.webp" alt="Yapma: Sorunun kendisi kayan alanın içinde."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/scroll-area/not-main-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/scroll-area/not-main-yapma.png" alt="Yapma: Sorunun kendisi kayan alanın içinde."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Sorunun kendisi kayan alanın içinde.
@@ -139,7 +139,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/scroll-area/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/scroll-area/parcalar.webp" alt="ScrollArea bileşeninin numaralı parçaları: 1 Alan, 2 Devam çizgisi"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/scroll-area/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/scroll-area/parcalar.png" alt="ScrollArea bileşeninin numaralı parçaları: 1 Alan, 2 Devam çizgisi"></picture></figure>
 
 {% endcolumn %}
 

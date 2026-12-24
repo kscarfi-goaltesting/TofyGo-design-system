@@ -66,7 +66,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox-group/ask-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox-group/ask-yap.webp" alt="Yap: Grubun adı bir soru ya da istek."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox-group/ask-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox-group/ask-yap.png" alt="Yap: Grubun adı bir soru ya da istek."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Grubun adı bir soru ya da istek.
@@ -76,7 +76,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox-group/ask-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox-group/ask-yapma.webp" alt="Yapma: Grubun adı yok, kutular ortada duruyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox-group/ask-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox-group/ask-yapma.png" alt="Yapma: Grubun adı yok, kutular ortada duruyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Grubun adı yok, kutular ortada duruyor.
@@ -90,7 +90,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox-group/say-how-many-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox-group/say-how-many-yap.webp" alt="Yap: Kaç tane seçileceği başta yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox-group/say-how-many-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox-group/say-how-many-yap.png" alt="Yap: Kaç tane seçileceği başta yazıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Kaç tane seçileceği başta yazıyor.
@@ -100,7 +100,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox-group/say-how-many-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox-group/say-how-many-yapma.webp" alt="Yapma: Sınır ancak yanlış yapınca söyleniyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox-group/say-how-many-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox-group/say-how-many-yapma.png" alt="Yapma: Sınır ancak yanlış yapınca söyleniyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Sınır ancak yanlış yapınca söyleniyor.
@@ -114,7 +114,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox-group/short-list-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox-group/short-list-yap.webp" alt="Yap: Seçenekler kısa ve benzer uzunlukta."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox-group/short-list-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox-group/short-list-yap.png" alt="Yap: Seçenekler kısa ve benzer uzunlukta."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Seçenekler kısa ve benzer uzunlukta.
@@ -124,7 +124,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox-group/short-list-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox-group/short-list-yapma.webp" alt="Yapma: Bir seçenek iki soruyu birden taşıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox-group/short-list-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox-group/short-list-yapma.png" alt="Yapma: Bir seçenek iki soruyu birden taşıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Bir seçenek iki soruyu birden taşıyor.
@@ -140,7 +140,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox-group/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox-group/parcalar.webp" alt="CheckboxGroup bileşeninin numaralı parçaları: 1 Soru, 2 Kutu, 3 Seçenek"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox-group/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox-group/parcalar.png" alt="CheckboxGroup bileşeninin numaralı parçaları: 1 Soru, 2 Kutu, 3 Seçenek"></picture></figure>
 
 {% endcolumn %}
 

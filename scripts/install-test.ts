@@ -63,7 +63,7 @@ function copyExamples(dir: string, platform: 'web' | 'native', library: string):
     for (const [, file] of code.matchAll(/require\('\.\/([^']+)'\)/g)) {
       const asset = join(dir, dirname(to), file!);
       mkdirSync(dirname(asset), { recursive: true });
-      cpSync(join(root, file!.endsWith('.webp') ? 'kitap/.gitbook/assets/kapak/button--primary-dar.webp' : 'packages/motion/assets/sound/gecis.m4a'), asset);
+      cpSync(join(root, file!.endsWith('.webp') ? 'packages/art/assets/teaching/greenhouse.webp' : 'packages/motion/assets/sound/gecis.m4a'), asset);
     }
   };
   for (const { name } of rows) {

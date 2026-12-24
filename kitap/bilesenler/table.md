@@ -65,7 +65,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/table/numbers-end-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/table/numbers-end-yap.webp" alt="Yap: Sayılar sütunun sonuna yaslı."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/table/numbers-end-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/table/numbers-end-yap.png" alt="Yap: Sayılar sütunun sonuna yaslı."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Sayılar sütunun sonuna yaslı.
@@ -75,7 +75,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/table/numbers-end-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/table/numbers-end-yapma.webp" alt="Yapma: Sayılar yazı gibi başa yaslı."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/table/numbers-end-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/table/numbers-end-yapma.png" alt="Yapma: Sayılar yazı gibi başa yaslı."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Sayılar yazı gibi başa yaslı.
@@ -89,7 +89,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/table/no-ranking-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/table/no-ranking-yap.webp" alt="Yap: Tablo konuları gösteriyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/table/no-ranking-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/table/no-ranking-yap.png" alt="Yap: Tablo konuları gösteriyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Tablo konuları gösteriyor.
@@ -99,7 +99,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/table/no-ranking-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/table/no-ranking-yapma.webp" alt="Yapma: Tablo öğrencileri sıraya diziyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/table/no-ranking-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/table/no-ranking-yapma.png" alt="Yapma: Tablo öğrencileri sıraya diziyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Tablo öğrencileri sıraya diziyor.
@@ -113,7 +113,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/table/more-than-one-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/table/more-than-one-yap.webp" alt="Yap: Tek kayıt ad ve değer olarak yazılı."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/table/more-than-one-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/table/more-than-one-yap.png" alt="Yap: Tek kayıt ad ve değer olarak yazılı."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Tek kayıt ad ve değer olarak yazılı.
@@ -123,7 +123,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/table/more-than-one-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/table/more-than-one-yapma.webp" alt="Yapma: Tek satır için başlıklı tablo kurulmuş."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/table/more-than-one-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/table/more-than-one-yapma.png" alt="Yapma: Tek satır için başlıklı tablo kurulmuş."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Tek satır için başlıklı tablo kurulmuş.
@@ -139,7 +139,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/table/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/table/parcalar.webp" alt="Table bileşeninin numaralı parçaları: 1 Ad, 2 Seçilen sayısı, 3 Sütun başlığı, 4 Sıralama, 5 Seçme kutusu, 6 Satır"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/table/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/table/parcalar.png" alt="Table bileşeninin numaralı parçaları: 1 Ad, 2 Seçilen sayısı, 3 Sütun başlığı, 4 Sıralama, 5 Seçme kutusu, 6 Satır"></picture></figure>
 
 {% endcolumn %}
 
@@ -167,10 +167,10 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 | Durum | Ne olur |
 | --- | --- |
-| **Dar kap** | 600 px altında her satır bir karttır. Başlığı `primary` sütunudur, öbür sütunların adı değerin yanında yazar. |
+| **Dar kap** | 600 px altında her satır bir karttır. Başlığı `primary` sütunudur, öbür sütunların adı değerin yanında yazar. Seçme ve sıralama kartların üstünde tek satırdır. |
 | **Boylar** | Satır 40, 48 ya da 56 px’tir. İçine konan bir Badge satırı uzatmaz. |
-| **Sıralama** | Geniş kapta başlığa basılır. Dar kapta sütun listeden, yön yanındaki butondan seçilir. Satırları uygulama sıralar. |
-| **Seçme** | `selected` verilince kutular gelir. Başka sayfada seçilen satırlar korunur. |
+| **Sıralama** | Geniş kapta başlığa basılır. Dar kapta sütun listeden, yön yanındaki butondan seçilir. Büyük yazıda bu ikisi alt satıra iner. Satırları uygulama sıralar. |
+| **Seçme** | `selected` verilince kutular gelir. Hepsini seçen kutu, satırların kutularıyla aynı sütunda en üsttedir. Başka sayfada seçilen satırlar korunur. |
 | **Yüklenirken** | Satır yoksa dört yer tutucu durur. Satır varsa yenisi gelene kadar yerinde kalır. |
 | **Boş hâl** | Kayıt yoksa `empty` görünür. Verilmezse “No rows yet.” yazar. |
 | **Uzun metin** | Hücredeki yazı alt satıra iner, kesilmez. Tablo yana kaymaz. |
@@ -210,6 +210,7 @@ Bu bileşen kıpırdamaz. Göz, ekrandaki asıl harekete kalır.
 | <kbd>Boşluk</kbd> | Satırı seçer ya da bırakır. |
 
 - Geniş kapta gerçek `table`, dar kapta liste ve ad değer çiftleri çizilir. İkisi de kendi rolüyle okunur.
+- Dar kapta “Sort by” ve “Select all rows” yazmaz, ama ekran okuyucu ikisini de söyler.
 - Native ekran okuyucusu tablo gezinmesi sunmaz: hücreler sırayla okunur.
 
 ## Kod
@@ -354,7 +355,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>Table okur: 31 bileşen token'ı</summary>
+<summary>Table okur: 32 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
@@ -368,6 +369,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `table.fill` | açık `#ffffff`, koyu `#2f1d52` | `surface.default` |
 | `table.gap` | 16 px | `space.sm` |
 | `table.header` | Atkinson Hyperlegible Next 700, 15/1.4 | `type.helper-strong` |
+| `table.order-basis` | 10 |  |
 | `table.padding` | 16 px | `space.sm` |
 | `table.pressed` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
 | `table.radius` | 24 px | `radius.card` |

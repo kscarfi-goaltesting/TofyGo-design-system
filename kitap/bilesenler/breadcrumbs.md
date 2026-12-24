@@ -65,7 +65,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/breadcrumbs/place-not-history-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/breadcrumbs/place-not-history-yap.webp" alt="Yap: Yol, sayfanın yerini gösteriyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/breadcrumbs/place-not-history-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/breadcrumbs/place-not-history-yap.png" alt="Yap: Yol, sayfanın yerini gösteriyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Yol, sayfanın yerini gösteriyor.
@@ -75,7 +75,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/breadcrumbs/place-not-history-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/breadcrumbs/place-not-history-yapma.webp" alt="Yapma: Yol, gezilen sayfaları sıralıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/breadcrumbs/place-not-history-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/breadcrumbs/place-not-history-yapma.png" alt="Yapma: Yol, gezilen sayfaları sıralıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Yol, gezilen sayfaları sıralıyor.
@@ -89,7 +89,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/breadcrumbs/same-names-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/breadcrumbs/same-names-yap.webp" alt="Yap: Yoldaki ad ile başlık aynı."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/breadcrumbs/same-names-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/breadcrumbs/same-names-yap.png" alt="Yap: Yoldaki ad ile başlık aynı."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Yoldaki ad ile başlık aynı.
@@ -99,7 +99,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/breadcrumbs/same-names-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/breadcrumbs/same-names-yapma.webp" alt="Yapma: Yolda &quot;Profile&quot;, başlıkta &quot;Deniz&quot;."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/breadcrumbs/same-names-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/breadcrumbs/same-names-yapma.png" alt="Yapma: Yolda &quot;Profile&quot;, başlıkta &quot;Deniz&quot;."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Yolda "Profile", başlıkta "Deniz".
@@ -113,7 +113,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/breadcrumbs/not-for-one-level-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/breadcrumbs/not-for-one-level-yap.webp" alt="Yap: Tek üst sayfada yalnızca geri butonu."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/breadcrumbs/not-for-one-level-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/breadcrumbs/not-for-one-level-yap.png" alt="Yap: Tek üst sayfada yalnızca geri butonu."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Tek üst sayfada yalnızca geri butonu.
@@ -123,7 +123,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/breadcrumbs/not-for-one-level-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/breadcrumbs/not-for-one-level-yapma.webp" alt="Yapma: Hem yol hem geri butonu."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/breadcrumbs/not-for-one-level-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/breadcrumbs/not-for-one-level-yapma.png" alt="Yapma: Hem yol hem geri butonu."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Hem yol hem geri butonu.
@@ -139,7 +139,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/breadcrumbs/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/breadcrumbs/parcalar.webp" alt="Breadcrumbs bileşeninin numaralı parçaları: 1 Üst sayfa, 2 Yol"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/breadcrumbs/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/breadcrumbs/parcalar.png" alt="Breadcrumbs bileşeninin numaralı parçaları: 1 Üst sayfa, 2 Yol"></picture></figure>
 
 {% endcolumn %}
 

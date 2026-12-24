@@ -66,7 +66,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/radio-group/start-with-one-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/radio-group/start-with-one-yap.webp" alt="Yap: En çok seçilen hazır geliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/radio-group/start-with-one-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/radio-group/start-with-one-yap.png" alt="Yap: En çok seçilen hazır geliyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** En çok seçilen hazır geliyor.
@@ -76,7 +76,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/radio-group/start-with-one-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/radio-group/start-with-one-yapma.webp" alt="Yapma: Her seçenek boş, kişi her seferinde seçiyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/radio-group/start-with-one-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/radio-group/start-with-one-yapma.png" alt="Yapma: Her seçenek boş, kişi her seferinde seçiyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Her seçenek boş, kişi her seferinde seçiyor.
@@ -90,7 +90,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/radio-group/all-answers-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/radio-group/all-answers-yap.webp" alt="Yap: Her cevaba yer var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/radio-group/all-answers-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/radio-group/all-answers-yap.png" alt="Yap: Her cevaba yer var."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Her cevaba yer var.
@@ -100,7 +100,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/radio-group/all-answers-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/radio-group/all-answers-yapma.webp" alt="Yapma: Bazı çocuklara uyan seçenek yok."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/radio-group/all-answers-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/radio-group/all-answers-yapma.png" alt="Yapma: Bazı çocuklara uyan seçenek yok."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Bazı çocuklara uyan seçenek yok.
@@ -114,7 +114,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/radio-group/tell-apart-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/radio-group/tell-apart-yap.webp" alt="Yap: Seçenekler farkını söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/radio-group/tell-apart-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/radio-group/tell-apart-yap.png" alt="Yap: Seçenekler farkını söylüyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Seçenekler farkını söylüyor.
@@ -124,7 +124,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/radio-group/tell-apart-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/radio-group/tell-apart-yapma.webp" alt="Yapma: Seçenekler sayı ve harf."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/radio-group/tell-apart-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/radio-group/tell-apart-yapma.png" alt="Yapma: Seçenekler sayı ve harf."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Seçenekler sayı ve harf.
@@ -140,7 +140,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/radio-group/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/radio-group/parcalar.webp" alt="RadioGroup bileşeninin numaralı parçaları: 1 Soru, 2 Yuvarlak, 3 Seçenek, 4 Açıklama"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/radio-group/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/radio-group/parcalar.png" alt="RadioGroup bileşeninin numaralı parçaları: 1 Soru, 2 Yuvarlak, 3 Seçenek, 4 Açıklama"></picture></figure>
 
 {% endcolumn %}
 
