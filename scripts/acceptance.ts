@@ -10,6 +10,7 @@ import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import type { BrowserContext, Locator, Page } from 'playwright';
+import { readApi } from './lib/api.ts';
 import { chromium, chromiumOptions } from './lib/browser.ts';
 import { components, kebab } from './lib/components.ts';
 import { meanings } from './lib/meanings.ts';
@@ -430,11 +431,13 @@ async function keyboard(): Promise<Outcome> {
 }
 
 const sections = ['ornek', 'ne-zaman', 'parcalar', 'cesitler', 'kurallar', 'davranis', 'hareket', 'metin', 'erisilebilirlik', 'kod', 'proplar'];
-/** Her bileşen sayfasında on bir bölüm sırayla vardır, kuralların iki yanı da çizilmiştir, kod kutusu dosyanın aynısını kopyalar. */
+/** Her bileşen sayfasında on bir bölüm sırayla vardır, kuralların iki yanı da çizilmiştir, kod kutusu dosyanın aynısını kopyalar, canlı örneğin kodu zorunlu prop'u atlamaz. */
 async function pages(): Promise<Outcome> {
   const problems: string[] = [];
+  const api = readApi();
   let rules = 0;
   let copied = 0;
+  let live = 0;
   await each(components, async ({ name, web, native, motion }, page) => {
     const id = kebab(name);
     await page.goto(`${base}/storybook/iframe.html?viewMode=docs&id=${id}--belge`);
@@ -444,7 +447,17 @@ async function pages(): Promise<Outcome> {
       pairs: [...document.querySelectorAll('.doc-rule')].map((rule) => [...rule.querySelectorAll('.doc-live, iframe')].filter((el) => el.tagName === 'IFRAME' || el.childElementCount > 0).length),
       moments: document.querySelectorAll('.doc-motion__moment').length,
       props: document.querySelectorAll('#proplar tbody tr').length,
+      play: document.querySelector('.doc-play__code pre')?.textContent,
+      leaks: /(?:\/home\/|\/runner\/|file:\/\/)\S*/.exec(document.querySelector('.doc-page')?.textContent ?? '')?.[0],
     }));
+    if (found.leaks) problems.push(`${name}: sayfada derleme makinesinin yolu yazıyor: ${found.leaks.slice(0, 80)}`);
+    if (found.play !== undefined) {
+      live++;
+      const code = found.play ?? '';
+      const part = /<([A-Z]\w*)/.exec(code)?.[1];
+      const missing = (api[name]!.parts.find((type) => type.name === part)?.props ?? []).filter(({ name: prop, required, only }) => required && !only && (prop === 'children' ? !code.includes('</') : !new RegExp(`(?:\\s|\\* )${prop}[=:\\s/>]`).test(code)));
+      if (missing.length) problems.push(`${name}: canlı örneğin kodunda zorunlu prop yok: ${missing.map(({ name: prop }) => prop).join(', ')}`);
+    }
     const order = found.ids.filter((section) => sections.includes(section));
     if (order.join() !== sections.join()) problems.push(`${name}: bölümler ${order.join(', ')}`);
     if (found.pairs.length < 3 || found.pairs.some((count) => count < 2)) problems.push(`${name}: çizilmiş doğru-yanlış çifti ${found.pairs.filter((count) => count >= 2).length}/${found.pairs.length}`);
@@ -466,7 +479,7 @@ async function pages(): Promise<Outcome> {
     }
     // Sekmeler tek panoyu paylaşır; her sayfa kendi panosuna yazar.
   }, { viewport: { width: 1280, height: 900 } }, (context) => context.addInitScript(() => Object.defineProperty(Clipboard.prototype, 'writeText', { value: (text: string) => { (window as unknown as { copied: string }).copied = text; return Promise.resolve(); } })));
-  return { summary: `${components.length} bileşen sayfasının hepsinde on bir bölüm sırayla var; ${rules} doğru-yanlış çifti çizili; ${copied} kod kutusu dosyanın aynısını kopyaladı`, problems };
+  return { summary: `${components.length} bileşen sayfasının hepsinde on bir bölüm sırayla var; ${rules} doğru-yanlış çifti çizili; ${copied} kod kutusu dosyanın aynısını kopyaladı; ${live} canlı örneğin kodunda zorunlu prop eksik değil`, problems };
 }
 
 /** "Parçaları" çiziminde listedeki her parçanın numarası vardır; numaralar birbirine binmez ve çizimin dışına taşmaz. */

@@ -23,7 +23,8 @@ export default function directImports(library: 'react' | 'react-native'): Plugin
       for (const [, name] of code.matchAll(/^export (?:function|const|class) (\w+)/gm)) files.set(name!, file);
     }
   };
-  // Yalnızca satır başındaki gerçek içe aktarma: bir kod kutusunun metni olduğu gibi kalır.
+  // Yalnızca dosyanın başındaki içe aktarmalar çevrilir: aşağıdaki bir kod kutusunun metni olduğu gibi kalır.
+  const head = /^(?:\s+|\/\/[^\n]*|\/\*[\s\S]*?\*\/|import\b[^;]*;)*/;
   const pattern = new RegExp(`^import \\{([^}]*)\\} from '(?:@tofygo/ui|@tofygo/${library})';`, 'gm');
   return {
     name: 'tofygo-direct-imports',
@@ -32,14 +33,15 @@ export default function directImports(library: 'react' | 'react-native'): Plugin
       if (!/\/apps\/docs(-native)?\//.test(id) || !/\.tsx?(\?|$)/.test(id) || /[?&]raw/.test(id) || !pattern.test(code)) return null;
       pattern.lastIndex = 0;
       scan();
+      const top = head.exec(code)![0];
       return {
-        code: code.replace(pattern, (_, list: string) => {
+        code: `${top.replace(pattern, (_, list: string) => {
           const names = list.split(',').map((name) => name.trim()).filter((name) => name && !name.startsWith('type '));
           const rest = names.filter((name) => !files.has(name.split(' as ')[0]!));
           const lines = names.filter((name) => !rest.includes(name)).map((name) => `import { ${name} } from '${files.get(name.split(' as ')[0]!)}';`);
           if (rest.length) lines.push(`import { ${rest.join(', ')} } from '@tofygo/${library}';`);
           return lines.join(' ');
-        }),
+        })}${code.slice(top.length)}`,
         map: null,
       };
     },
