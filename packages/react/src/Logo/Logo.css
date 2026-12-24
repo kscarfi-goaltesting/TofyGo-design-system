@@ -69,6 +69,17 @@
   inline-size: 50%;
 }
 
+/* 64 px'ten dar yer: kutunun eni değişmez, ortasında simge durur. Boyu yazının yüksekliğidir. */
+.tg-logo:where([data-narrow]) {
+  flex-direction: row;
+  justify-content: center;
+  aspect-ratio: auto;
+}
+
+.tg-logo:where([data-narrow]) .tg-logo__icon {
+  inline-size: min(var(--_height), 100%);
+}
+
 .tg-logo__tofy {
   fill: var(--_tofy);
 }

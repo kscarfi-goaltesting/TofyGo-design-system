@@ -78,4 +78,24 @@ describe('Logo', () => {
     expect(screen.container.querySelector('.tg-logo__icon')).toBeNull();
     expect(new Set(colors(screen.container)).size).toBe(1);
   });
+
+  it('64 pikselden dar yerde kendiliğinden uygulama simgesine geçer, yer açılınca yazı döner; eni değişmez', async () => {
+    const at = (width: number, props = {}) => (
+      <div style={{ width }}>
+        <Logo size="sm" testID="logo" {...props} />
+      </div>
+    );
+    const screen = await render(at(56));
+    const word = () => screen.container.querySelector('.tg-logo__word');
+    const icon = () => screen.container.querySelector('.tg-logo__icon');
+    expect(word()).toBeNull();
+    expect(icon()!.getBoundingClientRect().width).toBe(32);
+    expect(screen.getByTestId('logo').element().getBoundingClientRect().width).toBe(56);
+    await expect.element(screen.getByRole('img', { name: 'TofyGo' })).toBeVisible();
+    await screen.update(at(64));
+    await expect.poll(word).not.toBeNull();
+    expect(icon()).toBeNull();
+    await screen.update(at(56, { mono: true }));
+    await expect.poll(word).not.toBeNull();
+  });
 });

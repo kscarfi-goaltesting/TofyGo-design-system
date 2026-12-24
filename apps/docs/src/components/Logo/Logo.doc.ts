@@ -24,8 +24,11 @@ export default {
     { topic: 'Boy', text: 'Boy, yazının yüksekliğidir: 32, 48 ve 96 px. Simge buna göre büyür.' },
     { topic: 'Renk', text: 'Açık yüzeyde iki renk, gecede açık renkler, dolu renkli yüzeyde tek renk olur. Seçmek gerekmez.' },
     { topic: 'Zemin', text: 'Yalnızca düz renkte durur. Fotoğrafın ve desenin üstüne konmaz, çünkü açık ve koyu yerler harfleri böler.' },
-    { topic: 'Dar kap', text: 'Sığmazsa oranını bozmadan küçülür. 64 px altına inecekse `app-icon` kullanılır.' },
-    { topic: 'Tek renk', text: '`mono` yalnızca yazıyı çizer. Uygulama simgesinin tek renkli hâli yoktur.' },
+    { topic: 'Dar kap', text: 'Sığmazsa oranını bozmadan küçülür. 64 px altında harfler okunmaz, kendiliğinden uygulama simgesine geçer. Yer açılınca yazı döner.' },
+    { topic: 'Tek renk', text: '`mono` yalnızca yazıyı çizer. Uygulama simgesinin tek renkli hâli yoktur, bu yüzden dar kapta da yazı kalır.' },
+    { topic: 'Uzun metin', text: 'Yoktur: logo tek bir çizimdir, dile göre değişmez.' },
+    { topic: 'Boş hâl', text: 'Yoktur: logo hiçbir şey beklemeden çizilir.' },
+    { topic: 'Hata hâli', text: 'Yoktur: çizim paketin içindedir, sonradan inmez.' },
   ],
   motion: { moments: [] },
   writing: {

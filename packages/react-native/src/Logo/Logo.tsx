@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Image, StyleSheet, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 import { LogoTexts, useMessages, type LogoKind, type LogoProps as CoreLogoProps } from '@tofygo/core';
@@ -26,7 +27,11 @@ export function Logo({ kind: asked = 'wordmark', mono, size = 'md', decorative, 
   const ink = useInk();
   const [tofy, go] = mono ? [ink, ink] : [t.logo.color.tofy, t.logo.color.go];
   // Tek renk baskıda uygulama simgesi bulunmaz, yalnızca yazı durur.
-  const kind = mono ? 'wordmark' : asked;
+  const asks = mono ? 'wordmark' : asked;
+  // Dar yerde harfler okunmaz: kutu yerini korur, içine uygulama simgesi gelir. Yer açılınca yazı döner.
+  const [narrow, setNarrow] = useState(false);
+  const small = narrow && asks !== 'app-icon' && !mono;
+  const kind = small ? 'app-icon' : asks;
   const shape = shapes[kind];
   const wide = kind === 'horizontal';
   return (
@@ -34,9 +39,10 @@ export function Logo({ kind: asked = 'wordmark', mono, size = 'md', decorative, 
       ref={ref}
       testID={testID}
       {...(decorative ? { 'aria-hidden': true } : { accessible: true, role: 'img', 'aria-label': messages.alt })}
-      style={[styles.box, { width: t.logo.height[size] * shape.width }, style]}
+      onLayout={({ nativeEvent: { layout } }) => setNarrow(layout.width > 0 && layout.width < t.logo.narrow)}
+      style={[styles.box, small && styles.middle, { width: t.logo.height[size] * shapes[asks].width }, style]}
     >
-      <View style={[styles.shape, { aspectRatio: shape.width / shape.height, flexDirection: kind === 'stacked' ? 'column' : 'row' }]}>
+      <View style={[styles.shape, small && { width: t.logo.height[size], maxWidth: '100%' }, { aspectRatio: shape.width / shape.height, flexDirection: kind === 'stacked' ? 'column' : 'row' }]}>
         {kind !== 'wordmark' && (
           <Image source={lockupSources['app-icon']} fadeDuration={0} style={[styles.square, { width: wide ? percent(icon.horizontal, across) : kind === 'stacked' ? percent(icon.stacked, width) : '100%' }]} />
         )}
@@ -57,6 +63,7 @@ const percent = (part: number, whole: number) => `${(part / whole) * 100}%` as c
 
 const styles = StyleSheet.create({
   box: { flexShrink: 0, maxWidth: '100%' },
+  middle: { alignItems: 'center' },
   // Oran içteki kutudadır: dıştakinde dursaydı Yoga boyu, dar kapta daralmadan önceki genişlikten hesaplardı.
   shape: { width: '100%', alignItems: 'center', justifyContent: 'space-between' },
   square: { height: 'auto', aspectRatio: 1 },

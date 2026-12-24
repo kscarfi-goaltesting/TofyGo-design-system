@@ -1,3 +1,4 @@
+import { fireEvent } from '@testing-library/react-native';
 import { render } from '../../test/render.tsx';
 import { Surface } from '../Surface/Surface.tsx';
 import { Logo } from './Logo.tsx';
@@ -34,6 +35,16 @@ describe('Logo', () => {
     const screen = await render(<Logo kind="stacked" />);
     expect(nodes(screen, 'Image')).toHaveLength(1);
     await screen.update(<Logo kind="stacked" mono />);
+    expect(nodes(screen, 'Image')).toHaveLength(0);
+  });
+
+  it('64 noktadan dar yerde kendiliğinden uygulama simgesine geçer, yer açılınca yazı döner', async () => {
+    const screen = await render(<Logo testID="logo" />);
+    const lay = (width: number) => fireEvent(screen.getByTestId('logo'), 'layout', { nativeEvent: { layout: { width, height: 32 } } });
+    await lay(56);
+    expect(nodes(screen, 'Image')).toHaveLength(1);
+    expect(fills(screen)).toEqual([]);
+    await lay(64);
     expect(nodes(screen, 'Image')).toHaveLength(0);
   });
 });

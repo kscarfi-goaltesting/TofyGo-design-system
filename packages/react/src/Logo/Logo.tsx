@@ -1,7 +1,9 @@
+import { useLayoutEffect, useRef, useState } from 'react';
 import { LogoTexts, useMessages, type LogoProps as CoreLogoProps } from '@tofygo/core';
 import { loadLockup, logoShape } from '@tofygo/art';
 import { cx } from '../internal/cx.ts';
 import { SvgArt } from '../internal/SvgArt.tsx';
+import { useMergedRef } from '../internal/refs.ts';
 import type { WebProps } from '../internal/web-props.ts';
 
 export interface LogoProps extends CoreLogoProps, WebProps<HTMLSpanElement> {}
@@ -9,14 +11,30 @@ export interface LogoProps extends CoreLogoProps, WebProps<HTMLSpanElement> {}
 /** Harfler ve oranlar marka dosyasındandır, renkleri bulunduğu yüzey verir: beyazda iki renk, dolu renkli yüzeyde tek renk. */
 export function Logo({ kind: asked = 'wordmark', mono, size = 'md', decorative, testID, className, id, ref }: LogoProps) {
   const messages = useMessages(LogoTexts);
+  // Dar yerde harfler okunmaz: kutu yerini korur, içine uygulama simgesi gelir. Yer açılınca yazı döner.
+  const box = useRef<HTMLSpanElement>(null);
+  const [narrow, setNarrow] = useState(false);
+  useLayoutEffect(() => {
+    const element = box.current;
+    if (!element) return;
+    const least = Number.parseFloat(getComputedStyle(element).getPropertyValue('--tg-logo-narrow'));
+    const measure = () => setNarrow(element.offsetWidth > 0 && element.offsetWidth < least);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
   // Tek renk baskıda uygulama simgesi bulunmaz, yalnızca yazı durur.
-  const kind = mono ? 'wordmark' : asked;
+  const shape = mono ? 'wordmark' : asked;
+  const small = narrow && !mono && asked !== 'app-icon';
+  const kind = small ? 'app-icon' : shape;
   return (
     <span
-      ref={ref}
+      ref={useMergedRef(box, ref)}
       id={id}
       className={cx('tg-logo', className)}
-      data-kind={kind}
+      data-kind={shape}
+      data-narrow={small || undefined}
       data-mono={mono || undefined}
       data-size={size}
       data-testid={testID}
