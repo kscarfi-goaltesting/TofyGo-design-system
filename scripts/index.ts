@@ -9,8 +9,8 @@ import { root } from './lib/components.ts';
 const note = 'scripts/index.ts yazar, elle değiştirme.';
 /** Ekranı kuranın kullandığı kancalar ve tipler. İki kütüphaneden de gelir; `@tofygo/core` ayrıca kurulmaz. */
 const kit = [
-  `export { answerMoment, createToastQueue, dealLetters, dealMemoryCards, enMessages, formatDay, formatDuration, formatNumber, formatPercent, sortPickedFiles, today, trMessages, useAnswerFlow, useAudioPlayer, useCelebration, useDayDone, useDisclosure, useHiddenObjects, useJourney, useLoadingDelay, useMatchPairs, useMemoryGame, usePagination, usePawProgress, useReorder, useSelection, useSpeaking, useSpeech, useSpell, useStepper, useStopwatch } from '@tofygo/core';`,
-  `export type { AnswerFlow, AnswerFlowOptions, AudioAdapter, AudioAdapterEvent, CreateAudio, CreateSpeech, DayString, HapticName, Locale, MemoryCard, MessageOverrides, Messages, PawSkill, SoundName, SpeechAdapter, SpeechAdapterEvent, TimeString, ToastQueue, ToastShowOptions, TofyMotion } from '@tofygo/core';`,
+  `export { answerMoment, createToastQueue, dealLetters, dealMemoryCards, enMessages, formatDay, formatDuration, formatNumber, formatPercent, shuffle, sortPickedFiles, today, trMessages, useAnswerFlow, useAudioPlayer, useCelebration, useDayDone, useDisclosure, useHiddenObjects, useJourney, useLoadingDelay, useMatchPairs, useMemoryGame, usePagination, usePawProgress, useReorder, useSelection, useSpeaking, useSpeech, useSpell, useStepper, useStopwatch } from '@tofygo/core';`,
+  `export type { AnswerFlow, AnswerFlowOptions, AudioAdapter, AudioAdapterEvent, CreateAudio, CreateSpeech, CreateVideo, DayString, HapticName, Locale, MemoryCard, MessageOverrides, Messages, PawSkill, SoundName, SpeechAdapter, SpeechAdapterEvent, TimeString, ToastQueue, ToastShowOptions, TofyMotion, VideoAdapter } from '@tofygo/core';`,
   `export type { CityName, WordName } from '@tofygo/art';`,
 ];
 const heads = {

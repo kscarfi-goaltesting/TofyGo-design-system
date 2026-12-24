@@ -161,7 +161,7 @@ Web'de 116, native'de 119 bileşen var. Faz 1: 13, Faz 3: 72, Faz 4: 35.
 | **FlashCard** | 4 | `button` | `Pressable` | Çocuk | lg | hover, focus, pressed, flipped | Dönme `flow` 360 ms | Azaltılmış harekette yüz değişir, dönmez. Arka yüz okunur. |
 | **MemoryTile** | 4 | `button` | `Pressable` | Çocuk | md, lg | hover, focus, pressed, flipped, matched | Dönme `flow` 280 ms | Eşleşen çift yeşile döner, işaret alır ve yerinde kalır. |
 | **MatchPair** | 4 | `button` çifti | `Pressable` çifti | Çocuk | lg | hover, focus, pressed, selected, correct, not-yet | Eşleşince `settle` 240 ms | Dokun ve eşle. Sürükleme isteğe bağlı, tek yol değil. |
-| **LetterTile** | 4 | `button` | `Pressable` | Çocuk | lg, xl | hover, focus, pressed, dragging, placed, disabled | Yerine `settle` 240 ms | Harf Atkinson ile: büyük I ve küçük l ayrılır. |
+| **LetterTile** | 4 | `button` | `Pressable` | Çocuk | lg, xl | hover, focus, pressed, placed, disabled | Yerine `settle` 240 ms | Harf Atkinson ile: büyük I ve küçük l ayrılır. Harf dokunarak yerleşir, sürüklemek gerekmez. |
 | **SpellRow** | 4 | rol group | `View` | Çocuk | lg | empty, filled, correct, not-yet | Harfler sırayla | Süre ileri sayar, geri sayım yok. Doğru harfler yerinde kalır. |
 | **HiddenObject** | 4 | `button` katmanı | `Pressable` katmanı | Çocuk | full | hover, focus, pressed, hint, found | Bulununca `sasir` hareketi | Hedef en az 48 px. Klavye ve ekran okuyucu için nesne listesi var. |
 | **GameCard** | 4 | `a` ya da `button` | `Pressable` | Çocuk | md, lg | hover, focus, pressed, done | Basış 100 ms | Renkler dönüşümlü ve yalnızca süs. Kilit simgesi yok. |

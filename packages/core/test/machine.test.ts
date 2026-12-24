@@ -96,12 +96,13 @@ describe('süreler token ile aynıdır', () => {
     ['memoryHold', ms(delay.memory.$value)],
     ['typeahead', ms(delay.typeahead.$value)],
     ['tooltip', ms(delay.tooltip.$value)],
+    ['videoControls', ms(delay['video-controls'].$value)],
     ['inkBatch', ms(delay.ink.$value)],
   ] as const)('%s', (name, token) => {
     expect(timing[name]).toBe(token);
   });
 
   it('her sürenin token karşılığı vardır', () => {
-    expect(Object.keys(timing)).toHaveLength(22);
+    expect(Object.keys(timing)).toHaveLength(23);
   });
 });

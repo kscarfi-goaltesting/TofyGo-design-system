@@ -122,6 +122,14 @@
       },
       "$description": "Kelime kartı döner"
     },
+    "enter": {
+      "$value": {
+        "duration": "{ref.duration.3000}",
+        "delay": "{ref.duration.0}",
+        "timingFunction": "{ref.easing.flow}"
+      },
+      "$description": "Parmağın içinden şehre girilir"
+    },
     "flip-small": {
       "$value": {
         "duration": "{ref.duration.280}",
@@ -305,6 +313,10 @@
     "ink": {
       "$value": "{ref.duration.600}",
       "$description": "Arka arkaya gelen damlalar tek sayımda toplanır"
+    },
+    "video-controls": {
+      "$value": "{ref.duration.3000}",
+      "$description": "Oynayan videonun kontrolleri dokunulmazsa çekilir"
     },
     "typeahead": {
       "$value": "{ref.duration.1000}",

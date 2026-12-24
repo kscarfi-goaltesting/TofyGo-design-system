@@ -238,6 +238,8 @@ export const enMessages = {
     error: 'No video right now. Try again.',
     position: 'Position',
     time: (current: string, total: string) => `${current} of ${total}`,
+    backward: (seconds: number) => `Back ${seconds} seconds`,
+    forward: (seconds: number) => `Forward ${seconds} seconds`,
     soundOff: 'Turn the sound off',
     soundOn: 'Turn the sound on',
     captions: 'Captions',
@@ -287,9 +289,7 @@ export const enMessages = {
   AudioButton: {
     play: 'Listen',
     playText: (text: string) => `Listen: ${text}`,
-    again: 'Listen again',
-    slow: 'Listen slowly',
-    stop: 'Stop',
+    slowText: (text: string) => `Listen slowly: ${text}`,
     loading: 'The sound is coming…',
     error: 'No sound right now. Try again.',
   },
@@ -339,7 +339,6 @@ export const enMessages = {
     word: 'Your word',
     tray: 'Letters',
     empty: 'empty',
-    takeBack: 'Take back',
     takeBackLetter: (letter: string) => `Take back ${letter}`,
     /** Süre ileri sayar. */
     time: (time: string) => `Time: ${time}`,
@@ -389,10 +388,6 @@ export const enMessages = {
     next: (city: string) => `${city}, next stop`,
     ahead: (city: string) => `${city}, later on the road`,
     arrived: (city: string) => `You are in ${city}.`,
-  },
-  CityWindow: {
-    /** Pencerede görünen: dört parmakta şehrin dört saati. */
-    view: (city: string) => `${city}, from morning to evening.`,
   },
   VisitedDays: {
     total: (count: number) => (count <= 0 ? 'Ready for day one.' : `${counted(count, 'day', 'days')} on the road`),

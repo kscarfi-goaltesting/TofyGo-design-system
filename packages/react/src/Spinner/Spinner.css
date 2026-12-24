@@ -59,17 +59,17 @@
 @keyframes tg-spinner-press {
   0% {
     transform: none;
-    animation-timing-function: var(--tg-ease-lift);
+    animation-timing-function: tg(ease.lift);
   }
 
   5% {
     transform: scale(var(--tg-scale-lifted));
-    animation-timing-function: var(--tg-ease-press);
+    animation-timing-function: tg(ease.press);
   }
 
   8.33% {
     transform: scale(var(--tg-scale-pressed));
-    animation-timing-function: var(--tg-ease-settle);
+    animation-timing-function: tg(ease.settle);
   }
 
   14.17%,

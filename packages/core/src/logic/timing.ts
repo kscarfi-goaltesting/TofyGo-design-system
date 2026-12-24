@@ -46,6 +46,8 @@ export const timing = {
   typeahead: 1000,
   /** Fare durduktan ya da parmak bastıktan sonra açıklamanın açılması. */
   tooltip: 500,
+  /** Oynayan videonun kontrolleri son dokunuştan sonra bu kadar durur. */
+  videoControls: 3000,
   /** Art arda artan sayı bu kadar bekleyip bir kez duyurulur. */
   inkBatch: 600,
 } as const;
