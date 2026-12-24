@@ -16,13 +16,14 @@ export function PageHeader({ title, description, onBack, backLabel, action, size
   const wide = useAtLeast('lg');
   const token = t.pageHeader;
   const kind = size === 'lg' ? 'display' : 'title';
+  const firstLine = t.type[kind][wide ? 'wide' : 'narrow'].lineHeight;
   // Geri butonu ve sağdaki iş başlığın ilk satırının ortasındadır; başlık iki satıra inince yerlerinden oynamazlar.
-  const overhang = (token.control - t.type[kind][wide ? 'wide' : 'narrow'].lineHeight) / 2;
-  const beside = [styles.beside, { minHeight: token.control, marginVertical: -overhang }];
+  // Kutuları ilk satırın boyundadır, butonlar iki yana eşit taşar. Eksi pay olmaz: Yoga onu bölünebilen satırda saymaz.
+  const beside = [styles.beside, { height: firstLine }];
   // Zeminsiz ikon butonunun kutusu değil ikonu sayfanın kenarıyla hizalanır, geri okundaki gibi.
   const bare = isValidElement<IconButtonProps>(action) && action.type === IconButton && (action.props.variant ?? 'quiet') === 'quiet';
   return (
-    <View ref={ref} testID={testID} style={[styles.header, { gap: token.actionGap, paddingVertical: Math.max(0, overhang) }, style]}>
+    <View ref={ref} testID={testID} style={[styles.header, { gap: token.actionGap, paddingVertical: Math.max(0, (token.control - firstLine) / 2) }, style]}>
       {onBack && (
         <View style={[beside, { marginLeft: -token.pull, marginRight: token.gap - token.actionGap }]}>
           <IconButton icon={ArrowLeftIcon} label={backLabel ?? messages.common.back} size="md" sound="back" onPress={onBack} />
