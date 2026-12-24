@@ -9,7 +9,7 @@ export default {
     { text: 'Çocuğa sayı sorusu soruluyorsa', use: 'NumberPad' },
   ],
   anatomy: {
-    story: 'Open',
+    story: 'Overview',
     parts: [
       { name: 'Başlık', selector: '.tg-overlay__title', text: 'Çocuğa ne yapacağını söyler: bir yetişkine sor.' },
       { name: 'Açıklama', selector: '.tg-overlay__body', text: 'Kapının arkasında ne olduğu, tek cümle.' },

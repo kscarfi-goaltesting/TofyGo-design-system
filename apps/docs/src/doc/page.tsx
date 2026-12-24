@@ -147,7 +147,7 @@ function Component({ name, data, stories }: { name: string; data: ComponentData;
       </Section>
 
       <Section id="kurallar" title="Doğru ve yanlış">
-        <Rules doc={doc.rules} examples={rules} audience={audience} phone={web ? undefined : name} />
+        <Rules doc={doc.rules} examples={rules} audience={audience} small={primary.small} phone={web ? undefined : name} />
       </Section>
 
       <Section id="davranis" title="Nasıl davranır">
@@ -203,17 +203,19 @@ function Component({ name, data, stories }: { name: string; data: ComponentData;
   );
 }
 
-/** `phone`: yalnızca native'de bulunan bileşenin adı. Çizimleri native önizlemeden gelir. */
-export function Rules({ doc, examples, audience, phone }: { doc: ComponentData['doc']['rules']; examples: ComponentData['rules']; audience: 'child' | 'adult'; phone?: string | undefined }) {
+/** `small`: bileşen kendi genişliğinde, ortada durur; öbürleri sahneyi doldurur. `phone`: yalnızca native'de bulunan bileşenin adı. Çizimleri native önizlemeden gelir. */
+export function Rules({ doc, examples, audience, small, phone }: { doc: ComponentData['doc']['rules']; examples: ComponentData['rules']; audience: 'child' | 'adult'; small?: boolean; phone?: string | undefined }) {
   return (
     <div className="doc-rules">
       {doc.map((rule) => {
         const example = examples[rule.id];
         return (
-          <article key={rule.id} className="doc-rule">
+          <article key={rule.id} className="doc-rule" data-wide={rule.wide}>
             {(['do', 'dont'] as const).map((side) => (
               <figure key={side} className="doc-rule__side" data-side={side}>
-                <div className="doc-rule__stage">{phone ? <PhoneRule component={phone} rule={rule.id} side={side} audience={rule.audience ?? audience} /> : <Live audience={rule.audience ?? audience}>{example?.[side]}</Live>}</div>
+                <div className="doc-rule__stage">{phone ? <PhoneRule component={phone} rule={rule.id} side={side} audience={rule.audience ?? audience} /> : <Live audience={rule.audience ?? audience} center={small && !rule.wide}>
+                      {example?.[side]}
+                    </Live>}</div>
                 <figcaption className="doc-rule__text">
                   <strong className="doc-rule__word">
                     <Icon icon={side === 'do' ? CheckCircleIcon : CloseCircleIcon} />

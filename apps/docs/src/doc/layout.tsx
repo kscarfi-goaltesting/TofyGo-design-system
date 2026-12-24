@@ -80,8 +80,32 @@ export function Contents() {
   );
 }
 
+/** Cevap çubuğu ya da kutlama kendi ekranında odağı alır. Belge açılırken almasın: klavyeyle gezen kişi sayfaya baştan başlar. */
+function useQuietStart() {
+  useEffect(() => {
+    const quiet = () => {
+      const held = document.activeElement;
+      if (held instanceof HTMLElement && held.closest('.doc-live, iframe')) held.blur();
+    };
+    const stop = () => {
+      clearTimeout(timer);
+      window.removeEventListener('focusin', quiet);
+      window.removeEventListener('blur', quiet);
+    };
+    // Kullanıcı bir şeye dokununca ya da örnekler yerleşince biter.
+    const timer = setTimeout(stop, 3000);
+    quiet();
+    window.addEventListener('focusin', quiet);
+    window.addEventListener('blur', quiet);
+    window.addEventListener('pointerdown', stop, { once: true, capture: true });
+    window.addEventListener('keydown', stop, { once: true, capture: true });
+    return stop;
+  }, []);
+}
+
 /** Belge sayfasının iskeleti: başlık yüzeyi, bölümler, geniş ekranda içindekiler. */
 export function Page({ hero, children }: { hero: ReactNode; children: ReactNode }) {
+  useQuietStart();
   return (
     <article className="doc-page">
       {hero}

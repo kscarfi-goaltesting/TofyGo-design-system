@@ -56,6 +56,14 @@ const headings = (page: Page) =>
     return own.filter((el) => level(el) === 1).length === 1 ? null : 'sayfada tek h1 yok';
   });
 
+/** Sayfa açılırken bir örnek odağı almamalı, açık bir katman da sayfayı kapatmamalı. */
+const opening = (page: Page) =>
+  page.evaluate(() => {
+    if (document.querySelector('.doc')?.closest('[inert], [aria-hidden="true"]')) return 'açılan bir katman sayfayı kapatıyor';
+    const held = document.activeElement;
+    return held && held !== document.body ? `sayfa açılınca odağı bir örnek aldı: ${held.outerHTML.slice(0, 120)}` : null;
+  });
+
 const overflow = (page: Page) =>
   page.evaluate(() => {
     const room = document.documentElement.clientWidth;
@@ -89,6 +97,7 @@ await Promise.all(
           await document.fonts.ready;
           await new Promise((resolve) => setTimeout(resolve, 700));
         });
+        add('', await opening(page));
         for (const found of await runAxe(page)) add('açık', found);
         add('', await headings(page));
         for (const href of new Set(await page.evaluate(() => [...document.querySelectorAll<HTMLAnchorElement>('.doc a[href]')].filter((link) => !link.closest('.doc-live')).map((link) => link.href)))) {

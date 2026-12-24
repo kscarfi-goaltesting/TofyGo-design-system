@@ -42,7 +42,8 @@
   align-items: center;
   inline-size: fit-content;
   min-block-size: var(--tg-link-height);
-  max-inline-size: 100%;
+  /* Yandan taşan pay da sayılır; yoksa kendi boyundaki kapta gereksiz yere alt satıra iner. */
+  max-inline-size: calc(100% + 2 * var(--tg-link-padding));
   overflow-wrap: anywhere;
   margin-inline: calc(-1 * var(--tg-link-padding));
   padding-inline: var(--tg-link-padding);

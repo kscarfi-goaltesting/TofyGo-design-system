@@ -145,3 +145,12 @@ Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 **Haksız karşılaştırma.** İç içe mod denemesinde alışılmış CSS yolunu eksik seçicilerle kurmuştum, 729 yerleşimin 604'ünde yanlış çıktı. Örnek hataya bakınca yöntemin değil denemenin bozuk olduğunu gördüm. Yolu daha iyi kurup kökü de on iki modda denedim. Kural: bir seçenek çok kötü çıkarsa önce ölçümden şüphelen.
 
 **Yarıda kalan komut zinciri.** Leeward dosyalarını sayarken `wc` bir klasöre takıldı ve `&&` zincirinin geri kalanı çalışmadı. Eksik çıktıyı görünce kalan komutları ayrı çalıştırdım. Kural: dosya sayan komuta yalnızca dosya ver (`find -type f`).
+
+### Kural çizimleri ve açılış odağı
+
+- **Kural çiziminde büzülen bileşen.** Sahne içindekini ortalıyordu; kabına göre boylanan bileşenin (`container-type: inline-size`) kendi genişliği sıfırdır, bu yüzden ActionBar, LessonProgress, NavigationBar, Skeleton ve Select daralıp bozuluyordu. Sahneyi artık bileşen dolduruyor, yalnızca `center: true` olan küçük bileşen ortada duruyor.
+- **Farkı görünmeyen kural.** Table ve Breadcrumbs dar sahnede iki yanda da aynı çiziliyordu. `wide: true` eklendi. Calendar'da fark yalnızca erişilebilir addaydı, duyulan cümle yazıldı. ScrollArea ve AspectRatio çizimleri neyi anlattığını göstermiyordu, yeniden çizildi. 367 kuralın iki yanı piksel piksel karşılaştırıldı.
+- **ParentGate belgesi açılır açılmaz kapıyı açıyordu.** Parçalar bölümü `Open` hikâyesini, yani gerçek katmanı çiziyordu. `Overview` çizilir oldu.
+- **Belge sayfası odağı örneğe kaptırıyordu** (Celebration, FeedbackBar, Toast, TofyStage, cevap ekranı). Bileşenler kendi ekranında odağı bilerek alır. Belge ilk üç saniyede, kullanıcı bir şeye dokunana kadar odağı geri bırakıyor. `audit-docs.ts` ikisini de denetliyor.
+- **Tek başına duran Link kendi boyundaki kapta alt satıra iniyordu.** Yandan taşan 8 px'lik pay genişlikten düşülüyordu.
+- **Telefonda cihaz çerçevesi 8 px sağa kayıyordu.** Çerçeve ızgarayla ortalandı.

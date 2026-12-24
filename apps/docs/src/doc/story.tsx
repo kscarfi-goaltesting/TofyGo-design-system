@@ -17,6 +17,8 @@ export interface LiveStory {
   bleed: boolean;
   /** Küçük bileşen: sahnenin ortasında durur. Kabını dolduran bileşende verilmez. */
   center: boolean;
+  /** Bileşenin kendisi küçük: kural çizimlerinde de ortada durur. */
+  small: boolean;
   audience: 'child' | 'adult' | undefined;
   View: ComponentType<Args>;
 }
@@ -29,6 +31,7 @@ export const phoneStory = (component: string, key: string): LiveStory => ({
   fixed: true,
   bleed: true,
   center: false,
+  small: false,
   audience: undefined,
   View: () => null,
 });
@@ -56,6 +59,7 @@ export function readStories(csf: unknown, order: string[]): LiveStory[] {
       bleed: Boolean(parameters.bleed),
       // Kendi çizimi olan hikâye yerleşimini kendi kurar.
       center: Boolean(parameters.center) && !story.render,
+      small: Boolean(meta.parameters?.center),
       audience: parameters.audience as LiveStory['audience'],
       View: composeStory(story as never, meta as never) as unknown as ComponentType<Args>,
     };
