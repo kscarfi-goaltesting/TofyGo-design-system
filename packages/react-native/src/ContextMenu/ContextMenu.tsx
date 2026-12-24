@@ -24,7 +24,7 @@ export function ContextMenu({ children, label, items, size = 'md', testID, style
   return (
     <View ref={ref} testID={testID} role={listed ? 'listitem' : undefined} style={[styles.row, { gap: t.space.xs }, style]}>
       {/* İçerikte basılan bir öğe varsa uzun basmayı o duyar, yoksa bu kutu. Ekran okuyucu görünen butonu kullanır. */}
-      <Pressable accessible={false} onLongPress={hold} style={styles.content}>
+      <Pressable accessible={false} focusable={false} onLongPress={hold} style={styles.content}>
         <TriggerProvider value={{ onLongPress: hold }}>
           {/* Listenin içinde satırın yerini menü tutar; sarılan ListItem ikinci bir satır saymaz. */}
           <ListContext value={false}>{children}</ListContext>
