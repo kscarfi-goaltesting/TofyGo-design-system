@@ -1,6 +1,7 @@
 import { AccessibilityInfo } from 'react-native';
-import { userEvent, waitFor } from '@testing-library/react-native';
+import { fireEvent, userEvent, waitFor } from '@testing-library/react-native';
 import { render } from '../../test/render.tsx';
+import { RevealContext } from '../internal/screen.ts';
 import { HintButton } from './HintButton.tsx';
 
 const hint = 'Look at the sky in the picture.';
@@ -33,5 +34,19 @@ describe('HintButton', () => {
     expect(queryByLabelText(label)).toBeNull();
     await update(<HintButton hint={hint} open />);
     expect(queryByLabelText(label)).not.toBeNull();
+  });
+
+  it('çubuktan açık gelen ipucu da duyurulur, kayan ekran ona iner', async () => {
+    const say = jest.spyOn(AccessibilityInfo, 'announceForAccessibilityWithOptions').mockImplementation(() => {});
+    const reveal = jest.fn();
+    const { getByLabelText } = await render(
+      <RevealContext value={reveal}>
+        <HintButton hint={hint} defaultOpen />
+      </RevealContext>,
+    );
+    expect(say).toHaveBeenCalledWith(label, { queue: true });
+    await fireEvent(getByLabelText(label).parent!, 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 300, height: 120 } } });
+    expect(reveal).toHaveBeenCalledTimes(1);
+    say.mockRestore();
   });
 });

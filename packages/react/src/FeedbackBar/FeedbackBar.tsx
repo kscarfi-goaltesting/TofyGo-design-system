@@ -1,5 +1,5 @@
 import { memo, useEffect, useEffectEvent, useRef, useState, type RefObject } from 'react';
-import { answerMoment, FeedbackBarTexts, timing, useMessages, usePresence, type FeedbackBarProps as CoreFeedbackBarProps } from '@tofygo/core';
+import { answerMoment, feedbackWords, FeedbackBarTexts, timing, useMessages, usePresence, type FeedbackBarProps as CoreFeedbackBarProps } from '@tofygo/core';
 import { CheckCircleIcon, LightbulbIcon, NotYetIcon } from '@tofygo/icons';
 import { Button } from '../Button/Button.tsx';
 import { Icon } from '../Icon/Icon.tsx';
@@ -30,7 +30,7 @@ export function FeedbackBar({ testID, className, id, ref, ...content }: Feedback
   const bar = useRef<HTMLDivElement>(null);
   usePinned(bar, isMounted);
   const pressed = useLastPress();
-  const text = kind && [content.title ?? messages[kind], content.message].filter(Boolean).join(' ');
+  const text = kind && [feedbackWords(messages, { ...content, kind }).title, content.message].filter(Boolean).join(' ');
   return (
     <div ref={useMergedRef(bar, ref)} id={id} className={cx('tg-feedback-bar', className)} data-testid={testID}>
       {/* Her zaman sayfada durur; sonuç ancak böyle duyurulur. Odak butona geçtikten sonra söylenir, sonra silinir: cümle iki kez okunmaz. */}
@@ -61,7 +61,7 @@ function useLastPress(): RefObject<Element | null> {
 
 /** Kapanırken son içeriğiyle kalır: `kind` boşalınca yeniden çizilmez. */
 const Panel = memo(
-  function Panel({ kind, title, message, actionLabel, onAction, tofy = true, pressed }: Omit<FeedbackBarProps, 'testID' | 'className' | 'id' | 'ref'> & { pressed: RefObject<Element | null> }) {
+  function Panel({ kind, onAction, tofy = true, pressed, ...content }: Omit<FeedbackBarProps, 'testID' | 'className' | 'id' | 'ref'> & { pressed: RefObject<Element | null> }) {
     const messages = useMessages(FeedbackBarTexts);
     const effects = useEffects();
     const reduced = useReducedMotion();
@@ -96,6 +96,7 @@ const Panel = memo(
     if (!kind) return null;
     const moment = answerMoment(kind).steps.find((step) => step.part === 'tofy');
     const motion = tofy && (kind === 'correct' || kind === 'not-yet') ? kind : null;
+    const { title, action: label } = feedbackWords(messages, { ...content, kind });
     return (
       <div ref={panel} className="tg-feedback-bar__panel" data-kind={kind} data-tofy={motion !== null || undefined} data-settled={settled || undefined}>
         <div className="tg-feedback-bar__row">
@@ -107,12 +108,12 @@ const Panel = memo(
           <div className="tg-feedback-bar__text">
             <div className="tg-feedback-bar__title">
               <Icon {...icons[kind]} size="md" />
-              <span className="tg-feedback-bar__words">{title ?? messages[kind]}</span>
+              <span className="tg-feedback-bar__words">{title}</span>
             </div>
-            {message && <div className="tg-feedback-bar__message">{message}</div>}
+            {content.message && <div className="tg-feedback-bar__message">{content.message}</div>}
           </div>
           <Button ref={action} onPress={onAction} className="tg-feedback-bar__action">
-            {actionLabel ?? messages[`${kind}-action`]}
+            {label}
           </Button>
         </div>
       </div>

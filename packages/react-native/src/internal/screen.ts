@@ -1,5 +1,5 @@
 import { createContext, use } from 'react';
-import type { ViewStyle } from 'react-native';
+import type { HostInstance, ViewStyle } from 'react-native';
 import { SafeAreaInsetsContext, type EdgeInsets } from 'react-native-safe-area-context';
 import { useTokens } from '../TofyProvider/context.ts';
 
@@ -20,6 +20,9 @@ export interface ScreenRoom {
 }
 
 export const ScreenContext = createContext<ScreenRoom | null>(null);
+
+/** Kayan ekran, sonradan gelen bir parçayı görünür yere kaydırır. Kaymayan ekranda yoktur. */
+export const RevealContext = createContext<((part: HostInstance | null) => void) | null>(null);
 
 /**
  * Ekranın içinde kendi kayan kutu ekranın kenarına kadar uzanır: içerik kenar boşluğunda kesilmez, kaydırma çubuğu kenarda durur.

@@ -14,7 +14,12 @@ type Story = StoryObj<typeof meta>;
 
 export const Correct: Story = {};
 export const NotYet: Story = { args: { kind: 'not-yet' } };
+/** Sesi olmayan soruda çubuk dinletmez, bir daha baktırır. */
+export const NotYetNoAudio: Story = { args: { kind: 'not-yet', hasAudio: false } };
+/** İpucu çubukta yazar, buton soruya döndürür. */
 export const Hint: Story = { args: { kind: 'hint', message: 'It says “meow”.' } };
+/** İpucu HintButton içinde açılacaksa çubuk yalnızca onu önerir. */
+export const HintOffer: Story = { args: { kind: 'hint' } };
 export const Revealed: Story = { args: { kind: 'revealed', message: 'A cat says “meow”.' } };
 
 export const Overview: Story = {

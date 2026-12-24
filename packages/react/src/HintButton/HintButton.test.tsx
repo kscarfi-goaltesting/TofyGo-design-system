@@ -1,7 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
-import { hintButtonSizes } from '@tofygo/core';
+import { hintButtonSizes, useAnswerFlow } from '@tofygo/core';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
+import { FeedbackBar } from '../FeedbackBar/FeedbackBar.tsx';
 import { HintButton } from './HintButton.tsx';
 
 const hint = 'Look at the sky in the picture.';
@@ -67,5 +68,39 @@ describe('HintButton', () => {
     await expect.element(getByText(hint, { exact: true })).toBeVisible();
     await Promise.all(container.getAnimations({ subtree: true }).filter((one) => one instanceof CSSAnimation).map((one) => one.finished));
     await expectNoAxeProblems(container);
+  });
+
+  it('çubuktaki "Show a hint" ipucunu açık getirir, duyurur ve ekranın dışında bırakmaz', async () => {
+    function Screen() {
+      const flow = useAnswerFlow({ answer: 'rainy' });
+      return (
+        <div data-testid="screen" style={{ height: 320, overflow: 'auto' }}>
+          <button onClick={() => flow.choose('sunny')}>sunny</button>
+          <button onClick={() => flow.choose('snowy')}>snowy</button>
+          <div style={{ height: 400 }} />
+          {flow.isHintReady && !flow.feedback && <HintButton hint={hint} defaultOpen />}
+          <FeedbackBar kind={flow.feedback} playKey={flow.attempts} hasAudio={false} onAction={flow.proceed} />
+        </div>
+      );
+    }
+    const { getByRole, getByText, getByTestId, container } = await render(<Screen />);
+    await userEvent.click(getByRole('button', { name: 'sunny' }));
+    await userEvent.click(getByRole('button', { name: 'Try again' }));
+    await userEvent.click(getByRole('button', { name: 'snowy' }));
+    expect(container.querySelector('.tg-hint-button')).toBeNull();
+    await userEvent.click(getByRole('button', { name: 'Show a hint' }));
+    const words = getByText(hint, { exact: true });
+    await expect.element(words).toBeVisible();
+    await expect.element(getByText(`Tofy says: ${hint}`)).toBeInTheDocument();
+    const bottom = () => getByTestId('screen').element().getBoundingClientRect().bottom - words.element().getBoundingClientRect().bottom;
+    await expect.poll(bottom).toBeGreaterThanOrEqual(0);
+  });
+
+  it('sayfayla birlikte açık gelen ipucu duyurulmaz', async () => {
+    const active = vi.spyOn(navigator, 'userActivation', 'get').mockReturnValue({ isActive: false, hasBeenActive: false } as UserActivation);
+    const { getByRole } = await render(<HintButton hint={hint} defaultOpen />);
+    await new Promise((resolve) => setTimeout(resolve, 200));
+    expect(getByRole('status').elements()).toHaveLength(0);
+    active.mockRestore();
   });
 });

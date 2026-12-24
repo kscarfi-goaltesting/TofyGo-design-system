@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { AnswerGroup, FeedbackBar, LessonProgress, SafeAreaScreen, Text, useAnswerFlow } from '@tofygo/react-native';
+import { AnswerGroup, FeedbackBar, LessonProgress, QuestionHeader, SafeAreaScreen, useAnswerFlow } from '@tofygo/react-native';
 
 const options = [
   { value: 'cat', label: 'A cat' },
@@ -26,13 +26,14 @@ export default function QuestionScreen() {
         <FeedbackBar
           kind={flow.feedback}
           playKey={flow.attempts}
+          hasAudio={false}
           message={flow.feedback === 'hint' ? question.hint : undefined}
           onAction={next}
         />
       }
     >
       <LessonProgress value={index + (flow.isFinished ? 1 : 0)} total={questions.length} />
-      <Text size="question">{question.title}</Text>
+      <QuestionHeader>{question.title}</QuestionHeader>
       <AnswerGroup label={question.title} options={options} flow={flow} />
     </SafeAreaScreen>
   );

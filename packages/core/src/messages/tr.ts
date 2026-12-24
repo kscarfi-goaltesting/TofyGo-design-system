@@ -258,12 +258,14 @@ export const AnswerOption: Messages['AnswerOption'] = { selected: 'Bakıyoruz…
 export const FeedbackBar: Messages['FeedbackBar'] = {
   correct: 'Evet! İşte bu.',
   'not-yet': 'Henüz değil. Bir daha dinle.',
+  'not-yet-silent': 'Henüz değil. Bir daha bak.',
   hint: 'Gel, birlikte bakalım.',
   revealed: 'Cevap bu.',
   'correct-action': 'Sonraki',
   'not-yet-action': 'Dinle',
   'hint-action': 'İpucu göster',
   'revealed-action': 'Sonraki',
+  'again-action': 'Yeniden dene',
 };
 
 export const HintButton: Messages['HintButton'] = { show: 'İpucu göster', hide: 'İpucunu gizle' };

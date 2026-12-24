@@ -305,16 +305,18 @@ export const AnswerGroup = { keyboard: 'Use arrow keys to move, Space to answer.
 /** Şıkkın üstünde görünen durum kelimesi. Renk tek başına anlam taşımaz. */
 export const AnswerOption = { selected: 'Checking…', correct: 'Yes', 'not-yet': 'Not yet', revealed: 'This one', disabled: 'Tried' };
 
-/** Çubuğun sözü `[kind]`, butonu `[kind-action]`. */
+/** Çubuğun sözü `[kind]`, butonu `[kind-action]`. Hangisinin söyleneceğini `feedbackWords` seçer. */
 export const FeedbackBar = {
   correct: 'Yes! That’s the one.',
   'not-yet': 'Not yet. Listen once more.',
+  'not-yet-silent': 'Not yet. Look once more.',
   hint: 'Let’s look at it together.',
   revealed: 'This is the one.',
   'correct-action': 'Next',
   'not-yet-action': 'Listen',
   'hint-action': 'Show a hint',
   'revealed-action': 'Next',
+  'again-action': 'Try again',
 };
 
 export const HintButton = { show: 'Show a hint', hide: 'Hide the hint' };

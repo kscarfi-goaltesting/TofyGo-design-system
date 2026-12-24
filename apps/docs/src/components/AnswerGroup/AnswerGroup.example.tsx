@@ -14,7 +14,7 @@ export default function Example() {
         <Text size="question">Which one says “meow”?</Text>
         <AnswerGroup label="Which one says meow?" options={options} flow={flow} />
       </Stack>
-      <FeedbackBar kind={flow.feedback} playKey={flow.attempts} message={flow.feedback === 'hint' ? 'It has soft paws.' : undefined} onAction={flow.proceed} />
+      <FeedbackBar kind={flow.feedback} playKey={flow.attempts} hasAudio={false} message={flow.feedback === 'hint' ? 'It has soft paws.' : undefined} onAction={flow.proceed} />
     </Stack>
   );
 }
