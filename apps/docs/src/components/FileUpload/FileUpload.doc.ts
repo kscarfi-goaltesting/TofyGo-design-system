@@ -1,0 +1,59 @@
+import type { ComponentDoc } from '../../doc.ts';
+
+export default {
+  summary: 'Yetişkinin dosya verdiği alan: seçer ya da bırakır, her dosya bir satır olur.',
+  when: ['Öğretmen kelime listesi ya da sınıf listesi yükler.', 'Dosyanın türü ve boyu baştan bellidir.'],
+  whenNot: [
+    { text: 'Çocuk ekranında. Çocuktan dosya ve fotoğraf istenmez' },
+    { text: 'Çocuğun resmi gösterilecekse. Fotoğraf yerine hayvanlı avatar vardır', use: 'Avatar' },
+    { text: 'Birkaç satır yazı yetiyorsa', use: 'Textarea' },
+  ],
+  anatomy: {
+    story: 'WithFiles',
+    parts: [
+      { name: 'Ad', selector: '.tg-field__label', text: 'Hangi dosyanın istendiğini söyler.' },
+      { name: 'Dosya yeri', selector: '.tg-file-upload__zone', text: 'Bütün alan basılır ve dosya bırakılır. Kesik çizgi doldurulacak yer demektir.' },
+      { name: 'Sınırlar', selector: '.tg-file-upload__limits', text: 'Alınan türler ve en büyük boy.' },
+      { name: 'Dosya satırı', selector: '.tg-file-upload__row', text: 'Ad, boy ve durum.' },
+      { name: 'İlerleme', selector: '.tg-file-upload__row .tg-progress-bar', text: 'Yükleme sürerken çubuk ve giden boy.' },
+      { name: 'Kaldır', selector: '.tg-file-upload__row .tg-icon-button', text: 'Sorusuz kaldırır. Yarıda kalanda yanında yeniden dene durur.' },
+    ],
+  },
+  rules: [
+    { id: 'say-limits', do: 'Tür ve en büyük boy alanda yazıyor.', dont: 'Alan neyi aldığını söylemiyor.', why: 'Sınırı seçtikten sonra öğrenen kişi dosyayı iki kez hazırlar.' },
+    { id: 'say-next', do: 'Satır ne yapılacağını söylüyor.', dont: 'Satırda hata kodu var.', why: 'Kod kimseye bir sonraki adımı göstermez.' },
+    { id: 'say-what', do: 'Ad dosyanın ne olduğunu, açıklama içini söylüyor.', dont: 'Ad yalnızca "Upload".', why: 'Ekran okuyucu yalnızca alanın adını okuduğunda da ne isteneceği bellidir.' },
+  ],
+  behavior: [
+    { topic: 'Seçme', text: 'Bütün alan basılır. Web’de tarayıcının, native’de `openPicker` ile verilen seçici açılır.' },
+    { topic: 'Bırakma', text: 'Web’de dosya alana sürüklenebilir. Aynı iş butonla da yapılır.' },
+    { topic: 'Uymayan dosya', text: 'Uygulamaya gitmez. Hangi dosyanın neden alınmadığı alanın altında yazar.' },
+    { topic: 'Tek dosya', text: '`multiple` yoksa dosya gelince yer kapanır, kaldırılınca geri gelir.' },
+    { topic: 'Yükleme', text: 'Yüklemeyi uygulama yapar. Durumu `useFileUpload` tutar ve `files` ile gelir.' },
+    { topic: 'Duyuru', text: 'Başlayan, biten ve yarıda kalan her dosya ekran okuyucuya söylenir.' },
+  ],
+  motion: {
+    story: 'Uploading',
+    moments: [
+      { when: 'Dosya alanın üstüne gelince', what: 'Yüzey tek renk olur ve "Drop to add" yazar.', tokens: ['motion.state'] },
+      { when: 'Dosya eklenince', what: 'Satır aşağıdan yükselerek gelir.', tokens: ['motion.open', 'motion.fade'] },
+      { when: 'Yükleme ilerleyince', what: 'Çubuk uzar, geri gitmez.', tokens: ['motion.progress'] },
+    ],
+  },
+  writing: {
+    rules: ['Ad, dosyanın ne olduğunu söyler.', 'Yarıda kalan satır ne yapılacağını söyler.', 'Hata kodu yazılmaz.'],
+    examples: [
+      { audience: 'adult', good: 'Word list', bad: 'Upload' },
+      { audience: 'adult', good: 'This file is over 10 MB. Pick a smaller one.', bad: 'Upload error 413.' },
+    ],
+  },
+  accessibility: {
+    keyboard: [
+      { keys: 'Tab', does: 'Alana, sonra her satırın butonlarına gelir.' },
+      { keys: 'Enter ya da Boşluk', does: 'Dosya seçiciyi açar.' },
+    ],
+    says: ['Word list, One word in each row. CSV, Up to 10 MB', 'words.csv is uploaded.', 'Remove words.csv, button'],
+    notes: ['Sürükleme tek yol değildir: klavye ve dokunma aynı işi yapar.', 'Satır kaldırılınca odak sıradaki satıra, satır kalmadıysa alana geçer.'],
+  },
+  related: ['ProgressBar', 'TextField', 'Textarea', 'Alert'],
+} satisfies ComponentDoc;

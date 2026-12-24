@@ -1,0 +1,189 @@
+.tg-file-upload__zone {
+  --_radius: var(--tg-file-upload-radius);
+  --_line: var(--tg-line-width-control);
+  --_pressed: var(--tg-file-upload-pressed);
+  --_padding: var(--tg-file-upload-padding-md);
+  --_place: var(--tg-file-upload-place-md);
+  --_place-radius: var(--tg-file-upload-place-radius-md);
+  --_choose-height: var(--tg-file-upload-choose-height-md);
+  --_choose-radius: var(--tg-file-upload-choose-radius-md);
+  --_choose-type: var(--tg-file-upload-choose-type-md);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--tg-file-upload-gap);
+  align-items: center;
+  padding: var(--_padding);
+  border: var(--_line) dashed var(--tg-file-upload-border);
+  border-radius: var(--_radius);
+  background-color: var(--tg-file-upload-fill);
+  color: var(--tg-text-default);
+  text-align: center;
+}
+
+.tg-file-upload__zone:where([data-size='lg']) {
+  --_padding: var(--tg-file-upload-padding-lg);
+  --_place: var(--tg-file-upload-place-lg);
+  --_place-radius: var(--tg-file-upload-place-radius-lg);
+  --_choose-height: var(--tg-file-upload-choose-height-lg);
+  --_choose-radius: var(--tg-file-upload-choose-radius-lg);
+  --_choose-type: var(--tg-file-upload-choose-type-lg);
+}
+
+.tg-file-upload__zone:where([data-status='not-yet']) {
+  border-color: var(--tg-file-upload-not-yet-border);
+}
+
+.tg-file-upload__zone:where([data-disabled]) {
+  border-color: var(--tg-file-upload-disabled-border);
+  color: var(--tg-file-upload-disabled-text);
+}
+
+/* Gerçek giriş bütün alanı kaplar: basmak da, bırakmak da, klavye de onundur. */
+.tg-file-upload__input {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.tg-file-upload__zone:has(:focus-visible) {
+  outline: var(--tg-line-width-focus) solid var(--tg-border-focus);
+  outline-offset: var(--tg-offset-focus);
+}
+
+.tg-file-upload__place {
+  display: grid;
+  place-items: center;
+  inline-size: var(--_place);
+  block-size: var(--_place);
+  border-radius: var(--_place-radius);
+  background-color: var(--tg-file-upload-place-fill);
+}
+
+.tg-file-upload__ways {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--tg-file-upload-gap);
+  align-items: center;
+  justify-content: center;
+}
+
+.tg-file-upload__choose {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--_choose-height);
+  padding-inline: var(--tg-file-upload-choose-padding);
+  border-radius: var(--_choose-radius);
+  background-color: var(--tg-file-upload-choose-fill);
+  color: var(--tg-file-upload-choose-text);
+  font: var(--_choose-type);
+}
+
+.tg-file-upload__zone:where([data-disabled]) .tg-file-upload__choose {
+  background-color: var(--tg-fill-disabled);
+  color: inherit;
+}
+
+/* Sürükleme ancak fareyle olur; dokunmatik ekranda sözü edilmez. */
+.tg-file-upload__drop {
+  display: none;
+  font: var(--tg-type-body);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tg-file-upload__drop {
+    display: inline;
+  }
+}
+
+.tg-file-upload__limits {
+  color: var(--tg-text-soft);
+  font: var(--tg-type-helper);
+}
+
+.tg-file-upload__zone:where([data-disabled]) .tg-file-upload__limits {
+  color: inherit;
+}
+
+/* Dosya alanın üstündeyken bütün yüzey tek renk olur ve ne olacağını söyler. */
+.tg-file-upload__over {
+  position: absolute;
+  inset: calc(-1 * var(--_line));
+  display: flex;
+  flex-direction: column;
+  gap: var(--tg-file-upload-gap);
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--_radius);
+  background-color: var(--tg-file-upload-drop-fill);
+  color: var(--tg-file-upload-drop-text);
+  font: var(--tg-file-upload-drop-type);
+  opacity: 0;
+  transition: opacity var(--tg-motion-state);
+  pointer-events: none;
+}
+
+.tg-file-upload__over[data-visible] {
+  opacity: 1;
+}
+
+.tg-file-upload__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--tg-file-upload-row-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tg-file-upload__zone + .tg-file-upload__list {
+  margin-block-start: var(--tg-file-upload-row-gap);
+}
+
+.tg-file-upload__row {
+  display: flex;
+  gap: var(--tg-file-upload-gap);
+  align-items: center;
+  padding: var(--tg-file-upload-row-padding);
+  border-radius: var(--tg-file-upload-row-radius);
+  background-color: var(--tg-file-upload-row-fill);
+  color: var(--tg-text-default);
+  animation:
+    tg-rise var(--tg-motion-open),
+    tg-fade var(--tg-motion-fade);
+}
+
+.tg-file-upload__about {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--tg-file-upload-text-gap);
+  min-inline-size: 0;
+}
+
+.tg-file-upload__name {
+  font: var(--tg-file-upload-name);
+  overflow-wrap: anywhere;
+}
+
+.tg-file-upload__note {
+  color: var(--tg-text-soft);
+  font: var(--tg-type-helper);
+  overflow-wrap: anywhere;
+}
+
+.tg-file-upload__row:where([data-state='not-yet']) .tg-file-upload__note {
+  color: var(--tg-text-default);
+}
+
+@media (forced-colors: active) {
+  .tg-file-upload__row,
+  .tg-file-upload__choose,
+  .tg-file-upload__over[data-visible] {
+    border: var(--tg-line-width-control) solid CanvasText;
+  }
+}
