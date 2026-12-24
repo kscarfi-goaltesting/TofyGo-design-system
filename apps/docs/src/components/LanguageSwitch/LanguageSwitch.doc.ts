@@ -26,6 +26,10 @@ export default {
     { topic: 'Kaç dil', text: 'İki ve üç dil SegmentedControl, dört ve fazlası Select olur. Karar kendiliğinden verilir.' },
     { topic: 'Değer', text: 'Seçimi saklamaz ve uygulamanın dilini kendi değiştirmez. Kodu alıp TofyProvider’a `locale` olarak sen verirsin.' },
     { topic: 'Çocuk ekranı', text: 'Çocuk ekranında ParentGate’in arkasında durur.' },
+    { topic: 'Dar kap', text: 'İki ya da üç dil yan yana sığmazsa alt alta iner. Yazı kesilmez.' },
+    { topic: 'Uzun metin', text: 'Dilin kendi adı yazılır ve kısadır. Uzun ad alt satıra iner.' },
+    { topic: 'Boş hâl', text: 'Yoktur: bir dil her zaman seçilidir. Tek dil varsa bileşen konmaz.' },
+    { topic: 'Hata hâli', text: 'Yoktur: görünen her dil geçerlidir. Dil dosyası gelemezse uygulama eski dilde kalır.' },
   ],
   motion: {
     story: 'Default',
