@@ -168,7 +168,8 @@ const styles = StyleSheet.create({
   inline: { flexShrink: 1, maxWidth: '100%' },
   content: { flexDirection: 'row', alignItems: 'flex-start' },
   side: { flexDirection: 'row', alignItems: 'center' },
-  text: { flex: 1, minWidth: 0 },
+  // Taban 0 olsaydı satır, yan yana dizide yazısını genişliğine saymaz ve harf harf bölünürdü.
+  text: { flexGrow: 1, flexShrink: 1, minWidth: 0 },
   fit: { flexShrink: 1 },
   mark: { ...StyleSheet.absoluteFill, alignItems: 'center', justifyContent: 'center' },
 });
