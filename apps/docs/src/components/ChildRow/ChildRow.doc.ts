@@ -28,6 +28,9 @@ export default {
     { topic: 'Uzun metin', text: 'Ad ve son iş alt satıra iner, kesilmez.' },
     { topic: 'Seçim', text: '`selected` verilen satır seçilebilir. Seçili olan zemin, çerçeve ve onay işaretiyle ayrılır.' },
     { topic: 'Bağlantı', text: 'Web\'de `href` verilince satır bağlantı olur, yeni sekmede de açılır. iOS ve Android\'de `onPress` kullanılır.' },
+    { topic: 'Dar kap', text: 'Satır kabını doldurur. İşaret ezilmez, ad kalan yere sarılır.' },
+    { topic: 'Boş hâl', text: 'Henüz iş yapmamış çocukta `activity` bunu söyler: “Ready to start”. Çocuk yoksa listeye `EmptyState` konur.' },
+    { topic: 'Hata hâli', text: 'Yoktur: satır çocuğu eksik ya da geride diye işaretlemez.' },
   ],
   motion: {
     story: 'Selectable',
