@@ -29,5 +29,5 @@
 }
 
 .tg-mark:where([data-turn][data-visible]) :where(.tg-icon) {
-  animation: tg-turn var(--tg-motion-icon) var(--_delay, 0ms) both;
+  animation: tg-turn var(--tg-motion-icon) var(--_delay, 0ms) backwards;
 }

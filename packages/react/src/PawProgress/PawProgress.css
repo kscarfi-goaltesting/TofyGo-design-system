@@ -48,7 +48,7 @@
 
 .tg-paw-progress:where([data-playing='fade']) :where([data-turn]) .tg-paw__full,
 .tg-paw-progress:where([data-playing='fade'][data-done]) .tg-paw__pad .tg-paw__full {
-  animation: tg-fade var(--tg-motion-reduced) both;
+  animation: tg-fade var(--tg-motion-reduced) backwards;
 }
 
 .tg-paw-progress :where(.tg-paw__pad) {

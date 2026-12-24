@@ -19,7 +19,7 @@
 
 .tg-skip-link:where(:focus) {
   transform: none;
-  animation: tg-fade var(--tg-motion-fade) both;
+  animation: tg-fade var(--tg-motion-fade) backwards;
 }
 
 /* Belgede bulunduğu yere, görünen hâliyle çizilir. */

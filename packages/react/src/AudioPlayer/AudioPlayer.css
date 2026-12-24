@@ -25,7 +25,7 @@
   font: var(--tg-audio-player-message);
   text-align: center;
   text-wrap: balance;
-  animation: tg-fade var(--tg-motion-fade) both;
+  animation: tg-fade var(--tg-motion-fade) backwards;
 }
 
 .tg-audio-player__extras {

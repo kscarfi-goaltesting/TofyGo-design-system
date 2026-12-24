@@ -69,7 +69,7 @@
   justify-content: center;
   padding: var(--tg-image-padding);
   color: var(--tg-image-text);
-  animation: tg-fade var(--tg-motion-fade) both;
+  animation: tg-fade var(--tg-motion-fade) backwards;
 }
 
 /* Kap sorgusu bileşenin token'ını okuyamaz. Çerçeve `icon-from`dan darsa bu hesap sıfıra iner, ikonun yeri yazıya kalır. */

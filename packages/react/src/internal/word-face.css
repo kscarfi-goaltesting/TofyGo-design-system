@@ -119,7 +119,7 @@
 
 /* "Henüz değil" oku bir tur döner. */
 .tg-face-badge:where([data-status='not-yet']) .tg-face-badge__icon {
-  animation: tg-turn var(--tg-motion-icon) var(--_delay, 0ms) both;
+  animation: tg-turn var(--tg-motion-icon) var(--_delay, 0ms) backwards;
 }
 
 /* Dev iz: kartın köşesinden taşar. */

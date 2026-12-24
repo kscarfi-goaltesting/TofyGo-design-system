@@ -227,7 +227,7 @@
 }
 
 .tg-overlay:where([data-entering]) .tg-overlay__scrim {
-  animation: tg-fade var(--tg-motion-fade) both;
+  animation: tg-fade var(--tg-motion-fade) backwards;
 }
 
 .tg-overlay:where([data-entering]) .tg-overlay__panel {

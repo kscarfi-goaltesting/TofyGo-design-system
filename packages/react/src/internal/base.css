@@ -44,7 +44,7 @@
 
 /*
  * Ortak gelişler. Bileşen ikisini birlikte yazar:
- *   animation: tg-rise var(--tg-motion-open) both, tg-fade var(--tg-motion-fade) both;
+ *   animation: tg-rise var(--tg-motion-open) backwards, tg-fade var(--tg-motion-fade) backwards;
  * Azaltılmış harekette ilki token'dan 0 ms olur, geriye 150 ms'lik belirme kalır.
  */
 @keyframes tg-fade {

@@ -95,7 +95,7 @@
   font: var(--tg-audio-button-message);
   text-align: center;
   text-wrap: balance;
-  animation: tg-fade var(--tg-motion-fade) both;
+  animation: tg-fade var(--tg-motion-fade) backwards;
 }
 
 @media (forced-colors: active) {

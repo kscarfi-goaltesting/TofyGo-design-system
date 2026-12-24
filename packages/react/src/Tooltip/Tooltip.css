@@ -17,7 +17,7 @@
 }
 
 .tg-tooltip:where([data-entering]) {
-  animation: tg-fade var(--tg-motion-fade) both;
+  animation: tg-fade var(--tg-motion-fade) backwards;
 }
 
 .tg-tooltip:where([data-exiting]) {

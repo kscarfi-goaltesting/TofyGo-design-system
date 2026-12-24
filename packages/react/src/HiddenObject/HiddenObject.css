@@ -148,7 +148,7 @@
 
 .tg-hidden-object__line :where(span) {
   display: block;
-  animation: tg-fade var(--tg-motion-fade) both;
+  animation: tg-fade var(--tg-motion-fade) backwards;
 }
 
 .tg-hidden-object__list {
