@@ -48,6 +48,7 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', flexWrap: 'wrap', width: '100%', alignSelf: 'center' },
   own: { maxWidth: '100%' },
   end: { maxWidth: '100%', marginStart: 'auto' },
-  secondary: { flexDirection: 'row', flexGrow: 1, flexShrink: 1, maxWidth: '100%' },
-  main: { flexDirection: 'row', flexGrow: 999, flexShrink: 1, maxWidth: '100%' },
+  // Kendileri satır değildir: içi büyüyen satırı Yoga tam genişlikte ölçer, sığan iki butona iki satırlık yer ayırır.
+  secondary: { flexGrow: 1, flexShrink: 1, maxWidth: '100%' },
+  main: { flexGrow: 999, flexShrink: 1, maxWidth: '100%' },
 });
