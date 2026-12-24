@@ -10,6 +10,8 @@ Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
 **Belirirken ölçülen yazı.** Safari motorunda bekleme ekranının yazısı düşük kontrastlı göründü. Yazı daha belirirken, yarı saydamken ölçülmüştü. Ortak yardımcı artık süren hareketin bitmesini bekliyor. Kural: kontrast yalnızca duran ekranda ölçülür.
 
+**Şehirler bazen boş çekiliyordu.** Görsel karşılaştırma şehir penceresinde fark buldu; ilk açıklamam "makine yavaştı" oldu ve yanlıştı. Yerelde aynı fark aynı piksel sayısıyla çıktı. Fotoğraf aracı sayfayı bir an 1 × 1 piksele indiriyordu; pencere kendini çok dar sanıp şehirleri söküyor, sonra yeniden yüklüyordu. Kapalı bir sekmede de aynısı olurdu. Genişlik 0 gelince artık son karar durur, iki platformda da testi var. Boş görüntü bir referansa da girmişti, o yeniden çekildi. Kural: tek tük düşen denemeye "yavaşlık" demeden önce aynı hata yerelde aranır.
+
 ## Bağımsız tasarım eleştirisi (24 Aralık, gece)
 
 Sistemi yapmayan bir ajan altı ekrana, 34 bileşene ve kitaba yalnızca görüntüden baktı: 10 üzerinden 7 verdi, 12 bulgu yazdı. Bir insan tasarımcı değildir. Bulgular düzeldi, iki öneri bilerek yapılmadı:
