@@ -5,7 +5,7 @@ Sekiz yaş ve üstü çocukların İngilizce yolculuğu için tek tasarım dili.
 <p align="center">
   <picture>
     <source srcset="docs/gorsel/tanitim-koyu.webp" media="(prefers-color-scheme: dark)">
-    <img src="docs/gorsel/tanitim.webp" alt="Örnek ekranlar: soru, doğru cevap, pasaport ve öğretmen paneli" width="960">
+    <img src="docs/gorsel/tanitim.webp" alt="Örnek ekranlar: öğretmen paneli, pasaport ve doğru cevap" width="960">
   </picture>
 </p>
 
@@ -101,6 +101,15 @@ pnpm verify
 | `apps/mobile` | Hikâyeleri Android emülatöründe ve iPhone simülatöründe çizen uygulama |
 | `kitap`, `apps/kitap` | GitBook düzeninde kitap ve onu siteye çeviren derleyici |
 | `docs` | [Görev](docs/BRIEF.md), [kararlar](docs/decisions/), [bileşen matrisi](docs/bilesen-matrisi.md), [ilerleme](docs/ilerleme.md), [hata günlüğü](docs/build-log.md) |
+
+## Kanıt
+
+| Ne | Nerede |
+|---|---|
+| Ne istendi, nasıl denendi, sonuç ne | [Kabul listesi](docs/kabul-listesi.md) |
+| Denenemeyenler ve bilinen sınırlar | [Rapor](docs/rapor.md) |
+| Android emülatöründen ve iPhone simülatöründen görüntüler | [`native-goruntuler` dalı](https://github.com/kscarfi-goaltesting/TofyGo-design-system/tree/native-goruntuler) |
+| Her gönderimde koşan denetimler | [GitHub Actions](https://github.com/kscarfi-goaltesting/TofyGo-design-system/actions) |
 
 Katkı kuralları: [kitabın katkı bölümü](kitap/katki.md), kısa özet [CLAUDE.md](CLAUDE.md).
 
