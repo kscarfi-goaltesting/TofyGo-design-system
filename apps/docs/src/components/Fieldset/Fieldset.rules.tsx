@@ -11,8 +11,8 @@ export default {
     ),
     dont: (
       <Fieldset legend="Information about your child">
-        <TextField label="Your child's first name" />
-        <TextField label="Your child's school" />
+        <TextField label="Your child’s first name" />
+        <TextField label="Your child’s school" />
       </Fieldset>
     ),
   },

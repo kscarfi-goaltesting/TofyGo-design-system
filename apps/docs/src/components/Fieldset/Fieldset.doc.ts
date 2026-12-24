@@ -23,8 +23,11 @@ export default {
   ],
   behavior: [
     { topic: 'Kapatma', text: '`disabled` içindeki alanları, butonları ve iç içe grupları birlikte kapatır.' },
-    { topic: 'Sonuç', text: 'Grubun `message` cümlesi en altta durur. Alanın kendi sonucu alanda kalır.' },
+    { topic: 'Hata hâli', text: 'Birden çok alanı ilgilendiren `message` en altta durur. Tek alanın sonucu o alanda kalır.' },
     { topic: 'Düzen', text: 'Alanlar alt alta dizilir. Yan yana gerekiyorsa içine `Grid` konur.' },
+    { topic: 'Dar kap', text: 'Alanlar zaten alt altadır, kapla birlikte daralır.' },
+    { topic: 'Uzun metin', text: 'Başlık ve açıklama alt satıra iner, kesilmez.' },
+    { topic: 'Boş hâl', text: 'Yoktur: içinde alan olmayan grup konmaz.' },
   ],
   motion: { moments: [] },
   writing: {
