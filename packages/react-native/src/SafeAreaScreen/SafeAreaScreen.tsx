@@ -6,7 +6,7 @@ import { Surface } from '../Surface/Surface.tsx';
 import { useTokens } from '../TofyProvider/context.ts';
 import { useEdges } from '../internal/edges.ts';
 import type { NativeProps } from '../internal/native-props.ts';
-import { ScreenContext } from '../internal/screen.ts';
+import { ScreenContext, useWindowInsets, WindowInsetsContext } from '../internal/screen.ts';
 
 export interface SafeAreaScreenProps extends CoreSafeAreaScreenProps, NativeProps {}
 
@@ -15,6 +15,7 @@ const none: EdgeInsets = { top: 0, right: 0, bottom: 0, left: 0 };
 export function SafeAreaScreen({ children, tone, paw, scroll = false, footer, width = 'default', edges = screenEdges, testID, style, ref }: SafeAreaScreenProps) {
   const { padding, gap, width: widths } = useTokens().safeAreaScreen;
   const insets = use(SafeAreaInsetsContext) ?? none;
+  const windowInsets = useWindowInsets();
   const kept = useMemo(() => Object.fromEntries(screenEdges.map((edge) => [edge, edges.includes(edge) ? insets[edge] : 0])) as unknown as EdgeInsets, [edges, insets]);
   // İçerideki parça ekranın bıraktığı payı ikinci kez bırakmaz.
   const left = useMemo(() => Object.fromEntries(screenEdges.map((edge) => [edge, edges.includes(edge) ? 0 : insets[edge]])) as unknown as EdgeInsets, [edges, insets]);
@@ -26,23 +27,25 @@ export function SafeAreaScreen({ children, tone, paw, scroll = false, footer, wi
   const inside = [styles.content, { maxWidth: widths[width] + padding * 2 }];
 
   return (
-    <Surface ref={ref} testID={testID} tone={tone} paw={paw} padding="none" fill style={[styles.screen, style]}>
-      {/* Mutlak durur: Surface'in içi içeriğiyle uzar, burada boyu ekrandır ve uzun içerik kayar. */}
-      <View style={StyleSheet.absoluteFill}>
-        <View style={[styles.fill, { paddingTop: kept.top, paddingLeft: kept.left, paddingRight: kept.right }]}>
-          <SafeAreaInsetsContext value={left}>
-            {scroll ? (
-              <Scroller content={[inside, content]}>{children}</Scroller>
-            ) : (
-              <ScreenContext value={room}>
-                <View style={[inside, content, styles.fill]}>{children}</View>
-              </ScreenContext>
-            )}
-          </SafeAreaInsetsContext>
+    <WindowInsetsContext value={windowInsets}>
+      <Surface ref={ref} testID={testID} tone={tone} paw={paw} padding="none" fill style={[styles.screen, style]}>
+        {/* Mutlak durur: Surface'in içi içeriğiyle uzar, burada boyu ekrandır ve uzun içerik kayar. */}
+        <View style={StyleSheet.absoluteFill}>
+          <View style={[styles.fill, { paddingTop: kept.top, paddingLeft: kept.left, paddingRight: kept.right }]}>
+            <SafeAreaInsetsContext value={left}>
+              {scroll ? (
+                <Scroller content={[inside, content]}>{children}</Scroller>
+              ) : (
+                <ScreenContext value={room}>
+                  <View style={[inside, content, styles.fill]}>{children}</View>
+                </ScreenContext>
+              )}
+            </SafeAreaInsetsContext>
+          </View>
+          {hasFooter && <SafeAreaInsetsContext value={kept}>{footer}</SafeAreaInsetsContext>}
         </View>
-        {hasFooter && <SafeAreaInsetsContext value={kept}>{footer}</SafeAreaInsetsContext>}
-      </View>
-    </Surface>
+      </Surface>
+    </WindowInsetsContext>
   );
 }
 

@@ -1,6 +1,16 @@
 import { createContext, use } from 'react';
 import type { ViewStyle } from 'react-native';
+import { SafeAreaInsetsContext, type EdgeInsets } from 'react-native-safe-area-context';
 import { useTokens } from '../TofyProvider/context.ts';
+
+/** SafeAreaScreen bıraktığı payı içeridekine sıfır gösterir. Pencerenin gerçek payı burada kalır. */
+export const WindowInsetsContext = createContext<EdgeInsets | null>(null);
+
+/** Kendi penceresinde açılan katmanın payı: hangi ekranın içinden açılırsa açılsın çentik ve alt çubuk aynı yerdedir. */
+export function useWindowInsets(): EdgeInsets | null {
+  const insets = use(SafeAreaInsetsContext);
+  return use(WindowInsetsContext) ?? insets;
+}
 
 /** SafeAreaScreen'in bıraktığı kenar boşluğu. `bottom` güvenli payı da içerir. */
 export interface ScreenRoom {

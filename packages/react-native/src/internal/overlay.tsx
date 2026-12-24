@@ -13,7 +13,6 @@ import { createContext, use, useCallback, useEffect, useEffectEvent, useMemo, us
 import { KeyboardAvoidingView, Modal, Platform, ScrollView, StyleSheet, useWindowDimensions, View, type HostInstance, type StyleProp, type ViewProps, type ViewStyle } from 'react-native';
 import { GestureDetector, GestureHandlerRootView, usePanGesture } from 'react-native-gesture-handler';
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming, type AnimatedProps } from 'react-native-reanimated';
-import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 import { scheduleOnRN } from 'react-native-worklets';
 import { commonTexts, timing, useMessages, usePresence, type Placement } from '@tofygo/core';
 import { CloseIcon } from '@tofygo/icons';
@@ -27,6 +26,7 @@ import { ContainerProvider, RowContext, useAtLeast } from './container.tsx';
 import { InkContext } from './ink.ts';
 import { InterruptArea, useInterrupt } from './interrupt.tsx';
 import { animate, fade, fadeOut, slideDown, slideUp, type Keyframes } from './motion.ts';
+import { useWindowInsets } from './screen.ts';
 import { fromTokens } from './styles.ts';
 import { TriggerProvider } from './trigger.tsx';
 
@@ -292,7 +292,7 @@ function Panel({ form, testID, style, ref, onLayout, children }: PanelProps) {
 function WindowPanel({ width, style, ...panel }: Omit<PanelProps, 'form'> & { width: number }) {
   const t = useTokens();
   const { closing, settled } = use(PhaseContext);
-  const insets = use(SafeAreaInsetsContext);
+  const insets = useWindowInsets();
   const margin = t.overlay.margin;
   const move = motions(t).rise;
   return (
@@ -309,7 +309,7 @@ const FLICK = 500;
 function BottomPanel({ drag = false, tallest, maxWidth, style, testID, ref, children, ...frame }: Omit<FrameProps, 'gesture'> & { drag?: boolean | undefined; tallest?: number | undefined; maxWidth?: number | undefined; style?: StyleProp<ViewStyle>; testID?: string | undefined; ref?: Ref<HostInstance> | undefined }) {
   const t = useTokens();
   const { closing, settled } = use(PhaseContext);
-  const insets = use(SafeAreaInsetsContext);
+  const insets = useWindowInsets();
   const narrow = useNarrowWindow();
   const offset = useSharedValue(0);
   const height = useSharedValue(0);
@@ -388,7 +388,7 @@ export function placeBeside(anchor: Box, panel: { width: number; height: number 
 function PlacedPanel({ anchor, placement, align, still, width, style, ...panel }: Omit<PanelProps, 'form'> & { anchor: RefObject<HostInstance | null>; placement: Placement; align: 'start' | 'center' | 'end'; still: boolean; width: number }) {
   const t = useTokens();
   const { closing, settled } = use(PhaseContext);
-  const insets = use(SafeAreaInsetsContext);
+  const insets = useWindowInsets();
   const root = useRef<HostInstance>(null);
   const [room, setRoom] = useState<Box | null>(null);
   const [target, setTarget] = useState<Box | null>(null);
