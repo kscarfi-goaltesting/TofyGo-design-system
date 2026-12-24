@@ -19,6 +19,8 @@ export default {
     { topic: 'Boy', text: 'Verilmezse düzeyden gelir: 1 `display`, 2 `title`, 3 ve sonrası `card`.' },
     { topic: 'Dar kap', text: 'Yazı kabının genişliğine göre iki basamaktan birini alır. Ekrana değil, içinde durduğu yere bakar.' },
     { topic: 'Uzun ad', text: 'Satırlar dengeli bölünür, son satırda tek kelime kalmaz. En çok iki satır, 60 karakter hedeflenir.' },
+    { topic: 'Boş hâl', text: 'Yoktur: adı olmayan bölüme başlık konmaz.' },
+    { topic: 'Hata hâli', text: 'Yoktur: başlık sonuç söylemez. Sonucu `Alert` ya da alanın kendi cümlesi söyler.' },
   ],
   motion: { moments: [] },
   writing: {

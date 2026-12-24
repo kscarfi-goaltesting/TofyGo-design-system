@@ -41,4 +41,14 @@ describe('Heading', () => {
     await fireEvent(getByTestId('card'), 'layout', layout(320));
     expect(px(getByText('inside'))).toBeLessThan(wide);
   });
+
+  it('kelimeyi ortadan bölen satır yazıyı küçültür, sığan başlığın boyu değişmez', async () => {
+    const lines = (...parts: [string, number][]) => ({ nativeEvent: { lines: parts.map(([text, width]) => ({ text, width })) } });
+    const { getByText } = await render(<Heading level={1}>My passport</Heading>);
+    const whole = px(getByText('My passport'));
+    await fireEvent(getByText('My passport'), 'textLayout', lines(['My ', 60], ['passport', 140]));
+    expect(px(getByText('My passport'))).toBe(whole);
+    await fireEvent(getByText('My passport'), 'textLayout', lines(['My ', 60], ['passpor', 272], ['t', 20]));
+    expect(px(getByText('My passport'))).toBeLessThan(whole);
+  });
 });
