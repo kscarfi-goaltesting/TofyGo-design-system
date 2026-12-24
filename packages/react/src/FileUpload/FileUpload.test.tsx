@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { page, userEvent } from 'vitest/browser';
 import { describe, expect, it, vi } from 'vitest';
-import type { UploadItem } from '@tofygo/core';
+import { resetWarnings, type UploadItem } from '@tofygo/core';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { FileUpload } from './FileUpload.tsx';
 
@@ -100,5 +100,15 @@ describe('FileUpload', () => {
     await expect.element(getByRole('button', { name: 'Remove grade-4.csv' })).toHaveFocus();
     await userEvent.keyboard('{Enter}');
     await expect.poll(() => document.activeElement).toBe(inputOf(container));
+  });
+
+  it('çocuk ekranında geliştiriciyi uyarır, yetişkin ekranında susar', async () => {
+    resetWarnings();
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    await render(<FileUpload label="Word list" onPick={() => {}} />, { audience: 'adult' });
+    expect(warn).not.toHaveBeenCalled();
+    await render(<FileUpload label="Word list" onPick={() => {}} />);
+    expect(warn).toHaveBeenCalledOnce();
+    warn.mockRestore();
   });
 });

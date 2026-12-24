@@ -5,6 +5,7 @@ import { Icon } from '../Icon/Icon.tsx';
 import { IconButton } from '../IconButton/IconButton.tsx';
 import { ProgressBar } from '../ProgressBar/ProgressBar.tsx';
 import { useEffects } from '../TofyProvider/context.ts';
+import { useAdultOnly } from '../internal/adult-only.ts';
 import { Announce } from '../internal/announce.tsx';
 import { cx } from '../internal/cx.ts';
 import { useDisabled } from '../internal/disabled.ts';
@@ -22,6 +23,7 @@ const iconOf = (name: string) => icons[name.split('.').pop()?.toLowerCase() ?? '
 
 export function FileUpload({ accept, multiple, maxBytes, files = [], onPick, onRemove, onRetry, openPicker: _native, size = 'md', disabled: off, readOnly, testID, className, id, ref, ...given }: FileUploadProps) {
   const disabled = useDisabled(off);
+  useAdultOnly('FileUpload');
   const messages = useMessages(FileUploadTexts);
   const effects = useEffects();
   const [isOver, setOver] = useState(false);

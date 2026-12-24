@@ -1,5 +1,5 @@
 import { userEvent, waitFor } from '@testing-library/react-native';
-import type { PickedFile, UploadItem } from '@tofygo/core';
+import { resetWarnings, type PickedFile, type UploadItem } from '@tofygo/core';
 import { render } from '../../test/render.tsx';
 import { FileUpload } from './FileUpload.tsx';
 
@@ -50,5 +50,21 @@ describe('FileUpload', () => {
     expect(queryByRole('button', { name: /^Class list: Choose/ })).toBeNull();
     await update(<FileUpload label="Class list" files={[]} onPick={() => {}} openPicker={() => Promise.resolve([])} />);
     expect(queryByRole('button', { name: /^Class list: Choose/ })).toBeTruthy();
+  });
+
+  it('çocuk ekranında durmaz: geliştiriciyi bir kez uyarır, yetişkin ekranında susar', async () => {
+    resetWarnings();
+    const warn = jest.spyOn(console, 'warn').mockImplementation(() => {});
+    const parts = (
+      <>
+        <FileUpload label="Word list" openPicker={async () => []} onPick={() => {}} />
+        <FileUpload label="Class list" openPicker={async () => []} onPick={() => {}} />
+      </>
+    );
+    await render(parts, { audience: 'adult' });
+    expect(warn).not.toHaveBeenCalled();
+    await render(parts);
+    expect(warn).toHaveBeenCalledTimes(1);
+    warn.mockRestore();
   });
 });

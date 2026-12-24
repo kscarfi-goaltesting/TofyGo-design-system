@@ -57,19 +57,22 @@ const Working = () => {
   );
 };
 export const Uploading: Story = { render: () => <Working /> };
+/** Gönderilmiş ödevin dosyası: yalnızca okunur, eklenmez ve kaldırılmaz. */
+export const ReadOnly: Story = { args: { readOnly: true, files: files.slice(0, 1) } };
 
-/** Boylar, tek dosya, sonuç ve kapalı hâl. */
+/** Boylar, dosyaların üç hâli, tek dosya, sonuç, salt okunur ve kapalı hâl. */
 export const Overview: Story = {
   render: (args) => (
     <Grid itemWidth="lg" maxColumns={2} gap="lg">
       {fileUploadSizes.map((size) => (
         <FileUpload key={size} {...args} label={`Size ${size}`} size={size} />
       ))}
-      <FileUpload {...args} label="Word lists" multiple files={files} onRemove={none} onRetry={none} />
+      <FileUpload {...args} label="Done, loading, not yet" multiple files={files} onRemove={none} onRetry={none} />
       <Stack gap="lg">
-        <FileUpload {...args} label="Class list" status="not-yet" message="class.png is another file type. Choose CSV or PDF." />
-        <FileUpload {...args} label="Class list" files={files.slice(0, 1)} onRemove={none} />
-        <FileUpload {...args} label="Class list" disabled />
+        <FileUpload {...args} label="Another file type" status="not-yet" message="class.png is another file type. Choose CSV or PDF." />
+        <FileUpload {...args} label="One file, done" files={files.slice(0, 1)} onRemove={none} />
+        <FileUpload {...args} label="Read only" readOnly files={files.slice(0, 1)} />
+        <FileUpload {...args} label="Disabled" disabled />
       </Stack>
     </Grid>
   ),

@@ -27,10 +27,15 @@ export default {
   behavior: [
     { topic: 'Seçme', text: 'Bütün alan basılır. Web’de tarayıcının, native’de `openPicker` ile verilen seçici açılır.' },
     { topic: 'Bırakma', text: 'Web’de dosya alana sürüklenebilir. Aynı iş butonla da yapılır.' },
-    { topic: 'Uymayan dosya', text: 'Uygulamaya gitmez. Hangi dosyanın neden alınmadığı alanın altında yazar.' },
+    { topic: 'Hata hâli', text: 'Uymayan dosya uygulamaya gitmez, nedeni alanın altında yazar. Yarıda kalan yükleme satırında kalır ve yeniden denenir.' },
     { topic: 'Tek dosya', text: '`multiple` yoksa dosya gelince yer kapanır, kaldırılınca geri gelir.' },
+    { topic: 'Salt okunur', text: 'Dosyalar okunur. Yer kapanır, kaldırma butonu yoktur.' },
+    { topic: 'Çocuk ekranı', text: 'Durmaz. Çocuk ekranında çizilirse geliştiriciyi uyarır.' },
     { topic: 'Yükleme', text: 'Yüklemeyi uygulama yapar. Durumu `useFileUpload` tutar ve `files` ile gelir.' },
     { topic: 'Duyuru', text: 'Başlayan, biten ve yarıda kalan her dosya ekran okuyucuya söylenir.' },
+    { topic: 'Dar kap', text: 'Alan kabını doldurur. Dosya satırında adın altına durumu iner, butonlar sonda kalır.' },
+    { topic: 'Uzun metin', text: 'Uzun dosya adı alt satıra iner, uzantısı kesilmez.' },
+    { topic: 'Boş hâl', text: 'Dosya yokken yalnızca seçme alanı durur. Kabul edilen türler ve boy içinde yazar.' },
   ],
   motion: {
     story: 'Uploading',
