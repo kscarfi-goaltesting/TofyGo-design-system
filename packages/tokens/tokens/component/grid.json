@@ -1,0 +1,33 @@
+{
+  "$description": "Grid",
+  "grid": {
+    "item": {
+      "$type": "dimension",
+      "$description": "Bir parçanın en küçük genişliği",
+      "xs": {
+        "$value": {
+          "value": 128,
+          "unit": "px"
+        }
+      },
+      "sm": {
+        "$value": {
+          "value": 160,
+          "unit": "px"
+        }
+      },
+      "md": {
+        "$value": {
+          "value": 240,
+          "unit": "px"
+        }
+      },
+      "lg": {
+        "$value": {
+          "value": 320,
+          "unit": "px"
+        }
+      }
+    }
+  }
+}

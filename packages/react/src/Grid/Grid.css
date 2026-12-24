@@ -1,0 +1,33 @@
+/*
+ * Sütun sayısını kabın genişliği belirler: her sütun en az `--_item` kadardır, en çok `--_most` sütun olur.
+ * Tek kalan kart sütununda durur, satırı doldurmak için uzamaz.
+ */
+.tg-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, max(var(--_item), var(--_share))), 1fr));
+  gap: var(--_gap);
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  --_item: var(--tg-grid-item-md);
+  --_gap: var(--tg-space-sm);
+  --_most: 24;
+  /* token-dışı: yuvarlama payı. Kesirli genişlikte son sütun alta düşmesin. */
+  --_share: calc((100% - (var(--_most) - 1) * var(--_gap)) / var(--_most) - 0.05px);
+}
+
+.tg-grid:where([data-item='xs']) { --_item: var(--tg-grid-item-xs); }
+.tg-grid:where([data-item='sm']) { --_item: var(--tg-grid-item-sm); }
+.tg-grid:where([data-item='lg']) { --_item: var(--tg-grid-item-lg); }
+
+.tg-grid:where([data-gap='none']) { --_gap: 0px; }
+.tg-grid:where([data-gap='xs']) { --_gap: var(--tg-space-xs); }
+.tg-grid:where([data-gap='md']) { --_gap: var(--tg-space-md); }
+.tg-grid:where([data-gap='lg']) { --_gap: var(--tg-space-lg); }
+.tg-grid:where([data-gap='xl']) { --_gap: var(--tg-space-xl); }
+.tg-grid:where([data-gap='2xl']) { --_gap: var(--tg-space-2xl); }
+
+:where(.tg-grid > *) {
+  min-inline-size: 0;
+}
