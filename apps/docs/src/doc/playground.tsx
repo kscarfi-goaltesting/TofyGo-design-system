@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { SegmentedControl, Select, Switch, TextField } from '@tofygo/react';
-import { CopyButton } from './code.tsx';
+import { CodeText, CopyButton } from './code.tsx';
 import { defaultOf, type PropApi, type TypeApi } from './data.ts';
 import { useDocGlobals } from './scope.tsx';
 import { Stage, type StageProps } from './stage.tsx';
@@ -68,9 +68,7 @@ export function Playground({ part, ...stage }: Omit<StageProps, 'args' | 'childr
             })}
           </div>
           <div className="doc-play__code">
-            <pre>
-              <code>{code}</code>
-            </pre>
+            <CodeText text={code} />
             <CopyButton text={code} />
           </div>
         </div>

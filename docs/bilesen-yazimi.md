@@ -25,7 +25,7 @@ Yeni bir bileşen yazan kişi ya da yapay zekâ ajanı için. Bir bileşen iki p
 | `apps/docs/src/components/X/X.rules.tsx` | Doğru ve yanlış örneklerin çizimi |
 | `apps/docs/src/components/X/X.example.tsx` | Kopyalanacak örnek: varsayılan dışa aktarım `Example` |
 
-Yalnızca bir platformda bulunan bileşende hikâye, kural ve örnek dosyası `.web.` ya da `.native.` ekiyle yazılır: `SkipLink.web.stories.tsx`.
+Yalnızca bir platformda bulunan bileşende hikâye, kural ve örnek dosyası `.web.` ya da `.native.` ekiyle yazılır: `SkipLink.web.stories.tsx`. Yalnızca native bileşenin hikâyesi ana Storybook'ta yoktur; sayfası `X.mdx` ile açılır ve `PhonePage` çizer. Örneği: `PullToRefresh.mdx`.
 
 **Dokunulmayan dosyalar.** Bunlar tek elden değişir; gereken değişikliği işin sonunda "istek" olarak yaz:
 
@@ -56,6 +56,7 @@ node scripts/shot.ts x--default --out KLASÖR --press 'button' --one     # bası
 ## Kod dili
 
 - Kod ve prop adı İngilizce, yorum ve JSDoc Türkçe. Yorum yalnızca kodun anlatamadığı nedeni yazar.
+- Her prop'un tek cümlelik açıklaması vardır. Varsayılanı imzada görünmüyorsa (kitle ya da içteki parça belirliyorsa) etiketle yazılır: `@default child 'lg', adult 'md'`.
 - Tekrarı kaldır, ama iki kullanımlık soyutlama açma. Kısa ve düz kod.
 - `any`, `@ts-ignore`, sessiz `catch` yok. `eslint-disable` yanında nedeni yazar.
 - Uzun çizgi (—) hiçbir metinde kullanılmaz.
@@ -288,7 +289,7 @@ export const Overview: Story = { render: () => <Stack gap="lg">…</Stack> };
 - Aynı dosya iki platformda da çizilir. `div`, `className`, `style` ve HTML öğesi yok; düzen `Stack`, `Card`, `Surface`, `Text` ile kurulur.
 - `id` kebab ad, `title` `Bileşenler/<matristeki grup>/<Ad>`.
 - İlk hikâye en sade hâlidir. Her anlamlı durum kendi hikâyesi olur. `Overview` bütün görünüm, boy ve durumları tek ekranda gösterir.
-- Yalnızca yetişkin bileşeninde `parameters: { audience: 'adult' }`. Kenardan kenara duran bileşende `parameters: { bleed: true }`.
+- Yalnızca yetişkin bileşeninde `parameters: { audience: 'adult' }`. Kenardan kenara duran bileşende `parameters: { bleed: true }`. Kabını doldurmayan küçük bileşende `parameters: { center: true }`: belge sahnesinde ortada durur.
 - Açık katman (Dialog, menü) hikâyesinde açık hâli de gösterilir.
 - Denetçinin bir kuralı bu hikâyede geçersizse nedeni yazılır: `parameters: { audit: { ignore: ['target'], why: '…' } }`. Kolay yol diye kullanılmaz.
 
@@ -300,6 +301,7 @@ export const Overview: Story = { render: () => <Stack gap="lg">…</Stack> };
 - "Ne zaman kullanılmaz" satırı yerine ne kullanılacağını söyler.
 - **Doğru ve yanlış** en az üç çift. Gerçek hata olur, karikatür olmaz: bu sistemi kullanan birinin gerçekten yapacağı yanlış. `why` nedenini anlatır, kuralı tekrar etmez.
 - `says` ekran okuyucunun söylediği cümledir: "Continue, button".
+- Kural bir yetişkin ekranını anlatıyorsa `rules` satırına `audience: 'adult'` yazılır. Çizim o kitlenin boyları ve renkleriyle gösterilir; çocuk görünümünde yetişkin içeriği kalmaz.
 - `X.rules.tsx` her kuralı gerçek bileşenlerle çizer. Çizim küçüktür (en çok 320 px genişlik), yalnızca o farkı gösterir.
 - `X.example.tsx` gerçek bir kullanımdır: durum yönetimiyle birlikte, kopyalanınca çalışır. `@tofygo/ui` içe aktarması belgede web ve native paket adına çevrilir. HTML öğesi içermez.
 

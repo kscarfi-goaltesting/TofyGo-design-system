@@ -150,7 +150,7 @@
   grid-column: 1 / -1;
 }
 
-@container doc (min-width: tg(breakpoint.md)) {
+@container doc (min-width: tg(breakpoint.lg)) {
   .doc-roles > li {
     grid-template-columns: var(--doc-w-xs) minmax(0, 1fr) auto;
   }
@@ -410,13 +410,20 @@
   line-height: 0.9;
 }
 
+/* `font` kısaltması boyu da kurar: dev harf boyunu üstten alır. */
+.doc-hero__glyphs > * {
+  font-size: inherit;
+  line-height: inherit;
+}
+
 .doc-hero__glyphs .doc-font-text {
+  color: var(--tg-text-soft);
   font-weight: 700;
-  opacity: 0.35;
 }
 
 .doc-specimen {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--tg-space-sm);
   align-content: start;
   padding: var(--tg-space-lg);
@@ -589,7 +596,7 @@
 .doc-corners {
   display: grid;
   gap: var(--tg-space-md);
-  grid-template-columns: repeat(auto-fill, minmax(var(--doc-w-md), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--doc-w-md)), 1fr));
 }
 
 .doc-corners > li {
@@ -622,11 +629,15 @@
 }
 
 .doc-layers > li {
+  --step: min(var(--tg-size-icon-sm), 3cqi); /* token-dışı: dar kapta küçülen basamak */
+
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-  inline-size: calc(100% - (var(--n) - 1) * var(--tg-size-icon-sm));
+  inline-size: calc(100% - (var(--n) - 1) * var(--step));
   margin-block-start: calc(var(--tg-space-xs) * -1);
-  margin-inline-start: calc(var(--i) * var(--tg-size-icon-sm));
+  margin-inline-start: calc(var(--i) * var(--step));
+  overflow-wrap: anywhere;
   padding: var(--tg-space-sm) var(--tg-space-md) var(--tg-space-md);
   border: var(--tg-line-width-divider) solid var(--tg-surface-canvas);
   border-radius: var(--tg-radius-inner);
@@ -718,24 +729,40 @@
   gap: var(--tg-space-xs);
 }
 
-.doc-budgets > li {
+.doc-budgets > li,
+.doc-gantt > li {
   display: grid;
-  grid-template-columns: var(--doc-w-sm) 1fr var(--doc-w-2xs);
-  gap: var(--tg-space-sm);
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 var(--tg-space-sm);
   align-items: center;
+}
+
+/* Dar kapta çubuk adın altında, satırın tamamındadır. */
+.doc-budgets__bar,
+.doc-gantt__track {
+  grid-row: 2;
+  grid-column: 1 / -1;
+}
+
+@container doc (min-width: tg(breakpoint.md)) {
+  .doc-budgets > li {
+    grid-template-columns: var(--doc-w-sm) minmax(0, 1fr) var(--doc-w-2xs);
+  }
+
+  .doc-gantt > li {
+    grid-template-columns: var(--doc-w-2xs) minmax(0, 1fr) var(--doc-w-2xs);
+  }
+
+  .doc-budgets__bar,
+  .doc-gantt__track {
+    grid-area: auto;
+  }
 }
 
 .doc-budgets__bar {
   block-size: var(--tg-size-icon-sm);
   border-radius: var(--tg-radius-full);
   background-color: var(--tg-fill-progress-full);
-}
-
-.doc-gantt > li {
-  display: grid;
-  grid-template-columns: var(--doc-w-2xs) 1fr var(--doc-w-2xs);
-  gap: var(--tg-space-sm);
-  align-items: center;
 }
 
 .doc-gantt__track {
@@ -1033,13 +1060,14 @@
 .doc-finder,
 .doc-explorer {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--tg-space-md);
 }
 
 .doc-icons {
   display: grid;
   gap: var(--tg-space-xs);
-  grid-template-columns: repeat(auto-fill, minmax(var(--doc-w-xs), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--doc-w-xs)), 1fr));
 }
 
 .doc-icon {
@@ -1060,8 +1088,8 @@
 .doc-icon-grid {
   position: relative;
   flex: 0 0 auto;
-  inline-size: var(--doc-w-md);
-  block-size: var(--doc-w-md);
+  inline-size: min(100%, var(--doc-w-md));
+  aspect-ratio: 1;
   color: var(--tg-icon-default);
 }
 
@@ -1353,7 +1381,7 @@
 
 @container doc (min-width: tg(breakpoint.md)) {
   .doc-flow {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
@@ -1429,12 +1457,13 @@
   background-color: color-mix(in srgb, var(--tg-tone-street-light-surface) calc(100% - var(--i) * 22%), var(--tg-surface-canvas)); /* token-dışı: iki token arasındaki basamak */
   color: var(--tg-text-default);
   counter-increment: rank;
+  overflow-wrap: anywhere;
   font: var(--tg-type-card-wide);
   font-size: calc(1.75rem - var(--i) * 0.15rem); /* token-dışı: sıra ilerledikçe küçülen liste */
 }
 
 [data-theme='dark'] .doc-ranking > li {
-  background-color: color-mix(in srgb, var(--tg-fill-primary-default) calc(100% - var(--i) * 20%), var(--tg-surface-canvas)); /* token-dışı: iki token arasındaki basamak */
+  background-color: color-mix(in srgb, var(--tg-tone-passport-surface) calc(100% - var(--i) * 18%), var(--tg-surface-canvas)); /* token-dışı: iki token arasındaki basamak */
 }
 
 .doc-ranking > li::before {
@@ -1547,6 +1576,7 @@
 
 .doc-index li {
   display: inline-block;
+  max-inline-size: 100%;
   margin-inline-end: var(--tg-space-sm);
   line-height: 2.1;
 }
