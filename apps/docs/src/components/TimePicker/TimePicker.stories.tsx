@@ -34,11 +34,12 @@ export const Overview: Story = {
       {timePickerSizes.map((size) => (
         <TimePicker key={size} label={`Size ${size}`} size={size} defaultValue="18:30" />
       ))}
-      <TimePicker label="Quiet from" description="No reminders after this time." optional />
-      <TimePicker label="Reminder" status="not-yet" message="Choose 08:00 or later." defaultValue="06:30" />
-      <TimePicker label="Reminder" status="correct" message="We will write at this time." defaultValue="17:00" />
-      <TimePicker label="Report time" readOnly defaultValue="09:00" />
-      <TimePicker label="Lesson time" disabled defaultValue="16:00" />
+      <TimePicker label="Nothing picked yet" description="No reminders after this time." />
+      <TimePicker label="Quiet from" optional defaultValue="20:00" />
+      <TimePicker label="Not yet" status="not-yet" message="Choose 08:00 or later." defaultValue="06:30" />
+      <TimePicker label="Correct" status="correct" message="We will write at this time." defaultValue="17:00" />
+      <TimePicker label="Read only" readOnly defaultValue="09:00" />
+      <TimePicker label="Disabled" disabled defaultValue="16:00" />
     </Grid>
   ),
 };

@@ -25,11 +25,13 @@ export default {
   ],
   behavior: [
     { topic: 'Yazınca', text: 'Alandan çıkınca ya da Enter ile okur. "18:30", "18.30", "1830" ve "9" okunur.' },
-    { topic: 'Okunamayan yazı', text: 'Silinmez, yerinde kalır. Altında örnek bir saat yazar ve uygulamaya `null` gider.' },
+    { topic: 'Hata hâli', text: 'Okunamayan yazı silinmez, yerinde kalır. Altında örnek bir saat yazar ve uygulamaya `null` gider.' },
     { topic: 'Liste', text: 'Seçili saat ortada açılır. Seçim yoksa şu ana en yakın saat ortadadır.' },
     { topic: 'Aralık', text: 'Liste yarım saatte birdir, `step` değiştirir. Aradaki saat yine yazılabilir.' },
     { topic: 'Dil', text: 'Her dilde 24 saat biçimindedir.' },
     { topic: 'Dar pencere', text: 'Liste alttan gelen panelde açılır.' },
+    { topic: 'Uzun metin', text: 'Yazılan saat kısadır, tek satırda kalır. Etiket ve mesaj alt satıra iner.' },
+    { topic: 'Boş hâl', text: 'Alanda örnek biçim görünür: HH:MM. Uygulamaya `null` gider.' },
   ],
   motion: {
     story: 'Default',
