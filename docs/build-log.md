@@ -42,6 +42,20 @@ Dört yeni denetçi 71 bulgu yazdı: native 16, ortak mantık 15, token ve üret
 
 **Firefox'ta test titriyordu.** Sekme tuşu test çerçevesinin dışına gidiyordu: çerçeve odağı hiç almamıştı. `test/render.tsx` önce odağı verir. Kural: titreyen test yeniden koşulmaz, nedeni bulunur.
 
+### Alanlar ve telefon
+
+**Silinen token telefonda okunuyordu.** Kullanılmayan token temizliği `safe-area-screen.room` değerini de sildi, native kaydırma onu okuduğu için kenar payları sayı olmaktan çıktı. Bir token silinmeden önce iki kütüphanenin kaynağı da aranır ve native tip denetimi koşulur.
+
+**Üçüncü ref sessizce düştü.** Butona üçüncü bir `ref` verildi ama birleştiren işlev iki tane alıyordu; Popover ve menü butonunun yerini bulamazdı, jest testleri yine geçti. Tip denetimi yakaladı, iki ref'in aynı kutuyu gösterdiğini sınayan test eklendi. Testler yeşilken de tip denetimi koşulmadan iş bitmez.
+
+**Tofy'nin yeri elle kaydırılarak bulunmadı.** Tofy bir boyda addan kaçınca öbür boyda ize basıyordu. Yol, Tofy'ye hep boş bir yer bırakacak biçimde çizildi ve genişlik, yazı boyu ve ad uzunluğu birlikte test edildi. Çakışma tek ekrana bakarak değil, bütün boyları deneyen bir testle çözülür.
+
+**Form sıfırlanınca alan değişmiyordu.** Tarayıcı girişleri `reset` olayından sonra eski hâline döndürür; olayın içinde yapılan iş ezilir. React Aria da formu kendisi sıfırlayıp seçme sesini çaldırıyordu. Kural: sıfırlama işi olaydan bir adım sonra, tek ortak kancada yapılır.
+
+**Çalıcıyı yayarak kopyalamak yöntemlerini düşürür.** `{...adapter}` yalnızca nesnenin kendi alanlarını alır, sınıftan gelen `play` ve `setRate` kaybolur. Örneklerimiz düz nesne olduğu için hiçbir test bunu görmedi. Kural: uygulamanın verdiği nesne kopyalanmaz, yöntemleri tek tek iletilir ve testte bir sınıf örneği de denenir.
+
+**Uyarının koşulu ürün paketinde kalıyordu.** `if (koşul) warnOnce(…)` yazınca metin eleniyor ama koşul herkese iniyordu. Kural: koşul anahtarın önüne yazılır, `warnOnce(koşul && 'anahtar', '…')`, ikisi birlikte elenir.
+
 ## Bağımsız denetimden sonra (24 Aralık)
 
 Üç bağımsız denetçi 86 bulgu yazdı. Düzeltirken öğrenilenler:
