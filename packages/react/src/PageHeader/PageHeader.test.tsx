@@ -1,0 +1,59 @@
+import { page, userEvent } from 'vitest/browser';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { PrinterIcon } from '@tofygo/icons';
+import { expectNoAxeProblems, render } from '../../test/render.tsx';
+import { Button } from '../Button/Button.tsx';
+import { IconButton } from '../IconButton/IconButton.tsx';
+import { PageHeader } from './PageHeader.tsx';
+
+const print = <IconButton icon={PrinterIcon} label="Print" size="md" />;
+/** Başlığın ilk satırının ortası. */
+const firstLine = (container: Element) => {
+  const heading = container.querySelector('h1')!;
+  return heading.getBoundingClientRect().top + parseFloat(getComputedStyle(heading).lineHeight) / 2;
+};
+const middle = (element: Element) => {
+  const { top, height } = element.getBoundingClientRect();
+  return top + height / 2;
+};
+
+describe('PageHeader', () => {
+  afterEach(() => page.viewport(414, 896));
+
+  it('sayfanın birinci düzey başlığıdır; geri butonu yalnızca dönülecek yer varsa çıkar', async () => {
+    const onBack = vi.fn();
+    const { getByRole, container, update } = await render(<PageHeader title="Deniz" description="Eight weeks." onBack={onBack} backLabel="Back to Class 4B" action={print} />);
+    await expect.element(getByRole('heading', { level: 1, name: 'Deniz' })).toBeVisible();
+    await userEvent.click(getByRole('button', { name: 'Back to Class 4B' }));
+    expect(onBack).toHaveBeenCalledOnce();
+    await expectNoAxeProblems(container);
+    await update(<PageHeader title="Deniz" onBack={onBack} />);
+    await expect.element(getByRole('button', { name: 'Back' })).toBeVisible();
+    await update(<PageHeader title="Deniz" />);
+    expect(getByRole('button').elements()).toHaveLength(0);
+  });
+
+  it('uzun başlık iki satıra iner; geri butonu ve sağdaki iş ilk satırın ortasında kalır', async () => {
+    for (const width of [390, 1280]) {
+      await page.viewport(width, 800);
+      for (const size of ['md', 'lg'] as const)
+        for (const title of ['Deniz', 'Bu haftanın okuma ve dinleme raporunun özeti']) {
+          const { container, unmount } = await render(<PageHeader title={title} size={size} onBack={() => {}} action={print} />);
+          await document.fonts.ready;
+          const buttons = [...container.querySelectorAll('button')];
+          for (const button of buttons) expect(Math.abs(middle(button) - firstLine(container))).toBeLessThan(1);
+          // Butonlar başlığın kutusundan taşmaz, komşu satıra binmez.
+          expect(buttons[0]!.getBoundingClientRect().top).toBeGreaterThanOrEqual(container.querySelector('header')!.getBoundingClientRect().top);
+          await unmount();
+        }
+    }
+  });
+
+  it('yazılı buton dar kapta başlığı sıkıştırmaz, altına iner', async () => {
+    await page.viewport(360, 800);
+    const { container, getByRole } = await render(<PageHeader title="Reports for Class 4B" onBack={() => {}} action={<Button size="md">Print all pages</Button>} />);
+    const heading = container.querySelector('h1')!.getBoundingClientRect();
+    expect(getByRole('button', { name: 'Print all pages' }).element().getBoundingClientRect().top).toBeGreaterThanOrEqual(heading.bottom);
+    expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(innerWidth);
+  });
+});
