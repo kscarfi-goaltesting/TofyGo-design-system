@@ -27,7 +27,10 @@ Tarayıcının kendi çalıcısı vardır, web’de `source` vermek yeter. Telef
 
 ### Paketleri kurun
 
-Aşağıdaki kod Expo’nun iki paketini kullanır. Başka bir çalıcınız varsa aynı beş komutu ona bağlayın. `seek` sürerken gelen `play`, ses yerine varınca başlamalıdır; iPhone bunu kendiliğinden yapmaz.
+Aşağıdaki kod Expo’nun iki paketini kullanır. Başka bir çalıcınız varsa aynı beş komutu ona bağlayın ve iki şeye dikkat edin:
+
+- `seek` sürerken gelen `play`, ses yerine varınca başlamalıdır. iPhone bunu kendiliğinden yapmaz.
+- Ses bitince çalıcı durdurulmalıdır. Yoksa Android, çubuk geri çekilince kendiliğinden çalar.
 
 ```bash
 npx expo install expo-audio expo-video
@@ -68,6 +71,8 @@ export const createAudio: CreateAudio = (source, emit) => {
   let target: number | null = null;
   let moving = false;
   let wanted = false;
+  // Android biten sesi "yüklü değil" gösterir. Bu yüzden bir kez yüklendiği burada akılda tutulur.
+  let loaded = false;
   const next = () => {
     if (moving) return;
     if (target === null) {
@@ -75,7 +80,8 @@ export const createAudio: CreateAudio = (source, emit) => {
       return;
     }
     // Ses daha yüklenmediyse yüklendiği haberiyle yeniden sorulur.
-    if (!player.isLoaded) return;
+    loaded ||= player.isLoaded;
+    if (!loaded) return;
     const arrive = () => {
       moving = false;
       next();
@@ -85,13 +91,16 @@ export const createAudio: CreateAudio = (source, emit) => {
     target = null;
   };
   const watch = player.addListener('playbackStatusUpdate', (status) => {
+    loaded = !status.error && (loaded || status.isLoaded);
     if (status.error) return emit({ type: 'error' });
     if (status.isLoaded) emit({ type: 'ready', duration: status.duration });
     if (target !== null) next();
     // Yer değişirken gelen haber eski yerindir.
     if (moving || target !== null) return;
     if (status.didJustFinish) {
+      // Android durdurulmayan sesi, çubuk geri çekilince kendiliğinden sürdürür.
       wanted = false;
+      player.pause();
       return emit({ type: 'ended' });
     }
     if (status.playing) emit(status.isBuffering ? { type: 'waiting' } : { type: 'playing' });
@@ -150,7 +159,11 @@ export const createVideo: CreateVideo = (source, emit) => {
       if (isPlaying) emit({ type: 'playing' });
     }),
     player.addListener('timeUpdate', ({ currentTime }) => emit({ type: 'time', position: currentTime })),
-    player.addListener('playToEnd', () => emit({ type: 'ended' })),
+    player.addListener('playToEnd', () => {
+      // Android durdurulmayan videoyu, çubuk geri çekilince kendiliğinden sürdürür.
+      player.pause();
+      emit({ type: 'ended' });
+    }),
   ];
   return {
     view: <VideoView ref={view} player={player} nativeControls={false} contentFit="contain" style={StyleSheet.absoluteFill} />,

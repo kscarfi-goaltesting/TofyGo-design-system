@@ -14,6 +14,11 @@ Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
 **iPhone'da kelime ikinci kez çalmıyordu.** Gerçek sesle dokunma denemesi iPhone'da ilk kez koştu ve orada düştü; Android'de geçiyordu. Kitaptaki ses kodu "başa sar" ile "çal" komutlarını peş peşe veriyordu. iPhone'da birincisi arka planda sürerken ikincisi hemen çalışıyor, sonda duran ses için boşa gidebiliyordu. Kod artık önce yerine varır, sonra çalar. iPhone gibi davranan bir sahteyle altı testi var, eski kod üçünden düşüyor. Kural: iki platformda aynı sırayla çalışan komut varsayılmaz, sözü biten komutun ardından öbürü verilir.
 
+**O düzeltme Android'i susturdu.** Yeni kod, yer değiştirmeden önce çalıcının `isLoaded` özelliğine bakıyordu. Android bu özelliği ses bitince yanlış yapıyor, durum haberinde ise "yüklü" diyor. İkinci dinleme bu yüzden hiç başlamıyordu. Android turunu son kodla yeniden koşunca çıktı; birim testleri yalnızca iPhone'u taklit ettiği için geçiyordu. Yüklendiği artık bir kez akılda tutuluyor.
+
+- *Kaynağı okurken bir kusur daha bulundu.* Android bitişte çalıcıyı durdurmuyor: biten ses ya da video geri alınınca ekran "durdu" derken kendiliğinden çalıyor. İki bağdaştırıcı da artık bitişte duraklatıyor. Ses senaryosuna bunu arayan adım eklendi; video cihazda denenmedi.
+- *Kural:* bir telefon için yapılan düzeltme iki telefonda da koşulmadan bitmiş sayılmaz. Sahte çalıcı artık ikisini de taklit eder.
+
 **iPhone'da düşen öbür dört senaryo denemenin hatasıydı.** Ekran görüntülerinde ürün doğruydu. iPhone konuşma balonunu "Tofy says: …" diye tek parça okur, kabın dışına kaymış satırı ekranda sayar, açık listenin arkasını okumaz, ekranın soluna kaymış ada dokunamaz. Senaryolar buna göre yazıldı. Kural: düşen senaryonun önce görüntüsüne bakılır, sonra ürün ya da deneme değişir.
 
 **iPhone'da pasaportun damga sayısı başlıktan 13 pt yukarıda duruyordu.** iOS bir yazının taban çizgisini üst payını saymadan bildirir; başlığın kutusu ise Baloo 2 kırpılmasın diye üstten paylıdır. Aynı satırda `baseline` ile dizilen başlık bu yüzden aşağı kayıyordu, şehir penceresinin altındaki ad da 6 pt. Kutu artık yerleşimde pay kadar aşağıda duruyor, `top` onu yerine kaldırıyor: görünen yer ve boy aynı, bildirilen çizgi doğru. Hiçbir test düşmemişti, görüntüye bakınca bulundu.
