@@ -36,6 +36,7 @@
   padding: var(--_padding);
   /* İçerideki ekran geçişi ayrıca bir ekran boyu istemez. */
   --tg-screen-height: auto;
+  --tg-inset: calc(2 * var(--_padding));
 }
 
 /* Yoğun zeminde ikinci yazı tonu ve ince kenar okunmaz: ikisi de ana metnin rengine geçer. */
