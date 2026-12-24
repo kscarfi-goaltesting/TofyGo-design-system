@@ -171,20 +171,23 @@ export function Chip({ children, selected, onPress, size = 'md', disabled, testI
 
 - Token `useTokens()` ile okunur: `t.space.md`, `t.type.body`, `t.motion.open`. Adlar deve yazımıdır: `answer-option` → `answerOption`, `not-yet` → `notYet`, `2xl` olduğu gibi. Sabit stil `StyleSheet.create`, token'lı stil satır içi ya da `createStyles`.
 - **Yazı rengi miras alınmaz:** kap `InkContext` verir, yazı `useInk()` okur.
-- **Yan yana dizide** kök öğe `useRowItem()` alır, yoksa yazı alt satıra inmez ve taşar.
+- **Dizinin içinde** kök öğe `useRowItem()` alır: yan yana dizide daralır, hizalı dizide kabını aşmaz. Yazısı kadar duran parça (çip, etiket, bağlantı) `useFitItem()`, yazılan kutu ve kaydırıcı `useWideItem()` alır. `fit-content` telefonda çalışmaz.
+- **Satırda kalan yeri alan yazı** `restOfRow` alır, `flex: 1` almaz: hizalı kapta harfler alt alta iner. Sarılan satırda büyüyen yazıya `flexShrink: 0, maxWidth: '100%'` yazılır, yoksa satır bölünmez.
 - **Kap kırılımı** `useAtLeast('md')`. Kendi kabını ölçen bileşen `useContainer()` ve `ContainerScope` kullanır.
 - **Roller:** `role`, `aria-label`, `aria-selected`, `aria-checked`, `aria-expanded`, `aria-disabled`, `aria-busy`, `accessibilityHint`. Duyuru `announce(text)`, imleç taşıma `moveFocus(ref.current)`.
 - **Dokunma alanı** `hitSlop`: `PressBox touch={{ width, height }}` kendisi hesaplar.
 - **Hareket** Reanimated'in CSS motorunda, web'dekiyle aynı token'larla: durum değişince `transition(t.motion.state, 'opacity')`, ekrana girince `animate([rise(t.offset.enter), t.motion.open], [fade, t.motion.fade])`. Anahtar kareyi `fromTokens` içinde ya da modül düzeyinde kur; her çizimde yeni nesne hareketi baştan başlatır. `useSharedValue` yalnızca parmağı izleyen harekette. `setState` ile kare kare hareket yok.
 - **Parmakla sürükleme** `react-native-gesture-handler` ile. Her sürüklemenin buton karşılığı bulunur.
 - Kapsamda renk değişecekse `overrideColors(t, { 'text.soft': … })` ve `TokensContext`.
-- **Yalnızca native'de olan parçalar:** `useSlide` ve `Slide` (kayan zemin), `SectionBody` (açılan bölüm), `useScreenReader()` (okuyucu açık mı), `Notice hug` (içeriği kadar geniş), `RowContext` (`true`, `'cell'` eşit pay, `'fill'` satırı doldurur).
+- **Yalnızca native'de olan parçalar:** `useSlide` ve `Slide` (kayan zemin), `SectionBody` (açılan bölüm), `useScreenReader()` (okuyucu açık mı), `Notice hug` (içeriği kadar geniş), `RowContext` (`true` yan yana, `'aligned'` hizalı, `'cell'` eşit pay, `'fill'` satırı doldurur), `FieldShell hug` (alan yazısı kadar durur).
 - `GestureHandlerRootView` `ref` almaz: dışına `View` konur.
 - Uygulamanın kökünde `SafeAreaProvider` bulunur ve fontlar yüklenmeden hiçbir şey çizilmez. Yazı ölçen bileşenler yanlış ölçer.
 - Alt parçalar (`NavigationBar`, `ActionBar`, `FeedbackBar`) güvenli alan payını kendileri bırakır. Kendi kayan kutusu olan ekran `useScroller()` kullanır.
+- **Kaydırma komutu** (`scrollTo`, `scrollToOffset`) boy ölçülünce verilir: `onLayout` ya da `onContentSizeChange`. Android, çizimle aynı anda verilen komutu içerik gelmeden çalıştırır ve komut boşa gider. Kaydırma çubuğu `useEdges` içindeki `scrolls` ile açılır.
 - Ses ve video bağdaştırıcısı prop ile değil `TofyProvider` ile gelir: `createAudio`, `createVideo`.
-- Pencere açan bileşen `Modal` kullanır. `Modal` ayrı bir köktür: içine `InterruptArea` koy, bağlamlar kendiliğinden geçer.
+- Pencere açan bileşen `Modal` kullanır. `Modal` ayrı bir köktür: içine `InterruptArea` koy, bağlamlar kendiliğinden geçer. Güvenli pay `useWindowInsets()` ile okunur; ekranın içindeki `SafeAreaInsetsContext` payı sıfır gösterir.
 - React Native Web görünümü bir önizlemedir. Native'de olmayan bir şeyi (örneğin `onMouseEnter`, CSS sınıfı) kullanma.
+- **Telefonda dene:** `apps/mobile` hikâyeleri telefonda açar. `Native` iş akışı hepsini Android emülatöründe ve iPhone simülatöründe çizer; görüntüler `native-goruntuler` dalındadır.
 
 ## Token dosyası
 

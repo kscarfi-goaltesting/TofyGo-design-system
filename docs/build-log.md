@@ -2,6 +2,32 @@
 
 Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
+## Telefonda denenirken
+
+Bileşenler GitHub'daki Android emülatöründe ve iPhone simülatöründe çizildi. Aşağıdakilerin hiçbiri web önizlemesinde görünmüyordu. Sonuncusu dışında hepsi `packages/react-native` içinde düzeldi.
+
+**Yazılar harf harf alt alta iniyordu.** Hizalı ya da yazısı kadar duran kapta `flex: 1` alan yazıya 0 genişlik kalıyor. Tarayıcı bunu kendisi toparlıyor, telefon toparlamıyor. Kural: yazı `flex: 1` değil `restOfRow` alır.
+
+**Yazısı kadar durması gereken parçalar iki kenara geriliyordu.** Telefon `fit-content` değerini okuyor ama uygulamıyor. Kural: çip, etiket, bağlantı gibi parça `useFitItem()` alır.
+
+**Uzun yazı ekranın sağından çıkıyordu.** Hizalı dizide sınır, ancak parçanın kendisinde yazılıysa işliyor. `useRowItem()` artık bunu da veriyor.
+
+**Düzeltirken yenisi çıktı: çipler görünmez oldu.** Taşmayı önleyen sınırı dizinin kendisine de yazmıştım. Yatay kayan alanda sekiz çipin yazısı 0 piksele indi. Testler geçiyordu, görüntüye bakınca bulundu. Sınır artık yalnızca hizalı dizide.
+
+**Sığmayan buton alt satıra inmiyordu.** Satırda hem büyüyen hem daralan tek bir parça varsa telefon satırı bölmüyor, o parçayı eziyor. Kural: sarılan satırda büyüyen yazı `flexShrink: 0` ve `maxWidth: '100%'` alır.
+
+**Panelin son satırı telefonun alt çubuğunda kalıyordu.** Ekranın içinden açılan Sheet, Dialog ve menü güvenli payı 0 okuyordu: `SafeAreaScreen` payı kendisi bırakıp içeriye sıfır bildiriyor, ama panel kendi penceresinde açılıyor. Kural: kendi penceresinde açılan parça payı `useWindowInsets()` ile okur.
+
+**Carousel Android'de hep ilk karttan açılıyordu.** Android, kaydırma komutunu kartlar ekrana konmadan çalıştırıyor ve komut boşa gidiyor. iPhone'da sıra tersi. Kural: kaydırma, içeriğin boyu gelince istenir (`onContentSizeChange` ya da `onLayout`).
+
+**Sığan menüde boydan boya gri çubuk vardı.** İçerik ile kutu arasındaki bir piksellik yuvarlama, Android'e "bu alan kayıyor" dedirtiyor. Kural: kaydırma çubuğu `useEdges` içindeki `scrolls` ile açılır.
+
+**Menünün oku yukarıda kalıyordu.** Native'de biten hareketin son karesi, stilde `animationFillMode: 'none'` yoksa üstte duruyor.
+
+**Dokunulan bir alanın adı yoktu.** ContextMenu'yü saran alan ekran okuyucuya adsız görünüyordu. Erişilebilirlik ağacının dökümü buldu.
+
+**Hikâyelerdeki HTML ve `toSorted` telefonda çöküyor.** Telefonda `<div>` yok, JavaScript motoru Hermes de `toSorted()` bilmiyor. Kural: örnek kod `[...liste].sort()` kullanır, kap `@tofygo/ui` ile çizilir.
+
 ## Paketler ve kalite kapısı
 
 **"Derlendi" dedim, derlenmemişti.** İki Storybook'un yayın derlemesi hatayla durmuştu. Komut zincirinin sonunda başka bir komut vardı ve onun çıkış kodu 0'dı; ben onu okudum. Günlüğü açınca gördüm. Kural: çıkış kodu, sorulan komutun hemen ardından okunur. `scripts/build-site.ts` artık her derlemenin kodunu ayrı denetler.
