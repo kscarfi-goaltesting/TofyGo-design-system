@@ -2,6 +2,41 @@
 
 Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
+## Ekranlar kurulurken
+
+**Kod kutusu koyu temada boş görünüyordu.** Yazı rengi koyu temada koyulaşan bir token'dan geliyordu. Kod kutusu artık her zaman koyu temanın kendi renklerini kullanıyor. Görüntüye bakınca bulundu, hiçbir test yakalamamıştı.
+
+**Uzun buton sayfayı 89 px taşırıyordu.** `PageHeader` içindeki yazılı buton, yazı %200 olunca ikinci satıra inmiyordu. Taşma denetimi öğretmen panelinde yakaladı, iki platformda düzeldi, testi yazıldı.
+
+**Carousel kendiliğinden kayıyordu.** Pencere bir an daralıp eski boyuna dönünce kart yerinden oynuyordu. İlk düzeltme yetmedi: 40 denemenin 10'unda yine kaydı. Pencerenin `resize` olayı da dinlenince 40'ta 40 oldu.
+
+**SegmentedControl yazıyı fontlar gelmeden ölçüyordu.** "Automatic" kenara dayanıyordu. Native önizleme artık fontları bekliyor. Uygulamada da ilk ekran fontlar yüklenince çizilmeli.
+
+**Yan menü uzun sayfada yukarı kaçıyordu.** Menünün içi artık yerinde duruyor, testi yazıldı.
+
+**Tam ekran durumlar içerikleri kadar kalıyordu.** `OfflineState` ve `DayDone` ekranı doldurmuyordu. Boyları artık `--tg-screen-height` değişkeninden geliyor, çerçeve içinde de doğru.
+
+**Koyu temada menünün basılı satırı görünmüyordu.** Katman ile basılı ton aynıydı. Katmanın zemini kartla eşitlendi, seçim için ayrı bir ton (`surface.lifted`) eklendi.
+
+**Kapıda aynı soru iki kez geliyordu.** Yanlış cevaptan sonra `ParentGate` aynı çarpmayı sorabiliyordu. Yeni soru artık öncekinden farklı.
+
+**Yeni soruda eski cevap kalıyordu.** `useAnswerFlow` yeni soruyu anlamıyordu, ekranın `key` vermesi gerekiyordu. `questionId` değişince akış kendisi baştan başlıyor.
+
+**Kap olan bileşen ızgarayı taşırıyordu.** Kapsayıcı sorgusu kullanan bileşen, kabı daralınca küçülmüyordu. Kural: kap olan web bileşeni `min-inline-size: 0` alır.
+
+**Aynı mantık iki pakette ayrı ayrı duruyordu.** Beş dosya birebir kopyaydı. Hepsi `core` paketine taşındı.
+
+**Matris dosyası baştan biçimlendi.** Bir betik 120 satırı alt alta dizdi, fark okunmaz oldu. Geri alındı. Kural: matriste metin değiştirilir, dosya yeniden yazdırılmaz.
+
+**Denetçinin kendi hataları.**
+
+- Sayfa geç açılınca denetim çöküyordu. Artık üç kez deniyor.
+- Beliren yazıda kontrast hatası veriyordu. Artık hareketin bitmesini bekleyip yeniden bakıyor.
+
+**Belge sayfalarında gözle bulunanlar.** Renk sayfası 390 px'te 12 px, başlangıç sayfası 1280 px'te 232 px taşıyordu. Kopyala butonu kod satırını kapatıyordu. Telefonda tablo kesiliyordu. Hepsi düzeldi, 15 sayfada taşma sıfır.
+
+**Storybook'un ayar adı benimkiyle çakıştı.** Yeni sürüm `vision` adlı ayarı kendisi kullanıyor. Renk görüşü ayarının adı `sight` oldu.
+
 ## Bileşenler yazılırken
 
 **Aynı hata üç yerde: hareket bitince bırakmıyordu.** Beliren parçaların CSS hareketi `both` ile yazılmıştı. Hareket bitse bile parça üstünde duruyor, testler "hareket sürüyor" sanıp bekliyordu. Hepsi `backwards` oldu. Kural: beliren parçada `both` yok, yalnızca kapanan parçada son kare tutulur.

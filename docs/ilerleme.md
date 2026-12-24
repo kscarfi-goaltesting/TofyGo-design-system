@@ -12,11 +12,11 @@ Yeni oturum buradan devam eder.
 | İkonlar: 225 ikon, üretici ve denetleyici | Bitti, [ikonlar](ikonlar.md) |
 | Çizimler ve fontlar | Bitti, [çizimler](cizimler.md) |
 | Tofy'nin 16 hareketi, üç pati hareketi, 44 ses dosyası | Bitti, [0013](decisions/0013-tofy-oynatici.md) |
-| 120 bileşen: web, native, test, belge | Sürüyor, [matris](bilesen-matrisi.md) |
+| 120 bileşen: web, native, test, belge | Bitti, [matris](bilesen-matrisi.md) |
 | Storybook'un görünümü ve temel sayfaları | Sürüyor |
-| Altı örnek ekran | Sırada |
-| Kitap sitesi ve GitHub Pages | Sırada |
-| Yapay zekâ katmanı ve lint kuralları | Sırada |
+| Altı örnek ekran | Bitti: `apps/docs/src/screens/` |
+| Kitap sitesi ve GitHub Pages | Sürüyor |
+| Yapay zekâ katmanı ve lint kuralları | Sürüyor |
 | Kalite kapıları (`pnpm verify`) | Sırada |
 | Android ve iOS simülatörü | Sürüyor, `native-kanit` dalında |
 | Son denetim ve rapor | En sonda |
