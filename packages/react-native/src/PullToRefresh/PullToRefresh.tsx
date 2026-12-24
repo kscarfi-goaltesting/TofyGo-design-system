@@ -52,7 +52,7 @@ export function PullToRefresh({ children, onRefresh, refreshing, testID, style, 
   const origin = useSharedValue(0);
   const scrolled = useSharedValue(0);
   const [ready, setReady] = useState(false);
-  /** Yenileme çekerek mi başladı? Butonla başlayan sayfayı yerinden oynatmaz. */
+  /** Yenileme çekerek mi istendi? Sürdüğü sürece sayfa aşağıda bekler. Butonla başlayan sayfayı yerinden oynatmaz. */
   const [held, setHeld] = useState(false);
   const [done, setDone] = useState(false);
 
@@ -60,15 +60,21 @@ export function PullToRefresh({ children, onRefresh, refreshing, testID, style, 
   if (before !== refreshing) {
     setBefore(refreshing);
     setDone(!refreshing);
+    if (!refreshing) setHeld(false);
   }
   useEffect(() => {
     if (done) announce(messages.done);
   }, [done, messages.done]);
-  // Yenileme bitince ya da hiç başlamayınca sayfa yerine döner.
-  const open = held && refreshing;
+  // Uygulama işi bir an sonra başlatabilir. Bir parmak dolana kadar başlamazsa (çevrimdışı, hazır cevap) beklenecek bir şey yoktur.
+  const grace = t.delay.loadingToe;
   useEffect(() => {
-    if (!open) pulled.set(withMotion(0, t.motion.place));
-  }, [open, pulled, t]);
+    if (!held || refreshing) return;
+    const timer = setTimeout(() => setHeld(false), grace);
+    return () => clearTimeout(timer);
+  }, [held, refreshing, grace]);
+  useEffect(() => {
+    if (!held) pulled.set(withMotion(0, t.motion.place));
+  }, [held, pulled, t]);
 
   const cross = (next: boolean) => {
     setReady(next);
@@ -85,7 +91,7 @@ export function PullToRefresh({ children, onRefresh, refreshing, testID, style, 
   const { reach, most } = token;
   const place = t.motion.place;
   const pan = usePanGesture({
-    enabled: !refreshing,
+    enabled: !(held || refreshing),
     testID: 'pull',
     simultaneousWith: scroll,
     activeOffsetY: START,
@@ -139,12 +145,12 @@ export function PullToRefresh({ children, onRefresh, refreshing, testID, style, 
             <Animated.ScrollView style={styles.fill} contentContainerStyle={inner} bounces={false} overScrollMode="never" scrollEventThrottle={16} onScroll={onScroll} keyboardShouldPersistTaps="handled">
               <Animated.View style={[styles.grow, page]}>
                 <Animated.View aria-hidden style={[styles.area, { top: token.bar - token.height, height: token.height, gap: token.gap }, area]}>
-                  {open ? (
+                  {held ? (
                     <Spinner size="md" delayed={false} label="" />
                   ) : (
                     <PawGlyph size={token.paw} empty={t.spinner.empty} full={t.spinner.full} toeStyle={(index) => toes[index]!.toe} fullStyle={(index) => toes[index]!.full} />
                   )}
-                  <Text style={word}>{open ? messages.loading : ready ? messages.release : messages.pull}</Text>
+                  <Text style={word}>{held ? messages.loading : ready ? messages.release : messages.pull}</Text>
                 </Animated.View>
                 <Animated.View style={[styles.bar, { minHeight: token.bar, marginBottom: under, gap: token.gap }, bar]}>
                   <View style={[styles.done, { gap: token.gap }]}>
