@@ -11,7 +11,7 @@ import { PressBox, pressedState } from '../internal/press.tsx';
 
 export interface IconButtonProps extends CoreIconButtonProps, NativeProps {}
 
-export function IconButton({ icon, label, onPress, variant = 'quiet', size, round, selected, selectedIcon, playing, loading, disabled: off, testID, style, ref }: IconButtonProps) {
+export function IconButton({ icon, label, onPress, variant = 'quiet', size, round, selected, selectedIcon, playing, loading, sound, disabled: off, testID, style, ref }: IconButtonProps) {
   const disabled = useDisabled(off);
   const messages = useMessages();
   const t = useTokens();
@@ -26,6 +26,7 @@ export function IconButton({ icon, label, onPress, variant = 'quiet', size, roun
       testID={testID}
       onPress={onPress}
       inactive={disabled || loading}
+      sound={sound}
       pressedFill={colors.pressed}
       radius={round ? t.radius.full : t.button.radius[key]}
       touch={{ width: side, height: side }}

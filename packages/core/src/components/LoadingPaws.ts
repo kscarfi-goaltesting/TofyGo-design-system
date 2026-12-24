@@ -13,4 +13,6 @@ export interface LoadingPawsProps extends CommonProps {
   /** Uzun beklemede görünen buton. */
   action?: ReactNode | undefined;
   size?: LoadingPawsSize | undefined;
+  /** Belge ve görsel test için: saati beklemeden o hâli çizer. Ürün ekranında verilmez. */
+  phase?: 'loading' | 'long' | undefined;
 }
