@@ -12,6 +12,7 @@ import { speeds, useSlowMotion } from './slow.ts';
 import { Phone } from './stage.tsx';
 import { LiveView, type LiveStory } from './story.tsx';
 import { Dotted } from './tables.tsx';
+import { plainCode } from './tables.tsx';
 
 /** Token adından değer: `motion.press-in` → `{ duration, delay, easing }`. */
 const camel = (name: string) => name.replace(/-(\w)/g, (_, letter: string) => letter.toUpperCase());
@@ -110,8 +111,8 @@ export function MotionLab({ component, doc, story, audience, tokens, phone, nati
       <ol className="doc-motion__moments">
         {doc.moments.map((moment, index) => (
           <li key={moment.when} className="doc-motion__moment">
-            <h3 className="doc-h4">{moment.when}</h3>
-            <p>{moment.what}</p>
+            <h3 className="doc-h4">{plainCode(moment.when)}</h3>
+            <p>{plainCode(moment.what)}</p>
             <Timeline tokens={moment.tokens} scale={scale} meta={meta} audience={audience} />
             <MomentLines code={codes[index]!} platform={platform as 'web' | 'native'} none={noCode(moment)} />
           </li>

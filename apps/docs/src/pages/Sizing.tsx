@@ -19,7 +19,7 @@ export function SizingPage() {
     <Page
       hero={
         <Hero tone="lilac" group="Temeller" title="Boşluk ve boyut">
-          <p>Her şey 8'in katına oturur. Göz düzeni ölçmeden sezer.</p>
+          <p>Boşluklar 8'in katıdır. Kontrolün kendi içinde 4, 12 ve 20 de olur.</p>
         </Hero>
       }
     >

@@ -45,7 +45,7 @@ export function ContributingPage() {
           title="Depo kökünde"
           head={['Komut', 'Ne yapar']}
           rows={[
-            ['pnpm install', 'Bağımlılıkları kurar, tokenları üretir'],
+            ['pnpm install && pnpm tokens', 'Depoyu ilk indirince: bağımlılıkları kurar, token dosyalarını üretir'],
             ['pnpm storybook', 'Bu siteyi yerelde açar'],
             ['pnpm storybook:native', 'React Native bileşenlerinin tarayıcı önizlemesini açar'],
             ['pnpm tokens', 'Token kaynağından CSS, TypeScript, native ve Figma dosyalarını üretir'],

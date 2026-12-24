@@ -99,6 +99,7 @@ export function StateStrip({ name, part, stories, audience }: { name: string; pa
   return (
     <div className="doc-states">
       <h3 className="doc-h3">Hâller</h3>
+      {row.close && <p>Pencere, hâli değişen parçaya yakından bakar.</p>}
       <ul className="doc-states__row" data-size={row.close ? 'close' : story.small ? 'small' : 'wide'}>
         {states.map((state) => (
           <Cell key={state} state={state} target={row.target ?? '.tg-press'} focus={row.focus} active={row.active} close={row.close}>

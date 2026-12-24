@@ -1,5 +1,5 @@
 import { defaultOf, type ComponentApi, type PropApi, type TokenMeta, type TypeApi } from './data.ts';
-import { Fragment, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import { useDocGlobals } from './scope.tsx';
 import { byScale, defaultText, sizeText, type SizeTable } from './sizes.ts';
 import { Live, type LiveStory } from './story.tsx';
@@ -169,10 +169,28 @@ export function SizesTable({ name, table, audience, audiences, story }: { name: 
   const lead = table.columns.findIndex(({ label }) => ['Yükseklik', 'Ölçü', 'Satır yüksekliği', 'Kutu', 'Daire', 'Pati'].includes(label));
   const heights = lead < 0 ? [] : table.rows.map(({ cells }) => Number.parseFloat(String(cells[lead]?.value)));
   const live = !story.fixed && !story.bleed && lead >= 0 && heights.every((height) => height <= sampled);
+  // Dar sütuna sığmayan örnek (satır, kart, bölmeli seçim) satırın altına iner ve orada kalır.
+  const box = useRef<HTMLDivElement>(null);
+  const [below, setBelow] = useState(false);
+  useEffect(() => {
+    if (!live || below || !box.current) return;
+    const samples = [...box.current.querySelectorAll<HTMLElement>('.doc-size__sample > div')];
+    const look = () => samples.some((sample) => [sample, ...sample.querySelectorAll('*')].some((part) => part.scrollWidth > part.clientWidth + 1 && part.clientWidth > 1)) && setBelow(true);
+    const observer = new ResizeObserver(look);
+    for (const sample of samples) observer.observe(sample);
+    return () => observer.disconnect();
+  }, [live, below]);
+  const sample = (size: string) => (
+    <div inert>
+      <Live bare audience={story.audience ?? audience}>
+        <story.View size={size} />
+      </Live>
+    </div>
+  );
   return (
     <>
       <h3 className="doc-h3">Boylar</h3>
-      <div className="doc-table doc-table--sizes" tabIndex={0} role="region" aria-label={`${name} boyları`}>
+      <div className="doc-table doc-table--sizes" tabIndex={0} role="region" aria-label={`${name} boyları`} data-below={below || undefined} ref={box}>
         <table>
           <caption className="tg-hidden">{name} boyları</caption>
           <thead>
@@ -184,12 +202,13 @@ export function SizesTable({ name, table, audience, audiences, story }: { name: 
                   <Dotted id={token} />
                 </th>
               ))}
-              {live && <th scope="col">Örnek</th>}
+              {live && !below && <th scope="col">Örnek</th>}
             </tr>
           </thead>
           <tbody>
             {table.rows.map(({ size, defaults, cells }) => (
-              <tr key={size}>
+              <Fragment key={size}>
+              <tr>
                 <th scope="row">
                   <strong>{size}</strong>
                   {defaults.length > 0 && <span className="doc-size__default">{defaultText(defaults, audiences)}</span>}
@@ -199,16 +218,14 @@ export function SizesTable({ name, table, audience, audiences, story }: { name: 
                     {cell && sizeText(cell)}
                   </td>
                 ))}
-                {live && (
-                  <td className="doc-size__sample">
-                    <div inert>
-                      <Live bare audience={story.audience ?? audience}>
-                        <story.View size={size} />
-                      </Live>
-                    </div>
-                  </td>
-                )}
+                {live && !below && <td className="doc-size__sample">{sample(size)}</td>}
               </tr>
+              {live && below && (
+                <tr className="doc-size__below">
+                  <td colSpan={table.columns.length + 1}>{sample(size)}</td>
+                </tr>
+              )}
+              </Fragment>
             ))}
           </tbody>
         </table>

@@ -147,12 +147,20 @@
   }
 }
 
-.doc-main > .doc-section:first-child > :is(.doc-h2, .doc-lead) {
+.doc-main > .doc-section:first-child > .doc-h2 {
   position: absolute;
   inline-size: 1px;
   block-size: 1px;
   overflow: hidden;
   clip-path: inset(50%);
+}
+
+/* İlk bölüm kapağın üstüne biner. Açıklaması orada okunsun diye kendi kâğıdını taşır. */
+.doc-main > .doc-section:first-child > .doc-lead {
+  inline-size: fit-content;
+  padding: var(--tg-space-xs) var(--tg-space-md);
+  border-radius: var(--tg-radius-inner);
+  background-color: var(--tg-surface-raised);
 }
 
 /* Kapağın üstüne binen ilk bölümün kâğıdı. */
@@ -949,7 +957,18 @@
   inline-size: var(--doc-w-lg) !important;
 }
 
-.doc-size__sample .doc-live {
+/* Kendi sütununa sığmayan örnek satırın altına iner, tablonun genişliğini kullanır. */
+.doc-table--sizes[data-below] tr:has(+ .doc-size__below) > * {
+  padding-block-end: 0;
+}
+
+.doc-size__below > td {
+  border-block-start: 0 !important;
+  padding-block-start: var(--tg-space-xs) !important;
+  white-space: normal !important;
+}
+
+:is(.doc-size__sample, .doc-size__below) .doc-live {
   padding: 0;
 }
 

@@ -215,7 +215,7 @@ export function MotionPage() {
         <Curves />
       </Section>
 
-      <Section id="an" title="Cevap anı" lead="Önce renk, sonra işaret ve çubuk, en son Tofy. Aynı anda tek hareket olur.">
+      <Section id="an" title="Cevap anı" lead="Önce renk, sonra işaret ve çubuk, en son Tofy.">
         <Moment />
         <div className="doc-stage">
           <TryIt />

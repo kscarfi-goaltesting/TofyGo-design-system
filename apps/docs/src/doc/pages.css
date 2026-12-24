@@ -832,6 +832,11 @@
   background-color: var(--tg-surface-raised);
 }
 
+/* Tam ekran tarif çerçeveyi doldurur: köşeler sahnenin köşesidir. */
+.doc-recipe__stage:has(.tg-safe-area-screen) {
+  padding: 0;
+}
+
 .doc-recipe__code pre {
   max-block-size: var(--doc-w-2xl);
 }
@@ -883,6 +888,22 @@
   block-size: var(--tg-size-control-lg);
   border-radius: 50%;
   background-color: var(--tg-fill-progress-full);
+}
+
+/* Hareket durunca (azaltılmış hareket, kitaptaki resim) yerini soluk izler anlatır. */
+@media (prefers-reduced-motion: reduce) {
+  .doc-loop i {
+    position: relative;
+  }
+
+  .doc-loop[data-kind='one'] i:nth-child(2)::after,
+  .doc-loop[data-kind='all'] i::after {
+    position: absolute;
+    inset: calc(var(--tg-space-xs) * -1);
+    border: var(--tg-line-width-control) dashed var(--tg-fill-progress-full);
+    border-radius: inherit;
+    content: '';
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
