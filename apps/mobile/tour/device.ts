@@ -30,8 +30,9 @@ const android: Device = {
   prepare(port) {
     adb('reverse', `tcp:${port}`, `tcp:${port}`);
     shell('settings put global sysui_demo_allowed 1');
-    for (const command of ['enter', 'clock -e hhmm 0941', 'battery -e level 100 -e plugged false', 'network -e wifi show -e level 4 -e fully true', 'network -e mobile hide', 'notifications -e visible false'])
-      shell(`am broadcast -a com.android.systemui.demo -e command ${command}`);
+    // Sistem bu izni geç okuyabilir, o ana kadarki komutlar boşa gider: ikinci geçiş hepsini yerine koyar.
+    const commands = ['enter', 'clock -e hhmm 0941', 'battery -e level 100 -e plugged false', 'notifications -e visible false'];
+    for (const command of [...commands, ...commands]) shell(`am broadcast -a com.android.systemui.demo -e command ${command}`);
   },
   open(address) {
     adb('logcat', '-c');
