@@ -25,6 +25,10 @@ export default {
     { topic: 'Kısa bekleme', text: 'İçerik bir saniyeden önce gelirse ekran okuyucu hiç konuşmaz.' },
     { topic: 'Büyük yazı', text: 'Telefonun yazı ayarı büyükse satırların yeri de büyür.' },
     { topic: 'Parlama', text: 'Yoktur. Kayan ışık dikkat dağıtır ve beklemeyi uzun gösterir.' },
+    { topic: 'Dar kap', text: 'Kabını doldurur, satırlar kapla birlikte kısalır.' },
+    { topic: 'Uzun metin', text: 'Yoktur: yazı taşımaz. `count` gelecek satır sayısına göre verilir.' },
+    { topic: 'Boş hâl', text: 'İçerik boş gelirse kalkar ve yerine `EmptyState` konur.' },
+    { topic: 'Hata hâli', text: 'İçerik gelemezse kalkar ve yerine `Alert` konur. Sonsuza kadar beklemez, bunu uygulama yapar.' },
   ],
   motion: { moments: [] },
   writing: {
