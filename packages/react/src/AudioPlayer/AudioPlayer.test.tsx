@@ -90,6 +90,7 @@ describe('AudioPlayer', () => {
     const lane = container.querySelector('.tg-scrubber__lane')!.getBoundingClientRect();
     const thumb = container.querySelector('.tg-scrubber__thumb')!.getBoundingClientRect();
     expect(thumb.right).toBeCloseTo(lane.right, 0);
+    expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(innerWidth);
   });
 
   it('hız sırayla değişir ve söylenir; tek hız varsa buton yoktur', async () => {

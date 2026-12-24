@@ -9,6 +9,7 @@ export default {
     { text: 'Yalnızca ne kadar kaldığı gösterilecekse', use: 'ProgressBar' },
   ],
   anatomy: {
+    story: 'Default',
     parts: [
       { name: 'Başlık', selector: '.tg-heading', text: 'Neyin dinlendiği.' },
       { name: 'Çubuk', selector: '.tg-scrubber__lane', text: 'Sürüklenir ya da dokunulur. Ses parmak kalkınca oraya gider.' },
@@ -24,11 +25,12 @@ export default {
   ],
   behavior: [
     { topic: 'Başlangıç', text: 'Kendiliğinden başlamaz. Ses ilk dokunuşta istenir, önceden indirilmez.' },
-    { topic: 'Süre bilinmeden', text: 'Çubuk ve ileri butonu kapalıdır. Ses gelince açılır.' },
+    { topic: 'Boş hâl', text: 'Ses henüz inmemişken çubuk ve ileri butonu kapalıdır. Ses gelince açılır.' },
     { topic: 'Başka bir ses başlayınca', text: 'Hikâye durur, yeri kaybolmaz.' },
-    { topic: 'Ses gelmezse', text: 'Ne olduğu yazar. Oynat butonu yeniden dener, metin yine okunur.' },
-    { topic: 'Genişlik', text: '`md` en çok 480, `lg` en çok 640 px olur. Dar kapta alt butonlar alt satıra iner.' },
+    { topic: 'Hata hâli', text: 'Ses gelmezse ne olduğu yazar. Oynat butonu yeniden dener, metin yine okunur.' },
+    { topic: 'Dar kap', text: 'Alt butonlar alt satıra iner. Geniş yerde `md` en çok 480, `lg` en çok 640 px olur.' },
     { topic: 'Native', text: 'Sesi çalan parçayı uygulama `TofyProvider` ile verir. Sürükleme için uygulamanın kökünde Gesture Handler bulunur.' },
+    { topic: 'Uzun metin', text: 'Başlık alt satıra iner. Hikâyenin yazısı butonla açılır ve oynatıcının altında uzar.' },
   ],
   motion: {
     story: 'Default',
