@@ -36,6 +36,7 @@
   gap: var(--tg-button-gap);
   align-items: center;
   justify-content: center;
+  min-inline-size: 0;
   max-inline-size: 100%;
   transition: opacity var(--tg-motion-fade);
 }

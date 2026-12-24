@@ -45,7 +45,7 @@ export function EmptyState({ title, description, action, icon = PawIcon, tofy, s
 }
 
 const styles = StyleSheet.create({
-  box: { alignItems: 'center' },
+  box: { alignItems: 'center', maxWidth: '100%' },
   place: { alignItems: 'center', justifyContent: 'center', borderStyle: 'dashed', borderCurve: 'continuous' },
-  text: { alignItems: 'center' },
+  text: { width: '100%', alignItems: 'center' },
 });

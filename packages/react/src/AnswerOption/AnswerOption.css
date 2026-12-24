@@ -84,7 +84,9 @@
   flex: none;
   gap: var(--tg-answer-option-gap);
   align-items: center;
+  max-inline-size: 50%;
   font: var(--tg-type-helper-strong);
+  overflow-wrap: anywhere;
 }
 
 .tg-answer-option__word {
@@ -124,6 +126,7 @@
 
 /* Sonucun yeri baştan ayrılır, kutu uzamaz. Sonuç yokken resim ve yazı ortada durur, sonuç gelince yukarı çıkıp yer açar. */
 .tg-answer-option:where([data-layout='grid']) .tg-answer-option__result {
+  max-inline-size: 100%;
   min-block-size: var(--tg-size-icon-sm);
 }
 

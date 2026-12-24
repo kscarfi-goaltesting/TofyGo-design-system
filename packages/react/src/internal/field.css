@@ -150,7 +150,8 @@
 }
 
 .tg-field__suffix {
-  flex: none;
+  flex: 0 1 auto;
+  min-inline-size: 0;
   color: var(--tg-text-soft);
 }
 
@@ -172,6 +173,7 @@
   align-items: center;
   min-inline-size: 0;
   color: var(--tg-text-default);
+  overflow-wrap: anywhere;
 }
 
 .tg-field__message:not(:empty),
@@ -181,6 +183,7 @@
 
 .tg-field__aside {
   flex: none;
+  max-inline-size: 50%;
   margin-inline-start: auto;
   color: var(--tg-text-soft);
 }

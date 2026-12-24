@@ -110,6 +110,7 @@
 }
 
 .tg-paw-progress__labels {
+  max-inline-size: 100%;
   display: flex;
   flex-wrap: wrap;
   gap: var(--tg-paw-progress-gap);
@@ -118,10 +119,12 @@
 
 .tg-paw-progress__label {
   display: grid;
+  max-inline-size: 100%;
   gap: var(--tg-paw-progress-label-gap);
   justify-items: center;
   color: var(--tg-text-soft);
   font: var(--tg-type-helper);
+  overflow-wrap: anywhere;
 }
 
 /* İkon parmağıyla aynı renktedir: hangi adın hangi parmak olduğu renkten de okunur. */

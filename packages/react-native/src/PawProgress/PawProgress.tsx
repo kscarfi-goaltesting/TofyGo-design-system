@@ -86,7 +86,7 @@ export function PawProgress({ skills, size = 'md', city, cityId, showLabels, tes
 const styles = StyleSheet.create({
   box: { alignItems: 'center', maxWidth: '100%' },
   labels: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center' },
-  label: { alignItems: 'center' },
+  label: { alignItems: 'center', maxWidth: '100%' },
   full: { opacity: 1 },
   // Yastık kendi ortasından büyür.
   pad: { transformOrigin: '50% 69%' },

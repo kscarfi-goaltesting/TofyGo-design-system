@@ -67,6 +67,10 @@
   text-wrap: pretty;
 }
 
+.tg-process-frames__text > * {
+  min-inline-size: 0;
+}
+
 .tg-process-frames__number {
   flex: none;
   color: var(--tg-process-frames-number-color);

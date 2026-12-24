@@ -36,6 +36,11 @@
   display: contents;
 }
 
+.tg-table__caption,
+.tg-table__count {
+  min-inline-size: 0;
+}
+
 .tg-table__caption {
   font: var(--tg-table-caption);
 }
@@ -213,6 +218,7 @@
 }
 
 .tg-table__fact > dt {
+  min-inline-size: 0;
   color: var(--tg-table-soft);
   font: var(--tg-type-helper);
 }

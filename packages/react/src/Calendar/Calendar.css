@@ -142,6 +142,7 @@
 }
 
 .tg-calendar__about {
+  overflow-wrap: anywhere;
   display: flex;
   gap: var(--tg-calendar-gap);
   align-items: center;

@@ -12,6 +12,7 @@
 
 .tg-passport-page__head {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--tg-passport-page-text-gap);
 }
 

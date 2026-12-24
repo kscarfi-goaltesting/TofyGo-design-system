@@ -1,6 +1,7 @@
 /* Yuvarlak mikrofon butonu ve altında ne olduğunu söyleyen cümle. Dinlerken arkasındaki zemin sesle büyür. */
 .tg-speak-button {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--tg-speak-button-gap);
   justify-items: center;
   inline-size: 100%;
@@ -82,6 +83,7 @@
 
 .tg-speak-button__text {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--tg-speak-button-text-gap);
   max-inline-size: 100%;
 }

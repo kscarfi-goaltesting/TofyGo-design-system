@@ -84,8 +84,8 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center' },
   text: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between' },
   label: { flexShrink: 1 },
-  value: { flexDirection: 'row', alignItems: 'center' },
-  number: { fontVariant: ['tabular-nums'] },
+  value: { flexDirection: 'row', alignItems: 'center', maxWidth: '60%' },
+  number: { flexShrink: 1, fontVariant: ['tabular-nums'] },
   track: { overflow: 'hidden' },
   grow: { flex: 1, minWidth: 0 },
 });

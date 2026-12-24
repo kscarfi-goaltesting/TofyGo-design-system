@@ -65,6 +65,7 @@
 }
 
 .tg-file-upload__ways {
+  max-inline-size: 100%;
   display: flex;
   flex-wrap: wrap;
   gap: var(--tg-file-upload-gap);
@@ -73,6 +74,7 @@
 }
 
 .tg-file-upload__choose {
+  overflow-wrap: anywhere;
   display: inline-flex;
   align-items: center;
   min-block-size: var(--_choose-height);
@@ -91,6 +93,7 @@
 /* Sürükleme ancak fareyle olur; dokunmatik ekranda sözü edilmez. */
 .tg-file-upload__drop {
   display: none;
+  overflow-wrap: anywhere;
   font: var(--tg-type-body);
 }
 
@@ -111,6 +114,7 @@
 
 /* Dosya alanın üstündeyken bütün yüzey tek renk olur ve ne olacağını söyler. */
 .tg-file-upload__over {
+  overflow-wrap: anywhere;
   position: absolute;
   inset: calc(-1 * var(--_line));
   display: flex;

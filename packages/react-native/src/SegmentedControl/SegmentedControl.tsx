@@ -133,7 +133,8 @@ function useShares(options: readonly Option[], size: Size, padding: number | und
     style: (option: Option) => {
       if (!known) return undefined;
       const icon = option.icon ? t.size.icon.sm + t.segmentedControl.gap : 0;
-      return { flexBasis: 0, minWidth: Math.max(t.size.touch, Math.ceil(widths[key(option)]! + icon + 2 * padding)) };
+      // Ölçü aşağı yuvarlanmış olabilir. Bir piksellik pay olmazsa son harf alt satıra düşer.
+      return { flexBasis: 0, minWidth: Math.max(t.size.touch, Math.ceil(widths[key(option)]! + icon + 2 * padding) + 1) }; // token-dışı: yuvarlama payı
     },
   };
 }

@@ -6,6 +6,7 @@ import { argTypesFromApi } from '../../docs/src/arg-types.ts';
 import { audienceFor } from '../../docs/src/audience.ts';
 import { pretendVideo } from '../../docs/src/media/demo-video.tsx';
 import './fonts.css';
+import './yoga.css';
 
 const { space } = getTokens();
 

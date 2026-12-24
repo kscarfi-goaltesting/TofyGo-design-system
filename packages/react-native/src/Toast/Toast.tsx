@@ -157,7 +157,7 @@ function ToastSpot({ content, closing, queue }: { content: ToastContent; closing
 }
 
 const styles = StyleSheet.create({
-  box: { alignSelf: 'flex-start' },
+  box: { alignSelf: 'flex-start', flexShrink: 1 },
   region: { position: 'absolute', top: 0, left: 0, right: 0, flex: 0, pointerEvents: 'box-none' },
   lane: { alignItems: 'center', pointerEvents: 'box-none' },
   hold: { maxWidth: '100%' },

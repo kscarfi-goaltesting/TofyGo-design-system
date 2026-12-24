@@ -79,5 +79,5 @@ function LargeSpinner({ size }: { size: LoadingPawsSize }) {
 
 const styles = StyleSheet.create({
   fill: { flexGrow: 1 },
-  center: { alignItems: 'center' },
+  center: { alignItems: 'center', maxWidth: '100%' },
 });

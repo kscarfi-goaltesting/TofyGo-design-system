@@ -17,6 +17,7 @@
 
 .tg-description-list__row {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--tg-description-list-gap);
   padding-block: var(--_padding);
 }
@@ -26,6 +27,7 @@
 }
 
 .tg-description-list__row > dt {
+  min-inline-size: 0;
   color: var(--tg-description-list-soft);
   font: var(--_term);
   overflow-wrap: break-word;

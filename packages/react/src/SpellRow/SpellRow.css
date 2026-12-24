@@ -44,6 +44,7 @@
 
 /* Cümlenin yeri hep hazırdır: gelince ekran kaymaz. */
 .tg-spell-row__message {
+  align-self: stretch;
   min-block-size: 1lh;
   margin: 0;
   font: var(--tg-spell-row-message);
