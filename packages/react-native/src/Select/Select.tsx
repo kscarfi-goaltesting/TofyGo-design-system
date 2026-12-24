@@ -22,6 +22,7 @@ export function Select({ options, value, defaultValue = null, onChange, placehol
   const listId = useId();
   const [isOpen, setOpen] = useState(preview);
   const [width, setWidth] = useState(0);
+  const [chosenAt, setChosenAt] = useState<number>();
   const open = () => {
     effects.sound('tap');
     effects.haptic('tap');
@@ -43,7 +44,7 @@ export function Select({ options, value, defaultValue = null, onChange, placehol
         onWidth={setWidth}
       />
       {!disabled && !field.readOnly && (
-        <AnchoredLayer list anchor={{ ref: control, isOpen, onOpenChange: setOpen }} title={field.label} align="start" width={Math.max(width, t.optionList.minWidth)} style={preview && styles.preview}>
+        <AnchoredLayer list startAt={chosenAt} anchor={{ ref: control, isOpen, onOpenChange: setOpen }} title={field.label} align="start" width={Math.max(width, t.optionList.minWidth)} style={preview && styles.preview}>
           <OptionList
             id={listId}
             label={field.label}
@@ -54,6 +55,7 @@ export function Select({ options, value, defaultValue = null, onChange, placehol
               setChosen(next);
               setOpen(false);
             }}
+            onChosenLayout={({ nativeEvent }) => setChosenAt(nativeEvent.layout.y)}
           />
         </AnchoredLayer>
       )}

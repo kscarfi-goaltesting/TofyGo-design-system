@@ -67,7 +67,7 @@ export function OptionList({ id, label, options, value, size: field, onChoose, o
               )}
               <View style={styles.text}>
                 <Text style={[token.type[size], { color: option.disabled ? token.text.disabled : token.text.default }]}>{option.label}</Text>
-                {option.description && <Text style={[token.description, { color: token.text.soft }]}>{option.description}</Text>}
+                {option.description && <Text style={[token.description, { color: option.disabled ? token.text.disabled : token.text.soft }]}>{option.description}</Text>}
               </View>
               <Mark icon={CheckIcon} visible={selected} tone="primary" />
             </PressBox>
