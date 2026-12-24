@@ -1,5 +1,5 @@
 import { buttonVariants, controlSizes } from '@tofygo/core';
-import { ArrowLeftIcon, CloseIcon, LikeIcon, ListenIcon, StarIcon, TrashIcon } from '@tofygo/icons';
+import { ArrowLeftIcon, BookBookmarkIcon, BookmarkIcon, CloseIcon, ListenIcon, TrashIcon } from '@tofygo/icons';
 import { IconButton, Stack } from '@tofygo/ui';
 import { useState } from 'react';
 import { AdultOnly } from '../../adult-only.tsx';
@@ -21,7 +21,7 @@ export const Playing: Story = { args: { icon: ListenIcon, label: 'Listen', varia
 export const Loading: Story = { args: { icon: ListenIcon, label: 'Listen', variant: 'secondary', loading: true } };
 export const Disabled: Story = { args: { disabled: true, variant: 'secondary' } };
 export const Toggle: Story = {
-  args: { icon: StarIcon, label: 'Favourite' },
+  args: { icon: BookmarkIcon, selectedIcon: BookBookmarkIcon, label: 'Save this word' },
   render: function Render(args) {
     const [on, setOn] = useState(true);
     return <IconButton {...args} selected={on} onPress={() => setOn(!on)} />;
@@ -44,7 +44,7 @@ export const Overview: Story = {
       <Stack direction="horizontal" gap="sm" wrap>
         <IconButton icon={ListenIcon} label="Listen" variant="primary" round size="xl" />
         <IconButton icon={CloseIcon} label="Close" />
-        <IconButton icon={LikeIcon} label="Favourite" selected />
+        <IconButton icon={BookmarkIcon} selectedIcon={BookBookmarkIcon} label="Save this word" selected />
         <IconButton icon={ListenIcon} label="Loading" variant="secondary" loading />
         <IconButton icon={ListenIcon} label="Disabled" variant="secondary" disabled />
         <IconButton icon={CloseIcon} label="Disabled" disabled />
