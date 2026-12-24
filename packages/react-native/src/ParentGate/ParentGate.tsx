@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { StyleSheet, Text as NativeText, useWindowDimensions, View } from 'react-native';
+import { StyleSheet, Text as NativeText, View } from 'react-native';
 import { gateAnswerLength, ParentGateTexts, useMessages, useParentGate, type GateQuestion, type ParentGateProps as CoreParentGateProps } from '@tofygo/core';
 import { NotYetIcon } from '@tofygo/icons';
 import { Icon } from '../Icon/Icon.tsx';
@@ -34,7 +34,6 @@ export function ParentGate({ open, onOpenChange, onPass, description, createQues
 function Question({ createQuestion, onPass }: { createQuestion: (() => GateQuestion) | undefined; onPass: () => void }) {
   const messages = useMessages(ParentGateTexts);
   const t = useTokens();
-  const { fontScale } = useWindowDimensions();
   const gate = useParentGate({ onPass, createQuestion });
   const question = messages.question(gate.question.a, gate.question.b);
   const missed = gate.phase === 'not-yet';
@@ -45,7 +44,10 @@ function Question({ createQuestion, onPass }: { createQuestion: (() => GateQuest
       <View style={{ gap: token.noteGap }}>
         <NativeText style={[token.question, styles.question, { color: t.text.default }]}>{question}</NativeText>
         {/* Satırının yeri baştan ayrılır: cümle gelince tuşlar yerinden oynamaz. */}
-        <View style={[styles.note, { gap: token.noteGap, minHeight: Math.max(t.size.icon.sm, token.note.lineHeight * fontScale) }]}>
+        <View style={[styles.note, { gap: token.noteGap, minHeight: t.size.icon.sm }]}>
+          <NativeText aria-hidden numberOfLines={1} style={[token.note, styles.strut, { marginEnd: -token.noteGap }]}>
+            {'\u00A0'}
+          </NativeText>
           {missed && (
             <>
               <Icon icon={NotYetIcon} tone="not-yet" />
@@ -64,4 +66,6 @@ const styles = StyleSheet.create({
   pad: { width: '100%', alignSelf: 'center' },
   note: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center' },
   words: { flexShrink: 1 },
+  // Görünmeyen satır: yalnızca boyu vardır, dizideki yeri ve boşluğu yoktur.
+  strut: { width: 0, opacity: 0 },
 });
