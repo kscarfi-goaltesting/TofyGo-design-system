@@ -159,6 +159,14 @@ Taşma düzeltmelerinden önceki ve sonraki derlemenin 1008 görüntüsü piksel
 - **Testte düzelenler:** Playwright WebKit'te `hidden="until-found"` içeriği görünür sayıyor, Firefox `ClipboardEvent` kurucusunda `clipboardData` almıyor, WebKit'te sekme tuşu tek duraklı sayfadan çıkınca geri dönmüyor.
 - **Önlem:** `.github/workflows/tarayicilar.yml` web testlerini ve bütün hikâyelerin denetimini Firefox ve WebKit'te koşar.
 
+**Menü tuşu Mac'te ve Safari'de çalışmıyordu.** ContextMenu yalnızca tarayıcının `contextmenu` olayını dinliyordu; Safari `Shift + F10` için bu olayı vermez. Testler Chromium'da geçiyordu. Artık tuşu bileşen dinler. Kural: klavye işi, tarayıcının verdiği bir olaya bırakılıyorsa üç motorda da denenir.
+
+**Firefox yarısı görünen öğeyi kaydırmıyordu.** Tab ile gelinen satırın altı, yapışan çubuğun arkasında kalıyordu. Çubuk artık bir kare sonra bakar ve öğeyi yerine kaydırır. Öbür tarayıcılarda iş kalmadığı için bir şey değişmez.
+
+**Üç test yalnızca Chromium'da koşabiliyordu.** Yüksek karşıtlığı testten açan komut öbür tarayıcılarda yok. O testler artık açıkça atlanır (`canForceColors`). Kural: tarayıcıya özgü bir komut kullanan test, hangi tarayıcıda koştuğunu kendisi yazar.
+
+**Aralık ölçümü Safari'de 7 px dedi, gerçek 8'di.** Kenar pikselin ortasına düşünce Safari o pikselin tamamını kutudan sayar. Denetçi artık bir sonraki tam pikselden başlar.
+
 ## Storybook'un menüsü ve paneli (24 Aralık)
 
 - **Menü sırası yok sayılıyordu.** Storybook 11 sırayı `preview` içindeki `storySort` yerine `main` içindeki `storySorts` ayarından okur. Sıra `apps/docs/.storybook/order.ts` dosyasında.

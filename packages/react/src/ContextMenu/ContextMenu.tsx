@@ -20,6 +20,13 @@ export function ContextMenu({ children, label, items, size = 'md', testID, class
   const from = useRef<Element | null>(null);
   // Listenin içinde satırın yerini kendisi tutar; sarılan ListItem ikinci bir `li` açmaz.
   const Root = use(ListContext) ? 'li' : 'div';
+  const openAt = (root: Element, at: { x: number; y: number }, first: MenuLayerProps['start']) => {
+    const focused = document.activeElement;
+    from.current = root.contains(focused) ? focused : button.current;
+    setPoint(at);
+    setStart(first);
+    setOpen(true);
+  };
   return (
     <Root
       ref={ref as never}
@@ -28,12 +35,15 @@ export function ContextMenu({ children, label, items, size = 'md', testID, class
       data-testid={testID}
       onContextMenu={(event) => {
         event.preventDefault();
-        const focused = document.activeElement;
-        from.current = event.currentTarget.contains(focused) ? focused : button.current;
-        setPoint({ x: event.clientX, y: event.clientY });
-        // Menü tuşu ve Shift+F10 da bu olayı verir; onlarda düğme basılı değildir.
-        setStart(event.button === 2 ? true : 'first');
-        setOpen(true);
+        // Açık menünün üstündeki sağ tık da React ağacından buraya gelir; menü yerinden oynamaz.
+        if (event.currentTarget.contains(event.target as Node)) openAt(event.currentTarget, { x: event.clientX, y: event.clientY }, event.button === 2 ? true : 'first');
+      }}
+      onKeyDown={(event) => {
+        // Mac'te ve Safari'de bu tuşlar `contextmenu` olayını vermez.
+        if ((event.key !== 'ContextMenu' && !(event.key === 'F10' && event.shiftKey)) || !event.currentTarget.contains(event.target as Node)) return;
+        event.preventDefault();
+        const { left, bottom } = (event.target as Element).getBoundingClientRect();
+        openAt(event.currentTarget, { x: left, y: bottom }, 'first');
       }}
     >
       <div className="tg-context-menu__content">

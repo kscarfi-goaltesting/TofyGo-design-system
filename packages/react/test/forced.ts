@@ -1,6 +1,9 @@
 import { cdp } from 'vitest/browser';
 
-/** Sistemin yüksek karşıtlık renkleri açıkken dener, sonra kapatır. Yalnızca Chromium'da koşar. */
+/** Bu görünümü testten açan komut yalnızca Chromium'da var: `it.skipIf(!canForceColors)`. */
+export const canForceColors = navigator.userAgent.includes('Chrome');
+
+/** Sistemin yüksek karşıtlık renkleri açıkken dener, sonra kapatır. */
 export async function withForcedColors(run: () => Promise<void>) {
   const set = (value: string) => cdp().send('Emulation.setEmulatedMedia', { features: [{ name: 'forced-colors', value }] });
   await set('active');

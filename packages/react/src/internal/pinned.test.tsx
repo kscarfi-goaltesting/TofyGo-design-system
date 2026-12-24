@@ -37,6 +37,8 @@ async function walk(keys: '{Tab}' | '{Shift>}{Tab}{/Shift}', steps: number) {
   const problems: string[] = [];
   for (let step = 0; step < steps; step++) {
     await userEvent.keyboard(keys);
+    // Yarısı görünen öğe bir sonraki karede yerine kayar.
+    await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
     problems.push(...covered(document.activeElement!));
   }
   return problems;
@@ -59,6 +61,20 @@ describe('alta yapışan çubuk', () => {
     await userEvent.click(page.getByRole('button', { name: 'Row 1', exact: true }));
     expect(await walk('{Tab}', rows.length - 1 + own)).toEqual([]);
     expect(await walk('{Shift>}{Tab}{/Shift}', rows.length - 1 + own)).toEqual([]);
+  });
+
+  it('yarısı çubuğun arkasında kalan öğe, odaklanınca tamamen görünür', async () => {
+    await page.viewport(390, 664);
+    await render(<SafeAreaScreen footer={<NavigationBar items={pages} value="home" testID="bar" />}>{rows}</SafeAreaScreen>);
+    await userEvent.tab();
+    const row = page.getByRole('button', { name: 'Row 12', exact: true }).element();
+    const edge = () => page.getByTestId('bar').element().getBoundingClientRect().top - row.getBoundingClientRect().bottom;
+    window.scrollBy(0, -edge() - row.getBoundingClientRect().height / 2);
+    expect(edge()).toBeLessThan(0);
+    // Firefox'un yaptığı gibi: odak gelir, sayfa kaymaz.
+    row.focus({ preventScroll: true });
+    await expect.poll(edge).toBeGreaterThan(0);
+    expect(covered(row)).toEqual([]);
   });
 
   it('kendi butonuna odaklanınca sayfa yerinden oynamaz', async () => {

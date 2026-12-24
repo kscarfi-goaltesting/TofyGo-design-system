@@ -125,7 +125,8 @@ describe('FeedbackBar', () => {
     const shapes = [...container.querySelectorAll('.tg-tofy-stage__still path')].map((shape) => shape.getBoundingClientRect()).filter((box) => box.width > 0);
     const [left, top, bottom] = [Math.min(...shapes.map((box) => box.left)), Math.min(...shapes.map((box) => box.top)), Math.max(...shapes.map((box) => box.bottom))];
     expect(bottom - top).toBeGreaterThanOrEqual(96);
-    expect(Math.abs(left - container.querySelector('.tg-button')!.getBoundingClientRect().left)).toBeLessThanOrEqual(2);
+    // Firefox çizimin kutusunu 2-3 px geniş verir; kutu orada da aynı yerdedir.
+    expect(Math.abs(left - container.querySelector('.tg-button')!.getBoundingClientRect().left)).toBeLessThanOrEqual(3);
     expect(top).toBeLessThan(container.querySelector('.tg-feedback-bar__panel')!.getBoundingClientRect().top);
     const withTofy = height();
     await update(<FeedbackBar kind="correct" tofy={false} onAction={noop} />);

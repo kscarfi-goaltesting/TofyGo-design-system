@@ -2,7 +2,7 @@ import { userEvent } from 'vitest/browser';
 import { pawProgressSizes, resetWarnings, type PawSkillSet } from '@tofygo/core';
 import { describe, expect, it, vi } from 'vitest';
 import { easeOf } from '../../test/ease.ts';
-import { withForcedColors } from '../../test/forced.ts';
+import { canForceColors, withForcedColors } from '../../test/forced.ts';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { PawProgress } from './PawProgress.tsx';
 
@@ -85,7 +85,7 @@ describe('PawProgress', () => {
     for (const icon of icons.slice(1)) expect(getComputedStyle(icon).color).toBe(getComputedStyle(icon.parentElement!).color);
   });
 
-  it('yüksek karşıtlıkta dolu parmak doludur, boş parmak yalnızca çizgidir', () =>
+  it.skipIf(!canForceColors)('yüksek karşıtlıkta dolu parmak doludur, boş parmak yalnızca çizgidir', () =>
     withForcedColors(async () => {
       const { container } = await render(<PawProgress skills={{ reading: true }} />);
       const [done, waiting] = container.querySelectorAll('.tg-paw__toe');

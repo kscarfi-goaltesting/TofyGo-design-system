@@ -126,7 +126,8 @@ function inspect({ checks, joined }: { checks: string[]; joined: Joined[] }): Fo
         while (far < 24 && el.contains(document.elementFromPoint(x + dx * (far + start), y + dy * (far + start)))) far++;
         return far;
       };
-      const [left, right, top, bottom] = [grow(box.left, cy, -1, 0), grow(box.right, cy, 1, 0), grow(cx, box.top, 0, -1), grow(cx, box.bottom, 0, 1)];
+      // Kenar pikselin ortasına düşerse tarayıcı o pikselin tamamını kutudan sayar: bir sonraki tam pikselden başlanır.
+      const [left, right, top, bottom] = [grow(Math.floor(box.left), cy, -1, 0), grow(Math.ceil(box.right), cy, 1, 0), grow(cx, Math.floor(box.top), 0, -1), grow(cx, Math.ceil(box.bottom), 0, 1)];
       return new DOMRect(box.x - left, box.y - top, box.width + left + right, box.height + top + bottom);
     };
     /** Bu alanın o noktası gerçekten basılabiliyor mu, yoksa kaydırılan kutunun dışında ya da bir pencerenin altında mı kaldı? */

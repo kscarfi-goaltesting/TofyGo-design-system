@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { withForcedColors } from '../../test/forced.ts';
+import { canForceColors, withForcedColors } from '../../test/forced.ts';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { VisitedDays } from './VisitedDays.tsx';
 
@@ -47,6 +47,7 @@ describe('VisitedDays', () => {
     const rings = (container: Element) => [...container.querySelectorAll('.tg-visited-days__spot')].map((spot) => getComputedStyle(spot).borderTopStyle === 'dashed');
     const { container } = await render(<VisitedDays days={['2026-12-21']} today={today} />);
     expect(rings(container)).toEqual([false, false, true, false, false, false, false]);
+    if (!canForceColors) return;
     await withForcedColors(async () => {
       expect(rings(container)).toEqual([false, false, true, false, false, false, false]);
       const [came, not] = container.querySelectorAll('.tg-paw');
