@@ -18,7 +18,8 @@ const listed = Object.assign(
 );
 
 const preview = {
-  parameters: { layout: 'fullscreen' },
+  // Üst payı sahne bırakır, Storybook ikinci kez eklemesin.
+  parameters: { layout: 'fullscreen', noSafeArea: true },
   decorators: [
     (Story: () => React.ReactNode, { title, parameters }: { title: string; parameters: StoryParameters }) => (
       <Stage id={kebab(title.split('/').at(-1)!)} theme="auto" parameters={parameters}>
