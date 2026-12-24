@@ -94,7 +94,7 @@ Wrap adult screens in `<TofyProvider audience="adult">`. The nearest provider wi
 4. Use one primary button, at the bottom. Others are `variant="secondary"` or `variant="quiet"`.
 5. Look up every component you use before writing its props. Do not guess props.
 6. If you must write a style, read tokens: `var(--tg-space-md)` in CSS, `t.space.md` from `useTokens()` or `createStyles` in React Native.
-7. Components answer to their container, not to the screen. In CSS ask `@container (min-width: tg(breakpoint.md))` with the `@tofygo/tokens/postcss` plugin. In code use `useAtLeast('md')`.
+7. Components answer to their container, not to the screen. In CSS ask `@container (min-width: tg(breakpoint.md))` with the `@tofygo/tokens/postcss` plugin. For the layout of the screen itself (bottom bar or side bar) use `useAtLeast('md')`, and `useAtLeast('sm', 'height')` for a phone on its side.
 
 A complete question screen. `useAnswerFlow` keeps the order of listen again, hint, answer:
 
