@@ -1,0 +1,51 @@
+{
+  "$description": "CityWindow: pati biçimli şehir penceresi",
+  "city-window": {
+    "width": {
+      "$type": "dimension",
+      "$description": "480 px altında şehirler görünmez, düz pati kalır",
+      "lg": {
+        "$value": {
+          "value": 480,
+          "unit": "px"
+        }
+      },
+      "xl": {
+        "$value": {
+          "value": 720,
+          "unit": "px"
+        }
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.card}"
+    },
+    "paw": {
+      "$type": "color",
+      "$value": "{ink.passport.fill}"
+    },
+    "text": {
+      "$type": "color",
+      "$value": "{ink.passport.text}"
+    },
+    "frame": {
+      "$type": "color",
+      "$description": "Parmağın çerçevesi",
+      "$value": "{ink.night-train.fill}"
+    },
+    "wait": {
+      "$type": "color",
+      "$description": "Şehrin çizimi gelene kadar parmağın içi",
+      "$value": "{fill.primary.subtle}"
+    },
+    "lift": {
+      "$type": "dimension",
+      "$description": "Fare gelince şehrin parmağı bu kadar kalkar",
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      }
+    }
+  }
+}

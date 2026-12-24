@@ -1,0 +1,108 @@
+.tg-city-window {
+  display: block;
+  inline-size: var(--_width);
+  max-inline-size: 100%;
+  aspect-ratio: 5 / 4;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--_radius);
+  background: none;
+  color: var(--tg-city-window-text);
+  --_width: var(--tg-city-window-width-lg);
+  --_radius: var(--tg-city-window-radius);
+  --_pressed: transparent;
+}
+
+.tg-city-window:where([data-size='xl']) {
+  --_width: var(--tg-city-window-width-xl);
+}
+
+.tg-city-window__view {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  transform-origin: calc(var(--_x) * 100%) calc(var(--_y) * 100%);
+  --_empty: var(--tg-city-window-paw);
+}
+
+.tg-city-window__view > :where(svg) {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.tg-city-window__paw {
+  fill: var(--tg-city-window-paw);
+}
+
+.tg-city-window__frame {
+  fill: var(--tg-city-window-frame);
+}
+
+.tg-city-window__wait {
+  fill: var(--tg-city-window-wait);
+}
+
+.tg-city-window__city {
+  animation: tg-fade var(--tg-motion-fade);
+}
+
+/* Fare gelince içine girilecek parmak kalkar: dokununca nereye gidileceği görünür. */
+.tg-city-window__toe {
+  transition: transform var(--tg-motion-lift);
+}
+
+@media (hover: hover) {
+  .tg-city-window:where(:hover:not([data-phase='entering'])) .tg-city-window__toe:where([data-own]) {
+    transform: translateY(calc(var(--tg-city-window-lift) * -1));
+  }
+}
+
+.tg-city-window:where(:focus-visible:not([data-phase='entering'])) .tg-city-window__toe:where([data-own]) {
+  transform: translateY(calc(var(--tg-city-window-lift) * -1));
+}
+
+/* Yastığın ortası, pati çiziminin yüzde 71'indedir. */
+.tg-city-window__name {
+  position: absolute;
+  inset-block-start: 71%;
+  left: 50%;
+  inline-size: max-content;
+  max-inline-size: 60%;
+  font: var(--tg-type-title-narrow);
+  text-align: center;
+  transform: translate(-50%, -50%);
+}
+
+.tg-city-window:where([data-size='xl']) .tg-city-window__name {
+  font: var(--tg-type-title-wide);
+}
+
+/* Parmağın içine girilir: parmak ortaya gelir ve bütün pencereyi kaplar. */
+.tg-city-window:where([data-phase='entering']) .tg-city-window__view:where(:has(.tg-city-window__paw)) {
+  animation: tg-city-window-enter var(--tg-motion-enter) forwards;
+}
+
+.tg-city-window:where([data-phase='inside']) .tg-city-window__view:where(:has(.tg-city-window__paw)) {
+  transform: translate(calc((0.5 - var(--_x)) * 100%), calc((0.5 - var(--_y)) * 100%)) scale(var(--_scale));
+}
+
+.tg-city-window__tofy {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+@keyframes tg-city-window-enter {
+  to {
+    transform: translate(calc((0.5 - var(--_x)) * 100%), calc((0.5 - var(--_y)) * 100%)) scale(var(--_scale));
+  }
+}
+
+@media (forced-colors: active) {
+  .tg-city-window {
+    border: var(--tg-line-width-control) solid ButtonText;
+  }
+}
