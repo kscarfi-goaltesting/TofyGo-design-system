@@ -1,4 +1,4 @@
-import { userEvent } from '@testing-library/react-native';
+import { fireEvent, userEvent } from '@testing-library/react-native';
 import { StyleSheet } from 'react-native';
 import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 import { GamepadIcon, HomeIcon, PassportIcon } from '@tofygo/icons';
@@ -38,5 +38,21 @@ describe('NavigationBar', () => {
       </SafeAreaInsetsContext>,
     );
     expect(StyleSheet.flatten(getByTestId('bar').props.style).paddingBottom).toBe(34);
+  });
+
+  it('öğe en geniş kelimesinden dar olmaz, sığmayan öğe alt satıra iner', async () => {
+    const { getByLabelText, getAllByText, getByRole } = await render(<NavigationBar items={[{ id: 'home', label: 'Ana sayfa', icon: HomeIcon }, ...items.slice(1)]} value="home" />);
+    // Ölçülen yazı görünmez: kelimeleri alt alta yazar, okuyucu onu okumaz.
+    const [ruler] = getAllByText('Ana\nsayfa', { includeHiddenElements: true });
+    await fireEvent(ruler!, 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 79.4, height: 40 } } });
+    const cell = (name: RegExp) => StyleSheet.flatten(getByRole('tab', { name }).parent!.props.style) as { minWidth: number };
+    expect(cell(/Ana sayfa/).minWidth).toBeCloseTo(79.9);
+    expect(cell(/Games/).minWidth).toBe(48);
+    expect(StyleSheet.flatten(getByLabelText('Main').props.style)).toMatchObject({ flexWrap: 'wrap' });
+  });
+
+  it('öğelerin arasında 8 nokta kalır', async () => {
+    const { getByLabelText } = await render(<NavigationBar items={items} value="home" />);
+    expect(StyleSheet.flatten(getByLabelText('Main').props.style)).toMatchObject({ gap: 8 });
   });
 });

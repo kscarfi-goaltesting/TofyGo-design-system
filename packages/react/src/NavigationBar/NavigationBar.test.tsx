@@ -2,7 +2,7 @@ import { userEvent } from 'vitest/browser';
 import { describe, expect, it, vi } from 'vitest';
 import { navigationBarSizes } from '@tofygo/core';
 import { GamepadIcon, HomeIcon, PassportIcon, PassportStampIcon } from '@tofygo/icons';
-import { expectNoAxeProblems, render, touchSize } from '../../test/render.tsx';
+import { expectNoAxeProblems, render, touchGap, touchSize } from '../../test/render.tsx';
 import { NavigationBar } from './NavigationBar.tsx';
 
 const items = [
@@ -79,6 +79,63 @@ describe('NavigationBar', () => {
         expect(item.scrollWidth).toBeLessThanOrEqual(item.clientWidth);
       }
       expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(innerWidth);
+      await unmount();
+    }
+  });
+
+  it('hiçbir kelime ortadan bölünmez: dar telefonda yanındakinden yer alır, büyük yazıda öğeler iki satıra iner', async () => {
+    const labels = ['Ana sayfa', 'Yolculuk', 'Oyunlar', 'Pasaport', 'Ben'];
+    const bar = (width: number) => (
+      <div style={{ width }}>
+        <NavigationBar items={labels.map((label) => ({ id: label, label, icon: HomeIcon }))} value="Ben" size="lg" />
+      </div>
+    );
+    await document.fonts.ready;
+    const rows = async (width: number, text: string) => {
+      document.documentElement.style.fontSize = text;
+      const { container, unmount } = await render(bar(width));
+      const list = container.querySelector('.tg-navigation-bar__list')!;
+      expect(list.scrollWidth, `${width} px, ${text}`).toBeLessThanOrEqual(list.clientWidth);
+      for (const label of container.querySelectorAll('.tg-navigation__label')) {
+        const words = document.createRange();
+        words.selectNodeContents(label);
+        // En çok kelime sayısı kadar satır: fazlası bölünmüş kelimedir.
+        expect(words.getClientRects().length, `${label.textContent}, ${width} px, ${text}`).toBeLessThanOrEqual(label.textContent.split(' ').length);
+      }
+      const tops = new Set([...container.querySelectorAll('li')].map((item) => Math.round(item.getBoundingClientRect().top)));
+      await unmount();
+      return tops.size;
+    };
+    try {
+      expect(await rows(360, '')).toBe(1);
+      expect(await rows(320, '')).toBe(1);
+      expect(await rows(360, '200%')).toBeGreaterThan(1);
+      expect(await rows(320, '200%')).toBeGreaterThan(1);
+    } finally {
+      document.documentElement.style.fontSize = '';
+    }
+  });
+
+  it('beş öğede sekiz harfli kelime 375 piksellik telefonda bölünmez', async () => {
+    const { getByText } = await render(
+      <div style={{ width: 375 }}>
+        <NavigationBar items={['Yolculuk', 'Oyunlar', 'Pasaport', 'Kelime', 'Ben'].map((label) => ({ id: label, label, icon: HomeIcon }))} value="Ben" size="lg" />
+      </div>,
+    );
+    await document.fonts.ready;
+    const label = getByText('Pasaport').element();
+    expect(label.getBoundingClientRect().height).toBeLessThan(1.5 * parseFloat(getComputedStyle(label).lineHeight));
+  });
+
+  it('dokunma alanları arasında en az 8 piksel kalır, en küçük telefonda beş öğeyle de', async () => {
+    const five = [...items, { id: 'words', label: 'Words', icon: HomeIcon }, { id: 'me', label: 'Me', icon: HomeIcon }];
+    for (const size of navigationBarSizes) {
+      const { container, unmount } = await render(
+        <div style={{ width: 320 }}>
+          <NavigationBar items={five} value="home" size={size} />
+        </div>,
+      );
+      expect(touchGap([...container.querySelectorAll('button')]), size).toBeGreaterThanOrEqual(8);
       await unmount();
     }
   });

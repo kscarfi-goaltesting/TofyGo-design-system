@@ -1,5 +1,5 @@
-import { use } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { use, useState } from 'react';
+import { StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 import { NavigationBarTexts, useMessages, warnOnce, type NavigationBarProps as CoreNavigationBarProps } from '@tofygo/core';
 import { useTokens } from '../TofyProvider/context.ts';
@@ -14,6 +14,10 @@ export function NavigationBar({ label, items, value, onChange, size: asked, test
   const size = useNavigationSize(asked);
   const insets = use(SafeAreaInsetsContext);
   const token = t.navigationBar;
+  const [words, setWords] = useState<Readonly<Record<string, number>>>({});
+  const { width } = useWindowDimensions();
+  // Yan pay telefon daraldıkça kelimelere yer bırakır.
+  const edge = Math.min(token.edge, Math.max(0, (width - token.narrow) / 2));
   if (items.length < 3 || items.length > 5) warnOnce('NavigationBar:items', `NavigationBar üç ile beş öğe taşır, ${items.length} öğe verildi. Fazlası sayfanın içinde durur.`);
   return (
     <View
@@ -23,8 +27,8 @@ export function NavigationBar({ label, items, value, onChange, size: asked, test
         {
           paddingTop: token.padding,
           paddingBottom: Math.max(token.padding, insets?.bottom ?? 0),
-          paddingLeft: Math.max(token.padding, insets?.left ?? 0),
-          paddingRight: Math.max(token.padding, insets?.right ?? 0),
+          paddingLeft: Math.max(edge, insets?.left ?? 0),
+          paddingRight: Math.max(edge, insets?.right ?? 0),
           borderTopWidth: t.lineWidth.divider,
           borderTopColor: t.navigation.border,
           backgroundColor: t.navigation.fill,
@@ -32,10 +36,21 @@ export function NavigationBar({ label, items, value, onChange, size: asked, test
         style,
       ]}
     >
-      {/* Geniş ekranda öğeler birbirinden kopmaz, ortada toplanır. */}
+      {/* Görünmeyen ölçü: her öğenin en geniş kelimesi. Tarayıcıdaki önizleme eni tam sayıya yuvarlar; yarım nokta onun payıdır. */}
+      <View aria-hidden style={styles.ruler}>
+        {items.map(({ label: name }) => (
+          <Text key={name} style={token.type[size]} onLayout={({ nativeEvent: { layout } }) => setWords((all) => ({ ...all, [name]: layout.width + 0.5 }))}>
+            {name.replaceAll(' ', '\n')}
+          </Text>
+        ))}
+      </View>
+      {/*
+       * Geniş ekranda öğeler birbirinden kopmaz, ortada toplanır. Kelime hiçbir telefonda ortadan bölünmez:
+       * uzun kelime yanındakilerden yer alır, büyük yazıda öğeler ikinci satıra iner.
+       */}
       <View role="tablist" aria-label={label ?? messages.label} style={[styles.list, { gap: token.gap, maxWidth: t.size.content.default }]}>
         {items.map(({ id, icon, selectedIcon, label: name, notice }) => (
-          <View key={id} style={styles.cell}>
+          <View key={id} style={[styles.cell, { minWidth: Math.max(t.size.touch, words[name] ?? 0) }]}>
             <NavigationButton
               upright
               icon={(id === value && selectedIcon) || icon}
@@ -58,6 +73,7 @@ export function NavigationBar({ label, items, value, onChange, size: asked, test
 }
 
 const styles = StyleSheet.create({
-  list: { flexDirection: 'row', width: '100%', alignSelf: 'center' },
-  cell: { flex: 1, minWidth: 0 },
+  list: { flexDirection: 'row', flexWrap: 'wrap', width: '100%', alignSelf: 'center' },
+  cell: { flex: 1, maxWidth: '100%' },
+  ruler: { position: 'absolute', opacity: 0, alignItems: 'flex-start', pointerEvents: 'none' },
 });

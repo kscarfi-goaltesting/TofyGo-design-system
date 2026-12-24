@@ -15,7 +15,7 @@ export default {
       { name: 'Yastık', selector: '[data-selected] .tg-navigation__pillow', text: 'Bulunulan sayfanın altındaki yumuşak zemin.' },
       { name: 'İkon', selector: '[data-selected] .tg-navigation__icon', text: 'Seçilince bir kez oynar.' },
       { name: 'Kelime', selector: '.tg-navigation__label', text: 'Her öğede hep görünür.' },
-      { name: 'Nokta', selector: '.tg-indicator__dot', text: 'Yeni bir şey var. Anlamı ekran okuyucuya söylenir.' },
+      { name: 'Nokta', selector: '.tg-indicator[data-visible] .tg-indicator__dot', text: 'Yeni bir şey var. Anlamı ekran okuyucuya söylenir.' },
     ],
   },
   rules: [
@@ -26,11 +26,15 @@ export default {
   ],
   behavior: [
     { topic: 'Dar ekran', text: 'Öğeler eni eşit paylaşır. Sığmayan kelime alt satıra iner, küçülmez.' },
+    { topic: 'Aradaki boşluk', text: 'Dokunma alanları arasında 8 piksel kalır; küçük parmak yandaki sayfayı açmaz.' },
     { topic: 'Geniş ekran', text: 'Öğeler 680 pikselden fazla açılmaz, ortada toplanır.' },
     { topic: 'Güvenli alan', text: 'Telefonun alt çizgisi ve yan çentiği için pay çubuğun içindedir. Ekranın kendisi ayrıca pay bırakmaz.' },
     { topic: 'Bulunulan sayfaya basınca', text: '`onChange` yine çağrılır. Uygulama sayfayı başına kaydırır ya da ilk ekranına döner.' },
     { topic: 'Boylar', text: 'Boy verilmezse çocukta `lg`, yetişkinde `md` olur.' },
     { topic: 'İki platformun farkı', text: 'Web’de `href` verilen öğe gerçek bağlantıdır ve yeni sekmede açılabilir. Native’de `href` okunmaz.' },
+    { topic: 'Uzun metin', text: 'Sığmayan kelime alt satıra iner, çubuk uzar. Tek kelime yeğlenir.' },
+    { topic: 'Boş hâl', text: 'Yoktur: iki ile beş öğe verilir. Yeni bir şey yoksa yalnızca nokta kalkar.' },
+    { topic: 'Hata hâli', text: 'Çubuk hatayı göstermez. Açılamayan sayfa kendi içinde anlatır, menü kullanılır kalır.' },
   ],
   motion: {
     story: 'Default',
@@ -54,7 +58,7 @@ export default {
       { keys: 'Boşluk', does: '`href` verilmemişse sayfayı açar.' },
     ],
     says: ['Main, navigation', 'Home, current page, button', 'Passport, New stamp, button'],
-    notes: ['Web’de menü `nav` öğesidir, bulunulan sayfa `aria-current` taşır. iOS ve Android’de öğeler sekme olarak okunur: "Home, selected, tab, 1 of 4".', 'Kelime kalınlaşmaz: genişliği ve yeri değişmez.'],
+    notes: ['Web’de menü `nav` öğesidir, bulunulan sayfa `aria-current` taşır. iOS ve Android’de öğeler sekme olarak okunur: "Home, selected, tab, 1 of 4".', 'Web’de odak alan öğe çubuğun altında kalmaz: çubuk kayan kaba kendi boyu kadar pay bırakır.', 'Kelime kalınlaşmaz: genişliği ve yeri değişmez.'],
   },
   related: ['SideNavigation', 'Tabs', 'Indicator', 'PageHeader'],
 } satisfies ComponentDoc;

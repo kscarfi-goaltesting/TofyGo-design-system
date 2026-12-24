@@ -23,23 +23,36 @@
         "value": 8,
         "unit": "px"
       },
-      "$description": "Çubuğun kenar payı"
+      "$description": "Çubuğun üst ve alt payı"
+    },
+    "edge": {
+      "$type": "dimension",
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "$description": "Çubuğun yan payı"
+    },
+    "narrow": {
+      "$type": "dimension",
+      "$value": {
+        "value": 320,
+        "unit": "px"
+      },
+      "$description": "En dar telefon: bu ende yan pay kalmaz, sekiz harfli kelimelerle beş öğe tek sıraya sığar"
     },
     "gap": {
       "$type": "dimension",
-      "$value": {
-        "value": 4,
-        "unit": "px"
-      },
+      "$value": "{offset.touch}",
       "$description": "İki öğe arası"
     },
     "item-padding": {
       "$type": "dimension",
       "$value": {
-        "value": 2,
+        "value": 0,
         "unit": "px"
       },
-      "$description": "Kelimenin yastığın yan kenarına payı: beş öğede de kelime sığar"
+      "$description": "Kelimenin yastığın yan kenarına payı: beş öğede kelime bütün eni kullanır"
     },
     "item-inset": {
       "md": {
