@@ -31,6 +31,15 @@ export default {
       </Stack>
     ),
   },
+  'one-next': {
+    do: <PawProgress skills={two} current="speaking" size="lg" showLabels />,
+    dont: (
+      <Stack gap="xs" align="center">
+        <PawProgress skills={two} size="lg" />
+        <Text strong>Do speaking now! Then writing!</Text>
+      </Stack>
+    ),
+  },
   'labels': {
     do: <PawProgress skills={two} size="lg" showLabels />,
     dont: <PawProgress skills={two} size="lg" />,

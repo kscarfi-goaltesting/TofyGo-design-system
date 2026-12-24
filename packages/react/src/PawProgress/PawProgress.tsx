@@ -13,7 +13,7 @@ export interface PawProgressProps extends CorePawProgressProps, WebProps<HTMLSpa
 
 const icons = { reading: ReadingIcon, listening: ListeningIcon, speaking: SpeakingIcon, writing: WritingIcon };
 
-export function PawProgress({ skills, size = 'md', city, cityId, showLabels, testID, className, id, ref }: PawProgressProps) {
+export function PawProgress({ skills, current, size = 'md', city, cityId, showLabels, testID, className, id, ref }: PawProgressProps) {
   const messages = useMessages(PawProgressTexts);
   const effects = useEffects();
   const reduced = useReducedMotion();
@@ -32,6 +32,8 @@ export function PawProgress({ skills, size = 'md', city, cityId, showLabels, tes
     return () => timers.forEach(clearTimeout);
   }, [playing, filling]);
 
+  // Biten beceri sıradaki olamaz: uygulama geç kalsa da dolu parmak dolu kalır.
+  const isNext = (skill: PawSkill) => skill === current && !has(skill);
   const order = (skill: PawSkill) => filling.findIndex((fill) => fill.skill === skill);
   return (
     <span
@@ -40,6 +42,7 @@ export function PawProgress({ skills, size = 'md', city, cityId, showLabels, tes
       className={cx('tg-paw-progress', className)}
       data-size={size}
       data-done={isDone || undefined}
+      data-guided={(current && isNext(current)) || undefined}
       data-playing={playing ? (reduced ? 'fade' : 'press') : undefined}
       data-testid={testID}
       role="img"
@@ -51,14 +54,14 @@ export function PawProgress({ skills, size = 'md', city, cityId, showLabels, tes
           toe={(index) => {
             const skill = pawSkills[index]!;
             const turn = playing ? order(skill) : -1;
-            return { 'data-full': has(skill) || undefined, 'data-turn': turn < 0 ? undefined : turn };
+            return { 'data-full': has(skill) || undefined, 'data-next': isNext(skill) || undefined, 'data-turn': turn < 0 ? undefined : turn };
           }}
         />
       </span>
       {showLabels && (
         <span className="tg-paw-progress__labels">
           {pawSkills.map((skill) => (
-            <span key={skill} className="tg-paw-progress__label" data-full={has(skill) || undefined}>
+            <span key={skill} className="tg-paw-progress__label" data-full={has(skill) || undefined} data-next={isNext(skill) || undefined}>
               <span className="tg-paw-progress__icon">
                 <Icon icon={icons[skill]} tone="inherit" />
               </span>

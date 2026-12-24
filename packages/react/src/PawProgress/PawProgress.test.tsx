@@ -2,6 +2,7 @@ import { userEvent } from 'vitest/browser';
 import { pawProgressSizes, resetWarnings, type PawSkillSet } from '@tofygo/core';
 import { describe, expect, it, vi } from 'vitest';
 import { easeOf } from '../../test/ease.ts';
+import { withForcedColors } from '../../test/forced.ts';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { PawProgress } from './PawProgress.tsx';
 
@@ -62,4 +63,37 @@ describe('PawProgress', () => {
     const [press] = toe.getAnimations();
     expect((press!.effect as KeyframeEffect).getKeyframes().slice(0, 3).map(({ easing }) => easing)).toEqual([easeOf(toe, 'lift'), easeOf(toe, 'press'), easeOf(toe, 'settle')]);
   });
+
+  it('sıradaki parmak kesik kenarla bekler, adı kalın yazar', async () => {
+    const { container, update } = await render(<PawProgress skills={{ reading: true, listening: true }} current="writing" showLabels />);
+    const next = () => [...container.querySelectorAll('.tg-paw__toe')].map((toe) => toe.hasAttribute('data-next'));
+    expect(next()).toEqual([false, false, false, true]);
+    expect(getComputedStyle(container.querySelector('.tg-paw__toe[data-next] > :first-child')!).strokeDasharray).not.toBe('none');
+    const weight = (text: string) => Number(getComputedStyle([...container.querySelectorAll('.tg-paw-progress__label')].find((label) => label.textContent === text)!).fontWeight);
+    expect(weight('Writing')).toBeGreaterThan(weight('Reading'));
+    expect(weight('Speaking')).toBe(weight('Reading'));
+    await expectNoAxeProblems(container);
+    // Dolan parmak artık sıradaki değildir.
+    await update(<PawProgress skills={{ reading: true, listening: true, writing: true }} current="writing" showLabels />);
+    expect(next()).toEqual([false, false, false, false]);
+  });
+
+  it.each(['light', 'dark'] as const)('%s temada bekleyen becerinin ikonu yazısıyla aynı renktedir', async (theme) => {
+    const { container } = await render(<PawProgress skills={{ reading: true }} current="listening" showLabels />, { theme });
+    const icons = [...container.querySelectorAll<SVGElement>('.tg-icon')];
+    expect(icons).toHaveLength(4);
+    for (const icon of icons.slice(1)) expect(getComputedStyle(icon).color).toBe(getComputedStyle(icon.parentElement!).color);
+  });
+
+  it('yüksek karşıtlıkta dolu parmak doludur, boş parmak yalnızca çizgidir', () =>
+    withForcedColors(async () => {
+      const { container } = await render(<PawProgress skills={{ reading: true }} />);
+      const [done, waiting] = container.querySelectorAll('.tg-paw__toe');
+      const paint = (toe: Element, part: string) => getComputedStyle(toe.querySelector(part)!);
+      expect(paint(done!, '.tg-paw__full').opacity).toBe('1');
+      expect(paint(done!, '.tg-paw__full').fill).toBe(getComputedStyle(container.querySelector('.tg-paw')!).color);
+      expect(paint(waiting!, ':first-child').fill).toBe('none');
+      expect(paint(waiting!, ':first-child').stroke).not.toBe('none');
+      expect(paint(waiting!, '.tg-paw__full').opacity).toBe('0');
+    }));
 });

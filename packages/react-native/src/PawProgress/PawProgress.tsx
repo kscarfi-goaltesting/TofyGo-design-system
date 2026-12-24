@@ -24,7 +24,7 @@ const press = fromTokens<Keyframes>((t) => ({
 }));
 const fill: Keyframes = { '0%': { opacity: 0 }, '35.3%': { opacity: 0 }, '58.8%': { opacity: 1 }, '100%': { opacity: 1 } };
 
-export function PawProgress({ skills, size = 'md', city, cityId, showLabels, testID, style, ref }: PawProgressProps) {
+export function PawProgress({ skills, current, size = 'md', city, cityId, showLabels, testID, style, ref }: PawProgressProps) {
   const messages = useMessages(PawProgressTexts);
   const effects = useEffects();
   const t = useTokens();
@@ -45,6 +45,8 @@ export function PawProgress({ skills, size = 'md', city, cityId, showLabels, tes
     return () => timers.forEach(clearTimeout);
   }, [playing, filling]);
 
+  // Biten beceri sıradaki olamaz: uygulama geç kalsa da dolu parmak dolu kalır.
+  const next = current && !has(current) ? current : undefined;
   const moment = { duration: timing.pawFill, delay: 0, easing: t.ease.lift };
   const pressing = (delay: number) => (reduced ? null : animate([press(t), moment, { delay }]));
   const coloring = (delay: number) => (reduced ? animate([fade, t.motion.reduced]) : animate([fill, moment, { delay }]));
@@ -55,6 +57,7 @@ export function PawProgress({ skills, size = 'md', city, cityId, showLabels, tes
         size={token.size[size]}
         empty={token.empty}
         full={token.full}
+        waiting={next && { index: pawSkills.indexOf(next), line: { color: token.next, width: token.line[size], dash: token.dash[size] } }}
         toeStyle={(index) => {
           const delay = delayOf(index);
           return delay === undefined ? null : pressing(delay);
@@ -70,11 +73,12 @@ export function PawProgress({ skills, size = 'md', city, cityId, showLabels, tes
         <View style={[styles.labels, { gap: token.gap }]}>
           {pawSkills.map((skill) => (
             <View key={skill} style={[styles.label, { gap: token.labelGap }]}>
-              {/* İkon parmağıyla aynı renktedir: hangi adın hangi parmak olduğu renkten de okunur. */}
-              <InkContext value={has(skill) ? token.full : token.empty}>
+              {/* Bitenin ikonu parmağıyla aynı renktedir. Bekleyenin ikonu adının rengini alır: boş parmağın rengi zeminde seçilmez. */}
+              <InkContext value={has(skill) ? token.full : skill === next ? t.text.default : t.text.soft}>
                 <Icon icon={icons[skill]} tone="inherit" />
               </InkContext>
-              <Text style={has(skill) ? [t.type.helperStrong, { color: t.text.default }] : [t.type.helper, { color: t.text.soft }]}>{messages[skill]}</Text>
+              {/* Sıradaki belliyse tek kalın ad odur: göz bitene değil, şimdi yapılacak işe gider. */}
+              <Text style={[(next ? skill === next : has(skill)) ? t.type.helperStrong : t.type.helper, { color: has(skill) || skill === next ? t.text.default : t.text.soft }]}>{messages[skill]}</Text>
             </View>
           ))}
         </View>

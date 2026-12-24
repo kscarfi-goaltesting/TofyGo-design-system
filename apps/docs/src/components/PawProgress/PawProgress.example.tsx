@@ -10,7 +10,7 @@ export default function Example() {
   return (
     <Stack gap="lg" align="center">
       <Heading level={2}>London</Heading>
-      <PawProgress city="London" cityId="london" skills={skills} size="xl" showLabels />
+      <PawProgress city="London" cityId="london" skills={skills} current={next} size="xl" showLabels />
       {next && <Button onPress={() => setDone([...done, next])}>Start {next}</Button>}
     </Stack>
   );

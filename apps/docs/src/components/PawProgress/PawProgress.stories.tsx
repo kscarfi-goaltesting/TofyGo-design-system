@@ -17,6 +17,8 @@ const first = (count: number): PawSkillSet => Object.fromEntries(pawSkills.slice
 
 export const Default: Story = {};
 export const WithLabels: Story = { args: { showLabels: true, size: 'xl' } };
+/** Sıradaki beceri kesik kenarla bekler, tek kalın ad odur. */
+export const Current: Story = { args: { showLabels: true, size: 'xl', current: 'speaking' } };
 /** Beceri bitince parmak dolar. Dördüncüden sonra yastık da dolar. */
 export const Filling: Story = { render: () => <FillingDemo step={1} /> };
 /** Birden çok parmak 110 ms arayla dolar: markanın ezgisi. */
@@ -28,20 +30,25 @@ function FillingDemo({ step }: { step: number }) {
   return (
     <Card>
       <Stack gap="lg" align="center">
-        <PawProgress size="xl" skills={first(count)} cityId={round} city="London" showLabels />
+        <PawProgress size="xl" skills={first(count)} cityId={round} city="London" current={pawSkills[count]} showLabels />
         <Button onPress={() => set(isDone ? { round: round + 1, count: 0 } : { round, count: count + step })}>{isDone ? 'Next city' : 'Finish a skill'}</Button>
       </Stack>
     </Card>
   );
 }
 
-/** Dört boy ve sıfırdan dörde bütün hâller. */
+/** Dört boy, sıfırdan dörde bütün hâller ve sıradaki beceri. */
 export const Overview: Story = {
   render: () => (
     <Stack gap="xl" align="stretch">
       <Stack direction="horizontal" gap="lg" align="end" wrap>
         {[...pawProgressSizes].slice(0, 3).map((size, index) => (
           <PawProgress key={size} size={size} skills={first(index + 1)} />
+        ))}
+      </Stack>
+      <Stack direction="horizontal" gap="lg" align="end" wrap>
+        {[...pawProgressSizes].slice(0, 3).map((size) => (
+          <PawProgress key={size} size={size} skills={first(1)} current="listening" />
         ))}
       </Stack>
       <Stack direction="horizontal" gap="lg" wrap>
@@ -54,7 +61,7 @@ export const Overview: Story = {
       </Stack>
       <Card>
         <Stack align="center">
-          <PawProgress size="xl" skills={first(3)} showLabels city="London" />
+          <PawProgress size="xl" skills={first(3)} current="writing" showLabels city="London" />
         </Stack>
       </Card>
     </Stack>

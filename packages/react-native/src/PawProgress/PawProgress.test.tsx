@@ -1,5 +1,7 @@
 import { act, fireEvent } from '@testing-library/react-native';
 import { resetWarnings } from '@tofygo/core';
+import { getTokens } from '@tofygo/tokens/native';
+import { StyleSheet } from 'react-native';
 import { render } from '../../test/render.tsx';
 import { PawProgress } from './PawProgress.tsx';
 
@@ -41,5 +43,16 @@ describe('PawProgress', () => {
     await update(<PawProgress skills={{}} cityId="tokyo" />);
     expect(getByRole('img', { name: /^Reading, listening, speaking and writing next/ })).toBeOnTheScreen();
     warn.mockRestore();
+  });
+
+  it('sıradaki becerinin adı kalın ve tam renktir, dolan beceri sıradaki değildir', async () => {
+    const weight = (view: { getByText: (text: string) => { props: { style?: unknown } } }, text: string) => (StyleSheet.flatten(view.getByText(text).props.style as never) as { fontFamily: string; color: string });
+    const view = await render(<PawProgress skills={{ reading: true }} current="writing" showLabels />);
+    expect(weight(view, 'Writing').fontFamily).not.toBe(weight(view, 'Reading').fontFamily);
+    expect(weight(view, 'Writing').color).toBe(getTokens().text.default);
+    expect(weight(view, 'Speaking').color).toBe(getTokens().text.soft);
+    expect(JSON.stringify(view.toJSON())).toContain('strokeDasharray');
+    await view.update(<PawProgress skills={all} current="writing" showLabels />);
+    expect(JSON.stringify(view.toJSON())).not.toContain('strokeDasharray');
   });
 });

@@ -7,20 +7,28 @@
   max-inline-size: 100%;
   vertical-align: middle;
   --_size: var(--tg-paw-progress-size-md);
+  --_line: var(--tg-paw-progress-line-md);
+  --_dash: var(--tg-paw-progress-dash-md);
   --_full: var(--tg-paw-progress-full);
   --_empty: var(--tg-paw-progress-empty);
 }
 
 .tg-paw-progress:where([data-size='sm']) {
   --_size: var(--tg-paw-progress-size-sm);
+  --_line: var(--tg-paw-progress-line-sm);
+  --_dash: var(--tg-paw-progress-dash-sm);
 }
 
 .tg-paw-progress:where([data-size='lg']) {
   --_size: var(--tg-paw-progress-size-lg);
+  --_line: var(--tg-paw-progress-line-lg);
+  --_dash: var(--tg-paw-progress-dash-lg);
 }
 
 .tg-paw-progress:where([data-size='xl']) {
   --_size: var(--tg-paw-progress-size-xl);
+  --_line: var(--tg-paw-progress-line-xl);
+  --_dash: var(--tg-paw-progress-dash-xl);
 }
 
 .tg-paw-progress__paw {
@@ -33,6 +41,15 @@
 .tg-paw-progress :where([data-full]) .tg-paw__full,
 .tg-paw-progress:where([data-done]) .tg-paw__pad .tg-paw__full {
   opacity: 1;
+}
+
+/* Sıradaki parmak, basılmamış damga gibi kesik çizgiyle bekler. */
+.tg-paw-progress :where(.tg-paw__toe[data-next]) :first-child {
+  fill: none;
+  stroke: var(--tg-paw-progress-next);
+  stroke-dasharray: var(--_dash) var(--_dash);
+  stroke-width: var(--_line);
+  vector-effect: non-scaling-stroke;
 }
 
 /* Parmak 340 ms: ağır kalkar, hızlı basar, oturur. Renk basarken gelir. */
@@ -127,17 +144,27 @@
   overflow-wrap: anywhere;
 }
 
-/* İkon parmağıyla aynı renktedir: hangi adın hangi parmak olduğu renkten de okunur. */
+/* Bitenin ikonu parmağıyla aynı renktedir. Bekleyenin ikonu adının rengini alır: boş parmağın rengi zeminde seçilmez. */
 .tg-paw-progress__icon {
   display: grid;
-  color: var(--_empty);
 }
 
 .tg-paw-progress__label:where([data-full]) .tg-paw-progress__icon {
   color: var(--_full);
 }
 
-.tg-paw-progress__label:where([data-full]) {
+.tg-paw-progress__label:where([data-full], [data-next]) {
   color: var(--tg-text-default);
   font: var(--tg-type-helper-strong);
+}
+
+/* Sıradaki belliyse tek kalın ad odur: göz bitene değil, şimdi yapılacak işe gider. */
+.tg-paw-progress:where([data-guided]) .tg-paw-progress__label:where([data-full]) {
+  font: var(--tg-type-helper);
+}
+
+@media (forced-colors: active) {
+  .tg-paw-progress :where(.tg-paw__toe[data-next]) :first-child {
+    stroke: currentcolor;
+  }
 }
