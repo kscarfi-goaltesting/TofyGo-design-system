@@ -1,0 +1,14 @@
+/* Açılıp kapanan bölüm (`internal/section.tsx`). Yükseklik canlanmaz: ok döner, içerik belirir. */
+.tg-section__arrow {
+  flex: none;
+  transition: transform var(--tg-motion-open);
+}
+
+:where([aria-expanded='true']) > .tg-section__arrow {
+  transform: rotate(180deg);
+}
+
+/* Kapalı bölümün kutusu yer kaplamaz: boşluğu içindeki parça taşır. */
+.tg-section__panel:where([data-entering]) {
+  animation: tg-fade var(--tg-motion-fade);
+}

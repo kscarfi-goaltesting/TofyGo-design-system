@@ -24,13 +24,15 @@ export interface NoticeProps {
   children?: ReactNode;
   action?: ReactNode;
   onClose?: (() => void) | undefined;
+  /** Satır içeriği kadar geniştir: Toast. Verilmezse kabını doldurur. */
+  hug?: boolean | undefined;
 }
 
 /**
  * Alert, Banner ve Toast'un ortak satırı. Zemini, köşesi ve yeri bileşenin kendisinindir.
  * Dar kapta eylem yazının altına iner ve onunla aynı hizada başlar, geniş kapta sağına geçer.
  */
-export function Notice({ tone, icon = icons[tone], title, children, action, onClose }: NoticeProps) {
+export function Notice({ tone, icon = icons[tone], title, children, action, onClose, hug }: NoticeProps) {
   const messages = useMessages();
   const t = useTokens();
   const wide = useAtLeast('md');
@@ -41,13 +43,14 @@ export function Notice({ tone, icon = icons[tone], title, children, action, onCl
   // Başlığın ilk satırı ikonun ortasıyla hizalıdır. Yazı büyüyünce pay sıfıra iner.
   const lead = Math.max(0, (token.iconSize - token.type.title.lineHeight * fontScale) / 2);
   const parts = Children.toArray(children);
+  const grow = hug ? styles.hug : styles.grow;
   const inline = parts.some((part) => typeof part === 'string' || typeof part === 'number');
   return (
     <TokensContext value={insideTokens(t)}>
       <InkContext value={ink}>
         <View style={[styles.row, { gap: token.gap }, wide && styles.middle]}>
-          <View style={[styles.grow, { gap: token.gap }, wide && [styles.row, styles.middle]]}>
-            <View style={[styles.row, { gap: token.gap }, wide && styles.grow]}>
+          <View style={[grow, { gap: token.gap }, wide && [styles.row, styles.middle]]}>
+            <View style={[styles.row, { gap: token.gap }, wide && grow]}>
               {icon && (
                 <View style={[styles.icon, { width: token.iconSize, height: token.iconSize, borderRadius: t.radius.full, backgroundColor: token.cushion[key] }]}>
                   <InkContext value={token.icon[key]}>
@@ -55,7 +58,7 @@ export function Notice({ tone, icon = icons[tone], title, children, action, onCl
                   </InkContext>
                 </View>
               )}
-              <View style={[styles.grow, { gap: token.textGap, maxWidth: t.measure, paddingTop: lead }]}>
+              <View style={[grow, { gap: token.textGap, maxWidth: t.measure, paddingTop: lead }]}>
                 <Text aria-label={tone === 'neutral' ? undefined : `${messages.Alert[tone]}: ${title}`} style={[token.type.title, { color: ink }]}>
                   {title}
                 </Text>
@@ -90,6 +93,7 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'flex-start' },
   middle: { alignItems: 'center' },
   grow: { flexGrow: 1, flexShrink: 1, flexBasis: 0 },
+  hug: { flexShrink: 1 },
   icon: { flexShrink: 0, alignItems: 'center', justifyContent: 'center' },
   action: { flexShrink: 0 },
 });

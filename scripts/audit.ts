@@ -88,9 +88,14 @@ function inspect(checks: string[]): Found[] {
         const hit = document.elementFromPoint(x, y);
         return !!hit && (el.contains(hit) || hit.contains(el) && !!hit.closest('button, label, .tg-press, [role=slider], [data-target]') || !!owner?.contains(hit) || !!hit.closest('[data-target]')?.contains(el));
       };
-      const half = 23;
-      const wide = box.width >= 47.5 || (mine(cx - half, cy) && mine(cx + half, cy));
-      const tall = box.height >= 47.5 || (mine(cx, cy - half) && mine(cx, cy + half));
+      // Ortadan bir yöne kaç piksel hâlâ bu hedefe ait? Alan yalnızca bir yana da uzayabilir; toplamına bakılır.
+      const reach = (dx: number, dy: number) => {
+        let far = 0;
+        while (far < 48 && mine(cx + dx * (far + 1), cy + dy * (far + 1))) far++;
+        return far;
+      };
+      const wide = box.width >= 47.5 || reach(-1, 0) + reach(1, 0) >= 46;
+      const tall = box.height >= 47.5 || reach(0, -1) + reach(0, 1) >= 46;
       if (!wide || !tall) found.push({ rule: 'target', detail: `${Math.round(box.width)} × ${Math.round(box.height)} px, dokunma alanı 48 px değil: ${name(el)} ${el.getAttribute('aria-label') ?? ''}` });
     }
   }

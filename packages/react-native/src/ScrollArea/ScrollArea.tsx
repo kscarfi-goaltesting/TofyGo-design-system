@@ -1,9 +1,9 @@
-import { useState } from 'react';
-import { ScrollView, StyleSheet, View, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import type { ScrollAreaProps as CoreScrollAreaProps } from '@tofygo/core';
 import { useTokens } from '../TofyProvider/context.ts';
 import { RowContext, useRowItem } from '../internal/container.tsx';
+import { useEdges } from '../internal/edges.ts';
 import { transition } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 
@@ -13,12 +13,8 @@ export function ScrollArea({ children, label, orientation = 'vertical', maxHeigh
   const t = useTokens();
   const rowItem = useRowItem();
   const vertical = orientation === 'vertical';
-  const [at, setAt] = useState(0);
-  const [seen, setSeen] = useState(0);
-  const [whole, setWhole] = useState(0);
+  const { before, after, scrolls, view } = useEdges(vertical);
   const { line, edge } = t.scrollArea;
-  const before = at > 1;
-  const after = seen > 0 && at + seen < whole - 1;
   const fade = transition(t.motion.fade, 'opacity');
   return (
     // Çevre okunur, içindekiler tek tek gezilir.
@@ -28,12 +24,9 @@ export function ScrollArea({ children, label, orientation = 'vertical', maxHeigh
         nestedScrollEnabled
         persistentScrollbar
         // Kayan alan klavyeyle de kayar. Sığan alanda boş bir durak olmaz.
-        tabIndex={before || after ? 0 : undefined}
+        tabIndex={scrolls ? 0 : undefined}
         style={vertical && { maxHeight: t.scrollArea.height[maxHeight] }}
-        scrollEventThrottle={32}
-        onScroll={({ nativeEvent }: NativeSyntheticEvent<NativeScrollEvent>) => setAt(Math.round(vertical ? nativeEvent.contentOffset.y : nativeEvent.contentOffset.x))}
-        onLayout={({ nativeEvent }) => setSeen(vertical ? nativeEvent.layout.height : nativeEvent.layout.width)}
-        onContentSizeChange={(width, height) => setWhole(vertical ? height : width)}
+        {...view}
       >
         <RowContext value={false}>{children}</RowContext>
       </ScrollView>

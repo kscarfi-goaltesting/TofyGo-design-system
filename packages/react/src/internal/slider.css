@@ -1,0 +1,213 @@
+/* Slider ve RangeSlider'ın şeridi (`internal/slider.tsx`). */
+.tg-slider {
+  display: grid;
+  gap: var(--tg-slider-gap);
+  min-inline-size: 0;
+  color: var(--tg-slider-text-label);
+  --_height: var(--tg-slider-height-md);
+  --_track: var(--tg-slider-track-md);
+  --_thumb: var(--tg-slider-thumb-md);
+  --_full: var(--tg-slider-full-default);
+  --_border: var(--tg-slider-border-default);
+}
+
+.tg-slider:where([data-size='sm']) {
+  --_height: var(--tg-slider-height-sm);
+  --_track: var(--tg-slider-track-sm);
+  --_thumb: var(--tg-slider-thumb-sm);
+}
+
+.tg-slider:where([data-size='lg']) {
+  --_height: var(--tg-slider-height-lg);
+  --_track: var(--tg-slider-track-lg);
+  --_thumb: var(--tg-slider-thumb-lg);
+}
+
+.tg-slider:where([data-disabled]) {
+  color: var(--tg-slider-text-disabled);
+  --_full: var(--tg-slider-full-disabled);
+  --_border: var(--tg-slider-border-disabled);
+}
+
+.tg-slider__head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--tg-space-sm);
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.tg-slider__label {
+  min-inline-size: 0;
+  font: var(--tg-slider-label);
+  overflow-wrap: break-word;
+}
+
+.tg-slider__value {
+  font: var(--tg-slider-value);
+  font-variant-numeric: tabular-nums;
+}
+
+.tg-slider:where(:not([data-disabled])) .tg-slider__value {
+  color: var(--tg-slider-text-value);
+}
+
+/* Yer oranla verilir, genişlik ölçülmez: `100cqi` şeridin enidir. Dikey kaydırma sayfanındır. */
+.tg-slider__lane {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  block-size: var(--_height);
+  cursor: pointer;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+/* Görünen şerit kısa olsa da basılan yer 48 px'tir. */
+.tg-slider__lane::before {
+  position: absolute;
+  inset-block: min(0px, calc((var(--_height) - var(--tg-size-touch)) / 2));
+  inset-inline: 0;
+  content: '';
+}
+
+.tg-slider:where([data-disabled]) .tg-slider__lane {
+  cursor: default;
+}
+
+.tg-slider__lane:where([data-moving='drag']) {
+  cursor: grabbing;
+}
+
+.tg-slider__track {
+  position: absolute;
+  inset-block-start: calc((var(--_height) - var(--_track)) / 2);
+  inset-inline: 0;
+  block-size: var(--_track);
+  overflow: hidden;
+  border-radius: var(--tg-radius-full);
+  background-color: var(--tg-slider-empty);
+}
+
+/* Dolu kısım son topuzun ortasında biter. Baştaki topuza kadar olan yeri boş renkli ikinci katman örter. */
+.tg-slider__fill,
+.tg-slider__cover {
+  position: absolute;
+  inset: 0;
+  background-color: var(--_full);
+  transform: translateX(calc((var(--_end) - 1) * (100% - var(--_thumb)) - var(--_thumb) / 2));
+}
+
+.tg-slider__cover {
+  background-color: var(--tg-slider-empty);
+  transform: translateX(calc((var(--_start) - 1) * (100% - var(--_thumb)) - var(--_thumb) / 2));
+}
+
+.tg-slider__notch {
+  position: absolute;
+  inset-block-start: calc((var(--_height) - var(--tg-slider-notch-size)) / 2);
+  inset-inline-start: calc(var(--_thumb) / 2 + var(--_at) * (100% - var(--_thumb)) - var(--tg-slider-notch-size) / 2);
+  inline-size: var(--tg-slider-notch-size);
+  block-size: var(--tg-slider-notch-size);
+  border-radius: var(--tg-radius-full);
+  background-color: var(--tg-slider-notch-empty);
+}
+
+.tg-slider__notch:where([data-full]) {
+  background-color: var(--tg-slider-notch-full);
+}
+
+.tg-slider__rail {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  display: grid;
+  align-items: center;
+  inline-size: var(--_thumb);
+  transform: translateX(calc(var(--_at) * (100cqi - var(--_thumb))));
+  pointer-events: none;
+}
+
+.tg-slider__rail,
+.tg-slider__fill,
+.tg-slider__cover {
+  transition: transform var(--tg-motion-slide);
+}
+
+.tg-slider__lane:where([data-moving='drag']) > .tg-slider__rail,
+.tg-slider__lane:where([data-moving='drag']) > .tg-slider__track > * {
+  transition: none;
+}
+
+.tg-slider__lane:where([data-moving='settle']) > .tg-slider__rail,
+.tg-slider__lane:where([data-moving='settle']) > .tg-slider__track > * {
+  transition: transform var(--tg-motion-place);
+}
+
+.tg-slider__rail:where([data-held]) {
+  z-index: 1;
+}
+
+.tg-slider__thumb {
+  box-sizing: border-box;
+  inline-size: var(--_thumb);
+  block-size: var(--_thumb);
+  border: var(--tg-slider-line) solid var(--_border);
+  border-radius: var(--tg-radius-full);
+  background-color: var(--tg-slider-knob);
+  transition: transform var(--tg-motion-press-out);
+}
+
+@media (hover: hover) {
+  .tg-slider:where(:not([data-disabled])) .tg-slider__lane:hover {
+    --_border: var(--tg-slider-border-pressed);
+  }
+}
+
+.tg-slider__rail:where([data-held]) > .tg-slider__thumb {
+  border-color: var(--tg-slider-border-pressed);
+  transform: scale(var(--tg-scale-lifted));
+  transition: transform var(--tg-motion-press-in);
+}
+
+/* Gerçek alan topuzun üstünde görünmeden durur: ekran okuyucu parmakla da bulur. Uçlarda şeridin dışına çıkmaz. */
+.tg-slider__input {
+  position: absolute;
+  inset-block-start: calc((var(--_height) - var(--tg-size-touch)) / 2);
+  inset-inline-start: 0;
+  inline-size: var(--tg-size-touch);
+  block-size: var(--tg-size-touch);
+  margin: 0;
+  opacity: 0;
+  transform: translateX(calc(var(--_at) * (100cqi - var(--tg-size-touch))));
+  pointer-events: none;
+}
+
+.tg-slider__input:focus-visible + .tg-slider__rail > .tg-slider__thumb {
+  outline: var(--tg-line-width-focus) solid var(--tg-border-focus);
+  outline-offset: var(--tg-offset-focus);
+}
+
+@media (forced-colors: active) {
+  .tg-slider__track {
+    border: var(--tg-line-width-control) solid CanvasText;
+  }
+
+  .tg-slider__fill {
+    forced-color-adjust: none;
+    background-color: Highlight;
+  }
+
+  .tg-slider__cover {
+    forced-color-adjust: none;
+    background-color: Canvas;
+  }
+
+  .tg-slider__thumb {
+    border-color: Highlight;
+  }
+
+  .tg-slider:where([data-disabled]) .tg-slider__thumb {
+    border-color: GrayText;
+  }
+}

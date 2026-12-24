@@ -10,7 +10,7 @@
  * hangi butona bağlı ve açık mı olduğu bağlamdan gelir:
  *   <Select><Button />…<AnchoredLayer title={label}><ListBox>…</ListBox></AnchoredLayer></Select>
  */
-import { use, useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore, type HTMLAttributes, type PointerEvent, type ReactNode, type Ref, type RefObject } from 'react';
+import { use, useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore, type ReactNode, type Ref, type RefObject } from 'react';
 import { setInteractionModality } from 'react-aria/useFocusVisible';
 import { Dialog, OverlayTriggerStateContext } from 'react-aria-components/Dialog';
 import { I18nProvider } from 'react-aria-components/I18nProvider';
@@ -23,6 +23,7 @@ import { Heading } from '../Heading/Heading.tsx';
 import { IconButton } from '../IconButton/IconButton.tsx';
 import { Text } from '../Text/Text.tsx';
 import { cx } from './cx.ts';
+import { useDragAway } from './drag.ts';
 import { useInterrupt } from './interrupt.ts';
 import { useLayer } from './layer.ts';
 import { PreviewContext } from './preview.ts';
@@ -193,7 +194,7 @@ interface FrameProps {
 /** Panelin içi: başlık satırı, kayan içerik, altta sabit butonlar. */
 function Frame({ title, titleId, description, descriptionId, actions, drag, onClose, children }: FrameProps) {
   const messages = useMessages();
-  const head = useDragToClose(onClose);
+  const head = useDragAway({ box: '.tg-overlay__panel', scrim: '.tg-overlay__scrim', toward: 'down', onClose });
   const body = useRef<HTMLDivElement>(null);
   const scrolls = useScrolls(body);
   return (
@@ -240,55 +241,4 @@ function useScrolls(box: RefObject<HTMLElement | null>): boolean {
     return () => observer.disconnect();
   }, [box]);
   return scrolls;
-}
-
-/** Bu hızdan (px/ms) çabuk atılan panel, yol kısa da olsa kapanır. */
-const FLICK = 0.5;
-
-/** Başlığından tutulan panel parmağı izler. Üçte biri indiyse ya da hızla atıldıysa kapanır, yoksa yerine döner. */
-function useDragToClose(onClose: () => void): HTMLAttributes<HTMLElement> {
-  const drag = useRef<{ start: number; last: number; time: number; speed: number } | null>(null);
-  const place = (event: PointerEvent<HTMLElement>, offset: number, dragging: boolean) => {
-    const panel = event.currentTarget.closest<HTMLElement>('.tg-overlay__panel');
-    const scrim = panel?.parentElement?.querySelector<HTMLElement>(':scope > .tg-overlay__scrim');
-    if (!panel) return 0;
-    const height = panel.offsetHeight;
-    panel.toggleAttribute('data-dragging', dragging);
-    panel.style.transform = offset ? `translateY(${offset}px)` : '';
-    if (scrim) scrim.style.opacity = offset ? String(1 - offset / height) : '';
-    return offset / height;
-  };
-  const release = (event: PointerEvent<HTMLElement>, canClose: boolean) => {
-    const now = drag.current;
-    if (!now) return;
-    drag.current = null;
-    const offset = Math.max(0, now.last - now.start);
-    const rested = event.timeStamp - now.time > 100;
-    if (!canClose || offset === 0 || !(place(event, offset, false) > 1 / 3 || (!rested && now.speed > FLICK))) {
-      place(event, 0, false);
-      return;
-    }
-    onClose();
-    // Uygulama kapatmadıysa panel aşağıda kalmasın.
-    const target = { currentTarget: event.currentTarget } as PointerEvent<HTMLElement>;
-    requestAnimationFrame(() => target.currentTarget.closest('[data-exiting]') || place(target, 0, false));
-  };
-  return {
-    onPointerDown: (event) => {
-      if (event.button !== 0 || (event.target as Element).closest('button')) return;
-      event.currentTarget.setPointerCapture(event.pointerId);
-      drag.current = { start: event.clientY, last: event.clientY, time: event.timeStamp, speed: 0 };
-    },
-    onPointerMove: (event) => {
-      const now = drag.current;
-      if (!now) return;
-      const elapsed = event.timeStamp - now.time;
-      if (elapsed > 0) now.speed = (event.clientY - now.last) / elapsed;
-      now.last = event.clientY;
-      now.time = event.timeStamp;
-      place(event, Math.max(0, now.last - now.start), true);
-    },
-    onPointerUp: (event) => release(event, true),
-    onPointerCancel: (event) => release(event, false),
-  };
 }

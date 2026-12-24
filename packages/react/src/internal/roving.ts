@@ -6,6 +6,8 @@ export interface RovingGroupOptions {
   isDisabled?: ((index: number) => boolean) | undefined;
   /** Sondan başa dönülsün mü? Izgarada dönülmez. */
   loop?: boolean | undefined;
+  /** Durak her zaman bu öğedir: Tabs'ta seçili sekme. Verilmezse en son odaklanan. */
+  at?: number | undefined;
 }
 
 /** Aynı satırdaki öğe sayısı. Sütunu CSS belirler, burada yalnızca okunur. */
@@ -19,11 +21,11 @@ const columnsOf = (nodes: readonly (HTMLElement | null)[]): number => {
  * Tek Tab durağı olan grup: ok tuşları, Home ve End odağı taşır, hiçbir şey seçmez.
  * Listede de ızgarada da çalışır.
  */
-export function useRoving({ count, isDisabled = () => false, loop }: RovingGroupOptions) {
+export function useRoving({ count, isDisabled = () => false, loop, at }: RovingGroupOptions) {
   const nodes = useRef<(HTMLElement | null)[]>([]);
   const [last, setLast] = useState(0);
   const open = Array.from({ length: count }, (_, index) => index).filter((index) => !isDisabled(index));
-  const stop = open.includes(last) ? last : (open[0] ?? 0);
+  const stop = open.includes(at ?? last) ? (at ?? last) : (open[0] ?? 0);
   return {
     /** Grubun kabına. */
     onKeyDown: (event: KeyboardEvent<HTMLElement>) => {
