@@ -1,0 +1,91 @@
+{
+  "$description": "Link",
+  "link": {
+    "type": {
+      "$type": "typography",
+      "$value": "{type.label}",
+      "$description": "Yalnızca tek başına duran bağlantıda. Cümlenin içindeki bağlantı çevresinin yazısını alır"
+    },
+    "$type": "dimension",
+    "height": {
+      "$value": "{size.touch}",
+      "$description": "Tek başına duran bağlantının dokunma alanı"
+    },
+    "padding": {
+      "$value": "{space.xs}",
+      "$description": "Basılı tonun yazıdan taşan payı. Yazı kendi hizasında kalır"
+    },
+    "radius": {
+      "inline": {
+        "$value": {
+          "value": 4,
+          "unit": "px"
+        },
+        "$description": "Cümlenin içindeki bağlantının odak halkası. Yalnızca web"
+      },
+      "standalone": {
+        "$value": "{radius.control.sm}"
+      }
+    },
+    "gap": {
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      },
+      "$description": "Yazı ile dışarı çıkan ok arası"
+    },
+    "icon-size": {
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      },
+      "$description": "Ok yazının boyunda durur, satırı açmaz"
+    },
+    "icon-drop": {
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      },
+      "$description": "Cümlenin içindeki ok yazının taban çizgisinden bu kadar iner, harflerle ortalanır"
+    },
+    "underline": {
+      "default": {
+        "$value": {
+          "value": 2,
+          "unit": "px"
+        },
+        "$description": "Yalnızca web. Native'de çizginin kalınlığını sistem verir"
+      },
+      "hover": {
+        "$value": {
+          "value": 3,
+          "unit": "px"
+        }
+      },
+      "offset": {
+        "$value": {
+          "value": 4,
+          "unit": "px"
+        }
+      }
+    },
+    "text": {
+      "$type": "color",
+      "default": {
+        "$value": "{text.link}"
+      },
+      "pressed": {
+        "$value": "{text.default}"
+      },
+      "visited": {
+        "$value": "{text.soft}",
+        "$description": "Yalnızca web ve yalnızca belgeye giden bağlantı"
+      }
+    },
+    "pressed": {
+      "$type": "color",
+      "$value": "{fill.neutral.default}",
+      "$description": "Tek başına duran bağlantının basılı zemini"
+    }
+  }
+}

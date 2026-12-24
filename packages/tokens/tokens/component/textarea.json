@@ -1,0 +1,23 @@
+{
+  "$description": "Textarea: birkaç satırlık yazı. Kutusu `field.*` token'larından gelir",
+  "textarea": {
+    "type": {
+      "$type": "typography",
+      "$value": "{type.body}",
+      "$description": "Satır arası tek satırlık alandan geniştir: birkaç satır rahat okunur"
+    },
+    "padding-block": {
+      "$type": "dimension",
+      "$description": "Yazının üstünde ve altında kalan boşluk. Tek satırda kutu öbür alanlarla aynı boydadır",
+      "md": {
+        "$value": "{space.xs}"
+      },
+      "lg": {
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "$description": "SegmentedControl: oyuk, parçalar ve seçimin altında kayan zemin",
+  "segmented-control": {
+    "height": {
+      "$type": "dimension",
+      "xs": {
+        "$value": "{size.control.xs}"
+      },
+      "sm": {
+        "$value": "{size.control.sm}"
+      },
+      "md": {
+        "$value": "{size.control.md}"
+      },
+      "lg": {
+        "$value": "{size.control.lg}"
+      },
+      "xl": {
+        "$value": "{size.control.xl}"
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$description": "Oyuğun köşesi. Zeminin köşesi bundan iç pay çıkarılarak bulunur",
+      "xs": {
+        "$value": "{radius.control.xs}"
+      },
+      "sm": {
+        "$value": "{radius.control.sm}"
+      },
+      "md": {
+        "$value": "{radius.control.md}"
+      },
+      "lg": {
+        "$value": "{radius.control.lg}"
+      },
+      "xl": {
+        "$value": "{radius.control.xl}"
+      }
+    },
+    "type": {
+      "$type": "typography",
+      "xs": {
+        "$value": "{type.control.xs}"
+      },
+      "sm": {
+        "$value": "{type.control.sm}"
+      },
+      "md": {
+        "$value": "{type.control.md}"
+      },
+      "lg": {
+        "$value": "{type.control.lg}"
+      },
+      "xl": {
+        "$value": "{type.control.xl}"
+      }
+    },
+    "padding": {
+      "$type": "dimension",
+      "$description": "Parçanın yan boşluğu",
+      "xs": {
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        }
+      },
+      "sm": {
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        }
+      },
+      "md": {
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        }
+      },
+      "lg": {
+        "$value": {
+          "value": 20,
+          "unit": "px"
+        }
+      },
+      "xl": {
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        }
+      }
+    },
+    "inset": {
+      "$type": "dimension",
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      },
+      "$description": "Oyuk ile kayan zemin arası"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.xs}",
+      "$description": "İkon ile yazı arası"
+    },
+    "$type": "color",
+    "track": {
+      "$value": "{fill.primary.subtlest}",
+      "$description": "Oyuk"
+    },
+    "pressed": {
+      "$value": "{fill.neutral.pressed}"
+    },
+    "text": {
+      "$value": "{text.soft}"
+    },
+    "text-selected": {
+      "$value": "{text.default}",
+      "$description": "Zemin gelince yazı koyulaşır"
+    },
+    "text-disabled": {
+      "$value": "{text.disabled}"
+    },
+    "ground": {
+      "$value": "{surface.overlay}",
+      "$description": "Seçimin altında kayan zemin: her modda oyuktan açık"
+    },
+    "ground-border": {
+      "$value": "{border.selected}"
+    },
+    "ground-border-disabled": {
+      "$value": "{border.disabled}"
+    }
+  }
+}

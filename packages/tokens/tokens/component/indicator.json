@@ -1,0 +1,72 @@
+{
+  "$description": "Indicator: yeni bir şey var noktası",
+  "indicator": {
+    "size": {
+      "$type": "dimension",
+      "$description": "Noktanın çapı",
+      "sm": {
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        }
+      },
+      "md": {
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        }
+      }
+    },
+    "count": {
+      "$type": "dimension",
+      "$description": "Sayı taşıyan noktanın yüksekliği ve en dar hâli",
+      "sm": {
+        "$value": {
+          "value": 20,
+          "unit": "px"
+        }
+      },
+      "md": {
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        }
+      }
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      },
+      "$description": "Sayının iki yanı"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      },
+      "$description": "Nokta ile üstünde durduğu parça arasındaki kâğıt boşluğu"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.full}"
+    },
+    "type": {
+      "$type": "typography",
+      "$value": "{type.control.xs}"
+    },
+    "$type": "color",
+    "fill": {
+      "$value": "{fill.primary.default}"
+    },
+    "text": {
+      "$value": "{text.on-primary}"
+    },
+    "paper": {
+      "$value": "{surface.default}",
+      "$description": "Kâğıt boşluğunun rengi"
+    }
+  }
+}

@@ -1,0 +1,261 @@
+{
+  "$description": "Badge: kısa durum etiketi",
+  "badge": {
+    "height": {
+      "$type": "dimension",
+      "sm": {
+        "$value": {
+          "value": 28,
+          "unit": "px"
+        }
+      },
+      "md": {
+        "$value": {
+          "value": 32,
+          "unit": "px"
+        }
+      }
+    },
+    "padding": {
+      "$type": "dimension",
+      "$description": "Yazının iki yanı",
+      "sm": {
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        }
+      },
+      "md": {
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        }
+      }
+    },
+    "padding-icon": {
+      "$type": "dimension",
+      "$description": "İkonun durduğu yan: ikon yuvarlak uca oturur",
+      "sm": {
+        "$value": {
+          "value": 4,
+          "unit": "px"
+        }
+      },
+      "md": {
+        "$value": {
+          "value": 4,
+          "unit": "px"
+        }
+      }
+    },
+    "padding-block": {
+      "$type": "dimension",
+      "$description": "Yazı iki satıra inince üstte ve altta kalan boşluk",
+      "sm": {
+        "$value": {
+          "value": 2,
+          "unit": "px"
+        }
+      },
+      "md": {
+        "$value": {
+          "value": 4,
+          "unit": "px"
+        }
+      }
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      },
+      "$description": "İkon ile yazı arası"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$description": "Tek satırda tam yuvarlak uç. Yazı iki satıra inince köşe harfe binmez"
+    },
+    "type": {
+      "$type": "typography",
+      "sm": {
+        "$value": "{type.helper-strong}"
+      },
+      "md": {
+        "$value": "{type.control.sm}"
+      }
+    },
+    "subtle": {
+      "$type": "color",
+      "$description": "Yumuşak zemin ve bir ton koyu kenar. Koyu modda durum zemini renklenmez, durumu kenar söyler (karar 0007)",
+      "neutral": {
+        "fill": {
+          "$value": "{fill.neutral.default}"
+        },
+        "border": {
+          "$value": "{border.divider}"
+        },
+        "text": {
+          "$value": "{text.on-neutral}"
+        }
+      },
+      "primary": {
+        "fill": {
+          "$value": "{fill.primary.subtle}"
+        },
+        "border": {
+          "$value": "{fill.secondary.pressed}"
+        },
+        "text": {
+          "$value": "{text.on-primary-subtle}"
+        }
+      },
+      "secondary": {
+        "fill": {
+          "$value": "{fill.secondary.default}"
+        },
+        "border": {
+          "$value": "{fill.secondary.pressed}"
+        },
+        "text": {
+          "$value": "{text.on-secondary}"
+        }
+      },
+      "correct": {
+        "fill": {
+          "$value": "{fill.correct.subtle}"
+        },
+        "border": {
+          "$value": "{fill.correct.default}"
+        },
+        "text": {
+          "$value": "{text.on-correct-subtle}"
+        }
+      },
+      "not-yet": {
+        "fill": {
+          "$value": "{fill.not-yet.subtle}"
+        },
+        "border": {
+          "$value": "{fill.not-yet.default}"
+        },
+        "text": {
+          "$value": "{text.on-not-yet-subtle}"
+        }
+      },
+      "info": {
+        "fill": {
+          "$value": "{fill.info.subtle}"
+        },
+        "border": {
+          "$value": "{border.divider}"
+        },
+        "text": {
+          "$value": "{text.on-info-subtle}"
+        }
+      },
+      "accent": {
+        "fill": {
+          "$value": "{tone.sun.surface}"
+        },
+        "border": {
+          "$value": "{fill.accent.default}"
+        },
+        "text": {
+          "$value": "{text.default}"
+        }
+      },
+      "critical": {
+        "fill": {
+          "$value": "{fill.critical.subtle}"
+        },
+        "border": {
+          "$value": "{border.critical}"
+        },
+        "text": {
+          "$value": "{text.on-critical-subtle}"
+        }
+      }
+    },
+    "strong": {
+      "$type": "color",
+      "$description": "Dolu zemin. Bir ekranda bir tane yeter",
+      "neutral": {
+        "fill": {
+          "$value": "{fill.neutral.strong}"
+        },
+        "text": {
+          "$value": "{text.on-neutral-strong}"
+        }
+      },
+      "primary": {
+        "fill": {
+          "$value": "{fill.primary.default}"
+        },
+        "text": {
+          "$value": "{text.on-primary}"
+        }
+      },
+      "secondary": {
+        "fill": {
+          "$value": "{fill.secondary.pressed}"
+        },
+        "text": {
+          "$value": "{text.on-secondary}"
+        }
+      },
+      "correct": {
+        "fill": {
+          "$value": "{fill.correct.default}"
+        },
+        "text": {
+          "$value": "{text.on-correct}"
+        }
+      },
+      "not-yet": {
+        "fill": {
+          "$value": "{fill.not-yet.default}"
+        },
+        "text": {
+          "$value": "{text.on-not-yet}"
+        }
+      },
+      "info": {
+        "fill": {
+          "$value": "{fill.info.default}"
+        },
+        "text": {
+          "$value": "{text.on-info}"
+        }
+      },
+      "accent": {
+        "fill": {
+          "$value": "{fill.accent.default}"
+        },
+        "text": {
+          "$value": "{text.on-accent}"
+        }
+      },
+      "critical": {
+        "fill": {
+          "$value": "{fill.critical.default}"
+        },
+        "text": {
+          "$value": "{text.on-critical}"
+        }
+      },
+      "inverse": {
+        "fill": {
+          "$value": "{fill.inverse.default}"
+        },
+        "text": {
+          "$value": "{text.on-inverse}"
+        }
+      }
+    }
+  }
+}

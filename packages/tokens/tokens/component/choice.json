@@ -1,0 +1,184 @@
+{
+  "$description": "Kutu ya da nokta ve yanındaki yazı: Checkbox, CheckboxGroup, RadioGroup, Switch. Çoklu liste, menü ve tablo seçimi aynı kutuyu kullanır",
+  "choice": {
+    "height": {
+      "$type": "dimension",
+      "$description": "Satırın en az yüksekliği. Satırın tamamı basılır; küçük boy da dokunma alanından kısa olmaz",
+      "sm": {
+        "$value": "{size.touch}"
+      },
+      "md": {
+        "$value": "{size.control.md}"
+      },
+      "lg": {
+        "$value": "{size.control.lg}"
+      }
+    },
+    "type": {
+      "$type": "typography",
+      "sm": {
+        "$value": "{type.field.sm}"
+      },
+      "md": {
+        "$value": "{type.body}"
+      },
+      "lg": {
+        "$value": "{type.body}"
+      }
+    },
+    "box": {
+      "$type": "dimension",
+      "$description": "Kutunun ve yuvarlağın kenarı",
+      "sm": {
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        }
+      },
+      "md": {
+        "$value": {
+          "value": 28,
+          "unit": "px"
+        }
+      },
+      "lg": {
+        "$value": {
+          "value": 32,
+          "unit": "px"
+        }
+      }
+    },
+    "box-radius": {
+      "$type": "dimension",
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      }
+    },
+    "mark-scale": {
+      "$type": "number",
+      "$description": "İşaret her boyda kutunun üçte ikisini kaplar. Büyük boyda ikon bir basamak büyüktür",
+      "sm": {
+        "$value": 0.86
+      },
+      "md": {
+        "$value": 1
+      },
+      "lg": {
+        "$value": 0.86
+      }
+    },
+    "dot": {
+      "$type": "dimension",
+      "$description": "Seçili yuvarlağın içindeki nokta",
+      "sm": {
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        }
+      },
+      "md": {
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        }
+      },
+      "lg": {
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        }
+      }
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$description": "Kutu ile yazı arası"
+    },
+    "text-gap": {
+      "$type": "dimension",
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      },
+      "$description": "Ad ile açıklama arası"
+    },
+    "bleed": {
+      "$type": "dimension",
+      "$value": "{space.xs}",
+      "$description": "Basılı tonun satırdan taşan payı. Kutu öbür alanlarla aynı hizada kalır"
+    },
+    "padding-block": {
+      "$type": "dimension",
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "$description": "Yazı uzayınca üstte ve altta kalan boşluk"
+    },
+    "spacing": {
+      "$type": "dimension",
+      "$value": "{offset.touch}",
+      "$description": "İki satır arası"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.inner}",
+      "$description": "Basılı tonun köşesi"
+    },
+    "max-width": {
+      "$type": "dimension",
+      "$value": "{size.content.default}",
+      "$description": "Geniş kapta satır uzayıp gitmez"
+    },
+    "pressed": {
+      "$type": "color",
+      "$value": "{fill.neutral.default}"
+    },
+    "fill": {
+      "$type": "color",
+      "default": {
+        "$value": "{surface.raised}"
+      },
+      "selected": {
+        "$value": "{fill.primary.default}"
+      },
+      "read-only": {
+        "$value": "{surface.sunken}"
+      },
+      "disabled": {
+        "$value": "{fill.disabled}"
+      }
+    },
+    "border": {
+      "$type": "color",
+      "default": {
+        "$value": "{border.control}"
+      },
+      "hover": {
+        "$value": "{border.control-hover}"
+      },
+      "correct": {
+        "$value": "{border.correct}"
+      },
+      "not-yet": {
+        "$value": "{border.not-yet}"
+      },
+      "disabled": {
+        "$value": "{border.disabled}"
+      }
+    },
+    "mark": {
+      "$type": "color",
+      "default": {
+        "$value": "{text.on-primary}"
+      },
+      "disabled": {
+        "$value": "{text.disabled}"
+      }
+    }
+  }
+}

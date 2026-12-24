@@ -1,0 +1,40 @@
+{
+  "$description": "Image",
+  "image": {
+    "radius": {
+      "$type": "dimension",
+      "inner": {
+        "$value": "{radius.inner}"
+      },
+      "card": {
+        "$value": "{radius.card}"
+      }
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Görselin yerine gelen yazının çevresi"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.xs}",
+      "$description": "İkon ile yazı arası"
+    },
+    "icon-from": {
+      "$type": "dimension",
+      "$value": {
+        "value": 160,
+        "unit": "px"
+      },
+      "$description": "Bundan dar çerçevede ikon çizilmez, yer yazıya kalır"
+    },
+    "$type": "color",
+    "fill": {
+      "$value": "{fill.neutral.default}",
+      "$description": "Beklerken ve görsel yokken görünen düz zemin"
+    },
+    "text": {
+      "$value": "{text.on-neutral}"
+    }
+  }
+}

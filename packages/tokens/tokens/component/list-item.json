@@ -1,0 +1,211 @@
+{
+  "$description": "ListItem ve List",
+  "list-item": {
+    "height": {
+      "$type": "dimension",
+      "$description": "Tek satır yazıda. Açıklama varsa uzar",
+      "$extensions": {
+        "com.tofygo.default-size": true
+      },
+      "sm": {
+        "$value": "{size.control.sm}"
+      },
+      "md": {
+        "$value": "{size.control.md}"
+      },
+      "lg": {
+        "$value": "{size.control.lg}"
+      }
+    },
+    "padding-block": {
+      "$type": "dimension",
+      "$description": "Açıklaması olan satırda üst ve alt boşluk",
+      "$extensions": {
+        "com.tofygo.default-size": true
+      },
+      "sm": {
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        }
+      },
+      "md": {
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        }
+      },
+      "lg": {
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        }
+      }
+    },
+    "gap": {
+      "$type": "dimension",
+      "$description": "İkon kutusu ile yazı arası",
+      "$extensions": {
+        "com.tofygo.default-size": true
+      },
+      "sm": {
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        }
+      },
+      "md": {
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        }
+      },
+      "lg": {
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        }
+      }
+    },
+    "tile": {
+      "$type": "dimension",
+      "$description": "İkonun altındaki yastık. Satırdan 8 px içeridedir; sm boyunda zemini yoktur",
+      "$extensions": {
+        "com.tofygo.default-size": true
+      },
+      "sm": {
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        }
+      },
+      "md": {
+        "$value": {
+          "value": 32,
+          "unit": "px"
+        }
+      },
+      "lg": {
+        "$value": {
+          "value": 40,
+          "unit": "px"
+        }
+      }
+    },
+    "title": {
+      "$type": "typography",
+      "$extensions": {
+        "com.tofygo.default-size": true
+      },
+      "sm": {
+        "$value": "{type.control.sm}"
+      },
+      "md": {
+        "$value": "{type.label}"
+      },
+      "lg": {
+        "$value": "{type.label}"
+      }
+    },
+    "description": {
+      "$type": "typography",
+      "$description": "Çocuk açıklamayı metin boyunda okur",
+      "$extensions": {
+        "com.tofygo.default-size": true
+      },
+      "sm": {
+        "$value": "{type.helper}"
+      },
+      "md": {
+        "$value": "{type.helper}"
+      },
+      "lg": {
+        "$value": "{type.body}"
+      }
+    },
+    "trailing": {
+      "$type": "typography",
+      "$value": "{type.helper-strong}",
+      "$description": "Sondaki sayı ya da kısa yazı"
+    },
+    "$type": "dimension",
+    "tile-radius": {
+      "$value": "{radius.control.xs}"
+    },
+    "inset": {
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "$description": "Tek satır yazıda üst ve alt boşluk"
+    },
+    "bleed": {
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$description": "Basılı ve seçili zeminin içerikten iki yana taşan payı. Yazı kabın öbür içeriğiyle aynı hizada kalır"
+    },
+    "radius": {
+      "$value": "{radius.inner}"
+    },
+    "text-basis": {
+      "$value": {
+        "value": 120,
+        "unit": "px"
+      },
+      "$description": "Yazının istediği en dar genişlik. Sığmazsa sondaki bilgi alt satıra iner"
+    },
+    "wrap-gap": {
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      },
+      "$description": "Alt satıra inen bilgi ile yazı arası"
+    },
+    "arrow-pull": {
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "$description": "Okun kendi kutusundaki boşluk: bu kadar dışarı çekilince ucu öbür içeriğin sağ kenarıyla hizalanır"
+    },
+    "row-gap": {
+      "$value": "{space.xs}",
+      "$description": "İki satır arası: küçük parmak komşu satıra basmaz"
+    },
+    "fill": {
+      "$type": "color",
+      "tile": {
+        "$value": "{fill.neutral.default}"
+      },
+      "pressed": {
+        "$value": "{fill.neutral.default}"
+      },
+      "selected": {
+        "$value": "{surface.selected}"
+      }
+    },
+    "border": {
+      "$type": "color",
+      "selected": {
+        "$value": "{border.selected}"
+      },
+      "divider": {
+        "$value": "{border.divider}"
+      }
+    },
+    "text": {
+      "$type": "color",
+      "title": {
+        "$value": "{text.default}"
+      },
+      "description": {
+        "$value": "{text.soft}"
+      },
+      "disabled": {
+        "$value": "{text.disabled}"
+      }
+    }
+  }
+}

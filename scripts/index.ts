@@ -5,9 +5,15 @@ import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { root } from './lib/components.ts';
 
 const note = 'scripts/index.ts yazar, elle değiştirme.';
+/** Ekranı kuranın kullandığı kancalar ve tipler. İki kütüphaneden de gelir; `@tofygo/core` ayrıca kurulmaz. */
+const kit = [
+  `export { answerMoment, createToastQueue, dealLetters, dealMemoryCards, enMessages, formatDay, formatDuration, formatNumber, formatPercent, sortPickedFiles, today, trMessages, useAnswerFlow, useAudioPlayer, useCelebration, useDayDone, useDisclosure, useHiddenObjects, useJourney, useLoadingDelay, useMatchPairs, useMemoryGame, usePagination, usePawProgress, useReorder, useSelection, useSpeaking, useSpeech, useSpell, useStepper, useStopwatch } from '@tofygo/core';`,
+  `export type { AnswerFlow, AnswerFlowOptions, AudioAdapter, AudioAdapterEvent, CreateAudio, CreateSpeech, DayString, HapticName, Locale, MemoryCard, MessageOverrides, Messages, PawSkill, SoundName, SpeechAdapter, SpeechAdapterEvent, TimeString, ToastQueue, ToastShowOptions, TofyMotion } from '@tofygo/core';`,
+  `export type { CityName, WordName } from '@tofygo/art';`,
+];
 const heads = {
-  react: [`export { useTofy, useScope, useEffects, type TofyContextValue } from './TofyProvider/context.ts';`],
-  'react-native': [`export { useTofy, useTokens, useReducedMotion, useEffects, type TofyContextValue } from './TofyProvider/context.ts';`, `export { createStyles } from './internal/styles.ts';`],
+  react: [`export { useTofy, useScope, useEffects, type TofyContextValue } from './TofyProvider/context.ts';`, `export { useReducedMotion } from './internal/reduced-motion.ts';`],
+  'react-native': [`export { useTofy, useTokens, useReducedMotion, useEffects, type TofyContextValue } from './TofyProvider/context.ts';`, `export { createStyles } from './internal/styles.ts';`, `export * from './internal/motion.ts';`],
 };
 /** Ortak parçaların stilleri bileşenlerden önce gelir. */
 const internals = ['base', 'press', 'mark', 'paw', 'art', 'field'];
@@ -22,7 +28,7 @@ export function buildIndexes(): Record<string, string> {
   const files: Record<string, string> = {};
   for (const [pkg, head] of Object.entries(heads)) {
     const names = folders(pkg, (name) => `${name}.tsx`);
-    files[`packages/${pkg}/src/index.ts`] = [`// ${note}`, ...head, ...names.map((name) => `export * from './${name}/${name}.tsx';`), ''].join('\n');
+    files[`packages/${pkg}/src/index.ts`] = [`// ${note}`, ...kit, ...head, ...names.map((name) => `export * from './${name}/${name}.tsx';`), ''].join('\n');
   }
   const shared = readdirSync(`${root}packages/react/src/internal`).filter((file) => file.endsWith('.css')).map((file) => file.slice(0, -4));
   const rest = shared.filter((name) => !internals.includes(name)).sort();

@@ -1,0 +1,31 @@
+{
+  "$description": "Alert: sayfanın içindeki bilgi",
+  "alert": {
+    "padding": {
+      "$type": "dimension",
+      "$value": "{space.sm}"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.inner}"
+    },
+    "max-width": {
+      "$type": "dimension",
+      "$value": "{size.content.default}",
+      "$description": "Geniş ekranda okuma sütununu aşmaz"
+    },
+    "basis": {
+      "$type": "dimension",
+      "$value": {
+        "value": 280,
+        "unit": "px"
+      },
+      "$description": "Kap genişlik vermiyorsa istediği genişlik"
+    },
+    "fill": {
+      "$type": "color",
+      "$value": "{fill.neutral.default}",
+      "$description": "Her tonda aynı sakin zemin. Hem sayfanın hem kartın üstünde görünür"
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "$description": "Form alanının içindeki küçük buton: sil, göster, azalt, artır. SearchField, PasswordField ve NumberInput kullanır",
+  "field-action": {
+    "inset": {
+      "$type": "dimension",
+      "$description": "Butonun kutunun kenarına uzaklığı. Köşesi de bu kadar küçülür, iki köşe eşmerkezli kalır",
+      "xs": {
+        "$value": {
+          "value": 2,
+          "unit": "px"
+        }
+      },
+      "sm": {
+        "$value": {
+          "value": 4,
+          "unit": "px"
+        }
+      },
+      "md": {
+        "$value": {
+          "value": 4,
+          "unit": "px"
+        }
+      },
+      "lg": {
+        "$value": {
+          "value": 4,
+          "unit": "px"
+        }
+      }
+    },
+    "quiet": {
+      "$type": "color",
+      "$description": "Zemini yalnızca basınca görünür: sil, göster, gizle",
+      "pressed": {
+        "$value": "{surface.selected}"
+      },
+      "icon": {
+        "$value": "{icon.soft}"
+      }
+    },
+    "step": {
+      "$type": "color",
+      "$description": "Zemini hep görünür: azalt, artır",
+      "fill": {
+        "$value": "{fill.secondary.default}"
+      },
+      "pressed": {
+        "$value": "{fill.secondary.pressed}"
+      },
+      "icon": {
+        "$value": "{text.on-secondary}"
+      }
+    },
+    "disabled": {
+      "$type": "color",
+      "fill": {
+        "$value": "{fill.disabled}"
+      },
+      "icon": {
+        "$value": "{icon.disabled}"
+      }
+    }
+  }
+}

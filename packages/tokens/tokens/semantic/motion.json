@@ -156,14 +156,15 @@
     "paw-press": {
       "$value": {
         "duration": "{ref.duration.80}",
-        "delay": "{ref.duration.0}",
+        "delay": "{ref.duration.120}",
         "timingFunction": "{ref.easing.press}"
-      }
+      },
+      "$description": "Parmak basar. Kalkışın ardından başlar"
     },
     "paw-settle": {
       "$value": {
         "duration": "{ref.duration.140}",
-        "delay": "{ref.duration.0}",
+        "delay": "{ref.duration.200}",
         "timingFunction": "{ref.easing.settle}"
       },
       "$description": "settle alt sınırının tek istisnası (karar 0011)"
@@ -187,18 +188,18 @@
     "stamp-press": {
       "$value": {
         "duration": "{ref.duration.80}",
-        "delay": "{ref.duration.0}",
+        "delay": "{ref.duration.240}",
         "timingFunction": "{ref.easing.press}"
       },
-      "$description": "Damga basar"
+      "$description": "Damga basar. Kalkışın ardından başlar"
     },
     "stamp-ring": {
       "$value": {
         "duration": "{ref.duration.380}",
-        "delay": "{ref.duration.0}",
+        "delay": "{ref.duration.320}",
         "timingFunction": "{ref.easing.lift}"
       },
-      "$description": "Mürekkep halkası açılır"
+      "$description": "Mürekkep halkası açılır. Basıştan sonra başlar"
     },
     "appear": {
       "$value": {

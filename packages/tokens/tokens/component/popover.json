@@ -1,0 +1,28 @@
+{
+  "$description": "Popover: bir butona bağlı küçük panel. Kabı overlay.json içindedir",
+  "popover": {
+    "width": {
+      "$type": "dimension",
+      "sm": {
+        "$value": {
+          "value": 280,
+          "unit": "px"
+        }
+      },
+      "md": {
+        "$value": {
+          "value": 360,
+          "unit": "px"
+        }
+      }
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      },
+      "$description": "Küçük panelin iç boşluğu. Dar pencerede ortak boşluğa döner"
+    }
+  }
+}

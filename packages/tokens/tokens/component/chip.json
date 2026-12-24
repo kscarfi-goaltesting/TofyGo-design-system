@@ -1,0 +1,151 @@
+{
+  "$description": "Chip: süzgeç, seçim ve kaldırılabilen etiket",
+  "chip": {
+    "height": {
+      "$type": "dimension",
+      "sm": {
+        "$value": "{size.control.sm}"
+      },
+      "md": {
+        "$value": "{size.control.md}"
+      }
+    },
+    "padding": {
+      "$type": "dimension",
+      "$description": "Yazının iki yanı",
+      "sm": {
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        }
+      },
+      "md": {
+        "$value": {
+          "value": 20,
+          "unit": "px"
+        }
+      }
+    },
+    "padding-icon": {
+      "$type": "dimension",
+      "$description": "İkonun ya da onay işaretinin durduğu yan",
+      "sm": {
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        }
+      },
+      "md": {
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        }
+      }
+    },
+    "padding-remove": {
+      "$type": "dimension",
+      "$description": "Kaldırma butonunun durduğu yan: yuvarlak uca oturur",
+      "sm": {
+        "$value": {
+          "value": 4,
+          "unit": "px"
+        }
+      },
+      "md": {
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        }
+      }
+    },
+    "padding-block": {
+      "$type": "dimension",
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "$description": "Yazı iki satıra inince üstte ve altta kalan boşluk"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      },
+      "$description": "İkon, yazı ve kaldırma butonu arası"
+    },
+    "remove-size": {
+      "$type": "dimension",
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      },
+      "$description": "Kaldırma butonunun görünen yuvarlağı. Dokunma alanı 48 px"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.full}"
+    },
+    "type": {
+      "$type": "typography",
+      "sm": {
+        "$value": "{type.control.sm}"
+      },
+      "md": {
+        "$value": "{type.control.md}"
+      }
+    },
+    "fill": {
+      "$type": "color",
+      "default": {
+        "$value": "{surface.raised}",
+        "$description": "Dokunulan çip"
+      },
+      "pressed": {
+        "$value": "{fill.neutral.default}"
+      },
+      "selected": {
+        "$value": "{surface.selected}",
+        "$description": "Basılı tonla aynı renk: seçim basışın izidir"
+      },
+      "selected-pressed": {
+        "$value": "{fill.neutral.pressed}"
+      },
+      "plain": {
+        "$value": "{fill.secondary.default}",
+        "$description": "Dokunulmayan çip"
+      },
+      "plain-pressed": {
+        "$value": "{fill.secondary.pressed}",
+        "$description": "Dokunulmayan çipin kaldırma butonu"
+      },
+      "disabled": {
+        "$value": "{fill.disabled}"
+      }
+    },
+    "border": {
+      "$type": "color",
+      "default": {
+        "$value": "{border.control}"
+      },
+      "hover": {
+        "$value": "{border.control-hover}"
+      },
+      "selected": {
+        "$value": "{border.selected}"
+      }
+    },
+    "text": {
+      "$type": "color",
+      "default": {
+        "$value": "{text.default}"
+      },
+      "plain": {
+        "$value": "{text.on-secondary}"
+      },
+      "disabled": {
+        "$value": "{text.disabled}"
+      }
+    }
+  }
+}

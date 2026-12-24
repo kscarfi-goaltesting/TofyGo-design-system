@@ -1,0 +1,116 @@
+/*
+ * Alert, Banner ve Toast'un ortak satırı: ikon yastığı, yazı, eylem, kapatma. Zemini ve yeri bileşenin kendisi verir.
+ * Dar kapta eylem yazının altına iner ve onunla aynı hizada başlar, geniş kapta sağına geçer.
+ */
+.tg-notice {
+  display: flex;
+  gap: var(--tg-notice-gap);
+  align-items: flex-start;
+  color: var(--tg-text-default);
+  --_cushion: var(--tg-notice-cushion-neutral);
+  --_ink: var(--tg-notice-icon-neutral);
+  --_inset: 0px;
+
+  /* Kutunun zemini sessiz butonun basılı tonuyla aynıdır; içindeki buton bir ton koyusuna basar. */
+  --tg-fill-neutral-default: var(--tg-fill-neutral-pressed);
+}
+
+.tg-notice:where([data-tone='info']) {
+  --_cushion: var(--tg-notice-cushion-info);
+  --_ink: var(--tg-notice-icon-info);
+}
+
+.tg-notice:where([data-tone='correct']) {
+  --_cushion: var(--tg-notice-cushion-correct);
+  --_ink: var(--tg-notice-icon-correct);
+}
+
+.tg-notice:where([data-tone='not-yet']) {
+  --_cushion: var(--tg-notice-cushion-not-yet);
+  --_ink: var(--tg-notice-icon-not-yet);
+}
+
+.tg-notice:where([data-tone='critical']) {
+  --_cushion: var(--tg-notice-cushion-critical);
+  --_ink: var(--tg-notice-icon-critical);
+}
+
+.tg-notice:where([data-icon]) {
+  --_inset: calc(var(--tg-notice-icon-size) + var(--tg-notice-gap));
+}
+
+.tg-notice__main {
+  display: flex;
+  flex: 1 1 0%;
+  flex-direction: column;
+  gap: var(--tg-notice-gap);
+  min-inline-size: 0;
+}
+
+.tg-notice__body {
+  display: flex;
+  flex: 1 1 auto;
+  gap: var(--tg-notice-gap);
+  align-items: flex-start;
+  min-inline-size: 0;
+}
+
+.tg-notice__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: var(--tg-notice-icon-size);
+  block-size: var(--tg-notice-icon-size);
+  border-radius: var(--tg-radius-full);
+  background-color: var(--_cushion);
+  color: var(--_ink);
+}
+
+/* Başlığın ilk satırı ikonun ortasıyla hizalıdır. Yazı büyüyünce pay sıfıra iner. */
+.tg-notice__text {
+  display: grid;
+  flex: 1 1 0%;
+  gap: var(--tg-notice-text-gap);
+  min-inline-size: 0;
+  max-inline-size: var(--tg-measure);
+  padding-block-start: max(0px, (var(--tg-notice-icon-size) - 1lh) / 2);
+  overflow-wrap: break-word;
+  font: var(--tg-notice-type-title);
+}
+
+.tg-notice__title {
+  margin: 0;
+  text-wrap: balance;
+}
+
+.tg-notice__description {
+  text-wrap: pretty;
+  font: var(--tg-notice-type-text);
+}
+
+.tg-notice__action {
+  min-inline-size: 0;
+  padding-inline-start: var(--_inset);
+}
+
+@container (min-width: tg(breakpoint.md)) {
+  .tg-notice {
+    align-items: center;
+    --_inset: 0px;
+  }
+
+  .tg-notice__main {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .tg-notice__action {
+    flex: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .tg-notice__icon {
+    border: var(--tg-line-width-control) solid CanvasText;
+  }
+}
