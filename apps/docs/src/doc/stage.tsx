@@ -8,13 +8,13 @@ const nativeBase = import.meta.env.DEV ? 'http://127.0.0.1:6007/' : '../native/'
 
 /** Web hikâyesinin tek başına açılan adresi. Araç çubuğundaki bütün ayarları taşır. */
 export const webUrl = (id: string, globals: DocGlobals): string =>
-  `./iframe.html?id=${id}&viewMode=story&globals=${(['theme', 'audience', 'contrast', 'motion', 'locale', 'sight', 'text'] as const).map((key) => `${key}:${globals[key]}`).join(';')}`;
+  `./iframe.html?id=${id}&viewMode=story&example=1&globals=${(['theme', 'audience', 'contrast', 'motion', 'locale', 'sight', 'text'] as const).map((key) => `${key}:${globals[key]}`).join(';')}`;
 
 const encode = (value: unknown) => (typeof value === 'boolean' ? `!${value}` : encodeURIComponent(String(value)));
 export function nativeUrl(id: string, globals: DocGlobals, args: Record<string, unknown> = {}): string {
   const pairs = Object.entries(args).filter(([, value]) => ['string', 'number', 'boolean'].includes(typeof value));
   const settings = Object.entries(globals).filter(([key]) => ['theme', 'audience', 'contrast', 'motion', 'locale'].includes(key));
-  return `${nativeBase}iframe.html?id=${id}&viewMode=story&globals=${settings.map(([key, value]) => `${key}:${value}`).join(';')}${pairs.length ? `&args=${pairs.map(([key, value]) => `${key}:${encode(value)}`).join(';')}` : ''}`;
+  return `${nativeBase}iframe.html?id=${id}&viewMode=story&example=1&globals=${settings.map(([key, value]) => `${key}:${value}`).join(';')}${pairs.length ? `&args=${pairs.map(([key, value]) => `${key}:${encode(value)}`).join(';')}` : ''}`;
 }
 
 /** React Native bileşeninin önizlemesi, telefon genişliğinde. Görünüşü gösterir; kanıt cihaz görüntüsüdür. */

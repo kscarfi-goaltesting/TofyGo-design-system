@@ -2,6 +2,16 @@
 
 Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
+## Kalite kapısı GitHub'da ilk kez koşunca (24 Aralık)
+
+- **Beş betik ve bir test yalnızca bu bilgisayarda çalışıyordu.** Tarayıcıyı `/opt/pw-browsers/chromium` yolunda arıyorlardı. Token testlerinin yedisi ve kitap denetimi GitHub'da düştü. Yol artık tek yerde (`scripts/lib/browser.ts`): hazır tarayıcı varsa o, yoksa Playwright'ınki açılır.
+- **Düşen deneme günlükte görünmüyordu.** `pnpm verify` yalnızca son 40 satırı yazıyordu; o satırlar da özetti. Artık düşen denemeleri ve altındaki açıklamayı yazar. Bir paketin testi düşünce öbür paketlerinki de koşar.
+- **Kitabın "bulunamadı" sayfası üç kırık bağlantı veriyordu.** Olmayan sayfanın Markdown hâline bağlanıyordu.
+- **Kabul testi olmayan bir klasörü arıyordu.** `packages/tokens/src` bu bilgisayarda boş duruyordu; git boş klasör taşımaz.
+- **Font denemesi makinenin kendi fontuna bağlıydı.** Satır sonuna tam denk gelen bir cümle, başka sürüm bir Arial'de üçüncü satıra iniyordu. Asıl kural duruyor: genişlik en çok %4 değişir. Satır değiştiren cümle en çok bir tane olabilir.
+- **Belge sayfası yavaş bağlantıda odağı yine kaybediyordu.** Önlem ilk üç saniyeyle sınırlıydı. Çerçeveyi dinleyen satır ise hiç çalışmamıştı: `load` olayı pencereye ulaşmaz. Süre ve dinleme kaldırıldı; örnek artık kişi ona dokunana kadar odağı alamaz (`apps/docs/src/quiet-focus.ts`).
+- **Kural:** Bir kapı, başka bir makinede koşana kadar kurulmuş sayılmaz.
+
 ## Uzun kelime, boş veri ve 99 öğe (24 Aralık)
 
 - **Görev dosyasının istediği deneme hiç koşulmamıştı.** Uzun Türkçe etiketi ve %200 yazıyı deniyordum; bölünmeyen uzun kelimeyi, boş veriyi ve 99 öğeyi denememiştim. Kabul testine eklenince 320 px'te 50 bileşen hikâyesi taştı (web 34, native 16).
