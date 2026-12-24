@@ -32,11 +32,11 @@ Görev dosyası "kusursuz" sözünü bu kapıların geçmesi olarak tanımlıyor
 | axe | Her hikâyede 0 ihlal, dört modda | ✅ Web'de 629, React Native önizlemesinde 637 hikâye, dört modda: 0 |
 | Görsel test | Onaylı referansla karşılaştırma | ✅ 1008 görüntü. Referansları ben seçtim, siz henüz onaylamadınız |
 | Taşma | Altı genişlik, uzun metin, %200 yazı | ✅ Yedi genişlikte (320-1920 px) 0 |
-| Native | Birim testi, cihazda Storybook, elle VoiceOver ve TalkBack | ⚠️ 595 birim testi geçiyor. Android emülatöründe [636 hikâye hatasız, 14 dokunma senaryosu geçti](https://github.com/kscarfi-goaltesting/TofyGo-design-system/actions/runs/51660097794). iPhone simülatöründe [472 hikâye hatasız, 14 senaryonun 9'u geçti](https://github.com/kscarfi-goaltesting/TofyGo-design-system/actions/runs/51653224642): düşenlerin biri gerçek ses hatasıydı, dördü denemenin hatası. Beşi de düzeltildi, iPhone'da yeniden koşmadı. Elle VoiceOver ve TalkBack yapılmadı |
+| Native | Birim testi, cihazda Storybook, elle VoiceOver ve TalkBack | ⚠️ 595 birim testi geçiyor. Android emülatöründe [636 hikâye hatasız, 14 dokunma senaryosu geçti](https://github.com/kscarfi-goaltesting/TofyGo-design-system/actions/runs/51675351325). iPhone simülatöründe [472 hikâye hatasız, 14 senaryonun 9'u geçti](https://github.com/kscarfi-goaltesting/TofyGo-design-system/actions/runs/51653224642): düşenlerin biri gerçek ses hatasıydı, dördü denemenin hatası. Beşi de düzeltildi ama iPhone'da yeniden koşmadı: GitHub bu gece ya Apple makinesi veremedi ya da verdiği makine derlerken koptu. Elle VoiceOver ve TalkBack yapılmadı |
 | Kapsam | Her bileşenin kodu, belgesi, hikâyesi, testi | ✅ 120 bileşen |
 | Örnekler | Belgedeki her kod bloğu derleniyor | ✅ Kitaptaki tam örneklerin hepsi ve her bileşenin örneği |
 | Paket | Boş web ve telefon projesinde çalışıyor | ✅ Yayındaki adresten, kitaptaki komut ve kodla. Web'de oynandı; telefon projesi iPhone ve Android için paketlendi, cihazda açılmadı |
-| Yayın | Görev dosyasında yok | ✅ Her yayından sonra GitHub açık adresi tarayıcıda dener: kitabın sayfaları, iki Storybook, araç çubuğu, iki platformda soru ekranı. [Son deneme](https://github.com/kscarfi-goaltesting/TofyGo-design-system/actions/runs/51671700200) geçti. Ben bu ortamdan açamıyorum |
+| Yayın | Görev dosyasında yok | ✅ Her yayından sonra GitHub açık adresi tarayıcıda dener: kitabın sayfaları, iki Storybook, araç çubuğu, iki platformda soru ekranı. [25 Aralık denemesi](https://github.com/kscarfi-goaltesting/TofyGo-design-system/actions/runs/51675351942) geçti. Ben bu ortamdan açamıyorum |
 
 ## Görev dosyasına göre
 
@@ -55,7 +55,7 @@ Görev dosyası "kusursuz" sözünü bu kapıların geçmesi olarak tanımlıyor
 | 11. İkon | Yaklaşık 150 Solar Bold, 19 TofyGo ikonu, üretici | 225 ikon ve `pnpm icons:new` |
 | 12. Duolingo | Hissi incelenir, görüntüsü alınmaz | [Karşılaştırma](benchmark-duolingo.md) |
 | 13. Belge | Bileşen başına 11 bölüm, altı ekran, yapay zekâ katmanı | 143 belge sayfası, altı ekran, MCP sunucusu, `AGENTS.md`, `DESIGN.md`, `llms.txt` |
-| 14. Kapılar | `pnpm verify`, biri düşerse iş bitmemiştir | ✅ 22 adım. Son yeşil koşu: [51671700200](https://github.com/kscarfi-goaltesting/TofyGo-design-system/actions/runs/51671700200) |
+| 14. Kapılar | `pnpm verify`, biri düşerse iş bitmemiştir | ✅ 22 adım. [51675351942](https://github.com/kscarfi-goaltesting/TofyGo-design-system/actions/runs/51675351942) yeşil, [sonrakiler burada](https://github.com/kscarfi-goaltesting/TofyGo-design-system/actions/workflows/denetim.yml) |
 | 15. Fazlar | Üç yerde durup onay almak | Hepsi tek seferde yapıldı; durmamamı siz istediniz |
 | 16. Çalışma biçimi | Faz başına PR | Ana dala doğrudan yazıldı; bunu siz istediniz |
 | 17. Yapma | Gölge, gradyan, cam, kırmızı, emoji ikon, TOEFL, "wrong" | Lint ve marka denetçisi her gönderimde tarıyor: 0 |
@@ -141,7 +141,8 @@ Hepsi düzeltildi, ayrıntıları [hata günlüğünde](build-log.md). Size söy
 - **"120 bileşen yayında" dedim, erkendi.** O sırada bir bölümü daha bitmemişti.
 - **"Storybook'lar temiz derlendi" dedim, ikisi de hatayla durmuştu.** Hemen düzelttim.
 - **"Sınırı yükseltmeyeceğim" dedim, stil sınırını 48 KB'tan 50 KB'a çıkardım.** Kütüphane sınırı 190 KB'ta dondu.
-- **İlk sürümdeki paketlerde hatalar vardı.** Form sıfırlama çalışmıyordu, dinle butonu gerçek sesle susuyordu, Android'de açıklamalı liste satırı ekran boyu uzuyordu. Uygulamaya örnek ses kodu iPhone'da kelimeyi ikinci kez çalmayabiliyordu. v1.0.0 paketleri bu gece son kodla yenilendi. Daha önce indirdiyseniz yeniden kurun.
+- **İlk sürümdeki paketlerde hatalar vardı.** Form sıfırlama çalışmıyordu, dinle butonu gerçek sesle susuyordu, Android'de açıklamalı liste satırı ekran boyu uzuyordu. v1.0.0 paketleri bu gece son kodla yenilendi. Daha önce indirdiyseniz yeniden kurun.
+- **Kitaptaki örnek ses kodu iki kez yanlıştı.** İlk hâli iPhone'da kelimeyi ikinci kez çalmayabiliyordu. Düzeltmem de Android'de ikinci dinlemeyi yaklaşık bir saat bozdu, çünkü Android'de denemeden yayımladım. Kodu 25 Aralık 01.30'dan önce kopyaladıysanız yeniden alın.
 - **Proje adı iki kez npm'e gitti.** Faz 0'da adın boş olup olmadığına altı sorguyla baktım. Geliştirici denemesinde de ajanın ilk kurulumunda npm'in güvenlik denetimi açık kalmıştı; paket listesi `@tofygo` adlarıyla gitmiş olabilir. Gizli bir bilgi gitmedi.
 
 ## Sizin kararınızı bekleyenler
