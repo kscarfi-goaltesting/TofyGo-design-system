@@ -113,6 +113,8 @@ function inspect({ checks, joined }: { checks: string[]; joined: Joined[] }): Fo
     /** Basılan yüzey: seçim kutusunda etiketin, yazı alanında kutunun tamamı. Görünmez giriş de etiketiyle sayılır. */
     const labelled = all.filter((el) => el.matches('input') && !visible(el) && !el.closest('[inert]')).map((el) => el.closest('label')).filter((el) => el && visible(el));
     const surfaces = [...new Set([...targets.map((el) => el.closest('label') ?? el.closest('[data-target]') ?? el), ...(labelled as Element[])])];
+    // Safari'nin motoru ve Firefox noktayı tam piksele yuvarlar: uzayan alan bir piksel fazla çıkabilir. Aralığın kendisi Chromium'da ölçülür.
+    const rounding = navigator.userAgent.includes('Chrome/') ? 0 : 1;
     /** Görünen alan ve `::after` ile büyütülen pay. Her kenarın ortasından dışarı doğru, piksel piksel yürünür. */
     const area = (el: Element) => {
       const device = nativeTarget(el);
@@ -194,7 +196,7 @@ function inspect({ checks, joined }: { checks: string[]; joined: Joined[] }): Fo
         const down = Math.max(one.top, two.top) - Math.min(one.bottom, two.bottom);
         const gap = Math.max(across, down);
         // Çapraz duranların köşeleri birbirine bakmaz: ikisinin de bir yönde karşı karşıya olması gerekir.
-        if (gap >= 7.5 || Math.min(across, down) > -2) continue;
+        if (gap >= 7.5 - rounding || Math.min(across, down) > -2) continue;
         const [first, second] = [a.getBoundingClientRect(), b.getBoundingClientRect()];
         if (!reachable(a, first.x + first.width / 2, first.y + first.height / 2) || !reachable(b, second.x + second.width / 2, second.y + second.height / 2)) continue;
         found.push({ rule: 'gap', detail: `aralarında ${Math.max(0, Math.round(gap))} px var, en az 8 olmalı: ${name(a)} ${a.getAttribute('aria-label') ?? ''} ile ${name(b)} ${b.getAttribute('aria-label') ?? ''}` });
