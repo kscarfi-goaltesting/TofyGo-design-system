@@ -3,6 +3,7 @@
 //   --native   native Storybook (6007)       --jobs 4       --json rapor.json                     --base http://…
 //   --browser firefox   Firefox ya da webkit (Safari'nin motoru); verilmezse Chromium
 //   --rules gap,target   yalnızca bu ölçümler (axe hiç koşmaz)
+//   --every-mode   yüksek kontrast ve öbür kitle her hikâyede (uzun sürer; sürüm öncesi)
 //   --self-test   Storybook gerekmez: bilerek bozuk örneklerin hepsini yakalıyor mu?
 //
 // Bakılanlar: hata, axe (WCAG 2.2 AA, açık ve koyu), 320-1280 px'te yana taşma, %200 yazıda taşma ve kesilen metin,
@@ -24,7 +25,7 @@ const axeSource = readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
 
 const { values: options, positionals: wanted } = parseArgs({
   allowPositionals: true,
-  options: { base: { type: 'string' }, native: { type: 'boolean' }, jobs: { type: 'string', default: '4' }, json: { type: 'string' }, 'self-test': { type: 'boolean' }, rules: { type: 'string' }, browser: { type: 'string', default: 'chromium' } },
+  options: { base: { type: 'string' }, native: { type: 'boolean' }, jobs: { type: 'string', default: '4' }, json: { type: 'string' }, 'self-test': { type: 'boolean' }, rules: { type: 'string' }, 'every-mode': { type: 'boolean' }, browser: { type: 'string', default: 'chromium' } },
 });
 const base = options.base ?? `http://127.0.0.1:${options.native ? 6007 : 6006}`;
 const widths = [320, 360, 390, 600, 840, 1280, 1920];
@@ -32,7 +33,7 @@ const { components } = await import('./lib/components.ts');
 /** Durum adları matristen gelir: `text-field--not-yet`, `checkbox--checked`. Duran ekran görüntüsünde bulunmayanlar (üstüne gelme, odak, basma) sayılmaz. */
 const states = new Set([...components.flatMap((component) => component.states).filter((state) => /^[a-z-]+$/.test(state) && !['hover', 'focus', 'pressed'].includes(state)), 'critical', 'chosen', 'selecting', 'unavailable']);
 /** Bu hikâyeler dört renk modunda ve iki kitlede denetlenir: bütün görünümler, durumlar ve örnek ekranlar. */
-const everyMode = ({ id }: StoryEntry) => id.endsWith('--overview') || id.startsWith('ekranlar-') || [...states].some((state) => `-${id.split('--')[1]}-`.includes(`-${state}-`));
+const everyMode = ({ id }: StoryEntry) => options['every-mode'] || id.endsWith('--overview') || id.startsWith('ekranlar-') || [...states].some((state) => `-${id.split('--')[1]}-`.includes(`-${state}-`));
 const audienceOf = (story: string) => components.find((c) => story.startsWith(`${c.id}--`))?.audience ?? [];
 
 interface StoryEntry { id: string; type: string; title: string; name: string }

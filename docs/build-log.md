@@ -8,6 +8,8 @@ Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
 **Öbür tarayıcılar son kodla koşmamıştı.** Yüzlerce görsel değişince GitHub dosya listesini kesiyor, iş akışı değişen paketi görmüyordu. Elle başlattım ve Firefox'taki düşüş böyle çıktı.
 
+**Belirirken ölçülen yazı.** Safari motorunda bekleme ekranının yazısı düşük kontrastlı göründü. Yazı daha belirirken, yarı saydamken ölçülmüştü. Ortak yardımcı artık süren hareketin bitmesini bekliyor. Kural: kontrast yalnızca duran ekranda ölçülür.
+
 ## Bağımsız tasarım eleştirisi (24 Aralık, gece)
 
 Sistemi yapmayan bir ajan altı ekrana, 34 bileşene ve kitaba yalnızca görüntüden baktı: 10 üzerinden 7 verdi, 12 bulgu yazdı. Bir insan tasarımcı değildir. Bulgular düzeldi, iki öneri bilerek yapılmadı:

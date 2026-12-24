@@ -35,9 +35,19 @@ export async function render(ui: ReactNode, provider: Omit<TofyProviderProps, 'c
   return { ...screen, onSound, onHaptic, update: (next: ReactNode) => screen.rerender(wrap(next)) };
 }
 
+/** Süren, sonu olan hareketlerin bitişi. Belirirken yarı saydam duran yazının kontrastı bir an düşük ölçülür. */
+const settled = (container: Element) =>
+  Promise.allSettled(
+    container
+      .getAnimations({ subtree: true })
+      .filter((animation) => animation.playState === 'running' && Number.isFinite(animation.effect?.getComputedTiming().endTime))
+      .map((animation) => animation.finished),
+  );
+
 /** WCAG 2.2 AA denetimi. Bir sorun varsa hangi öğede olduğunu yazar. */
 export async function expectNoAxeProblems(container: Element) {
   await document.fonts.ready;
+  await settled(container);
   const { violations } = await axe.run(container, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'], rules: { region: { enabled: false }, 'page-has-heading-one': { enabled: false } } });
   expect(violations.map((v) => `${v.id}: ${v.help} → ${v.nodes.map((n) => n.html.slice(0, 160)).join(' | ')}`)).toEqual([]);
 }
