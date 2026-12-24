@@ -11,6 +11,9 @@ export interface StoryParameters {
 }
 export type Story = ComponentType & { id: string; parameters: StoryParameters };
 
+/** Listeden seçilen hikâyeyi çizer. */
+export const Shown = ({ story: Story }: { story: Story }) => <Story />;
+
 /** Hikâye kendi `render`'ını vermediyse bileşen, örnek prop'larıyla çizilir. */
 const render = (args: object, { component: Component }: { component?: ComponentType }) => Component && <Component {...args} />;
 

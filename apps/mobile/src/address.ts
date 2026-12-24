@@ -16,13 +16,14 @@ export function readAddress(address: string | null | undefined): Address {
   return { page: page.replace(/\/$/, ''), query: Object.fromEntries(pairs) };
 }
 
-/** Uygulama hangi sayfayla açıldı. iOS bağlantıyı açmadan önce soru sorar, orada açılış parametresi de okunur: `-tofy "tour?part=1/3"`. */
+/** iOS bağlantıyı açmadan önce soru sorar. Orada sayfa açılış parametresiyle verilir: `-tofy "tour?part=1/3"`. */
+const launch = Platform.OS === 'ios' ? (Settings.get('tofy') as string | undefined) : undefined;
+
+/** Uygulama hangi sayfayla açıldı. */
 export function useAddress(): Address | null {
-  const [address, setAddress] = useState<Address | null>(null);
+  const [address, setAddress] = useState(() => (launch ? readAddress(launch) : null));
   useEffect(() => {
-    const given = Platform.OS === 'ios' ? (Settings.get('tofy') as string | undefined) : undefined;
-    if (given) setAddress(readAddress(given));
-    else void Linking.getInitialURL().then((url) => setAddress(readAddress(url)));
+    if (!launch) void Linking.getInitialURL().then((url) => setAddress(readAddress(url)));
     const { remove } = Linking.addEventListener('url', ({ url }) => setAddress(readAddress(url)));
     return remove;
   }, []);

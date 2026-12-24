@@ -23,4 +23,8 @@ export class Catch extends Component<CatchProps, { message: string | null }> {
 
 export const describe = (error: unknown): string => (error instanceof Error ? error.message : String(error));
 
-const styles = StyleSheet.create({ page: { flex: 1, justifyContent: 'center', padding: 24, backgroundColor: 'white' }, text: { fontSize: 16, color: 'black' } });
+// Değerler elle yazılı: hatayı veren token'ları okuyan sağlayıcının kendisi de olabilir.
+const styles = StyleSheet.create({
+  page: { flex: 1, justifyContent: 'center', padding: 24, backgroundColor: 'white' }, // token-dışı: sağlayıcı olmadan da çizilir
+  text: { fontSize: 16, color: 'black' }, // token-dışı: sağlayıcı olmadan da çizilir
+});

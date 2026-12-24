@@ -4,10 +4,13 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { planTour, type Hello, type Order, type Ready, type Stop } from '../tour/protocol.ts';
 import { Catch, describe } from './Catch.tsx';
 import { Stage } from './Stage.tsx';
-import { loadStories } from './stories.tsx';
+import { loadStories, Shown } from './stories.tsx';
 
 /** Hikâye yerleştikten sonra görseller açılsın ve giriş hareketi bitsin diye beklenen süre. */
 const settle = 600;
+/** Açılır açılmaz kendiliğinden oynayan sahneler bitince görüntülenir. En uzunu şehir kutlamasıdır: 2800 ms. */
+const scenes = ['celebration', 'day-done', 'passport-page--new-stamp'];
+const played = 3200;
 /** Kaydırılan sayfa bu kadar sonra durulmuştur. */
 const scrolled = 200;
 /** Bilgisayar yokken her hikâye bu kadar ekranda kalır. */
@@ -70,9 +73,9 @@ export function Tour({ query }: { query: TourQuery }) {
     return { ...now, ...place.current, errors, density: PixelRatio.get(), top, bottom };
   };
 
-  /** Bilgisayara söyler ve dediğini yapar: sayfayı kaydırır ya da sıradaki hikâyeye geçer. */
-  const follow = useEffectEvent(async (say: Hello | Ready) => {
-    let order = await tour.guide(say);
+  /** Bilgisayarın dediğini yapar: sayfayı kaydırır ya da sıradaki hikâyeye geçer. */
+  const follow = useEffectEvent(async (first: Order) => {
+    let order = first;
     while (stop && 'scroll' in order) {
       page.current?.scrollTo({ y: order.scroll, animated: false });
       await wait(scrolled);
@@ -83,35 +86,35 @@ export function Tour({ query }: { query: TourQuery }) {
     place.current = { height: 0, screen: 0, offset: 0 };
     setStop(order.go);
   });
-  const ready = useEffectEvent((now: Stop) => follow(report(now)));
+  const ready = useEffectEvent((now: Stop) => tour.guide(report(now)).then((order) => follow(order)));
 
-  useEffect(() => void follow({ stops: tour.stops, broken: tour.broken }), [tour]);
+  useEffect(() => void tour.guide({ stops: tour.stops, broken: tour.broken }).then((order) => follow(order)), [tour]);
   useEffect(() => {
     if (!stop) return;
     let left = false;
     void frame()
       .then(frame)
-      .then(() => wait(settle))
+      .then(() => wait(scenes.some((name) => stop.id.startsWith(name)) ? played : settle))
       .then(() => (left ? undefined : ready(stop)));
     return () => {
       left = true;
     };
   }, [stop]);
 
-  const Story = stop && tour.stories.get(stop.id);
-  if (!Story) return null;
+  const story = stop && tour.stories.get(stop.id);
+  if (!story) return null;
   return (
     <Catch key={`${stop.id} ${stop.theme}`} onError={note}>
       <Stage
         ref={page}
         id={stop.id}
         theme={stop.theme}
-        parameters={Story.parameters}
+        parameters={story.parameters}
         onLayout={({ nativeEvent }) => void (place.current.screen = nativeEvent.layout.height)}
         onContentSizeChange={(_, height) => void (place.current.height = height)}
         onScroll={({ nativeEvent }) => void (place.current.offset = nativeEvent.contentOffset.y)}
       >
-        <Story />
+        <Shown story={story} />
       </Stage>
     </Catch>
   );

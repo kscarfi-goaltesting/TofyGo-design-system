@@ -8,7 +8,7 @@ import { fontSources } from '@tofygo/art/native';
 import { useAddress, type Address } from './address.ts';
 import { Catch } from './Catch.tsx';
 import { Stage } from './Stage.tsx';
-import { loadStories } from './stories.tsx';
+import { loadStories, Shown } from './stories.tsx';
 import { Tour } from './Tour.tsx';
 
 /** Açılış bağlantı vermediyse Storybook gelir; tur ve tek hikâye onu hiç yüklemez. */
@@ -17,11 +17,11 @@ const Storybook = lazy(async () => ({ default: (await import('./storybook.tsx'))
 /** `tofygo://story?id=dialog--default&theme=dark`: tek hikâye, tam ekran. Dokunma denemesi bunu açar. */
 function OneStory({ id = '', theme = 'light' }: { id?: string; theme?: 'light' | 'dark' | 'auto' }) {
   const [stories] = useState(() => loadStories((file, error) => console.error(file, error)));
-  const Story = stories.get(id);
-  if (!Story) throw new Error(`Böyle bir hikâye yok: ${id}`);
+  const story = stories.get(id);
+  if (!story) throw new Error(`Böyle bir hikâye yok: ${id}`);
   return (
-    <Stage id={id} theme={theme} parameters={Story.parameters}>
-      <Story />
+    <Stage id={id} theme={theme} parameters={story.parameters}>
+      <Shown story={story} />
     </Stage>
   );
 }
