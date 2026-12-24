@@ -1,7 +1,9 @@
 import { fireEvent, userEvent } from '@testing-library/react-native';
 import type { ComponentProps } from 'react';
-import { View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 import { render } from '../../test/render.tsx';
+import { ActionBar } from '../ActionBar/ActionBar.tsx';
 import { Button } from '../Button/Button.tsx';
 import { SafeAreaScreen } from '../SafeAreaScreen/SafeAreaScreen.tsx';
 import { TextField } from '../TextField/TextField.tsx';
@@ -57,5 +59,27 @@ describe('KeyboardAwareForm', () => {
       </SafeAreaScreen>,
     );
     expect(getByTestId('form')).toHaveStyle({ marginHorizontal: -24, marginBottom: -24 });
+  });
+
+  it('ekranın bıraktığı güvenli payı alttaki butona geri verir, içeriğin altında ikinci kez bırakmaz', async () => {
+    const { getByTestId } = await render(
+      <SafeAreaInsetsContext value={{ top: 59, right: 0, bottom: 34, left: 0 }}>
+        <SafeAreaScreen>
+          <KeyboardAwareForm
+            footer={
+              <ActionBar testID="bar">
+                <Button>Save</Button>
+              </ActionBar>
+            }
+          >
+            <TextField label="Name" />
+          </KeyboardAwareForm>
+        </SafeAreaScreen>
+      </SafeAreaInsetsContext>,
+    );
+    expect(getByTestId('bar')).toHaveStyle({ paddingBottom: 34 });
+    expect(StyleSheet.flatten(getByTestId('scroll').props.contentContainerStyle)).toMatchObject({ paddingBottom: 24 });
+    // Klavye açıkken payın 24 pikselden fazlası klavyenin arkasındadır.
+    expect(getByTestId('sticky').props.offset).toEqual({ closed: 0, opened: 10 });
   });
 });

@@ -21,8 +21,9 @@ export function SafeAreaScreen({ children, tone, paw, scroll = false, footer, wi
   const left = useMemo(() => Object.fromEntries(screenEdges.map((edge) => [edge, edges.includes(edge) ? 0 : insets[edge]])) as unknown as EdgeInsets, [edges, insets]);
 
   const hasFooter = footer !== undefined && footer !== null && footer !== false;
-  const bottom = padding + (hasFooter ? 0 : kept.bottom);
-  const room = useMemo(() => ({ side: padding, bottom }), [padding, bottom]);
+  const safe = hasFooter ? 0 : kept.bottom;
+  const bottom = padding + safe;
+  const room = useMemo(() => ({ side: padding, bottom, safe }), [padding, bottom, safe]);
   const content = { flexGrow: 1, gap, paddingTop: padding, paddingHorizontal: padding, paddingBottom: bottom };
   const inside = [styles.content, { maxWidth: widths[width] + padding * 2 }];
 
