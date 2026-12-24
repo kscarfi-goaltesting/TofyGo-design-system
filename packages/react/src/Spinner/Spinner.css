@@ -21,6 +21,7 @@
 
 .tg-spinner:where([data-tone='inherit']) {
   --_full: currentcolor;
+  /* token-dışı: renk kabın yazısından gelir, oranı token'dır */
   --_empty: color-mix(in srgb, currentcolor calc(var(--tg-opacity-rest) * 100%), transparent);
 }
 

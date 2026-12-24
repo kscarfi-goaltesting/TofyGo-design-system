@@ -20,7 +20,9 @@ const { values: options, positionals: wanted } = parseArgs({
   options: { base: { type: 'string' }, native: { type: 'boolean' }, jobs: { type: 'string', default: '4' }, json: { type: 'string' }, 'self-test': { type: 'boolean' } },
 });
 const base = options.base ?? `http://127.0.0.1:${options.native ? 6007 : 6006}`;
-const widths = [320, 360, 390, 768, 1280];
+const widths = [320, 360, 390, 600, 840, 1280, 1920];
+const { components } = await import('./lib/components.ts');
+const audienceOf = (story: string) => components.find((c) => story.startsWith(`${c.id}--`))?.audience ?? [];
 
 interface StoryEntry { id: string; type: string; title: string; name: string }
 interface Problem { story: string; rule: string; where: string; detail: string }
@@ -173,7 +175,7 @@ async function work(browser: Browser, queue: StoryEntry[], problems: Problem[]) 
     let ignore: string[] = [];
     try {
       for (const theme of ['light', 'dark']) {
-        const failed = await show(page, story, { theme, motion: 'auto' });
+        const failed = await show(page, story, { theme, contrast: 'normal', audience: 'child', motion: 'auto' });
         if (failed) {
           add(theme, [{ rule: 'error', detail: failed.slice(0, 300) }]);
           break;
@@ -200,7 +202,16 @@ async function work(browser: Browser, queue: StoryEntry[], problems: Problem[]) 
           }
         }
       }
-      const failed = await show(page, story, { theme: 'light', motion: 'reduce' });
+      // Bütün durumları gösteren hikâye yüksek kontrastta ve öbür kitlede de denetlenir.
+      if (story.id.endsWith('--overview')) {
+        for (const theme of ['light', 'dark'])
+          if (!(await show(page, story, { theme, contrast: 'high', motion: 'auto' }))) add(`${theme}, yüksek kontrast`, await runAxe(page));
+        if (audienceOf(story.id).length === 2 && !(await show(page, story, { theme: 'light', contrast: 'normal', audience: 'adult' }))) {
+          add('yetişkin', await runAxe(page));
+          add('yetişkin', await page.evaluate(inspect, ['small-text', 'target', 'clipped', 'overflow']));
+        }
+      }
+      const failed = await show(page, story, { theme: 'light', contrast: 'normal', audience: 'child', motion: 'reduce' });
       if (!failed) add('azaltılmış hareket', await page.evaluate(inspect, ['motion']));
     } catch (error) {
       own.push({ story: story.id, rule: 'crash', where: '', detail: String(error).slice(0, 300) });

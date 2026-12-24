@@ -6,6 +6,6 @@
       "@tofygo/ui": ["../../packages/react-native/src/index.ts"]
     }
   },
-  "include": [".storybook", "../docs/src/**/*.stories.tsx"],
-  "exclude": ["../docs/src/**/*.web.stories.tsx"]
+  "include": [".storybook", "../docs/src/components/**/*.tsx"],
+  "exclude": ["../docs/src/**/*.web.*"]
 }

@@ -21,6 +21,14 @@
       },
       "$description": "Tam figür en az 96 px"
     },
+    "text-width": {
+      "$type": "dimension",
+      "$value": {
+        "value": 120,
+        "unit": "px"
+      },
+      "$description": "Cümle bundan dar kalacaksa Tofy'nin altına iner"
+    },
     "$type": "color",
     "fill": {
       "$value": "{surface.raised}",

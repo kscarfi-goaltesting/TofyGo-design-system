@@ -85,7 +85,7 @@ const Panel = memo(
       >
         <View style={[styles.row, { gap: token.gap, maxWidth: t.size.content.default }, !wide && styles.wrap]}>
           {tofy && moment && (kind === 'correct' || kind === 'not-yet') && <TofyStage motion={kind} size="sm" delay={moment.start} alt="" />}
-          <View style={styles.text}>
+          <View style={[styles.text, { minWidth: token.textWidth }]}>
             <View style={[styles.title, { gap: t.space.xs }]}>
               <Icon {...icons[kind]} size="md" />
               <Text style={[t.type.card.narrow, styles.shrink, { color: t.text.default }]}>{title ?? messages.FeedbackBar[kind]}</Text>
@@ -107,7 +107,7 @@ const styles = StyleSheet.create({
   closing: { pointerEvents: 'none' },
   row: { flexDirection: 'row', alignItems: 'center', alignSelf: 'center', width: '100%' },
   wrap: { flexWrap: 'wrap' },
-  text: { flexGrow: 1, flexShrink: 1, flexBasis: 0, minWidth: 120 },
+  text: { flexGrow: 1, flexShrink: 1, flexBasis: 0 },
   title: { flexDirection: 'row', alignItems: 'flex-start' },
   shrink: { flexShrink: 1 },
   line: { flexBasis: '100%' },

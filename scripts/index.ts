@@ -1,0 +1,47 @@
+// İki kütüphanenin index.ts dosyasını ve web'in styles.css dosyasını klasörlerden üretir. Elle yazılmaz.
+//   node scripts/index.ts           yazar
+//   node scripts/index.ts --check   güncel değilse hata verir
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { root } from './lib/components.ts';
+
+const note = 'scripts/index.ts yazar, elle değiştirme.';
+const heads = {
+  react: [`export { useTofy, useScope, useEffects, type TofyContextValue } from './TofyProvider/context.ts';`],
+  'react-native': [`export { useTofy, useTokens, useReducedMotion, useEffects, type TofyContextValue } from './TofyProvider/context.ts';`, `export { createStyles } from './internal/styles.ts';`],
+};
+/** Ortak parçaların stilleri bileşenlerden önce gelir. */
+const internals = ['base', 'press', 'mark', 'paw', 'art', 'field'];
+
+const folders = (pkg: string, file: (name: string) => string) =>
+  readdirSync(`${root}packages/${pkg}/src`, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory() && /^[A-Z]/.test(entry.name) && existsSync(`${root}packages/${pkg}/src/${entry.name}/${file(entry.name)}`))
+    .map((entry) => entry.name)
+    .sort();
+
+export function buildIndexes(): Record<string, string> {
+  const files: Record<string, string> = {};
+  for (const [pkg, head] of Object.entries(heads)) {
+    const names = folders(pkg, (name) => `${name}.tsx`);
+    files[`packages/${pkg}/src/index.ts`] = [`// ${note}`, ...head, ...names.map((name) => `export * from './${name}/${name}.tsx';`), ''].join('\n');
+  }
+  const shared = readdirSync(`${root}packages/react/src/internal`).filter((file) => file.endsWith('.css')).map((file) => file.slice(0, -4));
+  const rest = shared.filter((name) => !internals.includes(name)).sort();
+  const styles = folders('react', (name) => `${name}.css`);
+  files['packages/react/src/styles.css'] = [`/* ${note} */`, `@import '@tofygo/tokens/tokens.css';`, ...[...internals, ...rest].map((name) => `@import './internal/${name}.css';`), ...styles.map((name) => `@import './${name}/${name}.css';`), ''].join('\n');
+  return files;
+}
+
+/** Yalnızca değişen dosyayı yazar; Storybook boşuna yenilenmez. */
+export function writeIndexes(): string[] {
+  const changed = Object.entries(buildIndexes()).filter(([file, text]) => readFileSync(root + file, 'utf8') !== text);
+  for (const [file, text] of changed) writeFileSync(root + file, text);
+  return changed.map(([file]) => file);
+}
+
+if (import.meta.main) {
+  if (process.argv.includes('--check')) {
+    const stale = Object.entries(buildIndexes()).filter(([file, text]) => readFileSync(root + file, 'utf8') !== text);
+    if (stale.length) throw new Error(`Güncel değil: ${stale.map(([file]) => file).join(', ')}. node scripts/index.ts çalıştır.`);
+    console.log('Dizin dosyaları güncel.');
+  } else console.log(writeIndexes().join('\n') || 'Dizin dosyaları zaten güncel.');
+}

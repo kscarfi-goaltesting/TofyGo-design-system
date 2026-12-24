@@ -1,3 +1,4 @@
+/* scripts/index.ts yazar, elle değiştirme. */
 @import '@tofygo/tokens/tokens.css';
 @import './internal/base.css';
 @import './internal/press.css';
@@ -5,17 +6,17 @@
 @import './internal/paw.css';
 @import './internal/art.css';
 @import './internal/field.css';
-@import './Icon/Icon.css';
-@import './Heading/Heading.css';
-@import './Text/Text.css';
-@import './Stack/Stack.css';
-@import './Spinner/Spinner.css';
-@import './Button/Button.css';
-@import './IconButton/IconButton.css';
-@import './Card/Card.css';
-@import './Surface/Surface.css';
-@import './TofyStage/TofyStage.css';
-@import './AnswerOption/AnswerOption.css';
 @import './AnswerGroup/AnswerGroup.css';
+@import './AnswerOption/AnswerOption.css';
+@import './Button/Button.css';
+@import './Card/Card.css';
 @import './FeedbackBar/FeedbackBar.css';
+@import './Heading/Heading.css';
+@import './Icon/Icon.css';
+@import './IconButton/IconButton.css';
 @import './LessonProgress/LessonProgress.css';
+@import './Spinner/Spinner.css';
+@import './Stack/Stack.css';
+@import './Surface/Surface.css';
+@import './Text/Text.css';
+@import './TofyStage/TofyStage.css';

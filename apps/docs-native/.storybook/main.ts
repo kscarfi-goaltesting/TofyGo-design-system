@@ -1,5 +1,6 @@
 import { fileURLToPath } from 'node:url';
 import type { StorybookConfig } from '@storybook/react-native-web-vite';
+import directImports from '../../docs/.storybook/direct.ts';
 
 const here = (path: string) => fileURLToPath(new URL(path, import.meta.url));
 
@@ -17,6 +18,7 @@ const config: StorybookConfig = {
       // Native oynatıcının web karşılığı WASM'ı dışarıdaki bir sunucudan indirir. Burada kendi oynatıcımız çalışır.
       'lottie-react-native': here('./LottieView.tsx'),
     };
+    config.plugins = [directImports('react-native'), ...(config.plugins ?? [])];
     // Storybook'un kendisi ve hikâyeler iki ayrı klasördedir.
     config.server = { ...config.server, fs: { allow: [here('../../..')] } };
     return config;

@@ -8,9 +8,10 @@
 | C. Eksik genel bileşenler | 20 |
 | C. Yalnızca native | 4 |
 | D. TofyGo'ya özgü | 38 |
-| **Toplam** | **115** |
+| E. Ekranlar için eklediklerimiz | 5 |
+| **Toplam** | **120** |
 
-Web'de 111, native'de 114 bileşen var. Faz 1: 13, Faz 3: 68, Faz 4: 34.
+Web'de 116, native'de 119 bileşen var. Faz 1: 13, Faz 3: 72, Faz 4: 35.
 
 **Nasıl okunur**
 
@@ -41,6 +42,8 @@ Web'de 111, native'de 114 bileşen var. Faz 1: 13, Faz 3: 68, Faz 4: 34.
 | **SplitView** | 3 | `div`, container query | `View`, `onLayout` | Yetişkin | - | hover, focus, pressed | Yok | Liste ve ayrıntı. Dar kapta tek sütuna iner. |
 | **VisuallyHidden** | 3 | `span` | `Text`, görünmez | Çocuk, Yetişkin | - | - | Yok | Yalnızca ekran okuyucu metni. Taşma yaratmadığı 320 px'te test edilir. |
 | **SafeAreaScreen** | 3 | Yok | Güvenli alan boşlukları | Çocuk, Yetişkin | - | - | Yok | Çentik, alt çubuk ve yatay telefon payı. Ekranın dış kabı. |
+| **Surface** | 3 | `div`, container query | `View`, `onLayout` | Çocuk, Yetişkin | - | - | Yok | Markanın tek renkli büyük yüzeyi. Köşeden taşan dev pati izi yüzeyde bir tane olur, metnin altına gelmez. Koyu tonların içi kendiliğinden koyu moda geçer. |
+| **Logo** | 3 | SVG | `react-native-svg` | Çocuk, Yetişkin | sm, md, lg | - | Yok | Dosyadan gelir; rengi, oranı ve yazısı değişmez. Koyu zemine uygun olanı tema seçer. |
 
 ## Eylem
 
@@ -82,6 +85,7 @@ Web'de 111, native'de 114 bileşen var. Faz 1: 13, Faz 3: 68, Faz 4: 34.
 | **LanguageSwitch** | 3 | SegmentedControl ya da Select | SegmentedControl ya da Sheet | Yetişkin | sm, md, lg | hover, focus, pressed, disabled, selected, open | SegmentedControl gibi | Dil adı kendi dilinde yazılır, bayrak kullanılmaz. |
 | **ThemeSwitch** | 3 | SegmentedControl | SegmentedControl | Yetişkin | sm, md, lg | hover, focus, pressed, disabled, selected | SegmentedControl gibi | Açık, koyu, otomatik. Çocukta ayarların içinde, ParentGate arkasında. |
 | **KeyboardAwareForm** | 3 | Yok | `react-native-keyboard-controller` + kaydırma | Çocuk, Yetişkin | - | - | Klavyeyi izler | Odaktaki alan ve ana buton klavyenin altında kalmaz. |
+| **NumberPad** | 3 | `button` ızgarası | `Pressable` ızgarası | Çocuk, Yetişkin | md, lg | hover, focus, pressed, filled, disabled | Basış 100 ms | Büyük rakam tuşları ve yazılan sayı. ParentGate bunu kullanır. Klavyeden rakam da yazılır. |
 
 ## Gezinme
 
@@ -95,6 +99,7 @@ Web'de 111, native'de 114 bileşen var. Faz 1: 13, Faz 3: 68, Faz 4: 34.
 | **Stepper** | 3 | `ol` | `View` | Çocuk, Yetişkin | md, lg | current, done | Biten adım `settle` 240 ms | Kurulum adımları. Soru ilerlemesi için LessonProgress kullanılır. |
 | **SkipLink** | 3 | `a` | Yok | Çocuk, Yetişkin | - | focus | Yok | Yalnızca web. Klavyeyle ilk durak. |
 | **SideNavigation** | 3 | `nav` | `View` | Çocuk, Yetişkin | md, lg | hover, focus, pressed, selected, collapsed | Açılma `flow` 280 ms | iPad ve masaüstü. NavigationBar ile aynı öğe listesini kullanır. |
+| **ActionBar** | 3 | `div` | `View`, güvenli alan payı | Çocuk, Yetişkin | - | - | Yok | Ekranın altındaki tek ana iş. Yanında en fazla bir ikincil buton durur. |
 
 ## Açılır katman
 
@@ -172,6 +177,7 @@ Web'de 111, native'de 114 bileşen var. Faz 1: 13, Faz 3: 68, Faz 4: 34.
 | **CityWindow** | 4 | `button` + SVG maske | `Pressable` + SVG maske | Çocuk | lg, xl | hover, focus, pressed | Parmağın içine girilir, 3000 ms, dokununca biter | 480 px altında düz pati kullanılır: dik telefonda şehirler görünmez, yerine `gecis` oynar. Soldan sağa sabah, öğle, öğleden sonra, akşam. |
 | **VisitedDays** | 4 | `ol` | `View` | Çocuk, Yetişkin | md, lg | visited, empty, today | Yeni iz `settle` 240 ms | Pazartesiden pazara yedi iz. Toplam gün sayılır, zincir değil. Gelinmeyen gün boş kalır, adlandırılmaz. |
 | **InkCounter** | 4 | `span`, canlı bölge | `Text` | Çocuk, Yetişkin | sm, md, lg | increasing | Damla `lift` + `settle` | Yalnızca artar. Sayı değişimi bir kez duyurulur. |
+| **TaskStars** | 4 | SVG, rol img | `react-native-svg` | Çocuk, Yetişkin | sm, md, lg | 1-4 yıldız | Görev biterken yıldızlar 110 ms arayla `settle` ile oturur | Görevin yıldızları. Boş yıldız açık liladır, eksik diye adlandırılmaz. |
 
 ## Tofy
 

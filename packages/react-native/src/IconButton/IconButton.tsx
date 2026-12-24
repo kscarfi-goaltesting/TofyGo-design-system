@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native';
 import { useMessages, type IconButtonProps as CoreIconButtonProps } from '@tofygo/core';
-import { buttonColors } from '../Button/Button.tsx';
+import { buttonColors } from '../Button/colors.ts';
 import { Icon } from '../Icon/Icon.tsx';
 import { Spinner } from '../Spinner/Spinner.tsx';
 import { useTokens } from '../TofyProvider/context.ts';

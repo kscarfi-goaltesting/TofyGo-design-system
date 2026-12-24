@@ -1,7 +1,6 @@
 import { StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { useMessages, type ButtonProps as CoreButtonProps, type ButtonVariant } from '@tofygo/core';
-import type { Tokens } from '@tofygo/tokens/native';
+import { useMessages, type ButtonProps as CoreButtonProps } from '@tofygo/core';
 import { Icon } from '../Icon/Icon.tsx';
 import { Spinner } from '../Spinner/Spinner.tsx';
 import { useTokens } from '../TofyProvider/context.ts';
@@ -10,11 +9,9 @@ import { InkContext } from '../internal/ink.ts';
 import { animate, fade as fadeIn, transition } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { PressBox } from '../internal/press.tsx';
+import { buttonColors } from './colors.ts';
 
 export interface ButtonProps extends CoreButtonProps, NativeProps {}
-
-/** Görünümün renkleri. IconButton da bunu okur. */
-export const buttonColors = (t: Tokens, variant: ButtonVariant): { fill: string; pressed: string; text: string } => (variant === 'quiet' ? { fill: 'transparent', pressed: t.button.quiet.pressed, text: t.button.quiet.text } : t.button[variant]);
 
 export function Button({ children, onPress, variant = 'primary', size, icon, iconPosition = 'start', loading, loadingLabel, disabled, fullWidth, accessibilityLabel, testID, style, ref }: ButtonProps) {
   const messages = useMessages();

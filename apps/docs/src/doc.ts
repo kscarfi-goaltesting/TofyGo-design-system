@@ -1,0 +1,36 @@
+import type { ReactNode } from 'react';
+
+/**
+ * Bir bileşenin belgesi. Yalnızca veridir: aynı dosya Storybook sayfasını, kitabı, llms.txt'yi ve MCP sunucusunu besler.
+ * Metin Türkçe, düz ve kısadır (cümle en çok 22 kelime). Ekrandaki örnek cümleler İngilizcedir.
+ */
+export interface ComponentDoc {
+  /** Tek cümle: ne işe yarar. */
+  summary: string;
+  /** Ne zaman kullanılır. İki ile dört madde. */
+  when: string[];
+  /** Ne zaman kullanılmaz ve yerine ne kullanılır. `use` bir bileşen adıdır. */
+  whenNot: { text: string; use?: string }[];
+  /** Numaralı parça çizimi. `story` verilmezse ilk hikâye çizilir. `selector` web'deki sınıftır. */
+  anatomy: { story?: string; parts: { name: string; selector: string; text: string }[] };
+  /** En az üç çift. Örnekleri `X.rules.tsx` içinde aynı `id` ile çizilir. */
+  rules: { id: string; do: string; dont: string; why: string }[];
+  /** Dar kap, uzun metin, boş hâl, sonuç hâli gibi durumlarda ne olur. */
+  behavior: { topic: string; text: string }[];
+  /** Hareketler. Kıpırdamayan bileşende boş dizi. `story` hareketi gösteren hikâyedir. `tokens` token adıdır: `motion.press-in`. */
+  motion: { story?: string; moments: { when: string; what: string; tokens: string[] }[] };
+  /** Metin kuralları. Örneklerden `good` olan ekranda yazılır, `bad` olan yazılmaz. */
+  writing: { rules: string[]; examples: { audience: 'child' | 'adult'; good: string; bad: string }[] };
+  accessibility: {
+    /** Klavyeyle çalışmayan bileşende boş dizi. */
+    keyboard: { keys: string; does: string }[];
+    /** Ekran okuyucunun söylediği cümle, olduğu gibi. */
+    says: string[];
+    notes?: string[];
+  };
+  /** Yakın bileşenler. */
+  related: string[];
+}
+
+/** Doğru ve yanlış örneklerin çizimi. Anahtar, belgedeki kuralın `id` değeridir. */
+export type RuleExamples = Record<string, { do: ReactNode; dont: ReactNode }>;

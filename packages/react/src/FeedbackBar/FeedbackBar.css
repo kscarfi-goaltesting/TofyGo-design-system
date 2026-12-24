@@ -51,7 +51,7 @@
 
 .tg-feedback-bar__text {
   flex: 1 1 0%;
-  min-inline-size: min(100%, 10ch);
+  min-inline-size: min(100%, var(--tg-feedback-bar-text-width));
 }
 
 .tg-feedback-bar__title {

@@ -20,6 +20,10 @@ const brief = {
   'C-native': names(nativeOnly),
   D: dTable.flatMap((l) => names(l.split('|')[2])),
 };
+// E: görev dosyasında adı geçmeyen, ekranlar kurulurken gereken parçalar. Gerekçesi satırındadır.
+const extra = components.filter((c) => c.list === 'E');
+const lists = [...Object.keys(brief), 'E'];
+for (const c of components) if (!lists.includes(c.list)) problems.push(`${c.name}: "${c.list}" diye bir liste yok`);
 for (const [list, wanted] of Object.entries(brief)) {
   const have = components.filter((c) => c.list === list).map((c) => c.name);
   for (const n of wanted) if (!have.includes(n)) problems.push(`${list}: ${n} matriste yok`);
@@ -59,6 +63,7 @@ const md = `# Bileşen matrisi
 | C. Eksik genel bileşenler | ${brief.C.length} |
 | C. Yalnızca native | ${brief['C-native'].length} |
 | D. TofyGo'ya özgü | ${brief.D.length} |
+| E. Ekranlar için eklediklerimiz | ${extra.length} |
 | **Toplam** | **${components.length}** |
 
 Web'de ${count((c) => c.web)}, native'de ${count((c) => c.native)} bileşen var. ${phases.map((p) => `Faz ${p}: ${count((c) => c.phase === p)}`).join(', ')}.
@@ -94,4 +99,4 @@ if (problems.length) {
   console.error(problems.join('\n'));
   process.exit(1);
 }
-console.log(`${components.length} bileşen görev dosyasıyla birebir. Web ${count((c) => c.web)}, native ${count((c) => c.native)}.`);
+console.log(`${components.length - extra.length} bileşen görev dosyasıyla birebir, ${extra.length} ek. Web ${count((c) => c.web)}, native ${count((c) => c.native)}.`);
