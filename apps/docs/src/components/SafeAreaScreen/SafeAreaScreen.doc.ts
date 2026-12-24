@@ -1,0 +1,44 @@
+import type { ComponentDoc } from '../../doc.ts';
+
+export default {
+  summary: 'iOS ve Android ekranının dış kabı: zemin rengi, güvenli alan payı ve kenar boşluğu.',
+  when: ['Her native ekranın en dışında bir kez.', 'Zemin çentiğin altına kadar uzanmalı, içerik uzanmamalıdır.', 'Altta sabit bir menü ya da ana buton duracaktır.'],
+  whenNot: [
+    { text: 'Ekranın içindeki renkli bölüm için', use: 'Surface' },
+    { text: 'Tek bir kart için', use: 'Card' },
+    { text: 'Web’de. Orada kök düzen CSS ile kurulur ve bu bileşen yoktur' },
+  ],
+  anatomy: {
+    story: 'Overview',
+    parts: [
+      { name: 'İçerik', selector: '[role=heading]', text: 'Çentiğin altından başlar, kenardan 24 piksel içeridedir.' },
+      { name: 'Alt parça', selector: '[role=tablist]', text: '`footer` ile verilir, ekranın kenarına kadar uzanır.' },
+    ],
+  },
+  rules: [
+    { id: 'one-screen', do: 'Ekranda tek dış kap var.', dont: 'Kabın içinde ikinci bir kap.', why: 'İkinci kap kenar boşluğunu bir daha bırakır ve içerik daralır.' },
+    { id: 'color-to-the-edge', do: 'Renk ekranın kenarına kadar uzanıyor.', dont: 'Renk ekranın içinde bir kutu.', why: 'Markanın yüzeyi tek renk ve büyüktür. Kutuya girince sıradan bir kart olur.' },
+    { id: 'one-paw', do: 'Ekranda tek büyük pati izi.', dont: 'Ekranda ve içindeki yüzeyde iki iz.', why: 'İki iz birbirini bastırır ve içerikten dikkat çalar.' },
+  ],
+  behavior: [
+    { topic: 'Güvenli alan', text: 'Çentik, alt çubuk ve yatay telefonun yan payı bırakılır. `edges` ile kenar seçilir.' },
+    { topic: 'Pay bir kez bırakılır', text: 'İçerideki bileşenler bırakılmış payı sıfır görür. Bırakılmayan kenarı kendileri öğrenir.' },
+    { topic: 'Alt parça', text: '`footer` ekranın kenarına kadar uzanır ve güvenli payını kendi bırakır. `NavigationBar` bunu yapar.' },
+    { topic: 'Kaydırma', text: '`scroll` verilince içerik kayar, alt parça yerinde durur. İçeride `KeyboardAwareForm` varsa verilmez.' },
+    { topic: 'Tablet', text: 'İçerik 680 pikselde durur ve ortalanır. Zemin ve pati izi ekranı doldurur.' },
+  ],
+  motion: { moments: [] },
+  writing: {
+    rules: ['Bu bileşenin kendi yazısı yoktur.', 'Ekranın adı içindeki `PageHeader` ile verilir.'],
+    examples: [
+      { audience: 'child', good: 'My passport', bad: 'Passport screen' },
+      { audience: 'adult', good: 'Class 4B', bad: 'Class details screen' },
+    ],
+  },
+  accessibility: {
+    keyboard: [],
+    says: ['My passport, heading'],
+    notes: ['Dev pati izi süstür, okunmaz.', 'İçerik önce, alt parça sonra okunur.', 'Uygulamanın kökünde `SafeAreaProvider` olmalıdır. Yoksa pay sıfır sayılır.'],
+  },
+  related: ['Surface', 'PageHeader', 'NavigationBar', 'KeyboardAwareForm'],
+} satisfies ComponentDoc;

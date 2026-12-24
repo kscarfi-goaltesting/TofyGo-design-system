@@ -1,0 +1,28 @@
+{
+  "$description": "SafeAreaScreen: ekranın dış kabı. Yalnızca native",
+  "safe-area-screen": {
+    "padding": {
+      "$type": "dimension",
+      "$value": "{space.md}",
+      "$description": "Güvenli paya eklenen kenar boşluğu"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.md}",
+      "$description": "Ekranın bölümleri arası"
+    },
+    "width": {
+      "$type": "dimension",
+      "$value": "{size.content.default}",
+      "$description": "Tablette içeriğin en çok genişliği"
+    },
+    "room": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$description": "Kendi kayan kutunun kenarında odak halkasına ve satırın basılı tonuna kalan yer"
+    }
+  }
+}
