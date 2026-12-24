@@ -2,6 +2,18 @@
 
 Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
+## Son tur (24 Aralık, akşam)
+
+**Kutlamadaki buton kapalı gibi duruyordu.** Sistemi hiç görmemiş denekçi söyledi, ölçünce hak verdim: Passport zemininde ana butonun zemine kontrastı 2,11 idi. Kendi sınırımız 3. Kontrast listesi bu çifti hiç ölçmüyordu, o yüzden derleme durmadı. Ana dolgu bu yüzeyde zeminin tersine geçti, iki yeni çift listeye girdi. Kural: yüzey rengi değişiyorsa butonun zemine kontrastı da ölçülür.
+
+**Telefon kapakları yetişkin yazı boyuyla çekilmişti.** Görsel betiği hikâyeden hikâyeye geçerken yalnızca temayı yeniliyordu. Yetişkin bir çizimden sonra gelen kapaklarda yazı bir boy küçük kaldı. Artık dört ayar da her geçişte baştan yazılır.
+
+**Adım başlığı üç sütuna bölünmüştü.** Kurulum sayfasında "Uygulamayı `Root` ile açın" başlığı esnek kutuydu, içindeki kod ayrı sütuna düştü ve 320 px'te sayfa yana taştı. Sayfaya 1280 px'te bakıp geçmiştim, taşmayı GitHub'daki kitap denetimi buldu. Başlığın metni artık tek parçadır.
+
+**Akış değişti, deneme eskisini bekledi.** İpucu ikinci yanlışa alınınca kabul yürüyüşü ve telefondaki dokunma senaryosu eski sözü aradı, ikisi de düştü. Kural: bir ekranın akışı değişince önce `scripts/acceptance.ts` ve `apps/mobile/touch/` aranır.
+
+**Deneme kendi kaydırdığı sayfayı ölçtü.** Yatay telefonda "çubuk şıkkı örtüyor" diye düşen adımın önünde odak gezdiriliyordu; sayfayı kaydıran oydu. Ölçüm basışın hemen ardına alındı.
+
 ## Sistemi hiç görmemiş geliştirici (24 Aralık)
 
 Kitaptan başka bir şey okumayan bir geliştirici yerine geçen ajan, web'de ve telefonda birer soru ekranı kurdu. Ekranlar çalıştı, ama yolda yanlış ve eksik yerler buldu. Bu ajan bir insan değildir; insanla deneme yapılmadı.

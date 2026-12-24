@@ -2776,6 +2776,7 @@ Also takes: testID, className, id, ref, style.
 
 - Dar kap: İz kısa kenara göre ölçülür. Dar telefonda da en az iki parmağı görünür.
 - Koyu ve açık yüzey: `passport` ve `night` içindeki her bileşen koyu moda, `street-light` içindeki açık moda geçer.
+- Passport üstünde ana buton: Zeminin tersine, beyaza yakın bir renge geçer. Lila buton mor zeminde kapalı gibi durur, zemine kontrastı 2,11 kalırdı.
 - İç içe: En yakın yüzey kazanır. Koyu yüzeyin içindeki açık yüzey yine açıktır.
 - Aynı tonun içinde: Kart görünmezdi, yalnızca girintisi kalırdı. Bu yüzden zemini, köşesi, iç boşluğu ve izi çizilmez. Araya Card girerse kart yine çizilir.
 - Tam ekran: `fill` bulunduğu alanı doldurur. Tam ekranda köşe yuvarlanmaz, kart gibi durunca `rounded` verilir.
@@ -17309,6 +17310,7 @@ function Scene({ tone, title, text, action, children }: { tone: 'dusk' | 'night'
 - fill.info.default: light #8350da, dark #b596e9, light-high #633da4, dark-high #d7cbf7. CSS var(--tg-fill-info-default), native t.fill.info.default. Bilgi etiketi
 - fill.info.subtle: light #e3ddfc, dark #4a3175, light-high #e3ddfc, dark-high #4a3175. CSS var(--tg-fill-info-subtle), native t.fill.info.subtle. Bilgi ikonunun yuvarlağı ve sakin etiket
 - fill.inverse.default: light #3a2462, dark #f7f5ff, light-high #3a2462, dark-high #f7f5ff. CSS var(--tg-fill-inverse-default), native t.fill.inverse.default. Zeminin tersi olan etiket
+- fill.inverse.pressed: light #2f1d52, dark #e3ddfc, light-high #2f1d52, dark-high #e3ddfc. CSS var(--tg-fill-inverse-pressed), native t.fill.inverse.pressed. Basılan ters dolgu
 - fill.knob: light #ffffff, dark #f7f5ff, light-high #ffffff, dark-high #f7f5ff. CSS var(--tg-fill-knob), native t.fill.knob. Anahtar ve sürgü topuzu
 - fill.neutral.default: light #efe8fb, dark #4a3175, light-high #efe8fb, dark-high #4a3175. CSS var(--tg-fill-neutral-default), native t.fill.neutral.default. Etiket, çip, ikon butonu zemini
 - fill.neutral.pressed: light #e3ddfc, dark #5b4386, light-high #e3ddfc, dark-high #5b4386. CSS var(--tg-fill-neutral-pressed), native t.fill.neutral.pressed. Basılı satır, gün ve sekme
