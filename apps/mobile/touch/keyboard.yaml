@@ -1,0 +1,11 @@
+appId: com.tofygo.designsystem
+name: Klavye açılınca odaktaki alan ve alttaki buton üstünde kalır
+---
+- runFlow:
+    file: common/open.yaml
+    env:
+      STORY: keyboard-aware-form--overview
+- tapOn: Teacher.*
+- inputText: Ada
+- assertVisible: Create class
+- takeScreenshot: klavye

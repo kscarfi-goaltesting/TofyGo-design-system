@@ -1,6 +1,16 @@
 appId: com.tofygo.designsystem
-name: Storybook listesi açılır
+name: Storybook listesi açılır, aranan hikâye gelir
 ---
 - launchApp
-- waitForAnimationToEnd
-- takeScreenshot: storybook-1
+# İlk açılışta 120 bileşenin hikâyesi yüklenir.
+- extendedWaitUntil:
+    visible: Open story list.*
+    timeout: 60000
+- takeScreenshot: storybook-1-ilk
+- tapOn: Open story list.*
+- tapOn: Find components
+- inputText: sheet
+- takeScreenshot: storybook-2-liste
+- tapOn: Sheet, .*
+- assertVisible: New words
+- takeScreenshot: storybook-3-hikaye

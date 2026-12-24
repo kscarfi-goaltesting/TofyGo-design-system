@@ -7,6 +7,8 @@ import type { StoryParameters } from './stories.tsx';
 
 /** Önizlemenin kenar boşluğu, web'deki native önizlemesiyle aynı. */
 const margin = 24;
+/** Kendisi ekran olan bileşenler: güvenli payı da kaydırması da kendindedir, hikâye ekranın tamamıdır. */
+const screens = ['safe-area-screen', 'pull-to-refresh', 'keyboard-aware-form'];
 
 export interface StageProps extends Pick<ScrollViewProps, 'onLayout' | 'onContentSizeChange' | 'onScroll'> {
   /** Kitlesi matristen okunan bileşen: `text-field` ya da `text-field--default`. */
@@ -18,16 +20,16 @@ export interface StageProps extends Pick<ScrollViewProps, 'onLayout' | 'onConten
 }
 
 /** Hikâyenin ekranı: sağlayıcı, güvenli alan ve kaydırma. Storybook da tur da bunu kullanır. */
-export function Stage({ id, theme, parameters: { audience, bleed = false, native = false }, children, ref, ...scroll }: StageProps) {
+export function Stage({ id, theme, parameters: { audience, bleed = false }, children, ref, ...scroll }: StageProps) {
   const { top, bottom } = useSafeAreaInsets();
   const device = useColorScheme();
   const dark = (theme === 'auto' ? device : theme) === 'dark';
-  const whole = bleed && native;
-  const space = bleed ? { paddingTop: top } : { padding: margin, paddingTop: top + margin, paddingBottom: bottom + margin };
+  const whole = screens.some((name) => id.startsWith(name));
+  const page = whole ? { flex: 1 } : bleed ? { flexGrow: 1, paddingTop: top } : { padding: margin, paddingTop: top + margin, paddingBottom: bottom + margin };
   return (
     <TofyProvider theme={theme} audience={audience ?? audienceFor(id, 'child')} contrast="auto" motion="auto" locale="en">
       <StatusBar barStyle={dark ? 'light-content' : 'dark-content'} />
-      <ScrollView ref={ref} scrollEnabled={!whole} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerStyle={whole ? { flex: 1 } : { flexGrow: 1, ...space }} {...scroll}>
+      <ScrollView ref={ref} scrollEnabled={!whole} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerStyle={page} {...scroll}>
         {children}
       </ScrollView>
     </TofyProvider>

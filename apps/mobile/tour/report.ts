@@ -26,8 +26,9 @@ const trees = Object.assign({}, ...parts.map((part) => part.trees)) as Part['tre
 const stories = resolve(import.meta.dirname, '../../docs/src/components');
 const groups = new Map(
   globSync('*/*.stories.tsx', { cwd: stories }).map((name) => {
-    const text = readFileSync(join(stories, name), 'utf8');
-    return [/\bid: '([^']+)'/.exec(text)?.[1], /\btitle: '[^/']+\/([^/']+)\//.exec(text)?.[1]] as const;
+    // Örnek verinin de `id` alanı olur: başlıkla yan yana duran, hikâyeninkidir.
+    const [, id, group] = /\bid: '([^']+)',\s+title: '[^/']+\/([^/']+)\//.exec(readFileSync(join(stories, name), 'utf8')) ?? [];
+    return [id, group] as const;
   }),
 );
 const groupOf = ({ id }: Result) => groups.get(id.split('--')[0]) ?? 'Diğer';

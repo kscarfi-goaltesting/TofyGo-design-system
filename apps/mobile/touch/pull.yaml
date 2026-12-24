@@ -1,0 +1,21 @@
+appId: com.tofygo.designsystem
+name: PullToRefresh çekince ve butonla yeniler
+---
+- runFlow:
+    file: common/open.yaml
+    env:
+      STORY: pull-to-refresh--default
+- swipe:
+    from: Ada.*
+    direction: DOWN
+    duration: 600
+- takeScreenshot: cekme
+- extendedWaitUntil:
+    visible: Up to date
+    timeout: 10000
+- tapOn: Refresh
+- assertNotVisible: Up to date
+- extendedWaitUntil:
+    visible: Up to date
+    timeout: 10000
+- takeScreenshot: cekme-bitti

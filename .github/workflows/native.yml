@@ -123,7 +123,7 @@ jobs:
           set -o pipefail
           xcodebuild -workspace TofyGo.xcworkspace -scheme TofyGo -configuration Release \
             -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath derleme \
-            ARCHS=arm64 CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO | xcbeautify --renderer github-actions
+            ARCHS="$(uname -m)" CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO | xcbeautify --renderer github-actions
           ditto -c -k --keepParent derleme/Build/Products/Release-iphonesimulator/TofyGo.app TofyGo.zip
       - uses: actions/upload-artifact@v7
         with:

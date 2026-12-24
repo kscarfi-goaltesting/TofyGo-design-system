@@ -44,11 +44,9 @@ function parse(xml: string): Element {
   return root;
 }
 
-const words = ({ attributes, children }: Element): string[] => {
-  const own = attributes['content-desc'] || attributes['text'];
-  // İçindeki dokunulan öğe kendi başına okunur, adı üsttekine geçmez.
-  return own ? [own] : children.filter((child) => child.attributes['clickable'] !== 'true').flatMap(words);
-};
+/** İçindeki yazılar. Dokunulan öğe kendi başına okunur, adı üsttekine geçmez. */
+const wordsIn = ({ children }: Element): string[] =>
+  children.filter(({ attributes }) => attributes['clickable'] !== 'true').flatMap((child) => child.attributes['content-desc'] || child.attributes['text'] || wordsIn(child));
 
 /** Uygulamanın dokunulan bütün öğeleri. */
 export function touchable(xml: string): Node[] {
@@ -57,7 +55,7 @@ export function touchable(xml: string): Node[] {
     const { attributes, children } = element;
     if (attributes['clickable'] === 'true' && attributes['package'] === 'com.tofygo.designsystem') {
       const label = attributes['content-desc'] ?? '';
-      const text = attributes['text'] || children.flatMap(words).join(' ');
+      const text = attributes['text'] || wordsIn(element).join(' ');
       found.push({
         role: (attributes['class'] ?? '').replace(/^android\.(widget|view)\./, ''),
         name: label || text,

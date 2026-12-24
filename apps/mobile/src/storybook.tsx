@@ -3,7 +3,7 @@ import { start } from '@storybook/react-native';
 import * as native from '@storybook/react-native/preview';
 import { kebab } from '../../docs/src/kebab.ts';
 import { Stage } from './Stage.tsx';
-import { files, open, type StoryParameters } from './stories.tsx';
+import { files, type StoryParameters } from './stories.tsx';
 
 /**
  * Cihazdaki Storybook listeyi başlıktan kurar, deposu ise `meta.id` alanını okur; ikisi ayrışınca hikâye bulunmaz.
@@ -11,7 +11,7 @@ import { files, open, type StoryParameters } from './stories.tsx';
  */
 const listed = Object.assign(
   (file: string) => {
-    const { default: meta, ...stories } = open(file);
+    const { default: meta, ...stories } = files(file);
     return { ...stories, default: { ...meta, id: undefined } };
   },
   { keys: files.keys },

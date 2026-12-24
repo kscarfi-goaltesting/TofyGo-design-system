@@ -1,0 +1,20 @@
+# Kaydırınca gelen işler okuyucudan gizlidir, görüntüden bakılır. Aynı işler üç noktadaki menüde durur.
+appId: com.tofygo.designsystem
+name: SwipeActions satırı kayar, menüsü açılır
+---
+- runFlow:
+    file: common/open.yaml
+    env:
+      STORY: swipe-actions--default
+- swipe:
+    from: Deniz.*
+    direction: LEFT
+    duration: 300
+- waitForAnimationToEnd
+- takeScreenshot: kaydirma-acik
+- tapOn: Deniz.*
+- tapOn: Actions for Deniz
+- assertVisible: Print
+- takeScreenshot: kaydirma-menu
+- tapOn: Print
+- assertNotVisible: Print
