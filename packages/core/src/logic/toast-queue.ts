@@ -27,7 +27,7 @@ export interface ToastShowOptions {
   /** Aynı kimlikle gelen haber eskisinin yerine geçer. */
   id?: string | undefined;
   duration?: number | null | undefined;
-  /** Haberin içinde eylem varsa daha uzun kalır. */
+  /** İçinde iş olan haber daha uzun kalır. Verilmezse haberin kendi `action` alanına bakılır. */
   hasAction?: boolean | undefined;
 }
 
@@ -43,6 +43,8 @@ export interface ToastQueue<T> extends Pick<Store<ToastQueueState<T>>, 'get' | '
 
 /** Devam ederken kalan en kısa süre. Parmağını çeken çocuk haberi yine okuyabilir. */
 const MIN_LEFT = 2000;
+
+const carriesAction = (content: unknown) => Boolean(content && typeof content === 'object' && 'action' in content && content.action);
 
 /** Yeni sıra açar. Aynı anda tek haber görünür, öbürleri bekler. */
 export function createToastQueue<T>(options: { clock?: Clock | undefined } = {}): ToastQueue<T> {
@@ -82,7 +84,7 @@ export function createToastQueue<T>(options: { clock?: Clock | undefined } = {})
   return {
     get: store.get,
     subscribe: store.subscribe,
-    show(content, { id, duration, hasAction = false } = {}) {
+    show(content, { id, duration, hasAction = carriesAction(content) } = {}) {
       count += 1;
       const entry: ToastEntry<T> = {
         id: id ?? `toast-${count}`,
