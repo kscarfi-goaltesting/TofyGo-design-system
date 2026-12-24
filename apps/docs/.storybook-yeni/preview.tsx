@@ -1,5 +1,6 @@
 import type { Preview } from '@storybook/react-vite';
 import { TofyProvider } from '@tofygo/react';
+import { audienceFor } from '../src/audience.ts';
 import { DocContainer } from '../src/doc/scope.tsx';
 import { ComponentPage } from '../src/doc/page.tsx';
 import { Phone } from '../src/doc/stage.tsx';
@@ -77,7 +78,7 @@ const preview: Preview = {
   decorators: [
     (Story, { id, globals, parameters }) => {
       applyToPage(globals);
-      const audience = parameters.audience ?? globals.audience;
+      const audience = parameters.audience ?? audienceFor(id, globals.audience);
       if (globals.platform === 'native' && parameters.platforms !== 'web')
         return (
           <TofyProvider theme={globals.theme} audience="adult" contrast={globals.contrast}>

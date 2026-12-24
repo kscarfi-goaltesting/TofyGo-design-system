@@ -1,3 +1,4 @@
+import { kebab } from '../kebab.ts';
 import { use } from 'react';
 import type { ComponentApi } from '../../../../scripts/lib/api.ts';
 import type { ComponentDoc, RuleExamples } from '../doc.ts';
@@ -41,7 +42,6 @@ export interface ComponentData {
 }
 export type MatrixRow = (typeof matrix.components)[number];
 export const rows = matrix.components;
-export const kebab = (name: string) => name.replace(/(?<=[a-z])(?=[A-Z])/g, '-').toLowerCase();
 
 let tokens: Promise<TokenMeta[]> | undefined;
 export const loadTokens = () => (tokens ??= import('@tofygo/tokens/meta.json').then((m) => m.default as unknown as TokenMeta[]));
@@ -64,3 +64,5 @@ function loadComponent(name: string): Promise<ComponentData | null> {
 
 export const useComponentData = (name: string) => use(loadComponent(name));
 export const useTokenMeta = () => use(loadTokens());
+
+export { kebab };

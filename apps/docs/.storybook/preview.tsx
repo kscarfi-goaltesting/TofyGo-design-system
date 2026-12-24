@@ -1,5 +1,6 @@
 import type { Preview } from '@storybook/react-vite';
 import { TofyProvider } from '@tofygo/react';
+import { audienceFor } from '../src/audience.ts';
 import '@tofygo/art/fonts.css';
 import '@tofygo/react/styles.css';
 import './preview.css';
@@ -34,8 +35,8 @@ const preview: Preview = {
     a11y: { test: 'error' },
   },
   decorators: [
-    (Story, { globals, parameters }) => (
-      <TofyProvider theme={globals.theme} audience={parameters.audience ?? globals.audience} contrast={globals.contrast} motion={globals.motion} locale={globals.locale}>
+    (Story, { id, globals, parameters }) => (
+      <TofyProvider theme={globals.theme} audience={parameters.audience ?? audienceFor(id, globals.audience)} contrast={globals.contrast} motion={globals.motion} locale={globals.locale}>
         {parameters.bleed ? (
           <Story />
         ) : (
