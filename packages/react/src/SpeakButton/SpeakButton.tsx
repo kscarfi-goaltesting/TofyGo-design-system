@@ -10,6 +10,7 @@ import { useDisabled } from '../internal/disabled.ts';
 import { useLevel } from '../internal/level.ts';
 import { usePress } from '../internal/press.ts';
 import { useReducedMotion } from '../internal/reduced-motion.ts';
+import { withWord } from '../internal/spoken.tsx';
 import type { WebProps } from '../internal/web-props.ts';
 
 export interface SpeakButtonProps extends CoreSpeakButtonProps, WebProps<HTMLButtonElement> {}
@@ -44,10 +45,10 @@ export function SpeakButton({ text, phase, onStart, onStop, level = 0, onSkip, s
           className="tg-speak-button__press tg-press"
           data-disabled={inactive || undefined}
           data-testid={testID}
-          aria-label={listening ? messages.stop : messages.start(text)}
           aria-busy={waiting || undefined}
           aria-disabled={inactive || phase === 'processing' || undefined}
         >
+          <span className="tg-hidden">{listening ? messages.stop : withWord(messages.start, text)}</span>
           <span key={face} className="tg-speak-button__face">
             {face === 'wait' ? (
               <Spinner size="md" delayed={false} label="" tone="inherit" />

@@ -25,11 +25,14 @@ export default {
   behavior: [
     { topic: 'İzin', text: 'İlk dokunuşta istenir, daha önce değil.' },
     { topic: 'Dinlerken', text: 'Basılı tutmak gerekmez. Yeniden dokununca söz biter.' },
-    { topic: 'İzin yoksa', text: 'Cümle suçlamaz ve öbür yolu gösterir. Butona dokununca izin yeniden istenir.' },
+    { topic: 'Hata hâli', text: 'İzin yoksa cümle suçlamaz ve öbür yolu gösterir. Butona dokununca izin yeniden istenir.' },
     { topic: 'Cihaz dinleyemiyorsa', text: 'Buton kapanır, "Listen instead" kalır.' },
     { topic: 'Kaydın saklanması', text: 'Bileşen bunu bilemez ve kendisi yazmaz. Uygulama doğru cümleyi `privacyNote` ile verir.' },
     { topic: 'Efektler', text: 'Dinlerken çalan kelime durur ve bütün efektler susar.' },
     { topic: 'Bağlanış', text: '`useSpeech` sonucu doğrudan verilir. Mikrofonu dinleyen parçayı uygulama yazar.' },
+    { topic: 'Dar kap', text: 'Butonun boyu değişmez. Altındaki söz ve “Listen instead” alt alta iner.' },
+    { topic: 'Uzun metin', text: 'Söylenecek söz butonda görünmez, sorunun içindedir. Butonun altındaki söz alt satıra iner.' },
+    { topic: 'Boş hâl', text: 'Konuşma başlamadan “Tap and speak” yazar. Ses duyulmazsa “Let’s say it once more.” der.' },
   ],
   motion: {
     story: 'Interactive',
@@ -49,7 +52,7 @@ export default {
   accessibility: {
     keyboard: [{ keys: 'Enter ya da Boşluk', does: 'Dinlemeyi başlatır, yeniden basınca bitirir.' }],
     says: ['Tap and say: I like cats, button', 'I’m listening.', 'Tap when you finish, button', 'I heard you.'],
-    notes: ['Odak hep aynı butonda kalır.', 'Azaltılmış harekette zemin ve çubuklar durur, cümle aynı kalır.', 'Hiçbir durum yalnızca renkle anlatılmaz: ikon ve cümle de değişir.'],
+    notes: ['Odak hep aynı butonda kalır.', 'Azaltılmış harekette zemin ve çubuklar durur, cümle aynı kalır.', 'Hiçbir durum yalnızca renkle anlatılmaz: ikon ve cümle de değişir.', 'Butonun adında kelime İngilizce, gerisi arayüzün dilinde okunur. Native’de ad tek dil taşır.'],
   },
   related: ['AudioButton', 'Waveform', 'AnswerGroup'],
 } satisfies ComponentDoc;
