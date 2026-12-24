@@ -21,6 +21,7 @@
   flex: 1 1 0%;
   min-inline-size: 0;
   container: tg / inline-size;
+  --tg-screen-height: auto;
 }
 
 .tg-split-view__line {
