@@ -28,9 +28,11 @@ export function VisitedDays({ days, today, total, size = 'md', testID, style, re
   const { gap } = token;
   // Yer yazıyla birlikte büyür: yazı iki katına çıkınca gün adları sığmaz, sıra alta iner.
   const { fontScale } = useWindowDimensions();
-  const columns = width === 0 ? 7 : Math.max(1, Math.min(7, Math.floor((width + gap) / (token.least * fontScale + gap))));
-  const spot = width === 0 ? token.spot[size] : Math.min(token.spot[size], Math.floor((width - (columns - 1) * gap) / columns));
-  const room = spot - 2 * t.lineWidth.control;
+  const week = 7 * token.spot[size] + 6 * gap;
+  const room = width === 0 ? week : Math.min(width, week);
+  const columns = Math.max(1, Math.min(7, Math.floor((room + gap) / (token.least * fontScale + gap))));
+  const spot = Math.floor((room - (columns - 1) * gap) / columns);
+  const inner = spot - 2 * t.lineWidth.control;
   const sway = token.sway[size];
   return (
     <View ref={ref} testID={testID} style={[{ gap: t.space.sm }, rowItem, style]}>
@@ -40,7 +42,7 @@ export function VisitedDays({ days, today, total, size = 'md', testID, style, re
           const name = names[weekday]!;
           const said = isToday ? (visited ? messages.todayVisited(name) : messages.today(name)) : visited ? messages.visited(name) : name;
           const waiting = isToday && !visited;
-          const paw = waiting ? room * 0.6 : Math.min(room, token.paw[size]);
+          const paw = waiting ? inner * 0.6 : Math.min(inner, token.paw[size]);
           const isNew = visited && !known.includes(day);
           return (
             <View key={day} role="listitem" accessible aria-label={said} style={[styles.day, { width: spot, gap: token.textGap }]}>
