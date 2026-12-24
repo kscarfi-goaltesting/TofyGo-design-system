@@ -61,13 +61,13 @@ export function Button({ children, onPress, variant = 'primary', size, icon, ico
         return (
           <InkContext value={colors.text}>
             {/* Sürerken yazı yerinde kalır, genişlik değişmez. Sürerken okunacak yazının yeri de baştan ayrılır. */}
-            <Animated.View style={[styles.content, { gap: t.button.gap, opacity: loading ? t.opacity.hidden : 1 }, fade]} aria-hidden={loading && !!loadingLabel}>
+            <Animated.View style={[styles.content, styles.within, { gap: t.button.gap, opacity: loading ? t.opacity.hidden : 1 }, fade]} aria-hidden={loading && !!loadingLabel}>
               {iconPosition === 'start' && glyph}
               <Text style={label}>{children}</Text>
               {iconPosition === 'end' && glyph}
             </Animated.View>
             {loadingLabel && (
-              <View style={[styles.content, styles.reserve, { gap: t.button.gap }]} aria-hidden>
+              <View style={[styles.content, styles.within, styles.reserve, { gap: t.button.gap }]} aria-hidden>
                 <View style={{ width: t.spinner.size.sm }} />
                 <Text style={label}>{loadingLabel}</Text>
               </View>
@@ -88,7 +88,9 @@ export function Button({ children, onPress, variant = 'primary', size, icon, ico
 const styles = StyleSheet.create({
   box: { alignItems: 'center', justifyContent: 'center', maxWidth: '100%' },
   full: { width: '100%' },
-  content: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', maxWidth: '100%' },
+  content: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center' },
+  // `over` bu sınırı almaz: Yoga `100%`ü iç boşluk çıkmış genişlikten ölçer, kenarlara dayanan katman sola kayar.
+  within: { maxWidth: '100%' },
   over: { ...StyleSheet.absoluteFill },
   reserve: { height: 0, overflow: 'hidden' },
   label: { flexShrink: 1, textAlign: 'center' },
