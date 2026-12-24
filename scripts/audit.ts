@@ -1,6 +1,7 @@
 // Storybook'taki her hikâyeyi gerçek tarayıcıda denetler. Storybook açık olmalı ya da --base ile derlenmiş site verilmeli.
 //   node scripts/audit.ts                    hepsi          node scripts/audit.ts button card     yalnızca bu bileşenler
 //   --native   native Storybook (6007)       --jobs 4       --json rapor.json                     --base http://…
+//   --browser firefox   Firefox ya da webkit (Safari'nin motoru); verilmezse Chromium
 //   --self-test   Storybook gerekmez: bilerek bozuk örneklerin hepsini yakalıyor mu?
 //
 // Bakılanlar: hata, axe (WCAG 2.2 AA, açık ve koyu), 320-1280 px'te yana taşma, %200 yazıda taşma ve kesilen metin,
@@ -12,12 +13,12 @@ import { parseArgs } from 'node:util';
 import type { Browser, Page } from 'playwright';
 
 const require = createRequire(new URL('../packages/react/package.json', import.meta.url));
-const { chromium } = require('playwright') as typeof import('playwright');
+const playwright = require('playwright') as typeof import('playwright');
 const axeSource = readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
 
 const { values: options, positionals: wanted } = parseArgs({
   allowPositionals: true,
-  options: { base: { type: 'string' }, native: { type: 'boolean' }, jobs: { type: 'string', default: '4' }, json: { type: 'string' }, 'self-test': { type: 'boolean' } },
+  options: { base: { type: 'string' }, native: { type: 'boolean' }, jobs: { type: 'string', default: '4' }, json: { type: 'string' }, 'self-test': { type: 'boolean' }, browser: { type: 'string', default: 'chromium' } },
 });
 const base = options.base ?? `http://127.0.0.1:${options.native ? 6007 : 6006}`;
 const widths = [320, 360, 390, 600, 840, 1280, 1920];
@@ -294,7 +295,8 @@ async function selfTest(browser: Browser): Promise<void> {
 }
 
 const local = '/opt/pw-browsers/chromium';
-const browser = await chromium.launch(existsSync(local) ? { executablePath: local, args: ['--no-sandbox'] } : {});
+const engine = options.browser as 'chromium' | 'firefox' | 'webkit';
+const browser = await playwright[engine].launch(engine === 'chromium' && existsSync(local) ? { executablePath: local, args: ['--no-sandbox'] } : {});
 if (options['self-test']) {
   await selfTest(browser);
   await browser.close();

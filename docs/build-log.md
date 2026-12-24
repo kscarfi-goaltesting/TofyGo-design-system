@@ -2,6 +2,19 @@
 
 Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
+## Safari ve Firefox (24 Aralık)
+
+- **Yalnızca Chromium'da denenen kütüphane.** Bütün web testleri GitHub'da Firefox ve WebKit ile koşuldu: 748 testten 9'u düştü. Üçü gerçek kusurdu, altısı testin tarayıcıya bağlı yazılmasıydı.
+- **Safari `aspect-ratio` verilen kabı içeriğiyle uzatmıyor.** AspectRatio ve Image'da sığmayan yazı kesilirdi. Oranı artık içerideki boş parça taşıyor; satırın boyu oran ile yazıdan büyük olanıdır.
+- **Firefox `auto-fill` sütunların en küçük genişliğini en büyük genişlikten hesaplıyor.** VisitedDays dar kapta 52 px taşıyordu. Kabın sütunu `minmax(0, 1fr)` oldu.
+- **Testte düzelenler:** Playwright WebKit'te `hidden="until-found"` içeriği görünür sayıyor, Firefox `ClipboardEvent` kurucusunda `clipboardData` almıyor, WebKit'te sekme tuşu tek duraklı sayfadan çıkınca geri dönmüyor.
+- **Önlem:** `.github/workflows/tarayicilar.yml` web testlerini ve bütün hikâyelerin denetimini Firefox ve WebKit'te koşar.
+
+## Storybook'un menüsü ve paneli (24 Aralık)
+
+- **Menü sırası yok sayılıyordu.** Storybook 11 sırayı `preview` içindeki `storySort` yerine `main` içindeki `storySorts` ayarından okur. Sıra `apps/docs/.storybook/order.ts` dosyasında.
+- **Örneklerin altındaki panel `size`, `variant` gibi prop'ları tanımıyordu.** Tipler `core` paketinden geldiği için Storybook'un kendi okuyucusu göremiyordu. Bu yüzden adresteki `args` ve belgedeki telefon önizlemesi de bu değerleri almıyordu. Panel artık belgenin kullandığı prop verisinden doluyor (`arg-types.ts`).
+
 ## Belge sayfaları
 
 **Üç bileşenin sayfası hiç yoktu.** Belge sayfaları web hikâyelerinden üretiliyor; yalnızca native olan `KeyboardAwareForm`, `PullToRefresh` ve `SwipeActions` bu yüzden ana Storybook'ta görünmüyordu. "120 bileşenin belgesi var" sözüm o ana kadar 117 için doğruydu. Sayfaları yazıldı. Kural: sayı sayılarak söylenir. `scripts/build-site.ts` artık matristeki her bileşenin sayfasını arar, eksik varsa durur.

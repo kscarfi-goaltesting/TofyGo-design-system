@@ -1,6 +1,7 @@
 /*
  * Yer baştan ayrılır, görsel gelince hiçbir şey kaymaz.
- * `overflow: clip`: görselin yerine gelen yazı sığmazsa çerçeve uzar. `hidden` ile uzamaz, yazı kesilirdi.
+ * Görselin yerine gelen yazı sığmazsa çerçeve uzar, yazı kesilmez. Oranı bu yüzden içerideki boş parça taşır:
+ * Safari `aspect-ratio` verilen kabı içeriğiyle uzatmaz.
  */
 .tg-image {
   position: relative;
@@ -8,7 +9,6 @@
   grid-template-columns: minmax(0, 1fr);
   container: tg / inline-size;
   inline-size: 100%;
-  aspect-ratio: var(--_ratio);
   overflow: clip;
   border-radius: var(--_radius);
   --_radius: 0px;
@@ -37,6 +37,16 @@
 /* İlk görünen görsel saklanmaz: sunucudan gelen sayfada betik yüklenmeden de görünür. */
 .tg-image:where([data-state='loading'][data-priority]) {
   --_art: 1;
+}
+
+.tg-image::after {
+  content: '';
+  aspect-ratio: var(--_ratio);
+}
+
+.tg-image::after,
+.tg-image__fallback {
+  grid-area: 1 / 1;
 }
 
 /* Beklerken düz bir yüzey. Görsel gelince silinir: saydam çizim kartın kendi zemininde durur. */

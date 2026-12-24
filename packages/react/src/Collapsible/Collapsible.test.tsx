@@ -3,6 +3,13 @@ import { describe, expect, it, vi } from 'vitest';
 import { expectNoAxeProblems, render, touchSize } from '../../test/render.tsx';
 import { Collapsible } from './Collapsible.tsx';
 
+/** Playwright WebKit'te `hidden="until-found"` ile saklanan içeriği görünür sayar; sonuç stilden okunur. */
+const isHidden = (element: Element) => {
+  const panel = element.closest('[hidden]');
+  const style = panel && getComputedStyle(panel);
+  return !!style && (style.display === 'none' || style.contentVisibility === 'hidden');
+};
+
 describe('Collapsible', () => {
   it('basınca açılır, yazısı değişir ve haber verir', async () => {
     const onOpenChange = vi.fn();
@@ -13,11 +20,12 @@ describe('Collapsible', () => {
     );
     const button = getByRole('button', { name: 'Show the words' });
     await expect.element(button).toHaveAttribute('aria-expanded', 'false');
-    await expect.element(getByText('suitcase, ticket, map')).not.toBeVisible();
+    expect(isHidden(getByText('suitcase, ticket, map').element())).toBe(true);
     expect(touchSize(button.element()).height).toBeGreaterThanOrEqual(48);
     await userEvent.click(button);
     await expect.element(getByRole('button', { name: 'Hide the words' })).toHaveAttribute('aria-expanded', 'true');
     await expect.element(getByText('suitcase, ticket, map')).toBeVisible();
+    expect(isHidden(getByText('suitcase, ticket, map').element())).toBe(false);
     expect(onOpenChange.mock.calls).toEqual([[true]]);
     await expect.poll(() => container.getAnimations({ subtree: true }).length).toBe(0);
     await expectNoAxeProblems(container);

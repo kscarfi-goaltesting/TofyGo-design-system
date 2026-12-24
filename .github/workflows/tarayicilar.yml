@@ -33,3 +33,19 @@ jobs:
       - name: Günlük
         if: failure()
         run: tail -n 400 .gorsel/gunluk/web.txt
+  hikayeler:
+    name: Hikâyeler, ${{ matrix.tarayici }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        tarayici: [firefox, webkit]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/hazirla
+        with:
+          tarayici: ${{ matrix.tarayici }}
+      - run: pnpm exec storybook build -o ../../dist-storybook --quiet
+        working-directory: apps/docs
+      - run: node scripts/serve-and.ts dist-storybook node scripts/audit.ts --browser ${{ matrix.tarayici }} --jobs 3
