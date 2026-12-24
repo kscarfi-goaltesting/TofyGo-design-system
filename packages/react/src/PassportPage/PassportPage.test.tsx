@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
+import { Surface } from '../Surface/Surface.tsx';
 import { PassportPage } from './PassportPage.tsx';
 
 const stamps = [
@@ -41,5 +42,50 @@ describe('PassportPage', () => {
   it('damga yokken ilk şehri sorar', async () => {
     const { getByText } = await render(<PassportPage title="My passport" stamps={[{ city: 'tokyo', stamped: false }]} />);
     await expect.element(getByText('No stamps yet. Where first?')).toBeVisible();
+  });
+
+  it('damganın altında şehrin adı ve günü yazar, boş yerde yalnızca ad durur', async () => {
+    const { container } = await render(<PassportPage title="My passport" stamps={[...stamps.slice(0, 2), { city: 'tokyo', stamped: false, note: 'Soon' }]} />);
+    expect([...container.querySelectorAll('.tg-passport-page__label')].map((label) => [...label.children].map((line) => line.textContent))).toEqual([['London', '24 May'], ['Istanbul'], ['Tokyo']]);
+  });
+
+  it.each([
+    [342, 2, 'md'],
+    [600, 3, 'lg'],
+    [1100, 4, 'xl'],
+  ] as const)('%i px sayfada %i sütun durur, damga sayfayla büyür', async (width, columns, step) => {
+    const four = [...stamps, { city: 'cairo', stamped: false }] as const;
+    const { container } = await render(
+      <div style={{ inlineSize: width }}>
+        <PassportPage title="My passport" stamps={four} />
+      </div>,
+    );
+    const list = container.querySelector('ul')!;
+    const most = parseFloat(getComputedStyle(list).getPropertyValue(`--tg-stamp-size-${step}`));
+    // Damga kendi boyundadır, sütunu daha darsa onu doldurur.
+    const column = parseFloat(getComputedStyle(list).gridTemplateColumns);
+    await expect.poll(() => Math.round(container.querySelector<HTMLElement>('.tg-stamp')!.offsetWidth)).toBe(Math.round(Math.min(most, column)));
+    expect(getComputedStyle(list).gridTemplateColumns.split(' ')).toHaveLength(columns);
+    const page = container.querySelector('.tg-surface')!;
+    expect(page.scrollWidth).toBeLessThanOrEqual(page.clientWidth);
+  });
+
+  it('yeni damganın çevresinde mürekkep kalır, ötekilerde yoktur', async () => {
+    const { container } = await render(<PassportPage title="My passport" stamps={stamps} newStamp="istanbul" />, { motion: 'reduce' });
+    const inks = container.querySelectorAll('.tg-passport-page__ink');
+    expect(inks).toHaveLength(1);
+    expect(inks[0]!.closest('li')!.textContent).toContain('Istanbul');
+  });
+
+  it('kâğıt ekranın içinde yazılar ekranın başlığıyla aynı yerden başlar', async () => {
+    const { container, getByRole } = await render(
+      <Surface tone="paper" padding="none">
+        <h1>Passport</h1>
+        <PassportPage title="My passport" stamps={stamps} />
+      </Surface>,
+    );
+    const left = (name: string) => getByRole('heading', { name, exact: true }).element().getBoundingClientRect().left;
+    expect(left('My passport')).toBe(left('Passport'));
+    await expectNoAxeProblems(container);
   });
 });

@@ -8,8 +8,8 @@ export default function Example() {
       <PassportPage
         title="My passport"
         stamps={[
-          { city: 'istanbul', stamped: true },
-          { city: 'london', stamped: done },
+          { city: 'istanbul', stamped: true, note: '24 May' },
+          { city: 'london', stamped: done, note: '2 June' },
           { city: 'tokyo', stamped: false },
         ]}
         newStamp={done ? 'london' : undefined}

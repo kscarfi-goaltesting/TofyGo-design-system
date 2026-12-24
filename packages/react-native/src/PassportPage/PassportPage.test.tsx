@@ -1,4 +1,6 @@
 import { fireEvent } from '@testing-library/react-native';
+import { getTokens } from '@tofygo/tokens/native';
+import { StyleSheet } from 'react-native';
 import { render } from '../../test/render.tsx';
 import { PassportPage } from './PassportPage.tsx';
 
@@ -7,6 +9,8 @@ const stamps = [
   { city: 'istanbul', stamped: true },
   { city: 'tokyo', stamped: false },
 ] as const;
+
+const layout = (width: number) => ({ nativeEvent: { layout: { x: 0, y: 0, width, height: 400 } } });
 
 describe('PassportPage', () => {
   it('sayfanın adını, damga sayısını ve damgaları okur', async () => {
@@ -22,12 +26,44 @@ describe('PassportPage', () => {
     const press = jest.fn();
     const { getAllByRole, getByRole } = await render(<PassportPage title="My passport" stamps={stamps} onPressStamp={press} />);
     expect(getAllByRole('button')).toHaveLength(2);
-    await fireEvent.press(getByRole('button', { name: 'London stamp, 24 May' }));
+    await fireEvent.press(getByRole('button', { name: 'London, 24 May' }));
     expect(press.mock.calls).toEqual([['london']]);
   });
 
   it('damga yokken ilk şehri sorar', async () => {
     const { getByText } = await render(<PassportPage title="My passport" stamps={[{ city: 'tokyo', stamped: false }]} />);
     expect(getByText('No stamps yet. Where first?')).toBeOnTheScreen();
+  });
+
+  it('damganın altında şehrin adı ve günü yazar, boş yerde yalnızca ad durur', async () => {
+    const { getByText, queryByText } = await render(<PassportPage title="My passport" stamps={[...stamps.slice(0, 2), { city: 'tokyo', stamped: false, note: 'Soon' }]} />);
+    for (const name of ['London', 'Istanbul', 'Tokyo']) expect(getByText(name, { includeHiddenElements: true })).toBeTruthy();
+    expect(getByText('24 May')).toBeTruthy();
+    expect(queryByText('Soon')).toBeNull();
+  });
+
+  it.each([
+    [390, 2, 'md'],
+    [700, 3, 'lg'],
+    [1200, 4, 'xl'],
+  ] as const)('%i px sayfada %i damga yan yana durur', async (width, columns, step) => {
+    const { getByTestId, container } = await render(<PassportPage title="My passport" stamps={[...stamps, { city: 'cairo', stamped: false }]} testID="page" />);
+    const { gap, column } = getTokens().passportPage;
+    const inner = width - 2 * getTokens().surface.padding.lg;
+    const byRole = (role: string) => container.queryAll((node) => node.props.role === role);
+    await fireEvent(getByTestId('page').children[0] as Parameters<typeof fireEvent>[0], 'layout', layout(width));
+    await fireEvent(byRole('list')[0]!, 'layout', layout(inner));
+    const cell = (StyleSheet.flatten(byRole('listitem')[0]!.props.style) as { width: number }).width;
+    expect(cell).toBeGreaterThanOrEqual(column[step]);
+    expect(Math.round((inner + gap[step]) / (cell + gap[step]))).toBe(columns);
+  });
+
+  it('yeni damganın çevresinde mürekkep kalır', async () => {
+    const ink = getTokens().passportPage.newRing;
+    const count = (tree: unknown) => JSON.stringify(tree).split(`"strokeWidth":${ink}`).length - 1;
+    const plain = await render(<PassportPage title="My passport" stamps={stamps} />);
+    expect(count(plain.toJSON())).toBe(0);
+    const fresh = await render(<PassportPage title="My passport" stamps={stamps} newStamp="istanbul" />, { motion: 'reduce' });
+    expect(count(fresh.toJSON())).toBe(1);
   });
 });

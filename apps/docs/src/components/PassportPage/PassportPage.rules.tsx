@@ -2,8 +2,8 @@ import { Card, Grid, PassportPage, Stamp } from '@tofygo/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 const two = [
-  { city: 'istanbul', stamped: true },
-  { city: 'london', stamped: true },
+  { city: 'istanbul', stamped: true, note: '24 May' },
+  { city: 'london', stamped: true, note: '2 June' },
 ] as const;
 
 export default {
@@ -37,7 +37,7 @@ export default {
     ),
   },
   'one-press': {
-    do: <PassportPage title="My passport" stamps={two} />,
+    do: <PassportPage title="My passport" stamps={two} newStamp="london" />,
     dont: (
       <Grid itemWidth="xs" maxColumns={2} gap="sm">
         <Stamp city="istanbul" animated />
