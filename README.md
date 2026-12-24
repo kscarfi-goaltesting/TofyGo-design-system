@@ -17,7 +17,7 @@ Sekiz yaş ve üstü çocukların İngilizce yolculuğu için tek tasarım dili.
 
 ## İçinde ne var
 
-- **120 bileşen:** Düğmeden oyun kartına. Her biri iki kitle (çocuk, yetişkin), açık ve koyu mod, yüksek kontrast ve tutarlı boylarla.
+- **120 bileşen:** Butondan oyun kartına. Her biri iki kitle (çocuk, yetişkin), açık ve koyu mod, yüksek kontrast ve tutarlı boylarla.
 - **Token'lar:** Ham, anlamsal ve bileşen katmanı. Bir renk değişince web, telefon ve Figma çıktısı birlikte değişir.
 - **225 ikon:** Solar Bold, TofyGo'nun kendi ikonları ve aynı dilde yeni ikon üreten bir düzen.
 - **Tofy'nin 16 hareketi:** Lottie ve SVG dosyaları, sesleriyle.
