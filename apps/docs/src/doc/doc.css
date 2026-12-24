@@ -211,6 +211,8 @@
   position: relative;
   padding: var(--tg-space-lg) var(--tg-space-md);
   background-color: var(--tg-surface-canvas);
+  /* token-dışı: tam ekran örnek belgede bir telefon ekranı boyunda durur */
+  --tg-screen-height: 40rem;
 }
 
 .doc-live[data-bleed] {
@@ -548,6 +550,7 @@
   grid-template-columns: minmax(0, 1fr);
   align-content: center;
   justify-items: center;
+  --tg-screen-height: 100%;
 }
 
 .doc-rule__stage .doc-live > * {

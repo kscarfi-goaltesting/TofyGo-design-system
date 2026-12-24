@@ -20,7 +20,7 @@ const containers: Record<string, ReactNode> = {
   Alert: <Alert title="Stamps" />,
   Banner: <Banner title="Stamps" />,
   DescriptionList: <DescriptionList items={[{ id: 'city', term: 'City', description: 'Istanbul' }]} />,
-  FeedbackBar: <FeedbackBar kind="hint" title="Listen" />,
+  FeedbackBar: <FeedbackBar kind="hint" title="Listen" onAction={() => {}} />,
 };
 
 const fits = (box: Element) => {

@@ -1,10 +1,11 @@
-/* Bulunduğu alanı kaplar. Alanın yüksekliği belli değilse de bir ekran kadar durur. */
+/* Uygulamanın dış öğelerine boy verilmese de ekranı doldurur. */
 .tg-state-screen {
   display: flex;
   flex: 1 0 auto;
   flex-direction: column;
   min-inline-size: 0;
-  min-block-size: 100%;
+  /* token-dışı: ekranın kendi boyu. Bir çerçevenin içinde `--tg-screen-height: 100%` verilir */
+  min-block-size: var(--tg-screen-height, 100dvh);
 }
 
 .tg-state-screen__body {
