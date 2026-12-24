@@ -1,7 +1,6 @@
 import { Suspense, use, useRef, useState, type ComponentType } from 'react';
 import { RetryIcon } from '@tofygo/icons';
-import { Button } from '@tofygo/react';
-import { SegmentedControl } from './controls.tsx';
+import { Button, SegmentedControl } from '@tofygo/react';
 import { CodeBlock } from './code.tsx';
 import { speeds, useSlowMotion } from './motion.tsx';
 import { Live } from './story.tsx';

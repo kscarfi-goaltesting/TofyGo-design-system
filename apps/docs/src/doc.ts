@@ -1,3 +1,4 @@
+import type { SurfaceTone } from '@tofygo/react';
 import type { ReactNode } from 'react';
 
 /**
@@ -30,6 +31,21 @@ export interface ComponentDoc {
   };
   /** Yakın bileşenler. */
   related: string[];
+}
+
+/** Bir örnek ekranın belgesi. Bileşen listesi ve kod, ekranın dosyasından okunur. */
+export interface ScreenDoc {
+  /** Tek cümle: ekran ne işe yarar. */
+  summary: string;
+  tone: SurfaceTone;
+  /** Sayfa açılınca seçili cihaz. */
+  device: 'phone' | 'tablet' | 'desktop';
+  /** Yan yana duran hâller. Verilmezse ilk hikâye gösterilir. `story` dışa aktarım adıdır. */
+  views?: { story: string; label: string }[];
+  /** Ekranda sırayla denenecekler. */
+  tryIt: string[];
+  /** Neden böyle: her kararın kısa gerekçesi. */
+  why: { topic: string; text: string }[];
 }
 
 /** Doğru ve yanlış örneklerin çizimi. Anahtar, belgedeki kuralın `id` değeridir. */

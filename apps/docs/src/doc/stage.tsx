@@ -1,10 +1,14 @@
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
-import { SegmentedControl } from './controls.tsx';
+import { SegmentedControl } from '@tofygo/react';
 import { useDocGlobals, type DocGlobals } from './scope.tsx';
 import { LiveView, type LiveStory } from './story.tsx';
 
 /** Native önizleme yayında aynı adresin `native/` klasöründedir; geliştirirken kendi sunucusundadır. */
 const nativeBase = import.meta.env.DEV ? 'http://127.0.0.1:6007/' : '../native/';
+
+/** Web hikâyesinin tek başına açılan adresi. Araç çubuğundaki bütün ayarları taşır. */
+export const webUrl = (id: string, globals: DocGlobals): string =>
+  `./iframe.html?id=${id}&viewMode=story&globals=${(['theme', 'audience', 'contrast', 'motion', 'locale', 'sight', 'text'] as const).map((key) => `${key}:${globals[key]}`).join(';')}`;
 
 const encode = (value: unknown) => (typeof value === 'boolean' ? `!${value}` : encodeURIComponent(String(value)));
 export function nativeUrl(id: string, globals: DocGlobals, args: Record<string, unknown> = {}): string {

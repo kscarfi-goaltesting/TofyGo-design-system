@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type RefObject } from 'react';
-import { Button } from '@tofygo/react';
-import { SegmentedControl } from './controls.tsx';
+import { Button, SegmentedControl } from '@tofygo/react';
 import { RetryIcon } from '@tofygo/icons';
 import { getTokens, type Bezier, type Motion } from '@tofygo/tokens/native';
 import type { ComponentDoc } from '../doc.ts';

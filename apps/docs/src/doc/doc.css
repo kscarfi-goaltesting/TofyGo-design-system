@@ -8,7 +8,6 @@
   --doc-measure: 68ch;
   --doc-contents: 13rem;
   --doc-section: calc(var(--tg-space-2xl) * 1.5);
-  --doc-code-foreground: var(--tg-tone-paper-surface);
   color: var(--tg-text-default);
   font: var(--tg-type-body);
   text-wrap: pretty;
@@ -901,7 +900,7 @@
   border-radius: var(--tg-radius-card);
   background-color: var(--tg-tone-night-surface);
   --doc-code-background: transparent;
-  --doc-code-foreground: var(--tg-tone-paper-surface);
+  --doc-code-foreground: var(--tg-text-default);
   --doc-code-token-constant: #ffd98a;
   --doc-code-token-string: #a9e3b5;
   --doc-code-token-comment: #c9b8e8;
@@ -929,4 +928,83 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--tg-space-sm) var(--tg-space-lg);
+}
+
+/* Örnek ekranlar: cihaz çerçevesi ve yan yana hâller */
+.doc-screens {
+  display: grid;
+  gap: var(--tg-space-md);
+  padding: var(--tg-space-md) var(--tg-space-sm);
+  background-color: var(--tg-surface-sunken);
+}
+
+@container doc (min-width: tg(breakpoint.md)) {
+  .doc-screens[data-device='phone'] {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  }
+}
+
+.doc-screens__one {
+  min-inline-size: 0;
+}
+
+.doc-screens__caption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--tg-space-sm);
+  align-items: center;
+  justify-content: center;
+  margin-block-start: var(--tg-space-sm);
+}
+
+.doc .doc-device__screen {
+  box-sizing: content-box;
+  margin-inline: auto;
+  overflow: clip;
+  border: 8px solid var(--tg-tone-night-surface);
+  border-radius: 32px;
+  background-color: var(--tg-surface-canvas);
+}
+
+.doc-device__screen > iframe {
+  display: block;
+  max-inline-size: none;
+  border: 0;
+  transform-origin: 0 0;
+}
+
+.doc-device {
+  padding-inline: 8px;
+}
+
+.doc-steps {
+  display: grid;
+  gap: var(--tg-space-sm);
+  margin: 0;
+  padding: 0;
+  counter-reset: adim;
+  list-style: none;
+}
+
+.doc-steps > li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--tg-space-sm);
+  align-items: center;
+  padding: var(--tg-space-sm) var(--tg-space-md) var(--tg-space-sm) var(--tg-space-sm);
+  border-radius: var(--tg-radius-inner);
+  background-color: var(--tg-surface-raised);
+  counter-increment: adim;
+}
+
+.doc-steps > li::before {
+  display: grid;
+  place-items: center;
+  inline-size: var(--tg-size-control-sm);
+  block-size: var(--tg-size-control-sm);
+  border-radius: var(--tg-radius-full);
+  background-color: var(--tg-fill-primary-default);
+  color: var(--tg-text-on-primary);
+  font: var(--tg-type-label);
+  content: counter(adim);
 }

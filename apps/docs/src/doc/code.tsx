@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Button } from '@tofygo/react';
-import { SegmentedControl } from './controls.tsx';
+import { Button, SegmentedControl } from '@tofygo/react';
 import { CheckCircleIcon, CopyIcon } from '@tofygo/icons';
 import type { ExampleCode } from './data.ts';
 
@@ -27,9 +26,10 @@ export function CopyButton({ text }: { text: string }) {
 /** Derleme sırasında renklendirilmiş kod. */
 export function CodeBlock({ html, text }: { html: string; text: string }) {
   return (
-    <div className="doc-source">
+    // Kod kutusu iki temada da koyudur: rengini koyu temanın kendisinden alır.
+    <div className="doc-source" data-theme="dark">
       <div dangerouslySetInnerHTML={{ __html: html }} />
-      <div className="doc-source__copy" data-theme="dark">
+      <div className="doc-source__copy">
         <CopyButton text={text} />
       </div>
     </div>

@@ -10,7 +10,8 @@ export interface DocGlobals {
   contrast: 'normal' | 'high';
   motion: 'auto' | 'reduce';
   locale: 'en' | 'tr';
-  vision?: string;
+  /** Renk görüşü. Storybook'un kendi `vision` ayarıyla karışmasın diye adı ayrıdır. */
+  sight?: string;
   text?: string;
 }
 
@@ -31,9 +32,9 @@ export function DocContainer({ context, children }: { context: ContainerContext;
     return () => channel.off('globalsUpdated', update);
   }, []);
   useEffect(() => {
-    document.documentElement.dataset.vision = globals.vision ?? 'none';
+    document.documentElement.dataset.vision = globals.sight ?? 'none';
     document.documentElement.style.fontSize = globals.text && globals.text !== '100' ? `${globals.text}%` : '';
-  }, [globals.vision, globals.text]);
+  }, [globals.sight, globals.text]);
   return (
     <DocsContext.Provider value={context}>
       <GlobalsContext value={globals}>

@@ -1,6 +1,5 @@
 import { useState } from 'react';
-import { TextField } from '@tofygo/react';
-import { SegmentedControl, Select, Switch } from './controls.tsx';
+import { SegmentedControl, Select, Switch, TextField } from '@tofygo/react';
 import { CopyButton } from './code.tsx';
 import type { PropApi, TypeApi } from './data.ts';
 import { Stage, type StageProps } from './stage.tsx';
