@@ -104,6 +104,8 @@ export function Chip({ children, selected, onPress, size = 'md', disabled, testI
 - Kap olan bileşen (`container: tg / inline-size`) `contain-intrinsic-inline-size` satırından sonra `min-inline-size: 0` alır. Yoksa ızgaranın içinde daralmaz.
 - Tam ekran boyu `min-block-size: var(--tg-screen-height, 100dvh)`. Çerçeve ve bölme içinde bu değişken yeniden verilir.
 - `useAtLeast('lg')` web'de pencereye bakar ve sunucuda `false` döner. Yalnızca düzen seçerken kullanılır, bileşen kendi kabına bakar.
+- `useAtLeast('md', 'height')` iki platformda da ekranın boyunu sorar. Yatay telefonda büyük çizim küçülür ya da yana geçer, ana buton görünür kalır.
+- Alta yapışan her web bileşeni `usePinned` kullanır: çubuk kendi boyunu ölçer ve sayfaya bildirir, klavyeyle gelinen yer altında kalmaz.
 
 ### Hazır parçalar
 
@@ -301,6 +303,13 @@ export const Overview: Story = { render: () => <Stack gap="lg">…</Stack> };
 ## Belge
 
 `X.doc.ts` yalnızca veridir ve Türkçedir. Aynı veri Storybook sayfasını, kitabı ve yapay zekâ araçlarını besler. Biçimi `apps/docs/src/doc.ts` içinde, tam örneği `Button.doc.ts`.
+
+`node scripts/check.ts X --only docs` şunları arar:
+
+- **Davranış** bölümünde dört konu şarttır: "Dar kap", "Uzun metin", "Boş hâl", "Hata hâli". Bileşende yoksa nedeni yazılır: "Yoktur: …".
+- **Boy tablosu** token'lardan kurulur. Boyu token'a bağlı yeni bileşen `apps/docs/src/doc/sizes.ts` içindeki sütunlarla eşleşir.
+- **Hâl sırası** (duran, üzerinde, basılı, odaklı, kapalı, bekleyen) bileşenin kendi stilinden çizilir. Basılan ya da yazılan yeni bileşen `apps/docs/src/doc/states.ts` listesine eklenir.
+- **Hareket anının** her token'ı vardır; belgedeki kod o token'lardan kurulur.
 
 - Hiç kod bilmeyen bir ürün yöneticisi de anlasın: kısa cümle (en çok 22 kelime), düz kelime. Önce ne olduğu, sonra nedeni.
 - "Ne zaman kullanılmaz" satırı yerine ne kullanılacağını söyler.

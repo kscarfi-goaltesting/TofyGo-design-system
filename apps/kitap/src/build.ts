@@ -1,6 +1,7 @@
 // `kitap/` klasöründen siteyi üretir.
 //
 //   node apps/kitap/src/build.ts [--cikis apps/kitap/dist] [--taban /TofyGo-design-system/]
+//   --eksik    çalışırken: henüz çekilmemiş görsel derlemeyi durdurmaz, listesi sonda yazılır
 //
 // Bağlantılar görelidir, site her klasörde açılır. Taban yol yalnızca 404 sayfası içindir.
 import { createHash } from 'node:crypto';
@@ -12,12 +13,13 @@ import { build, transform } from 'esbuild';
 import { root } from '../../../scripts/lib/components.ts';
 import { read } from './kitap.ts';
 import { missing, shell } from './kabuk.ts';
-import { fold, icon, render, setMarks, type Page } from './markdown.ts';
+import { fold, icon, missingPictures, render, setMarks, type Page } from './markdown.ts';
 import { address, groupPath, groups } from './sayfalar.ts';
 import { marks, valueOf } from './sema.ts';
 import { prune } from './token.ts';
 
-const { values: options } = parseArgs({ options: { cikis: { type: 'string', default: `${root}apps/kitap/dist` }, taban: { type: 'string', default: new URL(address).pathname } } });
+const { values: options } = parseArgs({ options: { cikis: { type: 'string', default: `${root}apps/kitap/dist` }, taban: { type: 'string', default: new URL(address).pathname }, eksik: { type: 'boolean', default: false } } });
+missingPictures.allowed = options.eksik;
 const out = `${options.cikis.replace(/\/$/, '')}/`;
 const started = performance.now();
 rmSync(out, { recursive: true, force: true });
@@ -55,6 +57,7 @@ const js = hashed('site', 'js', bundle.outputFiles[0]!.text);
 for (const font of ['Baloo2-Bold', 'Baloo2-Bold-ext', 'AtkinsonNext-Regular', 'AtkinsonNext-Regular-ext', 'AtkinsonNext-Bold', 'AtkinsonNext-Bold-ext']) cpSync(`${art}font/${font}.woff2`, `${out}varlik/${font}.woff2`);
 cpSync(`${art}lockup/horizontal.svg`, `${out}varlik/logo.svg`);
 cpSync(`${art}lockup/horizontal-on-dark.svg`, `${out}varlik/logo-koyu.svg`);
+cpSync(`${art}logo/mono-light.svg`, `${out}varlik/logo-beyaz.svg`);
 cpSync(`${art}app-icon/favicon.svg`, `${out}varlik/favicon.svg`);
 cpSync(`${art}app-icon/apple-touch-icon.png`, `${out}varlik/apple-touch-icon.png`);
 cpSync(`${art}paw/paw.svg`, `${out}varlik/pati.svg`);
@@ -91,3 +94,4 @@ console.log(`${rendered.length + 1} sayfa, ${Math.round(performance.now() - star
 HTML ${kb(html)}, sayfa başına gzip ortanca ${kb(sizes[sizes.length >> 1]!)}, en büyük ${kb(sizes.at(-1)!)}
 JS ${zip(bundle.outputFiles[0]!.text)} gzip, CSS ${zip(own)} gzip + token ${zip(tokens)} gzip, arama ${zip(JSON.stringify(index))} gzip`);
 if (gzipSync(own).length > 12 * 1024 || gzipSync(bundle.outputFiles[0]!.text).length > 15 * 1024) throw new Error('Boyut sınırı aşıldı: JS 15 KB, CSS 12 KB (gzip).');
+if (missingPictures.paths.size) console.log(`${missingPictures.paths.size} görsel henüz yok: ${[...missingPictures.paths].slice(0, 8).join(', ')}…`);

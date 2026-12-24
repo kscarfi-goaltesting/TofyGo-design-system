@@ -25,6 +25,8 @@ export default {
     { topic: 'Uzun ad', text: 'Kesilmez, alt satıra iner.' },
     { topic: 'İki platformun farkı', text: 'iOS ve Android’de her zaman bir üst sayfaya dönen tek başlıktır. Üstte sayfa yoksa çizilmez.' },
     { topic: 'Adres', text: 'Web’de `href` verilen sayfa gerçek bağlantıdır. İkisi de verilmezse yalnızca yazıdır.' },
+    { topic: 'Boş hâl', text: 'Tek sayfa varsa üst sayfa yoktur ve yol çizilmez.' },
+    { topic: 'Hata hâli', text: 'Yoktur: yol yalnızca gösterir. Silinmiş bir üst sayfa listeden çıkarılır.' },
   ],
   motion: { moments: [] },
   writing: {

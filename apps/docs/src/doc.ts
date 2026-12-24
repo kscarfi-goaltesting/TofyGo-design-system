@@ -14,9 +14,9 @@ export interface ComponentDoc {
   whenNot: { text: string; use?: string }[];
   /**
    * Numaralı parça çizimi: listedeki her parça çizimde de bulunur. `story` verilmezse ilk hikâye çizilir. `selector` web'deki sınıftır.
-   * `args` hikâyenin prop'larını değiştirir. `width`: parça yalnızca dar kapta varsa çizimin genişliği.
+   * `args` hikâyenin prop'larını değiştirir. `width`: parça yalnızca dar kapta varsa çizimin genişliği. `frame`: kenarı görünmeyen parça kesik çerçeve alır.
    */
-  anatomy: { story?: string; args?: Record<string, unknown>; width?: number; parts: { name: string; selector: string; text: string }[] };
+  anatomy: { story?: string; args?: Record<string, unknown>; width?: number; parts: { name: string; selector: string; text: string; frame?: true }[] };
   /**
    * En az üç çift. Örnekleri `X.rules.tsx` içinde aynı `id` ile çizilir. `audience`: çizim o kitlenin ekranıdır; verilmezse sayfada seçili olan.
    * `wide`: fark yalnızca bileşenin geniş hâlinde görünür; iki çizim alt alta, geniş durur.

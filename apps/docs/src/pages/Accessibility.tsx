@@ -3,7 +3,7 @@ import { CloseIcon } from '@tofygo/icons';
 import { AnswerOption, Button, IconButton, Stack, TextField } from '@tofygo/react';
 import { useTokenMeta } from '../doc/data.ts';
 import { List, PageRules, Table } from '../doc/kit.tsx';
-import { Hero, Page, Section } from '../doc/layout.tsx';
+import { DocLink, Hero, Page, Section } from '../doc/layout.tsx';
 import { Live } from '../doc/story.tsx';
 import { plainCode } from '../doc/tables.tsx';
 
@@ -25,13 +25,13 @@ export function AccessibilityPage() {
           rows={[
             ['Yazı kontrastı', 'En az 4,5 : 1', `Her derlemede, dört modda. ${tokens.length > 0 ? 'Biri düşerse derleme durur.' : ''}`],
             ['İkon ve kenar', 'En az 3 : 1', 'Aynı hesapta'],
-            ['Dokunma alanı', 'En az 48 × 48 px, araları 8 px', 'Her bileşenin testinde'],
+            ['Dokunma alanı', 'En az 48 × 48 px, araları 8 px', 'Her hikâyede ölçülür. Tek parça duranlar ayrı listededir'],
             ['En küçük yazı', '15 px, gövde 18 px', 'Token listesinde'],
             ['Yazı büyütme', "%200'de taşma yok", 'Her hikâyede, 320 px genişlikte'],
-            ['Renk', 'Tek başına anlam taşımaz', 'Renk körlüğü benzetimi, gözle'],
+            ['Renk', 'Tek başına anlam taşımaz', 'Gri tonda ve üç renk körlüğünde ölçülür'],
             ['Klavye', 'Her iş yapılır, odak görünür', 'Bileşen testleri'],
             ['Hareket', 'Azaltılabilir, saniyede en çok üç parlama', 'Test ve gözle'],
-            ['Ekran okuyucu', 'Ad, rol ve durum söylenir', 'axe her hikâyede; gerçek cihaz elle'],
+            ['Ekran okuyucu', 'Ad, rol ve durum söylenir', <>axe her hikâyede. Gerçek cihaz <DocLink to="temel-ekran-okuyucu--belge">elle denetim listesiyle</DocLink></>],
           ]}
         />
       </Section>
@@ -46,7 +46,7 @@ export function AccessibilityPage() {
         </Live>
       </Section>
 
-      <Section id="dokunma" title="Dokunma alanı" lead="Kesik çizgi, parmağın basabileceği yeri gösterir. Küçük görünen kontrolün alanı küçük değildir.">
+      <Section id="dokunma" title="Dokunma alanı" lead="Kesik çizgi, parmağın basabileceği yeri gösterir. Küçük görünen kontrolün alanı küçük değildir. İki alanın arası en az 8 px'tir.">
         <Button size="sm" variant="quiet" onPress={() => setOutline((on) => !on)}>
           {outline ? 'Alanı gizle' : 'Alanı göster'}
         </Button>
@@ -104,7 +104,10 @@ export function AccessibilityPage() {
             'Telefonda VoiceOver ya da TalkBack açın, gözünüzü kapatın, bir soru çözün.',
           ].map((text) => plainCode(text))}
         />
-        <p>Otomatik denetim sorunların yarısını bulur. Öbür yarısı için bu beş adım gerekir.</p>
+        <p>Otomatik denetim bütün sorunları bulmaz. Kalanı için bu beş adım gerekir.</p>
+        <p>
+          Son adımda ne yapılacağı ve ne duyulacağı yazılıdır: <DocLink to="temel-ekran-okuyucu--belge">Ekran okuyucu denetimi</DocLink>.
+        </p>
       </Section>
     </Page>
   );

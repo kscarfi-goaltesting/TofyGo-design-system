@@ -21,7 +21,10 @@ export default {
     { topic: 'Dinlerken', text: 'Çubuklar `level` ile uzar. `useSpeech().level` doğrudan verilir.' },
     { topic: 'Çalarken', text: 'Çubuklar sırayla inip kalkar. Gerçek sesin ölçümü değildir.' },
     { topic: 'Azaltılmış hareket', text: 'Çubuklar durur. Ne olduğunu yanındaki yazı söyler.' },
-    { topic: 'Genişlik', text: 'Boyu sabittir: `md` 68, `lg` 200 px. Kapla birlikte uzamaz.' },
+    { topic: 'Dar kap', text: 'Boyu sabittir: `md` 68, `lg` 200 px. Kapla birlikte uzamaz ve daralmaz.' },
+    { topic: 'Uzun metin', text: 'Yoktur: yazı taşımaz. Ne olduğunu yanındaki söz anlatır.' },
+    { topic: 'Boş hâl', text: 'Ses yokken çubuklar kısa ve durgundur, yeri değişmez.' },
+    { topic: 'Hata hâli', text: 'Yoktur: gelmeyen sesi `AudioButton` ya da `SpeakButton` söyler.' },
   ],
   motion: {
     story: 'Playing',

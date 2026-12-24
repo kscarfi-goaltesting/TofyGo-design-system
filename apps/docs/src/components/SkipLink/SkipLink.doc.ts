@@ -16,6 +16,10 @@ export default {
   behavior: [
     { topic: 'Hedef', text: '`href` ana içeriğin kimliğidir: `#content`. Hedef odak alamıyorsa bileşen onu odaklanır yapar.' },
     { topic: 'Adres', text: 'Adres çubuğu değişmez. Sayfaları `#` ile gezen uygulamada da çalışır.' },
+    { topic: 'Dar kap', text: 'Yazısı kadar geniştir, dar pencerede kenardan taşmaz.' },
+    { topic: 'Uzun metin', text: 'Yazı kısadır: “Skip to content”. Çeviride uzarsa alt satıra iner.' },
+    { topic: 'Boş hâl', text: 'Yoktur: odak gelene kadar görünmez ve yer kaplamaz.' },
+    { topic: 'Hata hâli', text: '`href` sayfada olmayan bir yeri gösterirse odak taşınmaz. Bu yüzden hedef her sayfada bulunmalı.' },
   ],
   motion: { moments: [] },
   writing: {

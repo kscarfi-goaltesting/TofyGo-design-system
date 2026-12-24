@@ -1,6 +1,13 @@
 // Bileşenlerin İngilizce tek cümlesi ve arama kelimeleri. Asıl belge Türkçedir (X.doc.ts); İngilizce soran araç bileşeni bununla bulur.
 // Yeni bileşen eklenince buraya da bir satır yazılır, yoksa `node scripts/ai.ts` durur.
 
+import { readFileSync } from 'node:fs';
+import { root } from './components.ts';
+
+const source = (path: string) => readFileSync(`${root}apps/docs/src/doc/first-screen/${path}`, 'utf8').trim();
+/** Uygulamanın kökü. Storybook'un Başlangıç sayfası, kitabın kurulumu, AGENTS.md ve kurulum testi aynı iki dosyayı okur. */
+export const rootCode = { web: source('web-root.tsx'), native: source('native-root.tsx') };
+
 /** Matristeki grupların İngilizce adı. */
 export const groupNames: Record<string, string> = {
   'Yazı ve düzen': 'Text and layout',

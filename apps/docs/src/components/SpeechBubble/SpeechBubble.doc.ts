@@ -22,6 +22,9 @@ export default {
     { topic: 'Aradaki boşluk', text: "`TofyStage` karesinin yanlarında saydam pay vardır. `sm` Tofy yanında `Stack` boşluksuz yazılır, göze 16 px kalır." },
     { topic: 'Dar kap', text: 'Söz alt satıra iner. Tofy küçülmez, balon daralır.' },
     { topic: 'Yetişkin ekranı', text: 'Yalnızca karşılama ve kurulumda kullanılır. Ayarlarda ve raporda kullanılmaz.' },
+    { topic: 'Uzun metin', text: 'Söz alt satıra iner ve balon uzar. Tofy en fazla iki kısa cümle söyler.' },
+    { topic: 'Boş hâl', text: 'Yoktur: söyleyecek sözü yoksa balon çizilmez.' },
+    { topic: 'Hata hâli', text: 'Tofy suçlamaz: yanlışta “Not yet” der ve yolu gösterir. Teknik hatayı Tofy anlatmaz.' },
   ],
   motion: {
     story: 'WithTofy',

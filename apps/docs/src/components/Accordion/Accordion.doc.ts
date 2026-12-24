@@ -29,6 +29,9 @@ export default {
     { topic: 'Arama', text: 'Kapalı yazı tarayıcının sayfada aramasıyla bulunur ve bölümü kendiliğinden açılır.' },
     { topic: 'Başlık düzeyi', text: 'Bölüm adları web’de gerçek başlıktır. `level` sayfanın başlık sırasına göre verilir.' },
     { topic: 'Boylar', text: 'Çocuk ekranında `lg`, yetişkin ekranında `md`. Satır yüksekliği aynı boydaki butonla aynıdır.' },
+    { topic: 'Dar kap', text: 'Kabını doldurur. Başlık kalan yere sarılır, ok sonda kalır.' },
+    { topic: 'Boş hâl', text: 'Yoktur: içeriği olmayan bölüm listeye konmaz.' },
+    { topic: 'Hata hâli', text: 'Bölümün hata hâli yoktur. Gelemeyen içeriğin yerine bölümün içine `Alert` konur.' },
   ],
   motion: {
     story: 'Default',

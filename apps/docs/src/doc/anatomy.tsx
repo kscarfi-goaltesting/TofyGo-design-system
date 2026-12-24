@@ -20,6 +20,26 @@ const filled = (element: Element) => {
   return !clear.test(backgroundColor) || (parseFloat(borderTopWidth) > 0 && !clear.test(borderTopColor));
 };
 
+const textual = 'input:not([type=range], [type=checkbox], [type=radio], [type=hidden]), textarea';
+
+/** Yazı alanının içindeki yazı ayrı bir öğe değildir; genişliği fontuyla ölçülür. Boş alanda kutunun kendisi kalır. */
+function writtenIn(field: HTMLInputElement | HTMLTextAreaElement): DOMRect {
+  const box = field.getBoundingClientRect();
+  const text = (field.value || field.placeholder).split('\n')[0]!;
+  const pen = document.createElement('canvas').getContext('2d');
+  if (!text || !pen) return box;
+  const style = getComputedStyle(field);
+  pen.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+  const zoom = (field as Element & { currentCSSZoom?: number }).currentCSSZoom ?? 1;
+  const px = (value: string) => (parseFloat(value) || 0) * zoom;
+  const [start, end] = [px(style.borderLeftWidth) + px(style.paddingLeft), px(style.borderRightWidth) + px(style.paddingRight)];
+  const width = Math.min(pen.measureText(text).width * zoom, box.width - start - end);
+  const height = Math.min(px(style.fontSize) * 1.2, box.height);
+  const x = style.textAlign === 'center' ? box.x + (box.width - width) / 2 : ['right', 'end'].includes(style.textAlign) ? box.right - end - width : box.x + start;
+  const y = field.matches('textarea') ? box.y + px(style.borderTopWidth) + px(style.paddingTop) : box.y + (box.height - height) / 2;
+  return width > 1 ? new DOMRect(x, y, width, height) : box;
+}
+
 /** Görünen yazılar ve çizimler. */
 function inkOf(root: Element): { element: Element; box: DOMRect }[] {
   const ink: { element: Element; box: DOMRect }[] = [];
@@ -27,7 +47,7 @@ function inkOf(root: Element): { element: Element; box: DOMRect }[] {
     if (element.closest('.tg-hidden')) return;
     for (const box of boxes) if (box.width > 1 && box.height > 1) ink.push({ element, box });
   };
-  for (const element of root.querySelectorAll('svg, img, input, textarea')) add(element, [element.getBoundingClientRect()]);
+  for (const element of root.querySelectorAll('svg, img, input, textarea')) add(element, [element.matches(textual) ? writtenIn(element as HTMLInputElement) : element.getBoundingClientRect()]);
   const texts = root.ownerDocument.createTreeWalker(root, NodeFilter.SHOW_TEXT);
   while (texts.nextNode()) {
     const range = root.ownerDocument.createRange();
@@ -37,10 +57,10 @@ function inkOf(root: Element): { element: Element; box: DOMRect }[] {
   return ink;
 }
 
-function around(boxes: DOMRect[]): DOMRect | undefined {
+function around(boxes: Box[]): DOMRect | undefined {
   if (!boxes.length) return undefined;
-  const [left, top] = [Math.min(...boxes.map((box) => box.left)), Math.min(...boxes.map((box) => box.top))];
-  return new DOMRect(left, top, Math.max(...boxes.map((box) => box.right)) - left, Math.max(...boxes.map((box) => box.bottom)) - top);
+  const [left, top] = [Math.min(...boxes.map((box) => box.x)), Math.min(...boxes.map((box) => box.y))];
+  return new DOMRect(left, top, Math.max(...boxes.map((box) => box.x + box.width)) - left, Math.max(...boxes.map((box) => box.y + box.height)) - top);
 }
 
 /** Kutunun çerçevenin içinde kalan kısmı. */
@@ -50,13 +70,50 @@ function within(box: Box, frame: Box): Box {
   return right > x && bottom > y ? { x, y, width: right - x, height: bottom - y } : box;
 }
 
-/** Parçaları ölçer. `shift`: telefon çerçevesinin içi kendi köşesinden sayılır. `body`: bileşenin göründüğü yer. */
-function readParts(root: Element, parts: (Element | null)[], shift: { x: number; y: number }, body: Box): (Part | null)[] {
+/** Kesik çerçevenin içindekine uzaklığı. */
+const loose = 10;
+
+/** Grubun çevresindeki pay, yatay ve dikey: içinde durduğu dolu kutunun kenarına ve yanındaki kardeşine uzaklığı. */
+function roomAround(part: Element, root: Element): [across: number, down: number] {
+  const inner = part.getBoundingClientRect();
+  let [across, down] = [Number.POSITIVE_INFINITY, Number.POSITIVE_INFINITY];
+  for (let element = part; element !== root && element.parentElement; element = element.parentElement) {
+    for (const other of element.parentElement.children) {
+      const box = other.getBoundingClientRect();
+      if (other === element || !box.width || !box.height) continue;
+      const beside = Math.max(box.left - inner.right, inner.left - box.right);
+      const below = Math.max(box.top - inner.bottom, inner.top - box.bottom);
+      // Üst üste duran (basma yüzeyi) komşu değildir.
+      if (below < 0 && beside >= 0) across = Math.min(across, beside);
+      if (below >= 0) down = Math.min(down, below);
+    }
+    if (element.parentElement === root || !filled(element.parentElement)) continue;
+    const outer = element.parentElement.getBoundingClientRect();
+    return [Math.min(across, inner.left - outer.left, outer.right - inner.right), Math.min(down, inner.top - outer.top, outer.bottom - inner.bottom)];
+  }
+  return [across, down];
+}
+/** İç içe gruplarda dıştaki çerçeve bir adım daha açık durur. Yer darsa payın içinde kalır, hiç yoksa biraz içeri girer: kutunun kenarına ve komşusuna binmez. */
+const spread = (deep: number, room: number, size: number) => (loose * deep < room ? loose * deep : Math.max(-Math.min(4, size / 12), Math.min(loose * (deep - 1), room - 4)));
+
+/** Parçaları ölçer. Zemini olmayan parça içinde başka parçalar taşıyorsa bir gruptur, hiçbir şey taşımıyorsa boş bir yerdir. İkisinin de numarası çevresine çizilen kesik çerçeveye bağlanır. `shift`: telefon çerçevesinin içi kendi köşesinden sayılır. `body`: bileşenin göründüğü yer. */
+function readParts(root: Element, parts: (Element | null)[], framed: boolean[], shift: { x: number; y: number }, body: Box): (Part | null)[] {
   const ink = inkOf(root);
   const move = ({ x, y, width, height }: DOMRect) => ({ x: x + shift.x, y: y + shift.y, width, height });
-  return parts.map((part) => {
+  const empty = (part: Element) => !ink.some(({ element }) => part.contains(element)) && ![...part.querySelectorAll('*')].some(filled);
+  const groups = parts.map((part, index) => !!part && (framed[index] || (!filled(part) && ((empty(part) && part.getBoundingClientRect().height > 2) || parts.some((other) => other && other !== part && part.contains(other))))));
+  return parts.map((part, index) => {
     const box = part?.getBoundingClientRect();
     if (!part || !box?.width) return null;
+    if (groups[index]) {
+      const deep = parts.filter((other, at) => groups[at] && other && other !== part && part.contains(other)).length + 1;
+      // Kutusundan taşan dolu parça da (seçili satırın zemini) çerçevenin içinde kalır.
+      const seen = around([within(move(box), body), ...[...part.querySelectorAll('*')].filter((child) => filled(child) && child.getClientRects().length > 0).map((child) => move(child.getBoundingClientRect()))].filter((own) => own.width > 1))!;
+      const [beside, below] = roomAround(part, root);
+      const [across, down] = [spread(deep, beside, seen.width), spread(deep, below, seen.height)];
+      const target = { x: seen.x - across, y: seen.y - down, width: seen.width + across * 2, height: seen.height + down * 2 };
+      return { box: target, target, avoid: [], group: true };
+    }
     // Zemini olmayan parçada çizgi boşluğa değil, görünen yazıya ya da kutuya gider.
     const inside = filled(part) ? [] : [...ink.filter(({ element }) => part.contains(element)).map(({ box: own }) => own), ...[...part.querySelectorAll('*')].filter(filled).map((element) => element.getBoundingClientRect())];
     return { box: move(box), target: within(move(around(inside.filter((own) => own.width > 1)) ?? box), body), avoid: ink.filter(({ element }) => !part.contains(element)).map(({ box: own }) => move(own)) };
@@ -85,6 +142,7 @@ export function Anatomy({ doc, story, audience, phone }: { doc: ComponentDoc['an
   const stage = useRef<HTMLDivElement>(null);
   const [spots, setSpots] = useState<(Spot | null)[]>([]);
   const [active, setActive] = useState<number | null>(null);
+  const framed = doc.parts.map(({ frame }) => frame === true);
   const measure = () => {
     const box = stage.current;
     if (!box) return;
@@ -102,7 +160,7 @@ export function Anatomy({ doc, story, audience, phone }: { doc: ComponentDoc['an
       const at = frame.getBoundingClientRect();
       const shift = { x: at.x + frame.clientLeft - corner.x, y: at.y + frame.clientTop - corner.y };
       const phoneBox = { x: at.x - corner.x, y: at.y - corner.y, width: at.width, height: at.height };
-      const parts = readParts(inside, doc.parts.map(({ selector }) => inside.querySelector(selector)), shift, phoneBox);
+      const parts = readParts(inside, doc.parts.map(({ selector }) => inside.querySelector(selector)), framed, shift, phoneBox);
       // Numaralar telefonun kenarında durur.
       setSpots(placeNumbers(parts, { ...phoneBox, x: phoneBox.x + ring, width: phoneBox.width - ring * 2 }, corner, ['left', 'right']));
       return;
@@ -110,10 +168,15 @@ export function Anatomy({ doc, story, audience, phone }: { doc: ComponentDoc['an
     // React Aria listeli alanlarda ilk sıraya görünmeyen bir `template` koyar.
     const live = [...box.querySelectorAll<HTMLElement>('.doc-live > *')].find((element) => element.getClientRects().length > 0);
     if (!live) return;
+    // Ölçerken boy bir gider bir gelir. Geçişi olan parça (haritadaki Tofy) bu ara boyların peşinden kaymaz.
+    box.dataset.measuring = '';
     live.style.zoom = '';
     live.style.inlineSize = '';
     keepOne(live, doc.parts.map(({ selector }) => selector));
-    const room = box.clientWidth - margin * 2;
+    // Grubun kesik çerçevesi de numaraların yerinden yemez.
+    const held = doc.parts.map(({ selector }) => live.parentElement!.querySelector(selector));
+    const grouped = held.some((part, index) => part && !filled(part) && (framed[index] || held.some((other) => other && other !== part && part.contains(other))));
+    const room = box.clientWidth - (margin + (grouped ? loose : 0)) * 2;
     // Kabını dolduran ya da kabına göre biçim değiştiren bileşenin kendi genişliği yoktur; ortalanınca sıfıra büzülür.
     const fluid = doc.width || doc.parts.some(({ selector }) => live.querySelector(selector)?.getBoundingClientRect().width === 0) || [live, ...live.querySelectorAll('*')].some((element) => getComputedStyle(element).containerType !== 'normal');
     const width = fluid ? (doc.width ?? Math.min(widest, Math.max(room, narrowest))) : live.getBoundingClientRect().width;
@@ -125,7 +188,11 @@ export function Anatomy({ doc, story, audience, phone }: { doc: ComponentDoc['an
     const corner = frameOf();
     const outer = around([live, ...found.filter((part) => part && !live.contains(part))].map((element) => element!.getBoundingClientRect()))!;
     const body = { x: outer.x - corner.x, y: outer.y - corner.y, width: outer.width, height: outer.height };
-    setSpots(placeNumbers(readParts(live, found, { x: -corner.x, y: -corner.y }, body), body, corner));
+    const parts = readParts(live, found, framed, { x: -corner.x, y: -corner.y }, body);
+    // Numaralar kesik çerçevenin de dışında durur.
+    const whole = around([body, ...parts.flatMap((part) => (part?.group ? [part.box] : []))])!;
+    setSpots(placeNumbers(parts, whole, corner));
+    delete box.dataset.measuring;
   };
   useEffect(() => {
     measure();
@@ -143,7 +210,11 @@ export function Anatomy({ doc, story, audience, phone }: { doc: ComponentDoc['an
       if (++looks < 10) looking = window.setTimeout(look, 500);
     };
     frame?.addEventListener('load', look);
+    // Gelişini bitiren parça yerine oturmuştur: çizgi son yerine bağlanır.
+    const box = stage.current;
+    box?.addEventListener('animationend', measure);
     return () => {
+      box?.removeEventListener('animationend', measure);
       observer.disconnect();
       window.clearTimeout(late);
       window.clearTimeout(looking);
@@ -163,7 +234,7 @@ export function Anatomy({ doc, story, audience, phone }: { doc: ComponentDoc['an
           (spot, index) =>
             spot && (
               <span key={index} aria-hidden="true">
-                <span className="doc-anatomy__part" data-active={active === index || undefined} style={{ left: spot.box.x, top: spot.box.y, width: spot.box.width, height: spot.box.height }} />
+                <span className="doc-anatomy__part" data-group={spot.group || undefined} data-active={active === index || undefined} style={{ left: spot.box.x, top: spot.box.y, width: spot.box.width, height: spot.box.height }} />
                 <span className="doc-anatomy__number" data-active={active === index || undefined} style={{ left: spot.at.x, top: spot.at.y }}>
                   {index + 1}
                 </span>

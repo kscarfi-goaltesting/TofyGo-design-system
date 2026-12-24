@@ -26,6 +26,9 @@ export default {
     { topic: 'Kapatma', text: 'Aynı butonla kapanır, yazısı "Hide the hint" olur. Yeniden açmanın sınırı yoktur.' },
     { topic: 'Boylar', text: '`md` şıkların altında, `lg` tablette. Söz de aynı boya geçer.' },
     { topic: 'Dar kap', text: "Tofy küçülmez, söz alt satıra iner." },
+    { topic: 'Uzun metin', text: 'İpucu alt satıra iner ve kutu uzar. Çocuğa en fazla iki kısa cümle verin.' },
+    { topic: 'Boş hâl', text: 'Yoktur: ipucu olmayan soruda buton konmaz.' },
+    { topic: 'Hata hâli', text: 'Yoktur: ipucu yazıyla birlikte gelir, sonradan inmez.' },
   ],
   motion: {
     story: 'Default',

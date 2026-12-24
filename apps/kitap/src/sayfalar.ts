@@ -3,11 +3,15 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { iconCategories, iconMeta } from '@tofygo/icons/meta';
 import { sounds } from '@tofygo/motion';
 import type { ComponentDoc } from '../../docs/src/doc.ts';
+import { momentCode, nativeSetup, recipeNames, split } from '../../docs/src/doc/motion-code.ts';
+import { gestures, resultText, sayEnglish, sayTurkish, subjects } from '../../docs/src/pages/screen-reader.ts';
+import { byScale, defaultText, sizeTable, sizeText } from '../../docs/src/doc/sizes.ts';
 // Paketin girişinde bileşen de var; Node .tsx dosyasını çalıştırmaz.
 /* eslint-disable tofygo/no-deep-import */
 import { enMessages } from '../../../packages/core/src/messages/en.ts';
 import { trMessages } from '../../../packages/core/src/messages/tr.ts';
 /* eslint-enable tofygo/no-deep-import */
+import { rootCode } from '../../../scripts/lib/ai-catalog.ts';
 import { readApi, type ComponentApi, type PropApi, type TypeApi } from '../../../scripts/lib/api.ts';
 import { components, kebab, root, type Component } from '../../../scripts/lib/components.ts';
 import { site } from '../../../scripts/lib/site.ts';
@@ -127,12 +131,41 @@ const propTable = ({ props }: TypeApi) => {
   return own.length > 0 && table(['Prop', 'Tip', 'Varsayılan', 'Ne yapar'], own.map(propRow));
 };
 
+const recipeFile = (id: string, file: string) => `${root}apps/docs/src/recipes/${id}/${file}`;
+/** Anların kopyalanan kodu, iki sekmede. Birkaç satıra sığmayan hareketin tarifi de aynı sekmededir. */
+function motionCode({ id, web, native }: Component, { moments }: ComponentDoc['motion']): string | false {
+  const codes = moments.map((moment) => ({ when: moment.when.replaceAll('`', ''), code: momentCode(id, moment) }));
+  const found = codes.filter((entry) => entry.code !== null);
+  if (found.length === 0) return false;
+  const css = found.flatMap(({ when, code }) => (split(code!.web).css ? [`/* ${when} */\n${split(code!.web).css}`] : []));
+  const jsx = [...new Set(found.map(({ code }) => split(code!.web).jsx).filter(Boolean))];
+  const lines = found.flatMap(({ when, code }) => (code!.native ? [`// ${when}\n${code!.native}`] : []));
+  const used = [...new Set(found.flatMap(({ code }) => code!.recipe ?? []))];
+  const recipe = (file: string, lang: string) => used.filter((name) => existsSync(recipeFile(name, file))).map((name) => ({ title: recipeNames[name]!, lang, code: readFileSync(recipeFile(name, file), 'utf8') }));
+  return codeTabs([
+    ...(web ? [{ tab: 'React', files: [...(css.length ? [{ title: `${id}.css`, lang: 'css', code: css.join('\n\n') }] : []), ...(jsx.length ? [{ title: 'Bileşenle', lang: 'tsx', code: jsx.join('\n') }] : []), ...recipe('web.css', 'css')] }] : []),
+    ...(native ? [{ tab: 'React Native', files: [...(lines.length ? [{ title: 'Reanimated', lang: 'tsx', code: `${nativeSetup(lines.join('\n'))}\n\n${lines.join('\n\n')}` }] : []), ...recipe('native.tsx', 'tsx')] }] : []),
+  ]);
+}
+
+/** Boy tablosu: Storybook'takiyle aynı işlevden, token değerlerinden. */
+function sizes({ name, id, audience }: Component, api: ComponentApi): string | false {
+  const part = api.parts.find((entry) => entry.name === name) ?? api.parts[0]!;
+  const found = sizeTable(name, id, part.props.find((prop) => prop.name === 'size'), tokens, audience);
+  if (!found) return false;
+  return table(
+    ['Boy', ...found.columns.map(({ label }) => label), 'Varsayılan'],
+    found.rows.map(({ size, defaults, cells }) => [`**${size}**`, ...cells.map((token) => (token ? sizeText(token) : '')), defaultText(defaults, audience)]),
+  );
+}
+
 function componentPage(component: Component, doc: ComponentDoc, api: ComponentApi): string {
   const { name, id, web, native, audience } = component;
   const path = `bilesenler/${id}.md`;
   const picture = (file: string, alt: string) => `${figure('../', `bilesen/${id}/${file}`, alt)}\n\n`;
   const example = readFileSync(`${folder(name)}${suffix(component)}.example.tsx`, 'utf8');
   const shared = api.parts[0]!.props.filter((prop) => common.has(prop.name));
+  const boxes = sizes(component, api);
   const own = api.vars.map((css) => tokens.find((token) => token.css === css)).filter((token): token is TokenRow => token?.layer === 'component');
   const read = api.vars.map((css) => tokens.find((token) => token.css === css)).filter((token): token is TokenRow => token?.layer === 'semantic');
   const stories = storiesIn(storyFile(name));
@@ -159,6 +192,9 @@ function componentPage(component: Component, doc: ComponentDoc, api: ComponentAp
       ? `{% columns %}\n{% column width="50%" %}\n\n${picture('parcalar', `${name} bileşeninin numaralı parçaları: ${doc.anatomy.parts.map((part, index) => `${index + 1} ${part.name}`).join(', ')}`)}{% endcolumn %}\n\n{% column width="50%" %}\n\n${doc.anatomy.parts.map((part, index) => `${index + 1}. **${part.name}.** ${part.text}`).join('\n')}\n\n{% endcolumn %}\n{% endcolumns %}`
       : doc.anatomy.parts.map((part, index) => `${index + 1}. **${part.name}.** ${part.text}`).join('\n'),
 
+    boxes && '## Boylar',
+    boxes,
+
     '## Davranış',
     table(['Durum', 'Ne olur'], doc.behavior.map(({ topic, text }) => [`**${topic}**`, text])),
 
@@ -166,6 +202,7 @@ function componentPage(component: Component, doc: ComponentDoc, api: ComponentAp
     doc.motion.moments.length > 0
       ? table(['Ne zaman', 'Ne olur', "Token'lar"], doc.motion.moments.map(({ when, what, tokens: used }) => [`**${when}**`, what, used.map((token) => `\`${token}\``).join(' ')]))
       : 'Bu bileşen kıpırdamaz. Göz, ekrandaki asıl harekete kalır.',
+    motionCode(component, doc.motion),
 
     '## Metin',
     doc.writing.rules.length > 0 && list(doc.writing.rules),
@@ -187,9 +224,9 @@ function componentPage(component: Component, doc: ComponentDoc, api: ComponentAp
 
     "## Token'lar",
     own.length > 0
-      ? `Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: \`packages/tokens/tokens/component\`.\n\n<details>\n\n<summary>${name} okur: ${own.length} bileşen token'ı</summary>\n\n${table(['Token', 'Değer', 'Bağlı olduğu'], own.map((token) => [`\`${token.id}\``, tokenText(token), token.chain[0] ? `\`${token.chain[0]}\`` : '']))}\n\n</details>`
+      ? `Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: \`packages/tokens/tokens/component\`.\n\n<details>\n\n<summary>${name} okur: ${own.length} bileşen token'ı</summary>\n\n${table(['Token', 'Değer', 'Bağlı olduğu'], byScale(own).map((token) => [`\`${token.id}\``, tokenText(token), token.chain[0] ? `\`${token.chain[0]}\`` : '']))}\n\n</details>`
       : 'Kendi token\'ı yoktur. Anlamsal değerleri doğrudan okur.',
-    read.length > 0 && `Doğrudan okuduğu anlamsal değerler: ${read.map((token) => `\`${token.id}\``).join(' ')}`,
+    read.length > 0 && `Doğrudan okuduğu anlamsal değerler: ${byScale(read).map((token) => `\`${token.id}\``).join(' ')}`,
 
     '## Yakın bileşenler',
     cards(path, doc.related.map((other) => (other === 'TofyProvider' ? { title: other, text: 'Tema, dil, kitle, ses ve hareket ayarı', to: 'baslangic/kurulum.md' } : { title: other, text: summaries.get(other) ?? '', to: `bilesenler/${kebab(other)}.md` }))),
@@ -319,7 +356,7 @@ function tokenList(): string {
     'Web’de adın başına `--tg-` gelir, nokta tire olur: `space.md` için `--tg-space-md`. React Native’de `useTokens()` aynı adı verir: `t.space.md`.',
     ...families
       .sort((a, b) => rank(a) - rank(b))
-      .flatMap((family) => [`## ${names[family] ?? family}`, table(['Token', 'Değer', 'Ne için'], semantic.filter((token) => token.id.split('.')[0] === family).map((token) => [`\`${token.id}\``, tokenText(token), token.description ?? '']))]),
+      .flatMap((family) => [`## ${names[family] ?? family}`, table(['Token', 'Değer', 'Ne için'], byScale(semantic.filter((token) => token.id.split('.')[0] === family)).map((token) => [`\`${token.id}\``, tokenText(token), token.description ?? '']))]),
     '## Bileşen token’ları',
     `${tokens.filter((token) => token.layer === 'component').length} bileşen token'ı daha var. Her biri kendi bileşeninin sayfasında, en alttadır.`,
   );
@@ -362,6 +399,22 @@ function soundList(): string {
     'Çizgideki her nokta bir sestir; sağa gittikçe ses yükselir.',
     ...kinds.flatMap(([kind, name, text]) => [`## ${name}`, text, table(['Ne zaman', 'Kodda', 'Duyulan süre', 'Düzey'], all.filter(([, sound]) => sound.kind === kind).map(([id, sound]) => [sound.when, `\`${id}\``, `${sound.audible} ms`, `${String(sound.level).replace('.', ',')} LUFS`]))]),
     `[Sesleri Storybook'ta dinleyin](${address}storybook/?path=/docs/temel-ses--belge)`,
+  );
+}
+/** VoiceOver ve TalkBack'in elle denetim listesi. Satırlar Storybook sayfasıyla aynı dosyadan gelir. */
+function screenReader(): string {
+  const path = 'temeller/ekran-okuyucu.md';
+  return page(
+    front({ description: 'VoiceOver ve TalkBack ile elle bakılacak liste: ne yapılır, ne duyulur.', icon: 'ear-listen', tone: 'mint', keywords: ['voiceover', 'talkback', 'elle denetim'] }) + '\n# Ekran okuyucu denetimi',
+    'Gerçek telefonda, gözünüz kapalı deneyin. Dili bir kez İngilizce, bir kez Türkçe yapın. Denenmeyen satır “Denenmedi” kalır.',
+    '## Hareketler',
+    table(['Listedeki adı', 'VoiceOver', 'TalkBack', 'Ne yapar'], gestures.map(({ name, ios, android, does }) => [name, ios, android, does])),
+    ...subjects.flatMap(({ title, page: id, start, steps }) => [
+      `## ${title}`,
+      start,
+      table(['Hareket', 'Beklenen okuma, EN', 'Beklenen okuma, TR', 'iOS', 'Android'], steps.map(({ does, hears, ios, android }) => [does, hears(enMessages, sayEnglish), hears(trMessages, sayTurkish), resultText(ios), resultText(android)])),
+      byName.has(title) ? link(path, title) : `[Soru ekranını açın](${address}storybook/?path=/docs/${id})`,
+    ]),
   );
 }
 /** Hazır metin bir işlevse örnek değerle okunur. */
@@ -453,14 +506,22 @@ export async function pages(): Promise<Map<string, string>> {
     ),
   );
   for (const recipe of recipes) files.set(`hareket/${recipe.id}.md`, recipePage(recipe));
+  files.set('baslangic/kurulum.md', withRoots(readFileSync(`${root}kitap/baslangic/kurulum.md`, 'utf8')));
   files.set('temeller/token-listesi.md', tokenList());
   files.set('temeller/ikon-listesi.md', iconList());
   files.set('temeller/tofy-hareketleri.md', motionList());
   files.set('temeller/ses-listesi.md', soundList());
+  files.set('temeller/ekran-okuyucu.md', screenReader());
   files.set('temeller/performans.md', performance());
   files.set('metin/hazir-metinler.md', messageList());
   files.set('SUMMARY.md', summary(ready));
   return files;
+}
+
+/** Kurulum sayfası elle yazılır, kök kodları tek kaynaktan dolar: sırasıyla React ve React Native. */
+function withRoots(source: string): string {
+  const codes = [rootCode.web, rootCode.native];
+  return source.replace(/(\{% code title="Root\.tsx" %\}\n```tsx\n)[\s\S]*?(\n```)/g, (_, head: string, end: string) => `${head}${codes.shift()!}${end}`);
 }
 
 function summary(ready: Screen[]): string {
@@ -495,6 +556,7 @@ function summary(ready: Screen[]): string {
     at('Ses listesi', 'temeller/ses-listesi.md', 1),
     at('Dil', 'temeller/dil.md'),
     at('Erişilebilirlik', 'temeller/erisilebilirlik.md'),
+    at('Ekran okuyucu denetimi', 'temeller/ekran-okuyucu.md', 1),
     at('Performans', 'temeller/performans.md'),
     at('Tokenlar', 'temeller/tokenlar.md'),
     at('Token listesi', 'temeller/token-listesi.md', 1),

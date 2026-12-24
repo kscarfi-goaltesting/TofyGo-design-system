@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { Fragment, useMemo, useState } from 'react';
 import { CheckCircleIcon, CloseCircleIcon, ListenIcon } from '@tofygo/icons';
 import { AnswerOption, Button, Icon, Select, Stack, Surface, Text, TextField } from '@tofygo/react';
 import { useTokenMeta, type TokenMeta } from '../doc/data.ts';
@@ -30,6 +30,26 @@ const roles = [
   { id: 'critical', name: 'Önemli', use: 'Silme, yalnızca yetişkin', on: 'text.on-critical' },
   { id: 'inverse', name: 'Ters', use: 'Açık ekranda koyu parça', on: 'text.on-inverse' },
 ];
+/** Yoğunluklar: rolün aynı renginin güçlüsü ve sakini. */
+const doses = [
+  { id: 'default', name: 'Kendisi', use: 'Buton, işaret, dolu alan' },
+  { id: 'pressed', name: 'Basılı', use: 'Parmağın altındaki buton' },
+  { id: 'strong', name: 'Güçlü', use: 'Küçük dolu işaret' },
+  { id: 'subtle', name: 'Sakin', use: 'Yazının arkasındaki geniş zemin' },
+  { id: 'subtlest', name: 'En sakin', use: 'Kutunun ya da şeridin zemini' },
+];
+/** Eksik yoğunluğun nedeni. Hangisinin eksik olduğu token'lardan okunur, burada yazılmaz. */
+const missing: Record<string, string> = {
+  primary: 'Eksiği yok. Markanın rengi olduğu için her yerde durur.',
+  secondary: 'Kendisi zaten sakindir. Daha açığı zemine, daha koyusu ana butona karışır.',
+  neutral: 'Sakin zemin gerekirse `surface.sunken` kullanılır, ikinci bir gri lila açılmaz.',
+  accent: 'Ekranda tek ve dolu durur. Sakin bir sarı “henüz değil” gibi okunur.',
+  correct: 'Sonuçtur, buton değildir: basılmaz.',
+  'not-yet': 'Sonuçtur, buton değildir: basılmaz.',
+  info: 'Sakin bir nottur. Güçlenirse doğru cevapla yarışır.',
+  critical: 'Kendisi en güçlü tondur, bir üstü yoktur.',
+  inverse: 'Açık ekrandaki tek koyu parçadır. Basılmaz, sakinleşince ters olmaz.',
+};
 const variable = (id: string) => `var(--tg-${id.replaceAll('.', '-')})`;
 
 /** WCAG 2.2 kontrast oranı. */
@@ -148,6 +168,26 @@ export function ColorPage() {
             </Live>
           ))}
         </div>
+      </Section>
+
+      <Section id="yogunluk" title="Rolün yoğunlukları" lead="Bir rolün rengi en fazla beş yoğunlukta gelir. İşi olmayan yoğunluk açılmaz.">
+        <div className="doc-doses">
+          <Table
+            title="Hangi rolde hangisi var"
+            head={['Rol', ...doses.map((dose) => dose.name), 'Olmayan neden yok']}
+            rows={roles.map((role) => [
+              <Fragment key="r">
+                <strong>{role.name}</strong> <code className="doc-code">{role.id}</code>
+              </Fragment>,
+              ...doses.map((dose) =>
+                value(`fill.${role.id}.${dose.id}`) ? <span key={dose.id} className="doc-dose" role="img" aria-label="Var" style={{ backgroundColor: variable(`fill.${role.id}.${dose.id}`) }} /> : <span key={dose.id} className="doc-dose__none">yok</span>,
+              ),
+              plainCode(missing[role.id]!),
+            ])}
+          />
+        </div>
+        <p>{plainCode('Adı `fill.primary.subtle` diye okunur: önce rol, sonra yoğunluk.')}</p>
+        <List items={doses.map((dose) => plainCode(`${dose.name} (\`${dose.id}\`): ${dose.use}.`))} />
       </Section>
 
       <Section id="denetim" title="Canlı kontrast denetimi" lead="İki token seçin. Dört modun sonucu birlikte görünür. Yazı için en az 4,5, ikon ve kenar için en az 3 gerekir.">

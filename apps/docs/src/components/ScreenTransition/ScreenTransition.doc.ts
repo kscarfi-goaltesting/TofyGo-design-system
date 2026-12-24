@@ -10,7 +10,7 @@ export default {
   ],
   anatomy: {
     story: 'Default',
-    parts: [{ name: 'Ekran', selector: '.tg-screen-transition__screen', text: 'Kendi zeminiyle gelen bütün sayfa. Geçişte iki tanesi yan yana durur.' }],
+    parts: [{ name: 'Ekran', selector: '.tg-screen-transition__screen', text: 'Kendi zeminiyle gelen bütün sayfa. Geçişte iki tanesi yan yana durur.', frame: true }],
   },
   rules: [
     { id: 'has-heading', do: 'Her ekranın bir başlığı var.', dont: 'Ekran başlıksız geliyor.', why: 'Odak yeni ekranın ilk başlığına gider. Başlık yoksa okuyucu nerede olduğunu söyleyemez.' },
@@ -23,6 +23,10 @@ export default {
     { topic: 'Yön', text: '`back` geri dönüştür, sayfa öbür yana kayar.' },
     { topic: 'Yeni şehir', text: '`kind="city"` dar kapta Tofy\'yi 2,4 saniye yürütür. 600 px ve üstünde sayfa kayar, çünkü şehre `CityWindow` içinden girilir.' },
     { topic: 'Boy', text: 'Bulunduğu alanı doldurur. İçindeki ekran kendi zeminini getirir.' },
+    { topic: 'Dar kap', text: 'Alanı ne kadarsa sayfa o kadar kayar.' },
+    { topic: 'Uzun metin', text: 'Yoktur: kendi yazısı yoktur. Metni içindeki ekran taşır.' },
+    { topic: 'Boş hâl', text: 'İlk ekran hareketsiz gelir, çünkü arkasında gidecek bir ekran yoktur.' },
+    { topic: 'Hata hâli', text: 'Yoktur: gelemeyen ekranın yerine uygulama `OfflineState` verir, o da aynı geçişle gelir.' },
   ],
   motion: {
     story: 'Default',

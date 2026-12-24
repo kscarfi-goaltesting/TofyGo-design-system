@@ -1,6 +1,6 @@
 /**
  * Renk görüşü benzetimi. Dönüşümler Machado, Oliveira ve Fernandes (2009) tablosundan, tam şiddette.
- * Token derlemesindeki renk körlüğü denetimi de aynı tabloyu kullanır.
+ * Kabul denetimi (`scripts/acceptance.ts`) durumların renk görmeden ayrıldığını aynı tabloyla ölçer.
  */
 const matrices: Record<string, number[]> = {
   protanopia: [0.152286, 1.052583, -0.204868, 0.114503, 0.786281, 0.099216, -0.003882, -0.048116, 1.051998],

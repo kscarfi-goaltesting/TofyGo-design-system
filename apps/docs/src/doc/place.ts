@@ -8,11 +8,13 @@ export interface Part {
   target: Box;
   /** Çizginin üstünden geçmemesi gereken yazılar ve çizimler. */
   avoid: Box[];
+  /** Kutusu kesik çerçeveyle çizilen grup. */
+  group?: boolean;
 }
-export interface Spot { box: Box; at: Point; to: Point }
-
 const sides = ['top', 'bottom', 'left', 'right'] as const;
 type Side = (typeof sides)[number];
+export interface Spot { box: Box; at: Point; to: Point; side: Side; group?: boolean | undefined }
+
 /** Numaranın yarıçapı, bileşene uzaklığı ve iki numaranın arası. */
 export const radius = 14;
 export const ring = 36;
@@ -50,7 +52,7 @@ export function placeNumbers(parts: (Part | null)[], body: Box, stage: { width: 
   const line: Record<Side, number> = { top: body.y - ring, bottom: body.y + body.height + ring, left: body.x - ring, right: body.x + body.width + ring };
   const options = parts.map((part) => {
     if (!part) return [];
-    const { box, target, avoid } = part;
+    const { box, target, avoid, group } = part;
     return allowed.flatMap((side) =>
       stops.flatMap((stop) =>
         shifts.map((shift) => {
@@ -62,7 +64,7 @@ export function placeNumbers(parts: (Part | null)[], body: Box, stage: { width: 
           const at = flat ? { x: along + shift, y: line[side] } : { x: line[side], y: along + shift };
           const outside = at.x < radius || at.y < radius || at.x > stage.width - radius || at.y > stage.height - radius;
           const covered = avoid.filter((other) => crosses(at, to, grown(other, 1))).length;
-          return { spot: { box, at, to }, cost: distance(at, to) + covered * 300 + Math.abs(shift) * 1.5 + Math.abs(stop - 0.5) * 20 + (outside ? 5000 : 0) };
+          return { spot: { box, at, to, side, group }, cost: distance(at, to) + covered * 300 + Math.abs(shift) * 1.5 + Math.abs(stop - 0.5) * 20 + (outside ? 5000 : 0) };
         }),
       ),
     );
@@ -73,7 +75,9 @@ export function placeNumbers(parts: (Part | null)[], body: Box, stage: { width: 
       if (!other || at === index) return sum;
       const near = distance(spot.at, other.at) < apart ? 3000 : 0;
       const over = crosses(spot.at, spot.to, grown({ ...other.at, width: 0, height: 0 }, radius + 2)) || crosses(other.at, other.to, grown({ ...spot.at, width: 0, height: 0 }, radius + 2)) ? 1500 : 0;
-      return sum + near + over + (meet(spot, other) ? 800 : 0);
+      // Grubun numarası ile içindekinin numarası aynı kenardan çıkarsa ikisi aynı yeri gösterir sanılır.
+      const alike = spot.side === other.side && (spot.group || other.group) ? 250 : 0;
+      return sum + near + over + alike + (meet(spot, other) ? 800 : 0);
     }, 0);
   // Her tur, öbürlerinin yerine bakıp her numaraya en iyi yeri yeniden arar.
   for (let round = 0; round < 6; round++) {

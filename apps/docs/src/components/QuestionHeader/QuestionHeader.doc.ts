@@ -25,6 +25,9 @@ export default {
     { topic: 'Uzun soru', text: 'Cümle alt satıra iner, buton ortada kalır. Satırlar dengeli bölünür.' },
     { topic: 'Sorunun sırası', text: '`position` ekranda görünmez, okuyucu sorudan önce söyler. Görünen sıra LessonProgress içindedir.' },
     { topic: 'Yeniden dinleme', text: 'Çalarken basınca cümle baştan başlar. Sınırı ve sayacı yoktur.' },
+    { topic: 'Dar kap', text: 'Buton solda kalır, cümle yanındaki yere sarılır.' },
+    { topic: 'Boş hâl', text: 'Ses verilmezse buton çizilmez ve cümle başa gelir. Soru cümlesi her zaman vardır.' },
+    { topic: 'Hata hâli', text: 'Ses gelmezse buton bunu söyler ve dokununca yeniden dener. Soru yazıyla okunur kalır.' },
   ],
   motion: { moments: [] },
   writing: {

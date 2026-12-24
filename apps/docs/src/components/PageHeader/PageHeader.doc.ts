@@ -27,6 +27,8 @@ export default {
     { topic: 'Dar kap', text: 'Yan iş sığmıyorsa başlığın altına iner. İkon butonu her ekranda yanda kalır.' },
     { topic: 'Kenar hizası', text: 'Geri oku ve sağdaki ikon sayfanın içeriğiyle aynı dikey çizgidedir. Basılı tonları kenara taşar.' },
     { topic: 'Boylar', text: '`md` çoğu ekran, `lg` yolculuğun büyük anları içindir. İkisi de kap genişledikçe büyür.' },
+    { topic: 'Boş hâl', text: 'Geri butonu ve yan iş verilmezse yeri de kalmaz. Başlık her zaman vardır.' },
+    { topic: 'Hata hâli', text: 'Yoktur: başlık sonuç söylemez. Sayfanın sorununu altındaki `Banner` ya da `Alert` anlatır.' },
   ],
   motion: { moments: [] },
   writing: {

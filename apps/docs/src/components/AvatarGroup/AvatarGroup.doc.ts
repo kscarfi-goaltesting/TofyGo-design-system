@@ -23,6 +23,9 @@ export default {
   behavior: [
     { topic: 'Dar kap', text: 'Sığmayan işaretler alt satıra iner, hiçbiri kesilmez.' },
     { topic: 'Kalan sayı', text: '`max` verilmezse herkes görünür. Verilirse kalanlar "+3" diye yazılır.' },
+    { topic: 'Uzun metin', text: 'Adlar görünmez, ekran okuyucu tek tek söyler. Adı okunması gereken yerde `ChildRow` kullanılır.' },
+    { topic: 'Boş hâl', text: 'Kimse yoksa grup konmaz. Yerine bir `EmptyState` gelir.' },
+    { topic: 'Hata hâli', text: 'Bir damga inemezse o kişinin baş harfi görünür. Öbürleri yerinden oynamaz.' },
   ],
   motion: { moments: [] },
   writing: {

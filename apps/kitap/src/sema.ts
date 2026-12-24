@@ -302,6 +302,14 @@ const chapterIcon: Record<string, [tone: (typeof tones)[number], icon: string]> 
   'temel-tokenlar': ['lilac', 'tuning'],
 };
 
+/** İlk sayfadaki sayıların altında duran küçük örnekler: sayının neyi saydığı görünür. */
+const samples: Record<'bileşen' | 'token' | 'ikon' | 'hareket', (x: number, y: number) => string> = {
+  bileşen: (x, y) => rect(x, y, 56, 24, color('fill.primary.default'), 9) + icon('play', x + 20, y + 4, 16, color('text.on-primary')) + rect(x + 65, y + 1, 42, 22, color('fill.primary.default'), 11) + `<circle cx="${n(x + 96)}" cy="${n(y + 12)}" r="8" fill="${color('fill.knob')}"/>`,
+  token: (x, y) => (['passport', 'dusk', 'mint', 'street-light', 'coral'] as const).map((tone, index) => `<circle cx="${n(x + 12 + index * 20)}" cy="${n(y + 12)}" r="12" fill="${color(`tone.${tone}.surface`)}" stroke="${color('tone.lilac.surface')}" stroke-width="3"/>`).join(''),
+  ikon: (x, y) => ['listen', 'reading', 'passport', 'star'].map((name, index) => icon(name, x + index * 28, y, 24)).join(''),
+  hareket: (x, y) => [0, 1, 2, 3].map((index) => paw(x + index * 28, y + (index % 2 ? 0 : 5), 22, color('fill.primary.default'), 90)).join(''),
+};
+
 export const drawings: Record<string, Drawing> = {
   // İzler koyu temada da açık tondadır: dört kutuyu ayıran onlardır.
   sayilar: {
@@ -319,7 +327,7 @@ export const drawings: Record<string, Drawing> = {
         12,
         152,
         ([count, name, tone], x, y, w) =>
-          clipped(x, y, w, 152, 24, rect(x, y, w, 152, color(`tone.${tone}.surface`)) + `<g data-theme="light">${paw(x + w - 84, y + 78, 120, color(`tone.${tone}.paw`), -16)}</g>`) + text(x + 20, y + 68, String(count), { title: true, size: 48 }) + text(x + 20, y + 100, name),
+          rect(x, y, w, 152, color(`tone.${tone}.surface`), 24) + text(x + 20, y + 68, String(count), { title: true, size: 48 }) + text(x + 20, y + 98, name) + samples[name](x + 20, y + 112),
       ),
   },
   'performans/butce': {

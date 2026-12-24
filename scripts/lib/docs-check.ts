@@ -1,7 +1,10 @@
 // Belge verisini denetler: 11 bölüm dolu mu, dil kurallarına uyuyor mu, adı geçen token ve bileşen var mı?
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { existsSync, globSync, readdirSync, readFileSync } from 'node:fs';
 import { brandSpelling, childWords, countWords, longDash, sentences, wordLimits } from '@tofygo/lint/words';
 import type { ComponentDoc, ScreenDoc } from '../../apps/docs/src/doc.ts';
+import { shared, sizeTable, unmeasured, type Token } from '../../apps/docs/src/doc/sizes.ts';
+import { stateRows } from '../../apps/docs/src/doc/states.ts';
+import { readApi } from './api.ts';
 import { components, root, type Component } from './components.ts';
 
 /** Yetişkinin okuduğu metin: cümle boyu, uzun çizgi, marka adı. */
@@ -41,11 +44,64 @@ export async function checkScreens(): Promise<string[]> {
   return problems.flat();
 }
 
+/** Her sayfanın davranış bölümünde aranan dört konu. Geçerli olmayan konu da yazılır: "Yoktur, çünkü…". */
+export const topics: [name: string, test: RegExp][] = [
+  ['Dar kap, Dar ekran ya da Dar pencere', /^Dar (?:kap|ekran|pencere)$/],
+  ['Uzun metin (Uzun ad, Uzun içerik…)', /^Uzun /],
+  ['Boş hâl', /^Boş hâl$/],
+  ['Hata hâli', /^Hata hâli$/],
+];
+export const missingTopics = (behavior: ComponentDoc['behavior']): string[] => topics.filter(([, test]) => !behavior.some(({ topic, text }) => test.test(topic) && text.trim())).map(([name]) => name);
+
+/** Bileşenin kendi kodu ve içe aktardığı her dosya: kodu ve stili. */
+function webSource(name: string): string {
+  const seen = new Map<string, string>();
+  const open = (path: string) => {
+    if (seen.has(path) || !existsSync(path)) return;
+    const text = readFileSync(path, 'utf8');
+    seen.set(path, text);
+    const style = path.replace(/\.tsx$/, '.css');
+    if (style !== path) open(style);
+    for (const [, next] of text.matchAll(/from '(\.[^']+)'|import '(\.[^']+)'/g)) if (next) open(new URL(next, `file://${path}`).pathname);
+  };
+  open(`${root}packages/react/src/${name}/${name}.tsx`);
+  const code = [...seen.values()].join('\n');
+  // Stiller içe aktarılmaz, `styles.css` ile gelir: sınıfı kullanılan dosya bileşenindir.
+  const styles = globSync('packages/react/src/*/*.css', { cwd: root }).map((file) => readFileSync(root + file, 'utf8'));
+  const shared = styles.filter((css) => [...css.matchAll(/^\.(tg-[\w-]+)/gm)].some(([, name]) => new RegExp(`\\b${name}\\b(?!-)`).test(code)));
+  return [code, ...shared].join('\n');
+}
+
+/** Sayfanın kendisinin çizdikleri: boy tablosu eksik kalmasın, ödünç alınan token gerçekten okunsun, basılan bileşenin hâl sırası olsun. */
+export function checkViews(targets: Component[], tokens: Token[]): string[] {
+  const problems: string[] = [];
+  const api = readApi(targets.map((c) => c.name));
+  for (const c of targets) {
+    const part = api[c.name]!.parts.find((entry) => entry.name === c.name) ?? api[c.name]!.parts[0]!;
+    const size = part.props.find((prop) => prop.name === 'size');
+    const table = sizeTable(c.name, c.id, size, tokens, c.audience);
+    if (size?.values && size.values.length > 1 && !table && !unmeasured[c.name]) problems.push(`${c.name}: boyu var, boy tablosu boş. apps/docs/src/doc/sizes.ts içindeki sütunlara bak`);
+    if (table?.rows.some(({ cells }) => cells.every((cell) => !cell))) problems.push(`${c.name}: boy tablosunda bütün hücreleri boş bir satır var`);
+    if (!c.web) continue;
+    const source = webSource(c.name);
+    for (const token of Object.values(shared[c.name] ?? {}).flatMap((entry) => (typeof entry === 'string' ? [entry] : Object.values(entry)))) {
+      const variable = `--tg-${token.replaceAll('.', '-').replace(/-?\*.*$/, '')}`;
+      if (!source.includes(variable)) problems.push(`${c.name}: boy tablosu \`${token}\` gösteriyor ama bileşen onu okumuyor. apps/docs/src/doc/sizes.ts`);
+    }
+    const own = readFileSync(`${root}packages/react/src/${c.name}/${c.name}.tsx`, 'utf8');
+    const row = stateRows[c.name];
+    // Fieldset alanları toplar, kendisi yazılmaz.
+    if (!row && (/\btg-press\b/.test(own) || /\b(?:FieldBox|useField)\b.*internal\/field\.tsx/.test(own) && c.name !== 'Fieldset')) problems.push(`${c.name}: basılıyor ya da yazılıyor ama hâl sırası yok. apps/docs/src/doc/states.ts`);
+    for (const [, name] of (row?.target ?? '').matchAll(/\.(tg-[\w-]+)/g)) if (!source.includes(name!)) problems.push(`${c.name}: hâl sırası olmayan bir parçayı arıyor: .${name}. apps/docs/src/doc/states.ts`);
+  }
+  return problems;
+}
+
 export async function checkDocs(targets: Component[]): Promise<string[]> {
-  const meta = JSON.parse(readFileSync(`${root}packages/tokens/dist/meta.json`, 'utf8')) as { id: string }[];
+  const meta = JSON.parse(readFileSync(`${root}packages/tokens/dist/meta.json`, 'utf8')) as Token[];
   const tokens = new Set(meta.map((token) => token.id));
   const names = new Set(components.map((c) => c.name).concat('TofyProvider'));
-  const problems: string[] = [];
+  const problems: string[] = checkViews(targets, meta);
   for (const c of targets) {
     const base = `${root}apps/docs/src/components/${c.name}/${c.name}`;
     const say = (text: string) => problems.push(`${c.name}.doc.ts: ${text}`);
@@ -61,7 +117,7 @@ export async function checkDocs(targets: Component[]): Promise<string[]> {
     if (doc.whenNot.length < 2) say('whenNot en az iki madde ister');
     if (doc.anatomy.parts.length < 1) say('anatomy boş');
     if (doc.rules.length < 3) say('rules en az üç doğru-yanlış çifti ister');
-    if (doc.behavior.length < 2) say('behavior en az iki konu ister: dar kap, uzun metin…');
+    for (const topic of missingTopics(doc.behavior)) say(`behavior içinde "${topic}" konusu yok. Geçerli değilse nedenini tek cümleyle yaz: "Yoktur: …"`);
     if (doc.writing.rules.length < 1 && doc.writing.examples.length < 1) say('writing boş');
     if (doc.accessibility.says.length < 1) say('accessibility.says boş: ekran okuyucunun söylediği cümle');
     if (doc.related.length < 1) say('related boş');

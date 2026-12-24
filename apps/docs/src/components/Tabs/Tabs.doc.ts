@@ -28,6 +28,9 @@ export default {
     { topic: 'Paneller', text: 'Bir panel ilk açılışta kurulur. Sonra gizlenir ama yazılan ve seçilenler durur.' },
     { topic: 'Odak', text: 'Panel değişince odak sekmede kalır, içeriğe atlamaz.' },
     { topic: 'Boylar', text: '`sm`, `md` ve `lg`, aynı boydaki butonla aynı yüksekliktedir.' },
+    { topic: 'Uzun metin', text: 'Sekmenin adı bölünmez, satır kayar. Panelin yazısı alt satıra iner ve sayfa uzar.' },
+    { topic: 'Boş hâl', text: 'Bir sekme her zaman seçilidir. İçeriği olmayan panele `EmptyState` konur, sekme kalkmaz.' },
+    { topic: 'Hata hâli', text: 'Sekmenin hata hâli yoktur. Yüklenemeyen panelin içine `Alert` konur, öbür sekmeler çalışır.' },
   ],
   motion: {
     story: 'Default',

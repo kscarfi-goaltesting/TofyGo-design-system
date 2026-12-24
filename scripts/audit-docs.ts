@@ -56,6 +56,15 @@ const headings = (page: Page) =>
     return own.filter((el) => level(el) === 1).length === 1 ? null : 'sayfada tek h1 yok';
   });
 
+/** Prop panelinde her satırın bir seçilisi olmalı: örneğin o an neyle çizildiği panelden okunur. */
+const unset = (page: Page) =>
+  page.evaluate(() => {
+    const rows = [...document.querySelectorAll('.doc-play__props [role="radiogroup"], .doc-play__props .tg-option-value')];
+    const empty = rows.filter((row) => (row.matches('[role="radiogroup"]') ? !row.querySelector('input:checked, [aria-checked="true"]') : row.hasAttribute('data-empty')));
+    const nameOf = (row: Element) => row.closest('.tg-field')?.querySelector('.tg-field__label')?.textContent ?? row.outerHTML.slice(0, 80);
+    return empty.length ? `panelde seçilisi olmayan satır: ${empty.map(nameOf).join(', ')}` : null;
+  });
+
 /** Sayfa açılırken bir örnek odağı almamalı, açık bir katman da sayfayı kapatmamalı. */
 const opening = (page: Page) =>
   page.evaluate(() => {
@@ -101,6 +110,7 @@ await Promise.all(
         add('', await opening(page));
         for (const found of await runAxe(page)) add('açık', found);
         add('', await headings(page));
+        add('', await unset(page));
         for (const href of new Set(await page.evaluate(() => [...document.querySelectorAll<HTMLAnchorElement>('.doc a[href]')].filter((link) => !link.closest('.doc-live')).map((link) => link.href)))) {
           const why = await broken(href);
           if (why) add('', `kırık bağlantı ${href}: ${why}`);

@@ -29,6 +29,10 @@ export default {
     { topic: 'Uygulama içi geçiş', text: 'Web\'de `href` ve `onPress` birlikte verilir: sayfa yenilenmez, Ctrl ile basınca yeni sekme açılır. Native\'de `onPress` yeter.' },
     { topic: 'Ziyaret edilmiş', text: 'Web\'de bir belgeye giden bağlantı, açıldıktan sonra yardımcı yazının rengini alır. Uygulama içi geçişte renk değişmez.' },
     { topic: 'İki platformun farkı', text: 'Alt çizginin kalınlığını native\'de sistem verir. Orada cümlenin dışındaki bağlantıya hep `standalone` yazılır.' },
+    { topic: 'Dar kap', text: 'Cümleyle birlikte alt satıra iner. `standalone` bağlantı da kabından taşmaz.' },
+    { topic: 'Uzun metin', text: 'İki satıra bölünür, alt çizgi iki satırda da sürer.' },
+    { topic: 'Boş hâl', text: 'Yoktur: bağlantının yazısı gideceği yeri söyler. Yazısız bağlantı olmaz.' },
+    { topic: 'Hata hâli', text: 'Bağlantı hatayı göstermez. Açılmayan sayfanın nedenini gidilen ekran söyler.' },
   ],
   motion: {
     story: 'Standalone',

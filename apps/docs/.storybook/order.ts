@@ -2,7 +2,7 @@
 const order: (string | string[])[] = [
   'Başlangıç',
   'Temeller',
-  ['İlkeler', 'Renk', 'Koyu mod', 'Yazı', 'Boşluk ve boyut', 'Hareket', 'Tofy', 'İkonlar', 'Çizimler', 'Ses ve titreşim', 'Dil', 'Erişilebilirlik', 'Performans', 'Tokenlar'],
+  ['İlkeler', 'Renk', 'Koyu mod', 'Yazı', 'Boşluk ve boyut', 'Hareket', 'Tofy', 'İkonlar', 'Çizimler', 'Ses ve titreşim', 'Dil', 'Erişilebilirlik', 'Ekran okuyucu denetimi', 'Performans', 'Tokenlar'],
   'Bileşenler',
   ['Yazı ve düzen', 'Eylem', 'Form', 'Gezinme', 'Açılır katman', 'Veri ve içerik', 'Soru', 'Ses ve konuşma', 'Oyun', 'Yolculuk', 'Tofy', 'Durum', 'Rapor'],
   'Ekranlar',

@@ -19,6 +19,8 @@ export default {
     { topic: 'Boşluklar', text: 'Yalnızca ölçekteki adlar: xs 8, sm 16, md 24, lg 32, xl 48, 2xl 64 px.' },
     { topic: 'Uzun yazı', text: 'Yan yana dizide yazı kalan yere sarılır, satırı taşırmaz.' },
     { topic: 'Kalan yer', text: '`grow` alan parça boş yeri doldurur. İkisi birden alırsa yer eşit bölünür.' },
+    { topic: 'Boş hâl', text: 'İçinde parça yoksa yer kaplamaz. Yalnızca `padding` verildiyse o boşluk kalır.' },
+    { topic: 'Hata hâli', text: 'Yoktur: yalnızca dizer. Hatayı içindeki parça gösterir.' },
   ],
   motion: { moments: [] },
   writing: {

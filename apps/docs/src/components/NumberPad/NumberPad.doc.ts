@@ -25,8 +25,10 @@ export default {
   behavior: [
     { topic: 'Telefonun klavyesi', text: 'Açılmaz. Göstergeye dokununca da tuşlar ekranda kalır.' },
     { topic: 'Bağlı klavye', text: 'Rakamlar, silme tuşu ve Enter çalışır.' },
-    { topic: 'Boşken', text: 'Silme ve onay tuşu kapalıdır.' },
-    { topic: 'Genişlik', text: 'En çok 280 ya da 320 px. Tuşlar başparmağın yetiştiği yerde kalır.' },
+    { topic: 'Boş hâl', text: 'Henüz rakam yokken silme ve onay tuşu kapalıdır.' },
+    { topic: 'Dar kap', text: 'Tuşlar kapla birlikte daralır. Geniş yerde en çok 280 ya da 320 px olur, başparmağın yanında kalır.' },
+    { topic: 'Uzun metin', text: '`maxLength` dolunca yeni rakam eklenmez. Gösterge taşmaz.' },
+    { topic: 'Hata hâli', text: 'Yanlış sayıyı bileşen bilmez. Sonucu uygulama, göstergenin yakınında bir cümleyle söyler.' },
   ],
   motion: { story: 'Default', moments: [{ when: 'Tuşa basınca', what: 'Tuş 2 px iner ve bir ton koyulaşır, bırakınca döner.', tokens: ['motion.press-in', 'motion.press-out', 'motion.trace'] }] },
   writing: {

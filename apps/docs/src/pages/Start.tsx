@@ -9,6 +9,8 @@ import { DocLink, Hero, Page, Section } from '../doc/layout.tsx';
 import { Snippet } from '../doc/motion.tsx';
 import { groupTones } from '../doc/page.tsx';
 import { FirstScreen } from '../doc/first-screen.tsx';
+import nativeRoot from '../doc/first-screen/native-root.tsx?highlight';
+import webRoot from '../doc/first-screen/web-root.tsx?highlight';
 
 const from = (...names: string[]) => names.map((name) => `${repository}/releases/download/v${version}/tofygo-${name}-${version}.tgz`).join(' \\\n  ');
 /** Paketler bir kayıt deposunda değil, GitHub sürüm sayfasında durur. `scripts/install-test.ts` bu yolu dener. */
@@ -112,9 +114,10 @@ export function StartPage() {
           <li>
             <h3 className="doc-h3">Sağlayıcıyı bir kez koyun</h3>
             <div className="doc-pair">
-              <Snippet title="React" text={`import '@tofygo/react/styles.css';\nimport '@tofygo/art/fonts.css';\nimport { TofyProvider } from '@tofygo/react';\n\n<TofyProvider>\n  <App />\n</TofyProvider>`} />
-              <Snippet title="React Native" text={`import { TofyProvider } from '@tofygo/react-native';\n\n<TofyProvider>\n  <App />\n</TofyProvider>`} />
+              <Snippet title="React" text={webRoot.text} />
+              <Snippet title="React Native" text={nativeRoot.text} />
             </div>
+            <p>Telefonda kök iki şey daha ister. <code>SafeAreaProvider</code> olmadan çentik payı sıfır sayılır. Fontlar yüklenmeden çizilen yazı yanlış ölçülür.</p>
           </li>
           <li>
             <h3 className="doc-h3">Soru ekranını kopyalayın</h3>

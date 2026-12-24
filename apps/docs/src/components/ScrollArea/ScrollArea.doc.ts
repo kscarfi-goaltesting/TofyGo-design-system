@@ -22,9 +22,12 @@ export default {
   ],
   behavior: [
     { topic: 'Yükseklik', text: '200, 320 ya da 480 px. İçerik kısaysa alan da kısadır.' },
-    { topic: 'Sığan içerik', text: 'Kaymayan alanda çizgi ve Tab durağı yoktur.' },
+    { topic: 'Boş hâl', text: 'İçerik yoksa ya da sığıyorsa alan kaymaz. Çizgi ve Tab durağı da olmaz.' },
     { topic: 'Yana kayma', text: 'İçerik doğal genişliğinde durur, sayfa taşmaz.' },
     { topic: 'Kaydırma çubuğu', text: 'Sistemin çubuğudur. Yeniden çizilmez, yalnızca rengi uyar.' },
+    { topic: 'Dar kap', text: 'Kabının genişliğini doldurur. Yazılar alt satıra iner, alan uzamaz ve içi kayar.' },
+    { topic: 'Uzun metin', text: 'Alanın içinde kayar. Devamı olduğunu kenardaki çizgi gösterir.' },
+    { topic: 'Hata hâli', text: 'Yoktur: yalnızca kaydırır. Yüklenemeyen içeriğin yerine `Alert` konur.' },
   ],
   motion: { moments: [{ when: 'Uca gelince', what: 'Devam çizgisi silinir, karşı uçtaki belirir.', tokens: ['motion.fade'] }] },
   writing: {

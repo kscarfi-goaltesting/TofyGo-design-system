@@ -19,10 +19,12 @@ export default {
     { id: 'no-text', do: 'Yazı görselin altında.', dont: 'Yazı görselin üstünde.', why: 'Görselin üstündeki yazı her resimde okunmaz. Büyütülmez ve ekran okuyucuya ulaşmaz.' },
   ],
   behavior: [
-    { topic: 'Beklerken', text: 'Yer baştan ayrılır, görsel gelince hiçbir şey kaymaz.' },
-    { topic: 'Gelmezse', text: 'Çerçevede alt metin görünür. Uzunsa çerçeve uzar, yazı kesilmez.' },
+    { topic: 'Boş hâl', text: 'Görsel beklenirken yeri ayrılmıştır. Gelince hiçbir şey kaymaz.' },
+    { topic: 'Hata hâli', text: 'Görsel gelmezse çerçevede alt metin görünür. Uzunsa çerçeve uzar, yazı kesilmez.' },
     { topic: 'Süs görseli', text: '`alt=""` verilir. Okunmaz, gelmezse yerine bir şey yazılmaz.' },
     { topic: 'Yükleme', text: 'Ekrana yaklaşınca yüklenir. İlk ekranda görünen görsele `priority` verilir.' },
+    { topic: 'Dar kap', text: 'Kabını doldurur ve oranını korur. Daralınca yüksekliği de birlikte küçülür.' },
+    { topic: 'Uzun metin', text: 'Yalnızca alt metin yazıdır. Ekran okuyucu tamamını söyler, görsel gelmezse çerçeve ona göre uzar.' },
   ],
   motion: { moments: [{ when: 'Yüklenince', what: 'Zemin silinir, görsel belirir. Yeri değişmez.', tokens: ['motion.fade'] }] },
   writing: {

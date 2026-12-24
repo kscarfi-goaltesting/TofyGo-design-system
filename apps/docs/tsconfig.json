@@ -7,5 +7,5 @@
     }
   },
   "include": ["src", ".storybook"],
-  "exclude": ["src/**/*.native.*", "src/recipes/*/native.tsx"]
+  "exclude": ["src/**/*.native.*", "src/recipes/*/native.tsx", "src/doc/first-screen"]
 }

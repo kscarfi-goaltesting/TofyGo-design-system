@@ -19,6 +19,10 @@ export default {
     { topic: 'İlk saniye', text: 'Hiçbir şey görünmez. Kısa bekleme göz kırpması gibi durmasın diye.' },
     { topic: 'Renk', text: 'Butonun içinde yazının rengini alır, boş parmaklar aynı rengin soluğudur.' },
     { topic: 'Boylar', text: '24, 48 ve 96 px. En küçüğü buton ve satır içindir.' },
+    { topic: 'Dar kap', text: 'Boyu değişmez, dar kapta ezilmez.' },
+    { topic: 'Uzun metin', text: 'Yoktur: sözü görünmez, ekran okuyucu söyler. Görünen bir cümle için `LoadingPaws` kullanılır.' },
+    { topic: 'Boş hâl', text: 'Yoktur: beklenen bir şey yoksa konmaz.' },
+    { topic: 'Hata hâli', text: 'Kendisi durmaz: iş yarıda kalınca uygulama onu kaldırır. Yerine `Alert` ya da `OfflineState` gelir.' },
   ],
   motion: {
     story: 'Default',

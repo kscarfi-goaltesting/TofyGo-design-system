@@ -24,6 +24,10 @@ export default {
     { topic: 'Alt parça', text: 'Klavyeyle birlikte yükselir ve iner. Güvenli alan payı klavyenin arkasında kalır.' },
     { topic: 'Butona dokunmak', text: 'Klavye açıkken ilk dokunuş sayılır. Önce klavyeyi kapatmak gerekmez.' },
     { topic: 'Ekranın içinde', text: '`SafeAreaScreen` içinde kenardan kenara uzanır. Ekranın `scroll` seçeneği açılmaz, form kendisi kayar.' },
+    { topic: 'Dar kap', text: 'Form ekranın genişliğini alır. Yatay telefonda klavyeden kalan yer kısalır, form içinde kayar.' },
+    { topic: 'Uzun metin', text: 'Alan uzayınca form kayar, imleç klavyenin üstünde kalır.' },
+    { topic: 'Boş hâl', text: 'Yoktur: alanı olmayan ekranda gerekmez.' },
+    { topic: 'Hata hâli', text: 'Kendi hata hâli yoktur. Eksik alanın mesajı alanın altındadır, uygulama odağı oraya taşır.' },
   ],
   motion: { 
     moments: [{ when: 'Klavye açılınca ve kapanınca', what: 'Alt parça ve alanlar klavyenin kendi hızıyla yol alır. Ayrı bir süre yoktur.', tokens: [] }],

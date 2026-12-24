@@ -57,16 +57,20 @@ export function Playground({ part, ...stage }: Omit<StageProps, 'args' | 'childr
           <div className="doc-play__props">
             {props.map((prop) => {
               const fallback = defaultOf(prop, audience);
-              const value = args[prop.name] ?? (fallback && unquote(fallback));
+              // Varsayılan sabit değilse (başka prop'tan hesaplanıyorsa) seçenekler arasında yoktur; o da "verilmedi" sayılır.
+              const known = fallback !== undefined && (!prop.values || prop.values.includes(fallback));
+              const value = args[prop.name] ?? (known ? unquote(fallback) : undefined);
               if (prop.type === 'boolean') return <Switch key={prop.name} label={prop.name} size="sm" checked={value === true || value === 'true'} onChange={(next) => set(prop.name, next)} />;
               if (kinds[prop.type] === 'number') return <NumberInput key={prop.name} label={prop.name} size="sm" value={value as number} onChange={(next) => next !== null && set(prop.name, next)} />;
               if (!prop.values) return <TextField key={prop.name} label={prop.name} size="sm" value={String(value ?? '')} onChange={(next) => set(prop.name, next)} />;
-              const options = prop.values.map((option) => ({ value: unquote(option), label: unquote(option) }));
-              const pick = (next: string) => set(prop.name, prop.values!.includes(next) ? Number(next) : next);
+              // Varsayılanı olmayan prop'un "verilmedi" hâli de seçilebilir: panelde seçilisi olmayan satır kalmaz.
+              const optional = !prop.required && !known;
+              const options = [...(optional ? [{ value: '', label: 'verilmedi' }] : []), ...prop.values.map((option) => ({ value: unquote(option), label: unquote(option) }))];
+              const pick = (next: string) => set(prop.name, next === '' ? undefined : prop.values!.includes(next) ? Number(next) : next);
               return options.length > 5 ? (
-                <Select key={prop.name} label={prop.name} size="sm" options={options} value={value === undefined ? null : String(value)} onChange={pick} />
+                <Select key={prop.name} label={prop.name} size="sm" options={options} value={String(value ?? '')} onChange={pick} />
               ) : (
-                <SegmentedControl key={prop.name} label={prop.name} size="sm" options={options} value={value === undefined ? '' : String(value)} onChange={pick} />
+                <SegmentedControl key={prop.name} label={prop.name} size="sm" options={options} value={String(value ?? '')} onChange={pick} />
               );
             })}
           </div>

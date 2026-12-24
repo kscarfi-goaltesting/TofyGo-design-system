@@ -22,9 +22,12 @@ export default {
   ],
   behavior: [
     { topic: 'Öncelik', text: 'Eşya verilirse eşya, yoksa şehir damgası, o da yoksa baş harf görünür.' },
-    { topic: 'Boş ad', text: 'Ad yazılana kadar pati izi durur ve ekran okuyucu bunu atlar.' },
+    { topic: 'Boş hâl', text: 'Ad yazılana kadar pati izi durur ve ekran okuyucu bunu atlar.' },
     { topic: 'Damga gelirken', text: 'Yerinde baş harf bekler, damga gelince yumuşakça belirir. Boyu değişmez.' },
     { topic: 'Küçük boy', text: '32 px boyda şehir damgası seçilmez: ayrıntısı okunmaz. Harf ya da eşya kullanılır.' },
+    { topic: 'Dar kap', text: 'Boyu sabittir, dar satırda ezilmez. Yanındaki ad alt satıra iner.' },
+    { topic: 'Uzun metin', text: 'Yoktur: uzun addan da yalnızca baş harf görünür.' },
+    { topic: 'Hata hâli', text: 'Damga inemezse yerinde baş harf kalır. Boş yuvarlak görünmez.' },
   ],
   motion: { moments: [] },
   writing: {

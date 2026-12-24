@@ -1,35 +1,17 @@
-import { useEffect, useMemo, useRef, useState, type RefObject } from 'react';
+import { Suspense, useMemo, useRef, useState } from 'react';
 import { Button, SegmentedControl } from '@tofygo/react';
 import { RetryIcon } from '@tofygo/icons';
 import { getTokens, type Bezier, type Motion } from '@tofygo/tokens/native';
 import type { ComponentDoc } from '../doc.ts';
 import { CodeText, CopyButton } from './code.tsx';
 import type { TokenMeta } from './data.ts';
+import { momentCode, nativeSetup, noCode, split } from './motion-code.ts';
+import { RecipeCode } from './recipe.tsx';
+import { usePlatform } from './scope.tsx';
+import { speeds, useSlowMotion } from './slow.ts';
 import { Phone } from './stage.tsx';
 import { LiveView, type LiveStory } from './story.tsx';
-
-export const speeds = [
-  { value: '1', label: 'Gerçek hız' },
-  { value: '0.25', label: '¼' },
-  { value: '0.1', label: '1/10' },
-];
-
-/** Kaptaki bütün hareketleri yavaşlatır. Sonradan başlayanlar da yakalanır. */
-export function useSlowMotion(box: RefObject<HTMLElement | null>, speed: number): void {
-  useEffect(() => {
-    let frame = 0;
-    const apply = () => {
-      for (const animation of document.getAnimations()) {
-        const target = (animation.effect as KeyframeEffect | null)?.target;
-        if (target && box.current?.contains(target) && animation.playbackRate !== speed) animation.updatePlaybackRate(speed);
-      }
-      // eslint-disable-next-line tofygo/motion-properties -- Döngü bir şeyi oynatmaz, yeni başlayan hareketleri yavaşlatır.
-      if (speed !== 1) frame = requestAnimationFrame(apply);
-    };
-    apply();
-    return () => cancelAnimationFrame(frame);
-  }, [box, speed]);
-}
+import { Dotted } from './tables.tsx';
 
 /** Token adından değer: `motion.press-in` → `{ duration, delay, easing }`. */
 const camel = (name: string) => name.replace(/-(\w)/g, (_, letter: string) => letter.toUpperCase());
@@ -63,14 +45,14 @@ function Timeline({ tokens, scale, meta, audience }: { tokens: string[]; scale: 
         if (!isMotion(value))
           return (
             <li key={id} className="doc-timeline__row">
-              <code className="doc-code">{id}</code>
+              <Dotted id={id} />
               <span className="doc-timeline__value">{typeof token?.value === 'string' ? token.value : ''}</span>
               <span className="doc-timeline__note">{token?.description}</span>
             </li>
           );
         return (
           <li key={id} className="doc-timeline__row">
-            <code className="doc-code">{id}</code>
+            <Dotted id={id} />
             <span className="doc-timeline__value">{typeof token?.value === 'string' ? token.value : ''}</span>
             <span className="doc-timeline__track" aria-hidden="true">
               <span className="doc-timeline__bar" style={{ insetInlineStart: `${(value.delay / scale) * 100}%`, inlineSize: `${Math.max(1, (value.duration / scale) * 100)}%` }} />
@@ -84,7 +66,8 @@ function Timeline({ tokens, scale, meta, audience }: { tokens: string[]; scale: 
 }
 
 /** Hareket bölümü: oynat, yavaşlat, eğriyi ve süreyi gör, kodu kopyala. */
-export function MotionLab({ doc, story, audience, tokens, phone }: { doc: ComponentDoc['motion']; story: LiveStory; audience: 'child' | 'adult'; tokens: TokenMeta[]; phone?: boolean | undefined }) {
+export function MotionLab({ component, doc, story, audience, tokens, phone, native = true }: { component: string; doc: ComponentDoc['motion']; story: LiveStory; audience: 'child' | 'adult'; tokens: TokenMeta[]; phone?: boolean | undefined; native?: boolean | undefined }) {
+  const [platform, setPlatform] = usePlatform({ web: !phone, native });
   const [turn, setTurn] = useState(0);
   const [speed, setSpeed] = useState('1');
   const stage = useRef<HTMLDivElement>(null);
@@ -92,9 +75,8 @@ export function MotionLab({ doc, story, audience, tokens, phone }: { doc: Compon
   const meta = useMemo(() => new Map(tokens.map((token) => [token.id, token])), [tokens]);
   const motions = doc.moments.flatMap((moment) => moment.tokens).map((id) => tokenValue(id, audience)).filter(isMotion);
   const scale = Math.max(100, ...motions.map((motion) => motion.delay + motion.duration));
-  const css = [...new Set(doc.moments.flatMap((moment) => moment.tokens))].filter((id) => id.startsWith('motion.'));
-  const web = css.map((id) => `var(${meta.get(id)?.css ?? ''})`).join('\n');
-  const native = css.map((id) => `t.${meta.get(id)?.js ?? ''}`).join('\n');
+  const codes = doc.moments.map((moment) => momentCode(component, moment));
+  const nativeLines = codes.map((code) => code?.native).filter(Boolean).join('\n');
   return (
     <div className="doc-motion">
       <div className="doc-motion__stage">
@@ -108,22 +90,51 @@ export function MotionLab({ doc, story, audience, tokens, phone }: { doc: Compon
           {phone ? <Phone id={story.id} audience={audience} title={story.key} /> : <LiveView story={story} audience={audience} />}
         </div>
       </div>
+      {!phone && native && (
+        <div className="doc-motion__bar">
+          <h3 className="doc-h4">Kopyalanacak kod</h3>
+          <SegmentedControl
+            label="Kod platformu"
+            hideLabel
+            size="sm"
+            value={platform}
+            onChange={setPlatform}
+            options={[
+              { value: 'web', label: 'Web' },
+              { value: 'native', label: 'Native' },
+            ]}
+          />
+        </div>
+      )}
+      {platform === 'native' && nativeLines && <Snippet title="Bir kez: dosyanın başı" text={nativeSetup(nativeLines)} />}
       <ol className="doc-motion__moments">
-        {doc.moments.map((moment) => (
+        {doc.moments.map((moment, index) => (
           <li key={moment.when} className="doc-motion__moment">
             <h3 className="doc-h4">{moment.when}</h3>
             <p>{moment.what}</p>
             <Timeline tokens={moment.tokens} scale={scale} meta={meta} audience={audience} />
+            <MomentLines code={codes[index]!} platform={platform as 'web' | 'native'} none={noCode(moment)} />
           </li>
         ))}
       </ol>
-      {css.length > 0 && (
-        <div className="doc-pair">
-          {!phone && <Snippet title="Web" text={web} />}
-          <Snippet title="Native" text={native} />
-        </div>
-      )}
     </div>
+  );
+}
+
+/** Anın kopyalanan satırları. Birkaç satıra sığmayan hareketin altında tarifin kodu durur. */
+function MomentLines({ code, platform, none }: { code: ReturnType<typeof momentCode>; platform: 'web' | 'native'; none: string }) {
+  if (!code) return <p className="doc-timeline__note doc-motion__none">{none}</p>;
+  const { css, jsx } = split(code.web);
+  const shown = platform === 'native' ? [{ title: 'React Native', text: code.native }] : [{ title: 'CSS', text: css }, { title: 'React', text: jsx }];
+  return (
+    <>
+      {shown.map(({ title, text }) => text && <Snippet key={title} title={title} text={text} />)}
+      {code.recipe && (
+        <Suspense fallback={null}>
+          <RecipeCode id={code.recipe} platform={platform} />
+        </Suspense>
+      )}
+    </>
   );
 }
 

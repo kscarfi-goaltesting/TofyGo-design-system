@@ -20,6 +20,8 @@ export default {
     { topic: 'Uzun metin', text: 'Dikey çizgi dizinin yüksekliğini alır. Yazı iki satıra inince birlikte uzar.' },
     { topic: 'Yönü değişen dizi', text: '`Stack` geniş kapta yan yana geçse de çizgi dönmez. Böyle bir dizide yalnızca boşluk kullan.' },
     { topic: 'Koyu yüzey', text: 'Rengi durduğu yüzeyin temasına uyar, ayrıca renk verilmez.' },
+    { topic: 'Boş hâl', text: 'Yoktur: çizginin bir yanında içerik yoksa çizgi de konmaz.' },
+    { topic: 'Hata hâli', text: 'Yoktur: yalnızca ayırır, bir durum anlatmaz.' },
   ],
   motion: { moments: [] },
   writing: {

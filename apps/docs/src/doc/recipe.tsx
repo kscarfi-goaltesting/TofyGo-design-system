@@ -2,7 +2,8 @@ import { Suspense, use, useRef, useState, type ComponentType } from 'react';
 import { RetryIcon } from '@tofygo/icons';
 import { Button, SegmentedControl } from '@tofygo/react';
 import { CodeBlock } from './code.tsx';
-import { speeds, useSlowMotion } from './motion.tsx';
+import { recipeNames } from './motion-code.ts';
+import { speeds, useSlowMotion } from './slow.ts';
 import { Live } from './story.tsx';
 
 type Code = { text: string; html: string };
@@ -21,6 +22,17 @@ const load = (id: string) => {
   cache.set(id, next);
   return next;
 };
+
+/** Tarifin yalnızca kodu, kapalı gelir: bileşen sayfasında birkaç satıra sığmayan hareketin altında durur. */
+export function RecipeCode({ id, platform }: { id: string; platform: 'web' | 'native' }) {
+  const { css, web, native } = use(load(id));
+  return (
+    <details className="doc-more">
+      <summary>Kodu: {recipeNames[id]}</summary>
+      <CodeBlock {...(platform === 'native' ? native : (css ?? web))} />
+    </details>
+  );
+}
 
 export interface RecipeProps {
   id: string;

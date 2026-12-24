@@ -23,14 +23,15 @@ const link = (up: string, page: Page) => `${up}${page.slug || './'}`;
 /** İlk çizimden önce koşar: tema ve platform seçimi yanıp sönmeden yerindedir. */
 const early = `(d=>{d.classList.add('js');try{d.dataset.theme=localStorage.tofygoTema||'auto';d.dataset.platform=localStorage.tofygoPlatform||'react'}catch{}})(document.documentElement)`;
 
-const logo = (up: string) => `<img class="acik" src="${up}varlik/logo.svg" alt="TofyGo" width="139" height="32"><img class="koyu" src="${up}varlik/logo-koyu.svg" alt="TofyGo" width="139" height="32">`;
+/** Mor kapakta logo tek renk beyazdır: "Go"nun lilası orada okunmaz. */
+const logo = (up: string, mono: boolean) => mono ? `<img src="${up}varlik/logo-beyaz.svg" alt="TofyGo" width="98" height="32">` : `<img class="acik" src="${up}varlik/logo.svg" alt="TofyGo" width="139" height="32"><img class="koyu" src="${up}varlik/logo-koyu.svg" alt="TofyGo" width="139" height="32">`;
 
 function head({ page, up, css, js }: Shell, title: string): string {
   const font = (name: string) => `<link rel="preload" href="${up}varlik/${name}.woff2" as="font" type="font/woff2" crossorigin>`;
   return `<meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${title}</title><meta name="description" content="${escape(page.description)}"><meta name="color-scheme" content="light dark"><script>${early}</script>${['Baloo2-Bold', 'AtkinsonNext-Regular'].map(font).join('')}<link rel="stylesheet" href="${up}varlik/${css}"><script type="module" src="${up}varlik/${js}" data-kok="${up}"></script><link rel="icon" href="${up}varlik/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="${up}varlik/apple-touch-icon.png">${page.path === '404.md' ? '' : `<link rel="alternate" type="text/markdown" href="${up}${page.path}">`}<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"selector_matches":"[data-disari],[href$='.md']"}}]},"eagerness":"moderate"}]}</script>`;
 }
 
-const header = ({ up }: Shell, onSurface: string) => `<a class="atla" href="#icerik">İçeriğe geç</a><header class="ust"${onSurface}><button type="button" class="dugme dugme--ikon ust__menu" popovertarget="menu" aria-label="Menü">${icon('menu')}</button><a class="ust__logo" href="${up || './'}">${logo(up)}<span class="ust__ad">Design System</span></a><button type="button" class="ust__ara yalniz-js" data-ara aria-haspopup="dialog" aria-label="Kitapta ara">${icon('search')}<span>Kitapta ara</span><kbd aria-hidden="true">/</kbd></button><button type="button" class="dugme dugme--ikon yalniz-js" data-tema aria-label="Tema: cihazla aynı">${icon('sun')}${icon('moon')}${icon('contrast')}</button></header>`;
+const header = ({ up }: Shell, onSurface: string) => `<a class="atla" href="#icerik">İçeriğe geç</a><header class="ust"${onSurface}><button type="button" class="dugme dugme--ikon ust__menu" popovertarget="menu" aria-label="Menü">${icon('menu')}</button><a class="ust__logo" href="${up || './'}">${logo(up, onSurface !== '')}<span class="ust__ad">Design System</span></a><button type="button" class="ust__ara yalniz-js" data-ara aria-haspopup="dialog" aria-label="Kitapta ara">${icon('search')}<span>Kitapta ara</span><kbd aria-hidden="true">/</kbd></button><button type="button" class="dugme dugme--ikon yalniz-js" data-tema aria-label="Tema: cihazla aynı">${icon('sun')}${icon('moon')}${icon('contrast')}</button></header>`;
 
 /** Menüde yalnızca bulunulan bölüm açılır: her sayfa hafif kalır. Ötekiler kapağına götürür. */
 function menu({ page, pages, up }: Shell): string {

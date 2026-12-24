@@ -21,9 +21,11 @@ export default {
     { id: 'calm', do: 'Ekranda tek sayaç var.', dont: 'Mürekkep, yıldız ve gün sayısı yan yana dizilmiş.', why: 'Üç sayı birden çocuğa ne yapacağını değil ne biriktirdiğini söyler.' },
   ],
   behavior: [
-    { topic: 'Azalan değer', text: 'Uygulama daha küçük bir sayı verirse ekrandaki sayı değişmez, geliştirici uyarılır.' },
-    { topic: 'Büyük sayı', text: 'Dilin düzeninde yazılır: 1,240 ya da 1.240.' },
+    { topic: 'Hata hâli', text: 'Uygulama daha küçük bir sayı verirse ekrandaki sayı değişmez, geliştirici uyarılır.' },
+    { topic: 'Uzun metin', text: 'Büyük sayı dilin düzeninde yazılır: 1,240 ya da 1.240. Kutusu sayıyla uzar.' },
     { topic: 'Art arda artış', text: 'Sayı her seferinde değişir ama ekran okuyucu 600 ms bekleyip tek cümle söyler.' },
+    { topic: 'Dar kap', text: 'Sayı bölünmez ve küçülmez, kutu dar satırda ezilmez.' },
+    { topic: 'Boş hâl', text: 'Hiç damla yokken 0 yazar, sayaç yerinde durur.' },
   ],
   motion: {
     story: 'Growing',

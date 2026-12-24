@@ -17,6 +17,10 @@ export default {
   behavior: [
     { topic: '`live`', text: 'Yazı değişince okunur. `polite` sırasını bekler, `assertive` sözü keser.' },
     { topic: 'İlk çizim', text: 'Bölge baştan ekranda durur, yazısı sonradan değişir. Yazısıyla birlikte eklenen bölge söylenmez.' },
+    { topic: 'Dar kap', text: 'Yoktur: yazı görünmez ve yer kaplamaz.' },
+    { topic: 'Uzun metin', text: 'Tamamı okunur. Uzun açıklama dinleyeni yorar, bir iki cümlede bitirin.' },
+    { topic: 'Boş hâl', text: 'Boş bölge susar. `live` bölge baştan boş durabilir, yazısı gelince okunur.' },
+    { topic: 'Hata hâli', text: 'Hatayı göstermek için kullanılmaz. Ekran okuyucuya söylenen hata ekranda da yazmalıdır.' },
   ],
   motion: { moments: [] },
   writing: {

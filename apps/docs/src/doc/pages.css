@@ -604,7 +604,7 @@
   justify-items: start;
 }
 
-.doc-corners span {
+.doc-corners li > span {
   inline-size: 100%;
   block-size: var(--doc-w-2xs);
   border: var(--tg-line-width-focus) solid var(--tg-fill-progress-full);
@@ -616,7 +616,7 @@
   padding-block: var(--tg-space-sm);
 }
 
-.doc-lines span {
+.doc-lines li > span {
   display: block;
   margin-block-end: var(--tg-space-xs);
   border-radius: calc(var(--tg-radius-control-xs) / 2);
@@ -1655,4 +1655,64 @@
   block-size: calc(var(--tg-space-xs) / 2);
   border-radius: var(--tg-radius-full);
   background-color: var(--tg-fill-progress-full);
+}
+
+/* Yoğunluk tablosu: beş dar renk sütunu, yanında neden. */
+.doc-dose {
+  display: block;
+  inline-size: var(--tg-space-xl);
+  block-size: var(--tg-space-lg);
+  border: var(--tg-line-width-divider) solid var(--tg-border-divider);
+  border-radius: var(--tg-radius-inner);
+}
+
+.doc-dose__none {
+  color: var(--tg-text-soft);
+  font: var(--tg-type-helper);
+}
+
+@container doc (min-width: tg(breakpoint.sm)) {
+  .doc-doses :is(th, td) {
+    inline-size: auto;
+    min-inline-size: 0;
+    vertical-align: middle;
+  }
+
+  .doc-doses :is(th, td):not(:last-child, :first-child) {
+    padding-inline: var(--tg-space-xs);
+  }
+
+  .doc-doses :is(tbody th, thead th:not(:last-child)) {
+    white-space: nowrap;
+  }
+
+  .doc-doses tbody th strong {
+    display: block;
+  }
+
+  .doc-doses :is(th, td):last-child {
+    min-inline-size: var(--doc-w-lg);
+  }
+}
+
+@container doc not (min-width: tg(breakpoint.sm)) {
+  .doc-doses [data-label] {
+    display: grid;
+    grid-template-columns: var(--doc-w-xs) minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .doc-dose {
+    block-size: var(--tg-space-md);
+    margin-block: calc(var(--tg-space-xs) / 4);
+  }
+
+  .doc-doses [data-label]:last-child {
+    display: block;
+    margin-block-start: var(--tg-space-xs);
+  }
+
+  .doc-doses [data-label]:last-child::before {
+    display: block;
+  }
 }

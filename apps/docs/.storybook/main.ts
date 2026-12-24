@@ -31,6 +31,8 @@ const config: StorybookConfig = {
       .sidebar-header img { max-inline-size: 132px; }
       .sidebar-item, .sidebar-subheading button { font-size: 15px !important; }
       .sidebar-item { border-radius: 10px !important; margin-inline: 8px; }
+      .sidebar-container svg[viewBox="0 0 14 14"] { color: var(--tofygo-tree-icon); }
+      [data-selected="true"] > svg[viewBox="0 0 14 14"], [data-selected="true"] svg[viewBox="0 0 14 14"] { color: inherit; }
       .sidebar-subheading { letter-spacing: 0 !important; text-transform: none !important; font-size: 15px !important; }
     </style>`,
   previewHead: (head) => `${head}<link rel="icon" href="./simge/favicon.svg" type="image/svg+xml" />`,

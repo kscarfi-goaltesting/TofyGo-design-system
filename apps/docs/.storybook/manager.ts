@@ -1,6 +1,7 @@
 import { addons } from 'storybook/manager-api';
 import { create } from 'storybook/theming/create';
 import { getTokens } from '@tofygo/tokens/native';
+import { dressShell } from './shell.ts';
 
 /** Storybook'un kendi arayüzü de TofyGo'nun renk, yazı ve köşeleriyle çizilir. Değerler token'dan okunur. */
 function themeFor(theme: 'light' | 'dark') {
@@ -38,6 +39,10 @@ function themeFor(theme: 'light' | 'dark') {
   });
 }
 
+/** Ağaçtaki ikonlar tek renktir. Türü biçimi söyler: klasör, bileşen, belge, örnek. */
+const paint = (theme: 'light' | 'dark') => document.documentElement.style.setProperty('--tofygo-tree-icon', getTokens({ theme, audience: 'adult' }).icon.primary);
+
+paint('light');
 addons.setConfig({
   theme: themeFor('light'),
   sidebar: { showRoots: true },
@@ -46,5 +51,11 @@ addons.setConfig({
 
 /** Araç çubuğunda koyu tema seçilince çerçeve de koyulaşır. */
 addons.register('tofygo/theme', (api) => {
-  api.on('globalsUpdated', ({ globals }: { globals: { theme?: string } }) => addons.setConfig({ theme: themeFor(globals.theme === 'dark' ? 'dark' : 'light') }));
+  api.on('globalsUpdated', ({ globals }: { globals: { theme?: string } }) => {
+    const theme = globals.theme === 'dark' ? 'dark' : 'light';
+    addons.setConfig({ theme: themeFor(theme) });
+    paint(theme);
+  });
 });
+
+addons.register('tofygo/kabuk', dressShell);

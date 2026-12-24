@@ -123,8 +123,12 @@ export interface Context {
 /** Kitaptaki yolu `kitap/` altındaki yola çevirir. */
 export const resolve = (from: string, to: string) => decodeURIComponent(new URL(to, `file:///${from}`).pathname.slice(1));
 const assetOf = ({ page }: Context, source: string) => resolve(page.path, source).replace(/^\.gitbook\/assets\//, '');
+/** Çalışırken henüz çekilmemiş görseller. Yayın derlemesinde boş kalmak zorundadır: eksik görsel derlemeyi durdurur. */
+export const missingPictures = { allowed: false, paths: new Set<string>() };
 const image = (up: string, path: string, alt: string, extra = '') => {
-  const [width, height] = sizeOf(assets + path);
+  const lost = missingPictures.allowed && !existsSync(assets + path);
+  if (lost) missingPictures.paths.add(path);
+  const [width, height] = lost ? [640, 360] : sizeOf(assets + path);
   return `<img src="${up}gorsel/${path}" alt="${alt}" width="${width}" height="${height}" loading="lazy" decoding="async"${extra}>`;
 };
 /** Koyu hâli varsa ikisi de yazılır; görünmeyen inmez. */
@@ -180,13 +184,15 @@ export const setMarks = (next: Marks) => {
   marks = next;
 };
 function cards(html: string, context: Context): string {
-  const rows = [...html.matchAll(/<tr><td>(.*?)<\/td><td>(.*?)<\/td><td><a href="([^"]+)">.*?<\/a><\/td><td>(?:<a href="([^"]+)">.*?<\/a>)?<\/td><\/tr>/gs)];
+  const rows = [...html.matchAll(/<tr><td>(.*?)<\/td><td>(.*?)<\/td><td><a href="([^"]+)">.*?<\/a><\/td><td>((?:<a href="[^"]+">.*?<\/a>)*)<\/td><\/tr>/gs)];
   if (rows.length === 0) throw new Error(`${context.page.path}: kart tablosu okunamadı`);
-  const items = rows.map(([, title, text, target, cover]) => {
+  const items = rows.map(([, title, text, target, covers]) => {
     const page = pageAt(context, target!);
-    const path = cover ? assetOf(context, cover) : '';
+    // GitBook ilk dosyayı kapak yapar; site birden çok dosyayı yan yana dizer.
+    const paths = [...covers!.matchAll(/<a href="([^"]+)"/g)].map(([, file]) => assetOf(context, file!));
+    const path = paths[0] ?? '';
     const kind = !path ? 'yazi' : path.startsWith('sema/kapak/') ? 'yuzey' : 'resim';
-    const picture = kind === 'yuzey' ? `<span class="kart__isaret" data-ton="${page.tone}"${page.tone === 'passport' ? '' : ' data-theme="light"'}>${icon(marks.get(path.slice(11, -4)) ?? 'paw')}</span>${paw}` : kind === 'resim' ? `<span class="kart__resim">${path.startsWith('sema/') ? still(path.replace('.svg', '-dar.svg')) : pair(context.up, path, '')}</span>` : '';
+    const picture = kind === 'yuzey' ? `<span class="kart__isaret" data-ton="${page.tone}"${page.tone === 'passport' ? '' : ' data-theme="light"'}>${icon(marks.get(path.slice(11, -4)) ?? 'paw')}</span>${paw}` : kind === 'resim' ? `<span class="kart__resim">${path.startsWith('sema/') ? still(path.replace('.svg', '-dar.svg')) : paths.length > 1 ? paths.map((file) => `<span>${pair(context.up, file, '')}</span>`).join('') : pair(context.up, path, '')}</span>` : '';
     return `<li><a class="kart" data-tur="${kind}" data-ton="${page.tone}" href="${context.up}${page.slug || './'}">${picture}<span class="kart__yazi"><strong>${title!.replace(/<\/?strong>/g, '')}</strong><span>${text}</span></span></a></li>`;
   });
   return `<ul class="kartlar">${items.join('')}</ul>`;
@@ -236,7 +242,7 @@ export function render(page: Page, pages: Map<string, Page>, up: string): Render
   };
   md.renderer.rules.heading_open = (tokens, index) => {
     const token = tokens[index]!;
-    const text = plain(md.renderer.renderInline(tokens[index + 1]!.children ?? [], md.options, {}));
+    const text = (tokens[index + 1]!.children ?? []).filter(({ type }) => type === 'text' || type === 'code_inline').map(({ content }) => content).join('');
     const id = idFor(text);
     if (token.tag === 'h2') headings.push({ id, text });
     // Bölümden önce gelen adım başlığı sayfa başlığının hemen altındadır: düzeyi h2, görünüşü h3.

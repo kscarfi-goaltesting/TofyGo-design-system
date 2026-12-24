@@ -1,4 +1,4 @@
-import sizes from '../../../../docs/boyutlar.json';
+import bytes from '../../../../docs/boyutlar.json';
 import { repository } from '../../../../docs/yayin.json';
 import { Suspense, use } from 'react';
 import type { SurfaceTone } from '@tofygo/core';
@@ -15,7 +15,9 @@ import { useDocGlobals } from './scope.tsx';
 import { ScreenPage } from './screen.tsx';
 import { PhoneRule, Stage } from './stage.tsx';
 import { Live, phoneStory, readStories, type LiveStory } from './story.tsx';
-import { plainCode, PropTables, TokenTable } from './tables.tsx';
+import { sizeTable } from './sizes.ts';
+import { StateStrip } from './state-row.tsx';
+import { plainCode, PropTables, SizesTable, TokenList } from './tables.tsx';
 
 /** Her grubun bir rengi var: sayfa açılınca nerede olduğunuz renginden anlaşılır. */
 export const groupTones: Record<string, SurfaceTone> = {
@@ -84,8 +86,9 @@ function Component({ name, data, stories }: { name: string; data: ComponentData;
   const own = tokens.filter((token) => token.file === `component/${id}.json`);
   const read = new Set(api.vars);
   const shared = tokens.filter((token) => token.css && read.has(token.css) && !own.includes(token));
-  const platforms = { web, native };
   const audiences = row.audience as ('child' | 'adult')[];
+  const platforms = { web, native };
+  const sizes = sizeTable(name, id, part.props.find((prop) => prop.name === 'size'), tokens, audiences);
   return (
     <Page
       hero={
@@ -109,7 +112,7 @@ function Component({ name, data, stories }: { name: string; data: ComponentData;
                 </a>
               </li>
             )}
-            {name in sizes.components && <li>Web’de {sizes.components[name as keyof typeof sizes.components].toLocaleString('tr')} KB (gzip)</li>}
+            {name in bytes.components && <li>Web’de {bytes.components[name as keyof typeof bytes.components].toLocaleString('tr')} KB (gzip)</li>}
           </ul>
         </Hero>
       }
@@ -147,6 +150,8 @@ function Component({ name, data, stories }: { name: string; data: ComponentData;
 
       <Section id="cesitler" title="Çeşit, boy ve durumlar" lead={doc.accessibility.keyboard.length ? 'Hepsi canlıdır: üzerine gelin, basın, klavyeyle gezin.' : 'Hepsi canlıdır: temayı, dili ve yazı boyunu değiştirin.'}>
         <Stage {...platforms} story={find('Overview')} audience={audience} resizable label={`${name} çeşitleri`} />
+        {sizes && <SizesTable name={name} table={sizes} audience={audience} audiences={audiences} story={primary} />}
+        {web && <StateStrip name={name} part={part} stories={stories} audience={audience} />}
       </Section>
 
       <Section id="kurallar" title="Doğru ve yanlış">
@@ -165,7 +170,7 @@ function Component({ name, data, stories }: { name: string; data: ComponentData;
       </Section>
 
       <Section id="hareket" title="Hareket" lead={!doc.motion.moments.length ? 'Bu bileşen kıpırdamaz.' : web ? 'Yavaşlatın ve bakın: ağır kalkar, hızlı basar, iz bırakır.' : 'Ağır kalkar, hızlı basar, iz bırakır.'}>
-        {doc.motion.moments.length > 0 && <MotionLab doc={doc.motion} story={find(doc.motion.story)} audience={audience} tokens={tokens} phone={!web} />}
+        {doc.motion.moments.length > 0 && <MotionLab component={id} native={native} doc={doc.motion} story={find(doc.motion.story)} audience={audience} tokens={tokens} phone={!web} />}
       </Section>
 
       <Section id="metin" title="Metin">
@@ -182,13 +187,8 @@ function Component({ name, data, stories }: { name: string; data: ComponentData;
 
       <Section id="proplar" title="Prop ve token tablosu" lead="Koddan okunur, elle yazılmaz.">
         <PropTables api={api} />
-        {own.length > 0 && <TokenTable title={`${name} token'ları`} tokens={own} />}
-        {shared.length > 0 && (
-          <details className="doc-more">
-            <summary>Kullandığı ortak token'lar ({shared.length})</summary>
-            <TokenTable title="Ortak token'lar" tokens={shared} />
-          </details>
-        )}
+        {own.length > 0 && <TokenList open title={`${name} token’ları`} tokens={own} />}
+        {shared.length > 0 && <TokenList title="Kullandığı ortak token’lar" tokens={shared} />}
       </Section>
 
       {doc.related.length > 0 && (
@@ -248,7 +248,7 @@ function Writing({ doc }: { doc: ComponentData['doc']['writing'] }) {
       </ul>
       <ul className="doc-words">
         {doc.examples.map((example) => (
-          <li key={example.good}>
+          <li key={`${example.good}, ${example.bad}`}>
             <span className="doc-tag">{audienceNames[example.audience]}</span>
             <span className="doc-words__good" lang="en">
               <Icon icon={CheckCircleIcon} tone="correct" label="Yazılır" /> {example.good}

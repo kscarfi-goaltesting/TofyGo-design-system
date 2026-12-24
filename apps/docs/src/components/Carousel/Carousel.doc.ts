@@ -31,6 +31,9 @@ export default {
     { topic: 'Çok kart', text: 'Sekizden çok durakta noktalar yerine "3 / 12" yazar.' },
     { topic: 'Değer', text: '`onChange` kart durunca bir kez gelir, geçerken önünden geçilenler söylenmez.' },
     { topic: 'Ses', text: 'Butonlar dokunma sesi verir, kaydırma sessizdir.' },
+    { topic: 'Uzun metin', text: 'Kart içindeki yazıyla uzar. Sıra en uzun kartın yüksekliğini alır.' },
+    { topic: 'Boş hâl', text: 'Yoktur: gösterilecek kart yoksa sıra konmaz. Tek kartta butonlar görünmez.' },
+    { topic: 'Hata hâli', text: 'Kendi hata hâli yoktur. Gelemeyen görsel yerine kartın içindeki `Image` alt metni yazar.' },
   ],
   motion: {
     story: 'Default',

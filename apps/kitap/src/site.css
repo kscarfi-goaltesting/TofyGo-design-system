@@ -1680,7 +1680,9 @@ tbody tr {
   transform: rotate(calc(var(--k-egim) * -1));
 }
 
+/* Dar ekranda Tofy parmakların önünde durur: ikon yarım görüneceğine hiç görünmez. */
 .iz svg {
+  display: none;
   fill: var(--tg-tone-dusk-surface);
   overflow: visible;
 }
@@ -1718,6 +1720,10 @@ tbody tr {
     inline-size: 74cqi;
   }
 
+  .iz svg {
+    display: inline;
+  }
+
   .kapak__tofy {
     inset-inline: auto 9cqi;
     inline-size: min(36cqi, 76svh); /* token-dışı: pencerenin boyu */
@@ -1730,6 +1736,147 @@ tbody tr {
   margin-inline: auto;
   padding-block: var(--tg-space-2xl) var(--k-ara);
   border-radius: 0;
+}
+
+/* Bölüm kartı kendi yüzeyindedir; ürünün gerçek görüntüsü kenarından taşar. */
+.govde--genis .kart[data-tur='resim'] {
+  flex-direction: column;
+  background-color: var(--k-yuzey);
+}
+
+.govde--genis .kart:is([data-ton='passport'], [data-ton='night']) {
+  color: var(--tg-text-on-media);
+}
+
+.govde--genis .kart .kart__yazi {
+  order: -1;
+}
+
+.govde--genis .kart__resim {
+  flex: 1 1 14rem; /* token-dışı: görüntünün en küçük yeri */
+  block-size: auto;
+  margin: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.govde--genis .kart__resim > img {
+  inline-size: calc(100% - var(--tg-space-md) * 2);
+  max-block-size: none;
+}
+
+/* Telefon ekranının altı görünür: cevabın geldiği yer orasıdır. */
+.govde--genis .kart__resim:has(> img[src*='-dar']) {
+  place-items: end center;
+}
+
+.govde--genis .kart__resim > img[src*='-dar'] {
+  max-inline-size: 20rem; /* token-dışı: telefonun kendi genişliği */
+}
+
+.govde--genis .kart__resim > img[src*='ekranlar-'] {
+  background-color: var(--tg-surface-canvas);
+}
+
+/* Bileşen duvarı: her parça gerçek bir bileşenin kendi görüntüsüdür. */
+.govde--genis .kart__resim:has(> span) {
+  grid-template-rows: none;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--tg-space-sm);
+  align-items: start;
+  padding: var(--tg-space-md);
+}
+
+.govde--genis .kart__resim > span:nth-child(even) {
+  margin-block-start: calc(var(--tg-space-xl) * -1);
+}
+
+.govde--genis .kart__resim > span img {
+  inline-size: 100%;
+}
+
+/* Masaüstü ekranı sol üst köşesinden başlar, sağa ve aşağıya taşar. */
+.govde--genis .kart__resim:has(> img[src*='ekranlar-']:not([src*='-dar'])) {
+  place-items: start;
+  padding-inline-start: var(--tg-space-lg);
+}
+
+.govde--genis .kart__resim > img[src*='ekranlar-']:not([src*='-dar']) {
+  inline-size: 112%;
+  max-inline-size: none;
+  border-start-start-radius: var(--tg-radius-card);
+}
+
+.govde--genis .kart__resim > img[src*='scene/'] {
+  align-self: end;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: bottom;
+}
+
+.govde--genis .kart__resim > img[src*='tofy/'] {
+  align-self: end;
+  inline-size: min(22rem, 100%); /* token-dışı: Tofy'nin karttaki boyu */
+}
+
+/* Vitrin: üç gerçek ekran. Dar ekranda yana kayar, üçü alt alta uzayıp gitmez. */
+.govde--genis .sutunlar:has(.canli) {
+  grid-auto-columns: min(80%, 24rem); /* token-dışı: sıradaki ekranın kenarı görünür */
+  grid-auto-flow: column;
+  overflow-x: auto;
+  margin-inline-end: calc(var(--tg-space-md) * -1);
+  padding-inline-end: var(--tg-space-md);
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.govde--genis .sutunlar > div:has(.canli) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--tg-space-xs);
+  padding: 0;
+  background: none;
+  scroll-snap-align: start;
+}
+
+.govde--genis .sutunlar > div:has(.canli) h3 {
+  margin-block-start: var(--tg-space-sm);
+}
+
+/* Sütun bir telefon genişliğindedir: sayfa ne kadar geniş olursa olsun telefon ekranı durur. */
+.govde--genis .sutunlar .canli__resim .dar {
+  display: block;
+}
+
+.govde--genis .sutunlar .canli__resim .genis {
+  display: none;
+}
+
+.govde--genis .sutunlar .canli__resim img {
+  inline-size: 100%;
+}
+
+.govde--genis .sutunlar .canli__ac {
+  inset-inline: var(--tg-space-sm);
+  justify-content: center;
+}
+
+.govde--genis .sutunlar > div:has(> .gorsel) > .gorsel {
+  block-size: 9rem; /* token-dışı: üç sözün çizimi aynı boyda */
+  margin: 0;
+  padding: 0;
+  background: none;
+}
+
+.govde--genis .sutunlar > div > .gorsel[data-tur] img {
+  inline-size: auto;
+  max-inline-size: none;
+  block-size: 100%;
+  max-block-size: none;
+  margin: 0;
+  background: none;
 }
 
 /* Siz kimsiniz: tek yüzey, dört kapı. */
@@ -1809,8 +1956,39 @@ tbody tr {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
+  .govde--genis .sutunlar:has(.canli) {
+    grid-auto-flow: row;
+    overflow: visible;
+    margin-inline-end: 0;
+    padding-inline-end: 0;
+  }
+
+  .govde--genis .kart__resim:has(> span) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding-block-start: 0;
+  }
+
+  .govde--genis .kart__resim > span:nth-child(even) {
+    margin-block-start: 0;
+  }
+
+  .govde--genis .kart__resim > span:nth-child(n + 3) {
+    margin-block-start: var(--tg-space-xl);
+  }
+
   .govde--genis .kart {
-    min-block-size: 22rem; /* token-dışı: ilk sayfanın bölüm kapağı */
+    min-block-size: 25rem; /* token-dışı: ilk sayfanın bölüm kapağı */
+  }
+
+  /* Geniş kartta söz solda, görüntü sağdadır. */
+  .govde--genis .kartlar > :nth-child(1) .kart {
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .govde--genis .kartlar > :nth-child(1) .kart__yazi {
+    flex: 0 0 45%;
+    align-content: start;
   }
 
   .govde--genis .kart strong {
