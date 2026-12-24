@@ -2,6 +2,31 @@
 
 Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
+## Uzun kelime, boş veri ve 99 öğe (24 Aralık)
+
+- **Görev dosyasının istediği deneme hiç koşulmamıştı.** Uzun Türkçe etiketi ve %200 yazıyı deniyordum; bölünmeyen uzun kelimeyi, boş veriyi ve 99 öğeyi denememiştim. Kabul testine eklenince 320 px'te 50 bileşen hikâyesi taştı (web 34, native 16).
+- **Web'de neden:** Tarayıcı bir kutuyu en uzun kelimesinden dar yapmaz. Yazı artık kökten bölünebilir (`overflow-wrap`), onu taşıyan ızgaralar `minmax(0, 1fr)` ile, esnek satırlar `min-inline-size: 0` ile daralabilir.
+- **Native'de neden:** React Native'de satırdaki yazı kendiliğinden daralmaz. Toast, HiddenObject, Collapsible, ProgressBar ve durum ekranlarına üst sınır verildi.
+- **Boş adım listesi native `Stepper`'ı çökertiyordu.** Web'de boş çiziliyordu. İkisi artık aynı davranıyor.
+- **Önizleme cihazdan farklı davranıyordu.** React Native Web, yazıyı tarayıcı kuralıyla ölçüyor; 60 hikâye bu yüzden cihazda olmayan bir taşma gösteriyordu. `apps/docs-native/.storybook/yoga.css` önizlemeyi cihazın kuralına yaklaştırır.
+- **Önlem:** `node scripts/acceptance.ts --only uzun` her bileşeni dört metinle, iki platformda dener.
+
+## Görüntü karşılaştırması (24 Aralık)
+
+Taşma düzeltmelerinden önceki ve sonraki derlemenin 1008 görüntüsü piksel piksel karşılaştırıldı. Testlerin görmediği dört şey çıktı:
+
+- **Carousel geniş ekranda sondan geri çekiliyordu.** Son karta kaydırınca bileşen bir önceki kartı seçiyordu: kaydırma, son kart başa gelmeden biter ve kural bunu bilmiyordu. İki platformda düzeltildi, eski kuralla düşen testi yazıldı.
+- **ThemeSwitch native'de "Automatic" kelimesini bölüyordu.** Yazının ölçüsü aşağı yuvarlanınca bir piksel eksik kalıyordu. Önizleme yazıyı kendiliğinden daralttığı için görünmemişti.
+- **Kendi düzeltmem "Not yet" yazısını iki satıra indiriyordu.** Izgaradaki şıkta sonuca satırın yarısı veriliyordu.
+- **Betiğin kendisi takılıyordu.** Ekranın altında kalan resim (`loading="lazy"`) çizilmeden `decode()` bitmez. Bekleme işareti de ilk saniyede bilerek görünmediği için aynı ekran iki türlü çekiliyordu. İkisi de betikte düzeltildi.
+
+## Parça çizimleri (24 Aralık)
+
+- **Beş sayfada çizim sıfır genişliğe inmişti, 13 sayfada numara eksikti.** Bileşen kendi boyuna büzülen bir kutuya konuyordu. Sahne artık kabını dolduruyor, belge isterse genişliğini yazıyor (`anatomy.width`).
+- **Numaralar üst üste biniyor ya da çizimin dışına düşüyordu.** Yerleri artık hesaplanıyor (`apps/docs/src/doc/place.ts`). Kabul testi 744 numarayı iki genişlikte ölçüyor.
+- **Panelde seçilen sayı bileşene yazı olarak gidiyordu.** `Heading.level` gibi yedi prop etkileniyordu.
+- **Kaynaksız sayı.** Erişilebilirlik sayfasında renk körlüğü oranı yazıyordu; kaynağı yoktu ve yanlıştı. Kaldırıldı.
+
 ## Safari ve Firefox (24 Aralık)
 
 - **Yalnızca Chromium'da denenen kütüphane.** Bütün web testleri GitHub'da Firefox ve WebKit ile koşuldu: 748 testten 9'u düştü. Üçü gerçek kusurdu, altısı testin tarayıcıya bağlı yazılmasıydı.
@@ -31,6 +56,13 @@ Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 **Kaybolan tıklama.** Web'de sayı alanına sınırı aşan bir sayı yazıp alttaki butona basınca, alandan çıkış cümlesi beliriyor, buton aşağı kayıyor ve tıklama boşa gidiyordu. Öbür yazı alanlarındaki aynı hatayı daha önce düzeltmiştim, `NumberInput` atlanmıştı. Kural: bir hata bulununca aynı kalıbı taşıyan bütün bileşenlere bakılır.
 
 **Seçili satır açılışta görünmüyordu.** Native `Select` geniş pencerede listeyi seçili satıra kaydıramıyordu: kaydırma, panelin boyu belli olmadan çalışıyordu. Kaydırmayı artık panelin kendisi yapar.
+
+- **Kural çiziminde büzülen bileşen.** Sahne içindekini ortalıyordu; kabına göre boylanan bileşenin (`container-type: inline-size`) kendi genişliği sıfırdır, bu yüzden ActionBar, LessonProgress, NavigationBar, Skeleton ve Select daralıp bozuluyordu. Sahneyi artık bileşen dolduruyor, yalnızca `center: true` olan küçük bileşen ortada duruyor.
+- **Farkı görünmeyen kural.** Table ve Breadcrumbs dar sahnede iki yanda da aynı çiziliyordu. `wide: true` eklendi. Calendar'da fark yalnızca erişilebilir addaydı, duyulan cümle yazıldı. ScrollArea ve AspectRatio çizimleri neyi anlattığını göstermiyordu, yeniden çizildi. 367 kuralın iki yanı piksel piksel karşılaştırıldı.
+- **ParentGate belgesi açılır açılmaz kapıyı açıyordu.** Parçalar bölümü `Open` hikâyesini, yani gerçek katmanı çiziyordu. `Overview` çizilir oldu.
+- **Belge sayfası odağı örneğe kaptırıyordu** (Celebration, FeedbackBar, Toast, TofyStage, cevap ekranı). Bileşenler kendi ekranında odağı bilerek alır. Belge ilk üç saniyede, kullanıcı bir şeye dokunana kadar odağı geri bırakıyor. `audit-docs.ts` ikisini de denetliyor.
+- **Tek başına duran Link kendi boyundaki kapta alt satıra iniyordu.** Yandan taşan 8 px'lik pay genişlikten düşülüyordu.
+- **Telefonda cihaz çerçevesi 8 px sağa kayıyordu.** Çerçeve ızgarayla ortalandı.
 
 ## Telefonda denenirken
 
@@ -203,12 +235,3 @@ Bileşenler GitHub'daki Android emülatöründe ve iPhone simülatöründe çizi
 **Haksız karşılaştırma.** İç içe mod denemesinde alışılmış CSS yolunu eksik seçicilerle kurmuştum, 729 yerleşimin 604'ünde yanlış çıktı. Örnek hataya bakınca yöntemin değil denemenin bozuk olduğunu gördüm. Yolu daha iyi kurup kökü de on iki modda denedim. Kural: bir seçenek çok kötü çıkarsa önce ölçümden şüphelen.
 
 **Yarıda kalan komut zinciri.** Leeward dosyalarını sayarken `wc` bir klasöre takıldı ve `&&` zincirinin geri kalanı çalışmadı. Eksik çıktıyı görünce kalan komutları ayrı çalıştırdım. Kural: dosya sayan komuta yalnızca dosya ver (`find -type f`).
-
-### Kural çizimleri ve açılış odağı
-
-- **Kural çiziminde büzülen bileşen.** Sahne içindekini ortalıyordu; kabına göre boylanan bileşenin (`container-type: inline-size`) kendi genişliği sıfırdır, bu yüzden ActionBar, LessonProgress, NavigationBar, Skeleton ve Select daralıp bozuluyordu. Sahneyi artık bileşen dolduruyor, yalnızca `center: true` olan küçük bileşen ortada duruyor.
-- **Farkı görünmeyen kural.** Table ve Breadcrumbs dar sahnede iki yanda da aynı çiziliyordu. `wide: true` eklendi. Calendar'da fark yalnızca erişilebilir addaydı, duyulan cümle yazıldı. ScrollArea ve AspectRatio çizimleri neyi anlattığını göstermiyordu, yeniden çizildi. 367 kuralın iki yanı piksel piksel karşılaştırıldı.
-- **ParentGate belgesi açılır açılmaz kapıyı açıyordu.** Parçalar bölümü `Open` hikâyesini, yani gerçek katmanı çiziyordu. `Overview` çizilir oldu.
-- **Belge sayfası odağı örneğe kaptırıyordu** (Celebration, FeedbackBar, Toast, TofyStage, cevap ekranı). Bileşenler kendi ekranında odağı bilerek alır. Belge ilk üç saniyede, kullanıcı bir şeye dokunana kadar odağı geri bırakıyor. `audit-docs.ts` ikisini de denetliyor.
-- **Tek başına duran Link kendi boyundaki kapta alt satıra iniyordu.** Yandan taşan 8 px'lik pay genişlikten düşülüyordu.
-- **Telefonda cihaz çerçevesi 8 px sağa kayıyordu.** Çerçeve ızgarayla ortalandı.

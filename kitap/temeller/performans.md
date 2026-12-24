@@ -1,0 +1,93 @@
+---
+description: "Ekran önce açılır, süs sonra gelir. Her dosyanın bir boy sınırı var."
+icon: gauge-high
+tone: mint
+keywords:
+  - "boyut"
+  - "yükleme"
+  - "hız"
+uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
+---
+
+# Performans
+
+## Bütçe
+
+Her sayının bir sınırı var. Sınır aşılırsa yayın durur.
+
+<figure><img src="../.gitbook/assets/sema/performans/butce.svg" alt="Ölçülen boy ve sınırı. Tek ikon 0,5 KB, sınır 1 KB; Yalnızca Button 4,3 KB, sınır 6 KB; Soru ekranının tamamı 25,5 KB, sınır 55 KB; Fontlar 42,3 KB, sınır 55 KB; Bütün stiller 45,3 KB, sınır 48 KB; Tofy’nin oynatıcısı 47,3 KB, sınır 50 KB; Kütüphanenin tamamı 186,6 KB, sınır 190 KB."></figure>
+
+| Ne | Ölçülen | Sınır | Not |
+| --- | --- | --- | --- |
+| Tek ikon | 0,5 KB | 1 KB | Yalnızca kullandığınız ikon gelir. |
+| Yalnızca Button | 4,3 KB | 6 KB | Basış, ses ve titreşim dahil. |
+| Soru ekranının tamamı | 25,5 KB | 55 KB | Çocuğun en çok gördüğü ekran. |
+| Fontlar | 42,3 KB | 55 KB | İngilizce ve Türkçe için üç dosya. |
+| Bütün stiller | 45,3 KB | 48 KB | Token’lar içinde. Bir kez iner, önbellekte kalır. |
+| Tofy’nin oynatıcısı | 47,3 KB | 50 KB | Yalnızca Tofy ekrana gelince iner. |
+| Kütüphanenin tamamı | 186,6 KB | 190 KB | Hiçbir uygulama bunu indirmez. |
+
+## Ne zaman ne iner
+
+| Ne zaman | Ne iner |
+| --- | --- |
+| İlk açılışta | Ekrandaki bileşenlerin kodu, tek stil dosyası, üç font dosyası |
+| Ekrana gelince | Tofy’nin oynatıcısı ve bir hareketi (6,3 KB ile 53,3 KB arası), damga ve şehir çizimi, aşağıda kalan fotoğraf |
+| İstenince | Efekt sesleri, öbür alfabelerin font dosyaları, ayrı yüklediğiniz ekranlar |
+
+## Ağır ekranı ayrı yükleyin
+
+Takvim, tablo ve uzun listeli seçim yetişkin ekranındadır. Çocuğun indirdiği dosyaya girmesin.
+
+{% tabs %}
+
+{% tab title="React" %}
+
+```tsx
+const Report = lazy(() => import('./Report.tsx'));
+
+<Suspense fallback={<LoadingPaws />}>
+  <Report />
+</Suspense>;
+```
+
+{% endtab %}
+
+{% tab title="Expo Router" %}
+
+```tsx
+// app/family/report.tsx: her rota kendi dosyasıdır, ekran açılınca yüklenir.
+export { Report as default } from '../../screens/Report';
+```
+
+{% endtab %}
+
+{% endtabs %}
+
+## Hareket neden takılmaz
+
+- Yalnızca `transform` ve `opacity` canlanır. Tarayıcı sayfayı yeniden dizmez.
+- React Native’de hareket arayüz iş parçacığında koşar. JavaScript meşgulken de akar.
+- Ekrandan çıkan ya da arka sekmede kalan Tofy durur.
+- Ekranda aynı anda tek Tofy ve tek hareket vardır.
+
+## En ağır on bileşen
+
+Tek başına alındığında web’de kaç KB geldiği. Bileşenler ortak parçaları paylaşır, bu sayılar toplanmaz.
+
+| Bileşen | Boy |
+| --- | --- |
+| [TagInput](../bilesenler/tag-input.md) | 69,9 KB |
+| [Combobox](../bilesenler/combobox.md) | 64,5 KB |
+| [Table](../bilesenler/table.md) | 63,9 KB |
+| [LanguageSwitch](../bilesenler/language-switch.md) | 61,7 KB |
+| [Select](../bilesenler/select.md) | 60,5 KB |
+| [Toolbar](../bilesenler/toolbar.md) | 55,4 KB |
+| [DatePicker](../bilesenler/date-picker.md) | 54,4 KB |
+| [DropdownMenu](../bilesenler/dropdown-menu.md) | 51,9 KB |
+| [ContextMenu](../bilesenler/context-menu.md) | 51,8 KB |
+| [Calendar](../bilesenler/calendar.md) | 36,7 KB |
+
+{% hint style="info" %}
+Sayılar elle yazılmaz. Derlenmiş paket küçültülür, gzip 9 ile sıkıştırılır, React sayılmaz: `pnpm build && pnpm size`.
+{% endhint %}

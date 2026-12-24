@@ -40,7 +40,8 @@ export function Carousel({ label, items, value, defaultValue, onChange, testID, 
   const still = useRef<ReturnType<typeof setTimeout>>(undefined);
   const placed = useRef(0);
   const at = passing ?? index;
-  const to = Math.min(index * step, Math.max(0, items.length * step - token.gap - width));
+  const end = Math.max(0, items.length * step - token.gap - width);
+  const to = Math.min(index * step, end);
   // Android kaydırma emrini kartlardan önce işler. Kap büyürken verilen emir eski kartlara göre kısalır, yer açılınca yeniden verilir.
   const isLaid = room + 1 >= to + width + 2 * token.bleed;
 
@@ -58,7 +59,7 @@ export function Carousel({ label, items, value, defaultValue, onChange, testID, 
 
   const onScroll = ({ nativeEvent }: NativeSyntheticEvent<NativeScrollEvent>) => {
     offset.current = nativeEvent.contentOffset.x;
-    const now = () => carouselIndexAt(offset.current, step, items.length, perView);
+    const now = () => carouselIndexAt(offset.current, step, items.length, perView, end);
     if (target.current === null) setPassing(now());
     clearTimeout(still.current);
     still.current = setTimeout(() => {

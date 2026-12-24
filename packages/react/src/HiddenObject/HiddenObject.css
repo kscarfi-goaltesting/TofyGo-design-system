@@ -160,10 +160,16 @@
   list-style: none;
 }
 
+.tg-hidden-object__list > li,
+.tg-hidden-object__item > * {
+  min-inline-size: 0;
+}
+
 .tg-hidden-object__item {
   display: inline-flex;
   gap: var(--tg-hidden-object-item-icon-gap);
   align-items: center;
+  max-inline-size: 100%;
   min-block-size: var(--tg-hidden-object-item-height);
   margin: 0;
   padding: 0 calc(var(--tg-hidden-object-item-padding-x) - var(--_line));

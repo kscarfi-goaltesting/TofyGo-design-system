@@ -1,7 +1,10 @@
-name: Denetim
+# Kalite kapısı ve yayın. Her adım `pnpm verify` içindeki adımdır; burada yalnızca aynı anda koşar.
+# Site ancak bütün denetimler geçerse yayınlanır.
+name: Denetim ve yayın
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 permissions:
   contents: read
@@ -9,18 +12,128 @@ concurrency:
   group: denetim-${{ github.ref }}
   cancel-in-progress: true
 jobs:
-  belgeler:
-    name: Matris ve renk oranları
+  kod:
+    name: Tip, lint, belge, token
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: ./.github/actions/hazirla
         with:
-          node-version: 24
-      - name: Bileşen matrisi görev dosyasıyla aynı mı
-        run: node scripts/matris.mjs --check
-      - name: Renk oranları
-        run: node docs/olcumler/renk.mjs
-      - name: Android emülatörü için donanım hızlandırma var mı
-        run: ls -l /dev/kvm && nproc && free -g | sed -n 2p
+          tarayici: chromium
+      - run: node scripts/verify.ts --only taze,tip,lint,belge,esitlik,token,paket,core,denetci
+      - run: node docs/olcumler/renk.mjs
+  web:
+    name: Web testleri (${{ matrix.parca }}/2)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        parca: [1, 2]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/hazirla
+        with:
+          tarayici: chromium
+      - run: node scripts/verify.ts --only web --shard ${{ matrix.parca }}/2
+  native:
+    name: React Native testleri
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/hazirla
+      - run: node scripts/verify.ts --only native
+  kurulum:
+    name: Paket boyutu ve boş projeye kurulum
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/hazirla
+        with:
+          tarayici: chromium
+      - run: node scripts/verify.ts --only boyut,kurulum
+  site:
+    name: Site derlemesi
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/hazirla
+        with:
+          tarayici: chromium
+      - run: node scripts/verify.ts --only site
+      - uses: actions/upload-artifact@v7
+        with:
+          name: site
+          path: dist-site
+          include-hidden-files: true
+          retention-days: 7
+  hikayeler:
+    name: Site denetimi (${{ matrix.adim }})
+    needs: site
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        adim: [axe-web, axe-native, axe-belge, kitap, kabul]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/hazirla
+        with:
+          tarayici: chromium
+      - uses: actions/download-artifact@v8
+        with:
+          name: site
+          path: dist-site
+      - run: node scripts/verify.ts --only ${{ matrix.adim }}
+  gorsel:
+    name: Görsel karşılaştırma
+    needs: site
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/hazirla
+        with:
+          tarayici: chromium
+      - uses: actions/download-artifact@v8
+        with:
+          name: site
+          path: dist-site
+      - name: Referans görüntüler
+        run: git fetch --depth 1 origin gorsel-referans && mkdir -p .gorsel/referans && git archive FETCH_HEAD | tar -x -C .gorsel/referans
+      - run: node scripts/verify.ts --only gorsel
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: gorsel-fark
+          path: .gorsel/fark
+          include-hidden-files: true
+          retention-days: 7
+  yayin:
+    name: GitHub Pages
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: [kod, web, native, kurulum, hikayeler, gorsel]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: site
+          path: dist-site
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist-site
+      - id: pages
+        uses: actions/deploy-pages@v5

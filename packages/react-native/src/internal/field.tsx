@@ -132,7 +132,7 @@ const styles = StyleSheet.create({
   foot: { flexDirection: 'row', alignItems: 'flex-start' },
   message: { flexDirection: 'row', alignItems: 'center', flexShrink: 1 },
   shrink: { flexShrink: 1 },
-  aside: { marginStart: 'auto' },
+  aside: { marginStart: 'auto', maxWidth: '50%' },
   box: { flexDirection: 'row', alignItems: 'center' },
   top: { alignItems: 'flex-start' },
 });

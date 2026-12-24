@@ -1,0 +1,322 @@
+---
+description: "Şifreyi gizli yazdırır, istenince gösterir."
+icon: pen-to-square
+tone: lilac
+keywords:
+  - "PasswordField"
+  - "Form"
+  - "Yetişkin"
+uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
+---
+
+# PasswordField
+
+| Grup | Platform | Kitle |
+| --- | --- | --- |
+| [Form](grup-form.md) | React ve React Native | Yetişkin |
+
+## Canlı örnek
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/iframe.html?id=password-field--default&viewMode=story" %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/native/iframe.html?id=password-field--default&viewMode=story" %}
+
+{% endtab %}
+
+{% endtabs %}
+
+[Storybook'ta 3 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/password-field--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+
+## Ne zaman kullanılır
+
+{% columns %}
+{% column width="50%" %}
+
+### Kullanın
+
+- Ebeveyn ya da öğretmen hesabına girerken.
+- Yeni bir şifre belirlenirken: `purpose="new"` ve `rules` ile.
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+### Başkasını seçin
+
+- Çocuk giriş yapacaksa: çocuk şifre yazmaz, kod girer: [PinInput](pin-input.md)
+- Kısa bir sayı kodu isteniyorsa: [PinInput](pin-input.md)
+- Yazılan gizli değilse: [TextField](text-field.md)
+
+{% endcolumn %}
+{% endcolumns %}
+
+## Yap ve yapma
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/password-field/rules-first-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/password-field/rules-first-yap.webp" alt="Yap: Kurallar yazmadan önce görünüyor."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Kurallar yazmadan önce görünüyor.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/password-field/rules-first-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/password-field/rules-first-yapma.webp" alt="Yapma: Kural ancak gönderince söyleniyor."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Kural ancak gönderince söyleniyor.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Kişi şifresini üç kez yeniden yazmaz. Kuralı görerek bir kez yazar.
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/password-field/one-field-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/password-field/one-field-yap.webp" alt="Yap: Tek alan ve göster butonu var."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Tek alan ve göster butonu var.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/password-field/one-field-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/password-field/one-field-yapma.webp" alt="Yapma: Aynı şifre iki kez yazdırılıyor."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Aynı şifre iki kez yazdırılıyor.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Göster butonu yazım hatasını yakalar. İkinci alan yalnızca işi iki katına çıkarır.
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/password-field/few-rules-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/password-field/few-rules-yap.webp" alt="Yap: İki kural var: uzunluk ve sayı."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** İki kural var: uzunluk ve sayı.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/password-field/few-rules-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/password-field/few-rules-yapma.webp" alt="Yapma: Altı kural var."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Altı kural var.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Çok kural kısa ve zor hatırlanan şifre doğurur. Uzunluk tek başına daha güvenlidir.
+
+## Parçaları
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/password-field/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/password-field/parcalar.webp" alt="PasswordField bileşeninin numaralı parçaları: 1 Etiket, 2 Göster, 3 Kurallar"></picture></figure>
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+1. **Etiket.** Hangi şifre olduğunu söyler.
+2. **Göster.** Yazılanı açar ve kapatır. Odak yerinde kalır.
+3. **Kurallar.** Baştan görünür, yazdıkça işaretlenir.
+
+{% endcolumn %}
+{% endcolumns %}
+
+## Davranış
+
+| Durum | Ne olur |
+| --- | --- |
+| **Yapıştırma** | Engellenmez. Şifre yöneticisi doldurur ve yenisini önerir. |
+| **Göster** | Alan açılınca yazı düz yazıya döner. Ekran okuyucu bunu bir cümleyle söyler. |
+| **Kurallar** | Doğruluğunu uygulama hesaplar ve `met` ile verir. Bileşen şifreyi hiçbir yere göndermez. |
+| **Uyarı zamanı** | `onBlur` alandan çıkınca çalışır. Uyarıyı orada göster; yazarken çıkan uyarı kişiyi böler. |
+
+## Hareket
+
+| Ne zaman | Ne olur | Token'lar |
+| --- | --- | --- |
+| **Kural sağlanınca** | Boş yuvarlak solar, yeşil onay oturur. | `motion.fade` `motion.check` |
+
+## Metin
+
+- Kural ne yapılacağını söyler: "One number".
+- Hata cümlesi suçlamaz ve bir sonraki adımı yazar.
+
+| Kime | Yazın | Yazmayın |
+| --- | --- | --- |
+| Yetişkin | *This is not your password. Try again.* | *Invalid credentials* |
+| Yetişkin | *At least 10 letters* | *Password too weak* |
+
+## Erişilebilirlik
+
+**Ekran okuyucu şöyle okur:**
+
+> Password, secure edit text
+>
+> Show password, button
+>
+> The password is visible.
+>
+> At least 10 letters, done
+
+| Tuş | Ne yapar |
+| --- | --- |
+| <kbd>Tab</kbd> | Alana, sonra göster butonuna gelir. |
+| <kbd>Enter</kbd> | Alandayken gönderir, butondayken gösterir ya da gizler. |
+
+- Kuralın durumu renkle değil, boş yuvarlak ve onayla ayrılır.
+
+## Kod
+
+Olduğu gibi çalışır. Her derlemede denenir.
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="PasswordFieldExample.tsx" %}
+```tsx
+import { useState } from 'react';
+import { Button, PasswordField, Stack } from '@tofygo/react';
+
+export default function Example({ onSave }: { onSave?: (password: string) => void }) {
+  const [text, setText] = useState('');
+  const rules = [
+    { id: 'length', label: 'At least 10 letters', met: text.length >= 10 },
+    { id: 'number', label: 'One number', met: /\d/.test(text) },
+  ];
+  const ready = rules.every((rule) => rule.met);
+  const save = () => ready && onSave?.(text);
+  return (
+    <Stack gap="md" align="stretch">
+      <PasswordField label="New password" purpose="new" value={text} onChange={setText} rules={rules} onSubmit={save} />
+      <Button disabled={!ready} onPress={save}>
+        Save password
+      </Button>
+    </Stack>
+  );
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="PasswordFieldExample.tsx" %}
+```tsx
+import { useState } from 'react';
+import { Button, PasswordField, Stack } from '@tofygo/react-native';
+
+export default function Example({ onSave }: { onSave?: (password: string) => void }) {
+  const [text, setText] = useState('');
+  const rules = [
+    { id: 'length', label: 'At least 10 letters', met: text.length >= 10 },
+    { id: 'number', label: 'One number', met: /\d/.test(text) },
+  ];
+  const ready = rules.every((rule) => rule.met);
+  const save = () => ready && onSave?.(text);
+  return (
+    <Stack gap="md" align="stretch">
+      <PasswordField label="New password" purpose="new" value={text} onChange={setText} rules={rules} onSubmit={save} />
+      <Button disabled={!ready} onPress={save}>
+        Save password
+      </Button>
+    </Stack>
+  );
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
+
+## Prop'lar
+
+| Prop | Tip | Varsayılan | Ne yapar |
+| --- | --- | --- | --- |
+| `label` (zorunlu) | `string` |  | Alanın adı. Hep görünür; kaybolan yer tutucu etiketin yerine geçmez. |
+| `value` | `string` |  | Şimdiki değer. Verilirse siz yönetirsiniz. |
+| `defaultValue` | `string` | `''` | İlk değer. Sonrasını bileşen kendisi yönetir. |
+| `onChange` | `(value: string) => void` |  | Her harfte yeni yazıyla çalışır. |
+| `onBlur` | `(value: string) => void` |  | Alandan çıkınca, yazılanla çalışır. Uyarı yazarken değil burada gösterilir. |
+| `onSubmit` | `(value: string) => void` |  | Enter’a basılınca çalışır. |
+| `purpose` | `'current' \| 'new'` | `'current'` | Girişte `current`, yeni şifrede `new`: şifre yöneticisi doğru öneriyi yapar. |
+| `rules` | `readonly { id: string; label: string; met: boolean }[]` |  | Yeni şifrenin kuralları. Yazdıkça işaretlenir. |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
+| `hideLabel` | `boolean` |  | Etiketi görünmez yapar, ekran okuyucuya bırakır. Yalnızca anlamı çevresinden belli olan alanda. |
+| `description` | `string` |  | Etiketin altındaki kısa açıklama. Yazmaya başlamadan önce okunur. |
+| `message` | `string` |  | Alanın altındaki cümle. `status` ile birlikte sonucu ve ne yapılacağını söyler. |
+| `status` | `'default' \| 'correct' \| 'not-yet'` |  | Alanın sonucu. Kenar rengiyle birlikte ikon da değişir. |
+| `optional` | `boolean` |  | Boş bırakılabiliyorsa etiketin yanına "optional" yazar. Zorunlu alan yıldızla işaretlenmez. |
+| `disabled` | `boolean` |  | Şu an kullanılamıyor. Yazısı okunur kalır. |
+| `readOnly` | `boolean` |  | Değer okunur ve kopyalanır, değiştirilmez. |
+| `name` | `string` |  | Form gönderilince değerin adı. Yalnızca React. |
+| `form` | `string` |  | Bağlı olduğu formun kimliği, form dışındaysa. Yalnızca React. |
+| `required` | `boolean` |  | Tarayıcının zorunlu alan denetimi. Yalnızca React. |
+
+<details>
+
+<summary>Bütün bileşenlerde bulunan prop'lar</summary>
+
+| Prop | Tip | Varsayılan | Ne yapar |
+| --- | --- | --- | --- |
+| `testID` | `string` |  | Testte bileşeni bulmak için ad. Web'de `data-testid` olur. |
+| `className` | `string` |  | Ek sınıf. Bileşenin dışını düzenler: yer, genişlik. İçini değiştirmek için token kullanılır. Yalnızca React. |
+| `id` | `string` |  | Kök öğenin kimliği. Yalnızca React. |
+| `ref` | `Ref<HTMLInputElement>` |  | Kök öğeye ulaşır: odak vermek, ölçmek. Yalnızca React. |
+| `ref` | `React.Ref<TextInputInstance>` |  | Yazı alanına ulaşır: `ref.current?.focus()`. Yalnızca React Native. |
+
+</details>
+
+## Token'lar
+
+Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `packages/tokens/tokens/component`.
+
+<details>
+
+<summary>PasswordField okur: 4 bileşen token'ı</summary>
+
+| Token | Değer | Bağlı olduğu |
+| --- | --- | --- |
+| `field.gap` | 8 px | `space.xs` |
+| `password-field.ring` | 20 px |  |
+| `password-field.ring-border` | açık `#8066b4`, koyu `#9c86cc` | `border.control` |
+| `password-field.rule-gap` | 4 px |  |
+
+</details>
+
+Doğrudan okuduğu anlamsal değerler: `line-width.control` `motion.fade` `radius.full` `text.default` `text.soft` `type.helper`
+
+## Yakın bileşenler
+
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>TextField</strong></td><td>Kısa bir yazının girildiği alan: etiketi, yardımı ve sonucu hep birlikte durur.</td><td><a href="text-field.md">text-field.md</a></td><td></td></tr><tr><td><strong>PinInput</strong></td><td>Kısa bir kodu karakter karakter gösteren tek alan.</td><td><a href="pin-input.md">pin-input.md</a></td><td></td></tr><tr><td><strong>Fieldset</strong></td><td>İlgili alanları tek başlık altında toplar ve hepsini birlikte kapatabilir.</td><td><a href="fieldset.md">fieldset.md</a></td><td></td></tr></tbody></table>

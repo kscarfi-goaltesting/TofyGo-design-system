@@ -28,7 +28,7 @@ function Item({ text, name, status, onPress }: ItemProps) {
       <button {...props} type="button" className="tg-hidden-object__item tg-press" data-status={status} aria-label={name} aria-current={status === 'target' || status === 'hint' || undefined} aria-disabled={status === 'found' || undefined}>
         <span className="tg-state" data-visible={status === 'hidden' ? undefined : true} />
         <Icon icon={status === 'found' ? CheckIcon : status === 'hint' ? LightbulbIcon : SearchIcon} tone="inherit" />
-        {text}
+        <span>{text}</span>
       </button>
     </li>
   );

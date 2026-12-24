@@ -13,7 +13,7 @@ export default {
     parts: [
       { name: 'Etiket', selector: '.tg-slider__label', text: 'Neyin aralığı olduğu.' },
       { name: 'Aralık', selector: '.tg-slider__value', text: 'İki uç bir arada yazar: "9 to 12".' },
-      { name: 'Baştaki topuz', selector: '.tg-slider__rail:nth-of-type(1) .tg-slider__thumb', text: 'Okunan adı "From".' },
+      { name: 'Baştaki topuz', selector: '.tg-slider__rail .tg-slider__thumb', text: 'Okunan adı "From".' },
       { name: 'Seçilen kısım', selector: '.tg-slider__track', text: 'İki topuzun arası dolu renktedir.' },
     ],
   },

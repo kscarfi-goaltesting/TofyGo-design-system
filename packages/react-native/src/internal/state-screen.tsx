@@ -44,7 +44,7 @@ function Body({ children, action }: Pick<StateScreenProps, 'children' | 'action'
 
 const styles = StyleSheet.create({
   body: { flexGrow: 1, alignItems: 'center', justifyContent: 'center' },
-  main: { alignItems: 'center', justifyContent: 'center' },
+  main: { width: '100%', alignItems: 'center', justifyContent: 'center' },
   grow: { flexGrow: 1 },
   action: { width: '100%', alignItems: 'center' },
 });

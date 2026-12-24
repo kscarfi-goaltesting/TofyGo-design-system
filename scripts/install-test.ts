@@ -1,9 +1,9 @@
 import { execFile } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { promisify } from 'node:util';
+import { chromium, chromiumOptions } from './lib/browser.ts';
 import { packAll } from './pack.ts';
 import { serve } from './lib/serve.ts';
 import { catalog, root, tarball, type PackageName } from './lib/site.ts';
@@ -154,9 +154,7 @@ document.documentElement.dataset.ready = 'true';
     await run(other, 'npx', 'vite', 'build', '--logLevel', 'warn');
   });
 
-  const { chromium } = createRequire(join(root, 'packages/react/package.json'))('playwright') as typeof import('playwright');
-  const local = '/opt/pw-browsers/chromium';
-  const browser = await chromium.launch(existsSync(local) ? { executablePath: local, args: ['--no-sandbox'] } : {});
+  const browser = await chromium.launch(chromiumOptions);
   const app = await serve(join(dir, 'dist'));
   try {
     const page = await browser.newPage({ viewport: { width: 390, height: 844 } });

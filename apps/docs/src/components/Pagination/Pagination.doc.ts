@@ -11,6 +11,7 @@ export default {
   ],
   anatomy: {
     story: 'Default',
+    width: 360,
     parts: [
       { name: 'Önceki', selector: '.tg-pagination .tg-icon-button', text: 'İlk sayfada kapalıdır, yerinde durur.' },
       { name: 'Yer', selector: '.tg-pagination__short', text: 'Dar kapta bulunulan sayfa ve toplam. Geniş kapta yerine numaralar gelir.' },

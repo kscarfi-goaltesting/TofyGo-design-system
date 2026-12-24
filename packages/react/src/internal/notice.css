@@ -69,6 +69,7 @@
 /* Başlığın ilk satırı ikonun ortasıyla hizalıdır. Yazı büyüyünce pay sıfıra iner. */
 .tg-notice__text {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   flex: 1 1 0%;
   gap: var(--tg-notice-text-gap);
   min-inline-size: 0;

@@ -10,6 +10,7 @@
 
 .tg-audio-player__body {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--tg-audio-player-gap);
 }
 
@@ -39,6 +40,7 @@
   display: inline-flex;
   gap: var(--tg-audio-player-chip-gap);
   align-items: center;
+  max-inline-size: 100%;
   min-block-size: var(--tg-audio-player-chip-height);
   margin: 0;
   padding: 0 var(--tg-audio-player-chip-padding);
@@ -49,6 +51,7 @@
   font: var(--tg-audio-player-chip-type);
   font-variant-numeric: tabular-nums;
   text-align: start;
+  overflow-wrap: anywhere;
   --_radius: var(--tg-audio-player-chip-radius);
   --_pressed: var(--tg-audio-player-chip-pressed);
 }

@@ -101,6 +101,24 @@ describe('Carousel', () => {
     expect(container.querySelectorAll('[inert]')).toHaveLength(0);
   });
 
+  it('geniş kapta sona kaydırılınca son karta gelinir, geri çekilmez', async () => {
+    // Üç kart sığar, dördüncünün yarısından çoğu da görünür: kaydırma son karta bir buçuk karttan yakında biter.
+    await page.viewport(1250, 800);
+    const onChange = vi.fn();
+    const { container } = await render(<Carousel label="Cities" items={items} onChange={onChange} />);
+    await expect.poll(() => container.querySelectorAll('.tg-carousel__slide:not([inert])').length).toBe(3);
+    // Pencere yeni boyunu bir kare sonra bildirir; o sırada kart yerine konur ve kaydırma geri alınır.
+    await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+    const track = trackOf(container);
+    const end = track.scrollWidth - track.clientWidth;
+    track.scrollTo({ left: end, behavior: 'instant' });
+    await expect.poll(() => onChange.mock.calls).toEqual([[2]]);
+    expect(currentDot(container)).toBe(2);
+    // Durduktan sonra yerinde kaldığını görecek kadar beklenir.
+    await new Promise((done) => setTimeout(done, 400));
+    expect(Math.abs(track.scrollLeft - end)).toBeLessThanOrEqual(1);
+  });
+
   it('çok kartta noktalar yerine sayı yazar', async () => {
     const many = Array.from({ length: 12 }, (_, index) => ({ id: `${index}`, label: `Card ${index + 1}`, content: <p>{index + 1}</p> }));
     const { getByText, container } = await render(<Carousel label="Cards" items={many} defaultValue={2} />);

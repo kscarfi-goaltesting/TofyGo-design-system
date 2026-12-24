@@ -131,7 +131,8 @@ function useShares(options: readonly Option[], size: Size, padding: number | und
   const [track, setTrack] = useState(0);
   const key = (option: Option) => [size, fontScale, option.label].join();
   const known = padding !== undefined && track > 0 && options.every((option) => key(option) in widths);
-  const need = (option: Option) => Math.max(t.size.touch, Math.ceil(widths[key(option)]! + (option.icon ? t.size.icon.sm + token.gap : 0) + 2 * padding!));
+  // Ölçü aşağı yuvarlanmış olabilir. Bir piksellik pay olmazsa son harf alt satıra düşer.
+  const need = (option: Option) => Math.max(t.size.touch, Math.ceil(widths[key(option)]! + (option.icon ? t.size.icon.sm + token.gap : 0) + 2 * padding!) + 1); // token-dışı: yuvarlama payı
   const share = known ? equalShare(options.map(need), track - 2 * token.inset) : undefined;
   return {
     onLayout: padding === undefined ? undefined : ({ nativeEvent }: LayoutChangeEvent) => setTrack(nativeEvent.layout.width),

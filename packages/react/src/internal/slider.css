@@ -1,6 +1,7 @@
 /* Slider ve RangeSlider'ın şeridi (`internal/slider.tsx`). */
 .tg-slider {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--tg-slider-gap);
   min-inline-size: 0;
   color: var(--tg-slider-text-label);
@@ -44,6 +45,7 @@
 }
 
 .tg-slider__value {
+  min-inline-size: 0;
   font: var(--tg-slider-value);
   font-variant-numeric: tabular-nums;
 }

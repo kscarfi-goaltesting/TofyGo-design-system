@@ -46,7 +46,7 @@ function Next({ name, sentence, action }: { name: string; sentence: string; acti
   const ink = { color: token.text };
   return (
     <View style={[wide ? styles.row : styles.column, { gap: token.gap, padding: token.padding, borderRadius: token.radius, backgroundColor: token.fill }]}>
-      <View accessible style={[wide && styles.step, { gap: token.textGap }]}>
+      <View accessible style={[wide ? styles.step : styles.full, { gap: token.textGap }]}>
         <NativeText style={[token.name, ink]}>{name}</NativeText>
         <NativeText style={[token.type, ink]}>{sentence}</NativeText>
       </View>
@@ -59,4 +59,5 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', marginTop: 'auto' },
   column: { alignItems: 'flex-start', marginTop: 'auto' },
   step: { flex: 1, minWidth: 0 },
+  full: { maxWidth: '100%' },
 });

@@ -492,6 +492,10 @@
   justify-items: center;
 }
 
+.doc-anatomy__stage [data-doc-hidden] {
+  display: none;
+}
+
 .doc-anatomy__lines {
   position: absolute;
   inset: 0;

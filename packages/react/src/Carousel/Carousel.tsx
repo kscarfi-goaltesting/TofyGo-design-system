@@ -36,7 +36,7 @@ export function Carousel({ label, items, value, defaultValue, onChange, testID, 
     const [first, second] = box.children as unknown as [HTMLElement | undefined, HTMLElement | undefined];
     return first && second ? second.offsetLeft - first.offsetLeft : box.clientWidth;
   };
-  const indexNow = (box: HTMLElement) => carouselIndexAt(Math.abs(box.scrollLeft), stepOf(box), items.length, perView);
+  const indexNow = (box: HTMLElement) => carouselIndexAt(Math.abs(box.scrollLeft), stepOf(box), items.length, perView, box.scrollWidth - box.clientWidth);
 
   const place = useEffectEvent((behavior: ScrollBehavior) => {
     const box = scroller.current;

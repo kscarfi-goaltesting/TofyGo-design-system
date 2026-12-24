@@ -10,6 +10,7 @@ export default {
   ],
   anatomy: {
     story: 'Default',
+    width: 520,
     parts: [
       { name: 'Şehrin parmağı', selector: '.tg-city-window__toe[data-own]', text: 'İçine girilecek şehir. Günün hangi saatiyse o parmakta durur.' },
       { name: 'Öbür parmaklar', selector: '.tg-city-window__toe:not([data-own])', text: 'Soldan sağa sabah, öğle, öğleden sonra ve akşam.' },

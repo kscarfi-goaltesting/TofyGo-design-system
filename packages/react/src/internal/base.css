@@ -16,8 +16,9 @@
   outline-offset: var(--tg-offset-focus);
 }
 
-/* Kapsam: en yakın mod kazansın diye yazı rengi her sınırda yeniden verilir. */
+/* Kapsam: en yakın mod kazansın diye yazı rengi her sınırda yeniden verilir. Satıra sığmayan uzun kelime taşmaz, bölünür. */
 :where(.tg-scope) {
+  overflow-wrap: break-word;
   color: var(--tg-text-default);
   font: var(--tg-type-body);
 }

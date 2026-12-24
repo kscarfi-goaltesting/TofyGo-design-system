@@ -141,7 +141,7 @@ function Row({ file: { name, state, progress, message }, text, disabled, onRetry
 const styles = StyleSheet.create({
   zone: { alignItems: 'center', borderStyle: 'dashed' },
   place: { alignItems: 'center', justifyContent: 'center' },
-  choose: { alignItems: 'center', justifyContent: 'center' },
+  choose: { alignItems: 'center', justifyContent: 'center', maxWidth: '100%' },
   center: { textAlign: 'center' },
   row: { flexDirection: 'row', alignItems: 'center' },
   about: { flex: 1 },

@@ -1,0 +1,293 @@
+---
+description: "Tek harflik taş: dokununca kelimedeki yerine gider, geride yuvası kalır."
+icon: gamepad
+tone: mint
+keywords:
+  - "LetterTile"
+  - "Oyun"
+  - "Çocuk"
+uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
+---
+
+# LetterTile
+
+| Grup | Platform | Kitle |
+| --- | --- | --- |
+| [Oyun](grup-oyun.md) | React ve React Native | Çocuk |
+
+## Canlı örnek
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/iframe.html?id=letter-tile--default&viewMode=story" %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/native/iframe.html?id=letter-tile--default&viewMode=story" %}
+
+{% endtab %}
+
+{% endtabs %}
+
+[Storybook'ta 9 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/letter-tile--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+
+## Ne zaman kullanılır
+
+{% columns %}
+{% column width="50%" %}
+
+### Kullanın
+
+- Çocuk bir kelimeyi harf harf kurarken.
+- Tek bir harf gösterilecekse.
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+### Başkasını seçin
+
+- Kelimenin tamamı kurulacaksa: [SpellRow](spell-row.md)
+- Kelime parçaları seçilecekse: [Chip](chip.md)
+- Çocuk yazıyla cevap verecekse: [TextField](text-field.md)
+
+{% endcolumn %}
+{% endcolumns %}
+
+## Yap ve yapma
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/letter-tile/keep-gap-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/letter-tile/keep-gap-yap.webp" alt="Yap: Giden harfin yuvası boş duruyor."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Giden harfin yuvası boş duruyor.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/letter-tile/keep-gap-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/letter-tile/keep-gap-yapma.webp" alt="Yapma: Giden harfin yeri kapanmış, taşlar kaymış."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Giden harfin yeri kapanmış, taşlar kaymış.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Taşlar kayınca çocuk sıradaki harfi yeniden arar ve yanlış taşa basar.
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/letter-tile/one-letter-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/letter-tile/one-letter-yap.webp" alt="Yap: Her taşta tek harf var."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Her taşta tek harf var.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/letter-tile/one-letter-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/letter-tile/one-letter-yapma.webp" alt="Yapma: Taşlarda hece ve kelime var."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Taşlarda hece ve kelime var.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Taş harf boyundadır. Uzun parça taşar ve harf çalışması kelime çalışmasına döner.
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/letter-tile/lower-case-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/letter-tile/lower-case-yap.webp" alt="Yap: Harfler kelimedeki gibi küçük."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Harfler kelimedeki gibi küçük.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/letter-tile/lower-case-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/letter-tile/lower-case-yapma.webp" alt="Yapma: Harfler büyük, kelime küçük yazılıyor."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Harfler büyük, kelime küçük yazılıyor.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Çocuk harfi kitapta gördüğü biçimiyle tanır. Büyük harften küçüğe çevirmek ikinci bir görevdir.
+
+## Parçaları
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/letter-tile/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/letter-tile/parcalar.webp" alt="LetterTile bileşeninin numaralı parçaları: 1 Yuva, 2 Taş, 3 İşaret"></picture></figure>
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+1. **Yuva.** Taşın altındaki çukur. Harf gidince de yerinde kalır.
+2. **Taş.** Harfi taşır ve yuvadan yuvaya uçar.
+3. **İşaret.** Doğru harfte onay, henüz doğru olmayanda ok.
+
+{% endcolumn %}
+{% endcolumns %}
+
+## Davranış
+
+| Durum | Ne olur |
+| --- | --- |
+| **Boylar** | `lg` 48 × 56, `xl` 56 × 64 px. Boy kelimeye göre daralmaz. |
+| **Giden harf** | `placed` olunca taş kalkar. Odak yuvada kalır ama Tab sırası onu atlar. |
+| **Doğru harf** | Yerinde kalır ve basılmaz. |
+| **Dokunulmayan harf** | `onPress` verilmezse buton değil resim olarak okunur. |
+| **Benzer harfler** | Yazı Atkinson’dır: büyük I, küçük l ve 1 birbirinden ayrılır. |
+
+## Hareket
+
+| Ne zaman | Ne olur | Token'lar |
+| --- | --- | --- |
+| **Basınca** | Taş yuvasıyla birlikte 2 px iner. | `motion.press-in` `motion.press-out` |
+| **Denetlenince** | Renk gelir, işaret eğik basılıp düz oturur. | `motion.state` `motion.check` `delay.answer` |
+
+## Metin
+
+- Taşta kelimedeki harfin kendisi yazar.
+- Yer sırayla söylenir: "Letter 2 of 5".
+
+| Kime | Yazın | Yazmayın |
+| --- | --- | --- |
+| Çocuk | *Letter b, in the word* | *Used letter* |
+| Çocuk | *Letter r, not yet* | *Wrong letter* |
+
+## Erişilebilirlik
+
+**Ekran okuyucu şöyle okur:**
+
+> Letter b, button
+>
+> Letter b, in the word, button, dimmed
+>
+> Letter r, not yet, button
+
+| Tuş | Ne yapar |
+| --- | --- |
+| <kbd>Tab</kbd> | Sıradaki harfe geçer. Boş yuvayı atlar. |
+| <kbd>Enter ya da Boşluk</kbd> | Harfi yerine gönderir. |
+
+- Doğru ve henüz doğru olmayan harf renkten başka işaretle de ayrılır.
+- Dokunma alanı her boyda en az 48 px’tir.
+
+## Kod
+
+Olduğu gibi çalışır. Her derlemede denenir.
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="LetterTileExample.tsx" %}
+```tsx
+import { useState } from 'react';
+import { LetterTile, Stack, Text } from '@tofygo/react';
+
+const letters = ['h', 'a', 't'];
+
+export default function Example() {
+  const [picked, setPicked] = useState<readonly number[]>([]);
+
+  return (
+    <Stack gap="md">
+      <Text size="question">{picked.map((index) => letters[index]).join('') || 'Touch a letter.'}</Text>
+      <Stack direction="horizontal" gap="xs">
+        {letters.map((letter, index) => (
+          <LetterTile key={letter} letter={letter} status={picked.includes(index) ? 'placed' : 'idle'} onPress={() => setPicked([...picked, index])} />
+        ))}
+      </Stack>
+    </Stack>
+  );
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="LetterTileExample.tsx" %}
+```tsx
+import { useState } from 'react';
+import { LetterTile, Stack, Text } from '@tofygo/react-native';
+
+const letters = ['h', 'a', 't'];
+
+export default function Example() {
+  const [picked, setPicked] = useState<readonly number[]>([]);
+
+  return (
+    <Stack gap="md">
+      <Text size="question">{picked.map((index) => letters[index]).join('') || 'Touch a letter.'}</Text>
+      <Stack direction="horizontal" gap="xs">
+        {letters.map((letter, index) => (
+          <LetterTile key={letter} letter={letter} status={picked.includes(index) ? 'placed' : 'idle'} onPress={() => setPicked([...picked, index])} />
+        ))}
+      </Stack>
+    </Stack>
+  );
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
+
+## Prop'lar
+
+| Prop | Tip | Varsayılan | Ne yapar |
+| --- | --- | --- | --- |
+| `letter` (zorunlu) | `string` |  | Tek harf. |
+| `status` | `'idle' \| 'placed' \| 'correct' \| 'not-yet' \| 'disabled'` | `'idle'` | `placed`: harf kelimedeki yerine gitti, tepside boşluğu kaldı. |
+| `onPress` | `() => void` |  | Basılınca çalışır. |
+| `position` | `string` |  | Harfin yeri: "Letter 2 of 5". |
+| `size` | `'lg' \| 'xl'` | `'lg'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
+
+<details>
+
+<summary>Bütün bileşenlerde bulunan prop'lar</summary>
+
+| Prop | Tip | Varsayılan | Ne yapar |
+| --- | --- | --- | --- |
+| `testID` | `string` |  | Testte bileşeni bulmak için ad. Web'de `data-testid` olur. |
+| `className` | `string` |  | Ek sınıf. Bileşenin dışını düzenler: yer, genişlik. İçini değiştirmek için token kullanılır. Yalnızca React. |
+| `id` | `string` |  | Kök öğenin kimliği. Yalnızca React. |
+| `ref` | `Ref<HTMLElement>` |  | Kök öğeye ulaşır: odak vermek, ölçmek. Yalnızca React. |
+| `style` | `StyleProp<ViewStyle>` |  | Dış kutunun yeri ve boyu: `flex`, `margin`, `alignSelf`. Renk ve köşe token'dan gelir, burada değiştirilmez. Yalnızca React Native. |
+| `ref` | `Ref<HostInstance>` |  | Kök öğeye ulaşır: odak vermek, ölçmek. Yalnızca React Native. |
+
+</details>
+
+## Token'lar
+
+Kendi token'ı yoktur. Anlamsal değerleri doğrudan okur.
+
+## Yakın bileşenler
+
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>SpellRow</strong></td><td>Harf dizme oyunu: çocuk kelimeyi dinler ve tepsideki harflerden kurar.</td><td><a href="spell-row.md">spell-row.md</a></td><td></td></tr><tr><td><strong>Chip</strong></td><td>Bir iki kelimelik, tam yuvarlak seçenek: süzgeç, konu seçimi ya da kaldırılabilen etiket.</td><td><a href="chip.md">chip.md</a></td><td></td></tr><tr><td><strong>WordCard</strong></td><td>Bir kelimenin her oyunda aynı duran kartı: çizim üstte ve büyük, kelime altında.</td><td><a href="word-card.md">word-card.md</a></td><td></td></tr></tbody></table>

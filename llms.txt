@@ -187,7 +187,7 @@ Rules to know before writing anything:
 
 ## Temeller
 
-- [Temeller](https://kscarfi-goaltesting.github.io/TofyGo-design-system/temeller/README.md): Renk, yazı, boşluk, hareket, Tofy, ses ve dil. Her bileşen bu sayfalardan çıkar.
+- [Temeller](https://kscarfi-goaltesting.github.io/TofyGo-design-system/temeller/README.md): Renk, yazı, boşluk, hareket, Tofy, ses, dil ve hız. Her bileşen bu sayfalardan çıkar.
 - [İlkeler](https://kscarfi-goaltesting.github.io/TofyGo-design-system/temeller/ilkeler.md): Karar veremediğinizde buraya bakın.
 - [Renk](https://kscarfi-goaltesting.github.io/TofyGo-design-system/temeller/renk.md): Bir ekranda tek renk konuşur, ötekiler susar.
 - [Koyu mod](https://kscarfi-goaltesting.github.io/TofyGo-design-system/temeller/koyu-mod.md): Gece treninde de aynı ekran: aynı yer, aynı anlam, dinlenen göz.
@@ -203,6 +203,7 @@ Rules to know before writing anything:
 - [Ses listesi](https://kscarfi-goaltesting.github.io/TofyGo-design-system/temeller/ses-listesi.md): 38 ses, ne zaman çaldığı ve ne kadar sürdüğü.
 - [Dil](https://kscarfi-goaltesting.github.io/TofyGo-design-system/temeller/dil.md): Kısa, sıcak, dürüst. Sekiz yaşındaki çocuk da anlar.
 - [Erişilebilirlik](https://kscarfi-goaltesting.github.io/TofyGo-design-system/temeller/erisilebilirlik.md): Görmeyen, duymayan, eli titreyen, yavaş okuyan çocuk da aynı yolculukta.
+- [Performans](https://kscarfi-goaltesting.github.io/TofyGo-design-system/temeller/performans.md): Ekran önce açılır, süs sonra gelir. Her dosyanın bir boy sınırı var.
 - [Tokenlar](https://kscarfi-goaltesting.github.io/TofyGo-design-system/temeller/tokenlar.md): Bütün kararlar tek yerde. Bir değer değişir, iki platform birlikte değişir.
 - [Token listesi](https://kscarfi-goaltesting.github.io/TofyGo-design-system/temeller/token-listesi.md): Kodda ve tasarımda kullanılan 289 anlamsal değer, adı ve karşılığıyla.
 

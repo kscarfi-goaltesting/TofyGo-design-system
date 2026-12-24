@@ -1,0 +1,20 @@
+/*
+ * React Native'in düzen motoru (Yoga) yazıyı tarayıcıdan farklı yerleştirir. Önizleme burada cihaza yaklaştırılır:
+ * - Satırdaki yazı kendiliğinden daralmaz; daralması için `flexShrink: 1` gerekir.
+ * - Hiçbir yazı kabından geniş ölçülmez ve en küçük genişliği sıfırdır: sığmayan kelime bölünür.
+ *   Yeri `left` ve `right` ile verilen yazının genişliği ise o iki sayıdan çıkar, kabı aşabilir.
+ */
+:where([dir='auto']) {
+  flex-shrink: 0;
+  min-width: 0;
+}
+
+/* `r-position-u8s1d`: React Native Web'in `position: absolute` için ürettiği sınıf. */
+:where([dir='auto']:not(.r-position-u8s1d)) {
+  max-width: 100%;
+}
+
+/* React Native Web'in kendi kuralını (`word-wrap: break-word`) geçmesi için iki kez yazıldı. */
+[dir='auto'][dir='auto'] {
+  overflow-wrap: anywhere;
+}

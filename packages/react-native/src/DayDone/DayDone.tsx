@@ -27,7 +27,7 @@ export function DayDone({ reason = 'day', title, description, actionLabel, onClo
       }
     >
       <TofyStage motion="rest" size="lg" />
-      <View style={{ gap: t.stateScreen.textGap }}>
+      <View style={{ gap: t.stateScreen.textGap, maxWidth: '100%' }}>
         <Heading level={1} align="center">
           {title ?? messages[reason]}
         </Heading>

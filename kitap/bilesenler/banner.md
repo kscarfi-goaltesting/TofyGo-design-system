@@ -1,0 +1,333 @@
+---
+description: "Ekranın en üstünde, kenardan kenara durur ve bütün ekranı ilgilendiren bir haberi verir."
+icon: layer-group
+tone: dusk
+keywords:
+  - "Banner"
+  - "Açılır katman"
+  - "Çocuk"
+  - "Yetişkin"
+uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
+---
+
+# Banner
+
+| Grup | Platform | Kitle |
+| --- | --- | --- |
+| [Açılır katman](grup-acilir-katman.md) | React ve React Native | Çocuk ve Yetişkin |
+
+## Canlı örnek
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/iframe.html?id=banner--default&viewMode=story" %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/native/iframe.html?id=banner--default&viewMode=story" %}
+
+{% endtab %}
+
+{% endtabs %}
+
+[Storybook'ta 6 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/banner--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+
+## Ne zaman kullanılır
+
+{% columns %}
+{% column width="50%" %}
+
+### Kullanın
+
+- Durum ekrandaki her şeyi etkiliyorsa: internet yok, yeni sürüm hazır, site bakımda.
+- Haber kişi onu kapatana ya da durum düzelene kadar kalacaksa.
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+### Başkasını seçin
+
+- Sayfanın tek bir bölümüyle ilgiliyse: [Alert](alert.md)
+- Biten bir işi söyleyip gidecekse: [Toast](toast.md)
+- Devam etmeden önce karar gerekiyorsa: [Dialog](dialog.md)
+- Satış, indirim ya da abonelik duyurusuysa. Bunun için bileşen yoktur, çocuk ekranında satış yapılmaz
+
+{% endcolumn %}
+{% endcolumns %}
+
+## Yap ve yapma
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/banner/what-works-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/banner/what-works-yap.webp" alt="Yap: Neyin hâlâ çalıştığını söylüyor."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Neyin hâlâ çalıştığını söylüyor.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/banner/what-works-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/banner/what-works-yapma.webp" alt="Yapma: Yalnızca bağlantının koptuğunu söylüyor."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Yalnızca bağlantının koptuğunu söylüyor.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Çocuk "internet yok" cümlesini "oyun bitti" diye anlar. Ne yapabileceğini duyunca devam eder.
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/banner/no-selling-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/banner/no-selling-yap.webp" alt="Yap: Kişinin şu an işine yarayan bir haber."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Kişinin şu an işine yarayan bir haber.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/banner/no-selling-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/banner/no-selling-yapma.webp" alt="Yapma: Abonelik duyurusu."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Abonelik duyurusu.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Şerit bir kez satış için kullanılırsa insanlar onu okumadan kapatmayı öğrenir. Gerçek haber de okunmaz olur.
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/banner/one-at-a-time-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/banner/one-at-a-time-yap.webp" alt="Yap: Üstte tek şerit, en önemli haber."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Üstte tek şerit, en önemli haber.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/banner/one-at-a-time-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/banner/one-at-a-time-yapma.webp" alt="Yapma: Üst üste iki şerit."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Üst üste iki şerit.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Telefonda iki şerit ekranın üçte birini kaplar. Çocuğun yapacağı iş aşağıda kalır.
+
+## Parçaları
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/banner/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/banner/parcalar.webp" alt="Banner bileşeninin numaralı parçaları: 1 Şerit, 2 İkon yastığı, 3 Başlık, 4 Açıklama, 5 Eylem, 6 Kapatma"></picture></figure>
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+1. **Şerit.** Kenardan kenara tek renk zemin. Köşesi yoktur, sayfadan renk farkıyla ayrılır.
+2. **İkon yastığı.** Tonu yalnızca bu küçük daire taşır.
+3. **Başlık.** Ne olduğunu tek cümleyle söyler.
+4. **Açıklama.** Neyin hâlâ çalıştığını ya da ne yapılacağını söyler.
+5. **Eylem.** İsteğe bağlı tek iş, sessiz ve küçük buton.
+6. **Kapatma.** `onClose` verilince çıkar. Verilmezse şerit durum düzelene kadar kalır.
+
+{% endcolumn %}
+{% endcolumns %}
+
+## Davranış
+
+| Durum | Ne olur |
+| --- | --- |
+| **Yeri** | Uygulama başlığının altında, sayfa içeriğinin üstünde durur. Kaydırınca sayfayla birlikte gider. |
+| **Kapanma** | Butona basılınca sayfa hemen yukarı gelir, şerit onun üstünden kayıp çekilir. Hareket bitince `onClose` çağrılır. |
+| **Yeniden gösterme** | Uygulama `onClose` gelince şeridi kaldırır, gerekirse sonra yeniden çizer. Şerit kendi kendine geri gelmez. |
+| **Dar kap** | Eylem yazının altına iner, kapatma butonu sağ üstte kalır. |
+| **Geniş kap** | Zemin kenardan kenara uzar. İçindeki satır 1280 px'i geçmez. |
+| **Uzun metin** | Yazı alt satıra iner, kesilmez. |
+
+## Hareket
+
+| Ne zaman | Ne olur | Token'lar |
+| --- | --- | --- |
+| **Geliş** | Hareketsiz belirir. Sayfanın üstünde zıplayan bir şey okumayı böler. |  |
+| **Kapanış** | Şerit yukarı kayar ve üst kenarda kaybolur. Ekrana dokunulursa hareket orada biter. | `motion.open` |
+| **Azaltılmış hareket** | Kaymaz, olduğu yerde 150 ms içinde silinir. | `motion.reduced` |
+
+## Metin
+
+- Başlık durumu söyler, açıklama yolu gösterir.
+- Teknik kelime geçmez: "server", "network", "sync" yazılmaz.
+- Aceleye getirmez, geri sayım yapmaz.
+
+| Kime | Yazın | Yazmayın |
+| --- | --- | --- |
+| Çocuk | *No internet right now. Lessons on this phone still work.* | *Connection lost! Please check your network.* |
+| Çocuk | *You are back online.* | *Hurry, new lessons are waiting!* |
+| Yetişkin | *Reports will not open on Sunday between 02:00 and 04:00.* | *Scheduled maintenance: some services may be degraded.* |
+| Yetişkin | *This account closes on 1 March. Download the reports before that day.* | *Act now to keep your data!* |
+
+## Erişilebilirlik
+
+**Ekran okuyucu şöyle okur:**
+
+> Note: No internet right now. Lessons on this phone still work.
+>
+> Close, button
+
+| Tuş | Ne yapar |
+| --- | --- |
+| <kbd>Tab</kbd> | Önce eyleme, sonra kapatma butonuna gelir. |
+| <kbd>Enter ya da Boşluk</kbd> | Odaktaki butona basar. Şerit kapanınca odak geldiği yere döner. |
+
+- Şerit gelince ekran okuyucu onu kendiliğinden söyler. `critical` olan web'de beklemeden, öbürleri sırası gelince okunur.
+- Web'de adını başlığından alan bir bölgedir, ekran okuyucuyla bölgeler arasında gezerken bulunur.
+
+## Kod
+
+Olduğu gibi çalışır. Her derlemede denenir.
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="BannerExample.tsx" %}
+```tsx
+import { useState } from 'react';
+import { WifiOffIcon } from '@tofygo/icons';
+import { Banner, Button, Heading, Stack, Text } from '@tofygo/react';
+
+export default function Example() {
+  const [online, setOnline] = useState(true);
+  const [closed, setClosed] = useState(false);
+
+  const change = () => {
+    setOnline(!online);
+    setClosed(false);
+  };
+
+  return (
+    <Stack gap="none">
+      {!online && !closed && <Banner icon={WifiOffIcon} title="No internet right now" description="Lessons on this phone still work." onClose={() => setClosed(true)} />}
+      <Stack padding="md">
+        <Heading level={2}>Choose a city</Heading>
+        <Text>Istanbul is on this phone.</Text>
+        <Button variant="secondary" onPress={change}>
+          {online ? 'Turn the internet off' : 'Turn the internet on'}
+        </Button>
+      </Stack>
+    </Stack>
+  );
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="BannerExample.tsx" %}
+```tsx
+import { useState } from 'react';
+import { WifiOffIcon } from '@tofygo/icons';
+import { Banner, Button, Heading, Stack, Text } from '@tofygo/react-native';
+
+export default function Example() {
+  const [online, setOnline] = useState(true);
+  const [closed, setClosed] = useState(false);
+
+  const change = () => {
+    setOnline(!online);
+    setClosed(false);
+  };
+
+  return (
+    <Stack gap="none">
+      {!online && !closed && <Banner icon={WifiOffIcon} title="No internet right now" description="Lessons on this phone still work." onClose={() => setClosed(true)} />}
+      <Stack padding="md">
+        <Heading level={2}>Choose a city</Heading>
+        <Text>Istanbul is on this phone.</Text>
+        <Button variant="secondary" onPress={change}>
+          {online ? 'Turn the internet off' : 'Turn the internet on'}
+        </Button>
+      </Stack>
+    </Stack>
+  );
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
+
+## Prop'lar
+
+| Prop | Tip | Varsayılan | Ne yapar |
+| --- | --- | --- | --- |
+| `title` (zorunlu) | `string` |  | Haber, tek cümle. |
+| `description` | `string` |  | İkinci cümle: ne yapılacağı. |
+| `tone` | `'info' \| 'correct' \| 'not-yet' \| 'critical'` | `'info'` | Anlamı ve rengi. Rengin yanında hep ikon ya da kelime durur. |
+| `icon` | `IconData` |  | `@tofygo/icons` içinden bir ikon: `icon={ListenIcon}`. |
+| `action` | `ReactNode` |  | Tek buton ya da bağlantı. |
+| `onClose` | `() => void` |  | Verilirse kapatma butonu çıkar. |
+
+<details>
+
+<summary>Bütün bileşenlerde bulunan prop'lar</summary>
+
+| Prop | Tip | Varsayılan | Ne yapar |
+| --- | --- | --- | --- |
+| `testID` | `string` |  | Testte bileşeni bulmak için ad. Web'de `data-testid` olur. |
+| `className` | `string` |  | Ek sınıf. Bileşenin dışını düzenler: yer, genişlik. İçini değiştirmek için token kullanılır. Yalnızca React. |
+| `id` | `string` |  | Kök öğenin kimliği. Yalnızca React. |
+| `ref` | `Ref<HTMLElement>` |  | Kök öğeye ulaşır: odak vermek, ölçmek. Yalnızca React. |
+| `style` | `StyleProp<ViewStyle>` |  | Dış kutunun yeri ve boyu: `flex`, `margin`, `alignSelf`. Renk ve köşe token'dan gelir, burada değiştirilmez. Yalnızca React Native. |
+| `ref` | `Ref<HostInstance>` |  | Kök öğeye ulaşır: odak vermek, ölçmek. Yalnızca React Native. |
+
+</details>
+
+## Token'lar
+
+Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `packages/tokens/tokens/component`.
+
+<details>
+
+<summary>Banner okur: 6 bileşen token'ı</summary>
+
+| Token | Değer | Bağlı olduğu |
+| --- | --- | --- |
+| `banner.basis` | 280 px |  |
+| `banner.fill` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
+| `banner.max-width` | 1280 px | `size.content.wide` |
+| `banner.padding.block` | 16 px | `space.sm` |
+| `banner.padding.narrow` | 24 px | `space.md` |
+| `banner.padding.wide` | 32 px | `space.lg` |
+
+</details>
+
+Doğrudan okuduğu anlamsal değerler: `line-width.control` `motion.open` `motion.reduced`
+
+## Yakın bileşenler
+
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>Alert</strong></td><td>Sayfanın içinde durur ve bir durumu, onunla birlikte ne yapılacağını anlatır.</td><td><a href="alert.md">alert.md</a></td><td></td></tr><tr><td><strong>Toast</strong></td><td>Yapılan işin olduğunu söyleyip kendiliğinden giden kısa haber.</td><td><a href="toast.md">toast.md</a></td><td></td></tr><tr><td><strong>PageHeader</strong></td><td>Ekranın adı, geri butonu ve en fazla bir yan iş.</td><td><a href="page-header.md">page-header.md</a></td><td></td></tr></tbody></table>

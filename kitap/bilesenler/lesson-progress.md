@@ -1,0 +1,286 @@
+---
+description: "Dersin kaçıncı sorusunda olunduğunu çubuk ve sayıyla gösterir."
+icon: circle-question
+tone: passport
+keywords:
+  - "LessonProgress"
+  - "Soru"
+  - "Çocuk"
+uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
+---
+
+# LessonProgress
+
+| Grup | Platform | Kitle |
+| --- | --- | --- |
+| [Soru](grup-soru.md) | React ve React Native | Çocuk |
+
+## Canlı örnek
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/iframe.html?id=lesson-progress--default&viewMode=story" %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/native/iframe.html?id=lesson-progress--default&viewMode=story" %}
+
+{% endtab %}
+
+{% endtabs %}
+
+[Storybook'ta 3 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/lesson-progress--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+
+## Ne zaman kullanılır
+
+{% columns %}
+{% column width="50%" %}
+
+### Kullanın
+
+- Soru ekranının en üstünde, dersin başından sonuna kadar.
+- Kaç soru olduğu baştan belliyse.
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+### Başkasını seçin
+
+- Dört becerinin ilerlemesi gösterilecekse: [PawProgress](paw-progress.md)
+- Bir dosya ya da indirme beklenecekse: [ProgressBar](progress-bar.md)
+- Adımların adı varsa: [Stepper](stepper.md)
+- Yıldızlar gösterilecekse: [TaskStars](task-stars.md)
+
+{% endcolumn %}
+{% endcolumns %}
+
+## Yap ve yapma
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/lesson-progress/only-forward-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/lesson-progress/only-forward-yap.webp" alt="Yap: Yanlıştan sonra çubuk yerinde."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Yanlıştan sonra çubuk yerinde.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/lesson-progress/only-forward-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/lesson-progress/only-forward-yapma.webp" alt="Yapma: Yanlıştan sonra çubuk geri gitmiş."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Yanlıştan sonra çubuk geri gitmiş.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Kazanılan geri alınmaz. Çocuk denemekten korkmamalı.
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/lesson-progress/numbers-not-percent-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/lesson-progress/numbers-not-percent-yap.webp" alt="Yap: &quot;6 / 10&quot; yazıyor."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** "6 / 10" yazıyor.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/lesson-progress/numbers-not-percent-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/lesson-progress/numbers-not-percent-yapma.webp" alt="Yapma: Yüzde yazıyor."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Yüzde yazıyor.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Sekiz yaşında çoğu çocuk yüzdeyi bilmez. Kalan soruyu ise sayabilir.
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/lesson-progress/one-bar-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/lesson-progress/one-bar-yap.webp" alt="Yap: Ekranda tek çubuk."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Ekranda tek çubuk.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/lesson-progress/one-bar-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/lesson-progress/one-bar-yapma.webp" alt="Yapma: Üst üste iki çubuk."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Üst üste iki çubuk.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** İki ilerleme yan yana gelince hangisinin dersi anlattığı karışır.
+
+## Parçaları
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/lesson-progress/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/lesson-progress/parcalar.webp" alt="LessonProgress bileşeninin numaralı parçaları: 1 Çubuk, 2 Dolan kısım, 3 Sayı"></picture></figure>
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+1. **Çubuk.** 20 px yüksekliğinde. Her soru bir çentik.
+2. **Dolan kısım.** Yalnızca ileri gider.
+3. **Sayı.** "6 / 10" gibi. Yüzde yazılmaz.
+
+{% endcolumn %}
+{% endcolumns %}
+
+## Davranış
+
+| Durum | Ne olur |
+| --- | --- |
+| **Geri gitmez** | Daha küçük bir `value` gelirse çubuk olduğu yerde kalır. |
+| **Yeni ders** | `lessonId` değişince çubuk baştan başlar. |
+| **Dar kap** | Çubuk kısalır, sayı tam görünür. İki basamaklı sayı gelince çubuk zıplamaz. |
+
+## Hareket
+
+| Ne zaman | Ne olur | Token'lar |
+| --- | --- | --- |
+| **Soru bitince** | Dolan kısım yeni yerine kayar. | `motion.progress` |
+| **Yerine varınca** | Geçilen çentik belirir. | `motion.notch` |
+| **Azaltılmış harekette** | Çubuk kaymadan yeni hâlini alır. | `motion.reduced` |
+
+## Metin
+
+- Yanına söz yazılmaz. Sayı yeter.
+- `label` yalnızca ekran okuyucu içindir.
+
+| Kime | Yazın | Yazmayın |
+| --- | --- | --- |
+| Çocuk | *6 / 10* | *60% complete* |
+
+## Erişilebilirlik
+
+**Ekran okuyucu şöyle okur:**
+
+> Questions, 6 of 10, progress bar
+
+- Yan yana duran sayı okuyucuya ikinci kez okunmaz.
+- Her soruda ayrıca duyurulmaz; çocuk istediğinde bakar.
+
+## Kod
+
+Olduğu gibi çalışır. Her derlemede denenir.
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="LessonProgressExample.tsx" %}
+```tsx
+import { useState } from 'react';
+import { Button, LessonProgress, Stack } from '@tofygo/react';
+
+export default function Example() {
+  const [done, setDone] = useState(3);
+  return (
+    <Stack gap="md">
+      <LessonProgress value={done} total={8} />
+      <Button onPress={() => setDone(Math.min(done + 1, 8))}>Next</Button>
+    </Stack>
+  );
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="LessonProgressExample.tsx" %}
+```tsx
+import { useState } from 'react';
+import { Button, LessonProgress, Stack } from '@tofygo/react-native';
+
+export default function Example() {
+  const [done, setDone] = useState(3);
+  return (
+    <Stack gap="md">
+      <LessonProgress value={done} total={8} />
+      <Button onPress={() => setDone(Math.min(done + 1, 8))}>Next</Button>
+    </Stack>
+  );
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
+
+## Prop'lar
+
+| Prop | Tip | Varsayılan | Ne yapar |
+| --- | --- | --- | --- |
+| `value` (zorunlu) | `number` |  | Biten soru sayısı. |
+| `total` (zorunlu) | `number` |  | Görevdeki soru sayısı. |
+| `label` | `string` |  | Verilmezse "Questions" okunur. |
+| `lessonId` | `string \| number` |  | Yeni göreve geçince değişir; çubuk baştan başlar. |
+
+<details>
+
+<summary>Bütün bileşenlerde bulunan prop'lar</summary>
+
+| Prop | Tip | Varsayılan | Ne yapar |
+| --- | --- | --- | --- |
+| `testID` | `string` |  | Testte bileşeni bulmak için ad. Web'de `data-testid` olur. |
+| `className` | `string` |  | Ek sınıf. Bileşenin dışını düzenler: yer, genişlik. İçini değiştirmek için token kullanılır. Yalnızca React. |
+| `id` | `string` |  | Kök öğenin kimliği. Yalnızca React. |
+| `ref` | `Ref<HTMLDivElement>` |  | Kök öğeye ulaşır: odak vermek, ölçmek. Yalnızca React. |
+| `style` | `StyleProp<ViewStyle>` |  | Dış kutunun yeri ve boyu: `flex`, `margin`, `alignSelf`. Renk ve köşe token'dan gelir, burada değiştirilmez. Yalnızca React Native. |
+| `ref` | `Ref<HostInstance>` |  | Kök öğeye ulaşır: odak vermek, ölçmek. Yalnızca React Native. |
+
+</details>
+
+## Token'lar
+
+Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `packages/tokens/tokens/component`.
+
+<details>
+
+<summary>LessonProgress okur: 7 bileşen token'ı</summary>
+
+| Token | Değer | Bağlı olduğu |
+| --- | --- | --- |
+| `progress.empty` | açık `#d7cbf7`, koyu `#5b4386` | `fill.progress.empty` |
+| `progress.full` | açık `#8350da`, koyu `#b596e9` | `fill.progress.full` |
+| `progress.height.lg` | 20 px |  |
+| `progress.notch-color` | açık `#7345c4`, koyu `#a98ae0` | `fill.primary.pressed` |
+| `progress.notch.height` | 8 px |  |
+| `progress.notch.width` | 2 px |  |
+| `progress.radius` | 9999 px | `radius.full` |
+
+</details>
+
+Doğrudan okuduğu anlamsal değerler: `line-width.control` `motion.notch` `motion.progress` `space.sm` `text.default` `type.helper-strong`
+
+## Yakın bileşenler
+
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>PawProgress</strong></td><td>Bir şehrin dört becerisini patinin dört parmağıyla gösterir.</td><td><a href="paw-progress.md">paw-progress.md</a></td><td></td></tr><tr><td><strong>ProgressBar</strong></td><td>Süren bir işin ne kadarının bittiğini çubuk ve sayıyla gösterir.</td><td><a href="progress-bar.md">progress-bar.md</a></td><td></td></tr><tr><td><strong>Stepper</strong></td><td>Kısa bir kurulumun adımlarını, bulunulan yeri ve kalanını gösteren sıra.</td><td><a href="stepper.md">stepper.md</a></td><td></td></tr></tbody></table>

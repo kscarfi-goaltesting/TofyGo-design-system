@@ -1,0 +1,108 @@
+---
+description: "Başlık gülümser, metin okunur."
+icon: font
+tone: paper
+---
+
+# Yazı
+
+## İki yazı tipi
+
+<figure><img src="../.gitbook/assets/sema/yazi/iki-yazi.svg" alt="Baloo 2 başlıkta, Atkinson Hyperlegible Next kalan her şeyde"></figure>
+
+Baloo 2 uzun metinde okumayı yavaşlatır, bu yüzden yalnızca başlıktadır. Atkinson az görenler için çizildi: benzeyen harfler birbirine karışmaz.
+
+<figure><img src="../.gitbook/assets/sema/yazi/benzeyenler.svg" alt="Karışmayan harfler: I l 1, O 0 o, rn m, b d p q, S 5, Z 2"></figure>
+
+## Ölçek
+
+Dokuz boy bütün ekranlara yeter. Başlık, kendi kabının genişliğine göre büyür.
+
+<figure><img src="../.gitbook/assets/sema/yazi/olcek.svg" alt="Yazı boyları kendi ölçüsünde"></figure>
+
+## Kurallar
+
+- Gövde 18 px, en küçük yazı 15 px. Çocuk ekranında 15 px yalnızca yardımcı metindedir.
+- Soru, buton ve öğretilen kelime Atkinson ile yazılır. Çocuk harfi doğru görmeli.
+- Satır çocukta 45, yetişkinde 75 karakteri geçmez.
+- Metin sola yaslanır. Ortalanan yazı en çok iki satırdır.
+- Bütünü büyük harfle yazılmaz, altı yalnızca bağlantıda çizilir.
+- Yazı kesilmez, üç nokta ile kısaltılmaz. Kap büyür ya da yazı alt satıra iner.
+
+## Yüzde 200’de de taşmaz
+
+Cihazdaki yazı boyu iki katına çıkınca satır sayısı artar. Hiçbir şey üst üste binmez.
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/temel/yazi/yuzde-100-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/yazi/yuzde-100.webp" alt="Pick a city kartı, normal yazı boyunda"></picture><figcaption><p>Yüzde 100</p></figcaption></figure>
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/temel/yazi/yuzde-200-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/yazi/yuzde-200.webp" alt="Aynı kart, iki kat büyük yazıyla"></picture><figcaption><p>Yüzde 200</p></figcaption></figure>
+
+{% endcolumn %}
+{% endcolumns %}
+
+## Yap ve yapma
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/temel/yazi/soru-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/yazi/soru-yap.webp" alt="Yap: Soru Atkinson ile, sola yaslı."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Soru Atkinson ile, sola yaslı.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/temel/yazi/soru-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/yazi/soru-yapma.webp" alt="Yapma: Soru başlık yazısıyla, ortalı ve büyük harf."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Soru başlık yazısıyla, ortalı ve büyük harf.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Çocuk harfi yeni öğreniyor. Süslü biçim ve büyük harf kelimenin görünüşünü bozar.
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/temel/yazi/uzun-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/yazi/uzun-yap.webp" alt="Yap: Uzun yazı alt satıra iniyor."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Uzun yazı alt satıra iniyor.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/temel/yazi/uzun-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/yazi/uzun-yapma.webp" alt="Yapma: Uzun yazı üç noktayla kesiliyor."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Uzun yazı üç noktayla kesiliyor.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Kesilen yerde çoğu kez cümlenin anlamı durur.
+
+## Kod
+
+| İş | Bileşen | Token |
+| --- | --- | --- |
+| Başlık | `<Heading level={1}>` | `font: var(--tg-type-display-wide)` |
+| Soru | `<Text size="question">` | `font: var(--tg-type-question)` |
+| Gövde | `<Text>` | `font: var(--tg-type-body)` |
+
+Fontlar pakette durur, dışarıdan inmez. İki dilde ilk açılışta en çok 55 KB yüklenir.

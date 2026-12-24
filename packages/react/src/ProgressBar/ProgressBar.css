@@ -2,7 +2,7 @@
 .tg-progress-bar {
   position: relative;
   display: grid;
-  grid-template: 'label value' 'track track' / minmax(0, 1fr) auto;
+  grid-template: 'label value' 'track track' / minmax(0, 1fr) fit-content(60%);
   gap: var(--tg-progress-bar-gap) var(--tg-progress-bar-space);
   align-items: end;
   min-inline-size: 0;
@@ -30,6 +30,7 @@
 }
 
 .tg-progress-bar__value {
+  overflow-wrap: anywhere;
   display: inline-flex;
   grid-area: value;
   gap: var(--tg-space-xs);

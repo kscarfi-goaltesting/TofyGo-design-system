@@ -79,7 +79,7 @@ export function AccessibilityPage() {
             {
               do: 'Sonuç renk, ikon ve kelimeyle anlatılıyor.',
               dont: 'Sonuç yalnızca renkle anlatılıyor.',
-              why: 'Sekiz erkek çocuktan yaklaşık biri kırmızı ile yeşili karıştırır.',
+              why: 'Bazı çocuklar kırmızı ile yeşili ayırt edemez. Onlara yalnızca renk bir şey söylemez.',
               good: <AnswerOption value="a" label="A dog" status="correct" />,
               bad: <div className="doc-bad-answer">A dog</div>,
             },

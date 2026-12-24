@@ -7,10 +7,10 @@ import { createRequire } from 'node:module';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
+import { chromium, chromiumOptions } from './lib/browser.ts';
 import { root } from './lib/site.ts';
 
 const require = createRequire(new URL('../packages/motion/package.json', import.meta.url));
-const { chromium } = createRequire(new URL('../packages/react/package.json', import.meta.url))('playwright') as typeof import('playwright');
 const { PNG } = require('pngjs') as { PNG: { new (size: { width: number; height: number }): Image; sync: { read(data: Buffer): Image; write(image: Image): Buffer } } };
 const { default: pixelmatch } = (await import(require.resolve('pixelmatch'))) as { default: (a: Uint8Array, b: Uint8Array, out: Uint8Array, width: number, height: number, options: { threshold: number }) => number };
 interface Image { width: number; height: number; data: Buffer }
@@ -41,8 +41,7 @@ if (queue.length === 0) throw new Error('Karşılaştırılacak hikâye yok. --b
 const total = queue.length;
 for (const folder of [reference, difference]) mkdirSync(folder, { recursive: true });
 
-const local = '/opt/pw-browsers/chromium';
-const browser = await chromium.launch(existsSync(local) ? { executablePath: local, args: ['--no-sandbox'] } : {});
+const browser = await chromium.launch(chromiumOptions);
 const problems: string[] = [];
 let written = 0;
 await Promise.all(Array.from({ length: Number(values.jobs) }, async () => {
@@ -61,10 +60,21 @@ await Promise.all(Array.from({ length: Number(values.jobs) }, async () => {
       if (await page.evaluate(() => document.body.classList.contains('sb-show-errordisplay'))) throw new Error('hikâye çöktü');
       await page.evaluate(async () => {
         await document.fonts.ready;
-        await Promise.all([...document.images].map((image) => image.decode().catch(() => {})));
+        // Ekranın altında kalan resim kendiliğinden yüklenmez: beklenirse sayfa hiç bitmez, beklenmezse görüntüde boş kalır.
+        for (const image of document.images) image.loading = 'eager';
+        await Promise.race([Promise.all([...document.images].map((image) => image.decode().catch(() => {}))), new Promise((done) => setTimeout(done, 8000))]);
       });
-      await page.waitForTimeout(500);
-      const png = await page.screenshot({ fullPage: true, animations: 'disabled', caret: 'hide' });
+      // Bekleme işareti ilk saniyede bilerek görünmez; görüntüde işaretin kendisi durmalı.
+      if (await page.locator('[aria-busy="true"]').count()) await page.waitForTimeout(1000);
+      // Sayfa durulana kadar çekilir: art arda iki görüntü aynı olunca biter. Makine doluyken ölçü geç gelebilir.
+      let png: Buffer = Buffer.alloc(0);
+      for (let turn = 0; turn < 8; turn += 1) {
+        await page.waitForTimeout(turn === 0 ? 400 : 250);
+        const next = await page.screenshot({ fullPage: true, animations: 'disabled', caret: 'hide' });
+        const same = next.equals(png);
+        png = next;
+        if (same) break;
+      }
       const file = join(reference, name);
       if (values.update) {
         writeFileSync(file, png);

@@ -81,7 +81,7 @@ export function AnswerOption({ value, label, status = 'idle', onChoose, word, so
       </Animated.View>
       <View style={[styles.result, { gap: token.gap }, grid && { minHeight: t.size.icon.sm }]}>
         {status !== 'idle' && (
-          <Animated.View key={status} style={!settled && animate([fade, t.motion.fade, { delay }])}>
+          <Animated.View key={status} style={[styles.word, !settled && animate([fade, t.motion.fade, { delay }])]}>
             <Text style={[t.type.helperStrong, { color: t.text.default }]}>{messages[status]}</Text>
           </Animated.View>
         )}
@@ -100,5 +100,6 @@ const styles = StyleSheet.create({
   label: { flexGrow: 1, flexShrink: 0, flexBasis: 72, maxWidth: '100%' },
   caption: { flexShrink: 1, maxWidth: '100%' },
   center: { textAlign: 'center' },
-  result: { flexDirection: 'row', alignItems: 'center' },
+  result: { flexDirection: 'row', alignItems: 'center', maxWidth: '100%' },
+  word: { flexShrink: 1 },
 });

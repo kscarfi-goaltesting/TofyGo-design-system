@@ -182,7 +182,7 @@ export function HiddenObject({ label, scene, source, alt, objects, onFound, onDo
           const held = game.status(object.id);
           const status = held === 'hidden' && object.id === target ? 'target' : held;
           return (
-            <View key={object.id} role="listitem">
+            <View key={object.id} role="listitem" style={styles.entry}>
               <Item
                 text={object.text}
                 name={status === 'found' ? messages.found(object.text) : status === 'hint' ? messages.hint(object.text) : object.text}
@@ -207,5 +207,6 @@ const styles = StyleSheet.create({
   stage: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   words: { flexShrink: 1 },
   list: { flexDirection: 'row', flexWrap: 'wrap' },
+  entry: { maxWidth: '100%' },
   item: { flexDirection: 'row', alignItems: 'center' },
 });

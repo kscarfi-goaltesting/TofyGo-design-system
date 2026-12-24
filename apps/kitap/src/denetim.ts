@@ -1,0 +1,168 @@
+// Derlenmiş kitabı tarayıcıda denetler: kırık bağlantı, axe, yatay taşma, konsol hatası, küçük yazı ve küçük hedef.
+//
+//   node apps/kitap/src/denetim.ts [--base http://… | --site dist-site] [--hepsi] [--resim <klasör>] [--jobs 4]
+//
+// Adres verilmezse sitenin derlemesi (önce: node scripts/build-site.ts) boş bir kapıdan sunulur.
+import { mkdirSync, readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { resolve } from 'node:path';
+import { parseArgs } from 'node:util';
+import type { Browser, Page } from 'playwright';
+import { chromium, chromiumOptions } from '../../../scripts/lib/browser.ts';
+import { serve } from '../../../scripts/lib/serve.ts';
+import { basePath, root } from '../../../scripts/lib/site.ts';
+import { read } from './kitap.ts';
+
+const { values: options } = parseArgs({ options: { base: { type: 'string' }, site: { type: 'string', default: 'dist-site' }, resim: { type: 'string' }, hepsi: { type: 'boolean', default: false }, jobs: { type: 'string', default: '4' } } });
+const need = createRequire(`${root}/packages/react/package.json`);
+const axe = readFileSync(need.resolve('axe-core/axe.min.js'), 'utf8');
+
+/** Her sayfa türünden örnekler. */
+const samples = ['', 'baslangic/', 'baslangic/kurulum/', 'baslangic/ilk-ekran/', 'baslangic/sik-sorulanlar/', 'temeller/', 'temeller/ilkeler/', 'temeller/renk/', 'temeller/cizimler/', 'temeller/token-listesi/', 'temeller/tofy-hareketleri/', 'hareket/', 'hareket/damga/', 'bilesenler/', 'bilesenler/grup-soru/', 'bilesenler/button/', 'bilesenler/answer-group/', 'bilesenler/table/', 'ekranlar/', 'ekranlar/soru/', 'metin/yasak-sozler/', 'yapay-zeka/', 'katki/', 'surumler/', 'olmayan-sayfa/'];
+const paths = options.hepsi ? [...read().pages.map(({ slug }) => slug), 'olmayan-sayfa/'] : samples;
+
+const served = options.base ? undefined : await serve(resolve(root, options.site), 0, basePath);
+const home = `${options.base ?? served!.url}/`;
+const problems: string[] = [];
+let checked = 0;
+if (options.resim) mkdirSync(options.resim, { recursive: true });
+
+/** Yana taşan öğeler. Kendi içinde kayan kutu sorun değildir. */
+const overflow = (page: Page) =>
+  page.evaluate(() => {
+    const width = document.documentElement.clientWidth;
+    if (document.documentElement.scrollWidth <= width) return [];
+    return [...document.querySelectorAll('body *')].filter((element) => element.getBoundingClientRect().right > width + 1).slice(0, 4).map((element) => `${element.tagName.toLowerCase()}.${element.getAttribute('class') ?? ''}`);
+  });
+/** 15 px altında yazı ve 24 px altında hedef (WCAG 2.5.8); çubuk ve menüde 40 px. */
+const small = (page: Page) =>
+  page.evaluate(() => {
+    const found: string[] = [];
+    const visible = (element: Element) => element.checkVisibility({ opacityProperty: true, visibilityProperty: true });
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      const parent = node.parentElement!;
+      if (!node.textContent!.trim() || parent.closest('svg, script, style, .gizli') || !visible(parent)) continue;
+      const size = parseFloat(getComputedStyle(parent).fontSize);
+      if (size < 14.99) found.push(`${size.toFixed(1)} px yazı: ${node.textContent!.trim().slice(0, 30)}`);
+    }
+    for (const target of document.querySelectorAll('button, summary, .dugme, .git, .kart, .sira__yon')) {
+      if (!visible(target)) continue;
+      const { width, height } = target.getBoundingClientRect();
+      if (width && Math.min(width, height) < 47.5) found.push(`${Math.round(width)}×${Math.round(height)} hedef: ${(target.textContent || target.getAttribute('aria-label') || '').trim().slice(0, 30)}`);
+    }
+    return [...new Set(found)].slice(0, 5);
+  });
+
+/** Axe'ın bulduğu ihlaller. */
+async function rules(page: Page): Promise<string[]> {
+  await page.evaluate(axe);
+  return page.evaluate(async () => {
+    const { violations } = await (window as unknown as { axe: { run: (context: unknown, options: unknown) => Promise<{ violations: { id: string; nodes: { target: string[]; failureSummary?: string }[] }[] }> } }).axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'] });
+    return violations.map(({ id, nodes }) => `${id} (${nodes.length}): ${nodes[0]!.target.join(' ')} ${(nodes[0]!.failureSummary ?? '').split('\n').slice(1, 2).join('').trim()}`);
+  });
+}
+
+interface Look { path: string; theme: 'light' | 'dark'; width: number; zoom?: number }
+async function visit(browser: Browser, { path, theme, width, zoom = 1 }: Look): Promise<void> {
+  const context = await browser.newContext({ viewport: { width, height: width < 600 ? 844 : 800 }, colorScheme: theme, reducedMotion: 'reduce' });
+  const page = await context.newPage();
+  const where = `${path || '(kapak)'} ${theme} ${width}${zoom > 1 ? ` %${zoom * 100} yazı` : ''}`;
+  page.on('console', (message) => {
+    if (message.type() === 'error' && !(path.startsWith('olmayan') && message.text().includes('404'))) problems.push(`${where}: konsol: ${message.text()}`);
+  });
+  page.on('pageerror', (error) => problems.push(`${where}: hata: ${error.message}`));
+  await page.goto(home + path, { waitUntil: 'load' });
+  if (zoom > 1) await page.addStyleTag({ content: `html{font-size:${zoom * 100}%}` });
+  await page.evaluate(() => document.fonts.ready);
+  const over = await overflow(page);
+  if (over.length) problems.push(`${where}: yana taşıyor: ${over.join(', ')}`);
+  checked++;
+  if (zoom === 1 && width >= 390) {
+    for (const text of await small(page)) problems.push(`${where}: ${text}`);
+    for (const text of await rules(page)) problems.push(`${where}: axe ${text}`);
+    if (options.resim) await page.screenshot({ path: `${options.resim}/${(path || 'kapak').replaceAll('/', '_')}-${theme}-${width}.png` });
+  }
+  if (theme === 'light' && width === 1280) for (const address of await addresses(page)) (linked.get(address) ?? linked.set(address, new Set()).get(address)!).add(path || '(kapak)');
+  await context.close();
+}
+
+/** Sayfanın siteye giden bütün adresleri: bağlantılar, görseller ve istenince açılan canlı örnekler. */
+const linked = new Map<string, Set<string>>();
+const addresses = (page: Page) =>
+  page.evaluate((start) => {
+    const found = [...document.querySelectorAll('*')].flatMap((element) => [...element.attributes].filter(({ name, value }) => /^(href|src|srcset|data-)/.test(name) && /^(\.|https?:|#|\/|[\w-]+\/|[\w-]+\.\w+)/.test(value)).map(({ value }) => value));
+    return [...new Set(found.filter((value) => !/\s|^#$/.test(value)).map((value) => new URL(value, location.href).href))].filter((address) => address.startsWith(start));
+  }, home);
+
+/** Her adres açılır: dosya yerindedir, sayfadaki başlık ve Storybook'taki hikâye gerçekten vardır. */
+async function follow(): Promise<number> {
+  const stories = Object.fromEntries(await Promise.all((['storybook', 'native'] as const).map(async (name) => [name, new Set(Object.keys(((await (await fetch(`${home}${name}/index.json`)).json()) as { entries: object }).entries))] as const)));
+  const files = new Map<string, Promise<{ status: number; text: string }>>();
+  const load = (address: string) => files.get(address) ?? files.set(address, fetch(address).then(async (answer) => ({ status: answer.status, text: /html/.test(answer.headers.get('content-type') ?? '') ? await answer.text() : '' }))).get(address)!;
+  for (const [address, from] of linked) {
+    const { pathname, searchParams, hash, origin } = new URL(address);
+    const { status, text } = await load(origin + pathname);
+    // 404 ekranının kendi içindeki bağlantı ("İçeriğe geç") olmayan adresi gösterir.
+    if (hash && pathname.endsWith('/olmayan-sayfa/')) continue;
+    const [, book] = /\/(storybook|native)\/(?:iframe\.html)?$/.exec(pathname) ?? [];
+    const id = searchParams.get('id') ?? searchParams.get('path')?.split('/').at(-1);
+    const what = status !== 200 ? `${status}` : book && id && !stories[book]!.has(id) ? `Storybook'ta "${id}" yok` : hash.length > 1 && !book && text && !new RegExp(`id="?${decodeURIComponent(hash.slice(1)).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}["\\s>]`).test(text) ? `sayfada ${hash} başlığı yok` : '';
+    if (what) problems.push(`kırık bağlantı: ${address.slice(home.length)} (${what}), ${[...from].slice(0, 3).join(', ')}${from.size > 3 ? ` ve ${from.size - 3} sayfa daha` : ''}`);
+  }
+  return linked.size;
+}
+
+const browser = await chromium.launch(chromiumOptions);
+const looks: Look[] = [
+  ...(['light', 'dark'] as const).flatMap((theme) => [390, 1280].flatMap((width) => paths.map((path) => ({ path, theme, width })))),
+  ...paths.map((path) => ({ path, theme: 'light' as const, width: 320 })),
+  ...paths.map((path) => ({ path, theme: 'light' as const, width: 390, zoom: 2 })),
+];
+await Promise.all(Array.from({ length: Number(options.jobs) }, async () => {
+  for (let look = looks.shift(); look; look = looks.shift()) await visit(browser, look);
+}));
+const followed = await follow();
+
+// Açılan parçalar: arama, çekmece ve sayfa içi başlıklar. Arama klavyeyle gezilir.
+for (const colorScheme of ['light', 'dark'] as const) {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, colorScheme });
+  const look = async (name: string) => {
+    await page.waitForTimeout(400);
+    checked++;
+    for (const text of await rules(page)) problems.push(`${name} ${colorScheme}: axe ${text}`);
+  };
+  await page.goto(`${home}bilesenler/button/`);
+  await page.keyboard.press('/');
+  await page.keyboard.type('takvim');
+  await page.locator('#ara-0').waitFor();
+  await look('arama');
+  await page.keyboard.press('ArrowDown');
+  const target = await page.locator('#ara-1').evaluate((link) => (link as HTMLAnchorElement).href);
+  await page.keyboard.press('Enter');
+  await page.waitForURL(target);
+  await page.locator('.ust__menu').click();
+  await look('çekmece');
+  await page.keyboard.press('Escape');
+  await page.locator('.icindekiler__ac').click();
+  await look('bu sayfada');
+  await page.close();
+}
+
+// Canlı örnek: görsel durur, istenince çerçeve gelir, temayla ve platformla değişir.
+{
+  const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+  await page.goto(`${home}bilesenler/button/`);
+  if (await page.locator('.canli iframe').count()) problems.push('canlı: çerçeve istenmeden yüklendi');
+  await page.locator('.canli:visible .canli__kapak').click();
+  await page.locator('.canli[data-hal=hazir] iframe').waitFor({ timeout: 60_000 });
+  await page.locator('[data-tema]').click();
+  await page.locator('[data-tema]').click();
+  if (!(await page.locator('.canli iframe').first().getAttribute('src'))?.includes('theme:dark')) problems.push('canlı: tema çerçeveye geçmedi');
+  await page.getByRole('tab', { name: 'React Native' }).first().click();
+  if ((await page.locator('.canli:visible').getAttribute('data-telefon')) === null) problems.push('canlı: React Native sekmesi açılmadı');
+}
+await browser.close();
+served?.close();
+console.log(problems.length ? `${problems.length} sorun:\n${problems.join('\n')}` : `${checked} bakış ve ${followed} adres, sorun yok.`);
+process.exitCode = problems.length ? 1 : 0;

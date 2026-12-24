@@ -8,9 +8,10 @@
 // 48 px dokunma alanı, 15 px'ten küçük yazı, azaltılmış harekette süren animasyon.
 // Hikâye bir kuralın dışındaysa nedenini yazar: parameters: { audit: { ignore: ['target'], why: '…' } }
 import { createRequire } from 'node:module';
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 import type { Browser, Page } from 'playwright';
+import { chromiumOptions } from './lib/browser.ts';
 
 const require = createRequire(new URL('../packages/react/package.json', import.meta.url));
 const playwright = require('playwright') as typeof import('playwright');
@@ -294,9 +295,8 @@ async function selfTest(browser: Browser): Promise<void> {
   console.log(`Denetçi ${cases.length} bozuk örneğin hepsini yakaladı, sağlam örneğe dokunmadı.`);
 }
 
-const local = '/opt/pw-browsers/chromium';
 const engine = options.browser as 'chromium' | 'firefox' | 'webkit';
-const browser = await playwright[engine].launch(engine === 'chromium' && existsSync(local) ? { executablePath: local, args: ['--no-sandbox'] } : {});
+const browser = await playwright[engine].launch(engine === 'chromium' ? chromiumOptions : {});
 if (options['self-test']) {
   await selfTest(browser);
   await browser.close();

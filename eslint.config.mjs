@@ -66,6 +66,4 @@ export default tseslint.config(
       'tofygo/one-primary-button': 'off',
     },
   },
-  // Kitap şu an yazılıyor.
-  { files: ['apps/kitap/**'], rules: { 'tofygo/no-raw-value': 'off', 'tofygo/no-deep-import': 'off', 'tofygo/no-forbidden-copy': 'off' } },
 );

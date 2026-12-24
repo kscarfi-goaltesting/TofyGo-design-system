@@ -1,0 +1,315 @@
+---
+description: "Görev ya da şehir bitince bir kez oynayan tam ekran an."
+icon: paw
+tone: morning
+keywords:
+  - "Celebration"
+  - "Tofy"
+  - "Çocuk"
+uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
+---
+
+# Celebration
+
+| Grup | Platform | Kitle |
+| --- | --- | --- |
+| [Tofy](grup-tofy.md) | React ve React Native | Çocuk |
+
+## Canlı örnek
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/iframe.html?id=celebration--default&viewMode=story" %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/native/iframe.html?id=celebration--default&viewMode=story" %}
+
+{% endtab %}
+
+{% endtabs %}
+
+[Storybook'ta 7 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/celebration--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+
+## Ne zaman kullanılır
+
+{% columns %}
+{% column width="50%" %}
+
+### Kullanın
+
+- Çocuk bir görevi bitirince.
+- Şehrin dört görevi bitip damga kazanılınca.
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+### Başkasını seçin
+
+- Tek bir soru doğru cevaplanınca: [FeedbackBar](feedback-bar.md)
+- Gün bitince ya da mola önerilirken: [DayDone](day-done.md)
+- Kazanılan damgalar gezilirken: [PassportPage](passport-page.md)
+
+{% endcolumn %}
+{% endcolumns %}
+
+## Yap ve yapma
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/celebration/says-what-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/celebration/says-what-yap.webp" alt="Yap: Başlık yapılan işi söylüyor."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Başlık yapılan işi söylüyor.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/celebration/says-what-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/celebration/says-what-yapma.webp" alt="Yapma: Başlık art arda övüyor."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Başlık art arda övüyor.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Çocuk neyi başardığını duyunca bir dahaki sefere yeniden yapabilir. Genel övgü hiçbir şey anlatmaz.
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/celebration/no-score-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/celebration/no-score-yap.webp" alt="Yap: Yalnızca yıldız ve mürekkep var."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Yalnızca yıldız ve mürekkep var.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/celebration/no-score-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/celebration/no-score-yapma.webp" alt="Yapma: Yüzde ve doğru sayısı yazıyor."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Yüzde ve doğru sayısı yazıyor.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Sayı çocuğa kaçını yapamadığını söyler. Kutlama hesap günü değildir.
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/celebration/one-moment-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/celebration/one-moment-yap.webp" alt="Yap: Şehir bitince tam ekran geliyor."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Şehir bitince tam ekran geliyor.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/celebration/one-moment-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/celebration/one-moment-yapma.webp" alt="Yapma: Her soruda tam ekran geliyor."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Her soruda tam ekran geliyor.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Kutlama yapılan işle orantılıdır. Her cevapta gelirse şehir bittiğinde söyleyecek söz kalmaz.
+
+## Parçaları
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/celebration/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/celebration/parcalar.webp" alt="Celebration bileşeninin numaralı parçaları: 1 Dev iz, 2 Tofy, 3 Yıldızlar, 4 Başlık, 5 Buton"></picture></figure>
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+1. **Dev iz.** Zeminin tek süsü. Köşeden taşar.
+2. **Tofy.** Damga basar ya da pati çakar. Şehirde zıplar.
+3. **Yıldızlar.** Görevin sonucu, bir ile dört arası.
+4. **Başlık.** Yapılan işi söyler.
+5. **Buton.** İlk andan çalışır.
+
+{% endcolumn %}
+{% endcolumns %}
+
+## Davranış
+
+| Durum | Ne olur |
+| --- | --- |
+| **Dokunma** | Ekranın her yeri son kareye götürür. Buton ilk andan çalışır, hareketin bitmesi beklenmez. |
+| **Sıra** | `taskNumber` tek ise Tofy damga basar, çift ise pati çakar. `useCelebration` bunu ve kutlanmış şehirleri tutar. |
+| **Yerler** | Yıldız, başlık ve mürekkebin yeri baştan ayrılır. Gelirken hiçbir şey kaymaz. |
+| **Dar kap** | Ekranı doldurur, buton altta başparmağın yanındadır. |
+| **Geniş kap** | 600 px üstünde buton yazının altına gelir, dev iz küçülüp köşesine çekilir. |
+| **Boş alan** | `stars` ya da `ink` verilmezse yeri de ayrılmaz. |
+
+## Hareket
+
+| Ne zaman | Ne olur | Token'lar |
+| --- | --- | --- |
+| **Ekran açılınca** | Dev iz birkaç derece dönerek köşesine yerleşir. Tofy aynı anda başlar. | `motion.place` |
+| **Görev bitince, 1900 ms** | Tofy vurunca yıldızlar sırayla oturur. Başlık son yıldızla birlikte eğik basılır. | `delay.toe` `motion.place` |
+| **Şehir bitince, 2800 ms** | Damga iner, mürekkep halkası açılır. Tofy zıplar ve başlık basılır. | `motion.stamp-press` `motion.stamp-ring` `motion.place` |
+| **En son** | Kazanılan mürekkep yükselerek gelir. | `motion.open` |
+
+## Metin
+
+- Başlık en fazla beş kelimedir ve en çok bir ünlem alır.
+- Başka çocuk, sıra ya da yüzde geçmez.
+
+| Kime | Yazın | Yazmayın |
+| --- | --- | --- |
+| Çocuk | *You read it all!* | *Congratulations! You are the best!* |
+| Çocuk | *We were here!* | *100% complete* |
+
+## Erişilebilirlik
+
+**Ekran okuyucu şöyle okur:**
+
+> You read it all!, heading level 1
+>
+> 3 stars, image
+>
+> 2 more ink drops
+>
+> Continue, button
+
+| Tuş | Ne yapar |
+| --- | --- |
+| <kbd>Herhangi bir tuş</kbd> | Hareketi son karesine götürür. |
+| <kbd>Tab</kbd> | Butona gider. |
+| <kbd>Enter ya da Boşluk</kbd> | Butona basar. |
+
+- Açılınca odak başlığa gider. Yazıların hepsi ilk andan okunur, görünmesi beklenmez.
+- Azaltılmış harekette son kare 150 ms içinde belirir.
+
+## Kod
+
+Olduğu gibi çalışır. Her derlemede denenir.
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="CelebrationExample.tsx" %}
+```tsx
+import type { CityName } from '@tofygo/art';
+import { Button, Celebration, Stack, useCelebration } from '@tofygo/react';
+
+export default function Example() {
+  // Görev sayısını ve kutlanan şehirleri kanca tutar: damga ile pati çak dönüşür, aynı şehir iki kez kutlanmaz.
+  const { show, task, city, close } = useCelebration({ tasks: 0 });
+  if (show?.kind === 'city') return <Celebration kind="city" city={show.cityId as CityName} title="We were here!" ink={5} onAction={close} />;
+  if (show) return <Celebration kind="task" title="You read it all!" stars={show.stars as 1 | 2 | 3 | 4} ink={2} taskNumber={show.motion === 'stamp' ? 1 : 2} onAction={close} />;
+  return (
+    <Stack direction="horizontal" gap="sm" wrap>
+      <Button onPress={() => task(3)}>Finish a task</Button>
+      <Button variant="secondary" onPress={() => city('london')}>
+        Finish London
+      </Button>
+    </Stack>
+  );
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="CelebrationExample.tsx" %}
+```tsx
+import type { CityName } from '@tofygo/art';
+import { Button, Celebration, Stack, useCelebration } from '@tofygo/react-native';
+
+export default function Example() {
+  // Görev sayısını ve kutlanan şehirleri kanca tutar: damga ile pati çak dönüşür, aynı şehir iki kez kutlanmaz.
+  const { show, task, city, close } = useCelebration({ tasks: 0 });
+  if (show?.kind === 'city') return <Celebration kind="city" city={show.cityId as CityName} title="We were here!" ink={5} onAction={close} />;
+  if (show) return <Celebration kind="task" title="You read it all!" stars={show.stars as 1 | 2 | 3 | 4} ink={2} taskNumber={show.motion === 'stamp' ? 1 : 2} onAction={close} />;
+  return (
+    <Stack direction="horizontal" gap="sm" wrap>
+      <Button onPress={() => task(3)}>Finish a task</Button>
+      <Button variant="secondary" onPress={() => city('london')}>
+        Finish London
+      </Button>
+    </Stack>
+  );
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
+
+## Prop'lar
+
+| Prop | Tip | Varsayılan | Ne yapar |
+| --- | --- | --- | --- |
+| `kind` (zorunlu) | `'task' \| 'city'` |  | `task` 1,9 saniye, `city` 2,8 saniye. |
+| `title` (zorunlu) | `string` |  | Kısa söz: "Task done!" En fazla bir ünlem. |
+| `onAction` (zorunlu) | `() => void` |  | Buton ilk andan çalışır. |
+| `stars` | `1 \| 2 \| 3 \| 4` |  | Görevin yıldızları. |
+| `city` | `'cairo' \| 'istanbul' \| 'lisbon' \| 'london' \| 'new-york' \| 'rio' \| 'seoul' \| 'tokyo'` |  | Basılan damga. `city` için zorunludur. |
+| `ink` | `number` |  | Kazanılan mürekkep damlası. |
+| `taskNumber` | `number` |  | Kaçıncı görev. Damga ile pati çak bununla dönüşümlü gelir. |
+| `actionLabel` | `string` |  | Butonun yazısı. Verilmezse "Continue". |
+
+<details>
+
+<summary>Bütün bileşenlerde bulunan prop'lar</summary>
+
+| Prop | Tip | Varsayılan | Ne yapar |
+| --- | --- | --- | --- |
+| `testID` | `string` |  | Testte bileşeni bulmak için ad. Web'de `data-testid` olur. |
+| `className` | `string` |  | Ek sınıf. Bileşenin dışını düzenler: yer, genişlik. İçini değiştirmek için token kullanılır. Yalnızca React. |
+| `id` | `string` |  | Kök öğenin kimliği. Yalnızca React. |
+| `ref` | `Ref<HTMLElement>` |  | Kök öğeye ulaşır: odak vermek, ölçmek. Yalnızca React. |
+| `style` | `StyleProp<ViewStyle>` |  | Dış kutunun yeri ve boyu: `flex`, `margin`, `alignSelf`. Renk ve köşe token'dan gelir, burada değiştirilmez. Yalnızca React Native. |
+| `ref` | `Ref<HostInstance>` |  | Kök öğeye ulaşır: odak vermek, ölçmek. Yalnızca React Native. |
+
+</details>
+
+## Token'lar
+
+Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `packages/tokens/tokens/component`.
+
+<details>
+
+<summary>Celebration okur: 4 bileşen token'ı</summary>
+
+| Token | Değer | Bağlı olduğu |
+| --- | --- | --- |
+| `celebration.overlap` | 80 px |  |
+| `celebration.trim.city` | 16 px |  |
+| `celebration.trim.side` | 40 px |  |
+| `celebration.trim.task` | 24 px |  |
+
+</details>
+
+Doğrudan okuduğu anlamsal değerler: `motion.fade` `motion.open` `motion.place` `motion.reduced` `scale.pressed` `space.xs` `tilt.paw`
+
+## Yakın bileşenler
+
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>TofyStage</strong></td><td>Tofy’nin sahnesi: on altı hareketinden birini doğru yerde ve bir kez oynatır.</td><td><a href="tofy-stage.md">tofy-stage.md</a></td><td></td></tr><tr><td><strong>Stamp</strong></td><td>Biten bir şehrin damgası ve henüz basılmamış damganın yeri.</td><td><a href="stamp.md">stamp.md</a></td><td></td></tr><tr><td><strong>TaskStars</strong></td><td>Biten bir görevin dört üzerinden kaç yıldız aldığını gösterir.</td><td><a href="task-stars.md">task-stars.md</a></td><td></td></tr><tr><td><strong>InkCounter</strong></td><td>Çocuğun görevlerden topladığı mürekkep damlalarını sayar.</td><td><a href="ink-counter.md">ink-counter.md</a></td><td></td></tr><tr><td><strong>DayDone</strong></td><td>Günün işi bitince gelen, uygulamayı kapatmayı güzel bir son yapan gece ekranı.</td><td><a href="day-done.md">day-done.md</a></td><td></td></tr></tbody></table>

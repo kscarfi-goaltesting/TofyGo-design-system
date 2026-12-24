@@ -1,0 +1,311 @@
+---
+description: "İkinci denemeden sonra çocuğa bakılacak yeri söyleyen, bedelsiz ipucu."
+icon: circle-question
+tone: passport
+keywords:
+  - "HintButton"
+  - "Soru"
+  - "Çocuk"
+uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
+---
+
+# HintButton
+
+| Grup | Platform | Kitle |
+| --- | --- | --- |
+| [Soru](grup-soru.md) | React ve React Native | Çocuk |
+
+## Canlı örnek
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/iframe.html?id=hint-button--default&viewMode=story" %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/native/iframe.html?id=hint-button--default&viewMode=story" %}
+
+{% endtab %}
+
+{% endtabs %}
+
+[Storybook'ta 5 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/hint-button--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+
+## Ne zaman kullanılır
+
+{% columns %}
+{% column width="50%" %}
+
+### Kullanın
+
+- Çocuk aynı soruyu iki kez denediyse.
+- Soruda bakılacak bir yer, dinlenecek bir kelime varsa.
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+### Başkasını seçin
+
+- Cevaptan hemen sonra tek cümle söylenecekse: [FeedbackBar](feedback-bar.md)
+- Bir alanın ne istediği anlatılacaksa: [Tooltip](tooltip.md)
+- Konu anlatılacaksa: [LearningImage](learning-image.md)
+
+{% endcolumn %}
+{% endcolumns %}
+
+## Yap ve yapma
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/hint-button/no-answer-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/hint-button/no-answer-yap.webp" alt="Yap: Bakılacak yeri söylüyor."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Bakılacak yeri söylüyor.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/hint-button/no-answer-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/hint-button/no-answer-yapma.webp" alt="Yapma: Cevabı söylüyor."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Cevabı söylüyor.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Çocuk cevabı kendisi bulunca öğrenir ve sevinir. İpucu ona bir yol açar.
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/hint-button/no-price-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/hint-button/no-price-yap.webp" alt="Yap: İpucu her zaman bedelsiz."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** İpucu her zaman bedelsiz.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/hint-button/no-price-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/hint-button/no-price-yapma.webp" alt="Yapma: Kalan ipucu sayısı yazıyor."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Kalan ipucu sayısı yazıyor.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Sayı görünce çocuk en çok ihtiyaç duyduğu anda ipucunu saklar.
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/hint-button/quiet-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/hint-button/quiet-yap.webp" alt="Yap: İpucu butonu ikinci planda."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** İpucu butonu ikinci planda.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/hint-button/quiet-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/hint-button/quiet-yapma.webp" alt="Yapma: İki ana buton yan yana."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** İki ana buton yan yana.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Ekranın tek ana işi cevaplamaktır. İpucu isteyene görünür, kimseyi çağırmaz.
+
+## Parçaları
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/hint-button/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/hint-button/parcalar.webp" alt="HintButton bileşeninin numaralı parçaları: 1 Buton, 2 Tofy, 3 Söz"></picture></figure>
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+1. **Buton.** İpucunu açar ve kapatır. Ana butondan sakindir.
+2. **Tofy.** Elini çenesine koyup düşünür. Çocukla birlikte düşündüğünü gösterir.
+3. **Söz.** En çok iki cümle. Nereye bakılacağını söyler.
+
+{% endcolumn %}
+{% endcolumns %}
+
+## Davranış
+
+| Durum | Ne olur |
+| --- | --- |
+| **Ne zaman görünür** | Uygulama karar verir: ikinci denemeden sonra ekrana koyar. Bileşen deneme saymaz. |
+| **Kapatma** | Aynı butonla kapanır, yazısı "Hide the hint" olur. Yeniden açmanın sınırı yoktur. |
+| **Boylar** | `md` şıkların altında, `lg` tablette. Söz de aynı boya geçer. |
+| **Dar kap** | Tofy küçülmez, söz alt satıra iner. |
+
+## Hareket
+
+| Ne zaman | Ne olur | Token'lar |
+| --- | --- | --- |
+| **Açılınca** | Tofy bir tur düşünür, söz onun yanından kayarak belirir. | `motion.appear` `motion.fade` |
+| **Kapanınca** | İkisi birlikte silinir. | `motion.close` |
+| **Basınca** | Buton 2 px iner ve tonu koyulaşır. | `motion.press-in` `motion.trace` |
+
+## Metin
+
+- İpucu nereye bakılacağını ya da neyin dinleneceğini söyler.
+- Doğru şıktaki kelime ipucunda geçmez.
+
+| Kime | Yazın | Yazmayın |
+| --- | --- | --- |
+| Çocuk | *Look at the sky in the picture.* | *It is not sunny or snowy.* |
+| Çocuk | *Listen for the word after “because”.* | *Think harder!* |
+
+## Erişilebilirlik
+
+**Ekran okuyucu şöyle okur:**
+
+> Show a hint, button
+>
+> Tofy says: Look at the sky in the picture.
+>
+> Hide the hint, button
+
+| Tuş | Ne yapar |
+| --- | --- |
+| <kbd>Enter ya da Boşluk</kbd> | İpucunu açar ya da kapatır. Odak butonda kalır. |
+
+- Açılınca ipucu kendiliğinden bir kez okunur.
+- Tofy süstür, okunmaz.
+
+## Kod
+
+Olduğu gibi çalışır. Her derlemede denenir.
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="HintButtonExample.tsx" %}
+```tsx
+import { AnswerGroup, HintButton, QuestionHeader, Stack, useAnswerFlow } from '@tofygo/react';
+
+export default function Example() {
+  const flow = useAnswerFlow({ answer: 'rainy' });
+  return (
+    <Stack gap="md" align="stretch">
+      <QuestionHeader>How is the weather?</QuestionHeader>
+      <AnswerGroup
+        label="How is the weather?"
+        flow={flow}
+        options={[
+          { value: 'sunny', label: 'It is sunny' },
+          { value: 'rainy', label: 'It is rainy' },
+          { value: 'snowy', label: 'It is snowy' },
+        ]}
+      />
+      {/* İpucu ikinci denemeden sonra gelir. */}
+      {flow.attempts >= 2 && <HintButton hint="Look at the sky in the picture." />}
+    </Stack>
+  );
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="HintButtonExample.tsx" %}
+```tsx
+import { AnswerGroup, HintButton, QuestionHeader, Stack, useAnswerFlow } from '@tofygo/react-native';
+
+export default function Example() {
+  const flow = useAnswerFlow({ answer: 'rainy' });
+  return (
+    <Stack gap="md" align="stretch">
+      <QuestionHeader>How is the weather?</QuestionHeader>
+      <AnswerGroup
+        label="How is the weather?"
+        flow={flow}
+        options={[
+          { value: 'sunny', label: 'It is sunny' },
+          { value: 'rainy', label: 'It is rainy' },
+          { value: 'snowy', label: 'It is snowy' },
+        ]}
+      />
+      {/* İpucu ikinci denemeden sonra gelir. */}
+      {flow.attempts >= 2 && <HintButton hint="Look at the sky in the picture." />}
+    </Stack>
+  );
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
+
+## Prop'lar
+
+| Prop | Tip | Varsayılan | Ne yapar |
+| --- | --- | --- | --- |
+| `hint` (zorunlu) | `string` |  | İpucu cümlesi. Cevabı söylemez. |
+| `open` | `boolean` |  | Açık mı? Verilirse siz yönetirsiniz. |
+| `defaultOpen` | `boolean` |  | İlk hâli açık olsun mu? Sonrasını bileşen kendisi yönetir. |
+| `onOpenChange` | `(open: boolean) => void` |  | Açılınca `true`, kapanınca `false` ile çalışır. |
+| `size` | `'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
+| `disabled` | `boolean` |  | Şimdilik kullanılamaz. Nedeni yakınında yazılır. |
+
+<details>
+
+<summary>Bütün bileşenlerde bulunan prop'lar</summary>
+
+| Prop | Tip | Varsayılan | Ne yapar |
+| --- | --- | --- | --- |
+| `testID` | `string` |  | Testte bileşeni bulmak için ad. Web'de `data-testid` olur. |
+| `className` | `string` |  | Ek sınıf. Bileşenin dışını düzenler: yer, genişlik. İçini değiştirmek için token kullanılır. Yalnızca React. |
+| `id` | `string` |  | Kök öğenin kimliği. Yalnızca React. |
+| `ref` | `Ref<HTMLButtonElement>` |  | Kök öğeye ulaşır: odak vermek, ölçmek. Yalnızca React. |
+| `style` | `StyleProp<ViewStyle>` |  | Dış kutunun yeri ve boyu: `flex`, `margin`, `alignSelf`. Renk ve köşe token'dan gelir, burada değiştirilmez. Yalnızca React Native. |
+| `ref` | `Ref<HostInstance>` |  | Kök öğeye ulaşır: odak vermek, ölçmek. Yalnızca React Native. |
+
+</details>
+
+## Token'lar
+
+Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `packages/tokens/tokens/component`.
+
+<details>
+
+<summary>HintButton okur: 3 bileşen token'ı</summary>
+
+| Token | Değer | Bağlı olduğu |
+| --- | --- | --- |
+| `hint-button.gap` | 16 px | `space.sm` |
+| `hint-button.trim.block` | 16 px |  |
+| `hint-button.trim.inline` | 24 px |  |
+
+</details>
+
+Doğrudan okuduğu anlamsal değerler: `motion.close` `motion.fade`
+
+## Yakın bileşenler
+
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>SpeechBubble</strong></td><td>Tofy'nin sözünü taşıyan, kuyruksuz ve sıcak renkli kutu.</td><td><a href="speech-bubble.md">speech-bubble.md</a></td><td></td></tr><tr><td><strong>FeedbackBar</strong></td><td>Cevaptan sonra alttan gelen çubuk: sonucu söyler ve sıradaki işi gösterir.</td><td><a href="feedback-bar.md">feedback-bar.md</a></td><td></td></tr><tr><td><strong>AnswerGroup</strong></td><td>Bir sorunun şıklarını, denemelerini ve sırasını yönetir: yeniden dinle, ipucu, cevap.</td><td><a href="answer-group.md">answer-group.md</a></td><td></td></tr><tr><td><strong>TofyStage</strong></td><td>Tofy’nin sahnesi: on altı hareketinden birini doğru yerde ve bir kez oynatır.</td><td><a href="tofy-stage.md">tofy-stage.md</a></td><td></td></tr></tbody></table>

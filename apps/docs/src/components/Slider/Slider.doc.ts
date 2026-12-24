@@ -15,7 +15,7 @@ export default {
       { name: 'Etiket', selector: '.tg-slider__label', text: 'Neyin ayarlandığı.' },
       { name: 'Değer', selector: '.tg-slider__value', text: 'Birimiyle birlikte yazar. Parmak şeridi örtse de görünür.' },
       { name: 'Topuz', selector: '.tg-slider__thumb', text: 'Parmağı izler, bırakınca en yakın adıma oturur.' },
-      { name: 'Adım', selector: '.tg-slider__notch:last-of-type', text: 'On ya da daha az adımda her birinin yeri görünür.' },
+      { name: 'Adım', selector: '.tg-slider__notch', text: 'On ya da daha az adımda her birinin yeri görünür.' },
     ],
   },
   rules: [

@@ -30,11 +30,19 @@
   text-align: center;
 }
 
+.tg-state-screen__main > * {
+  max-inline-size: 100%;
+}
+
 .tg-state-screen__text {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--tg-state-screen-text-gap);
   justify-items: center;
+}
+
+.tg-state-screen__text > * {
+  max-inline-size: 100%;
 }
 
 .tg-state-screen__action {

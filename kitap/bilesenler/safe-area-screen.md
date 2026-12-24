@@ -1,0 +1,287 @@
+---
+description: "Ekranın dış kabı: zemin rengi, güvenli alan payı, kenar boşluğu ve altta duran parça."
+icon: align-left
+tone: paper
+keywords:
+  - "SafeAreaScreen"
+  - "Yazı ve düzen"
+  - "Çocuk"
+  - "Yetişkin"
+uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
+---
+
+# SafeAreaScreen
+
+| Grup | Platform | Kitle |
+| --- | --- | --- |
+| [Yazı ve düzen](grup-yazi-ve-duzen.md) | React ve React Native | Çocuk ve Yetişkin |
+
+## Canlı örnek
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/iframe.html?id=safe-area-screen--default&viewMode=story" %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/native/iframe.html?id=safe-area-screen--default&viewMode=story" %}
+
+{% endtab %}
+
+{% endtabs %}
+
+[Storybook'ta 4 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/safe-area-screen--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+
+## Ne zaman kullanılır
+
+{% columns %}
+{% column width="50%" %}
+
+### Kullanın
+
+- Her ekranın en dışında bir kez. Aynı kod telefonda ve web’de çalışır.
+- Zemin çentiğin altına kadar uzanmalı, içerik uzanmamalıdır.
+- Altta sabit bir menü ya da ana buton duracaktır.
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+### Başkasını seçin
+
+- Ekranın içindeki renkli bölüm için: [Surface](surface.md)
+- Tek bir kart için: [Card](card.md)
+- Listenin yanında ayrıntı duran ekran için: [SplitView](split-view.md)
+
+{% endcolumn %}
+{% endcolumns %}
+
+## Yap ve yapma
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/safe-area-screen/one-screen-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/safe-area-screen/one-screen-yap.webp" alt="Yap: Ekranda tek dış kap var."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Ekranda tek dış kap var.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/safe-area-screen/one-screen-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/safe-area-screen/one-screen-yapma.webp" alt="Yapma: Kabın içinde ikinci bir kap."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Kabın içinde ikinci bir kap.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** İkinci kap kenar boşluğunu bir daha bırakır ve içerik daralır.
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/safe-area-screen/color-to-the-edge-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/safe-area-screen/color-to-the-edge-yap.webp" alt="Yap: Renk ekranın kenarına kadar uzanıyor."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Renk ekranın kenarına kadar uzanıyor.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/safe-area-screen/color-to-the-edge-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/safe-area-screen/color-to-the-edge-yapma.webp" alt="Yapma: Renk ekranın içinde bir kutu."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Renk ekranın içinde bir kutu.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Markanın yüzeyi tek renk ve büyüktür. Kutuya girince sıradan bir kart olur.
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/safe-area-screen/one-paw-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/safe-area-screen/one-paw-yap.webp" alt="Yap: Ekranda tek büyük pati izi."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Ekranda tek büyük pati izi.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/safe-area-screen/one-paw-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/safe-area-screen/one-paw-yapma.webp" alt="Yapma: Ekranda ve içindeki yüzeyde iki iz."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Ekranda ve içindeki yüzeyde iki iz.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** İki iz birbirini bastırır ve içerikten dikkat çalar.
+
+## Parçaları
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/safe-area-screen/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/safe-area-screen/parcalar.webp" alt="SafeAreaScreen bileşeninin numaralı parçaları: 1 İçerik, 2 Alt parça"></picture></figure>
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+1. **İçerik.** Çentiğin altından başlar, kenardan 24 piksel içeridedir.
+2. **Alt parça.** `footer` ile verilir, ekranın kenarına kadar uzanır.
+
+{% endcolumn %}
+{% endcolumns %}
+
+## Davranış
+
+| Durum | Ne olur |
+| --- | --- |
+| **Güvenli alan** | Çentik, alt çubuk ve yatay telefonun yan payı bırakılır. `edges` ile kenar seçilir. |
+| **Pay bir kez bırakılır** | İçerideki bileşenler bırakılmış payı sıfır görür. Bırakılmayan kenarı kendileri öğrenir. |
+| **Alt parça** | `footer` ekranın kenarına kadar uzanır ve güvenli payını kendi bırakır. `NavigationBar` bunu yapar. |
+| **Kaydırma** | Telefonda `scroll` verilince içerik kayar, alt parça yerinde durur. Web’de sayfa zaten kayar. |
+| **Geniş ekran** | İçerik 680 pikselde durur ve ortalanır. Tablolu yetişkin ekranına `width="wide"` verilir, sınır 1280 olur. |
+
+## Hareket
+
+Bu bileşen kıpırdamaz. Göz, ekrandaki asıl harekete kalır.
+
+## Metin
+
+- Bu bileşenin kendi yazısı yoktur.
+- Ekranın adı içindeki `PageHeader` ile verilir.
+
+| Kime | Yazın | Yazmayın |
+| --- | --- | --- |
+| Çocuk | *My passport* | *Passport screen* |
+| Yetişkin | *Class 4B* | *Class details screen* |
+
+## Erişilebilirlik
+
+**Ekran okuyucu şöyle okur:**
+
+> My passport, heading
+
+- Dev pati izi süstür, okunmaz.
+- İçerik önce, alt parça sonra okunur.
+- React Native uygulamasının kökünde `SafeAreaProvider` olmalıdır. Yoksa pay sıfır sayılır.
+- Web’de pay için sayfanın `viewport` ayarına `viewport-fit=cover` yazılır.
+
+## Kod
+
+Olduğu gibi çalışır. Her derlemede denenir.
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="SafeAreaScreenExample.tsx" %}
+```tsx
+import { Button, Card, PageHeader, SafeAreaScreen, Text } from '@tofygo/react';
+
+export default function Example() {
+  return (
+    <SafeAreaScreen paw="top-right" scroll>
+      <PageHeader title="My passport" onBack={() => {}} />
+      <Card>
+        <Text>Three stamps so far.</Text>
+      </Card>
+      <Button>Next city</Button>
+    </SafeAreaScreen>
+  );
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="SafeAreaScreenExample.tsx" %}
+```tsx
+import { Button, Card, PageHeader, SafeAreaScreen, Text } from '@tofygo/react-native';
+
+export default function Example() {
+  return (
+    <SafeAreaScreen paw="top-right" scroll>
+      <PageHeader title="My passport" onBack={() => {}} />
+      <Card>
+        <Text>Three stamps so far.</Text>
+      </Card>
+      <Button>Next city</Button>
+    </SafeAreaScreen>
+  );
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
+
+## Prop'lar
+
+| Prop | Tip | Varsayılan | Ne yapar |
+| --- | --- | --- | --- |
+| `children` (zorunlu) | `ReactNode` |  | Ekranın içeriği. |
+| `tone` | `'morning' \| 'lilac' \| 'dusk' \| 'paper' \| 'sun' \| 'mint' \| 'coral' \| 'passport' \| 'night' \| 'street-light'` |  | Ekranın zemini. |
+| `paw` | `'none' \| 'top-left' \| 'top-right' \| 'bottom-left' \| 'bottom-right'` |  | Köşeden taşan dev pati izi. Ekranda bir tane bulunur. |
+| `scroll` | `boolean` | `false` | Yalnızca native'de etkilidir: içerik uzunsa kayar. Web'de sayfa zaten kayar. |
+| `footer` | `ReactNode` |  | Altta sabit duran parça, çoğunlukla ActionBar. |
+| `width` | `'default' \| 'wide'` | `'default'` | İçeriğin en çok genişliği: okunan ekran 680, tablolu yetişkin ekranı 1280 piksel. |
+| `edges` | `readonly ScreenEdge[]` | `screenEdges` | Pay bırakılan kenarlar. |
+
+<details>
+
+<summary>Bütün bileşenlerde bulunan prop'lar</summary>
+
+| Prop | Tip | Varsayılan | Ne yapar |
+| --- | --- | --- | --- |
+| `testID` | `string` |  | Testte bileşeni bulmak için ad. Web'de `data-testid` olur. |
+| `className` | `string` |  | Ek sınıf. Bileşenin dışını düzenler: yer, genişlik. İçini değiştirmek için token kullanılır. Yalnızca React. |
+| `id` | `string` |  | Kök öğenin kimliği. Yalnızca React. |
+| `ref` | `Ref<HTMLDivElement>` |  | Kök öğeye ulaşır: odak vermek, ölçmek. Yalnızca React. |
+| `style` | `StyleProp<ViewStyle>` |  | Dış kutunun yeri ve boyu: `flex`, `margin`, `alignSelf`. Renk ve köşe token'dan gelir, burada değiştirilmez. Yalnızca React Native. |
+| `ref` | `Ref<HostInstance>` |  | Kök öğeye ulaşır: odak vermek, ölçmek. Yalnızca React Native. |
+
+</details>
+
+## Token'lar
+
+Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `packages/tokens/tokens/component`.
+
+<details>
+
+<summary>SafeAreaScreen okur: 4 bileşen token'ı</summary>
+
+| Token | Değer | Bağlı olduğu |
+| --- | --- | --- |
+| `safe-area-screen.gap` | 24 px | `space.md` |
+| `safe-area-screen.padding` | 24 px | `space.md` |
+| `safe-area-screen.width.default` | 680 px | `size.content.default` |
+| `safe-area-screen.width.wide` | 1280 px | `size.content.wide` |
+
+</details>
+
+## Yakın bileşenler
+
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>Surface</strong></td><td>Markanın tek renkli büyük yüzeyi ve köşesinden taşan dev pati izi.</td><td><a href="surface.md">surface.md</a></td><td></td></tr><tr><td><strong>PageHeader</strong></td><td>Ekranın adı, geri butonu ve en fazla bir yan iş.</td><td><a href="page-header.md">page-header.md</a></td><td></td></tr><tr><td><strong>NavigationBar</strong></td><td>Uygulamanın ana sayfaları arasında geçiş yapan, ekranın altında duran menü.</td><td><a href="navigation-bar.md">navigation-bar.md</a></td><td></td></tr><tr><td><strong>KeyboardAwareForm</strong></td><td>iOS ve Android’de klavye açılınca odaktaki alanı ve ana butonu görünür tutan form kabı.</td><td><a href="keyboard-aware-form.md">keyboard-aware-form.md</a></td><td></td></tr></tbody></table>

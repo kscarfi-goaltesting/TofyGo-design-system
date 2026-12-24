@@ -77,7 +77,7 @@ export function SpeakButton({ text, phase, onStart, onStop, level = 0, onSkip, s
           )}
         </PressBox>
       </View>
-      <View style={{ gap: token.textGap }}>
+      <View style={[styles.words, { gap: token.textGap }]}>
         <Text textBreakStrategy="balanced" lineBreakStrategyIOS="push-out" style={[token.label, styles.text, { color: t.text.default }]}>{messages[phase]}</Text>
         {/* Yeri baştan ayrılır: dinleme başlayınca altındaki hiçbir şey kaymaz. */}
         {phase !== 'unavailable' && (
@@ -102,5 +102,6 @@ const styles = StyleSheet.create({
   stage: { alignItems: 'center', justifyContent: 'center' },
   ring: { position: 'absolute', pointerEvents: 'none' },
   press: { alignItems: 'center', justifyContent: 'center' },
+  words: { maxWidth: '100%' },
   text: { textAlign: 'center' },
 });

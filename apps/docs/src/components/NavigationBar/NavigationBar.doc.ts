@@ -10,6 +10,7 @@ export default {
   ],
   anatomy: {
     story: 'WithNotice',
+    width: 390,
     parts: [
       { name: 'Yastık', selector: '[data-selected] .tg-navigation__pillow', text: 'Bulunulan sayfanın altındaki yumuşak zemin.' },
       { name: 'İkon', selector: '[data-selected] .tg-navigation__icon', text: 'Seçilince bir kez oynar.' },

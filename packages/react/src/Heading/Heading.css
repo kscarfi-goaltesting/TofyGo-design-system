@@ -1,5 +1,6 @@
 /* Boyu kabın genişliği belirler. En yakın kap: Card, Surface, Dialog ya da uygulamanın dış kabı. */
 .tg-heading {
+  min-inline-size: 0;
   margin: 0;
   color: inherit;
   text-wrap: balance;

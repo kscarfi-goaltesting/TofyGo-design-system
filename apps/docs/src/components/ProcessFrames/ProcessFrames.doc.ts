@@ -10,6 +10,7 @@ export default {
   ],
   anatomy: {
     story: 'Ordering',
+    width: 640,
     parts: [
       { name: 'Kare', selector: '.tg-process-frames__card', text: 'Bir adım. Beyaz kart, 24 px köşe.' },
       { name: 'Görsel ve cümle', selector: '.tg-process-frames__grip', text: 'Kartın tutulan yeri. Sürükleme buradan başlar.' },

@@ -38,6 +38,6 @@ export function Collapsible({ label, openLabel = label, children, open, defaultO
 }
 
 const styles = StyleSheet.create({
-  trigger: { flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start' },
+  trigger: { flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', maxWidth: '100%' },
   label: { flexShrink: 1 },
 });

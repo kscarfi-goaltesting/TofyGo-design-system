@@ -36,6 +36,11 @@
   max-inline-size: 100%;
 }
 
+.tg-loading-paws__inside > *,
+.tg-loading-paws__help > * {
+  max-inline-size: 100%;
+}
+
 .tg-loading-paws__help:where([data-visible]) {
   visibility: visible;
   animation: tg-fade var(--tg-motion-fade);

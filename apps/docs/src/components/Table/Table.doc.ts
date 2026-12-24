@@ -11,6 +11,7 @@ export default {
   ],
   anatomy: {
     story: 'Selecting',
+    width: 360,
     parts: [
       { name: 'Ad', selector: '.tg-table__caption', text: 'Tablonun neyi gösterdiği.' },
       { name: 'Seçilen sayısı', selector: '.tg-table__count', text: 'Seçim varken görünür ve duyurulur.' },

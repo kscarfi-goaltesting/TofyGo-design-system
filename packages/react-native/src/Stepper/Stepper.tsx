@@ -83,7 +83,7 @@ export function Stepper({ label, steps, current, done, size = 'md', testID, styl
             );
           })}
         </View>
-        {!wide && <View style={{ marginTop: token.gap }}>{words(shown)}</View>}
+        {!wide && steps[shown] && <View style={{ marginTop: token.gap }}>{words(shown)}</View>}
       </ContainerScope>
     </View>
   );

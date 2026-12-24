@@ -1,0 +1,367 @@
+---
+description: "Uygulamanın ana sayfaları arasında geçiş yapan, ekranın altında duran menü."
+icon: compass
+tone: mint
+keywords:
+  - "NavigationBar"
+  - "Gezinme"
+  - "Çocuk"
+  - "Yetişkin"
+uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
+---
+
+# NavigationBar
+
+| Grup | Platform | Kitle |
+| --- | --- | --- |
+| [Gezinme](grup-gezinme.md) | React ve React Native | Çocuk ve Yetişkin |
+
+## Canlı örnek
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/iframe.html?id=navigation-bar--default&viewMode=story" %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/native/iframe.html?id=navigation-bar--default&viewMode=story" %}
+
+{% endtab %}
+
+{% endtabs %}
+
+[Storybook'ta 6 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/navigation-bar--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+
+## Ne zaman kullanılır
+
+{% columns %}
+{% column width="50%" %}
+
+### Kullanın
+
+- Telefonda uygulamanın üç ile beş ana sayfası vardır.
+- Çocuk her sayfaya tek dokunuşla gidebilmelidir.
+- Bulunulan sayfa her an görünmelidir.
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+### Başkasını seçin
+
+- iPad’de ve masaüstünde, kap 840 pikselden genişse: [SideNavigation](side-navigation.md)
+- Aynı sayfanın bölümleri arasında geçilecekse: [Tabs](tabs.md)
+- Ekranda tek bir iş varsa: soru, damga anı, kayıt: [Button](button.md)
+
+{% endcolumn %}
+{% endcolumns %}
+
+## Yap ve yapma
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/navigation-bar/same-weight-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/navigation-bar/same-weight-yap.webp" alt="Yap: Her gün açılan üç sayfa."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Her gün açılan üç sayfa.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/navigation-bar/same-weight-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/navigation-bar/same-weight-yapma.webp" alt="Yapma: Ayarlar ve yardım da çubukta."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Ayarlar ve yardım da çubukta.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Az açılan sayfa, her gün açılanın yerini daraltır. Ayarlar profil sayfasının içindedir.
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/navigation-bar/short-words-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/navigation-bar/short-words-yap.webp" alt="Yap: Her sayfa tek kelime."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Her sayfa tek kelime.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/navigation-bar/short-words-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/navigation-bar/short-words-yapma.webp" alt="Yapma: Kelimeler cümle olmuş."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Kelimeler cümle olmuş.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Uzun ad iki satıra iner, ikonların hizası bozulur ve çocuk bir bakışta okuyamaz.
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/navigation-bar/notice-with-meaning-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/navigation-bar/notice-with-meaning-yap.webp" alt="Yap: Nokta yalnızca yeni damga olan yerde."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Nokta yalnızca yeni damga olan yerde.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/navigation-bar/notice-with-meaning-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/navigation-bar/notice-with-meaning-yapma.webp" alt="Yapma: Her sayfada nokta."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Her sayfada nokta.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Her yerde duran nokta bir şey söylemez. Çocuk onu temizlemeye çalışır, işini unutur.
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/navigation-bar/no-closed-door-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/navigation-bar/no-closed-door-yap.webp" alt="Yap: Yalnızca açılabilen sayfalar."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Yalnızca açılabilen sayfalar.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/navigation-bar/no-closed-door-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/navigation-bar/no-closed-door-yapma.webp" alt="Yapma: Kapalı sayfa kilitle gösteriliyor."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Kapalı sayfa kilitle gösteriliyor.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Çocuk her gün açılmayan bir kapı görmemeli. Hazır olmayan sayfa menüye girmez.
+
+## Parçaları
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/navigation-bar/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/navigation-bar/parcalar.webp" alt="NavigationBar bileşeninin numaralı parçaları: 1 Yastık, 2 İkon, 3 Kelime, 4 Nokta"></picture></figure>
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+1. **Yastık.** Bulunulan sayfanın altındaki yumuşak zemin.
+2. **İkon.** Seçilince bir kez oynar.
+3. **Kelime.** Her öğede hep görünür.
+4. **Nokta.** Yeni bir şey var. Anlamı ekran okuyucuya söylenir.
+
+{% endcolumn %}
+{% endcolumns %}
+
+## Davranış
+
+| Durum | Ne olur |
+| --- | --- |
+| **Dar ekran** | Öğeler eni eşit paylaşır. Sığmayan kelime alt satıra iner, küçülmez. |
+| **Geniş ekran** | Öğeler 680 pikselden fazla açılmaz, ortada toplanır. |
+| **Güvenli alan** | Telefonun alt çizgisi ve yan çentiği için pay çubuğun içindedir. Ekranın kendisi ayrıca pay bırakmaz. |
+| **Bulunulan sayfaya basınca** | `onChange` yine çağrılır. Uygulama sayfayı başına kaydırır ya da ilk ekranına döner. |
+| **Boylar** | Boy verilmezse çocukta `lg`, yetişkinde `md` olur. |
+| **İki platformun farkı** | Web’de `href` verilen öğe gerçek bağlantıdır ve yeni sekmede açılabilir. Native’de `href` okunmaz. |
+
+## Hareket
+
+| Ne zaman | Ne olur | Token'lar |
+| --- | --- | --- |
+| **Sayfa değişince** | Yastık küçükten gelip kelimenin altına oturur. İkon bir kez basar, kelime koyulaşır. | `motion.place` `motion.fade` `motion.icon` |
+| **Basınca** | Öğe yerinde kalır, bir ton koyulaşır. | `motion.press-in` `motion.trace` |
+| **Azaltılmış harekette** | Yastık büyümeden belirir, ikon oynamaz. | `motion.fade` |
+
+## Metin
+
+- Sayfanın adıdır, bir ya da iki kelime.
+- Fiil değil isim: "Games", "Play games" değil.
+- Noktanın sözü ne olduğunu söyler: "New stamp".
+
+| Kime | Yazın | Yazmayın |
+| --- | --- | --- |
+| Çocuk | *Passport* | *See my stamps* |
+| Yetişkin | *Raporlar* | *Tüm raporları görüntüle* |
+
+## Erişilebilirlik
+
+**Ekran okuyucu şöyle okur:**
+
+> Main, navigation
+>
+> Home, current page, button
+>
+> Passport, New stamp, button
+
+| Tuş | Ne yapar |
+| --- | --- |
+| <kbd>Tab</kbd> | Öğeden öğeye geçer. |
+| <kbd>Enter</kbd> | Sayfayı açar. |
+| <kbd>Boşluk</kbd> | `href` verilmemişse sayfayı açar. |
+
+- Web’de menü `nav` öğesidir, bulunulan sayfa `aria-current` taşır. iOS ve Android’de öğeler sekme olarak okunur: "Home, selected, tab, 1 of 4".
+- Kelime kalınlaşmaz: genişliği ve yeri değişmez.
+
+## Kod
+
+Olduğu gibi çalışır. Her derlemede denenir.
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="NavigationBarExample.tsx" %}
+```tsx
+import { useState } from 'react';
+import { GamepadIcon, HomeIcon, PassportIcon } from '@tofygo/icons';
+import { Heading, NavigationBar, Stack, Surface } from '@tofygo/react';
+
+const pages = [
+  { id: 'home', label: 'Home', icon: HomeIcon },
+  { id: 'games', label: 'Games', icon: GamepadIcon },
+  { id: 'passport', label: 'Passport', icon: PassportIcon, notice: 'New stamp' },
+];
+
+export default function Example() {
+  const [page, setPage] = useState('home');
+  // Sayfaya girilince noktanın işi biter.
+  const items = pages.map((item) => (item.id === page ? { ...item, notice: undefined } : item));
+  return (
+    <Stack gap="none" align="stretch">
+      <Surface tone="lilac" paw="bottom-right">
+        <Heading level={1}>{pages.find((item) => item.id === page)?.label}</Heading>
+      </Surface>
+      <NavigationBar items={items} value={page} onChange={setPage} />
+    </Stack>
+  );
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="NavigationBarExample.tsx" %}
+```tsx
+import { useState } from 'react';
+import { GamepadIcon, HomeIcon, PassportIcon } from '@tofygo/icons';
+import { Heading, NavigationBar, Stack, Surface } from '@tofygo/react-native';
+
+const pages = [
+  { id: 'home', label: 'Home', icon: HomeIcon },
+  { id: 'games', label: 'Games', icon: GamepadIcon },
+  { id: 'passport', label: 'Passport', icon: PassportIcon, notice: 'New stamp' },
+];
+
+export default function Example() {
+  const [page, setPage] = useState('home');
+  // Sayfaya girilince noktanın işi biter.
+  const items = pages.map((item) => (item.id === page ? { ...item, notice: undefined } : item));
+  return (
+    <Stack gap="none" align="stretch">
+      <Surface tone="lilac" paw="bottom-right">
+        <Heading level={1}>{pages.find((item) => item.id === page)?.label}</Heading>
+      </Surface>
+      <NavigationBar items={items} value={page} onChange={setPage} />
+    </Stack>
+  );
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
+
+## Prop'lar
+
+| Prop | Tip | Varsayılan | Ne yapar |
+| --- | --- | --- | --- |
+| `items` (zorunlu) | `readonly NavigationItem[]` |  | Üç ile beş öğe. Hepsinde kelime görünür. |
+| `value` (zorunlu) | `string` |  | Bulunulan sayfa. |
+| `label` | `string` |  | Menünün adı. Verilmezse "Main" okunur. |
+| `onChange` | `(id: string) => void` |  | Sayfa seçilince kimliğiyle çalışır. |
+| `size` | `'md' \| 'lg'` | `child 'lg', adult 'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
+
+### NavigationItem
+
+Alt menüde ve yan menüde bir sayfa.
+
+| Prop | Tip | Varsayılan | Ne yapar |
+| --- | --- | --- | --- |
+| `label` (zorunlu) | `string` |  | Sayfanın adı, bir ya da iki kelime. |
+| `icon` (zorunlu) | `IconData` |  | Adın yanındaki ya da üstündeki ikon. |
+| `selectedIcon` | `IconData` |  | Seçiliyken görünen ikon. Verilmezse aynı ikon kalır. |
+| `href` | `string` |  | Yalnızca web: sayfanın adresi. Verilirse öğe bağlantı olur. |
+| `notice` | `string` |  | Yeni bir şey olduğunu gösteren nokta. Yazı ekran okuyucuya söylenir. |
+
+<details>
+
+<summary>Bütün bileşenlerde bulunan prop'lar</summary>
+
+| Prop | Tip | Varsayılan | Ne yapar |
+| --- | --- | --- | --- |
+| `testID` | `string` |  | Testte bileşeni bulmak için ad. Web'de `data-testid` olur. |
+| `className` | `string` |  | Ek sınıf. Bileşenin dışını düzenler: yer, genişlik. İçini değiştirmek için token kullanılır. Yalnızca React. |
+| `id` | `string` |  | Kök öğenin kimliği. Yalnızca React. |
+| `ref` | `Ref<HTMLElement>` |  | Kök öğeye ulaşır: odak vermek, ölçmek. Yalnızca React. |
+| `style` | `StyleProp<ViewStyle>` |  | Dış kutunun yeri ve boyu: `flex`, `margin`, `alignSelf`. Renk ve köşe token'dan gelir, burada değiştirilmez. Yalnızca React Native. |
+| `ref` | `Ref<HostInstance>` |  | Kök öğeye ulaşır: odak vermek, ölçmek. Yalnızca React Native. |
+
+</details>
+
+## Token'lar
+
+Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `packages/tokens/tokens/component`.
+
+<details>
+
+<summary>NavigationBar okur: 12 bileşen token'ı</summary>
+
+| Token | Değer | Bağlı olduğu |
+| --- | --- | --- |
+| `navigation-bar.gap` | 4 px |  |
+| `navigation-bar.height.lg` | 80 px |  |
+| `navigation-bar.height.md` | 64 px |  |
+| `navigation-bar.icon-gap` | 4 px |  |
+| `navigation-bar.item-inset.lg` | 12 px |  |
+| `navigation-bar.item-inset.md` | 8 px |  |
+| `navigation-bar.item-padding` | 2 px |  |
+| `navigation-bar.padding` | 8 px |  |
+| `navigation-bar.type.lg` | Atkinson Hyperlegible Next 700, 16/1.2 | `type.control.sm` |
+| `navigation-bar.type.md` | Atkinson Hyperlegible Next 700, 15/1.2 | `type.control.xs` |
+| `navigation.border` | açık `#d7cbf7`, koyu `#5b4386` | `border.divider` |
+| `navigation.fill` | açık `#ffffff`, koyu `#2f1d52` | `surface.default` |
+
+</details>
+
+Doğrudan okuduğu anlamsal değerler: `layer.sticky` `line-width.divider` `size.content.default`
+
+## Yakın bileşenler
+
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>SideNavigation</strong></td><td>iPad ve masaüstünde ekranın solunda duran, ana sayfalar arasında geçiş yapan menü.</td><td><a href="side-navigation.md">side-navigation.md</a></td><td></td></tr><tr><td><strong>Tabs</strong></td><td>Aynı ekranın bölümleri arasında, ekrandan ayrılmadan geçiş.</td><td><a href="tabs.md">tabs.md</a></td><td></td></tr><tr><td><strong>Indicator</strong></td><td>Bir parçanın köşesinde duran ve orada yeni bir şey olduğunu söyleyen küçük nokta.</td><td><a href="indicator.md">indicator.md</a></td><td></td></tr><tr><td><strong>PageHeader</strong></td><td>Ekranın adı, geri butonu ve en fazla bir yan iş.</td><td><a href="page-header.md">page-header.md</a></td><td></td></tr></tbody></table>

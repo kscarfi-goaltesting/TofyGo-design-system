@@ -29,7 +29,12 @@
 
 .tg-empty-state__text {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--tg-empty-state-text-gap);
   justify-items: center;
-  max-inline-size: var(--tg-size-content-narrow);
+  max-inline-size: min(100%, var(--tg-size-content-narrow));
+}
+
+.tg-empty-state__text > * {
+  max-inline-size: 100%;
 }
