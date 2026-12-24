@@ -52,6 +52,11 @@ export function Chip({ children, selected, defaultSelected = false, onChange, on
     borderRadius: radius,
     backgroundColor: disabled ? token.fill.disabled : pressable ? token.fill.default : token.fill.plain,
   };
+  // 48 px'lik dokunma alanı çipten taşıyorsa yerini çip kendi ayırır: yanındaki öğeye hep dizinin boşluğu kadar uzak kalır.
+  const room = {
+    marginVertical: pressable || onRemove ? Math.max(0, (t.size.touch - height) / 2) : 0,
+    marginEnd: onRemove ? Math.max(0, (t.size.touch - token.removeSize) / 2 - end) : 0,
+  };
   const press = () => {
     if (selectable) setOn(!chosen);
     onPress?.();
@@ -81,7 +86,7 @@ export function Chip({ children, selected, defaultSelected = false, onChange, on
 
   if (pressable && !split)
     return (
-      <PressBox ref={ref} testID={testID} onPress={press} inactive={disabled} sound={selectable ? 'select' : 'tap'} pressedFill={pressedFill} radius={radius} line={line} touch={{ height }} {...pressedState(selectable ? on : undefined)} style={[fitItem, styles.chip, box, style]}>
+      <PressBox ref={ref} testID={testID} onPress={press} inactive={disabled} sound={selectable ? 'select' : 'tap'} pressedFill={pressedFill} radius={radius} line={line} touch={{ height }} {...pressedState(selectable ? on : undefined)} style={[fitItem, styles.chip, box, room, style]}>
         <InkContext value={ink}>
           {state}
           {content}
@@ -89,7 +94,7 @@ export function Chip({ children, selected, defaultSelected = false, onChange, on
       </PressBox>
     );
   return (
-    <View ref={ref} testID={testID} style={[fitItem, styles.chip, box, style]}>
+    <View ref={ref} testID={testID} style={[fitItem, styles.chip, box, room, style]}>
       <InkContext value={ink}>
         {state}
         {split ? (

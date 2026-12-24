@@ -38,6 +38,11 @@
   --_type: var(--tg-chip-type-sm);
 }
 
+/* 48 px'lik dokunma alanı çipten taşıyorsa yerini çip kendi ayırır: yanındaki öğeye hep dizinin boşluğu kadar uzak kalır. */
+.tg-chip:where([data-pressable], [data-removable]) {
+  margin-block: max(0px, (var(--tg-size-touch) - var(--_height)) / 2);
+}
+
 .tg-chip:where([data-icon], [data-selectable]) {
   --_start: var(--_near);
 }
@@ -106,6 +111,8 @@
 
 /* Hem seçilen hem kaldırılan çip iki ayrı butondur: ilki yazının bütün çevresini kaplar. */
 .tg-chip:where([data-removable]) {
+  /* Kaldırma butonunun dokunma alanı çipin sonundan da taşar. */
+  margin-inline-end: max(0px, (var(--tg-size-touch) - var(--tg-chip-remove-size)) / 2 - var(--_end));
   --_end: var(--tg-chip-padding-remove-md);
 }
 

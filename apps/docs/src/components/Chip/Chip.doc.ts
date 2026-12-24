@@ -27,7 +27,9 @@ export default {
     { topic: 'Uzun yazı', text: 'Yazı çipin içinde alt satıra iner, kesilmez. Köşe aynı kalır.' },
     { topic: 'Seçilince', text: 'Onay işareti ikonun yerine gelir. İkon yoksa yeri baştan ayrılmıştır, komşular kaymaz.' },
     { topic: 'Kaldırma', text: 'Kaldırma butonu ayrı bir butondur. Seçimi değiştirmez.' },
-    { topic: 'Boylar', text: '`md` 48, `sm` 40 px yüksektir. İkisinde de dokunma alanı 48 px olur.' },
+    { topic: 'Boylar', text: '`md` 48, `sm` 40 px yüksektir. İkisinde de dokunma alanı 48 px olur, yerini çip kendi ayırır. Aradaki 8 px’i dizinin boşluğu verir.' },
+    { topic: 'Boş hâl', text: 'Yoktur: yazısız çip olmaz. Seçenek kalmadıysa sıranın yerine bir cümle yazılır.' },
+    { topic: 'Hata hâli', text: 'Çipin hata hâli yoktur. Seçim eksikse nedenini grubun altındaki yazı söyler.' },
   ],
   motion: {
     moments: [

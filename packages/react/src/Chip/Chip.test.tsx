@@ -1,7 +1,7 @@
 import { StarIcon } from '@tofygo/icons';
 import { userEvent } from 'vitest/browser';
 import { describe, expect, it, vi } from 'vitest';
-import { expectNoAxeProblems, render, touchSize } from '../../test/render.tsx';
+import { expectNoAxeProblems, render, touchGap, touchSize } from '../../test/render.tsx';
 import { Chip } from './Chip.tsx';
 
 describe('Chip', () => {
@@ -87,5 +87,31 @@ describe('Chip', () => {
     const box = getByRole('button').element().getBoundingClientRect();
     expect(box.width).toBeLessThanOrEqual(160);
     expect(box.height).toBeGreaterThan(48);
+  });
+
+  it('basılan çiplerin alanları arasında yan yana ve alt alta 8 px kalır', async () => {
+    const { container } = await render(
+      <div style={{ inlineSize: 260 }}>
+        {(['sm', 'md'] as const).map((size) => (
+          <div key={size} data-row="" style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+            {['Animals', 'Food', 'Weather', 'Music'].map((name) => (
+              <Chip key={name} size={size} onChange={() => {}}>
+                {name}
+              </Chip>
+            ))}
+          </div>
+        ))}
+        {(['sm', 'md'] as const).map((size) => (
+          <div key={size} data-row="" style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+            {['Animals', 'Food', 'Weather', 'Music'].map((name) => (
+              <Chip key={name} size={size} onRemove={() => {}}>
+                {name}
+              </Chip>
+            ))}
+          </div>
+        ))}
+      </div>,
+    );
+    for (const row of container.querySelectorAll('[data-row]')) expect(touchGap([...row.querySelectorAll('button')])).toBeGreaterThanOrEqual(8);
   });
 });

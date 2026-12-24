@@ -1,4 +1,5 @@
 import { userEvent } from '@testing-library/react-native';
+import { StyleSheet } from 'react-native';
 import { StarIcon } from '@tofygo/icons';
 import { render } from '../../test/render.tsx';
 import { Chip } from './Chip.tsx';
@@ -55,5 +56,20 @@ describe('Chip', () => {
     expect(getByRole('button')).toBeDisabled();
     await user.press(getByRole('button'));
     expect(onChange).not.toHaveBeenCalled();
+  });
+
+  it('dokunma alanının çipten taşan kısmını çip kendi ayırır', async () => {
+    const { getByTestId } = await render(
+      <>
+        <Chip testID="small" size="sm" onPress={() => {}}>
+          A1
+        </Chip>
+        <Chip testID="read" size="sm">
+          A2
+        </Chip>
+      </>,
+    );
+    expect(StyleSheet.flatten(getByTestId('small').props.style).marginVertical).toBe(4);
+    expect(StyleSheet.flatten(getByTestId('read').props.style).marginVertical ?? 0).toBe(0);
   });
 });
