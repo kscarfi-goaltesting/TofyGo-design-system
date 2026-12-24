@@ -20,15 +20,17 @@ export default {
   rules: [
     { id: 'say-what', do: 'Etiket neyin arandığını söylüyor.', dont: 'Etiket yalnızca "ara" diyor.', why: 'Ekran okuyucu alanı çevresinden ayrı okur. "Search" tek başına neyin arandığını anlatmaz.' },
     { id: 'next-step', do: 'Sonuç yokken ne yapılacağı yazıyor.', dont: 'Yalnızca sonuç olmadığı yazıyor.', why: 'Boş liste çıkmaz sokaktır. Bir sonraki adım kişiyi aramaya döndürür.' },
-    { id: 'search-to-find', do: 'Bilgi TextField ile alınıyor.', dont: 'Bilgi arama alanıyla alınıyor.', why: 'Büyüteç "burada bul" der. Kişi yazınca sonuç bekler, kaydedildiğini anlamaz.' },
+    { id: 'search-to-find', audience: 'adult', do: 'Bilgi TextField ile alınıyor.', dont: 'Bilgi arama alanıyla alınıyor.', why: 'Büyüteç "burada bul" der. Kişi yazınca sonuç bekler, kaydedildiğini anlamaz.' },
     { id: 'calm-loading', do: 'Bekleme alanın içinde, küçük bir patiyle.', dont: 'Her harfte bütün liste yerine büyük pati geliyor.', why: 'Kısa aramada ekran göz kırpar. Eski sonuçlar yenisi gelene kadar yerinde kalmalı.' },
   ],
   behavior: [
-    { topic: 'Sonuç yokken', text: '`resultCount` sıfırsa `emptyMessage` alanın altında yazar ve okunur. Alan boşsa hiçbir şey yazmaz.' },
+    { topic: 'Boş hâl', text: '`resultCount` sıfırsa `emptyMessage` alanın altında yazar ve okunur. Alan boşsa hiçbir şey yazmaz.' },
     { topic: 'Ararken', text: 'İlk bir saniye büyüteç kalır. Daha uzun sürerse yerine pati gelir ve "Searching…" söylenir.' },
     { topic: 'Türkçe harfler', text: 'Süzmek için `searchItems` kullan. "canak" yazan "Çanakkale"yi, "istanbul" yazan "İstanbul"u bulur.' },
     { topic: 'Uzun yazı', text: 'Tek satırda kalır, yazdıkça kayar. Silme butonu hep görünür.' },
     { topic: 'Klavyedeki Ara tuşu', text: '`onSubmit` ile gelen iş yapılır. Yazdıkça sonuç geliyorsa vermek gerekmez.' },
+    { topic: 'Dar kap', text: 'Kabının genişliğini doldurur. Büyüteç ve silme butonu yerinde kalır, yazıya kalan yer daralır.' },
+    { topic: 'Hata hâli', text: 'Alanın hata hâli yoktur, çünkü arama yanlış olmaz. Liste gelemezse nedeni sonuçların yerinde yazar.' },
   ],
   motion: { story: 'Filled', moments: [{ when: 'Sil butonuna basınca', what: '2 px iner, altında yumuşak bir zemin belirir.', tokens: ['motion.press-in', 'motion.press-out', 'motion.trace'] }] },
   writing: {

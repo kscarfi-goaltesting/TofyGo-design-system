@@ -10,8 +10,15 @@ export interface ActivityRowProps extends CommonProps {
   time: string;
   /** Sonuç, kelimeyle: "8 of 10 words". */
   result?: string | undefined;
+  /** Etkinliğin türünü gösteren ikon: `ListeningIcon`. */
   icon?: IconData | undefined;
+  /** Verilirse satır buton olur ve ayrıntıyı açar. */
   onPress?: (() => void) | undefined;
+  /** Verilirse satır bağlantı olur. */
   href?: string | undefined;
+  /**
+   * Boy. Aynı ad bütün bileşenlerde aynı basamaktır.
+   * @default 'md'
+   */
   size?: ListItemSize | undefined;
 }

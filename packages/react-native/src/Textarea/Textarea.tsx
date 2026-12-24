@@ -1,24 +1,28 @@
 import { useRef } from 'react';
 import { Platform, StyleSheet, Text, TextInput, useWindowDimensions, type TextInputInstance, type TextStyle } from 'react-native';
-import { useControllableState, useMessages, type TextareaProps as CoreTextareaProps } from '@tofygo/core';
+import { TextFieldTexts, useControllableState, useMessages, type TextareaProps as CoreTextareaProps } from '@tofygo/core';
 import { useTofy, useTokens } from '../TofyProvider/context.ts';
 import { useAnnounce } from '../internal/announce.ts';
-import { bareInput, useFieldInput } from '../internal/field-input.ts';
+import { useDisabled } from '../internal/disabled.ts';
+import { useFieldInput, useRoomyInput } from '../internal/field-input.ts';
 import { FieldBox, FieldShell, useFieldLabel } from '../internal/field.tsx';
 import type { NativeProps } from '../internal/native-props.ts';
 
 export interface TextareaProps extends CoreTextareaProps, Omit<NativeProps, 'ref'> {
+  /** Yazı alanına ulaşır: `ref.current?.focus()`. */
   ref?: React.Ref<TextInputInstance> | undefined;
 }
 
-export function Textarea({ value, defaultValue = '', onChange, placeholder, minRows = 3, maxRows = 8, maxLength, lang, size = 'md', disabled, readOnly, testID, style, ref, ...field }: TextareaProps) {
-  const messages = useMessages();
+export function Textarea({ value, defaultValue = '', onChange, onBlur, placeholder, minRows = 3, maxRows = 8, maxLength, lang, size = 'md', disabled: off, readOnly, testID, style, ref, ...field }: TextareaProps) {
+  const disabled = useDisabled(off);
+  const messages = useMessages(TextFieldTexts);
   const { audience } = useTofy();
   const t = useTokens();
   const { fontScale } = useWindowDimensions();
   const input = useFieldInput({ ref, disabled, readOnly });
+  const roomyInput = useRoomyInput();
   const [text, setText] = useControllableState({ value, defaultValue, onChange });
-  const left = maxLength === undefined ? undefined : messages.TextField.charactersLeft(Math.max(0, maxLength - text.length));
+  const left = maxLength === undefined ? undefined : messages.charactersLeft(Math.max(0, maxLength - text.length));
   const full = maxLength !== undefined && text.length >= maxLength;
   // Her harfte değil, yalnızca alan dolunca söylenir: yazılan harfin neden gelmediği anlaşılsın.
   useAnnounce(full ? left : undefined, useRef(false));
@@ -34,12 +38,16 @@ export function Textarea({ value, defaultValue = '', onChange, placeholder, minR
           multiline
           value={text}
           onChangeText={setText}
+          onBlur={() => {
+            input.props.onBlur();
+            onBlur?.(text);
+          }}
           placeholder={placeholder}
           // Çocuk ekranında klavye eski yanıtları önermesin.
           autoComplete={audience === 'child' ? 'off' : undefined}
           maxLength={maxLength}
           accessibilityLanguage={lang}
-          style={[styles.input, t.textarea.type, { color: input.color, minHeight: rows(minRows), maxHeight: rows(Math.max(minRows, maxRows)), paddingVertical: space }]}
+          style={[roomyInput, styles.input, t.textarea.type, { color: input.color, minHeight: rows(minRows), maxHeight: rows(Math.max(minRows, maxRows)), paddingVertical: space }]}
         />
       </FieldBox>
     </FieldShell>
@@ -48,7 +56,6 @@ export function Textarea({ value, defaultValue = '', onChange, placeholder, minR
 
 const styles = StyleSheet.create({
   input: {
-    ...bareInput,
     textAlignVertical: 'top',
     // iOS ve Android kutuyu yazıyla kendisi uzatır. Tarayıcıdaki önizleme bunu ancak söylenince yapar.
     ...(Platform.OS === 'web' && ({ fieldSizing: 'content' } as TextStyle)),

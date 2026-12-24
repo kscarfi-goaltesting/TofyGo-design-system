@@ -21,7 +21,6 @@ const Question = () => (
         ]}
       />
     </Stack>
-    <Button fullWidth>Check</Button>
   </div>
 );
 

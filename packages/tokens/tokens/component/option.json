@@ -1,0 +1,122 @@
+{
+  "$description": "Açılan listelerin satırı: menü, Select, Combobox ve TagInput önerileri",
+  "option": {
+    "height": {
+      "$type": "dimension",
+      "$description": "Dokunma payı eklenmeden önceki yükseklik",
+      "sm": {
+        "$value": "{size.control.sm}"
+      },
+      "md": {
+        "$value": "{size.control.md}"
+      },
+      "lg": {
+        "$value": "{size.control.lg}"
+      }
+    },
+    "padding": {
+      "$type": "dimension",
+      "$description": "Yazının iki yanı. Panelin 8 px'iyle birlikte başlıkla aynı hizaya gelir",
+      "sm": {
+        "$value": "{space.sm}"
+      },
+      "md": {
+        "$value": "{space.sm}"
+      },
+      "lg": {
+        "$value": "{space.sm}"
+      }
+    },
+    "padding-block": {
+      "$type": "dimension",
+      "$value": "{inner.sm}",
+      "$description": "Yazı iki satıra inince üst ve alt boşluk"
+    },
+    "gap": {
+      "$type": "dimension",
+      "sm": {
+        "$value": "{inner.sm}"
+      },
+      "md": {
+        "$value": "{inner.md}"
+      },
+      "lg": {
+        "$value": "{inner.md}"
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.inner}"
+    },
+    "group-gap": {
+      "$type": "dimension",
+      "$value": "{space.xs}",
+      "$description": "Bölümü ayıran çizginin iki yanı"
+    },
+    "type": {
+      "$type": "typography",
+      "sm": {
+        "$value": "{type.field.sm}"
+      },
+      "md": {
+        "$value": "{type.field.md}"
+      },
+      "lg": {
+        "$value": "{type.field.lg}"
+      }
+    },
+    "strong": {
+      "$type": "typography",
+      "$description": "Silme maddesi",
+      "sm": {
+        "$value": "{type.control.sm}"
+      },
+      "md": {
+        "$value": "{type.control.md}"
+      },
+      "lg": {
+        "$value": "{type.control.lg}"
+      }
+    },
+    "heading": {
+      "$type": "typography",
+      "$value": "{type.helper-strong}"
+    },
+    "description": {
+      "$type": "typography",
+      "$value": "{type.helper}"
+    },
+    "text": {
+      "$type": "color",
+      "default": {
+        "$value": "{text.default}"
+      },
+      "soft": {
+        "$value": "{text.soft}"
+      },
+      "disabled": {
+        "$value": "{text.disabled}"
+      }
+    },
+    "icon": {
+      "$type": "color",
+      "default": {
+        "$value": "{icon.primary}"
+      },
+      "critical": {
+        "$value": "{icon.default}"
+      },
+      "disabled": {
+        "$value": "{icon.disabled}"
+      }
+    },
+    "pressed": {
+      "$type": "color",
+      "$value": "{fill.neutral.pressed}"
+    },
+    "line": {
+      "$type": "color",
+      "$value": "{border.divider}"
+    }
+  }
+}

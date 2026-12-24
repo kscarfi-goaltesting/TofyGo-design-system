@@ -1,0 +1,316 @@
+---
+description: "Günün bir saati: elle yazılır ya da listeden seçilir."
+icon: pen-to-square
+tone: lilac
+keywords:
+  - "TimePicker"
+  - "Form"
+  - "Yetişkin"
+uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
+---
+
+# TimePicker
+
+| Grup | Platform | Kitle |
+| --- | --- | --- |
+| [Form](grup-form.md) | React ve React Native | Yetişkin |
+
+## Canlı örnek
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/iframe.html?id=time-picker--default&viewMode=story&example=1" %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/native/iframe.html?id=time-picker--default&viewMode=story&example=1" %}
+
+{% endtab %}
+
+{% endtabs %}
+
+[Storybook'ta 4 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/time-picker--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+
+## Ne zaman kullanılır
+
+{% columns %}
+{% column width="50%" %}
+
+### Kullanın
+
+- Bir şeyin günün hangi saatinde olacağı sorulur: hatırlatma, rapor saati.
+- Kişi saati yazarak da listeden de seçebilsin istenir.
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+### Başkasını seçin
+
+- Süre sorulacaksa: 20 dakika sonra mola: [NumberInput](number-input.md)
+- Gün sorulacaksa: [DatePicker](date-picker.md)
+- Sabah ve akşam gibi birkaç seçenek yetiyorsa: [RadioGroup](radio-group.md)
+
+{% endcolumn %}
+{% endcolumns %}
+
+## Yap ve yapma
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/time-picker/not-duration-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/time-picker/not-duration-yap.webp" alt="Yap: Süre dakika olarak soruluyor."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Süre dakika olarak soruluyor.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/time-picker/not-duration-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/time-picker/not-duration-yapma.webp" alt="Yapma: Yirmi dakika &quot;00:20&quot; diye yazılıyor."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Yirmi dakika "00:20" diye yazılıyor.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** "00:20" gece yarısını yirmi geçe demektir. Süre ile saat karışır.
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/time-picker/say-limit-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/time-picker/say-limit-yap.webp" alt="Yap: Cümle en erken saati yazıyor."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Cümle en erken saati yazıyor.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/time-picker/say-limit-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/time-picker/say-limit-yapma.webp" alt="Yapma: Cümle yalnızca bu saatin olmadığını söylüyor."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Cümle yalnızca bu saatin olmadığını söylüyor.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Hangi saatin olacağını bilen kişi ikinci denemede bitirir.
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/time-picker/say-what-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/time-picker/say-what-yap.webp" alt="Yap: Ad ve açıklama saatte ne olacağını söylüyor."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Ad ve açıklama saatte ne olacağını söylüyor.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/time-picker/say-what-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/time-picker/say-what-yapma.webp" alt="Yapma: Ad yalnızca &quot;Time&quot;."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Ad yalnızca "Time".
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Bildirim izni veren veli ne zaman ve kaç kez yazacağımızı baştan görür.
+
+## Parçaları
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/time-picker/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/time-picker/parcalar.webp" alt="TimePicker bileşeninin numaralı parçaları: 1 Ad, 2 Alan, 3 Saat butonu, 4 Liste, 5 Sil"></picture></figure>
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+1. **Ad.** Saatin neyin saati olduğunu söyler.
+2. **Alan.** Saat buraya yazılır.
+3. **Saat butonu.** Listeyi açar.
+4. **Liste.** Seçili saat ortada durur ve onay işareti taşır.
+5. **Sil.** Yalnızca boş bırakılabilen alanda.
+
+{% endcolumn %}
+{% endcolumns %}
+
+## Davranış
+
+| Durum | Ne olur |
+| --- | --- |
+| **Yazınca** | Alandan çıkınca ya da Enter ile okur. "18:30", "18.30", "1830" ve "9" okunur. |
+| **Okunamayan yazı** | Silinmez, yerinde kalır. Altında örnek bir saat yazar ve uygulamaya `null` gider. |
+| **Liste** | Seçili saat ortada açılır. Seçim yoksa şu ana en yakın saat ortadadır. |
+| **Aralık** | Liste yarım saatte birdir, `step` değiştirir. Aradaki saat yine yazılabilir. |
+| **Dil** | Her dilde 24 saat biçimindedir. |
+| **Dar pencere** | Liste alttan gelen panelde açılır. |
+
+## Hareket
+
+| Ne zaman | Ne olur | Token'lar |
+| --- | --- | --- |
+| **Liste açılınca** | Panel alandan aşağı iner. Dar pencerede alttan gelir. | `motion.open` `motion.sheet` `motion.fade` |
+| **Saat seçilince** | Panel geldiği yere döner. | `motion.close` |
+| **Azaltılmış harekette** | Panel yerinde belirir. | `motion.reduced` |
+
+## Metin
+
+- Ad, saatte ne olacağını söyler.
+- Cümlede saat 24 saat biçiminde yazılır: 18:30.
+
+| Kime | Yazın | Yazmayın |
+| --- | --- | --- |
+| Yetişkin | *Reminder time* | *Time* |
+| Yetişkin | *Choose 08:00 or later.* | *Invalid time.* |
+
+## Erişilebilirlik
+
+**Ekran okuyucu şöyle okur:**
+
+> Reminder, edit text, 18:30
+>
+> Open the list of times: Reminder, button
+>
+> 18:30, option, selected
+
+| Tuş | Ne yapar |
+| --- | --- |
+| <kbd>Tab</kbd> | Önce alana, sonra saat butonuna gelir. |
+| <kbd>Alt ve aşağı ok</kbd> | Alandayken listeyi açar. |
+| <kbd>Yukarı ve aşağı ok</kbd> | Listede saatler arasında gezer. |
+| <kbd>Home ve End</kbd> | İlk ve son saate gider. |
+| <kbd>Enter ya da Boşluk</kbd> | Saati seçer ve listeyi kapatır. |
+| <kbd>Esc</kbd> | Seçmeden kapatır, odak butona döner. |
+
+- Listeye hiç girmeden yalnızca yazarak da doldurulur.
+
+## Kod
+
+Olduğu gibi çalışır. Her derlemede denenir.
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="TimePickerExample.tsx" %}
+```tsx
+import { useState } from 'react';
+import { Card, Stack, Switch, TimePicker } from '@tofygo/react';
+
+export default function Example() {
+  const [isOn, setOn] = useState(true);
+  const [time, setTime] = useState<string | null>('18:30');
+  return (
+    <Card>
+      <Stack gap="md">
+        <Switch label="Daily reminder" description="We send one reminder a day." checked={isOn} onChange={setOn} />
+        <TimePicker label="Reminder time" min="08:00" max="21:00" value={time} onChange={setTime} disabled={!isOn} />
+      </Stack>
+    </Card>
+  );
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="TimePickerExample.tsx" %}
+```tsx
+import { useState } from 'react';
+import { Card, Stack, Switch, TimePicker } from '@tofygo/react-native';
+
+export default function Example() {
+  const [isOn, setOn] = useState(true);
+  const [time, setTime] = useState<string | null>('18:30');
+  return (
+    <Card>
+      <Stack gap="md">
+        <Switch label="Daily reminder" description="We send one reminder a day." checked={isOn} onChange={setOn} />
+        <TimePicker label="Reminder time" min="08:00" max="21:00" value={time} onChange={setTime} disabled={!isOn} />
+      </Stack>
+    </Card>
+  );
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
+
+## Prop'lar
+
+| Prop | Tip | Varsayılan | Ne yapar |
+| --- | --- | --- | --- |
+| `label` (zorunlu) | `string` |  | Alanın adı. Hep görünür; kaybolan yer tutucu etiketin yerine geçmez. |
+| `value` | `TimeString \| null` |  | `18:30` biçiminde saat. |
+| `defaultValue` | `TimeString \| null` |  | İlk saat: `16:30`. |
+| `onChange` | `(value: TimeString \| null) => void` |  | Saat değişince `16:30` biçimiyle, silinince `null` ile çalışır. |
+| `min` | `TimeString` |  | Seçilebilen ilk saat. |
+| `max` | `TimeString` |  | Seçilebilen son saat. |
+| `step` | `5 \| 10 \| 15 \| 30 \| 60` | `30` | Listedeki aralık, dakika. |
+| `size` | `'xs' \| 'sm' \| 'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
+| `hideLabel` | `boolean` |  | Etiketi görünmez yapar, ekran okuyucuya bırakır. Yalnızca anlamı çevresinden belli olan alanda. |
+| `description` | `string` |  | Etiketin altındaki kısa açıklama. Yazmaya başlamadan önce okunur. |
+| `message` | `string` |  | Alanın altındaki cümle. `status` ile birlikte sonucu ve ne yapılacağını söyler. |
+| `status` | `'default' \| 'correct' \| 'not-yet'` |  | Alanın sonucu. Kenar rengiyle birlikte ikon da değişir. |
+| `optional` | `boolean` |  | Boş bırakılabiliyorsa etiketin yanına "optional" yazar. Zorunlu alan yıldızla işaretlenmez. |
+| `disabled` | `boolean` |  | Şu an kullanılamıyor. Yazısı okunur kalır. |
+| `readOnly` | `boolean` |  | Değer okunur ve kopyalanır, değiştirilmez. |
+| `name` | `string` |  | Form gönderilince değerin adı. Yalnızca React. |
+| `form` | `string` |  | Bağlı olduğu formun kimliği, form dışındaysa. Yalnızca React. |
+| `required` | `boolean` |  | Tarayıcının zorunlu alan denetimi. Yalnızca React. |
+
+<details>
+
+<summary>Bütün bileşenlerde bulunan prop'lar</summary>
+
+| Prop | Tip | Varsayılan | Ne yapar |
+| --- | --- | --- | --- |
+| `testID` | `string` |  | Testte bileşeni bulmak için ad. Web'de `data-testid` olur. |
+| `className` | `string` |  | Ek sınıf. Bileşenin dışını düzenler: yer, genişlik. İçini değiştirmek için token kullanılır. Yalnızca React. |
+| `id` | `string` |  | Kök öğenin kimliği. Yalnızca React. |
+| `ref` | `Ref<HTMLInputElement>` |  | Kök öğeye ulaşır: odak vermek, ölçmek. Yalnızca React. |
+| `ref` | `React.Ref<TextInputInstance>` |  | Yazı alanına ulaşır: `ref.current?.focus()`. Yalnızca React Native. |
+
+</details>
+
+## Token'lar
+
+Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `packages/tokens/tokens/component`.
+
+<details>
+
+<summary>TimePicker okur: 3 bileşen token'ı</summary>
+
+| Token | Değer | Bağlı olduğu |
+| --- | --- | --- |
+| `time-picker.list-height` | 320 px |  |
+| `time-picker.list-width` | 200 px |  |
+| `time-picker.max-width` | 240 px |  |
+
+</details>
+
+## Yakın bileşenler
+
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>DatePicker</strong></td><td>Formda bir gün: elle yazılır ya da takvimden seçilir.</td><td><a href="date-picker.md">date-picker.md</a></td><td></td></tr><tr><td><strong>NumberInput</strong></td><td>Bir sayıyı yazarak ya da iki butonla değiştirten alan.</td><td><a href="number-input.md">number-input.md</a></td><td></td></tr><tr><td><strong>Select</strong></td><td>Bir listeden tek seçim; liste ancak dokununca açılır, ekranda az yer kaplar.</td><td><a href="select.md">select.md</a></td><td></td></tr><tr><td><strong>Switch</strong></td><td>Bir özelliği açar ya da kapatır ve hemen uygular.</td><td><a href="switch.md">switch.md</a></td><td></td></tr></tbody></table>

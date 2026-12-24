@@ -1,0 +1,21 @@
+appId: com.tofygo.designsystem
+name: Sheet açılır, butonuyla ve çekilerek kapanır
+---
+- runFlow:
+    file: common/open.yaml
+    env:
+      STORY: sheet--default
+      FIRST: New words
+- tapOn: New words
+- assertVisible: suitcase.*
+- takeScreenshot: sheet-acik
+- tapOn: Close
+- assertNotVisible: suitcase.*
+- tapOn: New words
+- assertVisible: suitcase.*
+- swipe:
+    from: New words
+    direction: DOWN
+    duration: 250
+- assertNotVisible: suitcase.*
+- takeScreenshot: sheet-kapali

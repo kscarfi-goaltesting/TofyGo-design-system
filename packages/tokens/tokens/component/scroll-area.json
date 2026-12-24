@@ -1,0 +1,47 @@
+{
+  "$description": "ScrollArea",
+  "scroll-area": {
+    "height": {
+      "$type": "dimension",
+      "$description": "Dikeyde en büyük yükseklik",
+      "sm": {
+        "$value": {
+          "value": 200,
+          "unit": "px"
+        }
+      },
+      "md": {
+        "$value": {
+          "value": 320,
+          "unit": "px"
+        }
+      },
+      "lg": {
+        "$value": {
+          "value": 480,
+          "unit": "px"
+        }
+      }
+    },
+    "line": {
+      "$type": "dimension",
+      "$value": "{line-width.divider}",
+      "$description": "Devamı olan uçtaki çizgi"
+    },
+    "edge": {
+      "$type": "color",
+      "$value": "{border.control}",
+      "$description": "Devamı olan ucu gösterir"
+    },
+    "thumb": {
+      "$type": "color",
+      "$value": "{border.control}",
+      "$description": "Kaydırma çubuğu"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.inner}",
+      "$description": "Odak halkasının köşesi"
+    }
+  }
+}

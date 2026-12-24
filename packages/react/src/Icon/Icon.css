@@ -49,3 +49,14 @@
 .tg-icon :where(path[data-tone='ink']) {
   fill: var(--tg-icon-ink);
 }
+
+/* Koyu ya da açık sistem temasında ikon yanındaki yazının rengini alır: marka renkleri orada zeminle birlikte değişmez. */
+@media (forced-colors: active) {
+  .tg-icon {
+    color: inherit;
+  }
+
+  .tg-icon :where(path[data-tone='ink']) {
+    fill: currentcolor;
+  }
+}

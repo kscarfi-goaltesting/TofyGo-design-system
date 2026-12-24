@@ -1,0 +1,80 @@
+/* Kendi genişliğine bakar, sütunların genişliğine değil: adı bu yüzden ayrıdır. Dar kapta tek sütun: ya liste ya ayrıntı. */
+.tg-split-view {
+  container: tg tg-split / inline-size;
+  contain-intrinsic-inline-size: var(--tg-size-content-default);
+  min-inline-size: 0;
+  --_list: var(--tg-split-view-list-sm);
+}
+
+.tg-split-view:where([data-list='md']) {
+  --_list: var(--tg-split-view-list-md);
+}
+
+.tg-split-view__row {
+  display: flex;
+  align-items: stretch;
+}
+
+/* Sütunun içi de bir kaptır: başlık ve düzen sütunun genişliğine bakar. */
+.tg-split-view__list,
+.tg-split-view__detail {
+  flex: 1 1 0%;
+  min-inline-size: 0;
+  container: tg / inline-size;
+  --tg-screen-height: auto;
+  --tg-inset: 0px;
+}
+
+.tg-split-view__line {
+  display: none;
+  flex: none;
+  margin-inline: var(--tg-split-view-gap);
+}
+
+.tg-split-view__back {
+  margin-block-end: var(--tg-split-view-back-gap);
+}
+
+.tg-split-view:where([data-detail]) .tg-split-view__list,
+.tg-split-view:where(:not([data-detail])) .tg-split-view__detail {
+  display: none;
+}
+
+@container tg-split (min-width: tg(breakpoint.md)) {
+  .tg-split-view:where([data-list='sm']) .tg-split-view__list {
+    display: block;
+    flex: 0 0 var(--_list);
+  }
+
+  .tg-split-view:where([data-list='sm']) .tg-split-view__detail {
+    display: block;
+  }
+
+  .tg-split-view:where([data-list='sm']) .tg-split-view__line {
+    display: flex;
+  }
+
+  .tg-split-view:where([data-list='sm']) .tg-split-view__back {
+    display: none;
+  }
+}
+
+/* Geniş liste, ayrıntıya da yer kalınca yan yana gelir. */
+@container tg-split (min-width: tg(breakpoint.lg)) {
+  .tg-split-view:where([data-list='md']) .tg-split-view__list {
+    display: block;
+    flex: 0 0 var(--_list);
+  }
+
+  .tg-split-view:where([data-list='md']) .tg-split-view__detail {
+    display: block;
+  }
+
+  .tg-split-view:where([data-list='md']) .tg-split-view__line {
+    display: flex;
+  }
+
+  .tg-split-view:where([data-list='md']) .tg-split-view__back {
+    display: none;
+  }
+}

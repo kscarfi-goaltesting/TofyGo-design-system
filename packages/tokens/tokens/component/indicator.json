@@ -35,10 +35,7 @@
     },
     "padding": {
       "$type": "dimension",
-      "$value": {
-        "value": 4,
-        "unit": "px"
-      },
+      "$value": "{inner.xs}",
       "$description": "Sayının iki yanı"
     },
     "gap": {

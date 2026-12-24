@@ -1,0 +1,75 @@
+{
+  "$description": "Breadcrumbs: bulunulan yerin yolu",
+  "breadcrumbs": {
+    "height": {
+      "sm": {
+        "$type": "dimension",
+        "$value": "{size.control.xs}"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{size.control.sm}"
+      }
+    },
+    "type": {
+      "sm": {
+        "$type": "typography",
+        "$value": "{type.helper}"
+      },
+      "md": {
+        "$type": "typography",
+        "$value": "{type.body}"
+      }
+    },
+    "current": {
+      "sm": {
+        "$type": "typography",
+        "$value": "{type.helper-strong}"
+      },
+      "md": {
+        "$type": "typography",
+        "$value": "{type.body-strong}"
+      }
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{inner.sm}",
+      "$description": "Basılı tonun yazıdan taşan payı"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{inner.xs}",
+      "$description": "Ok ile yazı arası"
+    },
+    "arrow-size": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$description": "İki sayfa arasındaki ok"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.control.xs}"
+    },
+    "pressed": {
+      "$type": "color",
+      "$value": "{fill.neutral.default}"
+    },
+    "text": {
+      "link": {
+        "$type": "color",
+        "$value": "{text.link}"
+      },
+      "current": {
+        "$type": "color",
+        "$value": "{text.default}"
+      }
+    },
+    "arrow": {
+      "$type": "color",
+      "$value": "{icon.soft}"
+    }
+  }
+}

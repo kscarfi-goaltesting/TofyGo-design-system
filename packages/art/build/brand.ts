@@ -12,6 +12,7 @@ import {
   logoNames,
   neighbourNames,
   patternNames,
+  poseNames,
   teachingNames,
   windowNames,
   wordNames,
@@ -21,6 +22,7 @@ import {
   type LogoName,
   type NeighbourName,
   type PatternName,
+  type PoseName,
   type TeachingName,
   type WindowName,
 } from '../src/names.ts'
@@ -60,6 +62,7 @@ export type Family =
   | 'city-view'
   | 'word'
   | 'neighbour'
+  | 'pose'
   | 'pattern'
   | 'arrow'
 
@@ -152,6 +155,13 @@ const neighbourFiles: Record<NeighbourName, string> = {
   'girl-with-umbrella': 'semsiyeli-kiz',
 }
 
+const poseFiles: Record<PoseName, string> = {
+  passport: 'defter-uzatma',
+  suitcase: 'valiz',
+  map: 'harita-okuma',
+  waiting: 'bekleme',
+}
+
 const patternFiles: Record<PatternName, string> = { night: 'gece', day: 'gunduz' }
 const arrowFiles: Record<ArrowName, string> = { straight: 'duz', curved: 'kavisli', short: 'kisa' }
 
@@ -238,6 +248,14 @@ export const drawings: readonly Drawing[] = [
     simplify: { tolerance: 0.3, grid: 2 },
     compareSize: 1200,
     nativeSize: 960,
+  })),
+  ...poseNames.map<Drawing>((name) => ({
+    family: 'pose',
+    name,
+    source: `tofy/svg/TofyGo-R17-${poseFiles[name]}.svg`,
+    simplify: { tolerance: 0.3, grid: 2 },
+    compareSize: 1200,
+    nativeSize: 1200,
   })),
   ...patternNames.map<Drawing>((name) => ({
     family: 'pattern',

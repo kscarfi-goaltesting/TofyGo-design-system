@@ -1,0 +1,63 @@
+import { useLayoutEffect, type RefObject } from 'react';
+
+/** Bir kayan kutunun dibine yapışan çubuklar ve örttükleri boy. */
+interface Pinned {
+  bars: Map<HTMLElement, number>;
+  /** Uygulamanın kendi satır içi değeri: son çubuk gidince geri konur. */
+  inline: string;
+  /** Uygulamanın verdiği pay. Çubuğun boyu bunun üstüne eklenir. */
+  base: string;
+}
+const pinned = new WeakMap<HTMLElement, Pinned>();
+
+function scrollerOf(bar: Element): HTMLElement {
+  for (let box = bar.parentElement; box && box !== document.body; box = box.parentElement) if (/auto|scroll|hidden/.test(getComputedStyle(box).overflowY)) return box;
+  return document.documentElement;
+}
+
+function report(scroller: HTMLElement, bar: HTMLElement, covered: number) {
+  const known = pinned.get(scroller) ?? { bars: new Map<HTMLElement, number>(), inline: scroller.style.scrollPaddingBlockEnd, base: getComputedStyle(scroller).scrollPaddingBlockEnd };
+  if (covered > 0) known.bars.set(bar, covered);
+  else {
+    known.bars.delete(bar);
+    bar.style.removeProperty('--_pinned');
+  }
+  if (known.bars.size === 0) {
+    if (pinned.delete(scroller)) scroller.style.scrollPaddingBlockEnd = known.inline;
+    return;
+  }
+  pinned.set(scroller, known);
+  // Hepsi aynı dibe yapışır, üst üste binen çubuklardan en yükseği örter. Odak halkasına da yer kalır.
+  const room = `(${known.base === 'auto' ? '0px' : known.base} + ${Math.max(...known.bars.values())}px + var(--tg-offset-focus) + var(--tg-line-width-focus))`;
+  scroller.style.scrollPaddingBlockEnd = `calc${room}`;
+  // Çubuğun kendi butonu o payın içindedir. Payı geri vermezse tarayıcı ona odaklanınca sayfayı boşuna kaydırır (`base.css`).
+  for (const own of known.bars.keys()) own.style.setProperty('--_pinned', `calc(-1 * ${room})`);
+}
+
+/**
+ * Alta yapışan çubuk kendi boyunu ölçer ve kayan kutuya bildirir: Tab ile gelinen öğe çubuğun arkasında kalmaz (WCAG 2.4.11).
+ * Ekranın yarısından yüksek çubuk (büyük yazı, küçük ekran) yapışmaz, `data-loose` alır ve sayfanın sonunda durur.
+ * `[data-covers]`: çubuğun kökünden yukarı taşan bir parçası varsa örtülen boy ondan ölçülür.
+ */
+export function usePinned(ref: RefObject<HTMLElement | null>, enabled = true): void {
+  useLayoutEffect(() => {
+    const bar = ref.current;
+    if (!bar || !enabled) return;
+    const scroller = scrollerOf(bar);
+    const measure = () => {
+      const loose = bar.offsetHeight > scroller.clientHeight / 2;
+      bar.toggleAttribute('data-loose', loose);
+      report(scroller, bar, loose ? 0 : (bar.querySelector<HTMLElement>('[data-covers]') ?? bar).offsetHeight);
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(bar);
+    if (scroller !== document.documentElement) observer.observe(scroller);
+    window.addEventListener('resize', measure);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', measure);
+      report(scroller, bar, 0);
+    };
+  }, [ref, enabled]);
+}

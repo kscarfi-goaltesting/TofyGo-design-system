@@ -1,0 +1,72 @@
+{
+  "$description": "MemoryTile",
+  "memory-tile": {
+    "height": {
+      "md": {
+        "$type": "dimension",
+        "$value": {
+          "value": 128,
+          "unit": "px"
+        }
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": {
+          "value": 192,
+          "unit": "px"
+        }
+      }
+    },
+    "max-width": {
+      "md": {
+        "$type": "dimension",
+        "$value": {
+          "value": 160,
+          "unit": "px"
+        }
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": {
+          "value": 240,
+          "unit": "px"
+        }
+      }
+    },
+    "padding": {
+      "md": {
+        "$type": "dimension",
+        "$value": "{inner.md}"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "{space.sm}"
+      }
+    },
+    "radius": {
+      "md": {
+        "$type": "dimension",
+        "$value": "{radius.inner}"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "{radius.card}"
+      }
+    },
+    "back": {
+      "fill": {
+        "$type": "color",
+        "$value": "{tone.dusk.surface}",
+        "$description": "Kapalı taşın yüzü"
+      },
+      "paw": {
+        "$type": "color",
+        "$value": "{tone.dusk.paw}"
+      },
+      "pressed": {
+        "$type": "color",
+        "$value": "{tone.dusk.paw}"
+      }
+    }
+  }
+}

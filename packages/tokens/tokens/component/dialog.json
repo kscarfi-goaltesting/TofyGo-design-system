@@ -1,0 +1,26 @@
+{
+  "$description": "Dialog: ortada duran pencere. Kabı overlay.json içindedir",
+  "dialog": {
+    "width": {
+      "$type": "dimension",
+      "sm": {
+        "$value": {
+          "value": 400,
+          "unit": "px"
+        }
+      },
+      "md": {
+        "$value": {
+          "value": 560,
+          "unit": "px"
+        }
+      },
+      "lg": {
+        "$value": {
+          "value": 720,
+          "unit": "px"
+        }
+      }
+    }
+  }
+}

@@ -1,17 +1,22 @@
 import { StyleSheet } from 'react-native';
-import { useMessages, type IconButtonProps as CoreIconButtonProps } from '@tofygo/core';
+import { commonTexts, useMessages, type IconButtonProps as CoreIconButtonProps } from '@tofygo/core';
 import { buttonColors } from '../Button/colors.ts';
 import { Icon } from '../Icon/Icon.tsx';
 import { Spinner } from '../Spinner/Spinner.tsx';
 import { useTokens } from '../TofyProvider/context.ts';
+import { useAdultOnly } from '../internal/adult-only.ts';
+import { useDisabled } from '../internal/disabled.ts';
 import { InkContext } from '../internal/ink.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { PressBox, pressedState } from '../internal/press.tsx';
 
 export interface IconButtonProps extends CoreIconButtonProps, NativeProps {}
 
-export function IconButton({ icon, label, onPress, variant = 'quiet', size, round, selected, selectedIcon, playing, loading, disabled, testID, style, ref }: IconButtonProps) {
-  const messages = useMessages();
+export function IconButton({ icon, label, onPress, variant = 'quiet', size, round, selected, selectedIcon, playing, loading, sound, disabled: off, testID, style, ref }: IconButtonProps) {
+  const disabled = useDisabled(off);
+  useAdultOnly('xs', size === 'xs');
+  useAdultOnly('critical', variant === 'critical');
+  const messages = useMessages(commonTexts);
   const t = useTokens();
   const key = size ?? 'default';
   const quiet = variant === 'quiet';
@@ -24,10 +29,11 @@ export function IconButton({ icon, label, onPress, variant = 'quiet', size, roun
       testID={testID}
       onPress={onPress}
       inactive={disabled || loading}
+      sound={sound}
       pressedFill={colors.pressed}
       radius={round ? t.radius.full : t.button.radius[key]}
       touch={{ width: side, height: side }}
-      aria-label={loading ? `${label}, ${messages.common.loading}` : label}
+      aria-label={loading ? `${label}, ${messages.loading}` : label}
       aria-busy={loading}
       {...pressedState(selected)}
       style={[styles.box, { width: side, height: side, backgroundColor: disabled && !quiet ? t.button.disabled.fill : colors.fill }, style]}

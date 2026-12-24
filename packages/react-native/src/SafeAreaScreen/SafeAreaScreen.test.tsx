@@ -1,0 +1,126 @@
+import { ScrollView, StatusBar, StyleSheet, View, type ViewStyle } from 'react-native';
+import { SafeAreaInsetsContext, type EdgeInsets } from 'react-native-safe-area-context';
+import { use, type ReactNode } from 'react';
+import { fireEvent } from '@testing-library/react-native';
+import { render } from '../../test/render.tsx';
+import { Text } from '../Text/Text.tsx';
+import { SafeAreaScreen } from './SafeAreaScreen.tsx';
+
+const phone: EdgeInsets = { top: 59, right: 0, bottom: 34, left: 0 };
+const Phone = ({ children }: { children: ReactNode }) => <SafeAreaInsetsContext value={phone}>{children}</SafeAreaInsetsContext>;
+/** İçindeki yere kalan payı yazar. */
+const Seen = ({ testID }: { testID: string }) => <View testID={testID} accessibilityHint={JSON.stringify(use(SafeAreaInsetsContext))} />;
+const insetsAt = (element: { props: Record<string, unknown> }) => JSON.parse(element.props.accessibilityHint as string) as EdgeInsets;
+
+describe('SafeAreaScreen', () => {
+  it('payı kendisi bırakır, içeridekine ikinci kez bıraktırmaz; alt parça kendi payını alır', async () => {
+    const { getByTestId } = await render(
+      <Phone>
+        <SafeAreaScreen footer={<Seen testID="footer" />}>
+          <Seen testID="inside" />
+        </SafeAreaScreen>
+      </Phone>,
+    );
+    expect(insetsAt(getByTestId('inside'))).toEqual({ top: 0, right: 0, bottom: 0, left: 0 });
+    expect(insetsAt(getByTestId('footer'))).toEqual(phone);
+  });
+
+  it('istenmeyen kenarda pay bırakmaz, onu içeriye bildirir', async () => {
+    const { getByTestId } = await render(
+      <Phone>
+        <SafeAreaScreen edges={['bottom']}>
+          <Seen testID="inside" />
+        </SafeAreaScreen>
+      </Phone>,
+    );
+    expect(insetsAt(getByTestId('inside'))).toMatchObject({ top: 59, bottom: 0 });
+  });
+
+  it('geniş ekranda içerik 680, tablolu ekranda 1280 pikselde durur', async () => {
+    const widest = async (width: 'default' | 'wide') => {
+      const { toJSON } = await render(
+        <SafeAreaScreen width={width}>
+          <Text>Class 4B</Text>
+        </SafeAreaScreen>,
+      );
+      return JSON.stringify(toJSON());
+    };
+    expect(await widest('default')).toContain(`"maxWidth":${680 + 48}`);
+    expect(await widest('wide')).toContain(`"maxWidth":${1280 + 48}`);
+  });
+
+  it('kayan ekranda alttaki pay içeriğin sonundadır', async () => {
+    const screen = await render(
+      <Phone>
+        <SafeAreaScreen scroll>
+          <Text>Istanbul</Text>
+        </SafeAreaScreen>
+      </Phone>,
+    );
+    let box = screen.getByText('Istanbul').parent;
+    while (box && !box.props.contentContainerStyle) box = box.parent;
+    expect(StyleSheet.flatten(box?.props.contentContainerStyle as ViewStyle)).toMatchObject({ paddingBottom: 24 + 34 });
+  });
+
+  it('saat ve pil marka zemininde okunan renge geçer, öteki zeminde uygulamanın verdiği renk kalır', async () => {
+    const colored = jest.spyOn(StatusBar, 'pushStackEntry');
+    const screen = (tone?: 'passport' | 'street-light' | 'lilac') => (
+      <SafeAreaScreen tone={tone}>
+        <Text>Istanbul</Text>
+      </SafeAreaScreen>
+    );
+    await render(screen());
+    await render(screen('lilac'));
+    expect(colored).not.toHaveBeenCalled();
+    await render(screen('passport'));
+    expect(colored).toHaveBeenLastCalledWith(expect.objectContaining({ barStyle: 'light-content' }));
+    await render(screen('street-light'));
+    expect(colored).toHaveBeenLastCalledWith(expect.objectContaining({ barStyle: 'dark-content' }));
+    colored.mockRestore();
+  });
+
+  it('basılan yer çubuk gelince altında kalıyorsa ekran onu yukarı kaydırır; görünüyorsa yerinden oynamaz', async () => {
+    type Scroll = { scrollTo: (to: object) => void; measureInWindow: (done: (x: number, y: number) => void) => void };
+    const scrollTo = jest.spyOn(ScrollView.prototype as unknown as Scroll, 'scrollTo').mockImplementation(() => {});
+    const measure = jest.spyOn(ScrollView.prototype as unknown as Scroll, 'measureInWindow').mockImplementation((done) => done(0, 20));
+    const { getByTestId } = await render(
+      <SafeAreaScreen scroll>
+        <View testID="option" />
+      </SafeAreaScreen>,
+    );
+    const option = getByTestId('option');
+    let box = option;
+    while (!box.props.contentContainerStyle) box = box.parent!;
+    const height = (value: number, width = 844) => fireEvent(box, 'layout', { nativeEvent: { layout: { width, height: value } } });
+    const touch = (pageY: number) => fireEvent(option, 'touchStart', { nativeEvent: { changedTouches: [{ pageY }] } });
+    await height(370);
+    await touch(60);
+    await height(260);
+    expect(scrollTo).not.toHaveBeenCalled();
+    await height(370);
+    await touch(320);
+    await height(260);
+    // Basılan yer 300, altında şıkkın kalanına ve Tofy'nin başına 80 yer: 380 - 260.
+    expect(scrollTo).toHaveBeenLastCalledWith({ y: 120, animated: true });
+    scrollTo.mockClear();
+    // Kaydıran dokunuş basış sayılmaz.
+    await height(370);
+    await touch(320);
+    await fireEvent(box, 'scrollBeginDrag');
+    await height(260);
+    expect(scrollTo).not.toHaveBeenCalled();
+    scrollTo.mockRestore();
+    measure.mockRestore();
+  });
+
+  it('kayan ekranda alttaki çubuktan taşan Tofy son öğeyi örtmez: içeriğin sonunda ona da yer vardır', async () => {
+    const screen = await render(
+      <SafeAreaScreen scroll footer={<Text>Bar</Text>}>
+        <Text>Istanbul</Text>
+      </SafeAreaScreen>,
+    );
+    let box = screen.getByText('Istanbul').parent;
+    while (box && !box.props.contentContainerStyle) box = box.parent;
+    expect(StyleSheet.flatten(box?.props.contentContainerStyle as ViewStyle)).toMatchObject({ paddingBottom: 24 + 24 });
+  });
+});

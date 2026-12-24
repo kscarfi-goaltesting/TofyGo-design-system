@@ -13,6 +13,8 @@ import { soundNames } from '../../core/src/names/sounds.ts';
 import { tofyMotionFiles } from '../../core/src/names/tofy.ts';
 import { loadPawMotion, loadSound, loadTofyMotion, loadTofyStill, pawMotions, sounds, tofyMotions } from '../src/index.ts';
 import type { MotionManifest, PawMotion } from '../src/types.ts';
+import { LIFT, LIFTED, PRESS, PRESSED, SETTLE } from '../build/paw.ts';
+import { getTokens } from '../../tokens/dist/native.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const bytes = (path: string): Buffer => readFileSync(join(root, path));
@@ -53,6 +55,18 @@ test('liste, kod ve ortak çekirdek aynı adları taşır', () => {
   assert.deepEqual(Object.fromEntries(tofyNames.map((n) => [n, tofyMotions[n].file])), tofyMotionFiles);
   assert.deepEqual(manifest.sounds.map((s) => s.name), [...soundNames]);
   assert.deepEqual(Object.keys(sounds), [...soundNames]);
+});
+
+test('native girişi hiçbir hareket ya da ses verisine bağlı değil', () => {
+  // Metro parça ayırmaz: buradan ulaşılan her dosya uygulamanın içine girer.
+  const reached = new Set<string>();
+  const follow = (path: string): void => {
+    if (reached.has(path)) return;
+    reached.add(path);
+    for (const [, next] of text(path).matchAll(/(?:from|import\()\s*'\.\/([^']+)'/g)) follow(join(dirname(path), next as string));
+  };
+  follow('src/index.native.ts');
+  assert.deepEqual([...reached].sort(), ['src/index.native.ts', 'src/motions.ts', 'src/shared.ts', 'src/sounds.ts', 'src/types.ts']);
 });
 
 test('klasörlerde eksik ya da fazla dosya yok', () => {
@@ -136,6 +150,12 @@ for (const entry of manifest.motions) {
     assert.ok(drawing.length > 100 && live.includes(drawing), 'duran kare canlı dosyanın içinde değil');
   });
 }
+
+test('pati dosyaları bileşenlerle aynı hızda ve aynı boyda basar', () => {
+  const { motion, scale } = getTokens();
+  assert.deepEqual([LIFT, PRESS, SETTLE], [motion.pawLift.duration, motion.pawPress.duration, motion.pawSettle.duration]);
+  assert.deepEqual([LIFTED, PRESSED], [scale.lifted * 100, scale.pressed * 100].map(Math.round));
+});
 
 test('Tofy hareketlerinin toplamı sınırın altında', () => {
   const total = manifest.motions.filter((m) => m.name in tofyMotions).reduce((sum, m) => sum + m.size.lottie.gzip, 0);

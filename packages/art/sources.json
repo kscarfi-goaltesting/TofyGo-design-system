@@ -1804,6 +1804,102 @@
       "work": "drawn at 492 × 960, 256 colours, lossless WebP"
     },
     {
+      "file": "assets/pose/passport.svg",
+      "source": "site/kit/tofy/svg/TofyGo-R17-defter-uzatma.svg",
+      "sourceSha256": "b8b6f14fbeef8054376f98b663670fbf8df9c5e10dc8eccab47253ca2882c7ac",
+      "sha256": "e949d31cfb96f166e6eb829b635a574a10426f7f6de02a2a5b265216f4827778",
+      "bytes": 12785,
+      "gzip": 3586,
+      "work": "simplified: 3101 → 679 segments",
+      "difference": {
+        "width": 820,
+        "height": 1200,
+        "changed": 0.001982,
+        "lost": 0.000005,
+        "mean": 0.202
+      }
+    },
+    {
+      "file": "assets/native/pose/passport.webp",
+      "source": "site/kit/tofy/svg/TofyGo-R17-defter-uzatma.svg",
+      "sourceSha256": "b8b6f14fbeef8054376f98b663670fbf8df9c5e10dc8eccab47253ca2882c7ac",
+      "sha256": "7654af6c8e50135ba065bdc1a68dad8c1e058dae6adec5ffc0d1704be2452a21",
+      "bytes": 36220,
+      "work": "drawn at 819 × 1197, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/pose/suitcase.svg",
+      "source": "site/kit/tofy/svg/TofyGo-R17-valiz.svg",
+      "sourceSha256": "6d2a9a044b3bd67439a3bb1b176b094ae965ed3b0a2902ec0ec360f19e472fa2",
+      "sha256": "c5b90d750fdcad8ddd9bd0b66e123a1092a01e907997e5c41638f38fb08f00e8",
+      "bytes": 16546,
+      "gzip": 4537,
+      "work": "simplified: 4152 → 913 segments",
+      "difference": {
+        "width": 1200,
+        "height": 1187,
+        "changed": 0.002281,
+        "lost": 0.000015,
+        "mean": 0.188
+      }
+    },
+    {
+      "file": "assets/native/pose/suitcase.webp",
+      "source": "site/kit/tofy/svg/TofyGo-R17-valiz.svg",
+      "sourceSha256": "6d2a9a044b3bd67439a3bb1b176b094ae965ed3b0a2902ec0ec360f19e472fa2",
+      "sha256": "853062951da0c90c97f4d0112e026dbfacf8ad4c88a9757fe1c4b3ad4fef4867",
+      "bytes": 44278,
+      "work": "drawn at 1200 × 1188, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/pose/map.svg",
+      "source": "site/kit/tofy/svg/TofyGo-R17-harita-okuma.svg",
+      "sourceSha256": "b551c31109650795b4783fb1ccd29450a827719950730fb2591a3d1b87516201",
+      "sha256": "71cf2212ca3d56bd527d731ebd6d3ecb2526cafd8c8159c05a3f3748183a4678",
+      "bytes": 17141,
+      "gzip": 4621,
+      "work": "simplified: 3845 → 938 segments",
+      "difference": {
+        "width": 856,
+        "height": 1200,
+        "changed": 0.00275,
+        "lost": 0.000011,
+        "mean": 0.237
+      }
+    },
+    {
+      "file": "assets/native/pose/map.webp",
+      "source": "site/kit/tofy/svg/TofyGo-R17-harita-okuma.svg",
+      "sourceSha256": "b551c31109650795b4783fb1ccd29450a827719950730fb2591a3d1b87516201",
+      "sha256": "3e7287cf30c0c5432e30e705d1590f4eae26fe718805771e7e86e6ca0b61bf8f",
+      "bytes": 41970,
+      "work": "drawn at 855 × 1197, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/pose/waiting.svg",
+      "source": "site/kit/tofy/svg/TofyGo-R17-bekleme.svg",
+      "sourceSha256": "936537622c61eca08c080396c1b4bf8c5e060afa86c338ffcc3d66a88e5e69a3",
+      "sha256": "ae383a36b7d193407bb2bc575f139d548267ca869f3b23a0dc2ba50f4e45f19c",
+      "bytes": 15253,
+      "gzip": 3857,
+      "work": "simplified: 3838 → 783 segments",
+      "difference": {
+        "width": 848,
+        "height": 1200,
+        "changed": 0.002518,
+        "lost": 0.000005,
+        "mean": 0.238
+      }
+    },
+    {
+      "file": "assets/native/pose/waiting.webp",
+      "source": "site/kit/tofy/svg/TofyGo-R17-bekleme.svg",
+      "sourceSha256": "936537622c61eca08c080396c1b4bf8c5e060afa86c338ffcc3d66a88e5e69a3",
+      "sha256": "c6d16a821f79559a5a6c61d5492d3e3854c9a86b260a4afcc3c8dd21bd0e765a",
+      "bytes": 40882,
+      "work": "drawn at 849 × 1200, 256 colours, lossless WebP"
+    },
+    {
       "file": "assets/pattern/day.svg",
       "source": "site/kit/iz/TofyGo-desen-gunduz.svg",
       "sourceSha256": "51901ca86ae09895fae739610cfd2931e6bff3110e55a660bfc819a099f7e6fb",

@@ -8,6 +8,7 @@ const meta = {
   title: 'Bileşenler/Yazı ve düzen/Icon',
   component: Icon,
   args: { icon: ListenIcon, size: 'lg' },
+  parameters: { center: true },
 } satisfies Meta<typeof Icon>;
 export default meta;
 type Story = StoryObj<typeof meta>;

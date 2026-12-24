@@ -1,0 +1,300 @@
+---
+description: "Bir parçanın köşesinde duran ve orada yeni bir şey olduğunu söyleyen küçük nokta."
+icon: align-left
+tone: paper
+keywords:
+  - "Indicator"
+  - "Yazı ve düzen"
+  - "Çocuk"
+  - "Yetişkin"
+uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
+---
+
+# Indicator
+
+| Grup | Platform | Kitle |
+| --- | --- | --- |
+| [Yazı ve düzen](grup-yazi-ve-duzen.md) | React ve React Native | Çocuk ve Yetişkin |
+
+## Canlı örnek
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/iframe.html?id=indicator--default&viewMode=story&example=1" %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/native/iframe.html?id=indicator--default&viewMode=story&example=1" %}
+
+{% endtab %}
+
+{% endtabs %}
+
+[Storybook'ta 6 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/indicator--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+
+## Ne zaman kullanılır
+
+{% columns %}
+{% column width="50%" %}
+
+### Kullanın
+
+- Çocuğun henüz görmediği bir şey varsa: yeni damga, yeni şehir.
+- Yetişkin ekranında okunmamış mesaj sayısını göstermek için.
+- Bir listede yeni gelen satırı ayırmak için.
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+### Başkasını seçin
+
+- Durumun kelimeyle okunması gerekiyorsa: [Badge](badge.md)
+- Hemen bakılması gereken bir haber varsa: [Alert](alert.md)
+- Çocuğa ne kadar yol aldığını gösterecekse: [ProgressBar](progress-bar.md)
+
+{% endcolumn %}
+{% endcolumns %}
+
+## Yap ve yapma
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/indicator/visible-edge-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/indicator/visible-edge-yap.webp" alt="Yap: Nokta, zemini görünen butonun kenarında."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Nokta, zemini görünen butonun kenarında.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/indicator/visible-edge-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/indicator/visible-edge-yapma.webp" alt="Yapma: Nokta, zemini olmayan butonun köşesinde havada."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Nokta, zemini olmayan butonun köşesinde havada.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Sessiz butonun kenarı görünmez. Nokta ikondan kopar ve ayrı bir şey sanılır.
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/indicator/no-number-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/indicator/no-number-yap.webp" alt="Yap: Çocuk ekranında yalnızca nokta var."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Çocuk ekranında yalnızca nokta var.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/indicator/no-number-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/indicator/no-number-yapma.webp" alt="Yapma: Çocuk ekranında okunmamış sayısı var."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Çocuk ekranında okunmamış sayısı var.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Sayı biriken bir iş gibi durur ve baskı kurar. Nokta yalnızca "burada yeni bir şey var" der.
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/indicator/few-dots-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/indicator/few-dots-yap.webp" alt="Yap: Yalnızca yeni şehirde nokta var."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Yalnızca yeni şehirde nokta var.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/indicator/few-dots-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/indicator/few-dots-yapma.webp" alt="Yapma: Her şehirde nokta var."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Her şehirde nokta var.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Her satırda duran nokta haber vermez, süse döner. Görülen şeyin noktası kalkmalı.
+
+## Parçaları
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/indicator/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/indicator/parcalar.webp" alt="Indicator bileşeninin numaralı parçaları: 1 Parça, 2 Nokta"></picture></figure>
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+1. **Parça.** Noktanın üstünde durduğu buton, ikon ya da Avatar.
+2. **Nokta.** Passport renginde. Parçayla arasında ince bir kâğıt boşluğu kalır.
+
+{% endcolumn %}
+{% endcolumns %}
+
+## Davranış
+
+| Durum | Ne olur |
+| --- | --- |
+| **Yeni bir şey yokken** | `visible={false}` verilir. Nokta gider, yeri kalır, sayfa kaymaz. |
+| **Yer** | Noktanın merkezi parçanın köşe eğrisine oturur. Yuvarlakta da yumuşak köşede de havada kalmaz. |
+| **Tek başına** | Parça verilmezse yazının başında bir satır işareti gibi durur. |
+| **Sayı** | Yalnızca yetişkin ekranında yazılır. 9'dan fazlası "9+" olur, 0 ise nokta çizilmez. |
+| **Dokunma** | Nokta dokunuşu kesmez, dokunuş altındaki butona gider. |
+
+## Hareket
+
+Bu bileşen kıpırdamaz. Göz, ekrandaki asıl harekete kalır.
+
+## Metin
+
+- `label` neyin yeni olduğunu söyler: "New stamp".
+- Noktanın kendisini anlatmaz: "Notification" ya da "Red dot" yazılmaz.
+- Çocuğu acele ettirmez.
+
+| Kime | Yazın | Yazmayın |
+| --- | --- | --- |
+| Çocuk | *New stamp* | *Notification* |
+| Yetişkin | *New messages* | *Unread count* |
+
+## Erişilebilirlik
+
+**Ekran okuyucu şöyle okur:**
+
+> New stamp
+>
+> New messages: 12
+
+- Nokta odak almaz. Klavyeyle gelen kişi yalnızca butonun adını duyar.
+- Bu yüzden haber önemliyse butonun adına da yazılır: `label="Passport, new stamp"`.
+- Sayı "9+" yazılsa da ekran okuyucu tam sayıyı söyler.
+
+## Kod
+
+Olduğu gibi çalışır. Her derlemede denenir.
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="IndicatorExample.tsx" %}
+```tsx
+import { useState } from 'react';
+import { PassportIcon } from '@tofygo/icons';
+import { IconButton, Indicator, Stack, Text } from '@tofygo/react';
+
+export default function Example() {
+  const [fresh, setFresh] = useState(true);
+
+  return (
+    <Stack direction="horizontal" gap="sm">
+      <Indicator label="New stamp" visible={fresh}>
+        <IconButton icon={PassportIcon} label={fresh ? 'Passport, new stamp' : 'Passport'} variant="secondary" onPress={() => setFresh(false)} />
+      </Indicator>
+      <Text>{fresh ? 'Open your passport.' : 'You saw the new stamp.'}</Text>
+    </Stack>
+  );
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="IndicatorExample.tsx" %}
+```tsx
+import { useState } from 'react';
+import { PassportIcon } from '@tofygo/icons';
+import { IconButton, Indicator, Stack, Text } from '@tofygo/react-native';
+
+export default function Example() {
+  const [fresh, setFresh] = useState(true);
+
+  return (
+    <Stack direction="horizontal" gap="sm">
+      <Indicator label="New stamp" visible={fresh}>
+        <IconButton icon={PassportIcon} label={fresh ? 'Passport, new stamp' : 'Passport'} variant="secondary" onPress={() => setFresh(false)} />
+      </Indicator>
+      <Text>{fresh ? 'Open your passport.' : 'You saw the new stamp.'}</Text>
+    </Stack>
+  );
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
+
+## Prop'lar
+
+| Prop | Tip | Varsayılan | Ne yapar |
+| --- | --- | --- | --- |
+| `label` (zorunlu) | `string` |  | Noktanın anlamı: "New stamp". Ekran okuyucu söyler. |
+| `children` | `ReactNode` |  | Noktanın köşesinde durduğu parça. |
+| `count` | `number` |  | Sayı. 9'dan fazlası "9+" yazılır. Çocuk ekranında sayı kullanılmaz. |
+| `size` | `'sm' \| 'md'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
+| `visible` | `boolean` | `true` | Yeni bir şey yoksa `false`. Yer kaplamaya devam eder, sayfa kaymaz. |
+
+<details>
+
+<summary>Bütün bileşenlerde bulunan prop'lar</summary>
+
+| Prop | Tip | Varsayılan | Ne yapar |
+| --- | --- | --- | --- |
+| `testID` | `string` |  | Testte bileşeni bulmak için ad. Web'de `data-testid` olur. |
+| `className` | `string` |  | Ek sınıf. Bileşenin dışını düzenler: yer, genişlik. İçini değiştirmek için token kullanılır. Yalnızca React. |
+| `id` | `string` |  | Kök öğenin kimliği. Yalnızca React. |
+| `ref` | `Ref<HTMLSpanElement>` |  | Kök öğeye ulaşır: odak vermek, ölçmek. Yalnızca React. |
+| `style` | `StyleProp<ViewStyle>` |  | Dış kutunun yeri ve boyu: `flex`, `margin`, `alignSelf`. Renk ve köşe token'dan gelir, burada değiştirilmez. Yalnızca React Native. |
+| `ref` | `Ref<HostInstance>` |  | Kök öğeye ulaşır: odak vermek, ölçmek. Yalnızca React Native. |
+
+</details>
+
+## Token'lar
+
+Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `packages/tokens/tokens/component`.
+
+<details>
+
+<summary>Indicator okur: 11 bileşen token'ı</summary>
+
+| Token | Değer | Bağlı olduğu |
+| --- | --- | --- |
+| `indicator.count.md` | 24 px |  |
+| `indicator.count.sm` | 20 px |  |
+| `indicator.fill` | açık `#8350da`, koyu `#b596e9` | `fill.primary.default` |
+| `indicator.gap` | 2 px |  |
+| `indicator.padding` | 4 px |  |
+| `indicator.paper` | açık `#ffffff`, koyu `#2f1d52` | `surface.default` |
+| `indicator.radius` | 9999 px | `radius.full` |
+| `indicator.size.md` | 16 px |  |
+| `indicator.size.sm` | 12 px |  |
+| `indicator.text` | açık `#ffffff`, koyu `#3a2462` | `text.on-primary` |
+| `indicator.type` | Atkinson Hyperlegible Next 700, 15/1.2 | `type.control.xs` |
+
+</details>
+
+## Yakın bileşenler
+
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>Badge</strong></td><td>Bir şeyin durumunu ya da türünü bir iki kelimeyle söyleyen, dokunulmayan küçük etiket.</td><td><a href="badge.md">badge.md</a></td><td></td></tr><tr><td><strong>IconButton</strong></td><td>Yalnızca ikonu görünen buton; adı ekran okuyucuya söylenir.</td><td><a href="icon-button.md">icon-button.md</a></td><td></td></tr><tr><td><strong>Avatar</strong></td><td>Kişinin damga biçimindeki küçük işareti: baş harfi, şehir damgası ya da eşyası.</td><td><a href="avatar.md">avatar.md</a></td><td></td></tr><tr><td><strong>NavigationBar</strong></td><td>Uygulamanın ana sayfaları arasında geçiş yapan, ekranın altında duran menü.</td><td><a href="navigation-bar.md">navigation-bar.md</a></td><td></td></tr></tbody></table>

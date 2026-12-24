@@ -1,4 +1,4 @@
-import { useMessages, warnOnce, type LinkProps as CoreLinkProps } from '@tofygo/core';
+import { LinkTexts, useMessages, warnOnce, type LinkProps as CoreLinkProps } from '@tofygo/core';
 import { ExternalLinkIcon } from '@tofygo/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { useTofy } from '../TofyProvider/context.ts';
@@ -11,7 +11,7 @@ import type { WebProps } from '../internal/web-props.ts';
 export interface LinkProps extends CoreLinkProps, WebProps<HTMLAnchorElement> {}
 
 export function Link({ children, href, onPress, external = isOutside(href), standalone, accessibilityLabel, testID, className, id, ref }: LinkProps) {
-  const messages = useMessages();
+  const messages = useMessages(LinkTexts);
   const { audience } = useTofy();
   const { props } = usePress<HTMLAnchorElement>({ onPress, ref, id });
 
@@ -25,7 +25,7 @@ export function Link({ children, href, onPress, external = isOutside(href), stan
     );
   }
 
-  const note = external && `(${messages.Link.newTab})`;
+  const note = external && `(${messages.newTab})`;
   return (
     <a
       {...props}

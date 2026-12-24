@@ -1,0 +1,78 @@
+{
+  "$description": "NavigationBar: alttaki ana menü",
+  "navigation-bar": {
+    "height": {
+      "md": {
+        "$type": "dimension",
+        "$value": {
+          "value": 64,
+          "unit": "px"
+        }
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": {
+          "value": 80,
+          "unit": "px"
+        }
+      }
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{inner.sm}",
+      "$description": "Çubuğun üst ve alt payı"
+    },
+    "edge": {
+      "$type": "dimension",
+      "$value": "{inner.sm}",
+      "$description": "Çubuğun yan payı"
+    },
+    "narrow": {
+      "$type": "dimension",
+      "$value": {
+        "value": 320,
+        "unit": "px"
+      },
+      "$description": "En dar telefon: bu ende yan pay kalmaz, sekiz harfli kelimelerle beş öğe tek sıraya sığar"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{offset.touch}",
+      "$description": "İki öğe arası"
+    },
+    "item-padding": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0,
+        "unit": "px"
+      },
+      "$description": "Kelimenin yastığın yan kenarına payı: beş öğede kelime bütün eni kullanır"
+    },
+    "item-inset": {
+      "md": {
+        "$type": "dimension",
+        "$value": "{inner.sm}",
+        "$description": "Üstteki pay. İki satıra inen kelime ikonların hizasını bozmaz"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "{inner.md}"
+      }
+    },
+    "icon-gap": {
+      "$type": "dimension",
+      "$value": "{inner.xs}",
+      "$description": "İkon ile kelime arası"
+    },
+    "type": {
+      "md": {
+        "$type": "typography",
+        "$value": "{type.control.xs}"
+      },
+      "lg": {
+        "$type": "typography",
+        "$value": "{type.control.sm}"
+      }
+    }
+  }
+}

@@ -2,7 +2,7 @@ import { userEvent } from 'vitest/browser';
 import { listItemSizes } from '@tofygo/core';
 import { ListenIcon } from '@tofygo/icons';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { expectNoAxeProblems, render, touchSize } from '../../test/render.tsx';
+import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { Stack } from '../Stack/Stack.tsx';
 import { Text } from '../Text/Text.tsx';
 import { List, ListItem } from './ListItem.tsx';
@@ -132,9 +132,9 @@ describe('ListItem', () => {
     const rows = (
       <List>
         {listItemSizes.map((size) => (
-          <ListItem key={size} size={size} title="Go" icon={ListenIcon} testID={size} onPress={noop} />
+          <ListItem key={size} size={size} title="Go" icon={ListenIcon} testID={size} />
         ))}
-        <ListItem title="Go" icon={ListenIcon} testID="none" onPress={noop} />
+        <ListItem title="Go" icon={ListenIcon} testID="none" />
       </List>
     );
     const child = await render(rows);
@@ -144,16 +144,14 @@ describe('ListItem', () => {
     expect(heights(await render(rows, { audience: 'adult' }))).toEqual([40, 48, 56, 48]);
   });
 
-  it('dokunma alanı en az 48 px, iki satır arası 8 px', async () => {
+  it('basılan satır en az 48 px yüksek: aralıksız dizide de komşuya basılmaz', async () => {
     const { getByRole } = await render(
-      <List divided>
+      <List>
         <ListItem title="Language" size="sm" onPress={noop} />
         <ListItem title="Reminders" size="sm" onPress={noop} />
       </List>,
     );
-    const [first, second] = getByRole('button').elements();
-    expect(touchSize(first!).height).toBeGreaterThanOrEqual(48);
-    expect(second!.getBoundingClientRect().top - first!.getBoundingClientRect().bottom).toBe(8);
+    for (const row of getByRole('button').elements()) expect(row.getBoundingClientRect().height).toBe(48);
   });
 
   it('satırın yazısı kabın öbür içeriğiyle aynı hizadadır', async () => {

@@ -5,7 +5,9 @@ import type { CommonProps, ImageSource } from './shared.ts';
 export interface MatchPairItem extends MatchItem {
   /** Yazı. Çizimli parçada da ekran okuyucu bunu söyler. */
   text: string;
+  /** TofyGo’nun kelime çizimi. */
   word?: WordName | undefined;
+  /** Kendi görseliniz. */
   source?: ImageSource | undefined;
 }
 
@@ -15,7 +17,10 @@ export interface MatchPairProps extends CommonProps {
   label: string;
   /** Üç ile altı parça. */
   left: readonly MatchPairItem[];
+  /** Sağ sütundaki parçalar. Sırası soldakinden farklı verilir. */
   right: readonly MatchPairItem[];
+  /** Bir çift tutunca kimliğiyle çalışır. */
   onMatch?: ((pairId: string) => void) | undefined;
+  /** Bütün çiftler bitince deneme sayısıyla çalışır. */
   onDone?: ((attempts: number) => void) | undefined;
 }

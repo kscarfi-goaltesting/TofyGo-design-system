@@ -1,0 +1,330 @@
+---
+description: "Yalnızca ikonu görünen buton; adı ekran okuyucuya söylenir."
+icon: hand-pointer
+tone: street-light
+keywords:
+  - "IconButton"
+  - "Eylem"
+  - "Çocuk"
+  - "Yetişkin"
+uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
+---
+
+# IconButton
+
+| Grup | Platform | Kitle |
+| --- | --- | --- |
+| [Eylem](grup-eylem.md) | React ve React Native | Çocuk ve Yetişkin |
+
+## Canlı örnek
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/iframe.html?id=icon-button--default&viewMode=story&example=1" %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/native/iframe.html?id=icon-button--default&viewMode=story&example=1" %}
+
+{% endtab %}
+
+{% endtabs %}
+
+[Storybook'ta 7 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/icon-button--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+
+## Ne zaman kullanılır
+
+{% columns %}
+{% column width="50%" %}
+
+### Kullanın
+
+- Yer darsa ve ikonu herkes biliyorsa: kapat, geri, dinle.
+- Aynı iş her satırda tekrar ediyorsa: dinle, sil.
+- Açılıp kapanan küçük bir seçim için: kelimeyi işaretle.
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+### Başkasını seçin
+
+- İkonun anlamı tek başına belli değilse: [Button](button.md)
+- Ekranın ana işiyse: [Button](button.md)
+- Bir ses çalacaksa: [AudioButton](audio-button.md)
+- Birden çok işi açacaksa: [DropdownMenu](dropdown-menu.md)
+
+{% endcolumn %}
+{% endcolumns %}
+
+## Yap ve yapma
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/icon-button/known-icons-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/icon-button/known-icons-yap.webp" alt="Yap: Dinle ikonu: ses çıkaran her yerde aynı."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Dinle ikonu: ses çıkaran her yerde aynı.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/icon-button/known-icons-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/icon-button/known-icons-yapma.webp" alt="Yapma: Anlamı belirsiz ikon, yazısı yok."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Anlamı belirsiz ikon, yazısı yok.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Çocuk ikonu bilmiyorsa basmaz ya da deneyerek öğrenir. İkisi de yavaşlatır.
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/icon-button/name-the-thing-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/icon-button/name-the-thing-yap.webp" alt="Yap: Adı &quot;Listen to apple&quot;."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Adı "Listen to apple".
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/icon-button/name-the-thing-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/icon-button/name-the-thing-yapma.webp" alt="Yapma: Adı &quot;button&quot; ya da &quot;icon&quot;."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Adı "button" ya da "icon".
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Ekran okuyucu yalnızca adı söyler. Listede üç "Listen" birbirinden ayrılmaz.
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/icon-button/shape-shows-state-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/icon-button/shape-shows-state-yap.webp" alt="Yap: Seçilince ikon da değişiyor."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Seçilince ikon da değişiyor.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/icon-button/shape-shows-state-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/icon-button/shape-shows-state-yapma.webp" alt="Yapma: Seçilince yalnızca renk değişiyor."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Seçilince yalnızca renk değişiyor.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Rengi ayırt edemeyen biri seçili olanı göremez.
+
+## Parçaları
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/icon-button/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/icon-button/parcalar.webp" alt="IconButton bileşeninin numaralı parçaları: 1 Zemin, 2 İkon"></picture></figure>
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+1. **Zemin.** Kare ya da tam yuvarlak. Boyu, aynı boydaki butonla aynıdır.
+2. **İkon.** Tek ikon. Basınca kendi hareketini bir kez oynar.
+
+{% endcolumn %}
+{% endcolumns %}
+
+## Davranış
+
+| Durum | Ne olur |
+| --- | --- |
+| **Dokunma alanı** | Görünen boy 32 px bile olsa dokunma alanı 48 × 48 px’tir. |
+| **İş sürerken** | `loading` ikonun yerine dört parmağı koyar. Buton küçülmez, ikinci dokunuş sayılmaz. |
+| **Kapalıyken** | Klavyeyle gelinir ama basılmaz. Nedeni yakınında yazar. |
+| **Boy** | Verilmezse kitle belirler: çocukta 56 px, yetişkinde 48 px. 32 px yalnızca yetişkin ekranındadır. |
+
+## Hareket
+
+| Ne zaman | Ne olur | Token'lar |
+| --- | --- | --- |
+| **Basınca** | Buton 2 px iner, ikon kendi hareketini bir kez oynar. | `motion.press-in` `motion.icon` |
+| **Bırakınca** | Yerine döner, zemin yavaşça açılır. | `motion.press-out` `motion.trace` |
+| **`playing` sürerken** | İkonun hareketi tekrar eder: ses çalarken dalga. | `motion.icon` |
+
+## Metin
+
+- `label` fiille başlar ve neyle ilgili olduğunu söyler.
+- Seçim butonunda ad değişmez, durumu okuyucu söyler.
+
+| Kime | Yazın | Yazmayın |
+| --- | --- | --- |
+| Çocuk | *Listen to apple* | *Sound icon* |
+| Yetişkin | *Deniz için rapor aç* | *Ok ikonu* |
+
+## Erişilebilirlik
+
+**Ekran okuyucu şöyle okur:**
+
+> Listen to apple, button
+>
+> Save this word, toggle button, pressed
+
+| Tuş | Ne yapar |
+| --- | --- |
+| <kbd>Tab</kbd> | Butona gelir, odak halkası görünür. |
+| <kbd>Enter</kbd> <kbd>Boşluk</kbd> | Basar. |
+
+- `label` zorunludur, tip onu ister.
+- Fareyle gelen yetişkine adı göstermek için `Tooltip` ile sar.
+
+## Kod
+
+Olduğu gibi çalışır. Her derlemede denenir.
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="IconButtonExample.tsx" %}
+```tsx
+import { useState } from 'react';
+import { BookBookmarkIcon, BookmarkIcon } from '@tofygo/icons';
+import { Card, IconButton, Stack, Text } from '@tofygo/react';
+
+export default function Example() {
+  const [saved, setSaved] = useState(false);
+  return (
+    <Card>
+      <Stack direction="horizontal" justify="between">
+        <Text size="word">umbrella</Text>
+        <IconButton icon={BookmarkIcon} selectedIcon={BookBookmarkIcon} label="Save umbrella" selected={saved} onPress={() => setSaved(!saved)} />
+      </Stack>
+    </Card>
+  );
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="IconButtonExample.tsx" %}
+```tsx
+import { useState } from 'react';
+import { BookBookmarkIcon, BookmarkIcon } from '@tofygo/icons';
+import { Card, IconButton, Stack, Text } from '@tofygo/react-native';
+
+export default function Example() {
+  const [saved, setSaved] = useState(false);
+  return (
+    <Card>
+      <Stack direction="horizontal" justify="between">
+        <Text size="word">umbrella</Text>
+        <IconButton icon={BookmarkIcon} selectedIcon={BookBookmarkIcon} label="Save umbrella" selected={saved} onPress={() => setSaved(!saved)} />
+      </Stack>
+    </Card>
+  );
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
+
+## Prop'lar
+
+| Prop | Tip | Varsayılan | Ne yapar |
+| --- | --- | --- | --- |
+| `icon` (zorunlu) | `IconData` |  | `@tofygo/icons` içinden bir ikon: `icon={ListenIcon}`. |
+| `label` (zorunlu) | `string` |  | Butonun adı. Görünmez, ekran okuyucu ve sesle kullanım için zorunludur. |
+| `onPress` | `() => void` |  | Basılınca çalışır. |
+| `variant` | `'primary' \| 'secondary' \| 'quiet' \| 'accent' \| 'critical'` | `'quiet'` | Görünüşü. Çocuk ekranında yazısız ikon yalnızca kapat, geri ve dinle için kullanılır. |
+| `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `child 'lg', adult 'md'` | Yükseklik ve genişlik: 32, 40, 48, 56, 64 px. Dokunma alanı her boyda en az 48 px'tir. |
+| `round` | `boolean` |  | Köşe yerine tam yuvarlak. |
+| `selected` | `boolean` |  | Verilirse buton açılıp kapanan bir seçim olur. |
+| `selectedIcon` | `IconData` |  | Seçiliyken görünen ikon. Seçim yalnızca renkle anlatılmaz. |
+| `playing` | `boolean` |  | Sürerken ikonun kendi hareketi döner. |
+| `loading` | `boolean` |  | İş sürerken `true`. İkonun yerinde bekleme işareti durur, buton basılmaz. |
+| `sound` | `'tap' \| 'back'` |  | Dokununca çalan efekt. Bir önceki ekrana dönen butonda `back`. |
+| `disabled` | `boolean` |  | Şimdilik kullanılamaz. Nedeni yakınında yazılır. |
+| `type` | `'button' \| 'submit' \| 'reset'` |  | Formu gönderen buton için `submit`. Yalnızca React. |
+
+<details>
+
+<summary>Bütün bileşenlerde bulunan prop'lar</summary>
+
+| Prop | Tip | Varsayılan | Ne yapar |
+| --- | --- | --- | --- |
+| `testID` | `string` |  | Testte bileşeni bulmak için ad. Web'de `data-testid` olur. |
+| `className` | `string` |  | Ek sınıf. Bileşenin dışını düzenler: yer, genişlik. İçini değiştirmek için token kullanılır. Yalnızca React. |
+| `id` | `string` |  | Kök öğenin kimliği. Yalnızca React. |
+| `ref` | `Ref<HTMLButtonElement>` |  | Kök öğeye ulaşır: odak vermek, ölçmek. Yalnızca React. |
+| `style` | `StyleProp<ViewStyle>` |  | Dış kutunun yeri ve boyu: `flex`, `margin`, `alignSelf`. Renk ve köşe token'dan gelir, burada değiştirilmez. Yalnızca React Native. |
+| `ref` | `Ref<HostInstance>` |  | Kök öğeye ulaşır: odak vermek, ölçmek. Yalnızca React Native. |
+
+</details>
+
+## Token'lar
+
+Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `packages/tokens/tokens/component`.
+
+<details>
+
+<summary>IconButton okur: 26 bileşen token'ı</summary>
+
+| Token | Değer | Bağlı olduğu |
+| --- | --- | --- |
+| `button.accent.fill` | `#ffd966` | `fill.accent.default` |
+| `button.accent.pressed` | `#f5c94a` | `fill.accent.pressed` |
+| `button.accent.text` | `#3a2462` | `text.on-accent` |
+| `button.critical.fill` | açık `#3a2462`, koyu `#f7f5ff` | `fill.critical.default` |
+| `button.critical.pressed` | açık `#241640`, koyu `#d7cbf7` | `fill.critical.pressed` |
+| `button.critical.text` | açık `#ffffff`, koyu `#3a2462` | `text.on-critical` |
+| `button.disabled.fill` | açık `#efe8fb`, koyu `#3a2462` | `fill.disabled` |
+| `button.height.default` | çocuk 56 px, yetişkin 48 px | `button.height.lg` |
+| `button.height.lg` | 56 px | `size.control.lg` |
+| `button.height.md` | 48 px | `size.control.md` |
+| `button.height.sm` | 40 px | `size.control.sm` |
+| `button.height.xl` | 64 px | `size.control.xl` |
+| `button.height.xs` | 32 px | `size.control.xs` |
+| `button.primary.fill` | açık `#8350da`, koyu `#b596e9` | `fill.primary.default` |
+| `button.primary.pressed` | açık `#7345c4`, koyu `#a98ae0` | `fill.primary.pressed` |
+| `button.primary.text` | açık `#ffffff`, koyu `#3a2462` | `text.on-primary` |
+| `button.quiet.pressed` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
+| `button.radius.default` | çocuk 20 px, yetişkin 16 px | `button.radius.lg` |
+| `button.radius.lg` | 20 px | `radius.control.lg` |
+| `button.radius.md` | 16 px | `radius.control.md` |
+| `button.radius.sm` | 14 px | `radius.control.sm` |
+| `button.radius.xl` | 24 px | `radius.control.xl` |
+| `button.radius.xs` | 12 px | `radius.control.xs` |
+| `button.secondary.fill` | açık `#e3ddfc`, koyu `#5b4386` | `fill.secondary.default` |
+| `button.secondary.pressed` | açık `#d7cbf7`, koyu `#6b529b` | `fill.secondary.pressed` |
+| `button.secondary.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-secondary` |
+
+</details>
+
+Doğrudan okuduğu anlamsal değerler: `icon.default` `icon.disabled` `icon.primary` `line-width.control` `radius.full`
+
+## Yakın bileşenler
+
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>Button</strong></td><td>Dokununca bir iş yapar: sonraki soruya geçer, kaydeder, dinletir.</td><td><a href="button.md">button.md</a></td><td></td></tr><tr><td><strong>AudioButton</strong></td><td>Bir kelimeyi ya da cümleyi çalan büyük buton.</td><td><a href="audio-button.md">audio-button.md</a></td><td></td></tr><tr><td><strong>Tooltip</strong></td><td>Bir butona bağlı, bir cümlelik açıklama.</td><td><a href="tooltip.md">tooltip.md</a></td><td></td></tr><tr><td><strong>DropdownMenu</strong></td><td>Bir butondan açılan işler listesi.</td><td><a href="dropdown-menu.md">dropdown-menu.md</a></td><td></td></tr></tbody></table>

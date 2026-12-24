@@ -1,0 +1,154 @@
+{
+  "$description": "Table: geniş kapta satırlar, dar kapta kartlar",
+  "table": {
+    "narrow": {
+      "$type": "dimension",
+      "$value": "{breakpoint.md}",
+      "$description": "Bundan dar kapta satırlar karta döner"
+    },
+    "row": {
+      "$type": "dimension",
+      "$description": "Satırın en az yüksekliği",
+      "xs": {
+        "$value": {
+          "value": 40,
+          "unit": "px"
+        }
+      },
+      "sm": {
+        "$value": {
+          "value": 48,
+          "unit": "px"
+        }
+      },
+      "md": {
+        "$value": {
+          "value": 56,
+          "unit": "px"
+        }
+      }
+    },
+    "type": {
+      "$type": "typography",
+      "xs": {
+        "$value": "{type.helper}"
+      },
+      "sm": {
+        "$value": "{type.field.sm}"
+      },
+      "md": {
+        "$value": "{type.field.md}"
+      }
+    },
+    "strong": {
+      "$type": "typography",
+      "$description": "Satırın adı olan sütun",
+      "xs": {
+        "$value": "{type.control.xs}"
+      },
+      "sm": {
+        "$value": "{type.control.sm}"
+      },
+      "md": {
+        "$value": "{type.control.md}"
+      }
+    },
+    "header": {
+      "$type": "typography",
+      "$value": "{type.helper-strong}"
+    },
+    "caption": {
+      "$type": "typography",
+      "$value": "{type.label}"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}"
+    },
+    "cell-gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "İki sütunun yazıları arası"
+    },
+    "cell-block": {
+      "$type": "dimension",
+      "$description": "Hücrenin üst ve alt payı. 32 px’lik bir parça, örneğin Badge, satırı uzatmadan sığar",
+      "xs": {
+        "$value": {
+          "value": 4,
+          "unit": "px"
+        }
+      },
+      "sm": {
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        }
+      },
+      "md": {
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        }
+      }
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{space.sm}"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.card}"
+    },
+    "select": {
+      "$type": "dimension",
+      "$value": "{size.touch}",
+      "$description": "Seçme kutusunun sütunu"
+    },
+    "sort-gap": {
+      "$type": "dimension",
+      "$value": "{inner.xs}"
+    },
+    "sort-radius": {
+      "$type": "dimension",
+      "$value": "{radius.control.xs}"
+    },
+    "sort-pad": {
+      "$type": "dimension",
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "$description": "Başlık butonunun iki yana taşan basılı zemini"
+    },
+    "card-gap": {
+      "$type": "dimension",
+      "$value": "{space.xs}"
+    },
+    "$type": "color",
+    "fill": {
+      "$value": "{surface.default}"
+    },
+    "divider": {
+      "$value": "{border.divider}"
+    },
+    "selected": {
+      "$value": "{surface.selected}"
+    },
+    "selected-border": {
+      "$value": "{border.selected}"
+    },
+    "text": {
+      "$value": "{text.default}"
+    },
+    "soft": {
+      "$value": "{text.soft}"
+    },
+    "sorted": {
+      "$value": "{icon.primary}"
+    },
+    "pressed": {
+      "$value": "{fill.neutral.default}"
+    }
+  }
+}

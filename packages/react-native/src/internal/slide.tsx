@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { StyleSheet, type LayoutChangeEvent, type LayoutRectangle } from 'react-native';
+import { useRef, useState } from 'react';
+import { Platform, StyleSheet, type LayoutChangeEvent, type LayoutRectangle } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { useReducedMotion, useTokens } from '../TofyProvider/context.ts';
 import { animate, fade, transition } from './motion.ts';
@@ -15,6 +15,16 @@ interface Place {
 export interface SlideState extends Place {
   /** Her öğenin dış kutusuna: `<View onLayout={slide.measure(option.value)}>`. Kutu, zeminin durduğu kabın doğrudan çocuğudur. */
   measure: (id: string) => (event: LayoutChangeEvent) => void;
+  /** Öğeler birden çok satıra mı bölündü? */
+  wraps: boolean;
+}
+
+/** Tarayıcı önizlemesindeki öğe. */
+interface WebNode {
+  offsetLeft: number;
+  offsetTop: number;
+  offsetWidth: number;
+  offsetHeight: number;
 }
 
 const same = (a: LayoutRectangle | undefined, b: LayoutRectangle) => a !== undefined && a.x === b.x && a.y === b.y && a.width === b.width && a.height === b.height;
@@ -23,17 +33,30 @@ const same = (a: LayoutRectangle | undefined, b: LayoutRectangle) => a !== undef
 export function useSlide(at: string | undefined): SlideState {
   const [boxes, setBoxes] = useState<Boxes>({});
   const [place, setPlace] = useState<Place>({ at, box: undefined, moving: false });
+  const nodes = useRef(new Map<string, WebNode>());
   const box = at === undefined ? undefined : boxes[at];
   let now = place;
   if (place.at !== at || place.box !== box) {
     now = { at, box, moving: place.at !== at && place.box !== undefined && box !== undefined };
     setPlace(now);
   }
+  const rows = Object.values(boxes).map(({ y }) => y);
   return {
     ...now,
+    wraps: rows.some((row) => row !== rows[0]),
     measure: (id) => (event) => {
       const { layout } = event.nativeEvent;
-      setBoxes((known) => (same(known[id], layout) ? known : { ...known, [id]: layout }));
+      const { target } = event.nativeEvent as { target?: unknown };
+      const found: [string, LayoutRectangle][] = [[id, layout]];
+      // Tarayıcı yalnızca eni değişen öğeyi bildirir. Komşusu genişleyince yeri kayan öğe susar; hepsi birlikte yeniden okunur.
+      if (Platform.OS === 'web' && target) {
+        nodes.current.set(id, target as WebNode);
+        found.splice(0, 1, ...[...nodes.current].map(([key, node]): [string, LayoutRectangle] => [key, { x: node.offsetLeft, y: node.offsetTop, width: node.offsetWidth, height: node.offsetHeight }]));
+      }
+      setBoxes((known) => {
+        const moved = found.filter(([key, box]) => !same(known[key], box));
+        return moved.length > 0 ? { ...known, ...Object.fromEntries(moved) } : known;
+      });
     },
   };
 }
@@ -70,8 +93,9 @@ export function Slide({ slide: { at, box, moving }, fill, border = 'transparent'
     // Azaltılmış harekette kaymaz; `key` ile yeniden doğar ve yeni yerinde belirir.
     <Animated.View key={reduced ? at : undefined} style={[styles.layer, reduced && moving && animate([fade, t.motion.reduced])]} aria-hidden>
       <Animated.View style={[part, { width: radius, borderLeftWidth: line, borderTopLeftRadius: radius, borderBottomLeftRadius: radius, transform: [{ translateX: x }, down] }, motion]} />
-      <Animated.View style={[part, styles.body, { width: unit, transform: [{ translateX: x + radius - overlap }, down, { scaleX: (width - 2 * (radius - overlap)) / unit }] }, motion]} />
       <Animated.View style={[part, { width: radius, borderRightWidth: line, borderTopRightRadius: radius, borderBottomRightRadius: radius, transform: [{ translateX: x + width - radius }, down] }, motion]} />
+      {/* Gövde uçların üstündedir: Android yuvarlak ucun düz kenarına da kıl kadar ince bir kenarlık çizer. */}
+      <Animated.View style={[part, styles.body, { width: unit, transform: [{ translateX: x + radius - overlap }, down, { scaleX: (width - 2 * (radius - overlap)) / unit }] }, motion]} />
     </Animated.View>
   );
 }

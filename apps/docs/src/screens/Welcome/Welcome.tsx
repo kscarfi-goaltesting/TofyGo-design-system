@@ -1,0 +1,111 @@
+import { useState, type ReactNode } from 'react';
+import { Button, Card, Grid, Heading, SafeAreaScreen, ScreenTransition, Stack, Stamp, Text, TofyStage, useAtLeast, type ButtonProps, type CityName } from '@tofygo/ui';
+
+const cities: { id: CityName; name: string }[] = [
+  { id: 'istanbul', name: 'Istanbul' },
+  { id: 'london', name: 'London' },
+  { id: 'new-york', name: 'New York' },
+  { id: 'tokyo', name: 'Tokyo' },
+];
+
+export interface WelcomeProps {
+  /** İlk damga basıldıktan sonra. Pasaport ekranı açılır. */
+  onDone: (city: CityName) => void;
+}
+
+/** İlk iki dakika: tanış, şehrini seç, ilk damganı bas. Form ve hesap sorulmaz. */
+export function Welcome({ onDone }: WelcomeProps) {
+  const [step, setStep] = useState<'hello' | 'where' | 'stamp'>('hello');
+  const [city, setCity] = useState(cities[0]!);
+  const [stamped, setStamped] = useState(false);
+  const wide = useAtLeast('lg');
+  // Kısa ekranda damga ve Tofy küçülür: ana buton kaydırmadan görünür.
+  const tall = useAtLeast(wide ? 'md' : 'lg', 'height');
+
+  return (
+    <ScreenTransition screenKey={step}>
+      {step === 'hello' && (
+        <Scene tone="dusk" title="Hi! I’m Tofy." text="This is your passport." action={{ children: 'Open it', onPress: () => setStep('where') }}>
+          {/* Önce el sallar, sonra pasaportu uzatır. */}
+          <TofyStage motion="hello" pose="passport" size="xl" />
+        </Scene>
+      )}
+      {step === 'where' && (
+        <SafeAreaScreen paw="bottom-right" scroll>
+          <Stack grow justify={wide ? 'center' : 'start'} gap="lg">
+            <Heading level={1} size="display">
+              Where first?
+            </Heading>
+            <Grid itemWidth="xs" maxColumns={4} gap="sm">
+              {cities.map((next) => (
+                <Card
+                  key={next.id}
+                  accessibilityLabel={next.name}
+                  onPress={() => {
+                    setCity(next);
+                    setStep('stamp');
+                  }}
+                >
+                  <Stack align="center">
+                    <Stamp city={next.id} decorative />
+                    <Heading level={2} size="card">
+                      {next.name}
+                    </Heading>
+                  </Stack>
+                </Card>
+              ))}
+            </Grid>
+          </Stack>
+        </SafeAreaScreen>
+      )}
+      {step === 'stamp' && (
+        <Scene
+          tone="night"
+          title={stamped ? `${city.name} is in your passport.` : 'Press your first stamp!'}
+          action={stamped ? { children: 'Open passport', onPress: () => onDone(city.id) } : { children: 'Press', variant: 'accent', onPress: () => setStamped(true) }}
+        >
+          <Stamp city={city.id} size={tall ? 'xl' : 'lg'} state={stamped ? 'stamped' : 'empty'} animated={stamped} />
+          {/* Damga oturur, sonra Tofy zıplar. */}
+          <TofyStage motion={stamped ? 'jump' : 'breathe'} delay={stamped ? 900 : 0} size={tall ? 'lg' : 'md'} alt="" />
+        </Scene>
+      )}
+    </ScreenTransition>
+  );
+}
+
+/** Tek renk ekran: söz üstte, Tofy dev pati izinin üstünde, tek buton altta. Geniş ekranda söz ile buton solda durur, yatay telefonda çizimler yan yana gelir. */
+function Scene({ tone, title, text, action, children }: { tone: 'dusk' | 'night'; title: string; text?: string; action: ButtonProps; children: ReactNode }) {
+  const wide = useAtLeast('lg');
+  const tall = useAtLeast('md', 'height');
+  const words = (
+    <Stack gap="xs">
+      <Heading level={1} size="display">
+        {title}
+      </Heading>
+      {text && <Text size="question">{text}</Text>}
+    </Stack>
+  );
+  return (
+    <SafeAreaScreen tone={tone} paw="bottom-right" width="wide" scroll>
+      {wide ? (
+        <Stack direction="horizontal" align="center" gap="xl" padding={tall ? 'xl' : 'none'} grow>
+          <Stack align="start" gap="lg" grow>
+            {words}
+            <Button {...action} />
+          </Stack>
+          <Stack direction={tall ? 'vertical' : 'horizontal'} align="center" justify="center" grow>
+            {children}
+          </Stack>
+        </Stack>
+      ) : (
+        <Stack gap="md" grow>
+          {words}
+          <Stack align="center" justify="end" grow>
+            {children}
+          </Stack>
+          <Button {...action} fullWidth />
+        </Stack>
+      )}
+    </SafeAreaScreen>
+  );
+}

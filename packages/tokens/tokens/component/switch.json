@@ -1,0 +1,121 @@
+{
+  "$description": "Switch: hemen uygulanan açma ve kapama. Satır choice.json içindedir",
+  "switch": {
+    "width": {
+      "$type": "dimension",
+      "sm": {
+        "$value": {
+          "value": 40,
+          "unit": "px"
+        }
+      },
+      "md": {
+        "$value": {
+          "value": 48,
+          "unit": "px"
+        }
+      },
+      "lg": {
+        "$value": {
+          "value": 56,
+          "unit": "px"
+        }
+      }
+    },
+    "height": {
+      "$type": "dimension",
+      "sm": {
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        }
+      },
+      "md": {
+        "$value": {
+          "value": 28,
+          "unit": "px"
+        }
+      },
+      "lg": {
+        "$value": {
+          "value": 32,
+          "unit": "px"
+        }
+      }
+    },
+    "knob": {
+      "$type": "dimension",
+      "sm": {
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        }
+      },
+      "md": {
+        "$value": {
+          "value": 20,
+          "unit": "px"
+        }
+      },
+      "lg": {
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        }
+      }
+    },
+    "mark-scale": {
+      "$type": "number",
+      "$description": "Topuzun içindeki onay. Topuzun üçte ikisini kaplar",
+      "sm": {
+        "$value": 0.5
+      },
+      "md": {
+        "$value": 0.58
+      },
+      "lg": {
+        "$value": 0.66
+      }
+    },
+    "track": {
+      "$type": "color",
+      "on": {
+        "$value": "{fill.primary.default}"
+      },
+      "off": {
+        "$value": "{surface.raised}"
+      },
+      "disabled": {
+        "$value": "{fill.disabled}"
+      }
+    },
+    "border": {
+      "$type": "color",
+      "default": {
+        "$value": "{border.control}"
+      },
+      "hover": {
+        "$value": "{border.control-hover}"
+      },
+      "disabled": {
+        "$value": "{border.disabled}"
+      }
+    },
+    "knob-fill": {
+      "$type": "color",
+      "on": {
+        "$value": "{text.on-primary}"
+      },
+      "off": {
+        "$value": "{border.control}"
+      },
+      "disabled": {
+        "$value": "{text.disabled}"
+      }
+    },
+    "mark": {
+      "$type": "color",
+      "$value": "{fill.primary.default}"
+    }
+  }
+}

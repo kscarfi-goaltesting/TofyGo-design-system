@@ -1,0 +1,251 @@
+# TofyGo Design System
+
+> The design system of TofyGo, a free English app for children aged 8 and up. 120 components with the same names and props for React and React Native, 289 semantic design tokens, 225 icons and 16 motions of Tofy the bear.
+
+The book is written in Turkish; code, props, tokens and child-facing copy are English. Every page below is raw Markdown.
+
+Rules to know before writing anything:
+
+- Colors, sizes, durations and fonts come only from tokens. No shadows, gradients, blur or red.
+- One primary button on a screen, at the bottom.
+- After a miss: "Not yet. Listen once more." Then a hint, then the answer. No lives, countdown, lost streak or ranking.
+- A sentence for a child has at most 8 words.
+
+## Start here
+
+- [AGENTS.md](https://kscarfi-goaltesting.github.io/TofyGo-design-system/AGENTS.md): how to build an app with the system, which component to use, what is never allowed, how to check
+- [DESIGN.md](https://kscarfi-goaltesting.github.io/TofyGo-design-system/DESIGN.md): the visual language with every value in light and dark
+- [llms-full.txt](https://kscarfi-goaltesting.github.io/TofyGo-design-system/llms-full.txt): everything in one file, with props and examples
+- [Storybook](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/): every component live, for web
+- [React Native preview](https://kscarfi-goaltesting.github.io/TofyGo-design-system/native/): the React Native components in the browser
+
+## Components: Text and layout
+
+- [Heading](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/heading.md): The name of a screen, a section or a card.
+- [Text](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/text.md): Every piece of text that is not a heading: question, body, label, helper and the word being taught.
+- [Icon](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/icon.md): A small drawing for an action, an object or a state.
+- [Stack](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/stack.md): Puts parts in a column or a row with the same gaps.
+- [Card](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/card.md): Groups related information in one box; the whole card can be pressable.
+- [Divider](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/divider.md): A thin line between two groups in the same box.
+- [Image](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/image.md): A picture that keeps its place while loading and says what it is if it fails.
+- [Avatar](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/avatar.md): A small stamp-shaped mark for a person: initial, city stamp or object.
+- [AvatarGroup](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/avatar-group.md): Shows a class or a family as marks side by side and writes the rest as a number. Adult screens only.
+- [Badge](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/badge.md): A small label, not pressable, that names a state or a type in one or two words.
+- [Indicator](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/indicator.md): A small dot on a corner that says there is something new.
+- [Grid](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/grid.md): Puts equal parts in one or more columns, by the width of the container.
+- [AspectRatio](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/aspect-ratio.md): An empty frame that keeps its content at a fixed ratio.
+- [ScrollArea](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/scroll-area.md): Scrolls long content inside one part of the screen and shows that there is more.
+- [SplitView](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/split-view.md): A list of records on the left, the details of the chosen one on the right. Adult screens only.
+- [VisuallyHidden](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/visually-hidden.md): Text that only the screen reader reads.
+- [SafeAreaScreen](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/safe-area-screen.md): The outermost container of a screen: surface color, safe area, side padding and the part fixed at the bottom.
+- [Surface](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/surface.md): The large one-color brand surface with a giant paw print at one corner.
+- [Logo](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/logo.md): The TofyGo logo. Its shape comes from the brand file, its color from the surface.
+
+## Components: Actions
+
+- [Button](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/button.md): Does something when pressed: goes to the next question, saves, starts.
+- [IconButton](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/icon-button.md): A button that shows only an icon; the screen reader says its name.
+- [Link](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/link.md): Goes to another page or document.
+- [Chip](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/chip.md): A round option of one or two words: a filter, a topic or a removable label.
+- [Toolbar](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/toolbar.md): Icon actions that work on the same content. Adult screens only.
+- [SwipeActions](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/swipe-actions.md): Up to two actions behind a row, shown by swiping. React Native only. Adult screens only.
+- [PullToRefresh](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/pull-to-refresh.md): Refreshes a list by pulling it down or pressing a button. React Native only. Adult screens only.
+
+## Components: Forms
+
+- [TextField](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/text-field.md): A field for short text, with its label, help and result kept together.
+- [Textarea](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/textarea.md): Takes a few sentences and grows with the text.
+- [SearchField](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/search-field.md): Searches a list by name or word; results come while typing.
+- [NumberInput](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/number-input.md): A field where an adult types a number or changes it with two buttons. Adult screens only.
+- [Checkbox](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/checkbox.md): Asks one yes or no question that applies when the form is saved.
+- [CheckboxGroup](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/checkbox-group.md): Boxes for a question that can have more than one answer.
+- [RadioGroup](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/radio-group.md): Lets the person choose exactly one of a few options.
+- [Switch](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/switch.md): Turns a setting on or off right away.
+- [Slider](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/slider.md): Picks an approximate value from a range by sliding.
+- [SegmentedControl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/segmented-control.md): One row that shows two to five options side by side and picks one.
+- [Select](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/select.md): One choice from a list that opens when pressed.
+- [Combobox](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/combobox.md): A choice from a long list by typing. Adult screens only.
+- [Calendar](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/calendar.md): Shows the days of a month and picks one. Adult screens only.
+- [DatePicker](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/date-picker.md): A day in a form: typed, or picked from a calendar. Adult screens only.
+- [Fieldset](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/fieldset.md): Groups related fields under one title and can turn all of them off together.
+- [FileUpload](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/file-upload.md): The place where an adult gives a file: chosen or dropped, one row per file. Adult screens only.
+- [PasswordField](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/password-field.md): Hides the password while it is typed and shows it when asked. Adult screens only.
+- [PinInput](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/pin-input.md): One field that shows a short code character by character.
+- [TimePicker](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/time-picker.md): A time of day: typed, or picked from a list. Adult screens only.
+- [TagInput](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/tag-input.md): Short labels added by typing. Adult screens only.
+- [RangeSlider](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/range-slider.md): Picks both ends of a range on one track. Adult screens only.
+- [LanguageSwitch](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/language-switch.md): Changes the language of the interface. Adult screens only.
+- [ThemeSwitch](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/theme-switch.md): Light, dark or the setting of the device; lives in the settings of the adult. Adult screens only.
+- [KeyboardAwareForm](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/keyboard-aware-form.md): A form container that keeps the focused field and the main button visible above the keyboard. React Native only.
+- [NumberPad](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/number-pad.md): Types a number with large keys and does not open the keyboard of the phone.
+
+## Components: Navigation
+
+- [NavigationBar](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/navigation-bar.md): The menu at the bottom of the screen, between the main pages of the app.
+- [PageHeader](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/page-header.md): The name of the screen, a back button and at most one side action.
+- [Tabs](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/tabs.md): Moves between parts of the same screen.
+- [Breadcrumbs](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/breadcrumbs.md): The path of the current page on an adult screen. Adult screens only.
+- [Pagination](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/pagination.md): Splits a long list into pages. Adult screens only.
+- [Stepper](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/stepper.md): Shows the steps of a short setup, where you are and what is left.
+- [SkipLink](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/skip-link.md): Takes a keyboard user past the menu to the content. React only.
+- [SideNavigation](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/side-navigation.md): The menu on the left side of tablet and desktop, between main pages.
+- [ActionBar](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/action-bar.md): The one main action at the bottom of the screen; stays in place while content scrolls.
+
+## Components: Overlays and messages
+
+- [Dialog](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/dialog.md): A window in front of the screen that asks for a decision or a short task.
+- [Sheet](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/sheet.md): A panel that comes from the bottom and closes when pulled down.
+- [Popover](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/popover.md): A small information panel next to a button that does not cover the screen.
+- [DropdownMenu](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/dropdown-menu.md): A list of actions that opens from a button. Adult screens only.
+- [Tooltip](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/tooltip.md): A one-sentence explanation tied to a button.
+- [Toast](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/toast.md): A short message that something is done; it leaves by itself.
+- [Alert](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/alert.md): Stands inside the page, tells about a situation and what to do about it.
+- [Banner](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/banner.md): News at the very top that concerns the whole screen.
+- [ContextMenu](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/context-menu.md): A menu for a row or a card: right click, long press or three dots. Adult screens only.
+
+## Components: Data and content
+
+- [ListItem](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/list-item.md): One row in a list: has a name and does one thing when pressed.
+- [Table](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/table.md): Shows records of the same kind in columns; in a narrow container each row becomes a card. Adult screens only.
+- [Accordion](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/accordion.md): Titles one under another; the chosen section opens in place.
+- [ProgressBar](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/progress-bar.md): Shows with a bar and a number how much of a job is done.
+- [Spinner](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/spinner.md): Fills the four fingers of the paw print one by one while something is awaited.
+- [Skeleton](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/skeleton.md): A still light shape that keeps the place of content until it comes.
+- [EmptyState](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/empty-state.md): A screen with no content yet: what will be here, and the first step.
+- [Collapsible](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/collapsible.md): One button that opens the rest of the content in place.
+- [Carousel](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/carousel.md): Puts a few cards of the same kind side by side; browsed one by one.
+- [DescriptionList](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/description-list.md): Lists the details of a record as name and value pairs. Adult screens only.
+- [AudioPlayer](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/audio-player.md): Plays a long sound such as a story and shows its text.
+- [VideoPlayer](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/video-player.md): Plays a short explaining video with captions.
+
+## Components: Questions
+
+- [QuestionHeader](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/question-header.md): The question sentence and the listen button that reads it.
+- [LearningImage](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/learning-image.md): The large picture of a question or a text, with one sentence under it.
+- [ProcessFrames](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/process-frames.md): Shows the steps of a process frame by frame; the child can also put them in order.
+- [AnswerOption](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/answer-option.md): One option of a question; pressing it is answering.
+- [AnswerGroup](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/answer-group.md): Runs the options, tries and order of a question: listen again, hint, answer.
+- [FeedbackBar](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/feedback-bar.md): The bar that comes from the bottom after an answer: says the result and shows the next step.
+- [HintButton](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/hint-button.md): A free hint after the second try that tells the child where to look.
+- [LessonProgress](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/lesson-progress.md): Shows with a bar and a number which question of the lesson this is.
+
+## Components: Sound and speech
+
+- [AudioButton](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/audio-button.md): A big button that plays a word or a sentence.
+- [SpeakButton](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/speak-button.md): A big microphone button that listens to the child speak.
+- [Waveform](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/waveform.md): Bars that show sound is going on.
+
+## Components: Games
+
+- [WordCard](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/word-card.md): The card of a word, the same in every game: drawing on top, word below.
+- [FlashCard](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/flash-card.md): A big word card that turns when pressed: drawing and word in front, meaning or example behind.
+- [MemoryTile](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/memory-tile.md): A tile of the memory game: closed, turns when pressed, stays green when its pair is found.
+- [MatchPair](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/match-pair.md): A matching game: first the drawing on the left, then the word on the right.
+- [LetterTile](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/letter-tile.md): A tile with one letter; pressed, it goes to its place in the word.
+- [SpellRow](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/spell-row.md): A spelling game: the child hears a word and builds it from letters.
+- [HiddenObject](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/hidden-object.md): A game where the child finds the named object in a city scene.
+- [GameCard](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/game-card.md): A card for choosing a game: one-color surface, paw print and the name of the game.
+
+## Components: Journey
+
+- [PawProgress](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/paw-progress.md): Shows the four skills of a city with the four fingers of the paw.
+- [Stamp](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/stamp.md): The stamp of a finished city, or the place of a stamp not pressed yet.
+- [PassportPage](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/passport-page.md): A page of the passport: pressed stamps and the places of the next cities.
+- [JourneyMap](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/journey-map.md): The road between cities: visited cities, where the child is, and the next stop.
+- [CityWindow](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/city-window.md): A window where four cities show through the fingers of a giant paw.
+- [VisitedDays](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/visited-days.md): Shows the seven days of this week with prints, and the total days in words.
+- [InkCounter](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/ink-counter.md): Counts the ink drops collected from tasks.
+- [TaskStars](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/task-stars.md): Shows how many of four stars a finished task got.
+
+## Components: Tofy
+
+- [TofyStage](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/tofy-stage.md): The stage of Tofy: plays one of his motions once, in the right place.
+- [SpeechBubble](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/speech-bubble.md): The warm box, without a tail, that carries what Tofy says.
+- [Celebration](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/celebration.md): A full-screen moment that plays once when a task or a city is finished.
+- [ScreenTransition](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/screen-transition.md): Brings the new screen by sliding it like a passport page.
+
+## Components: States
+
+- [LoadingPaws](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/loading-paws.md): Four fingers that fill in turn while a whole screen is on its way.
+- [OfflineState](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/offline-state.md): Says that there is no connection, blames no one and offers to try again.
+- [DayDone](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/day-done.md): The night screen at the end of the day that makes closing the app a good ending.
+- [ParentGate](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/parent-gate.md): Asks a short multiplication before entering a place for adults.
+
+## Components: Reports
+
+- [ReportCard](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/report-card.md): Tells a parent or a teacher about one subject and ends with one thing to do. Adult screens only.
+- [ReportBars](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/report-bars.md): Horizontal bars that compare a few numbers and bring out the largest. Adult screens only.
+- [ChildRow](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/child-row.md): The row of one child in a list: name and the last thing they did. Adult screens only.
+- [ActivityRow](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/activity-row.md): The row of one finished job: what, when and its result in words. Adult screens only.
+
+## Başlangıç
+
+- [Başlarken](https://kscarfi-goaltesting.github.io/TofyGo-design-system/baslangic/README.md): Rolünüze göre nereden başlayacağınız.
+- [Kurulum](https://kscarfi-goaltesting.github.io/TofyGo-design-system/baslangic/kurulum.md): React ve React Native için paketleri ekleme ve ilk ayar.
+- [30 dakikada soru ekranı](https://kscarfi-goaltesting.github.io/TofyGo-design-system/baslangic/ilk-ekran.md): Çalışan bir soru ekranını adım adım kurun. İki platformda da aynı kod.
+- [Sık sorulanlar](https://kscarfi-goaltesting.github.io/TofyGo-design-system/baslangic/sik-sorulanlar.md): Kısa cevaplar ve gidilecek sayfa.
+
+## Temeller
+
+- [Temeller](https://kscarfi-goaltesting.github.io/TofyGo-design-system/temeller/README.md): Renk, yazı, boşluk, hareket, Tofy, ses, dil ve hız. Her bileşen bu sayfalardan çıkar.
+- [İlkeler](https://kscarfi-goaltesting.github.io/TofyGo-design-system/temeller/ilkeler.md): Karar veremediğinizde buraya bakın.
+- [Renk](https://kscarfi-goaltesting.github.io/TofyGo-design-system/temeller/renk.md): Bir ekranda tek renk konuşur, ötekiler susar.
+- [Koyu mod](https://kscarfi-goaltesting.github.io/TofyGo-design-system/temeller/koyu-mod.md): Gece treninde de aynı ekran: aynı yer, aynı anlam, dinlenen göz.
+- [Yazı](https://kscarfi-goaltesting.github.io/TofyGo-design-system/temeller/yazi.md): Başlık gülümser, metin okunur.
+- [Boşluk ve boyut](https://kscarfi-goaltesting.github.io/TofyGo-design-system/temeller/bosluk.md): Her şey 8’in katına oturur. Göz düzeni ölçmeden sezer.
+- [Hareket](https://kscarfi-goaltesting.github.io/TofyGo-design-system/temeller/hareket.md): Ağır kalkar, hızlı basar, iz bırakır.
+- [Tofy](https://kscarfi-goaltesting.github.io/TofyGo-design-system/temeller/tofy.md): Yol arkadaşı. Öğretmez, yargılamaz; yanında yürür.
+- [Tofy’nin hareketleri](https://kscarfi-goaltesting.github.io/TofyGo-design-system/temeller/tofy-hareketleri.md): Tofy’nin 16 hareketi. Her birinin tek bir yeri vardır.
+- [İkonlar](https://kscarfi-goaltesting.github.io/TofyGo-design-system/temeller/ikonlar.md): Dolu, yuvarlak, tek renk. Uzaktan bakınca bile tanınır.
+- [İkon listesi](https://kscarfi-goaltesting.github.io/TofyGo-design-system/temeller/ikon-listesi.md): Pakette bulunan 225 ikon, kategorilere göre.
+- [Çizimler](https://kscarfi-goaltesting.github.io/TofyGo-design-system/temeller/cizimler.md): Şehirler, kelimeler ve komşular. Hepsi aynı elden.
+- [Ses ve titreşim](https://kscarfi-goaltesting.github.io/TofyGo-design-system/temeller/ses.md): Önce kelime duyulur. Efekt onun arkasında kalır.
+- [Ses listesi](https://kscarfi-goaltesting.github.io/TofyGo-design-system/temeller/ses-listesi.md): 38 ses, ne zaman çaldığı ve ne kadar sürdüğü.
+- [Dil](https://kscarfi-goaltesting.github.io/TofyGo-design-system/temeller/dil.md): Kısa, sıcak, dürüst. Sekiz yaşındaki çocuk da anlar.
+- [Erişilebilirlik](https://kscarfi-goaltesting.github.io/TofyGo-design-system/temeller/erisilebilirlik.md): Görmeyen, duymayan, eli titreyen, yavaş okuyan çocuk da aynı yolculukta.
+- [Ekran okuyucu denetimi](https://kscarfi-goaltesting.github.io/TofyGo-design-system/temeller/ekran-okuyucu.md): VoiceOver ve TalkBack ile elle bakılacak liste: ne yapılır, ne duyulur.
+- [Performans](https://kscarfi-goaltesting.github.io/TofyGo-design-system/temeller/performans.md): Ekran önce açılır, süs sonra gelir. Her dosyanın bir boy sınırı var.
+- [Tokenlar](https://kscarfi-goaltesting.github.io/TofyGo-design-system/temeller/tokenlar.md): Bütün kararlar tek yerde. Bir değer değişir, iki platform birlikte değişir.
+- [Token listesi](https://kscarfi-goaltesting.github.io/TofyGo-design-system/temeller/token-listesi.md): Kodda ve tasarımda kullanılan 289 anlamsal değer, adı ve karşılığıyla.
+
+## Hareket tarifleri
+
+- [Tarifler](https://kscarfi-goaltesting.github.io/TofyGo-design-system/hareket/README.md): Kopyalanacak dokuz hareket. Süre ve eğri token’dan gelir.
+- [Basış](https://kscarfi-goaltesting.github.io/TofyGo-design-system/hareket/basis.md): İner ve koyulaşır. Bırakınca döner, koyu ton biraz geç silinir.
+- [Yerine kayma](https://kscarfi-goaltesting.github.io/TofyGo-design-system/hareket/belirme.md): Balon, ipucu ve kart 16 px alttan gelir. Yazı beklemeden okunur.
+- [Sırayla gelme](https://kscarfi-goaltesting.github.io/TofyGo-design-system/hareket/sirayla.md): Parmak arası 110 ms, harf arası 40 ms, çubuk arası 60 ms.
+- [İşaretin basması](https://kscarfi-goaltesting.github.io/TofyGo-design-system/hareket/isaret.md): Tik eğik gelir, düz oturur. Yetişkin ekranında eğim yoktur.
+- [Kartın dönmesi](https://kscarfi-goaltesting.github.io/TofyGo-design-system/hareket/kart.md): Kart ortasından döner. Yarıda dokunulursa oradan geri döner.
+- [Çubuğun dolması](https://kscarfi-goaltesting.github.io/TofyGo-design-system/hareket/cubuk.md): Genişlik değil konum değişir; ekran yeniden dizilmez, takılmaz.
+- [Damganın basması](https://kscarfi-goaltesting.github.io/TofyGo-design-system/hareket/damga.md): Yukarıda bekler, hızlı basar, mürekkep halkası açılır.
+- [Alttan gelen panel](https://kscarfi-goaltesting.github.io/TofyGo-design-system/hareket/panel.md): Açılırken akar, kapanırken daha hızlı gider.
+- [Azaltılmış hareket](https://kscarfi-goaltesting.github.io/TofyGo-design-system/hareket/azaltilmis.md): Token okuyan her hareket kendiliğinden azalır. Kendi oynatıcınız varsa sorun.
+
+## Bileşenler
+
+- [Bütün bileşenler](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/README.md): React ve React Native için aynı ad ve aynı prop'larla 120 bileşen.
+
+## Örnek ekranlar
+
+- [Örnek ekranlar](https://kscarfi-goaltesting.github.io/TofyGo-design-system/ekranlar/README.md): Bileşenlerin bir araya gelmiş hâli. Kopyalayın, kendi verinizi koyun.
+- [Karşılama](https://kscarfi-goaltesting.github.io/TofyGo-design-system/ekranlar/karsilama.md): İlk iki dakika: tanış, şehrini seç, ilk damganı bas. Form ve hesap sorulmaz.
+- [Soru](https://kscarfi-goaltesting.github.io/TofyGo-design-system/ekranlar/soru.md): Dinleme görevi. Yanlışta önce yeniden dinlenir, sonra ipucu gelir, en son cevap gösterilir.
+- [Doğru ve henüz değil](https://kscarfi-goaltesting.github.io/TofyGo-design-system/ekranlar/cevap.md): Cevap anı. Sıra değişmez: önce renk, sonra işaret ve cümle, en son Tofy. Şıklar yerinden oynamaz.
+- [Pasaport](https://kscarfi-goaltesting.github.io/TofyGo-design-system/ekranlar/pasaport.md): Çocuğun üç sayfası: bugünkü şehir, pasaport ve yol. Kazanılan hiçbir şey eksilmez.
+- [Ebeveyn raporu](https://kscarfi-goaltesting.github.io/TofyGo-design-system/ekranlar/ebeveyn-raporu.md): Ebeveynin haftalık raporu. Yüzde, sıralama ve kıyas yoktur; her hafta evde yapılacak tek işle biter.
+- [Öğretmen paneli](https://kscarfi-goaltesting.github.io/TofyGo-design-system/ekranlar/ogretmen-paneli.md): Öğretmenin paneli. Çocuklar yalnızca ada göre dizilir; puan sütunu ve kıyas yoktur.
+
+## Metin
+
+- [Metin yazmak](https://kscarfi-goaltesting.github.io/TofyGo-design-system/metin/README.md): Çocuğa, ebeveyne ve öğretmene nasıl konuşuruz.
+- [Çocuğa yazmak](https://kscarfi-goaltesting.github.io/TofyGo-design-system/metin/cocuk.md): En çok sekiz kelime. Fiille başlar, ne yapacağını söyler.
+- [Ebeveyne yazmak](https://kscarfi-goaltesting.github.io/TofyGo-design-system/metin/ebeveyn.md): En çok on sekiz kelime. Ne olduğunu ve ne yapabileceğini söyler.
+- [Öğretmene yazmak](https://kscarfi-goaltesting.github.io/TofyGo-design-system/metin/ogretmen.md): En çok yirmi iki kelime. Sayı ve sonraki adım verir.
+- [Yasak sözler](https://kscarfi-goaltesting.github.io/TofyGo-design-system/metin/yasak-sozler.md): Çocuğa ne demeyiz, yerine ne deriz.
+- [Hazır metinler](https://kscarfi-goaltesting.github.io/TofyGo-design-system/metin/hazir-metinler.md): Bileşenlerin içinde duran bütün sözler, İngilizce ve Türkçe.
+
+## Birlikte çalışmak
+
+- [Yapay zekâ ile çalışmak](https://kscarfi-goaltesting.github.io/TofyGo-design-system/yapay-zeka.md): Kod yazan araçların sistemi doğru kullanması için hazırlanan dosyalar.
+- [Katkı](https://kscarfi-goaltesting.github.io/TofyGo-design-system/katki.md): Yeni bir ize yer var. Önce var olana bakın, sonra ekleyin.
+- [Sürümler](https://kscarfi-goaltesting.github.io/TofyGo-design-system/surumler.md): Sürüm numarası ne anlatır, bugün hangi sürümler deneniyor.

@@ -1,4 +1,4 @@
-/* Çubuk "Next" ile ilerler, cevap anında kıpırdamaz. Geçilen her soru bir çentik bırakır; doğru ve henüz değil aynıdır. */
+/* Çubuk "Next" ile ilerler, cevap anında kıpırdamaz. Biten her soru bir pati izi bırakır; doğru ve henüz değil aynıdır. */
 .tg-lesson-progress {
   display: flex;
   gap: var(--tg-space-sm);
@@ -23,6 +23,37 @@
   background-color: var(--tg-progress-full);
   transform: translateX(calc((var(--_ratio) - 1) * 100%));
   transition: transform var(--tg-motion-progress);
+}
+
+.tg-lesson-progress__print {
+  position: absolute;
+  inset-block-start: calc(50% - var(--tg-progress-print-size) / 2);
+  inset-inline-start: calc(var(--_at) * 100% - var(--tg-progress-height-lg) / 2 - var(--tg-progress-print-size) / 2);
+  inline-size: var(--tg-progress-print-size);
+  block-size: var(--tg-progress-print-size);
+  opacity: 0;
+  transform: scale(var(--tg-scale-stamp));
+  --_empty: var(--tg-progress-print-color);
+}
+
+/* Yolun yönüne basar: parmaklar ileri bakar. İzler bir yukarı bir aşağı durur. */
+.tg-lesson-progress__print :where(.tg-paw) {
+  display: block;
+  inline-size: 100%;
+  transform: translateY(calc(var(--tg-progress-print-sway) * -1)) rotate(90deg);
+}
+
+.tg-lesson-progress__print:where(:nth-child(odd)) .tg-paw {
+  transform: translateY(var(--tg-progress-print-sway)) rotate(90deg);
+}
+
+/* Çubuk yerine varınca iz basar. */
+.tg-lesson-progress__print:where([data-visible]) {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--tg-motion-notch),
+    transform var(--tg-motion-notch);
 }
 
 .tg-lesson-progress__notch {

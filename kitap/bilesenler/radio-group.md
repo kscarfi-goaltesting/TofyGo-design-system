@@ -1,0 +1,305 @@
+---
+description: "Birkaç seçenekten yalnızca birini seçtirir."
+icon: pen-to-square
+tone: lilac
+keywords:
+  - "RadioGroup"
+  - "Form"
+  - "Çocuk"
+  - "Yetişkin"
+uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
+---
+
+# RadioGroup
+
+| Grup | Platform | Kitle |
+| --- | --- | --- |
+| [Form](grup-form.md) | React ve React Native | Çocuk ve Yetişkin |
+
+## Canlı örnek
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/iframe.html?id=radio-group--default&viewMode=story&example=1" %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/native/iframe.html?id=radio-group--default&viewMode=story&example=1" %}
+
+{% endtab %}
+
+{% endtabs %}
+
+[Storybook'ta 4 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/radio-group--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+
+## Ne zaman kullanılır
+
+{% columns %}
+{% column width="50%" %}
+
+### Kullanın
+
+- İki ile beş arasında seçenek varsa ve hepsi yan yana görülmeliyse.
+- Seçeneklerin açıklaması varsa.
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+### Başkasını seçin
+
+- Birden çok cevap verilebiliyorsa: [CheckboxGroup](checkbox-group.md)
+- Bir sorunun şıklarıysa: [AnswerGroup](answer-group.md)
+- İki ile dört kısa seçenek aynı ekranda görünüm değiştiriyorsa: [SegmentedControl](segmented-control.md)
+- Beşten çok seçenek varsa: [Select](select.md)
+
+{% endcolumn %}
+{% endcolumns %}
+
+## Yap ve yapma
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/radio-group/start-with-one-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/radio-group/start-with-one-yap.webp" alt="Yap: En çok seçilen hazır geliyor."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** En çok seçilen hazır geliyor.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/radio-group/start-with-one-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/radio-group/start-with-one-yapma.webp" alt="Yapma: Her seçenek boş, kişi her seferinde seçiyor."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Her seçenek boş, kişi her seferinde seçiyor.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Hazır gelen seçenek çoğu kişiye bir dokunuş kazandırır. Karar gerçekten kişininse boş bırakılır.
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/radio-group/all-answers-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/radio-group/all-answers-yap.webp" alt="Yap: Her cevaba yer var."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Her cevaba yer var.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/radio-group/all-answers-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/radio-group/all-answers-yapma.webp" alt="Yapma: Bazı çocuklara uyan seçenek yok."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Bazı çocuklara uyan seçenek yok.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Radyo bir kez seçilince boşaltılamaz. Uyan seçenek yoksa çocuk yanlış birini seçer.
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/radio-group/tell-apart-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/radio-group/tell-apart-yap.webp" alt="Yap: Seçenekler farkını söylüyor."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Seçenekler farkını söylüyor.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/radio-group/tell-apart-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/radio-group/tell-apart-yapma.webp" alt="Yapma: Seçenekler sayı ve harf."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Seçenekler sayı ve harf.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** "Level A2" bir çocuğa bir şey anlatmaz. Kısa kelime ve açıklama anlatır.
+
+## Parçaları
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/radio-group/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/radio-group/parcalar.webp" alt="RadioGroup bileşeninin numaralı parçaları: 1 Soru, 2 Yuvarlak, 3 Seçenek, 4 Açıklama"></picture></figure>
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+1. **Soru.** Grubun adıdır.
+2. **Yuvarlak.** Seçilince dolar ve içine nokta gelir.
+3. **Seçenek.** Satırın tamamı basılır.
+4. **Açıklama.** İsteğe bağlı. İki seçeneğin farkını söyler.
+
+{% endcolumn %}
+{% endcolumns %}
+
+## Davranış
+
+| Durum | Ne olur |
+| --- | --- |
+| **Dokunma** | Satırın tamamı basılır ve en az 48 px yüksektir. |
+| **Boş başlangıç** | `value={null}` hiçbirini seçmez. Seçildikten sonra kişi boşaltamaz. |
+| **Yatay dizi** | Kap 480 px’ten genişse yan yana durur, dar kapta alt alta iner. |
+| **Uzun metin** | Alt satıra iner. Yuvarlak ilk satırın hizasında kalır. |
+
+## Hareket
+
+| Ne zaman | Ne olur | Token'lar |
+| --- | --- | --- |
+| **Seçilince** | Yuvarlak dolar, nokta küçükten büyüğe gelip oturur. | `motion.state` `motion.check` |
+| **Basınca** | Satır 2 px iner. | `motion.press-in` `motion.press-out` |
+
+## Metin
+
+- Soru cümlesiyle sorulur, seçenekler onun cevabıdır.
+- Seçenekler aynı uzunlukta tutulur.
+
+| Kime | Yazın | Yazmayın |
+| --- | --- | --- |
+| Çocuk | *How hard?* | *Difficulty level* |
+| Yetişkin | *When should we send the report?* | *Report frequency* |
+
+## Erişilebilirlik
+
+**Ekran okuyucu şöyle okur:**
+
+> How hard?, radio group. Easy, radio button, checked, 1 of 3
+
+| Tuş | Ne yapar |
+| --- | --- |
+| <kbd>Tab</kbd> | Gruba gelir ve seçili olanda durur. İkinci Tab gruptan çıkar. |
+| <kbd>Ok tuşları</kbd> | Sıradaki seçeneğe geçer ve onu seçer. |
+| <kbd>Boşluk</kbd> | Üzerinde durulan seçeneği seçer. |
+
+- Seçili olan renkle değil, içindeki noktayla ayrılır.
+- iOS grubun adını söylemez. Orada soru ayrı bir yazı olarak okunur.
+
+## Kod
+
+Olduğu gibi çalışır. Her derlemede denenir.
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="RadioGroupExample.tsx" %}
+```tsx
+import { useState } from 'react';
+import { RadioGroup } from '@tofygo/react';
+
+const levels = [
+  { value: 'easy', label: 'Easy', description: 'Short words.' },
+  { value: 'medium', label: 'Medium', description: 'Short sentences.' },
+  { value: 'hard', label: 'Hard', description: 'Short stories.' },
+];
+
+export default function Example() {
+  const [level, setLevel] = useState('easy');
+  return <RadioGroup label="How hard?" options={levels} value={level} onChange={setLevel} />;
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="RadioGroupExample.tsx" %}
+```tsx
+import { useState } from 'react';
+import { RadioGroup } from '@tofygo/react-native';
+
+const levels = [
+  { value: 'easy', label: 'Easy', description: 'Short words.' },
+  { value: 'medium', label: 'Medium', description: 'Short sentences.' },
+  { value: 'hard', label: 'Hard', description: 'Short stories.' },
+];
+
+export default function Example() {
+  const [level, setLevel] = useState('easy');
+  return <RadioGroup label="How hard?" options={levels} value={level} onChange={setLevel} />;
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
+
+## Prop'lar
+
+| Prop | Tip | Varsayılan | Ne yapar |
+| --- | --- | --- | --- |
+| `options` (zorunlu) | `readonly ChoiceOption[]` |  | Seçenekler. `value` değişmez kimliktir, `label` ekranda görünür. |
+| `label` (zorunlu) | `string` |  | Alanın adı. Hep görünür; kaybolan yer tutucu etiketin yerine geçmez. |
+| `value` | `string \| null` |  | Seçili değer. Seçim yoksa `null`. |
+| `defaultValue` | `string \| null` | `null` | İlk seçili değer. |
+| `onChange` | `(value: string) => void` |  | Değer değişince yeni değerle çalışır. |
+| `orientation` | `'vertical' \| 'horizontal'` | `'vertical'` | Yatay dizi dar kapta alt alta iner. |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
+| `hideLabel` | `boolean` |  | Etiketi görünmez yapar, ekran okuyucuya bırakır. Yalnızca anlamı çevresinden belli olan alanda. |
+| `description` | `string` |  | Etiketin altındaki kısa açıklama. Yazmaya başlamadan önce okunur. |
+| `message` | `string` |  | Alanın altındaki cümle. `status` ile birlikte sonucu ve ne yapılacağını söyler. |
+| `status` | `'default' \| 'correct' \| 'not-yet'` |  | Alanın sonucu. Kenar rengiyle birlikte ikon da değişir. |
+| `optional` | `boolean` |  | Boş bırakılabiliyorsa etiketin yanına "optional" yazar. Zorunlu alan yıldızla işaretlenmez. |
+| `disabled` | `boolean` |  | Şu an kullanılamıyor. Yazısı okunur kalır. |
+| `readOnly` | `boolean` |  | Değer okunur ve kopyalanır, değiştirilmez. |
+| `name` | `string` |  | Form gönderilince değerin adı. Yalnızca React. |
+| `form` | `string` |  | Bağlı olduğu formun kimliği, form dışındaysa. Yalnızca React. |
+| `required` | `boolean` |  | Tarayıcının zorunlu alan denetimi. Yalnızca React. |
+
+### ChoiceOption
+
+Seçenekli alanlarda bir seçenek.
+
+| Prop | Tip | Varsayılan | Ne yapar |
+| --- | --- | --- | --- |
+| `value` (zorunlu) | `string` |  | Seçilince `onChange` ile gelen değer. |
+| `label` (zorunlu) | `string` |  | Ekranda görünen ad. |
+| `description` | `string` |  | Adın altındaki kısa açıklama. |
+| `icon` | `IconData` |  | Adın yanındaki ikon. |
+| `lang` | `string` |  | Etiket ekranın dilinden başka dildeyse o dil: "tr", "de". Ekran okuyucu onu o dilde söyler. |
+| `disabled` | `boolean` |  | Şimdilik seçilemez. |
+
+<details>
+
+<summary>Bütün bileşenlerde bulunan prop'lar</summary>
+
+| Prop | Tip | Varsayılan | Ne yapar |
+| --- | --- | --- | --- |
+| `testID` | `string` |  | Testte bileşeni bulmak için ad. Web'de `data-testid` olur. |
+| `className` | `string` |  | Ek sınıf. Bileşenin dışını düzenler: yer, genişlik. İçini değiştirmek için token kullanılır. Yalnızca React. |
+| `id` | `string` |  | Kök öğenin kimliği. Yalnızca React. |
+| `ref` | `Ref<HTMLFieldSetElement>` |  | Kök öğeye ulaşır: odak vermek, ölçmek. Yalnızca React. |
+| `style` | `StyleProp<ViewStyle>` |  | Dış kutunun yeri ve boyu: `flex`, `margin`, `alignSelf`. Renk ve köşe token'dan gelir, burada değiştirilmez. Yalnızca React Native. |
+| `ref` | `Ref<HostInstance>` |  | Kök öğeye ulaşır: odak vermek, ölçmek. Yalnızca React Native. |
+
+</details>
+
+## Token'lar
+
+Kendi token'ı yoktur. Anlamsal değerleri doğrudan okur.
+
+## Yakın bileşenler
+
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>CheckboxGroup</strong></td><td>Aynı soruya birden çok cevap verilebilen kutular.</td><td><a href="checkbox-group.md">checkbox-group.md</a></td><td></td></tr><tr><td><strong>SegmentedControl</strong></td><td>İki ile beş seçenekten birini seçtiren, bütün seçenekleri yan yana gösteren tek satır.</td><td><a href="segmented-control.md">segmented-control.md</a></td><td></td></tr><tr><td><strong>Select</strong></td><td>Bir listeden tek seçim; liste ancak dokununca açılır, ekranda az yer kaplar.</td><td><a href="select.md">select.md</a></td><td></td></tr><tr><td><strong>AnswerGroup</strong></td><td>Bir sorunun şıklarını, denemelerini ve sırasını yönetir: yeniden dinle, ipucu, cevap.</td><td><a href="answer-group.md">answer-group.md</a></td><td></td></tr></tbody></table>

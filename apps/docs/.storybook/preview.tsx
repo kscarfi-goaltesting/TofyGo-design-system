@@ -1,11 +1,33 @@
 import type { Preview } from '@storybook/react-vite';
 import { TofyProvider } from '@tofygo/react';
+import { argTypesFromApi } from '../src/arg-types.ts';
+import { audienceFor } from '../src/audience.ts';
+import { DocContainer } from '../src/doc/scope.tsx';
+import { AutoPage } from '../src/doc/page.tsx';
+import { Phone } from '../src/doc/stage.tsx';
+import { visionModes, VisionFilters } from '../src/doc/vision.tsx';
+import '../src/quiet-focus.ts';
 import '@tofygo/art/fonts.css';
 import '@tofygo/react/styles.css';
 import './preview.css';
+import '../src/doc/doc.css';
+import '../src/doc/pages.css';
+
+/** Sayfanın kökündeki ayarlar: benzetim ve yazı boyu bütün örnekleri birlikte etkiler. */
+function applyToPage({ sight, text }: { sight?: string; text?: string }): void {
+  const root = document.documentElement;
+  root.dataset.vision = sight ?? 'none';
+  root.style.fontSize = text && text !== '100' ? `${text}%` : '';
+}
 
 const preview: Preview = {
+  tags: ['autodocs'],
+  argTypesEnhancers: [argTypesFromApi as NonNullable<Preview['argTypesEnhancers']>[number]],
   globalTypes: {
+    platform: {
+      description: 'Platform',
+      toolbar: { title: 'Platform', icon: 'browser', items: [{ value: 'web', title: 'Web' }, { value: 'native', title: 'Native' }], dynamicTitle: true },
+    },
     theme: {
       description: 'Tema',
       toolbar: { title: 'Tema', icon: 'circlehollow', items: [{ value: 'light', title: 'Açık' }, { value: 'dark', title: 'Koyu' }], dynamicTitle: true },
@@ -16,35 +38,55 @@ const preview: Preview = {
     },
     contrast: {
       description: 'Kontrast',
-      toolbar: { title: 'Kontrast', icon: 'contrast', items: [{ value: 'normal', title: 'Normal' }, { value: 'high', title: 'Yüksek' }], dynamicTitle: true },
+      toolbar: { title: 'Kontrast', icon: 'contrast', items: [{ value: 'normal', title: 'Normal kontrast' }, { value: 'high', title: 'Yüksek kontrast' }], dynamicTitle: true },
+    },
+    sight: {
+      description: 'Renk görüşü',
+      toolbar: { title: 'Renk görüşü', icon: 'eye', items: visionModes.map(({ value, title }) => ({ value, title })), dynamicTitle: true },
     },
     motion: {
       description: 'Hareket',
-      toolbar: { title: 'Hareket', icon: 'play', items: [{ value: 'auto', title: 'Açık' }, { value: 'reduce', title: 'Azaltılmış' }], dynamicTitle: true },
+      toolbar: { title: 'Hareket', icon: 'play', items: [{ value: 'auto', title: 'Hareket açık' }, { value: 'reduce', title: 'Azaltılmış hareket' }], dynamicTitle: true },
+    },
+    text: {
+      description: 'Yazı boyu',
+      toolbar: { title: 'Yazı boyu', icon: 'zoom', items: ['100', '125', '150', '200'].map((value) => ({ value, title: `Yazı %${value}` })), dynamicTitle: true },
     },
     locale: {
       description: 'Dil',
       toolbar: { title: 'Dil', icon: 'globe', items: [{ value: 'en', title: 'English' }, { value: 'tr', title: 'Türkçe' }], dynamicTitle: true },
     },
   },
-  initialGlobals: { theme: 'light', audience: 'child', contrast: 'normal', motion: 'auto', locale: 'en' },
+  initialGlobals: { platform: 'web', theme: 'light', audience: 'child', contrast: 'normal', sight: 'none', motion: 'auto', text: '100', locale: 'en' },
   parameters: {
     layout: 'fullscreen',
     controls: { expanded: true },
     a11y: { test: 'error' },
+    docs: { container: DocContainer, page: AutoPage },
   },
   decorators: [
-    (Story, { globals, parameters }) => (
-      <TofyProvider theme={globals.theme} audience={parameters.audience ?? globals.audience} contrast={globals.contrast} motion={globals.motion} locale={globals.locale}>
-        {parameters.bleed ? (
-          <Story />
-        ) : (
-          <div className="story-frame">
+    (Story, { id, globals, parameters }) => {
+      applyToPage(globals);
+      const audience = parameters.audience ?? audienceFor(id, globals.audience);
+      if (globals.platform === 'native' && parameters.platforms !== 'web')
+        return (
+          <TofyProvider theme={globals.theme} audience="adult" contrast={globals.contrast}>
+            <Phone id={id} audience={audience} title="Native önizleme" />
+          </TofyProvider>
+        );
+      return (
+        <TofyProvider theme={globals.theme} audience={audience} contrast={globals.contrast} motion={globals.motion} locale={globals.locale}>
+          <VisionFilters />
+          {parameters.bleed ? (
             <Story />
-          </div>
-        )}
-      </TofyProvider>
-    ),
+          ) : (
+            <div className="story-frame">
+              <Story />
+            </div>
+          )}
+        </TofyProvider>
+      );
+    },
   ],
 };
 export default preview;

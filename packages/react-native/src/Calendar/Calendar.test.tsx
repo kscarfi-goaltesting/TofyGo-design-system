@@ -1,0 +1,68 @@
+import { fireEvent, userEvent } from '@testing-library/react-native';
+import { today } from '@tofygo/core';
+import { render } from '../../test/render.tsx';
+import { Calendar, type CalendarProps } from './Calendar.tsx';
+
+const user = userEvent.setup();
+const show = async (width: number, props: Partial<CalendarProps> = {}) => {
+  const screen = await render(<Calendar label="Report day" testID="calendar" defaultValue="2026-12-31" {...props} />, { audience: 'adult' });
+  await fireEvent(screen.getByTestId('calendar'), 'layout', { nativeEvent: { layout: { width, height: 400, x: 0, y: 0 } } });
+  return screen;
+};
+
+describe('Calendar', () => {
+  it('geniş kapta ay ızgarasıdır, basılan gün seçilir', async () => {
+    const onChange = jest.fn();
+    const { getByRole, getByText, queryByRole, onSound } = await show(400, { onChange });
+    expect(getByText('Mon', { includeHiddenElements: true })).toBeOnTheScreen();
+    expect(queryByRole('radio')).toBeNull();
+    await user.press(getByRole('button', { name: 'Monday, December 21, 2026' }));
+    expect(onChange).toHaveBeenCalledWith('2026-12-21');
+    expect(onSound).toHaveBeenLastCalledWith('select');
+    expect(getByRole('button', { name: 'Monday, December 21, 2026' })).toBeSelected();
+  });
+
+  it('oklar ayı değiştirir ve sınırda durur', async () => {
+    const { getByRole, getByText } = await show(400, { max: '2027-01-10' });
+    await user.press(getByRole('button', { name: 'Next month' }));
+    expect(getByText('January 2027')).toBeOnTheScreen();
+    expect(getByRole('button', { name: 'Next month' })).toBeDisabled();
+    expect(getByRole('button', { name: 'Monday, January 11, 2027' })).toBeDisabled();
+  });
+
+  it('360 px telefonda da yedi sütundur: kutular iç boşluğa taşar', async () => {
+    const { getByText, queryByRole } = await show(312);
+    expect(getByText('Mon', { includeHiddenElements: true })).toBeOnTheScreen();
+    expect(queryByRole('radio')).toBeNull();
+  });
+
+  it('bugünün kelimesi hücrede değil adındadır', async () => {
+    const { getByRole, queryByText } = await show(400, { defaultValue: null });
+    expect(getByRole('button', { name: /, Today$/ })).toHaveTextContent(String(Number(today().slice(8))));
+    expect(queryByText(/Today/)).toBeNull();
+  });
+
+  it('dar kapta yıl, ay ve gün ayrı seçilir', async () => {
+    const onChange = jest.fn();
+    const { getByRole, getByText, getAllByText } = await show(303, { onChange });
+    expect(getByRole('button', { name: 'Thursday, December 31, 2026' })).toHaveTextContent('31');
+    expect(getAllByText('Thu', { includeHiddenElements: true })).toHaveLength(5);
+    await user.press(getByRole('radio', { name: 'Year' }));
+    await user.press(getByRole('button', { name: '2027' }));
+    await user.press(getByRole('button', { name: 'February 2027' }));
+    expect(onChange).not.toHaveBeenCalled();
+    await user.press(getByRole('button', { name: 'Saturday, February 27, 2027' }));
+    expect(onChange).toHaveBeenCalledWith('2027-02-27');
+    expect(getByText('Saturday, February 27, 2027')).toBeOnTheScreen();
+  });
+
+  it('seçilemeyen gün seçilmez, nedeni yazar', async () => {
+    const onChange = jest.fn();
+    const { getByRole, getByText } = await show(400, { onChange, isUnavailable: (day) => day === '2026-12-18' });
+    const day = getByRole('button', { name: 'Friday, December 18, 2026' });
+    expect(day).toBeDisabled();
+    await fireEvent.press(day);
+    expect(onChange).not.toHaveBeenCalled();
+    expect(getByText('This day is not available.')).toBeOnTheScreen();
+  });
+});

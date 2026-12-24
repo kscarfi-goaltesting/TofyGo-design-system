@@ -48,6 +48,16 @@
       },
       "$description": "Öğretilen kelime"
     },
+    "number": {
+      "$value": {
+        "fontFamily": "{ref.font-family.text}",
+        "fontSize": "{ref.font-size.28}",
+        "fontWeight": "{ref.font-weight.bold}",
+        "lineHeight": "{ref.line-height.120}",
+        "letterSpacing": "{ref.letter-spacing.0}"
+      },
+      "$description": "Büyük sayı: tuş takımı, rapor, sayaç"
+    },
     "body": {
       "$value": {
         "fontFamily": "{ref.font-family.text}",
@@ -106,7 +116,8 @@
           "fontWeight": "{ref.font-weight.bold}",
           "lineHeight": "{ref.line-height.120}",
           "letterSpacing": "{ref.letter-spacing.0}"
-        }
+        },
+        "$description": "32 px yüksek kontrolün yazısı"
       },
       "sm": {
         "$value": {
@@ -115,7 +126,8 @@
           "fontWeight": "{ref.font-weight.bold}",
           "lineHeight": "{ref.line-height.120}",
           "letterSpacing": "{ref.letter-spacing.0}"
-        }
+        },
+        "$description": "40 px yüksek kontrolün yazısı"
       },
       "md": {
         "$value": {
@@ -124,7 +136,8 @@
           "fontWeight": "{ref.font-weight.bold}",
           "lineHeight": "{ref.line-height.120}",
           "letterSpacing": "{ref.letter-spacing.0}"
-        }
+        },
+        "$description": "48 px yüksek kontrolün yazısı"
       },
       "lg": {
         "$value": {
@@ -133,7 +146,8 @@
           "fontWeight": "{ref.font-weight.bold}",
           "lineHeight": "{ref.line-height.120}",
           "letterSpacing": "{ref.letter-spacing.0}"
-        }
+        },
+        "$description": "56 px yüksek kontrolün yazısı"
       },
       "xl": {
         "$value": {
@@ -142,7 +156,8 @@
           "fontWeight": "{ref.font-weight.bold}",
           "lineHeight": "{ref.line-height.120}",
           "letterSpacing": "{ref.letter-spacing.0}"
-        }
+        },
+        "$description": "64 px yüksek kontrolün yazısı"
       }
     },
     "field": {
@@ -154,7 +169,7 @@
           "lineHeight": "{ref.line-height.120}",
           "letterSpacing": "{ref.letter-spacing.0}"
         },
-        "$description": "16 px altına inmez: iOS Safari sayfayı büyütür"
+        "$description": "32 px yüksek alanın yazısı"
       },
       "sm": {
         "$value": {
@@ -163,7 +178,8 @@
           "fontWeight": "{ref.font-weight.regular}",
           "lineHeight": "{ref.line-height.120}",
           "letterSpacing": "{ref.letter-spacing.0}"
-        }
+        },
+        "$description": "40 px yüksek alanın yazısı"
       },
       "md": {
         "$value": {
@@ -172,7 +188,8 @@
           "fontWeight": "{ref.font-weight.regular}",
           "lineHeight": "{ref.line-height.120}",
           "letterSpacing": "{ref.letter-spacing.0}"
-        }
+        },
+        "$description": "48 px yüksek alanın yazısı"
       },
       "lg": {
         "$value": {
@@ -181,7 +198,8 @@
           "fontWeight": "{ref.font-weight.regular}",
           "lineHeight": "{ref.line-height.120}",
           "letterSpacing": "{ref.letter-spacing.0}"
-        }
+        },
+        "$description": "56 px yüksek alanın yazısı"
       },
       "xl": {
         "$value": {
@@ -190,7 +208,8 @@
           "fontWeight": "{ref.font-weight.regular}",
           "lineHeight": "{ref.line-height.120}",
           "letterSpacing": "{ref.letter-spacing.0}"
-        }
+        },
+        "$description": "64 px yüksek alanın yazısı"
       }
     }
   }

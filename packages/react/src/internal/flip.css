@@ -1,0 +1,55 @@
+.tg-flip {
+  display: grid;
+  flex: 1;
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+/* Dönüşün saati: yüzler kesilse de bitişi tek yerden gelir. */
+.tg-flip:where([data-turning]) {
+  animation: tg-wait var(--_turn) both;
+}
+
+@keyframes tg-wait {
+  to {
+    visibility: visible;
+  }
+}
+
+/* Her yüz kendi başına döner: üst üste binen katmanlar birbirinin içinden geçmez. */
+.tg-flip__side {
+  display: flex;
+  grid-area: 1 / 1;
+  min-inline-size: 0;
+  backface-visibility: hidden;
+  /* `none` sürmekte olan dönüşü de keser. */
+  transition: none;
+  transform: perspective(var(--tg-flip-depth)) rotateY(0deg);
+}
+
+.tg-flip:where([data-turning]) .tg-flip__side {
+  transition: transform var(--_turn);
+}
+
+.tg-flip:where([data-open]) .tg-flip__side:where(:not(.tg-flip__side--back)) {
+  transform: perspective(var(--tg-flip-depth)) rotateY(180deg);
+}
+
+.tg-flip:where(:not([data-open])) .tg-flip__side--back {
+  transform: perspective(var(--tg-flip-depth)) rotateY(-180deg);
+}
+
+/* Dönüş bitince arkadaki yüz tümüyle kalkar: hiçbir araç kapalı yüzdeki yazıyı okuyamaz. */
+.tg-flip:where(:not([data-turning], [data-still])) .tg-flip__side:where([aria-hidden]) {
+  visibility: hidden;
+}
+
+.tg-flip:where([data-still]) .tg-flip__side {
+  transform: none;
+  transition: opacity var(--tg-motion-fade);
+}
+
+.tg-flip:where([data-still][data-open]) .tg-flip__side:where(:not(.tg-flip__side--back)),
+.tg-flip:where([data-still]:not([data-open])) .tg-flip__side--back {
+  opacity: 0;
+}

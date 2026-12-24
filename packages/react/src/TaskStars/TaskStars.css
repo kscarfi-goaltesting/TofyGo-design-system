@@ -1,0 +1,79 @@
+.tg-task-stars {
+  display: inline-flex;
+  flex: none;
+  gap: var(--_gap);
+  max-inline-size: 100%;
+  padding-block-start: var(--_rise);
+  vertical-align: middle;
+  --_size: var(--tg-task-stars-size-md);
+  --_gap: var(--tg-task-stars-gap-md);
+  --_rise: var(--tg-task-stars-rise-md);
+}
+
+.tg-task-stars:where([data-size='sm']) {
+  --_size: var(--tg-task-stars-size-sm);
+  --_gap: var(--tg-task-stars-gap-sm);
+  --_rise: var(--tg-task-stars-rise-sm);
+}
+
+.tg-task-stars:where([data-size='lg']) {
+  --_size: var(--tg-task-stars-size-lg);
+  --_gap: var(--tg-task-stars-gap-lg);
+  --_rise: var(--tg-task-stars-rise-lg);
+}
+
+.tg-task-stars__star {
+  flex: 0 1 auto;
+  min-inline-size: 0;
+  inline-size: var(--_size);
+  aspect-ratio: 1;
+  overflow: visible;
+  fill: var(--tg-task-stars-empty);
+}
+
+/* Büyük boyda dört yıldız patinin parmakları gibi dizilir: ortadaki ikisi yukarıda. */
+.tg-task-stars__star:where([data-place='2'], [data-place='3']) {
+  transform: translateY(calc(var(--_rise) * -1));
+}
+
+.tg-task-stars__full {
+  fill: var(--tg-task-stars-full);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.tg-task-stars:where([data-playing]) .tg-task-stars__full {
+  animation:
+    tg-fade var(--tg-motion-fade) both,
+    tg-settle var(--tg-motion-place) both;
+  animation-delay: calc(var(--tg-delay-toe) * var(--_turn, 0));
+}
+
+.tg-task-stars:where([data-playing='settle']) :where([data-star='2']) {
+  --_turn: 1;
+}
+
+.tg-task-stars:where([data-playing='settle']) :where([data-star='3']) {
+  --_turn: 2;
+}
+
+.tg-task-stars:where([data-playing='settle']) :where([data-star='4']) {
+  --_turn: 3;
+}
+
+/* Zorunlu renkte kazanılan yıldız yazının rengiyle dolar, boş yıldız yalnızca kenardır. */
+@media (forced-colors: active) {
+  .tg-task-stars__star {
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: var(--tg-line-width-control);
+  }
+
+  .tg-task-stars__star :where(path) {
+    vector-effect: non-scaling-stroke;
+  }
+
+  .tg-task-stars__full {
+    fill: currentcolor;
+  }
+}

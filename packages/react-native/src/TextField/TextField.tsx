@@ -1,13 +1,16 @@
 import { useRef, useState } from 'react';
 import { StyleSheet, Text, TextInput, type TextInputInstance, type TextInputProps } from 'react-native';
-import { useControllableState, useMessages, type TextFieldKind, type TextFieldProps as CoreTextFieldProps } from '@tofygo/core';
+import { TextFieldTexts, useControllableState, useMessages, type TextFieldKind, type TextFieldProps as CoreTextFieldProps } from '@tofygo/core';
 import { Icon } from '../Icon/Icon.tsx';
 import { useTofy, useTokens } from '../TofyProvider/context.ts';
+import { useDisabled } from '../internal/disabled.ts';
+import { useRoomyInput } from '../internal/field-input.ts';
 import { FieldBox, FieldShell, useFieldLabel } from '../internal/field.tsx';
 import type { NativeProps } from '../internal/native-props.ts';
 import { useMergedRef } from '../internal/refs.ts';
 
 export interface TextFieldProps extends CoreTextFieldProps, Omit<NativeProps, 'ref'> {
+  /** Yazı alanına ulaşır: `ref.current?.focus()`. */
   ref?: React.Ref<TextInputInstance> | undefined;
 }
 
@@ -19,15 +22,17 @@ const kinds: Record<TextFieldKind, TextInputProps> = {
   url: { inputMode: 'url', autoCapitalize: 'none', autoCorrect: false },
 };
 
-export function TextField({ value, defaultValue = '', onChange, onSubmit, placeholder, kind = 'text', autoComplete, maxLength, icon, suffix, lang, size = 'md', disabled, readOnly, testID, style, ref, ...field }: TextFieldProps) {
-  const messages = useMessages();
+export function TextField({ value, defaultValue = '', onChange, onBlur, onSubmit, placeholder, kind = 'text', autoComplete, maxLength, icon, suffix, lang, size = 'md', disabled: off, readOnly, testID, style, ref, ...field }: TextFieldProps) {
+  const disabled = useDisabled(off);
+  const messages = useMessages(TextFieldTexts);
   const { audience } = useTofy();
   const t = useTokens();
   const input = useRef<TextInputInstance>(null);
   const [focused, setFocused] = useState(false);
   const [text, setText] = useControllableState({ value, defaultValue, onChange });
-  const left = maxLength === undefined ? undefined : messages.TextField.charactersLeft(maxLength - text.length);
+  const left = maxLength === undefined ? undefined : messages.charactersLeft(maxLength - text.length);
   const { fontFamily, fontSize } = t.field.type[size];
+  const roomyInput = useRoomyInput();
   return (
     <FieldShell {...field} style={style} aside={left !== undefined && <Text style={[t.type.helper, { color: t.text.soft }]}>{left}</Text>}>
       <FieldBox size={size} status={field.status} disabled={disabled} readOnly={readOnly} focused={focused} onPress={() => input.current?.focus()}>
@@ -42,7 +47,10 @@ export function TextField({ value, defaultValue = '', onChange, onSubmit, placeh
           onSubmitEditing={() => onSubmit?.(text)}
           enterKeyHint={onSubmit && 'done'}
           onFocus={() => setFocused(true)}
-          onBlur={() => setFocused(false)}
+          onBlur={() => {
+            setFocused(false);
+            onBlur?.(text);
+          }}
           placeholder={placeholder}
           placeholderTextColor={t.field.placeholder}
           selectionColor={t.border.focus}
@@ -54,10 +62,11 @@ export function TextField({ value, defaultValue = '', onChange, onSubmit, placeh
           accessibilityLanguage={lang}
           underlineColorAndroid="transparent"
           // Satır yüksekliği verilmez: iOS tek satırlık girişte yazıyı aşağı iter.
-          style={[styles.input, { fontFamily, fontSize, color: disabled ? t.field.disabledText : t.field.text }]}
+          style={[roomyInput, { fontFamily, fontSize, color: disabled ? t.field.disabledText : t.field.text }]}
         />
         {suffix && (
-          <Text style={[t.field.type[size], { color: t.text.soft }]} aria-hidden>
+          // Birim yazıldığı kadar yer alır, daralan giriştir. Yalnızca kutunun yarısını aşan birim alt satıra iner.
+          <Text style={[t.field.type[size], styles.suffix, { color: t.text.soft }]} aria-hidden>
             {suffix}
           </Text>
         )}
@@ -66,4 +75,4 @@ export function TextField({ value, defaultValue = '', onChange, onSubmit, placeh
   );
 }
 
-const styles = StyleSheet.create({ input: { flex: 1, minWidth: 0, padding: 0, outlineWidth: 0 } });
+const styles = StyleSheet.create({ suffix: { flexShrink: 0, maxWidth: '50%' } });

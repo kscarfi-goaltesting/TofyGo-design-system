@@ -1,0 +1,50 @@
+/* Alana bağlı liste, alanla aynı genişliktedir. Kabı `overlay.css`, satırları `options.css` içindedir. */
+.tg-option-list:where([data-form='anchored']) {
+  /* token-dışı: liste pencereyi aşmaz. Aşsaydı sayfa kayar, React Aria da kayınca listeyi kapatırdı. */
+  --_width: min(max(var(--trigger-width, 0px), var(--tg-option-list-min-width)), 100vw - 2 * var(--tg-overlay-edge));
+}
+
+.tg-option-list:where([data-preview]) {
+  margin-block-start: var(--tg-offset-touch);
+  --_width: 100%;
+}
+
+/* Satır yokken: bekleme ya da boş sonuç cümlesi. Yazısı satırlarla aynı hizadadır. */
+.tg-option-list__notice {
+  display: flex;
+  align-items: center;
+  min-block-size: var(--tg-size-touch);
+  padding: var(--tg-option-padding-block) var(--tg-option-padding-md);
+  color: var(--tg-option-text-soft);
+  font: var(--tg-option-type-sm);
+}
+
+/* Alanın içindeki değer: ikon ve yazı. */
+.tg-option-value {
+  display: flex;
+  flex: 1 1 auto;
+  gap: var(--tg-field-gap);
+  align-items: center;
+  min-inline-size: 0;
+}
+
+/* Uzun ad kesilmez: alt satıra iner, kutu da onunla uzar. */
+.tg-option-value__text {
+  min-inline-size: 0;
+  padding-block: var(--tg-option-list-value-padding-md);
+  overflow-wrap: anywhere;
+  text-align: start;
+}
+
+.tg-field__box:where([data-size='xs']) .tg-option-value__text {
+  padding-block: var(--tg-option-list-value-padding-xs);
+}
+
+.tg-option-value:where([data-empty]) {
+  color: var(--tg-field-placeholder);
+}
+
+/* Halkayı React Aria'nın bildiği klavye belirler: tarayıcı, fareyle açılan listede de odağı klavyeden sanıyor. */
+.tg-option-list__row:focus-visible:not([data-focus-visible]) {
+  outline: 0;
+}

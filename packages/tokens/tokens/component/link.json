@@ -28,10 +28,7 @@
       }
     },
     "gap": {
-      "$value": {
-        "value": 4,
-        "unit": "px"
-      },
+      "$value": "{inner.xs}",
       "$description": "Yazı ile dışarı çıkan ok arası"
     },
     "icon-size": {

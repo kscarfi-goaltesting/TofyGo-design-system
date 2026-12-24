@@ -1,0 +1,295 @@
+---
+description: "Dev patinin dört parmağından dört şehrin göründüğü, dokununca içine girilen pencere."
+icon: passport
+tone: night
+keywords:
+  - "CityWindow"
+  - "Yolculuk"
+  - "Çocuk"
+uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
+---
+
+# CityWindow
+
+| Grup | Platform | Kitle |
+| --- | --- | --- |
+| [Yolculuk](grup-yolculuk.md) | React ve React Native | Çocuk |
+
+## Canlı örnek
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/iframe.html?id=city-window--default&viewMode=story&example=1" %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/native/iframe.html?id=city-window--default&viewMode=story&example=1" %}
+
+{% endtab %}
+
+{% endtabs %}
+
+[Storybook'ta 4 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/city-window--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+
+## Ne zaman kullanılır
+
+{% columns %}
+{% column width="50%" %}
+
+### Kullanın
+
+- Tablette ve bilgisayarda yeni bir şehre girilirken.
+- Açılış ya da şehir ekranının tek büyük görseli olarak.
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+### Başkasını seçin
+
+- Şehirler arasından seçim yapılacaksa: [JourneyMap](journey-map.md)
+- Biten şehir gösterilecekse: [Stamp](stamp.md)
+- Becerilerin ilerlemesi gösterilecekse: [PawProgress](paw-progress.md)
+
+{% endcolumn %}
+{% endcolumns %}
+
+## Yap ve yapma
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/city-window/one-window-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/city-window/one-window-yap.webp" alt="Yap: Ekranda tek pencere var."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Ekranda tek pencere var.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/city-window/one-window-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/city-window/one-window-yapma.webp" alt="Yapma: İki pencere üst üste duruyor."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** İki pencere üst üste duruyor.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Pencere ekranın tek büyük görselidir. İkincisi gelince hangisine dokunulacağı belirsizleşir.
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/city-window/open-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/city-window/open-yap.webp" alt="Yap: Zemin düz bir renk."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Zemin düz bir renk.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/city-window/open-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/city-window/open-yapma.webp" alt="Yapma: Pencere bir kartın içinde."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Pencere bir kartın içinde.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Kart pencereyi bir resim kutusuna çevirir. Pati düz renkte kendi biçimiyle okunur.
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/city-window/label-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/city-window/label-yap.webp" alt="Yap: Butonun adı ne olacağını söyler: &quot;Open London&quot;."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Butonun adı ne olacağını söyler: "Open London".
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/city-window/label-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/city-window/label-yapma.webp" alt="Yapma: Altında uzun bir açıklama var."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Altında uzun bir açıklama var.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Çocuk patiyi zaten dokunulacak yer olarak görür. Uzun yazı onu durdurur.
+
+## Parçaları
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/city-window/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/city-window/parcalar.webp" alt="CityWindow bileşeninin numaralı parçaları: 1 Şehrin parmağı, 2 Öbür parmaklar, 3 Yastık"></picture></figure>
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+1. **Şehrin parmağı.** İçine girilecek şehir. Günün hangi saatiyse o parmakta durur.
+2. **Öbür parmaklar.** Soldan sağa sabah, öğle, öğleden sonra ve akşam.
+3. **Yastık.** Düz mor. Üstünde şehrin adı yazar.
+
+{% endcolumn %}
+{% endcolumns %}
+
+## Davranış
+
+| Durum | Ne olur |
+| --- | --- |
+| **Dar yer** | 480 px altında şehirler seçilmez. Düz pati kalır, dokununca Tofy geçer ve şehir açılır. |
+| **Şehrin yeri** | Verilen şehir kendi saatinin parmağında durur. Öbür parmaklarda ilk dört şehir görünür. |
+| **Aynı şehir** | Giriş hareketi bir kez oynar. İkinci dokunuşta şehir hemen açılır. |
+| **Çizim gelene kadar** | Parmakların içi açık liladır, yeri baştan ayrılır. |
+
+## Hareket
+
+| Ne zaman | Ne olur | Token'lar |
+| --- | --- | --- |
+| **Fare gelince** | Şehrin parmağı 8 px kalkar. | `motion.lift` |
+| **Dokununca** | Parmak ortaya gelir ve pencereyi kaplar. 3000 ms sürer. | `ease.flow` |
+| **Yeniden dokununca** | Beklemeden şehre girilir. |  |
+
+## Metin
+
+- Butonun adı "Open" ve şehrin adıdır.
+- Şehrin ülkesi yazılmaz.
+
+| Kime | Yazın | Yazmayın |
+| --- | --- | --- |
+| Çocuk | *Open London* | *Tap here to begin your London adventure* |
+
+## Erişilebilirlik
+
+**Ekran okuyucu şöyle okur:**
+
+> Open London, button
+
+| Tuş | Ne yapar |
+| --- | --- |
+| <kbd>Enter ya da Boşluk</kbd> | Şehre girer. Hareket sürerken herhangi bir tuş onu bitirir. |
+
+- Parmaklardaki şehirler süstür, okunmaz.
+- Hareketi azaltan çocukta şehir hemen açılır.
+
+## Kod
+
+Olduğu gibi çalışır. Her derlemede denenir.
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="CityWindowExample.tsx" %}
+```tsx
+import { useState } from 'react';
+import { CityWindow, Heading, Stack } from '@tofygo/react';
+
+export default function Example() {
+  const [open, setOpen] = useState(false);
+  return (
+    <Stack gap="lg" align="center">
+      <Heading level={1} align="center">
+        {open ? 'You are in London.' : 'Where next?'}
+      </Heading>
+      <CityWindow city="london" label="Open London" size="xl" onEnter={() => setOpen(true)} />
+    </Stack>
+  );
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="CityWindowExample.tsx" %}
+```tsx
+import { useState } from 'react';
+import { CityWindow, Heading, Stack } from '@tofygo/react-native';
+
+export default function Example() {
+  const [open, setOpen] = useState(false);
+  return (
+    <Stack gap="lg" align="center">
+      <Heading level={1} align="center">
+        {open ? 'You are in London.' : 'Where next?'}
+      </Heading>
+      <CityWindow city="london" label="Open London" size="xl" onEnter={() => setOpen(true)} />
+    </Stack>
+  );
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
+
+## Prop'lar
+
+| Prop | Tip | Varsayılan | Ne yapar |
+| --- | --- | --- | --- |
+| `city` (zorunlu) | `'cairo' \| 'istanbul' \| 'lisbon' \| 'london' \| 'new-york' \| 'rio' \| 'seoul' \| 'tokyo'` |  | Girilecek şehir. |
+| `label` (zorunlu) | `string` |  | Butonun adı: "Open London". |
+| `onEnter` (zorunlu) | `() => void` |  | Pencereden içeri girilince. Dokunuş hareketi beklemez. |
+| `size` | `'lg' \| 'xl'` | `'lg'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
+
+<details>
+
+<summary>Bütün bileşenlerde bulunan prop'lar</summary>
+
+| Prop | Tip | Varsayılan | Ne yapar |
+| --- | --- | --- | --- |
+| `testID` | `string` |  | Testte bileşeni bulmak için ad. Web'de `data-testid` olur. |
+| `className` | `string` |  | Ek sınıf. Bileşenin dışını düzenler: yer, genişlik. İçini değiştirmek için token kullanılır. Yalnızca React. |
+| `id` | `string` |  | Kök öğenin kimliği. Yalnızca React. |
+| `ref` | `Ref<HTMLButtonElement>` |  | Kök öğeye ulaşır: odak vermek, ölçmek. Yalnızca React. |
+| `style` | `StyleProp<ViewStyle>` |  | Dış kutunun yeri ve boyu: `flex`, `margin`, `alignSelf`. Renk ve köşe token'dan gelir, burada değiştirilmez. Yalnızca React Native. |
+| `ref` | `Ref<HostInstance>` |  | Kök öğeye ulaşır: odak vermek, ölçmek. Yalnızca React Native. |
+
+</details>
+
+## Token'lar
+
+Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `packages/tokens/tokens/component`.
+
+<details>
+
+<summary>CityWindow okur: 8 bileşen token'ı</summary>
+
+| Token | Değer | Bağlı olduğu |
+| --- | --- | --- |
+| `city-window.frame` | `#3a2462` | `ink.night-train.fill` |
+| `city-window.lift` | 8 px |  |
+| `city-window.paw` | `#8350da` | `ink.passport.fill` |
+| `city-window.radius` | 24 px | `radius.card` |
+| `city-window.text` | `#ffffff` | `ink.passport.text` |
+| `city-window.wait` | açık `#e3ddfc`, koyu `#4a3175` | `fill.primary.subtle` |
+| `city-window.width.lg` | 480 px |  |
+| `city-window.width.xl` | 720 px |  |
+
+</details>
+
+Doğrudan okuduğu anlamsal değerler: `line-width.control` `motion.enter` `motion.fade` `motion.lift` `type.title.narrow` `type.title.wide`
+
+## Yakın bileşenler
+
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>JourneyMap</strong></td><td>Şehirler arası yol: gezilen şehirler, çocuğun bulunduğu yer ve sıradaki durak.</td><td><a href="journey-map.md">journey-map.md</a></td><td></td></tr><tr><td><strong>Stamp</strong></td><td>Biten bir şehrin damgası ve henüz basılmamış damganın yeri.</td><td><a href="stamp.md">stamp.md</a></td><td></td></tr><tr><td><strong>PawProgress</strong></td><td>Bir şehrin dört becerisini patinin dört parmağıyla gösterir.</td><td><a href="paw-progress.md">paw-progress.md</a></td><td></td></tr><tr><td><strong>TofyStage</strong></td><td>Tofy’nin sahnesi: on altı hareketinden birini doğru yerde ve bir kez oynatır.</td><td><a href="tofy-stage.md">tofy-stage.md</a></td><td></td></tr></tbody></table>

@@ -1,0 +1,389 @@
+---
+description: "Yetişkinin dosya verdiği alan: seçer ya da bırakır, her dosya bir satır olur."
+icon: pen-to-square
+tone: lilac
+keywords:
+  - "FileUpload"
+  - "Form"
+  - "Yetişkin"
+uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
+---
+
+# FileUpload
+
+| Grup | Platform | Kitle |
+| --- | --- | --- |
+| [Form](grup-form.md) | React ve React Native | Yetişkin |
+
+## Canlı örnek
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/iframe.html?id=file-upload--default&viewMode=story&example=1" %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/native/iframe.html?id=file-upload--default&viewMode=story&example=1" %}
+
+{% endtab %}
+
+{% endtabs %}
+
+[Storybook'ta 4 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/file-upload--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+
+## Ne zaman kullanılır
+
+{% columns %}
+{% column width="50%" %}
+
+### Kullanın
+
+- Öğretmen kelime listesi ya da sınıf listesi yükler.
+- Dosyanın türü ve boyu baştan bellidir.
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+### Başkasını seçin
+
+- Çocuk ekranında. Çocuktan dosya ve fotoğraf istenmez
+- Çocuğun resmi gösterilecekse. Fotoğraf yerine hayvanlı avatar vardır: [Avatar](avatar.md)
+- Birkaç satır yazı yetiyorsa: [Textarea](textarea.md)
+
+{% endcolumn %}
+{% endcolumns %}
+
+## Yap ve yapma
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/file-upload/say-limits-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/file-upload/say-limits-yap.webp" alt="Yap: Tür ve en büyük boy alanda yazıyor."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Tür ve en büyük boy alanda yazıyor.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/file-upload/say-limits-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/file-upload/say-limits-yapma.webp" alt="Yapma: Alan neyi aldığını söylemiyor."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Alan neyi aldığını söylemiyor.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Sınırı seçtikten sonra öğrenen kişi dosyayı iki kez hazırlar.
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/file-upload/say-next-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/file-upload/say-next-yap.webp" alt="Yap: Satır ne yapılacağını söylüyor."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Satır ne yapılacağını söylüyor.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/file-upload/say-next-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/file-upload/say-next-yapma.webp" alt="Yapma: Satırda hata kodu var."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Satırda hata kodu var.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Kod kimseye bir sonraki adımı göstermez.
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/file-upload/say-what-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/file-upload/say-what-yap.webp" alt="Yap: Ad dosyanın ne olduğunu, açıklama içini söylüyor."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Ad dosyanın ne olduğunu, açıklama içini söylüyor.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/file-upload/say-what-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/file-upload/say-what-yapma.webp" alt="Yapma: Ad yalnızca &quot;Upload&quot;."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Ad yalnızca "Upload".
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Ekran okuyucu yalnızca alanın adını okuduğunda da ne isteneceği bellidir.
+
+## Parçaları
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/file-upload/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/file-upload/parcalar.webp" alt="FileUpload bileşeninin numaralı parçaları: 1 Ad, 2 Dosya yeri, 3 Sınırlar, 4 Dosya satırı, 5 İlerleme, 6 Kaldır"></picture></figure>
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+1. **Ad.** Hangi dosyanın istendiğini söyler.
+2. **Dosya yeri.** Bütün alan basılır ve dosya bırakılır. Kesik çizgi doldurulacak yer demektir.
+3. **Sınırlar.** Alınan türler ve en büyük boy.
+4. **Dosya satırı.** Ad, boy ve durum.
+5. **İlerleme.** Yükleme sürerken çubuk ve giden boy.
+6. **Kaldır.** Sorusuz kaldırır. Yarıda kalanda yanında yeniden dene durur.
+
+{% endcolumn %}
+{% endcolumns %}
+
+## Davranış
+
+| Durum | Ne olur |
+| --- | --- |
+| **Seçme** | Bütün alan basılır. Web’de tarayıcının, native’de `openPicker` ile verilen seçici açılır. |
+| **Bırakma** | Web’de dosya alana sürüklenebilir. Aynı iş butonla da yapılır. |
+| **Uymayan dosya** | Uygulamaya gitmez. Hangi dosyanın neden alınmadığı alanın altında yazar. |
+| **Tek dosya** | `multiple` yoksa dosya gelince yer kapanır, kaldırılınca geri gelir. |
+| **Yükleme** | Yüklemeyi uygulama yapar. Durumu `useFileUpload` tutar ve `files` ile gelir. |
+| **Duyuru** | Başlayan, biten ve yarıda kalan her dosya ekran okuyucuya söylenir. |
+
+## Hareket
+
+| Ne zaman | Ne olur | Token'lar |
+| --- | --- | --- |
+| **Dosya alanın üstüne gelince** | Yüzey tek renk olur ve "Drop to add" yazar. | `motion.state` |
+| **Dosya eklenince** | Satır aşağıdan yükselerek gelir. | `motion.open` `motion.fade` |
+| **Yükleme ilerleyince** | Çubuk uzar, geri gitmez. | `motion.progress` |
+
+## Metin
+
+- Ad, dosyanın ne olduğunu söyler.
+- Yarıda kalan satır ne yapılacağını söyler.
+- Hata kodu yazılmaz.
+
+| Kime | Yazın | Yazmayın |
+| --- | --- | --- |
+| Yetişkin | *Word list* | *Upload* |
+| Yetişkin | *This file is over 10 MB. Pick a smaller one.* | *Upload error 413.* |
+
+## Erişilebilirlik
+
+**Ekran okuyucu şöyle okur:**
+
+> Word list, One word in each row. CSV, Up to 10 MB
+>
+> words.csv is uploaded.
+>
+> Remove words.csv, button
+
+| Tuş | Ne yapar |
+| --- | --- |
+| <kbd>Tab</kbd> | Alana, sonra her satırın butonlarına gelir. |
+| <kbd>Enter ya da Boşluk</kbd> | Dosya seçiciyi açar. |
+
+- Sürükleme tek yol değildir: klavye ve dokunma aynı işi yapar.
+- Satır kaldırılınca odak sıradaki satıra, satır kalmadıysa alana geçer.
+
+## Kod
+
+Olduğu gibi çalışır. Her derlemede denenir.
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="FileUploadExample.tsx" %}
+```tsx
+import { Button, Card, FileUpload, Stack, useFileUpload } from '@tofygo/react';
+
+export default function Example() {
+  // Gerçek uygulamada onUpload yüklemeyi başlatır ve ilerledikçe upload.progress çağırır.
+  const upload = useFileUpload({ onUpload: () => {} });
+  return (
+    <Card>
+      <Stack gap="md">
+        <FileUpload
+          label="Word list"
+          description="One word in each row."
+          multiple
+          accept={['.csv']}
+          maxBytes={10 * 1024 * 1024}
+          files={upload.items}
+          onPick={upload.add}
+          onRemove={upload.remove}
+          onRetry={upload.retry}
+          openPicker={() => Promise.resolve([{ name: 'example-words.csv', bytes: 48_000, uri: 'file:///example-words.csv' }])}
+        />
+        <Button disabled={upload.items.length === 0 || upload.isBusy}>Add the words</Button>
+      </Stack>
+    </Card>
+  );
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="FileUploadExample.tsx" %}
+```tsx
+import { Button, Card, FileUpload, Stack, useFileUpload } from '@tofygo/react-native';
+
+export default function Example() {
+  // Gerçek uygulamada onUpload yüklemeyi başlatır ve ilerledikçe upload.progress çağırır.
+  const upload = useFileUpload({ onUpload: () => {} });
+  return (
+    <Card>
+      <Stack gap="md">
+        <FileUpload
+          label="Word list"
+          description="One word in each row."
+          multiple
+          accept={['.csv']}
+          maxBytes={10 * 1024 * 1024}
+          files={upload.items}
+          onPick={upload.add}
+          onRemove={upload.remove}
+          onRetry={upload.retry}
+          openPicker={() => Promise.resolve([{ name: 'example-words.csv', bytes: 48_000, uri: 'file:///example-words.csv' }])}
+        />
+        <Button disabled={upload.items.length === 0 || upload.isBusy}>Add the words</Button>
+      </Stack>
+    </Card>
+  );
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
+
+## Prop'lar
+
+| Prop | Tip | Varsayılan | Ne yapar |
+| --- | --- | --- | --- |
+| `onPick` (zorunlu) | `(files: PickedFile[]) => void` |  | Dosya seçilince ya da bırakılınca. Türü ya da boyu uymayanlar gelmez, kullanıcıya yazılır. |
+| `label` (zorunlu) | `string` |  | Alanın adı. Hep görünür; kaybolan yer tutucu etiketin yerine geçmez. |
+| `accept` | `readonly string[]` |  | Kabul edilen türler: `['application/pdf', '.csv']`. |
+| `multiple` | `boolean` |  | Birden çok dosya seçilebilsin mi? |
+| `maxBytes` | `number` |  | Bir dosyanın en büyük boyu, bayt. Sınır ekranda yazar. |
+| `files` | `readonly UploadItem[]` | `[]` | Yüklenen dosyalar. Yüklemeyi uygulama yapar, durumunu buradan verir. |
+| `onRemove` | `(id: string) => void` |  | Dosya listeden çıkarılınca kimliğiyle çalışır. |
+| `onRetry` | `(id: string) => void` |  | “Try again” butonuna basılınca dosyanın kimliğiyle çalışır. |
+| `openPicker` | `() => Promise<PickedFile[]>` |  | Yalnızca native: sistem dosya seçicisini açan işlev. Kütüphane bir seçiciye bağlanmaz. |
+| `size` | `'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
+| `hideLabel` | `boolean` |  | Etiketi görünmez yapar, ekran okuyucuya bırakır. Yalnızca anlamı çevresinden belli olan alanda. |
+| `description` | `string` |  | Etiketin altındaki kısa açıklama. Yazmaya başlamadan önce okunur. |
+| `message` | `string` |  | Alanın altındaki cümle. `status` ile birlikte sonucu ve ne yapılacağını söyler. |
+| `status` | `'default' \| 'correct' \| 'not-yet'` |  | Alanın sonucu. Kenar rengiyle birlikte ikon da değişir. |
+| `optional` | `boolean` |  | Boş bırakılabiliyorsa etiketin yanına "optional" yazar. Zorunlu alan yıldızla işaretlenmez. |
+| `disabled` | `boolean` |  | Şu an kullanılamıyor. Yazısı okunur kalır. |
+| `readOnly` | `boolean` |  | Değer okunur ve kopyalanır, değiştirilmez. |
+
+### UploadItem
+
+| Prop | Tip | Varsayılan | Ne yapar |
+| --- | --- | --- | --- |
+| `name` (zorunlu) | `string` |  | Dosyanın adı. |
+| `bytes` | `number` |  | Bayt. |
+| `state` (zorunlu) | `'loading' \| 'done' \| 'not-yet'` |  | Yükleniyor, bitti ya da henüz olmadı. |
+| `progress` | `number` |  | 0 ile 1 arası. Bilinmiyorsa verilmez. |
+| `message` | `string` |  | Olmadıysa ne yapılacağı: "This file is over 10 MB. Pick a smaller one." |
+
+### PickedFile
+
+Seçilen dosya. Web'de `file`, native'de `uri` doludur.
+
+| Prop | Tip | Varsayılan | Ne yapar |
+| --- | --- | --- | --- |
+| `name` (zorunlu) | `string` |  | Dosyanın adı. |
+| `bytes` | `number` |  | Bayt. |
+| `mimeType` | `string` |  | Türü: `application/pdf`. |
+| `file` | `Blob` |  | Yalnızca web: tarayıcının `File` nesnesi. |
+| `uri` | `string` |  | Yalnızca native: dosyanın yeri. |
+
+<details>
+
+<summary>Bütün bileşenlerde bulunan prop'lar</summary>
+
+| Prop | Tip | Varsayılan | Ne yapar |
+| --- | --- | --- | --- |
+| `testID` | `string` |  | Testte bileşeni bulmak için ad. Web'de `data-testid` olur. |
+| `className` | `string` |  | Ek sınıf. Bileşenin dışını düzenler: yer, genişlik. İçini değiştirmek için token kullanılır. Yalnızca React. |
+| `id` | `string` |  | Kök öğenin kimliği. Yalnızca React. |
+| `ref` | `Ref<HTMLInputElement>` |  | Kök öğeye ulaşır: odak vermek, ölçmek. Yalnızca React. |
+| `style` | `StyleProp<ViewStyle>` |  | Dış kutunun yeri ve boyu: `flex`, `margin`, `alignSelf`. Renk ve köşe token'dan gelir, burada değiştirilmez. Yalnızca React Native. |
+| `ref` | `Ref<HostInstance>` |  | Kök öğeye ulaşır: odak vermek, ölçmek. Yalnızca React Native. |
+
+</details>
+
+## Token'lar
+
+Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `packages/tokens/tokens/component`.
+
+<details>
+
+<summary>FileUpload okur: 33 bileşen token'ı</summary>
+
+| Token | Değer | Bağlı olduğu |
+| --- | --- | --- |
+| `file-upload.border` | açık `#8066b4`, koyu `#9c86cc` | `border.empty-stamp` |
+| `file-upload.choose-fill` | açık `#e3ddfc`, koyu `#5b4386` | `fill.secondary.default` |
+| `file-upload.choose-height.lg` | 48 px | `size.control.md` |
+| `file-upload.choose-height.md` | 40 px | `size.control.sm` |
+| `file-upload.choose-padding` | 20 px |  |
+| `file-upload.choose-radius.lg` | 16 px | `radius.control.md` |
+| `file-upload.choose-radius.md` | 14 px | `radius.control.sm` |
+| `file-upload.choose-text` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-secondary` |
+| `file-upload.choose-type.lg` | Atkinson Hyperlegible Next 700, 18/1.2 | `type.control.md` |
+| `file-upload.choose-type.md` | Atkinson Hyperlegible Next 700, 16/1.2 | `type.control.sm` |
+| `file-upload.disabled-border` | açık `#d7cbf7`, koyu `#5b4386` | `border.disabled` |
+| `file-upload.disabled-text` | açık `#5f5180`, koyu `#b596e9` | `text.disabled` |
+| `file-upload.drop-fill` | açık `#8350da`, koyu `#b596e9` | `fill.primary.default` |
+| `file-upload.drop-text` | açık `#ffffff`, koyu `#3a2462` | `text.on-primary` |
+| `file-upload.drop-type` | Atkinson Hyperlegible Next 700, 20/1.2 | `type.control.lg` |
+| `file-upload.fill` | açık `#efe8fb`, koyu `#3a2462` | `fill.primary.subtlest` |
+| `file-upload.gap` | 16 px | `space.sm` |
+| `file-upload.name` | Atkinson Hyperlegible Next 700, 18/1.3 | `type.label` |
+| `file-upload.not-yet-border` | açık `#765e04`, koyu `#ffd966` | `border.not-yet` |
+| `file-upload.padding.lg` | 32 px | `space.lg` |
+| `file-upload.padding.md` | 24 px | `space.md` |
+| `file-upload.place-fill` | açık `#ffffff`, koyu `#2f1d52` | `surface.default` |
+| `file-upload.place.lg` | 64 px |  |
+| `file-upload.place.md` | 48 px |  |
+| `file-upload.place-radius.lg` | 24 px |  |
+| `file-upload.place-radius.md` | 16 px |  |
+| `file-upload.pressed` | açık `#e3ddfc`, koyu `#4a3175` | `fill.primary.subtle` |
+| `file-upload.radius` | 24 px | `radius.card` |
+| `file-upload.row-fill` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
+| `file-upload.row-gap` | 8 px | `space.xs` |
+| `file-upload.row-padding` | 16 px | `space.sm` |
+| `file-upload.row-radius` | 16 px | `radius.inner` |
+| `file-upload.text-gap` | 4 px |  |
+
+</details>
+
+Doğrudan okuduğu anlamsal değerler: `border.focus` `fill.disabled` `line-width.control` `line-width.focus` `motion.fade` `motion.open` `motion.state` `offset.focus` `text.default` `text.soft` `type.body` `type.helper`
+
+## Yakın bileşenler
+
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>ProgressBar</strong></td><td>Süren bir işin ne kadarının bittiğini çubuk ve sayıyla gösterir.</td><td><a href="progress-bar.md">progress-bar.md</a></td><td></td></tr><tr><td><strong>TextField</strong></td><td>Kısa bir yazının girildiği alan: etiketi, yardımı ve sonucu hep birlikte durur.</td><td><a href="text-field.md">text-field.md</a></td><td></td></tr><tr><td><strong>Textarea</strong></td><td>Birkaç cümlelik yazı alır ve yazı geldikçe uzar.</td><td><a href="textarea.md">textarea.md</a></td><td></td></tr><tr><td><strong>Alert</strong></td><td>Sayfanın içinde durur ve bir durumu, onunla birlikte ne yapılacağını anlatır.</td><td><a href="alert.md">alert.md</a></td><td></td></tr></tbody></table>

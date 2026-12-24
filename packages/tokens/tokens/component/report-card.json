@@ -1,0 +1,69 @@
+{
+  "$description": "ReportCard: raporun bir kartı",
+  "report-card": {
+    "padding": {
+      "$type": "dimension",
+      "md": {
+        "$value": "{space.md}"
+      },
+      "lg": {
+        "$value": "{space.lg}"
+      }
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.md}",
+      "$description": "Başlık, içerik ve yapılacak iş arası"
+    },
+    "text-gap": {
+      "$type": "dimension",
+      "$value": "{space.xs}",
+      "$description": "Başlık ile özet arası"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.card}"
+    },
+    "fill": {
+      "$type": "color",
+      "$value": "{surface.default}"
+    },
+    "next": {
+      "padding": {
+        "$type": "dimension",
+        "$value": "{space.sm}"
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": "{space.sm}",
+        "$description": "Cümle ile buton arası"
+      },
+      "text-gap": {
+        "$type": "dimension",
+        "$value": "{inner.xs}",
+        "$description": "\"Next step\" ile cümle arası"
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{radius.inner}"
+      },
+      "fill": {
+        "$type": "color",
+        "$value": "{fill.neutral.default}",
+        "$description": "Yapılacak tek işin zemini"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{text.on-neutral}"
+      },
+      "name": {
+        "$type": "typography",
+        "$value": "{type.helper}"
+      },
+      "type": {
+        "$type": "typography",
+        "$value": "{type.body-strong}"
+      }
+    }
+  }
+}

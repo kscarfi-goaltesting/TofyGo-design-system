@@ -1,0 +1,102 @@
+---
+description: "Yeni bir ize yer var. Önce var olana bakın, sonra ekleyin."
+icon: code-branch
+tone: paper
+---
+
+# Katkı
+
+## Eklemeden önce üç soru
+
+1. Var olan bir bileşen bir prop ile bunu yapabilir mi?
+2. En az iki ekranda gerekiyor mu? Tek ekranlık parça uygulamada kalır.
+3. Çocuğun işini kolaylaştırıyor mu, yoksa yalnızca süslüyor mu?
+
+## Yeni bileşen, yedi adım
+
+<figure><img src=".gitbook/assets/sema/katki/yol.svg" alt="Yedi adım: matris, tip, token, kod, belge, denetim, göz"></figure>
+
+{% stepper %}
+{% step %}
+
+### Matrise yazın
+
+Adını, kitlesini ve grubunu `docs/bilesen-matrisi.json` dosyasına ekleyin.
+
+{% endstep %}
+
+{% step %}
+
+### Tipini yazın
+
+Prop tipi `packages/core/src/components` içinde bir kez yazılır. İki kütüphane de onu okur.
+
+{% endstep %}
+
+{% step %}
+
+### Token’ını açın
+
+Kendi dosyasını `packages/tokens/tokens/component` içine koyun, `pnpm tokens` çalıştırın.
+
+{% endstep %}
+
+{% step %}
+
+### İki platformu birlikte yazın
+
+Prop adları ve varsayılanlar aynı olur.
+
+{% endstep %}
+
+{% step %}
+
+### Belgesini ekleyin
+
+Hikâye, belge, doğru ve yanlış örneği `apps/docs/src/components` içindedir. Bu kitabın sayfası oradan üretilir.
+
+{% endstep %}
+
+{% step %}
+
+### Denetleyin
+
+```bash
+node scripts/check.ts BileşenAdı
+```
+
+Tip, test, erişilebilirlik ve taşma birlikte denetlenir.
+
+{% endstep %}
+
+{% step %}
+
+### Gözünüzle bakın
+
+Açık, koyu, 390 px ve 1280 px. Testten geçmek yetmez.
+
+{% endstep %}
+{% endstepper %}
+
+## Komutlar
+
+| Komut | Ne yapar |
+| --- | --- |
+| `pnpm install && pnpm tokens` | Depoyu ilk indirince: bağımlılıkları kurar, token dosyalarını üretir |
+| `pnpm storybook` | Bileşenleri yerelde açar |
+| `pnpm storybook:native` | React Native bileşenlerinin tarayıcı önizlemesini açar |
+| `pnpm tokens` | CSS, TypeScript, native ve Figma dosyalarını üretir |
+| `pnpm kitap` | Bu kitabın üretilen sayfalarını yazar ve siteyi derler |
+| `pnpm verify` | Bütün kalite kapılarını koşar. Göndermeden önce yeşil olmalı |
+
+## Bu kitabı değiştirmek
+
+- Bileşen sayfaları üretilir. Metni düzeltmek için `X.doc.ts` dosyasını değiştirin.
+- Öteki sayfalar `kitap/` klasöründe düz Markdown’dır. Doğrudan düzeltin.
+- Bir sayfanın üretilip üretilmediği dosyanın başındaki `uretildi` satırında yazar.
+
+## Göndermek
+
+- Bir bileşen tek commit: kod, test, hikâye ve belge birlikte.
+- Yaşanan her hata `docs/build-log.md` dosyasına nedeniyle yazılır.
+- Kalıcı kararlar `docs/decisions` klasörüne kısa bir kayıtla eklenir.

@@ -1,0 +1,243 @@
+import { useRef, type ReactNode } from 'react';
+import { StyleSheet, Text, View, type TextStyle } from 'react-native';
+import { TableTexts, useMessages, useTable, type TableColumn, type TableProps as CoreTableProps, type TableSize } from '@tofygo/core';
+import { ArrowDownIcon, ArrowUpIcon, SortIcon } from '@tofygo/icons';
+import { Checkbox } from '../Checkbox/Checkbox.tsx';
+import { Icon } from '../Icon/Icon.tsx';
+import { IconButton } from '../IconButton/IconButton.tsx';
+import { Select } from '../Select/Select.tsx';
+import { Skeleton } from '../Skeleton/Skeleton.tsx';
+import { useTokens } from '../TofyProvider/context.ts';
+import { useAnnounce } from '../internal/announce.ts';
+import { ChoiceBox } from '../internal/choice.tsx';
+import { RowContext, useContainer } from '../internal/container.tsx';
+import { InkContext } from '../internal/ink.ts';
+import type { NativeProps } from '../internal/native-props.ts';
+import { PressBox } from '../internal/press.tsx';
+
+export interface TableProps<Row> extends CoreTableProps<Row>, NativeProps {}
+
+/** Beklerken çizilen satır sayısı. */
+const WAITING = [0, 1, 2, 3];
+
+export function Table<Row>({ caption, hideCaption, empty, size = 'md', testID, style, ref, ...data }: TableProps<Row>) {
+  const messages = useMessages(TableTexts);
+  const t = useTokens();
+  const token = t.table;
+  const spoken = useRef(false);
+  const { reached, width, onLayout } = useContainer();
+  const table = useTable(data);
+  const count = table.count > 0 ? messages.selected(table.count) : '';
+  useAnnounce(table.news, spoken);
+  const narrow = width === null ? !reached.includes('md') : width < token.narrow;
+  const form = { ...data, table, size, caption };
+  return (
+    <View ref={ref} testID={testID} onLayout={onLayout} style={[styles.root, { gap: token.gap }, style]}>
+      {(!hideCaption || count !== '') && (
+        <View style={[styles.top, { gap: token.gap }]}>
+          {!hideCaption && <Text style={[token.caption, { color: token.text }]}>{caption}</Text>}
+          <Text accessibilityLiveRegion="polite" style={[t.type.helper, { color: token.soft }]}>
+            {count}
+          </Text>
+        </View>
+      )}
+      {table.isEmpty ? (
+        <View style={{ padding: token.padding, borderRadius: token.radius, backgroundColor: token.fill }}>
+          <Value style={[token.type[size], { color: token.text }]}>{empty ?? messages.empty}</Value>
+        </View>
+      ) : narrow ? (
+        <Cards {...form} />
+      ) : (
+        // Hücredeki parçanın yatay yerini sütun verir.
+        <RowContext value="aligned">
+          <Rows {...form} />
+        </RowContext>
+      )}
+    </View>
+  );
+}
+
+interface FormProps<Row> extends CoreTableProps<Row> {
+  table: ReturnType<typeof useTable<Row>>;
+  size: TableSize;
+}
+
+/** Hücre yazıysa rengini ve boyunu tablodan alır; bileşense olduğu gibi durur. */
+function Value({ children, style }: { children: ReactNode; style: (TextStyle | false | undefined)[] }) {
+  return typeof children === 'string' || typeof children === 'number' ? <Text style={style}>{children}</Text> : children;
+}
+
+/** Satırın adı olan sütun iki pay alır, öbürleri birer. */
+const shareOf = <Row,>(column: TableColumn<Row>, primary: TableColumn<Row> | undefined) => ({ flex: column === primary ? 2 : 1, alignItems: column.align === 'end' ? ('flex-end' as const) : ('flex-start' as const) });
+
+/** Geniş kap: satırlar ve sütunlar. */
+function Rows<Row>({ caption, columns, rows, rowId, rowLabel, loading, table, size }: FormProps<Row>) {
+  const messages = useMessages(TableTexts);
+  const token = useTokens().table;
+  const line = [styles.line, { minHeight: token.row[size], gap: token.cellGap, paddingHorizontal: token.padding, paddingVertical: token.cellBlock[size] }];
+  // Çizgi satırın payından yer alır, yüksekliğine eklenmez.
+  const divider = { paddingTop: token.cellBlock[size] - 1, borderTopWidth: 1, borderTopColor: token.divider };
+  return (
+    <View role="table" aria-label={caption} aria-busy={loading} style={[styles.sheet, { borderRadius: token.radius, backgroundColor: token.fill }]}>
+      <View role="row" style={line}>
+        {table.selects && (
+          <View role="columnheader">
+            <SelectBox label={messages.selectAll} checked={table.some ? 'mixed' : table.all} disabled={rows.length === 0} onPress={() => table.toggleAll(!table.all)} />
+          </View>
+        )}
+        {columns.map((column) => (
+          <View key={column.id} role="columnheader" style={shareOf(column, table.primary)}>
+            {table.isSortable(column) ? (
+              <SortButton label={column.header} direction={table.directionOf(column)} end={column.align === 'end'} onPress={() => table.sortBy(column)} />
+            ) : (
+              <Text style={[token.header, { color: token.soft }]}>{column.header}</Text>
+            )}
+          </View>
+        ))}
+      </View>
+      {table.isWaiting
+        ? WAITING.map((index) => (
+            <View key={index} style={[line, divider]}>
+              {columns.map((column, at) => (
+                <View key={column.id} style={{ flex: column === table.primary ? 2 : 1 }}>
+                  <Skeleton count={1} label={index + at === 0 ? messages.loading : undefined} />
+                </View>
+              ))}
+            </View>
+          ))
+        : rows.map((row) => {
+            const key = rowId(row);
+            const selected = table.isSelected(key);
+            return (
+              <View key={key} role="row" style={[line, divider, selected && { backgroundColor: token.selected }]}>
+                {table.selects && (
+                  <View role="cell">
+                    <SelectBox label={messages.select(rowLabel(row))} checked={selected} onPress={() => table.toggle(key, !selected)} />
+                  </View>
+                )}
+                {columns.map((column) => (
+                  <View key={column.id} role={column === table.primary ? 'rowheader' : 'cell'} style={shareOf(column, table.primary)}>
+                    <Value style={[column === table.primary ? token.strong[size] : token.type[size], { color: token.text }, column.align === 'end' && styles.end]}>{column.cell(row)}</Value>
+                  </View>
+                ))}
+              </View>
+            );
+          })}
+    </View>
+  );
+}
+
+function SelectBox({ label, checked, size = 'sm', disabled = false, onPress }: { label: string; checked: boolean | 'mixed'; size?: 'sm' | 'md'; disabled?: boolean; onPress: () => void }) {
+  const t = useTokens();
+  const side = t.choice.box[size];
+  return (
+    <PressBox role="checkbox" aria-label={label} aria-checked={checked} onPress={onPress} inactive={disabled} sound="select" pressedFill={t.table.pressed} radius={t.choice.boxRadius} touch={{ width: side, height: side }}>
+      <ChoiceBox checked={checked === true} indeterminate={checked === 'mixed'} size={size} disabled={disabled} />
+    </PressBox>
+  );
+}
+
+function SortButton({ label, direction, end, onPress }: { label: string; direction: ReturnType<ReturnType<typeof useTable>['directionOf']>; end: boolean; onPress: () => void }) {
+  const messages = useMessages(TableTexts);
+  const t = useTokens();
+  const token = t.table;
+  const height = t.size.control.xs;
+  return (
+    <PressBox
+      aria-label={direction ? `${messages.sortBy(label)}, ${messages[direction](label)}` : messages.sortBy(label)}
+      onPress={onPress}
+      pressedFill={token.pressed}
+      radius={token.sortRadius}
+      touch={{ width: t.size.touch, height }}
+      style={[styles.line, { flexDirection: end ? 'row-reverse' : 'row', minHeight: height, gap: token.sortGap, paddingHorizontal: token.sortPad, marginHorizontal: -token.sortPad }]}
+    >
+      <Text style={[token.header, styles.shrink, { color: direction ? token.text : token.soft }]}>{label}</Text>
+      <InkContext value={direction ? token.sorted : token.soft}>
+        <Icon icon={direction === undefined ? SortIcon : direction === 'ascending' ? ArrowUpIcon : ArrowDownIcon} tone="inherit" />
+      </InkContext>
+    </PressBox>
+  );
+}
+
+/** Dar kap: her satır bir kart. Sütun adı değerin yanında yazar; başlık satırı olmadığı için sıralama ve tümünü seçme üsttedir. */
+function Cards<Row>({ caption, columns, rows, rowId, rowLabel, loading, table, size }: FormProps<Row>) {
+  const messages = useMessages(TableTexts);
+  const t = useTokens();
+  const token = t.table;
+  const sorts = table.sortOptions.length > 0;
+  const { sorted } = table;
+  if (table.isWaiting) return <Skeleton shape="row" count={WAITING.length} label={messages.loading} />;
+  return (
+    <>
+      {(sorts || table.selects) && (
+        <View style={{ gap: token.cardGap }}>
+          {sorts && (
+            <View style={[styles.order, { gap: token.cardGap }]}>
+              <View style={styles.grow}>
+                <Select label={messages.sort} size="md" options={table.sortOptions} value={sorted?.id ?? null} onChange={table.chooseSort} />
+              </View>
+              {sorted && <IconButton icon={table.directionOf(sorted) === 'descending' ? ArrowDownIcon : ArrowUpIcon} label={table.written} variant="secondary" size="md" onPress={() => table.sortBy(sorted)} />}
+            </View>
+          )}
+          {table.selects && <Checkbox label={messages.selectAll} checked={table.all} indeterminate={table.some} onChange={() => table.toggleAll(!table.all)} />}
+        </View>
+      )}
+      <View role="list" aria-label={caption} aria-busy={loading} style={{ gap: token.cardGap }}>
+        {rows.map((row) => {
+          const key = rowId(row);
+          const selected = table.isSelected(key);
+          return (
+            <View
+              key={key}
+              role="listitem"
+              style={{
+                gap: token.cardGap,
+                padding: token.padding,
+                borderWidth: t.lineWidth.control,
+                borderColor: selected ? token.selectedBorder : 'transparent',
+                borderRadius: token.radius,
+                backgroundColor: selected ? token.selected : token.fill,
+              }}
+            >
+              <View style={styles.line}>
+                {table.selects && (
+                  <View style={[styles.line, { width: token.select, height: token.select }]}>
+                    <SelectBox size="md" label={messages.select(rowLabel(row))} checked={selected} onPress={() => table.toggle(key, !selected)} />
+                  </View>
+                )}
+                <View style={styles.grow}>
+                  <Value style={[token.strong[size], { color: token.text }]}>{table.primary?.cell(row)}</Value>
+                </View>
+              </View>
+              {columns
+                .filter((column) => column !== table.primary)
+                .map((column) => (
+                  // Ad ve değer tek durakta okunur.
+                  <View key={column.id} accessible={isText(column.cell(row))} style={[styles.line, styles.apart, { gap: token.cellGap }]}>
+                    <Text style={[t.type.helper, { color: token.soft }]}>{column.header}</Text>
+                    <View style={styles.shrink}>
+                      <Value style={[token.type[size], styles.end, { color: token.text }]}>{column.cell(row)}</Value>
+                    </View>
+                  </View>
+                ))}
+            </View>
+          );
+        })}
+      </View>
+    </>
+  );
+}
+
+const isText = (value: ReactNode) => typeof value === 'string' || typeof value === 'number';
+
+const styles = StyleSheet.create({
+  root: { width: '100%' },
+  top: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'baseline', justifyContent: 'space-between' },
+  sheet: { overflow: 'hidden' },
+  line: { flexDirection: 'row', alignItems: 'center' },
+  order: { flexDirection: 'row', alignItems: 'flex-end' },
+  apart: { justifyContent: 'space-between' },
+  shrink: { flexShrink: 1 },
+  grow: { flex: 1 },
+  end: { textAlign: 'right' },
+});

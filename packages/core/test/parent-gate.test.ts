@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { gateAnswerLength, gateQuestion, parentGate, runMachine, type ParentGateEvent } from '../src/logic/index.ts';
+import { gateAnswerLength, gateQuestion, nextGateQuestion, parentGate, runMachine, type ParentGateEvent } from '../src/logic/index.ts';
 import { fixedRandom, seededRandom } from './helpers.ts';
 
 const digits = (text: string): ParentGateEvent[] => [...text].map((digit) => ({ type: 'digit', digit: Number(digit) }));
@@ -7,6 +7,12 @@ const next = { a: 13, b: 4 };
 const gate = parentGate({ a: 14, b: 6 });
 
 describe('ebeveyn kapısı', () => {
+  it('sıradaki soru öncekinin aynısı olmaz; hep aynı soru üretiliyorsa takılmaz', () => {
+    const queue = [{ a: 14, b: 6 }, { a: 14, b: 6 }, { a: 13, b: 7 }];
+    expect(nextGateQuestion({ a: 14, b: 6 }, () => queue.shift()!)).toEqual({ a: 13, b: 7 });
+    expect(nextGateQuestion({ a: 14, b: 6 }, () => ({ a: 14, b: 6 }))).toEqual({ a: 14, b: 6 });
+  });
+
   it('soru çarpım tablosundan gelmez, cevabı iki basamaklıdır', () => {
     const random = seededRandom(42);
     for (let count = 0; count < 500; count += 1) {

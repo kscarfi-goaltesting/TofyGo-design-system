@@ -1,8 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { answerMoment } from '@tofygo/core';
 import { PlayIcon } from '@tofygo/icons';
-import { AnswerGroup, Button, FeedbackBar, Stack, Text, useAnswerFlow, useReducedMotion } from '@tofygo/react';
-import { SegmentedControl } from '../doc/controls.tsx';
+import { AnswerGroup, Button, FeedbackBar, SegmentedControl, Stack, Text, useAnswerFlow, useReducedMotion } from '@tofygo/react';
 import { useTokenMeta, type TokenMeta } from '../doc/data.ts';
 import { List, PageRules, Table } from '../doc/kit.tsx';
 import { Hero, Page, Section } from '../doc/layout.tsx';
@@ -134,10 +133,9 @@ function Moment() {
           <li key={step.part}>
             <span>{partNames[step.part]}</span>
             <span className="doc-gantt__track">
-              <span className="doc-gantt__bar" style={{ insetInlineStart: `${(step.start / 2100) * 100}%`, inlineSize: `${(step.duration / 2100) * 100}%` }}>
-                {step.duration} ms
-              </span>
+              <span className="doc-gantt__bar" style={{ insetInlineStart: `${(step.start / 2100) * 100}%`, inlineSize: `${(step.duration / 2100) * 100}%` }} />
             </span>
+            <strong>{step.duration} ms</strong>
           </li>
         ))}
       </ol>
@@ -199,13 +197,11 @@ function MotionTile({ token }: { token: TokenMeta }) {
 const words = ['Ağır kalkar,', 'hızlı basar,', 'iz bırakır.'];
 export function MotionPage() {
   const tokens = useTokenMeta();
-  const [visible, setVisible] = useState(false);
-  useEffect(() => setVisible(true), []);
   return (
     <Page
       hero={
         <Hero tone="dusk" group="Temeller" title="Hareket">
-          <p className="doc-steps" data-visible={visible || undefined}>
+          <p className="doc-steps">
             {words.map((word, index) => (
               <span key={word} style={{ '--i': index } as React.CSSProperties}>
                 {word}{' '}
@@ -219,7 +215,7 @@ export function MotionPage() {
         <Curves />
       </Section>
 
-      <Section id="an" title="Cevap anı" lead="Önce renk, sonra işaret ve çubuk, en son Tofy. Aynı anda tek hareket olur.">
+      <Section id="an" title="Cevap anı" lead="Önce renk, sonra işaret ve çubuk, en son Tofy.">
         <Moment />
         <div className="doc-stage">
           <TryIt />

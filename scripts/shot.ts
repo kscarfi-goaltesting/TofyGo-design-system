@@ -3,12 +3,11 @@
 //   --native      native Storybook (6007)      --one         yalnızca açık tema, 390 px
 //   --audience adult  --contrast high  --motion reduce  --locale tr  --zoom 2 (yazı %200)
 //   --hover SEÇİCİ  --press SEÇİCİ  --focus SEÇİCİ  --wait 400 (ms)
-import { createRequire } from 'node:module';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
+import { chromium, chromiumOptions } from './lib/browser.ts';
 
-const { chromium } = createRequire(new URL('../packages/react/package.json', import.meta.url))('playwright');
 const { values: o, positionals: stories } = parseArgs({
   allowPositionals: true,
   options: {
@@ -33,7 +32,7 @@ const themes = o.one ? ['light'] : ['light', 'dark'];
 const widths = (o.one ? '390' : o.widths!).split(',').map(Number);
 mkdirSync(o.out!, { recursive: true });
 
-const browser = await chromium.launch({ executablePath: process.env.CHROMIUM ?? '/opt/pw-browsers/chromium', args: ['--no-sandbox'] });
+const browser = await chromium.launch(chromiumOptions);
 let failed = false;
 for (const story of stories) {
   const cells: { title: string; png: string; width: number }[] = [];

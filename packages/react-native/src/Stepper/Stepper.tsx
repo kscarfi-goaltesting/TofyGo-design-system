@@ -1,0 +1,105 @@
+import { Fragment } from 'react';
+import { StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import Animated from 'react-native-reanimated';
+import { StepperTexts, stepState, useMessages, warnOnce, type StepperProps as CoreStepperProps, type StepState } from '@tofygo/core';
+import { CheckIcon } from '@tofygo/icons';
+import { useTokens } from '../TofyProvider/context.ts';
+import { ContainerScope, useContainer, useRowItem } from '../internal/container.tsx';
+import { InkContext } from '../internal/ink.ts';
+import { Mark } from '../internal/Mark.tsx';
+import { transition } from '../internal/motion.ts';
+import type { NativeProps } from '../internal/native-props.ts';
+import { StateLayer } from '../internal/StateLayer.tsx';
+
+export interface StepperProps extends CoreStepperProps, NativeProps {}
+type Size = NonNullable<StepperProps['size']>;
+
+/** Adımın dairesi: sayı, bitince üstüne gelen dolgu ve tik. */
+function Circle({ number, state, size }: { number: number; state: StepState; size: Size }) {
+  const t = useTokens();
+  const { fontScale } = useWindowDimensions();
+  const token = t.stepper;
+  const current = state === 'current';
+  const line = current ? t.lineWidth.selected : t.lineWidth.control;
+  // Eni de boyu da yazıyla birlikte büyür: büyük yazıda daire ovalleşmez.
+  const side = Math.max(token.circle[size], token.number[size].lineHeight * fontScale + line * 2);
+  return (
+    <View style={[styles.circle, { minWidth: side, minHeight: side, borderRadius: t.radius.full, borderWidth: line, borderColor: current ? token.border.current : token.border.ahead, backgroundColor: current ? token.fill.current : token.fill.ahead }]}>
+      <Text style={[token.number[size], styles.number, { color: current ? token.ink.current : token.ink.ahead }]}>{number}</Text>
+      <StateLayer visible={state === 'done'} fill={token.fill.done} border={token.fill.done} line={line} radius={t.radius.full} />
+      <View style={styles.mark}>
+        <InkContext value={token.mark}>
+          <Mark icon={CheckIcon} visible={state === 'done'} />
+        </InkContext>
+      </View>
+    </View>
+  );
+}
+
+/** Daireler üstte bir sırada, adları altta. Dar kapta yalnızca bulunulan adımın adı yazar; öbürlerini ekran okuyucu okur. */
+export function Stepper({ label, steps, current, done, size = 'md', testID, style, ref }: StepperProps) {
+  const messages = useMessages(StepperTexts);
+  const t = useTokens();
+  const rowItem = useRowItem();
+  const { reached, onLayout } = useContainer();
+  const wide = reached.includes('md');
+  const token = t.stepper;
+  const found = steps.findIndex((step) => step.id === current);
+  if (found === -1 && !done) warnOnce(`stepper:${current}`, `Stepper: "${current}" adımlar arasında yok.`);
+  const at = done ? steps.length : Math.max(0, found);
+  const shown = Math.min(at, steps.length - 1);
+  const spoken = (index: number) => [messages.position(index + 1, steps.length), steps[index]!.label, steps[index]!.description, messages[stepState(index, at)]].filter(Boolean).join(', ');
+
+  const words = (index: number) => {
+    const step = steps[index]!;
+    return (
+      <View style={{ gap: token.textGap }} aria-hidden>
+        {!wide && <Text style={[token.position, { color: token.text.description }]}>{done ? messages.done : messages.position(index + 1, steps.length)}</Text>}
+        <Text style={[token.label[size], { color: wide && stepState(index, at) === 'ahead' ? token.text.ahead : token.text.label }]}>{step.label}</Text>
+        {step.description && <Text style={[token.description, { color: token.text.description }]}>{step.description}</Text>}
+      </View>
+    );
+  };
+  const line = (filled: boolean) => (
+    <View style={[styles.line, { height: token.line, marginHorizontal: token.gap, borderRadius: t.radius.full, backgroundColor: token.lineColor.empty }]}>
+      <Animated.View style={[styles.fill, { borderRadius: t.radius.full, backgroundColor: token.lineColor.full, transform: [{ translateX: filled ? '0%' : '-100%' }] }, transition(t.motion.progress, 'transform')]} />
+    </View>
+  );
+  return (
+    <View ref={ref} testID={testID} role="list" aria-label={label} onLayout={onLayout} style={[rowItem, style]}>
+      <ContainerScope reached={reached}>
+        <View style={[styles.row, { gap: wide ? 0 : undefined }]}>
+          {steps.map((step, index) => {
+            const state = stepState(index, at);
+            const last = index === steps.length - 1;
+            return (
+              <Fragment key={step.id}>
+                <View role="listitem" accessible aria-label={spoken(index)} style={wide ? [styles.column, { gap: token.gap }] : styles.dot}>
+                  <View style={styles.rail}>
+                    <Circle number={index + 1} state={state} size={size} />
+                    {wide && !last && line(state === 'done')}
+                  </View>
+                  {wide && <View style={{ paddingEnd: t.space.sm }}>{words(index)}</View>}
+                </View>
+                {!wide && !last && line(state === 'done')}
+              </Fragment>
+            );
+          })}
+        </View>
+        {!wide && steps[shown] && <View style={{ marginTop: token.gap }}>{words(shown)}</View>}
+      </ContainerScope>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  row: { flexDirection: 'row', alignItems: 'center' },
+  column: { flex: 1, alignSelf: 'flex-start' },
+  rail: { flexDirection: 'row', alignItems: 'center' },
+  dot: { flexShrink: 0 },
+  circle: { alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
+  number: { fontVariant: ['tabular-nums'] },
+  mark: { ...StyleSheet.absoluteFill, alignItems: 'center', justifyContent: 'center' },
+  line: { flex: 1, overflow: 'hidden' },
+  fill: { height: '100%' },
+});

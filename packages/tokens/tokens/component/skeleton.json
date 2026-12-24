@@ -1,0 +1,57 @@
+{
+  "$description": "Skeleton: gelecek içeriğin yeri",
+  "skeleton": {
+    "fill": {
+      "$type": "color",
+      "$value": "{fill.neutral.pressed}",
+      "$description": "Sabit açık lila. Parlamaz"
+    },
+    "line": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$description": "Yazının yerindeki çizginin kalınlığı. Satırın boyu yazının kendi satır yüksekliğidir"
+    },
+    "heading": {
+      "$type": "dimension",
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      },
+      "$description": "Başlığın yerindeki çizgi"
+    },
+    "button": {
+      "$type": "dimension",
+      "$extensions": {
+        "com.tofygo.default-size": true
+      },
+      "md": {
+        "$value": "{size.control.md}"
+      },
+      "lg": {
+        "$value": "{size.control.lg}"
+      }
+    },
+    "button-width": {
+      "$type": "dimension",
+      "$value": {
+        "value": 160,
+        "unit": "px"
+      }
+    },
+    "button-radius": {
+      "$type": "dimension",
+      "$extensions": {
+        "com.tofygo.default-size": true
+      },
+      "md": {
+        "$value": "{radius.control.md}"
+      },
+      "lg": {
+        "$value": "{radius.control.lg}"
+      }
+    }
+  }
+}

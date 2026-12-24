@@ -16,7 +16,7 @@
 }
 
 .tg-slide:where([data-reduced][data-moving]) {
-  animation: tg-fade var(--tg-motion-reduced) both;
+  animation: tg-fade var(--tg-motion-reduced) backwards;
 }
 
 /* Yer betikle ölçülür, ölçü sola göredir. */

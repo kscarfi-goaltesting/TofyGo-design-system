@@ -1,0 +1,141 @@
+import { use, useRef, useState } from 'react';
+import { Button, ComboBox as AriaCombobox, ComboBoxStateContext, Input } from 'react-aria-components/ComboBox';
+import { ListBox } from 'react-aria-components/ListBox';
+import { ComboboxTexts, searchItems, useControllableState, useLoadingDelay, useMessages, type ChoiceOption, type ComboboxProps as CoreComboboxProps, type ComboboxSize } from '@tofygo/core';
+import { ChevronDownIcon, CloseCircleIcon } from '@tofygo/icons';
+import { Icon } from '../Icon/Icon.tsx';
+import { Spinner } from '../Spinner/Spinner.tsx';
+import { useEffects } from '../TofyProvider/context.ts';
+import { useDisabled } from '../internal/disabled.ts';
+import { FieldAction } from '../internal/field-action.tsx';
+import { FieldBox, FieldShell, useField } from '../internal/field.tsx';
+import { optionRows } from '../internal/option-list.tsx';
+import { PreviewContext } from '../internal/preview.ts';
+import { useMergedRef } from '../internal/refs.ts';
+import { OptionLayer, OptionStatus, useFieldBox } from '../internal/typed-options.tsx';
+import type { WebFieldProps, WebProps } from '../internal/web-props.ts';
+
+export interface ComboboxProps extends CoreComboboxProps, WebProps<HTMLInputElement>, WebFieldProps {}
+
+export function Combobox({ options, value, defaultValue = null, onChange, onSearch, loading = false, emptyMessage, placeholder, size = 'md', disabled: off, readOnly, name, form, required, testID, className, id, ref, ...field }: ComboboxProps) {
+  const disabled = useDisabled(off);
+  const messages = useMessages(ComboboxTexts);
+  const effects = useEffects();
+  const preview = use(PreviewContext);
+  const { ids, aria } = useField({ ...field, id });
+  const [box, attachBox] = useFieldBox();
+  const input = useRef<HTMLInputElement>(null);
+  const [chosen, setChosen] = useControllableState<string | null>({ value, defaultValue, onChange });
+  /** Yazılan arama. `null`: liste butonla açıldı, seçeneklerin hepsi görünür. */
+  const [query, setQuery] = useState<string | null>(null);
+  const search = (text: string) => {
+    setQuery(text);
+    onSearch?.(text);
+  };
+
+  // Sunucudan gelen yeni liste seçileni taşımayabilir; adı kaybolmasın diye son seçilen tutulur.
+  const listed = options.find((option) => option.value === chosen);
+  const [held, setHeld] = useState<ChoiceOption | undefined>(listed);
+  if (listed && listed !== held) setHeld(listed);
+  const missing = !listed && held?.value === chosen ? [held] : [];
+  // Süzgeç React Aria'nındır, sıra bizim: önce baştan tutanlar. Uymayan satır listede kalır ama görünmez, seçilen de böylece unutulmaz.
+  const found = query === null ? options : onSearch ? options : searchItems(options, query, (option) => option.label);
+  const labels = new Set(found.map((option) => option.label));
+  const rows = [...found, ...options.filter((option) => !found.includes(option)), ...missing];
+
+  const phase = useLoadingDelay(loading);
+  const waiting = phase === 'loading' || phase === 'long';
+  const empty = emptyMessage ?? messages.empty;
+
+  return (
+    <AriaCombobox
+      className={className ?? ''}
+      aria-labelledby={ids.label}
+      name={name}
+      isRequired={required}
+      isDisabled={disabled}
+      isReadOnly={readOnly}
+      value={chosen}
+      onChange={(key) => {
+        const next = key === null ? null : String(key);
+        if (next !== null && next !== chosen) {
+          effects.sound('select');
+          effects.haptic('tap');
+        }
+        setChosen(next);
+      }}
+      onOpenChange={(open, trigger) => {
+        if (!open || trigger === 'input') return;
+        effects.sound('tap');
+        effects.haptic('tap');
+        if (query) onSearch?.('');
+        setQuery(null);
+      }}
+      defaultFilter={(label) => query === null || labels.has(label)}
+      allowsEmptyCollection
+      form={form}
+    >
+      <FieldShell {...field} ids={ids} aside={<OptionStatus field={box} loading={loading} empty={empty} />}>
+        <FieldBox size={size} status={field.status} disabled={disabled} readOnly={readOnly}>
+          {listed?.icon && <Icon icon={listed.icon} tone={disabled ? 'inherit' : 'soft'} />}
+          <Input
+            {...aria}
+            ref={useMergedRef(input, ref, attachBox)}
+            id={ids.control}
+            className="tg-field__control"
+            onChange={(event) => search(event.target.value)}
+            placeholder={placeholder}
+            data-testid={testID}
+          />
+          {!disabled && !readOnly && (
+            <Clear
+              size={size}
+              onClear={() => {
+                search('');
+                // Buton yazıyla birlikte gider; imleç alanda kalır, hemen yeni bir şey aranır.
+                input.current?.focus();
+              }}
+            />
+          )}
+          {readOnly ? null : waiting ? (
+            // Pati butonun yerini tutar: gelince ve gidince temizleme butonu kaymaz.
+            <span className="tg-field-action" data-size={size} data-at="end">
+              <Spinner size="sm" delayed={false} label="" />
+            </span>
+          ) : disabled ? (
+            <Icon icon={ChevronDownIcon} tone="inherit" />
+          ) : (
+            <Button className="tg-field-action tg-combobox__open tg-press" data-size={size} data-look="quiet" data-at="end" data-shown={preview || undefined} aria-label={messages.open}>
+              <Icon icon={ChevronDownIcon} tone="inherit" className="tg-combobox__arrow" />
+            </Button>
+          )}
+        </FieldBox>
+      </FieldShell>
+      <OptionLayer box={box} title={field.label} size={size}>
+        <ListBox className="tg-options" {...(preview && { 'aria-label': field.label, selectionMode: 'single', selectedKeys: chosen === null ? [] : [chosen] })} renderEmptyState={() => <span className="tg-option-list__notice">{loading ? <span className={waiting ? undefined : 'tg-hidden'}>{messages.loading}</span> : empty}</span>}>
+          {optionRows(rows, size)}
+        </ListBox>
+      </OptionLayer>
+    </AriaCombobox>
+  );
+}
+
+/** Seçimi ve yazıyı siler. Klavyede aynı iş yazıyı silmektir, Tab bu yüzden burada durmaz. */
+function Clear({ size, onClear }: { size: ComboboxSize; onClear: () => void }) {
+  const messages = useMessages(ComboboxTexts);
+  const state = use(ComboBoxStateContext);
+  if (!state || state.inputValue === '') return null;
+  return (
+    <FieldAction
+      icon={CloseCircleIcon}
+      label={messages.clear}
+      size={size}
+      at="middle"
+      skipTab
+      onPress={() => {
+        state.setInputValue('');
+        onClear();
+      }}
+    />
+  );
+}

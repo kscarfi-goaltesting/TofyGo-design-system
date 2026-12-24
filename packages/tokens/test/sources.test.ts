@@ -10,9 +10,14 @@ import { buildFigma } from '../build/meta.ts';
 import { loadTokens, tokensDir } from '../build/load.ts';
 
 const read = (file: string) => readFileSync(new URL(file, tokensDir), 'utf8');
-const edit = (file: string, change: (json: any) => void) => {
-  const json = JSON.parse(read(file));
-  change(json);
+/** Kaynağın tek yerini değiştirir: `edit('ref/color.json', 'ref.white.$value', …)`. Değer verilmezse o yer silinir. */
+const edit = (file: string, path: string, value?: unknown) => {
+  const json = JSON.parse(read(file)) as Record<string, unknown>;
+  const keys = path.split('.');
+  const last = keys.pop()!;
+  const parent = keys.reduce((node, key) => (node[key] ??= {}) as Record<string, unknown>, json);
+  if (value === undefined) delete parent[last];
+  else parent[last] = value;
   return { [file]: JSON.stringify(json) };
 };
 
@@ -27,12 +32,12 @@ test('markanın her değeri bir tokena bağlı ya da nedeni yazılı', async () 
 });
 
 test('marka rengi değişirse derleme durur', async () => {
-  const table = await loadTokens({ overrides: edit('ref/color.json', (j) => Object.assign(j.ref.passport[500].$value, { hex: '#0000ff', components: [0, 0, 1] })) });
+  const table = await loadTokens({ overrides: edit('ref/color.json', 'ref.passport.500.$value', { colorSpace: 'srgb', hex: '#0000ff', components: [0, 0, 1] }) });
   assert.throws(() => assertBrand(table), /ref\.passport\.500/);
 });
 
 test('tek satırlık renk değişikliği CSS, native ve Figma çıktısına ulaşır', async () => {
-  const table = await loadTokens({ overrides: edit('ref/color.json', (j) => Object.assign(j.ref.passport[500].$value, { hex: '#123456', components: [18 / 255, 52 / 255, 86 / 255] })) });
+  const table = await loadTokens({ overrides: edit('ref/color.json', 'ref.passport.500.$value', { colorSpace: 'srgb', hex: '#123456', components: [18 / 255, 52 / 255, 86 / 255] }) });
   assert.match(buildCss(table), /--tg-fill-primary-default:[^;]*#123456/);
   assert.match(buildNative(table).js, /"#123456"/);
   const figma = JSON.stringify(buildFigma(table));
@@ -46,28 +51,28 @@ test('aynı ad iki kez yazılırsa durur (Leeward’da sessizce ezilmişti)', as
 });
 
 test('aynı ad iki dosyada olursa durur', async () => {
-  await assert.rejects(loadTokens({ overrides: edit('component/card.json', (j) => (j.button = { gap: { $type: 'dimension', $value: '{space.xs}' } })) }), /"button\.gap" hem .* hem /);
+  await assert.rejects(loadTokens({ overrides: edit('component/card.json', 'button', { gap: { $type: 'dimension', $value: '{space.xs}' } }) }), /"button\.gap" hem .* hem /);
 });
 
 test('bir token hem renge hem kitleye bağlanamaz', async () => {
   const overrides = {
-    ...edit('semantic/audience.child.json', (j) => (j.tint = { $type: 'color', $value: '{text.default}' })),
-    ...edit('semantic/audience.adult.json', (j) => (j.tint = { $type: 'color', $value: '{text.soft}' })),
+    ...edit('semantic/audience.child.json', 'tint', { $type: 'color', $value: '{text.default}' }),
+    ...edit('semantic/audience.adult.json', 'tint', { $type: 'color', $value: '{text.soft}' }),
   };
   await assert.rejects(loadTokens({ overrides }), /"tint" hem renk hem kitle/);
 });
 
 test('bileşen ham rengi okuyamaz, ölçekte olmayan sayı yazamaz', async () => {
-  await assert.rejects(loadTokens({ overrides: edit('component/card.json', (j) => (j.card.fill.$value = '{ref.passport.500}')) }), /card\.fill ham renk okuyor/);
-  await assert.rejects(loadTokens({ overrides: edit('component/card.json', (j) => (j.card.gap.$value = { value: 13, unit: 'px' })) }), /13 px ölçekte yok/);
+  await assert.rejects(loadTokens({ overrides: edit('component/card.json', 'card.fill.$value', '{ref.passport.500}') }), /card\.fill ham renk okuyor/);
+  await assert.rejects(loadTokens({ overrides: edit('component/card.json', 'card.basis.$value', { value: 13, unit: 'px' }) }), /13 px ölçekte yok/);
 });
 
 test('bir temada unutulan renk derlemeyi durdurur', async () => {
-  await assert.rejects(loadTokens({ overrides: edit('semantic/color.dark.json', (j) => delete j.surface.raised) }), /aynı adları taşımıyor/);
+  await assert.rejects(loadTokens({ overrides: edit('semantic/color.dark.json', 'surface.raised') }), /aynı adları taşımıyor/);
 });
 
 test('kontrastı düşen çift derlemeyi durdurur ve öneri verir', async () => {
-  const table = await loadTokens({ overrides: edit('semantic/color.light.json', (j) => (j.text.soft.$value = '{ref.dusk.400}')) });
+  const table = await loadTokens({ overrides: edit('semantic/color.light.json', 'text.soft.$value', '{ref.dusk.400}') });
   assert.throws(() => assertContrast(table), /text\.soft #b596e9 \/ surface\.canvas #f7f5ff: 2\.2\d, gereken 4\.5\. Öneri: #[0-9a-f]{6}/);
 });
 

@@ -1,0 +1,224 @@
+name: Native kanıt
+on:
+  # Zamanlanmış çalışma yalnızca ana dalda işler: her pazartesi.
+  schedule:
+    - cron: '17 3 * * 1'
+  workflow_dispatch:
+    inputs:
+      platform:
+        description: Hangi telefon. Android yarım saatte biter, iPhone Mac makinesi bekler
+        type: choice
+        options: [ikisi, android, iphone]
+      filter:
+        description: Yalnızca bu parçalardan birini içeren hikâyeler, virgülle ayrılmış. Boşsa hepsi. Örnek dialog--,--overview
+permissions:
+  contents: read
+concurrency:
+  # Yeniden başlatılan Android, Mac bekleyen iPhone işini iptal etmesin diye telefon grubun adındadır.
+  group: native-${{ inputs.platform || 'ikisi' }}-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  # Hiçbir araç kullanım bilgisi göndermez.
+  DO_NOT_TRACK: 1
+  EXPO_NO_TELEMETRY: 1
+  STORYBOOK_DISABLE_TELEMETRY: 1
+  MAESTRO_CLI_NO_ANALYTICS: 1
+  MAESTRO_DISABLE_UPDATE_CHECK: 1
+  FILTER: ${{ inputs.filter }}
+defaults:
+  run:
+    shell: bash
+jobs:
+  android-derle:
+    name: Android, derle
+    if: ${{ inputs.platform != 'iphone' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/hazirla
+      - run: pnpm --filter @tofygo/mobile exec expo prebuild --platform android --no-install
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ hashFiles('pnpm-lock.yaml', 'apps/mobile/app.json') }}
+          restore-keys: gradle-
+      - name: Yayın derlemesi, JavaScript içinde
+        working-directory: apps/mobile/android
+        run: JAVA_HOME="$JAVA_HOME_17_X64" ./gradlew app:assembleRelease --no-daemon --build-cache -PreactNativeArchitectures=x86_64
+      - uses: actions/upload-artifact@v7
+        with:
+          name: android-uygulama
+          path: apps/mobile/android/app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error
+          retention-days: 3
+
+  android-tur:
+    name: Android, tur ${{ matrix.part }}
+    needs: android-derle
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, dar]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/hazirla
+      - uses: ./.github/actions/android
+        with:
+          # `dar`: 360 dp ekran ve yüzde 200 yazı. Taşan, kesilen ya da üst üste binen yazı burada görünür.
+          script: >-
+            ${{ matrix.part == 'dar'
+            && 'adb shell "wm density 480 && settings put system font_scale 2.0" && node apps/mobile/tour/run.ts --platform android --name android-dar --light --filter="${FILTER:---overview,ekranlar-}" --out tur'
+            || format('node apps/mobile/tour/run.ts --platform android --part {0}/3 --filter="$FILTER" --out tur --tree', matrix.part) }}
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: tur-android-${{ matrix.part }}
+          path: tur
+          retention-days: 3
+
+  android-dokunma:
+    name: Android, dokunma
+    needs: android-derle
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/maestro
+      - uses: ./.github/actions/android
+        with:
+          # Sondaki satırlar: Android'in yok saydığı klavye istekleri.
+          script: adb logcat -G 16M; maestro test apps/mobile/touch --format junit --output tur/sonuc/dokunma/android/sonuc.xml --test-output-dir tur/sonuc/dokunma/android --no-ansi; result=$?; adb logcat -d -s InputMethodManager:W; exit $result
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: tur-android-dokunma
+          path: tur
+          retention-days: 3
+
+  ios-derle:
+    name: iOS, derle
+    if: ${{ inputs.platform != 'android' }}
+    # `macos-latest` (ARM) için GitHub makine veremedi, iş 15 dakikada iptal oldu. Intel makinede aynı Xcode ve iPhone var.
+    # Orada da makine çıkmazsa çalışmanın sayfasında "Re-run failed jobs": biten işler yeniden koşmaz.
+    runs-on: macos-26-intel
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/hazirla
+      - run: pnpm --filter @tofygo/mobile exec expo prebuild --platform ios --no-install
+      - uses: actions/cache@v6
+        with:
+          path: |
+            apps/mobile/ios/Pods
+            ~/Library/Caches/CocoaPods
+          key: pods-${{ hashFiles('pnpm-lock.yaml', 'apps/mobile/app.json') }}
+      - run: xcodebuild -version && pod install
+        working-directory: apps/mobile/ios
+      - name: Simülatör derlemesi, imzasız
+        working-directory: apps/mobile/ios
+        run: |
+          set -o pipefail
+          xcodebuild -workspace TofyGo.xcworkspace -scheme TofyGo -configuration Release \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath derleme \
+            ARCHS="$(uname -m)" CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO | xcbeautify --renderer github-actions
+          ditto -c -k --keepParent derleme/Build/Products/Release-iphonesimulator/TofyGo.app TofyGo.zip
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ios-uygulama
+          path: apps/mobile/ios/TofyGo.zip
+          if-no-files-found: error
+          retention-days: 3
+
+  ios-tur:
+    name: iOS, tur ${{ matrix.part }}
+    needs: ios-derle
+    runs-on: macos-26-intel
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/hazirla
+      - uses: ./.github/actions/iphone
+      - name: Tur
+        run: node apps/mobile/tour/run.ts --platform ios --part ${{ matrix.part }}/3 --filter="$FILTER" --out tur
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: tur-ios-${{ matrix.part }}
+          path: tur
+          retention-days: 3
+
+  ios-dokunma:
+    name: iOS, dokunma
+    needs: ios-derle
+    runs-on: macos-26-intel
+    timeout-minutes: 60
+    env:
+      # Yavaş makinede Maestro'nun simülatördeki yardımcısı geç açılır.
+      MAESTRO_DRIVER_STARTUP_TIMEOUT: 300000
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/maestro
+      - uses: ./.github/actions/iphone
+      - name: Dokunma denemesi
+        run: maestro test apps/mobile/touch --format junit --output tur/sonuc/dokunma/ios/sonuc.xml --test-output-dir tur/sonuc/dokunma/ios --no-ansi
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: tur-ios-dokunma
+          path: tur
+          retention-days: 3
+
+  goruntuler:
+    name: Görüntüleri dala koy
+    needs: [android-tur, android-dokunma, ios-tur, ios-dokunma]
+    # Tur kırmızı bitse de görüntüler görünür.
+    if: ${{ !cancelled() && (needs.android-tur.result != 'skipped' || needs.ios-tur.result != 'skipped') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/hazirla
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: tur-*
+          path: kanit
+          merge-multiple: true
+      - name: Dalın önceki hâli
+        run: mkdir onceki && git fetch --depth 1 origin native-goruntuler && git archive FETCH_HEAD | tar -x -C onceki
+      - run: node apps/mobile/tour/report.ts kanit onceki
+      - name: Dalı tek commit olarak baştan yaz
+        env:
+          GIT_AUTHOR_NAME: github-actions[bot]
+          GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+          GIT_COMMITTER_NAME: github-actions[bot]
+          GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+          GIT_INDEX_FILE: ${{ runner.temp }}/goruntuler
+        run: |
+          size=$(du -sm kanit | cut -f1) && echo "$size MB"
+          test "$size" -lt 150
+          git --work-tree=kanit add --all .
+          commit=$(git commit-tree "$(git write-tree)" -m "Native görüntüler, ${GITHUB_SHA::7}")
+          git push --force origin "$commit:refs/heads/native-goruntuler"

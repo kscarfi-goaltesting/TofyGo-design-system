@@ -1,0 +1,79 @@
+import { useEffect, useEffectEvent, useRef } from 'react';
+import { BackHandler, Platform, StyleSheet, View, type HostInstance } from 'react-native';
+import { SplitViewTexts, useMessages, type SplitViewProps as CoreSplitViewProps } from '@tofygo/core';
+import { ArrowLeftIcon } from '@tofygo/icons';
+import { Button } from '../Button/Button.tsx';
+import { Divider } from '../Divider/Divider.tsx';
+import { useTokens } from '../TofyProvider/context.ts';
+import { moveFocus } from '../internal/announce.ts';
+import { ContainerProvider, RowContext, useContainer } from '../internal/container.tsx';
+import type { NativeProps } from '../internal/native-props.ts';
+
+export interface SplitViewProps extends CoreSplitViewProps, NativeProps {}
+
+export function SplitView({ list, detail, listLabel, detailLabel, showDetail, onBack, listWidth = 'sm', testID, style, ref }: SplitViewProps) {
+  const t = useTokens();
+  const messages = useMessages(SplitViewTexts);
+  const { reached, onLayout } = useContainer();
+  // Geniş liste, ayrıntıya da yer kalınca yan yana gelir.
+  const wide = reached.includes(listWidth === 'md' ? 'lg' : 'md');
+  const token = t.splitView;
+  const listBox = useRef<HostInstance>(null);
+  const back = useRef<HostInstance>(null);
+
+  // Yalnızca dar kapta: öbür sütun kaybolduysa okuyucunun imleci de yerini kaybetmiştir.
+  const before = useRef(showDetail);
+  const changed = useEffectEvent(() => {
+    if (!wide) moveFocus(showDetail ? back.current : listBox.current);
+  });
+  useEffect(() => {
+    if (before.current === showDetail) return;
+    before.current = showDetail;
+    changed();
+  }, [showDetail]);
+
+  // Android'in geri tuşu da listeye döner.
+  const goBack = useEffectEvent(onBack);
+  const covers = !wide && showDetail;
+  useEffect(() => {
+    if (!covers || Platform.OS !== 'android') return;
+    const listener = BackHandler.addEventListener('hardwareBackPress', () => {
+      goBack();
+      return true;
+    });
+    return () => listener.remove();
+  }, [covers]);
+
+  return (
+    <View ref={ref} testID={testID} onLayout={onLayout} style={[styles.row, style]}>
+      <RowContext value={false}>
+        {/* Gizlenen sütun sayfada kalır: listenin kaydığı yer ve yazılanlar korunur. */}
+        <View ref={listBox} role="region" aria-label={listLabel} tabIndex={-1} style={[wide ? { width: token.list[listWidth] } : styles.fill, covers && styles.gone]}>
+          <ContainerProvider>{list}</ContainerProvider>
+        </View>
+        {wide && (
+          <View style={[styles.line, { marginHorizontal: token.gap }]}>
+            <Divider orientation="vertical" />
+          </View>
+        )}
+        <View role="region" aria-label={detailLabel} style={[styles.fill, !wide && !showDetail && styles.gone]}>
+          {!wide && (
+            <View style={[styles.line, { marginBottom: token.backGap }]}>
+              <Button ref={back} size="sm" variant="secondary" icon={ArrowLeftIcon} accessibilityLabel={messages.back(listLabel)} onPress={onBack}>
+                {listLabel}
+              </Button>
+            </View>
+          )}
+          <ContainerProvider>{detail}</ContainerProvider>
+        </View>
+      </RowContext>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  row: { flexDirection: 'row' },
+  fill: { flex: 1, minWidth: 0 },
+  line: { flexDirection: 'row' },
+  gone: { display: 'none' },
+});

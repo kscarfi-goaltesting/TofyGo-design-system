@@ -1,0 +1,38 @@
+/* Ekranın üstünde saklı durur, klavyeyle gelince iner. `display: none` olsaydı Tab onu bulamazdı. */
+.tg-skip-link {
+  position: fixed;
+  z-index: var(--tg-layer-skip-link);
+  inset-block-start: var(--tg-skip-link-inset);
+  inset-inline-start: var(--tg-skip-link-inset);
+  display: grid;
+  align-items: center;
+  max-inline-size: calc(100% - 2 * var(--tg-skip-link-inset));
+  min-block-size: var(--tg-skip-link-height);
+  padding-inline: var(--tg-skip-link-padding);
+  border-radius: var(--tg-skip-link-radius);
+  background-color: var(--tg-skip-link-fill);
+  color: var(--tg-skip-link-text);
+  font: var(--tg-skip-link-type);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transform: translateY(calc(-100% - 2 * var(--tg-skip-link-inset)));
+}
+
+.tg-skip-link:where(:focus) {
+  transform: none;
+  animation: tg-fade var(--tg-motion-fade) backwards;
+}
+
+/* Belgede bulunduğu yere, görünen hâliyle çizilir. */
+.tg-skip-link:where([data-preview]) {
+  position: static;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  transform: none;
+}
+
+@media (forced-colors: active) {
+  .tg-skip-link {
+    border: var(--tg-line-width-control) solid LinkText;
+  }
+}

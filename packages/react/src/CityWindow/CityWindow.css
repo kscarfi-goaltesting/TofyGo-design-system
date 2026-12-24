@@ -1,0 +1,160 @@
+/* Pati ve gerekirse altında şehrin adı. */
+.tg-city-window {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--tg-city-window-text-gap);
+  inline-size: var(--_width);
+  max-inline-size: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--_radius);
+  background: none;
+  color: var(--tg-text-default);
+  --_width: var(--tg-city-window-width-lg);
+  --_radius: var(--tg-city-window-radius);
+  --_pressed: transparent;
+}
+
+.tg-city-window:where([data-size='xl']) {
+  --_width: var(--tg-city-window-width-xl);
+}
+
+.tg-city-window__scene {
+  position: relative;
+  container-type: inline-size;
+  aspect-ratio: 5 / 4;
+  overflow: hidden;
+  border-radius: var(--_radius);
+}
+
+.tg-city-window__view {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  transform-origin: calc(var(--_x) * 100%) calc(var(--_y) * 100%);
+  --_empty: var(--tg-city-window-paw);
+}
+
+.tg-city-window__view > :where(svg) {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.tg-city-window__pad {
+  fill: var(--tg-city-window-paw);
+}
+
+/* Dar yerde şehirler seçilmez. Parmaklar yine bir günü anlatır: sabah, öğle, öğleden sonra, akşam. */
+.tg-city-window__day :where([data-toe='0']) {
+  fill: var(--tg-city-window-day-morning);
+}
+
+.tg-city-window__day :where([data-toe='1']) {
+  fill: var(--tg-city-window-day-noon);
+}
+
+.tg-city-window__day :where([data-toe='2']) {
+  fill: var(--tg-city-window-day-afternoon);
+}
+
+.tg-city-window__day :where([data-toe='3']) {
+  fill: var(--tg-city-window-day-evening);
+}
+
+.tg-city-window__frame {
+  fill: var(--tg-city-window-frame);
+}
+
+.tg-city-window__wait {
+  fill: var(--tg-city-window-wait);
+}
+
+.tg-city-window__city {
+  animation: tg-fade var(--tg-motion-fade);
+}
+
+/* Fare gelince içine girilecek parmak kalkar: dokununca nereye gidileceği görünür. */
+.tg-city-window__toe {
+  transition: transform var(--tg-motion-lift);
+}
+
+@media (hover: hover) {
+  .tg-city-window:where(:hover:not([data-phase='entering'])) .tg-city-window__toe:where([data-own]) {
+    transform: translateY(calc(var(--tg-city-window-lift) * -1));
+  }
+}
+
+.tg-city-window:where(:focus-visible:not([data-phase='entering'])) .tg-city-window__toe:where([data-own]) {
+  transform: translateY(calc(var(--tg-city-window-lift) * -1));
+}
+
+/* Yastığın ortası, pati çiziminin yüzde 71'indedir. Kelime bölünmez: sığmayan ad patinin altına iner. */
+.tg-city-window__name {
+  position: absolute;
+  inset-block-start: 71%;
+  left: 50%;
+  inline-size: 60%;
+  color: var(--tg-city-window-text);
+  font: var(--tg-type-title-narrow);
+  text-align: center;
+  text-wrap: balance;
+  overflow-wrap: normal;
+  visibility: hidden;
+  transform: translate(-50%, -50%);
+}
+
+.tg-city-window__name:where([data-visible]) {
+  visibility: visible;
+}
+
+.tg-city-window__below {
+  font: var(--tg-type-title-narrow);
+  text-align: center;
+}
+
+@container (min-width: tg(breakpoint.md)) {
+  .tg-city-window__name {
+    font: var(--tg-type-title-wide);
+  }
+}
+
+/* Parmağın içine girilir: parmak ortaya gelir ve bütün pencereyi kaplar. */
+.tg-city-window:where([data-phase='entering']) .tg-city-window__view:where(:has(.tg-city-window__paw)) {
+  animation: tg-city-window-enter var(--tg-motion-enter) forwards;
+}
+
+.tg-city-window:where([data-phase='inside']) .tg-city-window__view:where(:has(.tg-city-window__paw)) {
+  transform: translate(calc((0.5 - var(--_x)) * 100%), calc((0.5 - var(--_y)) * 100%)) scale(var(--_scale));
+}
+
+.tg-city-window__tofy {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+@keyframes tg-city-window-enter {
+  to {
+    transform: translate(calc((0.5 - var(--_x)) * 100%), calc((0.5 - var(--_y)) * 100%)) scale(var(--_scale));
+  }
+}
+
+@media (forced-colors: active) {
+  .tg-city-window {
+    border: var(--tg-line-width-control) solid ButtonText;
+  }
+
+  .tg-city-window__pad,
+  .tg-city-window__day,
+  .tg-city-window__day :where([data-toe]) {
+    fill: ButtonFace;
+    stroke: ButtonText;
+    stroke-width: var(--tg-line-width-control);
+  }
+
+  .tg-city-window__name {
+    color: ButtonText;
+  }
+}

@@ -2,12 +2,13 @@ import type { ReactNode } from 'react';
 import type { HapticName, SoundName } from '../names/index.ts';
 import type { MessageOverrides } from '../messages/index.ts';
 import type { Locale } from '../logic/locale.ts';
-import type { CreateAudio } from '../logic/audio-player.ts';
+import type { CreateAudio, CreateVideo } from '../logic/audio-player.ts';
 import type { CreateSpeech } from '../logic/speech.ts';
 import type { ThemeChoice } from './ThemeSwitch.ts';
 
 /** Uygulamanın en dışında bir kez durur. İçeride ikinci kez kullanılınca yalnızca verilen değerleri değiştirir. */
 export interface TofyProviderProps {
+  /** Uygulamanın tamamı ya da ayarı değişen bölüm. */
   children: ReactNode;
   /** `auto` cihazın ayarına uyar. En dışta verilmezse `auto`. */
   theme?: ThemeChoice | undefined;
@@ -27,6 +28,8 @@ export interface TofyProviderProps {
   onHaptic?: ((name: HapticName) => void) | undefined;
   /** Kelime ve hikâye sesini çalan parça. Web'de verilmezse tarayıcının kendi çalıcısı kullanılır; native'de uygulama verir. */
   createAudio?: CreateAudio | undefined;
+  /** Yalnızca native: videoyu oynatan parça, örneğin expo-video ile. Web'de tarayıcının kendi oynatıcısı kullanılır. */
+  createVideo?: CreateVideo | undefined;
   /** Mikrofonu dinleyen parça. SpeakButton kullanılıyorsa verilir. */
   createSpeech?: CreateSpeech | undefined;
 }

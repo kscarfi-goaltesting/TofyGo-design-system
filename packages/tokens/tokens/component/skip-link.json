@@ -1,0 +1,34 @@
+{
+  "$description": "SkipLink",
+  "skip-link": {
+    "height": {
+      "$type": "dimension",
+      "$value": "{size.control.lg}"
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{space.md}"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.control.lg}"
+    },
+    "inset": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Ekranın kenarından uzaklığı"
+    },
+    "type": {
+      "$type": "typography",
+      "$value": "{type.control.lg}"
+    },
+    "fill": {
+      "$type": "color",
+      "$value": "{fill.primary.default}"
+    },
+    "text": {
+      "$type": "color",
+      "$value": "{text.on-primary}"
+    }
+  }
+}

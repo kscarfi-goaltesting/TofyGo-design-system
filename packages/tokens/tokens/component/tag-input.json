@@ -1,0 +1,38 @@
+{
+  "$description": "TagInput: kutunun içindeki etiketler. Zemini ve yazısı chip.json, kutusu field.json içindedir",
+  "tag-input": {
+    "tag-height": {
+      "$type": "dimension",
+      "$description": "Alanın yüksekliğinden küçüktür: etiketli alan boş alanla aynı yüksekliktedir",
+      "md": {
+        "$value": "{size.control.xs}"
+      },
+      "lg": {
+        "$value": "{size.control.sm}"
+      }
+    },
+    "tag-padding": {
+      "$type": "dimension",
+      "$value": "{inner.md}",
+      "$description": "Etiketin yazısının önündeki boşluk"
+    },
+    "tag-padding-block": {
+      "$type": "dimension",
+      "$value": "{inner.xs}",
+      "$description": "İki satıra inen etiketin üstündeki ve altındaki boşluk"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{inner.sm}",
+      "$description": "Etiketlerin arası"
+    },
+    "input-width": {
+      "$type": "dimension",
+      "$value": {
+        "value": 80,
+        "unit": "px"
+      },
+      "$description": "Yazılan yer bundan darsa alt satıra iner"
+    }
+  }
+}

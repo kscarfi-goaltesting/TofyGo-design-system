@@ -9,6 +9,7 @@ export {
   logoNames,
   neighbourNames,
   patternNames,
+  poseNames,
   sceneNames,
   teachingNames,
   windowNames,
@@ -19,6 +20,7 @@ export {
   type LogoName,
   type NeighbourName,
   type PatternName,
+  type PoseName,
   type SceneName,
   type TeachingName,
   type WindowName,
@@ -27,8 +29,9 @@ export {
 export { cities, dayTimes, sceneAspectRatio, scenes, type City, type DayTime, type Scene } from './cities.ts'
 export { words, type Word } from './words.ts'
 export { neighbours, type Neighbour } from './people.ts'
+export { poses, type Pose } from './poses.ts'
 export { teachingPictures, type TeachingPicture } from './teaching.ts'
 export { cityViewBox, cityViewSize, pawShape, pawWindow, type PawShape, type Toe } from './paw.ts'
-export { logoForSurface, logos, type LogoSurface } from './logos.ts'
+export { logoForSurface, logoShape, logos, type LogoSurface } from './logos.ts'
 export { arrows } from './arrows.ts'
 export { svgToUrl } from './url.ts'

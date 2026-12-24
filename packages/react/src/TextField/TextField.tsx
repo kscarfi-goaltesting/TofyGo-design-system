@@ -1,7 +1,9 @@
 import type { InputHTMLAttributes } from 'react';
-import { useControllableState, useMessages, type TextFieldKind, type TextFieldProps as CoreTextFieldProps } from '@tofygo/core';
+import { TextFieldTexts, useControllableState, useMessages, type TextFieldKind, type TextFieldProps as CoreTextFieldProps } from '@tofygo/core';
 import { Icon } from '../Icon/Icon.tsx';
 import { useTofy } from '../TofyProvider/context.ts';
+import { useAfterPress } from '../internal/after-press.ts';
+import { useDisabled } from '../internal/disabled.ts';
 import { FieldBox, FieldShell, useField } from '../internal/field.tsx';
 import type { WebFieldProps, WebProps } from '../internal/web-props.ts';
 
@@ -19,6 +21,7 @@ export function TextField({
   value,
   defaultValue = '',
   onChange,
+  onBlur,
   onSubmit,
   placeholder,
   kind = 'text',
@@ -28,7 +31,7 @@ export function TextField({
   suffix,
   lang,
   size,
-  disabled,
+  disabled: off,
   readOnly,
   name,
   form,
@@ -39,8 +42,10 @@ export function TextField({
   ref,
   ...field
 }: TextFieldProps) {
-  const messages = useMessages();
+  const disabled = useDisabled(off);
+  const messages = useMessages(TextFieldTexts);
   const { audience } = useTofy();
+  const afterPress = useAfterPress();
   const [text, setText] = useControllableState({ value, defaultValue, onChange });
   const left = maxLength === undefined ? undefined : maxLength - text.length;
   const { ids, aria } = useField({ ...field, id }, { suffix: Boolean(suffix), extra: left !== undefined });
@@ -52,7 +57,7 @@ export function TextField({
       aside={
         left !== undefined && (
           <span id={ids.extra} className="tg-field__aside">
-            {messages.TextField.charactersLeft(left)}
+            {messages.charactersLeft(left)}
           </span>
         )
       }
@@ -67,6 +72,7 @@ export function TextField({
           className="tg-field__control"
           value={text}
           onChange={(event) => setText(event.target.value)}
+          onBlur={() => onBlur && afterPress(() => onBlur(text))}
           onKeyDown={(event) => {
             // Harf birleştiren klavyede (IME) Enter kelimeyi onaylar, formu göndermez.
             if (event.key === 'Enter' && !event.nativeEvent.isComposing) onSubmit?.(text);

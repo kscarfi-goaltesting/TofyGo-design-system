@@ -1,0 +1,161 @@
+import { useEffect, useEffectEvent, useLayoutEffect, useRef, type KeyboardEvent } from 'react';
+import { AudioButtonTexts, formatDuration, LetterTileTexts, spellGroups, SpellRowTexts, timing, useMessages, useSpell, useStopwatch, type SpellRowProps as CoreSpellRowProps } from '@tofygo/core';
+import { ClockIcon } from '@tofygo/icons';
+import { AudioButton } from '../AudioButton/AudioButton.tsx';
+import { Icon } from '../Icon/Icon.tsx';
+import { useEffects } from '../TofyProvider/context.ts';
+import { cx } from '../internal/cx.ts';
+import { LetterBox } from '../internal/letter.tsx';
+import { useReducedMotion } from '../internal/reduced-motion.ts';
+import { withWord } from '../internal/spoken.tsx';
+import type { WebProps } from '../internal/web-props.ts';
+
+export interface SpellRowProps extends CoreSpellRowProps, WebProps<HTMLDivElement> {}
+
+const slotKey = (slot: number) => `slot-${slot}`;
+const trayKey = (id: string) => `tray-${id}`;
+
+export function SpellRow({ word, letters, audio, onCorrect, onNotYet, showTime, testID, className, id, ref }: SpellRowProps) {
+  const messages = useMessages(SpellRowTexts);
+  const letterTileMessages = useMessages(LetterTileTexts);
+  const audioButtonMessages = useMessages(AudioButtonTexts);
+  const words = messages;
+  const effects = useEffects();
+  const reduced = useReducedMotion();
+  const spell = useSpell({ word, letters, onCorrect, onNotYet });
+  const { slots, phase, isDone, settle } = spell;
+  const seconds = useStopwatch({ running: !isDone });
+  const groups = spellGroups(word);
+  const order = groups.flat(2);
+  const count = order.length;
+  const next = isDone ? -1 : slots.indexOf(null);
+  // "Henüz değil" cümlesi yeni bir harf konana kadar okunur kalır.
+  const outcome = isDone ? 'correct' : spell.attempts > 0 && slots.every((held, slot) => phase === 'not-yet' || held === null || spell.fixed[slot]) ? 'not-yet' : null;
+
+  // Harf uçar: eski yuvasının yeri ölçülür, taş oradan kalkıp yeni yuvasına basar.
+  const nodes = useRef(new Map<string, HTMLElement>());
+  const before = useRef(slots);
+  const hold = (key: string) => (node: HTMLElement | null) => {
+    if (node) nodes.current.set(key, node);
+    return () => {
+      nodes.current.delete(key);
+    };
+  };
+  useLayoutEffect(() => {
+    const was = before.current;
+    before.current = slots;
+    if (was === slots) return;
+    for (const { id: letter } of letters) {
+      const from = nodes.current.get(was.includes(letter) ? slotKey(was.indexOf(letter)) : trayKey(letter));
+      const to = nodes.current.get(slots.includes(letter) ? slotKey(slots.indexOf(letter)) : trayKey(letter));
+      if (!from || !to || from === to) continue;
+      const [start, end] = [from.getBoundingClientRect(), to.getBoundingClientRect()];
+      to.style.setProperty('--_dx', `${start.x - end.x}px`);
+      to.style.setProperty('--_dy', `${start.y - end.y}px`);
+      to.dataset['flying'] = reduced ? 'fade' : 'move';
+    }
+  }, [slots, letters, reduced]);
+  // Odaklı buton adını değiştirince okuyucu onu her zaman söylemez; konan harf ayrıca duyurulur.
+  const last = slots.reduce((held, letter, slot) => (letter !== null && !spell.fixed[slot] ? slot : held), -1);
+  const said = outcome === null && last >= 0 && withWord((text) => `${text}, ${letterTileMessages.position(position(last), count)}`, spell.letterAt(last)?.letter);
+
+  const answered = useEffectEvent((now: 'correct' | 'not-yet') => {
+    effects.sound(now);
+    effects.haptic(now);
+  });
+  const send = useEffectEvent(settle);
+  useEffect(() => {
+    if (phase === 'filling') return;
+    answered(phase);
+    if (phase === 'correct') return;
+    const timer = setTimeout(send, timing.memoryHold);
+    return () => clearTimeout(timer);
+  }, [phase]);
+
+  function position(slot: number) {
+    return order.indexOf(slot) + 1;
+  }
+  const type = (event: KeyboardEvent) => {
+    if (event.altKey || event.ctrlKey || event.metaKey || isDone) return;
+    if (event.key === 'Backspace') {
+      event.preventDefault();
+      spell.back();
+    } else if (letters.some(({ id: letter, letter: text }) => text.toLowerCase() === event.key.toLowerCase() && (phase === 'not-yet' || !spell.isPlaced(letter)))) {
+      event.preventDefault();
+      effects.sound('letter');
+      spell.type(event.key);
+    }
+  };
+
+  return (
+    <div
+      ref={ref}
+      id={id}
+      className={cx('tg-spell-row', className)}
+      data-testid={testID}
+      data-timed={showTime || undefined}
+      onKeyDown={type}
+      onAnimationEnd={(event) => {
+        if ((event.target as HTMLElement).classList.contains('tg-letter__face')) delete (event.target as HTMLElement).parentElement?.dataset['flying'];
+      }}
+    >
+      {showTime && (
+        <span className="tg-spell-row__time" role="img" aria-label={words.time(formatDuration(seconds))}>
+          <Icon icon={ClockIcon} size="sm" />
+          {formatDuration(seconds)}
+        </span>
+      )}
+      {/* Ad kelimeyi söylemez: çocuk onu dinleyerek bulur. */}
+      {audio !== undefined && <AudioButton text={word} label={audioButtonMessages.play} source={audio} />}
+      <div className="tg-spell-row__word" role="group" aria-label={words.word}>
+        {groups.map((parts) => (
+          <span key={parts[0]![0]} className="tg-spell-row__part">
+            {parts.map((part) => (
+              <span key={part[0]} className="tg-spell-row__part">
+                {part.map((slot) => {
+                  const held = spell.letterAt(slot);
+                  const status = spell.slotStatus(slot);
+                  const place = letterTileMessages.position(position(slot), count);
+                  return (
+                    <LetterBox
+                      key={slot}
+                      ref={hold(slotKey(slot))}
+                      letter={held?.letter ?? null}
+                      status={status === 'correct' || status === 'not-yet' ? status : 'idle'}
+                      name={
+                        !held
+                          ? `${place}, ${words.empty}`
+                          : withWord((text) => (status === 'filled' ? `${words.takeBackLetter(text)}, ${place}` : `${letterTileMessages.letter(text)}, ${letterTileMessages[status === 'correct' ? 'correct' : 'not-yet']}`), held.letter)
+                      }
+                      next={slot === next}
+                      wave={isDone ? position(slot) - 1 : undefined}
+                      onPress={() => spell.remove(slot)}
+                    />
+                  );
+                })}
+              </span>
+            ))}
+          </span>
+        ))}
+      </div>
+      <div className="tg-spell-row__tray" role="group" aria-label={words.tray}>
+        {letters.map(({ id: letter, letter: text }) => {
+          const placed = spell.isPlaced(letter);
+          return (
+            <LetterBox
+              key={letter}
+              ref={hold(trayKey(letter))}
+              letter={text}
+              status={placed ? 'placed' : isDone ? 'disabled' : 'idle'}
+              name={withWord((own) => (placed ? `${letterTileMessages.letter(own)}, ${letterTileMessages.placed}` : letterTileMessages.letter(own)), text)}
+              onPress={() => spell.place(letter)}
+            />
+          );
+        })}
+      </div>
+      <p className="tg-spell-row__message" role="status">
+        {outcome ? <span key={outcome + spell.attempts}>{words[outcome]}</span> : <span className="tg-hidden">{said}</span>}
+      </p>
+    </div>
+  );
+}

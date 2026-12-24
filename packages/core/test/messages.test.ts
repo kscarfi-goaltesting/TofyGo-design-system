@@ -4,8 +4,11 @@ import { feedbackKinds } from '../src/components/FeedbackBar.ts';
 import { messageTones } from '../src/components/shared.ts';
 import { speakPhases } from '../src/components/SpeakButton.ts';
 import { localeTag, pawSkills, type Locale, type PawSkill } from '../src/logic/index.ts';
-import { builtInMessages, defaultLocale, enMessages, mergeMessages, nestLocale, trMessages, type MessageOverrides, type Messages } from '../src/messages/index.ts';
+import * as messageExports from '../src/messages/index.ts';
+import { commonTexts, defaultLocale, enMessages, nestLocale, textsFor, ToastTexts, trMessages, type Messages } from '../src/messages/index.ts';
 import { tofyMotionNames } from '../src/names/index.ts';
+
+const builtInMessages: Readonly<Record<Locale, Messages>> = { en: enMessages, tr: trMessages };
 
 type FunctionKeys<Group> = { [Key in keyof Group]: Group[Key] extends string ? never : Key }[keyof Group];
 /** Değişkenli her metin için denenecek değerler. Yeni metin eklenip buraya yazılmazsa derlenmez. */
@@ -21,6 +24,7 @@ const city: [string][] = [['Cairo'], ['Rio de Janeiro']];
 const everyPaw = Array.from({ length: 16 }, (_, bits) => pawSkills.filter((_skill, index) => bits & (1 << index)));
 
 const samples: Samples = {
+  common: { position: [[2, 5]] },
   AvatarGroup: { more: counts },
   SplitView: { back: [['Lessons']] },
   Chip: { remove: [['Lisbon']] },
@@ -49,15 +53,15 @@ const samples: Samples = {
   Breadcrumbs: { backTo: [['Reports']] },
   Pagination: { label: [['Reports']], page: [[3]], current: [[3, 12]], short: [[3, 12]] },
   Stepper: { position: [[2, 4]] },
-  Carousel: { position: [[2, 5]], go: [['Lisbon']] },
+  Carousel: { go: [['Lisbon']], position: [[2, 5]], short: [[2, 9]] },
   ProgressBar: { value: [['6', '10']], short: [['6', '10']] },
   Table: { select: [['Class 4A']], selected: counts, sortBy: [['Date']], ascending: [['Date']], descending: [['Date']] },
   AudioPlayer: { time: [['0:12', '1:05']], backward: [[10]], forward: [[10]], rate: [[0.75], [1]] },
-  VideoPlayer: { time: [['0:12', '1:05']] },
+  VideoPlayer: { time: [['0:12', '1:05']], backward: [[10]], forward: [[10]] },
   QuestionHeader: { position: [[3, 10]] },
-  ProcessFrames: { step: [[2]], place: [[2, 4]], moved: [['The seed', 2, 4]], earlier: [['The seed']], later: [['The seed']] },
+  ProcessFrames: { step: [[2]], place: [[2, 4]], moved: [['The seed', 2, 4]], earlier: [['The seed']], later: [['The seed']], result: [[2, 4], [4, 4]] },
   LessonProgress: { value: [[6, 10]], short: [[6, 10]] },
-  AudioButton: { playText: [['ice cream']] },
+  AudioButton: { playText: [['ice cream']], slowText: [['ice cream']] },
   SpeakButton: { start: [['I like cats.']] },
   MemoryTile: { position: [[3, 8]], hidden: [['Card 3 of 8']], flipped: [['ice cream', 'Card 3 of 8']], matched: [['ice cream']] },
   MatchPair: { selected: [['ice cream']], matched: [['ice cream']] },
@@ -69,7 +73,6 @@ const samples: Samples = {
   Stamp: { stamped: city, empty: city, pressed: city },
   PassportPage: { count: counts },
   JourneyMap: { done: city, current: city, next: city, ahead: city, arrived: city },
-  CityWindow: { view: city },
   VisitedDays: { total: [[0], ...counts], visited: [['Wednesday']], today: [['Wednesday']], todayVisited: [['Wednesday']] },
   InkCounter: { value: counts, gained: [[1, 1], [10, 1200]] },
   Celebration: { ink: counts },
@@ -111,7 +114,7 @@ describe('iki dil', () => {
 
   it('Türkçede İngilizce söz kalmaz', () => {
     // Ad, işaret ya da yalnızca verilen değerlerden kurulan metinler.
-    const shared = new Set(['Logo.alt', 'Pagination.short', 'ProgressBar.short', 'LessonProgress.short', 'AudioPlayer.rate', 'MemoryTile.flipped']);
+    const shared = new Set(['Logo.alt', 'Pagination.short', 'ProgressBar.short', 'Carousel.short', 'LessonProgress.short', 'AudioPlayer.rate', 'MemoryTile.flipped']);
     const english = new Map(linesOf('en').map((line) => [`${line.id.slice(3)}|${JSON.stringify(line.values)}`, line.text]));
     const same = linesOf('tr').filter((line) => !shared.has(line.id.slice(3)) && english.get(`${line.id.slice(3)}|${JSON.stringify(line.values)}`) === line.text);
     expect(same.map((line) => line.id)).toEqual([]);
@@ -202,31 +205,42 @@ describe('duruma bağlı metinler', () => {
 
 describe('sağlayıcı', () => {
   it('sağlayıcı yoksa dil İngilizcedir', () => {
-    expect(defaultLocale).toEqual({ locale: 'en', tag: 'en-US', messages: enMessages });
+    expect(defaultLocale).toEqual({ locale: 'en', tag: 'en-US' });
+    expect(textsFor(commonTexts, defaultLocale)).toBe(enMessages.common);
   });
 
   it('Türkçe ekranın içindeki İngilizce bölüme Türkçe söz karışmaz', () => {
     const page = nestLocale(defaultLocale, 'tr', { common: { close: 'Bitti' } });
     expect(page).toMatchObject({ locale: 'tr', tag: localeTag.tr });
-    expect(page.messages.common.close).toBe('Bitti');
+    expect(textsFor(commonTexts, page)).toMatchObject({ close: 'Bitti', back: 'Geri' });
     const child = nestLocale(page, 'en');
-    expect(child.messages).toBe(enMessages);
-    expect(nestLocale(child, 'tr').messages).toBe(trMessages);
+    expect(textsFor(commonTexts, child)).toBe(enMessages.common);
+    expect(textsFor(commonTexts, nestLocale(child, 'tr'))).toBe(trMessages.common);
   });
 
   it('aynı dilde en yakın değişiklik kazanır, dıştaki kalanlar sürer', () => {
     const outer = nestLocale(defaultLocale, 'en', { common: { close: 'Done', back: 'Go back' } });
     const inner = nestLocale(outer, undefined, { common: { close: 'Bye' } });
-    expect(inner.messages.common).toMatchObject({ close: 'Bye', back: 'Go back', next: 'Next' });
+    expect(textsFor(commonTexts, inner)).toMatchObject({ close: 'Bye', back: 'Go back', next: 'Next' });
     expect(nestLocale(outer)).toBe(outer);
   });
 
   it('boş bırakılan anahtar hazır metni silmez, hazır metin değişmez', () => {
-    const overrides: MessageOverrides = { common: { close: undefined, next: 'Go on' }, Toast: undefined };
-    const merged = mergeMessages(enMessages, overrides);
-    expect(merged.common).toMatchObject({ close: 'Close', next: 'Go on' });
-    expect(merged.Toast).toBe(enMessages.Toast);
+    const page = nestLocale(defaultLocale, 'en', { common: { close: undefined, next: 'Go on' }, Toast: undefined });
+    expect(textsFor(commonTexts, page)).toMatchObject({ close: 'Close', next: 'Go on' });
+    expect(textsFor(ToastTexts, page)).toBe(enMessages.Toast);
     expect(enMessages.common.next).toBe('Next');
-    expect(mergeMessages(enMessages)).toBe(enMessages);
+  });
+
+  it('değişiklik aynı kaldıkça metin de aynı nesnedir', () => {
+    const page = nestLocale(defaultLocale, 'tr', { common: { close: 'Bitti' } });
+    expect(textsFor(commonTexts, page)).toBe(textsFor(commonTexts, page));
+    expect(textsFor(commonTexts, nestLocale(page, 'tr'))).toBe(textsFor(commonTexts, page));
+  });
+
+  it('her öbek kendi adıyla ayrıca dışa verilir', () => {
+    for (const group of Object.keys(enMessages) as (keyof Messages)[]) {
+      expect((messageExports as Record<string, unknown>)[`${group}Texts`], group).toEqual({ group, en: enMessages[group], tr: trMessages[group] });
+    }
   });
 });

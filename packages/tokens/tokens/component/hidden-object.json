@@ -1,0 +1,187 @@
+{
+  "$description": "HiddenObject",
+  "hidden-object": {
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.card}"
+    },
+    "max-width": {
+      "$type": "dimension",
+      "$value": "{size.content.default}"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}"
+    },
+    "prompt": {
+      "$type": "typography",
+      "$value": "{type.question}"
+    },
+    "remaining": {
+      "$type": "typography",
+      "$value": "{type.helper-strong}"
+    },
+    "text": {
+      "$type": "color",
+      "$value": "{text.default}"
+    },
+    "stage-height": {
+      "$type": "dimension",
+      "$value": {
+        "value": 96,
+        "unit": "px"
+      },
+      "$description": "Tofy ile cümlenin satırı. Yeri baştan ayrılmıştır"
+    },
+    "ring": {
+      "line": {
+        "$type": "dimension",
+        "$value": {
+          "value": 4,
+          "unit": "px"
+        }
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{radius.control.md}"
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": {
+          "value": 4,
+          "unit": "px"
+        },
+        "$description": "Halka ile açık çizgi arası"
+      },
+      "hint": {
+        "$type": "color",
+        "$value": "{fill.accent.default}"
+      },
+      "found": {
+        "$type": "color",
+        "$value": "{fill.correct.default}"
+      },
+      "outline": {
+        "$type": "color",
+        "$value": "{surface.media}",
+        "$description": "Halkanın dışındaki koyu çizgi. Sahne temayla değişmez, çizgi de değişmez"
+      }
+    },
+    "mark": {
+      "size": {
+        "$type": "dimension",
+        "$value": {
+          "value": 28,
+          "unit": "px"
+        }
+      },
+      "offset": {
+        "$type": "dimension",
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        },
+        "$description": "Halkanın köşesinden taşan pay: bulunan nesne işaretin altında kalmaz"
+      },
+      "fill": {
+        "$type": "color",
+        "$value": "{fill.correct.default}"
+      },
+      "icon": {
+        "$type": "color",
+        "$value": "{text.on-correct}"
+      }
+    },
+    "trace": {
+      "size": {
+        "$type": "dimension",
+        "$value": {
+          "value": 40,
+          "unit": "px"
+        },
+        "$description": "Boş yere dokununca kalan iz"
+      },
+      "paw": {
+        "$type": "dimension",
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        }
+      },
+      "fill": {
+        "$type": "color",
+        "$value": "{surface.media}"
+      },
+      "ink": {
+        "$type": "color",
+        "$value": "{text.on-media}"
+      }
+    },
+    "item": {
+      "gap": {
+        "$type": "dimension",
+        "$value": "{space.xs}"
+      },
+      "height": {
+        "$type": "dimension",
+        "$value": "{size.control.md}"
+      },
+      "padding-x": {
+        "$type": "dimension",
+        "$value": "{inner.lg}"
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{radius.control.md}"
+      },
+      "icon-gap": {
+        "$type": "dimension",
+        "$value": "{inner.xs}"
+      },
+      "type": {
+        "$type": "typography",
+        "$value": "{type.control.md}"
+      },
+      "fill": {
+        "default": {
+          "$type": "color",
+          "$value": "{surface.default}"
+        },
+        "pressed": {
+          "$type": "color",
+          "$value": "{fill.neutral.default}"
+        },
+        "target": {
+          "$type": "color",
+          "$value": "{surface.selected}"
+        },
+        "hint": {
+          "$type": "color",
+          "$value": "{fill.not-yet.subtle}"
+        },
+        "found": {
+          "$type": "color",
+          "$value": "{fill.correct.subtle}"
+        }
+      },
+      "border": {
+        "default": {
+          "$type": "color",
+          "$value": "{border.control}"
+        },
+        "target": {
+          "$type": "color",
+          "$value": "{border.selected}"
+        },
+        "hint": {
+          "$type": "color",
+          "$value": "{border.not-yet}"
+        },
+        "found": {
+          "$type": "color",
+          "$value": "{border.correct}"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,87 @@
+import { useRef } from 'react';
+import { StyleSheet, View } from 'react-native';
+import Animated from 'react-native-reanimated';
+import { LoadingPawsTexts, useLoadingDelay, useMessages, type LoadingPawsProps as CoreLoadingPawsProps, type LoadingPawsSize } from '@tofygo/core';
+import type { Tokens } from '@tofygo/tokens/native';
+import { Heading } from '../Heading/Heading.tsx';
+import { Spinner } from '../Spinner/Spinner.tsx';
+import { Text } from '../Text/Text.tsx';
+import { TofyStage } from '../TofyStage/TofyStage.tsx';
+import { TokensContext, useTofy, useTokens } from '../TofyProvider/context.ts';
+import { useAnnounce } from '../internal/announce.ts';
+import { RowContext, useRowItem } from '../internal/container.tsx';
+import { animate, fade, transition } from '../internal/motion.ts';
+import type { NativeProps } from '../internal/native-props.ts';
+import { StateScreen } from '../internal/state-screen.tsx';
+import { fromTokens } from '../internal/styles.ts';
+
+export interface LoadingPawsProps extends CoreLoadingPawsProps, NativeProps {}
+
+/** Tam ekranda parmaklar Spinner'ın en büyük boyundan geniştir. */
+const bigPaws = fromTokens((t: Tokens): Tokens => ({ ...t, spinner: { ...t.spinner, size: { ...t.spinner.size, lg: t.loadingPaws.size } } }));
+
+export function LoadingPaws({ title, longMessage, action, size = 'lg', phase: fixed, testID, style, ref }: LoadingPawsProps) {
+  const messages = useMessages(LoadingPawsTexts);
+  const t = useTokens();
+  const { audience } = useTofy();
+  const rowItem = useRowItem();
+  const counted = useLoadingDelay(fixed === undefined);
+  const phase = fixed ?? counted;
+  const name = title ?? messages.title;
+  const help = longMessage ?? messages.long;
+  const long = phase === 'long';
+  const shown = long || phase === 'loading';
+  useAnnounce(long ? help : shown ? name : undefined, useRef(true));
+
+  // Yardımın yeri baştan ayrılır: sekizinci saniyede parmaklar yerinden oynamaz.
+  const more = (
+    <Animated.View
+      style={[styles.center, { gap: t.loadingPaws.gap, opacity: long ? 1 : 0, pointerEvents: long ? 'auto' : 'none' }, transition(t.motion.fade, 'opacity')]}
+      aria-hidden={!long}
+      importantForAccessibility={long ? 'auto' : 'no-hide-descendants'}
+    >
+      <Text align="center">{help}</Text>
+      <RowContext value="aligned">{action}</RowContext>
+    </Animated.View>
+  );
+  const paws = (
+    <>
+      {/* Çocuk ekranında valizi Tofy hazırlar. Poz durur; tek hareket parmaklarındır. */}
+      {size === 'lg' && audience === 'child' && <TofyStage pose="suitcase" size="xl" alt="" />}
+      <LargeSpinner size={size} />
+      <Heading level={2} size={size === 'lg' ? 'title' : 'card'} align="center">
+        {name}
+      </Heading>
+    </>
+  );
+  return (
+    <Animated.View ref={ref} testID={testID} style={[size === 'lg' && styles.fill, rowItem, style, shown && animate([fade, t.motion.fade])]}>
+      {shown &&
+        (size === 'lg' ? (
+          <StateScreen tone="lilac" action={more}>
+            {paws}
+          </StateScreen>
+        ) : (
+          <View style={[styles.center, { gap: t.loadingPaws.gap, paddingVertical: t.loadingPaws.padding }]}>
+            {paws}
+            {more}
+          </View>
+        ))}
+    </Animated.View>
+  );
+}
+
+/** Boy, yüzeyin kendi renklerini bozmasın diye yüzeyin içinde değişir. */
+function LargeSpinner({ size }: { size: LoadingPawsSize }) {
+  const t = useTokens();
+  return (
+    <TokensContext value={bigPaws(t)}>
+      <Spinner size={size} delayed={false} label="" />
+    </TokensContext>
+  );
+}
+
+const styles = StyleSheet.create({
+  fill: { flexGrow: 1 },
+  center: { alignItems: 'center', maxWidth: '100%' },
+});

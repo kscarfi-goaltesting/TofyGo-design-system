@@ -22,7 +22,8 @@
           "fontWeight": "{ref.font-weight.bold}",
           "lineHeight": "{ref.line-height.110}",
           "letterSpacing": "{ref.letter-spacing.0}"
-        }
+        },
+        "$description": "Ekran başlığı, 840 px ve üstü kapta"
       }
     },
     "card": {
@@ -33,7 +34,8 @@
           "fontWeight": "{ref.font-weight.bold}",
           "lineHeight": "{ref.line-height.120}",
           "letterSpacing": "{ref.letter-spacing.0}"
-        }
+        },
+        "$description": "Kart başlığı, 840 px ve üstü kapta"
       }
     },
     "question": {

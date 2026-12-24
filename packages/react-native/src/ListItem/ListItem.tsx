@@ -1,4 +1,4 @@
-import { Children, createContext, Fragment, use } from 'react';
+import { Children, Fragment, use } from 'react';
 import { StyleSheet, Text as NativeText, View } from 'react-native';
 import type { ListItemProps as CoreListItemProps, ListProps as CoreListProps } from '@tofygo/core';
 import { CheckCircleIcon, ChevronRightIcon } from '@tofygo/icons';
@@ -6,8 +6,9 @@ import { overrideColors, type Tokens } from '@tofygo/tokens/native';
 import { Divider } from '../Divider/Divider.tsx';
 import { Icon } from '../Icon/Icon.tsx';
 import { TokensContext, useTokens } from '../TofyProvider/context.ts';
-import { useRowItem } from '../internal/container.tsx';
+import { restOfRow, RowContext, useRowItem } from '../internal/container.tsx';
 import { InkContext } from '../internal/ink.ts';
+import { ListContext } from '../internal/list.ts';
 import { Mark } from '../internal/Mark.tsx';
 import type { NativeProps } from '../internal/native-props.ts';
 import { PressBox, pressedState } from '../internal/press.tsx';
@@ -16,8 +17,6 @@ import { fromTokens } from '../internal/styles.ts';
 
 export interface ListProps extends CoreListProps, NativeProps {}
 export interface ListItemProps extends CoreListItemProps, NativeProps {}
-
-const ListContext = createContext(false);
 
 /** Kapalı satırda ikonlar ve verilen parçalar da yazının rengindedir. */
 const disabledTokens = fromTokens((t: Tokens) => {
@@ -62,7 +61,8 @@ export function ListItem({ title, description, icon, leading, trailing, onPress,
     styles.row,
     {
       gap: token.gap[key],
-      minHeight: token.height[key],
+      // Basılan satırlar aralıksız dizilir: dokunma alanı komşuya taşamaz, satırın kendisi 48 px olur.
+      minHeight: onPress ? Math.max(token.height[key], t.size.touch) : token.height[key],
       paddingVertical: description ? token.paddingBlock[key] : token.inset,
       // Yazı kabın öbür içeriğiyle hizalıdır; basılı ve seçili zemin iki yana taşar.
       paddingHorizontal: token.bleed,
@@ -75,13 +75,13 @@ export function ListItem({ title, description, icon, leading, trailing, onPress,
       <InkContext value={ink}>
         {selectable && <StateLayer visible={selected} fill={token.fill.selected} border={token.border.selected} line={t.lineWidth.selected} radius={token.radius} />}
         {(leading || icon) && (
-          <View style={[styles.center, { minWidth: token.tile[key] }, !leading && { height: token.tile[key], borderRadius: token.tileRadius, backgroundColor: size === 'sm' ? 'transparent' : token.fill.tile }]}>{leading || <Icon icon={icon!} />}</View>
+          <View style={[styles.center, { minWidth: token.tile[key] }, !leading && { height: token.tile[key], borderRadius: token.tileRadius, backgroundColor: size === 'sm' ? 'transparent' : token.fill.tile }]}>{leading ? <RowContext value="aligned">{leading}</RowContext> : <Icon icon={icon!} />}</View>
         )}
-        {/* Sondaki bilgi yazıyla aynı satıra sığmazsa altına iner; ok satırın sonunda kalır. */}
+        {/* Başlık tek satırda kalırsa sondaki bilgi yanında durur, kalmazsa altına iner. Kural her boyda aynıdır; ok satırın sonunda kalır. */}
         <View style={[styles.body, { columnGap: token.gap[key], rowGap: token.wrapGap }]}>
-          <View style={[styles.text, { flexBasis: token.textBasis }]}>
+          <View style={[styles.text, description ? { minWidth: token.textBasis } : undefined]}>
             <NativeText style={[token.title[key], { color: ink }]}>{title}</NativeText>
-            {description && <NativeText style={[token.description[key], { color: soft }]}>{description}</NativeText>}
+            {description && <NativeText style={[token.description[key], styles.quiet, { color: soft }]}>{description}</NativeText>}
           </View>
           {hasTrailing && <View style={styles.shrink}>{words ? <NativeText style={[token.trailing, { color: soft }]}>{trailing}</NativeText> : trailing}</View>}
         </View>
@@ -103,7 +103,6 @@ export function ListItem({ title, description, icon, leading, trailing, onPress,
           sound={selectable ? 'select' : 'tap'}
           pressedFill={token.fill.pressed}
           radius={token.radius}
-          touch={{ height: token.height[key] }}
           aria-label={accessibilityLabel}
           {...pressedState(selected)}
           style={box}
@@ -123,7 +122,9 @@ export function ListItem({ title, description, icon, leading, trailing, onPress,
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center' },
   center: { flexShrink: 0, alignItems: 'center', justifyContent: 'center' },
-  body: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', flexGrow: 1, flexShrink: 1, flexBasis: 0 },
-  text: { flexGrow: 1, flexShrink: 1 },
+  body: { ...restOfRow, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center' },
+  text: { flexGrow: 1, flexShrink: 1, flexBasis: 'auto' },
+  // Uzun açıklama yer istemez, kalan yere sarılır: bilginin yerini yalnızca başlık belirler.
+  quiet: { width: 0, minWidth: '100%' },
   shrink: { flexShrink: 1 },
 });

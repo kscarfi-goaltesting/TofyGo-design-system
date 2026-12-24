@@ -1,0 +1,92 @@
+/* Damganın biçimi: yuvarlatılmış kare ve içinde ince halka. */
+.tg-avatar {
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  inline-size: var(--_size);
+  block-size: var(--_size);
+  border-radius: var(--_radius);
+  background-color: var(--_fill);
+  color: var(--_text);
+  font: var(--_type);
+  vertical-align: middle;
+  user-select: none;
+  --_size: var(--tg-avatar-size-md);
+  --_radius: var(--tg-avatar-radius-md);
+  --_ring: var(--tg-avatar-ring-md);
+  --_type: var(--tg-avatar-type-md);
+  --_fill: var(--tg-avatar-fill-passport);
+  --_text: var(--tg-avatar-text-passport);
+}
+
+.tg-avatar::before {
+  position: absolute;
+  inset: var(--_ring);
+  border: var(--tg-avatar-ring-line) solid currentcolor;
+  border-radius: calc(var(--_radius) - var(--_ring));
+  content: '';
+}
+
+.tg-avatar:where([data-size='sm']) {
+  --_size: var(--tg-avatar-size-sm);
+  --_radius: var(--tg-avatar-radius-sm);
+  --_type: var(--tg-avatar-type-sm);
+}
+
+.tg-avatar:where([data-size='sm'])::before {
+  content: none;
+}
+
+.tg-avatar:where([data-size='lg']) {
+  --_size: var(--tg-avatar-size-lg);
+  --_radius: var(--tg-avatar-radius-lg);
+  --_ring: var(--tg-avatar-ring-lg);
+  --_type: var(--tg-avatar-type-lg);
+}
+
+.tg-avatar:where([data-ink='dusk']) {
+  --_fill: var(--tg-avatar-fill-dusk);
+  --_text: var(--tg-avatar-text-dusk);
+}
+
+.tg-avatar:where([data-ink='city-park']) {
+  --_fill: var(--tg-avatar-fill-city-park);
+  --_text: var(--tg-avatar-text-city-park);
+}
+
+.tg-avatar:where([data-ink='street-light']) {
+  --_fill: var(--tg-avatar-fill-street-light);
+  --_text: var(--tg-avatar-text-street-light);
+}
+
+.tg-avatar:where([data-ink='night-train']) {
+  --_fill: var(--tg-avatar-fill-night-train);
+  --_text: var(--tg-avatar-text-night-train);
+}
+
+.tg-avatar__stamp {
+  position: absolute;
+  inset: 0;
+}
+
+/* Damga gelene kadar baş harf durur. Damganın kendi çerçevesi vardır, gelince mürekkep çekilir. */
+.tg-avatar:has(> .tg-avatar__stamp[data-ready]) {
+  background-color: transparent;
+}
+
+.tg-avatar:has(> .tg-avatar__stamp[data-ready])::before,
+.tg-avatar:has(> .tg-avatar__stamp[data-ready]) > .tg-avatar__initial {
+  visibility: hidden;
+}
+
+@media (forced-colors: active) {
+  .tg-avatar {
+    outline: var(--tg-line-width-control) solid CanvasText;
+    outline-offset: calc(var(--tg-line-width-control) * -1);
+  }
+
+  .tg-avatar::before {
+    content: none;
+  }
+}

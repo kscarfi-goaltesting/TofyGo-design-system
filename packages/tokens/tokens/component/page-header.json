@@ -1,0 +1,48 @@
+{
+  "$description": "PageHeader: ekranın başlığı",
+  "page-header": {
+    "control": {
+      "$type": "dimension",
+      "$value": "{size.control.md}",
+      "$description": "Geri butonunun boyu. Başlığın ilk satırı bunun ortasındadır"
+    },
+    "pull": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$description": "Geri okunun kendi kutusundaki boşluk: bu kadar dışarı çekilince ok sayfanın kenarına hizalanır"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{inner.xs}",
+      "$description": "Geri butonu ile başlık arası"
+    },
+    "action-gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Başlık ile sağdaki iş arası"
+    },
+    "description-gap": {
+      "$type": "dimension",
+      "$value": "{space.xs}"
+    },
+    "text-basis": {
+      "$type": "dimension",
+      "$value": {
+        "value": 160,
+        "unit": "px"
+      },
+      "$description": "Başlığın istediği en dar yer. Sığmazsa sağdaki iş alt satıra iner"
+    },
+    "description": {
+      "$type": "typography",
+      "$value": "{type.body}"
+    },
+    "text": {
+      "$type": "color",
+      "$value": "{text.soft}"
+    }
+  }
+}

@@ -21,6 +21,38 @@
           "value": 280,
           "unit": "px"
         }
+      },
+      "xl": {
+        "$value": {
+          "value": 480,
+          "unit": "px"
+        },
+        "$description": "Tam ekran anları. Kısa ekranda küçülür"
+      }
+    },
+    "trim": {
+      "$type": "number",
+      "$description": "Karenin saydam payı, karenin boyuna oranı. Tam ekranda bu pay yer tutmaz; poz da figürün yerine oturur",
+      "inline": {
+        "$value": 0.16,
+        "$description": "Sağ ve sol, her biri. Kalkan pati bu payın içinde kalır"
+      },
+      "top": {
+        "$value": 0.12
+      },
+      "bottom": {
+        "$value": 0.08
+      }
+    },
+    "tallest": {
+      "$type": "number",
+      "$description": "Tam ekran karesi ekran boyunun en çok bu kadarı",
+      "narrow": {
+        "$value": 0.6
+      },
+      "wide": {
+        "$value": 0.5,
+        "$description": "Geniş kapta başlık büyüktür ve ekran yatıktır: buton da görünsün diye daha kısadır"
       }
     }
   }

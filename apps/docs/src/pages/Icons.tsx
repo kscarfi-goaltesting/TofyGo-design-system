@@ -2,9 +2,8 @@ import { useDeferredValue, useMemo, useState } from 'react';
 import * as icons from '@tofygo/icons';
 import type { IconData } from '@tofygo/icons';
 import { iconCategories, iconMeta, type IconMeta } from '@tofygo/icons/meta';
-import { Button, Icon, TextField } from '@tofygo/react';
-import { SegmentedControl, Select } from '../doc/controls.tsx';
-import { CopyButton } from '../doc/code.tsx';
+import { Button, Icon, SearchField, SegmentedControl, Select } from '@tofygo/react';
+import { CodeText, CopyButton } from '../doc/code.tsx';
 import { Facts, List, PageRules, Table } from '../doc/kit.tsx';
 import { Hero, Page, Section } from '../doc/layout.tsx';
 import { Snippet } from '../doc/motion.tsx';
@@ -45,9 +44,7 @@ function Picked({ meta }: { meta: IconMeta }) {
         <p>
           {sources[meta.source]}. {meta.childAllowed ? 'Çocuk ekranında kullanılabilir.' : 'Yalnızca yetişkin ekranında.'} {meta.motion && `Hareketi: ${meta.motion}.`}
         </p>
-        <pre className="doc-icon-detail__code">
-          <code>{code}</code>
-        </pre>
+        <CodeText text={code} className="doc-icon-detail__code" />
         <div className="doc-switchrow">
           <CopyButton text={code} />
           {meta.motion && (
@@ -76,9 +73,9 @@ function Finder() {
   );
   return (
     <div className="doc-finder">
-      <div className="doc-play__props">
-        <TextField label="İkon ara" value={query} onChange={setQuery} placeholder="uçak, listen, ok…" />
-        <Select label="Kategori" value={category} onChange={setCategory} options={[{ value: 'all', label: 'Hepsi' }, ...iconCategories.map(({ id, label }) => ({ value: id, label: label.tr }))]} />
+      <div className="doc-play__props doc-panel">
+        <SearchField label="İkon ara" size="sm" value={query} onChange={setQuery} placeholder="uçak, listen, ok…" resultCount={text ? found.length : undefined} emptyMessage="Sonuç yok. Daha kısa bir kelime deneyin." />
+        <Select label="Kategori" size="sm" value={category} onChange={setCategory} options={[{ value: 'all', label: 'Hepsi' }, ...iconCategories.map(({ id, label }) => ({ value: id, label: label.tr }))]} />
         <SegmentedControl
           label="Boy"
           hideLabel
@@ -92,7 +89,7 @@ function Finder() {
           ]}
         />
       </div>
-      <p role="status">{found.length === 0 ? 'Sonuç yok. Daha kısa bir kelime deneyin.' : `${found.length} ikon`}</p>
+      <p>{found.length} ikon</p>
       <Picked key={picked.name} meta={picked} />
       <ul className="doc-icons">
         {found.map((meta) => (

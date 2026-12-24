@@ -14,12 +14,13 @@ export interface PlayOptions {
   onEnd?: (() => void) | undefined;
 }
 
-/** Lottie verisini kapta oynatır. `signal` kesilince kap temizlenir. */
+/** Lottie verisini kapta kendi katmanında oynatır. `signal` kesilince yalnızca o katman kalkar. */
 export async function playLottie(box: HTMLElement, data: Promise<object>, options: PlayOptions, signal: AbortSignal): Promise<void> {
   const [lottie, animationData] = await Promise.all([loadPlayer(), data]);
   if (signal.aborted) return;
+  const layer = box.appendChild(document.createElement('div'));
   const item = lottie.loadAnimation({
-    container: box,
+    container: layer,
     renderer: 'svg',
     loop: options.loop,
     autoplay: true,
@@ -30,5 +31,12 @@ export async function playLottie(box: HTMLElement, data: Promise<object>, option
   item.addEventListener('DOMLoaded', () => options.onStart?.());
   item.addEventListener('loopComplete', () => options.onLoop?.());
   item.addEventListener('complete', () => options.onEnd?.());
-  signal.addEventListener('abort', () => item.destroy(), { once: true });
+  signal.addEventListener(
+    'abort',
+    () => {
+      item.destroy();
+      layer.remove();
+    },
+    { once: true },
+  );
 }

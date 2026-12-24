@@ -1,0 +1,16 @@
+name: iPhone simülatörü
+description: En yeni iOS'taki iPhone 17'yi açar ve derlenen uygulamayı kurar.
+runs:
+  using: composite
+  steps:
+    - uses: actions/download-artifact@v8
+      with:
+        name: ios-uygulama
+        path: ${{ runner.temp }}
+    - shell: bash
+      run: |
+        phone=$(xcrun simctl list devices available --json | jq -r '[.devices | to_entries[] | select(.key | contains("SimRuntime.iOS-"))] | sort_by(.key) | last.value[] | select(.name == "iPhone 17").udid')
+        xcrun simctl boot "$phone"
+        xcrun simctl bootstatus "$phone" -b
+        ditto -x -k "$RUNNER_TEMP/TofyGo.zip" "$RUNNER_TEMP"
+        xcrun simctl install "$phone" "$RUNNER_TEMP/TofyGo.app"

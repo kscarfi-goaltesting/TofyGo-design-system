@@ -12,7 +12,7 @@ export function ContributingPage() {
         </Hero>
       }
     >
-      <Section id="once" title="Eklemeden önce üç soru">
+      <Section id="once" title="Eklemeden önce üç soru" panel>
         <List
           items={[
             'Var olan bir bileşen bir prop ile bunu yapabilir mi?',
@@ -33,7 +33,9 @@ export function ContributingPage() {
             '`node scripts/check.ts BileşenAdı` çalıştırın. Tip, test, erişilebilirlik ve taşma birlikte denetlenir.',
             'Ekran görüntüsünü açıp bakın: açık, koyu, 390 px, 1280 px.',
           ].map((text) => (
-            <li key={text}>{plainCode(text)}</li>
+            <li key={text}>
+              <span>{plainCode(text)}</span>
+            </li>
           ))}
         </ol>
       </Section>
@@ -43,7 +45,7 @@ export function ContributingPage() {
           title="Depo kökünde"
           head={['Komut', 'Ne yapar']}
           rows={[
-            ['pnpm install', 'Bağımlılıkları kurar, tokenları üretir'],
+            ['pnpm install && pnpm tokens', 'Depoyu ilk indirince: bağımlılıkları kurar, token dosyalarını üretir'],
             ['pnpm storybook', 'Bu siteyi yerelde açar'],
             ['pnpm storybook:native', 'React Native bileşenlerinin tarayıcı önizlemesini açar'],
             ['pnpm tokens', 'Token kaynağından CSS, TypeScript, native ve Figma dosyalarını üretir'],

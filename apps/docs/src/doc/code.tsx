@@ -1,8 +1,8 @@
-import { useEffect, useState } from 'react';
-import { Button } from '@tofygo/react';
-import { SegmentedControl } from './controls.tsx';
+import { useEffect, useRef, useState } from 'react';
+import { Button, SegmentedControl } from '@tofygo/react';
 import { CheckCircleIcon, CopyIcon } from '@tofygo/icons';
 import type { ExampleCode } from './data.ts';
+import { usePlatform } from './scope.tsx';
 
 /** Kopyala. Kopyalandığını yazıyla söyler, ekran okuyucu da duyar. */
 export function CopyButton({ text }: { text: string }) {
@@ -24,12 +24,29 @@ export function CopyButton({ text }: { text: string }) {
   );
 }
 
+/** Yana kayan kod klavyeyle de kaydırılır. Sığan kod sekme durağı olmaz. */
+export function CodeText({ text, className }: { text: string; className?: string }) {
+  const box = useRef<HTMLPreElement>(null);
+  const [scrolls, setScrolls] = useState(false);
+  useEffect(() => {
+    const measure = new ResizeObserver(([entry]) => entry && setScrolls(entry.target.scrollWidth > entry.target.clientWidth));
+    measure.observe(box.current!);
+    return () => measure.disconnect();
+  }, [text]);
+  return (
+    <pre ref={box} className={className} {...(scrolls && { tabIndex: 0, role: 'group', 'aria-label': 'Kod' })}>
+      <code>{text}</code>
+    </pre>
+  );
+}
+
 /** Derleme sırasında renklendirilmiş kod. */
 export function CodeBlock({ html, text }: { html: string; text: string }) {
   return (
-    <div className="doc-source">
+    // Kod kutusu iki temada da koyudur: rengini koyu temanın kendisinden alır.
+    <div className="doc-source" data-theme="dark">
       <div dangerouslySetInnerHTML={{ __html: html }} />
-      <div className="doc-source__copy" data-theme="dark">
+      <div className="doc-source__copy">
         <CopyButton text={text} />
       </div>
     </div>
@@ -38,8 +55,7 @@ export function CodeBlock({ html, text }: { html: string; text: string }) {
 
 /** Aynı örnek, iki paket. Seçilen sekme bütün sayfalarda hatırlanır. */
 export function CodeTabs({ code, web = true, native = true }: { code: ExampleCode; web?: boolean; native?: boolean }) {
-  const [platform, setPlatform] = useState<string>(() => (web && (localStorage.getItem('tofygo-docs-platform') ?? 'web')) || 'native');
-  const shown = !native ? 'web' : !web ? 'native' : platform;
+  const [shown, setPlatform] = usePlatform({ web, native, first: localStorage.getItem('tofygo-docs-platform') ?? undefined });
   return (
     <div className="doc-tabs">
       {web && native && (

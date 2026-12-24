@@ -1,0 +1,183 @@
+/* Görünen yuvarlak. Basış, basılı ton ve seçim katmanı `internal/press.css` içindedir. */
+.tg-chip {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  gap: var(--tg-chip-gap);
+  align-items: center;
+  max-inline-size: 100%;
+  min-block-size: var(--_height);
+  margin: 0;
+  padding-block: calc(var(--tg-chip-padding-block) - var(--_line));
+  padding-inline: calc(var(--_start) - var(--_line)) calc(var(--_end) - var(--_line));
+  border: var(--_line) solid var(--_border);
+  border-radius: var(--_radius);
+  background-color: var(--_fill);
+  color: var(--_text);
+  font: var(--_type);
+  text-align: start;
+  vertical-align: middle;
+  --_height: var(--tg-chip-height-md);
+  --_start: var(--tg-chip-padding-md);
+  --_end: var(--tg-chip-padding-md);
+  --_near: var(--tg-chip-padding-icon-md);
+  --_type: var(--tg-chip-type-md);
+  --_line: 0px;
+  --_border: transparent;
+  --_fill: var(--tg-chip-fill-plain);
+  --_text: var(--tg-chip-text-plain);
+  /* İki satıra inen çipte köşe büyümez, yazıya binmez. */
+  --_radius: min(var(--tg-chip-radius), var(--_height) / 2);
+}
+
+.tg-chip:where([data-size='sm']) {
+  --_height: var(--tg-chip-height-sm);
+  --_start: var(--tg-chip-padding-sm);
+  --_end: var(--tg-chip-padding-sm);
+  --_near: var(--tg-chip-padding-icon-sm);
+  --_type: var(--tg-chip-type-sm);
+}
+
+/* 48 px'lik dokunma alanı çipten taşıyorsa yerini çip kendi ayırır: yanındaki öğeye hep dizinin boşluğu kadar uzak kalır. */
+.tg-chip:where([data-pressable], [data-removable]) {
+  margin-block: max(0px, (var(--tg-size-touch) - var(--_height)) / 2);
+}
+
+.tg-chip:where([data-icon], [data-selectable]) {
+  --_start: var(--_near);
+}
+
+/* Kenar yalnızca dokunulan çipte görünür. */
+.tg-chip:where([data-pressable]) {
+  --_line: var(--tg-line-width-control);
+  --_border: var(--tg-chip-border-default);
+  --_fill: var(--tg-chip-fill-default);
+  --_text: var(--tg-chip-text-default);
+  --_pressed: var(--tg-chip-fill-pressed);
+  --_state-fill: var(--tg-chip-fill-selected);
+  --_state-border: var(--tg-chip-border-selected);
+}
+
+.tg-chip:where([data-pressable][data-selected]) {
+  --_pressed: var(--tg-chip-fill-selected-pressed);
+}
+
+.tg-chip:where([data-disabled]) {
+  --_border: transparent;
+  --_fill: var(--tg-chip-fill-disabled);
+  --_text: var(--tg-chip-text-disabled);
+}
+
+@media (hover: hover) {
+  .tg-chip:where([data-pressable]:not([data-disabled]):hover) {
+    --_border: var(--tg-chip-border-hover);
+  }
+}
+
+/* İkon ile onay işareti aynı yerdedir: seçilince biri silinir, öteki gelir, çip genişlemez. */
+.tg-chip__slot {
+  display: grid;
+  flex: none;
+  place-items: center;
+}
+
+.tg-chip__slot > * {
+  grid-area: 1 / 1;
+}
+
+.tg-chip__icon {
+  display: grid;
+  transition: opacity var(--tg-motion-fade);
+}
+
+.tg-chip:where([data-selected]) .tg-chip__icon {
+  opacity: var(--tg-opacity-hidden);
+}
+
+.tg-chip__label {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+/* İkonsuz çipte işaretin yeri baştan ayrılır. Yazı o zamana kadar ortada durur, işaret gelince yana kayar. */
+.tg-chip:where([data-selectable]:not([data-icon])) .tg-chip__label {
+  transition: transform var(--tg-motion-state);
+}
+
+.tg-chip:where([data-selectable]:not([data-icon], [data-selected])) .tg-chip__label {
+  transform: translateX(calc((var(--_after) - var(--_near) - var(--tg-size-icon-sm) - var(--tg-chip-gap)) / 2));
+  --_after: var(--_end);
+}
+
+/* Hem seçilen hem kaldırılan çip iki ayrı butondur: ilki yazının bütün çevresini kaplar. */
+.tg-chip:where([data-removable]) {
+  /* Kaldırma butonunun dokunma alanı çipin sonundan da taşar. */
+  margin-inline-end: max(0px, (var(--tg-size-touch) - var(--tg-chip-remove-size)) / 2 - var(--_end));
+  --_end: var(--tg-chip-padding-remove-md);
+}
+
+.tg-chip:where([data-removable][data-size='sm']) {
+  --_end: var(--tg-chip-padding-remove-sm);
+}
+
+/* Kaldırma butonunun üstünde, altında ve sonunda aynı boşluk kalır: çip kendi boyunu aşmaz. */
+.tg-chip:where([data-removable]:not([data-pressable])) {
+  padding-block: var(--_end);
+}
+
+.tg-chip:where([data-pressable][data-removable]) {
+  padding-block: 0;
+  padding-inline-start: 0;
+}
+
+.tg-chip__main {
+  display: inline-flex;
+  flex: 1 1 auto;
+  gap: var(--tg-chip-gap);
+  align-items: center;
+  align-self: stretch;
+  min-inline-size: 0;
+  min-block-size: calc(var(--_height) - 2 * var(--tg-line-width-control));
+  margin: 0;
+  padding-block: calc(var(--tg-chip-padding-block) - var(--tg-line-width-control));
+  padding-inline: calc(var(--_start) - var(--tg-line-width-control)) 0;
+  border: 0;
+  border-radius: calc(var(--_radius) - var(--tg-line-width-control));
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  --_line: 0px;
+}
+
+.tg-chip__remove {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: var(--tg-chip-remove-size);
+  block-size: var(--tg-chip-remove-size);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--tg-radius-full);
+  background: none;
+  color: inherit;
+  --_line: 0px;
+  --_radius: var(--tg-radius-full);
+}
+
+.tg-chip:where(:not([data-pressable])) .tg-chip__remove {
+  --_pressed: var(--tg-chip-fill-plain-pressed);
+}
+
+@media (forced-colors: active) {
+  .tg-chip {
+    outline: var(--tg-line-width-control) solid ButtonBorder;
+    outline-offset: calc(-1 * var(--tg-line-width-control));
+  }
+
+  .tg-chip:where([data-disabled]) {
+    color: GrayText;
+    outline-color: GrayText;
+  }
+}

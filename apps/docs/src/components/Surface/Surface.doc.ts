@@ -1,0 +1,45 @@
+import type { ComponentDoc } from '../../doc.ts';
+
+export default {
+  summary: 'Markanın tek renkli büyük yüzeyi ve köşesinden taşan dev pati izi.',
+  when: ['Karşılama, kutlama ve gün sonu gibi bir anı tam ekran anlatmak için.', 'Uzun bir ekranda en önemli tek parçayı öne çıkarmak için.', 'Bir şehrin ya da oyunun kendi rengini vermek için.'],
+  whenNot: [
+    { text: 'İlgili bilgiler bir kutuda toplanacaksa', use: 'Card' },
+    { text: 'Bir uyarı verilecekse', use: 'Alert' },
+    { text: 'Görev ya da şehir bittiyse', use: 'Celebration' },
+  ],
+  anatomy: {
+    story: 'Passport',
+    parts: [
+      { name: 'Yüzey', selector: '.tg-surface', text: 'Tek renk. Geçişli renk ve gölge yoktur.' },
+      { name: 'Dev iz', selector: '.tg-surface__paw', text: 'Bir köşeden taşar. Yüzeyde bir tanedir, yazının altına gelmez.' },
+      { name: 'İçerik', selector: '.tg-surface__content', text: 'Koyu yüzeyde kendiliğinden koyu moda geçer.' },
+    ],
+  },
+  rules: [
+    { id: 'one-yellow', do: 'Ekranda tek sarı alan.', dont: 'İki sarı alan üst üste.', why: 'Street Light gece yanan tek lambadır. İkincisi birincisini söndürür.' },
+    { id: 'one-print', do: 'Yüzeyde tek iz, köşeden taşıyor.', dont: 'İçteki yüzeyde ikinci bir iz var.', why: 'Tek büyük iz bir imzadır. Çoğalınca desene döner ve yazıyla yarışır.' },
+    { id: 'other-tone', do: 'İçteki kart başka bir tonda.', dont: 'Kart, zeminle aynı tonda.', why: 'Aynı tondaki kart görünmez. Bileşen onu düz içerik gibi çizer, öne çıkan bir şey kalmaz.' },
+    { id: 'let-theme-follow', do: 'Koyu yüzeyde butonlar kendiliğinden uyuyor.', dont: 'Yazı ve buton yüzeyin dışında, açık zeminde bırakılmış.', why: 'Yüzey içindekilere kendi modunu verir. Dışarıda kalan parça hangi renkte duracağını bilemez.' },
+  ],
+  behavior: [
+    { topic: 'Dar kap', text: 'İz kısa kenara göre ölçülür. Dar telefonda da en az iki parmağı görünür.' },
+    { topic: 'Koyu ve açık yüzey', text: '`passport` ve `night` içindeki her bileşen koyu moda, `street-light` içindeki açık moda geçer.' },
+    { topic: 'İç içe', text: 'En yakın yüzey kazanır. Koyu yüzeyin içindeki açık yüzey yine açıktır.' },
+    { topic: 'Aynı tonun içinde', text: 'Kart görünmezdi, yalnızca girintisi kalırdı. Bu yüzden zemini, köşesi, iç boşluğu ve izi çizilmez. Araya Card girerse kart yine çizilir.' },
+    { topic: 'Tam ekran', text: '`fill` bulunduğu alanı doldurur. Tam ekranda köşe yuvarlanmaz, kart gibi durunca `rounded` verilir.' },
+    { topic: 'Uzun metin', text: 'Yazı izin üstüne gelse de okunur, çünkü iz zeminin yalnızca bir ton farklısıdır. Yüzey içerikle uzar.' },
+    { topic: 'Boş hâl', text: 'Yoktur: boş yüzey yalnızca renkli bir alandır. İçinde her zaman bir söz ya da iş durur.' },
+    { topic: 'Hata hâli', text: 'Yoktur: yüzeyin rengi sonuç anlatmaz.' },
+  ],
+  motion: { moments: [] },
+  writing: {
+    rules: ['Kısa bir başlık, tek cümle ve tek buton yeter.', 'Yüzey ne kadar büyükse söz o kadar azdır.'],
+    examples: [
+      { audience: 'child', good: 'That’s all for today!', bad: 'You finished everything, now you should come back tomorrow!' },
+      { audience: 'adult', good: 'Rapor hazır', bad: 'Haftalık rapor oluşturma işlemi tamamlanmıştır' },
+    ],
+  },
+  accessibility: { keyboard: [], says: ['Yalnızca içindekiler okunur'], notes: ['Dev iz süstür, okuyucu atlar.', 'On tonun her birinde yazı en az 4,5:1 okunur. Bunu token derlemesi ölçer.'] },
+  related: ['Card', 'Celebration', 'DayDone', 'EmptyState'],
+} satisfies ComponentDoc;

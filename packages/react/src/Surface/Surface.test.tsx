@@ -2,6 +2,7 @@ import { surfaceTones } from '@tofygo/core';
 import { describe, expect, it } from 'vitest';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { Button } from '../Button/Button.tsx';
+import { Card } from '../Card/Card.tsx';
 import { Heading } from '../Heading/Heading.tsx';
 import { Text } from '../Text/Text.tsx';
 import { Surface } from './Surface.tsx';
@@ -34,5 +35,37 @@ describe('Surface', () => {
     );
     expect(getComputedStyle(getByTestId('on-night').element()).color).toBe('rgb(247, 245, 255)');
     expect(getComputedStyle(getByTestId('on-yellow').element()).color).toBe('rgb(58, 36, 98)');
+  });
+
+  it('aynı tonun içindeki kart çizilmez: girintisi, köşesi ve izi kalkar', async () => {
+    const { getByTestId } = await render(
+      <Surface tone="paper" padding="none">
+        <Surface tone="paper" rounded paw="top-right" testID="same">
+          We were here!
+        </Surface>
+        <Surface tone="sun" rounded testID="other">
+          <Surface tone="paper" rounded testID="again">
+            Tokyo is next.
+          </Surface>
+        </Surface>
+        <Card>
+          <Surface tone="paper" rounded testID="card">
+            London is next.
+          </Surface>
+        </Card>
+      </Surface>,
+    );
+    const look = (id: string) => {
+      const surface = getByTestId(id).element();
+      const { backgroundColor, borderTopLeftRadius } = getComputedStyle(surface);
+      const { paddingLeft } = getComputedStyle(surface.querySelector(':scope > .tg-surface__content')!);
+      return { ground: backgroundColor !== 'rgba(0, 0, 0, 0)', padding: paddingLeft !== '0px', radius: borderTopLeftRadius !== '0px' };
+    };
+    expect(look('same')).toEqual({ ground: false, padding: false, radius: false });
+    expect(getByTestId('same').element().querySelector('.tg-surface__paw')).toBeNull();
+    expect(look('other')).toEqual({ ground: true, padding: true, radius: true });
+    expect(look('again')).toEqual({ ground: true, padding: true, radius: true });
+    // Card kendi zeminini çizer: içindeki yüzey yine karttır.
+    expect(look('card')).toEqual({ ground: true, padding: true, radius: true });
   });
 });

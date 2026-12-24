@@ -1,8 +1,13 @@
-import type { ComponentApi, PropApi, TokenMeta, TypeApi } from './data.ts';
+import { defaultOf, type ComponentApi, type PropApi, type TokenMeta, type TypeApi } from './data.ts';
+import { Fragment, useEffect, useRef, useState } from 'react';
+import { useDocGlobals } from './scope.tsx';
+import { byScale, defaultText, sizeText, type SizeTable } from './sizes.ts';
+import { Live, type LiveStory } from './story.tsx';
 
 const onlyIn = { web: 'Yalnızca web', native: 'Yalnızca native' };
 
 function PropRow({ prop }: { prop: PropApi }) {
+  const fallback = defaultOf(prop, useDocGlobals().audience);
   return (
     <tr>
       <th scope="row">
@@ -13,7 +18,7 @@ function PropRow({ prop }: { prop: PropApi }) {
       </th>
       <td>
         {prop.text && <p>{plainCode(prop.text)}</p>}
-        <span className="doc-types">{(prop.values ?? [prop.type]).map((value) => <code key={value} className="doc-code" data-default={value === prop.default || undefined}>{value}</code>)}</span>
+        <span className="doc-types">{(prop.values ?? [prop.type]).map((value) => <code key={value} className="doc-code" data-default={value === fallback || undefined}>{value}</code>)}</span>
         {prop.default && <span className="doc-default">Verilmezse {plainCode(`\`${prop.default}\``)}</span>}
       </td>
     </tr>
@@ -23,6 +28,20 @@ function PropRow({ prop }: { prop: PropApi }) {
 /** Belgedeki `ters tırnak` içini kod olarak yazar. */
 export function plainCode(text: string) {
   return text.split(/(`[^`]+`)/).map((part, index) => (part.startsWith('`') ? <code key={index} className="doc-code">{part.slice(1, -1)}</code> : part));
+}
+
+/** Token adı yalnızca noktadan sonra kırılır: `button.primary.` / `pressed`. */
+export function Dotted({ id }: { id: string }) {
+  return (
+    <code className="doc-code doc-dotted">
+      {id.split(/(?<=\.)/).map((part, index) => (
+        <Fragment key={index}>
+          {index > 0 && <wbr />}
+          <span>{part}</span>
+        </Fragment>
+      ))}
+    </code>
+  );
 }
 
 function TypeTable({ type }: { type: TypeApi }) {
@@ -97,9 +116,9 @@ export function TokenValue({ token }: { token: TokenMeta }) {
 
 export function TokenTable({ tokens, title }: { tokens: TokenMeta[]; title: string }) {
   return (
-    <div className="doc-table" tabIndex={0} role="region" aria-label={title}>
+    <div className="doc-table doc-table--tokens" tabIndex={0} role="region" aria-label={title}>
       <table>
-        <caption>{title}</caption>
+        <caption className="tg-hidden">{title}</caption>
         <thead className="tg-hidden">
           <tr>
             <th scope="col">Token</th>
@@ -107,10 +126,10 @@ export function TokenTable({ tokens, title }: { tokens: TokenMeta[]; title: stri
           </tr>
         </thead>
         <tbody>
-          {tokens.map((token) => (
+          {byScale(tokens).map((token) => (
             <tr key={token.id}>
               <th scope="row">
-                <code className="doc-code">{token.id}</code>
+                <Dotted id={token.id} />
               </th>
               <td>
                 {token.description && <p>{token.description}</p>}
@@ -126,5 +145,91 @@ export function TokenTable({ tokens, title }: { tokens: TokenMeta[]; title: stri
         </tbody>
       </table>
     </div>
+  );
+}
+
+/** Açılır token listesi. `open`: geniş ekranda açık gelir; telefonda her liste kapalıdır, sayfa kısalır. */
+export function TokenList({ tokens, title, open = false }: { tokens: TokenMeta[]; title: string; open?: boolean }) {
+  const [first] = useState(() => open && window.matchMedia('(min-width: 600px)').matches);
+  return (
+    <details className="doc-more" open={first}>
+      <summary>
+        {title} ({tokens.length})
+      </summary>
+      <TokenTable title={title} tokens={tokens} />
+    </details>
+  );
+}
+
+/** Bundan yüksek örnek satıra sığmaz; o bileşenin boyları genel görünümde durur. */
+const sampled = 96;
+
+/** Bileşenin boyları: satır boy, sütun ölçü, sonunda canlı örnek. */
+export function SizesTable({ name, table, audience, audiences, story }: { name: string; table: SizeTable; audience: 'child' | 'adult'; audiences: ('child' | 'adult')[]; story: LiveStory }) {
+  const lead = table.columns.findIndex(({ label }) => ['Yükseklik', 'Ölçü', 'Satır yüksekliği', 'Kutu', 'Daire', 'Pati'].includes(label));
+  const heights = lead < 0 ? [] : table.rows.map(({ cells }) => Number.parseFloat(String(cells[lead]?.value)));
+  const live = !story.fixed && !story.bleed && lead >= 0 && heights.every((height) => height <= sampled);
+  // Dar sütuna sığmayan örnek (satır, kart, bölmeli seçim) satırın altına iner ve orada kalır.
+  const box = useRef<HTMLDivElement>(null);
+  const [below, setBelow] = useState(false);
+  useEffect(() => {
+    if (!live || below || !box.current) return;
+    const samples = [...box.current.querySelectorAll<HTMLElement>('.doc-size__sample > div')];
+    const look = () => samples.some((sample) => [sample, ...sample.querySelectorAll('*')].some((part) => part.scrollWidth > part.clientWidth + 1 && part.clientWidth > 1)) && setBelow(true);
+    const observer = new ResizeObserver(look);
+    for (const sample of samples) observer.observe(sample);
+    return () => observer.disconnect();
+  }, [live, below]);
+  const sample = (size: string) => (
+    <div inert>
+      <Live bare audience={story.audience ?? audience}>
+        <story.View size={size} />
+      </Live>
+    </div>
+  );
+  return (
+    <>
+      <h3 className="doc-h3">Boylar</h3>
+      <div className="doc-table doc-table--sizes" tabIndex={0} role="region" aria-label={`${name} boyları`} data-below={below || undefined} ref={box}>
+        <table>
+          <caption className="tg-hidden">{name} boyları</caption>
+          <thead>
+            <tr>
+              <th scope="col">Boy</th>
+              {table.columns.map(({ label, token }) => (
+                <th key={label} scope="col">
+                  {label}
+                  <Dotted id={token} />
+                </th>
+              ))}
+              {live && !below && <th scope="col">Örnek</th>}
+            </tr>
+          </thead>
+          <tbody>
+            {table.rows.map(({ size, defaults, cells }) => (
+              <Fragment key={size}>
+              <tr>
+                <th scope="row">
+                  <strong>{size}</strong>
+                  {defaults.length > 0 && <span className="doc-size__default">{defaultText(defaults, audiences)}</span>}
+                </th>
+                {cells.map((cell, index) => (
+                  <td key={table.columns[index]!.label} data-label={table.columns[index]!.label}>
+                    {cell && sizeText(cell)}
+                  </td>
+                ))}
+                {live && !below && <td className="doc-size__sample">{sample(size)}</td>}
+              </tr>
+              {live && below && (
+                <tr className="doc-size__below">
+                  <td colSpan={table.columns.length + 1}>{sample(size)}</td>
+                </tr>
+              )}
+              </Fragment>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
   );
 }

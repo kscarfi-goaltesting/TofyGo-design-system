@@ -1,0 +1,31 @@
+/* Tarayıcının çerçevesi yoktur: grubu başlık ve boşluk ayırır. */
+.tg-fieldset {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.tg-fieldset__legend {
+  max-inline-size: 100%;
+  margin-block-end: var(--tg-field-gap);
+  padding: 0;
+  color: var(--tg-text-default);
+  font: var(--tg-fieldset-legend);
+}
+
+.tg-fieldset__description {
+  display: block;
+  margin-block-end: var(--tg-field-gap);
+  color: var(--tg-text-soft);
+  font: var(--tg-type-helper);
+}
+
+.tg-fieldset__fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--tg-fieldset-gap);
+  min-inline-size: 0;
+  /* `margin` olsaydı açıklamanın boşluğuyla birleşirdi. */
+  padding-block-start: calc(var(--tg-fieldset-head-gap) - var(--tg-field-gap));
+}

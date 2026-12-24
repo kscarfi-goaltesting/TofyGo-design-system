@@ -1,0 +1,120 @@
+import { use, useState } from 'react';
+import { StyleSheet, Text as RNText, useWindowDimensions, View } from 'react-native';
+import Animated from 'react-native-reanimated';
+import Svg, { Path } from 'react-native-svg';
+import { PassportPageTexts, stampBox, stampOutline, stampSpot, StampTexts, stampTurn, useCityName, useMessages, type PassportPageProps as CorePassportPageProps } from '@tofygo/core';
+import { Heading } from '../Heading/Heading.tsx';
+import { Stamp } from '../Stamp/Stamp.tsx';
+import { Surface } from '../Surface/Surface.tsx';
+import { Text } from '../Text/Text.tsx';
+import { useTokens } from '../TofyProvider/context.ts';
+import { useAtLeast, useUpTo } from '../internal/container.tsx';
+import { useMoment } from '../internal/moment.ts';
+import { animate, fade, type Keyframes } from '../internal/motion.ts';
+import type { NativeProps } from '../internal/native-props.ts';
+import { PressBox } from '../internal/press.tsx';
+import { fromTokens } from '../internal/styles.ts';
+import { SurfaceContext } from '../internal/surface.ts';
+
+export interface PassportPageProps extends CorePassportPageProps, NativeProps {}
+
+const sink = fromTokens<Keyframes>((t) => ({ '0%': { transform: [{ translateY: t.offset.press }] }, '100%': { transform: [{ translateY: 0 }] } }));
+
+export function PassportPage({ title, stamps, newStamp, onPressStamp, size = 'md', testID, style, ref }: PassportPageProps) {
+  const messages = useMessages(PassportPageTexts);
+  const t = useTokens();
+  const token = t.passportPage;
+  const upTo = useUpTo(token.maxWidth);
+  // Kâğıt ekranın içindeki sayfa kart değildir, iç boşluğu yoktur.
+  const padding = use(SurfaceContext) === 'paper' ? 0 : t.surface.padding.lg;
+  const count = stamps.filter(({ stamped }) => stamped).length;
+
+  // Damga basınca sayfa da onunla iner ve döner. Damga inene kadar sayfa yerindedir.
+  const { stampRing } = t.motion;
+  const lands = newStamp !== undefined && stamps.some(({ city, stamped }) => stamped && city === newStamp);
+  const { playing } = useMoment(lands ? newStamp : null, stampRing.delay + stampRing.duration);
+  return (
+    <Animated.View ref={ref as never} testID={testID} role="region" aria-label={title} style={[upTo, playing && animate([sink(t), stampRing]), style]}>
+      <Surface tone="paper" padding="lg" rounded>
+        <View style={{ gap: token.headGap }}>
+          <Heading level={2}>{title}</Heading>
+          <Text tone="soft">{count === 0 ? messages.empty : messages.count(count)}</Text>
+        </View>
+        <Stamps stamps={stamps} newStamp={newStamp} onPressStamp={onPressStamp} size={size} landing={playing} room={2 * padding} />
+      </Surface>
+    </Animated.View>
+  );
+}
+
+type StampsProps = Pick<CorePassportPageProps, 'stamps' | 'newStamp' | 'onPressStamp'> & { size: 'md' | 'lg'; landing: boolean; room: number };
+
+/** Ayrı parçadır, çünkü damganın boyunu en yakın kap, yani sayfanın kendisi belirler. */
+function Stamps({ stamps, newStamp, onPressStamp, size, landing, room }: StampsProps) {
+  const stampMessages = useMessages(StampTexts);
+  const nameOf = useCityName();
+  const t = useTokens();
+  const token = t.passportPage;
+  const window = useWindowDimensions();
+  const [measured, setMeasured] = useState<number | null>(null);
+  // Sayfa genişledikçe damga da büyür: geniş ekranın yarısı boş kalmaz.
+  const [isWide, isWidest] = [useAtLeast('md'), useAtLeast('lg')];
+  const step = isWidest ? 'xl' : isWide ? 'lg' : size;
+
+  const gap = token.gap[step];
+  // Telefonda iki damga yan yana, geniş sayfada sığdığı kadar.
+  const width = measured ?? Math.min(window.width, token.maxWidth) - room;
+  const least = Math.min(token.column[step], (width - gap) / 2);
+  const columns = Math.max(1, Math.floor((width + gap) / (least + gap)));
+  const cell = Math.floor((width - (columns - 1) * gap) / columns);
+  const side = Math.min(t.stamp.size[step], cell);
+  return (
+    <View role="list" onLayout={({ nativeEvent }) => setMeasured(nativeEvent.layout.width)} style={[styles.stamps, { columnGap: gap, rowGap: token.rowGap, marginTop: token.rowGap }]}>
+      {stamps.map(({ city, stamped, note }, index) => {
+        // Elle basılmış gibi: her damga kendi yerinde biraz aşağıda, biraz yanda durur.
+        const { drop, shift } = stampSpot(index);
+        const isNew = stamped && city === newStamp;
+        const face = (
+          <View style={[styles.print, { gap: token.textGap[step] }]}>
+            <View style={styles.stamp}>
+              {/* Son damganın mürekkebi daha kurumamıştır: çevresinde bir halka kalır. Damga inince belirir. */}
+              {isNew && (
+                <Animated.View aria-hidden style={[StyleSheet.absoluteFill, { transform: [{ rotate: `${stampTurn(city) * t.tilt.stamp}deg` }] }, landing && animate([fade, t.motion.stampRing])]}>
+                  <Svg width="100%" height="100%" viewBox={`0 0 ${stampBox} ${stampBox}`} style={styles.over}>
+                    <Path d={stampOutline} fill="none" stroke={token.new} strokeWidth={token.newRing} />
+                  </Svg>
+                </Animated.View>
+              )}
+              <Stamp city={city} state={stamped ? 'stamped' : 'empty'} size={step} animated={isNew} />
+            </View>
+            <View style={styles.label}>
+              {/* Şehrin adını damganın okunuşu zaten söyler. Sondaki boşluk adı günden ayırır: ikisi tek yazı sayılınca bitişmez. */}
+              <RNText aria-hidden style={[token.name[step], styles.text, { color: t.text.default }]}>
+                {`${nameOf(city)} `}
+              </RNText>
+              {stamped && note && <RNText style={[token.note[step], styles.text, { color: t.text.soft }]}>{note}</RNText>}
+            </View>
+          </View>
+        );
+        return (
+          <View key={city} role="listitem" style={{ width: cell, paddingTop: drop * t.stamp.size[step], paddingLeft: (cell - side) * shift }}>
+            {stamped && onPressStamp ? (
+              <PressBox onPress={() => onPressStamp(city)} aria-label={note ? `${nameOf(city)}, ${note}` : stampMessages.stamped(nameOf(city))} pressedFill={token.pressed} radius={token.radius} style={{ width: side }}>
+                {face}
+              </PressBox>
+            ) : <View style={{ width: side }}>{face}</View>}
+          </View>
+        );
+      })}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  stamps: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-start' },
+  print: { alignItems: 'center' },
+  stamp: { width: '100%', alignItems: 'center' },
+  over: { overflow: 'visible' },
+  // Büyük yazıda ad ve tarih damgadan biraz geniş olabilir: “24 May” iki satıra düşmez.
+  label: { maxWidth: '130%' },
+  text: { textAlign: 'center' },
+});

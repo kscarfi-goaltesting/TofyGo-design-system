@@ -1,0 +1,31 @@
+/* Butonla arası kenar boşluğudur: fare balona geçerken boşlukta kapanmaz, çünkü kapanış bir an bekler. */
+.tg-tooltip {
+  inline-size: max-content;
+  max-inline-size: min(var(--tg-tooltip-width), calc(100vi - 2 * var(--tg-overlay-edge)));
+  margin-block: var(--tg-tooltip-gap);
+  padding: var(--tg-tooltip-padding-block) var(--tg-tooltip-padding);
+  border: var(--tg-line-width-control) solid transparent;
+  border-radius: var(--tg-tooltip-radius);
+  background-color: var(--tg-tooltip-fill);
+  color: var(--tg-tooltip-text);
+  font: var(--tg-tooltip-type);
+  overflow-wrap: break-word;
+}
+
+.tg-tooltip:where([data-placement='left'], [data-placement='right']) {
+  margin: 0 var(--tg-tooltip-gap);
+}
+
+.tg-tooltip:where([data-entering]) {
+  animation: tg-fade var(--tg-motion-fade) backwards;
+}
+
+.tg-tooltip:where([data-exiting]) {
+  animation: tg-fade-out var(--tg-motion-fade) both;
+}
+
+/* Belgede açıklama bulunduğu yere çizilir. */
+.tg-tooltip:where([data-preview]) {
+  display: block;
+  margin: 0;
+}

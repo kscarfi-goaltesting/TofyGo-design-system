@@ -1,0 +1,78 @@
+{
+  "$description": "SideNavigation: iPad ve masaüstünün yan menüsü",
+  "side-navigation": {
+    "width": {
+      "$type": "dimension",
+      "$value": {
+        "value": 280,
+        "unit": "px"
+      }
+    },
+    "height": {
+      "md": {
+        "$type": "dimension",
+        "$value": "{size.control.md}"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "{size.control.lg}"
+      }
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Menünün kenar payı"
+    },
+    "item-inset": {
+      "$type": "dimension",
+      "$value": "{inner.xs}",
+      "$description": "İki satırlık kelimenin üst ve alt payı"
+    },
+    "item-padding": {
+      "md": {
+        "$type": "dimension",
+        "$value": "{inner.md}",
+        "$description": "Daralınca ikon karenin tam ortasında kalır, yerinden oynamaz"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "{space.sm}"
+      }
+    },
+    "icon-gap": {
+      "md": {
+        "$type": "dimension",
+        "$value": "{inner.md}"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "{inner.lg}"
+      }
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{offset.touch}",
+      "$description": "İki satır arası"
+    },
+    "section-gap": {
+      "$type": "dimension",
+      "$value": "{space.md}",
+      "$description": "Logo, öğeler ve alt bölüm arası"
+    },
+    "type": {
+      "md": {
+        "$type": "typography",
+        "$value": "{type.control.md}"
+      },
+      "lg": {
+        "$type": "typography",
+        "$value": "{type.control.lg}"
+      }
+    },
+    "toggle-type": {
+      "$type": "typography",
+      "$value": "{type.control.sm}",
+      "$description": "Daraltma butonu öğelerden sakindir"
+    }
+  }
+}

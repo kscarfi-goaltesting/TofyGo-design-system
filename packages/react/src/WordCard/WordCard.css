@@ -1,0 +1,77 @@
+.tg-word-card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: var(--tg-word-card-gap);
+  align-items: center;
+  justify-content: center;
+  inline-size: 100%;
+  max-inline-size: var(--_max);
+  min-inline-size: 0;
+  padding: calc(var(--_padding) - var(--_line));
+  border: var(--_line) solid var(--tg-word-face-border-default);
+  border-radius: var(--_radius);
+  background-color: var(--tg-word-face-fill-default);
+  --_radius: var(--tg-word-card-radius);
+  --_padding: var(--tg-word-card-padding-md);
+  --_max: var(--tg-word-card-max-width-md);
+  --_line: 0px;
+  --_pressed: var(--tg-word-face-fill-pressed);
+  --_state-line: var(--tg-line-width-selected);
+}
+
+.tg-word-card:where([data-size='lg']) {
+  --_padding: var(--tg-word-card-padding-lg);
+  --_max: var(--tg-word-card-max-width-lg);
+}
+
+/* Kenar yalnızca dokunulan kartta görünür. */
+.tg-word-card:where(.tg-press) {
+  --_line: var(--tg-line-width-control);
+}
+
+.tg-word-card:where([data-status='selected']) {
+  --_state-fill: var(--tg-word-face-fill-selected);
+  --_state-border: var(--tg-word-face-border-selected);
+}
+
+.tg-word-card:where([data-status='correct']) {
+  --_state-fill: var(--tg-word-face-fill-correct);
+  --_state-border: var(--tg-word-face-border-correct);
+}
+
+.tg-word-card:where([data-status='not-yet']) {
+  --_state-fill: var(--tg-word-face-fill-not-yet);
+  --_state-border: var(--tg-word-face-border-not-yet);
+}
+
+.tg-word-card__content {
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+.tg-word-card__press {
+  position: absolute;
+  z-index: 1;
+  inset: calc(-1 * var(--_line));
+  inline-size: calc(100% + 2 * var(--_line));
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--_radius);
+  background: none;
+  cursor: inherit;
+  appearance: none;
+}
+
+/* İşaret kartın dokunma alanının üstünde görünür, dokunuşu almaz. */
+.tg-word-card__audio {
+  z-index: 2;
+}
+
+@media (forced-colors: active) {
+  .tg-word-card {
+    border: var(--tg-line-width-control) solid CanvasText;
+  }
+}

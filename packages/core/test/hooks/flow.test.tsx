@@ -3,17 +3,21 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { render, renderHook } from 'vitest-browser-react';
 import { configure } from 'vitest-browser-react/pure';
 import {
+  celebrationMoments,
   createTofyStageRegistry,
   resetWarnings,
   useAnswerFlow,
   useBreathLimit,
   useCelebration,
+  useCelebrationMoments,
   useDayDone,
+  useFrameOrder,
   useInkCounter,
   useJourney,
   useLessonProgress,
   useLoadingDelay,
   usePawProgress,
+  useScreens,
   useStopwatch,
   useTofyStage,
   type PawSkillSet,
@@ -35,6 +39,21 @@ it('denemeler katı kipte yapılır', async () => {
 });
 
 describe('useAnswerFlow', () => {
+  it('soru değişince baştan başlar, eski sorunun sonucu yenisine taşınmaz', async () => {
+    const onResult = vi.fn();
+    const { result, rerender, act } = await renderHook((props?: { questionId: string; answer: string }) => useAnswerFlow({ ...(props ?? { questionId: '1', answer: 'cat' }), onResult }), { initialProps: { questionId: '1', answer: 'cat' } });
+    await act(() => result.current.choose('dog'));
+    await act(() => result.current.proceed());
+    await act(() => result.current.choose('cat'));
+    expect(result.current).toMatchObject({ feedback: 'correct', attempts: 2 });
+    await rerender({ questionId: '2', answer: 'dog' });
+    expect(result.current).toMatchObject({ feedback: null, attempts: 0, isFinished: false });
+    expect(result.current.option('dog')).toEqual({ status: 'idle', isOpen: true });
+    await act(() => result.current.choose('dog'));
+    expect(result.current.feedback).toBe('correct');
+    expect(onResult.mock.calls).toEqual([[2, true], [1, true]]);
+  });
+
   it('sonucu bir kez bildirir, hareket bitince son hâline oturur', async () => {
     const clock = fakeClock();
     const onChoose = vi.fn();
@@ -310,5 +329,55 @@ describe('useTofyStage', () => {
     expect(result.current.stopped).toBe(true);
     await rerender(2);
     expect(result.current.stopped).toBe(false);
+  });
+});
+
+describe('sıralama, ekran geçişi ve kutlamanın anları', () => {
+  it('yerini bulan kare kilitlenir, öbürleri onun üstünden atlar', async () => {
+    const answer = ['a', 'b', 'c', 'd'];
+    const onOrder = vi.fn();
+    const { result, rerender, act } = await renderHook((checked?: boolean) => useFrameOrder({ ids: ['c', 'b', 'a', 'd'], answer, checked, onOrder }), { initialProps: false });
+    expect(result.current.status('b')).toBeNull();
+    await rerender(true);
+    expect(['a', 'b', 'c', 'd'].map(result.current.status)).toEqual(['not-yet', 'correct', 'not-yet', 'correct']);
+    expect(result.current.free).toEqual([0, 2]);
+    expect(result.current.next('c', 1)).toBe(2);
+    expect(result.current.next('a', 1)).toBeUndefined();
+    await rerender(false);
+    let moved: readonly string[] = [];
+    await act(() => {
+      moved = result.current.place('c', 2);
+      result.current.commit(moved);
+    });
+    expect(result.current.order).toEqual(answer);
+    expect(onOrder.mock.calls).toEqual([[answer]]);
+    // Taşıdıktan sonra kilit durur, taşınan karenin eski sonucu silinir.
+    expect(result.current.status('b')).toBe('correct');
+    expect(result.current.isDone).toBe(false);
+    await rerender(true);
+    expect(result.current.isDone).toBe(true);
+  });
+
+  it('eski ekran geçiş bitene kadar son hâliyle durur', async () => {
+    const { result, rerender, act } = await renderHook((props?: { screenKey: string; children: string }) => useScreens(props ?? { screenKey: 'a', children: 'A' }), { initialProps: { screenKey: 'a', children: 'A' } });
+    expect(result.current).toMatchObject({ run: 0, playing: false, leaving: null });
+    await rerender({ screenKey: 'a', children: 'A2' });
+    await rerender({ screenKey: 'b', children: 'B' });
+    expect(result.current).toMatchObject({ run: 1, playing: true, now: { key: 'b', children: 'B' }, leaving: { key: 'a', children: 'A2' } });
+    await act(() => result.current.end());
+    expect(result.current).toMatchObject({ run: 1, playing: false, leaving: null });
+  });
+
+  it('anlar vuruştan sayılır; hareket atlanırsa hemen son kare görünür', async () => {
+    expect(celebrationMoments('stamp', 400, 3)).toEqual({ first: 480, title: 810, ink: 1030 });
+    expect(celebrationMoments('jump', 500, 0)).toEqual({ first: 600, title: 1100, ink: 1320 });
+    vi.useFakeTimers();
+    const { result, rerender, act } = await renderHook((playing?: boolean) => useCelebrationMoments({ first: 100, title: 200, ink: 300 }, playing ?? true), { initialProps: true });
+    expect(result.current.shown).toBe(0);
+    await act(() => vi.advanceTimersByTime(200));
+    expect(result.current.shown).toBe(2);
+    await rerender(false);
+    expect(result.current).toEqual({ reached: 2, shown: 3 });
+    vi.useRealTimers();
   });
 });

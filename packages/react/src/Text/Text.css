@@ -1,6 +1,7 @@
 .tg-text {
+  min-inline-size: 0;
   margin: 0;
-  max-inline-size: var(--tg-measure);
+  max-inline-size: min(100%, var(--tg-measure));
   color: inherit;
   text-wrap: pretty;
   overflow-wrap: break-word;

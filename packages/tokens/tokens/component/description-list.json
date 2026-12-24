@@ -1,0 +1,58 @@
+{
+  "$description": "DescriptionList: ad ve değer çiftleri",
+  "description-list": {
+    "padding-block": {
+      "$type": "dimension",
+      "sm": {
+        "$value": "{inner.sm}"
+      },
+      "md": {
+        "$value": "{inner.md}"
+      }
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{inner.xs}",
+      "$description": "Alt alta dizilince ad ile değer arası"
+    },
+    "term": {
+      "$type": "dimension",
+      "$value": {
+        "value": 200,
+        "unit": "px"
+      },
+      "$description": "Yan yana dizilince adın sütunu"
+    },
+    "term-type": {
+      "$type": "typography",
+      "sm": {
+        "$value": "{type.helper}"
+      },
+      "md": {
+        "$value": "{type.helper}"
+      }
+    },
+    "type": {
+      "$type": "typography",
+      "sm": {
+        "$value": "{type.helper}"
+      },
+      "md": {
+        "$value": "{type.body}"
+      }
+    },
+    "text": {
+      "$type": "color",
+      "$value": "{text.default}"
+    },
+    "soft": {
+      "$type": "color",
+      "$value": "{text.soft}",
+      "$description": "Ad ve henüz yazılmamış değer"
+    },
+    "divider": {
+      "$type": "color",
+      "$value": "{border.divider}"
+    }
+  }
+}

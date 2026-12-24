@@ -16,8 +16,10 @@ export interface WordCardProps extends CommonProps {
   source?: ImageSource | undefined;
   /** Verilirse kartın tamamı dokunulur. */
   onPress?: (() => void) | undefined;
+  /** Kartın durumu: seçili, doğru ya da henüz değil. */
   status?: WordCardStatus | undefined;
   /** Kelimenin sesi. Verilirse kartta dinle butonu çıkar. */
   audio?: AudioSource | undefined;
+  /** Boy. Aynı ad bütün bileşenlerde aynı basamaktır. */
   size?: WordCardSize | undefined;
 }

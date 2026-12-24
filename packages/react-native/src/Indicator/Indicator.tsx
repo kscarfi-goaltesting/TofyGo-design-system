@@ -1,6 +1,7 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { warnOnce, type IndicatorProps as CoreIndicatorProps } from '@tofygo/core';
 import { useTofy, useTokens } from '../TofyProvider/context.ts';
+import { useFitItem } from '../internal/container.tsx';
 import type { NativeProps } from '../internal/native-props.ts';
 
 export interface IndicatorProps extends CoreIndicatorProps, NativeProps {}
@@ -8,12 +9,15 @@ export interface IndicatorProps extends CoreIndicatorProps, NativeProps {}
 export function Indicator({ label, children, count, size = 'md', visible = true, testID, style, ref }: IndicatorProps) {
   const t = useTokens();
   const { audience } = useTofy();
+  const fitItem = useFitItem();
+  const { fontScale } = useWindowDimensions();
   const token = t.indicator;
   const counted = count !== undefined && audience === 'adult';
   if (count !== undefined && !counted) warnOnce('indicator:count', `Çocuk ekranında sayı kullanılmaz, yalnızca nokta çizildi: ${label}.`);
   const shown = visible && count !== 0;
   const gap = children ? token.gap : 0;
   const side = (counted ? token.count[size] : token.size[size]) + 2 * gap;
+  const reach = -(counted ? (side / 2 + token.padding) * fontScale : side / 2);
   const dot = (
     <View
       {...(shown ? { accessible: true, role: 'img' as const, 'aria-label': counted ? `${label}: ${count}` : label } : { 'aria-hidden': true })}
@@ -27,16 +31,28 @@ export function Indicator({ label, children, count, size = 'md', visible = true,
     </View>
   );
   return (
-    <View ref={ref} testID={testID} style={[styles.box, style]}>
+    <View ref={ref} testID={testID} style={[fitItem, styles.box, style]}>
       {children}
-      {children ? <View style={styles.corner}>{dot}</View> : dot}
+      {children ? (
+        // Yüzde, alt satıra inen bir dizide bütün dizinin boyuna göre hesaplanır; arada bu kutu varken parçanın boyuna göre.
+        <View style={styles.over}>
+          <View style={styles.corner}>
+            {/* Köşe kutusu sayıdan dardır. Sayı kendi yerini iki yana taşan bu kutudan alır, "9+" ikiye bölünmez. */}
+            <View style={[styles.around, { left: reach, right: reach }]}>{dot}</View>
+          </View>
+        </View>
+      ) : (
+        dot
+      )}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  box: { flexDirection: 'row', flexShrink: 0, alignItems: 'center', width: 'fit-content', maxWidth: '100%' },
+  box: { flexDirection: 'row', flexShrink: 0, alignItems: 'center', maxWidth: '100%' },
+  over: { ...StyleSheet.absoluteFill, pointerEvents: 'none' },
   // Merkezi üstten ve yandan yüksekliğin %13'ü kadar içeridedir: damga çerçevesinin ve yuvarlağın köşesi oradan geçer.
-  corner: { position: 'absolute', top: 0, end: 0, height: '26%', aspectRatio: 1, alignItems: 'center', justifyContent: 'center', pointerEvents: 'none' },
+  corner: { position: 'absolute', top: 0, end: 0, height: '26%', aspectRatio: 1 },
+  around: { position: 'absolute', top: 0, bottom: 0, alignItems: 'center', justifyContent: 'center' },
   dot: { flexShrink: 0, alignItems: 'center', justifyContent: 'center' },
 });

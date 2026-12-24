@@ -1,13 +1,14 @@
 import { Children, isValidElement, type ReactNode } from 'react';
 import { StyleSheet, Text, useWindowDimensions, View } from 'react-native';
-import { useMessages, type MessageTone } from '@tofygo/core';
+import { AlertTexts, commonTexts, useMessages, type MessageTone } from '@tofygo/core';
 import { CheckCircleIcon, CloseIcon, InfoIcon, NotYetIcon, WarningIcon, type IconData } from '@tofygo/icons';
 import { overrideColors, type Tokens } from '@tofygo/tokens/native';
 import { Icon } from '../Icon/Icon.tsx';
 import { IconButton } from '../IconButton/IconButton.tsx';
 import { TokensContext, useTokens } from '../TofyProvider/context.ts';
-import { useAtLeast } from './container.tsx';
+import { restOfRow, useAtLeast } from './container.tsx';
 import { InkContext } from './ink.ts';
+import { BesideLine } from './line-box.tsx';
 import { fromTokens } from './styles.ts';
 
 export type NoticeTone = MessageTone | 'neutral';
@@ -24,39 +25,45 @@ export interface NoticeProps {
   children?: ReactNode;
   action?: ReactNode;
   onClose?: (() => void) | undefined;
+  /** Satır içeriği kadar geniştir: Toast. Verilmezse kabını doldurur. */
+  hug?: boolean | undefined;
 }
 
 /**
  * Alert, Banner ve Toast'un ortak satırı. Zemini, köşesi ve yeri bileşenin kendisinindir.
  * Dar kapta eylem yazının altına iner ve onunla aynı hizada başlar, geniş kapta sağına geçer.
  */
-export function Notice({ tone, icon = icons[tone], title, children, action, onClose }: NoticeProps) {
-  const messages = useMessages();
+export function Notice({ tone, icon = icons[tone], title, children, action, onClose, hug }: NoticeProps) {
+  const messages = useMessages(AlertTexts);
+  const common = useMessages(commonTexts);
   const t = useTokens();
   const wide = useAtLeast('md');
   const { fontScale } = useWindowDimensions();
   const token = t.notice;
   const key = tone === 'not-yet' ? 'notYet' : tone;
   const ink = t.text.default;
-  // Başlığın ilk satırı ikonun ortasıyla hizalıdır. Yazı büyüyünce pay sıfıra iner.
+  // İkon başlığın ilk satırıyla ortalanır. Satırdan uzunsa taşan yarısının payı üsttedir; yazı büyüyünce pay sıfıra iner.
   const lead = Math.max(0, (token.iconSize - token.type.title.lineHeight * fontScale) / 2);
   const parts = Children.toArray(children);
+  const grow = hug ? styles.hug : styles.grow;
   const inline = parts.some((part) => typeof part === 'string' || typeof part === 'number');
   return (
     <TokensContext value={insideTokens(t)}>
       <InkContext value={ink}>
         <View style={[styles.row, { gap: token.gap }, wide && styles.middle]}>
-          <View style={[styles.grow, { gap: token.gap }, wide && [styles.row, styles.middle]]}>
-            <View style={[styles.row, { gap: token.gap }, wide && styles.grow]}>
+          <View style={[grow, { gap: token.gap }, wide && [styles.row, styles.middle]]}>
+            <View style={[styles.row, { gap: token.gap, minHeight: token.iconSize, paddingTop: lead }, wide && grow]}>
               {icon && (
-                <View style={[styles.icon, { width: token.iconSize, height: token.iconSize, borderRadius: t.radius.full, backgroundColor: token.cushion[key] }]}>
-                  <InkContext value={token.icon[key]}>
-                    <Icon icon={icon} tone="inherit" />
-                  </InkContext>
-                </View>
+                <BesideLine type={token.type.title}>
+                  <View style={[styles.icon, { width: token.iconSize, height: token.iconSize, borderRadius: t.radius.full, backgroundColor: token.cushion[key] }]}>
+                    <InkContext value={token.icon[key]}>
+                      <Icon icon={icon} tone="inherit" />
+                    </InkContext>
+                  </View>
+                </BesideLine>
               )}
-              <View style={[styles.grow, { gap: token.textGap, maxWidth: t.measure, paddingTop: lead }]}>
-                <Text aria-label={tone === 'neutral' ? undefined : `${messages.Alert[tone]}: ${title}`} style={[token.type.title, { color: ink }]}>
+              <View style={[grow, { gap: token.textGap, maxWidth: t.measure }]}>
+                <Text aria-label={tone === 'neutral' ? undefined : `${messages[tone]}: ${title}`} style={[token.type.title, { color: ink }]}>
                   {title}
                 </Text>
                 {parts.length > 0 && (inline ? <Text style={[token.type.text, { color: ink }]}>{children}</Text> : <View>{children}</View>)}
@@ -64,7 +71,7 @@ export function Notice({ tone, icon = icons[tone], title, children, action, onCl
             </View>
             {action && <View style={[styles.action, !wide && icon && { paddingStart: token.iconSize + token.gap }]}>{action}</View>}
           </View>
-          {onClose && <IconButton icon={CloseIcon} label={messages.common.close} size="sm" onPress={onClose} />}
+          {onClose && <IconButton icon={CloseIcon} label={common.close} size="sm" onPress={onClose} />}
         </View>
       </InkContext>
     </TokensContext>
@@ -73,8 +80,8 @@ export function Notice({ tone, icon = icons[tone], title, children, action, onCl
 
 /** Haberin ekran okuyucuya söylenen hâli: "Done: Report saved. Open it from the class page." */
 export function useNoticeText(tone: NoticeTone, title: string, details?: ReactNode): string {
-  const messages = useMessages();
-  const start = tone === 'neutral' ? title : `${messages.Alert[tone]}: ${title}`;
+  const messages = useMessages(AlertTexts);
+  const start = tone === 'neutral' ? title : `${messages[tone]}: ${title}`;
   const rest = textOf(details).trim();
   return rest ? `${start}${/[.!?…]$/.test(start) ? '' : '.'} ${rest}` : start;
 }
@@ -89,7 +96,8 @@ const textOf = (node: ReactNode): string => {
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'flex-start' },
   middle: { alignItems: 'center' },
-  grow: { flexGrow: 1, flexShrink: 1, flexBasis: 0 },
+  grow: restOfRow,
+  hug: { flexShrink: 1 },
   icon: { flexShrink: 0, alignItems: 'center', justifyContent: 'center' },
   action: { flexShrink: 0 },
 });

@@ -23,11 +23,15 @@ export default {
     { id: 'label-stays', do: 'Soru etikette.', dont: 'Soru yer tutucuda.', why: 'Yer tutucu ilk harfte kaybolur. Çocuk ne sorulduğunu unutur ve yazdığını siler.' },
   ],
   behavior: [
-    { topic: 'Yazı uzadıkça', text: 'Kutu her satırda uzar, sayfa birlikte aşağı iner. `maxRows` dolunca yazı kutunun içinde kayar.' },
+    { topic: 'Uzun metin', text: 'Kutu her satırda uzar, sayfa birlikte aşağı iner. `maxRows` dolunca yazı kutunun içinde kayar.' },
     { topic: 'Tek satırla başlama', text: '`minRows` 1 ise kutu aynı boydaki TextField ile eşit yüksekliktedir.' },
     { topic: 'Sınır dolunca', text: 'Yeni harf eklenmez. "The field is full." yazar ve ekran okuyucu bunu söyler.' },
     { topic: 'Enter', text: 'Yeni satır açar, formu göndermez. Göndermek için ayrı bir buton gerekir.' },
     { topic: 'Kapalıyken', text: 'Yazı okunur kalır ama değiştirilemez. Kopyalanması gerekiyorsa `readOnly` ver.' },
+    { topic: 'Uyarı zamanı', text: '`onBlur` alandan çıkınca çalışır. Uyarıyı orada göster; yazarken çıkan uyarı kişiyi böler.' },
+    { topic: 'Dar kap', text: 'Kabının genişliğini doldurur. Satırlar daha çabuk dolar, kutu birlikte uzar.' },
+    { topic: 'Boş hâl', text: '`minRows` kadar satır açık durur. `placeholder` örnek gösterir, yazınca kaybolur.' },
+    { topic: 'Hata hâli', text: '`status="not-yet"` ile kenar, ikon ve `message` birlikte gelir. Yazılan silinmez.' },
   ],
   motion: { moments: [] },
   writing: {

@@ -1,6 +1,7 @@
 import { buttonVariants, controlSizes } from '@tofygo/core';
 import { ArrowRightIcon, DownloadIcon, ListenIcon, TrashIcon } from '@tofygo/icons';
 import { Button, Stack, Surface, Text } from '@tofygo/ui';
+import { AdultOnly } from '../../adult-only.tsx';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const meta = {
@@ -8,6 +9,7 @@ const meta = {
   title: 'Bileşenler/Eylem/Button',
   component: Button,
   args: { children: 'Continue' },
+  parameters: { center: true },
 } satisfies Meta<typeof Button>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -34,14 +36,14 @@ export const Overview: Story = {
   render: () => (
     <Stack gap="lg">
       <Stack direction="horizontal" gap="sm" wrap>
-        {buttonVariants.map((variant) => (
+        {buttonVariants.filter((variant) => variant !== 'critical').map((variant) => (
           <Button key={variant} variant={variant}>
             {variant}
           </Button>
         ))}
       </Stack>
       <Stack direction="horizontal" gap="sm" wrap>
-        {controlSizes.map((size) => (
+        {controlSizes.filter((size) => size !== 'xs').map((size) => (
           <Button key={size} size={size}>
             {size}
           </Button>
@@ -71,6 +73,12 @@ export const Overview: Story = {
         </Text>
         <Button>Open the passport page and press your very first stamp</Button>
       </Stack>
+      <AdultOnly>
+        <Stack direction="horizontal" gap="sm" wrap>
+          <Button variant="critical">critical</Button>
+          <Button size="xs">xs</Button>
+        </Stack>
+      </AdultOnly>
     </Stack>
   ),
 };

@@ -2,7 +2,6 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import postcss from 'postcss';
 import tofygoTokens from '../build/postcss.js';
-// @ts-ignore üretilen dosya
 import { getTokens } from '../dist/native.js';
 import { breakpoints, vars } from '../dist/index.js';
 
@@ -22,6 +21,14 @@ test('native: tema, kontrast ve kitle ayrı ayrı seçilir', () => {
   assert.deepEqual(child.type.body, { fontFamily: 'AtkinsonNext-Regular', fontSize: 18, lineHeight: 27 });
   assert.deepEqual(child.motion.open, { duration: 280, delay: 0, easing: [0.45, 0, 0.2, 1] });
   assert.equal(getTokens({ theme: 'light' }), child, 'aynı modlar aynı nesneyi verir');
+});
+
+test('yazının sığacağı genişlik: CSS’te yazıyla büyür, native’de sayıdır', async () => {
+  const { readFileSync } = await import('node:fs');
+  const css = readFileSync(new URL('../dist/tokens.css', import.meta.url), 'utf8');
+  assert.match(css, /--tg-grid-item-md:15rem/);
+  assert.match(css, /--tg-overlay-padding:var|--tg-size-touch:48px/, 'öbür ölçüler piksel kalır');
+  assert.equal(getTokens({ theme: 'light' }).grid.item.md, 240);
 });
 
 test('web: adlar CSS değişkenini gösterir', () => {

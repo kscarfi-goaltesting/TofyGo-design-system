@@ -1,7 +1,9 @@
-import { useMessages, type ButtonProps as CoreButtonProps } from '@tofygo/core';
+import { commonTexts, useMessages, type ButtonProps as CoreButtonProps } from '@tofygo/core';
 import { Icon } from '../Icon/Icon.tsx';
 import { Spinner } from '../Spinner/Spinner.tsx';
+import { useAdultOnly } from '../internal/adult-only.ts';
 import { cx } from '../internal/cx.ts';
+import { useDisabled } from '../internal/disabled.ts';
 import { usePress } from '../internal/press.ts';
 import type { WebProps } from '../internal/web-props.ts';
 
@@ -19,7 +21,7 @@ export function Button({
   iconPosition = 'start',
   loading,
   loadingLabel,
-  disabled,
+  disabled: off,
   fullWidth,
   accessibilityLabel,
   type = 'button',
@@ -28,7 +30,10 @@ export function Button({
   id,
   ref,
 }: ButtonProps) {
-  const messages = useMessages();
+  const disabled = useDisabled(off);
+  useAdultOnly('xs', size === 'xs');
+  useAdultOnly('critical', variant === 'critical');
+  const messages = useMessages(commonTexts);
   const main = variant === 'primary' || variant === 'accent';
   const { props, presses } = usePress({ onPress, inactive: disabled || loading, sound: main ? 'button' : 'tap', haptic: main ? 'press' : 'tap', ref, id });
   const glyph = icon && <Icon icon={icon} tone="inherit" playKey={presses} />;
@@ -62,7 +67,7 @@ export function Button({
       </button>
       {loading !== undefined && (
         <span className="tg-hidden" role="status">
-          {loading ? (loadingLabel ?? messages.common.loading) : ''}
+          {loading ? (loadingLabel ?? messages.loading) : ''}
         </span>
       )}
     </>

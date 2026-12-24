@@ -91,6 +91,15 @@ describe('kaydırmalı dizi', () => {
     expect(carouselIndexAt(100, 0, 5)).toBe(0);
   });
 
+  it('geniş kapta kaydırma son öğe başa gelmeden biter, orada durulan yer son öğedir', () => {
+    // Beş öğe, üçü görünüyor: ikinci durak 200 px'te, kaydırmanın sonu 260 px'te.
+    expect(carouselIndexAt(260, 200, 5, 3, 260)).toBe(2);
+    expect(carouselIndexAt(225, 200, 5, 3, 260)).toBe(1);
+    expect(carouselIndexAt(200, 200, 5, 3, 260)).toBe(1);
+    expect(carouselIndexAt(60, 200, 5, 3, 260)).toBe(0);
+    expect(carouselIndexAt(0, 200, 2, 3, 0)).toBe(0);
+  });
+
   it('hızlı çekiş bir öğe geçirir, daha fazlasını değil', () => {
     const options = { from: 1, step: 200, count: 5 };
     expect(carouselRelease({ ...options, offset: 240, velocity: 900 })).toBe(2);

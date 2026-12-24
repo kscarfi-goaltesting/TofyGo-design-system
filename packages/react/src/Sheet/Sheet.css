@@ -1,0 +1,12 @@
+/* Kabı, tutamağı ve hareketi `internal/overlay.css` içindedir. */
+.tg-sheet {
+  --_tallest: var(--tg-sheet-tallest-lg);
+}
+
+.tg-sheet:where([data-size='md']) {
+  --_tallest: var(--tg-sheet-tallest-md);
+}
+
+.tg-sheet:where([data-size='full']) {
+  --_tallest: var(--tg-sheet-tallest-full);
+}

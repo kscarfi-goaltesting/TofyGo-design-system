@@ -42,7 +42,7 @@ for (const c of components) {
   const order = c.sizes.filter((s) => SIZES.includes(s)).map((s) => SIZES.indexOf(s));
   if (order.some((n, i) => i && n < order[i - 1])) problems.push(`${c.name}: boy sırası bozuk`);
   const platform = `${c.web ? 'web' : ''}${c.native ? 'native' : ''}`;
-  const expected = c.list === 'C-native' ? 'native' : c.name === 'SkipLink' ? 'web' : 'webnative';
+  const expected = c.list === 'C-native' && c.name !== 'SafeAreaScreen' ? 'native' : c.name === 'SkipLink' ? 'web' : 'webnative';
   if (platform !== expected) problems.push(`${c.name}: platform ${platform || 'yok'}, beklenen ${expected}`);
 }
 

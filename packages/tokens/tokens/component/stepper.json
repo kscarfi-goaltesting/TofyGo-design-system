@@ -1,0 +1,116 @@
+{
+  "$description": "Stepper: adımın dairesi, aradaki çizgi ve adı",
+  "stepper": {
+    "circle": {
+      "$type": "dimension",
+      "md": {
+        "$value": "{size.control.xs}"
+      },
+      "lg": {
+        "$value": "{size.control.sm}"
+      }
+    },
+    "line": {
+      "$type": "dimension",
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      },
+      "$description": "İki daireyi bağlayan çizginin kalınlığı"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.xs}",
+      "$description": "Daire ile çizgi, daire ile yazı arası"
+    },
+    "text-gap": {
+      "$type": "dimension",
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      }
+    },
+    "number": {
+      "$type": "typography",
+      "md": {
+        "$value": "{type.control.sm}"
+      },
+      "lg": {
+        "$value": "{type.control.md}"
+      }
+    },
+    "label": {
+      "$type": "typography",
+      "md": {
+        "$value": "{type.label}"
+      },
+      "lg": {
+        "$value": "{type.question}"
+      }
+    },
+    "description": {
+      "$type": "typography",
+      "$value": "{type.helper}"
+    },
+    "position": {
+      "$type": "typography",
+      "$value": "{type.helper-strong}"
+    },
+    "fill": {
+      "$type": "color",
+      "done": {
+        "$value": "{fill.primary.default}"
+      },
+      "current": {
+        "$value": "{surface.raised}"
+      },
+      "ahead": {
+        "$value": "{surface.raised}"
+      }
+    },
+    "border": {
+      "$type": "color",
+      "current": {
+        "$value": "{border.selected}"
+      },
+      "ahead": {
+        "$value": "{border.control}"
+      }
+    },
+    "ink": {
+      "$type": "color",
+      "$description": "Dairedeki sayı",
+      "current": {
+        "$value": "{text.default}"
+      },
+      "ahead": {
+        "$value": "{text.soft}"
+      }
+    },
+    "mark": {
+      "$type": "color",
+      "$value": "{text.on-primary}"
+    },
+    "line-color": {
+      "$type": "color",
+      "full": {
+        "$value": "{fill.progress.full}"
+      },
+      "empty": {
+        "$value": "{fill.progress.empty}"
+      }
+    },
+    "text": {
+      "$type": "color",
+      "label": {
+        "$value": "{text.default}"
+      },
+      "ahead": {
+        "$value": "{text.soft}"
+      },
+      "description": {
+        "$value": "{text.soft}"
+      }
+    }
+  }
+}

@@ -73,6 +73,7 @@
 }
 
 .tg-answer-option__label {
+  /* token-dışı: ölçü yazının kendisidir, ikonun yanında en az beş harf kalır */
   flex: 1 1 5ch;
   min-inline-size: 0;
   overflow-wrap: anywhere;
@@ -83,11 +84,18 @@
   flex: none;
   gap: var(--tg-answer-option-gap);
   align-items: center;
+  max-inline-size: 50%;
   font: var(--tg-type-helper-strong);
+  overflow-wrap: anywhere;
 }
 
 .tg-answer-option__word {
-  animation: tg-fade var(--tg-motion-fade) var(--_delay) both;
+  animation: tg-fade var(--tg-motion-fade) var(--_delay) backwards;
+}
+
+/* Cevap yokken sonucun yeri de yoktur: dar kapta boş bir satır açıp yazıyı yukarı itmez. */
+.tg-answer-option:where([data-status='idle']) .tg-answer-option__result {
+  display: none;
 }
 
 /* İki işaret aynı yerdedir, hangisi gerekirse o görünür. */
@@ -99,17 +107,16 @@
   grid-area: 1 / 1;
 }
 
-.tg-answer-option:where([data-status='idle'], [data-status='disabled'], [data-status='selected']) .tg-answer-option__marks {
+.tg-answer-option:where([data-status='disabled'], [data-status='selected']) .tg-answer-option__marks {
   display: none;
 }
 
+/* Kart biçimi: çizim ve kelime ortada durur, sonuç gelince ikisi de kıpırdamaz. */
 .tg-answer-option:where([data-layout='grid']) {
-  flex-direction: column;
-  flex-wrap: nowrap;
-  justify-content: flex-start;
-  padding-block: calc(var(--tg-answer-option-padding) - var(--_line)) calc(var(--tg-answer-option-padding-block) - var(--_line));
+  flex-flow: column nowrap;
+  justify-content: center;
+  padding-block: calc(var(--tg-answer-option-picture-padding) - var(--_line));
   text-align: center;
-  --_rest: calc((var(--tg-size-icon-sm) + var(--tg-answer-option-gap) + var(--tg-answer-option-padding-block) - var(--tg-answer-option-padding)) / 2);
 }
 
 .tg-answer-option:where([data-layout='grid']) .tg-answer-option__art {
@@ -120,19 +127,6 @@
 .tg-answer-option:where([data-layout='grid']) .tg-answer-option__label {
   flex: 0 1 auto;
   max-inline-size: 100%;
-}
-
-/* Sonucun yeri baştan ayrılır, kutu uzamaz. Sonuç yokken resim ve yazı ortada durur, sonuç gelince yukarı çıkıp yer açar. */
-.tg-answer-option:where([data-layout='grid']) .tg-answer-option__result {
-  min-block-size: var(--tg-size-icon-sm);
-}
-
-.tg-answer-option:where([data-layout='grid']) :where(.tg-answer-option__art, .tg-answer-option__label) {
-  transition: transform var(--tg-motion-lift);
-}
-
-.tg-answer-option:where([data-layout='grid'][data-status='idle']) :where(.tg-answer-option__art, .tg-answer-option__label) {
-  transform: translateY(var(--_rest));
 }
 
 @media (forced-colors: active) {

@@ -12,7 +12,7 @@ import type { NativeProps } from '../internal/native-props.ts';
 
 export interface CheckboxProps extends CoreCheckboxProps, NativeProps {}
 
-export function Checkbox({ label, description, checked, defaultChecked = false, onChange, indeterminate = false, status = 'default', message, size = 'md', disabled: off, testID, style, ref }: CheckboxProps) {
+export function Checkbox({ label, hideLabel, description, checked, defaultChecked = false, onChange, indeterminate = false, status = 'default', message, size = 'md', disabled: off, testID, style, ref }: CheckboxProps) {
   const t = useTokens();
   const rowItem = useRowItem();
   const shown = useRef(false);
@@ -27,6 +27,7 @@ export function Checkbox({ label, description, checked, defaultChecked = false, 
         role="checkbox"
         checked={indeterminate ? 'mixed' : on}
         label={label}
+        hideLabel={hideLabel}
         description={description}
         hint={message}
         size={size}

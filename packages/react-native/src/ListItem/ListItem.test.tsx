@@ -54,26 +54,24 @@ describe('ListItem', () => {
     expect(queryByRole('button')).toBeNull();
   });
 
-  it('boylar 40, 48 ve 56 px, dokunma alanı hep en az 48 px, boy verilmezse kitle belirler', async () => {
+  it('boylar 40, 48 ve 56 px, boy verilmezse kitle belirler', async () => {
     const rows = (
       <List>
         {listItemSizes.map((size) => (
-          <ListItem key={size} size={size} title="Go" testID={size} onPress={noop} />
+          <ListItem key={size} size={size} title="Go" testID={size} />
         ))}
-        <ListItem title="Go" testID="none" onPress={noop} />
+        <ListItem title="Go" testID="none" />
       </List>
     );
-    const heights = (screen: Awaited<ReturnType<typeof render>>) =>
-      [...listItemSizes, 'none'].map((id) => {
-        const row = screen.getByTestId(id);
-        const { minHeight } = StyleSheet.flatten(row.props.style) as { minHeight: number };
-        const slop = row.props.hitSlop as { top: number; bottom: number };
-        expect(minHeight + slop.top + slop.bottom).toBeGreaterThanOrEqual(48);
-        return minHeight;
-      });
+    const heights = (screen: Awaited<ReturnType<typeof render>>) => [...listItemSizes, 'none'].map((id) => (StyleSheet.flatten(screen.getByTestId(id).props.style) as { minHeight: number }).minHeight);
     const child = await render(rows);
     expect(heights(child)).toEqual([40, 48, 56, 56]);
     await child.unmount();
     expect(heights(await render(rows, { audience: 'adult' }))).toEqual([40, 48, 56, 48]);
+  });
+
+  it('basılan satır en az 48 px yüksek: aralıksız dizide de komşuya basılmaz', async () => {
+    const { getByTestId } = await render(<ListItem size="sm" title="Go" testID="row" onPress={noop} />);
+    expect(getByTestId('row')).toHaveStyle({ minHeight: 48 });
   });
 });

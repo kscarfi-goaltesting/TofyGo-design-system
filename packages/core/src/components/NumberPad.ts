@@ -7,13 +7,18 @@ export type NumberPadSize = (typeof numberPadSizes)[number];
 export interface NumberPadProps extends CommonProps {
   /** Ne yazıldığı: "Your answer". */
   label: string;
+  /** Yazılan rakamlar. Verilirse siz yönetirsiniz. */
   value?: string | undefined;
+  /** İlk rakamlar. */
   defaultValue?: string | undefined;
+  /** Rakam eklenince ya da silinince bütün yazıyla çalışır. */
   onChange?: ((value: string) => void) | undefined;
   /** En çok kaç rakam. */
   maxLength?: number | undefined;
   /** Verilirse son tuş onaylar. */
   onSubmit?: ((value: string) => void) | undefined;
+  /** Boy. Aynı ad bütün bileşenlerde aynı basamaktır. */
   size?: NumberPadSize | undefined;
+  /** Şimdilik kullanılamaz. Nedeni yakınında yazılır. */
   disabled?: boolean | undefined;
 }

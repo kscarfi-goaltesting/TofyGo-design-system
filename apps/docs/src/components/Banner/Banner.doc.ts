@@ -32,6 +32,8 @@ export default {
     { topic: 'Dar kap', text: 'Eylem yazının altına iner, kapatma butonu sağ üstte kalır.' },
     { topic: 'Geniş kap', text: 'Zemin kenardan kenara uzar. İçindeki satır 1280 px\'i geçmez.' },
     { topic: 'Uzun metin', text: 'Yazı alt satıra iner, kesilmez.' },
+    { topic: 'Boş hâl', text: 'Yoktur: haber yoksa şerit çizilmez ve sayfa en üstten başlar.' },
+    { topic: 'Hata hâli', text: 'Bütün ekranı ilgilendiren sorunu `not-yet` tonuyla söyler. Tek alanın hatası şeritte yazılmaz.' },
   ],
   motion: {
     story: 'OnPage',

@@ -1,6 +1,5 @@
 import { useDeferredValue, useMemo, useState } from 'react';
-import { TextField } from '@tofygo/react';
-import { SegmentedControl, Select } from '../doc/controls.tsx';
+import { SearchField, SegmentedControl, Select } from '@tofygo/react';
 import { useTokenMeta, type TokenMeta } from '../doc/data.ts';
 import { CopyTile, Facts, List } from '../doc/kit.tsx';
 import { Hero, Page, Section } from '../doc/layout.tsx';
@@ -25,7 +24,7 @@ function Explorer({ tokens }: { tokens: TokenMeta[] }) {
   return (
     <div className="doc-explorer">
       <div className="doc-play__props">
-        <TextField label="Token ara" value={query} onChange={setQuery} placeholder="kenar, 24 px, #8350da…" />
+        <SearchField label="Token ara" size="sm" value={query} onChange={setQuery} placeholder="kenar, 24 px, #8350da…" resultCount={text ? found.length : undefined} emptyMessage="Sonuç yok. Daha kısa bir kelime deneyin." />
         <SegmentedControl
           label="Katman"
           hideLabel
@@ -37,16 +36,16 @@ function Explorer({ tokens }: { tokens: TokenMeta[] }) {
           }}
           options={layers}
         />
-        <Select label="Grup" value={group} onChange={setGroup} options={[{ value: 'all', label: 'Hepsi' }, ...groups.map((value) => ({ value, label: value }))]} />
+        <Select label="Grup" size="sm" value={group} onChange={setGroup} options={[{ value: 'all', label: 'Hepsi' }, ...groups.map((value) => ({ value, label: value }))]} />
       </div>
-      <p role="status">
+      <p>
         {found.length} token{text && ', bütün katmanlarda'}
       </p>
       <ul className="doc-tokens">
         {found.map((token) => (
           <li key={`${token.layer}-${token.id}`}>
-            <CopyTile text={token.css ?? token.id} label={token.css ?? token.id} className="doc-tokens__name">
-              <code>{token.id}</code>
+            <CopyTile text={token.css ?? token.id} label={`${token.id}, ${token.css ?? 'yalnızca derlemede'}`} className="doc-tokens__name">
+              <code>{token.id}</code>{' '}
               <span>{token.css ?? 'yalnızca derlemede'}</span>
             </CopyTile>
             <TokenValue token={token} />
@@ -77,7 +76,7 @@ export function TokensPage() {
           <li>
             <strong>Ham</strong>
             <code>ref.passport.500</code>
-            <span className="doc-flow__chip" style={{ backgroundColor: '#8350da' }} aria-hidden="true" />
+            <span className="doc-flow__chip" style={{ backgroundColor: tokens.find((token) => token.id === 'ref.passport.500')?.value as string }} aria-hidden="true" />
             <p>Paletin kendisi. Kimse doğrudan kullanmaz.</p>
           </li>
           <li>
@@ -88,7 +87,7 @@ export function TokensPage() {
           </li>
           <li>
             <strong>Bileşen</strong>
-            <code>button.primary.background</code>
+            <code>button.primary.fill</code>
             <span className="doc-flow__chip doc-flow__button">Continue</span>
             <p>Yalnızca o bileşenin kararı. Öteki bileşenler etkilenmez.</p>
           </li>

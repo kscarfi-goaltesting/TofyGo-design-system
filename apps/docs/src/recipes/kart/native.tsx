@@ -19,7 +19,13 @@ export default function Flip() {
   });
 
   return (
-    <Pressable accessibilityRole="button" accessibilityLabel="Umbrella card" onPress={() => setFlipped(!flipped)} style={{ width: 192, height: 128 }}>
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel="Umbrella card"
+      onPress={() => setFlipped(!flipped)}
+      // token-dışı: örnek kartın ölçüsü
+      style={{ width: 192, height: 128 }}
+    >
       <Animated.View style={[side(flipped ? 180 : 0, t.surface.selected), transition(t.motion.flip, 'transform')]}>
         <Text style={[t.type.card.narrow, { color: t.text.default }]}>umbrella</Text>
       </Animated.View>

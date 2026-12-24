@@ -1,0 +1,31 @@
+/*
+ * Oran en küçük boydur: içindeki yazı sığmazsa kap uzar, yazı kesilmez.
+ * Oranı kabın kendisi değil, içindeki boş parça taşır: Safari `aspect-ratio` verilen kabı içeriğiyle uzatmaz.
+ */
+.tg-aspect-ratio {
+  position: relative;
+  display: grid;
+  grid-template: minmax(min-content, 1fr) / minmax(0, 1fr);
+  inline-size: 100%;
+  --tg-screen-height: 100%;
+}
+
+.tg-aspect-ratio::before {
+  content: '';
+  aspect-ratio: var(--_ratio);
+}
+
+.tg-aspect-ratio::before,
+:where(.tg-aspect-ratio > *) {
+  grid-area: 1 / 1;
+}
+
+/* Kendi doğal boyu olan öğe oranı bozmasın: kabı doldurur. */
+:where(.tg-aspect-ratio > :is(img, video, iframe, canvas)) {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  border: 0;
+  object-fit: cover;
+}

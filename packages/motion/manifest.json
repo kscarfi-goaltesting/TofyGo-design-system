@@ -693,9 +693,9 @@
       "size": {
         "lottie": {
           "raw": 8981,
-          "gzip": 1070
+          "gzip": 1069
         },
-        "dotLottie": 1419,
+        "dotLottie": 1418,
         "svg": {
           "raw": 6005,
           "gzip": 1014
@@ -731,12 +731,12 @@
       "size": {
         "lottie": {
           "raw": 8196,
-          "gzip": 1005
+          "gzip": 1007
         },
-        "dotLottie": 1361,
+        "dotLottie": 1363,
         "svg": {
           "raw": 5365,
-          "gzip": 975
+          "gzip": 977
         },
         "still": {
           "raw": 1449,
@@ -771,9 +771,9 @@
       "size": {
         "lottie": {
           "raw": 13587,
-          "gzip": 1345
+          "gzip": 1344
         },
-        "dotLottie": 1702,
+        "dotLottie": 1701,
         "svg": {
           "raw": 13101,
           "gzip": 1968

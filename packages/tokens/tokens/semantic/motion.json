@@ -122,6 +122,14 @@
       },
       "$description": "Kelime kartı döner"
     },
+    "enter": {
+      "$value": {
+        "duration": "{ref.duration.3000}",
+        "delay": "{ref.duration.0}",
+        "timingFunction": "{ref.easing.flow}"
+      },
+      "$description": "Parmağın içinden şehre girilir"
+    },
     "flip-small": {
       "$value": {
         "duration": "{ref.duration.280}",
@@ -151,7 +159,8 @@
         "duration": "{ref.duration.120}",
         "delay": "{ref.duration.0}",
         "timingFunction": "{ref.easing.lift}"
-      }
+      },
+      "$description": "Parmak basmadan önce kalkar"
     },
     "paw-press": {
       "$value": {
@@ -176,14 +185,6 @@
         "timingFunction": "{ref.easing.lift}"
       },
       "$description": "Çizim, damla ya da nesne yerinden kalkar"
-    },
-    "stamp-lift": {
-      "$value": {
-        "duration": "{ref.duration.240}",
-        "delay": "{ref.duration.0}",
-        "timingFunction": "{ref.easing.lift}"
-      },
-      "$description": "Damga yukarıda bekler"
     },
     "stamp-press": {
       "$value": {
@@ -260,7 +261,8 @@
       "$description": "Uzun beklemede ne yapılabileceği söylenir"
     },
     "tooltip": {
-      "$value": "{ref.duration.500}"
+      "$value": "{ref.duration.500}",
+      "$description": "Fare durduktan sonra açıklamanın açılması"
     },
     "toast": {
       "$value": "{ref.duration.6000}",
@@ -306,6 +308,10 @@
       "$value": "{ref.duration.600}",
       "$description": "Arka arkaya gelen damlalar tek sayımda toplanır"
     },
+    "video-controls": {
+      "$value": "{ref.duration.3000}",
+      "$description": "Oynayan videonun kontrolleri dokunulmazsa çekilir"
+    },
     "typeahead": {
       "$value": "{ref.duration.1000}",
       "$description": "Listede yazarak aramada harfler bu süre içinde birleşir"
@@ -315,25 +321,32 @@
     "$type": "duration",
     "$description": "Bir anın en uzun süresi.",
     "press": {
-      "$value": "{ref.duration.100}"
+      "$value": "{ref.duration.100}",
+      "$description": "Basış: dokununca hemen görülür"
     },
     "screen": {
-      "$value": "{ref.duration.280}"
+      "$value": "{ref.duration.280}",
+      "$description": "Ekran değişimi"
     },
     "correct": {
-      "$value": "{ref.duration.900}"
+      "$value": "{ref.duration.900}",
+      "$description": "Doğru cevap"
     },
     "not-yet": {
-      "$value": "{ref.duration.1500}"
+      "$value": "{ref.duration.1500}",
+      "$description": "\"Henüz değil\": ok döner, Tofy düşünür"
     },
     "task-done": {
-      "$value": "{ref.duration.1900}"
+      "$value": "{ref.duration.1900}",
+      "$description": "Görev bitti kutlaması"
     },
     "city-done": {
-      "$value": "{ref.duration.2800}"
+      "$value": "{ref.duration.2800}",
+      "$description": "Şehir bitti kutlaması"
     },
     "icon": {
-      "$value": "{ref.duration.420}"
+      "$value": "{ref.duration.420}",
+      "$description": "Bir ikonun kendi hareketi"
     }
   }
 }

@@ -1,0 +1,14 @@
+/* Liste açıkken ok yukarıyı gösterir. */
+.tg-combobox__arrow {
+  transition: transform var(--tg-motion-open);
+}
+
+.tg-combobox__open:where([aria-expanded='true'], [data-shown]) .tg-combobox__arrow {
+  transform: rotate(180deg);
+}
+
+/* Liste açıkken React Aria butonu basılı sayar; açık olduğunu ok zaten söyler. */
+.tg-combobox__open:where([aria-expanded='true']):not(:active) {
+  transform: none;
+  --_pressed: transparent;
+}

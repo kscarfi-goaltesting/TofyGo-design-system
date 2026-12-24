@@ -1,0 +1,111 @@
+---
+description: "Kısa, sıcak, dürüst. Sekiz yaşındaki çocuk da anlar."
+icon: comment
+tone: passport
+---
+
+# Dil
+
+## Kime ne kadar
+
+Her kutu bir kelimedir. Bir cümle bundan uzun olmaz.
+
+<figure><img src="../.gitbook/assets/sema/dil/cumle.svg" alt="Bir cümlede en çok kelime: çocuk 8, ebeveyn 18, öğretmen 22"></figure>
+
+| Kime | Nasıl | Örnek |
+| --- | --- | --- |
+| Çocuk | Fiille başlar, ne yapacağını söyler | *Not yet. Listen once more.* |
+| Ebeveyn | Ne olduğunu ve ne yapabileceğini söyler | *Deniz finished three lessons this week.* |
+| Öğretmen | Sayı ve sonraki adım verir | *Twelve of eighteen students finished the listening task.* |
+
+## Doğru ve yanlış
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/temel/dil/adim-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/dil/adim-yap.webp" alt="Yap: Ne yapacağını söylüyor."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Ne yapacağını söylüyor.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/temel/dil/adim-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/dil/adim-yapma.webp" alt="Yapma: Yanlış olduğunu söylüyor."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Yanlış olduğunu söylüyor.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Çocuk hatasını zaten görür. İhtiyacı olan sıradaki adımdır.
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/temel/dil/buton-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/dil/buton-yap.webp" alt="Yap: Buton ne olacağını yazıyor."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Buton ne olacağını yazıyor.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/temel/dil/buton-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/dil/buton-yapma.webp" alt="Yapma: Buton yalnızca onay istiyor."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Buton yalnızca onay istiyor.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Yazı tek başına okununca da anlamlı olmalı. Ekran okuyucu butonları tek tek okur.
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/temel/dil/mesaj-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/dil/mesaj-yap.webp" alt="Yap: Mesaj nasıl düzeltileceğini söylüyor."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Mesaj nasıl düzeltileceğini söylüyor.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/temel/dil/mesaj-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/dil/mesaj-yapma.webp" alt="Yapma: Mesaj yalnızca hatayı bildiriyor."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Mesaj yalnızca hatayı bildiriyor.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** “Geçersiz” demek kapıyı kapatır. Ne yazılacağı kapıyı açar.
+
+## Dili seçmek
+
+```tsx
+<TofyProvider locale="tr">
+  <App />
+</TofyProvider>
+```
+
+- Soru, şık ve öğretilen kelime İngilizce kalır; onları siz yazarsınız.
+- `locale` bileşenlerin hazır sözlerini değiştirir: "Next", "Show a hint", ekran okuyucunun cümleleri.
+- En yakın sağlayıcının dili geçerlidir. Bir ekranda iki dil yan yana durabilir.
+- İngilizce kelime `lang="en"` ile işaretlenir; ekran okuyucu doğru seslendirir.
+- Tarih, sayı ve sıralama dile göre biçimlenir. Elle biçimlendirilmez.
+
+{% content-ref url="../metin/README.md" %}
+[../metin/README.md](../metin/README.md)
+{% endcontent-ref %}

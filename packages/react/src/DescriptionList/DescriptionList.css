@@ -1,0 +1,54 @@
+.tg-description-list {
+  container: tg / inline-size;
+  contain-intrinsic-inline-size: var(--tg-size-content-narrow);
+  min-inline-size: 0;
+  margin: 0;
+  color: var(--tg-description-list-text);
+  --_padding: var(--tg-description-list-padding-block-md);
+  --_term: var(--tg-description-list-term-type-md);
+  --_type: var(--tg-description-list-type-md);
+}
+
+.tg-description-list:where([data-size='sm']) {
+  --_padding: var(--tg-description-list-padding-block-sm);
+  --_term: var(--tg-description-list-term-type-sm);
+  --_type: var(--tg-description-list-type-sm);
+}
+
+.tg-description-list__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--tg-description-list-gap);
+  padding-block: var(--_padding);
+}
+
+.tg-description-list__row + .tg-description-list__row {
+  border-block-start: var(--tg-line-width-divider) solid var(--tg-description-list-divider);
+}
+
+.tg-description-list__row > dt {
+  min-inline-size: 0;
+  color: var(--tg-description-list-soft);
+  font: var(--_term);
+  overflow-wrap: break-word;
+}
+
+.tg-description-list__row > dd {
+  min-inline-size: 0;
+  margin: 0;
+  font: var(--_type);
+  overflow-wrap: break-word;
+}
+
+.tg-description-list__row > dd:where([data-empty]) {
+  color: var(--tg-description-list-soft);
+}
+
+/* Geniş kapta ad solda, değer yanında: iki yazı aynı satır çizgisine oturur. */
+@container (min-width: tg(breakpoint.sm)) {
+  .tg-description-list__row {
+    grid-template-columns: var(--tg-description-list-term) minmax(0, 1fr);
+    column-gap: var(--tg-space-md);
+    align-items: baseline;
+  }
+}

@@ -1,0 +1,40 @@
+.tg-empty-state {
+  display: flex;
+  flex-direction: column;
+  gap: var(--tg-empty-state-gap);
+  align-items: center;
+  padding-block: var(--_padding);
+  text-align: center;
+  --_padding: var(--tg-empty-state-padding-md);
+  --_place: var(--tg-empty-state-place-md);
+  --_radius: var(--tg-empty-state-radius-md);
+}
+
+.tg-empty-state:where([data-size='lg']) {
+  --_padding: var(--tg-empty-state-padding-lg);
+  --_place: var(--tg-empty-state-place-lg);
+  --_radius: var(--tg-empty-state-radius-lg);
+}
+
+/* Boş damga yeri: kesik çizgi "burası dolacak" der. Çocuk ekranında elle basılacakmış gibi eğik durur. */
+.tg-empty-state__place {
+  display: grid;
+  place-items: center;
+  inline-size: var(--_place);
+  block-size: var(--_place);
+  border: var(--tg-line-width-control) dashed var(--tg-empty-state-border);
+  border-radius: var(--_radius);
+  transform: rotate(calc(var(--tg-tilt-mark) * -1deg));
+}
+
+.tg-empty-state__text {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--tg-empty-state-text-gap);
+  justify-items: center;
+  max-inline-size: min(100%, var(--tg-size-content-narrow));
+}
+
+.tg-empty-state__text > * {
+  max-inline-size: 100%;
+}

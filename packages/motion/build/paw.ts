@@ -47,10 +47,15 @@ const fill = (path: Path, colour: string): Layer['groups'] => [{ fill: colour, s
 const joint = (name: string, x: number, y: number, scale: Track): Joint => ({ name, anchor: [x, y], position: fixed(x, y), scale });
 const stage = { width: 480, height: 384, fps: FPS };
 
-/** Bir parmağın dolması: 120 ms kalkar, 80 ms basar ve mürekkep o anda kalır, 140 ms oturur. */
-const LIFT = 120;
-const PRESS = 80;
-const SETTLE = 140;
+/**
+ * Bir parmağın dolması: 120 ms kalkar, 80 ms basar ve mürekkep o anda kalır, 140 ms oturur.
+ * Süreler `motion.paw-*`, boylar `scale.lifted` ve `scale.pressed` token'larıyla aynıdır; `files.test.ts` karşılaştırır.
+ */
+export const LIFT = 120;
+export const PRESS = 80;
+export const SETTLE = 140;
+export const LIFTED = 112;
+export const PRESSED = 92;
 
 /** Dört parmak 110 ms arayla dolar; dördüncüden 400 ms sonra yastık basar. */
 export const pawFill = (): Motion => {
@@ -65,8 +70,8 @@ export const pawFill = (): Motion => {
     joints: parts.map((p) =>
       joint(p.name, p.x, p.y, keys([
         ...(p.start ? ([[p.start, [100, 100], lift]] as Step[]) : ([[0, [100, 100], lift]] as Step[])),
-        [p.start + LIFT, [112, 112], press],
-        [p.start + LIFT + PRESS, [93, 93], settle],
+        [p.start + LIFT, [LIFTED, LIFTED], press],
+        [p.start + LIFT + PRESS, [PRESSED, PRESSED], settle],
         [p.start + LIFT + PRESS + p.settle, [100, 100]],
       ])),
     ),
@@ -98,8 +103,8 @@ export const pawLoading = (): Motion => {
       const start = i * 480;
       return joint(skills[i]!, t.x, t.y, keys([
         [start, [100, 100], lift],
-        [start + LIFT, [108, 108], press],
-        [start + LIFT + PRESS, [95, 95], settle],
+        [start + LIFT, [LIFTED, LIFTED], press],
+        [start + LIFT + PRESS, [PRESSED, PRESSED], settle],
         [start + LIFT + PRESS + SETTLE, [100, 100]],
       ]));
     }),
@@ -165,7 +170,7 @@ export const stampPress = (): Motion => {
         anchor: [256, 256],
         position: fixed(256, 256),
         rotation: keys([[0, [-12], lift], [LIFT, [-14]], [down, [-14], press], [landed, [-6]]]),
-        scale: keys([[0, [146, 146], lift], [LIFT, [158, 158]], [down, [158, 158], press], [landed, [94, 94], settle], [landed + 240, [100, 100]]]),
+        scale: keys([[0, [146, 146], lift], [LIFT, [158, 158]], [down, [158, 158], press], [landed, [PRESSED, PRESSED], settle], [landed + 240, [100, 100]]]),
       },
     ],
     layers: [

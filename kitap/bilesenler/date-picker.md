@@ -1,0 +1,376 @@
+---
+description: "Formda bir gün: elle yazılır ya da takvimden seçilir."
+icon: pen-to-square
+tone: lilac
+keywords:
+  - "DatePicker"
+  - "Form"
+  - "Yetişkin"
+uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
+---
+
+# DatePicker
+
+| Grup | Platform | Kitle |
+| --- | --- | --- |
+| [Form](grup-form.md) | React ve React Native | Yetişkin |
+
+## Canlı örnek
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/iframe.html?id=date-picker--default&viewMode=story&example=1" %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/native/iframe.html?id=date-picker--default&viewMode=story&example=1" %}
+
+{% endtab %}
+
+{% endtabs %}
+
+[Storybook'ta 4 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/date-picker--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+
+## Ne zaman kullanılır
+
+{% columns %}
+{% column width="50%" %}
+
+### Kullanın
+
+- Formda tek bir gün sorulur: rapor günü, ilk ders.
+- Kişi tarihi ezbere bilebilir ya da takvime bakmak isteyebilir.
+- Seçilebilecek günlerin bir sınırı vardır.
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+### Başkasını seçin
+
+- Takvim hep açık duracaksa: [Calendar](calendar.md)
+- Günün saati sorulacaksa: [TimePicker](time-picker.md)
+- "Bu hafta" ve "geçen hafta" gibi hazır seçenekler yetiyorsa: [SegmentedControl](segmented-control.md)
+- Çocuğun gezdiği günler gösterilecekse: [VisitedDays](visited-days.md)
+
+{% endcolumn %}
+{% endcolumns %}
+
+## Yap ve yapma
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/date-picker/say-what-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/date-picker/say-what-yap.webp" alt="Yap: Ad ve açıklama günün neye yaradığını söylüyor."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Ad ve açıklama günün neye yaradığını söylüyor.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/date-picker/say-what-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/date-picker/say-what-yapma.webp" alt="Yapma: Ad yalnızca &quot;Date&quot;."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Ad yalnızca "Date".
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Veli neyin tarihini verdiğini alanın çevresinden tahmin etmek zorunda kalmaz.
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/date-picker/say-limit-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/date-picker/say-limit-yap.webp" alt="Yap: Cümle hangi günden sonrasının olduğunu yazıyor."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Cümle hangi günden sonrasının olduğunu yazıyor.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/date-picker/say-limit-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/date-picker/say-limit-yapma.webp" alt="Yapma: Cümle yalnızca tarihin geçersiz olduğunu söylüyor."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Cümle yalnızca tarihin geçersiz olduğunu söylüyor.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Sınırı görmeyen kişi günleri tek tek dener.
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/date-picker/few-choices-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/date-picker/few-choices-yap.webp" alt="Yap: İki hafta arasında parçalı seçim var."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** İki hafta arasında parçalı seçim var.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/date-picker/few-choices-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/date-picker/few-choices-yapma.webp" alt="Yapma: Hafta seçmek için takvim açılıyor."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Hafta seçmek için takvim açılıyor.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** İki seçenek için ay ızgarası açmak üç dokunuş fazladır.
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/date-picker/no-text-field-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/date-picker/no-text-field-yap.webp" alt="Yap: Tarih kendi alanında duruyor."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Tarih kendi alanında duruyor.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/date-picker/no-text-field-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/date-picker/no-text-field-yapma.webp" alt="Yapma: Tarih düz yazı alanına yazılıyor."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Tarih düz yazı alanına yazılıyor.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Düz yazıda "4 Jan" yazılır ve hangi yıl olduğu bilinmez.
+
+## Parçaları
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/date-picker/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/date-picker/parcalar.webp" alt="DatePicker bileşeninin numaralı parçaları: 1 Ad, 2 Alan, 3 Takvim butonu, 4 Takvim, 5 Sil"></picture></figure>
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+1. **Ad.** Günün ne günü olduğunu söyler.
+2. **Alan.** Tarih buraya yazılır. Boşken yazılacak biçimi gösterir.
+3. **Takvim butonu.** Takvimi açar.
+4. **Takvim.** Gün seçilince kapanır.
+5. **Sil.** Yalnızca boş bırakılabilen alanda.
+
+{% endcolumn %}
+{% endcolumns %}
+
+## Davranış
+
+| Durum | Ne olur |
+| --- | --- |
+| **Yazınca** | Alan yazarken susar. Alandan çıkınca ya da Enter ile okur. "12232026" da okunur. |
+| **Okunamayan yazı** | Silinmez, yerinde kalır. Altında ne yazılacağı söylenir ve uygulamaya `null` gider. |
+| **Dil** | Türkçede gün önce yazılır: 23.12.2026. İngilizcede ay önce yazılır: 12/23/2026. |
+| **Dar pencere** | Takvim alttan gelen panelde açılır. Gün, ay ve yıl ayrı seçilir. |
+| **Sınırlar** | `min` ve `max` hem yazılan tarihte hem takvimde geçerlidir. |
+| **Genişlik** | En çok 280 px olur. Tarih kısadır, uzun alan başka bir şey bekletir. |
+| **Çocuk bilgisi** | Çocuğun doğum tarihi çocuktan istenmez. |
+
+## Hareket
+
+| Ne zaman | Ne olur | Token'lar |
+| --- | --- | --- |
+| **Takvim açılınca** | Panel alandan aşağı iner. Dar pencerede alttan gelir. | `motion.open` `motion.sheet` `motion.fade` |
+| **Gün seçilince** | Panel geldiği yere döner, odak butonda kalır. | `motion.close` |
+| **Azaltılmış harekette** | Panel yerinde belirir. | `motion.reduced` |
+
+## Metin
+
+- Ad, günün ne günü olduğunu söyler.
+- Biçimi ada yazma, alan zaten gösterir.
+- Sonuç cümlesi hangi günün seçilebileceğini söyler.
+
+| Kime | Yazın | Yazmayın |
+| --- | --- | --- |
+| Yetişkin | *Report day* | *Date (MM/DD/YYYY)* |
+| Yetişkin | *Choose January 4, 2027 or later.* | *Invalid date.* |
+
+## Erişilebilirlik
+
+**Ekran okuyucu şöyle okur:**
+
+> Report day, edit text, 12/17/2026
+>
+> Open the calendar: Report day, button
+>
+> Choose January 4, 2027 or later.
+
+| Tuş | Ne yapar |
+| --- | --- |
+| <kbd>Tab</kbd> | Önce alana, sonra takvim butonuna gelir. |
+| <kbd>Enter</kbd> | Alanda yazılanı okur, butonda takvimi açar. |
+| <kbd>Alt ve aşağı ok</kbd> | Alandayken takvimi açar. Odak seçili güne geçer. |
+| <kbd>Esc</kbd> | Takvimi kapatır, odak butona döner. |
+
+- Takvime hiç girmeden yalnızca yazarak da doldurulur.
+- Web ve native aynı alanı ve aynı takvimi çizer. Klavye kısayolları yalnızca web içindir.
+
+## Kod
+
+Olduğu gibi çalışır. Her derlemede denenir.
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="DatePickerExample.tsx" %}
+```tsx
+import { useState } from 'react';
+import { Button, Card, DatePicker, Stack } from '@tofygo/react';
+
+export default function Example() {
+  const [day, setDay] = useState<string | null>(null);
+  const [saved, setSaved] = useState(false);
+  const change = (next: string | null) => {
+    setDay(next);
+    setSaved(false);
+  };
+  return (
+    <Card>
+      <Stack gap="md">
+        <DatePicker
+          label="Report day"
+          description="We send the first report on this day."
+          min="2026-12-24"
+          max="2027-06-30"
+          value={day}
+          onChange={change}
+          status={saved ? 'correct' : 'default'}
+          message={saved ? 'The report day is saved.' : undefined}
+        />
+        <Button disabled={day === null} onPress={() => setSaved(true)}>
+          Save
+        </Button>
+      </Stack>
+    </Card>
+  );
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="DatePickerExample.tsx" %}
+```tsx
+import { useState } from 'react';
+import { Button, Card, DatePicker, Stack } from '@tofygo/react-native';
+
+export default function Example() {
+  const [day, setDay] = useState<string | null>(null);
+  const [saved, setSaved] = useState(false);
+  const change = (next: string | null) => {
+    setDay(next);
+    setSaved(false);
+  };
+  return (
+    <Card>
+      <Stack gap="md">
+        <DatePicker
+          label="Report day"
+          description="We send the first report on this day."
+          min="2026-12-24"
+          max="2027-06-30"
+          value={day}
+          onChange={change}
+          status={saved ? 'correct' : 'default'}
+          message={saved ? 'The report day is saved.' : undefined}
+        />
+        <Button disabled={day === null} onPress={() => setSaved(true)}>
+          Save
+        </Button>
+      </Stack>
+    </Card>
+  );
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
+
+## Prop'lar
+
+| Prop | Tip | Varsayılan | Ne yapar |
+| --- | --- | --- | --- |
+| `label` (zorunlu) | `string` |  | Alanın adı. Hep görünür; kaybolan yer tutucu etiketin yerine geçmez. |
+| `value` | `DayString \| null` |  | `2026-12-23` biçiminde gün. |
+| `defaultValue` | `DayString \| null` |  | İlk tarih: `2026-12-23`. |
+| `onChange` | `(value: DayString \| null) => void` |  | Tarih değişince `2026-12-23` biçimiyle, silinince `null` ile çalışır. |
+| `min` | `DayString` |  | Seçilebilen ilk gün. |
+| `max` | `DayString` |  | Seçilebilen son gün. |
+| `isUnavailable` | `(day: DayString) => boolean` |  | Seçilemeyen günler için `true` döndürür. |
+| `size` | `'xs' \| 'sm' \| 'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
+| `hideLabel` | `boolean` |  | Etiketi görünmez yapar, ekran okuyucuya bırakır. Yalnızca anlamı çevresinden belli olan alanda. |
+| `description` | `string` |  | Etiketin altındaki kısa açıklama. Yazmaya başlamadan önce okunur. |
+| `message` | `string` |  | Alanın altındaki cümle. `status` ile birlikte sonucu ve ne yapılacağını söyler. |
+| `status` | `'default' \| 'correct' \| 'not-yet'` |  | Alanın sonucu. Kenar rengiyle birlikte ikon da değişir. |
+| `optional` | `boolean` |  | Boş bırakılabiliyorsa etiketin yanına "optional" yazar. Zorunlu alan yıldızla işaretlenmez. |
+| `disabled` | `boolean` |  | Şu an kullanılamıyor. Yazısı okunur kalır. |
+| `readOnly` | `boolean` |  | Değer okunur ve kopyalanır, değiştirilmez. |
+| `name` | `string` |  | Form gönderilince değerin adı. Yalnızca React. |
+| `form` | `string` |  | Bağlı olduğu formun kimliği, form dışındaysa. Yalnızca React. |
+| `required` | `boolean` |  | Tarayıcının zorunlu alan denetimi. Yalnızca React. |
+
+<details>
+
+<summary>Bütün bileşenlerde bulunan prop'lar</summary>
+
+| Prop | Tip | Varsayılan | Ne yapar |
+| --- | --- | --- | --- |
+| `testID` | `string` |  | Testte bileşeni bulmak için ad. Web'de `data-testid` olur. |
+| `className` | `string` |  | Ek sınıf. Bileşenin dışını düzenler: yer, genişlik. İçini değiştirmek için token kullanılır. Yalnızca React. |
+| `id` | `string` |  | Kök öğenin kimliği. Yalnızca React. |
+| `ref` | `Ref<HTMLInputElement>` |  | Kök öğeye ulaşır: odak vermek, ölçmek. Yalnızca React. |
+| `ref` | `React.Ref<TextInputInstance>` |  | Yazı alanına ulaşır: `ref.current?.focus()`. Yalnızca React Native. |
+
+</details>
+
+## Token'lar
+
+Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `packages/tokens/tokens/component`.
+
+<details>
+
+<summary>DatePicker okur: 4 bileşen token'ı</summary>
+
+| Token | Değer | Bağlı olduğu |
+| --- | --- | --- |
+| `calendar.day.md` | 48 px | `size.control.md` |
+| `calendar.gap` | 8 px | `space.xs` |
+| `date-picker.max-width` | 280 px |  |
+| `overlay.padding` | 24 px | `space.md` |
+
+</details>
+
+Doğrudan okuduğu anlamsal değerler: `line-width.control`
+
+## Yakın bileşenler
+
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>Calendar</strong></td><td>Ayın günlerini gösterir ve bir gün seçtirir.</td><td><a href="calendar.md">calendar.md</a></td><td></td></tr><tr><td><strong>TimePicker</strong></td><td>Günün bir saati: elle yazılır ya da listeden seçilir.</td><td><a href="time-picker.md">time-picker.md</a></td><td></td></tr><tr><td><strong>TextField</strong></td><td>Kısa bir yazının girildiği alan: etiketi, yardımı ve sonucu hep birlikte durur.</td><td><a href="text-field.md">text-field.md</a></td><td></td></tr><tr><td><strong>NumberInput</strong></td><td>Bir sayıyı yazarak ya da iki butonla değiştirten alan.</td><td><a href="number-input.md">number-input.md</a></td><td></td></tr></tbody></table>

@@ -1,0 +1,363 @@
+---
+description: "Yazarak eklenen kısa etiketler, yalnızca yetişkin ekranında."
+icon: pen-to-square
+tone: lilac
+keywords:
+  - "TagInput"
+  - "Form"
+  - "Yetişkin"
+uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
+---
+
+# TagInput
+
+| Grup | Platform | Kitle |
+| --- | --- | --- |
+| [Form](grup-form.md) | React ve React Native | Yetişkin |
+
+## Canlı örnek
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/iframe.html?id=tag-input--default&viewMode=story&example=1" %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/native/iframe.html?id=tag-input--default&viewMode=story&example=1" %}
+
+{% endtab %}
+
+{% endtabs %}
+
+[Storybook'ta 8 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/tag-input--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+
+## Ne zaman kullanılır
+
+{% columns %}
+{% column width="50%" %}
+
+### Kullanın
+
+- Kişi birkaç kısa şey yazacaksa: konu, öğrenci adı, e-posta.
+- Liste önceden belli değilse ya da yalnızca öneri ise.
+- Bir listeyi yapıştırıp ayırmak işe yarayacaksa.
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+### Başkasını seçin
+
+- Seçenekler belli ve kısaysa: [CheckboxGroup](checkbox-group.md)
+- Listeden tek şey seçilecekse: [Combobox](combobox.md)
+- Uzun bir cümle yazılacaksa: [Textarea](textarea.md)
+- Etiketler süzgeçse: [Chip](chip.md)
+
+{% endcolumn %}
+{% endcolumns %}
+
+## Yap ve yapma
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/tag-input/short-tags-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tag-input/short-tags-yap.webp" alt="Yap: Etiketler bir iki kelime."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Etiketler bir iki kelime.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/tag-input/short-tags-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tag-input/short-tags-yapma.webp" alt="Yapma: Etiketler cümle uzunluğunda."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Etiketler cümle uzunluğunda.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Etiketler göz atarak okunur. Uzun etiket satırı doldurur ve hangisinin nerede bittiği anlaşılmaz.
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/tag-input/known-list-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tag-input/known-list-yap.webp" alt="Yap: Belli günler işaretleniyor."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Belli günler işaretleniyor.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/tag-input/known-list-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tag-input/known-list-yapma.webp" alt="Yapma: Belli günler elle yazılıyor."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Belli günler elle yazılıyor.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Yazmak yavaştır ve aynı gün iki türlü yazılabilir. Seçenek belliyse kişi onu görüp seçmeli.
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/tag-input/say-limit-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tag-input/say-limit-yap.webp" alt="Yap: En çok kaç etiket olduğu baştan yazıyor."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** En çok kaç etiket olduğu baştan yazıyor.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/tag-input/say-limit-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tag-input/say-limit-yapma.webp" alt="Yapma: Sınır ancak aşınca öğreniliyor."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Sınır ancak aşınca öğreniliyor.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Kişi hangilerini yazacağını sınırı bilerek seçer. Sonradan öğrenirse baştan düşünür.
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/tag-input/many-only-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tag-input/many-only-yap.webp" alt="Yap: Tek değer için TextField."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Tek değer için TextField.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/tag-input/many-only-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tag-input/many-only-yapma.webp" alt="Yapma: Tek değer için etiket alanı."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Tek değer için etiket alanı.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Etiket kutusu birden çok şey beklendiğini söyler. Tek ad yazan kişi eksik bıraktığını sanır.
+
+## Parçaları
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/tag-input/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tag-input/parcalar.webp" alt="TagInput bileşeninin numaralı parçaları: 1 Etiket, 2 İpucu, 3 Eklenen, 4 Kaldır, 5 Alan"></picture></figure>
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+1. **Etiket.** Ne yazılacağı. Hep görünür.
+2. **İpucu.** Enter ile eklendiğini söyler. Kendi açıklaman varsa yerini ona bırakır, okuyucu yine duyar.
+3. **Eklenen.** Yazılanın eklenmiş hâli.
+4. **Kaldır.** Yalnızca o etiketi kaldırır.
+5. **Alan.** Sıradaki etiket burada yazılır.
+
+{% endcolumn %}
+{% endcolumns %}
+
+## Davranış
+
+| Durum | Ne olur |
+| --- | --- |
+| **Ekleme** | Enter, virgül, noktalı virgül ve yeni satır etiketi bitirir. Alandan çıkınca yarım kalan yazı da eklenir. |
+| **Yapıştırma** | Virgülle ya da satırla ayrılmış liste tek seferde ayrı etiketler olur. |
+| **Aynı etiket** | Büyük küçük harf ve Türkçe harf farkı sayılmaz. Eklenmez, nedeni alanın altında yazar. |
+| **Sınır** | `max` dolunca yazılan silinmez. Kişi bir etiketi kaldırıp yazdığını ekleyebilir. |
+| **Öneri** | Web’de alanın altında bir listedir. Native’de sayfanın içinde en çok dört satırdır; klavye kapanmaz. |
+| **Çok etiket** | Kutu alta doğru uzar, etiket kesilmez. |
+
+## Hareket
+
+| Ne zaman | Ne olur | Token'lar |
+| --- | --- | --- |
+| **Eklenince ya da kaldırılınca** | Hareket yoktur; yazan kişi beklemez. |  |
+| **Öneri çıkınca** | Web’de liste alanın altından iner. | `motion.open` `motion.fade` |
+
+## Metin
+
+- Etiket çoğuldur: "Subjects".
+- Yer tutucu tek bir şeyi söyler: "Type a subject".
+- Sınır varsa açıklamada yazar.
+
+| Kime | Yazın | Yazmayın |
+| --- | --- | --- |
+| Yetişkin | *Type a subject* | *Add tags…* |
+| Yetişkin | *Up to three subjects.* | *Max: 3* |
+
+## Erişilebilirlik
+
+**Ekran okuyucu şöyle okur:**
+
+> Subjects, edit text, Press Enter after each one.
+>
+> Added: Animals
+>
+> Removed: Animals
+>
+> Already on the list: Animals
+
+| Tuş | Ne yapar |
+| --- | --- |
+| <kbd>Enter ya da virgül</kbd> | Yazılanı ekler. |
+| <kbd>Aşağı ok</kbd> | Önerilerde gezer. Enter işaretli öneriyi ekler. |
+| <kbd>Geri</kbd> | Alan boşken son etiketi kaldırır. Basılı tutmak yalnızca yazıyı siler. |
+| <kbd>Shift+Tab</kbd> | Etiketlere geçer. Hepsi tek Tab durağıdır. |
+| <kbd>Sol ve sağ ok</kbd> | Etiketlerde gezer. |
+| <kbd>Delete ya da Geri</kbd> | Odaktaki etiketi kaldırır, odak yanındakine geçer. |
+
+- Son etiket kaldırılınca odak yazılan alana döner.
+- Web’de `name` verilirse her etiket ayrı değer olarak gönderilir.
+
+## Kod
+
+Olduğu gibi çalışır. Her derlemede denenir.
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="TagInputExample.tsx" %}
+```tsx
+import { useState } from 'react';
+import { TagInput } from '@tofygo/react';
+
+export default function Example() {
+  const [subjects, setSubjects] = useState(['Animals', 'Food']);
+  return (
+    <TagInput
+      label="Subjects"
+      description="Children see games about these."
+      placeholder="Type a subject"
+      suggestions={['Animals', 'Colours', 'Family', 'Food', 'Music', 'Sports', 'Weather']}
+      max={5}
+      value={subjects}
+      onChange={setSubjects}
+    />
+  );
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="TagInputExample.tsx" %}
+```tsx
+import { useState } from 'react';
+import { TagInput } from '@tofygo/react-native';
+
+export default function Example() {
+  const [subjects, setSubjects] = useState(['Animals', 'Food']);
+  return (
+    <TagInput
+      label="Subjects"
+      description="Children see games about these."
+      placeholder="Type a subject"
+      suggestions={['Animals', 'Colours', 'Family', 'Food', 'Music', 'Sports', 'Weather']}
+      max={5}
+      value={subjects}
+      onChange={setSubjects}
+    />
+  );
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
+
+## Prop'lar
+
+| Prop | Tip | Varsayılan | Ne yapar |
+| --- | --- | --- | --- |
+| `label` (zorunlu) | `string` |  | Alanın adı. Hep görünür; kaybolan yer tutucu etiketin yerine geçmez. |
+| `value` | `readonly string[]` |  | Etiketler. Verilirse siz yönetirsiniz. |
+| `defaultValue` | `readonly string[]` |  | İlk etiketler. |
+| `onChange` | `(value: string[]) => void` |  | Etiket eklenince ya da kaldırılınca bütün listeyle çalışır. |
+| `suggestions` | `readonly string[]` |  | Yazarken önerilenler. |
+| `max` | `number` |  | En çok kaç etiket. |
+| `placeholder` | `string` |  | Boş alandaki örnek. Etiketin yerine geçmez. |
+| `size` | `'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
+| `hideLabel` | `boolean` |  | Etiketi görünmez yapar, ekran okuyucuya bırakır. Yalnızca anlamı çevresinden belli olan alanda. |
+| `description` | `string` |  | Etiketin altındaki kısa açıklama. Yazmaya başlamadan önce okunur. |
+| `message` | `string` |  | Alanın altındaki cümle. `status` ile birlikte sonucu ve ne yapılacağını söyler. |
+| `status` | `'default' \| 'correct' \| 'not-yet'` |  | Alanın sonucu. Kenar rengiyle birlikte ikon da değişir. |
+| `optional` | `boolean` |  | Boş bırakılabiliyorsa etiketin yanına "optional" yazar. Zorunlu alan yıldızla işaretlenmez. |
+| `disabled` | `boolean` |  | Şu an kullanılamıyor. Yazısı okunur kalır. |
+| `readOnly` | `boolean` |  | Değer okunur ve kopyalanır, değiştirilmez. |
+| `name` | `string` |  | Form gönderilince değerin adı. Yalnızca React. |
+| `form` | `string` |  | Bağlı olduğu formun kimliği, form dışındaysa. Yalnızca React. |
+| `required` | `boolean` |  | Tarayıcının zorunlu alan denetimi. Yalnızca React. |
+
+<details>
+
+<summary>Bütün bileşenlerde bulunan prop'lar</summary>
+
+| Prop | Tip | Varsayılan | Ne yapar |
+| --- | --- | --- | --- |
+| `testID` | `string` |  | Testte bileşeni bulmak için ad. Web'de `data-testid` olur. |
+| `className` | `string` |  | Ek sınıf. Bileşenin dışını düzenler: yer, genişlik. İçini değiştirmek için token kullanılır. Yalnızca React. |
+| `id` | `string` |  | Kök öğenin kimliği. Yalnızca React. |
+| `ref` | `Ref<HTMLInputElement>` |  | Kök öğeye ulaşır: odak vermek, ölçmek. Yalnızca React. |
+| `ref` | `React.Ref<TextInputInstance>` |  | Yazı alanına ulaşır: `ref.current?.focus()`. Yalnızca React Native. |
+
+</details>
+
+## Token'lar
+
+Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `packages/tokens/tokens/component`.
+
+<details>
+
+<summary>TagInput okur: 15 bileşen token'ı</summary>
+
+| Token | Değer | Bağlı olduğu |
+| --- | --- | --- |
+| `chip.fill.disabled` | açık `#efe8fb`, koyu `#3a2462` | `fill.disabled` |
+| `chip.fill.plain` | açık `#e3ddfc`, koyu `#5b4386` | `fill.secondary.default` |
+| `chip.fill.plain-pressed` | açık `#d7cbf7`, koyu `#6b529b` | `fill.secondary.pressed` |
+| `chip.radius` | 9999 px | `radius.full` |
+| `chip.text.disabled` | açık `#5f5180`, koyu `#b596e9` | `text.disabled` |
+| `chip.text.plain` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-secondary` |
+| `chip.type.md` | Atkinson Hyperlegible Next 700, 18/1.2 | `type.control.md` |
+| `chip.type.sm` | Atkinson Hyperlegible Next 700, 16/1.2 | `type.control.sm` |
+| `field.disabled-border` | açık `#d7cbf7`, koyu `#5b4386` | `border.disabled` |
+| `tag-input.gap` | 8 px |  |
+| `tag-input.input-width` | 80 px |  |
+| `tag-input.tag-height.lg` | 40 px | `size.control.sm` |
+| `tag-input.tag-height.md` | 32 px | `size.control.xs` |
+| `tag-input.tag-padding` | 12 px |  |
+| `tag-input.tag-padding-block` | 4 px |  |
+
+</details>
+
+Doğrudan okuduğu anlamsal değerler: `border.focus` `line-width.control` `line-width.focus` `radius.full`
+
+## Yakın bileşenler
+
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>Chip</strong></td><td>Bir iki kelimelik, tam yuvarlak seçenek: süzgeç, konu seçimi ya da kaldırılabilen etiket.</td><td><a href="chip.md">chip.md</a></td><td></td></tr><tr><td><strong>Combobox</strong></td><td>Uzun bir listede yazarak seçim, yalnızca yetişkin ekranında.</td><td><a href="combobox.md">combobox.md</a></td><td></td></tr><tr><td><strong>CheckboxGroup</strong></td><td>Aynı soruya birden çok cevap verilebilen kutular.</td><td><a href="checkbox-group.md">checkbox-group.md</a></td><td></td></tr><tr><td><strong>TextField</strong></td><td>Kısa bir yazının girildiği alan: etiketi, yardımı ve sonucu hep birlikte durur.</td><td><a href="text-field.md">text-field.md</a></td><td></td></tr></tbody></table>

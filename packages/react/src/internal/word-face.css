@@ -1,0 +1,232 @@
+/* Yazı tipi kabın üstündedir: `1lh` kelimenin satır yüksekliğidir, yalnız duran çizim onun yarısı kadar aşağı iner. */
+.tg-word-face {
+  display: flex;
+  flex-direction: column;
+  gap: var(--tg-word-face-gap);
+  align-items: center;
+  justify-content: center;
+  container-type: inline-size;
+  inline-size: 100%;
+  min-inline-size: 0;
+  color: var(--tg-text-default);
+  font: var(--_type);
+  text-align: center;
+  --_art: var(--tg-word-face-art-md);
+  --_type: var(--tg-word-face-type-md);
+}
+
+.tg-word-face:where([data-size='sm']) {
+  --_art: var(--tg-word-face-art-sm);
+  --_type: var(--tg-word-face-type-sm);
+}
+
+.tg-word-face:where([data-size='lg']) {
+  --_art: var(--tg-word-face-art-lg);
+  --_type: var(--tg-word-face-type-lg);
+}
+
+.tg-word-face__art {
+  flex: none;
+  inline-size: min(100%, var(--_art));
+  block-size: var(--_art);
+  object-fit: contain;
+  transition: transform var(--tg-motion-lift);
+}
+
+.tg-word-face__text {
+  max-inline-size: 100%;
+  /* token-dışı: yazı boyu token'dan gelir, kelime karta sığmazsa sığacağı kadar küçülür */
+  font-size: min(1em, 100cqi / var(--_longest));
+  overflow-wrap: anywhere;
+  transition: opacity var(--tg-motion-fade);
+}
+
+.tg-word-face:where([data-quiet]) .tg-word-face__art {
+  transform: translateY(calc((1lh + var(--tg-word-face-gap)) / 2));
+}
+
+.tg-word-face:where([data-quiet]) .tg-word-face__text {
+  opacity: 0;
+}
+
+/* Ağır kalkar, hızlı basar: çizim adını söylüyor gibi. */
+.tg-word-face:where(:not([data-speaking], [data-quiet])) .tg-word-face__art {
+  transition: transform var(--tg-motion-press-in);
+}
+
+.tg-word-face:where([data-speaking]) .tg-word-face__art {
+  transform: translateY(calc(var(--tg-word-face-lift) * -1)) scale(var(--tg-scale-lifted));
+}
+
+/*
+ * Sonuç işareti: her kartta sağ üst köşede, kenarın üstünde durur. Yüksekliği yoktur, kartın içini itmez.
+ * Kabı kartın enidir: kelime sığmazsa yalnızca ikon kalır, işaret hiçbir zaman kartın öbür kenarından taşmaz.
+ */
+.tg-face-badge {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: var(--_center);
+  inset-inline: 0 calc(var(--_end) * -1);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  block-size: 0;
+  container: tg-face / inline-size;
+  font: var(--tg-word-face-badge-type);
+  pointer-events: none;
+  --_center: var(--tg-word-face-badge-center);
+  --_end: var(--tg-word-face-badge-end-md);
+  --_size: var(--tg-word-face-badge-height-md);
+  --_fill: var(--tg-word-face-badge-fill-selected);
+  --_text: var(--tg-word-face-badge-text-selected);
+}
+
+/* Harf taşında ortası tam kenar çizgisinin üstündedir: yükselen harflerin tepesine değmez. */
+.tg-face-badge:where([data-size='sm']) {
+  --_center: calc(var(--tg-line-width-control) * -1);
+  --_end: var(--tg-word-face-badge-end-sm);
+  --_size: var(--tg-word-face-badge-height-sm);
+}
+
+.tg-face-badge:where([data-status='correct']) {
+  --_fill: var(--tg-word-face-badge-fill-correct);
+  --_text: var(--tg-word-face-badge-text-correct);
+}
+
+.tg-face-badge:where([data-status='not-yet']) {
+  --_fill: var(--tg-word-face-badge-fill-not-yet);
+  --_text: var(--tg-word-face-badge-text-not-yet);
+}
+
+.tg-face-badge:where([data-status='disabled']) {
+  --_fill: var(--tg-word-face-badge-fill-disabled);
+  --_text: var(--tg-word-face-badge-text-disabled);
+}
+
+.tg-face-badge__pill {
+  display: inline-flex;
+  flex: none;
+  gap: var(--tg-word-face-badge-gap);
+  align-items: center;
+  justify-content: center;
+  min-inline-size: var(--_size);
+  min-block-size: var(--_size);
+  border-radius: var(--tg-radius-full);
+  background-color: var(--_fill);
+  color: var(--_text);
+  white-space: nowrap;
+  animation:
+    tg-stamp-in var(--tg-motion-check) var(--_delay, 0ms) backwards,
+    tg-fade var(--tg-motion-fade) var(--_delay, 0ms) backwards;
+}
+
+.tg-face-badge__icon {
+  display: grid;
+}
+
+.tg-face-badge:where([data-size='sm']) .tg-icon {
+  --_size: var(--tg-word-face-badge-icon-sm);
+}
+
+.tg-face-badge__word {
+  padding-inline-end: var(--tg-word-face-badge-padding);
+}
+
+/* İkonsuz işarette kelime ortada durur. */
+.tg-face-badge__word:where(:first-child) {
+  padding-inline-start: var(--tg-word-face-badge-padding);
+}
+
+.tg-face-badge__icon:where(:not(:last-child)) {
+  padding-inline-start: var(--tg-word-face-badge-padding-icon);
+}
+
+/* token-dışı: sınır yazının kendisiyle ölçülür. En uzun söz ("Henüz değil") ikonuyla birlikte 9 harf boyu ister, kart da görünsün */
+@container tg-face (max-width: 9.5em) {
+  .tg-face-badge__word:where(:not(:first-child)) {
+    display: none;
+  }
+
+  .tg-face-badge__icon:where(:not(:last-child)) {
+    padding: 0;
+  }
+}
+
+/* "Henüz değil" oku bir tur döner. */
+.tg-face-badge:where([data-status='not-yet']) .tg-face-badge__icon {
+  animation: tg-turn var(--tg-motion-icon) var(--_delay, 0ms) backwards;
+}
+
+/* Dev iz: yazısız kart yüzünde köşeden taşar. */
+.tg-face-paw {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  container: tg-paw / size;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.tg-face-paw :where(.tg-paw) {
+  position: absolute;
+  inset-block-end: -28cqmin;
+  inset-inline-end: -34cqmin;
+  inline-size: 120cqmin;
+  transform: rotate(calc(var(--tg-tilt-paw) * -1deg));
+}
+
+/*
+ * Yazılı kartta iz yazının durmadığı köşede kalır: iki parmak ve yastığın kenarı görünür, parmaklar kartın içine bakar.
+ * Kabı kartın boş kalan yeridir; yazı uzayınca kap daralır, iz onunla küçülür, sığmayınca çizilmez.
+ */
+.tg-face-paw:where([data-corner]) {
+  border-radius: 0;
+  border-end-end-radius: var(--_radius);
+  --_most: var(--tg-word-face-paw-bottom);
+}
+
+.tg-face-paw:where([data-corner='top']) {
+  border-radius: 0;
+  border-start-end-radius: var(--_radius);
+  --_most: var(--tg-word-face-paw-top);
+}
+
+.tg-face-paw:where([data-corner]) .tg-paw {
+  inset-block-end: calc(var(--_print) * -0.175);
+  inset-inline-end: calc(var(--_print) * -0.55);
+  inline-size: var(--_print);
+  /* token-dışı: çizimin kendi oranı. Eninin yüzde 45'i ile yüzde 62'si kartın içinde kalır */
+  --_print: min(var(--_most), 240cqi, 180cqb);
+}
+
+.tg-face-paw:where([data-corner='top']) .tg-paw {
+  inset-block: calc(var(--_print) * -0.175) auto;
+  transform: scaleY(-1) rotate(calc(var(--tg-tilt-paw) * -1deg));
+}
+
+/* token-dışı: bundan küçük iz pati diye okunmaz */
+@container tg-paw (max-width: 40px) or (max-height: 56px) {
+  .tg-face-paw:where([data-corner]) .tg-paw {
+    display: none;
+  }
+}
+
+/* Eşleşen kart bir kez basar: iner ve yerine oturur. */
+@keyframes tg-pat {
+  40% {
+    transform: scale(var(--tg-scale-pressed));
+  }
+}
+
+@keyframes tg-stamp-in {
+  from {
+    transform: rotate(calc(var(--tg-tilt-mark) * -1deg)) scale(var(--tg-scale-mark));
+  }
+}
+
+@media (forced-colors: active) {
+  .tg-face-badge__pill {
+    border: var(--tg-line-width-control) solid Highlight;
+  }
+}

@@ -32,6 +32,7 @@ export const nativeGroups: readonly Group[] = [
   { family: 'logo', variable: 'logoSources' },
   { family: 'lockup', variable: 'lockupSources' },
   { family: 'neighbour', variable: 'neighbourSources' },
+  { family: 'pose', variable: 'poseSources' },
   { family: 'pattern', variable: 'patternSources' },
   { family: 'font', variable: 'fontSources' },
 ]

@@ -3,7 +3,7 @@ import type { TextProps as CoreTextProps, TextSize } from '@tofygo/core';
 import type { Tokens, TypeStyle } from '@tofygo/tokens/native';
 import { useTokens } from '../TofyProvider/context.ts';
 import { useRowItem } from '../internal/container.tsx';
-import { useInk } from '../internal/ink.ts';
+import { InTextContext, useInk } from '../internal/ink.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 
 export interface TextProps extends CoreTextProps, NativeProps<TextStyle> {}
@@ -18,6 +18,7 @@ export function Text({ children, size = 'body', strong, tone = 'default', align 
   const t = useTokens();
   const ink = useInk();
   const rowItem = useRowItem();
+  const type = typeOf(t, size, strong);
   return (
     <NativeText
       ref={ref}
@@ -25,15 +26,15 @@ export function Text({ children, size = 'body', strong, tone = 'default', align 
       accessibilityLanguage={lang}
       numberOfLines={maxLines}
       style={[
-        typeOf(t, size, strong),
+        rowItem,
+        type,
         { color: tone === 'soft' ? t.text.soft : ink, maxWidth: t.measure, textAlign: align === 'start' ? 'auto' : align === 'end' ? 'right' : 'center' },
         align === 'center' && { alignSelf: 'center' },
         align === 'end' && { alignSelf: 'flex-end' },
-        rowItem,
         style,
       ]}
     >
-      {children}
+      <InTextContext value={type}>{children}</InTextContext>
     </NativeText>
   );
 }

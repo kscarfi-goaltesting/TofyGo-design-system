@@ -1,0 +1,30 @@
+# Yenileme iki saniye sürer, ekranı okumak bundan uzun sürebilir: sürerken değil bitince bakılır, buton temiz ekranda denenir.
+appId: com.tofygo.designsystem
+name: PullToRefresh çekince ve butonla yeniler
+---
+- runFlow:
+    file: common/open.yaml
+    env:
+      STORY: pull-to-refresh--default
+      FIRST: Ada.*
+- assertNotVisible: Up to date
+- swipe:
+    from: Ada.*
+    direction: DOWN
+    duration: 600
+- takeScreenshot: cekme
+- extendedWaitUntil:
+    visible: Up to date
+    timeout: 10000
+- runFlow:
+    file: common/open.yaml
+    env:
+      STORY: pull-to-refresh--default
+      FIRST: Ada.*
+- assertVisible: Refresh
+- assertNotVisible: Up to date
+- tapOn: Refresh
+- extendedWaitUntil:
+    visible: Up to date
+    timeout: 10000
+- takeScreenshot: cekme-bitti

@@ -6,12 +6,18 @@ export interface SegmentedControlProps extends CommonProps {
   label: string;
   /** Etiketi görünmez yapar. */
   hideLabel?: boolean | undefined;
-  options: readonly Pick<ChoiceOption, 'value' | 'label' | 'icon' | 'disabled'>[];
+  /** Seçenekler. `value` değişmez kimliktir, `label` ekranda görünür. */
+  options: readonly Pick<ChoiceOption, 'value' | 'label' | 'icon' | 'lang' | 'disabled'>[];
+  /** Şimdiki değer. Verilirse siz yönetirsiniz. */
   value?: string | undefined;
+  /** İlk değer. Sonrasını bileşen kendisi yönetir. */
   defaultValue?: string | undefined;
+  /** Değer değişince yeni değerle çalışır. */
   onChange?: ((value: string) => void) | undefined;
+  /** Boy. Aynı ad bütün bileşenlerde aynı basamaktır. */
   size?: ControlSize | undefined;
   /** Kabın bütün genişliğini kaplar, parçalar eşit olur. */
   fullWidth?: boolean | undefined;
+  /** Şimdilik kullanılamaz. Nedeni yakınında yazılır. */
   disabled?: boolean | undefined;
 }

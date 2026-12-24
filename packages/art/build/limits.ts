@@ -18,6 +18,7 @@ export const appearanceLimits: Readonly<Record<Family, { readonly lost: number; 
   'city-view': { lost: 0.0015, mean: 1.6 },
   word: { lost: 0.0002, mean: 0.4 },
   neighbour: { lost: 0.0002, mean: 0.5 },
+  pose: { lost: 0.0002, mean: 0.5 },
   pattern: { lost: 0, mean: 0.05 },
   arrow: { lost: 0, mean: 0.05 },
 }

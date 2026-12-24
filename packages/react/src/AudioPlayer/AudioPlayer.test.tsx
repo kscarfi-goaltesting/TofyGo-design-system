@@ -1,0 +1,135 @@
+import { userEvent } from 'vitest/browser';
+import { act } from 'react';
+import type { AudioAdapterEvent, CreateAudio } from '@tofygo/core';
+import { describe, expect, it, vi } from 'vitest';
+import { expectNoAxeProblems, render } from '../../test/render.tsx';
+import { AudioPlayer } from './AudioPlayer.tsx';
+
+/** Sahte çalıcı: komutları kaydeder, olayları test verir. */
+function fakeAudio() {
+  const calls: string[] = [];
+  let emit: (event: AudioAdapterEvent) => void = () => {};
+  const createAudio: CreateAudio = (source, next) => {
+    emit = next;
+    calls.push(`create ${source}`);
+    return { play: () => calls.push('play'), pause: () => calls.push('pause'), seek: (at) => calls.push(`seek ${at}`), setRate: (rate) => calls.push(`rate ${rate}`), dispose: () => calls.push('dispose') };
+  };
+  return { calls, createAudio, send: (...events: AudioAdapterEvent[]) => act(() => events.forEach((event) => emit(event))) };
+}
+const story = { title: 'The little seal', source: 'seal.mp3', transcript: 'Deniz has a small blue boat.' };
+const setUp = async (props: Partial<Parameters<typeof AudioPlayer>[0]> = {}) => {
+  const audio = fakeAudio();
+  return { audio, ...(await render(<AudioPlayer {...story} {...props} />, { createAudio: audio.createAudio })) };
+};
+
+describe('AudioPlayer', () => {
+  it('kendiliğinden başlamaz; oynatır, durdurur, bitince baştan çalar', async () => {
+    const onEnd = vi.fn();
+    const { audio, getByRole } = await setUp({ onEnd });
+    expect(audio.calls).toEqual([]);
+    await getByRole('button', { name: 'Play' }).click();
+    await audio.send({ type: 'ready', duration: 60 }, { type: 'playing' });
+    await getByRole('button', { name: 'Pause' }).click();
+    expect(audio.calls).toEqual(['create seal.mp3', 'rate 1', 'play', 'pause']);
+    await userEvent.keyboard('{Enter}');
+    await audio.send({ type: 'playing' }, { type: 'ended' });
+    expect(onEnd).toHaveBeenCalledTimes(1);
+    await getByRole('button', { name: 'Listen again' }).click();
+    expect(audio.calls.slice(-2)).toEqual(['seek 0', 'play']);
+  });
+
+  it('on saniye geri ve ileri gider; gidilecek yer yoksa buton kapalıdır', async () => {
+    const { audio, getByRole } = await setUp();
+    const back = getByRole('button', { name: 'Back 10 seconds' });
+    const forward = getByRole('button', { name: 'Forward 10 seconds' });
+    await expect.element(back).toHaveAttribute('aria-disabled', 'true');
+    await expect.element(forward).toHaveAttribute('aria-disabled', 'true');
+    await getByRole('button', { name: 'Play' }).click();
+    await audio.send({ type: 'ready', duration: 60 }, { type: 'playing' }, { type: 'time', position: 30 });
+    await forward.click();
+    await back.click();
+    await back.click();
+    expect(audio.calls.filter((call) => call.startsWith('seek'))).toEqual(['seek 40', 'seek 30', 'seek 20']);
+  });
+
+  it('çubuk klavyeyle beşer saniye gider ve yerini söyler', async () => {
+    const { audio, getByRole } = await setUp();
+    const slider = getByRole('slider', { name: 'Position' });
+    await expect.element(slider).toBeDisabled();
+    await getByRole('button', { name: 'Play' }).click();
+    await audio.send({ type: 'ready', duration: 60 }, { type: 'playing' }, { type: 'time', position: 12 });
+    await expect.element(slider).toHaveAttribute('aria-valuetext', '0:12 of 1:00');
+    (slider.element() as HTMLElement).focus();
+    await userEvent.keyboard('{ArrowRight}{ArrowLeft}{ArrowLeft}{Home}');
+    expect(audio.calls.filter((call) => call.startsWith('seek'))).toEqual(['seek 17', 'seek 12', 'seek 7', 'seek 0']);
+  });
+
+  it('sürüklerken saat oynar, ses ancak parmak kalkınca gider', async () => {
+    const { audio, getByRole, container } = await setUp();
+    await getByRole('button', { name: 'Play' }).click();
+    await audio.send({ type: 'ready', duration: 100 }, { type: 'playing' });
+    const input = getByRole('slider').element() as HTMLInputElement;
+    const move = (value: string) =>
+      act(() => {
+        Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(input, value);
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+      });
+    await act(() => input.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })));
+    await move('40');
+    await move('50');
+    expect(container.querySelector('.tg-scrubber__times')!.textContent).toBe('0:501:40');
+    expect(audio.calls.some((call) => call.startsWith('seek'))).toBe(false);
+    await act(() => input.dispatchEvent(new PointerEvent('pointerup', { bubbles: true })));
+    expect(audio.calls.filter((call) => call.startsWith('seek'))).toEqual(['seek 50']);
+  });
+
+  it('dolu kısım ve topuz sesle birlikte ilerler, kabın dışına taşmaz', async () => {
+    const { audio, getByRole, container } = await setUp();
+    await getByRole('button', { name: 'Play' }).click();
+    await audio.send({ type: 'ready', duration: 100 }, { type: 'playing' }, { type: 'time', position: 100 });
+    const lane = container.querySelector('.tg-scrubber__lane')!.getBoundingClientRect();
+    const thumb = container.querySelector('.tg-scrubber__thumb')!.getBoundingClientRect();
+    expect(thumb.right).toBeCloseTo(lane.right, 0);
+    expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(innerWidth);
+  });
+
+  it('hız sırayla değişir ve söylenir; tek hız varsa buton yoktur', async () => {
+    const { audio, getByRole, update } = await setUp();
+    await getByRole('button', { name: 'Play' }).click();
+    await getByRole('button', { name: 'Speed, 1×' }).click();
+    expect(audio.calls.at(-1)).toBe('rate 1.25');
+    await expect.element(getByRole('status')).toHaveTextContent('1.25×');
+    await getByRole('button', { name: 'Speed, 1.25×' }).click();
+    expect(audio.calls.at(-1)).toBe('rate 0.75');
+    await update(<AudioPlayer {...story} speeds={[1]} />);
+    expect(getByRole('button', { name: /Speed/ }).query()).toBeNull();
+  });
+
+  it('metin açılıp okunur, kapanınca kalkar', async () => {
+    const { getByRole, getByText } = await setUp();
+    expect(getByText(story.transcript).query()).toBeNull();
+    await getByRole('button', { name: 'Show the words' }).click();
+    await expect.element(getByText(story.transcript)).toBeVisible();
+    await expect.element(getByRole('button', { name: 'Hide the words' })).toHaveAttribute('aria-expanded', 'true');
+    await getByRole('button', { name: 'Hide the words' }).click();
+    await expect.element(getByText(story.transcript)).not.toBeInTheDocument();
+  });
+
+  it('ses gelmezse söyler ve yeniden denenir', async () => {
+    const { audio, getByRole, container } = await setUp();
+    await getByRole('button', { name: 'Play' }).click();
+    await audio.send({ type: 'error' });
+    expect(container.querySelector('.tg-audio-player__message')!.textContent).toBe('No sound right now. Try again.');
+    await getByRole('button', { name: 'Play' }).click();
+    expect(audio.calls.filter((call) => call.startsWith('create'))).toHaveLength(2);
+  });
+
+  it('erişilebilirlik sorunu yok', async () => {
+    const { audio, container, getByRole } = await setUp({ size: 'lg' });
+    await getByRole('button', { name: 'Show the words' }).click();
+    await getByRole('button', { name: 'Play' }).click();
+    await audio.send({ type: 'ready', duration: 60 }, { type: 'playing' }, { type: 'time', position: 20 });
+    await Promise.allSettled(document.getAnimations().map((animation) => animation.finished));
+    await expectNoAxeProblems(container);
+  });
+});

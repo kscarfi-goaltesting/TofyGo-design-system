@@ -43,7 +43,7 @@ describe('Image', () => {
     const { container } = await render(<Image source={scene} alt={apple} onLoad={onLoad} />);
     await expect.poll(() => getComputedStyle(art(container)).opacity).toBe('1');
     await expect.poll(() => getComputedStyle(frame(container), '::before').opacity).toBe('0');
-    expect(onLoad).toHaveBeenCalledOnce();
+    await expect.poll(() => onLoad.mock.calls.length).toBe(1);
   });
 
   it('yüklenemezse alt metin ekranda okunur, ekran okuyucu yine bir görsel duyar', async () => {

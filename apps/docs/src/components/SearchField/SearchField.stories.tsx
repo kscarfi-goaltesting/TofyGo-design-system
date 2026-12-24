@@ -1,5 +1,6 @@
 import { searchFieldSizes } from '@tofygo/core';
 import { SearchField, Stack } from '@tofygo/ui';
+import { AdultOnly } from '../../adult-only.tsx';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const meta = {
@@ -27,7 +28,7 @@ export const Disabled: Story = { args: { disabled: true, defaultValue: 'bridge' 
 export const Overview: Story = {
   render: () => (
     <Stack gap="md">
-      {searchFieldSizes.map((size) => (
+      {searchFieldSizes.filter((size) => size !== 'xs').map((size) => (
         <SearchField key={size} size={size} label={`Size ${size}`} defaultValue="bridge" />
       ))}
       <SearchField label="Nothing typed yet" placeholder="Type a word" />
@@ -36,6 +37,9 @@ export const Overview: Story = {
       <SearchField label="No match" defaultValue="brdige" resultCount={0} />
       <SearchField label="Disabled" disabled defaultValue="bridge" />
       <SearchField label="Disabled, nothing typed" disabled placeholder="Type a word" />
+      <AdultOnly>
+        <SearchField size="xs" label="Size xs" defaultValue="bridge" />
+      </AdultOnly>
     </Stack>
   ),
 };

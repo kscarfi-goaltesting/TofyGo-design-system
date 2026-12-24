@@ -6,6 +6,6 @@
       "@tofygo/ui": ["../../packages/react/src/index.ts"]
     }
   },
-  "include": ["src", ".storybook", ".storybook-yeni"],
-  "exclude": ["src/**/*.native.*", "src/recipes/*/native.tsx"]
+  "include": ["src", ".storybook"],
+  "exclude": ["src/**/*.native.*", "src/recipes/*/native.tsx", "src/doc/first-screen"]
 }

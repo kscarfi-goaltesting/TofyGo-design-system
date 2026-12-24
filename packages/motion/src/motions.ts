@@ -1,7 +1,7 @@
 import type { TofyMotion } from '@tofygo/core';
 import type { PawMotion, PawMotionInfo, TofyMotionInfo } from './types.ts';
 
-// Bu dosyadaki süre ve kare sayılarını `test/manifest.test.ts` üretilen dosyalarla karşılaştırır.
+// Bu dosyadaki süre ve kare sayılarını `test/files.test.ts` üretilen dosyalarla karşılaştırır.
 
 const once = (file: string, duration: number, frames: number, stillFrame: number, rest: Pick<TofyMotionInfo, 'alt' | 'sound' | 'cues'>): TofyMotionInfo => ({
   file,

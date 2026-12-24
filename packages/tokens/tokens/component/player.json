@@ -1,0 +1,112 @@
+{
+  "$description": "AudioPlayer ve VideoPlayer ortak parçaları: ilerleme çubuğu, oynat ve on saniye butonları",
+  "player": {
+    "scrubber": {
+      "$description": "Sürüklenen ilerleme çubuğu",
+      "touch": {
+        "$type": "dimension",
+        "$value": "{size.touch}"
+      },
+      "track": {
+        "$type": "dimension",
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        }
+      },
+      "thumb": {
+        "$type": "dimension",
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        }
+      },
+      "full": {
+        "$type": "color",
+        "$value": "{fill.progress.full}"
+      },
+      "empty": {
+        "$type": "color",
+        "$value": "{fill.progress.empty}"
+      },
+      "time": {
+        "$type": "typography",
+        "$value": "{type.helper-strong}"
+      }
+    },
+    "play": {
+      "size": {
+        "$type": "dimension",
+        "md": {
+          "$value": "{size.control.xl}"
+        },
+        "lg": {
+          "$value": {
+            "value": 80,
+            "unit": "px"
+          }
+        }
+      },
+      "fill": {
+        "$type": "color",
+        "$value": "{fill.primary.default}"
+      },
+      "pressed": {
+        "$type": "color",
+        "$value": "{fill.primary.pressed}"
+      },
+      "icon": {
+        "$type": "color",
+        "$value": "{text.on-primary}"
+      },
+      "accent": {
+        "$type": "color",
+        "$description": "Video başlamadan önce ortadaki buton",
+        "fill": {
+          "$value": "{fill.accent.default}"
+        },
+        "pressed": {
+          "$value": "{fill.accent.pressed}"
+        },
+        "icon": {
+          "$value": "{text.on-accent}"
+        }
+      }
+    },
+    "jump": {
+      "size": {
+        "$type": "dimension",
+        "$value": "{size.control.lg}"
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{radius.control.lg}"
+      },
+      "number": {
+        "$type": "typography",
+        "$value": "{type.helper-strong}"
+      },
+      "fill": {
+        "$type": "color",
+        "$value": "{fill.secondary.default}"
+      },
+      "pressed": {
+        "$type": "color",
+        "$value": "{fill.secondary.pressed}"
+      },
+      "icon": {
+        "$type": "color",
+        "$value": "{text.on-secondary}"
+      },
+      "disabled": {
+        "$type": "color",
+        "fill": {
+          "$value": "{fill.disabled}"
+        },
+        "icon": {
+          "$value": "{icon.disabled}"
+        }
+      }
+    }
+  }
+}

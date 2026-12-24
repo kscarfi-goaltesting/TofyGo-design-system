@@ -1,0 +1,43 @@
+# Panel yazmak için açılır: klavye kendiliğinden gelir, arama kutusu ve sonuç onun üstünde kalır. Yeri görüntüden bakılır.
+appId: com.tofygo.designsystem
+name: Combobox’ta yazarak aranır ve seçilir
+---
+- runFlow:
+    file: common/open.yaml
+    env:
+      STORY: combobox--default
+      FIRST: Type a city
+- tapOn: Type a city
+- assertVisible: Adana
+- waitForAnimationToEnd
+- takeScreenshot: arama-acik
+# Android pencereye odağı her açılışta başka bir anda verir, bu yüzden uygulama kapatılıp dört kez bakılır.
+# Klavye gelince liste küçülür ve son şehir görünmez olur. Geri tuşu önce klavyeyi kapatır, panel yerinde kalır.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - repeat:
+          times: 4
+          commands:
+            - runFlow:
+                file: common/open.yaml
+                env:
+                  STORY: combobox--default
+                  FIRST: Type a city
+            - tapOn: Type a city
+            - assertVisible: Adana
+            - extendedWaitUntil:
+                notVisible: Muğla
+                timeout: 5000
+      - back
+      - assertVisible: Adana
+      - tapOn: Search
+- inputText: izm
+- assertVisible: İzmir
+- assertNotVisible: Adana
+- takeScreenshot: arama
+- tapOn: İzmir
+- waitForAnimationToEnd
+- assertVisible: .*İzmir
+- takeScreenshot: arama-secildi

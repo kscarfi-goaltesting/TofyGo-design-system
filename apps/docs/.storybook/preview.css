@@ -15,3 +15,20 @@ body {
 .docs-story .story-frame {
   padding: var(--tg-space-lg) var(--tg-space-md);
 }
+
+/* token-dışı: renk körlüğü benzetimi bir araçtır, bileşenlerde süzgeç kullanılmaz */
+html[data-vision='protanopia'] {
+  filter: url('#vision-protanopia');
+}
+
+html[data-vision='deuteranopia'] {
+  filter: url('#vision-deuteranopia');
+}
+
+html[data-vision='tritanopia'] {
+  filter: url('#vision-tritanopia');
+}
+
+html[data-vision='gray'] {
+  filter: url('#vision-gray');
+}

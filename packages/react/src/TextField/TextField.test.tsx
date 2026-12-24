@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { userEvent } from 'vitest/browser';
 import { controlSizes } from '@tofygo/core';
 import { describe, expect, it, vi } from 'vitest';
@@ -48,5 +49,33 @@ describe('TextField', () => {
       </>,
     );
     await expectNoAxeProblems(container);
+  });
+
+  it('alandan çıkınca haber verir; gelen uyarı basılan butonu parmağın altından kaçırmaz', async () => {
+    const onSave = vi.fn();
+    function Form() {
+      const [note, setNote] = useState('');
+      return (
+        <>
+          <TextField label="Email" status={note ? 'not-yet' : 'default'} message={note} onBlur={(text) => setNote(text.includes('@') ? '' : 'Add the part after the @ sign.')} />
+          <button onClick={onSave}>Save</button>
+        </>
+      );
+    }
+    const { getByLabelText, getByRole } = await render(<Form />, { audience: 'adult' });
+    await userEvent.fill(getByLabelText('Email'), 'name');
+    await userEvent.click(getByRole('button', { name: 'Save' }));
+    await expect.element(getByLabelText('Email')).toHaveAccessibleDescription('Add the part after the @ sign.');
+    expect(onSave).toHaveBeenCalledOnce();
+  });
+
+  it('birim tek satırda durur, dar alanda da harf harf kırılmaz', async () => {
+    const { container } = await render(
+      <div style={{ inlineSize: 160 }}>
+        <TextField label="Goal" suffix="words" defaultValue="a very long value" />
+      </div>,
+    );
+    const suffix = container.querySelector('.tg-field__suffix')!;
+    expect(suffix.getBoundingClientRect().height).toBeLessThan(2 * parseFloat(getComputedStyle(suffix).fontSize));
   });
 });

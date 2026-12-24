@@ -248,6 +248,7 @@ function filesModule(): string {
     ['wordFiles', 'word'],
     ['lockupFiles', 'lockup'],
     ['neighbourFiles', 'neighbour'],
+    ['poseFiles', 'pose'],
     ['patternFiles', 'pattern'],
     ['pawWindowFiles', 'paw-window'],
     ['teachingFiles', 'teaching'],

@@ -1,0 +1,32 @@
+import { Dimensions, StyleSheet } from 'react-native';
+import { render } from '../../test/render.tsx';
+import { Heading } from '../Heading/Heading.tsx';
+import { fontLines } from './font-line.ts';
+
+const { readFileSync } = jest.requireActual<{ readFileSync: (path: string) => Uint8Array }>('node:fs');
+
+/** Fontun `hhea` tablosundaki satır ve taban çizgisinin altı, yazı boyunun katı olarak. */
+function linesOf(file: string) {
+  const { buffer, byteOffset, byteLength } = readFileSync(file);
+  const font = new DataView(buffer, byteOffset, byteLength);
+  const tables = Array.from({ length: font.getUint16(4) }, (_, index) => 12 + 16 * index);
+  const at = (tag: string) => font.getUint32(tables.find((entry) => [...tag].every((letter, index) => font.getUint8(entry + index) === letter.charCodeAt(0)))! + 8);
+  const [above, below, gap] = [4, 6, 8].map((offset) => font.getInt16(at('hhea') + offset) / font.getUint16(at('head') + 18)) as [number, number, number];
+  return { line: above - below + gap, below: -below };
+}
+
+describe('Font satırı', () => {
+  it.each(Object.keys(fontLines))('%s ölçüsü font dosyasındakiyle aynıdır', (name) => {
+    const { line, below } = linesOf(`../art/assets/font/native/${name}.ttf`);
+    expect(line).toBeCloseTo(fontLines[name]!.line, 3);
+    expect(below).toBeCloseTo(fontLines[name]!.below, 3);
+  });
+
+  it('iOS’ta başlığın kutusu fontun satırı kadardır, yerleşimdeki boyu değişmez', async () => {
+    const { getByText } = await render(<Heading level={2}>İstanbul’da ilk durak</Heading>);
+    const { fontSize, lineHeight, paddingTop, marginVertical } = StyleSheet.flatten(getByText('İstanbul’da ilk durak').props.style) as Record<string, number>;
+    // Yazı telefonun yazı ölçeğiyle kendisi büyür, pay büyümez: burada ölçekle çarpılmıştır.
+    expect(lineHeight! + paddingTop! / Dimensions.get('window').fontScale).toBeCloseTo(fontLines['Baloo2-Bold']!.line * fontSize!, 3);
+    expect(paddingTop! + 2 * marginVertical!).toBeCloseTo(0, 3);
+  });
+});

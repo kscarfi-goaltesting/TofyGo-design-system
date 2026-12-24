@@ -1,0 +1,118 @@
+{
+  "$description": "PassportPage: pasaportun bir sayfası",
+  "passport-page": {
+    "max-width": {
+      "$type": "dimension",
+      "$description": "Pasaport geniş ekranı doldurur",
+      "$value": "{size.content.wide}"
+    },
+    "wide": {
+      "$type": "dimension",
+      "$description": "Bu genişlikteki sayfada damga en büyük boyundadır",
+      "$value": "{breakpoint.lg}"
+    },
+    "column": {
+      "$type": "dimension",
+      "$description": "Bir damganın en dar yeri. Sayfa genişledikçe damga büyür ve sayısı artar",
+      "md": {
+        "$value": {
+          "value": 128,
+          "unit": "px"
+        }
+      },
+      "lg": {
+        "$value": {
+          "value": 160,
+          "unit": "px"
+        }
+      },
+      "xl": {
+        "$value": {
+          "value": 200,
+          "unit": "px"
+        }
+      }
+    },
+    "gap": {
+      "$type": "dimension",
+      "$description": "İki damga arası. Büyük damgalar birbirine yapışmasın diye geniş sayfada açılır",
+      "md": {
+        "$value": "{space.sm}"
+      },
+      "lg": {
+        "$value": "{space.md}"
+      },
+      "xl": {
+        "$value": {
+          "value": 40,
+          "unit": "px"
+        }
+      }
+    },
+    "row-gap": {
+      "$type": "dimension",
+      "$description": "Alt alta iki sıra arası: ad kendi damgasına yakın kalır",
+      "$value": "{space.md}"
+    },
+    "head-gap": {
+      "$type": "dimension",
+      "$description": "Başlık ile damga sayısı arası",
+      "$value": "{space.xs}"
+    },
+    "text-gap": {
+      "$type": "dimension",
+      "$description": "Damga ile adı arası. Yeni damganın mürekkebi ada değmez",
+      "md": {
+        "$value": "{space.xs}"
+      },
+      "lg": {
+        "$value": "{inner.md}"
+      },
+      "xl": {
+        "$value": "{space.sm}"
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.inner}"
+    },
+    "name": {
+      "$type": "typography",
+      "md": {
+        "$value": "{type.helper-strong}"
+      },
+      "lg": {
+        "$value": "{type.body-strong}"
+      },
+      "xl": {
+        "$value": "{type.question}"
+      }
+    },
+    "note": {
+      "$type": "typography",
+      "md": {
+        "$value": "{type.helper}"
+      },
+      "lg": {
+        "$value": "{type.helper}"
+      },
+      "xl": {
+        "$value": "{type.body}"
+      }
+    },
+    "pressed": {
+      "$type": "color",
+      "$value": "{tone.paper.paw}"
+    },
+    "new": {
+      "$type": "color",
+      "$description": "Yeni damganın çevresinde kalan ıslak mürekkep",
+      "$value": "{fill.accent.default}"
+    },
+    "new-ring": {
+      "$type": "number",
+      "$description": "O mürekkebin kalınlığı, 400 birimlik damga kutusunda",
+      "$value": 40
+    }
+  }
+}

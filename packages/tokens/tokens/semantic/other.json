@@ -6,10 +6,12 @@
       "$description": "Üzerine gelince basılı tonun yarısı görünür"
     },
     "pressed": {
-      "$value": "{ref.opacity.100}"
+      "$value": "{ref.opacity.100}",
+      "$description": "Basılı katmanın görünmesi"
     },
     "hidden": {
-      "$value": "{ref.opacity.0}"
+      "$value": "{ref.opacity.0}",
+      "$description": "Görünmez, yerini korur"
     },
     "waiting": {
       "$value": "{ref.opacity.60}",
@@ -23,32 +25,33 @@
   "layer": {
     "$type": "number",
     "$description": "Katman sırası.",
-    "base": {
-      "$value": "{ref.layer.0}"
-    },
     "raised": {
-      "$value": "{ref.layer.10}"
+      "$value": "{ref.layer.10}",
+      "$description": "Komşusunun üstüne taşan parça"
     },
     "sticky": {
-      "$value": "{ref.layer.100}"
+      "$value": "{ref.layer.100}",
+      "$description": "Alta ya da üste yapışan çubuk"
     },
     "header": {
-      "$value": "{ref.layer.200}"
+      "$value": "{ref.layer.200}",
+      "$description": "Sayfanın üst çubuğu"
     },
     "overlay": {
-      "$value": "{ref.layer.1000}"
-    },
-    "popover": {
-      "$value": "{ref.layer.1100}"
+      "$value": "{ref.layer.1000}",
+      "$description": "Pencere, alttan gelen panel ve menü"
     },
     "toast": {
-      "$value": "{ref.layer.1200}"
+      "$value": "{ref.layer.1200}",
+      "$description": "Kısa haber: açık pencerenin de üstünde"
     },
     "tooltip": {
-      "$value": "{ref.layer.1300}"
+      "$value": "{ref.layer.1300}",
+      "$description": "Açıklama balonu"
     },
     "skip-link": {
-      "$value": "{ref.layer.1400}"
+      "$value": "{ref.layer.1400}",
+      "$description": "İçeriğe atla bağlantısı: her şeyin üstünde"
     }
   },
   "tilt": {
@@ -99,49 +102,60 @@
       "$description": "Kelime sesi. Ölçünün başlangıcı"
     },
     "city-done": {
-      "$value": "{ref.loudness.minus-15}"
+      "$value": "{ref.loudness.minus-15}",
+      "$description": "Şehir bitti"
     },
     "task-done": {
-      "$value": "{ref.loudness.minus-18}"
+      "$value": "{ref.loudness.minus-18}",
+      "$description": "Görev bitti"
     },
     "music": {
       "$value": "{ref.loudness.minus-20}",
       "$description": "Kelime çalarken 12 dB iner"
     },
     "correct": {
-      "$value": "{ref.loudness.minus-22}"
+      "$value": "{ref.loudness.minus-22}",
+      "$description": "Doğru cevap"
     },
     "not-yet": {
-      "$value": "{ref.loudness.minus-28}"
+      "$value": "{ref.loudness.minus-28}",
+      "$description": "\"Henüz değil\""
     },
     "button": {
-      "$value": "{ref.loudness.minus-30}"
+      "$value": "{ref.loudness.minus-30}",
+      "$description": "Buton basışı"
     },
     "tap": {
-      "$value": "{ref.loudness.minus-38}"
+      "$value": "{ref.loudness.minus-38}",
+      "$description": "Küçük dokunuş"
     }
   },
   "haptic": {
     "$type": "string",
     "$description": "Titreşim türü. Varsayılan kapalıdır.",
     "tap": {
-      "$value": "selection"
+      "$value": "selection",
+      "$description": "Küçük bir seçimde"
     },
     "press": {
-      "$value": "impact-light"
+      "$value": "impact-light",
+      "$description": "Ana butona basınca"
     },
     "correct": {
-      "$value": "notification-success"
+      "$value": "notification-success",
+      "$description": "Doğru cevapta"
     },
     "not-yet": {
       "$value": "impact-light",
       "$description": "Uyarı titreşimi değil: yanlış cevap cezalandırılmaz"
     },
     "stamp": {
-      "$value": "impact-heavy"
+      "$value": "impact-heavy",
+      "$description": "Damga basılınca"
     },
     "celebrate": {
-      "$value": "notification-success"
+      "$value": "notification-success",
+      "$description": "Görev ya da şehir bitince"
     }
   }
 }

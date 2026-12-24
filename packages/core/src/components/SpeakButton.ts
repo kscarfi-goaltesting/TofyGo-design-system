@@ -1,6 +1,6 @@
-import type { Store } from '../logic/machine.ts';
 import type { SpeechPhase } from '../logic/speech.ts';
 import type { CommonProps } from './shared.ts';
+import type { SoundLevel } from './Waveform.ts';
 
 export const speakButtonSizes = ['lg', 'xl'] as const;
 export type SpeakButtonSize = (typeof speakButtonSizes)[number];
@@ -17,9 +17,13 @@ export interface SpeakButtonProps extends CommonProps {
   /** İkinci dokunuş: söz bitti. */
   onStop: () => void;
   /** Sesin yüksekliği, 0 ile 1 arası. Halka bununla büyür. `useSpeech().level` de verilebilir. */
-  level?: number | Pick<Store<number>, 'get' | 'subscribe'> | undefined;
+  level?: SoundLevel | undefined;
   /** İzin yokken ya da cihaz dinleyemezken görünen öbür yol. */
   onSkip?: (() => void) | undefined;
+  /** Kaydın saklanıp saklanmadığını ebeveyne söyleyen cümle. Doğrusunu uygulama bilir; verilmezse hiçbir şey yazılmaz. */
+  privacyNote?: string | undefined;
+  /** Boy. Aynı ad bütün bileşenlerde aynı basamaktır. */
   size?: SpeakButtonSize | undefined;
+  /** Şimdilik kullanılamaz. Nedeni yakınında yazılır. */
   disabled?: boolean | undefined;
 }

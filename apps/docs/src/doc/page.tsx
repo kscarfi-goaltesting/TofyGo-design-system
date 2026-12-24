@@ -1,3 +1,5 @@
+import bytes from '../../../../docs/boyutlar.json';
+import { repository } from '../../../../docs/yayin.json';
 import { Suspense, use } from 'react';
 import type { SurfaceTone } from '@tofygo/core';
 import { ArrowRightIcon, CheckCircleIcon, CloseCircleIcon } from '@tofygo/icons';
@@ -9,9 +11,13 @@ import { kebab, useComponentData, type ComponentData } from './data.ts';
 import { DocLink, Hero, Page, Section } from './layout.tsx';
 import { MotionLab } from './motion.tsx';
 import { Playground } from './playground.tsx';
-import { Stage } from './stage.tsx';
-import { Live, readStories, type LiveStory } from './story.tsx';
-import { plainCode, PropTables, TokenTable } from './tables.tsx';
+import { useDocGlobals } from './scope.tsx';
+import { ScreenPage } from './screen.tsx';
+import { PhoneRule, Stage } from './stage.tsx';
+import { Live, phoneStory, readStories, type LiveStory } from './story.tsx';
+import { sizeTable } from './sizes.ts';
+import { StateStrip } from './state-row.tsx';
+import { plainCode, PropTables, SizesTable, TokenList } from './tables.tsx';
 
 /** Her grubun bir rengi var: sayfa açılınca nerede olduğunuz renginden anlaşılır. */
 export const groupTones: Record<string, SurfaceTone> = {
@@ -25,21 +31,37 @@ export const groupTones: Record<string, SurfaceTone> = {
   'Ses ve konuşma': 'coral',
   Oyun: 'mint',
   Yolculuk: 'night',
-  Tofy: 'morning',
+  Tofy: 'lilac',
   Durum: 'paper',
   Rapor: 'sun',
 };
 export const audienceNames = { child: 'Çocuk', adult: 'Yetişkin' } as const;
-const sourceUrl = 'https://github.com/kscarfi-goaltesting/TofyGo-design-system/tree/main/packages';
+const sourceUrl = `${repository}/tree/main/packages`;
+
+/** Kendiliğinden kurulan sayfa: örnek ekranın kendi düzeni vardır, kalanı bileşendir. */
+export function AutoPage() {
+  const { csfFile } = useOf('meta') as unknown as { csfFile: { meta: { parameters?: { screen?: string } } } };
+  return csfFile.meta.parameters?.screen ? <ScreenPage name={csfFile.meta.parameters.screen} /> : <ComponentPage />;
+}
 
 /** Her bileşenin belgesi: görev dosyasının 13. bölümündeki on bir parça, o sırayla. */
-export function ComponentPage() {
+function ComponentPage() {
   const { csfFile } = useOf('meta') as unknown as { csfFile: { meta: { title: string }; moduleExports: object } };
   const name = csfFile.meta.title.split('/').at(-1)!;
   const order = use(DocsContext).componentStories().map((story) => story.id);
   return (
     <Suspense fallback={null}>
       <Loaded name={name} stories={readStories(csfFile, order)} />
+    </Suspense>
+  );
+}
+
+/** Yalnızca native'de bulunan bileşenin belgesi. Örnekleri telefon çerçevesinde açılır. */
+export function PhonePage({ name }: { name: string }) {
+  const stories = ['Default', 'Overview'].map((key) => phoneStory(kebab(name), key));
+  return (
+    <Suspense fallback={null}>
+      <Loaded name={name} stories={stories} />
     </Suspense>
   );
 }
@@ -54,7 +76,9 @@ function Component({ name, data, stories }: { name: string; data: ComponentData;
   const { doc, row, api, rules, example, tokens } = data;
   const web = row.web !== null;
   const native = row.native !== null;
-  const audience = row.audience.includes('child') ? 'child' : 'adult';
+  // Araç çubuğundaki kitle; bileşen o kitlede yoksa kendi kitlesi.
+  const asked = useDocGlobals().audience;
+  const audience = row.audience.includes(asked) ? asked : (row.audience[0] as 'child' | 'adult');
   const find = (key: string | undefined) => stories.find((story) => story.key === key) ?? stories[0]!;
   const primary = stories[0]!;
   const part = api.parts.find((entry) => entry.name === name) ?? api.parts[0]!;
@@ -62,8 +86,9 @@ function Component({ name, data, stories }: { name: string; data: ComponentData;
   const own = tokens.filter((token) => token.file === `component/${id}.json`);
   const read = new Set(api.vars);
   const shared = tokens.filter((token) => token.css && read.has(token.css) && !own.includes(token));
-  const platforms = { web, native };
   const audiences = row.audience as ('child' | 'adult')[];
+  const platforms = { web, native };
+  const sizes = sizeTable(name, id, part.props.find((prop) => prop.name === 'size'), tokens, audiences);
   return (
     <Page
       hero={
@@ -87,11 +112,12 @@ function Component({ name, data, stories }: { name: string; data: ComponentData;
                 </a>
               </li>
             )}
+            {name in bytes.components && <li>Web’de {bytes.components[name as keyof typeof bytes.components].toLocaleString('tr')} KB (gzip)</li>}
           </ul>
         </Hero>
       }
     >
-      <Section id="ornek" title="Canlı örnek" lead="Değiştirin, kenarından tutup daraltın, kodunu alın.">
+      <Section id="ornek" title="Canlı örnek" lead={web ? 'Değiştirin, kenarından tutup daraltın, kodunu alın.' : 'Yalnızca iOS ve Android’de vardır. Burada telefon genişliğinde deneyin.'}>
         <Playground {...platforms} story={primary} part={part} audience={audience} resizable label={`${name} canlı örneği`} />
       </Section>
 
@@ -119,30 +145,32 @@ function Component({ name, data, stories }: { name: string; data: ComponentData;
       </Section>
 
       <Section id="parcalar" title="Parçaları">
-        <Anatomy doc={doc.anatomy} story={find(doc.anatomy.story)} audience={audience} />
+        <Anatomy doc={doc.anatomy} story={find(doc.anatomy.story)} audience={audience} phone={!web} />
       </Section>
 
-      <Section id="cesitler" title="Çeşit, boy ve durumlar" lead="Hepsi canlıdır: üzerine gelin, basın, klavyeyle gezin.">
+      <Section id="cesitler" title="Çeşit, boy ve durumlar" lead={doc.accessibility.keyboard.length ? 'Hepsi canlıdır: üzerine gelin, basın, klavyeyle gezin.' : 'Hepsi canlıdır: temayı, dili ve yazı boyunu değiştirin.'}>
         <Stage {...platforms} story={find('Overview')} audience={audience} resizable label={`${name} çeşitleri`} />
+        {sizes && <SizesTable name={name} table={sizes} audience={audience} audiences={audiences} story={primary} />}
+        {web && <StateStrip name={name} part={part} stories={stories} audience={audience} />}
       </Section>
 
       <Section id="kurallar" title="Doğru ve yanlış">
-        <Rules doc={doc.rules} examples={rules} audience={audience} />
+        <Rules doc={doc.rules} examples={rules} audience={audience} small={primary.small} phone={web ? undefined : name} />
       </Section>
 
       <Section id="davranis" title="Nasıl davranır">
         <dl className="doc-behavior">
           {doc.behavior.map(({ topic, text }) => (
             <div key={topic}>
-              <dt>{topic}</dt>
+              <dt>{plainCode(topic)}</dt>
               <dd>{plainCode(text)}</dd>
             </div>
           ))}
         </dl>
       </Section>
 
-      <Section id="hareket" title="Hareket" lead={doc.motion.moments.length ? 'Yavaşlatın ve bakın: ağır kalkar, hızlı basar, iz bırakır.' : 'Bu bileşen kıpırdamaz.'}>
-        {doc.motion.moments.length > 0 && <MotionLab doc={doc.motion} story={find(doc.motion.story)} audience={audience} tokens={tokens} />}
+      <Section id="hareket" title="Hareket" lead={!doc.motion.moments.length ? 'Bu bileşen kıpırdamaz.' : web ? 'Yavaşlatın ve bakın: ağır kalkar, hızlı basar, iz bırakır.' : 'Ağır kalkar, hızlı basar, iz bırakır.'}>
+        {doc.motion.moments.length > 0 && <MotionLab component={id} native={native} doc={doc.motion} story={find(doc.motion.story)} audience={audience} tokens={tokens} phone={!web} />}
       </Section>
 
       <Section id="metin" title="Metin">
@@ -153,19 +181,14 @@ function Component({ name, data, stories }: { name: string; data: ComponentData;
         <Accessibility doc={doc.accessibility} />
       </Section>
 
-      <Section id="kod" title="Kod" lead="Kopyalayın, yapıştırın. İki platformda yalnızca paket adı değişir.">
+      <Section id="kod" title="Kod" lead={web && native ? 'Kopyalayın, yapıştırın. İki platformda yalnızca paket adı değişir.' : 'Kopyalayın, yapıştırın.'}>
         {example && <CodeTabs code={example} {...platforms} />}
       </Section>
 
       <Section id="proplar" title="Prop ve token tablosu" lead="Koddan okunur, elle yazılmaz.">
         <PropTables api={api} />
-        {own.length > 0 && <TokenTable title={`${name} token'ları`} tokens={own} />}
-        {shared.length > 0 && (
-          <details className="doc-more">
-            <summary>Kullandığı ortak token'lar ({shared.length})</summary>
-            <TokenTable title="Ortak token'lar" tokens={shared} />
-          </details>
-        )}
+        {own.length > 0 && <TokenList open title={`${name} token’ları`} tokens={own} />}
+        {shared.length > 0 && <TokenList title="Kullandığı ortak token’lar" tokens={shared} />}
       </Section>
 
       {doc.related.length > 0 && (
@@ -183,18 +206,24 @@ function Component({ name, data, stories }: { name: string; data: ComponentData;
   );
 }
 
-export function Rules({ doc, examples, audience }: { doc: ComponentData['doc']['rules']; examples: ComponentData['rules']; audience: 'child' | 'adult' }) {
+/** Farkı satırın sonunda olan çizim dar ekranda sonundan başlar. */
+const toEnd = (stage: HTMLElement | null) => {
+  if (stage) stage.scrollLeft = stage.scrollWidth;
+};
+
+/** `small`: bileşen kendi genişliğinde, ortada durur; öbürleri sahneyi doldurur. `phone`: yalnızca native'de bulunan bileşenin adı. Çizimleri native önizlemeden gelir. */
+export function Rules({ doc, examples, audience, small, phone }: { doc: ComponentData['doc']['rules']; examples: ComponentData['rules']; audience: 'child' | 'adult'; small?: boolean; phone?: string | undefined }) {
   return (
     <div className="doc-rules">
       {doc.map((rule) => {
         const example = examples[rule.id];
         return (
-          <article key={rule.id} className="doc-rule">
+          <article key={rule.id} className="doc-rule" data-wide={rule.wide}>
             {(['do', 'dont'] as const).map((side) => (
               <figure key={side} className="doc-rule__side" data-side={side}>
-                <div className="doc-rule__stage">
-                  <Live audience={audience}>{example?.[side]}</Live>
-                </div>
+                <div className="doc-rule__stage" ref={rule.wide === 'end' ? toEnd : undefined}>{phone ? <PhoneRule component={phone} rule={rule.id} side={side} audience={rule.audience ?? audience} /> : <Live audience={rule.audience ?? audience} center={small && !rule.wide}>
+                      {example?.[side]}
+                    </Live>}</div>
                 <figcaption className="doc-rule__text">
                   <strong className="doc-rule__word">
                     <Icon icon={side === 'do' ? CheckCircleIcon : CloseCircleIcon} />
@@ -224,7 +253,7 @@ function Writing({ doc }: { doc: ComponentData['doc']['writing'] }) {
       </ul>
       <ul className="doc-words">
         {doc.examples.map((example) => (
-          <li key={example.good}>
+          <li key={`${example.good}, ${example.bad}`}>
             <span className="doc-tag">{audienceNames[example.audience]}</span>
             <span className="doc-words__good" lang="en">
               <Icon icon={CheckCircleIcon} tone="correct" label="Yazılır" /> {example.good}

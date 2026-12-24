@@ -1,0 +1,56 @@
+{
+  "$description": "FlashCard",
+  "flash-card": {
+    "height": {
+      "$type": "dimension",
+      "$value": {
+        "value": 400,
+        "unit": "px"
+      }
+    },
+    "max-width": {
+      "$type": "dimension",
+      "$value": {
+        "value": 400,
+        "unit": "px"
+      }
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{space.lg}"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.card}"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Kelime ile dinle butonu arası"
+    },
+    "back-type": {
+      "$type": "typography",
+      "$value": "{type.number}"
+    },
+    "front": {
+      "fill": {
+        "$type": "color",
+        "$value": "{tone.sun.surface}"
+      },
+      "paw": {
+        "$type": "color",
+        "$value": "{tone.sun.paw}"
+      }
+    },
+    "back": {
+      "fill": {
+        "$type": "color",
+        "$value": "{tone.lilac.surface}"
+      },
+      "paw": {
+        "$type": "color",
+        "$value": "{tone.lilac.paw}"
+      }
+    }
+  }
+}

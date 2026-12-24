@@ -1,0 +1,45 @@
+{
+  "$description": "MatchPair",
+  "match-pair": {
+    "height": {
+      "$type": "dimension",
+      "$value": {
+        "value": 96,
+        "unit": "px"
+      }
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{inner.sm}"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.control.lg}"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}"
+    },
+    "column-gap": {
+      "$type": "dimension",
+      "$value": "{space.md}",
+      "$description": "Sütunlar arası"
+    },
+    "max-width": {
+      "$type": "dimension",
+      "$value": "{size.content.narrow}"
+    },
+    "section-gap": {
+      "$type": "dimension",
+      "$value": "{space.md}"
+    },
+    "message": {
+      "$type": "typography",
+      "$value": "{type.body-strong}"
+    },
+    "text": {
+      "$type": "color",
+      "$value": "{text.default}"
+    }
+  }
+}

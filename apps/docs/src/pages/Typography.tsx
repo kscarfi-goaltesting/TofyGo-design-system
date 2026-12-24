@@ -4,6 +4,7 @@ import { useTokenMeta } from '../doc/data.ts';
 import { List, PageRules, Table } from '../doc/kit.tsx';
 import { Hero, Page, Section } from '../doc/layout.tsx';
 import { Live } from '../doc/story.tsx';
+import { plainCode } from '../doc/tables.tsx';
 
 const specimens = [
   { id: 'type.display', sample: 'We were here!', use: 'Ekran başlığı', wide: true },
@@ -123,7 +124,7 @@ export function TypographyPage() {
             </Live>
           ))}
         </div>
-        <p>Bütün yazı boyları `rem` ile verilir. Araç çubuğundaki “Yazı boyu” bu denemeyi her sayfada yapar.</p>
+        <p>{plainCode('Bütün yazı boyları `rem` ile verilir. Araç çubuğundaki “Yazı boyu” bu denemeyi her sayfada yapar.')}</p>
       </Section>
 
       <Section id="dogru-yanlis" title="Doğru ve yanlış">
@@ -141,11 +142,13 @@ export function TypographyPage() {
               dont: 'Uzun yazı üç noktayla kesiliyor.',
               why: 'Kesilen yerde çoğu kez cümlenin anlamı durur.',
               good: (
+                // token-dışı: yazıyı alt satıra indiren örnek kap
                 <div style={{ maxInlineSize: '14rem' }}>
                   <Text>Your stamp for Istanbul is on the first page.</Text>
                 </div>
               ),
               bad: (
+                // token-dışı: yazıyı alt satıra indiren örnek kap
                 <div style={{ maxInlineSize: '14rem' }}>
                   <p className="doc-bad-cut">Your stamp for Istanbul is on the first page.</p>
                 </div>

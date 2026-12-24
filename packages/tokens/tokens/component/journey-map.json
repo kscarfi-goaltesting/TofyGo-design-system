@@ -1,0 +1,40 @@
+{
+  "$description": "JourneyMap: şehirler arası yol",
+  "journey-map": {
+    "max-width": {
+      "$type": "dimension",
+      "$description": "Aşağı inen yol en çok bu kadar genişler",
+      "$value": {
+        "value": 360,
+        "unit": "px"
+      }
+    },
+    "column": {
+      "$type": "dimension",
+      "$description": "Geniş kapta bir durağın payı en çok bu kadardır; damga bunun yedide dördüdür",
+      "$value": {
+        "value": 280,
+        "unit": "px"
+      }
+    },
+    "text-gap": {
+      "$type": "dimension",
+      "$value": "{space.xs}"
+    },
+    "walked": {
+      "$type": "color",
+      "$description": "Yürünen yolun izleri",
+      "$value": "{text.default}"
+    },
+    "here": {
+      "$type": "color",
+      "$description": "Çocuğun bulunduğu yer",
+      "$value": "{text.default}"
+    },
+    "place": {
+      "$type": "color",
+      "$description": "Şehri henüz çizilmemiş durak",
+      "$value": "{tone.passport.paw}"
+    }
+  }
+}

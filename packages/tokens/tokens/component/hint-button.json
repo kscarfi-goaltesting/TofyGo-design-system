@@ -1,0 +1,28 @@
+{
+  "$description": "HintButton: ipucu ve onu söyleyen Tofy",
+  "hint-button": {
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Buton ile ipucunun arası"
+    },
+    "trim": {
+      "inline": {
+        "$type": "dimension",
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        },
+        "$description": "Tofy karesinin yandaki saydam payı. Balon Tofy'nin 16 px yanında kalır"
+      },
+      "block": {
+        "$type": "dimension",
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        },
+        "$description": "Tofy karesinin üst ve alt saydam payı"
+      }
+    }
+  }
+}

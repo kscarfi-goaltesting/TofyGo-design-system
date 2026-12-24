@@ -1,0 +1,27 @@
+{
+  "$description": "ProgressBar: süren bir işin çubuğu. Kalınlık ve renk progress.json içindedir",
+  "progress-bar": {
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.xs}"
+    },
+    "space": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Ad ile sayının arası"
+    },
+    "wait-width": {
+      "$type": "number",
+      "$value": 0.4,
+      "$description": "Süresi bilinmeyen işte gidip gelen parçanın payı"
+    },
+    "label": {
+      "$type": "typography",
+      "$value": "{type.label}"
+    },
+    "value": {
+      "$type": "typography",
+      "$value": "{type.helper-strong}"
+    }
+  }
+}

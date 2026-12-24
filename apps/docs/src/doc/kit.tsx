@@ -63,7 +63,7 @@ export function Table({ title, head, rows }: { title: string; head: string[]; ro
         <tbody>
           {rows.map((cells, index) => (
             <tr key={index}>
-              {cells.map((cell, column) => (column === 0 ? <th key={column} scope="row">{cell}</th> : <td key={column}>{cell}</td>))}
+              {cells.map((cell, column) => (column === 0 ? <th key={column} scope="row">{cell}</th> : <td key={column} data-label={head[column]}>{cell}</td>))}
             </tr>
           ))}
         </tbody>

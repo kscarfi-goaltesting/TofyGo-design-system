@@ -128,6 +128,16 @@ export declare const neighbourSources: Readonly<
   >
 >
 
+export declare const poseSources: Readonly<
+  Record<
+    | 'passport'
+    | 'suitcase'
+    | 'map'
+    | 'waiting',
+    NativeImage
+  >
+>
+
 export declare const patternSources: Readonly<
   Record<
     | 'day'

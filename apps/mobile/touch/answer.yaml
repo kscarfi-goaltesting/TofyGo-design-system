@@ -1,0 +1,21 @@
+# İlk yanlışta doğru şık açılmaz: "yeniden dinle" gelir, denenmiş şık kapanır, sonra doğru şık bulunur.
+appId: com.tofygo.designsystem
+name: Soru, yeniden dinle, doğru şık
+---
+- runFlow:
+    file: common/open.yaml
+    env:
+      STORY: answer-group--with-feedback
+      FIRST: a dog.*
+- tapOn: a dog.*
+- assertVisible: Not yet. Listen once more.
+- assertNotVisible: This one
+- takeScreenshot: soru-1-henuz-degil
+- tapOn: Listen
+- assertNotVisible: Not yet. Listen once more.
+- assertVisible: .*Tried
+- takeScreenshot: soru-2-yeniden
+- tapOn: a cat.*
+- assertVisible: Yes! That’s the one.
+- assertVisible: Next
+- takeScreenshot: soru-3-dogru

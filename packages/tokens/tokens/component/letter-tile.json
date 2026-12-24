@@ -1,0 +1,133 @@
+{
+  "$description": "LetterTile ve SpellRow içindeki harf",
+  "letter-tile": {
+    "width": {
+      "lg": {
+        "$type": "dimension",
+        "$value": "{size.touch}"
+      },
+      "xl": {
+        "$type": "dimension",
+        "$value": "{size.control.lg}"
+      }
+    },
+    "height": {
+      "lg": {
+        "$type": "dimension",
+        "$value": "{size.control.lg}"
+      },
+      "xl": {
+        "$type": "dimension",
+        "$value": "{size.control.xl}"
+      }
+    },
+    "radius": {
+      "lg": {
+        "$type": "dimension",
+        "$value": "{radius.control.sm}"
+      },
+      "xl": {
+        "$type": "dimension",
+        "$value": "{radius.control.md}"
+      }
+    },
+    "type": {
+      "lg": {
+        "$type": "typography",
+        "$value": "{type.number}"
+      },
+      "xl": {
+        "$type": "typography",
+        "$value": "{type.word}"
+      }
+    },
+    "fill": {
+      "default": {
+        "$type": "color",
+        "$value": "{surface.default}"
+      },
+      "pressed": {
+        "$type": "color",
+        "$value": "{fill.neutral.default}"
+      },
+      "correct": {
+        "$type": "color",
+        "$value": "{fill.correct.subtle}"
+      },
+      "not-yet": {
+        "$type": "color",
+        "$value": "{fill.not-yet.subtle}"
+      },
+      "disabled": {
+        "$type": "color",
+        "$value": "{fill.disabled}"
+      }
+    },
+    "text": {
+      "default": {
+        "$type": "color",
+        "$value": "{text.default}"
+      },
+      "disabled": {
+        "$type": "color",
+        "$value": "{text.disabled}"
+      }
+    },
+    "border": {
+      "default": {
+        "$type": "color",
+        "$value": "{border.control}"
+      },
+      "correct": {
+        "$type": "color",
+        "$value": "{border.correct}"
+      },
+      "not-yet": {
+        "$type": "color",
+        "$value": "{border.not-yet}"
+      },
+      "disabled": {
+        "$type": "color",
+        "$value": "{border.disabled}"
+      }
+    },
+    "well": {
+      "line": {
+        "$type": "dimension",
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        },
+        "$description": "Kelimedeki boş yerin yazı çizgisi"
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": {
+          "value": 4,
+          "unit": "px"
+        }
+      },
+      "line-inset": {
+        "$type": "dimension",
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        }
+      },
+      "ink": {
+        "$type": "color",
+        "$value": "{border.control}"
+      },
+      "fill": {
+        "$type": "color",
+        "$value": "{fill.secondary.default}",
+        "$description": "Harfin tepside bıraktığı boşluk ve kelimedeki boş yer"
+      },
+      "next": {
+        "$type": "color",
+        "$value": "{border.selected}",
+        "$description": "Sıradaki harfin düşeceği yerin çizgisi"
+      }
+    }
+  }
+}

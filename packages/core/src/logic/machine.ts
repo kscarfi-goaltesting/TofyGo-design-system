@@ -62,13 +62,18 @@ export function runMachine<S, E>(spec: MachineSpec<S, E>, events: readonly E[], 
 export function useMachine<S, E>(
   spec: MachineSpec<S, E> | (() => MachineSpec<S, E>),
   onChange?: (next: S, previous: S, event: E) => void,
+  /** Değişince makine başlangıç durumundan yeniden kurulur. */
+  resetKey?: string | number,
 ): readonly [S, (event: E) => void] {
-  const [held] = useState(() => {
+  const build = () => {
     const first = typeof spec === 'function' ? spec() : spec;
-    return { first, store: createStore(first.initial) };
-  });
-  const { store } = held;
-  const current = typeof spec === 'function' ? held.first : spec;
+    return { first, store: createStore(first.initial), resetKey };
+  };
+  const [held, setHeld] = useState(build);
+  let now = held;
+  if (!Object.is(held.resetKey, resetKey)) setHeld((now = build()));
+  const { store } = now;
+  const current = typeof spec === 'function' ? now.first : spec;
   const latest = useLatest({ spec: current, onChange });
   const send = useCallback(
     (event: E) => {

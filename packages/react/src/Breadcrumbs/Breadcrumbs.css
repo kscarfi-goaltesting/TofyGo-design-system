@@ -1,0 +1,103 @@
+/* Dar kapta yalnızca bir üst sayfa görünür, başında geri oku vardır. Genişte yolun tamamı. */
+.tg-breadcrumbs {
+  --_height: var(--tg-breadcrumbs-height-md);
+  --_type: var(--tg-breadcrumbs-type-md);
+  --_current: var(--tg-breadcrumbs-current-md);
+}
+
+.tg-breadcrumbs:where([data-size='sm']) {
+  --_height: var(--tg-breadcrumbs-height-sm);
+  --_type: var(--tg-breadcrumbs-type-sm);
+  --_current: var(--tg-breadcrumbs-current-sm);
+}
+
+/* Yazı sayfanın kenarıyla hizalıdır; basılı ton dışarı taşar. */
+.tg-breadcrumbs__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 0;
+  margin-inline: calc(-1 * var(--tg-breadcrumbs-padding));
+  padding: 0;
+  list-style: none;
+  font: var(--_type);
+}
+
+.tg-breadcrumbs__item {
+  display: none;
+  align-items: center;
+  max-inline-size: 100%;
+  min-block-size: var(--_height);
+}
+
+.tg-breadcrumbs__item:where(:nth-last-child(2), :only-child) {
+  display: flex;
+}
+
+.tg-breadcrumbs__item:where([aria-current]) {
+  color: var(--tg-breadcrumbs-text-current);
+  font: var(--_current);
+}
+
+.tg-breadcrumbs__page {
+  display: inline-flex;
+  gap: var(--tg-breadcrumbs-gap);
+  align-items: center;
+  min-inline-size: 0;
+  min-block-size: var(--_height);
+  margin: 0;
+  padding: 0 var(--tg-breadcrumbs-padding);
+  border: 0;
+  border-radius: var(--_radius);
+  background: none;
+  color: var(--tg-breadcrumbs-text-link);
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+  transform: none;
+  --_radius: var(--tg-breadcrumbs-radius);
+  --_pressed: var(--tg-breadcrumbs-pressed);
+}
+
+.tg-breadcrumbs__label {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Bağlantı olmayan yazı bağlantıyla aynı hizadadır. */
+.tg-breadcrumbs__item > .tg-breadcrumbs__label {
+  padding-inline: var(--tg-breadcrumbs-padding);
+}
+
+.tg-breadcrumbs__page > .tg-breadcrumbs__label {
+  text-decoration: underline;
+  text-decoration-thickness: var(--_underline);
+  text-underline-offset: var(--tg-link-underline-offset);
+  --_underline: var(--tg-link-underline-default);
+}
+
+.tg-breadcrumbs__back {
+  display: flex;
+  flex: none;
+}
+
+.tg-breadcrumbs__arrow {
+  display: none;
+  flex: none;
+  color: var(--tg-breadcrumbs-arrow);
+  --tg-size-icon-sm: var(--tg-breadcrumbs-arrow-size);
+}
+
+@container (min-width: tg(breakpoint.md)) {
+  .tg-breadcrumbs__item {
+    display: flex;
+  }
+
+  .tg-breadcrumbs__back {
+    display: none;
+  }
+
+  .tg-breadcrumbs__arrow {
+    display: flex;
+  }
+}

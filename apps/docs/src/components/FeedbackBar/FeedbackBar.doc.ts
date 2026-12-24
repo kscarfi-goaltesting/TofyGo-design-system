@@ -1,0 +1,64 @@
+import type { ComponentDoc } from '../../doc.ts';
+
+export default {
+  summary: 'Cevaptan sonra alttan gelen çubuk: sonucu söyler ve sıradaki işi gösterir.',
+  when: ['Çocuk bir soruyu cevaplayınca, her seferinde.', 'İpucu ya da cevap gösterilecekse.'],
+  whenNot: [
+    { text: 'Görev ya da şehir bittiyse', use: 'Celebration' },
+    { text: 'Kısa bir haber verilecekse', use: 'Toast' },
+    { text: 'Bağlantı koptuysa', use: 'OfflineState' },
+  ],
+  anatomy: {
+    story: 'NotYet',
+    args: { message: 'Listen to the first sound.' },
+    parts: [
+      { name: 'Tofy', selector: '.tg-feedback-bar__tofy', text: 'Cevaptan önce görünmez. Başı çubuğun üst kenarından taşar, böylece büyür ama çubuğu büyütmez.' },
+      { name: 'Sonuç', selector: '.tg-feedback-bar__title', text: 'Bir ikon ve bir cümle. Zemin beyaz kalır, renk ikondadır.' },
+      { name: 'Açıklama', selector: '.tg-feedback-bar__message', text: 'İsteğe bağlı. İpucu burada yazar.' },
+      { name: 'Ana buton', selector: '.tg-feedback-bar__action', text: 'İlk andan çalışır. Odak kendiliğinden buraya gelir.' },
+    ],
+  },
+  rules: [
+    { id: 'say-next-step', do: '"Not yet. Listen once more." ve Listen.', dont: '"Wrong!" ve yalnızca Next.', why: 'Suçlayan söz çocuğu durdurur. Sıradaki iş yazınca yeniden dener.' },
+    { id: 'quiet-hint', do: 'İpucu kısa ve cevabı söylemiyor.', dont: 'İpucu cevabın kendisi.', why: 'İpucu bir kapı açar, içeriyi göstermez. Çocuk kendisi bulunca öğrenir.' },
+    { id: 'one-praise', do: 'Sade bir "Yes!".', dont: 'Her doğruda büyük övgü.', why: 'Büyük söz yirmi soruda değerini yitirir. Kutlama görev sonuna saklanır.' },
+  ],
+  behavior: [
+    { topic: 'Sıra', text: 'Önce şıkkın rengi, sonra işareti, sonra bu çubuk, en son Tofy. Hiçbiri çocuğu bekletmez.' },
+    { topic: 'Dokununca', text: 'Ekrana dokunmak süren hareketi son hâline getirir. Sonraki soruya yalnızca buton geçirir.' },
+    { topic: 'Dar kap', text: 'Buton sözün altına iner ve satırı doldurur. Geniş kapta sağda durur.' },
+    { topic: 'Yatay telefon', text: 'Ekran 600 pikselden alçaksa çubuk tek satıra iner ve incelir. Basılan şık çubuğun üstünde görünür kalır.' },
+    { topic: 'Örtmemek', text: 'Web’de çubuk kayan kaba kendi boyu kadar pay bırakır. Native’de içerik kısalır, `SafeAreaScreen` basılan yeri görünür tutar.' },
+    { topic: 'Büyük yazı', text: 'Web’de çubuk ekranın yarısını geçerse yapışmaz, sayfanın sonunda durur ve ekran ona kayar.' },
+    { topic: 'Aynı sonuç', text: 'Art arda iki "henüz değil" gelirse `playKey` değiştirilir. Çubuk ve ses baştan başlar.' },
+    { topic: 'Kapanınca', text: 'Aşağı iner. Odak, geldiği şıkka döner.' },
+    { topic: 'Uzun metin', text: 'Söz alt satıra iner ve çubuk uzar. İçerik onun kadar yukarı çıkar.' },
+    { topic: 'Boş hâl', text: '`kind={null}` iken çubuk çizilmez ve yer kaplamaz.' },
+    { topic: 'Hata hâli', text: 'Yanlış cevabın dili budur: “Not yet. Listen once more.” ve bir iş. Suçlayan söz yoktur.' },
+  ],
+  motion: {
+    story: 'Correct',
+    moments: [
+      { when: 'Gelirken', what: 'Çubuk alttan kayar.', tokens: ['delay.answer', 'motion.slide', 'motion.fade'] },
+      { when: 'Çubuk durunca', what: 'Tofy başını sallar ya da patisini uzatır. Bir kez.', tokens: ['budget.correct', 'budget.not-yet'] },
+      { when: 'Kapanırken', what: 'Belirdiğinden hızlı çekilir.', tokens: ['motion.close'] },
+      { when: 'Azaltılmış harekette', what: 'Çubuk kaymadan belirir, Tofy tek karede durur.', tokens: ['motion.reduced'] },
+    ],
+  },
+  writing: {
+    rules: ['Hazır cümleler yeter. Değiştirirsen en çok sekiz kelime.', '"Wrong", "fail" ve "lost" yazılmaz.', 'Ünlem yalnızca doğruda ve bir tanedir.'],
+    examples: [
+      { audience: 'child', good: 'Not yet. Listen once more.', bad: 'Wrong answer! Try harder.' },
+      { audience: 'child', good: 'Yes! That’s the one.', bad: 'Perfect! You are a genius!!!' },
+    ],
+  },
+  accessibility: {
+    keyboard: [
+      { keys: 'Enter, Boşluk', does: 'Odak butonda olduğu için sıradaki işi başlatır.' },
+      { keys: 'Shift + Tab', does: 'Şıklara geri döner.' },
+    ],
+    says: ['Not yet. Listen once more.', 'Listen, button'],
+    notes: ['Sonuç bir kez duyurulur. Duyuru söylendikten sonra silinir, gezinirken aynı cümle ikinci kez okunmaz.', 'Şıkta basılı tutulan Enter çubuğun butonuna basmaz.', 'Tofy süstür, okuyucu atlar. Söylediği her şey yazıda da vardır.', 'Sesin karşılığı ekranda hep görünür.'],
+  },
+  related: ['AnswerGroup', 'HintButton', 'Celebration', 'TofyStage'],
+} satisfies ComponentDoc;

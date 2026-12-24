@@ -1,0 +1,65 @@
+import { act, fireEvent, userEvent } from '@testing-library/react-native';
+import { FlatList, Text } from 'react-native';
+import { render } from '../../test/render.tsx';
+import { Carousel } from './Carousel.tsx';
+
+const items = ['Istanbul', 'London', 'Tokyo', 'Cairo'].map((city) => ({ id: city, label: city, content: <Text>{city}</Text> }));
+const hidden = { includeHiddenElements: true };
+const measure = { nativeEvent: { layout: { x: 0, y: 0, width: 340, height: 200 } } };
+
+describe('Carousel', () => {
+  beforeEach(() => jest.useFakeTimers());
+  afterEach(() => jest.useRealTimers());
+
+  it('butonlar tek kart geçirir, sonda durur', async () => {
+    const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
+    const onChange = jest.fn();
+    const { getByRole, getByTestId } = await render(<Carousel testID="cities" label="Cities" items={items} defaultValue={2} onChange={onChange} />);
+    await fireEvent(getByTestId('cities').children[0] as never, 'layout', measure);
+    await user.press(getByRole('button', { name: 'Next' }));
+    expect(onChange).toHaveBeenCalledWith(3);
+    expect(getByRole('button', { name: 'Next' })).toBeDisabled();
+    await user.press(getByRole('button', { name: 'Previous' }));
+    expect(onChange).toHaveBeenLastCalledWith(2);
+  });
+
+  it('öndeki kart okunur, öbürleri gizlidir; kaydırma durunca bildirilir', async () => {
+    const onChange = jest.fn();
+    const { getByTestId, getByText, queryByText } = await render(<Carousel testID="cities" label="Cities" items={items} onChange={onChange} />);
+    await fireEvent(getByTestId('cities').children[0] as never, 'layout', measure);
+    expect(getByText('Istanbul')).toBeTruthy();
+    expect(queryByText('London')).toBeNull();
+    await fireEvent.scroll(getByText('London', hidden), { nativeEvent: { contentOffset: { x: 316, y: 0 }, contentSize: { width: 1300, height: 200 }, layoutMeasurement: { width: 340, height: 200 } } });
+    expect(onChange).not.toHaveBeenCalled();
+    await act(async () => jest.advanceTimersByTime(200));
+    expect(onChange).toHaveBeenCalledWith(1);
+    expect(getByText('London')).toBeTruthy();
+  });
+
+  it('liste kartlarıyla doğar ve seçili kartta açılır; kartlar büyüyünce kart yeniden yerine konur', async () => {
+    const scroll = jest.spyOn(FlatList.prototype, 'scrollToOffset');
+    const { getByTestId } = await render(<Carousel testID="cities" label="Cities" items={items} defaultValue={3} />);
+    const box = () => getByTestId('cities').children[0] as { children: unknown[] };
+    // Android boş listeye verilen kaydırma emrini yutar: genişlik ölçülmeden liste de yoktur.
+    expect(box().children).toHaveLength(0);
+    await fireEvent(box() as never, 'layout', measure);
+    const place = { offset: expect.any(Number), animated: false };
+    expect(scroll.mock.calls).toEqual([[place]]);
+    // Emir yerine varmadıysa kaydırma haberi gelmez. Kartlara yer açılınca bir daha, yine kaymadan konur.
+    await fireEvent(box().children[0] as never, 'contentSizeChange', 5000, 200);
+    expect(scroll.mock.calls).toEqual([[place], [place]]);
+    scroll.mockRestore();
+  });
+
+  it('geniş kapta sona kaydırılınca son karta gelinir', async () => {
+    const onChange = jest.fn();
+    const { getByTestId, getByText, getByRole } = await render(<Carousel testID="cities" label="Cities" items={items} onChange={onChange} />);
+    // 950 px'te iki kart sığar, kart 336 px'te bir gelir. Son durak üçüncü karttır ama kaydırma 378 px'te biter.
+    const layout = { x: 0, y: 0, width: 950, height: 200 };
+    await fireEvent(getByTestId('cities').children[0] as never, 'layout', { nativeEvent: { layout } });
+    await fireEvent.scroll(getByText('Cairo', hidden), { nativeEvent: { contentOffset: { x: 378, y: 0 }, contentSize: { width: 1328, height: 200 }, layoutMeasurement: { width: 950, height: 200 } } });
+    await act(async () => jest.advanceTimersByTime(200));
+    expect(onChange).toHaveBeenCalledWith(2);
+    expect(getByRole('button', { name: 'Next' })).toBeDisabled();
+  });
+});

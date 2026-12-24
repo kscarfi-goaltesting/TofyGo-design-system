@@ -1,0 +1,94 @@
+import type { AudioAdapterEvent, CreateAudio } from '@tofygo/core';
+import { userEvent } from 'vitest/browser';
+import { describe, expect, it, vi } from 'vitest';
+import { expectNoAxeProblems, render } from '../../test/render.tsx';
+import { WordCard } from './WordCard.tsx';
+
+/** Sesi test yönetir. */
+const fakeAudio = () => {
+  const play = vi.fn();
+  let emit: (event: AudioAdapterEvent) => void = () => {};
+  const createAudio: CreateAudio = (_source, send) => {
+    emit = send;
+    return { play, pause: vi.fn(), seek: vi.fn(), setRate: vi.fn(), dispose: vi.fn() };
+  };
+  return { createAudio, play, emit: (event: AudioAdapterEvent) => emit(event) };
+};
+
+describe('WordCard', () => {
+  it('basılmayan kart buton değildir, adı kelimedir', async () => {
+    const { container, getByRole } = await render(<WordCard text="umbrella" word="umbrella" />);
+    await expect.element(getByRole('article', { name: 'umbrella' })).toBeVisible();
+    expect(container.querySelector('button')).toBeNull();
+    await expectNoAxeProblems(container);
+  });
+
+  it('kartın her yerine basılır, klavye aynı işi yapar', async () => {
+    const onPress = vi.fn();
+    const { container, getByRole, onSound } = await render(<WordCard text="key" word="key" onPress={onPress} />);
+    const card = container.querySelector('.tg-word-card')!.getBoundingClientRect();
+    const button = getByRole('button', { name: 'key' });
+    expect(button.element().getBoundingClientRect().height).toBeCloseTo(card.height, 0);
+    await userEvent.click(button);
+    await userEvent.keyboard('{Enter}');
+    expect(onPress).toHaveBeenCalledTimes(2);
+    expect(onSound).toHaveBeenCalledWith('select');
+  });
+
+  it('durum yazıyla da görünür ve kartın adında okunur', async () => {
+    const { container, getByRole, update } = await render(<WordCard text="key" word="key" status="selected" onPress={() => {}} />);
+    await expect.element(getByRole('button', { name: 'key Picked', exact: true })).toBeVisible();
+    await update(<WordCard text="key" word="key" status="not-yet" onPress={() => {}} />);
+    expect(container.querySelector('.tg-face-badge')!.textContent).toBe('Not yet');
+    await update(<WordCard text="key" word="key" status="correct" onPress={() => {}} />);
+    expect(container.querySelector('.tg-face-badge')!.textContent).toBe('Yes');
+    await vi.waitFor(() => expectNoAxeProblems(container));
+  });
+
+  it('dinlemek kartı seçmez; ses sürerken çizim kalkar, bitince iner', async () => {
+    const onPress = vi.fn();
+    const audio = fakeAudio();
+    const { container, getByRole } = await render(<WordCard text="cat" word="hat" audio="hat.mp3" onPress={onPress} />, { createAudio: audio.createAudio });
+    const face = container.querySelector('.tg-word-face')!;
+    await userEvent.click(getByRole('button', { name: 'Listen: cat' }));
+    expect(audio.play).toHaveBeenCalledOnce();
+    audio.emit({ type: 'playing' });
+    await vi.waitFor(() => expect(face.hasAttribute('data-speaking')).toBe(true));
+    audio.emit({ type: 'ended' });
+    await vi.waitFor(() => expect(face.hasAttribute('data-speaking')).toBe(false));
+    expect(onPress).not.toHaveBeenCalled();
+    expect(container.querySelector('button button')).toBeNull();
+  });
+
+  it('ses gelmezse ne yapılacağını söyler', async () => {
+    const audio = fakeAudio();
+    const { getByRole, getByText } = await render(<WordCard text="hat" word="hat" audio="hat.mp3" />, { createAudio: audio.createAudio });
+    await userEvent.click(getByRole('button', { name: 'Listen: hat' }));
+    audio.emit({ type: 'error' });
+    await expect.element(getByText('No sound right now. Try again.')).toBeVisible();
+  });
+
+  it('uzun kelime kartı taşırmaz', async () => {
+    const { container } = await render(
+      <div style={{ width: 128 }}>
+        <WordCard text="extraordinarily" />
+      </div>,
+    );
+    const card = container.querySelector('.tg-word-card')!;
+    expect(card.scrollWidth).toBeLessThanOrEqual(128);
+  });
+
+  it('basılan kartta kelimeyi yalnızca buton söyler, kelime İngilizce okunur', async () => {
+    const { container, getByRole, update } = await render(<WordCard text="key" word="key" onPress={() => {}} />, { locale: 'tr' });
+    await expect.element(getByRole('button', { name: 'key', exact: true })).toBeVisible();
+    expect(getByRole('button').element().querySelector('[lang=en]')!.textContent).toBe('key');
+    // Kartın içindeki her yazı ya butonun adıdır ya da okuyucuya kapalıdır.
+    const heard = () => [...container.querySelectorAll('.tg-word-card *')].filter((node) => node.childNodes.length > 0 && node.firstChild!.nodeType === Node.TEXT_NODE && !node.closest('[aria-hidden], button'));
+    expect(heard()).toEqual([]);
+    await update(<WordCard text="key" word="key" status="correct" onPress={() => {}} />);
+    await expect.element(getByRole('button', { name: 'key Evet', exact: true })).toBeVisible();
+    expect(heard()).toEqual([]);
+    await update(<WordCard text="key" word="key" />);
+    expect(heard().map((node) => node.textContent)).toEqual(['key']);
+  });
+});

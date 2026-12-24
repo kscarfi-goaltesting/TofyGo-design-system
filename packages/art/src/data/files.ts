@@ -93,6 +93,13 @@ export const neighbourFiles = {
   'woman-with-bread': () => import('./neighbour/woman-with-bread.ts'),
 } as const
 
+export const poseFiles = {
+  passport: () => import('./pose/passport.ts'),
+  suitcase: () => import('./pose/suitcase.ts'),
+  map: () => import('./pose/map.ts'),
+  waiting: () => import('./pose/waiting.ts'),
+} as const
+
 export const patternFiles = {
   day: () => import('./pattern/day.ts'),
   night: () => import('./pattern/night.ts'),

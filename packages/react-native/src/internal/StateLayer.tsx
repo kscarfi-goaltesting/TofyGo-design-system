@@ -14,10 +14,12 @@ export interface StateLayerProps {
   boxLine?: number | undefined;
   /** Dokunuş hareketi yarıda kestiyse geçiş oynamaz. */
   settled?: boolean | undefined;
+  /** Eşleşen çiftin ikinci kartı biraz sonra basar. */
+  delay?: number | undefined;
 }
 
 /** Durum katmanı: seçili, doğru ya da henüz değil. Rengi ve kenarı öğenin üstüne `opacity` ile gelir. */
-export function StateLayer({ visible, fill, border = 'transparent', line = 0, radius, boxLine = 0, settled }: StateLayerProps) {
+export function StateLayer({ visible, fill, border = 'transparent', line = 0, radius, boxLine = 0, settled, delay }: StateLayerProps) {
   const t = useTokens();
   const edge = -boxLine;
   return (
@@ -25,7 +27,7 @@ export function StateLayer({ visible, fill, border = 'transparent', line = 0, ra
       style={[
         styles.layer,
         { top: edge, bottom: edge, left: edge, right: edge, borderWidth: line, borderColor: border, borderRadius: radius, backgroundColor: fill, opacity: visible ? t.opacity.pressed : t.opacity.hidden },
-        !settled && transition(t.motion.state, 'opacity'),
+        !settled && transition(t.motion.state, 'opacity', delay),
       ]}
     />
   );

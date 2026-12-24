@@ -1,0 +1,299 @@
+---
+description: "Sorunun ya da metnin büyük görseli ve altındaki tek cümle."
+icon: circle-question
+tone: passport
+keywords:
+  - "LearningImage"
+  - "Soru"
+  - "Çocuk"
+uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
+---
+
+# LearningImage
+
+| Grup | Platform | Kitle |
+| --- | --- | --- |
+| [Soru](grup-soru.md) | React ve React Native | Çocuk |
+
+## Canlı örnek
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/iframe.html?id=learning-image--default&viewMode=story&example=1" %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/native/iframe.html?id=learning-image--default&viewMode=story&example=1" %}
+
+{% endtab %}
+
+{% endtabs %}
+
+[Storybook'ta 6 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/learning-image--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+
+## Ne zaman kullanılır
+
+{% columns %}
+{% column width="50%" %}
+
+### Kullanın
+
+- Soru bir görsele bakılarak cevaplanacaksa.
+- Okunan metindeki bir şeyi göstermek kolaylaştırıyorsa.
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+### Başkasını seçin
+
+- Bir iş adım adım anlatılacaksa: [ProcessFrames](process-frames.md)
+- Tek kelime öğretiliyorsa: [WordCard](word-card.md)
+- Görselde bir şey aranacaksa: [HiddenObject](hidden-object.md)
+- Sayfanın süsü ise: [Image](image.md)
+
+{% endcolumn %}
+{% endcolumns %}
+
+## Yap ve yapma
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/learning-image/alt-keeps-answer-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/learning-image/alt-keeps-answer-yap.webp" alt="Yap: Anlatım ipucu veriyor, kelimeyi söylemiyor."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Anlatım ipucu veriyor, kelimeyi söylemiyor.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/learning-image/alt-keeps-answer-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/learning-image/alt-keeps-answer-yapma.webp" alt="Yapma: Anlatım cevabın kendisi."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Anlatım cevabın kendisi.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Okuyucu kullanan çocuk soruyu herkes gibi düşünerek çözer.
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/learning-image/one-sentence-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/learning-image/one-sentence-yap.webp" alt="Yap: Görselin altında tek cümle var."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Görselin altında tek cümle var.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/learning-image/one-sentence-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/learning-image/one-sentence-yapma.webp" alt="Yapma: Bir paragraf var."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Bir paragraf var.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Göz görsel ile yazı arasında gidip gelir. Uzun metin bu yolu koparır.
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/learning-image/one-picture-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/learning-image/one-picture-yap.webp" alt="Yap: Görsel tek başına."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Görsel tek başına.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/learning-image/one-picture-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/learning-image/one-picture-yapma.webp" alt="Yapma: Yanında Tofy bir yeri gösteriyor."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Yanında Tofy bir yeri gösteriyor.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Tofy derste bir şey öğretmez, çocuğun yanında durur. İşaret etmesi cevabı ele verir.
+
+## Parçaları
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/learning-image/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/learning-image/parcalar.webp" alt="LearningImage bileşeninin numaralı parçaları: 1 Görsel, 2 Cümle"></picture></figure>
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+1. **Görsel.** Köşesi 24 px. Yeri yüklenmeden önce ayrılır.
+2. **Cümle.** Görselin altında gerçek yazıdır. Resmin içine yazılmaz.
+
+{% endcolumn %}
+{% endcolumns %}
+
+## Davranış
+
+| Durum | Ne olur |
+| --- | --- |
+| **Boylar** | `md` en çok 280 px, `lg` en çok 560 px genişler. Dar kapta ikisi de kabı doldurur. |
+| **Kaynak** | Uygulamanın görseli `source` ile gelir. TofyGo çizimi için `word` ya da `scene` verilir. |
+| **Oran** | Verilmezse 4:3, sahnede 16:9. Kelime çizimi kırpılmaz, beyaz zeminde ortalanır. |
+| **Yüklenmezse** | Aynı yerde açık lila zemin ve anlatım yazar. Ekran kaymaz, soru cevaplanabilir kalır. |
+
+## Hareket
+
+| Ne zaman | Ne olur | Token'lar |
+| --- | --- | --- |
+| **Görsel yüklenince** | Ayrılan yerde belirir. Yerinden oynamaz. | `motion.fade` |
+
+## Metin
+
+- Cümle en fazla sekiz kelime.
+- Soruda görselin altına cümle yazılmaz, cevap oradan okunmasın.
+- Anlatım ne görüldüğünü söyler, sorulan kelimeyi söylemez.
+
+| Kime | Yazın | Yazmayın |
+| --- | --- | --- |
+| Çocuk | *The sun warms the air inside.* | *Figure 2: Greenhouse effect* |
+| Çocuk | *Ants live in rooms under the ground.* | *Click to enlarge the picture* |
+
+## Erişilebilirlik
+
+**Ekran okuyucu şöyle okur:**
+
+> A glass house full of plants, image
+>
+> The sun warms the air inside.
+
+- Görsel ile cümle bir bütündür (`figure`). Cümle ayrıca okunur.
+
+## Kod
+
+Olduğu gibi çalışır. Her derlemede denenir.
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="LearningImageExample.tsx" %}
+```tsx
+import { AnswerGroup, LearningImage, QuestionHeader, Stack } from '@tofygo/react';
+
+export default function Example({ onChoose }: { onChoose?: (value: string) => void }) {
+  return (
+    <Stack gap="md" align="stretch">
+      <QuestionHeader>What do we need today?</QuestionHeader>
+      <LearningImage word="umbrella" alt="Something for rainy days" size="md" />
+      <AnswerGroup
+        label="What do we need today?"
+        options={[
+          { value: 'umbrella', label: 'An umbrella' },
+          { value: 'hat', label: 'A hat' },
+        ]}
+        onChoose={(value) => onChoose?.(value)}
+      />
+    </Stack>
+  );
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="LearningImageExample.tsx" %}
+```tsx
+import { AnswerGroup, LearningImage, QuestionHeader, Stack } from '@tofygo/react-native';
+
+export default function Example({ onChoose }: { onChoose?: (value: string) => void }) {
+  return (
+    <Stack gap="md" align="stretch">
+      <QuestionHeader>What do we need today?</QuestionHeader>
+      <LearningImage word="umbrella" alt="Something for rainy days" size="md" />
+      <AnswerGroup
+        label="What do we need today?"
+        options={[
+          { value: 'umbrella', label: 'An umbrella' },
+          { value: 'hat', label: 'A hat' },
+        ]}
+        onChoose={(value) => onChoose?.(value)}
+      />
+    </Stack>
+  );
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
+
+## Prop'lar
+
+| Prop | Tip | Varsayılan | Ne yapar |
+| --- | --- | --- | --- |
+| `alt` (zorunlu) | `string` |  | Görselde ne olduğu. Cevabı söylemez. |
+| `source` | `ImageSource` |  | Uygulamanın görseli. |
+| `word` | `'apple' \| 'backpack' \| 'ball' \| 'bench' \| 'bicycle' \| 'boots' \| 'bottle' \| 'bread' \| 'bus' \| 'camera' \| 'cheese' \| 'clock' \| 'flower' \| 'hat' \| 'ice-cream' \| 'key' \| 'lamp' \| 'letter' \| 'map' \| 'orange' \| 'suitcase' \| 'tea' \| 'ticket' \| 'umbrella'` |  | TofyGo'nun kelime çizimi. |
+| `scene` | `'cairo' \| 'istanbul' \| 'lisbon' \| 'london' \| 'new-york' \| 'rio' \| 'seoul' \| 'tokyo' \| 'night-train' \| 'world-map'` |  | TofyGo'nun sahne çizimi. |
+| `caption` | `string` |  | Görselin altındaki cümle. |
+| `ratio` | `'1:1' \| '4:3' \| '3:2' \| '16:9'` | `scene ? '16:9' : '4:3'` | Görselin oranı. Yeri baştan ayrılır. |
+| `size` | `'md' \| 'lg'` | `'lg'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
+
+<details>
+
+<summary>Bütün bileşenlerde bulunan prop'lar</summary>
+
+| Prop | Tip | Varsayılan | Ne yapar |
+| --- | --- | --- | --- |
+| `testID` | `string` |  | Testte bileşeni bulmak için ad. Web'de `data-testid` olur. |
+| `className` | `string` |  | Ek sınıf. Bileşenin dışını düzenler: yer, genişlik. İçini değiştirmek için token kullanılır. Yalnızca React. |
+| `id` | `string` |  | Kök öğenin kimliği. Yalnızca React. |
+| `ref` | `Ref<HTMLElement>` |  | Kök öğeye ulaşır: odak vermek, ölçmek. Yalnızca React. |
+| `style` | `StyleProp<ViewStyle>` |  | Dış kutunun yeri ve boyu: `flex`, `margin`, `alignSelf`. Renk ve köşe token'dan gelir, burada değiştirilmez. Yalnızca React Native. |
+| `ref` | `Ref<HostInstance>` |  | Kök öğeye ulaşır: odak vermek, ölçmek. Yalnızca React Native. |
+
+</details>
+
+## Token'lar
+
+Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `packages/tokens/tokens/component`.
+
+<details>
+
+<summary>LearningImage okur: 4 bileşen token'ı</summary>
+
+| Token | Değer | Bağlı olduğu |
+| --- | --- | --- |
+| `learning-image.caption` | Atkinson Hyperlegible Next 400, 18/1.5 | `type.body` |
+| `learning-image.gap` | 16 px | `space.sm` |
+| `learning-image.width.lg` | 560 px |  |
+| `learning-image.width.md` | 280 px |  |
+
+</details>
+
+Doğrudan okuduğu anlamsal değerler: `text.default`
+
+## Yakın bileşenler
+
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>QuestionHeader</strong></td><td>Soru cümlesi ve onu okuyan dinle butonu.</td><td><a href="question-header.md">question-header.md</a></td><td></td></tr><tr><td><strong>ProcessFrames</strong></td><td>Bir işin adımlarını kare kare gösterir, istenirse çocuk kareleri sıraya koyar.</td><td><a href="process-frames.md">process-frames.md</a></td><td></td></tr><tr><td><strong>Image</strong></td><td>Yerini baştan ayıran, gelmezse yerine ne olduğunu yazan görsel.</td><td><a href="image.md">image.md</a></td><td></td></tr><tr><td><strong>WordCard</strong></td><td>Bir kelimenin her oyunda aynı duran kartı: çizim üstte ve büyük, kelime altında.</td><td><a href="word-card.md">word-card.md</a></td><td></td></tr></tbody></table>

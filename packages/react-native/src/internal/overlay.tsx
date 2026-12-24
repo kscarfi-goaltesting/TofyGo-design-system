@@ -10,12 +10,11 @@
  *   <AnchoredLayer anchor={{ ref: button, isOpen, onOpenChange }} title={label} width={t.popover.width.sm}>…</AnchoredLayer>
  */
 import { createContext, use, useCallback, useEffect, useEffectEvent, useMemo, useRef, useState, type ReactNode, type Ref, type RefObject } from 'react';
-import { KeyboardAvoidingView, Modal, Platform, ScrollView, StyleSheet, useWindowDimensions, View, type HostInstance, type StyleProp, type ViewStyle } from 'react-native';
+import { Keyboard, KeyboardAvoidingView, Modal, Platform, ScrollView, StyleSheet, useWindowDimensions, View, type HostInstance, type ScrollViewInstance, type StyleProp, type TextInputInstance, type ViewProps, type ViewStyle } from 'react-native';
 import { GestureDetector, GestureHandlerRootView, usePanGesture } from 'react-native-gesture-handler';
-import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
-import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
+import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming, type AnimatedProps } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
-import { timing, useMessages, usePresence, type Placement } from '@tofygo/core';
+import { commonTexts, timing, useMessages, usePresence, type Placement } from '@tofygo/core';
 import { CloseIcon } from '@tofygo/icons';
 import { overrideColors } from '@tofygo/tokens/native';
 import { Heading } from '../Heading/Heading.tsx';
@@ -23,14 +22,17 @@ import { IconButton } from '../IconButton/IconButton.tsx';
 import { Text } from '../Text/Text.tsx';
 import { TokensContext, useReducedMotion, useTokens } from '../TofyProvider/context.ts';
 import { moveFocus } from './announce.ts';
-import { ContainerProvider } from './container.tsx';
+import { ContainerProvider, RowContext, useAtLeast } from './container.tsx';
 import { InkContext } from './ink.ts';
 import { InterruptArea, useInterrupt } from './interrupt.tsx';
 import { animate, fade, fadeOut, slideDown, slideUp, type Keyframes } from './motion.ts';
+import { useWindowInsets } from './screen.ts';
 import { fromTokens } from './styles.ts';
+import { SurfaceContext } from './surface.ts';
 import { TriggerProvider } from './trigger.tsx';
 
-const PreviewContext = createContext(false);
+/** `OverlayPreview` içinde miyiz? */
+export const PreviewContext = createContext(false);
 
 /** Açık katmanı bulunduğu yere çizer. Perde ve ayrı pencere yoktur; ürün ekranında kullanılmaz. */
 export const OverlayPreview = ({ children }: { children: ReactNode }) => <PreviewContext value>{children}</PreviewContext>;
@@ -60,12 +62,18 @@ export interface AnchoredLayerProps extends LayerProps {
   header?: boolean | undefined;
   /** Dar pencerede de öğesinin yanında kalsın: klavye açıkken yazılan Combobox. */
   stay?: boolean | undefined;
+  /** İçerik bir satır listesiyse kap dar boşluk bırakır: satırların kendi iç boşluğu vardır. */
+  list?: boolean | undefined;
+  /** Seçili satırın yeri: uzun liste oradan açılır. */
+  startAt?: number | undefined;
+  /** Yol almadan, yalnızca belirerek gelsin: Tooltip. */
+  still?: boolean | undefined;
   /** Panelin iç boşluğu. */
   padding?: number | undefined;
 }
 
 /** Bir öğeye bağlı panel. Yeri, açılınca ölçülen öğeden bulunur. */
-export function AnchoredLayer({ anchor, title, width, placement = 'bottom', align = 'center', header = false, stay = false, padding, testID, style, ref, children }: AnchoredLayerProps) {
+export function AnchoredLayer({ anchor, title, width, placement = 'bottom', align = 'center', header = false, stay = false, list = false, startAt, still = false, padding, testID, style, ref, children }: AnchoredLayerProps) {
   const t = useTokens();
   const narrow = useNarrowWindow() && !stay;
   const preview = use(PreviewContext);
@@ -73,7 +81,7 @@ export function AnchoredLayer({ anchor, title, width, placement = 'bottom', alig
   if (preview)
     return anchor.isOpen ? (
       <Panel form="anchored" testID={testID} ref={ref} style={[{ width, maxWidth: '100%' }, animate([motions(t).bottom.in, t.motion.open], [fade, t.motion.fade]), style]}>
-        <Frame title={header ? title : undefined} padding={padding} onClose={close}>
+        <Frame title={header ? title : undefined} padding={padding} list={list} startAt={startAt} onClose={close}>
           {children}
         </Frame>
       </Panel>
@@ -81,15 +89,15 @@ export function AnchoredLayer({ anchor, title, width, placement = 'bottom', alig
   if (narrow)
     return (
       <Shell open={anchor.isOpen} onClose={close} label={title} scrim onGone={() => moveFocus(anchor.ref.current)}>
-        <BottomPanel testID={testID} ref={ref} style={style} title={title} onClose={close} drag>
+        <BottomPanel testID={testID} ref={ref} style={style} title={title} list={list} startAt={startAt} onClose={close} drag>
           {children}
         </BottomPanel>
       </Shell>
     );
   return (
     <Shell open={anchor.isOpen} onClose={close} label={title} onGone={() => moveFocus(anchor.ref.current)}>
-      <PlacedPanel anchor={anchor.ref} placement={placement} align={align} width={width} testID={testID} ref={ref} style={style}>
-        <Frame title={header ? title : undefined} padding={padding} onClose={close}>
+      <PlacedPanel anchor={anchor.ref} placement={placement} align={align} still={still} width={width} testID={testID} ref={ref} style={style}>
+        <Frame title={header ? title : undefined} padding={padding} list={list} startAt={startAt} onClose={close}>
           {children}
         </Frame>
       </PlacedPanel>
@@ -105,8 +113,8 @@ export interface ModalLayerProps extends LayerProps {
   description?: string | undefined;
   actions?: ReactNode;
   closeOnOutsidePress?: boolean | undefined;
-  /** Alttaki panelin en büyük yüksekliği, ekranın yüzdesi olarak. */
-  tallest?: `${number}%` | undefined;
+  /** Alttaki panelin en büyük yüksekliği, ekranın oranı olarak. */
+  tallest?: number | undefined;
 }
 
 /** Perdeli pencere. Açılınca okuyucunun imleci başlığa geçer, arkası okunmaz. */
@@ -117,14 +125,25 @@ export function ModalLayer({ open, onOpenChange, form, title, description, actio
   const close = () => onOpenChange(false);
   const frame = { title, description, actions, onClose: close };
   const bottom = form === 'sheet' || narrow;
-  if (preview)
-    return open ? (
-      <Panel form={bottom ? 'bottom' : 'window'} testID={testID} ref={ref} style={[styles.center, { width: '100%', maxWidth: width }, animate([bottom ? slideUp : motions(t).rise.in, t.motion.open], [fade, t.motion.fade]), style]}>
-        <Frame {...frame} drag={form === 'sheet'}>
-          {children}
-        </Frame>
+  if (preview && !open) return null;
+  if (preview && form === 'window')
+    return (
+      <Panel form="window" testID={testID} ref={ref} style={[styles.center, { width: '100%', maxWidth: width }, animate([motions(t).rise.in, t.motion.open], [fade, t.motion.fade]), style]}>
+        <Frame {...frame}>{children}</Frame>
       </Panel>
-    ) : null;
+    );
+  if (preview)
+    return (
+      // Alttan gelen panel havada durmaz: perdesi inmiş bir ekranın dibine yaslı çizilir.
+      <View style={[styles.center, styles.panel, { width: '100%', maxWidth: t.overlay.preview.width, paddingTop: t.overlay.preview.page, borderWidth: t.lineWidth.control, borderColor: t.overlay.border, borderRadius: t.overlay.radius, backgroundColor: t.surface.canvas }]}>
+        <View style={[StyleSheet.absoluteFill, { backgroundColor: t.overlay.scrim }]} />
+        <Panel form="bottom" testID={testID} ref={ref} style={[styles.flush, animate([slideUp, t.motion.open], [fade, t.motion.fade]), style]}>
+          <Frame {...frame} drag>
+            {children}
+          </Frame>
+        </Panel>
+      </View>
+    );
   return (
     <Shell open={open} onClose={close} dismissable={closeOnOutsidePress} label={title} scrim>
       {bottom ? (
@@ -144,6 +163,41 @@ export function ModalLayer({ open, onOpenChange, form, title, description, actio
 const PhaseContext = createContext({ closing: false, settled: false });
 /** Açılınca okuyucunun imlecinin gideceği yer. Başlık kendini buraya yazar. */
 const FocusContext = createContext<((target: HostInstance | null) => void) | undefined>(undefined);
+/** Pencere ekrana geldi mi? */
+const ShownContext = createContext(false);
+
+/**
+ * Android, pencereye odağı `onShow`dan bir an sonra verir, o ana kadar klavye isteğini sessizce yok sayar ve odağın geldiğini
+ * haber vermez. Bu yüzden klavye istenir, gelmediyse yeniden istenir. Beklemeler ms'dir. Sayılıdır: takılı bir klavye varken
+ * ekrandaki hiç gelmez.
+ */
+const askAfter = { android: [300, 500, 900], other: [0] };
+
+/** Yazmak için açılan panel imleci alana kendisi koyar, klavye de onunla gelir. */
+export function useTypeOnOpen(input: RefObject<TextInputInstance | null>, wanted: boolean) {
+  const isShown = use(ShownContext);
+  const { closing } = use(PhaseContext);
+  const isReady = wanted && isShown && !closing;
+  useEffect(() => {
+    if (!isReady) return;
+    const waits = askAfter[Platform.OS === 'android' ? 'android' : 'other'];
+    let timer: ReturnType<typeof setTimeout>;
+    const ask = (turn: number) => {
+      if (turn === waits.length) return;
+      timer = setTimeout(() => {
+        if (turn > 0) {
+          if (Keyboard.isVisible()) return;
+          // İmleç zaten alandayken istenen odak bir şey yapmaz, önce bırakılır.
+          input.current?.blur();
+        }
+        input.current?.focus();
+        ask(turn + 1);
+      }, waits[turn]);
+    };
+    ask(0);
+    return () => clearTimeout(timer);
+  }, [input, isReady]);
+}
 
 interface ShellProps {
   open: boolean;
@@ -194,18 +248,26 @@ function Shell({ open, onClose, dismissable = true, scrim = false, label, onGone
   const { phase, isMounted, finish } = usePresence(open, useReducedMotion() ? timing.reduced : timing.close);
   const closing = phase === 'closing';
   const ready = useTurn(open, isMounted, closing);
+  const [isShown, setShown] = useState(false);
+  if (isShown && !isMounted) setShown(false);
   const first = useRef<HostInstance>(null);
   const setFirst = useCallback((target: HostInstance | null) => {
     if (target) first.current = target;
   }, []);
   useInterrupt(closing, finish);
   if (!isMounted || !ready) return null;
+  const show = () => {
+    moveFocus(first.current);
+    setShown(true);
+  };
   return (
-    <Modal visible transparent animationType="none" statusBarTranslucent navigationBarTranslucent supportedOrientations={['portrait', 'portrait-upside-down', 'landscape-left', 'landscape-right']} onRequestClose={onClose} onShow={() => moveFocus(first.current)} aria-label={label}>
+    <Modal visible transparent animationType="none" statusBarTranslucent navigationBarTranslucent supportedOrientations={['portrait', 'portrait-upside-down', 'landscape-left', 'landscape-right']} onRequestClose={onClose} onShow={show} aria-label={label}>
       <FocusContext value={setFirst}>
-        <Room closing={closing} scrim={scrim} onOutsidePress={dismissable && !closing ? onClose : undefined} onGone={onGone}>
-          {children}
-        </Room>
+        <ShownContext value={isShown}>
+          <Room closing={closing} scrim={scrim} onOutsidePress={dismissable && !closing ? onClose : undefined} onGone={onGone}>
+            {children}
+          </Room>
+        </ShownContext>
       </FocusContext>
     </Modal>
   );
@@ -248,12 +310,13 @@ const shift = (x: number, y: number): { in: Keyframes; out: Keyframes } => {
   return { in: { from: away, to: home }, out: { from: home, to: away } };
 };
 /** Yön: panel bağlı olduğu öğenin tarafından gelir ve oraya döner. */
-const motions = fromTokens(({ offset: { enter } }) => ({ bottom: shift(0, -enter), top: shift(0, enter), start: shift(enter, 0), end: shift(-enter, 0), rise: shift(0, enter) }));
+const motions = fromTokens(({ offset: { enter } }) => ({ bottom: shift(0, -enter), top: shift(0, enter), start: shift(enter, 0), end: shift(-enter, 0), rise: shift(0, enter), still: shift(0, 0) }));
 
 interface PanelProps {
   form: 'anchored' | 'window' | 'bottom';
   testID?: string | undefined;
-  style?: StyleProp<ViewStyle>;
+  /** Yer ve hareket. */
+  style?: AnimatedProps<ViewProps>['style'];
   ref?: Ref<HostInstance> | undefined;
   onLayout?: ((event: { nativeEvent: { layout: { width: number; height: number } } }) => void) | undefined;
   children: ReactNode;
@@ -277,7 +340,10 @@ function Panel({ form, testID, style, ref, onLayout, children }: PanelProps) {
         style,
       ]}
     >
-      <ContainerProvider style={styles.shrink}>{children}</ContainerProvider>
+      <ContainerProvider style={styles.shrink}>
+        {/* Panel kendi zeminini çizer. */}
+        <SurfaceContext value={null}>{children}</SurfaceContext>
+      </ContainerProvider>
     </Animated.View>
   );
 }
@@ -286,7 +352,7 @@ function Panel({ form, testID, style, ref, onLayout, children }: PanelProps) {
 function WindowPanel({ width, style, ...panel }: Omit<PanelProps, 'form'> & { width: number }) {
   const t = useTokens();
   const { closing, settled } = use(PhaseContext);
-  const insets = use(SafeAreaInsetsContext);
+  const insets = useWindowInsets();
   const margin = t.overlay.margin;
   const move = motions(t).rise;
   return (
@@ -300,10 +366,10 @@ function WindowPanel({ width, style, ...panel }: Omit<PanelProps, 'form'> & { wi
 const FLICK = 500;
 
 /** Alttan gelen panel. Başlığından tutulursa parmağı izler; üçte biri indiyse ya da hızla atıldıysa kapanır, yoksa yerine döner. */
-function BottomPanel({ drag = false, tallest = '90%', maxWidth, style, testID, ref, children, ...frame }: Omit<FrameProps, 'gesture'> & { drag?: boolean | undefined; tallest?: `${number}%` | undefined; maxWidth?: number | undefined; style?: StyleProp<ViewStyle>; testID?: string | undefined; ref?: Ref<HostInstance> | undefined }) {
+function BottomPanel({ drag = false, tallest, maxWidth, style, testID, ref, children, ...frame }: Omit<FrameProps, 'gesture'> & { drag?: boolean | undefined; tallest?: number | undefined; maxWidth?: number | undefined; style?: StyleProp<ViewStyle>; testID?: string | undefined; ref?: Ref<HostInstance> | undefined }) {
   const t = useTokens();
   const { closing, settled } = use(PhaseContext);
-  const insets = use(SafeAreaInsetsContext);
+  const insets = useWindowInsets();
   const narrow = useNarrowWindow();
   const offset = useSharedValue(0);
   const height = useSharedValue(0);
@@ -327,7 +393,8 @@ function BottomPanel({ drag = false, tallest = '90%', maxWidth, style, testID, r
   const follow = useAnimatedStyle(() => ({ transform: [{ translateY: offset.value }] }));
   const slide = drag ? t.motion.sheet : t.motion.open;
   return (
-    <Animated.View style={[styles.fill, styles.open, styles.end, follow]}>
+    // Üstteki çentik ve saat paya girmez: tam boy panel de onların altında kalır.
+    <Animated.View style={[styles.fill, styles.open, styles.end, { paddingTop: insets?.top ?? 0 }, follow]}>
       <Panel
         form="bottom"
         testID={testID}
@@ -336,7 +403,7 @@ function BottomPanel({ drag = false, tallest = '90%', maxWidth, style, testID, r
           height.value = nativeEvent.layout.height;
         }}
         style={[
-          { width: '100%', maxWidth, maxHeight: tallest, paddingBottom: insets?.bottom ?? 0 },
+          { width: '100%', maxWidth, maxHeight: `${(tallest ?? t.overlay.tallest) * 100}%`, paddingBottom: insets?.bottom ?? 0 },
           // Dar ekranda panel iki yandan ekrana yapışır, orada çizgi görünmez.
           narrow && styles.flush,
           closing ? animate([slideDown, t.motion.close], [fadeOut, t.motion.fade]) : !settled && animate([slideUp, slide], [fade, t.motion.fade]),
@@ -378,10 +445,10 @@ export function placeBeside(anchor: Box, panel: { width: number; height: number 
 }
 
 /** Bağlı olduğu öğenin yanında duran panel. Yeri bulunana kadar görünmez, hareketi yeri bulununca başlar. */
-function PlacedPanel({ anchor, placement, align, width, style, ...panel }: Omit<PanelProps, 'form'> & { anchor: RefObject<HostInstance | null>; placement: Placement; align: 'start' | 'center' | 'end'; width: number }) {
+function PlacedPanel({ anchor, placement, align, still, width, style, ...panel }: Omit<PanelProps, 'form'> & { anchor: RefObject<HostInstance | null>; placement: Placement; align: 'start' | 'center' | 'end'; still: boolean; width: number }) {
   const t = useTokens();
   const { closing, settled } = use(PhaseContext);
-  const insets = use(SafeAreaInsetsContext);
+  const insets = useWindowInsets();
   const root = useRef<HostInstance>(null);
   const [room, setRoom] = useState<Box | null>(null);
   const [target, setTarget] = useState<Box | null>(null);
@@ -394,7 +461,7 @@ function PlacedPanel({ anchor, placement, align, width, style, ...panel }: Omit<
       anchor.current?.measureInWindow((x, y, ownWidth, ownHeight) => setTarget({ x: x - left, y: y - top, width: ownWidth, height: ownHeight }));
     });
   const spot = room && target && size && placeBeside(target, size, room, placement, align, t.offset.touch);
-  const move = motions(t)[spot ? spot.side : placement];
+  const move = motions(t)[still ? 'still' : spot ? spot.side : placement];
   return (
     <View ref={root} style={[styles.fill, styles.open]} onLayout={measure}>
       <Panel
@@ -420,6 +487,8 @@ interface FrameProps {
   actions?: ReactNode;
   onClose: () => void;
   padding?: number | undefined;
+  list?: boolean | undefined;
+  startAt?: number | undefined;
   /** Başlık satırını tutunca paneli sürükleyen hareket. */
   gesture?: ReturnType<typeof usePanGesture> | undefined;
   /** Yalnızca tutamağın çizimi: belge görünümünde sürükleme yoktur. */
@@ -428,9 +497,9 @@ interface FrameProps {
 }
 
 /** Panelin içi: başlık satırı, kayan içerik, altta sabit butonlar. */
-function Frame({ title, description, actions, onClose, padding, gesture, drag = gesture !== undefined, children }: FrameProps) {
+function Frame({ title, description, actions, onClose, padding, list, startAt, gesture, drag = gesture !== undefined, children }: FrameProps) {
   const t = useTokens();
-  const messages = useMessages();
+  const messages = useMessages(commonTexts);
   const setFirst = use(FocusContext);
   const [room, setRoom] = useState(0);
   const [length, setLength] = useState(0);
@@ -438,6 +507,8 @@ function Frame({ title, description, actions, onClose, padding, gesture, drag = 
   const space = padding ?? t.overlay.padding;
   // Kapatma butonunun boşluğu dokunma alanıdır: ikonu yazıyla aynı hizada dursun diye kutusu kenara taşar.
   const pull = (t.size.icon.sm - t.size.touch) / 2;
+  // İçerik, satırın altına taşan dokunma alanından en az bir dokunma aralığı uzakta başlar.
+  const under = Math.max(gap, t.offset.touch - pull);
   const head = title !== undefined && (
     <View collapsable={false} style={{ paddingHorizontal: space, paddingTop: drag ? gap : space }}>
       {drag && <View style={[styles.handle, { width: t.overlay.handleWidth, height: t.overlay.handleHeight, marginBottom: gap, borderRadius: t.radius.full, backgroundColor: t.overlay.handle }]} />}
@@ -445,20 +516,30 @@ function Frame({ title, description, actions, onClose, padding, gesture, drag = 
         <Heading level={2} size="card" ref={setFirst} style={styles.grow}>
           {title}
         </Heading>
-        <IconButton icon={CloseIcon} label={messages.common.close} size="md" onPress={onClose} style={{ marginTop: pull, marginBottom: pull, marginEnd: pull }} />
+        <IconButton icon={CloseIcon} label={messages.close} size="md" onPress={onClose} style={{ marginTop: pull, marginBottom: pull, marginEnd: pull }} />
       </View>
     </View>
   );
   const scrolls = length > room + 1;
+  const roomy = useAtLeast('sm');
+  const view = useRef<ScrollViewInstance>(null);
+  // Panel yerini bulunca kısalır, o yüzden boyu değişince yeniden kaydırılır. Üstte bir satır kalır: öncesi olduğu anlaşılsın.
+  const top = startAt === undefined ? 0 : Math.max(0, startAt - t.size.touch);
+  useEffect(() => {
+    if (top > 0 && room > 0) view.current?.scrollTo({ y: top, animated: false });
+  }, [top, room]);
   return (
     <>
       {gesture && head ? <GestureDetector gesture={gesture}>{head}</GestureDetector> : head}
       {(description || children) && (
         <ScrollView
+          ref={view}
           bounces={false}
           keyboardShouldPersistTaps="handled"
+          // Kayan içerik klavyeyle de kayar. Sığan içerikte boş bir durak olmaz.
+          tabIndex={scrolls ? 0 : undefined}
           style={styles.body}
-          contentContainerStyle={{ gap, padding: space, paddingTop: title === undefined ? space : gap }}
+          contentContainerStyle={list ? { padding: t.overlay.listPadding } : { gap, padding: space, paddingTop: title === undefined ? space : under }}
           onLayout={({ nativeEvent }) => setRoom(nativeEvent.layout.height)}
           onContentSizeChange={(_width, height) => setLength(height)}
         >
@@ -467,7 +548,10 @@ function Frame({ title, description, actions, onClose, padding, gesture, drag = 
         </ScrollView>
       )}
       {actions && (
-        <View style={[styles.actions, { gap, paddingHorizontal: space, paddingBottom: space, paddingTop: scrolls ? gap : 0, borderTopWidth: t.lineWidth.divider, borderTopColor: scrolls ? t.border.divider : 'transparent' }]}>{actions}</View>
+        <View style={[styles.actions, { gap, paddingHorizontal: space, paddingBottom: space, paddingTop: scrolls ? gap : 0, borderTopWidth: t.lineWidth.divider, borderTopColor: scrolls ? t.border.divider : 'transparent' }]}>
+          {/* Dar panelde butonlar satırı doldurur, sığmayan alt satıra iner: başparmak ana butonu aramaz. */}
+          <RowContext value={roomy || 'fill'}>{actions}</RowContext>
+        </View>
       )}
     </>
   );
@@ -480,7 +564,8 @@ const styles = StyleSheet.create({
   end: { justifyContent: 'flex-end', alignItems: 'center' },
   middle: { justifyContent: 'center', alignItems: 'center' },
   center: { alignSelf: 'center' },
-  panel: { overflow: 'hidden', outlineWidth: 0 },
+  // Web görünümünde odaklanan panelin çevresine tarayıcı kendi halkasını çizmesin; halka, içindeki butonlarındır.
+  panel: { overflow: 'hidden', outlineWidth: 0, outlineStyle: 'solid' },
   shrink: { flexShrink: 1 },
   flush: { borderLeftWidth: 0, borderRightWidth: 0 },
   placed: { position: 'absolute' },

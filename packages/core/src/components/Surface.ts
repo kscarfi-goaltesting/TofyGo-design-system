@@ -12,11 +12,13 @@ export type SurfacePaw = (typeof surfacePaws)[number];
 
 /** Markanın tek renkli büyük yüzeyi ve üstündeki dev pati izi. */
 export interface SurfaceProps extends CommonProps {
+  /** İçerik. */
   children: ReactNode;
   /** `passport` ve `night` içindeki her bileşen kendiliğinden koyu moda geçer. */
   tone?: SurfaceTone | undefined;
   /** Dev izin taştığı köşe. Yüzeyde tek iz olur, metnin altına gelmez. */
   paw?: SurfacePaw | undefined;
+  /** İç boşluk. */
   padding?: 'none' | 'md' | 'lg' | undefined;
   /** Kart gibi yuvarlak köşe. Tam ekran yüzeyde kapalıdır. */
   rounded?: boolean | undefined;

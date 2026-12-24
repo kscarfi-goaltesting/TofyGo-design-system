@@ -21,9 +21,10 @@
   min-inline-size: 0;
 }
 
-/* Dikey dizide parçalar kabı doldurur, taşmaz. */
+/* Parçalar kaptan geniş olmaz. Kart gibi kendi genişliği olan bir parça da dar kapta daralır. */
 :where(.tg-stack > *) {
   min-inline-size: 0;
+  max-inline-size: 100%;
 }
 
 .tg-stack:where([data-gap='none']) { --_gap: 0px; }

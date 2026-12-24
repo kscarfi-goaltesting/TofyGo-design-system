@@ -6,6 +6,7 @@ export type StampSize = (typeof stampSizes)[number];
 
 /** Şehir damgası. Çizim marka dosyasından gelir. */
 export interface StampProps extends CommonProps {
+  /** Damganın şehri. */
   city: CityName;
   /** `empty`: damganın yeri kesik çizgiyle bekler. Basılan damga silinmez. */
   state?: 'empty' | 'stamped' | undefined;

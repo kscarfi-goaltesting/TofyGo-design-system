@@ -1,0 +1,51 @@
+/* Sıra kabının bütün genişliğini alır: kaç butonun sığdığı bu genişlikten bulunur. */
+.tg-toolbar {
+  display: flex;
+  flex: 1 1 auto;
+  gap: var(--_gap);
+  align-items: center;
+  inline-size: 100%;
+  min-inline-size: 0;
+  --_gap: var(--tg-toolbar-gap-md);
+}
+
+.tg-toolbar:where([data-size='sm']) {
+  --_gap: var(--tg-toolbar-gap-sm);
+}
+
+.tg-toolbar:where([data-size='xs']) {
+  --_gap: var(--tg-toolbar-gap-xs);
+}
+
+/* Ölçülmeden önce sığmayan butonlar sayfayı genişletmez. */
+.tg-toolbar:where([data-measuring]) {
+  overflow: clip;
+}
+
+/* Tooltip'in okunan yazısı butonun adını yineler: burada okunmaz, yalnızca balonu görünür. */
+.tg-toolbar > .tg-hidden {
+  display: none;
+}
+
+.tg-toolbar__tool:where([data-selected]) {
+  background-color: var(--tg-toolbar-selected);
+}
+
+.tg-toolbar__separator {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: var(--tg-toolbar-separator-room);
+}
+
+.tg-toolbar__separator::before {
+  block-size: var(--tg-toolbar-separator-height);
+  border-inline-start: var(--tg-line-width-divider) solid var(--tg-toolbar-separator);
+  content: '';
+}
+
+@media (forced-colors: active) {
+  .tg-toolbar__tool:where([data-selected]) {
+    border-color: Highlight;
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "$description": "ProcessFrames: bir işin adımları",
+  "process-frames": {
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Kartlar arası"
+    },
+    "least": {
+      "$type": "dimension",
+      "$description": "Bir kartın en dar yeri. Yazıyla birlikte büyür",
+      "$value": {
+        "value": 128,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.tofygo.with-text": true
+      }
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{inner.sm}",
+      "$description": "Görsel kartın kenarına yakın durur, resim büyük kalır"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.card}"
+    },
+    "inner-gap": {
+      "$type": "dimension",
+      "$value": "{inner.md}",
+      "$description": "Görsel, yazı ve butonların arası"
+    },
+    "badge-room": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$description": "Alt alta dizilen kartta taşıma butonlarının üstünde, köşedeki işarete kalan yer"
+    },
+    "picture": {
+      "md": {
+        "$type": "dimension",
+        "$value": {
+          "value": 96,
+          "unit": "px"
+        },
+        "$description": "Alt alta dizilen kartta görselin eni"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": {
+          "value": 120,
+          "unit": "px"
+        }
+      }
+    },
+    "caption": {
+      "$type": "typography",
+      "$value": "{type.body}"
+    },
+    "number": {
+      "$type": "typography",
+      "$value": "{type.number}"
+    },
+    "fill": {
+      "$type": "color",
+      "$value": "{surface.default}"
+    },
+    "number-color": {
+      "$type": "color",
+      "$value": "{icon.primary}"
+    },
+    "slot": {
+      "$type": "color",
+      "$value": "{border.empty-stamp}",
+      "$description": "Taşınan kartın bekleyen yeri"
+    },
+    "width": {
+      "md": {
+        "$type": "dimension",
+        "$value": "{size.content.default}",
+        "$description": "Şeridin en geniş hâli"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": {
+          "value": 960,
+          "unit": "px"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "$description": "Fieldset: ilgili alanlar tek başlık altında",
+  "fieldset": {
+    "legend": {
+      "$type": "typography",
+      "$value": "{type.card.narrow}"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.md}",
+      "$description": "Alanların arası"
+    },
+    "head-gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Başlık ya da açıklama ile ilk alan arası"
+    }
+  }
+}

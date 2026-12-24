@@ -4,10 +4,7 @@
     "size": {
       "$type": "dimension",
       "sm": {
-        "$value": {
-          "value": 24,
-          "unit": "px"
-        }
+        "$value": "{size.icon.sm}"
       },
       "md": {
         "$value": {

@@ -7,7 +7,10 @@
   "type": "module",
   "sideEffects": false,
   "exports": {
-    ".": "./src/index.ts",
+    ".": {
+      "react-native": "./src/index.native.ts",
+      "default": "./src/index.ts"
+    },
     "./manifest.json": "./manifest.json",
     "./lottie/*": "./assets/lottie/*",
     "./dotlottie/*": "./assets/dotlottie/*",
@@ -43,6 +46,10 @@
   "publishConfig": {
     "exports": {
       ".": {
+        "react-native": {
+          "types": "./dist/index.native.d.ts",
+          "default": "./dist/index.native.js"
+        },
         "types": "./dist/index.d.ts",
         "default": "./dist/index.js"
       },

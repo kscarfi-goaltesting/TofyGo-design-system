@@ -1,0 +1,323 @@
+---
+description: "Ekranın altından gelen, parmakla aşağı çekilerek kapanan panel."
+icon: layer-group
+tone: dusk
+keywords:
+  - "Sheet"
+  - "Açılır katman"
+  - "Çocuk"
+  - "Yetişkin"
+uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
+---
+
+# Sheet
+
+| Grup | Platform | Kitle |
+| --- | --- | --- |
+| [Açılır katman](grup-acilir-katman.md) | React ve React Native | Çocuk ve Yetişkin |
+
+## Canlı örnek
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/iframe.html?id=sheet--default&viewMode=story&example=1" %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/native/iframe.html?id=sheet--default&viewMode=story&example=1" %}
+
+{% endtab %}
+
+{% endtabs %}
+
+[Storybook'ta 3 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/sheet--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+
+## Ne zaman kullanılır
+
+{% columns %}
+{% column width="50%" %}
+
+### Kullanın
+
+- Bulunulan ekrana bağlı bir liste ya da seçim gösterilecekse.
+- Telefonda başparmağın yetişeceği yerde birkaç seçenek sunulacaksa.
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+### Başkasını seçin
+
+- Bir karar isteniyorsa: [Dialog](dialog.md)
+- Bir butona bağlı kısa bir açıklamaysa: [Popover](popover.md)
+- İçerik başlı başına bir sayfaysa yeni ekran aç: [ScreenTransition](screen-transition.md)
+
+{% endcolumn %}
+{% endcolumns %}
+
+## Yap ve yapma
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/sheet/one-layer-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/sheet/one-layer-yap.webp" alt="Yap: Panelin içinde tek bir iş var."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Panelin içinde tek bir iş var.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/sheet/one-layer-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/sheet/one-layer-yapma.webp" alt="Yapma: Panel içinden ikinci bir panel açılıyor."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Panel içinden ikinci bir panel açılıyor.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Üst üste iki panelde çocuk nereye döneceğini bilemez. İkinci adım gerekiyorsa içeriği değiştir.
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/sheet/short-first-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/sheet/short-first-yap.webp" alt="Yap: İçerik kısaysa panel de kısa."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** İçerik kısaysa panel de kısa.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/sheet/short-first-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/sheet/short-first-yapma.webp" alt="Yapma: Tek cümle için bütün ekran kaplanıyor."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Tek cümle için bütün ekran kaplanıyor.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Arkadaki ekran göründükçe çocuk nerede olduğunu bilir.
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/sheet/title-says-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/sheet/title-says-yap.webp" alt="Yap: Başlık içeriği söylüyor: &quot;New words&quot;."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Başlık içeriği söylüyor: "New words".
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/sheet/title-says-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/sheet/title-says-yapma.webp" alt="Yapma: Başlık &quot;Options&quot; ya da &quot;Menu&quot;."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Başlık "Options" ya da "Menu".
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Panel ekranın bir bölümünü kapatır. Başlık, neden geldiğini tek bakışta anlatmalı.
+
+## Parçaları
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/sheet/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/sheet/parcalar.webp" alt="Sheet bileşeninin numaralı parçaları: 1 Tutamak, 2 Başlık, 3 Kapatma, 4 İçerik, 5 Butonlar"></picture></figure>
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+1. **Tutamak.** Panelin çekilebildiğini gösterir. Bütün başlık satırı tutulabilir.
+2. **Başlık.** Panelin adı.
+3. **Kapatma.** Çekemeyen ya da çekmeyi bilmeyen için her zaman vardır.
+4. **İçerik.** Uzarsa panelin içinde kayar.
+5. **Butonlar.** İsteğe bağlıdır. İçerik kayarken altta kalır.
+
+{% endcolumn %}
+{% endcolumns %}
+
+## Davranış
+
+| Durum | Ne olur |
+| --- | --- |
+| **Boy** | `md` ekranın yarısını, `lg` onda dokuzunu, `full` tamamını geçmez. Kısa içerikte panel kısalır. |
+| **Çekme** | Üçte biri indiyse ya da hızla atıldıysa kapanır, yoksa yerine döner. |
+| **Geniş pencere** | En çok 680 px genişler ve altta ortalı durur. |
+| **Ekran klavyesi** | Panel klavyenin üstüne çıkar. |
+
+## Hareket
+
+| Ne zaman | Ne olur | Token'lar |
+| --- | --- | --- |
+| **Açılınca** | Alttan kayarak gelir, perde koyulaşır. | `motion.sheet` `motion.fade` |
+| **Çekilirken** | Parmağı izler. Bırakılınca kapanır ya da yerine döner. | `motion.open` |
+| **Kapanınca** | Aşağı iner ve silinir. | `motion.close` `motion.fade` |
+
+## Metin
+
+- Başlık en çok üç kelimedir.
+- Kapatma için ayrıca "Close" yazan bir buton konmaz, sağ üstte zaten vardır.
+
+| Kime | Yazın | Yazmayın |
+| --- | --- | --- |
+| Çocuk | *New words* | *Here are all the words you learned* |
+| Yetişkin | *Choose a class* | *Options* |
+
+## Erişilebilirlik
+
+**Ekran okuyucu şöyle okur:**
+
+> New words, dialog
+
+| Tuş | Ne yapar |
+| --- | --- |
+| <kbd>Tab</kbd> | Yalnızca panelin içinde gezer. |
+| <kbd>Escape</kbd> | Paneli kapatır, odak onu açan butona döner. |
+| <kbd>Yukarı ve Aşağı ok</kbd> | Uzun içerikteyken içeriği kaydırır. |
+
+- Çekerek yapılan tek iş kapatmadır ve butonla da yapılır.
+- Android geri tuşu paneli kapatır.
+
+## Kod
+
+Olduğu gibi çalışır. Her derlemede denenir.
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="SheetExample.tsx" %}
+```tsx
+import { useState } from 'react';
+import { ListIcon } from '@tofygo/icons';
+import { Button, List, ListItem, Sheet } from '@tofygo/react';
+
+const words = [
+  { word: 'suitcase', meaning: 'You put your clothes in it.' },
+  { word: 'ticket', meaning: 'You show it on the train.' },
+  { word: 'map', meaning: 'It shows the streets.' },
+];
+
+export default function Example() {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Button variant="secondary" icon={ListIcon} onPress={() => setOpen(true)}>
+        New words
+      </Button>
+      <Sheet open={open} onOpenChange={setOpen} title="New words" size="md" actions={<Button onPress={() => setOpen(false)}>Start</Button>}>
+        <List label="Words" divided>
+          {words.map(({ word, meaning }) => (
+            <ListItem key={word} title={word} description={meaning} />
+          ))}
+        </List>
+      </Sheet>
+    </>
+  );
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="SheetExample.tsx" %}
+```tsx
+import { useState } from 'react';
+import { ListIcon } from '@tofygo/icons';
+import { Button, List, ListItem, Sheet } from '@tofygo/react-native';
+
+const words = [
+  { word: 'suitcase', meaning: 'You put your clothes in it.' },
+  { word: 'ticket', meaning: 'You show it on the train.' },
+  { word: 'map', meaning: 'It shows the streets.' },
+];
+
+export default function Example() {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Button variant="secondary" icon={ListIcon} onPress={() => setOpen(true)}>
+        New words
+      </Button>
+      <Sheet open={open} onOpenChange={setOpen} title="New words" size="md" actions={<Button onPress={() => setOpen(false)}>Start</Button>}>
+        <List label="Words" divided>
+          {words.map(({ word, meaning }) => (
+            <ListItem key={word} title={word} description={meaning} />
+          ))}
+        </List>
+      </Sheet>
+    </>
+  );
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
+
+## Prop'lar
+
+| Prop | Tip | Varsayılan | Ne yapar |
+| --- | --- | --- | --- |
+| `open` (zorunlu) | `boolean` |  | Açık mı? Verilirse siz yönetirsiniz. |
+| `onOpenChange` (zorunlu) | `(open: boolean) => void` |  | Açılınca `true`, kapanınca `false` ile çalışır. |
+| `title` (zorunlu) | `string` |  | Panelin adı. Ekran okuyucu panel açılınca okur. |
+| `children` (zorunlu) | `ReactNode` |  | Panelin içeriği. |
+| `description` | `string` |  | Başlığın altındaki kısa açıklama. |
+| `actions` | `ReactNode` |  | Altta sabit duran butonlar. |
+| `size` | `'md' \| 'lg' \| 'full'` | `'lg'` | En büyük yükseklik: ekranın yarısı, onda dokuzu ya da tamamı. |
+
+<details>
+
+<summary>Bütün bileşenlerde bulunan prop'lar</summary>
+
+| Prop | Tip | Varsayılan | Ne yapar |
+| --- | --- | --- | --- |
+| `testID` | `string` |  | Testte bileşeni bulmak için ad. Web'de `data-testid` olur. |
+| `className` | `string` |  | Ek sınıf. Bileşenin dışını düzenler: yer, genişlik. İçini değiştirmek için token kullanılır. Yalnızca React. |
+| `id` | `string` |  | Kök öğenin kimliği. Yalnızca React. |
+| `ref` | `Ref<HTMLElement>` |  | Kök öğeye ulaşır: odak vermek, ölçmek. Yalnızca React. |
+| `style` | `StyleProp<ViewStyle>` |  | Dış kutunun yeri ve boyu: `flex`, `margin`, `alignSelf`. Renk ve köşe token'dan gelir, burada değiştirilmez. Yalnızca React Native. |
+| `ref` | `Ref<HostInstance>` |  | Kök öğeye ulaşır: odak vermek, ölçmek. Yalnızca React Native. |
+
+</details>
+
+## Token'lar
+
+Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `packages/tokens/tokens/component`.
+
+<details>
+
+<summary>Sheet okur: 3 bileşen token'ı</summary>
+
+| Token | Değer | Bağlı olduğu |
+| --- | --- | --- |
+| `sheet.tallest.full` | 1 |  |
+| `sheet.tallest.lg` | 0.9 | `overlay.tallest` |
+| `sheet.tallest.md` | 0.5 |  |
+
+</details>
+
+## Yakın bileşenler
+
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>Dialog</strong></td><td>Ekranın önüne geçen ve bir karar ya da kısa bir iş isteyen pencere.</td><td><a href="dialog.md">dialog.md</a></td><td></td></tr><tr><td><strong>Popover</strong></td><td>Bir butonun yanında açılan, ekranı kapatmayan küçük bilgi paneli.</td><td><a href="popover.md">popover.md</a></td><td></td></tr><tr><td><strong>DropdownMenu</strong></td><td>Bir butondan açılan işler listesi.</td><td><a href="dropdown-menu.md">dropdown-menu.md</a></td><td></td></tr></tbody></table>

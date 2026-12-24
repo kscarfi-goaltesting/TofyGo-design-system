@@ -1,5 +1,5 @@
 import { userEvent } from 'vitest/browser';
-import { controlSizes } from '@tofygo/core';
+import { controlSizes, resetWarnings } from '@tofygo/core';
 import { ListenIcon } from '@tofygo/icons';
 import { describe, expect, it, vi } from 'vitest';
 import { expectNoAxeProblems, render, touchSize } from '../../test/render.tsx';
@@ -81,5 +81,22 @@ describe('Button', () => {
       </>,
     );
     await expectNoAxeProblems(container);
+  });
+
+  it('çocuk ekranında "xs" ve "critical" geliştiriciyi bir kez uyarır, yetişkin ekranında susar', async () => {
+    resetWarnings();
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const both = (
+      <>
+        <Button size="xs">Edit</Button>
+        <Button size="xs">Copy</Button>
+        <Button variant="critical">Delete</Button>
+      </>
+    );
+    await render(both, { audience: 'adult' });
+    expect(warn).not.toHaveBeenCalled();
+    await render(both);
+    expect(warn).toHaveBeenCalledTimes(2);
+    warn.mockRestore();
   });
 });

@@ -1,0 +1,305 @@
+---
+description: "Yeni ekranı pasaport sayfası gibi yana kaydırarak getirir, eskisini gönderir."
+icon: paw
+tone: morning
+keywords:
+  - "ScreenTransition"
+  - "Tofy"
+  - "Çocuk"
+  - "Yetişkin"
+uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
+---
+
+# ScreenTransition
+
+| Grup | Platform | Kitle |
+| --- | --- | --- |
+| [Tofy](grup-tofy.md) | React ve React Native | Çocuk ve Yetişkin |
+
+## Canlı örnek
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/iframe.html?id=screen-transition--overview&viewMode=story&example=1" %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/native/iframe.html?id=screen-transition--overview&viewMode=story&example=1" %}
+
+{% endtab %}
+
+{% endtabs %}
+
+[Storybook'ta 3 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/screen-transition--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+
+## Ne zaman kullanılır
+
+{% columns %}
+{% column width="50%" %}
+
+### Kullanın
+
+- Soru sorudan sonra gelirken.
+- Uygulamada bir ekrandan öbürüne geçilirken.
+- Dar ekranda yeni bir şehre gidilirken.
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+### Başkasını seçin
+
+- Aynı ekranda bölüm değişiyorsa: [Tabs](tabs.md)
+- Bir seçim ya da onay isteniyorsa: [Sheet](sheet.md)
+- Bir parça açılıp kapanıyorsa: [Collapsible](collapsible.md)
+
+{% endcolumn %}
+{% endcolumns %}
+
+## Yap ve yapma
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/screen-transition/has-heading-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/screen-transition/has-heading-yap.webp" alt="Yap: Her ekranın bir başlığı var."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Her ekranın bir başlığı var.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/screen-transition/has-heading-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/screen-transition/has-heading-yapma.webp" alt="Yapma: Ekran başlıksız geliyor."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Ekran başlıksız geliyor.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Odak yeni ekranın ilk başlığına gider. Başlık yoksa okuyucu nerede olduğunu söyleyemez.
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/screen-transition/ready-screen-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/screen-transition/ready-screen-yap.webp" alt="Yap: Hazır ekran geliyor."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Hazır ekran geliyor.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/screen-transition/ready-screen-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/screen-transition/ready-screen-yapma.webp" alt="Yapma: Dönen bir işaret kayarak geliyor."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Dönen bir işaret kayarak geliyor.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Geçiş 280 ms sürer. Boş bir ekranı getirirse çocuk iki kez bekler. Veri önce gelir, sayfa sonra kayar.
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/screen-transition/whole-screen-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/screen-transition/whole-screen-yap.webp" alt="Yap: Ekranın bütünü kayıyor."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Ekranın bütünü kayıyor.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/screen-transition/whole-screen-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/screen-transition/whole-screen-yapma.webp" alt="Yapma: Yalnızca bir buton kayıyor."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Yalnızca bir buton kayıyor.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Kayan sayfa "yeni bir yerdesin" der. Küçük parçaların kendi hareketi vardır.
+
+## Parçaları
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/screen-transition/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/screen-transition/parcalar.webp" alt="ScreenTransition bileşeninin numaralı parçaları: 1 Ekran"></picture></figure>
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+1. **Ekran.** Kendi zeminiyle gelen bütün sayfa. Geçişte iki tanesi yan yana durur.
+
+{% endcolumn %}
+{% endcolumns %}
+
+## Davranış
+
+| Durum | Ne olur |
+| --- | --- |
+| **Dokunma** | Geçiş hiç bekletmez. Ekrana dokunulunca yeni ekran hemen yerindedir ve dokunuş ona gider. |
+| **Eski ekran** | Gözden çıkana kadar durur, basılamaz ve okunmaz. İçindeki yazı gittiği hâliyle gider. |
+| **Yön** | `back` geri dönüştür, sayfa öbür yana kayar. |
+| **Yeni şehir** | `kind="city"` dar kapta Tofy'yi 2,4 saniye yürütür. 600 px ve üstünde sayfa kayar, çünkü şehre `CityWindow` içinden girilir. |
+| **Boy** | Bulunduğu alanı doldurur. İçindeki ekran kendi zeminini getirir. |
+
+## Hareket
+
+| Ne zaman | Ne olur | Token'lar |
+| --- | --- | --- |
+| **Ekran değişince** | İki sayfa birlikte yana kayar. Çocuk ekranında yola üç pati izi düşer ve silinir. | `motion.screen` `motion.fade` |
+| **Yeni şehre geçince** | Tek renk zemin gelir, Tofy baştan başa yürür. Yeni şehir o geçince belirir. | `motion.fade` |
+
+## Metin
+
+- Yeni ekranın başlığı nerede olunduğunu söyler.
+- Geçiş için ayrı bir yazı yoktur.
+
+| Kime | Yazın | Yazmayın |
+| --- | --- | --- |
+| Çocuk | *Where is the red bus?* | *Next question is coming* |
+| Yetişkin | *Ece, bu hafta* | *Rapor sayfasına yönlendiriliyorsunuz* |
+
+## Erişilebilirlik
+
+**Ekran okuyucu şöyle okur:**
+
+> Question 2 of 3. What does Mia buy?, heading level 1
+
+| Tuş | Ne yapar |
+| --- | --- |
+| <kbd>Herhangi bir tuş</kbd> | Süren geçişi bitirir, tuş yeni ekranda çalışır. |
+
+- Odak yeni ekranın ilk başlığına gider. Ekran kendi odağını seçtiyse yerinde kalır.
+- Eski ekran geçiş sürerken okuyucuya kapalıdır.
+- Azaltılmış harekette hiçbir şey kaymaz, yeni ekran 150 ms içinde belirir. Tofy yürümez.
+
+## Kod
+
+Olduğu gibi çalışır. Her derlemede denenir.
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="ScreenTransitionExample.tsx" %}
+```tsx
+import { useState } from 'react';
+import { Button, Heading, ScreenTransition, Stack, Surface } from '@tofygo/react';
+
+const screens = ['Pick a city', 'Listen to Mia', 'Read the sign'];
+
+export default function Example() {
+  const [step, setStep] = useState(0);
+  return (
+    // Anahtar değişince sayfa kayar. Odak yeni başlığa kendiliğinden gider.
+    <ScreenTransition screenKey={String(step)}>
+      <Surface tone="lilac" rounded>
+        <Stack gap="md">
+          <Heading level={2}>{screens[step]}</Heading>
+          <Button onPress={() => setStep((step + 1) % screens.length)}>Next</Button>
+        </Stack>
+      </Surface>
+    </ScreenTransition>
+  );
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="ScreenTransitionExample.tsx" %}
+```tsx
+import { useState } from 'react';
+import { Button, Heading, ScreenTransition, Stack, Surface } from '@tofygo/react-native';
+
+const screens = ['Pick a city', 'Listen to Mia', 'Read the sign'];
+
+export default function Example() {
+  const [step, setStep] = useState(0);
+  return (
+    // Anahtar değişince sayfa kayar. Odak yeni başlığa kendiliğinden gider.
+    <ScreenTransition screenKey={String(step)}>
+      <Surface tone="lilac" rounded>
+        <Stack gap="md">
+          <Heading level={2}>{screens[step]}</Heading>
+          <Button onPress={() => setStep((step + 1) % screens.length)}>Next</Button>
+        </Stack>
+      </Surface>
+    </ScreenTransition>
+  );
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
+
+## Prop'lar
+
+| Prop | Tip | Varsayılan | Ne yapar |
+| --- | --- | --- | --- |
+| `screenKey` (zorunlu) | `string` |  | Değişince geçiş oynar. |
+| `children` (zorunlu) | `ReactNode` |  | Şimdiki ekran. |
+| `direction` | `'forward' \| 'back'` |  | İleri mi, geri mi gidiliyor? |
+| `kind` | `'page' \| 'city'` |  | `city`: yeni şehre geçerken Tofy geçer, 2,4 saniye. |
+| `onEnd` | `() => void` |  | Geçiş bitince çalışır. |
+
+<details>
+
+<summary>Bütün bileşenlerde bulunan prop'lar</summary>
+
+| Prop | Tip | Varsayılan | Ne yapar |
+| --- | --- | --- | --- |
+| `testID` | `string` |  | Testte bileşeni bulmak için ad. Web'de `data-testid` olur. |
+| `className` | `string` |  | Ek sınıf. Bileşenin dışını düzenler: yer, genişlik. İçini değiştirmek için token kullanılır. Yalnızca React. |
+| `id` | `string` |  | Kök öğenin kimliği. Yalnızca React. |
+| `ref` | `Ref<HTMLDivElement>` |  | Kök öğeye ulaşır: odak vermek, ölçmek. Yalnızca React. |
+| `style` | `StyleProp<ViewStyle>` |  | Dış kutunun yeri ve boyu: `flex`, `margin`, `alignSelf`. Renk ve köşe token'dan gelir, burada değiştirilmez. Yalnızca React Native. |
+| `ref` | `Ref<HostInstance>` |  | Kök öğeye ulaşır: odak vermek, ölçmek. Yalnızca React Native. |
+
+</details>
+
+## Token'lar
+
+Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `packages/tokens/tokens/component`.
+
+<details>
+
+<summary>ScreenTransition okur: 5 bileşen token'ı</summary>
+
+| Token | Değer | Bağlı olduğu |
+| --- | --- | --- |
+| `screen-transition.steps.bottom` | 96 px |  |
+| `screen-transition.steps.fill` | açık `#8350da`, koyu `#b596e9` | `icon.primary` |
+| `screen-transition.steps.gap` | 16 px |  |
+| `screen-transition.steps.size` | 32 px |  |
+| `screen-transition.walk` | açık `#e3ddfc`, koyu `#2f1d52` | `tone.lilac.surface` |
+
+</details>
+
+Doğrudan okuduğu anlamsal değerler: `delay.pair` `layer.raised` `motion.fade` `motion.screen`
+
+## Yakın bileşenler
+
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>QuestionHeader</strong></td><td>Soru cümlesi ve onu okuyan dinle butonu.</td><td><a href="question-header.md">question-header.md</a></td><td></td></tr><tr><td><strong>CityWindow</strong></td><td>Dev patinin dört parmağından dört şehrin göründüğü, dokununca içine girilen pencere.</td><td><a href="city-window.md">city-window.md</a></td><td></td></tr><tr><td><strong>Celebration</strong></td><td>Görev ya da şehir bitince bir kez oynayan tam ekran an.</td><td><a href="celebration.md">celebration.md</a></td><td></td></tr><tr><td><strong>TofyStage</strong></td><td>Tofy’nin sahnesi: on altı hareketinden birini doğru yerde ve bir kez oynatır.</td><td><a href="tofy-stage.md">tofy-stage.md</a></td><td></td></tr></tbody></table>

@@ -19,6 +19,17 @@ describe('LessonProgress', () => {
     await expect.element(getByRole('progressbar')).toHaveAttribute('aria-valuenow', '1');
   });
 
+  it('biten her soru bir pati izi bırakır; on sorudan uzunsa çubuk çentiklere bölünür', async () => {
+    const { container, update } = await render(<LessonProgress value={6} total={10} lessonId="a" />);
+    const seen = (part: string) => container.querySelectorAll(`.tg-lesson-progress__${part}[data-visible]`).length;
+    expect(container.querySelectorAll('.tg-lesson-progress__print')).toHaveLength(10);
+    expect(seen('print')).toBe(6);
+    await update(<LessonProgress value={6} total={12} lessonId="b" />);
+    expect(container.querySelectorAll('.tg-lesson-progress__print')).toHaveLength(0);
+    expect(container.querySelectorAll('.tg-lesson-progress__notch')).toHaveLength(11);
+    expect(seen('notch')).toBe(5);
+  });
+
   it('sayı uzayınca çubuk kısalmaz', async () => {
     const { container, update } = await render(<LessonProgress value={9} total={10} />);
     const width = () => container.querySelector('.tg-lesson-progress__track')!.getBoundingClientRect().width;

@@ -10,27 +10,26 @@
  * hangi butona bağlı ve açık mı olduğu bağlamdan gelir:
  *   <Select><Button />…<AnchoredLayer title={label}><ListBox>…</ListBox></AnchoredLayer></Select>
  */
-import { createContext, use, useEffect, useId, useRef, useState, useSyncExternalStore, type HTMLAttributes, type PointerEvent, type ReactNode, type Ref, type RefObject } from 'react';
+import { use, useEffect, useEffectEvent, useId, useLayoutEffect, useRef, useState, useSyncExternalStore, type ReactNode, type Ref, type RefObject } from 'react';
+import { setInteractionModality } from 'react-aria/useFocusVisible';
 import { Dialog, OverlayTriggerStateContext } from 'react-aria-components/Dialog';
 import { I18nProvider } from 'react-aria-components/I18nProvider';
 import { Modal, ModalOverlay } from 'react-aria-components/Modal';
 import { Popover, type PopoverProps } from 'react-aria-components/Popover';
-import { useLocale, useMessages } from '@tofygo/core';
+import { commonTexts, useMessages } from '@tofygo/core';
 import { CloseIcon } from '@tofygo/icons';
 import { breakpoints } from '@tofygo/tokens';
 import { Heading } from '../Heading/Heading.tsx';
 import { IconButton } from '../IconButton/IconButton.tsx';
 import { Text } from '../Text/Text.tsx';
-import { useScope } from '../TofyProvider/context.ts';
 import { cx } from './cx.ts';
+import { useDragAway } from './drag.ts';
 import { useInterrupt } from './interrupt.ts';
+import { useLayer } from './layer.ts';
+import { PreviewContext } from './preview.ts';
 import { useMergedRef } from './refs.ts';
+import { SurfaceContext } from './surface.ts';
 import { TriggerProvider } from './trigger.tsx';
-
-const PreviewContext = createContext(false);
-
-/** Açık katmanı gövdeye değil bulunduğu yere çizer. Perde, odak tuzağı ve kaydırma kilidi yoktur; ürün ekranında kullanılmaz. */
-export const OverlayPreview = ({ children }: { children: ReactNode }) => <PreviewContext value>{children}</PreviewContext>;
 
 const wide = `(min-width: ${breakpoints.md}px)`;
 const watchWidth = (notify: () => void) => {
@@ -59,27 +58,31 @@ interface LayerProps {
 export interface AnchoredLayerProps extends LayerProps {
   ref?: Ref<HTMLElement> | undefined;
   /** Bağlı olduğu öğe ve açık mı. React Aria bağlamının içinde verilmez. */
-  anchor?: { ref: RefObject<Element | null>; isOpen: boolean; onOpenChange: (open: boolean) => void } | undefined;
+  anchor?: { ref: RefObject<Element | null>; isOpen: boolean; onOpenChange: (open: boolean) => void; /** Kapanınca odağın döneceği yer, butonu değilse: menü satırdan açıldıysa satır. */ returnTo?: RefObject<Element | null> | undefined } | undefined;
   /** İstenen yön. Sığmazsa karşı yana geçer. */
   placement?: PopoverProps['placement'];
   /** Geniş pencerede de başlık ve kapatma butonu olsun. Dar pencerede her zaman vardır. */
   header?: boolean | undefined;
   /** Dar pencerede de öğesinin yanında kalsın: klavye açıkken yazılan Combobox. */
   stay?: boolean | undefined;
+  /** İçerik bir satır listesiyse kap dar boşluk bırakır: satırların kendi iç boşluğu vardır. */
+  list?: boolean | undefined;
   /** Yer bir öğeden değil bir noktadan ölçülecekse: sağ tık. */
   getTargetRect?: PopoverProps['getTargetRect'];
 }
 
 /** Bir öğeye bağlı panel. Genişliğini bileşenin sınıfı `--_width` ile verir. */
-export function AnchoredLayer({ anchor, title, header = false, stay = false, placement = 'bottom', getTargetRect, size, className, id, testID, children, ref }: AnchoredLayerProps) {
+export function AnchoredLayer({ anchor, title, header = false, stay = false, list = false, placement = 'bottom', getTargetRect, size, className, id, testID, children, ref }: AnchoredLayerProps) {
   const layer = useLayer();
   const inherited = use(OverlayTriggerStateContext);
   const narrow = useNarrowWindow() && !stay;
   const preview = use(PreviewContext);
   const titled = header || (narrow && !preview);
   const titleId = useId();
+  const popover = useMergedRef(layer.ref, ref);
   const close = () => (anchor ? anchor.onOpenChange(false) : inherited?.close());
-  const root = { ...layer.root, id, 'data-size': size, 'data-testid': testID, 'aria-label': titled ? undefined : title, 'aria-labelledby': titled ? titleId : undefined, className: cx('tg-overlay tg-scope', className) };
+  useKeyboardFocus(anchor?.isOpen ?? false);
+  const root = { ...layer.root, id, 'data-size': size, 'data-list': list || undefined, 'data-testid': testID, 'aria-label': titled ? undefined : title, 'aria-labelledby': titled ? titleId : undefined, className: cx('tg-overlay tg-scope', className) };
   const content = (sheet: boolean) => (
     <Frame title={titled ? title : undefined} titleId={titleId} onClose={close} drag={sheet}>
       {children}
@@ -95,8 +98,8 @@ export function AnchoredLayer({ anchor, title, header = false, stay = false, pla
     <I18nProvider locale={layer.locale}>
       <Popover
         {...root}
-        {...(anchor && { triggerRef: anchor.ref, isOpen: anchor.isOpen, onOpenChange: anchor.onOpenChange, restoreFocus: anchor.ref as RefObject<HTMLElement | null> })}
-        ref={useMergedRef(layer.ref, ref)}
+        {...(anchor && { triggerRef: anchor.ref, isOpen: anchor.isOpen, onOpenChange: anchor.onOpenChange, restoreFocus: (anchor.returnTo ?? anchor.ref) as RefObject<HTMLElement | null> })}
+        ref={popover}
         placement={placement}
         getTargetRect={getTargetRect}
         data-form={narrow ? 'sheet' : 'anchored'}
@@ -119,14 +122,20 @@ export interface ModalLayerProps extends LayerProps {
   description?: string | undefined;
   actions?: ReactNode;
   closeOnOutsidePress?: boolean | undefined;
+  /** Açılınca odağın gideceği öğe: yazılacak alan. Verilmezse odak pencerenin kendisindedir, silme penceresinde zararsız butondadır. */
+  firstFocus?: string | undefined;
 }
 
+/** Geri alınamayan bir iş varsa odak ondan önceki, zararsız butona gider: hemen basılan Enter hiçbir şeyi silmez. */
+const SAFE_ACTION = ".tg-overlay__actions:has(> [data-variant='critical']) > :not([data-variant='critical'])";
+
 /** Perdeli pencere. Açılınca odak pencereye geçer, kapanınca geldiği yere döner; arkası okunmaz ve kaymaz. */
-export function ModalLayer({ open, onOpenChange, form, size, title, description, actions, closeOnOutsidePress = true, className, id, testID, children, ref }: ModalLayerProps) {
+export function ModalLayer({ open, onOpenChange, form, size, title, description, actions, closeOnOutsidePress = true, firstFocus = SAFE_ACTION, className, id, testID, children, ref }: ModalLayerProps) {
   const layer = useLayer();
   const preview = use(PreviewContext);
   const titleId = useId();
   const descriptionId = useId();
+  useKeyboardFocus(open);
   const labels = { 'aria-labelledby': titleId, 'aria-describedby': description ? descriptionId : undefined };
   const root = { ...layer.root, className: 'tg-overlay tg-scope', 'data-form': form, 'data-modal': '' };
   const panel = { id, 'data-size': size, 'data-testid': testID, className: cx('tg-overlay__panel', className) };
@@ -138,6 +147,7 @@ export function ModalLayer({ open, onOpenChange, form, size, title, description,
   if (preview)
     return open ? (
       <div {...root} data-preview="" data-entering="">
+        {form === 'sheet' && <span className="tg-overlay__scrim" />}
         <div {...panel} {...labels} ref={ref as Ref<HTMLDivElement>} role="group">
           {content}
         </div>
@@ -150,6 +160,7 @@ export function ModalLayer({ open, onOpenChange, form, size, title, description,
         <span className="tg-overlay__scrim" />
         <Modal {...panel} ref={ref as Ref<HTMLDivElement>}>
           <Dialog {...labels} className="tg-overlay__dialog">
+            <FirstFocus root={layer.ref} on={firstFocus} />
             {content}
           </Dialog>
         </Modal>
@@ -158,11 +169,21 @@ export function ModalLayer({ open, onOpenChange, form, size, title, description,
   );
 }
 
-/** Gövdeye çizilen kökün taşıdıkları: tetikleyicinin temasını, kitlesini, kontrastını ve dilini yitirmesin. */
-function useLayer() {
-  const ref = useRef<HTMLElement>(null);
-  const { tag } = useLocale();
-  return { ref, locale: tag, root: { ...useScope(), lang: tag } };
+/** React Aria odağı pencereye, içeride odaklanan bir öğe yoksa verir. Öğe ondan önce burada odaklanır. */
+function FirstFocus({ root, on }: { root: RefObject<HTMLElement | null>; on: string }) {
+  const first = useEffectEvent(() => root.current?.querySelector<HTMLElement>(on)?.focus({ preventScroll: true }));
+  useEffect(() => first(), []);
+  return null;
+}
+
+/**
+ * Tarayıcı, butona Enter ile basılmasını ekran okuyucu tıklaması gibi bildirir; React Aria da odağı geçişler bitene kadar
+ * bekletir. Odak halkası görünüyorsa basan klavyedir: odak beklemeden katmana geçer, hemen basılan Escape de çalışır.
+ */
+function useKeyboardFocus(isOpen: boolean) {
+  useLayoutEffect(() => {
+    if (isOpen && document.activeElement?.matches(':focus-visible')) setInteractionModality('keyboard');
+  }, [isOpen]);
 }
 
 /** Geliş ya da gidiş sürerken ekrana dokunulursa katman beklemeden son hâline geçer. */
@@ -188,8 +209,8 @@ interface FrameProps {
 
 /** Panelin içi: başlık satırı, kayan içerik, altta sabit butonlar. */
 function Frame({ title, titleId, description, descriptionId, actions, drag, onClose, children }: FrameProps) {
-  const messages = useMessages();
-  const head = useDragToClose(onClose);
+  const messages = useMessages(commonTexts);
+  const head = useDragAway({ box: '.tg-overlay__panel', scrim: '.tg-overlay__scrim', toward: 'down', onClose });
   const body = useRef<HTMLDivElement>(null);
   const scrolls = useScrolls(body);
   return (
@@ -202,7 +223,7 @@ function Frame({ title, titleId, description, descriptionId, actions, drag, onCl
             {title}
           </Heading>
           <div className="tg-overlay__close">
-            <IconButton icon={CloseIcon} label={messages.common.close} size="md" onPress={onClose} />
+            <IconButton icon={CloseIcon} label={messages.close} size="md" onPress={onClose} />
           </div>
         </div>
       )}
@@ -213,7 +234,8 @@ function Frame({ title, titleId, description, descriptionId, actions, drag, onCl
               {description}
             </Text>
           )}
-          {children}
+          {/* Panel kendi zeminini çizer. */}
+          <SurfaceContext value={null}>{children}</SurfaceContext>
         </div>
       )}
       {actions && (
@@ -236,55 +258,4 @@ function useScrolls(box: RefObject<HTMLElement | null>): boolean {
     return () => observer.disconnect();
   }, [box]);
   return scrolls;
-}
-
-/** Bu hızdan (px/ms) çabuk atılan panel, yol kısa da olsa kapanır. */
-const FLICK = 0.5;
-
-/** Başlığından tutulan panel parmağı izler. Üçte biri indiyse ya da hızla atıldıysa kapanır, yoksa yerine döner. */
-function useDragToClose(onClose: () => void): HTMLAttributes<HTMLElement> {
-  const drag = useRef<{ start: number; last: number; time: number; speed: number } | null>(null);
-  const place = (event: PointerEvent<HTMLElement>, offset: number, dragging: boolean) => {
-    const panel = event.currentTarget.closest<HTMLElement>('.tg-overlay__panel');
-    const scrim = panel?.parentElement?.querySelector<HTMLElement>(':scope > .tg-overlay__scrim');
-    if (!panel) return 0;
-    const height = panel.offsetHeight;
-    panel.toggleAttribute('data-dragging', dragging);
-    panel.style.transform = offset ? `translateY(${offset}px)` : '';
-    if (scrim) scrim.style.opacity = offset ? String(1 - offset / height) : '';
-    return offset / height;
-  };
-  const release = (event: PointerEvent<HTMLElement>, canClose: boolean) => {
-    const now = drag.current;
-    if (!now) return;
-    drag.current = null;
-    const offset = Math.max(0, now.last - now.start);
-    const rested = event.timeStamp - now.time > 100;
-    if (!canClose || offset === 0 || !(place(event, offset, false) > 1 / 3 || (!rested && now.speed > FLICK))) {
-      place(event, 0, false);
-      return;
-    }
-    onClose();
-    // Uygulama kapatmadıysa panel aşağıda kalmasın.
-    const target = { currentTarget: event.currentTarget } as PointerEvent<HTMLElement>;
-    requestAnimationFrame(() => target.currentTarget.closest('[data-exiting]') || place(target, 0, false));
-  };
-  return {
-    onPointerDown: (event) => {
-      if (event.button !== 0 || (event.target as Element).closest('button')) return;
-      event.currentTarget.setPointerCapture(event.pointerId);
-      drag.current = { start: event.clientY, last: event.clientY, time: event.timeStamp, speed: 0 };
-    },
-    onPointerMove: (event) => {
-      const now = drag.current;
-      if (!now) return;
-      const elapsed = event.timeStamp - now.time;
-      if (elapsed > 0) now.speed = (event.clientY - now.last) / elapsed;
-      now.last = event.clientY;
-      now.time = event.timeStamp;
-      place(event, Math.max(0, now.last - now.start), true);
-    },
-    onPointerUp: (event) => release(event, true),
-    onPointerCancel: (event) => release(event, false),
-  };
 }

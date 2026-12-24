@@ -88,4 +88,13 @@ describe('Textarea', () => {
     );
     await expectNoAxeProblems(container);
   });
+
+  it('alandan çıkınca yazılanla haber verir', async () => {
+    const onBlur = vi.fn();
+    const { getByLabelText } = await render(<Textarea label="Story" onBlur={onBlur} />);
+    await userEvent.fill(getByLabelText('Story', { exact: true }), 'A cat.');
+    expect(onBlur).not.toHaveBeenCalled();
+    await userEvent.keyboard('{Tab}');
+    expect(onBlur).toHaveBeenCalledExactlyOnceWith('A cat.');
+  });
 });

@@ -4,7 +4,7 @@ Pakette 225 ikon var. Hepsi dolu lekedir, tek renktir ve en küçük boyu 24 px'
 
 | Kaynak | Sayı | Ne zaman kullanılır |
 |---|---:|---|
-| TofyGo | 20 | Her zaman önce bunlar. Markanın 19 çizimi değişmeden durur. "Henüz değil", yeniden çiziminin sakin hareketli hâlidir. |
+| TofyGo | 20 | Her zaman önce bunlar. Markanın 19 çizimi değişmeden durur. "Henüz değil", yeniden çiziminin sakin hareketli hâlidir: şekli aynı, adı ve hareketi ayrıdır. |
 | Solar Bold | 156 | Markada karşılığı olmayan genel işler |
 | Yeni çizim | 49 | Solar'da olmayan ya da ince kalan işaretler: ok, artı, arama, mikrofon, pati izi, pasaport damgası |
 

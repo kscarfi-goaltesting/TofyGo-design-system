@@ -1,0 +1,21 @@
+{
+  "$description": "NumberInput: sayı alanı. Kutunun kendisi field.json, butonları field-action.json içindedir",
+  "number-input": {
+    "max-width": {
+      "$type": "dimension",
+      "$value": {
+        "value": 240,
+        "unit": "px"
+      },
+      "$description": "İki buton birbirine yakın kalır, el uzağa gitmez. Yazıyla birlikte büyür",
+      "$extensions": {
+        "com.tofygo.with-text": true
+      }
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{inner.xs}",
+      "$description": "Sayı ile birimi arası"
+    }
+  }
+}

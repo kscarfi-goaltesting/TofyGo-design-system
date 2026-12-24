@@ -5,6 +5,8 @@ import {
   cityNames,
   neighbourNames,
   neighbours,
+  poseNames,
+  poses,
   sceneNames,
   scenes,
   teachingNames,
@@ -19,6 +21,7 @@ const childTexts: [string, string][] = [
   ...sceneNames.map((name): [string, string] => [`scenes.${name}`, scenes[name].alt]),
   ...wordNames.map((name): [string, string] => [`words.${name}`, words[name].alt]),
   ...neighbourNames.map((name): [string, string] => [`neighbours.${name}`, neighbours[name].alt]),
+  ...poseNames.map((name): [string, string] => [`poses.${name}`, poses[name].alt]),
   ...teachingNames.flatMap((name): [string, string][] => {
     const { alt, caption } = teachingPictures[name]
     return [[`teaching.${name}`, alt], ...(caption === undefined ? [] : [[`teaching.${name}.caption`, caption] as [string, string]])]
@@ -29,6 +32,7 @@ const turkishTexts: [string, string][] = [
   ...cityNames.map((name): [string, string] => [`cities.${name}`, cities[name].altTr]),
   ...sceneNames.map((name): [string, string] => [`scenes.${name}`, scenes[name].altTr]),
   ...neighbourNames.map((name): [string, string] => [`neighbours.${name}`, neighbours[name].altTr]),
+  ...poseNames.map((name): [string, string] => [`poses.${name}`, poses[name].altTr]),
   ...teachingNames.map((name): [string, string] => [`teaching.${name}`, teachingPictures[name].altTr]),
 ]
 

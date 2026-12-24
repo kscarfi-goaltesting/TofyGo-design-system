@@ -1,0 +1,231 @@
+{
+  "$description": "Kelime kartının ortak yüzü: çizim üstte, kelime altta",
+  "word-face": {
+    "art": {
+      "sm": {
+        "$type": "dimension",
+        "$value": {
+          "value": 64,
+          "unit": "px"
+        },
+        "$description": "Eşleme satırı ve küçük taş"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": {
+          "value": 96,
+          "unit": "px"
+        }
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": {
+          "value": 200,
+          "unit": "px"
+        },
+        "$description": "Tek başına duran büyük kart"
+      }
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.xs}"
+    },
+    "type": {
+      "sm": {
+        "$type": "typography",
+        "$value": "{type.label}"
+      },
+      "md": {
+        "$type": "typography",
+        "$value": "{type.question}"
+      },
+      "lg": {
+        "$type": "typography",
+        "$value": "{type.word}"
+      }
+    },
+    "message": {
+      "$type": "dimension",
+      "$value": {
+        "value": 56,
+        "unit": "px"
+      },
+      "$description": "Ses gelmeyince dinle butonunun altına yazılan cümlenin yeri"
+    },
+    "lift": {
+      "$type": "dimension",
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "$description": "Kelime çalarken çizimin kalktığı yol"
+    },
+    "badge": {
+      "height": {
+        "sm": {
+          "$type": "dimension",
+          "$value": {
+            "value": 24,
+            "unit": "px"
+          },
+          "$description": "Harf taşının işareti"
+        },
+        "md": {
+          "$type": "dimension",
+          "$value": {
+            "value": 32,
+            "unit": "px"
+          }
+        }
+      },
+      "padding": {
+        "$type": "dimension",
+        "$value": "{inner.md}"
+      },
+      "padding-icon": {
+        "$type": "dimension",
+        "$value": "{inner.sm}"
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": "{inner.xs}"
+      },
+      "center": {
+        "$type": "dimension",
+        "$value": {
+          "value": 4,
+          "unit": "px"
+        },
+        "$description": "İşaretin ortası kartın üst kenarından bu kadar içeride durur; gerisi dışarı taşar"
+      },
+      "end": {
+        "sm": {
+          "$type": "dimension",
+          "$value": {
+            "value": 8,
+            "unit": "px"
+          },
+          "$description": "Harf taşından yana taşan pay: yandaki taşa değmez"
+        },
+        "md": {
+          "$type": "dimension",
+          "$value": {
+            "value": 4,
+            "unit": "px"
+          },
+          "$description": "Kartın köşesinden yana taşan pay"
+        }
+      },
+      "type": {
+        "$type": "typography",
+        "$value": "{type.helper-strong}"
+      },
+      "fill": {
+        "selected": {
+          "$type": "color",
+          "$value": "{fill.primary.default}"
+        },
+        "correct": {
+          "$type": "color",
+          "$value": "{fill.correct.default}"
+        },
+        "not-yet": {
+          "$type": "color",
+          "$value": "{fill.not-yet.default}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{fill.neutral.pressed}",
+          "$description": "Denenmiş şıkkın sakin sözü"
+        }
+      },
+      "text": {
+        "selected": {
+          "$type": "color",
+          "$value": "{text.on-primary}"
+        },
+        "correct": {
+          "$type": "color",
+          "$value": "{text.on-correct}"
+        },
+        "not-yet": {
+          "$type": "color",
+          "$value": "{text.on-not-yet}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{text.on-neutral}"
+        }
+      },
+      "icon": {
+        "sm": {
+          "$type": "dimension",
+          "$value": {
+            "value": 16,
+            "unit": "px"
+          },
+          "$description": "24 piksellik işarette ikonun çevresinde boşluk kalsın diye"
+        }
+      }
+    },
+    "fill": {
+      "default": {
+        "$type": "color",
+        "$value": "{surface.default}"
+      },
+      "pressed": {
+        "$type": "color",
+        "$value": "{fill.neutral.default}"
+      },
+      "selected": {
+        "$type": "color",
+        "$value": "{surface.selected}"
+      },
+      "correct": {
+        "$type": "color",
+        "$value": "{fill.correct.subtle}"
+      },
+      "not-yet": {
+        "$type": "color",
+        "$value": "{fill.not-yet.subtle}"
+      }
+    },
+    "border": {
+      "default": {
+        "$type": "color",
+        "$value": "{border.control}",
+        "$description": "Yalnızca dokunulan kartta"
+      },
+      "selected": {
+        "$type": "color",
+        "$value": "{border.selected}"
+      },
+      "correct": {
+        "$type": "color",
+        "$value": "{border.correct}"
+      },
+      "not-yet": {
+        "$type": "color",
+        "$value": "{border.not-yet}"
+      }
+    },
+    "paw": {
+      "top": {
+        "$type": "dimension",
+        "$value": {
+          "value": 128,
+          "unit": "px"
+        },
+        "$description": "Küçük kartın üst köşesi: iki satırlı başlıkta da tek satırlıda da iz aynı boydadır"
+      },
+      "bottom": {
+        "$type": "dimension",
+        "$value": {
+          "value": 240,
+          "unit": "px"
+        },
+        "$description": "Köşeden taşan izin en büyük eni. Yarısı kadarı görünür"
+      }
+    }
+  }
+}

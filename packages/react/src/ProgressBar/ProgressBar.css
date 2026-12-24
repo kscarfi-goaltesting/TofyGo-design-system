@@ -1,0 +1,83 @@
+/* Ad ve sayı üstte, çubuk altta. Ad gizliyse sayı çubuğun yanına geçer. */
+.tg-progress-bar {
+  position: relative;
+  display: grid;
+  grid-template: 'label value' 'track track' / minmax(0, 1fr) fit-content(60%);
+  gap: var(--tg-progress-bar-gap) var(--tg-progress-bar-space);
+  align-items: end;
+  min-inline-size: 0;
+  --_height: var(--tg-progress-height-md);
+}
+
+.tg-progress-bar:where([data-beside]) {
+  grid-template: 'track value' / minmax(0, 1fr) auto;
+  align-items: center;
+}
+
+.tg-progress-bar:where([data-size='sm']) {
+  --_height: var(--tg-progress-height-sm);
+}
+
+.tg-progress-bar:where([data-size='lg']) {
+  --_height: var(--tg-progress-height-lg);
+}
+
+.tg-progress-bar__label {
+  grid-area: label;
+  color: var(--tg-text-default);
+  font: var(--tg-progress-bar-label);
+  overflow-wrap: break-word;
+}
+
+.tg-progress-bar__value {
+  overflow-wrap: anywhere;
+  display: inline-flex;
+  grid-area: value;
+  gap: var(--tg-space-xs);
+  align-items: center;
+  color: var(--tg-text-soft);
+  font: var(--tg-progress-bar-value);
+  font-variant-numeric: tabular-nums;
+}
+
+.tg-progress-bar__track {
+  grid-area: track;
+  block-size: var(--_height);
+  overflow: hidden;
+  border-radius: var(--tg-progress-radius);
+  background-color: var(--tg-progress-empty);
+}
+
+.tg-progress-bar__fill {
+  display: block;
+  block-size: 100%;
+  border-radius: inherit;
+  background-color: var(--tg-progress-full);
+  transform: translateX(calc((var(--_ratio) - 1) * 100%));
+  transition: transform var(--tg-motion-progress);
+}
+
+/* Süresi bilinmeyen iş: parça gidip gelir. Azaltılmış harekette başta durur, ne olduğunu yazı söyler. */
+.tg-progress-bar__fill:where([data-waiting]) {
+  inline-size: calc(var(--tg-progress-bar-wait-width) * 100%);
+  transform: none;
+  transition: none;
+  animation: tg-progress-bar-wait var(--tg-motion-loading) infinite;
+}
+
+@keyframes tg-progress-bar-wait {
+  50% {
+    transform: translateX(calc((1 / var(--tg-progress-bar-wait-width) - 1) * 100%));
+  }
+}
+
+@media (forced-colors: active) {
+  .tg-progress-bar__track {
+    border: var(--tg-line-width-control) solid CanvasText;
+  }
+
+  .tg-progress-bar__fill {
+    forced-color-adjust: none;
+    background-color: Highlight;
+  }
+}

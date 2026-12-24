@@ -6,6 +6,21 @@ import { TofyProvider, type TofyProviderProps } from '../src/index.ts';
 import '@tofygo/art/fonts.css';
 import '../src/styles.css';
 
+/**
+ * Klavyeyi testin sayfasına verir. Testler bir iframe içinde koşar ve `userEvent.tab()`, `click` ile `keyboard`'ın tersine
+ * odağı önce oraya taşımaz: sayfaya henüz dokunulmadıysa Tab dıştaki sayfaya gider. Firefox'ta içeri hiç girmeyebilir.
+ * `document.hasFocus()` burada kanıt değildir: Playwright onu her sayfada `true` yapar. Dıştaki sayfanın odağına bakılır.
+ */
+async function takeKeyboard() {
+  const frame = window.frameElement;
+  const holds = () => !frame || frame.ownerDocument.activeElement === frame;
+  for (let round = 0; !holds() && round < 50; round++) {
+    window.focus();
+    await new Promise(requestAnimationFrame);
+  }
+  if (!holds()) throw new Error('Testin sayfası klavyeyi alamadı: Tab dıştaki sayfaya gider.');
+}
+
 /** Bileşeni sağlayıcının içinde çizer; istenen ses ve titreşimleri de toplar. */
 export async function render(ui: ReactNode, provider: Omit<TofyProviderProps, 'children'> = {}) {
   const onSound = vi.fn();
@@ -16,6 +31,7 @@ export async function render(ui: ReactNode, provider: Omit<TofyProviderProps, 'c
     </TofyProvider>
   );
   const screen = await renderPlain(wrap(ui));
+  await takeKeyboard();
   return { ...screen, onSound, onHaptic, update: (next: ReactNode) => screen.rerender(wrap(next)) };
 }
 
@@ -32,4 +48,17 @@ export function touchSize(element: Element) {
   const after = getComputedStyle(element, '::after');
   const grows = after.content !== 'none' && after.position === 'absolute';
   return { width: grows ? Math.max(box.width, parseFloat(after.width)) : box.width, height: grows ? Math.max(box.height, parseFloat(after.height)) : box.height };
+}
+
+/** Yan yana ya da alt alta duran dokunma alanlarının arasındaki en küçük boşluk. Görünen kutu değil, basılan alan ölçülür. */
+export function touchGap(elements: Element[]) {
+  const areas = elements.map((element) => {
+    const box = element.getBoundingClientRect();
+    const { width, height } = touchSize(element);
+    const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
+    return { left: x - width / 2, right: x + width / 2, top: y - height / 2, bottom: y + height / 2 };
+  });
+  const least = Math.min(...areas.slice(1).map((next, index) => Math.max(next.left - areas[index]!.right, next.top - areas[index]!.bottom)));
+  // Tarayıcı kutuları 1/64 piksele yuvarlar: 7,99999 sekizdir.
+  return Math.round(least * 64) / 64;
 }

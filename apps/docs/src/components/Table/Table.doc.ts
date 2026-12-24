@@ -1,0 +1,60 @@
+import type { ComponentDoc } from '../../doc.ts';
+
+export default {
+  summary: 'Aynı türden kayıtları sütunlarla yan yana gösterir; dar kapta her satır bir kart olur.',
+  when: ['Yetişkin birkaç kaydı aynı sütunlara bakarak karşılaştırır: kelime listeleri, haftalar.', 'Satırlar sıralanır ya da birkaçı birlikte seçilir.'],
+  whenNot: [
+    { text: 'Tek bir kaydın bilgileri gösterilecekse', use: 'DescriptionList' },
+    { text: 'Satırda yalnızca bir ad ve bir ok varsa', use: 'ListItem' },
+    { text: 'Çocukların başarısı sıralanacaksa. Hiçbir ekranda sıralama ve kıyas yoktur' },
+    { text: 'Çocuk ekranında. Sütunlu bilgi çocuğa göre değildir', use: 'Card' },
+  ],
+  anatomy: {
+    story: 'Selecting',
+    width: 680,
+    parts: [
+      { name: 'Ad', selector: '.tg-table__caption', text: 'Tablonun neyi gösterdiği.' },
+      { name: 'Seçilen sayısı', selector: '.tg-table__count', text: 'Seçim varken görünür ve duyurulur.' },
+      { name: 'Sütun başlığı', selector: '.tg-table__header:not([aria-sort])', text: 'Değerlerin ne olduğu. Sayı sütununda değer gibi sona yaslanır.' },
+      { name: 'Sıralama', selector: '.tg-table__header[data-align="end"] .tg-table__sort', text: 'Basınca satırlar o sütuna göre dizilir. Sıralı sütunun oku mordur.' },
+      { name: 'Seçme kutusu', selector: '.tg-table__row .tg-table__select', text: 'Satırın adıyla okunur.' },
+      { name: 'Satır', selector: '.tg-table__row[data-selected]', text: 'Bir kayıt. Adı kalın yazılan `primary` sütunudur. Seçilince zemini mora döner.' },
+    ],
+  },
+  rules: [
+    { id: 'numbers-end', wide: 'end', do: 'Sayılar sütunun sonuna yaslı.', dont: 'Sayılar yazı gibi başa yaslı.', why: 'Basamaklar alt alta gelince büyük sayı bakar bakmaz ayrılır.' },
+    { id: 'no-ranking', wide: true, do: 'Tablo konuları gösteriyor.', dont: 'Tablo öğrencileri sıraya diziyor.', why: 'TofyGo hiçbir ekranda çocukları birbiriyle kıyaslamaz.' },
+    { id: 'more-than-one', wide: true, do: 'Tek kayıt ad ve değer olarak yazılı.', dont: 'Tek satır için başlıklı tablo kurulmuş.', why: 'Karşılaştırılacak ikinci satır yoksa sütun başlığı yalnızca kalabalıktır.' },
+  ],
+  behavior: [
+    { topic: 'Dar kap', text: '600 px altında her satır bir karttır. Başlığı `primary` sütunudur, öbür sütunların adı değerin yanında yazar.' },
+    { topic: 'Boylar', text: 'Satır 40, 48 ya da 56 px’tir. İçine konan bir Badge satırı uzatmaz.' },
+    { topic: 'Sıralama', text: 'Geniş kapta başlığa basılır. Dar kapta sütun listeden, yön yanındaki butondan seçilir. Satırları uygulama sıralar.' },
+    { topic: 'Seçme', text: '`selected` verilince kutular gelir. Başka sayfada seçilen satırlar korunur.' },
+    { topic: 'Yüklenirken', text: 'Satır yoksa dört yer tutucu durur. Satır varsa yenisi gelene kadar yerinde kalır.' },
+    { topic: 'Boş hâl', text: 'Kayıt yoksa `empty` görünür. Verilmezse “No rows yet.” yazar.' },
+    { topic: 'Uzun metin', text: 'Hücredeki yazı alt satıra iner, kesilmez. Tablo yana kaymaz.' },
+    { topic: 'Hata hâli', text: 'Tablonun hata hâli yoktur. Kayıtlar gelemezse tablonun yerine `Alert` ve yeniden deneme butonu konur.' },
+  ],
+  motion: { moments: [] },
+  writing: {
+    rules: ['Sütun adı bir ya da iki kelimedir.', 'Tablonun adı satırların ne olduğunu söyler.', 'Boş hâl ne yapılacağını söyler.'],
+    examples: [
+      { audience: 'adult', good: 'Word lists', bad: 'Data table' },
+      { audience: 'adult', good: 'No word lists yet.', bad: 'No data found.' },
+    ],
+  },
+  accessibility: {
+    keyboard: [
+      { keys: 'Tab', does: 'Sıralama butonları ve seçme kutuları arasında gezer.' },
+      { keys: 'Enter ya da Boşluk', does: 'Sütunu sıralar. Yeniden basınca ters çevirir.' },
+      { keys: 'Boşluk', does: 'Satırı seçer ya da bırakır.' },
+    ],
+    says: ['Word lists, table, 5 rows, 4 columns', 'Sort by Words, button', 'Words, descending order', 'Select Animals, checkbox, checked'],
+    notes: [
+      'Geniş kapta gerçek `table`, dar kapta liste ve ad değer çiftleri çizilir. İkisi de kendi rolüyle okunur.',
+      'Native ekran okuyucusu tablo gezinmesi sunmaz: hücreler sırayla okunur.',
+    ],
+  },
+  related: ['DescriptionList', 'ListItem', 'Pagination', 'EmptyState', 'Checkbox'],
+} satisfies ComponentDoc;

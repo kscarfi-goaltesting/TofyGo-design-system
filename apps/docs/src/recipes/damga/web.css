@@ -8,8 +8,8 @@
 }
 
 .stamp__art {
-  inline-size: 8rem;
-  rotate: var(--tg-tilt-stamp);
+  inline-size: 8rem; /* token-dışı: örneğin ölçüsü */
+  rotate: calc(var(--tg-tilt-stamp) * 1deg);
 
   /* Yukarıda bekler, hızlı basar. Bekleme token'ın içindedir. */
   animation:
@@ -18,7 +18,7 @@
 }
 
 .stamp__ring {
-  inline-size: 8rem;
+  inline-size: 8rem; /* token-dışı: örneğin ölçüsü */
   aspect-ratio: 1;
   border: var(--tg-line-width-focus) solid var(--tg-tone-paper-paw);
   border-radius: 50%;

@@ -1,0 +1,45 @@
+import { userEvent } from 'vitest/browser';
+import { describe, expect, it } from 'vitest';
+import { expectNoAxeProblems, render } from '../../test/render.tsx';
+import { Text } from '../Text/Text.tsx';
+import { ScrollArea } from './ScrollArea.tsx';
+
+const lines = (count: number) => Array.from({ length: count }, (_, index) => <Text key={index}>Word {index + 1}</Text>);
+
+describe('ScrollArea', () => {
+  it('sığmayan içerik klavyeyle kayar', async () => {
+    const { getByRole, container } = await render(<ScrollArea label="Word list">{lines(40)}</ScrollArea>);
+    const area = getByRole('group', { name: 'Word list' });
+    await expect.element(area).toHaveAttribute('tabindex', '0');
+    await userEvent.tab();
+    await expect.element(area).toHaveFocus();
+    await userEvent.keyboard('{End}');
+    await expect.poll(() => area.element().scrollTop).toBeGreaterThan(100);
+    await expectNoAxeProblems(container);
+  });
+
+  it('sığan içerikte boş bir Tab durağı olmaz', async () => {
+    const { getByRole } = await render(<ScrollArea label="Word list">{lines(2)}</ScrollArea>);
+    await expect.element(getByRole('group')).not.toHaveAttribute('tabindex');
+  });
+
+  it('devamı olan ucu çizgiyle gösterir', async () => {
+    const { getByRole, container } = await render(<ScrollArea label="Word list">{lines(40)}</ScrollArea>);
+    const edge = (at: string) => container.querySelector(`[data-at='${at}']`)!;
+    await expect.poll(() => edge('end').hasAttribute('data-visible')).toBe(true);
+    expect(edge('start').hasAttribute('data-visible')).toBe(false);
+    const view = getByRole('group').element();
+    view.scrollTop = view.scrollHeight;
+    await expect.poll(() => edge('start').hasAttribute('data-visible')).toBe(true);
+    await expect.poll(() => edge('end').hasAttribute('data-visible')).toBe(false);
+  });
+
+  it('yana kayan alan sayfayı taşırmaz', async () => {
+    const { container } = await render(
+      <ScrollArea label="Cities" orientation="horizontal">
+        <div style={{ width: 2000 }}>Istanbul</div>
+      </ScrollArea>,
+    );
+    expect(container.scrollWidth).toBeLessThanOrEqual(container.clientWidth);
+  });
+});

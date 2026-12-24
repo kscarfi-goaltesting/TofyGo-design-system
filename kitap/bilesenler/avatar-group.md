@@ -1,0 +1,299 @@
+---
+description: "Bir sınıfı ya da aileyi yan yana duran işaretlerle gösterir, sığmayanı sayıyla yazar."
+icon: align-left
+tone: paper
+keywords:
+  - "AvatarGroup"
+  - "Yazı ve düzen"
+  - "Yetişkin"
+uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
+---
+
+# AvatarGroup
+
+| Grup | Platform | Kitle |
+| --- | --- | --- |
+| [Yazı ve düzen](grup-yazi-ve-duzen.md) | React ve React Native | Yetişkin |
+
+## Canlı örnek
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/iframe.html?id=avatar-group--default&viewMode=story&example=1" %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/native/iframe.html?id=avatar-group--default&viewMode=story&example=1" %}
+
+{% endtab %}
+
+{% endtabs %}
+
+[Storybook'ta 3 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/avatar-group--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+
+## Ne zaman kullanılır
+
+{% columns %}
+{% column width="50%" %}
+
+### Kullanın
+
+- Bir kartta "bu sınıfta kimler var" sorusuna bir bakışta yanıt vermek için.
+- Ailedeki çocukları tek satırda göstermek için.
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+### Başkasını seçin
+
+- Her kişiye ayrı ayrı dokunulacaksa: [ChildRow](child-row.md)
+- Tek kişi varsa: [Avatar](avatar.md)
+- Yalnızca kaç kişi olduğu önemliyse: "24 children" yaz: [Text](text.md)
+
+{% endcolumn %}
+{% endcolumns %}
+
+## Yap ve yapma
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/avatar-group/no-rank-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/avatar-group/no-rank-yap.webp" alt="Yap: Sıra alfabetik."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Sıra alfabetik.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/avatar-group/no-rank-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/avatar-group/no-rank-yapma.webp" alt="Yapma: Öne en çok yıldız alan konmuş."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Öne en çok yıldız alan konmuş.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Sıra bir başarı listesi gibi okunur. Çocuklar arkadaşlarıyla değil, kendi dünüyle karşılaştırılır.
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/avatar-group/few-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/avatar-group/few-yap.webp" alt="Yap: Beş kişi ve kalan sayı."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Beş kişi ve kalan sayı.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/avatar-group/few-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/avatar-group/few-yapma.webp" alt="Yapma: Yirmi dört işaret arka arkaya."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Yirmi dört işaret arka arkaya.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Uzun dizide kimse aranmaz, yalnızca yer kaplar. Tam liste kendi sayfasında durur.
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/avatar-group/label-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/avatar-group/label-yap.webp" alt="Yap: Hangi sınıf olduğu yazıyor."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Hangi sınıf olduğu yazıyor.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/avatar-group/label-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/avatar-group/label-yapma.webp" alt="Yapma: İşaretler tek başına duruyor."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** İşaretler tek başına duruyor.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Grubun adı görünmüyorsa öğretmen hangi sınıfa baktığını bilemez.
+
+## Parçaları
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/avatar-group/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/avatar-group/parcalar.webp" alt="AvatarGroup bileşeninin numaralı parçaları: 1 Kişi, 2 Kalanlar"></picture></figure>
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+1. **Kişi.** Her kişi bir `Avatar`. Üst üste binmezler, harfleri okunur.
+2. **Kalanlar.** `max` sayısını aşan kişiler. Rengi sakindir, bir kişi sanılmaz.
+
+{% endcolumn %}
+{% endcolumns %}
+
+## Davranış
+
+| Durum | Ne olur |
+| --- | --- |
+| **Dar kap** | Sığmayan işaretler alt satıra iner, hiçbiri kesilmez. |
+| **Kalan sayı** | `max` verilmezse herkes görünür. Verilirse kalanlar "+3" diye yazılır. |
+
+## Hareket
+
+Bu bileşen kıpırdamaz. Göz, ekrandaki asıl harekete kalır.
+
+## Metin
+
+- Grubun adı kişilerin kim olduğunu söyler: sınıfın adı ya da "Family".
+
+| Kime | Yazın | Yazmayın |
+| --- | --- | --- |
+| Yetişkin | *Class 4A* | *Top students* |
+
+## Erişilebilirlik
+
+**Ekran okuyucu şöyle okur:**
+
+> Class 4A, list, 6 items
+>
+> Deniz, image
+>
+> 3 more people
+
+- Web’de her kişi ayrı okunur. Telefonda grup tek durakta okunur: "Class 4A: Deniz, Mira and 3 more people".
+
+## Kod
+
+Olduğu gibi çalışır. Her derlemede denenir.
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="AvatarGroupExample.tsx" %}
+```tsx
+import { AvatarGroup, Card, Heading, Stack } from '@tofygo/react';
+
+const children = [
+  { id: 'a', name: 'Ada', ink: 'city-park' },
+  { id: 'b', name: 'Deniz', ink: 'passport' },
+  { id: 'c', name: 'Emre', ink: 'dusk' },
+  { id: 'd', name: 'Lina', ink: 'street-light' },
+] as const;
+
+export default function Example() {
+  return (
+    <Card>
+      <Stack gap="sm">
+        <Heading level={3}>Class 4A</Heading>
+        <AvatarGroup label="Class 4A" avatars={children} max={3} />
+      </Stack>
+    </Card>
+  );
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="AvatarGroupExample.tsx" %}
+```tsx
+import { AvatarGroup, Card, Heading, Stack } from '@tofygo/react-native';
+
+const children = [
+  { id: 'a', name: 'Ada', ink: 'city-park' },
+  { id: 'b', name: 'Deniz', ink: 'passport' },
+  { id: 'c', name: 'Emre', ink: 'dusk' },
+  { id: 'd', name: 'Lina', ink: 'street-light' },
+] as const;
+
+export default function Example() {
+  return (
+    <Card>
+      <Stack gap="sm">
+        <Heading level={3}>Class 4A</Heading>
+        <AvatarGroup label="Class 4A" avatars={children} max={3} />
+      </Stack>
+    </Card>
+  );
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
+
+## Prop'lar
+
+| Prop | Tip | Varsayılan | Ne yapar |
+| --- | --- | --- | --- |
+| `label` (zorunlu) | `string` |  | Grubun adı: "Class 4A". Ekran okuyucu söyler. |
+| `avatars` (zorunlu) | `readonly (Pick<AvatarProps, 'name' \| 'ink' \| 'city' \| 'item'> & { id: string })[]` |  | Gösterilecek kişiler. `id` benzersizdir. |
+| `max` | `number` | `Infinity` | Bu sayıdan fazlası "+3" diye yazılır. |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
+
+<details>
+
+<summary>Bütün bileşenlerde bulunan prop'lar</summary>
+
+| Prop | Tip | Varsayılan | Ne yapar |
+| --- | --- | --- | --- |
+| `testID` | `string` |  | Testte bileşeni bulmak için ad. Web'de `data-testid` olur. |
+| `className` | `string` |  | Ek sınıf. Bileşenin dışını düzenler: yer, genişlik. İçini değiştirmek için token kullanılır. Yalnızca React. |
+| `id` | `string` |  | Kök öğenin kimliği. Yalnızca React. |
+| `ref` | `Ref<HTMLUListElement>` |  | Kök öğeye ulaşır: odak vermek, ölçmek. Yalnızca React. |
+| `style` | `StyleProp<ViewStyle>` |  | Dış kutunun yeri ve boyu: `flex`, `margin`, `alignSelf`. Renk ve köşe token'dan gelir, burada değiştirilmez. Yalnızca React Native. |
+| `ref` | `Ref<HostInstance>` |  | Kök öğeye ulaşır: odak vermek, ölçmek. Yalnızca React Native. |
+
+</details>
+
+## Token'lar
+
+Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `packages/tokens/tokens/component`.
+
+<details>
+
+<summary>AvatarGroup okur: 11 bileşen token'ı</summary>
+
+| Token | Değer | Bağlı olduğu |
+| --- | --- | --- |
+| `avatar.gap.lg` | 8 px |  |
+| `avatar.gap.md` | 4 px |  |
+| `avatar.gap.sm` | 4 px |  |
+| `avatar.more.fill` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
+| `avatar.more.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-neutral` |
+| `avatar.radius.lg` | 32 px |  |
+| `avatar.radius.md` | 20 px |  |
+| `avatar.radius.sm` | 12 px |  |
+| `avatar.size.lg` | 80 px |  |
+| `avatar.size.md` | 48 px |  |
+| `avatar.size.sm` | 32 px |  |
+
+</details>
+
+Doğrudan okuduğu anlamsal değerler: `line-width.control` `type.helper-strong` `type.label` `type.question`
+
+## Yakın bileşenler
+
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>Avatar</strong></td><td>Kişinin damga biçimindeki küçük işareti: baş harfi, şehir damgası ya da eşyası.</td><td><a href="avatar.md">avatar.md</a></td><td></td></tr><tr><td><strong>ChildRow</strong></td><td>Listede bir çocuğun satırı: adı ve son yaptığı iş.</td><td><a href="child-row.md">child-row.md</a></td><td></td></tr><tr><td><strong>Card</strong></td><td>İlgili birkaç bilgiyi tek kutuda toplar; istenirse kartın tamamı dokunulur.</td><td><a href="card.md">card.md</a></td><td></td></tr></tbody></table>

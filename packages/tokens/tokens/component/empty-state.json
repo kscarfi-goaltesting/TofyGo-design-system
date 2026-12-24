@@ -1,0 +1,58 @@
+{
+  "$description": "EmptyState: henüz içerik yok",
+  "empty-state": {
+    "place": {
+      "$type": "dimension",
+      "$description": "Boş damga yeri",
+      "md": {
+        "$value": {
+          "value": 72,
+          "unit": "px"
+        }
+      },
+      "lg": {
+        "$value": {
+          "value": 96,
+          "unit": "px"
+        }
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "md": {
+        "$value": {
+          "value": 28,
+          "unit": "px"
+        }
+      },
+      "lg": {
+        "$value": {
+          "value": 40,
+          "unit": "px"
+        }
+      }
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.md}"
+    },
+    "text-gap": {
+      "$type": "dimension",
+      "$value": "{space.xs}"
+    },
+    "padding": {
+      "$type": "dimension",
+      "md": {
+        "$value": "{space.md}"
+      },
+      "lg": {
+        "$value": "{space.xl}"
+      }
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{border.empty-stamp}",
+      "$description": "Kesik çizgi: burası doldurulacak"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+# Tek hikâyeyi tam ekran açar ve FIRST görünene kadar bekler: yeni açılan simülatörde ilk hikâye bir dakikayı bulur.
+# iOS bağlantıyı açmadan önce soru sorar, orada açılış parametresi kullanılır.
+appId: com.tofygo.designsystem
+---
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - launchApp:
+          arguments:
+            tofy: story?id=${STORY}&theme=light
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - stopApp
+      - openLink: tofygo://story?id=${STORY}&theme=light
+- extendedWaitUntil:
+    visible: ${FIRST}
+    timeout: 120000

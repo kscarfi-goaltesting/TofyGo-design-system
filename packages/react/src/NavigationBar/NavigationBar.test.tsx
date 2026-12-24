@@ -1,0 +1,142 @@
+import { userEvent } from 'vitest/browser';
+import { describe, expect, it, vi } from 'vitest';
+import { navigationBarSizes } from '@tofygo/core';
+import { GamepadIcon, HomeIcon, PassportIcon, PassportStampIcon } from '@tofygo/icons';
+import { expectNoAxeProblems, render, touchGap, touchSize } from '../../test/render.tsx';
+import { NavigationBar } from './NavigationBar.tsx';
+
+const items = [
+  { id: 'home', label: 'Home', icon: HomeIcon },
+  { id: 'games', label: 'Games', icon: GamepadIcon },
+  { id: 'passport', label: 'Passport', icon: PassportIcon, selectedIcon: PassportStampIcon, notice: 'New stamp' },
+];
+const settled = (container: Element) => expect.poll(() => container.getAnimations({ subtree: true }).length).toBe(0);
+
+describe('NavigationBar', () => {
+  it('adı olan bir menüdür; bulunulan sayfa ve noktanın sözü okunur', async () => {
+    const { getByRole, container } = await render(<NavigationBar items={items} value="home" />);
+    await expect.element(getByRole('navigation', { name: 'Main' })).toBeVisible();
+    await expect.element(getByRole('button', { name: 'Home' })).toHaveAttribute('aria-current', 'page');
+    await expect.element(getByRole('button', { name: 'Games' })).not.toHaveAttribute('aria-current');
+    await expect.element(getByRole('button', { name: 'Passport (New stamp)' })).toBeVisible();
+    await settled(container);
+    await expectNoAxeProblems(container);
+  });
+
+  it('dokununca haber verir ve ses ister; bulunulan sayfaya basınca da haber verir', async () => {
+    const onChange = vi.fn();
+    const { getByRole, onSound, onHaptic } = await render(<NavigationBar items={items} value="home" onChange={onChange} />);
+    await userEvent.click(getByRole('button', { name: 'Games' }));
+    await userEvent.click(getByRole('button', { name: 'Home' }));
+    expect(onChange.mock.calls).toEqual([['games'], ['home']]);
+    expect(onSound.mock.calls).toEqual([['tap'], ['tap']]);
+    expect(onHaptic).toHaveBeenCalledWith('tap');
+  });
+
+  it('klavyeyle gezilir: Tab her öğede durur, Enter ve Boşluk açar', async () => {
+    const onChange = vi.fn();
+    await render(<NavigationBar items={items} value="home" onChange={onChange} />);
+    await userEvent.keyboard('{Tab}{Tab}{Enter}{Tab} ');
+    expect(onChange.mock.calls).toEqual([['games'], ['passport']]);
+  });
+
+  it('seçilince hiçbir öğe yerinden oynamaz ve genişlemez', async () => {
+    const { container, update } = await render(<NavigationBar items={items} value="home" />);
+    const boxes = () => [...container.querySelectorAll('.tg-navigation__label')].map((label) => JSON.stringify(label.getBoundingClientRect()));
+    const before = boxes();
+    await update(<NavigationBar items={items} value="passport" />);
+    await settled(container);
+    expect(boxes()).toEqual(before);
+  });
+
+  it('adresi olan öğe gerçek bağlantıdır; geçişi uygulama yapıyorsa sayfa yenilenmez', async () => {
+    const onChange = vi.fn();
+    const { getByRole } = await render(<NavigationBar items={items.map((item) => ({ ...item, href: `#${item.id}` }))} value="home" onChange={onChange} />);
+    const link = getByRole('link', { name: 'Games' });
+    await expect.element(link).toHaveAttribute('href', '#games');
+    await expect.element(getByRole('link', { name: 'Home' })).toHaveAttribute('aria-current', 'page');
+    await userEvent.click(link);
+    expect(onChange).toHaveBeenCalledWith('games');
+    expect(location.hash).toBe('');
+  });
+
+  it('çocuk ekranında uygulamanın dışına açılan bağlantı olmaz', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const outside = items.map((item) => ({ ...item, href: `https://example.com/${item.id}` }));
+    const { container, update } = await render(<NavigationBar items={outside} value="home" />);
+    expect(container.querySelector('a')).toBeNull();
+    expect(warn).toHaveBeenCalled();
+    await update(<NavigationBar items={items} value="home" />);
+    warn.mockRestore();
+  });
+
+  it('boylar ölçekle aynıdır, uzun kelime taşmaz', async () => {
+    const long = ['Ana sayfa', 'Yolculuk', 'Oyunlar', 'Pasaport', 'Kelimeler'].map((label) => ({ id: label, label, icon: HomeIcon }));
+    for (const size of navigationBarSizes) {
+      const { container, unmount } = await render(<NavigationBar items={long} value="Oyunlar" size={size} />);
+      for (const item of container.querySelectorAll<HTMLElement>('.tg-navigation__item')) {
+        expect(touchSize(item).height).toBeGreaterThanOrEqual(size === 'lg' ? 80 : 64);
+        expect(item.scrollWidth).toBeLessThanOrEqual(item.clientWidth);
+      }
+      expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(innerWidth);
+      await unmount();
+    }
+  });
+
+  it('hiçbir kelime ortadan bölünmez: dar telefonda yanındakinden yer alır, büyük yazıda öğeler iki satıra iner', async () => {
+    const labels = ['Ana sayfa', 'Yolculuk', 'Oyunlar', 'Pasaport', 'Ben'];
+    const bar = (width: number) => (
+      <div style={{ width }}>
+        <NavigationBar items={labels.map((label) => ({ id: label, label, icon: HomeIcon }))} value="Ben" size="lg" />
+      </div>
+    );
+    await document.fonts.ready;
+    const rows = async (width: number, text: string) => {
+      document.documentElement.style.fontSize = text;
+      const { container, unmount } = await render(bar(width));
+      const list = container.querySelector('.tg-navigation-bar__list')!;
+      expect(list.scrollWidth, `${width} px, ${text}`).toBeLessThanOrEqual(list.clientWidth);
+      for (const label of container.querySelectorAll('.tg-navigation__label')) {
+        const words = document.createRange();
+        words.selectNodeContents(label);
+        // En çok kelime sayısı kadar satır: fazlası bölünmüş kelimedir.
+        expect(words.getClientRects().length, `${label.textContent}, ${width} px, ${text}`).toBeLessThanOrEqual(label.textContent.split(' ').length);
+      }
+      const tops = new Set([...container.querySelectorAll('li')].map((item) => Math.round(item.getBoundingClientRect().top)));
+      await unmount();
+      return tops.size;
+    };
+    try {
+      expect(await rows(360, '')).toBe(1);
+      expect(await rows(320, '')).toBe(1);
+      expect(await rows(360, '200%')).toBeGreaterThan(1);
+      expect(await rows(320, '200%')).toBeGreaterThan(1);
+    } finally {
+      document.documentElement.style.fontSize = '';
+    }
+  });
+
+  it('beş öğede sekiz harfli kelime 375 piksellik telefonda bölünmez', async () => {
+    const { getByText } = await render(
+      <div style={{ width: 375 }}>
+        <NavigationBar items={['Yolculuk', 'Oyunlar', 'Pasaport', 'Kelime', 'Ben'].map((label) => ({ id: label, label, icon: HomeIcon }))} value="Ben" size="lg" />
+      </div>,
+    );
+    await document.fonts.ready;
+    const label = getByText('Pasaport').element();
+    expect(label.getBoundingClientRect().height).toBeLessThan(1.5 * parseFloat(getComputedStyle(label).lineHeight));
+  });
+
+  it('dokunma alanları arasında en az 8 piksel kalır, en küçük telefonda beş öğeyle de', async () => {
+    const five = [...items, { id: 'words', label: 'Words', icon: HomeIcon }, { id: 'me', label: 'Me', icon: HomeIcon }];
+    for (const size of navigationBarSizes) {
+      const { container, unmount } = await render(
+        <div style={{ width: 320 }}>
+          <NavigationBar items={five} value="home" size={size} />
+        </div>,
+      );
+      expect(touchGap([...container.querySelectorAll('button')]), size).toBeGreaterThanOrEqual(8);
+      await unmount();
+    }
+  });
+});

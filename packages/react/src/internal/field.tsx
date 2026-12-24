@@ -1,8 +1,9 @@
 import { useId, type ReactNode } from 'react';
-import { useMessages, type ControlSize, type FieldProps } from '@tofygo/core';
+import { commonTexts, useMessages, type ControlSize, type FieldProps } from '@tofygo/core';
 import { CheckCircleIcon, NotYetIcon } from '@tofygo/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { useTofy } from '../TofyProvider/context.ts';
+import { useAdultOnly } from './adult-only.ts';
 import { cx } from './cx.ts';
 
 type FieldText = Pick<FieldProps, 'label' | 'hideLabel' | 'description' | 'message' | 'status' | 'optional'>;
@@ -36,15 +37,26 @@ export interface FieldShellProps extends FieldText {
   children: ReactNode;
 }
 
+/** Sonuç cümlesi ve ikonu. Boşken de sayfada durur; sonra gelen cümle ancak böyle duyurulur. */
+export function FieldMessage({ id, message, status }: Pick<FieldProps, 'message' | 'status'> & { id: string }) {
+  return (
+    <span id={id} className="tg-field__message" aria-live="polite">
+      {message && status === 'correct' && <Icon icon={CheckCircleIcon} tone="correct" />}
+      {message && status === 'not-yet' && <Icon icon={NotYetIcon} tone="not-yet" />}
+      {message}
+    </span>
+  );
+}
+
 /** Bütün alanların ortak iskeleti: etiket, açıklama, kutu, sonuç cümlesi. */
-export function FieldShell({ ids, group, label, hideLabel, description, message, status = 'default', optional, aside, className, children }: FieldShellProps) {
-  const messages = useMessages();
+export function FieldShell({ ids, group, label, hideLabel, description, message, status, optional, aside, className, children }: FieldShellProps) {
+  const messages = useMessages(commonTexts);
   const Label = group ? 'span' : 'label';
   return (
     <div className={cx('tg-field', className)}>
       <Label id={ids.label} htmlFor={group ? undefined : ids.control} className={hideLabel ? 'tg-hidden' : 'tg-field__label'}>
         {label}
-        {optional && <span className="tg-field__optional"> {messages.common.optional}</span>}
+        {optional && <span className="tg-field__optional"> {messages.optional}</span>}
       </Label>
       {description && (
         <span id={ids.description} className="tg-field__description">
@@ -53,12 +65,7 @@ export function FieldShell({ ids, group, label, hideLabel, description, message,
       )}
       {children}
       <span className="tg-field__foot">
-        {/* Boşken de sayfada durur; sonra gelen cümle ancak böyle duyurulur. */}
-        <span id={ids.message} className="tg-field__message" aria-live="polite">
-          {message && status === 'correct' && <Icon icon={CheckCircleIcon} tone="correct" />}
-          {message && status === 'not-yet' && <Icon icon={NotYetIcon} tone="not-yet" />}
-          {message}
-        </span>
+        <FieldMessage id={ids.message} message={message} status={status} />
         {aside}
       </span>
     </div>
@@ -78,6 +85,7 @@ export interface FieldBoxProps {
 
 /** Girişin kutusu. İkona, birime ya da boşluğa basınca da yazı alanı odaklanır; `data-target` bu yüzden bütün kutudur. */
 export function FieldBox({ size = 'md', status = 'default', disabled, readOnly, multiline, className, children }: FieldBoxProps) {
+  useAdultOnly('xs', size === 'xs');
   return (
     <span
       className={cx('tg-field__box', className)}

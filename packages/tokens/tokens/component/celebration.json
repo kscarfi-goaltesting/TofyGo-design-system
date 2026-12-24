@@ -1,0 +1,31 @@
+{
+  "$description": "Celebration: görev ve şehir bitince",
+  "celebration": {
+    "trim": {
+      "city": {
+        "$type": "dimension",
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        },
+        "$description": "Orta boy Tofy karesinin alt saydam payı"
+      },
+      "side": {
+        "$type": "dimension",
+        "$value": {
+          "value": 40,
+          "unit": "px"
+        },
+        "$description": "Orta boy Tofy karesinin yandaki saydam payı"
+      }
+    },
+    "overlap": {
+      "$type": "dimension",
+      "$value": {
+        "value": 80,
+        "unit": "px"
+      },
+      "$description": "Tofy damganın köşesine bu kadar girer"
+    }
+  }
+}

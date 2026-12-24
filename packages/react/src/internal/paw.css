@@ -17,3 +17,20 @@
   transform-box: fill-box;
   transform-origin: center;
 }
+
+/* Zorunlu renkte dolu parça yazının rengiyle dolar, boş parça yalnızca kenardır. */
+@media (forced-colors: active) {
+  .tg-paw:where(:not([data-flat])) {
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: var(--tg-line-width-control);
+  }
+
+  .tg-paw:where(:not([data-flat])) :where(path, ellipse) {
+    vector-effect: non-scaling-stroke;
+  }
+
+  .tg-paw__full {
+    fill: currentcolor;
+  }
+}

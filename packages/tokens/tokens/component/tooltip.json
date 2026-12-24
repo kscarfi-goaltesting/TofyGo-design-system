@@ -1,0 +1,45 @@
+{
+  "$description": "Tooltip: ters renkli, bir cümlelik açıklama balonu",
+  "tooltip": {
+    "width": {
+      "$type": "dimension",
+      "$value": {
+        "value": 280,
+        "unit": "px"
+      },
+      "$description": "En büyük genişlik. Kısa yazıda balon da kısalır"
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{inner.md}"
+    },
+    "padding-block": {
+      "$type": "dimension",
+      "$value": "{inner.sm}"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      }
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.xs}",
+      "$description": "Bağlı olduğu butonla arası"
+    },
+    "type": {
+      "$type": "typography",
+      "$value": "{type.helper}"
+    },
+    "fill": {
+      "$type": "color",
+      "$value": "{surface.inverse}"
+    },
+    "text": {
+      "$type": "color",
+      "$value": "{text.inverse}"
+    }
+  }
+}

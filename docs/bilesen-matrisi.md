@@ -11,7 +11,7 @@
 | E. Ekranlar için eklediklerimiz | 5 |
 | **Toplam** | **120** |
 
-Web'de 116, native'de 119 bileşen var. Faz 1: 13, Faz 3: 72, Faz 4: 35.
+Web'de 117, native'de 119 bileşen var. Faz 1: 13, Faz 3: 72, Faz 4: 35.
 
 **Nasıl okunur**
 
@@ -41,7 +41,7 @@ Web'de 116, native'de 119 bileşen var. Faz 1: 13, Faz 3: 72, Faz 4: 35.
 | **ScrollArea** | 3 | Yerli kaydırma | `ScrollView` | Çocuk, Yetişkin | - | focus | Yok | Kaydırma çubuğu yeniden çizilmez. Klavyeyle kaydırılır. |
 | **SplitView** | 3 | `div`, container query | `View`, `onLayout` | Yetişkin | - | hover, focus, pressed | Yok | Liste ve ayrıntı. Dar kapta tek sütuna iner. |
 | **VisuallyHidden** | 3 | `span` | `Text`, görünmez | Çocuk, Yetişkin | - | - | Yok | Yalnızca ekran okuyucu metni. Taşma yaratmadığı 320 px'te test edilir. |
-| **SafeAreaScreen** | 3 | Yok | Güvenli alan boşlukları | Çocuk, Yetişkin | - | - | Yok | Çentik, alt çubuk ve yatay telefon payı. Ekranın dış kabı. |
+| **SafeAreaScreen** | 3 | `div`, `env(safe-area-inset-*)` | Güvenli alan boşlukları | Çocuk, Yetişkin | - | - | Yok | Çentik, alt çubuk ve yatay telefon payı. Ekranın dış kabı. Görev dosyasında yalnızca native; aynı ekran kodu iki platformda çalışsın diye web'e de yazıldı. |
 | **Surface** | 3 | `div`, container query | `View`, `onLayout` | Çocuk, Yetişkin | - | - | Yok | Markanın tek renkli büyük yüzeyi. Köşeden taşan dev pati izi yüzeyde bir tane olur, metnin altına gelmez. Koyu tonların içi kendiliğinden koyu moda geçer. |
 | **Logo** | 3 | SVG | `react-native-svg` | Çocuk, Yetişkin | sm, md, lg | - | Yok | Dosyadan gelir; rengi, oranı ve yazısı değişmez. Koyu zemine uygun olanı tema seçer. |
 
@@ -72,15 +72,15 @@ Web'de 116, native'de 119 bileşen var. Faz 1: 13, Faz 3: 72, Faz 4: 35.
 | **Slider** | 3 | Davranış katmanı | Gesture Handler | Çocuk, Yetişkin | sm, md, lg | hover, focus, pressed, disabled, dragging | Topuz parmağı izler, bırakınca `settle` | Değer yazıyla görünür. Artır ve azalt eylemi ekran okuyucuda da var. |
 | **SegmentedControl** | 3 | `input type=radio` grubu | `Pressable` grubu | Çocuk, Yetişkin | xs*, sm, md, lg, xl | hover, focus, pressed, disabled, selected | Zemin kayar, `flow` 280 ms | İki ile beş seçenek, rolü radiogroup. Fazlası için Select. |
 | **Select** | 3 | Davranış katmanı | `Pressable` + Sheet | Çocuk, Yetişkin | xs*, sm, md, lg, xl | hover, focus, filled, not-yet, correct, read-only, disabled, open | Liste `flow` 280 ms | Dar kapta liste Sheet olur. Türkçe harfle yazarak arama çalışır. |
-| **Combobox** | 3 | Davranış katmanı | Sheet + SearchField | Yetişkin | xs, sm, md, lg | hover, focus, filled, not-yet, correct, read-only, disabled, open, loading, empty | Liste `flow` 280 ms | Uzun listede yazarak seçim. "ışık" ve "İstanbul" doğru eşleşir. |
+| **Combobox** | 3 | Davranış katmanı | Sheet + SearchField | Yetişkin | xs, sm, md, lg | hover, focus, filled, not-yet, correct, read-only, disabled, open, loading, empty | Liste `flow` 280 ms | Uzun listede yazarak seçim. "ışık" ve "İstanbul" doğru eşleşir. Web'de liste dar pencerede de alanın yanında durur: alttan panel, yazılan harfi ve klavyeyi örterdi. |
 | **Calendar** | 3 | Davranış katmanı | `Pressable` ızgarası | Yetişkin | md, lg | hover, focus, pressed, disabled, selected, today | Ay geçişi `flow` 280 ms | Hafta pazartesi başlar. Yedi gün 48 px ile 384 px ister; daha dar kapta gün, ay ve yıl ayrı seçilir. Çocuğun günleri için VisitedDays kullanılır. |
 | **DatePicker** | 3 | Davranış katmanı | Sheet + Calendar | Yetişkin | xs, sm, md, lg | hover, focus, filled, not-yet, correct, read-only, disabled, open | Panel `flow` 280 ms | Elle de yazılır. Çocuğun doğum tarihi çocuktan istenmez. |
 | **Fieldset** | 3 | `fieldset`, `legend` | `View`, grup adı | Çocuk, Yetişkin | - | not-yet, disabled | Yok | İlgili alanları tek başlıkta toplar. |
 | **FileUpload** | 3 | `input type=file` | Sistem dosya seçicisi | Yetişkin | md, lg | hover, focus, pressed, disabled, dragging, loading, not-yet, filled | İlerleme `flow` | Yalnızca `adult`. Çocuk fotoğrafı yüklemek için kullanılmaz. |
-| **PasswordField** | 3 | `input type=password` | `TextInput`, gizli | Yetişkin | sm, md, lg | hover, focus, filled, not-yet, correct, read-only, disabled, revealed | Yok | Göster ve gizle butonu var. Yapıştırma ve şifre yöneticisi engellenmez. |
-| **PinInput** | 3 | `input`, tek alan | `TextInput`, tek alan | Çocuk, Yetişkin | lg, xl | hover, focus, filled, not-yet, correct, read-only, disabled | Yok | Sınıf ya da ebeveyn kodu. Tek gerçek alan, kutular yalnızca görünüş; kod yapıştırılabilir. |
+| **PasswordField** | 3 | `input type=password` | `TextInput`, gizli | Yetişkin | sm, md, lg | hover, focus, filled, not-yet, correct, read-only, disabled, revealed | Kural onayı `settle` 180 ms | Göster ve gizle butonu var. Yapıştırma ve şifre yöneticisi engellenmez. |
+| **PinInput** | 3 | `input`, tek alan | `TextInput`, tek alan | Çocuk, Yetişkin | lg, xl | hover, focus, filled, not-yet, correct, read-only, disabled | Karakter `settle` 180 ms | Sınıf ya da ebeveyn kodu. Tek gerçek alan, kutular yalnızca görünüş; kod yapıştırılabilir. |
 | **TimePicker** | 3 | Davranış katmanı | Sheet + liste | Yetişkin | xs, sm, md, lg | hover, focus, filled, not-yet, correct, read-only, disabled, open | Panel `flow` 280 ms | Bildirim saati. 24 saat biçimi. Mola süresi dakikadır, NumberInput ile seçilir. |
-| **TagInput** | 3 | Davranış katmanı | `TextInput` + Chip | Yetişkin | md, lg | hover, focus, filled, not-yet, correct, read-only, disabled, open | Yok | Geri tuşu son etiketi siler, silinen duyurulur. |
+| **TagInput** | 3 | Davranış katmanı | `TextInput` + Chip | Yetişkin | md, lg | hover, focus, filled, not-yet, correct, read-only, disabled, open | Yok | Geri tuşu son etiketi siler, silinen duyurulur. Web'de öneriler dar pencerede de alanın yanında durur. |
 | **RangeSlider** | 3 | Davranış katmanı | Gesture Handler | Yetişkin | sm, md, lg | hover, focus, pressed, disabled, dragging | Topuz parmağı izler, bırakınca `settle` | İki topuz da ayrı adla okunur, birbirini geçmez. |
 | **LanguageSwitch** | 3 | SegmentedControl ya da Select | SegmentedControl ya da Sheet | Yetişkin | sm, md, lg | hover, focus, pressed, disabled, selected, open | SegmentedControl gibi | Dil adı kendi dilinde yazılır, bayrak kullanılmaz. |
 | **ThemeSwitch** | 3 | SegmentedControl | SegmentedControl | Yetişkin | sm, md, lg | hover, focus, pressed, disabled, selected | SegmentedControl gibi | Açık, koyu, otomatik. Çocukta ayarların içinde, ParentGate arkasında. |
@@ -161,7 +161,7 @@ Web'de 116, native'de 119 bileşen var. Faz 1: 13, Faz 3: 72, Faz 4: 35.
 | **FlashCard** | 4 | `button` | `Pressable` | Çocuk | lg | hover, focus, pressed, flipped | Dönme `flow` 360 ms | Azaltılmış harekette yüz değişir, dönmez. Arka yüz okunur. |
 | **MemoryTile** | 4 | `button` | `Pressable` | Çocuk | md, lg | hover, focus, pressed, flipped, matched | Dönme `flow` 280 ms | Eşleşen çift yeşile döner, işaret alır ve yerinde kalır. |
 | **MatchPair** | 4 | `button` çifti | `Pressable` çifti | Çocuk | lg | hover, focus, pressed, selected, correct, not-yet | Eşleşince `settle` 240 ms | Dokun ve eşle. Sürükleme isteğe bağlı, tek yol değil. |
-| **LetterTile** | 4 | `button` | `Pressable` | Çocuk | lg, xl | hover, focus, pressed, dragging, placed, disabled | Yerine `settle` 240 ms | Harf Atkinson ile: büyük I ve küçük l ayrılır. |
+| **LetterTile** | 4 | `button` | `Pressable` | Çocuk | lg, xl | hover, focus, pressed, placed, disabled | Yerine `settle` 240 ms | Harf Atkinson ile: büyük I ve küçük l ayrılır. Harf dokunarak yerleşir, sürüklemek gerekmez. |
 | **SpellRow** | 4 | rol group | `View` | Çocuk | lg | empty, filled, correct, not-yet | Harfler sırayla | Süre ileri sayar, geri sayım yok. Doğru harfler yerinde kalır. |
 | **HiddenObject** | 4 | `button` katmanı | `Pressable` katmanı | Çocuk | full | hover, focus, pressed, hint, found | Bulununca `sasir` hareketi | Hedef en az 48 px. Klavye ve ekran okuyucu için nesne listesi var. |
 | **GameCard** | 4 | `a` ya da `button` | `Pressable` | Çocuk | md, lg | hover, focus, pressed, done | Basış 100 ms | Renkler dönüşümlü ve yalnızca süs. Kilit simgesi yok. |

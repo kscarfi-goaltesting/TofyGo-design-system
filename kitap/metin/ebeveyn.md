@@ -1,0 +1,36 @@
+---
+description: "En çok on sekiz kelime. Ne olduğunu ve ne yapabileceğini söyler."
+icon: house
+tone: sun
+---
+
+# Ebeveyne yazmak
+
+Ebeveyn iki şey sorar: nasıl gidiyor, ben ne yapabilirim? Metin bu iki soruya cevap verir.
+
+<figure><picture><source srcset="../.gitbook/assets/kapak/ekranlar-ebeveyn-raporu--default-dar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/kapak/ekranlar-ebeveyn-raporu--default-dar.webp" alt="Ebeveyn raporu: haftanın özeti ve evde yapılacak tek iş"></picture><figcaption><p>Ekrandaki ad ve veriler örnektir.</p></figcaption></figure>
+
+## Kurallar
+
+- Cümle en çok on sekiz kelime.
+- Yüzde yerine beceri yazılır: ne yapabildiği anlatılır.
+- Başka çocukla kıyas yoktur.
+- Rapor yapılacak tek işle biter.
+- Kaygı satılmaz. Eksik kalan “eksik” diye adlandırılmaz.
+
+## Önce ve sonra
+
+| Yazın | Yazmayın |
+| --- | --- |
+| *Deniz can follow a short talk about a trip.* | *Deniz scored 74%.* |
+| *Speaking needs a little more time.* | *Speaking is weak.* |
+| *Ask Deniz what is in the fridge.* | *Practice more at home.* |
+| *Delete account* | *Yes, I am sure* |
+
+## Silme ve hesap
+
+Silme işlemi ne silineceğini ve geri gelip gelmeyeceğini söyler. Rengi kırmızı değildir; çöp kutusu ikonu ve fiil anlatır.
+
+{% content-ref url="../ekranlar/ebeveyn-raporu.md" %}
+[../ekranlar/ebeveyn-raporu.md](../ekranlar/ebeveyn-raporu.md)
+{% endcontent-ref %}

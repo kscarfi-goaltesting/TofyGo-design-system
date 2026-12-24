@@ -1,6 +1,8 @@
 # 0011. Hareket ve Tofy'nin yeri
 
-**Durum:** Öneri, DUR 1 onayı bekliyor · 23 Aralık 2026
+**Durum:** Onaylandı. Kullanıcı kararları bana bıraktı (23 Aralık 2026)
+
+**24 Aralık 2026:** Tofy'ye dokununca el sallıyor (`interactive`). Ödülü ve sayacı yok, soru ekranında kapalı. Oynatıcı ölçümü ve kararı: [0013](0013-tofy-oynatici.md).
 
 ## Sorun
 
@@ -40,9 +42,13 @@ Marka kitabı hareket konusunda net, ama dört yerde kurallar birbirine sığmı
 
 **Yüklemede Tofy yok, yalnızca dört parmak dolar.** Marka orada yürüyen Tofy'yi de gösteriyor (`tofygo-hareket-ses-tr.md:61`). Ama o hareketin dosyası 123 KB; bekleme göstergesi kendi dosyasını bekletmemeli.
 
+*Ek, 24 Aralık 2026:* Çocuğun tam ekran beklemesinde (`LoadingPaws` `lg`) Tofy valiziyle **durur**. Hareket dosyası değil, tek pozdur; kıpırdayan yalnızca dört parmaktır. Küçük boylarda ve yetişkin ekranında Tofy yoktur.
+
 **Bağlantı kopunca Tofy görünmez.** Bu temkinli olan seçenek: çocuk sorunu ona bağlamasın. Boş ekranda durabilir; kitap buna izin veriyor (`tofygo-marka-tr.md:960`).
 
-**Raporda Tofy yok.** Kitap istemiyor (`tofygo-marka-tr.md:963`), tasarım notları yalnızca "evde dene" kartında izin veriyor (`tofygo-tasarim-sistemi-tr.md:62`). Kitap geçerli sayıldı.
+*Ek, 24 Aralık 2026:* Çocuğun tam ekran `OfflineState`'inde Tofy elinde haritayla **durur**. Kitabın yasağı onu suçlu göstermekti (`:961`); tasarım notlarının hazır ekranı da haritalı Tofy'yi kullanıyor. Üç şart var: kıpırdamaz, üzgün değildir, cümle kimseyi suçlamaz. Kartta ve yetişkin ekranında ikon durur.
+
+**Raporda Tofy yok.** Kitap istemiyor (`tofygo-marka-tr.md:963`), tasarım notları yalnızca "evde dene" kartında izin veriyor (`tofygo-tasarim-sistemi-tr.md:62`). Kitap geçerli sayıldı. Örnek ebeveyn raporundaki kartı kelime çizimleri taşır.
 
 **Azaltılmış harekette arayüz son durumuna geçer, Tofy en anlamlı karesine.** Görev dosyası "son kare" diyor. Ama tek seferlik hareketler aynı duruşta bitiyor; son kare "doğru" ile "henüz değil"i aynı gösterirdi. Kitap da "Hareketin en anlamlı karesi" istiyor. İkisi de 150 ms'lik `opacity` ile belirir.
 

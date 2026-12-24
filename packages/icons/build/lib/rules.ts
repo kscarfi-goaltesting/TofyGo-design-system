@@ -23,7 +23,7 @@ export type Level = 'error' | 'warning';
 
 export interface Finding {
   level: Level;
-  rule: 'grid' | 'padding' | 'stroke' | 'gap' | 'crumb' | 'mass' | 'corner' | 'color' | 'size' | 'cut' | 'center' | 'text' | 'child';
+  rule: 'grid' | 'padding' | 'stroke' | 'gap' | 'crumb' | 'mass' | 'corner' | 'color' | 'size' | 'cut' | 'center' | 'text' | 'child' | 'template';
   message: string;
 }
 

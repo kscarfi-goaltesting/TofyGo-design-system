@@ -15,7 +15,6 @@
     },
     "./css": "./dist/tokens.css",
     "./tokens.css": "./dist/tokens.css",
-    "./fonts.css": "./dist/fonts.css",
     "./native": {
       "types": "./dist/native.d.ts",
       "default": "./dist/native.js"

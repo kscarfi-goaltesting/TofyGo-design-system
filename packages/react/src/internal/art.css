@@ -3,7 +3,7 @@
 }
 
 .tg-art:where([data-ready]) {
-  animation: tg-fade var(--tg-motion-fade) both;
+  animation: tg-fade var(--tg-motion-fade) backwards;
 }
 
 .tg-art > :where(svg) {

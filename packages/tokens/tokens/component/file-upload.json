@@ -1,0 +1,146 @@
+{
+  "$description": "FileUpload: dosyanın bırakıldığı yer ve dosya satırları",
+  "file-upload": {
+    "padding": {
+      "$type": "dimension",
+      "md": {
+        "$value": "{space.md}"
+      },
+      "lg": {
+        "$value": "{space.lg}"
+      }
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}"
+    },
+    "text-gap": {
+      "$type": "dimension",
+      "$value": "{inner.xs}"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.card}"
+    },
+    "place": {
+      "$type": "dimension",
+      "$description": "İkonun yastığı",
+      "md": {
+        "$value": {
+          "value": 48,
+          "unit": "px"
+        }
+      },
+      "lg": {
+        "$value": {
+          "value": 64,
+          "unit": "px"
+        }
+      }
+    },
+    "place-radius": {
+      "$type": "dimension",
+      "md": {
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        }
+      },
+      "lg": {
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        }
+      }
+    },
+    "choose-height": {
+      "$type": "dimension",
+      "md": {
+        "$value": "{size.control.sm}"
+      },
+      "lg": {
+        "$value": "{size.control.md}"
+      }
+    },
+    "choose-padding": {
+      "$type": "dimension",
+      "$value": "{inner.xl}"
+    },
+    "choose-radius": {
+      "$type": "dimension",
+      "md": {
+        "$value": "{radius.control.sm}"
+      },
+      "lg": {
+        "$value": "{radius.control.md}"
+      }
+    },
+    "choose-type": {
+      "$type": "typography",
+      "md": {
+        "$value": "{type.control.sm}"
+      },
+      "lg": {
+        "$value": "{type.control.md}"
+      }
+    },
+    "drop-type": {
+      "$type": "typography",
+      "$value": "{type.control.lg}"
+    },
+    "row-gap": {
+      "$type": "dimension",
+      "$value": "{space.xs}"
+    },
+    "row-padding": {
+      "$type": "dimension",
+      "$value": "{space.sm}"
+    },
+    "row-radius": {
+      "$type": "dimension",
+      "$value": "{radius.inner}"
+    },
+    "name": {
+      "$type": "typography",
+      "$value": "{type.label}"
+    },
+    "$type": "color",
+    "fill": {
+      "$value": "{fill.primary.subtlest}"
+    },
+    "border": {
+      "$value": "{border.empty-stamp}",
+      "$description": "Kesik çizgi: burası doldurulacak"
+    },
+    "not-yet-border": {
+      "$value": "{border.not-yet}"
+    },
+    "disabled-border": {
+      "$value": "{border.disabled}"
+    },
+    "disabled-text": {
+      "$value": "{text.disabled}"
+    },
+    "pressed": {
+      "$value": "{fill.primary.subtle}"
+    },
+    "place-fill": {
+      "$value": "{surface.default}"
+    },
+    "choose-fill": {
+      "$value": "{fill.secondary.default}"
+    },
+    "choose-text": {
+      "$value": "{text.on-secondary}"
+    },
+    "drop-fill": {
+      "$value": "{fill.primary.default}"
+    },
+    "drop-text": {
+      "$value": "{text.on-primary}"
+    },
+    "row-fill": {
+      "$value": "{fill.neutral.default}"
+    }
+  }
+}

@@ -11,8 +11,8 @@ export interface FieldActionProps {
   size: Exclude<ControlSize, 'xl'>;
   /** `step` zemini hep görünen buton: azalt ve artır. */
   look?: 'quiet' | 'step' | undefined;
-  /** Kutunun hangi ucunda duruyor? */
-  at?: 'start' | 'end' | undefined;
+  /** Kutunun hangi ucunda duruyor? `middle`: arkasından bir buton daha geliyor. */
+  at?: 'start' | 'middle' | 'end' | undefined;
   inactive?: boolean | undefined;
   /** Klavyede aynı iş zaten yapılıyorsa Tab burada durmaz. Ekran okuyucu yine bulur. */
   skipTab?: boolean | undefined;

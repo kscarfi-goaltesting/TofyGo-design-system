@@ -1,4 +1,10 @@
 /* Bütün bileşenlerin ortak zemini. Seçiciler `:where` içinde: uygulamanın tek sınıfı her zaman kazanır. */
+
+/* Tarayıcının sayfa payı tam ekranın çevresinde çerçeve bırakır. Özgüllüğü sıfırdır, uygulamanın kendi kuralı kazanır. */
+:where(body) {
+  margin: 0;
+}
+
 :where([class^='tg-'], [class*=' tg-']),
 :where([class^='tg-'], [class*=' tg-'])::before,
 :where([class^='tg-'], [class*=' tg-'])::after {
@@ -10,8 +16,9 @@
   outline-offset: var(--tg-offset-focus);
 }
 
-/* Kapsam: en yakın mod kazansın diye yazı rengi her sınırda yeniden verilir. */
+/* Kapsam: en yakın mod kazansın diye yazı rengi her sınırda yeniden verilir. Satıra sığmayan uzun kelime taşmaz, bölünür. */
 :where(.tg-scope) {
+  overflow-wrap: break-word;
   color: var(--tg-text-default);
   font: var(--tg-type-body);
 }
@@ -29,6 +36,11 @@
   text-size-adjust: 100%;
 }
 
+/* Alta yapışan çubuğun içindekiler (`internal/pinned.ts`): görünen öğeye odaklanmak sayfayı kaydırmaz. */
+:where([style*='--_pinned']) :where(*) {
+  scroll-margin-block-end: var(--_pinned);
+}
+
 /* Yalnızca ekran okuyucunun okuduğu yazı. `clip-path` yer kaplamaz ve taşma yaratmaz. */
 :where(.tg-hidden) {
   position: absolute;
@@ -44,7 +56,7 @@
 
 /*
  * Ortak gelişler. Bileşen ikisini birlikte yazar:
- *   animation: tg-rise var(--tg-motion-open) both, tg-fade var(--tg-motion-fade) both;
+ *   animation: tg-rise var(--tg-motion-open) backwards, tg-fade var(--tg-motion-fade) backwards;
  * Azaltılmış harekette ilki token'dan 0 ms olur, geriye 150 ms'lik belirme kalır.
  */
 @keyframes tg-fade {
@@ -62,6 +74,13 @@
 @keyframes tg-rise {
   from {
     transform: translateY(var(--tg-offset-enter));
+  }
+}
+
+/* Küçükten büyüğe gelip yerine oturur: yazılan karakter, harf, damga. `--tg-motion-check` ile yazılır. */
+@keyframes tg-settle {
+  from {
+    transform: scale(var(--tg-scale-mark));
   }
 }
 

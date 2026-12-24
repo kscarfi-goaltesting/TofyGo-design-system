@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import type { AudioSource } from '../components/shared.ts';
 import { useLatest, useMachine, type MachineSpec } from './machine.ts';
 import { soundGate, type SoundGate } from './sound-gate.ts';
@@ -24,6 +24,18 @@ export interface AudioAdapter {
 
 /** Çalıcıyı kuran işlev. İlk dokunuşta çağrılır; ses önceden indirilmez. */
 export type CreateAudio = (source: AudioSource, emit: (event: AudioAdapterEvent) => void) => AudioAdapter;
+
+/** Native'de uygulamanın video katmanı: sesin çalıcısı ile aynı komutlar, bir de görüntünün kendisi. */
+export interface VideoAdapter extends AudioAdapter {
+  /** Görüntüyü çizen bileşen. Bulunduğu kutuyu doldurur, kendi kontrollerini göstermez. */
+  view: ReactNode;
+  setMuted(muted: boolean): void;
+  /** Cihazın tam ekran oynatıcısını açar. Verilmezse buton görünmez. */
+  fullScreen?: (() => void) | undefined;
+}
+
+/** Video katmanını kuran işlev. İlk dokunuşta çağrılır; video önceden indirilmez. */
+export type CreateVideo = (source: string, emit: (event: AudioAdapterEvent) => void) => VideoAdapter;
 
 /** Sesin hâli. */
 export type AudioPhase = 'idle' | 'loading' | 'playing' | 'paused' | 'ended' | 'error';

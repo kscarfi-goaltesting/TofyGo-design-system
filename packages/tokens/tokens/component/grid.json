@@ -1,0 +1,45 @@
+{
+  "$description": "Grid",
+  "grid": {
+    "item": {
+      "$type": "dimension",
+      "$description": "Bir parçanın en küçük genişliği. Yazıyla birlikte büyür: büyük yazıda sütun azalır, kelime ortadan bölünmez",
+      "xs": {
+        "$value": {
+          "value": 128,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.tofygo.with-text": true
+        }
+      },
+      "sm": {
+        "$value": {
+          "value": 160,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.tofygo.with-text": true
+        }
+      },
+      "md": {
+        "$value": {
+          "value": 240,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.tofygo.with-text": true
+        }
+      },
+      "lg": {
+        "$value": {
+          "value": 320,
+          "unit": "px"
+        },
+        "$extensions": {
+          "com.tofygo.with-text": true
+        }
+      }
+    }
+  }
+}

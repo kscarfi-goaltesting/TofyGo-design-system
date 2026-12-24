@@ -1,0 +1,11 @@
+.tg-context-menu {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--tg-space-xs);
+  align-items: center;
+}
+
+.tg-context-menu__content {
+  min-inline-size: 0;
+}

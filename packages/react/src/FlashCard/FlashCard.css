@@ -1,0 +1,114 @@
+.tg-flash-card {
+  position: relative;
+  display: flex;
+  inline-size: 100%;
+  max-inline-size: var(--tg-flash-card-max-width);
+  min-inline-size: 0;
+  --_turn: var(--tg-motion-flip);
+  --_radius: var(--tg-flash-card-radius);
+  --_audio: 0px;
+}
+
+/* Dinle butonunun yeri iki yüzde de hazır bekler. */
+.tg-flash-card:where([data-audio]) {
+  --_audio: calc(var(--tg-audio-button-size-md) + var(--tg-flash-card-gap));
+}
+
+/* Ses gelmeyince butonun altına bir cümle yazılır; ona da yer açılır. İz o cümleye yer bırakır. */
+.tg-flash-card:where([data-failed]) {
+  --_audio: calc(var(--tg-audio-button-size-md) + var(--tg-flash-card-gap) + var(--tg-word-face-message));
+}
+
+.tg-flash-card:where([data-failed]) .tg-flash-card__room {
+  display: none;
+}
+
+.tg-flash-card__card {
+  display: flex;
+  inline-size: 100%;
+  min-block-size: var(--tg-flash-card-height);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--_radius);
+  background: none;
+}
+
+/* İki yüz de kendi zeminini taşır; ortak basılı ton onların arkasında kalırdı. */
+.tg-flash-card__card::before {
+  display: none;
+}
+
+.tg-flash-card__face {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 0;
+  padding: var(--tg-flash-card-padding);
+  padding-block-end: calc(var(--tg-flash-card-padding) + var(--_audio));
+  border-radius: var(--_radius);
+  background-color: var(--tg-flash-card-front-fill);
+  --_empty: var(--tg-flash-card-front-paw);
+}
+
+/* Yazının üstünde ve altında kalan eşit boşluk. İz alttakinde durur: yazı izin yerine hiç giremez. */
+.tg-flash-card__room {
+  position: relative;
+  flex: 1 1 0;
+  align-self: stretch;
+}
+
+/* Boşluk kartın kenarına kadar açılır. Dinle butonu varsa iz onun sağında kalır. */
+.tg-flash-card__room .tg-face-paw {
+  inset-block: var(--tg-space-xs) calc((var(--tg-flash-card-padding) + var(--_audio)) * -1);
+  inset-inline-end: calc(var(--tg-flash-card-padding) * -1);
+}
+
+.tg-flash-card:where([data-audio]) .tg-flash-card__room .tg-face-paw {
+  inset-inline-start: calc(50% + var(--tg-audio-button-size-md) / 2 + var(--tg-flash-card-gap));
+}
+
+.tg-flash-card__face--back {
+  background-color: var(--tg-flash-card-back-fill);
+  --_empty: var(--tg-flash-card-back-paw);
+}
+
+.tg-flash-card__meaning {
+  max-inline-size: 100%;
+  color: var(--tg-text-default);
+  font: var(--tg-flash-card-back-type);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+/* Kartın arkası olduğunu gösteren işaret. */
+.tg-flash-card__hint {
+  position: absolute;
+  inset-block-start: var(--tg-space-sm);
+  inset-inline-end: var(--tg-space-sm);
+  display: grid;
+}
+
+/* Kart dönerken buton çekilir, kart yerine oturunca geri gelir. Yeri değişmez, hep basılır. */
+.tg-flash-card__audio {
+  position: absolute;
+  z-index: 1;
+  inset-block-end: var(--tg-flash-card-padding);
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+  transition: opacity var(--tg-motion-fade);
+}
+
+.tg-flash-card:where([data-turning]) .tg-flash-card__audio {
+  opacity: 0;
+}
+
+@media (forced-colors: active) {
+  .tg-flash-card__face {
+    border: var(--tg-line-width-control) solid CanvasText;
+  }
+}

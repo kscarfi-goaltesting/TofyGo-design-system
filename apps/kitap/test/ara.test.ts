@@ -1,0 +1,28 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { flat, search, type Row } from '../src/ara.ts';
+import { read } from '../src/kitap.ts';
+import { fold, render } from '../src/markdown.ts';
+
+const { pages, byPath } = read();
+const rows: Row[] = pages.map((page) => [page.title, page.slug, page.description, page.group, page.tone, render(page, byPath, '').headings.map(({ id, text }) => [id, text]), page.keywords.map(fold).join(' ')]);
+const first = (query: string) => search(rows, query)[0]?.slug;
+
+test('Türkçe harfe ve büyük harfe bakmaz', () => {
+  assert.equal(flat('İLKELER Işık ĞÜŞÖÇ'), 'ilkeler isik gusoc');
+  for (const query of ['ILKELER', 'ilkeler', 'İlkeler']) assert.equal(first(query), 'temeller/ilkeler/');
+  assert.equal(first('bosluk'), 'temeller/bosluk/');
+});
+
+test('bileşen adıyla, parçasıyla ve aralıklı yazımla bulunur', () => {
+  assert.equal(first('Button'), 'bilesenler/button/');
+  assert.equal(first('buton'), 'bilesenler/button/');
+  assert.equal(first('answergroup'), 'bilesenler/answer-group/');
+  assert.equal(first('answer group'), 'bilesenler/answer-group/');
+});
+
+test('elle yazılan sayfada bölüme götürür', () => assert.ok(search(rows, 'kurallar çatışırsa').some(({ slug }) => slug === 'temeller/ilkeler/#kurallar-catisirsa')));
+test('boş aramada başlanacak yerleri, olmayan sözde boş liste verir', () => {
+  assert.equal(search(rows, '').length, 6);
+  assert.equal(search(rows, 'zzqx').length, 0);
+});

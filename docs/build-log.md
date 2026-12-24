@@ -2,6 +2,323 @@
 
 Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
+## İkinci bağımsız denetim (24 Aralık)
+
+Dört yeni denetçi 71 bulgu yazdı: native 16, ortak mantık 15, token ve üreticiler 12, belge ve kitap 28.
+
+### Örnekler ve belge
+
+**Örnek yayımlanmış, oynanmamıştı.** "İlk soru ekranı" derleniyor, ilk bakışta da çalışıyordu. Doğru cevaptan sonra "Next" hiçbir şey yapmıyor, ipucu da görünmüyordu. Tip denetimi ve ekran görüntüsü bunu yakalamaz. Kural: kopyalansın diye yazılan ekran, son sorusuna kadar oynanır.
+
+**Kopyalanan kod eksikti.** Canlı örneğin altındaki kod, yazamadığı değeri sessizce atlıyordu; 39 sayfada zorunlu bir prop yoktu. Artık listeyi, nesneyi ve ikonu yazar, yazamadığını not eder. 104 örneğin kodu gerçek tiplerle derlendi. Kural: üretilen kod da derlenir.
+
+**Eklenti, gösterilen kodu da çeviriyordu.** Storybook'un içe aktarmaları dosya yoluna çeviren eklentisi, bir kod kutusunun metnini de çevirmiş. Ses sayfası derleme makinesinin yolunu gösteriyordu. Artık yalnızca dosyanın başındaki satırlara bakar.
+
+**Örnek yalnızca Expo'da derleniyordu.** Button örneği Expo'nun yönlendiricisini kullanıyordu. Düz React Native projesine kurunca ortaya çıktı. Kural: kurulum denemesi iki tür native projede koşar.
+
+### Stil ve token
+
+**Geçersiz satır sessizce atılıyordu.** `rotate` birimsiz sayı kabul etmez. Damga ve işaret tarifleri birimsiz token'ı olduğu gibi yazmıştı, tarayıcı satırı attı, damga dik bastı. `css-values.test.tsx` bütün stil satırlarında token'ı değeriyle çözer ve tarayıcıya sorar.
+
+**Yastık zeminle aynı renkti.** Koyu temada Alert ve Banner'ın ikon yastığı kutunun zeminiyle aynı değere iniyordu. Yazının kontrastı ölçülüyordu, yastığınki değil. Artık o da testte.
+
+**Okunmayan token birikmişti.** On iki bileşen token'ını hiçbir kod okumuyordu, 115 rolün açıklaması yoktu. İkisi de artık derlemeyi durdurur.
+
+**Geliştirici uyarısı ürüne giriyordu.** Uyarıların Türkçe metinleri ürün paketinde yer tutuyordu. Kaynakta yalnızca `warnOnce` yazılır; derleme onu geliştirme koşulunun arkasına alır.
+
+### Ölçmek ve görmek
+
+**Görünmeyen başlık sayfayı genişletti.** Ekran okuyucu için gizlenen yazı, kaydırılan bir kutunun dışında konumlanıyor ve sayfayı yana taşırıyordu. Gizli yazı taşıyan kaydırma kutusu `position: relative` alır.
+
+**Hâli taklit etme, stili çağır.** Hâller sayfası basılı görünümü elle çiziyordu, bileşen değişince ikisi ayrıldı. Artık bileşenin kendi stil kuralı çağrılır.
+
+**Renk denemesi yazının kenarını ölçüyordu.** Yumuşatılmış harf kenarı ara renk verir. Ölçüm dolu alandan yapılır.
+
+**Kod doğruyken iki Tofy görünüyordu.** Biri çıkarken öbürü giriyor, ikisi yaklaşık 100 ms yan yana duruyordu. Son kareye bakmak yetmez; ekrandaki Tofy her karede sayılır.
+
+**Damga sayfayı 27 px genişletiyordu.** Basılmadan önce büyük duran damga, kutusundan taşıyordu. `contain: layout` taşmayı sayfaya geçirmez ve damgayı kesmez.
+
+**Kapatma butonu içeriğe fazla yakındı.** Açılan panelde içeriğin ilk butonu, kapatma butonunun dokunma alanına giriyordu. Panel artık içeriği en az 8 px uzakta başlatır, `audit.ts` bunu ölçer.
+
+**Firefox'ta test titriyordu.** Sekme tuşu test çerçevesinin dışına gidiyordu: çerçeve odağı hiç almamıştı. `test/render.tsx` önce odağı verir. Kural: titreyen test yeniden koşulmaz, nedeni bulunur.
+
+## Bağımsız denetimden sonra (24 Aralık)
+
+Üç bağımsız denetçi 86 bulgu yazdı. Düzeltirken öğrenilenler:
+
+### Büyük yazı ve dar telefon
+
+**Kelime ortadan bölünüyordu.** 320 px telefonda yüzde 200 yazıda "umbrel/la", "Pasapor/t" ve "passpor/t" görünüyordu. Taşma ölçümü bunu yakalamaz: bölünen kelime kutudan çıkmaz. Öğretilen kelime ve başlık artık en uzun kelime sığana kadar küçülür (`word-fit`). Alt menüde öğe en uzun kelimesinden dar olmaz, sığmayan öğe alt satıra iner. Kural: %200 yazıda yalnızca taşmaya değil, kelimenin bütün kaldığına da bakılır.
+
+**Sütun yazıyla birlikte büyümüyordu.** Izgaranın sütunu piksel yazılmıştı; yazı iki katına çıkınca sütun aynı kaldı ve yazıyı ezdi. Yazı taşıyan genişliğin tokenına `com.tofygo.with-text` eklendi: CSS'e `rem` yazılır, native'de bileşen onu `fontScale` ile çarpar. Kural: içinde yazı duran bir genişlik yazının birimiyle ölçülür.
+
+**Satırın boyunu hesaplamak yanıltıyordu.** Native'de satır boyunu `lineHeight * fontScale` diye buluyorduk. Android 14'ten beri büyük yazı doğrusal büyümez; hesap gerçek satırdan uzun çıkıyor, seçim kutusu yazının 9 dp altında duruyordu. Artık görünmeyen bir satır boyu telefona ölçtürür (`LineBox`, `BesideLine`). Kural: yazının boyu hesaplanmaz, ölçülür.
+
+**Görünmeyen satırın boyu sıfırdı.** O satıra tek bir boşluk yazmıştım. Önizlemede tek satıra sıkışan boşluk yok sayıldı, bütün seçim kutuları yukarı kaydı; testler geçiyordu, görüntü gösterdi. Bölünmeyen boşluk yer tutar.
+
+**Karşılamanın butonu ekranın dışındaydı.** Yatay telefonda (844 × 390) damga ve Tofy ekranı dolduruyor, "Press" görünmüyordu. Genişliğe bakan kırılım bunu göremez. `useAtLeast('md', 'height')` ekranın boyunu da sorar. Kural: ana buton yatay ve kısa telefonda da kaydırmadan görünür.
+
+**Kutlama dizüstünde sığmıyordu.** 1280 × 720 ekranda başlık, Tofy ve buton için kaydırmak gerekiyordu. Çizimin saydam payı kırpıldı, boyu ekranın boyundan alındı.
+
+**Sığma ölçülür, kırılım tahmin etmez.** Yatay seçenekler 480 px kırılımına bağlıydı. Yazının eni dile ve yazı boyuna göre değiştiği için bir satırda iki, altında bir seçenek kalabiliyordu. Artık dizi tek satırda ölçülür, sığan ilk görünüş seçilir. Ölçüye verilen yarım piksellik pay da hataydı: sığdı denen dizi 0,05 px yüzünden yine bölündü. Kural: içeriğe bağlı düzen ölçülür, payı toplama hatasından büyük olmaz.
+
+**Kuralı uygularken yazıya da bak.** Menü öğelerinin arası 4'ten 8 px'e çıkınca 390 px'te "Pasaport" ikiye bölündü. Bütün testler geçiyordu, hatayı görüntü gösterdi. Yer çubuğun yan payından alındı, kelimenin tek satır kaldığı teste yazıldı. Kural: boşluk değişince en uzun Türkçe kelimeyle en dar telefona bakılır.
+
+### Renk, yüzey ve işaret
+
+**Yüksek kontrastta iki lila aynıydı.** Açık temanın yüksek kontrastında iki lila yüzey tek renge iniyordu, oyun kartının izi de koyuda mor-siyah görünüyordu. Kontrast ölçümü yazıya bakar, birbirine değen iki yüzeye bakmaz. Kural: yan yana duran iki yüzeyin ayrıldığı da teste yazılır.
+
+**İz yazının altından boşluğa taşındı.** Dev pati izi bütün kartı kaplıyordu, uzun kelime onun üstüne düşüyordu. İzin kabı artık kartın boş kalan yeridir: yazı uzarsa kap daralır, iz küçülür ya da çizilmez. Kural: süs, yazının giremediği kendi yerinde durur.
+
+**İşaret kartın enini yazının birimiyle ölçer.** "Henüz değil" sözü dar kartta ve yüzde 200 yazıda kartın öbür kenarından taşıyordu. Sınır px yerine `em` ile yazıldı; dar kart ve büyük yazı tek kuralla çözüldü.
+
+**Aynı tonun içindeki kart.** Kâğıt ekrana kâğıt kart konunca kart görünmüyor, yalnızca 32 px'lik açıklanamayan bir girinti kalıyordu. Kural: yüzey tonunu bağlamla aşağı söyler, aynı tondaki kart zemin, köşe ve iç boşluk çizmez. Kendi zemini olan her kap bağlamı sıfırlar.
+
+**Durum rengi seçimin üstüne biner, seçeneğin değil.** `correct` boş kutuları da yeşile çiziyordu, yanlış şık doğru görünüyordu. İlk denemede grup kuralı üzerine gelme ve kapalı renklerini de ezdi, bunu yeni test yakaladı. Kural: bir durumu sıfırlayan ikinci kural yazma, ilk kuralı daralt.
+
+**Yüksek karşıtlıkta anlam tersine döndü.** Pati ve yıldızda dolu ile boş yalnızca dolgu rengiyle ayrılıyordu; saydam kenarlar da görünür olup her güne halka çizdi. Kural: durum dolgu ve çizgiyle ayrılır, yer tutmak için saydam kenar değil iç boşluk kullanılır, test `forced-colors` açıkken koşar.
+
+### Klavye, dokunma ve okuyucu
+
+**Çubuk kendi örttüğünü bildirir.** Alta yapışan çubuk Tab ile gelinen öğeyi örtüyordu. Belge payı uygulamanın vermesini istiyordu ve kimse vermiyordu. İlk çözüm yeni bir hata açtı: çubuğun kendi butonuna odaklanmak sayfayı kaydırdı. Kural: yer kaplayan bileşen bunu kendisi ölçer ve bildirir (`usePinned`), kullanana ödev bırakılmaz.
+
+**Odak, yerinden sökülen güne verilmişti.** 320 px pencerede DatePicker açılınca odak seçili güne geçiyor, hemen ardından takvim dar biçime dönüyor ve o gün yok oluyordu. Testler 360 px'te kaldığı için bunu yalnızca görüntüdeki sarı çerçeve gösterdi. Kural: biçim değiştiren bileşen, sökülen parçadaki odağı yenisine kendisi devreder ve eşiğin iki yanı da denenir.
+
+**Dokunma payını taşan parça ayırır.** Küçük çipin 48 px alanı görünen boyundan taşıyor, komşusuna giriyordu. Kural: dizi yalnızca boşluğu bilir, dokunma alanının yerini parça kendisi taşır.
+
+**`aria-label` tek dillidir.** "Dinle: cat" adında "cat" Türkçe okunuyordu, çünkü öznitelik `lang` taşıyamaz. Kural: öğretilen kelime arayüz cümlesinin içindeyse ad görünmeyen yazıdan kurulur.
+
+**Taşınan parça sayfayı da genişletiyordu.** Kaydırıcının dolgusu `transform` ile kayıyor, görünmeyen kısmı 390 px'te sayfayı yana kaydırıyordu. Raya `contain: layout` verildi. Kural: `transform` ile kayan parçanın kabı taşmayı kendi içinde tutar ve test sayfa genişliğini ölçer.
+
+### Test ve araçlar
+
+**Düşmeyen test bir şey kanıtlamaz.** Basılı tutulan Enter testi tuşu ikinci kez basıyor, tekrar üretmiyordu. ActivityRow testi eski kural geri konunca da geçti: seçilen genişlikler hatanın görüldüğü aralığın dışındaydı. Kural: düzeltme bir kez geri alınır; test o zaman kalmıyorsa henüz test değildir.
+
+**Storybook eski dosyayı gösterdi.** Native Storybook yük altında değişen dosyaların eski hâlini sundu; denetim çoktan düzelmiş bir hatayı raporladı. Kural: görüntü kodla çelişiyorsa önce sunucunun verdiği dosyaya bakılır, sonra kod değiştirilir.
+
+**React Native paketi web'in dosyalarını taşıyordu.** Metro parça ayırmaz: `loadMotion` gibi işlevler yüzünden web'in 3,7 MB hareket ve ses verisi uygulamaya giriyordu. `@tofygo/motion` ve `@tofygo/art` girişlerinde artık ayrı bir `react-native` yolu var. Kural: platforma özgü yükleyici, o platformun girişinde durur.
+
+**Kitabın ana sayfası ürünü göstermiyordu.** İlk ekranda ürüne ait hiçbir görüntü yoktu, aynı iz on iki kez duruyordu ve mor zemindeki logo 2,06'ya 1 kontrasttaydı. Sayfa gerçek ekranlarla yeniden kuruldu. Kural: tanıtım sayfasına, sistemi hiç görmemiş biri gibi bakılır.
+
+## Kalite kapısı GitHub'da ilk kez koşunca (24 Aralık)
+
+- **Beş betik ve bir test yalnızca bu bilgisayarda çalışıyordu.** Tarayıcıyı `/opt/pw-browsers/chromium` yolunda arıyorlardı. Token testlerinin yedisi ve kitap denetimi GitHub'da düştü. Yol artık tek yerde (`scripts/lib/browser.ts`): hazır tarayıcı varsa o, yoksa Playwright'ınki açılır.
+- **Düşen deneme günlükte görünmüyordu.** `pnpm verify` yalnızca son 40 satırı yazıyordu; o satırlar da özetti. Artık düşen denemeleri ve altındaki açıklamayı yazar. Bir paketin testi düşünce öbür paketlerinki de koşar.
+- **Kitabın "bulunamadı" sayfası üç kırık bağlantı veriyordu.** Olmayan sayfanın Markdown hâline bağlanıyordu.
+- **Kabul testi olmayan bir klasörü arıyordu.** `packages/tokens/src` bu bilgisayarda boş duruyordu; git boş klasör taşımaz.
+- **Font denemesi makinenin kendi fontuna bağlıydı.** Satır sonuna tam denk gelen bir cümle, başka sürüm bir Arial'de üçüncü satıra iniyordu. Asıl kural duruyor: genişlik en çok %4 değişir. Satır değiştiren cümle en çok bir tane olabilir.
+- **Belge sayfası yavaş bağlantıda odağı yine kaybediyordu.** Önlem ilk üç saniyeyle sınırlıydı. Çerçeveyi dinleyen satır ise hiç çalışmamıştı: `load` olayı pencereye ulaşmaz. Süre ve dinleme kaldırıldı; örnek artık kişi ona dokunana kadar odağı alamaz (`apps/docs/src/quiet-focus.ts`).
+- **Kural:** Bir kapı, başka bir makinede koşana kadar kurulmuş sayılmaz.
+
+**Eski saat yeni kaymayı bozuyordu.** Carousel, kaydırmanın durduğunu 120 ms'lik bir saatle anlar. Kart yeni durmuşken butona basılınca eski saat, yeni kaymanın ortasında doluyor ve hedefi siliyordu. Noktalar bir an önceki kartı gösteriyordu. Bu bilgisayarda hiç görünmedi, GitHub'ın yavaş makinesinde bir kez düştü. Rastgele düşen denemeyi yeniden koşturmak yerine olayların sırasını kare kare yazdırdım; artık aynı sırayı bilerek kuran bir deneme var. Kural: bir saat kuran iş, kendinden öncekinin saatini de durdurur.
+
+## Uzun kelime, boş veri ve 99 öğe (24 Aralık)
+
+- **Görev dosyasının istediği deneme hiç koşulmamıştı.** Uzun Türkçe etiketi ve %200 yazıyı deniyordum; bölünmeyen uzun kelimeyi, boş veriyi ve 99 öğeyi denememiştim. Kabul testine eklenince 320 px'te 50 bileşen hikâyesi taştı (web 34, native 16).
+- **Web'de neden:** Tarayıcı bir kutuyu en uzun kelimesinden dar yapmaz. Yazı artık kökten bölünebilir (`overflow-wrap`), onu taşıyan ızgaralar `minmax(0, 1fr)` ile, esnek satırlar `min-inline-size: 0` ile daralabilir.
+- **Native'de neden:** React Native'de satırdaki yazı kendiliğinden daralmaz. Toast, HiddenObject, Collapsible, ProgressBar ve durum ekranlarına üst sınır verildi.
+- **Boş adım listesi native `Stepper`'ı çökertiyordu.** Web'de boş çiziliyordu. İkisi artık aynı davranıyor.
+- **Önizleme cihazdan farklı davranıyordu.** React Native Web, yazıyı tarayıcı kuralıyla ölçüyor; 60 hikâye bu yüzden cihazda olmayan bir taşma gösteriyordu. `apps/docs-native/.storybook/yoga.css` önizlemeyi cihazın kuralına yaklaştırır.
+- **Önlem:** `node scripts/acceptance.ts --only uzun` her bileşeni dört metinle, iki platformda dener.
+
+## Görüntü karşılaştırması (24 Aralık)
+
+Taşma düzeltmelerinden önceki ve sonraki derlemenin 1008 görüntüsü piksel piksel karşılaştırıldı. Testlerin görmediği dört şey çıktı:
+
+- **Carousel geniş ekranda sondan geri çekiliyordu.** Son karta kaydırınca bileşen bir önceki kartı seçiyordu: kaydırma, son kart başa gelmeden biter ve kural bunu bilmiyordu. İki platformda düzeltildi, eski kuralla düşen testi yazıldı.
+- **ThemeSwitch native'de "Automatic" kelimesini bölüyordu.** Yazının ölçüsü aşağı yuvarlanınca bir piksel eksik kalıyordu. Önizleme yazıyı kendiliğinden daralttığı için görünmemişti.
+- **Kendi düzeltmem "Not yet" yazısını iki satıra indiriyordu.** Izgaradaki şıkta sonuca satırın yarısı veriliyordu.
+- **Betiğin kendisi takılıyordu.** Ekranın altında kalan resim (`loading="lazy"`) çizilmeden `decode()` bitmez. Bekleme işareti de ilk saniyede bilerek görünmediği için aynı ekran iki türlü çekiliyordu. İkisi de betikte düzeltildi.
+
+## Parça çizimleri (24 Aralık)
+
+- **Beş sayfada çizim sıfır genişliğe inmişti, 13 sayfada numara eksikti.** Bileşen kendi boyuna büzülen bir kutuya konuyordu. Sahne artık kabını dolduruyor, belge isterse genişliğini yazıyor (`anatomy.width`).
+- **Numaralar üst üste biniyor ya da çizimin dışına düşüyordu.** Yerleri artık hesaplanıyor (`apps/docs/src/doc/place.ts`). Kabul testi 744 numarayı iki genişlikte ölçüyor.
+- **Panelde seçilen sayı bileşene yazı olarak gidiyordu.** `Heading.level` gibi yedi prop etkileniyordu.
+- **Kaynaksız sayı.** Erişilebilirlik sayfasında renk körlüğü oranı yazıyordu; kaynağı yoktu ve yanlıştı. Kaldırıldı.
+
+## Safari ve Firefox (24 Aralık)
+
+- **Yalnızca Chromium'da denenen kütüphane.** Bütün web testleri GitHub'da Firefox ve WebKit ile koşuldu: 748 testten 9'u düştü. Üçü gerçek kusurdu, altısı testin tarayıcıya bağlı yazılmasıydı.
+- **Safari `aspect-ratio` verilen kabı içeriğiyle uzatmıyor.** AspectRatio ve Image'da sığmayan yazı kesilirdi. Oranı artık içerideki boş parça taşıyor; satırın boyu oran ile yazıdan büyük olanıdır.
+- **Firefox `auto-fill` sütunların en küçük genişliğini en büyük genişlikten hesaplıyor.** VisitedDays dar kapta 52 px taşıyordu. Kabın sütunu `minmax(0, 1fr)` oldu.
+- **Testte düzelenler:** Playwright WebKit'te `hidden="until-found"` içeriği görünür sayıyor, Firefox `ClipboardEvent` kurucusunda `clipboardData` almıyor, WebKit'te sekme tuşu tek duraklı sayfadan çıkınca geri dönmüyor.
+- **Önlem:** `.github/workflows/tarayicilar.yml` web testlerini ve bütün hikâyelerin denetimini Firefox ve WebKit'te koşar.
+
+## Storybook'un menüsü ve paneli (24 Aralık)
+
+- **Menü sırası yok sayılıyordu.** Storybook 11 sırayı `preview` içindeki `storySort` yerine `main` içindeki `storySorts` ayarından okur. Sıra `apps/docs/.storybook/order.ts` dosyasında.
+- **Örneklerin altındaki panel `size`, `variant` gibi prop'ları tanımıyordu.** Tipler `core` paketinden geldiği için Storybook'un kendi okuyucusu göremiyordu. Bu yüzden adresteki `args` ve belgedeki telefon önizlemesi de bu değerleri almıyordu. Panel artık belgenin kullandığı prop verisinden doluyor (`arg-types.ts`).
+- **Belge sayfası kendi ayarını kaybediyordu.** Sayfadaki telefon önizlemesi de bir Storybook'tur ve ayar olayını üst pencereye yollar. Sayfa o olayı kendisininki sanıp temayı, kitleyi ve platformu telefonunkine çeviriyordu. Artık olayın içeriğine değil, sayfanın kendi deposuna bakılıyor. Araç çubuğundaki web/native seçimi de belge sayfalarında geçerli.
+
+## Belge sayfaları
+
+**Üç bileşenin sayfası hiç yoktu.** Belge sayfaları web hikâyelerinden üretiliyor; yalnızca native olan `KeyboardAwareForm`, `PullToRefresh` ve `SwipeActions` bu yüzden ana Storybook'ta görünmüyordu. "120 bileşenin belgesi var" sözüm o ana kadar 117 için doğruydu. Sayfaları yazıldı. Kural: sayı sayılarak söylenir. `scripts/build-site.ts` artık matristeki her bileşenin sayfasını arar, eksik varsa durur.
+
+**Belge sayfaları hiç denetlenmemişti.** Hikâyeleri dört modda denetliyordum, onları saran sayfaları değil. `scripts/audit-docs.ts` yazılınca 141 sayfanın 95'inde 119 bulgu çıktı: atlanan başlık sırası, büyük yazıda taşan listeler, klavyeyle kaydırılamayan kod kutuları, okunmayan renk etiketleri. Hepsi kaynağında düzeltildi. Kural: kullanıcının gördüğü her sayfa bir denetimden geçer.
+
+- *Dev harf küçücüktü.* Yazı sayfasının kapağındaki "Aa" 240 yerine 36 px çiziliyordu: `font` kısaltması üstten gelen boyu eziyordu. Denetçi bunu göremez, görüntüye bakınca gördüm.
+
+**Panel yanlış boyu seçili gösteriyordu.** Button sayfası `lg` çiziyor, prop panelinde `xs` seçili duruyordu. Varsayılanı kitleden gelen prop'un değeri belgede yazılı değildi. Artık `@default` etiketi zorunlu, `api.ts --described` eksik olanı yakalar.
+
+**Örnekler çocuktan ad soruyordu.** İki form örneği "Your name" diye soruyordu ve çocuk görünümünde çiziliyordu. Bu, ilk kuralımıza aykırıydı. Metinler değişti; yetişkin ekranını anlatan kural çizimleri artık yetişkin kitlesiyle gösterilir.
+
+**Kaybolan tıklama.** Web'de sayı alanına sınırı aşan bir sayı yazıp alttaki butona basınca, alandan çıkış cümlesi beliriyor, buton aşağı kayıyor ve tıklama boşa gidiyordu. Öbür yazı alanlarındaki aynı hatayı daha önce düzeltmiştim, `NumberInput` atlanmıştı. Kural: bir hata bulununca aynı kalıbı taşıyan bütün bileşenlere bakılır.
+
+**Seçili satır açılışta görünmüyordu.** Native `Select` geniş pencerede listeyi seçili satıra kaydıramıyordu: kaydırma, panelin boyu belli olmadan çalışıyordu. Kaydırmayı artık panelin kendisi yapar.
+
+- **Kural çiziminde büzülen bileşen.** Sahne içindekini ortalıyordu; kabına göre boylanan bileşenin (`container-type: inline-size`) kendi genişliği sıfırdır, bu yüzden ActionBar, LessonProgress, NavigationBar, Skeleton ve Select daralıp bozuluyordu. Sahneyi artık bileşen dolduruyor, yalnızca `center: true` olan küçük bileşen ortada duruyor.
+- **Farkı görünmeyen kural.** Table ve Breadcrumbs dar sahnede iki yanda da aynı çiziliyordu. `wide: true` eklendi. Calendar'da fark yalnızca erişilebilir addaydı, duyulan cümle yazıldı. ScrollArea ve AspectRatio çizimleri neyi anlattığını göstermiyordu, yeniden çizildi. 367 kuralın iki yanı piksel piksel karşılaştırıldı.
+- **ParentGate belgesi açılır açılmaz kapıyı açıyordu.** Parçalar bölümü `Open` hikâyesini, yani gerçek katmanı çiziyordu. `Overview` çizilir oldu.
+- **Belge sayfası odağı örneğe kaptırıyordu** (Celebration, FeedbackBar, Toast, TofyStage, cevap ekranı). Bileşenler kendi ekranında odağı bilerek alır. Belge ilk üç saniyede, kullanıcı bir şeye dokunana kadar odağı geri bırakıyor. `audit-docs.ts` ikisini de denetliyor.
+- **Tek başına duran Link kendi boyundaki kapta alt satıra iniyordu.** Yandan taşan 8 px'lik pay genişlikten düşülüyordu.
+- **Telefonda cihaz çerçevesi 8 px sağa kayıyordu.** Çerçeve ızgarayla ortalandı.
+
+## Telefonda denenirken
+
+Bileşenler GitHub'daki Android emülatöründe ve iPhone simülatöründe çizildi. Aşağıdakilerin hiçbiri web önizlemesinde görünmüyordu. Son üçü dışında hepsi `packages/react-native` içinde düzeldi.
+
+**iPhone'da her başlığın üstü kesikti.** "İstanbul" "Istanbul" görünüyordu, `i` harflerinin noktası yoktu. Baloo 2'nin kendi satırı yazı boyunun 1,6 katı, bizim başlık satırımız 1,1 ile 1,2 katı. Android ve tarayıcı aradaki farkı üstle alt arasında bölüyor, iPhone hepsini üstten kesiyor. Kural: başlık fontuyla yazılan yazı `useDisplayType()` alır.
+
+**iPhone'da dış bağlantının oku cümlenin altına sarkıyordu.** Yazının içine konan parçayı Android taban çizgisine, iPhone satırın dibine oturtuyor. Ok artık iPhone'da aradaki fark kadar yukarı alınıyor (`useSunkenBy()`).
+
+**Yazılar harf harf alt alta iniyordu.** Hizalı ya da yazısı kadar duran kapta `flex: 1` alan yazıya 0 genişlik kalıyor. Tarayıcı bunu kendisi toparlıyor, telefon toparlamıyor. Kural: yazı `flex: 1` değil `restOfRow` alır.
+
+**Yazısı kadar durması gereken parçalar iki kenara geriliyordu.** Telefon `fit-content` değerini okuyor ama uygulamıyor. Kural: çip, etiket, bağlantı gibi parça `useFitItem()` alır.
+
+**Uzun yazı ekranın sağından çıkıyordu.** Hizalı dizide sınır, ancak parçanın kendisinde yazılıysa işliyor. `useRowItem()` artık bunu da veriyor.
+
+**Kart, ortalanmış bir dizinin içindeki dizide ekrandan taşıyordu.** Telefon, `width: '100%'` ile sayı olan bir `maxWidth` yan yana gelince yüzdeyi kaba göre değil o sayıya göre ölçüyor. MatchPair'in kelimeleri hiç görünmüyordu. Kural: kendi sınırı olan parça `useUpTo(sınır)` alır.
+
+**Aynı yerde yazı alanları etiketleri kadar daralıyordu.** Tarayıcı girişe kendi enini veriyor, telefon vermiyor. Yazı alanı artık eni olan bir girişle başlıyor (`useRoomyInput()`).
+
+**Düzeltirken yenisi çıktı: çipler görünmez oldu.** Taşmayı önleyen sınırı dizinin kendisine de yazmıştım. Yatay kayan alanda sekiz çipin yazısı 0 piksele indi. Testler geçiyordu, görüntüye bakınca bulundu. Sınır artık yalnızca hizalı dizide.
+
+**Açılan hafıza taşı kendi gözünden taşıyordu.** Taşın iki yüzü üst üste durur; ikincisi `marginStart: '-100%'` ile kaydırılıyordu. Eni ile payı birbirini götürünce telefon "değişen bir şey yok" deyip yüzü ilk ölçüdeki eninde bırakıyor. Izgara kendi enini ölçüp daralınca açık taş yandakinin üstüne biniyordu; FlashCard da telefon yan çevrilince aynısını yapardı. Kural: üst üste binen parça kenar payıyla değil konumla (`start`) kaydırılır. Yerleşim denemem ağacı her seferinde baştan kurduğu için bunu göremiyordu, ekran görüntüsünde bulundu.
+
+**Sığmayan buton alt satıra inmiyordu.** Satırda hem büyüyen hem daralan tek bir parça varsa telefon satırı bölmüyor, o parçayı eziyor. Kural: sarılan satırda büyüyen yazı `flexShrink: 0` ve `maxWidth: '100%'` alır.
+
+**Panelin son satırı telefonun alt çubuğunda kalıyordu.** Ekranın içinden açılan Sheet, Dialog ve menü güvenli payı 0 okuyordu: `SafeAreaScreen` payı kendisi bırakıp içeriye sıfır bildiriyor, ama panel kendi penceresinde açılıyor. Kural: kendi penceresinde açılan parça payı `useWindowInsets()` ile okur.
+
+**Carousel Android'de hep ilk karttan açılıyordu.** Android, kaydırma komutunu kartlar ekrana konmadan çalıştırıyor ve komut boşa gidiyor. iPhone'da sıra tersi. Kural: kaydırma, içeriğin boyu gelince istenir (`onContentSizeChange` ya da `onLayout`).
+
+**Sığan menüde boydan boya gri çubuk vardı.** İçerik ile kutu arasındaki bir piksellik yuvarlama, Android'e "bu alan kayıyor" dedirtiyor. Kural: kaydırma çubuğu `useEdges` içindeki `scrolls` ile açılır.
+
+**Menünün oku yukarıda kalıyordu.** Native'de biten hareketin son karesi, stilde `animationFillMode: 'none'` yoksa üstte duruyor.
+
+**Dokunulan bir alanın adı yoktu.** ContextMenu'yü saran alan ekran okuyucuya adsız görünüyordu. Erişilebilirlik ağacının dökümü buldu.
+
+**Mor ekranda saat ve pil zor okunuyordu.** Durum çubuğunun rengini uygulama temaya göre seçer: açık temada koyu. `tone="passport"` verilen `SafeAreaScreen` ise açık temada da koyu zemin çizer; Android'de saatin kontrastı 2,8'e 1 kalıyordu, beyazla 5,1'e 1. Kendi temasını kuran zeminde çubuğun rengini artık ekran verir.
+
+**Combobox açılınca Android'de klavye gelmiyordu.** Arama kutusu odakta görünüyor, ama yazmak için ona bir daha dokunmak gerekiyordu. Android, açılan pencereye odağı bir an sonra verir ve o ana kadar istenen klavyeyi sessizce yok sayar. İlk düzeltme 300 ms bekleyip istiyordu; üç çalışmada geçti, dördüncüde emülatör yavaşladı ve klavye yine gelmedi. Android odağın geldiğini haber vermiyor, sabit bir bekleme de tahmindir. Artık klavye istenir, gelip gelmediğine bakılır, gelmediyse en çok iki kez daha istenir. Kural: panelin içindeki yazı alanı odağı `useTypeOnOpen()` ile alır. Dokunma denemesi paneli dört kez soğuk açıp klavyeye bakar.
+
+**Combobox'ta oka uzanan parmak seçimi siliyordu.** Temizle butonunun dokunma alanı kendisinden geniştir ve native'de okun başladığı yerde bitiyordu. Aralık artık butonun kenarından değil dokunma alanının kenarından ölçülür, en az 8 dp'dir.
+
+**Dar telefonda SegmentedControl’ün ikinci satırı altındakinin üstüne biniyordu.** 360 dp telefonda “Automatic” alt satıra iniyor, ama oluğun dışına çiziliyordu. Yoga satırı alt sınırlara göre böler, taşma var mı diye ise tabanların toplamına bakar. Tabanlar 0 olduğu için taşma görmüyor, her satırı bütün oluk kadar uzatıyordu. Emülatör 411 dp olduğu için turda hiçbir parça sarmadı; telefonun yerleşim motoru 360 dp’de çalıştırılınca bulundu. Kural: sarılan satırda parçanın tabanı kendi enidir.
+
+**Dar telefonda video, kartının sağından taşıyordu.** Görüntü alanında 16:9 oran ile en küçük boy aynı kutudaydı. Boy 192’nin altına düşünce telefon boyu 192’ye çıkarıp eni orandan yeniden hesaplıyor, 312’lik kartta görüntü 341 oluyordu. Tarayıcı ene dokunmuyor. Kural: oran ile en küçük boy ayrı kutulara yazılır.
+
+**En büyük pati dar kartta kabından genişti.** Web’de PawProgress kabına sığar, native’de eni ve boyu sayıydı: `xl` pati 360 dp telefonda kartın içinde 16 dp taşıyordu. Sınır dıştaki kutuya, oran içtekine yazıldı; ikisi aynı kutuda olunca telefon yalnızca eni küçültüyor.
+
+**Altı iPhone görüntüsü önceki hikâyeyi gösteriyordu.** Hata veren bir hikâyeden sonra simülatörün ekranı 10-15 saniye donmuş, tur bu sürede üç hikâye geçip eski ekranı "çizildi" saymıştı. İki parçada altı görüntü böyle geçti; sayılar değil, görüntülere tek tek bakmak buldu. Neden donduğu bulunamadı. Tur artık önceki hikâyeyle birebir aynı kareyi hemen kabul etmez, aynı kalanı özette adıyla yazar.
+
+**Android turunun bir parçasını baştan sona başka bir uygulamanın kutusu örtmüştü.** Emülatörün ana ekranı açılırken takılmış, Android "Pixel Launcher isn't responding" kutusunu bizim uygulamanın önüne koymuştu. 249 görüntü ve 41 erişilebilirlik ağacı böyle alındı, sayılar hepsine "çizildi" diyordu. `hide_error_dialogs` ayarı yeni kutuyu önlüyor, açık duranı kapatmıyor. Kutu artık iş başlarken kapatılır. Tur da her görüntüden sonra öndeki pencereye bakar: başkasınınsa kapatıp yeniden çeker, kapatamazsa hikâyeyi hatalı sayar. iPhone simülatörü öndeki pencereyi söylemez, orada görüntüye bakmak gerekir.
+
+**Hikâyelerdeki HTML ve `toSorted` telefonda çöküyor.** Telefonda `<div>` yok, JavaScript motoru Hermes de `toSorted()` bilmiyor. Kural: örnek kod `[...liste].sort()` kullanır, kap `@tofygo/ui` ile çizilir. İkisini de artık makine yakalar: yeni dizi yöntemini tip denetimi, HTML etiketini lint.
+
+## Paketler ve kalite kapısı
+
+**"Derlendi" dedim, derlenmemişti.** İki Storybook'un yayın derlemesi hatayla durmuştu. Komut zincirinin sonunda başka bir komut vardı ve onun çıkış kodu 0'dı; ben onu okudum. Günlüğü açınca gördüm. Kural: çıkış kodu, sorulan komutun hemen ardından okunur. `scripts/build-site.ts` artık her derlemenin kodunu ayrı denetler.
+
+- *Web:* Belgedeki kod kutusu bir CSS dosyasını metin olarak okuyordu, Vite onu gerçek stil sanıp küçültmeye çalışıyordu. Geliştirme sunucusunda görünmüyordu.
+- *Native:* Paketlerin klasöründe `react-native-web` yoktu. Artık her içe aktarma uygulamanın tek kopyasına gider.
+
+**Paket, tarayıcıda çalışmayacak bir satır taşıyordu.** React Aria'nın bir yardımcısı pakete `require('react')` ile giriyordu. Derleme uyarmıyordu. Kural: paket kendi testleriyle değil, boş bir projeye kurularak denenir (`pnpm test:install`).
+
+**Her bileşen bütün metinleri taşıyordu.** İki dilin hazır metinleri tek nesneydi; tek buton 9,5 KB geliyordu. Metinler bileşen başına bölündü: buton 4,3 KB, soru ekranı 32,5 yerine 25,5 KB.
+
+**Tarih kütüphanesi sekiz takvim getiriyordu.** Yalnızca miladi takvim kullanılıyor. Öbürleri derlemede ayıklandı.
+
+**Boyut ölçen betik yanlış dosyayı sayıyordu.** Bütün bileşenler 4,4 KB çıkıyordu. Aynı sayının her satırda durması ele verdi: betik giriş yerine sonradan yüklenen parçayı okuyordu.
+
+**Kurulum denemesi kendi kendini kilitledi.** Paketleri sunan sunucu ile kurulum aynı süreçteydi; kurulum sunucuyu durduruyor, sonra onu bekliyordu. Dokuz dakika boşa gitti. Kural: sunucusu aynı süreçte olan deneme hiçbir adımda bekletici çağrı kullanmaz, her adımın süresi sınırlıdır.
+
+**Kurulan sayfanın çevresinde beyaz çerçeve vardı.** Tarayıcının 8 px sayfa payı sıfırlanmıyordu. Storybook kendi stiliyle kapattığı için görünmüyordu. Artık kitaplığın stili sıfır özgüllükle kapatır.
+
+**Karışık sırayla açılan oyunlar sunucuda uyarı verdi.** MemoryTile ve SpellRow örneği her çizimde karıştırıyor; sunucunun ve tarayıcının sırası tutmuyor. Bileşenin değil örneğin özelliği. İki belgeye "sırayı veriyle birlikte gönderin" satırı eklendi.
+
+**Belge stilinde eşleşmeyen seçici.** `:where(*, ::before, ::after)` içindeki sözde öğeler hiç eşleşmiyordu. Lint yakaladı.
+
+**Toast testi makine doluyken düştü.** Süre 600 ms'ydi, fare üstüne gelmeden bildirim kapanıyordu. Süre ve bekleme üç katına çıktı.
+
+## Ekranlar kurulurken
+
+**Kod kutusu koyu temada boş görünüyordu.** Yazı rengi koyu temada koyulaşan bir token'dan geliyordu. Kod kutusu artık her zaman koyu temanın kendi renklerini kullanıyor. Görüntüye bakınca bulundu, hiçbir test yakalamamıştı.
+
+**Uzun buton sayfayı 89 px taşırıyordu.** `PageHeader` içindeki yazılı buton, yazı %200 olunca ikinci satıra inmiyordu. Taşma denetimi öğretmen panelinde yakaladı, iki platformda düzeldi, testi yazıldı.
+
+**Carousel kendiliğinden kayıyordu.** Pencere bir an daralıp eski boyuna dönünce kart yerinden oynuyordu. İlk düzeltme yetmedi: 40 denemenin 10'unda yine kaydı. Pencerenin `resize` olayı da dinlenince 40'ta 40 oldu.
+
+**SegmentedControl yazıyı fontlar gelmeden ölçüyordu.** "Automatic" kenara dayanıyordu. Native önizleme artık fontları bekliyor. Uygulamada da ilk ekran fontlar yüklenince çizilmeli.
+
+**Yan menü uzun sayfada yukarı kaçıyordu.** Menünün içi artık yerinde duruyor, testi yazıldı.
+
+**Tam ekran durumlar içerikleri kadar kalıyordu.** `OfflineState` ve `DayDone` ekranı doldurmuyordu. Boyları artık `--tg-screen-height` değişkeninden geliyor, çerçeve içinde de doğru.
+
+**Koyu temada menünün basılı satırı görünmüyordu.** Katman ile basılı ton aynıydı. Katmanın zemini kartla eşitlendi, seçim için ayrı bir ton (`surface.lifted`) eklendi.
+
+**Kapıda aynı soru iki kez geliyordu.** Yanlış cevaptan sonra `ParentGate` aynı çarpmayı sorabiliyordu. Yeni soru artık öncekinden farklı.
+
+**Yeni soruda eski cevap kalıyordu.** `useAnswerFlow` yeni soruyu anlamıyordu, ekranın `key` vermesi gerekiyordu. `questionId` değişince akış kendisi baştan başlıyor.
+
+**Kap olan bileşen ızgarayı taşırıyordu.** Kapsayıcı sorgusu kullanan bileşen, kabı daralınca küçülmüyordu. Kural: kap olan web bileşeni `min-inline-size: 0` alır.
+
+**Aynı mantık iki pakette ayrı ayrı duruyordu.** Beş dosya birebir kopyaydı. Hepsi `core` paketine taşındı.
+
+**Matris dosyası baştan biçimlendi.** Bir betik 120 satırı alt alta dizdi, fark okunmaz oldu. Geri alındı. Kural: matriste metin değiştirilir, dosya yeniden yazdırılmaz.
+
+**Denetçinin kendi hataları.**
+
+- Sayfa geç açılınca denetim çöküyordu. Artık üç kez deniyor.
+- Beliren yazıda kontrast hatası veriyordu. Artık hareketin bitmesini bekleyip yeniden bakıyor.
+
+**Belge sayfalarında gözle bulunanlar.** Renk sayfası 390 px'te 12 px, başlangıç sayfası 1280 px'te 232 px taşıyordu. Kopyala butonu kod satırını kapatıyordu. Telefonda tablo kesiliyordu. Hepsi düzeldi, 15 sayfada taşma sıfır.
+
+**Storybook'un ayar adı benimkiyle çakıştı.** Yeni sürüm `vision` adlı ayarı kendisi kullanıyor. Renk görüşü ayarının adı `sight` oldu.
+
+## Bileşenler yazılırken
+
+**Aynı hata üç yerde: hareket bitince bırakmıyordu.** Beliren parçaların CSS hareketi `both` ile yazılmıştı. Hareket bitse bile parça üstünde duruyor, testler "hareket sürüyor" sanıp bekliyordu. Hepsi `backwards` oldu. Kural: beliren parçada `both` yok, yalnızca kapanan parçada son kare tutulur.
+
+**Etiketli ikon iPhone'da okunmuyordu.** Native `Icon`, adı verilince `role="img"` alıyordu ama `accessible` değildi; VoiceOver onu atlardı. Yeni test buldu. Kural: `role` tek başına yetmez, testte `getByRole` ile bulunabilmeli.
+
+**Tarayıcı kare içindeki değişkeni okumuyor.** Chromium, `@keyframes` içindeki `animation-timing-function: var(--…)` satırını sessizce yok sayıyor. Eğriler artık derlemede yerine yazılıyor ve test, tarayıcının okuduğu eğriyi token'la karşılaştırıyor.
+
+**Tofy bir an kayboluyordu.** Bir hareketten öbürüne geçerken yeni dosya çizilene kadar yaklaşık 150 ms boşluk vardı. Önceki kare artık yenisi çizilene kadar yerinde duruyor.
+
+**Pati dosyalarının ölçeği bileşenden farklıydı.** Lottie dosyası parmağı yüzde 108 büyütüyordu, bileşen 112. Sabitler token'lara eşitlendi, testi yazıldı.
+
+**Arka arkaya gelen iki değerden biri kayboluyordu.** `useControllableState` ikinci değeri eski değerle karşılaştırıyordu. Son değer artık anında saklanıyor; Slider'ı hızlı sürüklerken çıktı.
+
+**Gizli girişler sayfayı taşırıyordu.** Slider'ın 48 px'lik görünmeyen girişi sayfayı 24 px, Tabs satırının eksi payı 8 px genişletiyordu. Leeward'daki "360 px'te taşma yaratan gizli metin" hatasının aynısı. Taşma denetimi yakaladı.
+
+**Kimlikte boşluk vardı.** "New York" adlı sekmenin `aria-controls` bağı kopuyordu. Kimlikler artık sıra numarasından üretiliyor.
+
+**Dokunma alanı yanlış ölçülüyordu.** Denetçi, alanın yalnızca ortadan iki yana eşit büyüdüğünü varsayıyordu. Kenara yaslı butonlarda yanlış alarm verdi. Artık iki yönün toplamı ölçülüyor.
+
+**Yanlış cümleler, doğru testler.**
+
+- *Toast'un "yukarı it" hareketi hiç oynamıyordu.* Testin hatası sanmıştım, kodun da hatasıymış.
+- *Kendi raporumda sayı yanlıştı.* Oynatıcı kararına "12 ölçümün 11'inde" yazmıştım, doğrusu altı karşılaştırmanın beşi. Kural: sayı, çıktının yanına konup yeniden sayılır.
+
+**Koyu modda yüzeyler birbirinin aynıydı.** Kâğıt, sarı, yeşil ve mercan tek mora, doğru şık da boş şıkkın zeminine düşüyordu. Kontrast ölçümü geçti, çünkü her çifti tek tek ölçer; iki yüzeyin birbirinden ayrılıp ayrılmadığına bakmaz. Bağımsız denetçi görüntüde gördü. Her yüzeyin artık kendi gece tonu var.
+
+**Klavyeyle açılan katmanda odak görünmüyordu.** Panel açılınca odak içeri giriyor ama halkası çizilmiyordu. Klavyeyle açıldıysa halka artık görünüyor.
+
+**Tooltip fareyle üstüne gidince kapanıyordu.** Balonun kendisi de tetikleyicinin parçası sayılıyor (WCAG 1.4.13).
+
+**Ortak token dosyaları commit dışında kalmıştı.** Gönderme betiği dosyayı bileşenin adıyla arıyordu, ortak dosyaların adı başkaydı. Depoyu sıfırdan kuran biri derleyemezdi. Kural: her dalganın sonunda `git status` boş olmalı.
+
 ## Faz 0
 
 **Doğru sayı, yanlış ad.** Onay sayfası "çocuğun soru ekranı 38 KB" diyordu. Sayı doğruydu, ama ölçülen ekran değil, altı çıplak bileşendi. Şıklar, geri bildirim çubuğu ve Tofy içinde yoktu; tamamı için tahmin 48 KB. Koyduğum 45 KB sınırı ilk günden aşılacaktı. Aynı incelemede çıkan öbür dersler:

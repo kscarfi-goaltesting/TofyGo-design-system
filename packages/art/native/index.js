@@ -249,6 +249,21 @@ export const neighbourSources = {
   },
 }
 
+export const poseSources = {
+  get passport() {
+    return require('../assets/native/pose/passport.webp')
+  },
+  get suitcase() {
+    return require('../assets/native/pose/suitcase.webp')
+  },
+  get map() {
+    return require('../assets/native/pose/map.webp')
+  },
+  get waiting() {
+    return require('../assets/native/pose/waiting.webp')
+  },
+}
+
 export const patternSources = {
   get day() {
     return require('../assets/native/pattern/day.webp')

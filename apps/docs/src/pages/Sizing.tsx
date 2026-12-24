@@ -5,6 +5,8 @@ import { useTokenMeta } from '../doc/data.ts';
 import { List, PageRules, Table } from '../doc/kit.tsx';
 import { Hero, Page, Section } from '../doc/layout.tsx';
 import { Live } from '../doc/story.tsx';
+import { Dotted, plainCode } from '../doc/tables.tsx';
+import { joined } from '../../../../scripts/lib/joined.ts';
 
 const sizes = ['xs', 'sm', 'md', 'lg', 'xl'] as const;
 
@@ -17,11 +19,11 @@ export function SizingPage() {
     <Page
       hero={
         <Hero tone="lilac" group="Temeller" title="Boşluk ve boyut">
-          <p>Her şey 8'in katına oturur. Göz düzeni ölçmeden sezer.</p>
+          <p>Boşluklar 8'in katıdır. Kontrolün kendi içinde 4, 12 ve 20 de olur.</p>
         </Hero>
       }
     >
-      <Section id="bosluk" title="Yedi boşluk">
+      <Section id="bosluk" title="Yedi boşluk" panel>
         <ul className="doc-spaces">
           {group('space')
             .sort((a, b) => px(a.value) - px(b.value))
@@ -32,7 +34,7 @@ export function SizingPage() {
                   <i style={{ marginInlineStart: `${px(token.value)}px` }} />
                 </span>
                 <strong>{String(token.value)}</strong>
-                <code className="doc-code">{token.id}</code>
+                <Dotted id={token.id} />
                 <span>{token.description}</span>
               </li>
             ))}
@@ -71,7 +73,7 @@ export function SizingPage() {
         />
       </Section>
 
-      <Section id="dokunma" title="Parmağa yer" lead="Küçük görünen kontrolün dokunma alanı da en az 48 × 48 px'tir. İki hedef arası 8 px'ten az olmaz.">
+      <Section id="dokunma" title="Parmağa yer" lead="Küçük görünen kontrolün dokunma alanı da en az 48 × 48 px'tir. İki alanın arasında en az 8 px kalır.">
         <Live audience="adult">
           <div className="doc-touch">
             {(['xs', 'sm', 'md'] as const).map((size) => (
@@ -82,6 +84,8 @@ export function SizingPage() {
             ))}
           </div>
         </Live>
+        <p>{plainCode('`scripts/audit.ts` her hikâyeyi gerçek tarayıcıda açar, görünmeyen payı da sayar ve komşu alanların arasını ölçer. 8 pikselden az kalırsa kapı durur.')}</p>
+        <Table title="Bilerek bitişik duranlar" head={['Nerede', 'Neden']} rows={joined.map(({ what, why }) => [what, `${why}.`])} />
       </Section>
 
       <Section id="kose" title="Köşe" lead="Köşe, yüksekliğin üçte biri kadardır. Büyük parça büyük, içindeki parça küçük köşelidir.">
@@ -92,7 +96,7 @@ export function SizingPage() {
               <li key={name}>
                 <span style={{ borderStartStartRadius: `var(${token.css})` }} aria-hidden="true" />
                 <strong>{name === 'full' ? 'Tam' : String(token.value)}</strong>
-                <code className="doc-code">{token.id}</code>
+                <Dotted id={token.id} />
               </li>
             );
           })}
@@ -101,10 +105,12 @@ export function SizingPage() {
 
       <Section id="cizgi" title="Çizgi kalınlığı">
         <ul className="doc-lines">
-          {group('line-width').map((token) => (
+          {group('line-width')
+            .sort((a, b) => px(a.value) - px(b.value))
+            .map((token) => (
             <li key={token.id}>
               <span style={{ blockSize: `var(${token.css})` }} aria-hidden="true" />
-              <strong>{String(token.value)}</strong> <code className="doc-code">{token.id}</code> {token.description}
+              <strong>{String(token.value)}</strong> <Dotted id={token.id} /> {token.description}
             </li>
           ))}
         </ul>
@@ -116,7 +122,7 @@ export function SizingPage() {
           head={['Ad', 'Kap genişliği', 'Neye benzer']}
           rows={group('breakpoint')
             .sort((a, b) => px(a.value) - px(b.value))
-            .map((token) => [<code key="i" className="doc-code">{token.id}</code>, `${String(token.value)} ve üstü`, token.description ?? ''])}
+            .map((token) => [<Dotted key="i" id={token.id} />, `${String(token.value)} ve üstü`, token.description ?? ''])}
         />
         <p>Böylece aynı kart, tablette yan yana iki sütunda da telefonda tek sütunda da doğru görünür. Her bileşen sayfasında kabı kenarından tutup daraltabilirsiniz.</p>
       </Section>
@@ -127,7 +133,7 @@ export function SizingPage() {
             .sort((a, b) => px(b.value) - px(a.value))
             .map((token, index, all) => (
               <li key={token.id} style={{ '--i': index, '--n': all.length } as React.CSSProperties}>
-                <code>{token.id}</code> <span>{String(token.value)}</span>
+                <Dotted id={token.id} /> <span>{String(token.value)}</span>
               </li>
             ))}
         </ol>

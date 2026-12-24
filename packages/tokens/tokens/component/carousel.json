@@ -1,0 +1,71 @@
+{
+  "$description": "Carousel: yana kayan kartlar",
+  "carousel": {
+    "item": {
+      "$type": "dimension",
+      "$value": {
+        "value": 320,
+        "unit": "px"
+      },
+      "$description": "Kartın en çok genişliği"
+    },
+    "peek": {
+      "$type": "dimension",
+      "$value": {
+        "value": 40,
+        "unit": "px"
+      },
+      "$description": "Dar kapta sıradaki kartın görünen ucu: devamı olduğu buradan anlaşılır"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}"
+    },
+    "bleed": {
+      "$type": "dimension",
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "$description": "Odak çizgisi kesilmesin diye kayan alanın dört yanına taşan pay"
+    },
+    "controls-gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}"
+    },
+    "dot": {
+      "$type": "dimension",
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      }
+    },
+    "dot-wide": {
+      "$type": "dimension",
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      },
+      "$description": "Bulunulan nokta. Her noktanın yeri de bu kadardır, komşusu kaymaz"
+    },
+    "dot-scale": {
+      "$type": "number",
+      "$value": 0.333,
+      "$description": "Geniş nokta bu orandan açılır: bir noktanın boyu"
+    },
+    "count": {
+      "$type": "typography",
+      "$value": "{type.label}"
+    },
+    "$type": "color",
+    "dot-fill": {
+      "$value": "{border.control}"
+    },
+    "dot-current": {
+      "$value": "{fill.primary.default}"
+    },
+    "count-text": {
+      "$value": "{text.default}"
+    }
+  }
+}

@@ -1,5 +1,6 @@
 /* Boyu kabın genişliği belirler. En yakın kap: Card, Surface, Dialog ya da uygulamanın dış kabı. */
 .tg-heading {
+  min-inline-size: 0;
   margin: 0;
   color: inherit;
   text-wrap: balance;
@@ -17,6 +18,13 @@
 
 .tg-heading:where([data-align='center']) {
   text-align: center;
+}
+
+/* Kelime ortadan bölünmez: en uzun kelime kaba sığmıyorsa yazı o kadar küçülür. Kap, iç payını `--tg-inset` ile söyler. */
+.tg-heading__text {
+  display: block;
+  /* token-dışı: yazı kendi boyunun yarısından küçük olmaz */
+  font-size: clamp(0.5em, (100cqi - var(--tg-inset, 0px)) / var(--_longest), 1em);
 }
 
 @container (min-width: tg(breakpoint.lg)) {

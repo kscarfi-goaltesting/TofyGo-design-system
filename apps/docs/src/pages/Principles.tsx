@@ -92,7 +92,7 @@ export function PrinciplesPage() {
             },
             {
               do: 'Damga pasaportta kalıyor.',
-              dont: 'Kilit ve eksik işareti.',
+              dont: 'Soru işareti ve eksik sayısı.',
               why: 'Henüz gidilmeyen şehir bir eksik değildir. Yalnızca sıradaki yoldur.',
               good: (
                 <Surface tone="paper" rounded>

@@ -1,0 +1,31 @@
+{
+  "$description": "SplitView: liste ve ayrıntı",
+  "split-view": {
+    "list": {
+      "sm": {
+        "$type": "dimension",
+        "$value": {
+          "value": 280,
+          "unit": "px"
+        }
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": {
+          "value": 360,
+          "unit": "px"
+        }
+      }
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.md}",
+      "$description": "Çizginin iki yanındaki boşluk"
+    },
+    "back-gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Geri butonu ile ayrıntı arası"
+    }
+  }
+}

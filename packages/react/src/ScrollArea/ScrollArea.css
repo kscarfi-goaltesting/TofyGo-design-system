@@ -1,0 +1,56 @@
+.tg-scroll-area {
+  position: relative;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  --_height: var(--tg-scroll-area-height-md);
+}
+
+.tg-scroll-area:where([data-height='sm']) { --_height: var(--tg-scroll-area-height-sm); }
+.tg-scroll-area:where([data-height='lg']) { --_height: var(--tg-scroll-area-height-lg); }
+
+.tg-scroll-area__view {
+  max-block-size: var(--_height);
+  border-radius: var(--tg-scroll-area-radius);
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-color: var(--tg-scroll-area-thumb) transparent;
+  scrollbar-width: thin;
+}
+
+.tg-scroll-area:where([data-orientation='horizontal']) .tg-scroll-area__view {
+  max-block-size: none;
+  overflow: auto hidden;
+}
+
+/* Yana kayan içerik doğal genişliğinde durur, sığmak için sıkışmaz. */
+.tg-scroll-area:where([data-orientation='horizontal']) .tg-scroll-area__content {
+  inline-size: max-content;
+  min-inline-size: 100%;
+}
+
+/* Bu uçta devamı var. Gölge ve solma yerine düz bir çizgi. */
+.tg-scroll-area__edge {
+  position: absolute;
+  inset: 0;
+  border: 0 solid var(--tg-scroll-area-edge);
+  opacity: 0;
+  transition: opacity var(--tg-motion-fade);
+  pointer-events: none;
+}
+
+.tg-scroll-area__edge:where([data-visible]) {
+  opacity: 1;
+}
+
+.tg-scroll-area__edge:where([data-at='start']) { border-block-start-width: var(--tg-scroll-area-line); }
+.tg-scroll-area__edge:where([data-at='end']) { border-block-end-width: var(--tg-scroll-area-line); }
+
+.tg-scroll-area:where([data-orientation='horizontal']) .tg-scroll-area__edge:where([data-at='start']) {
+  border-block-start-width: 0;
+  border-inline-start-width: var(--tg-scroll-area-line);
+}
+
+.tg-scroll-area:where([data-orientation='horizontal']) .tg-scroll-area__edge:where([data-at='end']) {
+  border-block-end-width: 0;
+  border-inline-end-width: var(--tg-scroll-area-line);
+}

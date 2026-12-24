@@ -6,7 +6,6 @@ import {
   formatFileSize,
   formatNumberText,
   matchesAccept,
-  moveRangeThumb,
   nearestThumb,
   parseNumber,
   pinCells,
@@ -84,13 +83,6 @@ describe('kaydırıcı', () => {
     expect(sliderRatio(60, limits)).toBe(1);
     expect(sliderRatio(5, limits)).toBe(0);
     expect(sliderRatio(3, { min: 3, max: 3 })).toBe(0);
-  });
-
-  it('iki topuz birbirini geçmez', () => {
-    expect(moveRangeThumb([10, 30], 0, 50, limits)).toEqual([30, 30]);
-    expect(moveRangeThumb([10, 30], 1, 5, limits)).toEqual([10, 10]);
-    const values = [10, 30] as const;
-    expect(moveRangeThumb(values, 1, 30, limits)).toBe(values);
   });
 
   it('basılan yere yakın topuzu seçer', () => {

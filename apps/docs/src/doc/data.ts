@@ -1,6 +1,7 @@
+import { kebab } from '../kebab.ts';
 import { use } from 'react';
-import type { ComponentApi } from '../../../../scripts/lib/api.ts';
-import type { ComponentDoc, RuleExamples } from '../doc.ts';
+import type { ComponentApi, PropApi } from '../../../../scripts/lib/api.ts';
+import type { ComponentDoc, RuleExamples, ScreenDoc } from '../doc.ts';
 import matrix from '../../../../docs/bilesen-matrisi.json';
 
 export type { ComponentApi, PropApi, TypeApi } from '../../../../scripts/lib/api.ts';
@@ -24,6 +25,11 @@ export interface ExampleCode {
   native: { text: string; html: string };
 }
 
+/** Verilmeyen prop'un değeri. Kitleye göre değişiyorsa o kitleninki: `child 'lg', adult 'md'`. */
+export function defaultOf(prop: PropApi, audience: 'child' | 'adult'): string | undefined {
+  return prop.default?.match(new RegExp(`\\b${audience} ('[^']*')`))?.[1] ?? prop.default;
+}
+
 const pathOf = (path: string) => path.split('/').at(-2)!;
 const byName = <T,>(files: Record<string, T>) => Object.fromEntries(Object.entries(files).map(([path, value]) => [pathOf(path), value]));
 
@@ -41,7 +47,6 @@ export interface ComponentData {
 }
 export type MatrixRow = (typeof matrix.components)[number];
 export const rows = matrix.components;
-export const kebab = (name: string) => name.replace(/(?<=[a-z])(?=[A-Z])/g, '-').toLowerCase();
 
 let tokens: Promise<TokenMeta[]> | undefined;
 export const loadTokens = () => (tokens ??= import('@tofygo/tokens/meta.json').then((m) => m.default as unknown as TokenMeta[]));
@@ -62,5 +67,20 @@ function loadComponent(name: string): Promise<ComponentData | null> {
   return load;
 }
 
+const screenDocs = byName(import.meta.glob<ScreenDoc>('../screens/*/*.doc.ts', { import: 'default' }));
+const screenCode = byName(import.meta.glob<ExampleCode>(['../screens/*/*.tsx', '!../screens/*/*.stories.tsx'], { import: 'default', query: '?code' }));
+const screens = new Map<string, Promise<{ doc: ScreenDoc; code: ExampleCode; uses: string[] }>>();
+/** Bir örnek ekranın belgesi, kodu ve içinde geçen bileşenler. */
+export function useScreenData(name: string) {
+  let load = screens.get(name);
+  if (!load) {
+    load = Promise.all([screenDocs[name]!(), screenCode[name]!()]).then(([doc, code]) => ({ doc, code, uses: rows.map((row) => row.name).filter((component) => new RegExp(`<${component}\\b`).test(code.web.text)) }));
+    screens.set(name, load);
+  }
+  return use(load);
+}
+
 export const useComponentData = (name: string) => use(loadComponent(name));
 export const useTokenMeta = () => use(loadTokens());
+
+export { kebab };

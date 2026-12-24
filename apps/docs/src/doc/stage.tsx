@@ -1,16 +1,20 @@
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
-import { SegmentedControl } from './controls.tsx';
-import { useDocGlobals, type DocGlobals } from './scope.tsx';
+import { SegmentedControl } from '@tofygo/react';
+import { useDocGlobals, usePlatform, type DocGlobals } from './scope.tsx';
 import { LiveView, type LiveStory } from './story.tsx';
 
 /** Native önizleme yayında aynı adresin `native/` klasöründedir; geliştirirken kendi sunucusundadır. */
 const nativeBase = import.meta.env.DEV ? 'http://127.0.0.1:6007/' : '../native/';
 
+/** Web hikâyesinin tek başına açılan adresi. Araç çubuğundaki bütün ayarları taşır. */
+export const webUrl = (id: string, globals: DocGlobals): string =>
+  `./iframe.html?id=${id}&viewMode=story&example=1&globals=${(['theme', 'audience', 'contrast', 'motion', 'locale', 'sight', 'text'] as const).map((key) => `${key}:${globals[key]}`).join(';')}`;
+
 const encode = (value: unknown) => (typeof value === 'boolean' ? `!${value}` : encodeURIComponent(String(value)));
 export function nativeUrl(id: string, globals: DocGlobals, args: Record<string, unknown> = {}): string {
   const pairs = Object.entries(args).filter(([, value]) => ['string', 'number', 'boolean'].includes(typeof value));
   const settings = Object.entries(globals).filter(([key]) => ['theme', 'audience', 'contrast', 'motion', 'locale'].includes(key));
-  return `${nativeBase}iframe.html?id=${id}&viewMode=story&globals=${settings.map(([key, value]) => `${key}:${value}`).join(';')}${pairs.length ? `&args=${pairs.map(([key, value]) => `${key}:${encode(value)}`).join(';')}` : ''}`;
+  return `${nativeBase}iframe.html?id=${id}&viewMode=story&example=1&globals=${settings.map(([key, value]) => `${key}:${value}`).join(';')}${pairs.length ? `&args=${pairs.map(([key, value]) => `${key}:${encode(value)}`).join(';')}` : ''}`;
 }
 
 /** React Native bileşeninin önizlemesi, telefon genişliğinde. Görünüşü gösterir; kanıt cihaz görüntüsüdür. */
@@ -21,6 +25,11 @@ export function Phone({ id, args, theme, audience, title }: { id: string; args?:
       <iframe className="doc-phone__screen" src={nativeUrl(id, { ...globals, theme: theme ?? globals.theme, audience: audience ?? globals.audience }, args)} title={title} loading="lazy" />
     </div>
   );
+}
+
+/** Kural çizimi, telefon genişliğinde. Yalnızca native'de bulunan bileşenler için: web'de çizilemezler. */
+export function PhoneRule({ component, rule, side, audience }: { component: string; rule: string; side: 'do' | 'dont'; audience: DocGlobals['audience'] }) {
+  return <iframe className="doc-rule__phone" src={nativeUrl('kural--drawing', { ...useDocGlobals(), audience }, { component, rule, side })} title={`${component}: ${side === 'do' ? 'doğru' : 'yanlış'}`} loading="lazy" />;
 }
 
 const widths = [
@@ -48,7 +57,7 @@ export interface StageProps {
 /** Canlı örnek. Platform, tema ve genişlik buradan değişir; sayfanın geri kalanı değişmez. */
 export function Stage({ story, args, native = true, web = true, resizable, audience, children, label }: StageProps) {
   const globals = useDocGlobals();
-  const [platform, setPlatform] = useState(web ? 'web' : 'native');
+  const [platform, setPlatform] = usePlatform({ web, native });
   const [theme, setTheme] = useState<string>('');
   const [width, setWidth] = useState<number | null>(null);
   const shown = theme || globals.theme;
@@ -69,7 +78,11 @@ export function Stage({ story, args, native = true, web = true, resizable, audie
             ]}
           />
         )}
-        {resizable && platform === 'web' && <SegmentedControl label="Kap genişliği" hideLabel size="sm" value={width === null ? 'full' : String(width)} onChange={(value) => setWidth(value === 'full' ? null : Number(value))} options={widths} />}
+        {resizable && platform === 'web' && (
+          <div className="doc-stage__widths">
+            <SegmentedControl label="Kap genişliği" hideLabel size="sm" value={width === null ? 'full' : String(width)} onChange={(value) => setWidth(value === 'full' ? null : Number(value))} options={widths} />
+          </div>
+        )}
         <SegmentedControl
           label="Tema"
           hideLabel

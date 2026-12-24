@@ -2,12 +2,13 @@
 // pnpm icons:add bell-bing Reminder --kategori device --tr "hatırlatma" --en "reminder" [--hareket select] [--yetiskin]
 import { rmSync, writeFileSync } from 'node:fs';
 import { write } from './generate.ts';
-import { checkName, entryFrom, fail, readArgs } from './lib/entry.ts';
+import { checkName, entryFrom, fail, guard, help, readArgs } from './lib/entry.ts';
 import { buildIcon, exportNameOf, readManifest, root, writeManifest } from './lib/icons.ts';
 import { inspect } from './lib/rules.ts';
 import { searchSolar, solarSet, solarSource } from './lib/solar.ts';
 
 const usage = 'pnpm icons:add bell-bing Reminder --kategori device --tr "hatırlatma" --en "reminder"';
+help(import.meta.url);
 const { values, positionals } = readArgs();
 const [asked, as] = positionals;
 if (!asked) fail(`Solar kimliğini yaz.\nKullanım: ${usage}`);
@@ -37,6 +38,6 @@ if (errors.length) {
 }
 for (const f of findings) console.log(`Uyarı: ${f.message}`);
 writeManifest({ ...manifest, icons: [...manifest.icons, entry] });
-await write();
+await guard(write());
 console.log(`Eklendi: import { ${exportNameOf(name)} } from '@tofygo/icons'`);
 if (entry.tags.tr[0] === 'TODO') console.log('Arama kelimelerini source/icons.json içine yaz; yazılana kadar denetim geçmez.');

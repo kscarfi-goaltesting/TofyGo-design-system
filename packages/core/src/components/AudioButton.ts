@@ -17,9 +17,12 @@ export interface AudioButtonProps extends CommonProps {
   playing?: boolean | undefined;
   /** Ses gelirken `true`. */
   loading?: boolean | undefined;
+  /** Sonuna gelince çalışır. */
   onEnd?: (() => void) | undefined;
   /** Yavaş çalar. */
   slow?: boolean | undefined;
+  /** Boy. Aynı ad bütün bileşenlerde aynı basamaktır. */
   size?: AudioButtonSize | undefined;
+  /** Şimdilik kullanılamaz. Nedeni yakınında yazılır. */
   disabled?: boolean | undefined;
 }

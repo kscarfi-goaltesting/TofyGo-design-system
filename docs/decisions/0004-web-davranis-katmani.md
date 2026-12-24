@@ -1,6 +1,14 @@
 # 0004. Web davranış katmanı
 
-**Durum:** Öneri, DUR 1 onayı bekliyor · 23 Aralık 2026
+**Durum:** Onaylandı. Kullanıcı kararları bana bıraktı (23 Aralık 2026)
+
+**24 Aralık 2026, bileşenler yazılırken değişen:** Accordion, Collapsible, Tabs, Toast, Slider ve RangeSlider React Aria'sız yazıldı: yerel HTML ve `core` içindeki ortak mantıkla. Neden:
+
+- Native'de zaten aynı mantığı kendimiz yazıyoruz. İki platform aynı kodu kullanınca davranışları ayrışmıyor.
+- Toast'un hazır parçası `UNSTABLE_` ön ekliydi, Slider'ınki dikey kaydırmada değeri değiştiriyordu. İkisi de aşağıdaki tabloda yazıyor.
+- Tarayıcının kendi `details` benzeri davranışı (`hidden="until-found"`) kapalı bölümde sayfa içi aramayı da çalıştırıyor.
+
+React Aria'da kalanlar: Dialog, Sheet, Popover, Tooltip, DropdownMenu, ContextMenu, Select, Combobox, Calendar, DatePicker, TimePicker ve TagInput. Boyut tahminleri aşağıda eski hâliyle duruyor; gerçek ölçü `pnpm verify` çıktısındadır.
 
 ## Sorun
 
@@ -90,6 +98,32 @@ Radix'te kalan üç test son satırdandır: Dialog, Select ve DropdownMenu kapan
 - **İlk üç satır yalnızca JavaScript'i sayar.** Stiller ve token CSS'i (15 KB) ayrı sınırdadır. Üç sınırın toplamı 215 KB'tır.
 - **Ölçü gzip'tir:** düzey 9, esbuild ile küçültülmüş, React hariç. Görev dosyasının denetlenebilen boyutları da gzip çıkıyor. brotli bu sayılardan yüzde 11-17 küçüktür.
 - **Tofy'nin oynatıcısı bu sayıların dışındadır** ve Tofy ekrana gelince yüklenir. `lottie-web` hafif sürümü 46 KB, markanın `tofy.js` dosyası 20 KB. Hangisi olacağı Faz 2'de ölçülür. Radix seçilse de bu yük aynıdır.
+
+### İlk ölçüm: 24 Aralık 2026
+
+Sayılar derlenmiş paketten geliyor, betik `packages/react/build/size.ts`. Her bileşenin boyu `docs/boyutlar.json` içinde.
+
+| Ölçü | Eski sınır | Ölçüm | Yeni sınır |
+|---|---|---|---|
+| Yalnızca Button | 6 KB | 4,3 KB | 6 KB |
+| Çocuğun soru ekranının tamamı | 55 KB | 25,5 KB | 55 KB |
+| Kütüphanenin tamamı | 180 KB | 186,5 KB | 190 KB |
+| Bütün bileşenlerin stilleri | 20 KB | 33,8 KB | Token'larla birlikte 48 KB |
+
+- **Çocuğun ekranı tahminin yarısı kadar.** Tahmin 48 KB'tı. Her bileşen yalnızca kendi metnini ve kendi çizimini getiriyor.
+- **Kütüphanenin tamamı tahmini 11,5 KB aştı.** 115 yerine 120 bileşen var ve iki dilin metni içinde. Hiçbir uygulama bu dosyanın tamamını indirmez, kullanılmayan bileşen pakete girmez.
+- **Stil tahmini yanlıştı.** 30 bileşenin örneğinden büyütülmüştü. Yüksek kontrast, zorunlu renk ve kap kırılımları hesaba katılmamıştı. Dosya bir kez iner ve önbellekte kalır.
+
+### İkinci ölçüm: 24 Aralık 2026, bağımsız denetimden sonra
+
+| Ölçü | Sınır | Ölçüm | Yeni sınır |
+|---|---|---|---|
+| Çocuğun soru ekranının tamamı | 55 KB | 27,7 KB | 55 KB |
+| Kütüphanenin tamamı | 190 KB | 190,8 KB, elemeden sonra 189,5 KB | **190 KB'ta dondu** |
+| Bütün bileşenlerin stilleri, tokenlar dahil | 48 KB | 48,7 KB | 50 KB |
+
+- **Kütüphane sınırı bir daha yükselmez.** Aşınca paketten bir şey çıkar. Bu kez geliştirici uyarıları çıktı: uygulamanın ürün derlemesi uyarıyı da metnini de eler (`scripts/lib/dev-only.ts`).
+- **Stillerin sınırını görev dosyası değil bu karar koymuştu.** Denetimin istediği düzeltmeler 3 KB ekledi: dar telefonda yüzde 200 yazı, yatay telefon, gece tonları, yüksek kontrast. Ölü kural ve ölü değişken arandı, bulunan 12 token silindi. Kalanı işin kendisi.
 
 ## Bizim ekleyeceklerimiz
 

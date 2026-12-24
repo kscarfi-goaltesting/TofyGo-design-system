@@ -1,0 +1,100 @@
+import type { ReactNode } from 'react';
+import { Image, StyleSheet, Text, View } from 'react-native';
+import Animated from 'react-native-reanimated';
+import { wordSources } from '@tofygo/art/native';
+import { GameCardTexts, useMessages, type GameCardProps as CoreGameCardProps } from '@tofygo/core';
+import type { Tokens } from '@tofygo/tokens/native';
+import { Icon } from '../Icon/Icon.tsx';
+import { VisuallyHidden } from '../VisuallyHidden/VisuallyHidden.tsx';
+import { useTokens } from '../TofyProvider/context.ts';
+import { useUpTo } from '../internal/container.tsx';
+import { useDisplayType } from '../internal/font-line.ts';
+import { InkContext } from '../internal/ink.ts';
+import { animate, type Keyframes } from '../internal/motion.ts';
+import type { NativeProps } from '../internal/native-props.ts';
+import { PressBox } from '../internal/press.tsx';
+import { fromTokens } from '../internal/styles.ts';
+import { FaceBadge, FacePaw } from '../internal/word-face.tsx';
+
+export interface GameCardProps extends CoreGameCardProps, NativeProps {}
+
+/** Kart inerken çizim bir an geride kalır, sonra yerine oturur. İki kare dizisi sırayla kullanılır: çizim yeniden yüklenmeden hareket baştan başlar. */
+const lagAt = (peak: `${number}%`) => fromTokens((t: Tokens): Keyframes => ({ '0%': { transform: [{ translateY: 0 }] }, [peak]: { transform: [{ translateY: -t.wordFace.lift }] }, '100%': { transform: [{ translateY: 0 }] } }));
+const lags = [lagAt('35%'), lagAt('36%')] as const;
+
+/** `href` native'de bir şey yapmaz: geçişi `onPress` yapar. */
+export function GameCard({ title, description, icon, word, color = 1, done, onPress, size = 'md', testID, style, ref }: GameCardProps) {
+  const messages = useMessages(GameCardTexts);
+  const t = useTokens();
+  const token = t.gameCard;
+  const upTo = useUpTo(token.maxWidth[size]);
+  const titleType = useDisplayType(token.title[size]);
+  const large = size === 'lg';
+  const side = token.art[size];
+  const padding = token.padding[size];
+  const ink = t.text.default;
+  // İz kendi zemininin bir ton yanıdır. Kart basılınca zemin de bu tona gelir.
+  const paw = token.paw[onPress ? color : 'waiting'];
+  const art: ReactNode = word ? <Image source={wordSources[word]} style={{ width: side, height: side }} resizeMode="contain" accessible={false} /> : icon && <Icon icon={icon} size="lg" tone="inherit" />;
+  const box = [
+    upTo,
+    styles.card,
+    large && styles.wide,
+    {
+      gap: token.gap,
+      minHeight: token.height[size],
+      padding,
+      borderRadius: token.radius,
+      // Sırası gelmemiş oyun sakin durur: adı ve ne zaman geleceği okunur, çizimi soluktur.
+      backgroundColor: onPress ? token.fill[color] : token.fill.waiting,
+    },
+    style,
+  ];
+  const inside = (presses: number) => (
+    <InkContext value={ink}>
+      {/* Çizimin yeri: iz de buradadır, yazı buraya hiç girmez. Küçük kartta yazının üstü, geniş kartta sağıdır. */}
+      <View style={large ? [styles.beside, { flexBasis: side }] : styles.above}>
+        <FacePaw
+          corner={large ? 'bottom' : 'top'}
+          color={paw}
+          radius={token.radius}
+          style={[
+            { top: -padding, bottom: large ? -padding : 0, end: -padding },
+            { start: large ? 0 : (word ? side : icon ? t.size.icon.lg : 0) + token.textGap },
+          ]}
+        />
+        {art && (
+          <Animated.View style={[!onPress && { opacity: t.opacity.waiting }, presses > 0 && animate([lags[presses % 2 ? 0 : 1](t), t.motion.place])]}>
+            {art}
+          </Animated.View>
+        )}
+      </View>
+      <View style={[styles.text, large && styles.fill, { gap: token.textGap }]}>
+        <Text style={[titleType, { color: ink }]}>{title}</Text>
+        {description !== undefined && <Text style={[token.description[size], { color: ink }]}>{description}</Text>}
+        {done && <VisuallyHidden>{`(${messages.done})`}</VisuallyHidden>}
+      </View>
+      <FaceBadge status={done ? 'correct' : null} label={messages.done} />
+    </InkContext>
+  );
+  if (!onPress)
+    return (
+      <View ref={ref} testID={testID} accessible style={box}>
+        {inside(0)}
+      </View>
+    );
+  return (
+    <PressBox ref={ref} testID={testID} onPress={onPress} pressedFill={paw} radius={token.radius} style={box}>
+      {inside}
+    </PressBox>
+  );
+}
+
+const styles = StyleSheet.create({
+  card: { alignItems: 'flex-start', justifyContent: 'space-between' },
+  wide: { flexDirection: 'row-reverse', alignItems: 'center' },
+  above: { flexGrow: 1, alignSelf: 'stretch', alignItems: 'flex-start' },
+  beside: { flexShrink: 1, alignSelf: 'stretch', alignItems: 'center', justifyContent: 'center' },
+  text: { flexShrink: 1, maxWidth: '100%' },
+  fill: { flexGrow: 1, flexBasis: 0 },
+});

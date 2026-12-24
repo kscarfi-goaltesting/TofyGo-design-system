@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import Svg, { Path } from 'react-native-svg';
@@ -27,10 +27,10 @@ export function Icon({ icon, size = 'sm', tone = 'default', label, playing = fal
   const t = useTokens();
   const ink = useInk();
   const reduced = useReducedMotion();
-  const first = useRef(playKey);
+  const [first] = useState(playKey);
   const px = t.size.icon[size];
   const color = tone === 'inherit' ? ink : tone === 'not-yet' ? t.icon.notYet : t.icon[tone];
-  const motion = !reduced && (playing || playKey !== first.current) ? motionFor(icon) : null;
+  const motion = !reduced && (playing || playKey !== first) ? motionFor(icon) : null;
 
   const draw = (paths: readonly IconPath[]) => (
     <Svg width={px} height={px} viewBox={`0 0 ${icon.grid} ${icon.grid}`}>
@@ -41,7 +41,7 @@ export function Icon({ icon, size = 'sm', tone = 'default', label, playing = fal
   );
 
   return (
-    <View ref={ref} testID={testID} style={[{ width: px, height: px }, style]} {...(label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': true })}>
+    <View ref={ref} testID={testID} style={[{ width: px, height: px }, style]} {...(label ? { role: 'img', 'aria-label': label, accessible: true } : { 'aria-hidden': true })}>
       {motion ? <Moving key={`${playKey}|${playing}`} icon={icon} scale={px / icon.grid} loop={playing} motion={motion} draw={draw} /> : draw(icon.paths)}
     </View>
   );
@@ -71,6 +71,8 @@ function Moving({ icon, scale, loop, motion, draw }: MovingProps) {
             StyleSheet.absoluteFill,
             { transformOrigin: [track.origin[0] * scale, track.origin[1] * scale, 0] },
             animate([framesOf(track, scale), { duration: motion.duration, delay: 0, easing: iconEasings.flow }, { loop }]),
+            // Tur bitince ikon web'deki gibi kendi hâline döner. Son karede kalsa menünün oku, menü kapandıktan sonra da yukarı bakardı.
+            { animationFillMode: 'none' },
           ]}
         >
           {inner}

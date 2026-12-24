@@ -1,5 +1,5 @@
 import { userEvent } from '@testing-library/react-native';
-import { controlSizes } from '@tofygo/core';
+import { controlSizes, resetWarnings } from '@tofygo/core';
 import { StyleSheet } from 'react-native';
 import { render } from '../../test/render.tsx';
 import { Button } from './Button.tsx';
@@ -64,5 +64,22 @@ describe('Button', () => {
     expect(child.getByTestId('child')).toHaveStyle({ minHeight: 56 });
     const adult = await render(<Button testID="adult">Go</Button>, { audience: 'adult' });
     expect(adult.getByTestId('adult')).toHaveStyle({ minHeight: 48 });
+  });
+
+  it('çocuk ekranında "xs" ve "critical" geliştiriciyi bir kez uyarır, yetişkin ekranında susar', async () => {
+    resetWarnings();
+    const warn = jest.spyOn(console, 'warn').mockImplementation(() => {});
+    const parts = (
+      <>
+        <Button size="xs">Edit</Button>
+        <Button size="xs">Copy</Button>
+        <Button variant="critical">Delete</Button>
+      </>
+    );
+    await render(parts, { audience: 'adult' });
+    expect(warn).not.toHaveBeenCalled();
+    await render(parts);
+    expect(warn).toHaveBeenCalledTimes(2);
+    warn.mockRestore();
   });
 });

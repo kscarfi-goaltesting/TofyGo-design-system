@@ -1,17 +1,21 @@
 /* Şıklar birlikte belirir, teker teker gelmez: hepsi aynı anda okunabilmeli. */
 .tg-answer-group {
+  position: relative;
   display: grid;
   gap: var(--tg-space-xs);
   min-inline-size: 0;
-  animation: tg-fade var(--tg-motion-fade) both;
+  animation: tg-fade var(--tg-motion-fade) backwards;
 }
 
+/* Köşedeki işaret kartın üstünden taşar: üstteki sırayla arasında boşluk kalsın diye ara geniştir. */
 .tg-answer-group:where([data-layout='grid']) {
+  /* Sütun yazıyla birlikte genişler; büyük yazıda kelime bölünmez, kartlar tek sütuna iner */
   grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--tg-answer-option-tile-min)), 1fr));
+  gap: var(--tg-space-sm);
 }
 
 /* Dokunuş hareketi yarıda keser: her şey son hâline geçer. */
-.tg-answer-group:where([data-settled]) :where(.tg-state, .tg-mark, .tg-icon, .tg-answer-option__word) {
+.tg-answer-group:where([data-settled]) :where(.tg-state, .tg-mark, .tg-icon, .tg-answer-option__word, .tg-face-badge__pill, .tg-face-badge__icon) {
   transition: none;
   animation: none;
 }

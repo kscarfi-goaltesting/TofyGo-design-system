@@ -1,0 +1,84 @@
+{
+  "$description": "AudioPlayer: uzun ses ve hikâye",
+  "audio-player": {
+    "max-width": {
+      "$type": "dimension",
+      "md": {
+        "$value": {
+          "value": 480,
+          "unit": "px"
+        }
+      },
+      "lg": {
+        "$value": {
+          "value": 640,
+          "unit": "px"
+        }
+      }
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}"
+    },
+    "chip": {
+      "height": {
+        "$type": "dimension",
+        "$value": "{size.control.md}"
+      },
+      "padding": {
+        "$type": "dimension",
+        "$value": "{inner.lg}"
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{radius.control.md}"
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": "{space.xs}"
+      },
+      "type": {
+        "$type": "typography",
+        "$value": "{type.control.sm}"
+      },
+      "fill": {
+        "$type": "color",
+        "$value": "{surface.default}"
+      },
+      "pressed": {
+        "$type": "color",
+        "$value": "{fill.neutral.pressed}"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{text.default}"
+      }
+    },
+    "words": {
+      "padding": {
+        "$type": "dimension",
+        "$value": "{space.md}"
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{radius.inner}"
+      },
+      "type": {
+        "$type": "typography",
+        "$value": "{type.body}"
+      },
+      "fill": {
+        "$type": "color",
+        "$value": "{surface.default}"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{text.default}"
+      }
+    },
+    "message": {
+      "$type": "typography",
+      "$value": "{type.body-strong}"
+    }
+  }
+}

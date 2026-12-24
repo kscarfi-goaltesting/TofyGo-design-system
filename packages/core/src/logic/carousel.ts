@@ -5,19 +5,24 @@ export function carouselLast(count: number, perView = 1): number {
   return Math.max(0, count - Math.max(1, Math.floor(perView)));
 }
 
-/** Kaydırılan uzaklıktan en yakın öğe. `step`: bir öğenin genişliği ile aradaki boşluk. */
-export function carouselIndexAt(offset: number, step: number, count: number, perView = 1): number {
+/**
+ * Kaydırılan uzaklıktan en yakın öğe. `step`: bir öğenin genişliği ile aradaki boşluk.
+ * `end`: kaydırmanın bittiği uzaklık. Geniş kapta son öğe başa gelmeden kaydırma biter; orada durulan yer son öğedir.
+ */
+export function carouselIndexAt(offset: number, step: number, count: number, perView = 1, end = Infinity): number {
   if (step <= 0) return 0;
-  return Math.min(carouselLast(count, perView), Math.max(0, Math.round(offset / step)));
+  const last = carouselLast(count, perView);
+  if (last > 0 && offset > ((last - 1) * step + Math.min(last * step, end)) / 2) return last;
+  return Math.min(last, Math.max(0, Math.round(offset / step)));
 }
 
 /**
  * Sürükleme bitince durulacak öğe. Hızlı bir çekiş en fazla bir öğe geçirir.
  * `velocity`: saniyede piksel, ileri yön artıdır.
  */
-export function carouselRelease(options: { offset: number; velocity: number; from: number; step: number; count: number; perView?: number | undefined }): number {
-  const { offset, velocity, from, step, count, perView = 1 } = options;
-  const nearest = carouselIndexAt(offset, step, count, perView);
+export function carouselRelease(options: { offset: number; velocity: number; from: number; step: number; count: number; perView?: number | undefined; end?: number | undefined }): number {
+  const { offset, velocity, from, step, count, perView = 1, end } = options;
+  const nearest = carouselIndexAt(offset, step, count, perView, end);
   if (nearest !== from || Math.abs(velocity) < 300) return nearest;
   return Math.min(carouselLast(count, perView), Math.max(0, from + Math.sign(velocity)));
 }

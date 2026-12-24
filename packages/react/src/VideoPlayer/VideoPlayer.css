@@ -1,0 +1,118 @@
+/* Görüntü üstte, altyazı altta kendi şeridinde durur: yazı ne görüntüyü örter ne de kontrollerin altında kalır. */
+.tg-video-player {
+  inline-size: 100%;
+  max-inline-size: var(--tg-video-player-max-width);
+}
+
+.tg-video-player:where([data-full]) {
+  display: flex;
+  flex-direction: column;
+  block-size: 100%;
+  max-inline-size: none;
+  --_ratio: auto;
+  --_corner: 0px;
+}
+
+.tg-video-player__picture {
+  position: relative;
+  flex: 1 0 auto;
+  inline-size: 100%;
+  aspect-ratio: var(--_ratio, 16 / 9);
+  min-block-size: var(--tg-video-player-min-height);
+  overflow: hidden;
+  border-start-start-radius: var(--_corner, var(--tg-surface-radius));
+  border-start-end-radius: var(--_corner, var(--tg-surface-radius));
+}
+
+.tg-video-player__picture:where([data-poster], [data-started]) {
+  background-color: var(--tg-video-player-media);
+}
+
+.tg-video-player__video {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+/* Oynarken görüntünün hiçbir kenarı kesilmez. */
+.tg-video-player__picture:where([data-started]) .tg-video-player__video {
+  object-fit: contain;
+}
+
+.tg-video-player__controls {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  transition: opacity var(--tg-motion-fade);
+}
+
+.tg-video-player__controls:where([data-started]) {
+  background-color: var(--tg-video-player-scrim);
+}
+
+/* Klavyeyle içine gelinince hep görünür. Görünmezken dokunuş butona değil görüntüye gider ve kontrolleri açar. */
+.tg-video-player__controls:where([data-hidden]):not(:has(:focus-visible)) {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.tg-video-player__middle {
+  display: flex;
+  gap: var(--tg-space-sm);
+  align-items: center;
+}
+
+/* Kapağın rengi ne olursa olsun sarı buton gece renginden bir halkanın içinde durur. */
+.tg-video-player__play {
+  display: grid;
+  padding: var(--_ring, var(--tg-video-player-ring));
+  border-radius: var(--tg-radius-full);
+  background-color: var(--tg-video-player-media);
+}
+
+.tg-video-player__controls:where([data-started]) .tg-video-player__play {
+  --_ring: 0px;
+}
+
+.tg-video-player__bar {
+  position: absolute;
+  inset-block-end: var(--tg-video-player-gap);
+  inset-inline: var(--tg-video-player-gap);
+  padding-inline: var(--tg-video-player-bar-padding);
+  border-radius: var(--tg-video-player-bar-radius);
+  background-color: var(--tg-video-player-bar-fill);
+}
+
+.tg-video-player__tools {
+  position: absolute;
+  inset-block-start: var(--tg-video-player-gap);
+  inset-inline-end: var(--tg-video-player-gap);
+  display: flex;
+  gap: var(--tg-video-player-gap);
+}
+
+.tg-video-player__words {
+  display: grid;
+  place-content: center;
+  min-block-size: calc(2lh + var(--tg-video-player-words-padding) * 2);
+  padding: var(--tg-video-player-words-padding);
+  font: var(--tg-video-player-words-type);
+  text-align: center;
+}
+
+.tg-video-player__words :where(p) {
+  margin: 0;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+  white-space: pre-line;
+}
+
+@media (forced-colors: active) {
+  .tg-video-player__picture,
+  .tg-video-player__bar {
+    border: var(--tg-line-width-control) solid CanvasText;
+  }
+}

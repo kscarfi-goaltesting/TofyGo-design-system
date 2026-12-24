@@ -1,4 +1,5 @@
-import { userEvent } from '@testing-library/react-native';
+import { Dimensions, StyleSheet } from 'react-native';
+import { fireEvent, userEvent } from '@testing-library/react-native';
 import { useAnswerFlow } from '@tofygo/core';
 import { render } from '../../test/render.tsx';
 import { FeedbackBar } from '../FeedbackBar/FeedbackBar.tsx';
@@ -52,5 +53,21 @@ describe('AnswerGroup', () => {
     await user.press(getByRole('radio', { name: 'a cat' }));
     await user.press(getByRole('button', { name: 'Next' }));
     expect(onNext).toHaveBeenCalledTimes(1);
+  });
+
+  it('soru kendi dilini taşır; büyük yazıda ızgara tek sütuna iner', async () => {
+    const size = jest.spyOn(Dimensions, 'get');
+    const widths: unknown[] = [];
+    for (const fontScale of [1, 2]) {
+      size.mockReturnValue({ width: 390, height: 844, scale: 3, fontScale });
+      const { getByRole, getByLabelText, unmount } = await render(<AnswerGroup label="Which one says meow?" options={options} answer="cat" layout="grid" />);
+      const group = getByLabelText('Which one says meow?');
+      expect(group.props.accessibilityLanguage).toBe('en');
+      await fireEvent(group, 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 342, height: 400 } } });
+      widths.push(StyleSheet.flatten(getByRole('radio', { name: 'a cat' }).props.style).width);
+      await unmount();
+    }
+    expect(widths).toEqual([163, 342]);
+    size.mockRestore();
   });
 });

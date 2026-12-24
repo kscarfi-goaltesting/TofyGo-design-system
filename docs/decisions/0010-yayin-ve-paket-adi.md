@@ -1,6 +1,8 @@
 # 0010. Yayın ve paket adı
 
-**Durum:** Soru, yanıtını bekliyor · 23 Aralık 2026
+**Durum:** Onaylandı. Kullanıcı kararları bana bıraktı (23 Aralık 2026)
+
+**24 Aralık 2026:** Paketler şimdilik hiçbir kayda yüklenmiyor. Her şey bu depoda duruyor; uygulama paketleri depodan alıyor. Kod içindeki ad `@tofygo/...`. Kayda yükleme ileride istenirse aşağıdaki seçenekler geçerli.
 
 ## Neden soruluyor
 

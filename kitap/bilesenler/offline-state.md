@@ -1,0 +1,279 @@
+---
+description: "Bağlantı olmadığını kimseyi suçlamadan söyler ve yeniden denetir."
+icon: hourglass-half
+tone: paper
+keywords:
+  - "OfflineState"
+  - "Durum"
+  - "Çocuk"
+  - "Yetişkin"
+uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
+---
+
+# OfflineState
+
+| Grup | Platform | Kitle |
+| --- | --- | --- |
+| [Durum](grup-durum.md) | React ve React Native | Çocuk ve Yetişkin |
+
+## Canlı örnek
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/iframe.html?id=offline-state--default&viewMode=story&example=1" %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/native/iframe.html?id=offline-state--default&viewMode=story&example=1" %}
+
+{% endtab %}
+
+{% endtabs %}
+
+[Storybook'ta 5 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/offline-state--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+
+## Ne zaman kullanılır
+
+{% columns %}
+{% column width="50%" %}
+
+### Kullanın
+
+- Ekranın içeriği internetten gelecekken bağlantı yoksa.
+- Kartın içeriği gelmediyse ama ekranın kalanı çalışıyorsa.
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+### Başkasını seçin
+
+- Ekran çalışıyor, yalnızca bağlantı zayıfsa: [Banner](banner.md)
+- İçerik henüz hiç yoksa: [EmptyState](empty-state.md)
+- Cevap hâlâ bekleniyorsa: [LoadingPaws](loading-paws.md)
+
+{% endcolumn %}
+{% endcolumns %}
+
+## Yap ve yapma
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/offline-state/no-blame-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/offline-state/no-blame-yap.webp" alt="Yap: &quot;No internet right now.&quot; yazıyor."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** "No internet right now." yazıyor.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/offline-state/no-blame-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/offline-state/no-blame-yapma.webp" alt="Yapma: &quot;Connection error 503&quot; yazıyor."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** "Connection error 503" yazıyor.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Kod çocuğa bir şey anlatmaz, bir şeyi bozduğunu düşündürür. "Right now" bunun geçeceğini söyler.
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/offline-state/what-stays-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/offline-state/what-stays-yap.webp" alt="Yap: Damgaların durduğu yazıyor."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Damgaların durduğu yazıyor.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/offline-state/what-stays-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/offline-state/what-stays-yapma.webp" alt="Yapma: Neyin kaybolabileceği yazıyor."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Neyin kaybolabileceği yazıyor.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Çocuğun ilk korkusu yaptığının silinmesidir. Cümle bu korkuyu giderir, büyütmez.
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/offline-state/one-button-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/offline-state/one-button-yap.webp" alt="Yap: Denerken aynı buton bekliyor."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Denerken aynı buton bekliyor.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/offline-state/one-button-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/offline-state/one-button-yapma.webp" alt="Yapma: Denerken buton kapanıyor, yanına dönen bir gösterge geliyor."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Denerken buton kapanıyor, yanına dönen bir gösterge geliyor.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Bastığı yer cevap verirse çocuk ikinci kez basmaz. Odak da kaybolmaz.
+
+## Parçaları
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/offline-state/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/offline-state/parcalar.webp" alt="OfflineState bileşeninin numaralı parçaları: 1 İkon, 2 Cümle, 3 Buton"></picture></figure>
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+1. **İkon.** Bağlantının olmadığını gösterir. Tofy bu ekranda durmaz.
+2. **Cümle.** Ne olduğu ve bağlantısız neyin hâlâ durduğu.
+3. **Buton.** "Try again". Denerken bekler ve ne yaptığını yazar.
+
+{% endcolumn %}
+{% endcolumns %}
+
+## Davranış
+
+| Durum | Ne olur |
+| --- | --- |
+| **Boylar** | `md` kartın içindir. `full` bulunduğu alanı kaplar; buton dar kapta altta durur. |
+| **Denerken** | `retrying` verilince buton bekler, ikinci dokunuş sayılmaz. Ekranda başka hiçbir şey yerinden oynamaz. |
+| **Bağlantı gelince** | Ekranı uygulama değiştirir. Çocuğun butona basmasını beklemeden içerik açılmalı. |
+| **Kitle** | Çocukta sıcak sarı bir yüzeydir. Yetişkinde uygulamanın sakin zemininde durur. |
+
+## Hareket
+
+Bu bileşen kıpırdamaz. Göz, ekrandaki asıl harekete kalır.
+
+## Metin
+
+- Suçlu, özür ve teknik kelime yok: "server", "error", "timeout" yazılmaz.
+- `description` bağlantı olmadan ne yapılabileceğini ya da neyin durduğunu söyler.
+
+| Kime | Yazın | Yazmayın |
+| --- | --- | --- |
+| Çocuk | *No internet right now.* | *Oops! Something went wrong.* |
+| Çocuk | *Your stamps are still here.* | *You may lose your progress.* |
+| Yetişkin | *The last report is still here.* | *Network request failed (503)* |
+
+## Erişilebilirlik
+
+**Ekran okuyucu şöyle okur:**
+
+> No internet right now.
+>
+> Try again, button
+>
+> Looking…
+
+| Tuş | Ne yapar |
+| --- | --- |
+| <kbd>Tab</kbd> | Butona gelir. Denerken de odak butonda kalır. |
+| <kbd>Enter</kbd> <kbd>Boşluk</kbd> | Yeniden dener. |
+
+- Ekran belirince cümle kendiliğinden söylenir.
+- Deneme sonuç vermezse ekran değişmez; cümle bu yüzden yeniden söylenir.
+
+## Kod
+
+Olduğu gibi çalışır. Her derlemede denenir.
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="OfflineStateExample.tsx" %}
+```tsx
+import { useState } from 'react';
+import { Heading, OfflineState } from '@tofygo/react';
+
+/** `load` şehri getirir; bağlantı yoksa `false` döner. */
+export default function Example({ load = () => new Promise<boolean>((done) => setTimeout(() => done(true), 1500)) }: { load?: () => Promise<boolean> }) {
+  const [state, setState] = useState<'offline' | 'retrying' | 'ready'>('offline');
+  const retry = async () => {
+    setState('retrying');
+    setState((await load()) ? 'ready' : 'offline');
+  };
+  if (state === 'ready') return <Heading level={1}>London</Heading>;
+  return <OfflineState size="full" description="Your stamps are still here." retrying={state === 'retrying'} onRetry={retry} />;
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="OfflineStateExample.tsx" %}
+```tsx
+import { useState } from 'react';
+import { Heading, OfflineState } from '@tofygo/react-native';
+
+/** `load` şehri getirir; bağlantı yoksa `false` döner. */
+export default function Example({ load = () => new Promise<boolean>((done) => setTimeout(() => done(true), 1500)) }: { load?: () => Promise<boolean> }) {
+  const [state, setState] = useState<'offline' | 'retrying' | 'ready'>('offline');
+  const retry = async () => {
+    setState('retrying');
+    setState((await load()) ? 'ready' : 'offline');
+  };
+  if (state === 'ready') return <Heading level={1}>London</Heading>;
+  return <OfflineState size="full" description="Your stamps are still here." retrying={state === 'retrying'} onRetry={retry} />;
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
+
+## Prop'lar
+
+| Prop | Tip | Varsayılan | Ne yapar |
+| --- | --- | --- | --- |
+| `onRetry` (zorunlu) | `() => void` |  | “Try again” butonuna basılınca çalışır. |
+| `title` | `string` |  | Verilmezse "No internet right now." |
+| `description` | `string` |  | Bağlantı olmadan yapılabilecek şey: "Your stamps are still here." |
+| `retrying` | `boolean` | `false` | Yeniden denenirken `true`. |
+| `size` | `'md' \| 'full'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
+
+<details>
+
+<summary>Bütün bileşenlerde bulunan prop'lar</summary>
+
+| Prop | Tip | Varsayılan | Ne yapar |
+| --- | --- | --- | --- |
+| `testID` | `string` |  | Testte bileşeni bulmak için ad. Web'de `data-testid` olur. |
+| `className` | `string` |  | Ek sınıf. Bileşenin dışını düzenler: yer, genişlik. İçini değiştirmek için token kullanılır. Yalnızca React. |
+| `id` | `string` |  | Kök öğenin kimliği. Yalnızca React. |
+| `ref` | `Ref<HTMLElement>` |  | Kök öğeye ulaşır: odak vermek, ölçmek. Yalnızca React. |
+| `style` | `StyleProp<ViewStyle>` |  | Dış kutunun yeri ve boyu: `flex`, `margin`, `alignSelf`. Renk ve köşe token'dan gelir, burada değiştirilmez. Yalnızca React Native. |
+| `ref` | `Ref<HostInstance>` |  | Kök öğeye ulaşır: odak vermek, ölçmek. Yalnızca React Native. |
+
+</details>
+
+## Token'lar
+
+Kendi token'ı yoktur. Anlamsal değerleri doğrudan okur.
+
+## Yakın bileşenler
+
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>EmptyState</strong></td><td>Henüz içerik yokken ne olacağını ve ilk adımı gösteren boş ekran.</td><td><a href="empty-state.md">empty-state.md</a></td><td></td></tr><tr><td><strong>LoadingPaws</strong></td><td>Ekran gelene kadar sırayla dolan dört parmakla beklendiğini söyler.</td><td><a href="loading-paws.md">loading-paws.md</a></td><td></td></tr><tr><td><strong>Banner</strong></td><td>Ekranın en üstünde, kenardan kenara durur ve bütün ekranı ilgilendiren bir haberi verir.</td><td><a href="banner.md">banner.md</a></td><td></td></tr><tr><td><strong>Toast</strong></td><td>Yapılan işin olduğunu söyleyip kendiliğinden giden kısa haber.</td><td><a href="toast.md">toast.md</a></td><td></td></tr></tbody></table>

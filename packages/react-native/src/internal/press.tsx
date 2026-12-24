@@ -77,7 +77,11 @@ export function PressBox({ children, onPress, onLongPress, inactive = false, sou
       ref={useMergedRef<HostInstance>(ref, trigger?.ref) as Ref<never>}
       role={role}
       aria-disabled={inactive || undefined}
+      // react-native-web `aria-disabled` değerini ezer ve yalnızca `disabled`a bakar.
+      {...(Platform.OS === 'web' && { disabled: inactive })}
       focusable={focusable}
+      // react-native-web `focusable` değerini Pressable'da okumaz.
+      {...(Platform.OS === 'web' && !focusable && { tabIndex: -1 as const })}
       hitSlop={{ top: vertical, bottom: vertical, left: horizontal, right: horizontal }}
       onPress={press}
       onLongPress={hold && (() => !inactive && hold())}

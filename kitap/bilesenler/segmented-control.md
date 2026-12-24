@@ -1,0 +1,357 @@
+---
+description: "İki ile beş seçenekten birini seçtiren, bütün seçenekleri yan yana gösteren tek satır."
+icon: pen-to-square
+tone: lilac
+keywords:
+  - "SegmentedControl"
+  - "Form"
+  - "Çocuk"
+  - "Yetişkin"
+uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
+---
+
+# SegmentedControl
+
+| Grup | Platform | Kitle |
+| --- | --- | --- |
+| [Form](grup-form.md) | React ve React Native | Çocuk ve Yetişkin |
+
+## Canlı örnek
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/iframe.html?id=segmented-control--default&viewMode=story&example=1" %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/native/iframe.html?id=segmented-control--default&viewMode=story&example=1" %}
+
+{% endtab %}
+
+{% endtabs %}
+
+[Storybook'ta 9 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/segmented-control--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+
+## Ne zaman kullanılır
+
+{% columns %}
+{% column width="50%" %}
+
+### Kullanın
+
+- Seçenek az ve kısaysa: "Easy, Medium, Hard".
+- Aynı içeriğin görünüşü değişecekse: gün, hafta, ay.
+- Seçim hemen uygulanıyorsa, ayrıca bir "Kaydet" beklemiyorsa.
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+### Başkasını seçin
+
+- Beşten çok seçenek varsa: [Select](select.md)
+- Birden çok seçim yapılacaksa: [Chip](chip.md)
+- Her seçeneğin açıklaması varsa: [RadioGroup](radio-group.md)
+- Ekranın bölümleri arasında geçilecekse: [Tabs](tabs.md)
+
+{% endcolumn %}
+{% endcolumns %}
+
+## Yap ve yapma
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/segmented-control/few-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/segmented-control/few-yap.webp" alt="Yap: Üç seçenek yan yana duruyor."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Üç seçenek yan yana duruyor.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/segmented-control/few-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/segmented-control/few-yapma.webp" alt="Yapma: Yedi seçenek üst üste sıkışmış."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Yedi seçenek üst üste sıkışmış.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Yan yana duruşun değeri hepsini birden görmektir. Alt satıra inen seçenek ayrı bir soru gibi durur.
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/segmented-control/same-kind-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/segmented-control/same-kind-yap.webp" alt="Yap: Seçeneklerin hepsi düzey."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Seçeneklerin hepsi düzey.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/segmented-control/same-kind-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/segmented-control/same-kind-yapma.webp" alt="Yapma: Düzey ile ayar aynı satırda."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Düzey ile ayar aynı satırda.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Biri seçilince öteki bırakılır. Farklı türden iki şey birbirini kapatmamalı.
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/segmented-control/short-words-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/segmented-control/short-words-yap.webp" alt="Yap: Her parça tek kelime."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Her parça tek kelime.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/segmented-control/short-words-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/segmented-control/short-words-yapma.webp" alt="Yapma: Parçalar cümle gibi."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Parçalar cümle gibi.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Uzun yazı parçayı büyütür, satırı böler. Kısa kelime tek bakışta okunur.
+
+## Parçaları
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/segmented-control/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/segmented-control/parcalar.webp" alt="SegmentedControl bileşeninin numaralı parçaları: 1 Etiket, 2 Oyuk, 3 Kayan zemin, 4 Parça"></picture></figure>
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+1. **Etiket.** Ne seçildiğini söyler. Ekrandan belliyse gizlenebilir, okunmayı sürdürür.
+2. **Oyuk.** Parçaların durduğu açık mor yatak.
+3. **Kayan zemin.** Seçilenin altına kayar. Kenarı seçimi renkten başka biçimle de gösterir.
+4. **Parça.** Bir ya da iki kelime, istenirse ikonla.
+
+{% endcolumn %}
+{% endcolumns %}
+
+## Davranış
+
+| Durum | Ne olur |
+| --- | --- |
+| **Dar kap** | Sığmayan parça alt satıra iner. Yazı kesilmez, satır yana kaymaz. |
+| **Bütün genişlik** | `fullWidth` ile parçalar eşitlenir. Yazısı sığmayan parça kendi yazısı kadar yer alır. |
+| **Başlangıç** | Seçim hiç boş kalmaz. Değer verilmezse açık olan ilk seçenek seçilidir. |
+| **Boylar** | Beş boyun hepsi Button ile aynı yüksekliktedir. `xs` ve `sm` yalnızca yetişkin ekranındadır. |
+
+## Hareket
+
+| Ne zaman | Ne olur | Token'lar |
+| --- | --- | --- |
+| **Seçim değişince** | Zemin eski yerinden yenisine kayar, yazı koyulaşır. | `motion.slide` |
+| **Basınca** | Parça bir ton koyulaşır. | `motion.press-in` `motion.trace` |
+| **Azaltılmış harekette** | Zemin kaymaz, yeni yerinde belirir. | `motion.reduced` |
+
+## Metin
+
+- Parçalar aynı türden kelimelerdir.
+- Bir ya da iki kelime, sonunda nokta yok.
+- Etiket bir addır: "Level".
+
+| Kime | Yazın | Yazmayın |
+| --- | --- | --- |
+| Çocuk | *Easy* | *I want an easy one* |
+| Yetişkin | *Week* | *Show the last 7 days* |
+
+## Erişilebilirlik
+
+**Ekran okuyucu şöyle okur:**
+
+> Level, radio group
+>
+> Easy, radio button, selected, 1 of 3
+
+| Tuş | Ne yapar |
+| --- | --- |
+| <kbd>Tab</kbd> | Seçili parçaya gelir. Bütün satır tek duraktır. |
+| <kbd>Ok tuşları</kbd> | Komşu parçayı seçer, kapalı olanı atlar. |
+
+- Web’de gerçek radyo düğmeleridir, formla birlikte gönderilir.
+- Kapalı parça ince yazıyla da ayrılır.
+
+## Kod
+
+Olduğu gibi çalışır. Her derlemede denenir.
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="SegmentedControlExample.tsx" %}
+```tsx
+import { useState } from 'react';
+import { SegmentedControl, Stack, Text } from '@tofygo/react';
+
+const levels = [
+  { value: 'easy', label: 'Easy' },
+  { value: 'medium', label: 'Medium' },
+  { value: 'hard', label: 'Hard' },
+];
+
+export default function Example() {
+  const [level, setLevel] = useState('easy');
+
+  return (
+    <Stack gap="sm">
+      <SegmentedControl label="Level" options={levels} value={level} onChange={setLevel} fullWidth />
+      <Text tone="soft">{level === 'hard' ? 'Long words. Take your time.' : 'Short words first.'}</Text>
+    </Stack>
+  );
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="SegmentedControlExample.tsx" %}
+```tsx
+import { useState } from 'react';
+import { SegmentedControl, Stack, Text } from '@tofygo/react-native';
+
+const levels = [
+  { value: 'easy', label: 'Easy' },
+  { value: 'medium', label: 'Medium' },
+  { value: 'hard', label: 'Hard' },
+];
+
+export default function Example() {
+  const [level, setLevel] = useState('easy');
+
+  return (
+    <Stack gap="sm">
+      <SegmentedControl label="Level" options={levels} value={level} onChange={setLevel} fullWidth />
+      <Text tone="soft">{level === 'hard' ? 'Long words. Take your time.' : 'Short words first.'}</Text>
+    </Stack>
+  );
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
+
+## Prop'lar
+
+| Prop | Tip | Varsayılan | Ne yapar |
+| --- | --- | --- | --- |
+| `label` (zorunlu) | `string` |  | Seçimin adı. |
+| `options` (zorunlu) | `readonly Pick<ChoiceOption, 'value' \| 'label' \| 'icon' \| 'lang' \| 'disabled'>[]` |  | Seçenekler. `value` değişmez kimliktir, `label` ekranda görünür. |
+| `hideLabel` | `boolean` |  | Etiketi görünmez yapar. |
+| `value` | `string` |  | Şimdiki değer. Verilirse siz yönetirsiniz. |
+| `defaultValue` | `string` |  | İlk değer. Sonrasını bileşen kendisi yönetir. |
+| `onChange` | `(value: string) => void` |  | Değer değişince yeni değerle çalışır. |
+| `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
+| `fullWidth` | `boolean` |  | Kabın bütün genişliğini kaplar, parçalar eşit olur. |
+| `disabled` | `boolean` |  | Şimdilik kullanılamaz. Nedeni yakınında yazılır. |
+| `name` | `string` |  | Form gönderilince değerin adı. Yalnızca React. |
+| `form` | `string` |  | Bağlı olduğu formun kimliği, form dışındaysa. Yalnızca React. |
+| `required` | `boolean` |  | Tarayıcının zorunlu alan denetimi. Yalnızca React. |
+
+### ChoiceOption
+
+Seçenekli alanlarda bir seçenek.
+
+| Prop | Tip | Varsayılan | Ne yapar |
+| --- | --- | --- | --- |
+| `value` (zorunlu) | `string` |  | Seçilince `onChange` ile gelen değer. |
+| `label` (zorunlu) | `string` |  | Ekranda görünen ad. |
+| `description` | `string` |  | Adın altındaki kısa açıklama. |
+| `icon` | `IconData` |  | Adın yanındaki ikon. |
+| `lang` | `string` |  | Etiket ekranın dilinden başka dildeyse o dil: "tr", "de". Ekran okuyucu onu o dilde söyler. |
+| `disabled` | `boolean` |  | Şimdilik seçilemez. |
+
+<details>
+
+<summary>Bütün bileşenlerde bulunan prop'lar</summary>
+
+| Prop | Tip | Varsayılan | Ne yapar |
+| --- | --- | --- | --- |
+| `testID` | `string` |  | Testte bileşeni bulmak için ad. Web'de `data-testid` olur. |
+| `className` | `string` |  | Ek sınıf. Bileşenin dışını düzenler: yer, genişlik. İçini değiştirmek için token kullanılır. Yalnızca React. |
+| `id` | `string` |  | Kök öğenin kimliği. Yalnızca React. |
+| `ref` | `Ref<HTMLDivElement>` |  | Kök öğeye ulaşır: odak vermek, ölçmek. Yalnızca React. |
+| `style` | `StyleProp<ViewStyle>` |  | Dış kutunun yeri ve boyu: `flex`, `margin`, `alignSelf`. Renk ve köşe token'dan gelir, burada değiştirilmez. Yalnızca React Native. |
+| `ref` | `Ref<HostInstance>` |  | Kök öğeye ulaşır: odak vermek, ölçmek. Yalnızca React Native. |
+
+</details>
+
+## Token'lar
+
+Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `packages/tokens/tokens/component`.
+
+<details>
+
+<summary>SegmentedControl okur: 30 bileşen token'ı</summary>
+
+| Token | Değer | Bağlı olduğu |
+| --- | --- | --- |
+| `segmented-control.gap` | 8 px | `space.xs` |
+| `segmented-control.ground` | açık `#ffffff`, koyu `#4a3175` | `surface.lifted` |
+| `segmented-control.ground-border` | açık `#8350da`, koyu `#b596e9` | `border.selected` |
+| `segmented-control.ground-border-disabled` | açık `#d7cbf7`, koyu `#5b4386` | `border.disabled` |
+| `segmented-control.height.lg` | 56 px | `size.control.lg` |
+| `segmented-control.height.md` | 48 px | `size.control.md` |
+| `segmented-control.height.sm` | 40 px | `size.control.sm` |
+| `segmented-control.height.xl` | 64 px | `size.control.xl` |
+| `segmented-control.height.xs` | 32 px | `size.control.xs` |
+| `segmented-control.inset` | 4 px |  |
+| `segmented-control.padding.lg` | 20 px |  |
+| `segmented-control.padding.md` | 16 px |  |
+| `segmented-control.padding.sm` | 16 px |  |
+| `segmented-control.padding.xl` | 24 px |  |
+| `segmented-control.padding.xs` | 12 px |  |
+| `segmented-control.pressed` | açık `#e3ddfc`, koyu `#5b4386` | `fill.neutral.pressed` |
+| `segmented-control.radius.lg` | 20 px | `radius.control.lg` |
+| `segmented-control.radius.md` | 16 px | `radius.control.md` |
+| `segmented-control.radius.sm` | 14 px | `radius.control.sm` |
+| `segmented-control.radius.xl` | 24 px | `radius.control.xl` |
+| `segmented-control.radius.xs` | 12 px | `radius.control.xs` |
+| `segmented-control.text` | açık `#5f5180`, koyu `#d7cbf7` | `text.soft` |
+| `segmented-control.text-disabled` | açık `#5f5180`, koyu `#b596e9` | `text.disabled` |
+| `segmented-control.text-selected` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
+| `segmented-control.track` | açık `#efe8fb`, koyu `#3a2462` | `fill.primary.subtlest` |
+| `segmented-control.type.lg` | Atkinson Hyperlegible Next 700, 20/1.2 | `type.control.lg` |
+| `segmented-control.type.md` | Atkinson Hyperlegible Next 700, 18/1.2 | `type.control.md` |
+| `segmented-control.type.sm` | Atkinson Hyperlegible Next 700, 16/1.2 | `type.control.sm` |
+| `segmented-control.type.xl` | Atkinson Hyperlegible Next 700, 20/1.2 | `type.control.xl` |
+| `segmented-control.type.xs` | Atkinson Hyperlegible Next 700, 15/1.2 | `type.control.xs` |
+
+</details>
+
+Doğrudan okuduğu anlamsal değerler: `border.focus` `line-width.control` `line-width.focus` `line-width.selected` `offset.focus` `size.touch` `space.xs`
+
+## Yakın bileşenler
+
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>RadioGroup</strong></td><td>Birkaç seçenekten yalnızca birini seçtirir.</td><td><a href="radio-group.md">radio-group.md</a></td><td></td></tr><tr><td><strong>Select</strong></td><td>Bir listeden tek seçim; liste ancak dokununca açılır, ekranda az yer kaplar.</td><td><a href="select.md">select.md</a></td><td></td></tr><tr><td><strong>Tabs</strong></td><td>Aynı ekranın bölümleri arasında, ekrandan ayrılmadan geçiş.</td><td><a href="tabs.md">tabs.md</a></td><td></td></tr><tr><td><strong>Chip</strong></td><td>Bir iki kelimelik, tam yuvarlak seçenek: süzgeç, konu seçimi ya da kaldırılabilen etiket.</td><td><a href="chip.md">chip.md</a></td><td></td></tr></tbody></table>

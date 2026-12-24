@@ -20,11 +20,14 @@ export default {
     { id: 'few-dots', do: 'Yalnızca yeni şehirde nokta var.', dont: 'Her şehirde nokta var.', why: 'Her satırda duran nokta haber vermez, süse döner. Görülen şeyin noktası kalkmalı.' },
   ],
   behavior: [
-    { topic: 'Yeni bir şey yokken', text: '`visible={false}` verilir. Nokta gider, yeri kalır, sayfa kaymaz.' },
+    { topic: 'Boş hâl', text: 'Yeni bir şey yokken `visible={false}` verilir. Nokta gider, yeri kalır, sayfa kaymaz.' },
     { topic: 'Yer', text: 'Noktanın merkezi parçanın köşe eğrisine oturur. Yuvarlakta da yumuşak köşede de havada kalmaz.' },
     { topic: 'Tek başına', text: 'Parça verilmezse yazının başında bir satır işareti gibi durur.' },
     { topic: 'Sayı', text: 'Yalnızca yetişkin ekranında yazılır. 9\'dan fazlası "9+" olur, 0 ise nokta çizilmez.' },
     { topic: 'Dokunma', text: 'Nokta dokunuşu kesmez, dokunuş altındaki butona gider.' },
+    { topic: 'Dar kap', text: 'Nokta parçanın köşesine bağlıdır, kap daralınca onunla birlikte gelir.' },
+    { topic: 'Uzun metin', text: 'Yoktur: noktanın yazısı görünmez. Sayı en fazla “9+” olur.' },
+    { topic: 'Hata hâli', text: 'Yoktur: nokta yalnızca yeniyi haber verir. Hata `Alert` ile anlatılır.' },
   ],
   motion: { moments: [] },
   writing: {

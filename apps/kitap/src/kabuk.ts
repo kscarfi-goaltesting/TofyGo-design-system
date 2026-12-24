@@ -1,0 +1,108 @@
+// Sayfanın kabuğu: baş, menü, kapak, içindekiler, önceki ve sonraki.
+import { readFileSync } from 'node:fs';
+import { root } from '../../../scripts/lib/components.ts';
+import { icon, paw, pawSymbol, type Heading, type Page } from './markdown.ts';
+import type { Tone } from './sayfalar.ts';
+
+export interface Shell {
+  page: Page;
+  up: string;
+  body: string;
+  headings: Heading[];
+  pages: Page[];
+  previous: Page | undefined;
+  next: Page | undefined;
+  /** Derlenen dosyaların adları. */
+  css: string;
+  js: string;
+}
+const escape = (text: string) => text.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
+/** Bu yüzeylerin üstünde metin açık renktir; sarının üstünde her temada koyudur. */
+const themeOf = (tone: Tone) => (tone === 'passport' || tone === 'night' ? ' data-theme="dark"' : tone === 'street-light' ? ' data-theme="light"' : '');
+const link = (up: string, page: Page) => `${up}${page.slug || './'}`;
+/** İlk çizimden önce koşar: tema ve platform seçimi yanıp sönmeden yerindedir. */
+const early = `(d=>{d.classList.add('js');try{d.dataset.theme=localStorage.tofygoTema||'auto';d.dataset.platform=localStorage.tofygoPlatform||'react'}catch{}})(document.documentElement)`;
+
+/** Mor kapakta logo tek renk beyazdır: "Go"nun lilası orada okunmaz. */
+const logo = (up: string, mono: boolean) => mono ? `<img src="${up}varlik/logo-beyaz.svg" alt="TofyGo" width="98" height="32">` : `<img class="acik" src="${up}varlik/logo.svg" alt="TofyGo" width="139" height="32"><img class="koyu" src="${up}varlik/logo-koyu.svg" alt="TofyGo" width="139" height="32">`;
+
+function head({ page, up, css, js }: Shell, title: string): string {
+  const font = (name: string) => `<link rel="preload" href="${up}varlik/${name}.woff2" as="font" type="font/woff2" crossorigin>`;
+  return `<meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${title}</title><meta name="description" content="${escape(page.description)}"><meta name="color-scheme" content="light dark"><script>${early}</script>${['Baloo2-Bold', 'AtkinsonNext-Regular'].map(font).join('')}<link rel="stylesheet" href="${up}varlik/${css}"><script type="module" src="${up}varlik/${js}" data-kok="${up}"></script><link rel="icon" href="${up}varlik/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="${up}varlik/apple-touch-icon.png">${page.path === '404.md' ? '' : `<link rel="alternate" type="text/markdown" href="${up}${page.path}">`}<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"selector_matches":"[data-disari],[href$='.md']"}}]},"eagerness":"moderate"}]}</script>`;
+}
+
+const header = ({ up }: Shell, onSurface: string) => `<a class="atla" href="#icerik">İçeriğe geç</a><header class="ust"${onSurface}><button type="button" class="dugme dugme--ikon ust__menu" popovertarget="menu" aria-label="Menü">${icon('menu')}</button><a class="ust__logo" href="${up || './'}">${logo(up, onSurface !== '')}<span class="ust__ad">Design System</span></a><button type="button" class="ust__ara yalniz-js" data-ara aria-haspopup="dialog" aria-label="Kitapta ara">${icon('search')}<span>Kitapta ara</span><kbd aria-hidden="true">/</kbd></button><button type="button" class="dugme dugme--ikon yalniz-js" data-tema aria-label="Tema: cihazla aynı">${icon('sun')}${icon('moon')}${icon('contrast')}</button></header>`;
+
+/** Menüde yalnızca bulunulan bölüm açılır: her sayfa hafif kalır. Ötekiler kapağına götürür. */
+function menu({ page, pages, up }: Shell): string {
+  const item = (entry: Page) => `<a href="${link(up, entry)}"${entry === page ? ' aria-current="page"' : ''}>${entry.title}</a>`;
+  const chapters = [...new Set(pages.map(({ group }) => group))].filter(Boolean).map((group) => {
+    const inside = pages.filter((entry) => entry.group === group);
+    const [first, ...rest] = inside as [Page, ...Page[]];
+    const open = group === page.group;
+    const top = rest.filter(({ parent }) => !parent);
+    const list = top.map((entry) => {
+      const children = rest.filter(({ parent }) => parent === entry.path);
+      const active = entry === page || children.includes(page);
+      return `<li>${item(entry)}${active && children.length ? `<ul>${children.map((child) => `<li>${item(child)}</li>`).join('')}</ul>` : ''}</li>`;
+    });
+    return `<li data-ton="${first.tone}"${open ? ' data-acik' : ''}><a class="menu__bolum" href="${link(up, first)}"${first === page ? ' aria-current="page"' : ''}><svg class="pati" data-ton="${first.tone}" data-theme="light" viewBox="0 0 480 384" aria-hidden="true"><use href="#pati"/></svg>${group}</a>${open && list.length ? `<ul>${list.join('')}</ul>` : ''}</li>`;
+  });
+  return `<nav class="menu" id="menu" popover aria-label="Kitap"><div class="menu__ust"><strong>Kitap</strong><button type="button" class="dugme dugme--ikon" popovertarget="menu" popovertargetaction="hide" aria-label="Menüyü kapat">${icon('close')}</button></div><ul class="menu__liste">${chapters.join('')}</ul><p class="menu__alt"><a href="${up}storybook/" data-disari>Storybook</a><a href="${up}native/" data-disari>React Native önizlemesi</a></p></nav>`;
+}
+
+const contents = (headings: Heading[]) =>
+  headings.length < 2
+    ? ''
+    : `<nav class="icindekiler" id="icindekiler" popover aria-labelledby="icindekiler-ad"><p class="icindekiler__ad" id="icindekiler-ad">Bu sayfada</p><ol>${headings.map(({ id, text }) => `<li><a href="#${id}"><svg class="pati" viewBox="0 0 480 384" aria-hidden="true"><use href="#pati"/></svg><span>${escape(text)}</span></a></li>`).join('')}</ol></nav><button type="button" class="dugme icindekiler__ac" popovertarget="icindekiler">${icon('list')} Bu sayfada</button>`;
+
+/** Bileşen sayfasının künyesi: ilk tablodan okunur, kapağa çıkar. */
+function facts(body: string): [string, string] {
+  const table = /^\s*<div class="tablo"[^>]*><table[^>]*><thead>\s*<tr>(.*?)<\/tr>\s*<\/thead>\s*<tbody>\s*<tr>(.*?)<\/tr>\s*<\/tbody>\s*<\/table><\/div>/s.exec(body);
+  if (!table || !table[1]!.includes('Platform')) return ['', body];
+  const names = [...table[1]!.matchAll(/<th[^>]*>(.*?)<\/th>/g)].map(([, text]) => text);
+  const values = [...table[2]!.matchAll(/<t[hd][^>]*>(.*?)<\/t[hd]>/g)].map(([, text]) => text);
+  return [`<dl class="kunye">${names.map((name, index) => `<div><dt>${name}</dt><dd>${values[index]}</dd></div>`).join('')}</dl>`, body.slice(table[0].length)];
+}
+
+const footer = ({ up, pages }: Shell) => {
+  const chapters = pages.filter((entry, index) => entry.group && pages.findIndex(({ group }) => group === entry.group) === index);
+  return `<footer class="alt" data-ton="night" data-theme="dark">${paw}<div class="alt__ic"><img src="${up}varlik/logo-koyu.svg" alt="TofyGo" width="139" height="32" loading="lazy"><p>Çocuk bir izi takip eder. Bu kitap o izi herkes için aynı tutar.</p><ul>${chapters.map((entry) => `<li><a href="${link(up, entry)}">${entry.group}</a></li>`).join('')}<li><a href="${up}storybook/" data-disari>Storybook</a></li><li><a href="${up}llms.txt" data-disari>llms.txt</a></li></ul></div></footer>`;
+};
+
+/** Kapağın dev patisi: dört parmak sırayla basar. Her parmak bir beceridir. */
+function steps(): string {
+  const source = readFileSync(`${root}packages/art/assets/paw/paw.svg`, 'utf8').replace(/ fill="[^"]*"/g, '');
+  const toes = [...source.matchAll(/<ellipse[^>]*\/>/g)].map(([toe]) => toe);
+  const pad = /<path[^>]*\/>/.exec(source)![0];
+  const skills = ['reading', 'listening', 'speaking', 'writing'];
+  const at = [[76, 160], [182, 86], [298, 86], [404, 160]] as const;
+  const marks = skills.map((name, index) => {
+    const svg = icon(name);
+    const [x, y] = at[index]!;
+    return `<g class="iz__parmak">${toes[index]}${svg.replace('<svg class="ikon"', `<svg x="${x - 20}" y="${y - 20}" width="40" height="40"`)}</g>`;
+  });
+  return `<svg class="iz" viewBox="0 0 480 384" aria-hidden="true"><g transform="translate(0 -8)"><g class="iz__taban">${pad}</g>${marks.join('')}</g></svg>`;
+}
+
+export function shell(options: Shell): string {
+  const { page, up, body, headings, previous, next } = options;
+  const landing = page.slug === '' && page.path === 'README.md';
+  const title = landing ? 'TofyGo Design System' : `${page.title} | TofyGo Design System`;
+  const start = `<!doctype html><html lang="tr" data-theme="auto" data-audience="child"${landing ? ' data-kapak' : ''}><head>${head(options, title)}</head><body>${pawSymbol}`;
+  const last = `<dialog class="ara" aria-label="Kitapta ara"><form method="dialog" class="ara__ust">${icon('search')}<input type="search" role="combobox" aria-expanded="false" aria-controls="ara-sonuc" aria-autocomplete="list" aria-label="Kitapta ara" placeholder="Bileşen, renk, kural…" autocomplete="off" spellcheck="false" enterkeyhint="go"><button class="dugme dugme--ikon" aria-label="Aramayı kapat">${icon('close')}</button></form><ul class="ara__sonuc" id="ara-sonuc" role="listbox" aria-label="Sonuçlar"></ul><p class="ara__soz" role="status"></p></dialog><p class="gizli" role="status" data-soz></p></body></html>\n`;
+  if (landing) {
+    // Kapağın cümlesi README'nin ilk paragrafıdır.
+    const [, lead, rest] = /^\s*<p>(.*?)<\/p>([\s\S]*)$/.exec(body)!;
+    return `${start}${menu(options)}<main id="icerik"><div class="sahne" data-ton="passport">${header(options, ' data-theme="dark"')}<div class="kapak" data-theme="dark"><div class="kapak__ic"><h1><span>TofyGo</span> <span>Design</span> <span>System</span></h1><div class="kapak__soz"><p>${lead}</p><p class="kapak__is"><a class="dugme dugme--ana" href="${up}baslangic/">Başlayın ${icon('arrow-right')}</a><a class="dugme" href="${up}bilesenler/">Bileşenlere bakın</a></p></div></div><div class="kapak__sahne">${steps()}<img class="kapak__tofy" src="${up}gorsel/tofy/hello.svg" alt="Tofy gülümseyerek el sallıyor." width="512" height="512" data-canli-resim="${up}varlik/hello.svg" fetchpriority="high"></div></div></div><div class="govde govde--genis">${rest}</div></main>${footer(options)}${last}`;
+  }
+  const [card, rest] = facts(body);
+  const parent = options.pages.find(({ path }) => path === page.parent);
+  const chapter = options.pages.find(({ group }) => group === page.group && group !== '');
+  const trail = [chapter, parent].filter((entry): entry is Page => entry !== undefined && entry !== page);
+  const step = (entry: Page | undefined, label: string, side: string) => (entry ? `<a class="sira__yon" data-yon="${side}" data-ton="${entry.tone}" href="${link(up, entry)}"><span>${label}</span><strong>${entry.title}</strong></a>` : '');
+  return `${start}${header(options, '')}<div class="duzen">${menu(options)}<main id="icerik"><div class="yuz" data-ton="${page.tone}">${paw}<div class="yuz__ic"${themeOf(page.tone)}>${trail.length ? `<nav class="yol" aria-label="Yol"><ol>${trail.map((entry) => `<li><a href="${link(up, entry)}">${entry === chapter ? entry.group : entry.title}</a></li>`).join('')}</ol></nav>` : ''}<h1${page.title.length > 14 ? ' data-uzun' : ''}>${page.title.replace(/(?<=[a-z])(?=[A-Z])/g, '<wbr>')}</h1><p class="yuz__soz">${escape(page.description)}</p>${card}</div></div><div class="ic"><article class="govde">${rest}${page.path === '404.md' ? '' : `<p class="kaynak yalniz-ekran"><a href="${up}${page.path}" data-disari>Bu sayfanın Markdown hâli</a></p>`}<nav class="sira" aria-label="Önceki ve sonraki">${step(previous, 'Önceki', 'geri')}${step(next, 'Sonraki', 'ileri')}</nav></article>${contents(headings)}</div></main></div>${footer(options)}${last}`;
+}
+
+/** 404: Tofy yolu gösterir. Adres nerede olursa olsun bağlantılar kökten yazılır. */
+export const missing = (): Page => ({ path: '404.md', slug: '404', title: 'Bu iz burada bitiyor', group: '', parent: undefined, description: 'Aradığınız sayfa taşınmış ya da hiç olmamış olabilir.', icon: 'paw', tone: 'lilac', generated: true, keywords: [], source: '' });

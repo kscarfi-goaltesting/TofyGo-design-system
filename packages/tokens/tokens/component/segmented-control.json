@@ -60,42 +60,29 @@
       "$type": "dimension",
       "$description": "Parçanın yan boşluğu",
       "xs": {
-        "$value": {
-          "value": 12,
-          "unit": "px"
-        }
+        "$value": "{inner.md}"
       },
       "sm": {
-        "$value": {
-          "value": 16,
-          "unit": "px"
-        }
+        "$value": "{inner.lg}"
       },
       "md": {
-        "$value": {
-          "value": 16,
-          "unit": "px"
-        }
+        "$value": "{inner.lg}"
       },
       "lg": {
-        "$value": {
-          "value": 20,
-          "unit": "px"
-        }
+        "$value": "{inner.xl}"
       },
       "xl": {
-        "$value": {
-          "value": 24,
-          "unit": "px"
-        }
+        "$value": "{space.md}"
       }
+    },
+    "padding-snug": {
+      "$type": "dimension",
+      "$value": "{inner.md}",
+      "$description": "Dar kapta, satır bölünmeden önce parçanın indiği yan boşluk"
     },
     "inset": {
       "$type": "dimension",
-      "$value": {
-        "value": 4,
-        "unit": "px"
-      },
+      "$value": "{inner.xs}",
       "$description": "Oyuk ile kayan zemin arası"
     },
     "gap": {
@@ -122,7 +109,7 @@
       "$value": "{text.disabled}"
     },
     "ground": {
-      "$value": "{surface.overlay}",
+      "$value": "{surface.lifted}",
       "$description": "Seçimin altında kayan zemin: her modda oyuktan açık"
     },
     "ground-border": {

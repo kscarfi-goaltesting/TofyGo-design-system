@@ -18,8 +18,13 @@
     },
     "overlay": {
       "$type": "color",
+      "$value": "{ref.night-train.700}",
+      "$description": "Açılır katman: Dialog, Sheet, Popover, Toast. Kartla aynı ton: basılı ve seçili satır üstünde görünür kalır, katmanı kenarı ayırır"
+    },
+    "lifted": {
+      "$type": "color",
       "$value": "{ref.night-train.600}",
-      "$description": "Açılır katman: Dialog, Sheet, Popover, Toast"
+      "$description": "Oyuğun içinde kalkan parça: SegmentedControl'ün seçimi. Her modda oyuktan açık"
     },
     "sunken": {
       "$type": "color",
@@ -33,7 +38,7 @@
     },
     "paper": {
       "$type": "color",
-      "$value": "{ref.night-train.700}",
+      "$value": "{ref.paper.950}",
       "$description": "Pasaport sayfası ve konuşma balonu"
     },
     "inverse": {
@@ -213,8 +218,8 @@
       },
       "subtle": {
         "$type": "color",
-        "$value": "{ref.night-train.700}",
-        "$description": "Doğru şıkkın zemini. Koyu modda renklenmez"
+        "$value": "{ref.city-park.950}",
+        "$description": "Doğru şıkkın zemini: gece ışığında yeşil"
       }
     },
     "not-yet": {
@@ -229,8 +234,8 @@
       },
       "subtle": {
         "$type": "color",
-        "$value": "{ref.night-train.700}",
-        "$description": "Henüz değil şıkkının zemini. Koyu modda renklenmez"
+        "$value": "{ref.street-light.950}",
+        "$description": "Henüz değil şıkkının zemini: gece ışığında sarı"
       }
     },
     "info": {
@@ -240,7 +245,7 @@
       },
       "subtle": {
         "$type": "color",
-        "$value": "{ref.night-train.700}"
+        "$value": "{ref.night-train.600}"
       }
     },
     "accent": {
@@ -420,17 +425,17 @@
   "game": {
     "1": {
       "$type": "color",
-      "$value": "{ref.street-light.900}",
+      "$value": "{ref.street-light.950}",
       "$description": "Oyun kartı, yalnızca süs"
     },
     "2": {
       "$type": "color",
-      "$value": "{ref.city-park.900}",
+      "$value": "{ref.city-park.950}",
       "$description": "Oyun kartı, yalnızca süs"
     },
     "3": {
       "$type": "color",
-      "$value": "{ref.night-train.600}",
+      "$value": "{ref.reef.950}",
       "$description": "Oyun kartı, yalnızca süs"
     },
     "4": {
@@ -477,43 +482,43 @@
     "paper": {
       "surface": {
         "$type": "color",
-        "$value": "{ref.night-train.700}",
+        "$value": "{ref.paper.950}",
         "$description": "Pasaport ve boş ekran"
       },
       "paw": {
         "$type": "color",
-        "$value": "{ref.night-train.600}"
+        "$value": "{ref.paper.900}"
       }
     },
     "sun": {
       "surface": {
         "$type": "color",
-        "$value": "{ref.night-train.700}",
+        "$value": "{ref.street-light.950}",
         "$description": "Ebeveyn kapısı ve bağlantı yok ekranı"
       },
       "paw": {
         "$type": "color",
-        "$value": "{ref.night-train.600}"
+        "$value": "{ref.street-light.900}"
       }
     },
     "mint": {
       "surface": {
         "$type": "color",
-        "$value": "{ref.night-train.700}"
+        "$value": "{ref.city-park.950}"
       },
       "paw": {
         "$type": "color",
-        "$value": "{ref.night-train.600}"
+        "$value": "{ref.city-park.900}"
       }
     },
     "coral": {
       "surface": {
         "$type": "color",
-        "$value": "{ref.night-train.700}"
+        "$value": "{ref.reef.950}"
       },
       "paw": {
         "$type": "color",
-        "$value": "{ref.night-train.600}"
+        "$value": "{ref.reef.900}"
       }
     },
     "passport": {
@@ -548,6 +553,75 @@
         "$type": "color",
         "$value": "{ref.street-light.500}"
       }
+    }
+  },
+  "ink": {
+    "passport": {
+      "fill": {
+        "$type": "color",
+        "$value": "{ref.passport.500}",
+        "$description": "Kişinin mürekkep rengi. İki temada aynıdır"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{ref.white}"
+      }
+    },
+    "dusk": {
+      "fill": {
+        "$type": "color",
+        "$value": "{ref.dusk.400}",
+        "$description": "Kişinin mürekkep rengi. İki temada aynıdır"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{ref.night-train.700}"
+      }
+    },
+    "city-park": {
+      "fill": {
+        "$type": "color",
+        "$value": "{ref.city-park.500}",
+        "$description": "Kişinin mürekkep rengi. İki temada aynıdır"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{ref.night-train.700}"
+      }
+    },
+    "street-light": {
+      "fill": {
+        "$type": "color",
+        "$value": "{ref.street-light.400}",
+        "$description": "Kişinin mürekkep rengi. İki temada aynıdır"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{ref.night-train.700}"
+      }
+    },
+    "night-train": {
+      "fill": {
+        "$type": "color",
+        "$value": "{ref.night-train.700}",
+        "$description": "Kişinin mürekkep rengi. İki temada aynıdır"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{ref.white}"
+      }
+    }
+  },
+  "logo": {
+    "tofy": {
+      "$type": "color",
+      "$value": "{ref.white}",
+      "$description": "Logonun ilk hecesi. Marka dosyasındaki renktir, yüksek kontrastta da değişmez"
+    },
+    "go": {
+      "$type": "color",
+      "$value": "{ref.dusk.400}",
+      "$description": "Logonun ikinci hecesi"
     }
   },
   "scrim": {

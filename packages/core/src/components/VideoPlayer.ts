@@ -3,8 +3,12 @@ import type { ImageSource, CommonProps, ContentLanguage } from './shared.ts';
 export const videoPlayerSizes = ['md', 'full'] as const;
 export type VideoPlayerSize = (typeof videoPlayerSizes)[number];
 
+/** Tek dokunuşta atlanan süre, saniye. */
+export const videoJump = 10;
+
 /** Kısa anlatım videosu. Kendiliğinden başlamaz, altyazısı vardır. */
 export interface VideoPlayerProps extends CommonProps {
+  /** Videonun adı. */
   title: string;
   /** Videonun adresi. */
   source: string;
@@ -12,6 +16,8 @@ export interface VideoPlayerProps extends CommonProps {
   captions: readonly { source: string; lang: ContentLanguage; label: string }[];
   /** Başlamadan önce görünen kare. */
   poster?: ImageSource | undefined;
+  /** Video sonuna gelince çalışır. */
   onEnd?: (() => void) | undefined;
+  /** Boy. Aynı ad bütün bileşenlerde aynı basamaktır. */
   size?: VideoPlayerSize | undefined;
 }

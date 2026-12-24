@@ -17,6 +17,8 @@ export interface LearningImageProps extends CommonProps {
   alt: string;
   /** Görselin altındaki cümle. */
   caption?: string | undefined;
+  /** Görselin oranı. Yeri baştan ayrılır. */
   ratio?: ImageRatio | undefined;
+  /** Boy. Aynı ad bütün bileşenlerde aynı basamaktır. */
   size?: LearningImageSize | undefined;
 }

@@ -1,0 +1,168 @@
+import { useMemo, useState, type ReactNode } from 'react';
+import { StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import Animated from 'react-native-reanimated';
+import Svg, { Path } from 'react-native-svg';
+import { isStamped, isWalked, JourneyMapTexts, journeyRoad, printsPerRoad, roadColumn, stampBox, stampOutline, tofySpot, useJourney, useMessages, type JourneyMapProps as CoreJourneyMapProps, type Spot } from '@tofygo/core';
+import { overrideColors, type Tokens } from '@tofygo/tokens/native';
+import { Stamp } from '../Stamp/Stamp.tsx';
+import { Surface } from '../Surface/Surface.tsx';
+import { TokensContext, useReducedMotion, useTokens } from '../TofyProvider/context.ts';
+import { TofyStage } from '../TofyStage/TofyStage.tsx';
+import { announce } from '../internal/announce.ts';
+import { useAtLeast } from '../internal/container.tsx';
+import { useInterrupt } from '../internal/interrupt.tsx';
+import { animate, fade, settleFrom, transition } from '../internal/motion.ts';
+import type { NativeProps } from '../internal/native-props.ts';
+import { PawPrint, pawRatio } from '../internal/paw.tsx';
+import { PressBox } from '../internal/press.tsx';
+import { fromTokens } from '../internal/styles.ts';
+
+export interface JourneyMapProps extends CoreJourneyMapProps, NativeProps {}
+
+/** Damganın boş yeri mor zeminde de okunsun diye yazının rengini alır. */
+const roadTokens = fromTokens((t: Tokens) => overrideColors(t, { 'border.emptyStamp': t.text.default, 'fill.progress.empty': t.tone.passport.paw }));
+const settle = fromTokens((t) => settleFrom(t.scale.mark));
+
+export function JourneyMap({ testID, style, ref, ...map }: JourneyMapProps) {
+  return (
+    <View ref={ref} testID={testID} style={style}>
+      <Surface tone="passport" padding="md" rounded>
+        <RoadScope>
+          <Road {...map} />
+        </RoadScope>
+      </Surface>
+    </View>
+  );
+}
+
+const RoadScope = ({ children }: { children: ReactNode }) => <TokensContext value={roadTokens(useTokens())}>{children}</TokensContext>;
+
+function Road({ label, stops, current, reached, onPressStop, onArrive }: CoreJourneyMapProps) {
+  const messages = useMessages(JourneyMapTexts);
+  const reduced = useReducedMotion();
+  const t = useTokens();
+  const token = t.journeyMap;
+  const { fontScale } = useWindowDimensions();
+  const [seen, setSeen] = useState(0);
+  // Geniş kapta yol sıra sıra kıvrılır. Yazı büyüdükçe adlar daha çok yer ister, eşik de onunla büyür.
+  const isWide = useAtLeast('md') && (seen === 0 || seen >= t.breakpoint.sm * fontScale);
+  const [arrived, setArrived] = useState(false);
+  const steps = reduced ? 1 : printsPerRoad;
+  const indexOf = (stop: string) => Math.max(0, stops.findIndex((item) => item.id === stop));
+  const here = indexOf(current);
+  const trip = useJourney({
+    stopCount: stops.length,
+    current: here,
+    reached: reached === undefined ? undefined : indexOf(reached),
+    steps,
+    onArrive: (index) => {
+      const stop = stops[index];
+      if (!stop) return;
+      setArrived(true);
+      announce(messages.arrived(stop.name));
+      onArrive?.(stop.id);
+    },
+  });
+  useInterrupt(trip.isWalking, trip.arrive);
+
+  const count = stops.length;
+  const road = useMemo(() => journeyRoad(count, isWide ? 'wide' : 'tall'), [count, isWide]);
+  // Harita kabın genişliğine uyar: yol, damgalar ve izler birlikte küçülür.
+  const widest = isWide ? (road.width / roadColumn) * token.column : token.maxWidth;
+  const scale = Math.min(seen || widest, widest) / road.width;
+  const [place, paw] = [road.stop * scale, road.print * scale];
+  // Ad durağından geniş olabilir; payı, yan sütuna kadar olan yerdir.
+  const spread = place * 0.375;
+  // En alttaki durakların adı haritanın boyunu belirler: yazı büyüyünce son ad kesilmez.
+  const lowest = stops.filter((_, index) => road.stops[index]!.y + road.stop / 2 === road.height).reduce((longest, { name }) => (name.length > longest.length ? name : longest), '');
+  const walker = Math.max(t.tofyStage.size.sm, place * 0.9);
+
+  const at = ({ x, y }: Pick<Spot, 'x' | 'y'>, box: number, boxHeight = box) => ({ left: x * scale - box / 2, top: y * scale - boxHeight / 2 });
+  const tofy = tofySpot(road, trip, steps);
+
+  const drawing = (
+    <View style={[styles.road, { width: road.width * scale, paddingTop: road.height * scale + token.textGap }]}>
+      <Text aria-hidden style={[t.type.bodyStrong, styles.name, styles.room, { width: place + spread * 2 }]}>
+        {lowest}
+      </Text>
+      {road.prints.map((prints, index) =>
+        prints.map((print, step) => (
+          <Animated.View
+            key={`${index}-${step}`}
+            aria-hidden
+            style={[styles.print, at(print, paw, paw / pawRatio), { opacity: isWalked(trip, index, step, prints.length) ? 1 : t.opacity.rest, transform: [{ rotate: `${print.turn}deg` }] }, transition(t.motion.fade, 'opacity')]}
+          >
+            <PawPrint size={paw} color={token.walked} />
+          </Animated.View>
+        )),
+      )}
+      <View role="list" aria-label={label} style={styles.stops}>
+        {stops.map(({ id, name, city }, index) => {
+          const status = trip.status(index);
+          const stamped = isStamped(trip, index);
+          const said = messages[status](name);
+          const canPress = onPressStop && (status === 'done' || status === 'current');
+          const face = (
+            // Varınca sıradaki durak bir kez belirir: şimdi nereye? Uzak duraklar geride durur, adları okunur kalır.
+            <>
+              <Animated.View style={[styles.place, { height: place, opacity: status === 'ahead' ? t.opacity.waiting : 1 }, arrived && status === 'next' && animate([settle(t), t.motion.place], [fade, t.motion.fade])]}>
+                {city ? <Stamp city={city} state={stamped ? 'stamped' : 'empty'} decorative style={{ width: place }} /> : <PlainPlace size={place} full={stamped} />}
+              </Animated.View>
+              <Text aria-hidden style={[t.type.bodyStrong, styles.name, { width: place + spread * 2, marginTop: token.textGap, marginLeft: -spread, color: t.text.default }]}>
+                {name}
+              </Text>
+            </>
+          );
+          return (
+            <View key={id} role="listitem" style={[styles.stop, at(road.stops[index]!, place), { width: place }]}>
+              {canPress ? (
+                <PressBox onPress={() => onPressStop(id)} aria-label={said} pressedFill="transparent" radius={t.radius.card}>
+                  {face}
+                </PressBox>
+              ) : (
+                <View accessible role="img" aria-label={said}>
+                  {face}
+                </View>
+              )}
+            </View>
+          );
+        })}
+      </View>
+      <Animated.View aria-hidden style={[styles.walker, { width: walker, height: walker, marginLeft: -walker / 2, marginTop: -walker / 2, transform: [{ translateX: tofy.x * scale }, { translateY: tofy.y * scale }] }, transition(t.motion.trace, 'transform')]}>
+        <View style={{ transform: [{ scaleX: tofy.faces }] }}>
+          <TofyStage motion={trip.isWalking ? 'walk' : 'breathe'} size="sm" alt="" style={{ width: walker, height: walker }} />
+        </View>
+      </Animated.View>
+    </View>
+  );
+
+  return <View onLayout={({ nativeEvent }) => setSeen(Math.round(nativeEvent.layout.width))}>{drawing}</View>;
+}
+
+/** Damgası çizilmemiş durak: aynı biçim, düz. */
+function PlainPlace({ size, full }: { size: number; full: boolean }) {
+  const t = useTokens();
+  const token = t.stamp;
+  const unit = stampBox / size;
+  return (
+    <View style={[styles.plain, { width: size, height: size }]}>
+      <Svg style={StyleSheet.absoluteFill} width="100%" height="100%" viewBox={`0 0 ${stampBox} ${stampBox}`}>
+        <Path d={stampOutline} {...(full ? { fill: t.journeyMap.here } : { fill: 'none', stroke: token.border, strokeWidth: token.line.md * unit, strokeDasharray: [token.dash * unit, token.dashGap * unit] })} />
+      </Svg>
+      <PawPrint size={size * 0.4} color={t.journeyMap.place} />
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  road: { alignSelf: 'center' },
+  stops: { ...StyleSheet.absoluteFill },
+  stop: { position: 'absolute' },
+  print: { position: 'absolute' },
+  place: { width: '100%', alignItems: 'center', justifyContent: 'center' },
+  plain: { alignItems: 'center', justifyContent: 'center' },
+  name: { textAlign: 'center' },
+  // Görünmez: yalnızca yer açar.
+  room: { alignSelf: 'center', opacity: 0 },
+  walker: { position: 'absolute', left: 0, top: 0, pointerEvents: 'none' },
+});

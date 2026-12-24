@@ -6,6 +6,8 @@ export default defineConfig({
   format: 'esm',
   platform: 'neutral',
   target: 'es2022',
+  // Bir bileşen yalnızca kullandığı biçimi alır; şehir listesi pati izinin yanında gelmez.
+  unbundle: true,
   dts: true,
   clean: true,
 })

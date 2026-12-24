@@ -11,14 +11,18 @@ export interface GameCardProps extends CommonProps {
   title: string;
   /** Kısa açıklama, en fazla sekiz kelime. */
   description?: string | undefined;
+  /** Oyunun ikonu: `MemoryGameIcon`. */
   icon?: IconData | undefined;
+  /** İkonun yerine duran kelime çizimi. */
   word?: WordName | undefined;
   /** Sırayla dönen dört süs rengi. */
   color?: 1 | 2 | 3 | 4 | undefined;
   /** Bugün oynandı. Yanında onay işareti ve "Done" yazar. */
   done?: boolean | undefined;
+  /** Karta basılınca çalışır. */
   onPress?: (() => void) | undefined;
   /** Yalnızca web: kart bağlantı olur. */
   href?: string | undefined;
+  /** Boy. Aynı ad bütün bileşenlerde aynı basamaktır. */
   size?: GameCardSize | undefined;
 }

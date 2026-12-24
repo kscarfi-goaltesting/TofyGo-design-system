@@ -1,3 +1,4 @@
+import type { SurfaceTone } from '@tofygo/react';
 import type { ReactNode } from 'react';
 
 /**
@@ -11,10 +12,16 @@ export interface ComponentDoc {
   when: string[];
   /** Ne zaman kullanılmaz ve yerine ne kullanılır. `use` bir bileşen adıdır. */
   whenNot: { text: string; use?: string }[];
-  /** Numaralı parça çizimi. `story` verilmezse ilk hikâye çizilir. `selector` web'deki sınıftır. */
-  anatomy: { story?: string; parts: { name: string; selector: string; text: string }[] };
-  /** En az üç çift. Örnekleri `X.rules.tsx` içinde aynı `id` ile çizilir. */
-  rules: { id: string; do: string; dont: string; why: string }[];
+  /**
+   * Numaralı parça çizimi: listedeki her parça çizimde de bulunur. `story` verilmezse ilk hikâye çizilir. `selector` web'deki sınıftır.
+   * `args` hikâyenin prop'larını değiştirir. `width`: parça yalnızca dar kapta varsa çizimin genişliği. `frame`: kenarı görünmeyen parça kesik çerçeve alır.
+   */
+  anatomy: { story?: string; args?: Record<string, unknown>; width?: number; parts: { name: string; selector: string; text: string; frame?: true }[] };
+  /**
+   * En az üç çift. Örnekleri `X.rules.tsx` içinde aynı `id` ile çizilir. `audience`: çizim o kitlenin ekranıdır; verilmezse sayfada seçili olan.
+   * `wide`: fark yalnızca bileşenin geniş hâlinde görünür; iki çizim alt alta, geniş durur. `'end'`: fark satırın sonundadır, dar ekranda sahne oradan başlar.
+   */
+  rules: { id: string; audience?: 'child' | 'adult'; wide?: true | 'end'; do: string; dont: string; why: string }[];
   /** Dar kap, uzun metin, boş hâl, sonuç hâli gibi durumlarda ne olur. */
   behavior: { topic: string; text: string }[];
   /** Hareketler. Kıpırdamayan bileşende boş dizi. `story` hareketi gösteren hikâyedir. `tokens` token adıdır: `motion.press-in`. */
@@ -30,6 +37,21 @@ export interface ComponentDoc {
   };
   /** Yakın bileşenler. */
   related: string[];
+}
+
+/** Bir örnek ekranın belgesi. Bileşen listesi ve kod, ekranın dosyasından okunur. */
+export interface ScreenDoc {
+  /** Tek cümle: ekran ne işe yarar. */
+  summary: string;
+  tone: SurfaceTone;
+  /** Sayfa açılınca seçili cihaz. */
+  device: 'phone' | 'tablet' | 'desktop';
+  /** Yan yana duran hâller. Verilmezse ilk hikâye gösterilir. `story` dışa aktarım adıdır. */
+  views?: { story: string; label: string }[];
+  /** Ekranda sırayla denenecekler. */
+  tryIt: string[];
+  /** Neden böyle: her kararın kısa gerekçesi. */
+  why: { topic: string; text: string }[];
 }
 
 /** Doğru ve yanlış örneklerin çizimi. Anahtar, belgedeki kuralın `id` değeridir. */

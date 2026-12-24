@@ -1,9 +1,13 @@
-import { useId, useState, type InputHTMLAttributes } from 'react';
+import { useId, useRef, useState, type InputHTMLAttributes } from 'react';
 import { useControllableState, type SegmentedControlProps as CoreSegmentedControlProps } from '@tofygo/core';
 import { Icon } from '../Icon/Icon.tsx';
 import { useEffects } from '../TofyProvider/context.ts';
+import { useAdultOnly } from '../internal/adult-only.ts';
 import { cx } from '../internal/cx.ts';
+import { useDisabled } from '../internal/disabled.ts';
 import { FieldShell, useField } from '../internal/field.tsx';
+import { segmentForms, useFit, wideSegmentForms } from '../internal/fit.ts';
+import { useMergedRef } from '../internal/refs.ts';
 import { Slide } from '../internal/slide.tsx';
 import type { WebFieldProps, WebProps } from '../internal/web-props.ts';
 
@@ -34,20 +38,24 @@ function Segment({ option, onChoose, ...input }: SegmentProps) {
         }}
       />
       {option.icon && <Icon icon={option.icon} tone={disabled ? 'inherit' : checked ? 'primary' : 'soft'} playKey={picks} />}
-      <span className="tg-segmented-control__text">{option.label}</span>
+      <span className="tg-segmented-control__text" lang={option.lang}>{option.label}</span>
     </label>
   );
 }
 
-export function SegmentedControl({ label, hideLabel, options, value: given, defaultValue, onChange, size = 'md', fullWidth, disabled, name, form, required, testID, className, id, ref }: SegmentedControlProps) {
+export function SegmentedControl({ label, hideLabel, options, value: given, defaultValue, onChange, size = 'md', fullWidth, disabled: off, name, form, required, testID, className, id, ref }: SegmentedControlProps) {
+  const disabled = useDisabled(off);
+  useAdultOnly('xs', size === 'xs');
   const group = useId();
   const { ids } = useField({ label, id });
   // Seçim hiç boş kalmaz: değer verilmezse açık olan ilk seçenek seçilidir.
   const [value, setValue] = useControllableState({ value: given, defaultValue: defaultValue ?? options.find((option) => !option.disabled)?.value ?? '', onChange });
+  const track = useRef<HTMLDivElement>(null);
+  useFit(track, fullWidth ? wideSegmentForms : segmentForms);
   return (
     <FieldShell ids={ids} group label={label} hideLabel={hideLabel} className={cx('tg-segmented-control', className)}>
       <div
-        ref={ref}
+        ref={useMergedRef(track, ref)}
         id={ids.control}
         role="radiogroup"
         aria-labelledby={ids.label}

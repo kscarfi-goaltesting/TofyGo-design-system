@@ -1,0 +1,78 @@
+import { useEffect, useState } from 'react';
+import { AudioButtonTexts, audioRates, soundGate, useAudioPlayer, useLoadingDelay, useMessages, type AudioButtonProps as CoreAudioButtonProps } from '@tofygo/core';
+import { ListenIcon, SlowIcon, SoundOffIcon } from '@tofygo/icons';
+import { Icon } from '../Icon/Icon.tsx';
+import { Spinner } from '../Spinner/Spinner.tsx';
+import { useTofy } from '../TofyProvider/context.ts';
+import { browserAudio } from '../internal/audio.ts';
+import { cx } from '../internal/cx.ts';
+import { useDisabled } from '../internal/disabled.ts';
+import { usePress } from '../internal/press.ts';
+import { withWord } from '../internal/spoken.tsx';
+import type { WebProps } from '../internal/web-props.ts';
+
+export interface AudioButtonProps extends CoreAudioButtonProps, WebProps<HTMLButtonElement> {}
+
+export function AudioButton({ text, label, source, onPress, playing: given, loading: waiting, onEnd, slow, size = slow ? 'md' : 'lg', disabled: off, testID, className, id, ref }: AudioButtonProps) {
+  const messages = useMessages(AudioButtonTexts);
+  const disabled = useDisabled(off);
+  const { createAudio = browserAudio } = useTofy();
+  const player = useAudioPlayer({ source: source ?? '', createAudio, rate: slow ? audioRates[0] : 1, onPhaseChange: (phase) => phase === 'ended' && onEnd?.() });
+  const playing = given ?? player.phase === 'playing';
+  const loading = waiting ?? player.phase === 'loading';
+  const failed = player.phase === 'error';
+  const late = !['idle', 'waiting'].includes(useLoadingDelay(loading));
+
+  // Sesi uygulama çalıyorsa kapıyı da buton kapatır: kelime sürerken efekt çalmaz.
+  useEffect(() => (given ? soundGate.speak() : undefined), [given]);
+
+  // Dalga ses başladığında bir kez oynar, sonra ikon sakin durur.
+  const [wave, setWave] = useState({ playing, count: 0 });
+  if (wave.playing !== playing) setWave({ playing, count: wave.count + (playing ? 1 : 0) });
+
+  const { props } = usePress({
+    // Buton efekt istemez: tıklama sesi kelimenin ilk harfini örterdi.
+    sound: null,
+    inactive: disabled,
+    ref,
+    id,
+    onPress: () => {
+      onPress?.();
+      if (source === undefined) return;
+      if (!player.isBusy) return player.play();
+      // Kelime sürerken yeniden dokunan çocuk onu baştan duymak istiyor.
+      player.seek(0);
+      setWave((held) => ({ ...held, count: held.count + 1 }));
+    },
+  });
+  const quiet = size === 'md' ? 'md' : 'lg';
+  return (
+    <span className={cx('tg-audio-button', className)} data-size={size} data-slow={slow || undefined} data-playing={playing || undefined} data-disabled={disabled || undefined}>
+      <span className="tg-audio-button__body">
+        <span className="tg-audio-button__halo" />
+        <button
+          {...props}
+          type="button"
+          className="tg-audio-button__press tg-press"
+          data-disabled={disabled || undefined}
+          data-testid={testID}
+          aria-busy={loading || undefined}
+          aria-disabled={disabled || undefined}
+        >
+          <span className="tg-hidden">{label ?? withWord(slow ? messages.slowText : messages.playText, text)}</span>
+          <span className="tg-audio-button__icon" data-hidden={late || undefined}>
+            <Icon icon={failed ? SoundOffIcon : slow ? SlowIcon : ListenIcon} size={quiet} tone="inherit" playKey={wave.count} />
+          </span>
+          {late && (
+            <span className="tg-audio-button__wait">
+              <Spinner size={size === 'md' ? 'sm' : 'md'} delayed={false} label="" tone="inherit" />
+            </span>
+          )}
+        </button>
+      </span>
+      <span role="status" className={failed ? 'tg-audio-button__message' : 'tg-hidden'}>
+        {failed ? messages.error : late ? messages.loading : ''}
+      </span>
+    </span>
+  );
+}

@@ -95,6 +95,11 @@
   min-inline-size: var(--_tile);
 }
 
+/* Basılan satırlar aralıksız dizilir: dokunma alanı komşuya taşamaz, satırın kendisi 48 px olur. */
+.tg-list-item__row:where(.tg-press) {
+  min-block-size: max(var(--_height), var(--tg-size-touch));
+}
+
 /* İkonun altındaki yastık. */
 .tg-list-item__leading:where([data-tile]) {
   block-size: var(--_tile);
@@ -102,7 +107,7 @@
   background-color: var(--_tile-fill);
 }
 
-/* Sondaki bilgi yazıyla aynı satıra sığmazsa altına iner; ok satırın sonunda kalır. */
+/* Başlık tek satırda kalırsa sondaki bilgi yanında durur, kalmazsa altına iner. Kural her boyda aynıdır; ok satırın sonunda kalır. */
 .tg-list-item__body {
   display: flex;
   flex: 1 1 0%;
@@ -114,9 +119,14 @@
 
 .tg-list-item__text {
   display: grid;
-  flex: 1 1 var(--tg-list-item-text-basis);
+  flex: 1 1 auto;
   min-inline-size: 0;
   overflow-wrap: break-word;
+}
+
+/* Kısa adın yanında açıklamaya da yer kalır. */
+.tg-list-item:where([data-described]) .tg-list-item__text {
+  min-inline-size: min(100%, var(--tg-list-item-text-basis));
 }
 
 .tg-list-item__title {
@@ -125,6 +135,8 @@
 }
 
 .tg-list-item__description {
+  /* Uzun açıklama yer istemez, kalan yere sarılır: bilginin yerini yalnızca başlık belirler. */
+  contain: inline-size;
   min-inline-size: 0;
   color: var(--tg-list-item-text-description);
   font: var(--_description);

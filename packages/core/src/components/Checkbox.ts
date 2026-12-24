@@ -7,14 +7,27 @@ export type CheckboxSize = (typeof checkboxSizes)[number];
 export interface CheckboxProps extends CommonProps {
   /** İşaretlenince ne olacağı. Olumsuz cümle kurulmaz. */
   label: string;
+  /** Etiketi ekranda gizler, ekran okuyucu yine okur. Yalnızca ne seçildiği yanındaki satırdan belliyse. */
+  hideLabel?: boolean | undefined;
+  /** Etiketin altındaki kısa açıklama. */
   description?: string | undefined;
+  /** İşaretli mi? Verilirse siz yönetirsiniz. */
   checked?: boolean | undefined;
+  /** İlk hâli işaretli olsun mu? */
   defaultChecked?: boolean | undefined;
+  /** İşaretlenince `true`, kaldırılınca `false` ile çalışır. */
   onChange?: ((checked: boolean) => void) | undefined;
   /** Alt seçeneklerin bir kısmı işaretli. */
   indeterminate?: boolean | undefined;
+  /**
+   * Sonuç. `not-yet` düzeltilecek bir şey olduğunu ikon ve cümleyle söyler.
+   * @default 'default'
+   */
   status?: FieldStatus | undefined;
+  /** Sonucun cümlesi: ne olduğunu ve ne yapılacağını söyler. */
   message?: string | undefined;
+  /** Boy. Aynı ad bütün bileşenlerde aynı basamaktır. */
   size?: CheckboxSize | undefined;
+  /** Şimdilik kullanılamaz. Nedeni yakınında yazılır. */
   disabled?: boolean | undefined;
 }

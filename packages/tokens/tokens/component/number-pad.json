@@ -1,0 +1,81 @@
+{
+  "$description": "NumberPad: büyük rakam tuşları. Göstergenin kutusu field.json içindedir",
+  "number-pad": {
+    "key": {
+      "$type": "dimension",
+      "$description": "Tuşun yüksekliği",
+      "md": {
+        "$value": "{size.control.lg}"
+      },
+      "lg": {
+        "$value": "{size.control.xl}"
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "md": {
+        "$value": "{radius.control.lg}"
+      },
+      "lg": {
+        "$value": "{radius.control.xl}"
+      }
+    },
+    "max-width": {
+      "$type": "dimension",
+      "$description": "Tuşlar başparmağın yetiştiği yerde kalır",
+      "md": {
+        "$value": {
+          "value": 280,
+          "unit": "px"
+        }
+      },
+      "lg": {
+        "$value": {
+          "value": 320,
+          "unit": "px"
+        }
+      }
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.xs}"
+    },
+    "type": {
+      "$type": "typography",
+      "$value": "{type.number}"
+    },
+    "fill": {
+      "$type": "color",
+      "$value": "{fill.secondary.default}"
+    },
+    "pressed": {
+      "$type": "color",
+      "$value": "{fill.secondary.pressed}"
+    },
+    "text": {
+      "$type": "color",
+      "$value": "{text.on-secondary}"
+    },
+    "submit": {
+      "$type": "color",
+      "fill": {
+        "$value": "{fill.primary.default}"
+      },
+      "pressed": {
+        "$value": "{fill.primary.pressed}"
+      },
+      "text": {
+        "$value": "{text.on-primary}"
+      }
+    },
+    "disabled": {
+      "$type": "color",
+      "fill": {
+        "$value": "{fill.disabled}"
+      },
+      "text": {
+        "$value": "{text.disabled}"
+      }
+    }
+  }
+}

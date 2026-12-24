@@ -1,10 +1,12 @@
 import { StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { useMessages, type ButtonProps as CoreButtonProps } from '@tofygo/core';
+import { commonTexts, useMessages, type ButtonProps as CoreButtonProps } from '@tofygo/core';
 import { Icon } from '../Icon/Icon.tsx';
 import { Spinner } from '../Spinner/Spinner.tsx';
 import { useTokens } from '../TofyProvider/context.ts';
-import { useRowItem } from '../internal/container.tsx';
+import { useAdultOnly } from '../internal/adult-only.ts';
+import { useFitItem } from '../internal/container.tsx';
+import { useDisabled } from '../internal/disabled.ts';
 import { InkContext } from '../internal/ink.ts';
 import { animate, fade as fadeIn, transition } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
@@ -13,10 +15,13 @@ import { buttonColors } from './colors.ts';
 
 export interface ButtonProps extends CoreButtonProps, NativeProps {}
 
-export function Button({ children, onPress, variant = 'primary', size, icon, iconPosition = 'start', loading, loadingLabel, disabled, fullWidth, accessibilityLabel, testID, style, ref }: ButtonProps) {
-  const messages = useMessages();
+export function Button({ children, onPress, variant = 'primary', size, icon, iconPosition = 'start', loading, loadingLabel, disabled: off, fullWidth, accessibilityLabel, testID, style, ref }: ButtonProps) {
+  const disabled = useDisabled(off);
+  useAdultOnly('xs', size === 'xs');
+  useAdultOnly('critical', variant === 'critical');
+  const messages = useMessages(commonTexts);
   const t = useTokens();
-  const rowItem = useRowItem();
+  const fitItem = useFitItem();
   const key = size ?? 'default';
   const main = variant === 'primary' || variant === 'accent';
   const colors = disabled ? { ...t.button.disabled, pressed: t.button.disabled.fill } : buttonColors(t, variant);
@@ -36,7 +41,7 @@ export function Button({ children, onPress, variant = 'primary', size, icon, ico
       radius={t.button.radius[key]}
       line={line}
       touch={{ width: height, height }}
-      aria-label={accessibilityLabel ?? (loading ? (loadingLabel ?? messages.common.loading) : undefined)}
+      aria-label={accessibilityLabel ?? (loading ? (loadingLabel ?? messages.loading) : undefined)}
       aria-busy={loading}
       style={[
         styles.box,
@@ -49,8 +54,8 @@ export function Button({ children, onPress, variant = 'primary', size, icon, ico
           borderColor: t.button.quiet.border,
           backgroundColor: colors.fill,
         },
-        fullWidth ? styles.full : styles.fit,
-        rowItem,
+        fitItem,
+        fullWidth && styles.full,
         style,
       ]}
     >
@@ -59,19 +64,19 @@ export function Button({ children, onPress, variant = 'primary', size, icon, ico
         return (
           <InkContext value={colors.text}>
             {/* Sürerken yazı yerinde kalır, genişlik değişmez. Sürerken okunacak yazının yeri de baştan ayrılır. */}
-            <Animated.View style={[styles.content, { gap: t.button.gap, opacity: loading ? t.opacity.hidden : 1 }, fade]} aria-hidden={loading && !!loadingLabel}>
+            <Animated.View style={[styles.content, styles.within, { gap: t.button.gap, opacity: loading ? t.opacity.hidden : 1 }, fade]} aria-hidden={loading && !!loadingLabel}>
               {iconPosition === 'start' && glyph}
               <Text style={label}>{children}</Text>
               {iconPosition === 'end' && glyph}
             </Animated.View>
             {loadingLabel && (
-              <View style={[styles.content, styles.reserve, { gap: t.button.gap }]} aria-hidden>
+              <View style={[styles.content, styles.within, styles.reserve, { gap: t.button.gap }]} aria-hidden>
                 <View style={{ width: t.spinner.size.sm }} />
                 <Text style={label}>{loadingLabel}</Text>
               </View>
             )}
             {loading && (
-              <Animated.View style={[styles.content, styles.over, { gap: t.button.gap }, animate([fadeIn, t.motion.fade])]} aria-hidden>
+              <Animated.View style={[styles.content, styles.over, { gap: t.button.gap, paddingHorizontal: t.button.padding[key] - line }, animate([fadeIn, t.motion.fade])]} aria-hidden>
                 <Spinner size="sm" delayed={false} label="" tone="inherit" />
                 {loadingLabel && <Text style={label}>{loadingLabel}</Text>}
               </Animated.View>
@@ -85,10 +90,10 @@ export function Button({ children, onPress, variant = 'primary', size, icon, ico
 
 const styles = StyleSheet.create({
   box: { alignItems: 'center', justifyContent: 'center', maxWidth: '100%' },
-  // Dizinin yönü ne olursa olsun genişliği yazısı kadardır. Alt alta dizide uzamaz.
-  fit: { width: 'fit-content' },
   full: { width: '100%' },
-  content: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', maxWidth: '100%' },
+  content: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center' },
+  // `over` bu sınırı almaz: Yoga `100%`ü iç boşluk çıkmış genişlikten ölçer, kenarlara dayanan katman sola kayar.
+  within: { maxWidth: '100%' },
   over: { ...StyleSheet.absoluteFill },
   reserve: { height: 0, overflow: 'hidden' },
   label: { flexShrink: 1, textAlign: 'center' },

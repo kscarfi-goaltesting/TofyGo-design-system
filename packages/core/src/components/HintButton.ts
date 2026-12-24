@@ -7,9 +7,14 @@ export type HintButtonSize = (typeof hintButtonSizes)[number];
 export interface HintButtonProps extends CommonProps {
   /** İpucu cümlesi. Cevabı söylemez. */
   hint: string;
+  /** Açık mı? Verilirse siz yönetirsiniz. */
   open?: boolean | undefined;
+  /** İlk hâli açık olsun mu? Sonrasını bileşen kendisi yönetir. */
   defaultOpen?: boolean | undefined;
+  /** Açılınca `true`, kapanınca `false` ile çalışır. */
   onOpenChange?: ((open: boolean) => void) | undefined;
+  /** Boy. Aynı ad bütün bileşenlerde aynı basamaktır. */
   size?: HintButtonSize | undefined;
+  /** Şimdilik kullanılamaz. Nedeni yakınında yazılır. */
   disabled?: boolean | undefined;
 }

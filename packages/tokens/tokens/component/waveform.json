@@ -1,0 +1,65 @@
+{
+  "$description": "Waveform: sesi izleyen çubuklar",
+  "waveform": {
+    "height": {
+      "$type": "dimension",
+      "md": {
+        "$value": {
+          "value": 32,
+          "unit": "px"
+        }
+      },
+      "lg": {
+        "$value": {
+          "value": 56,
+          "unit": "px"
+        }
+      }
+    },
+    "bar": {
+      "$type": "dimension",
+      "$description": "Çubuğun kalınlığı ve sessizken kalan noktanın çapı",
+      "md": {
+        "$value": {
+          "value": 4,
+          "unit": "px"
+        }
+      },
+      "lg": {
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        }
+      }
+    },
+    "gap": {
+      "$type": "dimension",
+      "md": {
+        "$value": {
+          "value": 4,
+          "unit": "px"
+        }
+      },
+      "lg": {
+        "$value": {
+          "value": 4,
+          "unit": "px"
+        }
+      }
+    },
+    "dip": {
+      "$type": "number",
+      "$value": 0.35,
+      "$description": "Çalarken çubuğun indiği en kısa hâl"
+    },
+    "full": {
+      "$type": "color",
+      "$value": "{fill.progress.full}"
+    },
+    "empty": {
+      "$type": "color",
+      "$value": "{fill.progress.empty}",
+      "$description": "Daha çalınmamış kısım"
+    }
+  }
+}

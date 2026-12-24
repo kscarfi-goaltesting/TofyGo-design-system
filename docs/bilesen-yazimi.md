@@ -11,7 +11,7 @@ Yeni bir bileşen yazan kişi ya da yapay zekâ ajanı için. Bir bileşen iki p
 5. `node scripts/check.ts X` temiz olana kadar düzelt.
 6. Görüntüsüne bak: iki platform, açık ve koyu, 390 ve 1280 px. Testten geçmek yetmez.
 
-Örnek alınacak bitmiş bileşenler: `Button` (basılan), `TextField` (alan), `Card` (kap), `AnswerOption` ve `FeedbackBar` (soru), `Spinner` (pati), `TofyStage` (Tofy). Belgesi tam olan örnek `apps/docs/src/components/Button/`.
+Örnek alınacak bitmiş bileşenler: `Button` (basılan), `TextField` ve `NumberInput` (alan), `ListItem` (satır), `Card` (kap), `AnswerOption` ve `FeedbackBar` (soru), `Stamp` ve `PawProgress` (pati ve damga), `TofyStage` (Tofy). Zor olanlar: `Tabs`, `Dialog`, `Sheet`, `DropdownMenu`, `Slider`, `Toast`. Belgesi tam olan örnek `apps/docs/src/components/Tabs/`.
 
 ## Dosyalar
 
@@ -25,7 +25,7 @@ Yeni bir bileşen yazan kişi ya da yapay zekâ ajanı için. Bir bileşen iki p
 | `apps/docs/src/components/X/X.rules.tsx` | Doğru ve yanlış örneklerin çizimi |
 | `apps/docs/src/components/X/X.example.tsx` | Kopyalanacak örnek: varsayılan dışa aktarım `Example` |
 
-Yalnızca bir platformda bulunan bileşende hikâye, kural ve örnek dosyası `.web.` ya da `.native.` ekiyle yazılır: `SkipLink.web.stories.tsx`.
+Yalnızca bir platformda bulunan bileşende hikâye, kural ve örnek dosyası `.web.` ya da `.native.` ekiyle yazılır: `SkipLink.web.stories.tsx`. Yalnızca native bileşenin hikâyesi ana Storybook'ta yoktur; sayfası `X.mdx` ile açılır ve `PhonePage` çizer. Örneği: `PullToRefresh.mdx`.
 
 **Dokunulmayan dosyalar.** Bunlar tek elden değişir; gereken değişikliği işin sonunda "istek" olarak yaz:
 
@@ -47,6 +47,7 @@ node scripts/shot.ts x--default --out KLASÖR --press 'button' --one     # bası
 ```
 
 - İki Storybook zaten açık: web 6006, native 6007. Yenisini başlatma, durdurma.
+- Bir komutun çıktısı uzunsa dosyaya yaz ve yalnızca `✗`, `FAIL`, `error` satırlarına bak.
 - `check` ağır adımları sıraya koyar. Elle ağır komut koşacaksan başına `scripts/slot.sh` yaz.
 - Görüntüler scratchpad'e yazılır, depoya değil.
 - "Başka dosyalarda hata var" notu seni ilgilendirmez: aynı anda başkaları da çalışıyor. Hikâye başka bir dosya yüzünden açılmıyorsa yarım dakika bekle.
@@ -55,6 +56,7 @@ node scripts/shot.ts x--default --out KLASÖR --press 'button' --one     # bası
 ## Kod dili
 
 - Kod ve prop adı İngilizce, yorum ve JSDoc Türkçe. Yorum yalnızca kodun anlatamadığı nedeni yazar.
+- Her prop'un tek cümlelik açıklaması vardır. Varsayılanı imzada görünmüyorsa (kitle ya da içteki parça belirliyorsa) etiketle yazılır: `@default child 'lg', adult 'md'`.
 - Tekrarı kaldır, ama iki kullanımlık soyutlama açma. Kısa ve düz kod.
 - `any`, `@ts-ignore`, sessiz `catch` yok. `eslint-disable` yanında nedeni yazar.
 - Uzun çizgi (—) hiçbir metinde kullanılmaz.
@@ -99,6 +101,11 @@ export function Chip({ children, selected, onPress, size = 'md', disabled, testI
 - Sabit boyda taşma olmasın: `inline-size: var(--_size); max-inline-size: 100%`. Esneyen parçada `min-inline-size: 0`.
 - Başka bileşenin kök sınıfını ezme. Onu bir kaba koy, kabı düzenle. İçindeki rengi değiştirmek için anlamsal değişkeni ez; bileşen token'ları ancak aynı öğede `data-theme` varsa yeniden hesaplanır.
 - Bileşen CSS dosyası TypeScript'ten alınmaz.
+- Kap olan bileşen (`container: tg / inline-size`) `contain-intrinsic-inline-size` satırından sonra `min-inline-size: 0` alır. Yoksa ızgaranın içinde daralmaz.
+- Tam ekran boyu `min-block-size: var(--tg-screen-height, 100dvh)`. Çerçeve ve bölme içinde bu değişken yeniden verilir.
+- `useAtLeast('lg')` web'de pencereye bakar ve sunucuda `false` döner. Yalnızca düzen seçerken kullanılır, bileşen kendi kabına bakar.
+- `useAtLeast('md', 'height')` iki platformda da ekranın boyunu sorar. Yatay telefonda büyük çizim küçülür ya da yana geçer, ana buton görünür kalır.
+- Alta yapışan her web bileşeni `usePinned` kullanır: çubuk kendi boyunu ölçer ve sayfaya bildirir, klavyeyle gelinen yer altında kalmaz.
 
 ### Hazır parçalar
 
@@ -109,23 +116,45 @@ export function Chip({ children, selected, onPress, size = 'md', disabled, testI
 | `Mark` | Onay işareti: eğik gelir, düz oturur. `turn`: bir tur dönen ok |
 | `PawGlyph` | Dört parmak ve yastık |
 | `useField`, `FieldShell`, `FieldBox`, `tg-field__control` | Form alanının iskeleti |
-| `useRoving` | Ok tuşuyla gezilen grup, tek Tab durağı |
+| `useRoving` | Ok tuşuyla gezilen grup, tek Tab durağı. `at` verilirse durak hep seçilen öğedir (Tabs) |
 | `useInterrupt` | Dokunuş süren hareketi son hâline getirir |
 | `useReducedMotion` | Yalnızca JavaScript'in bilmesi gereken yerde. CSS bunu token'dan zaten alır |
 | `SvgArt`, `playLottie` | Marka çizimi, Lottie |
 | `TriggerProvider` | Açılan katman kendi butonuna bağlanır |
+| `AnchoredLayer`, `ModalLayer` | Butona bağlı panel ve perdeli pencere: yer, odak, hareket, dar pencerede alttan panel |
+| `Choice`, `ChoiceBox`, `tg-choices` | Kutu ya da daire, etiketi ve açıklamasıyla bir seçim satırı |
+| `FieldAction` | Alanın içindeki küçük buton: temizle, göster, artır |
+| `Notice` | Alert, Banner ve Toast'ın ortak kutusu |
+| `MenuLayer`, `tg-options`, `tg-option` | Açılan seçenek listesi ve satırı. Menü, Select ve Combobox aynı satırı kullanır |
+| `ListContext` | Liste kendi `ul`'unu çizdiyse içindeki satır `li` olduğunu bilir |
+| `useLayer()` | `react-aria-components` katmanını sağlayıcının diline, moduna ve köküne bağlar: `{ ref, locale, root }` |
+| `OverlayPreview` (`@tofygo/ui`) | Açık katmanı hikâyede sayfanın içinde çizer. Buton ile katmanı döndüren örnek `<Stack gap="xs">` ile sarılır |
+| `useSection`, `SectionArrow`, `tg-section__panel` | Açılıp kapanan bölüm. Kapalı içerik sayfada aranınca bulunur |
+| `useEdges(ref, yön)` | Kayan kutunun hangi yana devam ettiğini söyler |
+| `useDragAway` | Kutuyu iterek kapatma: Sheet ve Toast |
+| `SliderBox` | Slider ve RangeSlider'ın şeridi |
+| `Scrubber`, `PlayButton`, `JumpButton` | Ses ve video oynatıcısının ortak parçaları |
+| `WordFace`, `FaceBadge`, `Flip`, `LetterBox` | Oyunların kart yüzü, durum damgası, dönen kart, harf kutusu |
+| `useMoment(key, süre)` | Bir kez oynayan uzun hareket. Aynı `key` bir daha oynamaz |
+| `Announce` | Ekran okuyucuya tek cümle |
+| `Slide` | Seçilenin altında kayan zemin |
+| `useDisabled(disabled)` | Kapalı bir `Fieldset` içindeki kontrol de kapanır |
 | `useScope()` | Gövdeye çizilen katmana tetikleyicinin modlarını taşır |
 | `useEffects()` | `sound(ad)`, `haptic(ad)` |
 | `tg-hidden` | Yalnızca ekran okuyucunun okuduğu yazı |
-| `tg-fade`, `tg-rise`, `tg-slide-up`, `tg-turn` | Ortak anahtar kareler |
+| `tg-fade`, `tg-rise`, `tg-settle`, `tg-slide-up`, `tg-turn` | Ortak anahtar kareler |
 
-Davranışı zor olanlar `react-aria-components` alt yolundan gelir: `import { Tabs } from 'react-aria-components/Tabs'`. Hangileri olduğu ve kendi eklememiz gerekenler: `docs/decisions/0004-web-davranis-katmani.md`. Denenmiş örnekler `docs/olcumler/davranis-katmani/src/` içinde. RAC'ın `className` ve `data-*` durumlarını bizim sınıf adlarımızla kullan. RAC kendi olay adını kullansa da bizim prop adımız `onPress` kalır.
+Native'de aynı adlı karşılıkları vardır. Ayrıca: `announce(text)`, `useAnnounceChange(text)` (butonun değiştirdiği değer okunur), `moveFocus`, `PawPrint`, `rise`, `settleFrom`, `slideUp`, `fade`.
+
+Davranışı zor olanlar `react-aria-components` alt yolundan gelir: `import { Select } from 'react-aria-components/Select'`. Hangileri olduğu ve kendi eklememiz gerekenler: `docs/decisions/0004-web-davranis-katmani.md`. Denenmiş örnekler `docs/olcumler/davranis-katmani/src/` içinde. RAC'ın `className` ve `data-*` durumlarını bizim sınıf adlarımızla kullan. RAC kendi olay adını kullansa da bizim prop adımız `onPress` kalır. Yeni bir alt yol alırsan `packages/react/vitest.config.ts` içindeki `behaviors` listesinde olduğuna bak; yoksa test sırasında "Vite unexpectedly reloaded" hatası çıkar.
+
+`useControllableState` art arda gelen iki değeri de doğru sayar. Denetimli ve denetimsiz kullanım için başka bir şey yazma.
 
 ## Native
 
 ```tsx
 import { Text } from 'react-native';
-import { useRowItem } from '../internal/container.tsx';
+import { useFitItem } from '../internal/container.tsx';
 import { PressBox, pressedState } from '../internal/press.tsx';
 import { useTokens } from '../TofyProvider/context.ts';
 import type { NativeProps } from '../internal/native-props.ts';
@@ -134,9 +163,9 @@ export interface ChipProps extends CoreChipProps, NativeProps {}
 
 export function Chip({ children, selected, onPress, size = 'md', disabled, testID, style, ref }: ChipProps) {
   const t = useTokens();
-  const rowItem = useRowItem();
+  const fitItem = useFitItem();
   return (
-    <PressBox ref={ref} testID={testID} onPress={onPress} inactive={disabled} sound="select" pressedFill={t.chip.pressed} radius={t.chip.radius} touch={{ height: t.chip.height[size] }} {...pressedState(selected)} style={[{ minHeight: t.chip.height[size], backgroundColor: t.chip.fill }, rowItem, style]}>
+    <PressBox ref={ref} testID={testID} onPress={onPress} inactive={disabled} sound="select" pressedFill={t.chip.pressed} radius={t.chip.radius} touch={{ height: t.chip.height[size] }} {...pressedState(selected)} style={[fitItem, { minHeight: t.chip.height[size], backgroundColor: t.chip.fill }, style]}>
       …
     </PressBox>
   );
@@ -145,15 +174,25 @@ export function Chip({ children, selected, onPress, size = 'md', disabled, testI
 
 - Token `useTokens()` ile okunur: `t.space.md`, `t.type.body`, `t.motion.open`. Adlar deve yazımıdır: `answer-option` → `answerOption`, `not-yet` → `notYet`, `2xl` olduğu gibi. Sabit stil `StyleSheet.create`, token'lı stil satır içi ya da `createStyles`.
 - **Yazı rengi miras alınmaz:** kap `InkContext` verir, yazı `useInk()` okur.
-- **Yan yana dizide** kök öğe `useRowItem()` alır, yoksa yazı alt satıra inmez ve taşar.
+- **Başlık fontuyla yazılan yazı** stilini `useDisplayType(t.type.card.narrow)` ile alır, yoksa iPhone üstünü keser. React Native'in `enableIOSCompressedTextFrameAdjustment` ayarı aynı işi yapar ve kapalı gelir; bir sürümde açılırsa bu pay kaldırılır.
+- **Dizinin içinde** kök öğe `useRowItem()` alır: yan yana dizide daralır, hizalı dizide kabını aşmaz. Yazısı kadar duran parça (çip, etiket, bağlantı) `useFitItem()`, yazılan kutu ve kaydırıcı `useWideItem()` alır. `fit-content` telefonda çalışmaz.
+- **Kendi sınırı olan parça** `useUpTo(sınır)` alır. `width: '100%'` ile sayı olan `maxWidth` birlikte yazılmaz: iç içe dizide parça ekrandan taşar.
+- **Satırda kalan yeri alan yazı** `restOfRow` alır, `flex: 1` almaz: hizalı kapta harfler alt alta iner. Sarılan satırda büyüyen yazıya `flexShrink: 0, maxWidth: '100%'` yazılır, yoksa satır bölünmez.
 - **Kap kırılımı** `useAtLeast('md')`. Kendi kabını ölçen bileşen `useContainer()` ve `ContainerScope` kullanır.
 - **Roller:** `role`, `aria-label`, `aria-selected`, `aria-checked`, `aria-expanded`, `aria-disabled`, `aria-busy`, `accessibilityHint`. Duyuru `announce(text)`, imleç taşıma `moveFocus(ref.current)`.
 - **Dokunma alanı** `hitSlop`: `PressBox touch={{ width, height }}` kendisi hesaplar.
 - **Hareket** Reanimated'in CSS motorunda, web'dekiyle aynı token'larla: durum değişince `transition(t.motion.state, 'opacity')`, ekrana girince `animate([rise(t.offset.enter), t.motion.open], [fade, t.motion.fade])`. Anahtar kareyi `fromTokens` içinde ya da modül düzeyinde kur; her çizimde yeni nesne hareketi baştan başlatır. `useSharedValue` yalnızca parmağı izleyen harekette. `setState` ile kare kare hareket yok.
 - **Parmakla sürükleme** `react-native-gesture-handler` ile. Her sürüklemenin buton karşılığı bulunur.
 - Kapsamda renk değişecekse `overrideColors(t, { 'text.soft': … })` ve `TokensContext`.
-- Pencere açan bileşen `Modal` kullanır. `Modal` ayrı bir köktür: içine `InterruptArea` koy, bağlamlar kendiliğinden geçer.
+- **Yalnızca native'de olan parçalar:** `useSlide` ve `Slide` (kayan zemin), `SectionBody` (açılan bölüm), `useScreenReader()` (okuyucu açık mı), `Notice hug` (içeriği kadar geniş), `RowContext` (`true` yan yana, `'aligned'` hizalı, `'cell'` eşit pay, `'fill'` satırı doldurur), `FieldShell hug` (alan yazısı kadar durur).
+- `GestureHandlerRootView` `ref` almaz: dışına `View` konur.
+- Uygulamanın kökünde `SafeAreaProvider` bulunur ve fontlar yüklenmeden hiçbir şey çizilmez. Yazı ölçen bileşenler yanlış ölçer.
+- Alt parçalar (`NavigationBar`, `ActionBar`, `FeedbackBar`) güvenli alan payını kendileri bırakır. Kendi kayan kutusu olan ekran `useScroller()` kullanır.
+- **Kaydırma komutu** (`scrollTo`, `scrollToOffset`) boy ölçülünce verilir: `onLayout` ya da `onContentSizeChange`. Android, çizimle aynı anda verilen komutu içerik gelmeden çalıştırır ve komut boşa gider. Kaydırma çubuğu `useEdges` içindeki `scrolls` ile açılır.
+- Ses ve video bağdaştırıcısı prop ile değil `TofyProvider` ile gelir: `createAudio`, `createVideo`.
+- Pencere açan bileşen `Modal` kullanır. `Modal` ayrı bir köktür: içine `InterruptArea` koy, bağlamlar kendiliğinden geçer. Güvenli pay `useWindowInsets()` ile okunur; ekranın içindeki `SafeAreaInsetsContext` payı sıfır gösterir.
 - React Native Web görünümü bir önizlemedir. Native'de olmayan bir şeyi (örneğin `onMouseEnter`, CSS sınıfı) kullanma.
+- **Telefonda dene:** `pnpm --filter @tofygo/mobile android` ya da `ios` hikâyeleri kendi emülatöründe açar (Android Studio ya da Xcode ister). `Native kanıt` iş akışı hepsini Android emülatöründe ve iPhone simülatöründe çizer; görüntüler `native-goruntuler` dalındadır, özeti `sonuc.json`.
 
 ## Token dosyası
 
@@ -191,11 +230,12 @@ Ağır kalkar, hızlı basar, iz bırakır.
 
 - Yalnızca `transform` ve `opacity` canlanır. Yükseklik, genişlik, renk ve `clip-path` canlanmaz.
 - `settle` eğrisi yalnızca konum, dönme ve boyutta; `opacity` ile kullanılmaz.
-- Giren parça iki animasyonu birlikte alır: `animation: tg-rise var(--tg-motion-open) both, tg-fade var(--tg-motion-fade) both`. Azaltılmış harekette ilki 0 ms olur, 150 ms'lik belirme kalır.
+- Giren parça iki animasyonu birlikte alır: `animation: tg-rise var(--tg-motion-open), tg-fade var(--tg-motion-fade)`. Azaltılmış harekette ilki 0 ms olur, 150 ms'lik belirme kalır. `both` yazma: hareket bitmiş sayılmaz, testler ve denetim beklemede kalır. Gecikmeli hareket `backwards`, zincirin sonraki halkaları `forwards` alır.
+- Anahtar karenin içindeki eğri `tg(ease.press)` diye yazılır. Chromium orada `var()` okumaz.
 - Çıkışı da düşün: `usePresence(isOpen, exitDuration)` parçayı kapanışı bitene kadar sayfada tutar.
 - Hareket dokunmayı bekletmez. Uzun süren hareket `useInterrupt` ile son hâline geçer.
 - Titreme, zıplayarak dikkat çekme, sonsuz döngü (Tofy'nin nefesi ve yükleme dışında), kırmızı parlama ve her doğruda konfeti yok.
-- Yetişkin ekranında eğim 0'dır, bunu `tilt.*` token'ları yapar. Bileşen kitleyi sormaz.
+- Yetişkin ekranında işaretler eğik gelmez, bunu `tilt.mark` yapar; bileşen kitleyi sormaz. Damga her yerde eğiktir: eğim onun kendi biçimidir.
 
 ## Ses ve titreşim
 
@@ -228,7 +268,7 @@ TofyGo bir yolculuktur: büyük tek renkli yüzeyler, köşeden taşan dev pati 
 
 ## Metin
 
-- Sabit metin bileşene yazılmaz: `useMessages().X`. Eksik metin varsa istek olarak yaz.
+- Sabit metin bileşene yazılmaz: `useMessages(XTexts)`. Eksik metin varsa istek olarak yaz.
 - Çocuk ekranı İngilizcedir. Cümle en çok 8 kelime, ekranda en fazla bir ünlem. "wrong", "lost", "fail", "hurry", "perfect" ve benzeri yok.
 - Örnek veri açıkça örnektir ve gerçek kişi, okul ya da şirket adı taşımaz: "Deniz", "Class 4B", "name@example.com". Hikâyede sahte istatistik, yorum ve başarı oranı yok.
 
@@ -256,7 +296,7 @@ export const Overview: Story = { render: () => <Stack gap="lg">…</Stack> };
 - Aynı dosya iki platformda da çizilir. `div`, `className`, `style` ve HTML öğesi yok; düzen `Stack`, `Card`, `Surface`, `Text` ile kurulur.
 - `id` kebab ad, `title` `Bileşenler/<matristeki grup>/<Ad>`.
 - İlk hikâye en sade hâlidir. Her anlamlı durum kendi hikâyesi olur. `Overview` bütün görünüm, boy ve durumları tek ekranda gösterir.
-- Yalnızca yetişkin bileşeninde `parameters: { audience: 'adult' }`. Kenardan kenara duran bileşende `parameters: { bleed: true }`.
+- Yalnızca yetişkin bileşeninde `parameters: { audience: 'adult' }`. Kenardan kenara duran bileşende `parameters: { bleed: true }`. Kabını doldurmayan küçük bileşende `parameters: { center: true }`: belge sahnesinde ve kural çizimlerinde ortada durur. Öbürleri sahneyi doldurur.
 - Açık katman (Dialog, menü) hikâyesinde açık hâli de gösterilir.
 - Denetçinin bir kuralı bu hikâyede geçersizse nedeni yazılır: `parameters: { audit: { ignore: ['target'], why: '…' } }`. Kolay yol diye kullanılmaz.
 
@@ -264,10 +304,20 @@ export const Overview: Story = { render: () => <Stack gap="lg">…</Stack> };
 
 `X.doc.ts` yalnızca veridir ve Türkçedir. Aynı veri Storybook sayfasını, kitabı ve yapay zekâ araçlarını besler. Biçimi `apps/docs/src/doc.ts` içinde, tam örneği `Button.doc.ts`.
 
+`node scripts/check.ts X --only docs` şunları arar:
+
+- **Davranış** bölümünde dört konu şarttır: "Dar kap", "Uzun metin", "Boş hâl", "Hata hâli". Bileşende yoksa nedeni yazılır: "Yoktur: …".
+- **Boy tablosu** token'lardan kurulur. Boyu token'a bağlı yeni bileşen `apps/docs/src/doc/sizes.ts` içindeki sütunlarla eşleşir.
+- **Hâl sırası** (duran, üzerinde, basılı, odaklı, kapalı, bekleyen) bileşenin kendi stilinden çizilir. Basılan ya da yazılan yeni bileşen `apps/docs/src/doc/states.ts` listesine eklenir.
+- **Hareket anının** her token'ı vardır; belgedeki kod o token'lardan kurulur.
+
 - Hiç kod bilmeyen bir ürün yöneticisi de anlasın: kısa cümle (en çok 22 kelime), düz kelime. Önce ne olduğu, sonra nedeni.
 - "Ne zaman kullanılmaz" satırı yerine ne kullanılacağını söyler.
 - **Doğru ve yanlış** en az üç çift. Gerçek hata olur, karikatür olmaz: bu sistemi kullanan birinin gerçekten yapacağı yanlış. `why` nedenini anlatır, kuralı tekrar etmez.
 - `says` ekran okuyucunun söylediği cümledir: "Continue, button".
+- Kuralın farkı yalnızca geniş kapta görünüyorsa (tablo sütunları, sayfa yolu) `rules` satırına `wide: true` yazılır. İki çizim alt alta, geniş durur.
+- Doğru ile yanlış çizim gözle ayrılmalıdır. Fark yalnızca erişilebilir addaysa altına duyulan cümle yazılır: `Heard: Report day, December 2026`.
+- Kural bir yetişkin ekranını anlatıyorsa `rules` satırına `audience: 'adult'` yazılır. Çizim o kitlenin boyları ve renkleriyle gösterilir; çocuk görünümünde yetişkin içeriği kalmaz.
 - `X.rules.tsx` her kuralı gerçek bileşenlerle çizer. Çizim küçüktür (en çok 320 px genişlik), yalnızca o farkı gösterir.
 - `X.example.tsx` gerçek bir kullanımdır: durum yönetimiyle birlikte, kopyalanınca çalışır. `@tofygo/ui` içe aktarması belgede web ve native paket adına çevrilir. HTML öğesi içermez.
 
@@ -299,8 +349,25 @@ Test bir kuralı anlatır ve adı Türkçe bir cümledir: "ilk yanlışta doğru
 - [ ] Belge kendi başına anlaşılıyor
 - [ ] İki platformda prop adları ve davranış aynı; ayrılan yer belgede yazıyor
 
+## Ekran kurarken
+
+Altı örnek `apps/docs/src/screens/` içindedir. Hepsi tek dosyadır ve iki platformda çalışır.
+
+- Dış kap `SafeAreaScreen`. Yetişkinin geniş ekranında `width="wide"`.
+- Alttaki ana iş `footer` ile verilir: `ActionBar`, `FeedbackBar` ya da `NavigationBar`.
+- Sorudan soruya geçerken `useAnswerFlow({ questionId })` verilir, `key` gerekmez.
+- Lila ve renkli yüzeyde ikinci iş `quiet` butondur. Ana buton yine tektir.
+- Tofy'nin karesinde saydam pay vardır. `sm` Tofy'nin yanında `Stack gap="none"` kullanılır.
+- Dil seçeneğinde `lang` verilir. Ekran okuyucu her adı kendi diliyle okur.
+- Sürükle bırak her zaman butonla da yapılır.
+
 ## Daha önce yapılmış hatalar
 
+- Sekmenin kimliği gösterilen addan üretildi. Addaki boşluk `aria-controls`'u bozdu: kimlik sıra numarasıyla kurulur.
+- Küçük boyun dokunma alanı kayan bir kutuda kesildi. Pay kutunun kendi dolgusuna konur.
+- `useLocale()` metin vermez, dil verir. Metin `useMessages(XTexts)` ile gelir.
+- Aynı token adı iki türde kullanıldı (yazı ve renk), derleme durdu.
+- `toHaveTextContent('…')` metnin tamamını ister. Bir parça aranıyorsa `element().textContent` okunur.
 - Kapsamda anlamsal değişken ezildi ama bileşen token'ı değişmedi: aynı öğede `data-theme` yoktu.
 - Native'de `flexBasis: 0` alt alta dizide parçayı sıfır yüksekliğe indirdi, kartlar üst üste bindi.
 - Native'de her çizimde yeni anahtar kare nesnesi kuruldu, hareket her çizimde baştan başladı.
@@ -308,3 +375,9 @@ Test bir kuralı anlatır ve adı Türkçe bir cümledir: "ilk yanlışta doğru
 - Yükleme yazısı butona sığmadı: yeri baştan ayrılmamıştı.
 - Odak halkası dokunuşta da göründü: `:focus` yerine `:focus-visible`.
 - Test yalnızca bileşenin çizildiğini sınadı ve bozuk klavye davranışı geçti.
+- Native `animate()` gidip gelen hareketi bilmez: `alternate` yerine `'0%'`, `'50%'`, `'100%'` kareleri yazılır.
+- Native'de ham bir `paddingHorizontal: 2` denetimden döndü: ölçü her zaman token'dan gelir.
+- axe, belirme bitmeden koştu ve yarı saydam yazıda kontrast hatası verdi. Test önce hareketin bitmesini bekler.
+- Gizli yazı komşusuyla birleşip okundu ("lettersdone"). Gizli parçanın başına ve sonuna noktalama konur.
+- `react-aria/private/live-announcer/LiveAnnouncer` özel bir yoldur. React Aria yükseltilince önce bu satır denenir.
+- jest'te `getByRole` yalnızca `accessible` öğeyi bulur; grup için `getByLabelText`, açık katmanın içi için `includeHiddenElements: true` gerekir.

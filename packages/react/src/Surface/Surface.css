@@ -6,6 +6,7 @@
   flex-direction: column;
   container: tg / inline-size;
   contain-intrinsic-inline-size: var(--tg-size-content-narrow);
+  min-inline-size: 0;
   border-radius: var(--_radius);
   background-color: var(--_surface);
   --_radius: 0px;
@@ -33,6 +34,9 @@
   flex: 1 0 auto;
   min-inline-size: 0;
   padding: var(--_padding);
+  /* İçerideki ekran geçişi ayrıca bir ekran boyu istemez. */
+  --tg-screen-height: auto;
+  --tg-inset: calc(2 * var(--_padding));
 }
 
 /* Yoğun zeminde ikinci yazı tonu ve ince kenar okunmaz: ikisi de ana metnin rengine geçer. */
@@ -42,6 +46,8 @@
   --tg-icon-soft: var(--tg-text-default);
   --tg-icon-primary: var(--tg-text-default);
   --tg-border-control: var(--tg-text-default);
+  --tg-logo-tofy: var(--tg-text-default);
+  --tg-logo-go: var(--tg-text-default);
 }
 
 /* Dolu yüzeyde içerik bütün yüksekliği kullanır: ana buton altta kalabilir. */
@@ -139,4 +145,16 @@
 .tg-surface:where([data-tone='street-light']) {
   --_surface: var(--tg-tone-street-light-surface);
   --_paw: var(--tg-tone-street-light-paw);
+}
+
+/* Aynı tonun içindeki yüzey: dıştakinin zemini ve izi görünür. */
+.tg-surface:where([data-plain]) {
+  --_surface: transparent;
+}
+
+/* Zorunlu renkte zemin sistemindir. Dev iz yazının arkasında açık renkli bir leke olarak kalırdı. */
+@media (forced-colors: active) {
+  .tg-surface__paw {
+    display: none;
+  }
 }

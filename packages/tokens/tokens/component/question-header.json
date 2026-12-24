@@ -1,0 +1,14 @@
+{
+  "$description": "QuestionHeader: soru cümlesi ve dinle butonu",
+  "question-header": {
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Dinle butonu ile cümlenin arası"
+    },
+    "type": {
+      "$type": "typography",
+      "$value": "{type.question}"
+    }
+  }
+}

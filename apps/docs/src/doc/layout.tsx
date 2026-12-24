@@ -1,7 +1,11 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { SurfaceTone } from '@tofygo/core';
-import { Surface } from '@tofygo/react';
+import { ChevronDownIcon } from '@tofygo/icons';
+import { Icon, Surface } from '@tofygo/react';
 import { plainCode } from './tables.tsx';
+
+/** Uzun bileşen adı dar ekranda büyük harften önce bölünür: KeyboardAware / Form. */
+const breakable = (title: string) => title.split(/(?<=[a-z])(?=[A-Z])/).flatMap((part, index) => (index === 0 ? [part] : [<wbr key={part} />, part]));
 
 /** Sayfanın büyük renkli başı: tek ton, köşeden taşan dev pati, kalın başlık. */
 export function Hero({ tone, group, title, children, aside }: { tone: SurfaceTone; group?: string | undefined; title: string; children?: ReactNode; aside?: ReactNode }) {
@@ -10,7 +14,7 @@ export function Hero({ tone, group, title, children, aside }: { tone: SurfaceTon
       <header className="doc-hero__in">
         <div className="doc-hero__text">
           {group && <p className="doc-hero__group">{group}</p>}
-          <h1 className="doc-h1">{title}</h1>
+          <h1 className="doc-h1">{breakable(title)}</h1>
           <div className="doc-hero__lead">{children}</div>
         </div>
         {aside}
@@ -23,43 +27,64 @@ export interface SectionProps {
   id: string;
   title: string;
   lead?: ReactNode;
+  /** İçerik kendi kartını taşımıyorsa beyaz bir kâğıda konur. İlk bölüm kapağın üstüne bindiği için gerekir. */
+  panel?: boolean;
   children: ReactNode;
 }
 
-export function Section({ id, title, lead, children }: SectionProps) {
+export function Section({ id, title, lead, panel, children }: SectionProps) {
   return (
     <section className="doc-section" id={id} aria-labelledby={`${id}-title`}>
       <h2 className="doc-h2" id={`${id}-title`} tabIndex={-1}>
         {title}
       </h2>
       {lead && <p className="doc-lead">{typeof lead === 'string' ? plainCode(lead) : lead}</p>}
-      {children}
+      {panel ? <div className="doc-panel">{children}</div> : children}
     </section>
   );
 }
 
-/** Sayfanın içindekiler listesi. Okunan bölüm işaretlenir. */
+/** Sayfanın içindekiler listesi. Okunan bölüm işaretlenir. Geniş ekranda yan sütun, darda başlığın altına yapışan açılır tek satırdır. */
 export function Contents() {
   const box = useRef<HTMLElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
   const [items, setItems] = useState<{ id: string; title: string }[]>([]);
   const [current, setCurrent] = useState('');
+  const [open, setOpen] = useState(false);
   useEffect(() => {
     const sections = [...(box.current?.closest('.doc-page')?.querySelectorAll<HTMLElement>('.doc-section') ?? [])];
     setItems(sections.map((section) => ({ id: section.id, title: section.querySelector('.doc-h2')?.textContent ?? '' })));
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const seen = entries.find((entry) => entry.isIntersecting);
-        if (seen) setCurrent(seen.target.id);
-      },
-      { rootMargin: '-10% 0px -75% 0px' },
-    );
+    // Okunan bölüm, başı ekranın üst çeyreğine girmiş son bölümdür; sayfa başında ilk bölüm.
+    const observer = new IntersectionObserver(() => setCurrent((sections.filter((section) => section.getBoundingClientRect().top < window.innerHeight / 4).at(-1) ?? sections[0])?.id ?? ''), { rootMargin: '0px 0px -75% 0px' });
     for (const section of sections) observer.observe(section);
     return () => observer.disconnect();
   }, []);
+  useEffect(() => {
+    if (!open) return;
+    const close = (event: Event) => {
+      if (!box.current?.contains(event.target as Node)) setOpen(false);
+    };
+    document.addEventListener('pointerdown', close);
+    return () => document.removeEventListener('pointerdown', close);
+  }, [open]);
   return (
-    <nav className="doc-contents" aria-label="Bu sayfada" ref={box}>
+    <nav
+      className="doc-contents"
+      aria-label="Bu sayfada"
+      ref={box}
+      onKeyDown={(event) => {
+        if (event.key !== 'Escape' || !open) return;
+        setOpen(false);
+        toggle.current?.focus();
+      }}
+    >
       <p className="doc-contents__title">Bu sayfada</p>
-      <ul>
+      <button type="button" className="doc-contents__toggle" ref={toggle} aria-expanded={open} aria-controls="doc-contents-list" onClick={() => setOpen(!open)}>
+        <span className="doc-contents__label">Bu sayfada</span>
+        <span className="doc-contents__now">{items.find(({ id }) => id === current)?.title}</span>
+        <Icon icon={ChevronDownIcon} tone="inherit" />
+      </button>
+      <ul id="doc-contents-list" data-open={open || undefined}>
         {items.map(({ id, title }) => (
           <li key={id}>
             <button
@@ -67,6 +92,7 @@ export function Contents() {
               className="doc-contents__link"
               aria-current={current === id || undefined}
               onClick={() => {
+                setOpen(false);
                 document.getElementById(id)?.scrollIntoView();
                 document.getElementById(`${id}-title`)?.focus({ preventScroll: true });
               }}
@@ -86,8 +112,8 @@ export function Page({ hero, children }: { hero: ReactNode; children: ReactNode 
     <article className="doc-page">
       {hero}
       <div className="doc-body">
-        <div className="doc-main">{children}</div>
         <Contents />
+        <div className="doc-main">{children}</div>
       </div>
     </article>
   );

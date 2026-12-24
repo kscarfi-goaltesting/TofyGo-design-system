@@ -1,0 +1,330 @@
+---
+description: "Hikâye gibi uzun bir sesi çalar ve yazılı hâlini gösterir."
+icon: table
+tone: sun
+keywords:
+  - "AudioPlayer"
+  - "Veri ve içerik"
+  - "Çocuk"
+  - "Yetişkin"
+uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
+---
+
+# AudioPlayer
+
+| Grup | Platform | Kitle |
+| --- | --- | --- |
+| [Veri ve içerik](grup-veri-ve-icerik.md) | React ve React Native | Çocuk ve Yetişkin |
+
+## Canlı örnek
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/iframe.html?id=audio-player--default&viewMode=story&example=1" %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/native/iframe.html?id=audio-player--default&viewMode=story&example=1" %}
+
+{% endtab %}
+
+{% endtabs %}
+
+[Storybook'ta 5 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/audio-player--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+
+## Ne zaman kullanılır
+
+{% columns %}
+{% column width="50%" %}
+
+### Kullanın
+
+- Çocuk bir hikâye ya da uzun bir metin dinleyecekse.
+- Ses on saniyeden uzunsa ve geri alınması gerekecekse.
+- Ebeveyn bir ders kaydını dinleyecekse.
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+### Başkasını seçin
+
+- Tek bir kelime ya da cümle çalınacaksa: [AudioButton](audio-button.md)
+- Görüntü de varsa: [VideoPlayer](video-player.md)
+- Yalnızca ne kadar kaldığı gösterilecekse: [ProgressBar](progress-bar.md)
+
+{% endcolumn %}
+{% endcolumns %}
+
+## Yap ve yapma
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/audio-player/long-only-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/audio-player/long-only-yap.webp" alt="Yap: Tek kelimede yalnızca dinle butonu."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Tek kelimede yalnızca dinle butonu.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/audio-player/long-only-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/audio-player/long-only-yapma.webp" alt="Yapma: Tek kelime için koca bir çalıcı."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Tek kelime için koca bir çalıcı.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Bir saniyelik sesin geri alınacak yeri yoktur. Çocuk dört butonun arasında kelimeyi arar.
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/audio-player/full-text-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/audio-player/full-text-yap.webp" alt="Yap: Metin sesin tamamı."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Metin sesin tamamı.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/audio-player/full-text-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/audio-player/full-text-yapma.webp" alt="Yapma: Metin yalnızca bir özet."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Metin yalnızca bir özet.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Duymayan çocuk hikâyeyi buradan okur. Özet ona hikâyenin yarısını verir.
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/audio-player/plain-title-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/audio-player/plain-title-yap.webp" alt="Yap: Başlık hikâyenin adı."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Başlık hikâyenin adı.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/audio-player/plain-title-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/audio-player/plain-title-yapma.webp" alt="Yapma: Başlık dosyanın adı."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Başlık dosyanın adı.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Çocuk dosya adından ne dinleyeceğini anlamaz.
+
+## Parçaları
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/audio-player/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/audio-player/parcalar.webp" alt="AudioPlayer bileşeninin numaralı parçaları: 1 Başlık, 2 Çubuk, 3 Oynat, 4 On saniye, 5 Hız ve metin"></picture></figure>
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+1. **Başlık.** Neyin dinlendiği.
+2. **Çubuk.** Sürüklenir ya da dokunulur. Ses parmak kalkınca oraya gider.
+3. **Oynat.** 64 ya da 80 px. Çalarken durdurur, bitince baştan başlatır.
+4. **On saniye.** Sürüklemenin buton karşılığı.
+5. **Hız ve metin.** Hız sırayla değişir. Metin aynı yerde açılır.
+
+{% endcolumn %}
+{% endcolumns %}
+
+## Davranış
+
+| Durum | Ne olur |
+| --- | --- |
+| **Başlangıç** | Kendiliğinden başlamaz. Ses ilk dokunuşta istenir, önceden indirilmez. |
+| **Süre bilinmeden** | Çubuk ve ileri butonu kapalıdır. Ses gelince açılır. |
+| **Başka bir ses başlayınca** | Hikâye durur, yeri kaybolmaz. |
+| **Ses gelmezse** | Ne olduğu yazar. Oynat butonu yeniden dener, metin yine okunur. |
+| **Genişlik** | `md` en çok 480, `lg` en çok 640 px olur. Dar kapta alt butonlar alt satıra iner. |
+| **Native** | Sesi çalan parçayı uygulama `TofyProvider` ile verir. Sürükleme için uygulamanın kökünde Gesture Handler bulunur. |
+
+## Hareket
+
+| Ne zaman | Ne olur | Token'lar |
+| --- | --- | --- |
+| **Oynat ve durdur** | Yeni ikon küçükten gelip yerine oturur. | `motion.check` `motion.fade` |
+| **Çubuğu tutunca** | Topuz biraz büyür, bırakınca döner. | `motion.press-out` |
+| **Metin açılınca** | Metin alttan gelir, ok döner. Kapanınca yalnızca silinir. | `motion.open` `motion.fade` `motion.toggle` |
+
+## Metin
+
+- Başlık hikâyenin adıdır, en çok iki satır.
+- `transcript` söylenen her şeydir. Konuşan değişince yeni satıra geçilir.
+
+| Kime | Yazın | Yazmayın |
+| --- | --- | --- |
+| Çocuk | *The little seal* | *audio_final_2.mp3* |
+| Yetişkin | *Lesson recording, Class 4B* | *Click play to start* |
+
+## Erişilebilirlik
+
+**Ekran okuyucu şöyle okur:**
+
+> The little seal, group
+>
+> Position, slider, 0:12 of 1:45
+>
+> Play, button
+>
+> Back 10 seconds, button
+>
+> Speed, 1×, button
+>
+> Show the words, button, collapsed
+
+| Tuş | Ne yapar |
+| --- | --- |
+| <kbd>Tab</kbd> | Çubuk, geri, oynat, ileri, hız ve metin sırasıyla gezer. |
+| <kbd>Ok tuşları</kbd> | Çubuktayken 5 saniye geri ya da ileri gider. |
+| <kbd>Home ve End</kbd> | Başa ya da sona gider. |
+| <kbd>Enter ya da Boşluk</kbd> | Üstünde durulan butona basar. |
+
+- Yer her saniye duyurulmaz, okuyucu sesin üstüne konuşmaz.
+- Native'de çubuk parmakla yukarı ya da aşağı kaydırılınca 5 saniye atlar.
+
+## Kod
+
+Olduğu gibi çalışır. Her derlemede denenir.
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="AudioPlayerExample.tsx" %}
+```tsx
+import { useState } from 'react';
+import { AudioPlayer, Button, Stack } from '@tofygo/react';
+
+const words = 'Deniz has a small blue boat. Every morning she sails to the island.';
+
+export default function Example({ onNext }: { onNext?: () => void }) {
+  const [heard, setHeard] = useState(false);
+  return (
+    <Stack gap="md" align="stretch">
+      <AudioPlayer title="The little seal" source="/stories/the-little-seal.mp3" transcript={words} onEnd={() => setHeard(true)} />
+      <Button onPress={onNext} variant={heard ? 'primary' : 'secondary'}>
+        {heard ? 'Continue' : 'Skip the story'}
+      </Button>
+    </Stack>
+  );
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="AudioPlayerExample.tsx" %}
+```tsx
+import { useState } from 'react';
+import { AudioPlayer, Button, Stack } from '@tofygo/react-native';
+
+const words = 'Deniz has a small blue boat. Every morning she sails to the island.';
+
+export default function Example({ onNext }: { onNext?: () => void }) {
+  const [heard, setHeard] = useState(false);
+  return (
+    <Stack gap="md" align="stretch">
+      <AudioPlayer title="The little seal" source="/stories/the-little-seal.mp3" transcript={words} onEnd={() => setHeard(true)} />
+      <Button onPress={onNext} variant={heard ? 'primary' : 'secondary'}>
+        {heard ? 'Continue' : 'Skip the story'}
+      </Button>
+    </Stack>
+  );
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
+
+## Prop'lar
+
+| Prop | Tip | Varsayılan | Ne yapar |
+| --- | --- | --- | --- |
+| `title` (zorunlu) | `string` |  | Dinlenenin adı. |
+| `source` (zorunlu) | `AudioSource` |  | Ses dosyasının yeri. |
+| `transcript` (zorunlu) | `string` |  | Sesin yazılı hâli. Ekranda açılıp okunur; duymayan çocuk için zorunludur. |
+| `speeds` | `readonly number[]` | `audioRates` | Seçilebilen hızlar. |
+| `onEnd` | `() => void` |  | Sonuna gelince çalışır. |
+| `size` | `'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
+
+<details>
+
+<summary>Bütün bileşenlerde bulunan prop'lar</summary>
+
+| Prop | Tip | Varsayılan | Ne yapar |
+| --- | --- | --- | --- |
+| `testID` | `string` |  | Testte bileşeni bulmak için ad. Web'de `data-testid` olur. |
+| `className` | `string` |  | Ek sınıf. Bileşenin dışını düzenler: yer, genişlik. İçini değiştirmek için token kullanılır. Yalnızca React. |
+| `id` | `string` |  | Kök öğenin kimliği. Yalnızca React. |
+| `ref` | `Ref<HTMLDivElement>` |  | Kök öğeye ulaşır: odak vermek, ölçmek. Yalnızca React. |
+| `style` | `StyleProp<ViewStyle>` |  | Dış kutunun yeri ve boyu: `flex`, `margin`, `alignSelf`. Renk ve köşe token'dan gelir, burada değiştirilmez. Yalnızca React Native. |
+| `ref` | `Ref<HostInstance>` |  | Kök öğeye ulaşır: odak vermek, ölçmek. Yalnızca React Native. |
+
+</details>
+
+## Token'lar
+
+Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `packages/tokens/tokens/component`.
+
+<details>
+
+<summary>AudioPlayer okur: 17 bileşen token'ı</summary>
+
+| Token | Değer | Bağlı olduğu |
+| --- | --- | --- |
+| `audio-player.chip.fill` | açık `#ffffff`, koyu `#2f1d52` | `surface.default` |
+| `audio-player.chip.gap` | 8 px | `space.xs` |
+| `audio-player.chip.height` | 48 px | `size.control.md` |
+| `audio-player.chip.padding` | 16 px |  |
+| `audio-player.chip.pressed` | açık `#e3ddfc`, koyu `#5b4386` | `fill.neutral.pressed` |
+| `audio-player.chip.radius` | 16 px | `radius.control.md` |
+| `audio-player.chip.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
+| `audio-player.chip.type` | Atkinson Hyperlegible Next 700, 16/1.2 | `type.control.sm` |
+| `audio-player.gap` | 16 px | `space.sm` |
+| `audio-player.max-width.lg` | 640 px |  |
+| `audio-player.max-width.md` | 480 px |  |
+| `audio-player.message` | Atkinson Hyperlegible Next 700, 18/1.5 | `type.body-strong` |
+| `audio-player.words.fill` | açık `#ffffff`, koyu `#2f1d52` | `surface.default` |
+| `audio-player.words.padding` | 24 px | `space.md` |
+| `audio-player.words.radius` | 16 px | `radius.inner` |
+| `audio-player.words.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
+| `audio-player.words.type` | Atkinson Hyperlegible Next 400, 18/1.5 | `type.body` |
+
+</details>
+
+Doğrudan okuduğu anlamsal değerler: `line-width.control` `motion.fade` `motion.open` `motion.toggle`
+
+## Yakın bileşenler
+
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>AudioButton</strong></td><td>Bir kelimeyi ya da cümleyi çalan büyük buton.</td><td><a href="audio-button.md">audio-button.md</a></td><td></td></tr><tr><td><strong>VideoPlayer</strong></td><td>Kısa bir anlatım videosunu altyazısıyla oynatır.</td><td><a href="video-player.md">video-player.md</a></td><td></td></tr><tr><td><strong>ProgressBar</strong></td><td>Süren bir işin ne kadarının bittiğini çubuk ve sayıyla gösterir.</td><td><a href="progress-bar.md">progress-bar.md</a></td><td></td></tr><tr><td><strong>Waveform</strong></td><td>Sesin sürdüğünü gösteren çubuklar.</td><td><a href="waveform.md">waveform.md</a></td><td></td></tr></tbody></table>

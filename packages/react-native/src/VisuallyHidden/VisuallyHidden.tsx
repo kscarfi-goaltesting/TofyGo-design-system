@@ -6,7 +6,7 @@ import type { NativeProps } from '../internal/native-props.ts';
 export interface VisuallyHiddenProps extends CoreVisuallyHiddenProps, NativeProps {}
 
 export function VisuallyHidden({ children, live = 'off', testID, style, ref }: VisuallyHiddenProps) {
-  const parts = Children.toArray(children);
+  const parts = Children.toArray(children).filter((part) => part !== '');
   const words = parts.filter((part) => typeof part === 'string' || typeof part === 'number').join('');
   const shown = useRef(false);
 

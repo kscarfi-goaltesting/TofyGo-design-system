@@ -20,7 +20,7 @@ export default {
   rules: [
     { id: 'one-primary', do: 'Ekranda tek ana buton var.', dont: 'İki ana buton yan yana duruyor.', why: 'Çocuk nereye basacağını iki saniyede görmeli. İki dolu mor buton onu seçim yapmaya zorlar.' },
     { id: 'verb-first', do: 'Yazı ne olacağını söylüyor.', dont: 'Yazı yalnızca onay veriyor.', why: '"Yes" ya da "OK" tek başına okununca anlamsızdır. Ekran okuyucu butonu çevresinden ayrı okur.' },
-    { id: 'keep-enabled', do: 'Buton açık, eksik olan alanın altında yazıyor.', dont: 'Buton kapalı, nedeni yazmıyor.', why: 'Kapalı buton neyin beklendiğini söylemez. Çocuk ekranın bozulduğunu sanır.' },
+    { id: 'keep-enabled', audience: 'adult', do: 'Buton açık, eksik olan alanın altında yazıyor.', dont: 'Buton kapalı, nedeni yazmıyor.', why: 'Kapalı buton neyin beklendiğini söylemez. Çocuk ekranın bozulduğunu sanır.' },
     { id: 'accent-on-dark', do: 'Sarı buton koyu yüzeyde.', dont: 'Sarı buton açık yüzeyde.', why: 'Street Light gece ışığıdır. Açık zeminde hem kaybolur hem ana butonla yarışır.' },
   ],
   behavior: [
@@ -28,7 +28,9 @@ export default {
     { topic: 'Uzun metin', text: 'Yazı ikinci satıra iner, kesilmez. Buton yüksekliği birlikte uzar.' },
     { topic: 'İş sürerken', text: 'Yazının yerine dört parmak gelir. Genişlik değişmez, ikinci dokunuş sayılmaz, odak kaybolmaz.' },
     { topic: 'Kapalıyken', text: 'Yazı okunur kalır. Klavyeyle gelinir ama basılmaz.' },
-    { topic: 'Boy', text: 'Verilmezse kitle belirler: çocukta 56 px, yetişkinde 48 px. Dokunma alanı her boyda en az 48 px.' },
+    { topic: 'Boy', text: 'Verilmezse kitle belirler: çocukta 56 px, yetişkinde 48 px. Dokunma alanı her boyda en az 48 px. `xs` ve `critical` çocuk ekranında geliştiriciyi uyarır.' },
+    { topic: 'Boş hâl', text: 'Yoktur: yazısız buton olmaz. Yalnızca ikon görünecekse `IconButton` kullanılır.' },
+    { topic: 'Hata hâli', text: 'Buton hatayı göstermez, iş yarıda kalınca yeniden basılır hâle döner. Nedenini `Alert` ya da `Toast` söyler.' },
   ],
   motion: {
     story: 'Primary',

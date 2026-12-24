@@ -47,6 +47,41 @@ describe('TofyStage', () => {
     expect(container.querySelectorAll('[data-playing]').length).toBe(1);
   });
 
+  it('önce hareketi oynar, sonra pozunda kalır', async () => {
+    const { container, getByRole } = await render(<TofyStage motion="high-five" pose="passport" size="xl" />);
+    const stage = container.querySelector('.tg-tofy-stage')!;
+    await expect.poll(() => stage.hasAttribute('data-playing')).toBe(true);
+    expect(stage.hasAttribute('data-posed')).toBe(false);
+    await expect.element(getByRole('img')).toHaveAccessibleName('Tofy holds out a purple passport.');
+    window.dispatchEvent(new PointerEvent('pointerdown'));
+    await expect.poll(() => stage.hasAttribute('data-posed')).toBe(true);
+    await expect.poll(() => container.querySelector('.tg-tofy-stage__pose svg')).not.toBeNull();
+    await expect.poll(() => stage.hasAttribute('data-playing')).toBe(false);
+  });
+
+  it('hareketsiz verilen poz ve azaltılmış hareket baştan durur', async () => {
+    const { container, update } = await render(<TofyStage pose="map" />, { motion: 'reduce' });
+    const posed = () => container.querySelector('.tg-tofy-stage')!.hasAttribute('data-posed');
+    expect(posed()).toBe(true);
+    await update(<TofyStage motion="hello" pose="map" />);
+    expect(posed()).toBe(true);
+  });
+
+  it('tam ekran boyu dar kaba sığar, kareyi kutuyla birlikte küçültür', async () => {
+    const { container } = await render(
+      <div style={{ width: 200 }}>
+        <TofyStage motion="hello" size="xl" paused />
+      </div>,
+    );
+    const stage = container.querySelector<HTMLElement>('.tg-tofy-stage')!;
+    expect(stage.offsetWidth).toBe(200);
+    expect(stage.parentElement!.scrollWidth).toBe(200);
+    // Karenin saydam payı kutunun dışındadır: kare kutudan geniş, oranı bozulmamış.
+    const frame = stage.querySelector('.tg-tofy-stage__still')!.getBoundingClientRect();
+    expect(frame.width).toBeGreaterThan(200);
+    expect(frame.width).toBeCloseTo(frame.height, 0);
+  });
+
   it('anlatımı vardır; süs olunca okuyucu atlar', async () => {
     const { container, getByRole, update } = await render(<TofyStage motion="rest" paused />);
     await expect.element(getByRole('img')).toHaveAccessibleName();
