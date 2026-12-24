@@ -28,10 +28,12 @@ function Budgets() {
     <ul className="doc-limits">
       {budgets.map(({ id, name, note }) => (
         <li key={id}>
-          <strong>{name}</strong>
-          <span className="doc-limits__value">
-            {kb(totals[id].kb)} <small>sınır {kb(totals[id].limit)}</small>
-          </span>
+          <p className="doc-limits__head">
+            <strong>{name}</strong>{' '}
+            <span className="doc-limits__value">
+              {kb(totals[id].kb)} <small>sınır {kb(totals[id].limit)}</small>
+            </span>
+          </p>
           <span className="doc-limits__room" style={{ inlineSize: `${(totals[id].limit / longest) * 100}%` }} aria-hidden="true">
             <i style={{ inlineSize: `${(totals[id].kb / totals[id].limit) * 100}%` }} />
           </span>

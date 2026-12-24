@@ -83,23 +83,38 @@ export function Contents() {
 /** Cevap çubuğu ya da kutlama kendi ekranında odağı alır. Belge açılırken almasın: klavyeyle gezen kişi sayfaya baştan başlar. */
 function useQuietStart() {
   useEffect(() => {
-    const quiet = () => {
-      const held = document.activeElement;
-      if (held instanceof HTMLElement && held.closest('.doc-live, iframe')) held.blur();
-    };
+    let timer: ReturnType<typeof setTimeout> | undefined;
     const stop = () => {
       clearTimeout(timer);
       window.removeEventListener('focusin', quiet);
       window.removeEventListener('blur', quiet);
     };
-    // Kullanıcı bir şeye dokununca ya da örnekler yerleşince biter.
-    const timer = setTimeout(stop, 3000);
-    quiet();
-    window.addEventListener('focusin', quiet);
-    window.addEventListener('blur', quiet);
-    window.addEventListener('pointerdown', stop, { once: true, capture: true });
-    window.addEventListener('keydown', stop, { once: true, capture: true });
-    return stop;
+    const quiet = () => {
+      const held = document.activeElement;
+      // Çerçevenin içine tıklayan kişiyi sayfa ancak `userActivation` ile anlar.
+      if (held instanceof HTMLIFrameElement && navigator.userActivation?.isActive) return stop();
+      if (held instanceof HTMLElement && held.closest('.doc-live, iframe')) held.blur();
+    };
+    // Örnekler yerleşince ya da kullanıcı bir şeye dokununca biter.
+    const start = () => {
+      stop();
+      window.addEventListener('focusin', quiet);
+      window.addEventListener('blur', quiet);
+      timer = setTimeout(stop, 3000);
+      quiet();
+    };
+    // Çerçevedeki örnek ekrana yaklaşınca, yani sonradan yüklenir.
+    const loaded = ({ target }: Event) => target instanceof HTMLIFrameElement && start();
+    start();
+    window.addEventListener('load', loaded, true);
+    window.addEventListener('pointerdown', stop, true);
+    window.addEventListener('keydown', stop, true);
+    return () => {
+      stop();
+      window.removeEventListener('load', loaded, true);
+      window.removeEventListener('pointerdown', stop, true);
+      window.removeEventListener('keydown', stop, true);
+    };
   }, []);
 }
 

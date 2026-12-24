@@ -1589,15 +1589,22 @@
 
 .doc-limits > li {
   display: grid;
-  grid-template-columns: minmax(min-content, 1fr) auto;
-  gap: calc(var(--tg-space-xs) / 2) var(--tg-space-sm);
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--tg-space-xs) / 2);
+}
+
+/* Ad ile sayı aynı satırdadır; büyük yazıda sığmayınca sayı alta iner. */
+.doc-limits__head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--tg-space-sm);
   align-items: baseline;
+  justify-content: space-between;
 }
 
 .doc-limits__value {
   font-variant-numeric: tabular-nums;
   font-weight: 700;
-  text-align: end;
 }
 
 .doc-limits small {
@@ -1607,7 +1614,6 @@
 
 .doc-limits__room {
   display: block;
-  grid-column: 1 / -1;
   block-size: var(--tg-size-icon-sm);
   overflow: clip;
   border-radius: var(--tg-radius-full);
@@ -1622,7 +1628,6 @@
 }
 
 .doc-limits__note {
-  grid-column: 1 / -1;
   color: var(--tg-text-soft);
   font: var(--tg-type-helper);
 }

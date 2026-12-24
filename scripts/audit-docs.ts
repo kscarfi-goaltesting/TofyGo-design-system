@@ -83,6 +83,8 @@ await Promise.all(
   Array.from({ length: Math.min(Number(options.jobs), pages.length) }, async () => {
     const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
     await context.addInitScript({ content: axeSource });
+    // Playwright'ın her `evaluate` çağrısı sayfada kullanıcı dokunuşu sayılır; belge odağı buna göre bırakır ya da korur.
+    await context.addInitScript(() => Object.defineProperty(Navigator.prototype, 'userActivation', { get: () => undefined }));
     for (let entry = queue.shift(); entry; entry = queue.shift()) {
       const page = await context.newPage();
       const add = (where: string, detail: string | null) => detail && problems.set(`${entry!.id}  ${detail}`, (problems.get(`${entry!.id}  ${detail}`) ?? new Set()).add(where));
