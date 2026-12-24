@@ -1,18 +1,18 @@
 import type { ComponentDoc } from '../../doc.ts';
 
 export default {
-  summary: 'iOS ve Android ekranının dış kabı: zemin rengi, güvenli alan payı ve kenar boşluğu.',
-  when: ['Her native ekranın en dışında bir kez.', 'Zemin çentiğin altına kadar uzanmalı, içerik uzanmamalıdır.', 'Altta sabit bir menü ya da ana buton duracaktır.'],
+  summary: 'Ekranın dış kabı: zemin rengi, güvenli alan payı, kenar boşluğu ve altta duran parça.',
+  when: ['Her ekranın en dışında bir kez. Aynı kod telefonda ve web’de çalışır.', 'Zemin çentiğin altına kadar uzanmalı, içerik uzanmamalıdır.', 'Altta sabit bir menü ya da ana buton duracaktır.'],
   whenNot: [
     { text: 'Ekranın içindeki renkli bölüm için', use: 'Surface' },
     { text: 'Tek bir kart için', use: 'Card' },
-    { text: 'Web’de. Orada kök düzen CSS ile kurulur ve bu bileşen yoktur' },
+    { text: 'Listenin yanında ayrıntı duran ekran için', use: 'SplitView' },
   ],
   anatomy: {
     story: 'Overview',
     parts: [
-      { name: 'İçerik', selector: '[role=heading]', text: 'Çentiğin altından başlar, kenardan 24 piksel içeridedir.' },
-      { name: 'Alt parça', selector: '[role=tablist]', text: '`footer` ile verilir, ekranın kenarına kadar uzanır.' },
+      { name: 'İçerik', selector: '.tg-page-header', text: 'Çentiğin altından başlar, kenardan 24 piksel içeridedir.' },
+      { name: 'Alt parça', selector: '.tg-navigation-bar', text: '`footer` ile verilir, ekranın kenarına kadar uzanır.' },
     ],
   },
   rules: [
@@ -24,8 +24,8 @@ export default {
     { topic: 'Güvenli alan', text: 'Çentik, alt çubuk ve yatay telefonun yan payı bırakılır. `edges` ile kenar seçilir.' },
     { topic: 'Pay bir kez bırakılır', text: 'İçerideki bileşenler bırakılmış payı sıfır görür. Bırakılmayan kenarı kendileri öğrenir.' },
     { topic: 'Alt parça', text: '`footer` ekranın kenarına kadar uzanır ve güvenli payını kendi bırakır. `NavigationBar` bunu yapar.' },
-    { topic: 'Kaydırma', text: '`scroll` verilince içerik kayar, alt parça yerinde durur. İçeride `KeyboardAwareForm` varsa verilmez.' },
-    { topic: 'Tablet', text: 'İçerik 680 pikselde durur ve ortalanır. Zemin ve pati izi ekranı doldurur.' },
+    { topic: 'Kaydırma', text: 'Telefonda `scroll` verilince içerik kayar, alt parça yerinde durur. Web’de sayfa zaten kayar.' },
+    { topic: 'Geniş ekran', text: 'İçerik 680 pikselde durur ve ortalanır. Zemin ve pati izi ekranı doldurur.' },
   ],
   motion: { moments: [] },
   writing: {
@@ -38,7 +38,7 @@ export default {
   accessibility: {
     keyboard: [],
     says: ['My passport, heading'],
-    notes: ['Dev pati izi süstür, okunmaz.', 'İçerik önce, alt parça sonra okunur.', 'Uygulamanın kökünde `SafeAreaProvider` olmalıdır. Yoksa pay sıfır sayılır.'],
+    notes: ['Dev pati izi süstür, okunmaz.', 'İçerik önce, alt parça sonra okunur.', 'React Native uygulamasının kökünde `SafeAreaProvider` olmalıdır. Yoksa pay sıfır sayılır.', 'Web’de pay için sayfanın `viewport` ayarına `viewport-fit=cover` yazılır.'],
   },
   related: ['Surface', 'PageHeader', 'NavigationBar', 'KeyboardAwareForm'],
 } satisfies ComponentDoc;

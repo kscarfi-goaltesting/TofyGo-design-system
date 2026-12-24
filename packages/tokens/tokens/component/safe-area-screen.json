@@ -1,5 +1,5 @@
 {
-  "$description": "SafeAreaScreen: ekranın dış kabı. Yalnızca native",
+  "$description": "SafeAreaScreen: ekranın dış kabı",
   "safe-area-screen": {
     "padding": {
       "$type": "dimension",
