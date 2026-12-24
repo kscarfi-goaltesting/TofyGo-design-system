@@ -84,7 +84,7 @@ export function SegmentedControl({ label, hideLabel, options, value: given, defa
   const share = useShares(options, size, fullWidth ? padding : undefined);
   return (
     <FieldShell label={label} hideLabel={hideLabel} group="radiogroup" style={style}>
-      <View ref={ref} testID={testID} style={[styles.track, fullWidth && styles.full, { padding: token.inset, borderRadius: token.radius[size], backgroundColor: token.track }]}>
+      <View ref={ref} testID={testID} onLayout={share.onLayout} style={[styles.track, fullWidth && styles.full, { padding: token.inset, borderRadius: token.radius[size], backgroundColor: token.track }]}>
         <Slide
           slide={slide}
           fill={disabled ? 'transparent' : token.ground}
@@ -93,7 +93,7 @@ export function SegmentedControl({ label, hideLabel, options, value: given, defa
           radius={token.radius[size] - token.inset}
         />
         {options.map((option) => (
-          <View key={option.value} onLayout={slide.measure(option.value)} style={[styles.share, { minWidth: t.size.touch }, share.style(option)]}>
+          <View key={option.value} onLayout={slide.measure(option.value)} style={[styles.share, { minWidth: t.size.touch }, (fullWidth || slide.wraps) && styles.grow, share.style(option)]}>
             <Segment
               option={option}
               size={size}
@@ -110,17 +110,31 @@ export function SegmentedControl({ label, hideLabel, options, value: given, defa
   );
 }
 
+/** Eşit pay. İhtiyacı paydan büyük olan kendi yerini alır, kalanı öbürleri bölüşür. Toplam sığmıyorsa pay yoktur. */
+function equalShare(needs: readonly number[], room: number): number | undefined {
+  const share = room / needs.length;
+  const wide = needs.filter((need) => need > share);
+  if (wide.length === 0) return share;
+  return wide.length === needs.length ? undefined : equalShare(needs.filter((need) => need <= share), wide.reduce((rest, need) => rest - need, room));
+}
+
 /**
  * Bütün genişliği kaplayan parçalar eşittir; yazısı eşit paya sığmayan, kendi yazısı kadar yer alır.
- * Web'de `min-inline-size: fit-content` bunu tek başına yapar. Burada yazılar önce ölçülür, sonra eşitlenir.
+ * Web'de `min-inline-size: fit-content` bunu tek başına yapar. Yoga ise büyütmeye tabandan değil alt sınırdan başlar,
+ * uzun yazıya büyük pay düşer. Bu yüzden yazılar ve oluk önce ölçülür, sonra eşitlenir.
  */
 function useShares(options: readonly Option[], size: Size, padding: number | undefined) {
   const t = useTokens();
+  const token = t.segmentedControl;
   const { fontScale } = useWindowDimensions();
   const [widths, setWidths] = useState<Readonly<Record<string, number>>>({});
+  const [track, setTrack] = useState(0);
   const key = (option: Option) => [size, fontScale, option.label].join();
-  const known = padding !== undefined && options.every((option) => key(option) in widths);
+  const known = padding !== undefined && track > 0 && options.every((option) => key(option) in widths);
+  const need = (option: Option) => Math.max(t.size.touch, Math.ceil(widths[key(option)]! + (option.icon ? t.size.icon.sm + token.gap : 0) + 2 * padding!));
+  const share = known ? equalShare(options.map(need), track - 2 * token.inset) : undefined;
   return {
+    onLayout: padding === undefined ? undefined : ({ nativeEvent }: LayoutChangeEvent) => setTrack(nativeEvent.layout.width),
     text: (option: Option) => ({
       // Yazı ya da boyu değişince yeniden doğar; eni aynı kalsa bile ölçüsü gelir.
       key: key(option),
@@ -132,8 +146,8 @@ function useShares(options: readonly Option[], size: Size, padding: number | und
     }),
     style: (option: Option) => {
       if (!known) return undefined;
-      const icon = option.icon ? t.size.icon.sm + t.segmentedControl.gap : 0;
-      return { flexBasis: 0, minWidth: Math.max(t.size.touch, Math.ceil(widths[key(option)]! + icon + 2 * padding)) };
+      if (share === undefined) return { flexBasis: 0, minWidth: need(option) };
+      return need(option) > share ? { flexGrow: 0, flexBasis: need(option) } : { flexBasis: 0 };
     },
   };
 }
@@ -141,7 +155,9 @@ function useShares(options: readonly Option[], size: Size, padding: number | und
 const styles = StyleSheet.create({
   track: { flexDirection: 'row', flexWrap: 'wrap', alignSelf: 'flex-start', maxWidth: '100%' },
   full: { alignSelf: 'stretch' },
-  share: { flexGrow: 1, flexShrink: 1, maxWidth: '100%' },
+  share: { flexShrink: 1, maxWidth: '100%' },
+  // Tek satırda büyümezler: içi büyüyen dizi yazısı kadar durmaz, Yoga onu kabın enine gerer. Bölününce satırlarını doldururlar.
+  grow: { flexGrow: 1 },
   segment: { flexGrow: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center' },
   text: { flexShrink: 1, textAlign: 'center' },
 });

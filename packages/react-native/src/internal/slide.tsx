@@ -15,6 +15,8 @@ interface Place {
 export interface SlideState extends Place {
   /** Her öğenin dış kutusuna: `<View onLayout={slide.measure(option.value)}>`. Kutu, zeminin durduğu kabın doğrudan çocuğudur. */
   measure: (id: string) => (event: LayoutChangeEvent) => void;
+  /** Öğeler birden çok satıra mı bölündü? */
+  wraps: boolean;
 }
 
 /** Tarayıcı önizlemesindeki öğe. */
@@ -38,8 +40,10 @@ export function useSlide(at: string | undefined): SlideState {
     now = { at, box, moving: place.at !== at && place.box !== undefined && box !== undefined };
     setPlace(now);
   }
+  const rows = Object.values(boxes).map(({ y }) => y);
   return {
     ...now,
+    wraps: rows.some((row) => row !== rows[0]),
     measure: (id) => (event) => {
       const { layout } = event.nativeEvent;
       const { target } = event.nativeEvent as { target?: unknown };
