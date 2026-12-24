@@ -11,8 +11,8 @@ import { files, type StoryParameters } from './stories.tsx';
  */
 const listed = Object.assign(
   (file: string) => {
-    const { default: meta, ...stories } = files(file);
-    return { ...stories, default: { ...meta, id: undefined } };
+    const { default: { id, ...meta }, ...stories } = files(file);
+    return { ...stories, default: meta };
   },
   { keys: files.keys },
 );
@@ -30,7 +30,7 @@ const preview = {
 
 const view = start({
   annotations: [preview, native],
-  storyEntries: [{ titlePrefix: '', directory: './components', files: '**/*.stories.tsx', importPathMatcher: /^\.\/.+\.stories\.tsx$/, req: listed }],
+  storyEntries: [{ titlePrefix: '', directory: '.', files: '**/*.stories.tsx', importPathMatcher: /^\.\/.+\.stories\.tsx$/, req: listed }],
 });
 
 /** Gezilebilen hikâye listesi: geliştirici telefonda bunu açar. */
