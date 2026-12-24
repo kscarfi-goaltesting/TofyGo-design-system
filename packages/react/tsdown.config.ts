@@ -3,6 +3,7 @@ import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import optimizeLocales from '@react-aria/optimize-locales-plugin';
 import { defineConfig } from 'tsdown';
+import { devOnly } from '../../scripts/lib/dev-only.ts';
 
 const require = createRequire(import.meta.url);
 /** Pakete derlenen kütüphaneler. Listede olmayan biri sızarsa derleme durur: her birinin lisansı da pakete yazılır. */
@@ -62,7 +63,7 @@ export default defineConfig({
   deps: { onlyBundle: bundled },
   // Geliştirme uyarılarını uygulamanın derleyicisi ayıklar.
   define: { 'process.env.NODE_ENV': 'process.env.NODE_ENV' },
-  plugins: [nativeStore, oneCalendar, optimizeLocales.rolldown({ locales: ['tr-TR', 'en-US'] }), licences],
+  plugins: [devOnly, nativeStore, oneCalendar, optimizeLocales.rolldown({ locales: ['tr-TR', 'en-US'] }), licences],
   banner: { js: "'use client';" },
   outputOptions: { entryFileNames: ({ name }) => `${place(name.replace('\0', ''))}.js`, chunkFileNames: ({ name }) => `${place(name.replace('\0', ''))}.js` },
 });

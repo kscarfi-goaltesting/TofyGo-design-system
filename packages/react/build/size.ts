@@ -74,7 +74,7 @@ const totals = [
   { id: 'library', what: 'Kütüphanenin tamamı', bytes: await measure(`export * from '@tofygo/react'`), limit: 190 },
   { id: 'player', what: 'Tofy\'nin oynatıcısı, Tofy ekrana gelince', bytes: await measure(`export { default } from './packages/react/dist/vendor/lottie-web/build/player/lottie_light.js'`), limit: 50 },
   { id: 'tokens', what: 'Token CSS dosyası', bytes: gzip(tokens), limit: 15 },
-  { id: 'styles', what: 'Bütün bileşenlerin stilleri, tokenlar dahil', bytes: gzip(styles), limit: 48 },
+  { id: 'styles', what: 'Bütün bileşenlerin stilleri, tokenlar dahil', bytes: gzip(styles), limit: 50 },
   { id: 'fonts', what: 'Fontlar: İngilizce ve Türkçe için inen üç dosya', bytes: fonts.reduce((sum, size) => sum + size, 0), limit: 55 },
 ];
 

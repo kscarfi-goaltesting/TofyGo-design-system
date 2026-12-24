@@ -114,6 +114,17 @@ Sayılar derlenmiş paketten geliyor, betik `packages/react/build/size.ts`. Her 
 - **Kütüphanenin tamamı tahmini 11,5 KB aştı.** 115 yerine 120 bileşen var ve iki dilin metni içinde. Hiçbir uygulama bu dosyanın tamamını indirmez, kullanılmayan bileşen pakete girmez.
 - **Stil tahmini yanlıştı.** 30 bileşenin örneğinden büyütülmüştü. Yüksek kontrast, zorunlu renk ve kap kırılımları hesaba katılmamıştı. Dosya bir kez iner ve önbellekte kalır.
 
+### İkinci ölçüm: 24 Aralık 2026, bağımsız denetimden sonra
+
+| Ölçü | Sınır | Ölçüm | Yeni sınır |
+|---|---|---|---|
+| Çocuğun soru ekranının tamamı | 55 KB | 27,7 KB | 55 KB |
+| Kütüphanenin tamamı | 190 KB | 190,8 KB, elemeden sonra 189,5 KB | **190 KB'ta dondu** |
+| Bütün bileşenlerin stilleri, tokenlar dahil | 48 KB | 48,7 KB | 50 KB |
+
+- **Kütüphane sınırı bir daha yükselmez.** Aşınca paketten bir şey çıkar. Bu kez geliştirici uyarıları çıktı: uygulamanın ürün derlemesi uyarıyı da metnini de eler (`scripts/lib/dev-only.ts`).
+- **Stillerin sınırını görev dosyası değil bu karar koymuştu.** Denetimin istediği düzeltmeler 3 KB ekledi: dar telefonda yüzde 200 yazı, yatay telefon, gece tonları, yüksek kontrast. Ölü kural ve ölü değişken arandı, bulunan 12 token silindi. Kalanı işin kendisi.
+
 ## Bizim ekleyeceklerimiz
 
 | Bileşen | Eksik | Ne yapıyoruz |
