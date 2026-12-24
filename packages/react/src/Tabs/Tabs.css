@@ -1,0 +1,152 @@
+.tg-tabs {
+  min-inline-size: 0;
+  --_height: var(--tg-tabs-height-md);
+  --_padding: var(--tg-tabs-padding-md);
+  --_type: var(--tg-tabs-type-md);
+  /* Küçük boyun dokunma alanı yukarı taşar. Kayan satır taşanı kestiği için pay satırın kendisindedir. */
+  --_reach: max(0px, calc(var(--tg-size-touch) - var(--_height)));
+}
+
+.tg-tabs:where([data-size='sm']) {
+  --_height: var(--tg-tabs-height-sm);
+  --_padding: var(--tg-tabs-padding-sm);
+  --_type: var(--tg-tabs-type-sm);
+}
+
+.tg-tabs:where([data-size='lg']) {
+  --_height: var(--tg-tabs-height-lg);
+  --_padding: var(--tg-tabs-padding-lg);
+  --_type: var(--tg-tabs-type-lg);
+}
+
+.tg-tabs__bar {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Sekmelerin durduğu çizgi. İşaret bunun üstünde kayar. */
+.tg-tabs__bar::before {
+  position: absolute;
+  z-index: -1;
+  inset-block-end: 0;
+  inset-inline: 0;
+  block-size: var(--tg-tabs-line);
+  border-radius: var(--tg-radius-full);
+  background-color: var(--tg-tabs-line-color);
+  content: '';
+}
+
+/* Sığmayan sekme gizlenmez, satır kayar. */
+.tg-tabs__view {
+  margin-block-start: calc(-1 * var(--_reach));
+  padding-block-start: var(--_reach);
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.tg-tabs__view::-webkit-scrollbar {
+  display: none;
+}
+
+.tg-tabs__list {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  inline-size: max-content;
+}
+
+.tg-tabs__tab {
+  display: flex;
+  gap: var(--tg-tabs-gap);
+  align-items: center;
+  justify-content: center;
+  min-inline-size: var(--tg-size-touch);
+  min-block-size: var(--_height);
+  margin: 0;
+  padding: 0 var(--_padding);
+  border: 0;
+  border-radius: var(--_radius);
+  background: none;
+  color: var(--tg-tabs-text-default);
+  font: var(--_type);
+  white-space: nowrap;
+  --_radius: var(--tg-tabs-radius);
+  --_pressed: var(--tg-tabs-pressed);
+}
+
+.tg-tabs__tab::after {
+  inset-block: auto 0;
+  transform: translateX(-50%);
+}
+
+/* Kayan satır taşanı keser: halka sekmenin içindedir. */
+.tg-tabs__tab:focus-visible {
+  outline-offset: calc(-1 * var(--tg-line-width-focus));
+}
+
+.tg-tabs__tab:where([data-selected]) {
+  transform: none;
+  color: var(--tg-tabs-text-selected);
+  cursor: default;
+  --_pressed: transparent;
+}
+
+.tg-tabs__tab:where([data-disabled]) {
+  color: var(--tg-tabs-text-disabled);
+  font-weight: normal;
+}
+
+.tg-tabs__tab:where(:not([data-disabled])) > .tg-tabs__icon {
+  color: var(--tg-tabs-icon-default);
+}
+
+.tg-tabs__tab:where([data-selected]) > .tg-tabs__icon {
+  color: var(--tg-tabs-icon-selected);
+}
+
+/* İşaretin duracağı yer. Görünmez; kayan parça buraya oturur. */
+.tg-tabs__place {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline: var(--tg-tabs-mark-inset);
+  block-size: var(--tg-tabs-mark-height);
+}
+
+.tg-tabs__mark {
+  --_slide-fill: var(--tg-tabs-mark);
+  --_slide-radius: calc(var(--tg-tabs-mark-height) / 2);
+  --_slide-forced: Highlight;
+}
+
+/* Bu uçta devamı var. */
+.tg-tabs__edge {
+  position: absolute;
+  inset-block: 0;
+  inline-size: var(--tg-tabs-line);
+  background-color: var(--tg-border-control);
+  opacity: 0;
+  transition: opacity var(--tg-motion-fade);
+  pointer-events: none;
+}
+
+.tg-tabs__edge:where([data-visible]) {
+  opacity: 1;
+}
+
+.tg-tabs__edge:where([data-at='start']) { inset-inline-start: 0; }
+.tg-tabs__edge:where([data-at='end']) { inset-inline-end: 0; }
+
+.tg-tabs__panel {
+  padding-block-start: var(--tg-tabs-panel-gap);
+}
+
+.tg-tabs__panel:where([data-entering]) {
+  animation: tg-fade var(--tg-motion-fade);
+}
+
+@media (forced-colors: active) {
+  .tg-tabs__tab:where([data-disabled]) {
+    color: GrayText;
+  }
+}
