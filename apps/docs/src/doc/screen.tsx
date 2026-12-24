@@ -125,7 +125,7 @@ function ScreenStage({ views, audience, first }: { views: { id: string; label: s
             <Device key={`${url(id)}${round}`} src={url(id)} title={`${label}, ${size.label.toLocaleLowerCase('tr')}`} width={size.width} height={size.height} />
             <p className="doc-screens__caption">
               {views.length > 1 && <strong>{label}</strong>}
-              <a className="doc-link" href={url(id)} target="_blank" rel="noreferrer">
+              <a className="doc-link" href={url(id).replace('&example=1', '')} target="_blank" rel="noreferrer">
                 Yeni sekmede aç
               </a>
             </p>

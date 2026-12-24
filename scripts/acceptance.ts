@@ -76,7 +76,7 @@ async function token(): Promise<Outcome> {
   const next = '#7f4dd6';
   const run = (...args: string[]) => execFileSync('node', args, { cwd: copy, stdio: 'pipe' }).toString();
   try {
-    for (const part of ['build', 'src', 'tokens', 'package.json', 'tsconfig.json']) cpSync(join(source, part), join(copy, part), { recursive: true });
+    for (const part of ['build', 'tokens', 'package.json', 'tsconfig.json']) cpSync(join(source, part), join(copy, part), { recursive: true });
     symlinkSync(join(source, 'node_modules'), join(copy, 'node_modules'));
     run('build/set-color.ts', 'passport.500', next);
     let guarded = false;

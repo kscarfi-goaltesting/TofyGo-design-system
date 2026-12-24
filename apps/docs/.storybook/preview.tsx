@@ -6,6 +6,7 @@ import { DocContainer } from '../src/doc/scope.tsx';
 import { AutoPage } from '../src/doc/page.tsx';
 import { Phone } from '../src/doc/stage.tsx';
 import { visionModes, VisionFilters } from '../src/doc/vision.tsx';
+import '../src/quiet-focus.ts';
 import '@tofygo/art/fonts.css';
 import '@tofygo/react/styles.css';
 import './preview.css';

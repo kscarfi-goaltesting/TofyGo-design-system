@@ -86,7 +86,7 @@ export const cards = (from: string, items: { title: string; text: string; to: st
     })
     .join('')}</tbody></table>`;
 };
-const frame = (kind: 'storybook' | 'native', story: string) => `${address}${kind}/iframe.html?id=${story}&viewMode=story`;
+const frame = (kind: 'storybook' | 'native', story: string) => `${address}${kind}/iframe.html?id=${story}&viewMode=story&example=1`;
 /** Canlı örnek: iki platform iki sekmede. Site bunu kapak görseliyle, tembel yüklenen tek çerçeveye çevirir. */
 const live = (story: string, { web, native }: { web: boolean; native: boolean }) =>
   [
