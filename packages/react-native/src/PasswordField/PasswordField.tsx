@@ -7,7 +7,7 @@ import { useTokens } from '../TofyProvider/context.ts';
 import { announce } from '../internal/announce.ts';
 import { useWideItem } from '../internal/container.tsx';
 import { useDisabled } from '../internal/disabled.ts';
-import { bareInput, useFieldInput } from '../internal/field-input.ts';
+import { useFieldInput, useRoomyInput } from '../internal/field-input.ts';
 import { FieldAction } from '../internal/field-action.tsx';
 import { FieldBox, FieldShell, useFieldLabel } from '../internal/field.tsx';
 import { Mark } from '../internal/Mark.tsx';
@@ -28,6 +28,7 @@ export function PasswordField({ value, defaultValue = '', onChange, onBlur, onSu
   const [text, setText] = useControllableState({ value, defaultValue, onChange });
   const [shown, setShown] = useState(false);
   const input = useFieldInput({ ref, disabled, readOnly });
+  const roomyInput = useRoomyInput();
   const { fontFamily, fontSize } = t.field.type[size];
   return (
     <View style={[{ gap: t.field.gap }, wideItem, style]}>
@@ -50,7 +51,7 @@ export function PasswordField({ value, defaultValue = '', onChange, onBlur, onSu
             }}
             onSubmitEditing={() => onSubmit?.(text)}
             enterKeyHint={onSubmit && 'done'}
-            style={[bareInput, { fontFamily, fontSize, color: input.color }]}
+            style={[roomyInput, { fontFamily, fontSize, color: input.color }]}
           />
           <FieldAction
             icon={shown ? EyeOffIcon : EyeIcon}

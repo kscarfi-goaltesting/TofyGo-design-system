@@ -8,7 +8,7 @@ import { useTokens } from '../TofyProvider/context.ts';
 import { useAnnounce } from '../internal/announce.ts';
 import { useDisabled } from '../internal/disabled.ts';
 import { FieldAction } from '../internal/field-action.tsx';
-import { bareInput, useFieldInput } from '../internal/field-input.ts';
+import { useFieldInput, useRoomyInput } from '../internal/field-input.ts';
 import { FieldBox, FieldShell, useFieldLabel } from '../internal/field.tsx';
 import type { NativeProps } from '../internal/native-props.ts';
 
@@ -22,6 +22,7 @@ export function SearchField({ label, hideLabel, value, defaultValue = '', onChan
   const messages = useMessages(SearchFieldTexts);
   const t = useTokens();
   const input = useFieldInput({ ref, disabled });
+  const roomyInput = useRoomyInput();
   const [text, setText] = useControllableState({ value, defaultValue, onChange });
   const phase = useLoadingDelay(loading);
   const searching = phase === 'loading' || phase === 'long';
@@ -49,7 +50,7 @@ export function SearchField({ label, hideLabel, value, defaultValue = '', onChan
           autoComplete="off"
           autoCorrect={false}
           autoCapitalize="none"
-          style={[bareInput, { fontFamily, fontSize, color: input.color }]}
+          style={[roomyInput, { fontFamily, fontSize, color: input.color }]}
         />
         {text !== '' && !disabled && (
           <FieldAction
