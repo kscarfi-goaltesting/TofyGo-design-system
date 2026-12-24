@@ -34,7 +34,7 @@ export function Combobox({ options, value, defaultValue = null, onChange, onSear
     effects.haptic('tap');
     setOpen(true);
   };
-  const clear = chosen !== null && !disabled && !field.readOnly && <FieldAction icon={CloseCircleIcon} label={messages.clear} size={size} onPress={() => setChosen(null)} />;
+  const clear = chosen !== null && !disabled && !field.readOnly && <FieldAction icon={CloseCircleIcon} at="middle" label={messages.clear} size={size} onPress={() => setChosen(null)} />;
   return (
     <FieldShell {...field} style={style}>
       <OptionField
