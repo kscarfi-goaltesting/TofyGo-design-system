@@ -4,6 +4,7 @@ import { CheckCircleIcon } from '@tofygo/icons';
 import { cx } from '../internal/cx.ts';
 import { Mark } from '../internal/Mark.tsx';
 import { usePress } from '../internal/press.ts';
+import { SurfaceContext } from '../internal/surface.ts';
 import type { WebProps } from '../internal/web-props.ts';
 
 export interface CardProps extends CoreCardProps, WebProps<HTMLDivElement> {}
@@ -23,7 +24,7 @@ export function Card({ children, size = 'lg', onPress, selected, disabled, acces
     >
       {selectable && <span className="tg-state" data-visible={selected || undefined} />}
       <div id={contentId} className="tg-card__content" data-marked={selectable || undefined}>
-        {children}
+        <SurfaceContext value={null}>{children}</SurfaceContext>
       </div>
       {selectable && <Mark icon={CheckCircleIcon} visible={selected} tone="primary" className="tg-card__mark" />}
       {/* Buton kartın üstünü kaplar: içindeki başlık ve metin kendi anlamıyla kalır, adını da onlardan alır. */}

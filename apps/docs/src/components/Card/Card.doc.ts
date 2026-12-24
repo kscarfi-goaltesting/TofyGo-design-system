@@ -14,7 +14,7 @@ export default {
     parts: [
       { name: 'Kutu', selector: '.tg-card', text: '24 px köşe. Gölge yoktur, zemin rengiyle ayrılır.' },
       { name: 'İçerik', selector: '.tg-card__content', text: 'En çok bir ikon, bir ad ve bir cümle.' },
-      { name: 'Onay işareti', selector: '.tg-card__mark', text: 'Yalnızca seçili kartta. Kenar da kalınlaşır.' },
+      { name: 'Onay işareti', selector: '.tg-card:has([aria-pressed="true"]) .tg-card__mark', text: 'Yalnızca seçili kartta. Kenar da kalınlaşır.' },
     ],
   },
   rules: [
@@ -27,6 +27,9 @@ export default {
     { topic: 'Dokunulan kart', text: '`onPress` verilince kenarı görünür, basınca 2 px iner.' },
     { topic: 'Seçilen kart', text: 'Kenar kalınlaşır ve onay işareti çıkar. Kart kıpırdamaz, boyu değişmez.' },
     { topic: 'Boylar', text: 'Boy yalnızca iç boşluktur: `md` 16 px, `lg` 24 px.' },
+    { topic: 'Uzun metin', text: 'İçerik alt satıra iner ve kart uzar. Hiçbir şey kesilmez.' },
+    { topic: 'Boş hâl', text: 'Boş kart çizilmez. İçerik henüz yoksa içine `EmptyState`, bekleniyorsa `Skeleton` konur.' },
+    { topic: 'Hata hâli', text: 'Kartın kendi hata hâli yoktur. Yüklenemeyen içeriğin yerine `Alert` konur.' },
   ],
   motion: {
     story: 'Pressable',

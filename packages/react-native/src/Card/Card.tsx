@@ -10,6 +10,7 @@ import type { NativeProps } from '../internal/native-props.ts';
 import { PressBox, pressedState } from '../internal/press.tsx';
 import { StateLayer } from '../internal/StateLayer.tsx';
 import { fromTokens } from '../internal/styles.ts';
+import { SurfaceContext } from '../internal/surface.ts';
 
 export interface CardProps extends CoreCardProps, NativeProps {}
 
@@ -41,7 +42,9 @@ export function Card({ children, size = 'lg', onPress, selected, disabled, acces
       <TokensContext value={disabled ? inactiveTokens(t) : t}>
         <InkContext value={disabled ? t.card.disabledText : t.text.default}>
           {selectable && <StateLayer visible={selected} fill={t.card.selectedFill} border={t.card.selectedBorder} line={t.lineWidth.selected} radius={t.card.radius} boxLine={line} />}
-          <View style={selectable && { paddingEnd: t.size.icon.sm + t.space.xs }}>{children}</View>
+          <View style={selectable && { paddingEnd: t.size.icon.sm + t.space.xs }}>
+            <SurfaceContext value={null}>{children}</SurfaceContext>
+          </View>
           {selectable && (
             <View style={[styles.mark, { top: t.space.sm - line, end: t.space.sm - line }]}>
               <Mark icon={CheckCircleIcon} visible={selected} tone="primary" />
