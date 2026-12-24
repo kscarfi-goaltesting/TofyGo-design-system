@@ -16,11 +16,66 @@
   --_size: var(--tg-tofy-stage-size-lg);
 }
 
+/*
+ * Tam ekran: karenin saydam payı yer tutmaz, figür kutusunu doldurur. Kısa ekranda başlık ve buton da sığsın diye küçülür.
+ * Kare kutuya göre ölçülür: dar kapta kutuyla birlikte daralır. Saydam pay yandan taşar ama sayfayı genişletmez.
+ */
+.tg-tofy-stage:where([data-size='xl']) {
+  inline-size: calc(var(--_size) * var(--_across));
+  aspect-ratio: var(--_across) / var(--_down);
+  overflow-x: clip;
+  --_tallest: var(--tg-tofy-stage-tallest-narrow);
+  --_size: min(var(--tg-tofy-stage-size-xl), var(--_tallest) * 100dvh); /* token-dışı: ekranın kendi boyu */
+  --_across: calc(1 - 2 * var(--tg-tofy-stage-trim-inline));
+  --_down: calc(1 - var(--tg-tofy-stage-trim-top) - var(--tg-tofy-stage-trim-bottom));
+}
+
+@container (min-width: tg(breakpoint.md)) {
+  .tg-tofy-stage:where([data-size='xl']) {
+    --_tallest: var(--tg-tofy-stage-tallest-wide);
+  }
+}
+
+/* Kenardan bakan ve yürüyüp geçen Tofy karenin tamamını kullanır. */
+.tg-tofy-stage:where([data-size='xl'][data-motion-name='pass-by'], [data-size='xl'][data-motion-name='peek-in']),
+.tg-tofy-stage:where([data-size='xl'][data-pose='suitcase']) {
+  --_across: 1;
+}
+
 .tg-tofy-stage__still,
 .tg-tofy-stage__motion > :where(*),
 .tg-tofy-stage__greet {
   position: absolute;
   inset: 0;
+}
+
+.tg-tofy-stage:where([data-size='xl']) :where(.tg-tofy-stage__still, .tg-tofy-stage__motion > *) {
+  inset: calc(-100% * var(--tg-tofy-stage-trim-top) / var(--_down)) auto auto calc(50% - 50% / var(--_across));
+  inline-size: calc(100% / var(--_across));
+  block-size: auto;
+  aspect-ratio: 1;
+}
+
+/* Poz, figürün karede durduğu yere oturur; hareketten poza geçerken Tofy büyümez. */
+.tg-tofy-stage__pose {
+  position: absolute;
+  inset: calc(var(--_size) * var(--tg-tofy-stage-trim-top)) 0 calc(var(--_size) * var(--tg-tofy-stage-trim-bottom));
+  visibility: hidden;
+}
+
+.tg-tofy-stage:where([data-size='xl']) .tg-tofy-stage__pose {
+  inset: 0;
+}
+
+.tg-tofy-stage:where([data-posed]) .tg-tofy-stage__pose {
+  visibility: visible;
+  animation: tg-tofy-stage-pose var(--tg-motion-place);
+}
+
+@keyframes tg-tofy-stage-pose {
+  from {
+    transform: scale(var(--tg-scale-pressed));
+  }
 }
 
 /* Hareketin ilk karesi çizilince duran kare aradan çekilir. */

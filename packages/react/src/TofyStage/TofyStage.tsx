@@ -1,4 +1,5 @@
 import { useEffect, useEffectEvent, useRef, useState, type RefObject } from 'react';
+import { loadPose } from '@tofygo/art';
 import { loadTofyMotion, loadTofyStill, tofyMotions } from '@tofygo/motion';
 import { shouldTofyPlay, timing, TofyStageTexts, useMessages, useTofyStage, type TofyMotion, type TofyStageProps as CoreTofyStageProps } from '@tofygo/core';
 import { useEffects } from '../TofyProvider/context.ts';
@@ -36,21 +37,37 @@ function useVisible(target: RefObject<HTMLElement | null>): boolean {
   return visible;
 }
 
-export function TofyStage({ motion, size = 'md', playKey, paused, delay = 0, alt, interactive, onEnd, testID, className, id, ref }: TofyStageProps) {
+export function TofyStage({ motion: wanted, pose, size = 'md', playKey, paused, delay = 0, alt, interactive, onEnd, testID, className, id, ref }: TofyStageProps) {
   const messages = useMessages(TofyStageTexts);
   const effects = useEffects();
   const reducedMotion = useReducedMotion();
   const holder = useRef<HTMLDivElement>(null);
   const box = useRef<HTMLDivElement>(null);
   const isVisible = useVisible(holder);
+  const motion = wanted ?? 'breathe';
 
   // Dokununca selam: istenen hareket ya da `playKey` değişince yeniden uygulamanın dediği oynar.
   const asked = `${motion}|${playKey ?? ''}`;
   const [greeting, setGreeting] = useState({ asked, count: 0 });
   const greets = greeting.asked === asked ? greeting.count : 0;
 
-  const canPlay = shouldTofyPlay({ isVisible, reducedMotion, paused });
-  const stage = useTofyStage({ motion: greets > 0 ? 'hello' : motion, playKey: `${asked}|${greets}`, paused: !canPlay, delay: greets > 0 ? 0 : delay, onEnd });
+  // Poz, hareket bitince gelir ve kalır. Oynayacak hareket yoksa baştan durur.
+  const turn = `${asked}|${greets}`;
+  const [ended, setEnded] = useState<string | null>(null);
+  const moves = shouldTofyPlay({ isVisible: true, reducedMotion, paused }) && (greets > 0 || (wanted !== undefined && !tofyMotions[wanted].loop));
+  const posed = pose !== undefined && (!moves || ended === turn);
+
+  const canPlay = shouldTofyPlay({ isVisible, reducedMotion, paused }) && !posed;
+  const stage = useTofyStage({
+    motion: greets > 0 ? 'hello' : motion,
+    playKey: turn,
+    paused: !canPlay,
+    delay: greets > 0 ? 0 : delay,
+    onEnd: (done) => {
+      setEnded(turn);
+      onEnd?.(done);
+    },
+  });
   const { loop, sound, cues } = tofyMotions[stage.motion];
   const plays = stage.phase !== 'still';
   /** Ekranda çizili duran hareket. Yenisi çizilene kadar yerinde kalır: Tofy iki hareket arasında kaybolmaz. */
@@ -110,8 +127,8 @@ export function TofyStage({ motion, size = 'md', playKey, paused, delay = 0, alt
 
   useInterrupt(stage.phase === 'playing' && !loop, stage.end);
 
-  const label = alt ?? messages[stage.phase === 'still' ? motion : stage.motion];
   const still = stage.phase === 'still' ? motion : stage.motion;
+  const label = alt ?? messages[pose ?? still];
   return (
     <div
       ref={useMergedRef(holder, ref)}
@@ -120,11 +137,14 @@ export function TofyStage({ motion, size = 'md', playKey, paused, delay = 0, alt
       data-size={size}
       data-motion-name={stage.motion}
       data-playing={drawn || undefined}
+      data-pose={pose}
+      data-posed={posed || undefined}
       data-testid={testID}
       {...(interactive ? {} : label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': true })}
     >
       {/* Hareket gelene kadar ve azaltılmış harekette en anlamlı kare durur. */}
-      <SvgArt className="tg-tofy-stage__still" name={still} load={() => loadTofyStill(still)} />
+      {!posed && <SvgArt className="tg-tofy-stage__still" name={still} load={() => loadTofyStill(still)} />}
+      {pose && <SvgArt className="tg-tofy-stage__pose" name={pose} load={() => loadPose(pose)} />}
       <div ref={box} className="tg-tofy-stage__motion" aria-hidden="true" />
       {interactive && <button type="button" className="tg-tofy-stage__greet" aria-label={messages.greet} onClick={() => setGreeting({ asked, count: greets + 1 })} />}
     </div>

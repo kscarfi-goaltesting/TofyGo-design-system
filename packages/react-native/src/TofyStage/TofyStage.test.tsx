@@ -45,6 +45,19 @@ describe('TofyStage', () => {
     expect(queryByTestId('lottie', hidden)).toBeTruthy();
   });
 
+  it('önce hareketi oynar, sonra pozunda kalır', async () => {
+    const { getByTestId, queryByTestId, getByRole } = await render(<TofyStage motion="hello" pose="passport" size="xl" />);
+    expect(getByRole('img').props['aria-label']).toBe('Tofy holds out a purple passport.');
+    await fireEvent(getByTestId('lottie', hidden), 'animationFinish', false);
+    expect(queryByTestId('lottie', hidden)).toBeNull();
+  });
+
+  it('hareketsiz verilen poz baştan durur', async () => {
+    const { queryByTestId, getByRole } = await render(<TofyStage pose="map" />);
+    expect(queryByTestId('lottie', hidden)).toBeNull();
+    expect(getByRole('img').props['aria-label']).toBe('Tofy looks at a map.');
+  });
+
   it('duruşunu anlatır; süs olunca okuyucu atlar', async () => {
     const { getByRole, getByTestId, update } = await render(<TofyStage motion="rest" paused testID="tofy" />);
     expect(getByRole('img').props['aria-label']).toMatch(/Tofy/);
