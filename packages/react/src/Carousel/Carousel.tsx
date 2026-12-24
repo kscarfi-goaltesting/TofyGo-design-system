@@ -11,6 +11,8 @@ export interface CarouselProps extends CoreCarouselProps, WebProps<HTMLElement> 
 
 /** Kaydırma bu kadar susarsa durmuş sayılır. `scrollend` her tarayıcıda yoktur. */
 const STILL = 120;
+/** Butonla başlatılan kayma yavaş telefonda geç başlar: ilk karesi bu kadar beklenir. */
+const START = 1000;
 /** Bundan çok durak varsa nokta sayılamaz, yerine "3 / 12" yazar. */
 const MOST_DOTS = 8;
 
@@ -38,6 +40,21 @@ export function Carousel({ label, items, value, defaultValue, onChange, testID, 
   };
   const indexNow = (box: HTMLElement) => carouselIndexAt(Math.abs(box.scrollLeft), stepOf(box), items.length, perView, box.scrollWidth - box.clientWidth);
 
+  /** Kaydırma susunca bir kez çalışır. Yeni kayma öncekinin saatini de durdurur, yoksa eski saat yeni hedefi siler. */
+  const waitForRest = (after: number) => {
+    clearTimeout(still.current);
+    still.current = setTimeout(() => {
+      const programmed = target.current !== null;
+      target.current = null;
+      setPassing(null);
+      const box = scroller.current;
+      if (programmed || !box) return;
+      const now = indexNow(box);
+      if (now !== index) go(now);
+      setStops((count) => count + 1);
+    }, after);
+  };
+
   const place = useEffectEvent((behavior: ScrollBehavior) => {
     const box = scroller.current;
     if (!box) return;
@@ -45,6 +62,7 @@ export function Carousel({ label, items, value, defaultValue, onChange, testID, 
     const end = box.scrollWidth - box.clientWidth;
     if (Math.abs(box.scrollLeft - Math.min(left, end)) <= 1) return;
     target.current = index;
+    waitForRest(START);
     box.scrollTo({ left, behavior });
   });
 
@@ -83,6 +101,7 @@ export function Carousel({ label, items, value, defaultValue, onChange, testID, 
   useEffect(() => () => clearTimeout(still.current), []);
 
   const move = (to: number) => {
+    setPassing(null);
     go(to);
     const next = items[to];
     if (next) setNews(`${next.label}, ${messages.position(to + 1, items.length)}`);
@@ -98,16 +117,7 @@ export function Carousel({ label, items, value, defaultValue, onChange, testID, 
         aria-label={label}
         onScroll={({ currentTarget }) => {
           if (target.current === null) setPassing(indexNow(currentTarget));
-          clearTimeout(still.current);
-          still.current = setTimeout(() => {
-            const programmed = target.current !== null;
-            target.current = null;
-            setPassing(null);
-            if (programmed) return;
-            const now = indexNow(currentTarget);
-            if (now !== index) go(now);
-            setStops((count) => count + 1);
-          }, STILL);
+          waitForRest(STILL);
         }}
         onPointerDown={() => {
           target.current = null;

@@ -12,6 +12,8 @@ Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 - **Belge sayfası yavaş bağlantıda odağı yine kaybediyordu.** Önlem ilk üç saniyeyle sınırlıydı. Çerçeveyi dinleyen satır ise hiç çalışmamıştı: `load` olayı pencereye ulaşmaz. Süre ve dinleme kaldırıldı; örnek artık kişi ona dokunana kadar odağı alamaz (`apps/docs/src/quiet-focus.ts`).
 - **Kural:** Bir kapı, başka bir makinede koşana kadar kurulmuş sayılmaz.
 
+**Eski saat yeni kaymayı bozuyordu.** Carousel, kaydırmanın durduğunu 120 ms'lik bir saatle anlar. Kart yeni durmuşken butona basılınca eski saat, yeni kaymanın ortasında doluyor ve hedefi siliyordu. Noktalar bir an önceki kartı gösteriyordu. Bu bilgisayarda hiç görünmedi, GitHub'ın yavaş makinesinde bir kez düştü. Rastgele düşen denemeyi yeniden koşturmak yerine olayların sırasını kare kare yazdırdım; artık aynı sırayı bilerek kuran bir deneme var. Kural: bir saat kuran iş, kendinden öncekinin saatini de durdurur.
+
 ## Uzun kelime, boş veri ve 99 öğe (24 Aralık)
 
 - **Görev dosyasının istediği deneme hiç koşulmamıştı.** Uzun Türkçe etiketi ve %200 yazıyı deniyordum; bölünmeyen uzun kelimeyi, boş veriyi ve 99 öğeyi denememiştim. Kabul testine eklenince 320 px'te 50 bileşen hikâyesi taştı (web 34, native 16).

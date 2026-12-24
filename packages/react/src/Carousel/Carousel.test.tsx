@@ -30,6 +30,24 @@ describe('Carousel', () => {
     await expectNoAxeProblems(container);
   });
 
+  it('kaydırma yeni durmuşken basılınca nokta yol boyunca yeni kartta kalır', async () => {
+    const { getByRole, container } = await render(<Carousel label="Cities" items={items} defaultValue={1} />);
+    // İlk yerleştirmenin kaydırma olayı da gelip geçsin.
+    await new Promise((resolve) => setTimeout(resolve, 200));
+    trackOf(container).dispatchEvent(new Event('scroll'));
+    // Yavaş telefon: önceki kaydırmanın "durdu mu" saati dolmuş, ama sırası basıştan sonra geliyor.
+    for (const busy = performance.now() + 150; performance.now() < busy; );
+    (getByRole('button', { name: 'Next' }).element() as HTMLElement).click();
+    const seen = new Set<number>();
+    const end = performance.now() + 700;
+    while (performance.now() < end) {
+      await new Promise(requestAnimationFrame);
+      seen.add(currentDot(container));
+    }
+    expect([...seen]).toEqual([2]);
+    await expect.element(getByRole('button', { name: 'Open Tokyo' })).toBeInViewport({ ratio: 1 });
+  });
+
   it('görünmeyen kart Tab ile odak almaz', async () => {
     const { getByRole } = await render(<Carousel label="Cities" items={items} />);
     (getByRole('button', { name: 'Open Istanbul' }).element() as HTMLElement).focus();
