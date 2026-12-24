@@ -1,5 +1,5 @@
 import { useId } from 'react';
-import { useAnswerFlow, useMessages, type AnswerGroupProps as CoreAnswerGroupProps } from '@tofygo/core';
+import { AnswerGroupTexts, useAnswerFlow, useMessages, type AnswerGroupProps as CoreAnswerGroupProps } from '@tofygo/core';
 import { AnswerOption } from '../AnswerOption/AnswerOption.tsx';
 import { cx } from '../internal/cx.ts';
 import { useInterrupt } from '../internal/interrupt.ts';
@@ -9,7 +9,7 @@ import type { WebProps } from '../internal/web-props.ts';
 export interface AnswerGroupProps extends CoreAnswerGroupProps, WebProps<HTMLDivElement> {}
 
 export function AnswerGroup({ label, options, flow: shared, onChoose, onResult, answer, hasHint, hintAfter, revealAfter, layout = 'list', size, testID, className, id, ref }: AnswerGroupProps) {
-  const messages = useMessages();
+  const messages = useMessages(AnswerGroupTexts);
   const keyboardId = useId();
   const own = useAnswerFlow({ answer, hasHint, hintAfter, revealAfter, onChoose, onResult });
   const flow = shared ?? own;
@@ -33,7 +33,7 @@ export function AnswerGroup({ label, options, flow: shared, onChoose, onResult, 
       onKeyDown={roving.onKeyDown}
     >
       <span id={keyboardId} className="tg-hidden">
-        {messages.AnswerGroup.keyboard}
+        {messages.keyboard}
       </span>
       {options.map((option, index) => (
         <AnswerOption key={option.value} {...option} {...roving.item(index)} size={size} layout={layout} status={states[index]?.status} onChoose={states[index]?.isOpen ? flow.choose : undefined} />

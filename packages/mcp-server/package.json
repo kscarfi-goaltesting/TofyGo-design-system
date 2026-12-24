@@ -5,15 +5,41 @@
   "description": "Yapay zekâ araçlarına TofyGo bileşen, token ve kural bilgisini veren MCP sunucusu.",
   "license": "UNLICENSED",
   "type": "module",
-  "bin": { "tofygo-mcp": "./src/server.ts" },
-  "exports": { ".": "./src/index.ts", "./package.json": "./package.json" },
+  "bin": {
+    "tofygo-mcp": "./src/server.ts"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "bin": {
+      "tofygo-mcp": "./dist/server.js"
+    },
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "./package.json": "./package.json"
+    }
+  },
+  "files": [
+    "dist",
+    "data"
+  ],
   "scripts": {
     "start": "node src/server.ts",
+    "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc -p tsconfig.json",
     "test": "node --test \"test/*.test.ts\""
   },
   "dependencies": {
     "@modelcontextprotocol/server": "catalog:",
+    "@tofygo/lint": "workspace:*",
+    "eslint": "catalog:",
+    "stylelint": "catalog:",
+    "typescript-eslint": "catalog:",
     "zod": "catalog:"
   },
   "devDependencies": {

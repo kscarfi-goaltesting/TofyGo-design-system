@@ -1,6 +1,6 @@
 import { use, useId, useRef, useState } from 'react';
 import { StyleSheet, type HostInstance } from 'react-native';
-import { useControllableState, useMessages, type SelectProps as CoreSelectProps } from '@tofygo/core';
+import { SelectTexts, useControllableState, useMessages, type SelectProps as CoreSelectProps } from '@tofygo/core';
 import { useEffects, useTokens } from '../TofyProvider/context.ts';
 import { useDisabled } from '../internal/disabled.ts';
 import { FieldShell } from '../internal/field.tsx';
@@ -13,7 +13,7 @@ export interface SelectProps extends CoreSelectProps, NativeProps {}
 
 export function Select({ options, value, defaultValue = null, onChange, placeholder, size = 'md', disabled: off, testID, style, ref, ...field }: SelectProps) {
   const disabled = useDisabled(off);
-  const messages = useMessages().Select;
+  const messages = useMessages(SelectTexts);
   const t = useTokens();
   const effects = useEffects();
   const preview = use(PreviewContext);

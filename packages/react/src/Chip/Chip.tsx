@@ -1,5 +1,5 @@
 import type { Ref } from 'react';
-import { useControllableState, useMessages, type ChipProps as CoreChipProps } from '@tofygo/core';
+import { ChipTexts, useControllableState, useMessages, type ChipProps as CoreChipProps } from '@tofygo/core';
 import { CheckIcon, CloseIcon } from '@tofygo/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { cx } from '../internal/cx.ts';
@@ -14,7 +14,7 @@ export interface ChipProps extends CoreChipProps, WebProps {}
 /** Seçilen ya da basılan çip `button`dur. Yalnızca okunan çip `span`dır. Kaldırma butonu hep ayrı bir butondur, iç içe buton olmaz. */
 export function Chip({ children, selected, defaultSelected = false, onChange, onPress, onRemove, icon, size = 'md', disabled: off, testID, className, id, ref }: ChipProps) {
   const disabled = useDisabled(off);
-  const messages = useMessages();
+  const messages = useMessages(ChipTexts);
   const [on, setOn] = useControllableState({ value: selected, defaultValue: defaultSelected, onChange });
   const selectable = selected !== undefined || defaultSelected || onChange !== undefined;
   const trigger = useTrigger();
@@ -75,7 +75,7 @@ export function Chip({ children, selected, defaultSelected = false, onChange, on
         content
       )}
       {onRemove && (
-        <button {...remove.props} type="button" className="tg-chip__remove tg-press" aria-label={messages.Chip.remove([children].flat().join(''))} aria-disabled={disabled || undefined} data-disabled={disabled || undefined}>
+        <button {...remove.props} type="button" className="tg-chip__remove tg-press" aria-label={messages.remove([children].flat().join(''))} aria-disabled={disabled || undefined} data-disabled={disabled || undefined}>
           <Icon icon={CloseIcon} tone="inherit" />
         </button>
       )}

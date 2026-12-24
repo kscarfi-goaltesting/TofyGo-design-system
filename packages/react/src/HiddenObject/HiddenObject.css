@@ -107,7 +107,7 @@
 }
 
 @keyframes tg-footprint {
-  from {
+  0% {
     opacity: 0;
     transform: scale(var(--tg-scale-mark));
   }

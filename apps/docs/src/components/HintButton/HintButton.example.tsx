@@ -1,5 +1,4 @@
-import { useAnswerFlow } from '@tofygo/core';
-import { AnswerGroup, HintButton, QuestionHeader, Stack } from '@tofygo/ui';
+import { AnswerGroup, HintButton, QuestionHeader, Stack, useAnswerFlow } from '@tofygo/ui';
 
 export default function Example() {
   const flow = useAnswerFlow({ answer: 'rainy' });

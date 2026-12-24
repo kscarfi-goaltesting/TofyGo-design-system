@@ -14,5 +14,6 @@ export interface PassportPageProps extends CommonProps {
   newStamp?: CityName | undefined;
   /** Damgaya dokununca. */
   onPressStamp?: ((city: CityName) => void) | undefined;
+  /** Boy. Aynı ad bütün bileşenlerde aynı basamaktır. */
   size?: PassportPageSize | undefined;
 }

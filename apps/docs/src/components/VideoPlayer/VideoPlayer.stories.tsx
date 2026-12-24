@@ -21,6 +21,7 @@ export const Full: Story = {
   args: { size: 'full' },
   decorators: [
     (Story) => (
+      // token-dışı: telefon ekranı yerine geçen kap
       <div style={{ display: 'flex', flexDirection: 'column', height: 560 }}>
         <Story />
       </div>

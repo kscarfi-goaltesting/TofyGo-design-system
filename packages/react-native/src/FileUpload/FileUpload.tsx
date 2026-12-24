@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { useMessages, useUploadText, type FileUploadProps as CoreFileUploadProps, type UploadItem } from '@tofygo/core';
+import { FileUploadTexts, useMessages, useUploadText, type FileUploadProps as CoreFileUploadProps, type UploadItem } from '@tofygo/core';
 import { CheckCircleIcon, CloseIcon, FileIcon, FileTableIcon, FileTextIcon, FileUploadIcon, NotYetIcon, RetryIcon, type IconData } from '@tofygo/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { IconButton } from '../IconButton/IconButton.tsx';
@@ -22,7 +22,7 @@ const iconOf = (name: string) => icons[name.split('.').pop()?.toLowerCase() ?? '
 
 export function FileUpload({ accept, multiple, maxBytes, files = [], onPick, onRemove, onRetry, openPicker, size = 'md', disabled: off, readOnly, testID, style, ref, ...given }: FileUploadProps) {
   const disabled = useDisabled(off);
-  const messages = useMessages().FileUpload;
+  const messages = useMessages(FileUploadTexts);
   const t = useTokens();
   const token = t.fileUpload;
   const [isPicking, setPicking] = useState(false);
@@ -113,7 +113,7 @@ interface RowProps {
 }
 
 function Row({ file: { name, state, progress, message }, text, disabled, onRetry, onRemove }: RowProps) {
-  const messages = useMessages().FileUpload;
+  const messages = useMessages(FileUploadTexts);
   const t = useTokens();
   const token = t.fileUpload;
   const note = state === 'not-yet' ? (message ?? messages.stopped(name)) : text;

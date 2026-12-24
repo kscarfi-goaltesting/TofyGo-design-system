@@ -9,10 +9,17 @@ import { root } from './lib/components.ts';
 const note = 'scripts/index.ts yazar, elle değiştirme.';
 /** Ekranı kuranın kullandığı kancalar ve tipler. İki kütüphaneden de gelir; `@tofygo/core` ayrıca kurulmaz. */
 const kit = [
-  `export { answerMoment, createToastQueue, dealLetters, dealMemoryCards, enMessages, formatDay, formatDuration, formatNumber, formatPercent, shuffle, sortPickedFiles, today, trMessages, useAnswerFlow, useAudioPlayer, useCelebration, useDayDone, useDisclosure, useHiddenObjects, useJourney, useLoadingDelay, useMatchPairs, useMemoryGame, usePagination, usePawProgress, useReorder, useSelection, useSpeaking, useSpeech, useSpell, useStepper, useStopwatch } from '@tofygo/core';`,
-  `export type { AnswerFlow, AnswerFlowOptions, AudioAdapter, AudioAdapterEvent, AudioSource, CreateAudio, CreateSpeech, CreateVideo, DayString, HapticName, Locale, MemoryCard, MessageOverrides, Messages, PawSkill, SoundName, SpeechAdapter, SpeechAdapterEvent, TimeString, ToastQueue, ToastShowOptions, TofyMotion, VideoAdapter } from '@tofygo/core';`,
+  `export { acceptNames, answerMoment, createToastQueue, dealLetters, dealMemoryCards, enMessages, formatDay, formatDuration, formatFileSize, formatNumber, formatPercent, searchItems, shuffle, sortPickedFiles, today, trMessages, useAnswerFlow, useAudioPlayer, useCelebration, useDayDone, useDisclosure, useFileUpload, useHiddenObjects, useJourney, useLoadingDelay, useMatchPairs, useMemoryGame, usePagination, usePawProgress, useReorder, useSelection, useSpeaking, useSpeech, useSpell, useStepper, useStopwatch } from '@tofygo/core';`,
+  `export type { AnswerFlow, AnswerFlowOptions, AudioAdapter, AudioAdapterEvent, CreateAudio, CreateSpeech, CreateVideo, DayString, HapticName, Locale, MemoryCard, MessageOverrides, Messages, PawSkill, SoundName, SpeechAdapter, SpeechAdapterEvent, TimeString, ToastQueue, ToastShowOptions, TofyMotion, VideoAdapter } from '@tofygo/core';`,
+  // Prop'larda geçen yardımcı tipler: TableColumn, NavigationItem, ButtonVariant… `XProps` kütüphanenin kendi tipidir.
+  `export type { ${helperTypes().join(', ')} } from '@tofygo/core';`,
   `export type { CityName, WordName } from '@tofygo/art';`,
 ];
+function helperTypes(): string[] {
+  const folder = `${root}packages/core/src/components/`;
+  const names = readdirSync(folder).flatMap((file) => [...readFileSync(folder + file, 'utf8').matchAll(/^export (?:interface|type) (\w+)/gm)].map((found) => found[1]!));
+  return names.filter((name) => !name.endsWith('Props')).sort();
+}
 const heads = {
   react: [`export { useTofy, useScope, useEffects, type TofyContextValue } from './TofyProvider/context.ts';`, `export { useReducedMotion } from './internal/reduced-motion.ts';`, `export { useAtLeast } from './internal/at-least.ts';`, `export { useAudio } from './internal/use-audio.ts';`],
   'react-native': [`export { useTofy, useTokens, useReducedMotion, useEffects, type TofyContextValue } from './TofyProvider/context.ts';`, `export { useAtLeast } from './internal/container.tsx';`, `export { useAudio } from './internal/use-audio.ts';`, `export { createStyles } from './internal/styles.ts';`, `export * from './internal/motion.ts';`],

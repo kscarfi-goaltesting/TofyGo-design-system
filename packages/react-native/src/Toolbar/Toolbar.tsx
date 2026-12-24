@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { fitting, useMessages, type MenuEntry, type ToolbarProps as CoreToolbarProps } from '@tofygo/core';
+import { fitting, ToolbarTexts, useMessages, type MenuEntry, type ToolbarProps as CoreToolbarProps } from '@tofygo/core';
 import { MoreHorizontalIcon } from '@tofygo/icons';
 import { DropdownMenu } from '../DropdownMenu/DropdownMenu.tsx';
 import { IconButton } from '../IconButton/IconButton.tsx';
@@ -15,7 +15,7 @@ export interface ToolbarProps extends CoreToolbarProps, NativeProps {}
 const unhinted = { props: { accessibilityHint: undefined } };
 
 export function Toolbar({ label, items, size = 'md', testID, style, ref }: ToolbarProps) {
-  const messages = useMessages().Toolbar;
+  const messages = useMessages(ToolbarTexts);
   const t = useTokens();
   const token = t.toolbar;
   const tool = t.button.height[size];

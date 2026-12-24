@@ -1,7 +1,6 @@
 import { useMemo, useState, type CSSProperties } from 'react';
 import { CheckCircleIcon, CloseCircleIcon, ListenIcon } from '@tofygo/icons';
-import { AnswerOption, Button, Icon, Stack, Surface, Text, TextField } from '@tofygo/react';
-import { Select } from '../doc/controls.tsx';
+import { AnswerOption, Button, Icon, Select, Stack, Surface, Text, TextField } from '@tofygo/react';
 import { useTokenMeta, type TokenMeta } from '../doc/data.ts';
 import { CopyTile, List, PageRules, Table } from '../doc/kit.tsx';
 import { plainCode } from '../doc/tables.tsx';
@@ -58,8 +57,8 @@ function Checker({ tokens }: { tokens: TokenMeta[] }) {
   return (
     <div className="doc-checker">
       <div className="doc-play__props">
-        <Select label="Yazı ya da ikon" value={fg} onChange={setFg} options={names(/^(text|icon|border)\./)} />
-        <Select label="Zemin" value={bg} onChange={setBg} options={names(/^(surface|fill|tone)\./)} />
+        <Select label="Yazı ya da ikon" size="sm" value={fg} onChange={setFg} options={names(/^(text|icon|border)\./)} />
+        <Select label="Zemin" size="sm" value={bg} onChange={setBg} options={names(/^(surface|fill|tone)\./)} />
       </div>
       <div className="doc-checker__modes">
         {Object.entries(modeNames).map(([mode, name]) => {

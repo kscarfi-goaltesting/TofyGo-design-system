@@ -1,5 +1,5 @@
 import { useId } from 'react';
-import { useMessages, type ReportCardProps as CoreReportCardProps } from '@tofygo/core';
+import { ReportCardTexts, useMessages, type ReportCardProps as CoreReportCardProps } from '@tofygo/core';
 import { ChartIcon } from '@tofygo/icons';
 import { EmptyState } from '../EmptyState/EmptyState.tsx';
 import { Heading } from '../Heading/Heading.tsx';
@@ -11,7 +11,7 @@ import type { WebProps } from '../internal/web-props.ts';
 export interface ReportCardProps extends CoreReportCardProps, WebProps<HTMLElement> {}
 
 export function ReportCard({ title, summary, children, nextStep, action, loading, emptyText, size = 'md', testID, className, id, ref }: ReportCardProps) {
-  const messages = useMessages().ReportCard;
+  const messages = useMessages(ReportCardTexts);
   const titleId = useId();
   const empty = emptyText ?? (summary || children ? undefined : messages.empty);
   return (

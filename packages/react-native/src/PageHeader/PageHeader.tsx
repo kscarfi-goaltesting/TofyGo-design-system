@@ -1,6 +1,6 @@
 import { isValidElement } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { useMessages, type PageHeaderProps as CorePageHeaderProps } from '@tofygo/core';
+import { commonTexts, useMessages, type PageHeaderProps as CorePageHeaderProps } from '@tofygo/core';
 import { ArrowLeftIcon } from '@tofygo/icons';
 import { Heading } from '../Heading/Heading.tsx';
 import { IconButton, type IconButtonProps } from '../IconButton/IconButton.tsx';
@@ -12,21 +12,24 @@ export interface PageHeaderProps extends CorePageHeaderProps, NativeProps {}
 
 export function PageHeader({ title, description, onBack, backLabel, action, size = 'md', testID, style, ref }: PageHeaderProps) {
   const t = useTokens();
-  const messages = useMessages();
+  const messages = useMessages(commonTexts);
   const wide = useAtLeast('lg');
   const token = t.pageHeader;
   const kind = size === 'lg' ? 'display' : 'title';
   const firstLine = t.type[kind][wide ? 'wide' : 'narrow'].lineHeight;
   // Geri butonu ve sağdaki iş başlığın ilk satırının ortasındadır; başlık iki satıra inince yerlerinden oynamazlar.
-  // Kutuları ilk satırın boyundadır, butonlar iki yana eşit taşar. Eksi pay olmaz: Yoga onu bölünebilen satırda saymaz.
-  const beside = [styles.beside, { height: firstLine }];
+  const overhang = (token.control - firstLine) / 2;
+  // Eksi pay içteki kutudadır: Yoga, bölünebilen satırın kendi çocuğunda onu yer hesabına katmaz.
+  const beside = [styles.beside, { minHeight: token.control, marginVertical: -overhang }];
   // Zeminsiz ikon butonunun kutusu değil ikonu sayfanın kenarıyla hizalanır, geri okundaki gibi.
   const bare = isValidElement<IconButtonProps>(action) && action.type === IconButton && (action.props.variant ?? 'quiet') === 'quiet';
   return (
-    <View ref={ref} testID={testID} style={[styles.header, { gap: token.actionGap, paddingVertical: Math.max(0, (token.control - firstLine) / 2) }, style]}>
+    <View ref={ref} testID={testID} style={[styles.header, { gap: token.actionGap, paddingVertical: Math.max(0, overhang) }, style]}>
       {onBack && (
-        <View style={[beside, { marginLeft: -token.pull, marginRight: token.gap - token.actionGap }]}>
-          <IconButton icon={ArrowLeftIcon} label={backLabel ?? messages.common.back} size="md" sound="back" onPress={onBack} />
+        <View style={[styles.fixed, { marginLeft: -token.pull, marginRight: token.gap - token.actionGap }]}>
+          <View style={beside}>
+            <IconButton icon={ArrowLeftIcon} label={backLabel ?? messages.back} size="md" sound="back" onPress={onBack} />
+          </View>
         </View>
       )}
       <View style={[styles.text, { flexBasis: token.textBasis }]}>
@@ -38,8 +41,10 @@ export function PageHeader({ title, description, onBack, backLabel, action, size
         </RowContext>
       </View>
       {action && (
-        <View style={[beside, bare && { marginRight: -token.pull }]}>
-          <RowContext value>{action}</RowContext>
+        <View style={[styles.fixed, bare ? { marginRight: -token.pull } : styles.action]}>
+          <View style={beside}>
+            <RowContext value>{action}</RowContext>
+          </View>
         </View>
       )}
     </View>
@@ -48,6 +53,9 @@ export function PageHeader({ title, description, onBack, backLabel, action, size
 
 const styles = StyleSheet.create({
   header: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-start' },
-  beside: { flexShrink: 0, flexDirection: 'row', alignItems: 'center' },
+  fixed: { flexShrink: 0 },
+  beside: { flexDirection: 'row', alignItems: 'center' },
+  // Yazısı başlık satırından uzun buton kabı aşmaz, kendi içinde ikinci satıra iner.
+  action: { maxWidth: '100%' },
   text: { flexGrow: 1, flexShrink: 1, minWidth: 0 },
 });

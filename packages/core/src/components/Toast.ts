@@ -7,8 +7,11 @@ import type { CommonProps, MessageTone } from './shared.ts';
 export interface ToastContent {
   /** Ne olduğu, bir cümle: "Report saved". */
   title: string;
+  /** İkinci cümle: ne yapılacağı. */
   description?: string | undefined;
+  /** Anlamı ve rengi. Rengin yanında hep ikon ya da kelime durur. */
   tone?: Exclude<MessageTone, 'critical'> | 'neutral' | undefined;
+  /** Verilmezse tonun kendi ikonu kullanılır. */
   icon?: IconData | undefined;
   /** Haberin içindeki iş. Aynı iş ekranda da bulunur. */
   action?: { label: string; onPress: () => void } | undefined;
@@ -30,6 +33,7 @@ export interface ToastActions {
 
 /** Haberlerin çizildiği yer. Uygulamanın kökünde, TofyProvider'ın içinde bir kez durur. */
 export interface ToastProviderProps {
+  /** Uygulamanın tamamı. Kökte bir kez, `TofyProvider` içinde durur. */
   children: ReactNode;
   /** React dışından da haber göstermek için: `const toasts = createToastQueue<ToastContent>()`. */
   queue?: ToastQueue<ToastContent> | undefined;

@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { formatNumber, useLocale, useMessages, warnOnce, type ProgressBarProps as CoreProgressBarProps } from '@tofygo/core';
+import { formatNumber, ProgressBarTexts, useLocale, useMessages, warnOnce, type ProgressBarProps as CoreProgressBarProps } from '@tofygo/core';
 import { CheckCircleIcon } from '@tofygo/icons';
 import { useTofy, useTokens } from '../TofyProvider/context.ts';
 import { useRowItem } from '../internal/container.tsx';
@@ -18,7 +18,7 @@ const wait = fromTokens<Keyframes>((t) => {
 });
 
 export function ProgressBar({ label, hideLabel, value, max = 100, valueLabel, size = 'md', testID, style, ref }: ProgressBarProps) {
-  const messages = useMessages().ProgressBar;
+  const messages = useMessages(ProgressBarTexts);
   const { locale } = useLocale();
   const { audience } = useTofy();
   const t = useTokens();

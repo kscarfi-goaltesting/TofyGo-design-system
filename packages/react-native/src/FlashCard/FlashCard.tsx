@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { useControllableState, useMessages, type FlashCardProps as CoreFlashCardProps } from '@tofygo/core';
+import { FlashCardTexts, useControllableState, useMessages, type FlashCardProps as CoreFlashCardProps } from '@tofygo/core';
 import { FlashcardsIcon } from '@tofygo/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { useTokens } from '../TofyProvider/context.ts';
@@ -17,7 +17,7 @@ import { FacePaw, WordFace } from '../internal/word-face.tsx';
 export interface FlashCardProps extends CoreFlashCardProps, NativeProps {}
 
 export function FlashCard({ text, word, source, back, backLang = 'en', audio, flipped, defaultFlipped = false, onFlip, testID, style, ref }: FlashCardProps) {
-  const messages = useMessages().FlashCard;
+  const messages = useMessages(FlashCardTexts);
   const t = useTokens();
   const rowItem = useRowItem();
   const token = t.flashCard;

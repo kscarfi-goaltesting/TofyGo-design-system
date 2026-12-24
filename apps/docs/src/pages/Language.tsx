@@ -1,6 +1,6 @@
 import { Fragment, useMemo, useState } from 'react';
 import { enMessages, trMessages } from '@tofygo/core';
-import { AnswerOption, Button, Stack, Text, TextField } from '@tofygo/react';
+import { AnswerOption, Button, SearchField, Stack, Text, TextField } from '@tofygo/react';
 import { List, PageRules, Table } from '../doc/kit.tsx';
 import { Hero, Page, Section } from '../doc/layout.tsx';
 import { Snippet } from '../doc/motion.tsx';
@@ -35,7 +35,7 @@ function Messages() {
   );
   return (
     <>
-      <TextField label="Metin ara" value={query} onChange={setQuery} placeholder="Close, kapat, Toast…" />
+      <SearchField label="Metin ara" size="sm" value={query} onChange={setQuery} placeholder="Close, kapat, Toast…" resultCount={text ? shown.flatMap(({ rows }) => rows).length : undefined} emptyMessage="Sonuç yok. Daha kısa bir kelime deneyin." />
       <div className="doc-table doc-messages" tabIndex={0} role="region" aria-label="Hazır metinler">
         <table>
           <caption>Hazır metinler</caption>

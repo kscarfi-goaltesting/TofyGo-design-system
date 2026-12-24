@@ -25,12 +25,12 @@ describe('Toast', () => {
   });
 
   it('süresi dolunca gider; fare üstündeyken bekler', async () => {
-    const { getByRole, getByText } = await render(<ToastProvider><Save duration={600} /></ToastProvider>);
+    const { getByRole, getByText } = await render(<ToastProvider><Save duration={1500} /></ToastProvider>);
     await userEvent.click(getByRole('button', { name: 'Save' }));
     const text = getByText('Report saved', { exact: true });
     await settled();
     await userEvent.hover(text);
-    await new Promise((done) => setTimeout(done, 900));
+    await new Promise((done) => setTimeout(done, 1800));
     await expect.element(text).toBeVisible();
     await userEvent.hover(getByRole('button', { name: 'Save' }));
     await expect.element(text, { timeout: 3500 }).not.toBeInTheDocument();

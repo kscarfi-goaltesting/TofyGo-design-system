@@ -1,6 +1,5 @@
 import { useState } from 'react';
-import { formatDay } from '@tofygo/core';
-import { Calendar, Card, Heading, Stack, Text } from '@tofygo/ui';
+import { Calendar, Card, Heading, Stack, Text, formatDay } from '@tofygo/ui';
 
 export default function Example() {
   const [day, setDay] = useState('2026-12-17');

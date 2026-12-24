@@ -1,4 +1,4 @@
-import { useLoadingDelay, useMessages, type LoadingPawsProps as CoreLoadingPawsProps } from '@tofygo/core';
+import { LoadingPawsTexts, useLoadingDelay, useMessages, type LoadingPawsProps as CoreLoadingPawsProps } from '@tofygo/core';
 import { Spinner } from '../Spinner/Spinner.tsx';
 import { Text } from '../Text/Text.tsx';
 import { cx } from '../internal/cx.ts';
@@ -8,7 +8,7 @@ import type { WebProps } from '../internal/web-props.ts';
 export interface LoadingPawsProps extends CoreLoadingPawsProps, WebProps<HTMLDivElement> {}
 
 export function LoadingPaws({ title, longMessage, action, size = 'lg', phase: fixed, testID, className, id, ref }: LoadingPawsProps) {
-  const messages = useMessages().LoadingPaws;
+  const messages = useMessages(LoadingPawsTexts);
   const counted = useLoadingDelay(fixed === undefined);
   const phase = fixed ?? counted;
   const name = title ?? messages.title;

@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { useMessages, type MemoryTileProps as CoreMemoryTileProps } from '@tofygo/core';
+import { MemoryTileTexts, useMessages, type MemoryTileProps as CoreMemoryTileProps } from '@tofygo/core';
 import { useEffects, useTokens } from '../TofyProvider/context.ts';
 import { announce } from '../internal/announce.ts';
 import { useRowItem } from '../internal/container.tsx';
@@ -15,7 +15,7 @@ import { FaceBadge, FacePaw, faceState, pat, WordFace } from '../internal/word-f
 export interface MemoryTileProps extends CoreMemoryTileProps, NativeProps {}
 
 export function MemoryTile({ text, word, source, position, status, onPress, size = 'md', testID, style, ref }: MemoryTileProps) {
-  const messages = useMessages().MemoryTile;
+  const messages = useMessages(MemoryTileTexts);
   const t = useTokens();
   const effects = useEffects();
   const rowItem = useRowItem();

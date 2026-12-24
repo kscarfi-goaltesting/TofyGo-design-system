@@ -1,5 +1,5 @@
 import { useId, type CSSProperties } from 'react';
-import { formatNumber, useLocale, useMessages, warnOnce, type ProgressBarProps as CoreProgressBarProps } from '@tofygo/core';
+import { formatNumber, ProgressBarTexts, useLocale, useMessages, warnOnce, type ProgressBarProps as CoreProgressBarProps } from '@tofygo/core';
 import { CheckCircleIcon } from '@tofygo/icons';
 import { useTofy } from '../TofyProvider/context.ts';
 import { cx } from '../internal/cx.ts';
@@ -9,7 +9,7 @@ import type { WebProps } from '../internal/web-props.ts';
 export interface ProgressBarProps extends CoreProgressBarProps, WebProps<HTMLDivElement> {}
 
 export function ProgressBar({ label, hideLabel, value, max = 100, valueLabel, size = 'md', testID, className, id, ref }: ProgressBarProps) {
-  const messages = useMessages().ProgressBar;
+  const messages = useMessages(ProgressBarTexts);
   const { locale } = useLocale();
   const { audience } = useTofy();
   const labelId = useId();

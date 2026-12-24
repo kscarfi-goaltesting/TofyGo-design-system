@@ -18,8 +18,7 @@
   display: grid;
   grid-template-columns: var(--_column) minmax(0, 1fr);
   column-gap: var(--tg-choice-gap);
-  align-items: center;
-  justify-items: center;
+  place-items: center;
   color: var(--tg-text-default);
   font: var(--tg-type-helper);
 }

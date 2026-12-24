@@ -88,7 +88,7 @@ if (changed.length) console.log(`Yenilendi: ${changed.join(', ')}`);
 const missing = targets.flatMap(files);
 const jobs: Promise<Result>[] = [];
 if (!steps) jobs.push(Promise.resolve({ step: 'dosyalar', problems: missing }));
-if (wants('raw')) jobs.push(Promise.resolve({ step: 'raw', problems: rawValues(names) }));
+if (wants('raw')) jobs.push(rawValues(names).then((problems) => ({ step: 'raw', problems })));
 if (wants('docs')) jobs.push(checkDocs(targets).then((problems) => ({ step: 'docs', problems })));
 if (wants('types')) jobs.push(types());
 if (wants('web')) jobs.push(tests('web'));

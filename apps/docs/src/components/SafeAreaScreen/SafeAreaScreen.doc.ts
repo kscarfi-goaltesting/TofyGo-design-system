@@ -25,7 +25,7 @@ export default {
     { topic: 'Pay bir kez bırakılır', text: 'İçerideki bileşenler bırakılmış payı sıfır görür. Bırakılmayan kenarı kendileri öğrenir.' },
     { topic: 'Alt parça', text: '`footer` ekranın kenarına kadar uzanır ve güvenli payını kendi bırakır. `NavigationBar` bunu yapar.' },
     { topic: 'Kaydırma', text: 'Telefonda `scroll` verilince içerik kayar, alt parça yerinde durur. Web’de sayfa zaten kayar.' },
-    { topic: 'Geniş ekran', text: 'İçerik 680 pikselde durur ve ortalanır. Zemin ve pati izi ekranı doldurur.' },
+    { topic: 'Geniş ekran', text: 'İçerik 680 pikselde durur ve ortalanır. Tablolu yetişkin ekranına `width="wide"` verilir, sınır 1280 olur.' },
   ],
   motion: { moments: [] },
   writing: {

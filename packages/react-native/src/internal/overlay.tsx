@@ -15,7 +15,7 @@ import { GestureDetector, GestureHandlerRootView, usePanGesture } from 'react-na
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming, type AnimatedProps } from 'react-native-reanimated';
 import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 import { scheduleOnRN } from 'react-native-worklets';
-import { timing, useMessages, usePresence, type Placement } from '@tofygo/core';
+import { commonTexts, timing, useMessages, usePresence, type Placement } from '@tofygo/core';
 import { CloseIcon } from '@tofygo/icons';
 import { overrideColors } from '@tofygo/tokens/native';
 import { Heading } from '../Heading/Heading.tsx';
@@ -438,7 +438,7 @@ interface FrameProps {
 /** Panelin içi: başlık satırı, kayan içerik, altta sabit butonlar. */
 function Frame({ title, description, actions, onClose, padding, list, gesture, drag = gesture !== undefined, children }: FrameProps) {
   const t = useTokens();
-  const messages = useMessages();
+  const messages = useMessages(commonTexts);
   const setFirst = use(FocusContext);
   const [room, setRoom] = useState(0);
   const [length, setLength] = useState(0);
@@ -453,7 +453,7 @@ function Frame({ title, description, actions, onClose, padding, list, gesture, d
         <Heading level={2} size="card" ref={setFirst} style={styles.grow}>
           {title}
         </Heading>
-        <IconButton icon={CloseIcon} label={messages.common.close} size="md" onPress={onClose} style={{ marginTop: pull, marginBottom: pull, marginEnd: pull }} />
+        <IconButton icon={CloseIcon} label={messages.close} size="md" onPress={onClose} style={{ marginTop: pull, marginBottom: pull, marginEnd: pull }} />
       </View>
     </View>
   );

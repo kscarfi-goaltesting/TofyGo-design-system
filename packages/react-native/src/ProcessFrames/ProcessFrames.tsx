@@ -3,7 +3,7 @@ import { StyleSheet, Text, View, type LayoutRectangle } from 'react-native';
 import { GestureDetector, GestureHandlerRootView, usePanGesture } from 'react-native-gesture-handler';
 import Animated, { Easing, LinearTransition, useAnimatedStyle, useSharedValue, type SharedValue } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
-import { useFrameOrder, useMessages, type ProcessFrame, type ProcessFramesProps as CoreProcessFramesProps, type ProcessFramesSize } from '@tofygo/core';
+import { ProcessFramesTexts, useFrameOrder, useMessages, type ProcessFrame, type ProcessFramesProps as CoreProcessFramesProps, type ProcessFramesSize } from '@tofygo/core';
 import { ArrowDownIcon, ArrowLeftIcon, ArrowRightIcon, ArrowUpIcon } from '@tofygo/icons';
 import type { Tokens } from '@tofygo/tokens/native';
 import { IconButton } from '../IconButton/IconButton.tsx';
@@ -83,7 +83,7 @@ const cardStyle = (t: Tokens) => ({ gap: t.processFrames.innerGap, padding: t.pr
 
 /** Okunan süreç: numara görünür. */
 function Steps({ label, frames, column }: ContentProps) {
-  const messages = useMessages().ProcessFrames;
+  const messages = useMessages(ProcessFramesTexts);
   const t = useTokens();
   return (
     <View role="list" aria-label={label} style={[styles.list, { gap: t.processFrames.gap }]}>
@@ -100,7 +100,7 @@ const land = fromTokens((t: Tokens) => ({ easing: Easing.bezier(...t.motion.plac
 
 /** Sıralama sorusu: butonla ya da basılı tutup sürükleyerek. */
 function Order({ label, frames, answer, onOrder, checked, size, strip, column }: ContentProps) {
-  const messages = useMessages().ProcessFrames;
+  const messages = useMessages(ProcessFramesTexts);
   const effects = useEffects();
   const t = useTokens();
   const token = t.processFrames;

@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { timing, useDisclosure, useMessages, usePresence, type HintButtonProps as CoreHintButtonProps } from '@tofygo/core';
+import { HintButtonTexts, SpeechBubbleTexts, timing, useDisclosure, useMessages, usePresence, type HintButtonProps as CoreHintButtonProps } from '@tofygo/core';
 import { LightbulbIcon } from '@tofygo/icons';
 import { Button } from '../Button/Button.tsx';
 import { SpeechBubble } from '../SpeechBubble/SpeechBubble.tsx';
@@ -15,7 +15,8 @@ import type { NativeProps } from '../internal/native-props.ts';
 export interface HintButtonProps extends CoreHintButtonProps, NativeProps {}
 
 export function HintButton({ hint, open, defaultOpen, onOpenChange, size = 'md', disabled, testID, style, ref }: HintButtonProps) {
-  const messages = useMessages();
+  const speechBubbleMessages = useMessages(SpeechBubbleTexts);
+  const messages = useMessages(HintButtonTexts);
   const t = useTokens();
   const rowItem = useRowItem();
   const { isOpen, toggle } = useDisclosure({ open, defaultOpen, onOpenChange });
@@ -23,11 +24,11 @@ export function HintButton({ hint, open, defaultOpen, onOpenChange, size = 'md',
   const { trim } = t.hintButton;
   const closing = phase === 'closing';
   // Ekrana açık gelen ipucunu okuyucu sırasıyla okur; yalnızca sonradan açılan duyurulur.
-  useAnnounce(isOpen ? `${messages.SpeechBubble.says} ${hint}` : undefined, useRef(false));
+  useAnnounce(isOpen ? `${speechBubbleMessages.says} ${hint}` : undefined, useRef(false));
   return (
     <View style={[styles.box, { gap: t.hintButton.gap }, rowItem, style]}>
       <Button ref={ref} testID={testID} variant="secondary" size={size} icon={LightbulbIcon} onPress={toggle} disabled={disabled}>
-        {isOpen ? messages.HintButton.hide : messages.HintButton.show}
+        {isOpen ? messages.hide : messages.show}
       </Button>
       {isMounted && (
         <Animated.View aria-hidden={closing} style={[styles.hint, animate(closing ? [fadeOut, t.motion.close] : [fade, t.motion.fade])]}>

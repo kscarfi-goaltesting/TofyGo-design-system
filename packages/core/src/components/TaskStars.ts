@@ -7,6 +7,7 @@ export type TaskStarsSize = (typeof taskStarsSizes)[number];
 export interface TaskStarsProps extends CommonProps {
   /** Dolu yıldız sayısı. */
   value: 1 | 2 | 3 | 4;
+  /** Boy. Aynı ad bütün bileşenlerde aynı basamaktır. */
   size?: TaskStarsSize | undefined;
   /** Yıldızlar sırayla yerine oturur. Yalnızca görev biterken. */
   animated?: boolean | undefined;

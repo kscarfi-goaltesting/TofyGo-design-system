@@ -30,6 +30,11 @@
   margin-inline: calc(-1 * var(--tg-page-header-pull)) calc(var(--tg-page-header-gap) - var(--tg-page-header-action-gap));
 }
 
+/* Yazısı başlık satırından uzun buton kabı aşmaz, kendi içinde ikinci satıra iner. */
+.tg-page-header__action {
+  max-inline-size: 100%;
+}
+
 .tg-page-header__action:where([data-bare]) {
   margin-inline-end: calc(-1 * var(--tg-page-header-pull));
 }

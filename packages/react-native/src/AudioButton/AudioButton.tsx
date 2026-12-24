@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { audioRates, soundGate, useAudioPlayer, useLoadingDelay, useMessages, type AudioButtonProps as CoreAudioButtonProps } from '@tofygo/core';
+import { AudioButtonTexts, audioRates, soundGate, useAudioPlayer, useLoadingDelay, useMessages, type AudioButtonProps as CoreAudioButtonProps } from '@tofygo/core';
 import { ListenIcon, SlowIcon, SoundOffIcon } from '@tofygo/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { Spinner } from '../Spinner/Spinner.tsx';
@@ -18,7 +18,7 @@ import { PressBox } from '../internal/press.tsx';
 export interface AudioButtonProps extends CoreAudioButtonProps, NativeProps {}
 
 export function AudioButton({ text, label, source, onPress, playing: given, loading: waiting, onEnd, slow, size = slow ? 'md' : 'lg', disabled: off, testID, style, ref }: AudioButtonProps) {
-  const messages = useMessages().AudioButton;
+  const messages = useMessages(AudioButtonTexts);
   const disabled = useDisabled(off);
   const t = useTokens();
   const fitItem = useFitItem();

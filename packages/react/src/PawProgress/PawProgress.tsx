@@ -1,5 +1,5 @@
 import { useEffect, useEffectEvent, type CSSProperties } from 'react';
-import { pawSkills, timing, useMessages, usePawProgress, type PawProgressProps as CorePawProgressProps, type PawSkill } from '@tofygo/core';
+import { PawProgressTexts, pawSkills, timing, useMessages, usePawProgress, type PawProgressProps as CorePawProgressProps, type PawSkill } from '@tofygo/core';
 import { ListeningIcon, ReadingIcon, SpeakingIcon, WritingIcon } from '@tofygo/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { useEffects } from '../TofyProvider/context.ts';
@@ -14,7 +14,7 @@ export interface PawProgressProps extends CorePawProgressProps, WebProps<HTMLSpa
 const icons = { reading: ReadingIcon, listening: ListeningIcon, speaking: SpeakingIcon, writing: WritingIcon };
 
 export function PawProgress({ skills, size = 'md', city, cityId, showLabels, testID, className, id, ref }: PawProgressProps) {
-  const messages = useMessages().PawProgress;
+  const messages = useMessages(PawProgressTexts);
   const effects = useEffects();
   const reduced = useReducedMotion();
   const { done, filling, duration, isDone, has } = usePawProgress({ skills, cityId });

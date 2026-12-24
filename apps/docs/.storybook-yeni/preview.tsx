@@ -2,7 +2,7 @@ import type { Preview } from '@storybook/react-vite';
 import { TofyProvider } from '@tofygo/react';
 import { audienceFor } from '../src/audience.ts';
 import { DocContainer } from '../src/doc/scope.tsx';
-import { ComponentPage } from '../src/doc/page.tsx';
+import { AutoPage } from '../src/doc/page.tsx';
 import { Phone } from '../src/doc/stage.tsx';
 import { visionModes, VisionFilters } from '../src/doc/vision.tsx';
 import '@tofygo/art/fonts.css';
@@ -12,9 +12,9 @@ import '../src/doc/doc.css';
 import '../src/doc/pages.css';
 
 /** Sayfanın kökündeki ayarlar: benzetim ve yazı boyu bütün örnekleri birlikte etkiler. */
-function applyToPage({ vision, text }: { vision?: string; text?: string }): void {
+function applyToPage({ sight, text }: { sight?: string; text?: string }): void {
   const root = document.documentElement;
-  root.dataset.vision = vision ?? 'none';
+  root.dataset.vision = sight ?? 'none';
   root.style.fontSize = text && text !== '100' ? `${text}%` : '';
 }
 
@@ -37,7 +37,7 @@ const preview: Preview = {
       description: 'Kontrast',
       toolbar: { title: 'Kontrast', icon: 'contrast', items: [{ value: 'normal', title: 'Normal kontrast' }, { value: 'high', title: 'Yüksek kontrast' }], dynamicTitle: true },
     },
-    vision: {
+    sight: {
       description: 'Renk görüşü',
       toolbar: { title: 'Renk görüşü', icon: 'eye', items: visionModes.map(({ value, title }) => ({ value, title })), dynamicTitle: true },
     },
@@ -54,22 +54,23 @@ const preview: Preview = {
       toolbar: { title: 'Dil', icon: 'globe', items: [{ value: 'en', title: 'English' }, { value: 'tr', title: 'Türkçe' }], dynamicTitle: true },
     },
   },
-  initialGlobals: { platform: 'web', theme: 'light', audience: 'child', contrast: 'normal', vision: 'none', motion: 'auto', text: '100', locale: 'en' },
+  initialGlobals: { platform: 'web', theme: 'light', audience: 'child', contrast: 'normal', sight: 'none', motion: 'auto', text: '100', locale: 'en' },
   parameters: {
     layout: 'fullscreen',
     controls: { expanded: true },
     a11y: { test: 'error' },
-    docs: { container: DocContainer, page: ComponentPage },
+    docs: { container: DocContainer, page: AutoPage },
     options: {
       storySort: {
         method: 'alphabetical',
         order: [
           'Başlangıç',
           'Temeller',
-          ['İlkeler', 'Renk', 'Koyu mod', 'Yazı', 'Boşluk ve boyut', 'Hareket', 'Tofy', 'İkonlar', 'Ses', 'Dil', 'Erişilebilirlik', 'Tokenlar'],
+          ['İlkeler', 'Renk', 'Koyu mod', 'Yazı', 'Boşluk ve boyut', 'Hareket', 'Tofy', 'İkonlar', 'Çizimler', 'Ses', 'Dil', 'Erişilebilirlik', 'Tokenlar'],
           'Bileşenler',
           ['Yazı ve düzen', 'Eylem', 'Form', 'Gezinme', 'Açılır katman', 'Veri ve içerik', 'Soru', 'Ses ve konuşma', 'Oyun', 'Yolculuk', 'Tofy', 'Durum', 'Rapor'],
           'Ekranlar',
+          ['Karşılama', 'Soru', 'Doğru ve henüz değil', 'Pasaport', 'Ebeveyn raporu', 'Öğretmen paneli'],
           'Katkı',
         ],
       },

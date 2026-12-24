@@ -1,6 +1,6 @@
 import { Image, StyleSheet, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
-import { useMessages, type LogoKind, type LogoProps as CoreLogoProps } from '@tofygo/core';
+import { LogoTexts, useMessages, type LogoKind, type LogoProps as CoreLogoProps } from '@tofygo/core';
 import { logoShape } from '@tofygo/art';
 import { lockupSources } from '@tofygo/art/native';
 import { useTokens } from '../TofyProvider/context.ts';
@@ -22,7 +22,7 @@ const shapes: Record<LogoKind, { width: number; height: number }> = {
 /** Harfler ve oranlar marka dosyasındandır, renkleri bulunduğu yüzey verir: beyazda iki renk, dolu renkli yüzeyde tek renk. */
 export function Logo({ kind: asked = 'wordmark', mono, size = 'md', decorative, testID, style, ref }: LogoProps) {
   const t = useTokens();
-  const messages = useMessages();
+  const messages = useMessages(LogoTexts);
   const ink = useInk();
   const [tofy, go] = mono ? [ink, ink] : [t.logo.color.tofy, t.logo.color.go];
   // Tek renk baskıda uygulama simgesi bulunmaz, yalnızca yazı durur.
@@ -33,7 +33,7 @@ export function Logo({ kind: asked = 'wordmark', mono, size = 'md', decorative, 
     <View
       ref={ref}
       testID={testID}
-      {...(decorative ? { 'aria-hidden': true } : { accessible: true, role: 'img', 'aria-label': messages.Logo.alt })}
+      {...(decorative ? { 'aria-hidden': true } : { accessible: true, role: 'img', 'aria-label': messages.alt })}
       style={[styles.box, { width: t.logo.height[size] * shape.width, aspectRatio: shape.width / shape.height, flexDirection: kind === 'stacked' ? 'column' : 'row' }, style]}
     >
       {kind !== 'wordmark' && (

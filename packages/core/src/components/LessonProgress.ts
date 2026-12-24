@@ -4,6 +4,7 @@ import type { CommonProps } from './shared.ts';
 export interface LessonProgressProps extends CommonProps {
   /** Biten soru sayısı. */
   value: number;
+  /** Görevdeki soru sayısı. */
   total: number;
   /** Verilmezse "Questions" okunur. */
   label?: string | undefined;

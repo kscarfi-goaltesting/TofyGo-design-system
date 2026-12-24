@@ -1,9 +1,9 @@
 .flip {
-  inline-size: 12rem;
+  inline-size: 12rem; /* token-dışı: örneğin ölçüsü */
   padding: 0;
   border: 0;
   background: none;
-  perspective: 60rem;
+  perspective: 60rem; /* token-dışı: dönüşün derinliği */
 }
 
 .flip__card {
@@ -20,7 +20,7 @@
   display: grid;
   grid-area: 1 / 1;
   place-items: center;
-  min-block-size: 8rem;
+  min-block-size: 8rem; /* token-dışı: örneğin ölçüsü */
   border-radius: var(--tg-radius-card);
   background-color: var(--tg-surface-selected);
   color: var(--tg-text-default);

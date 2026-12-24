@@ -1,6 +1,6 @@
 import { Children, isValidElement, type ReactNode } from 'react';
 import { StyleSheet, Text, useWindowDimensions, View } from 'react-native';
-import { useMessages, type MessageTone } from '@tofygo/core';
+import { AlertTexts, commonTexts, useMessages, type MessageTone } from '@tofygo/core';
 import { CheckCircleIcon, CloseIcon, InfoIcon, NotYetIcon, WarningIcon, type IconData } from '@tofygo/icons';
 import { overrideColors, type Tokens } from '@tofygo/tokens/native';
 import { Icon } from '../Icon/Icon.tsx';
@@ -33,7 +33,8 @@ export interface NoticeProps {
  * Dar kapta eylem yazının altına iner ve onunla aynı hizada başlar, geniş kapta sağına geçer.
  */
 export function Notice({ tone, icon = icons[tone], title, children, action, onClose, hug }: NoticeProps) {
-  const messages = useMessages();
+  const messages = useMessages(AlertTexts);
+  const common = useMessages(commonTexts);
   const t = useTokens();
   const wide = useAtLeast('md');
   const { fontScale } = useWindowDimensions();
@@ -59,7 +60,7 @@ export function Notice({ tone, icon = icons[tone], title, children, action, onCl
                 </View>
               )}
               <View style={[grow, { gap: token.textGap, maxWidth: t.measure, paddingTop: lead }]}>
-                <Text aria-label={tone === 'neutral' ? undefined : `${messages.Alert[tone]}: ${title}`} style={[token.type.title, { color: ink }]}>
+                <Text aria-label={tone === 'neutral' ? undefined : `${messages[tone]}: ${title}`} style={[token.type.title, { color: ink }]}>
                   {title}
                 </Text>
                 {parts.length > 0 && (inline ? <Text style={[token.type.text, { color: ink }]}>{children}</Text> : <View>{children}</View>)}
@@ -67,7 +68,7 @@ export function Notice({ tone, icon = icons[tone], title, children, action, onCl
             </View>
             {action && <View style={[styles.action, !wide && icon && { paddingStart: token.iconSize + token.gap }]}>{action}</View>}
           </View>
-          {onClose && <IconButton icon={CloseIcon} label={messages.common.close} size="sm" onPress={onClose} />}
+          {onClose && <IconButton icon={CloseIcon} label={common.close} size="sm" onPress={onClose} />}
         </View>
       </InkContext>
     </TokensContext>
@@ -76,8 +77,8 @@ export function Notice({ tone, icon = icons[tone], title, children, action, onCl
 
 /** Haberin ekran okuyucuya söylenen hâli: "Done: Report saved. Open it from the class page." */
 export function useNoticeText(tone: NoticeTone, title: string, details?: ReactNode): string {
-  const messages = useMessages();
-  const start = tone === 'neutral' ? title : `${messages.Alert[tone]}: ${title}`;
+  const messages = useMessages(AlertTexts);
+  const start = tone === 'neutral' ? title : `${messages[tone]}: ${title}`;
   const rest = textOf(details).trim();
   return rest ? `${start}${/[.!?…]$/.test(start) ? '' : '.'} ${rest}` : start;
 }

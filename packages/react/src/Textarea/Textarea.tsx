@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react';
-import { useControllableState, useMessages, type TextareaProps as CoreTextareaProps } from '@tofygo/core';
+import { TextFieldTexts, useControllableState, useMessages, type TextareaProps as CoreTextareaProps } from '@tofygo/core';
 import { useTofy } from '../TofyProvider/context.ts';
 import { useDisabled } from '../internal/disabled.ts';
 import { FieldBox, FieldShell, useField } from '../internal/field.tsx';
@@ -29,7 +29,7 @@ export function Textarea({
   ...field
 }: TextareaProps) {
   const disabled = useDisabled(off);
-  const messages = useMessages();
+  const messages = useMessages(TextFieldTexts);
   const { audience } = useTofy();
   const [text, setText] = useControllableState({ value, defaultValue, onChange });
   const left = maxLength === undefined ? undefined : Math.max(0, maxLength - text.length);
@@ -43,11 +43,11 @@ export function Textarea({
         left !== undefined && (
           <>
             <span id={ids.extra} className="tg-field__aside">
-              {messages.TextField.charactersLeft(left)}
+              {messages.charactersLeft(left)}
             </span>
             {/* Her harfte değil, yalnızca alan dolunca söylenir: yazılan harfin neden gelmediği anlaşılsın. */}
             <span className="tg-hidden" role="status">
-              {left === 0 ? messages.TextField.charactersLeft(0) : ''}
+              {left === 0 ? messages.charactersLeft(0) : ''}
             </span>
           </>
         )

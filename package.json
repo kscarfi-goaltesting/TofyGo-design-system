@@ -19,6 +19,7 @@
     "storybook:native": "pnpm --filter @tofygo/docs-native storybook",
     "build:site": "node scripts/build-site.ts",
     "matris": "node scripts/matris.mjs",
+    "ai": "node scripts/ai.ts",
     "verify": "node scripts/verify.ts"
   },
   "devDependencies": {

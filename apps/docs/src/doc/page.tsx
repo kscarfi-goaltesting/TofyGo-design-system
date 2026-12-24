@@ -9,6 +9,7 @@ import { kebab, useComponentData, type ComponentData } from './data.ts';
 import { DocLink, Hero, Page, Section } from './layout.tsx';
 import { MotionLab } from './motion.tsx';
 import { Playground } from './playground.tsx';
+import { ScreenPage } from './screen.tsx';
 import { Stage } from './stage.tsx';
 import { Live, readStories, type LiveStory } from './story.tsx';
 import { plainCode, PropTables, TokenTable } from './tables.tsx';
@@ -32,8 +33,14 @@ export const groupTones: Record<string, SurfaceTone> = {
 export const audienceNames = { child: 'Çocuk', adult: 'Yetişkin' } as const;
 const sourceUrl = 'https://github.com/kscarfi-goaltesting/TofyGo-design-system/tree/main/packages';
 
+/** Kendiliğinden kurulan sayfa: örnek ekranın kendi düzeni vardır, kalanı bileşendir. */
+export function AutoPage() {
+  const { csfFile } = useOf('meta') as unknown as { csfFile: { meta: { parameters?: { screen?: string } } } };
+  return csfFile.meta.parameters?.screen ? <ScreenPage name={csfFile.meta.parameters.screen} /> : <ComponentPage />;
+}
+
 /** Her bileşenin belgesi: görev dosyasının 13. bölümündeki on bir parça, o sırayla. */
-export function ComponentPage() {
+function ComponentPage() {
   const { csfFile } = useOf('meta') as unknown as { csfFile: { meta: { title: string }; moduleExports: object } };
   const name = csfFile.meta.title.split('/').at(-1)!;
   const order = use(DocsContext).componentStories().map((story) => story.id);

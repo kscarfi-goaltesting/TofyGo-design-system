@@ -1,4 +1,4 @@
-import { useMessages, type LogoProps as CoreLogoProps } from '@tofygo/core';
+import { LogoTexts, useMessages, type LogoProps as CoreLogoProps } from '@tofygo/core';
 import { loadLockup, logoShape } from '@tofygo/art';
 import { cx } from '../internal/cx.ts';
 import { SvgArt } from '../internal/SvgArt.tsx';
@@ -8,7 +8,7 @@ export interface LogoProps extends CoreLogoProps, WebProps<HTMLSpanElement> {}
 
 /** Harfler ve oranlar marka dosyasındandır, renkleri bulunduğu yüzey verir: beyazda iki renk, dolu renkli yüzeyde tek renk. */
 export function Logo({ kind: asked = 'wordmark', mono, size = 'md', decorative, testID, className, id, ref }: LogoProps) {
-  const messages = useMessages();
+  const messages = useMessages(LogoTexts);
   // Tek renk baskıda uygulama simgesi bulunmaz, yalnızca yazı durur.
   const kind = mono ? 'wordmark' : asked;
   return (
@@ -20,7 +20,7 @@ export function Logo({ kind: asked = 'wordmark', mono, size = 'md', decorative, 
       data-mono={mono || undefined}
       data-size={size}
       data-testid={testID}
-      {...(decorative ? { 'aria-hidden': true } : { role: 'img', 'aria-label': messages.Logo.alt })}
+      {...(decorative ? { 'aria-hidden': true } : { role: 'img', 'aria-label': messages.alt })}
     >
       {kind !== 'wordmark' && <SvgArt name="app-icon" load={() => loadLockup('app-icon')} className="tg-logo__icon" />}
       {kind !== 'app-icon' && (

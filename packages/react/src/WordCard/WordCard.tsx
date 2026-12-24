@@ -1,5 +1,5 @@
 import { useId } from 'react';
-import { useMessages, type WordCardProps as CoreWordCardProps } from '@tofygo/core';
+import { useMessages, WordCardTexts, type WordCardProps as CoreWordCardProps } from '@tofygo/core';
 import { cx } from '../internal/cx.ts';
 import { usePress } from '../internal/press.ts';
 import type { WebProps } from '../internal/web-props.ts';
@@ -9,7 +9,7 @@ import { FaceBadge, WordFace } from '../internal/word-face.tsx';
 export interface WordCardProps extends CoreWordCardProps, WebProps<HTMLElement> {}
 
 export function WordCard({ text, word, source, onPress, status = 'idle', audio, size = 'md', testID, className, id, ref }: WordCardProps) {
-  const messages = useMessages().WordCard;
+  const messages = useMessages(WordCardTexts);
   const nameId = useId();
   const sound = useWordAudio(audio);
   const { props } = usePress({ onPress, sound: 'select' });

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { StyleSheet, Text, TextInput, View, type TextInputInstance } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { useControllableState, useMessages, type PasswordFieldProps as CorePasswordFieldProps } from '@tofygo/core';
+import { PasswordFieldTexts, useControllableState, useMessages, type PasswordFieldProps as CorePasswordFieldProps } from '@tofygo/core';
 import { CheckCircleIcon, EyeIcon, EyeOffIcon } from '@tofygo/icons';
 import { useTokens } from '../TofyProvider/context.ts';
 import { announce } from '../internal/announce.ts';
@@ -15,11 +15,12 @@ import { transition } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 
 export interface PasswordFieldProps extends CorePasswordFieldProps, Omit<NativeProps, 'ref'> {
+  /** Yazı alanına ulaşır: `ref.current?.focus()`. */
   ref?: React.Ref<TextInputInstance> | undefined;
 }
 
 export function PasswordField({ value, defaultValue = '', onChange, onSubmit, purpose = 'current', rules, size = 'md', disabled: off, readOnly, testID, style, ref, ...field }: PasswordFieldProps) {
-  const messages = useMessages().PasswordField;
+  const messages = useMessages(PasswordFieldTexts);
   const t = useTokens();
   const token = t.passwordField;
   const rowItem = useRowItem();

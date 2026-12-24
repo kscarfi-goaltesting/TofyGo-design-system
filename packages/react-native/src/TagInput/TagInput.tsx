@@ -1,6 +1,6 @@
 import { useEffect, useEffectEvent, useLayoutEffect, useRef } from 'react';
 import { StyleSheet, Text, TextInput, View, type HostInstance, type TextInputInstance } from 'react-native';
-import { searchItems, useMessages, useTagInput, type TagInputProps as CoreTagInputProps } from '@tofygo/core';
+import { searchItems, TagInputTexts, useMessages, useTagInput, type TagInputProps as CoreTagInputProps } from '@tofygo/core';
 import { CloseIcon } from '@tofygo/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { useEffects, useTokens } from '../TofyProvider/context.ts';
@@ -14,6 +14,7 @@ import { OptionList } from '../internal/option-list.tsx';
 import { PressBox } from '../internal/press.tsx';
 
 export interface TagInputProps extends CoreTagInputProps, Omit<NativeProps, 'ref'> {
+  /** Yazı alanına ulaşır: `ref.current?.focus()`. */
   ref?: React.Ref<TextInputInstance> | undefined;
 }
 
@@ -22,7 +23,7 @@ const suggested = 4;
 
 export function TagInput({ value, defaultValue, onChange, suggestions, max, placeholder, size = 'md', disabled: off, readOnly, testID, style, ref, ...field }: TagInputProps) {
   const disabled = useDisabled(off);
-  const messages = useMessages().TagInput;
+  const messages = useMessages(TagInputTexts);
   const effects = useEffects();
   const t = useTokens();
   const token = t.tagInput;
@@ -33,6 +34,7 @@ export function TagInput({ value, defaultValue, onChange, suggestions, max, plac
   // Eklenmeyen etiketin nedeni herkese yazar. Yeni yazmaya başlayınca kalkar.
   const refused = news?.type === 'duplicate' && text === '' ? messages.duplicate(news.tags) : isFull && text !== '' ? messages.full(max!) : undefined;
   const shell = { ...field, description: field.description ?? (readOnly ? undefined : messages.hint), message: refused ?? field.message, status: refused ? ('not-yet' as const) : field.status };
+  const fieldLabel = useFieldLabel(shell);
 
   // Etiket virgülle, Enter ile ya da yapıştırınca da eklenir: ses ve duyuru yola değil sonuca bağlıdır.
   const happened = useEffectEvent(() => {
@@ -106,7 +108,7 @@ export function TagInput({ value, defaultValue, onChange, suggestions, max, plac
           {!readOnly && (
             <TextInput
               {...input.props}
-              {...useFieldLabel(shell)}
+              {...fieldLabel}
               testID={testID}
               value={text}
               onChangeText={write}

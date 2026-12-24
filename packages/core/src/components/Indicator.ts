@@ -12,6 +12,7 @@ export interface IndicatorProps extends CommonProps {
   children?: ReactNode | undefined;
   /** Sayı. 9'dan fazlası "9+" yazılır. Çocuk ekranında sayı kullanılmaz. */
   count?: number | undefined;
+  /** Boy. Aynı ad bütün bileşenlerde aynı basamaktır. */
   size?: IndicatorSize | undefined;
   /** Yeni bir şey yoksa `false`. Yer kaplamaya devam eder, sayfa kaymaz. */
   visible?: boolean | undefined;

@@ -1,5 +1,5 @@
 import { StyleSheet, Text } from 'react-native';
-import { useMessages, type BreadcrumbsProps as CoreBreadcrumbsProps } from '@tofygo/core';
+import { BreadcrumbsTexts, useMessages, type BreadcrumbsProps as CoreBreadcrumbsProps } from '@tofygo/core';
 import { ArrowLeftIcon } from '@tofygo/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { useTokens } from '../TofyProvider/context.ts';
@@ -13,7 +13,7 @@ export interface BreadcrumbsProps extends CoreBreadcrumbsProps, NativeProps {}
 /** Telefonda yolun tamamı çizilmez: bir üst sayfaya dönen tek başlık. Üstte sayfa yoksa çizilmez. */
 export function Breadcrumbs({ items, onPress, size = 'md', testID, style, ref }: BreadcrumbsProps) {
   const t = useTokens();
-  const messages = useMessages();
+  const messages = useMessages(BreadcrumbsTexts);
   const rowItem = useRowItem();
   const parent = items.at(-2);
   if (!parent) return null;
@@ -26,7 +26,7 @@ export function Breadcrumbs({ items, onPress, size = 'md', testID, style, ref }:
       still
       sound="back"
       onPress={() => onPress?.(parent.id)}
-      aria-label={messages.Breadcrumbs.backTo(parent.label)}
+      aria-label={messages.backTo(parent.label)}
       pressedFill={token.pressed}
       radius={token.radius}
       touch={{ height }}

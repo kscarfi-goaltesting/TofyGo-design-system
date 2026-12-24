@@ -100,6 +100,9 @@ export function Chip({ children, selected, onPress, size = 'md', disabled, testI
 - Sabit boyda taşma olmasın: `inline-size: var(--_size); max-inline-size: 100%`. Esneyen parçada `min-inline-size: 0`.
 - Başka bileşenin kök sınıfını ezme. Onu bir kaba koy, kabı düzenle. İçindeki rengi değiştirmek için anlamsal değişkeni ez; bileşen token'ları ancak aynı öğede `data-theme` varsa yeniden hesaplanır.
 - Bileşen CSS dosyası TypeScript'ten alınmaz.
+- Kap olan bileşen (`container: tg / inline-size`) `contain-intrinsic-inline-size` satırından sonra `min-inline-size: 0` alır. Yoksa ızgaranın içinde daralmaz.
+- Tam ekran boyu `min-block-size: var(--tg-screen-height, 100dvh)`. Çerçeve ve bölme içinde bu değişken yeniden verilir.
+- `useAtLeast('lg')` web'de pencereye bakar ve sunucuda `false` döner. Yalnızca düzen seçerken kullanılır, bileşen kendi kabına bakar.
 
 ### Hazır parçalar
 
@@ -177,6 +180,9 @@ export function Chip({ children, selected, onPress, size = 'md', disabled, testI
 - Kapsamda renk değişecekse `overrideColors(t, { 'text.soft': … })` ve `TokensContext`.
 - **Yalnızca native'de olan parçalar:** `useSlide` ve `Slide` (kayan zemin), `SectionBody` (açılan bölüm), `useScreenReader()` (okuyucu açık mı), `Notice hug` (içeriği kadar geniş), `RowContext` (`true`, `'cell'` eşit pay, `'fill'` satırı doldurur).
 - `GestureHandlerRootView` `ref` almaz: dışına `View` konur.
+- Uygulamanın kökünde `SafeAreaProvider` bulunur ve fontlar yüklenmeden hiçbir şey çizilmez. Yazı ölçen bileşenler yanlış ölçer.
+- Alt parçalar (`NavigationBar`, `ActionBar`, `FeedbackBar`) güvenli alan payını kendileri bırakır. Kendi kayan kutusu olan ekran `useScroller()` kullanır.
+- Ses ve video bağdaştırıcısı prop ile değil `TofyProvider` ile gelir: `createAudio`, `createVideo`.
 - Pencere açan bileşen `Modal` kullanır. `Modal` ayrı bir köktür: içine `InterruptArea` koy, bağlamlar kendiliğinden geçer.
 - React Native Web görünümü bir önizlemedir. Native'de olmayan bir şeyi (örneğin `onMouseEnter`, CSS sınıfı) kullanma.
 
@@ -254,7 +260,7 @@ TofyGo bir yolculuktur: büyük tek renkli yüzeyler, köşeden taşan dev pati 
 
 ## Metin
 
-- Sabit metin bileşene yazılmaz: `useMessages().X`. Eksik metin varsa istek olarak yaz.
+- Sabit metin bileşene yazılmaz: `useMessages(XTexts)`. Eksik metin varsa istek olarak yaz.
 - Çocuk ekranı İngilizcedir. Cümle en çok 8 kelime, ekranda en fazla bir ünlem. "wrong", "lost", "fail", "hurry", "perfect" ve benzeri yok.
 - Örnek veri açıkça örnektir ve gerçek kişi, okul ya da şirket adı taşımaz: "Deniz", "Class 4B", "name@example.com". Hikâyede sahte istatistik, yorum ve başarı oranı yok.
 
@@ -325,11 +331,23 @@ Test bir kuralı anlatır ve adı Türkçe bir cümledir: "ilk yanlışta doğru
 - [ ] Belge kendi başına anlaşılıyor
 - [ ] İki platformda prop adları ve davranış aynı; ayrılan yer belgede yazıyor
 
+## Ekran kurarken
+
+Altı örnek `apps/docs/src/screens/` içindedir. Hepsi tek dosyadır ve iki platformda çalışır.
+
+- Dış kap `SafeAreaScreen`. Yetişkinin geniş ekranında `width="wide"`.
+- Alttaki ana iş `footer` ile verilir: `ActionBar`, `FeedbackBar` ya da `NavigationBar`.
+- Sorudan soruya geçerken `useAnswerFlow({ questionId })` verilir, `key` gerekmez.
+- Lila ve renkli yüzeyde ikinci iş `quiet` butondur. Ana buton yine tektir.
+- Tofy'nin karesinde saydam pay vardır. `sm` Tofy'nin yanında `Stack gap="none"` kullanılır.
+- Dil seçeneğinde `lang` verilir. Ekran okuyucu her adı kendi diliyle okur.
+- Sürükle bırak her zaman butonla da yapılır.
+
 ## Daha önce yapılmış hatalar
 
 - Sekmenin kimliği gösterilen addan üretildi. Addaki boşluk `aria-controls`'u bozdu: kimlik sıra numarasıyla kurulur.
 - Küçük boyun dokunma alanı kayan bir kutuda kesildi. Pay kutunun kendi dolgusuna konur.
-- `useLocale()` metin vermez, dil verir. Metin `useMessages()` ile gelir.
+- `useLocale()` metin vermez, dil verir. Metin `useMessages(XTexts)` ile gelir.
 - Aynı token adı iki türde kullanıldı (yazı ve renk), derleme durdu.
 - `toHaveTextContent('…')` metnin tamamını ister. Bir parça aranıyorsa `element().textContent` okunur.
 - Kapsamda anlamsal değişken ezildi ama bileşen token'ı değişmedi: aynı öğede `data-theme` yoktu.
@@ -343,4 +361,5 @@ Test bir kuralı anlatır ve adı Türkçe bir cümledir: "ilk yanlışta doğru
 - Native'de ham bir `paddingHorizontal: 2` denetimden döndü: ölçü her zaman token'dan gelir.
 - axe, belirme bitmeden koştu ve yarı saydam yazıda kontrast hatası verdi. Test önce hareketin bitmesini bekler.
 - Gizli yazı komşusuyla birleşip okundu ("lettersdone"). Gizli parçanın başına ve sonuna noktalama konur.
+- `react-aria/private/live-announcer/LiveAnnouncer` özel bir yoldur. React Aria yükseltilince önce bu satır denenir.
 - jest'te `getByRole` yalnızca `accessible` öğeyi bulur; grup için `getByLabelText`, açık katmanın içi için `includeHiddenElements: true` gerekir.

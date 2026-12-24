@@ -2,16 +2,17 @@ import { useState } from 'react';
 import { describe, expect, it } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { configure } from 'vitest-browser-react/pure';
-import { LocaleProvider, MessagesProvider, useLocale, useMessages } from '../../src/messages/index.ts';
+import { commonTexts, LocaleProvider, MessagesProvider, ParentGateTexts, useLocale, useMessages } from '../../src/messages/index.ts';
 
 configure({ reactStrictMode: true });
 
 function Words({ id }: { id: string }) {
-  const { common, ParentGate } = useMessages();
+  const common = useMessages(commonTexts);
+  const gate = useMessages(ParentGateTexts);
   const { locale, tag } = useLocale();
   return (
     <p data-testid={id} lang={tag}>
-      {[locale, common.close, common.next, ParentGate.question(14, 6)].join(' | ')}
+      {[locale, common.close, common.next, gate.question(14, 6)].join(' | ')}
     </p>
   );
 }

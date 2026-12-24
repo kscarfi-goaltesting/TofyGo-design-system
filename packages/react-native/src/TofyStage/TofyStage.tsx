@@ -1,7 +1,7 @@
 import { useEffect, useEffectEvent, useState } from 'react';
 import { AppState, Image, Pressable, StyleSheet, View } from 'react-native';
 import LottieView from 'lottie-react-native';
-import { shouldTofyPlay, timing, useMessages, useTofyStage, type TofyMotion, type TofyStageProps as CoreTofyStageProps } from '@tofygo/core';
+import { shouldTofyPlay, timing, TofyStageTexts, useMessages, useTofyStage, type TofyMotion, type TofyStageProps as CoreTofyStageProps } from '@tofygo/core';
 import { tofyMotions } from '@tofygo/motion';
 import { tofyMotionSources } from '@tofygo/motion/native/motions';
 import { tofyStillSources } from '@tofygo/motion/native/stills';
@@ -25,7 +25,7 @@ function useForeground(): boolean {
 }
 
 export function TofyStage({ motion, size = 'md', playKey, paused, delay = 0, alt, interactive, onEnd, testID, style, ref }: TofyStageProps) {
-  const messages = useMessages();
+  const messages = useMessages(TofyStageTexts);
   const effects = useEffects();
   const t = useTokens();
   const reducedMotion = useReducedMotion();
@@ -65,7 +65,7 @@ export function TofyStage({ motion, size = 'md', playKey, paused, delay = 0, alt
   useInterrupt(stage.phase === 'playing' && !loop, stage.end);
 
   const shown = plays ? stage.motion : motion;
-  const label = alt ?? messages.TofyStage[shown];
+  const label = alt ?? messages[shown];
   const side = t.tofyStage.size[size];
   return (
     <View ref={ref} testID={testID} style={[{ width: side, height: side, maxWidth: '100%' }, style]} {...(interactive ? {} : label ? { role: 'img', 'aria-label': label, accessible: true } : { 'aria-hidden': true })}>
@@ -85,7 +85,7 @@ export function TofyStage({ motion, size = 'md', playKey, paused, delay = 0, alt
           style={[styles.fill, !started && styles.waiting]}
         />
       )}
-      {interactive && <Pressable role="button" aria-label={messages.TofyStage.greet} onPress={() => setGreeting({ asked, count: greets + 1 })} style={[styles.fill, { borderRadius: t.radius.card }]} />}
+      {interactive && <Pressable role="button" aria-label={messages.greet} onPress={() => setGreeting({ asked, count: greets + 1 })} style={[styles.fill, { borderRadius: t.radius.card }]} />}
     </View>
   );
 }

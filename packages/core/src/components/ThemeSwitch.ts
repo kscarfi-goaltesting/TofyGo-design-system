@@ -8,7 +8,10 @@ export type ThemeChoice = (typeof themeChoices)[number];
 export interface ThemeSwitchProps extends CommonProps {
   /** Verilmezse "Theme" yazar. */
   label?: string | undefined;
+  /** Seçili tema. `auto` cihazı izler. */
   value: ThemeChoice;
+  /** Tema seçilince adıyla çalışır. */
   onChange: (value: ThemeChoice) => void;
+  /** Boy. Aynı ad bütün bileşenlerde aynı basamaktır. */
   size?: SwitcherSize | undefined;
 }

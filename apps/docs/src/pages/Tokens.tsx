@@ -1,6 +1,5 @@
 import { useDeferredValue, useMemo, useState } from 'react';
-import { TextField } from '@tofygo/react';
-import { SegmentedControl, Select } from '../doc/controls.tsx';
+import { SearchField, SegmentedControl, Select } from '@tofygo/react';
 import { useTokenMeta, type TokenMeta } from '../doc/data.ts';
 import { CopyTile, Facts, List } from '../doc/kit.tsx';
 import { Hero, Page, Section } from '../doc/layout.tsx';
@@ -25,7 +24,7 @@ function Explorer({ tokens }: { tokens: TokenMeta[] }) {
   return (
     <div className="doc-explorer">
       <div className="doc-play__props">
-        <TextField label="Token ara" value={query} onChange={setQuery} placeholder="kenar, 24 px, #8350da…" />
+        <SearchField label="Token ara" size="sm" value={query} onChange={setQuery} placeholder="kenar, 24 px, #8350da…" resultCount={text ? found.length : undefined} emptyMessage="Sonuç yok. Daha kısa bir kelime deneyin." />
         <SegmentedControl
           label="Katman"
           hideLabel
@@ -37,9 +36,9 @@ function Explorer({ tokens }: { tokens: TokenMeta[] }) {
           }}
           options={layers}
         />
-        <Select label="Grup" value={group} onChange={setGroup} options={[{ value: 'all', label: 'Hepsi' }, ...groups.map((value) => ({ value, label: value }))]} />
+        <Select label="Grup" size="sm" value={group} onChange={setGroup} options={[{ value: 'all', label: 'Hepsi' }, ...groups.map((value) => ({ value, label: value }))]} />
       </div>
-      <p role="status">
+      <p>
         {found.length} token{text && ', bütün katmanlarda'}
       </p>
       <ul className="doc-tokens">

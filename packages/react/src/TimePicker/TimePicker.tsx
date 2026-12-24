@@ -1,5 +1,5 @@
 import { use, useId, useLayoutEffect, useRef, useState } from 'react';
-import { minutesOf, parseTypedTime, timeOptions, timeString, useMessages, useTypedValue, type TimePickerProps as CoreTimePickerProps, type TimePickerSize, type TimeString } from '@tofygo/core';
+import { minutesOf, parseTypedTime, timeOptions, TimePickerTexts, timeString, useMessages, useTypedValue, type TimePickerProps as CoreTimePickerProps, type TimePickerSize, type TimeString } from '@tofygo/core';
 import { CheckIcon, ClockIcon } from '@tofygo/icons';
 import { Button } from '../Button/Button.tsx';
 import { useAfterPress } from '../internal/after-press.ts';
@@ -23,7 +23,7 @@ export interface TimePickerProps extends CoreTimePickerProps, WebProps<HTMLInput
 
 export function TimePicker({ value, defaultValue, onChange, min, max, step = 30, size = 'md', disabled: off, readOnly, name, form, required, testID, className, id, ref, ...given }: TimePickerProps) {
   const disabled = useDisabled(off);
-  const messages = useMessages().TimePicker;
+  const messages = useMessages(TimePickerTexts);
   const [isOpen, setOpen] = useState(use(PreviewContext));
   const button = useRef<HTMLElement>(null);
   const panel = useId();

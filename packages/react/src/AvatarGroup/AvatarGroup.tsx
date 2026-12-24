@@ -1,4 +1,4 @@
-import { useMessages, type AvatarGroupProps as CoreAvatarGroupProps } from '@tofygo/core';
+import { AvatarGroupTexts, useMessages, type AvatarGroupProps as CoreAvatarGroupProps } from '@tofygo/core';
 import { Avatar } from '../Avatar/Avatar.tsx';
 import { cx } from '../internal/cx.ts';
 import type { WebProps } from '../internal/web-props.ts';
@@ -6,7 +6,7 @@ import type { WebProps } from '../internal/web-props.ts';
 export interface AvatarGroupProps extends CoreAvatarGroupProps, WebProps<HTMLUListElement> {}
 
 export function AvatarGroup({ label, avatars, max = Infinity, size = 'md', testID, className, id, ref }: AvatarGroupProps) {
-  const messages = useMessages();
+  const messages = useMessages(AvatarGroupTexts);
   const rest = avatars.length - max;
   return (
     // Safari imi kaldırılmış listeyi liste saymaz; rol onu geri verir.
@@ -19,7 +19,7 @@ export function AvatarGroup({ label, avatars, max = Infinity, size = 'md', testI
       {rest > 0 && (
         <li className="tg-avatar-group__more">
           <span aria-hidden="true">+{rest}</span>
-          <span className="tg-hidden">{messages.AvatarGroup.more(rest)}</span>
+          <span className="tg-hidden">{messages.more(rest)}</span>
         </li>
       )}
     </ul>

@@ -1,5 +1,5 @@
 import { StyleSheet, Text, View } from 'react-native';
-import { useMessages, type QuestionHeaderProps as CoreQuestionHeaderProps } from '@tofygo/core';
+import { QuestionHeaderTexts, useMessages, type QuestionHeaderProps as CoreQuestionHeaderProps } from '@tofygo/core';
 import { AudioButton } from '../AudioButton/AudioButton.tsx';
 import { useTokens } from '../TofyProvider/context.ts';
 import { useRowItem } from '../internal/container.tsx';
@@ -9,7 +9,7 @@ import type { NativeProps } from '../internal/native-props.ts';
 export interface QuestionHeaderProps extends CoreQuestionHeaderProps, NativeProps {}
 
 export function QuestionHeader({ children, audio, onListen, playing, position, testID, style, ref }: QuestionHeaderProps) {
-  const messages = useMessages().QuestionHeader;
+  const messages = useMessages(QuestionHeaderTexts);
   const t = useTokens();
   const ink = useInk();
   const rowItem = useRowItem();

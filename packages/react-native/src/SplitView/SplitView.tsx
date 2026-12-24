@@ -1,6 +1,6 @@
 import { useEffect, useEffectEvent, useRef } from 'react';
 import { BackHandler, Platform, StyleSheet, View, type HostInstance } from 'react-native';
-import { useMessages, type SplitViewProps as CoreSplitViewProps } from '@tofygo/core';
+import { SplitViewTexts, useMessages, type SplitViewProps as CoreSplitViewProps } from '@tofygo/core';
 import { ArrowLeftIcon } from '@tofygo/icons';
 import { Button } from '../Button/Button.tsx';
 import { Divider } from '../Divider/Divider.tsx';
@@ -13,7 +13,7 @@ export interface SplitViewProps extends CoreSplitViewProps, NativeProps {}
 
 export function SplitView({ list, detail, listLabel, detailLabel, showDetail, onBack, listWidth = 'sm', testID, style, ref }: SplitViewProps) {
   const t = useTokens();
-  const messages = useMessages();
+  const messages = useMessages(SplitViewTexts);
   const { reached, onLayout } = useContainer();
   // Geniş liste, ayrıntıya da yer kalınca yan yana gelir.
   const wide = reached.includes(listWidth === 'md' ? 'lg' : 'md');
@@ -59,7 +59,7 @@ export function SplitView({ list, detail, listLabel, detailLabel, showDetail, on
         <View role="region" aria-label={detailLabel} style={[styles.fill, !wide && !showDetail && styles.gone]}>
           {!wide && (
             <View style={[styles.line, { marginBottom: token.backGap }]}>
-              <Button ref={back} size="sm" variant="secondary" icon={ArrowLeftIcon} accessibilityLabel={messages.SplitView.back(listLabel)} onPress={onBack}>
+              <Button ref={back} size="sm" variant="secondary" icon={ArrowLeftIcon} accessibilityLabel={messages.back(listLabel)} onPress={onBack}>
                 {listLabel}
               </Button>
             </View>

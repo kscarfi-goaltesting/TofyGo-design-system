@@ -1,5 +1,4 @@
-import { useFileUpload } from '@tofygo/core';
-import { Button, Card, FileUpload, Stack } from '@tofygo/ui';
+import { Button, Card, FileUpload, Stack, useFileUpload } from '@tofygo/ui';
 
 export default function Example() {
   // Gerçek uygulamada onUpload yüklemeyi başlatır ve ilerledikçe upload.progress çağırır.

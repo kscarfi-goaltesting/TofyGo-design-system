@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import Animated, { useAnimatedStyle } from 'react-native-reanimated';
-import { useLoadingDelay, useMessages, type SpeakButtonProps as CoreSpeakButtonProps } from '@tofygo/core';
+import { SpeakButtonTexts, useLoadingDelay, useMessages, type SpeakButtonProps as CoreSpeakButtonProps } from '@tofygo/core';
 import { ListenIcon, MicrophoneIcon, MicrophoneOffIcon, SpeakingIcon } from '@tofygo/icons';
 import { Button } from '../Button/Button.tsx';
 import { Icon } from '../Icon/Icon.tsx';
@@ -22,7 +22,7 @@ export interface SpeakButtonProps extends CoreSpeakButtonProps, NativeProps {}
 const arrive = fromTokens((t) => settleFrom(t.scale.mark));
 
 export function SpeakButton({ text, phase, onStart, onStop, level = 0, onSkip, size = 'xl', disabled: off, privacyNote, testID, style, ref }: SpeakButtonProps) {
-  const messages = useMessages().SpeakButton;
+  const messages = useMessages(SpeakButtonTexts);
   const disabled = useDisabled(off);
   const t = useTokens();
   const token = t.speakButton;

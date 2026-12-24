@@ -1,0 +1,14 @@
+import type { ScreenDoc } from '../../doc.ts';
+
+export default {
+  summary: 'Ebeveynin haftalık raporu: çocuk ne yaptı, evde ne yapılabilir.',
+  tone: 'sun',
+  device: 'phone',
+  tryIt: ['Geçen haftayı seçin. Kartlar yerinde kalır, içleri değişir.', 'Aşağıdaki bir göreve basın. Ayrıntısı alttan açılır.', 'Paneli Escape ile, dışına basarak ya da aşağı çekerek kapatın.'],
+  why: [
+    { topic: 'Kıyas yok', text: 'Yüzde, sıralama ve düşen ok bulunmaz. Çubuklar yalnızca biten görevleri sayar.' },
+    { topic: 'Tek işle biter', text: 'Raporun sonunda yapılacak tek iş vardır. Ebeveyn uzun bir listeyle baş başa kalmaz.' },
+    { topic: 'Evde, ekransız', text: 'Sarı kart uygulama istemeyen küçük bir iş önerir. Ekrandaki tek vurgu odur.' },
+    { topic: 'Tofy burada yok', text: 'Rapor yetişkinle yetişkin gibi konuşur. Ayı ve kutlama çocuğun ekranında kalır.' },
+  ],
+} satisfies ScreenDoc;

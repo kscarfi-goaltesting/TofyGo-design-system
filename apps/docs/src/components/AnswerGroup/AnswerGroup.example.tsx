@@ -1,5 +1,4 @@
-import { useAnswerFlow } from '@tofygo/core';
-import { AnswerGroup, FeedbackBar, Stack, Text } from '@tofygo/ui';
+import { AnswerGroup, FeedbackBar, Stack, Text, useAnswerFlow } from '@tofygo/ui';
 
 const options = [
   { value: 'cat', label: 'a cat' },

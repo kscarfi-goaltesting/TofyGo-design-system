@@ -1,4 +1,4 @@
-import { useControllableState, useMessages, type RadioGroupProps as CoreRadioGroupProps } from '@tofygo/core';
+import { commonTexts, useControllableState, useMessages, type RadioGroupProps as CoreRadioGroupProps } from '@tofygo/core';
 import { Choice, ChoiceBox } from '../internal/choice.tsx';
 import { ChoiceList } from '../internal/choice-list.tsx';
 import { useDisabled } from '../internal/disabled.ts';
@@ -8,7 +8,7 @@ import type { NativeProps } from '../internal/native-props.ts';
 export interface RadioGroupProps extends CoreRadioGroupProps, NativeProps {}
 
 export function RadioGroup({ options, value, defaultValue = null, onChange, orientation = 'vertical', size = 'md', disabled: off, readOnly, testID, style, ref, ...field }: RadioGroupProps) {
-  const messages = useMessages();
+  const messages = useMessages(commonTexts);
   const disabled = useDisabled(off);
   const [picked, setPicked] = useControllableState<string | null>({ value, defaultValue, onChange: onChange && ((next) => next !== null && onChange(next)) });
   return (
@@ -27,7 +27,7 @@ export function RadioGroup({ options, value, defaultValue = null, onChange, orie
                 description={option.description}
                 icon={option.icon}
                 size={size}
-                position={messages.common.position(index + 1, options.length)}
+                position={messages.position(index + 1, options.length)}
                 disabled={closed}
                 readOnly={readOnly}
                 inline={inline}

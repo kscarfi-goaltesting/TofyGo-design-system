@@ -7,11 +7,14 @@ export type LetterTileStatus = (typeof letterTileStatuses)[number];
 
 /** Bir harf. Yazısı Atkinson'dır: büyük I ile küçük l ayrılır. */
 export interface LetterTileProps extends CommonProps {
+  /** Tek harf. */
   letter: string;
   /** `placed`: harf kelimedeki yerine gitti, tepside boşluğu kaldı. */
   status?: LetterTileStatus | undefined;
+  /** Basılınca çalışır. */
   onPress?: (() => void) | undefined;
   /** Harfin yeri: "Letter 2 of 5". */
   position?: string | undefined;
+  /** Boy. Aynı ad bütün bileşenlerde aynı basamaktır. */
   size?: LetterTileSize | undefined;
 }

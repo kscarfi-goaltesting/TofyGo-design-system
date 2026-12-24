@@ -22,6 +22,8 @@ export interface SpeakButtonProps extends CommonProps {
   onSkip?: (() => void) | undefined;
   /** Kaydın saklanıp saklanmadığını ebeveyne söyleyen cümle. Doğrusunu uygulama bilir; verilmezse hiçbir şey yazılmaz. */
   privacyNote?: string | undefined;
+  /** Boy. Aynı ad bütün bileşenlerde aynı basamaktır. */
   size?: SpeakButtonSize | undefined;
+  /** Şimdilik kullanılamaz. Nedeni yakınında yazılır. */
   disabled?: boolean | undefined;
 }

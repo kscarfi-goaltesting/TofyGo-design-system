@@ -1,7 +1,7 @@
 import { use } from 'react';
 import { Image, StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { useMessages, type AnswerOptionProps as CoreAnswerOptionProps } from '@tofygo/core';
+import { AnswerOptionTexts, useMessages, type AnswerOptionProps as CoreAnswerOptionProps } from '@tofygo/core';
 import { wordSources } from '@tofygo/art/native';
 import { CheckIcon, NotYetIcon } from '@tofygo/icons';
 import { useTokens } from '../TofyProvider/context.ts';
@@ -16,7 +16,7 @@ import { StateLayer } from '../internal/StateLayer.tsx';
 export interface AnswerOptionProps extends CoreAnswerOptionProps, NativeProps {}
 
 export function AnswerOption({ value, label, status = 'idle', onChoose, word, source, size = 'lg', layout = 'list', lang = 'en', testID, style, ref }: AnswerOptionProps) {
-  const messages = useMessages();
+  const messages = useMessages(AnswerOptionTexts);
   const t = useTokens();
   const settled = use(SettledContext);
   const token = t.answerOption;
@@ -82,7 +82,7 @@ export function AnswerOption({ value, label, status = 'idle', onChoose, word, so
       <View style={[styles.result, { gap: token.gap }, grid && { minHeight: t.size.icon.sm }]}>
         {status !== 'idle' && (
           <Animated.View key={status} style={!settled && animate([fade, t.motion.fade, { delay }])}>
-            <Text style={[t.type.helperStrong, { color: t.text.default }]}>{messages.AnswerOption[status]}</Text>
+            <Text style={[t.type.helperStrong, { color: t.text.default }]}>{messages[status]}</Text>
           </Animated.View>
         )}
         {found && <Mark icon={CheckIcon} visible tone="correct" delay={delay} settled={settled} />}
@@ -95,6 +95,7 @@ export function AnswerOption({ value, label, status = 'idle', onChoose, word, so
 const styles = StyleSheet.create({
   box: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', alignContent: 'center' },
   tile: { flexDirection: 'column', flexWrap: 'nowrap', justifyContent: 'flex-start' },
+  // token-dışı: web'deki `5ch`in karşılığı, ikonun yanında en az bu kadar yazı kalır
   label: { flexGrow: 1, flexShrink: 1, flexBasis: 72 },
   caption: { flexShrink: 1, maxWidth: '100%' },
   center: { textAlign: 'center' },

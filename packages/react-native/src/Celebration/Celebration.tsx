@@ -1,7 +1,7 @@
 import { useEffect, useEffectEvent, useRef, useState, type ReactNode } from 'react';
 import { StyleSheet, View, type HostInstance } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { celebrationDuration, celebrationMoments, celebrationMotion, useCelebrationMoments, useMessages, type CelebrationProps as CoreCelebrationProps } from '@tofygo/core';
+import { celebrationDuration, celebrationMoments, celebrationMotion, CelebrationTexts, useCelebrationMoments, useMessages, type CelebrationProps as CoreCelebrationProps } from '@tofygo/core';
 import { InkIcon } from '@tofygo/icons';
 import { tofyMotions } from '@tofygo/motion';
 import type { Tokens } from '@tofygo/tokens/native';
@@ -33,7 +33,7 @@ export function Celebration(props: CelebrationProps) {
 const inkRise = fromTokens((t: Tokens) => rise(t.offset.enter));
 
 function Show({ kind, title, stars, city, ink, taskNumber, actionLabel, onAction, testID, style, ref }: CelebrationProps) {
-  const messages = useMessages().Celebration;
+  const messages = useMessages(CelebrationTexts);
   const effects = useEffects();
   const t = useTokens();
   const token = t.celebration;

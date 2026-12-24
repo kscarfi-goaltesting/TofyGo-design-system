@@ -1,4 +1,4 @@
-import { useMessages, type QuestionHeaderProps as CoreQuestionHeaderProps } from '@tofygo/core';
+import { QuestionHeaderTexts, useMessages, type QuestionHeaderProps as CoreQuestionHeaderProps } from '@tofygo/core';
 import { AudioButton } from '../AudioButton/AudioButton.tsx';
 import { cx } from '../internal/cx.ts';
 import type { WebProps } from '../internal/web-props.ts';
@@ -6,7 +6,7 @@ import type { WebProps } from '../internal/web-props.ts';
 export interface QuestionHeaderProps extends CoreQuestionHeaderProps, WebProps<HTMLElement> {}
 
 export function QuestionHeader({ children, audio, onListen, playing, position, testID, className, id, ref }: QuestionHeaderProps) {
-  const messages = useMessages().QuestionHeader;
+  const messages = useMessages(QuestionHeaderTexts);
   const listens = audio !== undefined || onListen !== undefined;
   return (
     // `header` sayfanın üst bölümü sayılmasın: rolü kaldırılır, sorunun kendisi başlıktır.

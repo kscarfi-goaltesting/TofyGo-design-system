@@ -34,11 +34,12 @@ export function ScreenTransition({ screenKey, children, direction, kind, onEnd, 
   const isWalk = playing && way.kind === 'city' && !reached.includes('md') && !reduced;
   const isPage = playing && !isWalk;
 
-  const end = useEffectEvent(() => {
+  const finish = () => {
     way.end();
     onEnd?.();
-  });
-  useInterrupt(playing, () => end());
+  };
+  const end = useEffectEvent(finish);
+  useInterrupt(playing, finish);
   const length = Math.max(t.motion.screen.duration, t.motion.fade.duration);
   useEffect(() => {
     if (!isPage) return;
@@ -82,7 +83,7 @@ export function ScreenTransition({ screenKey, children, direction, kind, onEnd, 
         {isWalk && (
           // Yeni şehre geçiş: Tofy tek renk zeminde yürür, bitince yeni ekran altında hazırdır.
           <Animated.View aria-hidden style={[styles.walk, { zIndex: t.layer.raised, backgroundColor: token.walk }, animate([fade, t.motion.fade])]}>
-            <TofyStage key={run} motion="pass-by" size="lg" alt="" onEnd={() => end()} style={styles.across} />
+            <TofyStage key={run} motion="pass-by" size="lg" alt="" onEnd={finish} style={styles.across} />
           </Animated.View>
         )}
       </ContainerScope>

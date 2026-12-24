@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { answerMoment } from '@tofygo/core';
 import { PlayIcon } from '@tofygo/icons';
-import { AnswerGroup, Button, FeedbackBar, Stack, Text, useAnswerFlow, useReducedMotion } from '@tofygo/react';
-import { SegmentedControl } from '../doc/controls.tsx';
+import { AnswerGroup, Button, FeedbackBar, SegmentedControl, Stack, Text, useAnswerFlow, useReducedMotion } from '@tofygo/react';
 import { useTokenMeta, type TokenMeta } from '../doc/data.ts';
 import { List, PageRules, Table } from '../doc/kit.tsx';
 import { Hero, Page, Section } from '../doc/layout.tsx';

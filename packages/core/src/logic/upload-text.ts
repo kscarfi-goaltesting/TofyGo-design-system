@@ -1,13 +1,14 @@
 import { useState } from 'react';
 import type { FileUploadProps, PickedFile, UploadItem } from '../components/FileUpload.ts';
 import { useLocale, useMessages } from '../messages/provider.tsx';
+import { FileUploadTexts } from '../messages/texts.ts';
 import { acceptNames, formatFileSize, sortPickedFiles } from './file-upload.ts';
 
 type Options = Pick<FileUploadProps, 'accept' | 'multiple' | 'maxBytes' | 'files' | 'onPick' | 'status' | 'message'>;
 
 /** FileUpload'un iki platformda da aynı olan işi: ayırma, sınırların ve olanların cümlesi. */
 export function useUploadText({ accept, multiple = false, maxBytes, files = [], onPick, status, message }: Options) {
-  const messages = useMessages().FileUpload;
+  const messages = useMessages(FileUploadTexts);
   const { locale } = useLocale();
   const [refused, setRefused] = useState<string>();
   const [news, setNews] = useState('');

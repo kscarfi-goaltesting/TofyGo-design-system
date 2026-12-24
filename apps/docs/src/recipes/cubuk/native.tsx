@@ -13,6 +13,7 @@ export default function Bar() {
         accessibilityRole="progressbar"
         accessibilityLabel="Lesson"
         accessibilityValue={{ min: 0, max: 10, now: done }}
+        // token-dışı: örneğin ölçüsü
         style={{ width: 256, height: 20, overflow: 'hidden', borderRadius: t.radius.full, backgroundColor: t.fill.progress.empty }}
       >
         <Animated.View

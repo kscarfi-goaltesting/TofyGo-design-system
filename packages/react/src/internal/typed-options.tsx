@@ -4,7 +4,7 @@ import { destroyAnnouncer } from 'react-aria/private/live-announcer/LiveAnnounce
 import { ListBoxContext, ListStateContext } from 'react-aria-components/ListBox';
 import { PopoverContext } from 'react-aria-components/Popover';
 import { ComboBoxStateContext } from 'react-aria-components/ComboBox';
-import { useMessages, type ControlSize } from '@tofygo/core';
+import { ComboboxTexts, useMessages, type ControlSize } from '@tofygo/core';
 import { optionSizes } from './option-list.tsx';
 import { AnchoredLayer } from './overlay.tsx';
 import { PreviewContext } from './preview.ts';
@@ -38,6 +38,7 @@ export function OptionLayer({ box, title, size, children }: OptionLayerProps) {
     if (!isOpen || !box.current) return;
     const observer = new ResizeObserver(() => setWidth(box.current?.offsetWidth ?? 0));
     observer.observe(box.current);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- genişlik ancak çizildikten sonra ölçülür; ilk karede yanlış durmasın
     setWidth(box.current.offsetWidth);
     return () => observer.disconnect();
   }, [isOpen, box]);
@@ -63,7 +64,7 @@ export function OptionLayer({ box, title, size, children }: OptionLayerProps) {
 
 /** Listenin durumunu söyler: kaç sonuç var, bekleniyor mu, sonuç yok mu. */
 export function OptionStatus({ field, loading, empty }: { field: RefObject<HTMLElement | null>; loading?: boolean | undefined; empty: string }) {
-  const messages = useMessages().Combobox;
+  const messages = useMessages(ComboboxTexts);
   const state = use(ComboBoxStateContext);
   const preview = use(PreviewContext);
   const open = !preview && state !== null && state.isOpen;

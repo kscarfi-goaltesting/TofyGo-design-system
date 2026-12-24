@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react';
-import { useControllableState, useMessages, type NumberPadProps as CoreNumberPadProps } from '@tofygo/core';
+import { NumberPadTexts, useControllableState, useMessages, type NumberPadProps as CoreNumberPadProps } from '@tofygo/core';
 import { BackspaceIcon, CheckIcon } from '@tofygo/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { useDisabled } from '../internal/disabled.ts';
@@ -12,7 +12,7 @@ export interface NumberPadProps extends CoreNumberPadProps, WebProps<HTMLInputEl
 const digits = ['1', '2', '3', '4', '5', '6', '7', '8', '9'] as const;
 
 export function NumberPad({ label, value, defaultValue = '', onChange, maxLength, onSubmit, size = 'md', disabled: off, name, form, testID, className, id, ref }: NumberPadProps) {
-  const messages = useMessages().NumberPad;
+  const messages = useMessages(NumberPadTexts);
   const disabled = useDisabled(off);
   const { ids } = useField({ label, id });
   const [typed, setTyped] = useControllableState({ value, defaultValue, onChange });

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { audioRates, soundGate, useAudioPlayer, useLoadingDelay, useMessages, type AudioButtonProps as CoreAudioButtonProps } from '@tofygo/core';
+import { AudioButtonTexts, audioRates, soundGate, useAudioPlayer, useLoadingDelay, useMessages, type AudioButtonProps as CoreAudioButtonProps } from '@tofygo/core';
 import { ListenIcon, SlowIcon, SoundOffIcon } from '@tofygo/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { Spinner } from '../Spinner/Spinner.tsx';
@@ -13,7 +13,7 @@ import type { WebProps } from '../internal/web-props.ts';
 export interface AudioButtonProps extends CoreAudioButtonProps, WebProps<HTMLButtonElement> {}
 
 export function AudioButton({ text, label, source, onPress, playing: given, loading: waiting, onEnd, slow, size = slow ? 'md' : 'lg', disabled: off, testID, className, id, ref }: AudioButtonProps) {
-  const messages = useMessages().AudioButton;
+  const messages = useMessages(AudioButtonTexts);
   const disabled = useDisabled(off);
   const { createAudio = browserAudio } = useTofy();
   const player = useAudioPlayer({ source: source ?? '', createAudio, rate: slow ? audioRates[0] : 1, onPhaseChange: (phase) => phase === 'ended' && onEnd?.() });

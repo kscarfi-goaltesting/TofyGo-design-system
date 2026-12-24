@@ -3,7 +3,7 @@ import { Image, Pressable, StyleSheet, Text, View, type GestureResponderEvent } 
 import Animated from 'react-native-reanimated';
 import { sceneAspectRatio } from '@tofygo/art';
 import { sceneSources } from '@tofygo/art/native';
-import { sceneBox, sceneHit, useHiddenObjects, useMessages, type HiddenObjectProps as CoreHiddenObjectProps } from '@tofygo/core';
+import { HiddenObjectTexts, sceneBox, sceneHit, useHiddenObjects, useMessages, type HiddenObjectProps as CoreHiddenObjectProps } from '@tofygo/core';
 import { CheckIcon, LightbulbIcon, SearchIcon } from '@tofygo/icons';
 import type { Tokens } from '@tofygo/tokens/native';
 import { Icon } from '../Icon/Icon.tsx';
@@ -65,7 +65,7 @@ const footprint = fromTokens((t: Tokens): Keyframes => ({
 }));
 
 export function HiddenObject({ label, scene, source, alt, objects, onFound, onDone, testID, style, ref }: HiddenObjectProps) {
-  const messages = useMessages().HiddenObject;
+  const messages = useMessages(HiddenObjectTexts);
   const t = useTokens();
   const token = t.hiddenObject;
   const { ring, mark } = token;

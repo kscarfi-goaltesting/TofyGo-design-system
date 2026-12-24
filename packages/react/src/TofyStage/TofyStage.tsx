@@ -1,6 +1,6 @@
 import { useEffect, useEffectEvent, useRef, useState, type RefObject } from 'react';
 import { loadTofyMotion, loadTofyStill, tofyMotions } from '@tofygo/motion';
-import { shouldTofyPlay, timing, useMessages, useTofyStage, type TofyMotion, type TofyStageProps as CoreTofyStageProps } from '@tofygo/core';
+import { shouldTofyPlay, timing, TofyStageTexts, useMessages, useTofyStage, type TofyMotion, type TofyStageProps as CoreTofyStageProps } from '@tofygo/core';
 import { useEffects } from '../TofyProvider/context.ts';
 import { cx } from '../internal/cx.ts';
 import { useInterrupt } from '../internal/interrupt.ts';
@@ -37,7 +37,7 @@ function useVisible(target: RefObject<HTMLElement | null>): boolean {
 }
 
 export function TofyStage({ motion, size = 'md', playKey, paused, delay = 0, alt, interactive, onEnd, testID, className, id, ref }: TofyStageProps) {
-  const messages = useMessages();
+  const messages = useMessages(TofyStageTexts);
   const effects = useEffects();
   const reducedMotion = useReducedMotion();
   const holder = useRef<HTMLDivElement>(null);
@@ -110,7 +110,7 @@ export function TofyStage({ motion, size = 'md', playKey, paused, delay = 0, alt
 
   useInterrupt(stage.phase === 'playing' && !loop, stage.end);
 
-  const label = alt ?? messages.TofyStage[stage.phase === 'still' ? motion : stage.motion];
+  const label = alt ?? messages[stage.phase === 'still' ? motion : stage.motion];
   const still = stage.phase === 'still' ? motion : stage.motion;
   return (
     <div
@@ -126,7 +126,7 @@ export function TofyStage({ motion, size = 'md', playKey, paused, delay = 0, alt
       {/* Hareket gelene kadar ve azaltılmış harekette en anlamlı kare durur. */}
       <SvgArt className="tg-tofy-stage__still" name={still} load={() => loadTofyStill(still)} />
       <div ref={box} className="tg-tofy-stage__motion" aria-hidden="true" />
-      {interactive && <button type="button" className="tg-tofy-stage__greet" aria-label={messages.TofyStage.greet} onClick={() => setGreeting({ asked, count: greets + 1 })} />}
+      {interactive && <button type="button" className="tg-tofy-stage__greet" aria-label={messages.greet} onClick={() => setGreeting({ asked, count: greets + 1 })} />}
     </div>
   );
 }

@@ -1,6 +1,6 @@
 import { StyleSheet, Text, TextInput, View, type TextInputInstance } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { useMessages, usePinInput, type PinInputProps as CorePinInputProps } from '@tofygo/core';
+import { PinInputTexts, useMessages, usePinInput, type PinInputProps as CorePinInputProps } from '@tofygo/core';
 import { useTofy, useTokens } from '../TofyProvider/context.ts';
 import { useDisabled } from '../internal/disabled.ts';
 import { bareInput, useFieldInput } from '../internal/field-input.ts';
@@ -9,12 +9,13 @@ import { animate, fade, settleFrom } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 
 export interface PinInputProps extends CorePinInputProps, Omit<NativeProps, 'ref'> {
+  /** Yazı alanına ulaşır: `ref.current?.focus()`. */
   ref?: React.Ref<TextInputInstance> | undefined;
 }
 
 /** Tek gerçek giriş kutuların üstünde durur, yazısı saydamdır. `opacity: 0` olsaydı iOS onu okumazdı. */
 export function PinInput({ length = 4, value, defaultValue, onChange, onComplete, kind = 'digits', secret, size = 'lg', disabled: off, readOnly, testID, style, ref, ...field }: PinInputProps) {
-  const messages = useMessages().PinInput;
+  const messages = useMessages(PinInputTexts);
   const { audience } = useTofy();
   const t = useTokens();
   const token = t.pinInput;

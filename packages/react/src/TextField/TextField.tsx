@@ -1,5 +1,5 @@
 import type { InputHTMLAttributes } from 'react';
-import { useControllableState, useMessages, type TextFieldKind, type TextFieldProps as CoreTextFieldProps } from '@tofygo/core';
+import { TextFieldTexts, useControllableState, useMessages, type TextFieldKind, type TextFieldProps as CoreTextFieldProps } from '@tofygo/core';
 import { Icon } from '../Icon/Icon.tsx';
 import { useTofy } from '../TofyProvider/context.ts';
 import { useDisabled } from '../internal/disabled.ts';
@@ -41,7 +41,7 @@ export function TextField({
   ...field
 }: TextFieldProps) {
   const disabled = useDisabled(off);
-  const messages = useMessages();
+  const messages = useMessages(TextFieldTexts);
   const { audience } = useTofy();
   const [text, setText] = useControllableState({ value, defaultValue, onChange });
   const left = maxLength === undefined ? undefined : maxLength - text.length;
@@ -54,7 +54,7 @@ export function TextField({
       aside={
         left !== undefined && (
           <span id={ids.extra} className="tg-field__aside">
-            {messages.TextField.charactersLeft(left)}
+            {messages.charactersLeft(left)}
           </span>
         )
       }

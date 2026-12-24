@@ -1,6 +1,6 @@
 /* Alana bağlı liste, alanla aynı genişliktedir. Kabı `overlay.css`, satırları `options.css` içindedir. */
 .tg-option-list:where([data-form='anchored']) {
-  /* Kenardan kenara duran alanda liste pencereyi aşmaz: aşsaydı sayfa kayar, React Aria da kayınca listeyi kapatırdı. */
+  /* token-dışı: liste pencereyi aşmaz. Aşsaydı sayfa kayar, React Aria da kayınca listeyi kapatırdı. */
   --_width: min(max(var(--trigger-width, 0px), var(--tg-option-list-min-width)), 100vw - 2 * var(--tg-overlay-edge));
 }
 

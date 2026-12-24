@@ -1,5 +1,5 @@
 import { memo, useEffect, useEffectEvent, useId, useRef, useState } from 'react';
-import { answerMoment, timing, usePresence, useMessages, type FeedbackBarProps as CoreFeedbackBarProps } from '@tofygo/core';
+import { answerMoment, FeedbackBarTexts, timing, useMessages, usePresence, type FeedbackBarProps as CoreFeedbackBarProps } from '@tofygo/core';
 import { CheckCircleIcon, LightbulbIcon, NotYetIcon } from '@tofygo/icons';
 import { Button } from '../Button/Button.tsx';
 import { Icon } from '../Icon/Icon.tsx';
@@ -20,10 +20,10 @@ const icons = {
 } as const satisfies Record<Kind, object>;
 
 export function FeedbackBar({ testID, className, id, ref, ...content }: FeedbackBarProps) {
-  const messages = useMessages();
+  const messages = useMessages(FeedbackBarTexts);
   const { kind, playKey } = content;
   const { isMounted, phase, finish } = usePresence(kind !== null, timing.close);
-  const text = kind && [content.title ?? messages.FeedbackBar[kind], content.message].filter(Boolean).join(' ');
+  const text = kind && [content.title ?? messages[kind], content.message].filter(Boolean).join(' ');
   return (
     <div ref={ref} id={id} className={cx('tg-feedback-bar', className)} data-testid={testID}>
       {/* Her zaman sayfada durur; sonuç ancak böyle duyurulur. */}
@@ -42,7 +42,7 @@ export function FeedbackBar({ testID, className, id, ref, ...content }: Feedback
 /** Kapanırken son içeriğiyle kalır: `kind` boşalınca yeniden çizilmez. */
 const Panel = memo(
   function Panel({ kind, title, message, actionLabel, onAction, tofy = true }: Omit<FeedbackBarProps, 'testID' | 'className' | 'id' | 'ref'>) {
-    const messages = useMessages();
+    const messages = useMessages(FeedbackBarTexts);
     const effects = useEffects();
     const titleId = useId();
     const action = useRef<HTMLButtonElement>(null);
@@ -73,12 +73,12 @@ const Panel = memo(
           <div className="tg-feedback-bar__text">
             <div className="tg-feedback-bar__title">
               <Icon {...icons[kind]} size="md" />
-              <span id={titleId}>{title ?? messages.FeedbackBar[kind]}</span>
+              <span id={titleId}>{title ?? messages[kind]}</span>
             </div>
             {message && <div className="tg-feedback-bar__message">{message}</div>}
           </div>
           <Button ref={action} onPress={onAction} className="tg-feedback-bar__action">
-            {actionLabel ?? messages.FeedbackBar[`${kind}-action`]}
+            {actionLabel ?? messages[`${kind}-action`]}
           </Button>
         </div>
       </div>

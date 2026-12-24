@@ -1,4 +1,4 @@
-import { useMessages, type ButtonProps as CoreButtonProps } from '@tofygo/core';
+import { commonTexts, useMessages, type ButtonProps as CoreButtonProps } from '@tofygo/core';
 import { Icon } from '../Icon/Icon.tsx';
 import { Spinner } from '../Spinner/Spinner.tsx';
 import { cx } from '../internal/cx.ts';
@@ -30,7 +30,7 @@ export function Button({
   ref,
 }: ButtonProps) {
   const disabled = useDisabled(off);
-  const messages = useMessages();
+  const messages = useMessages(commonTexts);
   const main = variant === 'primary' || variant === 'accent';
   const { props, presses } = usePress({ onPress, inactive: disabled || loading, sound: main ? 'button' : 'tap', haptic: main ? 'press' : 'tap', ref, id });
   const glyph = icon && <Icon icon={icon} tone="inherit" playKey={presses} />;
@@ -64,7 +64,7 @@ export function Button({
       </button>
       {loading !== undefined && (
         <span className="tg-hidden" role="status">
-          {loading ? (loadingLabel ?? messages.common.loading) : ''}
+          {loading ? (loadingLabel ?? messages.loading) : ''}
         </span>
       )}
     </>

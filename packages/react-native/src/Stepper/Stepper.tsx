@@ -1,7 +1,7 @@
 import { Fragment } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { stepState, useMessages, warnOnce, type StepState, type StepperProps as CoreStepperProps } from '@tofygo/core';
+import { StepperTexts, stepState, useMessages, warnOnce, type StepperProps as CoreStepperProps, type StepState } from '@tofygo/core';
 import { CheckIcon } from '@tofygo/icons';
 import { useTokens } from '../TofyProvider/context.ts';
 import { ContainerScope, useContainer, useRowItem } from '../internal/container.tsx';
@@ -35,7 +35,7 @@ function Circle({ number, state, size }: { number: number; state: StepState; siz
 
 /** Daireler üstte bir sırada, adları altta. Dar kapta yalnızca bulunulan adımın adı yazar; öbürlerini ekran okuyucu okur. */
 export function Stepper({ label, steps, current, done, size = 'md', testID, style, ref }: StepperProps) {
-  const messages = useMessages().Stepper;
+  const messages = useMessages(StepperTexts);
   const t = useTokens();
   const rowItem = useRowItem();
   const { reached, onLayout } = useContainer();

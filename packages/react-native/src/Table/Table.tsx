@@ -1,6 +1,6 @@
 import { useRef, type ReactNode } from 'react';
 import { StyleSheet, Text, View, type TextStyle } from 'react-native';
-import { useMessages, useTable, type TableColumn, type TableProps as CoreTableProps, type TableSize } from '@tofygo/core';
+import { TableTexts, useMessages, useTable, type TableColumn, type TableProps as CoreTableProps, type TableSize } from '@tofygo/core';
 import { ArrowDownIcon, ArrowUpIcon, SortIcon } from '@tofygo/icons';
 import { Checkbox } from '../Checkbox/Checkbox.tsx';
 import { Icon } from '../Icon/Icon.tsx';
@@ -21,7 +21,7 @@ export interface TableProps<Row> extends CoreTableProps<Row>, NativeProps {}
 const WAITING = [0, 1, 2, 3];
 
 export function Table<Row>({ caption, hideCaption, empty, size = 'md', testID, style, ref, ...data }: TableProps<Row>) {
-  const messages = useMessages().Table;
+  const messages = useMessages(TableTexts);
   const t = useTokens();
   const token = t.table;
   const spoken = useRef(false);
@@ -72,7 +72,7 @@ const shareOf = <Row,>(column: TableColumn<Row>, primary: TableColumn<Row> | und
 
 /** Geniş kap: satırlar ve sütunlar. */
 function Rows<Row>({ caption, columns, rows, rowId, rowLabel, loading, table, size }: FormProps<Row>) {
-  const messages = useMessages().Table;
+  const messages = useMessages(TableTexts);
   const token = useTokens().table;
   const line = [styles.line, { minHeight: token.row[size], gap: token.cellGap, paddingHorizontal: token.padding, paddingVertical: token.cellBlock }];
   const divider = { borderTopWidth: 1, borderTopColor: token.divider };
@@ -137,7 +137,7 @@ function SelectBox({ label, checked, size = 'sm', disabled = false, onPress }: {
 }
 
 function SortButton({ label, direction, end, onPress }: { label: string; direction: ReturnType<ReturnType<typeof useTable>['directionOf']>; end: boolean; onPress: () => void }) {
-  const messages = useMessages().Table;
+  const messages = useMessages(TableTexts);
   const t = useTokens();
   const token = t.table;
   const height = t.size.control.xs;
@@ -160,7 +160,7 @@ function SortButton({ label, direction, end, onPress }: { label: string; directi
 
 /** Dar kap: her satır bir kart. Sütun adı değerin yanında yazar; başlık satırı olmadığı için sıralama ve tümünü seçme üsttedir. */
 function Cards<Row>({ caption, columns, rows, rowId, rowLabel, loading, table, size }: FormProps<Row>) {
-  const messages = useMessages().Table;
+  const messages = useMessages(TableTexts);
   const t = useTokens();
   const token = t.table;
   const sorts = table.sortOptions.length > 0;

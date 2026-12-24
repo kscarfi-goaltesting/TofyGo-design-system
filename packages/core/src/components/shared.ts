@@ -68,19 +68,25 @@ export interface FieldProps extends CommonProps {
 export interface ChoiceOption {
   /** Seçilince `onChange` ile gelen değer. */
   value: string;
+  /** Ekranda görünen ad. */
   label: string;
   /** Adın altındaki kısa açıklama. */
   description?: string | undefined;
+  /** Adın yanındaki ikon. */
   icon?: IconData | undefined;
   /** Etiket ekranın dilinden başka dildeyse o dil: "tr", "de". Ekran okuyucu onu o dilde söyler. */
   lang?: string | undefined;
+  /** Şimdilik seçilemez. */
   disabled?: boolean | undefined;
 }
 
 /** Alt menüde ve yan menüde bir sayfa. */
 export interface NavigationItem {
+  /** Sayfanın kimliği. */
   id: string;
+  /** Sayfanın adı, bir ya da iki kelime. */
   label: string;
+  /** Adın yanındaki ya da üstündeki ikon. */
   icon: IconData;
   /** Seçiliyken görünen ikon. Verilmezse aynı ikon kalır. */
   selectedIcon?: IconData | undefined;

@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { StyleSheet, Text, TextInput, type TextInputInstance, type TextInputProps } from 'react-native';
-import { useControllableState, useMessages, type TextFieldKind, type TextFieldProps as CoreTextFieldProps } from '@tofygo/core';
+import { TextFieldTexts, useControllableState, useMessages, type TextFieldKind, type TextFieldProps as CoreTextFieldProps } from '@tofygo/core';
 import { Icon } from '../Icon/Icon.tsx';
 import { useTofy, useTokens } from '../TofyProvider/context.ts';
 import { useDisabled } from '../internal/disabled.ts';
@@ -9,6 +9,7 @@ import type { NativeProps } from '../internal/native-props.ts';
 import { useMergedRef } from '../internal/refs.ts';
 
 export interface TextFieldProps extends CoreTextFieldProps, Omit<NativeProps, 'ref'> {
+  /** Yazı alanına ulaşır: `ref.current?.focus()`. */
   ref?: React.Ref<TextInputInstance> | undefined;
 }
 
@@ -22,13 +23,13 @@ const kinds: Record<TextFieldKind, TextInputProps> = {
 
 export function TextField({ value, defaultValue = '', onChange, onSubmit, placeholder, kind = 'text', autoComplete, maxLength, icon, suffix, lang, size = 'md', disabled: off, readOnly, testID, style, ref, ...field }: TextFieldProps) {
   const disabled = useDisabled(off);
-  const messages = useMessages();
+  const messages = useMessages(TextFieldTexts);
   const { audience } = useTofy();
   const t = useTokens();
   const input = useRef<TextInputInstance>(null);
   const [focused, setFocused] = useState(false);
   const [text, setText] = useControllableState({ value, defaultValue, onChange });
-  const left = maxLength === undefined ? undefined : messages.TextField.charactersLeft(maxLength - text.length);
+  const left = maxLength === undefined ? undefined : messages.charactersLeft(maxLength - text.length);
   const { fontFamily, fontSize } = t.field.type[size];
   return (
     <FieldShell {...field} style={style} aside={left !== undefined && <Text style={[t.type.helper, { color: t.text.soft }]}>{left}</Text>}>

@@ -3,7 +3,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { GestureDetector, GestureHandlerRootView, useNativeGesture, usePanGesture } from 'react-native-gesture-handler';
 import Animated, { Easing, useAnimatedScrollHandler, useAnimatedStyle, useDerivedValue, useSharedValue, withTiming, type SharedValue } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
-import { useMessages, type PullToRefreshProps as CorePullToRefreshProps } from '@tofygo/core';
+import { PullToRefreshTexts, useMessages, type PullToRefreshProps as CorePullToRefreshProps } from '@tofygo/core';
 import { CheckCircleIcon, RetryIcon } from '@tofygo/icons';
 import type { Motion } from '@tofygo/tokens/native';
 import { Button } from '../Button/Button.tsx';
@@ -42,7 +42,7 @@ function useToe(pulled: SharedValue<number>, index: number, reach: number, rest:
 export function PullToRefresh({ children, onRefresh, refreshing, testID, style, ref }: PullToRefreshProps) {
   const t = useTokens();
   const token = t.pullToRefresh;
-  const messages = useMessages().PullToRefresh;
+  const messages = useMessages(PullToRefreshTexts);
   const effects = useEffects();
   const { outer, inner } = useScroller();
 

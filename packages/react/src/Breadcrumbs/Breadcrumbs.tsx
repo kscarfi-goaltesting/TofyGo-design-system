@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { useMessages, type BreadcrumbsProps as CoreBreadcrumbsProps } from '@tofygo/core';
+import { BreadcrumbsTexts, useMessages, type BreadcrumbsProps as CoreBreadcrumbsProps } from '@tofygo/core';
 import { ArrowLeftIcon, ChevronRightIcon, MoreHorizontalIcon } from '@tofygo/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { cx } from '../internal/cx.ts';
@@ -58,7 +58,7 @@ const Arrow = () => (
 const longest = 4;
 
 export function Breadcrumbs({ items, onPress, size = 'md', testID, className, id, ref }: BreadcrumbsProps) {
-  const messages = useMessages();
+  const messages = useMessages(BreadcrumbsTexts);
   const list = useRef<HTMLOListElement>(null);
   const [isOpen, setOpen] = useState(false);
   const folded = !isOpen && items.length > longest;
@@ -70,7 +70,7 @@ export function Breadcrumbs({ items, onPress, size = 'md', testID, className, id
   }, [isOpen]);
 
   return (
-    <nav ref={ref} id={id} aria-label={messages.Breadcrumbs.label} className={cx('tg-breadcrumbs', className)} data-size={size} data-testid={testID}>
+    <nav ref={ref} id={id} aria-label={messages.label} className={cx('tg-breadcrumbs', className)} data-size={size} data-testid={testID}>
       <ol ref={list} role="list" className="tg-breadcrumbs__list">
         {shown.flatMap((item, index) => {
           const last = index === shown.length - 1;
@@ -84,7 +84,7 @@ export function Breadcrumbs({ items, onPress, size = 'md', testID, className, id
           return [
             page,
             <li key="more" className="tg-breadcrumbs__item">
-              <More label={messages.Breadcrumbs.more} onPress={() => setOpen(true)} />
+              <More label={messages.more} onPress={() => setOpen(true)} />
               <Arrow />
             </li>,
           ];

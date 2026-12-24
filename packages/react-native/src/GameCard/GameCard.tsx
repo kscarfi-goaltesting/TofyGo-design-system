@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { Image, StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { wordSources } from '@tofygo/art/native';
-import { useMessages, type GameCardProps as CoreGameCardProps } from '@tofygo/core';
+import { GameCardTexts, useMessages, type GameCardProps as CoreGameCardProps } from '@tofygo/core';
 import type { Tokens } from '@tofygo/tokens/native';
 import { Icon } from '../Icon/Icon.tsx';
 import { VisuallyHidden } from '../VisuallyHidden/VisuallyHidden.tsx';
@@ -26,7 +26,7 @@ const veil = (color: string, opacity: number) => `${color}${Math.round(opacity *
 
 /** `href` native'de bir şey yapmaz: geçişi `onPress` yapar. */
 export function GameCard({ title, description, icon, word, color = 1, done, onPress, size = 'md', testID, style, ref }: GameCardProps) {
-  const messages = useMessages().GameCard;
+  const messages = useMessages(GameCardTexts);
   const t = useTokens();
   const rowItem = useRowItem();
   const token = t.gameCard;

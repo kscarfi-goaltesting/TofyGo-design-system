@@ -1,5 +1,5 @@
 import { useId, useRef } from 'react';
-import { useMessages, useTable, type TableProps as CoreTableProps } from '@tofygo/core';
+import { TableTexts, useMessages, useTable, type TableProps as CoreTableProps } from '@tofygo/core';
 import { ArrowDownIcon, ArrowUpIcon, SortIcon } from '@tofygo/icons';
 import { Checkbox } from '../Checkbox/Checkbox.tsx';
 import { Icon } from '../Icon/Icon.tsx';
@@ -19,7 +19,7 @@ export interface TableProps<Row> extends CoreTableProps<Row>, WebProps<HTMLDivEl
 const WAITING = [0, 1, 2, 3];
 
 export function Table<Row>({ caption, hideCaption, empty, size = 'md', testID, className, id, ref, ...data }: TableProps<Row>) {
-  const messages = useMessages().Table;
+  const messages = useMessages(TableTexts);
   const root = useRef<HTMLDivElement>(null);
   const captionId = useId();
   const narrow = useNarrowBox(root, '--tg-table-narrow');
@@ -50,7 +50,7 @@ interface FormProps<Row> extends Omit<CoreTableProps<Row>, 'caption'> {
 
 /** Geniş kap: gerçek tablo. */
 function Rows<Row>({ columns, rows, rowId, rowLabel, loading, table, captionId }: FormProps<Row>) {
-  const messages = useMessages().Table;
+  const messages = useMessages(TableTexts);
   return (
     <table className="tg-table__sheet" aria-labelledby={captionId} aria-busy={loading || undefined}>
       <thead>
@@ -112,7 +112,7 @@ function Rows<Row>({ columns, rows, rowId, rowLabel, loading, table, captionId }
 }
 
 function SortButton({ label, direction, onPress }: { label: string; direction: ReturnType<ReturnType<typeof useTable>['directionOf']>; onPress: () => void }) {
-  const messages = useMessages().Table;
+  const messages = useMessages(TableTexts);
   const { props } = usePress({ onPress });
   return (
     <button {...props} type="button" className="tg-table__sort tg-press" aria-label={messages.sortBy(label)} data-sorted={direction !== undefined || undefined}>
@@ -124,7 +124,7 @@ function SortButton({ label, direction, onPress }: { label: string; direction: R
 
 /** Dar kap: her satır bir kart. Sütun adı değerin yanında yazar; başlık satırı olmadığı için sıralama ve tümünü seçme üsttedir. */
 function Cards<Row>({ columns, rows, rowId, rowLabel, loading, table, captionId }: FormProps<Row>) {
-  const messages = useMessages().Table;
+  const messages = useMessages(TableTexts);
   const sorts = table.sortOptions.length > 0;
   const { sorted } = table;
   if (table.isWaiting) return <Skeleton shape="row" count={WAITING.length} label={messages.loading} />;

@@ -1,6 +1,6 @@
 import { StyleSheet, Text } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { useMessages, type SpeechBubbleProps as CoreSpeechBubbleProps } from '@tofygo/core';
+import { SpeechBubbleTexts, useMessages, type SpeechBubbleProps as CoreSpeechBubbleProps } from '@tofygo/core';
 import { useTokens } from '../TofyProvider/context.ts';
 import { useFitItem } from '../internal/container.tsx';
 import { animate, fade, rise, type Keyframes } from '../internal/motion.ts';
@@ -14,7 +14,7 @@ const across = (offset: number): Keyframes => ({ from: { transform: [{ translate
 const enter = fromTokens((t) => ({ start: across(-t.offset.enter), end: across(t.offset.enter), bottom: rise(t.offset.enter) }));
 
 export function SpeechBubble({ children, side = 'start', lang, size = 'md', testID, style, ref }: SpeechBubbleProps) {
-  const messages = useMessages().SpeechBubble;
+  const messages = useMessages(SpeechBubbleTexts);
   const t = useTokens();
   const fitItem = useFitItem();
   const token = t.speechBubble;

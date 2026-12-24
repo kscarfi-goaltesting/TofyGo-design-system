@@ -1,5 +1,5 @@
 import { useId, type ReactNode } from 'react';
-import { useMessages, type ControlSize, type FieldProps } from '@tofygo/core';
+import { commonTexts, useMessages, type ControlSize, type FieldProps } from '@tofygo/core';
 import { CheckCircleIcon, NotYetIcon } from '@tofygo/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { useTofy } from '../TofyProvider/context.ts';
@@ -49,13 +49,13 @@ export function FieldMessage({ id, message, status }: Pick<FieldProps, 'message'
 
 /** Bütün alanların ortak iskeleti: etiket, açıklama, kutu, sonuç cümlesi. */
 export function FieldShell({ ids, group, label, hideLabel, description, message, status, optional, aside, className, children }: FieldShellProps) {
-  const messages = useMessages();
+  const messages = useMessages(commonTexts);
   const Label = group ? 'span' : 'label';
   return (
     <div className={cx('tg-field', className)}>
       <Label id={ids.label} htmlFor={group ? undefined : ids.control} className={hideLabel ? 'tg-hidden' : 'tg-field__label'}>
         {label}
-        {optional && <span className="tg-field__optional"> {messages.common.optional}</span>}
+        {optional && <span className="tg-field__optional"> {messages.optional}</span>}
       </Label>
       {description && (
         <span id={ids.description} className="tg-field__description">

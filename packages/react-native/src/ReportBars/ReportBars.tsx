@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { StyleSheet, Text as NativeText, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { formatNumber, useLocale, useMessages, type ReportBarsProps as CoreReportBarsProps } from '@tofygo/core';
+import { formatNumber, ReportBarsTexts, useLocale, useMessages, type ReportBarsProps as CoreReportBarsProps } from '@tofygo/core';
 import { Skeleton } from '../Skeleton/Skeleton.tsx';
 import { Text } from '../Text/Text.tsx';
 import { useTokens } from '../TofyProvider/context.ts';
@@ -14,7 +14,7 @@ export interface ReportBarsProps extends CoreReportBarsProps, NativeProps {}
 const grow: Keyframes = { from: { transform: [{ translateX: '-100%' }] }, to: { transform: [{ translateX: '0%' }] } };
 
 export function ReportBars({ caption, items, max, loading, emptyText, size = 'md', testID, style, ref }: ReportBarsProps) {
-  const messages = useMessages().ReportBars;
+  const messages = useMessages(ReportBarsTexts);
   const { locale } = useLocale();
   const t = useTokens();
   const wide = useAtLeast('sm');

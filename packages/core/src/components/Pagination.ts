@@ -9,8 +9,12 @@ export interface PaginationProps extends CommonProps {
   label: string;
   /** Bulunulan sayfa, 1'den başlar. */
   page: number;
+  /** Toplam sayfa sayısı. Tek sayfada bileşen çizilmez. */
   pageCount: number;
+  /** Sayfa değişince numarasıyla çalışır. */
   onChange: (page: number) => void;
+  /** Boy. Aynı ad bütün bileşenlerde aynı basamaktır. */
   size?: PaginationSize | undefined;
+  /** Şimdilik kullanılamaz. Nedeni yakınında yazılır. */
   disabled?: boolean | undefined;
 }

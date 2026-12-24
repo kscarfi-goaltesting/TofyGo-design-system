@@ -2,7 +2,7 @@ import { use, useEffect, useEffectEvent, useId, useRef } from 'react';
 import { I18nProvider } from 'react-aria-components/I18nProvider';
 import { Tooltip as AriaTooltip, TooltipTriggerStateContext } from 'react-aria-components/Tooltip';
 import { useTooltipTriggerState } from 'react-stately/useTooltipTriggerState';
-import { timing, useMessages, warnOnce, type TooltipProps as CoreTooltipProps } from '@tofygo/core';
+import { timing, TooltipTexts, useMessages, warnOnce, type TooltipProps as CoreTooltipProps } from '@tofygo/core';
 import { InfoIcon } from '@tofygo/icons';
 import { IconButton } from '../IconButton/IconButton.tsx';
 import { cx } from '../internal/cx.ts';
@@ -18,7 +18,7 @@ export interface TooltipProps extends CoreTooltipProps, WebProps<HTMLElement> {}
 const watched = ['pointerenter', 'pointerleave', 'pointerdown', 'pointerup', 'pointercancel', 'focusin', 'focusout', 'click'] as const;
 
 export function Tooltip({ content, children, label, placement = 'top', testID, className, id, ref }: TooltipProps) {
-  const messages = useMessages();
+  const messages = useMessages(TooltipTexts);
   const layer = useLayer();
   const preview = use(PreviewContext);
   const state = useTooltipTriggerState({ delay: timing.tooltip });
@@ -100,7 +100,7 @@ export function Tooltip({ content, children, label, placement = 'top', testID, c
   const bubbleRef = useMergedRef(layer.ref, ref);
   const trigger = (
     <>
-      <TriggerProvider value={{ ref: button, onPress: children ? undefined : toggle, props: { 'aria-describedby': descriptionId } }}>{children ?? <IconButton icon={InfoIcon} label={label ?? messages.Tooltip.label} size="sm" />}</TriggerProvider>
+      <TriggerProvider value={{ ref: button, onPress: children ? undefined : toggle, props: { 'aria-describedby': descriptionId } }}>{children ?? <IconButton icon={InfoIcon} label={label ?? messages.label} size="sm" />}</TriggerProvider>
       {/* Açıklama ekran okuyucuya her zaman bağlıdır; görünmesini beklemez. */}
       <span id={descriptionId} className="tg-hidden">
         {content}

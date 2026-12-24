@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { useMessages, type OfflineStateProps as CoreOfflineStateProps } from '@tofygo/core';
+import { OfflineStateTexts, useMessages, type OfflineStateProps as CoreOfflineStateProps } from '@tofygo/core';
 import { WifiOffIcon } from '@tofygo/icons';
 import { Button } from '../Button/Button.tsx';
 import { EmptyState } from '../EmptyState/EmptyState.tsx';
@@ -11,7 +11,7 @@ import { StateScreen } from '../internal/state-screen.tsx';
 export interface OfflineStateProps extends CoreOfflineStateProps, NativeProps {}
 
 export function OfflineState({ title, description, onRetry, retrying = false, size = 'md', testID, style, ref }: OfflineStateProps) {
-  const messages = useMessages().OfflineState;
+  const messages = useMessages(OfflineStateTexts);
   const { audience } = useTofy();
   const name = title ?? messages.title;
   const full = size === 'full';

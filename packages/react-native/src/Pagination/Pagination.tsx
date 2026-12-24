@@ -1,5 +1,5 @@
 import { StyleSheet, Text, View } from 'react-native';
-import { useMessages, usePagination, type PaginationProps as CorePaginationProps } from '@tofygo/core';
+import { PaginationTexts, useMessages, usePagination, type PaginationProps as CorePaginationProps } from '@tofygo/core';
 import { ChevronLeftIcon, ChevronRightIcon } from '@tofygo/icons';
 import { IconButton } from '../IconButton/IconButton.tsx';
 import { useTokens } from '../TofyProvider/context.ts';
@@ -14,7 +14,7 @@ export interface PaginationProps extends CorePaginationProps, NativeProps {}
 
 export function Pagination({ label, page, pageCount, onChange, size = 'md', disabled: off, testID, style, ref }: PaginationProps) {
   const disabled = useDisabled(off);
-  const messages = useMessages().Pagination;
+  const messages = useMessages(PaginationTexts);
   const t = useTokens();
   const token = t.pagination;
   const { reached, onLayout } = useContainer();

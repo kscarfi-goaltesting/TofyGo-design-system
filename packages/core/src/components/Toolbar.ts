@@ -21,6 +21,8 @@ export type ToolbarItem =
 export interface ToolbarProps extends CommonProps {
   /** Araç çubuğunun adı: "Lesson actions". */
   label: string;
+  /** Araçlar ve ayraçlar, soldan sağa. */
   items: readonly ToolbarItem[];
+  /** Boy. Aynı ad bütün bileşenlerde aynı basamaktır. */
   size?: ToolbarSize | undefined;
 }

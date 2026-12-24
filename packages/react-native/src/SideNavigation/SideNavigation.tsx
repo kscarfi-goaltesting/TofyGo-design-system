@@ -1,7 +1,7 @@
 import { use, useEffect, useRef, useState } from 'react';
 import { ScrollView, StyleSheet, View, type HostInstance } from 'react-native';
 import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
-import { useControllableState, useMessages, type SideNavigationProps as CoreSideNavigationProps } from '@tofygo/core';
+import { NavigationBarTexts, SideNavigationTexts, useControllableState, useMessages, type SideNavigationProps as CoreSideNavigationProps } from '@tofygo/core';
 import { SidebarCloseIcon, SidebarOpenIcon } from '@tofygo/icons';
 import { useTokens } from '../TofyProvider/context.ts';
 import { moveFocus } from '../internal/announce.ts';
@@ -13,7 +13,8 @@ export interface SideNavigationProps extends CoreSideNavigationProps, NativeProp
 
 export function SideNavigation({ label, items, value, onChange, collapsed, defaultCollapsed = false, onCollapsedChange, header, footer, size: asked, testID, style, ref }: SideNavigationProps) {
   const t = useTokens();
-  const messages = useMessages();
+  const navigationBarMessages = useMessages(NavigationBarTexts);
+  const messages = useMessages(SideNavigationTexts);
   const size = useNavigationSize(asked);
   const insets = use(SafeAreaInsetsContext);
   const [isCollapsed, setCollapsed] = useControllableState({ value: collapsed, defaultValue: defaultCollapsed, onChange: onCollapsedChange });
@@ -49,7 +50,7 @@ export function SideNavigation({ label, items, value, onChange, collapsed, defau
       <RowContext value={false}>
         <ScrollView contentContainerStyle={[styles.content, { gap: token.sectionGap, paddingTop: top, paddingBottom: bottom, paddingLeft: start, paddingRight: token.padding }]}>
           {header && <View style={[styles.header, { minHeight: height, paddingHorizontal: isCollapsed ? 0 : row.padding }, isCollapsed && styles.centered]}><RowContext value>{header}</RowContext></View>}
-          <View role="tablist" aria-label={label ?? messages.NavigationBar.label} style={{ gap: token.gap }}>
+          <View role="tablist" aria-label={label ?? navigationBarMessages.label} style={{ gap: token.gap }}>
             {items.map(({ id, icon, selectedIcon, label: name, notice }) => (
               <NavigationButton key={id} {...row} icon={(id === value && selectedIcon) || icon} label={name} notice={notice} selected={id === value} onPress={() => onChange?.(id)} type={token.type[size]} />
             ))}
@@ -63,7 +64,7 @@ export function SideNavigation({ label, items, value, onChange, collapsed, defau
                   {...row}
                   ref={toggle}
                   icon={isCollapsed ? SidebarOpenIcon : SidebarCloseIcon}
-                  label={isCollapsed ? messages.SideNavigation.expand : messages.SideNavigation.collapse}
+                  label={isCollapsed ? messages.expand : messages.collapse}
                   onPress={() => {
                     toggled.current = true;
                     setCollapsed(!isCollapsed);

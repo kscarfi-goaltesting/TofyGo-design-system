@@ -1,4 +1,4 @@
-import { useMessages, type OfflineStateProps as CoreOfflineStateProps } from '@tofygo/core';
+import { OfflineStateTexts, useMessages, type OfflineStateProps as CoreOfflineStateProps } from '@tofygo/core';
 import { WifiOffIcon } from '@tofygo/icons';
 import { Button } from '../Button/Button.tsx';
 import { EmptyState } from '../EmptyState/EmptyState.tsx';
@@ -10,7 +10,7 @@ import type { WebProps } from '../internal/web-props.ts';
 export interface OfflineStateProps extends CoreOfflineStateProps, WebProps<HTMLElement> {}
 
 export function OfflineState({ title, description, onRetry, retrying = false, size = 'md', testID, className, id, ref }: OfflineStateProps) {
-  const messages = useMessages().OfflineState;
+  const messages = useMessages(OfflineStateTexts);
   const { audience } = useTofy();
   const name = title ?? messages.title;
   const full = size === 'full';

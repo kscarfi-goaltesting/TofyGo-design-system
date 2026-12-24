@@ -13,8 +13,14 @@
     },
     "width": {
       "$type": "dimension",
-      "$value": "{size.content.default}",
-      "$description": "Tablette içeriğin en çok genişliği"
+      "$description": "İçeriğin en çok genişliği",
+      "default": {
+        "$value": "{size.content.default}"
+      },
+      "wide": {
+        "$value": "{size.content.wide}",
+        "$description": "Tablolu yetişkin ekranı"
+      }
     },
     "room": {
       "$type": "dimension",

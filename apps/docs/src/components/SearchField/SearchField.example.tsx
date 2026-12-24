@@ -1,6 +1,5 @@
 import { useState } from 'react';
-import { searchItems } from '@tofygo/core';
-import { SearchField, Stack, Text } from '@tofygo/ui';
+import { SearchField, Stack, Text, searchItems } from '@tofygo/ui';
 
 const cities = ['Amsterdam', 'Çanakkale', 'İstanbul', 'İzmir', 'London', 'Muğla', 'Paris', 'Şanlıurfa'];
 

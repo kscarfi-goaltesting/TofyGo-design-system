@@ -1,4 +1,4 @@
-import { themeChoices, useMessages, type ThemeChoice, type ThemeSwitchProps as CoreThemeSwitchProps } from '@tofygo/core';
+import { themeChoices, ThemeSwitchTexts, useMessages, type ThemeChoice, type ThemeSwitchProps as CoreThemeSwitchProps } from '@tofygo/core';
 import { DevicesIcon, MoonIcon, SunIcon } from '@tofygo/icons';
 import { SegmentedControl } from '../SegmentedControl/SegmentedControl.tsx';
 import { useTokens } from '../TofyProvider/context.ts';
@@ -9,7 +9,7 @@ export interface ThemeSwitchProps extends CoreThemeSwitchProps, NativeProps {}
 const icons = { light: SunIcon, dark: MoonIcon, auto: DevicesIcon };
 
 export function ThemeSwitch({ label, onChange, size = 'md', style, ...rest }: ThemeSwitchProps) {
-  const messages = useMessages().ThemeSwitch;
+  const messages = useMessages(ThemeSwitchTexts);
   const t = useTokens();
   return (
     <SegmentedControl

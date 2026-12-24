@@ -9,8 +9,10 @@ export interface OfflineStateProps extends CommonProps {
   title?: string | undefined;
   /** Bağlantı olmadan yapılabilecek şey: "Your stamps are still here." */
   description?: string | undefined;
+  /** “Try again” butonuna basılınca çalışır. */
   onRetry: () => void;
   /** Yeniden denenirken `true`. */
   retrying?: boolean | undefined;
+  /** Boy. Aynı ad bütün bileşenlerde aynı basamaktır. */
   size?: OfflineStateSize | undefined;
 }

@@ -1,5 +1,5 @@
 import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState, type HTMLAttributes, type Ref } from 'react';
-import { fitting, useMessages, type MenuEntry, type ToolbarProps as CoreToolbarProps } from '@tofygo/core';
+import { fitting, ToolbarTexts, useMessages, type MenuEntry, type ToolbarProps as CoreToolbarProps } from '@tofygo/core';
 import { MoreHorizontalIcon, type IconData } from '@tofygo/icons';
 import { DropdownMenu } from '../DropdownMenu/DropdownMenu.tsx';
 import { Icon } from '../Icon/Icon.tsx';
@@ -49,7 +49,7 @@ function Tool({ label, icon, size, onPress, selected, disabled: off, tabIndex, o
 }
 
 export function Toolbar({ label, items, size = 'md', testID, className, id, ref }: ToolbarProps) {
-  const messages = useMessages().Toolbar;
+  const messages = useMessages(ToolbarTexts);
   const root = useRef<HTMLDivElement>(null);
   /** Sığan parça sayısı. Ölçülene kadar hepsi çizilir. */
   const [count, setCount] = useState<number | null>(null);

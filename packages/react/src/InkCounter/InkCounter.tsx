@@ -1,5 +1,5 @@
 import { useEffect, useEffectEvent, useState } from 'react';
-import { formatNumber, useInkCounter, useLocale, useMessages, type InkCounterProps as CoreInkCounterProps } from '@tofygo/core';
+import { formatNumber, InkCounterTexts, useInkCounter, useLocale, useMessages, type InkCounterProps as CoreInkCounterProps } from '@tofygo/core';
 import { InkIcon } from '@tofygo/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { useEffects } from '../TofyProvider/context.ts';
@@ -9,7 +9,7 @@ import type { WebProps } from '../internal/web-props.ts';
 export interface InkCounterProps extends CoreInkCounterProps, WebProps<HTMLSpanElement> {}
 
 export function InkCounter({ value: given, size = 'md', testID, className, id, ref }: InkCounterProps) {
-  const messages = useMessages().InkCounter;
+  const messages = useMessages(InkCounterTexts);
   const { locale } = useLocale();
   const effects = useEffects();
   const { value, news } = useInkCounter({ value: given });

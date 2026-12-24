@@ -2,8 +2,7 @@ import { useDeferredValue, useMemo, useState } from 'react';
 import * as icons from '@tofygo/icons';
 import type { IconData } from '@tofygo/icons';
 import { iconCategories, iconMeta, type IconMeta } from '@tofygo/icons/meta';
-import { Button, Icon, TextField } from '@tofygo/react';
-import { SegmentedControl, Select } from '../doc/controls.tsx';
+import { Button, Icon, SearchField, SegmentedControl, Select } from '@tofygo/react';
 import { CopyButton } from '../doc/code.tsx';
 import { Facts, List, PageRules, Table } from '../doc/kit.tsx';
 import { Hero, Page, Section } from '../doc/layout.tsx';
@@ -77,8 +76,8 @@ function Finder() {
   return (
     <div className="doc-finder">
       <div className="doc-play__props doc-panel">
-        <TextField label="İkon ara" value={query} onChange={setQuery} placeholder="uçak, listen, ok…" />
-        <Select label="Kategori" value={category} onChange={setCategory} options={[{ value: 'all', label: 'Hepsi' }, ...iconCategories.map(({ id, label }) => ({ value: id, label: label.tr }))]} />
+        <SearchField label="İkon ara" size="sm" value={query} onChange={setQuery} placeholder="uçak, listen, ok…" resultCount={text ? found.length : undefined} emptyMessage="Sonuç yok. Daha kısa bir kelime deneyin." />
+        <Select label="Kategori" size="sm" value={category} onChange={setCategory} options={[{ value: 'all', label: 'Hepsi' }, ...iconCategories.map(({ id, label }) => ({ value: id, label: label.tr }))]} />
         <SegmentedControl
           label="Boy"
           hideLabel
@@ -92,7 +91,7 @@ function Finder() {
           ]}
         />
       </div>
-      <p role="status">{found.length === 0 ? 'Sonuç yok. Daha kısa bir kelime deneyin.' : `${found.length} ikon`}</p>
+      <p>{found.length} ikon</p>
       <Picked key={picked.name} meta={picked} />
       <ul className="doc-icons">
         {found.map((meta) => (

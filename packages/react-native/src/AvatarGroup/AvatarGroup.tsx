@@ -1,5 +1,5 @@
 import { StyleSheet, Text, View } from 'react-native';
-import { joinList, useLocale, useMessages, type AvatarGroupProps as CoreAvatarGroupProps } from '@tofygo/core';
+import { AvatarGroupTexts, joinList, useLocale, useMessages, type AvatarGroupProps as CoreAvatarGroupProps } from '@tofygo/core';
 import { Avatar } from '../Avatar/Avatar.tsx';
 import { useTokens } from '../TofyProvider/context.ts';
 import type { NativeProps } from '../internal/native-props.ts';
@@ -9,11 +9,11 @@ export interface AvatarGroupProps extends CoreAvatarGroupProps, NativeProps {}
 /** Ekran okuyucu grubu tek durakta okur: "Class 4A: Deniz, Mira and 3 more people". */
 export function AvatarGroup({ label, avatars, max = Infinity, size = 'md', testID, style, ref }: AvatarGroupProps) {
   const t = useTokens();
-  const messages = useMessages();
+  const messages = useMessages(AvatarGroupTexts);
   const { locale } = useLocale();
   const shown = avatars.slice(0, max);
   const rest = avatars.length - shown.length;
-  const names = joinList([...shown.map(({ name }) => name).filter(Boolean), ...(rest > 0 ? [messages.AvatarGroup.more(rest)] : [])], locale);
+  const names = joinList([...shown.map(({ name }) => name).filter(Boolean), ...(rest > 0 ? [messages.more(rest)] : [])], locale);
   const side = t.avatar.size[size];
   const gap = t.avatar.gap[size];
   const type = size === 'sm' ? t.type.helperStrong : size === 'md' ? t.type.label : t.type.question;

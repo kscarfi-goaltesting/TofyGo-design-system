@@ -1,5 +1,5 @@
 import { isValidElement, type ReactNode } from 'react';
-import { useMessages, type MessageTone } from '@tofygo/core';
+import { AlertTexts, commonTexts, useMessages, type MessageTone } from '@tofygo/core';
 import { CheckCircleIcon, CloseIcon, InfoIcon, NotYetIcon, WarningIcon, type IconData } from '@tofygo/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { IconButton } from '../IconButton/IconButton.tsx';
@@ -22,7 +22,8 @@ export interface NoticeProps {
 
 /** Alert, Banner ve Toast'un ortak satırı. Zemini, köşesi ve yeri bileşenin kendisinindir. */
 export function Notice({ tone, icon = icons[tone], title, titleId, children, action, onClose }: NoticeProps) {
-  const messages = useMessages();
+  const messages = useMessages(AlertTexts);
+  const common = useMessages(commonTexts);
   const { theme } = useTofy();
   return (
     <div className="tg-notice" data-tone={tone} data-icon={icon && ''} data-theme={theme}>
@@ -35,7 +36,7 @@ export function Notice({ tone, icon = icons[tone], title, titleId, children, act
           )}
           <div className="tg-notice__text">
             <p id={titleId} className="tg-notice__title">
-              {tone !== 'neutral' && <span className="tg-hidden">{messages.Alert[tone]}: </span>}
+              {tone !== 'neutral' && <span className="tg-hidden">{messages[tone]}: </span>}
               <span>{title}</span>
             </p>
             {children && <div className="tg-notice__description">{children}</div>}
@@ -43,15 +44,15 @@ export function Notice({ tone, icon = icons[tone], title, titleId, children, act
         </div>
         {action && <div className="tg-notice__action">{action}</div>}
       </div>
-      {onClose && <IconButton icon={CloseIcon} label={messages.common.close} size="sm" onPress={onClose} />}
+      {onClose && <IconButton icon={CloseIcon} label={common.close} size="sm" onPress={onClose} />}
     </div>
   );
 }
 
 /** Haberin ekran okuyucuya söylenen hâli: "Done: Report saved. Open it from the class page." */
 export function useNoticeText(tone: NoticeTone, title: string, details?: ReactNode): string {
-  const messages = useMessages();
-  const start = tone === 'neutral' ? title : `${messages.Alert[tone]}: ${title}`;
+  const messages = useMessages(AlertTexts);
+  const start = tone === 'neutral' ? title : `${messages[tone]}: ${title}`;
   const rest = textOf(details).trim();
   return rest ? `${start}${/[.!?…]$/.test(start) ? '' : '.'} ${rest}` : start;
 }

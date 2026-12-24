@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { useLoadingDelay, useMessages, type LoadingPawsProps as CoreLoadingPawsProps, type LoadingPawsSize } from '@tofygo/core';
+import { LoadingPawsTexts, useLoadingDelay, useMessages, type LoadingPawsProps as CoreLoadingPawsProps, type LoadingPawsSize } from '@tofygo/core';
 import type { Tokens } from '@tofygo/tokens/native';
 import { Heading } from '../Heading/Heading.tsx';
 import { Spinner } from '../Spinner/Spinner.tsx';
@@ -20,7 +20,7 @@ export interface LoadingPawsProps extends CoreLoadingPawsProps, NativeProps {}
 const bigPaws = fromTokens((t: Tokens): Tokens => ({ ...t, spinner: { ...t.spinner, size: { ...t.spinner.size, lg: t.loadingPaws.size } } }));
 
 export function LoadingPaws({ title, longMessage, action, size = 'lg', phase: fixed, testID, style, ref }: LoadingPawsProps) {
-  const messages = useMessages().LoadingPaws;
+  const messages = useMessages(LoadingPawsTexts);
   const t = useTokens();
   const rowItem = useRowItem();
   const counted = useLoadingDelay(fixed === undefined);

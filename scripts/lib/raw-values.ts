@@ -1,43 +1,33 @@
-// Kodda elle yazılmış renk, ölçü ve süre arar. Bunların hepsi token'dan gelir.
+// Bileşen kaynağında elle yazılmış renk, ölçü, süre ve yasak görünüşü listeler. Kuralların kendisi packages/lint içindedir.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { checkCode } from '@tofygo/lint/check';
 import { root } from './components.ts';
 
-const css: [RegExp, string][] = [
-  [/#[0-9a-f]{3,8}\b(?![-\w])/gi, 'ham renk'],
-  [/\b(?:rgba?|hsla?|oklch|oklab|color-mix)\(/g, 'ham renk'],
-  [/(?<![\w.-])(?!0px|1px)\d*\.?\d+(?:px|rem|em|ms|s|vh|vw|dvh|dvw)\b/g, 'ham ölçü ya da süre'],
-  [/cubic-bezier\(|\bease(?:-in|-out|-in-out)?\b(?=\s*[;,)])/g, 'ham eğri'],
-  [/\b(?:box-shadow|text-shadow|filter|backdrop-filter)\s*:(?!\s*none)/g, 'gölge ya da efekt yasak'],
-  [/\b(?:linear|radial|conic)-gradient\(/g, 'gradyan yasak'],
-  [/z-index:\s*-?\d{2,}/g, 'ham katman sırası'],
-  [/--tg-ref-/g, 'ham token bileşende kullanılmaz'],
+const rules = new Set(['no-raw-value', 'no-forbidden-style', 'known-token']);
+const labels: [RegExp, string][] = [
+  [/^Raw color/, 'ham renk'],
+  [/^Raw (?:size|breakpoint)/, 'ham ölçü ya da süre'],
+  [/^Raw easing/, 'ham eğri'],
+  [/^Raw stacking/, 'ham katman sırası'],
+  [/^Raw font/, 'ham yazı tipi'],
+  [/^Gradients/, 'gradyan yasak'],
+  [/is a raw token/, 'ham token bileşende kullanılmaz'],
+  [/not a TofyGo token/, 'böyle bir token yok'],
+  [/./, 'gölge ya da efekt yasak'],
 ];
-const code: [RegExp, string][] = [
-  [/['"]#[0-9a-f]{3,8}['"]/gi, 'ham renk'],
-  [/\b(?:shadowColor|shadowOffset|shadowOpacity|shadowRadius|elevation|boxShadow|textShadow\w*)\s*:/g, 'gölge yasak'],
-  [/\b(?:padding|margin|gap|rowGap|columnGap|borderRadius|fontSize|lineHeight|minHeight|minWidth|width|height|top|left|right|bottom|start|end|borderWidth|duration|delay)(?:\w*)?:\s*-?(?!0\b|1\b)\d+(?:\.\d+)?\s*[,}]/g, 'ham ölçü ya da süre'],
-  [/setTimeout\([^)]*,\s*\d{2,}\)/g, 'ham süre'],
-];
-
-/** Yorumlar atılır, satır numarası bozulmaz. */
-const strip = (text: string) => text.replace(/\/\*[\s\S]*?\*\//g, (block) => block.replace(/[^\n]/g, ' ')).replace(/(^|\s)\/\/[^\n]*/g, (line) => line.replace(/[^\n]/g, ' '));
 
 /** `token-dışı: neden` yazan satır atlanır; nedenini okuyan görür. */
-export function rawValues(names: string[]): string[] {
-  const found: string[] = [];
-  for (const pkg of ['react', 'react-native'])
-    for (const name of names) {
-      const folder = `packages/${pkg}/src/${name}`;
-      if (!existsSync(root + folder)) continue;
-      for (const file of readdirSync(root + folder)) {
-        if (!/\.(css|tsx?)$/.test(file) || file.includes('.test.')) continue;
-        const source = readFileSync(`${root}${folder}/${file}`, 'utf8');
-        const lines = source.split('\n');
-        for (const [index, line] of strip(source).split('\n').entries()) {
-          if (/token-dışı:/.test(`${lines[index - 1] ?? ''}${lines[index]}`)) continue;
-          for (const [pattern, what] of file.endsWith('.css') ? css : code) for (const [match] of line.matchAll(pattern)) found.push(`${folder}/${file}:${index + 1}  ${what}: ${match}`);
-        }
-      }
-    }
-  return found;
+export async function rawValues(names: string[]): Promise<string[]> {
+  const files = ['react', 'react-native']
+    .flatMap((pkg) => names.map((name) => `packages/${pkg}/src/${name}`))
+    .filter((folder) => existsSync(root + folder))
+    .flatMap((folder) => readdirSync(root + folder).map((file) => `${folder}/${file}`))
+    .filter((file) => /\.(css|tsx?)$/.test(file) && !file.includes('.test.'));
+  const found = await Promise.all(
+    files.map(async (file) => {
+      const findings = await checkCode(readFileSync(root + file, 'utf8'), { filename: file, preset: 'system' });
+      return findings.filter(({ rule }) => rules.has(rule)).map(({ line, message, match }) => `${file}:${line}  ${labels.find(([pattern]) => pattern.test(message))![1]}: ${match}`);
+    }),
+  );
+  return found.flat();
 }

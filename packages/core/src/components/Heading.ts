@@ -13,6 +13,7 @@ export interface HeadingProps extends CommonProps {
   level: HeadingLevel;
   /** Görünen boy. Verilmezse düzeyden gelir: 1 `display`, 2 `title`, 3 ve sonrası `card`. Boy kabın genişliğiyle büyür. */
   size?: HeadingSize | undefined;
+  /** Yazının hizası. */
   align?: 'start' | 'center' | undefined;
   /** Yazının dili sayfanın dilinden farklıysa verilir. */
   lang?: ContentLanguage | undefined;
