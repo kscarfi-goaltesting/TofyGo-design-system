@@ -1,0 +1,31 @@
+{
+  "$description": "Toast: üstten gelen kısa haber",
+  "toast": {
+    "width": {
+      "$type": "dimension",
+      "$value": "{breakpoint.md}",
+      "$description": "En çok genişlik"
+    },
+    "margin": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Ekranın kenarından uzaklığı"
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{space.sm}"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.card}"
+    },
+    "fill": {
+      "$type": "color",
+      "$value": "{surface.overlay}"
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{border.overlay}"
+    }
+  }
+}

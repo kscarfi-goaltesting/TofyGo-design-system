@@ -1,0 +1,56 @@
+import { BookmarkIcon } from '@tofygo/icons';
+import { Button, Stack, Toast, ToastProvider, useToast } from '@tofygo/ui';
+import type { Meta, StoryObj } from '../../story.ts';
+
+const meta = {
+  id: 'toast',
+  title: 'Bileşenler/Açılır katman/Toast',
+  component: Toast,
+  args: { title: 'Saved to your notebook', tone: 'correct', onClose: () => {} },
+} satisfies Meta<typeof Toast>;
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Default: Story = {};
+export const Neutral: Story = { args: { tone: 'neutral', title: 'Sounds are off' } };
+export const Info: Story = { args: { tone: 'info', title: 'New words are ready' } };
+export const NotYet: Story = { args: { tone: 'not-yet', title: 'One word to go' } };
+export const WithDescription: Story = { args: { title: 'Report saved', description: 'Find it on the page of Class 4B.' }, parameters: { audience: 'adult' } };
+/** İçindeki iş ekranda da vardır. Haber giderse yol kapanmaz. */
+export const WithAction: Story = { args: { tone: 'neutral', title: 'Class 4B deleted', action: { label: 'Bring it back', onPress: () => {} } }, parameters: { audience: 'adult' } };
+export const CustomIcon: Story = { args: { tone: 'neutral', icon: BookmarkIcon, title: 'Word kept for later' } };
+
+function Try() {
+  const toast = useToast();
+  return (
+    <Stack>
+      <Button variant="secondary" onPress={() => toast.show({ title: 'Saved to your notebook', tone: 'correct' })}>
+        Save the word
+      </Button>
+      <Button variant="secondary" onPress={() => toast.show({ title: 'Word taken out', action: { label: 'Bring it back', onPress: () => {} } })}>
+        Take the word out
+      </Button>
+    </Stack>
+  );
+}
+/** Haber ekranın üstünden gelir, süresi dolunca gider. Dokununca ya da üstünde durunca bekler. */
+export const Live: Story = {
+  render: () => (
+    <ToastProvider>
+      <Try />
+    </ToastProvider>
+  ),
+};
+
+/** Dört ton, açıklamalı ve eylemli. */
+export const Overview: Story = {
+  render: () => (
+    <Stack gap="sm">
+      <Toast title="Sounds are off" onClose={() => {}} />
+      <Toast tone="correct" title="Saved to your notebook" onClose={() => {}} />
+      <Toast tone="info" title="New words are ready" description="Open your notebook to see them." onClose={() => {}} />
+      <Toast tone="not-yet" title="One word to go" onClose={() => {}} />
+      <Toast title="Word taken out" action={{ label: 'Bring it back', onPress: () => {} }} onClose={() => {}} />
+    </Stack>
+  ),
+};

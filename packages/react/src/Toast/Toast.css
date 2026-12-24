@@ -1,0 +1,64 @@
+.tg-toast {
+  inline-size: fit-content;
+  min-inline-size: 0;
+  max-inline-size: min(100%, var(--tg-toast-width));
+  padding: var(--tg-toast-padding);
+  border: var(--tg-line-width-control) solid var(--tg-toast-border);
+  border-radius: var(--tg-toast-radius);
+  background-color: var(--tg-toast-fill);
+}
+
+/* Haberin yeri: ekranın üstü, ortası. Altındaki sayfa basılmayı sürdürür. */
+.tg-toasts {
+  position: fixed;
+  z-index: var(--tg-layer-toast);
+  container: tg / inline-size;
+  inset-block-start: 0;
+  inset-inline: 0;
+  display: grid;
+  justify-items: center;
+  padding: max(var(--tg-toast-margin), env(safe-area-inset-top, 0px)) var(--tg-toast-margin) 0;
+  pointer-events: none;
+}
+
+.tg-toasts__hold {
+  display: grid;
+  justify-items: center;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  transition: transform var(--tg-motion-open);
+}
+
+.tg-toasts__hold:where([data-dragging]) {
+  transition: none;
+}
+
+/* Yukarı itilince gider: parmak haberin üstündeyken sayfa kaymaz. */
+.tg-toasts .tg-toast {
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  animation: tg-toast-in var(--tg-motion-open), tg-fade var(--tg-motion-fade);
+}
+
+.tg-toasts:where([data-exiting]) .tg-toast {
+  animation: tg-toast-out var(--tg-motion-close) both, tg-fade-out var(--tg-motion-fade) both;
+}
+
+@keyframes tg-toast-in {
+  from {
+    transform: translateY(-100%);
+  }
+}
+
+@keyframes tg-toast-out {
+  to {
+    transform: translateY(-100%);
+  }
+}
+
+@media (forced-colors: active) {
+  .tg-toast {
+    border-color: CanvasText;
+  }
+}

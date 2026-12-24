@@ -1,0 +1,95 @@
+import { createToastQueue, type ToastContent } from '@tofygo/core';
+import { userEvent } from 'vitest/browser';
+import { describe, expect, it, vi } from 'vitest';
+import { expectNoAxeProblems, render } from '../../test/render.tsx';
+import { Button } from '../Button/Button.tsx';
+import { Toast, ToastProvider, useToast } from './Toast.tsx';
+
+function Save({ content = { title: 'Report saved', tone: 'correct' } as ToastContent, duration }: { content?: ToastContent; duration?: number }) {
+  const toast = useToast();
+  return <Button onPress={() => toast.show(content, { duration })}>Save</Button>;
+}
+
+const settled = () => expect.poll(() => document.getAnimations().length, { timeout: 2500 }).toBe(0);
+
+describe('Toast', () => {
+  it('gösterilince üstte belirir, okuyucuya söylenir ve ses verir', async () => {
+    const { getByRole, getByText, onSound } = await render(<ToastProvider><Save /></ToastProvider>);
+    await userEvent.click(getByRole('button', { name: 'Save' }));
+    await expect.element(getByRole('region', { name: 'Messages' })).toBeVisible();
+    await expect.element(getByRole('status')).toHaveTextContent('Done: Report saved');
+    expect(onSound).toHaveBeenCalledWith('notification');
+    await settled();
+    expect(getByText('Report saved', { exact: true }).element().closest('.tg-toast')!.getBoundingClientRect().top).toBeLessThan(40);
+    await expectNoAxeProblems(document.body);
+  });
+
+  it('süresi dolunca gider; fare üstündeyken bekler', async () => {
+    const { getByRole, getByText } = await render(<ToastProvider><Save duration={600} /></ToastProvider>);
+    await userEvent.click(getByRole('button', { name: 'Save' }));
+    const text = getByText('Report saved', { exact: true });
+    await settled();
+    await userEvent.hover(text);
+    await new Promise((done) => setTimeout(done, 900));
+    await expect.element(text).toBeVisible();
+    await userEvent.hover(getByRole('button', { name: 'Save' }));
+    await expect.element(text, { timeout: 3500 }).not.toBeInTheDocument();
+  });
+
+  it('kapatınca sıradaki gelir, odak geldiği yere döner', async () => {
+    const { getByRole, getByText } = await render(<ToastProvider><Save duration={60_000} /></ToastProvider>);
+    const save = getByRole('button', { name: 'Save' });
+    await userEvent.click(save);
+    await userEvent.click(save);
+    const close = getByRole('button', { name: 'Close' });
+    await expect.element(close).toBeVisible();
+    expect(document.querySelectorAll('.tg-toast')).toHaveLength(1);
+    (close.element() as HTMLElement).focus();
+    await userEvent.keyboard('{Escape}');
+    await expect.element(save).toHaveFocus();
+    await expect.poll(() => document.querySelector('.tg-toasts[data-exiting]')).toBeNull();
+    await expect.element(getByText('Report saved', { exact: true })).toBeVisible();
+    await userEvent.click(getByRole('button', { name: 'Close' }));
+    await expect.element(getByText('Report saved', { exact: true })).not.toBeInTheDocument();
+  });
+
+  it('içindeki iş çalışır ve haberi kapatır', async () => {
+    const onPress = vi.fn();
+    const { getByRole } = await render(<ToastProvider><Save content={{ title: 'Class 4B deleted', action: { label: 'Bring it back', onPress } }} /></ToastProvider>);
+    await userEvent.click(getByRole('button', { name: 'Save' }));
+    await userEvent.click(getByRole('button', { name: 'Bring it back' }));
+    expect(onPress).toHaveBeenCalledOnce();
+    await expect.element(getByRole('region', { name: 'Messages' })).not.toBeInTheDocument();
+  });
+
+  it('yukarı itilince gider', async () => {
+    const queue = createToastQueue<ToastContent>();
+    await render(<ToastProvider queue={queue}>Page</ToastProvider>);
+    queue.show({ title: 'Report saved' }, { duration: null });
+    const box = () => document.querySelector('.tg-toasts__hold')!;
+    await expect.poll(box).not.toBeNull();
+    await settled();
+    const { left, top } = box().getBoundingClientRect();
+    const fire = (type: string, y: number) => box().dispatchEvent(new PointerEvent(type, { bubbles: true, pointerId: 1, pointerType: 'touch', button: 0, clientX: left + 30, clientY: top + y }));
+    // Uydurma işaretçi tutulamaz; tarayıcının tutma işi gerçek dokunuşta denenir.
+    vi.spyOn(Element.prototype, 'setPointerCapture').mockImplementation(() => {});
+    fire('pointerdown', 30);
+    fire('pointermove', 20);
+    fire('pointermove', -10);
+    expect(box().getAttribute('style')).toContain('translateY(-40px)');
+    fire('pointerup', -10);
+    await expect.poll(() => queue.get().current).toBeNull();
+  });
+
+  it('sağlayıcı yoksa ne yapılacağını söyler', async () => {
+    const quiet = vi.spyOn(console, 'error').mockImplementation(() => {});
+    await expect(render(<Save />)).rejects.toThrow('ToastProvider');
+    quiet.mockRestore();
+  });
+
+  it('kutu tek başına da çizilir', async () => {
+    const { getByText, container } = await render(<Toast title="Report saved" tone="correct" description="It is in Class 4B." onClose={() => {}} />);
+    await expect.element(getByText('It is in Class 4B.')).toBeVisible();
+    await expectNoAxeProblems(container);
+  });
+});
