@@ -25,27 +25,29 @@ export function SideNavigation({ label, items, value, onChange, collapsed, defau
   const row = { collapsed: isCollapsed, entering: changed && !isCollapsed };
   return (
     <nav ref={ref} id={id} aria-label={label ?? messages.NavigationBar.label} className={cx('tg-side-navigation', className)} data-size={size} data-collapsed={isCollapsed || undefined} data-testid={testID}>
-      {header && <div className="tg-side-navigation__header">{header}</div>}
-      <NavigationList items={items} value={value} onChange={onChange} {...row} className="tg-side-navigation__list" />
-      {((footer && !isCollapsed) || onCollapsedChange) && (
-        <div className="tg-side-navigation__end">
-          {!isCollapsed && footer}
-          {/* Buton altta, ikonların hizasında durur: menü daralınca yerinden oynamaz, art arda basılabilir. */}
-          {onCollapsedChange && (
-            <NavigationButton
-              ref={toggle}
-              icon={isCollapsed ? SidebarOpenIcon : SidebarCloseIcon}
-              label={isCollapsed ? messages.SideNavigation.expand : messages.SideNavigation.collapse}
-              onPress={() => {
-                toggled.current = true;
-                setCollapsed(!isCollapsed);
-              }}
-              {...row}
-              className="tg-side-navigation__toggle"
-            />
-          )}
-        </div>
-      )}
+      <div className="tg-side-navigation__inside">
+        {header && <div className="tg-side-navigation__header">{header}</div>}
+        <NavigationList items={items} value={value} onChange={onChange} {...row} className="tg-side-navigation__list" />
+        {((footer && !isCollapsed) || onCollapsedChange) && (
+          <div className="tg-side-navigation__end">
+            {!isCollapsed && footer}
+            {/* Buton altta, ikonların hizasında durur: menü daralınca yerinden oynamaz, art arda basılabilir. */}
+            {onCollapsedChange && (
+              <NavigationButton
+                ref={toggle}
+                icon={isCollapsed ? SidebarOpenIcon : SidebarCloseIcon}
+                label={isCollapsed ? messages.SideNavigation.expand : messages.SideNavigation.collapse}
+                onPress={() => {
+                  toggled.current = true;
+                  setCollapsed(!isCollapsed);
+                }}
+                {...row}
+                className="tg-side-navigation__toggle"
+              />
+            )}
+          </div>
+        )}
+      </div>
     </nav>
   );
 }

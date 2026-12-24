@@ -47,6 +47,24 @@ describe('SideNavigation', () => {
     await expect.element(getByText('24 children')).toBeVisible();
   });
 
+  it('uzun sayfa kayınca yerinde kalır, zemini satırın sonuna kadar iner', async () => {
+    const { getByRole, container } = await render(
+      <div style={{ display: 'flex' }}>
+        <SideNavigation items={items} value="class" footer="24 children" />
+        <div style={{ height: 3000 }} />
+      </div>,
+    );
+    const menu = getByRole('navigation', { name: 'Main' }).element();
+    expect(menu.getBoundingClientRect().height).toBe(3000);
+    window.scrollTo(0, 1200);
+    await expect.poll(() => Math.round(getByRole('button', { name: 'Class 4B' }).element().getBoundingClientRect().top)).toBeGreaterThanOrEqual(0);
+    expect(getByRole('button', { name: 'Class 4B' }).element().getBoundingClientRect().top).toBeLessThan(100);
+    // Alt parça ekranın altında durur, satırın sonunda değil.
+    const inside = container.querySelector('.tg-side-navigation__inside')!.getBoundingClientRect();
+    expect(Math.round(inside.bottom)).toBe(window.innerHeight);
+    window.scrollTo(0, 0);
+  });
+
   it('dar menüde ad, üzerine gelince ve klavye odağında açılır; iki kez okunmaz', async () => {
     const { getByRole } = await render(<SideNavigation items={items} value="class" defaultCollapsed />);
     const button = getByRole('button', { name: 'To print' });

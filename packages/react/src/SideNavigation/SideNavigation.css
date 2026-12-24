@@ -1,15 +1,8 @@
-/* Bulunduğu satırın bütün yüksekliğini kaplar, içeriği uzunsa kendi içinde kayar. */
+/* Bulunduğu satırın bütün yüksekliğini kaplar. */
 .tg-side-navigation {
-  display: flex;
   flex: none;
-  flex-direction: column;
-  gap: var(--tg-side-navigation-section-gap);
   align-self: stretch;
   inline-size: var(--_width);
-  max-block-size: 100%;
-  padding: var(--tg-side-navigation-padding);
-  overflow: hidden auto;
-  overscroll-behavior: contain;
   border-inline-end: var(--tg-line-width-divider) solid var(--tg-navigation-border);
   background-color: var(--tg-navigation-fill);
   color: var(--tg-text-default);
@@ -21,6 +14,20 @@
   --_item-inset: var(--tg-side-navigation-item-inset);
   --_direction: row;
   --_align: flex-start;
+}
+
+/* Sayfa kayınca yerinde kalır; öğeler ekrana sığmazsa kendi içinde kayar. */
+.tg-side-navigation__inside {
+  position: sticky;
+  inset-block-start: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--tg-side-navigation-section-gap);
+  /* token-dışı: ekranın kendi boyu */
+  block-size: min(100%, 100dvh);
+  padding: var(--tg-side-navigation-padding);
+  overflow: hidden auto;
+  overscroll-behavior: contain;
 }
 
 .tg-side-navigation:where([data-size='lg']) {
@@ -42,7 +49,7 @@
   padding-inline: var(--_item-padding);
 }
 
-.tg-side-navigation:where([data-collapsed]) > .tg-side-navigation__header {
+.tg-side-navigation:where([data-collapsed]) .tg-side-navigation__header {
   justify-content: center;
   padding-inline: 0;
 }
