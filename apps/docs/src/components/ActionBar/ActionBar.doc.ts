@@ -27,7 +27,11 @@ export default {
     { topic: 'Geniş kap', text: 'Butonlar içerik sütununa hizalanır: ikincil buton başta, ana buton sonda.' },
     { topic: 'Cevaptan sonra', text: 'FeedbackBar aynı yere gelir ve butonu aynı noktada durur. Çocuk elini oynatmadan devam eder.' },
     { topic: 'Web’de altta kalma', text: 'Kayan kabın son çocuğu olmalı. `sticky={false}` verilirse akışta durur, zemini ve çizgisi kalkar.' },
+    { topic: 'Büyük yazı', text: 'Web’de çubuk kayan kabın yarısını geçerse yapışmaz, içeriğin sonunda durur.' },
     { topic: 'Native’de altta kalma', text: 'SafeAreaScreen ya da KeyboardAwareForm’un `footer` alanına koy. Güvenli payı kendi bırakır, klavye açılınca onun üstüne çıkar.' },
+    { topic: 'Uzun metin', text: 'Butonun yazısı alt satıra iner ve çubuk uzar. İkincil buton üst satıra geçer.' },
+    { topic: 'Boş hâl', text: 'Yoktur: ana iş yoksa çubuk da konmaz.' },
+    { topic: 'Hata hâli', text: 'Çubuk hatayı göstermez. Eksik alan kendi mesajını taşır, buton yeniden basılır kalır.' },
   ],
   motion: {
     story: 'OnAPage',
@@ -43,7 +47,7 @@ export default {
   accessibility: {
     keyboard: [{ keys: 'Tab', does: 'İçerikten sonra önce ikincil, sonra ana butona gelir.' }],
     says: ['Skip, button', 'Check, button'],
-    notes: ['Çubuğun kendisi okunmaz, yalnızca butonları okunur.', 'Web’de odak alan öğe çubuğun altında kalmasın diye uzun sayfada `scroll-padding-block-end` ver.'],
+    notes: ['Çubuğun kendisi okunmaz, yalnızca butonları okunur.', 'Web’de odak alan öğe çubuğun altında kalmaz: çubuk kayan kaba kendi boyu kadar `scroll-padding-block-end` verir.'],
   },
   related: ['Button', 'FeedbackBar', 'NavigationBar', 'Toolbar'],
 } satisfies ComponentDoc;

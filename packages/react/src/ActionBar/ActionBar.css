@@ -12,6 +12,11 @@
   background-color: var(--tg-action-bar-fill);
 }
 
+/* Büyük yazıda ekranın yarısını geçen çubuk yapışmaz, sayfanın sonunda durur. */
+.tg-action-bar:where([data-loose]) {
+  position: static;
+}
+
 /* Dar kapta ana buton satırda kalan bütün yeri alır; ikincisi sığmazsa üst satıra çıkar ve orayı doldurur. */
 .tg-action-bar__row {
   display: flex;
