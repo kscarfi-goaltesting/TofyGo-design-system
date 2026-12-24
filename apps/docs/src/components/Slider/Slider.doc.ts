@@ -28,6 +28,11 @@ export default {
     { topic: 'Sayfayı kaydırmak', text: 'Parmak yukarı ya da aşağı giderse sayfa kayar, değer değişmez.' },
     { topic: 'Bildirim', text: '`onChange` her adımda, `onChangeEnd` parmak ya da tuş kalkınca bir kez çağrılır. Kayıt ikincide yapılır.' },
     { topic: 'Boylar', text: 'Şeridin yüksekliği aynı boydaki butonla birdir. Dokunma alanı her boyda en az 48 px.' },
+    { topic: 'Kapalıyken', text: 'Seçilen kısım soluk da olsa şeritten ayrılır, değer okunur. Topuz iki temada da parlamaz.' },
+    { topic: 'Dar kap', text: 'Şerit kabını doldurur ve onunla kısalır. Topuz ve dokunma alanı küçülmez.' },
+    { topic: 'Uzun metin', text: 'Uzun ad alt satıra iner. Değer sağ altta tek satırda kalır.' },
+    { topic: 'Boş hâl', text: 'Yoktur: şeritte her zaman bir değer vardır. Verilmezse en küçük değerden başlar.' },
+    { topic: 'Hata hâli', text: 'Yoktur: şerit sınırın dışına çıkamaz, yanlış değer seçilemez.' },
   ],
   motion: {
     story: 'Steps',
