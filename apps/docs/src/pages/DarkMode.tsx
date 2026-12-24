@@ -1,26 +1,22 @@
 import { useState } from 'react';
 import { ArrowRightIcon, FlashcardsIcon, MemoryGameIcon, SpellSprintIcon } from '@tofygo/icons';
-import { AnswerGroup, AnswerOption, Button, Card, GameCard, Grid, Heading, LessonProgress, SpeechBubble, Stack, Surface, Text } from '@tofygo/react';
+import { AnswerOption, Button, Card, GameCard, Grid, Heading, LessonProgress, QuestionHeader, SpeechBubble, Stack, Surface, Text } from '@tofygo/react';
 import { Snippet } from '../doc/motion.tsx';
 import { List, PageRules } from '../doc/kit.tsx';
 import { plainCode } from '../doc/tables.tsx';
 import { Hero, Page, Section } from '../doc/layout.tsx';
 import { Live } from '../doc/story.tsx';
 
+/** Cevap ekranının üst bölümü: şapkaya basılmış, cevap henüz bulunmamış. */
 const Question = () => (
   <div className="doc-screen">
-    <LessonProgress value={6} total={10} />
-    <Stack gap="md">
-      <Text size="question">Which one is a dog?</Text>
-      <AnswerGroup
-        label="Which one is a dog?"
-        options={[
-          { value: 'cat', label: 'A cat' },
-          { value: 'dog', label: 'A dog' },
-          { value: 'bird', label: 'A bird' },
-        ]}
-      />
-    </Stack>
+    <LessonProgress value={5} total={10} onClose={() => undefined} />
+    <QuestionHeader onListen={() => undefined}>It is raining. What do you need?</QuestionHeader>
+    <Grid itemWidth="xs" maxColumns={2}>
+      {(['umbrella', 'suitcase', 'hat', 'key'] as const).map((word) => (
+        <AnswerOption key={word} layout="grid" size="xl" value={word} label={word} word={word} status={word === 'hat' ? 'not-yet' : 'idle'} />
+      ))}
+    </Grid>
   </div>
 );
 

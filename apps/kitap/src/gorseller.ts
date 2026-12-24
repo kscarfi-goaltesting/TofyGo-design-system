@@ -190,7 +190,7 @@ const foundations: Record<string, { selector: string; names: string[]; width: nu
   ],
   'koyu-mod': [
     { selector: '.doc-compare .doc-live', names: ['ekran-acik', 'ekran-koyu'], width: 390 },
-    { selector: '#isikli .doc-live', names: ['isikli'], width: 390 },
+    { selector: '#isikli .doc-live', names: ['isikli'], width: 560 },
     { selector: '#ic-ice .doc-live', names: ['ic-ice'], width: 390 },
     { selector: '.doc-rule__stage', names: ['elle-renk-yap', 'elle-renk-yapma'], width: 800 },
   ],
