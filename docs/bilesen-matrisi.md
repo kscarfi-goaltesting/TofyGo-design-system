@@ -202,6 +202,6 @@ Web'de 117, native'de 119 bileşen var. Faz 1: 13, Faz 3: 72, Faz 4: 35.
 | Bileşen | Faz | Web | Native | Kitle | Boylar | Durumlar | Hareket | Not |
 |---|---|---|---|---|---|---|---|---|
 | **ReportCard** | 4 | `article` | `View` | Yetişkin | md, lg | loading, empty | Yok | Yapılacak tek işle biter. Kayıp dili, düşen ok ve Tofy yok. |
-| **ReportBars** | 4 | `table` + SVG | `View` + erişilebilir özet | Yetişkin | md, lg | loading, empty | `translateX`, `flow` 360 ms, bir kez | En uzun çubuk Passport, kalanı koyu kenarlı Dusk. Sayı yanında, eksen ve ızgara yok. |
+| **ReportBars** | 4 | `table` + SVG | `View` + erişilebilir özet | Yetişkin | md, lg | loading, empty | `translateX`, `flow` 360 ms, bir kez | En uzun çubuk Passport, kalanı koyu Dusk. Sayı yanında, eksen ve ızgara yok. Sıfırda çubuk çizilmez. |
 | **ChildRow** | 4 | `li` içinde `a` ya da `button` | `Pressable` | Yetişkin | sm, md, lg | hover, focus, pressed, disabled, selected | Basış 100 ms | Ad ve son yapılan iş. Sıralama ve karşılaştırma yok. |
 | **ActivityRow** | 4 | `li` içinde `a` ya da `button` | `View` ya da `Pressable` | Yetişkin | sm, md, lg | hover, focus, pressed | Basış 100 ms | Ne yapıldı, ne zaman. Sonuç kelimeyle yazılır. |

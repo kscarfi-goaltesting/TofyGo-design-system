@@ -6,7 +6,7 @@ export type ReportBarsSize = (typeof reportBarsSizes)[number];
 export const reportBarsMarks = ['bar', 'paw'] as const;
 export type ReportBarsMark = (typeof reportBarsMarks)[number];
 
-/** Yatay çubuklar. En uzunu Passport, kalanı Dusk. Sayı çubuğun yanında durur. @adult */
+/** Yatay çubuklar. En uzunu Passport, kalanı Dusk. Sayı çubuğun yanında durur, sıfırda çubuk çizilmez. @adult */
 export interface ReportBarsProps extends CommonProps {
   /** Neyin sayısı: "Minutes this week". */
   caption: string;

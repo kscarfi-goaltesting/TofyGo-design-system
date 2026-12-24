@@ -86,7 +86,7 @@ Marka kitabı bunları vermiyor, ben seçtim:
 | Seçili yüzey | `#EFE8FB` | `#4A3175` |
 | Kart ve açılan panel | `#FFFFFF` | `#2F1D52`, `#3A2462` |
 
-**Yüksek kontrast ayrı değerler taşır.** Metin en az 7:1, büyük yazı, kenar ve ikon en az 4,5:1. Eşikler `packages/tokens/tokens/contrast.json` içindedir. Bütün modlarda 1018 çift her derlemede ölçülür; biri yetmezse derleme durur.
+**Yüksek kontrast ayrı değerler taşır.** Metin en az 7:1, büyük yazı, kenar ve ikon en az 4,5:1. Eşikler `packages/tokens/tokens/contrast.json` içindedir. Bütün modlarda 1010 çift her derlemede ölçülür; biri yetmezse derleme durur.
 
 ## Değerlendirilen seçenekler
 

@@ -426,11 +426,6 @@
       "$type": "color",
       "$value": "{ref.dusk.550}",
       "$description": "Kalan çubuklar"
-    },
-    "rest-border": {
-      "$type": "color",
-      "$value": "{ref.dusk.500}",
-      "$description": "Kalan çubukların kenarı: Dusk tek başına 3:1 vermez"
     }
   },
   "game": {

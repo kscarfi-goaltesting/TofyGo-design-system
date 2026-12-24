@@ -1,3 +1,6 @@
+import { StyleSheet } from 'react-native';
+import { fireEvent } from '@testing-library/react-native';
+import type { TestInstance } from 'test-renderer';
 import { render } from '../../test/render.tsx';
 import { ReportBars } from './ReportBars.tsx';
 
@@ -20,11 +23,12 @@ describe('ReportBars', () => {
     expect(screen.getByLabelText('Reading, 1.240')).toBeOnTheScreen();
   });
 
-  it('sıfırda çubuk çizilmez, ince bir başlangıç çizgisi durur', async () => {
+  it('sıfırda çubuk da çizgi de çizilmez, yalnızca 0 yazar; çubukların kenarı yoktur', async () => {
     const screen = await render(<ReportBars caption="Minutes" items={[...items, { id: 'speaking', label: 'Speaking', value: 0 }]} />, adult);
-    expect(screen.getAllByTestId('bar', { includeHiddenElements: true })).toHaveLength(2);
-    expect(screen.getAllByTestId('zero', { includeHiddenElements: true })).toHaveLength(1);
-    expect(screen.getByTestId('zero', { includeHiddenElements: true })).toHaveStyle({ width: 2 });
+    const tracks = screen.getAllByTestId('cell', { includeHiddenElements: true }).map((cell) => cell.children[0] as TestInstance);
+    expect(tracks.map((track) => track.children.length)).toEqual([1, 1, 0]);
+    expect(screen.getByLabelText('Speaking, 0')).toBeOnTheScreen();
+    for (const bar of screen.getAllByTestId('bar', { includeHiddenElements: true })) expect(StyleSheet.flatten(bar.props.style)).not.toHaveProperty('borderWidth');
   });
 
   it('küçük sayıda her iş bir pati izidir, büyük sayıda çubuk çizilir', async () => {
@@ -39,6 +43,22 @@ describe('ReportBars', () => {
     await screen.update(<ReportBars caption="Minutes" marks="paw" items={items} />);
     expect(screen.queryAllByTestId('print', hidden)).toHaveLength(0);
     expect(screen.getAllByTestId('bar', hidden)).toHaveLength(2);
+  });
+
+  it('izlerde sayı son izin 12 px yanındadır; dar kapta izler küçülür, sayının yeri kalır', async () => {
+    const hidden = { includeHiddenElements: true };
+    const screen = await render(<ReportBars caption="Tasks" marks="paw" max={10} items={[{ id: 'reading', label: 'Reading', value: 10 }]} />, adult);
+    const size = () => (screen.getAllByTestId('print', hidden)[0]!.children[0] as TestInstance).props.width;
+    const measure = async (width: number) => fireEvent(screen.getByTestId('cell', hidden), 'layout', { nativeEvent: { layout: { x: 0, y: 0, width, height: 24 } } });
+    const [prints, number] = screen.getByTestId('cell', hidden).children as TestInstance[];
+    expect(screen.getByTestId('cell', hidden)).toHaveStyle({ gap: 12 });
+    for (const part of [prints!, number!]) expect(StyleSheet.flatten(part.props.style)).not.toHaveProperty('flex');
+    await fireEvent(screen.getByText('10', hidden), 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 18, height: 24 } } });
+    await measure(600);
+    expect(size()).toBe(24);
+    // On iz, aralarında dokuz kez 4 px, sonra 12 px ve sayı.
+    await measure(272);
+    expect(size() * 10 + 9 * 4 + 12 + 18).toBeCloseTo(272);
   });
 
   it('boşken cümle, yüklenirken yer tutucu durur', async () => {

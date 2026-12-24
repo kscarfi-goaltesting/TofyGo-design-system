@@ -1,6 +1,6 @@
 {
   "$description": "Her modda ölçülen renk çiftleri. Sayı beklenenden farklıysa derleme durur: bir çift sessizce kaybolmasın.",
-  "expected": 1018,
+  "expected": 1010,
   "minimum": {
     "normal": {
       "text": 4.5,
@@ -578,7 +578,6 @@
       "kind": "ui",
       "fg": [
         "chart.first",
-        "chart.rest-border",
         "chart.rest"
       ],
       "on": [

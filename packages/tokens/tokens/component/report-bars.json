@@ -1,5 +1,5 @@
 {
-  "$description": "ReportBars: yatay çubuklar. En uzunu Passport, kalanı koyu kenarlı Dusk",
+  "$description": "ReportBars: yatay çubuklar ya da pati izleri. En uzun çubuk Passport, kalanı ondan ayrılan bir ton",
   "report-bars": {
     "bar": {
       "$type": "dimension",
@@ -40,17 +40,6 @@
       },
       "$description": "Sıfırdan büyük en küçük değerin eni: çubuk seçilir, köşesi yuvarlak kalır"
     },
-    "zero": {
-      "width": {
-        "$type": "dimension",
-        "$value": "{line-width.control}"
-      },
-      "fill": {
-        "$type": "color",
-        "$value": "{border.control}"
-      },
-      "$description": "Sıfırda çubuk yoktur, yalnızca ölçeğin başladığı yerde ince bir çizgi durur"
-    },
     "print": {
       "$description": "`marks=\"paw\"`: her sayı bir pati izi. Dar kapta izler birlikte küçülür",
       "size": {
@@ -71,6 +60,11 @@
       "gap": {
         "$type": "dimension",
         "$value": "{inner.xs}"
+      },
+      "value-gap": {
+        "$type": "dimension",
+        "$value": "{inner.md}",
+        "$description": "Son iz ile sayı arası"
       },
       "empty": {
         "$type": "color",
@@ -126,11 +120,6 @@
       "rest": {
         "$value": "{chart.rest}"
       }
-    },
-    "border": {
-      "$type": "color",
-      "$value": "{chart.rest-border}",
-      "$description": "Dusk tek başına 3:1 vermez"
     }
   }
 }

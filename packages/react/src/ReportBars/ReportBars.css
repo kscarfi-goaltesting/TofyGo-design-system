@@ -8,6 +8,10 @@
   --_radius: var(--tg-report-bars-bar-radius-md);
   --_row-gap: var(--tg-report-bars-row-gap-md);
   --_print: var(--tg-report-bars-print-size-md);
+  --_space: var(--tg-report-bars-space);
+  --_name: minmax(0, 2fr);
+  --_columns: minmax(0, 3fr) auto;
+  --_align: end;
 }
 
 .tg-report-bars:where([data-size='lg']) {
@@ -15,6 +19,14 @@
   --_radius: var(--tg-report-bars-bar-radius-lg);
   --_row-gap: var(--tg-report-bars-row-gap-lg);
   --_print: var(--tg-report-bars-print-size-lg);
+}
+
+/* İzler kendi boyları kadar yer tutar, sayı son izin yanındadır. Bütün satırlarda iz sayısı aynıdır, sayılar alt alta gelir. */
+.tg-report-bars:where([data-paws]) {
+  --_space: var(--tg-report-bars-print-value-gap);
+  --_name: 40%; /* token-dışı: adın payı çubuklu satırdaki gibi beşte ikidir, izler onu daraltmaz */
+  --_columns: minmax(0, max-content) 1fr;
+  --_align: start;
 }
 
 .tg-report-bars__caption {
@@ -29,8 +41,8 @@
 /* Dar kapta ad üstte, çubuk ve sayı altta. Sayı sütunu bütün satırlarda aynı genişliktedir: çubuklar aynı ölçekle uzar. */
 .tg-report-bars__rows {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: var(--_row-gap) var(--tg-report-bars-space);
+  grid-template-columns: var(--_columns);
+  gap: var(--_row-gap) var(--_space);
 }
 
 .tg-report-bars__row {
@@ -66,10 +78,8 @@
 
 .tg-report-bars__bar {
   display: block;
-  box-sizing: border-box;
   inline-size: max(calc(var(--_ratio) * 100%), var(--tg-report-bars-least));
   block-size: 100%;
-  border: var(--tg-line-width-control) solid var(--tg-report-bars-border);
   border-radius: var(--_radius);
   background-color: var(--tg-report-bars-fill-rest);
   animation:
@@ -79,18 +89,7 @@
 }
 
 .tg-report-bars__bar:where([data-first]) {
-  border-color: var(--tg-report-bars-fill-first);
   background-color: var(--tg-report-bars-fill-first);
-}
-
-/* Sıfırda çubuk yoktur: ölçeğin başladığı yerde ince bir çizgi durur, veri sanılmaz. */
-.tg-report-bars__zero {
-  display: block;
-  inline-size: var(--tg-report-bars-zero-width);
-  block-size: 100%;
-  background-color: var(--tg-report-bars-zero-fill);
-  animation: tg-fade var(--tg-motion-fade) backwards;
-  animation-delay: calc(var(--tg-delay-bar) * var(--_index));
 }
 
 /* Her iş bir pati izi. Dar kapta izler birlikte küçülür, alt satıra inmez. */
@@ -101,7 +100,7 @@
 }
 
 .tg-report-bars__print {
-  flex: 0 1 var(--_print);
+  inline-size: var(--_print);
   min-inline-size: 0;
   --_empty: var(--tg-report-bars-print-empty);
   --_full: var(--tg-report-bars-print-full);
@@ -121,13 +120,13 @@
 .tg-report-bars__value {
   font: var(--tg-report-bars-value);
   font-variant-numeric: tabular-nums;
-  text-align: end;
+  text-align: var(--_align);
   white-space: nowrap;
 }
 
 @container (min-width: tg(breakpoint.sm)) {
   .tg-report-bars__rows {
-    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) auto;
+    grid-template-columns: var(--_name) var(--_columns);
   }
 
   .tg-report-bars__label {
@@ -148,13 +147,8 @@
 @media (forced-colors: active) {
   .tg-report-bars__bar {
     forced-color-adjust: none;
-    border-color: CanvasText;
+    border: var(--tg-line-width-control) solid CanvasText;
     background-color: Canvas;
-  }
-
-  .tg-report-bars__zero {
-    forced-color-adjust: none;
-    background-color: CanvasText;
   }
 
   .tg-report-bars__bar:where([data-first]) {

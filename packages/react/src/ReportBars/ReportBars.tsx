@@ -31,7 +31,7 @@ export function ReportBars({ caption, items: given, max, marks = 'bar', loading,
       : null;
   return (
     // Tablo ızgarayla dizilir; Safari o zaman tablo olduğunu unutur, roller bu yüzden açıkça yazılır.
-    <table {...root} role="table">
+    <table {...root} data-paws={prints !== null || undefined} role="table">
       <caption className="tg-report-bars__caption">{caption}</caption>
       <tbody role="rowgroup" className="tg-report-bars__rows">
         {items.map(({ id: key, label, value, valueLabel }, index) => (
@@ -50,11 +50,7 @@ export function ReportBars({ caption, items: given, max, marks = 'bar', loading,
                 </span>
               ) : (
                 <span className="tg-report-bars__track" aria-hidden="true">
-                  {value > 0 ? (
-                    <span className="tg-report-bars__bar" data-first={value === longest || undefined} style={{ '--_ratio': ratioOf(value, scale), '--_index': index } as CSSProperties} />
-                  ) : (
-                    <span className="tg-report-bars__zero" style={{ '--_index': index } as CSSProperties} />
-                  )}
+                  {value > 0 && <span className="tg-report-bars__bar" data-first={value === longest || undefined} style={{ '--_ratio': ratioOf(value, scale), '--_index': index } as CSSProperties} />}
                 </span>
               )}
               <span className="tg-report-bars__value">{valueLabel ?? formatNumber(value, locale)}</span>
