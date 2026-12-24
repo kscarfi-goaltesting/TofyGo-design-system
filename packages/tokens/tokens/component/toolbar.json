@@ -1,0 +1,51 @@
+{
+  "$description": "Toolbar: butonların boyu ve rengi button.json içindedir",
+  "toolbar": {
+    "gap": {
+      "$type": "dimension",
+      "$description": "Küçük butonda boşluk büyür: iki butonun dokunma alanı üst üste binmez, her birine 48 px kalır",
+      "xs": {
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        }
+      },
+      "sm": {
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        }
+      },
+      "md": {
+        "$value": {
+          "value": 4,
+          "unit": "px"
+        }
+      }
+    },
+    "separator-room": {
+      "$type": "dimension",
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "$description": "Ayraç çizgisinin kapladığı yer, çizgi ortasındadır"
+    },
+    "separator-height": {
+      "$type": "dimension",
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      }
+    },
+    "selected": {
+      "$type": "color",
+      "$value": "{surface.selected}",
+      "$description": "Açık kalan işin zemini: açık olduğu yalnızca ikonun renginden anlaşılmaz"
+    },
+    "separator": {
+      "$type": "color",
+      "$value": "{border.divider}"
+    }
+  }
+}
