@@ -1,0 +1,33 @@
+# Hikâyeler sesi taklit eder. Burada gerçek dosya, kitabın "Ses, video ve mikrofon" sayfasındaki bağdaştırıcıyla çalar.
+appId: com.tofygo.designsystem
+name: Gerçek ses çalar, biter, yeniden çalar
+---
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - launchApp:
+          arguments:
+            tofy: sound
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - stopApp
+      - openLink: tofygo://sound
+- extendedWaitUntil:
+    visible: Play
+    timeout: 120000
+- tapOn: Play
+# Ses üç saniyedir: sonu ancak çalıcı gerçekten çalarsa gelir.
+- extendedWaitUntil:
+    visible: Listen again
+    timeout: 30000
+- takeScreenshot: ses-1-bitti
+- tapOn: Listen again
+- extendedWaitUntil:
+    visible: Pause
+    timeout: 10000
+- extendedWaitUntil:
+    visible: Listen again
+    timeout: 30000
