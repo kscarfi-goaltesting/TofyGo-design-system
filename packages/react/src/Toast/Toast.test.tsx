@@ -1,4 +1,5 @@
 import { createToastQueue, type ToastContent } from '@tofygo/core';
+import { act } from 'react';
 import { userEvent } from 'vitest/browser';
 import { describe, expect, it, vi } from 'vitest';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
@@ -60,6 +61,28 @@ describe('Toast', () => {
     await userEvent.click(getByRole('button', { name: 'Bring it back' }));
     expect(onPress).toHaveBeenCalledOnce();
     await expect.element(getByRole('region', { name: 'Messages' })).not.toBeInTheDocument();
+  });
+
+  it('içinde iş olan haber kendiliğinden kapanmaz: odak ve fare gelip gidince de; uygulama süre verdiyse o geçerlidir', async () => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date', 'performance'] });
+    try {
+      const queue = createToastQueue<ToastContent>();
+      const content = { title: 'Word taken out', action: { label: 'Bring it back', onPress: () => {} } };
+      await render(<ToastProvider queue={queue}><button>page</button></ToastProvider>);
+      await act(async () => void queue.show(content));
+      const button = () => [...document.querySelectorAll<HTMLElement>('.tg-toast button')].find((one) => one.textContent === 'Bring it back')!;
+      await act(async () => button().focus());
+      await act(async () => button().blur());
+      await act(async () => vi.advanceTimersByTime(60_000));
+      expect(queue.get().current?.content.title).toBe('Word taken out');
+      await act(async () => queue.dismiss());
+      await act(async () => vi.advanceTimersByTime(1000));
+      await act(async () => void queue.show(content, { duration: 3000 }));
+      await act(async () => vi.advanceTimersByTime(3500));
+      expect(queue.get().current).toBeNull();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('yukarı itilince gider', async () => {

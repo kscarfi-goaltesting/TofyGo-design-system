@@ -78,10 +78,10 @@ function ToastRegion({ queue }: { queue: ToastQueue<ToastContent> }) {
     return () => document.removeEventListener('visibilitychange', look);
   }, [queue]);
 
-  return held && <ToastSpot key={held.id} content={held.content} closing={phase === 'closing'} queue={queue} />;
+  return held && <ToastSpot key={held.id} content={held.content} isTimed={held.isTimed} closing={phase === 'closing'} queue={queue} />;
 }
 
-function ToastSpot({ content, closing, queue }: { content: ToastContent; closing: boolean; queue: ToastQueue<ToastContent> }) {
+function ToastSpot({ content, isTimed, closing, queue }: { content: ToastContent; isTimed: boolean; closing: boolean; queue: ToastQueue<ToastContent> }) {
   const messages = useMessages(ToastTexts);
   const effects = useEffects();
   const layer = useLayer();
@@ -89,6 +89,16 @@ function ToastSpot({ content, closing, queue }: { content: ToastContent; closing
   const cameFrom = useRef<Element | null>(null);
   const sound = useRef(effects.sound);
   useEffect(() => sound.current('notification'), []);
+
+  // Klavyeyle ve ekran okuyucuyla habere ulaşmak zaman alır: içinde iş olan haber kapatılana kadar durur (WCAG 2.2.1).
+  // Uygulama kendi süresini verdiyse o geçerlidir.
+  const { action } = content;
+  const waits = Boolean(action) && !isTimed;
+  useEffect(() => {
+    if (!waits) return;
+    queue.pause('focus');
+    return () => queue.resume('focus');
+  }, [waits, queue]);
 
   const close = () => {
     const root = layer.ref.current;
@@ -102,7 +112,6 @@ function ToastSpot({ content, closing, queue }: { content: ToastContent; closing
     if (down) queue.pause('touch');
     else queue.resume('touch');
   };
-  const { action } = content;
   return createPortal(
     <div
       {...layer.root}
@@ -123,7 +132,7 @@ function ToastSpot({ content, closing, queue }: { content: ToastContent; closing
         cameFrom.current = event.relatedTarget;
         queue.pause('focus');
       }}
-      onBlur={(event: FocusEvent<HTMLElement>) => event.currentTarget.contains(event.relatedTarget) || queue.resume('focus')}
+      onBlur={(event: FocusEvent<HTMLElement>) => waits || event.currentTarget.contains(event.relatedTarget) || queue.resume('focus')}
       onKeyDown={(event) => event.key === 'Escape' && close()}
     >
       <Announce text={said} />
