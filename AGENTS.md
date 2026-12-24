@@ -383,7 +383,7 @@ Code and words:
 Add the rules to the app once:
 
 ```js
-// eslint.config.js
+// eslint.config.mjs
 import tofygo from '@tofygo/lint';
 
 export default [
@@ -394,7 +394,7 @@ export default [
 ```
 
 ```js
-// stylelint.config.js
+// stylelint.config.mjs
 export { recommended as default } from '@tofygo/lint/stylelint';
 ```
 

@@ -14,7 +14,7 @@ keywords:
 
 # Kurulum
 
-İki platformda da üç iş var: paketi ekleyin, sağlayıcıyı koyun, bir bileşen çizin.
+İki platformda da dört iş var: paketi ekleyin, sağlayıcıyı koyun, uygulamayı onunla açın, bir bileşen çizin.
 
 {% hint style="info" %}
 **Paketler GitHub’dan iner.** Hesap gerekmez. İçlerinde birbirlerinin adresi yazar, gerisini kendileri bulur.
@@ -253,14 +253,20 @@ npm install --save-dev eslint typescript-eslint stylelint \
 ```
 {% endcode %}
 
-{% code title="eslint.config.js" %}
+{% code title="eslint.config.mjs" %}
 ```js
 import tofygo from '@tofygo/lint';
 
 export default [
   ...tofygo.configs.recommended,
-  // Ekranlar çocuk ekranı sayılır. Yetişkin klasörlerini siz söylersiniz.
-  { files: ['src/parent/**'], rules: { 'tofygo/no-forbidden-copy': ['error', { audience: 'parent' }] } },
+  // Her ekran çocuk ekranı sayılır.
+  // Yetişkin klasörünü siz söylersiniz.
+  {
+    files: ['src/parent/**'],
+    rules: {
+      'tofygo/no-forbidden-copy': ['error', { audience: 'parent' }],
+    },
+  },
 ];
 ```
 {% endcode %}
