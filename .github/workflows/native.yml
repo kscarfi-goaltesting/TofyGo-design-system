@@ -5,8 +5,6 @@ on:
     - cron: '17 3 * * 1'
   push:
     branches: [native-kanit]
-    # GEÇİCİ: deneme dosyaları cihaz çalışmasını baştan başlatmasın.
-    paths-ignore: ['.github/ortu-denemesi.sh', '.github/workflows/**']
   workflow_dispatch:
     inputs:
       filter:
@@ -103,6 +101,7 @@ jobs:
   ios-derle:
     name: iOS, derle
     # `macos-latest` (ARM) için GitHub makine veremedi, iş 15 dakikada iptal oldu. Intel makinede aynı Xcode ve iPhone var.
+    # Orada da makine çıkmazsa çalışmanın sayfasında "Re-run failed jobs": biten işler yeniden koşmaz.
     runs-on: macos-26-intel
     timeout-minutes: 90
     steps:

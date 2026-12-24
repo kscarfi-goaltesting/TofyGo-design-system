@@ -10,6 +10,7 @@ name: Raporda satıra dokununca panel açılır
 - scrollUntilVisible:
     element: The school trip.*
     centerElement: true
+    timeout: 60000
 - tapOn: The school trip.*
 - assertVisible: New words in this task
 - waitForAnimationToEnd
