@@ -1,0 +1,79 @@
+{
+  "$description": "SwipeActions. Yalnızca native",
+  "swipe-actions": {
+    "width": {
+      "$type": "dimension",
+      "$value": {
+        "value": 80,
+        "unit": "px"
+      },
+      "$description": "Bir işin genişliği"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "$description": "İki iş arası ve satır ile iş arası"
+    },
+    "icon-gap": {
+      "$type": "dimension",
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      },
+      "$description": "İkon ile kelime arası"
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      }
+    },
+    "bleed": {
+      "$type": "dimension",
+      "$value": "{list-item.bleed}",
+      "$description": "Satırın basılı tonu kesilmesin diye kabın iki yana taşması"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{list-item.radius}"
+    },
+    "type": {
+      "$type": "typography",
+      "$value": "{type.control.xs}"
+    },
+    "fill": {
+      "default": {
+        "$type": "color",
+        "$value": "{fill.secondary.default}"
+      },
+      "critical": {
+        "$type": "color",
+        "$value": "{fill.critical.default}"
+      }
+    },
+    "pressed": {
+      "default": {
+        "$type": "color",
+        "$value": "{fill.secondary.pressed}"
+      },
+      "critical": {
+        "$type": "color",
+        "$value": "{fill.critical.pressed}"
+      }
+    },
+    "text": {
+      "default": {
+        "$type": "color",
+        "$value": "{text.on-secondary}"
+      },
+      "critical": {
+        "$type": "color",
+        "$value": "{text.on-critical}"
+      }
+    }
+  }
+}
