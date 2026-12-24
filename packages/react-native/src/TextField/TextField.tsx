@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { Text, TextInput, type TextInputInstance, type TextInputProps } from 'react-native';
+import { StyleSheet, Text, TextInput, type TextInputInstance, type TextInputProps } from 'react-native';
 import { TextFieldTexts, useControllableState, useMessages, type TextFieldKind, type TextFieldProps as CoreTextFieldProps } from '@tofygo/core';
 import { Icon } from '../Icon/Icon.tsx';
 import { useTofy, useTokens } from '../TofyProvider/context.ts';
@@ -65,7 +65,8 @@ export function TextField({ value, defaultValue = '', onChange, onBlur, onSubmit
           style={[roomyInput, { fontFamily, fontSize, color: disabled ? t.field.disabledText : t.field.text }]}
         />
         {suffix && (
-          <Text style={[t.field.type[size], { color: t.text.soft }]} aria-hidden>
+          // Birim yazıldığı kadar yer alır, daralan giriştir. Yalnızca kutunun yarısını aşan birim alt satıra iner.
+          <Text style={[t.field.type[size], styles.suffix, { color: t.text.soft }]} aria-hidden>
             {suffix}
           </Text>
         )}
@@ -73,3 +74,5 @@ export function TextField({ value, defaultValue = '', onChange, onBlur, onSubmit
     </FieldShell>
   );
 }
+
+const styles = StyleSheet.create({ suffix: { flexShrink: 0, maxWidth: '50%' } });

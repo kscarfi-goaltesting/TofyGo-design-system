@@ -68,4 +68,14 @@ describe('TextField', () => {
     await expect.element(getByLabelText('Email')).toHaveAccessibleDescription('Add the part after the @ sign.');
     expect(onSave).toHaveBeenCalledOnce();
   });
+
+  it('birim tek satırda durur, dar alanda da harf harf kırılmaz', async () => {
+    const { container } = await render(
+      <div style={{ inlineSize: 160 }}>
+        <TextField label="Goal" suffix="words" defaultValue="a very long value" />
+      </div>,
+    );
+    const suffix = container.querySelector('.tg-field__suffix')!;
+    expect(suffix.getBoundingClientRect().height).toBeLessThan(2 * parseFloat(getComputedStyle(suffix).fontSize));
+  });
 });

@@ -27,9 +27,10 @@ export default {
     { topic: 'Dar kap', text: 'Kabının genişliğini doldurur. Uzun etiket ikinci satıra iner.' },
     { topic: 'Uzun yazı', text: 'Kutu uzamaz, yazı içinde kayar. Uzun metin için Textarea vardır.' },
     { topic: 'Sınır', text: '`maxLength` verilince kalan harf sayısı altta yazar.' },
-    { topic: 'Sonuç', text: '`status` ile "correct" ya da "not-yet" gösterilir. Kutu kıpırdamaz, yazı silinmez.' },
+    { topic: 'Hata hâli', text: '`status="not-yet"` ile kenar, ikon ve `message` birlikte gelir. Kutu kıpırdamaz, yazı silinmez.' },
     { topic: 'Kapalı ve salt okunur', text: 'Salt okunur yazı seçilip kopyalanır. Kapalı alan seçilmez.' },
     { topic: 'Uyarı zamanı', text: '`onBlur` alandan çıkınca çalışır. Uyarıyı orada göster; yazarken çıkan uyarı kişiyi böler.' },
+    { topic: 'Boş hâl', text: '`placeholder` yalnızca örnek gösterir, etiketin yerini tutmaz. Yazınca kaybolur.' },
   ],
   motion: { moments: [] },
   writing: {

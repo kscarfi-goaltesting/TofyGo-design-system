@@ -1,6 +1,7 @@
 import { controlSizes } from '@tofygo/core';
 import { MailIcon, SearchIcon } from '@tofygo/icons';
 import { Stack, TextField } from '@tofygo/ui';
+import { AdultOnly } from '../../adult-only.tsx';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const meta = {
@@ -23,7 +24,7 @@ export const Disabled: Story = { args: { disabled: true, defaultValue: 'name@exa
 export const Overview: Story = {
   render: () => (
     <Stack gap="md">
-      {controlSizes.map((size) => (
+      {controlSizes.filter((size) => size !== 'xs').map((size) => (
         <TextField key={size} size={size} label={`Size ${size}`} placeholder="Example" icon={size === 'md' ? SearchIcon : undefined} suffix={size === 'lg' ? 'words' : undefined} />
       ))}
       <TextField label="Not yet" status="not-yet" message="Add the part after the @ sign." defaultValue="name@" />
@@ -31,6 +32,9 @@ export const Overview: Story = {
       <TextField label="With a limit" optional maxLength={24} defaultValue="Blue Whales" description="Everyone in the class sees it." />
       <TextField label="Read only" readOnly defaultValue="name@example.com" />
       <TextField label="Disabled" disabled defaultValue="name@example.com" />
+      <AdultOnly>
+        <TextField size="xs" label="Size xs" placeholder="Example" />
+      </AdultOnly>
     </Stack>
   ),
 };
