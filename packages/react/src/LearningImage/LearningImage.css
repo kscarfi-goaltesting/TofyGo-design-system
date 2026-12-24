@@ -1,0 +1,19 @@
+.tg-learning-image {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--tg-learning-image-gap);
+  inline-size: 100%;
+  max-inline-size: var(--_width);
+  margin: 0;
+  --_width: var(--tg-learning-image-width-lg);
+}
+
+.tg-learning-image:where([data-size='md']) {
+  --_width: var(--tg-learning-image-width-md);
+}
+
+.tg-learning-image__caption {
+  color: var(--tg-text-default);
+  font: var(--tg-learning-image-caption);
+  text-wrap: pretty;
+}

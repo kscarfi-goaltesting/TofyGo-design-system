@@ -1,0 +1,30 @@
+{
+  "$description": "LearningImage: sorunun görseli ve altındaki cümle",
+  "learning-image": {
+    "width": {
+      "md": {
+        "$type": "dimension",
+        "$value": {
+          "value": 280,
+          "unit": "px"
+        }
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": {
+          "value": 560,
+          "unit": "px"
+        }
+      }
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Görsel ile cümlenin arası"
+    },
+    "caption": {
+      "$type": "typography",
+      "$value": "{type.body}"
+    }
+  }
+}
