@@ -11,6 +11,7 @@ import { catalog, root, tarball, type PackageName } from './lib/site.ts';
 /**
  * Paketleri boş bir web ve boş bir telefon projesine kurar: `node scripts/install-test.ts [--web] [--native] [--dir klasör]`.
  * Belgedeki her örnek kurulan paketle derlenir. Web'de örnekler sunucuda çizilir, tarayıcıda canlanır, soru ekranı oynanır.
+ * Uygulamanın kökü elle yazılmaz: belgedeki kök kodu olduğu gibi kopyalanır. Kopyalayan geliştiricide ne eksikse burada da eksiktir.
  */
 const args = process.argv.slice(2);
 const at = args.indexOf('--dir');
@@ -70,6 +71,34 @@ function copyExamples(dir: string, platform: 'web' | 'native', library: string):
   return rows;
 }
 
+/** Başlangıç sayfasında, kitapta ve AGENTS.md içinde duran kök kodu. */
+const copyRoot = (dir: string, platform: 'web' | 'native') => cpSync(join(root, `apps/docs/src/doc/first-screen/${platform}-root.tsx`), join(dir, 'Root.tsx'));
+
+/** İki telefon projesinin ortak yarısı: soru ekranı ve bütün örnekler tek ekranda. Kökü ayrı yazılır. */
+const phoneApp = `import { ToastProvider, TofyProvider, type CreateSpeech } from '@tofygo/react-native';
+import type { ComponentType } from 'react';
+import { ScrollView } from 'react-native';
+import { createSpeech, examples } from './examples.ts';
+import { Question } from './Question.tsx';
+import { questions } from './questions.ts';
+
+function Shown({ audience, Example }: { audience: 'child' | 'adult'; Example: ComponentType<never> }) {
+  const View = Example as ComponentType<{ createSpeech: CreateSpeech }>;
+  return <TofyProvider audience={audience}><View createSpeech={createSpeech} /></TofyProvider>;
+}
+
+export default function App() {
+  return (
+    <ToastProvider>
+      <Question questions={questions} onClose={() => {}} />
+      <ScrollView>{examples.map(({ name, ...example }) => <Shown key={name} {...example} />)}</ScrollView>
+    </ToastProvider>
+  );
+}
+`;
+const peers = Object.keys((JSON.parse(readFileSync(join(root, 'packages/react-native/package.json'), 'utf8')) as { peerDependencies: Record<string, string> }).peerDependencies);
+const phonePackages = () => ({ '@tofygo/react-native': url('react-native'), '@tofygo/icons': url('icons'), '@tofygo/art': url('art'), '@tofygo/motion': url('motion'), ...versions(...peers) });
+
 const packages = join(work, 'paket');
 const store = await serve((mkdirSync(packages, { recursive: true }), packages));
 const url = (name: PackageName) => `${store.url}/${tarball(name)}`;
@@ -94,14 +123,18 @@ async function web(dir: string) {
   write('tsconfig.json', JSON.stringify({ compilerOptions: { target: 'es2022', lib: ['es2023', 'dom', 'dom.iterable'], module: 'esnext', moduleResolution: 'bundler', jsx: 'react-jsx', strict: true, noEmit: true, allowImportingTsExtensions: true, skipLibCheck: false, types: ['vite/client'] }, include: ['src'] }));
   write('vite.config.js', `import react from '@vitejs/plugin-react';\nexport default { plugins: [react()], build: { rollupOptions: { input: process.env.SSR ? undefined : ['index.html', 'examples.html'] } } };\n`);
   write('index.html', '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Question</title><div id="root"></div><script type="module" src="/src/main.tsx"></script></html>');
-  write('src/main.tsx', `import '@tofygo/react/styles.css';
-import '@tofygo/art/fonts.css';
-import { createRoot } from 'react-dom/client';
-import { TofyProvider } from '@tofygo/react';
-import { Question } from './Question.tsx';
+  copyRoot(join(dir, 'src'), 'web');
+  write('src/App.tsx', `import { Question } from './Question.tsx';
 import { questions } from './questions.ts';
 
-createRoot(document.getElementById('root')!).render(<TofyProvider><Question questions={questions} onClose={() => { document.title = 'closed'; }} /></TofyProvider>);
+export default function App() {
+  return <Question questions={questions} onClose={() => { document.title = 'closed'; }} />;
+}
+`);
+  write('src/main.tsx', `import { createRoot } from 'react-dom/client';
+import Root from './Root.tsx';
+
+createRoot(document.getElementById('root')!).render(<Root />);
 `);
   write('src/page.tsx', `import { ToastProvider, TofyProvider } from '@tofygo/react';
 import type { CreateSpeech } from '@tofygo/react';
@@ -182,49 +215,41 @@ async function native(dir: string) {
   mkdirSync(join(dir, 'src'), { recursive: true });
   const rows = copyExamples(join(dir, 'src'), 'native', '@tofygo/react-native');
   const write = (path: string, text: string) => writeFileSync(join(dir, path), text);
-  const peers = Object.keys((JSON.parse(readFileSync(join(root, 'packages/react-native/package.json'), 'utf8')) as { peerDependencies: Record<string, string> }).peerDependencies);
-  write('package.json', JSON.stringify({ name: 'deneme-telefon', private: true, main: 'index.js', dependencies: { '@tofygo/react-native': url('react-native'), '@tofygo/icons': url('icons'), '@tofygo/art': url('art'), '@tofygo/motion': url('motion'), expo: version('expo'), 'expo-font': catalog['expo-font'] ?? '~58.0.12', ...versions(...peers) }, devDependencies: versions('typescript', '@types/react') }, null, 2));
+  write('package.json', JSON.stringify({ name: 'deneme-telefon', private: true, main: 'index.js', dependencies: { ...phonePackages(), expo: version('expo'), 'expo-font': catalog['expo-font'] ?? '~58.0.12' }, devDependencies: versions('typescript', '@types/react') }, null, 2));
   write('app.json', JSON.stringify({ expo: { name: 'Deneme', slug: 'deneme' } }));
   write('metro.config.js', `const { getDefaultConfig } = require('expo/metro-config');\nconst { withTofyMotion } = require('@tofygo/motion/metro');\n\nmodule.exports = withTofyMotion(getDefaultConfig(__dirname));\n`);
   write('tsconfig.json', JSON.stringify({ extends: 'expo/tsconfig.base', compilerOptions: { strict: true, noEmit: true, allowImportingTsExtensions: true }, include: ['src'] }));
-  write('index.js', `import { registerRootComponent } from 'expo';\nimport { App } from './src/App.tsx';\n\nregisterRootComponent(App);\n`);
-  write('src/App.tsx', `import { fontSources } from '@tofygo/art/native';
-import { ToastProvider, TofyProvider, type CreateSpeech } from '@tofygo/react-native';
-import { useFonts } from 'expo-font';
-import type { ComponentType } from 'react';
-import { ScrollView } from 'react-native';
-import { GestureHandlerRootView } from 'react-native-gesture-handler';
-import { SafeAreaProvider } from 'react-native-safe-area-context';
-import { createSpeech, examples } from './examples.ts';
-import { Question } from './Question.tsx';
-import { questions } from './questions.ts';
-
-function Shown({ audience, Example }: { audience: 'child' | 'adult'; Example: ComponentType<never> }) {
-  const View = Example as ComponentType<{ createSpeech: CreateSpeech }>;
-  return <TofyProvider audience={audience}><View createSpeech={createSpeech} /></TofyProvider>;
-}
-
-export function App() {
-  const [ready] = useFonts(fontSources);
-  if (!ready) return null;
-  return (
-    <GestureHandlerRootView style={{ flex: 1 }}>
-      <SafeAreaProvider>
-        <TofyProvider>
-          <ToastProvider>
-            <Question questions={questions} onClose={() => {}} />
-            <ScrollView>{examples.map(({ name, ...example }) => <Shown key={name} {...example} />)}</ScrollView>
-          </ToastProvider>
-        </TofyProvider>
-      </SafeAreaProvider>
-    </GestureHandlerRootView>
-  );
-}
-`);
+  copyRoot(join(dir, 'src'), 'native');
+  write('src/App.tsx', phoneApp);
+  write('index.js', `import { registerRootComponent } from 'expo';\nimport Root from './src/Root.tsx';\n\nregisterRootComponent(Root);\n`);
   await step('Telefon: boş Expo projesine npm ile kuruldu', () => install(dir));
-  await step(`Telefon: ${rows.length} örnek ve soru ekranı kurulan paketin tipleriyle derlendi`, () => run(dir, 'npx', 'tsc', '-p', '.'));
+  await step(`Telefon: belgedeki kök, ${rows.length} örnek ve soru ekranı kurulan paketin tipleriyle derlendi`, () => run(dir, 'npx', 'tsc', '-p', '.'));
   for (const platform of ['android', 'ios']) {
     await step(`Telefon: ${platform} paketi Metro ile çıktı`, () => run(dir, 'npx', 'expo', 'export', '--platform', platform, '--output-dir', `dist-${platform}`));
   }
   cpSync(join(dir, 'dist-android/metadata.json'), join(work, 'metadata.json'));
+  await bare(`${dir}-duz`);
+}
+
+/** Expo'suz React Native (karar 0005): kütüphane Expo'ya ait bir paket istemez. Metro'nun kendisi iki platform için paketler; Gradle ve Xcode koşmaz. */
+async function bare(dir: string) {
+  mkdirSync(join(dir, 'src'), { recursive: true });
+  const rows = copyExamples(join(dir, 'src'), 'native', '@tofygo/react-native');
+  const write = (path: string, text: string) => writeFileSync(join(dir, path), text);
+  write('package.json', JSON.stringify({ name: 'deneme-duz', private: true, main: 'index.js', dependencies: phonePackages(), devDependencies: versions('typescript', '@types/react', '@babel/core', '@babel/runtime', '@react-native/babel-preset', '@react-native/metro-config') }, null, 2));
+  write('babel.config.js', `module.exports = { presets: ['module:@react-native/babel-preset'], plugins: ['react-native-worklets/plugin'] };\n`);
+  write('metro.config.js', `const { getDefaultConfig, mergeConfig } = require('@react-native/metro-config');\nconst { withTofyMotion } = require('@tofygo/motion/metro');\n\nmodule.exports = withTofyMotion(mergeConfig(getDefaultConfig(__dirname), {}));\n`);
+  write('tsconfig.json', JSON.stringify({ compilerOptions: { target: 'esnext', lib: ['esnext'], module: 'esnext', moduleResolution: 'bundler', customConditions: ['react-native'], jsx: 'react-jsx', strict: true, noEmit: true, allowImportingTsExtensions: true, skipLibCheck: true, types: ['react-native'] }, include: ['src'] }));
+  // `useFonts` Expo'nundur. Düz projede üç font uygulamanın içine konur, kök yalnızca iki sağlayıcıdır.
+  write('src/Root.tsx', `import { SafeAreaProvider } from 'react-native-safe-area-context';\nimport { TofyProvider } from '@tofygo/react-native';\nimport App from './App';\n\nexport default function Root() {\n  return (\n    <SafeAreaProvider>\n      <TofyProvider>\n        <App />\n      </TofyProvider>\n    </SafeAreaProvider>\n  );\n}\n`);
+  write('src/App.tsx', phoneApp);
+  write('index.js', `import { AppRegistry } from 'react-native';\nimport Root from './src/Root.tsx';\n\nAppRegistry.registerComponent('Deneme', () => Root);\n`);
+  write('paketle.cjs', `const Metro = require('metro');\nconst [platform] = process.argv.slice(2);\nMetro.loadConfig({ config: require.resolve('./metro.config.js') })\n  .then((config) => Metro.runBuild(config, { entry: 'index.js', platform, dev: false, minify: true, out: \`dist-\${platform}.js\` }))\n  .catch((error) => { console.error(error); process.exit(1); });\n`);
+  await step('Düz React Native: boş projeye npm ile kuruldu, Expo gelmedi', async () => {
+    await install(dir);
+    const strays = ['expo', 'expo-modules-core', 'expo-font'].filter((name) => existsSync(join(dir, 'node_modules', name)));
+    if (strays.length) throw new Error(`Kütüphane Expo'ya ait paket getiriyor: ${strays.join(', ')}`);
+  });
+  await step(`Düz React Native: ${rows.length} örnek ve soru ekranı tipleriyle derlendi`, () => run(dir, 'npx', 'tsc', '-p', '.'));
+  for (const platform of ['android', 'ios']) await step(`Düz React Native: ${platform} paketi Metro ile çıktı`, () => run(dir, 'node', 'paketle.cjs', platform));
 }

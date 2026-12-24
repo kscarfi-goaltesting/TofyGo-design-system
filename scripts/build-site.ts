@@ -1,6 +1,6 @@
 // Yayınlanan sitenin tamamını tek klasöre derler: kitap kökte, web Storybook /storybook/, React Native önizlemesi /native/.
 //   node scripts/build-site.ts [--out dist-site]
-import { execFile } from 'node:child_process';
+import { execFile, execFileSync } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { promisify, parseArgs } from 'node:util';
@@ -31,10 +31,15 @@ await Promise.all([
 ]);
 for (const file of ['AGENTS.md', 'DESIGN.md', 'llms.txt', 'llms-full.txt']) cpSync(join(root, file), join(out, file));
 writeFileSync(join(out, '.nojekyll'), '');
+// Derleme kimliği: yayından sonra `live.ts`, açık sitenin gerçekten bu gönderim olduğuna buradan bakar.
+const commit = process.env.GITHUB_SHA ?? execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root }).toString().trim();
+const home = join(out, 'index.html');
+writeFileSync(home, readFileSync(home, 'utf8').replace('</head>', `<meta name="tofygo-build" content="${commit}"></head>`));
 
 /** Site bir alt klasörde yayınlanır (`/TofyGo-design-system/`). Kökten başlayan bir adres orada kırılır. */
 const missing = ['index.html', '404.html', 'storybook/index.html', 'storybook/iframe.html', 'storybook/index.json', 'native/iframe.html', 'native/index.json'].filter((file) => !existsSync(join(out, file)));
 const files = readdirSync(out, { recursive: true, withFileTypes: true }).filter((entry) => entry.isFile());
+if (!readFileSync(home, 'utf8').includes(commit)) missing.push('ana sayfada derleme kimliği');
 const rooted = ['index.html', 'storybook/index.html', 'storybook/iframe.html', 'native/iframe.html'].filter((file) => existsSync(join(out, file)) && /(?:src|href)="\/(?!\/)/.test(readFileSync(join(out, file), 'utf8')));
 // Her bileşenin Storybook'ta belgesi, kullanıldığı platformda canlı örneği vardır.
 const { components } = JSON.parse(readFileSync(join(root, 'docs/bilesen-matrisi.json'), 'utf8')) as { components: { name: string; web: string | null; native: string | null }[] };

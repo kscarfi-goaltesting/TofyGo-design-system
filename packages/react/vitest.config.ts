@@ -19,7 +19,7 @@ export default defineConfig({
     include: ['react', 'react-dom/client', 'react/jsx-runtime', 'react/jsx-dev-runtime', 'vitest-browser-react', 'vitest-browser-react/pure', 'axe-core', 'lottie-web/build/player/lottie_light.js', 'react-aria/useFocusVisible', 'react-aria/private/live-announcer/LiveAnnouncer', 'react-stately/useTooltipTriggerState', ...behaviors.map((name) => `react-aria-components/${name}`)],
   },
   test: {
-    include: ['src/**/*.test.tsx', '../core/test/hooks/**/*.test.tsx'],
+    include: ['src/**/*.test.tsx', 'test/**/*.test.tsx', '../core/test/hooks/**/*.test.tsx'],
     css: true,
     testTimeout: 8000,
     browser: {

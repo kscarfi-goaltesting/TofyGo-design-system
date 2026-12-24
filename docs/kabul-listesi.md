@@ -13,10 +13,10 @@ Kullanıcının 23-24 Aralık 2026'da yazdığı istekler. İş, bu listenin ve 
 | No | İstek | Nasıl denenecek | Sonuç |
 |---|---|---|---|
 | 1 | Eksiksiz bir değişken sistemi. Her şey token'a bağlı, token ile yönetiliyor, büyüyebilir | Ham değer tarayıcısı 0 bulgu. `ref.passport.500` değişince web, native, Storybook ve Figma çıktısı birlikte değişiyor | |
-| 2 | Leeward'daki bütün bileşenler, ayrıca gereken diğerleri. Token yapısında Leeward incelenmiş | Kapsam denetimi: 53 Leeward adı ve 115 bileşenlik matris | |
+| 2 | Leeward'daki bütün bileşenler, ayrıca gereken diğerleri. Token yapısında Leeward incelenmiş | Kapsam denetimi: 53 Leeward adı ve 120 bileşenlik matris (115'i görev dosyasından, 5'i ek) | |
 | 3 | React ve React Native'de eksiksiz kütüphane. Kod blokları hazır ve sorunsuz | Belgedeki her kod bloğu derleniyor. Paketler boş web ve native projeye kuruluyor | |
 | 4 | Responsive hata yok | 320, 390, 600, 840, 1280, 1920 px ve %200 yazıda taşma 0 | |
-| 5 | Erişilebilirlik ve renk körlüğü sorunu yok | axe dört modda 0 ihlal. Gri ton ve üç renk körlüğü benzetiminde durumlar ayrılıyor | |
+| 5 | Erişilebilirlik ve renk körlüğü sorunu yok | axe açık ve koyuda her hikâyede 0 ihlal; iki yüksek kontrast modu ve yetişkin kitlesi genel görünümde, durum hikâyelerinde ve altı ekranda. Gri ton ve üç renk körlüğü benzetiminde durumlar ayrılıyor | |
 | 6 | Dark mode | Her hikâye koyu modda. Kontrast çözücü bütün çiftlerde geçiyor | |
 | 7 | TofyGo'nun kurumsal kimliği. Uymayan hiçbir şey yok | Marka denetçisi ve lint kuralları: gölge, gradyan, kırmızı, ince ikon, yasak kelime 0 | |
 | 8 | Animasyonlar ve karakterler arayüzün içinde. Duolingo gibi eğlenceli. Duolingo'nun tasarım sistemi karşılaştırılmış | Oynanabilir soru akışı. `docs/benchmark-duolingo.md` bütün sistemi kapsıyor | |

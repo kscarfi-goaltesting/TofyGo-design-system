@@ -1,21 +1,25 @@
 // Uçtan uca kabul denemesi: `docs/kabul-listesi.md` içindeki isteklerden ölçülebilenler, derlenmiş sitede bir kullanıcı gibi denenir.
-//   node scripts/acceptance.ts --base http://…      yalnızca bazıları: --only boylar,ekranlar      --json rapor.json
+//   node scripts/acceptance.ts --base http://…      yalnızca bazıları: --only boylar,ekranlar     bunların dışındakiler: --haric ekranlar      --json rapor.json
+//   --only renk --yalniz Badge,Chip      renk denemesi yalnızca bu bileşenlerde; --only ekranlar --yalniz soru  yalnızca bu akış
 //
 // Öbür denetimlerden farkı: tek tek parçalara değil, sistemin verdiği söze bakar. Aynı boydaki kontroller gerçekten eşit mi,
 // tek bir ham renk her çıktıyı değiştiriyor mu, renk görmeyen biri durumları ayırıyor mu, ekranlar baştan sona oynanıyor mu?
 import { execFileSync } from 'node:child_process';
-import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
-import type { BrowserContext, Page } from 'playwright';
+import type { BrowserContext, Locator, Page } from 'playwright';
 import { chromium, chromiumOptions } from './lib/browser.ts';
 import { components, kebab } from './lib/components.ts';
+import { meanings } from './lib/meanings.ts';
+import { showStory } from './lib/story.ts';
+import { serve } from './lib/serve.ts';
 import { root } from './lib/site.ts';
 
 const { PNG } = createRequire(join(root, 'packages/motion/package.json'))('pngjs') as { PNG: { sync: { read(data: Buffer): { width: number; height: number; data: Uint8Array } } } };
 
-const { values } = parseArgs({ options: { base: { type: 'string' }, only: { type: 'string' }, json: { type: 'string' }, jobs: { type: 'string', default: '4' } } });
+const { values } = parseArgs({ options: { base: { type: 'string' }, only: { type: 'string' }, haric: { type: 'string' }, yalniz: { type: 'string' }, json: { type: 'string' }, jobs: { type: 'string', default: '4' } } });
 if (!values.base) throw new Error('Derlenmiş sitenin adresi gerekli: --base http://127.0.0.1:…');
 const { base } = values;
 const browser = await chromium.launch(chromiumOptions);
@@ -36,6 +40,10 @@ async function each<T>(items: T[], work: (item: T, page: Page) => Promise<void>,
     await context.close();
   }));
 }
+/** Derlenmiş Storybook'taki hikâyeler. */
+const listed = async (platform: Platform) => Object.values(((await (await fetch(`${base}/${platform}/index.json`)).json()) as { entries: Record<string, { id: string; type: string }> }).entries).filter(({ type }) => type === 'story').map(({ id }) => id);
+/** Bileşenin en sade hikâyesi. Adı her bileşende `default` değildir. */
+const plainest = (stories: string[], id: string) => ['default', 'primary'].map((end) => `${id}--${end}`).find((name) => stories.includes(name)) ?? stories.find((name) => name.startsWith(`${id}--`))!;
 async function open(page: Page, url: string) {
   await page.goto(url, { waitUntil: 'load' });
   await page.waitForFunction(() => document.querySelector('#storybook-root')?.childElementCount, null, { timeout: 30_000 });
@@ -52,8 +60,9 @@ async function sizes(): Promise<Outcome> {
     const { sizes: own } = components.find((component) => component.name === name)!;
     return (['storybook', 'native'] as const).flatMap((platform) => own.map((size) => ({ name, platform, size: size as keyof typeof heights })));
   });
+  const stories = { storybook: await listed('storybook'), native: await listed('native') };
   await each(jobs, async ({ name, platform, size }, page) => {
-    await open(page, story(platform, name === 'Button' ? 'button--primary' : `${kebab(name)}--default`, 'audience:adult', `size:${size}`));
+    await open(page, story(platform, plainest(stories[platform], kebab(name)), 'audience:adult', `size:${size}`));
     await page.waitForTimeout(120);
     const found = await page.evaluate((wanted) => {
       const frame = document.querySelector('#storybook-root')!;
@@ -68,7 +77,36 @@ async function sizes(): Promise<Outcome> {
   return { summary: `${controls.length} kontrol, iki platform, ${measured} ölçüm: aynı boy aynı yükseklikte (32, 40, 48, 56, 64 px)`, problems };
 }
 
-/** Tek bir ham renk değişince web, React Native ve Figma çıktısı birlikte değişir. Marka rengi ise sessizce değişmez. */
+/** Storybook'u değişen tokenlarla gerçekten derler. Yalnızca Button hikâyeleri alınır, gerisi yayındaki ayarın aynısıdır. */
+function buildStorybook(copy: string) {
+  const folder = join(copy, '.storybook');
+  mkdirSync(folder);
+  writeFileSync(join(folder, 'preview.ts'), "export { default } from '../../../apps/docs/.storybook/preview.tsx';\n");
+  writeFileSync(join(folder, 'main.ts'), `import base from '../../../apps/docs/.storybook/main.ts';
+
+export default {
+  ...base,
+  stories: ['../../../apps/docs/src/components/Button/Button.stories.tsx'],
+  staticDirs: [],
+  viteFinal: async (config, options) => {
+    const next = await base.viteFinal(config, options);
+    const others = Object.entries(next.resolve.alias).map(([find, replacement]) => ({ find, replacement }));
+    next.resolve.alias = [{ find: /^@tofygo\\/tokens\\/(tokens\\.css|css)$/, replacement: ${JSON.stringify(join(copy, 'dist/tokens.css'))} }, ...others];
+    return next;
+  },
+};
+`);
+  execFileSync('pnpm', ['exec', 'storybook', 'build', '-c', folder, '-o', join(copy, 'site'), '--quiet'], { cwd: join(root, 'apps/docs'), stdio: 'pipe', env: { ...process.env, STORYBOOK_DISABLE_TELEMETRY: '1' }, maxBuffer: 1 << 28 });
+}
+const buttonColor = async (storybook: string) => {
+  const page = await browser.newPage();
+  await open(page, `${storybook}/iframe.html?id=button--primary&viewMode=story`);
+  const color = await page.locator('.tg-button').first().evaluate((el) => getComputedStyle(el).backgroundColor);
+  await page.close();
+  return color;
+};
+const rgb = (hex: string) => `rgb(${[1, 3, 5].map((at) => parseInt(hex.slice(at, at + 2), 16)).join(', ')})`;
+/** Tek bir ham renk değişince web, React Native ve Figma çıktısı birlikte değişir; derlenen Storybook'ta Button yeni renkle boyanır. Marka rengi ise sessizce değişmez. */
 async function token(): Promise<Outcome> {
   const problems: string[] = [];
   const source = join(root, 'packages/tokens');
@@ -98,61 +136,212 @@ async function token(): Promise<Outcome> {
       if (count(copy, file, '#8350da') > 0) problems.push(`${file} içinde eski renk kaldı`);
       if (count(copy, file, next) < before[i]!) problems.push(`${file} yeni rengi ${count(copy, file, next)} yerde taşıyor, ${before[i]} yerde olmalı`);
     }
-    return { summary: `Ham mor tek komutla değişti; ${outputs.filter((_, i) => before[i]).join(', ')} çıktılarında eski renk kalmadı. Marka dosyası değişmeden derleme durdu`, problems };
+    const old = await buttonColor(`${base}/storybook`);
+    if (old !== rgb('#8350da')) problems.push(`Yayındaki Storybook'ta Button ${old}, ${rgb('#8350da')} olmalı`);
+    buildStorybook(copy);
+    const served = await serve(join(copy, 'site'));
+    const painted = await buttonColor(served.url).finally(served.close);
+    if (painted !== rgb(next)) problems.push(`Yeni tokenlarla derlenen Storybook'ta Button ${painted}, ${rgb(next)} olmalı`);
+    return { summary: `Ham mor tek komutla değişti; ${outputs.filter((_, i) => before[i]).join(', ')} çıktılarında eski renk kalmadı, yeniden derlenen Storybook'ta Button ${old} yerine ${painted} oldu. Marka dosyası değişmeden derleme durdu`, problems };
   } finally {
     rmSync(copy, { recursive: true, force: true });
   }
 }
 
-const sights = ['gray', 'protanopia', 'deuteranopia', 'tritanopia'];
-/** Anlam taşıyan durumlar, renk silinince de biçimle ayrılır: zeminle 3:1 karşıtlık yapan piksellerin haritaları karşılaştırılır. */
+/** Görme benzetimleri, Machado 2009 tam şiddette. Storybook'un süzgecindeki tabloyla aynı (`apps/docs/src/doc/vision.tsx`). */
+const sights: Record<string, number[]> = {
+  'gri ton': [0.2126, 0.7152, 0.0722, 0.2126, 0.7152, 0.0722, 0.2126, 0.7152, 0.0722],
+  protanopi: [0.152286, 1.052583, -0.204868, 0.114503, 0.786281, 0.099216, -0.003882, -0.048116, 1.051998],
+  döteranopi: [0.367322, 0.860646, -0.227968, 0.280085, 0.672501, 0.047413, -0.01182, 0.04294, 0.968881],
+  tritanopi: [1.255528, -0.076749, -0.178779, -0.078411, 0.930809, 0.147602, 0.004733, 0.691367, 0.3039],
+};
+type Shot = ReturnType<typeof PNG.sync.read>;
+/** Görüntülerin birbirinden ayrıldığı dikdörtgen. Ölçüm yalnızca burada yapılır: ekranın kalanı zaten aynıdır. */
+function changed(shots: Shot[]): { left: number; top: number; width: number; height: number } | null {
+  const [first, ...rest] = shots.map((shot) => new Uint32Array(shot.data.buffer, shot.data.byteOffset, shot.width * shot.height));
+  const { width, height } = shots[0]!;
+  let [left, top, right, bottom] = [width, height, -1, -1];
+  for (const other of rest)
+    for (let p = 0; p < other.length; p++) {
+      if (other[p] === first![p]) continue;
+      const x = p % width;
+      const y = Math.floor(p / width);
+      if (x < left) left = x;
+      if (x > right) right = x;
+      if (y < top) top = y;
+      if (y > bottom) bottom = y;
+    }
+  if (right < 0) return null;
+  [left, top, right, bottom] = [Math.max(0, left - 2), Math.max(0, top - 2), Math.min(width - 1, right + 2), Math.min(height - 1, bottom + 2)];
+  return { left, top, width: right - left + 1, height: bottom - top + 1 };
+}
+function crop(shot: Shot, { left, top, width, height }: { left: number; top: number; width: number; height: number }): Shot {
+  const data = new Uint8Array(width * height * 4);
+  for (let y = 0; y < height; y++) data.set(shot.data.subarray(((top + y) * shot.width + left) * 4, ((top + y) * shot.width + left + width) * 4), y * width * 4);
+  return { width, height, data };
+}
+/** Üç kanalın her biri benzetimden geçer, sonra parlaklığa toplanır: tek satırlık ağırlık yeter. */
+const weights = Object.values(sights).map((m) => [0, 1, 2].map((c) => 0.2126 * m[c]! + 0.7152 * m[3 + c]! + 0.0722 * m[6 + c]!) as [number, number, number]);
+const linear = Float64Array.from({ length: 256 }, (_, i) => (i / 255 <= 0.04045 ? i / 255 / 12.92 : ((i / 255 + 0.055) / 1.055) ** 2.4));
+/** Görüntünün her benzetimdeki parlaklığı, piksel piksel. */
+const lights = ({ width, height, data }: Shot): Float64Array[] =>
+  weights.map(([r, g, b]) => {
+    const light = new Float64Array(width * height);
+    for (let i = 0; i < light.length; i++) light[i] = Math.max(0, r * linear[data[i * 4]!]! + g * linear[data[i * 4 + 1]!]! + b * linear[data[i * 4 + 2]!]!);
+    return light;
+  });
+/** Zemin, bütün görüntüde en sık görülen renktir. */
+function groundOf(shot: Shot): Shot {
+  const tally = new Map<number, number>();
+  const pixels = new Uint32Array(shot.data.buffer, shot.data.byteOffset, shot.width * shot.height);
+  for (let p = 0; p < pixels.length; p += 13) tally.set(pixels[p]!, (tally.get(pixels[p]!) ?? 0) + 1);
+  const at = pixels.indexOf([...tally].sort((a, b) => b[1] - a[1])[0]![0]);
+  return crop(shot, { left: at % shot.width, top: Math.floor(at / shot.width), width: 1, height: 1 });
+}
+/** Zeminle 3:1 karşıtlık yapan piksellerin haritası: renk silinince geriye kalan biçim. */
+function shape(light: Float64Array, ground: number): Uint8Array {
+  const [lighter, darker] = [(ground + 0.05) * 3 - 0.05, (ground + 0.05) / 3 - 0.05];
+  return Uint8Array.from(light, (l) => (l >= lighter || l <= darker ? 1 : 0));
+}
+/** Biri dolu, öbürünün komşuları da boşsa biçim gerçekten değişmiştir. Yazının kenarındaki bir piksellik yumuşatma renkle oynar, o sayılmaz. */
+function reshaped(one: Uint8Array, two: Uint8Array, width: number): number {
+  let count = 0;
+  for (let p = width + 1; p < one.length - width - 1; p++) {
+    if (one[p] === two[p]) continue;
+    const [here, there] = [one[p], two[p]];
+    let [alone, solid] = [true, true];
+    for (const row of [-width, 0, width]) for (const step of [-1, 0, 1]) {
+      if (two[p + row + step] !== there) alone = false;
+      if (one[p + row + step] !== here) solid = false;
+    }
+    if (alone || solid) count++;
+  }
+  return count;
+}
+/** Açıklığı gözle seçilecek kadar değişen piksel sayısı: soluklaşan yazı, açılan hale. */
+function relit(one: Float64Array, two: Float64Array): number {
+  let count = 0;
+  for (let p = 0; p < one.length; p++) if ((Math.max(one[p]!, two[p]!) + 0.05) / (Math.min(one[p]!, two[p]!) + 0.05) >= 1.1) count++;
+  return count;
+}
+/** Renkli görüntüde değişen piksel sayısı. */
+function repainted(a: Shot, b: Shot): number {
+  let count = 0;
+  for (let i = 0; i < a.data.length; i += 4) if (Math.max(Math.abs(a.data[i]! - b.data[i]!), Math.abs(a.data[i + 1]! - b.data[i + 1]!), Math.abs(a.data[i + 2]! - b.data[i + 2]!)) > 12) count++;
+  return count;
+}
+/** Durumu ya da tonu olan her bileşen: değer değişince renk silinse de biçim ya da yazı değişir. Liste matristen ve prop tiplerinden gelir. */
 async function sight(): Promise<Outcome> {
   const problems: string[] = [];
-  const groups: [string, string, [string, string, string][]][] = [
-    ['AnswerOption', '.tg-answer-option', [['idle', 'answer-option--default', 'status:idle'], ['selected', 'answer-option--default', 'status:selected'], ['correct', 'answer-option--default', 'status:correct'], ['not-yet', 'answer-option--default', 'status:not-yet']]],
-    ['FeedbackBar', '.tg-feedback-bar', [['correct', 'feedback-bar--correct', ''], ['not-yet', 'feedback-bar--not-yet', ''], ['hint', 'feedback-bar--hint', '']]],
-    ['TextField', '.tg-field', [['boş', 'text-field--default', ''], ['correct', 'text-field--correct', ''], ['not-yet', 'text-field--not-yet', '']]],
-    ['Checkbox', '#storybook-root', [['kapalı', 'checkbox--default', 'checked:!false'], ['açık', 'checkbox--default', 'checked:!true']]],
-    ['Switch', '#storybook-root', [['kapalı', 'switch--default', 'checked:!false'], ['açık', 'switch--default', 'checked:!true']]],
-    ['Chip', '#storybook-root', [['boşta', 'chip--default', 'selected:!false'], ['seçili', 'chip--default', 'selected:!true']]],
-    ['TaskStars', '#storybook-root', [['1', 'task-stars--default', 'value:1'], ['2', 'task-stars--default', 'value:2'], ['3', 'task-stars--default', 'value:3']]],
-  ];
+  const wanted = values.yalniz?.split(',');
+  const all = meanings().filter(({ component }) => wanted?.includes(component) ?? true);
+  const stories = { storybook: await listed('storybook'), native: await listed('native') };
   let pairs = 0;
-  const jobs = groups.flatMap((group) => ['light', 'dark'].flatMap((theme) => sights.map((mode) => ({ group, theme, mode }))));
-  await each(jobs, async ({ group: [name, selector, states], theme, mode }, page) => {
-    const maps: { state: string; map: Uint8Array; width: number }[] = [];
-    for (const [state, id, args] of states) {
-      await open(page, story('storybook', id, `theme:${theme};sight:${mode};motion:reduce`, args));
-      await page.waitForTimeout(350);
-      const image = PNG.sync.read(await page.locator(selector).first().screenshot({ animations: 'disabled' }));
-      const light = (i: number) => [0, 1, 2].reduce((sum, c) => { const v = image.data[i * 4 + c]! / 255; return sum + [0.2126, 0.7152, 0.0722][c]! * (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4); }, 0);
-      // Zemin en sık görülen renktir.
-      const tally = new Map<number, number>();
-      for (let i = 0; i < image.width * image.height; i++) { const key = Math.round(light(i) * 200); tally.set(key, (tally.get(key) ?? 0) + 1); }
-      const ground = [...tally].sort((a, b) => b[1] - a[1])[0]![0] / 200;
-      const map = new Uint8Array(image.width * image.height);
-      for (let i = 0; i < map.length; i++) { const l = light(i); map[i] = (Math.max(l, ground) + 0.05) / (Math.min(l, ground) + 0.05) >= 3 ? 1 : 0; }
-      maps.push({ state, map, width: image.width });
+  // Renkli hâliyle de değişmeyen çift renk körlüğünün konusu değildir; hangileri olduğu yazılır.
+  const still = new Set<string>();
+  // Her sekme bir platformda kalır: hikâyeler sayfa yeniden yüklenmeden değişir.
+  for (const platform of ['storybook', 'native'] as const) await each(all.filter((meaning) => (platform === 'storybook' ? meaning.web : meaning.native)).flatMap((meaning) => ['light', 'dark'].map((theme) => ({ meaning, theme }))), async ({ meaning: { component, id, prop, values, args, fades }, theme }, page) => {
+    const seen: { value: string; image: Shot }[] = [];
+    if (!page.url().startsWith(base)) await open(page, story(platform, plainest(stories[platform], id)));
+    for (const value of values) {
+      const failed = await showStory(page, { id: plainest(stories[platform], id), globals: { theme, motion: 'reduce' }, args: { ...args, [prop]: value } });
+      if (failed) return void problems.push(`${component} ${names[platform]}, ${prop}=${value}: ${failed}`);
+      // Yükleme göstergesi kısa beklemede görünmez, gecikmeyle gelir.
+      await page.waitForTimeout(prop === 'loading' ? 1500 : 300);
+      seen.push({ value: String(value), image: PNG.sync.read(await page.screenshot({ animations: 'disabled', caret: 'hide' })) });
     }
-    for (const [i, a] of maps.entries())
-      for (const b of maps.slice(i + 1)) {
-        pairs++;
-        const different = a.map.length !== b.map.length ? Infinity : a.map.reduce((sum, value, at) => sum + (value !== b.map[at] ? 1 : 0), 0);
-        if (different < 40) problems.push(`${name}: "${a.state}" ile "${b.state}" yalnızca renkle ayrılıyor (${mode}, ${theme}; ${different} piksel)`);
+    const area = changed(seen.map(({ image }) => image));
+    if (!area) return void still.add(`${component}.${prop}`);
+    const shots = seen.map(({ value, image: whole }) => {
+      const [image, ground] = [crop(whole, area), lights(groundOf(whole))];
+      const light = lights(image);
+      return { value, image, light, maps: light.map((each, at) => shape(each, ground[at]![0]!)) };
+    });
+    const alike = new Map<string, string[]>();
+    for (const [i, a] of shots.entries())
+      for (const b of shots.slice(i + 1)) {
+        if (repainted(a.image, b.image) < 40) {
+          still.add(`${component}.${prop} ${a.value}/${b.value}`);
+          continue;
+        }
+        for (const [at, mode] of Object.keys(sights).entries()) {
+          pairs++;
+          const different = fades ? relit(a.light[at]!, b.light[at]!) : reshaped(a.maps[at]!, b.maps[at]!, a.image.width);
+          if (different < 40) alike.set(`"${a.value}" ile "${b.value}"`, [...(alike.get(`"${a.value}" ile "${b.value}"`) ?? []), `${mode} ${different} piksel`]);
+        }
       }
-  });
-  return { summary: `${groups.length} bileşenin durumları gri tonda ve üç renk körlüğünde, açık ve koyu modda biçimiyle ayrılıyor (${pairs} çift)`, problems };
+    for (const [which, where] of alike) problems.push(`${component} ${names[platform]}, ${prop}: ${which} yalnızca renkle ayrılıyor (${theme === 'dark' ? 'koyu' : 'açık'}; ${where.join(', ')})`);
+  }, { viewport: { width: 420, height: 640 }, deviceScaleFactor: 2 });
+  const counted = new Set(all.map(({ component }) => component)).size;
+  return { summary: `Durumu ya da tonu olan ${counted} bileşen (${all.length} prop, iki platform) gri tonda ve üç renk körlüğünde, açık ve koyu modda biçimiyle ya da yazısıyla ayrılıyor (${pairs} karşılaştırma)${still.size ? `. Verilen değerle görünüşü değişmeyen, denenmeyen çiftler: ${[...still].sort().join(', ')}` : ''}`, problems: problems.sort() };
 }
 
-/** Altı örnek ekran, bir çocuk ya da öğretmen gibi baştan sona kullanılır. */
+/** Tofy'nin duran karelerinin adları. React Native önizlemesinde sınıf adı yoktur, Tofy çizdiği dosyadan tanınır. */
+const poses = (JSON.parse(readFileSync(join(root, 'packages/motion/manifest.json'), 'utf8')) as { motions: { name: string }[] }).motions.map(({ name }) => name);
+/** Akış boyunca her kareye bakılır: hareketin ortasında sayfa yana kaymaz, görünen Tofy bir taneyi geçmez. Beşte birinden soluk kare görünmez sayılır. */
+const watch = (page: Page) => page.evaluate((names) => {
+  const still = new RegExp(`/(${names.join('|')})(-[\\w-]{8})?\\.png`);
+  const seen = { most: 1, where: '', wide: 0 };
+  (window as unknown as { watched: typeof seen }).watched = seen;
+  const visible = (el: Element) => {
+    const box = el.getBoundingClientRect();
+    if (box.width < 8 || box.right <= 0 || box.left >= innerWidth || box.bottom <= 0 || box.top >= innerHeight || !el.checkVisibility({ visibilityProperty: true })) return 0;
+    let opacity = 1;
+    for (let up: Element | null = el; up; up = up.parentElement) opacity *= Number(getComputedStyle(up).opacity);
+    return opacity;
+  };
+  const frame = () => {
+    seen.wide = Math.max(seen.wide, document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    const found = new Set<Element>(document.querySelectorAll('.tg-tofy-stage'));
+    for (const image of document.querySelectorAll('img')) if (still.test(image.src)) found.add(image.parentElement!.parentElement!);
+    for (const group of document.querySelectorAll('svg > g[clip-path*="__lottie_element"]')) if (!group.closest('.tg-tofy-stage')) found.add(group.closest('svg')!.parentElement!.parentElement!);
+    const now = [...found].map((el) => ({ el, opacity: visible(el) })).filter(({ opacity }) => opacity >= 0.2);
+    if (now.length > seen.most) Object.assign(seen, { most: now.length, where: now.map(({ el, opacity }) => `${el.getAttribute('data-motion-name') ?? 'Tofy'} %${Math.round(opacity * 100)}`).join(' ve ') });
+    requestAnimationFrame(frame);
+  };
+  frame();
+}, poses);
+/** Klavyeyle gezilir: odağın durduğu öğenin yarıdan fazlası yapışan bir çubuğun altında kalmaz. */
+async function hiddenFocus(page: Page): Promise<string[]> {
+  const hidden = new Set<string>();
+  const seen = new Set<string>();
+  for (let i = 0; i < 40; i++) {
+    await page.keyboard.press('Tab');
+    await page.waitForTimeout(30);
+    const stop = await page.evaluate(() => {
+      const el = document.activeElement;
+      if (!el || el === document.body) return null;
+      const face = (el.matches('input') && el.closest('label')) || el;
+      const box = face.getBoundingClientRect();
+      const points = [box.top + Math.min(6, box.height / 4), box.top + box.height / 2, box.bottom - Math.min(6, box.height / 4)];
+      // Yalnızca yapışan ya da üste açılan bir parçanın örttüğü sayılır: komşusunun altına giren harita işareti örtülmüş değildir.
+      const floats = (hit: Element | null) => { for (let up = hit; up && !up.contains(face); up = up.parentElement) if (['fixed', 'sticky'].includes(getComputedStyle(up).position)) return true; return false; };
+      const clear = points.filter((y) => y >= 0 && y <= innerHeight && !floats(document.elementFromPoint(box.left + box.width / 2, y))).length;
+      return { name: (el.getAttribute('aria-label') || face.textContent || el.tagName).trim().slice(0, 40), at: `${el.tagName} ${el.id} ${Math.round(box.left + scrollX)} ${Math.round(box.top + scrollY)}`, clear: clear >= 2, taller: box.height > innerHeight / 2 };
+    });
+    if (!stop || seen.has(stop.at)) break;
+    seen.add(stop.at);
+    // Ekranın yarısından uzun parça (harita, tablo) zaten sığmaz; ona bakılmaz.
+    if (!stop.clear && !stop.taller) hidden.add(stop.name);
+  }
+  return [...hidden];
+}
+
+/** Altı örnek ekran, bir çocuk ya da öğretmen gibi baştan sona kullanılır: telefon dik ve yatay, tablet, bilgisayar. */
 async function screens(): Promise<Outcome> {
   const problems: string[] = [];
-  const press = (page: Page, name: string | RegExp) => page.getByRole('button', { name }).or(page.getByRole('radio', { name })).or(page.getByRole('tab', { name })).first().click();
+  /** Telefondaki kütüphane parmakla, web fareyle kullanılır. */
+  const hit = (page: Page, target: Locator) => (page.url().includes('/native/') ? target.tap() : target.click());
+  const press = (page: Page, name: string | RegExp) => hit(page, page.getByRole('button', { name }).or(page.getByRole('radio', { name })).or(page.getByRole('tab', { name })).first());
+  /** Çubuktaki düğme: ekranda aynı adı taşıyanların sonuncusu. */
+  const answer = (page: Page, name: string) => hit(page, page.getByRole('button', { name, exact: true }).last());
   const see = (page: Page, text: string | RegExp) => page.getByText(text).first().waitFor({ timeout: 8000 });
+  /** Kaydırmadan bakılınca öğenin ortası görünüyor mu? */
+  const uncovered = async (page: Page, name: RegExp) => page.getByRole('button', { name }).or(page.getByRole('radio', { name })).first().evaluate((el) => { const box = el.getBoundingClientRect(); const hit = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2); return !!hit && el.contains(hit); });
   type Step = [string, (page: Page) => Promise<unknown>];
   const flows: Record<string, Step[]> = {
     karsilama: [
-      ['Tofy selam verir', (p) => see(p, "Hi! I'm Tofy.")],
+      ['Tofy selam verir', (p) => see(p, /^Hi! I.m Tofy/)],
       ['pasaport açılır', async (p) => { await press(p, 'Open it'); await see(p, 'Where first?'); }],
       ['şehir seçilir', async (p) => { await press(p, 'London'); await see(p, 'Press your first stamp!'); }],
       ['damga basılır', async (p) => { await press(p, 'Press'); await see(p, 'London is in your passport.'); }],
@@ -161,9 +350,19 @@ async function screens(): Promise<Outcome> {
       ['soru görünür', (p) => see(p, 'What is the talk about?')],
       ['yanlış şık', (p) => press(p, /A science fair/)],
       ['"Not yet" der, cevabı söylemez', async (p) => { await see(p, /Not yet/); if (await p.locator('[data-status=correct], [data-status=revealed]').count()) throw new Error('ilk yanlışta doğru şık açıldı'); }],
-      ['yeniden dinler', (p) => p.getByRole('button', { name: 'Listen', exact: true }).last().click()],
+      ['basılan şık çubuğun altında kalmaz', async (p) => { await p.waitForTimeout(500); if (!(await uncovered(p, /A science fair/))) throw new Error('geri bildirim çubuğu basılan şıkkı örtüyor'); }],
+      ['yeniden dinler', (p) => answer(p, 'Listen')],
       ['doğru şık', async (p) => { await p.waitForTimeout(500); await press(p, /A school trip/); }],
       ['sonraki soru', async (p) => { await press(p, 'Next'); await see(p, 'When does the bus leave?'); }],
+      ['ipucunu açar', async (p) => { await p.waitForTimeout(500); await press(p, 'Show a hint'); await see(p, 'It is after eight.'); }],
+      ['ipucu açıkken yanlış şık', async (p) => { await press(p, /At eight/); await see(p, /Not yet/); }],
+      ['yeniden dinler', (p) => answer(p, 'Listen')],
+      ['ikinci yanlış', async (p) => { await p.waitForTimeout(500); await press(p, /At ten/); await p.waitForTimeout(900); }],
+      ['ipucuna döner', (p) => answer(p, 'Show a hint')],
+      ['doğru şık', async (p) => { await p.waitForTimeout(500); await press(p, /At nine/); }],
+      ['son soru', async (p) => { await press(p, 'Next'); await see(p, 'What do the children bring?'); await p.waitForTimeout(500); await press(p, /A hat/); }],
+      ['görev biter', async (p) => { await press(p, 'Next'); await see(p, 'Task done!'); }],
+      ['baştan başlar', async (p) => { await press(p, 'Go on'); await see(p, 'What is the talk about?'); }],
     ],
     cevap: [
       ['Tofy cevaptan önce ekranda değil', async (p) => { await see(p, 'It is raining. What do you need?'); if (await p.locator('.tg-tofy-stage').count()) throw new Error('Tofy cevap verilmeden ekranda'); }],
@@ -175,29 +374,38 @@ async function screens(): Promise<Outcome> {
     'ogretmen-paneli': [['sınıf', (p) => see(p, /Class|4B/)], ['görev verilir', async (p) => { await press(p, /Give a task to/); await press(p, 'Give the task'); }], ['rapor', async (p) => { await p.waitForTimeout(600); await press(p, 'Report'); }], ['baskı', (p) => press(p, 'To print')]],
   };
   let steps = 0;
-  const jobs = Object.keys(flows).flatMap((id) => (['storybook', 'native'] as const).flatMap((platform) => [390, 1280].flatMap((width) => ['light', 'dark'].map((theme) => ({ id, platform, width, theme })))));
-  await each(jobs, async ({ id, platform, width, theme }, page) => {
-    const where = `${id}, ${names[platform]}, ${width} px, ${theme === 'dark' ? 'koyu' : 'açık'}`;
+  // Koyu mod düzeni değiştirmez: yatay telefon ve tablet yalnızca açık modda oynanır.
+  const windows: [number, number, string[]][] = [[390, 844, ['light', 'dark']], [1280, 800, ['light', 'dark']], [844, 390, ['light']], [1180, 820, ['light']]];
+  const wanted = values.yalniz?.split(',');
+  const jobs = Object.keys(flows).filter((id) => wanted?.includes(id) ?? true).flatMap((id) => (['storybook', 'native'] as const).flatMap((platform) => windows.flatMap(([width, height, themes]) => themes.map((theme) => ({ id, platform, width, height, theme })))));
+  await each(jobs, async ({ id, platform, width, height, theme }, page) => {
+    const where = `${id}, ${names[platform]}, ${width} × ${height} px, ${theme === 'dark' ? 'koyu' : 'açık'}`;
     const failed = (error: Error) => problems.push(`${where}: ${error.message.slice(0, 200)}`);
     page.on('pageerror', failed);
     page.setDefaultTimeout(8000);
-    await page.setViewportSize({ width, height: width < 600 ? 844 : 800 });
+    await page.setViewportSize({ width, height });
     await open(page, story(platform, `ekranlar-${id}--default`, `theme:${theme}`));
+    await watch(page);
     for (const [what, act] of flows[id]!) {
       try {
         await page.waitForTimeout(400);
         await act(page);
         steps++;
-        const extra = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-        if (extra > 0) problems.push(`${where}: "${what}" adımında yana ${extra} px taşma`);
+        // Klavye web'dedir; düzen moda bağlı olmadığı için açık modda gezilir.
+        if (platform !== 'storybook' || theme !== 'light') continue;
+        await page.waitForTimeout(600);
+        for (const name of await hiddenFocus(page)) problems.push(`${where}: "${what}" adımında odaktaki "${name}" örtülüyor`);
       } catch (error) {
         problems.push(`${where}: "${what}" olmadı: ${String(error).split('\n')[0]!.slice(0, 160)}`);
         break;
       }
     }
+    const { most, where: which, wide } = await page.evaluate(() => (window as unknown as { watched: { most: number; where: string; wide: number } }).watched);
+    if (wide > 0) problems.push(`${where}: akış sırasında yana ${wide} px taşma`);
+    if (most > 1) problems.push(`${where}: aynı anda ${most} Tofy görünüyor (${which})`);
     page.off('pageerror', failed);
-  });
-  return { summary: `Altı ekranın akışı iki platformda, 390 ve 1280 px'te, açık ve koyu modda baştan sona oynandı (${steps} adım)`, problems };
+  }, { hasTouch: true });
+  return { summary: `Altı ekranın akışı iki platformda, dik ve yatay telefonda, tablette ve bilgisayarda, açık ve koyu modda baştan sona oynandı; taşma yok, odak örtülmüyor, aynı anda en fazla bir Tofy var (${steps} adım)`, problems };
 }
 
 /** Soru yalnızca klavyeyle çözülür: oklar gezer, boşluk seçer, odak geri bildirime geçer. */
@@ -294,12 +502,8 @@ const few = ['navigation-bar', 'stepper'];
 async function stress(): Promise<Outcome> {
   const problems: string[] = [];
   let tried = 0;
-  const list = async (platform: Platform) => ((await (await fetch(`${base}/${platform}/index.json`)).json()) as { entries: Record<string, { type: string }> }).entries;
-  const lists = { storybook: await list('storybook'), native: await list('native') };
-  const jobs = (['storybook', 'native'] as const).flatMap((platform) => {
-    const entries = lists[platform];
-    return components.flatMap(({ name }) => ['default', 'overview'].map((end) => `${kebab(name)}--${end}`).filter((id) => entries[id]?.type === 'story').slice(0, 1).map((id) => ({ platform, id })));
-  });
+  const lists = { storybook: await listed('storybook'), native: await listed('native') };
+  const jobs = (['storybook', 'native'] as const).flatMap((platform) => components.flatMap(({ name }) => ['default', 'overview'].map((end) => `${kebab(name)}--${end}`).filter((id) => lists[platform].includes(id)).slice(0, 1).map((id) => ({ platform, id }))));
   await each(jobs, async ({ platform, id }, page) => {
     const errors: string[] = [];
     const note = (error: Error) => errors.push(error.message.split('\n')[0]!);
@@ -381,7 +585,8 @@ async function toolbar(): Promise<Outcome> {
 }
 
 const tests: Record<string, () => Promise<Outcome>> = { kapsam: coverage, token, boylar: sizes, renk: sight, ekranlar: screens, klavye: keyboard, sayfalar: pages, parcalar: parts, cubuk: toolbar, uzun: stress };
-const chosen = values.only?.split(',') ?? Object.keys(tests);
+const left = values.haric?.split(',') ?? [];
+const chosen = (values.only?.split(',') ?? Object.keys(tests)).filter((id) => !left.includes(id));
 const results: Record<string, Outcome> = {};
 for (const id of chosen) {
   const started = performance.now();
