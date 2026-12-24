@@ -1,0 +1,54 @@
+import { fireEvent, userEvent, waitFor } from '@testing-library/react-native';
+import { render } from '../../test/render.tsx';
+import { DatePicker } from './DatePicker.tsx';
+
+const user = userEvent.setup();
+const adult = { audience: 'adult' } as const;
+const hidden = { includeHiddenElements: true };
+
+describe('DatePicker', () => {
+  it('yazılan tarihi alandan çıkınca okur', async () => {
+    const onChange = jest.fn();
+    const { getByLabelText } = await render(<DatePicker label="Report day" onChange={onChange} />, adult);
+    const input = getByLabelText('Report day');
+    await fireEvent.changeText(input, '12/23/2026');
+    expect(onChange).not.toHaveBeenCalled();
+    await fireEvent(input, 'blur');
+    expect(onChange).toHaveBeenCalledWith('2026-12-23');
+    expect(input).toHaveProp('value', '12/23/2026');
+  });
+
+  it('okunamayan yazı silinmez, ne yazılacağı söylenir', async () => {
+    const onChange = jest.fn();
+    const { getByLabelText, getByText } = await render(<DatePicker label="Report day" defaultValue="2026-12-17" onChange={onChange} />, adult);
+    const input = getByLabelText('Report day');
+    await fireEvent.changeText(input, 'soon');
+    await fireEvent(input, 'submitEditing');
+    expect(input).toHaveProp('value', 'soon');
+    expect(input).toHaveProp('accessibilityHint', 'Enter the date as MM/DD/YYYY.');
+    expect(getByText('Enter the date as MM/DD/YYYY.', hidden)).toBeTruthy();
+    expect(onChange).toHaveBeenLastCalledWith(null);
+  });
+
+  it('takvimden seçilen gün alana yazılır ve panel kapanır', async () => {
+    const onChange = jest.fn();
+    const { getByLabelText, getByRole, queryByText } = await render(<DatePicker label="Report day" defaultValue="2026-12-17" onChange={onChange} />, adult);
+    await user.press(getByRole('button', { name: 'Open the calendar: Report day' }));
+    await waitFor(() => expect(getByRole('button', { name: 'Monday, December 21, 2026', ...hidden })).toBeTruthy());
+    await user.press(getByRole('button', { name: 'Monday, December 21, 2026', ...hidden }));
+    expect(onChange).toHaveBeenCalledWith('2026-12-21');
+    await waitFor(() => expect(queryByText('December 2026', hidden)).toBeNull());
+    expect(getByLabelText('Report day')).toHaveProp('value', '12/21/2026');
+  });
+
+  it('boş bırakılabilen alan panelden silinir, kapalı alan açılmaz', async () => {
+    const onChange = jest.fn();
+    const { getByRole, update, queryByText } = await render(<DatePicker label="Report day" optional defaultValue="2026-12-17" onChange={onChange} />, adult);
+    await user.press(getByRole('button', { name: 'Open the calendar: Report day' }));
+    await user.press(getByRole('button', { name: 'Clear the date', ...hidden }));
+    expect(onChange).toHaveBeenCalledWith(null);
+    await waitFor(() => expect(queryByText('December 2026', hidden)).toBeNull());
+    await update(<DatePicker label="Report day" disabled />);
+    expect(getByRole('button', { name: 'Open the calendar: Report day' })).toBeDisabled();
+  });
+});

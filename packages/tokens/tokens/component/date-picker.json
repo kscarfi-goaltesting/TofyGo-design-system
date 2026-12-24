@@ -1,0 +1,6 @@
+{
+  "$description": "DatePicker: gün alanı. Kutusu field.json, açılan takvimi calendar.json içindedir",
+  "date-picker": {
+    "max-width": { "$type": "dimension", "$value": { "value": 280, "unit": "px" }, "$description": "Tarih kısadır; alan geniş formda uzayıp gitmez" }
+  }
+}

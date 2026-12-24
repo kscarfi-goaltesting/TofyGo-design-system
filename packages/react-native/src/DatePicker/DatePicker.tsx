@@ -1,0 +1,89 @@
+import { use, useRef, useState } from 'react';
+import { TextInput, View, type HostInstance, type TextInputInstance } from 'react-native';
+import { formatDay, isDayInRange, parseTypedDay, useLocale, useMessages, useTypedValue, type DatePickerProps as CoreDatePickerProps } from '@tofygo/core';
+import { CalendarIcon } from '@tofygo/icons';
+import { Button } from '../Button/Button.tsx';
+import { Calendar } from '../Calendar/Calendar.tsx';
+import { useTokens } from '../TofyProvider/context.ts';
+import { useDisabled } from '../internal/disabled.ts';
+import { bareInput, useFieldInput } from '../internal/field-input.ts';
+import { FieldAction } from '../internal/field-action.tsx';
+import { FieldBox, FieldShell, useFieldLabel } from '../internal/field.tsx';
+import type { NativeProps } from '../internal/native-props.ts';
+import { AnchoredLayer, PreviewContext } from '../internal/overlay.tsx';
+import { TriggerProvider } from '../internal/trigger.tsx';
+
+export interface DatePickerProps extends CoreDatePickerProps, Omit<NativeProps, 'ref'> {
+  ref?: React.Ref<TextInputInstance> | undefined;
+}
+
+export function DatePicker({ value, defaultValue, onChange, min, max, isUnavailable, size = 'md', disabled: off, readOnly, testID, style, ref, ...given }: DatePickerProps) {
+  const disabled = useDisabled(off);
+  const all = useMessages();
+  const messages = all.DatePicker;
+  const { locale } = useLocale();
+  const t = useTokens();
+  const [isOpen, setOpen] = useState(use(PreviewContext));
+  const button = useRef<HostInstance>(null);
+  const box = useRef<HostInstance>(null);
+  const input = useFieldInput({ ref, disabled, readOnly });
+  const typed = useTypedValue({
+    value,
+    defaultValue,
+    onChange,
+    read: (text) => parseTypedDay(text, locale),
+    write: (day) => formatDay(day, locale, 'numeric'),
+    refuse: (day) => {
+      if (!isDayInRange(day, min)) return messages.tooEarly(formatDay(min!, locale));
+      if (!isDayInRange(day, undefined, max)) return messages.tooLate(formatDay(max!, locale));
+      return isUnavailable?.(day) ? all.Calendar.unavailable : undefined;
+    },
+    invalid: messages.invalid,
+  });
+  const field = { ...given, ...typed.result(given) };
+  const choose = (day: string | null) => {
+    typed.choose(day);
+    setOpen(false);
+  };
+  const { fontFamily, fontSize } = t.field.type[size];
+  const width = 7 * t.calendar.day.md + 6 * t.calendar.gap + 2 * (t.overlay.padding + t.lineWidth.control);
+  return (
+    <>
+      <FieldShell {...field} style={style}>
+        <View ref={box} style={{ width: '100%', maxWidth: t.datePicker.maxWidth }}>
+          <FieldBox size={size} status={field.status} disabled={disabled} readOnly={readOnly} focused={input.focused} onPress={input.focus}>
+            <TextInput
+              {...input.props}
+              {...useFieldLabel(field)}
+              testID={testID}
+              // Rakam klavyesinde ayraç yoktur; "12232026" da okunur.
+              inputMode="numeric"
+              autoComplete="off"
+              placeholder={messages.format}
+              value={typed.text}
+              onChangeText={typed.type}
+              onBlur={() => {
+                input.props.onBlur();
+                typed.commit();
+              }}
+              onSubmitEditing={typed.commit}
+              style={[bareInput, { fontFamily, fontSize, color: input.color }]}
+            />
+            <TriggerProvider value={{ ref: button, onPress: () => setOpen(!isOpen), props: { 'aria-expanded': isOpen } }}>
+              <FieldAction icon={CalendarIcon} label={`${messages.open}: ${field.label}`} onPress={() => {}} size={size} inactive={disabled || readOnly} />
+            </TriggerProvider>
+          </FieldBox>
+        </View>
+      </FieldShell>
+      {/* Panel kutuya hizalanır, kapanınca okuyucunun imleci butona döner. */}
+      <AnchoredLayer anchor={{ ref: isOpen ? box : button, isOpen, onOpenChange: setOpen }} title={field.label} width={width} align="start">
+        <Calendar label={field.label} value={typed.value} onChange={choose} min={min} max={max} isUnavailable={isUnavailable} />
+        {field.optional && typed.value !== null && (
+          <Button variant="quiet" size="sm" onPress={() => choose(null)}>
+            {messages.clear}
+          </Button>
+        )}
+      </AnchoredLayer>
+    </>
+  );
+}

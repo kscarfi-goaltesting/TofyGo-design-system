@@ -1,0 +1,9 @@
+.tg-date-picker__box {
+  inline-size: 100%;
+  max-inline-size: var(--tg-date-picker-max-width);
+}
+
+/* Panel, takvimin yedi sütunu ve iç boşluğu kadardır. */
+.tg-date-picker__panel:where([data-form='anchored']) {
+  --_width: calc(7 * var(--tg-calendar-day-md) + 6 * var(--tg-calendar-gap) + 2 * (var(--tg-overlay-padding) + var(--tg-line-width-control)));
+}
