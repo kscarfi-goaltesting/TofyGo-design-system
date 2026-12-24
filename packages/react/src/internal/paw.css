@@ -1,0 +1,19 @@
+/* Boş biçim altta, dolusu üstte: parmak dolarken yalnızca üsttekinin `opacity` değeri değişir. */
+.tg-paw {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  overflow: visible;
+  fill: var(--_empty);
+}
+
+.tg-paw__full {
+  fill: var(--_full);
+  opacity: 0;
+}
+
+.tg-paw__toe,
+.tg-paw__pad {
+  transform-box: fill-box;
+  transform-origin: center;
+}

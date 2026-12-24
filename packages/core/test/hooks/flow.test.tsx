@@ -1,0 +1,314 @@
+import { useEffect } from 'react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { render, renderHook } from 'vitest-browser-react';
+import { configure } from 'vitest-browser-react/pure';
+import {
+  createTofyStageRegistry,
+  resetWarnings,
+  useAnswerFlow,
+  useBreathLimit,
+  useCelebration,
+  useDayDone,
+  useInkCounter,
+  useJourney,
+  useLessonProgress,
+  useLoadingDelay,
+  usePawProgress,
+  useStopwatch,
+  useTofyStage,
+  type PawSkillSet,
+  type TofyStageOptions,
+  type TofyStageView,
+} from '../../src/logic/index.ts';
+import { fakeClock } from '../helpers.ts';
+
+// Katı kipte etkiler iki kez kurulur; yarım bırakılan zamanlayıcı burada ortaya çıkar.
+configure({ reactStrictMode: true });
+const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+beforeEach(resetWarnings);
+afterEach(() => warn.mockClear());
+
+it('denemeler katı kipte yapılır', async () => {
+  const onMount = vi.fn();
+  await renderHook(() => useEffect(onMount, []));
+  expect(onMount).toHaveBeenCalledTimes(2);
+});
+
+describe('useAnswerFlow', () => {
+  it('sonucu bir kez bildirir, hareket bitince son hâline oturur', async () => {
+    const clock = fakeClock();
+    const onChoose = vi.fn();
+    const onResult = vi.fn();
+    const { result, act } = await renderHook(() => useAnswerFlow({ answer: 'cat', onChoose, onResult, clock }));
+    await act(() => result.current.choose('dog'));
+    expect(result.current.feedback).toBe('not-yet');
+    await act(() => clock.advance(2019));
+    expect(result.current.settled).toBe(false);
+    await act(() => clock.advance(1));
+    expect(result.current.settled).toBe(true);
+    await act(() => result.current.choose('cat'));
+    expect(onChoose.mock.calls).toEqual([['dog'], ['cat']]);
+    expect(onResult.mock.calls).toEqual([[2, true]]);
+  });
+
+  it('dokunuş hareketi keser ve zamanlayıcı kalmaz', async () => {
+    const clock = fakeClock();
+    const { result, act } = await renderHook(() => useAnswerFlow({ answer: 'cat', clock }));
+    await act(() => result.current.choose('cat'));
+    expect(clock.pending()).toBe(1);
+    await act(() => result.current.settle());
+    expect(result.current).toMatchObject({ settled: true, isFinished: true });
+    expect(clock.pending()).toBe(0);
+  });
+
+  it('aynı anda gelen iki dokunuş sırayla işlenir', async () => {
+    const onResult = vi.fn();
+    const { result, act } = await renderHook(() => useAnswerFlow({ answer: 'cat', onResult, clock: fakeClock() }));
+    await act(() => {
+      result.current.choose('dog');
+      result.current.choose('cat');
+      result.current.choose('fish');
+    });
+    expect(result.current).toMatchObject({ phase: 'correct', attempts: 2 });
+    expect(onResult).toHaveBeenCalledTimes(1);
+  });
+
+  it('sunucudan gelen sonucu bekler', async () => {
+    const { result, act } = await renderHook(() => useAnswerFlow({ clock: fakeClock() }));
+    await act(() => result.current.choose('dog'));
+    expect(result.current.option('dog').status).toBe('selected');
+    await act(() => result.current.resolve(true));
+    expect(result.current.option('dog').status).toBe('correct');
+  });
+});
+
+describe('geri gitmeyen değerler', () => {
+  it('ders ilerlemesi azalmaz, geliştirici bir kez uyarılır, yeni derste baştan başlar', async () => {
+    const { result, rerender } = await renderHook((props?: { value: number; lessonId: string }) => useLessonProgress({ value: 0, total: 10, ...props }), {
+      initialProps: { value: 6, lessonId: 'a' },
+    });
+    await rerender({ value: 4, lessonId: 'a' });
+    await rerender({ value: 4, lessonId: 'a' });
+    expect(result.current.value).toBe(6);
+    expect(warn).toHaveBeenCalledTimes(1);
+    await rerender({ value: 1, lessonId: 'b' });
+    expect(result.current.value).toBe(1);
+  });
+
+  it('pati dolu kalır, yeni parmaklar arayla dolar, yeni şehirde boşalır', async () => {
+    const initialProps: { skills: PawSkillSet; cityId: string } = { skills: { reading: true }, cityId: 'london' };
+    const { result, rerender } = await renderHook((props?: typeof initialProps) => usePawProgress(props ?? initialProps), { initialProps });
+    expect(result.current.filling).toEqual([]);
+    await rerender({ skills: { reading: true, speaking: true, writing: true }, cityId: 'london' });
+    expect(result.current.filling.map((fill) => fill.delay)).toEqual([0, 110]);
+    await rerender({ skills: {}, cityId: 'london' });
+    expect(result.current.done).toEqual(['reading', 'speaking', 'writing']);
+    expect(result.current.next).toEqual(['listening']);
+    expect(warn).toHaveBeenCalledTimes(1);
+    await rerender({ skills: {}, cityId: 'lisbon' });
+    expect(result.current.done).toEqual([]);
+  });
+
+  it('art arda gelen mürekkep tek seferde duyurulur', async () => {
+    const clock = fakeClock();
+    const { result, rerender, act } = await renderHook((props?: { value: number }) => useInkCounter({ value: props?.value ?? 0, clock }), { initialProps: { value: 100 } });
+    expect(result.current.news).toBeNull();
+    await rerender({ value: 110 });
+    await act(() => clock.advance(300));
+    await rerender({ value: 125 });
+    expect(result.current).toMatchObject({ value: 125, isIncreasing: true, news: null });
+    await act(() => clock.advance(600));
+    expect(result.current).toMatchObject({ isIncreasing: false, news: { gained: 25, total: 125 } });
+    await rerender({ value: 90 });
+    expect(result.current.value).toBe(125);
+  });
+});
+
+describe('süre ve bekleme', () => {
+  it('ileri sayan süre durur ve kaldığı yerden sürer', async () => {
+    const clock = fakeClock();
+    const { result, rerender, act } = await renderHook((running?: boolean) => useStopwatch({ running: running ?? false, clock }), { initialProps: true });
+    await act(() => clock.advance(3500));
+    expect(result.current).toBe(3);
+    await rerender(false);
+    await act(() => clock.advance(60_000));
+    expect(result.current).toBe(3);
+    await rerender(true);
+    await act(() => clock.advance(499));
+    expect(result.current).toBe(3);
+    await act(() => clock.advance(1));
+    expect(result.current).toBe(4);
+  });
+
+  it('kısa bekleme hiçbir şey göstermez', async () => {
+    const clock = fakeClock();
+    const { result, rerender, act } = await renderHook((active?: boolean) => useLoadingDelay(active ?? false, { clock }), { initialProps: true });
+    expect(result.current).toBe('waiting');
+    await act(() => clock.advance(900));
+    await rerender(false);
+    expect(result.current).toBe('idle');
+    await act(() => clock.advance(10_000));
+    expect(result.current).toBe('idle');
+    await rerender(true);
+    await act(() => clock.advance(1000));
+    expect(result.current).toBe('loading');
+    await act(() => clock.advance(7000));
+    expect(result.current).toBe('long');
+  });
+
+  it('saat verilmezse cihazın saati kullanılır', async () => {
+    const { result } = await renderHook(() => useLoadingDelay(true, { showAfter: 20, longAfter: 60 }));
+    expect(result.current).toBe('waiting');
+    await expect.poll(() => result.current).toBe('long');
+  });
+
+  it('mola yalnızca oynanan sürede dolar, görev bitince açılır', async () => {
+    const clock = fakeClock();
+    const onBreak = vi.fn();
+    const onFinish = vi.fn();
+    const { result, rerender, act } = await renderHook((isPlaying?: boolean) => useDayDone({ minutes: 20, isPlaying: isPlaying ?? false, onBreak, onFinish, clock }), {
+      initialProps: true,
+    });
+    await act(() => clock.advance(10 * 60_000));
+    await rerender(false);
+    await act(() => clock.advance(60 * 60_000));
+    expect(result.current.played).toBe(10 * 60_000);
+    await rerender(true);
+    await act(() => clock.advance(10 * 60_000));
+    expect(result.current.phase).toBe('due');
+    expect(onBreak).not.toHaveBeenCalled();
+    await act(() => result.current.taskEnded());
+    expect(result.current.phase).toBe('break');
+    await act(() => result.current.finish());
+    expect([onBreak.mock.calls.length, onFinish.mock.calls.length]).toEqual([1, 1]);
+    expect(clock.pending()).toBe(0);
+  });
+});
+
+describe('useJourney ve useCelebration', () => {
+  it('Tofy yeni durağa yürür ve bir kez varır', async () => {
+    const clock = fakeClock();
+    const onArrive = vi.fn();
+    const { result, rerender, act } = await renderHook((current?: number) => useJourney({ stopCount: 4, current: current ?? 0, onArrive, clock }), { initialProps: 0 });
+    const walk = async (steps: number) => {
+      for (let step = 0; step < steps; step += 1) await act(() => clock.advance(170));
+    };
+    await rerender(1);
+    expect(result.current).toMatchObject({ isWalking: true, at: 0, ratio: 0 });
+    await walk(3);
+    expect(result.current.ratio).toBe(0.5);
+    await walk(3);
+    expect(result.current).toMatchObject({ isWalking: false, at: 1 });
+    expect(onArrive.mock.calls).toEqual([[1]]);
+    await rerender(3);
+    await act(() => result.current.arrive());
+    expect(result.current.at).toBe(3);
+    await rerender(0);
+    await act(() => result.current.arrive());
+    expect([0, 1, 2, 3].map(result.current.status)).toEqual(['current', 'done', 'done', 'done']);
+    expect(clock.pending()).toBe(0);
+  });
+
+  it('kutlama bir kez açılır, süresi dolunca durur, dokunuş atlar', async () => {
+    const clock = fakeClock();
+    const onShow = vi.fn();
+    const { result, act } = await renderHook(() => useCelebration({ onShow, clock }));
+    await act(() => result.current.task(3));
+    await act(() => clock.advance(1899));
+    expect(result.current.show?.settled).toBe(false);
+    await act(() => clock.advance(1));
+    expect(result.current.show?.settled).toBe(true);
+    await act(() => result.current.city('london'));
+    await act(() => result.current.settle());
+    await act(() => result.current.city('london'));
+    expect(result.current.show).toMatchObject({ kind: 'city', settled: true });
+    expect(onShow).toHaveBeenCalledTimes(2);
+    expect(clock.pending()).toBe(0);
+  });
+});
+
+describe('useTofyStage', () => {
+  const views: Record<string, TofyStageView> = {};
+  function Stage({ name, ...options }: { name: string } & TofyStageOptions) {
+    views[name] = useTofyStage(options);
+    return null;
+  }
+
+  it('istenen hareketi oynatır, aralara en az 400 ms nefes koyar', async () => {
+    const clock = fakeClock();
+    const registry = createTofyStageRegistry();
+    const onEnd = vi.fn();
+    const { result, rerender, act } = await renderHook(
+      (motion?: TofyStageOptions['motion']) => useTofyStage({ motion: motion ?? 'breathe', registry, clock, onEnd }),
+      { initialProps: 'hello' },
+    );
+    expect(result.current).toMatchObject({ phase: 'playing', motion: 'hello', isActive: true });
+    await act(() => clock.advance(1000));
+    await act(() => result.current.end());
+    expect(result.current).toMatchObject({ phase: 'breathing', motion: 'breathe' });
+    await rerender('correct');
+    expect(result.current.phase).toBe('breathing');
+    await act(() => clock.advance(399));
+    expect(result.current.phase).toBe('breathing');
+    await act(() => clock.advance(1));
+    expect(result.current).toMatchObject({ phase: 'playing', motion: 'correct' });
+    expect(onEnd.mock.calls).toEqual([['hello']]);
+    expect(warn).not.toHaveBeenCalled();
+  });
+
+  it('arayüz durana kadar bekler, bekleme bitmeden durdurulursa hiç oynamaz', async () => {
+    const clock = fakeClock();
+    const registry = createTofyStageRegistry();
+    const { result, rerender, act } = await renderHook((paused?: boolean) => useTofyStage({ motion: 'correct', delay: 380, paused: paused ?? false, registry, clock }), {
+      initialProps: false,
+    });
+    expect(result.current).toMatchObject({ phase: 'still', motion: 'correct' });
+    await rerender(true);
+    await act(() => clock.advance(1000));
+    expect(result.current.phase).toBe('still');
+    await rerender(false);
+    await act(() => clock.advance(380));
+    expect(result.current.phase).toBe('playing');
+  });
+
+  it('aynı hareket playKey ile yeniden oynar', async () => {
+    const clock = fakeClock();
+    const registry = createTofyStageRegistry();
+    const { result, rerender, act } = await renderHook((playKey?: number) => useTofyStage({ motion: 'correct', playKey, registry, clock }), { initialProps: 1 });
+    await act(() => result.current.end());
+    await act(() => clock.advance(5000));
+    expect(result.current.phase).toBe('breathing');
+    await rerender(2);
+    expect(result.current.phase).toBe('playing');
+  });
+
+  it('ikinci sahne açılınca ilki durur, kapanınca ilki sürer', async () => {
+    const clock = fakeClock();
+    const registry = createTofyStageRegistry();
+    const both = (second: boolean) => (
+      <>
+        <Stage name="first" motion="hello" registry={registry} clock={clock} />
+        {second && <Stage name="second" motion="jump" registry={registry} clock={clock} />}
+      </>
+    );
+    const screen = await render(both(false));
+    expect(views['first']?.phase).toBe('playing');
+    await screen.rerender(both(true));
+    expect(views['first']).toMatchObject({ isActive: false, phase: 'still' });
+    expect(views['second']).toMatchObject({ isActive: true, phase: 'playing' });
+    expect(warn).toHaveBeenCalledTimes(1);
+    await screen.rerender(both(false));
+    expect(views['first']).toMatchObject({ isActive: true, phase: 'playing' });
+    await screen.unmount();
+    expect(registry.get()).toBeNull();
+  });
+
+  it('okunan ekranda nefes bir turdan sonra durur, yeni hareketten sonra yeniden sayılır', async () => {
+    const { result, rerender, act } = await renderHook((playKey?: number) => useBreathLimit(1, playKey), { initialProps: 1 });
+    expect(result.current.stopped).toBe(false);
+    await act(() => result.current.loop());
+    expect(result.current.stopped).toBe(true);
+    await rerender(2);
+    expect(result.current.stopped).toBe(false);
+  });
+});

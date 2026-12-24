@@ -7,15 +7,26 @@ import { chromium, type Browser, type Page } from 'playwright'
 
 const preinstalled = '/opt/pw-browsers/chromium'
 
-export async function openBrowser(): Promise<{ browser: Browser; page: Page }> {
+export interface OpenedBrowser {
+  readonly browser: Browser
+  readonly page: Page
+  /** Ayrı süreçte çalışan ikinci bir sayfa: işler aynı anda yürüsün diye. */
+  another(): Promise<Page>
+}
+
+export async function openBrowser(): Promise<OpenedBrowser> {
   const browser = await chromium.launch({
     args: ['--no-sandbox', '--force-color-profile=srgb'],
     ...(existsSync(preinstalled) ? { executablePath: preinstalled } : {}),
   })
-  const page = await browser.newPage({ deviceScaleFactor: 1 })
-  await page.setContent('<!doctype html><title>art</title>')
-  await page.evaluate(helpers)
-  return { browser, page }
+  const another = async (): Promise<Page> => {
+    const context = await browser.newContext({ deviceScaleFactor: 1 })
+    const page = await context.newPage()
+    await page.setContent('<!doctype html><title>art</title>')
+    await page.evaluate(helpers)
+    return page
+  }
+  return { browser, page: await another(), another }
 }
 
 export interface Difference {
@@ -191,7 +202,9 @@ function helpers(): void {
   ;(globalThis as unknown as { art: PageHelpers }).art = tools
 }
 
-type Global = { art: PageHelpers }
+interface Global {
+  art: PageHelpers
+}
 
 export const svgUri = (svg: string): string => `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`
 

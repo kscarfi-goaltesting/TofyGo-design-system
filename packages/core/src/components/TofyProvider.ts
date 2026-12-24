@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import type { HapticName, SoundName } from '../names/index.ts';
-import type { Messages } from '../messages/index.ts';
+import type { MessageOverrides } from '../messages/index.ts';
 import type { Locale } from '../logic/locale.ts';
 import type { CreateAudio } from '../logic/audio-player.ts';
 import type { CreateSpeech } from '../logic/speech.ts';
@@ -20,7 +20,7 @@ export interface TofyProviderProps {
   /** Hazır metinlerin dili. Çocuk ekranında İngilizce kalır. */
   locale?: Locale | undefined;
   /** Hazır metinlerden değiştirilenler. */
-  messages?: Partial<Messages> | undefined;
+  messages?: MessageOverrides | undefined;
   /** Efekt sesi isteği. Verilmezse ses yoktur. Kelime çalarken çağrılmaz. */
   onSound?: ((name: SoundName) => void) | undefined;
   /** Titreşim isteği. Verilmezse titreşim yoktur. */

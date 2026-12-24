@@ -167,6 +167,62 @@
         "timingFunction": "{ref.easing.settle}"
       },
       "$description": "settle alt sınırının tek istisnası (karar 0011)"
+    },
+    "lift": {
+      "$value": {
+        "duration": "{ref.duration.160}",
+        "delay": "{ref.duration.0}",
+        "timingFunction": "{ref.easing.lift}"
+      },
+      "$description": "Çizim, damla ya da nesne yerinden kalkar"
+    },
+    "stamp-lift": {
+      "$value": {
+        "duration": "{ref.duration.240}",
+        "delay": "{ref.duration.0}",
+        "timingFunction": "{ref.easing.lift}"
+      },
+      "$description": "Damga yukarıda bekler"
+    },
+    "stamp-press": {
+      "$value": {
+        "duration": "{ref.duration.80}",
+        "delay": "{ref.duration.0}",
+        "timingFunction": "{ref.easing.press}"
+      },
+      "$description": "Damga basar"
+    },
+    "stamp-ring": {
+      "$value": {
+        "duration": "{ref.duration.380}",
+        "delay": "{ref.duration.0}",
+        "timingFunction": "{ref.easing.lift}"
+      },
+      "$description": "Mürekkep halkası açılır"
+    },
+    "appear": {
+      "$value": {
+        "duration": "{ref.duration.280}",
+        "delay": "{ref.duration.0}",
+        "timingFunction": "{ref.easing.flow}"
+      },
+      "$description": "Balon, ipucu ve kart yerine kayar"
+    },
+    "loading": {
+      "$value": {
+        "duration": "{ref.duration.2400}",
+        "delay": "{ref.duration.0}",
+        "timingFunction": "{ref.easing.flow}"
+      },
+      "$description": "Dört parmak dolar, birlikte silinir, baştan başlar"
+    },
+    "notch": {
+      "$value": {
+        "duration": "{ref.duration.150}",
+        "delay": "{ref.duration.360}",
+        "timingFunction": "{ref.easing.lift}"
+      },
+      "$description": "Çubuk ilerledikten sonra çentik belirir"
     }
   },
   "ease": {
@@ -190,6 +246,10 @@
   },
   "delay": {
     "$type": "duration",
+    "answer": {
+      "$value": "{ref.duration.100}",
+      "$description": "Şıkkın rengi gelir, işaret ve çubuk ondan sonra başlar"
+    },
     "spinner": {
       "$value": "{ref.duration.1000}",
       "$description": "İlk saniyede bekleme göstergesi çıkmaz"
@@ -232,6 +292,22 @@
     "loading-toe": {
       "$value": "{ref.duration.480}",
       "$description": "Beklemede parmak başına"
+    },
+    "toast-action": {
+      "$value": "{ref.duration.10000}",
+      "$description": "Butonu olan haberin ekranda kaldığı süre"
+    },
+    "memory": {
+      "$value": "{ref.duration.1200}",
+      "$description": "Eşleşmeyen iki kart bu kadar açık kalır"
+    },
+    "ink": {
+      "$value": "{ref.duration.600}",
+      "$description": "Arka arkaya gelen damlalar tek sayımda toplanır"
+    },
+    "typeahead": {
+      "$value": "{ref.duration.1000}",
+      "$description": "Listede yazarak aramada harfler bu süre içinde birleşir"
     }
   },
   "budget": {

@@ -25,6 +25,7 @@ import {
   type WindowName,
 } from '../src/names.ts'
 import { cities } from '../src/cities.ts'
+import { cityViewSize } from '../src/paw.ts'
 
 export const packageRoot = resolve(import.meta.dirname, '..')
 export const brandRoot = resolve(process.env['TOFYGO_BRAND'] ?? join(packageRoot, '../../../tofygo-branding-website'))
@@ -85,10 +86,33 @@ export interface Drawing {
   readonly crop?: Crop
   /** Çizimden tek parça alınıyorsa: ilk çizim öğesi olan simge ve kutusu. */
   readonly part?: 'icon'
-  /** Özgünle karşılaştırma genişliği (piksel). */
-  readonly compareWidth: number
-  /** Native görselin genişliği (piksel, @3x). Yoksa native sürüm üretilmez. */
-  readonly nativeWidth?: number
+  /** Özgünle karşılaştırılırken en uzun kenar (piksel). */
+  readonly compareSize: number
+  /** Native görselin en uzun kenarı (piksel, üç kat çözünürlük). Yoksa native sürüm üretilmez. */
+  readonly nativeSize?: number
+}
+
+/** Oranı koruyarak, en uzun kenarı `size` olan kutu. */
+export function boxFor(ratio: number, size: number): { width: number; height: number } {
+  return ratio >= 1
+    ? { width: size, height: Math.round(size / ratio) }
+    : { width: Math.round(size * ratio), height: size }
+}
+
+/**
+ * Native görselin kutusu. İki kenar da üçe bölünür; böylece uygulamada boy tam sayı çıkar.
+ * İstenen boya en yakın olan ve oranı binde bir buçuktan az değiştiren kutu seçilir (240 px'te üçte bir piksel).
+ */
+export function nativeBoxFor(ratio: number, size: number): { width: number; height: number } {
+  const wanted = Math.round(boxFor(ratio, size).width / 3)
+  for (let step = 0; step < wanted; step += 1) {
+    for (const units of [wanted + step, wanted - step]) {
+      const width = units * 3
+      const height = Math.round(width / ratio / 3) * 3
+      if (Math.abs(width / height / ratio - 1) < 0.0015) return { width, height }
+    }
+  }
+  throw new Error(`${size} px için kutu bulunamadı.`)
 }
 
 const cityFiles: Record<CityName, string> = {
@@ -133,9 +157,6 @@ const arrowFiles: Record<ArrowName, string> = { straight: 'duz', curved: 'kavisl
 
 /** Şehir sahnesinin boyu. Gece treni ve harita bunun bir buçuk katıdır; oran aynıdır. */
 export const sceneSize = { width: 3344, height: 1882 }
-/** Pati penceresinin parmağında görünen parça. */
-export const viewSize = { width: 1400, height: 1600 }
-
 /** Elle yazılmış küçük damgalar: sadeleştirme istemez. */
 const smallStamps: readonly CityName[] = ['istanbul', 'london', 'new-york', 'tokyo']
 const stampSimplify: Simplify = { tolerance: 0.1, grid: 5 }
@@ -145,8 +166,8 @@ export const drawings: readonly Drawing[] = [
     family: 'logo',
     name,
     source: `logo/TofyGo-logo-${logoFiles[name]}.svg`,
-    compareWidth: 1280,
-    nativeWidth: 960,
+    compareSize: 1280,
+    nativeSize: 960,
   })),
   ...lockupNames.map<Drawing>((name) => ({
     family: 'lockup',
@@ -154,84 +175,87 @@ export const drawings: readonly Drawing[] = [
     source: `logo/TofyGo-logo-${lockupFiles[name]}.svg`,
     simplify: { tolerance: 1.6, grid: 1 },
     ...(name === 'app-icon' ? { part: 'icon' as const } : {}),
-    compareWidth: name === 'app-icon' ? 512 : name.startsWith('horizontal') ? 1804 : 1280,
-    nativeWidth: name === 'app-icon' ? 384 : 960,
+    compareSize: name === 'app-icon' ? 512 : name.startsWith('horizontal') ? 1804 : 1280,
+    nativeSize: name === 'app-icon' ? 384 : 960,
   })),
   ...cityNames.map<Drawing>((name) => ({
     family: 'stamp',
     name,
     source: `damga/duz/TofyGo-damga-${cityFiles[name]}-duz.svg`,
     ...(smallStamps.includes(name) ? {} : { simplify: stampSimplify }),
-    compareWidth: 800,
-    nativeWidth: 720,
+    compareSize: 800,
+    nativeSize: 720,
   })),
   ...cityNames.map<Drawing>((name) => ({
     family: 'printed-stamp',
     name,
     source: `damga/TofyGo-damga-${cityFiles[name]}.svg`,
     ...(smallStamps.includes(name) ? {} : { simplify: stampSimplify }),
-    compareWidth: 800,
-    nativeWidth: 720,
+    compareSize: 800,
+    nativeSize: 720,
   })),
   ...cityNames.map<Drawing>((name) => ({
     family: 'scene',
     name,
     source: `sahne/TofyGo-sahne-${cityFiles[name]}.svg`,
     simplify: { tolerance: 0.3, grid: 2 },
-    compareWidth: 1672,
-    nativeWidth: 1671,
+    compareSize: 1672,
+    nativeSize: 1674,
   })),
   ...(['night-train', 'world-map'] as const).map<Drawing>((name) => ({
     family: 'scene',
     name,
     source: `sahne/TofyGo-${name === 'night-train' ? 'gece-treni' : 'dunya-haritasi'}.svg`,
     simplify: { tolerance: 0.45, grid: 1.5 },
-    compareWidth: 1672,
-    nativeWidth: 1671,
+    compareSize: 1672,
+    nativeSize: 1674,
   })),
   ...cityNames.map<Drawing>((name) => ({
     family: 'city-view',
     name,
     source: `sahne/TofyGo-sahne-${cityFiles[name]}.svg`,
-    simplify: { tolerance: 0.6, grid: 1 },
+    simplify: { tolerance: 0.9, grid: 1 },
     crop: {
-      x: Math.round(cities[name].focusX * sceneSize.width - viewSize.width / 2),
-      y: (sceneSize.height - viewSize.height) / 2,
-      ...viewSize,
+      x: Math.round(cities[name].focusX * sceneSize.width - cityViewSize.width / 2),
+      y: (sceneSize.height - cityViewSize.height) / 2,
+      ...cityViewSize,
     },
-    compareWidth: 525,
-    nativeWidth: 525,
+    compareSize: 600,
+    nativeSize: 600,
   })),
   ...wordNames.map<Drawing>((name) => ({
     family: 'word',
     name,
     source: `cizim/kelime/svg/TofyGo-kelime-${name}.svg`,
     simplify: { tolerance: 0.3, grid: 2 },
-    compareWidth: 900,
-    nativeWidth: 720,
+    compareSize: 900,
+    nativeSize: 720,
   })),
   ...neighbourNames.map<Drawing>((name) => ({
     family: 'neighbour',
     name,
     source: `cizim/komsu/svg/TofyGo-komsu-${neighbourFiles[name]}.svg`,
     simplify: { tolerance: 0.3, grid: 2 },
-    compareWidth: 900,
-    nativeWidth: 720,
+    compareSize: 1200,
+    nativeSize: 960,
   })),
   ...patternNames.map<Drawing>((name) => ({
     family: 'pattern',
     name,
     source: `iz/TofyGo-desen-${patternFiles[name]}.svg`,
-    compareWidth: 704,
-    nativeWidth: 1056,
+    compareSize: 704,
+    nativeSize: 1056,
   })),
   ...arrowNames.map<Drawing>((name) => ({
     family: 'arrow',
     name,
     source: `ogretim/TofyGo-ogretim-ok-${arrowFiles[name]}.svg`,
-    compareWidth: 800,
+    compareSize: 800,
   })),
 ]
+
+/** `src/paw.ts` içindeki sayıların kaynağı. */
+export const pawSource = 'pati/TofyGo-pati-koyu.svg'
 
 /** Uygulamanın ve sitelerin simge dosyaları. Olduğu gibi kopyalanır, küçültülmez. */
 export const iconFiles: readonly { readonly file: string; readonly source: string }[] = [

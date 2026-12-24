@@ -1,0 +1,115 @@
+import { describe, expect, it } from 'vitest';
+import {
+  carouselIndexAt,
+  carouselLast,
+  carouselRelease,
+  clampPage,
+  nextPresence,
+  paginationItems,
+  rovingIndex,
+  stepState,
+} from '../src/logic/index.ts';
+
+describe('ok tuşlarıyla gezinme', () => {
+  it('tek sırada sondan başa döner', () => {
+    expect(rovingIndex('ArrowRight', 3, { count: 4 })).toBe(0);
+    expect(rovingIndex('ArrowUp', 0, { count: 4 })).toBe(3);
+    expect(rovingIndex('ArrowRight', 3, { count: 4, loop: false })).toBe(3);
+  });
+
+  it('ızgarada satır atlar, dışarı çıkmaz', () => {
+    const grid = { count: 5, columns: 2 };
+    expect(rovingIndex('ArrowDown', 0, grid)).toBe(2);
+    expect(rovingIndex('ArrowUp', 3, grid)).toBe(1);
+    expect(rovingIndex('ArrowDown', 3, grid)).toBe(3);
+    expect(rovingIndex('ArrowRight', 4, grid)).toBe(4);
+  });
+
+  it('Home ve End ilk ve son açık öğeye gider', () => {
+    const options = { count: 4, isDisabled: (index: number) => index === 0 || index === 3 };
+    expect(rovingIndex('Home', 2, options)).toBe(1);
+    expect(rovingIndex('End', 1, options)).toBe(2);
+  });
+
+  it('kapalı öğeyi atlar; hepsi kapalıysa yerinde kalır', () => {
+    expect(rovingIndex('ArrowRight', 0, { count: 3, isDisabled: (index) => index === 1 })).toBe(2);
+    expect(rovingIndex('ArrowRight', 0, { count: 3, isDisabled: () => true })).toBe(0);
+  });
+
+  it('başka tuşlara karışmaz, boş öbekte bir şey yapmaz', () => {
+    expect(rovingIndex('Enter', 0, { count: 3 })).toBeNull();
+    expect(rovingIndex(' ', 0, { count: 3 })).toBeNull();
+    expect(rovingIndex('ArrowRight', 0, { count: 0 })).toBeNull();
+  });
+});
+
+describe('sayfa numaraları', () => {
+  it('az sayfada hepsini gösterir', () => {
+    expect(paginationItems(1, 5)).toEqual([1, 2, 3, 4, 5]);
+    expect(paginationItems(1, 0)).toEqual([1]);
+  });
+
+  it('çok sayfada ilk, son ve çevresini gösterir', () => {
+    expect(paginationItems(1, 12)).toEqual([1, 2, 3, 4, 5, 'gap-end', 12]);
+    expect(paginationItems(6, 12)).toEqual([1, 'gap-start', 5, 6, 7, 'gap-end', 12]);
+    expect(paginationItems(12, 12)).toEqual([1, 'gap-start', 8, 9, 10, 11, 12]);
+  });
+
+  it('öğe sayısı hiçbir sayfada değişmez, bulunulan sayfa hep görünür, atlanan yer en az iki sayfadır', () => {
+    for (const siblings of [0, 1, 2]) {
+      for (let total = siblings * 2 + 6; total < 30; total += 1) {
+        for (let page = 1; page <= total; page += 1) {
+          const items = paginationItems(page, total, siblings);
+          expect(items).toHaveLength(siblings * 2 + 5);
+          expect(items).toContain(page);
+          const numbers = items.filter((item) => typeof item === 'number');
+          expect(numbers).toEqual([...numbers].sort((a, b) => a - b));
+          items.forEach((item, index) => {
+            if (typeof item === 'number') return;
+            expect((items[index + 1] as number) - (items[index - 1] as number)).toBeGreaterThan(2);
+          });
+        }
+      }
+    }
+  });
+
+  it('sınırın dışındaki sayfayı içeri çeker', () => {
+    expect([clampPage(0, 12), clampPage(99, 12), clampPage(3, 0)]).toEqual([1, 12, 1]);
+  });
+});
+
+describe('kaydırmalı dizi', () => {
+  it('sonda boşluk bırakmaz', () => {
+    expect(carouselLast(5, 3)).toBe(2);
+    expect(carouselLast(2, 3)).toBe(0);
+  });
+
+  it('en yakın öğede durur', () => {
+    expect(carouselIndexAt(330, 200, 5)).toBe(2);
+    expect(carouselIndexAt(-50, 200, 5)).toBe(0);
+    expect(carouselIndexAt(9999, 200, 5)).toBe(4);
+    expect(carouselIndexAt(100, 0, 5)).toBe(0);
+  });
+
+  it('hızlı çekiş bir öğe geçirir, daha fazlasını değil', () => {
+    const options = { from: 1, step: 200, count: 5 };
+    expect(carouselRelease({ ...options, offset: 240, velocity: 900 })).toBe(2);
+    expect(carouselRelease({ ...options, offset: 160, velocity: -900 })).toBe(0);
+    expect(carouselRelease({ ...options, offset: 240, velocity: 100 })).toBe(1);
+    expect(carouselRelease({ ...options, from: 4, offset: 800, velocity: 9000 })).toBe(4);
+  });
+});
+
+describe('adımlar ve katman', () => {
+  it('adımın hâlini sırası belirler', () => {
+    expect([0, 1, 2].map((index) => stepState(index, 1))).toEqual(['done', 'current', 'ahead']);
+  });
+
+  it('kapanan katman çıkış hareketi bitene kadar durur, yeniden açılırsa hareket kesilir', () => {
+    expect(nextPresence('open', false, 180)).toBe('closing');
+    expect(nextPresence('closing', false, 180)).toBe('closing');
+    expect(nextPresence('closing', true, 180)).toBe('open');
+    expect(nextPresence('open', false, 0)).toBe('closed');
+    expect(nextPresence('closed', false, 180)).toBe('closed');
+  });
+});

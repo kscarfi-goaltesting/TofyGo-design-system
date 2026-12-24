@@ -6,11 +6,11 @@ export interface MachineSpec<S, E> {
   reduce(state: S, event: E): S;
 }
 
-/** Değeri tutan, değişince haber veren küçük depo. React dışından da kullanılır. */
+/** Değeri tutan, değişince haber veren küçük depo. React dışından da kullanılır; işlevleri tek başına da verilebilir. */
 export interface Store<S> {
-  get(): S;
-  set(next: S): void;
-  subscribe(listener: () => void): () => void;
+  get: () => S;
+  set: (next: S) => void;
+  subscribe: (listener: () => void) => () => void;
 }
 
 /** Yeni depo açar. */

@@ -7,14 +7,14 @@ export interface SpellLetter {
   letter: string;
 }
 
-/** Harf yerinin hâli. */
-export type SpellSlotStatus = 'empty' | 'filled' | 'correct' | 'not-yet';
+/** Harf yerinin hâli. `gap`: "ice cream" içindeki boşluk gibi, çocuğun doldurmadığı yer. */
+export type SpellSlotStatus = 'gap' | 'empty' | 'filled' | 'correct' | 'not-yet';
 
 /** Oyunun durumu. */
 export interface SpellState {
   /** Her yerde duran harfin kimliği; boşsa `null`. */
   slots: readonly (string | null)[];
-  /** Doğru bulunan yerler. Harf orada kalır. */
+  /** Doğru bulunan yerler. Harf orada kalır. Boşluk ve tire baştan yerindedir. */
   fixed: readonly boolean[];
   phase: 'filling' | 'correct' | 'not-yet';
   attempts: number;
@@ -29,11 +29,12 @@ export type SpellEvent =
   | { type: 'settle' };
 
 const same = (a: string, b: string) => a.toLowerCase() === b.toLowerCase();
+const isGap = (char: string) => /[\s\-'’]/.test(char);
 
-/** Kelimenin harflerinden karışık bir tepsi kurar. İstenirse fazladan harf eklenir. */
+/** Kelimenin harflerinden karışık bir tepsi kurar. İstenirse fazladan harf eklenir. Boşluk ve tire tepsiye girmez. */
 export function dealLetters(word: string, extra: readonly string[] = [], random?: Random): SpellLetter[] {
   return shuffle(
-    [...word, ...extra].map((letter, index) => ({ id: `${letter}-${index}`, letter })),
+    [...word, ...extra].filter((letter) => !isGap(letter)).map((letter, index) => ({ id: `${letter}-${index}`, letter })),
     random,
   );
 }
@@ -44,11 +45,13 @@ export function dealLetters(word: string, extra: readonly string[] = [], random?
  */
 export function spell(word: string, letters: readonly SpellLetter[]): MachineSpec<SpellState, SpellEvent> {
   const target = [...word];
+  const gaps = target.map(isGap);
+  const nextSlot = (state: SpellState) => state.slots.findIndex((id, index) => id === null && !gaps[index]);
   const letterOf = (id: string | null) => letters.find((item) => item.id === id)?.letter;
 
   const check = (state: SpellState): SpellState => {
-    if (state.slots.includes(null)) return state;
-    const fixed = state.slots.map((id, index) => same(letterOf(id) ?? '', target[index] ?? ''));
+    if (nextSlot(state) >= 0) return state;
+    const fixed = state.slots.map((id, index) => gaps[index] || same(letterOf(id) ?? '', target[index] ?? ''));
     return { ...state, fixed, attempts: state.attempts + 1, phase: fixed.every(Boolean) ? 'correct' : 'not-yet' };
   };
   /** "Henüz değil"den sonra yerinde olmayan harfler tepsiye döner. */
@@ -57,7 +60,7 @@ export function spell(word: string, letters: readonly SpellLetter[]): MachineSpe
 
   const place = (from: SpellState, id: string, slot?: number): SpellState => {
     const state = settle(from);
-    const index = slot ?? state.slots.indexOf(null);
+    const index = slot ?? nextSlot(state);
     if (letterOf(id) === undefined || index < 0 || index >= target.length || state.fixed[index]) return from;
     const current = state.slots.indexOf(id);
     if (current === index || (current >= 0 && state.fixed[current])) return from;
@@ -69,7 +72,7 @@ export function spell(word: string, letters: readonly SpellLetter[]): MachineSpe
   };
 
   return {
-    initial: { slots: target.map(() => null), fixed: target.map(() => false), phase: target.length === 0 ? 'correct' : 'filling', attempts: 0 },
+    initial: { slots: target.map(() => null), fixed: gaps, phase: gaps.every(Boolean) ? 'correct' : 'filling', attempts: 0 },
     reduce(state, event) {
       if (state.phase === 'correct') return state;
       switch (event.type) {
@@ -99,7 +102,7 @@ export function spell(word: string, letters: readonly SpellLetter[]): MachineSpe
 
 /** Harf yerinin o andaki hâli. */
 export function spellSlotStatus(state: SpellState, slot: number): SpellSlotStatus {
-  if ((state.slots[slot] ?? null) === null) return 'empty';
+  if ((state.slots[slot] ?? null) === null) return state.fixed[slot] ? 'gap' : 'empty';
   if (state.fixed[slot]) return 'correct';
   return state.phase === 'not-yet' ? 'not-yet' : 'filled';
 }

@@ -1,71 +1,92 @@
 /**
- * `@tofygo/art/native` için kaynak listesi. Dosyalar `import` ile bağlanır: Metro bunu görsel
- * numarasına, Vite ve webpack adrese çevirir. Türler ayrı dosyada durur; böylece kullanan
- * projede `*.webp` için tür bildirimi gerekmez.
+ * `@tofygo/art/native` modülleri. Aynı adlar iki ayrı dosyada durur, çünkü derleyiciler
+ * görsele farklı yoldan ulaşır:
+ *
+ * - `index.js`: Metro ve Jest. Görsel, istendiği anda `require` ile bağlanır. Böylece testte
+ *   kullanılmayan bir font ya da resim okunmaz.
+ * - `web.js`: Vite gibi web derleyicileri (Storybook'un native görünümü). `import` kullanır.
+ *
+ * Türler tek dosyadadır ve hiçbir şeyi içe almaz; kullanan projede `*.webp` bildirimi gerekmez.
  */
-export interface NativeSource {
+export interface NativeFile {
   readonly family: string
   readonly name: string
   /** Paket kökünden yol. */
   readonly file: string
+  /** Görselin piksel boyu. Fontta yoktur. */
+  readonly size?: { readonly width: number; readonly height: number }
 }
 
 interface Group {
   readonly family: string
   readonly variable: string
-  readonly type: string
 }
 
 /** Arayüzün kullandıkları. Metro, bu listeden tek ad istense bile hepsini uygulamaya koyar. */
 export const nativeGroups: readonly Group[] = [
-  { family: 'stamp', variable: 'stampSources', type: 'CityName' },
-  { family: 'printed-stamp', variable: 'printedStampSources', type: 'CityName' },
-  { family: 'scene', variable: 'sceneSources', type: 'SceneName' },
-  { family: 'city-view', variable: 'cityViewSources', type: 'CityName' },
-  { family: 'word', variable: 'wordSources', type: 'WordName' },
-  { family: 'logo', variable: 'logoSources', type: 'LogoName' },
-  { family: 'lockup', variable: 'lockupSources', type: 'LockupName' },
-  { family: 'neighbour', variable: 'neighbourSources', type: 'NeighbourName' },
-  { family: 'pattern', variable: 'patternSources', type: 'PatternName' },
-  { family: 'font', variable: 'fontSources', type: 'FontName' },
+  { family: 'stamp', variable: 'stampSources' },
+  { family: 'printed-stamp', variable: 'printedStampSources' },
+  { family: 'scene', variable: 'sceneSources' },
+  { family: 'city-view', variable: 'cityViewSources' },
+  { family: 'word', variable: 'wordSources' },
+  { family: 'logo', variable: 'logoSources' },
+  { family: 'lockup', variable: 'lockupSources' },
+  { family: 'neighbour', variable: 'neighbourSources' },
+  { family: 'pattern', variable: 'patternSources' },
+  { family: 'font', variable: 'fontSources' },
 ]
 
 /** Tanıtım görseli ve örnek içerik. Ayrı kapıda durur ki uygulamayı ağırlaştırmasın. */
 export const extraGroups: readonly Group[] = [
-  { family: 'paw-window', variable: 'pawWindowSources', type: 'WindowName' },
-  { family: 'teaching', variable: 'teachingSources', type: 'TeachingName' },
+  { family: 'paw-window', variable: 'pawWindowSources' },
+  { family: 'teaching', variable: 'teachingSources' },
 ]
 
-const camel = (text: string): string => text.replace(/[-\s]+(\w)/g, (_, letter: string) => letter.toUpperCase())
-const identifier = (source: NativeSource): string =>
-  camel(`${source.family}-${source.name}`).replace(/^\w/, (letter) => letter.toLowerCase())
+const key = (name: string): string => (/^[a-z]+$/.test(name) ? name : `'${name}'`)
+const membersOf = (files: readonly NativeFile[], family: string): NativeFile[] => files.filter((file) => file.family === family)
 
-export function nativeModule(all: readonly NativeSource[], groups: readonly Group[]): string {
-  const sources = groups.flatMap(({ family }) => all.filter((source) => source.family === family))
-  const imports = sources.map((source) => `import ${identifier(source)} from '../../${source.file}'`)
-  const records = groups.map(({ family, variable }) => {
-    const lines = sources
-      .filter((source) => source.family === family)
-      .map((source) => `  '${source.name}': ${identifier(source)},`)
-    return `export const ${variable} = {\n${lines.join('\n')}\n}`
-  })
-  return `${imports.join('\n')}\n\n${records.join('\n\n')}\n`
+/** Metro ve Jest için. */
+export function metroModule(files: readonly NativeFile[], groups: readonly Group[]): string {
+  return groups
+    .map(({ family, variable }) => {
+      const lines = membersOf(files, family).map(
+        ({ name, file }) => `  get ${key(name)}() {\n    return require('../${file}')\n  },`,
+      )
+      return `export const ${variable} = {\n${lines.join('\n')}\n}\n`
+    })
+    .join('\n')
 }
 
-export function nativeTypes(all: readonly NativeSource[], groups: readonly Group[]): string {
-  const fonts = all.filter((source) => source.family === 'font').map((source) => `'${source.name}'`)
-  const hasFonts = groups.some((group) => group.type === 'FontName')
-  const used = groups.map((group) => group.type).filter((type) => type !== 'FontName')
-  const records = groups.map(
-    ({ variable, type }) => `export declare const ${variable}: Readonly<Record<${type}, NativeSource>>`,
-  )
-  return `import type {
-${[...new Set(used)].sort().map((type) => `  ${type},`).join('\n')}
-} from '../names.ts'
+/** Web derleyicileri için. Adres, native'deki gibi boyuyla birlikte verilir. */
+export function webModule(files: readonly NativeFile[], groups: readonly Group[]): string {
+  const used = groups.flatMap(({ family }) => membersOf(files, family))
+  const id = (file: NativeFile): string =>
+    `${file.family}-${file.name}`.replace(/-(\w)/g, (_, letter: string) => letter.toUpperCase())
+  const imports = used.map((file) => `import ${id(file)} from '../${file.file}'`).join('\n')
+  const records = groups.map(({ family, variable }) => {
+    const lines = membersOf(files, family).map((file) => {
+      const value = file.size === undefined ? id(file) : `image(${id(file)}, ${file.size.width}, ${file.size.height})`
+      return `  ${key(file.name)}: ${value},`
+    })
+    return `export const ${variable} = /* @__PURE__ */ (() => ({\n${lines.join('\n')}\n}))()\n`
+  })
+  return `${imports}
 
-/** \`<Image source>\` ve \`useFonts\` için kaynak. Metro'da görsel numarasıdır. */
-export type NativeSource = number
+// Expo'nun web derlemesi sayı verir, Vite adres verir. İkisi de \`<Image source>\` içine konur.
+const image = (source, width, height) => (typeof source === 'string' ? { uri: source, width, height } : source)
 
-${hasFonts ? `/** Yazı yüzünün \`useFonts\` ile yüklenen adı. */\nexport type FontName = ${fonts.join(' | ')}\n\n` : ''}${records.join('\n')}
-`
+${records.join('\n')}`
+}
+
+export function nativeTypes(files: readonly NativeFile[], groups: readonly Group[]): string {
+  const records = groups.map(({ family, variable }) => {
+    const names = membersOf(files, family).map(({ name }) => `  | '${name}'`)
+    const value = family === 'font' ? 'FontFile' : 'NativeImage'
+    return `export declare const ${variable}: Readonly<\n  Record<\n${names.map((name) => `  ${name}`).join('\n')},\n    ${value}\n  >\n>\n`
+  })
+  const hasFonts = groups.some(({ family }) => family === 'font')
+  return `/** \`<Image source>\` içine olduğu gibi konur. Görsel üç kat çözünürlüktedir; boyu her zaman sen ver. */
+export type NativeImage = number | { readonly uri: string; readonly width: number; readonly height: number }
+${hasFonts ? '\n/** Expo\'nun `useFonts` işlevine konur: `useFonts(fontSources)`. */\nexport type FontFile = number | string\n' : ''}
+${records.join('\n')}`
 }

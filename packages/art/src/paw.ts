@@ -25,3 +25,26 @@ export const pawShape: PawShape = {
     { cx: 404, cy: 152, rx: 46, ry: 54, rotate: 24 },
   ],
 }
+
+/** Pati penceresinin ölçüleri, `pawShape` biriminde. Kitteki `iz/TofyGo-pencere-bos.png` üstünde ölçüldü. */
+export const pawWindow = {
+  /** Penceredeki parmak işarettekinin 1,08 katıdır; ortası yerinde kalır. */
+  toeScale: 1.08,
+  /** Night Train çerçeve: pati genişliğinin %1,2'si. Büyümüş parmağın dışına çizilir. */
+  frame: 5.76,
+  /** Pencerenin en küçük genişliği (px). Altında düz pati kullanılır. */
+  minWidth: 480,
+} as const
+
+/** Şehir kesitinin genişliği ve yüksekliği, sahnenin biriminde. Yükseklik sahnenin tamamıdır. */
+export const cityViewSize = { width: 1600, height: 1880 } as const
+
+/**
+ * Şehir kesitinin (`loadCityView`, native'de `cityViewSources`) o parmaktaki yeri, `pawShape`
+ * biriminde. Kesit dönmez; yalnızca parmağın biçimi eğiktir.
+ */
+export function cityViewBox(toe: Toe): { x: number; y: number; width: number; height: number } {
+  const height = toe.ry * 2.28
+  const width = (height * cityViewSize.width) / cityViewSize.height
+  return { x: toe.cx - width / 2, y: toe.cy - height / 2, width, height }
+}

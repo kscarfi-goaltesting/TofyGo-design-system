@@ -1,4 +1,4 @@
-import { circle, defineIcon, ellipse, path, stroke } from '../build/lib/recipe.ts';
+import { defineIcon, ellipse, path, stroke } from '../build/lib/recipe.ts';
 
 // Kaplumbağa: yavaş dinleme. Kabuk, gövde ve baş; kabuktaki iki çizgi 1,5 birimlik boşluktur.
 export default defineIcon({
@@ -11,12 +11,11 @@ export default defineIcon({
     {
       part: 'body',
       add: [
-        stroke([[5.4, 16.9], [16.7, 16.9], [19.3, 13]], { width: 2.6, radius: 2 }),
-        ellipse(19.2, 10.9, 2.75, 3.1),
-        stroke([[5.9, 17], [5.9, 19.1]], { width: 3.6 }),
-        stroke([[12.2, 17], [12.2, 19.1]], { width: 3.6 }),
+        stroke([[4.9, 16.9], [16.7, 16.9], [19.2, 13]], { width: 2.6, radius: 2 }),
+        ellipse(19.1, 10.6, 2.85, 2.6, -12),
+        stroke([[6.1, 17.4], [6.1, 19.1]], { width: 3.6 }),
+        stroke([[12.4, 17.4], [12.4, 19.1]], { width: 3.6 }),
       ],
-      cut: circle(19.2, 10.7, 0.8),
     },
   ],
 });

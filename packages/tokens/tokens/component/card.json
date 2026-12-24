@@ -18,6 +18,14 @@
       "$type": "dimension",
       "$value": "{space.sm}"
     },
+    "basis": {
+      "$type": "dimension",
+      "$value": {
+        "value": 280,
+        "unit": "px"
+      },
+      "$description": "Yan yana dizide kartın istediği genişlik. Yer dar gelirse küçülür"
+    },
     "$type": "color",
     "fill": {
       "$value": "{surface.default}"
@@ -34,6 +42,12 @@
     "border": {
       "$value": "{border.control}",
       "$description": "Yalnızca dokunulan kartta"
+    },
+    "disabled-fill": {
+      "$value": "{fill.disabled}"
+    },
+    "disabled-text": {
+      "$value": "{text.disabled}"
     }
   }
 }

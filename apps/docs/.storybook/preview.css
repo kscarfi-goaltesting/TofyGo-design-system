@@ -1,0 +1,17 @@
+html,
+body {
+  margin: 0;
+}
+
+/* Tuval görünümü: kök bütün pencereyi doldurur ki kap sorguları gerçek genişliği görsün. */
+.sb-show-main .tg-root {
+  min-block-size: 100dvh;
+}
+
+.story-frame {
+  padding: var(--tg-space-md);
+}
+
+.docs-story .story-frame {
+  padding: var(--tg-space-lg) var(--tg-space-md);
+}

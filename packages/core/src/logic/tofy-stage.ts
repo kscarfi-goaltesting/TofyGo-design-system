@@ -157,8 +157,12 @@ export function shouldTofyPlay(conditions: { isVisible: boolean; reducedMotion: 
   return conditions.isVisible && !conditions.reducedMotion && conditions.paused !== true;
 }
 
-/** Nefes sayacı: metin okunan ekranda Tofy bir turdan sonra durur. */
-export function useBreathLimit(loops: number | undefined): { stopped: boolean; loop(): void } {
-  const [count, setCount] = useState(0);
-  return { stopped: loops !== undefined && count >= loops, loop: () => setCount((done) => done + 1) };
+/** Nefes sayacı: metin okunan ekranda Tofy bir turdan sonra durur. `resetKey` değişince baştan sayar. */
+export function useBreathLimit(loops: number | undefined, resetKey?: string | number): { stopped: boolean; loop(): void } {
+  const [held, setHeld] = useState({ key: resetKey, count: 0 });
+  const count = held.key === resetKey ? held.count : 0;
+  return {
+    stopped: loops !== undefined && count >= loops,
+    loop: () => setHeld((last) => ({ key: resetKey, count: (last.key === resetKey ? last.count : 0) + 1 })),
+  };
 }

@@ -1,0 +1,57 @@
+import { useMessages, type AnswerOptionProps as CoreAnswerOptionProps } from '@tofygo/core';
+import { loadWord } from '@tofygo/art';
+import { CheckIcon, NotYetIcon } from '@tofygo/icons';
+import { cx } from '../internal/cx.ts';
+import { Mark } from '../internal/Mark.tsx';
+import { usePress } from '../internal/press.ts';
+import { SvgArt } from '../internal/SvgArt.tsx';
+import type { WebProps } from '../internal/web-props.ts';
+
+export interface AnswerOptionProps extends CoreAnswerOptionProps, WebProps<HTMLButtonElement> {
+  /** Grubun tek Tab durağı. `AnswerGroup` kendisi verir. */
+  tabIndex?: number | undefined;
+  onFocus?: (() => void) | undefined;
+}
+
+export function AnswerOption({ value, label, status = 'idle', onChoose, word, source, size = 'lg', layout = 'list', lang = 'en', tabIndex, onFocus, testID, className, id, ref }: AnswerOptionProps) {
+  const messages = useMessages();
+  const open = status === 'idle' && onChoose !== undefined;
+  const { props } = usePress({ onPress: () => onChoose?.(value), inactive: !open, sound: 'select', ref, id });
+  const found = status === 'correct' || status === 'revealed';
+  const missed = status === 'not-yet';
+  return (
+    <button
+      {...props}
+      type="button"
+      role="radio"
+      className={cx('tg-answer-option', 'tg-press', className)}
+      data-size={size}
+      data-layout={layout}
+      data-status={status}
+      data-inert={!open || undefined}
+      data-testid={testID}
+      aria-checked={found || status === 'selected'}
+      aria-disabled={!open || undefined}
+      tabIndex={tabIndex}
+      onFocus={onFocus}
+    >
+      <span className="tg-state" data-visible={(status !== 'idle' && status !== 'disabled') || undefined} />
+      {source !== undefined && <img className="tg-answer-option__art" src={String(source)} alt="" />}
+      {source === undefined && word && <SvgArt className="tg-answer-option__art" name={word} load={() => loadWord(word)} />}
+      <span className="tg-answer-option__label" lang={lang}>
+        {label}
+      </span>
+      <span className="tg-answer-option__result">
+        {status !== 'idle' && (
+          <span key={status} className="tg-answer-option__word">
+            {messages.AnswerOption[status]}
+          </span>
+        )}
+        <span className="tg-answer-option__marks">
+          <Mark icon={CheckIcon} visible={found} tone="correct" />
+          <Mark icon={NotYetIcon} visible={missed} tone="not-yet" turn />
+        </span>
+      </span>
+    </button>
+  );
+}

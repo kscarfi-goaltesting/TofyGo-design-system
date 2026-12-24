@@ -18,5 +18,7 @@ export interface TofyStageProps extends CommonProps {
   delay?: number | undefined;
   /** Duruşu anlatan bir cümle. Verilmezse hazır cümle okunur. Süsse boş dizgi verilir. */
   alt?: string | undefined;
+  /** Tofy'ye dokununca selam verir. Yalnızca soru ve şık olmayan ekranda. Ödülü ve sayacı yoktur. */
+  interactive?: boolean | undefined;
   onEnd?: ((motion: TofyMotion) => void) | undefined;
 }

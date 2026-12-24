@@ -687,6 +687,12 @@ importers:
       '@types/node':
         specifier: 'catalog:'
         version: 22.20.8
+      esbuild:
+        specifier: 'catalog:'
+        version: 0.28.2
+      playwright:
+        specifier: 'catalog:'
+        version: 1.66.1
       svgo:
         specifier: 'catalog:'
         version: 4.1.0

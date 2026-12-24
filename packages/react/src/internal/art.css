@@ -1,0 +1,13 @@
+.tg-art {
+  display: block;
+}
+
+.tg-art:where([data-ready]) {
+  animation: tg-fade var(--tg-motion-fade) both;
+}
+
+.tg-art > :where(svg) {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}

@@ -1,22 +1,11 @@
 import { defineConfig } from 'tsdown'
 
-/** Görsel ve font dosyaları paketin içinde `assets/` altında durur; koda gömülmez. */
-const asset = /(?:^|\/)assets\/(.+\.(?:webp|ttf))$/
-
+// `native/` klasörü derlenmez: Metro, görseli ancak düz `require('../assets/…')` satırından tanır.
 export default defineConfig({
-  entry: ['src/index.ts', 'src/native.ts', 'src/native-extra.ts'],
+  entry: ['src/index.ts', 'src/index.native.ts'],
   format: 'esm',
   platform: 'neutral',
   target: 'es2022',
   dts: true,
   clean: true,
-  plugins: [
-    {
-      name: 'tofygo-assets',
-      resolveId(id: string) {
-        const file = asset.exec(id)?.[1]
-        return file === undefined ? null : { id: `../assets/${file}`, external: true }
-      },
-    },
-  ],
 })

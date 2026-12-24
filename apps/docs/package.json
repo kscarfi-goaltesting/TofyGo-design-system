@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "storybook": "storybook dev -p 6006 --no-open --ci",
+    "storybook": "storybook dev -p 6006 --ci",
     "build": "storybook build -o storybook-static --quiet",
     "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.native.json"
   },

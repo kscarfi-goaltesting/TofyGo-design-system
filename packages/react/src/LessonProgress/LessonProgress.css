@@ -1,0 +1,70 @@
+/* Çubuk "Next" ile ilerler, cevap anında kıpırdamaz. Geçilen her soru bir çentik bırakır; doğru ve henüz değil aynıdır. */
+.tg-lesson-progress {
+  display: flex;
+  gap: var(--tg-space-sm);
+  align-items: center;
+  min-inline-size: 0;
+}
+
+.tg-lesson-progress__track {
+  position: relative;
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  block-size: var(--tg-progress-height-lg);
+  overflow: hidden;
+  border-radius: var(--tg-progress-radius);
+  background-color: var(--tg-progress-empty);
+}
+
+.tg-lesson-progress__fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-color: var(--tg-progress-full);
+  transform: translateX(calc((var(--_ratio) - 1) * 100%));
+  transition: transform var(--tg-motion-progress);
+}
+
+.tg-lesson-progress__notch {
+  position: absolute;
+  inset-block-start: calc(50% - var(--tg-progress-notch-height) / 2);
+  inset-inline-start: calc(var(--_at) * 100% - var(--tg-progress-notch-width) / 2);
+  inline-size: var(--tg-progress-notch-width);
+  block-size: var(--tg-progress-notch-height);
+  border-radius: var(--tg-progress-radius);
+  background-color: var(--tg-progress-notch-color);
+  opacity: 0;
+}
+
+.tg-lesson-progress__notch:where([data-visible]) {
+  opacity: 1;
+  transition: opacity var(--tg-motion-notch);
+}
+
+.tg-lesson-progress__count {
+  display: grid;
+  flex: none;
+  color: var(--tg-text-default);
+  font: var(--tg-type-helper-strong);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.tg-lesson-progress__count > * {
+  grid-area: 1 / 1;
+}
+
+.tg-lesson-progress__space {
+  visibility: hidden;
+}
+
+@media (forced-colors: active) {
+  .tg-lesson-progress__track {
+    border: var(--tg-line-width-control) solid CanvasText;
+  }
+
+  .tg-lesson-progress__fill {
+    forced-color-adjust: none;
+    background-color: Highlight;
+  }
+}

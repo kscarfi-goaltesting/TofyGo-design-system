@@ -27,12 +27,32 @@
       "$type": "dimension",
       "$value": "{radius.full}"
     },
+    "notch": {
+      "$type": "dimension",
+      "width": {
+        "$value": {
+          "value": 2,
+          "unit": "px"
+        }
+      },
+      "height": {
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        }
+      },
+      "$description": "Geçilen sorunun çubukta bıraktığı çentik"
+    },
     "$type": "color",
     "full": {
       "$value": "{fill.progress.full}"
     },
     "empty": {
       "$value": "{fill.progress.empty}"
+    },
+    "notch-color": {
+      "$value": "{fill.primary.pressed}",
+      "$description": "Dolu çubuğun bir ton koyusu. Süstür, bilgiyi sayı taşır"
     }
   }
 }

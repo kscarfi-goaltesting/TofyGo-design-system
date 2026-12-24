@@ -3,7 +3,7 @@
  *
  *   pnpm --filter @tofygo/art generate
  *
- * Marka deposu yalnızca okunur. Yazdıkları: `assets/`, `src/data/`, `sources.json`.
+ * Marka deposu yalnızca okunur. Yazdıkları: `assets/`, `native/`, `src/data/`, `sources.json`.
  */
 import { createHash } from 'node:crypto'
 import { mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
@@ -11,10 +11,13 @@ import { dirname, join } from 'node:path'
 import { gzipSync } from 'node:zlib'
 import {
   assertBrandCommit,
+  boxFor,
   brandRepository,
   drawings,
   iconFiles,
+  nativeBoxFor,
   packageRoot,
+  pawSource,
   pictures,
   readKit,
   type Drawing,
@@ -24,7 +27,14 @@ import {
 import { compareDrawings, fileUri, openBrowser, sizeOf, svgUri, toFlatWebp, toWebp } from './browser.ts'
 import { buildFont, fontCss, fontFaces } from './fonts.ts'
 import { appearanceLimits } from './limits.ts'
-import { extraGroups, nativeGroups, nativeModule, nativeTypes, type NativeSource } from './native-module.ts'
+import {
+  extraGroups,
+  metroModule,
+  nativeGroups,
+  nativeTypes,
+  webModule,
+  type NativeFile,
+} from './native-module.ts'
 import { aspectRatio, prepareSvg, referenceSvg } from './svg.ts'
 
 interface Entry {
@@ -35,12 +45,12 @@ interface Entry {
   bytes: number
   gzip?: number
   work: string
-  difference?: { width: number; changed: number; lost: number; mean: number }
+  difference?: { width: number; height: number; changed: number; lost: number; mean: number }
 }
 
 const generatedNote = '// build/generate.ts yazar, elle değiştirme.\n'
 const entries: Entry[] = []
-const natives: NativeSource[] = []
+const natives: NativeFile[] = []
 const sha256 = (bytes: Uint8Array | string): string => createHash('sha256').update(bytes).digest('hex')
 
 function save(path: string, content: Uint8Array | string): void {
@@ -70,7 +80,7 @@ const dataModule = (type: 'SvgText' | 'ImageUrl', value: string): string => {
 }
 
 const commit = assertBrandCommit()
-for (const folder of ['assets', 'src/data']) rmSync(join(packageRoot, folder), { recursive: true, force: true })
+for (const folder of ['assets', 'native', 'src/data']) rmSync(join(packageRoot, folder), { recursive: true, force: true })
 
 const { browser, page } = await openBrowser()
 const prepared = new Map<Drawing, string>()
@@ -83,8 +93,8 @@ for (const drawing of drawings) {
   const ratio = aspectRatio(reference)
   if (Math.abs(ratio - aspectRatio(svg)) > 1e-6) throw new Error(`${drawing.family}/${drawing.name}: oran değişti.`)
 
-  const width = drawing.compareWidth
-  const difference = await compareDrawings(page, svgUri(reference), svgUri(svg), width, Math.round(width / ratio))
+  const box = boxFor(ratio, drawing.compareSize)
+  const difference = await compareDrawings(page, svgUri(reference), svgUri(svg), box.width, box.height)
   const limit = appearanceLimits[drawing.family]
   if (difference.lost > limit.lost || difference.mean > limit.mean) {
     throw new Error(`${drawing.family}/${drawing.name}: özgünden fazla uzak (${JSON.stringify(difference)}).`)
@@ -94,7 +104,7 @@ for (const drawing of drawings) {
   const work = drawing.simplify === undefined ? 'minified' : `simplified: ${segmentsBefore} → ${segmentsAfter} segments`
   record(`assets/${drawing.family}/${drawing.name}.svg`, svg, drawing.source, work, {
     difference: {
-      width,
+      ...box,
       changed: Number(difference.changed.toFixed(6)),
       lost: Number(difference.lost.toFixed(6)),
       mean: Number(difference.mean.toFixed(3)),
@@ -105,12 +115,12 @@ for (const drawing of drawings) {
     save(`src/data/${drawing.family}/${drawing.name}.ts`, dataModule('SvgText', svg))
   }
 
-  if (drawing.nativeWidth !== undefined) {
-    const height = Math.round(drawing.nativeWidth / ratio)
-    const webp = await toFlatWebp(page, svgUri(reference), drawing.nativeWidth, height)
-    const file = `assets/native/${drawing.family}/${drawing.name}@3x.webp`
-    record(file, webp, drawing.source, `drawn at ${drawing.nativeWidth} × ${height}, 256 colours, lossless WebP`)
-    natives.push({ family: drawing.family, name: drawing.name, file })
+  if (drawing.nativeSize !== undefined) {
+    const { width, height } = nativeBoxFor(ratio, drawing.nativeSize)
+    const webp = await toFlatWebp(page, svgUri(reference), width, height)
+    const file = `assets/native/${drawing.family}/${drawing.name}.webp`
+    record(file, webp, drawing.source, `drawn at ${width} × ${height}, 256 colours, lossless WebP`)
+    natives.push({ family: drawing.family, name: drawing.name, file, size: { width, height } })
   }
 }
 
@@ -130,7 +140,12 @@ for (const picture of pictures) {
   const work = flat ? '256 colours, lossless WebP' : 'WebP, quality 86'
   record(file, webp, picture.source, `resized to ${picture.width} × ${picture.height}, ${work}`)
   save(`src/data/${picture.family}/${picture.name}.ts`, dataModule('ImageUrl', fileUri(webp, 'image/webp')))
-  natives.push({ family: picture.family, name: picture.name, file })
+  natives.push({
+    family: picture.family,
+    name: picture.name,
+    file,
+    size: { width: picture.width, height: picture.height },
+  })
 }
 await browser.close()
 
@@ -142,7 +157,10 @@ save('src/data/files.ts', filesModule())
 // 4. Uygulama ve site simgeleri: olduğu gibi.
 for (const { file, source } of iconFiles) record(`assets/app-icon/${file}`, readKit(source), source, 'copied')
 
-// 5. Fontlar.
+// 5. Pati izi. Sayıları `src/paw.ts` içine elle yazıldı; test onu bu dosyayla karşılaştırır.
+record('assets/paw/paw.svg', readKit(pawSource), pawSource, 'copied; src/paw.ts holds the same geometry')
+
+// 6. Fontlar.
 const fonts = await Promise.all(fontFaces.map(buildFont))
 for (const font of fonts) {
   record(`assets/font/${font.face.file}.woff2`, font.base, font.face.source, 'subset: English, Turkish, Western Europe')
@@ -152,10 +170,11 @@ for (const font of fonts) {
 }
 save('assets/font/fonts.css', fontCss(fonts))
 
-// 6. Native kaynak modülü ve liste.
-for (const [file, groups] of [['native', nativeGroups], ['native-extra', extraGroups]] as const) {
-  save(`src/data/${file}.js`, generatedNote + nativeModule(natives, groups))
-  save(`src/data/${file}.d.ts`, generatedNote + nativeTypes(natives, groups))
+// 7. Native modülleri ve liste.
+for (const [name, groups] of [['index', nativeGroups], ['extra', extraGroups]] as const) {
+  save(`native/${name}.js`, `/* eslint-disable */\n${generatedNote}${metroModule(natives, groups)}`)
+  save(`native/${name === 'index' ? 'web' : `${name}.web`}.js`, generatedNote + webModule(natives, groups))
+  save(`native/${name}.d.ts`, generatedNote + nativeTypes(natives, groups))
 }
 save(
   'sources.json',

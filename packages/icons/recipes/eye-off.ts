@@ -5,7 +5,7 @@ const width = rule.line;
 const lash = (deg: number, to: number) => {
   const a = (deg * Math.PI) / 180;
   const at = (r: number): [number, number] => [12 + r * Math.cos(a), 2 + r * Math.sin(a)];
-  return stroke([at(10), at(to)], { width });
+  return stroke([at(10.5), at(to)], { width });
 };
 
 export default defineIcon({

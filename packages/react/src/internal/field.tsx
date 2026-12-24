@@ -1,0 +1,100 @@
+import { useId, type ReactNode } from 'react';
+import { useMessages, type ControlSize, type FieldProps } from '@tofygo/core';
+import { CheckCircleIcon, NotYetIcon } from '@tofygo/icons';
+import { Icon } from '../Icon/Icon.tsx';
+import { useTofy } from '../TofyProvider/context.ts';
+import { cx } from './cx.ts';
+
+type FieldText = Pick<FieldProps, 'label' | 'hideLabel' | 'description' | 'message' | 'status' | 'optional'>;
+
+/**
+ * Alanın kimlikleri ve ekran okuyucuya söyledikleri. `aria` kutudaki girişe ya da gruba verilir.
+ * `aria-invalid` yalnızca yetişkinde: okuyucu onu "geçersiz" diye söyler, çocuğa öyle denmez; sonucu mesajın kendisi anlatır.
+ */
+export function useField(props: FieldText & { id?: string | undefined }, also: { suffix?: boolean; extra?: boolean } = {}) {
+  const auto = useId();
+  const { audience } = useTofy();
+  const id = props.id ?? auto;
+  const ids = { control: id, label: `${id}-label`, description: `${id}-description`, suffix: `${id}-suffix`, message: `${id}-message`, extra: `${id}-extra` };
+  const describedBy = [props.description && ids.description, also.suffix && ids.suffix, props.message && ids.message, also.extra && ids.extra].filter(Boolean).join(' ');
+  return {
+    ids,
+    aria: {
+      'aria-describedby': describedBy || undefined,
+      'aria-invalid': (props.status === 'not-yet' && audience === 'adult') || undefined,
+    },
+  };
+}
+
+export interface FieldShellProps extends FieldText {
+  ids: ReturnType<typeof useField>['ids'];
+  /** Birden çok girişi olan alan: etiket `label` değil, grubun adıdır. */
+  group?: boolean | undefined;
+  /** Mesajın sağında duran kısa yazı. Örnek: kalan karakter. */
+  aside?: ReactNode;
+  className?: string | undefined;
+  children: ReactNode;
+}
+
+/** Bütün alanların ortak iskeleti: etiket, açıklama, kutu, sonuç cümlesi. */
+export function FieldShell({ ids, group, label, hideLabel, description, message, status = 'default', optional, aside, className, children }: FieldShellProps) {
+  const messages = useMessages();
+  const Label = group ? 'span' : 'label';
+  return (
+    <div className={cx('tg-field', className)}>
+      <Label id={ids.label} htmlFor={group ? undefined : ids.control} className={hideLabel ? 'tg-hidden' : 'tg-field__label'}>
+        {label}
+        {optional && <span className="tg-field__optional"> {messages.common.optional}</span>}
+      </Label>
+      {description && (
+        <span id={ids.description} className="tg-field__description">
+          {description}
+        </span>
+      )}
+      {children}
+      <span className="tg-field__foot">
+        {/* Boşken de sayfada durur; sonra gelen cümle ancak böyle duyurulur. */}
+        <span id={ids.message} className="tg-field__message" aria-live="polite">
+          {message && status === 'correct' && <Icon icon={CheckCircleIcon} tone="correct" />}
+          {message && status === 'not-yet' && <Icon icon={NotYetIcon} tone="not-yet" />}
+          {message}
+        </span>
+        {aside}
+      </span>
+    </div>
+  );
+}
+
+export interface FieldBoxProps {
+  size?: ControlSize | undefined;
+  status?: FieldProps['status'];
+  disabled?: boolean | undefined;
+  readOnly?: boolean | undefined;
+  /** Birden çok satır: kutu yazıyla uzar. */
+  multiline?: boolean | undefined;
+  className?: string | undefined;
+  children: ReactNode;
+}
+
+/** Girişin kutusu. İkona, birime ya da boşluğa basınca da yazı alanı odaklanır. */
+export function FieldBox({ size = 'md', status = 'default', disabled, readOnly, multiline, className, children }: FieldBoxProps) {
+  return (
+    <span
+      className={cx('tg-field__box', className)}
+      data-size={size}
+      data-status={status}
+      data-disabled={disabled || undefined}
+      data-readonly={readOnly || undefined}
+      data-multiline={multiline || undefined}
+      onMouseDown={(event) => {
+        if (event.target instanceof Element && event.target.closest('input, textarea, button, a, [role="button"]')) return;
+        const control = event.currentTarget.querySelector<HTMLElement>('.tg-field__control');
+        if (!control) return;
+        event.preventDefault();
+        control.focus();
+      }}
+    >
+      {children}
+    </span>
+  );
+}

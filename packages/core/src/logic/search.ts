@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef } from 'react';
 import { systemClock, type Clock } from './clock.ts';
 import { toLower } from './locale.ts';
 import { timing } from './timing.ts';
@@ -86,7 +86,7 @@ export function typeaheadTarget(labels: readonly string[], query: string, curren
 /** Listede yazarak seçme. Dönen işlev harfi alır, uyan sırayı verir. */
 export function useTypeahead(options: { labels: readonly string[]; isDisabled?: ((index: number) => boolean) | undefined; clock?: Clock | undefined }) {
   const { labels, isDisabled, clock = systemClock } = options;
-  const [typed] = useState(() => ({ current: { query: '', at: Number.NEGATIVE_INFINITY } as TypeaheadState }));
+  const typed = useRef<TypeaheadState>({ query: '', at: Number.NEGATIVE_INFINITY });
   return (letter: string, current: number): number => {
     typed.current = typeLetter(typed.current, letter, clock.now());
     return typeaheadTarget(labels, typed.current.query, current, isDisabled);

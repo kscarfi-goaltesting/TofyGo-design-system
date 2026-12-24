@@ -1,0 +1,36 @@
+import { controlSizes } from '@tofygo/core';
+import { MailIcon, SearchIcon } from '@tofygo/icons';
+import { Stack, TextField } from '@tofygo/ui';
+import type { Meta, StoryObj } from '../../story.ts';
+
+const meta = {
+  id: 'text-field',
+  title: 'Bileşenler/Form/TextField',
+  component: TextField,
+  args: { label: 'Email', description: 'We send one report a week.', placeholder: 'name@example.com', kind: 'email', icon: MailIcon },
+  parameters: { audience: 'adult' },
+} satisfies Meta<typeof TextField>;
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Default: Story = {};
+export const NotYet: Story = { args: { status: 'not-yet', message: 'Add the part after the @ sign.', defaultValue: 'name@' } };
+export const Correct: Story = { args: { status: 'correct', message: 'This address works.', defaultValue: 'name@example.com' } };
+export const WithLimit: Story = { args: { label: 'Class name', kind: 'text', icon: undefined, description: undefined, placeholder: undefined, maxLength: 24, defaultValue: 'Blue Whales' } };
+export const ReadOnly: Story = { args: { readOnly: true, defaultValue: 'name@example.com' } };
+export const Disabled: Story = { args: { disabled: true, defaultValue: 'name@example.com' } };
+
+export const Overview: Story = {
+  render: () => (
+    <Stack gap="md">
+      {controlSizes.map((size) => (
+        <TextField key={size} size={size} label={`Size ${size}`} placeholder="Example" icon={size === 'md' ? SearchIcon : undefined} suffix={size === 'lg' ? 'words' : undefined} />
+      ))}
+      <TextField label="Not yet" status="not-yet" message="Add the part after the @ sign." defaultValue="name@" />
+      <TextField label="Correct" status="correct" message="This address works." defaultValue="name@example.com" />
+      <TextField label="With a limit" optional maxLength={24} defaultValue="Blue Whales" description="Everyone in the class sees it." />
+      <TextField label="Read only" readOnly defaultValue="name@example.com" />
+      <TextField label="Disabled" disabled defaultValue="name@example.com" />
+    </Stack>
+  ),
+};

@@ -6,7 +6,8 @@ declare module 'subset-font' {
     readonly keepFeatures?: readonly string[]
     /** Dosyada kalacak ad kayıtları: telif, lisans. */
     readonly preserveNameIds?: readonly number[]
-    readonly noHinting?: boolean
+    /** Harf ayıklamadan yalnızca biçim değiştirir; metin boş verilir. */
+    readonly keepAllGlyphs?: boolean
   }
   export default function subsetFont(font: Uint8Array, text: string, options?: SubsetOptions): Promise<Buffer>
 }

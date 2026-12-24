@@ -31,11 +31,11 @@ export const teachingPictures: Readonly<Record<TeachingName, TeachingPicture>> =
     altTr: 'Peronda beş kişi var, arkada yeşil bir tren duruyor.',
   },
   telescope: {
-    alt: 'It is night. A boy is at a telescope with his grandfather.',
+    alt: 'It is night. A boy is at a telescope. His grandfather is with him.',
     altTr: 'Gece bir terasta çocuk teleskobun başında, dedesi yanında.',
   },
   'lake-van-1': {
-    alt: 'A mountain and a river in a green valley.',
+    alt: 'A green valley. A mountain and a river.',
     altTr: 'Yeşil bir vadide bir dağ ve bir nehir.',
     caption: 'Long ago, a river flowed past a volcano.',
     captionTr: 'Çok eskiden bir yanardağın yanından bir nehir akıyordu.',

@@ -139,11 +139,14 @@ export function monthNames(locale: Locale, style: 'long' | 'short' = 'long'): st
   return Array.from({ length: 12 }, (_, index) => format(locale, { month: style }).format(Date.UTC(2026, index, 1)));
 }
 
-/** Elle yazılan tarihi okur. Türkçede gün önce, İngilizcede ay önce. Okunamazsa `null`. */
+/**
+ * Elle yazılan tarihi okur. Türkçede gün önce, İngilizcede ay önce. Okunamazsa `null`.
+ * Rakam klavyesinde ayraç bulunmayabilir; "23122026" da okunur.
+ */
 export function parseTypedDay(text: string, locale: Locale): DayString | null {
   const trimmed = text.trim();
   if (isDay(trimmed)) return trimmed;
-  const parts = trimmed.split(/[./\-\s]+/);
+  const parts = trimmed.replace(/^(\d{2})(\d{2})(\d{4})$/, '$1.$2.$3').split(/[./\-\s]+/);
   if (parts.length !== 3 || parts.some((part) => !/^\d+$/.test(part))) return null;
   const [first = 0, second = 0, year = 0] = parts.map(Number);
   if (String(parts[2]).length !== 4) return null;

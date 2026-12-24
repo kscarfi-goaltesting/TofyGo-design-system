@@ -1,10 +1,13 @@
+/* Yüzey bir kaptır: içindeki başlık ve düzen yüzeyin genişliğine bakar. */
 .tg-surface {
   position: relative;
   isolation: isolate;
-  overflow: hidden;
-  background-color: var(--_surface);
-  border-radius: var(--_radius);
+  display: flex;
+  flex-direction: column;
   container: tg / inline-size;
+  contain-intrinsic-inline-size: var(--tg-size-content-narrow);
+  border-radius: var(--_radius);
+  background-color: var(--_surface);
   --_radius: 0px;
   --_padding: 0px;
 }
@@ -22,54 +25,70 @@
 }
 
 .tg-surface:where([data-fill]) {
+  flex: 1 0 auto;
   min-block-size: 100%;
 }
 
 .tg-surface__content {
-  position: relative;
-  z-index: 1;
+  flex: 1 0 auto;
+  min-inline-size: 0;
   padding: var(--_padding);
 }
 
-/* Dev pati izi: kısa kenarın 1,2 katı, köşeden taşar, metnin altına gelmez. */
+/* Yoğun zeminde ikinci yazı tonu ve ince kenar okunmaz: ikisi de ana metnin rengine geçer. */
+.tg-surface__content:where([data-solid]) {
+  --tg-text-soft: var(--tg-text-default);
+  --tg-text-link: var(--tg-text-default);
+  --tg-icon-soft: var(--tg-text-default);
+  --tg-icon-primary: var(--tg-text-default);
+  --tg-border-control: var(--tg-text-default);
+}
+
+/* Dolu yüzeyde içerik bütün yüksekliği kullanır: ana buton altta kalabilir. */
+.tg-surface:where([data-fill]) .tg-surface__content {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Dev pati izi: kısa kenarın 1,2 katı. Köşeden taşar; en az iki parmak ve yastığın yarısı görünür. */
 .tg-surface__paw {
   position: absolute;
-  z-index: 0;
+  z-index: -1;
   inset: 0;
   overflow: hidden;
   container-type: size;
+  border-radius: var(--_radius);
   pointer-events: none;
+  --_empty: var(--_paw);
 }
 
-.tg-surface__paw svg {
+.tg-surface__paw :where(.tg-paw) {
   position: absolute;
   inline-size: 120cqmin;
-  block-size: auto;
+}
+
+.tg-surface__paw:where([data-corner='top-left']) .tg-paw {
+  inset-block-start: -22cqmin;
+  inset-inline-start: -34cqmin;
   transform: rotate(calc(var(--tg-tilt-paw) * 1deg));
 }
 
-.tg-surface__paw:where([data-corner='top-left']) svg {
-  inset-block-start: -30cqmin;
-  inset-inline-start: -30cqmin;
+.tg-surface__paw:where([data-corner='top-right']) .tg-paw {
+  inset-block-start: -22cqmin;
+  inset-inline-end: -34cqmin;
+  transform: rotate(calc(var(--tg-tilt-paw) * -1deg));
 }
 
-.tg-surface__paw:where([data-corner='top-right']) svg {
-  inset-block-start: -30cqmin;
-  inset-inline-end: -30cqmin;
+.tg-surface__paw:where([data-corner='bottom-left']) .tg-paw {
+  inset-block-end: -28cqmin;
+  inset-inline-start: -34cqmin;
+  transform: rotate(calc(var(--tg-tilt-paw) * 1deg));
 }
 
-.tg-surface__paw:where([data-corner='bottom-left']) svg {
-  inset-block-end: -30cqmin;
-  inset-inline-start: -30cqmin;
-}
-
-.tg-surface__paw:where([data-corner='bottom-right']) svg {
-  inset-block-end: -30cqmin;
-  inset-inline-end: -30cqmin;
-}
-
-.tg-surface__paw :where(.tg-paw__pad, .tg-paw__toe) {
-  fill: var(--_paw);
+.tg-surface__paw:where([data-corner='bottom-right']) .tg-paw {
+  inset-block-end: -28cqmin;
+  inset-inline-end: -34cqmin;
+  transform: rotate(calc(var(--tg-tilt-paw) * -1deg));
 }
 
 .tg-surface:where([data-tone='morning']) {

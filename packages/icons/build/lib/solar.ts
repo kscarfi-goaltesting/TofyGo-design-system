@@ -1,5 +1,6 @@
 // Solar'ın bütün Bold ikonları: arama ve benzerlik için. Paketin kendisi bunlara bağlı değildir.
 import { createRequire } from 'node:module';
+import { optimize } from 'svgo';
 import { flatten, parsePath } from './path.ts';
 import { rasterize, type Mask } from './raster.ts';
 
@@ -14,6 +15,21 @@ export function solarSet(): IconifySet['icons'] {
 
 export const solarSvg = (body: string): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">${body}</svg>`;
+
+/** Pakete alınacak hâl: yalnızca yollar, iki ondalık basamak, tek renk. */
+export function solarSource(body: string): string {
+  const { data } = optimize(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">${body}</svg>`, {
+    multipass: true,
+    plugins: [{ name: 'convertPathData', params: { floatPrecision: 2 } }, 'removeUselessStrokeAndFill', 'collapseGroups'],
+  });
+  return `${data.replaceAll(' clip-rule="evenodd"', '')}\n`;
+}
+
+/** Adında verilen kelimelerden biri geçen Bold ikonlar. */
+export const searchSolar = (words: readonly string[]): string[] =>
+  Object.keys(solarSet())
+    .filter((id) => id.endsWith('-bold') && words.some((w) => id.split('-').includes(w)))
+    .map((id) => id.replace(/-bold$/, ''));
 
 const CELLS = 24;
 

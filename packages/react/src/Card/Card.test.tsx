@@ -1,0 +1,51 @@
+import { userEvent } from 'vitest/browser';
+import { describe, expect, it, vi } from 'vitest';
+import { expectNoAxeProblems, render } from '../../test/render.tsx';
+import { Button } from '../Button/Button.tsx';
+import { Heading } from '../Heading/Heading.tsx';
+import { Card } from './Card.tsx';
+
+describe('Card', () => {
+  it('basılmayan kart kontrol değildir', async () => {
+    const { container } = await render(<Card>Flashcards</Card>);
+    expect(container.querySelector('button')).toBeNull();
+  });
+
+  it('basılan kartın adı içeriğidir, bütün yüzeyi basılır', async () => {
+    const onPress = vi.fn();
+    const { container, getByRole } = await render(
+      <Card onPress={onPress}>
+        <Heading level={3}>Flashcards</Heading>
+      </Card>,
+    );
+    await expect.element(getByRole('button', { name: 'Flashcards' })).toBeVisible();
+    const box = container.querySelector('.tg-card')!.getBoundingClientRect();
+    const button = getByRole('button').element().getBoundingClientRect();
+    expect(button.width).toBeGreaterThanOrEqual(box.width - 6);
+    expect(button.height).toBeGreaterThanOrEqual(box.height - 6);
+    await userEvent.tab();
+    await userEvent.keyboard('{Enter}');
+    expect(onPress).toHaveBeenCalledOnce();
+  });
+
+  it('seçilebilen kart durumunu söyler', async () => {
+    const { container, getByRole, update } = await render(<Card selected={false} onPress={() => {}}>Memory Game</Card>);
+    await expect.element(getByRole('button')).toHaveAttribute('aria-pressed', 'false');
+    await update(<Card selected onPress={() => {}}>Memory Game</Card>);
+    await expect.element(getByRole('button')).toHaveAttribute('aria-pressed', 'true');
+    await expectNoAxeProblems(container);
+  });
+
+  it('içindeki buton kartla karışmaz', async () => {
+    const onCard = vi.fn();
+    const onButton = vi.fn();
+    const { getByRole } = await render(
+      <Card>
+        <Button onPress={onButton}>Play</Button>
+      </Card>,
+    );
+    await getByRole('button', { name: 'Play' }).click();
+    expect(onButton).toHaveBeenCalledOnce();
+    expect(onCard).not.toHaveBeenCalled();
+  });
+});

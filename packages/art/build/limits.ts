@@ -5,7 +5,7 @@
 import type { Family } from './brand.ts'
 
 /**
- * Karşılaştırma `Drawing.compareWidth` genişliğinde yapılır.
+ * Karşılaştırmada çizimin en uzun kenarı `Drawing.compareSize` pikseldir.
  * - `lost`: rengi bir piksel çevrede bulunamayan pikseller. Kayan kenar ya da silinen ayrıntı demektir.
  * - `mean`: kanal başına ortalama fark, 0-255.
  */

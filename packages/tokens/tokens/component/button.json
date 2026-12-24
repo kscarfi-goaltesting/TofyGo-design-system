@@ -103,11 +103,40 @@
     },
     "padding-block": {
       "$type": "dimension",
-      "$value": {
-        "value": 4,
-        "unit": "px"
+      "$description": "Yazı iki satıra inince üstte ve altta kalan boşluk",
+      "$extensions": {
+        "com.tofygo.default-size": true
       },
-      "$description": "Yazı iki satıra inince üstte ve altta kalan boşluk"
+      "xs": {
+        "$value": {
+          "value": 4,
+          "unit": "px"
+        }
+      },
+      "sm": {
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        }
+      },
+      "md": {
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        }
+      },
+      "lg": {
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        }
+      },
+      "xl": {
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        }
+      }
     },
     "gap": {
       "$type": "dimension",

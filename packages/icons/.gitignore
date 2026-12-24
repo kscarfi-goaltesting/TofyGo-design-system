@@ -1,0 +1,6 @@
+# Denetim görüntüleri istenince üretilir. Depoda yalnızca örnekler ve toplu sayfalar durur.
+sheets/*
+!sheets/ikonlar-acik.png
+!sheets/ikonlar-koyu.png
+!sheets/paw-trail.png
+!sheets/passport-stamp.png

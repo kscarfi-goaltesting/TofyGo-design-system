@@ -15,6 +15,8 @@ export interface JourneyMapProps extends CommonProps {
   stops: readonly JourneyMapStop[];
   /** Çocuğun bulunduğu durak. Değişince Tofy oraya yürür. */
   current: string;
+  /** Gidilen en uzak durak. Çocuk eski bir şehre dönmüşken verilir; sonraki şehirler gezilmiş kalır. */
+  reached?: string | undefined;
   /** Gidilmiş ya da bulunulan durağa dokununca. Kilit simgesi yoktur. */
   onPressStop?: ((id: string) => void) | undefined;
   onArrive?: ((id: string) => void) | undefined;

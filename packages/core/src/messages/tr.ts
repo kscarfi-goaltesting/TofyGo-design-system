@@ -326,7 +326,7 @@ export const trMessages: Messages = {
     ahead: (city) => `${city}, yolun devamında`,
     arrived: (city) => `Şimdi buradasın: ${city}.`,
   },
-  CityWindow: { times: (city) => `${city}: sabah, öğle, öğleden sonra ve akşam.` },
+  CityWindow: { view: (city) => `${city}, sabahtan akşama.` },
   VisitedDays: {
     total: (count) => (count <= 0 ? 'İlk güne hazırız.' : `Yolda ${num(count)} gün`),
     week: 'Bu hafta',
@@ -356,6 +356,7 @@ export const trMessages: Messages = {
     walk: 'Tofy yürüyor.',
     'pass-by': 'Tofy iz bırakarak yürüyüp geçiyor.',
     rest: 'Tofy oturmuş, gözleri kapalı dinleniyor.',
+    greet: 'Tofy’ye selam ver',
   },
   SpeechBubble: { says: 'Tofy diyor ki:' },
   Celebration: { action: 'Devam et', ink: (count) => `${num(count)} mürekkep damlası daha` },

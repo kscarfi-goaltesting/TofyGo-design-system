@@ -1,6 +1,6 @@
 import type { WordName } from '@tofygo/art';
 import type { AnswerFlowOptionStatus } from '../logic/answer-flow.ts';
-import type { CommonProps, ImageSource } from './shared.ts';
+import type { CommonProps, ContentLanguage, ImageSource } from './shared.ts';
 
 export const answerOptionSizes = ['lg', 'xl'] as const;
 export type AnswerOptionSize = (typeof answerOptionSizes)[number];
@@ -20,4 +20,8 @@ export interface AnswerOptionProps extends CommonProps {
   /** Uygulamanın görseli. */
   source?: ImageSource | undefined;
   size?: AnswerOptionSize | undefined;
+  /** `grid` içinde çizim üstte, yazı altta durur. `AnswerGroup` kendisi verir. */
+  layout?: 'list' | 'grid' | undefined;
+  /** Şıkkın dili. Verilmezse `en`: öğretilen dil. */
+  lang?: ContentLanguage | undefined;
 }

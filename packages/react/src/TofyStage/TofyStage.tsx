@@ -1,100 +1,119 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useEffectEvent, useRef, useState, type RefObject } from 'react';
 import { loadTofyMotion, loadTofyStill, tofyMotions } from '@tofygo/motion';
-import { useBreathLimit, useLocale, useTofyStage, type TofyStageProps as CoreTofyStageProps } from '@tofygo/core';
-import { useEffects, useTofy } from '../TofyProvider/context.ts';
+import { shouldTofyPlay, timing, useMessages, useTofyStage, type TofyMotion, type TofyStageProps as CoreTofyStageProps } from '@tofygo/core';
+import { useEffects } from '../TofyProvider/context.ts';
 import { cx } from '../internal/cx.ts';
+import { useInterrupt } from '../internal/interrupt.ts';
 import { playLottie } from '../internal/lottie-player.ts';
 import { useReducedMotion } from '../internal/reduced-motion.ts';
+import { SvgArt } from '../internal/SvgArt.tsx';
+import { useMergedRef } from '../internal/refs.ts';
 import type { WebProps } from '../internal/web-props.ts';
 
-export interface TofyStageProps extends CoreTofyStageProps, WebProps {}
+export interface TofyStageProps extends CoreTofyStageProps, WebProps<HTMLDivElement> {}
 
-/** Görünen kabı izler; sekmesi arka planda ya da ekran dışındaysa Tofy durur. */
-function useVisible(element: React.RefObject<HTMLElement | null>): boolean {
+/** Sakin döngüler bir tur atıp durur: kendiliğinden başlayan hareket beş saniyeyi geçmez (WCAG 2.2.2). */
+const calm: readonly TofyMotion[] = ['breathe', 'think', 'rest'];
+
+/** Ekran dışındaki ve arka sekmedeki Tofy durur. */
+function useVisible(target: RefObject<HTMLElement | null>): boolean {
   const [visible, setVisible] = useState(true);
   useEffect(() => {
-    const target = element.current;
-    if (!target || typeof IntersectionObserver === 'undefined') return;
-    const observer = new IntersectionObserver(([entry]) => setVisible(Boolean(entry?.isIntersecting)), { threshold: 0.1 });
-    observer.observe(target);
-    return () => observer.disconnect();
-  }, [element]);
+    if (!target.current) return;
+    let onScreen = true;
+    const update = () => setVisible(onScreen && document.visibilityState === 'visible');
+    const observer = new IntersectionObserver((entries) => {
+      onScreen = entries.at(-1)?.isIntersecting ?? true;
+      update();
+    });
+    observer.observe(target.current);
+    document.addEventListener('visibilitychange', update);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener('visibilitychange', update);
+    };
+  }, [target]);
   return visible;
 }
 
-export function TofyStage({ motion, size = 'md', playKey, paused = false, delay = 0, alt, onEnd, testID, className, id, ref }: TofyStageProps) {
-  const holder = useRef<HTMLDivElement>(null);
-  const still = useRef<HTMLDivElement>(null);
-  const lottieBox = useRef<HTMLDivElement>(null);
-  const reduced = useReducedMotion();
-  const visible = useVisible(holder);
-  const { locale } = useLocale();
+export function TofyStage({ motion, size = 'md', playKey, paused, delay = 0, alt, interactive, onEnd, testID, className, id, ref }: TofyStageProps) {
+  const messages = useMessages();
   const effects = useEffects();
-  const { motion: motionMode } = useTofy();
+  const reducedMotion = useReducedMotion();
+  const holder = useRef<HTMLDivElement>(null);
+  const box = useRef<HTMLDivElement>(null);
+  const isVisible = useVisible(holder);
 
-  const stage = useTofyStage({ motion, playKey, paused: paused || !visible, delay, onEnd });
-  const info = tofyMotions[stage.motion];
+  // Dokununca selam: istenen hareket ya da `playKey` değişince yeniden uygulamanın dediği oynar.
+  const asked = `${motion}|${playKey ?? ''}`;
+  const [greeting, setGreeting] = useState({ asked, count: 0 });
+  const greets = greeting.asked === asked ? greeting.count : 0;
 
-  // Nefes, soru okunurken dikkati dağıtmasın diye bir turdan sonra donar; öbür hareketler etkilenmez.
-  const breath = useBreathLimit(stage.motion === 'breathe' ? 1 : undefined);
-  const showLottie = stage.phase !== 'still' && !reduced && !(stage.motion === 'breathe' && breath.stopped);
+  const canPlay = shouldTofyPlay({ isVisible, reducedMotion, paused });
+  const stage = useTofyStage({ motion: greets > 0 ? 'hello' : motion, playKey: `${asked}|${greets}`, paused: !canPlay, delay: greets > 0 ? 0 : delay, onEnd });
+  const { loop, sound, cues } = tofyMotions[stage.motion];
+  const [drawn, setDrawn] = useState<TofyMotion | null>(null);
+  const plays = stage.phase !== 'still';
 
+  const cue = useEffectEvent(() => {
+    if (sound) effects.sound(sound);
+  });
+  const end = useEffectEvent(stage.end);
   useEffect(() => {
-    let cancelled = false;
-    void loadTofyStill(stage.motion).then((svg) => {
-      if (!cancelled && still.current) still.current.innerHTML = svg;
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, [stage.motion]);
-
-  useEffect(() => {
-    if (!showLottie || !lottieBox.current) return;
-    let destroy: (() => void) | undefined;
-    let cancelled = false;
-    void loadTofyMotion(stage.motion).then((data) => {
-      if (cancelled || !lottieBox.current) return;
-      void playLottie(lottieBox.current, data, {
-        loop: info.loop,
-        onEnd: () => {
-          if (info.sound) effects.sound(info.sound);
-          stage.end();
+    if (!plays || !box.current) return;
+    const run = new AbortController();
+    const timers: ReturnType<typeof setTimeout>[] = [];
+    const cueAll = () => cues.forEach((at) => timers.push(setTimeout(cue, at)));
+    const goesOn = loop && !calm.includes(stage.motion);
+    void playLottie(
+      box.current,
+      loadTofyMotion(stage.motion),
+      {
+        loop: goesOn,
+        onStart: () => {
+          setDrawn(stage.motion);
+          cueAll();
         },
-      }).then((next) => {
-        if (cancelled) next();
-        else destroy = next;
-      });
-    });
-    const loopTimer = info.loop ? setTimeout(() => breath.loop(), info.duration) : undefined;
+        onLoop: stage.motion === 'walk' ? cueAll : undefined,
+        onEnd: loop ? undefined : () => end(),
+      },
+      run.signal,
+    );
     return () => {
-      cancelled = true;
-      if (loopTimer) clearTimeout(loopTimer);
-      destroy?.();
+      timers.forEach(clearTimeout);
+      run.abort();
+      setDrawn(null);
     };
-    // Yalnızca oynayan hareket değişince yeniden kurulur; `stage`/`breath`/`effects` her çizimde yeni nesnedir.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [showLottie, stage.motion, playKey]);
+  }, [plays, stage.motion, asked, greets, loop, cues]);
 
-  const label = alt === '' ? undefined : (alt ?? info.alt[locale === 'tr' ? 'tr' : 'en']);
+  // Azaltılmış harekette hiçbir şey oynamaz, ama bekleyen uygulama takılmaz.
+  const finish = useEffectEvent(() => onEnd?.(motion));
+  const skips = reducedMotion && !tofyMotions[motion].loop;
+  useEffect(() => {
+    if (!skips) return;
+    const timer = setTimeout(finish, delay + timing.reduced);
+    return () => clearTimeout(timer);
+  }, [skips, asked, delay]);
+
+  useInterrupt(stage.phase === 'playing' && !loop, stage.end);
+
+  const label = alt ?? messages.TofyStage[stage.phase === 'still' ? motion : stage.motion];
+  const still = stage.phase === 'still' ? motion : stage.motion;
   return (
     <div
-      ref={(node) => {
-        holder.current = node;
-        if (typeof ref === 'function') ref(node);
-        else if (ref) ref.current = node;
-      }}
+      ref={useMergedRef(holder, ref)}
       id={id}
-      className={cx('tg-tofy', className)}
+      className={cx('tg-tofy-stage', className)}
       data-size={size}
-      data-motion={motionMode === 'reduce' ? 'reduce' : undefined}
+      data-motion-name={stage.motion}
+      data-playing={drawn === stage.motion || undefined}
       data-testid={testID}
-      role={label ? 'img' : undefined}
-      aria-label={label}
-      aria-hidden={label ? undefined : true}
+      {...(interactive ? {} : label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': true })}
     >
-      <div ref={still} className="tg-tofy__still" aria-hidden={showLottie || undefined} />
-      <div ref={lottieBox} className="tg-tofy__lottie" data-hidden={!showLottie || undefined} aria-hidden="true" />
+      {/* Hareket gelene kadar ve azaltılmış harekette en anlamlı kare durur. */}
+      <SvgArt className="tg-tofy-stage__still" name={still} load={() => loadTofyStill(still)} />
+      <div ref={box} className="tg-tofy-stage__motion" aria-hidden="true" />
+      {interactive && <button type="button" className="tg-tofy-stage__greet" aria-label={messages.TofyStage.greet} onClick={() => setGreeting({ asked, count: greets + 1 })} />}
     </div>
   );
 }

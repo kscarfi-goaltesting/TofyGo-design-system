@@ -69,7 +69,8 @@ export function assertBrand(table: TokenTable): void {
       problems.push(`"${id}" yok; markada "${name}".`);
       continue;
     }
-    const value = token.values['light|child'];
+    // "… Fallback" adları bizim ölçü eşleyen yedek yüzlerimizdir (`@tofygo/art/fonts.css`), marka listesine girmez.
+    const value = token.type === 'fontFamily' ? (token.values['light|child'] as string[]).filter((family) => !family.endsWith(' Fallback')) : token.values['light|child'];
     const ours = token.type === 'color' ? hexOf(value as Parameters<typeof hexOf>[0]).toUpperCase() : JSON.stringify(value);
     const theirs = token.type === 'color' ? String(leaf.$value).toUpperCase() : JSON.stringify(leaf.$value);
     if (ours !== theirs) problems.push(`"${id}" ${ours}, markada "${name}" ${theirs}. Marka değeri burada değişmez; önce marka kiti değişir.`);

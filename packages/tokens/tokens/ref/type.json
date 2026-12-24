@@ -5,6 +5,7 @@
       "title": {
         "$value": [
           "Baloo 2",
+          "Baloo 2 Fallback",
           "system-ui",
           "sans-serif"
         ],
@@ -13,6 +14,7 @@
       "text": {
         "$value": [
           "Atkinson Hyperlegible Next",
+          "Atkinson Hyperlegible Next Fallback",
           "system-ui",
           "sans-serif"
         ],

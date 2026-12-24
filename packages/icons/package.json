@@ -8,21 +8,37 @@
   "sideEffects": false,
   "exports": {
     ".": "./src/index.ts",
+    "./icons/*": "./src/icons/*.ts",
     "./meta": "./src/meta.ts",
     "./svg/*": "./svg/*",
     "./package.json": "./package.json"
   },
   "publishConfig": {
     "exports": {
-      ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
-      "./meta": { "types": "./dist/meta.d.ts", "default": "./dist/meta.js" },
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "./icons/*": {
+        "types": "./dist/icons/*.d.ts",
+        "default": "./dist/icons/*.js"
+      },
+      "./meta": {
+        "types": "./dist/meta.d.ts",
+        "default": "./dist/meta.js"
+      },
       "./svg/*": "./svg/*",
       "./package.json": "./package.json"
     }
   },
-  "files": ["dist", "svg", "LICENSE-THIRD-PARTY.md"],
+  "files": [
+    "dist",
+    "svg",
+    "LICENSE-THIRD-PARTY.md"
+  ],
   "scripts": {
     "generate": "node build/generate.ts",
+    "check": "node build/check.ts",
     "build": "tsdown",
     "typecheck": "tsc -p tsconfig.json",
     "test": "node --test \"test/*.test.ts\""
@@ -30,6 +46,8 @@
   "devDependencies": {
     "@iconify-json/solar": "catalog:",
     "@types/node": "catalog:",
+    "esbuild": "catalog:",
+    "playwright": "catalog:",
     "svgo": "catalog:",
     "tsdown": "catalog:",
     "typescript": "catalog:"

@@ -1,0 +1,82 @@
+/* Çubuk beyaz kalır: renk yalnızca seçilen şıkta ve çubuğun ikonundadır. */
+.tg-feedback-bar {
+  position: sticky;
+  z-index: var(--tg-layer-sticky);
+  inset-block-end: 0;
+  container: tg / inline-size;
+  contain-intrinsic-inline-size: var(--tg-size-content-narrow);
+}
+
+/* Alttan gelen çubuk sayfayı uzatmasın. */
+.tg-feedback-bar__clip {
+  overflow: clip;
+}
+
+/* Renk geldikten 100 ms sonra başlar. */
+.tg-feedback-bar__panel {
+  padding: var(--tg-feedback-bar-padding);
+  padding-block-end: max(var(--tg-feedback-bar-padding), env(safe-area-inset-bottom));
+  border-block-start: var(--tg-line-width-divider) solid var(--tg-feedback-bar-border);
+  border-start-start-radius: var(--tg-feedback-bar-radius);
+  border-start-end-radius: var(--tg-feedback-bar-radius);
+  background-color: var(--tg-feedback-bar-fill);
+  color: var(--tg-text-default);
+  animation:
+    tg-slide-up var(--tg-motion-slide) var(--tg-delay-answer) both,
+    tg-fade var(--tg-motion-fade) var(--tg-delay-answer) both;
+}
+
+.tg-feedback-bar__panel:where([data-settled]) {
+  animation: none;
+}
+
+.tg-feedback-bar__clip:where([data-phase='closing']) .tg-feedback-bar__panel {
+  animation:
+    tg-slide-down var(--tg-motion-close) both,
+    tg-fade-out var(--tg-motion-fade) both;
+}
+
+.tg-feedback-bar__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--tg-feedback-bar-gap);
+  align-items: center;
+  max-inline-size: var(--tg-size-content-default);
+  margin-inline: auto;
+}
+
+.tg-feedback-bar__tofy {
+  flex: none;
+}
+
+.tg-feedback-bar__text {
+  flex: 1 1 0%;
+  min-inline-size: min(100%, 10ch);
+}
+
+.tg-feedback-bar__title {
+  display: flex;
+  gap: var(--tg-space-xs);
+  align-items: flex-start;
+  font: var(--tg-type-card-narrow);
+  text-wrap: balance;
+}
+
+.tg-feedback-bar__message {
+  margin-block-start: var(--tg-space-xs);
+  font: var(--tg-type-body);
+}
+
+.tg-feedback-bar__action {
+  flex: 1 0 100%;
+}
+
+@container (min-width: tg(breakpoint.md)) {
+  .tg-feedback-bar__row {
+    flex-wrap: nowrap;
+  }
+
+  .tg-feedback-bar__action {
+    flex: none;
+  }
+}

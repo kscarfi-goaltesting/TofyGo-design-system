@@ -55,10 +55,15 @@ export function isAudioBusy(phase: AudioPhase): boolean {
   return phase === 'loading' || phase === 'playing';
 }
 
+/** Hızı kelimenin anlaşılır kaldığı aralığa çeker: 0,5 ile 2 arası. */
+export function clampRate(rate: number): number {
+  return Number.isFinite(rate) ? Math.min(2, Math.max(0.5, rate)) : 1;
+}
+
 /** Tek sesin çalınması. */
 export function audioPlayer(rate = 1): MachineSpec<AudioPlayerState, AudioPlayerEvent> {
   return {
-    initial: { phase: 'idle', position: 0, duration: null, rate },
+    initial: { phase: 'idle', position: 0, duration: null, rate: clampRate(rate) },
     reduce(state, event) {
       switch (event.type) {
         case 'play':
@@ -73,8 +78,10 @@ export function audioPlayer(rate = 1): MachineSpec<AudioPlayerState, AudioPlayer
           if (!Number.isFinite(position)) return state;
           return { ...state, position, phase: state.phase === 'ended' ? 'paused' : state.phase };
         }
-        case 'rate':
-          return event.rate === state.rate ? state : { ...state, rate: Math.min(2, Math.max(0.5, event.rate)) };
+        case 'rate': {
+          const next = clampRate(event.rate);
+          return next === state.rate ? state : { ...state, rate: next };
+        }
         case 'ready':
           return Number.isFinite(event.duration) && event.duration > 0 ? { ...state, duration: event.duration } : state;
         case 'playing':
@@ -125,7 +132,7 @@ export function useAudioPlayer(options: AudioPlayerOptions) {
     };
   }, [source, send]);
   useEffect(() => {
-    held.current.adapter?.setRate(rate);
+    held.current.adapter?.setRate(clampRate(rate));
     send({ type: 'rate', rate });
   }, [rate, send]);
 
@@ -161,7 +168,7 @@ export function useAudioPlayer(options: AudioPlayerOptions) {
       send({ type: 'seek', position });
     },
     setRate: (next: number) => {
-      held.current.adapter?.setRate(next);
+      held.current.adapter?.setRate(clampRate(next));
       send({ type: 'rate', rate: next });
     },
   };

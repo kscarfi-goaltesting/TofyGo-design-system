@@ -41,12 +41,12 @@ const dir = new URL('sheets/', root);
 mkdirSync(dir, { recursive: true });
 const browser = await launch();
 const tab = await browser.newPage({ viewport: { width: 1600, height: 900 }, deviceScaleFactor: values.cikti ? 1 : 2 });
-for (const [name, ...colors] of [
+for (const [name, background, ink, quiet] of [
   ['acik', '#FFFFFF', '#3A2462', '#6B5A8C'],
   ['koyu', '#1B1030', '#F7F5FF', '#B9A9D9'],
 ] as const) {
   if (values.cikti && name === 'koyu') break;
-  await tab.setContent(page(...colors));
+  await tab.setContent(page(background, ink, quiet));
   const path = values.cikti ?? fileURLToPath(new URL(`ikonlar-${name}.png`, dir));
   await tab.screenshot({ path, fullPage: true });
   console.log(path);

@@ -1,0 +1,53 @@
+import { useAnswerFlow } from '@tofygo/core';
+import { AnswerGroup, FeedbackBar, Stack, Text } from '@tofygo/ui';
+import type { Meta, StoryObj } from '../../story.ts';
+
+const words = [
+  { value: 'apple', label: 'an apple', word: 'apple' },
+  { value: 'bicycle', label: 'a bicycle', word: 'bicycle' },
+  { value: 'ball', label: 'a ball', word: 'ball' },
+  { value: 'backpack', label: 'a backpack', word: 'backpack' },
+] as const;
+const plain = [
+  { value: 'cat', label: 'a cat' },
+  { value: 'dog', label: 'a dog' },
+  { value: 'bird', label: 'a bird' },
+];
+
+const meta = {
+  id: 'answer-group',
+  title: 'Bileşenler/Soru/AnswerGroup',
+  component: AnswerGroup,
+  args: { label: 'Which one is a cat?', options: plain, answer: 'cat' },
+} satisfies Meta<typeof AnswerGroup>;
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const List: Story = {};
+export const Grid: Story = { args: { label: 'Which one can you ride?', options: words, answer: 'bicycle', layout: 'grid' } };
+
+/** Sorunun tamamı: şık, geri bildirim, yeniden dinleme, ipucu, cevap. */
+export const WithFeedback: Story = {
+  parameters: { bleed: true },
+  render: function Render(args) {
+    const flow = useAnswerFlow({ answer: 'cat' });
+    return (
+      <Stack gap="none">
+        <Stack padding="md" gap="md">
+          <Text size="question">{args.label}</Text>
+          <AnswerGroup {...args} flow={flow} />
+        </Stack>
+        <FeedbackBar kind={flow.feedback} playKey={flow.attempts} message={flow.feedback === 'hint' ? 'It says “meow”.' : undefined} onAction={flow.proceed} />
+      </Stack>
+    );
+  },
+};
+
+export const Overview: Story = {
+  render: () => (
+    <Stack gap="lg">
+      <AnswerGroup label="Which one is a cat?" options={plain} answer="cat" />
+      <AnswerGroup label="Which one can you ride?" options={words} answer="bicycle" layout="grid" />
+    </Stack>
+  ),
+};

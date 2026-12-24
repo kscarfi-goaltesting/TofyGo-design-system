@@ -1,25 +1,34 @@
-import type { AnimationItem } from 'lottie-web';
+import type { LottiePlayer } from 'lottie-web';
 
-/** `lottie-web` yalnızca gerektiğinde iner: ayrı bir parça olarak derlenir, ana pakete girmez. */
-let lib: Promise<typeof import('lottie-web')> | undefined;
-const loadLottie = () => (lib ??= import('lottie-web'));
+/** Oynatıcının hafif sürümü yalnızca gerektiğinde iner: ayrı bir parça olarak derlenir, ana pakete girmez. */
+let player: Promise<LottiePlayer> | undefined;
+const loadPlayer = () => (player ??= import('lottie-web/build/player/lottie_light.js').then((m) => m.default as LottiePlayer));
 
-/** Lottie verisini bir kapta oynatır. Dönen işlev kabı temizler. */
-export async function playLottie(container: HTMLElement, data: object, options: { loop: boolean; onEnd?: () => void }): Promise<() => void> {
-  const { default: lottie } = await loadLottie();
-  if (!container.isConnected) return () => {};
-  const item: AnimationItem = lottie.loadAnimation({
-    container,
+export interface PlayOptions {
+  loop: boolean;
+  /** İlk kare çizildi. */
+  onStart?: (() => void) | undefined;
+  /** Döngünün her yeni turunda. */
+  onLoop?: (() => void) | undefined;
+  /** Döngü olmayan hareket bitti. */
+  onEnd?: (() => void) | undefined;
+}
+
+/** Lottie verisini kapta oynatır. `signal` kesilince kap temizlenir. */
+export async function playLottie(box: HTMLElement, data: Promise<object>, options: PlayOptions, signal: AbortSignal): Promise<void> {
+  const [lottie, animationData] = await Promise.all([loadPlayer(), data]);
+  if (signal.aborted) return;
+  const item = lottie.loadAnimation({
+    container: box,
     renderer: 'svg',
     loop: options.loop,
     autoplay: true,
-    animationData: data,
+    // Oynatıcı verinin içine yazar; önbellekteki asıl veri bozulmasın.
+    animationData: structuredClone(animationData),
     rendererSettings: { preserveAspectRatio: 'xMidYMid meet', focusable: false },
   });
-  const onComplete = () => options.onEnd?.();
-  if (!options.loop) item.addEventListener('complete', onComplete);
-  return () => {
-    item.removeEventListener('complete', onComplete);
-    item.destroy();
-  };
+  item.addEventListener('DOMLoaded', () => options.onStart?.());
+  item.addEventListener('loopComplete', () => options.onLoop?.());
+  item.addEventListener('complete', () => options.onEnd?.());
+  signal.addEventListener('abort', () => item.destroy(), { once: true });
 }

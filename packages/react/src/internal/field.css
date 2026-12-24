@@ -1,0 +1,176 @@
+/* Etiket, açıklama, kutu ve sonuç cümlesinin ortak iskeleti. */
+.tg-field {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-inline-size: 0;
+}
+
+.tg-field__label {
+  margin-block-end: var(--tg-field-gap);
+  color: var(--tg-text-default);
+  font: var(--tg-type-label);
+}
+
+.tg-field__optional {
+  color: var(--tg-text-soft);
+  font: var(--tg-type-helper);
+}
+
+.tg-field__description {
+  margin-block-end: var(--tg-field-gap);
+  color: var(--tg-text-soft);
+  font: var(--tg-type-helper);
+}
+
+.tg-field__box {
+  display: flex;
+  align-items: center;
+  gap: var(--tg-field-gap);
+  min-block-size: var(--_height);
+  padding-inline: calc(var(--_padding) - var(--tg-line-width-control));
+  border: var(--tg-line-width-control) solid var(--_border);
+  border-radius: var(--_radius);
+  background-color: var(--_fill);
+  color: var(--_text);
+  font: var(--_type);
+  cursor: text;
+  --_height: var(--tg-field-height-md);
+  --_radius: var(--tg-field-radius-md);
+  --_padding: var(--tg-field-padding-md);
+  --_type: var(--tg-field-type-md);
+  --_fill: var(--tg-field-fill);
+  --_border: var(--tg-field-border);
+  --_text: var(--tg-field-text);
+}
+
+.tg-field__box:where([data-size='xs']) {
+  --_height: var(--tg-field-height-xs);
+  --_radius: var(--tg-field-radius-xs);
+  --_padding: var(--tg-field-padding-xs);
+  --_type: var(--tg-field-type-xs);
+}
+
+.tg-field__box:where([data-size='sm']) {
+  --_height: var(--tg-field-height-sm);
+  --_radius: var(--tg-field-radius-sm);
+  --_padding: var(--tg-field-padding-sm);
+  --_type: var(--tg-field-type-sm);
+}
+
+.tg-field__box:where([data-size='lg']) {
+  --_height: var(--tg-field-height-lg);
+  --_radius: var(--tg-field-radius-lg);
+  --_padding: var(--tg-field-padding-lg);
+  --_type: var(--tg-field-type-lg);
+}
+
+.tg-field__box:where([data-size='xl']) {
+  --_height: var(--tg-field-height-xl);
+  --_radius: var(--tg-field-radius-xl);
+  --_padding: var(--tg-field-padding-xl);
+  --_type: var(--tg-field-type-xl);
+}
+
+@media (hover: hover) {
+  .tg-field__box:where(:hover) {
+    --_border: var(--tg-field-border-hover);
+  }
+}
+
+.tg-field__box:where([data-status='correct']) {
+  --_border: var(--tg-field-correct-border);
+}
+
+.tg-field__box:where([data-status='not-yet']) {
+  --_border: var(--tg-field-not-yet-border);
+}
+
+.tg-field__box:where(:has(.tg-field__control:focus-visible)) {
+  outline: var(--tg-line-width-focus) solid var(--tg-border-focus);
+  outline-offset: var(--tg-offset-focus);
+}
+
+.tg-field__box:where([data-readonly]) {
+  --_fill: var(--tg-field-read-only-fill);
+}
+
+.tg-field__box:where([data-disabled]) {
+  cursor: not-allowed;
+  --_fill: var(--tg-field-disabled-fill);
+  --_text: var(--tg-field-disabled-text);
+  --_border: var(--tg-field-disabled-border);
+}
+
+.tg-field__control {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  inline-size: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  text-overflow: ellipsis;
+  appearance: none;
+}
+
+.tg-field__control::placeholder {
+  color: var(--tg-field-placeholder);
+  opacity: 1;
+}
+
+.tg-field__control:disabled {
+  cursor: not-allowed;
+  -webkit-text-fill-color: currentcolor;
+  opacity: 1;
+}
+
+/* Tarayıcının doldurma rengi kutunun zeminini boyamasın: yalnızca harflerin arkasında kalır, orada da görünmez. */
+.tg-field__control:autofill {
+  -webkit-text-fill-color: var(--_text);
+  background-clip: text;
+}
+
+.tg-field__suffix {
+  flex: none;
+  color: var(--tg-text-soft);
+}
+
+.tg-field__foot {
+  display: flex;
+  gap: var(--tg-field-gap);
+  align-items: flex-start;
+  justify-content: space-between;
+  font: var(--tg-type-helper);
+}
+
+.tg-field__message {
+  display: flex;
+  gap: var(--tg-field-gap);
+  align-items: center;
+  min-inline-size: 0;
+  color: var(--tg-text-default);
+}
+
+.tg-field__message:not(:empty),
+.tg-field__aside {
+  margin-block-start: var(--tg-field-gap);
+}
+
+.tg-field__aside {
+  flex: none;
+  margin-inline-start: auto;
+  color: var(--tg-text-soft);
+}
+
+@media (forced-colors: active) {
+  .tg-field__box:where([data-disabled]) {
+    border-color: GrayText;
+    color: GrayText;
+  }
+}

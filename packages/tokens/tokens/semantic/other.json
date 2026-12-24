@@ -14,6 +14,10 @@
     "waiting": {
       "$value": "{ref.opacity.60}",
       "$description": "Sırası gelmemiş süs"
+    },
+    "rest": {
+      "$value": "{ref.opacity.40}",
+      "$description": "Dolmamış parmak: yazının renginde, soluk"
     }
   },
   "layer": {
@@ -57,6 +61,34 @@
     "paw": {
       "$value": "{ref.angle.16}",
       "$description": "Dev pati izinin duruşu"
+    }
+  },
+  "scale": {
+    "$type": "number",
+    "$description": "Hareketin başladığı ya da uğradığı boyut. Duran hiçbir şey küçültülmez, büyütülmez.",
+    "mark": {
+      "$value": "{ref.scale.60}",
+      "$description": "İşaret küçük gelir, yerine oturur"
+    },
+    "lifted": {
+      "$value": "{ref.scale.112}",
+      "$description": "Parmak, damla ya da çizim kalkınca"
+    },
+    "pressed": {
+      "$value": "{ref.scale.92}",
+      "$description": "Parmak basınca"
+    },
+    "stamp": {
+      "$value": "{ref.scale.140}",
+      "$description": "Damga yukarıdan iner"
+    },
+    "page": {
+      "$value": "{ref.scale.96}",
+      "$description": "Damga basınca sayfa birlikte esner"
+    },
+    "rest": {
+      "$value": "{ref.scale.80}",
+      "$description": "Dolmamış parmak bekler"
     }
   },
   "sound": {

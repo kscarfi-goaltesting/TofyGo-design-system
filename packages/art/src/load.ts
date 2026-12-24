@@ -32,10 +32,10 @@ const take = async <T>(load: Loader<T>): Promise<T> => (await load()).default
  * Kitte koyu zemin için ayrı çizim bulunmuyor. Night Train üstünde dış halka zemine karışır, krem
  * halka çerçeve olur; bu yüzden iki zemin aynı dosyayı alır ve damganın rengi hiçbir zeminde değişmez.
  */
-export const loadStamp = (city: CityName, _surface: Surface = 'light'): Promise<SvgText> => take(stampFiles[city])
+export const loadStamp: (city: CityName, surface?: Surface) => Promise<SvgText> = (city) => take(stampFiles[city])
 
 /** Şehrin damgası, 240 px ve üstü için: kenarı titrek, mürekkebi yer yer eksik. */
-export const loadPrintedStamp = (city: CityName, _surface: Surface = 'light'): Promise<SvgText> =>
+export const loadPrintedStamp: (city: CityName, surface?: Surface) => Promise<SvgText> = (city) =>
   take(printedStampFiles[city])
 
 /** Kelimenin çizimi. */
@@ -45,13 +45,10 @@ export const loadWord = (word: WordName): Promise<SvgText> => take(wordFiles[wor
 export const loadScene = (scene: SceneName): Promise<SvgText> => take(sceneFiles[scene])
 
 /**
- * Pati penceresinin parmağında görünen parça: sahnenin ortası, sahnenin yarısından hafif.
- * Parmağa yerleşimi `cityViewBox` verir.
+ * Pati penceresinin parmağında görünen parça: sahnenin tam yüksekliği, yarı genişliği.
+ * Parmağa yerleşimi `cityViewBox(toe)` verir.
  */
 export const loadCityView = (city: CityName): Promise<SvgText> => take(cityViewFiles[city])
-
-/** `loadCityView` çiziminin, `pawShape` ölçüsünde bir parmağın ortasına göre kutusu. */
-export const cityViewBox = { x: -56, y: -64, width: 112, height: 128 } as const
 
 /** Uygulama simgesiyle birlikte duran logo ya da simgenin kendisi. */
 export const loadLockup = (name: LockupName): Promise<SvgText> => take(lockupFiles[name])

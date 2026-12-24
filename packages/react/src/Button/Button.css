@@ -1,15 +1,13 @@
-/* Basış hızlı, iz yavaş: koyu ton hemen gelir, parmak kalkınca yavaşça silinir. */
+/* Basış ve basılı ton `internal/press.css` içindedir. */
 .tg-button {
-  position: relative;
-  isolation: isolate;
   display: inline-grid;
   grid-template-areas: 'content';
   place-items: center;
   min-block-size: var(--_height);
   max-inline-size: 100%;
   margin: 0;
-  padding: var(--tg-button-padding-block) var(--_padding);
-  border: 0 solid transparent;
+  padding: calc(var(--_padding-block) - var(--_line)) calc(var(--_padding) - var(--_line));
+  border: var(--_line) solid var(--_border);
   border-radius: var(--_radius);
   background-color: var(--_fill);
   color: var(--_text);
@@ -17,42 +15,16 @@
   text-align: center;
   text-decoration: none;
   overflow-wrap: break-word;
-  cursor: pointer;
-  user-select: none;
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-  appearance: none;
-  transition: transform var(--tg-motion-press-out);
   --_height: var(--tg-button-height-default);
   --_radius: var(--tg-button-radius-default);
   --_padding: var(--tg-button-padding-default);
+  --_padding-block: var(--tg-button-padding-block-default);
   --_type: var(--tg-button-type-default);
+  --_line: 0px;
+  --_border: transparent;
   --_fill: var(--tg-button-primary-fill);
   --_pressed: var(--tg-button-primary-pressed);
   --_text: var(--tg-button-primary-text);
-}
-
-/* Basılı ton */
-.tg-button::before {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  border-radius: inherit;
-  background-color: var(--_pressed);
-  opacity: 0;
-  content: '';
-  transition: opacity var(--tg-motion-trace);
-}
-
-/* Dokunma alanı: küçük boylar da en az 48 px'lik alana basılır. */
-.tg-button::after {
-  position: absolute;
-  inset-block-start: 50%;
-  inset-inline-start: 50%;
-  inline-size: max(100%, var(--tg-size-touch));
-  block-size: max(100%, var(--tg-size-touch));
-  transform: translate(-50%, -50%);
-  content: '';
 }
 
 .tg-button__content,
@@ -63,6 +35,7 @@
   align-items: center;
   justify-content: center;
   max-inline-size: 100%;
+  transition: opacity var(--tg-motion-fade);
 }
 
 .tg-button__label {
@@ -71,23 +44,12 @@
 }
 
 .tg-button__loading {
-  visibility: hidden;
+  opacity: 0;
 }
 
-@media (hover: hover) {
-  .tg-button:hover::before {
-    opacity: var(--tg-opacity-hover);
-  }
-}
-
-.tg-button:active {
-  transform: translateY(var(--tg-offset-press));
-  transition: transform var(--tg-motion-press-in);
-}
-
-.tg-button:active::before {
-  opacity: var(--tg-opacity-pressed);
-  transition: opacity var(--tg-motion-press-in);
+.tg-button__spinner {
+  flex: none;
+  inline-size: var(--tg-spinner-size-sm);
 }
 
 .tg-button:where([data-variant='secondary']) {
@@ -97,16 +59,11 @@
 }
 
 .tg-button:where([data-variant='quiet']) {
-  border-width: var(--tg-line-width-control);
-  border-color: var(--tg-button-quiet-border);
+  --_line: var(--tg-line-width-control);
+  --_border: var(--tg-button-quiet-border);
   --_fill: transparent;
   --_pressed: var(--tg-button-quiet-pressed);
   --_text: var(--tg-button-quiet-text);
-}
-
-/* Kenarlı butonda ton katmanı kenarın altından başlar, köşe açığı kalmaz. */
-.tg-button:where([data-variant='quiet'])::before {
-  inset: calc(-1 * var(--tg-line-width-control));
 }
 
 .tg-button:where([data-variant='accent']) {
@@ -125,6 +82,7 @@
   --_height: var(--tg-button-height-xs);
   --_radius: var(--tg-button-radius-xs);
   --_padding: var(--tg-button-padding-xs);
+  --_padding-block: var(--tg-button-padding-block-xs);
   --_type: var(--tg-button-type-xs);
 }
 
@@ -132,6 +90,7 @@
   --_height: var(--tg-button-height-sm);
   --_radius: var(--tg-button-radius-sm);
   --_padding: var(--tg-button-padding-sm);
+  --_padding-block: var(--tg-button-padding-block-sm);
   --_type: var(--tg-button-type-sm);
 }
 
@@ -139,6 +98,7 @@
   --_height: var(--tg-button-height-md);
   --_radius: var(--tg-button-radius-md);
   --_padding: var(--tg-button-padding-md);
+  --_padding-block: var(--tg-button-padding-block-md);
   --_type: var(--tg-button-type-md);
 }
 
@@ -146,6 +106,7 @@
   --_height: var(--tg-button-height-lg);
   --_radius: var(--tg-button-radius-lg);
   --_padding: var(--tg-button-padding-lg);
+  --_padding-block: var(--tg-button-padding-block-lg);
   --_type: var(--tg-button-type-lg);
 }
 
@@ -153,6 +114,7 @@
   --_height: var(--tg-button-height-xl);
   --_radius: var(--tg-button-radius-xl);
   --_padding: var(--tg-button-padding-xl);
+  --_padding-block: var(--tg-button-padding-block-xl);
   --_type: var(--tg-button-type-xl);
 }
 
@@ -161,37 +123,23 @@
   inline-size: 100%;
 }
 
-.tg-button:where([data-icon-position='end']) .tg-button__content {
-  flex-direction: row-reverse;
-}
-
 /* Sürerken yazı yerinde kalır, genişlik değişmez. */
 .tg-button:where([data-loading]) {
   cursor: progress;
 }
 
 .tg-button:where([data-loading]) .tg-button__content {
-  visibility: hidden;
+  opacity: 0;
 }
 
 .tg-button:where([data-loading]) .tg-button__loading {
-  visibility: visible;
+  opacity: 1;
 }
 
-.tg-button:where([data-loading]:active) {
-  transform: none;
-}
-
-.tg-button:where(:disabled) {
-  border-color: var(--tg-border-disabled);
-  cursor: not-allowed;
-  transform: none;
+.tg-button:where([data-disabled]) {
+  --_line: 0px;
   --_fill: var(--tg-button-disabled-fill);
   --_text: var(--tg-button-disabled-text);
-}
-
-.tg-button:where(:disabled, [data-loading])::before {
-  display: none;
 }
 
 @media (forced-colors: active) {
@@ -199,7 +147,8 @@
     border: var(--tg-line-width-control) solid ButtonText;
   }
 
-  .tg-button:where(:disabled) {
+  .tg-button:where([data-disabled]) {
     border-color: GrayText;
+    color: GrayText;
   }
 }

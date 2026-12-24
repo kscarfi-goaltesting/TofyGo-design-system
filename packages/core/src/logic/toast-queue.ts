@@ -49,7 +49,7 @@ export function createToastQueue<T>(options: { clock?: Clock | undefined } = {})
   const { clock = systemClock } = options;
   const store = createStore<ToastQueueState<T>>({ current: null, waiting: [], paused: false });
   const reasons = new Set<ToastPauseReason>();
-  let timer: TimerHandle | null = null;
+  let timer: TimerHandle = null;
   let endsAt = 0;
   let left = 0;
   let count = 0;

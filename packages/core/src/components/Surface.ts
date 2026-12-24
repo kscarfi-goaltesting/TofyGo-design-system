@@ -3,6 +3,10 @@ import type { CommonProps } from './shared.ts';
 
 export const surfaceTones = ['morning', 'lilac', 'dusk', 'paper', 'sun', 'mint', 'coral', 'passport', 'night', 'street-light'] as const;
 export type SurfaceTone = (typeof surfaceTones)[number];
+/** Zemini her temada aynı kalan tonlar: içindeki her bileşen o zemine uyan temaya geçer. */
+export const surfaceThemes: Partial<Record<SurfaceTone, 'light' | 'dark'>> = { passport: 'dark', night: 'dark', 'street-light': 'light' };
+/** Yoğun tonlar: ikinci yazı tonu ve ince kenar bu zeminlerde okunmaz, ana metnin rengine geçer. */
+export const solidTones: readonly SurfaceTone[] = ['lilac', 'dusk', 'mint', 'coral', 'passport', 'street-light'];
 export const surfacePaws = ['none', 'top-left', 'top-right', 'bottom-left', 'bottom-right'] as const;
 export type SurfacePaw = (typeof surfacePaws)[number];
 

@@ -203,7 +203,7 @@
     {"name":"sound-off","source":"new","category":"media","tags":{"tr":["sesi kapat","sessiz"],"en":["sound off","mute"]},"childAllowed":true},
     {"name":"speaker","source":"solar","solarId":"speaker-bold","category":"media","tags":{"tr":["hoparlör","ses çıkışı"],"en":["speaker","audio output"]},"childAllowed":true},
     {"name":"speaking","source":"tofygo","file":"TofyGo-ikon-speaking.svg","sha256":"0bb1847298c921cb761f25ced7ddaa54955ba3f7eaec4be4629746f9b73a46d9","category":"learning","tags":{"tr":["konuşma","konuşma balonu"],"en":["speaking","speech bubble"]},"motion":"select","childAllowed":true},
-    {"name":"speed","source":"solar","solarId":"speedometer-middle-bold","category":"media","tags":{"tr":["hız","oynatma hızı"],"en":["speed","playback speed"]},"childAllowed":true},
+    {"name":"speed","source":"new","category":"media","tags":{"tr":["hız","oynatma hızı"],"en":["speed","playback speed"]},"childAllowed":true},
     {"name":"spell-sprint","source":"tofygo","file":"TofyGo-ikon-spell-sprint.svg","sha256":"2894daf027af7d54b2c28ec82117b8cfaee6fabf330714ef92ee28d91e58665d","category":"learning","tags":{"tr":["harf koşusu","oyun"],"en":["spell sprint","game"]},"motion":"select","childAllowed":true},
     {"name":"star","source":"tofygo","file":"TofyGo-ikon-yildiz.svg","sha256":"d655aefd187597f048c2a9957c12773253956766cba15f6f5b91f7c4b85e24f2","category":"status","tags":{"tr":["yıldız","görev sonucu"],"en":["star","task result"]},"motion":"correct","childAllowed":true},
     {"name":"stop","source":"solar","solarId":"stop-bold","category":"media","tags":{"tr":["durdur"],"en":["stop"]},"motion":"select","childAllowed":true},

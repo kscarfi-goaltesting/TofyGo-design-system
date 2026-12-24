@@ -22,7 +22,7 @@
 }
 
 /* Dikey dizide parçalar kabı doldurur, taşmaz. */
-.tg-stack > * {
+:where(.tg-stack > *) {
   min-inline-size: 0;
 }
 

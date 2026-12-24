@@ -11,10 +11,12 @@ export interface FeedbackBarProps extends CommonProps {
   title?: string | undefined;
   /** İpucu ya da kısa açıklama. En fazla sekiz kelime. */
   message?: string | undefined;
-  /** Butonun yazısı. Verilmezse duruma göre "Continue" ya da "Listen". */
+  /** Butonun yazısı. Verilmezse duruma göre "Next" ya da "Listen". */
   actionLabel?: string | undefined;
   /** Buton ilk andan çalışır, hareketin bitmesi beklenmez. */
   onAction: () => void;
+  /** Aynı sonuç arka arkaya gelirse değişir: `flow.attempts`. Çubuk ve ses baştan başlar. */
+  playKey?: string | number | undefined;
   /** Tofy görünmesin istenirse `false`. */
   tofy?: boolean | undefined;
 }

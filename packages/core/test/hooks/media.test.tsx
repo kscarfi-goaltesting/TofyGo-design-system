@@ -1,0 +1,198 @@
+import { describe, expect, it, vi } from 'vitest';
+import { renderHook } from 'vitest-browser-react';
+import { configure } from 'vitest-browser-react/pure';
+import {
+  createSoundGate,
+  useAudioPlayer,
+  useSpeaking,
+  useSpeech,
+  type AudioAdapterEvent,
+  type CreateAudio,
+  type CreateSpeech,
+  type SpeechAdapterEvent,
+} from '../../src/logic/index.ts';
+
+configure({ reactStrictMode: true });
+
+/** Çağrıları yazan sahte çalıcı. */
+function fakeAudio(onPlay?: (emit: (event: AudioAdapterEvent) => void) => void) {
+  const made: { source: string | number; emit: (event: AudioAdapterEvent) => void; log: string[] }[] = [];
+  const createAudio: CreateAudio = (source, emit) => {
+    const log: string[] = [];
+    made.push({ source, emit, log });
+    return {
+      play: () => {
+        log.push('play');
+        onPlay?.(emit);
+      },
+      pause: () => log.push('pause'),
+      seek: (position) => log.push(`seek ${position}`),
+      setRate: (rate) => log.push(`rate ${rate}`),
+      dispose: () => log.push('dispose'),
+    };
+  };
+  return { made, createAudio };
+}
+
+/** Çağrıları yazan sahte mikrofon. */
+function fakeSpeech() {
+  const made: { emit: (event: SpeechAdapterEvent) => void; log: string[] }[] = [];
+  const createSpeech: CreateSpeech = (emit) => {
+    const log: string[] = [];
+    made.push({ emit, log });
+    return { start: () => log.push('start'), stop: () => log.push('stop'), cancel: () => log.push('cancel'), dispose: () => log.push('dispose') };
+  };
+  return { made, createSpeech };
+}
+
+describe('useAudioPlayer', () => {
+  it('ses ilk dokunuşa kadar kurulmaz; çalarken efekt kapısı kapalıdır', async () => {
+    const gate = createSoundGate();
+    const { made, createAudio } = fakeAudio();
+    const onPhaseChange = vi.fn();
+    const { result, act } = await renderHook(() => useAudioPlayer({ source: 'cat.mp3', createAudio, onPhaseChange, gate }));
+    expect(made).toHaveLength(0);
+    await act(() => result.current.play());
+    expect(gate.get()).toBe(true);
+    expect(made[0]).toMatchObject({ source: 'cat.mp3', log: ['rate 1', 'play'] });
+    await act(() => {
+      made[0]?.emit({ type: 'ready', duration: 2 });
+      made[0]?.emit({ type: 'playing' });
+    });
+    expect(result.current).toMatchObject({ phase: 'playing', duration: 2, isBusy: true });
+    await act(() => made[0]?.emit({ type: 'ended' }));
+    expect(gate.get()).toBe(false);
+    expect(onPhaseChange.mock.calls.flat()).toEqual(['loading', 'playing', 'ended']);
+    await act(() => result.current.play());
+    expect(made).toHaveLength(1);
+    expect(made[0]?.log.slice(-2)).toEqual(['seek 0', 'play']);
+  });
+
+  it('çalıcı hemen "başladı" derse haber kaçmaz', async () => {
+    const { createAudio } = fakeAudio((emit) => emit({ type: 'playing' }));
+    const { result, act } = await renderHook(() => useAudioPlayer({ source: 'cat.mp3', createAudio, gate: createSoundGate() }));
+    await act(() => result.current.play());
+    expect(result.current.phase).toBe('playing');
+  });
+
+  it('başka kelime başlayınca bu durur, kapı kapalı kalır', async () => {
+    const gate = createSoundGate();
+    const first = fakeAudio();
+    const second = fakeAudio();
+    const { result, act } = await renderHook(() => ({
+      a: useAudioPlayer({ source: 'a.mp3', createAudio: first.createAudio, gate }),
+      b: useAudioPlayer({ source: 'b.mp3', createAudio: second.createAudio, gate }),
+      isSpeaking: useSpeaking(gate),
+    }));
+    await act(() => result.current.a.play());
+    await act(() => result.current.b.play());
+    expect(result.current.a.phase).toBe('paused');
+    expect(first.made[0]?.log.at(-1)).toBe('pause');
+    expect(result.current.isSpeaking).toBe(true);
+    await act(() => result.current.b.toggle());
+    expect(result.current.isSpeaking).toBe(false);
+  });
+
+  it('ses değişince eskisi bırakılır; sayfa kapanınca kapı açılır', async () => {
+    const gate = createSoundGate();
+    const { made, createAudio } = fakeAudio();
+    const { result, rerender, act, unmount } = await renderHook(
+      // İşlev her çizimde yeniden kurulsa da çalan ses bırakılmaz.
+      (source?: string) => useAudioPlayer({ source: source ?? '', createAudio: (...values) => createAudio(...values), gate }),
+      { initialProps: 'a.mp3' },
+    );
+    await act(() => result.current.play());
+    await rerender('a.mp3');
+    expect(made[0]?.log).not.toContain('dispose');
+    await rerender('b.mp3');
+    expect(made[0]?.log.at(-1)).toBe('dispose');
+    expect(result.current).toMatchObject({ phase: 'idle', position: 0 });
+    expect(gate.get()).toBe(false);
+    await act(() => result.current.play());
+    expect(made[1]?.source).toBe('b.mp3');
+    await unmount();
+    expect(made[1]?.log.at(-1)).toBe('dispose');
+    expect(gate.get()).toBe(false);
+  });
+
+  it('ses gelmezse yeniden denemede yeni çalıcı kurulur, seçilen hız korunur', async () => {
+    const { made, createAudio } = fakeAudio();
+    const { result, act } = await renderHook(() => useAudioPlayer({ source: 'cat.mp3', createAudio, gate: createSoundGate() }));
+    await act(() => result.current.setRate(0.75));
+    await act(() => result.current.play());
+    await act(() => made[0]?.emit({ type: 'error' }));
+    expect(result.current.phase).toBe('error');
+    await act(() => result.current.play());
+    expect(made).toHaveLength(2);
+    expect(made[0]?.log.at(-1)).toBe('dispose');
+    expect(made[1]?.log).toEqual(['rate 0.75', 'play']);
+  });
+
+  it('dışarıdan verilen hız çalan sese de uygulanır', async () => {
+    const { made, createAudio } = fakeAudio();
+    const gate = createSoundGate();
+    const { result, rerender, act } = await renderHook((rate?: number) => useAudioPlayer({ source: 'cat.mp3', createAudio, rate: rate ?? 1, gate }), { initialProps: 1 });
+    await act(() => result.current.play());
+    await rerender(1.25);
+    expect(result.current.rate).toBe(1.25);
+    expect(made[0]?.log.at(-1)).toBe('rate 1.25');
+  });
+});
+
+describe('useSpeech', () => {
+  it('dinlerken çalan kelime durur, duyulan söz bir kez bildirilir', async () => {
+    const gate = createSoundGate();
+    const audio = fakeAudio();
+    const mic = fakeSpeech();
+    const onHeard = vi.fn();
+    const { result, act } = await renderHook(() => ({
+      word: useAudioPlayer({ source: 'cat.mp3', createAudio: audio.createAudio, gate }),
+      speech: useSpeech({ createSpeech: mic.createSpeech, onHeard, gate }),
+    }));
+    await act(() => result.current.word.play());
+    await act(() => result.current.speech.toggle());
+    expect(result.current.word.phase).toBe('paused');
+    expect(result.current.speech.phase).toBe('asking');
+    await act(() => mic.made[0]?.emit({ type: 'listening' }));
+    await act(() => result.current.speech.toggle());
+    expect(result.current.speech.phase).toBe('processing');
+    await act(() => mic.made[0]?.emit({ type: 'heard', text: 'cat' }));
+    expect(onHeard.mock.calls).toEqual([['cat']]);
+    expect(gate.get()).toBe(false);
+    expect(mic.made[0]?.log).toEqual(['start', 'stop']);
+  });
+
+  it('ses yüksekliği bileşeni yenilemez, bitince sıfırlanır', async () => {
+    const mic = fakeSpeech();
+    const gate = createSoundGate();
+    let renders = 0;
+    const { result, act } = await renderHook(() => {
+      renders += 1;
+      return useSpeech({ createSpeech: mic.createSpeech, gate });
+    });
+    await act(() => result.current.start());
+    await act(() => mic.made[0]?.emit({ type: 'listening' }));
+    const before = renders;
+    await act(() => {
+      for (const level of [0.2, 0.9, 4]) mic.made[0]?.emit({ type: 'level', level });
+    });
+    expect(renders).toBe(before);
+    expect(result.current.level.get()).toBe(1);
+    await act(() => result.current.cancel());
+    expect(result.current.level.get()).toBe(0);
+  });
+
+  it('izin beklerken durdurmak vazgeçmektir; sayfa kapanınca mikrofon bırakılır', async () => {
+    const gate = createSoundGate();
+    const mic = fakeSpeech();
+    const { result, act, unmount } = await renderHook(() => useSpeech({ createSpeech: mic.createSpeech, gate }));
+    await act(() => result.current.start());
+    await act(() => result.current.stop());
+    expect(result.current.phase).toBe('idle');
+    expect(mic.made[0]?.log).toEqual(['start', 'cancel']);
+    await act(() => result.current.start());
+    await unmount();
+    expect(mic.made[0]?.log.at(-1)).toBe('dispose');
+    expect(gate.get()).toBe(false);
+  });
+});

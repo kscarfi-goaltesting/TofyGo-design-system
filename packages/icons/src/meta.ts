@@ -235,7 +235,7 @@ export const iconMeta: readonly IconMeta[] = [
   { name: 'sound-off', exportName: 'SoundOffIcon', source: 'new', category: 'media', tags: { tr: ['sesi kapat', 'sessiz'], en: ['sound off', 'mute'] }, childAllowed: true },
   { name: 'speaker', exportName: 'SpeakerIcon', source: 'solar', solarId: 'speaker-bold', category: 'media', tags: { tr: ['hoparlör', 'ses çıkışı'], en: ['speaker', 'audio output'] }, childAllowed: true },
   { name: 'speaking', exportName: 'SpeakingIcon', source: 'tofygo', category: 'learning', tags: { tr: ['konuşma', 'konuşma balonu'], en: ['speaking', 'speech bubble'] }, motion: 'select', childAllowed: true },
-  { name: 'speed', exportName: 'SpeedIcon', source: 'solar', solarId: 'speedometer-middle-bold', category: 'media', tags: { tr: ['hız', 'oynatma hızı'], en: ['speed', 'playback speed'] }, childAllowed: true },
+  { name: 'speed', exportName: 'SpeedIcon', source: 'new', category: 'media', tags: { tr: ['hız', 'oynatma hızı'], en: ['speed', 'playback speed'] }, childAllowed: true },
   { name: 'spell-sprint', exportName: 'SpellSprintIcon', source: 'tofygo', category: 'learning', tags: { tr: ['harf koşusu', 'oyun'], en: ['spell sprint', 'game'] }, motion: 'select', childAllowed: true },
   { name: 'star', exportName: 'StarIcon', source: 'tofygo', category: 'status', tags: { tr: ['yıldız', 'görev sonucu'], en: ['star', 'task result'] }, motion: 'correct', childAllowed: true },
   { name: 'stop', exportName: 'StopIcon', source: 'solar', solarId: 'stop-bold', category: 'media', tags: { tr: ['durdur'], en: ['stop'] }, motion: 'select', childAllowed: true },

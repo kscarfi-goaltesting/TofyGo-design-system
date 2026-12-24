@@ -392,7 +392,8 @@ export const enMessages = {
     arrived: (city: string) => `You are in ${city}.`,
   },
   CityWindow: {
-    times: (city: string) => `${city}: morning, noon, afternoon and evening.`,
+    /** Pencerede görünen: dört parmakta şehrin dört saati. */
+    view: (city: string) => `${city}, from morning to evening.`,
   },
   VisitedDays: {
     total: (count: number) => (count <= 0 ? 'Ready for day one.' : `${counted(count, 'day', 'days')} on the road`),
@@ -426,6 +427,8 @@ export const enMessages = {
     walk: 'Tofy is walking.',
     'pass-by': 'Tofy walks past, leaving paw prints.',
     rest: 'Tofy sits and rests, eyes closed.',
+    /** Dokununca selam veren Tofy'nin buton adı. */
+    greet: 'Say hi to Tofy',
   },
   SpeechBubble: { says: 'Tofy says:' },
   Celebration: {

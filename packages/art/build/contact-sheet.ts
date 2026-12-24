@@ -11,6 +11,7 @@ import {
   arrows,
   cities,
   cityNames,
+  cityViewBox,
   loadCityView,
   loadLockup,
   loadNeighbour,
@@ -27,18 +28,21 @@ import {
   neighbourNames,
   patternNames,
   pawShape,
+  pawWindow,
   sceneNames,
   svgToUrl,
   teachingNames,
   windowNames,
   wordNames,
   words,
+  type CityName,
+  type SvgText,
 } from '../src/index.ts'
 import { iconFiles, packageRoot } from './brand.ts'
 import { openBrowser } from './browser.ts'
 
 const asset = (path: string): Buffer => readFileSync(join(packageRoot, 'assets', path))
-const dark = '#3B2461'
+const dark = '#3A2462'
 
 interface Item {
   readonly label: string
@@ -59,8 +63,31 @@ const section = (title: string, items: readonly Item[], columns: number, height:
 const collect = <N extends string>(names: readonly N[], make: (name: N) => Promise<Item>): Promise<Item[]> =>
   Promise.all(names.map(make))
 
-const pawSvg = `<svg viewBox="${pawShape.viewBox}" fill="#6A3CC4"><path d="${pawShape.pad}"/>${pawShape.toes
+const pawSvg = `<svg viewBox="${pawShape.viewBox}" fill="#7345C4"><path d="${pawShape.pad}"/>${pawShape.toes
   .map((toe) => `<ellipse cx="${toe.cx}" cy="${toe.cy}" rx="${toe.rx}" ry="${toe.ry}" transform="rotate(${toe.rotate} ${toe.cx} ${toe.cy})"/>`)
+  .join('')}</svg>`
+
+/** Parçalardan kurulan pati penceresi: `CityWindow` bileşeninin çizdiği budur. */
+async function pawWindowSvg(list: readonly CityName[]): Promise<SvgText> {
+  const toes = await Promise.all(
+    pawShape.toes.map(async (toe, i) => {
+      const view = cityViewBox(toe)
+      const ellipse = (more: number, rest = ''): string =>
+        `<ellipse cx="${toe.cx}" cy="${toe.cy}" rx="${toe.rx * pawWindow.toeScale + more}" ry="${toe.ry * pawWindow.toeScale + more}" transform="rotate(${toe.rotate} ${toe.cx} ${toe.cy})" ${rest}/>`
+      const url = svgToUrl(await loadCityView(list[i] as CityName))
+      return `<clipPath id="toe-${i}">${ellipse(0)}</clipPath>${ellipse(pawWindow.frame, `fill="${dark}"`)}
+<g clip-path="url(#toe-${i})"><image href="${url}" x="${view.x}" y="${view.y}" width="${view.width}" height="${view.height}"/></g>`
+    }),
+  )
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -16 480 404"><path d="${pawShape.pad}" fill="#8350DA"/>${toes.join('')}</svg>`
+}
+
+/** Dünya haritasında şehirlerin yeri. */
+const mapSvg: SvgText = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900.5"><image href="${svgToUrl(await loadScene('world-map'))}" width="1600" height="900.5"/>${cityNames
+  .map((name) => {
+    const { x, y } = cities[name].map
+    return `<circle cx="${x * 1600}" cy="${y * 900.5}" r="9" fill="${dark}" stroke="#FFF4E0" stroke-width="4"/>`
+  })
   .join('')}</svg>`
 
 const sections = [
@@ -69,7 +96,7 @@ const sections = [
     logoNames.map((name) => ({
       label: name,
       url: svgToUrl(logos[name]),
-      surface: name === 'on-dark' ? dark : name === 'mono-light' ? '#8350DA' : '#FFF4DF',
+      surface: name === 'on-dark' ? dark : name === 'mono-light' ? '#8350DA' : '#FFF4E0',
     })),
     4,
     110,
@@ -79,7 +106,7 @@ const sections = [
     await collect(lockupNames, async (name) => ({
       label: name,
       url: svgToUrl(await loadLockup(name)),
-      surface: name.endsWith('on-dark') ? dark : '#FFF4DF',
+      surface: name.endsWith('on-dark') ? dark : '#FFF4E0',
     })),
     5,
     150,
@@ -98,7 +125,7 @@ const sections = [
   ),
   section(
     'Baskı dokulu damga (240 px ve üstü)',
-    await collect(cityNames, async (name) => ({ label: name, url: svgToUrl(await loadPrintedStamp(name)), surface: '#FFF4DF' })),
+    await collect(cityNames, async (name) => ({ label: name, url: svgToUrl(await loadPrintedStamp(name)), surface: '#FFF4E0' })),
     4,
     330,
   ),
@@ -113,6 +140,16 @@ const sections = [
     await collect(cityNames, async (name) => ({ label: name, url: svgToUrl(await loadCityView(name)) })),
     8,
     210,
+  ),
+  section(
+    'Parçalardan kurulan pati penceresi ve haritada şehirlerin yeri',
+    [
+      { label: 'İstanbul, London, New York, Tokyo', url: svgToUrl(await pawWindowSvg(['istanbul', 'london', 'new-york', 'tokyo'])), surface: '#FFF4E0' },
+      { label: 'Lizbon, Kahire, Rio, Seul', url: svgToUrl(await pawWindowSvg(['lisbon', 'cairo', 'rio', 'seoul'])), surface: '#FFF4E0' },
+      { label: 'cities[…].map', url: svgToUrl(mapSvg) },
+    ],
+    3,
+    330,
   ),
   section(
     'Kelime çizimleri',
@@ -131,7 +168,7 @@ const sections = [
     await collect(windowNames, async (name) => ({
       label: name,
       url: await loadPawWindow(name),
-      surface: name === 'tofy-light-pad' ? dark : '#FFF4DF',
+      surface: name === 'tofy-light-pad' ? dark : '#FFF4E0',
     })),
     3,
     360,
@@ -161,7 +198,7 @@ const css = asset('font/fonts.css')
   .replace(/url\("\.\/([^"]+)"\)/g, (_, file: string) => `url("data:font/woff2;base64,${asset(`font/${file}`).toString('base64')}")`)
 
 const html = `<!doctype html><html lang="tr"><meta charset="utf-8"><style>${css}
-body{margin:0;padding:32px;width:1536px;background:#FFFAF0;color:${dark};font:400 15px/1.4 "Atkinson Hyperlegible Next","Atkinson Hyperlegible Next Fallback"}
+body{margin:0;padding:32px;width:1536px;background:#F7F5FF;color:${dark};font:400 15px/1.4 "Atkinson Hyperlegible Next","Atkinson Hyperlegible Next Fallback"}
 h1,h2{font-family:"Baloo 2","Baloo 2 Fallback";margin:28px 0 10px;line-height:1.1}h1{font-size:44px;margin-top:0}h2{font-size:26px}
 .grid{display:grid;gap:12px}figure{margin:0;min-width:0}figure div{display:flex;align-items:center;justify-content:center;padding:10px;border-radius:16px;overflow:hidden}
 img{max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain}figcaption{margin-top:4px;text-align:center;overflow-wrap:anywhere}

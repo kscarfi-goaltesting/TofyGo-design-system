@@ -1,0 +1,91 @@
+/*
+ * Basılan her şeyin ortak davranışı: ağır kalkar, hızlı basar, iz bırakır.
+ * Bileşen üç değişken verir: `--_pressed` basılı ton, `--_radius` köşe, `--_line` kenar kalınlığı (yoksa 0).
+ */
+:where(.tg-press) {
+  position: relative;
+  isolation: isolate;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  appearance: none;
+  transition: transform var(--tg-motion-press-out);
+}
+
+/* Basılı ton: hemen gelir, parmak kalkınca yavaşça silinir. */
+:where(.tg-press)::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: calc(var(--_radius, 0px) - var(--_line, 0px));
+  background-color: var(--_pressed);
+  opacity: 0;
+  content: '';
+  transition: opacity var(--tg-motion-trace);
+}
+
+/* Dokunma alanı: küçük boylar da en az 48 px'lik alandan basılır. */
+:where(.tg-press)::after {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  inline-size: max(100%, var(--tg-size-touch));
+  block-size: max(100%, var(--tg-size-touch));
+  transform: translate(-50%, -50%);
+  content: '';
+}
+
+@media (hover: hover) {
+  :where(.tg-press:hover)::before {
+    opacity: var(--tg-opacity-hover);
+  }
+}
+
+:where(.tg-press:active, .tg-press[data-pressed]) {
+  transform: translateY(var(--tg-offset-press));
+  transition: transform var(--tg-motion-press-in);
+}
+
+:where(.tg-press:active, .tg-press[data-pressed])::before {
+  opacity: var(--tg-opacity-pressed);
+  transition: opacity var(--tg-motion-press-in);
+}
+
+:where(.tg-press[data-disabled], .tg-press[data-loading]) {
+  transform: none;
+}
+
+:where(.tg-press[data-disabled]) {
+  cursor: not-allowed;
+}
+
+:where(.tg-press[data-disabled], .tg-press[data-loading])::before {
+  display: none;
+}
+
+/*
+ * Durum katmanı: seçili, doğru ya da henüz değil. Rengi ve kenarı öğenin üstüne `opacity` ile gelir.
+ * Bileşen `--_state-fill` ve `--_state-border` verir.
+ */
+:where(.tg-state) {
+  position: absolute;
+  z-index: -1;
+  inset: calc(-1 * var(--_line, 0px));
+  border: var(--_state-line, var(--_line, 0px)) solid var(--_state-border, transparent);
+  border-radius: var(--_radius);
+  background-color: var(--_state-fill, transparent);
+  opacity: 0;
+  transition: opacity var(--tg-motion-state);
+  pointer-events: none;
+}
+
+:where(.tg-state[data-visible]) {
+  opacity: 1;
+}
+
+@media (forced-colors: active) {
+  :where(.tg-state[data-visible]) {
+    border: var(--tg-line-width-selected) solid Highlight;
+  }
+}

@@ -47,6 +47,8 @@ const SCALE = 16;
 const MAX_BYTES = 1024;
 /** Solar ikonunda ince çizginin payı bunu geçerse ikon leke değil çizgi sayılır. */
 const MAX_THIN = 12;
+/** Bundan büyük ince parça kırıntı değil, ince çizgidir; onu çizgi kuralı yakalar. */
+const MAX_CRUMB = 6;
 
 const comma = (n: number, digits = 1) => n.toFixed(digits).replace('.', ',');
 
@@ -159,7 +161,7 @@ export function inspect(icon: BuiltIcon): { metrics: Metrics; findings: Finding[
 
   if (m.tight > 0) add(strict, 'gap', `1,5 birimden dar boşluk var (${comma(m.tight)} birim kare)`);
 
-  const crumbs = parts(mask).filter((p) => p.area > 0.02 && p.inscribed < rule.minStroke * 0.9);
+  const crumbs = parts(mask).filter((p) => p.area > 0.02 && p.area < MAX_CRUMB && p.inscribed < rule.minStroke * 0.9);
   if (crumbs.length && entry.source !== 'solar') {
     const at = crumbs.slice(0, 3).map((p) => `(${comma(p.center[0])}; ${comma(p.center[1])})`);
     add(strict, 'crumb', `${crumbs.length} kopuk küçük parça: ${at.join(', ')}. Büyüt ya da at`);

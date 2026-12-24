@@ -3,7 +3,7 @@ import { warnOnce } from './dev.ts';
 
 /** Kazanım geri alınmaz: iki değerden büyüğü kalır. Geçersiz sayı yok sayılır. */
 export function keepHighest(previous: number, next: number): number {
-  return Number.isFinite(next) && next > previous ? next : previous;
+  return Number.isFinite(next) && !(next <= previous) ? next : previous;
 }
 
 /** `useHighest` ayarları. */

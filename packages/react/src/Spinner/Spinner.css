@@ -1,12 +1,14 @@
-/* Dört parmak sırayla dolar, hepsi dolunca birlikte silinir. Azaltılmış harekette sabit durur. */
+/* Dört parmak 480 ms arayla dolar, hepsi dolunca birlikte silinir. Azaltılmış harekette süre 0 olur, dolu pati kalır. */
 .tg-spinner {
+  position: relative;
   display: inline-block;
   flex: none;
   inline-size: var(--_size);
-  aspect-ratio: 480 / 384;
-  color: var(--_color);
+  aspect-ratio: 5 / 4;
+  animation: tg-fade var(--tg-motion-fade) both;
   --_size: var(--tg-spinner-size-md);
-  --_color: currentcolor;
+  --_full: var(--tg-spinner-full);
+  --_empty: var(--tg-spinner-empty);
 }
 
 .tg-spinner:where([data-size='sm']) {
@@ -17,64 +19,128 @@
   --_size: var(--tg-spinner-size-lg);
 }
 
-.tg-spinner__pad {
-  fill: var(--_color);
-  opacity: 0.35;
+.tg-spinner:where([data-tone='inherit']) {
+  --_full: currentcolor;
+  --_empty: color-mix(in srgb, currentcolor calc(var(--tg-opacity-rest) * 100%), transparent);
 }
 
-.tg-spinner__toe {
-  fill: var(--_color);
-  opacity: 0.3;
-  transform-origin: center;
-  transform-box: fill-box;
-  animation: tg-spinner-toe calc(var(--tg-delay-loading-toe) * 5) var(--tg-ease-flow) infinite both;
-  animation-delay: calc(var(--tg-delay-loading-toe) * var(--_index));
+.tg-spinner :where(.tg-paw__toe) {
+  animation: tg-spinner-press var(--tg-motion-loading) infinite;
+  animation-delay: calc(var(--tg-delay-loading-toe) * var(--_toe));
 }
 
-.tg-spinner__toe[data-index='0'] {
-  --_index: 0;
+.tg-spinner :where(.tg-paw__toe) .tg-paw__full {
+  opacity: 1;
+  animation: var(--_fill) var(--tg-motion-loading) infinite;
 }
 
-.tg-spinner__toe[data-index='1'] {
-  --_index: 1;
+.tg-spinner :where([data-toe='0']) {
+  --_toe: 0;
+  --_fill: tg-spinner-reading;
 }
 
-.tg-spinner__toe[data-index='2'] {
-  --_index: 2;
+.tg-spinner :where([data-toe='1']) {
+  --_toe: 1;
+  --_fill: tg-spinner-listening;
 }
 
-.tg-spinner__toe[data-index='3'] {
-  --_index: 3;
+.tg-spinner :where([data-toe='2']) {
+  --_toe: 2;
+  --_fill: tg-spinner-speaking;
 }
 
-@keyframes tg-spinner-toe {
-  0%,
-  8% {
-    opacity: 0.3;
-    transform: scale(0.82);
+.tg-spinner :where([data-toe='3']) {
+  --_toe: 3;
+  --_fill: tg-spinner-writing;
+}
+
+/* 2400 ms: kalkış 120, basış 80, oturuş 140. */
+@keyframes tg-spinner-press {
+  0% {
+    transform: none;
+    animation-timing-function: var(--tg-ease-lift);
   }
 
-  18%,
+  5% {
+    transform: scale(var(--tg-scale-lifted));
+    animation-timing-function: var(--tg-ease-press);
+  }
+
+  8.33% {
+    transform: scale(var(--tg-scale-pressed));
+    animation-timing-function: var(--tg-ease-settle);
+  }
+
+  14.17%,
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes tg-spinner-reading {
+  0%,
+  5% {
+    opacity: 0;
+  }
+
+  8.33%,
   80% {
     opacity: 1;
-    transform: scale(1);
   }
 
-  96%,
+  95%,
   100% {
-    opacity: 0.3;
-    transform: scale(1);
+    opacity: 0;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .tg-spinner__toe {
-    animation: none;
+@keyframes tg-spinner-listening {
+  0%,
+  25% {
+    opacity: 0;
+  }
+
+  28.33%,
+  80% {
     opacity: 1;
   }
+
+  95%,
+  100% {
+    opacity: 0;
+  }
 }
 
-.tg-spinner:where([data-motion='reduce']) .tg-spinner__toe {
-  animation: none;
-  opacity: 1;
+@keyframes tg-spinner-speaking {
+  0%,
+  45% {
+    opacity: 0;
+  }
+
+  48.33%,
+  80% {
+    opacity: 1;
+  }
+
+  95%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes tg-spinner-writing {
+  0%,
+  65% {
+    opacity: 0;
+  }
+
+  68.33%,
+  80% {
+    opacity: 1;
+  }
+
+  95%,
+  100% {
+    opacity: 0;
+  }
 }

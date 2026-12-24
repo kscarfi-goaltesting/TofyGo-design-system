@@ -1,0 +1,85 @@
+import { userEvent } from 'vitest/browser';
+import { controlSizes } from '@tofygo/core';
+import { ListenIcon } from '@tofygo/icons';
+import { describe, expect, it, vi } from 'vitest';
+import { expectNoAxeProblems, render, touchSize } from '../../test/render.tsx';
+import { Button } from './Button.tsx';
+
+const heights = { xs: 32, sm: 40, md: 48, lg: 56, xl: 64 };
+
+describe('Button', () => {
+  it('dokunuş, Boşluk ve Enter aynı işi yapar, sesi ve titreşimi ister', async () => {
+    const onPress = vi.fn();
+    const { getByRole, onSound, onHaptic } = await render(<Button onPress={onPress}>Continue</Button>);
+    await getByRole('button', { name: 'Continue' }).click();
+    await userEvent.keyboard(' ');
+    await userEvent.keyboard('{Enter}');
+    expect(onPress).toHaveBeenCalledTimes(3);
+    expect(onSound.mock.calls).toEqual([['button'], ['button'], ['button']]);
+    expect(onHaptic).toHaveBeenLastCalledWith('press');
+  });
+
+  it('ikincil buton hafif ses ister', async () => {
+    const { getByRole, onSound } = await render(<Button variant="secondary">Listen</Button>);
+    await getByRole('button').click();
+    expect(onSound).toHaveBeenCalledExactlyOnceWith('tap');
+  });
+
+  it('kapalıyken okunur ve odaklanır ama basılmaz', async () => {
+    const onPress = vi.fn();
+    const { getByRole } = await render(<Button disabled onPress={onPress}>Continue</Button>);
+    const button = getByRole('button', { name: 'Continue' });
+    await expect.element(button).toHaveAttribute('aria-disabled', 'true');
+    await userEvent.tab();
+    await expect.element(button).toHaveFocus();
+    await userEvent.keyboard('{Enter}');
+    await button.click({ force: true });
+    expect(onPress).not.toHaveBeenCalled();
+  });
+
+  it('kapalı gönder butonu formu göndermez', async () => {
+    const onSubmit = vi.fn((event: Event) => event.preventDefault());
+    const { container, getByRole } = await render(
+      <form>
+        <Button type="submit" disabled>
+          Send
+        </Button>
+      </form>,
+    );
+    container.querySelector('form')!.addEventListener('submit', onSubmit);
+    await getByRole('button').click({ force: true });
+    expect(onSubmit).not.toHaveBeenCalled();
+  });
+
+  it('iş sürerken basılmaz, durumunu söyler', async () => {
+    const onPress = vi.fn();
+    const { getByRole } = await render(<Button loading loadingLabel="Saving…" onPress={onPress}>Save</Button>);
+    await expect.element(getByRole('status')).toHaveTextContent('Saving…');
+    await getByRole('button').click({ force: true });
+    expect(onPress).not.toHaveBeenCalled();
+  });
+
+  it('beş boy tam yükseklikte, dokunma alanı en az 48 px', async () => {
+    const { getByTestId } = await render(controlSizes.map((size) => <Button key={size} size={size} testID={size} icon={ListenIcon}>Go</Button>));
+    for (const size of controlSizes) {
+      const element = getByTestId(size).element();
+      expect(element.getBoundingClientRect().height).toBe(heights[size]);
+      expect(touchSize(element).height).toBeGreaterThanOrEqual(48);
+    }
+  });
+
+  it('erişilebilirlik sorunu yok', async () => {
+    const { container } = await render(
+      <>
+        <Button>Continue</Button>
+        <Button variant="secondary">Listen</Button>
+        <Button variant="quiet">Skip</Button>
+        <Button variant="accent">Press</Button>
+        <Button variant="critical">Delete</Button>
+        <Button disabled>Continue</Button>
+        <Button loading>Save</Button>
+      </>,
+    );
+    await expectNoAxeProblems(container);
+  });
+});

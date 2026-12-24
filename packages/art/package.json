@@ -7,24 +7,28 @@
   "type": "module",
   "sideEffects": ["*.css"],
   "exports": {
-    ".": "./src/index.ts",
-    "./native": "./src/native.ts",
-    "./native/extra": "./src/native-extra.ts",
+    ".": { "react-native": "./src/index.native.ts", "default": "./src/index.ts" },
+    "./native": { "types": "./native/index.d.ts", "react-native": "./native/index.js", "default": "./native/web.js" },
+    "./native/extra": { "types": "./native/extra.d.ts", "react-native": "./native/extra.js", "default": "./native/extra.web.js" },
     "./fonts.css": "./assets/font/fonts.css",
     "./assets/*": "./assets/*",
     "./package.json": "./package.json"
   },
   "publishConfig": {
     "exports": {
-      ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
-      "./native": { "types": "./dist/native.d.ts", "default": "./dist/native.js" },
-      "./native/extra": { "types": "./dist/native-extra.d.ts", "default": "./dist/native-extra.js" },
+      ".": {
+        "react-native": { "types": "./dist/index.native.d.ts", "default": "./dist/index.native.js" },
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "./native": { "types": "./native/index.d.ts", "react-native": "./native/index.js", "default": "./native/web.js" },
+      "./native/extra": { "types": "./native/extra.d.ts", "react-native": "./native/extra.js", "default": "./native/extra.web.js" },
       "./fonts.css": "./assets/font/fonts.css",
       "./assets/*": "./assets/*",
       "./package.json": "./package.json"
     }
   },
-  "files": ["dist", "assets", "LICENSE-THIRD-PARTY.md"],
+  "files": ["dist", "assets", "native", "LICENSE-THIRD-PARTY.md"],
   "scripts": {
     "generate": "node build/generate.ts",
     "preview": "node build/contact-sheet.ts",

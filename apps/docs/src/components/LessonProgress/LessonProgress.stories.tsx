@@ -1,0 +1,37 @@
+import { useState } from 'react';
+import { Button, LessonProgress, Stack } from '@tofygo/ui';
+import type { Meta, StoryObj } from '../../story.ts';
+
+const meta = {
+  id: 'lesson-progress',
+  title: 'Bileşenler/Soru/LessonProgress',
+  component: LessonProgress,
+  args: { value: 6, total: 10 },
+} satisfies Meta<typeof LessonProgress>;
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Default: Story = {};
+export const Moving: Story = {
+  render: function Render(args) {
+    const [value, setValue] = useState(3);
+    return (
+      <Stack gap="md">
+        <LessonProgress {...args} value={value} />
+        <Button onPress={() => setValue(value + 1)}>Next</Button>
+      </Stack>
+    );
+  },
+};
+
+export const Overview: Story = {
+  render: () => (
+    <Stack gap="md">
+      {[0, 1, 4, 9, 10].map((value) => (
+        <LessonProgress key={value} value={value} total={10} />
+      ))}
+      <LessonProgress value={2} total={5} />
+      <LessonProgress value={12} total={20} />
+    </Stack>
+  ),
+};

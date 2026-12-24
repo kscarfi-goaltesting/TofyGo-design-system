@@ -1,0 +1,52 @@
+import { userEvent } from 'vitest/browser';
+import { controlSizes } from '@tofygo/core';
+import { describe, expect, it, vi } from 'vitest';
+import { expectNoAxeProblems, render } from '../../test/render.tsx';
+import { TextField } from './TextField.tsx';
+
+describe('TextField', () => {
+  it('etiketi, açıklaması ve sonucu alana bağlıdır', async () => {
+    const { getByLabelText } = await render(<TextField label="Email" description="One report a week." status="not-yet" message="Add the part after the @ sign." />, { audience: 'adult' });
+    const field = getByLabelText('Email');
+    await expect.element(field).toHaveAccessibleDescription('One report a week. Add the part after the @ sign.');
+    await expect.element(field).toHaveAttribute('aria-invalid', 'true');
+  });
+
+  it('çocuğa "geçersiz" denmez', async () => {
+    const { getByLabelText } = await render(<TextField label="Word" status="not-yet" message="Not yet. Listen once more." />);
+    expect(getByLabelText('Word').element().hasAttribute('aria-invalid')).toBe(false);
+  });
+
+  it('yazılanı bildirir, denetimli de denetimsiz de çalışır', async () => {
+    const onChange = vi.fn();
+    const { getByLabelText, update } = await render(<TextField label="Class" defaultValue="Blue" onChange={onChange} />);
+    await userEvent.type(getByLabelText('Class'), ' Whales');
+    expect(onChange).toHaveBeenLastCalledWith('Blue Whales');
+    await update(<TextField label="Class" value="Red" onChange={onChange} />);
+    await expect.element(getByLabelText('Class')).toHaveValue('Red');
+  });
+
+  it('kalan harfi söyler', async () => {
+    const { getByText } = await render(<TextField label="Class" maxLength={12} defaultValue="Blue" />);
+    await expect.element(getByText('8 characters left')).toBeVisible();
+  });
+
+  it('butonla aynı yüksekliktedir', async () => {
+    const { container } = await render(controlSizes.map((size) => <TextField key={size} size={size} label={size} />));
+    const heights = [...container.querySelectorAll('.tg-field__box')].map((box) => box.getBoundingClientRect().height);
+    expect(heights).toEqual([32, 40, 48, 56, 64]);
+  });
+
+  it('erişilebilirlik sorunu yok', async () => {
+    const { container } = await render(
+      <>
+        <TextField label="Default" placeholder="Example" />
+        <TextField label="Not yet" status="not-yet" message="Add a number." />
+        <TextField label="Correct" status="correct" message="This works." />
+        <TextField label="Read only" readOnly value="Example" />
+        <TextField label="Disabled" disabled value="Example" />
+      </>,
+    );
+    await expectNoAxeProblems(container);
+  });
+});

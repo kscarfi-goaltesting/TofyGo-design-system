@@ -1,7 +1,7 @@
 /**
  * Mantığın kullandığı süreler, milisaniye.
- * Her birinin `motion` token'ında bir karşılığı vardır. Bileşen süreyi token'dan okur; burası yalnızca
- * sıra ve bekleme içindir. İkisinin aynı kaldığı testle denetlenir.
+ * Bileşen hareketin süresini token'dan okur; burası yalnızca sıra ve bekleme içindir.
+ * Hepsinin token'da karşılığı vardır; aynı kaldıkları testle denetlenir.
  */
 export const timing = {
   /** Yükleme göstergesi ilk bir saniye görünmez. */
@@ -20,6 +20,10 @@ export const timing = {
   answerColor: 100,
   /** Geri bildirim çubuğunun gelişi. */
   answerBar: 280,
+  /** Kapanan katmanın çıkışı. */
+  close: 180,
+  /** Azaltılmış harekette son durumun belirmesi. */
+  reduced: 150,
   /** "Henüz değil" okunun bir turu. */
   answerRetryTurn: 420,
   /** Tofy'nin doğru cevap hareketi. */
@@ -32,10 +36,10 @@ export const timing = {
   cityCelebration: 2800,
   /** Haritada bir adım. */
   journeyStep: 170,
-  /** Eşleşmeyen iki kartın açık kaldığı süre. Çocuk ikisini de okuyabilmeli. */
-  memoryHold: 1200,
   /** Kısa haberin ekranda kaldığı süre. */
   toast: 6000,
+  /** Eşleşmeyen iki kartın açık kaldığı süre. Çocuk ikisini de okuyabilmeli. */
+  memoryHold: 1200,
   /** İçinde eylem olan haber daha uzun kalır. */
   toastWithAction: 10_000,
   /** Yazarak seçmede iki tuş arasındaki en uzun ara. */

@@ -22,10 +22,10 @@ const line = (name: string, f: Finding) =>
 
 /** Zayıf yerleri renkli karelerle gösterir: turuncu ince çizgi, mavi dar boşluk. */
 function spotsSvg(icon: BuiltIcon): string {
-  const mask = maskOf(icon, 8);
+  const mask = maskOf(icon);
   const { ink, gap } = weakSpots(mask);
   const cell = (color: string) => (p: number) =>
-    `<rect x="${(p % mask.size) / 8}" y="${Math.floor(p / mask.size) / 8}" width=".13" height=".13" fill="${color}"/>`;
+    `<rect x="${(p % mask.size) / mask.scale}" y="${Math.floor(p / mask.size) / mask.scale}" width=".07" height=".07" fill="${color}"/>`;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">${ink
     .flatMap((r) => r.pixels.map(cell('#E8590C')))
     .join('')}${gap.flatMap((r) => r.pixels.map(cell('#1C7ED6'))).join('')}</svg>`;
@@ -95,7 +95,7 @@ async function comparison(
   <h2>24 px'te en yakın 12 Solar Bold ikonu</h2>
   <div class="row px24">${cells.map((c) => `<div class="cell">${c.svg}<span>${c.label}<br><small>${c.note}</small></span></div>`).join('')}</div>
   <h2>Aynı sıra, yoğunluğu 1 olan ekrandaki pikselleriyle (3 kat büyük)</h2>
-  <div class="row">${cells.map((c, i) => `<div class="cell"><canvas width="24" height="24" data-i="${i}"></canvas></div>`).join('')}</div>`;
+  <div class="row">${cells.map((_, i) => `<div class="cell"><canvas width="24" height="24" data-i="${i}"></canvas></div>`).join('')}</div>`;
 
   const dir = new URL('sheets/', root);
   mkdirSync(dir, { recursive: true });

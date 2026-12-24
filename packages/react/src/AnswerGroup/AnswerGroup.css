@@ -1,0 +1,17 @@
+/* Şıklar birlikte belirir, teker teker gelmez: hepsi aynı anda okunabilmeli. */
+.tg-answer-group {
+  display: grid;
+  gap: var(--tg-space-xs);
+  min-inline-size: 0;
+  animation: tg-fade var(--tg-motion-fade) both;
+}
+
+.tg-answer-group:where([data-layout='grid']) {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--tg-answer-option-tile-min)), 1fr));
+}
+
+/* Dokunuş hareketi yarıda keser: her şey son hâline geçer. */
+.tg-answer-group:where([data-settled]) :where(.tg-state, .tg-mark, .tg-icon, .tg-answer-option__word) {
+  transition: none;
+  animation: none;
+}

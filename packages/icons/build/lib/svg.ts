@@ -14,20 +14,29 @@ const pathTag = (p: IconData['paths'][number]) =>
 const open = (icon: IconData) =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${icon.grid} ${icon.grid}" fill="currentColor">`;
 
-export const staticSvg = (icon: IconData): string => `${open(icon)}${icon.paths.map(pathTag).join('')}</svg>\n`;
+/** Dosya tek başına ya da `<img>` içinde açılınca marka rengiyle görünür; sayfaya gömülünce yazının rengini alır. */
+const rootColor = `svg:root{color:${nightTrain}}`;
+
+export const staticSvg = (icon: IconData): string =>
+  `${open(icon)}<style>${rootColor}</style>${icon.paths.map(pathTag).join('')}</svg>\n`;
 
 const unitOf = (p: IconMotionProperty) => (p === 'rotate' ? 'deg' : p.startsWith('translate') ? 'px' : '');
 
 const frameValue = (p: IconMotionProperty, v: number) =>
   p === 'opacity' ? `opacity:${num(v)}` : `transform:${p}(${num(v)}${unitOf(p)})`;
 
-/** Hareketin ardından gelen dinlenme. Üç tur 5 saniyeyi geçmez, sonra ikon durur (WCAG 2.2.2). */
+/** Hareketin ardından gelen dinlenme. */
 const rest = 1000;
-const rounds = 3;
+/** Kendiliğinden başlayan hareket 5 saniyeyi geçmez, sonra ikon durur (WCAG 2.2.2). En çok üç tur. */
+const roundsIn = (total: number) => Math.min(3, Math.floor(5000 / total));
+
+/** Son kare ikonun düz çizimi mi? Değilse hareket durum değiştiriyordur (aç-kapa oku). */
+const endsAtRest = (p: IconMotionProperty, last: number) =>
+  p === 'rotate' ? last % 360 === 0 : last === (p.startsWith('translate') ? 0 : 1);
 
 /**
  * Canlı SVG: betiksiz, yalnızca CSS. Her iz kendi <g> öğesindedir; aynı parçanın dönmesi ve boyutu birbirini ezmez.
- * Durum değiştiren hareket (son karesi ilk karesinden farklı) gidip geri gelir.
+ * Durum değiştiren hareket gidip geri gelir; dosya her zaman düz çizimle biter.
  */
 export function liveSvg(icon: IconData): string | undefined {
   const motion = motionFor(icon);
@@ -38,8 +47,7 @@ export function liveSvg(icon: IconData): string | undefined {
   const wrap = (part: string, inner: string): string =>
     (motion.parts[part] ?? []).reduceRight((content, track) => {
       const name = `m${id++}`;
-      const first = track.keyframes[0]!.value;
-      const returns = part === 'all' && track.keyframes.at(-1)!.value % 360 !== first % 360 && first === 0;
+      const returns = !endsAtRest(track.property, track.keyframes.at(-1)!.value);
       const total = returns ? motion.duration * 2 + rest * 1.4 : motion.duration + rest;
       const at = (ms: number) => `${num((ms / total) * 100)}%`;
       const frames: IconMotionKeyframe[] = [...track.keyframes];
@@ -54,7 +62,7 @@ export function liveSvg(icon: IconData): string | undefined {
       const curve = `cubic-bezier(${iconEasings[track.easing satisfies IconMotionEasing].join(',')})`;
       rules.push(
         `@keyframes ${name}{${body}}`,
-        `.${name}{animation:${name} ${num(total)}ms ${curve} ${rounds} both` +
+        `.${name}{animation:${name} ${num(total)}ms ${curve} ${roundsIn(total)} both` +
           (track.property === 'opacity' ? '}' : `;transform-origin:${num(track.origin[0])}px ${num(track.origin[1])}px}`),
       );
       return `<g class="${name}">${content}</g>`;
@@ -63,7 +71,7 @@ export function liveSvg(icon: IconData): string | undefined {
   const drawn = icon.paths.map((p) => (p.part ? wrap(p.part, pathTag(p)) : pathTag(p))).join('');
   const all = wrap('all', drawn);
   return (
-    `${open(icon)}<style>svg:root{color:${nightTrain}}${rules.join('')}` +
+    `${open(icon)}<style>${rootColor}${rules.join('')}` +
     `@media (prefers-reduced-motion:reduce){g{animation:none!important}}</style>${all}</svg>\n`
   );
 }

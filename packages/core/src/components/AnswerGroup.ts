@@ -7,7 +7,7 @@ export interface AnswerGroupProps extends CommonProps, AnswerFlowConfig {
   /** Sorunun cümlesi. Ekran okuyucu şıklardan önce okur. */
   label: string;
   /** İki ile dört şık. */
-  options: readonly Pick<AnswerOptionProps, 'value' | 'label' | 'word' | 'source'>[];
+  options: readonly Pick<AnswerOptionProps, 'value' | 'label' | 'word' | 'source' | 'lang'>[];
   /** `useAnswerFlow()` sonucu. FeedbackBar da kullanılıyorsa ikisine aynısı verilir. */
   flow?: AnswerFlow | undefined;
   onChoose?: ((value: string) => void) | undefined;

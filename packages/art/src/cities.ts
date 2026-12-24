@@ -14,8 +14,17 @@ export interface City {
   readonly time: DayTime
   /** Sahnenin zemin rengi. Sahnenin yanında kalan boşluk bu renkle dolar. */
   readonly ground: 'street-light' | 'dusk' | 'paper' | 'night-train'
-  /** Sahnenin dar yerde ortalanacak noktası: genişliğin payı, 0-1. */
+  /**
+   * Sahne kabından genişse ortada kalacak nokta: genişliğin payı, 0-1. Pati penceresinin parmağında da
+   * bu nokta ortadadır. İlk dört şehrinki kitteki onaylı pencerede ölçüldü (`iz/TofyGo-pencere-bos.png`),
+   * ötekiler marka sitesinin pencere kurucusundan alındı.
+   */
   readonly focusX: number
+  /**
+   * `world-map` sahnesindeki yeri: genişliğin ve yüksekliğin payı, 0-1. Haritada şehir noktası
+   * çizili değildir; yer, çizimin kara biçimine bakılarak ölçüldü.
+   */
+  readonly map: { readonly x: number; readonly y: number }
 }
 
 /** Günün dört saati, pati penceresindeki sırasıyla. */
@@ -33,6 +42,7 @@ export const cities: Readonly<Record<CityName, City>> = {
     time: 'noon',
     ground: 'dusk',
     focusX: 0.66,
+    map: { x: 0.541, y: 0.446 },
   },
   istanbul: {
     name: 'Istanbul',
@@ -43,7 +53,8 @@ export const cities: Readonly<Record<CityName, City>> = {
     altTr: 'Vapur iskelede, yokuşta dar evler.',
     time: 'morning',
     ground: 'street-light',
-    focusX: 0.36,
+    focusX: 0.479,
+    map: { x: 0.536, y: 0.359 },
   },
   lisbon: {
     name: 'Lisbon',
@@ -55,6 +66,7 @@ export const cities: Readonly<Record<CityName, City>> = {
     time: 'morning',
     ground: 'street-light',
     focusX: 0.62,
+    map: { x: 0.430, y: 0.386 },
   },
   london: {
     name: 'London',
@@ -65,7 +77,8 @@ export const cities: Readonly<Record<CityName, City>> = {
     altTr: 'Yağmurda sıra evler, bir şemsiye.',
     time: 'noon',
     ground: 'dusk',
-    focusX: 0.62,
+    focusX: 0.5415,
+    map: { x: 0.460, y: 0.297 },
   },
   'new-york': {
     name: 'New York',
@@ -76,7 +89,8 @@ export const cities: Readonly<Record<CityName, City>> = {
     altTr: 'Tuğla evlerin üstünden geçen tren.',
     time: 'afternoon',
     ground: 'paper',
-    focusX: 0.5,
+    focusX: 0.392,
+    map: { x: 0.253, y: 0.354 },
   },
   rio: {
     name: 'Rio de Janeiro',
@@ -88,6 +102,7 @@ export const cities: Readonly<Record<CityName, City>> = {
     time: 'afternoon',
     ground: 'paper',
     focusX: 0.5,
+    map: { x: 0.317, y: 0.744 },
   },
   seoul: {
     name: 'Seoul',
@@ -99,6 +114,7 @@ export const cities: Readonly<Record<CityName, City>> = {
     time: 'evening',
     ground: 'night-train',
     focusX: 0.52,
+    map: { x: 0.854, y: 0.410 },
   },
   tokyo: {
     name: 'Tokyo',
@@ -109,7 +125,8 @@ export const cities: Readonly<Record<CityName, City>> = {
     altTr: 'Akşam dükkânları, bir bisiklet.',
     time: 'evening',
     ground: 'night-train',
-    focusX: 0.52,
+    focusX: 0.411,
+    map: { x: 0.894, y: 0.418 },
   },
 }
 

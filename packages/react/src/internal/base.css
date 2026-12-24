@@ -1,5 +1,7 @@
 /* Bütün bileşenlerin ortak zemini. Seçiciler `:where` içinde: uygulamanın tek sınıfı her zaman kazanır. */
-:where([class^='tg-'], [class*=' tg-'], [class^='tg-']::before, [class^='tg-']::after) {
+:where([class^='tg-'], [class*=' tg-']),
+:where([class^='tg-'], [class*=' tg-'])::before,
+:where([class^='tg-'], [class*=' tg-'])::after {
   box-sizing: border-box;
 }
 
@@ -14,8 +16,13 @@
   font: var(--tg-type-body);
 }
 
+/*
+ * Uygulamanın dış kabı. Başlık boyu ve düzen kırılımları en yakın kaba bakar.
+ * `contain-intrinsic-inline-size`: kap içeriğinden genişlik almaz; ortalanmış bir düzende sıfıra inmesin.
+ */
 :where(.tg-root) {
   container: tg / inline-size;
+  contain-intrinsic-inline-size: var(--tg-size-content-default);
   min-block-size: 100%;
   background-color: var(--tg-surface-canvas);
   -webkit-text-size-adjust: 100%;
@@ -33,4 +40,45 @@
   clip-path: inset(50%);
   white-space: nowrap;
   border: 0;
+}
+
+/*
+ * Ortak gelişler. Bileşen ikisini birlikte yazar:
+ *   animation: tg-rise var(--tg-motion-open) both, tg-fade var(--tg-motion-fade) both;
+ * Azaltılmış harekette ilki token'dan 0 ms olur, geriye 150 ms'lik belirme kalır.
+ */
+@keyframes tg-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes tg-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes tg-rise {
+  from {
+    transform: translateY(var(--tg-offset-enter));
+  }
+}
+
+@keyframes tg-slide-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes tg-slide-down {
+  to {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes tg-turn {
+  to {
+    transform: rotate(360deg);
+  }
 }

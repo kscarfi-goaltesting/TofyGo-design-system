@@ -1,31 +1,43 @@
-.tg-tofy {
+.tg-tofy-stage {
   position: relative;
-  display: inline-block;
+  display: block;
   flex: none;
   inline-size: var(--_size);
-  aspect-ratio: 1 / 1;
+  max-inline-size: 100%;
+  aspect-ratio: 1;
   --_size: var(--tg-tofy-stage-size-md);
 }
 
-.tg-tofy:where([data-size='sm']) {
+.tg-tofy-stage:where([data-size='sm']) {
   --_size: var(--tg-tofy-stage-size-sm);
 }
 
-.tg-tofy:where([data-size='lg']) {
+.tg-tofy-stage:where([data-size='lg']) {
   --_size: var(--tg-tofy-stage-size-lg);
 }
 
-.tg-tofy__still,
-.tg-tofy__lottie {
+.tg-tofy-stage__still,
+.tg-tofy-stage__motion,
+.tg-tofy-stage__greet {
   position: absolute;
   inset: 0;
 }
 
-.tg-tofy__still :where(svg) {
-  inline-size: 100%;
-  block-size: 100%;
+/* Hareketin ilk karesi çizilince duran kare aradan çekilir. */
+.tg-tofy-stage:where([data-playing]) .tg-tofy-stage__still {
+  visibility: hidden;
 }
 
-.tg-tofy__lottie:where([data-hidden='true']) {
-  visibility: hidden;
+.tg-tofy-stage__greet {
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--tg-radius-card);
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  appearance: none;
 }

@@ -1,91 +1,72 @@
+/* Kart bir kaptır: içindeki başlık kartın genişliğine göre boy alır. */
 .tg-card {
   position: relative;
-  display: block;
-  border-radius: var(--tg-card-radius);
-  background-color: var(--tg-card-fill);
-  padding: var(--_padding);
+  isolation: isolate;
+  container: tg / inline-size;
+  contain-intrinsic-inline-size: var(--tg-card-basis);
+  padding: calc(var(--_padding) - var(--_line));
+  border: var(--_line) solid var(--tg-card-border);
+  border-radius: var(--_radius);
+  background-color: var(--_fill);
   text-align: start;
+  --_radius: var(--tg-card-radius);
+  --_padding: var(--tg-card-padding-lg);
+  --_line: 0px;
+  --_fill: var(--tg-card-fill);
+  --_pressed: var(--tg-card-pressed);
+  --_state-fill: var(--tg-card-selected-fill);
+  --_state-border: var(--tg-card-selected-border);
+  --_state-line: var(--tg-line-width-selected);
+}
+
+.tg-card:where([data-size='md']) {
   --_padding: var(--tg-card-padding-md);
 }
 
-.tg-card:where([data-size='lg']) {
-  --_padding: var(--tg-card-padding-lg);
+/* Kenar yalnızca dokunulan kartta görünür: çocuk neye basılacağını buradan anlar. */
+.tg-card:where(.tg-press) {
+  --_line: var(--tg-line-width-control);
+}
+
+.tg-card__content:where([data-marked]) {
+  padding-inline-end: calc(var(--tg-size-icon-sm) + var(--tg-space-xs));
+}
+
+.tg-card__mark {
+  position: absolute;
+  inset-block-start: calc(var(--tg-space-sm) - var(--_line));
+  inset-inline-end: calc(var(--tg-space-sm) - var(--_line));
 }
 
 .tg-card__press {
   position: absolute;
   z-index: 1;
-  inset: 0;
-  border: 0;
-  border-radius: inherit;
-  background: transparent;
+  inset: calc(-1 * var(--_line));
+  inline-size: calc(100% + 2 * var(--_line));
+  margin: 0;
   padding: 0;
-  font: inherit;
-  color: inherit;
-  text-align: inherit;
-  cursor: pointer;
+  border: 0;
+  border-radius: var(--_radius);
+  background: none;
+  cursor: inherit;
   appearance: none;
 }
 
-.tg-card:where(:has(> .tg-card__press))::after {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  border: var(--tg-line-width-control) solid var(--tg-card-border);
-  pointer-events: none;
-  content: '';
-}
-
-.tg-card:where(:has(> .tg-card__press:active)) {
-  transform: translateY(var(--tg-offset-press));
-  transition: transform var(--tg-motion-press-in);
-}
-
-.tg-card:where(:has(> .tg-card__press)):not(:has(> .tg-card__press:active)) {
-  transition: transform var(--tg-motion-press-out);
-}
-
-.tg-card:where(:has(> .tg-card__press:hover)) {
-  background-color: var(--tg-card-pressed);
-}
-
-.tg-card[data-selected]::after {
-  border-width: var(--tg-line-width-selected);
-  border-color: var(--tg-card-selected-border);
-}
-
-.tg-card[data-selected] {
-  background-color: var(--tg-card-selected-fill);
-}
-
-.tg-card__content {
-  position: relative;
-  z-index: 2;
-  pointer-events: none;
-}
-
-.tg-card__content :where(a, button, input, select, textarea) {
-  pointer-events: auto;
-  position: relative;
-  z-index: 1;
-}
-
-.tg-card__check {
-  position: absolute;
-  z-index: 3;
-  inset-block-start: var(--tg-space-xs);
-  inset-inline-end: var(--tg-space-xs);
-  opacity: 0;
-  transform: scale(0.6);
-  transition: opacity var(--tg-motion-check), transform var(--tg-motion-check);
-}
-
-.tg-card[data-selected] .tg-card__check {
-  opacity: 1;
-  transform: scale(1);
-}
-
 .tg-card:where([data-disabled]) {
-  opacity: 0.56;
-  cursor: not-allowed;
+  color: var(--tg-card-disabled-text);
+  --_line: 0px;
+  --tg-icon-default: currentcolor;
+  --tg-icon-primary: currentcolor;
+  --tg-icon-ink: currentcolor;
+  --_fill: var(--tg-card-disabled-fill);
+}
+
+@media (forced-colors: active) {
+  .tg-card {
+    border: var(--tg-line-width-control) solid CanvasText;
+  }
+
+  .tg-card:where([data-disabled]) {
+    border-color: GrayText;
+  }
 }
