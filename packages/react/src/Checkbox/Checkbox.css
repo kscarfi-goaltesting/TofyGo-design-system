@@ -1,0 +1,31 @@
+/* Satırın kendisi `internal/choice.css` içindedir. */
+.tg-checkbox {
+  min-inline-size: 0;
+  contain: layout;
+  --_column: var(--tg-choice-box-md);
+}
+
+.tg-checkbox:where([data-size='sm']) {
+  --_column: var(--tg-choice-box-sm);
+}
+
+.tg-checkbox:where([data-size='lg']) {
+  --_column: var(--tg-choice-box-lg);
+}
+
+/* Sonucun ikonu kutunun, cümlesi adın altına gelir. */
+.tg-checkbox__message {
+  display: grid;
+  grid-template-columns: var(--_column) minmax(0, 1fr);
+  column-gap: var(--tg-choice-gap);
+  align-items: center;
+  justify-items: center;
+  color: var(--tg-text-default);
+  font: var(--tg-type-helper);
+}
+
+.tg-checkbox__text {
+  grid-column: 2;
+  justify-self: start;
+  max-inline-size: var(--tg-measure);
+}
