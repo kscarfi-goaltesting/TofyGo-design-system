@@ -2,14 +2,19 @@
   max-inline-size: var(--tg-number-input-max-width);
 }
 
-/* Sayı ve birimi birlikte ortada durur. */
+/* Sayı ve birimi birlikte ortada durur. Sayı hiç kesilmez; yan yana sığmazlarsa birim alt satıra iner. */
 .tg-number-input__value {
   display: flex;
-  flex: 1 1 auto;
+  flex: 1 1 0%;
+  flex-wrap: wrap;
   gap: var(--tg-number-input-gap);
   align-items: baseline;
   justify-content: center;
   min-inline-size: 0;
+}
+
+.tg-number-input__value > .tg-field__suffix {
+  max-inline-size: 100%;
 }
 
 /* Giriş yazdığı sayı kadar yer tutar: görünmeyen aynı yazı genişliği verir. */

@@ -26,10 +26,12 @@ export default {
   ],
   behavior: [
     { topic: 'Yazarken', text: 'Alan karışmaz. Çıkınca ya da Enter ile değer okunur.' },
-    { topic: 'Sınırın dışı', text: 'Sayı en yakın sınıra çekilir ve altına "Between 5 and 60" yazar.' },
-    { topic: 'Boşaltma', text: '`onChange(null)` gelir. Boş ile sıfır ayrı şeylerdir.' },
+    { topic: 'Hata hâli', text: 'Sınırın dışındaki sayı en yakın sınıra çekilir ve altına “Between 5 and 60” yazar. Başka bir nedeni `message` söyler.' },
+    { topic: 'Boş hâl', text: 'Alan silinince `onChange(null)` gelir. Boş ile sıfır ayrı şeylerdir.' },
     { topic: 'Dil', text: 'Türkçede ondalık virgülle, İngilizcede noktayla yazılır. Öbürü de okunur.' },
     { topic: 'Genişlik', text: 'En çok 240 px. İki buton birbirine yakın kalır.' },
+    { topic: 'Dar kap', text: 'Alan daralır, iki buton boyunu korur. Etiket alt satıra iner.' },
+    { topic: 'Uzun metin', text: 'Sayı kısadır. `unit` yazısını kısa tutun: “min”, “kg”.' },
   ],
   motion: { moments: [{ when: 'Butona basınca', what: 'Buton 2 px iner, tonu koyulaşır.', tokens: ['motion.press-in', 'motion.press-out'] }] },
   writing: {

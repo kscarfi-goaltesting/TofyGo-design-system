@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { StyleSheet, Text, TextInput, View, type TextInputInstance } from 'react-native';
+import { StyleSheet, Text, TextInput, useWindowDimensions, View, type TextInputInstance } from 'react-native';
 import { NumberInputTexts, useLocale, useMessages, useNumberInput, type NumberInputProps as CoreNumberInputProps } from '@tofygo/core';
 import { MinusIcon, PlusIcon } from '@tofygo/icons';
 import { useTokens } from '../TofyProvider/context.ts';
@@ -19,6 +19,7 @@ export interface NumberInputProps extends CoreNumberInputProps, Omit<NativeProps
 export function NumberInput({ value, defaultValue, onChange, min, max, step, unit, size = 'md', message, disabled: off, readOnly, testID, style, ref, ...field }: NumberInputProps) {
   const messages = useMessages(NumberInputTexts);
   const { locale } = useLocale();
+  const { fontScale } = useWindowDimensions();
   const t = useTokens();
   const disabled = useDisabled(off);
   const number = useNumberInput({ value, defaultValue, onChange, min, max, step, locale });
@@ -52,7 +53,7 @@ export function NumberInput({ value, defaultValue, onChange, min, max, step, uni
   };
   return (
     <FieldShell {...field} message={note} style={style}>
-      <View style={{ maxWidth: t.numberInput.maxWidth }}>
+      <View style={{ maxWidth: t.numberInput.maxWidth * fontScale }}>
         <FieldBox size={size} status={field.status} disabled={disabled} readOnly={readOnly} focused={input.focused} onPress={input.focus}>
           {action('start')}
           <View style={[styles.value, { gap: t.numberInput.gap }]}>
@@ -81,7 +82,7 @@ export function NumberInput({ value, defaultValue, onChange, min, max, step, uni
               />
             </View>
             {unit && (
-              <Text style={[type, { color: disabled ? t.text.disabled : t.text.soft }]} aria-hidden>
+              <Text style={[type, styles.unit, { color: disabled ? t.text.disabled : t.text.soft }]} aria-hidden>
                 {unit}
               </Text>
             )}
@@ -94,8 +95,10 @@ export function NumberInput({ value, defaultValue, onChange, min, max, step, uni
 }
 
 const styles = StyleSheet.create({
-  value: { ...restOfRow, flexDirection: 'row', alignItems: 'center', justifyContent: 'center' },
-  size: { flexShrink: 1, justifyContent: 'center' },
+  // Sayı hiç kesilmez; ikisi yan yana sığmazsa birim alt satıra iner.
+  value: { ...restOfRow, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center' },
+  size: { maxWidth: '100%', justifyContent: 'center' },
+  unit: { maxWidth: '100%' },
   number: { textAlign: 'center', fontVariant: ['tabular-nums'] },
   // İmleç son rakamın sağına sığsın.
   ghost: { opacity: 0 },
