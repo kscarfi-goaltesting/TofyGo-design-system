@@ -87,4 +87,36 @@ describe('Dialog', () => {
     await expect.poll(width).toBe(390);
     await expect.poll(() => dialog().element().closest('.tg-overlay__panel')!.getBoundingClientRect().bottom).toBeCloseTo(700, 0);
   });
+
+  it('klavyeyle açılan pencerenin odağı görünür: halka panelin çevresindedir, fareyle açılınca yoktur', async () => {
+    const { getByRole } = await render(<Report />, { audience: 'adult' });
+    const ring = () => getComputedStyle(document.querySelector('.tg-overlay__panel')!).outlineStyle;
+    await userEvent.click(getByRole('button', { name: 'Delete class' }));
+    await expect.element(dialog()).toBeVisible();
+    expect(ring()).toBe('none');
+    await userEvent.keyboard('{Escape}');
+    await expect.element(dialog()).not.toBeInTheDocument();
+    await userEvent.keyboard('{Enter}');
+    await expect.element(dialog()).toBeVisible();
+    expect(ring()).toBe('solid');
+  });
+
+  it('silme penceresinde ilk odak zararsız butondadır: hemen basılan Enter silmez', async () => {
+    const remove = vi.fn();
+    await render(
+      <Report
+        actions={
+          <>
+            <Button variant="secondary" onPress={() => {}}>Keep class</Button>
+            <Button variant="critical" onPress={remove}>Delete it</Button>
+          </>
+        }
+      />,
+      { audience: 'adult' },
+    );
+    await userEvent.keyboard('{Tab}{Enter}');
+    await expect.element(page.getByRole('button', { name: 'Keep class' })).toHaveFocus();
+    await userEvent.keyboard('{Enter}');
+    expect(remove).not.toHaveBeenCalled();
+  });
 });

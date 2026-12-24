@@ -28,6 +28,8 @@ export default {
     { topic: 'Dışarı dokunma', text: 'Pencereyi kapatır. Doldurulan bir form kaybolacaksa `closeOnOutsidePress={false}` ver.' },
     { topic: 'Uzun içerik', text: 'İçerik kayar, başlık ve butonlar yerinde kalır.' },
     { topic: 'Ekran klavyesi', text: 'Pencere klavyenin üstüne çıkar, yazılan alan görünür.' },
+    { topic: 'Boş hâl', text: 'Başlık zorunludur, açıklama ve butonlar istenirse gelir. Verilmeyenin yeri kalmaz.' },
+    { topic: 'Hata hâli', text: 'İş yarıda kalırsa pencere açık kalır. Nedeni içine konan `Alert` söyler, yazılanlar durur.' },
   ],
   motion: {
     story: 'Default',
@@ -45,11 +47,12 @@ export default {
   },
   accessibility: {
     keyboard: [
+      { keys: 'Enter', does: 'Pencereyi açan butondayken açar. Odak pencereye, silme penceresinde zararsız butona geçer.' },
       { keys: 'Tab', does: 'Yalnızca pencerenin içinde gezer.' },
       { keys: 'Escape', does: 'Pencereyi kapatır, odak onu açan butona döner.' },
     ],
     says: ['Delete Class 4B?, dialog, Its reports are deleted too.'],
-    notes: ['Pencere açıkken sayfanın kalanı okunmaz ve kaymaz.', 'Android geri tuşu pencereyi kapatır.'],
+    notes: ['Klavyeyle açılınca odak halkası pencerenin çevresinde görünür.', 'Native’de ekran okuyucu önce başlığa gelir.', 'Pencere açıkken sayfanın kalanı okunmaz ve kaymaz.', 'Android geri tuşu pencereyi kapatır.'],
   },
   related: ['Sheet', 'Popover', 'Toast', 'ParentGate'],
 } satisfies ComponentDoc;
