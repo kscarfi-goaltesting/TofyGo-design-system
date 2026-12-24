@@ -3,8 +3,10 @@
   position: relative;
   display: inline-grid;
   flex: none;
-  inline-size: var(--_width);
-  block-size: var(--_height);
+  /* token-dışı: taş yazıyla birlikte büyür; en geniş harfin ("m") iki yanında yüzde 200 yazıda da boşluk kalır */
+  inline-size: max(var(--_width), 1.3em);
+  /* token-dışı: yazıyla birlikte büyür, "p" ile "q" kuyruğuyla birlikte taşın içinde kalır */
+  block-size: max(var(--_height), 1.6em);
   margin: 0;
   padding: 0;
   border: 0 solid transparent;
@@ -63,6 +65,7 @@
   --_state-line: var(--tg-line-width-selected);
   --_state-fill: var(--tg-letter-tile-fill-correct);
   --_state-border: var(--tg-letter-tile-border-correct);
+  --_delay: calc(var(--tg-delay-answer) + var(--_order, 0) * var(--tg-delay-letter));
 }
 
 .tg-letter:where([data-status='not-yet']) .tg-letter__face {
@@ -120,31 +123,11 @@
 
 /* Denetim: renk son harf inerken gelir. Kelime tamamsa soldan sağa bir dalga geçer. */
 .tg-letter :where(.tg-state[data-visible]) {
-  animation: tg-fade var(--tg-motion-state) calc(var(--tg-delay-answer) + var(--_order, 0) * var(--tg-delay-letter)) backwards;
+  animation: tg-fade var(--tg-motion-state) var(--_delay) backwards;
 }
 
 .tg-letter:where([data-wave]) {
   animation: tg-pat var(--tg-motion-place) calc(var(--tg-delay-answer) + var(--_order, 0) * var(--tg-delay-letter));
-}
-
-.tg-letter__mark {
-  position: absolute;
-  inset-block-end: calc(-1 * var(--tg-letter-tile-mark-offset));
-  display: grid;
-  place-items: center;
-  inline-size: var(--tg-letter-tile-mark-size);
-  block-size: var(--tg-letter-tile-mark-size);
-  border-radius: var(--tg-radius-full);
-  background-color: var(--tg-letter-tile-mark-fill-correct);
-  color: var(--tg-letter-tile-mark-icon-correct);
-  animation:
-    tg-stamp-in var(--tg-motion-check) calc(var(--tg-delay-answer) + var(--_order, 0) * var(--tg-delay-letter)) backwards,
-    tg-fade var(--tg-motion-fade) calc(var(--tg-delay-answer) + var(--_order, 0) * var(--tg-delay-letter)) backwards;
-}
-
-.tg-letter:where([data-status='not-yet']) .tg-letter__mark {
-  background-color: var(--tg-letter-tile-mark-fill-not-yet);
-  color: var(--tg-letter-tile-mark-icon-not-yet);
 }
 
 @media (forced-colors: active) {

@@ -1,15 +1,14 @@
-import type { CSSProperties, Ref } from 'react';
+import { useId, type CSSProperties, type ReactNode, type Ref } from 'react';
 import type { LetterTileSize, LetterTileStatus } from '@tofygo/core';
-import { CheckIcon, NotYetIcon } from '@tofygo/icons';
-import { Icon } from '../Icon/Icon.tsx';
 import { cx } from './cx.ts';
 import { usePress } from './press.ts';
+import { FaceBadge } from './word-face.tsx';
 
 export interface LetterBoxProps {
   /** `null`: kelimede boş yer. */
   letter: string | null;
-  /** Ekran okuyucunun söylediği ad. */
-  name: string;
+  /** Ekran okuyucunun söylediği ad. Harf kendi dilini taşır: `withWord`. */
+  name: ReactNode;
   status?: LetterTileStatus | undefined;
   size?: LetterTileSize | undefined;
   onPress?: (() => void) | undefined;
@@ -32,17 +31,18 @@ export function LetterBox({ letter, name, status = 'idle', size = 'lg', onPress,
   const inactive = away || status === 'correct' || status === 'disabled';
   const { props } = usePress<HTMLElement>({ onPress, inactive, sound: 'letter', ref, id });
   const mark = status === 'correct' || status === 'not-yet' ? status : null;
+  const nameId = useId();
   const inside = (
     <>
+      <span id={nameId} hidden>
+        {name}
+      </span>
       {!away && (
         <span className="tg-letter__face" lang="en">
           <span className="tg-state" data-visible={mark ? true : undefined} />
           {letter}
-          {mark && (
-            <span key={mark} className="tg-letter__mark">
-              <Icon icon={mark === 'correct' ? CheckIcon : NotYetIcon} size="sm" tone="inherit" />
-            </span>
-          )}
+          {/* Taşın köşesinden dışarı taşar: harfin hiçbir parçasını örtmez. */}
+          <FaceBadge status={mark} size="sm" />
         </span>
       )}
     </>
@@ -55,7 +55,7 @@ export function LetterBox({ letter, name, status = 'idle', size = 'lg', onPress,
     'data-wave': wave === undefined ? undefined : '',
     'data-disabled': (onPress && inactive) || undefined,
     'data-testid': testID,
-    'aria-label': name,
+    'aria-labelledby': nameId,
     style: wave === undefined ? undefined : ({ '--_order': wave } as CSSProperties),
   };
   if (!onPress)

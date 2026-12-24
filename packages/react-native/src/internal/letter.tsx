@@ -1,14 +1,11 @@
 import { type Ref } from 'react';
-import { StyleSheet, Text, View, type HostInstance, type LayoutChangeEvent, type StyleProp, type ViewStyle } from 'react-native';
+import { StyleSheet, Text, useWindowDimensions, View, type HostInstance, type LayoutChangeEvent, type StyleProp, type ViewStyle } from 'react-native';
 import Animated from 'react-native-reanimated';
 import type { LetterTileSize, LetterTileStatus } from '@tofygo/core';
-import { CheckIcon, NotYetIcon } from '@tofygo/icons';
-import { Icon } from '../Icon/Icon.tsx';
 import { useReducedMotion, useTokens } from '../TofyProvider/context.ts';
-import { InkContext } from './ink.ts';
 import { animate, fade, type Keyframes } from './motion.ts';
 import { PressBox } from './press.tsx';
-import { pat, stampIn } from './word-face.tsx';
+import { FaceBadge, pat } from './word-face.tsx';
 
 /** Harfin geldiği yer, yeni yuvasına göre. `key` değişince hareket yeniden başlar. */
 export interface Flight {
@@ -46,6 +43,9 @@ export function LetterBox({ letter, name, status = 'idle', size = 'lg', onPress,
   const t = useTokens();
   const reduced = useReducedMotion();
   const token = t.letterTile;
+  const { fontScale } = useWindowDimensions();
+  // Taş yazıyla birlikte büyür: "m" yanlardan, "p" ile "q" kuyruğundan taşmaz.
+  const em = token.type[size].fontSize * fontScale;
   const away = letter === null || status === 'placed';
   const mark = status === 'correct' || status === 'not-yet' ? status : null;
   const key = mark === 'not-yet' ? 'notYet' : 'correct';
@@ -54,7 +54,7 @@ export function LetterBox({ letter, name, status = 'idle', size = 'lg', onPress,
   const line = t.lineWidth.control;
   // Renk son harf inerken gelir. Kelime tamamsa soldan sağa bir dalga geçer.
   const delay = t.delay.answer + (wave ?? 0) * t.delay.letter;
-  const well = [styles.well, { width: token.width[size], height: token.height[size], borderRadius: radius, backgroundColor: token.well.fill }, next && { borderWidth: line, borderColor: token.well.next }];
+  const well = [styles.well, { width: Math.max(token.width[size], em * 1.3), height: Math.max(token.height[size], em * 1.6), borderRadius: radius, backgroundColor: token.well.fill }, next && { borderWidth: line, borderColor: token.well.next }];
   // Boş yerde bir yazı çizgisi durur: kaç harf gerektiği renge bakmadan sayılır.
   const blank = letter === null && (
     <View
@@ -83,20 +83,8 @@ export function LetterBox({ letter, name, status = 'idle', size = 'lg', onPress,
       <Text accessibilityLanguage="en" style={[token.type[size], { color: off ? token.text.disabled : token.text.default }]}>
         {letter}
       </Text>
-      {mark && (
-        <Animated.View
-          key={`${mark}-mark`}
-          style={[
-            styles.mark,
-            { bottom: -token.mark.offset, width: token.mark.size, height: token.mark.size, borderRadius: t.radius.full, backgroundColor: token.mark.fill[key] },
-            animate([stampIn(t), t.motion.check, { delay }], [fade, t.motion.fade, { delay }]),
-          ]}
-        >
-          <InkContext value={token.mark.icon[key]}>
-            <Icon icon={mark === 'correct' ? CheckIcon : NotYetIcon} size="sm" tone="inherit" />
-          </InkContext>
-        </Animated.View>
-      )}
+      {/* Taşın köşesinden dışarı taşar: harfin hiçbir parçasını örtmez. */}
+      <FaceBadge status={mark} size="sm" delay={delay} />
     </Animated.View>
   );
   return (
@@ -121,7 +109,6 @@ const styles = StyleSheet.create({
   face: { flexGrow: 1, alignItems: 'center', justifyContent: 'center' },
   state: { position: 'absolute' },
   line: { position: 'absolute', alignSelf: 'center' },
-  mark: { position: 'absolute', alignItems: 'center', justifyContent: 'center' },
   // Uçan harf öbür taşların üstünden geçer.
   flying: { zIndex: 1 },
 });
