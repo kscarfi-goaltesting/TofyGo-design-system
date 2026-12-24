@@ -38,6 +38,8 @@ Bileşenler GitHub'daki Android emülatöründe ve iPhone simülatöründe çizi
 
 **Düzeltirken yenisi çıktı: çipler görünmez oldu.** Taşmayı önleyen sınırı dizinin kendisine de yazmıştım. Yatay kayan alanda sekiz çipin yazısı 0 piksele indi. Testler geçiyordu, görüntüye bakınca bulundu. Sınır artık yalnızca hizalı dizide.
 
+**Açılan hafıza taşı kendi gözünden taşıyordu.** Taşın iki yüzü üst üste durur; ikincisi `marginStart: '-100%'` ile kaydırılıyordu. Eni ile payı birbirini götürünce telefon "değişen bir şey yok" deyip yüzü ilk ölçüdeki eninde bırakıyor. Izgara kendi enini ölçüp daralınca açık taş yandakinin üstüne biniyordu; FlashCard da telefon yan çevrilince aynısını yapardı. Kural: üst üste binen parça kenar payıyla değil konumla (`start`) kaydırılır. Yerleşim denemem ağacı her seferinde baştan kurduğu için bunu göremiyordu, ekran görüntüsünde bulundu.
+
 **Sığmayan buton alt satıra inmiyordu.** Satırda hem büyüyen hem daralan tek bir parça varsa telefon satırı bölmüyor, o parçayı eziyor. Kural: sarılan satırda büyüyen yazı `flexShrink: 0` ve `maxWidth: '100%'` alır.
 
 **Panelin son satırı telefonun alt çubuğunda kalıyordu.** Ekranın içinden açılan Sheet, Dialog ve menü güvenli payı 0 okuyordu: `SafeAreaScreen` payı kendisi bırakıp içeriye sıfır bildiriyor, ama panel kendi penceresinde açılıyor. Kural: kendi penceresinde açılan parça payı `useWindowInsets()` ile okur.
