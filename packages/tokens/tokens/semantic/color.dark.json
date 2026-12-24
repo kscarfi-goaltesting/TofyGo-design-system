@@ -550,6 +550,75 @@
       }
     }
   },
+  "ink": {
+    "passport": {
+      "fill": {
+        "$type": "color",
+        "$value": "{ref.passport.500}",
+        "$description": "Kişinin mürekkep rengi. İki temada aynıdır"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{ref.white}"
+      }
+    },
+    "dusk": {
+      "fill": {
+        "$type": "color",
+        "$value": "{ref.dusk.400}",
+        "$description": "Kişinin mürekkep rengi. İki temada aynıdır"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{ref.night-train.700}"
+      }
+    },
+    "city-park": {
+      "fill": {
+        "$type": "color",
+        "$value": "{ref.city-park.500}",
+        "$description": "Kişinin mürekkep rengi. İki temada aynıdır"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{ref.night-train.700}"
+      }
+    },
+    "street-light": {
+      "fill": {
+        "$type": "color",
+        "$value": "{ref.street-light.400}",
+        "$description": "Kişinin mürekkep rengi. İki temada aynıdır"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{ref.night-train.700}"
+      }
+    },
+    "night-train": {
+      "fill": {
+        "$type": "color",
+        "$value": "{ref.night-train.700}",
+        "$description": "Kişinin mürekkep rengi. İki temada aynıdır"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{ref.white}"
+      }
+    }
+  },
+  "logo": {
+    "tofy": {
+      "$type": "color",
+      "$value": "{ref.white}",
+      "$description": "Logonun ilk hecesi. Marka dosyasındaki renktir, yüksek kontrastta da değişmez"
+    },
+    "go": {
+      "$type": "color",
+      "$value": "{ref.dusk.400}",
+      "$description": "Logonun ikinci hecesi"
+    }
+  },
   "scrim": {
     "$type": "color",
     "$value": {

@@ -160,5 +160,40 @@
         "$value": "{ref.night-train.600}"
       }
     }
+  },
+  "ink": {
+    "passport": {
+      "fill": {
+        "$type": "color",
+        "$value": "{ref.passport.700}",
+        "$description": "Kişinin mürekkep rengi. İki temada aynıdır"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{ref.white}"
+      }
+    },
+    "dusk": {
+      "fill": {
+        "$type": "color",
+        "$value": "{ref.dusk.200}",
+        "$description": "Kişinin mürekkep rengi. İki temada aynıdır"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{ref.night-train.700}"
+      }
+    },
+    "city-park": {
+      "fill": {
+        "$type": "color",
+        "$value": "{ref.city-park.100}",
+        "$description": "Kişinin mürekkep rengi. İki temada aynıdır"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{ref.night-train.700}"
+      }
+    }
   }
 }

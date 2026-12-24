@@ -12,10 +12,10 @@ import { fromTokens } from '../internal/styles.ts';
 
 export interface SurfaceProps extends CoreSurfaceProps, NativeProps {}
 
-/** Yoğun zeminde ikinci yazı tonu ve ince kenar okunmaz: ikisi de ana metnin rengine geçer. */
+/** Yoğun zeminde ikinci yazı tonu ve ince kenar okunmaz: ikisi de ana metnin rengine geçer. Logo da tek renk olur. */
 const solidTokens = fromTokens((t: Tokens) => {
   const ink = t.text.default;
-  return overrideColors(t, { 'text.soft': ink, 'text.link': ink, 'icon.soft': ink, 'icon.primary': ink, 'border.control': ink });
+  return overrideColors(t, { 'text.soft': ink, 'text.link': ink, 'icon.soft': ink, 'icon.primary': ink, 'border.control': ink, 'logo.tofy': ink, 'logo.go': ink });
 });
 
 const toneKey = (tone: SurfaceTone) => (tone === 'street-light' ? 'streetLight' : tone);

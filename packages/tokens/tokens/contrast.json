@@ -1,6 +1,6 @@
 {
   "$description": "Her modda ölçülen renk çiftleri. Sayı beklenenden farklıysa derleme durur: bir çift sessizce kaybolmasın.",
-  "expected": 866,
+  "expected": 918,
   "minimum": {
     "normal": {
       "text": 4.5,
@@ -603,6 +603,70 @@
       "on": [
         "tone.street-light.surface",
         "tone.street-light.paw"
+      ]
+    },
+    {
+      "what": "Mürekkep: passport",
+      "kind": "text",
+      "fg": [
+        "ink.passport.text"
+      ],
+      "on": [
+        "ink.passport.fill"
+      ]
+    },
+    {
+      "what": "Mürekkep: dusk",
+      "kind": "text",
+      "fg": [
+        "ink.dusk.text"
+      ],
+      "on": [
+        "ink.dusk.fill"
+      ]
+    },
+    {
+      "what": "Mürekkep: city-park",
+      "kind": "text",
+      "fg": [
+        "ink.city-park.text"
+      ],
+      "on": [
+        "ink.city-park.fill"
+      ]
+    },
+    {
+      "what": "Mürekkep: street-light",
+      "kind": "text",
+      "fg": [
+        "ink.street-light.text"
+      ],
+      "on": [
+        "ink.street-light.fill"
+      ]
+    },
+    {
+      "what": "Mürekkep: night-train",
+      "kind": "text",
+      "fg": [
+        "ink.night-train.text"
+      ],
+      "on": [
+        "ink.night-train.fill"
+      ]
+    },
+    {
+      "what": "Logo",
+      "kind": "ui",
+      "fg": [
+        "logo.tofy",
+        "logo.go"
+      ],
+      "on": [
+        "surface.canvas",
+        "surface.default",
+        "surface.raised",
+        "tone.morning.surface"
       ]
     }
   ]

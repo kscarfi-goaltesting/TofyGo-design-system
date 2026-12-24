@@ -51,6 +51,9 @@
           "$ref": "./component/answer-option.json"
         },
         {
+          "$ref": "./component/avatar.json"
+        },
+        {
           "$ref": "./component/badge.json"
         },
         {
@@ -69,7 +72,13 @@
           "$ref": "./component/choice.json"
         },
         {
+          "$ref": "./component/description-list.json"
+        },
+        {
           "$ref": "./component/divider.json"
+        },
+        {
+          "$ref": "./component/empty-state.json"
         },
         {
           "$ref": "./component/feedback-bar.json"
@@ -79,6 +88,9 @@
         },
         {
           "$ref": "./component/field.json"
+        },
+        {
+          "$ref": "./component/grid.json"
         },
         {
           "$ref": "./component/image.json"
@@ -93,6 +105,9 @@
           "$ref": "./component/list-item.json"
         },
         {
+          "$ref": "./component/logo.json"
+        },
+        {
           "$ref": "./component/notice.json"
         },
         {
@@ -102,10 +117,22 @@
           "$ref": "./component/popover.json"
         },
         {
+          "$ref": "./component/progress-bar.json"
+        },
+        {
           "$ref": "./component/progress.json"
         },
         {
+          "$ref": "./component/scroll-area.json"
+        },
+        {
           "$ref": "./component/segmented-control.json"
+        },
+        {
+          "$ref": "./component/skeleton.json"
+        },
+        {
+          "$ref": "./component/skip-link.json"
         },
         {
           "$ref": "./component/spinner.json"

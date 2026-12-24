@@ -39,3 +39,18 @@ export const logoForSurface: Readonly<Record<LogoSurface, LogoName>> = {
   passport: 'mono-light',
   'night-train': 'on-dark',
 }
+
+/**
+ * Logonun harfleri ve simgeyle arasındaki ölçü, marka dosyasının biriminde. `Logo` bileşeni rengi token'dan alır,
+ * harfler ve oranlar buradan gelir. Birim: yazının yüksekliği 208,076.
+ */
+export const logoShape = {
+  viewBox: logoViewBox,
+  letters: logoLetters,
+  width: 640,
+  height: 208.076,
+  /** Simgeyle yazının arası: yarım "o". */
+  gap: 53.697,
+  /** Simgenin kenarı: yatayda yazıyla aynı yükseklikte, dikeyde yazının yarı genişliğinde. */
+  icon: { horizontal: 208.076, stacked: 320 },
+} as const
