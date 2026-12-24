@@ -1,0 +1,18 @@
+/* Oran en küçük boydur: içindeki yazı sığmazsa kap uzar, yazı kesilmez. */
+.tg-aspect-ratio {
+  position: relative;
+  display: grid;
+  grid-template: minmax(min-content, 1fr) / minmax(0, 1fr);
+  inline-size: 100%;
+  aspect-ratio: var(--_ratio);
+}
+
+/* Kendi doğal boyu olan öğe oranı bozmasın: kabı doldurur. */
+:where(.tg-aspect-ratio > :is(img, video, iframe, canvas)) {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  border: 0;
+  object-fit: cover;
+}
