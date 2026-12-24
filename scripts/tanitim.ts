@@ -1,19 +1,17 @@
 // README'nin tanıtım görseli: gerçek ekranlar, derlenmiş siteden çekilir.
 //   node scripts/tanitim.ts --site dist-site      docs/gorsel/tanitim.webp ve tanitim-koyu.webp yazar
-import { createRequire } from 'node:module';
-import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { parseArgs } from 'node:util';
+import { chromium, chromiumOptions } from './lib/browser.ts';
 import { paw, valueOf } from '../apps/kitap/src/sema.ts';
 import { serve } from './lib/serve.ts';
 import { basePath, root } from './lib/site.ts';
 
 const { values } = parseArgs({ options: { site: { type: 'string', default: 'dist-site' } } });
-const { chromium } = createRequire(`${root}/packages/react/package.json`)('playwright') as typeof import('playwright');
 const [width, height] = [1600, 860];
 
-const local = '/opt/pw-browsers/chromium';
-const browser = await chromium.launch(existsSync(local) ? { executablePath: local, args: ['--no-sandbox'] } : {});
+const browser = await chromium.launch(chromiumOptions);
 const served = await serve(resolve(root, values.site), 0, basePath);
 /** Cihaz: `scale` ile küçültülen gerçek ekran. */
 const device = (story: string, theme: string, [w, h]: [number, number], scale: number, place: string, radius: number) =>

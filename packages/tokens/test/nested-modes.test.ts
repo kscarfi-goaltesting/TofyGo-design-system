@@ -1,6 +1,6 @@
 // Gerçek tarayıcıda: en yakın mod kazanır, bir eksen öbürünü bozmaz (karar 0003).
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { after, before, test } from 'node:test';
 import type { Browser, Page } from 'playwright';
@@ -12,7 +12,8 @@ const meta = JSON.parse(readFileSync(new URL('../dist/meta.json', import.meta.ur
 let browser: Browser;
 let page: Page;
 before(async () => {
-  browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH ?? '/opt/pw-browsers/chromium', args: ['--no-sandbox'] });
+  const ready = '/opt/pw-browsers/chromium';
+  browser = await chromium.launch(existsSync(ready) ? { executablePath: ready, args: ['--no-sandbox'] } : {});
   page = await browser.newPage();
 });
 after(() => browser.close());

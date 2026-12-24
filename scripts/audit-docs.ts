@@ -6,10 +6,10 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import type { Page } from 'playwright';
+import { chromium, chromiumOptions } from './lib/browser.ts';
 import { repository, root } from './lib/site.ts';
 
 const require = createRequire(new URL('../packages/react/package.json', import.meta.url));
-const { chromium } = require('playwright') as typeof import('playwright');
 const axeSource = readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
 
 const { values: options, positionals: wanted } = parseArgs({ allowPositionals: true, options: { base: { type: 'string', default: 'http://127.0.0.1:6006' }, jobs: { type: 'string', default: '4' } } });
@@ -76,8 +76,7 @@ const overflow = (page: Page) =>
     return `yana ${extra} px taşıyor: ${wide.map((el) => `${el.tagName.toLowerCase()}.${el.getAttribute('class') ?? ''} "${el.textContent.trim().slice(0, 40)}"`).join(' | ')}`;
   });
 
-const local = '/opt/pw-browsers/chromium';
-const browser = await chromium.launch(existsSync(local) ? { executablePath: local, args: ['--no-sandbox'] } : {});
+const browser = await chromium.launch(chromiumOptions);
 const queue = [...pages];
 await Promise.all(
   Array.from({ length: Math.min(Number(options.jobs), pages.length) }, async () => {

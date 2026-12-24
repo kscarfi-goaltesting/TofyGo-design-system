@@ -9,7 +9,7 @@ import { serve } from './lib/serve.ts';
 import { basePath, root } from './lib/site.ts';
 
 const { values } = parseArgs({ options: { only: { type: 'string' }, skip: { type: 'string' }, site: { type: 'string' }, list: { type: 'boolean' }, jobs: { type: 'string', default: '3' }, shard: { type: 'string', default: '1/1' } } });
-interface Step { id: string; what: string; run: string[][]; needsSite?: boolean; cwd?: string }
+interface Step { id: string; what: string; run: string[][]; needsSite?: boolean; separate?: boolean }
 
 const node = (...args: string[]) => ['node', ...args];
 const site = resolve(root, values.site ?? 'dist-site');
@@ -20,7 +20,7 @@ const steps: Step[] = [
   { id: 'belge', what: 'Her bileşenin belgesi, örneği ve prop açıklaması tam', run: [node('scripts/check.ts', '--only', 'raw,docs'), node('scripts/lib/api.ts', '--described')] },
   { id: 'esitlik', what: 'İki kütüphane aynı prop ve varsayılanları kullanıyor', run: [node('scripts/lib/api.ts', '--parity')] },
   { id: 'token', what: 'Tokenlar: kaynak, çıktılar, kontrast', run: [['pnpm', '--filter', '@tofygo/tokens', 'test']] },
-  { id: 'paket', what: 'İkon, çizim, hareket, lint, MCP ve kitap testleri', run: ['icons', 'art', 'motion', 'lint', 'mcp-server', 'kitap'].map((name) => ['pnpm', '--filter', `@tofygo/${name}`, '--if-present', 'test']) },
+  { id: 'paket', what: 'İkon, çizim, hareket, lint, MCP ve kitap testleri', run: ['icons', 'art', 'motion', 'lint', 'mcp-server', 'kitap'].map((name) => ['pnpm', '--filter', `@tofygo/${name}`, '--if-present', 'test']), separate: true },
   { id: 'core', what: 'Ortak mantık testleri', run: [['pnpm', '--filter', '@tofygo/core', 'test']] },
   { id: 'web', what: 'Web bileşen testleri, gerçek tarayıcıda', run: [['pnpm', '--filter', '@tofygo/react', 'exec', 'vitest', 'run', `--shard=${values.shard}`]] },
   { id: 'native', what: 'React Native bileşen testleri', run: [['pnpm', '--filter', '@tofygo/react-native', 'exec', 'jest', '--silent', `--shard=${values.shard}`]] },
@@ -55,7 +55,14 @@ const run = ([command = '', ...args]: string[]) =>
 
 const failed: string[] = [];
 let served: Awaited<ReturnType<typeof serve>> | undefined;
-for (const { id, what, run: commands, needsSite } of chosen) {
+/** Günlüğün okunacak yeri: düşen denemeler ve ardındaki açıklama. Hiçbiri tanınmazsa son satırlar. */
+const important = (output: string) => {
+  const lines = output.trim().split('\n');
+  const failing = lines.flatMap((line, index) => (/^\s*(not ok|✗|✖|×|●|FAIL|error|Error)/.test(line) && !/# (Subtest|TODO)/.test(line) ? [index] : []));
+  const shown = new Set(failing.slice(0, 12).flatMap((index) => Array.from({ length: 14 }, (_, next) => index + next)));
+  return [...lines.filter((_, index) => shown.has(index)), ...(shown.size ? ['…'] : []), ...lines.slice(shown.size ? -12 : -40)].map((line) => `    ${line.slice(0, 300)}`).join('\n');
+};
+for (const { id, what, run: commands, needsSite, separate } of chosen) {
   const started = performance.now();
   if (needsSite && !served) {
     if (!existsSync(join(site, 'storybook/index.json'))) {
@@ -70,12 +77,14 @@ for (const { id, what, run: commands, needsSite } of chosen) {
   for (const command of commands) {
     const result = await run(command.map((part) => part.replace('{site}', served?.url ?? '')));
     output += `$ ${command.join(' ')}\n${result.output}\n`;
-    if (result.code) { code = result.code; break; }
+    if (result.code) code = result.code;
+    // Ayrı paketlerin testleri birbirini beklemez; derleme ve ölçüm gibi sıralı işler ilk hatada durur.
+    if (code && !separate) break;
   }
   writeFileSync(join(logs, `${id}.txt`), output);
   const seconds = ((performance.now() - started) / 1000).toFixed(0);
   if (code) failed.push(id);
-  console.log(code ? `✗ ${what} (${seconds} sn)\n${output.trim().split('\n').slice(-40).map((line) => `    ${line.slice(0, 300)}`).join('\n')}` : `✓ ${what} (${seconds} sn)`);
+  console.log(code ? `✗ ${what} (${seconds} sn)\n${important(output)}` : `✓ ${what} (${seconds} sn)`);
 }
 served?.close();
 console.log(failed.length ? `\n${failed.length} adım düştü: ${failed.join(', ')}. Günlükler: .gorsel/gunluk/` : `\n${chosen.length} adımın hepsi geçti.`);

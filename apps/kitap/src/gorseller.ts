@@ -5,10 +5,10 @@
 //   --yalniz kapak|kural|parca|sahne                          yalnızca bir tür
 //   --eksik                                                   yalnızca dosyası olmayanlar
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, unlinkSync, writeFileSync } from 'node:fs';
-import { createRequire } from 'node:module';
 import { dirname, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import type { Browser, Locator, Page } from 'playwright';
+import { chromium, chromiumOptions } from '../../../scripts/lib/browser.ts';
 import type { ComponentDoc } from '../../docs/src/doc.ts';
 import { components, root } from '../../../scripts/lib/components.ts';
 import { serve } from '../../../scripts/lib/serve.ts';
@@ -16,7 +16,6 @@ import { basePath } from '../../../scripts/lib/site.ts';
 import { firstStory, screens } from '../../../scripts/kitap.ts';
 import { valueOf } from './sema.ts';
 
-const { chromium } = createRequire(`${root}packages/react/package.json`)('playwright') as typeof import('playwright');
 const { values: options, positionals: only } = parseArgs({
   allowPositionals: true,
   options: {
@@ -336,7 +335,7 @@ async function dropTwins(page: Page): Promise<void> {
 const size = (folder: string): number =>
   existsSync(folder) ? readdirSync(folder, { withFileTypes: true, recursive: true }).reduce((sum, entry) => sum + (entry.name.endsWith('.webp') ? statSync(`${entry.parentPath}/${entry.name}`).size : 0), 0) : 0;
 
-const browser = await chromium.launch({ executablePath: process.env.CHROMIUM ?? '/opt/pw-browsers/chromium', args: ['--no-sandbox'] });
+const browser = await chromium.launch(chromiumOptions);
 // Bilgisayarda başka işler de çalışır: aynı anda en çok üç sayfa.
 await Promise.all([worker(browser, () => jobs.shift()), worker(browser, () => jobs.shift()), worker(browser, () => jobs.pop())]);
 await dropTwins(await browser.newPage());

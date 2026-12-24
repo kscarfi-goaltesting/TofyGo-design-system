@@ -8,13 +8,13 @@ import { createRequire } from 'node:module';
 import { resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import type { Browser, Page } from 'playwright';
+import { chromium, chromiumOptions } from '../../../scripts/lib/browser.ts';
 import { serve } from '../../../scripts/lib/serve.ts';
 import { basePath, root } from '../../../scripts/lib/site.ts';
 import { read } from './kitap.ts';
 
 const { values: options } = parseArgs({ options: { base: { type: 'string' }, site: { type: 'string', default: 'dist-site' }, resim: { type: 'string' }, hepsi: { type: 'boolean', default: false }, jobs: { type: 'string', default: '4' } } });
 const need = createRequire(`${root}/packages/react/package.json`);
-const { chromium } = need('playwright') as typeof import('playwright');
 const axe = readFileSync(need.resolve('axe-core/axe.min.js'), 'utf8');
 
 /** Her sayfa türünden örnekler. */
@@ -103,6 +103,8 @@ async function follow(): Promise<number> {
   for (const [address, from] of linked) {
     const { pathname, searchParams, hash, origin } = new URL(address);
     const { status, text } = await load(origin + pathname);
+    // 404 ekranının kendi içindeki bağlantı ("İçeriğe geç") olmayan adresi gösterir.
+    if (hash && pathname.endsWith('/olmayan-sayfa/')) continue;
     const [, book] = /\/(storybook|native)\/(?:iframe\.html)?$/.exec(pathname) ?? [];
     const id = searchParams.get('id') ?? searchParams.get('path')?.split('/').at(-1);
     const what = status !== 200 ? `${status}` : book && id && !stories[book]!.has(id) ? `Storybook'ta "${id}" yok` : hash.length > 1 && !book && text && !new RegExp(`id="?${decodeURIComponent(hash.slice(1)).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}["\\s>]`).test(text) ? `sayfada ${hash} başlığı yok` : '';
@@ -111,7 +113,7 @@ async function follow(): Promise<number> {
   return linked.size;
 }
 
-const browser = await chromium.launch({ executablePath: process.env.CHROMIUM ?? '/opt/pw-browsers/chromium', args: ['--no-sandbox'] });
+const browser = await chromium.launch(chromiumOptions);
 const looks: Look[] = [
   ...(['light', 'dark'] as const).flatMap((theme) => [390, 1280].flatMap((width) => paths.map((path) => ({ path, theme, width })))),
   ...paths.map((path) => ({ path, theme: 'light' as const, width: 320 })),

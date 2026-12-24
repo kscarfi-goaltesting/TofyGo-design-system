@@ -64,7 +64,7 @@ jobs:
       - uses: ./.github/actions/hazirla
         with:
           tarayici: chromium
-      - run: node scripts/verify.ts --only site,kitap
+      - run: node scripts/verify.ts --only site
       - uses: actions/upload-artifact@v7
         with:
           name: site
@@ -72,14 +72,14 @@ jobs:
           include-hidden-files: true
           retention-days: 7
   hikayeler:
-    name: Hikâyeler (${{ matrix.adim }})
+    name: Site denetimi (${{ matrix.adim }})
     needs: site
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
-        adim: [axe-web, axe-native, axe-belge, kabul]
+        adim: [axe-web, axe-native, axe-belge, kitap, kabul]
     steps:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/hazirla

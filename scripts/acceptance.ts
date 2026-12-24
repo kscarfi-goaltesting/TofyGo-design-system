@@ -9,18 +9,16 @@ import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import type { BrowserContext, Page } from 'playwright';
+import { chromium, chromiumOptions } from './lib/browser.ts';
 import { components, kebab } from './lib/components.ts';
 import { root } from './lib/site.ts';
 
-const require = createRequire(join(root, 'packages/react/package.json'));
-const { chromium } = require('playwright') as typeof import('playwright');
 const { PNG } = createRequire(join(root, 'packages/motion/package.json'))('pngjs') as { PNG: { sync: { read(data: Buffer): { width: number; height: number; data: Uint8Array } } } };
 
 const { values } = parseArgs({ options: { base: { type: 'string' }, only: { type: 'string' }, json: { type: 'string' }, jobs: { type: 'string', default: '4' } } });
 if (!values.base) throw new Error('Derlenmiş sitenin adresi gerekli: --base http://127.0.0.1:…');
 const { base } = values;
-const local = '/opt/pw-browsers/chromium';
-const browser = await chromium.launch(existsSync(local) ? { executablePath: local, args: ['--no-sandbox'] } : {});
+const browser = await chromium.launch(chromiumOptions);
 
 type Platform = 'storybook' | 'native';
 interface Outcome { summary: string; problems: string[] }
