@@ -1,0 +1,23 @@
+appId: com.tofygo.designsystem
+name: Dialog açılır, butonuyla kapanır
+---
+- runFlow:
+    file: common/open.yaml
+    env:
+      STORY: dialog--default
+- tapOn: Delete class
+- assertVisible: Delete Class 4B\?
+- takeScreenshot: dialog-acik
+- tapOn: Keep class
+- assertNotVisible: Delete Class 4B\?
+- takeScreenshot: dialog-kapali
+# Android'in geri hareketi de kapatır.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - tapOn: Delete class
+      - assertVisible: Delete Class 4B\?
+      - back
+      - assertNotVisible: Delete Class 4B\?
+      - assertVisible: Delete class

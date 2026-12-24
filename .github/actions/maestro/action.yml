@@ -1,0 +1,11 @@
+name: Maestro
+description: Dokunma denemesinin aracı (Apache-2.0). Bilgisayarda çalışır, bulut hizmeti kullanılmaz.
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: |
+        curl -fsSL -o "$RUNNER_TEMP/maestro.zip" https://github.com/mobile-dev-inc/maestro/releases/download/cli-2.14.0/maestro.zip
+        shasum -a 256 "$RUNNER_TEMP/maestro.zip"
+        unzip -q "$RUNNER_TEMP/maestro.zip" -d "$RUNNER_TEMP"
+        echo "$RUNNER_TEMP/maestro/bin" >> "$GITHUB_PATH"

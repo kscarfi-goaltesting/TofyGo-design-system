@@ -1,0 +1,18 @@
+appId: com.tofygo.designsystem
+name: DropdownMenu açılır, seçince ve dışına dokununca kapanır
+---
+- runFlow:
+    file: common/open.yaml
+    env:
+      STORY: dropdown-menu--default
+- tapOn: Report
+- assertVisible: Send to parents
+- takeScreenshot: menu-acik
+- tapOn: Rename
+- assertNotVisible: Send to parents
+- tapOn: Report
+- assertVisible: Send to parents
+- tapOn:
+    point: 50%,20%
+- assertNotVisible: Send to parents
+- takeScreenshot: menu-kapali

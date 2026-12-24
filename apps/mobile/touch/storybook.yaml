@@ -1,0 +1,6 @@
+appId: com.tofygo.designsystem
+name: Storybook listesi açılır
+---
+- launchApp
+- waitForAnimationToEnd
+- takeScreenshot: storybook-1

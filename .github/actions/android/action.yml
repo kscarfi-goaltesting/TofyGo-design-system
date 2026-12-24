@@ -1,0 +1,32 @@
+name: Android emülatörü
+description: 1080 × 2400 bir telefon açar, derlenen uygulamayı kurar ve verilen komutu çalıştırır.
+inputs:
+  script:
+    description: Emülatör açıkken çalışacak komut, tek satır
+    required: true
+runs:
+  using: composite
+  steps:
+    - uses: actions/download-artifact@v8
+      with:
+        name: android-uygulama
+        path: ${{ runner.temp }}
+    - name: KVM izni
+      shell: bash
+      run: |
+        echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+        sudo udevadm control --reload-rules
+        sudo udevadm trigger --name-match=kvm
+    - uses: ReactiveCircus/android-emulator-runner@v2
+      with:
+        api-level: 36
+        target: google_apis
+        arch: x86_64
+        profile: pixel_7
+        cores: 3
+        ram-size: 4096M
+        # Hareket kapatılırsa bileşenler azaltılmış harekete geçer; görülmesi istenen hareketli hâlidir.
+        disable-animations: false
+        script: |
+          adb install "$RUNNER_TEMP/app-release.apk"
+          ${{ inputs.script }}

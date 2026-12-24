@@ -1,0 +1,16 @@
+# Tek hikâyeyi tam ekran açar. iOS bağlantıyı açmadan önce soru sorar, orada açılış parametresi kullanılır.
+appId: com.tofygo.designsystem
+---
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - launchApp:
+          arguments:
+            tofy: story?id=${STORY}&theme=light
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - stopApp
+      - openLink: tofygo://story?id=${STORY}&theme=light
