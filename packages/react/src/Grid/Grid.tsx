@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react';
-import type { GridProps as CoreGridProps } from '@tofygo/core';
+import { realLimit, type GridProps as CoreGridProps } from '@tofygo/core';
 import { cx } from '../internal/cx.ts';
 import type { WebProps } from '../internal/web-props.ts';
 
@@ -9,12 +9,14 @@ export interface GridProps extends CoreGridProps, WebProps {
 }
 
 export function Grid({ children, itemWidth = 'md', maxColumns, gap = 'sm', as: Tag = 'div', testID, className, id, ref }: GridProps) {
+  // `Infinity` sınır yok demektir; CSS onunla hesap yapamaz.
+  const most = realLimit(maxColumns);
   return (
     <Tag
       ref={ref as never}
       id={id}
       className={cx('tg-grid', className)}
-      style={maxColumns ? ({ '--_most': maxColumns } as CSSProperties) : undefined}
+      style={most ? ({ '--_most': most } as CSSProperties) : undefined}
       data-item={itemWidth}
       data-gap={gap}
       data-testid={testID}
