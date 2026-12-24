@@ -80,7 +80,7 @@ export function CityWindow({ city, label, onEnter, size = 'lg', testID, style, r
       }}
       style={[styles.window, { width: token.width[size] }, style]}
     >
-      <View aria-hidden style={StyleSheet.absoluteFill} onLayout={({ nativeEvent }) => setWidth(Math.round(nativeEvent.layout.width))}>
+      <View aria-hidden style={styles.scene} onLayout={({ nativeEvent }) => setWidth(Math.round(nativeEvent.layout.width))}>
         <Animated.View style={[StyleSheet.absoluteFill, { transformOrigin: origin }, isWide && phase === 'inside' && inside, isWide && entering && animate([zoom, motion])]}>
           {width > 0 && (isWide ? <PawWindow city={city} width={width} /> : <PawPrint size={width} color={token.paw} />)}
           {width > 0 && (
@@ -141,7 +141,9 @@ function PawWindow({ city, width }: { city: CityName; width: number }) {
 }
 
 const styles = StyleSheet.create({
-  window: { maxWidth: '100%', aspectRatio: windowWidth / windowHeight, overflow: 'hidden' },
+  window: { maxWidth: '100%', overflow: 'hidden' },
+  // Oran içteki kutudadır. Dıştakinde dursaydı Yoga yüksekliği daralmadan önceki genişlikten hesaplardı.
+  scene: { width: '100%', aspectRatio: windowWidth / windowHeight },
   // Yastığın ortası, pati çiziminin yüzde 71'indedir.
   pad: { position: 'absolute', left: '20%', right: '20%', top: '46%', height: '50%', justifyContent: 'center' },
   name: { textAlign: 'center' },
