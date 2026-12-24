@@ -47,7 +47,10 @@ export function usePress<T extends HTMLElement = HTMLButtonElement>({ onPress, i
         onPress?.();
       },
       onKeyDown: chain((event: KeyboardEvent<HTMLElement>) => {
-        if (event.key === 'Enter' && !inactive) mark(event, true);
+        if (event.key !== 'Enter') return;
+        // Basılı tutulan Enter tek basıştır. Tekrarı, odağın yeni geldiği butona da basar, geri bildirim okunmadan kapanırdı.
+        if (event.repeat) event.preventDefault();
+        else if (!inactive) mark(event, true);
       }, onKeyDown),
       onKeyUp: (event: KeyboardEvent<HTMLElement>) => mark(event, false),
       onBlur: chain((event: FocusEvent<HTMLElement>) => {

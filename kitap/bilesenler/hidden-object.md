@@ -325,8 +325,8 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `hidden-object.item.border.hint` | açık `#765e04`, koyu `#ffd966` | `border.not-yet` |
 | `hidden-object.item.border.target` | açık `#8350da`, koyu `#b596e9` | `border.selected` |
 | `hidden-object.item.fill.default` | açık `#ffffff`, koyu `#2f1d52` | `surface.default` |
-| `hidden-object.item.fill.found` | açık `#c8f0d0`, koyu `#3a2462` | `fill.correct.subtle` |
-| `hidden-object.item.fill.hint` | açık `#ffecb3`, koyu `#3a2462` | `fill.not-yet.subtle` |
+| `hidden-object.item.fill.found` | açık `#c8f0d0`, koyu `#194829` | `fill.correct.subtle` |
+| `hidden-object.item.fill.hint` | açık `#ffecb3`, koyu `#4f390f` | `fill.not-yet.subtle` |
 | `hidden-object.item.fill.pressed` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
 | `hidden-object.item.fill.target` | açık `#efe8fb`, koyu `#4a3175` | `surface.selected` |
 | `hidden-object.item.gap` | 8 px | `space.xs` |

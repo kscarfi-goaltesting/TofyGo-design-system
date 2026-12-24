@@ -325,8 +325,8 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `flash-card.back.fill` | açık `#e3ddfc`, koyu `#2f1d52` | `tone.lilac.surface` |
 | `flash-card.back.paw` | açık `#d7cbf7`, koyu `#3a2462` | `tone.lilac.paw` |
 | `flash-card.back-type` | Atkinson Hyperlegible Next 700, 28/1.2 | `type.number` |
-| `flash-card.front.fill` | açık `#ffecb3`, koyu `#3a2462` | `tone.sun.surface` |
-| `flash-card.front.paw` | açık `#ffe292`, koyu `#4a3175` | `tone.sun.paw` |
+| `flash-card.front.fill` | açık `#ffecb3`, koyu `#4f390f` | `tone.sun.surface` |
+| `flash-card.front.paw` | açık `#ffe292`, koyu `#594112` | `tone.sun.paw` |
 | `flash-card.gap` | 16 px | `space.sm` |
 | `flash-card.height` | 400 px |  |
 | `flash-card.max-width` | 400 px |  |

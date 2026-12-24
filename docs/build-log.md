@@ -12,6 +12,8 @@ Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 - **Belge sayfası yavaş bağlantıda odağı yine kaybediyordu.** Önlem ilk üç saniyeyle sınırlıydı. Çerçeveyi dinleyen satır ise hiç çalışmamıştı: `load` olayı pencereye ulaşmaz. Süre ve dinleme kaldırıldı; örnek artık kişi ona dokunana kadar odağı alamaz (`apps/docs/src/quiet-focus.ts`).
 - **Kural:** Bir kapı, başka bir makinede koşana kadar kurulmuş sayılmaz.
 
+**Eski saat yeni kaymayı bozuyordu.** Carousel, kaydırmanın durduğunu 120 ms'lik bir saatle anlar. Kart yeni durmuşken butona basılınca eski saat, yeni kaymanın ortasında doluyor ve hedefi siliyordu. Noktalar bir an önceki kartı gösteriyordu. Bu bilgisayarda hiç görünmedi, GitHub'ın yavaş makinesinde bir kez düştü. Rastgele düşen denemeyi yeniden koşturmak yerine olayların sırasını kare kare yazdırdım; artık aynı sırayı bilerek kuran bir deneme var. Kural: bir saat kuran iş, kendinden öncekinin saatini de durdurur.
+
 ## Uzun kelime, boş veri ve 99 öğe (24 Aralık)
 
 - **Görev dosyasının istediği deneme hiç koşulmamıştı.** Uzun Türkçe etiketi ve %200 yazıyı deniyordum; bölünmeyen uzun kelimeyi, boş veriyi ve 99 öğeyi denememiştim. Kabul testine eklenince 320 px'te 50 bileşen hikâyesi taştı (web 34, native 16).
@@ -122,7 +124,7 @@ Bileşenler GitHub'daki Android emülatöründe ve iPhone simülatöründe çizi
 
 **Android turunun bir parçasını baştan sona başka bir uygulamanın kutusu örtmüştü.** Emülatörün ana ekranı açılırken takılmış, Android "Pixel Launcher isn't responding" kutusunu bizim uygulamanın önüne koymuştu. 249 görüntü ve 41 erişilebilirlik ağacı böyle alındı, sayılar hepsine "çizildi" diyordu. `hide_error_dialogs` ayarı yeni kutuyu önlüyor, açık duranı kapatmıyor. Kutu artık iş başlarken kapatılır. Tur da her görüntüden sonra öndeki pencereye bakar: başkasınınsa kapatıp yeniden çeker, kapatamazsa hikâyeyi hatalı sayar. iPhone simülatörü öndeki pencereyi söylemez, orada görüntüye bakmak gerekir.
 
-**Hikâyelerdeki HTML ve `toSorted` telefonda çöküyor.** Telefonda `<div>` yok, JavaScript motoru Hermes de `toSorted()` bilmiyor. Kural: örnek kod `[...liste].sort()` kullanır, kap `@tofygo/ui` ile çizilir.
+**Hikâyelerdeki HTML ve `toSorted` telefonda çöküyor.** Telefonda `<div>` yok, JavaScript motoru Hermes de `toSorted()` bilmiyor. Kural: örnek kod `[...liste].sort()` kullanır, kap `@tofygo/ui` ile çizilir. İkisini de artık makine yakalar: yeni dizi yöntemini tip denetimi, HTML etiketini lint.
 
 ## Paketler ve kalite kapısı
 
@@ -208,6 +210,8 @@ Bileşenler GitHub'daki Android emülatöründe ve iPhone simülatöründe çizi
 
 - *Toast'un "yukarı it" hareketi hiç oynamıyordu.* Testin hatası sanmıştım, kodun da hatasıymış.
 - *Kendi raporumda sayı yanlıştı.* Oynatıcı kararına "12 ölçümün 11'inde" yazmıştım, doğrusu altı karşılaştırmanın beşi. Kural: sayı, çıktının yanına konup yeniden sayılır.
+
+**Koyu modda yüzeyler birbirinin aynıydı.** Kâğıt, sarı, yeşil ve mercan tek mora, doğru şık da boş şıkkın zeminine düşüyordu. Kontrast ölçümü geçti, çünkü her çifti tek tek ölçer; iki yüzeyin birbirinden ayrılıp ayrılmadığına bakmaz. Bağımsız denetçi görüntüde gördü. Her yüzeyin artık kendi gece tonu var.
 
 **Klavyeyle açılan katmanda odak görünmüyordu.** Panel açılınca odak içeri giriyor ama halkası çizilmiyordu. Klavyeyle açıldıysa halka artık görünüyor.
 

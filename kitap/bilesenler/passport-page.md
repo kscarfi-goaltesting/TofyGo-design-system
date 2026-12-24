@@ -303,7 +303,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `passport-page.column.md` | 128 px |  |
 | `passport-page.gap` | 16 px | `space.sm` |
 | `passport-page.max-width` | 680 px | `size.content.default` |
-| `passport-page.pressed` | açık `#ffe7bf`, koyu `#4a3175` | `tone.paper.paw` |
+| `passport-page.pressed` | açık `#ffe7bf`, koyu `#593d46` | `tone.paper.paw` |
 | `passport-page.radius` | 16 px | `radius.inner` |
 | `passport-page.text-gap` | 8 px | `space.xs` |
 | `stamp.size.lg` | 160 px |  |

@@ -232,7 +232,7 @@ export default function Example() {
   const [sort, setSort] = useState<TableSort>({ column: 'name', direction: 'ascending' });
   const [selected, setSelected] = useState<string[]>([]);
   const turn = sort.direction === 'ascending' ? 1 : -1;
-  const rows = lists.toSorted((a, b) => turn * (sort.column === 'words' ? a.words - b.words : a.name.localeCompare(b.name)));
+  const rows = [...lists].sort((a, b) => turn * (sort.column === 'words' ? a.words - b.words : a.name.localeCompare(b.name)));
   return (
     <Stack gap="md">
       <Table caption="Word lists" columns={columns} rows={rows} rowId={(row) => row.id} rowLabel={(row) => row.name} sort={sort} onSortChange={setSort} selected={selected} onSelectedChange={setSelected} />
@@ -271,7 +271,7 @@ export default function Example() {
   const [sort, setSort] = useState<TableSort>({ column: 'name', direction: 'ascending' });
   const [selected, setSelected] = useState<string[]>([]);
   const turn = sort.direction === 'ascending' ? 1 : -1;
-  const rows = lists.toSorted((a, b) => turn * (sort.column === 'words' ? a.words - b.words : a.name.localeCompare(b.name)));
+  const rows = [...lists].sort((a, b) => turn * (sort.column === 'words' ? a.words - b.words : a.name.localeCompare(b.name)));
   return (
     <Stack gap="md">
       <Table caption="Word lists" columns={columns} rows={rows} rowId={(row) => row.id} rowLabel={(row) => row.name} sort={sort} onSortChange={setSort} selected={selected} onSelectedChange={setSelected} />

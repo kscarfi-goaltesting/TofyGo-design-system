@@ -33,7 +33,16 @@ Metin açık modda Night Train, koyu modda Morning'dir. Aşağıdaki tonlar yaln
 - Yardımcı metin `#D7CBF7`, en az 6,93. Markanın `#5F5180` tonu koyuda okunmaz (en çok 2,35).
 - Dusk metin `#4A3175` üstünde yalnızca büyük yazıda kullanılır.
 - Komşu iki yüzeyin farkı küçüktür: 1,12 ile 1,24 arası. Açılır katman bu yüzden kenar çizgisi de taşır.
-- Durum anlatan yüzey koyu kalır, renklenmez. Durumu kenar, ikon ve kelime söyler.
+- Durum anlatan yüzey gece ışığında renklenir; durumu yine kenar, ikon ve kelime söyler. **24 Aralık'ta değişti.** İlk kararda bu yüzeyler koyu mor kalıyordu: boş şık ile doğru şık, kâğıt ile yeşil kart aynı görünüyordu.
+
+| Yüzey | Koyu tonu | Kaynağı |
+|---|---|---|
+| Doğru, yeşil yüzey | `#194829` | City Park |
+| Henüz değil, sarı yüzey | `#4F390F` | Street Light |
+| Pasaport sayfası, konuşma balonu | `#4E353D` | Paper |
+| Mercan yüzey, yalnızca süs | `#5F2840` | Reef |
+
+Tonlar markada yok; markanın rengi geceye çekilerek bulundu. Dev iz bir ton açığıdır. Metin, yardımcı metin ve kontrol kenarı her birinde derleme sırasında ölçülür.
 
 **Odak halkası** markanınkidir: 4 px, 3 px boşlukla. Koyu yüzeyde ve Passport üstünde Street Light olur (Passport üstünde 3,73).
 

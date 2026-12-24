@@ -363,22 +363,22 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `badge.strong.secondary.fill` | açık `#d7cbf7`, koyu `#6b529b` | `fill.secondary.pressed` |
 | `badge.strong.secondary.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-secondary` |
 | `badge.subtle.accent.border` | `#ffd966` | `fill.accent.default` |
-| `badge.subtle.accent.fill` | açık `#ffecb3`, koyu `#3a2462` | `tone.sun.surface` |
+| `badge.subtle.accent.fill` | açık `#ffecb3`, koyu `#4f390f` | `tone.sun.surface` |
 | `badge.subtle.accent.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
 | `badge.subtle.correct.border` | `#57b269` | `fill.correct.default` |
-| `badge.subtle.correct.fill` | açık `#c8f0d0`, koyu `#3a2462` | `fill.correct.subtle` |
+| `badge.subtle.correct.fill` | açık `#c8f0d0`, koyu `#194829` | `fill.correct.subtle` |
 | `badge.subtle.correct.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-correct-subtle` |
 | `badge.subtle.critical.border` | açık `#3a2462`, koyu `#f7f5ff` | `border.critical` |
 | `badge.subtle.critical.fill` | açık `#efe8fb`, koyu `#4a3175` | `fill.critical.subtle` |
 | `badge.subtle.critical.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-critical-subtle` |
 | `badge.subtle.info.border` | açık `#d7cbf7`, koyu `#5b4386` | `border.divider` |
-| `badge.subtle.info.fill` | açık `#e3ddfc`, koyu `#3a2462` | `fill.info.subtle` |
+| `badge.subtle.info.fill` | açık `#e3ddfc`, koyu `#4a3175` | `fill.info.subtle` |
 | `badge.subtle.info.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-info-subtle` |
 | `badge.subtle.neutral.border` | açık `#d7cbf7`, koyu `#5b4386` | `border.divider` |
 | `badge.subtle.neutral.fill` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
 | `badge.subtle.neutral.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-neutral` |
 | `badge.subtle.not-yet.border` | `#ffd966` | `fill.not-yet.default` |
-| `badge.subtle.not-yet.fill` | açık `#ffecb3`, koyu `#3a2462` | `fill.not-yet.subtle` |
+| `badge.subtle.not-yet.fill` | açık `#ffecb3`, koyu `#4f390f` | `fill.not-yet.subtle` |
 | `badge.subtle.not-yet.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-not-yet-subtle` |
 | `badge.subtle.primary.border` | açık `#d7cbf7`, koyu `#6b529b` | `fill.secondary.pressed` |
 | `badge.subtle.primary.fill` | açık `#e3ddfc`, koyu `#4a3175` | `fill.primary.subtle` |

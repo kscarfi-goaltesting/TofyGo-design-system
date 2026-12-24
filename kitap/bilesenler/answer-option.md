@@ -301,10 +301,10 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `answer-option.border.hover` | açık `#7345c4`, koyu `#b596e9` | `border.control-hover` |
 | `answer-option.border.not-yet` | açık `#765e04`, koyu `#ffd966` | `border.not-yet` |
 | `answer-option.border.selected` | açık `#8350da`, koyu `#b596e9` | `border.selected` |
-| `answer-option.fill.correct` | açık `#c8f0d0`, koyu `#3a2462` | `fill.correct.subtle` |
+| `answer-option.fill.correct` | açık `#c8f0d0`, koyu `#194829` | `fill.correct.subtle` |
 | `answer-option.fill.default` | açık `#ffffff`, koyu `#3a2462` | `surface.raised` |
 | `answer-option.fill.disabled` | açık `#efe8fb`, koyu `#3a2462` | `fill.disabled` |
-| `answer-option.fill.not-yet` | açık `#ffecb3`, koyu `#3a2462` | `fill.not-yet.subtle` |
+| `answer-option.fill.not-yet` | açık `#ffecb3`, koyu `#4f390f` | `fill.not-yet.subtle` |
 | `answer-option.fill.pressed` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
 | `answer-option.fill.selected` | açık `#efe8fb`, koyu `#4a3175` | `surface.selected` |
 | `answer-option.gap` | 8 px | `space.xs` |

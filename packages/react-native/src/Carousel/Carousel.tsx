@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { FlatList, Platform, StyleSheet, Text, View, type HostInstance, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { carouselIndexAt, CarouselTexts, commonTexts, useCarousel, useMessages, type CarouselProps as CoreCarouselProps } from '@tofygo/core';
@@ -14,6 +14,8 @@ type Item = CarouselProps['items'][number];
 
 /** Kaydırma bu kadar susarsa durmuş sayılır. */
 const STILL = 120;
+/** Butonla başlatılan kayma yavaş telefonda geç başlar: ilk karesi bu kadar beklenir. */
+const START = 1000;
 /** Bundan çok durak varsa nokta sayılamaz, yerine "3 / 12" yazar. */
 const MOST_DOTS = 8;
 
@@ -45,10 +47,26 @@ export function Carousel({ label, items, value, defaultValue, onChange, testID, 
   // Android kaydırma emrini kartlardan önce işler. Kap büyürken verilen emir eski kartlara göre kısalır, yer açılınca yeniden verilir.
   const isLaid = room + 1 >= to + width + 2 * token.bleed;
 
+  const indexNow = () => carouselIndexAt(offset.current, step, items.length, perView, end);
+  /** Kaydırma susunca bir kez çalışır. Yeni kayma öncekinin saatini de durdurur, yoksa eski saat yeni hedefi siler. */
+  const waitForRest = (after: number) => {
+    clearTimeout(still.current);
+    still.current = setTimeout(() => {
+      const programmed = target.current !== null;
+      target.current = null;
+      setPassing(null);
+      if (programmed) return;
+      if (indexNow() !== index) go(indexNow());
+      setStops((count) => count + 1);
+    }, after);
+  };
+  const waitForStart = useEffectEvent(() => waitForRest(START));
+
   useEffect(() => {
     if (width === 0) return;
     if (Math.abs(offset.current - to) > 1) {
       target.current = index;
+      waitForStart();
       // İlk çizimde ve kap değişince kart yerine konur; yalnızca kart değişince kayarak gelir.
       list.current?.scrollToOffset({ offset: to, animated: placed.current === width && !reduced });
     }
@@ -59,20 +77,12 @@ export function Carousel({ label, items, value, defaultValue, onChange, testID, 
 
   const onScroll = ({ nativeEvent }: NativeSyntheticEvent<NativeScrollEvent>) => {
     offset.current = nativeEvent.contentOffset.x;
-    const now = () => carouselIndexAt(offset.current, step, items.length, perView, end);
-    if (target.current === null) setPassing(now());
-    clearTimeout(still.current);
-    still.current = setTimeout(() => {
-      const programmed = target.current !== null;
-      target.current = null;
-      setPassing(null);
-      if (programmed) return;
-      if (now() !== index) go(now());
-      setStops((count) => count + 1);
-    }, STILL);
+    if (target.current === null) setPassing(indexNow());
+    waitForRest(STILL);
   };
   const saying = (item: Item, position: number) => `${item.label}, ${messages.position(position + 1, items.length)}`;
   const move = (to: number) => {
+    setPassing(null);
     go(to);
     const next = items[to];
     if (next) announce(saying(next, to));

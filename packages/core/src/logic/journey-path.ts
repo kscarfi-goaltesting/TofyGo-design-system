@@ -111,7 +111,7 @@ export function tofySpot({ width, height, stops, prints }: Road, trip: Trip, ste
   }
   const forward = to > at;
   const road = prints.slice(Math.min(at, to), Math.max(at, to)).flat();
-  const way = forward ? road : road.toReversed();
+  const way = forward ? road : [...road].reverse();
   const next = way[Math.min(way.length, Math.ceil((trip.step + 1) * (way.length / steps))) - 1] ?? here;
   const goal = stops[to] ?? here;
   return { x: next.x, y: next.y, faces: goal.x < here.x ? -1 : 1 };
