@@ -9,13 +9,17 @@ on:
         description: Hangi telefon. Android yarım saatte biter, iPhone Mac makinesi bekler
         type: choice
         options: [ikisi, android, iphone]
+      makine:
+        description: iPhone için Mac. GitHub birini 15 dakikada veremezse iş iptal olur, öbürü denenir
+        type: choice
+        options: [macos-26-intel, macos-26]
       filter:
         description: Yalnızca bu parçalardan birini içeren hikâyeler, virgülle ayrılmış. Boşsa hepsi. Örnek dialog--,--overview
 permissions:
   contents: read
 concurrency:
-  # Yeniden başlatılan Android, Mac bekleyen iPhone işini iptal etmesin diye telefon grubun adındadır.
-  group: native-${{ inputs.platform || 'ikisi' }}-${{ github.ref }}
+  # Yeniden başlatılan Android, Mac bekleyen iPhone işini iptal etmesin diye telefon ve makine grubun adındadır.
+  group: native-${{ inputs.platform || 'ikisi' }}-${{ inputs.makine }}-${{ github.ref }}
   cancel-in-progress: true
 env:
   # Hiçbir araç kullanım bilgisi göndermez.
@@ -109,9 +113,9 @@ jobs:
   ios-derle:
     name: iOS, derle
     if: ${{ inputs.platform != 'android' }}
-    # `macos-latest` (ARM) için GitHub makine veremedi, iş 15 dakikada iptal oldu. Intel makinede aynı Xcode ve iPhone var.
-    # Orada da makine çıkmazsa çalışmanın sayfasında "Re-run failed jobs": biten işler yeniden koşmaz.
-    runs-on: macos-26-intel
+    # İki makinede de aynı Xcode ve iPhone var. GitHub makine veremezse iş 15 dakikada iptal olur: `makine` ile öbürü seçilir
+    # ya da çalışmanın sayfasında "Re-run failed jobs" denir, biten işler yeniden koşmaz.
+    runs-on: ${{ inputs.makine || 'macos-26-intel' }}
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v7
@@ -145,7 +149,7 @@ jobs:
   ios-tur:
     name: iOS, tur ${{ matrix.part }}
     needs: ios-derle
-    runs-on: macos-26-intel
+    runs-on: ${{ inputs.makine || 'macos-26-intel' }}
     timeout-minutes: 60
     strategy:
       fail-fast: false
@@ -169,7 +173,7 @@ jobs:
   ios-dokunma:
     name: iOS, dokunma
     needs: ios-derle
-    runs-on: macos-26-intel
+    runs-on: ${{ inputs.makine || 'macos-26-intel' }}
     timeout-minutes: 60
     env:
       # Yavaş makinede Maestro'nun simülatördeki yardımcısı geç açılır.
