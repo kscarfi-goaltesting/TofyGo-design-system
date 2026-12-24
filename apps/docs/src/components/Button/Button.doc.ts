@@ -28,7 +28,9 @@ export default {
     { topic: 'Uzun metin', text: 'Yazı ikinci satıra iner, kesilmez. Buton yüksekliği birlikte uzar.' },
     { topic: 'İş sürerken', text: 'Yazının yerine dört parmak gelir. Genişlik değişmez, ikinci dokunuş sayılmaz, odak kaybolmaz.' },
     { topic: 'Kapalıyken', text: 'Yazı okunur kalır. Klavyeyle gelinir ama basılmaz.' },
-    { topic: 'Boy', text: 'Verilmezse kitle belirler: çocukta 56 px, yetişkinde 48 px. Dokunma alanı her boyda en az 48 px.' },
+    { topic: 'Boy', text: 'Verilmezse kitle belirler: çocukta 56 px, yetişkinde 48 px. Dokunma alanı her boyda en az 48 px. `xs` ve `critical` çocuk ekranında geliştiriciyi uyarır.' },
+    { topic: 'Boş hâl', text: 'Yoktur: yazısız buton olmaz. Yalnızca ikon görünecekse `IconButton` kullanılır.' },
+    { topic: 'Hata hâli', text: 'Buton hatayı göstermez, iş yarıda kalınca yeniden basılır hâle döner. Nedenini `Alert` ya da `Toast` söyler.' },
   ],
   motion: {
     story: 'Primary',

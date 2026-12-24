@@ -4,6 +4,7 @@ import { commonTexts, useMessages, type ButtonProps as CoreButtonProps } from '@
 import { Icon } from '../Icon/Icon.tsx';
 import { Spinner } from '../Spinner/Spinner.tsx';
 import { useTokens } from '../TofyProvider/context.ts';
+import { useAdultOnly } from '../internal/adult-only.ts';
 import { useFitItem } from '../internal/container.tsx';
 import { useDisabled } from '../internal/disabled.ts';
 import { InkContext } from '../internal/ink.ts';
@@ -16,6 +17,8 @@ export interface ButtonProps extends CoreButtonProps, NativeProps {}
 
 export function Button({ children, onPress, variant = 'primary', size, icon, iconPosition = 'start', loading, loadingLabel, disabled: off, fullWidth, accessibilityLabel, testID, style, ref }: ButtonProps) {
   const disabled = useDisabled(off);
+  useAdultOnly('xs', size === 'xs');
+  useAdultOnly('critical', variant === 'critical');
   const messages = useMessages(commonTexts);
   const t = useTokens();
   const fitItem = useFitItem();
