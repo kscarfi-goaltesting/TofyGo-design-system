@@ -49,7 +49,7 @@ const heaviest = Math.max(...all.map(([, size]) => size));
 function Components() {
   const [order, setOrder] = useState('size');
   const [open, setOpen] = useState(false);
-  const rows = (order === 'size' ? all.toSorted(([, a], [, b]) => b - a) : all).slice(0, open ? undefined : 24);
+  const rows = (order === 'size' ? [...all].sort(([, a], [, b]) => b - a) : all).slice(0, open ? undefined : 24);
   return (
     <>
       <SegmentedControl label="Sıra" hideLabel size="sm" value={order} onChange={setOrder} options={[{ value: 'size', label: 'Ağırdan hafife' }, { value: 'name', label: 'Ada göre' }]} />

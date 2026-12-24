@@ -20,12 +20,18 @@ export const NoPoster: Story = { args: { poster: undefined } };
 export const Full: Story = {
   args: { size: 'full' },
   decorators: [
-    (Story) => (
-      // token-dışı: telefon ekranı yerine geçen kap
-      <div style={{ display: 'flex', flexDirection: 'column', height: 560 }}>
-        <Story />
-      </div>
-    ),
+    (Story) =>
+      // Telefonda kap ekranın kendisidir; tarayıcıda onun yerine sabit yükseklikli bir kutu geçer.
+      typeof document === 'undefined' ? (
+        <Stack grow align="stretch">
+          <Story />
+        </Stack>
+      ) : (
+        // token-dışı: telefon ekranı yerine geçen kap
+        <div style={{ display: 'flex', flexDirection: 'column', height: 560 }}>
+          <Story />
+        </div>
+      ),
   ],
 };
 /** Kapaklı ve kapaksız. */

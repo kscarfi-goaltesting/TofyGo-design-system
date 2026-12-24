@@ -28,7 +28,7 @@ const base = { caption: 'Word lists', columns, rowId: (row: WordList) => row.id,
 const Working = ({ pick, ...props }: Partial<TableProps<WordList>> & { pick?: string[] }) => {
   const [sort, setSort] = useState<TableSort>({ column: 'name', direction: 'ascending' });
   const [selected, setSelected] = useState(pick ?? []);
-  const rows = lists.toSorted((a, b) => (sort.column === 'words' ? a.words - b.words : a.name.localeCompare(b.name)) * (sort.direction === 'ascending' ? 1 : -1));
+  const rows = [...lists].sort((a, b) => (sort.column === 'words' ? a.words - b.words : a.name.localeCompare(b.name)) * (sort.direction === 'ascending' ? 1 : -1));
   return <Table {...base} rows={rows} sort={sort} onSortChange={setSort} {...(pick && { selected, onSelectedChange: setSelected })} {...props} />;
 };
 

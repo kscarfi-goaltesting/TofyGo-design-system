@@ -68,7 +68,7 @@ export function TeacherPanel({ className, subject, children, questionTypes, next
             <Table
               caption="Children"
               columns={columns}
-              rows={children.toSorted((a, b) => turn * a.name.localeCompare(b.name))}
+              rows={[...children].sort((a, b) => turn * a.name.localeCompare(b.name))}
               rowId={(child) => child.id}
               rowLabel={(child) => child.name}
               sort={sort}

@@ -1,5 +1,5 @@
 import { audioButtonSizes } from '@tofygo/core';
-import { AudioButton, Card, Image, Stack, Surface, Text, TofyProvider } from '@tofygo/ui';
+import { AudioButton, Card, Grid, Image, Stack, Surface, Text, TofyProvider } from '@tofygo/ui';
 import { silentAudio } from '../../media/demo-sound.ts';
 import { words } from '../../media/index.ts';
 import type { Meta, StoryObj } from '../../story.ts';
@@ -50,19 +50,20 @@ export const NoSound: Story = {
 export const Overview: Story = {
   render: () => (
     <Stack gap="lg">
-      <Surface tone="sun" paw="top-right" rounded>
-        <Stack gap="sm" align="center">
-          {/* token-dışı: hikâyede resmin genişliği */}
-          <div style={{ width: '100%', maxWidth: 320 }}>
+      <Grid itemWidth="lg">
+        <Surface tone="sun" paw="top-right" rounded>
+          <Stack gap="sm">
             <Image source={words.umbrella} alt="An umbrella" ratio="4:3" fit="contain" corner="none" />
-          </div>
-          <Text size="word">umbrella</Text>
-          <Stack direction="horizontal" gap="md" align="center">
-            <AudioButton text="umbrella" source="umbrella.mp3" />
-            <AudioButton text="umbrella" source="umbrella.mp3" slow />
+            <Text size="word" align="center">
+              umbrella
+            </Text>
+            <Stack direction="horizontal" gap="md" align="center" justify="center">
+              <AudioButton text="umbrella" source="umbrella.mp3" />
+              <AudioButton text="umbrella" source="umbrella.mp3" slow />
+            </Stack>
           </Stack>
-        </Stack>
-      </Surface>
+        </Surface>
+      </Grid>
       <Card>
         <Stack direction="horizontal" gap="md" align="center" wrap>
           {audioButtonSizes.map((size) => (
