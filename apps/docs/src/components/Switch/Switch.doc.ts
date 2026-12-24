@@ -25,8 +25,10 @@ export default {
   behavior: [
     { topic: 'Dokunma', text: 'Satırın tamamı basılır. Anahtar sonda, ad başta durur.' },
     { topic: 'Uzun ad', text: 'Alt satıra iner, anahtar ilk satırın hizasında kalır.' },
-    { topic: 'İş başarısız olursa', text: 'Uygulama değeri geri alır ve nedenini `Toast` ile söyler.' },
+    { topic: 'Hata hâli', text: 'İş yarıda kalırsa uygulama değeri geri alır ve nedenini `Toast` ile söyler.' },
     { topic: 'Boy', text: 'Verilmezse `md`. Anahtar 40, 48 ya da 56 px geniştir.' },
+    { topic: 'Dar kap', text: 'Ad kalan yere sarılır. Anahtar sonda kalır ve ezilmez.' },
+    { topic: 'Boş hâl', text: 'Yoktur: anahtar ya açıktır ya kapalı. Kararsız bir soru için `RadioGroup` kullanılır.' },
   ],
   motion: {
     story: 'Default',
