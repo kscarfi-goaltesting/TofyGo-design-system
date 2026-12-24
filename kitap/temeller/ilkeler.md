@@ -113,10 +113,10 @@ Yukarıdaki, alttakini her zaman yener.
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/temel/ilkeler/damga-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/ilkeler/damga-yapma.webp" alt="Yapma: Kilit ve eksik işareti."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/temel/ilkeler/damga-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/ilkeler/damga-yapma.webp" alt="Yapma: Soru işareti ve eksik sayısı."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Kilit ve eksik işareti.
+**Yapma.** Soru işareti ve eksik sayısı.
 {% endhint %}
 
 {% endcolumn %}

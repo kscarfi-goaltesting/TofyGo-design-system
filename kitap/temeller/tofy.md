@@ -43,7 +43,7 @@ tone: morning
 - En küçük boyu 96 px. Yeniden çizilmez, rengi ve oranı değişmez.
 - Oynatıcı ve hareket yalnızca gerektiğinde iner. İlk yüklemeye girmez.
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}

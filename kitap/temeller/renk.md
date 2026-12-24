@@ -53,7 +53,7 @@ Aynı üç şık, üç farklı gözle. Biçim, ikon ve kelime ne olduğunu renk 
 
 {% column %}
 
-<figure><picture><source srcset="../.gitbook/assets/temel/renk/gorme-doteranopi-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/renk/gorme-doteranopi.webp" alt="Aynı şıklar, yeşili ayırt edemeyen gözle"></picture><figcaption><p>Döteranopi</p></figcaption></figure>
+<figure><picture><source srcset="../.gitbook/assets/temel/renk/gorme-doteranopi-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/renk/gorme-doteranopi.webp" alt="Aynı şıklar, yeşili ayırt edemeyen gözle"></picture><figcaption><p>Yeşili görmeyen</p></figcaption></figure>
 
 {% endcolumn %}
 
@@ -64,7 +64,7 @@ Aynı üç şık, üç farklı gözle. Biçim, ikon ve kelime ne olduğunu renk 
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}

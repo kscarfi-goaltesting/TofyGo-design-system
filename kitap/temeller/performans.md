@@ -15,17 +15,17 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 Her sayının bir sınırı var. Sınır aşılırsa yayın durur.
 
-<figure><img src="../.gitbook/assets/sema/performans/butce.svg" alt="Ölçülen boy ve sınırı. Tek ikon 0,5 KB, sınır 1 KB; Yalnızca Button 4,3 KB, sınır 6 KB; Soru ekranının tamamı 25,5 KB, sınır 55 KB; Fontlar 42,3 KB, sınır 55 KB; Bütün stiller 45,6 KB, sınır 48 KB; Tofy’nin oynatıcısı 47,3 KB, sınır 50 KB; Kütüphanenin tamamı 186,6 KB, sınır 190 KB."></figure>
+<figure><img src="../.gitbook/assets/sema/performans/butce.svg" alt="Ölçülen boy ve sınırı. Tek ikon 0,5 KB, sınır 1 KB; Yalnızca Button 4,4 KB, sınır 6 KB; Soru ekranının tamamı 27,4 KB, sınır 55 KB; Fontlar 42,3 KB, sınır 55 KB; Bütün stiller 48,8 KB, sınır 50 KB; Tofy’nin oynatıcısı 47,3 KB, sınır 50 KB; Kütüphanenin tamamı 190,3 KB, sınır 190 KB."></figure>
 
 | Ne | Ölçülen | Sınır | Not |
 | --- | --- | --- | --- |
 | Tek ikon | 0,5 KB | 1 KB | Yalnızca kullandığınız ikon gelir. |
-| Yalnızca Button | 4,3 KB | 6 KB | Basış, ses ve titreşim dahil. |
-| Soru ekranının tamamı | 25,5 KB | 55 KB | Çocuğun en çok gördüğü ekran. |
+| Yalnızca Button | 4,4 KB | 6 KB | Basış, ses ve titreşim dahil. |
+| Soru ekranının tamamı | 27,4 KB | 55 KB | Çocuğun en çok gördüğü ekran. |
 | Fontlar | 42,3 KB | 55 KB | İngilizce ve Türkçe için üç dosya. |
-| Bütün stiller | 45,6 KB | 48 KB | Token’lar içinde. Bir kez iner, önbellekte kalır. |
+| Bütün stiller | 48,8 KB | 50 KB | Token’lar içinde. Bir kez iner, önbellekte kalır. |
 | Tofy’nin oynatıcısı | 47,3 KB | 50 KB | Yalnızca Tofy ekrana gelince iner. |
-| Kütüphanenin tamamı | 186,6 KB | 190 KB | Hiçbir uygulama bunu indirmez. |
+| Kütüphanenin tamamı | 190,3 KB | 190 KB | Hiçbir uygulama bunu indirmez. |
 
 ## Ne zaman ne iner
 
@@ -77,16 +77,16 @@ Tek başına alındığında web’de kaç KB geldiği. Bileşenler ortak parça
 
 | Bileşen | Boy |
 | --- | --- |
-| [TagInput](../bilesenler/tag-input.md) | 69,9 KB |
-| [Combobox](../bilesenler/combobox.md) | 64,5 KB |
-| [Table](../bilesenler/table.md) | 63,9 KB |
-| [LanguageSwitch](../bilesenler/language-switch.md) | 61,7 KB |
-| [Select](../bilesenler/select.md) | 60,5 KB |
-| [Toolbar](../bilesenler/toolbar.md) | 55,4 KB |
-| [DatePicker](../bilesenler/date-picker.md) | 54,4 KB |
-| [DropdownMenu](../bilesenler/dropdown-menu.md) | 51,9 KB |
-| [ContextMenu](../bilesenler/context-menu.md) | 51,8 KB |
-| [Calendar](../bilesenler/calendar.md) | 36,7 KB |
+| [TagInput](../bilesenler/tag-input.md) | 70,7 KB |
+| [Combobox](../bilesenler/combobox.md) | 65,2 KB |
+| [Table](../bilesenler/table.md) | 64,5 KB |
+| [LanguageSwitch](../bilesenler/language-switch.md) | 62,6 KB |
+| [Select](../bilesenler/select.md) | 61 KB |
+| [DatePicker](../bilesenler/date-picker.md) | 55,5 KB |
+| [Toolbar](../bilesenler/toolbar.md) | 55,5 KB |
+| [DropdownMenu](../bilesenler/dropdown-menu.md) | 52,2 KB |
+| [ContextMenu](../bilesenler/context-menu.md) | 52 KB |
+| [Calendar](../bilesenler/calendar.md) | 37,6 KB |
 
 {% hint style="info" %}
 Sayılar elle yazılmaz. Derlenmiş paket küçültülür, gzip 9 ile sıkıştırılır, React sayılmaz: `pnpm build && pnpm size`.

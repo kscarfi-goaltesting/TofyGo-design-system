@@ -84,4 +84,4 @@ import { TofyProvider } from '@tofygo/react-native';
 
 {% endtabs %}
 
-Titreşim için `onHaptic` aynı yolla verilir.
+Titreşim için `onHaptic` aynı yolla verilir. Öğretilen kelimenin sesi ayrıdır: [Ses, video ve mikrofon](../baslangic/ses-ve-video.md).

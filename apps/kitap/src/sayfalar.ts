@@ -180,7 +180,7 @@ function componentPage(component: Component, doc: ComponentDoc, api: ComponentAp
     '## Ne zaman kullanılır',
     `{% columns %}\n{% column width="50%" %}\n\n### Kullanın\n\n${list(doc.when)}\n\n{% endcolumn %}\n\n{% column width="50%" %}\n\n### Başkasını seçin\n\n${list(doc.whenNot.map(({ text, use }) => (use ? `${text}: ${use === 'TofyProvider' ? '`TofyProvider`' : link(path, use)}` : text)))}\n\n{% endcolumn %}\n{% endcolumns %}`,
 
-    '## Yap ve yapma',
+    '## Doğru ve yanlış',
     ...doc.rules.map(
       ({ id: rule, do: good, dont, why }) =>
         `{% columns %}\n{% column width="50%" %}\n\n${picture(`${rule}-yap`, `Yap: ${good}`)}{% hint style="success" %}\n**Yap.** ${good}\n{% endhint %}\n\n{% endcolumn %}\n\n{% column width="50%" %}\n\n${picture(`${rule}-yapma`, `Yapma: ${dont}`)}{% hint style="danger" %}\n**Yapma.** ${dont}\n{% endhint %}\n\n{% endcolumn %}\n{% endcolumns %}\n\n**Neden?** ${why}`,
@@ -507,6 +507,8 @@ export async function pages(): Promise<Map<string, string>> {
   );
   for (const recipe of recipes) files.set(`hareket/${recipe.id}.md`, recipePage(recipe));
   files.set('baslangic/kurulum.md', withRoots(readFileSync(`${root}kitap/baslangic/kurulum.md`, 'utf8')));
+  files.set('baslangic/ilk-ekran.md', withFirstScreen(readFileSync(`${root}kitap/baslangic/ilk-ekran.md`, 'utf8')));
+  files.set('baslangic/ses-ve-video.md', withAdapters(readFileSync(`${root}kitap/baslangic/ses-ve-video.md`, 'utf8')));
   files.set('temeller/token-listesi.md', tokenList());
   files.set('temeller/ikon-listesi.md', iconList());
   files.set('temeller/tofy-hareketleri.md', motionList());
@@ -524,6 +526,17 @@ function withRoots(source: string): string {
   return source.replace(/(\{% code title="Root\.tsx" %\}\n```tsx\n)[\s\S]*?(\n```)/g, (_, head: string, end: string) => `${head}${codes.shift()!}${end}`);
 }
 
+/** İlk ekranın tam kodu, Storybook'ta oynanan ve tip denetiminden geçen dosyadır: sırasıyla React ve React Native. */
+function withFirstScreen(source: string): string {
+  const codes = (['web', 'native'] as const).map((side) => readFileSync(`${root}apps/docs/src/recipes/soru/${side}.tsx`, 'utf8').trim());
+  return source.replace(/(\{% code title="QuestionScreen\.tsx" %\}\n```tsx\n)[\s\S]*?(\n```)/g, (_, head: string, end: string) => `${head}${codes.shift()!}${end}`);
+}
+
+/** Ses sayfasındaki dosyalar telefon uygulamasının kendi dosyalarıdır. */
+function withAdapters(source: string): string {
+  return source.replace(/(\{% code title="(audio\.ts|video\.tsx|speech\.ts)" %\}\n```tsx\n)[\s\S]*?(\n```)/g, (_, head: string, file: string, end: string) => `${head}${readFileSync(`${root}apps/mobile/src/adapters/${file}`, 'utf8').trim()}${end}`);
+}
+
 function summary(ready: Screen[]): string {
   const at = (title: string, path: string, depth = 0) => `${'  '.repeat(depth)}* [${title}](${path})`;
   return `${[
@@ -536,6 +549,7 @@ function summary(ready: Screen[]): string {
     at('Başlarken', 'baslangic/README.md'),
     at('Kurulum', 'baslangic/kurulum.md'),
     at('30 dakikada soru ekranı', 'baslangic/ilk-ekran.md'),
+    at('Ses, video ve mikrofon', 'baslangic/ses-ve-video.md'),
     at('Sık sorulanlar', 'baslangic/sik-sorulanlar.md'),
     '',
     '## Temeller',

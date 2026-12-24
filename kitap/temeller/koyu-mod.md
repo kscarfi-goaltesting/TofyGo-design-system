@@ -48,7 +48,7 @@ Açık ekranın içinde koyu bir yüzey olabilir. İçindeki bileşen kendiliği
 
 <figure><picture><source srcset="../.gitbook/assets/temel/koyu-mod/ic-ice-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/koyu-mod/ic-ice.webp" alt="Açık kartın içinde koyu bir yüzey ve sarı buton"></picture></figure>
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}

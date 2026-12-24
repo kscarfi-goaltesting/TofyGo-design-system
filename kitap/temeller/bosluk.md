@@ -1,5 +1,5 @@
 ---
-description: "Her şey 8’in katına oturur. Göz düzeni ölçmeden sezer."
+description: "Boşluklar 8’in katıdır. Kontrolün kendi içinde 4, 12 ve 20 de olur."
 icon: ruler
 tone: lilac
 ---
@@ -24,7 +24,7 @@ Aynı boydaki bütün kontroller aynı yüksekliktedir. Yan yana konunca çizgi 
 
 ## Parmağa yer
 
-Küçük görünen kontrolün dokunma alanı da en az 48 × 48 px’tir. İki hedef arası 8 px’ten az olmaz.
+Küçük görünen kontrolün dokunma alanı da en az 48 × 48 px’tir. İki hedef arası 8 px’ten az olmaz. Tek parça bir nesnenin parçaları bunun dışındadır: sekmeler, SegmentedControl’ün seçenekleri, takvimin günleri.
 
 <figure><img src="../.gitbook/assets/sema/erisilebilirlik/dokunma.svg" alt="Beş kontrol boyu ve kesik çizgiyle dokunma alanı"></figure>
 
@@ -48,7 +48,7 @@ Sıra token’la verilir. Kimse 9999 yazmaz.
 
 <figure><img src="../.gitbook/assets/sema/bosluk/katmanlar.svg" alt="Katman sırası, en üstte skip-link, en altta base"></figure>
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}

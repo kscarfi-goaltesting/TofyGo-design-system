@@ -1,0 +1,142 @@
+---
+description: "VoiceOver ve TalkBack ile elle bakılacak liste: ne yapılır, ne duyulur."
+icon: ear-listen
+tone: mint
+keywords:
+  - "voiceover"
+  - "talkback"
+  - "elle denetim"
+uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
+---
+
+# Ekran okuyucu denetimi
+
+Gerçek telefonda, gözünüz kapalı deneyin. Dili bir kez İngilizce, bir kez Türkçe yapın. Denenmeyen satır “Denenmedi” kalır.
+
+## Hareketler
+
+| Listedeki adı | VoiceOver | TalkBack | Ne yapar |
+| --- | --- | --- | --- |
+| Sağa kaydır | Tek parmakla sağa | Tek parmakla sağa | Sıradaki parçaya geçer. |
+| İki kez dokun | Ekranın herhangi bir yerine | Ekranın herhangi bir yerine | Seçili parçaya basar. |
+| Yukarı kaydır | Tek parmakla yukarı | Tek parmakla yukarı | Kaydırıcının değerini bir adım artırır. |
+| İşler listesini aç | Rotoru “Actions” yapıp aşağı kaydır | Üç parmakla dokun, “Actions” seç | Satırın kendi işlerini okur. |
+| Geri hareketi | İki parmakla Z çiz | Telefonun geri tuşu | Açık pencereyi kapatır. |
+
+## Soru akışı
+
+Soru ekranını açın ve ilk soruyu baştan sona çözün. Soru ve şıklar iki dilde de İngilizcedir.
+
+| Hareket | Beklenen okuma, EN | Beklenen okuma, TR | iOS | Android |
+| --- | --- | --- | --- | --- |
+| Ekranı aç | Question 1 of 3. What is the talk about?, heading | 1. soru, toplam 3. What is the talk about?, başlık | Denenmedi | Denenmedi |
+| Sağa kaydır | Listen to the question, button | Soruyu dinle, düğme | Denenmedi | Denenmedi |
+| Sağa kaydır, ikinci şıkka gel | A science fair, radio button, not checked | A science fair, radyo düğmesi, işaretli değil | Denenmedi | Denenmedi |
+| İki kez dokun | Not yet. Listen once more. Listen, button | Henüz değil. Bir daha dinle. Dinle, düğme | Denenmedi | Denenmedi |
+| Butona bas, aynı şıkka dön | A science fair Tried, radio button, dimmed | A science fair Denendi, radyo düğmesi, kapalı | Denenmedi | Denenmedi |
+| Başka bir yanlış şıkta iki kez dokun | Let’s look at it together. Listen for the word “bus”. | Gel, birlikte bakalım. Listen for the word “bus”. | Denenmedi | Denenmedi |
+| Doğru şıkta iki kez dokun | Yes! That’s the one. Next, button | Evet! İşte bu. Sonraki, düğme | Denenmedi | Denenmedi |
+
+[Soru ekranını açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/ekranlar-soru--belge)
+
+## Dialog
+
+İlk örnekteki butonla silme penceresini açın.
+
+| Hareket | Beklenen okuma, EN | Beklenen okuma, TR | iOS | Android |
+| --- | --- | --- | --- | --- |
+| Pencereyi aç | Delete Class 4B?, heading | 4B silinsin mi?, başlık | Denenmedi | Denenmedi |
+| Sağa kaydır, sona kadar git | Delete class, button. The page behind is never read | Sınıfı sil, düğme. Arkadaki sayfa hiç okunmaz | Denenmedi | Denenmedi |
+| Geri hareketi | Delete class, button. The cursor is back on the opener | Sınıfı sil, düğme. İmleç, pencereyi açan butona döner | Denenmedi | Denenmedi |
+
+[Dialog](../bilesenler/dialog.md)
+
+## Sheet
+
+İlk örnekteki butonla paneli açın. Aynı denemeyi kapatma butonuyla da yapın.
+
+| Hareket | Beklenen okuma, EN | Beklenen okuma, TR | iOS | Android |
+| --- | --- | --- | --- | --- |
+| Paneli aç | New words, heading | Yeni kelimeler, başlık | Denenmedi | Denenmedi |
+| Geri hareketi | New words, button. The cursor is back on the opener | Yeni kelimeler, düğme. İmleç, paneli açan butona döner | Denenmedi | Denenmedi |
+| Yeniden aç, kapatma butonunda iki kez dokun | New words, button. The page does not start from the top | Yeni kelimeler, düğme. Sayfa baştan okunmaz | Denenmedi | Denenmedi |
+
+[Sheet](../bilesenler/sheet.md)
+
+## Select
+
+Henüz seçilmemiş bir alanla başlayın.
+
+| Hareket | Beklenen okuma, EN | Beklenen okuma, TR | iOS | Android |
+| --- | --- | --- | --- | --- |
+| Alana gel | Your city, Pick one, pop-up button | Şehir, Birini seç, açılır düğme | Denenmedi | Denenmedi |
+| İki kez dokun | Your city, heading | Şehir, başlık | Denenmedi | Denenmedi |
+| Sağa kaydır, ikinci satıra gel | London, 2 of 6 | Londra, 6 içinden 2. | Denenmedi | Denenmedi |
+| İki kez dokun | Your city, London. The list closes, the cursor is back on the field | Şehir, Londra. Liste kapanır, imleç alana döner | Denenmedi | Denenmedi |
+| Listeyi yeniden aç, aynı satıra gel | London, selected | Londra, seçili | Denenmedi | Denenmedi |
+
+[Select](../bilesenler/select.md)
+
+## Slider
+
+İlk örnek %60 ile açılır.
+
+| Hareket | Beklenen okuma, EN | Beklenen okuma, TR | iOS | Android |
+| --- | --- | --- | --- | --- |
+| Şeride gel | Volume, 60%, adjustable | Ses düzeyi, %60, ayarlanabilir | Denenmedi | Denenmedi |
+| Yukarı kaydır | The new value is read once and is above 60% | Yeni değer bir kez okunur, %60’tan büyüktür | Denenmedi | Denenmedi |
+| Sona gelene kadar yukarı kaydır | 100%. The value stops there | %100. Değer orada kalır | Denenmedi | Denenmedi |
+
+[Slider](../bilesenler/slider.md)
+
+## SwipeActions
+
+Yalnızca iOS ve Android’de vardır. Satırı kaydırmadan iki işi de yapın.
+
+| Hareket | Beklenen okuma, EN | Beklenen okuma, TR | iOS | Android |
+| --- | --- | --- | --- | --- |
+| Satıra gel | Deniz, 12 words this week, button, actions available | Deniz, bu hafta 12 kelime, düğme, işlemler kullanılabilir | Denenmedi | Denenmedi |
+| İşler listesini aç | Print. Delete | Yazdır. Sil | Denenmedi | Denenmedi |
+| Sağa kaydır, menüye gel | Actions for Deniz, button | İşlemler: Deniz, düğme | Denenmedi | Denenmedi |
+| İki kez dokun, menüde gez | Print. Delete. Same order as on the row | Yazdır. Sil. Satırdakiyle aynı sıra | Denenmedi | Denenmedi |
+
+[SwipeActions](../bilesenler/swipe-actions.md)
+
+## Toast
+
+“Live” örneğindeki butona basın ve hiçbir şeye dokunmayın.
+
+| Hareket | Beklenen okuma, EN | Beklenen okuma, TR | iOS | Android |
+| --- | --- | --- | --- | --- |
+| Haberin gelmesini bekle | Done: Saved to your notebook. The cursor does not move | Tamam: Defterine eklendi. İmleç yerinden oynamaz | Denenmedi | Denenmedi |
+| Sağa kaydırıp habere gel | Close, button | Kapat, düğme | Denenmedi | Denenmedi |
+| “OverDialog” örneğinde pencereyi aç, butona bas | Done: Link copied. The window stays open | Tamam: Bağlantı kopyalandı. Pencere açık kalır | Denenmedi | Denenmedi |
+| İçinde iş olan haberi bekle | Bring it back, button. It stays until it is closed | Geri getir, düğme. Kapatılana kadar ekranda kalır | Denenmedi | Denenmedi |
+
+[Toast](../bilesenler/toast.md)
+
+## Carousel
+
+Beş şehirli örneği açın.
+
+| Hareket | Beklenen okuma, EN | Beklenen okuma, TR | iOS | Android |
+| --- | --- | --- | --- | --- |
+| İlk karta gel | Istanbul, 1 of 5 | İstanbul, 5 içinden 1 | Denenmedi | Denenmedi |
+| Sonraki butonunda iki kez dokun | London, 2 of 5 | Londra, 5 içinden 2 | Denenmedi | Denenmedi |
+| Son karta kadar ilerle | Next, button, dimmed. The cursor stays | Sonraki, düğme, kapalı. İmleç yerinde kalır | Denenmedi | Denenmedi |
+
+[Carousel](../bilesenler/carousel.md)
+
+## JourneyMap
+
+Dört şehirli haritayı açın. İzler ve Tofy hiç okunmamalı.
+
+| Hareket | Beklenen okuma, EN | Beklenen okuma, TR | iOS | Android |
+| --- | --- | --- | --- | --- |
+| Haritaya gel | Istanbul, visited | İstanbul, gezildi | Denenmedi | Denenmedi |
+| Sağa kaydır | London, you are here | Londra, buradasın | Denenmedi | Denenmedi |
+| Bir daha sağa kaydır | Tokyo, next stop | Tokyo, sıradaki durak | Denenmedi | Denenmedi |
+| Son durağa gel | Cairo, later on the road | Kahire, yolun devamında | Denenmedi | Denenmedi |
+| “Walking” örneğinde sonraki şehre geç | You are in London. | Şimdi buradasın: Londra. | Denenmedi | Denenmedi |
+
+[JourneyMap](../bilesenler/journey-map.md)

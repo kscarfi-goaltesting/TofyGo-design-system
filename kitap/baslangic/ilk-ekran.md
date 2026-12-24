@@ -8,7 +8,7 @@ tone: passport
 
 Sonunda elinizde bu ekran olacak: ilerleme, soru, üç şık ve cevap anı.
 
-<figure><picture><source srcset="../.gitbook/assets/temel/koyu-mod/ekran-koyu-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/koyu-mod/ekran-acik.webp" alt="İlerleme çubuğu, Which one is a dog? sorusu, üç şık ve bir buton"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/temel/baslangic/ilk-ekran-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/baslangic/ilk-ekran.webp" alt="Which one is a dog? sorusu cevaplandı: A dog yeşil ve işaretli, altta Tofy, Yes! That’s the one. ve Next butonu"></picture></figure>
 
 {% hint style="info" %}
 Başlamadan önce [kurulumu](kurulum.md) bitirin.
@@ -17,31 +17,31 @@ Başlamadan önce [kurulumu](kurulum.md) bitirin.
 {% stepper %}
 {% step %}
 
-### Soruyu yazın
+### Soruları yazın
 
-Soru cümlesi `Text` ile, `question` boyunda durur. Çocuk harfi doğru görsün diye başlık yazısı kullanılmaz.
+Her sorunun bir kimliği, cevabı ve ipucu vardır. İpucu nereye bakılacağını söyler, cevabı söylemez.
 
 ```tsx
-<Text size="question">Which one is a dog?</Text>
+const questions = [
+  { id: 'q1', title: 'Which one is a dog?', answer: 'dog', hint: 'It says woof.' },
+  { id: 'q2', title: 'Which one can fly?', answer: 'bird', hint: 'It has two wings.' },
+];
 ```
 
 {% endstep %}
 
 {% step %}
 
-### Şıkları ekleyin
+### Ekranı kurun
 
-`AnswerGroup` şıkları dizer, klavyeyi ve ekran okuyucuyu halleder. `label` sorunun kendisidir.
+`SafeAreaScreen` çentiğin ve alt çubuğun payını bırakır. Soru `Text` ile, `question` boyunda durur. Çocuk harfi doğru görsün diye başlık yazısı kullanılmaz.
 
 ```tsx
-<AnswerGroup
-  label="Which one is a dog?"
-  options={[
-    { value: 'cat', label: 'A cat' },
-    { value: 'dog', label: 'A dog' },
-    { value: 'bird', label: 'A bird' },
-  ]}
-/>
+<SafeAreaScreen scroll>
+  <LessonProgress value={0} total={2} />
+  <Text size="question">Which one is a dog?</Text>
+  <AnswerGroup label="Which one is a dog?" options={options} />
+</SafeAreaScreen>
 ```
 
 {% endstep %}
@@ -50,25 +50,26 @@ Soru cümlesi `Text` ile, `question` boyunda durur. Çocuk harfi doğru görsün
 
 ### Cevap anını bağlayın
 
-`useAnswerFlow` doğru sırayı bilir: yeniden dinle, ipucu, cevap. Siz yalnızca doğru şıkkı söylersiniz.
+`useAnswerFlow` doğru sırayı bilir: yeniden dinle, ipucu, cevap. Siz yalnızca doğru şıkkı söylersiniz. `questionId` değişince akış baştan başlar.
 
 ```tsx
-const flow = useAnswerFlow({ answer: 'dog', hasHint: true });
+const flow = useAnswerFlow({ questionId: question.id, answer: question.answer });
 
-<AnswerGroup flow={flow} label="…" options={options} />
-<FeedbackBar kind={flow.feedback} playKey={flow.attempts} onAction={flow.proceed} />
+<AnswerGroup flow={flow} label={question.title} options={options} />
 ```
 
 {% endstep %}
 
 {% step %}
 
-### İlerlemeyi gösterin
+### Sıradaki soruya geçin
 
-Çocuk nerede olduğunu görür. Kalan süre gösterilmez.
+`FeedbackBar` ekranın altında durur. `flow.isFinished` doğruysa soru bitmiştir, sıradaki gelir. Değilse `flow.proceed` çocuğu soruya döndürür.
 
 ```tsx
-<LessonProgress value={6} total={10} />
+const next = () => (flow.isFinished ? setIndex(index + 1) : flow.proceed());
+
+<FeedbackBar kind={flow.feedback} playKey={flow.attempts} onAction={next} />
 ```
 
 {% endstep %}
@@ -82,26 +83,43 @@ const flow = useAnswerFlow({ answer: 'dog', hasHint: true });
 
 {% code title="QuestionScreen.tsx" %}
 ```tsx
-import { AnswerGroup, FeedbackBar, LessonProgress, Stack, Text, useAnswerFlow } from '@tofygo/react';
+import { useState } from 'react';
+import { AnswerGroup, FeedbackBar, LessonProgress, SafeAreaScreen, Text, useAnswerFlow } from '@tofygo/react';
+
+const options = [
+  { value: 'cat', label: 'A cat' },
+  { value: 'dog', label: 'A dog' },
+  { value: 'bird', label: 'A bird' },
+];
+const questions = [
+  { id: 'q1', title: 'Which one is a dog?', answer: 'dog', hint: 'It says woof.' },
+  { id: 'q2', title: 'Which one can fly?', answer: 'bird', hint: 'It has two wings.' },
+];
 
 export default function QuestionScreen() {
-  const flow = useAnswerFlow({ answer: 'dog', hasHint: true });
+  const [index, setIndex] = useState(0);
+  const question = questions[index]!;
+  const flow = useAnswerFlow({ questionId: question.id, answer: question.answer });
+
+  // Doğru cevaptan sonra sıradaki soru gelir. "Henüz değil"de çocuk yeniden dener.
+  const next = () => (flow.isFinished ? setIndex((index + 1) % questions.length) : flow.proceed());
 
   return (
-    <Stack gap="lg">
-      <LessonProgress value={6} total={10} />
-      <Text size="question">Which one is a dog?</Text>
-      <AnswerGroup
-        label="Which one is a dog?"
-        flow={flow}
-        options={[
-          { value: 'cat', label: 'A cat' },
-          { value: 'dog', label: 'A dog' },
-          { value: 'bird', label: 'A bird' },
-        ]}
-      />
-      <FeedbackBar kind={flow.feedback} playKey={flow.attempts} onAction={flow.proceed} />
-    </Stack>
+    <SafeAreaScreen
+      scroll
+      footer={
+        <FeedbackBar
+          kind={flow.feedback}
+          playKey={flow.attempts}
+          message={flow.feedback === 'hint' ? question.hint : undefined}
+          onAction={next}
+        />
+      }
+    >
+      <LessonProgress value={index + (flow.isFinished ? 1 : 0)} total={questions.length} />
+      <Text size="question">{question.title}</Text>
+      <AnswerGroup label={question.title} options={options} flow={flow} />
+    </SafeAreaScreen>
   );
 }
 ```
@@ -113,26 +131,43 @@ export default function QuestionScreen() {
 
 {% code title="QuestionScreen.tsx" %}
 ```tsx
-import { AnswerGroup, FeedbackBar, LessonProgress, Stack, Text, useAnswerFlow } from '@tofygo/react-native';
+import { useState } from 'react';
+import { AnswerGroup, FeedbackBar, LessonProgress, SafeAreaScreen, Text, useAnswerFlow } from '@tofygo/react-native';
+
+const options = [
+  { value: 'cat', label: 'A cat' },
+  { value: 'dog', label: 'A dog' },
+  { value: 'bird', label: 'A bird' },
+];
+const questions = [
+  { id: 'q1', title: 'Which one is a dog?', answer: 'dog', hint: 'It says woof.' },
+  { id: 'q2', title: 'Which one can fly?', answer: 'bird', hint: 'It has two wings.' },
+];
 
 export default function QuestionScreen() {
-  const flow = useAnswerFlow({ answer: 'dog', hasHint: true });
+  const [index, setIndex] = useState(0);
+  const question = questions[index]!;
+  const flow = useAnswerFlow({ questionId: question.id, answer: question.answer });
+
+  // Doğru cevaptan sonra sıradaki soru gelir. "Henüz değil"de çocuk yeniden dener.
+  const next = () => (flow.isFinished ? setIndex((index + 1) % questions.length) : flow.proceed());
 
   return (
-    <Stack gap="lg">
-      <LessonProgress value={6} total={10} />
-      <Text size="question">Which one is a dog?</Text>
-      <AnswerGroup
-        label="Which one is a dog?"
-        flow={flow}
-        options={[
-          { value: 'cat', label: 'A cat' },
-          { value: 'dog', label: 'A dog' },
-          { value: 'bird', label: 'A bird' },
-        ]}
-      />
-      <FeedbackBar kind={flow.feedback} playKey={flow.attempts} onAction={flow.proceed} />
-    </Stack>
+    <SafeAreaScreen
+      scroll
+      footer={
+        <FeedbackBar
+          kind={flow.feedback}
+          playKey={flow.attempts}
+          message={flow.feedback === 'hint' ? question.hint : undefined}
+          onAction={next}
+        />
+      }
+    >
+      <LessonProgress value={index + (flow.isFinished ? 1 : 0)} total={questions.length} />
+      <Text size="question">{question.title}</Text>
+      <AnswerGroup label={question.title} options={options} flow={flow} />
+    </SafeAreaScreen>
   );
 }
 ```
@@ -141,6 +176,8 @@ export default function QuestionScreen() {
 {% endtab %}
 
 {% endtabs %}
+
+Örnek, son sorudan sonra başa döner. Uygulamada orada [Celebration](../bilesenler/celebration.md) gösterin.
 
 ## Cevap anında ne olur
 

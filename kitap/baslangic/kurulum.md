@@ -74,6 +74,7 @@ blockExoticSubdeps: false
 import '@tofygo/react/styles.css';
 import '@tofygo/art/fonts.css';
 import { TofyProvider } from '@tofygo/react';
+import App from './App';
 
 export default function Root() {
   return (
@@ -92,17 +93,21 @@ export default function Root() {
 {% code title="Root.tsx" %}
 ```tsx
 import { useFonts } from 'expo-font';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { fontSources } from '@tofygo/art/native';
 import { TofyProvider } from '@tofygo/react-native';
+import App from './App';
 
 export default function Root() {
   const [ready] = useFonts(fontSources);
   if (!ready) return null;
 
   return (
-    <TofyProvider>
-      <App />
-    </TofyProvider>
+    <SafeAreaProvider>
+      <TofyProvider>
+        <App />
+      </TofyProvider>
+    </SafeAreaProvider>
   );
 }
 ```
@@ -195,6 +200,7 @@ module.exports = withTofyMotion(getDefaultConfig(__dirname));
 | `messages` | Değişen sözler | [Hazır metinler](../metin/hazir-metinler.md) |
 | `onSound` | Ses çalan işlev | Ses yok |
 | `onHaptic` | Titreşim veren işlev | Titreşim yok |
+| `createAudio`, `createVideo` | Yalnızca React Native: [çalıcıyı kuran işlev](ses-ve-video.md) | Ses ve video çalmaz |
 
 {% content-ref url="ilk-ekran.md" %}
 [ilk-ekran.md](ilk-ekran.md)

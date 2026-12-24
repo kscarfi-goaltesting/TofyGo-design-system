@@ -32,8 +32,8 @@ const themes = ['light', 'dark'] as const;
 type Theme = (typeof themes)[number];
 /** Koyu temanın görseli aynı adın sonuna `-koyu` alır. */
 const named = (name: string, theme: Theme) => `${name}${theme === 'dark' ? '-koyu' : ''}.webp`;
-/** Çizimin çerçevesini site kendisi koyar; görselde kenar ve köşe kalmaz. */
-const frameless = '.doc-rule__side,.doc-rule__stage,.doc-anatomy__stage{border:0!important;border-radius:0!important}';
+/** Çizimin çerçevesini site kendisi koyar; görselde kenar ve köşe kalmaz. Sayfanın yapışan içindekiler satırı uzun çizimin üstüne biner, çekerken gizlenir. */
+const frameless = '.doc-rule__side,.doc-rule__stage,.doc-anatomy__stage{border:0!important;border-radius:0!important}.doc-contents{display:none!important}';
 
 let failed = 0;
 let written = 0;
@@ -201,7 +201,9 @@ async function poster(page: Page, story: string, theme: Theme, native: boolean, 
 }
 
 /** Temel sayfalardan alınan gerçek bileşenli çizimler. Boş adın çizimi kitapta kullanılmaz. Ölçek ve palet gibi şemalar SVG'dir, onları scripts/kitap.ts çizer. */
-const foundations: Record<string, { selector: string; names: string[]; width: number; settings?: string }[]> = {
+const foundations: Record<string, { selector: string; names: string[]; width: number; press?: string }[]> = {
+  // Ekran cevaplanmış hâliyle durur: ilerleme, doğru şık ve çubuktaki Tofy birlikte görünür.
+  baslangic: [{ selector: '.doc-steplist .doc-recipe__stage .tg-safe-area-screen', names: ['ilk-ekran'], width: 390, press: '.doc-steplist .doc-recipe__stage .tg-answer-option:nth-of-type(2)' }],
   ilkeler: [{ selector: '.doc-rule__stage', names: ['cikis-yap', 'cikis-yapma', 'henuz-degil-yap', 'henuz-degil-yapma', 'damga-yap', 'damga-yapma'], width: 800 }],
   renk: [
     { selector: '.doc-rule__stage', names: ['tek-buton-yap', 'tek-buton-yapma', 'kelime-yap', 'kelime-yapma', 'sari-yap', 'sari-yapma'], width: 800 },
@@ -230,13 +232,17 @@ const foundations: Record<string, { selector: string; names: string[]; width: nu
 };
 
 async function foundation(page: Page, id: string, theme: Theme): Promise<void> {
-  for (const { selector, names, width } of foundations[id]!) {
+  for (const { selector, names, width, press } of foundations[id]!) {
     await page.setViewportSize({ width, height: 900 });
-    await open(page, books.web, `temel-${id}--belge`, 'docs', theme);
+    await open(page, books.web, id === 'baslangic' ? 'baslangic--belge' : `temel-${id}--belge`, 'docs', theme);
     await page.waitForSelector(selector, { timeout: 60_000 });
     await settle(page);
     // İki tema üst üste duran karşılaştırmada üstteki kırpılır; ikisi de tam görünsün.
     await page.addStyleTag({ content: '.doc-compare__top{position:static;clip-path:none}.doc-compare__line,.doc-compare__range{display:none}' });
+    if (press) {
+      await page.locator(press).first().click();
+      await page.waitForTimeout(1500);
+    }
     const found = await page.locator(selector).all();
     if (found.length !== names.length) throw new Error(`temel-${id}: ${selector} ${names.length} yerine ${found.length} tane`);
     for (const [index, target] of found.entries()) if (names[index]) await shoot(page, target, `temel/${id}/${named(names[index]!, theme)}`);

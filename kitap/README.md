@@ -9,9 +9,43 @@ layout: landing
 
 Çocuk bir izi takip eder: dinler, dener, damgasını basar. Bu kitap o izi herkes için aynı tutar.
 
+## Önce ürüne bakın
+
+Üçü de canlıdır: açın ve dokunun.
+
+{% columns %}
+{% column %}
+
+{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/iframe.html?id=ekranlar-karsilama--default&viewMode=story&example=1" %}
+
+### [Karşılama](ekranlar/karsilama.md)
+
+Tofy pasaportu verir, çocuk ilk şehrini seçer.
+
+{% endcolumn %}
+{% column %}
+
+{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/iframe.html?id=ekranlar-soru--default&viewMode=story&example=1" %}
+
+### [Soru](ekranlar/soru.md)
+
+Önce dinlenir. Yanlış cevap yolu kapatmaz.
+
+{% endcolumn %}
+{% column %}
+
+{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/iframe.html?id=ekranlar-pasaport--default&viewMode=story&example=1" %}
+
+### [Pasaport](ekranlar/pasaport.md)
+
+Basılan her damga burada kalır.
+
+{% endcolumn %}
+{% endcolumns %}
+
 ## Bölümler
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>Başlangıç</strong></td><td>Kurun, ilk soru ekranını yarım saatte çizin.</td><td><a href="baslangic/README.md">baslangic/README.md</a></td><td><a href=".gitbook/assets/sema/kapak/baslangic.svg">sema/kapak/baslangic.svg</a></td></tr><tr><td><strong>Temeller</strong></td><td>Renk, yazı, boşluk, Tofy ve ses. Bütün kararlar burada.</td><td><a href="temeller/README.md">temeller/README.md</a></td><td><a href=".gitbook/assets/sema/kapak/temeller.svg">sema/kapak/temeller.svg</a></td></tr><tr><td><strong>Hareket</strong></td><td>Ağır kalkar, hızlı basar, iz bırakır. Tarifleri koduyla.</td><td><a href="hareket/README.md">hareket/README.md</a></td><td><a href=".gitbook/assets/sema/kapak/hareket.svg">sema/kapak/hareket.svg</a></td></tr><tr><td><strong>Bileşenler</strong></td><td>React ve React Native için aynı ad, aynı davranış.</td><td><a href="bilesenler/README.md">bilesenler/README.md</a></td><td><a href=".gitbook/assets/sema/kapak/bilesenler.svg">sema/kapak/bilesenler.svg</a></td></tr><tr><td><strong>Örnek ekranlar</strong></td><td>Karşılamadan öğretmen paneline, hazır ekranlar.</td><td><a href="ekranlar/README.md">ekranlar/README.md</a></td><td><a href=".gitbook/assets/sema/kapak/ekranlar.svg">sema/kapak/ekranlar.svg</a></td></tr><tr><td><strong>Metin</strong></td><td>Çocuğa, ebeveyne ve öğretmene nasıl konuşuruz.</td><td><a href="metin/README.md">metin/README.md</a></td><td><a href=".gitbook/assets/sema/kapak/metin.svg">sema/kapak/metin.svg</a></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>Başlangıç</strong></td><td>Kurun, ilk soru ekranını yarım saatte çizin.</td><td><a href="baslangic/README.md">baslangic/README.md</a></td><td><a href=".gitbook/assets/kapak/ekranlar-cevap--not-yet-dar.webp">kapak/ekranlar-cevap--not-yet-dar.webp</a></td></tr><tr><td><strong>Temeller</strong></td><td>Renk, yazı, boşluk, Tofy ve ses. Bütün kararlar burada.</td><td><a href="temeller/README.md">temeller/README.md</a></td><td><a href=".gitbook/assets/cizim/scene/istanbul.svg">cizim/scene/istanbul.svg</a></td></tr><tr><td><strong>Hareket</strong></td><td>Ağır kalkar, hızlı basar, iz bırakır. Tarifleri koduyla.</td><td><a href="hareket/README.md">hareket/README.md</a></td><td><a href=".gitbook/assets/tofy/jump.svg">tofy/jump.svg</a></td></tr><tr><td><strong>Bileşenler</strong></td><td>React ve React Native için aynı ad, aynı davranış.</td><td><a href="bilesenler/README.md">bilesenler/README.md</a></td><td><a href=".gitbook/assets/kapak/flash-card--default-dar.webp">kapak/flash-card--default-dar.webp</a><a href=".gitbook/assets/kapak/journey-map--default-dar.webp">kapak/journey-map--default-dar.webp</a><a href=".gitbook/assets/kapak/word-card--default-dar.webp">kapak/word-card--default-dar.webp</a><a href=".gitbook/assets/kapak/stamp--default-dar.webp">kapak/stamp--default-dar.webp</a></td></tr><tr><td><strong>Örnek ekranlar</strong></td><td>Karşılamadan öğretmen paneline, hazır ekranlar.</td><td><a href="ekranlar/README.md">ekranlar/README.md</a></td><td><a href=".gitbook/assets/kapak/ekranlar-ogretmen-paneli--default.webp">kapak/ekranlar-ogretmen-paneli--default.webp</a></td></tr><tr><td><strong>Metin</strong></td><td>Çocuğa, ebeveyne ve öğretmene nasıl konuşuruz.</td><td><a href="metin/README.md">metin/README.md</a></td><td><a href=".gitbook/assets/bilesen/speech-bubble/next-to-tofy-yap.webp">bilesen/speech-bubble/next-to-tofy-yap.webp</a></td></tr></tbody></table>
 
 ## İçinde ne var
 
@@ -80,6 +114,8 @@ Neye söz verdiğimizi görün.
 {% columns %}
 {% column %}
 
+<figure><img src=".gitbook/assets/cizim/stamp/istanbul.svg" alt="İstanbul damgası"></figure>
+
 ### Kazanım geri alınmaz
 
 Can, geri sayım ve sıralama yok. Basılan damga pasaportta kalır.
@@ -88,6 +124,8 @@ Can, geri sayım ve sıralama yok. Basılan damga pasaportta kalır.
 
 {% column %}
 
+<figure><img src=".gitbook/assets/tofy/listen.svg" alt="Tofy elini kulağına götürmüş dinliyor."></figure>
+
 ### Yanlış, yolun bir parçası
 
 Önce yeniden dinlenir, sonra ipucu gelir, en son cevap görünür.
@@ -95,6 +133,8 @@ Can, geri sayım ve sıralama yok. Basılan damga pasaportta kalır.
 {% endcolumn %}
 
 {% column %}
+
+<figure><img src=".gitbook/assets/cizim/neighbour/child-on-bicycle.svg" alt="Bisikletli çocuk"></figure>
 
 ### Herkes aynı yolculukta
 

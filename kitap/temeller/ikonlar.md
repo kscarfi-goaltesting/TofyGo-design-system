@@ -57,7 +57,7 @@ import { Button, Icon } from '@tofygo/react-native';
 - Tek başına anlam taşıyan ikona `label` verilir. Süs olana verilmez.
 - Emoji ikon yerine geçmez.
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -96,7 +96,14 @@ import { Button, Icon } from '@tofygo/react-native';
 | Kopuk küçük parça | Yok |
 | Dosya | Sıkıştırılmış 1 KB altı |
 
-{% code title="Çiz, denetle, ekle" %}
+{% code title="Solar’da varsa: tek komut" %}
+```bash
+pnpm icons:add bell-bing Reminder \
+  --kategori device --tr "hatırlatma" --en "reminder"
+```
+{% endcode %}
+
+{% code title="Yoksa: çiz, denetle, ekle" %}
 ```bash
 pnpm icons:new paw-trail \
   --kategori travel --tr "pati izi" --en "paw trail"

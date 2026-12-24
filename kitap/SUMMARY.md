@@ -7,6 +7,7 @@
 * [Başlarken](baslangic/README.md)
 * [Kurulum](baslangic/kurulum.md)
 * [30 dakikada soru ekranı](baslangic/ilk-ekran.md)
+* [Ses, video ve mikrofon](baslangic/ses-ve-video.md)
 * [Sık sorulanlar](baslangic/sik-sorulanlar.md)
 
 ## Temeller
@@ -27,6 +28,7 @@
   * [Ses listesi](temeller/ses-listesi.md)
 * [Dil](temeller/dil.md)
 * [Erişilebilirlik](temeller/erisilebilirlik.md)
+  * [Ekran okuyucu denetimi](temeller/ekran-okuyucu.md)
 * [Performans](temeller/performans.md)
 * [Tokenlar](temeller/tokenlar.md)
   * [Token listesi](temeller/token-listesi.md)

@@ -18,7 +18,7 @@ Her kutu bir kelimedir. Bir cümle bundan uzun olmaz.
 | Ebeveyn | Ne olduğunu ve ne yapabileceğini söyler | *Deniz finished three lessons this week.* |
 | Öğretmen | Sayı ve sonraki adım verir | *Twelve of eighteen students finished the listening task.* |
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -100,7 +100,8 @@ Her kutu bir kelimedir. Bir cümle bundan uzun olmaz.
 </TofyProvider>
 ```
 
-- Çocuk ekranının dili İngilizcedir. `locale` yetişkin ekranını ve ekran okuyucuyu etkiler.
+- Soru, şık ve öğretilen kelime İngilizce kalır; onları siz yazarsınız.
+- `locale` bileşenlerin hazır sözlerini değiştirir: "Next", "Show a hint", ekran okuyucunun cümleleri.
 - En yakın sağlayıcının dili geçerlidir. Bir ekranda iki dil yan yana durabilir.
 - İngilizce kelime `lang="en"` ile işaretlenir; ekran okuyucu doğru seslendirir.
 - Tarih, sayı ve sıralama dile göre biçimlenir. Elle biçimlendirilmez.

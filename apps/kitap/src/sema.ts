@@ -393,8 +393,8 @@ export const drawings: Record<string, Drawing> = {
         const shades = tokens.filter((token) => token.id.startsWith(`ref.${id}.`));
         body += text(0, y + 22, name, { title: true, size: 24 }) + (narrow ? text(0, y + 48, use, { size: 16, fill: soft }) : text(width, y + 20, use, { fill: soft, anchor: 'end' }));
         const top = y + (narrow ? 60 : 36);
-        // Telefonda bir sırada en çok beş ton: adı okunur kalsın.
-        const perRow = narrow && shades.length > 6 ? Math.ceil(shades.length / 2) : shades.length;
+        // Her kutuya adı ve değeri sığar; sığmayan aile iki sıraya bölünür.
+        const perRow = shades.length > (narrow ? 6 : 8) ? Math.ceil(shades.length / 2) : shades.length;
         const rows = Math.ceil(shades.length / perRow);
         const cells = shades.map((token, index) => {
           const hex = token.value as string;

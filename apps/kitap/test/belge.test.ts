@@ -72,7 +72,7 @@ test('kök kodu tek kaynaktan gelir ve çalışan kökün parçalarını taşır
 });
 
 test('elle denetim listesi istenen bütün konuları, denenmemiş sonucu gizlemeden taşır', () => {
-  assert.deepEqual(subjects.map(({ title }) => title), ['Soru akışı', 'Dialog', 'Select', 'Slider', 'SwipeActions', 'Toast', 'Carousel', 'JourneyMap']);
+  assert.deepEqual(subjects.map(({ title }) => title), ['Soru akışı', 'Dialog', 'Sheet', 'Select', 'Slider', 'SwipeActions', 'Toast', 'Carousel', 'JourneyMap']);
   for (const { steps } of subjects) for (const { ios, android } of steps) for (const result of [ios, android]) assert.ok(result === 'Denenmedi' || (result.device && result.day));
 });
 

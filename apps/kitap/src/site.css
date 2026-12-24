@@ -1061,8 +1061,7 @@ tbody tr {
     display: none;
   }
 
-  [data-sutun='4'] td::before,
-  [data-sutun='3'] td::before {
+  table:not([data-sutun='1'], [data-sutun='2']) td::before {
     content: attr(data-ad) ': ';
     color: var(--tg-text-soft);
     font: var(--tg-type-helper);

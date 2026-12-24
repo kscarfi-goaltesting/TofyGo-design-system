@@ -14,13 +14,13 @@ WCAG 2.2 AA başlangıçtır. Çocuklar için birkaç yerde daha yükseğe koydu
 | --- | --- | --- |
 | Yazı kontrastı | En az 4,5 : 1 | Her derlemede, dört modda |
 | İkon ve kenar | En az 3 : 1 | Aynı hesapta |
-| Dokunma alanı | En az 48 × 48 px, araları 8 px | Her bileşenin testinde |
+| Dokunma alanı | En az 48 × 48 px, araları 8 px | Her hikâyede ölçülür |
 | En küçük yazı | 15 px, gövde 18 px | Token listesinde |
 | Yazı büyütme | %200’de taşma yok | Her hikâyede, 320 px genişlikte |
 | Renk | Tek başına anlam taşımaz | Renk körlüğü benzetimi, gözle |
 | Klavye | Her iş yapılır, odak görünür | Bileşen testleri |
 | Hareket | Azaltılabilir, saniyede en çok üç parlama | Test ve gözle |
-| Ekran okuyucu | Ad, rol ve durum söylenir | axe her hikâyede; gerçek cihaz elle |
+| Ekran okuyucu | Ad, rol ve durum söylenir | axe her hikâyede; gerçek cihaz [elle](ekran-okuyucu.md) |
 
 ## Odak
 
@@ -41,7 +41,7 @@ Kesik çizgi, parmağın basabileceği yeri gösterir. Küçük görünen kontro
 - Konuşma zorunlu değildir. Mikrofon yoksa ya da çocuk konuşamıyorsa soru geçilir.
 - Titreşim hiçbir zaman tek haber değildir.
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -130,7 +130,7 @@ Kazanım hâlâ görünüyor mu?
 
 ### Gözünüzü kapatın
 
-Telefonda VoiceOver ya da TalkBack açın, bir soru çözün.
+Telefonda VoiceOver ya da TalkBack açın, bir soru çözün. Sıra ve beklenen cümleler: [Ekran okuyucu denetimi](ekran-okuyucu.md).
 
 {% endstep %}
 {% endstepper %}

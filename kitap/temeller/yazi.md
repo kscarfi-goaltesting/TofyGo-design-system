@@ -47,7 +47,7 @@ Cihazdaki yazı boyu iki katına çıkınca satır sayısı artar. Hiçbir şey 
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}

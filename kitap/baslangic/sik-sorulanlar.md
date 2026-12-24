@@ -92,7 +92,7 @@ React 19.3, React Native 0.88 ve Expo 58. Tam liste [Sürümler](../surumler.md)
 
 <summary>Çocuk ekranının dili Türkçe olabilir mi?</summary>
 
-Hayır, çocuk ekranı İngilizcedir. `locale` yetişkin ekranını ve ekran okuyucuyu etkiler.
+Butonların ve yönergelerin dili olabilir: `locale="tr"` hazır sözleri Türkçeye çevirir. Soru, şık ve öğretilen kelime İngilizce kalır.
 
 </details>
 

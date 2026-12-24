@@ -82,7 +82,7 @@ Açık, koyu, 390 px ve 1280 px. Testten geçmek yetmez.
 
 | Komut | Ne yapar |
 | --- | --- |
-| `pnpm install` | Bağımlılıkları kurar, token’ları üretir |
+| `pnpm install && pnpm tokens` | Depoyu ilk indirince: bağımlılıkları kurar, token dosyalarını üretir |
 | `pnpm storybook` | Bileşenleri yerelde açar |
 | `pnpm storybook:native` | React Native bileşenlerinin tarayıcı önizlemesini açar |
 | `pnpm tokens` | CSS, TypeScript, native ve Figma dosyalarını üretir |

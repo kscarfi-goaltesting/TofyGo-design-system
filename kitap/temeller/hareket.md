@@ -44,7 +44,7 @@ Her anın bir üst sınırı var. Kutlama büyüdükçe seyrekleşir.
 - Titreme, kırmızı parlama ve her doğruda konfeti yoktur.
 - Saniyede üçten fazla parlama olmaz.
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
