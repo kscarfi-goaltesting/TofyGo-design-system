@@ -1,0 +1,76 @@
+{
+  "$description": "SpeechBubble: Tofy'nin sözü",
+  "speech-bubble": {
+    "fill": {
+      "$type": "color",
+      "$value": "{surface.paper}"
+    },
+    "text": {
+      "$type": "color",
+      "$value": "{text.default}"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.control.lg}"
+    },
+    "padding": {
+      "md": {
+        "$type": "dimension",
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        }
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": {
+          "value": 20,
+          "unit": "px"
+        }
+      }
+    },
+    "padding-inline": {
+      "md": {
+        "$type": "dimension",
+        "$value": {
+          "value": 20,
+          "unit": "px"
+        }
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        }
+      }
+    },
+    "width": {
+      "md": {
+        "$type": "dimension",
+        "$value": {
+          "value": 280,
+          "unit": "px"
+        },
+        "$description": "En geniş hâli"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": {
+          "value": 360,
+          "unit": "px"
+        }
+      }
+    },
+    "type": {
+      "md": {
+        "$type": "typography",
+        "$value": "{type.label}"
+      },
+      "lg": {
+        "$type": "typography",
+        "$value": "{type.question}"
+      }
+    }
+  }
+}
