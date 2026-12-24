@@ -1,0 +1,50 @@
+import { textSizes } from '@tofygo/core';
+import { StyleSheet } from 'react-native';
+import { render } from '../../test/render.tsx';
+import { Text } from './Text.tsx';
+
+const style = (element: { props: { style?: unknown } }) => StyleSheet.flatten(element.props.style as never) as { fontSize: number; lineHeight: number; maxWidth: number; textAlign: string };
+
+describe('Text', () => {
+  it('hiçbir yazı 15 px’in, gövde 18 px’in altına inmez', async () => {
+    const { getByText } = await render(
+      <>
+        {textSizes.map((size) => (
+          <Text key={size} size={size}>
+            {size}
+          </Text>
+        ))}
+      </>,
+    );
+    const sizes = Object.fromEntries(textSizes.map((size) => [size, style(getByText(size)).fontSize]));
+    expect(Math.min(...Object.values(sizes))).toBe(15);
+    expect(sizes.body).toBe(18);
+  });
+
+  it('dilini söyler, fazla satırı keser', async () => {
+    const { getByText } = await render(
+      <Text lang="en" maxLines={2}>
+        an umbrella
+      </Text>,
+    );
+    expect(getByText('an umbrella')).toHaveProp('accessibilityLanguage', 'en');
+    expect(getByText('an umbrella')).toHaveProp('numberOfLines', 2);
+  });
+
+  it('kullanıcının yazı boyu ayarını kapatmaz', async () => {
+    const { getByText } = await render(<Text>an umbrella</Text>);
+    expect(getByText('an umbrella').props.allowFontScaling).not.toBe(false);
+    expect(getByText('an umbrella').props.maxFontSizeMultiplier).toBeUndefined();
+  });
+
+  it('kalın yazı aynı boyda kalır', async () => {
+    const { getByText } = await render(
+      <>
+        <Text>plain</Text>
+        <Text strong>strong</Text>
+      </>,
+    );
+    expect(style(getByText('strong')).fontSize).toBe(style(getByText('plain')).fontSize);
+    expect(getByText('strong').props.style).not.toEqual(getByText('plain').props.style);
+  });
+});
