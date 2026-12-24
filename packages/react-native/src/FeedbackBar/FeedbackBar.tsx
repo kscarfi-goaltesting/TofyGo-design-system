@@ -12,6 +12,7 @@ import { announce, moveFocus } from '../internal/announce.ts';
 import { ContainerProvider, useAtLeast } from '../internal/container.tsx';
 import { useDisplayType } from '../internal/font-line.ts';
 import { useInterrupt } from '../internal/interrupt.tsx';
+import { BesideLine } from '../internal/line-box.tsx';
 import { animate, fade, fadeOut, slideDown, slideUp } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 
@@ -105,10 +106,12 @@ const Panel = memo(
           )}
           {/* Sınır yazıyla birlikte büyür: büyük yazıda cümle harf harf inmez, Tofy'nin altına geçer. */}
           <View style={[styles.text, { minWidth: token.textWidth * window.fontScale }]}>
-            <View style={[styles.title, { gap: t.space.xs }]}>
-              <Icon {...icons[kind]} size="md" />
-              {/* İkon yazının ilk satırıyla ortalanır. */}
-              <View style={[styles.shrink, { paddingTop: Math.max(0, (t.size.icon.md - t.type.card.narrow.lineHeight * window.fontScale) / 2) }]}>
+            {/* İkon yazının ilk satırıyla ortalanır. */}
+            <View style={[styles.title, { gap: t.space.xs, minHeight: t.size.icon.md, paddingTop: Math.max(0, (t.size.icon.md - t.type.card.narrow.lineHeight * window.fontScale) / 2) }]}>
+              <BesideLine type={t.type.card.narrow}>
+                <Icon {...icons[kind]} size="md" />
+              </BesideLine>
+              <View style={styles.shrink}>
                 <Text style={[titleType, { color: t.text.default }]}>{title ?? messages[kind]}</Text>
               </View>
             </View>
