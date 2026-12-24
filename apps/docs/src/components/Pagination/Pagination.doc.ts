@@ -25,9 +25,12 @@ export default {
   behavior: [
     { topic: 'Dar kap', text: '600 px altında numaralar yerine "3 / 12" ve iki ok kalır.' },
     { topic: 'Çok sayfa', text: 'Yediden çok sayfada ilk, son ve bulunulan sayfanın çevresi görünür. Buton sayısı değişmez.' },
-    { topic: 'Tek sayfa', text: 'Tek sayfa varsa hiç çizilmez.' },
+    { topic: 'Boş hâl', text: 'Tek sayfa varsa ya da liste boşsa hiç çizilmez.' },
+    { topic: 'Boylar', text: 'Kutu 32, 40 ya da 48 px’tir. Dokunma alanı hep 48 px’tir ve komşusuyla arasında 8 px kalır.' },
     { topic: 'Yükleme', text: 'Sayfa beklenirken `disabled` verilir. Yer değişmez.' },
     { topic: 'Değer', text: 'Sayfayı uygulama tutar: `page` verir, `onChange` ile yenisini alır.' },
+    { topic: 'Uzun metin', text: 'Yoktur: yalnızca sayılar yazar. Binlerce sayfada da buton sayısı değişmez.' },
+    { topic: 'Hata hâli', text: 'Sayfa gelemezse uygulama eski sayfayı ve numarasını korur. Nedenini listenin üstündeki `Alert` söyler.' },
   ],
   motion: { moments: [] },
   writing: {

@@ -2,6 +2,7 @@
   --_size: var(--tg-pagination-size-md);
   --_corner: var(--tg-pagination-radius-md);
   --_type: var(--tg-pagination-type-md);
+  --_gap: var(--tg-pagination-gap-md);
 
   container-type: inline-size;
   inline-size: 100%;
@@ -11,24 +12,26 @@
   --_size: var(--tg-pagination-size-sm);
   --_corner: var(--tg-pagination-radius-sm);
   --_type: var(--tg-pagination-type-sm);
+  --_gap: var(--tg-pagination-gap-sm);
 }
 
 .tg-pagination:where([data-size='xs']) {
   --_size: var(--tg-pagination-size-xs);
   --_corner: var(--tg-pagination-radius-xs);
   --_type: var(--tg-pagination-type-xs);
+  --_gap: var(--tg-pagination-gap-xs);
 }
 
 .tg-pagination__row {
   display: flex;
-  gap: var(--tg-pagination-gap);
+  gap: var(--_gap);
   align-items: center;
   justify-content: center;
 }
 
 .tg-pagination__pages {
   display: none;
-  gap: var(--tg-pagination-gap);
+  gap: var(--_gap);
   margin: 0;
   padding: 0;
   list-style: none;

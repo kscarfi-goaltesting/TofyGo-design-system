@@ -29,7 +29,7 @@ export function Pagination({ label, page, pageCount, onChange, size = 'md', disa
   const side = token.size[size];
   const box = { minWidth: side, height: side };
   return (
-    <View ref={ref} testID={testID} onLayout={onLayout} role="navigation" aria-label={messages.label(label)} style={[styles.row, { gap: token.gap }, style]}>
+    <View ref={ref} testID={testID} onLayout={onLayout} role="navigation" aria-label={messages.label(label)} style={[styles.row, { gap: token.gap[size] }, style]}>
       <IconButton icon={ChevronLeftIcon} label={messages.previous} size={size} disabled={disabled || !pages.canPrevious} onPress={go(pages.previous)} />
       {reached.includes('md') ? (
         pages.items.map((item) => {

@@ -69,4 +69,21 @@ describe('Pagination', () => {
     const { getByRole } = await render(<Pagination label="Reports" size={size} page={1} pageCount={4} onChange={() => {}} />, adult);
     for (const name of ['Page 1', 'Next page']) expect(getByRole('button', { name, exact: true }).element().getBoundingClientRect().height).toBe(height);
   });
+
+  it.each(paginationSizes)('%s boyunda komşu dokunma alanlarının arası en az 8 px’tir', async (size) => {
+    await view.viewport(1280, 800);
+    const { getByRole } = await render(<Pagination label="Reports" size={size} page={3} pageCount={5} onChange={() => {}} />, adult);
+    const areas = getByRole('button')
+      .elements()
+      .map((button) => {
+        const { left, right, width } = button.getBoundingClientRect();
+        const grown = Math.max(0, parseFloat(getComputedStyle(button, '::after').width) - width) / 2;
+        return { left: left - grown, right: right + grown };
+      });
+    expect(areas).toHaveLength(7);
+    for (const [index, area] of areas.slice(1).entries()) {
+      expect(area.right - area.left).toBeGreaterThanOrEqual(48);
+      expect(area.left - areas[index]!.right).toBeGreaterThanOrEqual(8);
+    }
+  });
 });
