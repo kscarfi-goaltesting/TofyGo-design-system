@@ -1,4 +1,4 @@
-import { Keyboard, Platform, TextInput } from 'react-native';
+import { Keyboard, Platform, StyleSheet, TextInput } from 'react-native';
 import { act, fireEvent, userEvent, waitFor } from '@testing-library/react-native';
 import { render } from '../../test/render.tsx';
 import { Combobox } from './Combobox.tsx';
@@ -36,6 +36,14 @@ describe('Combobox', () => {
     await user.type(getByRole('searchbox', hidden), text);
     const rows = getAllByRole('button', hidden).map((row) => row.props['aria-label'] ?? row.props.accessibilityLabel);
     expect(rows.filter((row) => options.some((option) => option.label === row))).toEqual([name]);
+  });
+
+  it.each(['xs', 'sm', 'md', 'lg'] as const)('oka dokunan parmak temizlemez: %s boyda iki dokunma yeri arasında 8 dp var', async (size) => {
+    const { getByRole } = await render(<Combobox label="City" options={options} defaultValue="Ankara" size={size} />);
+    const clear = getByRole('button', { name: 'Clear' });
+    const holder = clear.parent!;
+    const [button, around, box] = [clear, holder, holder.parent!].map(({ props }) => StyleSheet.flatten(props.style as object) as { marginEnd: number; gap: number });
+    expect(box!.gap + around!.marginEnd + button!.marginEnd - (clear.props.hitSlop as { right: number }).right).toBeGreaterThanOrEqual(8);
   });
 
   it('panel ekrana gelince imleç aramaya girer; daha önce istenen klavye Android’de açılmaz', async () => {
