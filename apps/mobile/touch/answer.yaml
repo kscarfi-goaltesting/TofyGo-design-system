@@ -6,6 +6,7 @@ name: Soru, yeniden dinle, doğru şık
     file: common/open.yaml
     env:
       STORY: answer-group--with-feedback
+      FIRST: a dog.*
 - tapOn: a dog.*
 - assertVisible: Not yet. Listen once more.
 - assertNotVisible: This one

@@ -6,6 +6,7 @@ name: SwipeActions satırı kayar, menüsü açılır
     file: common/open.yaml
     env:
       STORY: swipe-actions--default
+      FIRST: Deniz.*
 - swipe:
     start: 75%, 12%
     end: 15%, 12%

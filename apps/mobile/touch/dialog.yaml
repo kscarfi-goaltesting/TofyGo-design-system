@@ -5,6 +5,7 @@ name: Dialog açılır, butonuyla kapanır
     file: common/open.yaml
     env:
       STORY: dialog--default
+      FIRST: Delete class
 - tapOn: Delete class
 - assertVisible: Delete Class 4B\?
 - takeScreenshot: dialog-acik

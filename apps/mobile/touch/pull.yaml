@@ -6,6 +6,7 @@ name: PullToRefresh çekince ve butonla yeniler
     file: common/open.yaml
     env:
       STORY: pull-to-refresh--default
+      FIRST: Ada.*
 - assertNotVisible: Up to date
 - swipe:
     from: Ada.*
@@ -19,6 +20,7 @@ name: PullToRefresh çekince ve butonla yeniler
     file: common/open.yaml
     env:
       STORY: pull-to-refresh--default
+      FIRST: Ada.*
 - assertVisible: Refresh
 - assertNotVisible: Up to date
 - tapOn: Refresh

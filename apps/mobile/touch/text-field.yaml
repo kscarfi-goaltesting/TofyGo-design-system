@@ -5,6 +5,7 @@ name: TextField’a yazılır
     file: common/open.yaml
     env:
       STORY: text-field--default
+      FIRST: Email.*
 - tapOn: Email.*
 - inputText: ada@example.com
 - assertVisible: .*ada@example.com.*

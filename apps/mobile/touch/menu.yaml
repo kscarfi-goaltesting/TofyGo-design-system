@@ -5,6 +5,7 @@ name: DropdownMenu açılır, seçince ve dışına dokununca kapanır
     file: common/open.yaml
     env:
       STORY: dropdown-menu--default
+      FIRST: Report
 - tapOn: Report
 - assertVisible: Send to parents
 - takeScreenshot: menu-acik

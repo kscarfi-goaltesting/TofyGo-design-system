@@ -6,6 +6,7 @@ name: Raporda satıra dokununca panel açılır
     file: common/open.yaml
     env:
       STORY: ekranlar-ebeveyn-raporu--default
+      FIRST: Tasks finished
 - scrollUntilVisible:
     element: The school trip.*
     centerElement: true

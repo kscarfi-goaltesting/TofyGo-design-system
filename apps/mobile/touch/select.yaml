@@ -6,6 +6,7 @@ name: Select uzun listeyi seçili satırdan açar
     file: common/open.yaml
     env:
       STORY: select--long
+      FIRST: Şanlıurfa
 - tapOn: Şanlıurfa
 - assertVisible: Van
 - assertNotVisible: Adana

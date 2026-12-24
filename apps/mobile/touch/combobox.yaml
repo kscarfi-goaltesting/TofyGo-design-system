@@ -6,6 +6,7 @@ name: Combobox’ta yazarak aranır ve seçilir
     file: common/open.yaml
     env:
       STORY: combobox--default
+      FIRST: Type a city
 - tapOn: Type a city
 - assertVisible: Adana
 - waitForAnimationToEnd

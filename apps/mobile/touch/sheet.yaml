@@ -5,6 +5,7 @@ name: Sheet açılır, butonuyla ve çekilerek kapanır
     file: common/open.yaml
     env:
       STORY: sheet--default
+      FIRST: New words
 - tapOn: New words
 - assertVisible: suitcase.*
 - takeScreenshot: sheet-acik
