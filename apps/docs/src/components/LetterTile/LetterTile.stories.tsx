@@ -33,6 +33,21 @@ export const LookAlikes: Story = {
   ),
 };
 
+/** İşaret taşın köşesinden dışarı taşar: yükselen, kuyruklu ve geniş harflere değmez. */
+export const Marks: Story = {
+  render: () => (
+    <Stack gap="md">
+      {letterTileSizes.map((size) => (
+        <Stack key={size} direction="horizontal" gap="xs" wrap>
+          {['p', 'q', 'l', 'm', 'd', 'b'].map((letter, index) => (
+            <LetterTile key={letter} size={size} letter={letter} status={index % 2 === 0 ? 'correct' : 'not-yet'} />
+          ))}
+        </Stack>
+      ))}
+    </Stack>
+  ),
+};
+
 export const Overview: Story = {
   render: () => (
     <Stack gap="md">

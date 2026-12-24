@@ -13,7 +13,7 @@ export default {
     parts: [
       { name: 'Yuva', selector: '.tg-letter', text: 'Taşın altındaki çukur. Harf gidince de yerinde kalır.' },
       { name: 'Taş', selector: '.tg-letter__face', text: 'Harfi taşır ve yuvadan yuvaya uçar.' },
-      { name: 'İşaret', selector: '.tg-letter__mark', text: 'Doğru harfte onay, henüz doğru olmayanda ok.' },
+      { name: 'İşaret', selector: '.tg-face-badge__pill', text: 'Doğru harfte onay, henüz doğru olmayanda ok. Köşeden dışarı taşar, harfe değmez.' },
     ],
   },
   rules: [
@@ -23,15 +23,20 @@ export default {
   ],
   behavior: [
     { topic: 'Boylar', text: '`lg` 48 × 56, `xl` 56 × 64 px. Boy kelimeye göre daralmaz.' },
+    { topic: 'Büyük yazı', text: 'Taş yazıyla birlikte büyür. Yan yana sığmayan taş alt satıra iner.' },
     { topic: 'Giden harf', text: '`placed` olunca taş kalkar. Odak yuvada kalır ama Tab sırası onu atlar.' },
     { topic: 'Doğru harf', text: 'Yerinde kalır ve basılmaz.' },
     { topic: 'Dokunulmayan harf', text: '`onPress` verilmezse buton değil resim olarak okunur.' },
     { topic: 'Benzer harfler', text: 'Yazı Atkinson’dır: büyük I, küçük l ve 1 birbirinden ayrılır.' },
+    { topic: 'Dar kap', text: 'Taş küçülmez. Yan yana sığmayan taş alt satıra iner.' },
+    { topic: 'Uzun metin', text: 'Yoktur: taşta tek harf durur.' },
+    { topic: 'Boş hâl', text: 'Harfi giden taşın yuvası kalır, öbür taşlar kaymaz.' },
+    { topic: 'Hata hâli', text: 'Yerini bulmayan harf sarıya döner ve “not yet” okunur. Kırmızı yoktur.' },
   ],
   motion: {
     moments: [
       { when: 'Basınca', what: 'Taş yuvasıyla birlikte 2 px iner.', tokens: ['motion.press-in', 'motion.press-out'] },
-      { when: 'Denetlenince', what: 'Renk gelir, işaret eğik basılıp düz oturur.', tokens: ['motion.state', 'motion.check', 'delay.answer'] },
+      { when: 'Denetlenince', what: 'Renk gelir, işaret sağ üst köşeye eğik basılıp düz oturur.', tokens: ['motion.state', 'motion.check', 'delay.answer'] },
     ],
   },
   writing: {

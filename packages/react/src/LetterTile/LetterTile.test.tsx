@@ -24,7 +24,7 @@ describe('LetterTile', () => {
     const button = getByRole('button', { name: 'Letter b, in the word' });
     await expect.element(button).toHaveFocus();
     expect((button.element() as HTMLElement).offsetWidth).toBe(width);
-    expect(button.element().textContent).toBe('');
+    expect(button.element().querySelector('.tg-letter__face')).toBeNull();
     await userEvent.keyboard('{Enter}');
     expect(onPress).not.toHaveBeenCalled();
   });
@@ -55,5 +55,49 @@ describe('LetterTile', () => {
       expect(Math.min(width, height)).toBeGreaterThanOrEqual(48);
       await unmount();
     }
+  });
+
+  it('işaret hiçbir harfe değmez, taş yazıyla birlikte büyür', async () => {
+    const letters = ['p', 'q', 'l', 'm', 'd', 'b', 'W'];
+    for (const text of ['', '200%']) {
+      document.documentElement.style.fontSize = text;
+      const { container, unmount } = await render(
+        letterTileSizes.flatMap((size) => letters.map((letter) => <LetterTile key={size + letter} size={size} letter={letter} status="correct" />)),
+      );
+      await document.fonts.ready;
+      await vi.waitFor(() => {
+        for (const tile of container.querySelectorAll('.tg-letter')) {
+          const glyph = tile.querySelector('.tg-letter__face')!;
+          const style = getComputedStyle(glyph);
+          const range = document.createRange();
+          range.selectNode([...glyph.childNodes].find((node) => node.nodeType === Node.TEXT_NODE)!);
+          const line = range.getBoundingClientRect();
+          // Harfin mürekkebi: satırın değil, çizilen harfin kutusu.
+          const pen = document.createElement('canvas').getContext('2d')!;
+          pen.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+          const ink = pen.measureText(glyph.textContent!);
+          const base = line.top + (line.height + ink.fontBoundingBoxAscent - ink.fontBoundingBoxDescent) / 2;
+          const right = line.left + ink.actualBoundingBoxRight;
+          const [mark, box] = [tile.querySelector('.tg-face-badge__pill')!.getBoundingClientRect(), tile.getBoundingClientRect()];
+          // Yuvarlak işaretin merkezinden mürekkebin sağ üst köşesine uzaklık.
+          const [x, y] = [mark.left + mark.width / 2, mark.top + mark.height / 2];
+          const far = Math.hypot(Math.max(0, x - right), Math.max(0, base - ink.actualBoundingBoxAscent - y));
+          expect(far, `${glyph.textContent} ${text}`).toBeGreaterThan(mark.width / 2);
+          expect(line.left).toBeGreaterThan(box.left);
+          expect(line.right).toBeLessThan(box.right);
+          expect(base + ink.actualBoundingBoxDescent).toBeLessThan(box.bottom);
+        }
+      });
+      await unmount();
+    }
+    document.documentElement.style.fontSize = '';
+  });
+
+  it('harf İngilizce, cümlesi arayüzün dilinde okunur', async () => {
+    const { container, getByRole } = await render(<LetterTile letter="b" onPress={() => {}} />, { locale: 'tr' });
+    const name = document.getElementById(getByRole('button').element().getAttribute('aria-labelledby')!)!;
+    expect([...name.querySelectorAll('[lang=en]')].map((node) => node.textContent)).toEqual(['b']);
+    expect(name.textContent!.length).toBeGreaterThan(1);
+    await expectNoAxeProblems(container);
   });
 });

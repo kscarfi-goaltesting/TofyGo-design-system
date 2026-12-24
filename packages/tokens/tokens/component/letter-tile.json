@@ -134,43 +134,6 @@
         "$value": "{border.selected}",
         "$description": "Sıradaki harfin düşeceği yerin çizgisi"
       }
-    },
-    "mark": {
-      "size": {
-        "$type": "dimension",
-        "$value": {
-          "value": 24,
-          "unit": "px"
-        }
-      },
-      "offset": {
-        "$type": "dimension",
-        "$value": {
-          "value": 12,
-          "unit": "px"
-        },
-        "$description": "İşaretin alt kenardan taşan payı"
-      },
-      "fill": {
-        "correct": {
-          "$type": "color",
-          "$value": "{fill.correct.default}"
-        },
-        "not-yet": {
-          "$type": "color",
-          "$value": "{fill.not-yet.default}"
-        }
-      },
-      "icon": {
-        "correct": {
-          "$type": "color",
-          "$value": "{text.on-correct}"
-        },
-        "not-yet": {
-          "$type": "color",
-          "$value": "{text.on-not-yet}"
-        }
-      }
     }
   }
 }
