@@ -1,0 +1,85 @@
+import { useEffect } from 'react';
+import { StyleSheet, View } from 'react-native';
+import Animated from 'react-native-reanimated';
+import { useMessages, type MemoryTileProps as CoreMemoryTileProps } from '@tofygo/core';
+import { useEffects, useTokens } from '../TofyProvider/context.ts';
+import { announce } from '../internal/announce.ts';
+import { useRowItem } from '../internal/container.tsx';
+import { Flip, useTurn } from '../internal/flip.tsx';
+import { animate, fade } from '../internal/motion.ts';
+import type { NativeProps } from '../internal/native-props.ts';
+import { PressBox } from '../internal/press.tsx';
+import { StateLayer } from '../internal/StateLayer.tsx';
+import { FaceBadge, FacePaw, faceState, pat, WordFace } from '../internal/word-face.tsx';
+
+export interface MemoryTileProps extends CoreMemoryTileProps, NativeProps {}
+
+export function MemoryTile({ text, word, source, position, status, onPress, size = 'md', testID, style, ref }: MemoryTileProps) {
+  const messages = useMessages().MemoryTile;
+  const t = useTokens();
+  const effects = useEffects();
+  const rowItem = useRowItem();
+  const token = t.memoryTile;
+  const open = status !== 'hidden';
+  // Sonradan açılan taş önce döner, sonra basar. Eşi o dönerken bekler: ikisi iki pati gibi arka arkaya basar.
+  const { turning, from, cut } = useTurn(status, t.motion.flipSmall, (before) => {
+    if (status === 'matched' && before === 'hidden') effects.sound('match');
+  });
+  const matched = status === 'matched' && !turning;
+  const second = from === 'hidden';
+  const delay = second && !cut ? t.delay.pair : 0;
+  const name = status === 'matched' ? messages.matched(text) : status === 'flipped' ? messages.flipped(text, position) : messages.hidden(position);
+  const line = t.lineWidth.control;
+  const radius = token.radius[size];
+  const face = { flexGrow: 1, minHeight: token.height[size], padding: token.padding[size] - line, borderWidth: line, borderColor: t.wordFace.border.default, borderRadius: radius };
+
+  // Odak taşın üstünde kalır; değişen adını her okuyucu kendiliğinden söylemez. Çift bir kez duyurulur.
+  const said = turning || !second || !open ? '' : status === 'matched' ? name : text;
+  useEffect(() => {
+    if (said) announce(said);
+  }, [said]);
+
+  return (
+    <View style={[styles.tile, { maxWidth: token.maxWidth[size] }, rowItem, style]}>
+      <Animated.View style={matched && from !== 'matched' && !cut && animate([pat(t), t.motion.place, { delay }])}>
+        <PressBox
+          ref={ref}
+          testID={testID}
+          onPress={onPress}
+          inactive={open}
+          sound="card-flip"
+          pressedFill="transparent"
+          radius={radius}
+          aria-label={name}
+        >
+          <Flip
+            open={open}
+            turning={turning}
+            motion={t.motion.flipSmall}
+            front={
+              <View style={[face, { backgroundColor: token.back.fill }]}>
+                <FacePaw color={token.back.paw} radius={radius - line} />
+              </View>
+            }
+            back={
+              <View style={[face, styles.face, { backgroundColor: t.wordFace.fill.default }]}>
+                {matched && (
+                  <Animated.View style={[StyleSheet.absoluteFill, from !== 'matched' && !cut && animate([fade, t.motion.state, { delay }])]}>
+                    <StateLayer {...faceState(t, 'correct')} radius={radius} boxLine={line} settled />
+                  </Animated.View>
+                )}
+                <WordFace text={text} word={word} source={source} size={size === 'md' ? 'sm' : 'md'} caption={matched} />
+                <FaceBadge status={matched ? 'correct' : null} delay={delay} />
+              </View>
+            }
+          />
+        </PressBox>
+      </Animated.View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  tile: { width: '100%' },
+  face: { justifyContent: 'center' },
+});

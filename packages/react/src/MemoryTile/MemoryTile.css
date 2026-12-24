@@ -1,0 +1,104 @@
+.tg-memory-tile {
+  position: relative;
+  display: flex;
+  inline-size: 100%;
+  max-inline-size: var(--_max);
+  min-inline-size: 0;
+  --_max: var(--tg-memory-tile-max-width-md);
+  --_height: var(--tg-memory-tile-height-md);
+  --_padding: var(--tg-memory-tile-padding-md);
+  --_radius: var(--tg-memory-tile-radius-md);
+  --_line: var(--tg-line-width-control);
+  --_turn: var(--tg-motion-flip-small);
+}
+
+.tg-memory-tile:where([data-size='lg']) {
+  --_max: var(--tg-memory-tile-max-width-lg);
+  --_height: var(--tg-memory-tile-height-lg);
+  --_padding: var(--tg-memory-tile-padding-lg);
+  --_radius: var(--tg-memory-tile-radius-lg);
+}
+
+.tg-memory-tile:where([data-second]:not([data-cut])) {
+  --_delay: var(--tg-delay-pair);
+}
+
+.tg-memory-tile__card {
+  display: flex;
+  inline-size: 100%;
+  min-block-size: var(--_height);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--_radius);
+  background: none;
+}
+
+/* Taşın iki yüzü de kendi zeminini taşır; ortak basılı ton onların arkasında kalırdı. */
+.tg-memory-tile__card::before {
+  display: none;
+}
+
+.tg-memory-tile__card:where([data-open]) {
+  cursor: default;
+  transform: none;
+}
+
+.tg-memory-tile:where([data-matched]:not([data-cut])) .tg-memory-tile__card {
+  animation: tg-pat var(--tg-motion-place);
+}
+
+.tg-memory-tile:where([data-second]:not([data-cut])) .tg-memory-tile__card {
+  animation-delay: var(--tg-delay-pair);
+}
+
+.tg-memory-tile__face {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 0;
+  padding: calc(var(--_padding) - var(--_line));
+  border: var(--_line) solid var(--tg-word-face-border-default);
+  border-radius: var(--_radius);
+  background-color: var(--tg-word-face-fill-default);
+  --_state-fill: var(--tg-word-face-fill-correct);
+  --_state-border: var(--tg-word-face-border-correct);
+  --_state-line: var(--tg-line-width-selected);
+}
+
+.tg-memory-tile:where([data-second]:not([data-cut])) .tg-state {
+  transition-delay: var(--tg-delay-pair);
+}
+
+.tg-memory-tile__face--closed {
+  background-color: var(--tg-memory-tile-back-fill);
+  --_empty: var(--tg-memory-tile-back-paw);
+}
+
+.tg-memory-tile__face--closed :where(.tg-face-paw) {
+  border-radius: calc(var(--_radius) - var(--_line));
+}
+
+.tg-memory-tile__tone {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: calc(var(--_radius) - var(--_line));
+  background-color: var(--tg-memory-tile-back-pressed);
+  opacity: 0;
+  transition: opacity var(--tg-motion-trace);
+}
+
+@media (hover: hover) {
+  .tg-memory-tile__card:where(:hover) .tg-memory-tile__tone {
+    opacity: var(--tg-opacity-hover);
+  }
+}
+
+.tg-memory-tile__card:where(:active, [data-pressed]) .tg-memory-tile__tone {
+  opacity: var(--tg-opacity-pressed);
+  transition: opacity var(--tg-motion-press-in);
+}
