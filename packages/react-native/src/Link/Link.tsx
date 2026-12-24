@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { use, useState } from 'react';
 import { Linking, StyleSheet, Text as NativeText, View, type TextStyle } from 'react-native';
 import { useMessages, warnOnce, type LinkProps as CoreLinkProps } from '@tofygo/core';
 import { ExternalLinkIcon } from '@tofygo/icons';
@@ -7,7 +7,7 @@ import { Icon } from '../Icon/Icon.tsx';
 import { Text } from '../Text/Text.tsx';
 import { TokensContext, useEffects, useTofy, useTokens } from '../TofyProvider/context.ts';
 import { useRowItem } from '../internal/container.tsx';
-import { InkContext } from '../internal/ink.ts';
+import { InkContext, InTextContext } from '../internal/ink.ts';
 import { isOutside } from '../internal/link.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { PressBox } from '../internal/press.tsx';
@@ -26,13 +26,15 @@ async function openOutside(href: string) {
   }
 }
 
-export function Link({ children, href, onPress, external = isOutside(href), standalone, accessibilityLabel, testID, style, ref }: LinkProps) {
+export function Link({ children, href, onPress, external = isOutside(href), standalone: alone, accessibilityLabel, testID, style, ref }: LinkProps) {
   const t = useTokens();
   const messages = useMessages();
   const effects = useEffects();
   const { audience } = useTofy();
   const rowItem = useRowItem();
   const [pressed, setPressed] = useState(false);
+  // Yazının dışında duran bağlantı boyunu ve rengini kimseden alamaz: istenmese de tek başına duran hâliyle çizilir.
+  const standalone = !use(InTextContext) || alone;
 
   // Çocuk uygulamanın dışına çıkmaz: yazı kalır, bağlantı olmaz.
   if (external && audience === 'child') {

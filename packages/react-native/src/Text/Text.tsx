@@ -3,7 +3,7 @@ import type { TextProps as CoreTextProps, TextSize } from '@tofygo/core';
 import type { Tokens, TypeStyle } from '@tofygo/tokens/native';
 import { useTokens } from '../TofyProvider/context.ts';
 import { useRowItem } from '../internal/container.tsx';
-import { useInk } from '../internal/ink.ts';
+import { InTextContext, useInk } from '../internal/ink.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 
 export interface TextProps extends CoreTextProps, NativeProps<TextStyle> {}
@@ -33,7 +33,7 @@ export function Text({ children, size = 'body', strong, tone = 'default', align 
         style,
       ]}
     >
-      {children}
+      <InTextContext value>{children}</InTextContext>
     </NativeText>
   );
 }

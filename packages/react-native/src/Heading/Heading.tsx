@@ -2,7 +2,7 @@ import { Text as NativeText, type TextStyle } from 'react-native';
 import type { HeadingLevel, HeadingProps as CoreHeadingProps, HeadingSize } from '@tofygo/core';
 import { useTokens } from '../TofyProvider/context.ts';
 import { useAtLeast, useRowItem } from '../internal/container.tsx';
-import { useInk } from '../internal/ink.ts';
+import { InTextContext, useInk } from '../internal/ink.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 
 export interface HeadingProps extends CoreHeadingProps, NativeProps<TextStyle> {}
@@ -16,8 +16,18 @@ export function Heading({ children, level, size = sizeOf(level), align, lang, te
   const wide = useAtLeast('lg');
   const rowItem = useRowItem();
   return (
-    <NativeText ref={ref} testID={testID} role="heading" aria-level={level} accessibilityLanguage={lang} style={[t.type[size][wide ? 'wide' : 'narrow'], { color: ink, textAlign: align === 'center' ? 'center' : 'auto' }, rowItem, style]}>
-      {children}
+    <NativeText
+      ref={ref}
+      testID={testID}
+      role="heading"
+      aria-level={level}
+      accessibilityLanguage={lang}
+      // Son satırda tek kelime kalmaz: Android satırları dengeler, iOS kelimeyi aşağı iter.
+      textBreakStrategy="balanced"
+      lineBreakStrategyIOS="push-out"
+      style={[t.type[size][wide ? 'wide' : 'narrow'], { color: ink, textAlign: align === 'center' ? 'center' : 'auto' }, rowItem, style]}
+    >
+      <InTextContext value>{children}</InTextContext>
     </NativeText>
   );
 }
