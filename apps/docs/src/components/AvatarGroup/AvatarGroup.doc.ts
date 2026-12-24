@@ -1,0 +1,38 @@
+import type { ComponentDoc } from '../../doc.ts';
+
+export default {
+  summary: 'Bir sınıfı ya da aileyi yan yana duran işaretlerle gösterir, sığmayanı sayıyla yazar.',
+  when: ['Bir kartta "bu sınıfta kimler var" sorusuna bir bakışta yanıt vermek için.', 'Ailedeki çocukları tek satırda göstermek için.'],
+  whenNot: [
+    { text: 'Her kişiye ayrı ayrı dokunulacaksa', use: 'ChildRow' },
+    { text: 'Tek kişi varsa', use: 'Avatar' },
+    { text: 'Yalnızca kaç kişi olduğu önemliyse: "24 children" yaz', use: 'Text' },
+  ],
+  anatomy: {
+    story: 'Default',
+    parts: [
+      { name: 'Kişi', selector: '.tg-avatar', text: 'Her kişi bir `Avatar`. Üst üste binmezler, harfleri okunur.' },
+      { name: 'Kalanlar', selector: '.tg-avatar-group__more', text: '`max` sayısını aşan kişiler. Rengi sakindir, bir kişi sanılmaz.' },
+    ],
+  },
+  rules: [
+    { id: 'no-rank', do: 'Sıra alfabetik.', dont: 'Öne en çok yıldız alan konmuş.', why: 'Sıra bir başarı listesi gibi okunur. Çocuklar arkadaşlarıyla değil, kendi dünüyle karşılaştırılır.' },
+    { id: 'few', do: 'Beş kişi ve kalan sayı.', dont: 'Yirmi dört işaret arka arkaya.', why: 'Uzun dizide kimse aranmaz, yalnızca yer kaplar. Tam liste kendi sayfasında durur.' },
+    { id: 'label', do: 'Hangi sınıf olduğu yazıyor.', dont: 'İşaretler tek başına duruyor.', why: 'Grubun adı görünmüyorsa öğretmen hangi sınıfa baktığını bilemez.' },
+  ],
+  behavior: [
+    { topic: 'Dar kap', text: 'Sığmayan işaretler alt satıra iner, hiçbiri kesilmez.' },
+    { topic: 'Kalan sayı', text: '`max` verilmezse herkes görünür. Verilirse kalanlar "+3" diye yazılır.' },
+  ],
+  motion: { moments: [] },
+  writing: {
+    rules: ['Grubun adı kişilerin kim olduğunu söyler: sınıfın adı ya da "Family".'],
+    examples: [{ audience: 'adult', good: 'Class 4A', bad: 'Top students' }],
+  },
+  accessibility: {
+    keyboard: [],
+    says: ['Class 4A, list, 6 items', 'Deniz, image', '3 more people'],
+    notes: ['Web’de her kişi ayrı okunur. Telefonda grup tek durakta okunur: "Class 4A: Deniz, Mira and 3 more people".'],
+  },
+  related: ['Avatar', 'ChildRow', 'Card'],
+} satisfies ComponentDoc;
