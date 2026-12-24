@@ -1,0 +1,52 @@
+/* Cümlenin içindeki bağlantı çevresinin yazısını alır, satırın boyunu değiştirmez. Altı hep çizilidir: renk tek başına yetmez. */
+.tg-link {
+  border-radius: var(--_radius);
+  color: var(--tg-link-text-default);
+  text-decoration: underline;
+  text-decoration-thickness: var(--_underline);
+  text-underline-offset: var(--tg-link-underline-offset);
+  overflow-wrap: break-word;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  --_radius: var(--tg-link-radius-inline);
+  --_underline: var(--tg-link-underline-default);
+}
+
+/* Yalnızca bir belgeye giden bağlantıda. Uygulama içinde aynı sayfaya hep dönülür, orada ziyaret bir şey söylemez. */
+.tg-link:where(:visited:not([data-in-app])) {
+  color: var(--tg-link-text-visited);
+}
+
+@media (hover: hover) {
+  .tg-link:where(:hover) {
+    --_underline: var(--tg-link-underline-hover);
+  }
+}
+
+.tg-link:where(:active:not([data-standalone])) {
+  color: var(--tg-link-text-pressed);
+}
+
+.tg-link__icon {
+  margin-inline-start: var(--tg-link-gap);
+  --tg-size-icon-sm: var(--tg-link-icon-size);
+}
+
+.tg-link__icon :where(.tg-icon) {
+  vertical-align: calc(-1 * var(--tg-link-icon-drop));
+}
+
+/* Tek başına duran bağlantı yazısıyla hizalıdır; basılı tonu iki yandan taşar. Yerinden oynamaz. */
+.tg-link:where([data-standalone]) {
+  display: inline-flex;
+  align-items: center;
+  inline-size: fit-content;
+  min-block-size: var(--tg-link-height);
+  max-inline-size: 100%;
+  margin-inline: calc(-1 * var(--tg-link-padding));
+  padding-inline: var(--tg-link-padding);
+  font: var(--tg-link-type);
+  transform: none;
+  --_pressed: var(--tg-link-pressed);
+  --_radius: var(--tg-link-radius-standalone);
+}

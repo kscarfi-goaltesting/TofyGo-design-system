@@ -1,0 +1,56 @@
+import { useMessages, warnOnce, type LinkProps as CoreLinkProps } from '@tofygo/core';
+import { ExternalLinkIcon } from '@tofygo/icons';
+import { Icon } from '../Icon/Icon.tsx';
+import { useTofy } from '../TofyProvider/context.ts';
+import { chain } from '../internal/chain.ts';
+import { cx } from '../internal/cx.ts';
+import { isOutside, linkClick } from '../internal/link.ts';
+import { usePress } from '../internal/press.ts';
+import type { WebProps } from '../internal/web-props.ts';
+
+export interface LinkProps extends CoreLinkProps, WebProps<HTMLAnchorElement> {}
+
+export function Link({ children, href, onPress, external = isOutside(href), standalone, accessibilityLabel, testID, className, id, ref }: LinkProps) {
+  const messages = useMessages();
+  const { audience } = useTofy();
+  const { props } = usePress<HTMLAnchorElement>({ onPress, ref, id });
+
+  // Çocuk uygulamanın dışına çıkmaz: yazı kalır, bağlantı olmaz.
+  if (external && audience === 'child') {
+    warnOnce(`link:${href}`, `Çocuk ekranında dış bağlantı açılmaz, yazı olarak çizildi: ${href}. Bağlantıyı ParentGate arkasındaki yetişkin ekranına taşı.`);
+    return (
+      <span ref={ref as never} id={id} className={className} data-testid={testID}>
+        {children}
+      </span>
+    );
+  }
+
+  const note = external && `(${messages.Link.newTab})`;
+  return (
+    <a
+      {...props}
+      href={href}
+      target={external ? '_blank' : undefined}
+      rel={external ? 'noopener noreferrer' : undefined}
+      onClick={linkClick(href !== undefined && onPress !== undefined, props.onClick)}
+      // Adresi olmayan `a` tarayıcı için bağlantı değildir: rolü, odağı ve Enter'ı burada verilir.
+      onKeyDown={chain(props.onKeyDown, (event) => href === undefined && event.key === 'Enter' && event.currentTarget.click())}
+      {...(href === undefined && { role: 'link', tabIndex: 0 })}
+      className={cx('tg-link', standalone && 'tg-press', className)}
+      data-standalone={standalone || undefined}
+      data-in-app={onPress ? '' : undefined}
+      data-testid={testID}
+      aria-label={accessibilityLabel && note ? `${accessibilityLabel} ${note}` : accessibilityLabel}
+    >
+      {children}
+      {external && (
+        // U+2060: ok, yazının son kelimesinden ayrılıp tek başına alt satıra inmez.
+        <span className="tg-link__icon" aria-hidden>
+          {'\u2060'}
+          <Icon icon={ExternalLinkIcon} tone="inherit" />
+        </span>
+      )}
+      {note && <span className="tg-hidden">{note}</span>}
+    </a>
+  );
+}
