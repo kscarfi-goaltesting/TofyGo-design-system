@@ -26,6 +26,8 @@ export function Carousel({ label, items, value, defaultValue, onChange, testID, 
   const reduced = useReducedMotion();
   const list = useRef<FlatList<Item>>(null);
   const [width, setWidth] = useState(0);
+  /** Kartların telefonda kapladığı uzunluk. */
+  const [room, setRoom] = useState(0);
   const card = Math.min(token.item, items.length > 1 ? width - token.peek : width);
   const step = card + token.gap;
   const perView = width > 0 ? Math.max(1, Math.floor((width + token.gap) / step)) : 1;
@@ -39,20 +41,19 @@ export function Carousel({ label, items, value, defaultValue, onChange, testID, 
   const still = useRef<ReturnType<typeof setTimeout>>(undefined);
   const placed = useRef(0);
   const at = passing ?? index;
-  const end = Math.max(0, items.length * step - token.gap - width);
+  const to = Math.min(index * step, Math.max(0, items.length * step - token.gap - width));
+  // Android kaydırma emrini kartlardan önce işler. Kap büyürken verilen emir eski kartlara göre kısalır, yer açılınca yeniden verilir.
+  const isLaid = room + 1 >= to + width + 2 * token.bleed;
 
   useEffect(() => {
     if (width === 0) return;
-    const to = Math.min(index * step, end);
     if (Math.abs(offset.current - to) > 1) {
       target.current = index;
       // İlk çizimde ve kap değişince kart yerine konur; yalnızca kart değişince kayarak gelir.
-      const moves = placed.current === width && !reduced;
-      list.current?.scrollToOffset({ offset: to, animated: moves });
-      if (!moves) offset.current = to;
+      list.current?.scrollToOffset({ offset: to, animated: placed.current === width && !reduced });
     }
-    placed.current = width;
-  }, [index, stops, step, end, width, reduced]);
+    if (isLaid) placed.current = width;
+  }, [index, stops, to, width, isLaid, reduced]);
 
   useEffect(() => () => clearTimeout(still.current), []);
 
@@ -80,33 +81,37 @@ export function Carousel({ label, items, value, defaultValue, onChange, testID, 
     <View ref={ref} testID={testID} role="region" aria-label={label} style={[styles.root, { gap: token.controlsGap - token.bleed }, style]}>
       {/* Genişlik payın dışında ölçülür: kayan alan odak çizgisi için dört yana taşar. */}
       <View onLayout={({ nativeEvent }) => setWidth(nativeEvent.layout.width)}>
-        <FlatList
-          ref={list}
-          data={width > 0 ? items : []}
-          keyExtractor={(item) => item.id}
-          renderItem={({ item, index: position }) => (
-            <Slide label={saying(item, position)} width={card} hidden={position < index || position >= index + perView}>
-              {item.content}
-            </Slide>
-          )}
-          extraData={[index, perView, card]}
-          getItemLayout={(_data, position) => ({ length: step, offset: step * position, index: position })}
-          horizontal
-          tabIndex={last > 0 ? 0 : undefined}
-          showsHorizontalScrollIndicator={false}
-          scrollEnabled={last > 0}
-          snapToInterval={step}
-          decelerationRate="fast"
-          // Hızlı çekiş tek kart geçirir.
-          disableIntervalMomentum
-          onScroll={onScroll}
-          onScrollBeginDrag={() => {
-            target.current = null;
-          }}
-          scrollEventThrottle={16}
-          style={{ margin: -token.bleed, marginBottom: 0 }}
-          contentContainerStyle={{ gap: token.gap, padding: token.bleed }}
-        />
+        {/* Liste kartlarıyla birlikte doğar: boş listeye verilen kaydırma emri Android'de kaybolur, ilk kart açık kalırdı. */}
+        {width > 0 && (
+          <FlatList
+            ref={list}
+            data={items}
+            keyExtractor={(item) => item.id}
+            renderItem={({ item, index: position }) => (
+              <Slide label={saying(item, position)} width={card} hidden={position < index || position >= index + perView}>
+                {item.content}
+              </Slide>
+            )}
+            extraData={[index, perView, card]}
+            getItemLayout={(_data, position) => ({ length: step, offset: step * position, index: position })}
+            horizontal
+            tabIndex={last > 0 ? 0 : undefined}
+            showsHorizontalScrollIndicator={false}
+            scrollEnabled={last > 0}
+            snapToInterval={step}
+            decelerationRate="fast"
+            // Hızlı çekiş tek kart geçirir.
+            disableIntervalMomentum
+            onContentSizeChange={setRoom}
+            onScroll={onScroll}
+            onScrollBeginDrag={() => {
+              target.current = null;
+            }}
+            scrollEventThrottle={16}
+            style={{ margin: -token.bleed, marginBottom: 0 }}
+            contentContainerStyle={{ gap: token.gap, padding: token.bleed }}
+          />
+        )}
       </View>
       {last > 0 && (
         <View style={[styles.controls, { gap: token.controlsGap }]}>
