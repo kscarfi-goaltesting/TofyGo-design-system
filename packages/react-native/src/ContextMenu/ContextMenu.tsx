@@ -4,6 +4,7 @@ import type { ContextMenuProps as CoreContextMenuProps } from '@tofygo/core';
 import { MoreVerticalIcon } from '@tofygo/icons';
 import { IconButton } from '../IconButton/IconButton.tsx';
 import { useEffects, useTokens } from '../TofyProvider/context.ts';
+import { restOfRow } from '../internal/container.tsx';
 import { ListContext } from '../internal/list.ts';
 import { MenuLayer } from '../internal/menu.tsx';
 import type { NativeProps } from '../internal/native-props.ts';
@@ -24,7 +25,7 @@ export function ContextMenu({ children, label, items, size = 'md', testID, style
   return (
     <View ref={ref} testID={testID} role={listed ? 'listitem' : undefined} style={[styles.row, { gap: t.space.xs }, style]}>
       {/* İçerikte basılan bir öğe varsa uzun basmayı o duyar, yoksa bu kutu. Ekran okuyucu görünen butonu kullanır. */}
-      <Pressable accessible={false} onLongPress={hold} style={styles.content}>
+      <Pressable accessible={false} focusable={false} onLongPress={hold} style={styles.content}>
         <TriggerProvider value={{ onLongPress: hold }}>
           {/* Listenin içinde satırın yerini menü tutar; sarılan ListItem ikinci bir satır saymaz. */}
           <ListContext value={false}>{children}</ListContext>
@@ -38,4 +39,4 @@ export function ContextMenu({ children, label, items, size = 'md', testID, style
   );
 }
 
-const styles = StyleSheet.create({ row: { flexDirection: 'row', alignItems: 'center' }, content: { flex: 1 } });
+const styles = StyleSheet.create({ row: { flexDirection: 'row', alignItems: 'center' }, content: restOfRow });

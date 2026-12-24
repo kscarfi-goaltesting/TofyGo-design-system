@@ -1,4 +1,4 @@
-import { userEvent } from '@testing-library/react-native';
+import { fireEvent, userEvent } from '@testing-library/react-native';
 import { ChartIcon, ClassIcon } from '@tofygo/icons';
 import { render } from '../../test/render.tsx';
 import { Text } from '../Text/Text.tsx';
@@ -38,5 +38,16 @@ describe('SideNavigation', () => {
     await user.longPress(getByRole('tab', { name: 'Class 4B' }));
     expect(await findByText('Class 4B')).toBeTruthy();
     expect(onChange).not.toHaveBeenCalled();
+  });
+
+  it('kaydırma çubuğu yalnızca sığmayan menüde çizilir', async () => {
+    const { getByTestId } = await render(<SideNavigation items={items} value="class" testID="menu" />);
+    const view = getByTestId('menu').children[0] as Parameters<typeof fireEvent>[0];
+    await fireEvent(view, 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 280, height: 500 } } });
+    // Telefonun piksel yuvarlaması: menü sığar, içi yine de yarım piksel uzundur.
+    await fireEvent(view, 'contentSizeChange', 280, 500.4);
+    expect(view).toHaveProp('showsVerticalScrollIndicator', false);
+    await fireEvent(view, 'contentSizeChange', 280, 900);
+    expect(view).toHaveProp('showsVerticalScrollIndicator', true);
   });
 });

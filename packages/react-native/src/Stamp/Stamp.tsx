@@ -48,9 +48,9 @@ export function Stamp({ city, state = 'stamped', tilt, size = 'md', animated, de
   // Çizgi ve kesik çizimin biriminde yazılır: ekranda her boyda aynı kalınlıkta görünür.
   const unit = stampBox / side;
   return (
-    <View ref={ref} testID={testID} style={[{ width: side, maxWidth: '100%', aspectRatio: 1 }, style]}>
+    <View ref={ref} testID={testID} style={[{ width: side, maxWidth: '100%' }, style]}>
       <View
-        style={[StyleSheet.absoluteFill, { transform: [{ rotate: `${stampTurn(city, tilt) * t.tilt.stamp}deg` }] }]}
+        style={[styles.square, { transform: [{ rotate: `${stampTurn(city, tilt) * t.tilt.stamp}deg` }] }]}
         {...(decorative ? { 'aria-hidden': true } : { role: 'img', accessible: true, 'aria-label': stamped ? messages.stamped(name) : messages.empty(name) })}
       >
         {(!stamped || playing) && (
@@ -80,6 +80,8 @@ export function Stamp({ city, state = 'stamped', tilt, size = 'md', animated, de
 }
 
 const styles = StyleSheet.create({
+  // Oran içteki kutudadır: dıştakinde dursaydı Yoga boyu, dar kapta daralmadan önceki genişlikten hesaplardı.
+  square: { width: '100%', aspectRatio: 1 },
   over: { overflow: 'visible' },
   center: { alignItems: 'center', justifyContent: 'center' },
   fill: { width: '100%', height: '100%' },

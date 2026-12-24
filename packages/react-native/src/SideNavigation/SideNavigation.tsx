@@ -6,6 +6,7 @@ import { SidebarCloseIcon, SidebarOpenIcon } from '@tofygo/icons';
 import { useTokens } from '../TofyProvider/context.ts';
 import { moveFocus } from '../internal/announce.ts';
 import { RowContext } from '../internal/container.tsx';
+import { useEdges } from '../internal/edges.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { NavigationButton, useNavigationSize } from '../internal/navigation.tsx';
 
@@ -17,6 +18,7 @@ export function SideNavigation({ label, items, value, onChange, collapsed, defau
   const messages = useMessages(SideNavigationTexts);
   const size = useNavigationSize(asked);
   const insets = use(SafeAreaInsetsContext);
+  const { scrolls, view } = useEdges(true);
   const [isCollapsed, setCollapsed] = useControllableState({ value: collapsed, defaultValue: defaultCollapsed, onChange: onCollapsedChange });
   // Kelimeler ilk çizimde değil, yalnızca menü genişleyince belirir.
   const [first] = useState(isCollapsed);
@@ -48,8 +50,9 @@ export function SideNavigation({ label, items, value, onChange, collapsed, defau
       ]}
     >
       <RowContext value={false}>
-        <ScrollView contentContainerStyle={[styles.content, { gap: token.sectionGap, paddingTop: top, paddingBottom: bottom, paddingLeft: start, paddingRight: token.padding }]}>
-          {header && <View style={[styles.header, { minHeight: height, paddingHorizontal: isCollapsed ? 0 : row.padding }, isCollapsed && styles.centered]}>{header}</View>}
+        {/* Sığan menüde çubuk çizilmez: telefon menüyü ve içini ayrı ayrı piksele yuvarlar, bir piksellik fark bile Android'de boydan boya gri çubuk gösterir. */}
+        <ScrollView {...view} showsVerticalScrollIndicator={scrolls} contentContainerStyle={[styles.content, { gap: token.sectionGap, paddingTop: top, paddingBottom: bottom, paddingLeft: start, paddingRight: token.padding }]}>
+          {header && <View style={[styles.header, { minHeight: height, paddingHorizontal: isCollapsed ? 0 : row.padding }, isCollapsed && styles.centered]}><RowContext value>{header}</RowContext></View>}
           <View role="tablist" aria-label={label ?? navigationBarMessages.label} style={{ gap: token.gap }}>
             {items.map(({ id, icon, selectedIcon, label: name, notice }) => (
               <NavigationButton key={id} {...row} icon={(id === value && selectedIcon) || icon} label={name} notice={notice} selected={id === value} onPress={() => onChange?.(id)} type={token.type[size]} />

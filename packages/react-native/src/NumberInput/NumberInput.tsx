@@ -4,6 +4,7 @@ import { NumberInputTexts, useLocale, useMessages, useNumberInput, type NumberIn
 import { MinusIcon, PlusIcon } from '@tofygo/icons';
 import { useTokens } from '../TofyProvider/context.ts';
 import { useAnnounceChange } from '../internal/announce.ts';
+import { restOfRow } from '../internal/container.tsx';
 import { useDisabled } from '../internal/disabled.ts';
 import { bareInput, useFieldInput } from '../internal/field-input.ts';
 import { FieldAction } from '../internal/field-action.tsx';
@@ -93,7 +94,7 @@ export function NumberInput({ value, defaultValue, onChange, min, max, step, uni
 }
 
 const styles = StyleSheet.create({
-  value: { flex: 1, minWidth: 0, flexDirection: 'row', alignItems: 'center', justifyContent: 'center' },
+  value: { ...restOfRow, flexDirection: 'row', alignItems: 'center', justifyContent: 'center' },
   size: { flexShrink: 1, justifyContent: 'center' },
   number: { textAlign: 'center', fontVariant: ['tabular-nums'] },
   // İmleç son rakamın sağına sığsın.

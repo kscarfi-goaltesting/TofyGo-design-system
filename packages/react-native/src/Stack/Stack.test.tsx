@@ -2,7 +2,12 @@ import { fireEvent } from '@testing-library/react-native';
 import { StyleSheet, type ViewStyle } from 'react-native';
 import { render } from '../../test/render.tsx';
 import { Card } from '../Card/Card.tsx';
+import { Chip } from '../Chip/Chip.tsx';
+import { Grid } from '../Grid/Grid.tsx';
+import { ScrollArea } from '../ScrollArea/ScrollArea.tsx';
 import { Text } from '../Text/Text.tsx';
+import { Waveform } from '../Waveform/Waveform.tsx';
+import { WordCard } from '../WordCard/WordCard.tsx';
 import { Stack } from './Stack.tsx';
 
 const style = (element: { props: { style?: unknown } }) => StyleSheet.flatten(element.props.style as never) as ViewStyle;
@@ -65,5 +70,56 @@ describe('Stack', () => {
       </Stack>,
     );
     expect(style(getByText(/Then say/))).toMatchObject({ flexShrink: 1, minWidth: 0 });
+  });
+
+  it('hizalı dizide satır kabını aşmaz, yatay kayan alanda sıkışmaz', async () => {
+    const { getByTestId } = await render(
+      <>
+        <Stack align="start">
+          <Stack direction="horizontal" testID="aligned">
+            {null}
+          </Stack>
+        </Stack>
+        <ScrollArea label="Cities" orientation="horizontal">
+          <Stack direction="horizontal" testID="scrolled">
+            {null}
+          </Stack>
+        </ScrollArea>
+      </>,
+    );
+    expect(['aligned', 'scrolled'].map((id) => style(getByTestId(id)).maxWidth)).toEqual(['100%', undefined]);
+  });
+
+  it('kendi sınırı olan parça kabını aşmaz, ızgara gözünü doldurur', async () => {
+    const { getByTestId } = await render(
+      <>
+        <Stack align="center">
+          <Stack>
+            <WordCard text="umbrella" testID="in-stack" />
+          </Stack>
+        </Stack>
+        <Grid>
+          <WordCard text="umbrella" testID="in-grid" />
+        </Grid>
+      </>,
+    );
+    const [inStack, inGrid] = [style(getByTestId('in-stack')), style(getByTestId('in-grid'))];
+    expect(inStack).toMatchObject({ width: inGrid.maxWidth, maxWidth: '100%' });
+    expect(inGrid).toMatchObject({ width: '100%', flex: 1 });
+  });
+
+  it('yazısı kadar duran parçanın hizasını dizi verir', async () => {
+    const { getByTestId } = await render(
+      <>
+        <Stack>
+          <Chip testID="plain">12 pages</Chip>
+        </Stack>
+        <Stack align="center">
+          <Chip testID="centered">12 pages</Chip>
+          <Waveform testID="wave" />
+        </Stack>
+      </>,
+    );
+    expect(['plain', 'centered', 'wave'].map((id) => style(getByTestId(id, { includeHiddenElements: true })).alignSelf)).toEqual(['flex-start', undefined, undefined]);
   });
 });

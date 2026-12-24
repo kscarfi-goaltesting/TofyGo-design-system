@@ -9,6 +9,7 @@ import { Spinner } from '../Spinner/Spinner.tsx';
 import { useReducedMotion, useTokens } from '../TofyProvider/context.ts';
 import { Waveform } from '../Waveform/Waveform.tsx';
 import { useAnnounce } from '../internal/announce.ts';
+import { useUpTo } from '../internal/container.tsx';
 import { useDisabled } from '../internal/disabled.ts';
 import { InkContext } from '../internal/ink.ts';
 import { useLevel } from '../internal/level.ts';
@@ -26,6 +27,7 @@ export function SpeakButton({ text, phase, onStart, onStop, level = 0, onSkip, s
   const disabled = useDisabled(off);
   const t = useTokens();
   const token = t.speakButton;
+  const upTo = useUpTo(token.width);
   const reduced = useReducedMotion();
   const listening = phase === 'listening';
   const waiting = phase === 'asking' || phase === 'processing';
@@ -44,7 +46,7 @@ export function SpeakButton({ text, phase, onStart, onStop, level = 0, onSkip, s
   const hint = listening || phase === 'denied';
   useAnnounce(messages[phase], useRef(false));
   return (
-    <View style={[styles.root, { gap: token.gap, maxWidth: token.width }, style]}>
+    <View style={[upTo, styles.root, { gap: token.gap }, style]}>
       <View style={[styles.stage, { width: side * full, height: side * full }]}>
         <Animated.View aria-hidden style={[styles.ring, { width: side, height: side, borderRadius: t.radius.full, backgroundColor: token.ring, opacity: listening ? 1 : t.opacity.hidden }, transition(t.motion.fade, 'opacity'), grow]} />
         <PressBox
@@ -85,7 +87,7 @@ export function SpeakButton({ text, phase, onStart, onStop, level = 0, onSkip, s
         )}
       </View>
       {shut && onSkip && (
-        <Button icon={ListenIcon} onPress={onSkip}>
+        <Button icon={ListenIcon} onPress={onSkip} style={styles.middle}>
           {messages.skip}
         </Button>
       )}
@@ -95,7 +97,8 @@ export function SpeakButton({ text, phase, onStart, onStop, level = 0, onSkip, s
 }
 
 const styles = StyleSheet.create({
-  root: { width: '100%', alignItems: 'center' },
+  root: { alignItems: 'center' },
+  middle: { alignSelf: 'center' },
   stage: { alignItems: 'center', justifyContent: 'center' },
   ring: { position: 'absolute', pointerEvents: 'none' },
   press: { alignItems: 'center', justifyContent: 'center' },

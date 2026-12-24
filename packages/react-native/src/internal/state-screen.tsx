@@ -3,7 +3,7 @@ import { StyleSheet, View, type HostInstance, type StyleProp, type ViewStyle } f
 import type { SurfacePaw, SurfaceTone } from '@tofygo/core';
 import { Surface } from '../Surface/Surface.tsx';
 import { useTokens } from '../TofyProvider/context.ts';
-import { useAtLeast } from './container.tsx';
+import { RowContext, useAtLeast } from './container.tsx';
 
 export interface StateScreenProps {
   tone: SurfaceTone;
@@ -34,8 +34,10 @@ function Body({ children, action }: Pick<StateScreenProps, 'children' | 'action'
   const token = t.stateScreen;
   return (
     <View style={[styles.body, { gap: token.actionGap, minHeight: token.minHeight }]}>
-      <View style={[styles.main, !wide && styles.grow, { gap: token.gap, maxWidth: t.size.content.narrow }]}>{children}</View>
-      {action && <View style={[styles.action, { maxWidth: token.actionWidth }]}>{action}</View>}
+      <RowContext value="aligned">
+        <View style={[styles.main, !wide && styles.grow, { gap: token.gap, maxWidth: t.size.content.narrow }]}>{children}</View>
+        {action && <View style={[styles.action, { maxWidth: token.actionWidth }]}>{action}</View>}
+      </RowContext>
     </View>
   );
 }

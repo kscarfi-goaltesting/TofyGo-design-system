@@ -1,0 +1,15 @@
+{
+  "expo": {
+    "name": "TofyGo",
+    "slug": "tofygo-design-system",
+    "version": "1.0.0",
+    "scheme": "tofygo",
+    "platforms": ["ios", "android"],
+    "orientation": "default",
+    "userInterfaceStyle": "automatic",
+    "icon": "../../packages/art/assets/app-icon/icon-512.png",
+    "ios": { "bundleIdentifier": "com.tofygo.designsystem", "supportsTablet": true },
+    "android": { "package": "com.tofygo.designsystem" },
+    "plugins": ["./plugins/localhost.cjs"]
+  }
+}

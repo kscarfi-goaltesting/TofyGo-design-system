@@ -48,6 +48,6 @@ describe('Stamp', () => {
 
   it('boyunu ölçekten alır', async () => {
     const { getByTestId } = await render(<Stamp city="rio" size="lg" testID="stamp" />);
-    expect(StyleSheet.flatten(getByTestId('stamp').props.style)).toMatchObject({ width: 160, aspectRatio: 1 });
+    expect(StyleSheet.flatten(getByTestId('stamp').props.style)).toMatchObject({ width: 160, maxWidth: '100%' });
   });
 });

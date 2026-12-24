@@ -10,6 +10,7 @@ import { DropdownMenu } from '../DropdownMenu/DropdownMenu.tsx';
 import { Icon } from '../Icon/Icon.tsx';
 import { IconButton } from '../IconButton/IconButton.tsx';
 import { useEffects, useTokens } from '../TofyProvider/context.ts';
+import { restOfRow } from '../internal/container.tsx';
 import { InkContext } from '../internal/ink.ts';
 import { ListContext } from '../internal/list.ts';
 import type { NativeProps } from '../internal/native-props.ts';
@@ -168,7 +169,7 @@ const styles = StyleSheet.create({
   root: { flex: 0 },
   clip: { overflow: 'hidden' },
   row: { flexDirection: 'row', alignItems: 'center' },
-  content: { flex: 1, minWidth: 0 },
+  content: restOfRow,
   actions: { position: 'absolute', top: 0, bottom: 0, left: '100%', flexDirection: 'row', alignItems: 'stretch' },
   action: { alignItems: 'center', justifyContent: 'center' },
   word: { textAlign: 'center' },

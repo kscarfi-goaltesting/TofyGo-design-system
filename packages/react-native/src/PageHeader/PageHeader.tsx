@@ -16,16 +16,20 @@ export function PageHeader({ title, description, onBack, backLabel, action, size
   const wide = useAtLeast('lg');
   const token = t.pageHeader;
   const kind = size === 'lg' ? 'display' : 'title';
+  const firstLine = t.type[kind][wide ? 'wide' : 'narrow'].lineHeight;
   // Geri butonu ve sağdaki iş başlığın ilk satırının ortasındadır; başlık iki satıra inince yerlerinden oynamazlar.
-  const overhang = (token.control - t.type[kind][wide ? 'wide' : 'narrow'].lineHeight) / 2;
+  const overhang = (token.control - firstLine) / 2;
+  // Eksi pay içteki kutudadır: Yoga, bölünebilen satırın kendi çocuğunda onu yer hesabına katmaz.
   const beside = [styles.beside, { minHeight: token.control, marginVertical: -overhang }];
   // Zeminsiz ikon butonunun kutusu değil ikonu sayfanın kenarıyla hizalanır, geri okundaki gibi.
   const bare = isValidElement<IconButtonProps>(action) && action.type === IconButton && (action.props.variant ?? 'quiet') === 'quiet';
   return (
     <View ref={ref} testID={testID} style={[styles.header, { gap: token.actionGap, paddingVertical: Math.max(0, overhang) }, style]}>
       {onBack && (
-        <View style={[beside, { marginLeft: -token.pull, marginRight: token.gap - token.actionGap }]}>
-          <IconButton icon={ArrowLeftIcon} label={backLabel ?? messages.back} size="md" sound="back" onPress={onBack} />
+        <View style={[styles.fixed, { marginLeft: -token.pull, marginRight: token.gap - token.actionGap }]}>
+          <View style={beside}>
+            <IconButton icon={ArrowLeftIcon} label={backLabel ?? messages.back} size="md" sound="back" onPress={onBack} />
+          </View>
         </View>
       )}
       <View style={[styles.text, { flexBasis: token.textBasis }]}>
@@ -36,15 +40,23 @@ export function PageHeader({ title, description, onBack, backLabel, action, size
           {description && <Text style={[token.description, { marginTop: token.descriptionGap, maxWidth: t.measure, color: token.text }]}>{description}</Text>}
         </RowContext>
       </View>
-      {action && <View style={[beside, bare ? { marginRight: -token.pull } : styles.action]}>{action}</View>}
+      {action && (
+        <View style={[styles.fixed, bare ? { marginRight: -token.pull } : styles.action]}>
+          <View style={beside}>
+            <RowContext value>{action}</RowContext>
+          </View>
+        </View>
+      )}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   header: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-start' },
-  beside: { flexShrink: 0, flexDirection: 'row', alignItems: 'center' },
+  fixed: { flexShrink: 0 },
+  beside: { flexDirection: 'row', alignItems: 'center' },
   // Yazısı başlık satırından uzun buton kabı aşmaz, kendi içinde ikinci satıra iner.
   action: { maxWidth: '100%' },
-  text: { flexGrow: 1, flexShrink: 1, minWidth: 0 },
+  // Daralabilseydi Yoga tabanını 0 sayar, sığmayan iş alta inmek yerine başlığı ezerdi.
+  text: { flexGrow: 1, flexShrink: 0, maxWidth: '100%' },
 });

@@ -66,6 +66,7 @@ export function Flip({ front, back, open, turning, motion }: FlipProps) {
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', flexGrow: 1, width: '100%' },
   side: { width: '100%', flexShrink: 0 },
-  over: { marginStart: '-100%' },
+  // Kenar payıyla (`marginStart`) kaydırılmaz: eni ile payı birbirini götürür, kap daralınca Yoga yüzü yeniden ölçmez ve yüz eski eninde kalır.
+  over: { start: '-100%' },
   turned: { backfaceVisibility: 'hidden' },
 });

@@ -1,4 +1,5 @@
-import { userEvent, waitFor } from '@testing-library/react-native';
+import { TextInput } from 'react-native';
+import { fireEvent, userEvent, waitFor } from '@testing-library/react-native';
 import { render } from '../../test/render.tsx';
 import { Combobox } from './Combobox.tsx';
 
@@ -35,6 +36,18 @@ describe('Combobox', () => {
     await user.type(getByRole('searchbox', hidden), text);
     const rows = getAllByRole('button', hidden).map((row) => row.props['aria-label'] ?? row.props.accessibilityLabel);
     expect(rows.filter((row) => options.some((option) => option.label === row))).toEqual([name]);
+  });
+
+  it('panel ekrana gelince imleç aramaya girer; daha önce istenen klavye Android’de açılmaz', async () => {
+    const { focus } = (TextInput as unknown as { prototype: { focus: jest.Mock } }).prototype;
+    focus.mockClear();
+    const { container, getByRole } = await render(<Combobox label="City" options={options} />);
+    await user.press(getByRole('combobox'));
+    await waitFor(() => expect(getByRole('searchbox', hidden)).toBeTruthy());
+    await new Promise((done) => setTimeout(done, 50));
+    expect(focus).not.toHaveBeenCalled();
+    await fireEvent(container.queryAll((node) => node.type === 'Modal')[0]!, 'show');
+    await waitFor(() => expect(focus).toHaveBeenCalledTimes(1));
   });
 
   it('temizleme butonu seçimi siler ve paneli açmaz', async () => {

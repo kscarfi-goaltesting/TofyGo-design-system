@@ -1,5 +1,5 @@
 import { act, fireEvent, userEvent } from '@testing-library/react-native';
-import { Text } from 'react-native';
+import { FlatList, Text } from 'react-native';
 import { render } from '../../test/render.tsx';
 import { Carousel } from './Carousel.tsx';
 
@@ -34,6 +34,21 @@ describe('Carousel', () => {
     await act(async () => jest.advanceTimersByTime(200));
     expect(onChange).toHaveBeenCalledWith(1);
     expect(getByText('London')).toBeTruthy();
+  });
+
+  it('liste kartlarıyla doğar ve seçili kartta açılır; kartlar büyüyünce kart yeniden yerine konur', async () => {
+    const scroll = jest.spyOn(FlatList.prototype, 'scrollToOffset');
+    const { getByTestId } = await render(<Carousel testID="cities" label="Cities" items={items} defaultValue={3} />);
+    const box = () => getByTestId('cities').children[0] as { children: unknown[] };
+    // Android boş listeye verilen kaydırma emrini yutar: genişlik ölçülmeden liste de yoktur.
+    expect(box().children).toHaveLength(0);
+    await fireEvent(box() as never, 'layout', measure);
+    const place = { offset: expect.any(Number), animated: false };
+    expect(scroll.mock.calls).toEqual([[place]]);
+    // Emir yerine varmadıysa kaydırma haberi gelmez. Kartlara yer açılınca bir daha, yine kaymadan konur.
+    await fireEvent(box().children[0] as never, 'contentSizeChange', 5000, 200);
+    expect(scroll.mock.calls).toEqual([[place], [place]]);
+    scroll.mockRestore();
   });
 
   it('geniş kapta sona kaydırılınca son karta gelinir', async () => {

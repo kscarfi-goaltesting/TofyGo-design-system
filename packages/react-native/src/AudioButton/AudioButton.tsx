@@ -8,6 +8,7 @@ import { Spinner } from '../Spinner/Spinner.tsx';
 import { useTofy, useTokens } from '../TofyProvider/context.ts';
 import { useAnnounceChange } from '../internal/announce.ts';
 import { missingAudio } from '../internal/audio.ts';
+import { useFitItem } from '../internal/container.tsx';
 import { useDisabled } from '../internal/disabled.ts';
 import { InkContext } from '../internal/ink.ts';
 import { animate, fade, transition, transitions } from '../internal/motion.ts';
@@ -20,6 +21,7 @@ export function AudioButton({ text, label, source, onPress, playing: given, load
   const messages = useMessages(AudioButtonTexts);
   const disabled = useDisabled(off);
   const t = useTokens();
+  const fitItem = useFitItem();
   const token = t.audioButton;
   const { createAudio = missingAudio } = useTofy();
   const player = useAudioPlayer({ source: source ?? '', createAudio, rate: slow ? audioRates[0] : 1, onPhaseChange: (phase) => phase === 'ended' && onEnd?.() });
@@ -50,7 +52,7 @@ export function AudioButton({ text, label, source, onPress, playing: given, load
   const halo = token.halo[size];
   const colors = slow ? token.slow : token;
   return (
-    <View style={[styles.root, { gap: token.gap }, style]}>
+    <View style={[fitItem, styles.root, { gap: token.gap }, style]}>
       <View>
         <Animated.View
           aria-hidden
@@ -92,7 +94,7 @@ export function AudioButton({ text, label, source, onPress, playing: given, load
 }
 
 const styles = StyleSheet.create({
-  root: { alignItems: 'center', maxWidth: '100%', width: 'fit-content' },
+  root: { flexShrink: 0, alignItems: 'center', maxWidth: '100%' },
   halo: { position: 'absolute', pointerEvents: 'none' },
   press: { alignItems: 'center', justifyContent: 'center' },
   wait: { ...StyleSheet.absoluteFill, alignItems: 'center', justifyContent: 'center' },

@@ -2,7 +2,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { useSections, type AccordionProps as CoreAccordionProps } from '@tofygo/core';
 import { Icon } from '../Icon/Icon.tsx';
 import { useTokens } from '../TofyProvider/context.ts';
-import { useRowItem } from '../internal/container.tsx';
+import { restOfRow, useRowItem } from '../internal/container.tsx';
 import { useDisabled } from '../internal/disabled.ts';
 import { InkContext } from '../internal/ink.ts';
 import type { NativeProps } from '../internal/native-props.ts';
@@ -76,5 +76,5 @@ export function Accordion({ items, multiple, value, defaultValue, onChange, size
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center' },
-  title: { flex: 1 },
+  title: restOfRow,
 });

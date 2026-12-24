@@ -34,19 +34,21 @@ export function Logo({ kind: asked = 'wordmark', mono, size = 'md', decorative, 
       ref={ref}
       testID={testID}
       {...(decorative ? { 'aria-hidden': true } : { accessible: true, role: 'img', 'aria-label': messages.alt })}
-      style={[styles.box, { width: t.logo.height[size] * shape.width, aspectRatio: shape.width / shape.height, flexDirection: kind === 'stacked' ? 'column' : 'row' }, style]}
+      style={[styles.box, { width: t.logo.height[size] * shape.width }, style]}
     >
-      {kind !== 'wordmark' && (
-        <Image source={lockupSources['app-icon']} fadeDuration={0} style={[styles.square, { width: wide ? percent(icon.horizontal, across) : kind === 'stacked' ? percent(icon.stacked, width) : '100%' }]} />
-      )}
-      {kind !== 'app-icon' && (
-        <View style={{ width: wide ? percent(width, across) : '100%', aspectRatio: width / height }}>
-          <Svg width="100%" height="100%" viewBox={logoShape.viewBox}>
-            <Path d={logoShape.letters.tofy} fill={tofy} fillRule="evenodd" />
-            <Path d={logoShape.letters.go} fill={go} fillRule="evenodd" />
-          </Svg>
-        </View>
-      )}
+      <View style={[styles.shape, { aspectRatio: shape.width / shape.height, flexDirection: kind === 'stacked' ? 'column' : 'row' }]}>
+        {kind !== 'wordmark' && (
+          <Image source={lockupSources['app-icon']} fadeDuration={0} style={[styles.square, { width: wide ? percent(icon.horizontal, across) : kind === 'stacked' ? percent(icon.stacked, width) : '100%' }]} />
+        )}
+        {kind !== 'app-icon' && (
+          <View style={{ width: wide ? percent(width, across) : '100%', aspectRatio: width / height }}>
+            <Svg width="100%" height="100%" viewBox={logoShape.viewBox}>
+              <Path d={logoShape.letters.tofy} fill={tofy} fillRule="evenodd" />
+              <Path d={logoShape.letters.go} fill={go} fillRule="evenodd" />
+            </Svg>
+          </View>
+        )}
+      </View>
     </View>
   );
 }
@@ -54,6 +56,8 @@ export function Logo({ kind: asked = 'wordmark', mono, size = 'md', decorative, 
 const percent = (part: number, whole: number) => `${(part / whole) * 100}%` as const;
 
 const styles = StyleSheet.create({
-  box: { flexShrink: 0, alignItems: 'center', justifyContent: 'space-between', maxWidth: '100%' },
+  box: { flexShrink: 0, maxWidth: '100%' },
+  // Oran içteki kutudadır: dıştakinde dursaydı Yoga boyu, dar kapta daralmadan önceki genişlikten hesaplardı.
+  shape: { width: '100%', alignItems: 'center', justifyContent: 'space-between' },
   square: { height: 'auto', aspectRatio: 1 },
 });

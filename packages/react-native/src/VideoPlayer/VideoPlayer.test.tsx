@@ -1,4 +1,4 @@
-import { AccessibilityInfo, View } from 'react-native';
+import { AccessibilityInfo, StyleSheet, View } from 'react-native';
 import { act, fireEvent, userEvent, waitFor } from '@testing-library/react-native';
 import type { AudioAdapterEvent, CreateVideo } from '@tofygo/core';
 import { parseCaptions } from '../internal/captions.ts';
@@ -67,6 +67,14 @@ describe('VideoPlayer', () => {
     await send({ type: 'playing' }, { type: 'ended' });
     expect(onEnd).toHaveBeenCalledTimes(1);
     expect(getByRole('button', { name: 'Watch again' })).toBeTruthy();
+  });
+
+  it('oran ile en küçük boy aynı kutuda durmaz: dar telefonda görüntü karttan taşmaz', async () => {
+    const { getByTestId } = await setUp();
+    const { props, parent } = getByTestId('ratio');
+    expect(StyleSheet.flatten(props.style)).toEqual({ width: '100%', aspectRatio: 16 / 9 });
+    expect(StyleSheet.flatten(parent!.props.style)).toMatchObject({ width: '100%', minHeight: expect.any(Number) });
+    expect(StyleSheet.flatten(parent!.props.style)).not.toHaveProperty('aspectRatio');
   });
 
   it('altyazı açık gelir, zamanla değişir; buton dilleri ve kapalıyı sırayla seçer', async () => {

@@ -10,6 +10,7 @@ import { Icon } from '../Icon/Icon.tsx';
 import { useEffects, useTokens } from '../TofyProvider/context.ts';
 import { TofyStage } from '../TofyStage/TofyStage.tsx';
 import { announce } from '../internal/announce.ts';
+import { useUpTo } from '../internal/container.tsx';
 import { imageSource } from '../internal/image-source.ts';
 import { InkContext } from '../internal/ink.ts';
 import { animate, fade, settleFrom, type Keyframes } from '../internal/motion.ts';
@@ -68,6 +69,7 @@ export function HiddenObject({ label, scene, source, alt, objects, onFound, onDo
   const messages = useMessages(HiddenObjectTexts);
   const t = useTokens();
   const token = t.hiddenObject;
+  const upTo = useUpTo(token.maxWidth);
   const { ring, mark } = token;
   const effects = useEffects();
   const [size, setSize] = useState({ width: 0, height: 0 });
@@ -109,7 +111,7 @@ export function HiddenObject({ label, scene, source, alt, objects, onFound, onDo
 
   const picture = source !== undefined ? imageSource(source) : scene && sceneSources[scene];
   return (
-    <View ref={ref} testID={testID} role="group" aria-label={label} style={[styles.root, { gap: token.gap, maxWidth: token.maxWidth }, style]}>
+    <View ref={ref} testID={testID} role="group" aria-label={label} style={[upTo, { gap: token.gap }, style]}>
       {/* Sahneye parmakla dokunulur. Klavye ve ekran okuyucu aynı işi alttaki listeden yapar. */}
       <Pressable accessible={false} focusable={false} testID="scene" onPressIn={down} onPress={touch} onLayout={({ nativeEvent: { layout } }) => setSize(layout)} style={[styles.scene, { aspectRatio: sceneAspectRatio, borderRadius: token.radius }]}>
         {/* Çocukları dokunuş almaz: yer hep sahneye göre ölçülür. */}
@@ -196,7 +198,6 @@ export function HiddenObject({ label, scene, source, alt, objects, onFound, onDo
 }
 
 const styles = StyleSheet.create({
-  root: { width: '100%' },
   scene: { width: '100%', overflow: 'hidden' },
   layer: { ...StyleSheet.absoluteFill, pointerEvents: 'none' },
   picture: { width: '100%', height: '100%' },

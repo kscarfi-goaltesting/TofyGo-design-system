@@ -95,8 +95,9 @@ export function AnswerOption({ value, label, status = 'idle', onChoose, word, so
 const styles = StyleSheet.create({
   box: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', alignContent: 'center' },
   tile: { flexDirection: 'column', flexWrap: 'nowrap', justifyContent: 'flex-start' },
+  // Daralabilseydi Yoga tabanını 0 sayar, sonuç alta inmek yerine yazıyı ezerdi.
   // token-dışı: web'deki `5ch`in karşılığı, ikonun yanında en az bu kadar yazı kalır
-  label: { flexGrow: 1, flexShrink: 1, flexBasis: 72 },
+  label: { flexGrow: 1, flexShrink: 0, flexBasis: 72, maxWidth: '100%' },
   caption: { flexShrink: 1, maxWidth: '100%' },
   center: { textAlign: 'center' },
   result: { flexDirection: 'row', alignItems: 'center', maxWidth: '100%' },

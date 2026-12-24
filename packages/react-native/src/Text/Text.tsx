@@ -18,6 +18,7 @@ export function Text({ children, size = 'body', strong, tone = 'default', align 
   const t = useTokens();
   const ink = useInk();
   const rowItem = useRowItem();
+  const type = typeOf(t, size, strong);
   return (
     <NativeText
       ref={ref}
@@ -25,15 +26,15 @@ export function Text({ children, size = 'body', strong, tone = 'default', align 
       accessibilityLanguage={lang}
       numberOfLines={maxLines}
       style={[
-        typeOf(t, size, strong),
+        rowItem,
+        type,
         { color: tone === 'soft' ? t.text.soft : ink, maxWidth: t.measure, textAlign: align === 'start' ? 'auto' : align === 'end' ? 'right' : 'center' },
         align === 'center' && { alignSelf: 'center' },
         align === 'end' && { alignSelf: 'flex-end' },
-        rowItem,
         style,
       ]}
     >
-      <InTextContext value>{children}</InTextContext>
+      <InTextContext value={type}>{children}</InTextContext>
     </NativeText>
   );
 }

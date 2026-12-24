@@ -1,4 +1,4 @@
-import { StyleSheet, View, type ViewStyle } from 'react-native';
+import { StatusBar, StyleSheet, View, type ViewStyle } from 'react-native';
 import { SafeAreaInsetsContext, type EdgeInsets } from 'react-native-safe-area-context';
 import { use, type ReactNode } from 'react';
 import { render } from '../../test/render.tsx';
@@ -59,5 +59,22 @@ describe('SafeAreaScreen', () => {
     let box = screen.getByText('Istanbul').parent;
     while (box && !box.props.contentContainerStyle) box = box.parent;
     expect(StyleSheet.flatten(box?.props.contentContainerStyle as ViewStyle)).toMatchObject({ paddingBottom: 24 + 34 });
+  });
+
+  it('saat ve pil marka zemininde okunan renge geçer, öteki zeminde uygulamanın verdiği renk kalır', async () => {
+    const colored = jest.spyOn(StatusBar, 'pushStackEntry');
+    const screen = (tone?: 'passport' | 'street-light' | 'lilac') => (
+      <SafeAreaScreen tone={tone}>
+        <Text>Istanbul</Text>
+      </SafeAreaScreen>
+    );
+    await render(screen());
+    await render(screen('lilac'));
+    expect(colored).not.toHaveBeenCalled();
+    await render(screen('passport'));
+    expect(colored).toHaveBeenLastCalledWith(expect.objectContaining({ barStyle: 'light-content' }));
+    await render(screen('street-light'));
+    expect(colored).toHaveBeenLastCalledWith(expect.objectContaining({ barStyle: 'dark-content' }));
+    colored.mockRestore();
   });
 });

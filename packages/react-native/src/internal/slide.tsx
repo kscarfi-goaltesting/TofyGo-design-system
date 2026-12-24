@@ -15,6 +15,8 @@ interface Place {
 export interface SlideState extends Place {
   /** Her öğenin dış kutusuna: `<View onLayout={slide.measure(option.value)}>`. Kutu, zeminin durduğu kabın doğrudan çocuğudur. */
   measure: (id: string) => (event: LayoutChangeEvent) => void;
+  /** Öğeler birden çok satıra mı bölündü? */
+  wraps: boolean;
 }
 
 /** Tarayıcı önizlemesindeki öğe. */
@@ -38,8 +40,10 @@ export function useSlide(at: string | undefined): SlideState {
     now = { at, box, moving: place.at !== at && place.box !== undefined && box !== undefined };
     setPlace(now);
   }
+  const rows = Object.values(boxes).map(({ y }) => y);
   return {
     ...now,
+    wraps: rows.some((row) => row !== rows[0]),
     measure: (id) => (event) => {
       const { layout } = event.nativeEvent;
       const { target } = event.nativeEvent as { target?: unknown };
@@ -89,8 +93,9 @@ export function Slide({ slide: { at, box, moving }, fill, border = 'transparent'
     // Azaltılmış harekette kaymaz; `key` ile yeniden doğar ve yeni yerinde belirir.
     <Animated.View key={reduced ? at : undefined} style={[styles.layer, reduced && moving && animate([fade, t.motion.reduced])]} aria-hidden>
       <Animated.View style={[part, { width: radius, borderLeftWidth: line, borderTopLeftRadius: radius, borderBottomLeftRadius: radius, transform: [{ translateX: x }, down] }, motion]} />
-      <Animated.View style={[part, styles.body, { width: unit, transform: [{ translateX: x + radius - overlap }, down, { scaleX: (width - 2 * (radius - overlap)) / unit }] }, motion]} />
       <Animated.View style={[part, { width: radius, borderRightWidth: line, borderTopRightRadius: radius, borderBottomRightRadius: radius, transform: [{ translateX: x + width - radius }, down] }, motion]} />
+      {/* Gövde uçların üstündedir: Android yuvarlak ucun düz kenarına da kıl kadar ince bir kenarlık çizer. */}
+      <Animated.View style={[part, styles.body, { width: unit, transform: [{ translateX: x + radius - overlap }, down, { scaleX: (width - 2 * (radius - overlap)) / unit }] }, motion]} />
     </Animated.View>
   );
 }

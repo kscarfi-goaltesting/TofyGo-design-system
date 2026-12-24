@@ -10,10 +10,9 @@
  *   <AnchoredLayer anchor={{ ref: button, isOpen, onOpenChange }} title={label} width={t.popover.width.sm}>…</AnchoredLayer>
  */
 import { createContext, use, useCallback, useEffect, useEffectEvent, useMemo, useRef, useState, type ReactNode, type Ref, type RefObject } from 'react';
-import { KeyboardAvoidingView, Modal, Platform, ScrollView, StyleSheet, useWindowDimensions, View, type HostInstance, type ScrollViewInstance, type StyleProp, type ViewProps, type ViewStyle } from 'react-native';
+import { KeyboardAvoidingView, Modal, Platform, ScrollView, StyleSheet, useWindowDimensions, View, type HostInstance, type ScrollViewInstance, type StyleProp, type TextInputInstance, type ViewProps, type ViewStyle } from 'react-native';
 import { GestureDetector, GestureHandlerRootView, usePanGesture } from 'react-native-gesture-handler';
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming, type AnimatedProps } from 'react-native-reanimated';
-import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 import { scheduleOnRN } from 'react-native-worklets';
 import { commonTexts, timing, useMessages, usePresence, type Placement } from '@tofygo/core';
 import { CloseIcon } from '@tofygo/icons';
@@ -27,6 +26,7 @@ import { ContainerProvider, RowContext, useAtLeast } from './container.tsx';
 import { InkContext } from './ink.ts';
 import { InterruptArea, useInterrupt } from './interrupt.tsx';
 import { animate, fade, fadeOut, slideDown, slideUp, type Keyframes } from './motion.ts';
+import { useWindowInsets } from './screen.ts';
 import { fromTokens } from './styles.ts';
 import { TriggerProvider } from './trigger.tsx';
 
@@ -151,6 +151,23 @@ export function ModalLayer({ open, onOpenChange, form, title, description, actio
 const PhaseContext = createContext({ closing: false, settled: false });
 /** Açılınca okuyucunun imlecinin gideceği yer. Başlık kendini buraya yazar. */
 const FocusContext = createContext<((target: HostInstance | null) => void) | undefined>(undefined);
+/** Pencere ekrana geldi mi? */
+const ShownContext = createContext(false);
+
+/** Android, pencereye odağı `onShow`dan bir an sonra verir ve o ana kadar klavye isteğini sessizce yok sayar. Bu kadar (ms) beklenir. */
+const FOCUS_AFTER = Platform.OS === 'android' ? 300 : 0;
+
+/** Yazmak için açılan panel imleci alana kendisi koyar, klavye de onunla gelir. */
+export function useTypeOnOpen(input: RefObject<TextInputInstance | null>, wanted: boolean) {
+  const isShown = use(ShownContext);
+  const { closing } = use(PhaseContext);
+  const isReady = wanted && isShown && !closing;
+  useEffect(() => {
+    if (!isReady) return;
+    const timer = setTimeout(() => input.current?.focus(), FOCUS_AFTER);
+    return () => clearTimeout(timer);
+  }, [input, isReady]);
+}
 
 interface ShellProps {
   open: boolean;
@@ -201,18 +218,26 @@ function Shell({ open, onClose, dismissable = true, scrim = false, label, onGone
   const { phase, isMounted, finish } = usePresence(open, useReducedMotion() ? timing.reduced : timing.close);
   const closing = phase === 'closing';
   const ready = useTurn(open, isMounted, closing);
+  const [isShown, setShown] = useState(false);
+  if (isShown && !isMounted) setShown(false);
   const first = useRef<HostInstance>(null);
   const setFirst = useCallback((target: HostInstance | null) => {
     if (target) first.current = target;
   }, []);
   useInterrupt(closing, finish);
   if (!isMounted || !ready) return null;
+  const show = () => {
+    moveFocus(first.current);
+    setShown(true);
+  };
   return (
-    <Modal visible transparent animationType="none" statusBarTranslucent navigationBarTranslucent supportedOrientations={['portrait', 'portrait-upside-down', 'landscape-left', 'landscape-right']} onRequestClose={onClose} onShow={() => moveFocus(first.current)} aria-label={label}>
+    <Modal visible transparent animationType="none" statusBarTranslucent navigationBarTranslucent supportedOrientations={['portrait', 'portrait-upside-down', 'landscape-left', 'landscape-right']} onRequestClose={onClose} onShow={show} aria-label={label}>
       <FocusContext value={setFirst}>
-        <Room closing={closing} scrim={scrim} onOutsidePress={dismissable && !closing ? onClose : undefined} onGone={onGone}>
-          {children}
-        </Room>
+        <ShownContext value={isShown}>
+          <Room closing={closing} scrim={scrim} onOutsidePress={dismissable && !closing ? onClose : undefined} onGone={onGone}>
+            {children}
+          </Room>
+        </ShownContext>
       </FocusContext>
     </Modal>
   );
@@ -294,7 +319,7 @@ function Panel({ form, testID, style, ref, onLayout, children }: PanelProps) {
 function WindowPanel({ width, style, ...panel }: Omit<PanelProps, 'form'> & { width: number }) {
   const t = useTokens();
   const { closing, settled } = use(PhaseContext);
-  const insets = use(SafeAreaInsetsContext);
+  const insets = useWindowInsets();
   const margin = t.overlay.margin;
   const move = motions(t).rise;
   return (
@@ -311,7 +336,7 @@ const FLICK = 500;
 function BottomPanel({ drag = false, tallest, maxWidth, style, testID, ref, children, ...frame }: Omit<FrameProps, 'gesture'> & { drag?: boolean | undefined; tallest?: number | undefined; maxWidth?: number | undefined; style?: StyleProp<ViewStyle>; testID?: string | undefined; ref?: Ref<HostInstance> | undefined }) {
   const t = useTokens();
   const { closing, settled } = use(PhaseContext);
-  const insets = use(SafeAreaInsetsContext);
+  const insets = useWindowInsets();
   const narrow = useNarrowWindow();
   const offset = useSharedValue(0);
   const height = useSharedValue(0);
@@ -390,7 +415,7 @@ export function placeBeside(anchor: Box, panel: { width: number; height: number 
 function PlacedPanel({ anchor, placement, align, still, width, style, ...panel }: Omit<PanelProps, 'form'> & { anchor: RefObject<HostInstance | null>; placement: Placement; align: 'start' | 'center' | 'end'; still: boolean; width: number }) {
   const t = useTokens();
   const { closing, settled } = use(PhaseContext);
-  const insets = use(SafeAreaInsetsContext);
+  const insets = useWindowInsets();
   const root = useRef<HostInstance>(null);
   const [room, setRoom] = useState<Box | null>(null);
   const [target, setTarget] = useState<Box | null>(null);

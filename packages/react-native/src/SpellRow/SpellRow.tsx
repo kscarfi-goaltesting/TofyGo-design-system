@@ -7,6 +7,7 @@ import { AudioButton } from '../AudioButton/AudioButton.tsx';
 import { Icon } from '../Icon/Icon.tsx';
 import { useEffects, useTokens } from '../TofyProvider/context.ts';
 import { announce } from '../internal/announce.ts';
+import { useUpTo } from '../internal/container.tsx';
 import { LetterBox, type Flight } from '../internal/letter.tsx';
 import { animate, fade, rise } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
@@ -26,6 +27,7 @@ export function SpellRow({ word, letters, audio, onCorrect, onNotYet, showTime, 
   const t = useTokens();
   const effects = useEffects();
   const token = t.spellRow;
+  const upTo = useUpTo(token.maxWidth);
   const spell = useSpell({ word, letters, onCorrect, onNotYet });
   const { slots, phase, isDone, settle } = spell;
   const seconds = useStopwatch({ running: !isDone });
@@ -88,7 +90,7 @@ export function SpellRow({ word, letters, audio, onCorrect, onNotYet, showTime, 
 
   const lines = { columnGap: token.letterGap, rowGap: token.lineGap };
   return (
-    <View ref={ref} testID={testID} style={[styles.root, { gap: token.gap, maxWidth: token.maxWidth }, style]}>
+    <View ref={ref} testID={testID} style={[upTo, styles.root, { gap: token.gap }, style]}>
       {showTime && (
         <View accessible role="img" aria-label={words.time(formatDuration(seconds))} style={[styles.time, { gap: token.timeGap }]}>
           <Icon icon={ClockIcon} size="sm" />
@@ -96,7 +98,7 @@ export function SpellRow({ word, letters, audio, onCorrect, onNotYet, showTime, 
         </View>
       )}
       {/* Ad kelimeyi söylemez: çocuk onu dinleyerek bulur. */}
-      {audio !== undefined && <AudioButton text={word} label={audioButtonMessages.play} source={audio} />}
+      {audio !== undefined && <AudioButton text={word} label={audioButtonMessages.play} source={audio} style={styles.middle} />}
       <View role="group" aria-label={words.word} onLayout={hold('word')} style={[styles.row, { columnGap: token.wordGap, rowGap: token.lineGap }, rising && styles.above]}>
         {groups.map((parts) => (
           <View key={parts[0]![0]} onLayout={hold(wordKey(parts[0]![0]!))} style={[styles.row, lines]}>
@@ -154,7 +156,8 @@ export function SpellRow({ word, letters, audio, onCorrect, onNotYet, showTime, 
 }
 
 const styles = StyleSheet.create({
-  root: { alignItems: 'center', width: '100%' },
+  root: { alignItems: 'center' },
+  middle: { alignSelf: 'center' },
   // `maxWidth`: iç içe satır kabına sığmayınca o da bölünür.
   row: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', maxWidth: '100%', flexShrink: 1 },
   above: { zIndex: 1 },

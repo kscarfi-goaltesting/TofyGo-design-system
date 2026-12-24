@@ -9,7 +9,7 @@ import { FieldAction } from '../internal/field-action.tsx';
 import { FieldShell } from '../internal/field.tsx';
 import type { NativeProps } from '../internal/native-props.ts';
 import { OptionField, OptionList, OptionNotice } from '../internal/option-list.tsx';
-import { ModalLayer, PreviewContext } from '../internal/overlay.tsx';
+import { ModalLayer, PreviewContext, useTypeOnOpen } from '../internal/overlay.tsx';
 import { useScreenReader } from '../internal/screen-reader.ts';
 
 export interface ComboboxProps extends CoreComboboxProps, NativeProps {}
@@ -88,12 +88,8 @@ function Options({ id, label, options, value, onSearch, loading = false, emptyMe
   const phase = useLoadingDelay(loading);
   const found = onSearch ? options : searchItems(options, query, (option) => option.label);
 
-  useEffect(() => {
-    // Panel yazmak için açılır, klavye de onunla gelir. Ekran okuyucuda imleç önce panelin başlığını okur.
-    if (preview || reads) return;
-    const frame = requestAnimationFrame(() => input.current?.focus());
-    return () => cancelAnimationFrame(frame);
-  }, [preview, reads]);
+  // Ekran okuyucuda imleç önce panelin başlığını okur.
+  useTypeOnOpen(input, !preview && !reads);
 
   return (
     <View id={id} style={{ gap: t.space.xs }}>

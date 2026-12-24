@@ -28,12 +28,13 @@ export function QuestionHeader({ children, audio, onListen, playing, position, t
       >
         {children}
       </Text>
-      {listens && <AudioButton text={children} label={messages.listen} source={audio} onPress={onListen} playing={playing} />}
+      {listens && <AudioButton text={children} label={messages.listen} source={audio} onPress={onListen} playing={playing} style={styles.middle} />}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row-reverse', alignItems: 'center', justifyContent: 'flex-end' },
-  text: { flex: 1, minWidth: 0 },
+  text: { flexShrink: 1 },
+  middle: { alignSelf: 'center' },
 });

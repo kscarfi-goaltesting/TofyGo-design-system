@@ -5,6 +5,7 @@ import { CloseIcon } from '@tofygo/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { useEffects, useTokens } from '../TofyProvider/context.ts';
 import { announce, moveFocus } from '../internal/announce.ts';
+import { restOfRow } from '../internal/container.tsx';
 import { useDisabled } from '../internal/disabled.ts';
 import { bareInput, useFieldInput } from '../internal/field-input.ts';
 import { FieldBox, FieldShell, useFieldLabel } from '../internal/field.tsx';
@@ -141,7 +142,7 @@ export function TagInput({ value, defaultValue, onChange, suggestions, max, plac
 }
 
 const styles = StyleSheet.create({
-  row: { flex: 1, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center' },
+  row: { ...restOfRow, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center' },
   tag: { flexDirection: 'row', alignItems: 'center', maxWidth: '100%' },
   label: { flexShrink: 1 },
   remove: { alignItems: 'center', justifyContent: 'center' },

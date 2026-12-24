@@ -6,6 +6,7 @@ import { CheckIcon, MinusIcon, type IconData } from '@tofygo/icons';
 import { overrideColors, type Tokens } from '@tofygo/tokens/native';
 import { Icon } from '../Icon/Icon.tsx';
 import { TokensContext, useTokens } from '../TofyProvider/context.ts';
+import { restOfRow } from './container.tsx';
 import { InkContext } from './ink.ts';
 import { Mark } from './Mark.tsx';
 import { transitions } from './motion.ts';
@@ -154,7 +155,7 @@ export function Choice({ role, checked, label, hideLabel, description, hint, pos
         <View style={[styles.content, { gap: token.gap }]}>
           {controlAt === 'start' && side}
           {!hideLabel && (
-            <View style={[controlAt === 'end' || !inline ? styles.text : styles.fit, { gap: token.textGap, maxWidth: t.measure }]}>
+            <View style={[controlAt === 'end' ? styles.text : styles.fit, { gap: token.textGap, maxWidth: t.measure }]}>
               <Text style={[type, { color: disabled ? t.text.disabled : t.text.default }]}>{label}</Text>
               {description && <Text style={[t.type.helper, { color: t.text.soft }]}>{description}</Text>}
             </View>
@@ -171,7 +172,7 @@ const styles = StyleSheet.create({
   inline: { flexShrink: 1, maxWidth: '100%' },
   content: { flexDirection: 'row', alignItems: 'flex-start' },
   side: { flexDirection: 'row', alignItems: 'center' },
-  text: { flex: 1, minWidth: 0 },
+  text: restOfRow,
   fit: { flexShrink: 1 },
   mark: { ...StyleSheet.absoluteFill, alignItems: 'center', justifyContent: 'center' },
 });

@@ -1,0 +1,13 @@
+appId: com.tofygo.designsystem
+name: TextField’a yazılır
+---
+- runFlow:
+    file: common/open.yaml
+    env:
+      STORY: text-field--default
+      FIRST: Email.*
+- tapOn: Email.*
+- inputText: ada@example.com
+- assertVisible: .*ada@example.com.*
+- takeScreenshot: yazi-alani
+- hideKeyboard

@@ -1,3 +1,4 @@
+import { use } from 'react';
 import { View, type ViewStyle } from 'react-native';
 import type { StackProps as CoreStackProps } from '@tofygo/core';
 import { useTokens } from '../TofyProvider/context.ts';
@@ -13,6 +14,7 @@ export function Stack({ children, direction = 'vertical', gap = 'sm', align, jus
   const t = useTokens();
   const reached = useAtLeast(horizontalFrom);
   const row = direction === 'horizontal' || reached;
+  const around = use(RowContext);
   const rowItem = useRowItem();
   return (
     <View
@@ -29,11 +31,11 @@ export function Stack({ children, direction = 'vertical', gap = 'sm', align, jus
         },
         rowItem,
         // Yan yana dizide kalan yer eşit paylaşılır. Alt alta dizide taban 0 olursa parça sıfır yüksekliğe iner ve taşar.
-        grow && { flexGrow: 1, flexShrink: 1, flexBasis: rowItem ? 0 : 'auto' },
+        grow && { flexGrow: 1, flexShrink: 1, flexBasis: around && around !== 'aligned' ? 0 : 'auto' },
         style,
       ]}
     >
-      <RowContext value={row}>{children}</RowContext>
+      <RowContext value={row || (align !== undefined && align !== 'stretch' && 'aligned')}>{children}</RowContext>
     </View>
   );
 }

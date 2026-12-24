@@ -1,8 +1,10 @@
 import { act, fireEvent, userEvent, waitFor } from '@testing-library/react-native';
 import { State } from 'react-native-gesture-handler';
 import { fireGestureHandler, getByGestureTestId } from 'react-native-gesture-handler/jest-utils';
+import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 import { render } from '../../test/render.tsx';
 import { Button } from '../Button/Button.tsx';
+import { SafeAreaScreen } from '../SafeAreaScreen/SafeAreaScreen.tsx';
 import { Text } from '../Text/Text.tsx';
 import { Sheet } from './Sheet.tsx';
 
@@ -35,5 +37,14 @@ describe('Sheet', () => {
     expect(onOpenChange).not.toHaveBeenCalled();
     await pull(60, 900);
     await waitFor(() => expect(onOpenChange).toHaveBeenCalledWith(false));
+  });
+
+  it('ekranın içinden açılınca da alttaki güvenli payı bırakır', async () => {
+    const { getByTestId } = await render(
+      <SafeAreaInsetsContext value={{ top: 59, right: 0, bottom: 34, left: 0 }}>
+        <SafeAreaScreen>{words(jest.fn())}</SafeAreaScreen>
+      </SafeAreaInsetsContext>,
+    );
+    await waitFor(() => expect(getByTestId('words', hidden)).toHaveStyle({ paddingBottom: 34 }));
   });
 });

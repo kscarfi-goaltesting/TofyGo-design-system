@@ -1,0 +1,7 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["node", "@storybook/react-native/metro-env"]
+  },
+  "include": ["index.ts", "src", "tour"]
+}

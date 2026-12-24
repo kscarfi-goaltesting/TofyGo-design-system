@@ -7,16 +7,61 @@ type Reached = readonly BreakpointName[];
 const ContainerContext = createContext<Reached | null>(null);
 /**
  * En yakın dizi yan yana mı? `Stack grow` tabanını buna göre seçer. `cell`: parça, içinde durduğu ızgara gözünü doldurur.
- * `fill`: parçalar satırı paylaşır, sığmayan alt satırı tek başına doldurur. Yeni bir kap alt alta başlar.
+ * `fill`: parçalar satırı paylaşır, sığmayan alt satırı tek başına doldurur. `aligned`: alt alta, ama yatay yerini kap verir (`align="center"`).
+ * Yeni bir kap alt alta başlar.
  */
-export const RowContext = createContext<boolean | 'cell' | 'fill'>(false);
+export const RowContext = createContext<boolean | 'cell' | 'fill' | 'aligned'>(false);
 
-/** Yan yana dizideki parça daralabilir ve yazısı alt satıra iner. Native'de bu kendiliğinden olmaz. */
+/**
+ * Dizideki parça daralabilir ve yazısı alt satıra iner. Native'de bu kendiliğinden olmaz. Parçanın kendi genişlik sınırı
+ * varsa bundan sonra yazılır.
+ */
 export function useRowItem(): ViewStyle | undefined {
   const row = use(RowContext);
-  return row === 'cell' ? cellItem : row === 'fill' ? fillItem : row ? rowItem : undefined;
+  return row === 'cell' ? cellItem : row === 'fill' ? fillItem : row === 'aligned' ? alignedItem : row ? rowItem : undefined;
 }
+
+/**
+ * Genişliği yazısı kadar olan parça: web'deki `inline-size: fit-content`. Yoga bu değeri okur ama uygulamaz;
+ * alt alta dizide parçayı iki kenara gerer. Hizayı kap vermiyorsa parça başta durur.
+ */
+export function useFitItem(): ViewStyle | undefined {
+  const row = use(RowContext);
+  return row === false ? startItem : row === 'fill' ? fillItem : row === 'aligned' ? undefined : rowItem;
+}
+const startItem: ViewStyle = { alignSelf: 'flex-start' };
+
+/**
+ * Genişliği içindekinden gelmeyen parça: yazılan kutu, kaydırıcı. Web'de tarayıcı ona bir boy verir, burada verilmez.
+ * Hizalı dizide kabı doldurur, yan yana dizide kalan yeri alır.
+ */
+export function useWideItem(): ViewStyle | undefined {
+  const row = use(RowContext);
+  const item = useRowItem();
+  return row === 'aligned' ? wideItem : row === true ? restOfRow : item;
+}
+const wideItem: ViewStyle = { alignSelf: 'stretch' };
+
+/**
+ * En çok `most` kadar geniş, dar kapta kabı kadar. `width: '100%'` ile sayı olan `maxWidth` alt alta dizide birlikte yazılmaz:
+ * kabın eni içindekinden geliyorsa Yoga parçayı kaba göre değil o sayıya göre ölçer ve parça ekrandan taşar.
+ */
+export function useUpTo(most: number): ViewStyle {
+  const row = use(RowContext);
+  const item = useRowItem();
+  // Satırda ve ızgara gözünde pay kaptan gelir, sayı orada tavandır.
+  return row === false || row === 'aligned' ? { width: most, maxWidth: '100%' } : { ...item, width: '100%', maxWidth: most };
+}
+
+/**
+ * Satırda kalan yeri alan yazı: web'deki `flex: 1`. Burada tabanı 0 olamaz: Yoga yazıyı satırın genişliğine saymaz,
+ * yazısı kadar duran kapta ona yer kalmaz ve harfler alt alta iner.
+ */
+export const restOfRow: ViewStyle = { flexGrow: 1, flexShrink: 1, minWidth: 0 };
+
 const rowItem: ViewStyle = { flexShrink: 1, minWidth: 0 };
+// Yoga hizalı dizideki satırı ancak bu sınır varsa daraltır; olmasa uzun yazı kaptan taşar.
+const alignedItem: ViewStyle = { maxWidth: '100%' };
 const cellItem: ViewStyle = { flex: 1, minWidth: 0 };
 const fillItem: ViewStyle = { flexGrow: 1, flexShrink: 1 };
 

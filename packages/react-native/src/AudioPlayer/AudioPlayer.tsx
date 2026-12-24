@@ -10,7 +10,7 @@ import { Surface } from '../Surface/Surface.tsx';
 import { useTofy, useTokens } from '../TofyProvider/context.ts';
 import { useAnnounceChange } from '../internal/announce.ts';
 import { missingAudio } from '../internal/audio.ts';
-import { useRowItem } from '../internal/container.tsx';
+import { useUpTo } from '../internal/container.tsx';
 import { InkContext } from '../internal/ink.ts';
 import { animate, fade, fadeOut, rise, transition } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
@@ -29,7 +29,7 @@ export function AudioPlayer({ title, source, transcript, speeds = audioRates, on
   const messages = useMessages(AudioPlayerTexts);
   const t = useTokens();
   const token = t.audioPlayer;
-  const rowItem = useRowItem();
+  const upTo = useUpTo(token.maxWidth[size]);
   const { createAudio = missingAudio } = useTofy();
   const player = useAudioPlayer({ source, createAudio, onPhaseChange: (phase) => phase === 'ended' && onEnd?.() });
   const { phase, position, duration, rate } = player;
@@ -39,7 +39,7 @@ export function AudioPlayer({ title, source, transcript, speeds = audioRates, on
   const sayState = useAnnounceChange(phase === 'error' ? messages.error : late ? messages.loading : '');
   const sayRate = useAnnounceChange(messages.rate(rate));
   return (
-    <View ref={ref} testID={testID} role="group" aria-label={title} style={[styles.root, { maxWidth: token.maxWidth[size] }, rowItem, style]}>
+    <View ref={ref} testID={testID} role="group" aria-label={title} style={[upTo, style]}>
       <Surface tone="paper" paw="top-right" rounded padding={size}>
         <View style={{ gap: token.gap }}>
           <Heading level={3} size={size === 'lg' ? 'title' : 'card'}>
@@ -107,7 +107,6 @@ function Chip({ children, ...press }: Pick<PressBoxProps, 'aria-label' | 'aria-e
 }
 
 const styles = StyleSheet.create({
-  root: { width: '100%' },
   controls: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center' },
   message: { textAlign: 'center' },
   extras: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between' },

@@ -1,5 +1,6 @@
 import { userEvent } from '@testing-library/react-native';
-import { Linking, StyleSheet } from 'react-native';
+import { getTokens } from '@tofygo/tokens/native';
+import { Dimensions, Linking, StyleSheet } from 'react-native';
 import { render } from '../../test/render.tsx';
 import { Text } from '../Text/Text.tsx';
 import { Link } from './Link.tsx';
@@ -78,6 +79,20 @@ describe('Link', () => {
     expect(getByText('privacy notice')).toBeOnTheScreen();
     expect(queryByRole('link')).toBeNull();
     expect(warn).toHaveBeenCalledTimes(1);
+  });
+
+  it('iOS’ta cümlenin içindeki okun altı, taban çizgisinden belirtilen kadar iner', async () => {
+    const { getByRole } = await render(
+      <Text>
+        Read the <Link href="https://example.com/privacy">privacy notice</Link>.
+      </Text>,
+      adult,
+    );
+    const arrow = getByRole('link').children.find((child) => typeof child !== 'string')!;
+    const { transform } = StyleSheet.flatten(arrow.props.style as object) as { transform: [{ translateY: number }] };
+    // 18/27 yazıda taban çizgisi satırın dibinden 7,49 punto yukarıdadır; iOS oku dibin 2,76 punto üstüne koyar.
+    const placed = 7.49 * Dimensions.get('window').fontScale - 2.76;
+    expect(placed + transform[0].translateY).toBeCloseTo(getTokens({ audience: 'adult' }).link.iconDrop, 1);
   });
 
   it('tek başına duran bağlantı 48 px dokunma alanı alır', async () => {

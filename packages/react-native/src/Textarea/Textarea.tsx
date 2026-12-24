@@ -4,7 +4,7 @@ import { TextFieldTexts, useControllableState, useMessages, type TextareaProps a
 import { useTofy, useTokens } from '../TofyProvider/context.ts';
 import { useAnnounce } from '../internal/announce.ts';
 import { useDisabled } from '../internal/disabled.ts';
-import { bareInput, useFieldInput } from '../internal/field-input.ts';
+import { useFieldInput, useRoomyInput } from '../internal/field-input.ts';
 import { FieldBox, FieldShell, useFieldLabel } from '../internal/field.tsx';
 import type { NativeProps } from '../internal/native-props.ts';
 
@@ -20,6 +20,7 @@ export function Textarea({ value, defaultValue = '', onChange, onBlur, placehold
   const t = useTokens();
   const { fontScale } = useWindowDimensions();
   const input = useFieldInput({ ref, disabled, readOnly });
+  const roomyInput = useRoomyInput();
   const [text, setText] = useControllableState({ value, defaultValue, onChange });
   const left = maxLength === undefined ? undefined : messages.charactersLeft(Math.max(0, maxLength - text.length));
   const full = maxLength !== undefined && text.length >= maxLength;
@@ -46,7 +47,7 @@ export function Textarea({ value, defaultValue = '', onChange, onBlur, placehold
           autoComplete={audience === 'child' ? 'off' : undefined}
           maxLength={maxLength}
           accessibilityLanguage={lang}
-          style={[styles.input, t.textarea.type, { color: input.color, minHeight: rows(minRows), maxHeight: rows(Math.max(minRows, maxRows)), paddingVertical: space }]}
+          style={[roomyInput, styles.input, t.textarea.type, { color: input.color, minHeight: rows(minRows), maxHeight: rows(Math.max(minRows, maxRows)), paddingVertical: space }]}
         />
       </FieldBox>
     </FieldShell>
@@ -55,7 +56,6 @@ export function Textarea({ value, defaultValue = '', onChange, onBlur, placehold
 
 const styles = StyleSheet.create({
   input: {
-    ...bareInput,
     textAlignVertical: 'top',
     // iOS ve Android kutuyu yazıyla kendisi uzatır. Tarayıcıdaki önizleme bunu ancak söylenince yapar.
     ...(Platform.OS === 'web' && ({ fieldSizing: 'content' } as TextStyle)),

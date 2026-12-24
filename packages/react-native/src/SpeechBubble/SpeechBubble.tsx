@@ -2,7 +2,7 @@ import { StyleSheet, Text } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { SpeechBubbleTexts, useMessages, type SpeechBubbleProps as CoreSpeechBubbleProps } from '@tofygo/core';
 import { useTokens } from '../TofyProvider/context.ts';
-import { useRowItem } from '../internal/container.tsx';
+import { useFitItem } from '../internal/container.tsx';
 import { animate, fade, rise, type Keyframes } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { fromTokens } from '../internal/styles.ts';
@@ -16,7 +16,7 @@ const enter = fromTokens((t) => ({ start: across(-t.offset.enter), end: across(t
 export function SpeechBubble({ children, side = 'start', lang, size = 'md', testID, style, ref }: SpeechBubbleProps) {
   const messages = useMessages(SpeechBubbleTexts);
   const t = useTokens();
-  const rowItem = useRowItem();
+  const fitItem = useFitItem();
   const token = t.speechBubble;
   return (
     <Animated.View
@@ -28,7 +28,7 @@ export function SpeechBubble({ children, side = 'start', lang, size = 'md', test
       style={[
         styles.box,
         { maxWidth: token.width[size], paddingVertical: token.padding[size], paddingHorizontal: token.paddingInline[size], borderRadius: token.radius, backgroundColor: token.fill },
-        rowItem,
+        fitItem,
         style,
         animate([enter(t)[side], t.motion.appear], [fade, t.motion.fade]),
       ]}
@@ -38,4 +38,4 @@ export function SpeechBubble({ children, side = 'start', lang, size = 'md', test
   );
 }
 
-const styles = StyleSheet.create({ box: { width: 'fit-content', borderCurve: 'continuous' } });
+const styles = StyleSheet.create({ box: { borderCurve: 'continuous' } });

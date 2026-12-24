@@ -25,7 +25,7 @@ const originOf = (index: number) => {
 };
 
 export interface PawGlyphProps {
-  /** Pati genişliği. Yükseklik orandan gelir. */
+  /** Pati genişliği. Yükseklik orandan gelir. Kap darsa pati onunla küçülür. */
   size: number;
   empty: string;
   full: string;
@@ -44,26 +44,29 @@ export interface PawGlyphProps {
  */
 export function PawGlyph({ size, empty, full, toeStyle, fullStyle, padStyle, padFullStyle, children }: PawGlyphProps) {
   return (
-    <View style={{ width: size, height: size / pawRatio }} aria-hidden>
-      <Animated.View style={[StyleSheet.absoluteFill, padStyle]}>
-        <Svg width="100%" height="100%" viewBox={pawShape.viewBox}>
-          <Path d={pawShape.pad} fill={empty} />
-        </Svg>
-        <Animated.View style={[StyleSheet.absoluteFill, styles.hidden, padFullStyle]}>
+    <View style={[styles.room, { width: size }]} aria-hidden>
+      {/* Oran içeridedir: sınırlanan kutunun kendisinde Yoga yalnızca eni küçültür, boyu ilk enden hesaplar. */}
+      <View style={styles.box}>
+        <Animated.View style={[StyleSheet.absoluteFill, padStyle]}>
           <Svg width="100%" height="100%" viewBox={pawShape.viewBox}>
-            <Path d={pawShape.pad} fill={full} />
+            <Path d={pawShape.pad} fill={empty} />
           </Svg>
-        </Animated.View>
-      </Animated.View>
-      {pawShape.toes.map((_, index) => (
-        <Animated.View key={index} style={[StyleSheet.absoluteFill, { transformOrigin: originOf(index) }, toeStyle?.(index)]}>
-          <Toe index={index} fill={empty} />
-          <Animated.View style={[StyleSheet.absoluteFill, styles.hidden, fullStyle?.(index)]}>
-            <Toe index={index} fill={full} />
+          <Animated.View style={[StyleSheet.absoluteFill, styles.hidden, padFullStyle]}>
+            <Svg width="100%" height="100%" viewBox={pawShape.viewBox}>
+              <Path d={pawShape.pad} fill={full} />
+            </Svg>
           </Animated.View>
         </Animated.View>
-      ))}
-      {children}
+        {pawShape.toes.map((_, index) => (
+          <Animated.View key={index} style={[StyleSheet.absoluteFill, { transformOrigin: originOf(index) }, toeStyle?.(index)]}>
+            <Toe index={index} fill={empty} />
+            <Animated.View style={[StyleSheet.absoluteFill, styles.hidden, fullStyle?.(index)]}>
+              <Toe index={index} fill={full} />
+            </Animated.View>
+          </Animated.View>
+        ))}
+        {children}
+      </View>
     </View>
   );
 }
@@ -82,4 +85,8 @@ export function PawPrint({ size, color }: { size: number; color: string }) {
   );
 }
 
-const styles = StyleSheet.create({ hidden: { opacity: 0 } });
+const styles = StyleSheet.create({
+  room: { maxWidth: '100%' },
+  box: { width: '100%', aspectRatio: pawRatio },
+  hidden: { opacity: 0 },
+});

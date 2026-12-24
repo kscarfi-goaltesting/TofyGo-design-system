@@ -6,7 +6,7 @@ import { scheduleOnRN } from 'react-native-worklets';
 import { sliderJump, sliderNotches, sliderRatio, sliderValue, useSliderMoves, type SliderLimits, type SliderSize } from '@tofygo/core';
 import type { Motion } from '@tofygo/tokens/native';
 import { useEffects, useTokens } from '../TofyProvider/context.ts';
-import { useRowItem } from './container.tsx';
+import { useWideItem } from './container.tsx';
 import { transition } from './motion.ts';
 import type { NativeProps } from './native-props.ts';
 
@@ -37,7 +37,7 @@ export interface SliderBoxProps extends NativeProps {
 export function SliderBox({ label, names, values, onChange, onChangeEnd, limits, format, text, size, disabled, testID, style, ref }: SliderBoxProps) {
   const t = useTokens();
   const effects = useEffects();
-  const rowItem = useRowItem();
+  const wideItem = useWideItem();
   const token = t.slider;
   const thumb = token.thumb[size];
   const pair = values.length > 1;
@@ -141,7 +141,7 @@ export function SliderBox({ label, names, values, onChange, onChangeEnd, limits,
   const ink = disabled ? token.text.disabled : token.text.label;
   const jump = sliderJump(limits);
   return (
-    <View ref={ref} testID={testID} style={[rowItem, { gap: token.gap }, style]}>
+    <View ref={ref} testID={testID} style={[wideItem, { gap: token.gap }, style]}>
       {/* Tek topuzun adı ve değeri topuzda okunur; aralığın adı burada bir kez okunur. */}
       <View style={[styles.head, { columnGap: t.space.sm }]} aria-hidden={!pair}>
         <Text style={[token.label, styles.label, { color: ink }]}>{label}</Text>

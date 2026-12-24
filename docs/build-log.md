@@ -76,6 +76,56 @@ Taşma düzeltmelerinden önceki ve sonraki derlemenin 1008 görüntüsü piksel
 - **Tek başına duran Link kendi boyundaki kapta alt satıra iniyordu.** Yandan taşan 8 px'lik pay genişlikten düşülüyordu.
 - **Telefonda cihaz çerçevesi 8 px sağa kayıyordu.** Çerçeve ızgarayla ortalandı.
 
+## Telefonda denenirken
+
+Bileşenler GitHub'daki Android emülatöründe ve iPhone simülatöründe çizildi. Aşağıdakilerin hiçbiri web önizlemesinde görünmüyordu. Son üçü dışında hepsi `packages/react-native` içinde düzeldi.
+
+**iPhone'da her başlığın üstü kesikti.** "İstanbul" "Istanbul" görünüyordu, `i` harflerinin noktası yoktu. Baloo 2'nin kendi satırı yazı boyunun 1,6 katı, bizim başlık satırımız 1,1 ile 1,2 katı. Android ve tarayıcı aradaki farkı üstle alt arasında bölüyor, iPhone hepsini üstten kesiyor. Kural: başlık fontuyla yazılan yazı `useDisplayType()` alır.
+
+**iPhone'da dış bağlantının oku cümlenin altına sarkıyordu.** Yazının içine konan parçayı Android taban çizgisine, iPhone satırın dibine oturtuyor. Ok artık iPhone'da aradaki fark kadar yukarı alınıyor (`useSunkenBy()`).
+
+**Yazılar harf harf alt alta iniyordu.** Hizalı ya da yazısı kadar duran kapta `flex: 1` alan yazıya 0 genişlik kalıyor. Tarayıcı bunu kendisi toparlıyor, telefon toparlamıyor. Kural: yazı `flex: 1` değil `restOfRow` alır.
+
+**Yazısı kadar durması gereken parçalar iki kenara geriliyordu.** Telefon `fit-content` değerini okuyor ama uygulamıyor. Kural: çip, etiket, bağlantı gibi parça `useFitItem()` alır.
+
+**Uzun yazı ekranın sağından çıkıyordu.** Hizalı dizide sınır, ancak parçanın kendisinde yazılıysa işliyor. `useRowItem()` artık bunu da veriyor.
+
+**Kart, ortalanmış bir dizinin içindeki dizide ekrandan taşıyordu.** Telefon, `width: '100%'` ile sayı olan bir `maxWidth` yan yana gelince yüzdeyi kaba göre değil o sayıya göre ölçüyor. MatchPair'in kelimeleri hiç görünmüyordu. Kural: kendi sınırı olan parça `useUpTo(sınır)` alır.
+
+**Aynı yerde yazı alanları etiketleri kadar daralıyordu.** Tarayıcı girişe kendi enini veriyor, telefon vermiyor. Yazı alanı artık eni olan bir girişle başlıyor (`useRoomyInput()`).
+
+**Düzeltirken yenisi çıktı: çipler görünmez oldu.** Taşmayı önleyen sınırı dizinin kendisine de yazmıştım. Yatay kayan alanda sekiz çipin yazısı 0 piksele indi. Testler geçiyordu, görüntüye bakınca bulundu. Sınır artık yalnızca hizalı dizide.
+
+**Açılan hafıza taşı kendi gözünden taşıyordu.** Taşın iki yüzü üst üste durur; ikincisi `marginStart: '-100%'` ile kaydırılıyordu. Eni ile payı birbirini götürünce telefon "değişen bir şey yok" deyip yüzü ilk ölçüdeki eninde bırakıyor. Izgara kendi enini ölçüp daralınca açık taş yandakinin üstüne biniyordu; FlashCard da telefon yan çevrilince aynısını yapardı. Kural: üst üste binen parça kenar payıyla değil konumla (`start`) kaydırılır. Yerleşim denemem ağacı her seferinde baştan kurduğu için bunu göremiyordu, ekran görüntüsünde bulundu.
+
+**Sığmayan buton alt satıra inmiyordu.** Satırda hem büyüyen hem daralan tek bir parça varsa telefon satırı bölmüyor, o parçayı eziyor. Kural: sarılan satırda büyüyen yazı `flexShrink: 0` ve `maxWidth: '100%'` alır.
+
+**Panelin son satırı telefonun alt çubuğunda kalıyordu.** Ekranın içinden açılan Sheet, Dialog ve menü güvenli payı 0 okuyordu: `SafeAreaScreen` payı kendisi bırakıp içeriye sıfır bildiriyor, ama panel kendi penceresinde açılıyor. Kural: kendi penceresinde açılan parça payı `useWindowInsets()` ile okur.
+
+**Carousel Android'de hep ilk karttan açılıyordu.** Android, kaydırma komutunu kartlar ekrana konmadan çalıştırıyor ve komut boşa gidiyor. iPhone'da sıra tersi. Kural: kaydırma, içeriğin boyu gelince istenir (`onContentSizeChange` ya da `onLayout`).
+
+**Sığan menüde boydan boya gri çubuk vardı.** İçerik ile kutu arasındaki bir piksellik yuvarlama, Android'e "bu alan kayıyor" dedirtiyor. Kural: kaydırma çubuğu `useEdges` içindeki `scrolls` ile açılır.
+
+**Menünün oku yukarıda kalıyordu.** Native'de biten hareketin son karesi, stilde `animationFillMode: 'none'` yoksa üstte duruyor.
+
+**Dokunulan bir alanın adı yoktu.** ContextMenu'yü saran alan ekran okuyucuya adsız görünüyordu. Erişilebilirlik ağacının dökümü buldu.
+
+**Mor ekranda saat ve pil zor okunuyordu.** Durum çubuğunun rengini uygulama temaya göre seçer: açık temada koyu. `tone="passport"` verilen `SafeAreaScreen` ise açık temada da koyu zemin çizer; Android'de saatin kontrastı 2,8'e 1 kalıyordu, beyazla 5,1'e 1. Kendi temasını kuran zeminde çubuğun rengini artık ekran verir.
+
+**Combobox açılınca Android'de klavye gelmiyordu.** Arama kutusu odakta görünüyor, ama yazmak için ona bir daha dokunmak gerekiyordu. Android, açılan pencereye odağı bir an sonra verir ve o ana kadar istenen klavyeyi sessizce yok sayar. Kural: panelin içindeki yazı alanı odağı `useTypeOnOpen()` ile alır. Dokunma denemesi bunu geri tuşuyla denetler: klavye açıksa önce o kapanır, panel yerinde kalır.
+
+**Dar telefonda SegmentedControl’ün ikinci satırı altındakinin üstüne biniyordu.** 360 dp telefonda “Automatic” alt satıra iniyor, ama oluğun dışına çiziliyordu. Yoga satırı alt sınırlara göre böler, taşma var mı diye ise tabanların toplamına bakar. Tabanlar 0 olduğu için taşma görmüyor, her satırı bütün oluk kadar uzatıyordu. Emülatör 411 dp olduğu için turda hiçbir parça sarmadı; telefonun yerleşim motoru 360 dp’de çalıştırılınca bulundu. Kural: sarılan satırda parçanın tabanı kendi enidir.
+
+**Dar telefonda video, kartının sağından taşıyordu.** Görüntü alanında 16:9 oran ile en küçük boy aynı kutudaydı. Boy 192’nin altına düşünce telefon boyu 192’ye çıkarıp eni orandan yeniden hesaplıyor, 312’lik kartta görüntü 341 oluyordu. Tarayıcı ene dokunmuyor. Kural: oran ile en küçük boy ayrı kutulara yazılır.
+
+**En büyük pati dar kartta kabından genişti.** Web’de PawProgress kabına sığar, native’de eni ve boyu sayıydı: `xl` pati 360 dp telefonda kartın içinde 16 dp taşıyordu. Sınır dıştaki kutuya, oran içtekine yazıldı; ikisi aynı kutuda olunca telefon yalnızca eni küçültüyor.
+
+**Altı iPhone görüntüsü önceki hikâyeyi gösteriyordu.** Hata veren bir hikâyeden sonra simülatörün ekranı 10-15 saniye donmuş, tur bu sürede üç hikâye geçip eski ekranı "çizildi" saymıştı. İki parçada altı görüntü böyle geçti; sayılar değil, görüntülere tek tek bakmak buldu. Neden donduğu bulunamadı. Tur artık önceki hikâyeyle birebir aynı kareyi hemen kabul etmez, aynı kalanı özette adıyla yazar.
+
+**Android turunun bir parçasını baştan sona başka bir uygulamanın kutusu örtmüştü.** Emülatörün ana ekranı açılırken takılmış, Android "Pixel Launcher isn't responding" kutusunu bizim uygulamanın önüne koymuştu. 249 görüntü ve 41 erişilebilirlik ağacı böyle alındı, sayılar hepsine "çizildi" diyordu. `hide_error_dialogs` ayarı yeni kutuyu önlüyor, açık duranı kapatmıyor. Kutu artık iş başlarken kapatılır. Tur da her görüntüden sonra öndeki pencereye bakar: başkasınınsa kapatıp yeniden çeker, kapatamazsa hikâyeyi hatalı sayar. iPhone simülatörü öndeki pencereyi söylemez, orada görüntüye bakmak gerekir.
+
+**Hikâyelerdeki HTML ve `toSorted` telefonda çöküyor.** Telefonda `<div>` yok, JavaScript motoru Hermes de `toSorted()` bilmiyor. Kural: örnek kod `[...liste].sort()` kullanır, kap `@tofygo/ui` ile çizilir.
+
 ## Paketler ve kalite kapısı
 
 **"Derlendi" dedim, derlenmemişti.** İki Storybook'un yayın derlemesi hatayla durmuştu. Komut zincirinin sonunda başka bir komut vardı ve onun çıkış kodu 0'dı; ben onu okudum. Günlüğü açınca gördüm. Kural: çıkış kodu, sorulan komutun hemen ardından okunur. `scripts/build-site.ts` artık her derlemenin kodunu ayrı denetler.
