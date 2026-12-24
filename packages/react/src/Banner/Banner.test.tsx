@@ -47,7 +47,7 @@ describe('Banner', () => {
     await getByRole('button', { name: 'Close' }).click();
     expect(page.element().getBoundingClientRect().top).toBeLessThan(before);
     await expect.element(getByRole('region')).not.toBeInTheDocument();
-    expect(onClose).toHaveBeenCalledOnce();
+    await expect.poll(() => onClose.mock.calls.length).toBe(1);
     expect(onSound).toHaveBeenCalledWith('tap');
     expect(onHaptic).toHaveBeenCalledWith('tap');
   });
