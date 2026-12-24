@@ -403,20 +403,22 @@ export const drawings: Record<string, Drawing> = {
         const shades = tokens.filter((token) => token.id.startsWith(`ref.${id}.`));
         body += text(0, y + 22, name, { title: true, size: 24 }) + (narrow ? text(0, y + 48, use, { size: 16, fill: soft }) : text(width, y + 20, use, { fill: soft, anchor: 'end' }));
         const top = y + (narrow ? 60 : 36);
-        // Her kutuya adı ve değeri sığar; sığmayan aile iki sıraya bölünür.
+        // Her kutuya adı sığar; sığmayan aile iki sıraya bölünür.
         const perRow = shades.length > (narrow ? 6 : 8) ? Math.ceil(shades.length / 2) : shades.length;
         const rows = Math.ceil(shades.length / perRow);
+        // Boya kartı gibi: üstte renk, altında adı. Orta tonların üstünde ne beyaz ne koyu yazı okunur.
+        const coded = width / perRow > 90;
+        const step = 60 + (coded ? 58 : 34);
         const cells = shades.map((token, index) => {
           const hex = token.value as string;
-          const on = readableOn(hex);
           const row = Math.floor(index / perRow);
           const w = width / (row === rows - 1 ? shades.length - perRow * row : perRow);
           const x = (index % perRow) * w;
-          const at = top + row * 72;
-          return rect(x, at, w + 1, 72, hex) + text(x + 10, at + 28, token.id.split('.').at(-1)!, { bold: true, fill: on, size: narrow ? 15 : 17 }) + (w > 90 ? text(x + 10, at + 54, hex, { fill: on, size: 15 }) : '');
+          const at = top + row * step;
+          return rect(x, at, w + 1, 60, hex) + text(x + 10, at + 83, token.id.split('.').at(-1)!, { bold: true, size: narrow ? 15 : 17 }) + (coded ? text(x + 10, at + 106, hex, { fill: soft, size: 15 }) : '');
         });
-        body += clipped(0, top, width, rows * 72, 16, cells.join('')) + (id === 'morning' || id === 'night-train' ? hairline(0, top, width, rows * 72, 16) : '');
-        y = top + rows * 72 + 28;
+        body += clipped(0, top, width, rows * step, 16, rect(0, top, width, rows * step, color('surface.raised')) + cells.join('')) + hairline(0, top, width, rows * step, 16);
+        y = top + rows * step + 28;
       }
       return { height: y - 28, body };
     },
