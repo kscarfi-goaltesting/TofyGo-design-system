@@ -32,6 +32,8 @@ export default {
     { topic: 'Uzun metin', text: 'Yazı alt satıra iner, kesilmez. İkon hep başlığın ilk satırının yanındadır.' },
     { topic: 'Sonradan gelen bilgi', text: '`live` verilir ve ekran okuyucu bilgiyi hemen söyler. Sayfayla birlikte gelende gerekmez.' },
     { topic: 'Kapatma', text: 'Kapatma butonu yoktur. Durum düzelince uygulama kutuyu kaldırır.' },
+    { topic: 'Boş hâl', text: 'Yoktur: söylenecek durum yoksa kutu çizilmez, yeri de ayrılmaz.' },
+    { topic: 'Hata hâli', text: 'Hatayı anlatmanın yolu budur: `not-yet` ya da `critical` tonu, bir cümle ve bir iş.' },
   ],
   motion: { moments: [] },
   writing: {
