@@ -1,5 +1,6 @@
+import { useState } from 'react';
 import { BookmarkIcon } from '@tofygo/icons';
-import { Button, Stack, Toast, ToastProvider, useToast } from '@tofygo/ui';
+import { Button, Dialog, Stack, Toast, ToastProvider, useToast } from '@tofygo/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const meta = {
@@ -41,6 +42,34 @@ export const Live: Story = {
       <Try />
     </ToastProvider>
   ),
+};
+
+function TryInDialog() {
+  const toast = useToast();
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Button variant="secondary" onPress={() => setOpen(true)}>
+        Share the report
+      </Button>
+      <Dialog
+        open={open}
+        onOpenChange={setOpen}
+        title="Share the report"
+        description="Send this link to the family."
+        actions={<Button onPress={() => toast.show({ title: 'Link copied', tone: 'correct' })}>Copy the link</Button>}
+      />
+    </>
+  );
+}
+/** Pencere açıkken gelen haber pencerenin üstünde görünür. */
+export const OverDialog: Story = {
+  render: () => (
+    <ToastProvider>
+      <TryInDialog />
+    </ToastProvider>
+  ),
+  parameters: { audience: 'adult' },
 };
 
 /** Dört ton, açıklamalı ve eylemli. */

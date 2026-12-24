@@ -1,19 +1,23 @@
-import { createContext, use, useEffect, useMemo, useRef, useState } from 'react';
+import { createContext, use, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { GestureDetector, GestureHandlerRootView, usePanGesture } from 'react-native-gesture-handler';
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
-import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 import { scheduleOnRN } from 'react-native-worklets';
-import { createToastQueue, timing, usePresence, useToastQueue, type ToastActions, type ToastContent, type ToastProps as CoreToastProps, type ToastProviderProps, type ToastQueue } from '@tofygo/core';
+import { createToastQueue, timing, usePresence, useToastQueue, type ToastActions, type ToastContent, type ToastEntry, type ToastProps as CoreToastProps, type ToastProviderProps, type ToastQueue } from '@tofygo/core';
 import { Button } from '../Button/Button.tsx';
-import { useEffects, useReducedMotion, useTokens } from '../TofyProvider/context.ts';
+import { TokensContext, useEffects, useReducedMotion, useTokens } from '../TofyProvider/context.ts';
 import { announce } from '../internal/announce.ts';
-import { ContainerProvider, useFitItem } from '../internal/container.tsx';
+import { ContainerProvider, RowContext, useFitItem } from '../internal/container.tsx';
+import { DisabledContext } from '../internal/disabled.ts';
+import { InkContext } from '../internal/ink.ts';
 import { useInterrupt } from '../internal/interrupt.tsx';
 import { animate, fade, fadeOut, type Keyframes } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { Notice, useNoticeText } from '../internal/notice.tsx';
 import { useScreenReader } from '../internal/screen-reader.ts';
+import { useWindowInsets } from '../internal/screen.ts';
+import { pickStage, putLayer, ToastStageContext, type StageLayer, type ToastStage } from '../internal/toast-stage.ts';
+import { TriggerProvider } from '../internal/trigger.tsx';
 
 export type { ToastActions, ToastContent, ToastProviderProps } from '@tofygo/core';
 export interface ToastProps extends CoreToastProps, NativeProps {}
@@ -56,30 +60,99 @@ export function useToast(): ToastActions {
   return toast;
 }
 
-/** Haberlerin çizildiği yer. Uygulamanın kökünde, TofyProvider'ın içinde bir kez durur. */
+/**
+ * Haberlerin sahibi. Uygulamanın kökünde, TofyProvider'ın içinde bir kez durur.
+ * Haberi kök çizer; açık bir katman varsa o katman kendi penceresinde çizer. Süre, ses ve okuyucuya söylenen cümle burada
+ * kaldığı için haber yer değiştirince hiçbiri baştan başlamaz.
+ */
 export function ToastProvider({ children, queue: given }: ToastProviderProps) {
   const [own] = useState(() => createToastQueue<ToastContent>());
   const queue = given ?? own;
   const actions = useMemo<ToastActions>(() => ({ show: queue.show, dismiss: queue.dismiss }), [queue]);
+  const { held, closing } = useHeldToast(queue);
+
+  // Görünmüş haber. Yalnızca katman değişince sorulur: haber yeni pencerede yerinde mi duracak, baştan mı gelecek?
+  const drawn = useRef<string | null>(null);
+  const [seen, setSeen] = useState<string | null>(null);
+  const [layers, setLayers] = useState<readonly StageLayer[]>([]);
+  const [place, setPlace] = useState<string | null>(null);
+  const isSeen = held !== null && seen === held.id;
+  const next = pickStage(layers, place, isSeen);
+  if (next !== place) setPlace(next);
+  const change = useCallback((edit: (known: readonly StageLayer[]) => readonly StageLayer[]) => {
+    setLayers(edit);
+    setSeen(drawn.current);
+  }, []);
+  const setLayer = useCallback((layer: StageLayer) => change((known) => putLayer(known, layer)), [change]);
+  const dropLayer = useCallback((id: string) => change((known) => known.filter((layer) => layer.id !== id)), [change]);
+
+  const tokens = useTokens();
+  const stage = useMemo<ToastStage>(() => {
+    const region = held && (
+      <OwnScope tokens={tokens}>
+        <ToastSpot key={held.id} content={held.content} arrives={!isSeen} closing={closing} queue={queue} />
+      </OwnScope>
+    );
+    return { place, region, setLayer, dropLayer };
+  }, [held, isSeen, closing, queue, tokens, place, setLayer, dropLayer]);
   return (
     <ToastContext value={actions}>
-      {children}
-      <ToastRegion queue={queue} />
+      <ToastStageContext value={stage}>{children}</ToastStageContext>
+      {held && <ToastVoice key={held.id} content={held.content} queue={queue} onDrawn={() => (drawn.current = held.id)} />}
+      {place === null && stage.region}
     </ToastContext>
   );
 }
 
-/** Ekrandaki tek haber. Üstten gelir: ana buton her zaman alttadır, haber onu örtmez. */
-function ToastRegion({ queue }: { queue: ToastQueue<ToastContent> }) {
+/** Ekrandaki tek haber. Sıradaki, önceki gittikten sonra gelir. */
+function useHeldToast(queue: ToastQueue<ToastContent>): { held: ToastEntry<ToastContent> | null; closing: boolean } {
   const { current } = useToastQueue(queue);
   const reduced = useReducedMotion();
-  // Sıradaki haber, önceki gittikten sonra gelir.
   const [held, setHeld] = useState(current);
   const isOpen = current !== null && current.id === held?.id;
   const { phase, isMounted, finish } = usePresence(isOpen, reduced ? timing.reduced : timing.close);
   if (held !== current && (isOpen || !isMounted)) setHeld(current);
   useInterrupt(phase === 'closing', finish);
-  return held && <ToastSpot key={held.id} content={held.content} closing={phase === 'closing'} queue={queue} />;
+  return { held, closing: phase === 'closing' };
+}
+
+/** Haber hangi pencerede çizilirse çizilsin kökteki görünüşünü korur: çevresindeki satır, mürekkep ve kapalı hâl ona geçmez. */
+function OwnScope({ tokens, children }: { tokens: ReturnType<typeof useTokens>; children: ReactNode }) {
+  return (
+    <TokensContext value={tokens}>
+      <InkContext value={null}>
+        <RowContext value={false}>
+          <DisabledContext value={false}>
+            <TriggerProvider value={null}>{children}</TriggerProvider>
+          </DisabledContext>
+        </RowContext>
+      </InkContext>
+    </TokensContext>
+  );
+}
+
+/** Haberin sesi, okuyucuya söylenen cümlesi ve süresini durduran hâli. Haber pencere değiştirse de bir kez kurulur. */
+function ToastVoice({ content, queue, onDrawn }: { content: ToastContent; queue: ToastQueue<ToastContent>; onDrawn: () => void }) {
+  const effects = useEffects();
+  const said = useNoticeText(content.tone ?? 'neutral', content.title, content.description);
+  const start = useRef({ sound: effects.sound, drawn: onDrawn });
+  useEffect(() => {
+    start.current.sound('notification');
+    // Bir kare çizilince görünmüş sayılır. Aynı anda kapanan pencerede başlayan haber hareketini yeni yerinde oynar.
+    const frame = requestAnimationFrame(() => start.current.drawn());
+    return () => cancelAnimationFrame(frame);
+  }, []);
+  useEffect(() => announce(said), [said]);
+
+  // Ekran okuyucuyla butona ulaşmak zaman alır: içinde iş olan haber kendiliğinden kapanmaz.
+  const reader = useScreenReader();
+  const waits = reader && Boolean(content.action);
+  useEffect(() => {
+    if (!waits) return;
+    queue.pause('focus');
+    return () => queue.resume('focus');
+  }, [waits, queue]);
+  return null;
 }
 
 const arrive: Keyframes = { from: { transform: [{ translateY: '-100%' }] }, to: { transform: [{ translateY: '0%' }] } };
@@ -87,24 +160,15 @@ const leave: Keyframes = { from: { transform: [{ translateY: '0%' }] }, to: { tr
 /** Bu hızdan (px/sn) çabuk itilen haber, yol kısa da olsa gider. */
 const FLICK = 500;
 
-function ToastSpot({ content, closing, queue }: { content: ToastContent; closing: boolean; queue: ToastQueue<ToastContent> }) {
+/** Haberin ekrandaki yeri. Üstten gelir: ana buton her zaman alttadır, haber onu örtmez. */
+function ToastSpot({ content, arrives, closing, queue }: { content: ToastContent; arrives: boolean; closing: boolean; queue: ToastQueue<ToastContent> }) {
   const t = useTokens();
-  const effects = useEffects();
-  const insets = use(SafeAreaInsetsContext);
-  const said = useNoticeText(content.tone ?? 'neutral', content.title, content.description);
-  const sound = useRef(effects.sound);
-  useEffect(() => sound.current('notification'), []);
-  useEffect(() => announce(said), [said]);
-
-  // Ekran okuyucuyla butona ulaşmak zaman alır: içinde iş olan haber kendiliğinden kapanmaz.
+  const insets = useWindowInsets();
   const { action } = content;
-  const reader = useScreenReader();
-  const waits = reader && Boolean(action);
-  useEffect(() => {
-    if (!waits) return;
-    queue.pause('focus');
-    return () => queue.resume('focus');
-  }, [waits, queue]);
+  // Görünmüş haber yeni pencerede yerinde durur, ikinci kez gelmez.
+  const [moves] = useState(arrives);
+  // Parmak üstündeyken pencere değişirse bırakıldığı haberi buraya gelmez.
+  useEffect(() => () => queue.resume('touch'), [queue]);
 
   const close = () => queue.dismiss();
   const offset = useSharedValue(0);
@@ -131,13 +195,14 @@ function ToastSpot({ content, closing, queue }: { content: ToastContent; closing
       <ContainerProvider style={[styles.lane, { paddingTop: Math.max(t.toast.margin, insets?.top ?? 0), paddingHorizontal: t.toast.margin }]}>
         <GestureDetector gesture={pan}>
           <Animated.View
+            onAccessibilityEscape={close}
             onTouchStart={() => queue.pause('touch')}
             onTouchEnd={() => queue.resume('touch')}
             onTouchCancel={() => queue.resume('touch')}
             onLayout={({ nativeEvent }) => height.set(nativeEvent.layout.height)}
             style={[styles.hold, follow]}
           >
-            <Animated.View style={[styles.hold, closing ? animate([leave, t.motion.close], [fadeOut, t.motion.fade]) : animate([arrive, t.motion.open], [fade, t.motion.fade])]}>
+            <Animated.View style={[styles.hold, closing ? animate([leave, t.motion.close], [fadeOut, t.motion.fade]) : moves && animate([arrive, t.motion.open], [fade, t.motion.fade])]}>
               <Toast
                 {...content}
                 onClose={close}

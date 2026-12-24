@@ -30,7 +30,7 @@ export default {
     { topic: 'İçinde iş varsa', text: 'Web’de kapatılana kadar durur. Native’de on saniye durur, ekran okuyucu açıkken o da kapanmaz.' },
     { topic: 'Sıra', text: 'Aynı anda tek haber görünür, öbürleri sırada bekler. Aynı kimlikle verilen haber yerinde yenilenir.' },
     { topic: 'Kapatma', text: 'Kapat butonu, Esc ya da yukarı itmek kapatır.' },
-    { topic: 'Pencere açıkken', text: 'Native’de haber açık pencerenin arkasında kalır. Önce pencere kapatılır, sonra haber verilir.' },
+    { topic: 'Pencere açıkken', text: 'Haber en üstteki pencerenin üstünde görünür. Pencere kapanınca süresi baştan başlamadan sayfada kalır.' },
     { topic: 'React dışından', text: '`createToastQueue()` ile açılan sıra `queue` olarak verilir; haber bir servis dosyasından da gösterilir.' },
     { topic: 'Dar kap', text: 'Ekranın iki kenarından içeride durur, iş butonu yazının altına iner.' },
     { topic: 'Uzun metin', text: 'Başlık ve açıklama alt satıra iner, kesilmez. Uzun haber için `Alert` daha uygundur.' },
@@ -59,7 +59,7 @@ export default {
       { keys: 'Esc', does: 'Haberi kapatır, odak geldiği yere döner.' },
     ],
     says: ['Done: Report saved', 'Messages, region'],
-    notes: ['Haber gelince okunur, odak yerinden oynamaz.', 'İçinde iş olan habere klavyeyle ya da okuyucuyla ulaşmak zaman ister. Bu yüzden web’de kendiliğinden kapanmaz.'],
+    notes: ['Haber gelince okunur, odak yerinden oynamaz.', 'iOS’ta iki parmakla Z çizmek haberi kapatır.', 'İçinde iş olan habere klavyeyle ya da okuyucuyla ulaşmak zaman ister. Bu yüzden web’de kendiliğinden kapanmaz.'],
   },
   related: ['Alert', 'Banner', 'Dialog', 'FeedbackBar'],
 } satisfies ComponentDoc;

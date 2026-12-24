@@ -1,5 +1,5 @@
 import { Children, isValidElement, type ReactNode } from 'react';
-import { StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { AlertTexts, commonTexts, useMessages, type MessageTone } from '@tofygo/core';
 import { CheckCircleIcon, CloseIcon, InfoIcon, NotYetIcon, WarningIcon, type IconData } from '@tofygo/icons';
 import { overrideColors, type Tokens } from '@tofygo/tokens/native';
@@ -10,6 +10,7 @@ import { restOfRow, useAtLeast } from './container.tsx';
 import { InkContext } from './ink.ts';
 import { BesideLine } from './line-box.tsx';
 import { fromTokens } from './styles.ts';
+import { useTextScale } from './text-scale.ts';
 
 export type NoticeTone = MessageTone | 'neutral';
 
@@ -38,12 +39,12 @@ export function Notice({ tone, icon = icons[tone], title, children, action, onCl
   const common = useMessages(commonTexts);
   const t = useTokens();
   const wide = useAtLeast('md');
-  const { fontScale } = useWindowDimensions();
   const token = t.notice;
+  const grown = useTextScale(token.type.title.lineHeight);
   const key = tone === 'not-yet' ? 'notYet' : tone;
   const ink = t.text.default;
   // İkon başlığın ilk satırıyla ortalanır. Satırdan uzunsa taşan yarısının payı üsttedir; yazı büyüyünce pay sıfıra iner.
-  const lead = Math.max(0, (token.iconSize - token.type.title.lineHeight * fontScale) / 2);
+  const lead = Math.max(0, (token.iconSize - token.type.title.lineHeight * grown) / 2);
   const parts = Children.toArray(children);
   const grow = hug ? styles.hug : styles.grow;
   const inline = parts.some((part) => typeof part === 'string' || typeof part === 'number');
