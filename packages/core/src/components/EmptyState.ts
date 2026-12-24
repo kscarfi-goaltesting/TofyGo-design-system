@@ -10,11 +10,14 @@ export type EmptyStateSize = (typeof emptyStateSizes)[number];
 export interface EmptyStateProps extends CommonProps {
   /** Bir cümle: "No stamps yet. Where first?" */
   title: string;
+  /** Başlığın yetmediği yerde ikinci bir cümle. */
   description?: string | undefined;
   /** Bir sonraki adım. Bir buton. */
   action?: ReactNode | undefined;
+  /** Boş damga yerinin içindeki ikon. Verilmezse pati izi. */
   icon?: IconData | undefined;
   /** Yalnızca çocuk ekranında: ikonun yerine Tofy. */
   tofy?: TofyMotion | undefined;
+  /** `lg` bütün ekran boşken. */
   size?: EmptyStateSize | undefined;
 }

@@ -1,0 +1,51 @@
+import { StyleSheet, View } from 'react-native';
+import { warnOnce, type EmptyStateProps as CoreEmptyStateProps } from '@tofygo/core';
+import { PawIcon } from '@tofygo/icons';
+import { Heading } from '../Heading/Heading.tsx';
+import { Icon } from '../Icon/Icon.tsx';
+import { Text } from '../Text/Text.tsx';
+import { TofyStage } from '../TofyStage/TofyStage.tsx';
+import { useTofy, useTokens } from '../TofyProvider/context.ts';
+import { useRowItem } from '../internal/container.tsx';
+import type { NativeProps } from '../internal/native-props.ts';
+
+export interface EmptyStateProps extends CoreEmptyStateProps, NativeProps {}
+
+export function EmptyState({ title, description, action, icon = PawIcon, tofy, size = 'md', testID, style, ref }: EmptyStateProps) {
+  const t = useTokens();
+  const { audience } = useTofy();
+  const rowItem = useRowItem();
+  const sizes = t.emptyState;
+  const side = sizes.place[size];
+  if (tofy && audience === 'adult') warnOnce('empty-state:tofy', `Yetişkin ekranında Tofy durmaz, yerine ikon çizildi: "${title}".`);
+  return (
+    <View ref={ref} testID={testID} style={[styles.box, { gap: sizes.gap, paddingVertical: sizes.padding[size] }, rowItem, style]}>
+      {tofy && audience === 'child' ? (
+        <TofyStage motion={tofy} size={size} alt="" />
+      ) : (
+        // Boş damga yeri: kesik çizgi "burası dolacak" der. Çocuk ekranında elle basılacakmış gibi eğik durur.
+        <View
+          style={[
+            styles.place,
+            { width: side, height: side, borderRadius: sizes.radius[size], borderWidth: t.lineWidth.control, borderColor: sizes.border, transform: [{ rotate: `${-t.tilt.mark}deg` }] },
+          ]}
+        >
+          <Icon icon={icon} size={size} tone="primary" />
+        </View>
+      )}
+      <View style={[styles.text, { gap: sizes.textGap, maxWidth: t.size.content.narrow }]}>
+        <Heading level={2} size={size === 'lg' ? 'title' : 'card'} align="center">
+          {title}
+        </Heading>
+        {description !== undefined && <Text align="center">{description}</Text>}
+      </View>
+      {action}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  box: { alignItems: 'center' },
+  place: { alignItems: 'center', justifyContent: 'center', borderStyle: 'dashed', borderCurve: 'continuous' },
+  text: { alignItems: 'center' },
+});
