@@ -1,0 +1,41 @@
+import { searchFieldSizes } from '@tofygo/core';
+import { SearchField, Stack } from '@tofygo/ui';
+import type { Meta, StoryObj } from '../../story.ts';
+
+const meta = {
+  id: 'search-field',
+  title: 'Bileşenler/Form/SearchField',
+  component: SearchField,
+  args: { label: 'Search words', placeholder: 'Type a word' },
+} satisfies Meta<typeof SearchField>;
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Default: Story = {};
+export const Filled: Story = { args: { defaultValue: 'bridge', resultCount: 2 } };
+/** Büyüteç, bir saniyeden uzun aramada yerini patiye bırakır. */
+export const Loading: Story = { args: { defaultValue: 'bridge', loading: true } };
+export const Empty: Story = { args: { defaultValue: 'brdige', resultCount: 0 } };
+export const OwnEmptyMessage: Story = {
+  args: { label: 'Search students', placeholder: undefined, defaultValue: 'Denyz', resultCount: 0, emptyMessage: 'No match. Try the first three letters.' },
+  parameters: { audience: 'adult' },
+};
+export const HiddenLabel: Story = { args: { hideLabel: true } };
+export const Disabled: Story = { args: { disabled: true, defaultValue: 'bridge' } };
+
+/** Boylar ve durumlar. */
+export const Overview: Story = {
+  render: () => (
+    <Stack gap="md">
+      {searchFieldSizes.map((size) => (
+        <SearchField key={size} size={size} label={`Size ${size}`} defaultValue="bridge" />
+      ))}
+      <SearchField label="Nothing typed yet" placeholder="Type a word" />
+      <SearchField label="Hidden label" hideLabel placeholder="Type a word" />
+      <SearchField label="Searching" defaultValue="bridge" loading />
+      <SearchField label="No match" defaultValue="brdige" resultCount={0} />
+      <SearchField label="Disabled" disabled defaultValue="bridge" />
+      <SearchField label="Disabled, nothing typed" disabled placeholder="Type a word" />
+    </Stack>
+  ),
+};
