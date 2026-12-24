@@ -1,0 +1,39 @@
+import { act, fireEvent, userEvent, waitFor } from '@testing-library/react-native';
+import { State } from 'react-native-gesture-handler';
+import { fireGestureHandler, getByGestureTestId } from 'react-native-gesture-handler/jest-utils';
+import { render } from '../../test/render.tsx';
+import { Button } from '../Button/Button.tsx';
+import { Text } from '../Text/Text.tsx';
+import { Sheet } from './Sheet.tsx';
+
+const user = userEvent.setup();
+const hidden = { includeHiddenElements: true };
+const words = (onOpenChange: (open: boolean) => void) => (
+  <Sheet open onOpenChange={onOpenChange} title="New words" size="md" testID="words" actions={<Button>Start</Button>}>
+    <Text>suitcase, ticket, map</Text>
+  </Sheet>
+);
+
+describe('Sheet', () => {
+  it('başlığını, içeriğini ve butonunu gösterir; en çok ekranın yarısıdır', async () => {
+    const onOpenChange = jest.fn();
+    const { getByRole, getByText, getByTestId } = await render(words(onOpenChange));
+    await waitFor(() => expect(getByRole('heading', { name: 'New words', ...hidden })).toBeTruthy());
+    expect(getByText('suitcase, ticket, map', hidden)).toBeTruthy();
+    expect(getByTestId('words', hidden)).toHaveStyle({ maxHeight: '50%' });
+    await user.press(getByRole('button', { name: 'Close', ...hidden }));
+    expect(onOpenChange).toHaveBeenCalledWith(false);
+  });
+
+  it('hızla aşağı atılınca kapanır, az çekilince açık kalır', async () => {
+    const onOpenChange = jest.fn();
+    const { getByTestId } = await render(words(onOpenChange));
+    await waitFor(() => expect(getByTestId('words', hidden)).toBeTruthy());
+    await fireEvent(getByTestId('words', hidden), 'layout', { nativeEvent: { layout: { width: 390, height: 300 } } });
+    const pull = (translationY: number, velocityY: number) => act(async () => fireGestureHandler(getByGestureTestId('overlay-drag'), [{ state: State.BEGAN }, { state: State.ACTIVE, translationY: 0 }, { translationY, velocityY }, { state: State.END, translationY, velocityY }]));
+    await pull(10, 40);
+    expect(onOpenChange).not.toHaveBeenCalled();
+    await pull(60, 900);
+    await waitFor(() => expect(onOpenChange).toHaveBeenCalledWith(false));
+  });
+});

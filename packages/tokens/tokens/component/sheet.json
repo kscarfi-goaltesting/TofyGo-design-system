@@ -1,0 +1,18 @@
+{
+  "$description": "Sheet: alttan açılan panel. Kabı overlay.json içindedir",
+  "sheet": {
+    "tallest": {
+      "$type": "number",
+      "$description": "En büyük yükseklik, ekranın oranı olarak",
+      "md": {
+        "$value": 0.5
+      },
+      "lg": {
+        "$value": "{overlay.tallest}"
+      },
+      "full": {
+        "$value": 1
+      }
+    }
+  }
+}
