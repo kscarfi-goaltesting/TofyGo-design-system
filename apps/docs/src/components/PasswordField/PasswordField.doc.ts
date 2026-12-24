@@ -26,6 +26,10 @@ export default {
     { topic: 'Göster', text: 'Alan açılınca yazı düz yazıya döner. Ekran okuyucu bunu bir cümleyle söyler.' },
     { topic: 'Kurallar', text: 'Doğruluğunu uygulama hesaplar ve `met` ile verir. Bileşen şifreyi hiçbir yere göndermez.' },
     { topic: 'Uyarı zamanı', text: '`onBlur` alandan çıkınca çalışır. Uyarıyı orada göster; yazarken çıkan uyarı kişiyi böler.' },
+    { topic: 'Dar kap', text: 'Kabının genişliğini doldurur. Göster butonu sonda kalır, kurallar alt alta iner.' },
+    { topic: 'Uzun metin', text: 'Şifre tek satırda kalır, yazdıkça kayar. Göster butonu hep görünür.' },
+    { topic: 'Boş hâl', text: 'Kurallar yazmadan önce de görünür, hiçbiri işaretli değildir.' },
+    { topic: 'Hata hâli', text: '`status="not-yet"` ile kenar, ikon ve `message` birlikte gelir. Yazılan silinmez.' },
   ],
   motion: { moments: [{ when: 'Kural sağlanınca', what: 'Boş yuvarlak solar, yeşil onay oturur.', tokens: ['motion.fade', 'motion.check'] }] },
   writing: {
