@@ -1,5 +1,7 @@
 .tg-stamp {
   position: relative;
+  /* İnen damga ve açılan mürekkep kutusundan taşar, ama sayfayı genişletmez. */
+  contain: layout;
   display: block;
   flex: none;
   inline-size: var(--_size);
