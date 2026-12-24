@@ -48,6 +48,9 @@
           "$ref": "./component/accordion.json"
         },
         {
+          "$ref": "./component/action-bar.json"
+        },
+        {
           "$ref": "./component/alert.json"
         },
         {
@@ -69,10 +72,22 @@
           "$ref": "./component/banner.json"
         },
         {
+          "$ref": "./component/breadcrumbs.json"
+        },
+        {
           "$ref": "./component/button.json"
         },
         {
+          "$ref": "./component/calendar.json"
+        },
+        {
           "$ref": "./component/card.json"
+        },
+        {
+          "$ref": "./component/carousel.json"
+        },
+        {
+          "$ref": "./component/celebration.json"
         },
         {
           "$ref": "./component/chip.json"
@@ -85,6 +100,9 @@
         },
         {
           "$ref": "./component/collapsible.json"
+        },
+        {
+          "$ref": "./component/date-picker.json"
         },
         {
           "$ref": "./component/description-list.json"
@@ -111,6 +129,9 @@
           "$ref": "./component/fieldset.json"
         },
         {
+          "$ref": "./component/file-upload.json"
+        },
+        {
           "$ref": "./component/flash-card.json"
         },
         {
@@ -126,6 +147,9 @@
           "$ref": "./component/hidden-object.json"
         },
         {
+          "$ref": "./component/hint-button.json"
+        },
+        {
           "$ref": "./component/image.json"
         },
         {
@@ -138,6 +162,12 @@
           "$ref": "./component/journey-map.json"
         },
         {
+          "$ref": "./component/keyboard-aware-form.json"
+        },
+        {
+          "$ref": "./component/learning-image.json"
+        },
+        {
           "$ref": "./component/letter-tile.json"
         },
         {
@@ -145,6 +175,9 @@
         },
         {
           "$ref": "./component/list-item.json"
+        },
+        {
+          "$ref": "./component/loading-paws.json"
         },
         {
           "$ref": "./component/logo.json"
@@ -159,6 +192,12 @@
           "$ref": "./component/menu.json"
         },
         {
+          "$ref": "./component/navigation-bar.json"
+        },
+        {
+          "$ref": "./component/navigation.json"
+        },
+        {
           "$ref": "./component/notice.json"
         },
         {
@@ -168,10 +207,22 @@
           "$ref": "./component/number-pad.json"
         },
         {
+          "$ref": "./component/option-list.json"
+        },
+        {
           "$ref": "./component/option.json"
         },
         {
           "$ref": "./component/overlay.json"
+        },
+        {
+          "$ref": "./component/page-header.json"
+        },
+        {
+          "$ref": "./component/pagination.json"
+        },
+        {
+          "$ref": "./component/parent-gate.json"
         },
         {
           "$ref": "./component/passport-page.json"
@@ -192,10 +243,31 @@
           "$ref": "./component/popover.json"
         },
         {
+          "$ref": "./component/process-frames.json"
+        },
+        {
           "$ref": "./component/progress-bar.json"
         },
         {
           "$ref": "./component/progress.json"
+        },
+        {
+          "$ref": "./component/pull-to-refresh.json"
+        },
+        {
+          "$ref": "./component/question-header.json"
+        },
+        {
+          "$ref": "./component/report-bars.json"
+        },
+        {
+          "$ref": "./component/report-card.json"
+        },
+        {
+          "$ref": "./component/safe-area-screen.json"
+        },
+        {
+          "$ref": "./component/screen-transition.json"
         },
         {
           "$ref": "./component/scroll-area.json"
@@ -205,6 +277,9 @@
         },
         {
           "$ref": "./component/sheet.json"
+        },
+        {
+          "$ref": "./component/side-navigation.json"
         },
         {
           "$ref": "./component/skeleton.json"
@@ -219,13 +294,22 @@
           "$ref": "./component/speak-button.json"
         },
         {
+          "$ref": "./component/speech-bubble.json"
+        },
+        {
           "$ref": "./component/spell-row.json"
         },
         {
           "$ref": "./component/spinner.json"
         },
         {
+          "$ref": "./component/split-view.json"
+        },
+        {
           "$ref": "./component/stamp.json"
+        },
+        {
+          "$ref": "./component/state-screen.json"
         },
         {
           "$ref": "./component/stepper.json"
@@ -234,10 +318,19 @@
           "$ref": "./component/surface.json"
         },
         {
+          "$ref": "./component/swipe-actions.json"
+        },
+        {
           "$ref": "./component/switch.json"
         },
         {
+          "$ref": "./component/table.json"
+        },
+        {
           "$ref": "./component/tabs.json"
+        },
+        {
+          "$ref": "./component/tag-input.json"
         },
         {
           "$ref": "./component/task-stars.json"
@@ -246,10 +339,19 @@
           "$ref": "./component/textarea.json"
         },
         {
+          "$ref": "./component/theme-switch.json"
+        },
+        {
+          "$ref": "./component/time-picker.json"
+        },
+        {
           "$ref": "./component/toast.json"
         },
         {
           "$ref": "./component/tofy-stage.json"
+        },
+        {
+          "$ref": "./component/toolbar.json"
         },
         {
           "$ref": "./component/tooltip.json"

@@ -194,9 +194,17 @@ async function work(browser: Browser, queue: StoryEntry[], problems: Problem[]) 
   page.on('console', (message) => {
     if (message.type() === 'error' && !message.text().includes('404')) problems.push({ story: current, rule: 'console', where: '', detail: message.text().slice(0, 300) });
   });
+  /** Storybook değişen dosyaları hazırlarken sayfa geç açılabilir ya da açılırken yenilenebilir. */
   const open = async (id: string) => {
-    await page.goto(`${base}/iframe.html?id=${encodeURIComponent(id)}&viewMode=story`, { waitUntil: 'load' });
-    await page.waitForFunction(() => document.querySelector('#storybook-root')?.childElementCount || document.body.classList.contains('sb-show-errordisplay'), null, { timeout: 60_000 });
+    for (let round = 1; ; round++) {
+      try {
+        await page.goto(`${base}/iframe.html?id=${encodeURIComponent(id)}&viewMode=story`, { waitUntil: 'load' });
+        await page.waitForFunction(() => document.querySelector('#storybook-root')?.childElementCount || document.body.classList.contains('sb-show-errordisplay'), null, { timeout: 60_000 });
+        return;
+      } catch (error) {
+        if (round === 3) throw error;
+      }
+    }
   };
   await open(first.id);
   const again = new Set<string>();
