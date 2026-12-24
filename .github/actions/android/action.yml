@@ -27,8 +27,9 @@ runs:
         ram-size: 4096M
         # Hareket kapatılırsa bileşenler azaltılmış harekete geçer; görülmesi istenen hareketli hâlidir.
         disable-animations: false
-        # Sistemin kendi "yanıt vermiyor" kutusu ekranı örtmesin.
+        # Başka bir uygulamanın "yanıt vermiyor" kutusu ekranı örtmesin. Android bu ayarı ancak telefonun görünümü değişince okur: gece kipi açılıp kapanır.
         script: |
           adb shell settings put global hide_error_dialogs 1
+          adb shell "cmd uimode night yes && cmd uimode night no"
           adb install "$RUNNER_TEMP/app-release.apk"
           ${{ inputs.script }}

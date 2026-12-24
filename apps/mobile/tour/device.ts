@@ -4,7 +4,7 @@ import { homedir, tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { decode, type Picture } from './picture.ts';
 
-const app = 'com.tofygo.designsystem';
+export const app = 'com.tofygo.designsystem';
 
 /** Açık olan emülatör ya da simülatör. */
 export interface Device {
@@ -15,6 +15,8 @@ export interface Device {
   /** Ekranın ham görüntüsü. */
   shot(): Buffer;
   read(shot: Buffer): Picture;
+  /** Uygulamanın önünde duran başka pencerenin adı, yoksa `null`. Başka bir uygulamanın "yanıt vermiyor" kutusuysa onu kapatır. */
+  cover(): string | null;
   /** Son çökmenin günlüğü. */
   crash(): string;
 }
@@ -39,6 +41,14 @@ const android: Device = {
   shot: () => adb('exec-out', 'screencap'),
   // İlk 16 bayt boy, en, renk düzeni ve renk uzayı; gerisi piksel.
   read: (shot) => ({ width: shot.readUInt32LE(0), height: shot.readUInt32LE(4), data: shot.subarray(16) }),
+  cover() {
+    // `mCurrentFocus=Window{8d1c0f7 u0 com.tofygo.designsystem/….MainActivity}`
+    const front = /mCurrentFocus=(?:Window\{\w+ u\d+ )?([^}\n]*)/.exec(shell('dumpsys window displays'))?.[1]?.trim() ?? 'pencere yok';
+    if (front.startsWith(app)) return null;
+    const owner = /^Application (?:Not Responding|Error): ([\w.]+)/.exec(front)?.[1];
+    if (owner && owner !== app) shell(`am force-stop ${owner}`);
+    return front;
+  },
   crash: () => shell('logcat -d -b crash -t 60') || shell("logcat -d -t 60 '*:E'"),
 };
 
@@ -55,6 +65,8 @@ const ios: Device = {
     return readFileSync(picture);
   },
   read: decode,
+  // Simülatör öndeki pencereyi söylemez.
+  cover: () => null,
   crash() {
     const names = existsSync(reports) ? readdirSync(reports).filter((name) => name.startsWith('TofyGo') && name.endsWith('.ips')) : [];
     const last = names.map((name) => join(reports, name)).sort((a, b) => statSync(b).mtimeMs - statSync(a).mtimeMs)[0];

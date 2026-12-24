@@ -60,7 +60,7 @@ const lines = [
   ...results.filter(({ result }) => result !== 'drawn').map(({ platform, id, theme, result, errors }) => `- ${platform} \`${id}\` ${theme}: ${result}${known[id] ? ' (bilinen)' : ''}. ${errors?.[0]?.split('\n')[0] ?? ''}`),
   ...results.filter(({ same }) => same).map(({ platform, id, theme }) => `- ${platform} \`${id}\` ${theme}: ekran önceki hikâyedekiyle aynı kaldı, gözle bak.`),
   ...broken.map(({ file, error }) => `- Açılmayan dosya ${file}: ${error.split('\n')[0]}`),
-  `\nAğacı alınan hikâye: ${Object.values(trees).filter(Boolean).length}, adsız dokunulan öğe: ${unnamed.length}.`,
+  `\nAğacı alınan hikâye: ${Object.values(trees).filter(Boolean).length}, adsız dokunulan öğe: ${unnamed.length}. Ağacı alınamayan: ${Object.keys(trees).filter((id) => !trees[id]).join(', ') || 'yok'}.`,
 ];
 console.log(lines.join('\n'));
 if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${lines.join('\n')}\n`);

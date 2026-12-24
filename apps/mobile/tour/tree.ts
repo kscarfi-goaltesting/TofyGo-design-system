@@ -1,4 +1,5 @@
 import { execFileSync } from 'node:child_process';
+import { app } from './device.ts';
 
 /** Ekran okuyucunun gördüğü bir öğe. Ad ya kendi etiketinden ya içindeki yazılardan gelir. */
 export interface Node {
@@ -10,12 +11,12 @@ export interface Node {
   bounds: string;
 }
 
-/** Açık ekranın ham ağacı. Hareketi hiç durmayan ekranda Android ağacı vermez, `null` döner. */
+/** Açık ekranın ham ağacı. Hareketi hiç durmayan ekranda Android ağacı vermez, önde başka bir pencere varsa ağaç onundur: ikisinde de `null` döner. */
 export function dumpTree(): string | null {
   try {
     const text = execFileSync('adb', ['exec-out', 'uiautomator', 'dump', '/dev/tty'], { timeout: 40_000 }).toString();
     const end = text.lastIndexOf('</hierarchy>');
-    return end < 0 ? null : text.slice(text.indexOf('<?xml'), end + '</hierarchy>'.length);
+    return end < 0 || !text.includes(`package="${app}"`) ? null : text.slice(text.indexOf('<?xml'), end + '</hierarchy>'.length);
   } catch {
     return null;
   }
@@ -53,7 +54,7 @@ export function touchable(xml: string): Node[] {
   const found: Node[] = [];
   const visit = (element: Element) => {
     const { attributes, children } = element;
-    if (attributes['clickable'] === 'true' && attributes['package'] === 'com.tofygo.designsystem') {
+    if (attributes['clickable'] === 'true' && attributes['package'] === app) {
       const label = attributes['content-desc'] ?? '';
       const text = attributes['text'] || wordsIn(element).join(' ');
       found.push({

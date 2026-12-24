@@ -6,6 +6,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { join } from 'node:path';
+import { setTimeout as wait } from 'node:timers/promises';
 import { parseArgs } from 'node:util';
 import { devices, type Platform } from './device.ts';
 import { known, type Result } from './known.ts';
@@ -77,6 +78,17 @@ function steady(old?: Buffer) {
   return { shot: last, moving: true };
 }
 
+/** Hikâyenin karesi. Önüne başka bir pencere geçtiyse kapatılır ve yeniden çekilir; kapanmıyorsa adı `cover` içinde döner. */
+async function look(old?: Buffer) {
+  for (let left = 3; ; left -= 1) {
+    const seen = steady(old);
+    const cover = device.cover();
+    if (!cover || !left) return { ...seen, cover };
+    console.log(`Uygulamanın önünde başka bir pencere var: ${cover}`);
+    await wait(2000);
+  }
+}
+
 device.prepare(o.port);
 const began = Date.now();
 let turn = await open();
@@ -104,7 +116,8 @@ for (const stop of stops) {
     const { density, offset, screen, height, top, bottom, ...ready } = turn.say as Ready;
     errors.push(...ready.errors);
     const px = (size: number) => Math.round(size * density);
-    const seen = steady(strips.length === 0 ? before : undefined);
+    const seen = await look(strips.length === 0 ? before : undefined);
+    if (seen.cover) errors.push(`Ekranı başka bir pencere örtüyor: ${seen.cover}`);
     if (strips.length === 0) same = before?.equals(seen.shot) ?? false;
     before = seen.shot;
     moving ||= seen.moving;
