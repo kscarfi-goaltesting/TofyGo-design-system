@@ -1,6 +1,5 @@
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
-import { isStamped, isWalked, JourneyMapTexts, journeyRoad, printsPerRoad, stampBox, stampOutline, tofySpot, useJourney, useMessages, type JourneyMapProps as CoreJourneyMapProps } from '@tofygo/core';
-import { ScrollArea } from '../ScrollArea/ScrollArea.tsx';
+import { useState, type CSSProperties, type ReactNode } from 'react';
+import { isStamped, isWalked, JourneyMapTexts, journeyRoad, printsPerRoad, roadColumn, stampBox, stampOutline, tofySpot, useJourney, useMessages, type JourneyMapProps as CoreJourneyMapProps, type Road } from '@tofygo/core';
 import { Stamp } from '../Stamp/Stamp.tsx';
 import { Surface } from '../Surface/Surface.tsx';
 import { TofyStage } from '../TofyStage/TofyStage.tsx';
@@ -14,16 +13,15 @@ import type { WebProps } from '../internal/web-props.ts';
 
 export interface JourneyMapProps extends CoreJourneyMapProps, WebProps<HTMLDivElement> {}
 
-type Place = { x: number; y: number };
+type Place = { x: number; y: number; turn?: number };
 
-/** Telefonda ve geniş kapta yolun biçimi başkadır. İkisi de yazılır, hangisinin geçerli olduğunu kabın genişliği seçer. */
-const spot = (tall: Place & { turn?: number }, wide: Place & { turn?: number }) =>
-  ({ '--_tall-x': tall.x, '--_tall-y': tall.y, '--_tall-turn': tall.turn ?? 0, '--_wide-x': wide.x, '--_wide-y': wide.y, '--_wide-turn': wide.turn ?? 0 }) as CSSProperties;
+/** Ölçüler yolun genişliğinin yüzdesidir, dikeyde de: harita daralınca yol bozulmadan küçülür. */
+const part = (road: Road, value: number) => Math.round((value / road.width) * 10000) / 100;
+const spotIn = (shape: 'tall' | 'wide', road: Road, { x, y, turn = 0 }: Place) => ({ [`--_${shape}-x`]: part(road, x), [`--_${shape}-y`]: part(road, y), [`--_${shape}-turn`]: turn });
 
 export function JourneyMap({ label, stops, current, reached, onPressStop, onArrive, testID, className, id, ref }: JourneyMapProps) {
   const messages = useMessages(JourneyMapTexts);
   const reduced = useReducedMotion();
-  const map = useRef<HTMLDivElement>(null);
   const [arrived, setArrived] = useState<string | null>(null);
   const steps = reduced ? 1 : printsPerRoad;
   const indexOf = (stop: string) => Math.max(0, stops.findIndex((item) => item.id === stop));
@@ -42,66 +40,63 @@ export function JourneyMap({ label, stops, current, reached, onPressStop, onArri
   });
   useInterrupt(trip.isWalking, trip.arrive);
 
-  // Uzun yol yana kayar: çocuğun bulunduğu durak görünür yerde başlar.
-  useEffect(() => {
-    const view = map.current?.closest('.tg-scroll-area__view');
-    const stop = map.current?.querySelectorAll('li')[here];
-    if (!view || !stop || view.scrollWidth <= view.clientWidth) return;
-    const [seen, place] = [view.getBoundingClientRect(), stop.getBoundingClientRect()];
-    view.scrollLeft += place.left + place.width / 2 - seen.left - seen.width / 2;
-  }, [here]);
-
   const tall = journeyRoad(stops.length, 'tall');
   const wide = journeyRoad(stops.length, 'wide');
   const [tofyTall, tofyWide] = [tofySpot(tall, trip, steps), tofySpot(wide, trip, steps)];
+  // Telefonda ve geniş kapta yolun biçimi başkadır. İkisi de yazılır, hangisinin geçerli olduğunu kabın genişliği seçer.
+  const spot = (inTall: Place | undefined, inWide: Place) => ({ ...(inTall && spotIn('tall', tall, inTall)), ...spotIn('wide', wide, inWide) }) as CSSProperties;
+  const sizes = {
+    '--_tall-place': part(tall, tall.stop),
+    '--_tall-print': part(tall, tall.print),
+    '--_wide-place': part(wide, wide.stop),
+    '--_wide-print': part(wide, wide.print),
+    '--_wide-columns': wide.width / roadColumn,
+  } as CSSProperties;
   return (
     <div ref={ref} id={id} className={cx('tg-journey-map', className)} data-testid={testID}>
       <Surface tone="passport" padding="md" rounded>
-        <ScrollArea label={label} orientation="horizontal">
-          <div
-            ref={map}
-            className="tg-journey-map__road tg-scope"
-            data-theme="dark"
-            data-arrived={arrived !== null || undefined}
-            style={{ '--_tall': `${tall.width} / ${tall.height}`, '--_wide': `${wide.width} / ${wide.height}` } as CSSProperties}
-          >
-            {tall.prints.map((prints, road) =>
-              prints.map((print, index) => (
-                <span key={`${road}-${index}`} className="tg-journey-map__print" data-walked={isWalked(trip, road, index) || undefined} style={spot(print, wide.prints[road]![index]!)} aria-hidden="true">
+        <div className="tg-journey-map__road tg-scope" data-theme="dark" data-arrived={arrived !== null || undefined} style={sizes}>
+          {wide.prints.map((prints, road) =>
+            prints.map((print, index) => {
+              // Alt sıraya dönen yol geniş kapta daha uzundur; aradaki izler telefonda çizilmez.
+              const every = prints.length / printsPerRoad;
+              const inTall = index % every === 0 ? tall.prints[road]![index / every] : undefined;
+              return (
+                <span key={`${road}-${index}`} className="tg-journey-map__print" data-extra={!inTall || undefined} data-walked={isWalked(trip, road, index, prints.length) || undefined} style={spot(inTall, print)} aria-hidden="true">
                   <PawGlyph flat />
                 </span>
-              )),
-            )}
-            <ol className="tg-journey-map__stops" aria-label={label}>
-              {stops.map(({ id: stop, name, city }, index) => {
-                const status = trip.status(index);
-                const stamped = isStamped(trip, index);
-                const face = (
-                  <>
-                    <span className="tg-hidden">{messages[status](name)}</span>
-                    <span className="tg-journey-map__place" aria-hidden="true">
-                      {city ? <Stamp city={city} state={stamped ? 'stamped' : 'empty'} decorative /> : <PlainPlace full={stamped} />}
-                    </span>
-                    <span className="tg-journey-map__name" aria-hidden="true">
-                      {name}
-                    </span>
-                  </>
-                );
-                const canPress = onPressStop && (status === 'done' || status === 'current');
-                return (
-                  <li key={stop} className="tg-journey-map__stop" data-status={status} style={spot(tall.stops[index]!, wide.stops[index]!)}>
-                    {canPress ? <Press onPress={() => onPressStop(stop)}>{face}</Press> : <div className="tg-journey-map__face">{face}</div>}
-                  </li>
-                );
-              })}
-            </ol>
-            <div className="tg-journey-map__walker" style={spot(tofyTall, tofyWide)} aria-hidden="true">
-              <div className="tg-journey-map__tofy" style={{ '--_tall-face': tofyTall.faces, '--_wide-face': tofyWide.faces } as CSSProperties}>
-                <TofyStage motion={trip.isWalking ? 'walk' : 'breathe'} size="sm" alt="" />
-              </div>
+              );
+            }),
+          )}
+          <ol className="tg-journey-map__stops" aria-label={label}>
+            {stops.map(({ id: stop, name, city }, index) => {
+              const status = trip.status(index);
+              const stamped = isStamped(trip, index);
+              const face = (
+                <>
+                  <span className="tg-hidden">{messages[status](name)}</span>
+                  <span className="tg-journey-map__place" aria-hidden="true">
+                    {city ? <Stamp city={city} state={stamped ? 'stamped' : 'empty'} decorative /> : <PlainPlace full={stamped} />}
+                  </span>
+                  <span className="tg-journey-map__name" aria-hidden="true">
+                    {name}
+                  </span>
+                </>
+              );
+              const canPress = onPressStop && (status === 'done' || status === 'current');
+              return (
+                <li key={stop} className="tg-journey-map__stop" data-status={status} style={spot(tall.stops[index], wide.stops[index]!)}>
+                  {canPress ? <Press onPress={() => onPressStop(stop)}>{face}</Press> : <div className="tg-journey-map__face">{face}</div>}
+                </li>
+              );
+            })}
+          </ol>
+          <div className="tg-journey-map__walker" style={{ ...spot(tofyTall, tofyWide), '--_tall-face': tofyTall.faces, '--_wide-face': tofyWide.faces } as CSSProperties} aria-hidden="true">
+            <div className="tg-journey-map__tofy">
+              <TofyStage motion={trip.isWalking ? 'walk' : 'breathe'} size="sm" alt="" />
             </div>
           </div>
-        </ScrollArea>
+        </div>
       </Surface>
       {arrived !== null && <Announce text={messages.arrived(arrived)} />}
     </div>

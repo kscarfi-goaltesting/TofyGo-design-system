@@ -1,5 +1,5 @@
-import { userEvent } from 'vitest/browser';
-import { describe, expect, it, vi } from 'vitest';
+import { page, userEvent } from 'vitest/browser';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { JourneyMap } from './JourneyMap.tsx';
 
@@ -9,6 +9,9 @@ const stops = [
   { id: 'tokyo', name: 'Tokyo', city: 'tokyo' },
   { id: 'van', name: 'Van' },
 ] as const;
+const more = [...stops, { id: 'cairo', name: 'Cairo', city: 'cairo' }, { id: 'rio', name: 'Rio', city: 'rio' }, { id: 'seoul', name: 'Seoul', city: 'seoul' }] as const;
+const boxes = (container: Element, selector: string) => [...container.querySelectorAll(selector)].map((el) => el.getBoundingClientRect()).filter((box) => box.width > 0);
+const apart = (a: DOMRect, b: DOMRect) => a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top;
 const said = (container: Element) => [...container.querySelectorAll('li')].map((stop) => stop.querySelector('.tg-hidden')!.textContent);
 const walked = (container: Element) => container.querySelectorAll('[data-walked]').length;
 
@@ -51,5 +54,45 @@ describe('JourneyMap', () => {
     expect(press).toHaveBeenCalledExactlyOnceWith('london');
     expect(walked(container)).toBe(12);
     await expectNoAxeProblems(container);
+  });
+
+  describe('harita kabına sığar', () => {
+    afterEach(async () => {
+      document.documentElement.style.fontSize = '';
+      await page.viewport(390, 800);
+    });
+
+    it.each([
+      [390, 7],
+      [768, 7],
+      [1280, 5],
+      [1280, 7],
+    ])('%i px: %i durağın hepsi görünür, adlar izlere ve duraklara değmez', async (width, count) => {
+      await page.viewport(width, 800);
+      const { container } = await render(<JourneyMap label="Your journey" stops={more.slice(0, count)} current="istanbul" />);
+      const map = container.querySelector('.tg-surface')!.getBoundingClientRect();
+      const places = boxes(container, '.tg-journey-map__place');
+      const names = boxes(container, '.tg-journey-map__name');
+      const prints = boxes(container, '.tg-journey-map__print');
+      expect(places).toHaveLength(count);
+      for (const box of [...places, ...names, ...prints]) {
+        expect(box.left).toBeGreaterThanOrEqual(map.left);
+        expect(box.right).toBeLessThanOrEqual(map.right);
+        expect(box.bottom).toBeLessThanOrEqual(map.bottom);
+      }
+      expect(names.flatMap((name) => [...places, ...prints].filter((box) => !apart(name, box)))).toEqual([]);
+      expect(places.flatMap((place) => prints.filter((box) => !apart(place, box)))).toEqual([]);
+      // Telefonda tek sütun çift, geniş kapta sıra sıra: 768 px'ten sonra harita kendi eninden kısadır.
+      expect(map.height < map.width).toBe(width >= 768);
+    });
+
+    it('yazı iki katına çıkınca son ad kesilmez, harita uzar', async () => {
+      document.documentElement.style.fontSize = '200%';
+      const { container } = await render(<JourneyMap label="Your journey" stops={[...stops.slice(0, 3), { id: 'new-york', name: 'New York', city: 'new-york' }]} current="istanbul" />);
+      const map = container.querySelector('.tg-surface')!.getBoundingClientRect();
+      const last = boxes(container, '.tg-journey-map__name').at(-1)!;
+      expect(last.height).toBeGreaterThan(50);
+      expect(last.bottom).toBeLessThanOrEqual(map.bottom - 16);
+    });
   });
 });

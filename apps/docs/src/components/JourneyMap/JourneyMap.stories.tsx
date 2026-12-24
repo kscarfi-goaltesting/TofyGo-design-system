@@ -42,7 +42,7 @@ function GoingBackDemo() {
   return <JourneyMap label="Your journey" stops={stops} current={current} reached="tokyo" onPressStop={setCurrent} />;
 }
 
-/** Uzun yol geniş kapta yana kayar, bulunulan şehir ortada başlar. */
+/** Sekiz şehir: geniş kapta iki sıra. Sıra bitince yol dışarıdan döner. */
 export const LongRoad: Story = { args: { stops: all, current: 'rio' } };
 
 /** Yolun başı ve eski bir şehre dönüş. */

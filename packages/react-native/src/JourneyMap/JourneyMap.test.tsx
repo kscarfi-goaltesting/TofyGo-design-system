@@ -1,4 +1,5 @@
 import { act, fireEvent } from '@testing-library/react-native';
+import { StyleSheet } from 'react-native';
 import { render } from '../../test/render.tsx';
 import { JourneyMap } from './JourneyMap.tsx';
 
@@ -40,5 +41,18 @@ describe('JourneyMap', () => {
     expect(getAllByRole('button')).toHaveLength(3);
     await fireEvent.press(getByRole('button', { name: 'London, visited' }));
     expect(press.mock.calls).toEqual([['london']]);
+  });
+
+  it('geniş kapta iki sıraya iner, yol aşağı uzamaz', async () => {
+    const more = [...stops, { id: 'cairo', name: 'Cairo', city: 'cairo' }] as const;
+    const { getByTestId, getByLabelText } = await render(<JourneyMap label="Your journey" stops={more} current="istanbul" testID="map" />);
+    const topOf = (said: string) => StyleSheet.flatten(getByLabelText(said).parent!.props.style).top as number;
+    const fitTo = (width: number) => fireEvent(getByTestId('map').children[0] as never, 'layout', { nativeEvent: { layout: { x: 0, y: 0, width, height: 400 } } });
+    await fitTo(390);
+    const phone = topOf('Cairo, later on the road');
+    await fitTo(1100);
+    expect(topOf('Cairo, later on the road')).toBeLessThan(phone);
+    // 3 + 2: beşinci şehir ikinci sırada, dördüncünün solundadır.
+    expect(topOf('Van, later on the road')).toBeGreaterThan(topOf('Istanbul, you are here'));
   });
 });

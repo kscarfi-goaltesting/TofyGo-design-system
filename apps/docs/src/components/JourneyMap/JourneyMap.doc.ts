@@ -24,7 +24,9 @@ export default {
   ],
   behavior: [
     { topic: 'Telefon', text: 'Yol aşağı iner, duraklar bir sola bir sağa dizilir.' },
-    { topic: 'Geniş kap', text: '600 px ve üstünde yol sağa gider. Sığmazsa yana kayar ve bulunulan şehir ortada başlar.' },
+    { topic: 'Geniş kap', text: '600 px ve üstünde yol sıra sıra kıvrılır. Bir sırada en çok dört şehir durur, sıra bitince yol geri döner. Yana kaymaz.' },
+    { topic: 'Büyük yazı', text: 'Harita adlarla birlikte uzar, son ad kesilmez. Yazı iki katıysa sıralı biçim 1200 px ister.' },
+    { topic: 'Uzun yol', text: 'Harita aşağı uzar. Ekran açılınca bulunulan şehre siz kaydırırsınız.' },
     { topic: 'Eski şehre dönüş', text: '`reached` verilirse sonraki şehirler gezilmiş kalır. Tofy damganın yanında durur.' },
     { topic: 'Dokunma', text: '`onPressStop` verilirse gezilen ve bulunulan şehir buton olur. İleridekiler olmaz.' },
     { topic: 'Çizimi olmayan şehir', text: '`city` verilmezse durak düz bir damga yeri olarak görünür.' },
@@ -44,8 +46,7 @@ export default {
   },
   accessibility: {
     keyboard: [
-      { keys: 'Tab', does: 'Dokunulabilen bir sonraki durağa geçer. Yol sığmıyorsa önce kayan alana gelir.' },
-      { keys: 'Sol ve sağ ok', does: 'Kayan alandayken yolu kaydırır.' },
+      { keys: 'Tab', does: 'Dokunulabilen bir sonraki durağa geçer. Sıra yolun sırasıdır.' },
       { keys: 'Enter ya da Boşluk', does: 'Durağı açar.' },
     ],
     says: ['Your journey, list, 4 items', 'Istanbul, visited', 'London, you are here', 'Tokyo, next stop', 'You are in Tokyo.'],

@@ -3,34 +3,34 @@
   min-inline-size: 0;
 }
 
-/* Telefonda yol aşağı iner. Yerler haritanın yüzdesidir: harita daralınca yol da onunla küçülür. */
+/* Yolun kendisi de bir kaptır. Her yer onun genişliğinin yüzdesidir (cqi): harita daralınca yol da onunla küçülür.
+   Boyu duraklardan ve adlarından gelir; yazı büyüyünce son ad kesilmez, harita uzar. */
 .tg-journey-map__road {
   position: relative;
+  container-type: inline-size;
   inline-size: 100%;
   max-inline-size: var(--tg-journey-map-max-width);
-  aspect-ratio: var(--_tall);
   margin-inline: auto;
-  /* Tofy'nin katmanı yana kaydırılır; kayan alan onun boş ucuna kadar uzamasın. */
-  overflow-x: clip;
   /* Damganın boş yeri mor zeminde de okunsun diye yazının rengini alır. */
   --tg-border-empty-stamp: var(--tg-text-default);
   --tg-fill-progress-empty: var(--tg-tone-passport-paw);
-  --_place: 30%;
-  --_print: 7.5%;
 }
 
 .tg-journey-map__print,
 .tg-journey-map__stop,
 .tg-journey-map__walker {
-  --_x: var(--_tall-x);
-  --_y: var(--_tall-y);
+  --_x: calc(var(--_tall-x) * 1cqi);
+  --_y: calc(var(--_tall-y) * 1cqi);
   --_turn: var(--_tall-turn);
+  --_place: calc(var(--_tall-place) * 1cqi);
+  --_print: calc(var(--_tall-print) * 1cqi);
+  --_face: var(--_tall-face);
 }
 
 .tg-journey-map__print {
   position: absolute;
-  inset-block-start: calc(var(--_y) * 1%);
-  left: calc(var(--_x) * 1%);
+  inset-block-start: var(--_y);
+  left: var(--_x);
   display: grid;
   inline-size: var(--_print);
   opacity: var(--tg-opacity-rest);
@@ -43,35 +43,41 @@
   opacity: 1;
 }
 
+.tg-journey-map__print:where([data-extra]) {
+  display: none;
+}
+
+/* Bütün duraklar aynı hücrededir; her biri kendi yerine payla iner. Hücre en alttaki adın altında biter. */
 .tg-journey-map__stops {
-  position: absolute;
-  inset: 0;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: start;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .tg-journey-map__stop {
-  position: absolute;
-  inset-block-start: calc(var(--_y) * 1%);
-  left: calc(var(--_x) * 1%);
+  grid-area: 1 / 1;
   inline-size: var(--_place);
-  aspect-ratio: 1;
-  transform: translate(-50%, -50%);
+  margin-block-start: calc(var(--_y) - var(--_place) / 2);
+  margin-left: calc(var(--_x) - var(--_place) / 2);
 }
 
 .tg-journey-map__face {
   position: relative;
-  display: block;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: var(--tg-journey-map-text-gap);
   inline-size: 100%;
-  block-size: 100%;
   margin: 0;
   padding: 0;
   border: 0;
   border-radius: var(--_radius);
   background: none;
   color: inherit;
-  --_radius: 30%;
+  --_radius: var(--tg-radius-card);
   --_pressed: transparent;
 }
 
@@ -79,7 +85,9 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   place-items: center;
-  block-size: 100%;
+  aspect-ratio: 1;
+  /* Damga durağı doldurur. */
+  --tg-stamp-size-md: 100%;
 }
 
 /* Uzak duraklar geride durur; adları okunur kalır. */
@@ -94,16 +102,15 @@
     tg-fade var(--tg-motion-fade);
 }
 
+/* Ad durağından geniş olabilir, iki yana eşit taşar. Payı, yan sütuna kadar olan yerdir. */
 .tg-journey-map__name {
-  position: absolute;
-  inset-block-start: calc(100% + var(--tg-journey-map-text-gap));
-  left: 50%;
+  justify-self: center;
   inline-size: max-content;
-  max-inline-size: 150%;
+  max-inline-size: calc(var(--_place) * 1.75);
+  margin-inline: calc(var(--_place) * -0.375);
   color: var(--tg-text-default);
   font: var(--tg-type-body-strong);
   text-align: center;
-  transform: translateX(-50%);
 }
 
 .tg-journey-map__plain {
@@ -138,41 +145,46 @@
   inline-size: 40%;
 }
 
-/* Haritayla aynı boyda bir katman: yüzdeyle kayar, yalnızca `transform` değişir. */
+/* Yalnızca `transform` değişir. */
 .tg-journey-map__walker {
-  position: absolute;
-  inset: 0;
-  transform: translate(calc(var(--_x) * 1%), calc(var(--_y) * 1%));
-  transition: transform var(--tg-motion-trace);
-  pointer-events: none;
-}
-
-.tg-journey-map__tofy {
   position: absolute;
   inset-block-start: 0;
   left: 0;
-  transform: translate(-50%, -50%) scaleX(var(--_tall-face));
+  transform: translate(var(--_x), var(--_y));
+  transition: transform var(--tg-motion-trace);
+  pointer-events: none;
+  /* Tam figür en küçük boyunun altına inmez. */
+  --_tofy: max(var(--tg-tofy-stage-size-sm), var(--_place) * 0.9);
 }
 
-@container (min-width: tg(breakpoint.md)) {
-  .tg-journey-map__road {
-    inline-size: auto;
-    max-inline-size: none;
-    block-size: var(--tg-journey-map-height);
-    aspect-ratio: var(--_wide);
-    --_place: var(--tg-journey-map-stop);
-    --_print: var(--tg-journey-map-print);
-  }
+/* Geniş haritada damga büyür, Tofy de onunla büyür. */
+.tg-journey-map__tofy {
+  position: absolute;
+  transform: translate(-50%, -50%) scaleX(var(--_face));
+  --tg-tofy-stage-size-sm: var(--_tofy);
+}
 
+/* Geniş kapta yol sıra sıra kıvrılır. Yazı büyüdükçe adlar daha çok yer ister: ikinci eşik yazıyla birlikte büyür. */
+@container tg (min-width: tg(breakpoint.md)) and (min-width: 37.5rem) { /* token-dışı: breakpoint.md, yazı boyuyla büyüyen birimde */
+  .tg-journey-map__road {
+    max-inline-size: calc(var(--_wide-columns) * var(--tg-journey-map-column));
+  }
+}
+
+/* Yolun kendi genişliğine bakar: aşağı inen yol hiçbir zaman bu kadar geniş değildir. */
+@container (min-width: tg(breakpoint.sm)) {
   .tg-journey-map__print,
   .tg-journey-map__stop,
   .tg-journey-map__walker {
-    --_x: var(--_wide-x);
-    --_y: var(--_wide-y);
+    --_x: calc(var(--_wide-x) * 1cqi);
+    --_y: calc(var(--_wide-y) * 1cqi);
     --_turn: var(--_wide-turn);
+    --_place: calc(var(--_wide-place) * 1cqi);
+    --_print: calc(var(--_wide-print) * 1cqi);
+    --_face: var(--_wide-face);
   }
 
-  .tg-journey-map__tofy {
-    transform: translate(-50%, -50%) scaleX(var(--_wide-face));
+  .tg-journey-map__print:where([data-extra]) {
+    display: grid;
   }
 }

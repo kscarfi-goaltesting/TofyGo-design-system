@@ -1,8 +1,8 @@
-import { useEffect, useMemo, useRef, useState, type ComponentRef, type ReactNode } from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useMemo, useState, type ReactNode } from 'react';
+import { StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import Svg, { Path } from 'react-native-svg';
-import { isStamped, isWalked, JourneyMapTexts, journeyRoad, printSize, printsPerRoad, stampBox, stampOutline, stopSize, tallWidth, tofySpot, useJourney, useMessages, type JourneyMapProps as CoreJourneyMapProps, type Spot } from '@tofygo/core';
+import { isStamped, isWalked, JourneyMapTexts, journeyRoad, printsPerRoad, roadColumn, stampBox, stampOutline, tofySpot, useJourney, useMessages, type JourneyMapProps as CoreJourneyMapProps, type Spot } from '@tofygo/core';
 import { overrideColors, type Tokens } from '@tofygo/tokens/native';
 import { Stamp } from '../Stamp/Stamp.tsx';
 import { Surface } from '../Surface/Surface.tsx';
@@ -42,9 +42,10 @@ function Road({ label, stops, current, reached, onPressStop, onArrive }: CoreJou
   const reduced = useReducedMotion();
   const t = useTokens();
   const token = t.journeyMap;
-  const isWide = useAtLeast('md');
-  const view = useRef<ComponentRef<typeof ScrollView>>(null);
+  const { fontScale } = useWindowDimensions();
   const [seen, setSeen] = useState(0);
+  // Geniş kapta yol sıra sıra kıvrılır. Yazı büyüdükçe adlar daha çok yer ister, eşik de onunla büyür.
+  const isWide = useAtLeast('md') && (seen === 0 || seen >= t.breakpoint.sm * fontScale);
   const [arrived, setArrived] = useState(false);
   const steps = reduced ? 1 : printsPerRoad;
   const indexOf = (stop: string) => Math.max(0, stops.findIndex((item) => item.id === stop));
@@ -66,28 +67,30 @@ function Road({ label, stops, current, reached, onPressStop, onArrive }: CoreJou
 
   const count = stops.length;
   const road = useMemo(() => journeyRoad(count, isWide ? 'wide' : 'tall'), [count, isWide]);
-  // Telefonda harita kabın genişliğine uyar ve yol onunla küçülür. Geniş kapta boyu sabittir, sığmazsa yana kayar.
-  const scale = isWide ? 1 : Math.min(seen || token.maxWidth, token.maxWidth) / tallWidth;
-  const [width, height] = [road.width * scale, road.height * scale];
-  const [place, paw] = [stopSize * scale, printSize * scale];
+  // Harita kabın genişliğine uyar: yol, damgalar ve izler birlikte küçülür.
+  const widest = isWide ? (road.width / roadColumn) * token.column : token.maxWidth;
+  const scale = Math.min(seen || widest, widest) / road.width;
+  const [place, paw] = [road.stop * scale, road.print * scale];
+  // Ad durağından geniş olabilir; payı, yan sütuna kadar olan yerdir.
+  const spread = place * 0.375;
+  // En alttaki durakların adı haritanın boyunu belirler: yazı büyüyünce son ad kesilmez.
+  const lowest = stops.filter((_, index) => road.stops[index]!.y + road.stop / 2 === road.height).reduce((longest, { name }) => (name.length > longest.length ? name : longest), '');
+  const walker = Math.max(t.tofyStage.size.sm, place * 0.9);
 
-  // Uzun yol yana kayar: çocuğun bulunduğu durak görünür yerde başlar.
-  const middle = ((road.stops[here]?.x ?? 0) / 100) * width;
-  useEffect(() => {
-    if (isWide && seen > 0 && width > seen) view.current?.scrollTo({ x: Math.max(0, middle - seen / 2), animated: false });
-  }, [isWide, middle, seen, width]);
-
-  const at = ({ x, y }: Pick<Spot, 'x' | 'y'>, box: number, boxHeight = box) => ({ left: (x / 100) * width - box / 2, top: (y / 100) * height - boxHeight / 2 });
+  const at = ({ x, y }: Pick<Spot, 'x' | 'y'>, box: number, boxHeight = box) => ({ left: x * scale - box / 2, top: y * scale - boxHeight / 2 });
   const tofy = tofySpot(road, trip, steps);
 
   const drawing = (
-    <View style={[styles.road, { width, height }]}>
+    <View style={[styles.road, { width: road.width * scale, paddingTop: road.height * scale + token.textGap }]}>
+      <Text aria-hidden style={[t.type.bodyStrong, styles.name, styles.room, { width: place + spread * 2 }]}>
+        {lowest}
+      </Text>
       {road.prints.map((prints, index) =>
         prints.map((print, step) => (
           <Animated.View
             key={`${index}-${step}`}
             aria-hidden
-            style={[styles.print, at(print, paw, paw / pawRatio), { opacity: isWalked(trip, index, step) ? 1 : t.opacity.rest, transform: [{ rotate: `${print.turn}deg` }] }, transition(t.motion.fade, 'opacity')]}
+            style={[styles.print, at(print, paw, paw / pawRatio), { opacity: isWalked(trip, index, step, prints.length) ? 1 : t.opacity.rest, transform: [{ rotate: `${print.turn}deg` }] }, transition(t.motion.fade, 'opacity')]}
           >
             <PawPrint size={paw} color={token.walked} />
           </Animated.View>
@@ -101,47 +104,39 @@ function Road({ label, stops, current, reached, onPressStop, onArrive }: CoreJou
           const canPress = onPressStop && (status === 'done' || status === 'current');
           const face = (
             // Varınca sıradaki durak bir kez belirir: şimdi nereye? Uzak duraklar geride durur, adları okunur kalır.
-            <Animated.View style={[styles.place, { opacity: status === 'ahead' ? t.opacity.waiting : 1 }, arrived && status === 'next' && animate([settle(t), t.motion.place], [fade, t.motion.fade])]}>
-              {city ? <Stamp city={city} state={stamped ? 'stamped' : 'empty'} decorative style={{ width: place }} /> : <PlainPlace size={place} full={stamped} />}
-            </Animated.View>
+            <>
+              <Animated.View style={[styles.place, { height: place, opacity: status === 'ahead' ? t.opacity.waiting : 1 }, arrived && status === 'next' && animate([settle(t), t.motion.place], [fade, t.motion.fade])]}>
+                {city ? <Stamp city={city} state={stamped ? 'stamped' : 'empty'} decorative style={{ width: place }} /> : <PlainPlace size={place} full={stamped} />}
+              </Animated.View>
+              <Text aria-hidden style={[t.type.bodyStrong, styles.name, { width: place + spread * 2, marginTop: token.textGap, marginLeft: -spread, color: t.text.default }]}>
+                {name}
+              </Text>
+            </>
           );
           return (
             <View key={id} role="listitem" style={[styles.stop, at(road.stops[index]!, place), { width: place }]}>
               {canPress ? (
-                <PressBox onPress={() => onPressStop(id)} aria-label={said} pressedFill="transparent" radius={place * 0.3} style={{ height: place }}>
+                <PressBox onPress={() => onPressStop(id)} aria-label={said} pressedFill="transparent" radius={t.radius.card}>
                   {face}
                 </PressBox>
               ) : (
-                <View accessible role="img" aria-label={said} style={{ height: place }}>
+                <View accessible role="img" aria-label={said}>
                   {face}
                 </View>
               )}
-              <Text aria-hidden style={[t.type.bodyStrong, styles.name, { top: place + token.textGap, color: t.text.default, left: -place / 4, right: -place / 4 }]}>
-                {name}
-              </Text>
             </View>
           );
         })}
       </View>
-      <Animated.View aria-hidden style={[styles.walker, { width: token.stop, height: token.stop, marginLeft: -token.stop / 2, marginTop: -token.stop / 2, transform: [{ translateX: (tofy.x / 100) * width }, { translateY: (tofy.y / 100) * height }] }, transition(t.motion.trace, 'transform')]}>
+      <Animated.View aria-hidden style={[styles.walker, { width: walker, height: walker, marginLeft: -walker / 2, marginTop: -walker / 2, transform: [{ translateX: tofy.x * scale }, { translateY: tofy.y * scale }] }, transition(t.motion.trace, 'transform')]}>
         <View style={{ transform: [{ scaleX: tofy.faces }] }}>
-          <TofyStage motion={trip.isWalking ? 'walk' : 'breathe'} size="sm" alt="" />
+          <TofyStage motion={trip.isWalking ? 'walk' : 'breathe'} size="sm" alt="" style={{ width: walker, height: walker }} />
         </View>
       </Animated.View>
     </View>
   );
 
-  return (
-    <View onLayout={({ nativeEvent }) => setSeen(Math.round(nativeEvent.layout.width))}>
-      {isWide ? (
-        <ScrollView ref={view} horizontal persistentScrollbar tabIndex={width > seen ? 0 : undefined} contentContainerStyle={styles.middle}>
-          {drawing}
-        </ScrollView>
-      ) : (
-        drawing
-      )}
-    </View>
-  );
+  return <View onLayout={({ nativeEvent }) => setSeen(Math.round(nativeEvent.layout.width))}>{drawing}</View>;
 }
 
 /** Damgası çizilmemiş durak: aynı biçim, düz. */
@@ -161,12 +156,13 @@ function PlainPlace({ size, full }: { size: number; full: boolean }) {
 
 const styles = StyleSheet.create({
   road: { alignSelf: 'center' },
-  middle: { flexGrow: 1, justifyContent: 'center' },
   stops: { ...StyleSheet.absoluteFill },
   stop: { position: 'absolute' },
   print: { position: 'absolute' },
-  place: { width: '100%', height: '100%', alignItems: 'center', justifyContent: 'center' },
+  place: { width: '100%', alignItems: 'center', justifyContent: 'center' },
   plain: { alignItems: 'center', justifyContent: 'center' },
-  name: { position: 'absolute', textAlign: 'center' },
+  name: { textAlign: 'center' },
+  // Görünmez: yalnızca yer açar.
+  room: { alignSelf: 'center', opacity: 0 },
   walker: { position: 'absolute', left: 0, top: 0, pointerEvents: 'none' },
 });
