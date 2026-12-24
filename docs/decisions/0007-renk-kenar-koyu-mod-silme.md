@@ -64,15 +64,20 @@ Bir rol her yoğunlukta bulunmaz. Olmayan ton unutulmuş değildir (24 Aralık't
 | `critical` | var | var | | var | | Kendisi en güçlü tondur |
 | `inverse` | var | | | | | Açık ekrandaki tek koyu parçadır |
 
-## Faz 1'de önerilecekler
+## Markanın vermediği değerler
 
-Marka bu değerleri vermiyor. Faz 1'de öneririm, DUR 2'de ekran üstünde onaylarsın.
+Marka kitabı bunları vermiyor, ben seçtim:
 
-- Açık modda üzerine gelinmiş ve seçili hâl, `critical` butonun basılı tonu, `surface.raised` ve `surface.overlay`.
-- Koyu modda ikincil buton, basılı, üzerine gelinmiş, pasif ve seçili hâl.
-- Card, Spinner ve TofyStage boyları.
+| Ne | Açık | Koyu |
+|---|---|---|
+| Ana buton, basılı | `#7345C4` | `#A98AE0` |
+| İkincil buton, basılı | `#D7CBF7` | `#6B529B` |
+| Silme butonu, basılı | `#241640` | `#D7CBF7` |
+| Kontrol kenarı | `#8066B4` | `#9C86CC` |
+| Seçili yüzey | `#EFE8FB` | `#4A3175` |
+| Kart ve açılan panel | `#FFFFFF` | `#2F1D52`, `#3A2462` |
 
-**Yüksek kontrast sonra gelir.** Hedef, metinde 7:1, kenar ve ikonda 4,5:1. Tonlarını Faz 2'de öneririm; onaylayacağın yer o fazın PR'ıdır. Faz 1'de `high` modu vardır ama değerleri `normal` ile aynıdır.
+**Yüksek kontrast ayrı değerler taşır.** Metin en az 7:1, büyük yazı, kenar ve ikon en az 4,5:1. Eşikler `packages/tokens/tokens/contrast.json` içindedir. Bütün modlarda 942 çift her derlemede ölçülür; biri yetmezse derleme durur.
 
 ## Değerlendirilen seçenekler
 

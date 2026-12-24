@@ -56,7 +56,7 @@ Marka kitabı hareket konusunda net, ama dört yerde kurallar birbirine sığmı
 
 ## Teknik
 
-- Faz 1'de `TofyStage` web'de de Lottie kullanır. Oynatıcı `lottie-web`'in hafif sürümüdür ve paketle gelir; çalışırken dış adresten bir şey indirilmez. Markanın iskelet kodu Faz 2'de ölçülür; kazanırsa yalnızca bileşenin içi değişir.
+- `TofyStage` web'de de Lottie kullanır. Oynatıcı `lottie-web`'in hafif sürümüdür ve paketle gelir; çalışırken dış adresten bir şey indirilmez. Markanın iskelet koduyla karşılaştırması ve sonucu [0013](0013-tofy-oynatici.md) kaydındadır.
 - **Dört parmak ve damga Lottie değil, SVG'dir.** Dört parmağın rengi token'dan gelir. Damga marka dosyasındaki çizimdir, rengi değişmez. Native'de ikisini de Reanimated oynatır.
 - Basılı ton ve dolu parmak, ayrı bir katmanın `opacity` değeriyle gelir. Böylece yalnızca `transform` ve `opacity` canlanır.
 - Tofy dosyalarında yol biçimi canlanır. Bu dosyalar yukarıdaki kuralın yazılı istisnasıdır.
@@ -68,7 +68,7 @@ Marka kitabı hareket konusunda net, ama dört yerde kurallar birbirine sığmı
 |---|---|---|---|
 | Ekran geçişi | 280 ms | `gecis` 2,4 sn | Gündelik geçiş 280 ms yana kayar, Tofy yok. `gecis` yalnızca dar ekranda ve yeni şehre geçerken |
 | Gizli nesne bulundu | 900 ms | `sasir` 1,5 sn | Yalnızca `HiddenObject` içinde |
-| Şehir bitti | 2800 ms | `damga` 1,9 ve `zipla` 2,2 sn | Arka arkaya 4,1 sn. Faz 4'te 2,8'e sığdırılacak: damgayı arayüz basar, ardından `zipla` gelir |
+| Şehir bitti | 2800 ms | `damga` 1,9 ve `zipla` 2,2 sn | Arka arkaya 4,1 sn sürerdi. Damgayı arayüz basar, ardından `zipla` gelir: bütçeye sığar |
 | Yeni şehre giriş | yok | 3 sn | 480 px ve üstünde parmağın içine girilir, kitabın süresi kalır. Dar ekranda pencere yoktur (`tofygo-marka-tr.md:500`), yerine `gecis` oynar. İkisi birlikte oynamaz |
 
 Hepsi dokununca kesilir.
