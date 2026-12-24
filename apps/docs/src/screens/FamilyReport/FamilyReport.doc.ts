@@ -9,6 +9,6 @@ export default {
     { topic: 'Kıyas yok', text: 'Yüzde, sıralama ve düşen ok bulunmaz. Çubuklar yalnızca biten görevleri sayar.' },
     { topic: 'Tek işle biter', text: 'Raporun sonunda yapılacak tek iş vardır. Ebeveyn uzun bir listeyle baş başa kalmaz.' },
     { topic: 'Evde, ekransız', text: 'Sarı kart uygulama istemeyen küçük bir iş önerir. Ekrandaki tek vurgu odur.' },
-    { topic: 'Tofy burada yok', text: 'Rapor yetişkinle yetişkin gibi konuşur. Ayı ve kutlama çocuğun ekranında kalır.' },
+    { topic: 'Tofy yalnızca ev kartında', text: 'Rapor yetişkinle yetişkin gibi konuşur, verinin yanında ayı durmaz. Tofy yalnızca evde yapılacak işi gösterir.' },
   ],
 } satisfies ScreenDoc;

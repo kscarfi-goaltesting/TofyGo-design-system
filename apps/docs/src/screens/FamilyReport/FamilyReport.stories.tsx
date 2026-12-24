@@ -13,7 +13,6 @@ const meta = {
         id: 'this',
         label: 'This week',
         summary: 'Deniz can follow a short talk about a trip.',
-        nextStep: 'Writing, ten minutes. A postcard is enough.',
         atHome: 'Ask Deniz what is in the fridge.',
         skills: [
           { id: 'reading', label: 'Reading', value: 5 },
@@ -31,7 +30,6 @@ const meta = {
         id: 'last',
         label: 'Last week',
         summary: 'Deniz can name the rooms of a house.',
-        nextStep: 'Speaking, one word at a time.',
         atHome: 'Ask Deniz to name five things in the kitchen.',
         skills: [
           { id: 'reading', label: 'Reading', value: 4 },
