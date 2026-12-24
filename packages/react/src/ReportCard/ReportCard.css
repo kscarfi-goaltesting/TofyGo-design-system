@@ -11,6 +11,7 @@
   background-color: var(--tg-report-card-fill);
   text-align: start;
   --_padding: var(--tg-report-card-padding-md);
+  --tg-inset: 0px;
 }
 
 .tg-report-card:where([data-size='lg']) {

@@ -28,7 +28,9 @@ export default {
     { topic: 'Buton', text: 'Sayfada tek rapor kartı varsa butonu ana butondur. Yan yana birkaç kart varsa yalnızca birinde buton olur.' },
     { topic: 'Yan yana kartlar', text: 'Boyları eşitlenirse yapılacak işler hep en altta, aynı hizada kalır.' },
     { topic: 'Yüklenirken', text: 'Başlık yazar, içeriğin yerini sabit çizgiler tutar. Yapılacak iş veri gelince görünür.' },
-    { topic: 'Boşken', text: 'Özet ve içerik verilmezse raporun ne zaman başlayacağı yazar. Yapılacak iş yine görünür.' },
+    { topic: 'Boş hâl', text: 'Özet ve içerik verilmezse raporun ne zaman başlayacağı yazar. Yapılacak iş yine görünür.' },
+    { topic: 'Uzun metin', text: 'Başlık, özet ve yapılacak iş alt satıra iner. Kart uzar, hiçbir şey kesilmez.' },
+    { topic: 'Hata hâli', text: 'Kartın hata hâli yoktur. Rapor gelemezse kartın içine `Alert` konur.' },
   ],
   motion: { moments: [] },
   writing: {
