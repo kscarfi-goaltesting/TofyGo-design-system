@@ -12,7 +12,8 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: native-${{ github.ref }}
+  # GEÇİCİ `-2`: iPhone sırasındaki önceki çalışma da bitsin. Son gönderimde kalkar.
+  group: native-${{ github.ref }}-2
   cancel-in-progress: true
 env:
   # Hiçbir araç kullanım bilgisi göndermez.
