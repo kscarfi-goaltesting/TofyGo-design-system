@@ -1,0 +1,41 @@
+{
+  "$description": "PassportPage: pasaportun bir sayfası",
+  "passport-page": {
+    "max-width": {
+      "$type": "dimension",
+      "$value": "{size.content.default}"
+    },
+    "column": {
+      "$type": "dimension",
+      "$description": "Bir damganın en dar yeri. Sayfa genişledikçe damga sayısı artar",
+      "md": {
+        "$value": {
+          "value": 128,
+          "unit": "px"
+        }
+      },
+      "lg": {
+        "$value": {
+          "value": 200,
+          "unit": "px"
+        }
+      }
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}"
+    },
+    "text-gap": {
+      "$type": "dimension",
+      "$value": "{space.xs}"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.inner}"
+    },
+    "pressed": {
+      "$type": "color",
+      "$value": "{tone.paper.paw}"
+    }
+  }
+}

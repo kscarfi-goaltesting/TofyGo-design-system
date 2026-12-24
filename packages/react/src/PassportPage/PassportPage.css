@@ -1,0 +1,75 @@
+.tg-passport-page {
+  inline-size: 100%;
+  max-inline-size: var(--tg-passport-page-max-width);
+  --_stamp: var(--tg-stamp-size-md);
+  --_column: var(--tg-passport-page-column-md);
+}
+
+.tg-passport-page:where([data-size='lg']) {
+  --_stamp: var(--tg-stamp-size-lg);
+  --_column: var(--tg-passport-page-column-lg);
+}
+
+.tg-passport-page__head {
+  display: grid;
+  gap: var(--tg-passport-page-text-gap);
+}
+
+/* Telefonda iki damga yan yana, geniş sayfada sığdığı kadar. */
+.tg-passport-page__stamps {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(var(--_column), calc((100% - var(--tg-passport-page-gap)) / 2)), 1fr));
+  gap: var(--tg-passport-page-gap);
+  margin: 0;
+  margin-block-start: var(--tg-passport-page-gap);
+  padding: 0;
+  list-style: none;
+}
+
+/* Elle basılmış gibi: her damga kendi yerinde biraz aşağıda, biraz yanda durur. */
+.tg-passport-page__spot {
+  min-inline-size: 0;
+  margin-block-start: calc(var(--_drop) * var(--_stamp));
+  margin-inline-start: calc(max(0%, 100% - var(--_stamp)) * var(--_shift));
+}
+
+.tg-passport-page__print {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--tg-passport-page-text-gap);
+  justify-items: center;
+  inline-size: var(--_stamp);
+  max-inline-size: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--_radius);
+  background: none;
+  color: inherit;
+  --_radius: var(--tg-passport-page-radius);
+  --_pressed: var(--tg-passport-page-pressed);
+}
+
+.tg-passport-page__label {
+  max-inline-size: 100%;
+  color: var(--tg-text-default);
+  font: var(--tg-type-helper-strong);
+  text-align: center;
+  overflow-wrap: break-word;
+}
+
+.tg-passport-page__label:where([data-note]) {
+  color: var(--tg-text-soft);
+  font: var(--tg-type-helper);
+}
+
+/* Damga basınca sayfa da onunla iner ve döner. */
+.tg-passport-page:where(:has(.tg-stamp[data-playing] .tg-stamp__print[data-ready])) {
+  animation: tg-passport-page-sink var(--tg-motion-stamp-ring);
+}
+
+@keyframes tg-passport-page-sink {
+  0% {
+    transform: translateY(var(--tg-offset-press));
+  }
+}
