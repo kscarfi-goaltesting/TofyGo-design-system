@@ -24,10 +24,14 @@ export default {
     { id: 'no-trick', do: 'Sonuç bir işaret ve "Not yet".', dont: 'Denenmiş şık kapalı ve nedeni yazmıyor.', why: 'Çocuk hangi şıkkı denediğini ve ne olduğunu görmeli. Solgun bir kutu bunu anlatmaz.' },
   ],
   behavior: [
-    { topic: 'Dokununca', text: 'Renk 100 ms içinde değişir, sonra işaret gelir. Şık yerinden oynamaz, sallanmaz.' },
+    { topic: 'Dokununca', text: 'Renk 100 ms içinde değişir, sonra işaret gelir. Şık, çizimi ve yazısı yerinden oynamaz.' },
+    { topic: 'Sonucun yeri', text: 'Alt alta dizilen şıkta satırın sağ ucundadır. Izgaradaki şıkta öbür kartlardaki gibi sağ üst köşeye basılır.' },
     { topic: 'Uzun yazı', text: 'İkinci satıra iner, kutu uzar. Sonuç kelimesi yazının üstüne binmez.' },
     { topic: 'Denenmiş şık', text: 'Bir daha seçilmez ama okunur. Öbür şıklar açık kalır.' },
     { topic: 'Boylar', text: '`lg` 56 px, `xl` 64 px. İkisi de çocuk parmağı içindir.' },
+    { topic: 'Dar kap', text: 'Kabını doldurur. Sonuç kelimesi sığmazsa yazının altına iner, ikon yerinde kalır.' },
+    { topic: 'Boş hâl', text: 'Yoktur: şıkkın her zaman bir yazısı vardır. Çizim verilmezse yeri kalmaz.' },
+    { topic: 'Hata hâli', text: 'Yanlış seçim “Not yet” der ve sarı görünür. Kırmızı, çarpı ve ceza yoktur.' },
   ],
   motion: {
     story: 'NotYet',
@@ -49,8 +53,8 @@ export default {
       { keys: 'Ok tuşları', does: 'Şıklar arasında gezer, cevap vermez.' },
       { keys: 'Boşluk, Enter', does: 'Odaktaki şıkkı cevap olarak verir.' },
     ],
-    says: ['an umbrella, radio button, not checked', 'an umbrella Yes, radio button, checked'],
-    notes: ['Durum renk, işaret ve kelimeyle birlikte görünür. Gri tonda da ayrılır.', 'Şıkkın yazısı kendi diliyle okunur: `lang` varsayılanı `en`.'],
+    says: ['an umbrella, radio button, not checked', 'an umbrella Yes, radio button, checked', 'a bicycle This one, radio button, not checked'],
+    notes: ['Durum renk, işaret ve kelimeyle birlikte görünür. Gri tonda da ayrılır.', 'Şıkkın yazısı kendi diliyle okunur: `lang` varsayılanı `en`. Sonuç sözü arayüzün dilindedir.', 'Uygulamanın açtığı cevap seçili sayılmaz: çocuk onu seçmedi. "This one" sözü yeter.'],
   },
   related: ['AnswerGroup', 'FeedbackBar', 'QuestionHeader', 'RadioGroup'],
 } satisfies ComponentDoc;

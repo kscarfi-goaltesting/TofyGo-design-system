@@ -67,4 +67,39 @@ describe('AnswerOption', () => {
     await expect.poll(() => container.getAnimations?.({ subtree: true }).length ?? 0).toBe(0);
     await expectNoAxeProblems(container);
   });
+
+  it('uygulamanın açtığı cevap seçili sayılmaz: çocuk onu seçmedi', async () => {
+    const checked = { idle: 'false', selected: 'true', correct: 'true', 'not-yet': 'false', revealed: 'false', disabled: 'false' };
+    for (const layout of ['list', 'grid'] as const)
+      for (const status of answerOptionStatuses) {
+        const { getByRole, unmount } = await render(<AnswerOption value="apple" label="an apple" layout={layout} status={status} />);
+        await expect.element(getByRole('radio')).toHaveAttribute('aria-checked', checked[status]);
+        await unmount();
+      }
+  });
+
+  it('ızgarada sonuç gelince resim ve kelime yerinden oynamaz, işaret sağ üst köşeye basılır', async () => {
+    const at = (status: (typeof answerOptionStatuses)[number]) => (
+      <div style={{ inlineSize: 160 }}>
+        <AnswerOption value="apple" label="an apple" word="apple" layout="grid" status={status} />
+      </div>
+    );
+    const { container, getByRole, update } = await render(at('idle'));
+    const boxes = () => ['', '__art', '__label'].map((part) => container.querySelector(`.tg-answer-option${part}`)!.getBoundingClientRect()).map(({ x, y, width, height }) => [x, y, width, height].map(Math.round));
+    await vi.waitFor(() => expect(boxes()[1]![3]).toBeGreaterThan(80));
+    const before = boxes();
+    for (const [status, word] of [['selected', 'Checking…'], ['correct', 'Yes'], ['not-yet', 'Not yet'], ['revealed', 'This one'], ['disabled', 'Tried']] as const) {
+      await update(at(status));
+      expect(boxes()).toEqual(before);
+      await expect.element(getByRole('radio')).toHaveAccessibleName(`an apple ${word}`);
+      const pill = container.querySelector('.tg-face-badge__pill')!;
+      expect(pill.textContent).toBe(word);
+      await vi.waitFor(() => {
+        const [card, mark] = [container.querySelector('.tg-answer-option')!.getBoundingClientRect(), pill.getBoundingClientRect()];
+        expect(Math.abs(mark.right - card.right)).toBeLessThan(6);
+        expect(mark.top).toBeLessThan(card.top);
+      });
+    }
+    await vi.waitFor(() => expectNoAxeProblems(container.querySelector('.tg-answer-option__label')!));
+  });
 });

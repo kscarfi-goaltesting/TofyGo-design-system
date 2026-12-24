@@ -1,4 +1,4 @@
-import { AnswerOptionTexts, useMessages, type AnswerOptionProps as CoreAnswerOptionProps } from '@tofygo/core';
+import { AnswerOptionTexts, useLocale, useMessages, type AnswerOptionProps as CoreAnswerOptionProps } from '@tofygo/core';
 import { loadWord } from '@tofygo/art';
 import { CheckIcon, NotYetIcon } from '@tofygo/icons';
 import { cx } from '../internal/cx.ts';
@@ -6,6 +6,7 @@ import { Mark } from '../internal/Mark.tsx';
 import { usePress } from '../internal/press.ts';
 import { SvgArt } from '../internal/SvgArt.tsx';
 import type { WebProps } from '../internal/web-props.ts';
+import { FaceBadge } from '../internal/word-face.tsx';
 
 export interface AnswerOptionProps extends CoreAnswerOptionProps, WebProps<HTMLButtonElement> {
   /** Grubun tek Tab durağı. `AnswerGroup` kendisi verir. */
@@ -16,6 +17,8 @@ export interface AnswerOptionProps extends CoreAnswerOptionProps, WebProps<HTMLB
 
 export function AnswerOption({ value, label, status = 'idle', onChoose, word, source, size = 'lg', layout = 'list', lang = 'en', tabIndex, onFocus, testID, className, id, ref }: AnswerOptionProps) {
   const messages = useMessages(AnswerOptionTexts);
+  const { tag } = useLocale();
+  const grid = layout === 'grid';
   const open = status === 'idle' && onChoose !== undefined;
   const { props } = usePress({ onPress: () => onChoose?.(value), inactive: !open, sound: 'select', ref, id });
   const found = status === 'correct' || status === 'revealed';
@@ -31,28 +34,42 @@ export function AnswerOption({ value, label, status = 'idle', onChoose, word, so
       data-status={status}
       data-inert={!open || undefined}
       data-testid={testID}
-      aria-checked={found || status === 'selected'}
+      // Uygulamanın açtığı cevabı çocuk seçmedi: seçili sayılmaz, "This one" sözü yeter.
+      aria-checked={status === 'correct' || status === 'selected'}
       aria-disabled={!open || undefined}
+      lang={lang}
       tabIndex={tabIndex}
       onFocus={onFocus}
     >
       <span className="tg-state" data-visible={(status !== 'idle' && status !== 'disabled') || undefined} />
       {source !== undefined && <img className="tg-answer-option__art" src={String(source)} alt="" />}
       {source === undefined && word && <SvgArt className="tg-answer-option__art" name={word} load={() => loadWord(word)} />}
-      <span className="tg-answer-option__label" lang={lang}>
+      <span className="tg-answer-option__label">
         {label}
       </span>
-      <span className="tg-answer-option__result">
-        {status !== 'idle' && (
-          <span key={status} className="tg-answer-option__word">
-            {messages[status]}
+      {grid ? (
+        // Resim ve kelime yerinden oynamaz: sonuç öbür kartlardaki gibi köşeye basılır.
+        status !== 'idle' && (
+          <>
+            <span className="tg-hidden" lang={tag}>
+              {messages[status]}
+            </span>
+            <FaceBadge status={status === 'revealed' ? 'correct' : status} label={messages[status]} plain={status === 'selected' || status === 'disabled'} />
+          </>
+        )
+      ) : (
+        <span className="tg-answer-option__result" lang={tag}>
+          {status !== 'idle' && (
+            <span key={status} className="tg-answer-option__word">
+              {messages[status]}
+            </span>
+          )}
+          <span className="tg-answer-option__marks">
+            <Mark icon={CheckIcon} visible={found} tone="correct" />
+            <Mark icon={NotYetIcon} visible={missed} tone="not-yet" turn />
           </span>
-        )}
-        <span className="tg-answer-option__marks">
-          <Mark icon={CheckIcon} visible={found} tone="correct" />
-          <Mark icon={NotYetIcon} visible={missed} tone="not-yet" turn />
         </span>
-      </span>
+      )}
     </button>
   );
 }

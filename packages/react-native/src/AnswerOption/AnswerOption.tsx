@@ -7,11 +7,13 @@ import { CheckIcon, NotYetIcon } from '@tofygo/icons';
 import { useTokens } from '../TofyProvider/context.ts';
 import { imageSource } from '../internal/image-source.ts';
 import { Mark } from '../internal/Mark.tsx';
-import { animate, fade, transition } from '../internal/motion.ts';
+import { animate, fade } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { PressBox } from '../internal/press.tsx';
 import { SettledContext } from '../internal/settled.ts';
 import { StateLayer } from '../internal/StateLayer.tsx';
+import { FaceBadge } from '../internal/word-face.tsx';
+import { VisuallyHidden } from '../VisuallyHidden/VisuallyHidden.tsx';
 
 export interface AnswerOptionProps extends CoreAnswerOptionProps, NativeProps {}
 
@@ -33,9 +35,6 @@ export function AnswerOption({ value, label, status = 'idle', onChoose, word, so
         : { fill: token.fill.correct, border: token.border.correct, line };
   const delay = t.delay.answer;
 
-  // Sonucun yeri baştan ayrılır, kutu uzamaz. Sonuç yokken resim ve yazı ortada durur, sonuç gelince yukarı çıkıp yer açar.
-  const rest = grid && status === 'idle' ? (t.size.icon.sm + token.gap + token.paddingBlock - token.padding) / 2 : 0;
-  const lift = grid && [{ transform: [{ translateY: rest }] }, !settled && transition(t.motion.lift, 'transform')];
   const picture = grid ? token.pictureSize : token.artSize;
   const image = source !== undefined ? imageSource(source) : word && wordSources[word];
 
@@ -44,7 +43,9 @@ export function AnswerOption({ value, label, status = 'idle', onChoose, word, so
       ref={ref}
       testID={testID}
       role="radio"
-      aria-checked={found || status === 'selected'}
+      // Uygulamanın açtığı cevabı çocuk seçmedi: seçili sayılmaz, "This one" sözü yeter.
+      aria-checked={status === 'correct' || status === 'selected'}
+      accessibilityLanguage={lang}
       onPress={() => onChoose?.(value)}
       inactive={!open}
       sound="select"
@@ -58,8 +59,7 @@ export function AnswerOption({ value, label, status = 'idle', onChoose, word, so
           gap: token.gap,
           minHeight: token.height[size],
           paddingHorizontal: token.padding - line,
-          paddingTop: (grid ? token.padding : token.paddingBlock) - line,
-          paddingBottom: token.paddingBlock - line,
+          paddingVertical: (grid ? token.picturePadding : token.paddingBlock) - line,
           borderWidth: line,
           borderColor: status === 'disabled' ? token.border.disabled : token.border.default,
           backgroundColor: status === 'disabled' ? token.fill.disabled : token.fill.default,
@@ -70,31 +70,40 @@ export function AnswerOption({ value, label, status = 'idle', onChoose, word, so
     >
       <StateLayer visible={status !== 'idle' && status !== 'disabled'} {...state} radius={token.radius} boxLine={line} settled={settled} />
       {image && (
-        <Animated.View style={lift}>
-          <Image source={image} style={{ width: picture, height: picture, maxWidth: '100%' }} resizeMode="contain" accessible={false} />
-        </Animated.View>
+        <Image source={image} style={{ width: picture, height: picture, maxWidth: '100%' }} resizeMode="contain" accessible={false} />
       )}
-      <Animated.View style={[grid ? styles.caption : styles.label, lift]}>
+      <View style={grid ? styles.caption : styles.label}>
         <Text accessibilityLanguage={lang} style={[token.type, { color: t.text.default }, grid && styles.center]}>
           {label}
         </Text>
-      </Animated.View>
-      <View style={[styles.result, { gap: token.gap }, grid && { minHeight: t.size.icon.sm }]}>
-        {status !== 'idle' && (
-          <Animated.View key={status} style={[styles.word, !settled && animate([fade, t.motion.fade, { delay }])]}>
-            <Text style={[t.type.helperStrong, { color: t.text.default }]}>{messages[status]}</Text>
-          </Animated.View>
-        )}
-        {found && <Mark icon={CheckIcon} visible tone="correct" delay={delay} settled={settled} />}
-        {missed && <Mark icon={NotYetIcon} visible tone="not-yet" turn delay={delay} settled={settled} />}
       </View>
+      {grid ? (
+        // Resim ve kelime yerinden oynamaz: sonuç öbür kartlardaki gibi köşeye basılır.
+        status !== 'idle' && (
+          <>
+            <VisuallyHidden>{messages[status]}</VisuallyHidden>
+            <FaceBadge status={status === 'revealed' ? 'correct' : status} label={messages[status]} plain={status === 'selected' || status === 'disabled'} delay={delay} />
+          </>
+        )
+      ) : (
+        <View style={[styles.result, { gap: token.gap }]}>
+          {status !== 'idle' && (
+            <Animated.View key={status} style={[styles.word, !settled && animate([fade, t.motion.fade, { delay }])]}>
+              <Text style={[t.type.helperStrong, { color: t.text.default }]}>{messages[status]}</Text>
+            </Animated.View>
+          )}
+          {found && <Mark icon={CheckIcon} visible tone="correct" delay={delay} settled={settled} />}
+          {missed && <Mark icon={NotYetIcon} visible tone="not-yet" turn delay={delay} settled={settled} />}
+        </View>
+      )}
     </PressBox>
   );
 }
 
 const styles = StyleSheet.create({
   box: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', alignContent: 'center' },
-  tile: { flexDirection: 'column', flexWrap: 'nowrap', justifyContent: 'flex-start' },
+  // Çizim ve kelime ortada durur, sonuç gelince ikisi de kıpırdamaz.
+  tile: { flexDirection: 'column', flexWrap: 'nowrap', justifyContent: 'center' },
   // Daralabilseydi Yoga tabanını 0 sayar, sonuç alta inmek yerine yazıyı ezerdi.
   // token-dışı: web'deki `5ch`in karşılığı, ikonun yanında en az bu kadar yazı kalır
   label: { flexGrow: 1, flexShrink: 0, flexBasis: 72, maxWidth: '100%' },

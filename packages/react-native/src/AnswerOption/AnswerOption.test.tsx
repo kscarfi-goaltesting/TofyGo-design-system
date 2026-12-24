@@ -43,4 +43,12 @@ describe('AnswerOption', () => {
     expect(getByTestId('xl')).toHaveStyle({ minHeight: 64 });
     expect(getAllByText('an apple')[0]).toHaveProp('accessibilityLanguage', 'en');
   });
+
+  it('uygulamanın açtığı cevap seçili sayılmaz, sözü iki dizilişte de okunur', async () => {
+    for (const layout of ['list', 'grid'] as const) {
+      const { getByRole, unmount } = await render(<AnswerOption value="apple" label="an apple" layout={layout} status="revealed" />);
+      expect(getByRole('radio', { name: /an apple.*This one/ })).not.toBeChecked();
+      await unmount();
+    }
+  });
 });

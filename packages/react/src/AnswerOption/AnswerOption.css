@@ -106,12 +106,12 @@
   display: none;
 }
 
+/* Kart biçimi: çizim ve kelime ortada durur, sonuç gelince ikisi de kıpırdamaz. */
 .tg-answer-option:where([data-layout='grid']) {
   flex-flow: column nowrap;
-  justify-content: flex-start;
-  padding-block: calc(var(--tg-answer-option-padding) - var(--_line)) calc(var(--tg-answer-option-padding-block) - var(--_line));
+  justify-content: center;
+  padding-block: calc(var(--tg-answer-option-picture-padding) - var(--_line));
   text-align: center;
-  --_rest: calc((var(--tg-size-icon-sm) + var(--tg-answer-option-gap) + var(--tg-answer-option-padding-block) - var(--tg-answer-option-padding)) / 2);
 }
 
 .tg-answer-option:where([data-layout='grid']) .tg-answer-option__art {
@@ -122,20 +122,6 @@
 .tg-answer-option:where([data-layout='grid']) .tg-answer-option__label {
   flex: 0 1 auto;
   max-inline-size: 100%;
-}
-
-/* Sonucun yeri baştan ayrılır, kutu uzamaz. Sonuç yokken resim ve yazı ortada durur, sonuç gelince yukarı çıkıp yer açar. */
-.tg-answer-option:where([data-layout='grid']) .tg-answer-option__result {
-  max-inline-size: 100%;
-  min-block-size: var(--tg-size-icon-sm);
-}
-
-.tg-answer-option:where([data-layout='grid']) :where(.tg-answer-option__art, .tg-answer-option__label) {
-  transition: transform var(--tg-motion-lift);
-}
-
-.tg-answer-option:where([data-layout='grid'][data-status='idle']) :where(.tg-answer-option__art, .tg-answer-option__label) {
-  transform: translateY(var(--_rest));
 }
 
 @media (forced-colors: active) {

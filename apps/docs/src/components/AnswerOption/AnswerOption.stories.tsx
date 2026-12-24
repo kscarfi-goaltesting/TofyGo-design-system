@@ -1,5 +1,5 @@
 import { answerOptionStatuses } from '@tofygo/core';
-import { AnswerOption, Stack } from '@tofygo/ui';
+import { AnswerOption, Grid, Stack } from '@tofygo/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const meta = {
@@ -17,6 +17,17 @@ export const NotYet: Story = { args: { status: 'not-yet' } };
 export const Checking: Story = { args: { status: 'selected' } };
 export const Tried: Story = { args: { status: 'disabled' } };
 export const WithPicture: Story = { args: { word: 'apple', label: 'an apple', value: 'apple' } };
+
+/** Izgaradaki şık: sonuç sağ üst köşeye basılır, çizim ve kelime yerinde kalır. */
+export const Tiles: Story = {
+  render: () => (
+    <Grid itemWidth="xs" maxColumns={2} gap="md">
+      {answerOptionStatuses.map((status) => (
+        <AnswerOption key={status} layout="grid" value={status} label="an apple" word="apple" status={status} onChoose={() => {}} />
+      ))}
+    </Grid>
+  ),
+};
 
 export const Overview: Story = {
   render: () => (
