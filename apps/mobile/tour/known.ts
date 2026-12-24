@@ -2,7 +2,8 @@ import type { Stop } from './protocol.ts';
 import type { Platform } from './device.ts';
 
 export interface Result extends Stop {
-  platform: Platform;
+  /** `android-dar`: aynı emülatör, 360 dp ekran ve yüzde 200 yazı. */
+  platform: Platform | 'android-dar';
   /** `drawn` çizildi, `error` çizildi ama hata verdi, `silent` işaret gelmedi. */
   result: 'drawn' | 'error' | 'silent';
   seconds: number;

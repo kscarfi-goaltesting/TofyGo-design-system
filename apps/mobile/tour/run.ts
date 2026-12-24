@@ -3,6 +3,8 @@
 //   node tour/run.ts --platform android --part 1/3 --out KLASÖR
 //   --filter=dialog--,--default   yalnızca bu parçalardan birini içeren hikâyeler
 //   --tree                        Android: `default` hikâyelerinin erişilebilirlik ağacı da alınır
+//   --name android-dar            görüntülerin klasörü ve sonuçtaki adı, verilmezse platformun adı
+//   --light                       koyu tema gezilmez
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { join } from 'node:path';
@@ -17,11 +19,13 @@ import { dumpTree, touchable, type Node } from './tree.ts';
 const { values: o } = parseArgs({
   options: {
     platform: { type: 'string', default: 'android' },
+    name: { type: 'string' },
     part: { type: 'string', default: '1/1' },
     filter: { type: 'string', default: '' },
     out: { type: 'string', default: '.tmp/tur' },
     port: { type: 'string', default: '8099' },
     tree: { type: 'boolean', default: false },
+    light: { type: 'boolean', default: false },
   },
 });
 /** Uygulama bu süreler (ms) içinde ses vermezse çökmüş ya da takılmış sayılır. `change`: ekran önceki hikâyede kaldıysa bu kadar beklenir. */
@@ -31,8 +35,8 @@ const frames = 5;
 /** Uzun sayfanın en fazla bu kadar ekranı alınır. */
 const longest = 10;
 
-const platform = o.platform as Platform;
-const device = devices[platform];
+const device = devices[o.platform as Platform];
+const platform = (o.name ?? o.platform) as Result['platform'];
 const folder = join(o.out, platform);
 mkdirSync(folder, { recursive: true });
 
@@ -92,7 +96,8 @@ async function look(old?: Buffer) {
 device.prepare(o.port);
 const began = Date.now();
 let turn = await open();
-const { stops, broken } = turn.say as Hello;
+const { stops: planned, broken } = turn.say as Hello;
+const stops = planned.filter(({ theme }) => !o.light || theme === 'light');
 console.log(`${stops.length} durak, açılış ${Math.round((Date.now() - began) / 1000)} sn`);
 const results: Result[] = [];
 const trees: Record<string, Node[] | null> = {};

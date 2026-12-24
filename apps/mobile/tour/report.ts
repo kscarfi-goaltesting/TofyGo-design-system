@@ -1,6 +1,6 @@
 // Turun parçalarını tek klasörde toplar: `sonuc.json`, erişilebilirlik ağaçları ve grup başına kolaj.
 //   node tour/report.ts KLASÖR
-// Klasörde `android/` ve `ios/` görüntüleri ile `sonuc-*.json` dosyaları hazır durur.
+// Klasörde `android/`, `android-dar/` ve `ios/` görüntüleri ile `sonuc-*.json` dosyaları hazır durur.
 import { appendFileSync, existsSync, globSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -38,7 +38,7 @@ const sum = (platform: Result['platform']) => {
   const count = (kind: Result['result']) => all.filter(({ result }) => result === kind).length;
   return { stories: new Set(all.map(({ id }) => id)).size, pictures: all.length, drawn: count('drawn'), error: count('error'), silent: count('silent'), seconds: Math.round(all.reduce((total, { seconds }) => total + seconds, 0)) };
 };
-const platforms = (['android', 'ios'] as const).filter((platform) => results.some((result) => result.platform === platform));
+const platforms = (['android', 'android-dar', 'ios'] as const).filter((platform) => results.some((result) => result.platform === platform));
 const summary = Object.fromEntries(platforms.map((platform) => [platform, sum(platform)]));
 const { GITHUB_SERVER_URL: host, GITHUB_REPOSITORY: repo, GITHUB_RUN_ID: run, GITHUB_SHA: commit = null } = process.env;
 writeFileSync(join(folder, 'sonuc.json'), JSON.stringify({ commit, run: run ? `${host}/${repo}/actions/runs/${run}` : null, summary, known, broken, results }, null, 1));

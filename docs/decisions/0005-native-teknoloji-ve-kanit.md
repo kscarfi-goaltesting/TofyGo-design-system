@@ -51,6 +51,8 @@ Android, native kodu değiştiren her gönderimde çalışır. iOS faz sonunda �
 
 Bütün çalışma yaklaşık 75 dakika sürer; Android ilk yarım saatte biter, gerisi iPhone'u bekler.
 
+Android'de dördüncü bir parça `overview` hikâyelerini ve örnek ekranları 360 dp genişlikte, yüzde 200 yazıyla çizer (`android-dar/`). Taşan, kesilen ya da üst üste binen yazı orada görünür: turun asıl telefonu 411 dp'dir ve o genişlikte satır bölünmediği için üç taşma turdan geçmişti.
+
 **Mac sırası.** GitHub'ın Mac makineleri ara ara tükeniyor; 15 dakikada makine çıkmazsa GitHub işi iptal eder. Çalışmanın sayfasındaki "Re-run failed jobs" yalnızca iptal olanları yeniden sıraya koyar: biten işler yeniden koşmaz, iPhone görüntüleri Android'inkilerin yanına eklenir.
 
 **Ekran görüntüleri depoda ayrı bir dala konur** (`native-goruntuler`). Actions'ın çıktı dosyaları `*.blob.core.windows.net` adresinden iner ve bu ortamın ağ ayarı orayı kapatıyor. Ayrı dal, ağ izni istemez. Dal `main` ile birleşmez, her çalışmada baştan yazılır; depo büyümez.
