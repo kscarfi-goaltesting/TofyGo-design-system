@@ -19,6 +19,9 @@ export default {
     { topic: 'Üst sınır', text: '`maxColumns` geniş ekranda da aşılmaz.' },
     { topic: 'Dar kap', text: 'Parça kabından geniş olamaz. En sonunda tek sütuna iner.' },
     { topic: 'Yükseklik', text: 'Aynı satırdaki kartlar en uzununa eşitlenir.' },
+    { topic: 'Uzun metin', text: 'Yazısı uzayan kart satırını uzatır. Aynı satırdaki öbür kartlar da onunla uzar.' },
+    { topic: 'Boş hâl', text: 'Parça yoksa yer kaplamaz. Listenin boş olduğunu `EmptyState` söyler.' },
+    { topic: 'Hata hâli', text: 'Yoktur: yalnızca dizer. Yüklenemeyen listenin yerine `Alert` konur.' },
   ],
   motion: { moments: [] },
   writing: {

@@ -44,6 +44,16 @@ describe('Grid', () => {
     expect(boxes[2]!.width).toBe(boxes[0]!.width);
   });
 
+  it('yazı büyüyünce sütun azalır, kelime ortadan bölünmez', async () => {
+    expect((await columnsAt(342, { itemWidth: 'sm' })).columns).toBe(2);
+    document.documentElement.style.fontSize = '200%';
+    try {
+      expect((await columnsAt(342, { itemWidth: 'sm' })).columns).toBe(1);
+    } finally {
+      document.documentElement.style.fontSize = '';
+    }
+  });
+
   it('çok dar kapta parça kabı aşmaz', async () => {
     const { boxes } = await columnsAt(200, { itemWidth: 'lg' });
     expect(boxes[0]!.width).toBe(200);

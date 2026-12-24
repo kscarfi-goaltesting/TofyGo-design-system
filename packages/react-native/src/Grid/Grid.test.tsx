@@ -1,3 +1,4 @@
+import { Dimensions } from 'react-native';
 import { fireEvent } from '@testing-library/react-native';
 import { render } from '../../test/render.tsx';
 import { Text } from '../Text/Text.tsx';
@@ -18,7 +19,12 @@ const widthsAt = async (width: number, props: Partial<GridProps> = {}) => {
   return found;
 };
 
+const textAt = (fontScale: number) => jest.spyOn(Dimensions, 'get').mockReturnValue({ width: 390, height: 844, scale: 3, fontScale });
+
 describe('Grid', () => {
+  beforeEach(() => void textAt(1));
+  afterEach(() => jest.restoreAllMocks());
+
   it('sütun sayısını kabın genişliği belirler', async () => {
     expect(await widthsAt(320)).toBe(320);
     expect(await widthsAt(520)).toBe(252);
@@ -31,5 +37,11 @@ describe('Grid', () => {
 
   it('parça genişliği değişince sütun sayısı da değişir', async () => {
     expect(await widthsAt(342, { itemWidth: 'xs' })).toBe(163);
+  });
+
+  it('telefonun yazısı büyüyünce sütun azalır, kelime ortadan bölünmez', async () => {
+    textAt(2);
+    expect(await widthsAt(342, { itemWidth: 'xs' })).toBe(342);
+    expect(await widthsAt(1024)).toBe(504);
   });
 });

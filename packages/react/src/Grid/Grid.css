@@ -1,5 +1,6 @@
 /*
  * Sütun sayısını kabın genişliği belirler: her sütun en az `--_item` kadardır, en çok `--_most` sütun olur.
+ * En dar sütun yazıyla birlikte büyür: büyük yazıda sütun azalır, kelime ortadan bölünmez.
  * Tek kalan kart sütununda durur, satırı doldurmak için uzamaz.
  */
 .tg-grid {

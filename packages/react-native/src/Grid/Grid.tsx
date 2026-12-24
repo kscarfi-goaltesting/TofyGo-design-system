@@ -14,7 +14,9 @@ export function Grid({ children, itemWidth = 'md', maxColumns = Infinity, gap = 
   const rowItem = useRowItem();
   const space = t.space[gap];
   const across = width ?? window.width;
-  const columns = Math.max(1, Math.min(maxColumns, Math.floor((across + space) / (t.grid.item[itemWidth] + space))));
+  // Yazı büyüyünce parça da genişler, sütun azalır: öğretilen kelime ortadan bölünmez.
+  const least = t.grid.item[itemWidth] * Math.max(1, window.fontScale);
+  const columns = Math.max(1, Math.min(maxColumns, Math.floor((across + space) / (least + space))));
   // Ekran noktasına yuvarlanır: toplam kabı bir kesir bile aşarsa son sütun alta düşer.
   const cell = Math.floor(((across - space * (columns - 1)) / columns) * PixelRatio.get()) / PixelRatio.get();
   return (
