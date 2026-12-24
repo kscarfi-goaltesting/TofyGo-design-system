@@ -14,9 +14,13 @@
   --_audio: calc(var(--tg-audio-button-size-md) + var(--tg-flash-card-gap));
 }
 
-/* Ses gelmeyince butonun altına bir cümle yazılır; ona da yer açılır. */
-.tg-flash-card:where([data-failed]) .tg-flash-card__face {
-  padding-block-end: calc(var(--tg-flash-card-padding) + var(--_audio) + var(--tg-word-face-message));
+/* Ses gelmeyince butonun altına bir cümle yazılır; ona da yer açılır. İz o cümleye yer bırakır. */
+.tg-flash-card:where([data-failed]) {
+  --_audio: calc(var(--tg-audio-button-size-md) + var(--tg-flash-card-gap) + var(--tg-word-face-message));
+}
+
+.tg-flash-card:where([data-failed]) .tg-flash-card__room {
+  display: none;
 }
 
 .tg-flash-card__card {
@@ -49,6 +53,23 @@
   border-radius: var(--_radius);
   background-color: var(--tg-flash-card-front-fill);
   --_empty: var(--tg-flash-card-front-paw);
+}
+
+/* Yazının üstünde ve altında kalan eşit boşluk. İz alttakinde durur: yazı izin yerine hiç giremez. */
+.tg-flash-card__room {
+  position: relative;
+  flex: 1 1 0;
+  align-self: stretch;
+}
+
+/* Boşluk kartın kenarına kadar açılır. Dinle butonu varsa iz onun sağında kalır. */
+.tg-flash-card__room .tg-face-paw {
+  inset-block: var(--tg-space-xs) calc((var(--tg-flash-card-padding) + var(--_audio)) * -1);
+  inset-inline-end: calc(var(--tg-flash-card-padding) * -1);
+}
+
+.tg-flash-card:where([data-audio]) .tg-flash-card__room .tg-face-paw {
+  inset-inline-start: calc(50% + var(--tg-audio-button-size-md) / 2 + var(--tg-flash-card-gap));
 }
 
 .tg-flash-card__face--back {

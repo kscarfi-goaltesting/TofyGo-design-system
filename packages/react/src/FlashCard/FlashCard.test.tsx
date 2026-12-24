@@ -1,6 +1,7 @@
 import type { CreateAudio } from '@tofygo/core';
 import { userEvent } from 'vitest/browser';
 import { describe, expect, it, vi } from 'vitest';
+import { pawHits, pawParts } from '../../test/paw.ts';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { FlashCard } from './FlashCard.tsx';
 
@@ -72,5 +73,45 @@ describe('FlashCard', () => {
     const [front, back] = [...container.querySelectorAll<HTMLElement>('.tg-flash-card__face')];
     expect(back!.offsetHeight).toBeGreaterThan(400);
     expect(front!.offsetHeight).toBe(back!.offsetHeight);
+  });
+
+  it('yüzde 200 yazıda kelime tek parça kalır, sığacağı kadar küçülür', async () => {
+    document.documentElement.style.fontSize = '200%';
+    try {
+      const { container } = await render(
+        <div style={{ width: 342 }}>
+          <FlashCard text="umbrella" word="umbrella" back="It keeps you dry in the rain." />
+        </div>,
+      );
+      const word = container.querySelector<HTMLElement>('.tg-word-face__text')!;
+      const line = document.createRange();
+      line.selectNodeContents(word);
+      expect(line.getClientRects()).toHaveLength(1);
+      expect(parseFloat(getComputedStyle(word).fontSize)).toBeGreaterThan(36);
+      expect(container.scrollWidth).toBeLessThanOrEqual(container.clientWidth);
+    } finally {
+      document.documentElement.style.fontSize = '';
+    }
+  });
+
+  it('pati izi hiçbir yüzde yazının ve dinle butonunun altına girmez', async () => {
+    const createAudio: CreateAudio = () => ({ play: vi.fn(), pause: vi.fn(), seek: vi.fn(), setRate: vi.fn(), dispose: vi.fn() });
+    const long = 'It is raining, so we take the small yellow umbrella and we walk to the station together.';
+    const cards = [
+      <FlashCard text="umbrella" word="umbrella" back="It keeps you dry." />,
+      <FlashCard text="umbrella" word="umbrella" back={long} audio="umbrella.mp3" />,
+      <FlashCard text="because" back={long} />,
+      <FlashCard text={long} back="It keeps you dry." audio="umbrella.mp3" />,
+    ];
+    for (const width of [280, 342])
+      for (const [index, ui] of cards.entries()) {
+        const { container, unmount } = await render(<div style={{ width }}>{ui}</div>, { createAudio });
+        const faces = [...container.querySelectorAll('.tg-flash-card__face')];
+        expect(faces.map((face) => pawHits(face, '.tg-word-face__text, .tg-flash-card__meaning'))).toEqual([[], []]);
+        expect(pawHits(container, '.tg-audio-button__press')).toEqual([]);
+        // Kısa yazıda iz gerçekten görünür, sınav boş yere geçmez.
+        if (width === 342 && index === 0) for (const face of faces) expect(pawParts(face).length).toBeGreaterThan(1);
+        await unmount();
+      }
   });
 });

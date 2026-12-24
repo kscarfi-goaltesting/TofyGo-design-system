@@ -44,6 +44,23 @@ export function FlashCard({ text, word, source, back, backLang = 'en', audio, fl
       <Icon icon={FlashcardsIcon} size="md" />
     </View>
   );
+  // Yazının üstünde ve altında kalan eşit boşluk. İz alttakinde durur: yazı izin yerine hiç giremez, uzadıkça iz küçülür.
+  const room = !sound.failed && <View style={styles.room} />;
+  const pawRoom = (color: string) =>
+    !sound.failed && (
+      <View style={styles.room}>
+        <FacePaw
+          corner="bottom"
+          color={color}
+          radius={token.radius}
+          style={[
+            { top: t.space.xs, bottom: -face.paddingBottom, start: 0, end: -token.padding },
+            // Dinle butonu varsa iz onun sağında kalır.
+            sound.has && { start: '50%', marginStart: t.audioButton.size.md / 2 + token.gap },
+          ]}
+        />
+      </View>
+    );
   return (
     <View style={[upTo, style]}>
       <PressBox
@@ -63,17 +80,19 @@ export function FlashCard({ text, word, source, back, backLang = 'en', audio, fl
           motion={t.motion.flip}
           front={
             <View style={[styles.face, face, { backgroundColor: token.front.fill }]}>
-              <FacePaw color={token.front.paw} radius={token.radius} />
+              {room}
               <WordFace text={text} word={word} source={source} size="lg" speaking={sound.speaking} />
+              {pawRoom(token.front.paw)}
               {hint}
             </View>
           }
           back={
             <View style={[styles.face, face, { backgroundColor: token.back.fill }]}>
-              <FacePaw color={token.back.paw} radius={token.radius} />
+              {room}
               <Text accessibilityLanguage={backLang} style={[token.backType, styles.meaning, { color: t.text.default }]}>
                 {back}
               </Text>
+              {pawRoom(token.back.paw)}
               {hint}
             </View>
           }
@@ -91,6 +110,7 @@ export function FlashCard({ text, word, source, back, backLang = 'en', audio, fl
 
 const styles = StyleSheet.create({
   face: { alignItems: 'center', justifyContent: 'center' },
+  room: { flexGrow: 1, flexShrink: 1, flexBasis: 0, alignSelf: 'stretch' },
   meaning: { textAlign: 'center' },
   hint: { position: 'absolute' },
   audio: { position: 'absolute', alignSelf: 'center' },

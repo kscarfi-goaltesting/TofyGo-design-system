@@ -11,7 +11,7 @@ export default {
   anatomy: {
     story: 'WithAudio',
     parts: [
-      { name: 'Kart', selector: '.tg-flash-card__card', text: 'Tek renkli büyük yüzey. Köşesinden dev pati izi taşar.' },
+      { name: 'Kart', selector: '.tg-flash-card__card', text: 'Tek renkli büyük yüzey. Sağ alt köşesinden pati izi taşar.' },
       { name: 'Çizim', selector: '.tg-flash-card__face .tg-word-face__art', text: 'Kelimenin çizimi. Çalarken kalkar.' },
       { name: 'Kelime', selector: '.tg-flash-card__face .tg-word-face__text', text: 'Öğretilen kelime, Atkinson ile.' },
       { name: 'Dönme işareti', selector: '.tg-flash-card__hint', text: 'Kartın arkası olduğunu gösterir.' },
@@ -26,9 +26,13 @@ export default {
   behavior: [
     { topic: 'Dokunma', text: 'Kartın her yeri çevirir. Yeniden dokununca ön yüze döner.' },
     { topic: 'Boy', text: 'En az 400 px yüksektir. Uzun cümlede iki yüz birlikte uzar.' },
-    { topic: 'Geniş kap', text: 'Kart 400 px’ten geniş olmaz.' },
+    { topic: 'Pati izi', text: 'Yazının altında kalan boşluktadır, yazıya ve butona değmez. Yazı uzayınca küçülür, yer kalmayınca çizilmez.' },
+    { topic: 'Dar kap', text: 'Kart kabını doldurur ve onunla daralır. Geniş yerde 400 px’te durur.' },
     { topic: 'Dil', text: 'Arka yüz Türkçeyse `backLang="tr"` verilir; ekran okuyucu onu Türkçe okur.' },
     { topic: 'Deste', text: '"Again" ve "I know it" butonları kartın dışındadır; sırayı uygulama yönetir.' },
+    { topic: 'Uzun metin', text: 'Yazı alt satıra iner ve kart uzar. Uzun cümlede iki yüz birlikte büyür.' },
+    { topic: 'Boş hâl', text: 'Çizim verilmezse kelime ön yüzün ortasında durur. Ses verilmezse buton çizilmez.' },
+    { topic: 'Hata hâli', text: 'Ses gelmezse butonun altında ne olduğu yazar. Kart yine döner.' },
   ],
   motion: {
     story: 'WithAudio',
