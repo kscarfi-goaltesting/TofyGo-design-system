@@ -1,0 +1,97 @@
+import { useState } from 'react';
+import { useLocale, useMessages, useNumberInput, type NumberInputProps as CoreNumberInputProps } from '@tofygo/core';
+import { MinusIcon, PlusIcon } from '@tofygo/icons';
+import { useDisabled } from '../internal/disabled.ts';
+import { FieldAction } from '../internal/field-action.tsx';
+import { FieldBox, FieldShell, useField } from '../internal/field.tsx';
+import type { WebFieldProps, WebProps } from '../internal/web-props.ts';
+
+export interface NumberInputProps extends CoreNumberInputProps, WebProps<HTMLInputElement>, WebFieldProps {}
+
+export function NumberInput({ value, defaultValue, onChange, min, max, step, unit, size = 'md', message, disabled: off, readOnly, name, form, required, testID, className, id, ref, ...field }: NumberInputProps) {
+  const messages = useMessages().NumberInput;
+  const { locale } = useLocale();
+  const disabled = useDisabled(off);
+  const number = useNumberInput({ value, defaultValue, onChange, min, max, step, locale });
+  const [corrected, setCorrected] = useState(false);
+  const [said, setSaid] = useState(0);
+  const written = (part: number) => part.toLocaleString(locale);
+  const range = min !== undefined && max !== undefined ? messages.between(written(min), written(max)) : min !== undefined ? messages.atLeast(written(min)) : max !== undefined ? messages.atMost(written(max)) : undefined;
+  // Sınırın dışında yazılan sayı kendiliğinden değişir. Neden değiştiğini alan söyler.
+  const note = message ?? (corrected ? range : undefined);
+  const { ids, aria } = useField({ ...field, message: note, id });
+  const spoken = unit && number.text ? `${number.text} ${unit}` : number.text;
+  const closed = disabled || readOnly;
+  const press = (change: () => void) => () => {
+    setCorrected(false);
+    setSaid((count) => count + 1);
+    change();
+  };
+  const action = (at: 'start' | 'end') => {
+    const [icon, name, change, can] = at === 'start' ? [MinusIcon, messages.decrease, number.decrease, number.canDecrease] : [PlusIcon, messages.increase, number.increase, number.canIncrease];
+    return <FieldAction icon={icon} label={name(field.label)} onPress={press(change)} size={size} look="step" at={at} inactive={closed || !can} skipTab />;
+  };
+  return (
+    <FieldShell
+      {...field}
+      ids={ids}
+      message={note}
+      className={className}
+      aside={
+        // Odak butondayken alanın değişen değerini okuyucu kendiliğinden söylemez.
+        <span className="tg-hidden" role="status">
+          {said > 0 ? spoken : ''}
+        </span>
+      }
+    >
+      <FieldBox size={size} status={field.status} disabled={disabled} readOnly={readOnly} className="tg-number-input">
+        {action('start')}
+        <span className="tg-number-input__value">
+          <span className="tg-number-input__size" data-value={number.text}>
+            <input
+              {...aria}
+              ref={ref}
+              id={ids.control}
+              className="tg-field__control"
+              role="spinbutton"
+              inputMode={step === undefined || Number.isInteger(step) ? 'numeric' : 'decimal'}
+              autoComplete="off"
+              size={1}
+              aria-valuenow={number.value ?? undefined}
+              aria-valuemin={min}
+              aria-valuemax={max}
+              aria-valuetext={spoken || undefined}
+              value={number.text}
+              onChange={(event) => {
+                setCorrected(false);
+                setSaid(0);
+                number.write(event.target.value);
+              }}
+              onBlur={() => number.commit() && setCorrected(true)}
+              onKeyDown={(event) => {
+                if (event.nativeEvent.isComposing) return;
+                if (event.key === 'Enter') setCorrected(number.commit());
+                if (closed || (event.key !== 'ArrowUp' && event.key !== 'ArrowDown')) return;
+                event.preventDefault();
+                setCorrected(false);
+                (event.key === 'ArrowUp' ? number.increase : number.decrease)();
+              }}
+              disabled={disabled}
+              readOnly={readOnly}
+              name={name}
+              form={form}
+              required={required}
+              data-testid={testID}
+            />
+          </span>
+          {unit && (
+            <span className="tg-field__suffix" aria-hidden="true">
+              {unit}
+            </span>
+          )}
+        </span>
+        {action('end')}
+      </FieldBox>
+    </FieldShell>
+  );
+}

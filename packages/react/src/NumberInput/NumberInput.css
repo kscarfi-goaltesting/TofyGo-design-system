@@ -1,0 +1,38 @@
+.tg-number-input {
+  max-inline-size: var(--tg-number-input-max-width);
+}
+
+/* Sayı ve birimi birlikte ortada durur. */
+.tg-number-input__value {
+  display: flex;
+  flex: 1 1 auto;
+  gap: var(--tg-number-input-gap);
+  align-items: baseline;
+  justify-content: center;
+  min-inline-size: 0;
+}
+
+/* Giriş yazdığı sayı kadar yer tutar: görünmeyen aynı yazı genişliği verir. */
+.tg-number-input__size {
+  display: inline-grid;
+  min-inline-size: 1ch;
+  max-inline-size: 100%;
+  font-variant-numeric: tabular-nums;
+}
+
+.tg-number-input__size::after {
+  grid-area: 1 / 1;
+  overflow: hidden;
+  visibility: hidden;
+  /* token-dışı: imlecin kalınlığı */
+  padding-inline: 1px;
+  white-space: pre;
+  content: attr(data-value);
+}
+
+.tg-number-input__size :where(input) {
+  grid-area: 1 / 1;
+  inline-size: 0;
+  min-inline-size: 100%;
+  text-align: center;
+}
