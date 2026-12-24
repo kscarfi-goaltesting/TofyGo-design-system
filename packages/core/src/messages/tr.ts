@@ -245,6 +245,7 @@ export const ProcessFrames: Messages['ProcessFrames'] = {
   moved: (frame, place, count) => `${place}. sıra, toplam ${count}: ${frame}`,
   earlier: (frame) => `Öne al: ${frame}`,
   later: (frame) => `Arkaya al: ${frame}`,
+  result: (right, count) => (right === count ? 'Evet! Hepsi yerinde.' : `${count} kareden ${right} tanesi yerinde. Henüz değil.`),
   correct: 'Yerinde',
   'not-yet': 'Henüz değil',
 };
@@ -307,6 +308,7 @@ export const MemoryTile: Messages['MemoryTile'] = {
 export const MatchPair: Messages['MatchPair'] = {
   left: 'Sol taraf',
   right: 'Sağ taraf',
+  keyboard: 'Ok tuşlarıyla gez, Boşluk tuşuyla seç.',
   selected: (text) => `Seçildi: ${text}. Şimdi eşini seç.`,
   matched: (text) => `${text}: eşi bulundu.`,
   'not-yet': 'Henüz eş değil.',
@@ -402,6 +404,10 @@ export const TofyStage: Messages['TofyStage'] = {
   walk: 'Tofy yürüyor.',
   'pass-by': 'Tofy iz bırakarak yürüyüp geçiyor.',
   rest: 'Tofy oturmuş, gözleri kapalı dinleniyor.',
+  passport: 'Tofy mor bir pasaport uzatıyor.',
+  suitcase: 'Tofy mor bir valiz hazırlıyor.',
+  map: 'Tofy haritaya bakıyor.',
+  waiting: 'Tofy oturmuş, yukarı bakıyor.',
   greet: 'Tofy’ye selam ver',
 };
 

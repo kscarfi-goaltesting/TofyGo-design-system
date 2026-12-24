@@ -293,6 +293,8 @@ export const ProcessFrames = {
   moved: (frame: string, place: number, count: number) => `Place ${place} of ${count}: ${frame}`,
   earlier: (frame: string) => `Move earlier: ${frame}`,
   later: (frame: string) => `Move later: ${frame}`,
+  /** Sıra denetlenince okunur. */
+  result: (right: number, count: number) => (right === count ? 'Yes! All in place.' : `${right} of ${count} in place. Not yet.`),
   correct: 'In place',
   'not-yet': 'Not yet',
 };
@@ -365,6 +367,7 @@ export const MemoryTile = {
 export const MatchPair = {
   left: 'Left side',
   right: 'Right side',
+  keyboard: 'Use arrow keys to move, Space to pick.',
   selected: (text: string) => `Picked: ${text}. Now pick its pair.`,
   matched: (text: string) => `${text}: pair found.`,
   'not-yet': 'Not a pair yet.',
@@ -473,6 +476,10 @@ export const TofyStage = {
   walk: 'Tofy is walking.',
   'pass-by': 'Tofy walks past, leaving paw prints.',
   rest: 'Tofy sits and rests, eyes closed.',
+  passport: 'Tofy holds out a purple passport.',
+  suitcase: 'Tofy packs a purple suitcase.',
+  map: 'Tofy looks at a map.',
+  waiting: 'Tofy sits and looks up.',
   /** Dokununca selam veren Tofy'nin buton adı. */
   greet: 'Say hi to Tofy',
 };

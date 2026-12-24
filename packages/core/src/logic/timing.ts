@@ -40,7 +40,7 @@ export const timing = {
   toast: 6000,
   /** Eşleşmeyen iki kartın açık kaldığı süre. Çocuk ikisini de okuyabilmeli. */
   memoryHold: 1200,
-  /** İçinde eylem olan haber daha uzun kalır. */
+  /** İçinde eylem olan haber daha uzun kalır. Web'de süre verilmediyse kapatılana kadar durur (WCAG 2.2.1). */
   toastWithAction: 10_000,
   /** Yazarak seçmede iki tuş arasındaki en uzun ara. */
   typeahead: 1000,

@@ -9,7 +9,10 @@ export interface FieldsetProps extends CommonProps {
   description?: string | undefined;
   /** Birlikte cevaplanan alanlar. */
   children: ReactNode;
-  /** Sonuç. `not-yet` düzeltilecek bir şey olduğunu ikon ve cümleyle söyler. */
+  /**
+   * Sonuç. `not-yet` düzeltilecek bir şey olduğunu ikon ve cümleyle söyler.
+   * @default 'default'
+   */
   status?: FieldStatus | undefined;
   /** Sonucun cümlesi: ne olduğunu ve ne yapılacağını söyler. */
   message?: string | undefined;

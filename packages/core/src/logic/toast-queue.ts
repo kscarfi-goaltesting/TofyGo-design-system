@@ -8,6 +8,8 @@ export interface ToastEntry<T> {
   content: T;
   /** Ekranda kalacağı süre. `null` ise kendiliğinden kapanmaz. */
   duration: number | null;
+  /** Süreyi uygulama verdi. Vermediyse içinde iş olan haber web'de kapatılana kadar durur. */
+  isTimed: boolean;
 }
 
 /** Haberlerin durumu. */
@@ -90,6 +92,7 @@ export function createToastQueue<T>(options: { clock?: Clock | undefined } = {})
         id: id ?? `toast-${count}`,
         content,
         duration: duration === undefined ? (hasAction ? timing.toastWithAction : timing.toast) : duration,
+        isTimed: duration !== undefined,
       };
       const state = store.get();
       if (state.current === null || state.current.id === entry.id) {

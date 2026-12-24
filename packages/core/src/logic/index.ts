@@ -57,3 +57,4 @@ export * from './tofy-stage.ts';
 export * from './typed-value.ts';
 export * from './upload-text.ts';
 export * from './visited-days.ts';
+export * from './word-fit.ts';

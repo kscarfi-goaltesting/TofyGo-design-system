@@ -54,7 +54,10 @@ export interface FieldProps extends CommonProps {
   description?: string | undefined;
   /** Alanın altındaki cümle. `status` ile birlikte sonucu ve ne yapılacağını söyler. */
   message?: string | undefined;
-  /** Alanın sonucu. Kenar rengiyle birlikte ikon da değişir. */
+  /**
+   * Alanın sonucu. Kenar rengiyle birlikte ikon da değişir.
+   * @default 'default'
+   */
   status?: FieldStatus | undefined;
   /** Boş bırakılabiliyorsa etiketin yanına "optional" yazar. Zorunlu alan yıldızla işaretlenmez. */
   optional?: boolean | undefined;

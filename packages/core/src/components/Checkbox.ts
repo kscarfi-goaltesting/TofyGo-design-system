@@ -19,7 +19,10 @@ export interface CheckboxProps extends CommonProps {
   onChange?: ((checked: boolean) => void) | undefined;
   /** Alt seçeneklerin bir kısmı işaretli. */
   indeterminate?: boolean | undefined;
-  /** Sonuç. `not-yet` düzeltilecek bir şey olduğunu ikon ve cümleyle söyler. */
+  /**
+   * Sonuç. `not-yet` düzeltilecek bir şey olduğunu ikon ve cümleyle söyler.
+   * @default 'default'
+   */
   status?: FieldStatus | undefined;
   /** Sonucun cümlesi: ne olduğunu ve ne yapılacağını söyler. */
   message?: string | undefined;

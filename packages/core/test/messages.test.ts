@@ -59,7 +59,7 @@ const samples: Samples = {
   AudioPlayer: { time: [['0:12', '1:05']], backward: [[10]], forward: [[10]], rate: [[0.75], [1]] },
   VideoPlayer: { time: [['0:12', '1:05']], backward: [[10]], forward: [[10]] },
   QuestionHeader: { position: [[3, 10]] },
-  ProcessFrames: { step: [[2]], place: [[2, 4]], moved: [['The seed', 2, 4]], earlier: [['The seed']], later: [['The seed']] },
+  ProcessFrames: { step: [[2]], place: [[2, 4]], moved: [['The seed', 2, 4]], earlier: [['The seed']], later: [['The seed']], result: [[2, 4], [4, 4]] },
   LessonProgress: { value: [[6, 10]], short: [[6, 10]] },
   AudioButton: { playText: [['ice cream']], slowText: [['ice cream']] },
   SpeakButton: { start: [['I like cats.']] },
