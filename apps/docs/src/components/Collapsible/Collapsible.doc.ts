@@ -1,0 +1,53 @@
+import type { ComponentDoc } from '../../doc.ts';
+
+export default {
+  summary: 'İçeriğin devamını yerinde açan tek buton.',
+  when: ['Ana içerik kısadır, devamı isteyen içindir.', 'Bir metnin yazısı önce dinlensin, sonra okunsun isteniyorsa.'],
+  whenNot: [
+    { text: 'Birden çok bölüm alt alta geliyorsa', use: 'Accordion' },
+    { text: 'Okunması zorunlu bir uyarıysa', use: 'Alert' },
+    { text: 'Kısa bir açıklamaysa', use: 'Tooltip' },
+    { text: 'Ayrı bir ekran dolduracak kadar uzunsa', use: 'Link' },
+  ],
+  anatomy: {
+    story: 'Open',
+    parts: [
+      { name: 'Buton', selector: '.tg-collapsible__label', text: 'Ne olacağını söyler: "Show the text", açıkken "Hide the text".' },
+      { name: 'Ok', selector: '.tg-section__arrow', text: 'Kapalıyken aşağıyı, açıkken yukarıyı gösterir.' },
+      { name: 'İçerik', selector: '.tg-collapsible__content', text: 'Butonun hemen altında açılır, altındakileri aşağı iter.' },
+    ],
+  },
+  rules: [
+    { id: 'say-what', do: 'Buton neyin açılacağını söylüyor.', dont: 'Buton yalnızca "More" diyor.', why: 'Ekran okuyucuyla butondan butona geçen biri çevredeki yazıyı duymaz. Buton tek başına anlaşılmalı.' },
+    { id: 'optional', do: 'Gizlenen parça isteğe bağlı bir ayrıntı.', dont: 'Yapılacak iş kapalı parçanın içinde.', why: 'Kapalı içerik görülmeden geçilir. Gereken bilgi ve ana iş her zaman ekrandadır.' },
+    { id: 'one', do: 'Ekranda bir tane var.', dont: 'Üst üste dört tane var.', why: 'Dört ayrı buton bir liste gibi durmaz. Accordion onları çizgiyle ayırır ve aynı hizaya koyar.' },
+  ],
+  behavior: [
+    { topic: 'Yer', text: 'İçerik butonun altında açılır. Sayfa kaymaz, odak butonda kalır.' },
+    { topic: 'Arama', text: 'Kapalı yazı tarayıcının sayfada aramasıyla bulunur ve kendiliğinden açılır.' },
+    { topic: 'Native', text: 'Kapalı içerik hiç çizilmez. Yeniden açılınca baştan kurulur; içindeki girişin değeri ekranda tutulur.' },
+  ],
+  motion: {
+    story: 'Default',
+    moments: [
+      { when: 'Açılınca', what: 'Ok yukarı döner, içerik belirir. Yükseklik canlanmaz.', tokens: ['motion.open', 'motion.fade'] },
+      { when: 'Azaltılmış harekette', what: 'Ok doğrudan döner, içerik yine belirir.', tokens: ['motion.fade'] },
+    ],
+  },
+  writing: {
+    rules: ['Bir fiille başlar: "Show the words".', 'Açık hâlin yazısı aynı şeyi tersine söyler: "Hide the words".'],
+    examples: [
+      { audience: 'child', good: 'Show the words', bad: 'Click here for more' },
+      { audience: 'adult', good: 'Bu sayı nasıl hesaplanıyor?', bad: 'Detaylar' },
+    ],
+  },
+  accessibility: {
+    keyboard: [
+      { keys: 'Enter ya da Boşluk', does: 'Açar ve kapatır.' },
+      { keys: 'Tab', does: 'Açıksa içeriğe geçer, kapalıysa içeriği atlar.' },
+    ],
+    says: ['Show the text, button, collapsed', 'Hide the text, button, expanded'],
+    notes: ['İçerik adını butondan alan bir gruptur.'],
+  },
+  related: ['Accordion', 'Tooltip', 'Alert'],
+} satisfies ComponentDoc;

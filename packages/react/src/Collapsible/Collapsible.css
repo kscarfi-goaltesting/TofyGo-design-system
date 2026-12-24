@@ -1,0 +1,32 @@
+.tg-collapsible {
+  min-inline-size: 0;
+}
+
+/* Yazı kabın öbür içeriğiyle hizalıdır; basılı zemin iki yana taşar. */
+.tg-collapsible__trigger {
+  display: flex;
+  gap: var(--tg-collapsible-gap);
+  align-items: center;
+  max-inline-size: calc(100% + 2 * var(--tg-collapsible-bleed));
+  min-block-size: var(--tg-collapsible-height);
+  margin: 0;
+  margin-inline: calc(-1 * var(--tg-collapsible-bleed));
+  padding: 0 var(--tg-collapsible-bleed);
+  border: 0;
+  border-radius: var(--_radius);
+  background: none;
+  color: var(--tg-collapsible-text);
+  font: var(--tg-collapsible-type);
+  text-align: start;
+  --_radius: var(--tg-collapsible-radius);
+  --_pressed: var(--tg-collapsible-pressed);
+}
+
+.tg-collapsible__label {
+  min-inline-size: 0;
+  overflow-wrap: break-word;
+}
+
+.tg-collapsible__content {
+  padding-block-start: var(--tg-space-xs);
+}

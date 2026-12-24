@@ -1,0 +1,41 @@
+{
+  "$description": "Collapsible: yazının altındaki \"devamını göster\" butonu ve içeriği",
+  "collapsible": {
+    "height": {
+      "$type": "dimension",
+      "$value": "{size.touch}"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      },
+      "$description": "Yazı ile ok arası"
+    },
+    "bleed": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$description": "Basılı zeminin yazıdan taşan payı"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.control.xs}"
+    },
+    "type": {
+      "$type": "typography",
+      "$value": "{type.control.md}"
+    },
+    "text": {
+      "$type": "color",
+      "$value": "{text.link}"
+    },
+    "pressed": {
+      "$type": "color",
+      "$value": "{fill.neutral.default}"
+    }
+  }
+}
