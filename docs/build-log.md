@@ -12,6 +12,10 @@ Bileşenler GitHub'daki Android emülatöründe ve iPhone simülatöründe çizi
 
 **Uzun yazı ekranın sağından çıkıyordu.** Hizalı dizide sınır, ancak parçanın kendisinde yazılıysa işliyor. `useRowItem()` artık bunu da veriyor.
 
+**Kart, ortalanmış bir dizinin içindeki dizide ekrandan taşıyordu.** Telefon, `width: '100%'` ile sayı olan bir `maxWidth` yan yana gelince yüzdeyi kaba göre değil o sayıya göre ölçüyor. MatchPair'in kelimeleri hiç görünmüyordu. Kural: kendi sınırı olan parça `useUpTo(sınır)` alır.
+
+**Aynı yerde yazı alanları etiketleri kadar daralıyordu.** Tarayıcı girişe kendi enini veriyor, telefon vermiyor. Yazı alanı artık eni olan bir girişle başlıyor (`useRoomyInput()`).
+
 **Düzeltirken yenisi çıktı: çipler görünmez oldu.** Taşmayı önleyen sınırı dizinin kendisine de yazmıştım. Yatay kayan alanda sekiz çipin yazısı 0 piksele indi. Testler geçiyordu, görüntüye bakınca bulundu. Sınır artık yalnızca hizalı dizide.
 
 **Sığmayan buton alt satıra inmiyordu.** Satırda hem büyüyen hem daralan tek bir parça varsa telefon satırı bölmüyor, o parçayı eziyor. Kural: sarılan satırda büyüyen yazı `flexShrink: 0` ve `maxWidth: '100%'` alır.

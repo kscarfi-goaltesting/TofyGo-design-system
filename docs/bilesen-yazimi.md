@@ -151,7 +151,7 @@ Davranışı zor olanlar `react-aria-components` alt yolundan gelir: `import { S
 
 ```tsx
 import { Text } from 'react-native';
-import { useRowItem } from '../internal/container.tsx';
+import { useFitItem } from '../internal/container.tsx';
 import { PressBox, pressedState } from '../internal/press.tsx';
 import { useTokens } from '../TofyProvider/context.ts';
 import type { NativeProps } from '../internal/native-props.ts';
@@ -160,9 +160,9 @@ export interface ChipProps extends CoreChipProps, NativeProps {}
 
 export function Chip({ children, selected, onPress, size = 'md', disabled, testID, style, ref }: ChipProps) {
   const t = useTokens();
-  const rowItem = useRowItem();
+  const fitItem = useFitItem();
   return (
-    <PressBox ref={ref} testID={testID} onPress={onPress} inactive={disabled} sound="select" pressedFill={t.chip.pressed} radius={t.chip.radius} touch={{ height: t.chip.height[size] }} {...pressedState(selected)} style={[{ minHeight: t.chip.height[size], backgroundColor: t.chip.fill }, rowItem, style]}>
+    <PressBox ref={ref} testID={testID} onPress={onPress} inactive={disabled} sound="select" pressedFill={t.chip.pressed} radius={t.chip.radius} touch={{ height: t.chip.height[size] }} {...pressedState(selected)} style={[fitItem, { minHeight: t.chip.height[size], backgroundColor: t.chip.fill }, style]}>
       …
     </PressBox>
   );
@@ -172,6 +172,7 @@ export function Chip({ children, selected, onPress, size = 'md', disabled, testI
 - Token `useTokens()` ile okunur: `t.space.md`, `t.type.body`, `t.motion.open`. Adlar deve yazımıdır: `answer-option` → `answerOption`, `not-yet` → `notYet`, `2xl` olduğu gibi. Sabit stil `StyleSheet.create`, token'lı stil satır içi ya da `createStyles`.
 - **Yazı rengi miras alınmaz:** kap `InkContext` verir, yazı `useInk()` okur.
 - **Dizinin içinde** kök öğe `useRowItem()` alır: yan yana dizide daralır, hizalı dizide kabını aşmaz. Yazısı kadar duran parça (çip, etiket, bağlantı) `useFitItem()`, yazılan kutu ve kaydırıcı `useWideItem()` alır. `fit-content` telefonda çalışmaz.
+- **Kendi sınırı olan parça** `useUpTo(sınır)` alır. `width: '100%'` ile sayı olan `maxWidth` birlikte yazılmaz: iç içe dizide parça ekrandan taşar.
 - **Satırda kalan yeri alan yazı** `restOfRow` alır, `flex: 1` almaz: hizalı kapta harfler alt alta iner. Sarılan satırda büyüyen yazıya `flexShrink: 0, maxWidth: '100%'` yazılır, yoksa satır bölünmez.
 - **Kap kırılımı** `useAtLeast('md')`. Kendi kabını ölçen bileşen `useContainer()` ve `ContainerScope` kullanır.
 - **Roller:** `role`, `aria-label`, `aria-selected`, `aria-checked`, `aria-expanded`, `aria-disabled`, `aria-busy`, `accessibilityHint`. Duyuru `announce(text)`, imleç taşıma `moveFocus(ref.current)`.
