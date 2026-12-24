@@ -12,8 +12,8 @@ export default {
   anatomy: {
     story: 'Overview',
     parts: [
-      { name: 'Satır', selector: '.tg-option', text: 'Bir iş. En az 48 px yüksektir ve tamamına basılır.' },
-      { name: 'İkon', selector: '.tg-option__icon', text: 'İsteğe bağlıdır. Bir satırda varsa öbür yazılar da aynı hizada başlar.' },
+      { name: 'Satır', selector: '.tg-option:nth-child(2)', text: 'Bir iş. En az 48 px yüksektir ve tamamına basılır.' },
+      { name: 'İkon', selector: '.tg-option:nth-child(2) .tg-option__icon', text: 'İsteğe bağlıdır. Bir satırda varsa öbür yazılar da aynı hizada başlar.' },
       { name: 'Bölüm', selector: '.tg-options__group', text: 'İlgili satırlar birlikte durur, bölümler ince bir çizgiyle ayrılır.' },
     ],
   },
@@ -27,6 +27,8 @@ export default {
     { topic: 'Seçim satırı', text: '`selected` verilen satır açılıp kapanır. Basınca menü kapanmaz, art arda birkaç seçim yapılabilir.' },
     { topic: 'Uzun yazı', text: 'Yazı ikinci satıra iner, kesilmez.' },
     { topic: 'Yer yoksa', text: 'Menü butonun üstüne geçer. Sığmayan satırlar menünün içinde kayar.' },
+    { topic: 'Boş hâl', text: 'Yoktur: yapılacak iş yoksa menü butonu da konmaz. Kullanılamayan iş yerinde kapalı durur.' },
+    { topic: 'Hata hâli', text: 'Menü iş seçilince kapanır. Yarıda kalan işi `Toast` söyler.' },
   ],
   motion: {
     story: 'Default',
