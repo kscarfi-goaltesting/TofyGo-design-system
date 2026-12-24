@@ -97,15 +97,6 @@
         "$value": "{border.disabled}"
       }
     },
-    "icon": {
-      "$type": "color",
-      "correct": {
-        "$value": "{icon.correct}"
-      },
-      "not-yet": {
-        "$value": "{icon.not-yet}"
-      }
-    },
     "tile-min": {
       "$type": "dimension",
       "$value": {

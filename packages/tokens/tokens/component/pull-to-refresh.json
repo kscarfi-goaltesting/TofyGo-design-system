@@ -1,6 +1,9 @@
 {
   "$description": "PullToRefresh. Yalnızca native",
   "pull-to-refresh": {
+    "$extensions": {
+      "com.tofygo.platform": "native"
+    },
     "reach": {
       "$type": "dimension",
       "$value": {

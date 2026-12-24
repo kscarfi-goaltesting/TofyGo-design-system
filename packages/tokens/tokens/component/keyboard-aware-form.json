@@ -1,6 +1,9 @@
 {
   "$description": "KeyboardAwareForm. Yalnızca native",
   "keyboard-aware-form": {
+    "$extensions": {
+      "com.tofygo.platform": "native"
+    },
     "gap": {
       "$type": "dimension",
       "$value": "{space.md}",

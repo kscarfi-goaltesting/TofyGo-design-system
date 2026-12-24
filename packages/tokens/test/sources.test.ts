@@ -64,7 +64,7 @@ test('bir token hem renge hem kitleye bağlanamaz', async () => {
 
 test('bileşen ham rengi okuyamaz, ölçekte olmayan sayı yazamaz', async () => {
   await assert.rejects(loadTokens({ overrides: edit('component/card.json', 'card.fill.$value', '{ref.passport.500}') }), /card\.fill ham renk okuyor/);
-  await assert.rejects(loadTokens({ overrides: edit('component/card.json', 'card.gap.$value', { value: 13, unit: 'px' }) }), /13 px ölçekte yok/);
+  await assert.rejects(loadTokens({ overrides: edit('component/card.json', 'card.basis.$value', { value: 13, unit: 'px' }) }), /13 px ölçekte yok/);
 });
 
 test('bir temada unutulan renk derlemeyi durdurur', async () => {

@@ -85,9 +85,6 @@
       "off": {
         "$value": "{surface.raised}"
       },
-      "read-only": {
-        "$value": "{surface.sunken}"
-      },
       "disabled": {
         "$value": "{fill.disabled}"
       }

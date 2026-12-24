@@ -17,6 +17,8 @@ const defaultSizes: Record<Audience, string> = { child: 'lg', adult: 'md' };
 const SIZES_EXTENSION = 'com.tofygo.default-size';
 /** Yazının sığacağı en küçük genişlik: CSS'e `rem` yazılır, okurun yazı boyuyla birlikte büyür. */
 const TEXT_EXTENSION = 'com.tofygo.with-text';
+/** `"native"`: bileşen yalnızca telefonda var. Token'ları CSS'e yazılmaz, web uygulaması kullanmadığı değeri indirmez. */
+const PLATFORM_EXTENSION = 'com.tofygo.platform';
 
 export type TokenLayer = 'ref' | 'semantic' | 'component';
 export interface TokenRecord {
@@ -32,6 +34,8 @@ export interface TokenRecord {
   dependsOn: 'none' | 'color' | 'audience';
   /** Ölçü yazıyla birlikte büyür. Native tarafında `fontScale` ile çarpılır. */
   withText?: true;
+  /** Bileşeni yalnızca React Native'de var, CSS'e yazılmaz. */
+  nativeOnly?: true;
 }
 export interface TokenTable {
   tokens: TokenRecord[];
@@ -226,6 +230,7 @@ export async function loadTokens({ overrides = {}, writeResolver = false }: Load
   const perMode = new Map<ModeKey, Record<string, { $type: string; $value: unknown; $description?: string }>>();
   for (const color of colorModes) for (const audience of audiences) perMode.set(`${color}|${audience}`, resolved.apply({ color, audience }) as never);
 
+  const nativeFiles = new Set([...files].filter(([, json]) => Object.values(json).some((group) => isObject(group) && isObject(group.$extensions) && group.$extensions[PLATFORM_EXTENSION] === 'native')).map(([file]) => file));
   const tokens: TokenRecord[] = [];
   for (const [id, first] of Object.entries(perMode.get('light|child')!)) {
     const file = origin.get(id) ?? '';
@@ -245,7 +250,7 @@ export async function loadTokens({ overrides = {}, writeResolver = false }: Load
     const description = source?.$description as string | undefined;
     const withText = isObject(source?.$extensions) && source.$extensions[TEXT_EXTENSION] === true;
     if (withText && first.$type !== 'dimension') throw new TokenError(`"${id}": "${TEXT_EXTENSION}" yalnızca ölçüde kullanılır.`);
-    tokens.push({ id, type: first.$type, layer, ...(description ? { description } : {}), file, alias, values, dependsOn: byColor ? 'color' : byAudience ? 'audience' : 'none', ...(withText ? { withText } : {}) });
+    tokens.push({ id, type: first.$type, layer, ...(description ? { description } : {}), file, alias, values, dependsOn: byColor ? 'color' : byAudience ? 'audience' : 'none', ...(withText ? { withText } : {}), ...(nativeFiles.has(file) ? { nativeOnly: true } : {}) });
   }
   const byId = new Map(tokens.map((t) => [t.id, t]));
   checkLayers(tokens, byId, rawOf);

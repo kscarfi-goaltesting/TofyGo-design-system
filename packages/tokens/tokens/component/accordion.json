@@ -77,9 +77,6 @@
       "$type": "color",
       "default": {
         "$value": "{icon.primary}"
-      },
-      "disabled": {
-        "$value": "{icon.disabled}"
       }
     },
     "arrow": {

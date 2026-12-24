@@ -143,10 +143,6 @@
       "$value": "{space.xs}",
       "$description": "İkon ile yazı arası"
     },
-    "icon-size": {
-      "$type": "dimension",
-      "$value": "{size.icon.sm}"
-    },
     "primary": {
       "$type": "color",
       "fill": {

@@ -35,10 +35,6 @@
       "$type": "color",
       "$description": "Şehri henüz çizilmemiş durak",
       "$value": "{tone.passport.paw}"
-    },
-    "pressed": {
-      "$type": "color",
-      "$value": "{tone.passport.paw}"
     }
   }
 }

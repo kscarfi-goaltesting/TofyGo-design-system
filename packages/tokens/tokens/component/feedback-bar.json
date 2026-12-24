@@ -62,15 +62,6 @@
     },
     "border": {
       "$value": "{border.divider}"
-    },
-    "correct-icon": {
-      "$value": "{icon.correct}"
-    },
-    "not-yet-icon": {
-      "$value": "{icon.not-yet}"
-    },
-    "hint-icon": {
-      "$value": "{icon.info}"
     }
   }
 }

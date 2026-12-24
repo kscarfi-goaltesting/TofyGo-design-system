@@ -1,6 +1,9 @@
 {
   "$description": "SwipeActions. Yalnızca native",
   "swipe-actions": {
+    "$extensions": {
+      "com.tofygo.platform": "native"
+    },
     "width": {
       "$type": "dimension",
       "$value": {

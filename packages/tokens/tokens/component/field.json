@@ -104,9 +104,6 @@
     "border-hover": {
       "$value": "{border.control-hover}"
     },
-    "border-focus": {
-      "$value": "{border.selected}"
-    },
     "text": {
       "$value": "{text.default}"
     },
