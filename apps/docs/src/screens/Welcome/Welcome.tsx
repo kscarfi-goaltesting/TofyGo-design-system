@@ -25,8 +25,8 @@ export function Welcome({ onDone }: WelcomeProps) {
   return (
     <ScreenTransition screenKey={step}>
       {step === 'hello' && (
-        <Scene tone="dusk" title="Hi! I’m Tofy." text="This is your passport." action={{ children: 'Open it', onPress: () => setStep('where') }}>
-          {/* Önce el sallar, sonra pasaportu uzatır. */}
+        <Scene tone="dusk" title="Hi! I’m Tofy." text="I have a passport for you." action={{ children: 'Open it', onPress: () => setStep('where') }}>
+          {/* Önce el sallar, sonra pasaportu uzatır. Söz ikisinde de doğrudur: pasaport henüz görünmüyorken “This is” denmez. */}
           <TofyStage motion="hello" pose="passport" size="xl" />
         </Scene>
       )}
