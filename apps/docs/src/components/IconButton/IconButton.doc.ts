@@ -25,7 +25,11 @@ export default {
     { topic: 'Dokunma alanı', text: 'Görünen boy 32 px bile olsa dokunma alanı 48 × 48 px’tir.' },
     { topic: 'İş sürerken', text: '`loading` ikonun yerine dört parmağı koyar. Buton küçülmez, ikinci dokunuş sayılmaz.' },
     { topic: 'Kapalıyken', text: 'Klavyeyle gelinir ama basılmaz. Nedeni yakınında yazar.' },
-    { topic: 'Boy', text: 'Verilmezse kitle belirler: çocukta 56 px, yetişkinde 48 px. 32 px yalnızca yetişkin ekranındadır.' },
+    { topic: 'Boy', text: 'Verilmezse kitle belirler: çocukta 56 px, yetişkinde 48 px. `xs` ve `critical` yalnızca yetişkin ekranındadır, çocuk ekranında geliştiriciyi uyarır.' },
+    { topic: 'Dar kap', text: 'Boyu değişmez, dar satırda ezilmez.' },
+    { topic: 'Uzun metin', text: 'Yoktur: adı görünmez, ekran okuyucu söyler. Uzun ad gerekiyorsa yazılı `Button` kullanılır.' },
+    { topic: 'Boş hâl', text: 'Yoktur: ikon ve ad her zaman verilir.' },
+    { topic: 'Hata hâli', text: 'Buton hatayı göstermez, yeniden basılır hâle döner. Nedenini yanındaki yazı ya da `Toast` söyler.' },
   ],
   motion: {
     story: 'Listen',

@@ -1,5 +1,5 @@
 import { userEvent } from '@testing-library/react-native';
-import { controlSizes } from '@tofygo/core';
+import { controlSizes, resetWarnings } from '@tofygo/core';
 import { ListenIcon, StarIcon } from '@tofygo/icons';
 import { StyleSheet } from 'react-native';
 import { render } from '../../test/render.tsx';
@@ -49,5 +49,21 @@ describe('IconButton', () => {
       expect(width + slop.left + slop.right).toBeGreaterThanOrEqual(48);
       expect(height + slop.top + slop.bottom).toBeGreaterThanOrEqual(48);
     }
+  });
+
+  it('çocuk ekranında "xs" ve "critical" geliştiriciyi bir kez uyarır, yetişkin ekranında susar', async () => {
+    resetWarnings();
+    const warn = jest.spyOn(console, 'warn').mockImplementation(() => {});
+    const parts = (
+      <>
+        <IconButton icon={StarIcon} label="Close" size="xs" />
+        <IconButton icon={StarIcon} label="Delete" variant="critical" />
+      </>
+    );
+    await render(parts, { audience: 'adult' });
+    expect(warn).not.toHaveBeenCalled();
+    await render(parts);
+    expect(warn).toHaveBeenCalledTimes(2);
+    warn.mockRestore();
   });
 });

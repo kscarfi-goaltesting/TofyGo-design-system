@@ -4,6 +4,7 @@ import { buttonColors } from '../Button/colors.ts';
 import { Icon } from '../Icon/Icon.tsx';
 import { Spinner } from '../Spinner/Spinner.tsx';
 import { useTokens } from '../TofyProvider/context.ts';
+import { useAdultOnly } from '../internal/adult-only.ts';
 import { useDisabled } from '../internal/disabled.ts';
 import { InkContext } from '../internal/ink.ts';
 import type { NativeProps } from '../internal/native-props.ts';
@@ -13,6 +14,8 @@ export interface IconButtonProps extends CoreIconButtonProps, NativeProps {}
 
 export function IconButton({ icon, label, onPress, variant = 'quiet', size, round, selected, selectedIcon, playing, loading, sound, disabled: off, testID, style, ref }: IconButtonProps) {
   const disabled = useDisabled(off);
+  useAdultOnly('xs', size === 'xs');
+  useAdultOnly('critical', variant === 'critical');
   const messages = useMessages(commonTexts);
   const t = useTokens();
   const key = size ?? 'default';

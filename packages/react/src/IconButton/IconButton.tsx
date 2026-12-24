@@ -2,6 +2,7 @@ import type { IconButtonProps as CoreIconButtonProps } from '@tofygo/core';
 import { commonTexts, useMessages } from '@tofygo/core';
 import { Icon } from '../Icon/Icon.tsx';
 import { Spinner } from '../Spinner/Spinner.tsx';
+import { useAdultOnly } from '../internal/adult-only.ts';
 import { cx } from '../internal/cx.ts';
 import { useDisabled } from '../internal/disabled.ts';
 import { usePress } from '../internal/press.ts';
@@ -32,6 +33,8 @@ export function IconButton({
   ref,
 }: IconButtonProps) {
   const disabled = useDisabled(off);
+  useAdultOnly('xs', size === 'xs');
+  useAdultOnly('critical', variant === 'critical');
   const messages = useMessages(commonTexts);
   const { props, presses } = usePress({ onPress, inactive: disabled || loading, sound, ref, id });
   return (

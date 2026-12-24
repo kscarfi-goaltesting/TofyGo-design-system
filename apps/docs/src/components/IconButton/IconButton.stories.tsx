@@ -1,7 +1,8 @@
 import { buttonVariants, controlSizes } from '@tofygo/core';
-import { ArrowLeftIcon, CloseIcon, LikeIcon, ListenIcon, StarIcon } from '@tofygo/icons';
+import { ArrowLeftIcon, CloseIcon, LikeIcon, ListenIcon, StarIcon, TrashIcon } from '@tofygo/icons';
 import { IconButton, Stack } from '@tofygo/ui';
 import { useState } from 'react';
+import { AdultOnly } from '../../adult-only.tsx';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const meta = {
@@ -31,12 +32,12 @@ export const Overview: Story = {
   render: () => (
     <Stack gap="md">
       <Stack direction="horizontal" gap="sm" wrap>
-        {buttonVariants.map((variant) => (
+        {buttonVariants.filter((variant) => variant !== 'critical').map((variant) => (
           <IconButton key={variant} icon={ListenIcon} label={variant} variant={variant} />
         ))}
       </Stack>
       <Stack direction="horizontal" gap="sm" wrap>
-        {controlSizes.map((size) => (
+        {controlSizes.filter((size) => size !== 'xs').map((size) => (
           <IconButton key={size} icon={ArrowLeftIcon} label={size} size={size} variant="secondary" />
         ))}
       </Stack>
@@ -48,6 +49,12 @@ export const Overview: Story = {
         <IconButton icon={ListenIcon} label="Disabled" variant="secondary" disabled />
         <IconButton icon={CloseIcon} label="Disabled" disabled />
       </Stack>
+      <AdultOnly>
+        <Stack direction="horizontal" gap="md" wrap>
+          <IconButton icon={TrashIcon} label="critical" variant="critical" />
+          <IconButton icon={ArrowLeftIcon} label="xs" size="xs" variant="secondary" />
+        </Stack>
+      </AdultOnly>
     </Stack>
   ),
 };
