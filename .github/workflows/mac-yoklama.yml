@@ -1,0 +1,22 @@
+# GEÇİCİ, son gönderimde silinir: GitHub'ın hangi Mac havuzunda şu an boş makine var, içinde hangi Xcode ve iPhone duruyor?
+name: Mac yoklaması
+on:
+  push:
+    branches: [native-kanit]
+permissions: {}
+concurrency:
+  group: mac-yoklama
+  cancel-in-progress: true
+jobs:
+  yokla:
+    name: ${{ matrix.makine }}
+    strategy:
+      fail-fast: false
+      matrix:
+        makine: [macos-26, macos-26-intel, macos-15, macos-15-intel]
+    runs-on: ${{ matrix.makine }}
+    timeout-minutes: 5
+    steps:
+      - run: sw_vers && sysctl -n machdep.cpu.brand_string hw.ncpu hw.memsize
+      - run: ls -d /Applications/Xcode*.app && xcodebuild -version
+      - run: xcrun simctl list runtimes | grep iOS && xcrun simctl list devices available | grep -E '^-- iOS|iPhone 1[67] '
