@@ -24,11 +24,14 @@ export default {
     { id: 'plain-gate', do: 'Kapı sade.', dont: 'Kapıda Tofy var.', why: 'Kapı bir oyuna benzerse çocuk onu çözmeye çalışır. Sıkıcı olması işini yapmasını sağlar.' },
   ],
   behavior: [
+    { topic: 'Açılınca', text: 'Web’de odak yanıt alanındadır, yetişkin hemen yazar. Ekran klavyesi açılmaz, tuşlar ekrandadır.' },
     { topic: 'Doğru cevap', text: 'Pencere kapanır, `onPass` çalışır. Odak kapıyı açan butona döner.' },
-    { topic: 'Tutmayan cevap', text: 'Ceza, bekletme ve deneme sınırı yoktur. Sade bir cümle ve yeni bir soru gelir.' },
+    { topic: 'Hata hâli', text: 'Tutmayan cevapta ceza, bekletme ve deneme sınırı yoktur. Sade bir cümle ve yeni bir soru gelir.' },
     { topic: 'Dar pencere', text: 'Ekranın altına yaslanır, tuşlar başparmağın yetiştiği yerde durur.' },
     { topic: 'Güvenlik', text: 'Bu bir şifre değildir, küçük çocuğu durduran bir eşiktir. Satın alma ayrıca mağazanın kendi onayını ister.' },
     { topic: 'Test', text: '`createQuestion` sabit bir soru verir. Ürün ekranında verilmez.' },
+    { topic: 'Uzun metin', text: 'Açıklama alt satıra iner. Pencere sığmazsa içi kayar, başlık yerinde kalır.' },
+    { topic: 'Boş hâl', text: 'Sayı yazılmadan onay tuşu kapalıdır. `description` verilmezse hazır cümle yazar.' },
   ],
   motion: {
     story: 'Default',
@@ -53,7 +56,7 @@ export default {
       { keys: 'Esc', does: 'Kapatır ve geri döner.' },
     ],
     says: ['Ask a grown-up, dialog, Settings are for grown-ups.', 'Answer, edit text', 'Not yet. Here is a new question. What is 15 × 4?'],
-    notes: ['Yeni soru gelince ekran okuyucu cümleyi ve soruyu birlikte söyler.'],
+    notes: ['Native’de ekran okuyucu önce başlığa gelir, soru sonra okunur.', 'Yeni soru gelince ekran okuyucu cümleyi ve soruyu birlikte söyler.'],
   },
   related: ['Dialog', 'NumberPad', 'PinInput', 'Sheet'],
 } satisfies ComponentDoc;

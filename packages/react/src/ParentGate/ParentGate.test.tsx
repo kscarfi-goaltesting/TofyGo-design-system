@@ -86,4 +86,11 @@ describe('ParentGate', () => {
     await expect.poll(() => gate().element().closest('.tg-overlay')!.getAnimations({ subtree: true }).length).toBe(0);
     await expectNoAxeProblems(document.body);
   });
+
+  it('açılınca odak yanıt alanındadır: yetişkin hemen yazar', async () => {
+    await openGate();
+    await expect.element(answer()).toHaveFocus();
+    await userEvent.keyboard('84{Enter}');
+    expect(onPass).toHaveBeenCalledOnce();
+  });
 });

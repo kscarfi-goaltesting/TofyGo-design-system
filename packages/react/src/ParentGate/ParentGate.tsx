@@ -16,7 +16,7 @@ export function ParentGate({ open, onOpenChange, onPass, description, createQues
   const [opening, setOpening] = useState({ open, count: 0 });
   if (opening.open !== open) setOpening({ open, count: opening.count + (open ? 1 : 0) });
   return (
-    <ModalLayer open={open} onOpenChange={onOpenChange} form="window" title={messages.title} description={description ?? messages.description} ref={ref} id={id} testID={testID} className={cx('tg-parent-gate', className)}>
+    <ModalLayer open={open} onOpenChange={onOpenChange} form="window" firstFocus="input" title={messages.title} description={description ?? messages.description} ref={ref} id={id} testID={testID} className={cx('tg-parent-gate', className)}>
       <Question
         key={opening.count}
         createQuestion={createQuestion}
