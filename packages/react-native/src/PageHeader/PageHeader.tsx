@@ -57,5 +57,6 @@ const styles = StyleSheet.create({
   beside: { flexDirection: 'row', alignItems: 'center' },
   // Yazısı başlık satırından uzun buton kabı aşmaz, kendi içinde ikinci satıra iner.
   action: { maxWidth: '100%' },
-  text: { flexGrow: 1, flexShrink: 1, minWidth: 0 },
+  // Daralabilseydi Yoga tabanını 0 sayar, sığmayan iş alta inmek yerine başlığı ezerdi.
+  text: { flexGrow: 1, flexShrink: 0, maxWidth: '100%' },
 });
