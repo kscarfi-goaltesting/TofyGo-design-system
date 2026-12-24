@@ -3,16 +3,19 @@ on:
   # Zamanlanmış çalışma yalnızca ana dalda işler: her pazartesi.
   schedule:
     - cron: '17 3 * * 1'
-  push:
-    branches: [native-kanit]
   workflow_dispatch:
     inputs:
+      platform:
+        description: Hangi telefon. Android yarım saatte biter, iPhone Mac makinesi bekler
+        type: choice
+        options: [ikisi, android, iphone]
       filter:
         description: Yalnızca bu parçalardan birini içeren hikâyeler, virgülle ayrılmış. Boşsa hepsi. Örnek dialog--,--overview
 permissions:
   contents: read
 concurrency:
-  group: native-${{ github.ref }}
+  # Yeniden başlatılan Android, Mac bekleyen iPhone işini iptal etmesin diye telefon grubun adındadır.
+  group: native-${{ inputs.platform || 'ikisi' }}-${{ github.ref }}
   cancel-in-progress: true
 env:
   # Hiçbir araç kullanım bilgisi göndermez.
@@ -28,6 +31,7 @@ defaults:
 jobs:
   android-derle:
     name: Android, derle
+    if: ${{ inputs.platform != 'iphone' }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -94,7 +98,7 @@ jobs:
       - uses: ./.github/actions/android
         with:
           # Sondaki satırlar: Android'in yok saydığı klavye istekleri.
-          script: adb logcat -G 16M; maestro test apps/mobile/touch --format junit --output tur/dokunma/android/sonuc.xml --test-output-dir tur/dokunma/android --no-ansi; result=$?; adb logcat -d -s InputMethodManager:W; exit $result
+          script: adb logcat -G 16M; maestro test apps/mobile/touch --format junit --output tur/sonuc/dokunma/android/sonuc.xml --test-output-dir tur/sonuc/dokunma/android --no-ansi; result=$?; adb logcat -d -s InputMethodManager:W; exit $result
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:
@@ -104,6 +108,7 @@ jobs:
 
   ios-derle:
     name: iOS, derle
+    if: ${{ inputs.platform != 'android' }}
     # `macos-latest` (ARM) için GitHub makine veremedi, iş 15 dakikada iptal oldu. Intel makinede aynı Xcode ve iPhone var.
     # Orada da makine çıkmazsa çalışmanın sayfasında "Re-run failed jobs": biten işler yeniden koşmaz.
     runs-on: macos-26-intel
@@ -176,7 +181,7 @@ jobs:
       - uses: ./.github/actions/maestro
       - uses: ./.github/actions/iphone
       - name: Dokunma denemesi
-        run: maestro test apps/mobile/touch --format junit --output tur/dokunma/ios/sonuc.xml --test-output-dir tur/dokunma/ios --no-ansi
+        run: maestro test apps/mobile/touch --format junit --output tur/sonuc/dokunma/ios/sonuc.xml --test-output-dir tur/sonuc/dokunma/ios --no-ansi
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:
@@ -201,7 +206,9 @@ jobs:
           pattern: tur-*
           path: kanit
           merge-multiple: true
-      - run: node apps/mobile/tour/report.ts kanit
+      - name: Dalın önceki hâli
+        run: mkdir onceki && git fetch --depth 1 origin native-goruntuler && git archive FETCH_HEAD | tar -x -C onceki
+      - run: node apps/mobile/tour/report.ts kanit onceki
       - name: Dalı tek commit olarak baştan yaz
         env:
           GIT_AUTHOR_NAME: github-actions[bot]

@@ -134,8 +134,8 @@ for (const stop of stops) {
       if (o.tree && stop.id.endsWith('--default')) {
         const xml = dumpTree();
         if (xml) {
-          mkdirSync(join(o.out, 'erisim'), { recursive: true });
-          writeFileSync(join(o.out, 'erisim', `${stop.id}.xml`), xml);
+          mkdirSync(join(o.out, 'sonuc/erisim'), { recursive: true });
+          writeFileSync(join(o.out, 'sonuc/erisim', `${stop.id}.xml`), xml);
         }
         trees[stop.id] = xml ? touchable(xml) : null;
       }

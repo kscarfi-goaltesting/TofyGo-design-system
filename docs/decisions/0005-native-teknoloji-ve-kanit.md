@@ -39,7 +39,7 @@ React Native Web görünümü kanıt sayılmaz. Bu çalışma ortamında simüla
 | Senin bilgisayarın | Simülatör ve gerçek cihaz. En hızlı geri bildirim | Bilgisayarın açık ve bağlı kalmalı; iOS için Mac gerekir |
 | Bulut cihaz hizmeti | Gerçek cihaz çeşitliliği | Uygulama dış servise yüklenir, ayrı onay ister |
 
-Android, native kodu değiştiren her gönderimde çalışır. iOS faz sonunda çalışır.
+İş elle ve her pazartesi çalışır, `main`e her gönderimde çalışmaz. Elle başlatırken yalnızca Android ya da yalnızca iPhone seçilebilir: `gh workflow run native.yml -f platform=android`. Biri koşarken öbürünün işi iptal olmaz.
 
 **Ölçülen süreler** (24 Aralık 2026, 120 bileşen; platform başına 619 hikâye, 746 görüntü):
 
@@ -55,7 +55,7 @@ Android'de dördüncü bir parça `overview` hikâyelerini ve örnek ekranları 
 
 **Mac sırası.** GitHub'ın Mac makineleri ara ara tükeniyor; 15 dakikada makine çıkmazsa GitHub işi iptal eder. Çalışmanın sayfasındaki "Re-run failed jobs" yalnızca iptal olanları yeniden sıraya koyar: biten işler yeniden koşmaz, iPhone görüntüleri Android'inkilerin yanına eklenir.
 
-**Ekran görüntüleri depoda ayrı bir dala konur** (`native-goruntuler`). Actions'ın çıktı dosyaları `*.blob.core.windows.net` adresinden iner ve bu ortamın ağ ayarı orayı kapatıyor. Ayrı dal, ağ izni istemez. Dal `main` ile birleşmez, her çalışmada baştan yazılır; depo büyümez.
+**Ekran görüntüleri depoda ayrı bir dala konur** (`native-goruntuler`). Actions'ın çıktı dosyaları `*.blob.core.windows.net` adresinden iner ve bu ortamın ağ ayarı orayı kapatıyor. Ayrı dal, ağ izni istemez. Dal `main` ile birleşmez, her çalışmada tek commit olarak baştan yazılır; depo büyümez. Yalnızca bir telefon gezildiyse öbürünün son görüntüleri yerinde kalır; hangi koddan geldiği `sonuc.json` içindeki özette yazar.
 
 **Ücret riski.** Hesapta kart kayıtlıysa pay aşılınca ücret kesilir. Bunu durdurmak için GitHub'da bir bütçe açıp "Stop usage when budget limit is reached" seçeneği işaretlenir.
 
