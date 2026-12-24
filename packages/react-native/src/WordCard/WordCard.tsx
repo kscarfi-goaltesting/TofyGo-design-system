@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 import { useMessages, WordCardTexts, type WordCardProps as CoreWordCardProps } from '@tofygo/core';
 import { useTokens } from '../TofyProvider/context.ts';
-import { useRowItem } from '../internal/container.tsx';
+import { useUpTo } from '../internal/container.tsx';
 import type { NativeProps } from '../internal/native-props.ts';
 import { PressBox } from '../internal/press.tsx';
 import { StateLayer } from '../internal/StateLayer.tsx';
@@ -13,9 +13,9 @@ export interface WordCardProps extends CoreWordCardProps, NativeProps {}
 export function WordCard({ text, word, source, onPress, status = 'idle', audio, size = 'md', testID, style, ref }: WordCardProps) {
   const messages = useMessages(WordCardTexts);
   const t = useTokens();
-  const rowItem = useRowItem();
   const sound = useWordAudio(audio);
   const token = t.wordCard;
+  const upTo = useUpTo(token.maxWidth[size]);
   const { fill, border } = t.wordFace;
   const mark = status === 'idle' ? null : status;
   const line = onPress ? t.lineWidth.control : 0;
@@ -37,7 +37,7 @@ export function WordCard({ text, word, source, onPress, status = 'idle', audio, 
     </>
   );
   return (
-    <View ref={ref} testID={testID} style={[styles.card, rowItem, { maxWidth: token.maxWidth[size] }, style]}>
+    <View ref={ref} testID={testID} style={[upTo, style]}>
       {onPress ? (
         <PressBox onPress={onPress} sound="select" pressedFill={fill.pressed} radius={token.radius} line={line} aria-label={name} style={[styles.box, box]}>
           {inside}
@@ -58,7 +58,6 @@ export function WordCard({ text, word, source, onPress, status = 'idle', audio, 
 }
 
 const styles = StyleSheet.create({
-  card: { width: '100%' },
   box: { flexGrow: 1, justifyContent: 'center' },
   audio: { position: 'absolute', alignSelf: 'center' },
 });

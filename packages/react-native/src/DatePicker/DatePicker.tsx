@@ -51,7 +51,7 @@ export function DatePicker({ value, defaultValue, onChange, min, max, isUnavaila
   return (
     <>
       <FieldShell {...field} style={style}>
-        <View ref={box} style={{ width: '100%', maxWidth: t.datePicker.maxWidth }}>
+        <View ref={box} style={{ width: t.datePicker.maxWidth, maxWidth: '100%' }}>
           <FieldBox size={size} status={field.status} disabled={disabled} readOnly={readOnly} focused={input.focused} onPress={input.focus}>
             <TextInput
               {...input.props}

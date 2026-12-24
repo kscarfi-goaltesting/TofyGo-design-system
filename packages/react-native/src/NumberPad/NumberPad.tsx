@@ -5,6 +5,7 @@ import { BackspaceIcon, CheckIcon } from '@tofygo/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { useTokens } from '../TofyProvider/context.ts';
 import { useAnnounceChange } from '../internal/announce.ts';
+import { useUpTo } from '../internal/container.tsx';
 import { useDisabled } from '../internal/disabled.ts';
 import { bareInput, useFieldInput } from '../internal/field-input.ts';
 import { FieldBox, FieldShell, useFieldLabel } from '../internal/field.tsx';
@@ -27,6 +28,7 @@ export function NumberPad({ label, value, defaultValue = '', onChange, maxLength
   const messages = useMessages(NumberPadTexts);
   const t = useTokens();
   const token = t.numberPad;
+  const upTo = useUpTo(token.maxWidth[size]);
   const disabled = useDisabled(off);
   const [typed, setTyped] = useControllableState({ value, defaultValue, onChange });
   const input = useFieldInput({ ref, disabled });
@@ -52,8 +54,8 @@ export function NumberPad({ label, value, defaultValue = '', onChange, maxLength
   );
   const row = [styles.row, { gap: token.gap }];
   return (
-    <FieldShell label={label} style={style}>
-      <View style={{ maxWidth: token.maxWidth[size], gap: token.gap }}>
+    <FieldShell label={label} hug style={[upTo, style]}>
+      <View style={{ gap: token.gap }}>
         <FieldBox size={size === 'lg' ? 'xl' : 'lg'} disabled={disabled} focused={input.focused} onPress={input.focus}>
           <TextInput
             {...input.props}

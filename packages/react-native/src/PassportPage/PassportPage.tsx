@@ -7,6 +7,7 @@ import { Stamp } from '../Stamp/Stamp.tsx';
 import { Surface } from '../Surface/Surface.tsx';
 import { Text } from '../Text/Text.tsx';
 import { useTokens } from '../TofyProvider/context.ts';
+import { useUpTo } from '../internal/container.tsx';
 import { useMoment } from '../internal/moment.ts';
 import { animate, type Keyframes } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
@@ -23,6 +24,7 @@ export function PassportPage({ title, stamps, newStamp, onPressStamp, size = 'md
   const nameOf = useCityName();
   const t = useTokens();
   const token = t.passportPage;
+  const upTo = useUpTo(token.maxWidth);
   const window = useWindowDimensions();
   const padding = t.surface.padding.lg;
   const [measured, setMeasured] = useState<number | null>(null);
@@ -40,7 +42,7 @@ export function PassportPage({ title, stamps, newStamp, onPressStamp, size = 'md
   const cell = Math.floor((width - (columns - 1) * token.gap) / columns);
   const side = Math.min(t.stamp.size[size], cell);
   return (
-    <Animated.View ref={ref as never} testID={testID} role="region" aria-label={title} style={[styles.page, { maxWidth: token.maxWidth }, playing && animate([sink(t), stampRing]), style]}>
+    <Animated.View ref={ref as never} testID={testID} role="region" aria-label={title} style={[upTo, playing && animate([sink(t), stampRing]), style]}>
       <Surface tone="paper" padding="lg" rounded>
         <View style={{ gap: token.textGap }}>
           <Heading level={2}>{title}</Heading>
@@ -79,7 +81,6 @@ export function PassportPage({ title, stamps, newStamp, onPressStamp, size = 'md
 }
 
 const styles = StyleSheet.create({
-  page: { width: '100%' },
   stamps: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-start' },
   print: { alignItems: 'center' },
   label: { textAlign: 'center' },

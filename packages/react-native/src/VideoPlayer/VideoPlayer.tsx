@@ -9,7 +9,7 @@ import { Surface } from '../Surface/Surface.tsx';
 import { useTofy, useTokens } from '../TofyProvider/context.ts';
 import { useAnnounceChange } from '../internal/announce.ts';
 import { useCaption } from '../internal/captions.ts';
-import { useRowItem } from '../internal/container.tsx';
+import { useRowItem, useUpTo } from '../internal/container.tsx';
 import { transition } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { JumpButton, PlayButton } from '../internal/play-button.tsx';
@@ -30,6 +30,7 @@ export function VideoPlayer({ title, source, captions, poster, onEnd, size = 'md
   const t = useTokens();
   const token = t.videoPlayer;
   const rowItem = useRowItem();
+  const upTo = useUpTo(token.maxWidth);
   const reader = useScreenReader();
   const [layer, setLayer] = useState<VideoAdapter | null>(null);
   const [track, setTrack] = useState(0);
@@ -73,7 +74,7 @@ export function VideoPlayer({ title, source, captions, poster, onEnd, size = 'md
     return false;
   };
   return (
-    <View ref={ref} testID={testID} role="group" aria-label={title} onStartShouldSetResponderCapture={wake} style={[rowItem, full ? styles.full : [styles.root, { maxWidth: token.maxWidth }], style]}>
+    <View ref={ref} testID={testID} role="group" aria-label={title} onStartShouldSetResponderCapture={wake} style={[full ? [rowItem, styles.full] : upTo, style]}>
       {/* Kapak görseli yoksa bütün kart tek gece yüzeyidir ve köşesinden dev pati izi taşar. */}
       <Surface tone="night" paw={poster === undefined && !started ? 'top-right' : 'none'} rounded={!full} fill={full} padding="none">
         <View
@@ -159,7 +160,6 @@ export function VideoPlayer({ title, source, captions, poster, onEnd, size = 'md
 }
 
 const styles = StyleSheet.create({
-  root: { width: '100%' },
   full: { flex: 1 },
   wide: { width: '100%', aspectRatio: 16 / 9 },
   picture: { overflow: 'hidden' },

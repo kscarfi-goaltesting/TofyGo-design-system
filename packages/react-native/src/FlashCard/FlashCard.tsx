@@ -6,7 +6,7 @@ import { FlashcardsIcon } from '@tofygo/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { useTokens } from '../TofyProvider/context.ts';
 import { announce } from '../internal/announce.ts';
-import { useRowItem } from '../internal/container.tsx';
+import { useUpTo } from '../internal/container.tsx';
 import { Flip, useTurn } from '../internal/flip.tsx';
 import { transition } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
@@ -19,8 +19,8 @@ export interface FlashCardProps extends CoreFlashCardProps, NativeProps {}
 export function FlashCard({ text, word, source, back, backLang = 'en', audio, flipped, defaultFlipped = false, onFlip, testID, style, ref }: FlashCardProps) {
   const messages = useMessages(FlashCardTexts);
   const t = useTokens();
-  const rowItem = useRowItem();
   const token = t.flashCard;
+  const upTo = useUpTo(token.maxWidth);
   const [open, setOpen] = useControllableState({ value: flipped, defaultValue: defaultFlipped, onChange: onFlip });
   const side = open ? 'back' : 'front';
   const { turning, from } = useTurn(side, t.motion.flip);
@@ -45,7 +45,7 @@ export function FlashCard({ text, word, source, back, backLang = 'en', audio, fl
     </View>
   );
   return (
-    <View style={[styles.card, rowItem, { maxWidth: token.maxWidth }, style]}>
+    <View style={[upTo, style]}>
       <PressBox
         ref={ref}
         testID={testID}
@@ -90,7 +90,6 @@ export function FlashCard({ text, word, source, back, backLang = 'en', audio, fl
 }
 
 const styles = StyleSheet.create({
-  card: { width: '100%' },
   face: { alignItems: 'center', justifyContent: 'center' },
   meaning: { textAlign: 'center' },
   hint: { position: 'absolute' },

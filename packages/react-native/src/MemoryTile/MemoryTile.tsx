@@ -4,7 +4,7 @@ import Animated from 'react-native-reanimated';
 import { MemoryTileTexts, useMessages, type MemoryTileProps as CoreMemoryTileProps } from '@tofygo/core';
 import { useEffects, useTokens } from '../TofyProvider/context.ts';
 import { announce } from '../internal/announce.ts';
-import { useRowItem } from '../internal/container.tsx';
+import { useUpTo } from '../internal/container.tsx';
 import { Flip, useTurn } from '../internal/flip.tsx';
 import { animate, fade } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
@@ -18,8 +18,8 @@ export function MemoryTile({ text, word, source, position, status, onPress, size
   const messages = useMessages(MemoryTileTexts);
   const t = useTokens();
   const effects = useEffects();
-  const rowItem = useRowItem();
   const token = t.memoryTile;
+  const upTo = useUpTo(token.maxWidth[size]);
   const open = status !== 'hidden';
   // Sonradan açılan taş önce döner, sonra basar. Eşi o dönerken bekler: ikisi iki pati gibi arka arkaya basar.
   const { turning, from, cut } = useTurn(status, t.motion.flipSmall, (before) => {
@@ -40,7 +40,7 @@ export function MemoryTile({ text, word, source, position, status, onPress, size
   }, [said]);
 
   return (
-    <View style={[styles.tile, rowItem, { maxWidth: token.maxWidth[size] }, style]}>
+    <View style={[upTo, style]}>
       <Animated.View style={matched && from !== 'matched' && !cut && animate([pat(t), t.motion.place, { delay }])}>
         <PressBox
           ref={ref}
@@ -80,6 +80,5 @@ export function MemoryTile({ text, word, source, position, status, onPress, size
 }
 
 const styles = StyleSheet.create({
-  tile: { width: '100%' },
   face: { justifyContent: 'center' },
 });

@@ -7,7 +7,7 @@ import type { Tokens } from '@tofygo/tokens/native';
 import { Icon } from '../Icon/Icon.tsx';
 import { VisuallyHidden } from '../VisuallyHidden/VisuallyHidden.tsx';
 import { useTokens } from '../TofyProvider/context.ts';
-import { useRowItem } from '../internal/container.tsx';
+import { useUpTo } from '../internal/container.tsx';
 import { InkContext } from '../internal/ink.ts';
 import { animate, type Keyframes } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
@@ -28,20 +28,19 @@ const veil = (color: string, opacity: number) => `${color}${Math.round(opacity *
 export function GameCard({ title, description, icon, word, color = 1, done, onPress, size = 'md', testID, style, ref }: GameCardProps) {
   const messages = useMessages(GameCardTexts);
   const t = useTokens();
-  const rowItem = useRowItem();
   const token = t.gameCard;
+  const upTo = useUpTo(token.maxWidth[size]);
   const large = size === 'lg';
   const side = token.art[size];
   const ink = t.text.default;
   const art: ReactNode = word ? <Image source={wordSources[word]} style={{ width: side, height: side }} resizeMode="contain" accessible={false} /> : icon && <Icon icon={icon} size="lg" tone="inherit" />;
   const box = [
-    rowItem,
+    upTo,
     styles.card,
     large && styles.wide,
     {
       gap: token.gap,
       minHeight: token.height[size],
-      maxWidth: token.maxWidth[size],
       padding: token.padding[size],
       borderRadius: token.radius,
       // Sırası gelmemiş oyun sakin durur: adı ve ne zaman geleceği okunur, çizimi soluktur.
@@ -82,7 +81,7 @@ export function GameCard({ title, description, icon, word, color = 1, done, onPr
 }
 
 const styles = StyleSheet.create({
-  card: { width: '100%', alignItems: 'flex-start', justifyContent: 'space-between' },
+  card: { alignItems: 'flex-start', justifyContent: 'space-between' },
   wide: { flexDirection: 'row-reverse', alignItems: 'center' },
   paw: { pointerEvents: 'none' },
   text: { flexShrink: 1, maxWidth: '100%' },

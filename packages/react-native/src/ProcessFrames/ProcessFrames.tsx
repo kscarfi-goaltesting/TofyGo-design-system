@@ -9,7 +9,7 @@ import type { Tokens } from '@tofygo/tokens/native';
 import { IconButton } from '../IconButton/IconButton.tsx';
 import { useEffects, useTokens } from '../TofyProvider/context.ts';
 import { announce } from '../internal/announce.ts';
-import { ContainerScope, useContainer, useRowItem } from '../internal/container.tsx';
+import { ContainerScope, useContainer, useUpTo } from '../internal/container.tsx';
 import { animate, transition, type Keyframes } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { Picture } from '../internal/picture.tsx';
@@ -28,7 +28,7 @@ const nameOf = (frame: ProcessFrame) => frame.caption ?? frame.alt;
 
 export function ProcessFrames({ size = 'md', testID, style, ref, ...props }: ProcessFramesProps) {
   const t = useTokens();
-  const rowItem = useRowItem();
+  const upTo = useUpTo(t.processFrames.width[size]);
   const { reached, width, onLayout } = useContainer();
   const strip = reached.includes('md');
   const columns = strip ? across(props.frames.length) : props.answer || (size === 'lg' && !reached.includes('sm')) ? 1 : 2;
@@ -37,7 +37,7 @@ export function ProcessFrames({ size = 'md', testID, style, ref, ...props }: Pro
   const column = columns === 1 ? ('100%' as const) : width === null ? `${Math.floor(94 / columns)}%` as const : Math.floor((width - gap * (columns - 1)) / columns);
   const Content = props.answer ? Order : Steps;
   return (
-    <View ref={ref} testID={testID} onLayout={onLayout} style={[styles.root, rowItem, { maxWidth: t.processFrames.width[size] }, style]}>
+    <View ref={ref} testID={testID} onLayout={onLayout} style={[upTo, style]}>
       <ContainerScope reached={reached}>
         {/* Kareler değişince yeni bir sorudur: sıra ve sonuç baştan başlar. */}
         <Content key={props.frames.map((frame) => frame.id).sort().join('|')} {...props} size={size} strip={strip} column={column} />

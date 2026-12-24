@@ -4,6 +4,7 @@ import Animated from 'react-native-reanimated';
 import { MatchPairTexts, timing, useMatchPairs, useMessages, WordCardTexts, type MatchItemStatus, type MatchPairItem, type MatchPairProps as CoreMatchPairProps, type MatchSide } from '@tofygo/core';
 import { useEffects, useTokens } from '../TofyProvider/context.ts';
 import { announce } from '../internal/announce.ts';
+import { useUpTo } from '../internal/container.tsx';
 import { StateLayer } from '../internal/StateLayer.tsx';
 import { animate, fade, rise } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
@@ -56,6 +57,7 @@ export function MatchPair({ label, left, right, onMatch, onDone, testID, style, 
   const messages = useMessages(MatchPairTexts);
   const t = useTokens();
   const token = t.matchPair;
+  const upTo = useUpTo(token.maxWidth);
   const effects = useEffects();
   const [note, setNote] = useState('');
   /** Çiftin önce dokunulan yanı: önce o basar, eşi hemen ardından. */
@@ -108,7 +110,7 @@ export function MatchPair({ label, left, right, onMatch, onDone, testID, style, 
     </View>
   );
   return (
-    <View ref={ref} testID={testID} role="group" aria-label={label} style={[styles.root, { gap: token.sectionGap, maxWidth: token.maxWidth }, style]}>
+    <View ref={ref} testID={testID} role="group" aria-label={label} style={[upTo, { gap: token.sectionGap }, style]}>
       <View style={[styles.columns, { gap: token.columnGap }]}>
         {column('left', left)}
         {column('right', right)}
@@ -126,7 +128,6 @@ export function MatchPair({ label, left, right, onMatch, onDone, testID, style, 
 }
 
 const styles = StyleSheet.create({
-  root: { width: '100%' },
   columns: { flexDirection: 'row' },
   column: { flex: 1 },
   grow: { flexGrow: 1 },

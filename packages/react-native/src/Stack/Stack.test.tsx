@@ -2,8 +2,10 @@ import { fireEvent } from '@testing-library/react-native';
 import { StyleSheet, type ViewStyle } from 'react-native';
 import { render } from '../../test/render.tsx';
 import { Card } from '../Card/Card.tsx';
+import { Grid } from '../Grid/Grid.tsx';
 import { ScrollArea } from '../ScrollArea/ScrollArea.tsx';
 import { Text } from '../Text/Text.tsx';
+import { WordCard } from '../WordCard/WordCard.tsx';
 import { Stack } from './Stack.tsx';
 
 const style = (element: { props: { style?: unknown } }) => StyleSheet.flatten(element.props.style as never) as ViewStyle;
@@ -84,5 +86,23 @@ describe('Stack', () => {
       </>,
     );
     expect(['aligned', 'scrolled'].map((id) => style(getByTestId(id)).maxWidth)).toEqual(['100%', undefined]);
+  });
+
+  it('kendi sınırı olan parça kabını aşmaz, ızgara gözünü doldurur', async () => {
+    const { getByTestId } = await render(
+      <>
+        <Stack align="center">
+          <Stack>
+            <WordCard text="umbrella" testID="in-stack" />
+          </Stack>
+        </Stack>
+        <Grid>
+          <WordCard text="umbrella" testID="in-grid" />
+        </Grid>
+      </>,
+    );
+    const [inStack, inGrid] = [style(getByTestId('in-stack')), style(getByTestId('in-grid'))];
+    expect(inStack).toMatchObject({ width: inGrid.maxWidth, maxWidth: '100%' });
+    expect(inGrid).toMatchObject({ width: '100%', flex: 1 });
   });
 });

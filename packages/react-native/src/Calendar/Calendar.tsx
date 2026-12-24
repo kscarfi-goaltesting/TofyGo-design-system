@@ -9,7 +9,7 @@ import { IconButton } from '../IconButton/IconButton.tsx';
 import { SegmentedControl } from '../SegmentedControl/SegmentedControl.tsx';
 import { useTokens } from '../TofyProvider/context.ts';
 import { announce } from '../internal/announce.ts';
-import { useRowItem } from '../internal/container.tsx';
+import { useUpTo } from '../internal/container.tsx';
 import { animate, fade, transition, type Keyframes } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { PressBox, pressedState } from '../internal/press.tsx';
@@ -34,10 +34,10 @@ export function Calendar({ label, value, defaultValue, onChange, min, max, isUna
   const { locale } = useLocale();
   const t = useTokens();
   const { calendar: token } = t;
-  const rowItem = useRowItem();
   const [width, setWidth] = useState<number>();
   const view = useCalendarView({ value, defaultValue, onChange, min, max, isUnavailable }, locale);
   const needed = 7 * token.day[size] + 6 * token.gap;
+  const upTo = useUpTo(needed);
   const narrow = width !== undefined && width < needed;
   const part = narrow ? view.part : 'day';
   const turn = (by: -1 | 1) => view.step(by);
@@ -53,7 +53,7 @@ export function Calendar({ label, value, defaultValue, onChange, min, max, isUna
       role="group"
       aria-label={label}
       onLayout={(event) => setWidth(Math.round(event.nativeEvent.layout.width))}
-      style={[rowItem, { width: '100%', maxWidth: needed, gap: token.sectionGap }, style]}
+      style={[upTo, { gap: token.sectionGap }, style]}
     >
       {narrow && (
         <SegmentedControl

@@ -43,6 +43,17 @@ export function useWideItem(): ViewStyle | undefined {
 const wideItem: ViewStyle = { alignSelf: 'stretch' };
 
 /**
+ * En çok `most` kadar geniş, dar kapta kabı kadar. `width: '100%'` ile sayı olan `maxWidth` alt alta dizide birlikte yazılmaz:
+ * kabın eni içindekinden geliyorsa Yoga parçayı kaba göre değil o sayıya göre ölçer ve parça ekrandan taşar.
+ */
+export function useUpTo(most: number): ViewStyle {
+  const row = use(RowContext);
+  const item = useRowItem();
+  // Satırda ve ızgara gözünde pay kaptan gelir, sayı orada tavandır.
+  return row === false || row === 'aligned' ? { width: most, maxWidth: '100%' } : { ...item, width: '100%', maxWidth: most };
+}
+
+/**
  * Satırda kalan yeri alan yazı: web'deki `flex: 1`. Burada tabanı 0 olamaz: Yoga yazıyı satırın genişliğine saymaz,
  * yazısı kadar duran kapta ona yer kalmaz ve harfler alt alta iner.
  */
