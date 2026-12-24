@@ -12,6 +12,7 @@ import { useAnnounceChange } from '../internal/announce.ts';
 import { missingAudio } from '../internal/audio.ts';
 import { useUpTo } from '../internal/container.tsx';
 import { InkContext } from '../internal/ink.ts';
+import { useLitTokens } from '../internal/lit.tsx';
 import { animate, fade, fadeOut, rise, transition } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { JumpButton, PlayButton } from '../internal/play-button.tsx';
@@ -27,7 +28,8 @@ const enter = fromTokens((t: Tokens) => rise(t.offset.enter));
 
 export function AudioPlayer({ title, source, transcript, speeds = audioRates, onEnd, size = 'md', testID, style, ref }: AudioPlayerProps) {
   const messages = useMessages(AudioPlayerTexts);
-  const t = useTokens();
+  // Kart koyu temada da ışıklıdır; burada çizilen yazı da kartın rengini alır.
+  const t = useLitTokens(true);
   const token = t.audioPlayer;
   const upTo = useUpTo(token.maxWidth[size]);
   const { createAudio = missingAudio } = useTofy();

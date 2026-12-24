@@ -1,6 +1,7 @@
 import { act, fireEvent, userEvent } from '@testing-library/react-native';
 import { createGestureController } from 'react-native-gesture-handler/jest-utils';
 import type { AudioAdapterEvent, CreateAudio } from '@tofygo/core';
+import { getTokens } from '@tofygo/tokens/native';
 import { render } from '../../test/render.tsx';
 import { AudioPlayer } from './AudioPlayer.tsx';
 
@@ -94,6 +95,20 @@ describe('AudioPlayer', () => {
     await user.press(getByRole('button', { name: 'Show the words' }));
     expect(getByText(story.transcript)).toBeTruthy();
     expect(getByRole('button', { name: 'Hide the words' })).toBeExpanded();
+  });
+
+  it('koyu temada kart ışıklıdır; içindeki her yazı ve açılan metin kartın rengini alır', async () => {
+    const audio = fakeAudio();
+    const { getByRole, getByText } = await render(<AudioPlayer {...story} />, { theme: 'dark', createAudio: audio.createAudio });
+    const { audioPlayer: token, text } = getTokens();
+    expect(getByText('1×')).toHaveStyle({ color: token.chip.text });
+    await user.press(getByRole('button', { name: 'Show the words' }));
+    expect(getByText('Hide the words')).toHaveStyle({ color: token.chip.text });
+    expect(getByText(story.transcript)).toHaveStyle({ color: token.words.text });
+    expect(getByText(story.transcript).parent).toHaveStyle({ backgroundColor: token.words.fill });
+    await user.press(getByRole('button', { name: 'Play' }));
+    await audio.send({ type: 'error' });
+    expect(getByText('No sound right now. Try again.')).toHaveStyle({ color: text.default });
   });
 
   it('ses gelmezse söyler ve yeniden denenir', async () => {
