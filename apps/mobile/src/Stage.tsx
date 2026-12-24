@@ -1,0 +1,34 @@
+import type { ReactNode, Ref } from 'react';
+import { ScrollView, StatusBar, useColorScheme, type ScrollViewInstance, type ScrollViewProps } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { TofyProvider } from '@tofygo/react-native';
+import { audienceFor } from '../../docs/src/audience.ts';
+import type { StoryParameters } from './stories.tsx';
+
+/** Önizlemenin kenar boşluğu, web'deki native önizlemesiyle aynı. */
+const margin = 24;
+
+export interface StageProps extends Pick<ScrollViewProps, 'onLayout' | 'onContentSizeChange' | 'onScroll'> {
+  /** Kitlesi matristen okunan bileşen: `text-field` ya da `text-field--default`. */
+  id: string;
+  theme: 'light' | 'dark' | 'auto';
+  parameters: StoryParameters;
+  children: ReactNode;
+  ref?: Ref<ScrollViewInstance>;
+}
+
+/** Hikâyenin ekranı: sağlayıcı, güvenli alan ve kaydırma. Storybook da tur da bunu kullanır. */
+export function Stage({ id, theme, parameters: { audience, bleed = false }, children, ref, ...scroll }: StageProps) {
+  const { top, bottom } = useSafeAreaInsets();
+  const device = useColorScheme();
+  const dark = (theme === 'auto' ? device : theme) === 'dark';
+  const space = bleed ? { paddingTop: top } : { padding: margin, paddingTop: top + margin, paddingBottom: bottom + margin };
+  return (
+    <TofyProvider theme={theme} audience={audience ?? audienceFor(id, 'child')} contrast="auto" motion="auto" locale="en">
+      <StatusBar barStyle={dark ? 'light-content' : 'dark-content'} />
+      <ScrollView ref={ref} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerStyle={{ flexGrow: 1, ...space }} {...scroll}>
+        {children}
+      </ScrollView>
+    </TofyProvider>
+  );
+}

@@ -1,0 +1,46 @@
+{
+  "name": "@tofygo/mobile",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Native bileşenleri telefonda gösteren uygulama: Storybook ve görüntü turu. Mağazaya çıkmaz.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "main": "index.ts",
+  "scripts": {
+    "start": "expo start",
+    "prebuild": "expo prebuild --clean --no-install",
+    "android": "expo run:android",
+    "ios": "expo run:ios",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@gorhom/bottom-sheet": "catalog:",
+    "@storybook/react-native": "catalog:",
+    "@tofygo/art": "workspace:*",
+    "@tofygo/motion": "workspace:*",
+    "@tofygo/react-native": "workspace:*",
+    "expo": "catalog:",
+    "expo-font": "catalog:",
+    "lottie-react-native": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-native": "catalog:",
+    "react-native-gesture-handler": "catalog:",
+    "react-native-keyboard-controller": "catalog:",
+    "react-native-reanimated": "catalog:",
+    "react-native-safe-area-context": "catalog:",
+    "react-native-svg": "catalog:",
+    "react-native-worklets": "catalog:",
+    "storybook": "catalog:"
+  },
+  "devDependencies": {
+    "@babel/core": "catalog:",
+    "@react-native/metro-config": "catalog:",
+    "@types/node": "catalog:",
+    "@types/pngjs": "catalog:",
+    "@types/react": "catalog:",
+    "playwright": "catalog:",
+    "pngjs": "catalog:",
+    "typescript": "catalog:"
+  }
+}
