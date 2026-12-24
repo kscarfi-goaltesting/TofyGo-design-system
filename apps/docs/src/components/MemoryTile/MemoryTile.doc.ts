@@ -14,7 +14,7 @@ export default {
       { name: 'Taş', selector: '.tg-memory-tile__card', text: 'Kapalı yüzünde dev pati izi vardır. Bütün kapalı taşlar aynıdır.' },
       { name: 'Çizim', selector: '.tg-memory-tile__face .tg-word-face__art', text: 'Yalnızca taş açıkken görünür. Eşi çizim yerine kelime taşır.' },
       { name: 'Kelime', selector: '.tg-memory-tile__face .tg-word-face__text', text: 'Çift bulununca çizimin altında belirir.' },
-      { name: 'İşaret', selector: '.tg-face-badge__pill', text: 'Bulunan çiftin köşesindeki onay.' },
+      { name: 'İşaret', selector: '.tg-face-badge__pill', text: 'Bulunan çiftin sağ üst köşesindeki onay.' },
     ],
   },
   rules: [
@@ -29,6 +29,8 @@ export default {
     { topic: 'Dar kap', text: 'Taş sütununu doldurur. `md` 128, `lg` 192 px yüksektir.' },
     { topic: 'Uzun kelime', text: 'Kelime alt satıra iner.' },
     { topic: 'Sunucuda çizim', text: 'Sıra her açılışta karışır. Sayfayı sunucuda çiziyorsanız karışık sırayı veriyle birlikte gönderin.' },
+    { topic: 'Boş hâl', text: 'Çizim verilmezse taşın üstünde yalnızca kelime durur.' },
+    { topic: 'Hata hâli', text: 'Eşleşmeyen iki taş sessizce kapanır. Kırmızı, ses ve hamle sayısı yoktur.' },
   ],
   motion: {
     story: 'Game',
@@ -50,7 +52,7 @@ export default {
       { keys: 'Enter ya da Boşluk', does: 'Taşı açar. Odak taşın üstünde kalır.' },
     ],
     says: ['Card 3 of 8, closed, button', 'key, Card 3 of 8, button', 'key, pair found, button'],
-    notes: ['Kapalı taşın kelimesi hiçbir yerde söylenmez.', 'Açılan taşın kelimesi ve bulunan çift ayrıca duyurulur.', 'Bulunan çift renkten başka işaretle de belli olur.'],
+    notes: ['Kapalı taşın kelimesi hiçbir yerde söylenmez.', 'Kelime İngilizce, taşın yeri arayüzün dilinde okunur. Native’de ad tek dil taşır.', 'Açılan taşın kelimesi ve bulunan çift ayrıca duyurulur.', 'Bulunan çift renkten başka işaretle de belli olur.'],
   },
   related: ['MatchPair', 'FlashCard', 'WordCard', 'GameCard'],
 } satisfies ComponentDoc;

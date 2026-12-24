@@ -1,8 +1,10 @@
+import { useId } from 'react';
 import { MemoryTileTexts, useMessages, type MemoryTileProps as CoreMemoryTileProps } from '@tofygo/core';
 import { useEffects } from '../TofyProvider/context.ts';
 import { cx } from '../internal/cx.ts';
 import { Flip, useTurn } from '../internal/flip.tsx';
 import { usePress } from '../internal/press.ts';
+import { withWord } from '../internal/spoken.tsx';
 import type { WebProps } from '../internal/web-props.ts';
 import { FaceBadge, FacePaw, WordFace } from '../internal/word-face.tsx';
 
@@ -10,6 +12,7 @@ export interface MemoryTileProps extends CoreMemoryTileProps, WebProps<HTMLButto
 
 export function MemoryTile({ text, word, source, position, status, onPress, size = 'md', testID, className, id, ref }: MemoryTileProps) {
   const messages = useMessages(MemoryTileTexts);
+  const nameId = useId();
   const effects = useEffects();
   const open = status !== 'hidden';
   // Sonradan açılan taş önce döner, sonra basar. Eşi o dönerken bekler: ikisi iki pati gibi arka arkaya basar.
@@ -19,10 +22,10 @@ export function MemoryTile({ text, word, source, position, status, onPress, size
   const { props } = usePress({ onPress, inactive: open, sound: 'card-flip', ref, id });
   const matched = status === 'matched' && !turning;
   const second = from === 'hidden';
-  const name = status === 'matched' ? messages.matched(text) : status === 'flipped' ? messages.flipped(text, position) : messages.hidden(position);
+  const name = status === 'hidden' ? messages.hidden(position) : withWord((held) => (status === 'matched' ? messages.matched(held) : messages.flipped(held, position)), text);
   return (
     <div className={cx('tg-memory-tile', className)} data-size={size} data-status={status} data-matched={matched || undefined} data-second={(matched && second) || undefined} data-cut={cut || undefined}>
-      <button {...props} type="button" className="tg-memory-tile__card tg-press" data-testid={testID} data-open={open || undefined} aria-label={name} aria-disabled={open || undefined}>
+      <button {...props} type="button" className="tg-memory-tile__card tg-press" data-testid={testID} data-open={open || undefined} aria-labelledby={nameId} aria-disabled={open || undefined}>
         <Flip
           open={open}
           turning={turning}
@@ -42,9 +45,12 @@ export function MemoryTile({ text, word, source, position, status, onPress, size
           }
         />
       </button>
+      <span id={nameId} hidden>
+        {name}
+      </span>
       {/* Odak taşın üstünde kalır; değişen adını her okuyucu kendiliğinden söylemez. Çift bir kez duyurulur. */}
       <span className="tg-hidden" role="status">
-        {turning || !second || !open ? '' : status === 'matched' ? name : text}
+        {turning || !second || !open ? '' : status === 'matched' ? name : <span lang="en">{text}</span>}
       </span>
     </div>
   );

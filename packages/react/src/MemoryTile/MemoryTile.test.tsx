@@ -84,4 +84,11 @@ describe('MemoryTile', () => {
       await unmount();
     }
   });
+
+  it('açılan taşın kelimesi İngilizce, yeri arayüzün dilinde okunur', async () => {
+    const { getByRole } = await render(<MemoryTile text="key" position="Card 3 of 8" status="flipped" onPress={() => {}} />, { locale: 'tr' });
+    const name = document.getElementById(getByRole('button').element().getAttribute('aria-labelledby')!)!;
+    expect(name.textContent).toContain('Card 3 of 8');
+    expect([...name.querySelectorAll('[lang=en]')].map((node) => node.textContent)).toEqual(['key']);
+  });
 });
