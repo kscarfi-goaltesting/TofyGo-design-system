@@ -25,9 +25,12 @@ export default {
   behavior: [
     { topic: 'Dokunma', text: '`onPress` verilirse satırın tamamı basılır ve sonda ok görünür. Verilmezse satır yalnızca okunur.' },
     { topic: 'Zaman', text: 'Yakın günlerde "Today" ve "Yesterday" yazılır. Daha eski günü `formatDay` ekranın diliyle yazar.' },
-    { topic: 'Uzun metin', text: 'Kesilmez, alt satıra iner. Sonuç sığmazsa yazının altına geçer.' },
+    { topic: 'Uzun metin', text: 'Kesilmez, alt satıra iner. Başlık ile sonuç tek satıra sığmazsa sonuç her boyda alta geçer.' },
     { topic: 'Boy', text: '`sm` sık listelerdedir ve ikonunun zemini yoktur. Verilmezse kitle belirler.' },
     { topic: 'İkonsuz', text: 'Bir listede ya bütün satırların ikonu olur ya hiçbirinin. Karışırsa yazılar hizadan çıkar.' },
+    { topic: 'Dar kap', text: 'Satır kabını doldurur. Sonuç sığmazsa yazının altına geçer, ikon ezilmez.' },
+    { topic: 'Boş hâl', text: 'Sonuç verilmezse yeri kalmaz. Hiç iş yoksa listeye `EmptyState` konur.' },
+    { topic: 'Hata hâli', text: 'Yarım kalan iş de kelimeyle yazılır: “Not finished”. Kırmızı ve ünlem yoktur.' },
   ],
   motion: {
     story: 'Pressable',

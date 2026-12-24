@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
+import { listItemSizes } from '@tofygo/core';
 import { ListeningIcon } from '@tofygo/icons';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { List } from '../ListItem/ListItem.tsx';
@@ -33,6 +34,19 @@ describe('ActivityRow', () => {
     await userEvent.keyboard('{Tab}{Enter}{ }');
     expect(onPress).toHaveBeenCalledTimes(2);
     await expect.element(screen.getByRole('link', { name: /Reading in Istanbul/ })).toHaveAttribute('href', '#reading');
+  });
+
+  it.each(listItemSizes.flatMap((size) => [318, 460].map((width) => [size, width] as const)))('%s boyunda %i px kapta başlık bölünmez: sonuç ya yanındadır ya altında', async (size, width) => {
+    const screen = await render(
+      <div style={{ width, padding: 12 }}>
+        <ActivityRow size={size} title="Listening in London" time="Today, 17:40, in the car on the way home" result="8 of 10 words" icon={ListeningIcon} onPress={() => {}} />
+      </div>,
+      adult,
+    );
+    const at = (part: string) => screen.container.querySelector(`.tg-list-item__${part}`)!.getBoundingClientRect();
+    expect(at('title').height).toBeLessThan(2 * parseFloat(getComputedStyle(screen.container.querySelector('.tg-list-item__title')!).fontSize));
+    if (width === 318) expect(at('trailing').top).toBeGreaterThanOrEqual(at('description').bottom);
+    else expect(at('trailing').left).toBeGreaterThan(at('title').right);
   });
 
   it('uzun sonuç dar kapta yazının altına iner, taşmaz', async () => {
