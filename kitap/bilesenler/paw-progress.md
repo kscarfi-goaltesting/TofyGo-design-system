@@ -379,10 +379,10 @@ Biten beceriler. Yazılmayan beceri bitmemiş sayılır.
 
 | Prop | Tip | Varsayılan | Ne yapar |
 | --- | --- | --- | --- |
-| `listening` | `boolean` |  |  |
 | `reading` | `boolean` |  |  |
-| `speaking` | `boolean` |  |  |
 | `writing` | `boolean` |  |  |
+| `listening` | `boolean` |  |  |
+| `speaking` | `boolean` |  |  |
 
 <details>
 

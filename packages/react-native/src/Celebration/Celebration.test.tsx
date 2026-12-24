@@ -1,8 +1,10 @@
-import { act, userEvent } from '@testing-library/react-native';
+import { act, fireEvent, userEvent } from '@testing-library/react-native';
 import { AccessibilityInfo } from 'react-native';
 import { render } from '../../test/render.tsx';
 import { Celebration } from './Celebration.tsx';
 
+/** Ekranın bir yerine dokunur: sahne son karesine gider. */
+const skip = (element: Parameters<typeof fireEvent>[0]) => fireEvent(element, 'startShouldSetResponderCapture');
 const wait = (ms: number) => act(async () => new Promise((done) => setTimeout(done, ms)));
 
 describe('Celebration', () => {
@@ -35,6 +37,16 @@ describe('Celebration', () => {
     await wait(250);
     expect(focus.mock.calls.map(([, event]) => event)).toEqual(['focus']);
     focus.mockRestore();
+  });
+
+  it('sonunda Tofy şehrin eşyasıyla durur; eşyası çizilmemiş şehirde sevinen karesiyle', async () => {
+    const { getByLabelText, queryByLabelText, getByText, rerender } = await render(<Celebration kind="city" city="tokyo" title="We were here!" onAction={() => {}} />);
+    expect(queryByLabelText('Tofy holds a wrapped lunch.')).toBeNull();
+    await skip(getByText('We were here!'));
+    expect(getByLabelText('Tofy holds a wrapped lunch.')).toBeOnTheScreen();
+    await rerender(<Celebration kind="city" city="cairo" title="We were here!" onAction={() => {}} />);
+    await skip(getByText('We were here!'));
+    expect(queryByLabelText(/^Tofy holds/)).toBeNull();
   });
 
   it('şehirde damga vardır, yıldız yoktur', async () => {

@@ -26,6 +26,7 @@ export default {
   behavior: [
     { topic: 'Dokunma', text: 'Ekranın her yeri son kareye götürür. Buton ilk andan çalışır, hareketin bitmesi beklenmez.' },
     { topic: 'Sıra', text: '`taskNumber` tek ise Tofy damga basar, çift ise pati çakar. `useCelebration` bunu ve kutlanmış şehirleri tutar.' },
+    { topic: 'Şehir', text: 'Damga basılır, Tofy zıplar ve şehrin eşyasıyla durur: simit, şemsiye, basketbol topu, öğle yemeği. Eşyası çizilmemiş şehirde sevinir.' },
     { topic: 'Yerler', text: 'Yıldız, başlık ve mürekkebin yeri baştan ayrılır. Gelirken hiçbir şey kaymaz.' },
     { topic: 'Dar kap', text: 'Ekranı doldurur, buton altta başparmağın yanındadır.' },
     { topic: 'Geniş kap', text: '600 px üstünde buton yazının altına gelir, dev iz küçülüp köşesine çekilir.' },

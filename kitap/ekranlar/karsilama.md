@@ -40,7 +40,7 @@ React Native sekmesi tarayıcıdaki önizlemedir. Ekrandaki veri örnektir.
 
 Ekran 10 hazır bileşenden kurulur. Kendi rengi ve ölçüsü yoktur.
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>Button</strong></td><td>Dokununca bir iş yapar: sonraki soruya geçer, kaydeder, dinletir.</td><td><a href="../bilesenler/button.md">../bilesenler/button.md</a></td><td></td></tr><tr><td><strong>Card</strong></td><td>İlgili birkaç bilgiyi tek kutuda toplar; istenirse kartın tamamı dokunulur.</td><td><a href="../bilesenler/card.md">../bilesenler/card.md</a></td><td></td></tr><tr><td><strong>Grid</strong></td><td>Eşit genişlikte parçaları kaba göre bir ya da birkaç sütuna dizen düzen.</td><td><a href="../bilesenler/grid.md">../bilesenler/grid.md</a></td><td></td></tr><tr><td><strong>Heading</strong></td><td>Ekranın, bölümün ya da kartın adı.</td><td><a href="../bilesenler/heading.md">../bilesenler/heading.md</a></td><td></td></tr><tr><td><strong>SafeAreaScreen</strong></td><td>Ekranın dış kabı: zemin rengi, güvenli alan payı, kenar boşluğu ve altta duran parça.</td><td><a href="../bilesenler/safe-area-screen.md">../bilesenler/safe-area-screen.md</a></td><td></td></tr><tr><td><strong>ScreenTransition</strong></td><td>Yeni ekranı pasaport sayfası gibi yana kaydırarak getirir, eskisini gönderir.</td><td><a href="../bilesenler/screen-transition.md">../bilesenler/screen-transition.md</a></td><td></td></tr><tr><td><strong>Stack</strong></td><td>Parçaları alt alta ya da yan yana, hep aynı boşluklarla dizer.</td><td><a href="../bilesenler/stack.md">../bilesenler/stack.md</a></td><td></td></tr><tr><td><strong>Stamp</strong></td><td>Biten bir şehrin damgası ve henüz basılmamış damganın yeri.</td><td><a href="../bilesenler/stamp.md">../bilesenler/stamp.md</a></td><td></td></tr><tr><td><strong>Text</strong></td><td>Başlık dışındaki her yazı: soru, metin, etiket, yardımcı cümle ve öğretilen kelime.</td><td><a href="../bilesenler/text.md">../bilesenler/text.md</a></td><td></td></tr><tr><td><strong>TofyStage</strong></td><td>Tofy’nin sahnesi: on altı hareketinden birini bir kez oynatır ya da onu dört pozdan birinde tutar.</td><td><a href="../bilesenler/tofy-stage.md">../bilesenler/tofy-stage.md</a></td><td></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>Button</strong></td><td>Dokununca bir iş yapar: sonraki soruya geçer, kaydeder, dinletir.</td><td><a href="../bilesenler/button.md">../bilesenler/button.md</a></td><td></td></tr><tr><td><strong>Card</strong></td><td>İlgili birkaç bilgiyi tek kutuda toplar; istenirse kartın tamamı dokunulur.</td><td><a href="../bilesenler/card.md">../bilesenler/card.md</a></td><td></td></tr><tr><td><strong>Grid</strong></td><td>Eşit genişlikte parçaları kaba göre bir ya da birkaç sütuna dizen düzen.</td><td><a href="../bilesenler/grid.md">../bilesenler/grid.md</a></td><td></td></tr><tr><td><strong>Heading</strong></td><td>Ekranın, bölümün ya da kartın adı.</td><td><a href="../bilesenler/heading.md">../bilesenler/heading.md</a></td><td></td></tr><tr><td><strong>SafeAreaScreen</strong></td><td>Ekranın dış kabı: zemin rengi, güvenli alan payı, kenar boşluğu ve altta duran parça.</td><td><a href="../bilesenler/safe-area-screen.md">../bilesenler/safe-area-screen.md</a></td><td></td></tr><tr><td><strong>ScreenTransition</strong></td><td>Yeni ekranı pasaport sayfası gibi yana kaydırarak getirir, eskisini gönderir.</td><td><a href="../bilesenler/screen-transition.md">../bilesenler/screen-transition.md</a></td><td></td></tr><tr><td><strong>Stack</strong></td><td>Parçaları alt alta ya da yan yana, hep aynı boşluklarla dizer.</td><td><a href="../bilesenler/stack.md">../bilesenler/stack.md</a></td><td></td></tr><tr><td><strong>Stamp</strong></td><td>Biten bir şehrin damgası ve henüz basılmamış damganın yeri.</td><td><a href="../bilesenler/stamp.md">../bilesenler/stamp.md</a></td><td></td></tr><tr><td><strong>Text</strong></td><td>Başlık dışındaki her yazı: soru, metin, etiket, yardımcı cümle ve öğretilen kelime.</td><td><a href="../bilesenler/text.md">../bilesenler/text.md</a></td><td></td></tr><tr><td><strong>TofyStage</strong></td><td>Tofy’nin sahnesi: on altı hareketinden birini bir kez oynatır ya da onu on bir pozdan birinde tutar.</td><td><a href="../bilesenler/tofy-stage.md">../bilesenler/tofy-stage.md</a></td><td></td></tr></tbody></table>
 
 ## Kod
 
@@ -55,12 +55,12 @@ Kopyalayın, verileri kendi verinizle değiştirin.
 import { useState, type ReactNode } from 'react';
 import { Button, Card, Grid, Heading, SafeAreaScreen, ScreenTransition, Stack, Stamp, Text, TofyStage, useAtLeast, type ButtonProps, type CityName } from '@tofygo/react';
 
-const cities: { id: CityName; name: string }[] = [
+const cities = [
   { id: 'istanbul', name: 'Istanbul' },
   { id: 'london', name: 'London' },
   { id: 'new-york', name: 'New York' },
   { id: 'tokyo', name: 'Tokyo' },
-];
+] as const;
 
 export interface WelcomeProps {
   /** İlk damga basıldıktan sonra. Pasaport ekranı açılır. */
@@ -70,7 +70,7 @@ export interface WelcomeProps {
 /** İlk iki dakika: tanış, şehrini seç, ilk damganı bas. Form ve hesap sorulmaz. */
 export function Welcome({ onDone }: WelcomeProps) {
   const [step, setStep] = useState<'hello' | 'where' | 'stamp'>('hello');
-  const [city, setCity] = useState(cities[0]!);
+  const [city, setCity] = useState<(typeof cities)[number]>(cities[0]);
   const [stamped, setStamped] = useState(false);
   const wide = useAtLeast('lg');
   // Kısa ekranda damga ve Tofy küçülür: ana buton kaydırmadan görünür.
@@ -119,8 +119,8 @@ export function Welcome({ onDone }: WelcomeProps) {
           action={stamped ? { children: 'Open passport', onPress: () => onDone(city.id) } : { children: 'Press', variant: 'accent', onPress: () => setStamped(true) }}
         >
           <Stamp city={city.id} size={tall ? 'xl' : 'lg'} state={stamped ? 'stamped' : 'empty'} animated={stamped} />
-          {/* Damga oturur, sonra Tofy zıplar. */}
-          <TofyStage motion={stamped ? 'jump' : 'breathe'} delay={stamped ? 900 : 0} size={tall ? 'lg' : 'md'} alt="" />
+          {/* Damga oturur, Tofy zıplar, sonra şehrin eşyasıyla durur: simit, şemsiye, top, öğle yemeği. */}
+          <TofyStage motion={stamped ? 'jump' : 'breathe'} pose={stamped ? city.id : undefined} delay={stamped ? 900 : 0} size={tall ? 'lg' : 'md'} alt="" />
         </Scene>
       )}
     </ScreenTransition>
@@ -175,12 +175,12 @@ function Scene({ tone, title, text, action, children }: { tone: 'dusk' | 'night'
 import { useState, type ReactNode } from 'react';
 import { Button, Card, Grid, Heading, SafeAreaScreen, ScreenTransition, Stack, Stamp, Text, TofyStage, useAtLeast, type ButtonProps, type CityName } from '@tofygo/react-native';
 
-const cities: { id: CityName; name: string }[] = [
+const cities = [
   { id: 'istanbul', name: 'Istanbul' },
   { id: 'london', name: 'London' },
   { id: 'new-york', name: 'New York' },
   { id: 'tokyo', name: 'Tokyo' },
-];
+] as const;
 
 export interface WelcomeProps {
   /** İlk damga basıldıktan sonra. Pasaport ekranı açılır. */
@@ -190,7 +190,7 @@ export interface WelcomeProps {
 /** İlk iki dakika: tanış, şehrini seç, ilk damganı bas. Form ve hesap sorulmaz. */
 export function Welcome({ onDone }: WelcomeProps) {
   const [step, setStep] = useState<'hello' | 'where' | 'stamp'>('hello');
-  const [city, setCity] = useState(cities[0]!);
+  const [city, setCity] = useState<(typeof cities)[number]>(cities[0]);
   const [stamped, setStamped] = useState(false);
   const wide = useAtLeast('lg');
   // Kısa ekranda damga ve Tofy küçülür: ana buton kaydırmadan görünür.
@@ -239,8 +239,8 @@ export function Welcome({ onDone }: WelcomeProps) {
           action={stamped ? { children: 'Open passport', onPress: () => onDone(city.id) } : { children: 'Press', variant: 'accent', onPress: () => setStamped(true) }}
         >
           <Stamp city={city.id} size={tall ? 'xl' : 'lg'} state={stamped ? 'stamped' : 'empty'} animated={stamped} />
-          {/* Damga oturur, sonra Tofy zıplar. */}
-          <TofyStage motion={stamped ? 'jump' : 'breathe'} delay={stamped ? 900 : 0} size={tall ? 'lg' : 'md'} alt="" />
+          {/* Damga oturur, Tofy zıplar, sonra şehrin eşyasıyla durur: simit, şemsiye, top, öğle yemeği. */}
+          <TofyStage motion={stamped ? 'jump' : 'breathe'} pose={stamped ? city.id : undefined} delay={stamped ? 900 : 0} size={tall ? 'lg' : 'md'} alt="" />
         </Scene>
       )}
     </ScreenTransition>

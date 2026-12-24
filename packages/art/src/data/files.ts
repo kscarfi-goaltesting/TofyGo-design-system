@@ -98,6 +98,13 @@ export const poseFiles = {
   suitcase: () => import('./pose/suitcase.ts'),
   map: () => import('./pose/map.ts'),
   waiting: () => import('./pose/waiting.ts'),
+  reading: () => import('./pose/reading.ts'),
+  writing: () => import('./pose/writing.ts'),
+  sign: () => import('./pose/sign.ts'),
+  istanbul: () => import('./pose/istanbul.ts'),
+  london: () => import('./pose/london.ts'),
+  'new-york': () => import('./pose/new-york.ts'),
+  tokyo: () => import('./pose/tokyo.ts'),
 } as const
 
 export const patternFiles = {

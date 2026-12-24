@@ -11,7 +11,7 @@ describe('Kelimesi bölünmeyen yazı', () => {
   it.each([
     ['başlık yazısında', () => <Heading level={2}>a</Heading>, titleLetterWidth],
     ['kalın yazıda', () => <Text strong>a</Text>, letterWidth],
-  ] as const)('%s hesaplanan en, tarayıcının ölçtüğünden az değildir ve en çok beşte bir fazladır', async (_, sample, letter) => {
+  ] as const)('%s hesaplanan en, tarayıcının ölçtüğünden az değildir ve en çok dörtte bir fazladır', async (_, sample, letter) => {
     const { container } = await render(sample());
     const font = getComputedStyle(container.querySelector('.tg-heading, .tg-text')!);
     const measure = document.createElement('canvas').getContext('2d')!;
@@ -19,7 +19,7 @@ describe('Kelimesi bölünmeyen yazı', () => {
     await document.fonts.load(measure.font, words.join(''));
     const wrong = words
       .map((word) => ({ word, ratio: (longestWord(word) * letter * 100) / measure.measureText(word).width }))
-      .filter(({ ratio }) => ratio < 1 || ratio > 1.2);
+      .filter(({ ratio }) => ratio < 1.005 || ratio > 1.25);
     expect(wrong).toEqual([]);
   });
 

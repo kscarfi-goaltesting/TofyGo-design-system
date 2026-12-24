@@ -3,6 +3,7 @@ description: En yeni iOS'taki iPhone 17'yi açar ve derlenen uygulamayı kurar.
 runs:
   using: composite
   steps:
+    - uses: ./.github/actions/xcode
     - uses: actions/download-artifact@v8
       with:
         name: ios-uygulama

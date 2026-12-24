@@ -12,7 +12,7 @@ Bütün çizimler tek sayfada: [kontak sayfası](../packages/art/preview/contact
 | Pati penceresinin şehir kesiti | 8 | 16-19 KB | 29-36 KB |
 | Kelime çizimi | 24 | 0,8-2,2 KB | 11-24 KB |
 | Komşu | 8 | 3,5-5,2 KB | 24-39 KB |
-| Tofy'nin pozları: pasaport, valiz, harita, bekleme | 4 | 3,7-4,7 KB | 36-44 KB |
+| Tofy'nin pozları: pasaport, valiz, harita, bekleme, okuma, yazma, boş levha, dört şehirdeki eşyası | 11 | 3,6-5,7 KB | 35-45 KB |
 | Harf logosu | 4 | 1,1 KB | 8-9 KB |
 | İkonlu logo ve uygulama simgesi | 5 | 1,5-2,6 KB | 10-32 KB |
 
@@ -234,7 +234,7 @@ Kitte olmayan bir şey burada uydurulmadı. Çizim gelene kadar ne yapılacağı
 | Koyu zemin için ayrı damga | Stamp | Aynı dosya; krem halka çerçeve olur |
 | Tofy'nin üzgün, kızgın ya da korkmuş yüzü | Hiçbir yerde | Bilerek yok. Çocuk Tofy'nin yüzünde kendi hatasını görmemeli |
 
-**Kitte var, hiçbir pakette yok:** Tofy'nin okuma, yazma, boş levha, bekleme, defter uzatma, harita ve valiz duruşları; dört şehir nesnesi (simit, şemsiye, basketbol topu, öğle yemeği) ve dokuz yüz ifadesi. Bunların hareketi olmadığı için `@tofygo/motion` içinde de bulunmaz.
+**Kitte var, pakette yok:** Tofy'nin dokuz yüz ifadesi. Yüzü zaten hareketleri taşır; tek başına kafa bir ekranda kullanılmıyor.
 
 ## Ne kadar küçültüldü
 

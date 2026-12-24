@@ -54,7 +54,7 @@ test('native girişi hiçbir çizim parçasına bağlı değil', () => {
 })
 
 test('her çizim kendi parçasıdır', () => {
-  assert.equal(later.size, 8 * 3 + 10 + 24 + 5 + 8 + 4 + 2 + 3 + 9)
+  assert.equal(later.size, 8 * 3 + 10 + 24 + 5 + 8 + 11 + 2 + 3 + 9)
   for (const file of later) {
     assert.ok(!now.has(file), file)
     const text = readFileSync(file, 'utf8')

@@ -18,7 +18,7 @@ export const Paused: Story = { args: { paused: true, motion: 'jump' } };
 /** Önce selam verir, sonra pasaportu uzatır ve öyle kalır: karşılama ekranı. */
 export const Pose: Story = { args: { motion: 'hello', pose: 'passport', size: 'xl' } };
 
-/** Boylar, dört poz ve 16 hareketin duran karesi. */
+/** Boylar, on bir poz ve 16 hareketin duran karesi. */
 export const Overview: Story = {
   render: () => (
     <Stack gap="md">

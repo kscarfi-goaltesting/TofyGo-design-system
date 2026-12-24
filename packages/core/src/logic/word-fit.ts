@@ -1,8 +1,8 @@
-/** Kalın yazıda sıradan bir harfin ("b") eni, yazı boyunun katı. */
-export const letterWidth = 0.6;
+/** Kalın yazıda sıradan bir harfin ("b") eni, yazı boyunun katı. Ölçülen 0,6'dır; tarayıcılar arası yuvarlama için yüzde bir pay var. */
+export const letterWidth = 0.61;
 
 /** Başlık yazısında aynı ölçü. */
-export const titleLetterWidth = 0.58;
+export const titleLetterWidth = 0.59;
 
 /** Ekrandaki en küçük yazı (px). Kelime sığsın diye küçülen yazı da bundan küçük olmaz. */
 export const smallestText = 15;

@@ -409,6 +409,13 @@ export const TofyStage: Messages['TofyStage'] = {
   suitcase: 'Tofy mor bir valiz hazırlıyor.',
   map: 'Tofy haritaya bakıyor.',
   waiting: 'Tofy oturmuş, yukarı bakıyor.',
+  reading: 'Tofy mor bir kitap okuyor.',
+  writing: 'Tofy sarı bir kalemle yazıyor.',
+  sign: 'Tofy boş bir levha tutuyor.',
+  istanbul: 'Tofy bir simit kaldırıyor.',
+  london: 'Tofy mor bir şemsiye tutuyor.',
+  'new-york': 'Tofy bir basketbol topu tutuyor.',
+  tokyo: 'Tofy bohçaya sarılı öğle yemeği tutuyor.',
   greet: 'Tofy’ye selam ver',
 };
 

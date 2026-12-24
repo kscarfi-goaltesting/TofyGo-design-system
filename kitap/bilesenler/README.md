@@ -127,7 +127,7 @@ Her sayfa aynı sırayla gider. Önce ne işe yaradığı ve kuralları gelir, s
 | [ThemeSwitch](theme-switch.md) | Açık, koyu ya da cihazın ayarı; yetişkinin ayarlar ekranında durur. | Yetişkin |
 | [TimePicker](time-picker.md) | Günün bir saati: elle yazılır ya da listeden seçilir. | Yetişkin |
 | [Toast](toast.md) | Yapılan işin olduğunu söyleyip kendiliğinden giden kısa haber. | Çocuk ve Yetişkin |
-| [TofyStage](tofy-stage.md) | Tofy’nin sahnesi: on altı hareketinden birini bir kez oynatır ya da onu dört pozdan birinde tutar. | Çocuk ve Yetişkin |
+| [TofyStage](tofy-stage.md) | Tofy’nin sahnesi: on altı hareketinden birini bir kez oynatır ya da onu on bir pozdan birinde tutar. | Çocuk ve Yetişkin |
 | [Toolbar](toolbar.md) | Aynı içerik üstünde çalışan ikonlu işler, yalnızca yetişkin ekranında. | Yetişkin |
 | [Tooltip](tooltip.md) | Bir butona bağlı, bir cümlelik açıklama. | Çocuk ve Yetişkin |
 | [VideoPlayer](video-player.md) | Kısa bir anlatım videosunu altyazısıyla oynatır. | Çocuk ve Yetişkin |

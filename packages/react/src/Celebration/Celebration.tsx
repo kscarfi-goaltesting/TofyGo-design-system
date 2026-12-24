@@ -1,6 +1,6 @@
 import { useEffect, useEffectEvent, useId, useRef } from 'react';
 import { loadTofyMotion, tofyMotions } from '@tofygo/motion';
-import { celebrationDuration, celebrationMoments, celebrationMotion, CelebrationTexts, useCelebrationMoments, useMessages, type CelebrationProps as CoreCelebrationProps } from '@tofygo/core';
+import { celebrationDuration, celebrationMoments, celebrationMotion, CelebrationTexts, isTofyPose, useCelebrationMoments, useMessages, type CelebrationProps as CoreCelebrationProps } from '@tofygo/core';
 import { InkIcon } from '@tofygo/icons';
 import { Button } from '../Button/Button.tsx';
 import { Heading } from '../Heading/Heading.tsx';
@@ -35,6 +35,9 @@ function Show({ kind, title, stars, city, ink, taskNumber, actionLabel, onAction
   const motion = celebrationMotion(kind, taskNumber);
   const { playing } = useMoment(reduced ? null : 'show', celebrationDuration(kind));
   const { reached, shown } = useCelebrationMoments(celebrationMoments(motion, tofyMotions[motion].cues[0] ?? 0, stars ?? 0), playing);
+  // Damga basılana kadar Tofy nefes alır. Zıplar, sonra şehrin eşyasıyla durur.
+  const waits = isCity && !reduced && reached < 1;
+  const souvenir = isCity && city && isTofyPose(city) ? city : undefined;
 
   // Zıplama damganın ardından hemen başlasın diye çizimi önden gelir.
   useEffect(() => {
@@ -80,7 +83,7 @@ function Show({ kind, title, stars, city, ink, taskNumber, actionLabel, onAction
         {isCity && city && <Stamp city={city} size="xl" animated={playing} />}
         <div className="tg-celebration__tofy">
           {/* Şehirde Tofy damgayı bekler, sonra zıplar. Kutlama bitince sevinçli kare kalır. */}
-          {playing || reduced ? <TofyStage motion={isCity && !reduced && reached < 1 ? 'breathe' : motion} size={size} /> : <TofyStage motion="correct" size={size} paused />}
+          {playing || reduced ? <TofyStage motion={waits ? 'breathe' : motion} pose={waits ? undefined : souvenir} size={size} /> : <TofyStage motion="correct" pose={souvenir} size={size} paused />}
         </div>
       </div>
       {!isCity && stars && (

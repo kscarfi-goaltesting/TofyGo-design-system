@@ -11,7 +11,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Hazır metinler
 
-Bileşenler 325 sözü hazır taşır. Sayı ve şehir adı geçen satırlarda örnek değer vardır. Birini değiştirmek için `TofyProvider` bileşenine `messages` verin.
+Bileşenler 332 sözü hazır taşır. Sayı ve şehir adı geçen satırlarda örnek değer vardır. Birini değiştirmek için `TofyProvider` bileşenine `messages` verin.
 
 ## Kendi butonunuzda
 
@@ -675,6 +675,13 @@ export function CloseButton({ onClose }: { onClose: () => void }) {
 | `suitcase` | Tofy packs a purple suitcase. | Tofy mor bir valiz hazırlıyor. |
 | `map` | Tofy looks at a map. | Tofy haritaya bakıyor. |
 | `waiting` | Tofy sits and looks up. | Tofy oturmuş, yukarı bakıyor. |
+| `reading` | Tofy reads a purple book. | Tofy mor bir kitap okuyor. |
+| `writing` | Tofy writes with a yellow pencil. | Tofy sarı bir kalemle yazıyor. |
+| `sign` | Tofy holds a blank sign. | Tofy boş bir levha tutuyor. |
+| `istanbul` | Tofy holds up a simit. | Tofy bir simit kaldırıyor. |
+| `london` | Tofy holds a purple umbrella. | Tofy mor bir şemsiye tutuyor. |
+| `new-york` | Tofy holds a basketball. | Tofy bir basketbol topu tutuyor. |
+| `tokyo` | Tofy holds a wrapped lunch. | Tofy bohçaya sarılı öğle yemeği tutuyor. |
 | `greet` | Say hi to Tofy | Tofy’ye selam ver |
 
 ## SpeechBubble

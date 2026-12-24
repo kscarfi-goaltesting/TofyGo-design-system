@@ -481,6 +481,13 @@ export const TofyStage = {
   suitcase: 'Tofy packs a purple suitcase.',
   map: 'Tofy looks at a map.',
   waiting: 'Tofy sits and looks up.',
+  reading: 'Tofy reads a purple book.',
+  writing: 'Tofy writes with a yellow pencil.',
+  sign: 'Tofy holds a blank sign.',
+  istanbul: 'Tofy holds up a simit.',
+  london: 'Tofy holds a purple umbrella.',
+  'new-york': 'Tofy holds a basketball.',
+  tokyo: 'Tofy holds a wrapped lunch.',
   /** Dokununca selam veren Tofy'nin buton adı. */
   greet: 'Say hi to Tofy',
 };

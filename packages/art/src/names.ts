@@ -58,8 +58,20 @@ export const neighbourNames = [
 ] as const
 export type NeighbourName = (typeof neighbourNames)[number]
 
-/** Tofy'nin bir işle uğraştığı duran pozları: pasaport uzatır, valiz hazırlar, haritaya bakar, oturup bekler. */
-export const poseNames = ['passport', 'suitcase', 'map', 'waiting'] as const
+/** Tofy'nin duran pozları: yolculuk işleri, okuma ve yazma, boş levha, dört şehirde elindeki eşya. */
+export const poseNames = [
+  'passport',
+  'suitcase',
+  'map',
+  'waiting',
+  'reading',
+  'writing',
+  'sign',
+  'istanbul',
+  'london',
+  'new-york',
+  'tokyo',
+] as const
 export type PoseName = (typeof poseNames)[number]
 
 /** Döşenen pati deseni. */

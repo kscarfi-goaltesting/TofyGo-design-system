@@ -1,11 +1,12 @@
 import { useState } from 'react';
-import type { TofyMotion } from '@tofygo/core';
+import { tofyPoseNames, type TofyMotion } from '@tofygo/core';
 import { DownloadIcon, PlayIcon } from '@tofygo/icons';
 import { Button, Icon, Surface, TofyStage } from '@tofygo/react';
 import manifest from '@tofygo/motion/manifest.json';
 import type { MotionManifestEntry } from '@tofygo/motion';
 import { List, PageRules, Table } from '../doc/kit.tsx';
 import { Hero, Page, Section } from '../doc/layout.tsx';
+import { poseUses } from '../doc/poses.ts';
 import { Snippet } from '../doc/motion.tsx';
 import { Live } from '../doc/story.tsx';
 
@@ -111,6 +112,20 @@ export function TofyPage() {
     >
       <Section id="hareketler" title="On altı hareket" lead="Birine dokunun. Her hareketin tek bir yeri vardır.">
         <Gallery />
+      </Section>
+
+      <Section id="pozlar" title="On bir duran poz" lead="Hareketin ardından ya da hareketsiz ekranda durur. `TofyStage`’e `pose` verilir.">
+        <Live audience="child" bleed>
+          <ul className="doc-poses">
+            {tofyPoseNames.map((pose) => (
+              <li key={pose}>
+                <TofyStage pose={pose} />
+                <strong lang="en">{pose}</strong>
+                <span>{poseUses[pose]}</span>
+              </li>
+            ))}
+          </ul>
+        </Live>
       </Section>
 
       <Section id="nerede" title="Nerede durur, nerede durmaz">

@@ -1,5 +1,5 @@
 ---
-description: "Tofy’nin sahnesi: on altı hareketinden birini bir kez oynatır ya da onu dört pozdan birinde tutar."
+description: "Tofy’nin sahnesi: on altı hareketinden birini bir kez oynatır ya da onu on bir pozdan birinde tutar."
 icon: paw
 tone: morning
 keywords:
@@ -171,7 +171,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Dokununca** | Süren hareket son karesine gider. `interactive` ise Tofy el sallar; ödülü ve sayacı yoktur. |
 | **Okurken** | `paused` verilince durur. Ekrandan çıkınca ve sekme arkada kalınca da durur. |
 | **Hata hâli** | Hareket inemezse duran kare kalır, Tofy hiç kaybolmaz. Yavaş ağda önce 4 KB’lık bu kare çizilir. |
-| **Poz** | `pose` verilince Tofy pasaport, valiz ya da haritayla durur, ya da oturup bekler. `motion` da varsa önce o oynar. |
+| **Poz** | `pose` verilince Tofy elinde eşyasıyla durur: pasaport, kitap, kalem ya da şehrin simidi. `motion` da varsa önce o oynar. |
 | **Boylar** | 96, 160, 280 ve 480 px. `xl` tam ekran içindir: karenin saydam payı yer tutmaz, kısa ekranda küçülür. |
 | **Dar kap** | Kabını aşmaz, oranını koruyarak küçülür. |
 | **Uzun metin** | Yoktur: Tofy’nin sözü ayrı bir `SpeechBubble` içindedir. |
@@ -321,7 +321,7 @@ export default function Example() {
 | Prop | Tip | Varsayılan | Ne yapar |
 | --- | --- | --- | --- |
 | `motion` | `'correct' \| 'hello' \| 'breathe' \| 'listen' \| 'speak' \| 'point' \| 'think' \| 'found' \| 'stamp' \| 'jump' \| 'walk' \| 'rest' \| 'peek-in' \| 'not-yet' \| 'high-five' \| 'pass-by'` |  | On altı hareketten biri. Hangisinin nerede kullanıldığı hareket sayfasında yazar. Yalnızca `pose` verilirse gerekmez. |
-| `pose` | `'passport' \| 'suitcase' \| 'map' \| 'waiting'` |  | Elinde pasaport, valiz ya da haritayla, ya da oturup beklerken. `motion` da verilirse önce hareket oynar, sonra Tofy bu pozda kalır. |
+| `pose` | `'passport' \| 'suitcase' \| 'map' \| 'waiting' \| 'reading' \| 'writing' \| 'sign' \| 'istanbul' \| 'london' \| 'new-york' \| 'tokyo'` |  | Elinde pasaport, valiz ya da haritayla, ya da oturup beklerken. `motion` da verilirse önce hareket oynar, sonra Tofy bu pozda kalır. |
 | `size` | `'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | 96, 160, 280 ya da 480 px. `xl` tam ekran içindir: saydam pay yer tutmaz, kısa ekranda küçülür. 96 px'ten küçük Tofy yoktur. |
 | `playKey` | `string \| number` |  | Aynı hareketi yeniden oynatmak için değiştirilir. |
 | `paused` | `boolean` |  | Çocuk okurken `true`: duran kare görünür. |

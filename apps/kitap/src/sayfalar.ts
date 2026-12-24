@@ -4,12 +4,14 @@ import { iconCategories, iconMeta } from '@tofygo/icons/meta';
 import { sounds } from '@tofygo/motion';
 import type { ComponentDoc } from '../../docs/src/doc.ts';
 import { momentCode, nativeSetup, recipeNames, split } from '../../docs/src/doc/motion-code.ts';
+import { poseUses } from '../../docs/src/doc/poses.ts';
 import { gestures, resultText, sayEnglish, sayTurkish, subjects } from '../../docs/src/pages/screen-reader.ts';
 import { byScale, defaultText, sizeTable, sizeText } from '../../docs/src/doc/sizes.ts';
 // Paketin girişinde bileşen de var; Node .tsx dosyasını çalıştırmaz.
 /* eslint-disable tofygo/no-deep-import */
 import { enMessages } from '../../../packages/core/src/messages/en.ts';
 import { trMessages } from '../../../packages/core/src/messages/tr.ts';
+import { poses } from '../../../packages/art/src/poses.ts';
 import { platformCode } from '../../../packages/mcp-server/src/platform-code.ts';
 /* eslint-enable tofygo/no-deep-import */
 import { rootCode, turkishWords } from '../../../scripts/lib/ai-catalog.ts';
@@ -397,6 +399,9 @@ function motionList(): string {
     cards(path, bears.map(({ name, alt, use }) => ({ title: name, text: `${alt.tr} ${use}`, to: 'bilesenler/tofy-stage.md', cover: `tofy/${name}.svg` }))),
     '## Yeri ve durmadığı yer',
     table(['Hareket', 'Süre', 'Yeri', 'Durmadığı yer'], bears.map(row)),
+    '## Duran pozları',
+    'Hareketin ardından ya da hareketsiz ekranda durur. `TofyStage`’e `pose` verilir: `<TofyStage motion="hello" pose="passport" />`.',
+    cards(path, Object.entries(poseUses).map(([name, use]) => ({ title: name, text: `${poses[name as keyof typeof poseUses].altTr} ${use}`, to: 'bilesenler/tofy-stage.md', cover: `tofy/poz/${name}.svg` }))),
     '## Pati ve damga',
     'Uygulamada bunları bileşenler çizer. Dosyalar tanıtım, video ve başka ekipler içindir.',
     table(['Hareket', 'Süre', 'Yeri', 'Durmadığı yer'], manifest.motions.filter(({ name }) => isPaw(name)).map(row)),

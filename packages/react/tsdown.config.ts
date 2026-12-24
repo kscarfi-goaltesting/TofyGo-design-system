@@ -26,6 +26,13 @@ const oneCalendar = {
   load: (id: string) => id === '\0other-calendars' ? ['Buddhist', 'Ethiopic', 'EthiopicAmeteAlem', 'Coptic', 'Hebrew', 'Indian', 'IslamicCivil', 'IslamicTabular', 'IslamicUmalqura', 'Japanese', 'Persian', 'Taiwan'].map((name) => `export { GregorianCalendar as ${name}Calendar } from '@internationalized/date';`).join('\n') : null,
 };
 
+/** Etiket listesi yalnızca `TagInput` içindedir ve orada seçim yoktur. "3 öğe seçildi" duyurusu pakete girmez. */
+const noSelectionSpeech = {
+  name: 'tofygo-secim-duyurusu',
+  resolveId: (id: string) => /\/useGridSelectionAnnouncement\.m?js$/.test(id) ? '\0selection-speech' : null,
+  load: (id: string) => id === '\0selection-speech' ? 'export const useGridSelectionAnnouncement = () => {};' : null,
+};
+
 /** Dil süzgeci, attığı dillerin anahtarını boş bırakır: `"ar-AE": void 0`. Boş anahtarlar da pakete girmez. */
 const noEmptyLocales = {
   name: 'tofygo-bos-diller',
@@ -69,7 +76,7 @@ export default defineConfig({
   deps: { onlyBundle: bundled },
   // Geliştirme uyarılarını uygulamanın derleyicisi ayıklar.
   define: { 'process.env.NODE_ENV': 'process.env.NODE_ENV' },
-  plugins: [devOnly, nativeStore, oneCalendar, optimizeLocales.rolldown({ locales: ['tr-TR', 'en-US'] }), noEmptyLocales, licences],
+  plugins: [devOnly, nativeStore, oneCalendar, noSelectionSpeech, optimizeLocales.rolldown({ locales: ['tr-TR', 'en-US'] }), noEmptyLocales, licences],
   banner: { js: "'use client';" },
   outputOptions: { entryFileNames: ({ name }) => `${place(name.replace('\0', ''))}.js`, chunkFileNames: ({ name }) => `${place(name.replace('\0', ''))}.js` },
 });

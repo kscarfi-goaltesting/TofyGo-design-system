@@ -52,6 +52,19 @@ describe('Celebration', () => {
     await expectNoAxeProblems(container);
   });
 
+  it('sonunda Tofy şehrin eşyasıyla durur; eşyası çizilmemiş şehirde sevinen karesiyle', async () => {
+    const { container, getByRole, update } = await render(<Celebration kind="city" city="london" title="We were here!" onAction={() => {}} />);
+    const pose = () => container.querySelector('.tg-tofy-stage[data-posed]')?.getAttribute('data-pose');
+    expect(pose()).toBeUndefined();
+    await userEvent.click(getByRole('heading', { level: 1 }));
+    await expect.poll(pose).toBe('london');
+    await expect.element(getByRole('img', { name: 'Tofy holds a purple umbrella.' })).toBeInTheDocument();
+    await update(<Celebration kind="city" city="cairo" title="We were here!" onAction={() => {}} />);
+    await userEvent.click(getByRole('heading', { level: 1 }));
+    await expect.poll(() => tofy(container)).toBe('correct');
+    expect(pose()).toBeUndefined();
+  });
+
   it('yıldızı ve mürekkebi olmayan görevde yalnızca başlık vardır', async () => {
     const { container } = await render(<Celebration kind="task" title="Task done!" onAction={() => {}} />);
     expect(shown(container)).toHaveLength(1);

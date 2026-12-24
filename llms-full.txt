@@ -10306,7 +10306,7 @@ Related: OfflineState, Skeleton, TofyStage, PassportPage
 | description | `string` |  | Başlığın yetmediği yerde ikinci bir cümle. |
 | action | `ReactNode` |  | Bir sonraki adım. Bir buton. |
 | icon | `IconData` | `PawIcon` | Boş damga yerinin içindeki ikon. Verilmezse pati izi. |
-| tofy | `'correct' \| 'hello' \| 'breathe' \| 'listen' \| 'speak' \| 'point' \| 'think' \| 'found' \| 'stamp' \| 'jump' \| 'walk' \| 'rest' \| 'peek-in' \| 'not-yet' \| 'high-five' \| 'pass-by' \| 'passport' \| 'suitcase' \| 'map' \| 'waiting'` |  | Yalnızca çocuk ekranında: ikonun yerine Tofy. Bir hareket ya da bir poz; boş ekranda çoğu zaman `waiting`. |
+| tofy | `'correct' \| 'hello' \| 'breathe' \| 'listen' \| 'speak' \| 'point' \| 'think' \| 'found' \| 'stamp' \| 'jump' \| 'walk' \| 'rest' \| 'peek-in' \| 'not-yet' \| 'high-five' \| 'pass-by' \| 'passport' \| 'suitcase' \| 'map' \| 'waiting' \| 'reading' \| 'writing' \| 'sign' \| 'istanbul' \| 'london' \| 'new-york' \| 'tokyo'` |  | Yalnızca çocuk ekranında: ikonun yerine Tofy. Bir hareket ya da bir poz; boş ekranda çoğu zaman `waiting`. |
 | size | `'md' \| 'lg'` | `'md'` | `lg` bütün ekran boşken. |
 
 Also takes: testID, className, id, ref, style.
@@ -13475,10 +13475,10 @@ Biten beceriler. Yazılmayan beceri bitmemiş sayılır.
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
-| listening | `boolean` |  |  |
 | reading | `boolean` |  |  |
-| speaking | `boolean` |  |  |
 | writing | `boolean` |  |  |
+| listening | `boolean` |  |  |
+| speaking | `boolean` |  |  |
 
 Also takes: testID, className, id, ref, style.
 
@@ -14328,7 +14328,7 @@ export default function Example({ stars = 3, onNext }: { stars?: 1 | 2 | 3 | 4; 
 
 The stage of Tofy: plays one of his motions once, in the right place.
 
-Tofy’nin sahnesi: on altı hareketinden birini bir kez oynatır ya da onu dört pozdan birinde tutar.
+Tofy’nin sahnesi: on altı hareketinden birini bir kez oynatır ya da onu on bir pozdan birinde tutar.
 
 Group: Tofy. Platforms: React, React Native. Audience: child, adult. Sizes: sm, md, lg.
 
@@ -14353,7 +14353,7 @@ Related: SpeechBubble, FeedbackBar, Celebration, HintButton
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
 | motion | `'correct' \| 'hello' \| 'breathe' \| 'listen' \| 'speak' \| 'point' \| 'think' \| 'found' \| 'stamp' \| 'jump' \| 'walk' \| 'rest' \| 'peek-in' \| 'not-yet' \| 'high-five' \| 'pass-by'` |  | On altı hareketten biri. Hangisinin nerede kullanıldığı hareket sayfasında yazar. Yalnızca `pose` verilirse gerekmez. |
-| pose | `'passport' \| 'suitcase' \| 'map' \| 'waiting'` |  | Elinde pasaport, valiz ya da haritayla, ya da oturup beklerken. `motion` da verilirse önce hareket oynar, sonra Tofy bu pozda kalır. |
+| pose | `'passport' \| 'suitcase' \| 'map' \| 'waiting' \| 'reading' \| 'writing' \| 'sign' \| 'istanbul' \| 'london' \| 'new-york' \| 'tokyo'` |  | Elinde pasaport, valiz ya da haritayla, ya da oturup beklerken. `motion` da verilirse önce hareket oynar, sonra Tofy bu pozda kalır. |
 | size | `'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | 96, 160, 280 ya da 480 px. `xl` tam ekran içindir: saydam pay yer tutmaz, kısa ekranda küçülür. 96 px'ten küçük Tofy yoktur. |
 | playKey | `string \| number` |  | Aynı hareketi yeniden oynatmak için değiştirilir. |
 | paused | `boolean` |  | Çocuk okurken `true`: duran kare görünür. |
@@ -14376,7 +14376,7 @@ Also takes: testID, className, id, ref, style.
 - Dokununca: Süren hareket son karesine gider. `interactive` ise Tofy el sallar; ödülü ve sayacı yoktur.
 - Okurken: `paused` verilince durur. Ekrandan çıkınca ve sekme arkada kalınca da durur.
 - Hata hâli: Hareket inemezse duran kare kalır, Tofy hiç kaybolmaz. Yavaş ağda önce 4 KB’lık bu kare çizilir.
-- Poz: `pose` verilince Tofy pasaport, valiz ya da haritayla durur, ya da oturup bekler. `motion` da varsa önce o oynar.
+- Poz: `pose` verilince Tofy elinde eşyasıyla durur: pasaport, kitap, kalem ya da şehrin simidi. `motion` da varsa önce o oynar.
 - Boylar: 96, 160, 280 ve 480 px. `xl` tam ekran içindir: karenin saydam payı yer tutmaz, kısa ekranda küçülür.
 - Dar kap: Kabını aşmaz, oranını koruyarak küçülür.
 - Uzun metin: Yoktur: Tofy’nin sözü ayrı bir `SpeechBubble` içindedir.
@@ -14589,6 +14589,7 @@ Also takes: testID, className, id, ref, style.
 
 - Dokunma: Ekranın her yeri son kareye götürür. Buton ilk andan çalışır, hareketin bitmesi beklenmez.
 - Sıra: `taskNumber` tek ise Tofy damga basar, çift ise pati çakar. `useCelebration` bunu ve kutlanmış şehirleri tutar.
+- Şehir: Damga basılır, Tofy zıplar ve şehrin eşyasıyla durur: simit, şemsiye, basketbol topu, öğle yemeği. Eşyası çizilmemiş şehirde sevinir.
 - Yerler: Yıldız, başlık ve mürekkebin yeri baştan ayrılır. Gelirken hiçbir şey kaymaz.
 - Dar kap: Ekranı doldurur, buton altta başparmağın yanındadır.
 - Geniş kap: 600 px üstünde buton yazının altına gelir, dev iz küçülüp köşesine çekilir.
@@ -17136,12 +17137,12 @@ Uses: Heading, Text, Stack, Card, Grid, SafeAreaScreen, Button, Stamp, TofyStage
 import { useState, type ReactNode } from 'react';
 import { Button, Card, Grid, Heading, SafeAreaScreen, ScreenTransition, Stack, Stamp, Text, TofyStage, useAtLeast, type ButtonProps, type CityName } from '@tofygo/react';
 
-const cities: { id: CityName; name: string }[] = [
+const cities = [
   { id: 'istanbul', name: 'Istanbul' },
   { id: 'london', name: 'London' },
   { id: 'new-york', name: 'New York' },
   { id: 'tokyo', name: 'Tokyo' },
-];
+] as const;
 
 export interface WelcomeProps {
   /** İlk damga basıldıktan sonra. Pasaport ekranı açılır. */
@@ -17151,7 +17152,7 @@ export interface WelcomeProps {
 /** İlk iki dakika: tanış, şehrini seç, ilk damganı bas. Form ve hesap sorulmaz. */
 export function Welcome({ onDone }: WelcomeProps) {
   const [step, setStep] = useState<'hello' | 'where' | 'stamp'>('hello');
-  const [city, setCity] = useState(cities[0]!);
+  const [city, setCity] = useState<(typeof cities)[number]>(cities[0]);
   const [stamped, setStamped] = useState(false);
   const wide = useAtLeast('lg');
   // Kısa ekranda damga ve Tofy küçülür: ana buton kaydırmadan görünür.
@@ -17200,8 +17201,8 @@ export function Welcome({ onDone }: WelcomeProps) {
           action={stamped ? { children: 'Open passport', onPress: () => onDone(city.id) } : { children: 'Press', variant: 'accent', onPress: () => setStamped(true) }}
         >
           <Stamp city={city.id} size={tall ? 'xl' : 'lg'} state={stamped ? 'stamped' : 'empty'} animated={stamped} />
-          {/* Damga oturur, sonra Tofy zıplar. */}
-          <TofyStage motion={stamped ? 'jump' : 'breathe'} delay={stamped ? 900 : 0} size={tall ? 'lg' : 'md'} alt="" />
+          {/* Damga oturur, Tofy zıplar, sonra şehrin eşyasıyla durur: simit, şemsiye, top, öğle yemeği. */}
+          <TofyStage motion={stamped ? 'jump' : 'breathe'} pose={stamped ? city.id : undefined} delay={stamped ? 900 : 0} size={tall ? 'lg' : 'md'} alt="" />
         </Scene>
       )}
     </ScreenTransition>
