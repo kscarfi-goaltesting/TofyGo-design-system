@@ -39,7 +39,7 @@ export function AudioPlayer({ title, source, transcript, speeds = audioRates, on
   const sayState = useAnnounceChange(phase === 'error' ? messages.error : late ? messages.loading : '');
   const sayRate = useAnnounceChange(messages.rate(rate));
   return (
-    <View ref={ref} testID={testID} role="group" aria-label={title} style={[styles.root, { maxWidth: token.maxWidth[size] }, rowItem, style]}>
+    <View ref={ref} testID={testID} role="group" aria-label={title} style={[styles.root, rowItem, { maxWidth: token.maxWidth[size] }, style]}>
       <Surface tone="paper" paw="top-right" rounded padding={size}>
         <View style={{ gap: token.gap }}>
           <Heading level={3} size={size === 'lg' ? 'title' : 'card'}>

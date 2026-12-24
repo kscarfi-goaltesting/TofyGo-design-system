@@ -20,7 +20,7 @@ export function Checkbox({ label, description, checked, defaultChecked = false, 
   const [on, setOn] = useControllableState({ value: checked, defaultValue: defaultChecked, onChange });
   useAnnounce(message, shown);
   return (
-    <View style={[styles.root, rowItem, style]}>
+    <View style={[rowItem, style]}>
       <Choice
         ref={ref}
         testID={testID}
@@ -49,7 +49,6 @@ export function Checkbox({ label, description, checked, defaultChecked = false, 
 }
 
 const styles = StyleSheet.create({
-  root: { maxWidth: '100%' },
   message: { flexDirection: 'row', alignItems: 'center' },
   icon: { alignItems: 'center' },
   text: { flexShrink: 1 },

@@ -53,7 +53,7 @@ export function Calendar({ label, value, defaultValue, onChange, min, max, isUna
       role="group"
       aria-label={label}
       onLayout={(event) => setWidth(Math.round(event.nativeEvent.layout.width))}
-      style={[{ width: '100%', maxWidth: needed, gap: token.sectionGap }, rowItem, style]}
+      style={[rowItem, { width: '100%', maxWidth: needed, gap: token.sectionGap }, style]}
     >
       {narrow && (
         <SegmentedControl

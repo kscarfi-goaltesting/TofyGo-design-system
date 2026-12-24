@@ -73,7 +73,7 @@ export function VideoPlayer({ title, source, captions, poster, onEnd, size = 'md
     return false;
   };
   return (
-    <View ref={ref} testID={testID} role="group" aria-label={title} onStartShouldSetResponderCapture={wake} style={[full ? styles.full : [styles.root, { maxWidth: token.maxWidth }], rowItem, style]}>
+    <View ref={ref} testID={testID} role="group" aria-label={title} onStartShouldSetResponderCapture={wake} style={[rowItem, full ? styles.full : [styles.root, { maxWidth: token.maxWidth }], style]}>
       {/* Kapak görseli yoksa bütün kart tek gece yüzeyidir ve köşesinden dev pati izi taşar. */}
       <Surface tone="night" paw={poster === undefined && !started ? 'top-right' : 'none'} rounded={!full} fill={full} padding="none">
         <View

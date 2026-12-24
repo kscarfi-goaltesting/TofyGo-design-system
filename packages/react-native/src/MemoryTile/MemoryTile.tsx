@@ -40,7 +40,7 @@ export function MemoryTile({ text, word, source, position, status, onPress, size
   }, [said]);
 
   return (
-    <View style={[styles.tile, { maxWidth: token.maxWidth[size] }, rowItem, style]}>
+    <View style={[styles.tile, rowItem, { maxWidth: token.maxWidth[size] }, style]}>
       <Animated.View style={matched && from !== 'matched' && !cut && animate([pat(t), t.motion.place, { delay }])}>
         <PressBox
           ref={ref}

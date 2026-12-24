@@ -25,11 +25,11 @@ export function Text({ children, size = 'body', strong, tone = 'default', align 
       accessibilityLanguage={lang}
       numberOfLines={maxLines}
       style={[
+        rowItem,
         typeOf(t, size, strong),
         { color: tone === 'soft' ? t.text.soft : ink, maxWidth: t.measure, textAlign: align === 'start' ? 'auto' : align === 'end' ? 'right' : 'center' },
         align === 'center' && { alignSelf: 'center' },
         align === 'end' && { alignSelf: 'flex-end' },
-        rowItem,
         style,
       ]}
     >

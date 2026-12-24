@@ -14,7 +14,7 @@ export function LearningImage({ source, word, scene, alt, caption, ratio = scene
   const rowItem = useRowItem();
   const token = t.learningImage;
   return (
-    <View ref={ref} testID={testID} style={[styles.figure, { gap: token.gap, maxWidth: token.width[size] }, rowItem, style]}>
+    <View ref={ref} testID={testID} style={[styles.figure, rowItem, { gap: token.gap, maxWidth: token.width[size] }, style]}>
       <Picture source={source} word={word} scene={scene} alt={alt} ratio={ratio} corner="card" />
       {caption !== undefined && (
         <Text accessibilityLanguage="en" style={[token.caption, { color: ink }]}>

@@ -37,7 +37,7 @@ export function WordCard({ text, word, source, onPress, status = 'idle', audio, 
     </>
   );
   return (
-    <View ref={ref} testID={testID} style={[styles.card, { maxWidth: token.maxWidth[size] }, rowItem, style]}>
+    <View ref={ref} testID={testID} style={[styles.card, rowItem, { maxWidth: token.maxWidth[size] }, style]}>
       {onPress ? (
         <PressBox onPress={onPress} sound="select" pressedFill={fill.pressed} radius={token.radius} line={line} aria-label={name} style={[styles.box, box]}>
           {inside}

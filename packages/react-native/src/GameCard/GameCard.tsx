@@ -35,6 +35,7 @@ export function GameCard({ title, description, icon, word, color = 1, done, onPr
   const ink = t.text.default;
   const art: ReactNode = word ? <Image source={wordSources[word]} style={{ width: side, height: side }} resizeMode="contain" accessible={false} /> : icon && <Icon icon={icon} size="lg" tone="inherit" />;
   const box = [
+    rowItem,
     styles.card,
     large && styles.wide,
     {
@@ -46,7 +47,6 @@ export function GameCard({ title, description, icon, word, color = 1, done, onPr
       // Sırası gelmemiş oyun sakin durur: adı ve ne zaman geleceği okunur, çizimi soluktur.
       backgroundColor: onPress ? token.fill[color] : token.fill.waiting,
     },
-    rowItem,
     style,
   ];
   const inside = (presses: number) => (

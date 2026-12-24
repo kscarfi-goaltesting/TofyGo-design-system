@@ -45,7 +45,7 @@ export function FlashCard({ text, word, source, back, backLang = 'en', audio, fl
     </View>
   );
   return (
-    <View style={[styles.card, { maxWidth: token.maxWidth }, rowItem, style]}>
+    <View style={[styles.card, rowItem, { maxWidth: token.maxWidth }, style]}>
       <PressBox
         ref={ref}
         testID={testID}

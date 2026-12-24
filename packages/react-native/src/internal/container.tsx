@@ -12,10 +12,13 @@ const ContainerContext = createContext<Reached | null>(null);
  */
 export const RowContext = createContext<boolean | 'cell' | 'fill' | 'aligned'>(false);
 
-/** Yan yana dizideki parça daralabilir ve yazısı alt satıra iner. Native'de bu kendiliğinden olmaz. */
+/**
+ * Dizideki parça daralabilir ve yazısı alt satıra iner. Native'de bu kendiliğinden olmaz. Parçanın kendi genişlik sınırı
+ * varsa bundan sonra yazılır.
+ */
 export function useRowItem(): ViewStyle | undefined {
   const row = use(RowContext);
-  return row === 'cell' ? cellItem : row === 'fill' ? fillItem : row === true ? rowItem : undefined;
+  return row === 'cell' ? cellItem : row === 'fill' ? fillItem : row === 'aligned' ? alignedItem : row ? rowItem : undefined;
 }
 
 /**
@@ -46,6 +49,8 @@ const wideItem: ViewStyle = { alignSelf: 'stretch' };
 export const restOfRow: ViewStyle = { flexGrow: 1, flexShrink: 1, minWidth: 0 };
 
 const rowItem: ViewStyle = { flexShrink: 1, minWidth: 0 };
+// Yoga hizalı dizideki satırı ancak bu sınır varsa daraltır; olmasa uzun yazı kaptan taşar.
+const alignedItem: ViewStyle = { maxWidth: '100%' };
 const cellItem: ViewStyle = { flex: 1, minWidth: 0 };
 const fillItem: ViewStyle = { flexGrow: 1, flexShrink: 1 };
 
