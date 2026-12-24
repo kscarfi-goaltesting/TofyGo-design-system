@@ -1,0 +1,89 @@
+import { useState } from 'react';
+import { describe, expect, it, vi } from 'vitest';
+import { page, userEvent } from 'vitest/browser';
+import { expectNoAxeProblems, render } from '../../test/render.tsx';
+import { Button } from '../Button/Button.tsx';
+import { ParentGate } from './ParentGate.tsx';
+
+const onPass = vi.fn();
+const questions = () => {
+  const list = [{ a: 14, b: 6 }, { a: 15, b: 4 }, { a: 16, b: 5 }];
+  let next = 0;
+  return () => list[next++ % list.length]!;
+};
+function Settings({ createQuestion }: { createQuestion: () => { a: number; b: number } }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Button onPress={() => setOpen(true)}>Settings</Button>
+      <ParentGate open={open} onOpenChange={setOpen} onPass={onPass} createQuestion={createQuestion} />
+    </>
+  );
+}
+const gate = () => page.getByRole('dialog', { name: 'Ask a grown-up' });
+const answer = () => page.getByRole('textbox', { name: 'Answer' });
+async function openGate() {
+  onPass.mockClear();
+  const screen = await render(<Settings createQuestion={questions()} />);
+  await userEvent.click(page.getByRole('button', { name: 'Settings' }));
+  await expect.element(gate()).toBeVisible();
+  return screen;
+}
+
+describe('ParentGate', () => {
+  it('tuşlarla doğru yanıtlanınca geçer, kapanır ve odak kapıyı açan butona döner', async () => {
+    const { onHaptic } = await openGate();
+    await expect.element(gate()).toHaveAccessibleDescription('This part is for grown-ups.');
+    await expect.element(page.getByText('What is 14 × 6?')).toBeVisible();
+    await userEvent.click(page.getByRole('button', { name: '8' }));
+    await userEvent.click(page.getByRole('button', { name: '4' }));
+    await userEvent.click(page.getByRole('button', { name: 'Check' }));
+    expect(onPass).toHaveBeenCalledOnce();
+    expect(onHaptic).toHaveBeenLastCalledWith('press');
+    await expect.element(gate()).not.toBeInTheDocument();
+    await expect.element(page.getByRole('button', { name: 'Settings' })).toHaveFocus();
+  });
+
+  it('klavyeyle yazılır, Enter onaylar', async () => {
+    await openGate();
+    await userEvent.type(answer(), '84{Enter}');
+    expect(onPass).toHaveBeenCalledOnce();
+  });
+
+  it('tutmayan cevapta suçlamaz ve kilitlenmez: yeni soru gelir ve söylenir, tuşlar yerinden oynamaz', async () => {
+    await openGate();
+    const top = () => answer().element().getBoundingClientRect().top;
+    await expect.poll(() => gate().element().closest('.tg-overlay')!.getAnimations({ subtree: true }).length).toBe(0);
+    const before = top();
+    for (const next of ['What is 15 × 4?', 'What is 16 × 5?']) {
+      await userEvent.type(answer(), '11{Enter}');
+      await expect.element(page.getByText(next, { exact: true })).toBeVisible();
+      await expect.element(page.getByText('Not yet. Here is a new question.', { exact: true })).toBeVisible();
+      await expect.element(answer()).toHaveValue('');
+      await expect.poll(() => [...gate().element().querySelectorAll('[role=status]')].some((region) => region.textContent === `Not yet. Here is a new question. ${next}`)).toBe(true);
+    }
+    expect(top()).toBe(before);
+    expect(onPass).not.toHaveBeenCalled();
+    await userEvent.type(answer(), '80{Enter}');
+    expect(onPass).toHaveBeenCalledOnce();
+  });
+
+  it('Escape geri götürür; kapı her açılışta yeni soru sorar', async () => {
+    await openGate();
+    await userEvent.type(answer(), '1');
+    await userEvent.keyboard('{Escape}');
+    await expect.element(gate()).not.toBeInTheDocument();
+    await expect.element(page.getByRole('button', { name: 'Settings' })).toHaveFocus();
+    expect(onPass).not.toHaveBeenCalled();
+    await userEvent.click(page.getByRole('button', { name: 'Settings' }));
+    await expect.element(answer()).toHaveValue('');
+    await expect.element(page.getByText('What is 14 × 6?')).not.toBeInTheDocument();
+  });
+
+  it('açıkken erişilebilirlik sorunu yok', async () => {
+    await openGate();
+    await userEvent.type(answer(), '11{Enter}');
+    await expect.poll(() => gate().element().closest('.tg-overlay')!.getAnimations({ subtree: true }).length).toBe(0);
+    await expectNoAxeProblems(document.body);
+  });
+});

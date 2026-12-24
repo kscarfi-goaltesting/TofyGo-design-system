@@ -1,0 +1,25 @@
+{
+  "$description": "ParentGate: yetişkinin geçtiği kapı. Kabı overlay.json, tuşları number-pad.json içindedir",
+  "parent-gate": {
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Soru ile tuşlar arası"
+    },
+    "note-gap": {
+      "$type": "dimension",
+      "$value": "{space.xs}",
+      "$description": "Soru ile altındaki cümle ve ikon ile cümle arası"
+    },
+    "note": {
+      "$type": "typography",
+      "$value": "{type.helper}",
+      "$description": "Tutmayan cevaptan sonra gelen cümle. Satırının yeri baştan ayrılır, tuşlar kaymaz"
+    },
+    "question": {
+      "$type": "typography",
+      "$value": "{type.number}",
+      "$description": "Kapının tek işi budur: penceredeki en büyük yazı"
+    }
+  }
+}
