@@ -32,6 +32,7 @@ export const NoPoster: Story = { args: { poster: undefined } };
 /** Bulunduğu kabı doldurur: kendi ekranı olan video. */
 export const Full: Story = {
   args: { size: 'full' },
+  parameters: { bleed: true },
   decorators: [
     (Story) => (
       <Room>
