@@ -3,7 +3,7 @@
   display: grid;
   gap: var(--tg-space-xs);
   min-inline-size: 0;
-  animation: tg-fade var(--tg-motion-fade) both;
+  animation: tg-fade var(--tg-motion-fade) backwards;
 }
 
 .tg-answer-group:where([data-layout='grid']) {
