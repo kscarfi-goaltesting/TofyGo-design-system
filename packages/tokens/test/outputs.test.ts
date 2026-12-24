@@ -23,6 +23,14 @@ test('native: tema, kontrast ve kitle ayrı ayrı seçilir', () => {
   assert.equal(getTokens({ theme: 'light' }), child, 'aynı modlar aynı nesneyi verir');
 });
 
+test('yazının sığacağı genişlik: CSS’te yazıyla büyür, native’de sayıdır', async () => {
+  const { readFileSync } = await import('node:fs');
+  const css = readFileSync(new URL('../dist/tokens.css', import.meta.url), 'utf8');
+  assert.match(css, /--tg-grid-item-md:15rem/);
+  assert.match(css, /--tg-overlay-padding:var|--tg-size-touch:48px/, 'öbür ölçüler piksel kalır');
+  assert.equal(getTokens({ theme: 'light' }).grid.item.md, 240);
+});
+
 test('web: adlar CSS değişkenini gösterir', () => {
   assert.equal(vars.fill.notYet.default, 'var(--tg-fill-not-yet-default)');
   assert.deepEqual(breakpoints, { sm: 480, md: 600, lg: 840, xl: 1280 });

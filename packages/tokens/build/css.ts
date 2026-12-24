@@ -14,7 +14,7 @@ export const hexOf = (c: Color): string => {
 };
 const shortHex = (hex: string): string => (/^#(.)\1(.)\2(.)\3$/.test(hex) ? hex.replace(/^#(.)\1(.)\2(.)\3$/, '#$1$2$3') : hex);
 const px = (d: Dimension): string => (d.value === 0 ? '0px' : `${round(d.value)}${d.unit}`);
-/** Yazı boyu `rem`: tarayıcının yazı boyu ayarı çalışsın diye. Çevirme yalnızca burada, bir kez yapılır. */
+/** Yazı boyu ve yazının sığacağı genişlik `rem`: tarayıcının yazı boyu ayarı çalışsın diye. Çevirme yalnızca burada, bir kez yapılır. */
 const rem = (d: Dimension): string => `${round(d.value / 16)}rem`;
 const ms = (v: number): string => (v !== 0 && v % 100 === 0 ? `${round(v / 1000)}s` : `${v}ms`);
 const bezier = (v: number[]): string => `cubic-bezier(${v.map((n) => round(n)).join(',')})`;
@@ -28,7 +28,7 @@ function literal(token: TokenRecord, key: ModeKey): string {
     case 'color':
       return shortHex(hexOf(v as Color));
     case 'dimension':
-      return px(v as Dimension);
+      return token.withText ? rem(v as Dimension) : px(v as Dimension);
     case 'duration':
       return ms((v as { value: number }).value);
     case 'cubicBezier':

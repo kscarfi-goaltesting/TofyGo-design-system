@@ -15,6 +15,8 @@ export type ModeKey = `${ColorMode}|${Audience}`;
 /** Button gibi `size` almadığında kitleye bakan grupların boyu (karar 0006). */
 const defaultSizes: Record<Audience, string> = { child: 'lg', adult: 'md' };
 const SIZES_EXTENSION = 'com.tofygo.default-size';
+/** Yazının sığacağı en küçük genişlik: CSS'e `rem` yazılır, okurun yazı boyuyla birlikte büyür. */
+const TEXT_EXTENSION = 'com.tofygo.with-text';
 
 export type TokenLayer = 'ref' | 'semantic' | 'component';
 export interface TokenRecord {
@@ -28,6 +30,8 @@ export interface TokenRecord {
   alias: Record<ModeKey, string | undefined>;
   values: Record<ModeKey, unknown>;
   dependsOn: 'none' | 'color' | 'audience';
+  /** Ölçü yazıyla birlikte büyür. Native tarafında `fontScale` ile çarpılır. */
+  withText?: true;
 }
 export interface TokenTable {
   tokens: TokenRecord[];
@@ -237,8 +241,11 @@ export async function loadTokens({ overrides = {}, writeResolver = false }: Load
     const byColor = colorModes.some((c) => audiences.some((a) => text(`${c}|${a}`) !== text(`light|${a}`)));
     const byAudience = colorModes.some((c) => text(`${c}|child`) !== text(`${c}|adult`));
     if (byColor && byAudience) throw new TokenError(`"${id}" hem renk hem kitle ekseninde değişiyor. Bir token tek eksene bağlıdır (karar 0003).`);
-    const description = rawOf(id, 'light', 'child')?.$description as string | undefined;
-    tokens.push({ id, type: first.$type, layer, ...(description ? { description } : {}), file, alias, values, dependsOn: byColor ? 'color' : byAudience ? 'audience' : 'none' });
+    const source = rawOf(id, 'light', 'child');
+    const description = source?.$description as string | undefined;
+    const withText = isObject(source?.$extensions) && source.$extensions[TEXT_EXTENSION] === true;
+    if (withText && first.$type !== 'dimension') throw new TokenError(`"${id}": "${TEXT_EXTENSION}" yalnızca ölçüde kullanılır.`);
+    tokens.push({ id, type: first.$type, layer, ...(description ? { description } : {}), file, alias, values, dependsOn: byColor ? 'color' : byAudience ? 'audience' : 'none', ...(withText ? { withText } : {}) });
   }
   const byId = new Map(tokens.map((t) => [t.id, t]));
   checkLayers(tokens, byId, rawOf);
