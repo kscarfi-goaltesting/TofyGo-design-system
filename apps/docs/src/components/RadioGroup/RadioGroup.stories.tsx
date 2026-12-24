@@ -1,6 +1,6 @@
 import { radioSizes } from '@tofygo/core';
 import { MoonIcon, SunIcon } from '@tofygo/icons';
-import { Card, Grid, RadioGroup } from '@tofygo/ui';
+import { Card, Grid, RadioGroup, Stack } from '@tofygo/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const levels = [
@@ -29,18 +29,20 @@ export const Horizontal: Story = { args: { orientation: 'horizontal' } };
 /** Boylar, açıklamalı seçenek, sonuçlar, salt okunur ve kapalı hâller. */
 export const Overview: Story = {
   render: () => (
-    <Grid itemWidth="md" gap="lg">
-      {radioSizes.map((size) => (
-        <RadioGroup key={size} label={`Size ${size}`} size={size} options={levels} defaultValue="medium" />
-      ))}
-      <Card>
-        <RadioGroup label="When do you want to play?" options={times} defaultValue="day" />
-      </Card>
-      <RadioGroup label="Not yet" options={levels} status="not-yet" message="Pick one to go on." />
-      <RadioGroup label="Correct" options={levels} status="correct" message="Good choice." defaultValue="easy" />
-      <RadioGroup label="Read only" readOnly options={levels} defaultValue="medium" />
-      <RadioGroup label="Disabled" disabled options={levels} defaultValue="medium" />
+    <Stack gap="lg">
+      <Grid itemWidth="md" gap="lg">
+        {radioSizes.map((size) => (
+          <RadioGroup key={size} label={`Size ${size}`} size={size} options={levels} defaultValue="medium" />
+        ))}
+        <Card>
+          <RadioGroup label="When do you want to play?" options={times} defaultValue="day" />
+        </Card>
+        <RadioGroup label="Not yet" options={levels} status="not-yet" message="Pick one to go on." />
+        <RadioGroup label="Correct" options={levels} status="correct" message="Good choice." defaultValue="easy" />
+        <RadioGroup label="Read only" readOnly options={levels} defaultValue="medium" />
+        <RadioGroup label="Disabled" disabled options={levels} defaultValue="medium" />
+      </Grid>
       <RadioGroup label="Side by side" orientation="horizontal" options={levels} defaultValue="hard" />
-    </Grid>
+    </Stack>
   ),
 };

@@ -25,9 +25,10 @@ export default {
   ],
   behavior: [
     { topic: 'Dokunma', text: 'Satırın tamamı basılır ve en az 48 px yüksektir.' },
-    { topic: 'Boş başlangıç', text: '`value={null}` hiçbirini seçmez. Seçildikten sonra kişi boşaltamaz.' },
-    { topic: 'Yatay dizi', text: 'Kap 480 px’ten genişse yan yana durur, dar kapta alt alta iner.' },
+    { topic: 'Boş hâl', text: '`value={null}` hiçbirini seçmez. Seçildikten sonra kişi boşaltamaz.' },
+    { topic: 'Dar kap', text: 'Yatay dizi sığarsa tek satırdır, sığmazsa hepsi alt alta iner. Bir satırda iki, altında bir seçenek kalmaz.' },
     { topic: 'Uzun metin', text: 'Alt satıra iner. Yuvarlak ilk satırın hizasında kalır.' },
+    { topic: 'Hata hâli', text: '`message` grubun altına gelir. `not-yet` seçimin tamamını çerçeveler, `correct` yalnızca seçileni yeşile boyar. Seçim silinmez.' },
   ],
   motion: {
     story: 'Default',

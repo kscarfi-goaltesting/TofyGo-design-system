@@ -1,8 +1,10 @@
-import { useId } from 'react';
+import { useId, useRef } from 'react';
 import { useControllableState, type RadioGroupProps as CoreRadioGroupProps } from '@tofygo/core';
 import { Choice, ChoiceBox } from '../internal/choice.tsx';
 import { useDisabled } from '../internal/disabled.ts';
 import { FieldShell, useField } from '../internal/field.tsx';
+import { choiceForms, useFit } from '../internal/fit.ts';
+import { useMergedRef } from '../internal/refs.ts';
 import type { WebFieldProps, WebProps } from '../internal/web-props.ts';
 
 export interface RadioGroupProps extends CoreRadioGroupProps, WebProps<HTMLFieldSetElement>, WebFieldProps {}
@@ -12,12 +14,14 @@ export function RadioGroup({ options, value, defaultValue = null, onChange, orie
   const group = useId();
   const disabled = useDisabled(off);
   const { ids, aria } = useField({ ...field, id });
+  const row = useRef<HTMLFieldSetElement>(null);
+  useFit(row, choiceForms, orientation === 'horizontal');
   const [picked, setPicked] = useControllableState<string | null>({ value, defaultValue, onChange: onChange && ((next) => next !== null && onChange(next)) });
   return (
     <FieldShell {...field} ids={ids} group className={className}>
       <fieldset
         {...aria}
-        ref={ref}
+        ref={useMergedRef(row, ref)}
         id={ids.control}
         role="radiogroup"
         className="tg-choices"
@@ -26,6 +30,7 @@ export function RadioGroup({ options, value, defaultValue = null, onChange, orie
         aria-required={required || undefined}
         disabled={disabled}
         data-orientation={orientation}
+        data-status={field.status}
         data-testid={testID}
       >
         {options.map((option) => (

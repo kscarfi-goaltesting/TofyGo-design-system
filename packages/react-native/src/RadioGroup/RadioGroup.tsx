@@ -13,31 +13,29 @@ export function RadioGroup({ options, value, defaultValue = null, onChange, orie
   const [picked, setPicked] = useControllableState<string | null>({ value, defaultValue, onChange: onChange && ((next) => next !== null && onChange(next)) });
   return (
     <FieldShell {...field} group="radiogroup" hug style={style}>
-      <ChoiceList ref={ref} testID={testID} orientation={orientation}>
-        {(inline) =>
-          options.map((option, index) => {
-            const checked = option.value === picked;
-            const closed = disabled || option.disabled;
-            return (
-              <Choice
-                key={option.value}
-                role="radio"
-                checked={checked}
-                label={option.label}
-                description={option.description}
-                icon={option.icon}
-                size={size}
-                position={messages.position(index + 1, options.length)}
-                disabled={closed}
-                readOnly={readOnly}
-                inline={inline}
-                sound={checked ? null : 'select'}
-                onPress={() => setPicked(option.value)}
-                control={<ChoiceBox kind="radio" checked={checked} size={size} status={field.status} disabled={closed} readOnly={readOnly} />}
-              />
-            );
-          })
-        }
+      <ChoiceList ref={ref} testID={testID} options={options} size={size} orientation={orientation} notYet={field.status === 'not-yet'}>
+        {(option, index, inline) => {
+          const checked = option.value === picked;
+          const closed = disabled || option.disabled;
+          return (
+            <Choice
+              key={option.value}
+              role="radio"
+              checked={checked}
+              label={option.label}
+              description={option.description}
+              icon={option.icon}
+              size={size}
+              position={messages.position(index + 1, options.length)}
+              disabled={closed}
+              readOnly={readOnly}
+              inline={inline}
+              sound={checked ? null : 'select'}
+              onPress={() => setPicked(option.value)}
+              control={<ChoiceBox kind="radio" checked={checked} size={size} status={field.status === 'not-yet' ? 'default' : field.status} disabled={closed} readOnly={readOnly} />}
+            />
+          );
+        }}
       </ChoiceList>
     </FieldShell>
   );
