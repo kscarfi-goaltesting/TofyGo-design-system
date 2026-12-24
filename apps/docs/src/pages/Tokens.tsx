@@ -87,7 +87,7 @@ export function TokensPage() {
           </li>
           <li>
             <strong>Bileşen</strong>
-            <code>button.primary.background</code>
+            <code>button.primary.fill</code>
             <span className="doc-flow__chip doc-flow__button">Continue</span>
             <p>Yalnızca o bileşenin kararı. Öteki bileşenler etkilenmez.</p>
           </li>

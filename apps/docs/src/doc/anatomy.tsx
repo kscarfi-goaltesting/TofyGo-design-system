@@ -1,86 +1,83 @@
 import { useEffect, useRef, useState } from 'react';
 import type { ComponentDoc } from '../doc.ts';
+import { placeNumbers, radius, ring, type Box, type Part, type Spot } from './place.ts';
 import { Phone } from './stage.tsx';
 import { plainCode } from './tables.tsx';
 import { LiveView, type LiveStory } from './story.tsx';
 
-interface Spot {
-  /** Parçanın kutusu, sahneye göre. */
-  box: { x: number; y: number; width: number; height: number };
-  /** Numaranın yeri. */
-  at: { x: number; y: number };
-  /** Çizginin parçaya değdiği yer. */
-  to: { x: number; y: number };
-}
-
-const gap = 44;
-const reach = 40;
-/** Numara, en dıştaki parçadan bundan fazla uzaklaşmaz. */
-const farthest = 96;
+/** Çizimin yanlarında numaralara kalan yer. */
+const margin = ring + radius + 4;
 /** Küçük bileşen büyütülür ki parçaları seçilsin. */
 const wanted = 420;
 const largest = 2;
+/** Kabını dolduran bileşenin çizildiği en dar ve en geniş hâl. */
+const narrowest = 320;
+const widest = 640;
 
-/** Kutuları sahnenin sol üst köşesine göre yazar. */
-const inStage = (boxes: (DOMRect | null)[], stage: DOMRect) => boxes.map((box) => box && { x: box.x - stage.x, y: box.y - stage.y, width: box.width, height: box.height });
+const filled = (element: Element) => {
+  const { backgroundColor, borderTopWidth, borderTopColor } = getComputedStyle(element);
+  const clear = /, 0\)$/;
+  return !clear.test(backgroundColor) || (parseFloat(borderTopWidth) > 0 && !clear.test(borderTopColor));
+};
 
-/** Telefonda numaralar çerçevenin kenarında, parçanın hizasında durur: ekranın içindeki yazıyı örtmez. */
-function placeBeside(boxes: (DOMRect | null)[], stage: DOMRect, phone: DOMRect): (Spot | null)[] {
-  const edges = { left: phone.x - stage.x, right: phone.right - stage.x };
-  const last = { left: -Infinity, right: -Infinity };
-  const spots: (Spot | null)[] = boxes.map(() => null);
-  const known = inStage(boxes, stage).flatMap((box, index) => (box?.width ? [{ box, index }] : []));
-  for (const { box, index } of known.sort((a, b) => a.box.y - b.box.y)) {
-    const y = box.y + box.height / 2;
-    const near = box.x + box.width / 2 <= (edges.left + edges.right) / 2 + 4 ? 'left' : 'right';
-    const far = near === 'left' ? 'right' : 'left';
-    const side = y - last[near] < gap && last[far] < last[near] ? far : near;
-    const at = { x: edges[side], y: Math.max(y, last[side] + gap) };
-    last[side] = at.y;
-    spots[index] = { box, at, to: { x: side === 'left' ? box.x : box.x + box.width, y } };
+/** Görünen yazılar ve çizimler. */
+function inkOf(root: Element): { element: Element; box: DOMRect }[] {
+  const ink: { element: Element; box: DOMRect }[] = [];
+  const add = (element: Element, boxes: Iterable<DOMRect>) => {
+    if (element.closest('.tg-hidden')) return;
+    for (const box of boxes) if (box.width > 1 && box.height > 1) ink.push({ element, box });
+  };
+  for (const element of root.querySelectorAll('svg, img, input, textarea')) add(element, [element.getBoundingClientRect()]);
+  const texts = root.ownerDocument.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  while (texts.nextNode()) {
+    const range = root.ownerDocument.createRange();
+    range.selectNodeContents(texts.currentNode);
+    if (texts.currentNode.textContent?.trim()) add(texts.currentNode.parentElement!, range.getClientRects());
   }
-  return spots;
+  return ink;
 }
 
-/** Bütün parçaları içine alan en küçük öğe: bileşenin kendisi. */
-function around(parts: (Element | null)[]): DOMRect | undefined {
-  const known = parts.filter((part) => part !== null);
-  let whole = known[0];
-  while (whole && !known.every((part) => whole!.contains(part))) whole = whole.parentElement ?? undefined;
-  return whole?.getBoundingClientRect();
+function around(boxes: DOMRect[]): DOMRect | undefined {
+  if (!boxes.length) return undefined;
+  const [left, top] = [Math.min(...boxes.map((box) => box.left)), Math.min(...boxes.map((box) => box.top))];
+  return new DOMRect(left, top, Math.max(...boxes.map((box) => box.right)) - left, Math.max(...boxes.map((box) => box.bottom)) - top);
 }
 
-/** Numaraları bileşenin üstüne ve altına dağıtır; birbirine ve bileşene bindirmez. */
-function place(boxes: (DOMRect | null)[], stage: DOMRect, whole: DOMRect | undefined): (Spot | null)[] {
-  const relative = inStage(boxes, stage);
-  const known = relative.map((box, index) => ({ box, index })).filter((entry): entry is { box: NonNullable<(typeof relative)[number]>; index: number } => Boolean(entry.box?.width));
-  if (known.length === 0) return boxes.map(() => null);
-  const first = Math.min(...known.map(({ box }) => box.y));
-  const last = Math.max(...known.map(({ box }) => box.y + box.height));
-  const middle = (first + last) / 2;
-  // Bileşen parçalarından çok uzunsa (kayan bir liste) numara parçanın yanında kalır.
-  const top = whole ? Math.max(whole.y - stage.y, first - farthest) : first;
-  const bottom = whole ? Math.min(whole.bottom - stage.y, last + farthest) : last;
-  const rows: Record<'above' | 'below', typeof known> = { above: [], below: [] };
-  // Parça hangi yarıdaysa o tarafa; ortadakiler sırayla iki yana.
-  for (const entry of [...known].sort((a, b) => a.box.x - b.box.x)) {
-    const center = entry.box.y + entry.box.height / 2;
-    const near = Math.abs(center - middle) < 4;
-    rows[near ? (rows.above.length <= rows.below.length ? 'above' : 'below') : center < middle ? 'above' : 'below'].push(entry);
+/** Kutunun çerçevenin içinde kalan kısmı. */
+function within(box: Box, frame: Box): Box {
+  const [x, y] = [Math.max(box.x, frame.x), Math.max(box.y, frame.y)];
+  const [right, bottom] = [Math.min(box.x + box.width, frame.x + frame.width), Math.min(box.y + box.height, frame.y + frame.height)];
+  return right > x && bottom > y ? { x, y, width: right - x, height: bottom - y } : box;
+}
+
+/** Parçaları ölçer. `shift`: telefon çerçevesinin içi kendi köşesinden sayılır. `body`: bileşenin göründüğü yer. */
+function readParts(root: Element, parts: (Element | null)[], shift: { x: number; y: number }, body: Box): (Part | null)[] {
+  const ink = inkOf(root);
+  const move = ({ x, y, width, height }: DOMRect) => ({ x: x + shift.x, y: y + shift.y, width, height });
+  return parts.map((part) => {
+    const box = part?.getBoundingClientRect();
+    if (!part || !box?.width) return null;
+    // Zemini olmayan parçada çizgi boşluğa değil, görünen yazıya ya da kutuya gider.
+    const inside = filled(part) ? [] : [...ink.filter(({ element }) => part.contains(element)).map(({ box: own }) => own), ...[...part.querySelectorAll('*')].filter(filled).map((element) => element.getBoundingClientRect())];
+    return { box: move(box), target: within(move(around(inside.filter((own) => own.width > 1)) ?? box), body), avoid: ink.filter(({ element }) => !part.contains(element)).map(({ box: own }) => move(own)) };
+  });
+}
+
+/** Bundan uzun derlemede tek örnek yeter. */
+const tall = 420;
+
+/** Aynı bileşenin birkaç örneği alt alta uzuyorsa, bütün parçaları taşıyan tek örnek kalır. */
+function keepOne(root: HTMLElement, selectors: string[]): void {
+  for (const hidden of root.querySelectorAll('[data-doc-hidden]')) hidden.removeAttribute('data-doc-hidden');
+  if (root.getBoundingClientRect().height < tall) return;
+  const count = (element: Element) => selectors.filter((selector) => element.querySelector(selector)).length;
+  for (let group: Element = root; ; ) {
+    const children = [...group.children];
+    const holder = children.find((child) => count(child) === selectors.length);
+    if (!holder) return;
+    for (const other of children) if (other !== holder && count(other) * 2 >= selectors.length) other.setAttribute('data-doc-hidden', '');
+    group = holder;
   }
-  const spots: (Spot | null)[] = boxes.map(() => null);
-  for (const [side, row] of Object.entries(rows) as ['above' | 'below', typeof known][]) {
-    const xs = row.map(({ box }) => box.x + Math.min(box.width / 2, 160));
-    for (let i = 1; i < xs.length; i++) xs[i] = Math.max(xs[i]!, xs[i - 1]! + gap);
-    const over = (xs.at(-1) ?? 0) - (stage.width - gap / 2);
-    if (over > 0) for (let i = xs.length - 1, limit = stage.width - gap / 2; i >= 0; i--, limit -= gap) xs[i] = Math.min(xs[i]!, limit);
-    row.forEach(({ box, index }, i) => {
-      const above = side === 'above';
-      const x = Math.max(gap / 2, xs[i]!);
-      spots[index] = { box, at: { x, y: above ? top - reach : bottom + reach }, to: { x: Math.min(Math.max(x, box.x + 4), box.x + box.width - 4), y: above ? box.y : box.y + box.height } };
-    });
-  }
-  return spots;
 }
 
 /** Numaralı parça çizimi. Numaralar gerçek bileşenin üstünde ölçülür, elle yerleştirilmez. */
@@ -92,26 +89,43 @@ export function Anatomy({ doc, story, audience, phone }: { doc: ComponentDoc['an
     const box = stage.current;
     if (!box) return;
     const frame = box.querySelector('iframe');
+    // Sahnenin iç köşesi ve boyu; bileşenin genişliği değişince yeniden okunur.
+    const frameOf = () => {
+      const { x, y } = box.getBoundingClientRect();
+      return { x: x + box.clientLeft, y: y + box.clientTop, width: box.clientWidth, height: box.clientHeight };
+    };
     if (frame) {
+      const corner = frameOf();
       // Yayında önizleme aynı adrestedir ve içi ölçülür. Geliştirirken ayrı sunucudadır: numaralar yalnızca listede kalır.
-      const inside = frame.contentDocument;
+      const inside = frame.contentDocument?.body;
+      if (!inside) return;
       const at = frame.getBoundingClientRect();
-      const boxes = doc.parts.map(({ selector }) => {
-        const part = inside?.querySelector(selector)?.getBoundingClientRect();
-        return part?.width ? new DOMRect(at.x + frame.clientLeft + part.x, at.y + frame.clientTop + part.y, part.width, part.height) : null;
-      });
-      setSpots(placeBeside(boxes, box.getBoundingClientRect(), at));
+      const shift = { x: at.x + frame.clientLeft - corner.x, y: at.y + frame.clientTop - corner.y };
+      const phoneBox = { x: at.x - corner.x, y: at.y - corner.y, width: at.width, height: at.height };
+      const parts = readParts(inside, doc.parts.map(({ selector }) => inside.querySelector(selector)), shift, phoneBox);
+      // Numaralar telefonun kenarında durur.
+      setSpots(placeNumbers(parts, { ...phoneBox, x: phoneBox.x + ring, width: phoneBox.width - ring * 2 }, corner, ['left', 'right']));
       return;
     }
-    const live = box.querySelector<HTMLElement>('.doc-live > *');
-    if (live) {
-      live.style.zoom = '';
-      const scale = Math.min(largest, Math.max(1, Math.min(wanted, box.clientWidth - gap * 2) / live.getBoundingClientRect().width));
-      live.style.zoom = String(scale);
-    }
-    const find = (selector: string) => box.querySelector(selector) ?? document.querySelector(`body > :not(#storybook-root):not(#storybook-docs) ${selector}`);
-    const parts = doc.parts.map(({ selector }) => find(selector));
-    setSpots(place(parts.map((part) => part?.getBoundingClientRect() ?? null), box.getBoundingClientRect(), around(parts)));
+    // React Aria listeli alanlarda ilk sıraya görünmeyen bir `template` koyar.
+    const live = [...box.querySelectorAll<HTMLElement>('.doc-live > *')].find((element) => element.getClientRects().length > 0);
+    if (!live) return;
+    live.style.zoom = '';
+    live.style.inlineSize = '';
+    keepOne(live, doc.parts.map(({ selector }) => selector));
+    const room = box.clientWidth - margin * 2;
+    // Kabını dolduran ya da kabına göre biçim değiştiren bileşenin kendi genişliği yoktur; ortalanınca sıfıra büzülür.
+    const fluid = doc.width || doc.parts.some(({ selector }) => live.querySelector(selector)?.getBoundingClientRect().width === 0) || [live, ...live.querySelectorAll('*')].some((element) => getComputedStyle(element).containerType !== 'normal');
+    const width = fluid ? (doc.width ?? Math.min(widest, Math.max(room, narrowest))) : live.getBoundingClientRect().width;
+    if (fluid || width > room) live.style.inlineSize = `${width}px`;
+    live.style.zoom = String(width > room ? room / width : Math.min(largest, Math.max(1, Math.min(wanted, room) / width)));
+    const seen = (scope: ParentNode, selector: string) => [...scope.querySelectorAll(selector)].find((element) => element.getClientRects().length > 0) ?? null;
+    const find = (selector: string) => seen(live.parentElement!, selector) ?? seen(document, `body > :not(#storybook-root):not(#storybook-docs) ${selector}`);
+    const found = doc.parts.map(({ selector }) => find(selector));
+    const corner = frameOf();
+    const outer = around([live, ...found.filter((part) => part && !live.contains(part))].map((element) => element!.getBoundingClientRect()))!;
+    const body = { x: outer.x - corner.x, y: outer.y - corner.y, width: outer.width, height: outer.height };
+    setSpots(placeNumbers(readParts(live, found, { x: -corner.x, y: -corner.y }, body), body, corner));
   };
   useEffect(() => {
     measure();
@@ -141,7 +155,7 @@ export function Anatomy({ doc, story, audience, phone }: { doc: ComponentDoc['an
   return (
     <div className="doc-anatomy">
       <div className="doc-anatomy__stage" ref={stage}>
-        {phone ? <Phone id={story.id} audience={audience} title={`${story.key}, parçaları`} /> : <LiveView story={story} audience={audience} />}
+        {phone ? <Phone id={story.id} audience={audience} title={`${story.key}, parçaları`} /> : <LiveView story={story} args={doc.args} audience={audience} />}
         <svg className="doc-anatomy__lines" aria-hidden="true">
           {spots.map((spot, index) => spot && <path key={index} d={`M${spot.at.x} ${spot.at.y}L${spot.to.x} ${spot.to.y}`} data-active={active === index || undefined} />)}
         </svg>

@@ -11,6 +11,7 @@ export default {
   ],
   anatomy: {
     story: 'Default',
+    width: 360,
     parts: [
       { name: 'Öndeki kart', selector: '.tg-carousel__slide:not([inert])', text: 'Dokunulan ve okunan kart. Geniş kapta birden çoktur.' },
       { name: 'Sıradakinin ucu', selector: '.tg-carousel__slide[inert]', text: 'Devamı olduğunu gösterir. Dokunulmaz, okunmaz.' },

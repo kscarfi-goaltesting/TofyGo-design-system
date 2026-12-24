@@ -12,8 +12,11 @@ export interface ComponentDoc {
   when: string[];
   /** Ne zaman kullanılmaz ve yerine ne kullanılır. `use` bir bileşen adıdır. */
   whenNot: { text: string; use?: string }[];
-  /** Numaralı parça çizimi. `story` verilmezse ilk hikâye çizilir. `selector` web'deki sınıftır. */
-  anatomy: { story?: string; parts: { name: string; selector: string; text: string }[] };
+  /**
+   * Numaralı parça çizimi: listedeki her parça çizimde de bulunur. `story` verilmezse ilk hikâye çizilir. `selector` web'deki sınıftır.
+   * `args` hikâyenin prop'larını değiştirir. `width`: parça yalnızca dar kapta varsa çizimin genişliği.
+   */
+  anatomy: { story?: string; args?: Record<string, unknown>; width?: number; parts: { name: string; selector: string; text: string }[] };
   /**
    * En az üç çift. Örnekleri `X.rules.tsx` içinde aynı `id` ile çizilir. `audience`: çizim o kitlenin ekranıdır; verilmezse sayfada seçili olan.
    * `wide`: fark yalnızca bileşenin geniş hâlinde görünür; iki çizim alt alta, geniş durur.

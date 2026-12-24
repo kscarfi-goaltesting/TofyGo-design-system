@@ -10,6 +10,7 @@ export default {
   ],
   anatomy: {
     story: 'NotYet',
+    args: { message: 'Listen to the first sound.' },
     parts: [
       { name: 'Tofy', selector: '.tg-feedback-bar__tofy', text: 'Arayüz durunca oynar. Cevaptan önce görünmez.' },
       { name: 'Sonuç', selector: '.tg-feedback-bar__title', text: 'Bir ikon ve bir cümle. Zemin beyaz kalır, renk ikondadır.' },

@@ -11,6 +11,7 @@ export default {
   ],
   anatomy: {
     story: 'Default',
+    width: 360,
     parts: [
       { name: 'Buton', selector: '.tg-icon-button', text: 'İkon görünür, adı okunur. Fareyle üstünde durunca adı balonda çıkar.' },
       { name: 'Seçili buton', selector: '[aria-pressed="true"]', text: 'Açılıp kapanan iş açıkken.' },

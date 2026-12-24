@@ -1,0 +1,95 @@
+export interface Box { x: number; y: number; width: number; height: number }
+export interface Point { x: number; y: number }
+
+export interface Part {
+  /** Parçanın kutusu. */
+  box: Box;
+  /** Çizginin değeceği yer: parçanın görünen kısmı. */
+  target: Box;
+  /** Çizginin üstünden geçmemesi gereken yazılar ve çizimler. */
+  avoid: Box[];
+}
+export interface Spot { box: Box; at: Point; to: Point }
+
+const sides = ['top', 'bottom', 'left', 'right'] as const;
+type Side = (typeof sides)[number];
+/** Numaranın yarıçapı, bileşene uzaklığı ve iki numaranın arası. */
+export const radius = 14;
+export const ring = 36;
+const apart = 34;
+const stops = [0.5, 0.3, 0.7, 0.15, 0.85];
+const shifts = [0, -1, 1, -2, 2].map((step) => step * apart);
+
+const distance = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y);
+const grown = ({ x, y, width, height }: Box, by: number): Box => ({ x: x - by, y: y - by, width: width + by * 2, height: height + by * 2 });
+
+/** Doğru parçası kutunun içinden geçiyor mu. */
+function crosses(from: Point, to: Point, { x, y, width, height }: Box): boolean {
+  let [start, end] = [0, 1];
+  const [dx, dy] = [to.x - from.x, to.y - from.y];
+  for (const [step, room] of [[-dx, from.x - x], [dx, x + width - from.x], [-dy, from.y - y], [dy, y + height - from.y]] as const) {
+    if (step === 0) {
+      if (room < 0) return false;
+    } else if (step < 0) start = Math.max(start, room / step);
+    else end = Math.min(end, room / step);
+  }
+  return start <= end;
+}
+
+/** İki çizgi kesişiyor mu. */
+function meet(a: Spot, b: Spot): boolean {
+  const turn = (p: Point, q: Point, r: Point) => Math.sign((q.x - p.x) * (r.y - p.y) - (q.y - p.y) * (r.x - p.x));
+  return turn(a.at, a.to, b.at) !== turn(a.at, a.to, b.to) && turn(b.at, b.to, a.at) !== turn(b.at, b.to, a.to);
+}
+
+/**
+ * Numaraları bileşenin dışına, dört yanına dizer ve çizgiyle parçasına bağlar.
+ * Çizgi başka bir yazının üstünden geçmez, numaralar birbirine değmez; ikisi birden olmuyorsa en az bozanı seçer.
+ */
+export function placeNumbers(parts: (Part | null)[], body: Box, stage: { width: number; height: number }, allowed: readonly Side[] = sides): (Spot | null)[] {
+  const line: Record<Side, number> = { top: body.y - ring, bottom: body.y + body.height + ring, left: body.x - ring, right: body.x + body.width + ring };
+  const options = parts.map((part) => {
+    if (!part) return [];
+    const { box, target, avoid } = part;
+    return allowed.flatMap((side) =>
+      stops.flatMap((stop) =>
+        shifts.map((shift) => {
+          const flat = side === 'top' || side === 'bottom';
+          const inset = (size: number) => Math.min(6, size / 2);
+          const along = flat ? target.x + Math.max(inset(target.width), Math.min(target.width - inset(target.width), target.width * stop)) : target.y + Math.max(inset(target.height), Math.min(target.height - inset(target.height), target.height * stop));
+          const edge = { top: target.y, bottom: target.y + target.height, left: target.x, right: target.x + target.width }[side];
+          const to = flat ? { x: along, y: edge } : { x: edge, y: along };
+          const at = flat ? { x: along + shift, y: line[side] } : { x: line[side], y: along + shift };
+          const outside = at.x < radius || at.y < radius || at.x > stage.width - radius || at.y > stage.height - radius;
+          const covered = avoid.filter((other) => crosses(at, to, grown(other, 1))).length;
+          return { spot: { box, at, to }, cost: distance(at, to) + covered * 300 + Math.abs(shift) * 1.5 + Math.abs(stop - 0.5) * 20 + (outside ? 5000 : 0) };
+        }),
+      ),
+    );
+  });
+  const spots: (Spot | null)[] = parts.map(() => null);
+  const clash = (spot: Spot, index: number) =>
+    spots.reduce((sum, other, at) => {
+      if (!other || at === index) return sum;
+      const near = distance(spot.at, other.at) < apart ? 3000 : 0;
+      const over = crosses(spot.at, spot.to, grown({ ...other.at, width: 0, height: 0 }, radius + 2)) || crosses(other.at, other.to, grown({ ...spot.at, width: 0, height: 0 }, radius + 2)) ? 1500 : 0;
+      return sum + near + over + (meet(spot, other) ? 800 : 0);
+    }, 0);
+  // Her tur, öbürlerinin yerine bakıp her numaraya en iyi yeri yeniden arar.
+  for (let round = 0; round < 6; round++) {
+    let moved = false;
+    for (const [index, choices] of options.entries()) {
+      let best: { spot: Spot; cost: number } | null = null;
+      for (const choice of choices) {
+        const cost = choice.cost + clash(choice.spot, index);
+        if (!best || cost < best.cost) best = { spot: choice.spot, cost };
+      }
+      if (best && best.spot !== spots[index]) {
+        spots[index] = best.spot;
+        moved = true;
+      }
+    }
+    if (!moved) break;
+  }
+  return spots;
+}

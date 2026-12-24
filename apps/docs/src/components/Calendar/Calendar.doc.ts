@@ -11,6 +11,7 @@ export default {
   ],
   anatomy: {
     story: 'Default',
+    width: 360,
     parts: [
       { name: 'Ay adı', selector: '.tg-calendar__title', text: 'Gösterilen ay ve yıl.' },
       { name: 'Oklar', selector: '.tg-calendar__head .tg-icon-button', text: 'Önceki ve sonraki ay. Sınıra gelince kapanır.' },
