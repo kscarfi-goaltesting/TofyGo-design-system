@@ -15,15 +15,5 @@ export interface Result extends Stop {
   errors?: string[];
 }
 
-const html = 'Hikâye `<div>` çiziyor, telefonda HTML yoktur.';
-const sorted = 'Örnek kod `toSorted()` kullanıyor, telefonun JavaScript motoru (Hermes) onu bilmez. Karşılığı `[...liste].sort()`.';
-
-/** Nedeni hikâyede olan hatalar: iş bunlar için kırmızı bitmez, `sonuc.json` içinde yine yazar. Hikâye düzelince satır silinir. */
-export const known: Record<string, string> = {
-  'audio-button--overview': html,
-  'video-player--full': html,
-  'table--default': sorted,
-  'table--selecting': sorted,
-  'table--overview': sorted,
-  'ekranlar-ogretmen-paneli--default': sorted,
-};
+/** Nedeni hikâyede olan hatalar, kimlik ve açıklama: iş bunlar için kırmızı bitmez, `sonuc.json` içinde yine yazar. Hikâye düzelince satır silinir. */
+export const known: Record<string, string> = {};
