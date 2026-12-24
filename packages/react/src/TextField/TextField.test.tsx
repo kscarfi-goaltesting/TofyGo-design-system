@@ -30,6 +30,17 @@ describe('TextField', () => {
     await expect.element(field).toHaveAttribute('aria-invalid', 'true');
   });
 
+  it('sonucu olmayan alanın cümlesi ikonsuzdur; `status="default"` yazmak hiç yazmamakla aynıdır', async () => {
+    const { container } = await render(
+      <>
+        <TextField label="One" message="Read it once more." />
+        <TextField label="Two" message="Read it once more." status="default" />
+        <TextField label="Three" message="Read it once more." status="not-yet" />
+      </>,
+    );
+    expect([...container.querySelectorAll('.tg-field__message')].map((message) => message.querySelectorAll('svg').length)).toEqual([0, 0, 1]);
+  });
+
   it('çocuğa "geçersiz" denmez', async () => {
     const { getByLabelText } = await render(<TextField label="Word" status="not-yet" message="Not yet. Listen once more." />);
     expect(getByLabelText('Word').element().hasAttribute('aria-invalid')).toBe(false);

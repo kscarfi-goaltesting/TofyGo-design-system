@@ -37,9 +37,9 @@ export interface FieldShellProps extends FieldText {
   children: ReactNode;
 }
 
-/** Sonucun ikonu. */
-export function StatusIcon({ status }: Pick<FieldProps, 'status'>) {
-  return status && <Icon icon={status === 'correct' ? CheckCircleIcon : NotYetIcon} tone={status} />;
+/** Sonucun ikonu. Sonucu olmayan alanın cümlesi ikonsuzdur. */
+export function StatusIcon({ status = 'default' }: Pick<FieldProps, 'status'>) {
+  return status !== 'default' && <Icon icon={status === 'correct' ? CheckCircleIcon : NotYetIcon} tone={status} />;
 }
 
 /** Sonuç cümlesi ve ikonu. Boşken de sayfada durur; sonra gelen cümle ancak böyle duyurulur. */
