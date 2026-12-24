@@ -52,4 +52,51 @@ describe('ContextMenu', () => {
     expect(press.remove).toHaveBeenCalledOnce();
     await expect.element(more).toHaveFocus();
   });
+
+  const target = () => page.getByRole('button', { name: 'Class 4B', exact: true });
+  const menu = () => page.getByRole('menu', { name: 'More for Class 4B' });
+
+  it('Shift+F10 satırdan açar, oklar gezer, Enter işi yapar', async () => {
+    await render(row, { audience: 'adult' });
+    await userEvent.tab();
+    await expect.element(target()).toHaveFocus();
+    await userEvent.keyboard('{Shift>}{F10}{/Shift}');
+    await expect.element(page.getByRole('menuitem', { name: 'Rename' })).toHaveFocus();
+    await userEvent.keyboard('{ArrowDown}');
+    await expect.element(page.getByRole('menuitem', { name: 'Delete' })).toHaveFocus();
+    await userEvent.keyboard('{ArrowUp}{Enter}');
+    expect(press.rename).toHaveBeenCalledOnce();
+    await expect.element(menu()).not.toBeInTheDocument();
+    await expect.element(target()).toHaveFocus();
+  });
+
+  it('Escape odağı menünün açıldığı yere verir: satırdan açıldıysa satıra, butondan açıldıysa butona', async () => {
+    await render(row, { audience: 'adult' });
+    await userEvent.tab();
+    await userEvent.keyboard('{Shift>}{F10}{/Shift}');
+    await expect.element(menu()).toBeVisible();
+    await userEvent.keyboard('{Escape}');
+    await expect.element(menu()).not.toBeInTheDocument();
+    await expect.element(target()).toHaveFocus();
+    await userEvent.tab();
+    await userEvent.keyboard('{Enter}');
+    await expect.element(menu()).toBeVisible();
+    await userEvent.keyboard('{Escape}');
+    await expect.element(menu()).not.toBeInTheDocument();
+    await expect.element(page.getByRole('button', { name: 'More for Class 4B' })).toHaveFocus();
+  });
+
+  it('parmakla basılı tutunca açılır; satırın kendi işi yapılmaz', async () => {
+    await render(row, { audience: 'adult' });
+    const { left, top } = target().element().getBoundingClientRect();
+    const touch = { bubbles: true, cancelable: true, pointerType: 'touch', pointerId: 5, clientX: left + 40, clientY: top + 20 };
+    // Tarayıcı uzun basışta bu sırayı verir: dokunuş, menü olayı, dokunuşun iptali.
+    target().element().dispatchEvent(new PointerEvent('pointerdown', touch));
+    const asked = new PointerEvent('contextmenu', { ...touch, button: 0 });
+    target().element().dispatchEvent(asked);
+    target().element().dispatchEvent(new PointerEvent('pointercancel', touch));
+    expect(asked.defaultPrevented).toBe(true);
+    await expect.element(menu()).toBeVisible();
+    expect(press.open).not.toHaveBeenCalled();
+  });
 });

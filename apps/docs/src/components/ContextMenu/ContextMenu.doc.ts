@@ -26,6 +26,9 @@ export default {
     { topic: 'Uzun basış', text: 'Telefonda satıra uzun basınca açılır. Kısa dokunuş satırın kendi işini yapar.' },
     { topic: 'Dar pencere', text: '600 px altında alttan açılan panel olur.' },
     { topic: 'iPhone tarayıcısı', text: 'Safari uzun basışı bildirmez. Orada üç nokta butonu kullanılır.' },
+    { topic: 'Uzun metin', text: 'İşin adı alt satıra iner, kesilmez. Sığmayan satırlar menünün içinde kayar.' },
+    { topic: 'Boş hâl', text: 'Yoktur: yapılacak iş yoksa satır menüyle sarılmaz.' },
+    { topic: 'Hata hâli', text: 'Menü iş seçilince kapanır. Yarıda kalan işi `Toast` söyler.' },
   ],
   motion: {
     story: 'Default',
@@ -43,7 +46,7 @@ export default {
       { keys: 'Tab', does: 'Önce satıra, sonra menü butonuna gider.' },
       { keys: 'Menü tuşu ya da Shift ve F10', does: 'Odaktaki satırın menüsünü açar.' },
       { keys: 'Yukarı ve Aşağı ok', does: 'Menünün satırları arasında gezer.' },
-      { keys: 'Escape', does: 'Menüyü kapatır.' },
+      { keys: 'Escape', does: 'Menüyü kapatır. Odak açıldığı yere döner: satıra ya da butona.' },
     ],
     says: ['Class 4B, button', 'More for Class 4B, button, collapsed'],
     notes: ['Hiçbir iş yalnızca sağ tıkla ya da uzun basışla yapılmaz.'],
