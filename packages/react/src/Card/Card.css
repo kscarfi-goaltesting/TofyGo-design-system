@@ -18,6 +18,7 @@
   --_state-fill: var(--tg-card-selected-fill);
   --_state-border: var(--tg-card-selected-border);
   --_state-line: var(--tg-line-width-selected);
+  --tg-inset: 0px;
 }
 
 .tg-card:where([data-size='md']) {
