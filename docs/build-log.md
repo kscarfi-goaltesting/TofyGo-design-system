@@ -34,7 +34,7 @@ Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
 ## Telefonda denenirken
 
-Bileşenler GitHub'daki Android emülatöründe ve iPhone simülatöründe çizildi. Aşağıdakilerin hiçbiri web önizlemesinde görünmüyordu. Son ikisi dışında hepsi `packages/react-native` içinde düzeldi.
+Bileşenler GitHub'daki Android emülatöründe ve iPhone simülatöründe çizildi. Aşağıdakilerin hiçbiri web önizlemesinde görünmüyordu. Son üçü dışında hepsi `packages/react-native` içinde düzeldi.
 
 **iPhone'da her başlığın üstü kesikti.** "İstanbul" "Istanbul" görünüyordu, `i` harflerinin noktası yoktu. Baloo 2'nin kendi satırı yazı boyunun 1,6 katı, bizim başlık satırımız 1,1 ile 1,2 katı. Android ve tarayıcı aradaki farkı üstle alt arasında bölüyor, iPhone hepsini üstten kesiyor. Kural: başlık fontuyla yazılan yazı `useDisplayType()` alır.
 
@@ -71,6 +71,8 @@ Bileşenler GitHub'daki Android emülatöründe ve iPhone simülatöründe çizi
 **Combobox açılınca Android'de klavye gelmiyordu.** Arama kutusu odakta görünüyor, ama yazmak için ona bir daha dokunmak gerekiyordu. Android, açılan pencereye odağı bir an sonra verir ve o ana kadar istenen klavyeyi sessizce yok sayar. Kural: panelin içindeki yazı alanı odağı `useTypeOnOpen()` ile alır. Dokunma denemesi bunu geri tuşuyla denetler: klavye açıksa önce o kapanır, panel yerinde kalır.
 
 **Altı iPhone görüntüsü önceki hikâyeyi gösteriyordu.** Hata veren bir hikâyeden sonra simülatörün ekranı 10-15 saniye donmuş, tur bu sürede üç hikâye geçip eski ekranı "çizildi" saymıştı. İki parçada altı görüntü böyle geçti; sayılar değil, görüntülere tek tek bakmak buldu. Neden donduğu bulunamadı. Tur artık önceki hikâyeyle birebir aynı kareyi hemen kabul etmez, aynı kalanı özette adıyla yazar.
+
+**Android turunun bir parçasını baştan sona başka bir uygulamanın kutusu örtmüştü.** Emülatörün ana ekranı açılırken takılmış, Android "Pixel Launcher isn't responding" kutusunu bizim uygulamanın önüne koymuştu. 249 görüntü ve 41 erişilebilirlik ağacı böyle alındı, sayılar hepsine "çizildi" diyordu. `hide_error_dialogs` ayarı yeni kutuyu önlüyor, açık duranı kapatmıyor. Kutu artık iş başlarken kapatılır. Tur da her görüntüden sonra öndeki pencereye bakar: başkasınınsa kapatıp yeniden çeker, kapatamazsa hikâyeyi hatalı sayar. iPhone simülatörü öndeki pencereyi söylemez, orada görüntüye bakmak gerekir.
 
 **Hikâyelerdeki HTML ve `toSorted` telefonda çöküyor.** Telefonda `<div>` yok, JavaScript motoru Hermes de `toSorted()` bilmiyor. Kural: örnek kod `[...liste].sort()` kullanır, kap `@tofygo/ui` ile çizilir.
 

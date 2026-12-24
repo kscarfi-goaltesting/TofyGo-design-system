@@ -27,9 +27,9 @@ runs:
         ram-size: 4096M
         # Hareket kapatılırsa bileşenler azaltılmış harekete geçer; görülmesi istenen hareketli hâlidir.
         disable-animations: false
-        # Başka bir uygulamanın "yanıt vermiyor" kutusu ekranı örtmesin. Android bu ayarı ancak telefonun görünümü değişince okur: gece kipi açılıp kapanır.
+        # Başka bir uygulamanın "yanıt vermiyor" kutusu ekranı örtmesin: ayar yenisini önler, emülatör açılırken çıkmış olanı sahibi kapatılınca gider.
         script: |
           adb shell settings put global hide_error_dialogs 1
-          adb shell "cmd uimode night yes && cmd uimode night no"
+          adb shell "dumpsys window displays | grep -o 'Not Responding: [^ }]*' | cut -d ' ' -f 3 | sort -u | xargs -r -n 1 am force-stop"
           adb install "$RUNNER_TEMP/app-release.apk"
           ${{ inputs.script }}
