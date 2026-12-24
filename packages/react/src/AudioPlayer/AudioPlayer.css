@@ -1,0 +1,91 @@
+.tg-audio-player {
+  position: relative;
+  inline-size: 100%;
+  max-inline-size: var(--tg-audio-player-max-width-md);
+}
+
+.tg-audio-player:where([data-size='lg']) {
+  max-inline-size: var(--tg-audio-player-max-width-lg);
+}
+
+.tg-audio-player__body {
+  display: grid;
+  gap: var(--tg-audio-player-gap);
+}
+
+.tg-audio-player__controls {
+  display: flex;
+  gap: var(--tg-audio-player-gap);
+  align-items: center;
+  justify-content: center;
+}
+
+.tg-audio-player__message {
+  margin: 0;
+  font: var(--tg-audio-player-message);
+  text-align: center;
+  text-wrap: balance;
+  animation: tg-fade var(--tg-motion-fade) both;
+}
+
+.tg-audio-player__extras {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--tg-audio-player-chip-gap);
+  justify-content: space-between;
+}
+
+.tg-audio-player__chip {
+  display: inline-flex;
+  gap: var(--tg-audio-player-chip-gap);
+  align-items: center;
+  min-block-size: var(--tg-audio-player-chip-height);
+  margin: 0;
+  padding: 0 var(--tg-audio-player-chip-padding);
+  border: 0 solid transparent;
+  border-radius: var(--_radius);
+  background-color: var(--tg-audio-player-chip-fill);
+  color: var(--tg-audio-player-chip-text);
+  font: var(--tg-audio-player-chip-type);
+  font-variant-numeric: tabular-nums;
+  text-align: start;
+  --_radius: var(--tg-audio-player-chip-radius);
+  --_pressed: var(--tg-audio-player-chip-pressed);
+}
+
+.tg-audio-player__chevron {
+  display: grid;
+  transition: transform var(--tg-motion-toggle);
+}
+
+.tg-audio-player__chevron:where([data-open]) {
+  transform: rotate(180deg);
+}
+
+.tg-audio-player__words {
+  margin: 0;
+  padding: var(--tg-audio-player-words-padding);
+  border-radius: var(--tg-audio-player-words-radius);
+  background-color: var(--tg-audio-player-words-fill);
+  color: var(--tg-audio-player-words-text);
+  font: var(--tg-audio-player-words-type);
+  overflow-wrap: break-word;
+  white-space: pre-line;
+  animation:
+    tg-rise var(--tg-motion-open) both,
+    tg-fade var(--tg-motion-fade) both;
+}
+
+.tg-audio-player__words:where([data-closing]) {
+  animation: tg-fade-out var(--tg-motion-fade) both;
+}
+
+@media (forced-colors: active) {
+  .tg-audio-player__chip {
+    border: var(--tg-line-width-control) solid ButtonText;
+  }
+
+  .tg-audio-player__words {
+    border: var(--tg-line-width-control) solid CanvasText;
+  }
+}

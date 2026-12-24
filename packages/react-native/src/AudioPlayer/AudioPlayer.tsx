@@ -1,0 +1,117 @@
+import { useState } from 'react';
+import { StyleSheet, Text, View } from 'react-native';
+import Animated from 'react-native-reanimated';
+import { audioRates, timing, useAudioPlayer, useLoadingDelay, useMessages, usePresence, type AudioPlayerProps as CoreAudioPlayerProps } from '@tofygo/core';
+import { ChevronDownIcon, SpeedIcon } from '@tofygo/icons';
+import type { Tokens } from '@tofygo/tokens/native';
+import { Heading } from '../Heading/Heading.tsx';
+import { Icon } from '../Icon/Icon.tsx';
+import { Surface } from '../Surface/Surface.tsx';
+import { useTofy, useTokens } from '../TofyProvider/context.ts';
+import { useAnnounceChange } from '../internal/announce.ts';
+import { missingAudio } from '../internal/audio.ts';
+import { useRowItem } from '../internal/container.tsx';
+import { InkContext } from '../internal/ink.ts';
+import { animate, fade, fadeOut, rise, transition } from '../internal/motion.ts';
+import type { NativeProps } from '../internal/native-props.ts';
+import { JumpButton, PlayButton } from '../internal/play-button.tsx';
+import { PressBox, type PressBoxProps } from '../internal/press.tsx';
+import { Scrubber } from '../internal/scrubber.tsx';
+import { fromTokens } from '../internal/styles.ts';
+
+export interface AudioPlayerProps extends CoreAudioPlayerProps, NativeProps {}
+
+/** Tek dokunuşta atlanan süre, saniye. */
+const JUMP = 10;
+const enter = fromTokens((t: Tokens) => rise(t.offset.enter));
+
+export function AudioPlayer({ title, source, transcript, speeds = audioRates, onEnd, size = 'md', testID, style, ref }: AudioPlayerProps) {
+  const messages = useMessages().AudioPlayer;
+  const t = useTokens();
+  const token = t.audioPlayer;
+  const rowItem = useRowItem();
+  const { createAudio = missingAudio } = useTofy();
+  const player = useAudioPlayer({ source, createAudio, onPhaseChange: (phase) => phase === 'ended' && onEnd?.() });
+  const { phase, position, duration, rate } = player;
+  const late = !['idle', 'waiting'].includes(useLoadingDelay(phase === 'loading'));
+  const [open, setOpen] = useState(false);
+  const words = usePresence(open, timing.reduced);
+  const sayState = useAnnounceChange(phase === 'error' ? messages.error : late ? messages.loading : '');
+  const sayRate = useAnnounceChange(messages.rate(rate));
+  return (
+    <View ref={ref} testID={testID} role="group" aria-label={title} style={[styles.root, { maxWidth: token.maxWidth[size] }, rowItem, style]}>
+      <Surface tone="paper" paw="top-right" rounded padding={size}>
+        <View style={{ gap: token.gap }}>
+          <Heading level={3} size={size === 'lg' ? 'title' : 'card'}>
+            {title}
+          </Heading>
+          <Scrubber label={messages.position} position={position} duration={duration} describe={messages.time} onSeek={player.seek} />
+          <View style={[styles.controls, { gap: token.gap }]}>
+            <JumpButton seconds={-JUMP} label={messages.backward(JUMP)} disabled={position === 0} onPress={() => player.seek(position - JUMP)} />
+            <PlayButton
+              phase={phase}
+              words={messages}
+              size={size}
+              onPress={() => {
+                sayState();
+                player.toggle();
+              }}
+            />
+            <JumpButton seconds={JUMP} label={messages.forward(JUMP)} disabled={duration === null || position >= duration} onPress={() => player.seek(position + JUMP)} />
+          </View>
+          {phase === 'error' && <Animated.Text style={[token.message, styles.message, { color: t.text.default }, animate([fade, t.motion.fade])]}>{messages.error}</Animated.Text>}
+          <View style={[styles.extras, { gap: token.chip.gap }]}>
+            {speeds.length > 1 && (
+              <Chip
+                aria-label={`${messages.speed}, ${messages.rate(rate)}`}
+                onPress={() => {
+                  sayRate();
+                  player.setRate(speeds[(speeds.indexOf(rate) + 1) % speeds.length] ?? 1);
+                }}
+              >
+                <Icon icon={SpeedIcon} tone="inherit" />
+                <Text style={[token.chip.type, styles.number, { color: token.chip.text }]}>{messages.rate(rate)}</Text>
+              </Chip>
+            )}
+            <Chip aria-expanded={open} onPress={() => setOpen(!open)}>
+              <Text style={[token.chip.type, styles.shrink, { color: token.chip.text }]}>{open ? messages.hideText : messages.showText}</Text>
+              <Animated.View style={[{ transform: [{ rotate: open ? '180deg' : '0deg' }] }, transition(t.motion.toggle, 'transform')]}>
+                <Icon icon={ChevronDownIcon} tone="inherit" />
+              </Animated.View>
+            </Chip>
+          </View>
+          {words.isMounted && (
+            <Animated.View
+              key={words.phase}
+              style={[
+                { padding: token.words.padding, borderRadius: token.words.radius, backgroundColor: token.words.fill },
+                words.phase === 'closing' ? animate([fadeOut, t.motion.fade]) : animate([enter(t), t.motion.open], [fade, t.motion.fade]),
+              ]}
+            >
+              <Text style={[token.words.type, { color: token.words.text }]}>{transcript}</Text>
+            </Animated.View>
+          )}
+        </View>
+      </Surface>
+    </View>
+  );
+}
+
+function Chip({ children, ...press }: Pick<PressBoxProps, 'aria-label' | 'aria-expanded' | 'onPress'> & { children: React.ReactNode }) {
+  const token = useTokens().audioPlayer.chip;
+  return (
+    <PressBox {...press} pressedFill={token.pressed} radius={token.radius} style={[styles.chip, { minHeight: token.height, paddingHorizontal: token.padding, gap: token.gap, backgroundColor: token.fill }]}>
+      <InkContext value={token.text}>{children}</InkContext>
+    </PressBox>
+  );
+}
+
+const styles = StyleSheet.create({
+  root: { width: '100%' },
+  controls: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center' },
+  message: { textAlign: 'center' },
+  extras: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between' },
+  chip: { flexDirection: 'row', alignItems: 'center', maxWidth: '100%' },
+  shrink: { flexShrink: 1 },
+  number: { fontVariant: ['tabular-nums'] },
+});

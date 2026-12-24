@@ -1,0 +1,59 @@
+import type { ComponentDoc } from '../../doc.ts';
+
+export default {
+  summary: 'Hikâye gibi uzun bir sesi çalar ve yazılı hâlini gösterir.',
+  when: ['Çocuk bir hikâye ya da uzun bir metin dinleyecekse.', 'Ses on saniyeden uzunsa ve geri alınması gerekecekse.', 'Ebeveyn bir ders kaydını dinleyecekse.'],
+  whenNot: [
+    { text: 'Tek bir kelime ya da cümle çalınacaksa', use: 'AudioButton' },
+    { text: 'Görüntü de varsa', use: 'VideoPlayer' },
+    { text: 'Yalnızca ne kadar kaldığı gösterilecekse', use: 'ProgressBar' },
+  ],
+  anatomy: {
+    parts: [
+      { name: 'Başlık', selector: '.tg-heading', text: 'Neyin dinlendiği.' },
+      { name: 'Çubuk', selector: '.tg-scrubber__lane', text: 'Sürüklenir ya da dokunulur. Ses parmak kalkınca oraya gider.' },
+      { name: 'Oynat', selector: '.tg-play-button', text: '64 ya da 80 px. Çalarken durdurur, bitince baştan başlatır.' },
+      { name: 'On saniye', selector: '.tg-jump-button', text: 'Sürüklemenin buton karşılığı.' },
+      { name: 'Hız ve metin', selector: '.tg-audio-player__extras', text: 'Hız sırayla değişir. Metin aynı yerde açılır.' },
+    ],
+  },
+  rules: [
+    { id: 'long-only', do: 'Tek kelimede yalnızca dinle butonu.', dont: 'Tek kelime için koca bir çalıcı.', why: 'Bir saniyelik sesin geri alınacak yeri yoktur. Çocuk dört butonun arasında kelimeyi arar.' },
+    { id: 'full-text', do: 'Metin sesin tamamı.', dont: 'Metin yalnızca bir özet.', why: 'Duymayan çocuk hikâyeyi buradan okur. Özet ona hikâyenin yarısını verir.' },
+    { id: 'plain-title', do: 'Başlık hikâyenin adı.', dont: 'Başlık dosyanın adı.', why: 'Çocuk dosya adından ne dinleyeceğini anlamaz.' },
+  ],
+  behavior: [
+    { topic: 'Başlangıç', text: 'Kendiliğinden başlamaz. Ses ilk dokunuşta istenir, önceden indirilmez.' },
+    { topic: 'Süre bilinmeden', text: 'Çubuk ve ileri butonu kapalıdır. Ses gelince açılır.' },
+    { topic: 'Başka bir ses başlayınca', text: 'Hikâye durur, yeri kaybolmaz.' },
+    { topic: 'Ses gelmezse', text: 'Ne olduğu yazar. Oynat butonu yeniden dener, metin yine okunur.' },
+    { topic: 'Genişlik', text: '`md` en çok 480, `lg` en çok 640 px olur. Dar kapta alt butonlar alt satıra iner.' },
+    { topic: 'Native', text: 'Sesi çalan parçayı uygulama `TofyProvider` ile verir. Sürükleme için uygulamanın kökünde Gesture Handler bulunur.' },
+  ],
+  motion: {
+    story: 'Default',
+    moments: [
+      { when: 'Oynat ve durdur', what: 'Yeni ikon küçükten gelip yerine oturur.', tokens: ['motion.check', 'motion.fade'] },
+      { when: 'Çubuğu tutunca', what: 'Topuz biraz büyür, bırakınca döner.', tokens: ['motion.press-out'] },
+      { when: 'Metin açılınca', what: 'Metin alttan gelir, ok döner. Kapanınca yalnızca silinir.', tokens: ['motion.open', 'motion.fade', 'motion.toggle'] },
+    ],
+  },
+  writing: {
+    rules: ['Başlık hikâyenin adıdır, en çok iki satır.', '`transcript` söylenen her şeydir. Konuşan değişince yeni satıra geçilir.'],
+    examples: [
+      { audience: 'child', good: 'The little seal', bad: 'audio_final_2.mp3' },
+      { audience: 'adult', good: 'Lesson recording, Class 4B', bad: 'Click play to start' },
+    ],
+  },
+  accessibility: {
+    keyboard: [
+      { keys: 'Tab', does: 'Çubuk, geri, oynat, ileri, hız ve metin sırasıyla gezer.' },
+      { keys: 'Ok tuşları', does: 'Çubuktayken 5 saniye geri ya da ileri gider.' },
+      { keys: 'Home ve End', does: 'Başa ya da sona gider.' },
+      { keys: 'Enter ya da Boşluk', does: 'Üstünde durulan butona basar.' },
+    ],
+    says: ['The little seal, group', 'Position, slider, 0:12 of 1:45', 'Play, button', 'Back 10 seconds, button', 'Speed, 1×, button', 'Show the words, button, collapsed'],
+    notes: ['Yer her saniye duyurulmaz, okuyucu sesin üstüne konuşmaz.', 'Native\'de çubuk parmakla yukarı ya da aşağı kaydırılınca 5 saniye atlar.'],
+  },
+  related: ['AudioButton', 'VideoPlayer', 'ProgressBar', 'Waveform'],
+} satisfies ComponentDoc;
