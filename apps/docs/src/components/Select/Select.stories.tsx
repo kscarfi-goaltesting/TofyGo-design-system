@@ -1,6 +1,7 @@
 import { controlSizes, type ChoiceOption } from '@tofygo/core';
 import { CityIcon, HomeIcon, MoonIcon } from '@tofygo/icons';
 import { Card, Grid, OverlayPreview, Select, Stack, Text } from '@tofygo/ui';
+import { AdultOnly } from '../../adult-only.tsx';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const cities: ChoiceOption[] = ['Istanbul', 'London', 'Tokyo', 'New York', 'Cairo', 'Lisbon'].map((label) => ({ value: label, label }));
@@ -73,17 +74,20 @@ export const InCard: Story = {
 export const Overview: Story = {
   render: () => (
     <Stack>
-      {controlSizes.map((size) => (
+      {controlSizes.filter((size) => size !== 'xs').map((size) => (
         <Select key={size} size={size} label={`Size ${size}`} options={places} defaultValue="home" />
       ))}
       <Select label="Nothing picked yet" options={cities} placeholder="Pick a city" />
-      <Select label="Optional" optional description="We use it for the map." options={cities} />
+      <Select label="Home city" optional description="We use it for the map." options={cities} placeholder="Pick a city" />
       <Select label="Hidden label" hideLabel options={cities} defaultValue="Cairo" />
       <Select label="Not yet" status="not-yet" message="Pick a city to go on." options={cities} />
       <Select label="Correct" status="correct" message="Your next stop is ready." options={cities} defaultValue="London" />
       <Select label="Read only" readOnly options={cities} defaultValue="London" />
       <Select label="Disabled" disabled options={cities} defaultValue="London" />
       <Select label="Long value" options={[{ value: 'long', label: 'Kahramanmaraş ile Diyarbakır arasındaki bütün duraklar ve öğrencileri' }]} defaultValue="long" />
+      <AdultOnly>
+        <Select size="xs" label="Size xs" options={places} defaultValue="home" />
+      </AdultOnly>
     </Stack>
   ),
 };
