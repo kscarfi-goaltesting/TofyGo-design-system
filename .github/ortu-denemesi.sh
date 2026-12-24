@@ -1,32 +1,33 @@
 #!/usr/bin/env bash
-# GEÇİCİ, son gönderimde silinir. Ana ekran uygulaması bilerek dondurulur, sonra uygulama açılır: sistem "yanıt vermiyor" kutusunu açar.
+# GEÇİCİ, son gönderimde silinir. Ana ekran uygulaması öndeyken dondurulur ve ona dokunulur: sistem "yanıt vermiyor" kutusunu açar.
 home=com.google.android.apps.nexuslauncher
 app=com.tofygo.designsystem
 front() { adb shell dumpsys window displays | grep -m1 -o 'mCurrentFocus=.*'; }
-freeze() {
-  adb logcat -b all -c
-  adb shell am force-stop $app
-  adb shell input keyevent KEYCODE_HOME; sleep 5
-  pid=$(adb shell pidof $home); echo "ana ekran $pid, önde: $(front)"
-  adb shell kill -STOP "$pid"
-}
-# Öndeki pencereyi bu kadar saniye izler, değişince yazar.
-watch() {
-  local last="" now
-  for i in $(seq 1 "$1"); do now=$(front); [ "$now" != "$last" ] && echo "SONUÇ: ${i}. sn önde $now, ana ekran $(adb shell pidof $home)"; last=$now; sleep 1; done
-}
-why() { adb logcat -b all -d | grep -E "am_anr|am_kill|am_crash|ANR in|Showing ANR|anr dialog|Killing [0-9]+:$home" | cut -c1-260 | head -12; }
+why() { adb logcat -b all -d | grep -E "am_anr|ANR in com|Killing [0-9]+:$home" | cut -c1-230 | head -6; }
 reread() { adb shell "cmd uimode night yes && cmd uimode night no"; sleep 5; }
+fresh() { adb shell am force-stop $app; adb shell am force-stop $home; sleep 6; }
+# Dondurur, kutudan uzağa dokunur, 40 saniye boyunca öndeki pencereyi izler.
+freeze() {
+  local last="" now
+  adb logcat -b all -c
+  adb shell input keyevent KEYCODE_HOME; sleep 5
+  pid=$(adb shell pidof $home)
+  adb shell kill -STOP "$pid"
+  adb shell input tap 540 250 > /dev/null 2>&1 &
+  for i in $(seq 1 40); do
+    now=$(front); [ "$now" != "$last" ] && echo "SONUÇ: ${i}. sn önde $now, ana ekran $(adb shell pidof $home) (donan $pid)"; last=$now
+    grep -q "Not Responding" <<< "$now" && break
+    sleep 1
+  done
+  why
+}
 
 adb root; sleep 3; adb wait-for-device
 adb install "$RUNNER_TEMP/app-release.apk"
-adb shell settings get global hide_error_dialogs
-echo "=== 1. Kutular açık, yalnız uygulama açılır."
-adb shell settings put global hide_error_dialogs 0; reread; freeze
-adb shell am start -a android.intent.action.VIEW -d "'tofygo://story?id=button--primary'" $app; watch 45; why
-echo "=== 2. Kutular açık, tur koşar. Tur kutuyu görüp kapatmalı, görüntüler temiz olmalı."
-adb shell am force-stop $home; sleep 5; freeze
-node apps/mobile/tour/run.ts --platform android --filter --default --part 1/5 --out ortu --tree; echo "SONUÇ: tur $?"; why
+echo "=== 1. Ayar yazıldı, telefon daha okumadı: kutu açılıyor mu?"
+adb shell settings put global hide_error_dialogs 1; freeze
+echo "=== 2. Kutu açıkken tur koşar: kutuyu görüp kapatmalı, görüntüler temiz olmalı."
+node apps/mobile/tour/run.ts --platform android --filter=--default --part 1/8 --out ortu --tree; echo "SONUÇ: tur $?"
 node -e "
 import('./apps/mobile/tour/picture.ts').then(({ decode }) => {
   const { readFileSync, readdirSync } = require('node:fs');
@@ -36,10 +37,9 @@ import('./apps/mobile/tour/picture.ts').then(({ decode }) => {
     console.log('SONUÇ:', name, 'kenar', at(5, 640), 'orta', at(270, 640));
   }
 })"
-echo "=== 3. Ayar yazıldı, telefon daha okumadı."
-adb shell settings put global hide_error_dialogs 1; adb shell am force-stop $home; sleep 5; freeze
-adb shell am start -a android.intent.action.VIEW -d "'tofygo://story?id=button--primary'" $app; watch 45; why
-echo "=== 4. Gece kipi açılıp kapandı, telefon ayarı okudu."
-adb shell am force-stop $home; sleep 5; reread; freeze
-adb shell am start -a android.intent.action.VIEW -d "'tofygo://story?id=button--primary'" $app; watch 45; why
+echo "=== 3. Kutu açıkken ayar okunur: kutu kendiliğinden gidiyor mu, komut kapatıyor mu?"
+fresh; freeze; reread; echo "SONUÇ: ayar okundu, önde $(front)"
+adb shell "dumpsys window displays | grep -o 'Not Responding: [a-z.]*' | cut -d ' ' -f 3 | sort -u | xargs -r -n 1 am force-stop"; sleep 3; echo "SONUÇ: komuttan sonra önde $(front)"
+echo "=== 4. Ayar okunmuşken: kutu hiç açılmamalı."
+fresh; freeze
 exit 0
