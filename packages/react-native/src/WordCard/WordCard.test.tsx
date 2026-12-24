@@ -1,0 +1,57 @@
+import { act, userEvent } from '@testing-library/react-native';
+import type { AudioAdapterEvent, CreateAudio } from '@tofygo/core';
+import { render } from '../../test/render.tsx';
+import { WordCard } from './WordCard.tsx';
+
+const user = userEvent.setup();
+
+const fakeAudio = () => {
+  const play = jest.fn();
+  let emit: (event: AudioAdapterEvent) => void = () => {};
+  const createAudio: CreateAudio = (_source, send) => {
+    emit = send;
+    return { play, pause: jest.fn(), seek: jest.fn(), setRate: jest.fn(), dispose: jest.fn() };
+  };
+  return { createAudio, play, emit: (event: AudioAdapterEvent) => act(() => emit(event)) };
+};
+
+describe('WordCard', () => {
+  it('basılmayan kart buton değildir', async () => {
+    const { getByLabelText, queryByRole } = await render(<WordCard text="umbrella" word="umbrella" />);
+    expect(getByLabelText('umbrella')).toBeTruthy();
+    expect(queryByRole('button')).toBeNull();
+  });
+
+  it('kartın tamamına basılır', async () => {
+    const onPress = jest.fn();
+    const { getByRole, onSound } = await render(<WordCard text="key" word="key" onPress={onPress} />);
+    await user.press(getByRole('button', { name: 'key' }));
+    expect(onPress).toHaveBeenCalledTimes(1);
+    expect(onSound).toHaveBeenCalledWith('select');
+  });
+
+  it('durum yazıyla görünür ve adın içinde okunur', async () => {
+    const { getByRole, getByText, update } = await render(<WordCard text="key" word="key" status="selected" onPress={() => {}} />);
+    expect(getByRole('button', { name: 'key, Picked' })).toBeTruthy();
+    await update(<WordCard text="key" word="key" status="not-yet" onPress={() => {}} />);
+    expect(getByRole('button', { name: 'key, Not yet' })).toBeTruthy();
+    expect(getByText('Not yet', { includeHiddenElements: true })).toBeTruthy();
+  });
+
+  it('dinlemek kartı seçmez', async () => {
+    const onPress = jest.fn();
+    const audio = fakeAudio();
+    const { getByRole } = await render(<WordCard text="hat" word="hat" audio="hat.mp3" onPress={onPress} />, { createAudio: audio.createAudio });
+    await user.press(getByRole('button', { name: 'Listen: hat' }));
+    expect(audio.play).toHaveBeenCalledTimes(1);
+    expect(onPress).not.toHaveBeenCalled();
+  });
+
+  it('ses gelmezse ne yapılacağını söyler', async () => {
+    const audio = fakeAudio();
+    const { getByRole, getByText } = await render(<WordCard text="hat" word="hat" audio="hat.mp3" />, { createAudio: audio.createAudio });
+    await user.press(getByRole('button', { name: 'Listen: hat' }));
+    await audio.emit({ type: 'error' });
+    expect(getByText('No sound right now. Try again.')).toBeTruthy();
+  });
+});
