@@ -5,6 +5,8 @@ on:
     - cron: '17 3 * * 1'
   push:
     branches: [native-kanit]
+    # GEÇİCİ: deneme dosyaları cihaz çalışmasını baştan başlatmasın.
+    paths-ignore: ['.github/ortu-denemesi.sh', '.github/workflows/**']
   workflow_dispatch:
     inputs:
       filter:
