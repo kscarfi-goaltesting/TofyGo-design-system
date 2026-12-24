@@ -2,6 +2,48 @@
 
 Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
+## Sistemi hiç görmemiş geliştirici (24 Aralık)
+
+Kitaptan başka bir şey okumayan bir geliştirici yerine geçen ajan, web'de ve telefonda birer soru ekranı kurdu. Ekranlar çalıştı, ama yolda yanlış ve eksik yerler buldu. Bu ajan bir insan değildir; insanla deneme yapılmadı.
+
+### Ses ve ipucu
+
+**Dinle butonu gerçek sesle susuyordu.** Ekran kendi sesini `useAudio` ile çalınca dinle butonu "başka bir ses başladı" sanıp onu durduruyordu. Belgedeki örnek sessiz bir çalıcı kullandığı için kimse duymadı. Artık başlık ile çubuk aynı sesi paylaşır. Kural: sessiz örnek sesi kanıtlamaz, testte gerçek bir ses kapısı durur.
+
+**"Show a hint" ipucunu kapatıyordu.** Çubuk ipucunu önerince ekrandaki ipucu gizleniyor, basınca iki ayrı "Show a hint" görünüyordu. Artık çubuk kapanır, ipucu şıkların altında açık gelir. Kural: bir butonun sözü, basınca olan şeyle karşılaştırılır.
+
+**Olmayan ipucu öneriliyordu.** "Cevap" ekranı ikinci yanlışta ipucu vaat ediyor, hiçbir şey açmıyordu. Sesi olmayan soruda da çubuk "Listen" diyordu.
+
+**Şıklar geniş ekranda zıplıyordu.** İçerik ortalandığı için ipucu gelince şıklar 65 px yukarı kayıyordu. Çocuk basacağı yeri arıyordu. Artık kıpırdamaz; akış dört ekran boyunda baştan sona yürütülüp yerleri ölçüldü. Yan tutulan telefonda ise ekran ipucuna iner.
+
+### Kitap
+
+**Telefon sekmesindeki dosya yolu telefonda çalışmıyordu.** Web'in `/audio/…` adresi olduğu gibi duruyordu. Artık `require` yazar. Aynı kural Storybook'ta, kitapta, yapay zekâ sunucusunda ve kurulum denemesinde tek işlevden gelir.
+
+**Kurulum sayfası telefonu unutmuştu.** Expo projesinin açık temaya kilitli geldiği, mikrofon izninin kendiliğinden eklendiği ve sürüm aralıkları yazmıyordu. Tablodaki aralık artık paketin kendi dosyasından dolar.
+
+**"Yalnızca kullandığınız ikon girer" telefonda doğru değildi.** Kütüphane ikonları kökten alıyordu, Metro da 225 ikonun hepsini koyuyordu. Derleme artık her ikonu kendi dosyasından alır. Küçük bir uygulama 139 KB hafifledi.
+
+**Kancaların sayfası yoktu.** Dışa açık 29 kancanın çoğu kitapta hiç geçmiyordu. Artık her kancanın sayfada durduğunu bir test denetler.
+
+### Android görüntüleri
+
+**Açıklamalı liste satırı ekran boyu uzamıştı.** Öğlen yaptığım bir düzeltme web'de ve testlerde doğruydu, Android'de değildi. `width: 0` ile `minWidth: '100%'` yan yana gelince yazının boyu sıfır enle ölçülüyor. Tur "hata yok" dediği için görüntülere geç baktım; o arada paketler bu hatayla yenilendi. Kural: telefon turu bitince görüntüler önizlemeyle boy boy karşılaştırılır.
+
+**Şehrin adı bölünüyordu.** Dar Android'de %200 yazıda "Istanb/ul" oldu. Ad artık sığana kadar küçülür.
+
+**Kısa ses gözden kaçıyordu.** Telefondaki ses denemesi "çalıyor" yazısını arıyordu; üç saniyelik ses o ana kadar bitiyordu. Artık biten sesler sayılır.
+
+### Denetim
+
+**İç içe tema yalnızca Chromium'da deneniyordu.** 0003 üç tarayıcı sözü vermişti. Deneme artık Firefox'ta ve Safari'nin motorunda da koşar.
+
+**Denetçi yuvarlamaya takıldı.** Safari'nin motoru 8 px'lik aralığı 7 ölçüyordu. Bir piksel pay verildi.
+
+**Kitabın araması çok sözü bilmiyordu.** "Sekme", "düğme", "font", "ses çıkmıyor" yazan hiçbir şey bulamıyordu. Bileşenlerin Türkçe adı, sık sorulan sorular ve geliştiricinin yazacağı sözler artık aramada; testte de duruyor.
+
+**Varsayılanı yazılınca başka davranan iki prop vardı.** `status="default"` "henüz değil" ikonu gösteriyordu, `maxColumns={Infinity}` ızgarayı bozuyordu. Bütün varsayılanlar bir kez açıkça yazılıp görüntüsü karşılaştırıldı.
+
 ## İkinci bağımsız denetim (24 Aralık)
 
 Dört yeni denetçi 71 bulgu yazdı: native 16, ortak mantık 15, token ve üreticiler 12, belge ve kitap 28.

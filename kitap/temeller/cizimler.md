@@ -2,6 +2,10 @@
 description: "Şehirler, kelimeler ve komşular. Hepsi aynı elden."
 icon: image
 tone: coral
+keywords:
+  - "illustration"
+  - "damga"
+  - "svg"
 ---
 
 # Çizimler
@@ -37,6 +41,18 @@ Her şehrin bir sahnesi, bir damgası ve patiden görünen bir kesiti var.
 <img src="../.gitbook/assets/cizim/word/bread.svg" alt="bread" data-size="line">
 <img src="../.gitbook/assets/cizim/word/hat.svg" alt="hat" data-size="line">
 <img src="../.gitbook/assets/cizim/word/clock.svg" alt="clock" data-size="line">
+<img src="../.gitbook/assets/cizim/word/backpack.svg" alt="backpack" data-size="line">
+<img src="../.gitbook/assets/cizim/word/ball.svg" alt="ball" data-size="line">
+<img src="../.gitbook/assets/cizim/word/bench.svg" alt="bench" data-size="line">
+<img src="../.gitbook/assets/cizim/word/bicycle.svg" alt="bicycle" data-size="line">
+<img src="../.gitbook/assets/cizim/word/boots.svg" alt="boots" data-size="line">
+<img src="../.gitbook/assets/cizim/word/bottle.svg" alt="bottle" data-size="line">
+<img src="../.gitbook/assets/cizim/word/cheese.svg" alt="cheese" data-size="line">
+<img src="../.gitbook/assets/cizim/word/flower.svg" alt="flower" data-size="line">
+<img src="../.gitbook/assets/cizim/word/ice-cream.svg" alt="ice cream" data-size="line">
+<img src="../.gitbook/assets/cizim/word/lamp.svg" alt="lamp" data-size="line">
+<img src="../.gitbook/assets/cizim/word/letter.svg" alt="letter" data-size="line">
+<img src="../.gitbook/assets/cizim/word/orange.svg" alt="orange" data-size="line">
 
 ## Komşular
 

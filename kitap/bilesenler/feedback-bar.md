@@ -34,7 +34,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 5 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/feedback-bar--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+[Storybook'ta 7 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/feedback-bar--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
 ## Ne zaman kullanılır
 
@@ -146,7 +146,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 1. **Tofy.** Cevaptan önce görünmez. Başı çubuğun üst kenarından taşar, böylece büyür ama çubuğu büyütmez.
 2. **Sonuç.** Bir ikon ve bir cümle. Zemin beyaz kalır, renk ikondadır.
-3. **Açıklama.** İsteğe bağlı. İpucu burada yazar.
+3. **Açıklama.** İsteğe bağlı. Kısa ipucu burada yazar.
 4. **Ana buton.** İlk andan çalışır. Odak kendiliğinden buraya gelir.
 
 {% endcolumn %}
@@ -162,6 +162,8 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Yatay telefon** | Ekran 600 pikselden alçaksa çubuk tek satıra iner ve incelir. Basılan şık çubuğun üstünde görünür kalır. |
 | **Örtmemek** | Web’de çubuk kayan kaba kendi boyu kadar pay bırakır. Native’de içerik kısalır, `SafeAreaScreen` basılan yeri görünür tutar. |
 | **Büyük yazı** | Web’de çubuk ekranın yarısını geçerse yapışmaz, sayfanın sonunda durur ve ekran ona kayar. |
+| **İpucu** | İki yol var. İpucu tek cümleyse `message` ile çubukta yazar, buton "Try again" olur. `message` verilmezse buton "Show a hint" der ve ekran HintButton’ı açar. |
+| **Sesi olmayan soru** | `hasAudio={false}` verilir. Çubuk "Not yet. Look once more." yazar, buton "Try again" olur. |
 | **Aynı sonuç** | Art arda iki "henüz değil" gelirse `playKey` değiştirilir. Çubuk ve ses baştan başlar. |
 | **Kapanınca** | Aşağı iner. Odak, geldiği şıkka döner. |
 | **Uzun metin** | Söz alt satıra iner ve çubuk uzar. İçerik onun kadar yukarı çıkar. |
@@ -333,8 +335,9 @@ export default function Example() {
 | `kind` (zorunlu) | `'correct' \| 'not-yet' \| 'hint' \| 'revealed'` |  | Hangi sonuç. `null` ise çubuk kapalıdır. |
 | `onAction` (zorunlu) | `() => void` |  | Buton ilk andan çalışır, hareketin bitmesi beklenmez. |
 | `title` | `string` |  | Verilmezse duruma göre gelir: "Yes!", "Not yet. Listen once more." |
-| `message` | `string` |  | İpucu ya da kısa açıklama. En fazla sekiz kelime. |
-| `actionLabel` | `string` |  | Butonun yazısı. Verilmezse duruma göre "Next" ya da "Listen". |
+| `message` | `string` |  | İpucu ya da kısa açıklama. En fazla sekiz kelime. İpucu `HintButton` içinde açılacaksa verilmez. |
+| `actionLabel` | `string` |  | Butonun yazısı. Verilmezse duruma göre "Next", "Listen", "Show a hint" ya da "Try again". |
+| `hasAudio` | `boolean` | `true` | Sorunun sesi var mı? `false` ise "Not yet. Look once more." yazar ve buton "Try again" olur. |
 | `playKey` | `string \| number` |  | Aynı sonuç arka arkaya gelirse değişir: `flow.attempts`. Çubuk ve ses baştan başlar. |
 | `tofy` | `boolean` | `true` | Tofy görünmesin istenirse `false`. |
 

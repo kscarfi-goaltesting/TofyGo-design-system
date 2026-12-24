@@ -162,7 +162,9 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 | Durum | Ne olur |
 | --- | --- |
-| **Ne zaman görünür** | Uygulama karar verir: ikinci denemeden sonra ekrana koyar. Bileşen deneme saymaz. |
+| **Ne zaman görünür** | İkinci denemeden sonra. `flow.isHintReady` bunu söyler, bileşen deneme saymaz. |
+| **Çubukla birlikte** | Çubuktaki "Show a hint" çubuğu kapatır, ipucu `defaultOpen` ile açık gelir. Çocuk denerken ekranda durur. |
+| **Alçak ekran** | İpucu ekranın altında kalırsa ekran ona iner. |
 | **Kapatma** | Aynı butonla kapanır, yazısı "Hide the hint" olur. Yeniden açmanın sınırı yoktur. |
 | **Boylar** | `md` şıkların altında, `lg` tablette. Söz de aynı boya geçer. |
 | **Dar kap** | Tofy küçülmez, söz alt satıra iner. |
@@ -290,7 +292,7 @@ const t = useTokens(); // bileşenin içinde
 | --- | --- |
 | <kbd>Enter ya da Boşluk</kbd> | İpucunu açar ya da kapatır. Odak butonda kalır. |
 
-- Açılınca ipucu kendiliğinden bir kez okunur.
+- Bir basışla açılınca ipucu kendiliğinden bir kez okunur.
 - Tofy süstür, okunmaz.
 
 ## Kod
@@ -303,7 +305,7 @@ Olduğu gibi çalışır. Her derlemede denenir.
 
 {% code title="HintButtonExample.tsx" %}
 ```tsx
-import { AnswerGroup, HintButton, QuestionHeader, Stack, useAnswerFlow } from '@tofygo/react';
+import { AnswerGroup, FeedbackBar, HintButton, QuestionHeader, Stack, useAnswerFlow } from '@tofygo/react';
 
 export default function Example() {
   const flow = useAnswerFlow({ answer: 'rainy' });
@@ -319,8 +321,9 @@ export default function Example() {
           { value: 'snowy', label: 'It is snowy' },
         ]}
       />
-      {/* İpucu ikinci denemeden sonra gelir. */}
-      {flow.attempts >= 2 && <HintButton hint="Look at the sky in the picture." />}
+      {/* İkinci denemeden sonra çubuk "Show a hint" der. Basınca çubuk kapanır, yerine ipucu gelir. */}
+      {flow.isHintReady && !flow.feedback && <HintButton hint="Look at the sky in the picture." defaultOpen />}
+      <FeedbackBar kind={flow.feedback} playKey={flow.attempts} hasAudio={false} onAction={flow.proceed} />
     </Stack>
   );
 }
@@ -333,7 +336,7 @@ export default function Example() {
 
 {% code title="HintButtonExample.tsx" %}
 ```tsx
-import { AnswerGroup, HintButton, QuestionHeader, Stack, useAnswerFlow } from '@tofygo/react-native';
+import { AnswerGroup, FeedbackBar, HintButton, QuestionHeader, Stack, useAnswerFlow } from '@tofygo/react-native';
 
 export default function Example() {
   const flow = useAnswerFlow({ answer: 'rainy' });
@@ -349,8 +352,9 @@ export default function Example() {
           { value: 'snowy', label: 'It is snowy' },
         ]}
       />
-      {/* İpucu ikinci denemeden sonra gelir. */}
-      {flow.attempts >= 2 && <HintButton hint="Look at the sky in the picture." />}
+      {/* İkinci denemeden sonra çubuk "Show a hint" der. Basınca çubuk kapanır, yerine ipucu gelir. */}
+      {flow.isHintReady && !flow.feedback && <HintButton hint="Look at the sky in the picture." defaultOpen />}
+      <FeedbackBar kind={flow.feedback} playKey={flow.attempts} hasAudio={false} onAction={flow.proceed} />
     </Stack>
   );
 }

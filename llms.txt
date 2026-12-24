@@ -183,6 +183,7 @@ Rules to know before writing anything:
 - [Başlarken](https://kscarfi-goaltesting.github.io/TofyGo-design-system/baslangic/README.md): Rolünüze göre nereden başlayacağınız.
 - [Kurulum](https://kscarfi-goaltesting.github.io/TofyGo-design-system/baslangic/kurulum.md): React ve React Native için paketleri ekleme ve ilk ayar.
 - [30 dakikada soru ekranı](https://kscarfi-goaltesting.github.io/TofyGo-design-system/baslangic/ilk-ekran.md): Çalışan bir soru ekranını adım adım kurun. İki platformda da aynı kod.
+- [Kancalar](https://kscarfi-goaltesting.github.io/TofyGo-design-system/baslangic/kancalar.md): Ekranı yürüten işlevler: cevap akışı, ses, ekran genişliği, hazır sözler, oyunlar.
 - [Ses, video ve mikrofon](https://kscarfi-goaltesting.github.io/TofyGo-design-system/baslangic/ses-ve-video.md): Kelime, video ve mikrofon telefonda nasıl bağlanır. Web’de bir şey yapmanız gerekmez.
 - [Sık sorulanlar](https://kscarfi-goaltesting.github.io/TofyGo-design-system/baslangic/sik-sorulanlar.md): Kısa cevaplar ve gidilecek sayfa.
 

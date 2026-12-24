@@ -11,7 +11,47 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Hazır metinler
 
-Bileşenler 325 sözü hazır taşır. Sayı ve şehir adı geçen satırlarda örnek değer vardır. Birini değiştirmek için `TofyProvider` bileşenine `messages` verin.
+Bileşenler 327 sözü hazır taşır. Sayı ve şehir adı geçen satırlarda örnek değer vardır. Birini değiştirmek için `TofyProvider` bileşenine `messages` verin.
+
+## Kendi butonunuzda
+
+Ortak sözler uygulamanın kendi parçalarında da kullanılır. Sağlayıcının dili değişince söz de değişir.
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="CloseButton.tsx" %}
+```tsx
+import { CloseIcon } from '@tofygo/icons';
+import { commonTexts, IconButton, useMessages } from '@tofygo/react';
+
+export function CloseButton({ onClose }: { onClose: () => void }) {
+  const { close } = useMessages(commonTexts);
+  return <IconButton icon={CloseIcon} label={close} onPress={onClose} />;
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="CloseButton.tsx" %}
+```tsx
+import { CloseIcon } from '@tofygo/icons';
+import { commonTexts, IconButton, useMessages } from '@tofygo/react-native';
+
+export function CloseButton({ onClose }: { onClose: () => void }) {
+  const { close } = useMessages(commonTexts);
+  return <IconButton icon={CloseIcon} label={close} onPress={onClose} />;
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Ortak sözler
 
@@ -426,12 +466,14 @@ Bileşenler 325 sözü hazır taşır. Sayı ve şehir adı geçen satırlarda �
 | --- | --- | --- |
 | `correct` | Yes! That’s the one. | Evet! İşte bu. |
 | `not-yet` | Not yet. Listen once more. | Henüz değil. Bir daha dinle. |
+| `not-yet-silent` | Not yet. Look once more. | Henüz değil. Bir daha bak. |
 | `hint` | Let’s look at it together. | Gel, birlikte bakalım. |
 | `revealed` | This is the one. | Cevap bu. |
 | `correct-action` | Next | Sonraki |
 | `not-yet-action` | Listen | Dinle |
 | `hint-action` | Show a hint | İpucu göster |
 | `revealed-action` | Next | Sonraki |
+| `again-action` | Try again | Yeniden dene |
 
 ## HintButton
 

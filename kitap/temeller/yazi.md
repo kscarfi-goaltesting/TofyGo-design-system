@@ -2,6 +2,12 @@
 description: "Başlık gülümser, metin okunur."
 icon: font
 tone: paper
+keywords:
+  - "font"
+  - "yazı tipi"
+  - "typography"
+  - "baloo"
+  - "atkinson"
 ---
 
 # Yazı

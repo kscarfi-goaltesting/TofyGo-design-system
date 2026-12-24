@@ -2,6 +2,10 @@
 description: "Kısa, sıcak, dürüst. Sekiz yaşındaki çocuk da anlar."
 icon: comment
 tone: passport
+keywords:
+  - "çeviri"
+  - "locale"
+  - "i18n"
 ---
 
 # Dil

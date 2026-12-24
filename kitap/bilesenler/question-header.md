@@ -178,7 +178,9 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 | Durum | Ne olur |
 | --- | --- |
-| **Ses** | `audio` verilirse bileşen kendisi çalar. Sesi uygulama çalıyorsa `onListen` ve `playing` verilir. |
+| **Ses** | `audio` dosyanın yeridir, bileşen kendisi çalar. Telefonda `require` de olur. |
+| **Çubukla aynı ses** | Çubuktaki "Listen" aynı sesi çalacaksa `audio` yerine `useAudio` sonucu verilir. İki buton tek sesi paylaşır. |
+| **Kendi çalıcınız** | Sesi başka bir çalıcı çalıyorsa `onListen` ve `playing` verilir. |
 | **Uzun soru** | Cümle alt satıra iner, buton ortada kalır. Satırlar dengeli bölünür. |
 | **Sorunun sırası** | `position` ekranda görünmez, okuyucu sorudan önce söyler. Görünen sıra LessonProgress içindedir. |
 | **Yeniden dinleme** | Çalarken basınca cümle baştan başlar. Sınırı ve sayacı yoktur. |
@@ -259,7 +261,7 @@ import { AnswerGroup, QuestionHeader, Stack } from '@tofygo/react-native';
 export default function Example({ onResult }: { onResult?: (isCorrect: boolean) => void }) {
   return (
     <Stack gap="md" align="stretch">
-      <QuestionHeader audio="/audio/where-is-the-cat.mp3" position="Question 3 of 10">
+      <QuestionHeader audio={require('./audio/where-is-the-cat.mp3')} position="Question 3 of 10">
         Where is the cat?
       </QuestionHeader>
       <AnswerGroup
@@ -286,10 +288,24 @@ export default function Example({ onResult }: { onResult?: (isCorrect: boolean) 
 | Prop | Tip | Varsayılan | Ne yapar |
 | --- | --- | --- | --- |
 | `children` (zorunlu) | `string` |  | En fazla sekiz kelime: "Which one is a cat?" |
-| `audio` | `AudioSource` |  | Sorunun sesi. Verilirse dinle butonu çıkar. |
-| `onListen` | `() => void` |  | Sesi uygulama çalıyorsa: butona basılınca. |
+| `audio` | `AudioSource \| SharedAudio` |  | Sorunun sesi: dosyanın yeri ya da `useAudio`'nun verdiği ses. Verilirse dinle butonu çıkar. |
+| `onListen` | `() => void` |  | Butona basılınca. Sesi uygulama kendi çalıcısıyla çalıyorsa `playing` ile birlikte verilir. |
 | `playing` | `boolean` |  | Uygulama sesi çalarken `true`. |
 | `position` | `string` |  | Görevdeki yeri: "Question 3 of 10". Ekran okuyucu başta söyler. |
+
+### SharedAudio
+
+`useAudio`'nun verdiği ses. Ekranın kendisi çalar: soru ile çubuktaki "Listen" aynı sesi paylaşır.
+
+| Prop | Tip | Varsayılan | Ne yapar |
+| --- | --- | --- | --- |
+| `playing` (zorunlu) | `boolean` |  | Şu an çalıyor. |
+| `loading` (zorunlu) | `boolean` |  | Ses geliyor. |
+| `failed` (zorunlu) | `boolean` |  | Ses gelmedi. |
+| `play` (zorunlu) | `() => void` |  | Kaldığı yerden çalar. Bitmişse baştan başlar. |
+| `pause` (zorunlu) | `() => void` |  | Durur, yerini unutmaz. |
+| `toggle` (zorunlu) | `() => void` |  | Çalıyorsa durur, duruyorsa çalar. |
+| `replay` (zorunlu) | `() => void` |  | Baştan çalar. |
 
 <details>
 

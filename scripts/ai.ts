@@ -68,7 +68,7 @@ async function readComponents(): Promise<ComponentInfo[]> {
 
 /** İki kütüphanenin de dışa açtığı kancalar. Açıklaması `core` içindeki yorumun ilk cümlesidir. */
 function readHooks(): HookInfo[] {
-  const source = readdirSync(`${root}packages/core/src/logic`).map((file) => read(`packages/core/src/logic/${file}`)).join('\n');
+  const source = [...readdirSync(`${root}packages/core/src/logic`).map((file) => `logic/${file}`), 'messages/provider.tsx'].map((file) => read(`packages/core/src/${file}`)).join('\n');
   const names = (path: string) => [...read(path).matchAll(/export \{([^}]*)\} from '@tofygo\/core'/g)].flatMap(([, list]) => list!.split(',').map((name) => name.trim()));
   const native = new Set(names('packages/react-native/src/index.ts'));
   return names('packages/react/src/index.ts')

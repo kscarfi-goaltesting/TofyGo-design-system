@@ -2,6 +2,8 @@
 description: "Çocuğa ne demeyiz, yerine ne deriz."
 icon: ban
 tone: coral
+keywords:
+  - "kelime"
 ---
 
 # Yasak sözler

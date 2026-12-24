@@ -1,12 +1,12 @@
 // Verinin okunur hâli: MCP yanıtları ve llms-full.txt aynı işlevleri kullanır.
-import { packages, platformNames, type ComponentInfo, type IconInfo, type MotionInfo, type Platform, type PropInfo, type RecipeInfo, type ScreenInfo, type TokenInfo, type TypeInfo } from './data.ts';
+import { platformNames, type ComponentInfo, type IconInfo, type MotionInfo, type Platform, type PropInfo, type RecipeInfo, type ScreenInfo, type TokenInfo, type TypeInfo } from './data.ts';
+import { platformCode } from './platform-code.ts';
 
 const cell = (text: string) => text.replaceAll('|', '\\|');
 export const table = (head: string[], rows: string[][]) => [head, head.map(() => '---'), ...rows.map((row) => row.map(cell))].map((row) => `| ${row.join(' | ')} |`).join('\n');
 const list = (items: string[]) => items.map((item) => `- ${item}`).join('\n');
 const code = (language: string, text: string) => `\`\`\`${language}\n${text.trim()}\n\`\`\``;
 const join = (parts: (string | false | undefined)[]) => parts.filter(Boolean).join('\n\n');
-export const forPlatform = (text: string, platform: Platform) => text.replaceAll("'@tofygo/ui'", `'${packages[platform]}'`);
 
 /** Native'deki yolu: `space.2xl` → `t.space['2xl']`. */
 export const nativePath = ({ js }: { js: string }) => `t.${js}`.replace(/\.(\d\w*)/g, (_, key: string) => (/^\d+$/.test(key) ? `[${key}]` : `['${key}']`));
@@ -42,7 +42,7 @@ const body: Record<Section, (component: ComponentInfo, platform: Platform | unde
   accessibility: ({ accessibility: { keyboard, says, notes = [] } }) => join(['## Accessibility', list([...says.map((text) => `Screen reader says: "${text}"`), ...keyboard.map(({ keys, does }) => `${keys}: ${does}`), ...notes])]),
   example: ({ example, platforms }, platform) => {
     const shown = platforms.filter((each) => !platform || each === platform);
-    return join(['## Example', ...shown.flatMap((each) => [shown.length > 1 && `${platformNames[each]}:`, code('tsx', forPlatform(example, each))])]);
+    return join(['## Example', ...shown.flatMap((each) => [shown.length > 1 && `${platformNames[each]}:`, code('tsx', platformCode(example, each))])]);
   },
   tokens: ({ tokens: used }, _platform, tokens) => used.length > 0 && join(['## Tokens it reads', list(used.map((id) => tokens.find((token) => token.id === id)!).map((token) => `${token.id}: ${valueText(token)}`))]),
 };
@@ -69,4 +69,4 @@ export const motionLine = ({ name, duration, loop, sound, alt, use, avoid }: Mot
 export const recipePage = ({ id, title, text, files }: RecipeInfo, platform?: Platform) =>
   join([`# ${id}: ${title}`, text, ...Object.entries(files).filter(([file]) => !platform || file.startsWith(platform)).flatMap(([file, source]) => [`${file}:`, code(file.endsWith('.css') ? 'css' : 'tsx', source)])]);
 export const screenPage = ({ name, summary, why, components, code: source }: ScreenInfo, platform: Platform = 'web') =>
-  join([`# ${name}`, summary, `Uses: ${components.join(', ')}.`, list(why.map(({ topic, text }) => `${topic}: ${text}`)), code('tsx', forPlatform(source, platform))]);
+  join([`# ${name}`, summary, `Uses: ${components.join(', ')}.`, list(why.map(({ topic, text }) => `${topic}: ${text}`)), code('tsx', platformCode(source, platform))]);

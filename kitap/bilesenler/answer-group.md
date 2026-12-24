@@ -168,6 +168,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Dil** | `lang` sorunun ve şıkların dilidir, varsayılanı `en`. Klavye ipucu arayüzün dilinde kalır. |
 | **Sonuç sunucudaysa** | `answer` verilmez. Şık "Checking…" der, sonuç gelince `flow.resolve` çağrılır. |
 | **Birlikte çalışma** | `useAnswerFlow` sonucunu hem buna hem FeedbackBar’a ver. İkisi aynı anda, doğru sırayla oynar. |
+| **İpucu** | Sırası gelince `flow.isHintReady` olur, ekran HintButton’ı şıkların altına koyar. |
 | **Acele yok** | Süre, can ve sayaç yoktur. Çocuk istediği kadar bekler. |
 | **Dar kap** | Şıklar alt alta durur ve kabı doldurur. Çizimli şıklar ikişer iner. |
 | **Uzun metin** | Uzun şık kendi kutusunu uzatır, öbürleri yerinde kalır. |
@@ -268,7 +269,7 @@ export default function Example() {
         <Text size="question">Which one says “meow”?</Text>
         <AnswerGroup label="Which one says meow?" options={options} flow={flow} />
       </Stack>
-      <FeedbackBar kind={flow.feedback} playKey={flow.attempts} message={flow.feedback === 'hint' ? 'It has soft paws.' : undefined} onAction={flow.proceed} />
+      <FeedbackBar kind={flow.feedback} playKey={flow.attempts} hasAudio={false} message={flow.feedback === 'hint' ? 'It has soft paws.' : undefined} onAction={flow.proceed} />
     </Stack>
   );
 }
@@ -297,7 +298,7 @@ export default function Example() {
         <Text size="question">Which one says “meow”?</Text>
         <AnswerGroup label="Which one says meow?" options={options} flow={flow} />
       </Stack>
-      <FeedbackBar kind={flow.feedback} playKey={flow.attempts} message={flow.feedback === 'hint' ? 'It has soft paws.' : undefined} onAction={flow.proceed} />
+      <FeedbackBar kind={flow.feedback} playKey={flow.attempts} hasAudio={false} message={flow.feedback === 'hint' ? 'It has soft paws.' : undefined} onAction={flow.proceed} />
     </Stack>
   );
 }
@@ -331,8 +332,9 @@ Sorunun durumu ve yapılabilecekler.
 
 | Prop | Tip | Varsayılan | Ne yapar |
 | --- | --- | --- | --- |
-| `feedback` (zorunlu) | `'correct' \| 'not-yet' \| 'hint' \| 'revealed'` |  |  |
-| `isFinished` (zorunlu) | `boolean` |  |  |
+| `feedback` (zorunlu) | `'correct' \| 'not-yet' \| 'hint' \| 'revealed'` |  | Çubuğun hâli. Çubuk kapalıysa `null`. |
+| `isFinished` (zorunlu) | `boolean` |  | Doğru bulundu ya da cevap gösterildi. |
+| `isHintReady` (zorunlu) | `boolean` |  | İpucunun sırası geldi ve soru sürüyor: `HintButton` şimdi ekrana gelir. |
 | `option` (zorunlu) | `{ status: AnswerFlowOptionStatus; isOpen: boolean }` |  |  |
 | `choose` (zorunlu) | `void` |  |  |
 | `resolve` (zorunlu) | `void` |  | Sunucudan gelen sonuç. |

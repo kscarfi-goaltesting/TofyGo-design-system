@@ -2,6 +2,10 @@
 description: "Bir ekranda tek renk konuşur, ötekiler susar."
 icon: palette
 tone: passport
+keywords:
+  - "color"
+  - "palet"
+  - "kontrast"
 ---
 
 # Renk

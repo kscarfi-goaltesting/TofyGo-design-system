@@ -10,6 +10,7 @@ import { byScale, defaultText, sizeTable, sizeText } from '../../docs/src/doc/si
 /* eslint-disable tofygo/no-deep-import */
 import { enMessages } from '../../../packages/core/src/messages/en.ts';
 import { trMessages } from '../../../packages/core/src/messages/tr.ts';
+import { platformCode } from '../../../packages/mcp-server/src/platform-code.ts';
 /* eslint-enable tofygo/no-deep-import */
 import { rootCode, turkishWords } from '../../../scripts/lib/ai-catalog.ts';
 import { readApi, type ComponentApi, type PropApi, type TypeApi } from '../../../scripts/lib/api.ts';
@@ -103,8 +104,8 @@ export const codeTabs = (items: { tab: string; files: { title: string; lang: str
   ['{% tabs %}', ...items.flatMap(({ tab, files }) => [`{% tab title="${tab}" %}`, ...files.map(({ title, lang, code }) => `{% code title="${title}" %}\n\`\`\`${lang}\n${code.trim()}\n\`\`\`\n{% endcode %}`), '{% endtab %}']), '{% endtabs %}'].join('\n\n');
 const both = (code: string, title: string, { web, native }: { web: boolean; native: boolean }) =>
   codeTabs([
-    ...(web ? [{ tab: 'React', files: [{ title, lang: 'tsx', code: code.replaceAll("'@tofygo/ui'", "'@tofygo/react'") }] }] : []),
-    ...(native ? [{ tab: 'React Native', files: [{ title, lang: 'tsx', code: code.replaceAll("'@tofygo/ui'", "'@tofygo/react-native'") }] }] : []),
+    ...(web ? [{ tab: 'React', files: [{ title, lang: 'tsx', code: platformCode(code, 'web') }] }] : []),
+    ...(native ? [{ tab: 'React Native', files: [{ title, lang: 'tsx', code: platformCode(code, 'native') }] }] : []),
   ]);
 const page = (...parts: (string | false | undefined)[]) => `${parts.filter(Boolean).join('\n\n')}\n`;
 
@@ -480,6 +481,9 @@ function messageList(): string {
   return page(
     front({ description: 'Bileşenlerin içinde duran bütün sözler, İngilizce ve Türkçe.', icon: 'language', tone: 'passport', keywords: ['çeviri', 'messages', 'locale'] }) + '\n# Hazır metinler',
     `Bileşenler ${sets.reduce((sum, { rows }) => sum + rows.length, 0)} sözü hazır taşır. Sayı ve şehir adı geçen satırlarda örnek değer vardır. Birini değiştirmek için \`TofyProvider\` bileşenine \`messages\` verin.`,
+    '## Kendi butonunuzda',
+    'Ortak sözler uygulamanın kendi parçalarında da kullanılır. Sağlayıcının dili değişince söz de değişir.',
+    both("import { CloseIcon } from '@tofygo/icons';\nimport { commonTexts, IconButton, useMessages } from '@tofygo/ui';\n\nexport function CloseButton({ onClose }: { onClose: () => void }) {\n  const { close } = useMessages(commonTexts);\n  return <IconButton icon={CloseIcon} label={close} onPress={onClose} />;\n}", 'CloseButton.tsx', { web: true, native: true }),
     ...sets.flatMap(({ group, rows }) => [`## ${group === 'common' ? 'Ortak sözler' : group}`, table(['Anahtar', 'English', 'Türkçe'], rows as string[][])]),
   );
 }
@@ -531,10 +535,13 @@ export async function pages(): Promise<Map<string, string>> {
   return files;
 }
 
-/** Kurulum sayfası elle yazılır, kök kodları tek kaynaktan dolar: sırasıyla React ve React Native. */
+/** Kurulum sayfası elle yazılır, kök kodları ve sürüm aralıkları tek kaynaktan dolar: sırasıyla React ve React Native. */
 function withRoots(source: string): string {
   const codes = [rootCode.web, rootCode.native];
-  return source.replace(/(\{% code title="Root\.tsx" %\}\n```tsx\n)[\s\S]*?(\n```)/g, (_, head: string, end: string) => `${head}${codes.shift()!}${end}`);
+  const { peerDependencies } = JSON.parse(readFileSync(`${root}packages/react-native/package.json`, 'utf8')) as { peerDependencies: Record<string, string> };
+  // Tablodaki aralık paketin kendi aralığıdır.
+  const ranged = source.replace(/^\| `([\w-]+)` \| `[^`]*` \|/gm, (row, name: string) => (peerDependencies[name] ? `| \`${name}\` | \`${peerDependencies[name]}\` |` : row));
+  return ranged.replace(/(\{% code title="Root\.tsx" %\}\n```tsx\n)[\s\S]*?(\n```)/g, (_, head: string, end: string) => `${head}${codes.shift()!}${end}`);
 }
 
 /** İlk ekranın tam kodu, Storybook'ta oynanan ve tip denetiminden geçen dosyadır: sırasıyla React ve React Native. */
@@ -560,6 +567,7 @@ function summary(ready: Screen[]): string {
     at('Başlarken', 'baslangic/README.md'),
     at('Kurulum', 'baslangic/kurulum.md'),
     at('30 dakikada soru ekranı', 'baslangic/ilk-ekran.md'),
+    at('Kancalar', 'baslangic/kancalar.md'),
     at('Ses, video ve mikrofon', 'baslangic/ses-ve-video.md'),
     at('Sık sorulanlar', 'baslangic/sik-sorulanlar.md'),
     '',

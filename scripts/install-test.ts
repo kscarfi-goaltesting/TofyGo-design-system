@@ -1,8 +1,9 @@
 import { execFile } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { promisify } from 'node:util';
+import { platformCode } from '../packages/mcp-server/src/platform-code.ts';
 import { chromium, chromiumOptions } from './lib/browser.ts';
 import { packAll } from './pack.ts';
 import { serve } from './lib/serve.ts';
@@ -55,7 +56,16 @@ const { components } = JSON.parse(readFileSync(join(root, 'docs/bilesen-matrisi.
 function copyExamples(dir: string, platform: 'web' | 'native', library: string): Row[] {
   mkdirSync(join(dir, 'examples'), { recursive: true });
   const rows = components.filter((row) => row[platform]);
-  const adapt = (from: string, to: string) => writeFileSync(join(dir, to), readFileSync(from, 'utf8').replaceAll('@tofygo/ui', library));
+  const adapt = (from: string, to: string) => {
+    const code = platformCode(readFileSync(from, 'utf8'), platform);
+    writeFileSync(join(dir, to), code);
+    // Örneğin çağırdığı ses, video ve resim: geliştiricinin kendi dosyasının yerini tutar.
+    for (const [, file] of code.matchAll(/require\('\.\/([^']+)'\)/g)) {
+      const asset = join(dir, dirname(to), file!);
+      mkdirSync(dirname(asset), { recursive: true });
+      cpSync(join(root, file!.endsWith('.webp') ? 'kitap/.gitbook/assets/kapak/button--primary-dar.webp' : 'packages/motion/assets/sound/gecis.m4a'), asset);
+    }
+  };
   for (const { name } of rows) {
     const folder = join(root, 'apps/docs/src/components', name);
     const file = [`${name}.example.${platform}.tsx`, `${name}.${platform}.example.tsx`, `${name}.example.tsx`].map((option) => join(folder, option)).find(existsSync);

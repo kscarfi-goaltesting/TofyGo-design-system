@@ -65,6 +65,17 @@ test('dört konu her bileşende yazılıdır', () => {
   collect(docs.flatMap(({ name, doc }) => missingTopics(doc.behavior).map((topic) => `${name}: ${topic}`)));
 });
 
+test('dışa açık her kanca Kancalar sayfasındadır', () => {
+  const page = read('kitap/baslangic/kancalar.md');
+  const names = ['react', 'react-native'].flatMap((library) => {
+    const index = read(`packages/${library}/src/index.ts`);
+    const files = [...index.matchAll(/^export \* from '\.\/(.+)';$/gm)].map(([, path]) => read(`packages/${library}/src/${path}`)).join('\n');
+    return [...index.matchAll(/\b(use[A-Z]\w+)/g), ...files.matchAll(/^export (?:function|const) (use[A-Z]\w+)/gm)].map(([, name]) => name!);
+  });
+  assert.ok(new Set(names).size > 20);
+  assert.deepEqual([...new Set(names)].filter((name) => !page.includes(`\`${name}\``) && !page.includes(`## ${name}`)), []);
+});
+
 test('kök kodu tek kaynaktan gelir ve çalışan kökün parçalarını taşır', async () => {
   for (const part of ['<SafeAreaProvider', 'useFonts(', '<TofyProvider']) assert.ok(rootCode.native.includes(part), part);
   const page = (await pages()).get('baslangic/kurulum.md')!;

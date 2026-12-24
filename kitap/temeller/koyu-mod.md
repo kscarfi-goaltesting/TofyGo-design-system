@@ -2,6 +2,10 @@
 description: "Gece treninde de aynı ekran: aynı yer, aynı anlam, dinlenen göz."
 icon: moon
 tone: night
+keywords:
+  - "dark mode"
+  - "koyu tema"
+  - "gece"
 ---
 
 # Koyu mod

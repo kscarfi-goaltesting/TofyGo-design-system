@@ -2,6 +2,11 @@
 description: "Yol arkadaşı. Öğretmez, yargılamaz; yanında yürür."
 icon: paw
 tone: morning
+keywords:
+  - "karakter"
+  - "maskot"
+  - "ayı"
+  - "lottie"
 ---
 
 # Tofy

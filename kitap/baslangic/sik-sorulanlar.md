@@ -2,6 +2,11 @@
 description: "Kısa cevaplar ve gidilecek sayfa."
 icon: circle-question
 tone: lilac
+keywords:
+  - "sss"
+  - "faq"
+  - "sorun"
+  - "hata"
 ---
 
 # Sık sorulanlar
@@ -56,9 +61,41 @@ Bileşen adları ve prop’lar aynıdır. Çoğu ekranda yalnızca `import` sat�
 
 <details>
 
-<summary>Koyu mod için ne yapmalıyım?</summary>
+<summary>Koyu tema için ne yapmalıyım?</summary>
 
-Hiçbir şey. Sağlayıcı cihazın temasını izler, bileşen de rolünü okur. Kendi parçanızda token kullanmanız yeter.
+Web’de hiçbir şey. Sağlayıcı cihazın temasını izler, bileşen de rolünü okur. Kendi parçanızda token kullanmanız yeter.
+
+</details>
+
+<details>
+
+<summary>Koyu tema telefonda gelmiyor. Neden?</summary>
+
+Expo projesi açık temaya kilitli gelir. `app.json` içinde `userInterfaceStyle` değerini `automatic` yapın ve uygulamayı yeniden derleyin.
+
+</details>
+
+<details>
+
+<summary>Sunucuda çizilir mi (Next.js)?</summary>
+
+Evet. Web örneklerinin hepsini her sürümde sunucuda çizip tarayıcıda canlandırıyoruz. Denemeyi Vite ile yapıyoruz, Next.js projesinde denemedik.
+
+</details>
+
+<details>
+
+<summary>Expo Go yeter mi?</summary>
+
+Gereken paketlerin hepsi Expo Go 58 içinde var. Biz kendi derlememizde deniyoruz, Expo Go’da denemedik.
+
+</details>
+
+<details>
+
+<summary>Kuralları bir araç denetleyebilir mi?</summary>
+
+Evet, `@tofygo/lint`. Elle yazılan rengi, olmayan token’ı ve çocuğa söylenmeyen sözü yakalar. [Kurulum](kurulum.md) sayfasında.
 
 </details>
 
@@ -66,7 +103,7 @@ Hiçbir şey. Sağlayıcı cihazın temasını izler, bileşen de rolünü okur.
 
 <summary>Ses çıkmıyor. Neden?</summary>
 
-Ses ve titreşim varsayılan olarak kapalıdır. `onSound` ve `onHaptic` verince başlar. Örneği [Ses ve titreşim](../temeller/ses.md) sayfasında.
+Telefonda sorunun ve kelimenin sesi için `createAudio` verilir: [Ses, video ve mikrofon](ses-ve-video.md). Efekt ve titreşim ise `onSound` ve `onHaptic` verince başlar: [Ses ve titreşim](../temeller/ses.md).
 
 </details>
 

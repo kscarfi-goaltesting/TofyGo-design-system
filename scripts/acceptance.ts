@@ -10,6 +10,7 @@ import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import type { BrowserContext, Locator, Page } from 'playwright';
+import { platformCode } from '../packages/mcp-server/src/platform-code.ts';
 import { readApi } from './lib/api.ts';
 import { chromium, chromiumOptions } from './lib/browser.ts';
 import { components, kebab } from './lib/components.ts';
@@ -466,14 +467,14 @@ async function pages(): Promise<Outcome> {
     rules += found.pairs.length;
     const file = ['', '.web', '.native'].map((part) => join(root, `apps/docs/src/components/${name}/${name}${part}.example.tsx`)).find(existsSync)!;
     const example = readFileSync(file, 'utf8').trim();
-    for (const [on, tab, library] of [[web, 'React (web)', 'react'], [native, 'React Native', 'react-native']] as const) {
+    for (const [on, tab, platform] of [[web, 'React (web)', 'web'], [native, 'React Native', 'native']] as const) {
       if (!on) continue;
       const box = page.locator('#kod');
       if (web && native) await box.locator('label').filter({ hasText: new RegExp(`^${tab.replace(/[()]/g, '\\$&')}$`) }).click();
       await box.getByRole('button', { name: /Kopyala/ }).first().click();
       await page.waitForFunction(() => 'copied' in window);
       const text = await page.evaluate(() => { const { copied } = window as unknown as { copied: string }; delete (window as { copied?: string }).copied; return copied; });
-      if (text.trim() !== example.replaceAll("'@tofygo/ui'", `'@tofygo/${library}'`)) problems.push(`${name}: kopyalanan ${tab} kodu dosyadakiyle aynı değil`);
+      if (text.trim() !== platformCode(example, platform)) problems.push(`${name}: kopyalanan ${tab} kodu dosyadakiyle aynı değil`);
       else copied++;
       await box.getByRole('button', { name: /Kopyala/ }).first().waitFor({ timeout: 6000 });
     }

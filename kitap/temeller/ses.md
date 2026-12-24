@@ -2,6 +2,10 @@
 description: "Önce kelime duyulur. Efekt onun arkasında kalır."
 icon: volume-high
 tone: sun
+keywords:
+  - "efekt"
+  - "haptic"
+  - "sound"
 ---
 
 # Ses ve titreşim
@@ -41,7 +45,13 @@ Yanlış cevapta uyarı titreşimi yoktur. Yanlış cevap cezalandırılmaz.
 
 ## Kod
 
-Bileşen sesin adını ister, uygulama çalar.
+Bileşen sesin adını ister, uygulama çalar. Efektler `@tofygo/motion` paketindedir. Telefonda kuruludur, web’e siz eklersiniz.
+
+{% code title="Terminal, yalnızca web" %}
+```bash
+npm install https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v1.0.0/tofygo-motion-1.0.0.tgz
+```
+{% endcode %}
 
 {% tabs %}
 

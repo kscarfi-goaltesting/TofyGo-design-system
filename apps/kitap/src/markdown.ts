@@ -30,6 +30,8 @@ export interface Rendered {
   /** Bölüm bölüm: ilk parça başlıktan öncesidir. */
   html: string;
   headings: Heading[];
+  /** Açılıp kapanan sorular. İçindekilerde durmaz, aramada bulunur. */
+  questions: Heading[];
 }
 
 const assets = `${root}kitap/.gitbook/assets/`;
@@ -232,6 +234,7 @@ export function render(page: Page, pages: Map<string, Page>, up: string): Render
   restart();
   const context: Context = { page, pages, up };
   const headings: Heading[] = [];
+  const questions: Heading[] = [];
   const used = new Map<string, number>();
   const md = new MarkdownIt({ html: true, linkify: false });
   const idFor = (text: string) => {
@@ -282,6 +285,11 @@ export function render(page: Page, pages: Map<string, Page>, up: string): Render
   };
   md.renderer.rules.table_close = () => '</table></div>\n';
   const text = (source: string) => labelled(md.render(source))
+    .replace(/<details>(\s*<summary>([\s\S]*?)<\/summary>)/g, (_, head: string, words: string) => {
+      const question = { id: idFor(plain(words)), text: plain(words) };
+      questions.push(question);
+      return `<details id="${question.id}">${head}`;
+    })
     .replace(/<table data-view="cards">[\s\S]*?<\/table>/g, (html) => cards(html, context))
     .replace(/<figure>[\s\S]*?<\/figure>/g, (html) => figure(html, context))
     .replace(/(?:<p>)?((?:\s*<img src="[^"]+" alt="[^"]*" data-size="line">)+)(?:\s*<\/p>)?/g, (_, images: string) => `<ul class="galeri">${[...images.matchAll(/<img src="([^"]+)" alt="([^"]*)"/g)].map(([, src, alt]) => `<li>${image(up, assetOf(context, src!), alt!)}</li>`).join('')}</ul>`);
@@ -353,7 +361,7 @@ export function render(page: Page, pages: Map<string, Page>, up: string): Render
   // Her h2 kendi bölümünü açar.
   const html = parse(page.source, page.path).map(node).join('');
   const [before, ...rest] = html.split(/(?=<h2 id=)/);
-  return { html: before + rest.map((part) => `<section class="bolum">${part}</section>`).join(''), headings };
+  return { html: before + rest.map((part) => `<section class="bolum">${part}</section>`).join(''), headings, questions };
 }
 
 /** Bloğun içindeki düz yazı. */

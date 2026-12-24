@@ -2,6 +2,9 @@
 description: "Karar veremediğinizde buraya bakın."
 icon: compass
 tone: street-light
+keywords:
+  - "marka"
+  - "çocuk güvenliği"
 ---
 
 # İlkeler

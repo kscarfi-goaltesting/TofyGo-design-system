@@ -2,6 +2,14 @@
 description: "React ve React Native için paketleri ekleme ve ilk ayar."
 icon: download
 tone: lilac
+keywords:
+  - "expo"
+  - "vite"
+  - "npm"
+  - "pnpm"
+  - "metro"
+  - "typescript"
+  - "eslint"
 ---
 
 # Kurulum
@@ -51,7 +59,7 @@ npx expo install expo-font lottie-react-native react-native-gesture-handler \
 
 {% endtabs %}
 
-İkonlar ayrı pakettedir. Uygulamaya yalnızca kullandığınız ikon girer.
+İkonlar ayrı pakettedir. Uygulamaya yalnızca kullandığınız ikon girer; telefonda bunun için ikonu kendi dosyasından alın.
 
 pnpm kullanıyorsanız `pnpm-workspace.yaml` dosyasına şu satırı ekleyin. Yoksa adresle gelen iç paketleri kurmaz.
 
@@ -123,6 +131,52 @@ Sağlayıcı temayı, dili, kitleyi, sesi ve hareketi taşır. Hiçbir şey verm
 
 {% step %}
 
+### Uygulamayı `Root` ile açın
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="main.tsx" %}
+```tsx
+import { createRoot } from 'react-dom/client';
+import Root from './Root';
+
+createRoot(document.getElementById('root')!).render(<Root />);
+```
+{% endcode %}
+
+Vite projesi hazır bir `index.css` ile gelir. Onu silin: kendi rengi ve ortalaması ekranı bozar.
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="index.ts" %}
+```tsx
+import { registerRootComponent } from 'expo';
+import Root from './Root';
+
+registerRootComponent(Root);
+```
+{% endcode %}
+
+Expo projesi açık temaya kilitli gelir. Koyu tema için şu satırı değiştirin.
+
+{% code title="app.json" %}
+```json
+{ "expo": { "userInterfaceStyle": "automatic" } }
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
+
+{% endstep %}
+
+{% step %}
+
 ### Bir bileşen çizin
 
 {% tabs %}
@@ -168,9 +222,9 @@ Bu paketlerin sürümünü uygulamanız belirler. Kütüphane yalnızca aralığ
 
 | Paket | Aralık | Ne için |
 | --- | --- | --- |
-| `react-native` | `>=0.88.0` | Temel |
-| `react-native-reanimated` | `^4.7.0` | Hareket |
-| `react-native-worklets` | `>=0.13.0` | Hareketin ayrı iş parçacığı |
+| `react-native` | `0.88.x` | Temel |
+| `react-native-reanimated` | `~4.7.0` | Hareket |
+| `react-native-worklets` | `0.13.x` | Hareketin ayrı iş parçacığı |
 | `react-native-gesture-handler` | `^3.3.0` | Sürükleme |
 | `react-native-svg` | `^15.16.0` | İkon ve çizim |
 | `lottie-react-native` | `^7.5.0` | Tofy’nin hareketleri |
@@ -185,6 +239,29 @@ const { getDefaultConfig } = require('expo/metro-config');
 const { withTofyMotion } = require('@tofygo/motion/metro');
 
 module.exports = withTofyMotion(getDefaultConfig(__dirname));
+```
+{% endcode %}
+
+## Kod denetçisi (lint)
+
+İsterseniz kuralları araç denetler: elle yazılan renk, olmayan token, gölge, çocuğa söylenmeyen söz.
+
+{% code title="Terminal" %}
+```bash
+npm install --save-dev eslint typescript-eslint stylelint \
+  https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v1.0.0/tofygo-lint-1.0.0.tgz
+```
+{% endcode %}
+
+{% code title="eslint.config.js" %}
+```js
+import tofygo from '@tofygo/lint';
+
+export default [
+  ...tofygo.configs.recommended,
+  // Ekranlar çocuk ekranı sayılır. Yetişkin klasörlerini siz söylersiniz.
+  { files: ['src/parent/**'], rules: { 'tofygo/no-forbidden-copy': ['error', { audience: 'parent' }] } },
+];
 ```
 {% endcode %}
 

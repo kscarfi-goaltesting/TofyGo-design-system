@@ -72,6 +72,8 @@ If the app shows messages with `useToast`, put `<ToastProvider>` right inside `T
 The app also installs these native modules: `lottie-react-native` ^7.5.0, `react` ^19.0.0, `react-native` 0.88.x, `react-native-gesture-handler` ^3.3.0, `react-native-keyboard-controller` ^1.22.0, `react-native-reanimated` ~4.7.0, `react-native-safe-area-context` ^5.11.0, `react-native-svg` ^15.16.0, `react-native-worklets` 0.13.x.
 <!-- tg:end -->
 
+Two settings that are easy to miss in React Native. Without `"userInterfaceStyle": "automatic"` in `app.json` the dark theme never comes. Import icons one by one, `import { ListenIcon } from '@tofygo/icons/icons/Listen'`: Metro keeps all of them when you import from the root.
+
 Metro must know the `.lottie` files of Tofy: `module.exports = withTofyMotion(getDefaultConfig(__dirname))` in `metro.config.js`, with `withTofyMotion` from `@tofygo/motion/metro`.
 
 What `TofyProvider` decides:
@@ -103,7 +105,7 @@ A complete question screen. `useAnswerFlow` keeps the order of listen again, hin
 <!-- tg:begin first-screen -->
 ```tsx
 import { useState } from 'react';
-import { AnswerGroup, FeedbackBar, LessonProgress, SafeAreaScreen, Text, useAnswerFlow } from '@tofygo/react';
+import { AnswerGroup, FeedbackBar, LessonProgress, QuestionHeader, SafeAreaScreen, useAnswerFlow } from '@tofygo/react';
 
 const options = [
   { value: 'cat', label: 'A cat' },
@@ -130,19 +132,39 @@ export default function QuestionScreen() {
         <FeedbackBar
           kind={flow.feedback}
           playKey={flow.attempts}
+          hasAudio={false}
           message={flow.feedback === 'hint' ? question.hint : undefined}
           onAction={next}
         />
       }
     >
       <LessonProgress value={index + (flow.isFinished ? 1 : 0)} total={questions.length} />
-      <Text size="question">{question.title}</Text>
+      <QuestionHeader>{question.title}</QuestionHeader>
       <AnswerGroup label={question.title} options={options} flow={flow} />
     </SafeAreaScreen>
   );
 }
 ```
 <!-- tg:end -->
+
+When the question has a sound, `useAudio` plays it. Give the result to `QuestionHeader`, so its button and "Listen" in the bar share one player. The hint opens under the options after "Show a hint":
+
+```tsx
+const talk = useAudio(question.audio);
+const next = () => {
+  if (flow.isFinished) return goToNextQuestion();
+  if (flow.feedback === 'not-yet') talk.replay();
+  flow.proceed();
+};
+
+<QuestionHeader audio={talk}>{question.title}</QuestionHeader>
+{flow.isHintReady && !flow.feedback && <HintButton hint={question.hint} defaultOpen />}
+<FeedbackBar kind={flow.feedback} playKey={flow.attempts} onAction={next} />
+```
+
+- No sound: `<FeedbackBar hasAudio={false} />`. The bar says "Look once more" and "Try again".
+- A short hint can stand in the bar as `message`. Then leave `HintButton` out.
+- After the right answer `flow.proceed()` does nothing. Move on yourself by changing `questionId`.
 
 ## Choose a component
 
@@ -322,10 +344,10 @@ Pairs that are often mixed up:
 - News that something is done: `Toast`. A situation inside the page: `Alert`. Something about the whole screen: `Banner`.
 - A decision: `Dialog`. A list or a choice tied to this screen: `Sheet`.
 
-Hooks with the logic already written, exported by both libraries:
+Hooks with the logic already written, exported by both libraries. Also `useAudio`, `useAtLeast`, `useEffects`, `useReducedMotion` and `useTofy`; `useScope` only in React, `useTokens` only in React Native:
 
 <!-- tg:begin hooks -->
-`useAnswerFlow`, `useAudioPlayer`, `useCelebration`, `useDayDone`, `useDisclosure`, `useFileUpload`, `useHiddenObjects`, `useJourney`, `useLoadingDelay`, `useMatchPairs`, `useMemoryGame`, `usePagination`, `usePawProgress`, `useReorder`, `useSelection`, `useSpeaking`, `useSpeech`, `useSpell`, `useStepper`, `useStopwatch`.
+`useAnswerFlow`, `useAudioPlayer`, `useCelebration`, `useDayDone`, `useDisclosure`, `useFileUpload`, `useHiddenObjects`, `useJourney`, `useLoadingDelay`, `useMatchPairs`, `useMemoryGame`, `useMessages`, `usePagination`, `usePawProgress`, `useReorder`, `useSelection`, `useSpeaking`, `useSpeech`, `useSpell`, `useStepper`, `useStopwatch`.
 <!-- tg:end -->
 
 ## Never

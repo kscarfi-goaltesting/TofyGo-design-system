@@ -162,6 +162,14 @@ const stage = new IntersectionObserver(
 );
 if (!calm.matches) for (const box of all('[data-oynat]')) stage.observe(box);
 
+// ─── Adresteki soru açık gelir ─────────────────────────────────────
+const openQuestion = () => {
+  const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (target instanceof HTMLDetailsElement) target.open = true;
+};
+addEventListener('hashchange', openQuestion);
+openQuestion();
+
 // ─── İçindekiler ───────────────────────────────────────────────────
 const links = all<HTMLAnchorElement>('.icindekiler a');
 const heads = links.map((link) => document.getElementById(link.hash.slice(1))!);

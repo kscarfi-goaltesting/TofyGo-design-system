@@ -335,7 +335,7 @@ export default function Example({ onNext }: { onNext?: () => void }) {
   const [heard, setHeard] = useState(false);
   return (
     <Stack gap="md" align="stretch">
-      <AudioPlayer title="The little seal" source="/stories/the-little-seal.mp3" transcript={words} onEnd={() => setHeard(true)} />
+      <AudioPlayer title="The little seal" source={require('./stories/the-little-seal.mp3')} transcript={words} onEnd={() => setHeard(true)} />
       <Button onPress={onNext} variant={heard ? 'primary' : 'secondary'}>
         {heard ? 'Continue' : 'Skip the story'}
       </Button>

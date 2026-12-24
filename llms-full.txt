@@ -70,6 +70,8 @@ If the app shows messages with `useToast`, put `<ToastProvider>` right inside `T
 
 The app also installs these native modules: `lottie-react-native` ^7.5.0, `react` ^19.0.0, `react-native` 0.88.x, `react-native-gesture-handler` ^3.3.0, `react-native-keyboard-controller` ^1.22.0, `react-native-reanimated` ~4.7.0, `react-native-safe-area-context` ^5.11.0, `react-native-svg` ^15.16.0, `react-native-worklets` 0.13.x.
 
+Two settings that are easy to miss in React Native. Without `"userInterfaceStyle": "automatic"` in `app.json` the dark theme never comes. Import icons one by one, `import { ListenIcon } from '@tofygo/icons/icons/Listen'`: Metro keeps all of them when you import from the root.
+
 Metro must know the `.lottie` files of Tofy: `module.exports = withTofyMotion(getDefaultConfig(__dirname))` in `metro.config.js`, with `withTofyMotion` from `@tofygo/motion/metro`.
 
 What `TofyProvider` decides:
@@ -100,7 +102,7 @@ A complete question screen. `useAnswerFlow` keeps the order of listen again, hin
 
 ```tsx
 import { useState } from 'react';
-import { AnswerGroup, FeedbackBar, LessonProgress, SafeAreaScreen, Text, useAnswerFlow } from '@tofygo/react';
+import { AnswerGroup, FeedbackBar, LessonProgress, QuestionHeader, SafeAreaScreen, useAnswerFlow } from '@tofygo/react';
 
 const options = [
   { value: 'cat', label: 'A cat' },
@@ -127,18 +129,38 @@ export default function QuestionScreen() {
         <FeedbackBar
           kind={flow.feedback}
           playKey={flow.attempts}
+          hasAudio={false}
           message={flow.feedback === 'hint' ? question.hint : undefined}
           onAction={next}
         />
       }
     >
       <LessonProgress value={index + (flow.isFinished ? 1 : 0)} total={questions.length} />
-      <Text size="question">{question.title}</Text>
+      <QuestionHeader>{question.title}</QuestionHeader>
       <AnswerGroup label={question.title} options={options} flow={flow} />
     </SafeAreaScreen>
   );
 }
 ```
+
+When the question has a sound, `useAudio` plays it. Give the result to `QuestionHeader`, so its button and "Listen" in the bar share one player. The hint opens under the options after "Show a hint":
+
+```tsx
+const talk = useAudio(question.audio);
+const next = () => {
+  if (flow.isFinished) return goToNextQuestion();
+  if (flow.feedback === 'not-yet') talk.replay();
+  flow.proceed();
+};
+
+<QuestionHeader audio={talk}>{question.title}</QuestionHeader>
+{flow.isHintReady && !flow.feedback && <HintButton hint={question.hint} defaultOpen />}
+<FeedbackBar kind={flow.feedback} playKey={flow.attempts} onAction={next} />
+```
+
+- No sound: `<FeedbackBar hasAudio={false} />`. The bar says "Look once more" and "Try again".
+- A short hint can stand in the bar as `message`. Then leave `HintButton` out.
+- After the right answer `flow.proceed()` does nothing. Move on yourself by changing `questionId`.
 
 ## Choose a component
 
@@ -316,9 +338,9 @@ Pairs that are often mixed up:
 - News that something is done: `Toast`. A situation inside the page: `Alert`. Something about the whole screen: `Banner`.
 - A decision: `Dialog`. A list or a choice tied to this screen: `Sheet`.
 
-Hooks with the logic already written, exported by both libraries:
+Hooks with the logic already written, exported by both libraries. Also `useAudio`, `useAtLeast`, `useEffects`, `useReducedMotion` and `useTofy`; `useScope` only in React, `useTokens` only in React Native:
 
-`useAnswerFlow`, `useAudioPlayer`, `useCelebration`, `useDayDone`, `useDisclosure`, `useFileUpload`, `useHiddenObjects`, `useJourney`, `useLoadingDelay`, `useMatchPairs`, `useMemoryGame`, `usePagination`, `usePawProgress`, `useReorder`, `useSelection`, `useSpeaking`, `useSpeech`, `useSpell`, `useStepper`, `useStopwatch`.
+`useAnswerFlow`, `useAudioPlayer`, `useCelebration`, `useDayDone`, `useDisclosure`, `useFileUpload`, `useHiddenObjects`, `useJourney`, `useLoadingDelay`, `useMatchPairs`, `useMemoryGame`, `useMessages`, `usePagination`, `usePawProgress`, `useReorder`, `useSelection`, `useSpeaking`, `useSpeech`, `useSpell`, `useStepper`, `useStopwatch`.
 
 ## Never
 
@@ -10829,7 +10851,7 @@ export default function Example({ onNext }: { onNext?: () => void }) {
   const [heard, setHeard] = useState(false);
   return (
     <Stack gap="md" align="stretch">
-      <AudioPlayer title="The little seal" source="/stories/the-little-seal.mp3" transcript={words} onEnd={() => setHeard(true)} />
+      <AudioPlayer title="The little seal" source={require('./stories/the-little-seal.mp3')} transcript={words} onEnd={() => setHeard(true)} />
       <Button onPress={onNext} variant={heard ? 'primary' : 'secondary'}>
         {heard ? 'Continue' : 'Skip the story'}
       </Button>
@@ -10949,15 +10971,15 @@ import { useState } from 'react';
 import { Button, Stack, VideoPlayer } from '@tofygo/react-native';
 
 const captions = [
-  { source: '/videos/ants.en.vtt', lang: 'en', label: 'English' },
-  { source: '/videos/ants.tr.vtt', lang: 'tr', label: 'Türkçe' },
+  { source: 'https://example.com/videos/ants.en.vtt', lang: 'en', label: 'English' },
+  { source: 'https://example.com/videos/ants.tr.vtt', lang: 'tr', label: 'Türkçe' },
 ] as const;
 
 export default function Example({ onNext }: { onNext?: () => void }) {
   const [watched, setWatched] = useState(false);
   return (
     <Stack gap="md" align="stretch">
-      <VideoPlayer title="How do ants carry food?" source="/videos/ants.mp4" poster="/videos/ants.webp" captions={captions} onEnd={() => setWatched(true)} />
+      <VideoPlayer title="How do ants carry food?" source={require('./videos/ants.mp4')} poster={require('./videos/ants.webp')} captions={captions} onEnd={() => setWatched(true)} />
       <Button onPress={onNext} variant={watched ? 'primary' : 'secondary'}>
         {watched ? 'Continue' : 'Skip the video'}
       </Button>
@@ -10992,10 +11014,24 @@ Related: AnswerGroup, AudioButton, LearningImage, LessonProgress, HintButton
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
 | children (required) | `string` |  | En fazla sekiz kelime: "Which one is a cat?" |
-| audio | `AudioSource` |  | Sorunun sesi. Verilirse dinle butonu çıkar. |
-| onListen | `() => void` |  | Sesi uygulama çalıyorsa: butona basılınca. |
+| audio | `AudioSource \| SharedAudio` |  | Sorunun sesi: dosyanın yeri ya da `useAudio`'nun verdiği ses. Verilirse dinle butonu çıkar. |
+| onListen | `() => void` |  | Butona basılınca. Sesi uygulama kendi çalıcısıyla çalıyorsa `playing` ile birlikte verilir. |
 | playing | `boolean` |  | Uygulama sesi çalarken `true`. |
 | position | `string` |  | Görevdeki yeri: "Question 3 of 10". Ekran okuyucu başta söyler. |
+
+#### SharedAudio
+
+`useAudio`'nun verdiği ses. Ekranın kendisi çalar: soru ile çubuktaki "Listen" aynı sesi paylaşır.
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| playing (required) | `boolean` |  | Şu an çalıyor. |
+| loading (required) | `boolean` |  | Ses geliyor. |
+| failed (required) | `boolean` |  | Ses gelmedi. |
+| play (required) | `() => void` |  | Kaldığı yerden çalar. Bitmişse baştan başlar. |
+| pause (required) | `() => void` |  | Durur, yerini unutmaz. |
+| toggle (required) | `() => void` |  | Çalıyorsa durur, duruyorsa çalar. |
+| replay (required) | `() => void` |  | Baştan çalar. |
 
 Also takes: testID, className, id, ref, style.
 
@@ -11008,7 +11044,9 @@ Also takes: testID, className, id, ref, style.
 
 ### Behavior
 
-- Ses: `audio` verilirse bileşen kendisi çalar. Sesi uygulama çalıyorsa `onListen` ve `playing` verilir.
+- Ses: `audio` dosyanın yeridir, bileşen kendisi çalar. Telefonda `require` de olur.
+- Çubukla aynı ses: Çubuktaki "Listen" aynı sesi çalacaksa `audio` yerine `useAudio` sonucu verilir. İki buton tek sesi paylaşır.
+- Kendi çalıcınız: Sesi başka bir çalıcı çalıyorsa `onListen` ve `playing` verilir.
 - Uzun soru: Cümle alt satıra iner, buton ortada kalır. Satırlar dengeli bölünür.
 - Sorunun sırası: `position` ekranda görünmez, okuyucu sorudan önce söyler. Görünen sıra LessonProgress içindedir.
 - Yeniden dinleme: Çalarken basınca cümle baştan başlar. Sınırı ve sayacı yoktur.
@@ -11066,7 +11104,7 @@ import { AnswerGroup, QuestionHeader, Stack } from '@tofygo/react-native';
 export default function Example({ onResult }: { onResult?: (isCorrect: boolean) => void }) {
   return (
     <Stack gap="md" align="stretch">
-      <QuestionHeader audio="/audio/where-is-the-cat.mp3" position="Question 3 of 10">
+      <QuestionHeader audio={require('./audio/where-is-the-cat.mp3')} position="Question 3 of 10">
         Where is the cat?
       </QuestionHeader>
       <AnswerGroup
@@ -11499,8 +11537,9 @@ Sorunun durumu ve yapılabilecekler.
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
-| feedback (required) | `'correct' \| 'not-yet' \| 'hint' \| 'revealed'` |  |  |
-| isFinished (required) | `boolean` |  |  |
+| feedback (required) | `'correct' \| 'not-yet' \| 'hint' \| 'revealed'` |  | Çubuğun hâli. Çubuk kapalıysa `null`. |
+| isFinished (required) | `boolean` |  | Doğru bulundu ya da cevap gösterildi. |
+| isHintReady (required) | `boolean` |  | İpucunun sırası geldi ve soru sürüyor: `HintButton` şimdi ekrana gelir. |
 | option (required) | `{ status: AnswerFlowOptionStatus; isOpen: boolean }` |  |  |
 | choose (required) | `void` |  |  |
 | resolve (required) | `void` |  | Sunucudan gelen sonuç. |
@@ -11528,6 +11567,7 @@ Also takes: testID, className, id, ref, style.
 - Dil: `lang` sorunun ve şıkların dilidir, varsayılanı `en`. Klavye ipucu arayüzün dilinde kalır.
 - Sonuç sunucudaysa: `answer` verilmez. Şık "Checking…" der, sonuç gelince `flow.resolve` çağrılır.
 - Birlikte çalışma: `useAnswerFlow` sonucunu hem buna hem FeedbackBar’a ver. İkisi aynı anda, doğru sırayla oynar.
+- İpucu: Sırası gelince `flow.isHintReady` olur, ekran HintButton’ı şıkların altına koyar.
 - Acele yok: Süre, can ve sayaç yoktur. Çocuk istediği kadar bekler.
 - Dar kap: Şıklar alt alta durur ve kabı doldurur. Çizimli şıklar ikişer iner.
 - Uzun metin: Uzun şık kendi kutusunu uzatır, öbürleri yerinde kalır.
@@ -11573,7 +11613,7 @@ export default function Example() {
         <Text size="question">Which one says “meow”?</Text>
         <AnswerGroup label="Which one says meow?" options={options} flow={flow} />
       </Stack>
-      <FeedbackBar kind={flow.feedback} playKey={flow.attempts} message={flow.feedback === 'hint' ? 'It has soft paws.' : undefined} onAction={flow.proceed} />
+      <FeedbackBar kind={flow.feedback} playKey={flow.attempts} hasAudio={false} message={flow.feedback === 'hint' ? 'It has soft paws.' : undefined} onAction={flow.proceed} />
     </Stack>
   );
 }
@@ -11598,7 +11638,7 @@ export default function Example() {
         <Text size="question">Which one says “meow”?</Text>
         <AnswerGroup label="Which one says meow?" options={options} flow={flow} />
       </Stack>
-      <FeedbackBar kind={flow.feedback} playKey={flow.attempts} message={flow.feedback === 'hint' ? 'It has soft paws.' : undefined} onAction={flow.proceed} />
+      <FeedbackBar kind={flow.feedback} playKey={flow.attempts} hasAudio={false} message={flow.feedback === 'hint' ? 'It has soft paws.' : undefined} onAction={flow.proceed} />
     </Stack>
   );
 }
@@ -11632,8 +11672,9 @@ Related: AnswerGroup, HintButton, Celebration, TofyStage
 | kind (required) | `'correct' \| 'not-yet' \| 'hint' \| 'revealed'` |  | Hangi sonuç. `null` ise çubuk kapalıdır. |
 | onAction (required) | `() => void` |  | Buton ilk andan çalışır, hareketin bitmesi beklenmez. |
 | title | `string` |  | Verilmezse duruma göre gelir: "Yes!", "Not yet. Listen once more." |
-| message | `string` |  | İpucu ya da kısa açıklama. En fazla sekiz kelime. |
-| actionLabel | `string` |  | Butonun yazısı. Verilmezse duruma göre "Next" ya da "Listen". |
+| message | `string` |  | İpucu ya da kısa açıklama. En fazla sekiz kelime. İpucu `HintButton` içinde açılacaksa verilmez. |
+| actionLabel | `string` |  | Butonun yazısı. Verilmezse duruma göre "Next", "Listen", "Show a hint" ya da "Try again". |
+| hasAudio | `boolean` | `true` | Sorunun sesi var mı? `false` ise "Not yet. Look once more." yazar ve buton "Try again" olur. |
 | playKey | `string \| number` |  | Aynı sonuç arka arkaya gelirse değişir: `flow.attempts`. Çubuk ve ses baştan başlar. |
 | tofy | `boolean` | `true` | Tofy görünmesin istenirse `false`. |
 
@@ -11653,6 +11694,8 @@ Also takes: testID, className, id, ref, style.
 - Yatay telefon: Ekran 600 pikselden alçaksa çubuk tek satıra iner ve incelir. Basılan şık çubuğun üstünde görünür kalır.
 - Örtmemek: Web’de çubuk kayan kaba kendi boyu kadar pay bırakır. Native’de içerik kısalır, `SafeAreaScreen` basılan yeri görünür tutar.
 - Büyük yazı: Web’de çubuk ekranın yarısını geçerse yapışmaz, sayfanın sonunda durur ve ekran ona kayar.
+- İpucu: İki yol var. İpucu tek cümleyse `message` ile çubukta yazar, buton "Try again" olur. `message` verilmezse buton "Show a hint" der ve ekran HintButton’ı açar.
+- Sesi olmayan soru: `hasAudio={false}` verilir. Çubuk "Not yet. Look once more." yazar, buton "Try again" olur.
 - Aynı sonuç: Art arda iki "henüz değil" gelirse `playKey` değiştirilir. Çubuk ve ses baştan başlar.
 - Kapanınca: Aşağı iner. Odak, geldiği şıkka döner.
 - Uzun metin: Söz alt satıra iner ve çubuk uzar. İçerik onun kadar yukarı çıkar.
@@ -11764,7 +11807,9 @@ Also takes: testID, className, id, ref, style.
 
 ### Behavior
 
-- Ne zaman görünür: Uygulama karar verir: ikinci denemeden sonra ekrana koyar. Bileşen deneme saymaz.
+- Ne zaman görünür: İkinci denemeden sonra. `flow.isHintReady` bunu söyler, bileşen deneme saymaz.
+- Çubukla birlikte: Çubuktaki "Show a hint" çubuğu kapatır, ipucu `defaultOpen` ile açık gelir. Çocuk denerken ekranda durur.
+- Alçak ekran: İpucu ekranın altında kalırsa ekran ona iner.
 - Kapatma: Aynı butonla kapanır, yazısı "Hide the hint" olur. Yeniden açmanın sınırı yoktur.
 - Boylar: `md` şıkların altında, `lg` tablette. Söz de aynı boya geçer.
 - Dar kap: Tofy küçülmez, söz alt satıra iner.
@@ -11785,7 +11830,7 @@ Also takes: testID, className, id, ref, style.
 - Screen reader says: "Tofy says: Look at the sky in the picture."
 - Screen reader says: "Hide the hint, button"
 - Enter ya da Boşluk: İpucunu açar ya da kapatır. Odak butonda kalır.
-- Açılınca ipucu kendiliğinden bir kez okunur.
+- Bir basışla açılınca ipucu kendiliğinden bir kez okunur.
 - Tofy süstür, okunmaz.
 
 ### Example
@@ -11793,7 +11838,7 @@ Also takes: testID, className, id, ref, style.
 React:
 
 ```tsx
-import { AnswerGroup, HintButton, QuestionHeader, Stack, useAnswerFlow } from '@tofygo/react';
+import { AnswerGroup, FeedbackBar, HintButton, QuestionHeader, Stack, useAnswerFlow } from '@tofygo/react';
 
 export default function Example() {
   const flow = useAnswerFlow({ answer: 'rainy' });
@@ -11809,8 +11854,9 @@ export default function Example() {
           { value: 'snowy', label: 'It is snowy' },
         ]}
       />
-      {/* İpucu ikinci denemeden sonra gelir. */}
-      {flow.attempts >= 2 && <HintButton hint="Look at the sky in the picture." />}
+      {/* İkinci denemeden sonra çubuk "Show a hint" der. Basınca çubuk kapanır, yerine ipucu gelir. */}
+      {flow.isHintReady && !flow.feedback && <HintButton hint="Look at the sky in the picture." defaultOpen />}
+      <FeedbackBar kind={flow.feedback} playKey={flow.attempts} hasAudio={false} onAction={flow.proceed} />
     </Stack>
   );
 }
@@ -11819,7 +11865,7 @@ export default function Example() {
 React Native:
 
 ```tsx
-import { AnswerGroup, HintButton, QuestionHeader, Stack, useAnswerFlow } from '@tofygo/react-native';
+import { AnswerGroup, FeedbackBar, HintButton, QuestionHeader, Stack, useAnswerFlow } from '@tofygo/react-native';
 
 export default function Example() {
   const flow = useAnswerFlow({ answer: 'rainy' });
@@ -11835,8 +11881,9 @@ export default function Example() {
           { value: 'snowy', label: 'It is snowy' },
         ]}
       />
-      {/* İpucu ikinci denemeden sonra gelir. */}
-      {flow.attempts >= 2 && <HintButton hint="Look at the sky in the picture." />}
+      {/* İkinci denemeden sonra çubuk "Show a hint" der. Basınca çubuk kapanır, yerine ipucu gelir. */}
+      {flow.isHintReady && !flow.feedback && <HintButton hint="Look at the sky in the picture." defaultOpen />}
+      <FeedbackBar kind={flow.feedback} playKey={flow.attempts} hasAudio={false} onAction={flow.proceed} />
     </Stack>
   );
 }
@@ -11967,14 +12014,28 @@ Related: AudioPlayer, SpeakButton, Waveform, IconButton
 | --- | --- | --- | --- |
 | text (required) | `string` |  | Çalınan yazı. Ekran okuyucu "Listen: cat" der. Cevabı ele veriyorsa `label` verilir. |
 | label | `string` |  | Cevabı söylemeyen ad: "Listen to the word". |
-| source | `AudioSource` |  | Sesin yeri. Ses telaffuz listesinden gelir. |
-| onPress | `() => void` |  | Sesi uygulama çalıyorsa: butona basılınca. |
+| source | `AudioSource \| SharedAudio` |  | Sesin yeri ya da `useAudio`'nun verdiği ses. Ses telaffuz listesinden gelir. |
+| onPress | `() => void` |  | Butona basılınca. Sesi uygulama kendi çalıcısıyla çalıyorsa `playing` ile birlikte verilir. |
 | playing | `boolean` |  | Uygulama sesi çalarken `true`. |
 | loading | `boolean` |  | Ses gelirken `true`. |
 | onEnd | `() => void` |  | Sonuna gelince çalışır. |
 | slow | `boolean` |  | Yavaş çalar. |
 | size | `'md' \| 'lg' \| 'xl'` | `slow ? 'md' : 'lg'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
 | disabled | `boolean` |  | Şimdilik kullanılamaz. Nedeni yakınında yazılır. |
+
+#### SharedAudio
+
+`useAudio`'nun verdiği ses. Ekranın kendisi çalar: soru ile çubuktaki "Listen" aynı sesi paylaşır.
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| playing (required) | `boolean` |  | Şu an çalıyor. |
+| loading (required) | `boolean` |  | Ses geliyor. |
+| failed (required) | `boolean` |  | Ses gelmedi. |
+| play (required) | `() => void` |  | Kaldığı yerden çalar. Bitmişse baştan başlar. |
+| pause (required) | `() => void` |  | Durur, yerini unutmaz. |
+| toggle (required) | `() => void` |  | Çalıyorsa durur, duruyorsa çalar. |
+| replay (required) | `() => void` |  | Baştan çalar. |
 
 Also takes: testID, className, id, ref, style.
 
@@ -11991,6 +12052,7 @@ Also takes: testID, className, id, ref, style.
 - Efektler: Ses sürerken bütün efektler susar. Butonun kendi tıklama sesi de yoktur.
 - Boş hâl: Ses henüz gelmemişken buton basılır kalır. Bir saniye sonra ikonun yerine pati gelir.
 - Hata hâli: Ses gelmezse ikon değişir ve altında “No sound right now. Try again.” yazar. Yeniden dokununca yeniden dener.
+- Paylaşılan ses: Aynı sesi ekrandaki başka bir buton da çalacaksa `source` olarak `useAudio` sonucu verilir.
 - Sesi uygulama çalıyorsa: `source` verilmez. `onPress`, `playing` ve `loading` kullanılır.
 - Native: Sesi çalan parçayı uygulama `TofyProvider` ile verir. Web'de verilmezse tarayıcı çalar.
 - Dar kap: Butonun boyu değişmez. Altındaki söz kalan yere sarılır.
@@ -12019,9 +12081,9 @@ Also takes: testID, className, id, ref, style.
 React:
 
 ```tsx
-import { AudioButton, Stack, Text } from '@tofygo/react';
+import { AudioButton, Stack, Text, type AudioSource } from '@tofygo/react';
 
-export default function Example({ word = 'umbrella', source = '/words/umbrella.mp3' }: { word?: string; source?: string }) {
+export default function Example({ word = 'umbrella', source = '/words/umbrella.mp3' }: { word?: string; source?: AudioSource }) {
   return (
     <Stack gap="sm" align="center">
       <Text size="word">{word}</Text>
@@ -12037,9 +12099,9 @@ export default function Example({ word = 'umbrella', source = '/words/umbrella.m
 React Native:
 
 ```tsx
-import { AudioButton, Stack, Text } from '@tofygo/react-native';
+import { AudioButton, Stack, Text, type AudioSource } from '@tofygo/react-native';
 
-export default function Example({ word = 'umbrella', source = '/words/umbrella.mp3' }: { word?: string; source?: string }) {
+export default function Example({ word = 'umbrella', source = require('./words/umbrella.mp3') }: { word?: string; source?: AudioSource }) {
   return (
     <Stack gap="sm" align="center">
       <Text size="word">{word}</Text>
@@ -15667,6 +15729,7 @@ export default function Example({ onOpen }: { onOpen?: (id: string) => void }) {
 - `useLoadingDelay(active: boolean, options: LoadingDelayConfig & { clock?: Clock | undefined } = {})`: Yükleme göstergesinin ne zaman görüneceğini söyler.
 - `useMatchPairs(options: MatchPairsOptions)`: Eşleme oyununu yürütür.
 - `useMemoryGame(options: MemoryGameOptions)`: Hafıza oyununu yürütür.
+- `useMessages(texts: Texts<Group>)`: Hazır metinler, sağlayıcının dilinde: `useMessages(commonTexts).close`.
 - `usePagination(options: PaginationOptions)`: Sayfalar arasında gezinme.
 - `usePawProgress(options: { skills: PawSkillSet; cityId?: string | number | undefined })`: Şehrin dört parmağı.
 - `useReorder(options: ReorderOptions)`: Sıralamayı yürütür.
@@ -16490,11 +16553,11 @@ Uses: Stack, SafeAreaScreen, IconButton, QuestionHeader, AnswerGroup, FeedbackBa
 ```tsx
 import { useEffect, useEffectEvent } from 'react';
 import { CloseIcon } from '@tofygo/icons';
-import { AnswerGroup, FeedbackBar, IconButton, LessonProgress, QuestionHeader, SafeAreaScreen, Stack, useAnswerFlow, useAtLeast, useAudio, type WordName } from '@tofygo/react';
+import { AnswerGroup, commonTexts, FeedbackBar, IconButton, LessonProgress, QuestionHeader, SafeAreaScreen, Stack, useAnswerFlow, useAtLeast, useAudio, useMessages, type AudioSource, type WordName } from '@tofygo/react';
 
 export interface AnswerProps {
   title: string;
-  audio: string;
+  audio: AudioSource;
   options: { value: WordName; label: string }[];
   answer: WordName;
   /** Verilirse ekran bu şıkka basılmış olarak açılır. Belge iki anı böyle yan yana gösterir. */
@@ -16508,8 +16571,9 @@ export interface AnswerProps {
 /** Cevap anı. Sıra değişmez: önce renk, sonra işaret ve cümle, en son Tofy. Şıklar yerinden oynamaz. */
 export function Answer({ title, audio, options, answer, start, progress, onNext, onClose }: AnswerProps) {
   const talk = useAudio(audio);
-  const flow = useAnswerFlow({ answer });
+  const flow = useAnswerFlow({ answer, hasHint: false });
   const wide = useAtLeast('lg');
+  const { close } = useMessages(commonTexts);
   const choose = useEffectEvent(() => start && flow.choose(start));
   useEffect(() => {
     choose();
@@ -16517,22 +16581,20 @@ export function Answer({ title, audio, options, answer, start, progress, onNext,
 
   const next = () => {
     if (flow.isFinished) return onNext();
+    talk.replay();
     flow.proceed();
-    talk.play();
   };
 
   return (
     <SafeAreaScreen paw="bottom-right" scroll footer={<FeedbackBar kind={flow.feedback} playKey={flow.attempts} onAction={next} />}>
       <Stack direction="horizontal" gap="sm">
-        <IconButton icon={CloseIcon} label="Close" onPress={onClose} />
+        <IconButton icon={CloseIcon} label={close} onPress={onClose} />
         <Stack grow>
           <LessonProgress value={progress.done + (flow.isFinished ? 1 : 0)} total={progress.total} />
         </Stack>
       </Stack>
-      <Stack gap="md" justify={wide ? 'center' : 'start'} grow>
-        <QuestionHeader onListen={talk.toggle} playing={talk.playing}>
-          {title}
-        </QuestionHeader>
+      <Stack gap="md" grow>
+        <QuestionHeader audio={talk}>{title}</QuestionHeader>
         <AnswerGroup label={title} layout="grid" size={wide ? 'xl' : 'lg'} options={options.map((option) => ({ ...option, word: option.value }))} flow={flow} />
       </Stack>
     </SafeAreaScreen>
@@ -16829,7 +16891,8 @@ Bir görevin soruları: dinle, seç, gerekirse ipucu al, sürdür.
 Uses: Stack, SafeAreaScreen, IconButton, QuestionHeader, AnswerGroup, FeedbackBar, HintButton, LessonProgress, Celebration, ScreenTransition.
 
 - Bekleyen ekran sakindir: Cevap verilmeden önce Tofy görünmez, hiçbir şey kıpırdamaz. Tofy yalnızca geri bildirim çubuğunda ve ipucunda durur.
-- Ekranda tek Tofy: Çubuk açılınca ipucu kendiliğinden kapanır. İki ayı yan yana gelmez, çocuk hangisine bakacağını bilir.
+- İpucu çocuk denerken durur: Çubuktaki “Show a hint” ipucunu şıkların altına açar. Çocuk yeniden dinlerken ve seçerken onu görür.
+- Ekranda tek Tofy: Çubuk açılınca ipucu gider. İki ayı yan yana gelmez, çocuk hangisine bakacağını bilir.
 - Yol görünür: Biten her soru üstteki çubukta bir pati izi bırakır. Kalan sorular sayılabilir, yüzde yazmaz.
 - Yanlış diye bir şey yok: İlk denemede doğru şık açılmaz. Sıra hep aynıdır: yeniden dinle, ipucu, cevap.
 - Süre yok: Geri sayım, can ve puan kaybı bulunmaz. Kapatınca “Emin misin?” diye sorulmaz.
@@ -16838,12 +16901,13 @@ Uses: Stack, SafeAreaScreen, IconButton, QuestionHeader, AnswerGroup, FeedbackBa
 ```tsx
 import { useState } from 'react';
 import { CloseIcon } from '@tofygo/icons';
-import { AnswerGroup, Celebration, FeedbackBar, HintButton, IconButton, LessonProgress, QuestionHeader, SafeAreaScreen, ScreenTransition, Stack, useAnswerFlow, useAtLeast, useAudio } from '@tofygo/react';
+import { AnswerGroup, Celebration, commonTexts, FeedbackBar, HintButton, IconButton, LessonProgress, QuestionHeader, SafeAreaScreen, ScreenTransition, Stack, useAnswerFlow, useAtLeast, useAudio, useMessages, type AudioSource } from '@tofygo/react';
 
 export interface TalkQuestion {
   id: string;
   title: string;
-  audio: string;
+  /** Web'de adres, telefonda `require('./talk.mp3')`. */
+  audio: AudioSource;
   options: { value: string; label: string }[];
   answer: string;
   /** Nereye bakılacağını söyler, cevabı söylemez. */
@@ -16859,8 +16923,9 @@ export interface QuestionProps {
 export function Question({ questions, onClose }: QuestionProps) {
   const [index, setIndex] = useState(0);
   const [firstTries, setFirstTries] = useState(0);
-  const [hintOpen, setHintOpen] = useState(false);
   const wide = useAtLeast('lg');
+  // Hazır sözler sağlayıcının dilinde gelir.
+  const { close } = useMessages(commonTexts);
   const question = questions[Math.min(index, questions.length - 1)]!;
   const talk = useAudio(question.audio);
   const flow = useAnswerFlow({
@@ -16875,30 +16940,28 @@ export function Question({ questions, onClose }: QuestionProps) {
   }
 
   const next = () => {
-    // Çubuktaki Tofy giderken ipucundaki gelmez: ipucu istenince yeniden açılır.
-    setHintOpen(false);
     if (flow.isFinished) return setIndex(index + 1);
-    // "Henüz değil" ve ipucu soruya döner: önce ses yeniden çalar.
+    // "Listen" sesi baştan çalar. "Show a hint" ise çubuğu kapatır, yerine ipucu gelir.
+    if (flow.feedback === 'not-yet') talk.replay();
     flow.proceed();
-    talk.play();
   };
 
   return (
-    <SafeAreaScreen paw="bottom-right" scroll footer={<FeedbackBar kind={flow.feedback} playKey={flow.attempts} message={flow.feedback === 'hint' ? question.hint : undefined} onAction={next} />}>
+    <SafeAreaScreen paw="bottom-right" scroll footer={<FeedbackBar kind={flow.feedback} playKey={flow.attempts} onAction={next} />}>
       <Stack direction="horizontal" gap="sm">
-        <IconButton icon={CloseIcon} label="Close" onPress={onClose} />
+        <IconButton icon={CloseIcon} label={close} onPress={onClose} />
         <Stack grow>
           <LessonProgress value={index + (flow.isFinished ? 1 : 0)} total={questions.length} />
         </Stack>
       </Stack>
       <ScreenTransition screenKey={question.id}>
-        <Stack gap="md" justify={wide ? 'center' : 'start'} grow>
-          <QuestionHeader onListen={talk.toggle} playing={talk.playing} position={`Question ${index + 1} of ${questions.length}`}>
+        <Stack gap="md" grow>
+          <QuestionHeader audio={talk} position={`Question ${index + 1} of ${questions.length}`}>
             {question.title}
           </QuestionHeader>
           <AnswerGroup label={question.title} options={question.options} flow={flow} size={wide ? 'xl' : 'lg'} />
-          {/* Cevap gelince ipucu kapanır: ekranda tek Tofy kalır. */}
-          <HintButton hint={question.hint} open={hintOpen && !flow.feedback} onOpenChange={setHintOpen} disabled={flow.isFinished} />
+          {/* İkinci denemeden sonra gelir, çocuk denerken durur. Çubuk açılınca gider: ekranda tek Tofy kalır. */}
+          {flow.isHintReady && !flow.feedback && <HintButton hint={question.hint} defaultOpen />}
         </Stack>
       </ScreenTransition>
     </SafeAreaScreen>

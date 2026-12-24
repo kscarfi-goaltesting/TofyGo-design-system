@@ -169,6 +169,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Efektler** | Ses sürerken bütün efektler susar. Butonun kendi tıklama sesi de yoktur. |
 | **Boş hâl** | Ses henüz gelmemişken buton basılır kalır. Bir saniye sonra ikonun yerine pati gelir. |
 | **Hata hâli** | Ses gelmezse ikon değişir ve altında “No sound right now. Try again.” yazar. Yeniden dokununca yeniden dener. |
+| **Paylaşılan ses** | Aynı sesi ekrandaki başka bir buton da çalacaksa `source` olarak `useAudio` sonucu verilir. |
 | **Sesi uygulama çalıyorsa** | `source` verilmez. `onPress`, `playing` ve `loading` kullanılır. |
 | **Native** | Sesi çalan parçayı uygulama `TofyProvider` ile verir. Web'de verilmezse tarayıcı çalar. |
 | **Dar kap** | Butonun boyu değişmez. Altındaki söz kalan yere sarılır. |
@@ -309,9 +310,9 @@ Olduğu gibi çalışır. Her derlemede denenir.
 
 {% code title="AudioButtonExample.tsx" %}
 ```tsx
-import { AudioButton, Stack, Text } from '@tofygo/react';
+import { AudioButton, Stack, Text, type AudioSource } from '@tofygo/react';
 
-export default function Example({ word = 'umbrella', source = '/words/umbrella.mp3' }: { word?: string; source?: string }) {
+export default function Example({ word = 'umbrella', source = '/words/umbrella.mp3' }: { word?: string; source?: AudioSource }) {
   return (
     <Stack gap="sm" align="center">
       <Text size="word">{word}</Text>
@@ -331,9 +332,9 @@ export default function Example({ word = 'umbrella', source = '/words/umbrella.m
 
 {% code title="AudioButtonExample.tsx" %}
 ```tsx
-import { AudioButton, Stack, Text } from '@tofygo/react-native';
+import { AudioButton, Stack, Text, type AudioSource } from '@tofygo/react-native';
 
-export default function Example({ word = 'umbrella', source = '/words/umbrella.mp3' }: { word?: string; source?: string }) {
+export default function Example({ word = 'umbrella', source = require('./words/umbrella.mp3') }: { word?: string; source?: AudioSource }) {
   return (
     <Stack gap="sm" align="center">
       <Text size="word">{word}</Text>
@@ -357,14 +358,28 @@ export default function Example({ word = 'umbrella', source = '/words/umbrella.m
 | --- | --- | --- | --- |
 | `text` (zorunlu) | `string` |  | Çalınan yazı. Ekran okuyucu "Listen: cat" der. Cevabı ele veriyorsa `label` verilir. |
 | `label` | `string` |  | Cevabı söylemeyen ad: "Listen to the word". |
-| `source` | `AudioSource` |  | Sesin yeri. Ses telaffuz listesinden gelir. |
-| `onPress` | `() => void` |  | Sesi uygulama çalıyorsa: butona basılınca. |
+| `source` | `AudioSource \| SharedAudio` |  | Sesin yeri ya da `useAudio`'nun verdiği ses. Ses telaffuz listesinden gelir. |
+| `onPress` | `() => void` |  | Butona basılınca. Sesi uygulama kendi çalıcısıyla çalıyorsa `playing` ile birlikte verilir. |
 | `playing` | `boolean` |  | Uygulama sesi çalarken `true`. |
 | `loading` | `boolean` |  | Ses gelirken `true`. |
 | `onEnd` | `() => void` |  | Sonuna gelince çalışır. |
 | `slow` | `boolean` |  | Yavaş çalar. |
 | `size` | `'md' \| 'lg' \| 'xl'` | `slow ? 'md' : 'lg'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
 | `disabled` | `boolean` |  | Şimdilik kullanılamaz. Nedeni yakınında yazılır. |
+
+### SharedAudio
+
+`useAudio`'nun verdiği ses. Ekranın kendisi çalar: soru ile çubuktaki "Listen" aynı sesi paylaşır.
+
+| Prop | Tip | Varsayılan | Ne yapar |
+| --- | --- | --- | --- |
+| `playing` (zorunlu) | `boolean` |  | Şu an çalıyor. |
+| `loading` (zorunlu) | `boolean` |  | Ses geliyor. |
+| `failed` (zorunlu) | `boolean` |  | Ses gelmedi. |
+| `play` (zorunlu) | `() => void` |  | Kaldığı yerden çalar. Bitmişse baştan başlar. |
+| `pause` (zorunlu) | `() => void` |  | Durur, yerini unutmaz. |
+| `toggle` (zorunlu) | `() => void` |  | Çalıyorsa durur, duruyorsa çalar. |
+| `replay` (zorunlu) | `() => void` |  | Baştan çalar. |
 
 <details>
 

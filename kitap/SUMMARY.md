@@ -7,6 +7,7 @@
 * [Başlarken](baslangic/README.md)
 * [Kurulum](baslangic/kurulum.md)
 * [30 dakikada soru ekranı](baslangic/ilk-ekran.md)
+* [Kancalar](baslangic/kancalar.md)
 * [Ses, video ve mikrofon](baslangic/ses-ve-video.md)
 * [Sık sorulanlar](baslangic/sik-sorulanlar.md)
 

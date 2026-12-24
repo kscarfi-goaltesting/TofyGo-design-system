@@ -2,6 +2,9 @@
 description: "Sürüm numarası ne anlatır, bugün hangi sürümler deneniyor."
 icon: tag
 tone: mint
+keywords:
+  - "changelog"
+  - "güncelleme"
 ---
 
 # Sürümler
