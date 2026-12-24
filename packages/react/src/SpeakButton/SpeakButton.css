@@ -1,0 +1,123 @@
+/* Yuvarlak mikrofon butonu ve altında ne olduğunu söyleyen cümle. Dinlerken arkasındaki zemin sesle büyür. */
+.tg-speak-button {
+  display: grid;
+  gap: var(--tg-speak-button-gap);
+  justify-items: center;
+  inline-size: 100%;
+  max-inline-size: var(--tg-speak-button-width);
+  color: var(--tg-text-default);
+  text-align: center;
+  --_size: var(--tg-speak-button-size-xl);
+  --_level: 0;
+}
+
+.tg-speak-button:where([data-size='lg']) {
+  --_size: var(--tg-speak-button-size-lg);
+}
+
+.tg-speak-button__stage {
+  display: grid;
+  place-items: center;
+  inline-size: calc(var(--_size) * var(--tg-speak-button-ring-full));
+  aspect-ratio: 1;
+}
+
+.tg-speak-button__ring,
+.tg-speak-button__press {
+  grid-area: 1 / 1;
+  inline-size: var(--_size);
+  block-size: var(--_size);
+  border-radius: var(--tg-radius-full);
+}
+
+.tg-speak-button__ring {
+  background-color: var(--tg-speak-button-ring);
+  opacity: 0;
+  transform: scale(1);
+  transition:
+    opacity var(--tg-motion-fade),
+    transform var(--tg-motion-place);
+}
+
+.tg-speak-button:where([data-phase='listening']) .tg-speak-button__ring {
+  opacity: 1;
+  transform: scale(calc(var(--tg-speak-button-ring-rest) + var(--_level) * (var(--tg-speak-button-ring-full) - var(--tg-speak-button-ring-rest))));
+  transition:
+    opacity var(--tg-motion-fade),
+    transform var(--tg-motion-state);
+}
+
+.tg-speak-button__press {
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 0;
+  border: 0 solid transparent;
+  background-color: var(--_fill);
+  color: var(--_ink);
+  --_radius: var(--tg-radius-full);
+  --_fill: var(--tg-speak-button-fill);
+  --_pressed: var(--tg-speak-button-pressed);
+  --_ink: var(--tg-speak-button-icon);
+}
+
+.tg-speak-button:where([data-phase='denied'], [data-phase='unavailable']) .tg-speak-button__press {
+  --_fill: var(--tg-speak-button-off-fill);
+  --_pressed: var(--tg-speak-button-off-pressed);
+  --_ink: var(--tg-speak-button-off-icon);
+}
+
+.tg-speak-button:where([data-disabled]) .tg-speak-button__press {
+  --_fill: var(--tg-speak-button-disabled-fill);
+  --_ink: var(--tg-speak-button-disabled-icon);
+}
+
+.tg-speak-button__face {
+  display: grid;
+  place-items: center;
+  animation:
+    tg-settle var(--tg-motion-check) both,
+    tg-fade var(--tg-motion-fade) both;
+}
+
+.tg-speak-button__text {
+  display: grid;
+  gap: var(--tg-speak-button-text-gap);
+  max-inline-size: 100%;
+}
+
+.tg-speak-button__label {
+  font: var(--tg-speak-button-label);
+  text-wrap: balance;
+}
+
+.tg-speak-button__hint {
+  color: var(--tg-text-soft);
+  font: var(--tg-speak-button-hint);
+  text-wrap: balance;
+}
+
+.tg-speak-button__hint:where([data-hidden]) {
+  visibility: hidden;
+}
+
+.tg-speak-button__note {
+  color: var(--tg-text-soft);
+  font: var(--tg-speak-button-note);
+  text-wrap: balance;
+}
+
+@media (forced-colors: active) {
+  .tg-speak-button__press {
+    border: var(--tg-line-width-control) solid ButtonText;
+  }
+
+  .tg-speak-button:where([data-phase='listening']) .tg-speak-button__press {
+    border: var(--tg-line-width-selected) solid Highlight;
+  }
+
+  .tg-speak-button:where([data-disabled]) .tg-speak-button__press {
+    border-color: GrayText;
+    color: GrayText;
+  }
+}

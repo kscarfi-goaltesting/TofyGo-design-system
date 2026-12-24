@@ -1,0 +1,81 @@
+import { useRef } from 'react';
+import { useLoadingDelay, useMessages, type SpeakButtonProps as CoreSpeakButtonProps } from '@tofygo/core';
+import { ListenIcon, MicrophoneIcon, MicrophoneOffIcon, SpeakingIcon } from '@tofygo/icons';
+import { Button } from '../Button/Button.tsx';
+import { Icon } from '../Icon/Icon.tsx';
+import { Spinner } from '../Spinner/Spinner.tsx';
+import { Waveform } from '../Waveform/Waveform.tsx';
+import { cx } from '../internal/cx.ts';
+import { useDisabled } from '../internal/disabled.ts';
+import { useLevel } from '../internal/level.ts';
+import { usePress } from '../internal/press.ts';
+import { useReducedMotion } from '../internal/reduced-motion.ts';
+import type { WebProps } from '../internal/web-props.ts';
+
+export interface SpeakButtonProps extends CoreSpeakButtonProps, WebProps<HTMLButtonElement> {}
+
+export function SpeakButton({ text, phase, onStart, onStop, level = 0, onSkip, size = 'xl', disabled: off, privacyNote, testID, className, id, ref }: SpeakButtonProps) {
+  const messages = useMessages().SpeakButton;
+  const disabled = useDisabled(off);
+  const root = useRef<HTMLDivElement>(null);
+  const reduced = useReducedMotion();
+  const listening = phase === 'listening';
+  const waiting = phase === 'asking' || phase === 'processing';
+  const shut = phase === 'denied' || phase === 'unavailable';
+  const late = !['idle', 'waiting'].includes(useLoadingDelay(waiting));
+  useLevel(root, listening && !reduced ? level : 0);
+  const talking = listening || phase === 'asking';
+  const { props, presses } = usePress({
+    onPress: talking ? onStop : onStart,
+    sound: talking ? 'mic-off' : 'mic-on',
+    inactive: disabled || phase === 'processing' || phase === 'unavailable',
+    ref,
+    id,
+  });
+  const inactive = disabled || phase === 'unavailable';
+  const face = late ? 'wait' : listening || phase === 'processing' ? 'wave' : shut ? 'off' : phase === 'heard' ? 'heard' : 'mic';
+  return (
+    <div ref={root} className={cx('tg-speak-button', className)} data-size={size} data-phase={phase} data-disabled={disabled || undefined}>
+      <span className="tg-speak-button__stage">
+        <span className="tg-speak-button__ring" />
+        <button
+          {...props}
+          type="button"
+          className="tg-speak-button__press tg-press"
+          data-disabled={inactive || undefined}
+          data-testid={testID}
+          aria-label={listening ? messages.stop : messages.start(text)}
+          aria-busy={waiting || undefined}
+          aria-disabled={inactive || phase === 'processing' || undefined}
+        >
+          <span key={face} className="tg-speak-button__face">
+            {face === 'wait' ? (
+              <Spinner size="md" delayed={false} label="" tone="inherit" />
+            ) : face === 'wave' ? (
+              <Waveform state="listening" level={listening ? level : 0} tone="inherit" />
+            ) : (
+              <Icon icon={face === 'off' ? MicrophoneOffIcon : face === 'heard' ? SpeakingIcon : MicrophoneIcon} size="lg" tone="inherit" playKey={presses} />
+            )}
+          </span>
+        </button>
+      </span>
+      <span className="tg-speak-button__text">
+        <span role="status" className="tg-speak-button__label">
+          {messages[phase]}
+        </span>
+        {/* Yeri baştan ayrılır: dinleme başlayınca altındaki hiçbir şey kaymaz. */}
+        {phase !== 'unavailable' && (
+          <span className="tg-speak-button__hint" data-hidden={!(listening || phase === 'denied') || undefined}>
+            {phase === 'denied' ? messages.help : messages.stop}
+          </span>
+        )}
+      </span>
+      {shut && onSkip && (
+        <Button icon={ListenIcon} onPress={onSkip} className="tg-speak-button__skip">
+          {messages.skip}
+        </Button>
+      )}
+      {privacyNote && <span className="tg-speak-button__note">{privacyNote}</span>}
+    </div>
+  );
+}

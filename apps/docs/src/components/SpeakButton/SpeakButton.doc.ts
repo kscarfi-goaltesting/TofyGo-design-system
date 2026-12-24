@@ -1,0 +1,55 @@
+import type { ComponentDoc } from '../../doc.ts';
+
+export default {
+  summary: 'Çocuğun konuşmasını dinleyen büyük mikrofon butonu.',
+  when: ['Çocuk bir kelimeyi ya da cümleyi sesli söyleyecekse.', 'Speaking görevinde cevap sesle veriliyorsa.'],
+  whenNot: [
+    { text: 'Çocuk yalnızca dinleyecekse', use: 'AudioButton' },
+    { text: 'Cevap seçerek verilebiliyorsa', use: 'AnswerGroup' },
+    { text: 'Dinlenen ses yalnızca gösterilecekse', use: 'Waveform' },
+  ],
+  anatomy: {
+    story: 'Listening',
+    parts: [
+      { name: 'Buton', selector: '.tg-speak-button__press', text: '96 ya da 120 px. Bir dokunuş başlatır, bir dokunuş bitirir.' },
+      { name: 'Zemin', selector: '.tg-speak-button__ring', text: 'Dinlerken görünür, sesle birlikte büyür.' },
+      { name: 'Cümle', selector: '.tg-speak-button__label', text: 'Şu an ne olduğunu söyler.' },
+      { name: 'Yardımcı satır', selector: '.tg-speak-button__hint', text: 'Ne zaman dokunulacağını ya da kimin yardım edeceğini söyler.' },
+    ],
+  },
+  rules: [
+    { id: 'no-score', do: 'Duyduğunu söylüyor: "I heard you."', dont: 'Yanında söyleyiş puanı yazıyor.', why: 'Puan gören çocuk bir daha konuşmak istemez. Konuşmanın kendisi yeterlidir.' },
+    { id: 'other-way', do: 'İzin yokken "Listen instead" var.', dont: 'İzin yokken çocuk bu ekranda kalıyor.', why: 'İzni çoğu zaman çocuk değil bir büyük kapatır. Görev onsuz da sürmeli.' },
+    { id: 'sentence-near', do: 'Söylenecek cümle butonun üstünde.', dont: 'Ekranda yalnızca mikrofon var.', why: 'Çocuk ne söyleyeceğini aklında tutmak zorunda kalmaz.' },
+  ],
+  behavior: [
+    { topic: 'İzin', text: 'İlk dokunuşta istenir, daha önce değil.' },
+    { topic: 'Dinlerken', text: 'Basılı tutmak gerekmez. Yeniden dokununca söz biter.' },
+    { topic: 'İzin yoksa', text: 'Cümle suçlamaz ve öbür yolu gösterir. Butona dokununca izin yeniden istenir.' },
+    { topic: 'Cihaz dinleyemiyorsa', text: 'Buton kapanır, "Listen instead" kalır.' },
+    { topic: 'Kaydın saklanması', text: 'Bileşen bunu bilemez ve kendisi yazmaz. Uygulama doğru cümleyi `privacyNote` ile verir.' },
+    { topic: 'Efektler', text: 'Dinlerken çalan kelime durur ve bütün efektler susar.' },
+    { topic: 'Bağlanış', text: '`useSpeech` sonucu doğrudan verilir. Mikrofonu dinleyen parçayı uygulama yazar.' },
+  ],
+  motion: {
+    story: 'Interactive',
+    moments: [
+      { when: 'Dinleme başlayınca', what: 'Mikrofonun yerine çubuklar gelir, arkasında zemin açılır.', tokens: ['motion.check', 'motion.fade'] },
+      { when: 'Konuşunca', what: 'Zemin ve çubuklar sesle büyüyüp küçülür.', tokens: ['motion.state'] },
+      { when: 'Söz bitince', what: 'Çubuklar düz bir noktalı çizgiye iner.', tokens: ['motion.place'] },
+    ],
+  },
+  writing: {
+    rules: ['Cümleler hazır gelir. Hiçbiri çocuğun yanlış yaptığını söylemez.', '`privacyNote` ebeveyne yazılır ve yalnızca doğruysa yazılır.'],
+    examples: [
+      { audience: 'child', good: 'Let’s say it once more.', bad: 'Wrong. Try again.' },
+      { audience: 'child', good: 'I heard you.', bad: 'Score: 7 / 10' },
+    ],
+  },
+  accessibility: {
+    keyboard: [{ keys: 'Enter ya da Boşluk', does: 'Dinlemeyi başlatır, yeniden basınca bitirir.' }],
+    says: ['Tap and say: I like cats., button', 'I’m listening.', 'Tap when you finish, button', 'I heard you.'],
+    notes: ['Odak hep aynı butonda kalır.', 'Azaltılmış harekette zemin ve çubuklar durur, cümle aynı kalır.', 'Hiçbir durum yalnızca renkle anlatılmaz: ikon ve cümle de değişir.'],
+  },
+  related: ['AudioButton', 'Waveform', 'AnswerGroup'],
+} satisfies ComponentDoc;
