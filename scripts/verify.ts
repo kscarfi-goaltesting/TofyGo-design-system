@@ -29,6 +29,7 @@ const steps: Step[] = [
   { id: 'site', what: 'Site: kitap ve iki Storybook', run: [node('scripts/build-site.ts', '--out', site)] },
   { id: 'kitap', what: 'Kitap: kırık bağlantı, taşma, erişilebilirlik', needsSite: true, run: [node('apps/kitap/src/denetim.ts')] },
   { id: 'axe-web', what: 'Web: axe, taşma, dokunma alanı, %200 yazı', needsSite: true, run: [node('scripts/audit.ts', '--base', '{site}/storybook', '--jobs', values.jobs)] },
+  { id: 'axe-belge', what: 'Belge sayfaları: hata, kırık bağlantı, axe, taşma', needsSite: true, run: [node('scripts/audit-docs.ts', '--base', '{site}/storybook', '--jobs', values.jobs)] },
   { id: 'axe-native', what: 'React Native önizlemesi: aynı denetim', needsSite: true, run: [node('scripts/audit.ts', '--native', '--base', '{site}/native', '--jobs', values.jobs)] },
   { id: 'gorsel', what: 'Görsel karşılaştırma', needsSite: true, run: [node('scripts/visual.ts', '--base', '{site}/storybook', '--native-base', '{site}/native', '--shard', values.shard)] },
   { id: 'kurulum', what: 'Paketler boş web ve telefon projesinde', run: [['pnpm', 'build'], node('scripts/install-test.ts')] },

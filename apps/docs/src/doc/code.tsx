@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Button, SegmentedControl } from '@tofygo/react';
 import { CheckCircleIcon, CopyIcon } from '@tofygo/icons';
 import type { ExampleCode } from './data.ts';
@@ -20,6 +20,22 @@ export function CopyButton({ text }: { text: string }) {
         {copied && 'Kod kopyalandı'}
       </span>
     </span>
+  );
+}
+
+/** Yana kayan kod klavyeyle de kaydırılır. Sığan kod sekme durağı olmaz. */
+export function CodeText({ text, className }: { text: string; className?: string }) {
+  const box = useRef<HTMLPreElement>(null);
+  const [scrolls, setScrolls] = useState(false);
+  useEffect(() => {
+    const measure = new ResizeObserver(([entry]) => entry && setScrolls(entry.target.scrollWidth > entry.target.clientWidth));
+    measure.observe(box.current!);
+    return () => measure.disconnect();
+  }, [text]);
+  return (
+    <pre ref={box} className={className} {...(scrolls && { tabIndex: 0, role: 'group', 'aria-label': 'Kod' })}>
+      <code>{text}</code>
+    </pre>
   );
 }
 

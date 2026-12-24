@@ -1,8 +1,45 @@
 // Belge verisini denetler: 11 bölüm dolu mu, dil kurallarına uyuyor mu, adı geçen token ve bileşen var mı?
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { brandSpelling, childWords, countWords, longDash, sentences, wordLimits } from '@tofygo/lint/words';
-import type { ComponentDoc } from '../../apps/docs/src/doc.ts';
+import type { ComponentDoc, ScreenDoc } from '../../apps/docs/src/doc.ts';
 import { components, root, type Component } from './components.ts';
+
+/** Yetişkinin okuduğu metin: cümle boyu, uzun çizgi, marka adı. */
+function language(prose: string[]): string[] {
+  return prose.flatMap((text) => [
+    ...sentences(text).filter((sentence) => countWords(sentence) > wordLimits.adult).map((sentence) => `cümle ${countWords(sentence)} kelime, en çok ${wordLimits.adult}: "${sentence.slice(0, 80)}…"`),
+    ...(longDash.test(text) ? [`uzun çizgi kullanma: "${text.slice(0, 60)}…"`] : []),
+    ...(brandSpelling.test(text) ? [`marka adı yanlış: "${text.slice(0, 60)}…"`] : []),
+  ]);
+}
+
+/** Kopyalanacak kod iki platformda da çalışır: HTML öğesi ve kitaplık dışı içe aktarma yoktur. */
+function portable(text: string): string[] {
+  const allowed = /^(?:@tofygo\/(?:ui|icons|art)(?:\/|$)|react$|\.)/;
+  return [
+    ...[...text.matchAll(/(?<![\w)\]])<([a-z]\w*)[\s/>]/g)].map(([, tag]) => `HTML öğesi: <${tag}>`),
+    ...[...text.matchAll(/^import .* from '([^']+)';/gm)].filter(([, from]) => !allowed.test(from!)).map(([, from]) => `içe aktarma: ${from}`),
+  ];
+}
+
+/** Altı örnek ekran: belgesinin dili ve kodunun iki platforma da uygunluğu. */
+export async function checkScreens(): Promise<string[]> {
+  const folder = `${root}apps/docs/src/screens`;
+  const problems = await Promise.all(
+    readdirSync(folder, { withFileTypes: true }).filter((entry) => entry.isDirectory()).map(async ({ name }) => {
+      const { default: doc } = (await import(`${folder}/${name}/${name}.doc.ts`)) as { default: ScreenDoc };
+      const stories = readFileSync(`${folder}/${name}/${name}.stories.tsx`, 'utf8');
+      return [
+        ...language([doc.summary, ...doc.tryIt, ...doc.why.map(({ text }) => text)]),
+        ...(doc.tryIt.length < 3 ? ['tryIt en az üç adım ister'] : []),
+        ...(doc.why.length < 3 ? ['why en az üç gerekçe ister'] : []),
+        ...(doc.views ?? []).filter(({ story }) => !stories.includes(`export const ${story}:`)).map(({ story }) => `"${story}" diye bir hikâye yok`),
+        ...portable(readFileSync(`${folder}/${name}/${name}.tsx`, 'utf8')),
+      ].map((problem) => `ekran ${name}: ${problem}`);
+    }),
+  );
+  return problems.flat();
+}
 
 export async function checkDocs(targets: Component[]): Promise<string[]> {
   const meta = JSON.parse(readFileSync(`${root}packages/tokens/dist/meta.json`, 'utf8')) as { id: string }[];
@@ -31,11 +68,9 @@ export async function checkDocs(targets: Component[]): Promise<string[]> {
     for (const audience of c.audience) if (doc.writing.rules.length && !doc.writing.examples.some((example) => example.audience === audience)) say(`writing.examples içinde "${audience}" örneği yok`);
 
     const prose = [doc.summary, ...doc.when, ...doc.whenNot.map((x) => x.text), ...doc.anatomy.parts.map((x) => x.text), ...doc.rules.flatMap((x) => [x.do, x.dont, x.why]), ...doc.behavior.map((x) => x.text), ...doc.motion.moments.flatMap((x) => [x.when, x.what]), ...doc.writing.rules, ...doc.accessibility.keyboard.map((x) => x.does), ...(doc.accessibility.notes ?? [])];
-    for (const text of prose) {
-      for (const sentence of sentences(text)) if (countWords(sentence) > wordLimits.adult) say(`cümle ${countWords(sentence)} kelime, en çok ${wordLimits.adult}: "${sentence.slice(0, 80)}…"`);
-      if (longDash.test(text)) say(`uzun çizgi kullanma: "${text.slice(0, 60)}…"`);
-      if (brandSpelling.test(text)) say(`marka adı yanlış: "${text.slice(0, 60)}…"`);
-    }
+    language(prose).forEach(say);
+    const example = `${base}${suffix}.example.tsx`;
+    if (existsSync(example)) portable(readFileSync(example, 'utf8')).forEach((problem) => say(`örnekte ${problem}`));
     for (const { audience, good } of doc.writing.examples) {
       if (audience === 'child' && childWords.test(good)) say(`çocuğa denmeyen kelime: "${good}"`);
       if (audience === 'child') for (const sentence of sentences(good)) if (countWords(sentence) > wordLimits.child) say(`çocuk cümlesi en çok ${wordLimits.child} kelime: "${good}"`);

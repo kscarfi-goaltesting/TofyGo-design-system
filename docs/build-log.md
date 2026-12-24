@@ -2,6 +2,22 @@
 
 Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
+## Belge sayfaları
+
+**Üç bileşenin sayfası hiç yoktu.** Belge sayfaları web hikâyelerinden üretiliyor; yalnızca native olan `KeyboardAwareForm`, `PullToRefresh` ve `SwipeActions` bu yüzden ana Storybook'ta görünmüyordu. "120 bileşenin belgesi var" sözüm o ana kadar 117 için doğruydu. Sayfaları yazıldı. Kural: sayı sayılarak söylenir. `scripts/build-site.ts` artık matristeki her bileşenin sayfasını arar, eksik varsa durur.
+
+**Belge sayfaları hiç denetlenmemişti.** Hikâyeleri dört modda denetliyordum, onları saran sayfaları değil. `scripts/audit-docs.ts` yazılınca 141 sayfanın 95'inde 119 bulgu çıktı: atlanan başlık sırası, büyük yazıda taşan listeler, klavyeyle kaydırılamayan kod kutuları, okunmayan renk etiketleri. Hepsi kaynağında düzeltildi. Kural: kullanıcının gördüğü her sayfa bir denetimden geçer.
+
+- *Dev harf küçücüktü.* Yazı sayfasının kapağındaki "Aa" 240 yerine 36 px çiziliyordu: `font` kısaltması üstten gelen boyu eziyordu. Denetçi bunu göremez, görüntüye bakınca gördüm.
+
+**Panel yanlış boyu seçili gösteriyordu.** Button sayfası `lg` çiziyor, prop panelinde `xs` seçili duruyordu. Varsayılanı kitleden gelen prop'un değeri belgede yazılı değildi. Artık `@default` etiketi zorunlu, `api.ts --described` eksik olanı yakalar.
+
+**Örnekler çocuktan ad soruyordu.** İki form örneği "Your name" diye soruyordu ve çocuk görünümünde çiziliyordu. Bu, ilk kuralımıza aykırıydı. Metinler değişti; yetişkin ekranını anlatan kural çizimleri artık yetişkin kitlesiyle gösterilir.
+
+**Kaybolan tıklama.** Web'de sayı alanına sınırı aşan bir sayı yazıp alttaki butona basınca, alandan çıkış cümlesi beliriyor, buton aşağı kayıyor ve tıklama boşa gidiyordu. Öbür yazı alanlarındaki aynı hatayı daha önce düzeltmiştim, `NumberInput` atlanmıştı. Kural: bir hata bulununca aynı kalıbı taşıyan bütün bileşenlere bakılır.
+
+**Seçili satır açılışta görünmüyordu.** Native `Select` geniş pencerede listeyi seçili satıra kaydıramıyordu: kaydırma, panelin boyu belli olmadan çalışıyordu. Kaydırmayı artık panelin kendisi yapar.
+
 ## Telefonda denenirken
 
 Bileşenler GitHub'daki Android emülatöründe ve iPhone simülatöründe çizildi. Aşağıdakilerin hiçbiri web önizlemesinde görünmüyordu. Sonuncusu dışında hepsi `packages/react-native` içinde düzeldi.

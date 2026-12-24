@@ -103,7 +103,6 @@ function ScreenStage({ views, audience, first }: { views: { id: string; label: s
             { value: 'native', label: 'Native' },
           ]}
         />
-        <SegmentedControl label="Cihaz" hideLabel size="sm" value={device} onChange={setDevice} options={Object.entries(devices).map(([value, { label }]) => ({ value, label }))} />
         <SegmentedControl
           label="Tema"
           hideLabel
@@ -115,6 +114,7 @@ function ScreenStage({ views, audience, first }: { views: { id: string; label: s
             { value: 'dark', label: 'Koyu' },
           ]}
         />
+        <SegmentedControl label="Cihaz" hideLabel size="sm" value={device} onChange={setDevice} options={Object.entries(devices).map(([value, { label }]) => ({ value, label }))} />
         <Button size="sm" variant="quiet" icon={RetryIcon} onPress={() => setRound(round + 1)}>
           Baştan başlat
         </Button>

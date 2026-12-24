@@ -98,7 +98,7 @@ export function ColorPage() {
   const tokens = useTokenMeta();
   const { theme } = useDocGlobals();
   const value = (id: string) => tokens.find((token) => token.id === id)?.value as string;
-  const [ink, paper] = [value('ref.night-train.700'), value('ref.white')];
+  const [ink, paper] = [value('ref.night-train.900'), value('ref.white')];
   const raw = (family: string) => tokens.filter((token) => token.id.startsWith(`ref.${family}.`));
   return (
     <Page

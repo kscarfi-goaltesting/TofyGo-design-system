@@ -36,7 +36,7 @@ function Messages() {
   return (
     <>
       <SearchField label="Metin ara" size="sm" value={query} onChange={setQuery} placeholder="Close, kapat, Toast…" resultCount={text ? shown.flatMap(({ rows }) => rows).length : undefined} emptyMessage="Sonuç yok. Daha kısa bir kelime deneyin." />
-      <div className="doc-table doc-messages" tabIndex={0} role="region" aria-label="Hazır metinler">
+      <div className="doc-table doc-messages" tabIndex={0} role="region" aria-label="Hazır metinler tablosu">
         <table>
           <caption>Hazır metinler</caption>
           <thead>

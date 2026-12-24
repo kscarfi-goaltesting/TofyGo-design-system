@@ -3,7 +3,7 @@ import * as icons from '@tofygo/icons';
 import type { IconData } from '@tofygo/icons';
 import { iconCategories, iconMeta, type IconMeta } from '@tofygo/icons/meta';
 import { Button, Icon, SearchField, SegmentedControl, Select } from '@tofygo/react';
-import { CopyButton } from '../doc/code.tsx';
+import { CodeText, CopyButton } from '../doc/code.tsx';
 import { Facts, List, PageRules, Table } from '../doc/kit.tsx';
 import { Hero, Page, Section } from '../doc/layout.tsx';
 import { Snippet } from '../doc/motion.tsx';
@@ -44,9 +44,7 @@ function Picked({ meta }: { meta: IconMeta }) {
         <p>
           {sources[meta.source]}. {meta.childAllowed ? 'Çocuk ekranında kullanılabilir.' : 'Yalnızca yetişkin ekranında.'} {meta.motion && `Hareketi: ${meta.motion}.`}
         </p>
-        <pre className="doc-icon-detail__code">
-          <code>{code}</code>
-        </pre>
+        <CodeText text={code} className="doc-icon-detail__code" />
         <div className="doc-switchrow">
           <CopyButton text={code} />
           {meta.motion && (

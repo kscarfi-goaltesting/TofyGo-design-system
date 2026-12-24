@@ -3,7 +3,7 @@ import { Button, SegmentedControl } from '@tofygo/react';
 import { RetryIcon } from '@tofygo/icons';
 import { getTokens, type Bezier, type Motion } from '@tofygo/tokens/native';
 import type { ComponentDoc } from '../doc.ts';
-import { CopyButton } from './code.tsx';
+import { CodeText, CopyButton } from './code.tsx';
 import type { TokenMeta } from './data.ts';
 import { Phone } from './stage.tsx';
 import { LiveView, type LiveStory } from './story.tsx';
@@ -111,7 +111,7 @@ export function MotionLab({ doc, story, audience, tokens, phone }: { doc: Compon
       <ol className="doc-motion__moments">
         {doc.moments.map((moment) => (
           <li key={moment.when} className="doc-motion__moment">
-            <h4 className="doc-h4">{moment.when}</h4>
+            <h3 className="doc-h4">{moment.when}</h3>
             <p>{moment.what}</p>
             <Timeline tokens={moment.tokens} scale={scale} meta={meta} audience={audience} />
           </li>
@@ -134,9 +134,7 @@ export function Snippet({ title, text }: { title: string; text: string }) {
         <span>{title}</span>
         <CopyButton text={text} />
       </div>
-      <pre>
-        <code>{text}</code>
-      </pre>
+      <CodeText text={text} />
     </div>
   );
 }

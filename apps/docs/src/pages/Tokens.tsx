@@ -44,8 +44,8 @@ function Explorer({ tokens }: { tokens: TokenMeta[] }) {
       <ul className="doc-tokens">
         {found.map((token) => (
           <li key={`${token.layer}-${token.id}`}>
-            <CopyTile text={token.css ?? token.id} label={token.css ?? token.id} className="doc-tokens__name">
-              <code>{token.id}</code>
+            <CopyTile text={token.css ?? token.id} label={`${token.id}, ${token.css ?? 'yalnızca derlemede'}`} className="doc-tokens__name">
+              <code>{token.id}</code>{' '}
               <span>{token.css ?? 'yalnızca derlemede'}</span>
             </CopyTile>
             <TokenValue token={token} />

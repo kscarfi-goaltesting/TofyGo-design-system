@@ -21,6 +21,7 @@
   color: var(--tg-text-default);
   font: var(--tg-type-body);
   text-wrap: pretty;
+  overflow-wrap: break-word;
 }
 
 /* Canlı örneğin içine dokunmaz: bileşen kendi kutusunu kendisi kurar, eksiği burada saklanmasın. */
@@ -102,6 +103,7 @@
 .doc-link {
   color: var(--tg-text-link);
   font-weight: 600;
+  overflow-wrap: anywhere;
 }
 
 /* Gövde: okuma sütunu ve geniş ekranda içindekiler */
@@ -222,6 +224,7 @@
   position: relative;
   padding: var(--tg-space-lg) var(--tg-space-md);
   background-color: var(--tg-surface-canvas);
+  overflow-wrap: normal;
   /* token-dışı: tam ekran örnek belgede bir telefon ekranı boyunda durur */
   --tg-screen-height: 40rem;
 }
@@ -384,6 +387,11 @@
   align-items: end;
 }
 
+.doc-play__props > * {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
 .doc-play__code,
 .doc-snippet {
   display: flex;
@@ -450,9 +458,14 @@
   background-color: var(--tg-surface-raised);
 }
 
+.doc-when > li,
+.doc-words > li {
+  overflow-wrap: anywhere;
+}
+
 .doc-when > li {
   display: grid;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: auto minmax(0, 1fr);
   gap: var(--tg-space-xs);
 }
 
@@ -657,11 +670,13 @@
 
 .doc-words {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--tg-space-xs);
 }
 
 .doc-words > li {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--tg-space-xs) var(--tg-space-md);
   align-items: center;
   padding: var(--tg-space-sm) var(--tg-space-md);
@@ -671,7 +686,7 @@
 
 @container doc (min-width: tg(breakpoint.md)) {
   .doc-words > li {
-    grid-template-columns: var(--doc-w-2xs) 1fr 1fr;
+    grid-template-columns: var(--doc-w-2xs) minmax(0, 1fr) minmax(0, 1fr);
   }
 }
 
@@ -1016,7 +1031,6 @@
 
 .doc .doc-device__screen {
   box-sizing: content-box;
-  margin-inline: auto;
   overflow: clip;
   border: 8px solid var(--tg-tone-night-surface); /* token-dışı: tablet çerçevesi */
   border-radius: 32px; /* token-dışı: tablet çerçevesi */
@@ -1030,7 +1044,11 @@
   transform-origin: 0 0;
 }
 
+/* Çerçevenin kenarı ölçülen genişliğin dışındadır: ızgara onu iki yana eşit taşırır. */
 .doc-device {
+  display: grid;
+  grid-template-columns: 100%;
+  justify-items: center;
   padding-inline: var(--tg-space-xs);
 }
 
