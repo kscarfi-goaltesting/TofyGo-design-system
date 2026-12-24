@@ -15,7 +15,8 @@ export function Heading({ children, level, size = sizeOf(level), align, lang, te
   const t = useTokens();
   const ink = useInk();
   const wide = useAtLeast('lg');
-  const type = useDisplayType(t.type[size][wide ? 'wide' : 'narrow']);
+  const type = t.type[size][wide ? 'wide' : 'narrow'];
+  const displayType = useDisplayType(type);
   const rowItem = useRowItem();
   return (
     <NativeText
@@ -27,9 +28,9 @@ export function Heading({ children, level, size = sizeOf(level), align, lang, te
       // Son satırda tek kelime kalmaz: Android satırları dengeler, iOS kelimeyi aşağı iter.
       textBreakStrategy="balanced"
       lineBreakStrategyIOS="push-out"
-      style={[type, { color: ink, textAlign: align === 'center' ? 'center' : 'auto' }, rowItem, style]}
+      style={[displayType, { color: ink, textAlign: align === 'center' ? 'center' : 'auto' }, rowItem, style]}
     >
-      <InTextContext value>{children}</InTextContext>
+      <InTextContext value={type}>{children}</InTextContext>
     </NativeText>
   );
 }

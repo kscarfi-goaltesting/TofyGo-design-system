@@ -7,6 +7,7 @@ import { Icon } from '../Icon/Icon.tsx';
 import { Text } from '../Text/Text.tsx';
 import { TokensContext, useEffects, useTofy, useTokens } from '../TofyProvider/context.ts';
 import { useFitItem } from '../internal/container.tsx';
+import { useSunkenBy } from '../internal/font-line.ts';
 import { InkContext, InTextContext } from '../internal/ink.ts';
 import { isOutside } from '../internal/link.ts';
 import type { NativeProps } from '../internal/native-props.ts';
@@ -34,7 +35,9 @@ export function Link({ children, href, onPress, external = isOutside(href), stan
   const fitItem = useFitItem();
   const [pressed, setPressed] = useState(false);
   // Yazının dışında duran bağlantı boyunu ve rengini kimseden alamaz: istenmese de tek başına duran hâliyle çizilir.
-  const standalone = !use(InTextContext) || alone;
+  const around = use(InTextContext);
+  const standalone = !around || alone;
+  const sunkenBy = useSunkenBy(around);
 
   // Çocuk uygulamanın dışına çıkmaz: yazı kalır, bağlantı olmaz.
   if (external && audience === 'child') {
@@ -105,7 +108,7 @@ export function Link({ children, href, onPress, external = isOutside(href), stan
         <>
           {/* U+2060: ok, yazının son kelimesinden ayrılıp tek başına alt satıra inmez. */}
           {'\u2060'}
-          <View style={{ paddingStart: t.link.gap, transform: [{ translateY: t.link.iconDrop }] }}>{arrow}</View>
+          <View style={{ paddingStart: t.link.gap, transform: [{ translateY: t.link.iconDrop - sunkenBy }] }}>{arrow}</View>
         </>
       )}
     </NativeText>
