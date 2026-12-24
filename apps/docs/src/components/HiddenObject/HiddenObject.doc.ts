@@ -24,11 +24,14 @@ export default {
   ],
   behavior: [
     { topic: 'Sıra', text: 'Beklenmez. Çocuk önce hangisini bulursa o sayılır.' },
-    { topic: 'Boş yere dokunma', text: 'Parmağın değdiği yerde bir pati izi belirip silinir. Dördüncü dokunuşta nesnenin yeri gösterilir.' },
+    { topic: 'Hata hâli', text: 'Boş yere dokununca parmağın değdiği yerde bir pati izi belirip silinir. Dördüncü dokunuşta nesnenin yeri gösterilir.' },
     { topic: 'Liste', text: 'İlk dokunuş nesneyi seçer, ikincisi yerini gösterir, üçüncüsü bulundu sayar.' },
     { topic: 'Dokunma alanı', text: 'Küçük nesne 48 px’e tamamlanır. Üst üste binenlerden küçüğü öndedir.' },
     { topic: 'Kendi görselin', text: '`source` ile verilir. Oranı 16:9 olmalıdır, yoksa nesnelerin yeri kayar.' },
     { topic: 'Yer ölçüsü', text: '`x`, `y`, `width` ve `height` sahnenin sol üstünden 0 ile 1 arası verilir.' },
+    { topic: 'Dar kap', text: 'Sahne kabını doldurur ve oranını korur, nesneler onunla küçülür. Liste sahnenin altındadır.' },
+    { topic: 'Uzun metin', text: 'Nesnenin adı listede alt satıra iner. Sahnenin üstüne yazı konmaz.' },
+    { topic: 'Boş hâl', text: 'Hepsi bulununca liste kalkmaz, “You found them all.” yazar.' },
   ],
   motion: {
     story: 'Default',
@@ -51,7 +54,7 @@ export default {
       { keys: 'Enter ya da Boşluk', does: 'Nesneyi seçer, yerini gösterir ve bulur.' },
     ],
     says: ['A ferry by the sea. A tea stand, image', 'Find the teapot.', 'teapot, button, current', 'Look here for the teapot, button', 'You found the teapot.'],
-    notes: ['Sahne fare ve parmak içindir; aynı işin tamamı listeden yapılır.', 'Halka koyu ve renkli iki çizgidir, her zeminde görünür.', 'Tofy süstür, ekran okuyucu onu atlar.'],
+    notes: ['Sahne fare ve parmak içindir; aynı işin tamamı listeden yapılır.', 'Nesnenin adı İngilizce, çevresindeki cümle arayüzün dilinde okunur. Native’de ad tek dil taşır.', 'Halka koyu ve renkli iki çizgidir, her zeminde görünür.', 'Tofy süstür, ekran okuyucu onu atlar.'],
   },
   related: ['TofyStage', 'MatchPair', 'GameCard', 'Image'],
 } satisfies ComponentDoc;

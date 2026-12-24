@@ -146,7 +146,7 @@
   font: var(--tg-hidden-object-remaining);
 }
 
-.tg-hidden-object__line :where(span) {
+.tg-hidden-object__line > :where(span) {
   display: block;
   animation: tg-fade var(--tg-motion-fade) backwards;
 }

@@ -46,6 +46,7 @@ function Item({ text, name, status, onPress }: ItemProps) {
       radius={token.radius}
       line={line}
       aria-label={name}
+      accessibilityLanguage={name === text ? 'en' : undefined}
       {...pressedState(status === 'target' || status === 'hint' || undefined)}
       style={[styles.item, { gap: token.iconGap, minHeight: token.height, paddingHorizontal: token.paddingX - line, borderWidth: line, borderColor: token.border.default, backgroundColor: token.fill.default }]}
     >
@@ -53,7 +54,9 @@ function Item({ text, name, status, onPress }: ItemProps) {
       <InkContext value={ink}>
         <Icon icon={status === 'found' ? CheckIcon : status === 'hint' ? LightbulbIcon : SearchIcon} tone="inherit" />
       </InkContext>
-      <Text style={[token.type, { color: ink }]}>{text}</Text>
+      <Text accessibilityLanguage="en" style={[token.type, { color: ink }]}>
+        {text}
+      </Text>
     </PressBox>
   );
 }

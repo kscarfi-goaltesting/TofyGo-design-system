@@ -1,4 +1,4 @@
-import { useState, type CSSProperties, type MouseEvent } from 'react';
+import { useId, useState, type CSSProperties, type MouseEvent } from 'react';
 import { loadScene, sceneAspectRatio } from '@tofygo/art';
 import { HiddenObjectTexts, sceneHit, useHiddenObjects, useMessages, type HiddenObjectProps as CoreHiddenObjectProps, type HiddenObjectTarget } from '@tofygo/core';
 import { CheckIcon, LightbulbIcon, SearchIcon } from '@tofygo/icons';
@@ -9,27 +9,34 @@ import { cx } from '../internal/cx.ts';
 import { PawGlyph } from '../internal/paw.tsx';
 import { usePress } from '../internal/press.ts';
 import { SvgArt } from '../internal/SvgArt.tsx';
+import { withWord } from '../internal/spoken.tsx';
 import type { WebProps } from '../internal/web-props.ts';
 
 export interface HiddenObjectProps extends CoreHiddenObjectProps, WebProps<HTMLDivElement> {}
 
 interface ItemProps {
   text: string;
-  /** Okuyucunun duyduğu ad. */
-  name: string;
+  /** Okuyucunun duyduğu cümle. Verilmezse ad kelimenin kendisidir. */
+  say?: ((object: string) => string) | undefined;
   status: 'hidden' | 'target' | 'hint' | 'found';
   onPress: () => void;
 }
 
-function Item({ text, name, status, onPress }: ItemProps) {
+function Item({ text, say, status, onPress }: ItemProps) {
+  const nameId = useId();
   const { props } = usePress({ onPress, inactive: status === 'found', sound: status === 'hint' ? null : status === 'target' ? 'hint' : 'select' });
   return (
     <li>
-      <button {...props} type="button" className="tg-hidden-object__item tg-press" data-status={status} aria-label={name} aria-current={status === 'target' || status === 'hint' || undefined} aria-disabled={status === 'found' || undefined}>
+      <button {...props} type="button" className="tg-hidden-object__item tg-press" data-status={status} lang={say ? undefined : 'en'} aria-labelledby={say && nameId} aria-current={status === 'target' || status === 'hint' || undefined} aria-disabled={status === 'found' || undefined}>
         <span className="tg-state" data-visible={status === 'hidden' ? undefined : true} />
         <Icon icon={status === 'found' ? CheckIcon : status === 'hint' ? LightbulbIcon : SearchIcon} tone="inherit" />
-        <span>{text}</span>
+        <span lang="en">{text}</span>
       </button>
+      {say && (
+        <span id={nameId} hidden>
+          {withWord(say, text)}
+        </span>
+      )}
     </li>
   );
 }
@@ -69,7 +76,8 @@ export function HiddenObject({ label, scene, source, alt, objects, onFound, onDo
     game.tap(hit);
   };
 
-  const line = cheer ? messages.found(textOf(cheer)) : done ? messages.done : hinted === target ? messages.hint(textOf(target)) : messages.find(textOf(target));
+  const about = cheer ?? target;
+  const tell = cheer ? messages.found : done ? () => messages.done : hinted === target ? messages.hint : messages.find;
   return (
     <div ref={ref} id={id} className={cx('tg-hidden-object', className)} role="group" aria-label={label} data-testid={testID}>
       {/* Sahneye parmakla ve fareyle dokunulur. Klavye ve ekran okuyucu aynı işi alttaki listeden yapar. */}
@@ -99,7 +107,7 @@ export function HiddenObject({ label, scene, source, alt, objects, onFound, onDo
       <div className="tg-hidden-object__stage">
         <div className="tg-hidden-object__words">
           <p className="tg-hidden-object__line" role="status">
-            <span key={line}>{line}</span>
+            <span key={tell(textOf(about))}>{withWord(tell, textOf(about))}</span>
           </p>
           {!done && <p className="tg-hidden-object__remaining">{messages.remaining(game.remaining)}</p>}
         </div>
@@ -113,7 +121,7 @@ export function HiddenObject({ label, scene, source, alt, objects, onFound, onDo
             <Item
               key={object.id}
               text={object.text}
-              name={status === 'found' ? messages.found(object.text) : status === 'hint' ? messages.hint(object.text) : object.text}
+              say={status === 'found' ? messages.found : status === 'hint' ? messages.hint : undefined}
               status={status}
               onPress={() => (status === 'hint' ? game.tap(object.id) : status === 'target' ? game.hint() : game.aim(object.id))}
             />

@@ -86,4 +86,16 @@ describe('HiddenObject', () => {
     await touch(container, 0.45, 0.6);
     expect(list.getBoundingClientRect().top).toBe(top);
   });
+
+  it('nesnenin adı İngilizce, cümle arayüzün dilinde okunur', async () => {
+    const { container } = await render(game(), { locale: 'tr' });
+    const item = container.querySelector('.tg-hidden-object__item')!;
+    expect(item.getAttribute('lang')).toBe('en');
+    const line = container.querySelector('[role=status]')!;
+    expect([...line.querySelectorAll('[lang=en]')].map((node) => node.textContent)).toEqual(['cup']);
+    expect(line.textContent!.length).toBeGreaterThan(3);
+    (item as HTMLElement).click();
+    await vi.waitFor(() => expect(item.getAttribute('lang')).toBeNull());
+    expect(document.getElementById(item.getAttribute('aria-labelledby')!)!.querySelector('[lang=en]')!.textContent).toBe('cup');
+  });
 });
