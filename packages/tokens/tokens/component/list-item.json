@@ -154,7 +154,7 @@
         "value": 120,
         "unit": "px"
       },
-      "$description": "Yazının istediği en dar genişlik. Sığmazsa sondaki bilgi alt satıra iner"
+      "$description": "Kısa adın altındaki açıklamaya kalan en dar yer. Sığmazsa sondaki bilgi alt satıra iner"
     },
     "wrap-gap": {
       "$value": {

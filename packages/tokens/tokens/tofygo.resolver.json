@@ -339,9 +339,6 @@
           "$ref": "./component/textarea.json"
         },
         {
-          "$ref": "./component/theme-switch.json"
-        },
-        {
           "$ref": "./component/time-picker.json"
         },
         {

@@ -3,7 +3,7 @@
   "calendar": {
     "day": {
       "$type": "dimension",
-      "$description": "Gün kutusu. Yedisi ve aralarındaki boşluk sığmıyorsa takvim dar biçime geçer",
+      "$description": "Gün kutusunun yüksekliği ve en çok genişliği. Dar kapta `lg` da `md` kadar daralır; `md` kutusu yedi kez sığmıyorsa dar biçime geçilir",
       "md": { "$value": "{size.control.md}" },
       "lg": { "$value": "{size.control.lg}" }
     },
@@ -13,7 +13,11 @@
       "md": { "$value": "{radius.control.md}" },
       "lg": { "$value": "{radius.control.lg}" }
     },
-    "gap": { "$type": "dimension", "$value": "{space.xs}" },
+    "gap": { "$type": "dimension", "$value": "{space.xs}", "$description": "Ay adı, gün adları ve ızgara arası; dar biçimde kutular arası" },
+    "overhang": { "$type": "dimension", "$value": "{space.sm}", "$description": "Gün kutuları kabın iç boşluğuna iki yanda en çok bu kadar taşar" },
+    "inset": { "$type": "dimension", "$value": { "value": 2, "unit": "px" }, "$description": "Yastık 48 px’lik kutunun bu kadar içinde durur" },
+    "dot": { "$type": "dimension", "$value": { "value": 4, "unit": "px" }, "$description": "Bugünün noktası" },
+    "dot-gap": { "$type": "dimension", "$value": { "value": 4, "unit": "px" }, "$description": "Nokta ile çerçeve arası" },
     "section-gap": { "$type": "dimension", "$value": "{space.sm}", "$description": "Seçim satırı, ay adı, ızgara ve alttaki cümle arası" },
     "slide": { "$type": "dimension", "$value": { "value": 48, "unit": "px" }, "$description": "Yeni ay bu kadar yandan gelir" },
     "type": {
@@ -29,8 +33,7 @@
     },
     "part": { "$type": "typography", "$value": "{type.field.sm}", "$description": "Dar biçimde ay ve yıl adları" },
     "part-strong": { "$type": "typography", "$value": "{type.control.sm}" },
-    "word": { "$type": "typography", "$value": "{type.helper-strong}", "$description": "Bugünün altındaki kelime" },
-    "weekday": { "$type": "typography", "$value": "{type.helper}" },
+    "weekday": { "$type": "typography", "$value": "{type.helper}", "$description": "Gün adı: ızgaranın başında, dar biçimde sayının altında" },
     "text": {
       "$type": "color",
       "default": { "$value": "{text.default}" },

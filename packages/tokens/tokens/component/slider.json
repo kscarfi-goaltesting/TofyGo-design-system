@@ -95,15 +95,27 @@
       },
       "disabled": {
         "$value": "{border.disabled}"
-      }
+      },
+      "$description": "Seçilen kısım. Kapalıyken de raydan ayrılır"
     },
     "empty": {
       "$type": "color",
-      "$value": "{fill.progress.empty}"
+      "default": {
+        "$value": "{fill.progress.empty}"
+      },
+      "disabled": {
+        "$value": "{fill.disabled}"
+      }
     },
     "knob": {
       "$type": "color",
-      "$value": "{fill.knob}"
+      "default": {
+        "$value": "{fill.knob}"
+      },
+      "disabled": {
+        "$value": "{surface.raised}",
+        "$description": "Koyu modda parlamaz, zemine yaklaşır"
+      }
     },
     "border": {
       "$type": "color",
@@ -114,7 +126,7 @@
         "$value": "{fill.primary.pressed}"
       },
       "disabled": {
-        "$value": "{border.disabled}"
+        "$value": "{border.control}"
       }
     },
     "notch": {
@@ -132,6 +144,10 @@
       "empty": {
         "$type": "color",
         "$value": "{icon.soft}"
+      },
+      "disabled": {
+        "$type": "color",
+        "$value": "{border.control}"
       }
     }
   }

@@ -53,6 +53,27 @@
     "notch-color": {
       "$value": "{fill.primary.pressed}",
       "$description": "Dolu çubuğun bir ton koyusu. Süstür, bilgiyi sayı taşır"
+    },
+    "print": {
+      "$type": "dimension",
+      "$description": "Biten sorunun dolu kısımda bıraktığı pati izi",
+      "size": {
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        }
+      },
+      "sway": {
+        "$value": {
+          "value": 2,
+          "unit": "px"
+        },
+        "$description": "İzler bir yukarı bir aşağı basar"
+      }
+    },
+    "print-color": {
+      "$value": "{text.on-primary}",
+      "$description": "Pati izi. Süstür, bilgiyi sayı taşır"
     }
   }
 }

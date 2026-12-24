@@ -90,6 +90,14 @@
         }
       }
     },
+    "padding-snug": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$description": "Dar kapta, satır bölünmeden önce parçanın indiği yan boşluk"
+    },
     "inset": {
       "$type": "dimension",
       "$value": {

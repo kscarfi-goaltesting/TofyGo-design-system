@@ -52,6 +52,21 @@
         "unit": "px"
       }
     },
+    "preview": {
+      "$description": "Belgede alttan gelen panelin durduğu alçak telefon",
+      "width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 400,
+          "unit": "px"
+        }
+      },
+      "page": {
+        "$type": "dimension",
+        "$value": "{space.xl}",
+        "$description": "Panelin üstünde kalan sayfa şeridi"
+      }
+    },
     "$type": "color",
     "fill": {
       "$value": "{surface.overlay}"

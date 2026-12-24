@@ -146,6 +146,10 @@
       "selected": {
         "$value": "{fill.primary.default}"
       },
+      "correct": {
+        "$value": "{fill.correct.strong}",
+        "$description": "Doğru sonuçta seçili kutu. Boş kutu renklenmez"
+      },
       "read-only": {
         "$value": "{surface.sunken}"
       },
@@ -161,9 +165,6 @@
       "hover": {
         "$value": "{border.control-hover}"
       },
-      "correct": {
-        "$value": "{border.correct}"
-      },
       "not-yet": {
         "$value": "{border.not-yet}"
       },
@@ -175,6 +176,9 @@
       "$type": "color",
       "default": {
         "$value": "{text.on-primary}"
+      },
+      "correct": {
+        "$value": "{text.on-correct-strong}"
       },
       "disabled": {
         "$value": "{text.disabled}"

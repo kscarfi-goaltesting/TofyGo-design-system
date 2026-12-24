@@ -32,13 +32,57 @@
         }
       }
     },
-    "trace": {
+    "least": {
       "$type": "dimension",
       "$value": {
         "value": 8,
         "unit": "px"
       },
-      "$description": "Sıfırın izi: satır boş kalmaz, çubuk da uzamaz"
+      "$description": "Sıfırdan büyük en küçük değerin eni: çubuk seçilir, köşesi yuvarlak kalır"
+    },
+    "zero": {
+      "width": {
+        "$type": "dimension",
+        "$value": "{line-width.control}"
+      },
+      "fill": {
+        "$type": "color",
+        "$value": "{border.control}"
+      },
+      "$description": "Sıfırda çubuk yoktur, yalnızca ölçeğin başladığı yerde ince bir çizgi durur"
+    },
+    "print": {
+      "$description": "`marks=\"paw\"`: her sayı bir pati izi. Dar kapta izler birlikte küçülür",
+      "size": {
+        "$type": "dimension",
+        "md": {
+          "$value": {
+            "value": 24,
+            "unit": "px"
+          }
+        },
+        "lg": {
+          "$value": {
+            "value": 32,
+            "unit": "px"
+          }
+        }
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": {
+          "value": 4,
+          "unit": "px"
+        }
+      },
+      "empty": {
+        "$type": "color",
+        "$value": "{fill.progress.empty}"
+      },
+      "full": {
+        "$type": "color",
+        "$value": "{fill.progress.full}"
+      }
     },
     "row-gap": {
       "$type": "dimension",
