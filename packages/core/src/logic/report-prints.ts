@@ -1,0 +1,10 @@
+import { mostPrints } from './lesson-progress.ts';
+
+/**
+ * Raporda bir satır kaç pati iziyle çizilir. Sayı küçük ve tamsa her iş bir izdir, bir bakışta sayılır.
+ * Büyük ya da kesirli sayıda iz sayılmaz: `null` döner, satır çubukla çizilir.
+ */
+export const reportPrints = (values: readonly number[], max?: number): number | null => {
+  const scale = max ?? Math.max(...values);
+  return scale > 0 && scale <= mostPrints && [scale, ...values].every(Number.isInteger) ? scale : null;
+};

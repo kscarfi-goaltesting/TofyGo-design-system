@@ -34,6 +34,7 @@ export * from './paw-progress.ts';
 export * from './pin-input.ts';
 export * from './random.ts';
 export * from './reorder.ts';
+export * from './report-prints.ts';
 export * from './roving.ts';
 export * from './scene-hit.ts';
 export * from './screens.ts';
