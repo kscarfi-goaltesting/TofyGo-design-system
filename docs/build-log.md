@@ -373,6 +373,8 @@ Bileşenler GitHub'daki Android emülatöründe ve iPhone simülatöründe çizi
 
 ## Paketler ve kalite kapısı
 
+**"Yayındaki site" denemesi adından azını yapıyordu.** Yayından sonraki iş sayfaları yalnızca indiriyordu, hiçbirini tarayıcıda açmıyordu; betiği eksik bir Storybook da geçerdi. Raporu kapatırken işin günlüğünü okuyunca gördüm. Artık aynı iş kitabı ve iki Storybook'u tarayıcıda açar, kitabın sayfalarını dolaşır, soru ekranını açık adreste iki platformda oynar. Dosyaları eksik bir kopyada denendi ve düştü. Kural: bir denemenin adı, gerçekten yaptığından fazlasını söylemez.
+
 **"Derlendi" dedim, derlenmemişti.** İki Storybook'un yayın derlemesi hatayla durmuştu. Komut zincirinin sonunda başka bir komut vardı ve onun çıkış kodu 0'dı; ben onu okudum. Günlüğü açınca gördüm. Kural: çıkış kodu, sorulan komutun hemen ardından okunur. `scripts/build-site.ts` artık her derlemenin kodunu ayrı denetler.
 
 - *Web:* Belgedeki kod kutusu bir CSS dosyasını metin olarak okuyordu, Vite onu gerçek stil sanıp küçültmeye çalışıyordu. Geliştirme sunucusunda görünmüyordu.

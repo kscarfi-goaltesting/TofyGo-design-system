@@ -1,7 +1,9 @@
-// Yayından sonra açık siteyi dener: sayfalar, listeler, görsel ve font iniyor mu, ana sayfa gerçekten bu gönderim mi?
+// Yayından sonra açık siteyi dener: ana sayfa gerçekten bu gönderim mi, sayfalar, listeler, görsel ve font iniyor mu, kitap ve
+// iki Storybook tarayıcıda açılıyor mu?
 //   node scripts/live.ts --commit <sha>      başka adres: --base http://…      bekleme sınırı: --minutes 6
 // GitHub Pages yeni dosyaları birkaç dakikada dağıtır. Bu yüzden önce kimliğin değişmesi beklenir, sonra ötekilere bakılır.
 import { parseArgs } from 'node:util';
+import { chromium, chromiumOptions } from './lib/browser.ts';
 import { site } from './lib/site.ts';
 
 const { values } = parseArgs({ options: { base: { type: 'string', default: site }, commit: { type: 'string', default: process.env.GITHUB_SHA ?? '' }, minutes: { type: 'string', default: '6' } } });
@@ -50,6 +52,34 @@ if (home) {
     else console.log(`✓ ${path} (${(body.length / 1024).toFixed(0)} KB)`);
   }
 }
+
+// İnen dosya açılan sayfa demek değildir: ziyaretçinin gördüğü üç kapı tarayıcıda açılır.
+const browser = await chromium.launch(chromiumOptions);
+const doors = [
+  ['Kitap', '', 'TofyGo Design System'],
+  ['Storybook', 'storybook/', 'TofyGo Design System'],
+  ['React Native önizlemesi', 'native/?path=/story/ekranlar-soru--default', 'What is the talk about?'],
+] as const;
+for (const [name, path, words] of doors) {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  const broken = new Set<string>();
+  page.on('pageerror', (error) => broken.add(error.message));
+  page.on('response', (response) => { if (response.status() >= 400) broken.add(`${response.status()} ${response.url()}`); });
+  try {
+    await page.goto(`${base}/${path}`);
+    // Storybook'ta menü dışarıda, sayfanın kendisi çerçevenin içindedir.
+    await (path ? page.frameLocator('#storybook-preview-iframe') : page).getByText(words, { exact: true }).first().waitFor({ timeout: 60_000 });
+    if (path) await page.locator('#storybook-explorer-tree [data-item-id]').first().waitFor({ timeout: 30_000 });
+    await page.waitForTimeout(1500);
+    console.log(`✓ ${name} tarayıcıda açılıyor: "${words}"`);
+  } catch (error) {
+    problems.push(`${name} tarayıcıda açılmadı: ${(error as Error).message.split('\n')[0]}`);
+  }
+  for (const what of broken) problems.push(`${name}: ${what}`);
+  await page.close();
+}
+await browser.close();
+
 for (const problem of problems) console.log(`✗ ${problem}`);
 console.log(problems.length ? `${base}: ${problems.length} sorun.` : `${base}: yayındaki site bu gönderim, denenen her adres açılıyor.`);
 process.exitCode = problems.length ? 1 : 0;

@@ -142,10 +142,14 @@ jobs:
     name: Yayındaki site
     needs: yayin
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: ./.github/actions/hazirla
         with:
-          node-version: 22
+          tarayici: chromium
       - run: node scripts/live.ts --commit "$GITHUB_SHA"
+      - name: Canlı kitabın sayfaları
+        run: node apps/kitap/src/denetim.ts --base "$(node -p "require('./docs/yayin.json').site")"
+      - name: Canlı soru ekranı iki platformda oynanır, araç çubuğu denenir
+        run: node scripts/acceptance.ts --base "$(node -p "require('./docs/yayin.json').site")" --only ekranlar,cubuk --yalniz soru
