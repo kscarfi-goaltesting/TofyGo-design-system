@@ -30,18 +30,20 @@ export function GameCard({ title, description, icon, word, color = 1, done, onPr
   };
   const inside = (
     <>
-      <FacePaw />
-      {art && (
-        <span className="tg-game-card__art" data-lag={presses > 0 ? (presses % 2) + 1 : undefined}>
-          {art}
-        </span>
-      )}
+      <span className="tg-game-card__stage" data-art={word ? 'drawing' : icon && 'icon'}>
+        <FacePaw corner={size === 'lg' ? 'bottom' : 'top'} />
+        {art && (
+          <span className="tg-game-card__art" data-lag={presses > 0 ? (presses % 2) + 1 : undefined}>
+            {art}
+          </span>
+        )}
+      </span>
       <span className="tg-game-card__text">
         <span className="tg-game-card__title">{title}</span>
         {description && <span className="tg-game-card__description">{description}</span>}
         {done && <span className="tg-hidden">({messages.done})</span>}
       </span>
-      <FaceBadge status={done ? 'correct' : null} label={messages.done} end />
+      <FaceBadge status={done ? 'correct' : null} label={messages.done} />
     </>
   );
   if (Tag === 'a')

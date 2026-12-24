@@ -121,14 +121,27 @@
       }
     },
     "paw": {
-      "$type": "color",
-      "$value": "{surface.canvas}",
-      "$description": "Dev iz. Yarı saydam durur: her renkte zeminin bir ton yanıdır"
-    },
-    "pressed": {
-      "$type": "color",
-      "$value": "{surface.canvas}",
-      "$description": "Yarı saydam gelir: basılı ton da izin tonudur"
+      "$description": "Kartın boş köşesindeki dev iz: kendi zemininin bir ton yanı. Kart basılınca zemin de bu tona gelir",
+      "1": {
+        "$type": "color",
+        "$value": "{tone.sun.paw}"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{tone.mint.paw}"
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{tone.coral.paw}"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{fill.secondary.pressed}"
+      },
+      "waiting": {
+        "$type": "color",
+        "$value": "{fill.primary.subtlest}"
+      }
     }
   }
 }

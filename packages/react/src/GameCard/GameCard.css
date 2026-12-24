@@ -26,8 +26,8 @@
   --_title: var(--tg-game-card-title-md);
   --_description: var(--tg-game-card-description-md);
   --_fill: var(--tg-game-card-fill-1);
-  --_empty: var(--tg-game-card-paw);
-  --_pressed: var(--tg-game-card-pressed);
+  --_empty: var(--tg-game-card-paw-1);
+  --_pressed: var(--_empty);
 }
 
 /* Geniş kart: yazı solda, çizim sağda dev izin üstünde. */
@@ -44,38 +44,58 @@
 
 .tg-game-card:where([data-color='2']) {
   --_fill: var(--tg-game-card-fill-2);
+  --_empty: var(--tg-game-card-paw-2);
 }
 
 .tg-game-card:where([data-color='3']) {
   --_fill: var(--tg-game-card-fill-3);
+  --_empty: var(--tg-game-card-paw-3);
 }
 
 .tg-game-card:where([data-color='4']) {
   --_fill: var(--tg-game-card-fill-4);
+  --_empty: var(--tg-game-card-paw-4);
 }
 
 /* Sırası gelmemiş oyun sakin durur: adı ve ne zaman geleceği okunur, çizimi soluktur. */
 .tg-game-card:where([data-waiting]) {
   --_fill: var(--tg-game-card-fill-waiting);
+  --_empty: var(--tg-game-card-paw-waiting);
 }
 
-.tg-game-card :where(.tg-face-paw) {
-  opacity: var(--tg-opacity-rest);
+/* Çizimin yeri: iz de buradadır, yazı buraya hiç girmez. Küçük kartta yazının üstü, geniş kartta sağıdır. */
+.tg-game-card__stage {
+  position: relative;
+  display: flex;
+  flex: 1 0 auto;
+  align-items: flex-start;
+  align-self: stretch;
+  --_drawing: 0px;
 }
 
-/* Basılı ton da iz gibi yarı saydamdır: hangi renkte durursa onun bir ton yanı olur. */
-@media (hover: hover) {
-  .tg-game-card:where(:hover)::before {
-    opacity: calc(var(--tg-opacity-hover) * var(--tg-opacity-rest));
-  }
+.tg-game-card__stage:where([data-art='drawing']) {
+  --_drawing: var(--_art);
 }
 
-.tg-game-card:where(:active, [data-pressed])::before {
-  opacity: var(--tg-opacity-rest);
+.tg-game-card__stage:where([data-art='icon']) {
+  --_drawing: var(--tg-size-icon-lg);
 }
 
-.tg-game-card:where([data-waiting]) :where(.tg-face-paw) {
-  opacity: 1;
+/* Boş yer kartın kenarına kadar açılır; iz çizimin sağında kalır. */
+.tg-game-card__stage .tg-face-paw {
+  inset-block: calc(var(--_padding) * -1) 0;
+  inset-inline: calc(var(--_drawing) + var(--tg-game-card-text-gap)) calc(var(--_padding) * -1);
+}
+
+.tg-game-card:where([data-size='lg']) .tg-game-card__stage {
+  flex: 0 1 var(--_art);
+  align-items: center;
+  justify-content: center;
+}
+
+.tg-game-card:where([data-size='lg']) .tg-face-paw {
+  inset-block-end: calc(var(--_padding) * -1);
+  inset-inline-start: 0;
 }
 
 .tg-game-card__art {

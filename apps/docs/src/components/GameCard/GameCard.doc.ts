@@ -15,7 +15,7 @@ export default {
       { name: 'İkon ya da çizim', selector: '.tg-game-card__art', text: 'Oyunun ikonu ya da bir kelime çizimi.' },
       { name: 'Ad', selector: '.tg-game-card__title', text: 'Baloo ile yazılan oyun adı.' },
       { name: 'Açıklama', selector: '.tg-game-card__description', text: 'En çok sekiz kelime.' },
-      { name: 'İşaret', selector: '.tg-face-badge__pill', text: 'Bugün oynandıysa "Done" yazar.' },
+      { name: 'İşaret', selector: '.tg-face-badge__pill', text: 'Bugün oynandıysa sağ üst köşede "Done" yazar.' },
     ],
   },
   rules: [
@@ -25,10 +25,14 @@ export default {
   ],
   behavior: [
     { topic: 'Boylar', text: '`md` ikon üstte, yazı altta durur; ızgara içindir. `lg` satırı kaplar, yazı solda, çizim sağdadır.' },
+    { topic: 'Pati izi', text: 'Yazının durmadığı köşededir: `md` boyda sağ üstte, `lg` boyda çizimin altında. Yer kalmayınca çizilmez.' },
     { topic: 'Dokunulmayan kart', text: '`onPress` ve `href` verilmezse kart sakin zeminde durur, basılmaz ama okunur.' },
-    { topic: 'Biten oyun', text: 'İşaret alır ve yeniden oynanabilir.' },
+    { topic: 'Biten oyun', text: 'İşaret alır ve yeniden oynanabilir. Kart darsa ya da yazı büyükse işaretin yalnızca ikonu kalır.' },
     { topic: 'Uzun ad', text: 'Ad alt satıra iner, kart uzar.' },
     { topic: 'Bağlantı', text: 'Web’de `href` verilince kart bağlantı olur. Çocuk ekranında uygulama dışına çıkan adres açılmaz.' },
+    { topic: 'Dar kap', text: 'Kabını doldurur, yazısı alt satıra iner. Yer kalmayınca pati izi çizilmez.' },
+    { topic: 'Boş hâl', text: 'Açıklama ve çizim istenirse gelir. Verilmezse yalnızca oyunun adı durur.' },
+    { topic: 'Hata hâli', text: 'Yoktur: açılamayan oyunun nedenini oyunun kendi ekranı söyler.' },
   ],
   motion: {
     moments: [{ when: 'Basınca', what: 'Kart 2 px iner ve bir ton değişir. Üstündeki çizim bir an geride kalıp yerine oturur.', tokens: ['motion.press-in', 'motion.press-out', 'motion.place'] }],

@@ -2,6 +2,7 @@ import { gameCardSizes } from '@tofygo/core';
 import { FlashcardsIcon } from '@tofygo/icons';
 import { userEvent } from 'vitest/browser';
 import { describe, expect, it, vi } from 'vitest';
+import { pawHits, pawParts } from '../../test/paw.ts';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { GameCard } from './GameCard.tsx';
 
@@ -66,5 +67,53 @@ describe('GameCard', () => {
       expect(text.right).toBeLessThanOrEqual(card.getBoundingClientRect().right);
       await unmount();
     }
+  });
+
+  it('pati izi yazının altına girmez, dar kartta sağ üst köşededir', async () => {
+    const titles = [
+      ['Flashcards', 'Turn a card.'],
+      ['Hidden Objects', 'Look for hidden things.'],
+      ['Match the Words with the Right Pictures', 'Touch a picture, then touch its word.'],
+    ] as const;
+    for (const size of gameCardSizes)
+      for (const width of [142, 163, 342])
+        for (const [title, description] of titles) {
+          const { container, unmount } = await render(
+            <div style={{ width }}>
+              <GameCard size={size} title={title} description={description} icon={FlashcardsIcon} done onPress={() => {}} />
+            </div>,
+          );
+          expect(pawHits(container, '.tg-game-card__title, .tg-game-card__description')).toEqual([]);
+          if (size === 'md' && width === 163 && title === 'Flashcards') {
+            const card = container.querySelector('.tg-game-card')!.getBoundingClientRect();
+            const parts = pawParts(container);
+            expect(parts.length).toBeGreaterThan(1);
+            for (const part of parts) expect(part.bottom).toBeLessThan(card.top + card.height / 2);
+          }
+          await unmount();
+        }
+  });
+
+  it('işaret sağ üst köşededir; kart darsa ya da yazı büyükse yalnızca ikonu kalır', async () => {
+    const { container } = await render(
+      <div style={{ width: 163 }}>
+        <GameCard title="Flashcards" done onPress={() => {}} />
+      </div>,
+    );
+    const card = container.querySelector('.tg-game-card')!;
+    const pill = card.querySelector('.tg-face-badge__pill')!;
+    const word = card.querySelector('.tg-face-badge__word')!;
+    const inside = () => {
+      const [outer, mark] = [card.getBoundingClientRect(), pill.getBoundingClientRect()];
+      expect(mark.left).toBeGreaterThan(outer.left);
+      expect(mark.right - outer.right).toBeCloseTo(4, 0);
+      expect(mark.top).toBeLessThan(outer.top);
+    };
+    await vi.waitFor(inside);
+    expect(getComputedStyle(word).display).not.toBe('none');
+    document.documentElement.style.fontSize = '200%';
+    await vi.waitFor(inside);
+    expect(getComputedStyle(word).display).toBe('none');
+    document.documentElement.style.fontSize = '';
   });
 });
