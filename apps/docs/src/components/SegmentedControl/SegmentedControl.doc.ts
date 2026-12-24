@@ -27,7 +27,7 @@ export default {
     { topic: 'Dar kap', text: 'Sığmayınca önce ikonlar gider, sonra yan boşluk 12 px’e iner. Yine sığmayan parça alt satıra geçer.' },
     { topic: 'Bütün genişlik', text: '`fullWidth` ile parçalar eşitlenir. Yazısı sığmayan parça kendi yazısı kadar yer alır.' },
     { topic: 'Başlangıç', text: 'Seçim hiç boş kalmaz. Değer verilmezse açık olan ilk seçenek seçilidir.' },
-    { topic: 'Boylar', text: 'Beş boyun hepsi Button ile aynı yüksekliktedir. `xs` ve `sm` yalnızca yetişkin ekranındadır.' },
+    { topic: 'Boylar', text: 'Beş boyun hepsi Button ile aynı yüksekliktedir. `xs` yalnızca yetişkin ekranındadır.' },
     { topic: 'Uzun metin', text: 'Yazı parçanın içinde alt satıra iner. Yan yana sığmayan parça bir alt satıra geçer.' },
     { topic: 'Boş hâl', text: 'Yoktur: her zaman bir parça seçilidir. En az iki seçenek verilir.' },
     { topic: 'Hata hâli', text: 'Yoktur: görünen her parça geçerli bir seçimdir.' },
