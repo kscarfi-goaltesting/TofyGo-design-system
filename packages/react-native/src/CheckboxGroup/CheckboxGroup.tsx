@@ -12,7 +12,7 @@ export function CheckboxGroup({ options, value, defaultValue = [], onChange, ori
   const [picked, setPicked] = useControllableState<readonly string[]>({ value, defaultValue, onChange: onChange && ((next) => onChange([...next])) });
   const toggle = (changed: string) => setPicked(options.filter((option) => picked.includes(option.value) !== (option.value === changed)).map((option) => option.value));
   return (
-    <FieldShell {...field} group="group" style={style}>
+    <FieldShell {...field} group="group" hug style={style}>
       <ChoiceList ref={ref} testID={testID} orientation={orientation}>
         {(inline) =>
           options.map((option) => {

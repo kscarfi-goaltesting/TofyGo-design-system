@@ -6,7 +6,7 @@ import { overrideColors, type Tokens } from '@tofygo/tokens/native';
 import { Divider } from '../Divider/Divider.tsx';
 import { Icon } from '../Icon/Icon.tsx';
 import { TokensContext, useTokens } from '../TofyProvider/context.ts';
-import { RowContext, useRowItem } from '../internal/container.tsx';
+import { restOfRow, RowContext, useRowItem } from '../internal/container.tsx';
 import { InkContext } from '../internal/ink.ts';
 import { ListContext } from '../internal/list.ts';
 import { Mark } from '../internal/Mark.tsx';
@@ -122,7 +122,7 @@ export function ListItem({ title, description, icon, leading, trailing, onPress,
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center' },
   center: { flexShrink: 0, alignItems: 'center', justifyContent: 'center' },
-  body: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', flexGrow: 1, flexShrink: 1, flexBasis: 0 },
+  body: { ...restOfRow, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center' },
   text: { flexGrow: 1, flexShrink: 1 },
   shrink: { flexShrink: 1 },
 });

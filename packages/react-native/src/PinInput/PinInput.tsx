@@ -34,7 +34,7 @@ export function PinInput({ length = 4, value, defaultValue, onChange, onComplete
   };
   const ring = { outlineWidth: t.lineWidth.focus, outlineOffset: t.offset.focus, outlineColor: t.border.focus, outlineStyle: 'solid' as const };
   return (
-    <FieldShell {...field} style={style}>
+    <FieldShell {...field} hug style={style}>
       <View style={[styles.row, { gap: token.gap, width: length * width + (length - 1) * token.gap }]}>
         {pin.cells.map((character, index) => (
           <View key={index} style={[styles.cell, cell, input.focused && index === pin.active && ring]} aria-hidden>

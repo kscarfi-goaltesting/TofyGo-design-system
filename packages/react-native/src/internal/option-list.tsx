@@ -5,6 +5,7 @@ import type { ChoiceOption, ControlSize, FieldProps } from '@tofygo/core';
 import { CheckIcon, ChevronDownIcon } from '@tofygo/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { useTokens } from '../TofyProvider/context.ts';
+import { restOfRow } from './container.tsx';
 import { FieldBox, useFieldLabel } from './field.tsx';
 import { InkContext } from './ink.ts';
 import { Mark } from './Mark.tsx';
@@ -163,9 +164,9 @@ function Arrow({ open, disabled }: { open: boolean; disabled: boolean | undefine
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center' },
-  text: { flex: 1 },
+  text: restOfRow,
   notice: { justifyContent: 'center' },
   // Halkayı kutu çizer, web görünümünde tarayıcı ikincisini eklemesin.
-  control: { flex: 1, minWidth: 0, flexDirection: 'row', alignItems: 'center', outlineWidth: 0, outlineStyle: 'solid' },
-  value: { flex: 1 },
+  control: { ...restOfRow, flexDirection: 'row', alignItems: 'center', outlineWidth: 0, outlineStyle: 'solid' },
+  value: restOfRow,
 });

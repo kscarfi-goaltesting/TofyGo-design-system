@@ -35,6 +35,6 @@ export function QuestionHeader({ children, audio, onListen, playing, position, t
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row-reverse', alignItems: 'center', justifyContent: 'flex-end' },
-  text: { flex: 1, minWidth: 0 },
+  text: { flexShrink: 1 },
   middle: { alignSelf: 'center' },
 });

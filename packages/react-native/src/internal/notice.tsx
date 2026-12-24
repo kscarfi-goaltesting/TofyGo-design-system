@@ -6,7 +6,7 @@ import { overrideColors, type Tokens } from '@tofygo/tokens/native';
 import { Icon } from '../Icon/Icon.tsx';
 import { IconButton } from '../IconButton/IconButton.tsx';
 import { TokensContext, useTokens } from '../TofyProvider/context.ts';
-import { useAtLeast } from './container.tsx';
+import { restOfRow, useAtLeast } from './container.tsx';
 import { InkContext } from './ink.ts';
 import { fromTokens } from './styles.ts';
 
@@ -93,7 +93,7 @@ const textOf = (node: ReactNode): string => {
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'flex-start' },
   middle: { alignItems: 'center' },
-  grow: { flexGrow: 1, flexShrink: 1, flexBasis: 0 },
+  grow: restOfRow,
   hug: { flexShrink: 1 },
   icon: { flexShrink: 0, alignItems: 'center', justifyContent: 'center' },
   action: { flexShrink: 0 },

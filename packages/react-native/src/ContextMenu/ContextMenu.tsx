@@ -4,6 +4,7 @@ import type { ContextMenuProps as CoreContextMenuProps } from '@tofygo/core';
 import { MoreVerticalIcon } from '@tofygo/icons';
 import { IconButton } from '../IconButton/IconButton.tsx';
 import { useEffects, useTokens } from '../TofyProvider/context.ts';
+import { restOfRow } from '../internal/container.tsx';
 import { ListContext } from '../internal/list.ts';
 import { MenuLayer } from '../internal/menu.tsx';
 import type { NativeProps } from '../internal/native-props.ts';
@@ -38,4 +39,4 @@ export function ContextMenu({ children, label, items, size = 'md', testID, style
   );
 }
 
-const styles = StyleSheet.create({ row: { flexDirection: 'row', alignItems: 'center' }, content: { flex: 1 } });
+const styles = StyleSheet.create({ row: { flexDirection: 'row', alignItems: 'center' }, content: restOfRow });

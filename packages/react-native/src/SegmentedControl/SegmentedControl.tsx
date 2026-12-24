@@ -83,7 +83,7 @@ export function SegmentedControl({ label, hideLabel, options, value: given, defa
   const padding = fullWidth ? t.space.xs : token.padding[size];
   const share = useShares(options, size, fullWidth ? padding : undefined);
   return (
-    <FieldShell label={label} hideLabel={hideLabel} group="radiogroup" style={style}>
+    <FieldShell label={label} hideLabel={hideLabel} group="radiogroup" hug style={style}>
       <View ref={ref} testID={testID} onLayout={share.onLayout} style={[styles.track, fullWidth && styles.full, { padding: token.inset, borderRadius: token.radius[size], backgroundColor: token.track }]}>
         <Slide
           slide={slide}

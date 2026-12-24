@@ -12,7 +12,7 @@ export function RadioGroup({ options, value, defaultValue = null, onChange, orie
   const disabled = useDisabled(off);
   const [picked, setPicked] = useControllableState<string | null>({ value, defaultValue, onChange: onChange && ((next) => next !== null && onChange(next)) });
   return (
-    <FieldShell {...field} group="radiogroup" style={style}>
+    <FieldShell {...field} group="radiogroup" hug style={style}>
       <ChoiceList ref={ref} testID={testID} orientation={orientation}>
         {(inline) =>
           options.map((option, index) => {

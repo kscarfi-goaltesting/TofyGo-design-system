@@ -27,6 +27,24 @@ export function useFitItem(): ViewStyle | undefined {
   return row === false ? startItem : row === 'fill' ? fillItem : row === 'aligned' ? undefined : rowItem;
 }
 const startItem: ViewStyle = { alignSelf: 'flex-start' };
+
+/**
+ * Genişliği içindekinden gelmeyen parça: yazılan kutu, kaydırıcı. Web'de tarayıcı ona bir boy verir, burada verilmez.
+ * Hizalı dizide kabı doldurur, yan yana dizide kalan yeri alır.
+ */
+export function useWideItem(): ViewStyle | undefined {
+  const row = use(RowContext);
+  const item = useRowItem();
+  return row === 'aligned' ? wideItem : row === true ? restOfRow : item;
+}
+const wideItem: ViewStyle = { alignSelf: 'stretch' };
+
+/**
+ * Satırda kalan yeri alan yazı: web'deki `flex: 1`. Burada tabanı 0 olamaz: Yoga yazıyı satırın genişliğine saymaz,
+ * yazısı kadar duran kapta ona yer kalmaz ve harfler alt alta iner.
+ */
+export const restOfRow: ViewStyle = { flexGrow: 1, flexShrink: 1, minWidth: 0 };
+
 const rowItem: ViewStyle = { flexShrink: 1, minWidth: 0 };
 const cellItem: ViewStyle = { flex: 1, minWidth: 0 };
 const fillItem: ViewStyle = { flexGrow: 1, flexShrink: 1 };
