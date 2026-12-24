@@ -27,10 +27,13 @@ export default {
     { topic: 'Eşleşmezse', text: 'İkili kısa süre durur, sonra sessizce kapanır. Yeni dokunuş beklemez.' },
     { topic: 'Dar kap', text: 'İki sütun kalır, yazı alt satıra iner. Satırlar birlikte uzar.' },
     { topic: 'Sıra', text: 'Bileşen karıştırmaz. Uygulama sağ sütunu bir kez karıştırıp verir.' },
+    { topic: 'Uzun metin', text: 'Yazı kutusunda alt satıra iner. Yan yana duran iki parça birlikte uzar.' },
+    { topic: 'Boş hâl', text: 'Yoktur: iki sütunda da en az iki parça verilir.' },
+    { topic: 'Hata hâli', text: 'Eşleşmeyen ikili kısa süre durur ve sessizce kapanır. Ekran okuyucu “Not a pair yet.” der.' },
   ],
   motion: {
     moments: [
-      { when: 'Seçince', what: 'Zemin ve kenar renk alır, köşeye işaret basılır.', tokens: ['motion.state', 'motion.check'] },
+      { when: 'Seçince', what: 'Zemin ve kenar renk alır, sağ üst köşeye işaret basılır.', tokens: ['motion.state', 'motion.check'] },
       { when: 'Çift bulununca', what: 'Önce ilk dokunulan basar, hemen ardından eşi. Çizim kalkar, kelimesi altında belirir.', tokens: ['motion.place', 'delay.pair', 'motion.lift'] },
     ],
   },
@@ -48,8 +51,8 @@ export default {
       { keys: 'Home ve End', does: 'Sütunun ilk ve son parçasına gider.' },
       { keys: 'Enter ya da Boşluk', does: 'Parçayı seçer ya da eşler.' },
     ],
-    says: ['Match the words, group', 'Left side, group', 'key, button', 'Picked: key. Now pick its pair.', 'key: pair found.'],
-    notes: ['Sürükleme yoktur, her şey dokunarak yapılır.', 'Seçili, doğru ve henüz eşleşmeyen parça işaretle de ayrılır.', 'Çizimin adı okuyucuya söylenir; görmeyen çocuk da oynar.'],
+    says: ['Match the words, group', 'Left side, group', 'key, button', 'key Picked, button', 'Picked: key. Now pick its pair.', 'key: pair found.'],
+    notes: ['Sürükleme yoktur, her şey dokunarak yapılır.', 'Seçili, doğru ve henüz eşleşmeyen parça işaretle de ayrılır.', 'Klavyeyle gelince cümlenin yerinde kısa bir ipucu belirir. Ekran okuyucu onu sütunun açıklaması olarak okur.', 'Çizimin adı okuyucuya söylenir; görmeyen çocuk da oynar.'],
   },
   related: ['MemoryTile', 'WordCard', 'SpellRow', 'GameCard'],
 } satisfies ComponentDoc;

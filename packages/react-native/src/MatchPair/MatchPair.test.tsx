@@ -48,4 +48,11 @@ describe('MatchPair', () => {
     expect(getByText('Not a pair yet.')).toBeTruthy();
     expect(onSound.mock.calls).toEqual([['select']]);
   });
+
+  it('kelimeler İngilizce okunur, sütun klavye ipucunu taşır', async () => {
+    const pieces = [{ id: 'a', pairId: 'key', text: 'key' }];
+    const { getAllByRole, getByLabelText } = await render(<MatchPair label="Match the words" left={pieces} right={[{ ...pieces[0]!, id: 'b' }]} />);
+    for (const piece of getAllByRole('button')) expect(piece.props.accessibilityLanguage).toBe('en');
+    expect(getByLabelText('Left side').props.accessibilityHint).toBe('Use arrow keys to move, Space to pick.');
+  });
 });

@@ -43,6 +43,7 @@ function Piece({ item, status, second, joins, onPress }: PieceProps) {
         radius={token.radius}
         line={line}
         aria-label={mark ? `${item.text}, ${words[mark]}` : item.text}
+        accessibilityLanguage={mark ? undefined : 'en'}
         style={[styles.piece, { minHeight: token.height, padding: token.padding - line, borderWidth: line, borderColor: t.wordFace.border.default, backgroundColor: t.wordFace.fill.default }]}
       >
         <StateLayer {...state} radius={token.radius} boxLine={line} delay={delay} />
@@ -93,7 +94,7 @@ export function MatchPair({ label, left, right, onMatch, onDone, testID, style, 
   }, [line]);
 
   const column = (side: MatchSide, items: readonly MatchPairItem[]) => (
-    <View role="group" aria-label={messages[side]} style={[styles.column, { gap: token.gap }]}>
+    <View role="group" aria-label={messages[side]} accessibilityHint={messages.keyboard} style={[styles.column, { gap: token.gap }]}>
       {items.map((item) => (
         <Piece
           key={item.id}

@@ -21,7 +21,7 @@ describe('MatchPair', () => {
     expect(onMatch).toHaveBeenCalledExactlyOnceWith('key');
     expect(onSound.mock.calls.map(([sound]) => sound)).toEqual(['select', 'match']);
     expect(said(container)).toBe('key: pair found.');
-    for (const side of [l, r]) await expect.element(side.getByRole('button', { name: /^key, / })).toHaveAttribute('aria-disabled', 'true');
+    for (const side of [l, r]) await expect.element(side.getByRole('button', { name: 'key Yes', exact: true })).toHaveAttribute('aria-disabled', 'true');
     expect(container.querySelectorAll('.tg-face-badge').length).toBe(2);
     await vi.waitFor(() => expectNoAxeProblems(container));
   });
@@ -74,5 +74,22 @@ describe('MatchPair', () => {
     expect(container.querySelector('.tg-match-pair')!.scrollWidth).toBeLessThanOrEqual(280);
     const tops = (side: string) => [...container.querySelectorAll(`[aria-label="${side}"] button`)].map((node) => Math.round(node.getBoundingClientRect().top));
     expect(tops('Left side')).toEqual(tops('Right side'));
+  });
+
+  it('kelimeler İngilizce, cümle ve klavye ipucu arayüzün dilinde okunur', async () => {
+    const { container, getByRole } = await render(<MatchPair label="Match the words" left={left} right={right} />, { locale: 'tr' });
+    const piece = getByRole('button', { name: 'key' }).first();
+    await expect.element(piece).toHaveAttribute('lang', 'en');
+    const column = piece.element().closest('[role=group]')!;
+    const hint = document.getElementById(column.getAttribute('aria-describedby')!)!;
+    expect(hint.lang).toMatch(/^tr/);
+    expect(getComputedStyle(hint).display).toBe('none');
+    await userEvent.tab();
+    expect(getComputedStyle(hint).display).not.toBe('none');
+    await vi.waitFor(() => expectNoAxeProblems(container));
+    await userEvent.keyboard('{Enter}');
+    // Cümle gelince ipucu yerini ona bırakır.
+    expect(getComputedStyle(hint).display).toBe('none');
+    expect(container.querySelector('[role=status] [lang=en]')!.textContent).toBe('key');
   });
 });

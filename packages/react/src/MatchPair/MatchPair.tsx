@@ -1,9 +1,11 @@
-import { useEffect, useEffectEvent, useState } from 'react';
+import { useEffect, useEffectEvent, useId, useState, type ReactNode } from 'react';
 import { MatchPairTexts, timing, useMatchPairs, useMessages, WordCardTexts, type MatchItemStatus, type MatchPairItem, type MatchPairProps as CoreMatchPairProps, type MatchSide } from '@tofygo/core';
 import { useEffects } from '../TofyProvider/context.ts';
 import { cx } from '../internal/cx.ts';
+import { KeyboardHint } from '../internal/keyboard-hint.tsx';
 import { usePress } from '../internal/press.ts';
 import { useRoving } from '../internal/roving.ts';
+import { withWord } from '../internal/spoken.tsx';
 import type { WebProps } from '../internal/web-props.ts';
 import { FaceBadge, WordFace } from '../internal/word-face.tsx';
 
@@ -43,11 +45,12 @@ function Piece({ item, status, second, joins, onPress, onFocusChange, roving }: 
       className="tg-match-pair__piece tg-press"
       data-status={status}
       data-second={second || undefined}
-      aria-label={mark ? `${item.text}, ${words[mark]}` : item.text}
+      lang={mark ? undefined : 'en'}
       aria-disabled={matched || undefined}
     >
       <span className="tg-state" data-visible={mark ? true : undefined} />
       <WordFace text={item.text} word={item.word} source={item.source} size={picture ? 'sm' : 'md'} caption={!picture || matched} />
+      {mark && <span className="tg-hidden">{words[mark]}</span>}
       <FaceBadge status={mark} />
     </button>
   );
@@ -56,7 +59,8 @@ function Piece({ item, status, second, joins, onPress, onFocusChange, roving }: 
 export function MatchPair({ label, left, right, onMatch, onDone, testID, className, id, ref }: MatchPairProps) {
   const messages = useMessages(MatchPairTexts);
   const effects = useEffects();
-  const [note, setNote] = useState('');
+  const keyboardId = useId();
+  const [note, setNote] = useState<{ key: string; text: ReactNode } | null>(null);
   /** Çiftin önce dokunulan yanı: önce o basar, eşi hemen ardından. */
   const [firsts, setFirsts] = useState<Record<string, MatchSide>>({});
   const game = useMatchPairs({
@@ -65,12 +69,12 @@ export function MatchPair({ label, left, right, onMatch, onDone, testID, classNa
     onMatch: (pairId) => {
       effects.sound('match');
       effects.haptic('correct');
-      setNote(messages.matched(left.find((item) => item.pairId === pairId)?.text ?? ''));
+      setNote({ key: `matched-${pairId}`, text: withWord(messages.matched, left.find((item) => item.pairId === pairId)?.text) });
       onMatch?.(pairId);
     },
-    onNotYet: () => setNote(messages['not-yet']),
+    onNotYet: () => setNote({ key: 'not-yet', text: messages['not-yet'] }),
     onDone: (attempts) => {
-      setNote(messages.done);
+      setNote({ key: 'done', text: messages.done });
       onDone?.(attempts);
     },
   });
@@ -91,9 +95,9 @@ export function MatchPair({ label, left, right, onMatch, onDone, testID, classNa
     left: useRoving({ count: left.length, isDisabled: skips(left) }),
     right: useRoving({ count: right.length, isDisabled: skips(right) }),
   };
-  const line = selected ? messages.selected((selected.side === 'left' ? left : right).find((item) => item.id === selected.id)?.text ?? '') : note;
+  const line = selected ? { key: selected.id, text: withWord(messages.selected, (selected.side === 'left' ? left : right).find((item) => item.id === selected.id)?.text) } : note;
   const column = (side: MatchSide, items: readonly MatchPairItem[]) => (
-    <div className="tg-match-pair__column" role="group" aria-label={messages[side]} onKeyDown={rovings[side].onKeyDown}>
+    <div className="tg-match-pair__column" role="group" aria-label={messages[side]} aria-describedby={keyboardId} onKeyDown={rovings[side].onKeyDown}>
       {items.map((item, index) => (
         <Piece
           key={item.id}
@@ -116,9 +120,13 @@ export function MatchPair({ label, left, right, onMatch, onDone, testID, classNa
       <div className="tg-match-pair__columns">
         {column('left', left)}
         {column('right', right)}
+        {/* Cümlenin yerinde belirir: orada yazı varken susar. */}
+        <KeyboardHint id={keyboardId} quiet={line !== null}>
+          {messages.keyboard}
+        </KeyboardHint>
       </div>
       <p className="tg-match-pair__message" role="status">
-        {line && <span key={line}>{line}</span>}
+        {line && <span key={line.key}>{line.text}</span>}
       </p>
     </div>
   );
