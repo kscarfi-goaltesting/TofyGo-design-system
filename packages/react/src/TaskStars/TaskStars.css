@@ -60,3 +60,20 @@
 .tg-task-stars:where([data-playing='settle']) :where([data-star='4']) {
   --_turn: 3;
 }
+
+/* Zorunlu renkte kazanılan yıldız yazının rengiyle dolar, boş yıldız yalnızca kenardır. */
+@media (forced-colors: active) {
+  .tg-task-stars__star {
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: var(--tg-line-width-control);
+  }
+
+  .tg-task-stars__star :where(path) {
+    vector-effect: non-scaling-stroke;
+  }
+
+  .tg-task-stars__full {
+    fill: currentcolor;
+  }
+}

@@ -24,6 +24,9 @@ export default {
     { topic: 'Boylar', text: '24 px listede, 32 px kartta, 56 px sonuç ekranında durur.' },
     { topic: 'Büyük boy', text: 'Ortadaki iki yıldız yukarı kalkar: dördü patinin parmakları gibi dizilir.' },
     { topic: 'Dar kap', text: 'Dört yıldız birlikte küçülür, alt satıra inmez.' },
+    { topic: 'Uzun metin', text: 'Yoktur: yazısı görünmez, ekran okuyucu “3 stars” der.' },
+    { topic: 'Boş hâl', text: 'Alınmamış yıldız açık liladır. Biten görev en az bir yıldız alır.' },
+    { topic: 'Hata hâli', text: 'Yoktur: yıldız geri alınmaz ve eksik diye anlatılmaz.' },
   ],
   motion: {
     story: 'Landing',
