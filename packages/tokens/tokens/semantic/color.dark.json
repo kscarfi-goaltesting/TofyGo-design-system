@@ -18,8 +18,13 @@
     },
     "overlay": {
       "$type": "color",
+      "$value": "{ref.night-train.700}",
+      "$description": "Açılır katman: Dialog, Sheet, Popover, Toast. Kartla aynı ton: basılı ve seçili satır üstünde görünür kalır, katmanı kenarı ayırır"
+    },
+    "lifted": {
+      "$type": "color",
       "$value": "{ref.night-train.600}",
-      "$description": "Açılır katman: Dialog, Sheet, Popover, Toast"
+      "$description": "Oyuğun içinde kalkan parça: SegmentedControl'ün seçimi. Her modda oyuktan açık"
     },
     "sunken": {
       "$type": "color",
