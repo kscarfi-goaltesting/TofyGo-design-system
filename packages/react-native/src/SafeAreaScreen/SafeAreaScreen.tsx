@@ -12,8 +12,8 @@ export interface SafeAreaScreenProps extends CoreSafeAreaScreenProps, NativeProp
 
 const none: EdgeInsets = { top: 0, right: 0, bottom: 0, left: 0 };
 
-export function SafeAreaScreen({ children, tone, paw, scroll = false, footer, edges = screenEdges, testID, style, ref }: SafeAreaScreenProps) {
-  const { padding, gap, width } = useTokens().safeAreaScreen;
+export function SafeAreaScreen({ children, tone, paw, scroll = false, footer, width = 'default', edges = screenEdges, testID, style, ref }: SafeAreaScreenProps) {
+  const { padding, gap, width: widths } = useTokens().safeAreaScreen;
   const insets = use(SafeAreaInsetsContext) ?? none;
   const kept = useMemo(() => Object.fromEntries(screenEdges.map((edge) => [edge, edges.includes(edge) ? insets[edge] : 0])) as unknown as EdgeInsets, [edges, insets]);
   // İçerideki parça ekranın bıraktığı payı ikinci kez bırakmaz.
@@ -23,7 +23,7 @@ export function SafeAreaScreen({ children, tone, paw, scroll = false, footer, ed
   const bottom = padding + (hasFooter ? 0 : kept.bottom);
   const room = useMemo(() => ({ side: padding, bottom }), [padding, bottom]);
   const content = { flexGrow: 1, gap, paddingTop: padding, paddingHorizontal: padding, paddingBottom: bottom };
-  const inside = [styles.content, { maxWidth: width + padding * 2 }];
+  const inside = [styles.content, { maxWidth: widths[width] + padding * 2 }];
 
   return (
     <Surface ref={ref} testID={testID} tone={tone} paw={paw} padding="none" fill style={[styles.screen, style]}>

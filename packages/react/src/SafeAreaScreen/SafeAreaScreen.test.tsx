@@ -53,5 +53,11 @@ describe('SafeAreaScreen', () => {
     const inside = screen.getByTestId('inside').element().getBoundingClientRect();
     expect(inside.width).toBe(680);
     expect(Math.round(inside.left + inside.right)).toBe(document.documentElement.clientWidth);
+    await screen.update(
+      <SafeAreaScreen width="wide">
+        <div data-testid="inside">Class 4B</div>
+      </SafeAreaScreen>,
+    );
+    expect(screen.getByTestId('inside').element().getBoundingClientRect().width).toBe(1280 - 2 * 24);
   });
 });

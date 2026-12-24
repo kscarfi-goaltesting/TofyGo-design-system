@@ -5,6 +5,9 @@ import type { SurfacePaw, SurfaceTone } from './Surface.ts';
 export const screenEdges = ['top', 'right', 'bottom', 'left'] as const;
 export type ScreenEdge = (typeof screenEdges)[number];
 
+export const screenWidths = ['default', 'wide'] as const;
+export type ScreenWidth = (typeof screenWidths)[number];
+
 /** Ekranın dış kabı: çentik, alt çubuk ve yatay telefon payını bırakır. */
 export interface SafeAreaScreenProps extends CommonProps {
   children: ReactNode;
@@ -14,6 +17,8 @@ export interface SafeAreaScreenProps extends CommonProps {
   scroll?: boolean | undefined;
   /** Altta sabit duran parça, çoğunlukla ActionBar. */
   footer?: ReactNode | undefined;
+  /** İçeriğin en çok genişliği: okunan ekran 680, tablolu yetişkin ekranı 1280 piksel. */
+  width?: ScreenWidth | undefined;
   /** Pay bırakılan kenarlar. */
   edges?: readonly ScreenEdge[] | undefined;
 }

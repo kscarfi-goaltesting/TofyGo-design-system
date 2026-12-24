@@ -35,6 +35,19 @@ describe('SafeAreaScreen', () => {
     expect(insetsAt(getByTestId('inside'))).toMatchObject({ top: 59, bottom: 0 });
   });
 
+  it('geniş ekranda içerik 680, tablolu ekranda 1280 pikselde durur', async () => {
+    const widest = async (width: 'default' | 'wide') => {
+      const { toJSON } = await render(
+        <SafeAreaScreen width={width}>
+          <Text>Class 4B</Text>
+        </SafeAreaScreen>,
+      );
+      return JSON.stringify(toJSON());
+    };
+    expect(await widest('default')).toContain(`"maxWidth":${680 + 48}`);
+    expect(await widest('wide')).toContain(`"maxWidth":${1280 + 48}`);
+  });
+
   it('kayan ekranda alttaki pay içeriğin sonundadır', async () => {
     const screen = await render(
       <Phone>
