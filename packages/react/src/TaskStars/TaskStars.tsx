@@ -1,4 +1,4 @@
-import { useMessages, type TaskStarsProps as CoreTaskStarsProps } from '@tofygo/core';
+import { TaskStarsTexts, useMessages, type TaskStarsProps as CoreTaskStarsProps } from '@tofygo/core';
 import { StarIcon } from '@tofygo/icons';
 import { cx } from '../internal/cx.ts';
 import { useMoment } from '../internal/moment.ts';
@@ -11,7 +11,7 @@ const stars = [1, 2, 3, 4];
 const shape = StarIcon.paths[0]!.d;
 
 export function TaskStars({ value, size = 'md', animated, testID, className, id, ref }: TaskStarsProps) {
-  const messages = useMessages().TaskStars;
+  const messages = useMessages(TaskStarsTexts);
   const reduced = useReducedMotion();
   const { playing, end } = useMoment(animated ? 'stars' : null);
   return (

@@ -1,6 +1,6 @@
 import { use, useRef, useState } from 'react';
 import { TextInput, View, type HostInstance, type TextInputInstance } from 'react-native';
-import { formatDay, isDayInRange, parseTypedDay, useLocale, useMessages, useTypedValue, type DatePickerProps as CoreDatePickerProps } from '@tofygo/core';
+import { CalendarTexts, DatePickerTexts, formatDay, isDayInRange, parseTypedDay, useLocale, useMessages, useTypedValue, type DatePickerProps as CoreDatePickerProps } from '@tofygo/core';
 import { CalendarIcon } from '@tofygo/icons';
 import { Button } from '../Button/Button.tsx';
 import { Calendar } from '../Calendar/Calendar.tsx';
@@ -14,13 +14,14 @@ import { AnchoredLayer, PreviewContext } from '../internal/overlay.tsx';
 import { TriggerProvider } from '../internal/trigger.tsx';
 
 export interface DatePickerProps extends CoreDatePickerProps, Omit<NativeProps, 'ref'> {
+  /** Yazı alanına ulaşır: `ref.current?.focus()`. */
   ref?: React.Ref<TextInputInstance> | undefined;
 }
 
 export function DatePicker({ value, defaultValue, onChange, min, max, isUnavailable, size = 'md', disabled: off, readOnly, testID, style, ref, ...given }: DatePickerProps) {
   const disabled = useDisabled(off);
-  const all = useMessages();
-  const messages = all.DatePicker;
+  const messages = useMessages(DatePickerTexts);
+  const calendarMessages = useMessages(CalendarTexts);
   const { locale } = useLocale();
   const t = useTokens();
   const [isOpen, setOpen] = useState(use(PreviewContext));
@@ -36,7 +37,7 @@ export function DatePicker({ value, defaultValue, onChange, min, max, isUnavaila
     refuse: (day) => {
       if (!isDayInRange(day, min)) return messages.tooEarly(formatDay(min!, locale));
       if (!isDayInRange(day, undefined, max)) return messages.tooLate(formatDay(max!, locale));
-      return isUnavailable?.(day) ? all.Calendar.unavailable : undefined;
+      return isUnavailable?.(day) ? calendarMessages.unavailable : undefined;
     },
     invalid: messages.invalid,
   });

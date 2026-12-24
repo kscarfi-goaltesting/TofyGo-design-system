@@ -1,5 +1,5 @@
 import { StyleSheet, View } from 'react-native';
-import { useMessages, type WordCardProps as CoreWordCardProps } from '@tofygo/core';
+import { useMessages, WordCardTexts, type WordCardProps as CoreWordCardProps } from '@tofygo/core';
 import { useTokens } from '../TofyProvider/context.ts';
 import { useRowItem } from '../internal/container.tsx';
 import type { NativeProps } from '../internal/native-props.ts';
@@ -11,7 +11,7 @@ import { FaceBadge, faceState, WordFace } from '../internal/word-face.tsx';
 export interface WordCardProps extends CoreWordCardProps, NativeProps {}
 
 export function WordCard({ text, word, source, onPress, status = 'idle', audio, size = 'md', testID, style, ref }: WordCardProps) {
-  const messages = useMessages().WordCard;
+  const messages = useMessages(WordCardTexts);
   const t = useTokens();
   const rowItem = useRowItem();
   const sound = useWordAudio(audio);

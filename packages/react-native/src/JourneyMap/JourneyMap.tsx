@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState, type ComponentRef, type ReactNode
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import Svg, { Path } from 'react-native-svg';
-import { isStamped, isWalked, journeyRoad, printSize, printsPerRoad, stampBox, stampOutline, stopSize, tallWidth, tofySpot, useJourney, useMessages, type JourneyMapProps as CoreJourneyMapProps, type Spot } from '@tofygo/core';
+import { isStamped, isWalked, JourneyMapTexts, journeyRoad, printSize, printsPerRoad, stampBox, stampOutline, stopSize, tallWidth, tofySpot, useJourney, useMessages, type JourneyMapProps as CoreJourneyMapProps, type Spot } from '@tofygo/core';
 import { overrideColors, type Tokens } from '@tofygo/tokens/native';
 import { Stamp } from '../Stamp/Stamp.tsx';
 import { Surface } from '../Surface/Surface.tsx';
@@ -38,7 +38,7 @@ export function JourneyMap({ testID, style, ref, ...map }: JourneyMapProps) {
 const RoadScope = ({ children }: { children: ReactNode }) => <TokensContext value={roadTokens(useTokens())}>{children}</TokensContext>;
 
 function Road({ label, stops, current, reached, onPressStop, onArrive }: CoreJourneyMapProps) {
-  const messages = useMessages().JourneyMap;
+  const messages = useMessages(JourneyMapTexts);
   const reduced = useReducedMotion();
   const t = useTokens();
   const token = t.journeyMap;

@@ -16,7 +16,7 @@ import { Dialog, OverlayTriggerStateContext } from 'react-aria-components/Dialog
 import { I18nProvider } from 'react-aria-components/I18nProvider';
 import { Modal, ModalOverlay } from 'react-aria-components/Modal';
 import { Popover, type PopoverProps } from 'react-aria-components/Popover';
-import { useMessages } from '@tofygo/core';
+import { commonTexts, useMessages } from '@tofygo/core';
 import { CloseIcon } from '@tofygo/icons';
 import { breakpoints } from '@tofygo/tokens';
 import { Heading } from '../Heading/Heading.tsx';
@@ -78,6 +78,7 @@ export function AnchoredLayer({ anchor, title, header = false, stay = false, lis
   const preview = use(PreviewContext);
   const titled = header || (narrow && !preview);
   const titleId = useId();
+  const popover = useMergedRef(layer.ref, ref);
   const close = () => (anchor ? anchor.onOpenChange(false) : inherited?.close());
   useKeyboardFocus(anchor?.isOpen ?? false);
   const root = { ...layer.root, id, 'data-size': size, 'data-list': list || undefined, 'data-testid': testID, 'aria-label': titled ? undefined : title, 'aria-labelledby': titled ? titleId : undefined, className: cx('tg-overlay tg-scope', className) };
@@ -97,7 +98,7 @@ export function AnchoredLayer({ anchor, title, header = false, stay = false, lis
       <Popover
         {...root}
         {...(anchor && { triggerRef: anchor.ref, isOpen: anchor.isOpen, onOpenChange: anchor.onOpenChange, restoreFocus: anchor.ref as RefObject<HTMLElement | null> })}
-        ref={useMergedRef(layer.ref, ref)}
+        ref={popover}
         placement={placement}
         getTargetRect={getTargetRect}
         data-form={narrow ? 'sheet' : 'anchored'}
@@ -193,7 +194,7 @@ interface FrameProps {
 
 /** Panelin içi: başlık satırı, kayan içerik, altta sabit butonlar. */
 function Frame({ title, titleId, description, descriptionId, actions, drag, onClose, children }: FrameProps) {
-  const messages = useMessages();
+  const messages = useMessages(commonTexts);
   const head = useDragAway({ box: '.tg-overlay__panel', scrim: '.tg-overlay__scrim', toward: 'down', onClose });
   const body = useRef<HTMLDivElement>(null);
   const scrolls = useScrolls(body);
@@ -207,7 +208,7 @@ function Frame({ title, titleId, description, descriptionId, actions, drag, onCl
             {title}
           </Heading>
           <div className="tg-overlay__close">
-            <IconButton icon={CloseIcon} label={messages.common.close} size="md" onPress={onClose} />
+            <IconButton icon={CloseIcon} label={messages.close} size="md" onPress={onClose} />
           </div>
         </div>
       )}

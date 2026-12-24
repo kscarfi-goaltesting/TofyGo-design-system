@@ -50,7 +50,6 @@ describe('ScreenTransition', () => {
     const field = (key: string) => (
       <ScreenTransition screenKey={key}>
         <h1>Screen {key}</h1>
-        {/* eslint-disable-next-line jsx-a11y/no-autofocus */}
         <input key={key} aria-label={`Name ${key}`} autoFocus={key === 'two'} />
       </ScreenTransition>
     );

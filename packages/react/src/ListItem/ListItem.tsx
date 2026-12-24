@@ -1,5 +1,5 @@
 import { use } from 'react';
-import { useMessages, warnOnce, type ListItemProps as CoreListItemProps, type ListProps as CoreListProps } from '@tofygo/core';
+import { commonTexts, LinkTexts, useMessages, warnOnce, type ListItemProps as CoreListItemProps, type ListProps as CoreListProps } from '@tofygo/core';
 import { CheckCircleIcon, ChevronRightIcon, ExternalLinkIcon } from '@tofygo/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { useTofy } from '../TofyProvider/context.ts';
@@ -25,7 +25,8 @@ export function List({ children, label, divided, testID, className, id, ref }: L
 }
 
 export function ListItem({ title, description, icon, leading, trailing, onPress, href, selected, disabled, size, accessibilityLabel, testID, className, id, ref }: ListItemProps) {
-  const messages = useMessages();
+  const messages = useMessages(LinkTexts);
+  const common = useMessages(commonTexts);
   const { audience } = useTofy();
   const Root = use(ListContext) ? 'li' : 'div';
   const outside = isOutside(href);
@@ -63,8 +64,8 @@ export function ListItem({ title, description, icon, leading, trailing, onPress,
           <Icon icon={ChevronRightIcon} tone="soft" />
         </span>
       )}
-      {pressable && outside && <span className="tg-hidden">({messages.Link.newTab})</span>}
-      {!pressable && selected && <span className="tg-hidden">({messages.common.selected})</span>}
+      {pressable && outside && <span className="tg-hidden">({messages.newTab})</span>}
+      {!pressable && selected && <span className="tg-hidden">({common.selected})</span>}
     </>
   );
   const row = { className: cx('tg-list-item__row', pressable && 'tg-press'), 'data-disabled': disabled || undefined, 'aria-label': accessibilityLabel, 'aria-disabled': disabled || undefined };

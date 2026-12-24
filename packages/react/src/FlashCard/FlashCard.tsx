@@ -1,5 +1,5 @@
 import { useId } from 'react';
-import { useControllableState, useMessages, type FlashCardProps as CoreFlashCardProps } from '@tofygo/core';
+import { FlashCardTexts, useControllableState, useMessages, type FlashCardProps as CoreFlashCardProps } from '@tofygo/core';
 import { FlashcardsIcon } from '@tofygo/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { cx } from '../internal/cx.ts';
@@ -12,7 +12,7 @@ import { FacePaw, WordFace } from '../internal/word-face.tsx';
 export interface FlashCardProps extends CoreFlashCardProps, WebProps<HTMLButtonElement> {}
 
 export function FlashCard({ text, word, source, back, backLang = 'en', audio, flipped, defaultFlipped = false, onFlip, testID, className, id, ref }: FlashCardProps) {
-  const messages = useMessages().FlashCard;
+  const messages = useMessages(FlashCardTexts);
   const hintId = useId();
   const [open, setOpen] = useControllableState({ value: flipped, defaultValue: defaultFlipped, onChange: onFlip });
   const side = open ? 'back' : 'front';

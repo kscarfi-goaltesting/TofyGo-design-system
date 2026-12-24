@@ -2,7 +2,7 @@ import { use, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'reac
 import { ListBox } from 'react-aria-components/ListBox';
 import { setInteractionModality } from 'react-aria/useFocusVisible';
 import { Button, Select as AriaSelect } from 'react-aria-components/Select';
-import { timing, useControllableState, useMessages, useTypeahead, type SelectProps as CoreSelectProps } from '@tofygo/core';
+import { SelectTexts, timing, useControllableState, useMessages, useTypeahead, type SelectProps as CoreSelectProps } from '@tofygo/core';
 import { ChevronDownIcon } from '@tofygo/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { useEffects } from '../TofyProvider/context.ts';
@@ -18,7 +18,7 @@ export interface SelectProps extends CoreSelectProps, WebProps<HTMLButtonElement
 
 export function Select({ options, value, defaultValue = null, onChange, placeholder, size = 'md', disabled: off, readOnly, name, form, required, testID, className, id, ref, ...field }: SelectProps) {
   const disabled = useDisabled(off);
-  const messages = useMessages().Select;
+  const messages = useMessages(SelectTexts);
   const effects = useEffects();
   const preview = use(PreviewContext);
   const { ids, aria } = useField({ ...field, id });

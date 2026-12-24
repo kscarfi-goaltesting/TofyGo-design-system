@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { StyleSheet, Text as RNText, useWindowDimensions, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { stampSpot, useCityName, useMessages, type PassportPageProps as CorePassportPageProps } from '@tofygo/core';
+import { PassportPageTexts, stampSpot, StampTexts, useCityName, useMessages, type PassportPageProps as CorePassportPageProps } from '@tofygo/core';
 import { Heading } from '../Heading/Heading.tsx';
 import { Stamp } from '../Stamp/Stamp.tsx';
 import { Surface } from '../Surface/Surface.tsx';
@@ -18,7 +18,8 @@ export interface PassportPageProps extends CorePassportPageProps, NativeProps {}
 const sink = fromTokens<Keyframes>((t) => ({ '0%': { transform: [{ translateY: t.offset.press }] }, '100%': { transform: [{ translateY: 0 }] } }));
 
 export function PassportPage({ title, stamps, newStamp, onPressStamp, size = 'md', testID, style, ref }: PassportPageProps) {
-  const { PassportPage: messages, Stamp: stampMessages } = useMessages();
+  const messages = useMessages(PassportPageTexts);
+  const stampMessages = useMessages(StampTexts);
   const nameOf = useCityName();
   const t = useTokens();
   const token = t.passportPage;

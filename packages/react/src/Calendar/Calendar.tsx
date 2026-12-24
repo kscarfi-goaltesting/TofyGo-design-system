@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef, useState, type Ref, type RefObject } from 'rea
 import { parseDate } from '@internationalized/date';
 import { Calendar as AriaCalendar, CalendarCell, CalendarGrid, CalendarGridBody, CalendarGridHeader, CalendarHeaderCell } from 'react-aria-components/Calendar';
 import { I18nProvider } from 'react-aria-components/I18nProvider';
-import { formatDay, monthWeeks, useCalendarView, useLocale, useMessages, type CalendarProps as CoreCalendarProps, type CalendarSize, type DayString, type CalendarPart } from '@tofygo/core';
+import { CalendarTexts, commonTexts, formatDay, monthWeeks, useCalendarView, useLocale, useMessages, type CalendarPart, type CalendarProps as CoreCalendarProps, type CalendarSize, type DayString } from '@tofygo/core';
 import { ChevronLeftIcon, ChevronRightIcon, InfoIcon } from '@tofygo/icons';
 import { Heading } from '../Heading/Heading.tsx';
 import { Icon } from '../Icon/Icon.tsx';
@@ -20,7 +20,8 @@ export interface CalendarProps extends CoreCalendarProps, WebProps<HTMLDivElemen
 type View = ReturnType<typeof useCalendarView>;
 
 export function Calendar({ label, value, defaultValue, onChange, min, max, isUnavailable, size = 'md', testID, className, id, ref }: CalendarProps) {
-  const messages = useMessages();
+  const messages = useMessages(CalendarTexts);
+  const common = useMessages(commonTexts);
   const { locale, tag } = useLocale();
   const root = useRef<HTMLDivElement>(null);
   const narrow = useNarrow(root, size);
@@ -28,9 +29,9 @@ export function Calendar({ label, value, defaultValue, onChange, min, max, isUna
   const refocus = useRef(false);
   const view = useCalendarView({ value, defaultValue, onChange, min, max, isUnavailable }, locale);
   const part = narrow ? view.part : 'day';
-  const { previousMonth, nextMonth } = messages.Calendar;
-  const { previous, next } = messages.common;
-  const about = view.asksUnavailable ? messages.Calendar.unavailable : narrow && view.picked ? formatDay(view.picked, locale, 'full') : '';
+  const { previousMonth, nextMonth } = messages;
+  const { previous, next } = common;
+  const about = view.asksUnavailable ? messages.unavailable : narrow && view.picked ? formatDay(view.picked, locale, 'full') : '';
   return (
     <div ref={useMergedRef(root, ref)} id={id} role="group" aria-label={label} className={cx('tg-calendar', className)} data-size={size} data-narrow={narrow || undefined} data-testid={testID}>
       {narrow && (
@@ -40,7 +41,7 @@ export function Calendar({ label, value, defaultValue, onChange, min, max, isUna
           fullWidth
           value={view.part}
           onChange={(next) => view.setPart(next as CalendarPart)}
-          options={(['day', 'month', 'year'] as const).map((each) => ({ value: each, label: messages.Calendar[each] }))}
+          options={(['day', 'month', 'year'] as const).map((each) => ({ value: each, label: messages[each] }))}
         />
       )}
       <div className="tg-calendar__head">
@@ -89,14 +90,14 @@ function useNarrow(root: RefObject<HTMLElement | null>, size: CalendarSize): boo
 
 /** Günün yüzü: sayı, bugünse altında kelime, seçiliyse Passport zemin. */
 function DayFace({ day, view }: { day: DayString; view: View }) {
-  const messages = useMessages();
+  const messages = useMessages(commonTexts);
   const { selected, today } = view.stateOf(day);
   return (
     <>
       <span className="tg-state" data-visible={selected || undefined} />
       {Number(day.slice(8))}
       {/* Kelimeyi günün adı zaten söyler; yazı CSS'ten gelir, iki kez okunmaz. */}
-      {today && <span className="tg-calendar__word" data-word={messages.common.today} />}
+      {today && <span className="tg-calendar__word" data-word={messages.today} />}
     </>
   );
 }
@@ -147,7 +148,7 @@ function Month({ view, label, min, max, isUnavailable }: { view: View; label: st
 
 /** Dar biçim: gün, ay ya da yıl. Ay ya da yıl seçilince sıradaki parçaya geçilir. */
 function Parts({ view, refocus }: { view: View; refocus: RefObject<boolean> }) {
-  const messages = useMessages();
+  const messages = useMessages(commonTexts);
   const { locale } = useLocale();
   const grid = useRef<HTMLDivElement>(null);
   const { part, cursor } = view;
@@ -157,7 +158,7 @@ function Parts({ view, refocus }: { view: View; refocus: RefObject<boolean> }) {
     part === 'day'
       ? days.map((each) => ({
           key: each.day,
-          name: [formatDay(each.day, locale, 'full'), each.today && messages.common.today].filter(Boolean).join(', '),
+          name: [formatDay(each.day, locale, 'full'), each.today && messages.today].filter(Boolean).join(', '),
           open: each.inRange,
           unavailable: each.unavailable,
           selected: each.selected,

@@ -1,4 +1,4 @@
-import { useMessages, type AnswerOptionProps as CoreAnswerOptionProps } from '@tofygo/core';
+import { AnswerOptionTexts, useMessages, type AnswerOptionProps as CoreAnswerOptionProps } from '@tofygo/core';
 import { loadWord } from '@tofygo/art';
 import { CheckIcon, NotYetIcon } from '@tofygo/icons';
 import { cx } from '../internal/cx.ts';
@@ -15,7 +15,7 @@ export interface AnswerOptionProps extends CoreAnswerOptionProps, WebProps<HTMLB
 }
 
 export function AnswerOption({ value, label, status = 'idle', onChoose, word, source, size = 'lg', layout = 'list', lang = 'en', tabIndex, onFocus, testID, className, id, ref }: AnswerOptionProps) {
-  const messages = useMessages();
+  const messages = useMessages(AnswerOptionTexts);
   const open = status === 'idle' && onChoose !== undefined;
   const { props } = usePress({ onPress: () => onChoose?.(value), inactive: !open, sound: 'select', ref, id });
   const found = status === 'correct' || status === 'revealed';
@@ -45,7 +45,7 @@ export function AnswerOption({ value, label, status = 'idle', onChoose, word, so
       <span className="tg-answer-option__result">
         {status !== 'idle' && (
           <span key={status} className="tg-answer-option__word">
-            {messages.AnswerOption[status]}
+            {messages[status]}
           </span>
         )}
         <span className="tg-answer-option__marks">

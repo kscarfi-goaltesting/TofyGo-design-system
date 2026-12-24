@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react';
-import { useMessages, usePinInput, type PinInputProps as CorePinInputProps } from '@tofygo/core';
+import { PinInputTexts, useMessages, usePinInput, type PinInputProps as CorePinInputProps } from '@tofygo/core';
 import { useTofy } from '../TofyProvider/context.ts';
 import { useDisabled } from '../internal/disabled.ts';
 import { FieldShell, useField } from '../internal/field.tsx';
@@ -9,7 +9,7 @@ export interface PinInputProps extends CorePinInputProps, WebProps<HTMLInputElem
 
 /** Tek gerçek giriş kutuların üstünde durur ve görünmez. Yapıştırma, tek kullanımlık kod ve ekran okuyucu bu yüzden çalışır. */
 export function PinInput({ length = 4, value, defaultValue, onChange, onComplete, kind = 'digits', secret, size = 'lg', disabled: off, readOnly, name, form, required, testID, className, id, ref, ...field }: PinInputProps) {
-  const messages = useMessages().PinInput;
+  const messages = useMessages(PinInputTexts);
   const { audience } = useTofy();
   const disabled = useDisabled(off);
   const pin = usePinInput({ length, value, defaultValue, onChange, onComplete, kind });

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { gateAnswerLength, useMessages, useParentGate, type GateQuestion, type ParentGateProps as CoreParentGateProps } from '@tofygo/core';
+import { gateAnswerLength, ParentGateTexts, useMessages, useParentGate, type GateQuestion, type ParentGateProps as CoreParentGateProps } from '@tofygo/core';
 import { NotYetIcon } from '@tofygo/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { NumberPad } from '../NumberPad/NumberPad.tsx';
@@ -11,7 +11,7 @@ import type { WebProps } from '../internal/web-props.ts';
 export interface ParentGateProps extends CoreParentGateProps, WebProps<HTMLElement> {}
 
 export function ParentGate({ open, onOpenChange, onPass, description, createQuestion, testID, className, id, ref }: ParentGateProps) {
-  const messages = useMessages().ParentGate;
+  const messages = useMessages(ParentGateTexts);
   // Her açılış yeni bir sorudur: kapanırken yeniden açılan kapı eski cevapla kalmaz.
   const [opening, setOpening] = useState({ open, count: 0 });
   if (opening.open !== open) setOpening({ open, count: opening.count + (open ? 1 : 0) });
@@ -30,7 +30,7 @@ export function ParentGate({ open, onOpenChange, onPass, description, createQues
 }
 
 function Question({ createQuestion, onPass }: { createQuestion: (() => GateQuestion) | undefined; onPass: () => void }) {
-  const messages = useMessages().ParentGate;
+  const messages = useMessages(ParentGateTexts);
   const gate = useParentGate({ onPass, createQuestion });
   const question = messages.question(gate.question.a, gate.question.b);
   const missed = gate.phase === 'not-yet';

@@ -1,5 +1,5 @@
 import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from 'react';
-import { carouselIndexAt, useCarousel, useMessages, type CarouselProps as CoreCarouselProps } from '@tofygo/core';
+import { carouselIndexAt, CarouselTexts, commonTexts, PaginationTexts, ProgressBarTexts, useCarousel, useMessages, type CarouselProps as CoreCarouselProps } from '@tofygo/core';
 import { ChevronLeftIcon, ChevronRightIcon } from '@tofygo/icons';
 import { IconButton } from '../IconButton/IconButton.tsx';
 import { Announce } from '../internal/announce.tsx';
@@ -15,7 +15,10 @@ const STILL = 120;
 const MOST_DOTS = 8;
 
 export function Carousel({ label, items, value, defaultValue, onChange, testID, className, id, ref }: CarouselProps) {
-  const messages = useMessages();
+  const progressBarMessages = useMessages(ProgressBarTexts);
+  const messages = useMessages(CarouselTexts);
+  const common = useMessages(commonTexts);
+  const paginationMessages = useMessages(PaginationTexts);
   const reduced = useReducedMotion();
   const scroller = useRef<HTMLDivElement>(null);
   const [perView, setPerView] = useState(1);
@@ -84,10 +87,10 @@ export function Carousel({ label, items, value, defaultValue, onChange, testID, 
   const move = (to: number) => {
     go(to);
     const next = items[to];
-    if (next) setNews(`${next.label}, ${messages.ProgressBar.value(String(to + 1), String(items.length))}`);
+    if (next) setNews(`${next.label}, ${progressBarMessages.value(String(to + 1), String(items.length))}`);
   };
   return (
-    <section ref={ref} id={id} className={cx('tg-carousel', className)} aria-roledescription={messages.Carousel.role} aria-label={label} data-testid={testID}>
+    <section ref={ref} id={id} className={cx('tg-carousel', className)} aria-roledescription={messages.role} aria-label={label} data-testid={testID}>
       <div
         ref={scroller}
         className="tg-carousel__track"
@@ -120,8 +123,8 @@ export function Carousel({ label, items, value, defaultValue, onChange, testID, 
             key={item.id}
             className="tg-carousel__slide"
             role="group"
-            aria-roledescription={messages.Carousel.slide}
-            aria-label={`${item.label}, ${messages.ProgressBar.value(String(position + 1), String(items.length))}`}
+            aria-roledescription={messages.slide}
+            aria-label={`${item.label}, ${progressBarMessages.value(String(position + 1), String(items.length))}`}
             // Ucu görünen kart da kapalıdır: Tab ve ekran okuyucu yarım karta girmez.
             inert={position < index || position >= index + perView}
           >
@@ -131,7 +134,7 @@ export function Carousel({ label, items, value, defaultValue, onChange, testID, 
       </div>
       {last > 0 && (
         <div className="tg-carousel__controls">
-          <IconButton icon={ChevronLeftIcon} label={messages.common.previous} variant="secondary" round disabled={!canPrevious} onPress={() => move(index - 1)} />
+          <IconButton icon={ChevronLeftIcon} label={common.previous} variant="secondary" round disabled={!canPrevious} onPress={() => move(index - 1)} />
           {last < MOST_DOTS ? (
             <span className="tg-carousel__dots" aria-hidden="true">
               {Array.from({ length: last + 1 }, (_, dot) => (
@@ -140,10 +143,10 @@ export function Carousel({ label, items, value, defaultValue, onChange, testID, 
             </span>
           ) : (
             <span className="tg-carousel__count" aria-hidden="true">
-              {messages.Pagination.short(at + 1, last + 1)}
+              {paginationMessages.short(at + 1, last + 1)}
             </span>
           )}
-          <IconButton icon={ChevronRightIcon} label={messages.common.next} variant="secondary" round disabled={!canNext} onPress={() => move(index + 1)} />
+          <IconButton icon={ChevronRightIcon} label={common.next} variant="secondary" round disabled={!canNext} onPress={() => move(index + 1)} />
         </div>
       )}
       <Announce text={news} />

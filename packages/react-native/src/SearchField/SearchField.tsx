@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { StyleSheet, TextInput, View, type TextInputInstance } from 'react-native';
-import { useControllableState, useLoadingDelay, useMessages, type SearchFieldProps as CoreSearchFieldProps } from '@tofygo/core';
+import { SearchFieldTexts, useControllableState, useLoadingDelay, useMessages, type SearchFieldProps as CoreSearchFieldProps } from '@tofygo/core';
 import { CloseCircleIcon, SearchIcon } from '@tofygo/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { Spinner } from '../Spinner/Spinner.tsx';
@@ -13,12 +13,13 @@ import { FieldBox, FieldShell, useFieldLabel } from '../internal/field.tsx';
 import type { NativeProps } from '../internal/native-props.ts';
 
 export interface SearchFieldProps extends CoreSearchFieldProps, Omit<NativeProps, 'ref'> {
+  /** Yazı alanına ulaşır: `ref.current?.focus()`. */
   ref?: React.Ref<TextInputInstance> | undefined;
 }
 
 export function SearchField({ label, hideLabel, value, defaultValue = '', onChange, onSubmit, placeholder, loading = false, resultCount, emptyMessage, size = 'md', disabled: off, testID, style, ref }: SearchFieldProps) {
   const disabled = useDisabled(off);
-  const messages = useMessages().SearchField;
+  const messages = useMessages(SearchFieldTexts);
   const t = useTokens();
   const input = useFieldInput({ ref, disabled });
   const [text, setText] = useControllableState({ value, defaultValue, onChange });

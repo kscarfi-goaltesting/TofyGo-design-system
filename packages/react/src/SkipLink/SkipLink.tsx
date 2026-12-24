@@ -1,5 +1,5 @@
 import { use, type MouseEvent } from 'react';
-import { useMessages, type SkipLinkProps as CoreSkipLinkProps } from '@tofygo/core';
+import { SkipLinkTexts, useMessages, type SkipLinkProps as CoreSkipLinkProps } from '@tofygo/core';
 import { cx } from '../internal/cx.ts';
 import { PreviewContext } from '../internal/preview.ts';
 import type { WebProps } from '../internal/web-props.ts';
@@ -16,11 +16,11 @@ function moveTo(event: MouseEvent<HTMLAnchorElement>) {
 }
 
 export function SkipLink({ href, children, testID, className, id, ref }: SkipLinkProps) {
-  const messages = useMessages();
+  const messages = useMessages(SkipLinkTexts);
   const preview = use(PreviewContext);
   return (
     <a ref={ref} id={id} href={href} className={cx('tg-skip-link', className)} data-preview={preview || undefined} data-testid={testID} onClick={moveTo}>
-      {children ?? messages.SkipLink.content}
+      {children ?? messages.content}
     </a>
   );
 }

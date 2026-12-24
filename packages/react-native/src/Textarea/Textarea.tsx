@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { Platform, StyleSheet, Text, TextInput, useWindowDimensions, type TextInputInstance, type TextStyle } from 'react-native';
-import { useControllableState, useMessages, type TextareaProps as CoreTextareaProps } from '@tofygo/core';
+import { TextFieldTexts, useControllableState, useMessages, type TextareaProps as CoreTextareaProps } from '@tofygo/core';
 import { useTofy, useTokens } from '../TofyProvider/context.ts';
 import { useAnnounce } from '../internal/announce.ts';
 import { useDisabled } from '../internal/disabled.ts';
@@ -9,18 +9,19 @@ import { FieldBox, FieldShell, useFieldLabel } from '../internal/field.tsx';
 import type { NativeProps } from '../internal/native-props.ts';
 
 export interface TextareaProps extends CoreTextareaProps, Omit<NativeProps, 'ref'> {
+  /** Yazı alanına ulaşır: `ref.current?.focus()`. */
   ref?: React.Ref<TextInputInstance> | undefined;
 }
 
 export function Textarea({ value, defaultValue = '', onChange, placeholder, minRows = 3, maxRows = 8, maxLength, lang, size = 'md', disabled: off, readOnly, testID, style, ref, ...field }: TextareaProps) {
   const disabled = useDisabled(off);
-  const messages = useMessages();
+  const messages = useMessages(TextFieldTexts);
   const { audience } = useTofy();
   const t = useTokens();
   const { fontScale } = useWindowDimensions();
   const input = useFieldInput({ ref, disabled, readOnly });
   const [text, setText] = useControllableState({ value, defaultValue, onChange });
-  const left = maxLength === undefined ? undefined : messages.TextField.charactersLeft(Math.max(0, maxLength - text.length));
+  const left = maxLength === undefined ? undefined : messages.charactersLeft(Math.max(0, maxLength - text.length));
   const full = maxLength !== undefined && text.length >= maxLength;
   // Her harfte değil, yalnızca alan dolunca söylenir: yazılan harfin neden gelmediği anlaşılsın.
   useAnnounce(full ? left : undefined, useRef(false));

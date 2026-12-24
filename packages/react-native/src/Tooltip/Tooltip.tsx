@@ -1,6 +1,6 @@
 import { use, useRef, useState } from 'react';
 import { Text, View, type HostInstance } from 'react-native';
-import { useMessages, type TooltipProps as CoreTooltipProps } from '@tofygo/core';
+import { TooltipTexts, useMessages, type TooltipProps as CoreTooltipProps } from '@tofygo/core';
 import { InfoIcon } from '@tofygo/icons';
 import { IconButton } from '../IconButton/IconButton.tsx';
 import { useTokens } from '../TofyProvider/context.ts';
@@ -13,14 +13,14 @@ export interface TooltipProps extends CoreTooltipProps, NativeProps {}
 
 export function Tooltip({ content, children, label, placement = 'top', testID, style, ref }: TooltipProps) {
   const t = useTokens();
-  const messages = useMessages();
+  const messages = useMessages(TooltipTexts);
   const preview = use(PreviewContext);
   const [isOpen, setOpen] = useState(false);
   const button = useRef<HostInstance>(null);
   const open = () => setOpen(true);
   const trigger = (
     <TriggerProvider key="trigger" value={{ ref: button, ...(children ? { onLongPress: open } : { onPress: open }), props: { accessibilityHint: content } }}>
-      {children ?? <IconButton icon={InfoIcon} label={label ?? messages.Tooltip.label} size="sm" />}
+      {children ?? <IconButton icon={InfoIcon} label={label ?? messages.label} size="sm" />}
     </TriggerProvider>
   );
   const bubble = (

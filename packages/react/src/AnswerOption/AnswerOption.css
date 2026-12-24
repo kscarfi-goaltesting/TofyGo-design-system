@@ -73,6 +73,7 @@
 }
 
 .tg-answer-option__label {
+  /* token-dışı: ölçü yazının kendisidir, ikonun yanında en az beş harf kalır */
   flex: 1 1 5ch;
   min-inline-size: 0;
   overflow-wrap: anywhere;
@@ -104,8 +105,7 @@
 }
 
 .tg-answer-option:where([data-layout='grid']) {
-  flex-direction: column;
-  flex-wrap: nowrap;
+  flex-flow: column nowrap;
   justify-content: flex-start;
   padding-block: calc(var(--tg-answer-option-padding) - var(--_line)) calc(var(--tg-answer-option-padding-block) - var(--_line));
   text-align: center;

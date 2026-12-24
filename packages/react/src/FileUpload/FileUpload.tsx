@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type DragEvent } from 'react';
-import { useMessages, useUploadText, type FileUploadProps as CoreFileUploadProps, type UploadItem } from '@tofygo/core';
+import { FileUploadTexts, useMessages, useUploadText, type FileUploadProps as CoreFileUploadProps, type UploadItem } from '@tofygo/core';
 import { CheckCircleIcon, CloseIcon, FileIcon, FileTableIcon, FileTextIcon, FileUploadIcon, NotYetIcon, RetryIcon, type IconData } from '@tofygo/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { IconButton } from '../IconButton/IconButton.tsx';
@@ -22,7 +22,7 @@ const iconOf = (name: string) => icons[name.split('.').pop()?.toLowerCase() ?? '
 
 export function FileUpload({ accept, multiple, maxBytes, files = [], onPick, onRemove, onRetry, openPicker: _native, size = 'md', disabled: off, readOnly, testID, className, id, ref, ...given }: FileUploadProps) {
   const disabled = useDisabled(off);
-  const messages = useMessages().FileUpload;
+  const messages = useMessages(FileUploadTexts);
   const effects = useEffects();
   const [isOver, setOver] = useState(false);
   const input = useRef<HTMLInputElement>(null);
@@ -147,7 +147,7 @@ interface RowProps {
 }
 
 function Row({ file: { name, state, progress, message }, text, disabled, onRetry, onRemove }: RowProps) {
-  const messages = useMessages().FileUpload;
+  const messages = useMessages(FileUploadTexts);
   return (
     <li className="tg-file-upload__row" data-state={state}>
       {/* Yeniden dene butonu NotYet ile aynı oku taşır; ikisi yan yana durmaz. */}

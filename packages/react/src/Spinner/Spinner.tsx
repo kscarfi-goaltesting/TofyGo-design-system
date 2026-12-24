@@ -1,4 +1,4 @@
-import { useLoadingDelay, useMessages, type SpinnerProps as CoreSpinnerProps } from '@tofygo/core';
+import { commonTexts, useLoadingDelay, useMessages, type SpinnerProps as CoreSpinnerProps } from '@tofygo/core';
 import { cx } from '../internal/cx.ts';
 import { PawGlyph } from '../internal/paw.tsx';
 import type { WebProps } from '../internal/web-props.ts';
@@ -9,9 +9,9 @@ export interface SpinnerProps extends CoreSpinnerProps, WebProps<HTMLSpanElement
 }
 
 export function Spinner({ label, size = 'md', delayed = true, tone = 'default', testID, className, id, ref }: SpinnerProps) {
-  const messages = useMessages();
+  const messages = useMessages(commonTexts);
   const waiting = useLoadingDelay(true, delayed ? {} : { showAfter: 0 }) === 'waiting';
-  const text = label ?? messages.common.loading;
+  const text = label ?? messages.loading;
   return (
     <span
       ref={ref}

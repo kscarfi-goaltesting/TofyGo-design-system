@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { useMessages, type ButtonProps as CoreButtonProps } from '@tofygo/core';
+import { commonTexts, useMessages, type ButtonProps as CoreButtonProps } from '@tofygo/core';
 import { Icon } from '../Icon/Icon.tsx';
 import { Spinner } from '../Spinner/Spinner.tsx';
 import { useTokens } from '../TofyProvider/context.ts';
@@ -16,7 +16,7 @@ export interface ButtonProps extends CoreButtonProps, NativeProps {}
 
 export function Button({ children, onPress, variant = 'primary', size, icon, iconPosition = 'start', loading, loadingLabel, disabled: off, fullWidth, accessibilityLabel, testID, style, ref }: ButtonProps) {
   const disabled = useDisabled(off);
-  const messages = useMessages();
+  const messages = useMessages(commonTexts);
   const t = useTokens();
   const rowItem = useRowItem();
   const key = size ?? 'default';
@@ -38,7 +38,7 @@ export function Button({ children, onPress, variant = 'primary', size, icon, ico
       radius={t.button.radius[key]}
       line={line}
       touch={{ width: height, height }}
-      aria-label={accessibilityLabel ?? (loading ? (loadingLabel ?? messages.common.loading) : undefined)}
+      aria-label={accessibilityLabel ?? (loading ? (loadingLabel ?? messages.loading) : undefined)}
       aria-busy={loading}
       style={[
         styles.box,

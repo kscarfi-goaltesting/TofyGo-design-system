@@ -1,6 +1,6 @@
 import { use, useEffect, useId, useRef, useState } from 'react';
 import { Keyboard, ScrollView, StyleSheet, useWindowDimensions, View, type ScrollViewInstance, type TextInputInstance } from 'react-native';
-import { searchItems, useControllableState, useLoadingDelay, useMessages, type ChoiceOption, type ComboboxProps as CoreComboboxProps } from '@tofygo/core';
+import { ComboboxTexts, SearchFieldTexts, searchItems, useControllableState, useLoadingDelay, useMessages, type ChoiceOption, type ComboboxProps as CoreComboboxProps } from '@tofygo/core';
 import { CloseCircleIcon } from '@tofygo/icons';
 import { SearchField } from '../SearchField/SearchField.tsx';
 import { useEffects, useTokens } from '../TofyProvider/context.ts';
@@ -16,7 +16,7 @@ export interface ComboboxProps extends CoreComboboxProps, NativeProps {}
 
 export function Combobox({ options, value, defaultValue = null, onChange, onSearch, loading = false, emptyMessage, placeholder, size = 'md', disabled: off, testID, style, ref, ...field }: ComboboxProps) {
   const disabled = useDisabled(off);
-  const messages = useMessages();
+  const messages = useMessages(ComboboxTexts);
   const t = useTokens();
   const effects = useEffects();
   const preview = use(PreviewContext);
@@ -34,7 +34,7 @@ export function Combobox({ options, value, defaultValue = null, onChange, onSear
     effects.haptic('tap');
     setOpen(true);
   };
-  const clear = chosen !== null && !disabled && !field.readOnly && <FieldAction icon={CloseCircleIcon} label={messages.Combobox.clear} size={size} onPress={() => setChosen(null)} />;
+  const clear = chosen !== null && !disabled && !field.readOnly && <FieldAction icon={CloseCircleIcon} label={messages.clear} size={size} onPress={() => setChosen(null)} />;
   return (
     <FieldShell {...field} style={style}>
       <OptionField
@@ -59,7 +59,7 @@ export function Combobox({ options, value, defaultValue = null, onChange, onSear
             value={chosen}
             onSearch={onSearch}
             loading={loading}
-            emptyMessage={emptyMessage ?? messages.Combobox.empty}
+            emptyMessage={emptyMessage ?? messages.empty}
             onChoose={(next) => {
               setChosen(next);
               setOpen(false);
@@ -76,7 +76,8 @@ type OptionsProps = Pick<ComboboxProps, 'label' | 'options' | 'onSearch' | 'load
 /** Panelin içi: üstte arama, altında kayan liste. Panel her açılışta baştan kurulur, eski arama kalmaz. */
 function Options({ id, label, options, value, onSearch, loading = false, emptyMessage, onChoose }: OptionsProps) {
   const t = useTokens();
-  const messages = useMessages();
+  const searchFieldMessages = useMessages(SearchFieldTexts);
+  const messages = useMessages(ComboboxTexts);
   const preview = use(PreviewContext);
   const reads = useScreenReader();
   const room = useRoom();
@@ -100,7 +101,7 @@ function Options({ id, label, options, value, onSearch, loading = false, emptyMe
         ref={input}
         label={label}
         hideLabel
-        placeholder={messages.SearchField.submit}
+        placeholder={searchFieldMessages.submit}
         value={query}
         onChange={(text) => {
           setQuery(text);
@@ -130,7 +131,7 @@ function Options({ id, label, options, value, onSearch, loading = false, emptyMe
             onChosenLayout={({ nativeEvent }) => query === '' && list.current?.scrollTo({ y: Math.max(0, nativeEvent.layout.y - t.size.touch), animated: false })}
           />
         ) : loading ? (
-          (phase === 'loading' || phase === 'long') && <OptionNotice>{messages.Combobox.loading}</OptionNotice>
+          (phase === 'loading' || phase === 'long') && <OptionNotice>{messages.loading}</OptionNotice>
         ) : (
           query === '' && <OptionNotice>{emptyMessage}</OptionNotice>
         )}

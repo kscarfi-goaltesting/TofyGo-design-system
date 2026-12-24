@@ -1,6 +1,6 @@
 import { useEffect, useEffectEvent } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { pawSkills, timing, useMessages, usePawProgress, type PawProgressProps as CorePawProgressProps, type PawSkill } from '@tofygo/core';
+import { PawProgressTexts, pawSkills, timing, useMessages, usePawProgress, type PawProgressProps as CorePawProgressProps, type PawSkill } from '@tofygo/core';
 import { ListeningIcon, ReadingIcon, SpeakingIcon, WritingIcon } from '@tofygo/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { useEffects, useReducedMotion, useTokens } from '../TofyProvider/context.ts';
@@ -25,7 +25,7 @@ const press = fromTokens<Keyframes>((t) => ({
 const fill: Keyframes = { '0%': { opacity: 0 }, '35.3%': { opacity: 0 }, '58.8%': { opacity: 1 }, '100%': { opacity: 1 } };
 
 export function PawProgress({ skills, size = 'md', city, cityId, showLabels, testID, style, ref }: PawProgressProps) {
-  const messages = useMessages().PawProgress;
+  const messages = useMessages(PawProgressTexts);
   const effects = useEffects();
   const t = useTokens();
   const token = t.pawProgress;

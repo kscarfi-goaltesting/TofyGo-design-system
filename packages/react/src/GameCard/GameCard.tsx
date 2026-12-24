@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { loadWord } from '@tofygo/art';
-import { useMessages, warnOnce, type GameCardProps as CoreGameCardProps } from '@tofygo/core';
+import { GameCardTexts, useMessages, warnOnce, type GameCardProps as CoreGameCardProps } from '@tofygo/core';
 import { Icon } from '../Icon/Icon.tsx';
 import { useTofy } from '../TofyProvider/context.ts';
 import { cx } from '../internal/cx.ts';
@@ -13,7 +13,7 @@ import { FaceBadge, FacePaw } from '../internal/word-face.tsx';
 export interface GameCardProps extends CoreGameCardProps, WebProps {}
 
 export function GameCard({ title, description, icon, word, color = 1, done, onPress, href, size = 'md', testID, className, id, ref }: GameCardProps) {
-  const messages = useMessages().GameCard;
+  const messages = useMessages(GameCardTexts);
   const { audience } = useTofy();
   const { props, presses } = usePress<HTMLElement>({ onPress, ref, id });
   const blocked = audience === 'child' && isOutside(href);

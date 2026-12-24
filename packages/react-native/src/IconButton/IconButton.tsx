@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { useMessages, type IconButtonProps as CoreIconButtonProps } from '@tofygo/core';
+import { commonTexts, useMessages, type IconButtonProps as CoreIconButtonProps } from '@tofygo/core';
 import { buttonColors } from '../Button/colors.ts';
 import { Icon } from '../Icon/Icon.tsx';
 import { Spinner } from '../Spinner/Spinner.tsx';
@@ -13,7 +13,7 @@ export interface IconButtonProps extends CoreIconButtonProps, NativeProps {}
 
 export function IconButton({ icon, label, onPress, variant = 'quiet', size, round, selected, selectedIcon, playing, loading, sound, disabled: off, testID, style, ref }: IconButtonProps) {
   const disabled = useDisabled(off);
-  const messages = useMessages();
+  const messages = useMessages(commonTexts);
   const t = useTokens();
   const key = size ?? 'default';
   const quiet = variant === 'quiet';
@@ -30,7 +30,7 @@ export function IconButton({ icon, label, onPress, variant = 'quiet', size, roun
       pressedFill={colors.pressed}
       radius={round ? t.radius.full : t.button.radius[key]}
       touch={{ width: side, height: side }}
-      aria-label={loading ? `${label}, ${messages.common.loading}` : label}
+      aria-label={loading ? `${label}, ${messages.loading}` : label}
       aria-busy={loading}
       {...pressedState(selected)}
       style={[styles.box, { width: side, height: side, backgroundColor: disabled && !quiet ? t.button.disabled.fill : colors.fill }, style]}

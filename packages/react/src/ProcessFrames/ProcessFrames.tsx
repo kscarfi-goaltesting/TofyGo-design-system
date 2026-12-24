@@ -1,5 +1,5 @@
 import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent as PressEvent } from 'react';
-import { useFrameOrder, useMessages, type ProcessFrame, type ProcessFramesProps as CoreProcessFramesProps } from '@tofygo/core';
+import { ProcessFramesTexts, useFrameOrder, useMessages, type ProcessFrame, type ProcessFramesProps as CoreProcessFramesProps } from '@tofygo/core';
 import { ArrowDownIcon, ArrowUpIcon } from '@tofygo/icons';
 import { IconButton } from '../IconButton/IconButton.tsx';
 import { useEffects } from '../TofyProvider/context.ts';
@@ -45,7 +45,7 @@ const Body = ({ frame, step }: { frame: ProcessFrame; step?: number }) => (
 
 /** Okunan süreç: numara görünür. */
 function Steps({ label, frames }: Pick<ProcessFramesProps, 'label' | 'frames'>) {
-  const messages = useMessages().ProcessFrames;
+  const messages = useMessages(ProcessFramesTexts);
   return (
     <ol className="tg-process-frames__list" aria-label={label}>
       {frames.map((frame, index) => (
@@ -70,7 +70,7 @@ interface Held {
 
 /** Sıralama sorusu: butonla ya da görselden sürükleyerek. */
 function Order({ label, frames, answer, onOrder, checked }: ProcessFramesProps) {
-  const messages = useMessages().ProcessFrames;
+  const messages = useMessages(ProcessFramesTexts);
   const effects = useEffects();
   const game = useFrameOrder({ ids: frames.map((frame) => frame.id), answer, checked, onOrder });
   const { order, free } = game;

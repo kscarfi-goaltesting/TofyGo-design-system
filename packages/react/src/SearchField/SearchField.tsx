@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { useControllableState, useLoadingDelay, useMessages, type SearchFieldProps as CoreSearchFieldProps } from '@tofygo/core';
+import { SearchFieldTexts, useControllableState, useLoadingDelay, useMessages, type SearchFieldProps as CoreSearchFieldProps } from '@tofygo/core';
 import { CloseCircleIcon, SearchIcon } from '@tofygo/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { Spinner } from '../Spinner/Spinner.tsx';
@@ -33,7 +33,7 @@ export function SearchField({
   ref,
 }: SearchFieldProps) {
   const disabled = useDisabled(off);
-  const messages = useMessages().SearchField;
+  const messages = useMessages(SearchFieldTexts);
   const input = useRef<HTMLInputElement>(null);
   const [text, setText] = useControllableState({ value, defaultValue, onChange });
   const phase = useLoadingDelay(loading);

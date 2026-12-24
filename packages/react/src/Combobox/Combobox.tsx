@@ -1,7 +1,7 @@
 import { use, useRef, useState } from 'react';
 import { Button, ComboBox as AriaCombobox, ComboBoxStateContext, Input } from 'react-aria-components/ComboBox';
 import { ListBox } from 'react-aria-components/ListBox';
-import { searchItems, useControllableState, useLoadingDelay, useMessages, type ChoiceOption, type ComboboxProps as CoreComboboxProps, type ComboboxSize } from '@tofygo/core';
+import { ComboboxTexts, searchItems, useControllableState, useLoadingDelay, useMessages, type ChoiceOption, type ComboboxProps as CoreComboboxProps, type ComboboxSize } from '@tofygo/core';
 import { ChevronDownIcon, CloseCircleIcon } from '@tofygo/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { Spinner } from '../Spinner/Spinner.tsx';
@@ -19,7 +19,7 @@ export interface ComboboxProps extends CoreComboboxProps, WebProps<HTMLInputElem
 
 export function Combobox({ options, value, defaultValue = null, onChange, onSearch, loading = false, emptyMessage, placeholder, size = 'md', disabled: off, readOnly, name, form, required, testID, className, id, ref, ...field }: ComboboxProps) {
   const disabled = useDisabled(off);
-  const messages = useMessages().Combobox;
+  const messages = useMessages(ComboboxTexts);
   const effects = useEffects();
   const preview = use(PreviewContext);
   const { ids, aria } = useField({ ...field, id });
@@ -121,7 +121,7 @@ export function Combobox({ options, value, defaultValue = null, onChange, onSear
 
 /** Seçimi ve yazıyı siler. Klavyede aynı iş yazıyı silmektir, Tab bu yüzden burada durmaz. */
 function Clear({ size, onClear }: { size: ComboboxSize; onClear: () => void }) {
-  const messages = useMessages().Combobox;
+  const messages = useMessages(ComboboxTexts);
   const state = use(ComboBoxStateContext);
   if (!state || state.inputValue === '') return null;
   return (

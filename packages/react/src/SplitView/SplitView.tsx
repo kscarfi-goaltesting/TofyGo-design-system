@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef } from 'react';
-import { useMessages, type SplitViewProps as CoreSplitViewProps } from '@tofygo/core';
+import { SplitViewTexts, useMessages, type SplitViewProps as CoreSplitViewProps } from '@tofygo/core';
 import { ArrowLeftIcon } from '@tofygo/icons';
 import { Button } from '../Button/Button.tsx';
 import { Divider } from '../Divider/Divider.tsx';
@@ -11,7 +11,7 @@ export interface SplitViewProps extends CoreSplitViewProps, WebProps<HTMLDivElem
 const isHidden = (element: HTMLElement | null) => element?.getClientRects().length === 0;
 
 export function SplitView({ list, detail, listLabel, detailLabel, showDetail, onBack, listWidth = 'sm', testID, className, id, ref }: SplitViewProps) {
-  const messages = useMessages();
+  const messages = useMessages(SplitViewTexts);
   const listBox = useRef<HTMLElement>(null);
   const detailBox = useRef<HTMLElement>(null);
   /** Listede en son odaklanan satır: ayrıntıdan dönünce odak oraya gider. */
@@ -47,7 +47,7 @@ export function SplitView({ list, detail, listLabel, detailLabel, showDetail, on
         </div>
         <section ref={detailBox} aria-label={detailLabel} tabIndex={-1} className="tg-split-view__detail">
           <div className="tg-split-view__back">
-            <Button size="sm" variant="secondary" icon={ArrowLeftIcon} accessibilityLabel={messages.SplitView.back(listLabel)} onPress={onBack}>
+            <Button size="sm" variant="secondary" icon={ArrowLeftIcon} accessibilityLabel={messages.back(listLabel)} onPress={onBack}>
               {listLabel}
             </Button>
           </div>

@@ -1,5 +1,5 @@
 import { useId } from 'react';
-import { useMessages, type DayDoneProps as CoreDayDoneProps } from '@tofygo/core';
+import { DayDoneTexts, useMessages, type DayDoneProps as CoreDayDoneProps } from '@tofygo/core';
 import { Button } from '../Button/Button.tsx';
 import { Heading } from '../Heading/Heading.tsx';
 import { Text } from '../Text/Text.tsx';
@@ -10,7 +10,7 @@ import type { WebProps } from '../internal/web-props.ts';
 export interface DayDoneProps extends CoreDayDoneProps, WebProps<HTMLElement> {}
 
 export function DayDone({ reason = 'day', title, description, actionLabel, onClose, testID, className, id, ref }: DayDoneProps) {
-  const messages = useMessages().DayDone;
+  const messages = useMessages(DayDoneTexts);
   const titleId = useId();
   return (
     <StateScreen

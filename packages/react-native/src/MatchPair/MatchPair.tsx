@@ -1,7 +1,7 @@
 import { useEffect, useEffectEvent, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { timing, useMatchPairs, useMessages, type MatchItemStatus, type MatchPairItem, type MatchPairProps as CoreMatchPairProps, type MatchSide } from '@tofygo/core';
+import { MatchPairTexts, timing, useMatchPairs, useMessages, WordCardTexts, type MatchItemStatus, type MatchPairItem, type MatchPairProps as CoreMatchPairProps, type MatchSide } from '@tofygo/core';
 import { useEffects, useTokens } from '../TofyProvider/context.ts';
 import { announce } from '../internal/announce.ts';
 import { StateLayer } from '../internal/StateLayer.tsx';
@@ -22,7 +22,7 @@ interface PieceProps {
 }
 
 function Piece({ item, status, second, joins, onPress }: PieceProps) {
-  const words = useMessages().WordCard;
+  const words = useMessages(WordCardTexts);
   const t = useTokens();
   const token = t.matchPair;
   const matched = status === 'correct';
@@ -53,7 +53,7 @@ function Piece({ item, status, second, joins, onPress }: PieceProps) {
 }
 
 export function MatchPair({ label, left, right, onMatch, onDone, testID, style, ref }: MatchPairProps) {
-  const messages = useMessages().MatchPair;
+  const messages = useMessages(MatchPairTexts);
   const t = useTokens();
   const token = t.matchPair;
   const effects = useEffects();

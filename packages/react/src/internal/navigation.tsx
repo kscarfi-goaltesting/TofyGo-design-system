@@ -1,5 +1,5 @@
 import type { Ref } from 'react';
-import { useMessages, warnOnce, type IconSize, type NavigationBarSize, type NavigationItem } from '@tofygo/core';
+import { LinkTexts, useMessages, warnOnce, type IconSize, type NavigationBarSize, type NavigationItem } from '@tofygo/core';
 import type { IconData } from '@tofygo/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { Indicator } from '../Indicator/Indicator.tsx';
@@ -36,13 +36,13 @@ interface NavigationButtonProps {
  * yerleşimi içinde durduğu menünün değişkenleri belirler.
  */
 export function NavigationButton({ icon, label, iconSize, onPress, selected, notice, href, collapsed = false, entering, className, ref }: NavigationButtonProps) {
-  const messages = useMessages();
+  const messages = useMessages(LinkTexts);
   const { audience } = useTofy();
   const outside = isOutside(href);
   const blocked = outside && audience === 'child';
   if (blocked) warnOnce(`link:${href}`, `Çocuk ekranında dış bağlantı açılmaz, menü öğesi buton olarak çizildi: ${href}.`);
 
-  const inside = <Row {...{ icon, label, iconSize, onPress, selected, notice, collapsed, entering, className, ref }} href={blocked ? undefined : href} outside={outside && !blocked ? messages.Link.newTab : undefined} />;
+  const inside = <Row {...{ icon, label, iconSize, onPress, selected, notice, collapsed, entering, className, ref }} href={blocked ? undefined : href} outside={outside && !blocked ? messages.newTab : undefined} />;
   return collapsed ? (
     <Tooltip content={label} placement="end">
       {inside}

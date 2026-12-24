@@ -1,5 +1,5 @@
 import { Text, View } from 'react-native';
-import { useMessages, type DescriptionListProps as CoreDescriptionListProps } from '@tofygo/core';
+import { DescriptionListTexts, useMessages, type DescriptionListProps as CoreDescriptionListProps } from '@tofygo/core';
 import { useTokens } from '../TofyProvider/context.ts';
 import { ContainerScope, useContainer, useRowItem } from '../internal/container.tsx';
 import type { NativeProps } from '../internal/native-props.ts';
@@ -8,7 +8,7 @@ export interface DescriptionListProps extends CoreDescriptionListProps, NativePr
 
 export function DescriptionList({ items, emptyText, size = 'md', testID, style, ref }: DescriptionListProps) {
   const t = useTokens();
-  const messages = useMessages();
+  const messages = useMessages(DescriptionListTexts);
   const { reached, onLayout } = useContainer();
   const rowItem = useRowItem();
   const list = t.descriptionList;
@@ -31,7 +31,7 @@ export function DescriptionList({ items, emptyText, size = 'md', testID, style, 
             >
               <Text style={[list.termType[size], { color: list.soft }, beside && { width: list.term }]}>{term}</Text>
               {plain ? (
-                <Text style={[list.type[size], { color: empty ? list.soft : list.text }, beside && { flex: 1 }]}>{empty ? (emptyText ?? messages.DescriptionList.empty) : description}</Text>
+                <Text style={[list.type[size], { color: empty ? list.soft : list.text }, beside && { flex: 1 }]}>{empty ? (emptyText ?? messages.empty) : description}</Text>
               ) : (
                 <View style={beside && { flex: 1 }}>{description}</View>
               )}

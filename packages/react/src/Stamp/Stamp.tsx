@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
 import { loadPrintedStamp, loadStamp } from '@tofygo/art';
-import { stampBox, stampOutline, stampTurn, useCityName, useMessages, type StampProps as CoreStampProps } from '@tofygo/core';
+import { stampBox, stampOutline, StampTexts, stampTurn, useCityName, useMessages, type StampProps as CoreStampProps } from '@tofygo/core';
 import { useEffects } from '../TofyProvider/context.ts';
 import { Announce } from '../internal/announce.tsx';
 import { cx } from '../internal/cx.ts';
@@ -12,7 +12,7 @@ import type { WebProps } from '../internal/web-props.ts';
 export interface StampProps extends CoreStampProps, WebProps<HTMLSpanElement> {}
 
 export function Stamp({ city, state = 'stamped', tilt, size = 'md', animated, decorative, testID, className, id, ref }: StampProps) {
-  const messages = useMessages().Stamp;
+  const messages = useMessages(StampTexts);
   const effects = useEffects();
   const name = useCityName()(city);
   const stamped = state === 'stamped';

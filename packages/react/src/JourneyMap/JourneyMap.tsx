@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
-import { isStamped, isWalked, journeyRoad, printsPerRoad, stampBox, stampOutline, tofySpot, useJourney, useMessages, type JourneyMapProps as CoreJourneyMapProps } from '@tofygo/core';
+import { isStamped, isWalked, JourneyMapTexts, journeyRoad, printsPerRoad, stampBox, stampOutline, tofySpot, useJourney, useMessages, type JourneyMapProps as CoreJourneyMapProps } from '@tofygo/core';
 import { ScrollArea } from '../ScrollArea/ScrollArea.tsx';
 import { Stamp } from '../Stamp/Stamp.tsx';
 import { Surface } from '../Surface/Surface.tsx';
@@ -21,7 +21,7 @@ const spot = (tall: Place & { turn?: number }, wide: Place & { turn?: number }) 
   ({ '--_tall-x': tall.x, '--_tall-y': tall.y, '--_tall-turn': tall.turn ?? 0, '--_wide-x': wide.x, '--_wide-y': wide.y, '--_wide-turn': wide.turn ?? 0 }) as CSSProperties;
 
 export function JourneyMap({ label, stops, current, reached, onPressStop, onArrive, testID, className, id, ref }: JourneyMapProps) {
-  const messages = useMessages().JourneyMap;
+  const messages = useMessages(JourneyMapTexts);
   const reduced = useReducedMotion();
   const map = useRef<HTMLDivElement>(null);
   const [arrived, setArrived] = useState<string | null>(null);

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { timing, useDisclosure, useMessages, usePresence, type HintButtonProps as CoreHintButtonProps } from '@tofygo/core';
+import { HintButtonTexts, SpeechBubbleTexts, timing, useDisclosure, useMessages, usePresence, type HintButtonProps as CoreHintButtonProps } from '@tofygo/core';
 import { LightbulbIcon } from '@tofygo/icons';
 import { Button } from '../Button/Button.tsx';
 import { SpeechBubble } from '../SpeechBubble/SpeechBubble.tsx';
@@ -11,7 +11,8 @@ import type { WebProps } from '../internal/web-props.ts';
 export interface HintButtonProps extends CoreHintButtonProps, WebProps<HTMLButtonElement> {}
 
 export function HintButton({ hint, open, defaultOpen, onOpenChange, size = 'md', disabled, testID, className, id, ref }: HintButtonProps) {
-  const messages = useMessages();
+  const messages = useMessages(HintButtonTexts);
+  const speechBubbleMessages = useMessages(SpeechBubbleTexts);
   const { isOpen, toggle } = useDisclosure({ open, defaultOpen, onOpenChange });
   const { phase, isMounted } = usePresence(isOpen, timing.close);
   // Ekrana açık gelen ipucunu okuyucu sırasıyla okur; yalnızca sonradan açılan duyurulur.
@@ -20,7 +21,7 @@ export function HintButton({ hint, open, defaultOpen, onOpenChange, size = 'md',
   return (
     <div className={cx('tg-hint-button', className)} data-size={size}>
       <Button ref={ref} id={id} testID={testID} variant="secondary" size={size} icon={LightbulbIcon} onPress={toggle} disabled={disabled}>
-        {isOpen ? messages.HintButton.hide : messages.HintButton.show}
+        {isOpen ? messages.hide : messages.show}
       </Button>
       {isMounted && (
         <div className="tg-hint-button__hint" data-phase={phase} inert={phase === 'closing'}>
@@ -32,7 +33,7 @@ export function HintButton({ hint, open, defaultOpen, onOpenChange, size = 'md',
           </SpeechBubble>
         </div>
       )}
-      {isOpen && !quiet && <Announce text={`${messages.SpeechBubble.says} ${hint}`} />}
+      {isOpen && !quiet && <Announce text={`${speechBubbleMessages.says} ${hint}`} />}
     </div>
   );
 }

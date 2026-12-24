@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { useLoadingDelay, useMessages, type SpeakButtonProps as CoreSpeakButtonProps } from '@tofygo/core';
+import { SpeakButtonTexts, useLoadingDelay, useMessages, type SpeakButtonProps as CoreSpeakButtonProps } from '@tofygo/core';
 import { ListenIcon, MicrophoneIcon, MicrophoneOffIcon, SpeakingIcon } from '@tofygo/icons';
 import { Button } from '../Button/Button.tsx';
 import { Icon } from '../Icon/Icon.tsx';
@@ -15,7 +15,7 @@ import type { WebProps } from '../internal/web-props.ts';
 export interface SpeakButtonProps extends CoreSpeakButtonProps, WebProps<HTMLButtonElement> {}
 
 export function SpeakButton({ text, phase, onStart, onStop, level = 0, onSkip, size = 'xl', disabled: off, privacyNote, testID, className, id, ref }: SpeakButtonProps) {
-  const messages = useMessages().SpeakButton;
+  const messages = useMessages(SpeakButtonTexts);
   const disabled = useDisabled(off);
   const root = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();

@@ -1,7 +1,7 @@
 import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from 'react';
 import { StyleSheet, Text, View, type LayoutChangeEvent } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { formatDuration, spellGroups, timing, useMessages, useSpell, useStopwatch, type SpellRowProps as CoreSpellRowProps } from '@tofygo/core';
+import { AudioButtonTexts, formatDuration, LetterTileTexts, spellGroups, SpellRowTexts, timing, useMessages, useSpell, useStopwatch, type SpellRowProps as CoreSpellRowProps } from '@tofygo/core';
 import { ClockIcon } from '@tofygo/icons';
 import { AudioButton } from '../AudioButton/AudioButton.tsx';
 import { Icon } from '../Icon/Icon.tsx';
@@ -19,8 +19,10 @@ const partKey = (first: number) => `part-${first}`;
 const trayKey = (id: string) => `tray-${id}`;
 
 export function SpellRow({ word, letters, audio, onCorrect, onNotYet, showTime, testID, style, ref }: SpellRowProps) {
-  const messages = useMessages();
-  const words = messages.SpellRow;
+  const messages = useMessages(SpellRowTexts);
+  const letterTileMessages = useMessages(LetterTileTexts);
+  const audioButtonMessages = useMessages(AudioButtonTexts);
+  const words = messages;
   const t = useTokens();
   const effects = useEffects();
   const token = t.spellRow;
@@ -66,7 +68,7 @@ export function SpellRow({ word, letters, audio, onCorrect, onNotYet, showTime, 
   const last = slots.reduce((held, letter, slot) => (letter !== null && !spell.fixed[slot] ? slot : held), -1);
   const rising = last >= 0 || isDone;
 
-  const said = outcome ? words[outcome] : last >= 0 ? `${spell.letterAt(last)?.letter}, ${messages.LetterTile.position(position(last), order.length)}` : '';
+  const said = outcome ? words[outcome] : last >= 0 ? `${spell.letterAt(last)?.letter}, ${letterTileMessages.position(position(last), order.length)}` : '';
   useEffect(() => {
     if (said) announce(said);
   }, [said, spell.attempts]);
@@ -94,7 +96,7 @@ export function SpellRow({ word, letters, audio, onCorrect, onNotYet, showTime, 
         </View>
       )}
       {/* Ad kelimeyi söylemez: çocuk onu dinleyerek bulur. */}
-      {audio !== undefined && <AudioButton text={word} label={messages.AudioButton.play} source={audio} />}
+      {audio !== undefined && <AudioButton text={word} label={audioButtonMessages.play} source={audio} />}
       <View role="group" aria-label={words.word} onLayout={hold('word')} style={[styles.row, { columnGap: token.wordGap, rowGap: token.lineGap }, rising && styles.above]}>
         {groups.map((parts) => (
           <View key={parts[0]![0]} onLayout={hold(wordKey(parts[0]![0]!))} style={[styles.row, lines]}>
@@ -103,14 +105,14 @@ export function SpellRow({ word, letters, audio, onCorrect, onNotYet, showTime, 
                 {part.map((slot) => {
                   const held = spell.letterAt(slot);
                   const status = spell.slotStatus(slot);
-                  const place = messages.LetterTile.position(position(slot), order.length);
+                  const place = letterTileMessages.position(position(slot), order.length);
                   return (
                     <LetterBox
                       key={slot}
                       onLayout={hold(slotKey(slot))}
                       letter={held?.letter ?? null}
                       status={status === 'correct' || status === 'not-yet' ? status : 'idle'}
-                      name={!held ? `${place}, ${words.empty}` : status === 'filled' ? `${words.takeBackLetter(held.letter)}, ${place}` : `${messages.LetterTile.letter(held.letter)}, ${messages.LetterTile[status === 'correct' ? 'correct' : 'not-yet']}`}
+                      name={!held ? `${place}, ${words.empty}` : status === 'filled' ? `${words.takeBackLetter(held.letter)}, ${place}` : `${letterTileMessages.letter(held.letter)}, ${letterTileMessages[status === 'correct' ? 'correct' : 'not-yet']}`}
                       next={slot === next}
                       wave={isDone ? position(slot) - 1 : undefined}
                       flight={held ? flights[held.id] : undefined}
@@ -132,7 +134,7 @@ export function SpellRow({ word, letters, audio, onCorrect, onNotYet, showTime, 
               onLayout={hold(trayKey(id))}
               letter={letter}
               status={placed ? 'placed' : isDone ? 'disabled' : 'idle'}
-              name={placed ? `${messages.LetterTile.letter(letter)}, ${messages.LetterTile.placed}` : messages.LetterTile.letter(letter)}
+              name={placed ? `${letterTileMessages.letter(letter)}, ${letterTileMessages.placed}` : letterTileMessages.letter(letter)}
               flight={flights[id]}
               onPress={() => spell.place(id)}
             />

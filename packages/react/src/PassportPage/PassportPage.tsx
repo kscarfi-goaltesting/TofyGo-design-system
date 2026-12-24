@@ -1,5 +1,5 @@
 import { useId, type CSSProperties, type ReactNode } from 'react';
-import { stampSpot, useCityName, useMessages, type PassportPageProps as CorePassportPageProps } from '@tofygo/core';
+import { PassportPageTexts, stampSpot, useCityName, useMessages, type PassportPageProps as CorePassportPageProps } from '@tofygo/core';
 import { Heading } from '../Heading/Heading.tsx';
 import { Stamp } from '../Stamp/Stamp.tsx';
 import { Surface } from '../Surface/Surface.tsx';
@@ -11,7 +11,7 @@ import type { WebProps } from '../internal/web-props.ts';
 export interface PassportPageProps extends CorePassportPageProps, WebProps<HTMLElement> {}
 
 export function PassportPage({ title, stamps, newStamp, onPressStamp, size = 'md', testID, className, id, ref }: PassportPageProps) {
-  const messages = useMessages().PassportPage;
+  const messages = useMessages(PassportPageTexts);
   const nameOf = useCityName();
   const heading = useId();
   const count = stamps.filter(({ stamped }) => stamped).length;

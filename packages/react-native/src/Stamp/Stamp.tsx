@@ -3,7 +3,7 @@ import { Image, StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import Svg, { Path } from 'react-native-svg';
 import { printedStampSources, stampSources } from '@tofygo/art/native';
-import { stampBox, stampOutline, stampTurn, useCityName, useMessages, type StampProps as CoreStampProps } from '@tofygo/core';
+import { stampBox, stampOutline, StampTexts, stampTurn, useCityName, useMessages, type StampProps as CoreStampProps } from '@tofygo/core';
 import { useEffects, useTokens } from '../TofyProvider/context.ts';
 import { announce } from '../internal/announce.ts';
 import { useMoment } from '../internal/moment.ts';
@@ -23,7 +23,7 @@ const ring = fromTokens<Keyframes>((t) => ({
 const viewBox = `0 0 ${stampBox} ${stampBox}`;
 
 export function Stamp({ city, state = 'stamped', tilt, size = 'md', animated, decorative, testID, style, ref }: StampProps) {
-  const messages = useMessages().Stamp;
+  const messages = useMessages(StampTexts);
   const effects = useEffects();
   const t = useTokens();
   const token = t.stamp;

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { totalVisitedDays, useLocale, useMessages, visitedWeek, weekdayNames, type VisitedDaysProps as CoreVisitedDaysProps } from '@tofygo/core';
+import { totalVisitedDays, useLocale, useMessages, VisitedDaysTexts, visitedWeek, weekdayNames, type VisitedDaysProps as CoreVisitedDaysProps } from '@tofygo/core';
 import { useTokens } from '../TofyProvider/context.ts';
 import { useRowItem } from '../internal/container.tsx';
 import { animate, fade, settleFrom } from '../internal/motion.ts';
@@ -14,7 +14,7 @@ export interface VisitedDaysProps extends CoreVisitedDaysProps, NativeProps {}
 const settle = fromTokens((t) => settleFrom(t.scale.mark));
 
 export function VisitedDays({ days, today, total, size = 'md', testID, style, ref }: VisitedDaysProps) {
-  const messages = useMessages().VisitedDays;
+  const messages = useMessages(VisitedDaysTexts);
   const { locale } = useLocale();
   const t = useTokens();
   const token = t.visitedDays;

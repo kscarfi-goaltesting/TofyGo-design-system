@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useControllableState, useMessages, type PasswordFieldProps as CorePasswordFieldProps } from '@tofygo/core';
+import { PasswordFieldTexts, useControllableState, useMessages, type PasswordFieldProps as CorePasswordFieldProps } from '@tofygo/core';
 import { CheckCircleIcon, EyeIcon, EyeOffIcon } from '@tofygo/icons';
 import { useDisabled } from '../internal/disabled.ts';
 import { FieldAction } from '../internal/field-action.tsx';
@@ -10,7 +10,7 @@ import type { WebFieldProps, WebProps } from '../internal/web-props.ts';
 export interface PasswordFieldProps extends CorePasswordFieldProps, WebProps<HTMLInputElement>, WebFieldProps {}
 
 export function PasswordField({ value, defaultValue = '', onChange, onSubmit, purpose = 'current', rules, size = 'md', disabled: off, readOnly, name, form, required, testID, className, id, ref, ...field }: PasswordFieldProps) {
-  const messages = useMessages().PasswordField;
+  const messages = useMessages(PasswordFieldTexts);
   const disabled = useDisabled(off);
   const [text, setText] = useControllableState({ value, defaultValue, onChange });
   const [shown, setShown] = useState<boolean>();

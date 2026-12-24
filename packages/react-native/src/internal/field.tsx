@@ -1,6 +1,6 @@
 import { useRef, useState, type ReactNode } from 'react';
 import { Platform, Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
-import { useMessages, type ControlSize, type FieldProps } from '@tofygo/core';
+import { commonTexts, useMessages, type ControlSize, type FieldProps } from '@tofygo/core';
 import { CheckCircleIcon, NotYetIcon } from '@tofygo/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { useTokens } from '../TofyProvider/context.ts';
@@ -14,9 +14,9 @@ type FieldText = Pick<FieldProps, 'label' | 'hideLabel' | 'description' | 'messa
 
 /** Ekran okuyucunun alan için söyledikleri: ad, sonra açıklama ve sonuç. */
 export function useFieldLabel({ label, description, message, optional }: FieldText, extra?: string) {
-  const messages = useMessages();
+  const messages = useMessages(commonTexts);
   return {
-    'aria-label': optional ? `${label}, ${messages.common.optional}` : label,
+    'aria-label': optional ? `${label}, ${messages.optional}` : label,
     accessibilityHint: [description, message, extra].filter(Boolean).join(' ') || undefined,
   };
 }
@@ -34,7 +34,7 @@ export interface FieldShellProps extends FieldText {
 
 /** Bütün alanların ortak iskeleti: etiket, açıklama, kutu, sonuç cümlesi. */
 export function FieldShell({ label, hideLabel, description, message, status = 'default', optional, aside, group, legend, style, children }: FieldShellProps) {
-  const messages = useMessages();
+  const messages = useMessages(commonTexts);
   const t = useTokens();
   const shown = useRef(false);
   const rowItem = useRowItem();
@@ -49,7 +49,7 @@ export function FieldShell({ label, hideLabel, description, message, status = 'd
       ) : (
         <Text style={[legend ? t.fieldset.legend : t.type.label, { color: t.text.default }]} aria-hidden={!spoken}>
           {label}
-          {optional && <Text style={helper}> {messages.common.optional}</Text>}
+          {optional && <Text style={helper}> {messages.optional}</Text>}
         </Text>
       )}
       {description && (

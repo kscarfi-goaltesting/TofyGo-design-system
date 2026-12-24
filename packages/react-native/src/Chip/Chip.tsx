@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { useControllableState, useMessages, type ChipProps as CoreChipProps } from '@tofygo/core';
+import { ChipTexts, useControllableState, useMessages, type ChipProps as CoreChipProps } from '@tofygo/core';
 import { CheckIcon, CloseIcon } from '@tofygo/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { useTokens } from '../TofyProvider/context.ts';
@@ -21,7 +21,7 @@ export function Chip({ children, selected, defaultSelected = false, onChange, on
   const disabled = useDisabled(off);
   const t = useTokens();
   const token = t.chip;
-  const messages = useMessages();
+  const messages = useMessages(ChipTexts);
   const rowItem = useRowItem();
   const trigger = useTrigger();
   const [chosen, setOn] = useControllableState({ value: selected, defaultValue: defaultSelected, onChange });
@@ -117,7 +117,7 @@ export function Chip({ children, selected, defaultSelected = false, onChange, on
               pressedFill={pressedFill}
               radius={token.removeSize / 2}
               touch={{ width: token.removeSize, height: token.removeSize }}
-              aria-label={messages.Chip.remove([children].flat().join(''))}
+              aria-label={messages.remove([children].flat().join(''))}
               style={[styles.remove, { width: token.removeSize, height: token.removeSize }]}
             >
               <Icon icon={CloseIcon} tone="inherit" />

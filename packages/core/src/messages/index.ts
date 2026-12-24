@@ -1,3 +1,4 @@
-export * from './en.ts';
+export { enMessages, type Messages } from './en.ts';
 export * from './provider.tsx';
-export * from './tr.ts';
+export * from './texts.ts';
+export { trMessages } from './tr.ts';

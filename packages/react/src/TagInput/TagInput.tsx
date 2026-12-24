@@ -2,7 +2,7 @@ import { useEffect, useEffectEvent, useLayoutEffect, useRef, type ClipboardEvent
 import { ComboBox as AriaCombobox, Input } from 'react-aria-components/ComboBox';
 import { ListBox } from 'react-aria-components/ListBox';
 import { Button, Tag, TagGroup, TagList } from 'react-aria-components/TagGroup';
-import { searchItems, useMessages, useTagInput, type TagInputProps as CoreTagInputProps } from '@tofygo/core';
+import { searchItems, TagInputTexts, useMessages, useTagInput, type TagInputProps as CoreTagInputProps } from '@tofygo/core';
 import { CloseIcon } from '@tofygo/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { useEffects } from '../TofyProvider/context.ts';
@@ -17,7 +17,7 @@ export interface TagInputProps extends CoreTagInputProps, WebProps<HTMLInputElem
 
 export function TagInput({ value, defaultValue, onChange, suggestions, max, placeholder, size = 'md', disabled: off, readOnly, name, form, required, testID, className, id, ref, ...field }: TagInputProps) {
   const disabled = useDisabled(off);
-  const messages = useMessages().TagInput;
+  const messages = useMessages(TagInputTexts);
   const effects = useEffects();
   const [box, attachBox] = useFieldBox();
   const input = useRef<HTMLInputElement>(null);

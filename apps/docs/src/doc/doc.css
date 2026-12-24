@@ -68,7 +68,7 @@
 
 .doc-hero__lead {
   margin-block-start: var(--tg-space-sm);
-  font: var(--tg-type-question-narrow);
+  font: var(--tg-type-question);
   font-weight: 400;
 }
 

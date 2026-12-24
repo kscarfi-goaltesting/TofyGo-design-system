@@ -1,5 +1,5 @@
 import { useId, useState } from 'react';
-import { audioRates, timing, useAudioPlayer, useLoadingDelay, useMessages, usePresence, type AudioPlayerProps as CoreAudioPlayerProps } from '@tofygo/core';
+import { AudioPlayerTexts, audioRates, timing, useAudioPlayer, useLoadingDelay, useMessages, usePresence, type AudioPlayerProps as CoreAudioPlayerProps } from '@tofygo/core';
 import { ChevronDownIcon, SpeedIcon } from '@tofygo/icons';
 import { Heading } from '../Heading/Heading.tsx';
 import { Icon } from '../Icon/Icon.tsx';
@@ -18,7 +18,7 @@ export interface AudioPlayerProps extends CoreAudioPlayerProps, WebProps<HTMLDiv
 const JUMP = 10;
 
 export function AudioPlayer({ title, source, transcript, speeds = audioRates, onEnd, size = 'md', testID, className, id, ref }: AudioPlayerProps) {
-  const messages = useMessages().AudioPlayer;
+  const messages = useMessages(AudioPlayerTexts);
   const { createAudio = browserAudio } = useTofy();
   const player = useAudioPlayer({ source, createAudio, onPhaseChange: (phase) => phase === 'ended' && onEnd?.() });
   const { phase, position, duration, rate } = player;

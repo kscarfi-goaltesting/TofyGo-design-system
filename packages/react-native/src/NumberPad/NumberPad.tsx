@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { StyleSheet, Text, TextInput, View, type TextInputInstance } from 'react-native';
-import { useControllableState, useMessages, type NumberPadProps as CoreNumberPadProps, type NumberPadSize } from '@tofygo/core';
+import { NumberPadTexts, useControllableState, useMessages, type NumberPadProps as CoreNumberPadProps, type NumberPadSize } from '@tofygo/core';
 import { BackspaceIcon, CheckIcon } from '@tofygo/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { useTokens } from '../TofyProvider/context.ts';
@@ -13,6 +13,7 @@ import type { NativeProps } from '../internal/native-props.ts';
 import { PressBox } from '../internal/press.tsx';
 
 export interface NumberPadProps extends CoreNumberPadProps, Omit<NativeProps, 'ref'> {
+  /** Yazı alanına ulaşır: `ref.current?.focus()`. */
   ref?: React.Ref<TextInputInstance> | undefined;
 }
 
@@ -23,7 +24,7 @@ const rows = [
 ] as const;
 
 export function NumberPad({ label, value, defaultValue = '', onChange, maxLength, onSubmit, size = 'md', disabled: off, testID, style, ref }: NumberPadProps) {
-  const messages = useMessages().NumberPad;
+  const messages = useMessages(NumberPadTexts);
   const t = useTokens();
   const token = t.numberPad;
   const disabled = useDisabled(off);

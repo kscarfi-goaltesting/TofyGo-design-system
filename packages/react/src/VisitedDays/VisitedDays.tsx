@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { totalVisitedDays, useLocale, useMessages, visitedWeek, weekdayNames, type VisitedDaysProps as CoreVisitedDaysProps } from '@tofygo/core';
+import { totalVisitedDays, useLocale, useMessages, VisitedDaysTexts, visitedWeek, weekdayNames, type VisitedDaysProps as CoreVisitedDaysProps } from '@tofygo/core';
 import { cx } from '../internal/cx.ts';
 import { PawGlyph } from '../internal/paw.tsx';
 import type { WebProps } from '../internal/web-props.ts';
@@ -7,7 +7,7 @@ import type { WebProps } from '../internal/web-props.ts';
 export interface VisitedDaysProps extends CoreVisitedDaysProps, WebProps<HTMLDivElement> {}
 
 export function VisitedDays({ days, today, total, size = 'md', testID, className, id, ref }: VisitedDaysProps) {
-  const messages = useMessages().VisitedDays;
+  const messages = useMessages(VisitedDaysTexts);
   const { locale } = useLocale();
   // Açılışta duran izler kıpırdamaz, yalnızca gözün önünde basılan iz oynar.
   const [known] = useState(days);

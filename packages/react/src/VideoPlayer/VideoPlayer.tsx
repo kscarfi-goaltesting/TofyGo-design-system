@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import { useAudioPlayer, useLoadingDelay, useMediaControls, useMessages, videoJump, type CreateAudio, type VideoPlayerProps as CoreVideoPlayerProps } from '@tofygo/core';
+import { useAudioPlayer, useLoadingDelay, useMediaControls, useMessages, videoJump, VideoPlayerTexts, type CreateAudio, type VideoPlayerProps as CoreVideoPlayerProps } from '@tofygo/core';
 import { ExitFullScreenIcon, FullScreenIcon, ListenIcon, SoundOffIcon, SubtitlesIcon } from '@tofygo/icons';
 import { Heading } from '../Heading/Heading.tsx';
 import { IconButton } from '../IconButton/IconButton.tsx';
@@ -14,7 +14,7 @@ import type { WebProps } from '../internal/web-props.ts';
 export interface VideoPlayerProps extends CoreVideoPlayerProps, WebProps<HTMLDivElement> {}
 
 export function VideoPlayer({ title, source, captions, poster, onEnd, size = 'md', testID, className, id, ref }: VideoPlayerProps) {
-  const messages = useMessages().VideoPlayer;
+  const messages = useMessages(VideoPlayerTexts);
   const root = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
   // Video öğesi sayfada durur; çekirdek onu sesle aynı arayüzden yönetir.

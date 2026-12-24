@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { FlatList, Platform, StyleSheet, Text, View, type HostInstance, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { carouselIndexAt, useCarousel, useMessages, type CarouselProps as CoreCarouselProps } from '@tofygo/core';
+import { carouselIndexAt, commonTexts, PaginationTexts, ProgressBarTexts, useCarousel, useMessages, type CarouselProps as CoreCarouselProps } from '@tofygo/core';
 import { ChevronLeftIcon, ChevronRightIcon } from '@tofygo/icons';
 import { IconButton } from '../IconButton/IconButton.tsx';
 import { useReducedMotion, useTokens } from '../TofyProvider/context.ts';
@@ -18,7 +18,9 @@ const STILL = 120;
 const MOST_DOTS = 8;
 
 export function Carousel({ label, items, value, defaultValue, onChange, testID, style, ref }: CarouselProps) {
-  const messages = useMessages();
+  const messages = useMessages(ProgressBarTexts);
+  const common = useMessages(commonTexts);
+  const paginationMessages = useMessages(PaginationTexts);
   const t = useTokens();
   const token = t.carousel;
   const reduced = useReducedMotion();
@@ -68,7 +70,7 @@ export function Carousel({ label, items, value, defaultValue, onChange, testID, 
       setStops((count) => count + 1);
     }, STILL);
   };
-  const saying = (item: Item, position: number) => `${item.label}, ${messages.ProgressBar.value(String(position + 1), String(items.length))}`;
+  const saying = (item: Item, position: number) => `${item.label}, ${messages.value(String(position + 1), String(items.length))}`;
   const move = (to: number) => {
     go(to);
     const next = items[to];
@@ -108,7 +110,7 @@ export function Carousel({ label, items, value, defaultValue, onChange, testID, 
       </View>
       {last > 0 && (
         <View style={[styles.controls, { gap: token.controlsGap }]}>
-          <IconButton icon={ChevronLeftIcon} label={messages.common.previous} variant="secondary" round disabled={!canPrevious} onPress={() => move(index - 1)} />
+          <IconButton icon={ChevronLeftIcon} label={common.previous} variant="secondary" round disabled={!canPrevious} onPress={() => move(index - 1)} />
           {last < MOST_DOTS ? (
             <View aria-hidden style={styles.dots}>
               {Array.from({ length: last + 1 }, (_, dot) => (
@@ -117,10 +119,10 @@ export function Carousel({ label, items, value, defaultValue, onChange, testID, 
             </View>
           ) : (
             <Text aria-hidden style={[token.count, { color: token.countText }]}>
-              {messages.Pagination.short(at + 1, last + 1)}
+              {paginationMessages.short(at + 1, last + 1)}
             </Text>
           )}
-          <IconButton icon={ChevronRightIcon} label={messages.common.next} variant="secondary" round disabled={!canNext} onPress={() => move(index + 1)} />
+          <IconButton icon={ChevronRightIcon} label={common.next} variant="secondary" round disabled={!canNext} onPress={() => move(index + 1)} />
         </View>
       )}
     </View>

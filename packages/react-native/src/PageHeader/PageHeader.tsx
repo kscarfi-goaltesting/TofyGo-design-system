@@ -1,6 +1,6 @@
 import { isValidElement } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { useMessages, type PageHeaderProps as CorePageHeaderProps } from '@tofygo/core';
+import { commonTexts, useMessages, type PageHeaderProps as CorePageHeaderProps } from '@tofygo/core';
 import { ArrowLeftIcon } from '@tofygo/icons';
 import { Heading } from '../Heading/Heading.tsx';
 import { IconButton, type IconButtonProps } from '../IconButton/IconButton.tsx';
@@ -12,7 +12,7 @@ export interface PageHeaderProps extends CorePageHeaderProps, NativeProps {}
 
 export function PageHeader({ title, description, onBack, backLabel, action, size = 'md', testID, style, ref }: PageHeaderProps) {
   const t = useTokens();
-  const messages = useMessages();
+  const messages = useMessages(commonTexts);
   const wide = useAtLeast('lg');
   const token = t.pageHeader;
   const kind = size === 'lg' ? 'display' : 'title';
@@ -25,7 +25,7 @@ export function PageHeader({ title, description, onBack, backLabel, action, size
     <View ref={ref} testID={testID} style={[styles.header, { gap: token.actionGap, paddingVertical: Math.max(0, overhang) }, style]}>
       {onBack && (
         <View style={[beside, { marginLeft: -token.pull, marginRight: token.gap - token.actionGap }]}>
-          <IconButton icon={ArrowLeftIcon} label={backLabel ?? messages.common.back} size="md" sound="back" onPress={onBack} />
+          <IconButton icon={ArrowLeftIcon} label={backLabel ?? messages.back} size="md" sound="back" onPress={onBack} />
         </View>
       )}
       <View style={[styles.text, { flexBasis: token.textBasis }]}>

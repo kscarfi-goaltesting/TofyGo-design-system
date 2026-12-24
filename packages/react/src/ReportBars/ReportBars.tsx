@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react';
-import { formatNumber, useLocale, useMessages, type ReportBarsProps as CoreReportBarsProps } from '@tofygo/core';
+import { formatNumber, ReportBarsTexts, useLocale, useMessages, type ReportBarsProps as CoreReportBarsProps } from '@tofygo/core';
 import { Skeleton } from '../Skeleton/Skeleton.tsx';
 import { Text } from '../Text/Text.tsx';
 import { cx } from '../internal/cx.ts';
@@ -8,7 +8,7 @@ import type { WebProps } from '../internal/web-props.ts';
 export interface ReportBarsProps extends CoreReportBarsProps, WebProps<HTMLElement> {}
 
 export function ReportBars({ caption, items, max, loading, emptyText, size = 'md', testID, className, id, ref }: ReportBarsProps) {
-  const messages = useMessages().ReportBars;
+  const messages = useMessages(ReportBarsTexts);
   const { locale } = useLocale();
   const root = { ref: ref as never, id, className: cx('tg-report-bars', className), 'data-size': size, 'data-testid': testID };
   if (loading || items.length === 0)

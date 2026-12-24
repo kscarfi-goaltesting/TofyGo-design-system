@@ -1,7 +1,7 @@
 import { useEffect, useEffectEvent, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { formatNumber, useInkCounter, useLocale, useMessages, type InkCounterProps as CoreInkCounterProps } from '@tofygo/core';
+import { formatNumber, InkCounterTexts, useInkCounter, useLocale, useMessages, type InkCounterProps as CoreInkCounterProps } from '@tofygo/core';
 import { InkIcon } from '@tofygo/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { useEffects, useTokens } from '../TofyProvider/context.ts';
@@ -21,7 +21,7 @@ const drop = fromTokens<Keyframes>((t) => ({
 const lift = fromTokens((t) => rise(t.offset.enter));
 
 export function InkCounter({ value: given, size = 'md', testID, style, ref }: InkCounterProps) {
-  const messages = useMessages().InkCounter;
+  const messages = useMessages(InkCounterTexts);
   const { locale } = useLocale();
   const effects = useEffects();
   const t = useTokens();

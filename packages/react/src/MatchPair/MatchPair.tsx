@@ -1,5 +1,5 @@
 import { useEffect, useEffectEvent, useState } from 'react';
-import { timing, useMatchPairs, useMessages, type MatchItemStatus, type MatchPairItem, type MatchPairProps as CoreMatchPairProps, type MatchSide } from '@tofygo/core';
+import { MatchPairTexts, timing, useMatchPairs, useMessages, WordCardTexts, type MatchItemStatus, type MatchPairItem, type MatchPairProps as CoreMatchPairProps, type MatchSide } from '@tofygo/core';
 import { useEffects } from '../TofyProvider/context.ts';
 import { cx } from '../internal/cx.ts';
 import { usePress } from '../internal/press.ts';
@@ -21,7 +21,7 @@ interface PieceProps {
 }
 
 function Piece({ item, status, second, joins, onPress, onFocusChange, roving }: PieceProps) {
-  const words = useMessages().WordCard;
+  const words = useMessages(WordCardTexts);
   const matched = status === 'correct';
   // İkinci dokunuşun sesi sonuca bırakılır: iki ses üst üste binmez.
   const { props } = usePress({ onPress, inactive: matched, sound: joins ? null : 'select', ref: roving.ref });
@@ -54,7 +54,7 @@ function Piece({ item, status, second, joins, onPress, onFocusChange, roving }: 
 }
 
 export function MatchPair({ label, left, right, onMatch, onDone, testID, className, id, ref }: MatchPairProps) {
-  const messages = useMessages().MatchPair;
+  const messages = useMessages(MatchPairTexts);
   const effects = useEffects();
   const [note, setNote] = useState('');
   /** Çiftin önce dokunulan yanı: önce o basar, eşi hemen ardından. */

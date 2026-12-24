@@ -1,5 +1,5 @@
 import { View } from 'react-native';
-import { useMessages, type DayDoneProps as CoreDayDoneProps } from '@tofygo/core';
+import { DayDoneTexts, useMessages, type DayDoneProps as CoreDayDoneProps } from '@tofygo/core';
 import { Button } from '../Button/Button.tsx';
 import { Heading } from '../Heading/Heading.tsx';
 import { Text } from '../Text/Text.tsx';
@@ -11,7 +11,7 @@ import { StateScreen } from '../internal/state-screen.tsx';
 export interface DayDoneProps extends CoreDayDoneProps, NativeProps {}
 
 export function DayDone({ reason = 'day', title, description, actionLabel, onClose, testID, style, ref }: DayDoneProps) {
-  const messages = useMessages().DayDone;
+  const messages = useMessages(DayDoneTexts);
   const t = useTokens();
   return (
     <StateScreen

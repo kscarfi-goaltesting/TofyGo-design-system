@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useLocale, useMessages, useNumberInput, type NumberInputProps as CoreNumberInputProps } from '@tofygo/core';
+import { NumberInputTexts, useLocale, useMessages, useNumberInput, type NumberInputProps as CoreNumberInputProps } from '@tofygo/core';
 import { MinusIcon, PlusIcon } from '@tofygo/icons';
 import { useDisabled } from '../internal/disabled.ts';
 import { FieldAction } from '../internal/field-action.tsx';
@@ -9,7 +9,7 @@ import type { WebFieldProps, WebProps } from '../internal/web-props.ts';
 export interface NumberInputProps extends CoreNumberInputProps, WebProps<HTMLInputElement>, WebFieldProps {}
 
 export function NumberInput({ value, defaultValue, onChange, min, max, step, unit, size = 'md', message, disabled: off, readOnly, name, form, required, testID, className, id, ref, ...field }: NumberInputProps) {
-  const messages = useMessages().NumberInput;
+  const messages = useMessages(NumberInputTexts);
   const { locale } = useLocale();
   const disabled = useDisabled(off);
   const number = useNumberInput({ value, defaultValue, onChange, min, max, step, locale });

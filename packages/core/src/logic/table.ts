@@ -1,12 +1,13 @@
 import { useState } from 'react';
 import type { TableColumn, TableProps } from '../components/Table.ts';
 import { useMessages } from '../messages/provider.tsx';
+import { TableTexts } from '../messages/texts.ts';
 
 type Options<Row> = Pick<TableProps<Row>, 'columns' | 'rows' | 'rowId' | 'sort' | 'onSortChange' | 'selected' | 'onSelectedChange' | 'loading'>;
 
 /** Table'ın iki platformda ve iki biçimde de aynı olan işi: sıralama, seçme ve sütunların payı. */
 export function useTable<Row>({ columns, rows, rowId, sort, onSortChange, selected, onSelectedChange, loading = false }: Options<Row>) {
-  const messages = useMessages().Table;
+  const messages = useMessages(TableTexts);
   const header = (id: string) => columns.find((column) => column.id === id)?.header ?? id;
   const written = sort ? messages[sort.direction](header(sort.column)) : '';
   const [seen, setSeen] = useState(written);

@@ -1,6 +1,6 @@
 import { createContext, use, useEffect, useMemo, useRef, useState, type FocusEvent, type PointerEvent } from 'react';
 import { createPortal } from 'react-dom';
-import { createToastQueue, timing, useMessages, usePresence, useToastQueue, type ToastActions, type ToastContent, type ToastProps as CoreToastProps, type ToastProviderProps, type ToastQueue } from '@tofygo/core';
+import { createToastQueue, timing, ToastTexts, useMessages, usePresence, useToastQueue, type ToastActions, type ToastContent, type ToastProps as CoreToastProps, type ToastProviderProps, type ToastQueue } from '@tofygo/core';
 import { Button } from '../Button/Button.tsx';
 import { useEffects } from '../TofyProvider/context.ts';
 import { Announce } from '../internal/announce.tsx';
@@ -82,7 +82,7 @@ function ToastRegion({ queue }: { queue: ToastQueue<ToastContent> }) {
 }
 
 function ToastSpot({ content, closing, queue }: { content: ToastContent; closing: boolean; queue: ToastQueue<ToastContent> }) {
-  const messages = useMessages();
+  const messages = useMessages(ToastTexts);
   const effects = useEffects();
   const layer = useLayer();
   const said = useNoticeText(content.tone ?? 'neutral', content.title, content.description);
@@ -108,7 +108,7 @@ function ToastSpot({ content, closing, queue }: { content: ToastContent; closing
       {...layer.root}
       ref={layer.ref as React.Ref<HTMLDivElement>}
       role="region"
-      aria-label={messages.Toast.region}
+      aria-label={messages.region}
       className="tg-toasts tg-scope"
       data-exiting={closing || undefined}
       // React Aria'nın açık penceresi haberi de örtülü saymasın, habere dokunmak pencereyi kapatmasın.

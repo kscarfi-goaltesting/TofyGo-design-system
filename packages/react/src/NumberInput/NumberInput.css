@@ -15,6 +15,8 @@
 /* Giriş yazdığı sayı kadar yer tutar: görünmeyen aynı yazı genişliği verir. */
 .tg-number-input__size {
   display: inline-grid;
+
+  /* token-dışı: ölçü yazının kendisidir, boş girişte bir rakamlık yer kalır */
   min-inline-size: 1ch;
   max-inline-size: 100%;
   font-variant-numeric: tabular-nums;

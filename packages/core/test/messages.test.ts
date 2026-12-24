@@ -4,8 +4,11 @@ import { feedbackKinds } from '../src/components/FeedbackBar.ts';
 import { messageTones } from '../src/components/shared.ts';
 import { speakPhases } from '../src/components/SpeakButton.ts';
 import { localeTag, pawSkills, type Locale, type PawSkill } from '../src/logic/index.ts';
-import { builtInMessages, defaultLocale, enMessages, mergeMessages, nestLocale, trMessages, type MessageOverrides, type Messages } from '../src/messages/index.ts';
+import * as messageExports from '../src/messages/index.ts';
+import { commonTexts, defaultLocale, enMessages, nestLocale, textsFor, ToastTexts, trMessages, type Messages } from '../src/messages/index.ts';
 import { tofyMotionNames } from '../src/names/index.ts';
+
+const builtInMessages: Readonly<Record<Locale, Messages>> = { en: enMessages, tr: trMessages };
 
 type FunctionKeys<Group> = { [Key in keyof Group]: Group[Key] extends string ? never : Key }[keyof Group];
 /** Değişkenli her metin için denenecek değerler. Yeni metin eklenip buraya yazılmazsa derlenmez. */
@@ -202,31 +205,42 @@ describe('duruma bağlı metinler', () => {
 
 describe('sağlayıcı', () => {
   it('sağlayıcı yoksa dil İngilizcedir', () => {
-    expect(defaultLocale).toEqual({ locale: 'en', tag: 'en-US', messages: enMessages });
+    expect(defaultLocale).toEqual({ locale: 'en', tag: 'en-US' });
+    expect(textsFor(commonTexts, defaultLocale)).toBe(enMessages.common);
   });
 
   it('Türkçe ekranın içindeki İngilizce bölüme Türkçe söz karışmaz', () => {
     const page = nestLocale(defaultLocale, 'tr', { common: { close: 'Bitti' } });
     expect(page).toMatchObject({ locale: 'tr', tag: localeTag.tr });
-    expect(page.messages.common.close).toBe('Bitti');
+    expect(textsFor(commonTexts, page)).toMatchObject({ close: 'Bitti', back: 'Geri' });
     const child = nestLocale(page, 'en');
-    expect(child.messages).toBe(enMessages);
-    expect(nestLocale(child, 'tr').messages).toBe(trMessages);
+    expect(textsFor(commonTexts, child)).toBe(enMessages.common);
+    expect(textsFor(commonTexts, nestLocale(child, 'tr'))).toBe(trMessages.common);
   });
 
   it('aynı dilde en yakın değişiklik kazanır, dıştaki kalanlar sürer', () => {
     const outer = nestLocale(defaultLocale, 'en', { common: { close: 'Done', back: 'Go back' } });
     const inner = nestLocale(outer, undefined, { common: { close: 'Bye' } });
-    expect(inner.messages.common).toMatchObject({ close: 'Bye', back: 'Go back', next: 'Next' });
+    expect(textsFor(commonTexts, inner)).toMatchObject({ close: 'Bye', back: 'Go back', next: 'Next' });
     expect(nestLocale(outer)).toBe(outer);
   });
 
   it('boş bırakılan anahtar hazır metni silmez, hazır metin değişmez', () => {
-    const overrides: MessageOverrides = { common: { close: undefined, next: 'Go on' }, Toast: undefined };
-    const merged = mergeMessages(enMessages, overrides);
-    expect(merged.common).toMatchObject({ close: 'Close', next: 'Go on' });
-    expect(merged.Toast).toBe(enMessages.Toast);
+    const page = nestLocale(defaultLocale, 'en', { common: { close: undefined, next: 'Go on' }, Toast: undefined });
+    expect(textsFor(commonTexts, page)).toMatchObject({ close: 'Close', next: 'Go on' });
+    expect(textsFor(ToastTexts, page)).toBe(enMessages.Toast);
     expect(enMessages.common.next).toBe('Next');
-    expect(mergeMessages(enMessages)).toBe(enMessages);
+  });
+
+  it('değişiklik aynı kaldıkça metin de aynı nesnedir', () => {
+    const page = nestLocale(defaultLocale, 'tr', { common: { close: 'Bitti' } });
+    expect(textsFor(commonTexts, page)).toBe(textsFor(commonTexts, page));
+    expect(textsFor(commonTexts, nestLocale(page, 'tr'))).toBe(textsFor(commonTexts, page));
+  });
+
+  it('her öbek kendi adıyla ayrıca dışa verilir', () => {
+    for (const group of Object.keys(enMessages) as (keyof Messages)[]) {
+      expect((messageExports as Record<string, unknown>)[`${group}Texts`], group).toEqual({ group, en: enMessages[group], tr: trMessages[group] });
+    }
   });
 });

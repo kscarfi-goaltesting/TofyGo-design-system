@@ -1,4 +1,4 @@
-import { useMessages, type MemoryTileProps as CoreMemoryTileProps } from '@tofygo/core';
+import { MemoryTileTexts, useMessages, type MemoryTileProps as CoreMemoryTileProps } from '@tofygo/core';
 import { useEffects } from '../TofyProvider/context.ts';
 import { cx } from '../internal/cx.ts';
 import { Flip, useTurn } from '../internal/flip.tsx';
@@ -9,7 +9,7 @@ import { FaceBadge, FacePaw, WordFace } from '../internal/word-face.tsx';
 export interface MemoryTileProps extends CoreMemoryTileProps, WebProps<HTMLButtonElement> {}
 
 export function MemoryTile({ text, word, source, position, status, onPress, size = 'md', testID, className, id, ref }: MemoryTileProps) {
-  const messages = useMessages().MemoryTile;
+  const messages = useMessages(MemoryTileTexts);
   const effects = useEffects();
   const open = status !== 'hidden';
   // Sonradan açılan taş önce döner, sonra basar. Eşi o dönerken bekler: ikisi iki pati gibi arka arkaya basar.

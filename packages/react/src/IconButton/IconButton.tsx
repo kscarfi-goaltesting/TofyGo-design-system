@@ -1,5 +1,5 @@
 import type { IconButtonProps as CoreIconButtonProps } from '@tofygo/core';
-import { useMessages } from '@tofygo/core';
+import { commonTexts, useMessages } from '@tofygo/core';
 import { Icon } from '../Icon/Icon.tsx';
 import { Spinner } from '../Spinner/Spinner.tsx';
 import { cx } from '../internal/cx.ts';
@@ -32,7 +32,7 @@ export function IconButton({
   ref,
 }: IconButtonProps) {
   const disabled = useDisabled(off);
-  const messages = useMessages();
+  const messages = useMessages(commonTexts);
   const { props, presses } = usePress({ onPress, inactive: disabled || loading, sound, ref, id });
   return (
     <>
@@ -55,7 +55,7 @@ export function IconButton({
       </button>
       {loading !== undefined && (
         <span className="tg-hidden" role="status">
-          {loading ? messages.common.loading : ''}
+          {loading ? messages.loading : ''}
         </span>
       )}
     </>

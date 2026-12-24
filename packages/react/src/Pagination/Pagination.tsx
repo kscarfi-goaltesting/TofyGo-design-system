@@ -1,4 +1,4 @@
-import { useMessages, usePagination, type PaginationProps as CorePaginationProps } from '@tofygo/core';
+import { PaginationTexts, useMessages, usePagination, type PaginationProps as CorePaginationProps } from '@tofygo/core';
 import { ChevronLeftIcon, ChevronRightIcon } from '@tofygo/icons';
 import { IconButton } from '../IconButton/IconButton.tsx';
 import { cx } from '../internal/cx.ts';
@@ -10,7 +10,7 @@ export interface PaginationProps extends CorePaginationProps, WebProps<HTMLEleme
 
 export function Pagination({ label, page, pageCount, onChange, size = 'md', disabled: off, testID, className, id, ref }: PaginationProps) {
   const disabled = useDisabled(off);
-  const messages = useMessages().Pagination;
+  const messages = useMessages(PaginationTexts);
   const pages = usePagination({ page, pageCount, onPageChange: onChange });
   // Tek sayfada gidilecek yer yoktur.
   if (pageCount <= 1) return null;
@@ -38,7 +38,7 @@ export function Pagination({ label, page, pageCount, onChange, size = 'md', disa
 }
 
 function Page({ page, current, disabled, onPress }: { page: number; current: boolean; disabled: boolean; onPress: () => void }) {
-  const messages = useMessages().Pagination;
+  const messages = useMessages(PaginationTexts);
   const { props } = usePress({ onPress, inactive: disabled || current });
   return (
     <button {...props} type="button" className="tg-pagination__page tg-press" aria-label={messages.page(page)} aria-current={current ? 'page' : undefined} aria-disabled={disabled || undefined} data-disabled={disabled || undefined}>

@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react';
-import { stepState, useMessages, warnOnce, type StepperProps as CoreStepperProps } from '@tofygo/core';
+import { StepperTexts, stepState, useMessages, warnOnce, type StepperProps as CoreStepperProps } from '@tofygo/core';
 import { CheckIcon } from '@tofygo/icons';
 import { cx } from '../internal/cx.ts';
 import { Mark } from '../internal/Mark.tsx';
@@ -8,7 +8,7 @@ import type { WebProps } from '../internal/web-props.ts';
 export interface StepperProps extends CoreStepperProps, WebProps<HTMLOListElement> {}
 
 export function Stepper({ label, steps, current, done, size = 'md', testID, className, id, ref }: StepperProps) {
-  const messages = useMessages().Stepper;
+  const messages = useMessages(StepperTexts);
   const found = steps.findIndex((step) => step.id === current);
   if (found === -1 && !done) warnOnce(`stepper:${current}`, `Stepper: "${current}" adımlar arasında yok.`);
   const at = done ? steps.length : Math.max(0, found);

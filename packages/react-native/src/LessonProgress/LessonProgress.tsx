@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { useLessonProgress, useMessages, type LessonProgressProps as CoreLessonProgressProps } from '@tofygo/core';
+import { LessonProgressTexts, useLessonProgress, useMessages, type LessonProgressProps as CoreLessonProgressProps } from '@tofygo/core';
 import { useTokens } from '../TofyProvider/context.ts';
 import { transition } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
@@ -9,7 +9,7 @@ export interface LessonProgressProps extends CoreLessonProgressProps, NativeProp
 
 /** Çubuk "Next" ile ilerler, cevap anında kıpırdamaz. Geçilen her soru bir çentik bırakır; doğru ve henüz değil aynıdır. */
 export function LessonProgress({ value: asked, total: count, label, lessonId, testID, style, ref }: LessonProgressProps) {
-  const messages = useMessages();
+  const messages = useMessages(LessonProgressTexts);
   const t = useTokens();
   const { value, total, ratio } = useLessonProgress({ value: asked, total: count, lessonId });
   const { height, notch, radius, empty, full, notchColor } = t.progress;
@@ -20,11 +20,11 @@ export function LessonProgress({ value: asked, total: count, label, lessonId, te
       testID={testID}
       role="progressbar"
       accessible
-      aria-label={label ?? messages.LessonProgress.label}
+      aria-label={label ?? messages.label}
       aria-valuemin={0}
       aria-valuemax={total}
       aria-valuenow={value}
-      aria-valuetext={messages.LessonProgress.value(value, total)}
+      aria-valuetext={messages.value(value, total)}
       style={[styles.row, { gap: t.space.sm }, style]}
     >
       <View style={[styles.track, { height: height.lg, borderRadius: radius, backgroundColor: empty }]}>
@@ -45,8 +45,8 @@ export function LessonProgress({ value: asked, total: count, label, lessonId, te
       </View>
       {/* En uzun sayının yeri baştan ayrılır: "10 / 10" gelince çubuk kısalmaz. */}
       <View aria-hidden>
-        <Text style={[number, { opacity: t.opacity.hidden }]}>{messages.LessonProgress.short(total, total)}</Text>
-        <Text style={[number, styles.over]}>{messages.LessonProgress.short(value, total)}</Text>
+        <Text style={[number, { opacity: t.opacity.hidden }]}>{messages.short(total, total)}</Text>
+        <Text style={[number, styles.over]}>{messages.short(value, total)}</Text>
       </View>
     </View>
   );

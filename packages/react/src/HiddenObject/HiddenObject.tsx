@@ -1,6 +1,6 @@
 import { useState, type CSSProperties, type MouseEvent } from 'react';
 import { loadScene, sceneAspectRatio } from '@tofygo/art';
-import { sceneHit, useHiddenObjects, useMessages, type HiddenObjectProps as CoreHiddenObjectProps, type HiddenObjectTarget } from '@tofygo/core';
+import { HiddenObjectTexts, sceneHit, useHiddenObjects, useMessages, type HiddenObjectProps as CoreHiddenObjectProps, type HiddenObjectTarget } from '@tofygo/core';
 import { CheckIcon, LightbulbIcon, SearchIcon } from '@tofygo/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { useEffects } from '../TofyProvider/context.ts';
@@ -41,7 +41,7 @@ const within = (at: number, size: number) => `clamp(max(${percent(size)}, var(--
 const spot = ({ x, y, width, height }: HiddenObjectTarget): CSSProperties => ({ left: within(x + width / 2, width), top: within(y + height / 2, height), width: percent(width), height: percent(height) });
 
 export function HiddenObject({ label, scene, source, alt, objects, onFound, onDone, testID, className, id, ref }: HiddenObjectProps) {
-  const messages = useMessages().HiddenObject;
+  const messages = useMessages(HiddenObjectTexts);
   const effects = useEffects();
   /** Az önce bulunan nesne: cümlesi ve Tofy o bitene kadar durur. */
   const [cheer, setCheer] = useState<string | null>(null);

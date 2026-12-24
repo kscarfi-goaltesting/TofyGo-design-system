@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { audioRates, timing, useAudioPlayer, useLoadingDelay, useMessages, usePresence, type AudioPlayerProps as CoreAudioPlayerProps } from '@tofygo/core';
+import { AudioPlayerTexts, audioRates, timing, useAudioPlayer, useLoadingDelay, useMessages, usePresence, type AudioPlayerProps as CoreAudioPlayerProps } from '@tofygo/core';
 import { ChevronDownIcon, SpeedIcon } from '@tofygo/icons';
 import type { Tokens } from '@tofygo/tokens/native';
 import { Heading } from '../Heading/Heading.tsx';
@@ -26,7 +26,7 @@ const JUMP = 10;
 const enter = fromTokens((t: Tokens) => rise(t.offset.enter));
 
 export function AudioPlayer({ title, source, transcript, speeds = audioRates, onEnd, size = 'md', testID, style, ref }: AudioPlayerProps) {
-  const messages = useMessages().AudioPlayer;
+  const messages = useMessages(AudioPlayerTexts);
   const t = useTokens();
   const token = t.audioPlayer;
   const rowItem = useRowItem();

@@ -260,7 +260,7 @@ TofyGo bir yolculuktur: büyük tek renkli yüzeyler, köşeden taşan dev pati 
 
 ## Metin
 
-- Sabit metin bileşene yazılmaz: `useMessages().X`. Eksik metin varsa istek olarak yaz.
+- Sabit metin bileşene yazılmaz: `useMessages(XTexts)`. Eksik metin varsa istek olarak yaz.
 - Çocuk ekranı İngilizcedir. Cümle en çok 8 kelime, ekranda en fazla bir ünlem. "wrong", "lost", "fail", "hurry", "perfect" ve benzeri yok.
 - Örnek veri açıkça örnektir ve gerçek kişi, okul ya da şirket adı taşımaz: "Deniz", "Class 4B", "name@example.com". Hikâyede sahte istatistik, yorum ve başarı oranı yok.
 
@@ -347,7 +347,7 @@ Altı örnek `apps/docs/src/screens/` içindedir. Hepsi tek dosyadır ve iki pla
 
 - Sekmenin kimliği gösterilen addan üretildi. Addaki boşluk `aria-controls`'u bozdu: kimlik sıra numarasıyla kurulur.
 - Küçük boyun dokunma alanı kayan bir kutuda kesildi. Pay kutunun kendi dolgusuna konur.
-- `useLocale()` metin vermez, dil verir. Metin `useMessages()` ile gelir.
+- `useLocale()` metin vermez, dil verir. Metin `useMessages(XTexts)` ile gelir.
 - Aynı token adı iki türde kullanıldı (yazı ve renk), derleme durdu.
 - `toHaveTextContent('…')` metnin tamamını ister. Bir parça aranıyorsa `element().textContent` okunur.
 - Kapsamda anlamsal değişken ezildi ama bileşen token'ı değişmedi: aynı öğede `data-theme` yoktu.

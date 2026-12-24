@@ -1,6 +1,6 @@
 import { use, useRef, useState } from 'react';
 import { ScrollView, TextInput, View, type HostInstance, type ScrollViewInstance, type TextInputInstance } from 'react-native';
-import { minutesOf, parseTypedTime, timeOptions, timeString, useMessages, useTypedValue, type TimePickerProps as CoreTimePickerProps, type TimePickerSize, type TimeString } from '@tofygo/core';
+import { minutesOf, parseTypedTime, timeOptions, TimePickerTexts, timeString, useMessages, useTypedValue, type TimePickerProps as CoreTimePickerProps, type TimePickerSize, type TimeString } from '@tofygo/core';
 import { ClockIcon } from '@tofygo/icons';
 import { Button } from '../Button/Button.tsx';
 import { useTokens } from '../TofyProvider/context.ts';
@@ -14,12 +14,13 @@ import { AnchoredLayer, PreviewContext } from '../internal/overlay.tsx';
 import { TriggerProvider } from '../internal/trigger.tsx';
 
 export interface TimePickerProps extends CoreTimePickerProps, Omit<NativeProps, 'ref'> {
+  /** Yazı alanına ulaşır: `ref.current?.focus()`. */
   ref?: React.Ref<TextInputInstance> | undefined;
 }
 
 export function TimePicker({ value, defaultValue, onChange, min, max, step = 30, size = 'md', disabled: off, readOnly, testID, style, ref, ...given }: TimePickerProps) {
   const disabled = useDisabled(off);
-  const messages = useMessages().TimePicker;
+  const messages = useMessages(TimePickerTexts);
   const t = useTokens();
   const [isOpen, setOpen] = useState(use(PreviewContext));
   const button = useRef<HostInstance>(null);

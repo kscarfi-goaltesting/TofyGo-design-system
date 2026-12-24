@@ -1,6 +1,6 @@
 import { useEffect, useEffectEvent, useId, useRef } from 'react';
 import { loadTofyMotion, tofyMotions } from '@tofygo/motion';
-import { celebrationDuration, celebrationMoments, celebrationMotion, useCelebrationMoments, useMessages, type CelebrationProps as CoreCelebrationProps } from '@tofygo/core';
+import { celebrationDuration, celebrationMoments, celebrationMotion, CelebrationTexts, useCelebrationMoments, useMessages, type CelebrationProps as CoreCelebrationProps } from '@tofygo/core';
 import { InkIcon } from '@tofygo/icons';
 import { Button } from '../Button/Button.tsx';
 import { Heading } from '../Heading/Heading.tsx';
@@ -25,7 +25,7 @@ export function Celebration(props: CelebrationProps) {
 }
 
 function Show({ kind, title, stars, city, ink, taskNumber, actionLabel, onAction, testID, className, id, ref }: CelebrationProps) {
-  const messages = useMessages().Celebration;
+  const messages = useMessages(CelebrationTexts);
   const effects = useEffects();
   const reduced = useReducedMotion();
   const titleId = useId();
@@ -39,16 +39,16 @@ function Show({ kind, title, stars, city, ink, taskNumber, actionLabel, onAction
   useEffect(() => {
     if (isCity) void loadTofyMotion('jump');
   }, [isCity]);
+  const cheer = useEffectEvent(() => {
+    effects.sound(isCity ? 'city-done' : 'task-done');
+    effects.haptic('celebrate');
+  });
   const open = useEffectEvent(() => {
     if (reduced) cheer();
     const goal = heading.current?.querySelector('h1');
     if (!goal || goal.closest('section')?.contains(document.activeElement)) return;
     goal.setAttribute('tabindex', '-1');
     goal.focus({ preventScroll: true });
-  });
-  const cheer = useEffectEvent(() => {
-    effects.sound(isCity ? 'city-done' : 'task-done');
-    effects.haptic('celebrate');
   });
   useEffect(() => open(), []);
   // Atlanan kutlamanın sesi de susar.

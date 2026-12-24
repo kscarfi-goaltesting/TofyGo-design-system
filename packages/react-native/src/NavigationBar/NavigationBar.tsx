@@ -1,7 +1,7 @@
 import { use } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
-import { useMessages, warnOnce, type NavigationBarProps as CoreNavigationBarProps } from '@tofygo/core';
+import { NavigationBarTexts, useMessages, warnOnce, type NavigationBarProps as CoreNavigationBarProps } from '@tofygo/core';
 import { useTokens } from '../TofyProvider/context.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { NavigationButton, useNavigationSize } from '../internal/navigation.tsx';
@@ -10,7 +10,7 @@ export interface NavigationBarProps extends CoreNavigationBarProps, NativeProps 
 
 export function NavigationBar({ label, items, value, onChange, size: asked, testID, style, ref }: NavigationBarProps) {
   const t = useTokens();
-  const messages = useMessages();
+  const messages = useMessages(NavigationBarTexts);
   const size = useNavigationSize(asked);
   const insets = use(SafeAreaInsetsContext);
   const token = t.navigationBar;
@@ -33,7 +33,7 @@ export function NavigationBar({ label, items, value, onChange, size: asked, test
       ]}
     >
       {/* Geniş ekranda öğeler birbirinden kopmaz, ortada toplanır. */}
-      <View role="tablist" aria-label={label ?? messages.NavigationBar.label} style={[styles.list, { gap: token.gap, maxWidth: t.size.content.default }]}>
+      <View role="tablist" aria-label={label ?? messages.label} style={[styles.list, { gap: token.gap, maxWidth: t.size.content.default }]}>
         {items.map(({ id, icon, selectedIcon, label: name, notice }) => (
           <View key={id} style={styles.cell}>
             <NavigationButton

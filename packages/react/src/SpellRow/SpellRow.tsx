@@ -1,5 +1,5 @@
 import { useEffect, useEffectEvent, useLayoutEffect, useRef, type KeyboardEvent } from 'react';
-import { formatDuration, spellGroups, timing, useMessages, useSpell, useStopwatch, type SpellRowProps as CoreSpellRowProps } from '@tofygo/core';
+import { AudioButtonTexts, formatDuration, LetterTileTexts, spellGroups, SpellRowTexts, timing, useMessages, useSpell, useStopwatch, type SpellRowProps as CoreSpellRowProps } from '@tofygo/core';
 import { ClockIcon } from '@tofygo/icons';
 import { AudioButton } from '../AudioButton/AudioButton.tsx';
 import { Icon } from '../Icon/Icon.tsx';
@@ -15,8 +15,10 @@ const slotKey = (slot: number) => `slot-${slot}`;
 const trayKey = (id: string) => `tray-${id}`;
 
 export function SpellRow({ word, letters, audio, onCorrect, onNotYet, showTime, testID, className, id, ref }: SpellRowProps) {
-  const messages = useMessages();
-  const words = messages.SpellRow;
+  const messages = useMessages(SpellRowTexts);
+  const letterTileMessages = useMessages(LetterTileTexts);
+  const audioButtonMessages = useMessages(AudioButtonTexts);
+  const words = messages;
   const effects = useEffects();
   const reduced = useReducedMotion();
   const spell = useSpell({ word, letters, onCorrect, onNotYet });
@@ -54,7 +56,7 @@ export function SpellRow({ word, letters, audio, onCorrect, onNotYet, showTime, 
   }, [slots, letters, reduced]);
   // Odaklı buton adını değiştirince okuyucu onu her zaman söylemez; konan harf ayrıca duyurulur.
   const last = slots.reduce((held, letter, slot) => (letter !== null && !spell.fixed[slot] ? slot : held), -1);
-  const said = outcome === null && last >= 0 ? `${spell.letterAt(last)?.letter}, ${messages.LetterTile.position(position(last), count)}` : '';
+  const said = outcome === null && last >= 0 ? `${spell.letterAt(last)?.letter}, ${letterTileMessages.position(position(last), count)}` : '';
 
   const answered = useEffectEvent((now: 'correct' | 'not-yet') => {
     effects.sound(now);
@@ -103,7 +105,7 @@ export function SpellRow({ word, letters, audio, onCorrect, onNotYet, showTime, 
         </span>
       )}
       {/* Ad kelimeyi söylemez: çocuk onu dinleyerek bulur. */}
-      {audio !== undefined && <AudioButton text={word} label={messages.AudioButton.play} source={audio} />}
+      {audio !== undefined && <AudioButton text={word} label={audioButtonMessages.play} source={audio} />}
       <div className="tg-spell-row__word" role="group" aria-label={words.word}>
         {groups.map((parts) => (
           <span key={parts[0]![0]} className="tg-spell-row__part">
@@ -112,14 +114,14 @@ export function SpellRow({ word, letters, audio, onCorrect, onNotYet, showTime, 
                 {part.map((slot) => {
                   const held = spell.letterAt(slot);
                   const status = spell.slotStatus(slot);
-                  const place = messages.LetterTile.position(position(slot), count);
+                  const place = letterTileMessages.position(position(slot), count);
                   return (
                     <LetterBox
                       key={slot}
                       ref={hold(slotKey(slot))}
                       letter={held?.letter ?? null}
                       status={status === 'correct' || status === 'not-yet' ? status : 'idle'}
-                      name={!held ? `${place}, ${words.empty}` : status === 'filled' ? `${words.takeBackLetter(held.letter)}, ${place}` : `${messages.LetterTile.letter(held.letter)}, ${messages.LetterTile[status === 'correct' ? 'correct' : 'not-yet']}`}
+                      name={!held ? `${place}, ${words.empty}` : status === 'filled' ? `${words.takeBackLetter(held.letter)}, ${place}` : `${letterTileMessages.letter(held.letter)}, ${letterTileMessages[status === 'correct' ? 'correct' : 'not-yet']}`}
                       next={slot === next}
                       wave={isDone ? position(slot) - 1 : undefined}
                       onPress={() => spell.remove(slot)}
@@ -140,7 +142,7 @@ export function SpellRow({ word, letters, audio, onCorrect, onNotYet, showTime, 
               ref={hold(trayKey(letter))}
               letter={text}
               status={placed ? 'placed' : isDone ? 'disabled' : 'idle'}
-              name={placed ? `${messages.LetterTile.letter(text)}, ${messages.LetterTile.placed}` : messages.LetterTile.letter(text)}
+              name={placed ? `${letterTileMessages.letter(text)}, ${letterTileMessages.placed}` : letterTileMessages.letter(text)}
               onPress={() => spell.place(letter)}
             />
           );

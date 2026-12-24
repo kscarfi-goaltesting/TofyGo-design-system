@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { StyleSheet, Text as NativeText, useWindowDimensions, View } from 'react-native';
-import { gateAnswerLength, useMessages, useParentGate, type GateQuestion, type ParentGateProps as CoreParentGateProps } from '@tofygo/core';
+import { gateAnswerLength, ParentGateTexts, useMessages, useParentGate, type GateQuestion, type ParentGateProps as CoreParentGateProps } from '@tofygo/core';
 import { NotYetIcon } from '@tofygo/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { NumberPad } from '../NumberPad/NumberPad.tsx';
@@ -12,7 +12,7 @@ import { ModalLayer } from '../internal/overlay.tsx';
 export interface ParentGateProps extends CoreParentGateProps, NativeProps {}
 
 export function ParentGate({ open, onOpenChange, onPass, description, createQuestion, testID, style, ref }: ParentGateProps) {
-  const messages = useMessages().ParentGate;
+  const messages = useMessages(ParentGateTexts);
   const t = useTokens();
   // Her açılış yeni bir sorudur: kapanırken yeniden açılan kapı eski cevapla kalmaz.
   const [opening, setOpening] = useState({ open, count: 0 });
@@ -32,7 +32,7 @@ export function ParentGate({ open, onOpenChange, onPass, description, createQues
 }
 
 function Question({ createQuestion, onPass }: { createQuestion: (() => GateQuestion) | undefined; onPass: () => void }) {
-  const messages = useMessages().ParentGate;
+  const messages = useMessages(ParentGateTexts);
   const t = useTokens();
   const { fontScale } = useWindowDimensions();
   const gate = useParentGate({ onPass, createQuestion });

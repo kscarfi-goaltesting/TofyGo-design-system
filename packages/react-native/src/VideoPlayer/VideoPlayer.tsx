@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Image, StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { useAudioPlayer, useLoadingDelay, useMediaControls, useMessages, videoJump, warnOnce, type CreateAudio, type CreateVideo, type VideoAdapter, type VideoPlayerProps as CoreVideoPlayerProps } from '@tofygo/core';
+import { useAudioPlayer, useLoadingDelay, useMediaControls, useMessages, videoJump, VideoPlayerTexts, warnOnce, type CreateAudio, type CreateVideo, type VideoAdapter, type VideoPlayerProps as CoreVideoPlayerProps } from '@tofygo/core';
 import { FullScreenIcon, ListenIcon, SoundOffIcon, SubtitlesIcon } from '@tofygo/icons';
 import { Heading } from '../Heading/Heading.tsx';
 import { IconButton } from '../IconButton/IconButton.tsx';
@@ -25,7 +25,7 @@ const missingVideo: CreateVideo = (_source, emit) => {
 };
 
 export function VideoPlayer({ title, source, captions, poster, onEnd, size = 'md', testID, style, ref }: VideoPlayerProps) {
-  const messages = useMessages().VideoPlayer;
+  const messages = useMessages(VideoPlayerTexts);
   const { createVideo = missingVideo } = useTofy();
   const t = useTokens();
   const token = t.videoPlayer;

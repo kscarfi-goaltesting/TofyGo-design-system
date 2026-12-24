@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { formatDay, monthWeeks, useCalendarView, useLocale, useMessages, weekdayNames, type CalendarProps as CoreCalendarProps, type CalendarSize, type DayString, type CalendarPart } from '@tofygo/core';
+import { CalendarTexts, commonTexts, formatDay, monthWeeks, useCalendarView, useLocale, useMessages, weekdayNames, type CalendarPart, type CalendarProps as CoreCalendarProps, type CalendarSize, type DayString } from '@tofygo/core';
 import { ChevronLeftIcon, ChevronRightIcon, InfoIcon } from '@tofygo/icons';
 import { Heading } from '../Heading/Heading.tsx';
 import { Icon } from '../Icon/Icon.tsx';
@@ -29,7 +29,8 @@ const rowsOf = <T,>(items: readonly T[], columns: number): (T | undefined)[][] =
   Array.from({ length: Math.ceil(items.length / columns) }, (_, row) => Array.from({ length: columns }, (_, column) => items[row * columns + column]));
 
 export function Calendar({ label, value, defaultValue, onChange, min, max, isUnavailable, size = 'md', testID, style, ref }: CalendarProps) {
-  const messages = useMessages();
+  const messages = useMessages(CalendarTexts);
+  const common = useMessages(commonTexts);
   const { locale } = useLocale();
   const t = useTokens();
   const { calendar: token } = t;
@@ -61,17 +62,17 @@ export function Calendar({ label, value, defaultValue, onChange, min, max, isUna
           fullWidth
           value={view.part}
           onChange={(next) => view.setPart(next as CalendarPart)}
-          options={(['day', 'month', 'year'] as const).map((each) => ({ value: each, label: messages.Calendar[each] }))}
+          options={(['day', 'month', 'year'] as const).map((each) => ({ value: each, label: messages[each] }))}
         />
       )}
       <View style={[styles.row, { gap: token.gap }]}>
-        <IconButton icon={ChevronLeftIcon} label={part === 'day' ? messages.Calendar.previousMonth : messages.common.previous} size="md" disabled={!view.canPrevious} onPress={() => turn(-1)} />
+        <IconButton icon={ChevronLeftIcon} label={part === 'day' ? messages.previousMonth : common.previous} size="md" disabled={!view.canPrevious} onPress={() => turn(-1)} />
         <View style={styles.cell} accessibilityLiveRegion="polite">
           <Heading level={3} size="card" align="center">
             {view.title}
           </Heading>
         </View>
-        <IconButton icon={ChevronRightIcon} label={part === 'day' ? messages.Calendar.nextMonth : messages.common.next} size="md" disabled={!view.canNext} onPress={() => turn(1)} />
+        <IconButton icon={ChevronRightIcon} label={part === 'day' ? messages.nextMonth : common.next} size="md" disabled={!view.canNext} onPress={() => turn(1)} />
       </View>
       <Animated.View key={`${part}-${view.title}`} style={[{ gap: token.gap }, view.way && animate([slides(t)[view.way], t.motion.open], [fade, t.motion.fade])]}>
         {!narrow && (
@@ -116,7 +117,7 @@ export function Calendar({ label, value, defaultValue, onChange, min, max, isUna
       {(view.asksUnavailable || (narrow && view.picked)) && (
         <View style={[styles.row, { gap: token.gap }]}>
           {view.asksUnavailable && <Icon icon={InfoIcon} tone="info" />}
-          <Text style={[t.type.helper, styles.shrink, { color: token.text.default }]}>{view.asksUnavailable ? messages.Calendar.unavailable : formatDay(view.picked!, locale, 'full')}</Text>
+          <Text style={[t.type.helper, styles.shrink, { color: token.text.default }]}>{view.asksUnavailable ? messages.unavailable : formatDay(view.picked!, locale, 'full')}</Text>
         </View>
       )}
     </View>
@@ -124,7 +125,8 @@ export function Calendar({ label, value, defaultValue, onChange, min, max, isUna
 }
 
 function Day({ day, size, view }: { day: DayString; size: CalendarSize; view: CalendarView }) {
-  const messages = useMessages();
+  const common = useMessages(commonTexts);
+  const messages = useMessages(CalendarTexts);
   const { locale } = useLocale();
   const { calendar: token } = useTokens();
   const { inRange, unavailable, selected, today } = view.stateOf(day);
@@ -133,8 +135,8 @@ function Day({ day, size, view }: { day: DayString; size: CalendarSize; view: Ca
     <Face
       size={size}
       // Ad, günün kutusunda görünenle başlar: "24 Today".
-      name={[today && `${Number(day.slice(8))} ${messages.common.today}`, formatDay(day, locale, 'full')].filter(Boolean).join(', ')}
-      hint={unavailable ? messages.Calendar.unavailable : undefined}
+      name={[today && `${Number(day.slice(8))} ${common.today}`, formatDay(day, locale, 'full')].filter(Boolean).join(', ')}
+      hint={unavailable ? messages.unavailable : undefined}
       selected={selected}
       today={today}
       closed={!inRange}
@@ -142,14 +144,14 @@ function Day({ day, size, view }: { day: DayString; size: CalendarSize; view: Ca
       onPress={() => {
         if (!unavailable) return view.pick(day);
         view.look(day);
-        announce(messages.Calendar.unavailable);
+        announce(messages.unavailable);
       }}
     >
       <Text style={[selected ? token.strong[size] : token.type[size], !(inRange && !unavailable) && styles.struck, { color: ink }]}>{Number(day.slice(8))}</Text>
       {today && (
         <Text numberOfLines={1} style={[token.word, { lineHeight: token.word.fontSize, color: ink }]}>
           {/* Görünmeyen ara: sayı ile kelime web görünümünde bitişik okunmasın. */}
-          {`\u200B${messages.common.today}`}
+          {`\u200B${common.today}`}
         </Text>
       )}
     </Face>

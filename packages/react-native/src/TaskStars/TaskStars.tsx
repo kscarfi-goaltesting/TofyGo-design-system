@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import Svg, { Path } from 'react-native-svg';
-import { useMessages, type TaskStarsProps as CoreTaskStarsProps } from '@tofygo/core';
+import { TaskStarsTexts, useMessages, type TaskStarsProps as CoreTaskStarsProps } from '@tofygo/core';
 import { StarIcon } from '@tofygo/icons';
 import { useReducedMotion, useTokens } from '../TofyProvider/context.ts';
 import { useMoment } from '../internal/moment.ts';
@@ -21,7 +21,7 @@ const Star = ({ fill }: { fill: string }) => (
 );
 
 export function TaskStars({ value, size = 'md', animated, testID, style, ref }: TaskStarsProps) {
-  const messages = useMessages().TaskStars;
+  const messages = useMessages(TaskStarsTexts);
   const t = useTokens();
   const token = t.taskStars;
   const reduced = useReducedMotion();

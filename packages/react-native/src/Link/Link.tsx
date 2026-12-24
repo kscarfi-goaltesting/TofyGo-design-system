@@ -1,6 +1,6 @@
 import { use, useState } from 'react';
 import { Linking, StyleSheet, Text as NativeText, View, type TextStyle } from 'react-native';
-import { useMessages, warnOnce, type LinkProps as CoreLinkProps } from '@tofygo/core';
+import { LinkTexts, useMessages, warnOnce, type LinkProps as CoreLinkProps } from '@tofygo/core';
 import { ExternalLinkIcon } from '@tofygo/icons';
 import type { Tokens } from '@tofygo/tokens/native';
 import { Icon } from '../Icon/Icon.tsx';
@@ -28,7 +28,7 @@ async function openOutside(href: string) {
 
 export function Link({ children, href, onPress, external = isOutside(href), standalone: alone, accessibilityLabel, testID, style, ref }: LinkProps) {
   const t = useTokens();
-  const messages = useMessages();
+  const messages = useMessages(LinkTexts);
   const effects = useEffects();
   const { audience } = useTofy();
   const rowItem = useRowItem();
@@ -55,7 +55,7 @@ export function Link({ children, href, onPress, external = isOutside(href), stan
     else if (href !== undefined) void openOutside(href);
   };
   const name = accessibilityLabel ?? [children].flat().join('');
-  const label = external ? `${name}, ${messages.Link.external}` : accessibilityLabel;
+  const label = external ? `${name}, ${messages.external}` : accessibilityLabel;
   const color = pressed ? t.link.text.pressed : t.link.text.default;
   const arrow = external && (
     <TokensContext value={arrowTokens(t)}>

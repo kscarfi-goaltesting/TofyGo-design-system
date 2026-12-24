@@ -1,5 +1,5 @@
 import { use, useEffect, useId, useRef, useState } from 'react';
-import { formatDay, isDayInRange, parseTypedDay, useLocale, useMessages, useTypedValue, type CalendarProps as CoreCalendarProps, type DatePickerProps as CoreDatePickerProps } from '@tofygo/core';
+import { CalendarTexts, DatePickerTexts, formatDay, isDayInRange, parseTypedDay, useLocale, useMessages, useTypedValue, type CalendarProps as CoreCalendarProps, type DatePickerProps as CoreDatePickerProps } from '@tofygo/core';
 import { CalendarIcon } from '@tofygo/icons';
 import { Button } from '../Button/Button.tsx';
 import { Calendar } from '../Calendar/Calendar.tsx';
@@ -20,8 +20,8 @@ export interface DatePickerProps extends CoreDatePickerProps, WebProps<HTMLInput
 
 export function DatePicker({ value, defaultValue, onChange, min, max, isUnavailable, size = 'md', disabled: off, readOnly, name, form, required, testID, className, id, ref, ...given }: DatePickerProps) {
   const disabled = useDisabled(off);
-  const all = useMessages();
-  const messages = all.DatePicker;
+  const messages = useMessages(DatePickerTexts);
+  const calendarMessages = useMessages(CalendarTexts);
   const { locale } = useLocale();
   const [isOpen, setOpen] = useState(use(PreviewContext));
   const button = useRef<HTMLElement>(null);
@@ -35,7 +35,7 @@ export function DatePicker({ value, defaultValue, onChange, min, max, isUnavaila
     refuse: (day) => {
       if (!isDayInRange(day, min)) return messages.tooEarly(formatDay(min!, locale));
       if (!isDayInRange(day, undefined, max)) return messages.tooLate(formatDay(max!, locale));
-      return isUnavailable?.(day) ? all.Calendar.unavailable : undefined;
+      return isUnavailable?.(day) ? calendarMessages.unavailable : undefined;
     },
     invalid: messages.invalid,
     say: useAfterPress(),

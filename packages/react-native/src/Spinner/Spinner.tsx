@@ -1,6 +1,6 @@
 import { View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { useLoadingDelay, useMessages, type SpinnerProps as CoreSpinnerProps } from '@tofygo/core';
+import { commonTexts, useLoadingDelay, useMessages, type SpinnerProps as CoreSpinnerProps } from '@tofygo/core';
 import { useTokens } from '../TofyProvider/context.ts';
 import { useInk } from '../internal/ink.ts';
 import { animate, curve, fade, type Keyframes } from '../internal/motion.ts';
@@ -37,11 +37,11 @@ const fills = toes.map((toe) => fill(toe, 0));
 const faintFills = fromTokens((t) => toes.map((toe) => fill(toe, t.opacity.rest)));
 
 export function Spinner({ label, size = 'md', delayed = true, tone = 'default', testID, style, ref }: SpinnerProps) {
-  const messages = useMessages();
+  const messages = useMessages(commonTexts);
   const t = useTokens();
   const ink = useInk();
   const waiting = useLoadingDelay(true, delayed ? {} : { showAfter: 0 }) === 'waiting';
-  const text = label ?? messages.common.loading;
+  const text = label ?? messages.loading;
   const width = t.spinner.size[size];
   const inherit = tone === 'inherit';
   const pressing = press(t);
