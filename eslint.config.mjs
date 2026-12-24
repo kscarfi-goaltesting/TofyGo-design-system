@@ -17,6 +17,7 @@ export default tseslint.config(
       '**/dist/**',
       '**/storybook-static/**',
       '.claude/**',
+      '.gorsel/**',
       // Üretilen dosyalar: kaynağı ve üreticisi denetlenir.
       'packages/art/native/**',
       'packages/motion/native/**',

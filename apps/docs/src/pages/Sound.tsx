@@ -107,11 +107,18 @@ import { TofyProvider } from '@tofygo/react';
             title="React Native"
             text={`import { createAudioPlayer } from 'expo-audio';
 import { soundSources } from '@tofygo/motion/native/sounds';
-import { TofyProvider } from '@tofygo/react-native';
+import { TofyProvider, type SoundName } from '@tofygo/react-native';
 
-<TofyProvider
-  onSound={(name) => createAudioPlayer(soundSources[name][0]).play()}
->
+/** Efekti çalar, bitince çalıcıyı bırakır. Bırakılmayan çalıcılar bellekte birikir. */
+const playSound = (name: SoundName) => {
+  const player = createAudioPlayer(soundSources[name][0]);
+  player.addListener('playbackStatusUpdate', (status) => {
+    if (status.didJustFinish || status.error) player.remove();
+  });
+  player.play();
+};
+
+<TofyProvider onSound={playSound}>
   <App />
 </TofyProvider>`}
           />

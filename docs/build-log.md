@@ -17,6 +17,7 @@ Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 **O düzeltme Android'i susturdu.** Yeni kod, yer değiştirmeden önce çalıcının `isLoaded` özelliğine bakıyordu. Android bu özelliği ses bitince yanlış yapıyor, durum haberinde ise "yüklü" diyor. İkinci dinleme bu yüzden hiç başlamıyordu. Android turunu son kodla yeniden koşunca çıktı; birim testleri yalnızca iPhone'u taklit ettiği için geçiyordu. Yüklendiği artık bir kez akılda tutuluyor.
 
 - *Kaynağı okurken bir kusur daha bulundu.* Android bitişte çalıcıyı durdurmuyor: biten ses ya da video geri alınınca ekran "durdu" derken kendiliğinden çalıyor. İki bağdaştırıcı da artık bitişte duraklatıyor. Ses senaryosuna bunu arayan adım eklendi; video cihazda denenmedi.
+- *Efekt örneği çalıcı biriktiriyordu.* Ses sayfasındaki kod her efektte yeni bir çalıcı açıyor, hiçbirini bırakmıyordu; Expo da kendisi bırakmaz. Örnek artık ses bitince bırakıyor. Koddan okundu, cihazda ölçülmedi.
 - *Kural:* bir telefon için yapılan düzeltme iki telefonda da koşulmadan bitmiş sayılmaz. Sahte çalıcı artık ikisini de taklit eder.
 
 **iPhone'da düşen öbür dört senaryo denemenin hatasıydı.** Ekran görüntülerinde ürün doğruydu. iPhone konuşma balonunu "Tofy says: …" diye tek parça okur, kabın dışına kaymış satırı ekranda sayar, açık listenin arkasını okumaz, ekranın soluna kaymış ada dokunamaz. Senaryolar buna göre yazıldı. Kural: düşen senaryonun önce görüntüsüne bakılır, sonra ürün ya da deneme değişir.
