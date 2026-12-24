@@ -144,8 +144,7 @@ export interface FacePawProps {
   style?: StyleProp<ViewStyle>;
 }
 
-/** Bundan küçük iz pati diye okunmaz. */
-const LEAST = { width: 40, height: 56 };
+const LEAST = { width: 40, height: 56 }; // token-dışı: bundan küçük iz pati diye okunmaz, çizilmez
 
 /** Renkli kart yüzünün pati izi. */
 export function FacePaw({ color, radius, corner, style }: FacePawProps) {
