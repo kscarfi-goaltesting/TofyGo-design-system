@@ -1,0 +1,124 @@
+/*
+ * Her çubuk üç parçadır: iki yuvarlak uç ve aralarındaki gövde. Gövde `scaleY` ile uzar, uçlar ona `translateY` ile eşlik eder.
+ * Tek parça ölçeklenseydi uçlar ezilirdi. Sessizlikte üçü üst üste gelir, geriye düzgün bir nokta kalır.
+ */
+.tg-waveform {
+  display: inline-flex;
+  flex: none;
+  gap: var(--_gap);
+  align-items: center;
+  block-size: var(--_height);
+  --_height: var(--tg-waveform-height-md);
+  --_bar: var(--tg-waveform-bar-md);
+  --_gap: var(--tg-waveform-gap-md);
+  --_full: var(--tg-waveform-full);
+  --_empty: var(--tg-waveform-empty);
+  --_level: 1;
+  --_move: var(--tg-motion-place);
+}
+
+.tg-waveform:where([data-size='lg']) {
+  --_height: var(--tg-waveform-height-lg);
+  --_bar: var(--tg-waveform-bar-lg);
+  --_gap: var(--tg-waveform-gap-lg);
+}
+
+.tg-waveform:where([data-tone='inherit']) {
+  --_full: currentcolor;
+}
+
+.tg-waveform:where([data-state='listening']:not([data-flat])) {
+  --_move: var(--tg-motion-state);
+}
+
+.tg-waveform__bar {
+  display: grid;
+  flex: none;
+  align-items: center;
+  inline-size: var(--_bar);
+  block-size: calc(var(--_share) * var(--_height));
+  --_color: var(--_full);
+  --_grown: min(1, var(--_level) * var(--_gain));
+  --_reach: calc((var(--_share) * var(--_height) - var(--_bar)) / 2);
+}
+
+.tg-waveform__bar:where([data-empty]) {
+  --_color: var(--_empty);
+}
+
+.tg-waveform__bar::before,
+.tg-waveform__bar::after,
+.tg-waveform__body {
+  grid-area: 1 / 1;
+  inline-size: 100%;
+  background-color: var(--_color);
+  transition: transform var(--_move);
+}
+
+.tg-waveform__bar::before,
+.tg-waveform__bar::after {
+  block-size: var(--_bar);
+  border-radius: var(--tg-radius-full);
+  content: '';
+  transform: translateY(calc(var(--_grown) * var(--_way) * var(--_reach)));
+  --_way: -1;
+}
+
+.tg-waveform__bar::after {
+  --_way: 1;
+}
+
+.tg-waveform__body {
+  block-size: calc(2 * var(--_reach));
+  transform: scaleY(var(--_grown));
+}
+
+.tg-waveform:where([data-state='playing']) :where(.tg-waveform__bar)::before,
+.tg-waveform:where([data-state='playing']) :where(.tg-waveform__bar)::after {
+  animation: tg-waveform-end var(--tg-motion-icon) calc(var(--_index) * -1 * var(--tg-delay-step)) infinite alternate;
+}
+
+.tg-waveform:where([data-state='playing']) .tg-waveform__body {
+  animation: tg-waveform-body var(--tg-motion-icon) calc(var(--_index) * -1 * var(--tg-delay-step)) infinite alternate;
+}
+
+.tg-waveform:where([data-settle]) :where(.tg-waveform__bar)::before,
+.tg-waveform:where([data-settle]) :where(.tg-waveform__bar)::after {
+  animation: tg-waveform-end-settle var(--tg-motion-place);
+}
+
+.tg-waveform:where([data-settle]) .tg-waveform__body {
+  animation: tg-waveform-body-settle var(--tg-motion-place);
+}
+
+@keyframes tg-waveform-body {
+  to {
+    transform: scaleY(var(--tg-waveform-dip));
+  }
+}
+
+@keyframes tg-waveform-end {
+  to {
+    transform: translateY(calc(var(--tg-waveform-dip) * var(--_way) * var(--_reach)));
+  }
+}
+
+@keyframes tg-waveform-body-settle {
+  from {
+    transform: scaleY(var(--tg-scale-mark));
+  }
+}
+
+@keyframes tg-waveform-end-settle {
+  from {
+    transform: translateY(calc(var(--tg-scale-mark) * var(--_way) * var(--_reach)));
+  }
+}
+
+@media (forced-colors: active) {
+  .tg-waveform {
+    forced-color-adjust: none;
+    --_full: Highlight;
+    --_empty: GrayText;
+  }
+}
