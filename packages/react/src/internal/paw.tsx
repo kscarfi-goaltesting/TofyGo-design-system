@@ -4,7 +4,7 @@ import { cx } from './cx.ts';
 
 export interface PawGlyphProps {
   className?: string | undefined;
-  /** Yalnızca iz: dolu katman çizilmez. */
+  /** Yalnızca iz: tek renk, dolu katman çizilmez. */
   flat?: boolean | undefined;
   /** Parmak başına durum: `data-` öznitelikleri. */
   toe?: ((index: number) => Record<`data-${string}`, string | number | boolean | undefined>) | undefined;
@@ -14,7 +14,7 @@ export interface PawGlyphProps {
 /** Dört parmak ve yastık. Pati izinden gelen her şey bu biçimi okur: Spinner, PawProgress, LoadingPaws, Surface izi. */
 export function PawGlyph({ className, flat, toe, children }: PawGlyphProps) {
   return (
-    <svg className={cx('tg-paw', className)} viewBox={pawShape.viewBox} aria-hidden="true" focusable="false">
+    <svg className={cx('tg-paw', className)} viewBox={pawShape.viewBox} data-flat={flat || undefined} aria-hidden="true" focusable="false">
       <g className="tg-paw__pad">
         <path d={pawShape.pad} />
         {!flat && <path className="tg-paw__full" d={pawShape.pad} />}
