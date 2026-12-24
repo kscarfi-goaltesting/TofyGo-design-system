@@ -11,6 +11,7 @@ import { kebab, useComponentData, type ComponentData } from './data.ts';
 import { DocLink, Hero, Page, Section } from './layout.tsx';
 import { MotionLab } from './motion.tsx';
 import { Playground } from './playground.tsx';
+import { useDocGlobals } from './scope.tsx';
 import { ScreenPage } from './screen.tsx';
 import { PhoneRule, Stage } from './stage.tsx';
 import { Live, phoneStory, readStories, type LiveStory } from './story.tsx';
@@ -73,7 +74,9 @@ function Component({ name, data, stories }: { name: string; data: ComponentData;
   const { doc, row, api, rules, example, tokens } = data;
   const web = row.web !== null;
   const native = row.native !== null;
-  const audience = row.audience.includes('child') ? 'child' : 'adult';
+  // Araç çubuğundaki kitle; bileşen o kitlede yoksa kendi kitlesi.
+  const asked = useDocGlobals().audience;
+  const audience = row.audience.includes(asked) ? asked : (row.audience[0] as 'child' | 'adult');
   const find = (key: string | undefined) => stories.find((story) => story.key === key) ?? stories[0]!;
   const primary = stories[0]!;
   const part = api.parts.find((entry) => entry.name === name) ?? api.parts[0]!;
