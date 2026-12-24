@@ -2,6 +2,7 @@ import type { Preview } from '@storybook/react-native-web-vite';
 import { View } from 'react-native';
 import { TofyProvider } from '@tofygo/react-native';
 import { getTokens } from '@tofygo/tokens/native';
+import { argTypesFromApi } from '../../docs/src/arg-types.ts';
 import { audienceFor } from '../../docs/src/audience.ts';
 import { pretendVideo } from '../../docs/src/media/demo-video.tsx';
 import './fonts.css';
@@ -14,6 +15,7 @@ const fonts = () => Promise.all(['Baloo2-Bold', 'AtkinsonNext-Regular', 'Atkinso
 /** Seçenekler web Storybook'un araç çubuğundan gelir; ikisi aynı adları kullanır. */
 const preview: Preview = {
   initialGlobals: { theme: 'light', audience: 'child', contrast: 'normal', motion: 'auto', locale: 'en' },
+  argTypesEnhancers: [argTypesFromApi as NonNullable<Preview['argTypesEnhancers']>[number]],
   parameters: { layout: 'fullscreen' },
   loaders: [fonts],
   decorators: [
