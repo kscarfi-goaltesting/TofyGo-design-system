@@ -6,14 +6,16 @@ import { after, before, test } from 'node:test';
 import type { Browser, Page } from 'playwright';
 import type { TokenMeta } from '../build/meta.ts';
 
-const { chromium } = createRequire(new URL('../../../package.json', import.meta.url))('playwright') as typeof import('playwright');
+const engines = createRequire(new URL('../../../package.json', import.meta.url))('playwright') as typeof import('playwright');
+/** Firefox ve Safari'nin motoru GitHub'da denenir: `TOFYGO_BROWSERS=webkit`. */
+const engine = (process.env.TOFYGO_BROWSERS ?? 'chromium') as 'chromium' | 'firefox' | 'webkit';
 const css = readFileSync(new URL('../dist/tokens.css', import.meta.url), 'utf8');
 const meta = JSON.parse(readFileSync(new URL('../dist/meta.json', import.meta.url), 'utf8')) as TokenMeta[];
 let browser: Browser;
 let page: Page;
 before(async () => {
   const ready = '/opt/pw-browsers/chromium';
-  browser = await chromium.launch(existsSync(ready) ? { executablePath: ready, args: ['--no-sandbox'] } : {});
+  browser = await engines[engine].launch(engine === 'chromium' && existsSync(ready) ? { executablePath: ready, args: ['--no-sandbox'] } : {});
   page = await browser.newPage();
 });
 after(() => browser.close());

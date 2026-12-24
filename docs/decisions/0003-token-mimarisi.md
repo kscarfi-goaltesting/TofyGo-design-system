@@ -75,7 +75,7 @@ Deney: `docs/olcumler/ic-ice-mod.mjs`. **Yalnızca Chromium'da koştu.** Safari 
 
 ## Native
 
-Aynı adlar `ThemeProvider` ve `useTokens()` ile gelir. En yakın sağlayıcı kazanır. Değerler derlemede hazır nesneye çevrilir; çalışırken hesap yapılmaz.
+Aynı adlar `TofyProvider` ve `useTokens()` ile gelir. Görev dosyasındaki `ThemeProvider` adı değişti: aynı sağlayıcı temanın yanında dili, sesi ve titreşimi de taşır. En yakın sağlayıcı kazanır. Değerler derlemede hazır nesneye çevrilir; çalışırken hesap yapılmaz.
 
 ## Denetim
 
