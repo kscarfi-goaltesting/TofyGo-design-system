@@ -8,7 +8,7 @@ import { createToastQueue, timing, usePresence, useToastQueue, type ToastActions
 import { Button } from '../Button/Button.tsx';
 import { useEffects, useReducedMotion, useTokens } from '../TofyProvider/context.ts';
 import { announce } from '../internal/announce.ts';
-import { ContainerProvider } from '../internal/container.tsx';
+import { ContainerProvider, useFitItem } from '../internal/container.tsx';
 import { useInterrupt } from '../internal/interrupt.tsx';
 import { animate, fade, fadeOut, type Keyframes } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
@@ -22,8 +22,9 @@ export interface ToastProps extends CoreToastProps, NativeProps {}
 export function Toast({ title, description, tone = 'neutral', icon, action, onClose, testID, style, ref }: ToastProps) {
   const t = useTokens();
   const token = t.toast;
+  const fitItem = useFitItem();
   return (
-    <View ref={ref} testID={testID} style={[styles.box, { padding: token.padding, borderWidth: t.lineWidth.control, borderColor: token.border, borderRadius: token.radius, backgroundColor: token.fill }, style]}>
+    <View ref={ref} testID={testID} style={[fitItem, styles.box, { padding: token.padding, borderWidth: t.lineWidth.control, borderColor: token.border, borderRadius: token.radius, backgroundColor: token.fill }, style]}>
       <View style={{ maxWidth: token.width - 2 * (token.padding + t.lineWidth.control) }}>
         <Notice
           tone={tone}
@@ -160,7 +161,7 @@ function ToastSpot({ content, closing, queue }: { content: ToastContent; closing
 
 const styles = StyleSheet.create({
   // Kabın sınırı burada, haberin kendi sınırı içindeki kutudadır. `100%` olmadan Yoga satırı daraltmaz, haber ekrandan taşar.
-  box: { alignSelf: 'flex-start', maxWidth: '100%' },
+  box: { maxWidth: '100%' },
   region: { position: 'absolute', top: 0, left: 0, right: 0, flex: 0, pointerEvents: 'box-none' },
   lane: { alignItems: 'center', pointerEvents: 'box-none' },
   hold: { maxWidth: '100%' },

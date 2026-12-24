@@ -4,7 +4,7 @@ import { ChipTexts, useControllableState, useMessages, type ChipProps as CoreChi
 import { CheckIcon, CloseIcon } from '@tofygo/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { useTokens } from '../TofyProvider/context.ts';
-import { useRowItem } from '../internal/container.tsx';
+import { useFitItem } from '../internal/container.tsx';
 import { useDisabled } from '../internal/disabled.ts';
 import { InkContext } from '../internal/ink.ts';
 import { Mark } from '../internal/Mark.tsx';
@@ -22,7 +22,7 @@ export function Chip({ children, selected, defaultSelected = false, onChange, on
   const t = useTokens();
   const token = t.chip;
   const messages = useMessages(ChipTexts);
-  const rowItem = useRowItem();
+  const fitItem = useFitItem();
   const trigger = useTrigger();
   const [chosen, setOn] = useControllableState({ value: selected, defaultValue: defaultSelected, onChange });
   const selectable = selected !== undefined || defaultSelected || onChange !== undefined;
@@ -81,7 +81,7 @@ export function Chip({ children, selected, defaultSelected = false, onChange, on
 
   if (pressable && !split)
     return (
-      <PressBox ref={ref} testID={testID} onPress={press} inactive={disabled} sound={selectable ? 'select' : 'tap'} pressedFill={pressedFill} radius={radius} line={line} touch={{ height }} {...pressedState(selectable ? on : undefined)} style={[styles.chip, box, rowItem, style]}>
+      <PressBox ref={ref} testID={testID} onPress={press} inactive={disabled} sound={selectable ? 'select' : 'tap'} pressedFill={pressedFill} radius={radius} line={line} touch={{ height }} {...pressedState(selectable ? on : undefined)} style={[fitItem, styles.chip, box, style]}>
         <InkContext value={ink}>
           {state}
           {content}
@@ -89,7 +89,7 @@ export function Chip({ children, selected, defaultSelected = false, onChange, on
       </PressBox>
     );
   return (
-    <View ref={ref} testID={testID} style={[styles.chip, box, rowItem, style]}>
+    <View ref={ref} testID={testID} style={[fitItem, styles.chip, box, style]}>
       <InkContext value={ink}>
         {state}
         {split ? (
@@ -130,7 +130,7 @@ export function Chip({ children, selected, defaultSelected = false, onChange, on
 }
 
 const styles = StyleSheet.create({
-  chip: { flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', maxWidth: '100%' },
+  chip: { flexDirection: 'row', alignItems: 'center', maxWidth: '100%' },
   slot: { alignItems: 'center', justifyContent: 'center' },
   label: { flexShrink: 1 },
   main: { flexDirection: 'row', alignItems: 'center', flexShrink: 1 },

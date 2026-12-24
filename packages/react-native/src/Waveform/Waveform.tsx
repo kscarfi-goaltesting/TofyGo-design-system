@@ -3,6 +3,7 @@ import { StyleSheet, View } from 'react-native';
 import Animated, { useAnimatedStyle, type SharedValue } from 'react-native-reanimated';
 import { waveformShapes, type WaveformProps as CoreWaveformProps } from '@tofygo/core';
 import { useReducedMotion, useTokens } from '../TofyProvider/context.ts';
+import { useFitItem } from '../internal/container.tsx';
 import { useInk } from '../internal/ink.ts';
 import { useLevel } from '../internal/level.ts';
 import { animate, type Keyframes } from '../internal/motion.ts';
@@ -27,6 +28,7 @@ export function Waveform({ state = 'idle', level = 0, progress, size = 'md', ton
   const t = useTokens();
   const token = t.waveform;
   const ink = useInk();
+  const fitItem = useFitItem();
   const reduced = useReducedMotion();
   const listening = state === 'listening' && !reduced;
   const shown = useLevel(listening ? level : 1, listening && level !== 0 ? t.motion.state : t.motion.place);
@@ -36,7 +38,7 @@ export function Waveform({ state = 'idle', level = 0, progress, size = 'md', ton
   const bars = waveformShapes[size];
   const full = tone === 'inherit' ? ink : token.full;
   return (
-    <View ref={ref} testID={testID} aria-hidden style={[styles.root, { height: token.height[size], gap: token.gap[size] }, style]}>
+    <View ref={ref} testID={testID} aria-hidden style={[fitItem, styles.root, { height: token.height[size], gap: token.gap[size] }, style]}>
       {bars.map((share, index) => (
         <Bar
           key={index}
@@ -88,7 +90,7 @@ function Piece({ part, width, reach, gain, index, color, level, motion }: Omit<B
 }
 
 const styles = StyleSheet.create({
-  root: { flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', pointerEvents: 'none' },
+  root: { flexDirection: 'row', flexShrink: 0, alignItems: 'center', pointerEvents: 'none' },
   bar: { justifyContent: 'center' },
   piece: { position: 'absolute' },
 });

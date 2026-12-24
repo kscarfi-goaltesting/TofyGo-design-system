@@ -3,7 +3,7 @@ import { BreadcrumbsTexts, useMessages, type BreadcrumbsProps as CoreBreadcrumbs
 import { ArrowLeftIcon } from '@tofygo/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { useTokens } from '../TofyProvider/context.ts';
-import { useRowItem } from '../internal/container.tsx';
+import { useFitItem } from '../internal/container.tsx';
 import { InkContext } from '../internal/ink.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { PressBox } from '../internal/press.tsx';
@@ -14,7 +14,7 @@ export interface BreadcrumbsProps extends CoreBreadcrumbsProps, NativeProps {}
 export function Breadcrumbs({ items, onPress, size = 'md', testID, style, ref }: BreadcrumbsProps) {
   const t = useTokens();
   const messages = useMessages(BreadcrumbsTexts);
-  const rowItem = useRowItem();
+  const fitItem = useFitItem();
   const parent = items.at(-2);
   if (!parent) return null;
   const token = t.breadcrumbs;
@@ -31,7 +31,7 @@ export function Breadcrumbs({ items, onPress, size = 'md', testID, style, ref }:
       radius={token.radius}
       touch={{ height }}
       // Ok sayfanın kenarıyla hizalıdır; basılı ton dışarı taşar.
-      style={[styles.back, { gap: token.gap, minHeight: height, paddingHorizontal: token.padding, marginHorizontal: -token.padding }, rowItem, style]}
+      style={[fitItem, styles.back, { gap: token.gap, minHeight: height, paddingHorizontal: token.padding, marginHorizontal: -token.padding }, style]}
     >
       <InkContext value={token.text.link}>
         <Icon icon={ArrowLeftIcon} tone="inherit" />
@@ -42,6 +42,6 @@ export function Breadcrumbs({ items, onPress, size = 'md', testID, style, ref }:
 }
 
 const styles = StyleSheet.create({
-  back: { flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', maxWidth: '100%' },
+  back: { flexDirection: 'row', alignItems: 'center', maxWidth: '100%' },
   label: { flexShrink: 1, textDecorationLine: 'underline' },
 });
