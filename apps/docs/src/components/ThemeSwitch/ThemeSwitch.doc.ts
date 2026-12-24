@@ -12,7 +12,7 @@ export default {
     story: 'Default',
     parts: [
       { name: 'Etiket', selector: '.tg-field__label', text: 'Verilmezse "Theme" yazar.' },
-      { name: 'Seçenek', selector: '.tg-segmented-control__segment', text: 'İkon ve ad birlikte: güneş, ay, cihaz.' },
+      { name: 'Seçenek', selector: '.tg-segmented-control__segment', text: 'Ad, yer varsa ikonuyla: güneş, ay, cihaz.' },
       { name: 'Seçili zemin', selector: '.tg-segmented-control__ground', text: 'Şu an kullanılan ayar.' },
     ],
   },
@@ -24,7 +24,10 @@ export default {
   behavior: [
     { topic: 'Değer', text: 'Temayı kendi değiştirmez ve saklamaz. Seçimi TofyProvider’a `theme` olarak sen verirsin.' },
     { topic: 'Başlangıç', text: 'İlk açılışta `auto` ver. Kişi seçene kadar cihazın ayarı geçerlidir.' },
-    { topic: 'Dar kap', text: 'Sığmayan seçenek alt satıra iner, yazısı kesilmez.' },
+    { topic: 'Dar kap', text: 'Tek satıra sığmazsa ikonlar gider, yazının iki yanındaki boşluk aynı kalır. Boşluk ancak 320 px telefonda 12 px’e iner.' },
+    { topic: 'Uzun metin', text: 'Yoktur: üç kısa sözü bileşenin kendisindedir.' },
+    { topic: 'Boş hâl', text: 'Yoktur: üç seçenekten biri her zaman seçilidir.' },
+    { topic: 'Hata hâli', text: 'Yoktur: görünen her seçenek geçerlidir.' },
   ],
   motion: {
     story: 'Default',

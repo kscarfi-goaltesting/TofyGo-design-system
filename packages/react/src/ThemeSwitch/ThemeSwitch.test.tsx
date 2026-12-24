@@ -27,4 +27,41 @@ describe('ThemeSwitch', () => {
     const { container } = await render(<ThemeSwitch value="auto" onChange={() => {}} />, { audience: 'adult' });
     await expectNoAxeProblems(container);
   });
+
+  it('yazının iki yanı boyun payı kadardır; dar ekranda ikon gider, pay kalır', async () => {
+    for (const [size, padding] of [['md', 16], ['lg', 20]] as const) {
+      const { container, unmount } = await render(
+        <div style={{ inlineSize: 342 }}>
+          <ThemeSwitch label="Look" value="light" onChange={() => {}} size={size} />
+        </div>,
+      );
+      const parts = [...container.querySelectorAll('label')];
+      for (const part of parts) {
+        const style = getComputedStyle(part);
+        expect([parseFloat(style.paddingLeft), parseFloat(style.paddingRight)]).toEqual([padding, padding]);
+      }
+      expect(new Set(parts.map((part) => part.getBoundingClientRect().top)).size).toBe(1);
+      expect(parts.filter((part) => part.querySelector('.tg-icon')?.checkVisibility())).toEqual([]);
+      await unmount();
+    }
+  });
+
+  it('320 px telefonda da tek satırdır', async () => {
+    const { container } = await render(
+      <div style={{ inlineSize: 272 }}>
+        <ThemeSwitch label="Look" value="light" onChange={() => {}} />
+        <ThemeSwitch label="Look" value="light" onChange={() => {}} size="lg" />
+      </div>,
+    );
+    for (const track of container.querySelectorAll('.tg-segmented-control__track')) expect(new Set([...track.querySelectorAll('label')].map((part) => part.getBoundingClientRect().top)).size).toBe(1);
+  });
+
+  it('yer varsa ikonlar görünür', async () => {
+    const { container } = await render(
+      <div style={{ inlineSize: 700 }}>
+        <ThemeSwitch label="Look" value="light" onChange={() => {}} />
+      </div>,
+    );
+    expect([...container.querySelectorAll('.tg-icon')].filter((icon) => icon.checkVisibility())).toHaveLength(3);
+  });
 });
