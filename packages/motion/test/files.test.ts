@@ -57,6 +57,18 @@ test('liste, kod ve ortak çekirdek aynı adları taşır', () => {
   assert.deepEqual(Object.keys(sounds), [...soundNames]);
 });
 
+test('native girişi hiçbir hareket ya da ses verisine bağlı değil', () => {
+  // Metro parça ayırmaz: buradan ulaşılan her dosya uygulamanın içine girer.
+  const reached = new Set<string>();
+  const follow = (path: string): void => {
+    if (reached.has(path)) return;
+    reached.add(path);
+    for (const [, next] of text(path).matchAll(/(?:from|import\()\s*'\.\/([^']+)'/g)) follow(join(dirname(path), next as string));
+  };
+  follow('src/index.native.ts');
+  assert.deepEqual([...reached].sort(), ['src/index.native.ts', 'src/motions.ts', 'src/shared.ts', 'src/sounds.ts', 'src/types.ts']);
+});
+
 test('klasörlerde eksik ya da fazla dosya yok', () => {
   const names = manifest.motions.map((m) => m.name);
   const listing = (folder: string): string[] => readdirSync(join(root, 'assets', folder)).sort();

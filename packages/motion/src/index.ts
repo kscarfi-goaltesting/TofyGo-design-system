@@ -2,18 +2,7 @@ import type { SoundName, TofyMotion } from '@tofygo/core';
 import { pawLoaders, soundLoaders, stillLoaders, tofyLoaders } from './loaders.ts';
 import type { PawMotion } from './types.ts';
 
-export { pawMotions, tofyMotions } from './motions.ts';
-export { sounds } from './sounds.ts';
-export type {
-  MotionManifest,
-  MotionManifestEntry,
-  MotionSize,
-  PawMotion,
-  PawMotionInfo,
-  SoundInfo,
-  SoundKind,
-  TofyMotionInfo,
-} from './types.ts';
+export * from './shared.ts';
 
 /** Hareketin Lottie verisi. Her hareket ayrı parçadır; istenmeden hiçbiri inmez. */
 export const loadTofyMotion = (name: TofyMotion): Promise<object> => tofyLoaders[name]().then((m) => m.default);
