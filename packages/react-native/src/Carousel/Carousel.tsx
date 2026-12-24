@@ -57,7 +57,7 @@ export function Carousel({ label, items, value, defaultValue, onChange, testID, 
 
   const onScroll = ({ nativeEvent }: NativeSyntheticEvent<NativeScrollEvent>) => {
     offset.current = nativeEvent.contentOffset.x;
-    const now = () => carouselIndexAt(offset.current, step, items.length, perView);
+    const now = () => carouselIndexAt(offset.current, step, items.length, perView, end);
     if (target.current === null) setPassing(now());
     clearTimeout(still.current);
     still.current = setTimeout(() => {

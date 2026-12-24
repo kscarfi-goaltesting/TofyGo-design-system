@@ -35,4 +35,16 @@ describe('Carousel', () => {
     expect(onChange).toHaveBeenCalledWith(1);
     expect(getByText('London')).toBeTruthy();
   });
+
+  it('geniş kapta sona kaydırılınca son karta gelinir', async () => {
+    const onChange = jest.fn();
+    const { getByTestId, getByText, getByRole } = await render(<Carousel testID="cities" label="Cities" items={items} onChange={onChange} />);
+    // 950 px'te iki kart sığar, kart 336 px'te bir gelir. Son durak üçüncü karttır ama kaydırma 378 px'te biter.
+    const layout = { x: 0, y: 0, width: 950, height: 200 };
+    await fireEvent(getByTestId('cities').children[0] as never, 'layout', { nativeEvent: { layout } });
+    await fireEvent.scroll(getByText('Cairo', hidden), { nativeEvent: { contentOffset: { x: 378, y: 0 }, contentSize: { width: 1328, height: 200 }, layoutMeasurement: { width: 950, height: 200 } } });
+    await act(async () => jest.advanceTimersByTime(200));
+    expect(onChange).toHaveBeenCalledWith(2);
+    expect(getByRole('button', { name: 'Next' })).toBeDisabled();
+  });
 });
