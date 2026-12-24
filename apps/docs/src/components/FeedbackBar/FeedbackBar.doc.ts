@@ -12,7 +12,7 @@ export default {
     story: 'NotYet',
     args: { message: 'Listen to the first sound.' },
     parts: [
-      { name: 'Tofy', selector: '.tg-feedback-bar__tofy', text: 'Arayüz durunca oynar. Cevaptan önce görünmez.' },
+      { name: 'Tofy', selector: '.tg-feedback-bar__tofy', text: 'Cevaptan önce görünmez. Başı çubuğun üst kenarından taşar, böylece büyür ama çubuğu büyütmez.' },
       { name: 'Sonuç', selector: '.tg-feedback-bar__title', text: 'Bir ikon ve bir cümle. Zemin beyaz kalır, renk ikondadır.' },
       { name: 'Açıklama', selector: '.tg-feedback-bar__message', text: 'İsteğe bağlı. İpucu burada yazar.' },
       { name: 'Ana buton', selector: '.tg-feedback-bar__action', text: 'İlk andan çalışır. Odak kendiliğinden buraya gelir.' },
@@ -27,8 +27,14 @@ export default {
     { topic: 'Sıra', text: 'Önce şıkkın rengi, sonra işareti, sonra bu çubuk, en son Tofy. Hiçbiri çocuğu bekletmez.' },
     { topic: 'Dokununca', text: 'Ekrana dokunmak süren hareketi son hâline getirir. Sonraki soruya yalnızca buton geçirir.' },
     { topic: 'Dar kap', text: 'Buton sözün altına iner ve satırı doldurur. Geniş kapta sağda durur.' },
+    { topic: 'Yatay telefon', text: 'Ekran 600 pikselden alçaksa çubuk tek satıra iner ve incelir. Basılan şık çubuğun üstünde görünür kalır.' },
+    { topic: 'Örtmemek', text: 'Web’de çubuk kayan kaba kendi boyu kadar pay bırakır. Native’de içerik kısalır, `SafeAreaScreen` basılan yeri görünür tutar.' },
+    { topic: 'Büyük yazı', text: 'Web’de çubuk ekranın yarısını geçerse yapışmaz, sayfanın sonunda durur ve ekran ona kayar.' },
     { topic: 'Aynı sonuç', text: 'Art arda iki "henüz değil" gelirse `playKey` değiştirilir. Çubuk ve ses baştan başlar.' },
     { topic: 'Kapanınca', text: 'Aşağı iner. Odak, geldiği şıkka döner.' },
+    { topic: 'Uzun metin', text: 'Söz alt satıra iner ve çubuk uzar. İçerik onun kadar yukarı çıkar.' },
+    { topic: 'Boş hâl', text: '`kind={null}` iken çubuk çizilmez ve yer kaplamaz.' },
+    { topic: 'Hata hâli', text: 'Yanlış cevabın dili budur: “Not yet. Listen once more.” ve bir iş. Suçlayan söz yoktur.' },
   ],
   motion: {
     story: 'Correct',
@@ -52,7 +58,7 @@ export default {
       { keys: 'Shift + Tab', does: 'Şıklara geri döner.' },
     ],
     says: ['Not yet. Listen once more.', 'Listen, button'],
-    notes: ['Sonuç bir kez duyurulur.', 'Tofy süstür, okuyucu atlar. Söylediği her şey yazıda da vardır.', 'Sesin karşılığı ekranda hep görünür.'],
+    notes: ['Sonuç bir kez duyurulur. Duyuru söylendikten sonra silinir, gezinirken aynı cümle ikinci kez okunmaz.', 'Şıkta basılı tutulan Enter çubuğun butonuna basmaz.', 'Tofy süstür, okuyucu atlar. Söylediği her şey yazıda da vardır.', 'Sesin karşılığı ekranda hep görünür.'],
   },
   related: ['AnswerGroup', 'HintButton', 'Celebration', 'TofyStage'],
 } satisfies ComponentDoc;

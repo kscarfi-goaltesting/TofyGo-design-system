@@ -13,13 +13,39 @@
       "$type": "dimension",
       "$value": "{radius.card}"
     },
-    "tofy-size": {
+    "padding-short": {
       "$type": "dimension",
-      "$value": {
-        "value": 96,
-        "unit": "px"
+      "$value": "{space.sm}",
+      "$description": "Yatay telefonda çubuk incelir, basılan şık üstünde görünür kalır"
+    },
+    "tofy": {
+      "room": {
+        "$type": "dimension",
+        "$value": "{size.control.lg}",
+        "$description": "Tofy'nin satırda tuttuğu yükseklik: butonunki kadar. Kalanı çubuğun üst kenarından yukarı taşar, çubuk büyümez"
       },
-      "$description": "Tam figür en az 96 px"
+      "rise": {
+        "$type": "dimension",
+        "$value": {
+          "value": 56,
+          "unit": "px"
+        },
+        "$description": "Çubuğun üstünde Tofy'ye ayrılan yer"
+      },
+      "trim": {
+        "$type": "number",
+        "$description": "Tofy karesinin saydam payı, karenin oranı olarak. Kırpılınca ayakları satıra basar, gövdesi butonla aynı sol hizada başlar",
+        "start": {
+          "$value": 0.28
+        },
+        "end": {
+          "$value": 0.25,
+          "$description": "Uzattığı patiye yer kalır"
+        },
+        "bottom": {
+          "$value": 0.1
+        }
+      }
     },
     "text-width": {
       "$type": "dimension",

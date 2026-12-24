@@ -1,5 +1,5 @@
 import { memo, use, useEffect, useEffectEvent, useRef, useState } from 'react';
-import { StyleSheet, Text, View, type HostInstance } from 'react-native';
+import { StyleSheet, Text, useWindowDimensions, View, type HostInstance } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 import { answerMoment, FeedbackBarTexts, timing, useMessages, usePresence, type FeedbackBarProps as CoreFeedbackBarProps } from '@tofygo/core';
@@ -29,10 +29,15 @@ export function FeedbackBar({ testID, style, ref, ...content }: FeedbackBarProps
   const t = useTokens();
   const { kind, playKey } = content;
   const { isMounted, phase } = usePresence(kind !== null, timing.close);
+  // Kapanırken son içeriğiyle kalır, Tofy'nin yeri de.
+  const showsTofy = content.tofy !== false && (kind === 'correct' || kind === 'not-yet');
+  const [roomy, setRoomy] = useState(showsTofy);
+  if (kind !== null && roomy !== showsTofy) setRoomy(showsTofy);
+  const { rise } = t.feedbackBar.tofy;
   if (!isMounted) return null;
   return (
-    // Alttan gelen çubuk ekranı uzatmasın diye taşan kısmı kesilir.
-    <ContainerProvider ref={ref} style={[styles.clip, style]}>
+    // Alttan gelen çubuk ekranı uzatmasın diye taşan kısmı kesilir. Tofy'nin başı çubuğun üst kenarından taşar: kesilen kutu onun kadar yukarı uzanır, dokunuşu geçirir.
+    <ContainerProvider ref={ref} style={[styles.clip, roomy && { marginTop: -rise, paddingTop: rise }, style]}>
       <Animated.View testID={testID} aria-hidden={phase === 'closing'} style={[phase === 'closing' && [styles.closing, animate([slideDown, t.motion.close], [fadeOut, t.motion.fade])]]}>
         <Panel key={playKey} {...content} />
       </Animated.View>
@@ -47,7 +52,10 @@ const Panel = memo(
     const effects = useEffects();
     const t = useTokens();
     const titleType = useDisplayType(t.type.card.narrow);
-    const wide = useAtLeast('md');
+    const window = useWindowDimensions();
+    // Yatay telefon: çubuk tek satıra iner ve incelir, içeriğe yer kalır.
+    const short = window.height <= t.breakpoint.sm && window.width >= t.breakpoint.sm;
+    const wide = useAtLeast('md') || short;
     const insets = use(SafeAreaInsetsContext);
     const action = useRef<HostInstance>(null);
     const [settled, setSettled] = useState(false);
@@ -69,13 +77,18 @@ const Panel = memo(
     const token = t.feedbackBar;
     const moment = answerMoment(kind).steps.find((step) => step.part === 'tofy');
     const delay = t.delay.answer;
+    const padding = short ? token.paddingShort : token.padding;
+    const side = t.tofyStage.size.md;
+    const { room, trim } = token.tofy;
     return (
       // Renk geldikten 100 ms sonra başlar.
       <Animated.View
         style={[
           {
-            padding: token.padding,
-            paddingBottom: Math.max(token.padding, insets?.bottom ?? 0),
+            paddingTop: padding,
+            paddingBottom: Math.max(padding, insets?.bottom ?? 0),
+            paddingLeft: Math.max(token.padding, insets?.left ?? 0),
+            paddingRight: Math.max(token.padding, insets?.right ?? 0),
             borderTopWidth: t.lineWidth.divider,
             borderTopColor: token.border,
             borderTopLeftRadius: token.radius,
@@ -86,11 +99,18 @@ const Panel = memo(
         ]}
       >
         <View style={[styles.row, { gap: token.gap, maxWidth: t.size.content.default }, !wide && styles.wrap]}>
-          {tofy && moment && (kind === 'correct' || kind === 'not-yet') && <TofyStage motion={kind} size="sm" delay={moment.start} alt="" />}
-          <View style={[styles.text, { minWidth: token.textWidth }]}>
+          {tofy && moment && (kind === 'correct' || kind === 'not-yet') && (
+            // Karenin saydam payı kırpılır: ayaklar satıra basar, gövde butonla aynı hizada başlar. Kalan boy yukarı taşar.
+            <TofyStage motion={kind} delay={moment.start} alt="" style={{ alignSelf: 'flex-end', marginTop: room - side * (1 - trim.bottom), marginBottom: -side * trim.bottom, marginLeft: -side * trim.start, marginRight: -side * trim.end, flexShrink: 0 }} />
+          )}
+          {/* Sınır yazıyla birlikte büyür: büyük yazıda cümle harf harf inmez, Tofy'nin altına geçer. */}
+          <View style={[styles.text, { minWidth: token.textWidth * window.fontScale }]}>
             <View style={[styles.title, { gap: t.space.xs }]}>
               <Icon {...icons[kind]} size="md" />
-              <Text style={[titleType, styles.shrink, { color: t.text.default }]}>{title ?? messages[kind]}</Text>
+              {/* İkon yazının ilk satırıyla ortalanır. */}
+              <View style={[styles.shrink, { paddingTop: Math.max(0, (t.size.icon.md - t.type.card.narrow.lineHeight * window.fontScale) / 2) }]}>
+                <Text style={[titleType, { color: t.text.default }]}>{title ?? messages[kind]}</Text>
+              </View>
             </View>
             {message && <Text style={[t.type.body, { marginTop: t.space.xs, color: t.text.default }]}>{message}</Text>}
           </View>
@@ -105,7 +125,7 @@ const Panel = memo(
 );
 
 const styles = StyleSheet.create({
-  clip: { overflow: 'hidden' },
+  clip: { overflow: 'hidden', pointerEvents: 'box-none' },
   closing: { pointerEvents: 'none' },
   row: { flexDirection: 'row', alignItems: 'center', alignSelf: 'center', width: '100%' },
   wrap: { flexWrap: 'wrap' },

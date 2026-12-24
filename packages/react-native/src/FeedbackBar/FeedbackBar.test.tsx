@@ -1,5 +1,5 @@
 import { userEvent, waitFor } from '@testing-library/react-native';
-import { AccessibilityInfo } from 'react-native';
+import { AccessibilityInfo, Dimensions } from 'react-native';
 import { render } from '../../test/render.tsx';
 import { FeedbackBar } from './FeedbackBar.tsx';
 
@@ -48,5 +48,19 @@ describe('FeedbackBar', () => {
     const { getByRole } = await render(<FeedbackBar kind="revealed" actionLabel="Go on" onAction={onAction} />);
     await user.press(getByRole('button', { name: 'Go on' }));
     expect(onAction).toHaveBeenCalledTimes(1);
+  });
+
+  it('yatay telefonda çubuk incelir ve tek satırda kalır', async () => {
+    const size = jest.spyOn(Dimensions, 'get').mockReturnValue({ width: 844, height: 390, scale: 3, fontScale: 1 });
+    const styles = async () => {
+      const { toJSON, unmount } = await render(<FeedbackBar kind="not-yet" onAction={noop} />);
+      const drawn = JSON.stringify(toJSON());
+      await unmount();
+      return drawn;
+    };
+    expect(await styles()).toContain('"paddingTop":16,"paddingBottom":16');
+    size.mockReturnValue({ width: 390, height: 844, scale: 3, fontScale: 1 });
+    expect(await styles()).toContain('"paddingTop":24,"paddingBottom":24');
+    size.mockRestore();
   });
 });
