@@ -1,0 +1,87 @@
+/*
+ * Yer baştan ayrılır, görsel gelince hiçbir şey kaymaz.
+ * `overflow: clip`: görselin yerine gelen yazı sığmazsa çerçeve uzar. `hidden` ile uzamaz, yazı kesilirdi.
+ */
+.tg-image {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  container: tg / inline-size;
+  inline-size: 100%;
+  aspect-ratio: var(--_ratio);
+  overflow: clip;
+  border-radius: var(--_radius);
+  --_radius: 0px;
+  --_fit: cover;
+  --_ground: 1;
+  --_art: 0;
+}
+
+.tg-image:where([data-corner='inner']) {
+  --_radius: var(--tg-image-radius-inner);
+}
+
+.tg-image:where([data-corner='card']) {
+  --_radius: var(--tg-image-radius-card);
+}
+
+.tg-image:where([data-fit='contain']) {
+  --_fit: contain;
+}
+
+.tg-image:where([data-state='ready']) {
+  --_ground: 0;
+  --_art: 1;
+}
+
+/* İlk görünen görsel saklanmaz: sunucudan gelen sayfada betik yüklenmeden de görünür. */
+.tg-image:where([data-state='loading'][data-priority]) {
+  --_art: 1;
+}
+
+/* Beklerken düz bir yüzey. Görsel gelince silinir: saydam çizim kartın kendi zemininde durur. */
+.tg-image::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: var(--tg-image-fill);
+  opacity: var(--_ground);
+  transition: opacity var(--tg-motion-fade);
+}
+
+.tg-image__art {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: var(--_fit);
+  opacity: var(--_art);
+  transition: opacity var(--tg-motion-fade);
+  /* Uzun basınca tarayıcının "kaydet, paylaş" menüsü çocuğun önüne çıkmaz. */
+  -webkit-touch-callout: none;
+}
+
+.tg-image__fallback {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--tg-image-padding);
+  color: var(--tg-image-text);
+  animation: tg-fade var(--tg-motion-fade) both;
+}
+
+/* Kap sorgusu bileşenin token'ını okuyamaz. Çerçeve `icon-from`dan darsa bu hesap sıfıra iner, ikonun yeri yazıya kalır. */
+.tg-image__icon {
+  flex: none;
+  block-size: clamp(0px, (100cqi - var(--tg-image-icon-from)) * 99, var(--tg-size-icon-sm) + var(--tg-image-gap));
+  overflow: hidden;
+}
+
+@media (forced-colors: active) {
+  .tg-image:where([data-state='empty']) {
+    outline: var(--tg-line-width-control) solid CanvasText;
+    outline-offset: calc(-1 * var(--tg-line-width-control));
+  }
+}
