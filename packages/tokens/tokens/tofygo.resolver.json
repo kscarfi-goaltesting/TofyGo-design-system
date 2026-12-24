@@ -45,7 +45,16 @@
       "description": "Bileşen değerleri. Her dosyayı yalnızca o bileşen okur",
       "sources": [
         {
+          "$ref": "./component/alert.json"
+        },
+        {
           "$ref": "./component/answer-option.json"
+        },
+        {
+          "$ref": "./component/badge.json"
+        },
+        {
+          "$ref": "./component/banner.json"
         },
         {
           "$ref": "./component/button.json"
@@ -54,19 +63,58 @@
           "$ref": "./component/card.json"
         },
         {
+          "$ref": "./component/chip.json"
+        },
+        {
+          "$ref": "./component/choice.json"
+        },
+        {
+          "$ref": "./component/divider.json"
+        },
+        {
           "$ref": "./component/feedback-bar.json"
+        },
+        {
+          "$ref": "./component/field-action.json"
         },
         {
           "$ref": "./component/field.json"
         },
         {
+          "$ref": "./component/image.json"
+        },
+        {
+          "$ref": "./component/indicator.json"
+        },
+        {
+          "$ref": "./component/link.json"
+        },
+        {
+          "$ref": "./component/list-item.json"
+        },
+        {
+          "$ref": "./component/notice.json"
+        },
+        {
+          "$ref": "./component/overlay.json"
+        },
+        {
+          "$ref": "./component/popover.json"
+        },
+        {
           "$ref": "./component/progress.json"
+        },
+        {
+          "$ref": "./component/segmented-control.json"
         },
         {
           "$ref": "./component/spinner.json"
         },
         {
           "$ref": "./component/surface.json"
+        },
+        {
+          "$ref": "./component/textarea.json"
         },
         {
           "$ref": "./component/tofy-stage.json"

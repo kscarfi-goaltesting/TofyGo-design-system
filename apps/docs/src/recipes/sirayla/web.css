@@ -1,0 +1,22 @@
+.toes {
+  display: flex;
+  gap: var(--tg-space-xs);
+}
+
+.toe {
+  inline-size: var(--tg-size-icon-md);
+  aspect-ratio: 3 / 4;
+  border-radius: 50%;
+  background-color: var(--tg-fill-progress-full);
+  animation: toe-land var(--tg-motion-place) both;
+
+  /* Her parmak bir öncekinden biraz sonra basar. */
+  animation-delay: calc(var(--toe) * var(--tg-delay-toe));
+}
+
+@keyframes toe-land {
+  from {
+    opacity: 0;
+    transform: translateY(calc(var(--tg-offset-enter) * -1)) scale(var(--tg-scale-lifted));
+  }
+}

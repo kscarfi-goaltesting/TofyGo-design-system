@@ -1,0 +1,68 @@
+/*
+ * Alanın içindeki küçük buton. Boyunu, köşesini ve yerini kutunun `--_height`, `--_radius` ve `--_padding` değerinden alır.
+ * `--_line` kutunun kenarı ile iç payın toplamıdır; köşe bu kadar küçülünce iki köşe eşmerkezli kalır.
+ */
+.tg-field-action {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  inline-size: calc(var(--_height) - var(--_line) * 2);
+  block-size: calc(var(--_height) - var(--_line) * 2);
+  margin: 0;
+  padding: 0;
+  border: 0 solid transparent;
+  border-radius: calc(var(--_radius) - var(--_line));
+  background-color: var(--_ground);
+  color: var(--_ink);
+  --_line: calc(var(--tg-line-width-control) + var(--tg-field-action-inset-md));
+  --_ground: transparent;
+  --_pressed: var(--tg-field-action-quiet-pressed);
+  --_ink: var(--tg-field-action-quiet-icon);
+}
+
+.tg-field-action:where([data-size='xs']) {
+  --_line: calc(var(--tg-line-width-control) + var(--tg-field-action-inset-xs));
+}
+
+.tg-field-action:where([data-size='sm']) {
+  --_line: calc(var(--tg-line-width-control) + var(--tg-field-action-inset-sm));
+}
+
+.tg-field-action:where([data-size='lg']) {
+  --_line: calc(var(--tg-line-width-control) + var(--tg-field-action-inset-lg));
+}
+
+/* Kutunun yan boşluğu yazı içindir; buton kenara daha yakın durur. */
+.tg-field-action:where([data-at='start']) {
+  margin-inline-start: calc(var(--_line) - var(--_padding));
+}
+
+.tg-field-action:where([data-at='end']) {
+  margin-inline-end: calc(var(--_line) - var(--_padding));
+}
+
+.tg-field-action:where([data-look='step']) {
+  --_ground: var(--tg-field-action-step-fill);
+  --_pressed: var(--tg-field-action-step-pressed);
+  --_ink: var(--tg-field-action-step-icon);
+}
+
+.tg-field-action:where([data-disabled]) {
+  --_ink: var(--tg-field-action-disabled-icon);
+}
+
+.tg-field-action:where([data-look='step'][data-disabled]) {
+  --_ground: var(--tg-field-action-disabled-fill);
+}
+
+@media (forced-colors: active) {
+  .tg-field-action:where([data-look='step']) {
+    border-width: var(--tg-line-width-control);
+    border-color: ButtonText;
+  }
+
+  .tg-field-action:where([data-disabled]) {
+    border-color: GrayText;
+    color: GrayText;
+  }
+}

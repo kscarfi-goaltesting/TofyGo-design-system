@@ -131,18 +131,18 @@ const fitEase = (xs: number[], us: number[], limit: number): Ease | null => {
  * nokta eğri boyunca kayarsa çizim değişmez. Bu yüzden sapma eğriye dik yönde tam, eğri boyunca `slide` ağırlığıyla sayılır.
  */
 export interface Metric {
-  /** Kare başına, eğri üstünde örnek noktalar: x, y, x, y … */
+  /** Örnek başına, eğri üstünde noktalar: x, y, x, y … */
   points: Float64Array[];
-  /** Kare başına, her örneğin birim normali ve boyuna ağırlığı: nx, ny, w … */
+  /** Örnek başına, her noktanın birim normali ve boyuna ağırlığı: nx, ny, w … */
   axes: Float64Array[];
-  /** Kare başına, en hızlı noktanın bir karede aldığı yol. */
+  /** Örnek başına, en hızlı noktanın bir karede aldığı yol. */
   speed: number[];
 }
 
 const SLIDE = 0.3;
 const SAMPLES = [0.25, 0.5, 0.75, 1];
 
-export const pathMetric = (paths: number[][], open: boolean): Metric => {
+export const pathMetric = (times: readonly number[], paths: number[][], open: boolean): Metric => {
   const segments = (paths[0]!.length - 2) / 6;
   const points: Float64Array[] = [];
   const axes: Float64Array[] = [];
@@ -201,11 +201,13 @@ export const pathMetric = (paths: number[][], open: boolean): Metric => {
     axes.push(ax);
   }
   const speed = points.map((_, i) => {
-    const a = points[Math.max(0, i - 1)]!;
-    const b = points[Math.min(points.length - 1, i + 1)]!;
+    const before = Math.max(0, i - 1);
+    const after = Math.min(points.length - 1, i + 1);
+    const a = points[before]!;
+    const b = points[after]!;
     let max = 0;
     for (let j = 0; j < a.length; j += 2) max = Math.max(max, Math.hypot(b[j]! - a[j]!, b[j + 1]! - a[j + 1]!));
-    return max / (i > 0 && i < points.length - 1 ? 2 : 1);
+    return after > before ? max / (times[after]! - times[before]!) : 0;
   });
   return { points, axes, speed };
 };
@@ -216,27 +218,32 @@ export const pathMetric = (paths: number[][], open: boolean): Metric => {
  */
 const HASTE = 0.15;
 const HASTE_LIMIT = 0.65;
+/** Uymayan kaç örnekten sonra aramadan vazgeçilir. Bir eğri birkaç örnekte uymayıp sonra yeniden uyabilir. */
+const PATIENCE = 6;
+
+const SEARCH_SAMPLES = 40;
+/** Eğrinin iki örnek arasında düz çizgiden en çok sapması, piksel; ve bakılan yerler. */
+const STRAY = 0.5;
+const BETWEEN = [0.15, 0.5, 0.85];
 
 export interface FitOptions {
-  /** İlk değerin karesi. */
-  start?: number;
   /** Anahtar konması zorunlu kareler: tekrar eden bir tur her seferinde aynı anahtarlarla yazılsın diye. */
   breaks?: readonly number[];
   metric?: Metric;
 }
 
 /**
- * Kare kare değerleri en az anahtara indirir. İki anahtar arasında bütün sayılar aynı eğriyle ilerler (Lottie'nin kuralı).
- * Hiçbir karede sapma `tolerance` ile hız payının toplamını aşmaz.
+ * Örnekleri en az anahtara indirir. İki anahtar arasında bütün sayılar aynı eğriyle ilerler (Lottie'nin kuralı).
+ * Hiçbir örnekte sapma `tolerance` ile hız payının toplamını aşmaz. `times` örneklerin karesidir, eşit aralıklı olmayabilir.
  */
-export const fitTrack = (values: number[][], tolerance: number, { start = 0, breaks = [], metric }: FitOptions = {}): Track => {
+export const fitTrack = (times: readonly number[], values: number[][], tolerance: number, { breaks = [], metric }: FitOptions = {}): Track => {
   const n = values.length - 1;
   const points = metric?.points ?? values.map((v) => Float64Array.from(v));
   const axes = metric?.axes;
   const size = points[0]!.length;
   const allowed = values.map((_, k) => tolerance + (metric ? Math.min(HASTE_LIMIT, metric.speed[k]! * HASTE) : 0));
 
-  /** k karesinin, a karesine göre ağırlıklı farkını `out` içine yazar. */
+  /** k örneğinin, a örneğine göre ağırlıklı farkını `out` içine yazar. */
   const difference = (k: number, a: Float64Array, b: Float64Array, out: Float64Array): void => {
     if (!axes) {
       for (let j = 0; j < size; j++) out[j] = b[j]! - a[j]!;
@@ -253,7 +260,7 @@ export const fitTrack = (values: number[][], tolerance: number, { start = 0, bre
     }
   };
 
-  // Bütün kareler ortadaki bir değere yeterince yakınsa parça durağandır.
+  // Bütün örnekler ortadaki bir değere yeterince yakınsa parça durağandır.
   const low = values[0]!.slice();
   const high = values[0]!.slice();
   for (const v of values)
@@ -261,7 +268,7 @@ export const fitTrack = (values: number[][], tolerance: number, { start = 0, bre
       if (v[j]! < low[j]!) low[j] = v[j]!;
       if (v[j]! > high[j]!) high[j] = v[j]!;
     }
-  if (low.every((v, j) => high[j]! - v <= tolerance)) return [{ t: start, v: low.map((v, j) => (v + high[j]!) / 2) }];
+  if (low.every((v, j) => high[j]! - v <= tolerance)) return [{ t: times[0]!, v: low.map((v, j) => (v + high[j]!) / 2) }];
 
   const c = new Float64Array(size);
   const d = new Float64Array(size);
@@ -272,6 +279,8 @@ export const fitTrack = (values: number[][], tolerance: number, { start = 0, bre
     const us: number[] = [];
     let linear = true;
     let limit = Infinity;
+    const from = times[a]!;
+    const span = times[b]! - from;
     for (let k = a + 1; k < b; k++) {
       difference(k, A, points[k]!, c);
       difference(k, A, B, d);
@@ -285,7 +294,7 @@ export const fitTrack = (values: number[][], tolerance: number, { start = 0, bre
         if (m > maxD) maxD = m;
       }
       const u = own > 1e-9 ? dot / own : 0;
-      const x = (k - a) / (b - a);
+      const x = (times[k]! - from) / span;
       for (let j = 0; j < size; j++) {
         if (Math.abs(c[j]! - u * d[j]!) > allowed[k]!) return null;
         if (linear && Math.abs(c[j]! - x * d[j]!) > allowed[k]!) linear = false;
@@ -296,13 +305,28 @@ export const fitTrack = (values: number[][], tolerance: number, { start = 0, bre
     }
     if (linear) return 'linear';
     if (limit === Infinity) return null;
-    const fitted = fitEase(xs, us, limit);
+    // Uzun parçada eğri seyrek örnekle aranır; bulunan eğri aşağıda bütün örneklerde sınanır.
+    const stride = Math.ceil(xs.length / SEARCH_SAMPLES);
+    const thin = (all: number[]): number[] => (stride > 1 ? all.filter((_, k) => k % stride === 0) : all);
+    const fitted = fitEase(thin(xs), thin(us), limit);
     if (!fitted) return null;
-    for (let k = a + 1; k < b; k++) {
+    let before = 0;
+    let width = 0;
+    for (let k = a + 1; k <= b; k++) {
+      const at = (times[k]! - from) / span;
+      const u = k < b ? ease(fitted, at) : 1;
       difference(k, A, points[k]!, c);
       difference(k, A, B, d);
-      const u = ease(fitted, (k - a) / (b - a));
-      for (let j = 0; j < size; j++) if (Math.abs(c[j]! - u * d[j]!) > allowed[k]!) return null;
+      let maxD = 0;
+      for (let j = 0; j < size; j++) {
+        if (Math.abs(c[j]! - u * d[j]!) > allowed[k]! && k < b) return null;
+        maxD = Math.max(maxD, Math.abs(d[j]!));
+      }
+      width = Math.max(width, maxD);
+      // İki örneğin arasında eğri savrulmasın: gerçek hareket orada düz çizgiye yarım pikselden yakındır.
+      const last = (times[k - 1]! - from) / span;
+      for (const part of BETWEEN) if (Math.abs(ease(fitted, last + (at - last) * part) - (before + (u - before) * part)) * width > allowed[k]! + STRAY) return null;
+      before = u;
     }
     return fitted;
   };
@@ -313,8 +337,8 @@ export const fitTrack = (values: number[][], tolerance: number, { start = 0, bre
     let to = a + 1;
     let how: Ease | 'linear' = 'linear';
     let misses = 0;
-    const end = Math.min(n, ...breaks.map((t) => t - start).filter((t) => t > a));
-    for (let b = a + 2; b <= end && misses < 4; b++) {
+    const end = Math.min(n, ...breaks.map((t) => times.indexOf(t)).filter((at) => at > a));
+    for (let b = a + 2; b <= end && misses < PATIENCE; b++) {
       const fit = segment(a, b);
       if (fit) {
         to = b;
@@ -322,9 +346,9 @@ export const fitTrack = (values: number[][], tolerance: number, { start = 0, bre
         misses = 0;
       } else misses++;
     }
-    keys.push({ t: a + start, v: values[a]!, ...(how === 'linear' ? {} : { ease: how }) });
+    keys.push({ t: times[a]!, v: values[a]!, ...(how === 'linear' ? {} : { ease: how }) });
     a = to;
   }
-  keys.push({ t: n + start, v: values[n]! });
+  keys.push({ t: times[n]!, v: values[n]! });
   return keys;
 };

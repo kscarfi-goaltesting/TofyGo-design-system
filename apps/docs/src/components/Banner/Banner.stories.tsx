@@ -1,0 +1,94 @@
+import { useState } from 'react';
+import { WifiOffIcon } from '@tofygo/icons';
+import { Banner, Button, Card, Heading, Stack, Text } from '@tofygo/ui';
+import type { Meta, StoryObj } from '../../story.ts';
+
+const meta = {
+  id: 'banner',
+  title: 'Bileşenler/Açılır katman/Banner',
+  component: Banner,
+  parameters: { bleed: true },
+  args: { title: 'No internet right now', description: 'Lessons on this phone still work.', icon: WifiOffIcon },
+} satisfies Meta<typeof Banner>;
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Default: Story = {};
+export const Closable: Story = { args: { onClose: () => {} } };
+export const WithAction: Story = {
+  args: {
+    onClose: () => {},
+    action: (
+      <Button variant="quiet" size="sm">
+        Try again
+      </Button>
+    ),
+  },
+};
+/** Yalnızca yetişkin ekranında. */
+export const Critical: Story = {
+  args: { tone: 'critical', icon: undefined, title: 'This account closes on 1 March', description: 'Download the reports before that day.' },
+  parameters: { audience: 'adult' },
+};
+
+/** Sayfanın üstünde: kapanınca altındaki sayfa yukarı gelir. */
+export const OnPage: Story = {
+  render: function Render(args) {
+    const [shown, setShown] = useState(true);
+    return (
+      <Stack gap="none">
+        {shown && <Banner {...args} onClose={() => setShown(false)} />}
+        <Stack padding="md">
+          <Heading level={2}>Choose a city</Heading>
+          <Card onPress={() => {}}>
+            <Stack gap="xs">
+              <Heading level={3}>Istanbul</Heading>
+              <Text>Four short tasks</Text>
+            </Stack>
+          </Card>
+          <Card onPress={() => {}}>
+            <Stack gap="xs">
+              <Heading level={3}>Kyoto</Heading>
+              <Text>Four short tasks</Text>
+            </Stack>
+          </Card>
+          <Button variant="secondary" onPress={() => setShown(true)}>
+            Show the banner
+          </Button>
+        </Stack>
+      </Stack>
+    );
+  },
+};
+
+/** Bütün tonlar, eylem, kapatma ve uzun metin. */
+export const Overview: Story = {
+  render: () => (
+    <Stack gap="lg">
+      <Banner icon={WifiOffIcon} title="No internet right now" description="Lessons on this phone still work." onClose={() => {}} />
+      <Banner tone="correct" title="You are back online" onClose={() => {}} />
+      <Banner
+        tone="not-yet"
+        title="A new version is ready"
+        description="It takes about one minute."
+        action={
+          <Button variant="quiet" size="sm">
+            Update
+          </Button>
+        }
+        onClose={() => {}}
+      />
+      <Banner tone="critical" title="This account closes on 1 March" description="Download the reports before that day." />
+      <Banner
+        title="We will be working on the site on Sunday between 02:00 and 04:00"
+        description="Reports and class lists will not open during that time. Lessons on phones and tablets keep working as usual."
+        action={
+          <Button variant="quiet" size="sm">
+            See the times
+          </Button>
+        }
+        onClose={() => {}}
+      />
+    </Stack>
+  ),
+};

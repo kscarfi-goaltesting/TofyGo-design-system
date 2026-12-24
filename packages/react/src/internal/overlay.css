@@ -1,0 +1,270 @@
+/*
+ * Açılan her katmanın ortak kabı. Kök kutu görünmeyen bir tutucudur: yerini React Aria verir, modları o taşır.
+ * Görünen iki parça vardır: perde ve panel. Biçim `data-form` ile gelir:
+ *   anchored  öğesinin yanında     sheet  alttan gelir     window  ortada, dar pencerede alta yaslanır
+ */
+.tg-overlay {
+  z-index: var(--tg-layer-overlay);
+  outline: none;
+  --_width: 100%;
+  /* token-dışı: oran. Alttan gelen panelin üstünde sayfadan bir şerit kalır. */
+  --_tallest: 0.9;
+  --_padding: var(--tg-overlay-padding);
+  --_enter: var(--tg-motion-open);
+  --_x: 0px;
+  --_y: calc(-1 * var(--tg-offset-enter));
+
+  /* Koyu temada panelin zemini nötr dolguyla aynı tondadır. Katmanın içinde her nötr ton bir basamak açılır ki basış ve seçim görünsün. */
+  --tg-fill-neutral-default: var(--tg-fill-secondary-default);
+  --tg-fill-neutral-pressed: var(--tg-fill-secondary-pressed);
+  --tg-surface-selected: var(--tg-fill-secondary-default);
+}
+
+/* Dokunuş perdeden geçer: dışarıya dokunulduğunu React Aria anlar. */
+.tg-overlay__scrim {
+  position: fixed;
+  inset: 0;
+  background-color: var(--tg-overlay-scrim);
+  pointer-events: none;
+}
+
+.tg-overlay__panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  container: tg / inline-size;
+  inline-size: var(--_width);
+  max-inline-size: 100%;
+  max-block-size: inherit;
+  border: var(--tg-line-width-control) solid var(--tg-overlay-border);
+  border-radius: var(--tg-overlay-radius);
+  background-color: var(--tg-overlay-fill);
+  color: var(--tg-text-default);
+  overflow: clip;
+  transition: transform var(--tg-motion-open);
+}
+
+.tg-overlay__panel:where([data-dragging]) {
+  transition: none;
+}
+
+.tg-overlay__dialog {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 0;
+  outline: none;
+}
+
+/* Kapatma butonunun boşluğu dokunma alanıdır: ikonu yazıyla aynı hizada dursun diye kutusu kenara taşar. */
+.tg-overlay__head {
+  display: grid;
+  flex: none;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 var(--tg-space-xs);
+  padding: var(--_padding) var(--_padding) 0;
+}
+
+.tg-overlay__close {
+  margin: calc((var(--tg-size-icon-sm) - var(--tg-size-touch)) / 2);
+  margin-inline-start: 0;
+}
+
+.tg-overlay__body {
+  display: flex;
+  flex: 0 1 auto;
+  flex-direction: column;
+  gap: var(--tg-overlay-gap);
+  min-block-size: 0;
+  padding: var(--_padding);
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+}
+
+.tg-overlay__body:where([data-titled]) {
+  padding-block-start: var(--tg-overlay-gap);
+}
+
+.tg-overlay__actions {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: var(--tg-overlay-gap);
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 var(--_padding) var(--_padding);
+  border-block-start: var(--tg-line-width-divider) solid transparent;
+}
+
+.tg-overlay__actions:where([data-scrolls]) {
+  padding-block-start: var(--tg-overlay-gap);
+  border-block-start-color: var(--tg-border-divider);
+}
+
+/* Perdeli pencerenin kökü ekranı kaplar ve içindeki panelin kabıdır. */
+.tg-overlay:where([data-modal]) {
+  position: fixed;
+  inset: 0;
+  container: tg / inline-size;
+}
+
+/*
+ * Alta yaslanan panel: Sheet, dar pencerede Dialog ve menüler. Ekranın kenarına yapışır, altında ve yanlarında çizgi görünmez.
+ * `--visual-viewport-height` React Aria'dan gelir: ekran klavyesi açılınca panel onun üstüne çıkar.
+ */
+.tg-overlay:where([data-form='sheet'], [data-form='window']) .tg-overlay__panel {
+  position: fixed;
+  inset-inline: 0;
+  inset-block-end: calc(100% - var(--visual-viewport-height, 100%));
+  inline-size: 100%;
+  max-inline-size: var(--tg-size-content-default);
+  max-block-size: calc(var(--visual-viewport-height, 100%) * var(--_tallest));
+  margin-inline: auto;
+  padding-block-end: env(safe-area-inset-bottom);
+  border-width: var(--tg-line-width-control) 0 0;
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+  --_y: 100%;
+}
+
+.tg-overlay:where([data-form='sheet']) .tg-overlay__panel {
+  --_enter: var(--tg-motion-sheet);
+}
+
+@container (min-width: tg(breakpoint.md)) {
+  .tg-overlay:where([data-form='sheet']) .tg-overlay__panel {
+    border-inline-width: var(--tg-line-width-control);
+  }
+
+  .tg-overlay:where([data-form='window']) .tg-overlay__panel {
+    inset-block-start: 0;
+    inline-size: var(--_width);
+    max-inline-size: calc(100% - 2 * var(--tg-overlay-margin));
+    block-size: fit-content;
+    max-block-size: calc(var(--visual-viewport-height, 100%) - 2 * var(--tg-overlay-margin));
+    margin-block: auto;
+    padding-block-end: 0;
+    border-width: var(--tg-line-width-control);
+    border-radius: var(--tg-overlay-radius);
+    --_y: var(--tg-offset-enter);
+  }
+}
+
+/* Sürüklenen panelin tutamağı. Bütün başlık satırı tutulabilir. */
+.tg-overlay:where([data-form='sheet']) .tg-overlay__head {
+  padding-block-start: var(--tg-overlay-gap);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.tg-overlay__panel:where([data-dragging]) .tg-overlay__head {
+  cursor: grabbing;
+}
+
+.tg-overlay__handle {
+  grid-column: 1 / -1;
+  justify-self: center;
+  inline-size: var(--tg-overlay-handle-width);
+  block-size: var(--tg-overlay-handle-height);
+  margin-block-end: var(--tg-overlay-gap);
+  border-radius: var(--tg-radius-full);
+  background-color: var(--tg-overlay-handle);
+}
+
+/* Yön: panel bağlı olduğu öğenin tarafından gelir ve oraya döner. */
+.tg-overlay:where([data-form='anchored'][data-placement='top']) {
+  --_y: var(--tg-offset-enter);
+}
+
+.tg-overlay:where([data-form='anchored'][data-placement='left']) {
+  --_x: var(--tg-offset-enter);
+  --_y: 0px;
+}
+
+.tg-overlay:where([data-form='anchored'][data-placement='right']) {
+  --_x: calc(-1 * var(--tg-offset-enter));
+  --_y: 0px;
+}
+
+/* React Aria kökün hareketine bakıp bekler. Görünen hareket içerideki iki parçadadır; kök yalnızca süreyi tutar. */
+@keyframes tg-overlay-hold {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes tg-overlay-enter {
+  from {
+    transform: translate(var(--_x), var(--_y));
+  }
+}
+
+@keyframes tg-overlay-leave {
+  to {
+    transform: translate(var(--_x), var(--_y));
+  }
+}
+
+.tg-overlay:where([data-entering]) {
+  animation:
+    tg-overlay-hold var(--tg-motion-sheet),
+    tg-overlay-hold var(--tg-motion-fade);
+}
+
+.tg-overlay:where([data-entering]) .tg-overlay__scrim {
+  animation: tg-fade var(--tg-motion-fade) both;
+}
+
+.tg-overlay:where([data-entering]) .tg-overlay__panel {
+  animation:
+    tg-overlay-enter var(--_enter) both,
+    tg-fade var(--tg-motion-fade) both;
+}
+
+/* Kapanan katman dokunuşu almaz. Yol dolgusuzdur: azaltılmış harekette panel yerinde silinir. */
+.tg-overlay:where([data-exiting]) {
+  animation:
+    tg-overlay-hold var(--tg-motion-close),
+    tg-overlay-hold var(--tg-motion-fade);
+  pointer-events: none;
+}
+
+.tg-overlay:where([data-exiting]) .tg-overlay__scrim {
+  animation: tg-fade-out var(--tg-motion-fade) both;
+}
+
+.tg-overlay:where([data-exiting]) .tg-overlay__panel {
+  animation:
+    tg-overlay-leave var(--tg-motion-close),
+    tg-fade-out var(--tg-motion-fade) both;
+}
+
+/* React Aria'nın yalnızca ekran okuyucu için koyduğu kapatma düğmesi. Zaten kırpılmıştır, görünen bir hedef sayılmasın. */
+.tg-overlay > div:has(> button[tabindex='-1']),
+.tg-overlay__panel > div:has(> button[tabindex='-1']) {
+  opacity: var(--tg-opacity-hidden);
+}
+
+/* Bulunduğu yere çizilen katman: belge ve görsel test. */
+.tg-overlay:where([data-preview]) {
+  position: relative;
+  inset: auto;
+  z-index: auto;
+  inline-size: 100%;
+}
+
+.tg-overlay:where([data-preview]) .tg-overlay__panel {
+  position: relative;
+  inset: auto;
+  max-block-size: none;
+}
+
+@media (forced-colors: active) {
+  .tg-overlay__panel {
+    border-color: CanvasText;
+  }
+
+  .tg-overlay__handle {
+    background-color: CanvasText;
+  }
+}

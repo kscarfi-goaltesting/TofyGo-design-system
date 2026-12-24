@@ -1,4 +1,4 @@
-import { CX, GROUND, frame as rigFrame, sampler } from '../rig/anim.mjs';
+import { C, CX, GROUND, PAW, frame as rigFrame, sampler } from '../rig/anim.mjs';
 import { CLIPS } from '../rig/clips.mjs';
 import { tam } from '../rig/ekler.mjs';
 import type { RigClip, RigItem } from '../rig/types.d.mts';
@@ -58,10 +58,30 @@ export const stage = (clip: RigClip): { k: number; matrix: Matrix } => {
 };
 
 /** Bir anın iskelet çizimi, sahne koordinatında. */
+/**
+ * Geçerken yerde bıraktığı izler. Yer, boy ve an markanın tuval çizimindendir (kaynak/src/rig/karo.mjs).
+ * Markanın Lottie dosyasında bu izler yoktu; hareketin adı "İz bırakıp geçme" olduğu için burada çizilir.
+ */
+const footprints = (clip: RigClip, ms: number): RigItem[] =>
+  clip.id !== 'gecis'
+    ? []
+    : [0, 1, 2, 3, 4, 5]
+        .map((step) => ({ step, at: 48 + step * 400 }))
+        .filter(({ at }) => ms >= at)
+        .flatMap(({ step, at }) =>
+          PAW.map((part, i) => ({
+            key: `adim${step}-${i}`,
+            fill: C.mor,
+            d: mapPath(part, (x, y) => [-1870 + (at * 4600) / clip.dur - y * 128, GROUND + (step % 2 ? 70 : 150) + x * 64]),
+          })),
+        );
+
 export const rigAt = (clip: RigClip, ms: number): RigItem[] => {
   const { k, matrix } = stage(clip);
   const seen = new Map<number[], Path>();
-  return tam(clip, ms, rigFrame(clip, ms)).map((item) => {
+  const prints = footprints(clip, ms);
+  const tofy = tam(clip, ms, rigFrame(clip, ms)).map((item) => (item.clip === undefined ? item : { ...item, clip: item.clip + prints.length }));
+  return [...prints, ...tofy].map((item) => {
     let d = seen.get(item.d);
     if (!d) seen.set(item.d, (d = transform(item.d, matrix)));
     return { ...item, d, ...(item.w === undefined ? {} : { w: item.w * k }) };
@@ -71,7 +91,7 @@ export const rigAt = (clip: RigClip, ms: number): RigItem[] => {
 const names: [RegExp, string][] = [
   [/^sinir|^([0-9]|1[01])$/, 'outline'], [/^kulak/, 'ears'], [/^govde/, 'body'], [/^kolL/, 'arm-left'], [/^kolR/, 'arm-right'],
   [/^bas/, 'head'], [/^goz[AK]0/, 'eye-left'], [/^goz[AK]1/, 'eye-right'], [/^(kas|yuz)/, 'face'], [/^agiz/, 'mouth'],
-  [/^patiL/, 'palm-left'], [/^patiR/, 'palm-right'], [/^iz/, 'print'], [/^damla/, 'drop'], [/^ses/, 'sound'], [/^isin/, 'ray'],
+  [/^patiL/, 'palm-left'], [/^patiR/, 'palm-right'], [/^(iz|adim)/, 'print'], [/^damla/, 'drop'], [/^ses/, 'sound'], [/^isin/, 'ray'],
   [/^kart/, 'card'], [/^uc/, 'paw-tips'], [/^1[23]$/, 'arm-far'], [/^1[456]$/, 'leg-far'], [/^(1[78]|2[234])$/, 'leg-near'],
   [/^19$/, 'tail'], [/^2[015]$/, 'body'], [/^2[678]$/, 'arm-near'], [/^(29|3\d)$/, 'head'],
 ];
@@ -119,11 +139,69 @@ const rigidFit = (from: Point[], to: Point[], grows: boolean): { angle: number; 
   return { angle, scale, at: ([x, y]) => [b[0] + (x - a[0]) * c - (y - a[1]) * s, b[1] + (x - a[0]) * s + (y - a[1]) * c] };
 };
 
+/**
+ * Eğrilerin uyduğu anlar, kare cinsinden: her yarım kare, iskeletin kendi anahtar anları, bir parçanın belirip kaybolduğu anlar.
+ * Oynatıcı karenin tam başında çizmek zorunda değildir (120 Hz ekran, kare fazı); vuruş iki karenin arasına düşse de yerinde kalır.
+ */
+const moments = (clip: RigClip, fps: number, frames: number): number[] => {
+  const ms = (frame: number): number => (frame * 1000) / fps;
+  const half = Array.from({ length: frames * 2 + 1 }, (_, i) => i / 2);
+  const parts = (frame: number): string =>
+    rigAt(clip, ms(frame))
+      .map((item) => `${item.key}:${item.d.length}`)
+      .join();
+  const switches: number[] = [];
+  let state = parts(0);
+  for (const frame of half.slice(1, -1)) {
+    const now = parts(frame);
+    // Aynı yarım karede birden çok parça değişebilir; her birinin anı ayrı aranır.
+    for (let from = frame - 0.5; state !== now; ) {
+      let high = frame;
+      while (high - from > 0.0005) {
+        const middle = (from + high) / 2;
+        if (parts(middle) === state) from = middle;
+        else high = middle;
+      }
+      const at = Number(high.toFixed(3));
+      const change = parts(at) === state ? at + 0.001 : at;
+      // Kaybolan parça son anına kadar hareket eder: değişimin hemen öncesi de örnektir.
+      switches.push(change, change - 0.01);
+      state = parts(high);
+      from = high;
+    }
+  }
+  const turns = Object.values(clip.k)
+    .flatMap((keys) => (Array.isArray(keys) && Array.isArray(keys[0]) ? (keys as [number][]).map(([at]) => at) : []))
+    .concat((clip.blink ?? []).flatMap((at) => [at - 70, at, at + 50, at + 190]))
+    .map((at) => Number(((at * fps) / 1000).toFixed(3)));
+  const exact: number[] = [];
+  for (const at of switches) if (exact.every((other) => Math.abs(other - at) > 0.004)) exact.push(at);
+  const apart = (at: number): boolean => exact.every((other) => Math.abs(other - at) > 0.04);
+  for (const at of turns) if (at > 0.04 && at < frames - 0.04 && apart(at)) exact.push(at);
+  let grid = [...half.filter((at) => at === 0 || at === frames || apart(at)), ...exact].sort((a, b) => a - b);
+  // Vuruş gibi hızlı anlarda örnekler sıklaşır: iki örneğin ortası düz çizgiden yarım piksel sapıyorsa orası da örnektir.
+  const paths = (frame: number): Map<string, Path> => new Map(rigAt(clip, ms(frame)).map((item) => [item.key, item.d]));
+  for (let round = 0; round < 2; round++)
+    grid = grid.flatMap((at, i) => {
+      const next = grid[i + 1];
+      if (next === undefined || next - at < 0.1) return [at];
+      const middle = Number(((at + next) / 2).toFixed(3));
+      const [a, m, b] = [paths(at), paths(middle), paths(next)];
+      const bent = [...m].some(([key, d]) => {
+        const from = a.get(key);
+        const to = b.get(key);
+        return from?.length === d.length && to?.length === d.length && d.some((v, j) => Math.abs(v - (from[j]! + to[j]!) / 2) > 0.5);
+      });
+      return bent ? [at, middle] : [at];
+    });
+  return grid;
+};
+
+/** Bir parçanın kesintisiz göründüğü aralık. `from` ve `last` örnek sırasıdır, kare değil. */
 interface Span {
   key: string;
   source: string;
   from: number;
-  /** Son göründüğü kare. */
   last: number;
   items: RigItem[];
   paths: Path[];
@@ -137,11 +215,13 @@ const spread = (values: number[][]): number => {
   return max;
 };
 
-export const buildTofy = (name: string, title: string, file: string): Motion => {
+export const buildTofy = (name: string, file: string): Motion => {
   const clip = clipOf(file);
   const { fps, frames } = timing(clip.dur);
   const { k, matrix } = stage(clip);
-  const times = Array.from({ length: frames + 1 }, (_, i) => (clip.loop && i === frames ? 0 : Math.min(clip.dur, (i * 1000) / fps)));
+  const grid = moments(clip, fps, frames);
+  const final = grid.length - 1;
+  const times = grid.map((frame, i) => (clip.loop && i === final ? 0 : Math.min(clip.dur, (frame * 1000) / fps)));
   const list = times.map((ms) => rigAt(clip, ms));
   const pose = sampler(clip);
   const poses = times.map((ms) => pose(ms));
@@ -149,20 +229,25 @@ export const buildTofy = (name: string, title: string, file: string): Motion => 
   // Yürüyerek geçişte 800 ms'lik adım turu üç kez tekrar eder. Her tur aynı karede anahtar alırsa dosyada da aynen tekrar eder.
   const turn = clip.id === 'gecis' ? Math.round(0.8 * fps) : 0;
   const breaks = turn ? Array.from({ length: Math.ceil(frames / turn) - 1 }, (_, i) => (i + 1) * turn) : [];
-  const fitFrames = (values: number[][], tolerance: number, start = 0): Track => fitTrack(values, tolerance, { start, breaks });
-  const fitPaths = (paths: Path[], open: boolean, start: number): Track =>
-    fitTrack(paths, FRAME_TOLERANCE, { start, breaks, metric: pathMetric(paths, open) });
+  const fitFrames = (values: number[][], tolerance: number, start = 0): Track => fitTrack(grid.slice(start, start + values.length), values, tolerance, { breaks });
+  const fitPaths = (paths: Path[], open: boolean, start: number): Track => {
+    const at = grid.slice(start, start + paths.length);
+    return fitTrack(at, paths, FRAME_TOLERANCE, { breaks, metric: pathMetric(at, paths, open) });
+  };
 
-  // 1. Çizim sırası: bütün karelerde geçen parçalar, alttan üste.
-  const order: string[] = [];
-  for (const items of list) {
+  // 1. Çizim sırası: bütün anlarda geçen parçalar, alttan üste. Hareketin ortasında öne geçen parça ikinci bir yer alır.
+  const order: { key: string }[] = [];
+  const placed = list.map((items) => {
+    const row = new Map<{ key: string }, RigItem>();
     let at = 0;
     for (const item of items) {
-      const found = order.indexOf(item.key);
-      if (found < 0) order.splice(at++, 0, item.key);
-      else at = found + 1;
+      let found = order.findIndex((place, i) => i >= at && place.key === item.key);
+      if (found < 0) order.splice((found = at), 0, { key: item.key });
+      row.set(order[found]!, item);
+      at = found + 1;
     }
-  }
+    return row;
+  });
 
   // 2. Her parçanın göründüğü aralıklar. Avuç kapalıyken ayanın kâğıt payı kolun payının altında kalır, yazılmaz.
   const spans: Span[] = [];
@@ -170,11 +255,12 @@ export const buildTofy = (name: string, title: string, file: string): Motion => 
     !sideView &&
     !clip.id.startsWith('mola') &&
     ((key === 'sinir12' && !list[i]!.some((e) => e.key === 'patiL0')) || (key === 'sinir13' && !list[i]!.some((e) => e.key === 'patiR0')));
-  for (const key of order) {
+  for (const place of order) {
+    const { key } = place;
     let open: Span | null = null;
-    for (let i = 0; i <= frames; i++) {
+    for (let i = 0; i <= final; i++) {
       const items = list[i]!;
-      const item = hiddenPalm(key, i) ? undefined : items.find((e) => e.key === key);
+      const item = hiddenPalm(key, i) ? undefined : placed[i]!.get(place);
       if (!item || (open && open.items[0]!.d.length !== item.d.length)) open = null;
       if (!item) continue;
       if (!open) {
@@ -246,7 +332,7 @@ export const buildTofy = (name: string, title: string, file: string): Motion => 
     });
     const add = (jointName: string, parent: string | undefined, grows: boolean): void => {
       const local = dots.map((pts, i) => {
-        const m = invert(jointMatrix({ joints }, parent, i));
+        const m = invert(jointMatrix({ joints }, parent, grid[i]!));
         return pts.map(([x, y]): Point => [m[0] * x + m[2] * y + m[4], m[1] * x + m[3] * y + m[5]]);
       });
       const base = local[0]!;
@@ -295,7 +381,7 @@ export const buildTofy = (name: string, title: string, file: string): Motion => 
   const inverse = (parent: string | undefined, i: number): Matrix => {
     if (!parent) return identity;
     let row = inverses.get(parent);
-    if (!row) inverses.set(parent, (row = times.map((_, f) => invert(jointMatrix({ joints }, parent, f)))));
+    if (!row) inverses.set(parent, (row = grid.map((frame) => invert(jointMatrix({ joints }, parent, frame)))));
     return row[i]!;
   };
   const stiff = (parent: string): boolean => {
@@ -377,13 +463,14 @@ export const buildTofy = (name: string, title: string, file: string): Motion => 
   for (const span of spans) {
     const { parent, path } = fit(span);
     const item = span.items[0]!;
-    const to = span.last === frames ? frames : span.last + 1;
+    const from = grid[span.from]!;
+    const to = span.last === final ? frames : grid[span.last + 1]!;
     const shape = { path, ...(item.open ? { open: true } : {}) };
     const paint: Omit<Group, 'shapes'> = item.fill
       ? { fill: item.fill }
       : { stroke: item.stroke!, width: fitFrames(span.items.map((e) => [e.w!]), 0.12, span.from) };
     const top = layers[layers.length - 1];
-    if (top && !span.clip && !top.clip && top.parent === parent && top.from === span.from && top.to === to) {
+    if (top && !span.clip && !top.clip && top.parent === parent && top.from === from && top.to === to) {
       const group = top.groups[top.groups.length - 1]!;
       const same = group.fill === paint.fill && group.stroke === paint.stroke && JSON.stringify(group.width) === JSON.stringify(paint.width);
       // Aynı boyayı paylaşan çizgiler tek yolda toplanır. Dolgular ayrı kalır: üst üste binen dolgular birbirini delmesin.
@@ -394,7 +481,7 @@ export const buildTofy = (name: string, title: string, file: string): Motion => 
     layers.push({
       name: nameOf(span.key),
       ...(parent ? { parent } : {}),
-      from: span.from,
+      from,
       to,
       groups: [{ ...paint, shapes: [shape] }],
       ...(span.clip ? { clip: { path: fitPaths(local(span.clip.paths, span.from, parent), false, span.from) } } : {}),
@@ -404,17 +491,13 @@ export const buildTofy = (name: string, title: string, file: string): Motion => 
   const used = new Set(layers.flatMap((l) => chain(l.parent)));
   return {
     name,
-    title,
+    width: STAGE,
+    height: STAGE,
     fps,
     frames,
     loop: clip.loop === 1,
-    still: (stillTimes[file]! / 1000) * fps,
+    still: Math.round((stillTimes[file]! / 1000) * fps),
     joints: joints.filter((j) => used.has(j.name)),
     layers,
   };
-};
-
-export const pathInStage = (clip: RigClip, d: number[]): Path => {
-  const { matrix } = stage(clip);
-  return mapPath(d, (x, y) => [matrix[0] * x + matrix[4], matrix[3] * y + matrix[5]]);
 };

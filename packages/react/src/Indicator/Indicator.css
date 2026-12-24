@@ -1,0 +1,72 @@
+.tg-indicator {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  vertical-align: middle;
+  --_size: var(--tg-indicator-size-md);
+  --_count: var(--tg-indicator-count-md);
+  --_gap: 0px;
+}
+
+.tg-indicator:where([data-size='sm']) {
+  --_size: var(--tg-indicator-size-sm);
+  --_count: var(--tg-indicator-count-sm);
+}
+
+/*
+ * Noktanın merkezi üstten ve yandan yüksekliğin %13'ü kadar içeridedir: damga çerçevesinin ve yuvarlağın köşesi oradan geçer.
+ * Kutunun köşesine konsaydı yuvarlak parçanın dışında havada kalırdı.
+ */
+.tg-indicator__corner {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 0;
+  block-size: 26%;
+  aspect-ratio: 1;
+  pointer-events: none;
+  --_gap: var(--tg-indicator-gap);
+}
+
+.tg-indicator__dot {
+  box-sizing: content-box;
+  flex: none;
+  inline-size: var(--_size);
+  block-size: var(--_size);
+  border: var(--_gap) solid var(--tg-indicator-paper);
+  border-radius: var(--tg-indicator-radius);
+  background-color: var(--tg-indicator-fill);
+  visibility: hidden;
+}
+
+.tg-indicator:where([data-visible]) .tg-indicator__dot {
+  visibility: visible;
+}
+
+.tg-indicator__dot:where([data-count]) {
+  display: grid;
+  place-items: center;
+  inline-size: auto;
+  min-inline-size: calc(var(--_count) - 2 * var(--tg-indicator-padding));
+  block-size: auto;
+  min-block-size: var(--_count);
+  padding-inline: var(--tg-indicator-padding);
+  color: var(--tg-indicator-text);
+  font: var(--tg-indicator-type);
+  white-space: nowrap;
+}
+
+@media (forced-colors: active) {
+  .tg-indicator__dot {
+    border-color: Canvas;
+    background-color: CanvasText;
+    color: Canvas;
+    forced-color-adjust: none;
+  }
+}

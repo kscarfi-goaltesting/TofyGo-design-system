@@ -39,7 +39,8 @@ export interface Layer {
 }
 export interface Motion {
   name: string;
-  title: string;
+  width: number;
+  height: number;
   fps: number;
   frames: number;
   loop: boolean;
@@ -48,6 +49,8 @@ export interface Motion {
   joints: Joint[];
   /** Alttan üste. */
   layers: Layer[];
+  /** Adı olan bölümler: yalnızca o bölüm oynatılabilir. */
+  markers?: { name: string; from: number; frames: number }[];
 }
 
 export interface Drawn {
@@ -59,6 +62,8 @@ export interface Drawn {
   width?: number;
   clip?: Path;
   opacity: number;
+  /** Yarı saydam ve çok parçalı katmanın sırası: parçaları birbirinin içinden görünmesin diye birlikte saydamlaşır. */
+  veil?: number;
 }
 
 export const transformAt = (t: Transform, frame: number): Matrix =>
@@ -81,13 +86,14 @@ export const jointMatrix = (motion: Pick<Motion, 'joints'>, name: string | undef
 export const drawAt = (motion: Motion, frame: number): Drawn[] => {
   const out: Drawn[] = [];
   const last = frame >= motion.frames;
-  for (const layer of motion.layers) {
+  for (const [index, layer] of motion.layers.entries()) {
     if (frame < layer.from || (frame >= layer.to && !(last && layer.to >= motion.frames))) continue;
     const parent = jointMatrix(motion, layer.parent, frame);
     const matrix = layer.transform ? multiply(parent, transformAt(layer.transform, frame)) : parent;
     const opacity = layer.opacity ? valueAt(layer.opacity, frame)[0]! / 100 : 1;
     if (opacity <= 0) continue;
     const clip = layer.clip && transform(valueAt(layer.clip.path, frame), matrix);
+    const veil = opacity < 1 && layer.groups.flatMap((g) => g.shapes).length > 1 ? { veil: index } : {};
     for (const group of layer.groups)
       for (const shape of group.shapes)
         out.push({
@@ -98,6 +104,7 @@ export const drawAt = (motion: Motion, frame: number): Drawn[] => {
           ...(group.stroke ? { stroke: group.stroke, width: valueAt(group.width!, frame)[0]! } : {}),
           ...(clip ? { clip } : {}),
           opacity,
+          ...veil,
         });
   }
   return out;

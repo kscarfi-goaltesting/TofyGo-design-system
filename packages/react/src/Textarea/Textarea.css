@@ -1,0 +1,53 @@
+/* Kutunun kendisi `internal/field.css` içindedir. */
+.tg-textarea__box {
+  --_type: var(--tg-textarea-type);
+  --_space: var(--tg-textarea-padding-block-md);
+}
+
+.tg-textarea__box:where([data-size='lg']) {
+  --_space: var(--tg-textarea-padding-block-lg);
+}
+
+/*
+ * Kutu yazıyla uzar. Yazının görünmeyen ikinci kopyası satırları sayar, giriş onun boyunu alır:
+ * ölçmek için JavaScript gerekmez, ilk çizimde de doğru boydadır.
+ */
+.tg-textarea__grow {
+  display: grid;
+  flex: 1 1 auto;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  min-inline-size: 0;
+  min-block-size: calc(var(--_rows) * 1lh + var(--_space) * 2);
+  max-block-size: calc(var(--_most) * 1lh + var(--_space) * 2);
+  overflow: hidden;
+}
+
+.tg-textarea__grow::after {
+  grid-area: 1 / 1;
+  padding-block: var(--_space);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  visibility: hidden;
+  content: attr(data-text) ' ';
+}
+
+.tg-textarea__control {
+  display: block;
+  grid-area: 1 / 1;
+  padding-block: var(--_space);
+  overflow: auto;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  resize: none;
+  field-sizing: content;
+}
+
+/* iPhone ve iPad çok satırlı girişin iki yanına kendiliğinden 3 px ekler. Geri alınmazsa yazı öbür alanlarla hizalanmaz. */
+@supports (-webkit-touch-callout: none) {
+  .tg-textarea__control {
+    /* token-dışı: tarayıcının eklediği boşluğun kendisi */
+    inline-size: calc(100% + 6px);
+    /* token-dışı: tarayıcının eklediği boşluğun kendisi */
+    margin-inline: -3px;
+  }
+}

@@ -1,0 +1,56 @@
+import { StyleSheet, Text, View } from 'react-native';
+import type { BadgeProps as CoreBadgeProps, BadgeTone, IconTone } from '@tofygo/core';
+import type { Tokens } from '@tofygo/tokens/native';
+import { Icon } from '../Icon/Icon.tsx';
+import { useTokens } from '../TofyProvider/context.ts';
+import { InkContext } from '../internal/ink.ts';
+import type { NativeProps } from '../internal/native-props.ts';
+
+export interface BadgeProps extends CoreBadgeProps, NativeProps {}
+
+/** Yumuşak zeminde ikon durumun rengini taşır; öbür tonlarda yazının rengindedir. */
+const iconTones: Partial<Record<BadgeTone, IconTone>> = { primary: 'primary', correct: 'correct', 'not-yet': 'not-yet', info: 'info' };
+
+/** Ters zemin resmin ve renkli yüzeyin üstü içindir; hep doludur. */
+function colorsOf(t: Tokens, tone: BadgeTone, subtle: boolean): { fill: string; text: string; border?: string } {
+  if (tone === 'inverse') return t.badge.strong.inverse;
+  const key = tone === 'not-yet' ? 'notYet' : tone;
+  return subtle ? t.badge.subtle[key] : t.badge.strong[key];
+}
+
+export function Badge({ children, tone = 'neutral', emphasis = 'subtle', icon, size = 'md', testID, style, ref }: BadgeProps) {
+  const t = useTokens();
+  const subtle = emphasis === 'subtle';
+  const { fill, text, border = fill } = colorsOf(t, tone, subtle);
+  const line = t.lineWidth.control;
+  return (
+    <View
+      ref={ref}
+      testID={testID}
+      style={[
+        styles.box,
+        {
+          gap: t.badge.gap,
+          minHeight: t.badge.height[size],
+          paddingStart: (icon ? t.badge.paddingIcon[size] : t.badge.padding[size]) - line,
+          paddingEnd: t.badge.padding[size] - line,
+          paddingVertical: t.badge.paddingBlock[size] - line,
+          borderWidth: line,
+          borderColor: border,
+          borderRadius: t.badge.radius,
+          backgroundColor: fill,
+        },
+        style,
+      ]}
+    >
+      <InkContext value={text}>{icon && <Icon icon={icon} tone={(subtle && iconTones[tone]) || 'inherit'} />}</InkContext>
+      <Text style={[t.badge.type[size], styles.label, { color: text }]}>{children}</Text>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  // Genişliği yazısı kadardır. Dizide daralmaz: kelime ortadan bölünmez, yanındaki başlık yer açar. Kabını yine de aşmaz.
+  box: { flexDirection: 'row', flexShrink: 0, alignItems: 'center', width: 'fit-content', maxWidth: '100%' },
+  label: { flexShrink: 1 },
+});

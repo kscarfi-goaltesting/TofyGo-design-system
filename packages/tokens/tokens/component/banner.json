@@ -1,0 +1,37 @@
+{
+  "$description": "Banner: ekranın üstünde kenardan kenara haber şeridi",
+  "banner": {
+    "padding": {
+      "$type": "dimension",
+      "block": {
+        "$value": "{space.sm}"
+      },
+      "narrow": {
+        "$value": "{space.md}",
+        "$description": "Yan boşluk, telefonda ekran kenarı kadar"
+      },
+      "wide": {
+        "$value": "{space.lg}",
+        "$description": "Yan boşluk, 840 px ve üstü kapta"
+      }
+    },
+    "max-width": {
+      "$type": "dimension",
+      "$value": "{size.content.wide}",
+      "$description": "Şerit kenardan kenaradır, içindeki satır sayfanın sütununu aşmaz"
+    },
+    "basis": {
+      "$type": "dimension",
+      "$value": {
+        "value": 280,
+        "unit": "px"
+      },
+      "$description": "Kap genişlik vermiyorsa istediği genişlik"
+    },
+    "fill": {
+      "$type": "color",
+      "$value": "{fill.neutral.default}",
+      "$description": "Her tonda aynı sakin zemin"
+    }
+  }
+}

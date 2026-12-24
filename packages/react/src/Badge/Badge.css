@@ -1,0 +1,135 @@
+/* Dizide daralmaz: kelime ortadan bölünmez, yanındaki başlık yer açar. Kabını yine de aşmaz. */
+.tg-badge {
+  display: inline-flex;
+  flex: none;
+  gap: var(--tg-badge-gap);
+  align-items: center;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  min-block-size: var(--_height);
+  padding-block: calc(var(--_padding-block) - var(--tg-line-width-control));
+  padding-inline: calc(var(--_padding-start) - var(--tg-line-width-control)) calc(var(--_padding) - var(--tg-line-width-control));
+  border: var(--tg-line-width-control) solid var(--_border);
+  border-radius: var(--tg-badge-radius);
+  background-color: var(--_fill);
+  color: var(--_text);
+  font: var(--_type);
+  vertical-align: middle;
+  --_height: var(--tg-badge-height-md);
+  --_padding: var(--tg-badge-padding-md);
+  --_padding-start: var(--_padding);
+  --_padding-icon: var(--tg-badge-padding-icon-md);
+  --_padding-block: var(--tg-badge-padding-block-md);
+  --_type: var(--tg-badge-type-md);
+  --_fill: var(--tg-badge-subtle-neutral-fill);
+  --_border: var(--tg-badge-subtle-neutral-border);
+  --_text: var(--tg-badge-subtle-neutral-text);
+}
+
+.tg-badge:where([data-size='sm']) {
+  --_height: var(--tg-badge-height-sm);
+  --_padding: var(--tg-badge-padding-sm);
+  --_padding-icon: var(--tg-badge-padding-icon-sm);
+  --_padding-block: var(--tg-badge-padding-block-sm);
+  --_type: var(--tg-badge-type-sm);
+}
+
+.tg-badge:where([data-icon]) {
+  --_padding-start: var(--_padding-icon);
+}
+
+.tg-badge__label {
+  min-inline-size: 0;
+  overflow-wrap: break-word;
+}
+
+.tg-badge:where([data-tone='primary']) {
+  --_fill: var(--tg-badge-subtle-primary-fill);
+  --_border: var(--tg-badge-subtle-primary-border);
+  --_text: var(--tg-badge-subtle-primary-text);
+}
+
+.tg-badge:where([data-tone='secondary']) {
+  --_fill: var(--tg-badge-subtle-secondary-fill);
+  --_border: var(--tg-badge-subtle-secondary-border);
+  --_text: var(--tg-badge-subtle-secondary-text);
+}
+
+.tg-badge:where([data-tone='correct']) {
+  --_fill: var(--tg-badge-subtle-correct-fill);
+  --_border: var(--tg-badge-subtle-correct-border);
+  --_text: var(--tg-badge-subtle-correct-text);
+}
+
+.tg-badge:where([data-tone='not-yet']) {
+  --_fill: var(--tg-badge-subtle-not-yet-fill);
+  --_border: var(--tg-badge-subtle-not-yet-border);
+  --_text: var(--tg-badge-subtle-not-yet-text);
+}
+
+.tg-badge:where([data-tone='info']) {
+  --_fill: var(--tg-badge-subtle-info-fill);
+  --_border: var(--tg-badge-subtle-info-border);
+  --_text: var(--tg-badge-subtle-info-text);
+}
+
+.tg-badge:where([data-tone='accent']) {
+  --_fill: var(--tg-badge-subtle-accent-fill);
+  --_border: var(--tg-badge-subtle-accent-border);
+  --_text: var(--tg-badge-subtle-accent-text);
+}
+
+.tg-badge:where([data-tone='critical']) {
+  --_fill: var(--tg-badge-subtle-critical-fill);
+  --_border: var(--tg-badge-subtle-critical-border);
+  --_text: var(--tg-badge-subtle-critical-text);
+}
+
+/* Dolu zeminde kenar saydamdır; yüksek kontrast modunda tarayıcı onu görünür yapar. */
+.tg-badge:where([data-emphasis='strong']) {
+  --_border: transparent;
+  --_fill: var(--tg-badge-strong-neutral-fill);
+  --_text: var(--tg-badge-strong-neutral-text);
+}
+
+.tg-badge:where([data-emphasis='strong'][data-tone='primary']) {
+  --_fill: var(--tg-badge-strong-primary-fill);
+  --_text: var(--tg-badge-strong-primary-text);
+}
+
+.tg-badge:where([data-emphasis='strong'][data-tone='secondary']) {
+  --_fill: var(--tg-badge-strong-secondary-fill);
+  --_text: var(--tg-badge-strong-secondary-text);
+}
+
+.tg-badge:where([data-emphasis='strong'][data-tone='correct']) {
+  --_fill: var(--tg-badge-strong-correct-fill);
+  --_text: var(--tg-badge-strong-correct-text);
+}
+
+.tg-badge:where([data-emphasis='strong'][data-tone='not-yet']) {
+  --_fill: var(--tg-badge-strong-not-yet-fill);
+  --_text: var(--tg-badge-strong-not-yet-text);
+}
+
+.tg-badge:where([data-emphasis='strong'][data-tone='info']) {
+  --_fill: var(--tg-badge-strong-info-fill);
+  --_text: var(--tg-badge-strong-info-text);
+}
+
+.tg-badge:where([data-emphasis='strong'][data-tone='accent']) {
+  --_fill: var(--tg-badge-strong-accent-fill);
+  --_text: var(--tg-badge-strong-accent-text);
+}
+
+.tg-badge:where([data-emphasis='strong'][data-tone='critical']) {
+  --_fill: var(--tg-badge-strong-critical-fill);
+  --_text: var(--tg-badge-strong-critical-text);
+}
+
+/* Ters zemin resmin ve renkli yüzeyin üstü içindir; hep doludur. */
+.tg-badge:where([data-tone='inverse']) {
+  --_border: transparent;
+  --_fill: var(--tg-badge-strong-inverse-fill);
+  --_text: var(--tg-badge-strong-inverse-text);
+}

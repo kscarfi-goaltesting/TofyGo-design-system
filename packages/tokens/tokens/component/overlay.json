@@ -1,0 +1,60 @@
+{
+  "$description": "Açılan bütün katmanların ortak kabı: Popover, Dialog, Sheet, DropdownMenu, ContextMenu ve form alanlarının listeleri",
+  "overlay": {
+    "padding": {
+      "$type": "dimension",
+      "$value": "{space.md}"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Başlık, içerik ve butonlar arası"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.card}"
+    },
+    "margin": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Pencere ekranın kenarına bundan çok yaklaşmaz"
+    },
+    "edge": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$description": "Butonuna bağlı panel ile ekranın kenarı arası. Web'de React Aria'nın varsayılanı budur"
+    },
+    "handle-width": {
+      "$type": "dimension",
+      "$value": {
+        "value": 48,
+        "unit": "px"
+      },
+      "$description": "Alttan gelen panelin tutamağı"
+    },
+    "handle-height": {
+      "$type": "dimension",
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      }
+    },
+    "$type": "color",
+    "fill": {
+      "$value": "{surface.overlay}"
+    },
+    "border": {
+      "$value": "{border.overlay}",
+      "$description": "Gölge yok: panel sayfadan kenarıyla ayrılır"
+    },
+    "scrim": {
+      "$value": "{scrim}"
+    },
+    "handle": {
+      "$value": "{border.overlay}"
+    }
+  }
+}

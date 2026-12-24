@@ -1,0 +1,162 @@
+.tg-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--tg-list-item-row-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Süs çizgisi iki satırın tam ortasındadır, satırların yerini değiştirmez. */
+.tg-list:where([data-divided]) > :where(li + li)::before {
+  position: absolute;
+  inset-block-start: calc((var(--tg-list-item-row-gap) + var(--tg-line-width-divider)) / -2);
+  inset-inline: 0;
+  block-size: var(--tg-line-width-divider);
+  border-radius: var(--tg-radius-full);
+  background-color: var(--tg-list-item-border-divider);
+  content: '';
+}
+
+.tg-list-item {
+  position: relative;
+  min-inline-size: 0;
+  color: var(--tg-list-item-text-title);
+  --_height: var(--tg-list-item-height-default);
+  --_inset: var(--tg-list-item-inset);
+  --_padding-block: var(--tg-list-item-padding-block-default);
+  --_gap: var(--tg-list-item-gap-default);
+  --_tile: var(--tg-list-item-tile-default);
+  --_tile-fill: var(--tg-list-item-fill-tile);
+  --_title: var(--tg-list-item-title-default);
+  --_description: var(--tg-list-item-description-default);
+}
+
+.tg-list-item:where([data-size='sm']) {
+  --_height: var(--tg-list-item-height-sm);
+  --_padding-block: var(--tg-list-item-padding-block-sm);
+  --_gap: var(--tg-list-item-gap-sm);
+  --_tile: var(--tg-list-item-tile-sm);
+  --_tile-fill: transparent;
+  --_title: var(--tg-list-item-title-sm);
+  --_description: var(--tg-list-item-description-sm);
+}
+
+.tg-list-item:where([data-size='md']) {
+  --_height: var(--tg-list-item-height-md);
+  --_padding-block: var(--tg-list-item-padding-block-md);
+  --_gap: var(--tg-list-item-gap-md);
+  --_tile: var(--tg-list-item-tile-md);
+  --_title: var(--tg-list-item-title-md);
+  --_description: var(--tg-list-item-description-md);
+}
+
+.tg-list-item:where([data-size='lg']) {
+  --_height: var(--tg-list-item-height-lg);
+  --_padding-block: var(--tg-list-item-padding-block-lg);
+  --_gap: var(--tg-list-item-gap-lg);
+  --_tile: var(--tg-list-item-tile-lg);
+  --_title: var(--tg-list-item-title-lg);
+  --_description: var(--tg-list-item-description-lg);
+}
+
+.tg-list-item:where([data-described]) {
+  --_inset: var(--_padding-block);
+}
+
+/* Yazı kabın öbür içeriğiyle hizalıdır; basılı ve seçili zemin iki yana taşar. Satır yerinden oynamaz, yalnızca tonu değişir. */
+.tg-list-item__row {
+  display: flex;
+  gap: var(--_gap);
+  align-items: center;
+  inline-size: calc(100% + 2 * var(--tg-list-item-bleed));
+  min-block-size: var(--_height);
+  margin: 0;
+  margin-inline: calc(-1 * var(--tg-list-item-bleed));
+  padding: var(--_inset) var(--tg-list-item-bleed);
+  border: 0;
+  border-radius: var(--_radius);
+  background: none;
+  color: inherit;
+  text-align: start;
+  text-decoration: none;
+  transform: none;
+  --_radius: var(--tg-list-item-radius);
+  --_pressed: var(--tg-list-item-fill-pressed);
+  --_state-fill: var(--tg-list-item-fill-selected);
+  --_state-border: var(--tg-list-item-border-selected);
+  --_state-line: var(--tg-line-width-selected);
+}
+
+.tg-list-item__leading {
+  display: grid;
+  flex: none;
+  place-items: center;
+  min-inline-size: var(--_tile);
+}
+
+/* İkonun altındaki yastık. */
+.tg-list-item__leading:where([data-tile]) {
+  block-size: var(--_tile);
+  border-radius: var(--tg-list-item-tile-radius);
+  background-color: var(--_tile-fill);
+}
+
+/* Sondaki bilgi yazıyla aynı satıra sığmazsa altına iner; ok satırın sonunda kalır. */
+.tg-list-item__body {
+  display: flex;
+  flex: 1 1 0%;
+  flex-wrap: wrap;
+  gap: var(--tg-list-item-wrap-gap) var(--_gap);
+  align-items: center;
+  min-inline-size: 0;
+}
+
+.tg-list-item__text {
+  display: grid;
+  flex: 1 1 var(--tg-list-item-text-basis);
+  min-inline-size: 0;
+  overflow-wrap: break-word;
+}
+
+.tg-list-item__title {
+  min-inline-size: 0;
+  font: var(--_title);
+}
+
+.tg-list-item__description {
+  min-inline-size: 0;
+  color: var(--tg-list-item-text-description);
+  font: var(--_description);
+}
+
+.tg-list-item__trailing {
+  min-inline-size: 0;
+  color: var(--tg-list-item-text-description);
+  font: var(--tg-list-item-trailing);
+  overflow-wrap: break-word;
+}
+
+/* Ucu yazıların ve süs çizgisinin sağ kenarıyla hizalıdır. */
+.tg-list-item__arrow {
+  display: grid;
+  flex: none;
+  margin-inline-end: calc(-1 * var(--tg-list-item-arrow-pull));
+}
+
+/* Kapalı satırın zemini değişmez: renkli zemin onu listenin en dikkat çeken satırı yapardı. Ok kaybolur, yazı ve ikon solar. */
+.tg-list-item:where([data-disabled]) {
+  color: var(--tg-list-item-text-disabled);
+  --tg-text-soft: currentcolor;
+  --tg-icon-default: currentcolor;
+  --tg-icon-soft: currentcolor;
+  --tg-icon-primary: currentcolor;
+  --tg-icon-ink: currentcolor;
+  --tg-list-item-text-description: currentcolor;
+}
+
+@media (forced-colors: active) {
+  .tg-list-item:where([data-disabled]) {
+    color: GrayText;
+  }
+}

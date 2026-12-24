@@ -4,7 +4,16 @@ import type { PawMotion } from './types.ts';
 
 export { pawMotions, tofyMotions } from './motions.ts';
 export { sounds } from './sounds.ts';
-export type { PawMotion, PawMotionInfo, SoundInfo, SoundKind, TofyMotionInfo } from './types.ts';
+export type {
+  MotionManifest,
+  MotionManifestEntry,
+  MotionSize,
+  PawMotion,
+  PawMotionInfo,
+  SoundInfo,
+  SoundKind,
+  TofyMotionInfo,
+} from './types.ts';
 
 /** Hareketin Lottie verisi. Her hareket ayrı parçadır; istenmeden hiçbiri inmez. */
 export const loadTofyMotion = (name: TofyMotion): Promise<object> => tofyLoaders[name]().then((m) => m.default);
