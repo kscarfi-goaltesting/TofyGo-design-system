@@ -29,6 +29,7 @@ export default {
     { topic: 'Sınır', text: '`maxLength` verilince kalan harf sayısı altta yazar.' },
     { topic: 'Sonuç', text: '`status` ile "correct" ya da "not-yet" gösterilir. Kutu kıpırdamaz, yazı silinmez.' },
     { topic: 'Kapalı ve salt okunur', text: 'Salt okunur yazı seçilip kopyalanır. Kapalı alan seçilmez.' },
+    { topic: 'Uyarı zamanı', text: '`onBlur` alandan çıkınca çalışır. Uyarıyı orada göster; yazarken çıkan uyarı kişiyi böler.' },
   ],
   motion: { moments: [] },
   writing: {

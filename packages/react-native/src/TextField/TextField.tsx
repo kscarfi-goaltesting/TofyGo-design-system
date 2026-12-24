@@ -21,7 +21,7 @@ const kinds: Record<TextFieldKind, TextInputProps> = {
   url: { inputMode: 'url', autoCapitalize: 'none', autoCorrect: false },
 };
 
-export function TextField({ value, defaultValue = '', onChange, onSubmit, placeholder, kind = 'text', autoComplete, maxLength, icon, suffix, lang, size = 'md', disabled: off, readOnly, testID, style, ref, ...field }: TextFieldProps) {
+export function TextField({ value, defaultValue = '', onChange, onBlur, onSubmit, placeholder, kind = 'text', autoComplete, maxLength, icon, suffix, lang, size = 'md', disabled: off, readOnly, testID, style, ref, ...field }: TextFieldProps) {
   const disabled = useDisabled(off);
   const messages = useMessages(TextFieldTexts);
   const { audience } = useTofy();
@@ -45,7 +45,10 @@ export function TextField({ value, defaultValue = '', onChange, onSubmit, placeh
           onSubmitEditing={() => onSubmit?.(text)}
           enterKeyHint={onSubmit && 'done'}
           onFocus={() => setFocused(true)}
-          onBlur={() => setFocused(false)}
+          onBlur={() => {
+            setFocused(false);
+            onBlur?.(text);
+          }}
           placeholder={placeholder}
           placeholderTextColor={t.field.placeholder}
           selectionColor={t.border.focus}

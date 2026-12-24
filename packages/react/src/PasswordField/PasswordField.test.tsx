@@ -50,4 +50,13 @@ describe('PasswordField', () => {
     expect(container.querySelectorAll('.tg-password-field__rule[data-met]')).toHaveLength(2);
     await expectNoAxeProblems(container);
   });
+
+  it('alandan çıkınca yazılanla haber verir', async () => {
+    const onBlur = vi.fn();
+    const { getByLabelText } = await render(<PasswordField label="Password" onBlur={onBlur} />, adult);
+    await userEvent.fill(getByLabelText('Password', { exact: true }), 'sea');
+    expect(onBlur).not.toHaveBeenCalled();
+    await userEvent.keyboard('{Tab}');
+    expect(onBlur).toHaveBeenCalledExactlyOnceWith('sea');
+  });
 });

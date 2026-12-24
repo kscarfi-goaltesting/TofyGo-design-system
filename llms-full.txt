@@ -3703,6 +3703,7 @@ Related: Textarea, PasswordField, SearchField, Fieldset
 | value | `string` |  | Yazılan. Verilirse siz yönetirsiniz. |
 | defaultValue | `string` | `''` | İlk yazı. |
 | onChange | `(value: string) => void` |  | Her harfte yeni yazıyla çalışır. |
+| onBlur | `(value: string) => void` |  | Alandan çıkınca, yazılanla çalışır. Uyarı yazarken değil burada gösterilir. |
 | onSubmit | `(value: string) => void` |  | Klavyede Enter'a ya da "Bitti"ye basılınca. |
 | placeholder | `string` |  | Örnek değer. Etiketin ya da kuralın yerine geçmez. |
 | kind | `'text' \| 'email' \| 'phone' \| 'url'` | `'text'` | Doğru klavyeyi açar. |
@@ -3738,6 +3739,7 @@ Also takes: testID, className, id, ref.
 - Sınır: `maxLength` verilince kalan harf sayısı altta yazar.
 - Sonuç: `status` ile "correct" ya da "not-yet" gösterilir. Kutu kıpırdamaz, yazı silinmez.
 - Kapalı ve salt okunur: Salt okunur yazı seçilip kopyalanır. Kapalı alan seçilmez.
+- Uyarı zamanı: `onBlur` alandan çıkınca çalışır. Uyarıyı orada göster; yazarken çıkan uyarı kişiyi böler.
 
 ### Writing
 
@@ -3844,6 +3846,7 @@ Related: TextField, SpellRow, AnswerGroup
 | value | `string` |  | Yazılan. Verilirse siz yönetirsiniz. |
 | defaultValue | `string` | `''` | İlk yazı. |
 | onChange | `(value: string) => void` |  | Her harfte yeni yazıyla çalışır. |
+| onBlur | `(value: string) => void` |  | Alandan çıkınca, yazılanla çalışır. Uyarı yazarken değil burada gösterilir. |
 | placeholder | `string` |  | Boş alandaki örnek. Etiketin yerine geçmez. |
 | minRows | `number` | `3` | Boşken görünen satır sayısı. |
 | maxRows | `number` | `8` | Bundan sonrası alanın içinde kayar. |
@@ -3877,6 +3880,7 @@ Also takes: testID, className, id, ref.
 - Sınır dolunca: Yeni harf eklenmez. "The field is full." yazar ve ekran okuyucu bunu söyler.
 - Enter: Yeni satır açar, formu göndermez. Göndermek için ayrı bir buton gerekir.
 - Kapalıyken: Yazı okunur kalır ama değiştirilemez. Kopyalanması gerekiyorsa `readOnly` ver.
+- Uyarı zamanı: `onBlur` alandan çıkınca çalışır. Uyarıyı orada göster; yazarken çıkan uyarı kişiyi böler.
 
 ### Writing
 
@@ -5915,6 +5919,7 @@ Related: TextField, PinInput, Fieldset
 | value | `string` |  | Şimdiki değer. Verilirse siz yönetirsiniz. |
 | defaultValue | `string` | `''` | İlk değer. Sonrasını bileşen kendisi yönetir. |
 | onChange | `(value: string) => void` |  | Her harfte yeni yazıyla çalışır. |
+| onBlur | `(value: string) => void` |  | Alandan çıkınca, yazılanla çalışır. Uyarı yazarken değil burada gösterilir. |
 | onSubmit | `(value: string) => void` |  | Enter’a basılınca çalışır. |
 | purpose | `'current' \| 'new'` | `'current'` | Girişte `current`, yeni şifrede `new`: şifre yöneticisi doğru öneriyi yapar. |
 | rules | `readonly { id: string; label: string; met: boolean }[]` |  | Yeni şifrenin kuralları. Yazdıkça işaretlenir. |
@@ -5943,6 +5948,7 @@ Also takes: testID, className, id, ref.
 - Yapıştırma: Engellenmez. Şifre yöneticisi doldurur ve yenisini önerir.
 - Göster: Alan açılınca yazı düz yazıya döner. Ekran okuyucu bunu bir cümleyle söyler.
 - Kurallar: Doğruluğunu uygulama hesaplar ve `met` ile verir. Bileşen şifreyi hiçbir yere göndermez.
+- Uyarı zamanı: `onBlur` alandan çıkınca çalışır. Uyarıyı orada göster; yazarken çıkan uyarı kişiyi böler.
 
 ### Writing
 

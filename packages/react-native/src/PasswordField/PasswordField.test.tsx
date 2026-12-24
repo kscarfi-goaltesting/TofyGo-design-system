@@ -29,4 +29,13 @@ describe('PasswordField', () => {
     await fireEvent(input, 'submitEditing');
     expect(onSubmit).toHaveBeenCalledWith('sea-train');
   });
+
+  it('alandan çıkınca yazılanla haber verir', async () => {
+    const onBlur = jest.fn();
+    const { getByLabelText } = await render(<PasswordField label="Password" onBlur={onBlur} />);
+    await fireEvent.changeText(getByLabelText('Password'), 'name');
+    expect(onBlur).not.toHaveBeenCalled();
+    await fireEvent(getByLabelText('Password'), 'blur');
+    expect(onBlur.mock.calls).toEqual([['name']]);
+  });
 });

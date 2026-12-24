@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { NumberInputTexts, useLocale, useMessages, useNumberInput, type NumberInputProps as CoreNumberInputProps } from '@tofygo/core';
 import { MinusIcon, PlusIcon } from '@tofygo/icons';
+import { useAfterPress } from '../internal/after-press.ts';
 import { useDisabled } from '../internal/disabled.ts';
 import { FieldAction } from '../internal/field-action.tsx';
 import { FieldBox, FieldShell, useField } from '../internal/field.tsx';
@@ -13,6 +14,7 @@ export function NumberInput({ value, defaultValue, onChange, min, max, step, uni
   const { locale } = useLocale();
   const disabled = useDisabled(off);
   const number = useNumberInput({ value, defaultValue, onChange, min, max, step, locale });
+  const afterPress = useAfterPress();
   const [corrected, setCorrected] = useState(false);
   const [said, setSaid] = useState(0);
   const written = (part: number) => part.toLocaleString(locale);
@@ -67,7 +69,7 @@ export function NumberInput({ value, defaultValue, onChange, min, max, step, uni
                 setSaid(0);
                 number.write(event.target.value);
               }}
-              onBlur={() => number.commit() && setCorrected(true)}
+              onBlur={() => number.commit() && afterPress(() => setCorrected(true))}
               onKeyDown={(event) => {
                 if (event.nativeEvent.isComposing) return;
                 if (event.key === 'Enter') setCorrected(number.commit());
