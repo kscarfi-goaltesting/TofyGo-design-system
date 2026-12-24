@@ -3,6 +3,7 @@ import { PinInputTexts, useMessages, usePinInput, type PinInputProps as CorePinI
 import { useTofy } from '../TofyProvider/context.ts';
 import { useDisabled } from '../internal/disabled.ts';
 import { FieldShell, useField } from '../internal/field.tsx';
+import { useFormField } from '../internal/form-field.ts';
 import type { WebFieldProps, WebProps } from '../internal/web-props.ts';
 
 export interface PinInputProps extends CorePinInputProps, WebProps<HTMLInputElement>, WebFieldProps {}
@@ -28,7 +29,7 @@ export function PinInput({ length = 4, value, defaultValue, onChange, onComplete
       <span className="tg-pin-input" style={{ '--_count': length } as CSSProperties} data-size={size} data-status={field.status} data-disabled={disabled || undefined} data-readonly={readOnly || undefined}>
         <input
           {...aria}
-          ref={ref}
+          ref={useFormField(pin.reset, [ref])}
           id={ids.control}
           className="tg-pin-input__control"
           type={secret ? 'password' : 'text'}

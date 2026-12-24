@@ -24,7 +24,7 @@ export default {
   behavior: [
     { topic: 'Yapıştırma', text: '"12-34 56" yapıştırılınca altı rakam yerine oturur.' },
     { topic: 'Harfler', text: '`kind="letters"` harfleri büyütür. Türkçe ı ve İ de I sayılır.' },
-    { topic: 'İmleç', text: 'Yazı hep sona eklenir, silme hep sondan başlar.' },
+    { topic: 'İmleç', text: 'Hangi kutuya dokunulursa dokunulsun yazı sona eklenir. Silme de sondan başlar.' },
     { topic: 'Dar ekran', text: 'Kutular birlikte daralır, alt satıra inmez.' },
     { topic: 'Mesajla gelen kod', text: 'Telefon onu yalnızca yetişkin ekranında önerir.' },
     { topic: 'Uzun metin', text: 'Yoktur: uzunluğu `length` belirler, fazlası yazılmaz. Etiket ve mesaj alt satıra iner.' },

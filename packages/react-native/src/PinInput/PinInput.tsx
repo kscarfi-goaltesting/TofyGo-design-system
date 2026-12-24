@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { StyleSheet, Text, TextInput, View, type TextInputInstance } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { PinInputTexts, useMessages, usePinInput, type PinInputProps as CorePinInputProps } from '@tofygo/core';
@@ -22,6 +23,9 @@ export function PinInput({ length = 4, value, defaultValue, onChange, onComplete
   const disabled = useDisabled(off);
   const pin = usePinInput({ length, value, defaultValue, onChange, onComplete, kind });
   const input = useFieldInput({ ref, disabled, readOnly });
+  // Kutularda imleç yoktur: dokunulan yer neresi olursa olsun yazı sona eklenir. Seçilen aralık kalır, üstüne yeni kod yapıştırılır.
+  const end = pin.value.length;
+  const [range, setRange] = useState({ start: end, end });
   const [width, line] = [token.width[size], t.lineWidth.control];
   const border = disabled ? t.field.disabledBorder : field.status === 'correct' ? t.field.correctBorder : field.status === 'not-yet' ? t.field.notYetBorder : t.field.border;
   const cell = {
@@ -61,7 +65,12 @@ export function PinInput({ length = 4, value, defaultValue, onChange, onComplete
           autoCorrect={false}
           secureTextEntry={secret}
           value={pin.value}
-          onChangeText={pin.write}
+          onChangeText={(text) => {
+            setRange({ start: end, end });
+            pin.write(text);
+          }}
+          selection={range.start === range.end ? { start: end, end } : range}
+          onSelectionChange={({ nativeEvent }) => setRange(nativeEvent.selection)}
           caretHidden
           selectionColor="transparent"
           // `transparent` Android'de "renk verilmedi" demektir, yazı siyah çıkar.
