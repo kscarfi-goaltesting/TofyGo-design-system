@@ -425,7 +425,7 @@ function performance(): string {
   return page(
     front({ description: 'Ekran önce açılır, süs sonra gelir. Her dosyanın bir boy sınırı var.', icon: 'gauge-high', tone: 'mint', keywords: ['boyut', 'yükleme', 'hız'] }) + '\n# Performans',
     '## Bütçe',
-    'Her sayının bir sınırı var. Sınır aşılırsa yayın durur.',
+    `Çocuğun soru ekranı bütün koduyla ${kb(weights.totals.question!.kb)}. Her sayının bir sınırı var, aşılırsa yayın durur.`,
     `<figure><img src="../.gitbook/assets/sema/performans/butce.svg" alt="${drawings['performans/butce']!.alt}"></figure>`,
     table(['Ne', 'Ölçülen', 'Sınır', 'Not'], weightNames.map(([id, name, note]) => [name, kb(weights.totals[id]!.kb), kb(weights.totals[id]!.limit), note])),
     '## Ne zaman ne iner',
