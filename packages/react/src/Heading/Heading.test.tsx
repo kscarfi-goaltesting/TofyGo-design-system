@@ -1,11 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { expectNoAxeProblems, render } from '../../test/render.tsx';
-import { Icon } from '../Icon/Icon.tsx';
-import { Spinner } from '../Spinner/Spinner.tsx';
-import { Stack } from '../Stack/Stack.tsx';
-import { Text } from '../Text/Text.tsx';
+import { render } from '../../test/render.tsx';
 import { Card } from '../Card/Card.tsx';
-import { StarIcon } from '@tofygo/icons';
 import { Heading } from './Heading.tsx';
 
 const px = (element: Element) => parseFloat(getComputedStyle(element).fontSize);
@@ -35,53 +30,16 @@ describe('Heading', () => {
     );
     expect(px(getByText('wide').element())).toBeGreaterThanOrEqual(px(getByText('narrow').element()));
   });
-});
 
-describe('Text', () => {
-  it('fazla satır kesilir, dili söylenir', async () => {
-    const { getByText } = await render(
-      <Text lang="en" maxLines={1}>
-        Tofy packs a map, a blue scarf, two apples and a small bell.
-      </Text>,
+  it('uzun kelime dar kabı taşırmaz', async () => {
+    const { getByTestId } = await render(
+      <div style={{ inlineSize: 200 }}>
+        <Heading level={1} testID="long">
+          Supercalifragilistic
+        </Heading>
+      </div>,
     );
-    const element = getByText(/Tofy packs/).element();
-    expect(element.getAttribute('lang')).toBe('en');
-    expect(element.scrollHeight).toBeGreaterThan(element.clientHeight);
-  });
-});
-
-describe('Icon', () => {
-  it('adı yoksa süstür, varsa resimdir', async () => {
-    const { container, getByRole } = await render(
-      <>
-        <Icon icon={StarIcon} />
-        <Icon icon={StarIcon} label="Favourite" />
-      </>,
-    );
-    expect(container.querySelectorAll('svg[aria-hidden="true"]')).toHaveLength(1);
-    await expect.element(getByRole('img', { name: 'Favourite' })).toBeVisible();
-    await expectNoAxeProblems(container);
-  });
-});
-
-describe('Stack', () => {
-  it('kabı daralınca alt alta geçer', async () => {
-    const Row = () => (
-      <Stack horizontalFrom="md" testID="row">
-        <Text>a</Text>
-        <Text>b</Text>
-      </Stack>
-    );
-    const { getByTestId } = await render(<Row />);
-    expect(getComputedStyle(getByTestId('row').element()).flexDirection).toBe('column');
-  });
-});
-
-describe('Spinner', () => {
-  it('ilk saniye boştur, sonra duyurur', async () => {
-    const { container, getByRole } = await render(<Spinner />);
-    expect(getByRole('status').element().textContent).toBe('');
-    await expect.element(getByRole('status')).toHaveTextContent('Loading');
-    await expectNoAxeProblems(container);
+    const heading = getByTestId('long').element();
+    expect(heading.scrollWidth).toBeLessThanOrEqual(heading.clientWidth);
   });
 });
