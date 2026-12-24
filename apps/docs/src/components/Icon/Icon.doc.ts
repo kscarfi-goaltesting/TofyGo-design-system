@@ -19,7 +19,12 @@ export default {
     { topic: 'Boylar', text: '24, 32 ve 48 px. Daha küçüğü yoktur, ayrıntısı kaybolur.' },
     { topic: 'Renk', text: 'Rengi `tone` verir. `inherit` yanındaki yazının rengini alır.' },
     { topic: 'İndirme', text: 'Yalnızca içe aktardığın ikon pakete girer. Bir ikon en çok 1 KB tutar.' },
+    { topic: 'Yüksek karşıtlık', text: 'Sistem kendi renklerini kullanıyorsa ikon yanındaki yazının rengini alır.' },
     { topic: 'Koyu mod', text: 'Aynı adlı ton kendi koyu karşılığını alır, ikonda bir şey değişmez.' },
+    { topic: 'Dar kap', text: 'Boyu değişmez, kap daralsa da ezilmez. Yer kalmazsa yanındaki yazı alt satıra iner.' },
+    { topic: 'Uzun metin', text: 'Yazısı yoktur. `label` görünmez, yalnızca ekran okuyucu söyler.' },
+    { topic: 'Boş hâl', text: 'Yoktur: ikon her zaman verilir.' },
+    { topic: 'Hata hâli', text: 'Yoktur: ikon paketin içindedir, sonradan inmez.' },
   ],
   motion: {
     story: 'Playing',

@@ -1,6 +1,7 @@
 import { iconSizes } from '@tofygo/core';
 import { StarIcon } from '@tofygo/icons';
 import { describe, expect, it } from 'vitest';
+import { cdp } from 'vitest/browser';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { Icon } from './Icon.tsx';
 
@@ -49,5 +50,22 @@ describe('Icon', () => {
     expect(used.filter((name) => !known.has(name))).toEqual([]);
     const still = await render(<Icon icon={StarIcon} playing />, { motion: 'reduce' });
     expect(running(still.container)).toHaveLength(0);
+  });
+
+  it('sistemin yüksek karşıtlık renklerinde yanındaki yazının rengini alır', async () => {
+    const forced = (value: string) => cdp().send('Emulation.setEmulatedMedia', { features: [{ name: 'forced-colors', value }] });
+    await forced('active');
+    try {
+      const { container } = await render(
+        <button type="button">
+          Save <Icon icon={StarIcon} tone="correct" />
+          <Icon icon={StarIcon} tone="ink" />
+        </button>,
+      );
+      const color = getComputedStyle(container.querySelector('button')!).color;
+      expect([...container.querySelectorAll('svg')].map((icon) => getComputedStyle(icon).color)).toEqual([color, color]);
+    } finally {
+      await forced('none');
+    }
   });
 });
