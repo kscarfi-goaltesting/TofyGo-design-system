@@ -1,0 +1,134 @@
+{
+  "$description": "GameCard",
+  "game-card": {
+    "height": {
+      "md": {
+        "$type": "dimension",
+        "$value": {
+          "value": 192,
+          "unit": "px"
+        }
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": {
+          "value": 200,
+          "unit": "px"
+        }
+      }
+    },
+    "max-width": {
+      "md": {
+        "$type": "dimension",
+        "$value": {
+          "value": 320,
+          "unit": "px"
+        }
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "{size.content.default}"
+      }
+    },
+    "padding": {
+      "md": {
+        "$type": "dimension",
+        "$value": {
+          "value": 20,
+          "unit": "px"
+        }
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "{space.md}"
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.card}"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Çizim ile yazı arası"
+    },
+    "text-gap": {
+      "$type": "dimension",
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      },
+      "$description": "Oyunun adı ile açıklaması arası"
+    },
+    "art": {
+      "md": {
+        "$type": "dimension",
+        "$value": {
+          "value": 80,
+          "unit": "px"
+        }
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": {
+          "value": 96,
+          "unit": "px"
+        },
+        "$description": "Dar ekranda oyunun adı bölünmesin diye daha büyük değildir"
+      }
+    },
+    "title": {
+      "md": {
+        "$type": "typography",
+        "$value": "{type.card.narrow}"
+      },
+      "lg": {
+        "$type": "typography",
+        "$value": "{type.title.narrow}"
+      }
+    },
+    "description": {
+      "md": {
+        "$type": "typography",
+        "$value": "{type.helper}"
+      },
+      "lg": {
+        "$type": "typography",
+        "$value": "{type.body}"
+      }
+    },
+    "fill": {
+      "1": {
+        "$type": "color",
+        "$value": "{game.1}"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{game.2}"
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{game.3}"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{game.4}"
+      },
+      "waiting": {
+        "$type": "color",
+        "$value": "{surface.default}",
+        "$description": "Sırası gelmemiş oyun"
+      }
+    },
+    "paw": {
+      "$type": "color",
+      "$value": "{surface.canvas}",
+      "$description": "Dev iz. Yarı saydam durur: her renkte zeminin bir ton yanıdır"
+    },
+    "pressed": {
+      "$type": "color",
+      "$value": "{surface.canvas}",
+      "$description": "Yarı saydam gelir: basılı ton da izin tonudur"
+    }
+  }
+}

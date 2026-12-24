@@ -1,0 +1,52 @@
+import type { ComponentDoc } from '../../doc.ts';
+
+export default {
+  summary: 'Oyun seçme kartı: tek renkli büyük yüzey, köşeden taşan pati izi ve oyunun adı.',
+  when: ['Çocuk bugün oynayacağı oyunu seçerken.', 'Günün görevinde oyunlar sıralanırken.', 'Yakında açılacak oyun önceden gösterilecekse.'],
+  whenNot: [
+    { text: 'Tek bir ana iş varsa', use: 'Button' },
+    { text: 'Uzun bir ders listesi gösterilecekse', use: 'ListItem' },
+    { text: 'Kart bir kelimeyi gösterecekse', use: 'WordCard' },
+  ],
+  anatomy: {
+    story: 'Done',
+    parts: [
+      { name: 'Yüzey', selector: '.tg-game-card', text: 'Dört renk sırayla döner. Renk yalnızca süstür.' },
+      { name: 'İkon ya da çizim', selector: '.tg-game-card__art', text: 'Oyunun ikonu ya da bir kelime çizimi.' },
+      { name: 'Ad', selector: '.tg-game-card__title', text: 'Baloo ile yazılan oyun adı.' },
+      { name: 'Açıklama', selector: '.tg-game-card__description', text: 'En çok sekiz kelime.' },
+      { name: 'İşaret', selector: '.tg-face-badge__pill', text: 'Bugün oynandıysa "Done" yazar.' },
+    ],
+  },
+  rules: [
+    { id: 'when-not-locked', do: 'Sırası gelmemiş oyunda ne zaman açılacağı yazıyor.', dont: 'Kartta yalnızca kapalı olduğu yazıyor.', why: 'Çocuk "kapalı" sözünü bir ceza gibi okur. Gün yazınca beklemenin sonu görünür.' },
+    { id: 'color-is-decor', do: 'Yan yana kartların rengi sırayla değişiyor.', dont: 'Biten oyunlar yeşil, kalanlar sarı.', why: 'Rengi durum sanan çocuk sarı kartta yanlış bir şey arar. Durumu işaret ve kelime söyler.' },
+    { id: 'short', do: 'Açıklama ne yapılacağını kısaca söylüyor.', dont: 'Açıklama oyunun bütün kurallarını anlatıyor.', why: 'Kart seçmek içindir. Kural oyunun içinde, gerektiği anda gösterilir.' },
+  ],
+  behavior: [
+    { topic: 'Boylar', text: '`md` ikon üstte, yazı altta durur; ızgara içindir. `lg` satırı kaplar, yazı solda, çizim sağdadır.' },
+    { topic: 'Dokunulmayan kart', text: '`onPress` ve `href` verilmezse kart sakin zeminde durur, basılmaz ama okunur.' },
+    { topic: 'Biten oyun', text: 'İşaret alır ve yeniden oynanabilir.' },
+    { topic: 'Uzun ad', text: 'Ad alt satıra iner, kart uzar.' },
+    { topic: 'Bağlantı', text: 'Web’de `href` verilince kart bağlantı olur. Çocuk ekranında uygulama dışına çıkan adres açılmaz.' },
+  ],
+  motion: {
+    moments: [{ when: 'Basınca', what: 'Kart 2 px iner ve bir ton değişir. Üstündeki çizim bir an geride kalıp yerine oturur.', tokens: ['motion.press-in', 'motion.press-out', 'motion.place'] }],
+  },
+  writing: {
+    rules: ['Ad oyunun özel adıdır, her kelimesi büyük harfle başlar.', 'Açıklama fiille başlar.', 'Zaman açıkça yazılır: "Opens on Friday."'],
+    examples: [
+      { audience: 'child', good: 'Opens on Friday.', bad: 'Locked' },
+      { audience: 'child', good: 'Turn a card. Say the word.', bad: 'The best vocabulary game ever!' },
+    ],
+  },
+  accessibility: {
+    keyboard: [
+      { keys: 'Tab', does: 'Dokunulan karta gelir. Sırası gelmemiş kart atlanır.' },
+      { keys: 'Enter ya da Boşluk', does: 'Oyunu açar. Bağlantıda yalnızca Enter.' },
+    ],
+    says: ['Flashcards Turn a card., button', 'Flashcards (Done), button', 'Spell Sprint Opens on Friday.'],
+    notes: ['Kartın tamamı tek hedeftir.', 'Dört rengin üstünde de yazı okunur kalır; kontrast her modda ölçülür.'],
+  },
+  related: ['WordCard', 'Card', 'ListItem', 'MemoryTile'],
+} satisfies ComponentDoc;
