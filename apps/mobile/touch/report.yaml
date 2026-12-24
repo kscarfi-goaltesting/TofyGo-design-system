@@ -1,0 +1,17 @@
+# Panel ekranın içinden açılır. Altında telefonun güvenli payı kalmalı: görüntüden bakılır.
+appId: com.tofygo.designsystem
+name: Raporda satıra dokununca panel açılır
+---
+- runFlow:
+    file: common/open.yaml
+    env:
+      STORY: ekranlar-ebeveyn-raporu--default
+- scrollUntilVisible:
+    element: The school trip.*
+    centerElement: true
+- tapOn: The school trip.*
+- assertVisible: New words in this task
+- waitForAnimationToEnd
+- takeScreenshot: rapor-panel
+- tapOn: Close
+- assertNotVisible: New words in this task
