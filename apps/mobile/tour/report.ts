@@ -58,6 +58,7 @@ const lines = [
   ...platforms.map((platform) => ((s) => `| ${platform} | ${s.stories} | ${s.pictures} | ${s.drawn} | ${s.error} | ${s.silent} |`)(summary[platform]!)),
   '',
   ...results.filter(({ result }) => result !== 'drawn').map(({ platform, id, theme, result, errors }) => `- ${platform} \`${id}\` ${theme}: ${result}${known[id] ? ' (bilinen)' : ''}. ${errors?.[0]?.split('\n')[0] ?? ''}`),
+  ...results.filter(({ same }) => same).map(({ platform, id, theme }) => `- ${platform} \`${id}\` ${theme}: ekran önceki hikâyedekiyle aynı kaldı, gözle bak.`),
   ...broken.map(({ file, error }) => `- Açılmayan dosya ${file}: ${error.split('\n')[0]}`),
   `\nAğacı alınan hikâye: ${Object.values(trees).filter(Boolean).length}, adsız dokunulan öğe: ${unnamed.length}.`,
 ];

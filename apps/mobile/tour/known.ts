@@ -9,6 +9,8 @@ export interface Result extends Stop {
   screens: number;
   /** Hareketi durmadı: görüntü bir ara karedir. */
   moving?: boolean;
+  /** Ekran önceki hikâyedekiyle birebir aynı kaldı: ya iki hikâye aynı görünüyordur ya da telefon yenisini çizmemiştir. */
+  same?: boolean;
   errors?: string[];
 }
 

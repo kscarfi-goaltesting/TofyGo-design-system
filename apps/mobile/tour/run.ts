@@ -23,8 +23,8 @@ const { values: o } = parseArgs({
     tree: { type: 'boolean', default: false },
   },
 });
-/** Uygulama bu süreler (ms) içinde ses vermezse çökmüş ya da takılmış sayılır. */
-const patience = { open: 120_000, story: 30_000 };
+/** Uygulama bu süreler (ms) içinde ses vermezse çökmüş ya da takılmış sayılır. `change`: ekran önceki hikâyede kaldıysa bu kadar beklenir. */
+const patience = { open: 120_000, story: 45_000, change: 30_000 };
 /** Hareketi hiç durmayan hikâyede en fazla bu kadar kare alınır. */
 const frames = 5;
 /** Uzun sayfanın en fazla bu kadar ekranı alınır. */
@@ -65,9 +65,10 @@ async function open(): Promise<Turn> {
   throw new Error('Uygulama açılmıyor');
 }
 
-/** İki kare aynı olunca ekran durmuştur. */
-function steady() {
+/** İki kare aynı olunca ekran durmuştur. `old` önceki hikâyenin karesidir: telefon hâlâ onu gösteriyorsa yeni hikâye daha çizilmemiştir. */
+function steady(old?: Buffer) {
   let last = device.shot();
+  for (const until = Date.now() + patience.change; old?.equals(last) && Date.now() < until; ) last = device.shot();
   for (let at = 1; at < frames; at += 1) {
     const next = device.shot();
     if (next.equals(last)) return { shot: next, moving: false };
@@ -83,12 +84,14 @@ const { stops, broken } = turn.say as Hello;
 console.log(`${stops.length} durak, açılış ${Math.round((Date.now() - began) / 1000)} sn`);
 const results: Result[] = [];
 const trees: Record<string, Node[] | null> = {};
+let before: Buffer | undefined;
 
 for (const stop of stops) {
   const start = Date.now();
   const strips: Parameters<typeof stitch>[0][number][] = [];
   const errors: string[] = [];
   let moving = false;
+  let same = false;
   let order: Order = { go: stop };
   for (;;) {
     const next = await after(patience.story, () => turn.reply(order));
@@ -101,7 +104,9 @@ for (const stop of stops) {
     const { density, offset, screen, height, top, bottom, ...ready } = turn.say as Ready;
     errors.push(...ready.errors);
     const px = (size: number) => Math.round(size * density);
-    const seen = steady();
+    const seen = steady(strips.length === 0 ? before : undefined);
+    if (strips.length === 0) same = before?.equals(seen.shot) ?? false;
+    before = seen.shot;
     moving ||= seen.moving;
     const stuck = strips.at(-1)?.offset === px(offset);
     if (!stuck) strips.push({ picture: device.read(seen.shot), offset: px(offset) });
@@ -120,9 +125,9 @@ for (const stop of stops) {
     }
     order = { scroll: (px(offset) + px(screen) - px(top) - px(bottom)) / density };
   }
-  const result: Result = { platform, ...stop, result: errors.length === 0 ? 'drawn' : strips.length ? 'error' : 'silent', seconds: (Date.now() - start) / 1000, screens: strips.length, ...(moving && { moving }), ...(errors.length && { errors }) };
+  const result: Result = { platform, ...stop, result: errors.length === 0 ? 'drawn' : strips.length ? 'error' : 'silent', seconds: (Date.now() - start) / 1000, screens: strips.length, ...(moving && { moving }), ...(same && { same }), ...(errors.length && { errors }) };
   results.push(result);
-  console.log(`${result.result.padEnd(6)} ${stop.id} ${stop.theme} ${result.seconds.toFixed(1)} sn${errors.length ? `\n${errors.join('\n')}` : ''}`);
+  console.log(`${result.result.padEnd(6)} ${stop.id} ${stop.theme} ${result.seconds.toFixed(1)} sn${same ? ' (ekran önceki hikâyedekiyle aynı)' : ''}${errors.length ? `\n${errors.join('\n')}` : ''}`);
 }
 turn.reply({ done: true });
 server.close();

@@ -13,6 +13,8 @@ const scenes = ['celebration', 'day-done', 'passport-page--new-stamp'];
 const played = 3200;
 /** Kaydırılan sayfa bu kadar sonra durulmuştur. */
 const scrolled = 200;
+/** Telefon yoğunken sayfa saniyelerce sonra yerleşebilir; en çok bu kadar beklenir. */
+const late = 20_000;
 /** Bilgisayar yokken her hikâye bu kadar ekranda kalır. */
 const linger = 1200;
 
@@ -92,8 +94,12 @@ export function Tour({ query }: { query: TourQuery }) {
   useEffect(() => {
     if (!stop) return;
     let left = false;
+    const placed = async () => {
+      for (const until = Date.now() + late; !left && !caught.length && !place.current.height && Date.now() < until; ) await frame();
+    };
     void frame()
       .then(frame)
+      .then(placed)
       .then(() => wait(scenes.some((name) => stop.id.startsWith(name)) ? played : settle))
       .then(() => (left ? undefined : ready(stop)));
     return () => {
