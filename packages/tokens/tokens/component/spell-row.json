@@ -1,0 +1,47 @@
+{
+  "$description": "SpellRow",
+  "spell-row": {
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.md}",
+      "$description": "Dinle butonu, kelime, tepsi ve cümle arası"
+    },
+    "letter-gap": {
+      "$type": "dimension",
+      "$value": "{space.xs}"
+    },
+    "line-gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Kelime iki satıra bölününce satırlar arası"
+    },
+    "word-gap": {
+      "$type": "dimension",
+      "$value": "{space.md}",
+      "$description": "İki kelime arasındaki boşluk"
+    },
+    "max-width": {
+      "$type": "dimension",
+      "$value": "{size.content.narrow}"
+    },
+    "message": {
+      "$type": "typography",
+      "$value": "{type.body-strong}"
+    },
+    "time": {
+      "$type": "typography",
+      "$value": "{type.helper-strong}"
+    },
+    "time-gap": {
+      "$type": "dimension",
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      }
+    },
+    "text": {
+      "$type": "color",
+      "$value": "{text.default}"
+    }
+  }
+}

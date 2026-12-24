@@ -1,0 +1,162 @@
+import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from 'react';
+import { StyleSheet, Text, View, type LayoutChangeEvent } from 'react-native';
+import Animated from 'react-native-reanimated';
+import { formatDuration, spellGroups, timing, useMessages, useSpell, useStopwatch, type SpellRowProps as CoreSpellRowProps } from '@tofygo/core';
+import { ClockIcon } from '@tofygo/icons';
+import { AudioButton } from '../AudioButton/AudioButton.tsx';
+import { Icon } from '../Icon/Icon.tsx';
+import { useEffects, useTokens } from '../TofyProvider/context.ts';
+import { announce } from '../internal/announce.ts';
+import { LetterBox, type Flight } from '../internal/letter.tsx';
+import { animate, fade, rise } from '../internal/motion.ts';
+import type { NativeProps } from '../internal/native-props.ts';
+
+export interface SpellRowProps extends CoreSpellRowProps, NativeProps {}
+
+const slotKey = (slot: number) => `slot-${slot}`;
+const wordKey = (first: number) => `word-${first}`;
+const partKey = (first: number) => `part-${first}`;
+const trayKey = (id: string) => `tray-${id}`;
+
+export function SpellRow({ word, letters, audio, onCorrect, onNotYet, showTime, testID, style, ref }: SpellRowProps) {
+  const messages = useMessages();
+  const words = messages.SpellRow;
+  const t = useTokens();
+  const effects = useEffects();
+  const token = t.spellRow;
+  const spell = useSpell({ word, letters, onCorrect, onNotYet });
+  const { slots, phase, isDone, settle } = spell;
+  const seconds = useStopwatch({ running: !isDone });
+  const groups = spellGroups(word);
+  const order = groups.flat(2);
+  const position = (slot: number) => order.indexOf(slot) + 1;
+  const next = isDone ? -1 : slots.indexOf(null);
+  // "Henüz değil" cümlesi yeni bir harf konana kadar okunur kalır.
+  const outcome = isDone ? 'correct' : spell.attempts > 0 && slots.every((held, slot) => phase === 'not-yet' || held === null || spell.fixed[slot]) ? 'not-yet' : null;
+
+  // Harf uçar: yuvaların yeri `onLayout` ile bilinir, taş eski yuvasından kalkıp yenisine basar.
+  const places = useRef(new Map<string, { x: number; y: number }>());
+  const hold = (key: string) => (event: LayoutChangeEvent) => {
+    places.current.set(key, event.nativeEvent.layout);
+  };
+  const before = useRef(slots);
+  const [flights, setFlights] = useState<Record<string, Flight>>({});
+  useLayoutEffect(() => {
+    const was = before.current;
+    before.current = slots;
+    if (was === slots) return;
+    const at = (keys: readonly string[]) => keys.map((key) => places.current.get(key)).reduce<{ x: number; y: number } | null>((sum, place) => (sum && place ? { x: sum.x + place.x, y: sum.y + place.y } : null), { x: 0, y: 0 });
+    const where = (id: string, held: readonly (string | null)[]) => {
+      const slot = held.indexOf(id);
+      if (slot < 0) return at(['tray', trayKey(id)]);
+      const parts = spellGroups(word).find((list) => list.flat().includes(slot))!;
+      return at(['word', wordKey(parts[0]![0]!), partKey(parts.find((part) => part.includes(slot))![0]!), slotKey(slot)]);
+    };
+    const moved = letters.filter(({ id }) => was.indexOf(id) !== slots.indexOf(id));
+    setFlights((held) => {
+      const now = { ...held };
+      for (const { id } of moved) {
+        const [from, to] = [where(id, was), where(id, slots)];
+        if (from && to) now[id] = { key: (held[id]?.key ?? 0) + 1, x: from.x - to.x, y: from.y - to.y };
+      }
+      return now;
+    });
+  }, [slots, letters, word]);
+  // Tepsi kelimenin altında ve sonra çizilir; kelimeye uçan harf onun üstünden geçsin.
+  const last = slots.reduce((held, letter, slot) => (letter !== null && !spell.fixed[slot] ? slot : held), -1);
+  const rising = last >= 0 || isDone;
+
+  const said = outcome ? words[outcome] : last >= 0 ? `${spell.letterAt(last)?.letter}, ${messages.LetterTile.position(position(last), order.length)}` : '';
+  useEffect(() => {
+    if (said) announce(said);
+  }, [said, spell.attempts]);
+
+  const answered = useEffectEvent((now: 'correct' | 'not-yet') => {
+    effects.sound(now);
+    effects.haptic(now);
+  });
+  const send = useEffectEvent(settle);
+  useEffect(() => {
+    if (phase === 'filling') return;
+    answered(phase);
+    if (phase === 'correct') return;
+    const timer = setTimeout(send, timing.memoryHold);
+    return () => clearTimeout(timer);
+  }, [phase]);
+
+  const lines = { columnGap: token.letterGap, rowGap: token.lineGap };
+  return (
+    <View ref={ref} testID={testID} style={[styles.root, { gap: token.gap, maxWidth: token.maxWidth }, style]}>
+      {showTime && (
+        <View accessible role="img" aria-label={words.time(formatDuration(seconds))} style={[styles.time, { gap: token.timeGap }]}>
+          <Icon icon={ClockIcon} size="sm" />
+          <Text style={[token.time, styles.digits, { color: token.text }]}>{formatDuration(seconds)}</Text>
+        </View>
+      )}
+      {/* Ad kelimeyi söylemez: çocuk onu dinleyerek bulur. */}
+      {audio !== undefined && <AudioButton text={word} label={messages.AudioButton.play} source={audio} />}
+      <View role="group" aria-label={words.word} onLayout={hold('word')} style={[styles.row, { columnGap: token.wordGap, rowGap: token.lineGap }, rising && styles.above]}>
+        {groups.map((parts) => (
+          <View key={parts[0]![0]} onLayout={hold(wordKey(parts[0]![0]!))} style={[styles.row, lines]}>
+            {parts.map((part) => (
+              <View key={part[0]} onLayout={hold(partKey(part[0]!))} style={[styles.row, lines]}>
+                {part.map((slot) => {
+                  const held = spell.letterAt(slot);
+                  const status = spell.slotStatus(slot);
+                  const place = messages.LetterTile.position(position(slot), order.length);
+                  return (
+                    <LetterBox
+                      key={slot}
+                      onLayout={hold(slotKey(slot))}
+                      letter={held?.letter ?? null}
+                      status={status === 'correct' || status === 'not-yet' ? status : 'idle'}
+                      name={!held ? `${place}, ${words.empty}` : status === 'filled' ? `${words.takeBackLetter(held.letter)}, ${place}` : `${messages.LetterTile.letter(held.letter)}, ${messages.LetterTile[status === 'correct' ? 'correct' : 'not-yet']}`}
+                      next={slot === next}
+                      wave={isDone ? position(slot) - 1 : undefined}
+                      flight={held ? flights[held.id] : undefined}
+                      onPress={() => spell.remove(slot)}
+                    />
+                  );
+                })}
+              </View>
+            ))}
+          </View>
+        ))}
+      </View>
+      <View role="group" aria-label={words.tray} onLayout={hold('tray')} style={[styles.row, { gap: token.letterGap }]}>
+        {letters.map(({ id, letter }) => {
+          const placed = spell.isPlaced(id);
+          return (
+            <LetterBox
+              key={id}
+              onLayout={hold(trayKey(id))}
+              letter={letter}
+              status={placed ? 'placed' : isDone ? 'disabled' : 'idle'}
+              name={placed ? `${messages.LetterTile.letter(letter)}, ${messages.LetterTile.placed}` : messages.LetterTile.letter(letter)}
+              flight={flights[id]}
+              onPress={() => spell.place(id)}
+            />
+          );
+        })}
+      </View>
+      {/* Cümlenin yeri hep hazırdır: gelince ekran kaymaz. */}
+      <View style={{ minHeight: token.message.lineHeight }}>
+        {outcome && (
+          <Animated.Text key={outcome + spell.attempts} style={[token.message, styles.message, { color: token.text }, animate([rise(t.offset.enter), t.motion.open], [fade, t.motion.fade])]}>
+            {words[outcome]}
+          </Animated.Text>
+        )}
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  root: { alignItems: 'center', width: '100%' },
+  // `maxWidth`: iç içe satır kabına sığmayınca o da bölünür.
+  row: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', maxWidth: '100%', flexShrink: 1 },
+  above: { zIndex: 1 },
+  time: { flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-end' },
+  digits: { fontVariant: ['tabular-nums'] },
+  message: { textAlign: 'center' },
+});

@@ -1,0 +1,89 @@
+import { userEvent } from 'vitest/browser';
+import { describe, expect, it, vi } from 'vitest';
+import { expectNoAxeProblems, render } from '../../test/render.tsx';
+import { SpellRow } from './SpellRow.tsx';
+
+const letters = [...'tac'].map((letter) => ({ id: letter, letter }));
+const texts = (container: Element) => [...container.querySelectorAll('.tg-spell-row__word .tg-letter')].map((slot) => slot.textContent).join('|');
+
+describe('SpellRow', () => {
+  it('dokunulan harf ilk boş yere oturur, yerdeki harf geri döner', async () => {
+    const { container, getByRole } = await render(<SpellRow word="cat" letters={letters} />);
+    await expectNoAxeProblems(container);
+    await userEvent.click(getByRole('button', { name: 'Letter a' }));
+    await userEvent.click(getByRole('button', { name: 'Letter t' }));
+    expect(texts(container)).toBe('a|t|');
+    await userEvent.click(getByRole('button', { name: 'Take back a, Letter 1 of 3' }));
+    expect(texts(container)).toBe('|t|');
+    // Odak boşalan yerde kalır, sayfanın başına dönmez.
+    await expect.element(getByRole('button', { name: 'Letter 1 of 3, empty' })).toHaveFocus();
+    await userEvent.click(getByRole('button', { name: 'Letter c' }));
+    expect(texts(container)).toBe('c|t|');
+  });
+
+  it('klavyeden yazılır, silme tuşu son harfi geri alır', async () => {
+    const onCorrect = vi.fn();
+    const { container, onSound } = await render(<SpellRow word="cat" letters={letters} onCorrect={onCorrect} />);
+    await userEvent.tab();
+    await userEvent.keyboard('ct{Backspace}xat');
+    expect(texts(container)).toBe('c|a|t');
+    expect(onCorrect).toHaveBeenCalledExactlyOnceWith(1);
+    expect(onSound.mock.calls.map(([sound]) => sound)).toEqual(['letter', 'letter', 'letter', 'letter', 'correct']);
+    await vi.waitFor(() => expect(container.querySelector('[role=status]')!.textContent).toBe('Yes! That’s the word.'));
+    await vi.waitFor(() => expectNoAxeProblems(container));
+  });
+
+  it('henüz değilse doğru harf kalır, öbürleri tepsiye döner, cümle okunur kalır', async () => {
+    const onNotYet = vi.fn();
+    const { container, getByRole } = await render(<SpellRow word="cat" letters={letters} onNotYet={onNotYet} />);
+    await userEvent.tab();
+    await userEvent.keyboard('cta');
+    expect(onNotYet).toHaveBeenCalledWith(1);
+    await expect.element(getByRole('button', { name: 'Letter c, in place' })).toBeVisible();
+    await expect.element(getByRole('button', { name: 'Letter t, not yet' })).toBeVisible();
+    await vi.waitFor(() => expect(texts(container)).toBe('c||'), { timeout: 3000 });
+    expect(container.querySelector('[role=status]')!.textContent).toBe('Not yet. The right letters stay.');
+    await userEvent.keyboard('a');
+    expect(texts(container)).toBe('c|a|');
+    expect(container.querySelector('[role=status]')!.textContent).toBe('a, Letter 2 of 3');
+  });
+
+  it('beklemeden yazan çocuk bekletilmez: yanlış harfler hemen döner', async () => {
+    const { container } = await render(<SpellRow word="cat" letters={letters} />);
+    await userEvent.tab();
+    await userEvent.keyboard('ctaat');
+    expect(texts(container)).toBe('c|a|t');
+  });
+
+  it('dinle butonunun adı kelimeyi söylemez', async () => {
+    const { container, getByRole } = await render(<SpellRow word="cat" letters={letters} audio="cat.mp3" />);
+    await expect.element(getByRole('button', { name: 'Listen', exact: true })).toBeVisible();
+    expect(container.innerHTML).not.toMatch(/[>"]cat[<"]/);
+  });
+
+  it('süre ileri sayar, okuyucuyu saniyede bir bölmez', async () => {
+    const { getByRole } = await render(<SpellRow word="cat" letters={letters} showTime />);
+    const time = getByRole('img', { name: 'Time: 0:01' });
+    await vi.waitFor(() => expect(time.element()).toBeTruthy(), { timeout: 3000 });
+    expect(time.element().closest('[aria-live], [role=status]')).toBeNull();
+  });
+
+  it('dar kapta uzun kelime taşmaz, ortasından bölünür', async () => {
+    const { container } = await render(
+      <div style={{ width: 300 }}>
+        <SpellRow word="umbrella" letters={[...'umbrella'].map((letter, index) => ({ id: String(index), letter }))} />
+      </div>,
+    );
+    expect(container.querySelector('.tg-spell-row')!.scrollWidth).toBeLessThanOrEqual(300);
+    const rows = [...container.querySelectorAll<HTMLElement>('.tg-spell-row__word .tg-letter')].map((slot) => slot.getBoundingClientRect().top);
+    expect(rows.filter((top) => top === rows[0]).length).toBe(4);
+  });
+
+  it('azaltılmış harekette harf uçmaz, yerinde belirir', async () => {
+    const { container, getByRole } = await render(<SpellRow word="cat" letters={letters} />, { motion: 'reduce' });
+    await userEvent.click(getByRole('button', { name: 'Letter c' }));
+    const slot = container.querySelector<HTMLElement>('.tg-spell-row__word .tg-letter')!;
+    expect(slot.dataset['flying']).not.toBe('move');
+    expect(slot.textContent).toBe('c');
+  });
+});
