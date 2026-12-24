@@ -27,10 +27,7 @@
       },
       "padding": {
         "$type": "dimension",
-        "$value": {
-          "value": 16,
-          "unit": "px"
-        }
+        "$value": "{inner.lg}"
       },
       "radius": {
         "$type": "dimension",

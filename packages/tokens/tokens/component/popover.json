@@ -18,10 +18,7 @@
     },
     "padding": {
       "$type": "dimension",
-      "$value": {
-        "value": 20,
-        "unit": "px"
-      },
+      "$value": "{inner.xl}",
       "$description": "Küçük panelin iç boşluğu. Dar pencerede ortak boşluğa döner"
     }
   }

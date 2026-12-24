@@ -29,6 +29,7 @@ Böylece sekiz ayrı set yerine dört renk ve iki ölçü seti yeter. Bir token 
 |---|---|---|
 | `com.tofygo.default-size` | Bu grupta `size` verilmezse geçerli boy vardır | Derleme bir `default` takımı daha yazar; değerini kitle seçer |
 | `com.tofygo.with-text` | İçinde yazı duran bir genişliktir, yazıyla büyür | CSS'e `rem` yazılır. Native'de düz sayı kalır, bileşen `fontScale` ile çarpar |
+| `com.tofygo.platform` | Grup yalnızca native'dedir: `PullToRefresh`, `SwipeActions`, `KeyboardAwareForm` | CSS'e yazılmaz, web hiç kullanmadığı değişkeni indirmez |
 
 `with-text` yalnızca yazının sığması gereken en ve en küçük en içindir. Boşluk, köşe ve ikon yazıyla büyümez.
 

@@ -5,16 +5,10 @@
       "$type": "dimension",
       "$description": "İki butonun 48 px'lik dokunma alanı arasında 8 px kalır. Küçük butonda alan kutudan taşar, boşluk o kadar büyür",
       "xs": {
-        "$value": {
-          "value": 24,
-          "unit": "px"
-        }
+        "$value": "{space.md}"
       },
       "sm": {
-        "$value": {
-          "value": 16,
-          "unit": "px"
-        }
+        "$value": "{inner.lg}"
       },
       "md": {
         "$value": "{offset.touch}"

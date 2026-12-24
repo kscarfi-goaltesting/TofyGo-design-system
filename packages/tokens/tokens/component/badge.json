@@ -20,32 +20,20 @@
       "$type": "dimension",
       "$description": "Yazının iki yanı",
       "sm": {
-        "$value": {
-          "value": 12,
-          "unit": "px"
-        }
+        "$value": "{inner.md}"
       },
       "md": {
-        "$value": {
-          "value": 12,
-          "unit": "px"
-        }
+        "$value": "{inner.md}"
       }
     },
     "padding-icon": {
       "$type": "dimension",
       "$description": "İkonun durduğu yan: ikon yuvarlak uca oturur",
       "sm": {
-        "$value": {
-          "value": 4,
-          "unit": "px"
-        }
+        "$value": "{inner.xs}"
       },
       "md": {
-        "$value": {
-          "value": 4,
-          "unit": "px"
-        }
+        "$value": "{inner.xs}"
       }
     },
     "padding-block": {
@@ -58,18 +46,12 @@
         }
       },
       "md": {
-        "$value": {
-          "value": 4,
-          "unit": "px"
-        }
+        "$value": "{inner.xs}"
       }
     },
     "gap": {
       "$type": "dimension",
-      "$value": {
-        "value": 4,
-        "unit": "px"
-      },
+      "$value": "{inner.xs}",
       "$description": "İkon ile yazı arası"
     },
     "radius": {

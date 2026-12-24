@@ -21,10 +21,7 @@
     },
     "edge": {
       "$type": "dimension",
-      "$value": {
-        "value": 12,
-        "unit": "px"
-      },
+      "$value": "{inner.md}",
       "$description": "Butonuna bağlı panel ile ekranın kenarı arası. Web'de React Aria'nın varsayılanı budur"
     },
     "list-padding": {

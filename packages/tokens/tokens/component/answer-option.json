@@ -24,10 +24,7 @@
     },
     "padding-block": {
       "$type": "dimension",
-      "$value": {
-        "value": 8,
-        "unit": "px"
-      },
+      "$value": "{inner.sm}",
       "$description": "Yazı iki satıra inince üstte ve altta kalan boşluk"
     },
     "art-size": {
@@ -45,10 +42,7 @@
     },
     "picture-padding": {
       "$type": "dimension",
-      "$value": {
-        "value": 20,
-        "unit": "px"
-      },
+      "$value": "{inner.xl}",
       "$description": "Yan yana duran şıkta çizimin üstündeki ve kelimenin altındaki boşluk. Köşedeki işaret çizime değmez"
     },
     "type": {

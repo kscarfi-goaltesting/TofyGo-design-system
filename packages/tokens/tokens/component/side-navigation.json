@@ -25,19 +25,13 @@
     },
     "item-inset": {
       "$type": "dimension",
-      "$value": {
-        "value": 4,
-        "unit": "px"
-      },
+      "$value": "{inner.xs}",
       "$description": "İki satırlık kelimenin üst ve alt payı"
     },
     "item-padding": {
       "md": {
         "$type": "dimension",
-        "$value": {
-          "value": 12,
-          "unit": "px"
-        },
+        "$value": "{inner.md}",
         "$description": "Daralınca ikon karenin tam ortasında kalır, yerinden oynamaz"
       },
       "lg": {
@@ -48,17 +42,11 @@
     "icon-gap": {
       "md": {
         "$type": "dimension",
-        "$value": {
-          "value": 12,
-          "unit": "px"
-        }
+        "$value": "{inner.md}"
       },
       "lg": {
         "$type": "dimension",
-        "$value": {
-          "value": 16,
-          "unit": "px"
-        }
+        "$value": "{inner.lg}"
       }
     },
     "gap": {

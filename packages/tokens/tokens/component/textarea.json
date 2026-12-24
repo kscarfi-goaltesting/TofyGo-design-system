@@ -13,10 +13,7 @@
         "$value": "{space.xs}"
       },
       "lg": {
-        "$value": {
-          "value": 12,
-          "unit": "px"
-        }
+        "$value": "{inner.md}"
       }
     }
   }

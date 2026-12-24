@@ -59,34 +59,19 @@
       "$type": "dimension",
       "$description": "Yan boşluk",
       "xs": {
-        "$value": {
-          "value": 8,
-          "unit": "px"
-        }
+        "$value": "{inner.sm}"
       },
       "sm": {
-        "$value": {
-          "value": 12,
-          "unit": "px"
-        }
+        "$value": "{inner.md}"
       },
       "md": {
-        "$value": {
-          "value": 16,
-          "unit": "px"
-        }
+        "$value": "{inner.lg}"
       },
       "lg": {
-        "$value": {
-          "value": 16,
-          "unit": "px"
-        }
+        "$value": "{inner.lg}"
       },
       "xl": {
-        "$value": {
-          "value": 20,
-          "unit": "px"
-        }
+        "$value": "{inner.xl}"
       }
     },
     "gap": {

@@ -15,4 +15,4 @@ const n = parseInt(hex.slice(1), 16);
 leaf.$value.hex = hex.toLowerCase();
 leaf.$value.components = [n >> 16, (n >> 8) & 255, n & 255].map((v) => +(v / 255).toFixed(4));
 writeFileSync(file, `${JSON.stringify(json, null, 2)}\n`);
-console.log(`ref.${path.replace(/^ref\./, '')} = ${hex}. Şimdi \`pnpm tokens\` çalıştır: kontrast ve marka denetimi orada.`);
+console.log(`ref.${path.replace(/^ref\./, '')} = ${hex}. Şimdi \`pnpm tokens\` çalıştır: kontrast ve marka denetimi orada.\nMarkanın kendi rengi değiştiyse aynı değeri tokens/brand-source.json dosyasına da yaz.`);

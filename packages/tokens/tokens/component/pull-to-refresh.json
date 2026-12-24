@@ -37,10 +37,7 @@
     },
     "gap": {
       "$type": "dimension",
-      "$value": {
-        "value": 8,
-        "unit": "px"
-      },
+      "$value": "{inner.sm}",
       "$description": "Pati ile kelime arası"
     },
     "bar": {

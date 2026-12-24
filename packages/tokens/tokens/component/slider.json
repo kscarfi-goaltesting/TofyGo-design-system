@@ -3,10 +3,7 @@
   "slider": {
     "gap": {
       "$type": "dimension",
-      "$value": {
-        "value": 4,
-        "unit": "px"
-      },
+      "$value": "{inner.xs}",
       "$description": "Yazı ile şerit arası"
     },
     "height": {

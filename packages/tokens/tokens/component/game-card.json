@@ -33,10 +33,7 @@
     "padding": {
       "md": {
         "$type": "dimension",
-        "$value": {
-          "value": 20,
-          "unit": "px"
-        }
+        "$value": "{inner.xl}"
       },
       "lg": {
         "$type": "dimension",
@@ -54,10 +51,7 @@
     },
     "text-gap": {
       "$type": "dimension",
-      "$value": {
-        "value": 4,
-        "unit": "px"
-      },
+      "$value": "{inner.xs}",
       "$description": "Oyunun adı ile açıklaması arası"
     },
     "art": {

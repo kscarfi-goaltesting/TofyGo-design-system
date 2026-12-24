@@ -128,10 +128,7 @@
       },
       "padding-x": {
         "$type": "dimension",
-        "$value": {
-          "value": 16,
-          "unit": "px"
-        }
+        "$value": "{inner.lg}"
       },
       "radius": {
         "$type": "dimension",
@@ -139,10 +136,7 @@
       },
       "icon-gap": {
         "$type": "dimension",
-        "$value": {
-          "value": 4,
-          "unit": "px"
-        }
+        "$value": "{inner.xs}"
       },
       "type": {
         "$type": "typography",

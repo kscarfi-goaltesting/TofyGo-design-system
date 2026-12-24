@@ -85,19 +85,23 @@
     },
     "on-primary-subtle": {
       "$type": "color",
-      "$value": "{ref.night-train.700}"
+      "$value": "{ref.night-train.700}",
+      "$description": "Açık mor yastığın üstünde"
     },
     "on-secondary": {
       "$type": "color",
-      "$value": "{ref.night-train.700}"
+      "$value": "{ref.night-train.700}",
+      "$description": "İkincil butonun ve çipin üstünde"
     },
     "on-neutral": {
       "$type": "color",
-      "$value": "{ref.night-train.700}"
+      "$value": "{ref.night-train.700}",
+      "$description": "Nötr zeminde: rozet, resim yeri, sayı"
     },
     "on-neutral-strong": {
       "$type": "color",
-      "$value": "{ref.white}"
+      "$value": "{ref.white}",
+      "$description": "Koyu nötr etikette"
     },
     "on-correct": {
       "$type": "color",
@@ -106,11 +110,13 @@
     },
     "on-correct-strong": {
       "$type": "color",
-      "$value": "{ref.white}"
+      "$value": "{ref.white}",
+      "$description": "Koyu yeşil dolgunun üstünde"
     },
     "on-correct-subtle": {
       "$type": "color",
-      "$value": "{ref.night-train.700}"
+      "$value": "{ref.night-train.700}",
+      "$description": "Açık yeşil zeminde"
     },
     "on-not-yet": {
       "$type": "color",
@@ -119,35 +125,43 @@
     },
     "on-not-yet-strong": {
       "$type": "color",
-      "$value": "{ref.white}"
+      "$value": "{ref.white}",
+      "$description": "Koyu \"henüz değil\" dolgusunun üstünde. Uygulamanın kendi parçası için"
     },
     "on-not-yet-subtle": {
       "$type": "color",
-      "$value": "{ref.night-train.700}"
+      "$value": "{ref.night-train.700}",
+      "$description": "Sarı \"henüz değil\" zemininde"
     },
     "on-info": {
       "$type": "color",
-      "$value": "{ref.white}"
+      "$value": "{ref.white}",
+      "$description": "Bilgi dolgusunun üstünde"
     },
     "on-info-subtle": {
       "$type": "color",
-      "$value": "{ref.night-train.700}"
+      "$value": "{ref.night-train.700}",
+      "$description": "Sakin bilgi etiketinde"
     },
     "on-accent": {
       "$type": "color",
-      "$value": "{ref.night-train.700}"
+      "$value": "{ref.night-train.700}",
+      "$description": "Street Light dolgunun üstünde"
     },
     "on-critical": {
       "$type": "color",
-      "$value": "{ref.white}"
+      "$value": "{ref.white}",
+      "$description": "Silme butonunun üstünde"
     },
     "on-critical-subtle": {
       "$type": "color",
-      "$value": "{ref.night-train.700}"
+      "$value": "{ref.night-train.700}",
+      "$description": "Sakin silme etiketinde"
     },
     "on-inverse": {
       "$type": "color",
-      "$value": "{ref.white}"
+      "$value": "{ref.white}",
+      "$description": "Ters etikette"
     },
     "on-media": {
       "$type": "color",
@@ -169,15 +183,18 @@
       },
       "strong": {
         "$type": "color",
-        "$value": "{ref.passport.700}"
+        "$value": "{ref.passport.700}",
+        "$description": "En koyu ana dolgu. Uygulamanın kendi parçası için"
       },
       "subtle": {
         "$type": "color",
-        "$value": "{ref.dusk.200}"
+        "$value": "{ref.dusk.200}",
+        "$description": "Gezinmede bulunulan yerin yastığı ve sakin etiket"
       },
       "subtlest": {
         "$type": "color",
-        "$value": "{ref.dusk.100}"
+        "$value": "{ref.dusk.100}",
+        "$description": "En açık mor zemin: dosya alanı, bölmeli seçim rayı"
       }
     },
     "secondary": {
@@ -188,7 +205,8 @@
       },
       "pressed": {
         "$type": "color",
-        "$value": "{ref.dusk.300}"
+        "$value": "{ref.dusk.300}",
+        "$description": "Basılı ikincil buton ve basılı çip"
       }
     },
     "neutral": {
@@ -199,11 +217,13 @@
       },
       "pressed": {
         "$type": "color",
-        "$value": "{ref.dusk.200}"
+        "$value": "{ref.dusk.200}",
+        "$description": "Basılı satır, gün ve sekme"
       },
       "strong": {
         "$type": "color",
-        "$value": "{ref.night-train.500}"
+        "$value": "{ref.night-train.500}",
+        "$description": "Koyu nötr etiket"
       }
     },
     "correct": {
@@ -214,7 +234,8 @@
       },
       "strong": {
         "$type": "color",
-        "$value": "{ref.city-park.800}"
+        "$value": "{ref.city-park.800}",
+        "$description": "Doğru işaretlenen kutu ve yuvarlak"
       },
       "subtle": {
         "$type": "color",
@@ -230,7 +251,8 @@
       },
       "strong": {
         "$type": "color",
-        "$value": "{ref.street-light.800}"
+        "$value": "{ref.street-light.800}",
+        "$description": "\"Henüz değil\" için koyu dolgu. Uygulamanın kendi parçası için"
       },
       "subtle": {
         "$type": "color",
@@ -241,11 +263,13 @@
     "info": {
       "default": {
         "$type": "color",
-        "$value": "{ref.passport.500}"
+        "$value": "{ref.passport.500}",
+        "$description": "Bilgi etiketi"
       },
       "subtle": {
         "$type": "color",
-        "$value": "{ref.dusk.200}"
+        "$value": "{ref.dusk.200}",
+        "$description": "Bilgi ikonunun yuvarlağı ve sakin etiket"
       }
     },
     "accent": {
@@ -256,7 +280,8 @@
       },
       "pressed": {
         "$type": "color",
-        "$value": "{ref.street-light.500}"
+        "$value": "{ref.street-light.500}",
+        "$description": "Basılı vurgu butonu"
       }
     },
     "critical": {
@@ -267,17 +292,20 @@
       },
       "pressed": {
         "$type": "color",
-        "$value": "{ref.night-train.900}"
+        "$value": "{ref.night-train.900}",
+        "$description": "Basılı silme butonu"
       },
       "subtle": {
         "$type": "color",
-        "$value": "{ref.dusk.100}"
+        "$value": "{ref.dusk.100}",
+        "$description": "Silme etiketinin sakin zemini"
       }
     },
     "inverse": {
       "default": {
         "$type": "color",
-        "$value": "{ref.night-train.700}"
+        "$value": "{ref.night-train.700}",
+        "$description": "Zeminin tersi olan etiket"
       }
     },
     "disabled": {
@@ -323,11 +351,13 @@
     },
     "control-hover": {
       "$type": "color",
-      "$value": "{ref.passport.600}"
+      "$value": "{ref.passport.600}",
+      "$description": "Fare kontrolün üstündeyken"
     },
     "disabled": {
       "$type": "color",
-      "$value": "{ref.dusk.300}"
+      "$value": "{ref.dusk.300}",
+      "$description": "Kapalı kontrol"
     },
     "divider": {
       "$type": "color",
@@ -341,23 +371,28 @@
     },
     "selected": {
       "$type": "color",
-      "$value": "{ref.passport.500}"
+      "$value": "{ref.passport.500}",
+      "$description": "Seçili olan"
     },
     "correct": {
       "$type": "color",
-      "$value": "{ref.city-park.800}"
+      "$value": "{ref.city-park.800}",
+      "$description": "Doğru şık ve onaylanan alan"
     },
     "not-yet": {
       "$type": "color",
-      "$value": "{ref.street-light.800}"
+      "$value": "{ref.street-light.800}",
+      "$description": "Henüz doğru olmayan şık, düzeltilecek alan"
     },
     "info": {
       "$type": "color",
-      "$value": "{ref.passport.500}"
+      "$value": "{ref.passport.500}",
+      "$description": "Bilgi kutusu. Uygulamanın kendi parçası için"
     },
     "critical": {
       "$type": "color",
-      "$value": "{ref.night-train.700}"
+      "$value": "{ref.night-train.700}",
+      "$description": "Silme etiketi"
     },
     "empty-stamp": {
       "$type": "color",
@@ -373,27 +408,33 @@
   "icon": {
     "default": {
       "$type": "color",
-      "$value": "{ref.night-train.700}"
+      "$value": "{ref.night-train.700}",
+      "$description": "Yazıyla aynı ağırlıktaki ikon"
     },
     "soft": {
       "$type": "color",
-      "$value": "{ref.night-train.500}"
+      "$value": "{ref.night-train.500}",
+      "$description": "Geri planda kalan ikon: ok, kapalı sekme"
     },
     "primary": {
       "$type": "color",
-      "$value": "{ref.passport.500}"
+      "$value": "{ref.passport.500}",
+      "$description": "Vurgulanan ikon: seçili sekme, menü satırı"
     },
     "correct": {
       "$type": "color",
-      "$value": "{ref.city-park.800}"
+      "$value": "{ref.city-park.800}",
+      "$description": "Doğru işareti"
     },
     "not-yet": {
       "$type": "color",
-      "$value": "{ref.street-light.800}"
+      "$value": "{ref.street-light.800}",
+      "$description": "\"Henüz değil\" oku"
     },
     "info": {
       "$type": "color",
-      "$value": "{ref.passport.500}"
+      "$value": "{ref.passport.500}",
+      "$description": "Bilgi ikonu"
     },
     "ink": {
       "$type": "color",
@@ -402,7 +443,8 @@
     },
     "disabled": {
       "$type": "color",
-      "$value": "{ref.night-train.500}"
+      "$value": "{ref.night-train.500}",
+      "$description": "Kapalı kontrolün ikonu"
     }
   },
   "chart": {
@@ -465,7 +507,8 @@
       },
       "paw": {
         "$type": "color",
-        "$value": "{ref.dusk.300}"
+        "$value": "{ref.dusk.300}",
+        "$description": "Lila zeminin dev izi"
       }
     },
     "dusk": {
@@ -476,7 +519,8 @@
       },
       "paw": {
         "$type": "color",
-        "$value": "{ref.dusk.450}"
+        "$value": "{ref.dusk.450}",
+        "$description": "Dusk zeminin dev izi"
       }
     },
     "paper": {
@@ -487,7 +531,8 @@
       },
       "paw": {
         "$type": "color",
-        "$value": "{ref.paper.200}"
+        "$value": "{ref.paper.200}",
+        "$description": "Pasaport kâğıdının dev izi"
       }
     },
     "sun": {
@@ -498,27 +543,32 @@
       },
       "paw": {
         "$type": "color",
-        "$value": "{ref.street-light.200}"
+        "$value": "{ref.street-light.200}",
+        "$description": "Sarı zeminin dev izi"
       }
     },
     "mint": {
       "surface": {
         "$type": "color",
-        "$value": "{ref.city-park.100}"
+        "$value": "{ref.city-park.100}",
+        "$description": "Yeşil zemin"
       },
       "paw": {
         "$type": "color",
-        "$value": "{ref.city-park.200}"
+        "$value": "{ref.city-park.200}",
+        "$description": "Yeşil zeminin dev izi"
       }
     },
     "coral": {
       "surface": {
         "$type": "color",
-        "$value": "{ref.reef.100}"
+        "$value": "{ref.reef.100}",
+        "$description": "Mercan zemin"
       },
       "paw": {
         "$type": "color",
-        "$value": "{ref.reef.200}"
+        "$value": "{ref.reef.200}",
+        "$description": "Mercan zeminin dev izi"
       }
     },
     "passport": {
@@ -529,7 +579,8 @@
       },
       "paw": {
         "$type": "color",
-        "$value": "{ref.passport.600}"
+        "$value": "{ref.passport.600}",
+        "$description": "Passport zeminin dev izi"
       }
     },
     "night": {
@@ -540,7 +591,8 @@
       },
       "paw": {
         "$type": "color",
-        "$value": "{ref.night-train.600}"
+        "$value": "{ref.night-train.600}",
+        "$description": "Gece zemininin dev izi"
       }
     },
     "street-light": {
@@ -551,7 +603,8 @@
       },
       "paw": {
         "$type": "color",
-        "$value": "{ref.street-light.500}"
+        "$value": "{ref.street-light.500}",
+        "$description": "Street Light zeminin dev izi"
       }
     }
   },
@@ -564,7 +617,8 @@
       },
       "text": {
         "$type": "color",
-        "$value": "{ref.white}"
+        "$value": "{ref.white}",
+        "$description": "Passport mürekkebinin üstündeki yazı"
       }
     },
     "dusk": {
@@ -575,7 +629,8 @@
       },
       "text": {
         "$type": "color",
-        "$value": "{ref.night-train.700}"
+        "$value": "{ref.night-train.700}",
+        "$description": "Dusk mürekkebinin üstündeki yazı"
       }
     },
     "city-park": {
@@ -586,7 +641,8 @@
       },
       "text": {
         "$type": "color",
-        "$value": "{ref.night-train.700}"
+        "$value": "{ref.night-train.700}",
+        "$description": "City Park mürekkebinin üstündeki yazı"
       }
     },
     "street-light": {
@@ -597,7 +653,8 @@
       },
       "text": {
         "$type": "color",
-        "$value": "{ref.night-train.700}"
+        "$value": "{ref.night-train.700}",
+        "$description": "Street Light mürekkebinin üstündeki yazı"
       }
     },
     "night-train": {
@@ -608,7 +665,8 @@
       },
       "text": {
         "$type": "color",
-        "$value": "{ref.white}"
+        "$value": "{ref.white}",
+        "$description": "Night Train mürekkebinin üstündeki yazı"
       }
     }
   },

@@ -16,10 +16,7 @@
     },
     "gap": {
       "$type": "dimension",
-      "$value": {
-        "value": 4,
-        "unit": "px"
-      },
+      "$value": "{inner.xs}",
       "$description": "Geri butonu ile başlık arası"
     },
     "action-gap": {

@@ -281,6 +281,7 @@ function checkLayers(tokens: TokenRecord[], byId: Map<string, TokenRecord>, rawO
     typeof v === 'string' ? [...v.matchAll(/\{([^{}]+)\}/g)].map((m) => m[1]!) : Array.isArray(v) ? v.flatMap(references) : isObject(v) ? Object.values(v).flatMap(references) : [];
   for (const token of tokens) {
     if (token.layer === 'ref') continue;
+    if (token.layer === 'semantic' && !token.description) problems.push(`${token.id} ne için, yazmıyor. "$description" ekle (${token.file}).`);
     for (const color of colorModes) {
       const value = rawOf(token.id, color, 'child')?.$value;
       const refs = references(value);

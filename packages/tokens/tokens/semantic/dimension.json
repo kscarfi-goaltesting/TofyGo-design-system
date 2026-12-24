@@ -3,7 +3,8 @@
     "$type": "dimension",
     "$description": "Bileşenler arası boşluk. Hep 8’in katı.",
     "none": {
-      "$value": "{ref.space.0}"
+      "$value": "{ref.space.0}",
+      "$description": "Bitişik"
     },
     "xs": {
       "$value": "{ref.space.2}",
@@ -28,6 +29,30 @@
     "2xl": {
       "$value": "{ref.space.16}",
       "$description": "Geniş ekranda bölümler arası"
+    }
+  },
+  "inner": {
+    "$type": "dimension",
+    "$description": "Parçanın kendi içi: dolgu ve aralık. 4'ün katı. Bileşenler arası boşluk `space`ten gelir.",
+    "xs": {
+      "$value": "{ref.space.1}",
+      "$description": "İki satır arası, ikon ile küçük yazı"
+    },
+    "sm": {
+      "$value": "{ref.space.2}",
+      "$description": "Üst ve alt pay, küçük parçalar arası"
+    },
+    "md": {
+      "$value": "{ref.space.3}",
+      "$description": "Satırın ve küçük kontrolün yan payı"
+    },
+    "lg": {
+      "$value": "{ref.space.4}",
+      "$description": "Alanın ve orta kontrolün yan payı"
+    },
+    "xl": {
+      "$value": "{ref.space.5}",
+      "$description": "Büyük kontrolün yan payı"
     }
   },
   "size": {
@@ -63,13 +88,16 @@
     "icon": {
       "$type": "dimension",
       "sm": {
-        "$value": "{ref.size.24}"
+        "$value": "{ref.size.24}",
+        "$description": "Butonda ve satırda ikon"
       },
       "md": {
-        "$value": "{ref.size.32}"
+        "$value": "{ref.size.32}",
+        "$description": "Kartta ve boş ekranda ikon"
       },
       "lg": {
-        "$value": "{ref.size.48}"
+        "$value": "{ref.size.48}",
+        "$description": "Tek başına duran büyük ikon"
       }
     },
     "content": {
@@ -94,43 +122,54 @@
       "$type": "dimension",
       "$description": "Buton köşesi: yüksekliğin yaklaşık %36’sı.",
       "xs": {
-        "$value": "{ref.radius.12}"
+        "$value": "{ref.radius.12}",
+        "$description": "32 px yüksek kontrol"
       },
       "sm": {
-        "$value": "{ref.radius.14}"
+        "$value": "{ref.radius.14}",
+        "$description": "40 px yüksek kontrol"
       },
       "md": {
-        "$value": "{ref.radius.16}"
+        "$value": "{ref.radius.16}",
+        "$description": "48 px yüksek kontrol"
       },
       "lg": {
-        "$value": "{ref.radius.20}"
+        "$value": "{ref.radius.20}",
+        "$description": "56 px yüksek kontrol"
       },
       "xl": {
-        "$value": "{ref.radius.24}"
+        "$value": "{ref.radius.24}",
+        "$description": "64 px yüksek kontrol"
       }
     },
     "field": {
       "$type": "dimension",
       "$description": "Giriş alanı ve şık köşesi: 16 px’i geçmez.",
       "xs": {
-        "$value": "{ref.radius.12}"
+        "$value": "{ref.radius.12}",
+        "$description": "32 px yüksek alan"
       },
       "sm": {
-        "$value": "{ref.radius.14}"
+        "$value": "{ref.radius.14}",
+        "$description": "40 px yüksek alan"
       },
       "md": {
-        "$value": "{ref.radius.16}"
+        "$value": "{ref.radius.16}",
+        "$description": "48 px yüksek alan"
       },
       "lg": {
-        "$value": "{ref.radius.16}"
+        "$value": "{ref.radius.16}",
+        "$description": "56 px yüksek alan ve şık"
       },
       "xl": {
-        "$value": "{ref.radius.16}"
+        "$value": "{ref.radius.16}",
+        "$description": "64 px yüksek alan ve şık"
       }
     },
     "card": {
       "$type": "dimension",
-      "$value": "{ref.radius.24}"
+      "$value": "{ref.radius.24}",
+      "$description": "Kart, pencere ve panel"
     },
     "inner": {
       "$type": "dimension",

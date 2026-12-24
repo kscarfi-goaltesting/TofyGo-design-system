@@ -7,18 +7,12 @@
     },
     "gap": {
       "$type": "dimension",
-      "$value": {
-        "value": 4,
-        "unit": "px"
-      },
+      "$value": "{inner.xs}",
       "$description": "Yazı ile ok arası"
     },
     "bleed": {
       "$type": "dimension",
-      "$value": {
-        "value": 12,
-        "unit": "px"
-      },
+      "$value": "{inner.md}",
       "$description": "Basılı zeminin yazıdan taşan payı"
     },
     "radius": {

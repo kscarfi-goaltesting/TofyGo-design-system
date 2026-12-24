@@ -1,17 +1,81 @@
 {
   "$description": "Pagination: sayfa numaraları. Okları IconButton çizer",
   "pagination": {
-    "size": { "$type": "dimension", "xs": { "$value": "{size.control.xs}" }, "sm": { "$value": "{size.control.sm}" }, "md": { "$value": "{size.control.md}" } },
-    "radius": { "$type": "dimension", "xs": { "$value": "{radius.control.xs}" }, "sm": { "$value": "{radius.control.sm}" }, "md": { "$value": "{radius.control.md}" } },
-    "type": { "$type": "typography", "xs": { "$value": "{type.control.xs}" }, "sm": { "$value": "{type.control.sm}" }, "md": { "$value": "{type.control.md}" } },
-    "gap": { "$type": "dimension", "$description": "Dokunma alanı her boyda 48 px. Küçük kutuların arası açılır ki iki alanın arasında 8 px kalsın", "xs": { "$value": { "value": 24, "unit": "px" } }, "sm": { "$value": { "value": 16, "unit": "px" } }, "md": { "$value": { "value": 8, "unit": "px" } } },
-    "short-width": { "$type": "dimension", "$value": { "value": 80, "unit": "px" }, "$description": "\"3 / 12\" yazısının yeri. Sayı uzayınca oklar kaymaz" },
+    "size": {
+      "$type": "dimension",
+      "xs": {
+        "$value": "{size.control.xs}"
+      },
+      "sm": {
+        "$value": "{size.control.sm}"
+      },
+      "md": {
+        "$value": "{size.control.md}"
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "xs": {
+        "$value": "{radius.control.xs}"
+      },
+      "sm": {
+        "$value": "{radius.control.sm}"
+      },
+      "md": {
+        "$value": "{radius.control.md}"
+      }
+    },
+    "type": {
+      "$type": "typography",
+      "xs": {
+        "$value": "{type.control.xs}"
+      },
+      "sm": {
+        "$value": "{type.control.sm}"
+      },
+      "md": {
+        "$value": "{type.control.md}"
+      }
+    },
+    "gap": {
+      "$type": "dimension",
+      "$description": "Dokunma alanı her boyda 48 px. Küçük kutuların arası açılır ki iki alanın arasında 8 px kalsın",
+      "xs": {
+        "$value": "{space.md}"
+      },
+      "sm": {
+        "$value": "{inner.lg}"
+      },
+      "md": {
+        "$value": "{inner.sm}"
+      }
+    },
+    "short-width": {
+      "$type": "dimension",
+      "$value": {
+        "value": 80,
+        "unit": "px"
+      },
+      "$description": "\"3 / 12\" yazısının yeri. Sayı uzayınca oklar kaymaz"
+    },
     "$type": "color",
-    "text": { "$value": "{text.default}" },
-    "soft": { "$value": "{text.soft}" },
-    "pressed": { "$value": "{fill.neutral.pressed}" },
-    "current-fill": { "$value": "{fill.primary.default}" },
-    "current-text": { "$value": "{text.on-primary}" },
-    "disabled": { "$value": "{text.disabled}" }
+    "text": {
+      "$value": "{text.default}"
+    },
+    "soft": {
+      "$value": "{text.soft}"
+    },
+    "pressed": {
+      "$value": "{fill.neutral.pressed}"
+    },
+    "current-fill": {
+      "$value": "{fill.primary.default}"
+    },
+    "current-text": {
+      "$value": "{text.on-primary}"
+    },
+    "disabled": {
+      "$value": "{text.disabled}"
+    }
   }
 }

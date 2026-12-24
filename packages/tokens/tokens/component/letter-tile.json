@@ -4,17 +4,11 @@
     "width": {
       "lg": {
         "$type": "dimension",
-        "$value": {
-          "value": 48,
-          "unit": "px"
-        }
+        "$value": "{size.touch}"
       },
       "xl": {
         "$type": "dimension",
-        "$value": {
-          "value": 56,
-          "unit": "px"
-        }
+        "$value": "{size.control.lg}"
       }
     },
     "height": {

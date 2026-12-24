@@ -38,10 +38,7 @@
       "size": {
         "$type": "dimension",
         "md": {
-          "$value": {
-            "value": 64,
-            "unit": "px"
-          }
+          "$value": "{size.control.xl}"
         },
         "lg": {
           "$value": {
@@ -79,10 +76,7 @@
     "jump": {
       "size": {
         "$type": "dimension",
-        "$value": {
-          "value": 56,
-          "unit": "px"
-        }
+        "$value": "{size.control.lg}"
       },
       "radius": {
         "$type": "dimension",

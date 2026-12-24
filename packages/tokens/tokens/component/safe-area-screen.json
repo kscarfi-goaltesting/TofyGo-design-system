@@ -21,6 +21,14 @@
         "$value": "{size.content.wide}",
         "$description": "Tablolu yetişkin ekranı"
       }
+    },
+    "room": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$description": "Kendi kayan kutunun kenarında odak halkasına ve satırın basılı tonuna kalan yer"
     }
   }
 }

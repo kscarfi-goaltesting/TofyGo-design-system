@@ -16,7 +16,11 @@ const same: { ids: string[]; modes: readonly ColorMode[]; why: string }[] = [
   { ids: ['fill.not-yet.subtle', 'tone.sun.surface'], modes: colorModes, why: '"Henüz değil" zemini güneş yüzeyidir' },
   { ids: ['fill.primary.subtle', 'fill.info.subtle'], modes: colorModes, why: 'Bilgi ayrı bir renk değildir, ana rengin açık tonudur' },
   { ids: ['fill.primary.subtle', 'fill.info.subtle', 'tone.lilac.surface'], modes: ['light', 'light-high'], why: 'Açık modda ana rengin açık tonu lila yüzeydir' },
-  { ids: ['fill.primary.subtle', 'fill.info.subtle', 'fill.critical.subtle', 'tone.dusk.surface'], modes: ['dark', 'dark-high'], why: 'Koyu modda sakin zemin tektir. Kırmızı yoktur: silme işini ikon ve kelime anlatır' },
+  {
+    ids: ['fill.primary.subtle', 'fill.info.subtle', 'fill.critical.subtle', 'tone.dusk.surface'],
+    modes: ['dark', 'dark-high'],
+    why: 'Koyu modda sakin zemin tektir. Kırmızı yoktur: silme işini ikon ve kelime anlatır',
+  },
 ];
 
 const surface = /^(tone\..+\.surface|fill\..+\.subtle)$/;
@@ -39,5 +43,35 @@ test('aynı modda iki farklı yüzey tonu birbirinden ayrılır', async () => {
     );
   });
   assert.deepEqual(problems, []);
-  assert.deepEqual(same.filter(({ why }) => !used.has(why)).map(({ why }) => why), [], 'listede artık aynı olmayan bir satır var');
+  assert.deepEqual(
+    same.filter(({ why }) => !used.has(why)).map(({ why }) => why),
+    [],
+    'listede artık aynı olmayan bir satır var',
+  );
+});
+
+test('haber kutusunda ikonun yastığı kutunun zemininden ayrılır', async () => {
+  const table = await loadTokens();
+  const at = (id: string, mode: ColorMode) => {
+    const token = table.tokens.find((one) => one.id === id);
+    assert.ok(token, `${id} yok`);
+    return new Color(hexOf(token.values[`${mode}|child`] as Parameters<typeof hexOf>[0]));
+  };
+  // Hangi tonun hangi kutuda durabildiği tiplerden gelir: `neutral` yalnızca Toast'ta, `critical` yalnızca Alert ve Banner'dadır.
+  const boxes: Record<string, string[]> = {
+    info: ['alert.fill', 'banner.fill', 'toast.fill'],
+    correct: ['alert.fill', 'banner.fill', 'toast.fill'],
+    'not-yet': ['alert.fill', 'banner.fill', 'toast.fill'],
+    critical: ['alert.fill', 'banner.fill'],
+    neutral: ['toast.fill'],
+  };
+  const problems = colorModes.flatMap((mode) =>
+    Object.entries(boxes).flatMap(([tone, fills]) =>
+      fills.flatMap((fill) => {
+        const difference = at(`notice.cushion.${tone}`, mode).deltaE(at(fill, mode), 'OK');
+        return difference >= enough ? [] : [`${mode}: notice.cushion.${tone} ile ${fill} arasında ${difference.toFixed(4)}, en az ${enough} olmalı`];
+      }),
+    ),
+  );
+  assert.deepEqual(problems, []);
 });

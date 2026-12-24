@@ -27,10 +27,7 @@
     },
     "gap": {
       "$type": "dimension",
-      "$value": {
-        "value": 8,
-        "unit": "px"
-      }
+      "$value": "{inner.sm}"
     },
     "ring": {
       "$type": "dimension",
@@ -46,10 +43,7 @@
       },
       "padding": {
         "$type": "dimension",
-        "$value": {
-          "value": 16,
-          "unit": "px"
-        }
+        "$value": "{inner.lg}"
       },
       "radius": {
         "$type": "dimension",
@@ -63,10 +57,7 @@
     "words": {
       "padding": {
         "$type": "dimension",
-        "$value": {
-          "value": 16,
-          "unit": "px"
-        }
+        "$value": "{inner.lg}"
       },
       "type": {
         "$type": "typography",

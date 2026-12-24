@@ -92,10 +92,7 @@
     },
     "gap": {
       "$type": "dimension",
-      "$value": {
-        "value": 12,
-        "unit": "px"
-      },
+      "$value": "{inner.md}",
       "$description": "Kutu ile yazı arası"
     },
     "text-gap": {
@@ -113,10 +110,7 @@
     },
     "padding-block": {
       "$type": "dimension",
-      "$value": {
-        "value": 8,
-        "unit": "px"
-      },
+      "$value": "{inner.sm}",
       "$description": "Yazı uzayınca üstte ve altta kalan boşluk"
     },
     "spacing": {

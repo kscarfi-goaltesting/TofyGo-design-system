@@ -4,10 +4,7 @@
     "gap": {
       "$type": "dimension",
       "sm": {
-        "$value": {
-          "value": 4,
-          "unit": "px"
-        }
+        "$value": "{inner.xs}"
       },
       "md": {
         "$value": "{space.xs}"

@@ -19,22 +19,13 @@
     "gap": {
       "$type": "dimension",
       "sm": {
-        "$value": {
-          "value": 4,
-          "unit": "px"
-        }
+        "$value": "{inner.xs}"
       },
       "md": {
-        "$value": {
-          "value": 4,
-          "unit": "px"
-        }
+        "$value": "{inner.xs}"
       },
       "lg": {
-        "$value": {
-          "value": 8,
-          "unit": "px"
-        }
+        "$value": "{inner.sm}"
       }
     },
     "rise": {

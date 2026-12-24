@@ -14,16 +14,10 @@
       "$type": "dimension",
       "$description": "En geniş hâli. Dar kapta kutular birlikte daralır",
       "lg": {
-        "$value": {
-          "value": 48,
-          "unit": "px"
-        }
+        "$value": "{size.touch}"
       },
       "xl": {
-        "$value": {
-          "value": 56,
-          "unit": "px"
-        }
+        "$value": "{size.control.lg}"
       }
     },
     "radius": {

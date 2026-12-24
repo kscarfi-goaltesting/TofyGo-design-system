@@ -45,10 +45,7 @@
     },
     "gap": {
       "$type": "dimension",
-      "$value": {
-        "value": 4,
-        "unit": "px"
-      }
+      "$value": "{inner.xs}"
     },
     "text-gap": {
       "$type": "dimension",

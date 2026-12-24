@@ -1,6 +1,6 @@
 {
   "$description": "Her modda ölçülen renk çiftleri. Sayı beklenenden farklıysa derleme durur: bir çift sessizce kaybolmasın.",
-  "expected": 934,
+  "expected": 942,
   "minimum": {
     "normal": {
       "text": 4.5,
@@ -408,6 +408,7 @@
       ],
       "on": [
         "fill.info.subtle",
+        "fill.secondary.default",
         "surface.canvas",
         "surface.default",
         "surface.raised"

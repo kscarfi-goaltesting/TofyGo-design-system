@@ -23,10 +23,7 @@
     },
     "text-gap": {
       "$type": "dimension",
-      "$value": {
-        "value": 4,
-        "unit": "px"
-      },
+      "$value": "{inner.xs}",
       "$description": "Cümle ile altındaki yardımcı satırın arası"
     },
     "width": {

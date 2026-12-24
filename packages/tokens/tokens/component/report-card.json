@@ -40,10 +40,7 @@
       },
       "text-gap": {
         "$type": "dimension",
-        "$value": {
-          "value": 4,
-          "unit": "px"
-        },
+        "$value": "{inner.xs}",
         "$description": "\"Next step\" ile cümle arası"
       },
       "radius": {

@@ -36,10 +36,7 @@
     "padding": {
       "md": {
         "$type": "dimension",
-        "$value": {
-          "value": 12,
-          "unit": "px"
-        }
+        "$value": "{inner.md}"
       },
       "lg": {
         "$type": "dimension",

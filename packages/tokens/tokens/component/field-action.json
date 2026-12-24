@@ -11,22 +11,13 @@
         }
       },
       "sm": {
-        "$value": {
-          "value": 4,
-          "unit": "px"
-        }
+        "$value": "{inner.xs}"
       },
       "md": {
-        "$value": {
-          "value": 4,
-          "unit": "px"
-        }
+        "$value": "{inner.xs}"
       },
       "lg": {
-        "$value": {
-          "value": 4,
-          "unit": "px"
-        }
+        "$value": "{inner.xs}"
       }
     },
     "quiet": {

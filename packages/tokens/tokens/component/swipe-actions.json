@@ -14,26 +14,17 @@
     },
     "gap": {
       "$type": "dimension",
-      "$value": {
-        "value": 8,
-        "unit": "px"
-      },
+      "$value": "{inner.sm}",
       "$description": "İki iş arası ve satır ile iş arası"
     },
     "icon-gap": {
       "$type": "dimension",
-      "$value": {
-        "value": 4,
-        "unit": "px"
-      },
+      "$value": "{inner.xs}",
       "$description": "İkon ile kelime arası"
     },
     "padding": {
       "$type": "dimension",
-      "$value": {
-        "value": 4,
-        "unit": "px"
-      }
+      "$value": "{inner.xs}"
     },
     "bleed": {
       "$type": "dimension",

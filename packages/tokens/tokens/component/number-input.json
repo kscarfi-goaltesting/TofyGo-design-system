@@ -8,14 +8,13 @@
         "unit": "px"
       },
       "$description": "İki buton birbirine yakın kalır, el uzağa gitmez. Yazıyla birlikte büyür",
-      "$extensions": { "com.tofygo.with-text": true }
+      "$extensions": {
+        "com.tofygo.with-text": true
+      }
     },
     "gap": {
       "$type": "dimension",
-      "$value": {
-        "value": 4,
-        "unit": "px"
-      },
+      "$value": "{inner.xs}",
       "$description": "Sayı ile birimi arası"
     }
   }

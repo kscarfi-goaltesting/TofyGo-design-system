@@ -16,33 +16,21 @@
     "padding": {
       "md": {
         "$type": "dimension",
-        "$value": {
-          "value": 16,
-          "unit": "px"
-        }
+        "$value": "{inner.lg}"
       },
       "lg": {
         "$type": "dimension",
-        "$value": {
-          "value": 20,
-          "unit": "px"
-        }
+        "$value": "{inner.xl}"
       }
     },
     "padding-inline": {
       "md": {
         "$type": "dimension",
-        "$value": {
-          "value": 20,
-          "unit": "px"
-        }
+        "$value": "{inner.xl}"
       },
       "lg": {
         "$type": "dimension",
-        "$value": {
-          "value": 24,
-          "unit": "px"
-        }
+        "$value": "{space.md}"
       }
     },
     "width": {

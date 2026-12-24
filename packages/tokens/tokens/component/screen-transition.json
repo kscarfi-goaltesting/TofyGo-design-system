@@ -12,10 +12,7 @@
       },
       "gap": {
         "$type": "dimension",
-        "$value": {
-          "value": 16,
-          "unit": "px"
-        }
+        "$value": "{inner.lg}"
       },
       "bottom": {
         "$type": "dimension",

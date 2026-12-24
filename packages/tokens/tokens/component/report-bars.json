@@ -70,10 +70,7 @@
       },
       "gap": {
         "$type": "dimension",
-        "$value": {
-          "value": 4,
-          "unit": "px"
-        }
+        "$value": "{inner.xs}"
       },
       "empty": {
         "$type": "color",
@@ -91,18 +88,12 @@
         "$value": "{space.sm}"
       },
       "lg": {
-        "$value": {
-          "value": 20,
-          "unit": "px"
-        }
+        "$value": "{inner.xl}"
       }
     },
     "label-gap": {
       "$type": "dimension",
-      "$value": {
-        "value": 4,
-        "unit": "px"
-      },
+      "$value": "{inner.xs}",
       "$description": "Dar kapta ad ile altındaki çubuk arası"
     },
     "space": {

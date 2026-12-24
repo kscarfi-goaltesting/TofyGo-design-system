@@ -4,45 +4,129 @@
     "day": {
       "$type": "dimension",
       "$description": "Gün kutusunun yüksekliği ve en çok genişliği. Dar kapta `lg` da `md` kadar daralır; `md` kutusu yedi kez sığmıyorsa dar biçime geçilir",
-      "md": { "$value": "{size.control.md}" },
-      "lg": { "$value": "{size.control.lg}" }
+      "md": {
+        "$value": "{size.control.md}"
+      },
+      "lg": {
+        "$value": "{size.control.lg}"
+      }
     },
     "radius": {
       "$type": "dimension",
       "$description": "Yastık köşe",
-      "md": { "$value": "{radius.control.md}" },
-      "lg": { "$value": "{radius.control.lg}" }
+      "md": {
+        "$value": "{radius.control.md}"
+      },
+      "lg": {
+        "$value": "{radius.control.lg}"
+      }
     },
-    "gap": { "$type": "dimension", "$value": "{space.xs}", "$description": "Ay adı, gün adları ve ızgara arası; dar biçimde kutular arası" },
-    "overhang": { "$type": "dimension", "$value": "{space.sm}", "$description": "Gün kutuları kabın iç boşluğuna iki yanda en çok bu kadar taşar" },
-    "inset": { "$type": "dimension", "$value": { "value": 2, "unit": "px" }, "$description": "Yastık 48 px’lik kutunun bu kadar içinde durur" },
-    "dot": { "$type": "dimension", "$value": { "value": 4, "unit": "px" }, "$description": "Bugünün noktası" },
-    "dot-gap": { "$type": "dimension", "$value": { "value": 4, "unit": "px" }, "$description": "Nokta ile çerçeve arası" },
-    "section-gap": { "$type": "dimension", "$value": "{space.sm}", "$description": "Seçim satırı, ay adı, ızgara ve alttaki cümle arası" },
-    "slide": { "$type": "dimension", "$value": { "value": 48, "unit": "px" }, "$description": "Yeni ay bu kadar yandan gelir" },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.xs}",
+      "$description": "Ay adı, gün adları ve ızgara arası; dar biçimde kutular arası"
+    },
+    "overhang": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Gün kutuları kabın iç boşluğuna iki yanda en çok bu kadar taşar"
+    },
+    "inset": {
+      "$type": "dimension",
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      },
+      "$description": "Yastık 48 px’lik kutunun bu kadar içinde durur"
+    },
+    "dot": {
+      "$type": "dimension",
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      },
+      "$description": "Bugünün noktası"
+    },
+    "dot-gap": {
+      "$type": "dimension",
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      },
+      "$description": "Nokta ile çerçeve arası"
+    },
+    "section-gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Seçim satırı, ay adı, ızgara ve alttaki cümle arası"
+    },
+    "slide": {
+      "$type": "dimension",
+      "$value": {
+        "value": 48,
+        "unit": "px"
+      },
+      "$description": "Yeni ay bu kadar yandan gelir"
+    },
     "type": {
       "$type": "typography",
-      "md": { "$value": "{type.field.md}" },
-      "lg": { "$value": "{type.field.lg}" }
+      "md": {
+        "$value": "{type.field.md}"
+      },
+      "lg": {
+        "$value": "{type.field.lg}"
+      }
     },
     "strong": {
       "$type": "typography",
       "$description": "Seçili gün",
-      "md": { "$value": "{type.control.md}" },
-      "lg": { "$value": "{type.control.lg}" }
+      "md": {
+        "$value": "{type.control.md}"
+      },
+      "lg": {
+        "$value": "{type.control.lg}"
+      }
     },
-    "part": { "$type": "typography", "$value": "{type.field.sm}", "$description": "Dar biçimde ay ve yıl adları" },
-    "part-strong": { "$type": "typography", "$value": "{type.control.sm}" },
-    "weekday": { "$type": "typography", "$value": "{type.helper}", "$description": "Gün adı: ızgaranın başında, dar biçimde sayının altında" },
+    "part": {
+      "$type": "typography",
+      "$value": "{type.field.sm}",
+      "$description": "Dar biçimde ay ve yıl adları"
+    },
+    "part-strong": {
+      "$type": "typography",
+      "$value": "{type.control.sm}"
+    },
+    "weekday": {
+      "$type": "typography",
+      "$value": "{type.helper}",
+      "$description": "Gün adı: ızgaranın başında, dar biçimde sayının altında"
+    },
     "text": {
       "$type": "color",
-      "default": { "$value": "{text.default}" },
-      "soft": { "$value": "{text.soft}" },
-      "selected": { "$value": "{text.on-primary}" },
-      "disabled": { "$value": "{text.disabled}" }
+      "default": {
+        "$value": "{text.default}"
+      },
+      "soft": {
+        "$value": "{text.soft}"
+      },
+      "selected": {
+        "$value": "{text.on-primary}"
+      },
+      "disabled": {
+        "$value": "{text.disabled}"
+      }
     },
-    "pressed": { "$type": "color", "$value": "{fill.neutral.pressed}" },
-    "selected": { "$type": "color", "$value": "{fill.primary.default}" },
-    "today": { "$type": "color", "$value": "{border.selected}" }
+    "pressed": {
+      "$type": "color",
+      "$value": "{fill.neutral.pressed}"
+    },
+    "selected": {
+      "$type": "color",
+      "$value": "{fill.primary.default}"
+    },
+    "today": {
+      "$type": "color",
+      "$value": "{border.selected}"
+    }
   }
 }
