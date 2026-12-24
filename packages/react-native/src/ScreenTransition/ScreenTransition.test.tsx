@@ -1,0 +1,45 @@
+import { Text } from 'react-native';
+import { act, fireEvent } from '@testing-library/react-native';
+import { render } from '../../test/render.tsx';
+import { ScreenTransition, type ScreenTransitionProps } from './ScreenTransition.tsx';
+
+const screen = (key: string, extra: Partial<ScreenTransitionProps> = {}) => (
+  <ScreenTransition screenKey={key} {...extra}>
+    <Text>Screen {key}</Text>
+  </ScreenTransition>
+);
+const wait = (ms: number) => act(async () => new Promise((done) => setTimeout(done, ms)));
+const hidden = { includeHiddenElements: true };
+
+describe('ScreenTransition', () => {
+  it('ilk ekran hareketsiz gelir', async () => {
+    const onEnd = jest.fn();
+    const { getByText } = await render(screen('one', { onEnd }));
+    expect(getByText('Screen one')).toBeOnTheScreen();
+    await wait(400);
+    expect(onEnd).not.toHaveBeenCalled();
+  });
+
+  it('eski ekran okuyucuya kapanır, geçiş bitince kalkar', async () => {
+    const onEnd = jest.fn();
+    const { getByText, queryByText, update } = await render(screen('one', { onEnd }));
+    await update(screen('two', { onEnd }));
+    expect(getByText('Screen two')).toBeOnTheScreen();
+    expect(queryByText('Screen one')).toBeNull();
+    expect(getByText('Screen one', hidden)).toBeOnTheScreen();
+    await wait(400);
+    expect(queryByText('Screen one', hidden)).toBeNull();
+    expect(onEnd).toHaveBeenCalledTimes(1);
+  });
+
+  it('dar kapta yeni şehre Tofy ile geçilir', async () => {
+    const onEnd = jest.fn();
+    const { getByText, getByTestId, update } = await render(screen('one', { kind: 'city', onEnd, testID: 'box' }));
+    await fireEvent(getByTestId('box'), 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 360, height: 640 } } });
+    await update(screen('two', { kind: 'city', onEnd, testID: 'box' }));
+    await wait(400);
+    // Sayfa geçişi bu sürede biterdi: Tofy hâlâ yürüyor.
+    expect(onEnd).not.toHaveBeenCalled();
+    expect(getByText('Screen two')).toBeOnTheScreen();
+  });
+});

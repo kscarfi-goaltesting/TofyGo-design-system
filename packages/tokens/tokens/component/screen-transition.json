@@ -1,0 +1,40 @@
+{
+  "$description": "ScreenTransition: iki ekranın arası",
+  "screen-transition": {
+    "steps": {
+      "size": {
+        "$type": "dimension",
+        "$value": {
+          "value": 32,
+          "unit": "px"
+        },
+        "$description": "Yolun izi"
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        }
+      },
+      "bottom": {
+        "$type": "dimension",
+        "$value": {
+          "value": 96,
+          "unit": "px"
+        },
+        "$description": "İzlerin ekranın altından uzaklığı"
+      },
+      "fill": {
+        "$type": "color",
+        "$value": "{icon.primary}",
+        "$description": "Kısa süre görünen iz"
+      }
+    },
+    "walk": {
+      "$type": "color",
+      "$value": "{tone.lilac.surface}",
+      "$description": "Tofy'nin geçtiği tek renk zemin"
+    }
+  }
+}
