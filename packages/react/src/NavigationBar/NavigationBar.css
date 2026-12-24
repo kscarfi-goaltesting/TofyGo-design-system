@@ -40,7 +40,8 @@
 
 .tg-navigation-bar__list > :where(li) {
   flex: 1 1 0%;
-  min-inline-size: min-content;
+  /* `auto`: en uzun kelimesinden dar olmaz, ama çubuktan geniş de olmaz. */
+  min-inline-size: auto;
   max-inline-size: 100%;
 }
 

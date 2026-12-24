@@ -50,7 +50,7 @@ export function NavigationBar({ label, items, value, onChange, size: asked, test
        */}
       <View role="tablist" aria-label={label ?? messages.label} style={[styles.list, { gap: token.gap, maxWidth: t.size.content.default }]}>
         {items.map(({ id, icon, selectedIcon, label: name, notice }) => (
-          <View key={id} style={[styles.cell, { minWidth: Math.max(t.size.touch, words[name] ?? 0) }]}>
+          <View key={id} style={[styles.cell, { minWidth: Math.max(t.size.touch, Math.min(words[name] ?? 0, width - 2 * edge)) }]}>
             <NavigationButton
               upright
               icon={(id === value && selectedIcon) || icon}
