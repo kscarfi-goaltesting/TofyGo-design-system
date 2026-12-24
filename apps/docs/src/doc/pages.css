@@ -139,11 +139,26 @@
 
 .doc-roles > li {
   display: grid;
-  grid-template-columns: 7rem 1fr auto;
-  gap: var(--tg-space-sm);
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 var(--tg-space-sm);
   align-items: baseline;
   padding: var(--tg-space-sm) var(--tg-space-md);
   border-radius: var(--tg-radius-inner);
+}
+
+.doc-roles > li > span {
+  grid-row: 2;
+  grid-column: 1 / -1;
+}
+
+@container doc (min-width: tg(breakpoint.md)) {
+  .doc-roles > li {
+    grid-template-columns: 7rem minmax(0, 1fr) auto;
+  }
+
+  .doc-roles > li > span {
+    grid-area: auto;
+  }
 }
 
 .doc-pair > * > .doc-live {
@@ -186,6 +201,11 @@
 .doc-checker__result strong {
   font: var(--tg-type-card-wide);
   font-variant-numeric: tabular-nums;
+}
+
+/* İkon da kutunun yazı rengindedir: zemin seçilen token'dan gelir, sayfanın temasından değil. */
+.doc-checker__mode .tg-icon {
+  color: inherit;
 }
 
 .doc-checker__pass {
@@ -472,9 +492,13 @@
 }
 
 /* Boşluk ve boyut */
+.doc-spaces > li:last-child {
+  border: 0;
+}
+
 .doc-spaces > li {
   display: grid;
-  grid-template-columns: 7.5rem 4rem 1fr;
+  grid-template-columns: 7.5rem auto minmax(0, 1fr);
   gap: var(--tg-space-xs) var(--tg-space-md);
   align-items: center;
   padding-block: var(--tg-space-sm);
@@ -482,7 +506,12 @@
 }
 
 .doc-spaces > li > :last-child {
-  grid-column: 3;
+  grid-column: 1 / -1;
+}
+
+.doc-spaces code {
+  justify-self: end;
+  white-space: nowrap;
 }
 
 .doc-spaces__gap {
@@ -503,6 +532,10 @@
 
   .doc-spaces > li > :last-child {
     grid-column: 4;
+  }
+
+  .doc-spaces code {
+    justify-self: start;
   }
 }
 
@@ -537,13 +570,14 @@
 .doc-touch__item {
   position: relative;
   display: grid;
-  gap: var(--tg-space-md);
-  justify-items: center;
+  grid-template-rows: var(--tg-size-touch) auto;
+  gap: var(--tg-space-xs);
+  place-items: center;
 }
 
 .doc-touch__item::before {
   position: absolute;
-  inset-block-start: 50%;
+  inset-block-start: 0;
   inset-inline-start: 50%;
   z-index: 1;
   inline-size: var(--tg-size-touch);
@@ -551,14 +585,14 @@
   border: 2px dashed var(--tg-border-not-yet);
   border-radius: 8px;
   content: '';
-  transform: translate(-50%, calc(-50% - 1.35rem));
+  transform: translateX(-50%);
   pointer-events: none;
 }
 
 .doc-corners {
   display: grid;
   gap: var(--tg-space-md);
-  grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
 }
 
 .doc-corners > li {
@@ -975,13 +1009,13 @@
   }
 }
 
-:is(.doc-gallery__list button, .doc-icon, .doc-motiontile, .doc-pick, .doc-files a):focus-visible {
+:is(.doc-gallery__list button, .doc-icon, .doc-motiontile, .doc-pick, .doc-paws__stage, .doc-files a):focus-visible {
   outline: var(--tg-line-width-focus) solid var(--tg-border-focus);
   outline-offset: var(--tg-offset-focus);
 }
 
 .doc-bad-tofy {
-  object-fit: fill;
+  transform: scale(1.35, 0.7);
 }
 
 .doc-paws {
@@ -996,10 +1030,13 @@
   align-content: start;
 }
 
-.doc-paws picture {
+.doc-paws__stage {
   display: grid;
   place-items: center;
+  inline-size: 100%;
   padding: var(--tg-space-lg);
+  border: 0;
+  cursor: pointer;
   border-radius: var(--tg-radius-card);
   background-color: var(--tg-tone-paper-surface);
 }
@@ -1088,10 +1125,13 @@
 .doc-art > li {
   display: grid;
   gap: 4px;
+  align-content: start;
 }
 
 .doc-art__tile {
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   place-items: center;
+  min-block-size: 0;
   aspect-ratio: 1;
   padding: var(--tg-space-sm);
   background-color: var(--tg-surface-raised);
@@ -1366,13 +1406,24 @@
 /* İlkeler */
 .doc-principles {
   display: grid;
-  gap: var(--tg-space-xl) var(--tg-space-2xl);
+  gap: var(--tg-space-md);
+}
+
+.doc-principles > li {
+  padding: var(--tg-space-md);
+  border-radius: var(--tg-radius-card);
+  background-color: var(--tg-surface-raised);
 }
 
 @container doc (min-width: tg(breakpoint.md)) {
   .doc-principles {
     grid-template-columns: 1fr 1fr;
   }
+}
+
+.doc-principles .doc-h3,
+.doc-paths__card .doc-h3 {
+  margin-block-start: 0 !important;
 }
 
 .doc-principles .doc-h3 {
@@ -1430,12 +1481,13 @@
 
 @container doc (min-width: tg(breakpoint.md)) {
   .doc-paths {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
 .doc-paths > li {
   display: grid;
+  min-inline-size: 0;
 }
 
 .doc-paths__card {
@@ -1489,7 +1541,7 @@
 
 .doc-numbered > li {
   display: grid;
-  grid-template-columns: 2.5rem 1fr;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
   align-items: baseline;
   counter-increment: step;
 }

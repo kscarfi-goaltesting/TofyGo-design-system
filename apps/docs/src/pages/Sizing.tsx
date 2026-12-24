@@ -21,7 +21,7 @@ export function SizingPage() {
         </Hero>
       }
     >
-      <Section id="bosluk" title="Yedi boşluk">
+      <Section id="bosluk" title="Yedi boşluk" panel>
         <ul className="doc-spaces">
           {group('space')
             .sort((a, b) => px(a.value) - px(b.value))
@@ -101,7 +101,9 @@ export function SizingPage() {
 
       <Section id="cizgi" title="Çizgi kalınlığı">
         <ul className="doc-lines">
-          {group('line-width').map((token) => (
+          {group('line-width')
+            .sort((a, b) => px(a.value) - px(b.value))
+            .map((token) => (
             <li key={token.id}>
               <span style={{ blockSize: `var(${token.css})` }} aria-hidden="true" />
               <strong>{String(token.value)}</strong> <code className="doc-code">{token.id}</code> {token.description}

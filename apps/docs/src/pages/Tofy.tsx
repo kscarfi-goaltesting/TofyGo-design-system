@@ -87,6 +87,19 @@ function Gallery() {
   );
 }
 
+/** Canlı SVG bir kez oynar ve durur. Dokununca baştan oynar. */
+function Replay({ entry }: { entry: (typeof paws)[number] }) {
+  const [turn, setTurn] = useState(0);
+  return (
+    <button type="button" className="doc-paws__stage" aria-label={`${entry.name}, yeniden oynat`} onClick={() => setTurn((count) => count + 1)}>
+      <picture>
+        <source media="(prefers-reduced-motion: reduce)" srcSet={`./hareket/${entry.files.still}`} />
+        <img key={turn} src={`./hareket/${entry.files.svg}${turn ? `?${turn}` : ''}`} alt="" width={160} height={160} loading="lazy" />
+      </picture>
+    </button>
+  );
+}
+
 export function TofyPage() {
   return (
     <Page
@@ -134,7 +147,7 @@ export function TofyPage() {
               dont: 'Tofy yassılmış.',
               why: 'Tofy bir kişidir. Çizimi yalnızca dosyasından gelir, bozulmaz.',
               good: <img src="./hareket/still/hello.svg" alt="Tofy smiles and waves." width={160} height={160} />,
-              bad: <img className="doc-bad-tofy" src="./hareket/still/hello.svg" alt="Tofy, stretched." width={220} height={110} />,
+              bad: <img className="doc-bad-tofy" src="./hareket/still/hello.svg" alt="Tofy, stretched." width={160} height={160} />,
             },
           ]}
         />
@@ -144,10 +157,7 @@ export function TofyPage() {
         <ul className="doc-paws">
           {paws.map((entry) => (
             <li key={entry.name}>
-              <picture>
-                <source media="(prefers-reduced-motion: reduce)" srcSet={`./hareket/${entry.files.still}`} />
-                <img src={`./hareket/${entry.files.svg}`} alt={entry.alt.tr} width={160} height={160} loading="lazy" />
-              </picture>
+              <Replay entry={entry} />
               <div>
                 <h3 className="doc-h4">{entry.name}</h3>
                 <p>{entry.use}</p>

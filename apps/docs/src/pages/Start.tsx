@@ -58,7 +58,7 @@ export function StartPage() {
         </Hero>
       }
     >
-      <Section id="sayi" title="İçinde ne var">
+      <Section id="sayi" title="İçinde ne var" panel>
         <Facts
           items={[
             { value: rows.length, label: 'bileşen' },

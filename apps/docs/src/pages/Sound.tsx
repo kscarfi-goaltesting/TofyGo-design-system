@@ -46,8 +46,8 @@ export function SoundPage() {
         </Hero>
       }
     >
-      {kinds.map((kind) => (
-        <Section key={kind.id} id={`ses-${kind.id}`} title={kind.name} lead={kind.text}>
+      {kinds.map((kind, index) => (
+        <Section key={kind.id} id={`ses-${kind.id}`} title={kind.name} lead={kind.text} panel={index === 0}>
           <ul className="doc-sounds">
             {names
               .filter((name) => sounds[name].kind === kind.id)

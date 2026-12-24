@@ -23,17 +23,19 @@ export interface SectionProps {
   id: string;
   title: string;
   lead?: ReactNode;
+  /** İçerik kendi kartını taşımıyorsa beyaz bir kâğıda konur. İlk bölüm kapağın üstüne bindiği için gerekir. */
+  panel?: boolean;
   children: ReactNode;
 }
 
-export function Section({ id, title, lead, children }: SectionProps) {
+export function Section({ id, title, lead, panel, children }: SectionProps) {
   return (
     <section className="doc-section" id={id} aria-labelledby={`${id}-title`}>
       <h2 className="doc-h2" id={`${id}-title`} tabIndex={-1}>
         {title}
       </h2>
       {lead && <p className="doc-lead">{typeof lead === 'string' ? plainCode(lead) : lead}</p>}
-      {children}
+      {panel ? <div className="doc-panel">{children}</div> : children}
     </section>
   );
 }

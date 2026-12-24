@@ -76,7 +76,7 @@ function Finder() {
   );
   return (
     <div className="doc-finder">
-      <div className="doc-play__props">
+      <div className="doc-play__props doc-panel">
         <TextField label="İkon ara" value={query} onChange={setQuery} placeholder="uçak, listen, ok…" />
         <Select label="Kategori" value={category} onChange={setCategory} options={[{ value: 'all', label: 'Hepsi' }, ...iconCategories.map(({ id, label }) => ({ value: id, label: label.tr }))]} />
         <SegmentedControl
