@@ -28,6 +28,10 @@ export default {
     { topic: 'Çekme', text: 'Üçte biri indiyse ya da hızla atıldıysa kapanır, yoksa yerine döner.' },
     { topic: 'Geniş pencere', text: 'En çok 680 px genişler ve altta ortalı durur.' },
     { topic: 'Ekran klavyesi', text: 'Panel klavyenin üstüne çıkar.' },
+    { topic: 'Dar kap', text: 'Panel ekranın genişliğini doldurur. Kenar boşluğu 24 pikselde kalır.' },
+    { topic: 'Uzun metin', text: 'İçerik kayar. Başlık, kapatma butonu ve alttaki butonlar yerinde durur.' },
+    { topic: 'Boş hâl', text: 'Kısa içerikte panel kısalır. Liste boşsa içine `EmptyState` konur.' },
+    { topic: 'Hata hâli', text: 'İş yarıda kalırsa panel açık kalır. Nedeni içine konan `Alert` söyler.' },
   ],
   motion: {
     story: 'Default',
@@ -51,7 +55,7 @@ export default {
       { keys: 'Yukarı ve Aşağı ok', does: 'Uzun içerikteyken içeriği kaydırır.' },
     ],
     says: ['New words, dialog'],
-    notes: ['Çekerek yapılan tek iş kapatmadır ve butonla da yapılır.', 'Android geri tuşu paneli kapatır.'],
+    notes: ['Klavyeyle açılınca odak halkası panelin kenarında görünür.', 'Çekerek yapılan tek iş kapatmadır ve butonla da yapılır.', 'Android geri tuşu paneli kapatır.'],
   },
   related: ['Dialog', 'Popover', 'DropdownMenu'],
 } satisfies ComponentDoc;
