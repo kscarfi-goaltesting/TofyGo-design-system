@@ -17,6 +17,10 @@ Sistemi yapmayan bir ajan altı ekrana, 34 bileşene ve kitaba yalnızca görün
 
 **Kitabın görselleri lekeliydi.** Kayıplı sıkıştırma düz morun üstünde bulut, butonun kenarında gölge bırakıyordu. Gölgesiz bir markanın vitrini gölgeli görünüyordu. Görseller artık küçük paletli PNG'dir: renk tam, dosya hâlâ küçük.
 
+**Işıklı kart kuralı ses çaları atladı.** Telefonda, koyu temada "Show the words" beyaz üstüne beyaz yazılıyordu. Kart ışıklı kalıyor, bileşenin kendi yazısı rengini kartın dışından alıyordu. GitHub'daki axe denetimi yakaladı. Yazı artık kartın renklerini okur, koyu temada bütün yazılarına bakan bir test var.
+
+**Renk sayfasında 550 numaralı tonun adı okunmuyordu.** Orta tonların üstünde ne beyaz ne koyu yazı 4,5'i geçer. Adlar artık boya kartındaki gibi rengin altında yazar.
+
 ### Yerleşim
 
 **Soru ekranı kimsenin ekranıydı.** Logo kapanınca geriye mor bir buton kalıyordu. Dev izin parmakları artık dersin şehrine açılan pencerelerdir, şıklar ekrana yayılır.
@@ -28,6 +32,12 @@ Sistemi yapmayan bir ajan altı ekrana, 34 bileşene ve kitaba yalnızca görün
 **Öğretmenin ana butonu üstteydi.** Alta alınca ikinci bir hata çıktı: iki yapışan çubuk üst üste biniyordu. Çubukları taşıyan kap artık kendisi yapışır.
 
 **Çarpı içeriğin kenarında değildi, patiler kırıntı gibiydi.** Soru ekranının üst satırı iki bileşenle kuruluyordu, çarpı 20 px içeride kalıyordu. Satır artık tek bileşendir: `LessonProgress onClose`. Pati izleri de büyüdü.
+
+**Koyu modun ilk örneğinin ortası boştu.** Eski bir butonun yeri kalmış, son şık kenara yapışmıştı. Testler geçiyordu, görüntüye bakınca göründü.
+
+**Boş damganın patisi dar kapta küçülmüyordu.** Telefonda damga daralınca pati eski boyunda kalıyor, kesik çizgi inceliyordu. İki platformu yan yana koyunca göründü. Damga artık görünen boyunu ölçer.
+
+**Kurulum denemesi eski ekranı kuruyordu.** Soru ekranına `city` eklenince denemenin kendi örneği derlenmedi. Belgedeki örnekler doğruydu, yalnız denemenin kabı eskiydi.
 
 **Kitabın ana sayfasında üç ekran üç ayrı boydaydı.** Kapakların boyu içeriğe göre değişiyordu. Hepsi artık aynı boyda çekilir, uzun ekran kendi içinde kayar.
 

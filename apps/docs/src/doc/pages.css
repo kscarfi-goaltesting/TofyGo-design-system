@@ -90,8 +90,10 @@
   border-radius: var(--tg-radius-card);
 }
 
+/* Boya kartı gibi: üstte renk, altında adı. Ad rengin üstüne yazılmaz; orta tonlarda ne beyaz ne koyu yazı okunur. */
 .doc-palette__color {
   flex: 1 1 0;
+  grid-template-rows: 1fr auto;
   border-radius: 0;
 }
 
@@ -99,14 +101,19 @@
   outline-offset: calc(var(--tg-line-width-focus) * -1);
 }
 
+/* Renk kodu yer varsa adın yanında durur; sığmazsa alt satıra geçer ve kırpılır. */
 .doc-palette__ink {
   display: flex;
-  flex-direction: column;
-  justify-content: end;
+  flex-wrap: wrap;
+  gap: 0 var(--tg-space-xs);
+  justify-content: center;
   overflow: hidden;
-  padding: var(--tg-space-xs);
+  block-size: var(--tg-size-control-sm);
+  background-color: var(--tg-surface-raised);
+  color: var(--tg-text-default);
   font: var(--tg-type-helper);
   font-variant-numeric: tabular-nums;
+  line-height: var(--tg-size-control-sm);
   white-space: nowrap;
 }
 
@@ -114,17 +121,8 @@
   font-weight: 700;
 }
 
-.doc-palette__ink > :last-child {
-  opacity: 0;
-  transition: opacity var(--tg-motion-fade);
-}
-
 .doc-palette__color:is(:hover, :focus-visible) {
   flex-grow: 3;
-}
-
-.doc-palette__color:is(:hover, :focus-visible) .doc-palette__ink > :last-child {
-  opacity: 1;
 }
 
 .doc-palette__color .doc-tile__done {

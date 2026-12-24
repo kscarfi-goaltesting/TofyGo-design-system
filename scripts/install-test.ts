@@ -100,7 +100,7 @@ function Shown({ audience, Example }: { audience: 'child' | 'adult'; Example: Co
 export default function App() {
   return (
     <ToastProvider>
-      <Question questions={questions} onClose={() => {}} />
+      <Question questions={questions} city="london" onClose={() => {}} />
       <ScrollView>{examples.map(({ name, ...example }) => <Shown key={name} {...example} />)}</ScrollView>
     </ToastProvider>
   );
@@ -138,7 +138,7 @@ async function web(dir: string) {
 import { questions } from './questions.ts';
 
 export default function App() {
-  return <Question questions={questions} onClose={() => { document.title = 'closed'; }} />;
+  return <Question questions={questions} city="london" onClose={() => { document.title = 'closed'; }} />;
 }
 `);
   write('src/main.tsx', `import { createRoot } from 'react-dom/client';

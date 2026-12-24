@@ -118,7 +118,6 @@ export function ColorPage() {
   const tokens = useTokenMeta();
   const { theme } = useDocGlobals();
   const value = (id: string) => tokens.find((token) => token.id === id)?.value as string;
-  const [ink, paper] = [value('ref.night-train.900'), value('ref.white')];
   const raw = (family: string) => tokens.filter((token) => token.id.startsWith(`ref.${family}.`));
   return (
     <Page
@@ -137,7 +136,8 @@ export function ColorPage() {
                   const hex = token.value as string;
                   return (
                     <CopyTile key={token.id} text={hex} label={`${token.id}, ${hex}`} className="doc-palette__color">
-                      <span className="doc-palette__ink" style={{ backgroundColor: hex, color: contrast(hex, ink) >= 4.5 ? ink : paper }}>
+                      <span style={{ backgroundColor: hex }} />
+                      <span className="doc-palette__ink">
                         <span>{token.id.split('.').at(-1)}</span>
                         <span>{hex}</span>
                       </span>
