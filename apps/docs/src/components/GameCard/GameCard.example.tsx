@@ -5,7 +5,7 @@ import { GameCard, Grid, Heading, Stack } from '@tofygo/ui';
 const games = [
   { id: 'flashcards', title: 'Flashcards', description: 'Turn a card.', icon: FlashcardsIcon },
   { id: 'memory', title: 'Memory Game', description: 'Find two cards.', icon: MemoryGameIcon },
-  { id: 'hidden', title: 'Hidden Objects', description: 'Look for lost things.', icon: HiddenObjectsIcon },
+  { id: 'hidden', title: 'Hidden Objects', description: 'Look for hidden things.', icon: HiddenObjectsIcon },
   { id: 'spell', title: 'Spell Sprint', description: 'Opens on Friday.', icon: SpellSprintIcon, later: true },
 ];
 

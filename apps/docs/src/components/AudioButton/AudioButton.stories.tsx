@@ -51,6 +51,7 @@ export const Overview: Story = {
     <Stack gap="lg">
       <Surface tone="sun" paw="top-right" rounded>
         <Stack gap="sm" align="center">
+          {/* token-dışı: hikâyede resmin genişliği */}
           <div style={{ width: '100%', maxWidth: 320 }}>
             <Image source={words.umbrella} alt="An umbrella" ratio="4:3" fit="contain" corner="none" />
           </div>

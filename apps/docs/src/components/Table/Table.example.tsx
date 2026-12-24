@@ -1,6 +1,5 @@
-import type { TableColumn, TableSort } from '@tofygo/core';
 import { useState } from 'react';
-import { Button, Stack, Table } from '@tofygo/ui';
+import { Button, Stack, Table, type TableColumn, type TableSort } from '@tofygo/ui';
 
 interface WordList {
   id: string;

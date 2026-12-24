@@ -1,6 +1,5 @@
 import type { CityName } from '@tofygo/art';
-import { useCelebration } from '@tofygo/core';
-import { Button, Celebration, Stack } from '@tofygo/ui';
+import { Button, Celebration, Stack, useCelebration } from '@tofygo/ui';
 
 export default function Example() {
   // Görev sayısını ve kutlanan şehirleri kanca tutar: damga ile pati çak dönüşür, aynı şehir iki kez kutlanmaz.

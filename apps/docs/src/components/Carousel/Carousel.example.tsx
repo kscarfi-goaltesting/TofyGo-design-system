@@ -1,6 +1,5 @@
-import type { SurfaceTone } from '@tofygo/core';
 import { useState } from 'react';
-import { Button, Carousel, Heading, Stack, Stamp, Surface, type CityName } from '@tofygo/ui';
+import { Button, Carousel, Heading, Stack, Stamp, Surface, type CityName, type SurfaceTone } from '@tofygo/ui';
 
 const cities: { id: CityName; name: string; tone: SurfaceTone }[] = [
   { id: 'istanbul', name: 'Istanbul', tone: 'sun' },

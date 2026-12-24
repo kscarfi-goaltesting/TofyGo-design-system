@@ -22,7 +22,7 @@ export default {
     ),
   },
   'short': {
-    do: <GameCard title="Hidden Objects" description="Look for lost things." icon={HiddenObjectsIcon} color={3} onPress={() => {}} />,
+    do: <GameCard title="Hidden Objects" description="Look for hidden things." icon={HiddenObjectsIcon} color={3} onPress={() => {}} />,
     dont: <GameCard title="Hidden Objects" description="Look at the picture. Find six things. Touch each one. Ask for a hint when you need it." icon={HiddenObjectsIcon} color={3} onPress={() => {}} />,
   },
 } satisfies RuleExamples;
