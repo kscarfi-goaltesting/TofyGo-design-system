@@ -68,7 +68,7 @@ export const Overview: Story = {
         <Combobox key={size} size={size} label={`Size ${size}`} options={provinces} defaultValue="İzmir" />
       ))}
       <Combobox label="Nothing picked yet" options={provinces} placeholder="Type a city" />
-      <Combobox label="Optional" optional description="We use it for the map." options={provinces} />
+      <Combobox label="Home city" optional description="We use it for the map." options={provinces} placeholder="Type a city" />
       <Combobox label="Hidden label" hideLabel options={provinces} defaultValue="Rize" />
       <Combobox label="Not yet" status="not-yet" message="Choose the city of the school." options={provinces} />
       <Combobox label="Correct" status="correct" message="The school is on the list." options={provinces} defaultValue="Van" />

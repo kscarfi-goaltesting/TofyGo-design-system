@@ -98,13 +98,14 @@ export function Combobox({ options, value, defaultValue = null, onChange, onSear
             />
           )}
           {readOnly ? null : waiting ? (
-            <span className="tg-combobox__end">
+            // Pati butonun yerini tutar: gelince ve gidince temizleme butonu kaymaz.
+            <span className="tg-field-action" data-size={size} data-at="end">
               <Spinner size="sm" delayed={false} label="" />
             </span>
           ) : disabled ? (
             <Icon icon={ChevronDownIcon} tone="inherit" />
           ) : (
-            <Button className="tg-field-action tg-combobox__open tg-press" data-size={size} data-look="quiet" data-shown={preview || undefined} aria-label={messages.open}>
+            <Button className="tg-field-action tg-combobox__open tg-press" data-size={size} data-look="quiet" data-at="end" data-shown={preview || undefined} aria-label={messages.open}>
               <Icon icon={ChevronDownIcon} tone="inherit" className="tg-combobox__arrow" />
             </Button>
           )}
@@ -129,6 +130,7 @@ function Clear({ size, onClear }: { size: ComboboxSize; onClear: () => void }) {
       icon={CloseCircleIcon}
       label={messages.clear}
       size={size}
+      at="middle"
       skipTab
       onPress={() => {
         state.setInputValue('');

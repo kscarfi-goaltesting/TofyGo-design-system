@@ -30,6 +30,9 @@ export default {
     { topic: 'Sunucudan gelen liste', text: '`onSearch` verilirse liste süzülmez, gelen seçenekler olduğu gibi görünür. Beklerken `loading` ver; eski sonuçlar durur.' },
     { topic: 'Yarım yazı', text: 'Alandan çıkınca silinir ve son seçilen ad geri gelir. Yazıyı tamamen silmek seçimi de siler.' },
     { topic: 'Dar pencere', text: 'Web’de liste alanın yanında kalır, yazılan yazı görünür. Native’de alttan bir panel gelir, arama panelin içindedir.' },
+    { topic: 'Uzun metin', text: 'Listedeki uzun ad alt satıra iner. Alanda tek satırda kalır ve yazdıkça kayar.' },
+    { topic: 'Boş hâl', text: 'Eşleşme yoksa “No match. Try fewer letters.” yazar ve okunur. Cümleyi `emptyMessage` değiştirir.' },
+    { topic: 'Hata hâli', text: '`status="not-yet"` ile kenar, ikon ve `message` birlikte gelir. Seçim silinmez.' },
   ],
   motion: {
     story: 'Default',

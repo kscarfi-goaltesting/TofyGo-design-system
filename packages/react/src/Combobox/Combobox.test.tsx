@@ -1,7 +1,7 @@
 import { page, userEvent } from 'vitest/browser';
 import { comboboxSizes } from '@tofygo/core';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { expectNoAxeProblems, render, touchSize } from '../../test/render.tsx';
+import { expectNoAxeProblems, render, touchGap, touchSize } from '../../test/render.tsx';
 import { Button } from '../Button/Button.tsx';
 import { Combobox, type ComboboxProps } from './Combobox.tsx';
 
@@ -169,5 +169,15 @@ describe('Combobox', () => {
     await expect.poll(() => document.querySelector('[inert]')).not.toBeNull();
     await expect.poll(() => document.querySelector('.tg-overlay')!.getAnimations({ subtree: true }).length).toBe(0);
     await expectNoAxeProblems(document.body);
+  });
+
+  it('temizle ile aç arasında 8 px, ok ile kenar arasında 28 px kalır', async () => {
+    const { container } = await render(<Combobox label="City" options={[{ value: 'van', label: 'Van' }]} defaultValue="van" />);
+    const buttons = [...container.querySelectorAll('.tg-field__box button')];
+    expect(buttons).toHaveLength(2);
+    expect(touchGap(buttons)).toBeGreaterThanOrEqual(8);
+    const box = container.querySelector('.tg-field__box')!.getBoundingClientRect();
+    const arrow = buttons[1]!.querySelector('.tg-icon')!.getBoundingClientRect();
+    expect(box.right - arrow.x - arrow.width / 2).toBeCloseTo(28, 0);
   });
 });

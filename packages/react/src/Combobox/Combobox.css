@@ -1,8 +1,3 @@
-/* Ok, Select'teki okla aynı yerdedir: butonun payı kutunun yan boşluğuna taşar. */
-.tg-combobox__open {
-  margin-inline-end: calc((var(--tg-size-icon-sm) - var(--_height)) / 2 + var(--_line));
-}
-
 /* Liste açıkken ok yukarıyı gösterir. */
 .tg-combobox__arrow {
   transition: transform var(--tg-motion-open);
@@ -16,12 +11,4 @@
 .tg-combobox__open:where([aria-expanded='true']):not(:active) {
   transform: none;
   --_pressed: transparent;
-}
-
-/* Bekleme patisi okun yerinde durur: yazı kaymaz. */
-.tg-combobox__end {
-  display: grid;
-  flex: none;
-  place-items: center;
-  min-inline-size: var(--tg-size-icon-sm);
 }
