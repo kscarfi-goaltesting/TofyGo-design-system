@@ -1,0 +1,33 @@
+import { userEvent } from '@testing-library/react-native';
+import { AccessibilityInfo } from 'react-native';
+import { offlineStateSizes } from '@tofygo/core';
+import { render } from '../../test/render.tsx';
+import { OfflineState } from './OfflineState.tsx';
+
+const user = userEvent.setup();
+
+describe('OfflineState', () => {
+  it.each(offlineStateSizes)('%s boyunda ne olduğunu yazar, buton yeniden dener', async (size) => {
+    const onRetry = jest.fn();
+    const screen = await render(<OfflineState size={size} description="Your stamps are still here." onRetry={onRetry} />);
+    expect(screen.getByRole('heading', { name: 'No internet right now.' })).toBeOnTheScreen();
+    expect(screen.getByText('Your stamps are still here.')).toBeOnTheScreen();
+    await user.press(screen.getByRole('button', { name: 'Try again' }));
+    expect(onRetry).toHaveBeenCalledTimes(1);
+  });
+
+  it('denerken ikinci dokunuşu saymaz; deneme sonuçsuz bitince cümle yeniden söylenir', async () => {
+    const say = jest.spyOn(AccessibilityInfo, 'announceForAccessibilityWithOptions').mockImplementation(() => {});
+    say.mockClear();
+    const onRetry = jest.fn();
+    const screen = await render(<OfflineState onRetry={onRetry} />);
+    await screen.update(<OfflineState onRetry={onRetry} retrying />);
+    const button = screen.getByRole('button', { name: 'Looking…' });
+    expect(button).toBeBusy();
+    await user.press(button);
+    expect(onRetry).not.toHaveBeenCalled();
+    await screen.update(<OfflineState onRetry={onRetry} />);
+    expect(say.mock.calls.map(([text]) => text)).toEqual(['No internet right now.', 'Looking…', 'No internet right now.']);
+    say.mockRestore();
+  });
+});
