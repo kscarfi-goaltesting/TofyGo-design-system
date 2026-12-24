@@ -28,7 +28,7 @@ describe('haritanın yolu', () => {
   });
 
   it('geniş yolda sıralar dengeli dolar ve yol dışarıdan döner', () => {
-    const rows = (count: number) => new Set(journeyRoad(count, 'wide').stops.map(({ y }) => Math.floor(y / 320))).size;
+    const rows = (count: number) => new Set(journeyRoad(count, 'wide').stops.map(({ y }) => Math.floor((y - 40) / 320))).size;
     expect(counts.map(rows)).toEqual([1, 1, 1, 1, 2, 2, 2, 2, 3, 3]);
     const { prints } = journeyRoad(8, 'wide');
     // Alt sıraya dönen yol daha uzundur, izi iki katıdır.
@@ -47,6 +47,55 @@ describe('haritanın yolu', () => {
       expect(far(spot, place)).toBeGreaterThan(road.stop * 0.7);
       expect(spot.x).toBeGreaterThan(0);
       expect(spot.x).toBeLessThan(road.width);
+    });
+  });
+
+  describe('damgalı durakta Tofy', () => {
+    /** Tofy karesinin içinde çizilen beden: iki yanı, üstü ve altı saydamdır. */
+    const body = { side: 0.25, top: 0.37, bottom: 0.42 };
+    /** Ad durağın altında başlar; en çok durağın 1,75 katı genişler. */
+    const nameWidth = 1.75;
+    const [textGap, line, least] = [8, 27, 96];
+    type Box = { left: number; right: number; top: number; bottom: number };
+    const reach = (box: Box, { x, y }: { x: number; y: number }) => Math.hypot(Math.max(box.left - x, 0, x - box.right), Math.max(box.top - y, 0, y - box.bottom));
+    const apart = (a: Box, b: Box) => a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top;
+    /** Yolun ekrandaki eni: 320 px telefon, 390 px telefon, en geniş telefon haritası. Yazı %100 ve %200, ad bir ve iki satır. */
+    const screens = [224, 294, 360].flatMap((width) => [1, 2].flatMap((text) => [1, 2].map((lines) => ({ width, text, lines }))));
+
+    it.each(screens)('$width px yol, $text kat yazı, $lines satır ad: yola, damgaya ve hiçbir ada değmez', ({ width, text, lines }) => {
+      for (const count of counts) {
+        const road = journeyRoad(count, 'tall');
+        const scale = width / road.width;
+        const side = Math.max(least / scale, road.stop * 0.9);
+        const names = road.stops.map(({ x, y }): Box => {
+          const top = y + road.stop / 2 + textGap / scale;
+          return { left: x - (road.stop * nameWidth) / 2, right: x + (road.stop * nameWidth) / 2, top, bottom: top + (line * text * lines) / scale };
+        });
+        road.stops.forEach((_, index) => {
+          const { x, y } = tofySpot(road, { at: index, to: null, step: 0, reached: count, ratio: 0 }, printsPerRoad);
+          const tofy = { left: x - side * body.side, right: x + side * body.side, top: y - side * body.top, bottom: y + side * body.bottom };
+          for (const print of road.prints.flat()) expect(reach(tofy, print)).toBeGreaterThanOrEqual(road.print / 2);
+          for (const place of road.stops) expect(reach(tofy, place)).toBeGreaterThanOrEqual(road.stop / 2);
+          for (const name of names) expect(apart(tofy, name)).toBe(true);
+          // Son durağın altında yer yoktur: Tofy adın altına inmez.
+          expect(tofy.bottom).toBeLessThanOrEqual(names.at(-1)!.bottom + 1);
+        });
+      }
+    });
+
+    it('geniş yolda uzun ada ve yola değmez', () => {
+      for (const count of counts) {
+        const road = journeyRoad(count, 'wide');
+        const side = road.stop * 0.9;
+        road.stops.forEach((_, index) => {
+          const { x, y } = tofySpot(road, { at: index, to: null, step: 0, reached: count, ratio: 0 }, printsPerRoad);
+          const tofy = { left: x - side * body.side, right: x + side * body.side, top: y - side * body.top, bottom: y + side * body.bottom };
+          for (const print of road.prints.flat()) expect(reach(tofy, print)).toBeGreaterThanOrEqual(road.print / 2 - 2);
+          for (const place of road.stops) expect(reach(tofy, place)).toBeGreaterThanOrEqual(road.stop / 2 - 8);
+          // "New York" iki kat yazıda 160 birimdir.
+          for (const place of road.stops) expect(apart(tofy, { left: place.x - 80, right: place.x + 80, top: place.y + road.stop / 2 + textGap, bottom: place.y + road.stop / 2 + textGap + line * 2 })).toBe(true);
+        });
+      }
     });
   });
 });

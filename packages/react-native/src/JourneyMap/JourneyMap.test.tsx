@@ -1,5 +1,5 @@
 import { act, fireEvent } from '@testing-library/react-native';
-import { StyleSheet } from 'react-native';
+import { Dimensions, StyleSheet, type TextStyle } from 'react-native';
 import { render } from '../../test/render.tsx';
 import { JourneyMap } from './JourneyMap.tsx';
 
@@ -11,7 +11,10 @@ const stops = [
 ] as const;
 
 describe('JourneyMap', () => {
-  afterEach(() => jest.useRealTimers());
+  afterEach(() => {
+    jest.useRealTimers();
+    jest.restoreAllMocks();
+  });
 
   it('neredeydim, neredeyim, sırada ne var: üçünü de listede okur', async () => {
     const { getByLabelText, queryByRole } = await render(<JourneyMap label="Your journey" stops={stops} current="london" />);
@@ -54,5 +57,22 @@ describe('JourneyMap', () => {
     expect(topOf('Cairo, later on the road')).toBeLessThan(phone);
     // 3 + 2: beşinci şehir ikinci sırada, dördüncünün solundadır.
     expect(topOf('Van, later on the road')).toBeGreaterThan(topOf('Istanbul, you are here'));
+  });
+
+  it('yazı iki katına çıkınca adlar birlikte küçülür: en uzun kelime de sığar, hepsi aynı boyda kalır', async () => {
+    const sizeOf = async (fontScale: number) => {
+      jest.spyOn(Dimensions, 'get').mockReturnValue({ width: 320, height: 640, scale: 3, fontScale });
+      const { getByText, getByLabelText, unmount } = await render(<JourneyMap label="Your journey" stops={stops} current="istanbul" />);
+      await fireEvent(getByLabelText('Your journey').parent!.parent!, 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 272, height: 400 } } });
+      const sizes = ['Istanbul', 'London', 'Tokyo'].map((name) => (StyleSheet.flatten(getByText(name, { includeHiddenElements: true }).props.style) as TextStyle).fontSize! * fontScale);
+      await unmount();
+      return sizes;
+    };
+    const plain = await sizeOf(1);
+    const grown = await sizeOf(2);
+    expect(new Set(plain)).toEqual(new Set([18]));
+    expect(new Set(grown).size).toBe(1);
+    expect(grown[0]).toBeGreaterThan(18);
+    expect(grown[0]).toBeLessThan(36);
   });
 });

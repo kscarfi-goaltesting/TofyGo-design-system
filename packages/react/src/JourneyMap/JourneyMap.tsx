@@ -1,5 +1,21 @@
 import { useState, type CSSProperties, type ReactNode } from 'react';
-import { isStamped, isWalked, JourneyMapTexts, journeyRoad, printsPerRoad, roadColumn, stampBox, stampOutline, tofySpot, useJourney, useMessages, type JourneyMapProps as CoreJourneyMapProps, type Road } from '@tofygo/core';
+import {
+  isStamped,
+  isWalked,
+  JourneyMapTexts,
+  journeyRoad,
+  longestWord,
+  printsPerRoad,
+  roadColumn,
+  stampBox,
+  stampOutline,
+  stopNameLetter,
+  tofySpot,
+  useJourney,
+  useMessages,
+  type JourneyMapProps as CoreJourneyMapProps,
+  type Road,
+} from '@tofygo/core';
 import { Stamp } from '../Stamp/Stamp.tsx';
 import { Surface } from '../Surface/Surface.tsx';
 import { TofyStage } from '../TofyStage/TofyStage.tsx';
@@ -24,7 +40,11 @@ export function JourneyMap({ label, stops, current, reached, onPressStop, onArri
   const reduced = useReducedMotion();
   const [arrived, setArrived] = useState<string | null>(null);
   const steps = reduced ? 1 : printsPerRoad;
-  const indexOf = (stop: string) => Math.max(0, stops.findIndex((item) => item.id === stop));
+  const indexOf = (stop: string) =>
+    Math.max(
+      0,
+      stops.findIndex((item) => item.id === stop),
+    );
   const here = indexOf(current);
   const trip = useJourney({
     stopCount: stops.length,
@@ -51,6 +71,8 @@ export function JourneyMap({ label, stops, current, reached, onPressStop, onArri
     '--_wide-place': part(wide, wide.stop),
     '--_wide-print': part(wide, wide.print),
     '--_wide-columns': wide.width / roadColumn,
+    // Bütün adlar aynı boydadır: en uzun kelime neye sığıyorsa öbürleri de ona iner.
+    '--_longest': longestWord(stops.map(({ name }) => name).join(' ')) * stopNameLetter,
   } as CSSProperties;
   return (
     <div ref={ref} id={id} className={cx('tg-journey-map', className)} data-testid={testID}>
@@ -62,7 +84,14 @@ export function JourneyMap({ label, stops, current, reached, onPressStop, onArri
               const every = prints.length / printsPerRoad;
               const inTall = index % every === 0 ? tall.prints[road]![index / every] : undefined;
               return (
-                <span key={`${road}-${index}`} className="tg-journey-map__print" data-extra={!inTall || undefined} data-walked={isWalked(trip, road, index, prints.length) || undefined} style={spot(inTall, print)} aria-hidden="true">
+                <span
+                  key={`${road}-${index}`}
+                  className="tg-journey-map__print"
+                  data-extra={!inTall || undefined}
+                  data-walked={isWalked(trip, road, index, prints.length) || undefined}
+                  style={spot(inTall, print)}
+                  aria-hidden="true"
+                >
                   <PawGlyph flat />
                 </span>
               );

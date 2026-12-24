@@ -3,14 +3,15 @@
  * - Satırdaki yazı kendiliğinden daralmaz; daralması için `flexShrink: 1` gerekir.
  * - Hiçbir yazı kabından geniş ölçülmez ve en küçük genişliği sıfırdır: sığmayan kelime bölünür.
  *   Yeri `left` ve `right` ile verilen yazının genişliği ise o iki sayıdan çıkar, kabı aşabilir.
+ *   Genişliği elle verilen yazı da o genişliktedir: JourneyMap'te şehrin adı durağından geniştir.
  */
 :where([dir='auto']) {
   flex-shrink: 0;
   min-width: 0;
 }
 
-/* `r-position-u8s1d`: React Native Web'in `position: absolute` için ürettiği sınıf. */
-:where([dir='auto']:not(.r-position-u8s1d)) {
+/* `r-position-u8s1d`: React Native Web'in `position: absolute` için ürettiği sınıf. Genişlik `StyleSheet` içinden sınıf, dışından satır içi stil olur. */
+:where([dir='auto']:not(.r-position-u8s1d, [class*='r-width-'], [style^='width:'], [style*=' width:'])) {
   max-width: 100%;
 }
 

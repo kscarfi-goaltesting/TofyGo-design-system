@@ -86,6 +86,47 @@ describe('JourneyMap', () => {
       expect(map.height < map.width).toBe(width >= 768);
     });
 
+    it.each([
+      [320, 200],
+      [320, 100],
+      [390, 200],
+      [1280, 100],
+      [1280, 200],
+    ])('%i px, yüzde %i yazı: damgalı durakta Tofy ada, yola ve damgaya basmaz; uzun ad ortadan bölünmez', async (width, text) => {
+      await page.viewport(width, 800);
+      document.documentElement.style.fontSize = `${text}%`;
+      const cities = [
+        { id: 'new-york', name: 'New York', city: 'new-york' },
+        { id: 'istanbul', name: 'İstanbul', city: 'istanbul' },
+        { id: 'london', name: 'London', city: 'london' },
+      ] as const;
+      for (const { id } of cities) {
+        const { container, unmount } = await render(<JourneyMap label="Your journey" stops={cities} current={id} reached="london" />, { motion: 'reduce' });
+        await document.fonts.ready;
+        const [stage] = boxes(container, '.tg-journey-map__tofy');
+        if (id !== 'london') {
+          // Karenin kenarları saydamdır; çizilen beden ortadaki yarısıdır.
+          const { left, top, width: side } = stage!;
+          const body = new DOMRect(left + side * 0.25, top + side * 0.13, side * 0.5, side * 0.79);
+          // Yazının kendisi: kutusu yazıdan geniştir.
+          const words = [...container.querySelectorAll('.tg-journey-map__name')].map((name) => {
+            const range = document.createRange();
+            range.selectNodeContents(name);
+            return range.getBoundingClientRect();
+          });
+          for (const box of [...words, ...boxes(container, '.tg-journey-map__print svg')]) expect(apart(body, box), JSON.stringify([id, body, box])).toBe(true);
+          const map = container.querySelector('.tg-surface')!.getBoundingClientRect();
+          expect(body.bottom).toBeLessThanOrEqual(map.bottom);
+        }
+        const names = [...container.querySelectorAll('.tg-journey-map__name')];
+        const [first, second] = names.map((name) => ({ height: name.getBoundingClientRect().height, line: parseFloat(getComputedStyle(name).lineHeight) }));
+        expect(new Set(names.map((name) => getComputedStyle(name).fontSize)).size).toBe(1);
+        expect(first!.height).toBeLessThan(first!.line * 2.5);
+        expect(second!.height).toBeLessThan(second!.line * 1.5);
+        await unmount();
+      }
+    });
+
     it('yazı iki katına çıkınca son ad kesilmez, harita uzar', async () => {
       document.documentElement.style.fontSize = '200%';
       const { container } = await render(<JourneyMap label="Your journey" stops={[...stops.slice(0, 3), { id: 'new-york', name: 'New York', city: 'new-york' }]} current="istanbul" />);
