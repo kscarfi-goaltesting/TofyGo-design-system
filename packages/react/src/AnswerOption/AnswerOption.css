@@ -87,7 +87,7 @@
 }
 
 .tg-answer-option__word {
-  animation: tg-fade var(--tg-motion-fade) var(--_delay) both;
+  animation: tg-fade var(--tg-motion-fade) var(--_delay) backwards;
 }
 
 /* İki işaret aynı yerdedir, hangisi gerekirse o görünür. */
