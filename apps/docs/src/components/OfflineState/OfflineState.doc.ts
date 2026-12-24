@@ -11,7 +11,7 @@ export default {
   anatomy: {
     story: 'Default',
     parts: [
-      { name: 'İkon', selector: '.tg-empty-state__place', text: 'Bağlantının olmadığını gösterir. Tofy bu ekranda durmaz.' },
+      { name: 'Tofy', selector: '.tg-tofy-stage', text: 'Haritasına bakar, kıpırdamaz. Kartta ve yetişkin ekranında yerine bir ikon durur.' },
       { name: 'Cümle', selector: '.tg-empty-state__text', text: 'Ne olduğu ve bağlantısız neyin hâlâ durduğu.' },
       { name: 'Buton', selector: '.tg-button', text: '"Try again". Denerken bekler ve ne yaptığını yazar.' },
     ],
@@ -25,7 +25,11 @@ export default {
     { topic: 'Boylar', text: '`md` kartın içindir. `full` bulunduğu alanı kaplar; buton dar kapta altta durur.' },
     { topic: 'Denerken', text: '`retrying` verilince buton bekler, ikinci dokunuş sayılmaz. Ekranda başka hiçbir şey yerinden oynamaz.' },
     { topic: 'Bağlantı gelince', text: 'Ekranı uygulama değiştirir. Çocuğun butona basmasını beklemeden içerik açılmalı.' },
-    { topic: 'Kitle', text: 'Çocukta sıcak sarı bir yüzeydir. Yetişkinde uygulamanın sakin zemininde durur.' },
+    { topic: 'Kitle', text: 'Çocukta sıcak sarı bir yüzey ve haritalı Tofy vardır. Yetişkinde uygulamanın sakin zemininde bir ikon durur.' },
+    { topic: 'Dar kap', text: 'Kabı doldurur. `full` boyda buton altta, başparmağın yanındadır.' },
+    { topic: 'Uzun metin', text: 'Başlık ve açıklama alt satıra iner, alan içeriğiyle uzar.' },
+    { topic: 'Boş hâl', text: 'Yoktur: bağlantı varsa bileşen çizilmez. Başlık verilmezse hazır cümlesi yazar.' },
+    { topic: 'Hata hâli', text: 'Bileşenin işi budur. Yeniden denemek yine olmazsa aynı ekran sessizce kalır.' },
   ],
   motion: { moments: [] },
   writing: {

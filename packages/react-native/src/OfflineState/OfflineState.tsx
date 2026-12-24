@@ -27,7 +27,7 @@ export function OfflineState({ title, description, onRetry, retrying = false, si
   if (full)
     return (
       <StateScreen {...root} tone={audience === 'child' ? 'sun' : 'morning'} paw="top-right" action={retry}>
-        <EmptyState size="lg" icon={WifiOffIcon} title={name} description={description} />
+        <EmptyState size="lg" icon={WifiOffIcon} tofy={audience === 'child' ? 'map' : undefined} title={name} description={description} />
       </StateScreen>
     );
   return <EmptyState {...root} icon={WifiOffIcon} title={name} description={description} action={retry} />;

@@ -38,10 +38,10 @@ describe('OfflineState', () => {
     await expect.poll(said).toBe('No internet right now.');
   });
 
-  it('Tofy hiçbir kitlede görünmez', async () => {
-    for (const audience of ['child', 'adult'] as const) {
-      const screen = await render(<OfflineState size="full" onRetry={() => {}} />, { audience });
-      expect(screen.container.querySelector('.tg-tofy-stage')).toBeNull();
+  it('haritalı Tofy yalnızca çocuğun tam ekranında durur', async () => {
+    for (const [audience, size, shown] of [['child', 'full', true], ['child', 'md', false], ['adult', 'full', false]] as const) {
+      const screen = await render(<OfflineState size={size} onRetry={() => {}} />, { audience });
+      expect(screen.container.querySelector('[data-pose="map"]') !== null, `${audience} ${size}`).toBe(shown);
       await screen.unmount();
     }
   });
