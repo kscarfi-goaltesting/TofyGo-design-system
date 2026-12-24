@@ -3,7 +3,7 @@
 //   --native   native Storybook (6007)       --jobs 4       --json rapor.json                     --base http://…
 //   --browser firefox   Firefox ya da webkit (Safari'nin motoru); verilmezse Chromium
 //   --rules gap,target   yalnızca bu ölçümler (axe hiç koşmaz)
-//   --every-mode   yüksek kontrast ve öbür kitle her hikâyede (uzun sürer; sürüm öncesi)
+//   --every-mode   yüksek kontrast ve öbür kitle her hikâyede (`pnpm verify` bunu yalnızca axe için koşar)
 //   --self-test   Storybook gerekmez: bilerek bozuk örneklerin hepsini yakalıyor mu?
 //
 // Bakılanlar: hata, axe (WCAG 2.2 AA, açık ve koyu), 320-1280 px'te yana taşma, %200 yazıda taşma ve kesilen metin,

@@ -1,4 +1,5 @@
 # Örnek soru ekranının tamamı: ilk yanlışta dinletir, ikincide ipucu verir. İpucu açık gelir ve cevabı söylemez.
+# iPhone balonu tek parça okur: "Tofy says: Listen for the word…". Bu yüzden cümlenin önünde de yazı aranır.
 appId: com.tofygo.designsystem
 name: Soru ekranı, ikinci yanlışta ipucu açık gelir
 ---
@@ -14,12 +15,12 @@ name: Soru ekranı, ikinci yanlışta ipucu açık gelir
 - assertNotVisible: Not yet. Listen once more.
 - tapOn: A sports game.*
 - tapOn: Show a hint
-- assertVisible: Listen for the word.*
+- assertVisible: .*Listen for the word.*
 - assertVisible: Hide the hint
 - takeScreenshot: ipucu-1-acik
 - tapOn: A school trip.*
 - assertVisible: Yes! That’s the one.
 - tapOn: Next
 - assertVisible: When does the bus leave?
-- assertNotVisible: Listen for the word.*
+- assertNotVisible: .*Listen for the word.*
 - takeScreenshot: ipucu-2-sonraki-soru
