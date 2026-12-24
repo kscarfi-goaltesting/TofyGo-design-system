@@ -39,6 +39,7 @@ const allowed: Readonly<Record<Family, readonly string[]>> = {
   'city-view': [...calm, brand.reef],
   word: [...calm, brand.reef],
   neighbour: [...calm, brand.reef, ...skin],
+  pose: [brand.passport, brand.nightTrain, brand.streetLight, brand.paper, brand.reef, brand.tofy, brand.white],
   pattern: calm,
   arrow: [brand.paper, '#293F6D'],
 }
@@ -112,6 +113,7 @@ test('ağırlık bütçesi', () => {
     'city-view': 55_000,
     word: 6_000,
     neighbour: 13_000,
+    pose: 18_000,
     pattern: 16_000,
     arrow: 600,
   }

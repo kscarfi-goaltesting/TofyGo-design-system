@@ -8,6 +8,7 @@ import {
   lockupNames,
   logoNames,
   neighbourNames,
+  poseNames,
   patternNames,
   sceneNames,
   teachingNames,
@@ -26,6 +27,7 @@ const expected: Readonly<Record<'index' | 'extra', Readonly<Record<string, reado
     logoSources: logoNames,
     lockupSources: lockupNames,
     neighbourSources: neighbourNames,
+    poseSources: poseNames,
     patternSources: patternNames,
     fontSources: ['Baloo2-Bold', 'AtkinsonNext-Regular', 'AtkinsonNext-Bold'],
   },
@@ -122,7 +124,8 @@ test('uygulamaya eklenen yük bütçede', () => {
   const size = (file: string): number => statSync(join(packageRoot, file)).size
   const filesOf = (door: 'index' | 'extra'): string[] => Object.values(run(`${door}.js`).records).flatMap((items) => Object.values(items))
   const total = (files: readonly string[]): number => files.reduce((sum, file) => sum + size(file), 0)
-  assert.ok(total(filesOf('index')) <= 3_300_000, `@tofygo/art/native ${total(filesOf('index'))}`)
+  // Tofy'nin dört pozu tam ekranda 384 px durur: dördü 160 KB.
+  assert.ok(total(filesOf('index')) <= 3_460_000, `@tofygo/art/native ${total(filesOf('index'))}`)
   assert.ok(total(filesOf('extra')) <= 800_000, `@tofygo/art/native/extra ${total(filesOf('extra'))}`)
   for (const file of [...filesOf('index'), ...filesOf('extra')]) assert.ok(size(file) <= 130_000, `${file} ${size(file)}`)
 })

@@ -9,6 +9,7 @@ export {
   loadNeighbour,
   loadPattern,
   loadPawWindow,
+  loadPose,
   loadPrintedStamp,
   loadScene,
   loadStamp,

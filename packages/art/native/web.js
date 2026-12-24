@@ -74,6 +74,10 @@ import neighbourGrandmotherWithFlowers from '../assets/native/neighbour/grandmot
 import neighbourTeenWithBall from '../assets/native/neighbour/teen-with-ball.webp'
 import neighbourWomanAtMarket from '../assets/native/neighbour/woman-at-market.webp'
 import neighbourWomanWithBread from '../assets/native/neighbour/woman-with-bread.webp'
+import posePassport from '../assets/native/pose/passport.webp'
+import poseSuitcase from '../assets/native/pose/suitcase.webp'
+import poseMap from '../assets/native/pose/map.webp'
+import poseWaiting from '../assets/native/pose/waiting.webp'
 import patternDay from '../assets/native/pattern/day.webp'
 import patternNight from '../assets/native/pattern/night.webp'
 import fontBaloo2Bold from '../assets/font/native/Baloo2-Bold.ttf'
@@ -180,6 +184,13 @@ export const neighbourSources = /* @__PURE__ */ (() => ({
   'teen-with-ball': image(neighbourTeenWithBall, 474, 963),
   'woman-at-market': image(neighbourWomanAtMarket, 498, 957),
   'woman-with-bread': image(neighbourWomanWithBread, 492, 960),
+}))()
+
+export const poseSources = /* @__PURE__ */ (() => ({
+  passport: image(posePassport, 819, 1197),
+  suitcase: image(poseSuitcase, 1200, 1188),
+  map: image(poseMap, 855, 1197),
+  waiting: image(poseWaiting, 849, 1200),
 }))()
 
 export const patternSources = /* @__PURE__ */ (() => ({

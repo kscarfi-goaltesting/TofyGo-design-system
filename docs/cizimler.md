@@ -12,6 +12,7 @@ Bütün çizimler tek sayfada: [kontak sayfası](../packages/art/preview/contact
 | Pati penceresinin şehir kesiti | 8 | 16-19 KB | 29-36 KB |
 | Kelime çizimi | 24 | 0,8-2,2 KB | 11-24 KB |
 | Komşu | 8 | 3,5-5,2 KB | 24-39 KB |
+| Tofy'nin pozları: pasaport, valiz, harita, bekleme | 4 | 3,7-4,7 KB | 36-44 KB |
 | Harf logosu | 4 | 1,1 KB | 8-9 KB |
 | İkonlu logo ve uygulama simgesi | 5 | 1,5-2,6 KB | 10-32 KB |
 

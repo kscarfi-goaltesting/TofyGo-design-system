@@ -4,6 +4,7 @@ import {
   neighbourFiles,
   patternFiles,
   pawWindowFiles,
+  poseFiles,
   printedStampFiles,
   sceneFiles,
   stampFiles,
@@ -15,6 +16,7 @@ import type {
   LockupName,
   NeighbourName,
   PatternName,
+  PoseName,
   SceneName,
   TeachingName,
   WindowName,
@@ -55,6 +57,9 @@ export const loadLockup = (name: LockupName): Promise<SvgText> => take(lockupFil
 
 /** Komşu: şehirde yaşayan bir insan. */
 export const loadNeighbour = (name: NeighbourName): Promise<SvgText> => take(neighbourFiles[name])
+
+/** Tofy'nin duran pozu. Kenarında saydam pay yoktur; oranı `poses[ad].aspectRatio`. */
+export const loadPose = (name: PoseName): Promise<SvgText> => take(poseFiles[name])
 
 /** Döşenen pati deseni (704 × 552). Kenarları birleşir. */
 export const loadPattern = (name: PatternName): Promise<SvgText> => take(patternFiles[name])

@@ -17,6 +17,7 @@ import {
   loadNeighbour,
   loadPattern,
   loadPawWindow,
+  loadPose,
   loadPrintedStamp,
   loadScene,
   loadStamp,
@@ -26,6 +27,7 @@ import {
   logoNames,
   logos,
   neighbourNames,
+  poseNames,
   patternNames,
   pawShape,
   pawWindow,
@@ -161,6 +163,12 @@ const sections = [
     'Komşular',
     await collect(neighbourNames, async (name) => ({ label: name, url: svgToUrl(await loadNeighbour(name)) })),
     8,
+    270,
+  ),
+  section(
+    'Tofy’nin pozları',
+    await collect(poseNames, async (name) => ({ label: name, url: svgToUrl(await loadPose(name)) })),
+    4,
     270,
   ),
   section(
