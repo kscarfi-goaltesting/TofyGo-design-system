@@ -67,12 +67,18 @@ function colorExpression(token: TokenRecord, table: TokenTable): string {
 /** Azaltılmış harekette 0 olan hareketler. Belirme ve durum rengi kalır: karar 0011. */
 export const keptWhenReduced = new Set(['motion.fade', 'motion.state', 'motion.reduced']);
 
+/**
+ * Işıklı parça (`data-lit`): koyu temada da açık temanın renklerini taşıyan kart. Kendi odak halkası dışarıda, koyu zeminde çizilir;
+ * bu yüzden halkanın rengi kartın kendisinde değil, içindekilerde açık temaya döner.
+ */
+const ring = 'border.focus';
+
 export function buildCss(table: TokenTable): string {
   const tokens = table.tokens.filter(inCss);
   const fonts = table.tokens.filter((t) => t.type === 'fontFamily' && t.layer === 'ref');
   const line = (name: string, text: string) => `${name}:${text};`;
   const constant = tokens.filter((t) => t.dependsOn === 'none');
-  const byColor = tokens.filter((t) => t.dependsOn === 'color');
+  const byColor = tokens.filter((t) => t.dependsOn === 'color' && t.id !== ring);
   const byAudience = tokens.filter((t) => t.dependsOn === 'audience');
   const audience = (a: Audience) => byAudience.map((t) => line(cssName(t.id), value(t, `light|${a}`, table))).join('');
   const reduced = tokens.filter((t) => t.type === 'transition' && !keptWhenReduced.has(t.id) && !t.alias['light|child']).map((t) => line(cssName(t.id), '0ms')).join('');
@@ -90,11 +96,13 @@ export function buildCss(table: TokenTable): string {
     `[data-theme=dark]{${dark}color-scheme:dark}`,
     `@media (prefers-color-scheme:light){[data-theme=auto]{${light}color-scheme:light}}`,
     `@media (prefers-color-scheme:dark){[data-theme=auto]{${dark}color-scheme:dark}}`,
+    `[data-lit]{${light}color-scheme:light}`,
     `[data-contrast=normal]{${normal}}`,
     `[data-contrast=high]{${high}}`,
     `@media (prefers-contrast:more){[data-contrast=auto]{${high}}}`,
     `@media not (prefers-contrast:more){[data-contrast=auto]{${normal}}}`,
-    `:root,[data-theme],[data-contrast],[data-audience]{${byColor.map((t) => line(cssName(t.id), colorExpression(t, table))).join('')}}`,
+    `:root,[data-theme],[data-contrast],[data-audience],[data-lit]{${byColor.map((t) => line(cssName(t.id), colorExpression(t, table))).join('')}}`,
+    `:root,[data-theme],[data-contrast],[data-audience],[data-lit]>*{${line(cssName(ring), colorExpression(table.byId.get(ring)!, table))}}`,
     `@media (prefers-reduced-motion:reduce){:root:not([data-motion=full]){${reduced}}}`,
     `[data-motion=reduce]{${reduced}}`,
   ];

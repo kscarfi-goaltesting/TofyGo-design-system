@@ -19,6 +19,7 @@
   --_line: 0px;
   --_pressed: var(--tg-word-face-fill-pressed);
   --_state-line: var(--tg-line-width-selected);
+  --_ring: var(--tg-border-focus);
 }
 
 .tg-word-card:where([data-size='lg']) {
@@ -63,6 +64,8 @@
   background: none;
   cursor: inherit;
   appearance: none;
+  /* Halka kartın dışında, çevrenin zemininde çizilir: rengi de çevreninkidir. */
+  outline-color: var(--_ring);
 }
 
 /* İşaret kartın dokunma alanının üstünde görünür, dokunuşu almaz. */

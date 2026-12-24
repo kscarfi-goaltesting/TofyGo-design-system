@@ -44,6 +44,7 @@ function Piece({ item, status, second, joins, onPress, onFocusChange, roving }: 
       }}
       className="tg-match-pair__piece tg-press"
       data-status={status}
+      data-lit={status === 'correct' || status === 'not-yet' || undefined}
       data-second={second || undefined}
       lang={mark ? undefined : 'en'}
       aria-disabled={matched || undefined}

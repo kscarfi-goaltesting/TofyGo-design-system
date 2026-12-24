@@ -10,6 +10,7 @@ import { IconButton } from '../IconButton/IconButton.tsx';
 import { useEffects, useTokens } from '../TofyProvider/context.ts';
 import { announce, useAnnounce } from '../internal/announce.ts';
 import { ContainerScope, useContainer, useUpTo } from '../internal/container.tsx';
+import { Lit } from '../internal/lit.tsx';
 import { animate, transition, type Keyframes } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { Picture } from '../internal/picture.tsx';
@@ -228,37 +229,42 @@ function Order({ label, frames, answer, onOrder, checked, size, strip, column }:
                 style={[{ width: column }, isHeld && [styles.held, { left: held.box.x, top: held.box.y, width: held.box.width, height: held.box.height, zIndex: t.layer.raised }], landed?.id === id && animate([landed.frames, t.motion.place])]}
               >
                 <Follow on={isHeld} x={x} y={y}>
-                  <Animated.View
-                    style={[
-                      styles.card,
-                      cardStyle(t),
-                      !strip && styles.beside,
-                      { transform: [{ scale: isHeld ? 1 / t.scale.page : 1 }] },
-                      // Sıra tamamlanınca kareler soldan sağa birer kez basar: süreç oynamış gibi.
-                      game.isDone ? animate([pat(t), t.motion.place, { delay: t.delay.toe * index }]) : transition(isHeld ? t.motion.lift : t.motion.place, 'transform'),
-                    ]}
-                  >
-                    <StateLayer {...faceState(t, isHeld ? 'selected' : status)} radius={token.radius} />
-                    <View style={[styles.grip, { gap: token.innerGap }, !strip && [styles.beside, styles.wrap]]}>
-                      <Body frame={frame} beside={strip ? undefined : token.picture[size]} />
-                    </View>
-                    {/* Butonların yeri hep ayrılır: kart yerini bulunca yazı kaymaz. Üstlerindeki boşluk köşeye basılan işaretindir. */}
-                    <View style={[strip ? styles.across : styles.down, { gap: t.space.xs, minWidth: t.size.control.md, minHeight: strip ? t.size.control.md : 2 * t.size.control.md + t.space.xs, marginTop: strip ? 0 : token.badgeRoom }]}>
-                      {status !== 'correct' &&
-                        ([-1, 1] as const).map((by) => (
-                          <IconButton
-                            key={by}
-                            icon={by < 0 ? (strip ? ArrowLeftIcon : ArrowUpIcon) : strip ? ArrowRightIcon : ArrowDownIcon}
-                            label={by < 0 ? messages.earlier(name) : messages.later(name)}
-                            variant="secondary"
-                            size="md"
-                            disabled={game.next(id, by) === undefined}
-                            onPress={() => step(id, game.next(id, by))}
-                          />
-                        ))}
-                    </View>
-                    <FaceBadge status={status} label={status ? messages[status] : undefined} />
-                  </Animated.View>
+                  {/* Sonuçlanan kart ışıklıdır: içindeki yazı ve buton açık temanın rengini alır. */}
+                  <Lit on={status === 'correct' || status === 'not-yet'}>
+                    {(t) => (
+                      <Animated.View
+                        style={[
+                          styles.card,
+                          cardStyle(t),
+                          !strip && styles.beside,
+                          { transform: [{ scale: isHeld ? 1 / t.scale.page : 1 }] },
+                          // Sıra tamamlanınca kareler soldan sağa birer kez basar: süreç oynamış gibi.
+                          game.isDone ? animate([pat(t), t.motion.place, { delay: t.delay.toe * index }]) : transition(isHeld ? t.motion.lift : t.motion.place, 'transform'),
+                        ]}
+                      >
+                        <StateLayer {...faceState(t, isHeld ? 'selected' : status)} radius={token.radius} />
+                        <View style={[styles.grip, { gap: token.innerGap }, !strip && [styles.beside, styles.wrap]]}>
+                          <Body frame={frame} beside={strip ? undefined : token.picture[size]} />
+                        </View>
+                        {/* Butonların yeri hep ayrılır: kart yerini bulunca yazı kaymaz. Üstlerindeki boşluk köşeye basılan işaretindir. */}
+                        <View style={[strip ? styles.across : styles.down, { gap: t.space.xs, minWidth: t.size.control.md, minHeight: strip ? t.size.control.md : 2 * t.size.control.md + t.space.xs, marginTop: strip ? 0 : token.badgeRoom }]}>
+                          {status !== 'correct' &&
+                            ([-1, 1] as const).map((by) => (
+                              <IconButton
+                                key={by}
+                                icon={by < 0 ? (strip ? ArrowLeftIcon : ArrowUpIcon) : strip ? ArrowRightIcon : ArrowDownIcon}
+                                label={by < 0 ? messages.earlier(name) : messages.later(name)}
+                                variant="secondary"
+                                size="md"
+                                disabled={game.next(id, by) === undefined}
+                                onPress={() => step(id, game.next(id, by))}
+                              />
+                            ))}
+                        </View>
+                        <FaceBadge status={status} label={status ? messages[status] : undefined} />
+                      </Animated.View>
+                    )}
+                  </Lit>
                 </Follow>
               </Animated.View>
             );

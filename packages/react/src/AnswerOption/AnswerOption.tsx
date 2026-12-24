@@ -32,6 +32,7 @@ export function AnswerOption({ value, label, status = 'idle', onChoose, word, so
       data-size={size}
       data-layout={layout}
       data-status={status}
+      data-lit={found || missed || undefined}
       data-inert={!open || undefined}
       data-testid={testID}
       // Uygulamanın açtığı cevabı çocuk seçmedi: seçili sayılmaz, "This one" sözü yeter.

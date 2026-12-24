@@ -27,6 +27,7 @@ export default {
     { topic: 'Boylar', text: '`md` ikon üstte, yazı altta durur; ızgara içindir. `lg` satırı kaplar, yazı solda, çizim sağdadır.' },
     { topic: 'Pati izi', text: 'Yazının durmadığı köşededir: `md` boyda sağ üstte, `lg` boyda çizimin altında. Yer kalmayınca çizilmez.' },
     { topic: 'Dokunulmayan kart', text: '`onPress` ve `href` verilmezse kart sakin zeminde durur, basılmaz ama okunur.' },
+    { topic: 'Koyu tema', text: 'Açık oyunun kartı ışıklı kalır, sırası gelmemiş oyunun kartı geceye karışır. Hangi oyunun oynandığı ilk bakışta görünür.' },
     { topic: 'Biten oyun', text: 'İşaret alır ve yeniden oynanabilir. Kart darsa ya da yazı büyükse işaretin yalnızca ikonu kalır.' },
     { topic: 'Uzun ad', text: 'Ad alt satıra iner, kart uzar.' },
     { topic: 'Bağlantı', text: 'Web’de `href` verilince kart bağlantı olur. Çocuk ekranında uygulama dışına çıkan adres açılmaz.' },

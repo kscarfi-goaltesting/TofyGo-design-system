@@ -8,6 +8,7 @@ import { useReducedMotion, useTokens } from '../TofyProvider/context.ts';
 import { TofyStage } from '../TofyStage/TofyStage.tsx';
 import { useDisplayType } from '../internal/font-line.ts';
 import { useInterrupt } from '../internal/interrupt.tsx';
+import { Lit, useLitTokens } from '../internal/lit.tsx';
 import { animate, type Keyframes } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { PawPrint } from '../internal/paw.tsx';
@@ -40,7 +41,8 @@ const reveal: Keyframes = { '0%': { opacity: 0 }, '65%': { opacity: 0 }, '85%': 
 
 export function CityWindow({ city, label, onEnter, size = 'lg', testID, style, ref }: CityWindowProps) {
   const t = useTokens();
-  const token = t.cityWindow;
+  // Pencere her temada gündüz gibi parlaktır.
+  const token = useLitTokens(true).cityWindow;
   const reduced = useReducedMotion();
   const name = useCityName()(city);
   // Pencere yeterince geniş mi? Dar yerde şehirler seçilmez, düz pati kalır. Ölçülene kadar hiçbiri çizilmez.
@@ -91,7 +93,11 @@ export function CityWindow({ city, label, onEnter, size = 'lg', testID, style, r
     >
       <View aria-hidden style={[styles.scene, { borderRadius: token.radius }]} onLayout={({ nativeEvent }) => setWidth(Math.round(nativeEvent.layout.width))}>
         <Animated.View style={[StyleSheet.absoluteFill, { transformOrigin: origin }, isWide && phase === 'inside' && inside, isWide && entering && animate([zoom, motion])]}>
-          {width > 0 && (isWide ? <PawWindow city={city} width={width} pad={token.paw} /> : <PawPrint size={width} color={token.paw} toes={[token.day.morning, token.day.noon, token.day.afternoon, token.day.evening]} />)}
+          {width > 0 && (
+            <Lit on>
+              {isWide ? <PawWindow city={city} width={width} pad={token.paw} /> : <PawPrint size={width} color={token.paw} toes={[token.day.morning, token.day.noon, token.day.afternoon, token.day.evening]} />}
+            </Lit>
+          )}
           {width > 0 && (
             <View style={[styles.pad, !isInside && { opacity: t.opacity.hidden }]}>
               <View style={styles.ruler}>

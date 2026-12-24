@@ -1,6 +1,7 @@
 import { userEvent } from '@testing-library/react-native';
 import { StyleSheet } from 'react-native';
 import { answerOptionStatuses } from '@tofygo/core';
+import { getTokens } from '@tofygo/tokens/native';
 import { render } from '../../test/render.tsx';
 import { AnswerOption } from './AnswerOption.tsx';
 
@@ -13,6 +14,21 @@ describe('AnswerOption', () => {
     await user.press(getByRole('radio', { name: 'an apple' }));
     expect(onChoose.mock.calls).toEqual([['apple']]);
     expect(onSound).toHaveBeenCalledWith('select');
+  });
+
+  it('koyu temada bekleyen şık koyudur, sonuçlanan şıkkın ışığı yanar', async () => {
+    const [light, dark] = [getTokens(), getTokens({ theme: 'dark' })];
+    const { getByText } = await render(
+      <>
+        {answerOptionStatuses.map((status) => (
+          <AnswerOption key={status} value={status} label={status} status={status} />
+        ))}
+      </>,
+      { theme: 'dark' },
+    );
+    const ink = (status: string) => (StyleSheet.flatten(getByText(status).props.style as never) as { color: string }).color;
+    for (const status of ['correct', 'not-yet', 'revealed']) expect(ink(status)).toBe(light.text.default);
+    for (const status of ['idle', 'selected']) expect(ink(status)).toBe(dark.text.default);
   });
 
   it('sonucu yalnızca renkle değil, kelimeyle de söyler', async () => {

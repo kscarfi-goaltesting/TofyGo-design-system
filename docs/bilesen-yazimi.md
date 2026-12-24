@@ -100,6 +100,7 @@ export function Chip({ children, selected, onPress, size = 'md', disabled, testI
 - Kırılım ekrana değil kaba bakar: `@container (min-width: tg(breakpoint.md))`. Kap olan bileşen `container: tg / inline-size` alır.
 - Sabit boyda taşma olmasın: `inline-size: var(--_size); max-inline-size: 100%`. Esneyen parçada `min-inline-size: 0`.
 - Başka bileşenin kök sınıfını ezme. Onu bir kaba koy, kabı düzenle. İçindeki rengi değiştirmek için anlamsal değişkeni ez; bileşen token'ları ancak aynı öğede `data-theme` varsa yeniden hesaplanır.
+- **Işıklı parça:** sarı, yeşil, mercan ya da kâğıt zeminli kart ve sonuçlanan şık koyu temada da açık temanın rengini taşır. Web'de zemini çizen öğeye `data-lit` ver; yazı rengini de o öğede yaz, yoksa dıştaki temanınkini alır. Native'de `useLitTokens(on)` kartın kendi rengini, `<Lit on>` içindekilerinkini verir; `PressBox` sağlayıcının dışında kalır, halkası çevrenin rengindedir. Tam ekran zemin ışıklı olmaz (0007).
 - Bileşen CSS dosyası TypeScript'ten alınmaz.
 - Kap olan bileşen (`container: tg / inline-size`) `contain-intrinsic-inline-size` satırından sonra `min-inline-size: 0` alır. Yoksa ızgaranın içinde daralmaz.
 - Tam ekran boyu `min-block-size: var(--tg-screen-height, 100dvh)`. Çerçeve ve bölme içinde bu değişken yeniden verilir.
@@ -113,6 +114,7 @@ export function Chip({ children, selected, onPress, size = 'md', disabled, testI
 |---|---|
 | `usePress` + `tg-press` | Basış, ses, titreşim, 48 px dokunma alanı, tetikleyici bağı. `--_pressed`, `--_radius`, `--_line` ister |
 | `<span className="tg-state" data-visible>` | Durum rengi katmanı: `--_state-fill`, `--_state-border`, `--_state-line` |
+| `data-lit`, native'de `Lit` ve `useLitTokens` | Koyu temada ışıklı kalan parça |
 | `Mark` | Onay işareti: eğik gelir, düz oturur. `turn`: bir tur dönen ok |
 | `PawGlyph` | Dört parmak ve yastık |
 | `useField`, `FieldShell`, `FieldBox`, `tg-field__control` | Form alanının iskeleti |

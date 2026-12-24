@@ -21,6 +21,16 @@ describe('AnswerOption', () => {
     expect(onChoose).toHaveBeenCalledOnce();
   });
 
+  it('koyu temada bekleyen şık koyudur, sonuçlanan şıkkın ışığı yanar', async () => {
+    const { container } = await render(
+      answerOptionStatuses.map((status) => <AnswerOption key={status} value={status} label={status} status={status} />),
+      { theme: 'dark' },
+    );
+    const ink = Object.fromEntries([...container.querySelectorAll('.tg-answer-option')].map((option) => [option.querySelector('.tg-answer-option__label')!.textContent, getComputedStyle(option.querySelector('.tg-answer-option__label')!).color]));
+    for (const status of ['correct', 'not-yet', 'revealed']) expect(ink[status]).toBe('rgb(58, 36, 98)');
+    for (const status of ['idle', 'selected']) expect(ink[status]).toBe('rgb(247, 245, 255)');
+  });
+
   it('sonucu yalnızca renkle değil, kelimeyle de söyler', async () => {
     const said = { correct: 'an apple Yes', 'not-yet': 'an apple Not yet', revealed: 'an apple This one', selected: 'an apple Checking…', disabled: 'an apple Tried' } as const;
     for (const [status, name] of Object.entries(said)) {

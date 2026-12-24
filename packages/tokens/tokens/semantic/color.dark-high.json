@@ -146,6 +146,11 @@
       "$type": "color",
       "$value": "{ref.dusk.300}",
       "$description": "Kalan çubukların kenarı: Dusk tek başına 3:1 vermez"
+    },
+    "rest": {
+      "$type": "color",
+      "$value": "{ref.dusk.450}",
+      "$description": "Kalan çubuklar"
     }
   },
   "tone": {

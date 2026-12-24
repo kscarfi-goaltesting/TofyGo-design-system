@@ -27,6 +27,8 @@ export function GameCard({ title, description, icon, word, color = 1, done, onPr
     'data-size': size,
     'data-color': color,
     'data-waiting': !open || undefined,
+    // Oyun kartı koyu temada da ışıklıdır; sırası gelmemiş olan sakin kalır.
+    'data-lit': open || undefined,
     'data-testid': testID,
   };
   const inside = (

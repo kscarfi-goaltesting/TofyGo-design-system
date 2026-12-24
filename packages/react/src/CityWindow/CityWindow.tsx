@@ -81,6 +81,7 @@ export function CityWindow({ city, label, onEnter, size = 'lg', testID, classNam
       <span ref={scene} className="tg-city-window__scene" aria-hidden="true">
         <span
           className="tg-city-window__view"
+          data-lit
           style={goal}
           onAnimationEnd={({ animationName }) => {
             if (animationName === 'tg-city-window-enter') enter();

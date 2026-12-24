@@ -39,6 +39,10 @@ Böylece sekiz ayrı set yerine dört renk ve iki ölçü seti yeter. Bir token 
 
 **Açılan katman modunu taşır.** Dialog, Popover ve Select listesi sayfanın sonuna taşınır, içinden açıldığı bölümün modunu kaybeder. Bu yüzden tetikleyicinin üç modu da katmana yazılır. Leeward'da koyu bölümden açılan Dialog açık renkte geliyor.
 
+**Işıklı parça** (24 Aralık'ta eklendi). Koyu temada da açık temanın renklerini taşıyan karttır; hangileri olduğu [0007](0007-renk-kenar-koyu-mod-silme.md)'dedir. Web'de parça `data-lit` alır: tema anahtarı o öğede açığa döner, kontrast ve kitle dıştakinden sürer. Native'de aynı işi `internal/lit.tsx` yapar.
+
+Tek ayrık değer odak halkasıdır (`border.focus`). Halka kartın dışında, çevrenin zemininde çizilir; bu yüzden kartın kendisi dıştaki halkayı, içindekiler açık temanınkini okur. 400 rozetin hepsi ışıklıyken stil hesabı en çok 1 ms uzadı (Chromium, yavaşlatılmamış işlemci).
+
 **Derleyici Terrazzo.** İki aday aynı küçük token setiyle, tema ve kitle modlarında denendi:
 
 | | Terrazzo 2.11.0 | Style Dictionary 5.8.1 |

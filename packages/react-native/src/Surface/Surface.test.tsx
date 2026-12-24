@@ -26,6 +26,23 @@ describe('Surface', () => {
     for (const name of surfaceTones) expect(flat(getByTestId(name)).backgroundColor).toBe(tone[name === 'street-light' ? 'streetLight' : name].surface);
   });
 
+  it('koyu temada renkli kart ışıklı kalır, aynı ton tam ekranda geceye döner', async () => {
+    const [light, dark] = [getTokens(), getTokens({ theme: 'dark' })];
+    const { getByTestId, getByText } = await render(
+      <>
+        <Surface tone="mint" testID="card">
+          <Text>card</Text>
+        </Surface>
+        <Surface tone="mint" fill testID="screen">
+          <Text>screen</Text>
+        </Surface>
+      </>,
+      { theme: 'dark' },
+    );
+    expect([flat(getByTestId('card')).backgroundColor, flat(getByText('card')).color]).toEqual([light.tone.mint.surface, light.text.default]);
+    expect([flat(getByTestId('screen')).backgroundColor, flat(getByText('screen')).color]).toEqual([dark.tone.mint.surface, dark.text.default]);
+  });
+
   it('dev iz ölçü gelince çizilir, okuyucu onu atlar', async () => {
     const { getByTestId, toJSON } = await render(
       <Surface paw="bottom-right" testID="surface">

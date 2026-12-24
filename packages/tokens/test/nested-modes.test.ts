@@ -20,7 +20,7 @@ before(async () => {
 });
 after(() => browser.close());
 
-type Attrs = Partial<Record<'theme' | 'contrast' | 'audience', string>>;
+type Attrs = Partial<Record<'theme' | 'contrast' | 'audience' | 'lit', string>>;
 const open = (a: Attrs) => `<div ${Object.entries(a).map(([k, v]) => `data-${k}="${v}"`).join(' ')}>`;
 const nest = (levels: Attrs[]) => `${levels.map(open).join('')}<i id="x"></i>${'</div>'.repeat(levels.length)}`;
 const colors = meta.filter((t) => t.css && t.type === 'color');
@@ -33,6 +33,7 @@ async function check(levels: Attrs[], root: { dark?: boolean; more?: boolean } =
   let contrast = 'normal';
   for (const l of levels) {
     if (l.theme) theme = l.theme === 'auto' ? (root.dark ? 'dark' : 'light') : l.theme;
+    if (l.lit !== undefined) theme = 'light';
     if (l.contrast) contrast = l.contrast === 'auto' ? (root.more ? 'high' : 'normal') : l.contrast;
   }
   const mode = contrast === 'high' ? `${theme}-high` : theme;
@@ -72,6 +73,33 @@ test('araya giren kontrast ve kitle temayı bozmaz', async () => {
     await check([{ audience: a }, { contrast: c }, { theme: t }]);
     await check([{ theme: t === 'dark' ? 'light' : 'dark', contrast: c }, { audience: a }, { theme: t }]);
   }
+});
+
+test('ışıklı kartın içi her temada açık temanın renklerini taşır', async () => {
+  for (const contrast of contrasts) {
+    await check([{ theme: 'dark', contrast }, { lit: '' }]);
+    await check([{ theme: 'light', contrast }, { lit: '' }]);
+    // Kartın içine konan koyu yüzey yine koyudur, onun içindeki kart yine ışıklıdır.
+    await check([{ theme: 'dark', contrast }, { lit: '' }, { theme: 'dark' }]);
+    await check([{ theme: 'dark', contrast }, { lit: '' }, { theme: 'dark' }, { lit: '' }]);
+  }
+  await check([{ theme: 'auto' }, { lit: '' }], { dark: true });
+});
+
+test('ışıklı kartın kendi odak halkası dışarıda çizilir: rengi çevresinindir', async () => {
+  const ring = meta.find((t) => t.id === 'border.focus')!;
+  await page.emulateMedia({ colorScheme: 'light', contrast: 'no-preference' });
+  await page.setContent(`<!doctype html><style>${css}</style><div data-theme="dark"><i id="card" data-lit><b id="inside"></b></i></div>`);
+  const read = (id: string) =>
+    page.evaluate(([at, name]) => {
+      const el = document.getElementById(at!)!;
+      el.style.color = `var(${name})`;
+      return `#${getComputedStyle(el).color.match(/\d+/g)!.map((v) => Number(v).toString(16).padStart(2, '0')).join('')}`;
+    }, [id, ring.css!]);
+  const of = ring.value as Record<string, string>;
+  assert.equal(await read('card'), hex(of.dark!));
+  assert.equal(await read('inside'), hex(of.light!));
+  assert.notEqual(of.dark, of.light);
 });
 
 test('auto, cihazın ayarına uyar ve açık seçim onu ezer', async () => {

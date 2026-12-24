@@ -38,8 +38,8 @@
     },
     "paper": {
       "$type": "color",
-      "$value": "{ref.paper.950}",
-      "$description": "Pasaport sayfası ve konuşma balonu"
+      "$value": "{ref.night-train.700}",
+      "$description": "Tofy’nin sözü koyu temada da ışıklıdır; bu değer yalnız kendi zeminini kuran parça içindir"
     },
     "inverse": {
       "$type": "color",
@@ -110,7 +110,7 @@
     },
     "on-correct-subtle": {
       "$type": "color",
-      "$value": "{ref.morning.100}"
+      "$value": "{ref.night-train.700}"
     },
     "on-not-yet": {
       "$type": "color",
@@ -123,7 +123,7 @@
     },
     "on-not-yet-subtle": {
       "$type": "color",
-      "$value": "{ref.morning.100}"
+      "$value": "{ref.night-train.700}"
     },
     "on-info": {
       "$type": "color",
@@ -218,8 +218,8 @@
       },
       "subtle": {
         "$type": "color",
-        "$value": "{ref.city-park.950}",
-        "$description": "Doğru şıkkın zemini: gece ışığında yeşil"
+        "$value": "{ref.city-park.100}",
+        "$description": "Doğru şıkkın zemini. Her temada açıktır, yazısı Night Train"
       }
     },
     "not-yet": {
@@ -234,8 +234,8 @@
       },
       "subtle": {
         "$type": "color",
-        "$value": "{ref.street-light.950}",
-        "$description": "Henüz değil şıkkının zemini: gece ışığında sarı"
+        "$value": "{ref.street-light.100}",
+        "$description": "Henüz değil şıkkının zemini. Her temada açıktır, yazısı Night Train"
       }
     },
     "info": {
@@ -419,7 +419,7 @@
     },
     "rest": {
       "$type": "color",
-      "$value": "{ref.dusk.700}",
+      "$value": "{ref.dusk.550}",
       "$description": "Kalan çubuklar"
     },
     "rest-border": {
@@ -431,23 +431,23 @@
   "game": {
     "1": {
       "$type": "color",
-      "$value": "{ref.street-light.950}",
-      "$description": "Oyun kartı, yalnızca süs"
+      "$value": "{ref.night-train.700}",
+      "$description": "Oyun kartı koyu temada da ışıklıdır; bu değer yalnız kendi zeminini kuran parça içindir"
     },
     "2": {
       "$type": "color",
-      "$value": "{ref.city-park.950}",
-      "$description": "Oyun kartı, yalnızca süs"
+      "$value": "{ref.night-train.700}",
+      "$description": "Oyun kartı koyu temada da ışıklıdır; bu değer yalnız kendi zeminini kuran parça içindir"
     },
     "3": {
       "$type": "color",
-      "$value": "{ref.reef.950}",
-      "$description": "Oyun kartı, yalnızca süs"
+      "$value": "{ref.night-train.700}",
+      "$description": "Oyun kartı koyu temada da ışıklıdır; bu değer yalnız kendi zeminini kuran parça içindir"
     },
     "4": {
       "$type": "color",
-      "$value": "{ref.dusk.700}",
-      "$description": "Oyun kartı, yalnızca süs"
+      "$value": "{ref.night-train.700}",
+      "$description": "Oyun kartı koyu temada da ışıklıdır; bu değer yalnız kendi zeminini kuran parça içindir"
     }
   },
   "tone": {
@@ -488,43 +488,45 @@
     "paper": {
       "surface": {
         "$type": "color",
-        "$value": "{ref.paper.950}",
-        "$description": "Pasaport ve boş ekran"
+        "$value": "{ref.night-train.800}",
+        "$description": "Tam ekran zemin koyu temada gecedir. Kart olarak ışıklı kalır"
       },
       "paw": {
         "$type": "color",
-        "$value": "{ref.paper.900}"
+        "$value": "{ref.night-train.700}"
       }
     },
     "sun": {
       "surface": {
         "$type": "color",
-        "$value": "{ref.street-light.950}",
-        "$description": "Ebeveyn kapısı ve bağlantı yok ekranı"
+        "$value": "{ref.night-train.800}",
+        "$description": "Tam ekran zemin koyu temada gecedir. Kart olarak ışıklı kalır"
       },
       "paw": {
         "$type": "color",
-        "$value": "{ref.street-light.900}"
+        "$value": "{ref.night-train.700}"
       }
     },
     "mint": {
       "surface": {
         "$type": "color",
-        "$value": "{ref.city-park.950}"
+        "$value": "{ref.night-train.800}",
+        "$description": "Tam ekran zemin koyu temada gecedir. Kart olarak ışıklı kalır"
       },
       "paw": {
         "$type": "color",
-        "$value": "{ref.city-park.900}"
+        "$value": "{ref.night-train.700}"
       }
     },
     "coral": {
       "surface": {
         "$type": "color",
-        "$value": "{ref.reef.950}"
+        "$value": "{ref.night-train.800}",
+        "$description": "Tam ekran zemin koyu temada gecedir. Kart olarak ışıklı kalır"
       },
       "paw": {
         "$type": "color",
-        "$value": "{ref.reef.900}"
+        "$value": "{ref.night-train.700}"
       }
     },
     "passport": {

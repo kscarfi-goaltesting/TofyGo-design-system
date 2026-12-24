@@ -6,10 +6,9 @@ import { GameCardTexts, longestWord, titleLetterWidth, useMessages, type GameCar
 import type { Tokens } from '@tofygo/tokens/native';
 import { Icon } from '../Icon/Icon.tsx';
 import { VisuallyHidden } from '../VisuallyHidden/VisuallyHidden.tsx';
-import { useTokens } from '../TofyProvider/context.ts';
 import { useUpTo } from '../internal/container.tsx';
 import { useDisplayType } from '../internal/font-line.ts';
-import { InkContext } from '../internal/ink.ts';
+import { Lit, useLitTokens } from '../internal/lit.tsx';
 import { animate, type Keyframes } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { PressBox } from '../internal/press.tsx';
@@ -30,7 +29,9 @@ const BESIDE = 0.75;
 /** `href` native'de bir şey yapmaz: geçişi `onPress` yapar. */
 export function GameCard({ title, description, icon, word, color = 1, done, onPress, size = 'md', testID, style, ref }: GameCardProps) {
   const messages = useMessages(GameCardTexts);
-  const t = useTokens();
+  // Oyun kartı koyu temada da ışıklıdır; sırası gelmemiş olan sakin kalır.
+  const lit = onPress !== undefined;
+  const t = useLitTokens(lit);
   const token = t.gameCard;
   const upTo = useUpTo(token.maxWidth[size]);
   const { type, onTextLayout } = useWholeWords(title, token.title[size]);
@@ -61,7 +62,7 @@ export function GameCard({ title, description, icon, word, color = 1, done, onPr
     style,
   ];
   const inside = (presses: number) => (
-    <InkContext value={ink}>
+    <Lit on={lit}>
       {/* Çizimin yeri: iz de buradadır, yazı buraya hiç girmez. Küçük kartta yazının üstü, geniş kartta sağıdır. */}
       <View style={large ? [styles.beside, { flexBasis: side }] : styles.above} onLayout={large ? ({ nativeEvent: { layout } }) => setStage(layout.width) : undefined}>
         <FacePaw
@@ -87,7 +88,7 @@ export function GameCard({ title, description, icon, word, color = 1, done, onPr
         {done && <VisuallyHidden>{`(${messages.done})`}</VisuallyHidden>}
       </View>
       <FaceBadge status={done ? 'correct' : null} label={messages.done} />
-    </InkContext>
+    </Lit>
   );
   if (!onPress)
     return (

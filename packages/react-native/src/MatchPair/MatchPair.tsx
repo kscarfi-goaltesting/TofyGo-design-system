@@ -5,6 +5,7 @@ import { MatchPairTexts, timing, useMatchPairs, useMessages, WordCardTexts, type
 import { useEffects, useTokens } from '../TofyProvider/context.ts';
 import { announce } from '../internal/announce.ts';
 import { useUpTo } from '../internal/container.tsx';
+import { Lit, useLitTokens } from '../internal/lit.tsx';
 import { StateLayer } from '../internal/StateLayer.tsx';
 import { animate, fade, rise } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
@@ -24,7 +25,8 @@ interface PieceProps {
 
 function Piece({ item, status, second, joins, onPress }: PieceProps) {
   const words = useMessages(WordCardTexts);
-  const t = useTokens();
+  const lit = status === 'correct' || status === 'not-yet';
+  const t = useLitTokens(lit);
   const token = t.matchPair;
   const matched = status === 'correct';
   const picture = item.word !== undefined || item.source !== undefined;
@@ -46,9 +48,11 @@ function Piece({ item, status, second, joins, onPress }: PieceProps) {
         accessibilityLanguage={mark ? undefined : 'en'}
         style={[styles.piece, { minHeight: token.height, padding: token.padding - line, borderWidth: line, borderColor: t.wordFace.border.default, backgroundColor: t.wordFace.fill.default }]}
       >
-        <StateLayer {...state} radius={token.radius} boxLine={line} delay={delay} />
-        <WordFace text={item.text} word={item.word} source={item.source} size={picture ? 'sm' : 'md'} caption={!picture || matched} />
-        <FaceBadge status={mark} delay={delay} />
+        <Lit on={lit}>
+          <StateLayer {...state} radius={token.radius} boxLine={line} delay={delay} />
+          <WordFace text={item.text} word={item.word} source={item.source} size={picture ? 'sm' : 'md'} caption={!picture || matched} />
+          <FaceBadge status={mark} delay={delay} />
+        </Lit>
       </PressBox>
     </Animated.View>
   );

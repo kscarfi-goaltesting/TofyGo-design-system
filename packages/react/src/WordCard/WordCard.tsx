@@ -24,6 +24,7 @@ export function WordCard({ text, word, source, onPress, status = 'idle', audio, 
       className={cx('tg-word-card', onPress && 'tg-press', className)}
       data-size={size}
       data-status={status}
+      data-lit={mark === 'correct' || mark === 'not-yet' || undefined}
       data-testid={testID}
       aria-labelledby={onPress ? undefined : name}
     >

@@ -33,16 +33,21 @@ Metin açık modda Night Train, koyu modda Morning'dir. Aşağıdaki tonlar yaln
 - Yardımcı metin `#D7CBF7`, en az 6,93. Markanın `#5F5180` tonu koyuda okunmaz (en çok 2,35).
 - Dusk metin `#4A3175` üstünde yalnızca büyük yazıda kullanılır.
 - Komşu iki yüzeyin farkı küçüktür: 1,12 ile 1,24 arası. Açılır katman bu yüzden kenar çizgisi de taşır.
-- Durum anlatan yüzey gece ışığında renklenir; durumu yine kenar, ikon ve kelime söyler. **24 Aralık'ta değişti.** İlk kararda bu yüzeyler koyu mor kalıyordu: boş şık ile doğru şık, kâğıt ile yeşil kart aynı görünüyordu.
 
-| Yüzey | Koyu tonu | Kaynağı |
-|---|---|---|
-| Doğru, yeşil yüzey | `#194829` | City Park |
-| Henüz değil, sarı yüzey | `#4F390F` | Street Light |
-| Pasaport sayfası, konuşma balonu | `#4E353D` | Paper |
-| Mercan yüzey, yalnızca süs | `#5F2840` | Reef |
+**Oda kararır, kart ışıklı kalır (24 Aralık).** Sarı, yeşil, mercan ve kâğıt karartılınca çamura dönüyordu; bağımsız tasarım eleştirisi bunu en zayıf yerlerden biri saydı. Kural artık şudur:
 
-Tonlar markada yok; markanın rengi geceye çekilerek bulundu. Dev iz bir ton açığıdır. Metin, yardımcı metin ve kontrol kenarı her birinde derleme sırasında ölçülür.
+| Ne | Koyu temada |
+|---|---|
+| Ekranın zemini, kart, panel, boş şık | Gece tonları |
+| `paper`, `sun`, `mint`, `coral` tonunda kart; oyun kartı; kelime kartının iki yüzü; konuşma balonu; şehir penceresi | Işıklı: zemini, yazısı, ikonu ve butonu açık temanındır |
+| Sonuçlanan parça: doğru, gösterilen, henüz değil | Işıklı: `#C8F0D0` ya da `#FFECB3`, yazısı Night Train |
+| Sırası gelmemiş oyun kartı | Gece tonu: ışığı yanmamıştır |
+| Aynı dört tonun tam ekranı (`Surface fill`) | Gece: geniş ve parlak alan gözü yorar |
+
+- Işıklı kart gece zeminiyle en az 3:1 ayrılır, derlemede ölçülür.
+- Odak halkası kartın dışında çizilir. Rengi kartın değil, çevrenin temasınındır.
+- Markada olmayan dört koyu ton (`#194829`, `#4F390F`, `#4E353D`, `#5F2840`) silindi. Palete raporun ikincil çubuğu için tek ton eklendi: `#876EBA`.
+- Nasıl yapıldığı: [0003](0003-token-mimarisi.md), “Işıklı parça”.
 
 **Odak halkası** markanınkidir: 4 px, 3 px boşlukla. Koyu yüzeyde ve Passport üstünde Street Light olur (Passport üstünde 3,73).
 
@@ -79,7 +84,7 @@ Marka kitabı bunları vermiyor, ben seçtim:
 | Seçili yüzey | `#EFE8FB` | `#4A3175` |
 | Kart ve açılan panel | `#FFFFFF` | `#2F1D52`, `#3A2462` |
 
-**Yüksek kontrast ayrı değerler taşır.** Metin en az 7:1, büyük yazı, kenar ve ikon en az 4,5:1. Eşikler `packages/tokens/tokens/contrast.json` içindedir. Bütün modlarda 942 çift her derlemede ölçülür; biri yetmezse derleme durur.
+**Yüksek kontrast ayrı değerler taşır.** Metin en az 7:1, büyük yazı, kenar ve ikon en az 4,5:1. Eşikler `packages/tokens/tokens/contrast.json` içindedir. Bütün modlarda 1018 çift her derlemede ölçülür; biri yetmezse derleme durur.
 
 ## Değerlendirilen seçenekler
 

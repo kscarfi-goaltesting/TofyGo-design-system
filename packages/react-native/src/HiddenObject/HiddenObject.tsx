@@ -13,6 +13,7 @@ import { announce } from '../internal/announce.ts';
 import { useUpTo } from '../internal/container.tsx';
 import { imageSource } from '../internal/image-source.ts';
 import { InkContext } from '../internal/ink.ts';
+import { useLitTokens } from '../internal/lit.tsx';
 import { animate, fade, settleFrom, type Keyframes } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { PawPrint } from '../internal/paw.tsx';
@@ -32,7 +33,7 @@ interface ItemProps {
 }
 
 function Item({ text, name, status, onPress }: ItemProps) {
-  const t = useTokens();
+  const t = useLitTokens(status === 'hint' || status === 'found');
   const token = t.hiddenObject.item;
   const line = t.lineWidth.control;
   const key = status === 'hidden' ? 'target' : status;

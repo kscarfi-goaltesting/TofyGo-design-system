@@ -37,6 +37,23 @@ describe('Surface', () => {
     expect(getComputedStyle(getByTestId('on-yellow').element()).color).toBe('rgb(58, 36, 98)');
   });
 
+  it('koyu temada renkli kart ışıklı kalır, aynı ton tam ekranda geceye döner', async () => {
+    const { getByTestId } = await render(
+      <>
+        <Surface tone="mint" testID="card">
+          <Text testID="on-card">mint</Text>
+        </Surface>
+        <Surface tone="mint" fill testID="screen">
+          <Text testID="on-screen">mint</Text>
+        </Surface>
+      </>,
+      { theme: 'dark' },
+    );
+    const style = (id: string) => getComputedStyle(getByTestId(id).element());
+    expect([style('card').backgroundColor, style('on-card').color]).toEqual(['rgb(200, 240, 208)', 'rgb(58, 36, 98)']);
+    expect([style('screen').backgroundColor, style('on-screen').color]).toEqual(['rgb(47, 29, 82)', 'rgb(247, 245, 255)']);
+  });
+
   it.each(['light', 'dark'] as const)('%s temada Passport yüzeyin ana butonu zeminin tersidir; içindeki başka yüzey kendi butonuna döner', async (theme) => {
     const { getByRole } = await render(
       <Surface tone="passport">

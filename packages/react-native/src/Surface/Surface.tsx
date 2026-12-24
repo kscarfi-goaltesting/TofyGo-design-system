@@ -1,6 +1,6 @@
 import { use, useMemo, useState } from 'react';
 import { StyleSheet, View, type LayoutChangeEvent, type ViewStyle } from 'react-native';
-import { solidTones, surfaceThemes, type SurfacePaw, type SurfaceProps as CoreSurfaceProps, type SurfaceTone } from '@tofygo/core';
+import { litTones, solidTones, surfaceThemes, type SurfacePaw, type SurfaceProps as CoreSurfaceProps, type SurfaceTone } from '@tofygo/core';
 import { overrideColors, type Tokens } from '@tofygo/tokens/native';
 import { resolveTokens, TofyContext, TokensContext, useReducedMotion, useTofy, useTokens } from '../TofyProvider/context.ts';
 import { useDevice } from '../TofyProvider/device.ts';
@@ -33,15 +33,16 @@ export function Surface({ children, tone = 'morning', paw = 'none', city, paddin
   const { reached, onLayout } = useContainer();
   const rowItem = useRowItem();
   const [box, setBox] = useState({ width: 0, height: 0 });
-  const theme = surfaceThemes[tone];
+  // Aynı tondaki yüzeyin içinde kart görünmez, yalnızca açıklanamayan bir girinti bırakır: zemin, köşe, iç boşluk ve iz dıştakinindir.
+  const plain = use(SurfaceContext) === tone && padding !== 'none';
+  const lit = !fill && !plain && litTones.includes(tone);
+  const theme = lit ? 'light' : surfaceThemes[tone];
   const inner = useMemo(() => (theme ? { ...outer, theme } : outer), [outer, theme]);
   const solid = solidTones.includes(tone);
   // Yoğun yüzey kendi renklerini baştan kurar: dıştaki yüzeyin mürekkebi ve ana dolgusu içeri taşınmaz.
   const themed = theme || solid ? resolveTokens(inner, device, still) : outerTokens;
   const tokens = tone === 'passport' ? passportTokens(themed) : solid ? solidTokens(themed) : themed;
-  const colors = outerTokens.tone[toneKey(tone)];
-  // Aynı tondaki yüzeyin içinde kart görünmez, yalnızca açıklanamayan bir girinti bırakır: zemin, köşe, iç boşluk ve iz dıştakinindir.
-  const plain = use(SurfaceContext) === tone && padding !== 'none';
+  const colors = (lit ? tokens : outerTokens).tone[toneKey(tone)];
   const hasPaw = paw !== 'none' && !plain;
   const radius = rounded && !plain ? outerTokens.surface.radius : 0;
   return (

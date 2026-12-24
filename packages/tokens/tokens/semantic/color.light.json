@@ -240,7 +240,7 @@
       "subtle": {
         "$type": "color",
         "$value": "{ref.city-park.100}",
-        "$description": "Doğru şıkkın zemini. Koyu modda renklenmez"
+        "$description": "Doğru şıkkın zemini. Her temada açıktır, yazısı Night Train"
       }
     },
     "not-yet": {
@@ -257,7 +257,7 @@
       "subtle": {
         "$type": "color",
         "$value": "{ref.street-light.100}",
-        "$description": "Henüz değil şıkkının zemini. Koyu modda renklenmez"
+        "$description": "Henüz değil şıkkının zemini. Her temada açıktır, yazısı Night Train"
       }
     },
     "info": {
@@ -460,7 +460,7 @@
     },
     "rest": {
       "$type": "color",
-      "$value": "{ref.dusk.400}",
+      "$value": "{ref.dusk.500}",
       "$description": "Kalan çubuklar"
     },
     "rest-border": {

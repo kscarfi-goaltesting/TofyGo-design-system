@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { ArrowRightIcon } from '@tofygo/icons';
-import { AnswerGroup, Button, Card, Heading, LessonProgress, Stack, Surface, Text } from '@tofygo/react';
+import { ArrowRightIcon, FlashcardsIcon, MemoryGameIcon, SpellSprintIcon } from '@tofygo/icons';
+import { AnswerGroup, AnswerOption, Button, Card, GameCard, Grid, Heading, LessonProgress, SpeechBubble, Stack, Surface, Text } from '@tofygo/react';
 import { Snippet } from '../doc/motion.tsx';
 import { List, PageRules } from '../doc/kit.tsx';
 import { plainCode } from '../doc/tables.tsx';
@@ -72,6 +72,32 @@ export function DarkModePage() {
         />
       </Section>
 
+      <Section id="isikli" title="Oda kararır, kart ışıklı kalır" lead="Zemin gece olur. Renkli kart ve cevabın sonucu açık temanın rengini taşır.">
+        <Live theme="dark" audience="child">
+          <Stack gap="lg">
+            <Grid itemWidth="sm" maxColumns={3}>
+              <GameCard title="Flashcards" description="Turn a card." icon={FlashcardsIcon} onPress={() => undefined} />
+              <GameCard title="Memory Game" description="Find two cards." icon={MemoryGameIcon} color={2} onPress={() => undefined} />
+              <GameCard title="Spell Sprint" description="Opens on Friday." icon={SpellSprintIcon} />
+            </Grid>
+            <Stack gap="sm">
+              <AnswerOption value="cat" label="A cat" status="not-yet" />
+              <AnswerOption value="dog" label="A dog" status="correct" />
+              <AnswerOption value="bird" label="A bird" />
+            </Stack>
+            <SpeechBubble>Ready for Istanbul?</SpeechBubble>
+          </Stack>
+        </Live>
+        <List
+          items={[
+            'Karartılmış sarı, yeşil ve mercan çamura döner. Bu yüzden kart karartılmaz.',
+            'Sırası gelmemiş oyun ve bekleyen şık koyu kalır: ışığı henüz yanmamıştır.',
+            'Bütün ekranı kaplayan renk geceye döner. Gözü yoran, geniş ve parlak alandır.',
+            'Kendi kartınızda `Surface` kullanın. `paper`, `sun`, `mint` ve `coral` tonunu kendisi ışıklı tutar.',
+          ].map((text) => plainCode(text))}
+        />
+      </Section>
+
       <Section id="ic-ice" title="En yakın tema kazanır" lead="Açık ekranın içinde koyu bir yüzey olabilir. İçindeki bileşen kendiliğinden uyum sağlar.">
         <Live theme="light" audience="child">
           <Card>
@@ -91,13 +117,13 @@ export function DarkModePage() {
         </Live>
       </Section>
 
-      <Section id="yuzeyler" title="On yüzey, iki tema" lead="Renkli yüzeylerin koyu karşılığı. Passport, Night ve Street Light iki temada da kendisi kalır.">
+      <Section id="yuzeyler" title="On yüzey, tam ekranda" lead="Bütün ekranı kaplayan zeminin iki temadaki hâli. Passport, Night ve Street Light ikisinde de kendisi kalır.">
         <ul className="doc-tones">
           {tones.map((tone) => (
             <li key={tone}>
               {(['light', 'dark'] as const).map((theme) => (
                 <Live key={theme} theme={theme} bleed>
-                  <Surface tone={tone} paw="bottom-right">
+                  <Surface tone={tone} paw="bottom-right" fill>
                     <strong>{theme === 'light' ? 'Açık' : 'Koyu'}</strong>
                   </Surface>
                 </Live>
