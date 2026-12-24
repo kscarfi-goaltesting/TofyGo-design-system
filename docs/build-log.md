@@ -68,6 +68,8 @@ Bileşenler GitHub'daki Android emülatöründe ve iPhone simülatöründe çizi
 
 **Mor ekranda saat ve pil zor okunuyordu.** Durum çubuğunun rengini uygulama temaya göre seçer: açık temada koyu. `tone="passport"` verilen `SafeAreaScreen` ise açık temada da koyu zemin çizer; Android'de saatin kontrastı 2,8'e 1 kalıyordu, beyazla 5,1'e 1. Kendi temasını kuran zeminde çubuğun rengini artık ekran verir.
 
+**Combobox açılınca Android'de klavye gelmiyordu.** Arama kutusu odakta görünüyor, ama yazmak için ona bir daha dokunmak gerekiyordu. Android, açılan pencereye odağı bir an sonra verir ve o ana kadar istenen klavyeyi sessizce yok sayar. Kural: panelin içindeki yazı alanı odağı `useTypeOnOpen()` ile alır. Dokunma denemesi bunu geri tuşuyla denetler: klavye açıksa önce o kapanır, panel yerinde kalır.
+
 **Altı iPhone görüntüsü önceki hikâyeyi gösteriyordu.** Hata veren bir hikâyeden sonra simülatörün ekranı 10-15 saniye donmuş, tur bu sürede üç hikâye geçip eski ekranı "çizildi" saymıştı. İki parçada altı görüntü böyle geçti; sayılar değil, görüntülere tek tek bakmak buldu. Neden donduğu bulunamadı. Tur artık önceki hikâyeyle birebir aynı kareyi hemen kabul etmez, aynı kalanı özette adıyla yazar.
 
 **Hikâyelerdeki HTML ve `toSorted` telefonda çöküyor.** Telefonda `<div>` yok, JavaScript motoru Hermes de `toSorted()` bilmiyor. Kural: örnek kod `[...liste].sort()` kullanır, kap `@tofygo/ui` ile çizilir.

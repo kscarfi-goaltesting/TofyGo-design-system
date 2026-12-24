@@ -10,7 +10,7 @@
  *   <AnchoredLayer anchor={{ ref: button, isOpen, onOpenChange }} title={label} width={t.popover.width.sm}>…</AnchoredLayer>
  */
 import { createContext, use, useCallback, useEffect, useEffectEvent, useMemo, useRef, useState, type ReactNode, type Ref, type RefObject } from 'react';
-import { KeyboardAvoidingView, Modal, Platform, ScrollView, StyleSheet, useWindowDimensions, View, type HostInstance, type ScrollViewInstance, type StyleProp, type ViewProps, type ViewStyle } from 'react-native';
+import { KeyboardAvoidingView, Modal, Platform, ScrollView, StyleSheet, useWindowDimensions, View, type HostInstance, type ScrollViewInstance, type StyleProp, type TextInputInstance, type ViewProps, type ViewStyle } from 'react-native';
 import { GestureDetector, GestureHandlerRootView, usePanGesture } from 'react-native-gesture-handler';
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming, type AnimatedProps } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
@@ -151,6 +151,23 @@ export function ModalLayer({ open, onOpenChange, form, title, description, actio
 const PhaseContext = createContext({ closing: false, settled: false });
 /** Açılınca okuyucunun imlecinin gideceği yer. Başlık kendini buraya yazar. */
 const FocusContext = createContext<((target: HostInstance | null) => void) | undefined>(undefined);
+/** Pencere ekrana geldi mi? */
+const ShownContext = createContext(false);
+
+/** Android, pencereye odağı `onShow`dan bir an sonra verir ve o ana kadar klavye isteğini sessizce yok sayar. Bu kadar (ms) beklenir. */
+const FOCUS_AFTER = Platform.OS === 'android' ? 300 : 0;
+
+/** Yazmak için açılan panel imleci alana kendisi koyar, klavye de onunla gelir. */
+export function useTypeOnOpen(input: RefObject<TextInputInstance | null>, wanted: boolean) {
+  const isShown = use(ShownContext);
+  const { closing } = use(PhaseContext);
+  const isReady = wanted && isShown && !closing;
+  useEffect(() => {
+    if (!isReady) return;
+    const timer = setTimeout(() => input.current?.focus(), FOCUS_AFTER);
+    return () => clearTimeout(timer);
+  }, [input, isReady]);
+}
 
 interface ShellProps {
   open: boolean;
@@ -201,18 +218,26 @@ function Shell({ open, onClose, dismissable = true, scrim = false, label, onGone
   const { phase, isMounted, finish } = usePresence(open, useReducedMotion() ? timing.reduced : timing.close);
   const closing = phase === 'closing';
   const ready = useTurn(open, isMounted, closing);
+  const [isShown, setShown] = useState(false);
+  if (isShown && !isMounted) setShown(false);
   const first = useRef<HostInstance>(null);
   const setFirst = useCallback((target: HostInstance | null) => {
     if (target) first.current = target;
   }, []);
   useInterrupt(closing, finish);
   if (!isMounted || !ready) return null;
+  const show = () => {
+    moveFocus(first.current);
+    setShown(true);
+  };
   return (
-    <Modal visible transparent animationType="none" statusBarTranslucent navigationBarTranslucent supportedOrientations={['portrait', 'portrait-upside-down', 'landscape-left', 'landscape-right']} onRequestClose={onClose} onShow={() => moveFocus(first.current)} aria-label={label}>
+    <Modal visible transparent animationType="none" statusBarTranslucent navigationBarTranslucent supportedOrientations={['portrait', 'portrait-upside-down', 'landscape-left', 'landscape-right']} onRequestClose={onClose} onShow={show} aria-label={label}>
       <FocusContext value={setFirst}>
-        <Room closing={closing} scrim={scrim} onOutsidePress={dismissable && !closing ? onClose : undefined} onGone={onGone}>
-          {children}
-        </Room>
+        <ShownContext value={isShown}>
+          <Room closing={closing} scrim={scrim} onOutsidePress={dismissable && !closing ? onClose : undefined} onGone={onGone}>
+            {children}
+          </Room>
+        </ShownContext>
       </FocusContext>
     </Modal>
   );

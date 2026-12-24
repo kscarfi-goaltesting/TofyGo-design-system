@@ -11,6 +11,14 @@ name: Combobox’ta yazarak aranır ve seçilir
 - assertVisible: Adana
 - waitForAnimationToEnd
 - takeScreenshot: arama-acik
+# Geri tuşu önce klavyeyi kapatır. Klavye kendiliğinden gelmediyse panel kapanır ve deneme burada durur.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - back
+      - assertVisible: Adana
+      - tapOn: Search
 - inputText: izm
 - assertVisible: İzmir
 - assertNotVisible: Adana
