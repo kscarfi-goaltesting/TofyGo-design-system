@@ -3,6 +3,7 @@ import { useControllableState, useMessages, type ChipProps as CoreChipProps } fr
 import { CheckIcon, CloseIcon } from '@tofygo/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { cx } from '../internal/cx.ts';
+import { useDisabled } from '../internal/disabled.ts';
 import { Mark } from '../internal/Mark.tsx';
 import { usePress } from '../internal/press.ts';
 import { useTrigger } from '../internal/trigger.tsx';
@@ -11,7 +12,8 @@ import type { WebProps } from '../internal/web-props.ts';
 export interface ChipProps extends CoreChipProps, WebProps {}
 
 /** Seçilen ya da basılan çip `button`dur. Yalnızca okunan çip `span`dır. Kaldırma butonu hep ayrı bir butondur, iç içe buton olmaz. */
-export function Chip({ children, selected, defaultSelected = false, onChange, onPress, onRemove, icon, size = 'md', disabled, testID, className, id, ref }: ChipProps) {
+export function Chip({ children, selected, defaultSelected = false, onChange, onPress, onRemove, icon, size = 'md', disabled: off, testID, className, id, ref }: ChipProps) {
+  const disabled = useDisabled(off);
   const messages = useMessages();
   const [on, setOn] = useControllableState({ value: selected, defaultValue: defaultSelected, onChange });
   const selectable = selected !== undefined || defaultSelected || onChange !== undefined;

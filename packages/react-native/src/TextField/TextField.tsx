@@ -3,6 +3,7 @@ import { StyleSheet, Text, TextInput, type TextInputInstance, type TextInputProp
 import { useControllableState, useMessages, type TextFieldKind, type TextFieldProps as CoreTextFieldProps } from '@tofygo/core';
 import { Icon } from '../Icon/Icon.tsx';
 import { useTofy, useTokens } from '../TofyProvider/context.ts';
+import { useDisabled } from '../internal/disabled.ts';
 import { FieldBox, FieldShell, useFieldLabel } from '../internal/field.tsx';
 import type { NativeProps } from '../internal/native-props.ts';
 import { useMergedRef } from '../internal/refs.ts';
@@ -19,7 +20,8 @@ const kinds: Record<TextFieldKind, TextInputProps> = {
   url: { inputMode: 'url', autoCapitalize: 'none', autoCorrect: false },
 };
 
-export function TextField({ value, defaultValue = '', onChange, onSubmit, placeholder, kind = 'text', autoComplete, maxLength, icon, suffix, lang, size = 'md', disabled, readOnly, testID, style, ref, ...field }: TextFieldProps) {
+export function TextField({ value, defaultValue = '', onChange, onSubmit, placeholder, kind = 'text', autoComplete, maxLength, icon, suffix, lang, size = 'md', disabled: off, readOnly, testID, style, ref, ...field }: TextFieldProps) {
+  const disabled = useDisabled(off);
   const messages = useMessages();
   const { audience } = useTofy();
   const t = useTokens();

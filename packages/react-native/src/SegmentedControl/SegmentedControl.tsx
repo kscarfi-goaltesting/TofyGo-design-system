@@ -3,6 +3,7 @@ import { StyleSheet, Text, useWindowDimensions, View, type LayoutChangeEvent } f
 import { useControllableState, type SegmentedControlProps as CoreSegmentedControlProps } from '@tofygo/core';
 import { Icon } from '../Icon/Icon.tsx';
 import { useTokens } from '../TofyProvider/context.ts';
+import { useDisabled } from '../internal/disabled.ts';
 import { FieldShell } from '../internal/field.tsx';
 import { InkContext } from '../internal/ink.ts';
 import type { NativeProps } from '../internal/native-props.ts';
@@ -71,7 +72,8 @@ function Segment({ option, size, padding, selected, disabled, onChoose, text }: 
   );
 }
 
-export function SegmentedControl({ label, hideLabel, options, value: given, defaultValue, onChange, size = 'md', fullWidth, disabled, testID, style, ref }: SegmentedControlProps) {
+export function SegmentedControl({ label, hideLabel, options, value: given, defaultValue, onChange, size = 'md', fullWidth, disabled: off, testID, style, ref }: SegmentedControlProps) {
+  const disabled = useDisabled(off);
   const t = useTokens();
   const token = t.segmentedControl;
   // Seçim hiç boş kalmaz: değer verilmezse açık olan ilk seçenek seçilidir.

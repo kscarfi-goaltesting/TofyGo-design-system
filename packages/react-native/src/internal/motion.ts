@@ -52,6 +52,7 @@ export function animate(...list: [frames: Keyframes, motion: Motion, options?: {
 export const fade: Keyframes = { from: { opacity: 0 }, to: { opacity: 1 } };
 export const fadeOut: Keyframes = { from: { opacity: 1 }, to: { opacity: 0 } };
 export const rise = (offset: number): Keyframes => ({ from: { transform: [{ translateY: offset }] }, to: { transform: [{ translateY: 0 }] } });
+export const settleFrom = (scale: number): Keyframes => ({ from: { transform: [{ scale }] }, to: { transform: [{ scale: 1 }] } });
 export const slideUp: Keyframes = { from: { transform: [{ translateY: '100%' }] }, to: { transform: [{ translateY: '0%' }] } };
 export const slideDown: Keyframes = { from: { transform: [{ translateY: '0%' }] }, to: { transform: [{ translateY: '100%' }] } };
 export const turn: Keyframes = { from: { transform: [{ rotate: '0deg' }] }, to: { transform: [{ rotate: '360deg' }] } };

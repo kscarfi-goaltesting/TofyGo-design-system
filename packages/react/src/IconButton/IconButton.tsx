@@ -3,6 +3,7 @@ import { useMessages } from '@tofygo/core';
 import { Icon } from '../Icon/Icon.tsx';
 import { Spinner } from '../Spinner/Spinner.tsx';
 import { cx } from '../internal/cx.ts';
+import { useDisabled } from '../internal/disabled.ts';
 import { usePress } from '../internal/press.ts';
 import type { WebProps } from '../internal/web-props.ts';
 
@@ -22,13 +23,14 @@ export function IconButton({
   selectedIcon,
   playing,
   loading,
-  disabled,
+  disabled: off,
   type = 'button',
   testID,
   className,
   id,
   ref,
 }: IconButtonProps) {
+  const disabled = useDisabled(off);
   const messages = useMessages();
   const { props, presses } = usePress({ onPress, inactive: disabled || loading, ref, id });
   return (

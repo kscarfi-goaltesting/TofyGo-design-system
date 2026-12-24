@@ -1,9 +1,9 @@
 import { createContext, use } from 'react';
 
-/** Kapalı bir Fieldset'in içi. Web'de bunu `<fieldset disabled>` kendisi yapar. */
+/** Kapalı bir Fieldset'in içinde miyiz? Alan ve buton hem kapanır hem kapalı görünür. */
 export const DisabledContext = createContext(false);
 
-/** Alan kendisi mi kapalı, yoksa içinde durduğu Fieldset mi? */
+/** Alanın kendi `disabled` değeri ile çevresindeki Fieldset'inki. */
 export function useDisabled(own: boolean | undefined): boolean {
   return use(DisabledContext) || own === true;
 }

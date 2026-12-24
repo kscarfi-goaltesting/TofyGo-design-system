@@ -21,6 +21,7 @@ const city: [string][] = [['Cairo'], ['Rio de Janeiro']];
 const everyPaw = Array.from({ length: 16 }, (_, bits) => pawSkills.filter((_skill, index) => bits & (1 << index)));
 
 const samples: Samples = {
+  common: { position: [[2, 5]] },
   AvatarGroup: { more: counts },
   SplitView: { back: [['Lessons']] },
   Chip: { remove: [['Lisbon']] },
@@ -49,7 +50,7 @@ const samples: Samples = {
   Breadcrumbs: { backTo: [['Reports']] },
   Pagination: { label: [['Reports']], page: [[3]], current: [[3, 12]], short: [[3, 12]] },
   Stepper: { position: [[2, 4]] },
-  Carousel: { position: [[2, 5]], go: [['Lisbon']] },
+  Carousel: { go: [['Lisbon']] },
   ProgressBar: { value: [['6', '10']], short: [['6', '10']] },
   Table: { select: [['Class 4A']], selected: counts, sortBy: [['Date']], ascending: [['Date']], descending: [['Date']] },
   AudioPlayer: { time: [['0:12', '1:05']], backward: [[10]], forward: [[10]], rate: [[0.75], [1]] },

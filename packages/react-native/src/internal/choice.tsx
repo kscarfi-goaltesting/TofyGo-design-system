@@ -95,7 +95,7 @@ export interface ChoiceProps {
   disabled?: boolean | undefined;
   readOnly?: boolean | undefined;
   onPress: () => void;
-  sound?: SoundName | undefined;
+  sound?: SoundName | null | undefined;
   /** Kutu, yuvarlak ya da anahtar. Yalnızca çizimdir. */
   control: ReactNode;
   /** Kutu yazıdan önce, anahtar sonra durur. */

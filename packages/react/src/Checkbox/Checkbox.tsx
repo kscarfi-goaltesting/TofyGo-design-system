@@ -4,6 +4,7 @@ import { CheckCircleIcon, NotYetIcon } from '@tofygo/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { Choice, ChoiceBox } from '../internal/choice.tsx';
 import { cx } from '../internal/cx.ts';
+import { useDisabled } from '../internal/disabled.ts';
 import { useField } from '../internal/field.tsx';
 import { useMergedRef } from '../internal/refs.ts';
 import type { WebFieldProps, WebProps } from '../internal/web-props.ts';
@@ -13,7 +14,8 @@ export interface CheckboxProps extends CoreCheckboxProps, WebProps<HTMLInputElem
   value?: string | undefined;
 }
 
-export function Checkbox({ label, description, checked, defaultChecked = false, onChange, indeterminate = false, status, message, size = 'md', disabled, name, value, form, required, testID, className, id, ref }: CheckboxProps) {
+export function Checkbox({ label, description, checked, defaultChecked = false, onChange, indeterminate = false, status, message, size = 'md', disabled: off, name, value, form, required, testID, className, id, ref }: CheckboxProps) {
+  const disabled = useDisabled(off);
   const input = useRef<HTMLInputElement>(null);
   const [on, setOn] = useControllableState({ value: checked, defaultValue: defaultChecked, onChange });
   const { ids, aria } = useField({ label, message, status, id });

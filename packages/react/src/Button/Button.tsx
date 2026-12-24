@@ -2,6 +2,7 @@ import { useMessages, type ButtonProps as CoreButtonProps } from '@tofygo/core';
 import { Icon } from '../Icon/Icon.tsx';
 import { Spinner } from '../Spinner/Spinner.tsx';
 import { cx } from '../internal/cx.ts';
+import { useDisabled } from '../internal/disabled.ts';
 import { usePress } from '../internal/press.ts';
 import type { WebProps } from '../internal/web-props.ts';
 
@@ -19,7 +20,7 @@ export function Button({
   iconPosition = 'start',
   loading,
   loadingLabel,
-  disabled,
+  disabled: off,
   fullWidth,
   accessibilityLabel,
   type = 'button',
@@ -28,6 +29,7 @@ export function Button({
   id,
   ref,
 }: ButtonProps) {
+  const disabled = useDisabled(off);
   const messages = useMessages();
   const main = variant === 'primary' || variant === 'accent';
   const { props, presses } = usePress({ onPress, inactive: disabled || loading, sound: main ? 'button' : 'tap', haptic: main ? 'press' : 'tap', ref, id });

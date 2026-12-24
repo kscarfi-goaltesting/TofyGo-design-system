@@ -3,6 +3,7 @@ import { useControllableState, useLoadingDelay, useMessages, type SearchFieldPro
 import { CloseCircleIcon, SearchIcon } from '@tofygo/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { Spinner } from '../Spinner/Spinner.tsx';
+import { useDisabled } from '../internal/disabled.ts';
 import { FieldAction } from '../internal/field-action.tsx';
 import { FieldBox, FieldShell, useField } from '../internal/field.tsx';
 import { useMergedRef } from '../internal/refs.ts';
@@ -22,7 +23,7 @@ export function SearchField({
   resultCount,
   emptyMessage,
   size = 'md',
-  disabled,
+  disabled: off,
   name,
   form,
   required,
@@ -31,6 +32,7 @@ export function SearchField({
   id,
   ref,
 }: SearchFieldProps) {
+  const disabled = useDisabled(off);
   const messages = useMessages().SearchField;
   const input = useRef<HTMLInputElement>(null);
   const [text, setText] = useControllableState({ value, defaultValue, onChange });

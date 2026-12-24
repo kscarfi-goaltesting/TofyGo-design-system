@@ -27,6 +27,8 @@ export const enMessages = {
     today: 'Today',
     yesterday: 'Yesterday',
     tomorrow: 'Tomorrow',
+    /** Listedeki yeri: seçenek, menü satırı, sayfa. */
+    position: (index: number, count: number) => `${index} of ${count}`,
   },
 
   // Yazı ve düzen
@@ -81,7 +83,6 @@ export const enMessages = {
     end: 'To',
     value: (start: string, end: string) => `${start} to ${end}`,
   },
-  Switch: { on: 'On', off: 'Off' },
   Select: { placeholder: 'Pick one' },
   Combobox: {
     open: 'Open the list',
@@ -195,7 +196,6 @@ export const enMessages = {
   Carousel: {
     role: 'carousel',
     slide: 'slide',
-    position: (index: number, count: number) => `${index} of ${count}`,
     go: (label: string) => `Go to ${label}`,
   },
   ProgressBar: {

@@ -1,9 +1,10 @@
 import { useRef, useState, type ReactNode } from 'react';
-import { Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
+import { Platform, Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 import { useMessages, type ControlSize, type FieldProps } from '@tofygo/core';
 import { CheckCircleIcon, NotYetIcon } from '@tofygo/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { useTokens } from '../TofyProvider/context.ts';
+import { VisuallyHidden } from '../VisuallyHidden/VisuallyHidden.tsx';
 import { useAnnounce } from './announce.ts';
 import { useRowItem } from './container.tsx';
 import { InkContext } from './ink.ts';
@@ -25,23 +26,28 @@ export interface FieldShellProps extends FieldText {
   aside?: ReactNode;
   /** Grup alanında çevreye verilen rol ve ad. Tek girişli alanda verilmez. */
   group?: 'radiogroup' | 'group' | undefined;
+  /** Fieldset'in adı: alan etiketinden bir basamak büyüktür. */
+  legend?: boolean | undefined;
   style?: StyleProp<ViewStyle>;
   children: ReactNode;
 }
 
 /** Bütün alanların ortak iskeleti: etiket, açıklama, kutu, sonuç cümlesi. */
-export function FieldShell({ label, hideLabel, description, message, status = 'default', optional, aside, group, style, children }: FieldShellProps) {
+export function FieldShell({ label, hideLabel, description, message, status = 'default', optional, aside, group, legend, style, children }: FieldShellProps) {
   const messages = useMessages();
   const t = useTokens();
   const shown = useRef(false);
   const rowItem = useRowItem();
   useAnnounce(message, shown);
   const helper = [t.type.helper, { color: t.text.soft }];
+  // Tek girişin adını giriş söyler. Grubun adını Android çevreden okur, iOS okumaz: orada etiketin kendisi okunur.
+  const spoken = group !== undefined && Platform.OS === 'ios';
   return (
     <View style={[{ gap: t.field.gap }, rowItem, style]} role={group} aria-label={group ? label : undefined}>
-      {/* Etiketi ekran okuyucu alanın adı olarak zaten söyler, ikinci kez okumaz. */}
-      {!hideLabel && (
-        <Text style={[t.type.label, { color: t.text.default }]} aria-hidden>
+      {hideLabel ? (
+        spoken && <VisuallyHidden>{label}</VisuallyHidden>
+      ) : (
+        <Text style={[legend ? t.fieldset.legend : t.type.label, { color: t.text.default }]} aria-hidden={!spoken}>
           {label}
           {optional && <Text style={helper}> {messages.common.optional}</Text>}
         </Text>

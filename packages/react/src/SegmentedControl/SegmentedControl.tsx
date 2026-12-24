@@ -3,6 +3,7 @@ import { useControllableState, type SegmentedControlProps as CoreSegmentedContro
 import { Icon } from '../Icon/Icon.tsx';
 import { useEffects } from '../TofyProvider/context.ts';
 import { cx } from '../internal/cx.ts';
+import { useDisabled } from '../internal/disabled.ts';
 import { FieldShell, useField } from '../internal/field.tsx';
 import { Slide } from '../internal/slide.tsx';
 import type { WebFieldProps, WebProps } from '../internal/web-props.ts';
@@ -39,7 +40,8 @@ function Segment({ option, onChoose, ...input }: SegmentProps) {
   );
 }
 
-export function SegmentedControl({ label, hideLabel, options, value: given, defaultValue, onChange, size = 'md', fullWidth, disabled, name, form, required, testID, className, id, ref }: SegmentedControlProps) {
+export function SegmentedControl({ label, hideLabel, options, value: given, defaultValue, onChange, size = 'md', fullWidth, disabled: off, name, form, required, testID, className, id, ref }: SegmentedControlProps) {
+  const disabled = useDisabled(off);
   const group = useId();
   const { ids } = useField({ label, id });
   // Seçim hiç boş kalmaz: değer verilmezse açık olan ilk seçenek seçilidir.

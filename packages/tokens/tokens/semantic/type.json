@@ -48,6 +48,16 @@
       },
       "$description": "Öğretilen kelime"
     },
+    "number": {
+      "$value": {
+        "fontFamily": "{ref.font-family.text}",
+        "fontSize": "{ref.font-size.28}",
+        "fontWeight": "{ref.font-weight.bold}",
+        "lineHeight": "{ref.line-height.120}",
+        "letterSpacing": "{ref.letter-spacing.0}"
+      },
+      "$description": "Büyük sayı: tuş takımı, rapor, sayaç"
+    },
     "body": {
       "$value": {
         "fontFamily": "{ref.font-family.text}",

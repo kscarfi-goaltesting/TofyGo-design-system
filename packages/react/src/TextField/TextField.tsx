@@ -2,6 +2,7 @@ import type { InputHTMLAttributes } from 'react';
 import { useControllableState, useMessages, type TextFieldKind, type TextFieldProps as CoreTextFieldProps } from '@tofygo/core';
 import { Icon } from '../Icon/Icon.tsx';
 import { useTofy } from '../TofyProvider/context.ts';
+import { useDisabled } from '../internal/disabled.ts';
 import { FieldBox, FieldShell, useField } from '../internal/field.tsx';
 import type { WebFieldProps, WebProps } from '../internal/web-props.ts';
 
@@ -28,7 +29,7 @@ export function TextField({
   suffix,
   lang,
   size,
-  disabled,
+  disabled: off,
   readOnly,
   name,
   form,
@@ -39,6 +40,7 @@ export function TextField({
   ref,
   ...field
 }: TextFieldProps) {
+  const disabled = useDisabled(off);
   const messages = useMessages();
   const { audience } = useTofy();
   const [text, setText] = useControllableState({ value, defaultValue, onChange });

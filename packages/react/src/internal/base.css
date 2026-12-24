@@ -65,6 +65,13 @@
   }
 }
 
+/* Küçükten büyüğe gelip yerine oturur: yazılan karakter, harf, damga. `--tg-motion-check` ile yazılır. */
+@keyframes tg-settle {
+  from {
+    transform: scale(var(--tg-scale-mark));
+  }
+}
+
 @keyframes tg-slide-up {
   from {
     transform: translateY(100%);

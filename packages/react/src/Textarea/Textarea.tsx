@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react';
 import { useControllableState, useMessages, type TextareaProps as CoreTextareaProps } from '@tofygo/core';
 import { useTofy } from '../TofyProvider/context.ts';
+import { useDisabled } from '../internal/disabled.ts';
 import { FieldBox, FieldShell, useField } from '../internal/field.tsx';
 import type { WebFieldProps, WebProps } from '../internal/web-props.ts';
 
@@ -16,7 +17,7 @@ export function Textarea({
   maxLength,
   lang,
   size = 'md',
-  disabled,
+  disabled: off,
   readOnly,
   name,
   form,
@@ -27,6 +28,7 @@ export function Textarea({
   ref,
   ...field
 }: TextareaProps) {
+  const disabled = useDisabled(off);
   const messages = useMessages();
   const { audience } = useTofy();
   const [text, setText] = useControllableState({ value, defaultValue, onChange });

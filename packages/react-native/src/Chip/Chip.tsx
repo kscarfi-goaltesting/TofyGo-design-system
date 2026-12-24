@@ -5,6 +5,7 @@ import { CheckIcon, CloseIcon } from '@tofygo/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { useTokens } from '../TofyProvider/context.ts';
 import { useRowItem } from '../internal/container.tsx';
+import { useDisabled } from '../internal/disabled.ts';
 import { InkContext } from '../internal/ink.ts';
 import { Mark } from '../internal/Mark.tsx';
 import { transition } from '../internal/motion.ts';
@@ -16,7 +17,8 @@ import { TriggerProvider, useTrigger } from '../internal/trigger.tsx';
 export interface ChipProps extends CoreChipProps, NativeProps {}
 
 /** Seçilen ya da basılan çip butondur. Kaldırma butonu hep ayrı bir butondur, iç içe buton olmaz. */
-export function Chip({ children, selected, defaultSelected = false, onChange, onPress, onRemove, icon, size = 'md', disabled, testID, style, ref }: ChipProps) {
+export function Chip({ children, selected, defaultSelected = false, onChange, onPress, onRemove, icon, size = 'md', disabled: off, testID, style, ref }: ChipProps) {
+  const disabled = useDisabled(off);
   const t = useTokens();
   const token = t.chip;
   const messages = useMessages();

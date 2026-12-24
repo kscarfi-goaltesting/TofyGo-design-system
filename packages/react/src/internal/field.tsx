@@ -36,8 +36,19 @@ export interface FieldShellProps extends FieldText {
   children: ReactNode;
 }
 
+/** Sonuç cümlesi ve ikonu. Boşken de sayfada durur; sonra gelen cümle ancak böyle duyurulur. */
+export function FieldMessage({ id, message, status }: Pick<FieldProps, 'message' | 'status'> & { id: string }) {
+  return (
+    <span id={id} className="tg-field__message" aria-live="polite">
+      {message && status === 'correct' && <Icon icon={CheckCircleIcon} tone="correct" />}
+      {message && status === 'not-yet' && <Icon icon={NotYetIcon} tone="not-yet" />}
+      {message}
+    </span>
+  );
+}
+
 /** Bütün alanların ortak iskeleti: etiket, açıklama, kutu, sonuç cümlesi. */
-export function FieldShell({ ids, group, label, hideLabel, description, message, status = 'default', optional, aside, className, children }: FieldShellProps) {
+export function FieldShell({ ids, group, label, hideLabel, description, message, status, optional, aside, className, children }: FieldShellProps) {
   const messages = useMessages();
   const Label = group ? 'span' : 'label';
   return (
@@ -53,12 +64,7 @@ export function FieldShell({ ids, group, label, hideLabel, description, message,
       )}
       {children}
       <span className="tg-field__foot">
-        {/* Boşken de sayfada durur; sonra gelen cümle ancak böyle duyurulur. */}
-        <span id={ids.message} className="tg-field__message" aria-live="polite">
-          {message && status === 'correct' && <Icon icon={CheckCircleIcon} tone="correct" />}
-          {message && status === 'not-yet' && <Icon icon={NotYetIcon} tone="not-yet" />}
-          {message}
-        </span>
+        <FieldMessage id={ids.message} message={message} status={status} />
         {aside}
       </span>
     </div>

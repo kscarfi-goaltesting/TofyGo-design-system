@@ -27,6 +27,7 @@ export const trMessages: Messages = {
     today: 'Bugün',
     yesterday: 'Dün',
     tomorrow: 'Yarın',
+    position: (index, count) => `${count} içinden ${index}.`,
   },
 
   AvatarGroup: { more: (count) => `${num(count)} kişi daha` },
@@ -62,7 +63,6 @@ export const trMessages: Messages = {
     atMost: (max) => `En çok ${max}`,
   },
   RangeSlider: { start: 'En az', end: 'En çok', value: (start, end) => `${start} ile ${end} arası` },
-  Switch: { on: 'Açık', off: 'Kapalı' },
   Select: { placeholder: 'Birini seç' },
   Combobox: {
     open: 'Listeyi aç',
@@ -160,7 +160,6 @@ export const trMessages: Messages = {
   Carousel: {
     role: 'kaydırmalı dizi',
     slide: 'parça',
-    position: (index, count) => `${count} içinden ${index}.`,
     go: (label) => `Git: ${label}`,
   },
   ProgressBar: { value: (value, max) => `${max} içinden ${value}`, short: (value, max) => `${value} / ${max}`, unknown: 'Sürüyor' },

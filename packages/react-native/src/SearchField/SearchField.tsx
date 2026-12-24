@@ -6,6 +6,7 @@ import { Icon } from '../Icon/Icon.tsx';
 import { Spinner } from '../Spinner/Spinner.tsx';
 import { useTokens } from '../TofyProvider/context.ts';
 import { useAnnounce } from '../internal/announce.ts';
+import { useDisabled } from '../internal/disabled.ts';
 import { FieldAction } from '../internal/field-action.tsx';
 import { bareInput, useFieldInput } from '../internal/field-input.ts';
 import { FieldBox, FieldShell, useFieldLabel } from '../internal/field.tsx';
@@ -15,7 +16,8 @@ export interface SearchFieldProps extends CoreSearchFieldProps, Omit<NativeProps
   ref?: React.Ref<TextInputInstance> | undefined;
 }
 
-export function SearchField({ label, hideLabel, value, defaultValue = '', onChange, onSubmit, placeholder, loading = false, resultCount, emptyMessage, size = 'md', disabled, testID, style, ref }: SearchFieldProps) {
+export function SearchField({ label, hideLabel, value, defaultValue = '', onChange, onSubmit, placeholder, loading = false, resultCount, emptyMessage, size = 'md', disabled: off, testID, style, ref }: SearchFieldProps) {
+  const disabled = useDisabled(off);
   const messages = useMessages().SearchField;
   const t = useTokens();
   const input = useFieldInput({ ref, disabled });

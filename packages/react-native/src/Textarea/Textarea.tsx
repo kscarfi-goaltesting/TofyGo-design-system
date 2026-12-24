@@ -3,6 +3,7 @@ import { Platform, StyleSheet, Text, TextInput, useWindowDimensions, type TextIn
 import { useControllableState, useMessages, type TextareaProps as CoreTextareaProps } from '@tofygo/core';
 import { useTofy, useTokens } from '../TofyProvider/context.ts';
 import { useAnnounce } from '../internal/announce.ts';
+import { useDisabled } from '../internal/disabled.ts';
 import { bareInput, useFieldInput } from '../internal/field-input.ts';
 import { FieldBox, FieldShell, useFieldLabel } from '../internal/field.tsx';
 import type { NativeProps } from '../internal/native-props.ts';
@@ -11,7 +12,8 @@ export interface TextareaProps extends CoreTextareaProps, Omit<NativeProps, 'ref
   ref?: React.Ref<TextInputInstance> | undefined;
 }
 
-export function Textarea({ value, defaultValue = '', onChange, placeholder, minRows = 3, maxRows = 8, maxLength, lang, size = 'md', disabled, readOnly, testID, style, ref, ...field }: TextareaProps) {
+export function Textarea({ value, defaultValue = '', onChange, placeholder, minRows = 3, maxRows = 8, maxLength, lang, size = 'md', disabled: off, readOnly, testID, style, ref, ...field }: TextareaProps) {
+  const disabled = useDisabled(off);
   const messages = useMessages();
   const { audience } = useTofy();
   const t = useTokens();

@@ -154,6 +154,10 @@
   color: var(--tg-text-soft);
 }
 
+.tg-field__box:where([data-disabled]) :where(.tg-field__suffix) {
+  color: inherit;
+}
+
 .tg-field__foot {
   display: flex;
   gap: var(--tg-field-gap);

@@ -14,6 +14,14 @@
   contain: layout;
 }
 
+/* Yan yana dizi dar kapta alt alta kalır. İki basılı tonun arasında da dokunma boşluğu kalır. */
+@container (min-width: tg(breakpoint.sm)) {
+  .tg-choices:where([data-orientation='horizontal']) {
+    flex-flow: row wrap;
+    column-gap: calc(2 * var(--tg-choice-bleed) + var(--tg-choice-spacing));
+  }
+}
+
 .tg-choice {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);

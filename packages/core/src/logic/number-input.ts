@@ -102,10 +102,13 @@ export function useNumberInput(options: NumberInputOptions) {
     canIncrease: typed === null || max === undefined || typed < max,
     canDecrease: typed === null || min === undefined || typed > min,
     write: setDraft,
-    commit: () => {
-      if (draft === null) return;
+    /** Yazılanı kabul eder. Sınırın dışındaki sayı çekildiyse `true`: alan bunun nedenini yazar. */
+    commit: (): boolean => {
+      if (draft === null) return false;
+      const next = draft.trim() === '' || typed === null ? null : typed;
       setDraft(null);
-      setValue(draft.trim() === '' || typed === null ? null : snapNumber(typed, options));
+      setValue(next === null ? null : snapNumber(next, options));
+      return next !== null && clampNumber(next, options) !== next;
     },
     increase: () => step(1),
     decrease: () => step(-1),
