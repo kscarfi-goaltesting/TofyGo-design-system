@@ -19,7 +19,9 @@ const meta = {
       { value: 'key', label: 'key' },
     ],
     answer: 'umbrella',
+    progress: { done: 5, total: 10 },
     onNext: () => {},
+    onClose: () => {},
   },
   parameters: { bleed: true, screen: 'Answer' },
   decorators: [
