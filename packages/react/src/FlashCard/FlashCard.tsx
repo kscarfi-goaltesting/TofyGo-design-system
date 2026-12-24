@@ -1,0 +1,67 @@
+import { useId } from 'react';
+import { useControllableState, useMessages, type FlashCardProps as CoreFlashCardProps } from '@tofygo/core';
+import { FlashcardsIcon } from '@tofygo/icons';
+import { Icon } from '../Icon/Icon.tsx';
+import { cx } from '../internal/cx.ts';
+import { Flip, useTurn } from '../internal/flip.tsx';
+import { usePress } from '../internal/press.ts';
+import type { WebProps } from '../internal/web-props.ts';
+import { ListenButton, useWordAudio } from '../internal/word-audio.tsx';
+import { FacePaw, WordFace } from '../internal/word-face.tsx';
+
+export interface FlashCardProps extends CoreFlashCardProps, WebProps<HTMLButtonElement> {}
+
+export function FlashCard({ text, word, source, back, backLang = 'en', audio, flipped, defaultFlipped = false, onFlip, testID, className, id, ref }: FlashCardProps) {
+  const messages = useMessages().FlashCard;
+  const hintId = useId();
+  const [open, setOpen] = useControllableState({ value: flipped, defaultValue: defaultFlipped, onChange: onFlip });
+  const side = open ? 'back' : 'front';
+  const { turning, from, end } = useTurn(side);
+  const sound = useWordAudio(audio);
+  const { props } = usePress({ onPress: () => setOpen(!open), sound: 'card-flip', ref, id });
+  const turned = !turning && from !== side;
+  return (
+    <div className={cx('tg-flash-card', className)} data-audio={sound.has || undefined} data-failed={sound.failed || undefined} data-turning={turning || undefined}>
+      <button {...props} type="button" className="tg-flash-card__card tg-press" data-testid={testID} aria-describedby={hintId}>
+        <Flip
+          open={open}
+          turning={turning}
+          onEnd={end}
+          front={
+            <span className="tg-flash-card__face">
+              <FacePaw />
+              <span className="tg-hidden">{messages.front}. </span>
+              <WordFace text={text} word={word} source={source} size="lg" speaking={sound.speaking} />
+              <span className="tg-flash-card__hint">
+                <Icon icon={FlashcardsIcon} size="md" />
+              </span>
+            </span>
+          }
+          back={
+            <span className="tg-flash-card__face tg-flash-card__face--back">
+              <FacePaw />
+              <span className="tg-hidden">{messages.back}. </span>
+              <span className="tg-flash-card__meaning" lang={backLang}>
+                {back}
+              </span>
+              <span className="tg-flash-card__hint">
+                <Icon icon={FlashcardsIcon} size="md" />
+              </span>
+            </span>
+          }
+        />
+      </button>
+      {sound.has && (
+        <span className="tg-flash-card__audio">
+          <ListenButton audio={sound} text={text} />
+        </span>
+      )}
+      <span id={hintId} hidden>
+        {messages.flip}
+      </span>
+      <span className="tg-hidden" role="status">
+        {turned && <span lang={open ? backLang : 'en'}>{open ? back : text}</span>}
+      </span>
+    </div>
+  );
+}
