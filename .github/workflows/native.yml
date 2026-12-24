@@ -100,8 +100,9 @@ jobs:
 
   ios-derle:
     name: iOS, derle
-    runs-on: macos-latest
-    timeout-minutes: 60
+    # `macos-latest` (ARM) için GitHub makine veremedi, iş 15 dakikada iptal oldu. Intel makinede aynı Xcode ve iPhone var.
+    runs-on: macos-26-intel
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v7
         with:
@@ -135,7 +136,7 @@ jobs:
   ios-tur:
     name: iOS, tur ${{ matrix.part }}
     needs: ios-derle
-    runs-on: macos-latest
+    runs-on: macos-26-intel
     timeout-minutes: 60
     strategy:
       fail-fast: false
@@ -159,8 +160,11 @@ jobs:
   ios-dokunma:
     name: iOS, dokunma
     needs: ios-derle
-    runs-on: macos-latest
-    timeout-minutes: 40
+    runs-on: macos-26-intel
+    timeout-minutes: 60
+    env:
+      # Yavaş makinede Maestro'nun simülatördeki yardımcısı geç açılır.
+      MAESTRO_DRIVER_STARTUP_TIMEOUT: 300000
     steps:
       - uses: actions/checkout@v7
         with:
