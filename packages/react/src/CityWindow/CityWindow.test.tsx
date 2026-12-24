@@ -60,4 +60,44 @@ describe('CityWindow', () => {
     await getByRole('button').click();
     expect(enter).toHaveBeenCalledOnce();
   });
+
+  it('dar yerde dört parmak dört ayrı tondadır', async () => {
+    const { container } = await render(
+      <Wide width={340}>
+        <CityWindow city="london" label="Open London" onEnter={() => {}} />
+      </Wide>,
+    );
+    await expect.poll(() => container.querySelectorAll('.tg-city-window__day [data-toe]').length).toBe(4);
+    const fills = [...container.querySelectorAll('.tg-city-window__day [data-toe]')].map((toe) => getComputedStyle(toe).fill);
+    expect(new Set([...fills, getComputedStyle(container.querySelector('.tg-city-window__day')!).fill]).size).toBe(5);
+  });
+
+  it.each([
+    ['new-york', 272],
+    ['istanbul', 272],
+    ['rio', 340],
+  ] as const)('%s adı büyük yazıda patinin altına iner, kelime bölünmez', async (city, width) => {
+    const at = (scale: number) => (document.documentElement.style.fontSize = scale === 1 ? '' : `${scale * 100}%`);
+    const { container } = await render(
+      <Wide width={width}>
+        <CityWindow city={city} label="Open" onEnter={() => {}} />
+      </Wide>,
+    );
+    const inside = () => container.querySelector('.tg-city-window__name[data-visible]');
+    const below = () => container.querySelector<HTMLElement>('.tg-city-window__below');
+    await expect.poll(inside).not.toBeNull();
+    expect(below()).toBeNull();
+    try {
+      at(2);
+      await expect.poll(below).not.toBeNull();
+      expect(inside()).toBeNull();
+      expect(below()!.scrollWidth).toBeLessThanOrEqual(below()!.clientWidth);
+      expect(below()!.getBoundingClientRect().top).toBeGreaterThanOrEqual(container.querySelector('.tg-city-window__scene')!.getBoundingClientRect().bottom);
+      at(1);
+      await expect.poll(inside).not.toBeNull();
+      expect(below()).toBeNull();
+    } finally {
+      at(1);
+    }
+  });
 });

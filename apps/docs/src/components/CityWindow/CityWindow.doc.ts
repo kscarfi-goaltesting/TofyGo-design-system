@@ -14,7 +14,7 @@ export default {
     parts: [
       { name: 'Şehrin parmağı', selector: '.tg-city-window__toe[data-own]', text: 'İçine girilecek şehir. Günün hangi saatiyse o parmakta durur.' },
       { name: 'Öbür parmaklar', selector: '.tg-city-window__toe:not([data-own])', text: 'Soldan sağa sabah, öğle, öğleden sonra ve akşam.' },
-      { name: 'Yastık', selector: '.tg-city-window__name', text: 'Düz mor. Üstünde şehrin adı yazar.' },
+      { name: 'Yastık', selector: '.tg-city-window__name', text: 'Düz mor. Üstünde şehrin adı yazar. Sığmayan ad patinin altına iner.' },
     ],
   },
   rules: [
@@ -23,10 +23,13 @@ export default {
     { id: 'label', do: 'Butonun adı ne olacağını söyler: "Open London".', dont: 'Altında uzun bir açıklama var.', why: 'Çocuk patiyi zaten dokunulacak yer olarak görür. Uzun yazı onu durdurur.' },
   ],
   behavior: [
-    { topic: 'Dar yer', text: '480 px altında şehirler seçilmez. Düz pati kalır, dokununca Tofy geçer ve şehir açılır.' },
+    { topic: 'Dar kap', text: '480 px altında şehirler seçilmez. Parmaklar düz renktir ama yine bir günü anlatır: sabah, öğle, öğleden sonra, akşam. Dokununca Tofy geçer ve şehir açılır.' },
+    { topic: 'Büyük yazı', text: 'Ad yastığa sığmazsa patinin altına iner. Kelime ortasından bölünmez.' },
     { topic: 'Şehrin yeri', text: 'Verilen şehir kendi saatinin parmağında durur. Öbür parmaklarda ilk dört şehir görünür.' },
     { topic: 'Aynı şehir', text: 'Giriş hareketi bir kez oynar. İkinci dokunuşta şehir hemen açılır.' },
-    { topic: 'Çizim gelene kadar', text: 'Parmakların içi açık liladır, yeri baştan ayrılır.' },
+    { topic: 'Boş hâl', text: 'Çizim gelene kadar parmakların içi açık liladır, yeri baştan ayrılır.' },
+    { topic: 'Uzun metin', text: 'Yoktur: şehrin adı pencerede yazmaz, `label` ekran okuyucu içindir.' },
+    { topic: 'Hata hâli', text: 'Çizim gelmezse parmaklar açık lila kalır. Dokununca şehir yine açılır.' },
   ],
   motion: {
     story: 'Entering',

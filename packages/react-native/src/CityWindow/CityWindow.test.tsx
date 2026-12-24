@@ -1,4 +1,6 @@
 import { act, fireEvent } from '@testing-library/react-native';
+import { getTokens } from '@tofygo/tokens/native';
+import { processColor } from 'react-native';
 import { render } from '../../test/render.tsx';
 import { CityWindow } from './CityWindow.tsx';
 
@@ -35,7 +37,25 @@ describe('CityWindow', () => {
   });
 
   it('dar yerde düz pati kalır, şehrin adı yazar', async () => {
-    const { getByText } = await show(340, () => {});
-    expect(getByText('London', { includeHiddenElements: true })).toBeTruthy();
+    const { getAllByText } = await show(340, () => {});
+    expect(getAllByText('London', { includeHiddenElements: true }).length).toBeGreaterThan(0);
+  });
+
+  it('dar yerde dört parmak dört ayrı tondadır', async () => {
+    const { toJSON } = await show(340, () => {});
+    const { day } = getTokens().cityWindow;
+    const drawn = JSON.stringify(toJSON());
+    expect(new Set(Object.values(day)).size).toBe(4);
+    for (const tone of Object.values(day)) expect(drawn).toContain(`"payload":${processColor(tone) as number}`);
+  });
+
+  it('yastığa sığmayan ad patinin altına iner', async () => {
+    const { getAllByText } = await show(340, () => {});
+    const names = () => getAllByText('London', { includeHiddenElements: true });
+    const before = names().length;
+    await fireEvent(names()[0]!, 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 300, height: 60 } } });
+    expect(names()).toHaveLength(before + 1);
+    await fireEvent(names()[0]!, 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 120, height: 30 } } });
+    expect(names()).toHaveLength(before);
   });
 });

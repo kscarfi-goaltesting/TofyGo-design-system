@@ -33,18 +33,25 @@ function entranceOf(city: CityName) {
   entrances.set(city, made);
   return made;
 }
+/** Yastığın yazıya kalan eni ve boyu, pati boyunun oranı. */
+const padRoom = { width: 0.6, height: 0.32 };
 /** Büyüyen parmağın üstüne son boyunda çizilmiş şehir gelir: büyütülen resim bulanık kalmaz. */
 const reveal: Keyframes = { '0%': { opacity: 0 }, '65%': { opacity: 0 }, '85%': { opacity: 1 }, '100%': { opacity: 1 } };
 
 export function CityWindow({ city, label, onEnter, size = 'lg', testID, style, ref }: CityWindowProps) {
   const t = useTokens();
   const token = t.cityWindow;
-  const nameType = useDisplayType(t.type.title[size === 'xl' ? 'wide' : 'narrow']);
   const reduced = useReducedMotion();
   const name = useCityName()(city);
   // Pencere yeterince geniş mi? Dar yerde şehirler seçilmez, düz pati kalır. Ölçülene kadar hiçbiri çizilmez.
   const [width, setWidth] = useState(0);
   const isWide = width >= pawWindow.minWidth;
+  const nameType = useDisplayType(t.type.title[width >= t.breakpoint.md ? 'wide' : 'narrow']);
+  const belowType = useDisplayType(t.type.title.narrow);
+  // Kelime bölünmez: yazı büyüyünce yastığa sığmayan ad patinin altına iner. En uzun kelimenin eni ve adın boyu ayrı ölçülür.
+  const [word, setWord] = useState(0);
+  const [tall, setTall] = useState(0);
+  const isInside = word <= width * padRoom.width && tall <= ((width * windowHeight) / windowWidth) * padRoom.height;
   const [phase, setPhase] = useState<'idle' | 'entering' | 'inside'>('idle');
   const [seen, setSeen] = useState<CityName | null>(null);
   const entering = phase === 'entering';
@@ -82,12 +89,19 @@ export function CityWindow({ city, label, onEnter, size = 'lg', testID, style, r
       }}
       style={[styles.window, { width: token.width[size] }, style]}
     >
-      <View aria-hidden style={styles.scene} onLayout={({ nativeEvent }) => setWidth(Math.round(nativeEvent.layout.width))}>
+      <View aria-hidden style={[styles.scene, { borderRadius: token.radius }]} onLayout={({ nativeEvent }) => setWidth(Math.round(nativeEvent.layout.width))}>
         <Animated.View style={[StyleSheet.absoluteFill, { transformOrigin: origin }, isWide && phase === 'inside' && inside, isWide && entering && animate([zoom, motion])]}>
-          {width > 0 && (isWide ? <PawWindow city={city} width={width} /> : <PawPrint size={width} color={token.paw} />)}
+          {width > 0 && (isWide ? <PawWindow city={city} width={width} /> : <PawPrint size={width} color={token.paw} toes={[token.day.morning, token.day.noon, token.day.afternoon, token.day.evening]} />)}
           {width > 0 && (
-            <View style={styles.pad}>
-              <Text style={[nameType, styles.name, { color: token.text }]}>{name}</Text>
+            <View style={[styles.pad, !isInside && { opacity: t.opacity.hidden }]}>
+              <View style={styles.ruler}>
+                <Text onLayout={({ nativeEvent }) => setWord(nativeEvent.layout.width)} style={nameType}>
+                  {name.replaceAll(' ', '\n')}
+                </Text>
+              </View>
+              <Text onLayout={({ nativeEvent }) => setTall(nativeEvent.layout.height)} style={[nameType, styles.name, { color: token.text }]}>
+                {name}
+              </Text>
             </View>
           )}
         </Animated.View>
@@ -102,6 +116,11 @@ export function CityWindow({ city, label, onEnter, size = 'lg', testID, style, r
           </View>
         )}
       </View>
+      {!isInside && (
+        <Text aria-hidden style={[belowType, styles.name, { marginTop: token.textGap, color: t.text.default }]}>
+          {name}
+        </Text>
+      )}
     </PressBox>
   );
 }
@@ -143,11 +162,13 @@ function PawWindow({ city, width }: { city: CityName; width: number }) {
 }
 
 const styles = StyleSheet.create({
-  window: { maxWidth: '100%', overflow: 'hidden' },
+  window: { maxWidth: '100%' },
   // Oran içteki kutudadır. Dıştakinde dursaydı Yoga yüksekliği daralmadan önceki genişlikten hesaplardı.
-  scene: { width: '100%', aspectRatio: windowWidth / windowHeight },
+  scene: { width: '100%', aspectRatio: windowWidth / windowHeight, overflow: 'hidden' },
   // Yastığın ortası, pati çiziminin yüzde 71'indedir.
   pad: { position: 'absolute', left: '20%', right: '20%', top: '46%', height: '50%', justifyContent: 'center' },
   name: { textAlign: 'center' },
+  // Yalnızca ölçülür, görünmez. Kabı yastıktan çok geniştir, kelime satır başında bölünmez.
+  ruler: { position: 'absolute', width: '1000%', alignItems: 'flex-start', opacity: 0 },
   tofy: { ...StyleSheet.absoluteFill, alignItems: 'center', justifyContent: 'center' },
 });

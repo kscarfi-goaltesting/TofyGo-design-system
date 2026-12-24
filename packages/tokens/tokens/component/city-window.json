@@ -21,6 +21,11 @@
       "$type": "dimension",
       "$value": "{radius.card}"
     },
+    "text-gap": {
+      "$type": "dimension",
+      "$description": "Yastığa sığmayan ad ile patinin arası",
+      "$value": "{space.xs}"
+    },
     "paw": {
       "$type": "color",
       "$value": "{ink.passport.fill}"
@@ -28,6 +33,22 @@
     "text": {
       "$type": "color",
       "$value": "{ink.passport.text}"
+    },
+    "day": {
+      "$type": "color",
+      "$description": "Dar yerde parmaklar: bir günün dört saati",
+      "morning": {
+        "$value": "{tone.street-light.surface}"
+      },
+      "noon": {
+        "$value": "{ink.dusk.fill}"
+      },
+      "afternoon": {
+        "$value": "{tone.coral.paw}"
+      },
+      "evening": {
+        "$value": "{tone.night.paw}"
+      }
     },
     "frame": {
       "$type": "color",

@@ -25,7 +25,7 @@ function EnteringDemo() {
   );
 }
 
-/** Dar kapta düz pati: şehirler seçilmeyecek kadar küçülmez, Tofy geçer. */
+/** Dar kapta düz pati: şehirler seçilmeyecek kadar küçülmez. Parmaklar sabahtan akşama dört tondur, Tofy geçer. */
 export const Narrow: Story = {
   render: () => <CityWindow city="tokyo" label="Open Tokyo" onEnter={() => {}} />,
 };
