@@ -22,7 +22,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% tab title="React" %}
 
-{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/iframe.html?id=skip-link--default&viewMode=story" %}
+{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/iframe.html?id=skip-link--default&viewMode=story&example=1" %}
 
 {% endtab %}
 

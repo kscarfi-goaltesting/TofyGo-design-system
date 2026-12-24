@@ -21,7 +21,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% tab title="React Native" %}
 
-{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/native/iframe.html?id=swipe-actions--default&viewMode=story" %}
+{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/native/iframe.html?id=swipe-actions--default&viewMode=story&example=1" %}
 
 {% endtab %}
 

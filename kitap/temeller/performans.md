@@ -15,7 +15,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 Her sayının bir sınırı var. Sınır aşılırsa yayın durur.
 
-<figure><img src="../.gitbook/assets/sema/performans/butce.svg" alt="Ölçülen boy ve sınırı. Tek ikon 0,5 KB, sınır 1 KB; Yalnızca Button 4,3 KB, sınır 6 KB; Soru ekranının tamamı 25,5 KB, sınır 55 KB; Fontlar 42,3 KB, sınır 55 KB; Bütün stiller 45,3 KB, sınır 48 KB; Tofy’nin oynatıcısı 47,3 KB, sınır 50 KB; Kütüphanenin tamamı 186,6 KB, sınır 190 KB."></figure>
+<figure><img src="../.gitbook/assets/sema/performans/butce.svg" alt="Ölçülen boy ve sınırı. Tek ikon 0,5 KB, sınır 1 KB; Yalnızca Button 4,3 KB, sınır 6 KB; Soru ekranının tamamı 25,5 KB, sınır 55 KB; Fontlar 42,3 KB, sınır 55 KB; Bütün stiller 45,6 KB, sınır 48 KB; Tofy’nin oynatıcısı 47,3 KB, sınır 50 KB; Kütüphanenin tamamı 186,6 KB, sınır 190 KB."></figure>
 
 | Ne | Ölçülen | Sınır | Not |
 | --- | --- | --- | --- |
@@ -23,7 +23,7 @@ Her sayının bir sınırı var. Sınır aşılırsa yayın durur.
 | Yalnızca Button | 4,3 KB | 6 KB | Basış, ses ve titreşim dahil. |
 | Soru ekranının tamamı | 25,5 KB | 55 KB | Çocuğun en çok gördüğü ekran. |
 | Fontlar | 42,3 KB | 55 KB | İngilizce ve Türkçe için üç dosya. |
-| Bütün stiller | 45,3 KB | 48 KB | Token’lar içinde. Bir kez iner, önbellekte kalır. |
+| Bütün stiller | 45,6 KB | 48 KB | Token’lar içinde. Bir kez iner, önbellekte kalır. |
 | Tofy’nin oynatıcısı | 47,3 KB | 50 KB | Yalnızca Tofy ekrana gelince iner. |
 | Kütüphanenin tamamı | 186,6 KB | 190 KB | Hiçbir uygulama bunu indirmez. |
 
