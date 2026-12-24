@@ -53,7 +53,7 @@ const samples: Samples = {
   Breadcrumbs: { backTo: [['Reports']] },
   Pagination: { label: [['Reports']], page: [[3]], current: [[3, 12]], short: [[3, 12]] },
   Stepper: { position: [[2, 4]] },
-  Carousel: { go: [['Lisbon']] },
+  Carousel: { go: [['Lisbon']], position: [[2, 5]], short: [[2, 9]] },
   ProgressBar: { value: [['6', '10']], short: [['6', '10']] },
   Table: { select: [['Class 4A']], selected: counts, sortBy: [['Date']], ascending: [['Date']], descending: [['Date']] },
   AudioPlayer: { time: [['0:12', '1:05']], backward: [[10]], forward: [[10]], rate: [[0.75], [1]] },
@@ -114,7 +114,7 @@ describe('iki dil', () => {
 
   it('Türkçede İngilizce söz kalmaz', () => {
     // Ad, işaret ya da yalnızca verilen değerlerden kurulan metinler.
-    const shared = new Set(['Logo.alt', 'Pagination.short', 'ProgressBar.short', 'LessonProgress.short', 'AudioPlayer.rate', 'MemoryTile.flipped']);
+    const shared = new Set(['Logo.alt', 'Pagination.short', 'ProgressBar.short', 'Carousel.short', 'LessonProgress.short', 'AudioPlayer.rate', 'MemoryTile.flipped']);
     const english = new Map(linesOf('en').map((line) => [`${line.id.slice(3)}|${JSON.stringify(line.values)}`, line.text]));
     const same = linesOf('tr').filter((line) => !shared.has(line.id.slice(3)) && english.get(`${line.id.slice(3)}|${JSON.stringify(line.values)}`) === line.text);
     expect(same.map((line) => line.id)).toEqual([]);

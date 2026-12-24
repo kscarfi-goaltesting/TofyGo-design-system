@@ -8,6 +8,7 @@ const meta = {
   title: 'Bileşenler/Açılır katman/Tooltip',
   component: Tooltip,
   args: { content: 'One stamp for each city.' },
+  parameters: { center: true },
 } satisfies Meta<typeof Tooltip>;
 export default meta;
 type Story = StoryObj<typeof meta>;

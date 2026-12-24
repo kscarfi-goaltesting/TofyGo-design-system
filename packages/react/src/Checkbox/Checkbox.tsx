@@ -14,7 +14,7 @@ export interface CheckboxProps extends CoreCheckboxProps, WebProps<HTMLInputElem
   value?: string | undefined;
 }
 
-export function Checkbox({ label, description, checked, defaultChecked = false, onChange, indeterminate = false, status, message, size = 'md', disabled: off, name, value, form, required, testID, className, id, ref }: CheckboxProps) {
+export function Checkbox({ label, hideLabel, description, checked, defaultChecked = false, onChange, indeterminate = false, status, message, size = 'md', disabled: off, name, value, form, required, testID, className, id, ref }: CheckboxProps) {
   const disabled = useDisabled(off);
   const input = useRef<HTMLInputElement>(null);
   const [on, setOn] = useControllableState({ value: checked, defaultValue: defaultChecked, onChange });
@@ -32,6 +32,7 @@ export function Checkbox({ label, description, checked, defaultChecked = false, 
         id={ids.control}
         type="checkbox"
         label={label}
+        hideLabel={hideLabel}
         description={description}
         size={size}
         status={status}

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { PasswordFieldTexts, useControllableState, useMessages, type PasswordFieldProps as CorePasswordFieldProps } from '@tofygo/core';
 import { CheckCircleIcon, EyeIcon, EyeOffIcon } from '@tofygo/icons';
+import { useAfterPress } from '../internal/after-press.ts';
 import { useDisabled } from '../internal/disabled.ts';
 import { FieldAction } from '../internal/field-action.tsx';
 import { FieldBox, FieldShell, useField } from '../internal/field.tsx';
@@ -9,9 +10,10 @@ import type { WebFieldProps, WebProps } from '../internal/web-props.ts';
 
 export interface PasswordFieldProps extends CorePasswordFieldProps, WebProps<HTMLInputElement>, WebFieldProps {}
 
-export function PasswordField({ value, defaultValue = '', onChange, onSubmit, purpose = 'current', rules, size = 'md', disabled: off, readOnly, name, form, required, testID, className, id, ref, ...field }: PasswordFieldProps) {
+export function PasswordField({ value, defaultValue = '', onChange, onBlur, onSubmit, purpose = 'current', rules, size = 'md', disabled: off, readOnly, name, form, required, testID, className, id, ref, ...field }: PasswordFieldProps) {
   const messages = useMessages(PasswordFieldTexts);
   const disabled = useDisabled(off);
+  const afterPress = useAfterPress();
   const [text, setText] = useControllableState({ value, defaultValue, onChange });
   const [shown, setShown] = useState<boolean>();
   const { ids, aria } = useField({ ...field, id }, { extra: rules !== undefined });
@@ -40,6 +42,7 @@ export function PasswordField({ value, defaultValue = '', onChange, onSubmit, pu
             spellCheck={false}
             value={text}
             onChange={(event) => setText(event.target.value)}
+            onBlur={() => onBlur && afterPress(() => onBlur(text))}
             onKeyDown={(event) => event.key === 'Enter' && onSubmit?.(text)}
             enterKeyHint={onSubmit && 'done'}
             disabled={disabled}

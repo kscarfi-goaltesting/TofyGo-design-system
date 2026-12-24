@@ -15,6 +15,7 @@ const meta = {
   component: SpellRow,
   args: { word: 'bread', letters: deal('bread'), audio: 'bread.mp3' },
   decorators: [(Story) => <TofyProvider createAudio={pretendAudio}>{Story()}</TofyProvider>],
+  parameters: { center: true },
 } satisfies Meta<typeof SpellRow>;
 export default meta;
 type Story = StoryObj<typeof meta>;

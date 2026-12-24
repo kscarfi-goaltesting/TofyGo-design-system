@@ -50,7 +50,7 @@ export default {
       { keys: 'Tab', does: 'Karta, sonra dinle butonuna gelir.' },
       { keys: 'Enter ya da Boşluk', does: 'Kartı çevirir. Odak kartta kalır.' },
     ],
-    says: ['Front side. umbrella, button, Turn the card', 'Back side. It keeps you dry in the rain., button', 'Listen: umbrella, button'],
+    says: ['Front side. umbrella, button, Turn the card', 'Back side. It keeps you dry in the rain, button', 'Listen: umbrella, button'],
     notes: ['Görünmeyen yüz ekran okuyucuya söylenmez.', 'Kart dönünce yeni yüzdeki yazı duyurulur.'],
   },
   related: ['WordCard', 'MemoryTile', 'GameCard'],

@@ -14,12 +14,13 @@ When rules conflict, this order decides: child safety and accessibility, brand, 
 
 ## Setup
 
-The packages are not published to a registry; an app takes them from this repository. Add them, then put `TofyProvider` once at the root.
+The packages are not on a registry. They install from the GitHub release page of this repository: every package is a file named `tofygo-<name>-<version>.tgz`. Then put `TofyProvider` once at the root. With pnpm, add `blockExoticSubdeps: false` to `pnpm-workspace.yaml`.
 
 React:
 
 ```tsx
-// pnpm add @tofygo/react @tofygo/icons @tofygo/art
+// R=https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v1.0.0
+// npm install $R/tofygo-react-1.0.0.tgz $R/tofygo-icons-1.0.0.tgz $R/tofygo-art-1.0.0.tgz
 import '@tofygo/react/styles.css';
 import '@tofygo/art/fonts.css';
 import { ToastProvider, TofyProvider } from '@tofygo/react';
@@ -36,7 +37,8 @@ export const Root = () => (
 React Native:
 
 ```tsx
-// pnpm add @tofygo/react-native @tofygo/icons @tofygo/art @tofygo/motion
+// R=https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v1.0.0
+// npm install $R/tofygo-react-native-1.0.0.tgz $R/tofygo-icons-1.0.0.tgz $R/tofygo-art-1.0.0.tgz $R/tofygo-motion-1.0.0.tgz
 import { useFonts } from 'expo-font';
 import { fontSources } from '@tofygo/art/native';
 import { TofyProvider } from '@tofygo/react-native';
@@ -2546,7 +2548,7 @@ Related: Surface, PageHeader, NavigationBar, KeyboardAwareForm
 | children (required) | `ReactNode` |  | Ekranın içeriği. |
 | tone | `'morning' \| 'lilac' \| 'dusk' \| 'paper' \| 'sun' \| 'mint' \| 'coral' \| 'passport' \| 'night' \| 'street-light'` |  | Ekranın zemini. |
 | paw | `'none' \| 'top-left' \| 'top-right' \| 'bottom-left' \| 'bottom-right'` |  | Köşeden taşan dev pati izi. Ekranda bir tane bulunur. |
-| scroll | `boolean` | `false` | İçerik uzunsa kayar. Web'de sayfa zaten kayar, orada etkisi yoktur. |
+| scroll | `boolean` | `false` | Yalnızca native'de etkilidir: içerik uzunsa kayar. Web'de sayfa zaten kayar. |
 | footer | `ReactNode` |  | Altta sabit duran parça, çoğunlukla ActionBar. |
 | width | `'default' \| 'wide'` | `'default'` | İçeriğin en çok genişliği: okunan ekran 680, tablolu yetişkin ekranı 1280 piksel. |
 | edges | `readonly ScreenEdge[]` | `screenEdges` | Pay bırakılan kenarlar. |
@@ -2853,7 +2855,7 @@ Related: IconButton, Link, ActionBar, AnswerOption
 | children (required) | `TextContent` |  | Fiille başlar, en fazla üç kelime: "Continue", "Pick a city". |
 | onPress | `() => void` |  | Basılınca çalışır. |
 | variant | `'primary' \| 'secondary' \| 'quiet' \| 'accent' \| 'critical'` | `'primary'` | `primary` ekranda bir tane. `accent` yalnızca Passport ve Night Train yüzeyde. `critical` silme içindir ve yalnızca `adult`. |
-| size | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` |  | Verilmezse kitle belirler: `child` 56 px, `adult` 48 px. |
+| size | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `child 'lg', adult 'md'` | Yükseklik: 32, 40, 48, 56, 64 px. `xs` yalnızca yetişkin ekranında. |
 | icon | `IconData` |  | `@tofygo/icons` içinden bir ikon: `icon={ListenIcon}`. |
 | iconPosition | `'start' \| 'end'` | `'start'` | İkon yazının başında mı, sonunda mı? Sonda yalnızca yön gösteren ok durur. |
 | loading | `boolean` |  | İş sürerken `true`. Genişlik değişmez, ikinci dokunuş sayılmaz, odak kaybolmaz. |
@@ -2993,7 +2995,7 @@ Related: Button, AudioButton, Tooltip, DropdownMenu
 | label (required) | `string` |  | Butonun adı. Görünmez, ekran okuyucu ve sesle kullanım için zorunludur. |
 | onPress | `() => void` |  | Basılınca çalışır. |
 | variant | `'primary' \| 'secondary' \| 'quiet' \| 'accent' \| 'critical'` | `'quiet'` | Görünüşü. Çocuk ekranında yazısız ikon yalnızca kapat, geri ve dinle için kullanılır. |
-| size | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` |  | Dokunma alanı her boyda en az 48 px'tir. |
+| size | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `child 'lg', adult 'md'` | Yükseklik ve genişlik: 32, 40, 48, 56, 64 px. Dokunma alanı her boyda en az 48 px'tir. |
 | round | `boolean` |  | Köşe yerine tam yuvarlak. |
 | selected | `boolean` |  | Verilirse buton açılıp kapanan bir seçim olur. |
 | selectedIcon | `IconData` |  | Seçiliyken görünen ikon. Seçim yalnızca renkle anlatılmaz. |
@@ -3701,6 +3703,7 @@ Related: Textarea, PasswordField, SearchField, Fieldset
 | value | `string` |  | Yazılan. Verilirse siz yönetirsiniz. |
 | defaultValue | `string` | `''` | İlk yazı. |
 | onChange | `(value: string) => void` |  | Her harfte yeni yazıyla çalışır. |
+| onBlur | `(value: string) => void` |  | Alandan çıkınca, yazılanla çalışır. Uyarı yazarken değil burada gösterilir. |
 | onSubmit | `(value: string) => void` |  | Klavyede Enter'a ya da "Bitti"ye basılınca. |
 | placeholder | `string` |  | Örnek değer. Etiketin ya da kuralın yerine geçmez. |
 | kind | `'text' \| 'email' \| 'phone' \| 'url'` | `'text'` | Doğru klavyeyi açar. |
@@ -3736,6 +3739,7 @@ Also takes: testID, className, id, ref.
 - Sınır: `maxLength` verilince kalan harf sayısı altta yazar.
 - Sonuç: `status` ile "correct" ya da "not-yet" gösterilir. Kutu kıpırdamaz, yazı silinmez.
 - Kapalı ve salt okunur: Salt okunur yazı seçilip kopyalanır. Kapalı alan seçilmez.
+- Uyarı zamanı: `onBlur` alandan çıkınca çalışır. Uyarıyı orada göster; yazarken çıkan uyarı kişiyi böler.
 
 ### Writing
 
@@ -3842,6 +3846,7 @@ Related: TextField, SpellRow, AnswerGroup
 | value | `string` |  | Yazılan. Verilirse siz yönetirsiniz. |
 | defaultValue | `string` | `''` | İlk yazı. |
 | onChange | `(value: string) => void` |  | Her harfte yeni yazıyla çalışır. |
+| onBlur | `(value: string) => void` |  | Alandan çıkınca, yazılanla çalışır. Uyarı yazarken değil burada gösterilir. |
 | placeholder | `string` |  | Boş alandaki örnek. Etiketin yerine geçmez. |
 | minRows | `number` | `3` | Boşken görünen satır sayısı. |
 | maxRows | `number` | `8` | Bundan sonrası alanın içinde kayar. |
@@ -3875,6 +3880,7 @@ Also takes: testID, className, id, ref.
 - Sınır dolunca: Yeni harf eklenmez. "The field is full." yazar ve ekran okuyucu bunu söyler.
 - Enter: Yeni satır açar, formu göndermez. Göndermek için ayrı bir buton gerekir.
 - Kapalıyken: Yazı okunur kalır ama değiştirilemez. Kopyalanması gerekiyorsa `readOnly` ver.
+- Uyarı zamanı: `onBlur` alandan çıkınca çalışır. Uyarıyı orada göster; yazarken çıkan uyarı kişiyi böler.
 
 ### Writing
 
@@ -4236,6 +4242,7 @@ Related: CheckboxGroup, Switch, RadioGroup, Fieldset
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
 | label (required) | `string` |  | İşaretlenince ne olacağı. Olumsuz cümle kurulmaz. |
+| hideLabel | `boolean` |  | Etiketi ekranda gizler, ekran okuyucu yine okur. Yalnızca ne seçildiği yanındaki satırdan belliyse. |
 | description | `string` |  | Etiketin altındaki kısa açıklama. |
 | checked | `boolean` |  | İşaretli mi? Verilirse siz yönetirsiniz. |
 | defaultChecked | `boolean` | `false` | İlk hâli işaretli olsun mu? |
@@ -4265,6 +4272,7 @@ Also takes: testID, className, id, ref, style.
 - Uzun metin: Ad ve açıklama alt satıra iner. Kutu ilk satırın hizasında kalır.
 - Geniş kap: Yazı en çok 680 px yer kaplar. Satır geniş ekranda uzayıp gitmez.
 - Yarım işaret: `indeterminate` verilince onay yerine çizgi durur: listenin bir kısmı seçilidir. Dokununca `onChange(true)` gelir, çizgiyi ekran kaldırır.
+- Gizli ad: `hideLabel` adı ekrandan kaldırır, ekran okuyucu yine okur. Tablo satırındaki kutu böyledir.
 - Sonuç: `message` satırın altına gelir. İkonu kutunun, cümlesi adın hizasındadır.
 - Kapalıyken: Yazı okunur kalır. Web’de Tab kapalı kutuyu atlar, native’de ekran okuyucu onu kapalı diye okur.
 - Boy: Verilmezse `md`. Kutu 24, 28 ya da 32 px olur.
@@ -4774,7 +4782,7 @@ Also takes: testID, className, id, ref, style.
 ### Rules
 
 - Do: Değer birimiyle yazıyor. Don't: Yalnızca bir sayı yazıyor. Why: "10" dakika mı, kelime mi, belli olmaz. Birim ekran okuyucuya da söylenir.
-- Do: Yaş için sayı alanı kullanılıyor. Don't: Doğum yılı şeritle seçiliyor. Why: Yüz adımlık bir şeritte tek yılı tutturmak parmakla çok zordur.
+- Do: Sınıf mevcudu için sayı alanı kullanılıyor. Don't: Doğum yılı şeritle seçiliyor. Why: Yüz adımlık bir şeritte tek yılı tutturmak parmakla çok zordur.
 - Do: Sağa gidince değer artıyor. Don't: Sağa gidince değer azalıyor. Why: Sağ her zaman daha çoktur. Ters dönen şerit her kullanışta yanıltır.
 
 ### Behavior
@@ -5911,6 +5919,7 @@ Related: TextField, PinInput, Fieldset
 | value | `string` |  | Şimdiki değer. Verilirse siz yönetirsiniz. |
 | defaultValue | `string` | `''` | İlk değer. Sonrasını bileşen kendisi yönetir. |
 | onChange | `(value: string) => void` |  | Her harfte yeni yazıyla çalışır. |
+| onBlur | `(value: string) => void` |  | Alandan çıkınca, yazılanla çalışır. Uyarı yazarken değil burada gösterilir. |
 | onSubmit | `(value: string) => void` |  | Enter’a basılınca çalışır. |
 | purpose | `'current' \| 'new'` | `'current'` | Girişte `current`, yeni şifrede `new`: şifre yöneticisi doğru öneriyi yapar. |
 | rules | `readonly { id: string; label: string; met: boolean }[]` |  | Yeni şifrenin kuralları. Yazdıkça işaretlenir. |
@@ -5939,6 +5948,7 @@ Also takes: testID, className, id, ref.
 - Yapıştırma: Engellenmez. Şifre yöneticisi doldurur ve yenisini önerir.
 - Göster: Alan açılınca yazı düz yazıya döner. Ekran okuyucu bunu bir cümleyle söyler.
 - Kurallar: Doğruluğunu uygulama hesaplar ve `met` ile verir. Bileşen şifreyi hiçbir yere göndermez.
+- Uyarı zamanı: `onBlur` alandan çıkınca çalışır. Uyarıyı orada göster; yazarken çıkan uyarı kişiyi böler.
 
 ### Writing
 
@@ -6561,7 +6571,7 @@ Related: ThemeSwitch, SegmentedControl, Select, ParentGate
 | value (required) | `string` |  | Seçili dilin kodu. |
 | onChange (required) | `(code: string) => void` |  | Dil değişince koduyla çalışır. |
 | label | `string` |  | Verilmezse "Language" yazar. |
-| size | `'sm' \| 'md' \| 'lg'` |  | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
+| size | `'sm' \| 'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
 | name | `string` |  | Form gönderilince değerin adı. React only. |
 | form | `string` |  | Bağlı olduğu formun kimliği, form dışındaysa. React only. |
 | required | `boolean` |  | Tarayıcının zorunlu alan denetimi. React only. |
@@ -6788,7 +6798,7 @@ Also takes: testID, ref, style.
 
 ```tsx
 import { useState } from 'react';
-import { Button, KeyboardAwareForm, PageHeader, SafeAreaScreen, Surface, TextField } from '@tofygo/react-native';
+import { ActionBar, Button, KeyboardAwareForm, PageHeader, SafeAreaScreen, TextField } from '@tofygo/react-native';
 
 export default function Example() {
   const [name, setName] = useState('');
@@ -6797,11 +6807,11 @@ export default function Example() {
       <PageHeader title="New class" onBack={() => {}} />
       <KeyboardAwareForm
         footer={
-          <Surface padding="md">
+          <ActionBar>
             <Button fullWidth onPress={() => setName('')}>
               Create class
             </Button>
-          </Surface>
+          </ActionBar>
         }
       >
         <TextField label="Class name" value={name} onChange={setName} />
@@ -6935,7 +6945,7 @@ Related: SideNavigation, Tabs, Indicator, PageHeader
 | value (required) | `string` |  | Bulunulan sayfa. |
 | label | `string` |  | Menünün adı. Verilmezse "Main" okunur. |
 | onChange | `(id: string) => void` |  | Sayfa seçilince kimliğiyle çalışır. |
-| size | `'md' \| 'lg'` |  | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
+| size | `'md' \| 'lg'` | `child 'lg', adult 'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
 
 #### NavigationItem
 
@@ -7747,7 +7757,7 @@ Related: NavigationBar, SplitView, Logo, Tooltip
 | onCollapsedChange | `(collapsed: boolean) => void` |  | Verilirse daraltma butonu görünür. |
 | header | `ReactNode` |  | Üstte duran parça, çoğunlukla Logo. |
 | footer | `ReactNode` |  | En alttaki parça: hesap, çıkış. |
-| size | `'md' \| 'lg'` |  | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
+| size | `'md' \| 'lg'` | `child 'lg', adult 'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
 
 #### NavigationItem
 
@@ -9232,7 +9242,7 @@ Related: ChildRow, ActivityRow, DescriptionList, Card, Switch
 | href | `string` |  | Yalnızca web: satır bağlantı olur. |
 | selected | `boolean` |  | Seçili mi? |
 | disabled | `boolean` |  | Şimdilik kullanılamaz. Nedeni yakınında yazılır. |
-| size | `'sm' \| 'md' \| 'lg'` |  | Yükseklik kontrollerle aynıdır: 40, 48, 56 px. Açıklama varsa uzar. |
+| size | `'sm' \| 'md' \| 'lg'` | `child 'lg', adult 'md'` | Yükseklik kontrollerle aynıdır: 40, 48, 56 px. Açıklama varsa uzar. |
 
 #### List
 
@@ -9278,7 +9288,7 @@ Also takes: testID, accessibilityLabel, className, id, ref, style.
 
 - Screen reader says: "Settings, list, 3 items"
 - Screen reader says: "Language English, button"
-- Screen reader says: "Memory Game Find the pairs., button, selected"
+- Screen reader says: "Memory Game Find the pairs, button, selected"
 - Tab: Sıradaki satıra gelir. Yalnızca okunan satırı atlar.
 - Enter, Boşluk: Basar. Bağlantı olan satırda yalnızca Enter.
 - Listeye `label` ver: ekran okuyucu listenin adını ve kaç satır olduğunu söyler.
@@ -9547,7 +9557,7 @@ Related: Collapsible, Tabs, ListItem, Heading
 | value | `readonly string[]` |  | Açık bölümler. |
 | defaultValue | `readonly string[]` |  | İlk açılışta açık duran bölümlerin kimlikleri. |
 | onChange | `(ids: string[]) => void` |  | Açık bölümler değişince kimlikleriyle çalışır. |
-| level | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | `3` | Bölüm adlarının başlık düzeyi. |
+| level | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | `3` | Yalnızca web'de etkilidir: bölüm adlarının başlık düzeyi. Telefonda başlığın düzeyi yoktur. |
 | size | `'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
 
 Also takes: testID, className, id, ref, style.
@@ -10955,7 +10965,7 @@ Also takes: testID, className, id, ref, style.
 ### Accessibility
 
 - Screen reader says: "Step 1. A river runs past a tall mountain, image"
-- Screen reader says: "Move earlier: The rock stopped the water., button"
+- Screen reader says: "Move earlier: The rock stopped the water, button"
 - Screen reader says: "Place 2 of 4: The rock stopped the water."
 - Tab: Taşıma butonları arasında gezer.
 - Enter ya da Boşluk: Kareyi bir yer taşır. Odak aynı butonda kalır.
@@ -11162,7 +11172,7 @@ Related: AnswerOption, FeedbackBar, QuestionHeader, HintButton
 | onChoose | `(value: string) => void` |  | Şıkka basılınca değeriyle çalışır. |
 | onResult | `(attempts: number, correct: boolean) => void` |  | Soru bitince bir kez. |
 | layout | `'list' \| 'grid'` | `'list'` | Görselli şıkta yan yana durur, dar kapta ikişer iner. |
-| size | `'lg' \| 'xl'` |  | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
+| size | `'lg' \| 'xl'` | `'lg'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
 | answer | `string` |  | Doğru şık. Sonuç sunucudan geliyorsa verilmez; o zaman `resolve` çağrılır. |
 | hasHint | `boolean` |  | Bu soruda ipucu var mı? Yoksa ikinci yanlışta da yeniden dinlenir. |
 | hintAfter | `number` |  | İpucunun geldiği yanlış sayısı. |
@@ -11776,7 +11786,7 @@ Also takes: testID, className, id, ref, style.
 
 ### Accessibility
 
-- Screen reader says: "Tap and say: I like cats., button"
+- Screen reader says: "Tap and say: I like cats, button"
 - Screen reader says: "I’m listening."
 - Screen reader says: "Tap when you finish, button"
 - Screen reader says: "I heard you."
@@ -12109,7 +12119,7 @@ Also takes: testID, className, id, ref, style.
 ### Accessibility
 
 - Screen reader says: "Front side. umbrella, button, Turn the card"
-- Screen reader says: "Back side. It keeps you dry in the rain., button"
+- Screen reader says: "Back side. It keeps you dry in the rain, button"
 - Screen reader says: "Listen: umbrella, button"
 - Tab: Karta, sonra dinle butonuna gelir.
 - Enter ya da Boşluk: Kartı çevirir. Odak kartta kalır.
@@ -12232,6 +12242,7 @@ Also takes: testID, className, id, ref, style.
 - Üçüncü dokunuş: İki taş açıkken başka taşa dokununca beklenmez: ikisi kapanır, yenisi açılır.
 - Dar kap: Taş sütununu doldurur. `md` 128, `lg` 192 px yüksektir.
 - Uzun kelime: Kelime alt satıra iner.
+- Sunucuda çizim: Sıra her açılışta karışır. Sayfayı sunucuda çiziyorsanız karışık sırayı veriyle birlikte gönderin.
 
 ### Writing
 
@@ -12480,7 +12491,7 @@ Related: SpellRow, Chip, WordCard
 | status | `'idle' \| 'placed' \| 'correct' \| 'not-yet' \| 'disabled'` | `'idle'` | `placed`: harf kelimedeki yerine gitti, tepside boşluğu kaldı. |
 | onPress | `() => void` |  | Basılınca çalışır. |
 | position | `string` |  | Harfin yeri: "Letter 2 of 5". |
-| size | `'lg' \| 'xl'` |  | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
+| size | `'lg' \| 'xl'` | `'lg'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
 
 Also takes: testID, className, id, ref, style.
 
@@ -12619,6 +12630,7 @@ Also takes: testID, className, id, ref, style.
 - Denetim: Son harf konunca kelime kendiliğinden denetlenir. Denetle butonu yoktur.
 - Henüz değilse: Doğru harfler yerinde kalır. Öbürleri kısa süre sonra tepsiye döner; çocuk beklemeden de devam eder.
 - Uzun kelime: Sığmazsa ortasından bölünür, taşlar küçülmez.
+- Sunucuda çizim: Sıra her açılışta karışır. Sayfayı sunucuda çiziyorsanız karışık sırayı veriyle birlikte gönderin.
 - Boşluk ve tire: Baştan yerindedir, çocuk doldurmaz.
 - Süre: `showTime` ile ileri sayar. Kelime bitince durur, hiçbir şeyi kısıtlamaz.
 
@@ -12779,10 +12791,10 @@ Also takes: testID, className, id, ref, style.
 
 ### Accessibility
 
-- Screen reader says: "A ferry by the sea. A tea stand., image"
+- Screen reader says: "A ferry by the sea. A tea stand, image"
 - Screen reader says: "Find the teapot."
 - Screen reader says: "teapot, button, current"
-- Screen reader says: "Look here for the teapot., button"
+- Screen reader says: "Look here for the teapot, button"
 - Screen reader says: "You found the teapot."
 - Tab: Listede sıradaki nesneye geçer. Sahneye girmez.
 - Enter ya da Boşluk: Nesneyi seçer, yerini gösterir ve bulur.
@@ -12906,7 +12918,7 @@ Also takes: testID, className, id, ref, style.
 
 ### Accessibility
 
-- Screen reader says: "Flashcards Turn a card., button"
+- Screen reader says: "Flashcards Turn a card, button"
 - Screen reader says: "Flashcards (Done), button"
 - Screen reader says: "Spell Sprint Opens on Friday."
 - Tab: Dokunulan karta gelir. Sırası gelmemiş kart atlanır.
@@ -13059,7 +13071,7 @@ Also takes: testID, className, id, ref, style.
 
 ### Accessibility
 
-- Screen reader says: "London. Reading and listening done, speaking and writing next., image"
+- Screen reader says: "London. Reading and listening done, speaking and writing next, image"
 - Pati tek bir çizim olarak okunur, parmaklar tek tek gezilmez.
 - Dolan parmak kendiliğinden duyurulmaz: biten görevin ekranı bunu zaten söyler.
 
@@ -14994,7 +15006,7 @@ Related: ListItem, ActivityRow, Avatar, ReportCard
 | href | `string` |  | Yalnızca web: satır bağlantı olur. |
 | selected | `boolean` |  | Seçili mi? |
 | disabled | `boolean` |  | Şimdilik kullanılamaz. Nedeni yakınında yazılır. |
-| size | `'sm' \| 'md' \| 'lg'` |  | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
+| size | `'sm' \| 'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
 
 Also takes: testID, className, id, ref, style.
 
@@ -15117,7 +15129,7 @@ Related: ListItem, ChildRow, ReportCard, ReportBars
 | icon | `IconData` |  | Etkinliğin türünü gösteren ikon: `ListeningIcon`. |
 | onPress | `() => void` |  | Verilirse satır buton olur ve ayrıntıyı açar. |
 | href | `string` |  | Verilirse satır bağlantı olur. |
-| size | `'sm' \| 'md' \| 'lg'` |  | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
+| size | `'sm' \| 'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
 
 Also takes: testID, className, id, ref, style.
 

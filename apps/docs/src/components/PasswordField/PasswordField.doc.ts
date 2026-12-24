@@ -25,6 +25,7 @@ export default {
     { topic: 'Yapıştırma', text: 'Engellenmez. Şifre yöneticisi doldurur ve yenisini önerir.' },
     { topic: 'Göster', text: 'Alan açılınca yazı düz yazıya döner. Ekran okuyucu bunu bir cümleyle söyler.' },
     { topic: 'Kurallar', text: 'Doğruluğunu uygulama hesaplar ve `met` ile verir. Bileşen şifreyi hiçbir yere göndermez.' },
+    { topic: 'Uyarı zamanı', text: '`onBlur` alandan çıkınca çalışır. Uyarıyı orada göster; yazarken çıkan uyarı kişiyi böler.' },
   ],
   motion: { moments: [{ when: 'Kural sağlanınca', what: 'Boş yuvarlak solar, yeşil onay oturur.', tokens: ['motion.fade', 'motion.check'] }] },
   writing: {

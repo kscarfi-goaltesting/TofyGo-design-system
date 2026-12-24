@@ -11,6 +11,8 @@ export interface PasswordFieldProps extends FieldProps {
   defaultValue?: string | undefined;
   /** Her harfte yeni yazıyla çalışır. */
   onChange?: ((value: string) => void) | undefined;
+  /** Alandan çıkınca, yazılanla çalışır. Uyarı yazarken değil burada gösterilir. */
+  onBlur?: ((value: string) => void) | undefined;
   /** Enter’a basılınca çalışır. */
   onSubmit?: ((value: string) => void) | undefined;
   /** Girişte `current`, yeni şifrede `new`: şifre yöneticisi doğru öneriyi yapar. */

@@ -27,6 +27,7 @@ const meta = {
   title: 'Bileşenler/Açılır katman/Sheet',
   component: Sheet,
   args: { open: false, onOpenChange: () => {}, title: 'New words', children: list(8) },
+  parameters: { center: true },
 } satisfies Meta<typeof Sheet>;
 export default meta;
 type Story = StoryObj<typeof meta>;

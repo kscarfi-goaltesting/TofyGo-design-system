@@ -2,6 +2,31 @@
 
 Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
+## Paketler ve kalite kapısı
+
+**"Derlendi" dedim, derlenmemişti.** İki Storybook'un yayın derlemesi hatayla durmuştu. Komut zincirinin sonunda başka bir komut vardı ve onun çıkış kodu 0'dı; ben onu okudum. Günlüğü açınca gördüm. Kural: çıkış kodu, sorulan komutun hemen ardından okunur. `scripts/build-site.ts` artık her derlemenin kodunu ayrı denetler.
+
+- *Web:* Belgedeki kod kutusu bir CSS dosyasını metin olarak okuyordu, Vite onu gerçek stil sanıp küçültmeye çalışıyordu. Geliştirme sunucusunda görünmüyordu.
+- *Native:* Paketlerin klasöründe `react-native-web` yoktu. Artık her içe aktarma uygulamanın tek kopyasına gider.
+
+**Paket, tarayıcıda çalışmayacak bir satır taşıyordu.** React Aria'nın bir yardımcısı pakete `require('react')` ile giriyordu. Derleme uyarmıyordu. Kural: paket kendi testleriyle değil, boş bir projeye kurularak denenir (`pnpm test:install`).
+
+**Her bileşen bütün metinleri taşıyordu.** İki dilin hazır metinleri tek nesneydi; tek buton 9,5 KB geliyordu. Metinler bileşen başına bölündü: buton 4,3 KB, soru ekranı 32,5 yerine 25,5 KB.
+
+**Tarih kütüphanesi sekiz takvim getiriyordu.** Yalnızca miladi takvim kullanılıyor. Öbürleri derlemede ayıklandı.
+
+**Boyut ölçen betik yanlış dosyayı sayıyordu.** Bütün bileşenler 4,4 KB çıkıyordu. Aynı sayının her satırda durması ele verdi: betik giriş yerine sonradan yüklenen parçayı okuyordu.
+
+**Kurulum denemesi kendi kendini kilitledi.** Paketleri sunan sunucu ile kurulum aynı süreçteydi; kurulum sunucuyu durduruyor, sonra onu bekliyordu. Dokuz dakika boşa gitti. Kural: sunucusu aynı süreçte olan deneme hiçbir adımda bekletici çağrı kullanmaz, her adımın süresi sınırlıdır.
+
+**Kurulan sayfanın çevresinde beyaz çerçeve vardı.** Tarayıcının 8 px sayfa payı sıfırlanmıyordu. Storybook kendi stiliyle kapattığı için görünmüyordu. Artık kitaplığın stili sıfır özgüllükle kapatır.
+
+**Karışık sırayla açılan oyunlar sunucuda uyarı verdi.** MemoryTile ve SpellRow örneği her çizimde karıştırıyor; sunucunun ve tarayıcının sırası tutmuyor. Bileşenin değil örneğin özelliği. İki belgeye "sırayı veriyle birlikte gönderin" satırı eklendi.
+
+**Belge stilinde eşleşmeyen seçici.** `:where(*, ::before, ::after)` içindeki sözde öğeler hiç eşleşmiyordu. Lint yakaladı.
+
+**Toast testi makine doluyken düştü.** Süre 600 ms'ydi, fare üstüne gelmeden bildirim kapanıyordu. Süre ve bekleme üç katına çıktı.
+
 ## Ekranlar kurulurken
 
 **Kod kutusu koyu temada boş görünüyordu.** Yazı rengi koyu temada koyulaşan bir token'dan geliyordu. Kod kutusu artık her zaman koyu temanın kendi renklerini kullanıyor. Görüntüye bakınca bulundu, hiçbir test yakalamamıştı.

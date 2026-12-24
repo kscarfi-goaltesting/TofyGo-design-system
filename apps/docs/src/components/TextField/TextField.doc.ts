@@ -19,7 +19,7 @@ export default {
     ],
   },
   rules: [
-    { id: 'label-stays', do: 'Etiket kutunun üstünde.', dont: 'Etiket yok, yalnızca örnek yazı var.', why: 'Örnek yazı ilk harfte silinir. Çocuk ne yazdığını unutunca geri dönüp bakamaz.' },
+    { id: 'label-stays', audience: 'adult', do: 'Etiket kutunun üstünde.', dont: 'Etiket yok, yalnızca örnek yazı var.', why: 'Örnek yazı ilk harfte silinir. Çocuk ne yazdığını unutunca geri dönüp bakamaz.' },
     { id: 'say-the-fix', do: 'Mesaj ne yapılacağını söylüyor.', dont: 'Mesaj yalnızca "geçersiz" diyor.', why: 'Suçlayan kelime yardım etmez. Kısa bir örnek hatayı hemen düzelttirir.' },
     { id: 'width-fits', do: 'Birim kutunun içinde yazıyor.', dont: 'Birim etikette unutulmuş, sayı çıplak.', why: 'Yazan kişi 12’nin dakika mı kelime mi olduğunu o an görmeli.' },
   ],
@@ -29,6 +29,7 @@ export default {
     { topic: 'Sınır', text: '`maxLength` verilince kalan harf sayısı altta yazar.' },
     { topic: 'Sonuç', text: '`status` ile "correct" ya da "not-yet" gösterilir. Kutu kıpırdamaz, yazı silinmez.' },
     { topic: 'Kapalı ve salt okunur', text: 'Salt okunur yazı seçilip kopyalanır. Kapalı alan seçilmez.' },
+    { topic: 'Uyarı zamanı', text: '`onBlur` alandan çıkınca çalışır. Uyarıyı orada göster; yazarken çıkan uyarı kişiyi böler.' },
   ],
   motion: { moments: [] },
   writing: {

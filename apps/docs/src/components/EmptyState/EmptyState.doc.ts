@@ -19,7 +19,7 @@ export default {
   rules: [
     { id: 'beginning', do: 'Ne geleceğini söylüyor.', dont: '"No data" yazıyor.', why: 'Boşluk bir hata değil, başlangıçtır. Çocuk bir şeyi bozduğunu sanmaz.' },
     { id: 'one-step', do: 'Tek buton var.', dont: 'Üç yol birden sunuluyor.', why: 'İlk kez gelen birinin seçecek bilgisi yoktur. Tek kapı açılır.' },
-    { id: 'calm-adult', do: 'Yetişkin ekranında ikon var.', dont: 'Yetişkin raporunda Tofy var.', why: 'Tofy çocuğun arkadaşıdır. Ebeveyn raporunda bilgiyi örter.' },
+    { id: 'calm-adult', audience: 'adult', do: 'Yetişkin ekranında ikon var.', dont: 'Yetişkin raporunda Tofy var.', why: 'Tofy çocuğun arkadaşıdır. Ebeveyn raporunda bilgiyi örter.' },
   ],
   behavior: [
     { topic: 'Boylar', text: '`md` kartın içindir. `lg` bütün ekran boşken kullanılır.' },

@@ -9,6 +9,7 @@ const meta = {
   component: FlashCard,
   args: { text: 'umbrella', word: 'umbrella', back: 'It keeps you dry in the rain.' },
   decorators: [(Story) => <TofyProvider createAudio={pretendAudio}>{Story()}</TofyProvider>],
+  parameters: { center: true },
 } satisfies Meta<typeof FlashCard>;
 export default meta;
 type Story = StoryObj<typeof meta>;

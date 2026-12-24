@@ -5,6 +5,7 @@ import { getTokens, type Bezier, type Motion } from '@tofygo/tokens/native';
 import type { ComponentDoc } from '../doc.ts';
 import { CopyButton } from './code.tsx';
 import type { TokenMeta } from './data.ts';
+import { Phone } from './stage.tsx';
 import { LiveView, type LiveStory } from './story.tsx';
 
 export const speeds = [
@@ -22,6 +23,7 @@ export function useSlowMotion(box: RefObject<HTMLElement | null>, speed: number)
         const target = (animation.effect as KeyframeEffect | null)?.target;
         if (target && box.current?.contains(target) && animation.playbackRate !== speed) animation.updatePlaybackRate(speed);
       }
+      // eslint-disable-next-line tofygo/motion-properties -- Döngü bir şeyi oynatmaz, yeni başlayan hareketleri yavaşlatır.
       if (speed !== 1) frame = requestAnimationFrame(apply);
     };
     apply();
@@ -82,7 +84,7 @@ function Timeline({ tokens, scale, meta, audience }: { tokens: string[]; scale: 
 }
 
 /** Hareket bölümü: oynat, yavaşlat, eğriyi ve süreyi gör, kodu kopyala. */
-export function MotionLab({ doc, story, audience, tokens }: { doc: ComponentDoc['motion']; story: LiveStory; audience: 'child' | 'adult'; tokens: TokenMeta[] }) {
+export function MotionLab({ doc, story, audience, tokens, phone }: { doc: ComponentDoc['motion']; story: LiveStory; audience: 'child' | 'adult'; tokens: TokenMeta[]; phone?: boolean | undefined }) {
   const [turn, setTurn] = useState(0);
   const [speed, setSpeed] = useState('1');
   const stage = useRef<HTMLDivElement>(null);
@@ -100,10 +102,10 @@ export function MotionLab({ doc, story, audience, tokens }: { doc: ComponentDoc[
           <Button size="sm" variant="secondary" icon={RetryIcon} onPress={() => setTurn((count) => count + 1)}>
             Yeniden oynat
           </Button>
-          <SegmentedControl label="Hız" hideLabel size="sm" value={speed} onChange={setSpeed} options={speeds} />
+          {!phone && <SegmentedControl label="Hız" hideLabel size="sm" value={speed} onChange={setSpeed} options={speeds} />}
         </div>
         <div className="doc-motion__view" ref={stage} key={turn}>
-          <LiveView story={story} audience={audience} />
+          {phone ? <Phone id={story.id} audience={audience} title={story.key} /> : <LiveView story={story} audience={audience} />}
         </div>
       </div>
       <ol className="doc-motion__moments">
@@ -117,7 +119,7 @@ export function MotionLab({ doc, story, audience, tokens }: { doc: ComponentDoc[
       </ol>
       {css.length > 0 && (
         <div className="doc-pair">
-          <Snippet title="Web" text={web} />
+          {!phone && <Snippet title="Web" text={web} />}
           <Snippet title="Native" text={native} />
         </div>
       )}

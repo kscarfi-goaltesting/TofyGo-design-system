@@ -10,6 +10,7 @@ const meta = {
   title: 'Bileşenler/Durum/ParentGate',
   component: ParentGate,
   args: { open: false, onOpenChange: () => {}, onPass: () => {}, description: 'Settings are for grown-ups.' },
+  parameters: { center: true },
 } satisfies Meta<typeof ParentGate>;
 export default meta;
 type Story = StoryObj<typeof meta>;

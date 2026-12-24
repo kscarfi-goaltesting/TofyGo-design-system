@@ -16,8 +16,8 @@ export default {
     ],
   },
   rules: [
-    { id: 'extra-only', do: 'Açıklama, zaten anlaşılan şeye ek bilgi veriyor.', dont: 'Bilmeden devam edilemeyecek kural balonda saklı.', why: 'Balonu kimse açmak zorunda değil. Gizli duran kural, okunmamış kuraldır.' },
-    { id: 'not-the-name', do: 'Balon yeni bir şey söylüyor.', dont: 'Balon, butonun yazısını yineliyor.', why: 'Ekran okuyucu ikisini art arda okur. Aynı sözü iki kez duymak zaman kaybettirir.' },
+    { id: 'extra-only', audience: 'adult', do: 'Açıklama, zaten anlaşılan şeye ek bilgi veriyor.', dont: 'Bilmeden devam edilemeyecek kural balonda saklı.', why: 'Balonu kimse açmak zorunda değil. Gizli duran kural, okunmamış kuraldır.' },
+    { id: 'not-the-name', audience: 'adult', do: 'Balon yeni bir şey söylüyor.', dont: 'Balon, butonun yazısını yineliyor.', why: 'Ekran okuyucu ikisini art arda okur. Aynı sözü iki kez duymak zaman kaybettirir.' },
     { id: 'one-sentence', do: 'Tek kısa cümle.', dont: 'Bir paragraf.', why: 'Balon parmak ya da fare ayrılınca kapanır. Uzun yazı bitmeden kaybolur.' },
   ],
   behavior: [

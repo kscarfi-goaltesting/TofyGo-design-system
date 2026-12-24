@@ -1,0 +1,38 @@
+# Paketleri GitHub sürüm sayfasına koyar. Elle başlatılır; sürüm numarası docs/yayin.json dosyasından okunur.
+name: Sürüm
+on:
+  workflow_dispatch:
+    inputs:
+      yenile:
+        description: Aynı numaralı sürümün dosyaları yenilensin
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: surum
+jobs:
+  surum:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/hazirla
+        with:
+          tarayici: chromium
+      - run: pnpm build
+      - name: Paketler boş bir web ve boş bir telefon projesinde deneniyor
+        run: pnpm test:install
+      - run: pnpm pack:all
+      - name: Sürüm sayfası
+        env:
+          GH_TOKEN: ${{ github.token }}
+          YENILE: ${{ inputs.yenile }}
+        run: |
+          V="v$(node -p "require('./docs/yayin.json').version")"
+          if gh release view "$V" > /dev/null 2>&1; then
+            if [ "$YENILE" != "true" ]; then echo "$V zaten var. Numarayı artırın ya da 'yenile' seçin." && exit 1; fi
+            gh release upload "$V" dist-paket/*.tgz --clobber
+          else
+            gh release create "$V" dist-paket/*.tgz --target "$GITHUB_SHA" --title "TofyGo Design System $V" --notes-file docs/surum-notu.md
+          fi

@@ -19,8 +19,8 @@ export default {
     ],
   },
   rules: [
-    { id: 'say-what', do: 'Başlık ve butonlar işi söylüyor: "Delete Class 4B?", "Delete class", "Keep class".', dont: '"Are you sure?" ve altında "Yes", "No".', why: 'Çoğu kişi yalnızca butonları okur. "Yes" neye evet dediğini söylemez.' },
-    { id: 'two-actions', do: 'En çok iki buton.', dont: 'Yan yana üç dört seçenek.', why: 'Pencere işi durdurur. Çok seçenek kararı uzatır; seçenek çoksa liste kullan.' },
+    { id: 'say-what', audience: 'adult', do: 'Başlık ve butonlar işi söylüyor: "Delete Class 4B?", "Delete class", "Keep class".', dont: '"Are you sure?" ve altında "Yes", "No".', why: 'Çoğu kişi yalnızca butonları okur. "Yes" neye evet dediğini söylemez.' },
+    { id: 'two-actions', audience: 'adult', do: 'En çok iki buton.', dont: 'Yan yana üç dört seçenek.', why: 'Pencere işi durdurur. Çok seçenek kararı uzatır; seçenek çoksa liste kullan.' },
     { id: 'child-leaves', do: 'Çocuk çıkınca ekran kapanıyor, yolculuk yerinde duruyor.', dont: 'Çocuğa çıkarken "Are you sure?" diye soruluyor.', why: 'Çıkmak yanlış bir şey değildir. Soru, çocuğa suçluluk hissettirir ve onu ekranda tutmaya çalışır.' },
   ],
   behavior: [

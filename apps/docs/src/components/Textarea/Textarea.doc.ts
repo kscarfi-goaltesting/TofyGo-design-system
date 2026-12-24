@@ -28,6 +28,7 @@ export default {
     { topic: 'Sınır dolunca', text: 'Yeni harf eklenmez. "The field is full." yazar ve ekran okuyucu bunu söyler.' },
     { topic: 'Enter', text: 'Yeni satır açar, formu göndermez. Göndermek için ayrı bir buton gerekir.' },
     { topic: 'Kapalıyken', text: 'Yazı okunur kalır ama değiştirilemez. Kopyalanması gerekiyorsa `readOnly` ver.' },
+    { topic: 'Uyarı zamanı', text: '`onBlur` alandan çıkınca çalışır. Uyarıyı orada göster; yazarken çıkan uyarı kişiyi böler.' },
   ],
   motion: { moments: [] },
   writing: {

@@ -46,7 +46,7 @@ export const Overview: Story = {
       </Card>
       <Stack align="stretch">
         <Fieldset legend="About you">
-          <TextField label="Your name" />
+          <TextField label="Your favourite word" />
           <CheckboxGroup label="What do you like?" options={[{ value: 'songs', label: 'Songs' }, { value: 'maps', label: 'Maps' }]} />
         </Fieldset>
       </Stack>

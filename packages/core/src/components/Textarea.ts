@@ -11,6 +11,8 @@ export interface TextareaProps extends FieldProps {
   defaultValue?: string | undefined;
   /** Her harfte yeni yazıyla çalışır. */
   onChange?: ((value: string) => void) | undefined;
+  /** Alandan çıkınca, yazılanla çalışır. Uyarı yazarken değil burada gösterilir. */
+  onBlur?: ((value: string) => void) | undefined;
   /** Boş alandaki örnek. Etiketin yerine geçmez. */
   placeholder?: string | undefined;
   /** Boşken görünen satır sayısı. */

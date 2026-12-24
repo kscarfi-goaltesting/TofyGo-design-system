@@ -57,7 +57,7 @@ function Rows<Row>({ columns, rows, rowId, rowLabel, loading, table, captionId }
         <tr className="tg-table__head">
           {table.selects && (
             <th scope="col" className="tg-table__select">
-              <Checkbox size="sm" label={messages.selectAll} checked={table.all} indeterminate={table.some} disabled={rows.length === 0} onChange={() => table.toggleAll(!table.all)} />
+              <Checkbox size="sm" hideLabel label={messages.selectAll} checked={table.all} indeterminate={table.some} disabled={rows.length === 0} onChange={() => table.toggleAll(!table.all)} />
             </th>
           )}
           {columns.map((column) => {
@@ -89,7 +89,7 @@ function Rows<Row>({ columns, rows, rowId, rowLabel, loading, table, captionId }
                 <tr key={key} className="tg-table__row" data-selected={selected || undefined}>
                   {table.selects && (
                     <td className="tg-table__select">
-                      <Checkbox size="sm" label={messages.select(rowLabel(row))} checked={selected} onChange={(on) => table.toggle(key, on)} />
+                      <Checkbox size="sm" hideLabel label={messages.select(rowLabel(row))} checked={selected} onChange={(on) => table.toggle(key, on)} />
                     </td>
                   )}
                   {columns.map((column) =>
@@ -152,7 +152,7 @@ function Cards<Row>({ columns, rows, rowId, rowLabel, loading, table, captionId 
               <div className="tg-table__card-head">
                 {table.selects && (
                   <span className="tg-table__select">
-                    <Checkbox label={messages.select(rowLabel(row))} checked={selected} onChange={(on) => table.toggle(key, on)} />
+                    <Checkbox hideLabel label={messages.select(rowLabel(row))} checked={selected} onChange={(on) => table.toggle(key, on)} />
                   </span>
                 )}
                 <span className="tg-table__name">{table.primary?.cell(row)}</span>

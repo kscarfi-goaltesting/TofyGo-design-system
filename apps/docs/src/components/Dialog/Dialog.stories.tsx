@@ -20,7 +20,7 @@ const meta = {
   title: 'Bileşenler/Açılır katman/Dialog',
   component: Dialog,
   args: { open: false, onOpenChange: () => {}, title: 'Delete Class 4B?', description: 'Its reports are deleted too. This cannot be undone.', actions },
-  parameters: { audience: 'adult' },
+  parameters: { center: true, audience: 'adult' },
 } satisfies Meta<typeof Dialog>;
 export default meta;
 type Story = StoryObj<typeof meta>;

@@ -48,7 +48,7 @@ export default {
   },
   accessibility: {
     keyboard: [{ keys: 'Enter ya da Boşluk', does: 'Dinlemeyi başlatır, yeniden basınca bitirir.' }],
-    says: ['Tap and say: I like cats., button', 'I’m listening.', 'Tap when you finish, button', 'I heard you.'],
+    says: ['Tap and say: I like cats, button', 'I’m listening.', 'Tap when you finish, button', 'I heard you.'],
     notes: ['Odak hep aynı butonda kalır.', 'Azaltılmış harekette zemin ve çubuklar durur, cümle aynı kalır.', 'Hiçbir durum yalnızca renkle anlatılmaz: ikon ve cümle de değişir.'],
   },
   related: ['AudioButton', 'Waveform', 'AnswerGroup'],

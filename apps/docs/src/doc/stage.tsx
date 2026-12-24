@@ -27,6 +27,11 @@ export function Phone({ id, args, theme, audience, title }: { id: string; args?:
   );
 }
 
+/** Kural çizimi, telefon genişliğinde. Yalnızca native'de bulunan bileşenler için: web'de çizilemezler. */
+export function PhoneRule({ component, rule, side, audience }: { component: string; rule: string; side: 'do' | 'dont'; audience: DocGlobals['audience'] }) {
+  return <iframe className="doc-rule__phone" src={nativeUrl('kural--drawing', { ...useDocGlobals(), audience }, { component, rule, side })} title={`${component}: ${side === 'do' ? 'doğru' : 'yanlış'}`} loading="lazy" />;
+}
+
 const widths = [
   { value: '320', label: '320' },
   { value: '390', label: '390' },
@@ -73,7 +78,11 @@ export function Stage({ story, args, native = true, web = true, resizable, audie
             ]}
           />
         )}
-        {resizable && platform === 'web' && <SegmentedControl label="Kap genişliği" hideLabel size="sm" value={width === null ? 'full' : String(width)} onChange={(value) => setWidth(value === 'full' ? null : Number(value))} options={widths} />}
+        {resizable && platform === 'web' && (
+          <div className="doc-stage__widths">
+            <SegmentedControl label="Kap genişliği" hideLabel size="sm" value={width === null ? 'full' : String(width)} onChange={(value) => setWidth(value === 'full' ? null : Number(value))} options={widths} />
+          </div>
+        )}
         <SegmentedControl
           label="Tema"
           hideLabel

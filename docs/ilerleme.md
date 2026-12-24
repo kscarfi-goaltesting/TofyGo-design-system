@@ -16,8 +16,9 @@ Yeni oturum buradan devam eder.
 | Storybook'un görünümü ve temel sayfaları | Sürüyor |
 | Altı örnek ekran | Bitti: `apps/docs/src/screens/` |
 | Kitap sitesi ve GitHub Pages | Sürüyor |
-| Yapay zekâ katmanı ve lint kuralları | Sürüyor |
-| Kalite kapıları (`pnpm verify`) | Sırada |
+| Yapay zekâ katmanı ve lint kuralları | Bitti: `AGENTS.md`, `DESIGN.md`, `llms.txt`, `packages/mcp-server`, `packages/lint` |
+| Kurulabilir paketler | Bitti: `pnpm pack:all`, boş projede deneyen `pnpm test:install` |
+| Kalite kapıları (`pnpm verify`) | Sürüyor: 18 adım kuruldu, görsel referanslar eksik |
 | Android ve iOS simülatörü | Sürüyor, `native-kanit` dalında |
 | Son denetim ve rapor | En sonda |
 
@@ -25,6 +26,8 @@ Yeni oturum buradan devam eder.
 
 - Bileşen nasıl yazılır: [yazım kılavuzu](bilesen-yazimi.md). Bir bileşeni denetleyen komut: `node scripts/check.ts Button`.
 - Kurulum: `pnpm install && pnpm tokens`. Token çıktıları depoda durmaz, kurulumdan sonra üretilir.
+- Kalite kapısı: `pnpm verify`. Tek adım için `pnpm verify --only lint,tip`, adımların listesi için `pnpm verify --list`.
+- Adresler ve ortak sürüm tek yerde: `docs/yayin.json`.
 - `node scripts/index.ts` dizin dosyalarını yeniler; bitmemiş bileşen dışa aktarılmaz.
 
 ## Bu ortamda denenemeyenler

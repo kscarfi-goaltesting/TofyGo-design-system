@@ -1,20 +1,20 @@
-import { Button, KeyboardAwareForm, PageHeader, PasswordField, SafeAreaScreen, Surface, TextField } from '@tofygo/ui';
+import { ActionBar, Button, KeyboardAwareForm, PageHeader, PasswordField, SafeAreaScreen, TextField } from '@tofygo/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const save = (label: string) => (
-  <Surface tone="morning" padding="md">
+  <ActionBar testID="footer">
     <Button fullWidth>{label}</Button>
-  </Surface>
+  </ActionBar>
 );
 
 const meta = {
   id: 'keyboard-aware-form',
   title: 'Bileşenler/Form/KeyboardAwareForm',
   component: KeyboardAwareForm,
-  args: { children: <TextField label="Your name" />, footer: save('Continue') },
+  args: { children: <TextField label="Write the word" lang="en" />, footer: save('Continue') },
   render: (args) => (
     <SafeAreaScreen>
-      <PageHeader title="Who is this?" onBack={() => {}} />
+      <PageHeader title="Listen and write" onBack={() => {}} />
       <KeyboardAwareForm {...args} />
     </SafeAreaScreen>
   ),

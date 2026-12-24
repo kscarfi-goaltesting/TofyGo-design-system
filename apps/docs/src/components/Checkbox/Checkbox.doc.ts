@@ -18,9 +18,9 @@ export default {
     ],
   },
   rules: [
-    { id: 'positive-label', do: 'Ad, işaretlenince ne olacağını söylüyor.', dont: 'Ad olumsuz kurulmuş.', why: 'Olumsuz cümlede işaret "evet, gelmesin" demek olur. Okuyan durup düşünür ve çoğu zaman ters kutuyu seçer.' },
-    { id: 'starts-empty', do: 'İzin kutusu boş geliyor.', dont: 'İzin kutusu işaretli geliyor.', why: 'İzin, kişinin kendi dokunuşudur. Önceden işaretlenmiş kutu Avrupa veri koruma kurallarında izin sayılmaz.' },
-    { id: 'one-question', do: 'Her kutu tek şey soruyor.', dont: 'Bir kutu iki şeyi birden soruyor.', why: 'Kişi rapora evet, habere hayır demek isteyebilir. Tek kutu bu cevaba yer bırakmaz.' },
+    { id: 'positive-label', audience: 'adult', do: 'Ad, işaretlenince ne olacağını söylüyor.', dont: 'Ad olumsuz kurulmuş.', why: 'Olumsuz cümlede işaret "evet, gelmesin" demek olur. Okuyan durup düşünür ve çoğu zaman ters kutuyu seçer.' },
+    { id: 'starts-empty', audience: 'adult', do: 'İzin kutusu boş geliyor.', dont: 'İzin kutusu işaretli geliyor.', why: 'İzin, kişinin kendi dokunuşudur. Önceden işaretlenmiş kutu Avrupa veri koruma kurallarında izin sayılmaz.' },
+    { id: 'one-question', audience: 'adult', do: 'Her kutu tek şey soruyor.', dont: 'Bir kutu iki şeyi birden soruyor.', why: 'Kişi rapora evet, habere hayır demek isteyebilir. Tek kutu bu cevaba yer bırakmaz.' },
     { id: 'say-what-is-missing', do: 'Buton açık, eksik kutunun altında ne yapılacağı yazıyor.', dont: 'Buton kapalı, nedeni yazmıyor.', why: 'Kapalı buton neyin beklendiğini söylemez. Uzun bir formda kişi boş kutuyu gözüyle arar.' },
   ],
   behavior: [
@@ -28,6 +28,7 @@ export default {
     { topic: 'Uzun metin', text: 'Ad ve açıklama alt satıra iner. Kutu ilk satırın hizasında kalır.' },
     { topic: 'Geniş kap', text: 'Yazı en çok 680 px yer kaplar. Satır geniş ekranda uzayıp gitmez.' },
     { topic: 'Yarım işaret', text: '`indeterminate` verilince onay yerine çizgi durur: listenin bir kısmı seçilidir. Dokununca `onChange(true)` gelir, çizgiyi ekran kaldırır.' },
+    { topic: 'Gizli ad', text: '`hideLabel` adı ekrandan kaldırır, ekran okuyucu yine okur. Tablo satırındaki kutu böyledir.' },
     { topic: 'Sonuç', text: '`message` satırın altına gelir. İkonu kutunun, cümlesi adın hizasındadır.' },
     { topic: 'Kapalıyken', text: 'Yazı okunur kalır. Web’de Tab kapalı kutuyu atlar, native’de ekran okuyucu onu kapalı diye okur.' },
     { topic: 'Boy', text: 'Verilmezse `md`. Kutu 24, 28 ya da 32 px olur.' },

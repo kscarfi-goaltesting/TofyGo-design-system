@@ -50,7 +50,7 @@ export default {
       { keys: 'Enter ya da Boşluk', does: 'Kareyi bir yer taşır. Odak aynı butonda kalır.' },
       { keys: 'Esc', does: 'Süren sürüklemeden vazgeçer, kare eski yerine döner.' },
     ],
-    says: ['Step 1. A river runs past a tall mountain, image', 'Move earlier: The rock stopped the water., button', 'Place 2 of 4: The rock stopped the water.'],
+    says: ['Step 1. A river runs past a tall mountain, image', 'Move earlier: The rock stopped the water, button', 'Place 2 of 4: The rock stopped the water.'],
     notes: ['Karenin yeri ekranda yazmaz, yalnızca okuyucuya söylenir.', 'Taşınan karenin yeni yeri duyurulur.'],
   },
   related: ['LearningImage', 'QuestionHeader', 'MatchPair', 'FeedbackBar'],

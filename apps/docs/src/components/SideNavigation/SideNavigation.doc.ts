@@ -18,8 +18,8 @@ export default {
     ],
   },
   rules: [
-    { id: 'one-menu', do: 'Yalnızca öğretmenin sayfaları.', dont: 'Çocuğun sayfaları da aynı menüde.', why: 'Öğretmen kendi işini, çocuğun gördüğü ekranla karıştırır. Her kitlenin menüsü ayrıdır.' },
-    { id: 'no-main-action', do: 'Menüde yalnızca sayfalar var.', dont: 'Yazdırma butonu menünün altında.', why: 'Menü her sayfada aynıdır. Yazdırma ise tek bir raporun işidir ve o raporun yanında durur.' },
+    { id: 'one-menu', audience: 'adult', do: 'Yalnızca öğretmenin sayfaları.', dont: 'Çocuğun sayfaları da aynı menüde.', why: 'Öğretmen kendi işini, çocuğun gördüğü ekranla karıştırır. Her kitlenin menüsü ayrıdır.' },
+    { id: 'no-main-action', audience: 'adult', do: 'Menüde yalnızca sayfalar var.', dont: 'Yazdırma butonu menünün altında.', why: 'Menü her sayfada aynıdır. Yazdırma ise tek bir raporun işidir ve o raporun yanında durur.' },
     { id: 'open-first', do: 'Menü açık başlar, isteyen daraltır.', dont: 'Yalnızca ikonlar var, genişletme butonu yok.', why: 'Yeni gelen öğretmen ikonların anlamını bilmez. Daralmayı bilen seçer.' },
   ],
   behavior: [

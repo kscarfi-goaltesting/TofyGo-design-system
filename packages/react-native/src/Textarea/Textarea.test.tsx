@@ -1,5 +1,5 @@
 import { AccessibilityInfo, Dimensions, StyleSheet } from 'react-native';
-import { userEvent } from '@testing-library/react-native';
+import { fireEvent, userEvent } from '@testing-library/react-native';
 import { render } from '../../test/render.tsx';
 import { Textarea } from './Textarea.tsx';
 
@@ -42,5 +42,14 @@ describe('Textarea', () => {
     await user.type(getByLabelText('Story'), 'x');
     expect(onChange).not.toHaveBeenCalled();
     expect(getByLabelText('Story').props['aria-disabled']).toBe(true);
+  });
+
+  it('alandan çıkınca yazılanla haber verir', async () => {
+    const onBlur = jest.fn();
+    const { getByLabelText } = await render(<Textarea label="Story" onBlur={onBlur} />);
+    await fireEvent.changeText(getByLabelText('Story'), 'name');
+    expect(onBlur).not.toHaveBeenCalled();
+    await fireEvent(getByLabelText('Story'), 'blur');
+    expect(onBlur.mock.calls).toEqual([['name']]);
   });
 });

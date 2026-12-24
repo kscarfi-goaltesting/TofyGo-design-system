@@ -18,7 +18,7 @@ export default {
     ],
   },
   rules: [
-    { id: 'one-action', do: 'Sağda yalnızca yazdırma var.', dont: 'Sağda iki ikon yan yana.', why: 'Yazısız iki ikon arasında duraksanır ve başlığa yer kalmaz. İkinci iş menüye girer.' },
+    { id: 'one-action', audience: 'adult', do: 'Sağda yalnızca yazdırma var.', dont: 'Sağda iki ikon yan yana.', why: 'Yazısız iki ikon arasında duraksanır ve başlığa yer kalmaz. İkinci iş menüye girer.' },
     { id: 'name-the-place', do: 'Başlık yerin adı.', dont: 'Başlık sayfayı anlatan bir cümle.', why: 'Baloo ile yazılan uzun cümle zor okunur. Anlatım gerekiyorsa açıklama satırı vardır.' },
     { id: 'main-button-below', do: 'Ana buton ekranın altında.', dont: 'Ana buton başlığın yanında.', why: 'Telefonu tek elle tutan çocuğun parmağı sağ üst köşeye yetişmez.' },
   ],

@@ -4,13 +4,16 @@ import { Surface } from '@tofygo/react';
 import { plainCode } from './tables.tsx';
 
 /** Sayfanın büyük renkli başı: tek ton, köşeden taşan dev pati, kalın başlık. */
+/** Uzun bileşen adı dar ekranda büyük harften önce bölünür: KeyboardAware / Form. */
+const breakable = (title: string) => title.split(/(?<=[a-z])(?=[A-Z])/).flatMap((part, index) => (index === 0 ? [part] : [<wbr key={part} />, part]));
+
 export function Hero({ tone, group, title, children, aside }: { tone: SurfaceTone; group?: string | undefined; title: string; children?: ReactNode; aside?: ReactNode }) {
   return (
     <Surface tone={tone} paw="bottom-right" padding="none" className="doc-hero">
       <header className="doc-hero__in">
         <div className="doc-hero__text">
           {group && <p className="doc-hero__group">{group}</p>}
-          <h1 className="doc-h1">{title}</h1>
+          <h1 className="doc-h1">{breakable(title)}</h1>
           <div className="doc-hero__lead">{children}</div>
         </div>
         {aside}
@@ -48,13 +51,8 @@ export function Contents() {
   useEffect(() => {
     const sections = [...(box.current?.closest('.doc-page')?.querySelectorAll<HTMLElement>('.doc-section') ?? [])];
     setItems(sections.map((section) => ({ id: section.id, title: section.querySelector('.doc-h2')?.textContent ?? '' })));
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const seen = entries.find((entry) => entry.isIntersecting);
-        if (seen) setCurrent(seen.target.id);
-      },
-      { rootMargin: '-10% 0px -75% 0px' },
-    );
+    // Okunan bölüm, başı ekranın üst çeyreğine girmiş son bölümdür; sayfa başında ilk bölüm.
+    const observer = new IntersectionObserver(() => setCurrent((sections.findLast((section) => section.getBoundingClientRect().top < window.innerHeight / 4) ?? sections[0])?.id ?? ''), { rootMargin: '0px 0px -75% 0px' });
     for (const section of sections) observer.observe(section);
     return () => observer.disconnect();
   }, []);

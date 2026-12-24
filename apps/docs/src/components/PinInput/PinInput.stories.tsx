@@ -7,6 +7,7 @@ const meta = {
   title: 'Bileşenler/Form/PinInput',
   component: PinInput,
   args: { label: 'Class code', description: 'Your teacher has it.' },
+  parameters: { center: true },
 } satisfies Meta<typeof PinInput>;
 export default meta;
 type Story = StoryObj<typeof meta>;

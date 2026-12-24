@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, KeyboardAwareForm, PageHeader, SafeAreaScreen, Surface, TextField } from '@tofygo/ui';
+import { ActionBar, Button, KeyboardAwareForm, PageHeader, SafeAreaScreen, TextField } from '@tofygo/ui';
 
 export default function Example() {
   const [name, setName] = useState('');
@@ -8,11 +8,11 @@ export default function Example() {
       <PageHeader title="New class" onBack={() => {}} />
       <KeyboardAwareForm
         footer={
-          <Surface padding="md">
+          <ActionBar>
             <Button fullWidth onPress={() => setName('')}>
               Create class
             </Button>
-          </Surface>
+          </ActionBar>
         }
       >
         <TextField label="Class name" value={name} onChange={setName} />

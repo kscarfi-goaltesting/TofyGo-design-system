@@ -8,6 +8,7 @@ const meta = {
   title: 'Bileşenler/Yolculuk/TaskStars',
   component: TaskStars,
   args: { value: 3, size: 'lg' },
+  parameters: { center: true },
 } satisfies Meta<typeof TaskStars>;
 export default meta;
 type Story = StoryObj<typeof meta>;

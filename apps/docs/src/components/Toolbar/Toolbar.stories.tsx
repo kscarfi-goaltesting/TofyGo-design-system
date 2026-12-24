@@ -29,7 +29,7 @@ const meta = {
   component: Toolbar,
   args: { label: 'Lesson actions', items: actions },
   render: (props) => <Live {...props} />,
-  parameters: { audience: 'adult' },
+  parameters: { center: true, audience: 'adult' },
 } satisfies Meta<typeof Toolbar>;
 export default meta;
 type Story = StoryObj<typeof meta>;

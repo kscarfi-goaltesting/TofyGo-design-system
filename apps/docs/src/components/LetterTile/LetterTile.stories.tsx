@@ -7,6 +7,7 @@ const meta = {
   title: 'Bileşenler/Oyun/LetterTile',
   component: LetterTile,
   args: { letter: 'b', onPress: () => {} },
+  parameters: { center: true },
 } satisfies Meta<typeof LetterTile>;
 export default meta;
 type Story = StoryObj<typeof meta>;

@@ -7,6 +7,7 @@ const meta = {
   title: 'Bileşenler/Form/NumberPad',
   component: NumberPad,
   args: { label: 'Your answer', defaultValue: '24' },
+  parameters: { center: true },
 } satisfies Meta<typeof NumberPad>;
 export default meta;
 type Story = StoryObj<typeof meta>;

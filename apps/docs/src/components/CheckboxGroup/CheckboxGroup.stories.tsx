@@ -20,6 +20,7 @@ const meta = {
   title: 'Bileşenler/Form/CheckboxGroup',
   component: CheckboxGroup,
   args: { label: 'What do you like?', options: likes, defaultValue: ['music'] },
+  parameters: { center: true },
 } satisfies Meta<typeof CheckboxGroup>;
 export default meta;
 type Story = StoryObj<typeof meta>;

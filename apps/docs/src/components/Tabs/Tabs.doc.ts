@@ -21,7 +21,7 @@ export default {
   rules: [
     { id: 'same-level', do: 'Üçü de pasaportun parçası.', dont: 'Pasaportun yanında ayarlar duruyor.', why: 'Sekme aynı şeyin başka bir yanını açar. Başka bir yere giden şey gezinme çubuğundadır.' },
     { id: 'short-names', do: 'Sekmeler tek kelime.', dont: 'Sekmeler cümle gibi.', why: 'Uzun ad satırı kaydırır, sağdaki sekme görünmez olur.' },
-    { id: 'no-hidden-work', do: 'Ana buton panelin altında, her sekmede yerinde.', dont: 'Kaydet butonu yalnızca son sekmede.', why: 'Görünmeyen sekmedeki iş yapılmadan kalır. Herkesi ilgilendiren iş sekmenin dışındadır.' },
+    { id: 'no-hidden-work', audience: 'adult', do: 'Ana buton panelin altında, her sekmede yerinde.', dont: 'Kaydet butonu yalnızca son sekmede.', why: 'Görünmeyen sekmedeki iş yapılmadan kalır. Herkesi ilgilendiren iş sekmenin dışındadır.' },
   ],
   behavior: [
     { topic: 'Dar kap', text: 'Sığmayan sekme gizlenmez, satır parmakla kayar. Seçilen sekme ortaya gelir.' },

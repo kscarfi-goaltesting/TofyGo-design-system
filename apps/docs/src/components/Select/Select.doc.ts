@@ -19,7 +19,7 @@ export default {
   },
   rules: [
     { id: 'show-few', do: 'İki seçenek göz önünde duruyor.', dont: 'İki seçenek listenin arkasında.', why: 'Liste bir dokunuş daha ister ve seçenekleri saklar. Az seçenek açıkta daha çabuk seçilir.' },
-    { id: 'order', do: 'Sınıflar bilinen sırada.', dont: 'Sınıflar eklendikleri sırada.', why: 'Kişi listeyi okumaz, aradığının yerine bakar. Sıra bilinmiyorsa her satırı okumak zorunda kalır.' },
+    { id: 'order', audience: 'adult', do: 'Sınıflar bilinen sırada.', dont: 'Sınıflar eklendikleri sırada.', why: 'Kişi listeyi okumaz, aradığının yerine bakar. Sıra bilinmiyorsa her satırı okumak zorunda kalır.' },
     { id: 'say-next', do: 'Yer tutucu ve mesaj ne yapılacağını söylüyor.', dont: 'Yer tutucu etiketi yineliyor, mesaj yalnızca eksiği söylüyor.', why: 'Boş alan bir hata değil, sıradaki adımdır. Cümle o adımı söylemeli.' },
     { id: 'not-for-answers', do: 'Şıklar soruyla birlikte görünüyor.', dont: 'Şıklar açılan listede.', why: 'Çocuk şıkları karşılaştırarak düşünür. Liste kapanınca hepsi gözden kaybolur.' },
   ],

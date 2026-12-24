@@ -19,8 +19,8 @@ export default {
     ],
   },
   rules: [
-    { id: 'short', do: 'Haber bir cümle.', dont: 'Haber bir paragraf.', why: 'Haber altı saniye durur. Uzun yazı okunmadan gider.' },
-    { id: 'not-an-error', do: 'Sorun kendi alanında yazıyor.', dont: 'Sorun haberle söyleniyor.', why: 'Haber gidince ne yapılacağı da gider. Sorun çözülene kadar yerinde durmalı.' },
+    { id: 'short', audience: 'adult', do: 'Haber bir cümle.', dont: 'Haber bir paragraf.', why: 'Haber altı saniye durur. Uzun yazı okunmadan gider.' },
+    { id: 'not-an-error', audience: 'adult', do: 'Sorun kendi alanında yazıyor.', dont: 'Sorun haberle söyleniyor.', why: 'Haber gidince ne yapılacağı da gider. Sorun çözülene kadar yerinde durmalı.' },
     { id: 'not-for-answers', do: 'Cevabın sonucu alttaki çubukta.', dont: 'Cevabın sonucu yukarıdaki haberde.', why: 'Çocuk cevap verirken aşağıya bakar. Sonuç, basılan yerin yanında olur.' },
   ],
   behavior: [

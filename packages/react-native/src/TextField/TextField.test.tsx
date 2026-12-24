@@ -1,4 +1,4 @@
-import { userEvent } from '@testing-library/react-native';
+import { fireEvent, userEvent } from '@testing-library/react-native';
 import { render } from '../../test/render.tsx';
 import { TextField } from './TextField.tsx';
 
@@ -28,5 +28,14 @@ describe('TextField', () => {
   it('doğru klavyeyi açar, çocukta eski yanıt önermez', async () => {
     const { getByLabelText } = await render(<TextField label="Email" kind="email" />);
     expect(getByLabelText('Email').props).toMatchObject({ inputMode: 'email', autoCapitalize: 'none', autoComplete: 'off' });
+  });
+
+  it('alandan çıkınca yazılanla haber verir', async () => {
+    const onBlur = jest.fn();
+    const { getByLabelText } = await render(<TextField label="Email" onBlur={onBlur} />);
+    await fireEvent.changeText(getByLabelText('Email'), 'name');
+    expect(onBlur).not.toHaveBeenCalled();
+    await fireEvent(getByLabelText('Email'), 'blur');
+    expect(onBlur.mock.calls).toEqual([['name']]);
   });
 });

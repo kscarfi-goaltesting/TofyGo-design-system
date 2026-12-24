@@ -19,7 +19,7 @@ export interface PasswordFieldProps extends CorePasswordFieldProps, Omit<NativeP
   ref?: React.Ref<TextInputInstance> | undefined;
 }
 
-export function PasswordField({ value, defaultValue = '', onChange, onSubmit, purpose = 'current', rules, size = 'md', disabled: off, readOnly, testID, style, ref, ...field }: PasswordFieldProps) {
+export function PasswordField({ value, defaultValue = '', onChange, onBlur, onSubmit, purpose = 'current', rules, size = 'md', disabled: off, readOnly, testID, style, ref, ...field }: PasswordFieldProps) {
   const messages = useMessages(PasswordFieldTexts);
   const t = useTokens();
   const token = t.passwordField;
@@ -44,6 +44,10 @@ export function PasswordField({ value, defaultValue = '', onChange, onSubmit, pu
             autoCorrect={false}
             value={text}
             onChangeText={setText}
+            onBlur={() => {
+              input.props.onBlur();
+              onBlur?.(text);
+            }}
             onSubmitEditing={() => onSubmit?.(text)}
             enterKeyHint={onSubmit && 'done'}
             style={[bareInput, { fontFamily, fontSize, color: input.color }]}

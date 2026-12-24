@@ -13,7 +13,7 @@ export interface TextareaProps extends CoreTextareaProps, Omit<NativeProps, 'ref
   ref?: React.Ref<TextInputInstance> | undefined;
 }
 
-export function Textarea({ value, defaultValue = '', onChange, placeholder, minRows = 3, maxRows = 8, maxLength, lang, size = 'md', disabled: off, readOnly, testID, style, ref, ...field }: TextareaProps) {
+export function Textarea({ value, defaultValue = '', onChange, onBlur, placeholder, minRows = 3, maxRows = 8, maxLength, lang, size = 'md', disabled: off, readOnly, testID, style, ref, ...field }: TextareaProps) {
   const disabled = useDisabled(off);
   const messages = useMessages(TextFieldTexts);
   const { audience } = useTofy();
@@ -37,6 +37,10 @@ export function Textarea({ value, defaultValue = '', onChange, placeholder, minR
           multiline
           value={text}
           onChangeText={setText}
+          onBlur={() => {
+            input.props.onBlur();
+            onBlur?.(text);
+          }}
           placeholder={placeholder}
           // Çocuk ekranında klavye eski yanıtları önermesin.
           autoComplete={audience === 'child' ? 'off' : undefined}

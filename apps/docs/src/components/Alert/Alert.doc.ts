@@ -24,7 +24,7 @@ export default {
     { id: 'next-step', do: 'Ne olduğu ve ne yapılabileceği yazıyor.', dont: 'Yalnızca sorun yazıyor.', why: 'Yolu yazılmayan sorun çocuğu durdurur. Çocuk uygulamanın bozulduğunu sanır ve çıkar.' },
     { id: 'quiet-action', do: 'İçindeki eylem sessiz buton.', dont: 'İçindeki eylem dolu mor buton.', why: 'Ekranın ana butonu zaten altta duruyor. İkinci mor buton, asıl işi bölen bir seçim yaratır.' },
     { id: 'one-box', do: 'Aynı konudaki bilgiler tek kutuda.', dont: 'Her cümle kendi kutusunda.', why: 'Üst üste duran kutular birbirini bastırır. Göz hepsini birden atlar, önemli olan da okunmaz.' },
-    { id: 'critical-rare', do: '`critical` yalnızca geri dönüşü olmayan işte.', dont: 'Sıradan bir uyarı da `critical`.', why: 'Koyu yastık sık görülürse ağırlığı kalmaz. Gerçekten önemli olan gün kimse durup okumaz.' },
+    { id: 'critical-rare', audience: 'adult', do: '`critical` yalnızca geri dönüşü olmayan işte.', dont: 'Sıradan bir uyarı da `critical`.', why: 'Koyu yastık sık görülürse ağırlığı kalmaz. Gerçekten önemli olan gün kimse durup okumaz.' },
   ],
   behavior: [
     { topic: 'Dar kap', text: 'Eylem yazının altına iner ve yazıyla aynı hizada başlar.' },

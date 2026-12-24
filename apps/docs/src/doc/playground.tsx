@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { SegmentedControl, Select, Switch, TextField } from '@tofygo/react';
 import { CopyButton } from './code.tsx';
-import type { PropApi, TypeApi } from './data.ts';
+import { defaultOf, type PropApi, type TypeApi } from './data.ts';
+import { useDocGlobals } from './scope.tsx';
 import { Stage, type StageProps } from './stage.tsx';
 
 type Args = Record<string, unknown>;
@@ -17,9 +18,11 @@ function editable(props: PropApi[], args: Args): PropApi[] {
 }
 
 /** Seçilenlerden kopyalanacak JSX. Varsayılan değerler yazılmaz. */
-function toJsx(name: string, props: PropApi[], args: Args): string {
+function toJsx(name: string, props: PropApi[], args: Args, audience: 'child' | 'adult'): string {
   const lines: string[] = [];
-  for (const { name: key, default: fallback } of props) {
+  for (const prop of props) {
+    const key = prop.name;
+    const fallback = defaultOf(prop, audience);
     const value = args[key];
     if (value === undefined || value === false || key === 'children' || (fallback !== undefined && unquote(fallback) === String(value))) continue;
     if (value === true) lines.push(key);
@@ -42,14 +45,17 @@ export function Playground({ part, ...stage }: Omit<StageProps, 'args' | 'childr
   const args = { ...story.args, ...changes };
   const props = story.fixed ? [] : editable(part.props, story.args);
   const set = (key: string, value: unknown) => setChanges((current) => ({ ...current, [key]: value }));
-  const code = toJsx(part.name, part.props, args);
+  const globals = useDocGlobals();
+  const audience = story.audience ?? stage.audience ?? globals.audience;
+  const code = toJsx(part.name, part.props, args, audience);
   return (
     <Stage {...stage} args={changes}>
       {props.length > 0 && (
         <div className="doc-play">
           <div className="doc-play__props">
             {props.map((prop) => {
-              const value = args[prop.name] ?? (prop.default && unquote(prop.default));
+              const fallback = defaultOf(prop, audience);
+              const value = args[prop.name] ?? (fallback && unquote(fallback));
               if (prop.type === 'boolean') return <Switch key={prop.name} label={prop.name} size="sm" checked={value === true || value === 'true'} onChange={(next) => set(prop.name, next)} />;
               if (!prop.values) return <TextField key={prop.name} label={prop.name} size="sm" value={String(value ?? '')} onChange={(next) => set(prop.name, next)} />;
               const options = prop.values.map((option) => ({ value: unquote(option), label: unquote(option) }));
@@ -57,7 +63,7 @@ export function Playground({ part, ...stage }: Omit<StageProps, 'args' | 'childr
               return options.length > 5 ? (
                 <Select key={prop.name} label={prop.name} size="sm" options={options} value={value === undefined ? null : String(value)} onChange={pick} />
               ) : (
-                <SegmentedControl key={prop.name} label={prop.name} size="sm" options={options} value={value === undefined ? undefined : String(value)} onChange={pick} />
+                <SegmentedControl key={prop.name} label={prop.name} size="sm" options={options} value={value === undefined ? '' : String(value)} onChange={pick} />
               );
             })}
           </div>

@@ -20,7 +20,7 @@ export default {
   rules: [
     { id: 'say-what', do: 'Etiket neyin arandığını söylüyor.', dont: 'Etiket yalnızca "ara" diyor.', why: 'Ekran okuyucu alanı çevresinden ayrı okur. "Search" tek başına neyin arandığını anlatmaz.' },
     { id: 'next-step', do: 'Sonuç yokken ne yapılacağı yazıyor.', dont: 'Yalnızca sonuç olmadığı yazıyor.', why: 'Boş liste çıkmaz sokaktır. Bir sonraki adım kişiyi aramaya döndürür.' },
-    { id: 'search-to-find', do: 'Bilgi TextField ile alınıyor.', dont: 'Bilgi arama alanıyla alınıyor.', why: 'Büyüteç "burada bul" der. Kişi yazınca sonuç bekler, kaydedildiğini anlamaz.' },
+    { id: 'search-to-find', audience: 'adult', do: 'Bilgi TextField ile alınıyor.', dont: 'Bilgi arama alanıyla alınıyor.', why: 'Büyüteç "burada bul" der. Kişi yazınca sonuç bekler, kaydedildiğini anlamaz.' },
     { id: 'calm-loading', do: 'Bekleme alanın içinde, küçük bir patiyle.', dont: 'Her harfte bütün liste yerine büyük pati geliyor.', why: 'Kısa aramada ekran göz kırpar. Eski sonuçlar yenisi gelene kadar yerinde kalmalı.' },
   ],
   behavior: [

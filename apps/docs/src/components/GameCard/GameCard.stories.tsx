@@ -7,6 +7,7 @@ const meta = {
   title: 'Bileşenler/Oyun/GameCard',
   component: GameCard,
   args: { title: 'Flashcards', description: 'Turn a card. Say the word.', icon: FlashcardsIcon, onPress: () => {} },
+  parameters: { center: true },
 } satisfies Meta<typeof GameCard>;
 export default meta;
 type Story = StoryObj<typeof meta>;

@@ -16,7 +16,7 @@ export interface SafeAreaScreenProps extends CommonProps {
   tone?: SurfaceTone | undefined;
   /** Köşeden taşan dev pati izi. Ekranda bir tane bulunur. */
   paw?: SurfacePaw | undefined;
-  /** İçerik uzunsa kayar. Web'de sayfa zaten kayar, orada etkisi yoktur. */
+  /** Yalnızca native'de etkilidir: içerik uzunsa kayar. Web'de sayfa zaten kayar. */
   scroll?: boolean | undefined;
   /** Altta sabit duran parça, çoğunlukla ActionBar. */
   footer?: ReactNode | undefined;

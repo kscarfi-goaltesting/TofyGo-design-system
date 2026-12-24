@@ -7,7 +7,7 @@ export default {
     dont: <Slider label="Daily goal" min={5} max={30} step={5} defaultValue={10} />,
   },
   'not-exact': {
-    do: <NumberInput label="Age" min={8} max={99} defaultValue={9} />,
+    do: <NumberInput label="Class size" min={1} max={40} defaultValue={24} />,
     dont: <Slider label="Year" min={1920} max={2018} defaultValue={2015} formatValue={String} />,
   },
   'direction': {

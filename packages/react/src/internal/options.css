@@ -103,3 +103,7 @@
   color: var(--tg-option-text-soft);
   font: var(--tg-option-description);
 }
+
+.tg-option:where([data-disabled]) .tg-option__description {
+  color: inherit;
+}

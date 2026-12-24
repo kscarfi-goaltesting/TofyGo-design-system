@@ -11,6 +11,7 @@ export interface PropApi {
   /** Seçenekler sayılıysa hepsi. */
   values?: string[];
   required?: true;
+  /** Kod olarak: `'md'`. Kitleye göre değişiyorsa `child 'lg', adult 'md'`. */
   default?: string;
   text: string;
   /** Yalnızca yetişkin ekranında. */
@@ -42,6 +43,8 @@ const clean = (text: string) =>
 
 const comment = (symbol: ts.Symbol, checker: ts.TypeChecker) => ts.displayPartsToString(symbol.getDocumentationComment(checker)).replace(/\s*\n\s*/g, ' ').trim();
 const hasTag = (symbol: ts.Symbol, tag: string) => symbol.getJsDocTags().some(({ name }) => name === tag);
+/** `@default` etiketi: varsayılanı kitle ya da içteki parça belirliyorsa imzadan okunamaz, tipte yazılır. */
+const written = (symbol: ts.Symbol) => ts.displayPartsToString(symbol.getJsDocTags().find(({ name }) => name === 'default')?.text).trim();
 
 function readCore(): Map<string, { source: ts.SourceFile; checker: ts.TypeChecker }> {
   const { config } = ts.readConfigFile(`${root}tsconfig.base.json`, (path) => readFileSync(path, 'utf8')) as { config: { compilerOptions: object } };
@@ -175,6 +178,7 @@ function propsOf(type: ts.Type, checker: ts.TypeChecker): PropApi[] {
     name: symbol.name,
     ...typeOf(symbol, checker),
     ...(symbol.flags & ts.SymbolFlags.Optional ? {} : { required: true as const }),
+    ...(written(symbol) ? { default: written(symbol) } : {}),
     text: comment(symbol, checker),
     ...(hasTag(symbol, 'adult') ? { adult: true as const } : {}),
   }));
@@ -271,11 +275,21 @@ export function parity(names = components.map((c) => c.name)): string[] {
   return problems;
 }
 
+/** Açıklaması ya da boyunun varsayılanı yazılmamış prop'lar. Belgedeki tablo ve düzenleyicideki ipucu buradan gelir. */
+export function undescribed(names = components.map((c) => c.name)): string[] {
+  const missing = (prop: PropApi) => [!prop.text?.trim() && 'açıklaması yok', prop.name === 'size' && !prop.required && !prop.default && 'verilmezse hangi boy çizilir, yazmıyor (@default)'].filter(Boolean);
+  return Object.values(readApi(names)).flatMap(({ name, parts }) => parts.flatMap((part) => part.props.flatMap((prop) => missing(prop).map((what) => `${part.name === name ? name : `${name} › ${part.name}`}.${prop.name}: ${what}`))));
+}
+
 if (import.meta.main) {
   const names = process.argv.slice(2).filter((arg) => !arg.startsWith('--'));
   if (process.argv.includes('--parity')) {
     const problems = parity(names.length ? names : undefined);
     console.log(problems.length ? problems.join('\n') : 'İki kütüphane aynı prop ve varsayılanları kullanıyor.');
+    process.exitCode = problems.length ? 1 : 0;
+  } else if (process.argv.includes('--described')) {
+    const problems = undescribed(names.length ? names : undefined);
+    console.log(problems.length ? problems.join('\n') : 'Her prop açıklanmış.');
     process.exitCode = problems.length ? 1 : 0;
   } else console.log(JSON.stringify(readApi(names.length ? names : undefined), null, 2));
 }

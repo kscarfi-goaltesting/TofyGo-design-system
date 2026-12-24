@@ -9,6 +9,7 @@ const meta = {
   title: 'Bileşenler/Yolculuk/Stamp',
   component: Stamp,
   args: { city: 'istanbul', size: 'lg' },
+  parameters: { center: true },
 } satisfies Meta<typeof Stamp>;
 export default meta;
 type Story = StoryObj<typeof meta>;

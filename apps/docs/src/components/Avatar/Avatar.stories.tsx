@@ -9,6 +9,7 @@ const meta = {
   title: 'Bileşenler/Yazı ve düzen/Avatar',
   component: Avatar,
   args: { name: 'Deniz' },
+  parameters: { center: true },
 } satisfies Meta<typeof Avatar>;
 export default meta;
 type Story = StoryObj<typeof meta>;

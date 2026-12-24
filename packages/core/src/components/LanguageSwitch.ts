@@ -13,6 +13,9 @@ export interface LanguageSwitchProps extends CommonProps {
   value: string;
   /** Dil değişince koduyla çalışır. */
   onChange: (code: string) => void;
-  /** Boy. Aynı ad bütün bileşenlerde aynı basamaktır. */
+  /**
+   * Boy. Aynı ad bütün bileşenlerde aynı basamaktır.
+   * @default 'md'
+   */
   size?: SwitcherSize | undefined;
 }

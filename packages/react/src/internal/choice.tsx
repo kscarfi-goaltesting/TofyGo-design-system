@@ -38,6 +38,7 @@ export function ChoiceBox({ kind = 'checkbox', checked, indeterminate = false, s
 export interface ChoiceProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'size' | 'onChange'> {
   type: 'checkbox' | 'radio';
   label: string;
+  hideLabel?: boolean | undefined;
   description?: string | undefined;
   icon?: IconData | undefined;
   size?: ChoiceSize | undefined;
@@ -55,7 +56,7 @@ export interface ChoiceProps extends Omit<InputHTMLAttributes<HTMLInputElement>,
  * Seçilen satır: çizim, ad ve açıklama. Gerçek giriş satırın bütün üstünü kaplar ve görünmez;
  * dokunma, klavye, form ve ekran okuyucu onunla çalışır.
  */
-export function Choice({ type, label, description, icon, size = 'md', status, checked, onChange, sound = 'select', control, controlAt = 'start', readOnly, id, className, 'aria-describedby': describedBy, ...input }: ChoiceProps) {
+export function Choice({ type, label, hideLabel, description, icon, size = 'md', status, checked, onChange, sound = 'select', control, controlAt = 'start', readOnly, id, className, 'aria-describedby': describedBy, ...input }: ChoiceProps) {
   const effects = useEffects();
   const auto = useId();
   const own = id ?? auto;
@@ -87,7 +88,7 @@ export function Choice({ type, label, description, icon, size = 'md', status, ch
         aria-readonly={(readOnly && type === 'checkbox') || undefined}
       />
       {controlAt === 'start' && side}
-      <span className="tg-choice__text">
+      <span className={cx('tg-choice__text', hideLabel && 'tg-hidden')}>
         <span id={labelId} className="tg-choice__label">
           {label}
         </span>

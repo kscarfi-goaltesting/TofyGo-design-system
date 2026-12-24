@@ -16,6 +16,7 @@ const meta = {
     title: 'Suitcase',
     children: <Text>You put your clothes in it.</Text>,
   },
+  parameters: { center: true },
 } satisfies Meta<typeof Popover>;
 export default meta;
 type Story = StoryObj<typeof meta>;

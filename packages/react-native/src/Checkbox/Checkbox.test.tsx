@@ -77,3 +77,9 @@ describe('Checkbox', () => {
     expect(getAllByRole('checkbox').map((row) => StyleSheet.flatten(row.props.style).minHeight)).toEqual([48, 48, 56]);
   });
 });
+
+it('gizli ad çizilmez ama okunur', async () => {
+  const { getByRole, queryByText } = await render(<Checkbox label="Select Deniz" hideLabel />);
+  expect(getByRole('checkbox', { name: 'Select Deniz' })).toBeTruthy();
+  expect(queryByText('Select Deniz')).toBeNull();
+});

@@ -1,5 +1,6 @@
 import { iconMeta } from '@tofygo/icons/meta';
 import manifest from '@tofygo/motion/manifest.json';
+import { repository, version } from '../../../../docs/yayin.json';
 import { ArrowRightIcon } from '@tofygo/icons';
 import { Icon, Surface, TofyStage } from '@tofygo/react';
 import { kebab, rows, useTokenMeta } from '../doc/data.ts';
@@ -8,6 +9,13 @@ import { DocLink, Hero, Page, Section } from '../doc/layout.tsx';
 import { Snippet } from '../doc/motion.tsx';
 import { groupTones } from '../doc/page.tsx';
 import { FirstScreen } from '../doc/first-screen.tsx';
+
+const from = (...names: string[]) => names.map((name) => `${repository}/releases/download/v${version}/tofygo-${name}-${version}.tgz`).join(' \\\n  ');
+/** Paketler bir kayıt deposunda değil, GitHub sürüm sayfasında durur. `scripts/install-test.ts` bu yolu dener. */
+const install = {
+  web: `npm install ${from('react', 'icons', 'art')}`,
+  native: `npm install ${from('react-native', 'icons', 'art', 'motion')}\nnpx expo install expo-font lottie-react-native react-native-gesture-handler \\\n  react-native-keyboard-controller react-native-reanimated react-native-safe-area-context \\\n  react-native-svg react-native-worklets`,
+};
 
 const paths = [
   {
@@ -95,10 +103,11 @@ export function StartPage() {
         <ol className="doc-steplist">
           <li>
             <h3 className="doc-h3">Kurun</h3>
-            <div className="doc-pair">
-              <Snippet title="React" text={'pnpm add @tofygo/react @tofygo/icons'} />
-              <Snippet title="React Native" text={'pnpm add @tofygo/react-native @tofygo/icons'} />
+            <div className="doc-stacked">
+              <Snippet title="React" text={install.web} />
+              <Snippet title="React Native" text={install.native} />
             </div>
+            <p>Paketler GitHub’dan iner, hesap gerekmez. pnpm kullanıyorsanız <code>pnpm-workspace.yaml</code> dosyasına <code>blockExoticSubdeps: false</code> ekleyin.</p>
           </li>
           <li>
             <h3 className="doc-h3">Sağlayıcıyı bir kez koyun</h3>

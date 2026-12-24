@@ -18,7 +18,7 @@ export interface AccordionProps extends CommonProps {
   defaultValue?: readonly string[] | undefined;
   /** Açık bölümler değişince kimlikleriyle çalışır. */
   onChange?: ((ids: string[]) => void) | undefined;
-  /** Bölüm adlarının başlık düzeyi. */
+  /** Yalnızca web'de etkilidir: bölüm adlarının başlık düzeyi. Telefonda başlığın düzeyi yoktur. */
   level?: HeadingLevel | undefined;
   /** Boy. Aynı ad bütün bileşenlerde aynı basamaktır. */
   size?: AccordionSize | undefined;

@@ -1,6 +1,6 @@
-import { userEvent, waitFor } from '@testing-library/react-native';
+import { fireEvent, userEvent, waitFor } from '@testing-library/react-native';
 import { controlSizes } from '@tofygo/core';
-import { StyleSheet } from 'react-native';
+import { ScrollView, StyleSheet } from 'react-native';
 import { render } from '../../test/render.tsx';
 import { Select } from './Select.tsx';
 
@@ -41,6 +41,17 @@ describe('Select', () => {
     const { getByRole } = await render(<Select label="City" options={options} description="For the map" status="not-yet" message="Pick a city to go on." />);
     expect(getByRole('combobox')).toHaveAccessibilityValue({ text: 'Pick one' });
     expect(getByRole('combobox').props.accessibilityHint).toBe('For the map Pick a city to go on.');
+  });
+
+  it('uzun liste seçili satırdan açılır, panel kısalınca yerini korur', async () => {
+    const many = Array.from({ length: 40 }, (_, index) => ({ value: `${index}`, label: `City ${index}` }));
+    const scrollTo = jest.spyOn(ScrollView.prototype as unknown as { scrollTo: (to: object) => void }, 'scrollTo');
+    const { getByRole, container } = await render(<Select label="City" options={many} defaultValue="30" />);
+    await user.press(getByRole('combobox'));
+    const row = await waitFor(() => getByRole('button', { name: 'City 30', ...hidden }));
+    await fireEvent(row.parent!, 'layout', { nativeEvent: { layout: { x: 0, y: 1440, width: 300, height: 48 } } });
+    await fireEvent(container.queryAll((node) => node.type === 'RCTScrollView')[0]!, 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 300, height: 600 } } });
+    expect(scrollTo).toHaveBeenLastCalledWith({ y: 1392, animated: false });
   });
 
   it('kapalı seçenek seçilmez', async () => {

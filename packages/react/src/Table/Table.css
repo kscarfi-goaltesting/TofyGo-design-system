@@ -111,16 +111,6 @@
   inline-size: var(--tg-table-select);
 }
 
-/* Kutunun adı satırdan bellidir: yalnızca okunur, yer kaplamaz. */
-.tg-table__select .tg-choice__text {
-  position: absolute;
-  inline-size: 1px;
-  block-size: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
 .tg-table__sort {
   --_pressed: var(--tg-table-pressed);
   --_radius: var(--tg-table-sort-radius);

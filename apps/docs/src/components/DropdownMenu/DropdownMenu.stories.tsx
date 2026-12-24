@@ -34,7 +34,7 @@ const meta = {
   title: 'Bileşenler/Açılır katman/DropdownMenu',
   component: DropdownMenu,
   args: { trigger: report, label: 'Report actions', items },
-  parameters: { audience: 'adult' },
+  parameters: { center: true, audience: 'adult' },
 } satisfies Meta<typeof DropdownMenu>;
 export default meta;
 type Story = StoryObj<typeof meta>;

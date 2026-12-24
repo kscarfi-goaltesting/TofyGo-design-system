@@ -7,6 +7,7 @@ const meta = {
   title: 'Bileşenler/Soru/HintButton',
   component: HintButton,
   args: { hint: 'Look at the sky in the picture.' },
+  parameters: { center: true },
 } satisfies Meta<typeof HintButton>;
 export default meta;
 type Story = StoryObj<typeof meta>;

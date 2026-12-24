@@ -10,7 +10,7 @@
  *   <AnchoredLayer anchor={{ ref: button, isOpen, onOpenChange }} title={label} width={t.popover.width.sm}>…</AnchoredLayer>
  */
 import { createContext, use, useCallback, useEffect, useEffectEvent, useMemo, useRef, useState, type ReactNode, type Ref, type RefObject } from 'react';
-import { KeyboardAvoidingView, Modal, Platform, ScrollView, StyleSheet, useWindowDimensions, View, type HostInstance, type StyleProp, type ViewProps, type ViewStyle } from 'react-native';
+import { KeyboardAvoidingView, Modal, Platform, ScrollView, StyleSheet, useWindowDimensions, View, type HostInstance, type ScrollViewInstance, type StyleProp, type ViewProps, type ViewStyle } from 'react-native';
 import { GestureDetector, GestureHandlerRootView, usePanGesture } from 'react-native-gesture-handler';
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming, type AnimatedProps } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
@@ -63,6 +63,8 @@ export interface AnchoredLayerProps extends LayerProps {
   stay?: boolean | undefined;
   /** İçerik bir satır listesiyse kap dar boşluk bırakır: satırların kendi iç boşluğu vardır. */
   list?: boolean | undefined;
+  /** Seçili satırın yeri: uzun liste oradan açılır. */
+  startAt?: number | undefined;
   /** Yol almadan, yalnızca belirerek gelsin: Tooltip. */
   still?: boolean | undefined;
   /** Panelin iç boşluğu. */
@@ -70,7 +72,7 @@ export interface AnchoredLayerProps extends LayerProps {
 }
 
 /** Bir öğeye bağlı panel. Yeri, açılınca ölçülen öğeden bulunur. */
-export function AnchoredLayer({ anchor, title, width, placement = 'bottom', align = 'center', header = false, stay = false, list = false, still = false, padding, testID, style, ref, children }: AnchoredLayerProps) {
+export function AnchoredLayer({ anchor, title, width, placement = 'bottom', align = 'center', header = false, stay = false, list = false, startAt, still = false, padding, testID, style, ref, children }: AnchoredLayerProps) {
   const t = useTokens();
   const narrow = useNarrowWindow() && !stay;
   const preview = use(PreviewContext);
@@ -78,7 +80,7 @@ export function AnchoredLayer({ anchor, title, width, placement = 'bottom', alig
   if (preview)
     return anchor.isOpen ? (
       <Panel form="anchored" testID={testID} ref={ref} style={[{ width, maxWidth: '100%' }, animate([motions(t).bottom.in, t.motion.open], [fade, t.motion.fade]), style]}>
-        <Frame title={header ? title : undefined} padding={padding} list={list} onClose={close}>
+        <Frame title={header ? title : undefined} padding={padding} list={list} startAt={startAt} onClose={close}>
           {children}
         </Frame>
       </Panel>
@@ -86,7 +88,7 @@ export function AnchoredLayer({ anchor, title, width, placement = 'bottom', alig
   if (narrow)
     return (
       <Shell open={anchor.isOpen} onClose={close} label={title} scrim onGone={() => moveFocus(anchor.ref.current)}>
-        <BottomPanel testID={testID} ref={ref} style={style} title={title} list={list} onClose={close} drag>
+        <BottomPanel testID={testID} ref={ref} style={style} title={title} list={list} startAt={startAt} onClose={close} drag>
           {children}
         </BottomPanel>
       </Shell>
@@ -94,7 +96,7 @@ export function AnchoredLayer({ anchor, title, width, placement = 'bottom', alig
   return (
     <Shell open={anchor.isOpen} onClose={close} label={title} onGone={() => moveFocus(anchor.ref.current)}>
       <PlacedPanel anchor={anchor.ref} placement={placement} align={align} still={still} width={width} testID={testID} ref={ref} style={style}>
-        <Frame title={header ? title : undefined} padding={padding} list={list} onClose={close}>
+        <Frame title={header ? title : undefined} padding={padding} list={list} startAt={startAt} onClose={close}>
           {children}
         </Frame>
       </PlacedPanel>
@@ -428,6 +430,7 @@ interface FrameProps {
   onClose: () => void;
   padding?: number | undefined;
   list?: boolean | undefined;
+  startAt?: number | undefined;
   /** Başlık satırını tutunca paneli sürükleyen hareket. */
   gesture?: ReturnType<typeof usePanGesture> | undefined;
   /** Yalnızca tutamağın çizimi: belge görünümünde sürükleme yoktur. */
@@ -436,7 +439,7 @@ interface FrameProps {
 }
 
 /** Panelin içi: başlık satırı, kayan içerik, altta sabit butonlar. */
-function Frame({ title, description, actions, onClose, padding, list, gesture, drag = gesture !== undefined, children }: FrameProps) {
+function Frame({ title, description, actions, onClose, padding, list, startAt, gesture, drag = gesture !== undefined, children }: FrameProps) {
   const t = useTokens();
   const messages = useMessages(commonTexts);
   const setFirst = use(FocusContext);
@@ -459,11 +462,18 @@ function Frame({ title, description, actions, onClose, padding, list, gesture, d
   );
   const scrolls = length > room + 1;
   const roomy = useAtLeast('sm');
+  const view = useRef<ScrollViewInstance>(null);
+  // Panel yerini bulunca kısalır, o yüzden boyu değişince yeniden kaydırılır. Üstte bir satır kalır: öncesi olduğu anlaşılsın.
+  const top = startAt === undefined ? 0 : Math.max(0, startAt - t.size.touch);
+  useEffect(() => {
+    if (top > 0 && room > 0) view.current?.scrollTo({ y: top, animated: false });
+  }, [top, room]);
   return (
     <>
       {gesture && head ? <GestureDetector gesture={gesture}>{head}</GestureDetector> : head}
       {(description || children) && (
         <ScrollView
+          ref={view}
           bounces={false}
           keyboardShouldPersistTaps="handled"
           // Kayan içerik klavyeyle de kayar. Sığan içerikte boş bir durak olmaz.

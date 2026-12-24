@@ -17,9 +17,9 @@ export default {
     ],
   },
   rules: [
-    { id: 'short-legend', do: 'Başlık iki kelime, alanlar kendi adını taşıyor.', dont: 'Her alan grubun adını yineliyor.', why: 'Ekran okuyucu başlığı her alanla birlikte okur. Tekrar edilen ad cümleyi uzatır.' },
-    { id: 'one-topic', do: 'Bir grupta tek konu var.', dont: 'Çocuğun adı ile ödeme aynı grupta.', why: 'Başlık içindekileri anlatamıyorsa kişi aradığı alanı bulamaz.' },
-    { id: 'say-why-closed', do: 'Kapalı grup nedenini yazıyor.', dont: 'Alanlar soluk, nedeni yok.', why: 'Kişi neyi yanlış yaptığını arar. Bir cümle bu soruyu kapatır.' },
+    { id: 'short-legend', audience: 'adult', do: 'Başlık iki kelime, alanlar kendi adını taşıyor.', dont: 'Her alan grubun adını yineliyor.', why: 'Ekran okuyucu başlığı her alanla birlikte okur. Tekrar edilen ad cümleyi uzatır.' },
+    { id: 'one-topic', audience: 'adult', do: 'Bir grupta tek konu var.', dont: 'Çocuğun adı ile ödeme aynı grupta.', why: 'Başlık içindekileri anlatamıyorsa kişi aradığı alanı bulamaz.' },
+    { id: 'say-why-closed', audience: 'adult', do: 'Kapalı grup nedenini yazıyor.', dont: 'Alanlar soluk, nedeni yok.', why: 'Kişi neyi yanlış yaptığını arar. Bir cümle bu soruyu kapatır.' },
   ],
   behavior: [
     { topic: 'Kapatma', text: '`disabled` içindeki alanları, butonları ve iç içe grupları birlikte kapatır.' },

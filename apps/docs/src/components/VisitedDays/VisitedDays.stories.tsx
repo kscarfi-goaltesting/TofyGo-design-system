@@ -10,6 +10,7 @@ const meta = {
   title: 'Bileşenler/Yolculuk/VisitedDays',
   component: VisitedDays,
   args: { days: [...week, today], today, total: 23, size: 'lg' },
+  parameters: { center: true },
 } satisfies Meta<typeof VisitedDays>;
 export default meta;
 type Story = StoryObj<typeof meta>;

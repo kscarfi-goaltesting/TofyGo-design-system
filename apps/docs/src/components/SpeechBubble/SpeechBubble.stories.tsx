@@ -7,6 +7,7 @@ const meta = {
   title: 'Bileşenler/Tofy/SpeechBubble',
   component: SpeechBubble,
   args: { children: 'Ready for Istanbul?' },
+  parameters: { center: true },
 } satisfies Meta<typeof SpeechBubble>;
 export default meta;
 type Story = StoryObj<typeof meta>;

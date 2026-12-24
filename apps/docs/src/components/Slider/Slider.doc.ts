@@ -20,7 +20,7 @@ export default {
   },
   rules: [
     { id: 'show-the-unit', do: 'Değer birimiyle yazıyor.', dont: 'Yalnızca bir sayı yazıyor.', why: '"10" dakika mı, kelime mi, belli olmaz. Birim ekran okuyucuya da söylenir.' },
-    { id: 'not-exact', do: 'Yaş için sayı alanı kullanılıyor.', dont: 'Doğum yılı şeritle seçiliyor.', why: 'Yüz adımlık bir şeritte tek yılı tutturmak parmakla çok zordur.' },
+    { id: 'not-exact', audience: 'adult', do: 'Sınıf mevcudu için sayı alanı kullanılıyor.', dont: 'Doğum yılı şeritle seçiliyor.', why: 'Yüz adımlık bir şeritte tek yılı tutturmak parmakla çok zordur.' },
     { id: 'direction', do: 'Sağa gidince değer artıyor.', dont: 'Sağa gidince değer azalıyor.', why: 'Sağ her zaman daha çoktur. Ters dönen şerit her kullanışta yanıltır.' },
   ],
   behavior: [

@@ -1,5 +1,5 @@
 import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from 'react';
-import { carouselIndexAt, CarouselTexts, commonTexts, PaginationTexts, ProgressBarTexts, useCarousel, useMessages, type CarouselProps as CoreCarouselProps } from '@tofygo/core';
+import { carouselIndexAt, CarouselTexts, commonTexts, useCarousel, useMessages, type CarouselProps as CoreCarouselProps } from '@tofygo/core';
 import { ChevronLeftIcon, ChevronRightIcon } from '@tofygo/icons';
 import { IconButton } from '../IconButton/IconButton.tsx';
 import { Announce } from '../internal/announce.tsx';
@@ -15,10 +15,8 @@ const STILL = 120;
 const MOST_DOTS = 8;
 
 export function Carousel({ label, items, value, defaultValue, onChange, testID, className, id, ref }: CarouselProps) {
-  const progressBarMessages = useMessages(ProgressBarTexts);
   const messages = useMessages(CarouselTexts);
   const common = useMessages(commonTexts);
-  const paginationMessages = useMessages(PaginationTexts);
   const reduced = useReducedMotion();
   const scroller = useRef<HTMLDivElement>(null);
   const [perView, setPerView] = useState(1);
@@ -87,7 +85,7 @@ export function Carousel({ label, items, value, defaultValue, onChange, testID, 
   const move = (to: number) => {
     go(to);
     const next = items[to];
-    if (next) setNews(`${next.label}, ${progressBarMessages.value(String(to + 1), String(items.length))}`);
+    if (next) setNews(`${next.label}, ${messages.position(to + 1, items.length)}`);
   };
   return (
     <section ref={ref} id={id} className={cx('tg-carousel', className)} aria-roledescription={messages.role} aria-label={label} data-testid={testID}>
@@ -124,7 +122,7 @@ export function Carousel({ label, items, value, defaultValue, onChange, testID, 
             className="tg-carousel__slide"
             role="group"
             aria-roledescription={messages.slide}
-            aria-label={`${item.label}, ${progressBarMessages.value(String(position + 1), String(items.length))}`}
+            aria-label={`${item.label}, ${messages.position(position + 1, items.length)}`}
             // Ucu görünen kart da kapalıdır: Tab ve ekran okuyucu yarım karta girmez.
             inert={position < index || position >= index + perView}
           >
@@ -143,7 +141,7 @@ export function Carousel({ label, items, value, defaultValue, onChange, testID, 
             </span>
           ) : (
             <span className="tg-carousel__count" aria-hidden="true">
-              {paginationMessages.short(at + 1, last + 1)}
+              {messages.short(at + 1, last + 1)}
             </span>
           )}
           <IconButton icon={ChevronRightIcon} label={common.next} variant="secondary" round disabled={!canNext} onPress={() => move(index + 1)} />

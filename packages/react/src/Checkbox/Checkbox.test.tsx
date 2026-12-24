@@ -119,3 +119,10 @@ describe('Checkbox', () => {
     await expectNoAxeProblems(container);
   });
 });
+
+it('gizli ad ekranda yer kaplamaz ama okunur', async () => {
+  const screen = await render(<Checkbox label="Select Deniz" hideLabel />);
+  const box = screen.getByRole('checkbox', { name: 'Select Deniz' });
+  await expect.element(box).toBeInTheDocument();
+  expect(screen.container.querySelector('.tg-choice__text')!.getBoundingClientRect().width).toBeLessThanOrEqual(1);
+});

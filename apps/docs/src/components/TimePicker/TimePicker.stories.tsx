@@ -7,7 +7,7 @@ const meta = {
   title: 'Bileşenler/Form/TimePicker',
   component: TimePicker,
   args: { label: 'Reminder', defaultValue: '18:30' },
-  parameters: { audience: 'adult' },
+  parameters: { center: true, audience: 'adult' },
 } satisfies Meta<typeof TimePicker>;
 export default meta;
 type Story = StoryObj<typeof meta>;

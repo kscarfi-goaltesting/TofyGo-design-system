@@ -1,0 +1,80 @@
+// Kalite kapısı: `pnpm verify`. Bir adım düşse de öbürleri koşar, sonda hepsi birden yazılır.
+//   --only tip,lint     yalnızca bu adımlar        --skip kurulum     bunlar dışındakiler        --list     adımları yazar
+//   --site klasör       sitenin hazır derlemesi (verilmezse derlenir)
+import { spawn } from 'node:child_process';
+import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { parseArgs } from 'node:util';
+import { serve } from './lib/serve.ts';
+import { root } from './lib/site.ts';
+
+const { values } = parseArgs({ options: { only: { type: 'string' }, skip: { type: 'string' }, site: { type: 'string' }, list: { type: 'boolean' }, jobs: { type: 'string', default: '3' }, shard: { type: 'string', default: '1/1' } } });
+interface Step { id: string; what: string; run: string[][]; needsSite?: boolean; cwd?: string }
+
+const node = (...args: string[]) => ['node', ...args];
+const site = resolve(root, values.site ?? 'dist-site');
+const steps: Step[] = [
+  { id: 'taze', what: 'Üretilen dosyalar kaynağıyla aynı', run: [node('scripts/index.ts', '--check'), node('scripts/matris.mjs', '--check'), node('scripts/ai.ts', '--check'), node('scripts/kitap.ts', '--check')] },
+  { id: 'tip', what: 'Tip denetimi', run: [['pnpm', 'typecheck']] },
+  { id: 'lint', what: 'Lint: ham değer, yasak desen, yasak kelime', run: [['pnpm', 'lint']] },
+  { id: 'belge', what: 'Her bileşenin belgesi, örneği ve prop açıklaması tam', run: [node('scripts/check.ts', '--only', 'raw,docs'), node('scripts/lib/api.ts', '--described')] },
+  { id: 'esitlik', what: 'İki kütüphane aynı prop ve varsayılanları kullanıyor', run: [node('scripts/lib/api.ts', '--parity')] },
+  { id: 'token', what: 'Tokenlar: kaynak, çıktılar, kontrast', run: [['pnpm', '--filter', '@tofygo/tokens', 'test']] },
+  { id: 'paket', what: 'İkon, çizim, hareket, lint, MCP ve kitap testleri', run: ['icons', 'art', 'motion', 'lint', 'mcp-server', 'kitap'].map((name) => ['pnpm', '--filter', `@tofygo/${name}`, '--if-present', 'test']) },
+  { id: 'core', what: 'Ortak mantık testleri', run: [['pnpm', '--filter', '@tofygo/core', 'test']] },
+  { id: 'web', what: 'Web bileşen testleri, gerçek tarayıcıda', run: [['pnpm', '--filter', '@tofygo/react', 'exec', 'vitest', 'run', `--shard=${values.shard}`]] },
+  { id: 'native', what: 'React Native bileşen testleri', run: [['pnpm', '--filter', '@tofygo/react-native', 'exec', 'jest', '--silent', `--shard=${values.shard}`]] },
+  { id: 'boyut', what: 'Paket derlemesi ve boyut bütçeleri', run: [['pnpm', 'build'], ['pnpm', 'size']] },
+  { id: 'denetci', what: 'Denetçi bilerek bozulmuş örnekleri yakalıyor', run: [node('scripts/audit.ts', '--self-test')] },
+  { id: 'site', what: 'Site: kitap ve iki Storybook', run: [node('scripts/build-site.ts', '--out', site)] },
+  { id: 'kitap', what: 'Kitap: kırık bağlantı, taşma, erişilebilirlik', needsSite: true, run: [node('apps/kitap/src/denetim.ts')] },
+  { id: 'axe-web', what: 'Web: axe, taşma, dokunma alanı, %200 yazı', needsSite: true, run: [node('scripts/audit.ts', '--base', '{site}/storybook', '--jobs', values.jobs)] },
+  { id: 'axe-native', what: 'React Native önizlemesi: aynı denetim', needsSite: true, run: [node('scripts/audit.ts', '--native', '--base', '{site}/native', '--jobs', values.jobs)] },
+  { id: 'gorsel', what: 'Görsel karşılaştırma', needsSite: true, run: [node('scripts/visual.ts', '--base', '{site}/storybook', '--native-base', '{site}/native', '--shard', values.shard)] },
+  { id: 'kurulum', what: 'Paketler boş web ve telefon projesinde', run: [['pnpm', 'build'], node('scripts/install-test.ts')] },
+];
+if (values.list) {
+  for (const { id, what } of steps) console.log(`${id.padEnd(12)} ${what}`);
+  process.exit(0);
+}
+const listed = (text?: string) => text?.split(',').map((id) => id.trim());
+for (const id of [...(listed(values.only) ?? []), ...(listed(values.skip) ?? [])]) if (!steps.some((step) => step.id === id)) throw new Error(`"${id}" diye bir adım yok. Adımlar: ${steps.map((step) => step.id).join(', ')}`);
+const chosen = steps.filter(({ id }) => (listed(values.only)?.includes(id) ?? true) && !listed(values.skip)?.includes(id));
+
+const logs = join(root, '.gorsel/gunluk');
+mkdirSync(logs, { recursive: true });
+const run = ([command = '', ...args]: string[]) =>
+  new Promise<{ code: number; output: string }>((done) => {
+    const child = spawn(command, args, { cwd: root, env: { ...process.env, FORCE_COLOR: '0', NO_COLOR: '1' } });
+    let output = '';
+    for (const stream of [child.stdout, child.stderr]) stream.on('data', (data: Buffer) => (output += data));
+    child.on('close', (code) => done({ code: code ?? 1, output }));
+  });
+
+const failed: string[] = [];
+let served: Awaited<ReturnType<typeof serve>> | undefined;
+for (const { id, what, run: commands, needsSite } of chosen) {
+  const started = performance.now();
+  if (needsSite && !served) {
+    if (!existsSync(join(site, 'storybook/index.json'))) {
+      failed.push(id);
+      console.log(`✗ ${what}: sitenin derlemesi yok (${site}). Önce: node scripts/build-site.ts`);
+      continue;
+    }
+    served = await serve(site);
+  }
+  let code = 0;
+  let output = '';
+  for (const command of commands) {
+    const result = await run(command.map((part) => part.replace('{site}', served?.url ?? '')));
+    output += `$ ${command.join(' ')}\n${result.output}\n`;
+    if (result.code) { code = result.code; break; }
+  }
+  writeFileSync(join(logs, `${id}.txt`), output);
+  const seconds = ((performance.now() - started) / 1000).toFixed(0);
+  if (code) failed.push(id);
+  console.log(code ? `✗ ${what} (${seconds} sn)\n${output.trim().split('\n').slice(-40).map((line) => `    ${line.slice(0, 300)}`).join('\n')}` : `✓ ${what} (${seconds} sn)`);
+}
+served?.close();
+console.log(failed.length ? `\n${failed.length} adım düştü: ${failed.join(', ')}. Günlükler: .gorsel/gunluk/` : `\n${chosen.length} adımın hepsi geçti.`);
+process.exitCode = failed.length ? 1 : 0;

@@ -87,4 +87,19 @@ describe('NumberInput', () => {
     await userEvent.click(getByRole('button', { name: 'Increase: Daily time' }), { force: true });
     expect(onChange).not.toHaveBeenCalled();
   });
+
+  it('düzeltilen sayının cümlesi, basılan butonu parmağın altından kaçırmaz', async () => {
+    const onSave = vi.fn();
+    const { getByRole, getByText } = await render(
+      <>
+        <NumberInput label="Daily time" min={5} max={60} />
+        <button onClick={onSave}>Save</button>
+      </>,
+      adult,
+    );
+    await userEvent.fill(getByRole('spinbutton'), '500');
+    await userEvent.click(getByRole('button', { name: 'Save' }));
+    await expect.element(getByText('Between 5 and 60')).toBeVisible();
+    expect(onSave).toHaveBeenCalledOnce();
+  });
 });

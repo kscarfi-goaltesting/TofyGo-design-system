@@ -1,9 +1,9 @@
 import { Stack, VideoPlayer } from '@tofygo/ui';
 import type { RuleExamples } from '../../doc.ts';
-import { demoCaptions, nativeOnly } from '../../media/demo-video.tsx';
+import { demoCaptions } from '../../media/demo-video.tsx';
 import { pictures, scenes } from '../../media/index.ts';
 
-const base = { source: 'video.mp4', captions: demoCaptions, ...nativeOnly(scenes.istanbul) };
+const base = { source: 'video.mp4', captions: demoCaptions };
 
 export default {
   'poster-says': {
