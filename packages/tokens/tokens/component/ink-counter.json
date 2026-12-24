@@ -1,0 +1,36 @@
+{
+  "$description": "InkCounter: toplanan mürekkep",
+  "ink-counter": {
+    "gap": {
+      "$type": "dimension",
+      "sm": {
+        "$value": {
+          "value": 4,
+          "unit": "px"
+        }
+      },
+      "md": {
+        "$value": "{space.xs}"
+      },
+      "lg": {
+        "$value": "{space.xs}"
+      }
+    },
+    "type": {
+      "$type": "typography",
+      "sm": {
+        "$value": "{type.control.sm}"
+      },
+      "md": {
+        "$value": "{type.control.lg}"
+      },
+      "lg": {
+        "$value": "{type.number}"
+      }
+    },
+    "text": {
+      "$type": "color",
+      "$value": "{text.default}"
+    }
+  }
+}

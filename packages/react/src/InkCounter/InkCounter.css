@@ -1,0 +1,64 @@
+.tg-ink-counter {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  vertical-align: middle;
+  --_gap: var(--tg-ink-counter-gap-md);
+  --_type: var(--tg-ink-counter-type-md);
+}
+
+.tg-ink-counter:where([data-size='sm']) {
+  --_gap: var(--tg-ink-counter-gap-sm);
+  --_type: var(--tg-ink-counter-type-sm);
+}
+
+.tg-ink-counter:where([data-size='lg']) {
+  --_gap: var(--tg-ink-counter-gap-lg);
+  --_type: var(--tg-ink-counter-type-lg);
+}
+
+.tg-ink-counter__shown {
+  display: inline-flex;
+  gap: var(--_gap);
+  align-items: center;
+}
+
+.tg-ink-counter__drop {
+  display: grid;
+  transform-origin: 50% 100%;
+}
+
+.tg-ink-counter__value {
+  color: var(--tg-ink-counter-text);
+  font: var(--_type);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Damla yukarıdan sayaca düşer ve yayılır, rakam alttan kayar. */
+.tg-ink-counter__shown:where([data-new]) .tg-ink-counter__drop {
+  animation:
+    tg-ink-counter-drop var(--tg-motion-icon) both,
+    tg-fade var(--tg-motion-fade) both;
+}
+
+.tg-ink-counter__shown:where([data-new]) .tg-ink-counter__value {
+  animation:
+    tg-rise var(--tg-motion-place) both,
+    tg-fade var(--tg-motion-fade) both;
+}
+
+@keyframes tg-ink-counter-drop {
+  0% {
+    transform: translateY(calc(var(--tg-offset-enter) * -1)) scale(var(--tg-scale-lifted), var(--tg-scale-lifted));
+    animation-timing-function: tg(ease.press);
+  }
+
+  40% {
+    transform: translateY(0) scale(var(--tg-scale-lifted), var(--tg-scale-rest));
+    animation-timing-function: tg(ease.settle);
+  }
+
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+}
