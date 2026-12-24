@@ -10,6 +10,7 @@
 @import './internal/choice.css';
 @import './internal/field-action.css';
 @import './internal/flip.css';
+@import './internal/keyboard-hint.css';
 @import './internal/letter.css';
 @import './internal/menu.css';
 @import './internal/navigation.css';
@@ -118,7 +119,6 @@
 @import './TaskStars/TaskStars.css';
 @import './Text/Text.css';
 @import './Textarea/Textarea.css';
-@import './ThemeSwitch/ThemeSwitch.css';
 @import './TimePicker/TimePicker.css';
 @import './Toast/Toast.css';
 @import './TofyStage/TofyStage.css';

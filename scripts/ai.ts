@@ -9,9 +9,10 @@ import { componentLine, componentPage, iconLine, motionLine, recipePage, screenP
 import { tofyMotionFiles } from '../packages/core/src/names/tofy.ts';
 import { sounds } from '../packages/motion/src/sounds.ts';
 import type { ComponentDoc, ScreenDoc } from '../apps/docs/src/doc.ts';
-import { catalog, familyWords, groupNames, roleWords, tokenUse } from './lib/ai-catalog.ts';
+import { catalog, familyWords, groupNames, roleWords, rootCode, tokenUse } from './lib/ai-catalog.ts';
 import { readApi } from './lib/api.ts';
 import { components as rows, root } from './lib/components.ts';
+import { release, tarball, type PackageName } from './lib/site.ts';
 
 const read = (path: string) => readFileSync(root + path, 'utf8');
 const json = (path: string) => JSON.parse(read(path)) as unknown;
@@ -127,7 +128,10 @@ const readers = { child: 'A friend who shows the next step', parent: 'Plain and 
 const blocks = ({ components, hooks }: Data): Record<string, string> => {
   const groups = [...new Set(components.map(({ group }) => group))];
   const peers = (json('packages/react-native/package.json') as { peerDependencies: Record<string, string> }).peerDependencies;
+  const install = (...names: PackageName[]) => `\`\`\`bash\nR=${release}\nnpm install ${names.map((name) => `$R/${tarball(name)}`).join(' ')}\n\`\`\``;
+  const code = (text: string) => `\`\`\`tsx\n${text}\n\`\`\``;
   return {
+    root: ['React:', install('react', 'icons', 'art'), code(rootCode.web), 'React Native:', install('react-native', 'icons', 'art', 'motion'), code(rootCode.native), 'If the app shows messages with `useToast`, put `<ToastProvider>` right inside `TofyProvider`.'].join('\n\n'),
     peers: `The app also installs these native modules: ${Object.entries(peers).map(([name, range]) => `\`${name}\` ${range}`).join(', ')}.`,
     'first-screen': `\`\`\`tsx\n${read('apps/docs/src/recipes/soru/web.tsx').trim()}\n\`\`\``,
     components: `The system has ${components.length} components.\n\n${groups.map((group) => `### ${group}\n\n${components.filter((each) => each.group === group).map((each) => `- ${componentLine(each).replace(/^(\w+)/, '`$1`')}`).join('\n')}`).join('\n\n')}`,

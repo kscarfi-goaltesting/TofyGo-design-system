@@ -203,6 +203,7 @@ Rules to know before writing anything:
 - [Ses listesi](https://kscarfi-goaltesting.github.io/TofyGo-design-system/temeller/ses-listesi.md): 38 ses, ne zaman çaldığı ve ne kadar sürdüğü.
 - [Dil](https://kscarfi-goaltesting.github.io/TofyGo-design-system/temeller/dil.md): Kısa, sıcak, dürüst. Sekiz yaşındaki çocuk da anlar.
 - [Erişilebilirlik](https://kscarfi-goaltesting.github.io/TofyGo-design-system/temeller/erisilebilirlik.md): Görmeyen, duymayan, eli titreyen, yavaş okuyan çocuk da aynı yolculukta.
+- [Ekran okuyucu denetimi](https://kscarfi-goaltesting.github.io/TofyGo-design-system/temeller/ekran-okuyucu.md): VoiceOver ve TalkBack ile elle bakılacak liste: ne yapılır, ne duyulur.
 - [Performans](https://kscarfi-goaltesting.github.io/TofyGo-design-system/temeller/performans.md): Ekran önce açılır, süs sonra gelir. Her dosyanın bir boy sınırı var.
 - [Tokenlar](https://kscarfi-goaltesting.github.io/TofyGo-design-system/temeller/tokenlar.md): Bütün kararlar tek yerde. Bir değer değişir, iki platform birlikte değişir.
 - [Token listesi](https://kscarfi-goaltesting.github.io/TofyGo-design-system/temeller/token-listesi.md): Kodda ve tasarımda kullanılan 289 anlamsal değer, adı ve karşılığıyla.
@@ -231,7 +232,7 @@ Rules to know before writing anything:
 - [Soru](https://kscarfi-goaltesting.github.io/TofyGo-design-system/ekranlar/soru.md): Dinleme görevi. Yanlışta önce yeniden dinlenir, sonra ipucu gelir, en son cevap gösterilir.
 - [Doğru ve henüz değil](https://kscarfi-goaltesting.github.io/TofyGo-design-system/ekranlar/cevap.md): Cevap anı. Sıra değişmez: önce renk, sonra işaret ve cümle, en son Tofy. Şıklar yerinden oynamaz.
 - [Pasaport](https://kscarfi-goaltesting.github.io/TofyGo-design-system/ekranlar/pasaport.md): Çocuğun üç sayfası: bugünkü şehir, pasaport ve yol. Kazanılan hiçbir şey eksilmez.
-- [Ebeveyn raporu](https://kscarfi-goaltesting.github.io/TofyGo-design-system/ekranlar/ebeveyn-raporu.md): Ebeveynin haftalık raporu. Yüzde, sıralama ve kıyas yoktur; her hafta yapılacak tek işle biter.
+- [Ebeveyn raporu](https://kscarfi-goaltesting.github.io/TofyGo-design-system/ekranlar/ebeveyn-raporu.md): Ebeveynin haftalık raporu. Yüzde, sıralama ve kıyas yoktur; her hafta evde yapılacak tek işle biter.
 - [Öğretmen paneli](https://kscarfi-goaltesting.github.io/TofyGo-design-system/ekranlar/ogretmen-paneli.md): Öğretmenin paneli. Çocuklar yalnızca ada göre dizilir; puan sütunu ve kıyas yoktur.
 
 ## Metin

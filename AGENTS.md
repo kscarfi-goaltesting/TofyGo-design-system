@@ -14,38 +14,59 @@ When rules conflict, this order decides: child safety and accessibility, brand, 
 
 The packages are not on a registry. They install from the GitHub release page of this repository: every package is a file named `tofygo-<name>-<version>.tgz`. Then put `TofyProvider` once at the root. With pnpm, add `blockExoticSubdeps: false` to `pnpm-workspace.yaml`.
 
+<!-- tg:begin root -->
 React:
 
+```bash
+R=https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v1.0.0
+npm install $R/tofygo-react-1.0.0.tgz $R/tofygo-icons-1.0.0.tgz $R/tofygo-art-1.0.0.tgz
+```
+
 ```tsx
-// R=https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v1.0.0
-// npm install $R/tofygo-react-1.0.0.tgz $R/tofygo-icons-1.0.0.tgz $R/tofygo-art-1.0.0.tgz
 import '@tofygo/react/styles.css';
 import '@tofygo/art/fonts.css';
-import { ToastProvider, TofyProvider } from '@tofygo/react';
+import { TofyProvider } from '@tofygo/react';
+import App from './App';
 
-export const Root = () => (
-  <TofyProvider>
-    <ToastProvider>
+export default function Root() {
+  return (
+    <TofyProvider>
       <App />
-    </ToastProvider>
-  </TofyProvider>
-);
+    </TofyProvider>
+  );
+}
 ```
 
 React Native:
 
+```bash
+R=https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v1.0.0
+npm install $R/tofygo-react-native-1.0.0.tgz $R/tofygo-icons-1.0.0.tgz $R/tofygo-art-1.0.0.tgz $R/tofygo-motion-1.0.0.tgz
+```
+
 ```tsx
-// R=https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v1.0.0
-// npm install $R/tofygo-react-native-1.0.0.tgz $R/tofygo-icons-1.0.0.tgz $R/tofygo-art-1.0.0.tgz $R/tofygo-motion-1.0.0.tgz
 import { useFonts } from 'expo-font';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { fontSources } from '@tofygo/art/native';
 import { TofyProvider } from '@tofygo/react-native';
+import App from './App';
 
 export default function Root() {
   const [ready] = useFonts(fontSources);
-  return ready && <TofyProvider><App /></TofyProvider>;
+  if (!ready) return null;
+
+  return (
+    <SafeAreaProvider>
+      <TofyProvider>
+        <App />
+      </TofyProvider>
+    </SafeAreaProvider>
+  );
 }
 ```
+
+If the app shows messages with `useToast`, put `<ToastProvider>` right inside `TofyProvider`.
+<!-- tg:end -->
 
 <!-- tg:begin peers -->
 The app also installs these native modules: `lottie-react-native` ^7.5.0, `react` ^19.0.0, `react-native` >=0.88.0, `react-native-gesture-handler` ^3.3.0, `react-native-keyboard-controller` ^1.22.0, `react-native-reanimated` ^4.7.0, `react-native-safe-area-context` ^5.11.0, `react-native-svg` ^15.16.0, `react-native-worklets` >=0.13.0.
