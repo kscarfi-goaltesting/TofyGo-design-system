@@ -2,6 +2,7 @@
   --_row: var(--tg-table-row-md);
   --_type: var(--tg-table-type-md);
   --_strong: var(--tg-table-strong-md);
+  --_block: var(--tg-table-cell-block-md);
 
   display: flex;
   flex-direction: column;
@@ -16,12 +17,14 @@
   --_row: var(--tg-table-row-sm);
   --_type: var(--tg-table-type-sm);
   --_strong: var(--tg-table-strong-sm);
+  --_block: var(--tg-table-cell-block-sm);
 }
 
 .tg-table:where([data-size='xs']) {
   --_row: var(--tg-table-row-xs);
   --_type: var(--tg-table-type-xs);
   --_strong: var(--tg-table-strong-xs);
+  --_block: var(--tg-table-cell-block-xs);
 }
 
 .tg-table__top {
@@ -61,7 +64,7 @@
 .tg-table__header,
 .tg-table__cell {
   block-size: var(--_row);
-  padding: var(--tg-table-cell-block) calc(var(--tg-table-cell-gap) / 2);
+  padding: var(--_block) calc(var(--tg-table-cell-gap) / 2);
   text-align: start;
   overflow-wrap: anywhere;
 }
@@ -91,6 +94,8 @@
 }
 
 .tg-table__row > * {
+  /* Çizgi satırın payından yer alır, yüksekliğine eklenmez. */
+  padding-block-start: calc(var(--_block) - 1px);
   border-block-start: 1px solid var(--tg-table-divider);
 }
 
@@ -113,7 +118,15 @@
 }
 
 .tg-table__select {
+  position: relative;
   inline-size: var(--tg-table-select);
+}
+
+/* Kutu satırın ortasında durur; dokunma alanı satırdan uzun olsa da onu uzatmaz. */
+.tg-table__sheet .tg-table__select > * {
+  position: absolute;
+  inset-block-start: 50%;
+  transform: translateY(-50%);
 }
 
 .tg-table__sort {

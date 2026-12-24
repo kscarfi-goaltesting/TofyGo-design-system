@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { page, userEvent } from 'vitest/browser';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { TableColumn, TableSort } from '@tofygo/core';
+import { tableSizes, type TableColumn, type TableSort } from '@tofygo/core';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
+import { Badge } from '../Badge/Badge.tsx';
 import { Table } from './Table.tsx';
 
 const adult = { audience: 'adult' } as const;
@@ -38,6 +39,14 @@ describe('Table', () => {
     expect(getByRole('columnheader').elements().map((cell) => cell.textContent)).toEqual(['Word list', 'Words', 'Level']);
     expect(getByRole('rowheader').elements().map((cell) => cell.textContent)).toEqual(['Animals', 'Food']);
     await expectNoAxeProblems(container);
+  });
+
+  it.each(tableSizes.flatMap((size) => [false, true].map((selects) => [size, selects] as const)))('%s boyunda satır, rozet varken de token’daki yüksekliktedir (seçme: %s)', async (size, selects) => {
+    const withBadge = columns.map((column) => (column.id === 'level' ? { ...column, cell: () => <Badge tone="correct">Easy</Badge> } : column));
+    const { container } = await render(<Table {...base} size={size} columns={withBadge} {...(selects && { selected: [], onSelectedChange: () => {} })} />, adult);
+    const wanted = parseFloat(getComputedStyle(container.querySelector('.tg-table')!).getPropertyValue(`--tg-table-row-${size}`));
+    expect(wanted).toBe({ xs: 40, sm: 48, md: 56 }[size]);
+    expect([...container.querySelectorAll('tr')].map((row) => row.getBoundingClientRect().height)).toEqual([wanted, wanted, wanted]);
   });
 
   it('başlığa basınca sıralama değişir, aynı başlıkta ters döner ve duyurulur', async () => {

@@ -74,8 +74,9 @@ const shareOf = <Row,>(column: TableColumn<Row>, primary: TableColumn<Row> | und
 function Rows<Row>({ caption, columns, rows, rowId, rowLabel, loading, table, size }: FormProps<Row>) {
   const messages = useMessages(TableTexts);
   const token = useTokens().table;
-  const line = [styles.line, { minHeight: token.row[size], gap: token.cellGap, paddingHorizontal: token.padding, paddingVertical: token.cellBlock }];
-  const divider = { borderTopWidth: 1, borderTopColor: token.divider };
+  const line = [styles.line, { minHeight: token.row[size], gap: token.cellGap, paddingHorizontal: token.padding, paddingVertical: token.cellBlock[size] }];
+  // Çizgi satırın payından yer alır, yüksekliğine eklenmez.
+  const divider = { paddingTop: token.cellBlock[size] - 1, borderTopWidth: 1, borderTopColor: token.divider };
   return (
     <View role="table" aria-label={caption} aria-busy={loading} style={[styles.sheet, { borderRadius: token.radius, backgroundColor: token.fill }]}>
       <View role="row" style={line}>

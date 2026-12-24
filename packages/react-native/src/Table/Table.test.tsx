@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { fireEvent, userEvent } from '@testing-library/react-native';
-import type { TableColumn, TableSort } from '@tofygo/core';
+import { StyleSheet } from 'react-native';
+import { tableSizes, type TableColumn, type TableSort } from '@tofygo/core';
+import { getTokens } from '@tofygo/tokens/native';
 import { render } from '../../test/render.tsx';
 import { Table } from './Table.tsx';
 
@@ -39,6 +41,19 @@ describe('Table', () => {
     expect(getByRole('checkbox', { name: 'Select all rows' })).toBePartiallyChecked();
     await user.press(getByRole('checkbox', { name: 'Select all rows' }));
     expect(getByText('2 rows selected')).toBeTruthy();
+  });
+
+  it.each(tableSizes)('%s boyunda rozet satırı uzatmadan sığar', async (size) => {
+    const { getByText, getByTestId } = await render(<Table {...base} size={size} />, adult);
+    await fireEvent(getByTestId('table'), 'layout', layout(900));
+    const token = getTokens(adult);
+    for (const words of ['Word list', 'Animals']) {
+      let row = getByText(words).parent!;
+      while (row.props.role !== 'row') row = row.parent!;
+      const { minHeight, paddingVertical, paddingTop = paddingVertical, borderTopWidth = 0 } = StyleSheet.flatten(row.props.style);
+      expect(minHeight).toBe({ xs: 40, sm: 48, md: 56 }[size]);
+      expect(paddingTop + paddingVertical + borderTopWidth + token.badge.height.md).toBeLessThanOrEqual(minHeight);
+    }
   });
 
   it('dar kapta kart listesidir, sütun adı değerin yanındadır', async () => {

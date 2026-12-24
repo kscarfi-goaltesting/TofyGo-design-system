@@ -11,13 +11,14 @@ export default {
   ],
   anatomy: {
     story: 'Selecting',
-    width: 360,
+    width: 680,
     parts: [
       { name: 'Ad', selector: '.tg-table__caption', text: 'Tablonun neyi gösterdiği.' },
       { name: 'Seçilen sayısı', selector: '.tg-table__count', text: 'Seçim varken görünür ve duyurulur.' },
-      { name: 'Seçme kutusu', selector: '.tg-table__card .tg-table__select', text: 'Satırın adıyla okunur.' },
-      { name: 'Kart', selector: '.tg-table__card', text: 'Dar kapta bir satır. Başlığı `primary` sütunudur.' },
-      { name: 'Sütun adı ve değer', selector: '.tg-table__fact', text: 'Geniş kapta aynı veri sütunlarda durur.' },
+      { name: 'Sütun başlığı', selector: '.tg-table__header:not([aria-sort])', text: 'Değerlerin ne olduğu. Sayı sütununda değer gibi sona yaslanır.' },
+      { name: 'Sıralama', selector: '.tg-table__header[data-align="end"] .tg-table__sort', text: 'Basınca satırlar o sütuna göre dizilir. Sıralı sütunun oku mordur.' },
+      { name: 'Seçme kutusu', selector: '.tg-table__row .tg-table__select', text: 'Satırın adıyla okunur.' },
+      { name: 'Satır', selector: '.tg-table__row[data-selected]', text: 'Bir kayıt. Adı kalın yazılan `primary` sütunudur. Seçilince zemini mora döner.' },
     ],
   },
   rules: [
@@ -26,12 +27,14 @@ export default {
     { id: 'more-than-one', wide: true, do: 'Tek kayıt ad ve değer olarak yazılı.', dont: 'Tek satır için başlıklı tablo kurulmuş.', why: 'Karşılaştırılacak ikinci satır yoksa sütun başlığı yalnızca kalabalıktır.' },
   ],
   behavior: [
-    { topic: 'Dar kap', text: '600 px altında her satır bir karttır. Sütun adı değerin yanında yazar.' },
+    { topic: 'Dar kap', text: '600 px altında her satır bir karttır. Başlığı `primary` sütunudur, öbür sütunların adı değerin yanında yazar.' },
+    { topic: 'Boylar', text: 'Satır 40, 48 ya da 56 px’tir. İçine konan bir Badge satırı uzatmaz.' },
     { topic: 'Sıralama', text: 'Geniş kapta başlığa basılır. Dar kapta sütun listeden, yön yanındaki butondan seçilir. Satırları uygulama sıralar.' },
     { topic: 'Seçme', text: '`selected` verilince kutular gelir. Başka sayfada seçilen satırlar korunur.' },
     { topic: 'Yüklenirken', text: 'Satır yoksa dört yer tutucu durur. Satır varsa yenisi gelene kadar yerinde kalır.' },
-    { topic: 'Boşken', text: '`empty` görünür. Verilmezse "No rows yet." yazar.' },
+    { topic: 'Boş hâl', text: 'Kayıt yoksa `empty` görünür. Verilmezse “No rows yet.” yazar.' },
     { topic: 'Uzun metin', text: 'Hücredeki yazı alt satıra iner, kesilmez. Tablo yana kaymaz.' },
+    { topic: 'Hata hâli', text: 'Tablonun hata hâli yoktur. Kayıtlar gelemezse tablonun yerine `Alert` ve yeniden deneme butonu konur.' },
   ],
   motion: { moments: [] },
   writing: {
