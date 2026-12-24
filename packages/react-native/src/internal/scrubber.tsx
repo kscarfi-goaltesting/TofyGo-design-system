@@ -136,7 +136,8 @@ export function Scrubber({ label, position, duration, describe, onSeek, inline }
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 0, minWidth: 0 },
+  // `flex: 0` tek başına tarayıcı önizlemesinde boyu sıfıra indirir: ızgarada butonlar saatlerin üstüne biner.
+  root: { flex: 0, flexBasis: 'auto', minWidth: 0 },
   inline: { flex: 1, flexDirection: 'row', alignItems: 'center', minWidth: 0 },
   grow: { flex: 1 },
   lane: { justifyContent: 'center' },

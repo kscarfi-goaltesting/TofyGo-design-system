@@ -9,6 +9,10 @@
   --_track: var(--tg-slider-track-md);
   --_thumb: var(--tg-slider-thumb-md);
   --_full: var(--tg-slider-full-default);
+  --_empty: var(--tg-slider-empty-default);
+  --_knob: var(--tg-slider-knob-default);
+  --_notch: var(--tg-slider-notch-empty);
+  --_notch-full: var(--tg-slider-notch-full);
   --_border: var(--tg-slider-border-default);
 }
 
@@ -27,6 +31,10 @@
 .tg-slider:where([data-disabled]) {
   color: var(--tg-slider-text-disabled);
   --_full: var(--tg-slider-full-disabled);
+  --_empty: var(--tg-slider-empty-disabled);
+  --_knob: var(--tg-slider-knob-disabled);
+  --_notch: var(--tg-slider-notch-disabled);
+  --_notch-full: var(--tg-slider-notch-disabled);
   --_border: var(--tg-slider-border-disabled);
 }
 
@@ -54,11 +62,12 @@
   color: var(--tg-slider-text-value);
 }
 
-/* Yer oranla verilir, genişlik ölçülmez: `100cqi` şeridin enidir. Dikey kaydırma sayfanındır. */
+/* Yer oranla verilir, genişlik ölçülmez: `100cqi` şeridin enidir. Dikey kaydırma sayfanındır. Kap daralırken topuz yeni yerine kayar; `contain: layout` o an sayfayı yana kaydırmaz. */
 .tg-slider__lane {
   position: relative;
   isolation: isolate;
   container-type: inline-size;
+  contain: layout;
   block-size: var(--_height);
   cursor: pointer;
   touch-action: pan-y;
@@ -88,7 +97,7 @@
   block-size: var(--_track);
   overflow: hidden;
   border-radius: var(--tg-radius-full);
-  background-color: var(--tg-slider-empty);
+  background-color: var(--_empty);
 }
 
 /* Dolu kısım son topuzun ortasında biter. Baştaki topuza kadar olan yeri boş renkli ikinci katman örter. */
@@ -101,7 +110,7 @@
 }
 
 .tg-slider__cover {
-  background-color: var(--tg-slider-empty);
+  background-color: var(--_empty);
   transform: translateX(calc((var(--_start) - 1) * (100% - var(--_thumb)) - var(--_thumb) / 2));
 }
 
@@ -112,11 +121,11 @@
   inline-size: var(--tg-slider-notch-size);
   block-size: var(--tg-slider-notch-size);
   border-radius: var(--tg-radius-full);
-  background-color: var(--tg-slider-notch-empty);
+  background-color: var(--_notch);
 }
 
 .tg-slider__notch:where([data-full]) {
-  background-color: var(--tg-slider-notch-full);
+  background-color: var(--_notch-full);
 }
 
 .tg-slider__rail {
@@ -156,7 +165,7 @@
   block-size: var(--_thumb);
   border: var(--tg-slider-line) solid var(--_border);
   border-radius: var(--tg-radius-full);
-  background-color: var(--tg-slider-knob);
+  background-color: var(--_knob);
   transition: transform var(--tg-motion-press-out);
 }
 

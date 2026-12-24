@@ -5,7 +5,9 @@
   --_thumb: var(--tg-player-scrubber-thumb);
 }
 
+/* Topuzun rayı şerit kadar geniştir ve sağa kayar; `contain: layout` bu taşmayı sayfanın kaydırmasına çevirmez. */
 .tg-scrubber__lane {
+  contain: layout;
   position: relative;
   display: grid;
   align-items: center;

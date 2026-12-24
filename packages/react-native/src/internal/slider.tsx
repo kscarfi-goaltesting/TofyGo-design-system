@@ -138,6 +138,7 @@ export function SliderBox({ label, names, values, onChange, onChangeEnd, limits,
   const coverAt = useAnimatedStyle(() => ({ transform: [{ translateX: (start.value - 1) * lane.value - thumb / 2 }] }));
   const height = token.height[size];
   const track = token.track[size];
+  const state = disabled ? 'disabled' : 'default';
   const ink = disabled ? token.text.disabled : token.text.label;
   const jump = sliderJump(limits);
   return (
@@ -152,14 +153,14 @@ export function SliderBox({ label, names, values, onChange, onChangeEnd, limits,
       <GestureHandlerRootView style={styles.root}>
         <GestureDetector gesture={gesture}>
           <View testID={testID && `${testID}-lane`} onLayout={({ nativeEvent }) => lane.set(Math.max(0, nativeEvent.layout.width - thumb))} hitSlop={{ top: (t.size.touch - height) / 2, bottom: (t.size.touch - height) / 2 }} style={[styles.lane, { height }]}>
-            <View style={[styles.track, { height: track, borderRadius: t.radius.full, backgroundColor: token.empty }]}>
-              <Animated.View style={[StyleSheet.absoluteFill, { backgroundColor: disabled ? token.full.disabled : token.full.default }, fillAt]} />
-              {pair && <Animated.View style={[StyleSheet.absoluteFill, { backgroundColor: token.empty }, coverAt]} />}
+            <View style={[styles.track, { height: track, borderRadius: t.radius.full, backgroundColor: token.empty[state] }]}>
+              <Animated.View style={[StyleSheet.absoluteFill, { backgroundColor: token.full[state] }, fillAt]} />
+              {pair && <Animated.View style={[StyleSheet.absoluteFill, { backgroundColor: token.empty[state] }, coverAt]} />}
             </View>
             {notches.length > 0 && (
               <View style={[styles.notches, { left: thumb / 2, right: thumb / 2 }]}>
                 {notches.map((ratio) => (
-                  <View key={ratio} style={[styles.notch, { left: `${ratio * 100}%`, width: token.notch.size, height: token.notch.size, marginLeft: -token.notch.size / 2, borderRadius: t.radius.full, backgroundColor: ratio >= first && ratio <= last ? token.notch.full : token.notch.empty }]} />
+                  <View key={ratio} style={[styles.notch, { left: `${ratio * 100}%`, width: token.notch.size, height: token.notch.size, marginLeft: -token.notch.size / 2, borderRadius: t.radius.full, backgroundColor: disabled ? token.notch.disabled : ratio >= first && ratio <= last ? token.notch.full : token.notch.empty }]} />
                 ))}
               </View>
             )}
@@ -239,7 +240,7 @@ function Thumb({ ratio, lane, size, held, disabled, label, value, text, min, max
               borderRadius: t.radius.full,
               borderWidth: token.line,
               borderColor: disabled ? token.border.disabled : held ? token.border.pressed : token.border.default,
-              backgroundColor: token.knob,
+              backgroundColor: disabled ? token.knob.disabled : token.knob.default,
               transform: [{ scale: held ? t.scale.lifted : 1 }],
             },
             transition(held ? t.motion.pressIn : t.motion.pressOut, 'transform'),
@@ -252,7 +253,8 @@ function Thumb({ ratio, lane, size, held, disabled, label, value, text, min, max
 
 const styles = StyleSheet.create({
   // Kök görünüm kendiliğinden bütün ekranı kaplar; burada içeriği kadardır.
-  root: { flex: 0 },
+  // `flex: 0` tek başına tarayıcı önizlemesinde boyu sıfıra indirir.
+  root: { flex: 0, flexBasis: 'auto' },
   head: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'baseline', justifyContent: 'space-between' },
   label: { flexShrink: 1 },
   value: { fontVariant: ['tabular-nums'] },
