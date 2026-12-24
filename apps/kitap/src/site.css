@@ -892,6 +892,10 @@ figcaption {
   align-items: center;
 }
 
+.adimlar > li > :is(h3, .adim) > span {
+  min-inline-size: 0;
+}
+
 /* Her adım bir izdir: numara patinin tabanında durur, sola sağa basar. */
 .adimlar > li > :is(h3, .adim)::before {
   content: counter(adim);

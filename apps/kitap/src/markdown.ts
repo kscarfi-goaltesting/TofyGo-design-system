@@ -252,13 +252,15 @@ export function render(page: Page, pages: Map<string, Page>, up: string): Render
     if (token.tag === 'h3' && !headings.length) {
       token.tag = tokens[index + 2]!.tag = 'h2';
       token.meta = tokens[index + 2]!.meta = { adim: true };
-      return `<h2 class="adim" id="${id}">`;
+      return `<h2 class="adim" id="${id}"><span>`;
     }
-    return `<${token.tag} id="${id}">`;
+    // Adım başlığı numarasıyla yan yanadır: içindeki kod ayrı sütuna düşmesin diye metni tek parçadır.
+    return token.tag === 'h3' ? `<h3 id="${id}"><span>` : `<${token.tag} id="${id}">`;
   };
   md.renderer.rules.heading_close = (tokens, index) => {
     const { tag, meta } = tokens[index]!;
-    if (tag !== 'h2' || meta) return `</${tag}>\n`;
+    if (tag === 'h3' || meta) return `</span></${tag}>\n`;
+    if (tag !== 'h2') return `</${tag}>\n`;
     const { id, text } = headings.at(-1)!;
     return `<a class="capa" href="#${id}" aria-label="${attribute(text)} bölümüne bağlantı">#</a></${tag}>\n`;
   };

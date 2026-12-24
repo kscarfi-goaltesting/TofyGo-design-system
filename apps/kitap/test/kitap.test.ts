@@ -69,6 +69,11 @@ test('bütün sayfalar çizilir; iç bağlantı ve çapa kırık değil', () => 
   collect(problems);
 });
 
+test('adım başlığının metni tek parçadır: içindeki kod ayrı sütuna düşmez', () => {
+  const { html } = render(byPath.get('baslangic/kurulum.md')!, byPath, '/');
+  assert.match(html, /<li><h2 class="adim" id="[^"]+"><span>Uygulamayı <code>Root<\/code> ile açın<\/span><\/h2>/);
+});
+
 test('görseller yerinde, alternatif metinleri yazılı', () => {
   const problems: string[] = [];
   for (const { path, source } of pages) {
