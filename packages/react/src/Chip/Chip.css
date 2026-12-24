@@ -113,6 +113,11 @@
   --_end: var(--tg-chip-padding-remove-sm);
 }
 
+/* Kaldırma butonunun üstünde, altında ve sonunda aynı boşluk kalır: çip kendi boyunu aşmaz. */
+.tg-chip:where([data-removable]:not([data-pressable])) {
+  padding-block: var(--_end);
+}
+
 .tg-chip:where([data-pressable][data-removable]) {
   padding-block: 0;
   padding-inline-start: 0;

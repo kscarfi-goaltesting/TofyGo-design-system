@@ -41,7 +41,8 @@ export function Chip({ children, selected, defaultSelected = false, onChange, on
   const box = {
     minHeight: height,
     gap: token.gap,
-    paddingVertical: split ? 0 : token.paddingBlock - line,
+    // Kaldırma butonunun üstünde, altında ve sonunda aynı boşluk kalır: çip kendi boyunu aşmaz.
+    paddingVertical: split ? 0 : onRemove ? end : token.paddingBlock - line,
     paddingStart: split ? 0 : start - line,
     paddingEnd: end - line,
     borderWidth: line,
