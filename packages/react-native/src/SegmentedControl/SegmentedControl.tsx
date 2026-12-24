@@ -147,7 +147,8 @@ function useShares(options: readonly Option[], size: Size, padding: number | und
     }),
     style: (option: Option) => {
       if (!known) return undefined;
-      if (share === undefined) return { flexBasis: 0, minWidth: need(option) };
+      // Sığmayan parça alt satıra iner. Taban 0 kalırsa Yoga satırın taştığını görmez, her satırı bütün oluk kadar uzatır.
+      if (share === undefined) return { flexBasis: need(option) };
       return need(option) > share ? { flexGrow: 0, flexBasis: need(option) } : { flexBasis: 0 };
     },
   };
