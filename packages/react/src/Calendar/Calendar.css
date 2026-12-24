@@ -1,0 +1,165 @@
+.tg-calendar {
+  display: grid;
+  gap: var(--tg-calendar-section-gap);
+  inline-size: 100%;
+  min-inline-size: 0;
+  max-inline-size: calc(7 * var(--_day) + 6 * var(--tg-calendar-gap));
+  color: var(--tg-calendar-text-default);
+  --_day: var(--tg-calendar-day-md);
+  --_corner: var(--tg-calendar-radius-md);
+  --_type: var(--tg-calendar-type-md);
+  --_strong: var(--tg-calendar-strong-md);
+}
+
+.tg-calendar:where([data-size='lg']) {
+  --_day: var(--tg-calendar-day-lg);
+  --_corner: var(--tg-calendar-radius-lg);
+  --_type: var(--tg-calendar-type-lg);
+  --_strong: var(--tg-calendar-strong-lg);
+}
+
+.tg-calendar__head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: var(--tg-calendar-gap);
+  align-items: center;
+}
+
+.tg-calendar__month {
+  min-inline-size: 0;
+}
+
+/* Hücre aralığı tablonun dışına da eklenir; eksi boşluk onu geri alır ve ilk sütun kenara oturur. */
+.tg-calendar__grid {
+  inline-size: calc(100% + 2 * var(--tg-calendar-gap));
+  margin: calc(-1 * var(--tg-calendar-gap));
+  border-spacing: var(--tg-calendar-gap);
+  border-collapse: separate;
+  table-layout: fixed;
+}
+
+.tg-calendar__grid td,
+.tg-calendar__weekday {
+  padding: 0;
+}
+
+.tg-calendar__weekday {
+  color: var(--tg-calendar-text-soft);
+  font: var(--tg-calendar-weekday);
+  text-align: center;
+}
+
+.tg-calendar__parts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--_day), 1fr));
+  gap: var(--tg-calendar-gap);
+}
+
+.tg-calendar__parts:where([data-part='month'], [data-part='year']) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  --_type: var(--tg-calendar-part);
+  --_strong: var(--tg-calendar-part-strong);
+}
+
+/* Uzun ay adı kutusuna sığsın. */
+.tg-calendar__parts:where([data-part='month']) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.tg-calendar__grid:where([data-way]),
+.tg-calendar__parts:where([data-way]) {
+  animation:
+    tg-calendar-slide var(--tg-motion-open),
+    tg-fade var(--tg-motion-fade);
+}
+
+.tg-calendar__parts:where([data-way='before']),
+.tg-calendar__grid:where([data-way='before']) {
+  --_from: calc(-1 * var(--tg-calendar-slide));
+}
+
+@keyframes tg-calendar-slide {
+  from {
+    transform: translateX(var(--_from, var(--tg-calendar-slide)));
+  }
+}
+
+.tg-calendar__day {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: var(--_day);
+  margin: 0;
+  padding: 0;
+  border: var(--_line) solid var(--_border);
+  border-radius: var(--_radius);
+  background: none;
+  color: var(--_ink);
+  font: var(--_type);
+  white-space: nowrap;
+  --_line: var(--tg-line-width-control);
+  --_radius: var(--_corner);
+  --_border: transparent;
+  --_ink: inherit;
+  --_pressed: var(--tg-calendar-pressed);
+  --_state-fill: var(--tg-calendar-selected);
+}
+
+/* Bugün: çerçeve ve altında kelimesi. */
+.tg-calendar__day:where([data-today]) {
+  --_border: var(--tg-calendar-today);
+}
+
+.tg-calendar__word {
+  font: var(--tg-calendar-word);
+  line-height: 1;
+}
+
+.tg-calendar__word::before {
+  content: attr(data-word);
+}
+
+.tg-calendar__day:where([data-selected]) {
+  font: var(--_strong);
+  --_ink: var(--tg-calendar-text-selected);
+}
+
+.tg-calendar__day:where([data-disabled], [data-unavailable]) {
+  cursor: not-allowed;
+  --_ink: var(--tg-calendar-text-disabled);
+  --_pressed: transparent;
+}
+
+/* Seçilemeyen günün üstü çizilidir: gri tonda da ayrılır. */
+.tg-calendar__day:where([data-disabled], [data-unavailable]):not([data-outside-month]) {
+  text-decoration: line-through;
+}
+
+.tg-calendar__day:where([data-outside-month]) {
+  visibility: hidden;
+}
+
+.tg-calendar__about {
+  display: flex;
+  gap: var(--tg-calendar-gap);
+  align-items: center;
+  margin: 0;
+  font: var(--tg-type-helper);
+}
+
+/* Boşken de sayfada durur ama yer tutmaz: sonra gelen cümle ancak böyle duyurulur. */
+.tg-calendar__about:empty {
+  position: absolute;
+}
+
+@media (forced-colors: active) {
+  .tg-calendar__day:where([data-selected]) {
+    border-color: Highlight;
+  }
+
+  .tg-calendar__day:where([data-disabled], [data-unavailable]) {
+    color: GrayText;
+  }
+}
