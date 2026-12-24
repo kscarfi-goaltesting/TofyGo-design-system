@@ -14,6 +14,8 @@ import { animate, fade, transition, turn, type Keyframes } from './motion.ts';
 import { PawPrint } from './paw.tsx';
 import { SettledContext } from './settled.ts';
 import { fromTokens } from './styles.ts';
+import { textScale, useTextScale } from './text-scale.ts';
+import { fitType } from './whole-words.ts';
 
 export type WordFaceSize = 'sm' | 'md' | 'lg';
 
@@ -32,16 +34,16 @@ export interface WordFaceProps {
 export function WordFace({ text, word, source, size, caption = true, speaking }: WordFaceProps) {
   const t = useTokens();
   const token = t.wordFace;
-  const type = token.type[size];
   const { fontScale } = useWindowDimensions();
+  const given = token.type[size];
   const [width, setWidth] = useState(0);
   // Öğretilen kelime ortadan bölünmez: kart en uzun kelimeye dar gelirse yazı o kadar küçülür.
-  const fit = wordScale(text, width, type.fontSize * fontScale);
+  const type = fitType(given, fontScale, wordScale(text, width, given.fontSize * textScale(given.fontSize, fontScale)));
   const image = source !== undefined ? imageSource(source) : word && wordSources[word];
   const quiet = image !== undefined && !caption;
   const transform = speaking
     ? [{ translateY: -token.lift }, { scale: t.scale.lifted }]
-    : [{ translateY: quiet ? (type.lineHeight + token.gap) / 2 : 0 }, { scale: 1 }];
+    : [{ translateY: quiet ? (type.lineHeight * textScale(type.lineHeight, fontScale) + token.gap) / 2 : 0 }, { scale: 1 }];
   return (
     <View onLayout={({ nativeEvent: { layout } }) => setWidth(layout.width)} style={[styles.face, { gap: token.gap }]}>
       {image !== undefined && (
@@ -51,7 +53,7 @@ export function WordFace({ text, word, source, size, caption = true, speaking }:
         </Animated.View>
       )}
       <Animated.View style={[styles.text, { opacity: quiet ? t.opacity.hidden : 1 }, transition(t.motion.fade, 'opacity')]}>
-        <Text accessibilityLanguage="en" style={[type, styles.center, { color: t.text.default }, fit < 1 && { fontSize: type.fontSize * fit, lineHeight: type.lineHeight * fit }]}>
+        <Text accessibilityLanguage="en" style={[type, styles.center, { color: t.text.default }]}>
           {text}
         </Text>
       </Animated.View>
@@ -87,12 +89,12 @@ export const stampIn = fromTokens((t: Tokens): Keyframes => ({ from: { transform
 export function FaceBadge({ status, label, plain, size = 'md', delay = 0 }: FaceBadgeProps) {
   const t = useTokens();
   const settled = use(SettledContext);
-  const { fontScale } = useWindowDimensions();
+  const { badge } = t.wordFace;
+  const grown = badge.type.fontSize * useTextScale(badge.type.fontSize);
   const [room, setRoom] = useState(Infinity);
   if (!status) return null;
-  const { badge } = t.wordFace;
   const ink = badge.text[faceKey(status)];
-  const worded = label !== undefined && (plain || room > WORD_ROOM * badge.type.fontSize * fontScale);
+  const worded = label !== undefined && (plain || room > WORD_ROOM * grown);
   const small = size === 'sm';
   return (
     <View

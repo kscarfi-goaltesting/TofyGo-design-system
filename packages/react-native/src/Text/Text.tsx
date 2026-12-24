@@ -1,5 +1,5 @@
 import { Text as NativeText, type TextStyle } from 'react-native';
-import type { TextProps as CoreTextProps, TextSize } from '@tofygo/core';
+import { realLimit, type TextProps as CoreTextProps, type TextSize } from '@tofygo/core';
 import type { Tokens, TypeStyle } from '@tofygo/tokens/native';
 import { useTokens } from '../TofyProvider/context.ts';
 import { useRowItem } from '../internal/container.tsx';
@@ -24,7 +24,7 @@ export function Text({ children, size = 'body', strong, tone = 'default', align 
       ref={ref}
       testID={testID}
       accessibilityLanguage={lang}
-      numberOfLines={maxLines}
+      numberOfLines={realLimit(maxLines)}
       style={[
         rowItem,
         type,

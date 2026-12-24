@@ -1,4 +1,7 @@
 import { fireEvent, userEvent, waitFor } from '@testing-library/react-native';
+import { useState } from 'react';
+import { AccessibilityInfo } from 'react-native';
+import { escapeOf } from '../../test/escape-of.ts';
 import { render } from '../../test/render.tsx';
 import { Button } from '../Button/Button.tsx';
 import { Dialog } from './Dialog.tsx';
@@ -30,5 +33,31 @@ describe('Dialog', () => {
     await waitFor(() => expect(getByText('Delete Class 4B?', hidden)).toBeTruthy());
     await fireEvent(getByTestId('overlay-outside', hidden), 'responderRelease');
     expect(onOpenChange).not.toHaveBeenCalled();
+    // Geri tuşu ve VoiceOver'ın kapatma hareketi yine çalışır.
+    await fireEvent(escapeOf(getByText('Delete Class 4B?', hidden)), 'accessibilityEscape');
+    expect(onOpenChange.mock.calls).toEqual([[false]]);
+  });
+
+  it('kapanınca okuyucunun imleci onu açan butona döner', async () => {
+    const focus = jest.spyOn(AccessibilityInfo, 'sendAccessibilityEvent').mockImplementation(() => {});
+    const Page = () => {
+      const [open, setOpen] = useState(false);
+      return (
+        <>
+          <Button testID="ask" onPress={() => setOpen(true)}>
+            Delete
+          </Button>
+          {dialog(open, setOpen)}
+        </>
+      );
+    };
+    const { getByRole, getByTestId, queryByText } = await render(<Page />, { audience: 'adult' });
+    const focused = () => (focus.mock.lastCall![0] as unknown as { props?: { testID?: string } }).props?.testID;
+    await user.press(getByTestId('ask'));
+    await waitFor(() => expect(getByRole('heading', { name: 'Delete Class 4B?', ...hidden })).toBeTruthy());
+    await user.press(getByRole('button', { name: 'Close', ...hidden }));
+    await waitFor(() => expect(queryByText('Delete Class 4B?', hidden)).toBeNull());
+    expect(focused()).toBe('ask');
+    focus.mockRestore();
   });
 });

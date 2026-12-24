@@ -2,6 +2,7 @@ import { View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { commonTexts, useLoadingDelay, useMessages, type SpinnerProps as CoreSpinnerProps } from '@tofygo/core';
 import { useTokens } from '../TofyProvider/context.ts';
+import { useLiveRegion } from '../internal/announce.ts';
 import { useInk } from '../internal/ink.ts';
 import { animate, curve, fade, type Keyframes } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
@@ -41,7 +42,8 @@ export function Spinner({ label, size = 'md', delayed = true, tone = 'default', 
   const t = useTokens();
   const ink = useInk();
   const waiting = useLoadingDelay(true, delayed ? {} : { showAfter: 0 }) === 'waiting';
-  const text = label ?? messages.loading;
+  const said = waiting ? undefined : (label ?? messages.loading);
+  const region = useLiveRegion(said);
   const width = t.spinner.size[size];
   const inherit = tone === 'inherit';
   const pressing = press(t);
@@ -51,7 +53,7 @@ export function Spinner({ label, size = 'md', delayed = true, tone = 'default', 
       ref={ref}
       testID={testID}
       style={[{ width, height: width / pawRatio }, style]}
-      {...(text && !waiting ? { role: 'progressbar', 'aria-label': text, 'aria-live': 'polite', 'aria-busy': true } : { 'aria-hidden': true })}
+      {...(said ? { ...region, role: 'progressbar', 'aria-label': said, 'aria-busy': true } : { 'aria-hidden': true })}
     >
       {!waiting && (
         <Animated.View style={animate([fade, t.motion.fade])}>

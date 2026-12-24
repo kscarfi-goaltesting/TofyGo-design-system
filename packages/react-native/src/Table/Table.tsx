@@ -8,7 +8,7 @@ import { IconButton } from '../IconButton/IconButton.tsx';
 import { Select } from '../Select/Select.tsx';
 import { Skeleton } from '../Skeleton/Skeleton.tsx';
 import { useTokens } from '../TofyProvider/context.ts';
-import { useAnnounce } from '../internal/announce.ts';
+import { useAnnounce, useLiveRegion } from '../internal/announce.ts';
 import { ChoiceBox } from '../internal/choice.tsx';
 import { RowContext, useContainer } from '../internal/container.tsx';
 import { InkContext } from '../internal/ink.ts';
@@ -29,6 +29,7 @@ export function Table<Row>({ caption, hideCaption, empty, size = 'md', testID, s
   const table = useTable(data);
   const count = table.count > 0 ? messages.selected(table.count) : '';
   useAnnounce(table.news, spoken);
+  const countRegion = useLiveRegion(count);
   const narrow = width === null ? !reached.includes('md') : width < token.narrow;
   const form = { ...data, table, size, caption };
   return (
@@ -36,7 +37,7 @@ export function Table<Row>({ caption, hideCaption, empty, size = 'md', testID, s
       {(!hideCaption || count !== '') && (
         <View style={[styles.top, { gap: token.gap }]}>
           {!hideCaption && <Text style={[token.caption, { color: token.text }]}>{caption}</Text>}
-          <Text accessibilityLiveRegion="polite" style={[t.type.helper, { color: token.soft }]}>
+          <Text {...countRegion} style={[t.type.helper, { color: token.soft }]}>
             {count}
           </Text>
         </View>

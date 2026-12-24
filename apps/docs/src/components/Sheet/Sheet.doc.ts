@@ -25,7 +25,7 @@ export default {
   ],
   behavior: [
     { topic: 'Boy', text: '`md` ekranın yarısını, `lg` onda dokuzunu, `full` tamamını geçmez. Kısa içerikte panel kısalır.' },
-    { topic: 'Çekme', text: 'Üçte biri indiyse ya da hızla atıldıysa kapanır, yoksa yerine döner.' },
+    { topic: 'Çekme', text: 'Üçte biri indiyse ya da hızla atıldıysa kapanır, yoksa yerine döner. Uygulama kapatmazsa panel yine yerine çıkar.' },
     { topic: 'Geniş pencere', text: 'En çok 680 px genişler ve altta ortalı durur.' },
     { topic: 'Ekran klavyesi', text: 'Panel klavyenin üstüne çıkar.' },
     { topic: 'Dar kap', text: 'Panel ekranın genişliğini doldurur. Kenar boşluğu 24 pikselde kalır.' },
@@ -51,11 +51,11 @@ export default {
   accessibility: {
     keyboard: [
       { keys: 'Tab', does: 'Yalnızca panelin içinde gezer.' },
-      { keys: 'Escape', does: 'Paneli kapatır, odak onu açan butona döner.' },
+      { keys: 'Escape', does: 'Paneli kapatır. Web’de odak onu açan butona döner.' },
       { keys: 'Yukarı ve Aşağı ok', does: 'Uzun içerikteyken içeriği kaydırır.' },
     ],
     says: ['New words, dialog'],
-    notes: ['Klavyeyle açılınca odak halkası panelin kenarında görünür.', 'Çekerek yapılan tek iş kapatmadır ve butonla da yapılır.', 'Android geri tuşu paneli kapatır.'],
+    notes: ['Klavyeyle açılınca odak halkası panelin kenarında görünür.', 'Çekerek yapılan tek iş kapatmadır ve butonla da yapılır.', 'Android geri tuşu ve iOS’ta iki parmakla Z çizmek paneli kapatır.', 'Kapanınca telefonda okuyucunun odağını sistem döndürür. Bileşen de açan butonu gösterir; gerçek cihazda elle denenir.'],
   },
   related: ['Dialog', 'Popover', 'DropdownMenu'],
 } satisfies ComponentDoc;

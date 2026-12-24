@@ -1,10 +1,11 @@
 import { type Ref } from 'react';
-import { StyleSheet, Text, useWindowDimensions, View, type HostInstance, type LayoutChangeEvent, type StyleProp, type ViewStyle } from 'react-native';
+import { StyleSheet, Text, View, type HostInstance, type LayoutChangeEvent, type StyleProp, type ViewStyle } from 'react-native';
 import Animated from 'react-native-reanimated';
 import type { LetterTileSize, LetterTileStatus } from '@tofygo/core';
 import { useReducedMotion, useTokens } from '../TofyProvider/context.ts';
 import { animate, fade, type Keyframes } from './motion.ts';
 import { PressBox } from './press.tsx';
+import { useTextScale } from './text-scale.ts';
 import { FaceBadge, pat } from './word-face.tsx';
 
 /** Harfin geldiği yer, yeni yuvasına göre. `key` değişince hareket yeniden başlar. */
@@ -43,9 +44,8 @@ export function LetterBox({ letter, name, status = 'idle', size = 'lg', onPress,
   const t = useTokens();
   const reduced = useReducedMotion();
   const token = t.letterTile;
-  const { fontScale } = useWindowDimensions();
   // Taş yazıyla birlikte büyür: "m" yanlardan, "p" ile "q" kuyruğundan taşmaz.
-  const em = token.type[size].fontSize * fontScale;
+  const em = token.type[size].fontSize * useTextScale(token.type[size].fontSize);
   const away = letter === null || status === 'placed';
   const mark = status === 'correct' || status === 'not-yet' ? status : null;
   const key = mark === 'not-yet' ? 'notYet' : 'correct';

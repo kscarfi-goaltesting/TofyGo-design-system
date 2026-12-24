@@ -17,8 +17,7 @@ export function Heading({ children, level, size = sizeOf(level), align, lang, te
   const ink = useInk();
   const wide = useAtLeast('lg');
   const token = t.type[size][wide ? 'wide' : 'narrow'];
-  const { scale, onTextLayout } = useWholeWords(children, token.fontSize);
-  const type = scale < 1 ? { ...token, fontSize: token.fontSize * scale, lineHeight: token.lineHeight * scale } : token;
+  const { type, onTextLayout } = useWholeWords(children, token);
   const displayType = useDisplayType(type);
   const rowItem = useRowItem();
   return (

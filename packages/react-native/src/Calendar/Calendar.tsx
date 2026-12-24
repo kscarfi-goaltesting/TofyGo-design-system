@@ -8,7 +8,7 @@ import { Icon } from '../Icon/Icon.tsx';
 import { IconButton } from '../IconButton/IconButton.tsx';
 import { SegmentedControl } from '../SegmentedControl/SegmentedControl.tsx';
 import { useTokens } from '../TofyProvider/context.ts';
-import { announce } from '../internal/announce.ts';
+import { announce, useLiveRegion } from '../internal/announce.ts';
 import { useUpTo } from '../internal/container.tsx';
 import { animate, fade, transition, type Keyframes } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
@@ -37,6 +37,7 @@ export function Calendar({ label, value, defaultValue, onChange, min, max, isUna
   // Ölçülene kadar kap geniş sayılır.
   const [width, setWidth] = useState(Infinity);
   const view = useCalendarView({ value, defaultValue, onChange, min, max, isUnavailable }, locale);
+  const titleRegion = useLiveRegion(view.title);
   const upTo = useUpTo(7 * token.day[size]);
   // Gün kutusu 48 px, içindeki sayı 20 px'tir: kutular kabın iç boşluğuna taşınca sayılar yazıyla aynı hizada başlar ve yedi gün telefona sığar.
   const short = Math.max(0, 7 * token.day.md - width);
@@ -72,7 +73,7 @@ export function Calendar({ label, value, defaultValue, onChange, min, max, isUna
       <View style={{ gap: token.gap, marginHorizontal: narrow ? 0 : -short / 2 }}>
         <View style={[styles.row, { gap: token.gap }]}>
           <IconButton icon={ChevronLeftIcon} label={part === 'day' ? messages.previousMonth : common.previous} size="md" disabled={!view.canPrevious} onPress={() => turn(-1)} />
-          <View style={styles.cell} accessibilityLiveRegion="polite">
+          <View style={styles.cell} {...titleRegion}>
             <Heading level={3} size="card" align="center">
               {view.title}
             </Heading>

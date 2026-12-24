@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { totalVisitedDays, useLocale, useMessages, VisitedDaysTexts, visitedWeek, weekdayNames, type VisitedDaysProps as CoreVisitedDaysProps } from '@tofygo/core';
 import { useTokens } from '../TofyProvider/context.ts';
@@ -8,6 +8,7 @@ import { animate, fade, settleFrom } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { PawPrint, pawRatio } from '../internal/paw.tsx';
 import { fromTokens } from '../internal/styles.ts';
+import { useTextScale } from '../internal/text-scale.ts';
 
 export interface VisitedDaysProps extends CoreVisitedDaysProps, NativeProps {}
 
@@ -27,10 +28,10 @@ export function VisitedDays({ days, today, total, size = 'md', testID, style, re
   const short = weekdayNames(locale, 'short');
   const { gap } = token;
   // Yer yazıyla birlikte büyür: yazı iki katına çıkınca gün adları sığmaz, sıra alta iner.
-  const { fontScale } = useWindowDimensions();
+  const grown = useTextScale(t.type.helper.fontSize);
   const week = 7 * token.spot[size] + 6 * gap;
   const room = width === 0 ? week : Math.min(width, week);
-  const columns = Math.max(1, Math.min(7, Math.floor((room + gap) / (token.least * fontScale + gap))));
+  const columns = Math.max(1, Math.min(7, Math.floor((room + gap) / (token.least * grown + gap))));
   const spot = Math.floor((room - (columns - 1) * gap) / columns);
   const inner = spot - 2 * t.lineWidth.control;
   const sway = token.sway[size];

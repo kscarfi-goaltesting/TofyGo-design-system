@@ -1,5 +1,5 @@
 import { useRef, useState, type ReactNode } from 'react';
-import { StyleSheet, Text, useWindowDimensions, View, type LayoutRectangle } from 'react-native';
+import { StyleSheet, Text, View, type LayoutRectangle } from 'react-native';
 import { GestureDetector, GestureHandlerRootView, usePanGesture } from 'react-native-gesture-handler';
 import Animated, { Easing, LinearTransition, useAnimatedStyle, useSharedValue, type SharedValue } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
@@ -15,6 +15,7 @@ import type { NativeProps } from '../internal/native-props.ts';
 import { Picture } from '../internal/picture.tsx';
 import { StateLayer } from '../internal/StateLayer.tsx';
 import { fromTokens } from '../internal/styles.ts';
+import { useTextScale } from '../internal/text-scale.ts';
 import { FaceBadge, faceState, pat } from '../internal/word-face.tsx';
 
 export interface ProcessFramesProps extends CoreProcessFramesProps, NativeProps {}
@@ -31,10 +32,10 @@ export function ProcessFrames({ size = 'md', testID, style, ref, ...props }: Pro
   const upTo = useUpTo(t.processFrames.width[size]);
   const { reached, width, onLayout } = useContainer();
   const strip = reached.includes('md');
-  const { gap, least } = t.processFrames;
-  const { fontScale } = useWindowDimensions();
+  const { gap, least, caption } = t.processFrames;
+  const grown = useTextScale(caption.fontSize);
   // Sütun yazıyla birlikte genişler: büyük yazıda kelime bölünmez, kareler alt alta iner.
-  const fits = width === null ? Infinity : Math.max(1, Math.floor((width + gap) / (least * fontScale + gap)));
+  const fits = width === null ? Infinity : Math.max(1, Math.floor((width + gap) / (least * grown + gap)));
   const columns = Math.min(fits, strip ? across(props.frames.length) : props.answer || (size === 'lg' && !reached.includes('sm')) ? 1 : 2);
   // Yüzde ile boşluk toplanamaz: sütunun eni ölçülen kaptan hesaplanır.
   const column = columns === 1 ? ('100%' as const) : width === null ? `${Math.floor(94 / columns)}%` as const : Math.floor((width - gap * (columns - 1)) / columns);
@@ -62,14 +63,14 @@ const WORDS = 80;
 function Body({ frame, step, beside }: { frame: ProcessFrame; step?: number; beside?: number | undefined }) {
   const t = useTokens();
   const token = t.processFrames;
-  const { fontScale } = useWindowDimensions();
+  const grown = useTextScale(token.caption.fontSize);
   return (
     <>
       <View style={beside === undefined ? undefined : { width: beside, flexShrink: 0 }}>
         <Picture source={frame.source} word={frame.word} scene={frame.scene} alt={frame.alt} ratio="4:3" corner="inner" />
       </View>
       {(frame.caption ?? step) !== undefined && (
-        <View style={[styles.text, { gap: t.space.xs }, beside === undefined ? { paddingHorizontal: token.padding, paddingBottom: step === undefined ? 0 : token.padding }  : [styles.words, { flexBasis: WORDS * fontScale }]]}>
+        <View style={[styles.text, { gap: t.space.xs }, beside === undefined ? { paddingHorizontal: token.padding, paddingBottom: step === undefined ? 0 : token.padding }  : [styles.words, { flexBasis: WORDS * grown }]]}>
           {step !== undefined && (
             <Text aria-hidden style={[token.number, { color: token.numberColor }]}>
               {step}

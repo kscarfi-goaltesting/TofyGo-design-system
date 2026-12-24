@@ -1,9 +1,10 @@
 import { Children } from 'react';
 import { PixelRatio, StyleSheet, useWindowDimensions, View } from 'react-native';
-import type { GridProps as CoreGridProps } from '@tofygo/core';
+import { realLimit, type GridProps as CoreGridProps } from '@tofygo/core';
 import { useTokens } from '../TofyProvider/context.ts';
 import { RowContext, useContainer, useRowItem } from '../internal/container.tsx';
 import type { NativeProps } from '../internal/native-props.ts';
+import { textScale } from '../internal/text-scale.ts';
 
 export interface GridProps extends CoreGridProps, NativeProps {}
 
@@ -15,8 +16,8 @@ export function Grid({ children, itemWidth = 'md', maxColumns = Infinity, gap = 
   const space = t.space[gap];
   const across = width ?? window.width;
   // Yazı büyüyünce parça da genişler, sütun azalır: öğretilen kelime ortadan bölünmez.
-  const least = t.grid.item[itemWidth] * Math.max(1, window.fontScale);
-  const columns = Math.max(1, Math.min(maxColumns, Math.floor((across + space) / (least + space))));
+  const least = t.grid.item[itemWidth] * Math.max(1, textScale(t.type.body.fontSize, window.fontScale));
+  const columns = Math.max(1, Math.min(realLimit(maxColumns) ?? Infinity, Math.floor((across + space) / (least + space))));
   // Ekran noktasına yuvarlanır: toplam kabı bir kesir bile aşarsa son sütun alta düşer.
   const cell = Math.floor(((across - space * (columns - 1)) / columns) * PixelRatio.get()) / PixelRatio.get();
   return (

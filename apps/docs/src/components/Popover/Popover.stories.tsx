@@ -32,7 +32,7 @@ export const Overview: Story = {
       <Stack gap="lg">
         {popoverSizes.map((size) => (
           <Stack key={size} gap="xs">
-            <Popover {...args} size={size} open />
+            <Popover {...args} size={size} open onOpenChange={() => {}} />
           </Stack>
         ))}
       </Stack>

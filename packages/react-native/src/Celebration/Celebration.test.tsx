@@ -1,4 +1,5 @@
 import { act, userEvent } from '@testing-library/react-native';
+import { AccessibilityInfo } from 'react-native';
 import { render } from '../../test/render.tsx';
 import { Celebration } from './Celebration.tsx';
 
@@ -21,6 +22,19 @@ describe('Celebration', () => {
     await wait(1000);
     expect(getByText('Task done!')).toBeVisible();
     expect(getByText('2 more ink drops')).toBeVisible();
+  });
+
+  it('okuyucunun imleci başlığa ancak başlık görününce geçer', async () => {
+    const focus = jest.spyOn(AccessibilityInfo, 'sendAccessibilityEvent').mockImplementation(() => {});
+    const { getByText } = await render(<Celebration kind="task" title="Task done!" stars={3} onAction={() => {}} />);
+    await wait(200);
+    expect(getByText('Task done!')).not.toBeVisible();
+    expect(focus).not.toHaveBeenCalled();
+    await wait(1500);
+    expect(getByText('Task done!')).toBeVisible();
+    await wait(250);
+    expect(focus.mock.calls.map(([, event]) => event)).toEqual(['focus']);
+    focus.mockRestore();
   });
 
   it('şehirde damga vardır, yıldız yoktur', async () => {

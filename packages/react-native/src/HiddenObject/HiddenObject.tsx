@@ -116,7 +116,7 @@ export function HiddenObject({ label, scene, source, alt, objects, onFound, onDo
   return (
     <View ref={ref} testID={testID} role="group" aria-label={label} style={[upTo, { gap: token.gap }, style]}>
       {/* Sahneye parmakla dokunulur. Klavye ve ekran okuyucu aynı işi alttaki listeden yapar. */}
-      <Pressable accessible={false} focusable={false} testID="scene" onPressIn={down} onPress={touch} onLayout={({ nativeEvent: { layout } }) => setSize(layout)} style={[styles.scene, { aspectRatio: sceneAspectRatio, borderRadius: token.radius }]}>
+      <Pressable android_disableSound accessible={false} focusable={false} testID="scene" onPressIn={down} onPress={touch} onLayout={({ nativeEvent: { layout } }) => setSize(layout)} style={[styles.scene, { aspectRatio: sceneAspectRatio, borderRadius: token.radius }]}>
         {/* Çocukları dokunuş almaz: yer hep sahneye göre ölçülür. */}
         <View style={styles.layer}>
           {picture && <Image source={picture} accessible role="img" aria-label={alt} style={styles.picture} resizeMode="cover" fadeDuration={0} />}

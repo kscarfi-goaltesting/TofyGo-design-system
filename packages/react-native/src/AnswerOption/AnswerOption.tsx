@@ -1,5 +1,5 @@
 import { use } from 'react';
-import { Image, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { Image, StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { AnswerOptionTexts, useMessages, type AnswerOptionProps as CoreAnswerOptionProps } from '@tofygo/core';
 import { wordSources } from '@tofygo/art/native';
@@ -12,6 +12,7 @@ import type { NativeProps } from '../internal/native-props.ts';
 import { PressBox } from '../internal/press.tsx';
 import { SettledContext } from '../internal/settled.ts';
 import { StateLayer } from '../internal/StateLayer.tsx';
+import { useTextScale } from '../internal/text-scale.ts';
 import { FaceBadge } from '../internal/word-face.tsx';
 import { VisuallyHidden } from '../VisuallyHidden/VisuallyHidden.tsx';
 
@@ -24,8 +25,8 @@ export function AnswerOption({ value, label, status = 'idle', onChoose, word, so
   const messages = useMessages(AnswerOptionTexts);
   const t = useTokens();
   const settled = use(SettledContext);
-  const { fontScale } = useWindowDimensions();
   const token = t.answerOption;
+  const grown = useTextScale(token.type.fontSize);
   const grid = layout === 'grid';
   const open = status === 'idle' && onChoose !== undefined;
   const found = status === 'correct' || status === 'revealed';
@@ -76,7 +77,7 @@ export function AnswerOption({ value, label, status = 'idle', onChoose, word, so
       {image && (
         <Image source={image} style={{ width: picture, height: picture, maxWidth: '100%' }} resizeMode="contain" accessible={false} />
       )}
-      <View style={grid ? styles.caption : [styles.label, { flexBasis: LABEL * fontScale }]}>
+      <View style={grid ? styles.caption : [styles.label, { flexBasis: LABEL * grown }]}>
         <Text accessibilityLanguage={lang} style={[token.type, { color: t.text.default }, grid && styles.center]}>
           {label}
         </Text>

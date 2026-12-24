@@ -9,8 +9,8 @@
  * Her katman kendi `Modal`'ında durur: ekran okuyucu arkayı okumaz, Android geri tuşu kapatır, bağlamlar kendiliğinden geçer.
  *   <AnchoredLayer anchor={{ ref: button, isOpen, onOpenChange }} title={label} width={t.popover.width.sm}>…</AnchoredLayer>
  */
-import { createContext, use, useCallback, useEffect, useEffectEvent, useMemo, useRef, useState, type ReactNode, type Ref, type RefObject } from 'react';
-import { Keyboard, KeyboardAvoidingView, Modal, Platform, ScrollView, StyleSheet, useWindowDimensions, View, type HostInstance, type ScrollViewInstance, type StyleProp, type TextInputInstance, type ViewProps, type ViewStyle } from 'react-native';
+import { createContext, use, useCallback, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type Ref, type RefObject } from 'react';
+import { Keyboard, KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleSheet, useWindowDimensions, View, type HostInstance, type ScrollViewInstance, type StyleProp, type TextInputInstance, type ViewProps, type ViewStyle } from 'react-native';
 import { GestureDetector, GestureHandlerRootView, usePanGesture } from 'react-native-gesture-handler';
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming, type AnimatedProps } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
@@ -21,14 +21,16 @@ import { Heading } from '../Heading/Heading.tsx';
 import { IconButton } from '../IconButton/IconButton.tsx';
 import { Text } from '../Text/Text.tsx';
 import { TokensContext, useReducedMotion, useTokens } from '../TofyProvider/context.ts';
-import { moveFocus } from './announce.ts';
+import { moveFocus, useFocusWhenSeen } from './announce.ts';
 import { ContainerProvider, RowContext, useAtLeast } from './container.tsx';
 import { InkContext } from './ink.ts';
 import { InterruptArea, useInterrupt } from './interrupt.tsx';
 import { animate, fade, fadeOut, slideDown, slideUp, type Keyframes } from './motion.ts';
+import { latestPress, OpenerContext, stillThere } from './opener.ts';
 import { useWindowInsets } from './screen.ts';
 import { fromTokens } from './styles.ts';
 import { SurfaceContext } from './surface.ts';
+import { LayerContext, useToastStage } from './toast-stage.ts';
 import { TriggerProvider } from './trigger.tsx';
 
 /** `OverlayPreview` içinde miyiz? */
@@ -88,14 +90,14 @@ export function AnchoredLayer({ anchor, title, width, placement = 'bottom', alig
     ) : null;
   if (narrow)
     return (
-      <Shell open={anchor.isOpen} onClose={close} label={title} scrim onGone={() => moveFocus(anchor.ref.current)}>
+      <Shell open={anchor.isOpen} onClose={close} label={title} scrim opener={anchor.ref}>
         <BottomPanel testID={testID} ref={ref} style={style} title={title} list={list} startAt={startAt} onClose={close} drag>
           {children}
         </BottomPanel>
       </Shell>
     );
   return (
-    <Shell open={anchor.isOpen} onClose={close} label={title} onGone={() => moveFocus(anchor.ref.current)}>
+    <Shell open={anchor.isOpen} onClose={close} label={title} opener={anchor.ref}>
       <PlacedPanel anchor={anchor.ref} placement={placement} align={align} still={still} width={width} testID={testID} ref={ref} style={style}>
         <Frame title={header ? title : undefined} padding={padding} list={list} startAt={startAt} onClose={close}>
           {children}
@@ -206,7 +208,8 @@ interface ShellProps {
   dismissable?: boolean | undefined;
   scrim?: boolean | undefined;
   label: string;
-  onGone?: (() => void) | undefined;
+  /** Kapanınca okuyucunun imlecinin döneceği öğe. Verilmezse katmanı açan basıştan bulunur. */
+  opener?: RefObject<HostInstance | null> | undefined;
   children: ReactNode;
 }
 
@@ -244,7 +247,7 @@ function useTurn(open: boolean, isMounted: boolean, closing: boolean): boolean {
 }
 
 /** Katmanın penceresi: perde, dışarı dokunma, geri tuşu, geliş ve gidiş. */
-function Shell({ open, onClose, dismissable = true, scrim = false, label, onGone, children }: ShellProps) {
+function Shell({ open, onClose, dismissable = true, scrim = false, label, opener, children }: ShellProps) {
   const { phase, isMounted, finish } = usePresence(open, useReducedMotion() ? timing.reduced : timing.close);
   const closing = phase === 'closing';
   const ready = useTurn(open, isMounted, closing);
@@ -255,18 +258,26 @@ function Shell({ open, onClose, dismissable = true, scrim = false, label, onGone
     if (target) first.current = target;
   }, []);
   useInterrupt(closing, finish);
+  // Panel belirerek gelir. İmleç görünmeyen başlığa gitmez, belirmesi bitince geçer.
+  useFocusWhenSeen(first, isShown && !closing, useTokens().motion.fade.duration);
+  // Açan öğe çizimi değiştirmez, yalnızca kapanınca okunur: durumda değil ref'te durur.
+  const outer = use(OpenerContext);
+  const openers = useRef<readonly HostInstance[]>([]);
+  useLayoutEffect(() => {
+    if (!open) return;
+    const own = opener?.current;
+    openers.current = [...(own ? [own] : latestPress()), ...outer.current];
+  }, [open, opener, outer]);
   if (!isMounted || !ready) return null;
-  const show = () => {
-    moveFocus(first.current);
-    setShown(true);
-  };
   return (
-    <Modal visible transparent animationType="none" statusBarTranslucent navigationBarTranslucent supportedOrientations={['portrait', 'portrait-upside-down', 'landscape-left', 'landscape-right']} onRequestClose={onClose} onShow={show} aria-label={label}>
+    <Modal visible transparent animationType="none" statusBarTranslucent navigationBarTranslucent supportedOrientations={['portrait', 'portrait-upside-down', 'landscape-left', 'landscape-right']} onRequestClose={onClose} onShow={() => setShown(true)} aria-label={label}>
       <FocusContext value={setFirst}>
         <ShownContext value={isShown}>
-          <Room closing={closing} scrim={scrim} onOutsidePress={dismissable && !closing ? onClose : undefined} onGone={onGone}>
-            {children}
-          </Room>
+          <OpenerContext value={openers}>
+            <Room closing={closing} scrim={scrim} onClose={onClose} onOutsidePress={dismissable && !closing ? onClose : undefined}>
+              {children}
+            </Room>
+          </OpenerContext>
         </ShownContext>
       </FocusContext>
     </Modal>
@@ -274,28 +285,34 @@ function Shell({ open, onClose, dismissable = true, scrim = false, label, onGone
 }
 
 /** `Modal` ayrı bir köktür: dokunuşu izleyen alan ve sürükleme kökü burada yeniden kurulur. */
-function Room({ closing, scrim, onOutsidePress, onGone, children }: { closing: boolean; scrim: boolean; onOutsidePress: (() => void) | undefined; onGone: (() => void) | undefined; children: ReactNode }) {
+function Room({ closing, scrim, onClose, onOutsidePress, children }: { closing: boolean; scrim: boolean; onClose: () => void; onOutsidePress: (() => void) | undefined; children: ReactNode }) {
   const t = lift(useTokens());
   const [settled, setSettled] = useState(false);
   useInterrupt(!settled, () => setSettled(true));
-  const gone = useEffectEvent(() => onGone?.());
+  const openers = use(OpenerContext);
+  const gone = useEffectEvent(() => moveFocus(stillThere(openers.current)));
   useEffect(() => () => gone(), []);
   const phase = useMemo(() => ({ closing, settled }), [closing, settled]);
+  const toast = useToastStage(closing);
   return (
     <GestureHandlerRootView style={styles.fill}>
       <InterruptArea>
         {scrim && <Animated.View style={[StyleSheet.absoluteFill, { backgroundColor: t.overlay.scrim }, closing ? animate([fadeOut, t.motion.fade]) : !settled && animate([fade, t.motion.fade])]} />}
         <View testID="overlay-outside" style={StyleSheet.absoluteFill} onStartShouldSetResponder={() => true} onResponderRelease={onOutsidePress} />
-        <KeyboardAvoidingView behavior="padding" style={[styles.fill, styles.open]}>
-          <PhaseContext value={phase}>
-            <TokensContext value={t}>
-              <InkContext value={t.text.default}>
-                {/* Dıştaki bir Tooltip'in bağı katmanın içindeki butonlara geçmesin. */}
-                <TriggerProvider value={null}>{children}</TriggerProvider>
-              </InkContext>
-            </TokensContext>
-          </PhaseContext>
+        {/* VoiceOver'da iki parmakla çizilen Z, Android'in geri tuşu gibi her zaman kapatır. */}
+        <KeyboardAvoidingView behavior="padding" onAccessibilityEscape={onClose} style={[styles.fill, styles.open]}>
+          <LayerContext value={toast.id}>
+            <PhaseContext value={phase}>
+              <TokensContext value={t}>
+                <InkContext value={t.text.default}>
+                  {/* Dıştaki bir Tooltip'in bağı katmanın içindeki butonlara geçmesin. */}
+                  <TriggerProvider value={null}>{children}</TriggerProvider>
+                </InkContext>
+              </TokensContext>
+            </PhaseContext>
+          </LayerContext>
         </KeyboardAvoidingView>
+        {toast.region}
       </InterruptArea>
     </GestureHandlerRootView>
   );
@@ -376,6 +393,15 @@ function BottomPanel({ drag = false, tallest, maxWidth, style, testID, ref, chil
   const { duration, easing } = t.motion.open;
   const back = Easing.bezier(...easing);
   const { onClose } = frame;
+  // Bırakılan panel kapanmadıysa ya da kapanırken yeniden açıldıysa yarı yolda kalmaz, yerine döner.
+  const [dropped, setDropped] = useState(0);
+  useEffect(() => {
+    if (!closing) offset.set(withTiming(0, { duration, easing: Easing.bezier(...easing) }));
+  }, [closing, dropped, offset, duration, easing]);
+  const drop = () => {
+    onClose();
+    setDropped((count) => count + 1);
+  };
   const pan = usePanGesture({
     enabled: drag && !closing,
     testID: 'overlay-drag',
@@ -386,7 +412,7 @@ function BottomPanel({ drag = false, tallest, maxWidth, style, testID, ref, chil
     },
     onDeactivate: (event) => {
       'worklet';
-      if (offset.value > height.value / 3 || event.velocityY > FLICK) scheduleOnRN(onClose);
+      if (offset.value > height.value / 3 || event.velocityY > FLICK) scheduleOnRN(drop);
       else offset.value = withTiming(0, { duration, easing: back });
     },
   });
@@ -553,9 +579,19 @@ function Frame({ title, description, actions, onClose, padding, list, startAt, g
           <RowContext value={roomy || 'fill'}>{actions}</RowContext>
         </View>
       )}
+      {!head && setFirst && <ReaderClose label={messages.close} onClose={onClose} />}
     </>
   );
 }
+
+/**
+ * Başlıksız katmanın kapatma butonu. Dışarı dokunmak gören içindir: okuyucu dışarıdaki alanı bulamaz, TalkBack'te geri
+ * hareketini bilmeyen de katmanda kalırdı. Sondadır; okuyucu katmana girince önce içeriği bulur.
+ */
+const ReaderClose = ({ label, onClose }: { label: string; onClose: () => void }) => (
+  // Bir noktaya VoiceOver'ın benzettiği dokunuş isabet etmeyebilir, etkinleştirme doğrudan dinlenir.
+  <Pressable android_disableSound role="button" aria-label={label} focusable={false} tabIndex={-1} onPress={onClose} onAccessibilityTap={onClose} style={styles.reader} />
+);
 
 const styles = StyleSheet.create({
   fill: { flex: 1 },
@@ -570,6 +606,8 @@ const styles = StyleSheet.create({
   flush: { borderLeftWidth: 0, borderRightWidth: 0 },
   placed: { position: 'absolute' },
   unseen: { opacity: 0 },
+  // Saydamlık verilmez: iOS saydam öğeyi okuyucuya da göstermez.
+  reader: { position: 'absolute', bottom: 0, left: '50%', width: 1, height: 1, outlineWidth: 0 },
   row: { flexDirection: 'row', alignItems: 'flex-start' },
   grow: { flex: 1 },
   handle: { alignSelf: 'center' },

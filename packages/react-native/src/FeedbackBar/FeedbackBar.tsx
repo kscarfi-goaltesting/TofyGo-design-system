@@ -15,6 +15,7 @@ import { useInterrupt } from '../internal/interrupt.tsx';
 import { BesideLine } from '../internal/line-box.tsx';
 import { animate, fade, fadeOut, slideDown, slideUp } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
+import { textScale } from '../internal/text-scale.ts';
 
 export interface FeedbackBarProps extends CoreFeedbackBarProps, NativeProps {}
 
@@ -105,9 +106,9 @@ const Panel = memo(
             <TofyStage motion={kind} delay={moment.start} alt="" style={{ alignSelf: 'flex-end', marginTop: room - side * (1 - trim.bottom), marginBottom: -side * trim.bottom, marginLeft: -side * trim.start, marginRight: -side * trim.end, flexShrink: 0 }} />
           )}
           {/* Sınır yazıyla birlikte büyür: büyük yazıda cümle harf harf inmez, Tofy'nin altına geçer. */}
-          <View style={[styles.text, { minWidth: token.textWidth * window.fontScale }]}>
+          <View style={[styles.text, { minWidth: token.textWidth * textScale(t.type.body.fontSize, window.fontScale) }]}>
             {/* İkon yazının ilk satırıyla ortalanır. */}
-            <View style={[styles.title, { gap: t.space.xs, minHeight: t.size.icon.md, paddingTop: Math.max(0, (t.size.icon.md - t.type.card.narrow.lineHeight * window.fontScale) / 2) }]}>
+            <View style={[styles.title, { gap: t.space.xs, minHeight: t.size.icon.md, paddingTop: Math.max(0, (t.size.icon.md - t.type.card.narrow.lineHeight * textScale(t.type.card.narrow.lineHeight, window.fontScale)) / 2) }]}>
               <BesideLine type={t.type.card.narrow}>
                 <Icon {...icons[kind]} size="md" />
               </BesideLine>

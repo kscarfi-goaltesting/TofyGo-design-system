@@ -13,7 +13,7 @@ import { TaskStars } from '../TaskStars/TaskStars.tsx';
 import { Text } from '../Text/Text.tsx';
 import { useEffects, useReducedMotion, useTokens } from '../TofyProvider/context.ts';
 import { TofyStage } from '../TofyStage/TofyStage.tsx';
-import { moveFocus } from '../internal/announce.ts';
+import { useFocusWhenSeen } from '../internal/announce.ts';
 import { useRowItem } from '../internal/container.tsx';
 import { useMoment } from '../internal/moment.ts';
 import { animate, fade, rise, type Keyframes } from '../internal/motion.ts';
@@ -53,13 +53,14 @@ function Show({ kind, title, stars, city, ink, taskNumber, actionLabel, onAction
   });
   const open = useEffectEvent(() => {
     if (reduced) cheer();
-    moveFocus(heading.current);
   });
   useEffect(() => open(), []);
   // Atlanan kutlamanın sesi de susar.
   useEffect(() => {
     if (reached === 2) cheer();
   }, [reached]);
+  // Başlık sırası gelene kadar saydamdır. İmleç ona belirince geçer; bir dokunuş sahneyi atlarsa o an.
+  useFocusWhenSeen(heading, shown >= 2, t.motion.fade.duration);
 
   return (
     <Animated.View ref={ref} testID={testID} style={[styles.screen, { backgroundColor: t.tone[tone].surface }, rowItem, reduced && animate([fade, t.motion.reduced]), style]}>

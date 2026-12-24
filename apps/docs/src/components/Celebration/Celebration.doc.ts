@@ -56,7 +56,7 @@ export default {
       { keys: 'Enter ya da Boşluk', does: 'Butona basar.' },
     ],
     says: ['You read it all!, heading level 1', '3 stars, image', '2 more ink drops', 'Continue, button'],
-    notes: ['Açılınca odak başlığa gider. Yazıların hepsi ilk andan okunur, görünmesi beklenmez.', 'Azaltılmış harekette son kare 150 ms içinde belirir.'],
+    notes: ['Web’de odak açılınca, telefonda başlık görününce başlığa gider. Yazıların hepsi ilk andan okunabilir.', 'Azaltılmış harekette son kare 150 ms içinde belirir.'],
   },
   related: ['TofyStage', 'Stamp', 'TaskStars', 'InkCounter', 'DayDone'],
 } satisfies ComponentDoc;

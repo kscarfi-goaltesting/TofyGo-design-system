@@ -1,23 +1,25 @@
-import { StyleSheet, Text, useWindowDimensions, View } from 'react-native';
-import { warnOnce, type IndicatorProps as CoreIndicatorProps } from '@tofygo/core';
+import { StyleSheet, Text, View } from 'react-native';
+import { clampNumber, warnOnce, type IndicatorProps as CoreIndicatorProps } from '@tofygo/core';
 import { useTofy, useTokens } from '../TofyProvider/context.ts';
 import { useFitItem } from '../internal/container.tsx';
 import type { NativeProps } from '../internal/native-props.ts';
+import { useTextScale } from '../internal/text-scale.ts';
 
 export interface IndicatorProps extends CoreIndicatorProps, NativeProps {}
 
-export function Indicator({ label, children, count, size = 'md', visible = true, testID, style, ref }: IndicatorProps) {
+export function Indicator({ label, children, count: given, size = 'md', visible = true, testID, style, ref }: IndicatorProps) {
   const t = useTokens();
   const { audience } = useTofy();
+  const count = given === undefined ? undefined : clampNumber(given, { min: 0 });
   const fitItem = useFitItem();
-  const { fontScale } = useWindowDimensions();
   const token = t.indicator;
+  const grown = useTextScale(token.type.fontSize);
   const counted = count !== undefined && audience === 'adult';
   if (count !== undefined && !counted) warnOnce('indicator:count', `Çocuk ekranında sayı kullanılmaz, yalnızca nokta çizildi: ${label}.`);
   const shown = visible && count !== 0;
   const gap = children ? token.gap : 0;
   const side = (counted ? token.count[size] : token.size[size]) + 2 * gap;
-  const reach = -(counted ? (side / 2 + token.padding) * fontScale : side / 2);
+  const reach = -(counted ? (side / 2 + token.padding) * grown : side / 2);
   const dot = (
     <View
       {...(shown ? { accessible: true, role: 'img' as const, 'aria-label': counted ? `${label}: ${count}` : label } : { 'aria-hidden': true })}

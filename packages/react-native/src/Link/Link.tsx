@@ -94,6 +94,7 @@ export function Link({ children, href, onPress, external = isOutside(href), stan
       role="link"
       aria-label={label}
       suppressHighlighting
+      // Android burada kendi dokunma sesini çalar: React Native `android_disableSound` değerini `Text`ten geçirmiyor (0.88).
       onPress={() => {
         effects.sound('tap');
         effects.haptic('tap');
