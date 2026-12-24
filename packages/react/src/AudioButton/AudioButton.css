@@ -1,0 +1,114 @@
+/* Yastık gibi bir buton. Çalarken çevresinde izi açılır, ses bitince silinir. */
+.tg-audio-button {
+  position: relative;
+  display: inline-grid;
+  gap: var(--tg-audio-button-gap);
+  justify-items: center;
+  max-inline-size: 100%;
+  vertical-align: middle;
+  --_size: var(--tg-audio-button-size-md);
+  --_corner: var(--tg-audio-button-radius-md);
+  --_halo: var(--tg-audio-button-halo-md);
+}
+
+.tg-audio-button:where([data-size='lg']) {
+  --_size: var(--tg-audio-button-size-lg);
+  --_corner: var(--tg-audio-button-radius-lg);
+  --_halo: var(--tg-audio-button-halo-lg);
+}
+
+.tg-audio-button:where([data-size='xl']) {
+  --_size: var(--tg-audio-button-size-xl);
+  --_corner: var(--tg-audio-button-radius-xl);
+  --_halo: var(--tg-audio-button-halo-xl);
+}
+
+.tg-audio-button__body {
+  position: relative;
+  display: grid;
+}
+
+.tg-audio-button__halo {
+  position: absolute;
+  inset: calc(-1 * var(--_halo));
+  border-radius: calc(var(--_corner) + var(--_halo));
+  background-color: var(--tg-audio-button-trace);
+  opacity: 0;
+  transform: scale(var(--tg-scale-rest));
+  transition:
+    opacity var(--tg-motion-fade),
+    transform var(--tg-motion-place);
+  pointer-events: none;
+}
+
+.tg-audio-button:where([data-playing]) .tg-audio-button__halo {
+  opacity: 1;
+  transform: none;
+}
+
+.tg-audio-button__press {
+  display: grid;
+  grid-template-areas: 'icon';
+  place-items: center;
+  inline-size: var(--_size);
+  block-size: var(--_size);
+  margin: 0;
+  padding: 0;
+  border: 0 solid transparent;
+  border-radius: var(--_radius);
+  background-color: var(--_fill);
+  color: var(--_ink);
+  --_radius: var(--_corner);
+  --_fill: var(--tg-audio-button-fill);
+  --_pressed: var(--tg-audio-button-pressed);
+  --_ink: var(--tg-audio-button-icon);
+}
+
+.tg-audio-button:where([data-slow]) .tg-audio-button__press {
+  --_fill: var(--tg-audio-button-slow-fill);
+  --_pressed: var(--tg-audio-button-slow-pressed);
+  --_ink: var(--tg-audio-button-slow-icon);
+}
+
+.tg-audio-button:where([data-disabled]) .tg-audio-button__press {
+  --_fill: var(--tg-audio-button-disabled-fill);
+  --_ink: var(--tg-audio-button-disabled-icon);
+}
+
+.tg-audio-button__icon,
+.tg-audio-button__wait {
+  display: grid;
+  grid-area: icon;
+}
+
+.tg-audio-button__icon {
+  transition: opacity var(--tg-motion-fade);
+}
+
+.tg-audio-button__icon:where([data-hidden]) {
+  opacity: 0;
+}
+
+.tg-audio-button__message {
+  max-inline-size: var(--tg-audio-button-message-width);
+  color: var(--tg-text-default);
+  font: var(--tg-audio-button-message);
+  text-align: center;
+  text-wrap: balance;
+  animation: tg-fade var(--tg-motion-fade) both;
+}
+
+@media (forced-colors: active) {
+  .tg-audio-button__press {
+    border: var(--tg-line-width-control) solid ButtonText;
+  }
+
+  .tg-audio-button:where([data-playing]) .tg-audio-button__press {
+    border: var(--tg-line-width-selected) solid Highlight;
+  }
+
+  .tg-audio-button:where([data-disabled]) .tg-audio-button__press {
+    border-color: GrayText;
+    color: GrayText;
+  }
+}
