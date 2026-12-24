@@ -49,4 +49,14 @@ describe('RangeSlider', () => {
     pointer('pointerup', right - 14 - (width - 28) / 2);
     expect(onChangeEnd.mock.calls).toEqual([[[50, 100]]]);
   });
+
+  it.each(['light', 'dark'] as const)('kapalıyken seçilen kısım şeritten ayrılır, topuz soluklaşır (%s)', async (theme) => {
+    const colors = (name: string) => getComputedStyle(document.querySelector(`.tg-slider__${name}`)!).backgroundColor;
+    const { update } = await render(<RangeSlider label="Ages" min={8} max={15} defaultValue={[9, 12]} />, { theme });
+    const open = colors('thumb');
+    await update(<RangeSlider label="Ages" min={8} max={15} defaultValue={[9, 12]} disabled />);
+    expect(colors('fill')).not.toBe(colors('track'));
+    expect(colors('cover')).toBe(colors('track'));
+    if (theme === 'dark') expect(colors('thumb')).not.toBe(open);
+  });
 });

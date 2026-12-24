@@ -1,6 +1,7 @@
 import { act, fireEvent } from '@testing-library/react-native';
 import { State } from 'react-native-gesture-handler';
 import { fireGestureHandler, getByGestureTestId } from 'react-native-gesture-handler/jest-utils';
+import { getTokens } from '@tofygo/tokens/native';
 import { render } from '../../test/render.tsx';
 import { RangeSlider } from './RangeSlider.tsx';
 
@@ -36,5 +37,14 @@ describe('RangeSlider', () => {
     await fireEvent(getByTestId('range-lane'), 'layout', layout);
     await drag(314, 164);
     expect(onChangeEnd.mock.calls).toEqual([[[50, 100]]]);
+  });
+
+  it.each(['light', 'dark'] as const)('kapalıyken seçilen kısım şeritten ayrılır, topuz soluklaşır (%s)', async (theme) => {
+    const { slider } = getTokens({ theme });
+    const screen = await render(<RangeSlider label="Ages" min={8} max={15} defaultValue={[9, 12]} disabled />, { theme });
+    const drawn = JSON.stringify(screen.toJSON());
+    for (const color of [slider.full.disabled, slider.empty.disabled, slider.knob.disabled]) expect(drawn).toContain(`"backgroundColor":"${color}"`);
+    expect(slider.full.disabled).not.toBe(slider.empty.disabled);
+    if (theme === 'dark') expect(drawn).not.toContain(`"backgroundColor":"${slider.knob.default}"`);
   });
 });
