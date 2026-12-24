@@ -76,7 +76,10 @@ export function AnswerOption({ value, label, status = 'idle', onChoose, word, so
       <Lit on={found || missed}>
         <StateLayer visible={status !== 'idle' && status !== 'disabled'} {...state} radius={token.radius} boxLine={line} settled={settled} />
         {image && (
-          <Image source={image} style={{ width: picture, height: picture, maxWidth: '100%' }} resizeMode="contain" accessible={false} />
+          // Bekleyen kart renksizdir: çizim lila bir lekenin üstünde durur, krem parçaları silinmez.
+          <View style={[styles.art, source === undefined && !found && !missed && { borderRadius: t.radius.full, backgroundColor: t.surface.picture }]}>
+            <Image source={image} style={{ width: picture, height: picture, maxWidth: '100%' }} resizeMode="contain" accessible={false} />
+          </View>
         )}
         {/* Sonuç yazının yanına sığmazsa alta iner, uzun kelime onun için bölünmez. */}
         <View style={grid ? styles.caption : [styles.label, { width: Math.max(LABEL, longestWord(label) * letterWidth * token.type.fontSize) * grown }]}>
@@ -117,5 +120,6 @@ const styles = StyleSheet.create({
   caption: { flexShrink: 1, maxWidth: '100%' },
   center: { textAlign: 'center' },
   result: { flexDirection: 'row', alignItems: 'center', maxWidth: '100%' },
+  art: { maxWidth: '100%' },
   word: { flexShrink: 1 },
 });

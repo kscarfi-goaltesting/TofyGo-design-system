@@ -49,6 +49,8 @@ Metin açık modda Night Train, koyu modda Morning'dir. Aşağıdaki tonlar yaln
 - Markada olmayan dört koyu ton (`#194829`, `#4F390F`, `#4E353D`, `#5F2840`) silindi. Palete raporun ikincil çubuğu için tek ton eklendi: `#876EBA`.
 - Nasıl yapıldığı: [0003](0003-token-mimarisi.md), “Işıklı parça”.
 
+**Kelime çizimi beyazda durmaz (24 Aralık).** Kitteki çizimlerin kenarı ve bazı parçaları krem: anahtarın halkası, çayın buharı, dondurmanın bir topu. Krem beyazda 1,1:1 kalıyor ve parça eksik çizilmiş gibi görünüyordu. Çizim değişmez; beyaz kartta arkasına `surface.picture` tonunda yuvarlak bir leke gelir. Renkli kartta gerekmez.
+
 **Odak halkası** markanınkidir: 4 px, 3 px boşlukla. Koyu yüzeyde ve Passport üstünde Street Light olur (Passport üstünde 3,73).
 
 **Silme (`critical`) yeni bir renk almaz.** Çöp kutusu ikonu ve "Sil" fiili taşır. Her zaman ikinci bir onay ister ve yalnızca `adult` ekranında bulunur.

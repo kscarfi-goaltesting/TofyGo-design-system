@@ -39,7 +39,7 @@ export function MemoryTile({ text, word, source, position, status, onPress, size
           back={
             <span className="tg-memory-tile__face" data-lit={matched || undefined}>
               <span className="tg-state" data-visible={matched || undefined} />
-              <WordFace text={text} word={word} source={source} size={size === 'md' ? 'sm' : 'md'} caption={matched} />
+              <WordFace text={text} word={word} source={source} size={size === 'md' ? 'sm' : 'md'} caption={matched} spot={!matched} />
               <FaceBadge status={matched ? 'correct' : null} />
             </span>
           }

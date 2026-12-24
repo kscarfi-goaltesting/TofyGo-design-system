@@ -31,7 +31,7 @@ export function WordCard({ text, word, source, onPress, status = 'idle', audio, 
       <span className="tg-state" data-visible={mark ? true : undefined} />
       {/* Basılan kartta kelimeyi buton söyler. Aynı yazı okuyucuya ikinci kez gelmez. */}
       <span id={wordId} className="tg-word-card__content" lang="en" aria-hidden={onPress ? true : undefined}>
-        <WordFace text={text} word={word} source={source} size={size} speaking={sound.speaking} />
+        <WordFace text={text} word={word} source={source} size={size} speaking={sound.speaking} spot={mark !== 'correct' && mark !== 'not-yet'} />
       </span>
       {mark && !onPress && (
         <span id={stateId} className="tg-hidden">

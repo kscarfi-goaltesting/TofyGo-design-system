@@ -50,7 +50,7 @@ function Piece({ item, status, second, joins, onPress }: PieceProps) {
       >
         <Lit on={lit}>
           <StateLayer {...state} radius={token.radius} boxLine={line} delay={delay} />
-          <WordFace text={item.text} word={item.word} source={item.source} size={picture ? 'sm' : 'md'} caption={!picture || matched} />
+          <WordFace text={item.text} word={item.word} source={item.source} size={picture ? 'sm' : 'md'} caption={!picture || matched} spot={!lit} />
           <FaceBadge status={mark} delay={delay} />
         </Lit>
       </PressBox>

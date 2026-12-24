@@ -35,6 +35,14 @@ describe('WordCard', () => {
     expect(onSound).toHaveBeenCalledWith('select');
   });
 
+  it('renksiz kartta çizim lekenin üstündedir, sonuçlanan kartta leke yoktur', async () => {
+    const { container, update } = await render(<WordCard text="key" word="key" />);
+    const ground = () => getComputedStyle(container.querySelector('.tg-word-face__art')!).backgroundColor;
+    expect(ground()).toBe('rgb(215, 203, 247)');
+    await update(<WordCard text="key" word="key" status="correct" />);
+    expect(ground()).toBe('rgba(0, 0, 0, 0)');
+  });
+
   it('durum yazıyla da görünür ve kartın adında okunur', async () => {
     const { container, getByRole, update } = await render(<WordCard text="key" word="key" status="selected" onPress={() => {}} />);
     await expect.element(getByRole('button', { name: 'key Picked', exact: true })).toBeVisible();

@@ -33,6 +33,12 @@
   transition: transform var(--tg-motion-lift);
 }
 
+/* Parmak izi gibi yuvarlak leke: çizim üstünden biraz taşar, çıkartma gibi durur. */
+.tg-spot {
+  border-radius: 50%;
+  background-color: var(--tg-surface-picture);
+}
+
 .tg-word-face__text {
   max-inline-size: 100%;
   /* token-dışı: yazı boyu token'dan gelir, kelime karta sığmazsa sığacağı kadar küçülür */

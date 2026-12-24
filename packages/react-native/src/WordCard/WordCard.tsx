@@ -35,7 +35,7 @@ export function WordCard({ text, word, source, onPress, status = 'idle', audio, 
   const inside = (
     <Lit on={lit}>
       <StateLayer {...faceState(t, mark)} radius={token.radius} boxLine={line} />
-      <WordFace text={text} word={word} source={source} size={size} speaking={sound.speaking} />
+      <WordFace text={text} word={word} source={source} size={size} speaking={sound.speaking} spot={!lit} />
     </Lit>
   );
   return (

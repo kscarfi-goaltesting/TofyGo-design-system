@@ -50,7 +50,7 @@ function Piece({ item, status, second, joins, onPress, onFocusChange, roving }: 
       aria-disabled={matched || undefined}
     >
       <span className="tg-state" data-visible={mark ? true : undefined} />
-      <WordFace text={item.text} word={item.word} source={item.source} size={picture ? 'sm' : 'md'} caption={!picture || matched} />
+      <WordFace text={item.text} word={item.word} source={item.source} size={picture ? 'sm' : 'md'} caption={!picture || matched} spot={status !== 'correct' && status !== 'not-yet'} />
       {mark && <span className="tg-hidden">{words[mark]}</span>}
       <FaceBadge status={mark} />
     </button>

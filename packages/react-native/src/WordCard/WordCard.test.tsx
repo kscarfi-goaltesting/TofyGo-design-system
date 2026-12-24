@@ -1,5 +1,6 @@
 import { act, userEvent } from '@testing-library/react-native';
 import type { AudioAdapter, AudioAdapterEvent, CreateAudio } from '@tofygo/core';
+import { getTokens } from '@tofygo/tokens/native';
 import { render } from '../../test/render.tsx';
 import { WordCard } from './WordCard.tsx';
 
@@ -20,6 +21,14 @@ describe('WordCard', () => {
     const { getByLabelText, queryByRole } = await render(<WordCard text="umbrella" word="umbrella" />);
     expect(getByLabelText('umbrella')).toBeTruthy();
     expect(queryByRole('button')).toBeNull();
+  });
+
+  it('renksiz kartta çizim lekenin üstündedir, sonuçlanan kartta leke yoktur', async () => {
+    const { surface } = getTokens();
+    const { toJSON, update } = await render(<WordCard text="key" word="key" />);
+    expect(JSON.stringify(toJSON())).toContain(surface.picture);
+    await update(<WordCard text="key" word="key" status="correct" />);
+    expect(JSON.stringify(toJSON())).not.toContain(surface.picture);
   });
 
   it('kartın tamamına basılır', async () => {

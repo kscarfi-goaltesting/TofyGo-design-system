@@ -19,7 +19,11 @@
   inset: 0;
 }
 
-/* Kelime çizimi beyaz kartın ortasında durur, kırpılmaz. */
+/* Kelime çizimi lila zeminin ortasında durur, kırpılmaz: krem kenarı beyazda silinirdi. */
+.tg-picture:where([data-kind='word']) {
+  background-color: var(--tg-surface-picture);
+}
+
 .tg-picture:where([data-kind='word']) .tg-picture__art {
   inset: 8%;
 }

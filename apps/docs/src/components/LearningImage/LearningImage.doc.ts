@@ -23,7 +23,7 @@ export default {
   behavior: [
     { topic: 'Boylar', text: '`md` en çok 280 px, `lg` en çok 560 px genişler. Dar kapta ikisi de kabı doldurur.' },
     { topic: 'Kaynak', text: 'Uygulamanın görseli `source` ile gelir. TofyGo çizimi için `word` ya da `scene` verilir.' },
-    { topic: 'Oran', text: 'Verilmezse 4:3, sahnede 16:9. Kelime çizimi kırpılmaz, beyaz zeminde ortalanır.' },
+    { topic: 'Oran', text: 'Verilmezse 4:3, sahnede 16:9. Kelime çizimi kırpılmaz, lila zeminde ortalanır.' },
     { topic: 'Hata hâli', text: 'Görsel gelmezse aynı yerde açık lila zemin ve anlatım yazar. Ekran kaymaz, soru cevaplanabilir kalır.' },
     { topic: 'Dar kap', text: 'Kabını doldurur ve oranını korur. Altındaki cümle alt satıra iner.' },
     { topic: 'Uzun metin', text: 'Yalnızca `caption` görünür, uzunsa alt satıra iner. Tek cümle yeğlenir.' },

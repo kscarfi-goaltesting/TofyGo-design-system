@@ -50,6 +50,11 @@
       "$type": "color",
       "$value": "{ref.night-train.900}",
       "$description": "Videonun arkası"
+    },
+    "picture": {
+      "$type": "color",
+      "$value": "{ref.dusk.300}",
+      "$description": "Kelime çiziminin arkasındaki leke. Krem kenar beyaz kartta silinmesin diye"
     }
   },
   "text": {

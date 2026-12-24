@@ -71,7 +71,7 @@ export function MemoryTile({ text, word, source, position, status, onPress, size
                       <StateLayer {...faceState({ ...t, wordFace }, 'correct')} radius={radius} boxLine={line} settled />
                     </Animated.View>
                   )}
-                  <WordFace text={text} word={word} source={source} size={size === 'md' ? 'sm' : 'md'} caption={matched} />
+                  <WordFace text={text} word={word} source={source} size={size === 'md' ? 'sm' : 'md'} caption={matched} spot={!matched} />
                   <FaceBadge status={matched ? 'correct' : null} delay={delay} />
                 </Lit>
               </View>
