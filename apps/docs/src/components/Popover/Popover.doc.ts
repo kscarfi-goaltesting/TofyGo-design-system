@@ -27,6 +27,8 @@ export default {
     { topic: 'Yer yoksa', text: 'İstenen yöne sığmazsa karşı yana geçer, pencerenin dışına taşmaz.' },
     { topic: 'Uzun içerik', text: 'Panelin içi kayar. Başlık ve kapatma butonu yerinde durur.' },
     { topic: 'Kapanınca', text: 'Odak, paneli açan butona döner.' },
+    { topic: 'Boş hâl', text: 'Yoktur: söyleyecek bir şey yoksa buton da konmaz.' },
+    { topic: 'Hata hâli', text: 'Kendi hata hâli yoktur. İçerik gelemezse panelin içine bir cümle yazılır.' },
   ],
   motion: {
     story: 'Default',
@@ -50,7 +52,7 @@ export default {
       { keys: 'Escape', does: 'Kapatır, odak butona döner.' },
     ],
     says: ['About this word, button, collapsed', 'Suitcase, dialog'],
-    notes: ['Panel açıkken sayfanın kalanı okunmaz.', 'Üstüne gelince açılmaz: dokunmatik ekranda ve klavyede de aynı çalışsın diye dokunuş ister.'],
+    notes: ['Klavyeyle açılınca odak halkası panelin çevresinde görünür.', 'Panel açıkken sayfanın kalanı okunmaz.', 'Üstüne gelince açılmaz: dokunmatik ekranda ve klavyede de aynı çalışsın diye dokunuş ister.'],
   },
   related: ['Tooltip', 'Dialog', 'Sheet', 'DropdownMenu'],
 } satisfies ComponentDoc;
