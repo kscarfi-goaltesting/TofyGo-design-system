@@ -27,7 +27,7 @@ Tarayıcının kendi çalıcısı vardır, web’de `source` vermek yeter. Telef
 
 ### Paketleri kurun
 
-Aşağıdaki kod Expo’nun iki paketini kullanır. Başka bir çalıcınız varsa aynı beş komutu ona bağlayın.
+Aşağıdaki kod Expo’nun iki paketini kullanır. Başka bir çalıcınız varsa aynı beş komutu ona bağlayın. `seek` sürerken gelen `play`, ses yerine varınca başlamalıdır; iPhone bunu kendiliğinden yapmaz.
 
 ```bash
 npx expo install expo-audio expo-video

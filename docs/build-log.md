@@ -14,6 +14,8 @@ Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
 **iPhone'da kelime ikinci kez çalmıyordu.** Gerçek sesle dokunma denemesi iPhone'da ilk kez koştu ve orada düştü; Android'de geçiyordu. Kitaptaki ses kodu "başa sar" ile "çal" komutlarını peş peşe veriyordu. iPhone'da birincisi arka planda sürerken ikincisi hemen çalışıyor, sonda duran ses için boşa gidebiliyordu. Kod artık önce yerine varır, sonra çalar. iPhone gibi davranan bir sahteyle altı testi var, eski kod üçünden düşüyor. Kural: iki platformda aynı sırayla çalışan komut varsayılmaz, sözü biten komutun ardından öbürü verilir.
 
+**iPhone'da düşen öbür dört senaryo denemenin hatasıydı.** Ekran görüntülerinde ürün doğruydu. iPhone konuşma balonunu "Tofy says: …" diye tek parça okur, kabın dışına kaymış satırı ekranda sayar, açık listenin arkasını okumaz, ekranın soluna kaymış ada dokunamaz. Senaryolar buna göre yazıldı. Kural: düşen senaryonun önce görüntüsüne bakılır, sonra ürün ya da deneme değişir.
+
 ## Bağımsız tasarım eleştirisi (24 Aralık, gece)
 
 Sistemi yapmayan bir ajan altı ekrana, 34 bileşene ve kitaba yalnızca görüntüden baktı: 10 üzerinden 7 verdi, 12 bulgu yazdı. Bir insan tasarımcı değildir. Bulgular düzeldi, iki öneri bilerek yapılmadı:
