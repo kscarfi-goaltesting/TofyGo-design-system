@@ -45,10 +45,19 @@
       "description": "Bileşen değerleri. Her dosyayı yalnızca o bileşen okur",
       "sources": [
         {
+          "$ref": "./component/accordion.json"
+        },
+        {
           "$ref": "./component/alert.json"
         },
         {
           "$ref": "./component/answer-option.json"
+        },
+        {
+          "$ref": "./component/audio-button.json"
+        },
+        {
+          "$ref": "./component/audio-player.json"
         },
         {
           "$ref": "./component/avatar.json"
@@ -72,7 +81,16 @@
           "$ref": "./component/choice.json"
         },
         {
+          "$ref": "./component/city-window.json"
+        },
+        {
+          "$ref": "./component/collapsible.json"
+        },
+        {
           "$ref": "./component/description-list.json"
+        },
+        {
+          "$ref": "./component/dialog.json"
         },
         {
           "$ref": "./component/divider.json"
@@ -93,13 +111,34 @@
           "$ref": "./component/fieldset.json"
         },
         {
+          "$ref": "./component/flash-card.json"
+        },
+        {
+          "$ref": "./component/flip.json"
+        },
+        {
+          "$ref": "./component/game-card.json"
+        },
+        {
           "$ref": "./component/grid.json"
+        },
+        {
+          "$ref": "./component/hidden-object.json"
         },
         {
           "$ref": "./component/image.json"
         },
         {
           "$ref": "./component/indicator.json"
+        },
+        {
+          "$ref": "./component/ink-counter.json"
+        },
+        {
+          "$ref": "./component/journey-map.json"
+        },
+        {
+          "$ref": "./component/letter-tile.json"
         },
         {
           "$ref": "./component/link.json"
@@ -111,6 +150,15 @@
           "$ref": "./component/logo.json"
         },
         {
+          "$ref": "./component/match-pair.json"
+        },
+        {
+          "$ref": "./component/memory-tile.json"
+        },
+        {
+          "$ref": "./component/menu.json"
+        },
+        {
           "$ref": "./component/notice.json"
         },
         {
@@ -120,13 +168,25 @@
           "$ref": "./component/number-pad.json"
         },
         {
+          "$ref": "./component/option.json"
+        },
+        {
           "$ref": "./component/overlay.json"
+        },
+        {
+          "$ref": "./component/passport-page.json"
         },
         {
           "$ref": "./component/password-field.json"
         },
         {
+          "$ref": "./component/paw-progress.json"
+        },
+        {
           "$ref": "./component/pin-input.json"
+        },
+        {
+          "$ref": "./component/player.json"
         },
         {
           "$ref": "./component/popover.json"
@@ -144,13 +204,31 @@
           "$ref": "./component/segmented-control.json"
         },
         {
+          "$ref": "./component/sheet.json"
+        },
+        {
           "$ref": "./component/skeleton.json"
         },
         {
           "$ref": "./component/skip-link.json"
         },
         {
+          "$ref": "./component/slider.json"
+        },
+        {
+          "$ref": "./component/speak-button.json"
+        },
+        {
+          "$ref": "./component/spell-row.json"
+        },
+        {
           "$ref": "./component/spinner.json"
+        },
+        {
+          "$ref": "./component/stamp.json"
+        },
+        {
+          "$ref": "./component/stepper.json"
         },
         {
           "$ref": "./component/surface.json"
@@ -159,10 +237,37 @@
           "$ref": "./component/switch.json"
         },
         {
+          "$ref": "./component/tabs.json"
+        },
+        {
+          "$ref": "./component/task-stars.json"
+        },
+        {
           "$ref": "./component/textarea.json"
         },
         {
+          "$ref": "./component/toast.json"
+        },
+        {
           "$ref": "./component/tofy-stage.json"
+        },
+        {
+          "$ref": "./component/tooltip.json"
+        },
+        {
+          "$ref": "./component/video-player.json"
+        },
+        {
+          "$ref": "./component/visited-days.json"
+        },
+        {
+          "$ref": "./component/waveform.json"
+        },
+        {
+          "$ref": "./component/word-card.json"
+        },
+        {
+          "$ref": "./component/word-face.json"
         }
       ]
     }
