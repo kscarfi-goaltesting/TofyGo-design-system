@@ -4,7 +4,7 @@ import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { SpellRow } from './SpellRow.tsx';
 
 const letters = [...'tac'].map((letter) => ({ id: letter, letter }));
-const texts = (container: Element) => [...container.querySelectorAll('.tg-spell-row__word .tg-letter')].map((slot) => slot.textContent).join('|');
+const texts = (container: Element) => [...container.querySelectorAll('.tg-spell-row__word .tg-letter')].map((slot) => slot.querySelector('.tg-letter__face')?.textContent ?? '').join('|');
 
 describe('SpellRow', () => {
   it('dokunulan harf ilk boş yere oturur, yerdeki harf geri döner', async () => {
@@ -84,6 +84,6 @@ describe('SpellRow', () => {
     await userEvent.click(getByRole('button', { name: 'Letter c' }));
     const slot = container.querySelector<HTMLElement>('.tg-spell-row__word .tg-letter')!;
     expect(slot.dataset['flying']).not.toBe('move');
-    expect(slot.textContent).toBe('c');
+    expect(slot.querySelector('.tg-letter__face')!.textContent).toBe('c');
   });
 });

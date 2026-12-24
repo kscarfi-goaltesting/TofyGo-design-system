@@ -52,7 +52,7 @@
   text-wrap: balance;
 }
 
-.tg-spell-row__message :where(span:not(.tg-hidden)) {
+.tg-spell-row__message > :where(span:not(.tg-hidden)) {
   display: block;
   animation:
     tg-rise var(--tg-motion-open) both,

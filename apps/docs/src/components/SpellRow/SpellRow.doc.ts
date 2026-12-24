@@ -26,11 +26,13 @@ export default {
   behavior: [
     { topic: 'Dokunma', text: 'Tepsideki harf ilk boş yere oturur. Yerdeki harfe dokununca tepsiye döner.' },
     { topic: 'Denetim', text: 'Son harf konunca kelime kendiliğinden denetlenir. Denetle butonu yoktur.' },
-    { topic: 'Henüz değilse', text: 'Doğru harfler yerinde kalır. Öbürleri kısa süre sonra tepsiye döner; çocuk beklemeden de devam eder.' },
-    { topic: 'Uzun kelime', text: 'Sığmazsa ortasından bölünür, taşlar küçülmez.' },
+    { topic: 'Hata hâli', text: 'Kelime tutmazsa doğru harfler yerinde kalır. Öbürleri kısa süre sonra tepsiye döner; çocuk beklemeden de devam eder.' },
+    { topic: 'Uzun kelime', text: 'Sığmazsa ortasından bölünür, taşlar küçülmez. Yazı büyütülünce taşlar da büyür ve satırlar yeniden bölünür.' },
     { topic: 'Sunucuda çizim', text: 'Sıra her açılışta karışır. Sayfayı sunucuda çiziyorsanız karışık sırayı veriyle birlikte gönderin.' },
     { topic: 'Boşluk ve tire', text: 'Baştan yerindedir, çocuk doldurmaz.' },
     { topic: 'Süre', text: '`showTime` ile ileri sayar. Kelime bitince durur, hiçbir şeyi kısıtlamaz.' },
+    { topic: 'Dar kap', text: 'Yerler ve tepsi alt satıra iner. Taşlar küçülmez, dokunma alanı korunur.' },
+    { topic: 'Boş hâl', text: 'Başlarken bütün yerler boş çizilir. Kaç harf olduğu baştan görünür.' },
   ],
   motion: {
     moments: [

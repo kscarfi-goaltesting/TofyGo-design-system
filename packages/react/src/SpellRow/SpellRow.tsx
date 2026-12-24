@@ -7,6 +7,7 @@ import { useEffects } from '../TofyProvider/context.ts';
 import { cx } from '../internal/cx.ts';
 import { LetterBox } from '../internal/letter.tsx';
 import { useReducedMotion } from '../internal/reduced-motion.ts';
+import { withWord } from '../internal/spoken.tsx';
 import type { WebProps } from '../internal/web-props.ts';
 
 export interface SpellRowProps extends CoreSpellRowProps, WebProps<HTMLDivElement> {}
@@ -56,7 +57,7 @@ export function SpellRow({ word, letters, audio, onCorrect, onNotYet, showTime, 
   }, [slots, letters, reduced]);
   // Odaklı buton adını değiştirince okuyucu onu her zaman söylemez; konan harf ayrıca duyurulur.
   const last = slots.reduce((held, letter, slot) => (letter !== null && !spell.fixed[slot] ? slot : held), -1);
-  const said = outcome === null && last >= 0 ? `${spell.letterAt(last)?.letter}, ${letterTileMessages.position(position(last), count)}` : '';
+  const said = outcome === null && last >= 0 && withWord((text) => `${text}, ${letterTileMessages.position(position(last), count)}`, spell.letterAt(last)?.letter);
 
   const answered = useEffectEvent((now: 'correct' | 'not-yet') => {
     effects.sound(now);
@@ -121,7 +122,11 @@ export function SpellRow({ word, letters, audio, onCorrect, onNotYet, showTime, 
                       ref={hold(slotKey(slot))}
                       letter={held?.letter ?? null}
                       status={status === 'correct' || status === 'not-yet' ? status : 'idle'}
-                      name={!held ? `${place}, ${words.empty}` : status === 'filled' ? `${words.takeBackLetter(held.letter)}, ${place}` : `${letterTileMessages.letter(held.letter)}, ${letterTileMessages[status === 'correct' ? 'correct' : 'not-yet']}`}
+                      name={
+                        !held
+                          ? `${place}, ${words.empty}`
+                          : withWord((text) => (status === 'filled' ? `${words.takeBackLetter(text)}, ${place}` : `${letterTileMessages.letter(text)}, ${letterTileMessages[status === 'correct' ? 'correct' : 'not-yet']}`), held.letter)
+                      }
                       next={slot === next}
                       wave={isDone ? position(slot) - 1 : undefined}
                       onPress={() => spell.remove(slot)}
@@ -142,7 +147,7 @@ export function SpellRow({ word, letters, audio, onCorrect, onNotYet, showTime, 
               ref={hold(trayKey(letter))}
               letter={text}
               status={placed ? 'placed' : isDone ? 'disabled' : 'idle'}
-              name={placed ? `${letterTileMessages.letter(text)}, ${letterTileMessages.placed}` : letterTileMessages.letter(text)}
+              name={withWord((own) => (placed ? `${letterTileMessages.letter(own)}, ${letterTileMessages.placed}` : letterTileMessages.letter(own)), text)}
               onPress={() => spell.place(letter)}
             />
           );
