@@ -25,6 +25,10 @@ export default {
     { topic: 'Kapanmak', text: 'İş yapılınca, satıra dokununca ya da başka bir satır açılınca kapanır.' },
     { topic: 'Kaydırmak silmez', text: 'Satır sonuna kadar çekilse de iş kendiliğinden yapılmaz. Butonuna basmak gerekir.' },
     { topic: 'Silme', text: '`critical` iş her zaman en dıştadır ve menüde en sondadır.' },
+    { topic: 'Dar kap', text: 'Satır kabını doldurur. Kaydırınca açılan butonlar yazılarının genişliğindedir.' },
+    { topic: 'Uzun metin', text: 'Satırdaki yazı alt satıra iner, butonlar satırın yüksekliğini alır. İşlerin adını kısa tutun.' },
+    { topic: 'Boş hâl', text: 'Yoktur: yapılacak iş yoksa satır `SwipeActions` içine konmaz.' },
+    { topic: 'Hata hâli', text: 'Bileşen işin sonucunu bilmez. Silinemeyen satır yerinde kalır ve nedenini `Toast` söyler.' },
   ],
   motion: {
     moments: [

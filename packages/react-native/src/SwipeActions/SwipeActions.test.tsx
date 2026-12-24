@@ -1,4 +1,5 @@
 import { act, fireEvent, userEvent, within } from '@testing-library/react-native';
+import { Dimensions, StyleSheet } from 'react-native';
 import { State } from 'react-native-gesture-handler';
 import { fireGestureHandler, getByGestureTestId } from 'react-native-gesture-handler/jest-utils';
 import { PrinterIcon, TrashIcon } from '@tofygo/icons';
@@ -36,6 +37,20 @@ describe('SwipeActions', () => {
     await fireEvent.press(print!);
     expect(onPrint).toHaveBeenCalledTimes(1);
     expect(onDelete).not.toHaveBeenCalled();
+  });
+
+  it('büyük yazıda iş genişler, satır ölçülen yer kadar açılır', async () => {
+    jest.spyOn(Dimensions, 'get').mockReturnValue({ width: 360, height: 780, scale: 3, fontScale: 2 });
+    const { getAllByLabelText, onHaptic } = await render(row(jest.fn(), jest.fn()), adult);
+    const [print] = getAllByLabelText('Print', hidden);
+    expect(StyleSheet.flatten(print!.props.style)).toMatchObject({ minWidth: 80, maxWidth: 160 });
+    let box = print!.parent!;
+    while (!box.props.onLayout) box = box.parent!;
+    await fireEvent(box, 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 320, height: 72 } } });
+    // Yarısı 160: dar yazıda satırı açan 140 burada yetmez.
+    await swipe(-140);
+    expect(onHaptic).not.toHaveBeenCalled();
+    jest.restoreAllMocks();
   });
 
   it('az kayan satır geri döner, titremez', async () => {
