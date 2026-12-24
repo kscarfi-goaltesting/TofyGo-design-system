@@ -26,6 +26,10 @@ export default {
     { topic: 'Dokunma', text: 'Bilgi butonuna dokununca açılır. İş yapan butonda yarım saniye basılı tutunca açılır ve butonun işi yapılmaz.' },
     { topic: 'Yer yoksa', text: 'Karşı yana geçer ve ekranın kenarından 8 px içeride kalır.' },
     { topic: 'Menüyle birlikte', text: 'Menü açan butonu da sarabilir. İkisi aynı butona bağlanır.' },
+    { topic: 'Dar kap', text: 'Balon en çok 280 px genişler ve ekranın iki kenarından içeride kalır.' },
+    { topic: 'Uzun metin', text: 'Cümle balonun içinde alt satıra iner. İki cümleyi aşıyorsa `Popover` kullanılır.' },
+    { topic: 'Boş hâl', text: 'Yoktur: açıklaması olmayan butona sarılmaz.' },
+    { topic: 'Hata hâli', text: 'Hata balonda söylenmez, çünkü dokununca kapanır. Alanın mesajı ya da `Alert` kullanılır.' },
   ],
   motion: {
     story: 'Default',

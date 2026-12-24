@@ -8,7 +8,7 @@ export default {
   'extra-only': {
     do: (
       <OverlayPreview>
-        <TextField label="Class code" description="Six letters. It is on your teacher's list." />
+        <TextField label="Class code" description="Six letters. It is on your teacher’s list." />
       </OverlayPreview>
     ),
     dont: (
