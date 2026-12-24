@@ -2,6 +2,7 @@ import { fireEvent } from '@testing-library/react-native';
 import { StyleSheet, type ViewStyle } from 'react-native';
 import { render } from '../../test/render.tsx';
 import { Card } from '../Card/Card.tsx';
+import { ScrollArea } from '../ScrollArea/ScrollArea.tsx';
 import { Text } from '../Text/Text.tsx';
 import { Stack } from './Stack.tsx';
 
@@ -65,5 +66,23 @@ describe('Stack', () => {
       </Stack>,
     );
     expect(style(getByText(/Then say/))).toMatchObject({ flexShrink: 1, minWidth: 0 });
+  });
+
+  it('hizalı dizide satır kabını aşmaz, yatay kayan alanda sıkışmaz', async () => {
+    const { getByTestId } = await render(
+      <>
+        <Stack align="start">
+          <Stack direction="horizontal" testID="aligned">
+            {null}
+          </Stack>
+        </Stack>
+        <ScrollArea label="Cities" orientation="horizontal">
+          <Stack direction="horizontal" testID="scrolled">
+            {null}
+          </Stack>
+        </ScrollArea>
+      </>,
+    );
+    expect(['aligned', 'scrolled'].map((id) => style(getByTestId(id)).maxWidth)).toEqual(['100%', undefined]);
   });
 });
