@@ -34,11 +34,12 @@ export const Overview: Story = {
       {datePickerSizes.map((size) => (
         <DatePicker key={size} label={`Size ${size}`} size={size} defaultValue="2026-12-17" />
       ))}
-      <DatePicker label="First lesson" description="Pick a school day." optional />
-      <DatePicker label="Report day" status="not-yet" message="Choose January 4, 2027 or later." defaultValue="2026-12-17" />
-      <DatePicker label="Report day" status="correct" message="The report comes on this day." defaultValue="2027-01-08" />
-      <DatePicker label="Joined on" readOnly defaultValue="2026-09-14" />
-      <DatePicker label="Last report" disabled defaultValue="2026-12-17" />
+      <DatePicker label="Nothing picked yet" description="We send the first report on this day." />
+      <DatePicker label="First lesson" optional defaultValue="2027-01-04" />
+      <DatePicker label="Not yet" status="not-yet" message="Choose January 4, 2027 or later." defaultValue="2026-12-17" />
+      <DatePicker label="Correct" status="correct" message="The report comes on this day." defaultValue="2027-01-08" />
+      <DatePicker label="Read only" readOnly defaultValue="2026-09-14" />
+      <DatePicker label="Disabled" disabled defaultValue="2026-12-17" />
     </Grid>
   ),
 };

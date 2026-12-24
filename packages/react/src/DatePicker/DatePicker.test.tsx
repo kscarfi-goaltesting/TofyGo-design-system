@@ -65,13 +65,14 @@ describe('DatePicker', () => {
   });
 
   it('dar pencerede alttan panel gelir, Escape kapatır, boş bırakılabilen alanda silinir', async () => {
-    await page.viewport(390, 860);
+    await page.viewport(360, 860);
     const onChange = vi.fn();
     const { getByRole } = await render(<DatePicker label="Report day" optional defaultValue="2026-12-17" onChange={onChange} />, adult);
     const button = getByRole('button', { name: 'Open the calendar: Report day' });
     await userEvent.click(button);
     const dialog = page.getByRole('dialog', { name: 'Report day' });
     await expect.element(dialog).toHaveAttribute('data-form', 'sheet');
+    expect(dialog.element().querySelectorAll('th')).toHaveLength(7);
     await expect.poll(() => dialog.element().getAnimations({ subtree: true }).length).toBe(0);
     await expectNoAxeProblems(document.body);
     await userEvent.keyboard('{Escape}');
@@ -80,6 +81,14 @@ describe('DatePicker', () => {
     await userEvent.click(page.getByRole('button', { name: 'Clear the date' }));
     expect(onChange).toHaveBeenCalledExactlyOnceWith(null);
     await expect.element(dialog).not.toBeInTheDocument();
+  });
+
+  it('336 px altındaki pencerede de odak seçili güne geçer', async () => {
+    await page.viewport(320, 860);
+    const { getByRole } = await render(<DatePicker label="Report day" defaultValue="2026-12-17" />, adult);
+    await userEvent.click(getByRole('button', { name: 'Open the calendar: Report day' }));
+    await expect.element(page.getByRole('radio', { name: 'Year' })).toBeVisible();
+    await expect.element(page.getByRole('button', { name: 'Thursday, December 17, 2026' })).toHaveFocus();
   });
 
   it('dışarıdan yönetilir: uygulama değeri değiştirince yazılan yarım metin gider', async () => {

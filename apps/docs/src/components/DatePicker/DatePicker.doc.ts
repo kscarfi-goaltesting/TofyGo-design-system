@@ -27,12 +27,14 @@ export default {
   ],
   behavior: [
     { topic: 'Yazınca', text: 'Alan yazarken susar. Alandan çıkınca ya da Enter ile okur. "12232026" da okunur.' },
-    { topic: 'Okunamayan yazı', text: 'Silinmez, yerinde kalır. Altında ne yazılacağı söylenir ve uygulamaya `null` gider.' },
+    { topic: 'Hata hâli', text: 'Okunamayan yazı silinmez, yerinde kalır. Altında ne yazılacağı söylenir ve uygulamaya `null` gider.' },
     { topic: 'Dil', text: 'Türkçede gün önce yazılır: 23.12.2026. İngilizcede ay önce yazılır: 12/23/2026.' },
-    { topic: 'Dar pencere', text: 'Takvim alttan gelen panelde açılır. Gün, ay ve yıl ayrı seçilir.' },
+    { topic: 'Dar pencere', text: 'Takvim alttan gelen panelde açılır. Haftanın yedi günü 360 px telefonda da yan yanadır. 336 px altında gün, ay ve yıl ayrı seçilir.' },
     { topic: 'Sınırlar', text: '`min` ve `max` hem yazılan tarihte hem takvimde geçerlidir.' },
     { topic: 'Genişlik', text: 'En çok 280 px olur. Tarih kısadır, uzun alan başka bir şey bekletir.' },
     { topic: 'Çocuk bilgisi', text: 'Çocuğun doğum tarihi çocuktan istenmez.' },
+    { topic: 'Uzun metin', text: 'Yazılan tarih kısadır, tek satırda kalır. Etiket ve mesaj alt satıra iner.' },
+    { topic: 'Boş hâl', text: 'Alanda örnek biçim görünür: MM/DD/YYYY. Uygulamaya `null` gider.' },
   ],
   motion: {
     story: 'Default',

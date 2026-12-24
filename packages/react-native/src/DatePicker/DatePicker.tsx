@@ -47,7 +47,8 @@ export function DatePicker({ value, defaultValue, onChange, min, max, isUnavaila
     setOpen(false);
   };
   const { fontFamily, fontSize } = t.field.type[size];
-  const width = 7 * t.calendar.day.md + 6 * t.calendar.gap + 2 * (t.overlay.padding + t.lineWidth.control);
+  const { panelPadding } = t.datePicker;
+  const width = 7 * t.calendar.day.md + 2 * (panelPadding + t.lineWidth.control);
   return (
     <>
       <FieldShell {...field} style={style}>
@@ -76,8 +77,8 @@ export function DatePicker({ value, defaultValue, onChange, min, max, isUnavaila
           </FieldBox>
         </View>
       </FieldShell>
-      {/* Panel kutuya hizalanır, kapanınca okuyucunun imleci butona döner. */}
-      <AnchoredLayer anchor={{ ref: isOpen ? box : button, isOpen, onOpenChange: setOpen }} title={field.label} width={width} align="start">
+      {/* Panel kutuya hizalanır, kapanınca okuyucunun imleci butona döner. Gün kutusunun kendi payı vardır, panelinki küçülür. */}
+      <AnchoredLayer anchor={{ ref: isOpen ? box : button, isOpen, onOpenChange: setOpen }} title={field.label} width={width} padding={panelPadding} align="start">
         <Calendar label={field.label} value={typed.value} onChange={choose} min={min} max={max} isUnavailable={isUnavailable} />
         {field.optional && typed.value !== null && (
           <Button variant="quiet" size="sm" onPress={() => choose(null)}>
