@@ -1,0 +1,198 @@
+.tg-hidden-object {
+  display: flex;
+  flex-direction: column;
+  gap: var(--tg-hidden-object-gap);
+  inline-size: 100%;
+  max-inline-size: var(--tg-hidden-object-max-width);
+  min-inline-size: 0;
+  color: var(--tg-hidden-object-text);
+}
+
+/* İmleç sahnenin her yerinde aynıdır: nesnenin yerini fare ele vermez. */
+.tg-hidden-object__scene {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: var(--tg-hidden-object-radius);
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  --_touch: var(--tg-size-touch);
+  --_edge: var(--tg-hidden-object-mark-offset);
+}
+
+.tg-hidden-object__picture {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.tg-hidden-object__spot {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  min-inline-size: var(--_touch);
+  min-block-size: var(--_touch);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  --_ring: var(--tg-hidden-object-ring-hint);
+}
+
+.tg-hidden-object__spot:where([data-status='found']) {
+  --_ring: var(--tg-hidden-object-ring-found);
+}
+
+/* Koyu ve renkli iki çizgi: halka açık zeminde de koyu zeminde de görünür. */
+.tg-hidden-object__ring {
+  position: absolute;
+  inset: 0;
+  border: var(--tg-hidden-object-ring-line) solid var(--tg-hidden-object-ring-outline);
+  border-radius: calc(var(--tg-hidden-object-ring-radius) + var(--tg-hidden-object-ring-gap));
+  animation:
+    tg-ring-in var(--tg-motion-place) both,
+    tg-fade var(--tg-motion-fade) both;
+}
+
+.tg-hidden-object__ring::before {
+  position: absolute;
+  inset: 0;
+  border: var(--tg-hidden-object-ring-line) solid var(--_ring);
+  border-radius: var(--tg-hidden-object-ring-radius);
+  content: '';
+}
+
+@keyframes tg-ring-in {
+  from {
+    transform: scale(var(--tg-scale-lifted));
+  }
+}
+
+.tg-hidden-object__mark {
+  position: absolute;
+  inset-block-end: calc(-1 * var(--tg-hidden-object-mark-offset));
+  inset-inline-end: calc(-1 * var(--tg-hidden-object-mark-offset));
+  display: grid;
+  place-items: center;
+  inline-size: var(--tg-hidden-object-mark-size);
+  block-size: var(--tg-hidden-object-mark-size);
+  border-radius: var(--tg-radius-full);
+  background-color: var(--tg-hidden-object-mark-fill);
+  color: var(--tg-hidden-object-mark-icon);
+  animation:
+    tg-stamp-in var(--tg-motion-check) var(--tg-delay-answer) both,
+    tg-fade var(--tg-motion-fade) var(--tg-delay-answer) both;
+}
+
+/* Boş yere dokunan parmak bir iz bırakır, iz silinir. "Yanlış" demez, "gördüm" der. */
+.tg-hidden-object__trace {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  inline-size: var(--tg-hidden-object-trace-size);
+  block-size: var(--tg-hidden-object-trace-size);
+  margin: calc(var(--tg-hidden-object-trace-size) / -2);
+  border-radius: var(--tg-radius-full);
+  background-color: var(--tg-hidden-object-trace-fill);
+  color: var(--tg-hidden-object-trace-ink);
+  opacity: 0;
+  pointer-events: none;
+  animation: tg-footprint var(--tg-motion-icon);
+}
+
+.tg-hidden-object__trace :where(.tg-paw) {
+  inline-size: var(--tg-hidden-object-trace-paw);
+  fill: currentcolor;
+}
+
+@keyframes tg-footprint {
+  from {
+    opacity: 0;
+    transform: scale(var(--tg-scale-mark));
+  }
+
+  25%,
+  60% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Tofy'nin yeri baştan ayrılmıştır: gelince ekran kaymaz. */
+.tg-hidden-object__stage {
+  display: flex;
+  gap: var(--tg-hidden-object-gap);
+  align-items: center;
+  justify-content: space-between;
+  min-block-size: var(--tg-hidden-object-stage-height);
+}
+
+.tg-hidden-object__stage :where(.tg-tofy-stage) {
+  flex: none;
+}
+
+.tg-hidden-object__words {
+  min-inline-size: 0;
+}
+
+.tg-hidden-object__line,
+.tg-hidden-object__remaining {
+  margin: 0;
+  font: var(--tg-hidden-object-prompt);
+}
+
+.tg-hidden-object__remaining {
+  font: var(--tg-hidden-object-remaining);
+}
+
+.tg-hidden-object__line :where(span) {
+  display: block;
+  animation: tg-fade var(--tg-motion-fade) both;
+}
+
+.tg-hidden-object__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--tg-hidden-object-item-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tg-hidden-object__item {
+  display: inline-flex;
+  gap: var(--tg-hidden-object-item-icon-gap);
+  align-items: center;
+  min-block-size: var(--tg-hidden-object-item-height);
+  margin: 0;
+  padding: 0 calc(var(--tg-hidden-object-item-padding-x) - var(--_line));
+  border: var(--_line) solid var(--tg-hidden-object-item-border-default);
+  border-radius: var(--_radius);
+  background-color: var(--tg-hidden-object-item-fill-default);
+  color: inherit;
+  font: var(--tg-hidden-object-item-type);
+  --_line: var(--tg-line-width-control);
+  --_radius: var(--tg-hidden-object-item-radius);
+  --_pressed: var(--tg-hidden-object-item-fill-pressed);
+  --_state-line: var(--tg-line-width-selected);
+  --_state-fill: var(--tg-hidden-object-item-fill-target);
+  --_state-border: var(--tg-hidden-object-item-border-target);
+}
+
+.tg-hidden-object__item:where([data-status='hint']) {
+  --_state-fill: var(--tg-hidden-object-item-fill-hint);
+  --_state-border: var(--tg-hidden-object-item-border-hint);
+}
+
+.tg-hidden-object__item:where([data-status='found']) {
+  cursor: default;
+  --_state-fill: var(--tg-hidden-object-item-fill-found);
+  --_state-border: var(--tg-hidden-object-item-border-found);
+}
+
+@media (forced-colors: active) {
+  .tg-hidden-object__mark {
+    border: var(--tg-line-width-control) solid Highlight;
+  }
+}
