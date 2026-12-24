@@ -15,9 +15,9 @@ export default {
     ],
   },
   rules: [
-    { id: 'place-not-history', do: 'Yol, sayfanın yerini gösteriyor.', dont: 'Yol, gezilen sayfaları sıralıyor.', why: 'Aynı sayfaya herkes başka yoldan gelir. Yol sayfanın yerini söylemezse kimse ona güvenmez.' },
-    { id: 'same-names', do: 'Yoldaki ad ile başlık aynı.', dont: 'Yolda "Profile", başlıkta "Deniz".', why: 'Adlar farklıysa öğretmen aynı sayfada olup olmadığını anlamak için durur.' },
-    { id: 'not-for-one-level', do: 'Tek üst sayfada yalnızca geri butonu.', dont: 'Hem yol hem geri butonu.', why: 'İkisi de aynı yere götürür. Biri boşuna yer kaplar.' },
+    { id: 'place-not-history', wide: true, do: 'Yol, sayfanın yerini gösteriyor.', dont: 'Yol, gezilen sayfaları sıralıyor.', why: 'Aynı sayfaya herkes başka yoldan gelir. Yol sayfanın yerini söylemezse kimse ona güvenmez.' },
+    { id: 'same-names', wide: true, do: 'Yoldaki ad ile başlık aynı.', dont: 'Yolda "Profile", başlıkta "Deniz".', why: 'Adlar farklıysa öğretmen aynı sayfada olup olmadığını anlamak için durur.' },
+    { id: 'not-for-one-level', wide: true, do: 'Tek üst sayfada yalnızca geri butonu.', dont: 'Hem yol hem geri butonu.', why: 'İkisi de aynı yere götürür. Biri boşuna yer kaplar.' },
   ],
   behavior: [
     { topic: 'Dar kap', text: 'Kap 600 pikselden darsa yalnızca bir üst sayfa görünür, başında geri oku vardır.' },

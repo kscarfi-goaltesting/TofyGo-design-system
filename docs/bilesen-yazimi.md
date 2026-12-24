@@ -294,7 +294,7 @@ export const Overview: Story = { render: () => <Stack gap="lg">…</Stack> };
 - Aynı dosya iki platformda da çizilir. `div`, `className`, `style` ve HTML öğesi yok; düzen `Stack`, `Card`, `Surface`, `Text` ile kurulur.
 - `id` kebab ad, `title` `Bileşenler/<matristeki grup>/<Ad>`.
 - İlk hikâye en sade hâlidir. Her anlamlı durum kendi hikâyesi olur. `Overview` bütün görünüm, boy ve durumları tek ekranda gösterir.
-- Yalnızca yetişkin bileşeninde `parameters: { audience: 'adult' }`. Kenardan kenara duran bileşende `parameters: { bleed: true }`. Kabını doldurmayan küçük bileşende `parameters: { center: true }`: belge sahnesinde ortada durur.
+- Yalnızca yetişkin bileşeninde `parameters: { audience: 'adult' }`. Kenardan kenara duran bileşende `parameters: { bleed: true }`. Kabını doldurmayan küçük bileşende `parameters: { center: true }`: belge sahnesinde ve kural çizimlerinde ortada durur. Öbürleri sahneyi doldurur.
 - Açık katman (Dialog, menü) hikâyesinde açık hâli de gösterilir.
 - Denetçinin bir kuralı bu hikâyede geçersizse nedeni yazılır: `parameters: { audit: { ignore: ['target'], why: '…' } }`. Kolay yol diye kullanılmaz.
 
@@ -306,6 +306,8 @@ export const Overview: Story = { render: () => <Stack gap="lg">…</Stack> };
 - "Ne zaman kullanılmaz" satırı yerine ne kullanılacağını söyler.
 - **Doğru ve yanlış** en az üç çift. Gerçek hata olur, karikatür olmaz: bu sistemi kullanan birinin gerçekten yapacağı yanlış. `why` nedenini anlatır, kuralı tekrar etmez.
 - `says` ekran okuyucunun söylediği cümledir: "Continue, button".
+- Kuralın farkı yalnızca geniş kapta görünüyorsa (tablo sütunları, sayfa yolu) `rules` satırına `wide: true` yazılır. İki çizim alt alta, geniş durur.
+- Doğru ile yanlış çizim gözle ayrılmalıdır. Fark yalnızca erişilebilir addaysa altına duyulan cümle yazılır: `Heard: Report day, December 2026`.
 - Kural bir yetişkin ekranını anlatıyorsa `rules` satırına `audience: 'adult'` yazılır. Çizim o kitlenin boyları ve renkleriyle gösterilir; çocuk görünümünde yetişkin içeriği kalmaz.
 - `X.rules.tsx` her kuralı gerçek bileşenlerle çizer. Çizim küçüktür (en çok 320 px genişlik), yalnızca o farkı gösterir.
 - `X.example.tsx` gerçek bir kullanımdır: durum yönetimiyle birlikte, kopyalanınca çalışır. `@tofygo/ui` içe aktarması belgede web ve native paket adına çevrilir. HTML öğesi içermez.

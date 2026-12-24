@@ -1,6 +1,7 @@
 import { page, userEvent } from 'vitest/browser';
 import type { ToolbarItem } from '@tofygo/core';
 import { CopyIcon, EditIcon, PinIcon, ShareIcon, TrashIcon } from '@tofygo/icons';
+import type { ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { Toolbar, type ToolbarProps } from './Toolbar.tsx';
@@ -18,6 +19,14 @@ const toolbar = (width: number, props: Partial<ToolbarProps> = {}) => (
   <div style={{ inlineSize: width }}>
     <Toolbar label="Lesson actions" items={items} {...props} />
   </div>
+);
+/** Çubuktan önce ve sonra bir durak: sekme tuşu sayfadan çıkmaz. */
+const between = (children: ReactNode) => (
+  <>
+    <button type="button">Before</button>
+    {children}
+    <button type="button">After</button>
+  </>
 );
 const button = (name: string) => page.getByRole('button', { name });
 const names = () => [...document.querySelectorAll('[role="toolbar"] button')].map((item) => item.getAttribute('aria-label'));
@@ -43,7 +52,8 @@ describe('Toolbar', () => {
   });
 
   it('tek Tab durağıdır; oklarla gezilir, son yerine döner', async () => {
-    await render(toolbar(600));
+    await render(between(toolbar(600)));
+    await userEvent.click(button('Before'));
     await userEvent.tab();
     await expect.element(button('Pin')).toHaveFocus();
     await userEvent.keyboard('{ArrowRight}{ArrowRight}');
@@ -53,15 +63,16 @@ describe('Toolbar', () => {
     await userEvent.keyboard('{ArrowRight}{Enter}');
     expect(onPress).toHaveBeenCalledExactlyOnceWith('edit');
     await userEvent.tab();
-    expect(document.querySelector('[role="toolbar"]')!.contains(document.activeElement)).toBe(false);
+    await expect.element(button('After')).toHaveFocus();
     await userEvent.tab({ shift: true });
     await expect.element(button('Edit')).toHaveFocus();
   });
 
   it('sığmayan işler "More" menüsüne geçer; menüde adıyla durur ve çalışır', async () => {
-    await render(toolbar(200));
+    await render(between(toolbar(200)));
     expect(names()).toEqual(['Pin', 'Edit', 'More actions']);
     expect(document.querySelector('[role="toolbar"] [role="separator"]')).toBeNull();
+    await userEvent.click(button('Before'));
     await userEvent.tab();
     await userEvent.keyboard('{End}{ArrowDown}');
     await expect.element(page.getByRole('menuitem', { name: 'Copy' })).toBeVisible();

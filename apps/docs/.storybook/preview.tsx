@@ -1,5 +1,6 @@
 import type { Preview } from '@storybook/react-vite';
 import { TofyProvider } from '@tofygo/react';
+import { argTypesFromApi } from '../src/arg-types.ts';
 import { audienceFor } from '../src/audience.ts';
 import { DocContainer } from '../src/doc/scope.tsx';
 import { AutoPage } from '../src/doc/page.tsx';
@@ -20,6 +21,7 @@ function applyToPage({ sight, text }: { sight?: string; text?: string }): void {
 
 const preview: Preview = {
   tags: ['autodocs'],
+  argTypesEnhancers: [argTypesFromApi as NonNullable<Preview['argTypesEnhancers']>[number]],
   globalTypes: {
     platform: {
       description: 'Platform',
@@ -60,21 +62,6 @@ const preview: Preview = {
     controls: { expanded: true },
     a11y: { test: 'error' },
     docs: { container: DocContainer, page: AutoPage },
-    options: {
-      storySort: {
-        method: 'alphabetical',
-        order: [
-          'Başlangıç',
-          'Temeller',
-          ['İlkeler', 'Renk', 'Koyu mod', 'Yazı', 'Boşluk ve boyut', 'Hareket', 'Tofy', 'İkonlar', 'Çizimler', 'Ses', 'Dil', 'Erişilebilirlik', 'Performans', 'Tokenlar'],
-          'Bileşenler',
-          ['Yazı ve düzen', 'Eylem', 'Form', 'Gezinme', 'Açılır katman', 'Veri ve içerik', 'Soru', 'Ses ve konuşma', 'Oyun', 'Yolculuk', 'Tofy', 'Durum', 'Rapor'],
-          'Ekranlar',
-          ['Karşılama', 'Soru', 'Doğru ve henüz değil', 'Pasaport', 'Ebeveyn raporu', 'Öğretmen paneli'],
-          'Katkı',
-        ],
-      },
-    },
   },
   decorators: [
     (Story, { id, globals, parameters }) => {

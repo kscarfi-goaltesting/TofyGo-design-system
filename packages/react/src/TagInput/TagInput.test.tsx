@@ -10,7 +10,10 @@ const said = () => document.querySelector('.tg-field__foot [role="status"]')!.te
 const paste = (text: string) => {
   const clipboardData = new DataTransfer();
   clipboardData.setData('text', text);
-  document.querySelector('input')!.dispatchEvent(new ClipboardEvent('paste', { clipboardData, bubbles: true, cancelable: true }));
+  const event = new ClipboardEvent('paste', { bubbles: true, cancelable: true });
+  // Firefox kurucuya verilen `clipboardData` değerini almaz.
+  Object.defineProperty(event, 'clipboardData', { value: clipboardData });
+  document.querySelector('input')!.dispatchEvent(event);
 };
 
 describe('TagInput', () => {

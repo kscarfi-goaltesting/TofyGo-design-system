@@ -1,5 +1,6 @@
 .tg-visited-days {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--tg-space-sm);
   min-inline-size: 0;
   --_spot: var(--tg-visited-days-spot-md);

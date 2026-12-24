@@ -1,0 +1,51 @@
+# Web bileşenlerinin bütün testleri Firefox'ta ve Safari'nin motoru olan WebKit'te. Chromium her gönderimde `denetim.yml` içinde koşar.
+name: Öbür tarayıcılar
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 3 * * 1'
+  push:
+    branches: [main]
+    paths: ['packages/react/**', 'packages/core/**', 'packages/tokens/**', '.github/workflows/tarayicilar.yml']
+permissions:
+  contents: read
+concurrency:
+  group: tarayicilar-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  web:
+    name: ${{ matrix.tarayici }} (${{ matrix.parca }}/2)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        tarayici: [firefox, webkit]
+        parca: [1, 2]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/hazirla
+        with:
+          tarayici: ${{ matrix.tarayici }}
+      - run: node scripts/verify.ts --only web --shard ${{ matrix.parca }}/2
+        env:
+          TOFYGO_BROWSERS: ${{ matrix.tarayici }}
+      - name: Günlük
+        if: failure()
+        run: tail -n 400 .gorsel/gunluk/web.txt
+  hikayeler:
+    name: Hikâyeler, ${{ matrix.tarayici }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        tarayici: [firefox, webkit]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/hazirla
+        with:
+          tarayici: ${{ matrix.tarayici }}
+      - run: pnpm exec storybook build -o ../../dist-storybook --quiet
+        working-directory: apps/docs
+      - run: node scripts/serve-and.ts dist-storybook node scripts/audit.ts --browser ${{ matrix.tarayici }} --jobs 3

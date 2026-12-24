@@ -1,14 +1,19 @@
 import type { StorybookConfig } from '@storybook/react-vite';
 import tofygoTokens from '@tofygo/tokens/postcss';
 import tofygoData from './data.ts';
+import argTypes from './arg-types.ts';
 import directImports from './direct.ts';
+import { storySorts } from './order.ts';
 
 const config: StorybookConfig = {
   framework: { name: '@storybook/react-vite', options: {} },
   stories: ['../src/**/*.mdx', '../src/**/!(*.native).stories.tsx'],
+  storySorts,
   addons: ['@storybook/addon-docs', '@storybook/addon-a11y'],
   core: { disableTelemetry: true, disableWhatsNewNotifications: true },
   features: { sidebarOnboardingChecklist: false, changeDetection: false },
+  // Prop bilgisi tek yerden, tiplerden okunur: `arg-types.ts`.
+  typescript: { reactDocgen: false },
   docs: { defaultName: 'Belge' },
   staticDirs: [
     { from: '../../../packages/art/assets/font', to: '/fonts' },
@@ -32,7 +37,7 @@ const config: StorybookConfig = {
   viteFinal: (config) => {
     config.resolve ??= {};
     config.resolve.alias = { ...config.resolve.alias, '@tofygo/ui': '@tofygo/react' };
-    config.plugins = [tofygoData(), directImports('react'), ...(config.plugins ?? [])];
+    config.plugins = [tofygoData(), argTypes('web'), directImports('react'), ...(config.plugins ?? [])];
     config.css ??= {};
     config.css.postcss = { plugins: [tofygoTokens()] };
     return config;

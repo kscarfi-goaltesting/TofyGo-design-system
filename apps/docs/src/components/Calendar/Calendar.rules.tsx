@@ -1,5 +1,14 @@
-import { Calendar, DatePicker, Stack, TextField } from '@tofygo/ui';
+import { Calendar, DatePicker, Stack, Text, TextField } from '@tofygo/ui';
 import type { RuleExamples } from '../../doc.ts';
+
+const heard = (label: string) => (
+  <Stack gap="xs">
+    <Calendar label={label} defaultValue="2026-12-17" />
+    <Text size="helper" tone="soft">
+      Heard: {label}, December 2026
+    </Text>
+  </Stack>
+);
 
 export default {
   limits: {
@@ -21,7 +30,7 @@ export default {
     ),
   },
   'clear-label': {
-    do: <Calendar label="Report day" defaultValue="2026-12-17" />,
-    dont: <Calendar label="Date" defaultValue="2026-12-17" />,
+    do: heard('Report day'),
+    dont: heard('Date'),
   },
 } satisfies RuleExamples;

@@ -370,6 +370,8 @@
   border: 10px solid var(--tg-tone-night-surface); /* token-dışı: telefon çerçevesi */
   border-radius: 40px; /* token-dışı: telefon çerçevesi */
   background-color: var(--tg-surface-canvas);
+  /* Önizleme `color-scheme` bilmez. İkisi farklıysa tarayıcı çerçevenin altına beyaz bir zemin koyar. */
+  color-scheme: light;
 }
 
 /* Prop paneli */
@@ -578,7 +580,7 @@
 }
 
 @container doc (min-width: tg(breakpoint.md)) {
-  .doc-rule {
+  .doc-rule:where(:not([data-wide])) {
     grid-template-columns: 1fr 1fr;
   }
 }
@@ -618,8 +620,18 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-content: center;
-  justify-items: center;
+  min-block-size: 0;
   --tg-screen-height: 100%;
+}
+
+/* Farkı geniş kapta görünen kural: dar ekranda sahnenin içinde yana kayar. */
+.doc-rule[data-wide] .doc-rule__stage {
+  overflow-x: auto;
+}
+
+.doc-rule[data-wide] .doc-live {
+  /* token-dışı: içi, bileşenlerin geniş hâle geçtiği 600 px'i aşar */
+  min-inline-size: 42rem;
 }
 
 .doc-rule__stage .doc-live > * {

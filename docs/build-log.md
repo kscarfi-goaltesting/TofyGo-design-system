@@ -2,6 +2,20 @@
 
 Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
+## Safari ve Firefox (24 Aralık)
+
+- **Yalnızca Chromium'da denenen kütüphane.** Bütün web testleri GitHub'da Firefox ve WebKit ile koşuldu: 748 testten 9'u düştü. Üçü gerçek kusurdu, altısı testin tarayıcıya bağlı yazılmasıydı.
+- **Safari `aspect-ratio` verilen kabı içeriğiyle uzatmıyor.** AspectRatio ve Image'da sığmayan yazı kesilirdi. Oranı artık içerideki boş parça taşıyor; satırın boyu oran ile yazıdan büyük olanıdır.
+- **Firefox `auto-fill` sütunların en küçük genişliğini en büyük genişlikten hesaplıyor.** VisitedDays dar kapta 52 px taşıyordu. Kabın sütunu `minmax(0, 1fr)` oldu.
+- **Testte düzelenler:** Playwright WebKit'te `hidden="until-found"` içeriği görünür sayıyor, Firefox `ClipboardEvent` kurucusunda `clipboardData` almıyor, WebKit'te sekme tuşu tek duraklı sayfadan çıkınca geri dönmüyor.
+- **Önlem:** `.github/workflows/tarayicilar.yml` web testlerini ve bütün hikâyelerin denetimini Firefox ve WebKit'te koşar.
+
+## Storybook'un menüsü ve paneli (24 Aralık)
+
+- **Menü sırası yok sayılıyordu.** Storybook 11 sırayı `preview` içindeki `storySort` yerine `main` içindeki `storySorts` ayarından okur. Sıra `apps/docs/.storybook/order.ts` dosyasında.
+- **Örneklerin altındaki panel `size`, `variant` gibi prop'ları tanımıyordu.** Tipler `core` paketinden geldiği için Storybook'un kendi okuyucusu göremiyordu. Bu yüzden adresteki `args` ve belgedeki telefon önizlemesi de bu değerleri almıyordu. Panel artık belgenin kullandığı prop verisinden doluyor (`arg-types.ts`).
+- **Belge sayfası kendi ayarını kaybediyordu.** Sayfadaki telefon önizlemesi de bir Storybook'tur ve ayar olayını üst pencereye yollar. Sayfa o olayı kendisininki sanıp temayı, kitleyi ve platformu telefonunkine çeviriyordu. Artık olayın içeriğine değil, sayfanın kendi deposuna bakılıyor. Araç çubuğundaki web/native seçimi de belge sayfalarında geçerli.
+
 ## Belge sayfaları
 
 **Üç bileşenin sayfası hiç yoktu.** Belge sayfaları web hikâyelerinden üretiliyor; yalnızca native olan `KeyboardAwareForm`, `PullToRefresh` ve `SwipeActions` bu yüzden ana Storybook'ta görünmüyordu. "120 bileşenin belgesi var" sözüm o ana kadar 117 için doğruydu. Sayfaları yazıldı. Kural: sayı sayılarak söylenir. `scripts/build-site.ts` artık matristeki her bileşenin sayfasını arar, eksik varsa durur.
@@ -183,3 +197,12 @@ Bileşenler GitHub'daki Android emülatöründe ve iPhone simülatöründe çizi
 **Haksız karşılaştırma.** İç içe mod denemesinde alışılmış CSS yolunu eksik seçicilerle kurmuştum, 729 yerleşimin 604'ünde yanlış çıktı. Örnek hataya bakınca yöntemin değil denemenin bozuk olduğunu gördüm. Yolu daha iyi kurup kökü de on iki modda denedim. Kural: bir seçenek çok kötü çıkarsa önce ölçümden şüphelen.
 
 **Yarıda kalan komut zinciri.** Leeward dosyalarını sayarken `wc` bir klasöre takıldı ve `&&` zincirinin geri kalanı çalışmadı. Eksik çıktıyı görünce kalan komutları ayrı çalıştırdım. Kural: dosya sayan komuta yalnızca dosya ver (`find -type f`).
+
+### Kural çizimleri ve açılış odağı
+
+- **Kural çiziminde büzülen bileşen.** Sahne içindekini ortalıyordu; kabına göre boylanan bileşenin (`container-type: inline-size`) kendi genişliği sıfırdır, bu yüzden ActionBar, LessonProgress, NavigationBar, Skeleton ve Select daralıp bozuluyordu. Sahneyi artık bileşen dolduruyor, yalnızca `center: true` olan küçük bileşen ortada duruyor.
+- **Farkı görünmeyen kural.** Table ve Breadcrumbs dar sahnede iki yanda da aynı çiziliyordu. `wide: true` eklendi. Calendar'da fark yalnızca erişilebilir addaydı, duyulan cümle yazıldı. ScrollArea ve AspectRatio çizimleri neyi anlattığını göstermiyordu, yeniden çizildi. 367 kuralın iki yanı piksel piksel karşılaştırıldı.
+- **ParentGate belgesi açılır açılmaz kapıyı açıyordu.** Parçalar bölümü `Open` hikâyesini, yani gerçek katmanı çiziyordu. `Overview` çizilir oldu.
+- **Belge sayfası odağı örneğe kaptırıyordu** (Celebration, FeedbackBar, Toast, TofyStage, cevap ekranı). Bileşenler kendi ekranında odağı bilerek alır. Belge ilk üç saniyede, kullanıcı bir şeye dokunana kadar odağı geri bırakıyor. `audit-docs.ts` ikisini de denetliyor.
+- **Tek başına duran Link kendi boyundaki kapta alt satıra iniyordu.** Yandan taşan 8 px'lik pay genişlikten düşülüyordu.
+- **Telefonda cihaz çerçevesi 8 px sağa kayıyordu.** Çerçeve ızgarayla ortalandı.

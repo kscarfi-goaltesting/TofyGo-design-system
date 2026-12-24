@@ -56,6 +56,14 @@ const headings = (page: Page) =>
     return own.filter((el) => level(el) === 1).length === 1 ? null : 'sayfada tek h1 yok';
   });
 
+/** Sayfa açılırken bir örnek odağı almamalı, açık bir katman da sayfayı kapatmamalı. */
+const opening = (page: Page) =>
+  page.evaluate(() => {
+    if (document.querySelector('.doc')?.closest('[inert], [aria-hidden="true"]')) return 'açılan bir katman sayfayı kapatıyor';
+    const held = document.activeElement;
+    return held && held !== document.body ? `sayfa açılınca odağı bir örnek aldı: ${held.outerHTML.slice(0, 120)}` : null;
+  });
+
 const overflow = (page: Page) =>
   page.evaluate(() => {
     const room = document.documentElement.clientWidth;
@@ -75,6 +83,8 @@ await Promise.all(
   Array.from({ length: Math.min(Number(options.jobs), pages.length) }, async () => {
     const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
     await context.addInitScript({ content: axeSource });
+    // Playwright'ın her `evaluate` çağrısı sayfada kullanıcı dokunuşu sayılır; belge odağı buna göre bırakır ya da korur.
+    await context.addInitScript(() => Object.defineProperty(Navigator.prototype, 'userActivation', { get: () => undefined }));
     for (let entry = queue.shift(); entry; entry = queue.shift()) {
       const page = await context.newPage();
       const add = (where: string, detail: string | null) => detail && problems.set(`${entry!.id}  ${detail}`, (problems.get(`${entry!.id}  ${detail}`) ?? new Set()).add(where));
@@ -89,6 +99,7 @@ await Promise.all(
           await document.fonts.ready;
           await new Promise((resolve) => setTimeout(resolve, 700));
         });
+        add('', await opening(page));
         for (const found of await runAxe(page)) add('açık', found);
         add('', await headings(page));
         for (const href of new Set(await page.evaluate(() => [...document.querySelectorAll<HTMLAnchorElement>('.doc a[href]')].filter((link) => !link.closest('.doc-live')).map((link) => link.href)))) {

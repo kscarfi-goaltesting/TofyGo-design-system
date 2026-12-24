@@ -26,13 +26,13 @@ export default {
   },
   'not-text': {
     do: (
-      <Surface tone="morning" rounded>
+      <Surface tone="lilac" rounded>
         <Text>Deniz has a small suitcase.</Text>
       </Surface>
     ),
     dont: (
       <AspectRatio ratio="1:1">
-        <Surface tone="morning" rounded>
+        <Surface tone="lilac" rounded>
           <Text>Deniz has a small suitcase.</Text>
         </Surface>
       </AspectRatio>

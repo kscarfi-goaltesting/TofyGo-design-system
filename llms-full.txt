@@ -16683,7 +16683,7 @@ function Moment({ tone, art, title, text, action }: { tone: 'dusk' | 'night'; ar
 - fill.secondary.pressed: light #d7cbf7, dark #6b529b, light-high #d7cbf7, dark-high #4a3175. CSS var(--tg-fill-secondary-pressed), native t.fill.secondary.pressed
 - fill.star.empty: light #d7cbf7, dark #5b4386, light-high #d7cbf7, dark-high #5b4386. CSS var(--tg-fill-star-empty), native t.fill.star.empty. Boş yıldız: gri değil, açık lila
 - fill.star.full: light #3a2462, dark #ffd966, light-high #3a2462, dark-high #ffd966. CSS var(--tg-fill-star-full), native t.fill.star.full. Dolu yıldız
-- game.1: light #ffecb3, dark #5c4900, light-high #ffecb3, dark-high #5c4900. CSS var(--tg-game-1), native t.game[1]. Oyun kartı, yalnızca süs
+- game.1: light #ffecb3, dark #633da4, light-high #ffecb3, dark-high #633da4. CSS var(--tg-game-1), native t.game[1]. Oyun kartı, yalnızca süs
 - game.2: light #c8f0d0, dark #245530, light-high #c8f0d0, dark-high #245530. CSS var(--tg-game-2), native t.game[2]. Oyun kartı, yalnızca süs
 - game.3: light #ffd4cc, dark #4a3175, light-high #ffd4cc, dark-high #4a3175. CSS var(--tg-game-3), native t.game[3]. Oyun kartı, yalnızca süs
 - game.4: light #e3ddfc, dark #5b4386, light-high #e3ddfc, dark-high #5b4386. CSS var(--tg-game-4), native t.game[4]. Oyun kartı, yalnızca süs

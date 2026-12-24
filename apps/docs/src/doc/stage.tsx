@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
 import { SegmentedControl } from '@tofygo/react';
-import { useDocGlobals, type DocGlobals } from './scope.tsx';
+import { useDocGlobals, usePlatform, type DocGlobals } from './scope.tsx';
 import { LiveView, type LiveStory } from './story.tsx';
 
 /** Native önizleme yayında aynı adresin `native/` klasöründedir; geliştirirken kendi sunucusundadır. */
@@ -57,7 +57,7 @@ export interface StageProps {
 /** Canlı örnek. Platform, tema ve genişlik buradan değişir; sayfanın geri kalanı değişmez. */
 export function Stage({ story, args, native = true, web = true, resizable, audience, children, label }: StageProps) {
   const globals = useDocGlobals();
-  const [platform, setPlatform] = useState(web ? 'web' : 'native');
+  const [platform, setPlatform] = usePlatform({ web, native });
   const [theme, setTheme] = useState<string>('');
   const [width, setWidth] = useState<number | null>(null);
   const shown = theme || globals.theme;

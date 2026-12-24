@@ -11,6 +11,7 @@ import { kebab, useComponentData, type ComponentData } from './data.ts';
 import { DocLink, Hero, Page, Section } from './layout.tsx';
 import { MotionLab } from './motion.tsx';
 import { Playground } from './playground.tsx';
+import { useDocGlobals } from './scope.tsx';
 import { ScreenPage } from './screen.tsx';
 import { PhoneRule, Stage } from './stage.tsx';
 import { Live, phoneStory, readStories, type LiveStory } from './story.tsx';
@@ -73,7 +74,9 @@ function Component({ name, data, stories }: { name: string; data: ComponentData;
   const { doc, row, api, rules, example, tokens } = data;
   const web = row.web !== null;
   const native = row.native !== null;
-  const audience = row.audience.includes('child') ? 'child' : 'adult';
+  // Araç çubuğundaki kitle; bileşen o kitlede yoksa kendi kitlesi.
+  const asked = useDocGlobals().audience;
+  const audience = row.audience.includes(asked) ? asked : (row.audience[0] as 'child' | 'adult');
   const find = (key: string | undefined) => stories.find((story) => story.key === key) ?? stories[0]!;
   const primary = stories[0]!;
   const part = api.parts.find((entry) => entry.name === name) ?? api.parts[0]!;
@@ -147,7 +150,7 @@ function Component({ name, data, stories }: { name: string; data: ComponentData;
       </Section>
 
       <Section id="kurallar" title="Doğru ve yanlış">
-        <Rules doc={doc.rules} examples={rules} audience={audience} phone={web ? undefined : name} />
+        <Rules doc={doc.rules} examples={rules} audience={audience} small={primary.small} phone={web ? undefined : name} />
       </Section>
 
       <Section id="davranis" title="Nasıl davranır">
@@ -203,17 +206,19 @@ function Component({ name, data, stories }: { name: string; data: ComponentData;
   );
 }
 
-/** `phone`: yalnızca native'de bulunan bileşenin adı. Çizimleri native önizlemeden gelir. */
-export function Rules({ doc, examples, audience, phone }: { doc: ComponentData['doc']['rules']; examples: ComponentData['rules']; audience: 'child' | 'adult'; phone?: string | undefined }) {
+/** `small`: bileşen kendi genişliğinde, ortada durur; öbürleri sahneyi doldurur. `phone`: yalnızca native'de bulunan bileşenin adı. Çizimleri native önizlemeden gelir. */
+export function Rules({ doc, examples, audience, small, phone }: { doc: ComponentData['doc']['rules']; examples: ComponentData['rules']; audience: 'child' | 'adult'; small?: boolean; phone?: string | undefined }) {
   return (
     <div className="doc-rules">
       {doc.map((rule) => {
         const example = examples[rule.id];
         return (
-          <article key={rule.id} className="doc-rule">
+          <article key={rule.id} className="doc-rule" data-wide={rule.wide}>
             {(['do', 'dont'] as const).map((side) => (
               <figure key={side} className="doc-rule__side" data-side={side}>
-                <div className="doc-rule__stage">{phone ? <PhoneRule component={phone} rule={rule.id} side={side} audience={rule.audience ?? audience} /> : <Live audience={rule.audience ?? audience}>{example?.[side]}</Live>}</div>
+                <div className="doc-rule__stage">{phone ? <PhoneRule component={phone} rule={rule.id} side={side} audience={rule.audience ?? audience} /> : <Live audience={rule.audience ?? audience} center={small && !rule.wide}>
+                      {example?.[side]}
+                    </Live>}</div>
                 <figcaption className="doc-rule__text">
                   <strong className="doc-rule__word">
                     <Icon icon={side === 'do' ? CheckCircleIcon : CloseCircleIcon} />

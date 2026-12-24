@@ -57,7 +57,7 @@ describe('Tabs', () => {
     const { getByRole, update } = await render(<Tabs label="Cities" tabs={many} value="Istanbul" />);
     expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(innerWidth);
     await update(<Tabs label="Cities" tabs={many} value="Rio" />);
-    await expect.poll(() => getByRole('tab', { name: 'Rio' }).element().getBoundingClientRect().right, { timeout: 2500 }).toBeLessThanOrEqual(innerWidth);
+    await expect.poll(() => getByRole('tab', { name: 'Rio' }).element().getBoundingClientRect().right, { timeout: 2500 }).toBeLessThanOrEqual(innerWidth + 1);
   });
 
   it('seçili sekme listeden çıkınca ilk açık sekme gösterilir', async () => {

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Button, SegmentedControl } from '@tofygo/react';
 import { CheckCircleIcon, CopyIcon } from '@tofygo/icons';
 import type { ExampleCode } from './data.ts';
+import { usePlatform } from './scope.tsx';
 
 /** Kopyala. Kopyalandığını yazıyla söyler, ekran okuyucu da duyar. */
 export function CopyButton({ text }: { text: string }) {
@@ -54,8 +55,7 @@ export function CodeBlock({ html, text }: { html: string; text: string }) {
 
 /** Aynı örnek, iki paket. Seçilen sekme bütün sayfalarda hatırlanır. */
 export function CodeTabs({ code, web = true, native = true }: { code: ExampleCode; web?: boolean; native?: boolean }) {
-  const [platform, setPlatform] = useState<string>(() => (web && (localStorage.getItem('tofygo-docs-platform') ?? 'web')) || 'native');
-  const shown = !native ? 'web' : !web ? 'native' : platform;
+  const [shown, setPlatform] = usePlatform({ web, native, first: localStorage.getItem('tofygo-docs-platform') ?? undefined });
   return (
     <div className="doc-tabs">
       {web && native && (

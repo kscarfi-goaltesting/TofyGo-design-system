@@ -80,8 +80,47 @@ export function Contents() {
   );
 }
 
+/** Cevap çubuğu ya da kutlama kendi ekranında odağı alır. Belge açılırken almasın: klavyeyle gezen kişi sayfaya baştan başlar. */
+function useQuietStart() {
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const stop = () => {
+      clearTimeout(timer);
+      window.removeEventListener('focusin', quiet);
+      window.removeEventListener('blur', quiet);
+    };
+    const quiet = () => {
+      const held = document.activeElement;
+      // Çerçevenin içine tıklayan kişiyi sayfa ancak `userActivation` ile anlar.
+      if (held instanceof HTMLIFrameElement && navigator.userActivation?.isActive) return stop();
+      if (held instanceof HTMLElement && held.closest('.doc-live, iframe')) held.blur();
+    };
+    // Örnekler yerleşince ya da kullanıcı bir şeye dokununca biter.
+    const start = () => {
+      stop();
+      window.addEventListener('focusin', quiet);
+      window.addEventListener('blur', quiet);
+      timer = setTimeout(stop, 3000);
+      quiet();
+    };
+    // Çerçevedeki örnek ekrana yaklaşınca, yani sonradan yüklenir.
+    const loaded = ({ target }: Event) => target instanceof HTMLIFrameElement && start();
+    start();
+    window.addEventListener('load', loaded, true);
+    window.addEventListener('pointerdown', stop, true);
+    window.addEventListener('keydown', stop, true);
+    return () => {
+      stop();
+      window.removeEventListener('load', loaded, true);
+      window.removeEventListener('pointerdown', stop, true);
+      window.removeEventListener('keydown', stop, true);
+    };
+  }, []);
+}
+
 /** Belge sayfasının iskeleti: başlık yüzeyi, bölümler, geniş ekranda içindekiler. */
 export function Page({ hero, children }: { hero: ReactNode; children: ReactNode }) {
+  useQuietStart();
   return (
     <article className="doc-page">
       {hero}
