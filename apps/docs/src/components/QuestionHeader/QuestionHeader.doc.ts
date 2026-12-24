@@ -21,7 +21,9 @@ export default {
     { id: 'listen-again', do: 'Çocuk istediği kadar dinler.', dont: 'Kalan dinleme sayısı yazıyor.', why: 'Sayaç dinlemeyi pahalı gösterir. Yeniden dinlemek öğrenmenin kendisidir.' },
   ],
   behavior: [
-    { topic: 'Ses', text: '`audio` verilirse bileşen kendisi çalar. Sesi uygulama çalıyorsa `onListen` ve `playing` verilir.' },
+    { topic: 'Ses', text: '`audio` dosyanın yeridir, bileşen kendisi çalar. Telefonda `require` de olur.' },
+    { topic: 'Çubukla aynı ses', text: 'Çubuktaki "Listen" aynı sesi çalacaksa `audio` yerine `useAudio` sonucu verilir. İki buton tek sesi paylaşır.' },
+    { topic: 'Kendi çalıcınız', text: 'Sesi başka bir çalıcı çalıyorsa `onListen` ve `playing` verilir.' },
     { topic: 'Uzun soru', text: 'Cümle alt satıra iner, buton ortada kalır. Satırlar dengeli bölünür.' },
     { topic: 'Sorunun sırası', text: '`position` ekranda görünmez, okuyucu sorudan önce söyler. Görünen sıra LessonProgress içindedir.' },
     { topic: 'Yeniden dinleme', text: 'Çalarken basınca cümle baştan başlar. Sınırı ve sayacı yoktur.' },

@@ -28,6 +28,24 @@ export type ImageSource = string | number;
 /** Sesin yeri. Web'de adres; native'de adres ya da `require('./cat.mp3')`. */
 export type AudioSource = string | number;
 
+/** `useAudio`'nun verdiği ses. Ekranın kendisi çalar: soru ile çubuktaki "Listen" aynı sesi paylaşır. */
+export interface SharedAudio {
+  /** Şu an çalıyor. */
+  playing: boolean;
+  /** Ses geliyor. */
+  loading: boolean;
+  /** Ses gelmedi. */
+  failed: boolean;
+  /** Kaldığı yerden çalar. Bitmişse baştan başlar. */
+  play: () => void;
+  /** Durur, yerini unutmaz. */
+  pause: () => void;
+  /** Çalıyorsa durur, duruyorsa çalar. */
+  toggle: () => void;
+  /** Baştan çalar. */
+  replay: () => void;
+}
+
 /** Her bileşende bulunan prop'lar. */
 export interface CommonProps {
   /** Testte bileşeni bulmak için ad. Web'de `data-testid` olur. */

@@ -42,6 +42,22 @@ describe('ses kapısı', () => {
     gate.speak();
     expect(gate.get()).toBe(true);
   });
+
+  it('uygulama ses çalarken kapı kapalıdır; ekranın çaldığı ses durmaz, bir bileşenin kelimesi susar', () => {
+    const gate = createSoundGate();
+    const [stopScreen, stopWord] = [vi.fn(), vi.fn()];
+    const releaseScreen = gate.speak(stopScreen, true);
+    const letGo = gate.hold();
+    expect(stopScreen).not.toHaveBeenCalled();
+    releaseScreen();
+    expect(gate.get()).toBe(true);
+    letGo();
+    expect(gate.get()).toBe(false);
+
+    gate.speak(stopWord);
+    gate.hold();
+    expect(stopWord).toHaveBeenCalledOnce();
+  });
 });
 
 describe('ses çalma', () => {

@@ -1,7 +1,20 @@
 import { describe, expect, it, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
+import type { AudioAdapterEvent, CreateAudio } from '@tofygo/core';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
+import { useAudio } from '../internal/use-audio.ts';
 import { QuestionHeader } from './QuestionHeader.tsx';
+
+/** Basınca hemen çalan, gerçek bir çalıcı gibi durabilen ses. */
+function fakeAudio() {
+  const calls: string[] = [];
+  let emit: (event: AudioAdapterEvent) => void = () => {};
+  const createAudio: CreateAudio = (_source, send) => {
+    emit = send;
+    return { play: () => { calls.push('play'); send({ type: 'playing' }); }, pause: () => calls.push('pause'), seek: (at) => calls.push(`seek ${at}`), setRate: () => {}, dispose: () => {} };
+  };
+  return { calls, createAudio, say: (event: AudioAdapterEvent) => emit(event) };
+}
 
 describe('QuestionHeader', () => {
   it('soru ekranın başlığıdır, okuyucu önce sorunun sırasını söyler', async () => {
@@ -43,6 +56,47 @@ describe('QuestionHeader', () => {
     expect(createAudio).toHaveBeenCalledWith('cat.mp3', expect.any(Function));
     expect(play).toHaveBeenCalledOnce();
     expect(onSound).not.toHaveBeenCalled();
+  });
+
+  it('ekranın sesini çubuktaki butonla paylaşır: susturmaz, yeniden dokununca baştan başlatır, gelmezse söyler', async () => {
+    const { calls, createAudio, say } = fakeAudio();
+    function Screen() {
+      const talk = useAudio('talk.mp3');
+      return (
+        <>
+          <QuestionHeader audio={talk}>Where is the cat?</QuestionHeader>
+          <button onClick={talk.play}>Bar</button>
+        </>
+      );
+    }
+    const { getByRole, getByText, container } = await render(<Screen />, { createAudio });
+    const listen = getByRole('button', { name: 'Listen to the question' });
+    await userEvent.click(listen);
+    expect(calls.filter((call) => call !== 'seek 0')).toEqual(['play']);
+    expect(container.querySelector('[data-playing]')).not.toBeNull();
+
+    calls.length = 0;
+    await userEvent.click(listen);
+    expect(calls).toEqual(['seek 0']);
+
+    say({ type: 'ended' });
+    await userEvent.click(getByRole('button', { name: 'Bar' }));
+    expect(calls).toContain('play');
+    expect(calls).not.toContain('pause');
+
+    say({ type: 'error' });
+    await expect.element(getByText('No sound right now. Try again.')).toBeVisible();
+  });
+
+  it('`onListen` ve `playing` ile verilen ses de susmaz', async () => {
+    const { calls, createAudio } = fakeAudio();
+    function Screen() {
+      const talk = useAudio('talk.mp3');
+      return <QuestionHeader onListen={talk.toggle} playing={talk.playing}>Where is the cat?</QuestionHeader>;
+    }
+    const { getByRole } = await render(<Screen />, { createAudio });
+    await userEvent.click(getByRole('button'));
+    expect(calls).toEqual(['play']);
   });
 
   it('uzun soru dar kapta alt satıra iner, taşmaz', async () => {

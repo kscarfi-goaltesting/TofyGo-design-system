@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import type { AudioSource } from '../components/shared.ts';
+import type { AudioSource, SharedAudio } from '../components/shared.ts';
 import { useLatest, useMachine, type MachineSpec } from './machine.ts';
 import { soundGate, type SoundGate } from './sound-gate.ts';
 
@@ -120,12 +120,14 @@ export interface AudioPlayerOptions {
   /** Başlangıç hızı. Sonradan değişirse çalan sese de uygulanır. */
   rate?: number | undefined;
   onPhaseChange?: ((phase: AudioPhase) => void) | undefined;
+  /** Sesi bir bileşen değil ekranın kendisi çalıyor (`useAudio`). */
+  shared?: boolean | undefined;
   gate?: SoundGate | undefined;
 }
 
 /** Tek sesi çalar. Başka bir kelime başlayınca bu durur. */
 export function useAudioPlayer(options: AudioPlayerOptions) {
-  const { source, createAudio, rate = 1, onPhaseChange, gate = soundGate } = options;
+  const { source, createAudio, rate = 1, onPhaseChange, shared, gate = soundGate } = options;
   const held = useRef<{ adapter: AudioAdapter | null; release: (() => void) | null }>({ adapter: null, release: null });
   const create = useLatest(createAudio);
   const [state, send] = useMachine(audioPlayer(rate), (next, previous) => {
@@ -156,7 +158,7 @@ export function useAudioPlayer(options: AudioPlayerOptions) {
   const play = () => {
     if (isAudioBusy(state.phase)) return;
     const current = held.current;
-    current.release = gate.speak(pause);
+    current.release = gate.speak(pause, shared);
     // Önce durum değişir; çalıcı "başladı" haberini hemen verirse kaçmaz.
     send({ type: 'play' });
     if (state.phase === 'error') {
@@ -184,6 +186,22 @@ export function useAudioPlayer(options: AudioPlayerOptions) {
     setRate: (next: number) => {
       held.current.adapter?.setRate(clampRate(next));
       send({ type: 'rate', rate: next });
+    },
+  };
+}
+
+/** Çalıcının ekrana verilen yüzü. Dinle butonu kendi sesini de, `useAudio`'nun sesini de böyle okur. */
+export function toSharedAudio({ phase, isBusy, play, pause, toggle, seek }: ReturnType<typeof useAudioPlayer>): SharedAudio {
+  return {
+    playing: phase === 'playing',
+    loading: phase === 'loading',
+    failed: phase === 'error',
+    play,
+    pause,
+    toggle,
+    replay: () => {
+      if (phase !== 'error') seek(0);
+      if (!isBusy) play();
     },
   };
 }

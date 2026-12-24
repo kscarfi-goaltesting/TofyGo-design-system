@@ -1,6 +1,6 @@
-import { AudioButton, Stack, Text } from '@tofygo/ui';
+import { AudioButton, Stack, Text, type AudioSource } from '@tofygo/ui';
 
-export default function Example({ word = 'umbrella', source = '/words/umbrella.mp3' }: { word?: string; source?: string }) {
+export default function Example({ word = 'umbrella', source = '/words/umbrella.mp3' }: { word?: string; source?: AudioSource }) {
   return (
     <Stack gap="sm" align="center">
       <Text size="word">{word}</Text>

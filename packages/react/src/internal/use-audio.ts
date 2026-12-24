@@ -1,13 +1,12 @@
-import { useAudioPlayer, type AudioSource } from '@tofygo/core';
+import { toSharedAudio, useAudioPlayer, type AudioSource, type SharedAudio } from '@tofygo/core';
 import { useTofy } from '../TofyProvider/context.ts';
 import { browserAudio } from './audio.ts';
 
 /**
- * Sesi ekranın kendisi çalacaksa. Soru ile çubuktaki "Listen" butonu böylece aynı sesi paylaşır.
- * Çalıcı `TofyProvider` içindeki `createAudio`'dan gelir.
+ * Sesi ekranın kendisi çalacaksa. Soru ile çubuktaki "Listen" butonu böylece aynı sesi paylaşır: dönen değer
+ * `QuestionHeader`'a `audio`, `AudioButton`'a `source` olarak verilir. Çalıcı `TofyProvider` içindeki `createAudio`'dan gelir.
  */
-export function useAudio(source: AudioSource, onEnd?: () => void) {
+export function useAudio(source: AudioSource, onEnd?: () => void): SharedAudio {
   const { createAudio = browserAudio } = useTofy();
-  const { phase, play, pause, toggle } = useAudioPlayer({ source, createAudio, onPhaseChange: (next) => next === 'ended' && onEnd?.() });
-  return { playing: phase === 'playing', loading: phase === 'loading', failed: phase === 'error', play, pause, toggle };
+  return toSharedAudio(useAudioPlayer({ source, createAudio, shared: true, onPhaseChange: (next) => next === 'ended' && onEnd?.() }));
 }
