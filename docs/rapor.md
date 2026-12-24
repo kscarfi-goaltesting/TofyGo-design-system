@@ -17,7 +17,7 @@
 Sistem bitti ve yayında. 20 isteğin 17'si denendi ve geçti. Üçü eksik kaldı:
 
 - **Ödül düzeyi (13):** Bu ölçülemez. Yapay zekâ eleştirmeni 10 üzerinden 7 verdi, bulguları işlendi, insan tasarımcı bakmadı.
-- **Telefon (14):** Android emülatöründe hepsi geçti. iPhone simülatöründe 472 hikâye hatasız çizildi, dokunma senaryolarının bir bölümü düştü. Gerçek telefonda denenmedi.
+- **Telefon (14):** Android emülatöründe hepsi geçti. iPhone simülatöründe 636 hikâyenin 472'si çizildi, hepsi hatasız; kalan 164'ü çizilmedi. Dokunma senaryolarının beşi düştü, düzeltildi ama orada yeniden koşmadı. Gerçek telefonda denenmedi.
 - **Kütüphane boyutu (17):** Bütün kütüphane 189 KB. Görev dosyasındaki 110 KB hedefi tutmadı; bir ekran yalnızca kullandığı bileşenleri indirir.
 
 ## Kalite kapıları
@@ -32,7 +32,7 @@ Görev dosyası "kusursuz" sözünü bu kapıların geçmesi olarak tanımlıyor
 | axe | Her hikâyede 0 ihlal, dört modda | ✅ Web'de 629, React Native önizlemesinde 637 hikâye, dört modda: 0 |
 | Görsel test | Onaylı referansla karşılaştırma | ✅ 1008 görüntü. Referansları ben seçtim, siz henüz onaylamadınız |
 | Taşma | Altı genişlik, uzun metin, %200 yazı | ✅ Yedi genişlikte (320-1920 px) 0 |
-| Native | Birim testi, cihazda Storybook, elle VoiceOver ve TalkBack | ⚠️ 595 birim testi geçiyor. Android emülatöründe [636 hikâye hatasız, 14 dokunma senaryosu geçti](https://github.com/kscarfi-goaltesting/TofyGo-design-system/actions/runs/51675351325). iPhone simülatöründe [472 hikâye hatasız, 14 senaryonun 9'u geçti](https://github.com/kscarfi-goaltesting/TofyGo-design-system/actions/runs/51653224642): düşenlerin biri gerçek ses hatasıydı, dördü denemenin hatası. Beşi de düzeltildi ama iPhone'da yeniden koşmadı: GitHub bu gece ya Apple makinesi veremedi ya da verdiği makine derlerken koptu. Elle VoiceOver ve TalkBack yapılmadı |
+| Native | Birim testi, cihazda Storybook, elle VoiceOver ve TalkBack | ⚠️ 595 birim testi geçiyor. Android emülatöründe [636 hikâye hatasız, 14 dokunma senaryosu geçti](https://github.com/kscarfi-goaltesting/TofyGo-design-system/actions/runs/51675351325). iPhone simülatöründe [636 hikâyenin 472'si çizildi, hepsi hatasız; 14 senaryonun 9'u geçti](https://github.com/kscarfi-goaltesting/TofyGo-design-system/actions/runs/51653224642): düşenlerin biri gerçek ses hatasıydı, dördü denemenin hatası. Beşi de düzeltildi ama iPhone'da yeniden koşmadı: GitHub bu gece ya Apple makinesi veremedi ya da verdiği makine derlerken koptu. Çizilmeyen 164 hikâye ara hâllerdir; her bileşenin genel görünümü ve altı ekran çizildi. Elle VoiceOver ve TalkBack yapılmadı |
 | Kapsam | Her bileşenin kodu, belgesi, hikâyesi, testi | ✅ 120 bileşen |
 | Örnekler | Belgedeki her kod bloğu derleniyor | ✅ Kitaptaki tam örneklerin hepsi ve her bileşenin örneği |
 | Paket | Boş web ve telefon projesinde çalışıyor | ✅ Yayındaki adresten, kitaptaki komut ve kodla. Web'de oynandı; telefon projesi iPhone ve Android için paketlendi, cihazda açılmadı |
@@ -142,7 +142,7 @@ Hepsi düzeltildi, ayrıntıları [hata günlüğünde](build-log.md). Size söy
 - **"Storybook'lar temiz derlendi" dedim, ikisi de hatayla durmuştu.** Hemen düzelttim.
 - **"Sınırı yükseltmeyeceğim" dedim, stil sınırını 48 KB'tan 50 KB'a çıkardım.** Kütüphane sınırı 190 KB'ta dondu.
 - **İlk sürümdeki paketlerde hatalar vardı.** Form sıfırlama çalışmıyordu, dinle butonu gerçek sesle susuyordu, Android'de açıklamalı liste satırı ekran boyu uzuyordu. v1.0.0 paketleri bu gece son kodla yenilendi. Daha önce indirdiyseniz yeniden kurun.
-- **Kitaptaki örnek ses kodu iki kez yanlıştı.** İlk hâli iPhone'da kelimeyi ikinci kez çalmayabiliyordu. Düzeltmem de Android'de ikinci dinlemeyi yaklaşık bir saat bozdu, çünkü Android'de denemeden yayımladım. Kodu 25 Aralık 01.30'dan önce kopyaladıysanız yeniden alın.
+- **Kitaptaki örnek ses kodu iki kez yanlıştı.** İlk hâli iPhone'da kelimeyi ikinci kez çalmayabiliyordu. Düzeltmem de Android'de ikinci dinlemeyi yaklaşık bir saat bozdu, çünkü Android'de denemeden yayımladım. Kodu 25 Aralık 02.00'den önce kopyaladıysanız yeniden alın.
 - **Proje adı iki kez npm'e gitti.** Faz 0'da adın boş olup olmadığına altı sorguyla baktım. Geliştirici denemesinde de ajanın ilk kurulumunda npm'in güvenlik denetimi açık kalmıştı; paket listesi `@tofygo` adlarıyla gitmiş olabilir. Gizli bir bilgi gitmedi.
 
 ## Sizin kararınızı bekleyenler

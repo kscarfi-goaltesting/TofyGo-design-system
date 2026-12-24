@@ -24,7 +24,7 @@ Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
 **iPhone'da pasaportun damga sayısı başlıktan 13 pt yukarıda duruyordu.** iOS bir yazının taban çizgisini üst payını saymadan bildirir; başlığın kutusu ise Baloo 2 kırpılmasın diye üstten paylıdır. Aynı satırda `baseline` ile dizilen başlık bu yüzden aşağı kayıyordu, şehir penceresinin altındaki ad da 6 pt. Kutu artık yerleşimde pay kadar aşağıda duruyor, `top` onu yerine kaldırıyor: görünen yer ve boy aynı, bildirilen çizgi doğru. Hiçbir test düşmemişti, görüntüye bakınca bulundu.
 
-**iPhone turunun yeniden koşusu bitmedi, kod yüzünden değil.** GitHub `macos-26` ve `macos-15` makinelerini 15 dakikada veremeyip işi iptal etti. `macos-26-intel` geldi ama derlemenin 46. dakikasında sunucuyla bağlantısını yitirdi. Yeniden başlatmak için: `gh workflow run native.yml -f platform=iphone -f makine=macos-26`.
+**iPhone turu yarım kaldı, kod yüzünden değil.** Turun üç bölümünden biri hiç makine bulamadı: 636 hikâyenin 164'ü iPhone'da çizilmedi. Rapor bunu önce söylemiyordu, "472 hikâye hatasız" yazıyordu. Kural: bir sayı, bütünü yanında olmadan yazılmaz. GitHub `macos-26` ve `macos-15` makinelerini 15 dakikada veremeyip işi iptal etti. `macos-26-intel` geldi ama derlemenin 46. dakikasında sunucuyla bağlantısını yitirdi. Yeniden başlatmak için: `gh workflow run native.yml -f platform=iphone -f makine=macos-26`.
 
 ## Bağımsız tasarım eleştirisi (24 Aralık, gece)
 

@@ -20,7 +20,7 @@ Yeni oturum buradan devam eder.
 | Kurulabilir paketler | Yayında: GitHub'daki v1.0.0 sürümü. Boş projede deneyen komut `pnpm test:install` |
 | Kalite kapıları (`pnpm verify`) | Bitti: 22 adım, GitHub'da her gönderimde koşar |
 | Android emülatörü | 636 hikâye hatasız çizildi, 14 dokunma senaryosu geçti: [koşu](https://github.com/kscarfi-goaltesting/TofyGo-design-system/actions/runs/51675351325) |
-| iPhone simülatörü | 472 hikâye hatasız çizildi, 14 dokunma senaryosunun 9'u geçti. Düşen beşi düzeltildi, iPhone'da yeniden koşmadı; ayrıntı [raporda](rapor.md) |
+| iPhone simülatörü | 636 hikâyenin 472'si çizildi, hepsi hatasız; 14 dokunma senaryosunun 9'u geçti. Düşen beşi düzeltildi, iPhone'da yeniden koşmadı; ayrıntı [raporda](rapor.md) |
 
 ## Bir sonraki oturum için
 
