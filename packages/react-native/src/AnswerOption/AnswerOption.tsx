@@ -1,5 +1,5 @@
 import { use } from 'react';
-import { Image, StyleSheet, Text, View } from 'react-native';
+import { Image, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { AnswerOptionTexts, useMessages, type AnswerOptionProps as CoreAnswerOptionProps } from '@tofygo/core';
 import { wordSources } from '@tofygo/art/native';
@@ -17,10 +17,14 @@ import { VisuallyHidden } from '../VisuallyHidden/VisuallyHidden.tsx';
 
 export interface AnswerOptionProps extends CoreAnswerOptionProps, NativeProps {}
 
+// token-dışı: web'deki `5ch`in karşılığı, ikonun yanında en az bu kadar yazı kalır
+const LABEL = 72;
+
 export function AnswerOption({ value, label, status = 'idle', onChoose, word, source, size = 'lg', layout = 'list', lang = 'en', testID, style, ref }: AnswerOptionProps) {
   const messages = useMessages(AnswerOptionTexts);
   const t = useTokens();
   const settled = use(SettledContext);
+  const { fontScale } = useWindowDimensions();
   const token = t.answerOption;
   const grid = layout === 'grid';
   const open = status === 'idle' && onChoose !== undefined;
@@ -72,7 +76,7 @@ export function AnswerOption({ value, label, status = 'idle', onChoose, word, so
       {image && (
         <Image source={image} style={{ width: picture, height: picture, maxWidth: '100%' }} resizeMode="contain" accessible={false} />
       )}
-      <View style={grid ? styles.caption : styles.label}>
+      <View style={grid ? styles.caption : [styles.label, { flexBasis: LABEL * fontScale }]}>
         <Text accessibilityLanguage={lang} style={[token.type, { color: t.text.default }, grid && styles.center]}>
           {label}
         </Text>
@@ -105,8 +109,7 @@ const styles = StyleSheet.create({
   // Çizim ve kelime ortada durur, sonuç gelince ikisi de kıpırdamaz.
   tile: { flexDirection: 'column', flexWrap: 'nowrap', justifyContent: 'center' },
   // Daralabilseydi Yoga tabanını 0 sayar, sonuç alta inmek yerine yazıyı ezerdi.
-  // token-dışı: web'deki `5ch`in karşılığı, ikonun yanında en az bu kadar yazı kalır
-  label: { flexGrow: 1, flexShrink: 0, flexBasis: 72, maxWidth: '100%' },
+  label: { flexGrow: 1, flexShrink: 0, maxWidth: '100%' },
   caption: { flexShrink: 1, maxWidth: '100%' },
   center: { textAlign: 'center' },
   result: { flexDirection: 'row', alignItems: 'center', maxWidth: '100%' },
