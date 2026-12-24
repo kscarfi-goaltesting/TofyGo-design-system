@@ -27,6 +27,10 @@ export default {
     { topic: 'Mola', text: '`reason="break"` aynı ekranı mola cümlesiyle açar. Süreyi ebeveyn değiştirir, verilmezse 20 dakikadır.' },
     { topic: 'Düzen', text: 'Bulunduğu alanı kaplar. Dar kapta buton altta, geniş kapta başlığın hemen altındadır.' },
     { topic: 'Tema', text: 'Açık temada da gecedir. İçindeki buton ve yazı kendiliğinden koyu moda geçer.' },
+    { topic: 'Dar kap', text: 'Alanı doldurur, buton altta kalır.' },
+    { topic: 'Uzun metin', text: 'Cümle alt satıra iner, alan içeriğiyle uzar.' },
+    { topic: 'Boş hâl', text: 'Başlık verilmezse `reason` değerine göre hazır cümlesi yazar.' },
+    { topic: 'Hata hâli', text: 'Yoktur: gün her zaman iyi biter. Bitmeyen görev eksik diye anılmaz.' },
   ],
   motion: {
     story: 'Default',

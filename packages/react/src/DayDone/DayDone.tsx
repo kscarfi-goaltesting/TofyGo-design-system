@@ -27,7 +27,7 @@ export function DayDone({ reason = 'day', title, description, actionLabel, onClo
         </Button>
       }
     >
-      <TofyStage motion="rest" size="lg" />
+      <TofyStage motion="rest" size="xl" />
       <div className="tg-state-screen__text">
         <Heading level={1} align="center" id={titleId}>
           {title ?? messages[reason]}
