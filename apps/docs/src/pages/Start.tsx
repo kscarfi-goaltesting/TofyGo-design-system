@@ -9,6 +9,7 @@ import { DocLink, Hero, Page, Section } from '../doc/layout.tsx';
 import { Snippet } from '../doc/motion.tsx';
 import { groupTones } from '../doc/page.tsx';
 import { FirstScreen } from '../doc/first-screen.tsx';
+import metro from '../doc/first-screen/metro.config.cjs?raw';
 import nativeRoot from '../doc/first-screen/native-root.tsx?highlight';
 import webRoot from '../doc/first-screen/web-root.tsx?highlight';
 
@@ -109,6 +110,7 @@ export function StartPage() {
               <Snippet title="React" text={install.web} />
               <Snippet title="React Native" text={install.native} />
             </div>
+            <Snippet title="React Native, metro.config.js" text={metro} />
             <p>Paketler GitHub’dan iner, hesap gerekmez. pnpm kullanıyorsanız <code>pnpm-workspace.yaml</code> dosyasına <code>blockExoticSubdeps: false</code> ekleyin.</p>
           </li>
           <li>

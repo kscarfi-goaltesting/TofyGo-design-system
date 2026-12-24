@@ -53,7 +53,7 @@ export default tseslint.config(
   { files: ['packages/{react,react-native}/src/**'], ignores: tests, rules: { 'tofygo/no-raw-value': ['error', { everywhere: true }] } },
   // Belge ve kitap yetişkine yazılır; yalnızca yetişkinde bulunan bileşenler de.
   {
-    files: ['apps/docs/src/{doc,pages}/**', 'apps/docs/.storybook*/**', 'apps/kitap/**', ...adultOnly.flatMap((name) => [`packages/{react,react-native}/src/${name}/**`, `apps/docs/src/components/${name}/**`])],
+    files: ['apps/docs/src/{doc,pages}/**/*.{ts,tsx}', 'apps/docs/.storybook*/**/*.{ts,tsx}', 'apps/kitap/**/*.{ts,tsx}', ...adultOnly.flatMap((name) => [`packages/{react,react-native}/src/${name}/**`, `apps/docs/src/components/${name}/**`])],
     ignores: tests,
     rules: { 'tofygo/no-forbidden-copy': copy({ audience: 'adult' }) },
   },

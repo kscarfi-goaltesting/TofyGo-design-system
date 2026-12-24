@@ -1,22 +1,39 @@
-import { AnswerGroup, FeedbackBar, LessonProgress, Stack, Text, useAnswerFlow } from '@tofygo/react';
+import { useState } from 'react';
+import { AnswerGroup, FeedbackBar, LessonProgress, SafeAreaScreen, Text, useAnswerFlow } from '@tofygo/react';
+
+const options = [
+  { value: 'cat', label: 'A cat' },
+  { value: 'dog', label: 'A dog' },
+  { value: 'bird', label: 'A bird' },
+];
+const questions = [
+  { id: 'q1', title: 'Which one is a dog?', answer: 'dog', hint: 'It says woof.' },
+  { id: 'q2', title: 'Which one can fly?', answer: 'bird', hint: 'It has two wings.' },
+];
 
 export default function QuestionScreen() {
-  const flow = useAnswerFlow({ answer: 'dog', hasHint: true });
+  const [index, setIndex] = useState(0);
+  const question = questions[index]!;
+  const flow = useAnswerFlow({ questionId: question.id, answer: question.answer });
+
+  // Doğru cevaptan sonra sıradaki soru gelir. "Henüz değil"de çocuk yeniden dener.
+  const next = () => (flow.isFinished ? setIndex((index + 1) % questions.length) : flow.proceed());
 
   return (
-    <Stack gap="lg">
-      <LessonProgress value={6} total={10} />
-      <Text size="question">Which one is a dog?</Text>
-      <AnswerGroup
-        label="Which one is a dog?"
-        flow={flow}
-        options={[
-          { value: 'cat', label: 'A cat' },
-          { value: 'dog', label: 'A dog' },
-          { value: 'bird', label: 'A bird' },
-        ]}
-      />
-      <FeedbackBar kind={flow.feedback} playKey={flow.attempts} onAction={flow.proceed} />
-    </Stack>
+    <SafeAreaScreen
+      scroll
+      footer={
+        <FeedbackBar
+          kind={flow.feedback}
+          playKey={flow.attempts}
+          message={flow.feedback === 'hint' ? question.hint : undefined}
+          onAction={next}
+        />
+      }
+    >
+      <LessonProgress value={index + (flow.isFinished ? 1 : 0)} total={questions.length} />
+      <Text size="question">{question.title}</Text>
+      <AnswerGroup label={question.title} options={options} flow={flow} />
+    </SafeAreaScreen>
   );
 }
