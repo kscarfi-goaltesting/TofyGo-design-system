@@ -2,14 +2,6 @@
   "$description": "Celebration: görev ve şehir bitince",
   "celebration": {
     "trim": {
-      "task": {
-        "$type": "dimension",
-        "$value": {
-          "value": 24,
-          "unit": "px"
-        },
-        "$description": "Büyük Tofy karesinin üst ve alt saydam payı"
-      },
       "city": {
         "$type": "dimension",
         "$value": {

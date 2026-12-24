@@ -31,6 +31,7 @@ function Show({ kind, title, stars, city, ink, taskNumber, actionLabel, onAction
   const titleId = useId();
   const heading = useRef<HTMLDivElement>(null);
   const isCity = kind === 'city';
+  const size = isCity ? 'md' : 'xl';
   const motion = celebrationMotion(kind, taskNumber);
   const { playing } = useMoment(reduced ? null : 'show', celebrationDuration(kind));
   const { reached, shown } = useCelebrationMoments(celebrationMoments(motion, tofyMotions[motion].cues[0] ?? 0, stars ?? 0), playing);
@@ -63,9 +64,11 @@ function Show({ kind, title, stars, city, ink, taskNumber, actionLabel, onAction
       testID={testID}
       className={cx('tg-celebration', reduced && 'tg-celebration-still', className)}
       tone={isCity ? 'paper' : 'passport'}
+      width="default"
       labelledBy={titleId}
       action={
-        <Button variant={isCity ? 'primary' : 'accent'} fullWidth onPress={onAction}>
+        // Yıldızlar sarıdır; ikinci bir sarı alan olmasın diye buton lila durur.
+        <Button fullWidth onPress={onAction}>
           {actionLabel ?? messages.action}
         </Button>
       }
@@ -76,8 +79,8 @@ function Show({ kind, title, stars, city, ink, taskNumber, actionLabel, onAction
       <div className="tg-celebration__scene" data-kind={kind}>
         {isCity && city && <Stamp city={city} size="xl" animated={playing} />}
         <div className="tg-celebration__tofy">
-          {/* Şehirde Tofy damgayı bekler, sonra zıplar. */}
-          <TofyStage motion={isCity && !reduced && reached < 1 ? 'breathe' : motion} size={isCity ? 'md' : 'lg'} />
+          {/* Şehirde Tofy damgayı bekler, sonra zıplar. Kutlama bitince sevinçli kare kalır. */}
+          {playing || reduced ? <TofyStage motion={isCity && !reduced && reached < 1 ? 'breathe' : motion} size={size} /> : <TofyStage motion="correct" size={size} paused />}
         </div>
       </div>
       {!isCity && stars && (

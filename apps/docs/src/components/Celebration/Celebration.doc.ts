@@ -29,7 +29,9 @@ export default {
     { topic: 'Yerler', text: 'Yıldız, başlık ve mürekkebin yeri baştan ayrılır. Gelirken hiçbir şey kaymaz.' },
     { topic: 'Dar kap', text: 'Ekranı doldurur, buton altta başparmağın yanındadır.' },
     { topic: 'Geniş kap', text: '600 px üstünde buton yazının altına gelir, dev iz küçülüp köşesine çekilir.' },
-    { topic: 'Boş alan', text: '`stars` ya da `ink` verilmezse yeri de ayrılmaz.' },
+    { topic: 'Boş hâl', text: '`stars` ya da `ink` verilmezse yeri de ayrılmaz.' },
+    { topic: 'Uzun metin', text: 'Başlık alt satıra iner. Ekran içeriğiyle uzar, buton altında kalır.' },
+    { topic: 'Hata hâli', text: 'Yoktur: kutlama yalnızca biten işte çıkar. Kayıt yarıda kalırsa kutlama beklemez, uygulama sonra yeniden gönderir.' },
   ],
   motion: {
     story: 'Playable',

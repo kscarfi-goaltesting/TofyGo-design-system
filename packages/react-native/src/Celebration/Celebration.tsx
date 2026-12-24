@@ -41,6 +41,7 @@ function Show({ kind, title, stars, city, ink, taskNumber, actionLabel, onAction
   const rowItem = useRowItem();
   const heading = useRef<HostInstance>(null);
   const isCity = kind === 'city';
+  const size = isCity ? 'md' : 'xl';
   const tone = isCity ? 'paper' : 'passport';
   const motion = celebrationMotion(kind, taskNumber);
   const { playing } = useMoment(reduced ? null : 'show', celebrationDuration(kind));
@@ -65,18 +66,20 @@ function Show({ kind, title, stars, city, ink, taskNumber, actionLabel, onAction
       <GiantPaw left={isCity} color={t.tone[tone].paw} playing={playing} />
       <StateScreen
         tone={tone}
+        width="default"
         style={styles.clear}
         action={
-          <Button variant={isCity ? 'primary' : 'accent'} fullWidth onPress={onAction}>
+          // Yıldızlar sarıdır; ikinci bir sarı alan olmasın diye buton lila durur.
+          <Button fullWidth onPress={onAction}>
             {actionLabel ?? messages.action}
           </Button>
         }
       >
         <View style={styles.scene}>
           {isCity && city && <Stamp city={city} size="xl" animated={playing} />}
-          <View style={isCity ? { marginBottom: -token.trim.city, marginStart: -token.overlap, marginEnd: -token.trim.side } : { marginVertical: -token.trim.task }}>
-            {/* Şehirde Tofy damgayı bekler, sonra zıplar. */}
-            <TofyStage motion={isCity && !reduced && reached < 1 ? 'breathe' : motion} size={isCity ? 'md' : 'lg'} />
+          <View style={isCity ? { marginBottom: -token.trim.city, marginStart: -token.overlap, marginEnd: -token.trim.side } : undefined}>
+            {/* Şehirde Tofy damgayı bekler, sonra zıplar. Kutlama bitince sevinçli kare kalır. */}
+            {playing || reduced ? <TofyStage motion={isCity && !reduced && reached < 1 ? 'breathe' : motion} size={size} /> : <TofyStage motion="correct" size={size} paused />}
           </View>
         </View>
         {!isCity && stars && (

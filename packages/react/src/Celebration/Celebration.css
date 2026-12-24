@@ -52,11 +52,6 @@
   max-inline-size: 100%;
 }
 
-/* Tofy karesinin saydam payı yer tutmaz: küçük telefonda da her şey sığar. */
-.tg-celebration__scene:where([data-kind='task']) .tg-celebration__tofy {
-  margin-block: calc(var(--tg-celebration-trim-task) * -1);
-}
-
 /* Damga büyük, Tofy onun önünde ve köşesinde. */
 .tg-celebration__scene:where([data-kind='city']) .tg-celebration__tofy {
   position: relative;
