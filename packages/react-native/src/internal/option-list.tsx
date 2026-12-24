@@ -145,8 +145,8 @@ export function OptionField({ option, placeholder, size, open, onOpen, controls,
         </Text>
         {!action && !readOnly && <Arrow open={open} disabled={disabled} />}
       </Pressable>
-      {/* İki dokunma alanı üst üste binmesin. */}
-      {action && <View style={{ marginEnd: t.field.gap }}>{action}</View>}
+      {/* Butonun dokunma alanı kendisinden geniştir: oka dokunan parmak temizlemesin diye arada bir boşluk daha kalır. */}
+      {action && <View style={{ marginEnd: t.field.gap * 2 }}>{action}</View>}
       {action && !readOnly && <Arrow open={open} disabled={disabled} />}
     </FieldBox>
   );
