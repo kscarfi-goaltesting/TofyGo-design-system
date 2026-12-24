@@ -16,6 +16,8 @@ Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
 **iPhone'da düşen öbür dört senaryo denemenin hatasıydı.** Ekran görüntülerinde ürün doğruydu. iPhone konuşma balonunu "Tofy says: …" diye tek parça okur, kabın dışına kaymış satırı ekranda sayar, açık listenin arkasını okumaz, ekranın soluna kaymış ada dokunamaz. Senaryolar buna göre yazıldı. Kural: düşen senaryonun önce görüntüsüne bakılır, sonra ürün ya da deneme değişir.
 
+**iPhone'da pasaportun damga sayısı başlıktan 13 pt yukarıda duruyordu.** iOS bir yazının taban çizgisini üst payını saymadan bildirir; başlığın kutusu ise Baloo 2 kırpılmasın diye üstten paylıdır. Aynı satırda `baseline` ile dizilen başlık bu yüzden aşağı kayıyordu, şehir penceresinin altındaki ad da 6 pt. Kutu artık yerleşimde pay kadar aşağıda duruyor, `top` onu yerine kaldırıyor: görünen yer ve boy aynı, bildirilen çizgi doğru. Hiçbir test düşmemişti, görüntüye bakınca bulundu.
+
 ## Bağımsız tasarım eleştirisi (24 Aralık, gece)
 
 Sistemi yapmayan bir ajan altı ekrana, 34 bileşene ve kitaba yalnızca görüntüden baktı: 10 üzerinden 7 verdi, 12 bulgu yazdı. Bir insan tasarımcı değildir. Bulgular düzeldi, iki öneri bilerek yapılmadı:

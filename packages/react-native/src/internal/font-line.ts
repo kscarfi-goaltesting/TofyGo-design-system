@@ -12,12 +12,15 @@ export const fontLines: Record<string, { line: number; below: number }> = {
  * Başlık fontuyla yazılan her yazının stili. Başlığın satırı fontun kendi satırından kısadır: Android ve web farkı üstle alt
  * arasında böler, iOS hepsini üstten keser; `i` noktası ve `İ` görünmez olur. Burada yazının kutusu fontun satırı kadar
  * büyür, yazı ortaya iner; eksi pay da yerleşimdeki boyu eski hâline getirir.
+ *
+ * iOS yazının taban çizgisini üst payı saymadan bildirir. Bu yüzden kutu yerleşimde pay kadar aşağıda durur, `top` onu yerine
+ * kaldırır: başlık, aynı satırdaki yazıyla aynı çizgiye oturur.
  */
 export function useDisplayType(type: TypeStyle): TextStyle {
   const { fontScale } = useWindowDimensions();
   if (Platform.OS !== 'ios') return type;
   const cut = (Math.max(0, fontLines[type.fontFamily]!.line * type.fontSize - type.lineHeight) / 2) * fontScale;
-  return { ...type, paddingTop: cut * 2, marginVertical: -cut };
+  return { ...type, paddingTop: cut * 2, marginTop: cut, marginBottom: cut * -3, top: cut * -2 };
 }
 
 /** iOS'un cümle içindeki parçaya kendiliğinden verdiği 12 puntoluk Helvetica'nın taban çizgisi altındaki payı. React Native o parçaya font yazmaz. */

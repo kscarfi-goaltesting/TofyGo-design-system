@@ -24,9 +24,20 @@ describe('Font satırı', () => {
 
   it('iOS’ta başlığın kutusu fontun satırı kadardır, yerleşimdeki boyu değişmez', async () => {
     const { getByText } = await render(<Heading level={2}>İstanbul’da ilk durak</Heading>);
-    const { fontSize, lineHeight, paddingTop, marginVertical } = StyleSheet.flatten(getByText('İstanbul’da ilk durak').props.style) as Record<string, number>;
+    const { fontSize, lineHeight, paddingTop, marginTop, marginBottom, top } = StyleSheet.flatten(getByText('İstanbul’da ilk durak').props.style) as Record<string, number>;
     // Yazı telefonun yazı ölçeğiyle kendisi büyür, pay büyümez: burada ölçekle çarpılmıştır.
     expect(lineHeight! + paddingTop! / Dimensions.get('window').fontScale).toBeCloseTo(fontLines['Baloo2-Bold']!.line * fontSize!, 3);
-    expect(paddingTop! + 2 * marginVertical!).toBeCloseTo(0, 3);
+    expect(paddingTop! + marginTop! + marginBottom!).toBeCloseTo(0, 3);
+    // Pay üstle alt arasında yarı yarıyadır: kutu, satırının payın yarısı kadar üstünde başlar.
+    expect(marginTop! + top!).toBeCloseTo(-paddingTop! / 2, 3);
+  });
+
+  it('iOS’un bildirdiği taban çizgisi başlığın göründüğü çizgidir', async () => {
+    const { getByText } = await render(<Heading level={2}>My passport</Heading>);
+    const { paddingTop, marginTop, top } = StyleSheet.flatten(getByText('My passport').props.style) as Record<string, number>;
+    // iOS üst payı saymadan `marginTop + satırın çizgisi` der. Göründüğü yer `marginTop + top + paddingTop + satırın çizgisi`.
+    expect(paddingTop).toBeGreaterThan(0);
+    expect(top! + paddingTop!).toBeCloseTo(0, 3);
+    expect(marginTop).toBeGreaterThan(0);
   });
 });

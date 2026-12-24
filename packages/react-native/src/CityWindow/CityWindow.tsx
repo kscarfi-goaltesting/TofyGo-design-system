@@ -123,7 +123,7 @@ export function CityWindow({ city, label, onEnter, size = 'lg', testID, style, r
         )}
       </View>
       {!isInside && (
-        <Text aria-hidden style={[belowType, styles.name, { marginTop: token.textGap, color: t.text.default }]}>
+        <Text aria-hidden style={[belowType, styles.name, { marginTop: Number(belowType.marginTop ?? 0) + token.textGap, color: t.text.default }]}>
           {name}
         </Text>
       )}
