@@ -5,7 +5,7 @@
   flex: none;
   inline-size: var(--_size);
   aspect-ratio: 5 / 4;
-  animation: tg-fade var(--tg-motion-fade) both;
+  animation: tg-fade var(--tg-motion-fade) backwards;
   --_size: var(--tg-spinner-size-md);
   --_full: var(--tg-spinner-full);
   --_empty: var(--tg-spinner-empty);
