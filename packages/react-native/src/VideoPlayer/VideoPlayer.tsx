@@ -85,6 +85,8 @@ export function VideoPlayer({ title, source, captions, poster, onEnd, size = 'md
             (started || poster !== undefined) && { backgroundColor: token.media },
           ]}
         >
+          {/* Oran kendi boş kutusundadır. En küçük boyla aynı kutuda dursaydı Yoga dar telefonda boyu tutturmak için eni büyütür, görüntü karttan taşardı. */}
+          {!full && <View testID="ratio" style={styles.ratio} />}
           {layer !== null && <View style={StyleSheet.absoluteFill}>{layer.view}</View>}
           {!started && poster !== undefined && <Image source={typeof poster === 'string' ? { uri: poster } : poster} style={[StyleSheet.absoluteFill, styles.poster]} resizeMode="cover" fadeDuration={0} accessible={false} />}
           <Animated.View
@@ -161,7 +163,8 @@ export function VideoPlayer({ title, source, captions, poster, onEnd, size = 'md
 
 const styles = StyleSheet.create({
   full: { flex: 1 },
-  wide: { width: '100%', aspectRatio: 16 / 9 },
+  wide: { width: '100%' },
+  ratio: { width: '100%', aspectRatio: 16 / 9 },
   picture: { overflow: 'hidden' },
   poster: { width: '100%', height: '100%' },
   controls: { alignItems: 'center', justifyContent: 'center' },
