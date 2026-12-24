@@ -11,7 +11,7 @@ export interface LogoProps extends CommonProps {
   kind?: LogoKind | undefined;
   /** Tek renk. Yalnızca renkli logonun basılamadığı yerde. */
   mono?: boolean | undefined;
-  /** Yükseklik: 32, 48 ya da 96 px. */
+  /** Yazının yüksekliği: 32, 48 ya da 96 px. Simge buna göre büyür. */
   size?: LogoSize | undefined;
   /** Yanında uygulamanın adı yazıyorsa `true`: ekran okuyucu iki kez okumaz. */
   decorative?: boolean | undefined;

@@ -1,0 +1,59 @@
+import { Image, StyleSheet, View } from 'react-native';
+import Svg, { Path } from 'react-native-svg';
+import { useMessages, type LogoKind, type LogoProps as CoreLogoProps } from '@tofygo/core';
+import { logoShape } from '@tofygo/art';
+import { lockupSources } from '@tofygo/art/native';
+import { useTokens } from '../TofyProvider/context.ts';
+import { useInk } from '../internal/ink.ts';
+import type { NativeProps } from '../internal/native-props.ts';
+
+export interface LogoProps extends CoreLogoProps, NativeProps {}
+
+const { width, height, gap, icon } = logoShape;
+const across = icon.horizontal + gap + width;
+/** En ve boy, yazının yüksekliği bir sayılarak. */
+const shapes: Record<LogoKind, { width: number; height: number }> = {
+  wordmark: { width: width / height, height: 1 },
+  horizontal: { width: across / height, height: 1 },
+  stacked: { width: width / height, height: (icon.stacked + gap + height) / height },
+  'app-icon': { width: 1, height: 1 },
+};
+
+/** Harfler ve oranlar marka dosyasındandır, renkleri bulunduğu yüzey verir: beyazda iki renk, dolu renkli yüzeyde tek renk. */
+export function Logo({ kind: asked = 'wordmark', mono, size = 'md', decorative, testID, style, ref }: LogoProps) {
+  const t = useTokens();
+  const messages = useMessages();
+  const ink = useInk();
+  const [tofy, go] = mono ? [ink, ink] : [t.logo.color.tofy, t.logo.color.go];
+  // Tek renk baskıda uygulama simgesi bulunmaz, yalnızca yazı durur.
+  const kind = mono ? 'wordmark' : asked;
+  const shape = shapes[kind];
+  const wide = kind === 'horizontal';
+  return (
+    <View
+      ref={ref}
+      testID={testID}
+      {...(decorative ? { 'aria-hidden': true } : { accessible: true, role: 'img', 'aria-label': messages.Logo.alt })}
+      style={[styles.box, { width: t.logo.height[size] * shape.width, aspectRatio: shape.width / shape.height, flexDirection: kind === 'stacked' ? 'column' : 'row' }, style]}
+    >
+      {kind !== 'wordmark' && (
+        <Image source={lockupSources['app-icon']} fadeDuration={0} style={[styles.square, { width: wide ? percent(icon.horizontal, across) : kind === 'stacked' ? percent(icon.stacked, width) : '100%' }]} />
+      )}
+      {kind !== 'app-icon' && (
+        <View style={{ width: wide ? percent(width, across) : '100%', aspectRatio: width / height }}>
+          <Svg width="100%" height="100%" viewBox={logoShape.viewBox}>
+            <Path d={logoShape.letters.tofy} fill={tofy} fillRule="evenodd" />
+            <Path d={logoShape.letters.go} fill={go} fillRule="evenodd" />
+          </Svg>
+        </View>
+      )}
+    </View>
+  );
+}
+
+const percent = (part: number, whole: number) => `${(part / whole) * 100}%` as const;
+
+const styles = StyleSheet.create({
+  box: { flexShrink: 0, alignItems: 'center', justifyContent: 'space-between', maxWidth: '100%' },
+  square: { height: 'auto', aspectRatio: 1 },
+});

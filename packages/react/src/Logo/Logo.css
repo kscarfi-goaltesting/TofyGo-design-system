@@ -1,0 +1,85 @@
+/*
+ * Boy, yazının yüksekliğidir. En ve oran marka dosyasından gelir: yazı 640 × 208,076; simgeyle arası 53,697 birim.
+ * Dar kapta oranını bozmadan küçülür.
+ */
+.tg-logo {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  inline-size: calc(var(--_height) * var(--_across));
+  max-inline-size: 100%;
+  aspect-ratio: var(--_shape);
+  vertical-align: middle;
+  --_height: var(--tg-logo-height-md);
+  --_across: 640 / 208.076;
+  --_shape: 640 / 208.076;
+  --_tofy: var(--tg-logo-color-tofy);
+  --_go: var(--tg-logo-color-go);
+}
+
+.tg-logo:where([data-size='sm']) {
+  --_height: var(--tg-logo-height-sm);
+}
+
+.tg-logo:where([data-size='lg']) {
+  --_height: var(--tg-logo-height-lg);
+}
+
+.tg-logo:where([data-kind='horizontal']) {
+  --_across: 901.773 / 208.076;
+  --_shape: 901.773 / 208.076;
+}
+
+.tg-logo:where([data-kind='stacked']) {
+  flex-direction: column;
+  --_shape: 640 / 581.773;
+}
+
+.tg-logo:where([data-kind='app-icon']) {
+  --_across: 1;
+  --_shape: 1;
+}
+
+.tg-logo:where([data-mono]) {
+  --_tofy: var(--tg-text-default);
+  --_go: var(--tg-text-default);
+}
+
+.tg-logo__word {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.tg-logo__icon {
+  inline-size: 100%;
+  aspect-ratio: 1;
+}
+
+.tg-logo:where([data-kind='horizontal']) .tg-logo__word {
+  inline-size: calc(100% * 640 / 901.773);
+}
+
+.tg-logo:where([data-kind='horizontal']) .tg-logo__icon {
+  inline-size: calc(100% * 208.076 / 901.773);
+}
+
+.tg-logo:where([data-kind='stacked']) .tg-logo__icon {
+  inline-size: 50%;
+}
+
+.tg-logo__tofy {
+  fill: var(--_tofy);
+}
+
+.tg-logo__go {
+  fill: var(--_go);
+}
+
+@media (forced-colors: active) {
+  .tg-logo__tofy,
+  .tg-logo__go {
+    fill: CanvasText;
+  }
+}

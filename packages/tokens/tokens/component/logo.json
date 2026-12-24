@@ -1,0 +1,37 @@
+{
+  "$description": "Logo: marka dosyasındaki ölçü ve renkler",
+  "logo": {
+    "height": {
+      "$type": "dimension",
+      "$description": "TofyGo yazısının yüksekliği. Simge buna göre büyür",
+      "sm": {
+        "$value": {
+          "value": 32,
+          "unit": "px"
+        }
+      },
+      "md": {
+        "$value": {
+          "value": 48,
+          "unit": "px"
+        }
+      },
+      "lg": {
+        "$value": {
+          "value": 96,
+          "unit": "px"
+        }
+      }
+    },
+    "color": {
+      "tofy": {
+        "$type": "color",
+        "$value": "{logo.tofy}"
+      },
+      "go": {
+        "$type": "color",
+        "$value": "{logo.go}"
+      }
+    }
+  }
+}
