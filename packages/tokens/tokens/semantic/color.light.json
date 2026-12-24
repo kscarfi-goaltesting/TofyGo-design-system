@@ -306,6 +306,11 @@
         "$type": "color",
         "$value": "{ref.night-train.700}",
         "$description": "Zeminin tersi olan etiket"
+      },
+      "pressed": {
+        "$type": "color",
+        "$value": "{ref.night-train.800}",
+        "$description": "Basılan ters dolgu"
       }
     },
     "disabled": {

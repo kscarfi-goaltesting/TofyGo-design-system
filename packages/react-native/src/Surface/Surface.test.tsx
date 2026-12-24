@@ -3,6 +3,7 @@ import { surfaceTones } from '@tofygo/core';
 import { getTokens } from '@tofygo/tokens/native';
 import { StyleSheet } from 'react-native';
 import { render } from '../../test/render.tsx';
+import { Button } from '../Button/Button.tsx';
 import { Card } from '../Card/Card.tsx';
 import { Text } from '../Text/Text.tsx';
 import { Surface } from './Surface.tsx';
@@ -50,6 +51,24 @@ describe('Surface', () => {
     );
     expect(flat(getByTestId('screen')).borderRadius).toBe(0);
     expect(flat(getByTestId('card')).borderRadius).toBeGreaterThan(0);
+  });
+
+  it('Passport yüzeyin ana butonu zeminin tersidir; içindeki başka yüzey kendi butonuna döner', async () => {
+    const { getByTestId } = await render(
+      <Surface tone="passport">
+        <Button testID="on-passport">Continue</Button>
+        <Surface tone="night">
+          <Button testID="on-night">Start</Button>
+        </Surface>
+        <Surface tone="dusk">
+          <Button testID="on-dusk">Listen</Button>
+        </Surface>
+      </Surface>,
+    );
+    const { fill } = getTokens({ theme: 'dark' });
+    const drawn = (id: string) => JSON.stringify(getByTestId(id).toJSON());
+    expect(drawn('on-passport')).toContain(`"backgroundColor":"${fill.inverse.default}"`);
+    for (const id of ['on-night', 'on-dusk']) expect(drawn(id)).toContain(`"backgroundColor":"${fill.primary.default}"`);
   });
 
   it('aynı tonun içindeki kart çizilmez: girintisi, köşesi ve zemini kalkar', async () => {

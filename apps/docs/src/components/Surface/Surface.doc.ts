@@ -25,6 +25,7 @@ export default {
   behavior: [
     { topic: 'Dar kap', text: 'İz kısa kenara göre ölçülür. Dar telefonda da en az iki parmağı görünür.' },
     { topic: 'Koyu ve açık yüzey', text: '`passport` ve `night` içindeki her bileşen koyu moda, `street-light` içindeki açık moda geçer.' },
+    { topic: 'Passport üstünde ana buton', text: 'Zeminin tersine, beyaza yakın bir renge geçer. Lila buton mor zeminde kapalı gibi durur, zemine kontrastı 2,11 kalırdı.' },
     { topic: 'İç içe', text: 'En yakın yüzey kazanır. Koyu yüzeyin içindeki açık yüzey yine açıktır.' },
     { topic: 'Aynı tonun içinde', text: 'Kart görünmezdi, yalnızca girintisi kalırdı. Bu yüzden zemini, köşesi, iç boşluğu ve izi çizilmez. Araya Card girerse kart yine çizilir.' },
     { topic: 'Tam ekran', text: '`fill` bulunduğu alanı doldurur. Tam ekranda köşe yuvarlanmaz, kart gibi durunca `rounded` verilir.' },

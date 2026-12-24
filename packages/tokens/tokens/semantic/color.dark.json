@@ -277,7 +277,13 @@
     "inverse": {
       "default": {
         "$type": "color",
-        "$value": "{ref.morning.100}"
+        "$value": "{ref.morning.100}",
+        "$description": "Zeminin tersi olan etiket. Passport yüzeyde ana buton"
+      },
+      "pressed": {
+        "$type": "color",
+        "$value": "{ref.dusk.200}",
+        "$description": "Basılan ters dolgu"
       }
     },
     "disabled": {

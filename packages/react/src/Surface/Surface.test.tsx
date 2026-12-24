@@ -37,6 +37,21 @@ describe('Surface', () => {
     expect(getComputedStyle(getByTestId('on-yellow').element()).color).toBe('rgb(58, 36, 98)');
   });
 
+  it.each(['light', 'dark'] as const)('%s temada Passport yüzeyin ana butonu zeminin tersidir; içindeki başka yüzey kendi butonuna döner', async (theme) => {
+    const { getByRole } = await render(
+      <Surface tone="passport">
+        <Button>Continue</Button>
+        <Surface tone="night">
+          <Button>Start</Button>
+        </Surface>
+      </Surface>,
+      { theme },
+    );
+    const colors = (name: string) => { const { backgroundColor, color } = getComputedStyle(getByRole('button', { name }).element()); return [backgroundColor, color]; };
+    expect(colors('Continue')).toEqual(['rgb(247, 245, 255)', 'rgb(58, 36, 98)']);
+    expect(colors('Start')).toEqual(['rgb(181, 150, 233)', 'rgb(58, 36, 98)']);
+  });
+
   it('aynı tonun içindeki kart çizilmez: girintisi, köşesi ve izi kalkar', async () => {
     const { getByTestId } = await render(
       <Surface tone="paper" padding="none">

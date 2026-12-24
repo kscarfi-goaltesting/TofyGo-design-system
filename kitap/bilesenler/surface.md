@@ -183,6 +183,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | --- | --- |
 | **Dar kap** | İz kısa kenara göre ölçülür. Dar telefonda da en az iki parmağı görünür. |
 | **Koyu ve açık yüzey** | `passport` ve `night` içindeki her bileşen koyu moda, `street-light` içindeki açık moda geçer. |
+| **Passport üstünde ana buton** | Zeminin tersine, beyaza yakın bir renge geçer. Lila buton mor zeminde kapalı gibi durur, zemine kontrastı 2,11 kalırdı. |
 | **İç içe** | En yakın yüzey kazanır. Koyu yüzeyin içindeki açık yüzey yine açıktır. |
 | **Aynı tonun içinde** | Kart görünmezdi, yalnızca girintisi kalırdı. Bu yüzden zemini, köşesi, iç boşluğu ve izi çizilmez. Araya Card girerse kart yine çizilir. |
 | **Tam ekran** | `fill` bulunduğu alanı doldurur. Tam ekranda köşe yuvarlanmaz, kart gibi durunca `rounded` verilir. |
@@ -315,7 +316,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `border.control` `icon.primary` `icon.soft` `logo.go` `logo.tofy` `size.content.narrow` `text.default` `text.link` `text.soft` `tilt.paw` `tone.coral.paw` `tone.coral.surface` `tone.dusk.paw` `tone.dusk.surface` `tone.lilac.paw` `tone.lilac.surface` `tone.mint.paw` `tone.mint.surface` `tone.morning.paw` `tone.morning.surface` `tone.night.paw` `tone.night.surface` `tone.paper.paw` `tone.paper.surface` `tone.passport.paw` `tone.passport.surface` `tone.street-light.paw` `tone.street-light.surface` `tone.sun.paw` `tone.sun.surface`
+Doğrudan okuduğu anlamsal değerler: `border.control` `fill.inverse.default` `fill.inverse.pressed` `fill.primary.default` `fill.primary.pressed` `icon.primary` `icon.soft` `logo.go` `logo.tofy` `size.content.narrow` `text.default` `text.link` `text.soft` `tilt.paw` `tone.coral.paw` `tone.coral.surface` `tone.dusk.paw` `tone.dusk.surface` `tone.lilac.paw` `tone.lilac.surface` `tone.mint.paw` `tone.mint.surface` `tone.morning.paw` `tone.morning.surface` `tone.night.paw` `tone.night.surface` `tone.paper.paw` `tone.paper.surface` `tone.passport.paw` `tone.passport.surface` `tone.street-light.paw` `tone.street-light.surface` `tone.sun.paw` `tone.sun.surface`
 
 ## Yakın bileşenler
 

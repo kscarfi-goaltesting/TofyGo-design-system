@@ -50,6 +50,12 @@
   --tg-logo-go: var(--tg-text-default);
 }
 
+/* Koyu temanın lila butonu mor zemine 2,11 kalır ve kapalı buton gibi durur. Burada ana dolgu zeminin tersidir. */
+.tg-surface:where([data-tone='passport']) > .tg-surface__content {
+  --tg-fill-primary-default: var(--tg-fill-inverse-default);
+  --tg-fill-primary-pressed: var(--tg-fill-inverse-pressed);
+}
+
 /* Dolu yüzeyde içerik bütün yüksekliği kullanır: ana buton altta kalabilir. */
 .tg-surface:where([data-fill]) .tg-surface__content {
   display: flex;

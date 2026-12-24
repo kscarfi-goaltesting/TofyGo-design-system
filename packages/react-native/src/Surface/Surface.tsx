@@ -19,6 +19,9 @@ const solidTokens = fromTokens((t: Tokens) => {
   return overrideColors(t, { 'text.soft': ink, 'text.link': ink, 'icon.soft': ink, 'icon.primary': ink, 'border.control': ink, 'logo.tofy': ink, 'logo.go': ink });
 });
 
+/** Koyu temanın lila butonu mor zemine 2,11 kalır ve kapalı buton gibi durur. Passport yüzeyde ana dolgu zeminin tersidir. */
+const passportTokens = fromTokens((t: Tokens) => overrideColors(solidTokens(t), { 'fill.primary.default': t.fill.inverse.default, 'fill.primary.pressed': t.fill.inverse.pressed }));
+
 const toneKey = (tone: SurfaceTone) => (tone === 'street-light' ? 'streetLight' : tone);
 
 export function Surface({ children, tone = 'morning', paw = 'none', padding = 'lg', rounded, fill, testID, style, ref }: SurfaceProps) {
@@ -31,8 +34,10 @@ export function Surface({ children, tone = 'morning', paw = 'none', padding = 'l
   const [box, setBox] = useState({ width: 0, height: 0 });
   const theme = surfaceThemes[tone];
   const inner = useMemo(() => (theme ? { ...outer, theme } : outer), [outer, theme]);
-  const themed = theme ? resolveTokens(inner, device, still) : outerTokens;
-  const tokens = solidTones.includes(tone) ? solidTokens(themed) : themed;
+  const solid = solidTones.includes(tone);
+  // Yoğun yüzey kendi renklerini baştan kurar: dıştaki yüzeyin mürekkebi ve ana dolgusu içeri taşınmaz.
+  const themed = theme || solid ? resolveTokens(inner, device, still) : outerTokens;
+  const tokens = tone === 'passport' ? passportTokens(themed) : solid ? solidTokens(themed) : themed;
   const colors = outerTokens.tone[toneKey(tone)];
   // Aynı tondaki yüzeyin içinde kart görünmez, yalnızca açıklanamayan bir girinti bırakır: zemin, köşe, iç boşluk ve iz dıştakinindir.
   const plain = use(SurfaceContext) === tone && padding !== 'none';
