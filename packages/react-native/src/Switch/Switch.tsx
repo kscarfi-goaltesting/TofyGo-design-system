@@ -19,7 +19,7 @@ export function Switch({ label, description, checked, defaultChecked = false, on
   const disabled = useDisabled(off);
   const [on, setOn] = useControllableState({ value: checked, defaultValue: defaultChecked, onChange });
   return (
-    <View style={[rowItem, style]}>
+    <View style={[styles.root, rowItem, style]}>
       <Choice
         ref={ref}
         testID={testID}
@@ -67,4 +67,7 @@ function Track({ on, size, disabled }: { on: boolean; size: NonNullable<SwitchPr
   );
 }
 
-const styles = StyleSheet.create({ knob: { position: 'absolute', alignItems: 'center', justifyContent: 'center' } });
+const styles = StyleSheet.create({
+  root: { maxWidth: '100%' },
+  knob: { position: 'absolute', alignItems: 'center', justifyContent: 'center' },
+});

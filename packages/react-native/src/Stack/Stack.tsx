@@ -26,6 +26,7 @@ export function Stack({ children, direction = 'vertical', gap = 'sm', align, jus
           alignItems: align ? alignments[align] : direction === 'horizontal' ? 'center' : 'stretch',
           justifyContent: distributions[justify],
           flexWrap: wrap ? 'wrap' : 'nowrap',
+          maxWidth: '100%',
         },
         rowItem,
         // Yan yana dizide kalan yer eşit paylaşılır. Alt alta dizide taban 0 olursa parça sıfır yüksekliğe iner ve taşar.
