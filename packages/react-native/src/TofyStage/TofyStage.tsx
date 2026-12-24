@@ -94,8 +94,9 @@ export function TofyStage({ motion: wanted, pose, size = 'md', playKey, paused, 
   const side = full ? Math.min(sizes.xl, tallest[wide ? 'wide' : 'narrow'] * screen) : sizes[size];
   const across = !full || shown === 'pass-by' || shown === 'peek-in' || pose === 'suitcase' ? 1 : 1 - 2 * trim.inline;
   const down = full ? 1 - trim.top - trim.bottom : 1;
-  // Kare kutuya göre ölçülür: dar kapta kutuyla birlikte daralır.
-  const frame = full ? ({ top: `${(-100 * trim.top) / down}%`, left: `${50 - 50 / across}%`, width: `${100 / across}%`, aspectRatio: 1 } as const) : styles.fill;
+  // Kare kutuya göre ölçülür: dar kapta kutuyla birlikte daralır. Saydam payı yandan taşar, bu pencere onu keser; üstü ve altı serbesttir.
+  const view = full ? ({ top: `${(-100 * trim.top) / down}%`, height: `${100 / down}%` } as const) : styles.fill;
+  const frame = full ? ({ left: `${50 - 50 / across}%`, width: `${100 / across}%`, height: '100%' } as const) : styles.fill;
   const place = full ? styles.fill : ({ position: 'absolute', left: 0, right: 0, top: `${100 * trim.top}%`, bottom: `${100 * trim.bottom}%` } as const);
   return (
     <View
@@ -106,22 +107,24 @@ export function TofyStage({ motion: wanted, pose, size = 'md', playKey, paused, 
     >
       {/* Oran içeridedir: sınırlanan kutunun kendisinde Yoga yalnızca eni küçültür, boyu ilk enden hesaplar. */}
       <View style={{ width: '100%', aspectRatio: across / down }}>
-        {/* Hareket gelene kadar ve azaltılmış harekette en anlamlı kare durur. */}
-        {!started && !posed && <Image source={tofyStillSources[shown] as never} style={[styles.layer, frame]} resizeMode="contain" accessible={false} />}
-        {plays && (
-          <LottieView
-            key={run}
-            source={tofyMotionSources[stage.motion] as never}
-            autoPlay
-            loop={loop && !calm.includes(stage.motion)}
-            resizeMode="contain"
-            onAnimationLoaded={() => setDrawn(run)}
-            onAnimationFinish={(cancelled) => {
-              if (!cancelled && !loop) stage.end();
-            }}
-            style={[styles.layer, frame, !started && styles.waiting]}
-          />
-        )}
+        <View style={[styles.view, view]}>
+          {/* Hareket gelene kadar ve azaltılmış harekette en anlamlı kare durur. */}
+          {!started && !posed && <Image source={tofyStillSources[shown] as never} style={[styles.layer, frame]} resizeMode="contain" accessible={false} />}
+          {plays && (
+            <LottieView
+              key={run}
+              source={tofyMotionSources[stage.motion] as never}
+              autoPlay
+              loop={loop && !calm.includes(stage.motion)}
+              resizeMode="contain"
+              onAnimationLoaded={() => setDrawn(run)}
+              onAnimationFinish={(cancelled) => {
+                if (!cancelled && !loop) stage.end();
+              }}
+              style={[styles.layer, frame, !started && styles.waiting]}
+            />
+          )}
+        </View>
         {pose && (
           // Çizim baştan hazır bekler: hareket bitince araya boşluk girmez.
           <Animated.View style={[place, !posed && styles.waiting, posed && moves && animate([settleFrom(t.scale.pressed), t.motion.place])]}>
@@ -137,6 +140,7 @@ export function TofyStage({ motion: wanted, pose, size = 'md', playKey, paused, 
 const styles = StyleSheet.create({
   box: { maxWidth: '100%' },
   fill: { ...StyleSheet.absoluteFill, width: '100%', height: '100%' },
-  layer: { position: 'absolute' },
+  view: { position: 'absolute', left: 0, right: 0, overflow: 'hidden' },
+  layer: { position: 'absolute', top: 0 },
   waiting: { opacity: 0 },
 });
