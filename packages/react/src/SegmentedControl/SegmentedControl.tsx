@@ -35,7 +35,7 @@ function Segment({ option, onChoose, ...input }: SegmentProps) {
         }}
       />
       {option.icon && <Icon icon={option.icon} tone={disabled ? 'inherit' : checked ? 'primary' : 'soft'} playKey={picks} />}
-      <span className="tg-segmented-control__text">{option.label}</span>
+      <span className="tg-segmented-control__text" lang={option.lang}>{option.label}</span>
     </label>
   );
 }
