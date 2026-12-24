@@ -71,6 +71,8 @@ function Moving({ icon, scale, loop, motion, draw }: MovingProps) {
             StyleSheet.absoluteFill,
             { transformOrigin: [track.origin[0] * scale, track.origin[1] * scale, 0] },
             animate([framesOf(track, scale), { duration: motion.duration, delay: 0, easing: iconEasings.flow }, { loop }]),
+            // Tur bitince ikon web'deki gibi kendi hâline döner. Son karede kalsa menünün oku, menü kapandıktan sonra da yukarı bakardı.
+            { animationFillMode: 'none' },
           ]}
         >
           {inner}

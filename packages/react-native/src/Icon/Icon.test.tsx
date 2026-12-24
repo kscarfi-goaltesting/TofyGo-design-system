@@ -35,6 +35,8 @@ describe('Icon', () => {
     expect(moves(toJSON())).toBe(false);
     await update(<Icon icon={StarIcon} playKey={2} />);
     expect(moves(toJSON())).toBe(true);
+    // Tur bitince ikon kendi hâline döner: menünün oku yukarıda kalmaz.
+    expect(JSON.stringify(toJSON())).toContain('"animationFillMode":"none"');
     const still = await render(<Icon icon={StarIcon} playing />, { motion: 'reduce' });
     expect(moves(still.toJSON())).toBe(false);
   });
