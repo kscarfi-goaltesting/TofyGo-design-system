@@ -7,7 +7,7 @@ export default function Example() {
 
   async function save() {
     setSaving(true);
-    await new Promise((resolve) => setTimeout(resolve, 2000));
+    await new Promise<void>((resolve) => setTimeout(resolve, 2000));
     setSaving(false);
   }
 
