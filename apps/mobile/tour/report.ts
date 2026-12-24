@@ -48,6 +48,8 @@ files.forEach((file) => rmSync(file));
 const unnamed = Object.entries(trees).flatMap(([id, nodes]) => (nodes ?? []).filter(({ from }) => from === 'none').map(({ role, bounds }) => ({ id, role, bounds })));
 mkdirSync(join(folder, 'sonuc'), { recursive: true });
 writeFileSync(join(folder, 'sonuc/erisim.json'), JSON.stringify({ unnamed, trees }, null, 1));
+// Maestro telefonun bütün günlüğünü de toplar, simülatörde yüzlerce megabayttır. Dala görüntüler, adımlar ve sonuç girer.
+for (const name of globSync('dokunma/**/logs/*', { cwd: folder })) if (!name.endsWith('maestro.log')) rmSync(join(folder, name), { recursive: true });
 for (const name of ['erisim', 'dokunma']) if (existsSync(join(folder, name))) renameSync(join(folder, name), join(folder, 'sonuc', name));
 
 const lines = [
