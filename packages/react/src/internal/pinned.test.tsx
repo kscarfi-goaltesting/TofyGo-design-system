@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { Fragment, useState } from 'react';
 import type { FeedbackBarProps } from '@tofygo/core';
 import { HomeIcon, PassportIcon } from '@tofygo/icons';
 import { afterEach, describe, expect, it } from 'vitest';
@@ -54,6 +54,16 @@ describe('alta yapışan çubuk', () => {
     ['NavigationBar', <NavigationBar key="bar" items={pages} value="home" />, 3],
     ['ActionBar', <ActionBar key="bar" secondary={<Button variant="quiet">Skip</Button>} children={<Button>Check</Button>} />, 2],
     ['FeedbackBar', <FeedbackBar key="bar" kind="not-yet" onAction={() => {}} />, 1],
+    [
+      'Üst üste duran ActionBar ve NavigationBar',
+      <Fragment key="bar">
+        <ActionBar>
+          <Button>Check</Button>
+        </ActionBar>
+        <NavigationBar items={pages} value="home" />
+      </Fragment>,
+      4,
+    ],
   ])('%s Tab ve Shift + Tab ile gelen öğeyi örtmez', async (_name, bar, own) => {
     await page.viewport(390, 664);
     await render(<SafeAreaScreen footer={bar}>{rows}</SafeAreaScreen>);
@@ -103,7 +113,7 @@ describe('alta yapışan çubuk', () => {
     expect(pad()).toBe(10);
   });
 
-  it('iki çubuk varsa en yükseği, biri gidince kalanı sayılır', async () => {
+  it('iki çubuk varsa ikisinin boyu, biri gidince kalanı sayılır', async () => {
     const two = (feedback: FeedbackBarProps['kind']) => (
       <SafeAreaScreen
         footer={
@@ -119,10 +129,29 @@ describe('alta yapışan çubuk', () => {
     const { container, getByTestId, update } = await render(two('correct'));
     const pad = () => Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingBlockEnd);
     const menu = getByTestId('menu').element().getBoundingClientRect().height;
-    expect(pad()).toBeGreaterThan(container.querySelector('.tg-feedback-bar__panel')!.getBoundingClientRect().height);
+    expect(pad()).toBeGreaterThanOrEqual(menu + container.querySelector('.tg-feedback-bar__panel')!.getBoundingClientRect().height);
     await update(two(null));
     await expect.poll(pad).toBeLessThan(menu + 16);
     expect(pad()).toBeGreaterThanOrEqual(menu);
+  });
+
+  it('çubuktan yukarı taşan Tofy de örtülen boya girer, tek başınayken de menünün üstündeyken de', async () => {
+    const feedback = <FeedbackBar kind="correct" onAction={() => {}} testID="feedback" />;
+    const pad = () => Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingBlockEnd);
+    for (const footer of [
+      feedback,
+      <Fragment key="two">
+        {feedback}
+        <NavigationBar items={pages} value="home" />
+      </Fragment>,
+    ]) {
+      const { container, unmount } = await render(<SafeAreaScreen footer={footer}>{rows}</SafeAreaScreen>);
+      const top = container.querySelector('[data-covers]')!.getBoundingClientRect().top;
+      expect(top).toBeLessThan(page.getByTestId('feedback').element().getBoundingClientRect().top);
+      expect(pad()).toBeGreaterThanOrEqual(Math.floor(window.innerHeight - top));
+      await unmount();
+      expect(document.documentElement.style.scrollPaddingBlockEnd).toBe('');
+    }
   });
 
   it('ekranın yarısını geçen çubuk yapışmaz, ekran büyüyünce yeniden yapışır', async () => {

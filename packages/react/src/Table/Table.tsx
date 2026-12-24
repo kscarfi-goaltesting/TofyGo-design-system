@@ -122,25 +122,26 @@ function SortButton({ label, direction, onPress }: { label: string; direction: R
   );
 }
 
-/** Dar kap: her satır bir kart. Sütun adı değerin yanında yazar; başlık satırı olmadığı için sıralama ve tümünü seçme üsttedir. */
+/** Dar kap: her satır bir kart. Sütun adı değerin yanında yazar. Tümünü seçme ve sıralama, tablonun başlığındaki gibi üstte tek satırdır. */
 function Cards<Row>({ columns, rows, rowId, rowLabel, loading, table, captionId }: FormProps<Row>) {
   const messages = useMessages(TableTexts);
   const sorts = table.sortOptions.length > 0;
   const { sorted } = table;
   if (table.isWaiting) return <Skeleton shape="row" count={WAITING.length} label={messages.loading} />;
+  const all = <Checkbox hideLabel={sorts} label={messages.selectAll} checked={table.all} indeterminate={table.some} onChange={() => table.toggleAll(!table.all)} />;
   return (
     <>
       {(sorts || table.selects) && (
         <div className="tg-table__tools">
+          {table.selects && (sorts ? <span className="tg-table__select">{all}</span> : all)}
           {sorts && (
             <div className="tg-table__order">
               <div className="tg-table__by">
-                <Select label={messages.sort} size="md" options={table.sortOptions} value={sorted?.id ?? null} onChange={table.chooseSort} />
+                <Select hideLabel label={messages.sort} size="md" options={table.sortOptions} value={sorted?.id ?? null} onChange={table.chooseSort} />
               </div>
               {sorted && <IconButton icon={table.directionOf(sorted) === 'descending' ? ArrowDownIcon : ArrowUpIcon} label={table.written} variant="secondary" size="md" onPress={() => table.sortBy(sorted)} />}
             </div>
           )}
-          {table.selects && <Checkbox label={messages.selectAll} checked={table.all} indeterminate={table.some} onChange={() => table.toggleAll(!table.all)} />}
         </div>
       )}
       <ul className="tg-table__cards" aria-labelledby={captionId} aria-busy={loading || undefined}>

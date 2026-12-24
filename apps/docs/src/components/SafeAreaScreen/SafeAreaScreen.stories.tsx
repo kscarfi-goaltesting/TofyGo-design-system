@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { GamepadIcon, HomeIcon, MyJourneyIcon, PassportIcon } from '@tofygo/icons';
-import { Button, Card, Heading, NavigationBar, PageHeader, SafeAreaScreen, Stack, Text } from '@tofygo/ui';
+import { ActionBar, Button, Card, Heading, NavigationBar, PageHeader, SafeAreaScreen, Stack, Text } from '@tofygo/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const items = [
@@ -85,22 +85,32 @@ export const Overview: Story = {
     ),
   },
 };
+const cityList = (
+  <>
+    <PageHeader title="My cities" />
+    {cities.map((city) => (
+      <Card key={city}>
+        <Heading level={2} size="card">
+          {city}
+        </Heading>
+      </Card>
+    ))}
+  </>
+);
 /** Uzun içerik kayar, alt menü yerinde durur. */
-export const Scrolling: Story = {
+export const Scrolling: Story = { args: { scroll: true, footer: <Tabs />, children: cityList } };
+/** Ana buton alt menünün üstünde durur. İçerik kayarken ikisi de yerinde kalır. */
+export const TwoBars: Story = {
   args: {
     scroll: true,
-    footer: <Tabs />,
-    children: (
+    footer: (
       <>
-        <PageHeader title="My cities" />
-        {cities.map((city) => (
-          <Card key={city}>
-            <Heading level={2} size="card">
-              {city}
-            </Heading>
-          </Card>
-        ))}
+        <ActionBar>
+          <Button>Start the next city</Button>
+        </ActionBar>
+        <Tabs />
       </>
     ),
+    children: cityList,
   },
 };

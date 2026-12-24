@@ -125,6 +125,11 @@
       "$type": "dimension",
       "$value": "{space.xs}"
     },
+    "order-basis": {
+      "$type": "number",
+      "$value": 10,
+      "$description": "Kartların üstündeki sıralamanın istediği en, harf boyu cinsinden. Büyük yazıda sığmaz, alt satıra iner"
+    },
     "$type": "color",
     "fill": {
       "$value": "{surface.default}"

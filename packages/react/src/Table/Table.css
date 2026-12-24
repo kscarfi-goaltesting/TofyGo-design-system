@@ -119,6 +119,7 @@
 
 .tg-table__select {
   position: relative;
+  flex: none;
   inline-size: var(--tg-table-select);
 }
 
@@ -161,14 +162,22 @@
 
 .tg-table__tools {
   display: flex;
-  flex-direction: column;
-  gap: var(--tg-table-card-gap);
+  flex-wrap: wrap;
+  gap: var(--tg-table-card-gap) var(--tg-table-gap);
+  align-items: center;
+}
+
+/* Hepsini seçen kutu kartların kutularıyla aynı sütundadır. */
+.tg-table__tools > .tg-table__select {
+  margin-inline-start: calc(var(--tg-table-padding) + var(--tg-line-width-control));
 }
 
 .tg-table__order {
   display: flex;
+  flex: 1 1 calc(var(--tg-table-order-basis) * 1em); /* token-dışı: ölçü yazının kendisidir, sayısı token'dandır */
   gap: var(--tg-table-card-gap);
-  align-items: flex-end;
+  align-items: center;
+  min-inline-size: 0;
 }
 
 .tg-table__by {
@@ -210,10 +219,6 @@
   min-inline-size: 0;
   font: var(--_strong);
   overflow-wrap: anywhere;
-}
-
-.tg-table__card-head .tg-table__select {
-  flex: none;
 }
 
 .tg-table__facts {

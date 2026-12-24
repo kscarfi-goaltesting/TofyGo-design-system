@@ -1,5 +1,5 @@
 import { useRef, type ReactNode } from 'react';
-import { StyleSheet, Text, View, type TextStyle } from 'react-native';
+import { StyleSheet, Text, useWindowDimensions, View, type TextStyle } from 'react-native';
 import { TableTexts, useMessages, useTable, type TableColumn, type TableProps as CoreTableProps, type TableSize } from '@tofygo/core';
 import { ArrowDownIcon, ArrowUpIcon, SortIcon } from '@tofygo/icons';
 import { Checkbox } from '../Checkbox/Checkbox.tsx';
@@ -14,6 +14,7 @@ import { RowContext, useContainer } from '../internal/container.tsx';
 import { InkContext } from '../internal/ink.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { PressBox } from '../internal/press.tsx';
+import { textScale } from '../internal/text-scale.ts';
 
 export interface TableProps<Row> extends CoreTableProps<Row>, NativeProps {}
 
@@ -160,27 +161,40 @@ function SortButton({ label, direction, end, onPress }: { label: string; directi
   );
 }
 
-/** Dar kap: her satır bir kart. Sütun adı değerin yanında yazar; başlık satırı olmadığı için sıralama ve tümünü seçme üsttedir. */
+/** Dar kap: her satır bir kart. Sütun adı değerin yanında yazar. Tümünü seçme ve sıralama, tablonun başlığındaki gibi üstte tek satırdır. */
 function Cards<Row>({ caption, columns, rows, rowId, rowLabel, loading, table, size }: FormProps<Row>) {
   const messages = useMessages(TableTexts);
   const t = useTokens();
   const token = t.table;
   const sorts = table.sortOptions.length > 0;
   const { sorted } = table;
+  const { fontSize } = token.type[size];
+  const { fontScale } = useWindowDimensions();
   if (table.isWaiting) return <Skeleton shape="row" count={WAITING.length} label={messages.loading} />;
+  const box = [styles.line, { width: token.select, height: token.select }];
+  const toggleAll = () => table.toggleAll(!table.all);
   return (
     <>
       {(sorts || table.selects) && (
-        <View style={{ gap: token.cardGap }}>
+        <View testID="tools" style={[styles.tools, { columnGap: token.gap, rowGap: token.cardGap }]}>
+          {table.selects &&
+            (sorts ? (
+              // Hepsini seçen kutu kartların kutularıyla aynı sütundadır.
+              <View style={[box, { marginStart: token.padding + t.lineWidth.control }]}>
+                <SelectBox size="md" label={messages.selectAll} checked={table.some ? 'mixed' : table.all} onPress={toggleAll} />
+              </View>
+            ) : (
+              <Checkbox label={messages.selectAll} checked={table.all} indeterminate={table.some} onChange={toggleAll} />
+            ))}
           {sorts && (
-            <View style={[styles.order, { gap: token.cardGap }]}>
+            // Büyük yazıda kutunun yanına sığmaz, alt satıra iner.
+            <View style={[styles.order, { width: token.orderBasis * fontSize * textScale(fontSize, fontScale), gap: token.cardGap }]}>
               <View style={styles.grow}>
-                <Select label={messages.sort} size="md" options={table.sortOptions} value={sorted?.id ?? null} onChange={table.chooseSort} />
+                <Select hideLabel label={messages.sort} size="md" options={table.sortOptions} value={sorted?.id ?? null} onChange={table.chooseSort} />
               </View>
               {sorted && <IconButton icon={table.directionOf(sorted) === 'descending' ? ArrowDownIcon : ArrowUpIcon} label={table.written} variant="secondary" size="md" onPress={() => table.sortBy(sorted)} />}
             </View>
           )}
-          {table.selects && <Checkbox label={messages.selectAll} checked={table.all} indeterminate={table.some} onChange={() => table.toggleAll(!table.all)} />}
         </View>
       )}
       <View role="list" aria-label={caption} aria-busy={loading} style={{ gap: token.cardGap }}>
@@ -202,7 +216,7 @@ function Cards<Row>({ caption, columns, rows, rowId, rowLabel, loading, table, s
             >
               <View style={styles.line}>
                 {table.selects && (
-                  <View style={[styles.line, { width: token.select, height: token.select }]}>
+                  <View style={box}>
                     <SelectBox size="md" label={messages.select(rowLabel(row))} checked={selected} onPress={() => table.toggle(key, !selected)} />
                   </View>
                 )}
@@ -236,7 +250,9 @@ const styles = StyleSheet.create({
   top: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'baseline', justifyContent: 'space-between' },
   sheet: { overflow: 'hidden' },
   line: { flexDirection: 'row', alignItems: 'center' },
-  order: { flexDirection: 'row', alignItems: 'flex-end' },
+  tools: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center' },
+  // Daralabilseydi Yoga tabanını 0 sayar, sıralama alta inmek yerine ezilirdi.
+  order: { flexDirection: 'row', alignItems: 'center', flexGrow: 1, flexShrink: 0, maxWidth: '100%' },
   apart: { justifyContent: 'space-between' },
   shrink: { flexShrink: 1 },
   grow: { flex: 1 },

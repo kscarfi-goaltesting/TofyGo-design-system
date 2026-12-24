@@ -27,10 +27,10 @@ export default {
     { id: 'more-than-one', wide: true, do: 'Tek kayıt ad ve değer olarak yazılı.', dont: 'Tek satır için başlıklı tablo kurulmuş.', why: 'Karşılaştırılacak ikinci satır yoksa sütun başlığı yalnızca kalabalıktır.' },
   ],
   behavior: [
-    { topic: 'Dar kap', text: '600 px altında her satır bir karttır. Başlığı `primary` sütunudur, öbür sütunların adı değerin yanında yazar.' },
+    { topic: 'Dar kap', text: '600 px altında her satır bir karttır. Başlığı `primary` sütunudur, öbür sütunların adı değerin yanında yazar. Seçme ve sıralama kartların üstünde tek satırdır.' },
     { topic: 'Boylar', text: 'Satır 40, 48 ya da 56 px’tir. İçine konan bir Badge satırı uzatmaz.' },
-    { topic: 'Sıralama', text: 'Geniş kapta başlığa basılır. Dar kapta sütun listeden, yön yanındaki butondan seçilir. Satırları uygulama sıralar.' },
-    { topic: 'Seçme', text: '`selected` verilince kutular gelir. Başka sayfada seçilen satırlar korunur.' },
+    { topic: 'Sıralama', text: 'Geniş kapta başlığa basılır. Dar kapta sütun listeden, yön yanındaki butondan seçilir. Büyük yazıda bu ikisi alt satıra iner. Satırları uygulama sıralar.' },
+    { topic: 'Seçme', text: '`selected` verilince kutular gelir. Hepsini seçen kutu, satırların kutularıyla aynı sütunda en üsttedir. Başka sayfada seçilen satırlar korunur.' },
     { topic: 'Yüklenirken', text: 'Satır yoksa dört yer tutucu durur. Satır varsa yenisi gelene kadar yerinde kalır.' },
     { topic: 'Boş hâl', text: 'Kayıt yoksa `empty` görünür. Verilmezse “No rows yet.” yazar.' },
     { topic: 'Uzun metin', text: 'Hücredeki yazı alt satıra iner, kesilmez. Tablo yana kaymaz.' },
@@ -53,6 +53,7 @@ export default {
     says: ['Word lists, table, 5 rows, 4 columns', 'Sort by Words, button', 'Words, descending order', 'Select Animals, checkbox, checked'],
     notes: [
       'Geniş kapta gerçek `table`, dar kapta liste ve ad değer çiftleri çizilir. İkisi de kendi rolüyle okunur.',
+      'Dar kapta “Sort by” ve “Select all rows” yazmaz, ama ekran okuyucu ikisini de söyler.',
       'Native ekran okuyucusu tablo gezinmesi sunmaz: hücreler sırayla okunur.',
     ],
   },

@@ -38,3 +38,20 @@
 .tg-safe-area-screen__content:where([data-edges~='right']) {
   padding-inline-end: max(var(--tg-safe-area-screen-padding), env(safe-area-inset-right));
 }
+
+/* Tek çubuk kendisi yapışır, kap araya girmez. Birden çok çubuk varsa kap yapışır: çubuklar alt alta durur, üst üste binmez. */
+.tg-safe-area-screen__footer {
+  display: contents;
+}
+
+.tg-safe-area-screen__footer:where(:has(> * + *)) {
+  position: sticky;
+  z-index: var(--tg-layer-sticky);
+  inset-block-end: 0;
+  display: block;
+}
+
+.tg-safe-area-screen__footer > :where(:not(:only-child)),
+.tg-safe-area-screen__footer:where([data-loose]) {
+  position: static;
+}
