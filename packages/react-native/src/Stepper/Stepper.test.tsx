@@ -1,4 +1,5 @@
 import { fireEvent } from '@testing-library/react-native';
+import { Dimensions, StyleSheet } from 'react-native';
 import { render } from '../../test/render.tsx';
 import { Stepper } from './Stepper.tsx';
 
@@ -16,6 +17,15 @@ describe('Stepper', () => {
     expect(getByLabelText('Step 1 of 3, Name your class, Done')).toBeTruthy();
     expect(getByLabelText('Step 2 of 3, Add the children, Two letters are enough, You are here')).toBeTruthy();
     expect(getByLabelText('Step 3 of 3, Print the letter, Later')).toBeTruthy();
+  });
+
+  it('büyük yazıda daire yuvarlak kalır', async () => {
+    jest.spyOn(Dimensions, 'get').mockReturnValue({ width: 360, height: 780, scale: 3, fontScale: 2 });
+    const { getByText } = await render(<Stepper label="Set up" steps={steps} current="children" />);
+    const { minWidth, minHeight } = StyleSheet.flatten(getByText('2', { includeHiddenElements: true }).parent!.props.style) as Record<string, number>;
+    expect(minWidth).toBe(minHeight);
+    expect(minWidth).toBeGreaterThan(32);
+    jest.restoreAllMocks();
   });
 
   it('dar kapta yalnızca bulunulan adımın adı yazar, geniş kapta hepsi', async () => {

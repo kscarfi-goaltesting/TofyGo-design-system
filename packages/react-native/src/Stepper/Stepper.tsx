@@ -1,5 +1,5 @@
 import { Fragment } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { StepperTexts, stepState, useMessages, warnOnce, type StepperProps as CoreStepperProps, type StepState } from '@tofygo/core';
 import { CheckIcon } from '@tofygo/icons';
@@ -17,11 +17,14 @@ type Size = NonNullable<StepperProps['size']>;
 /** Adımın dairesi: sayı, bitince üstüne gelen dolgu ve tik. */
 function Circle({ number, state, size }: { number: number; state: StepState; size: Size }) {
   const t = useTokens();
+  const { fontScale } = useWindowDimensions();
   const token = t.stepper;
   const current = state === 'current';
   const line = current ? t.lineWidth.selected : t.lineWidth.control;
+  // Eni de boyu da yazıyla birlikte büyür: büyük yazıda daire ovalleşmez.
+  const side = Math.max(token.circle[size], token.number[size].lineHeight * fontScale + line * 2);
   return (
-    <View style={[styles.circle, { minWidth: token.circle[size], minHeight: token.circle[size], borderRadius: t.radius.full, borderWidth: line, borderColor: current ? token.border.current : token.border.ahead, backgroundColor: current ? token.fill.current : token.fill.ahead }]}>
+    <View style={[styles.circle, { minWidth: side, minHeight: side, borderRadius: t.radius.full, borderWidth: line, borderColor: current ? token.border.current : token.border.ahead, backgroundColor: current ? token.fill.current : token.fill.ahead }]}>
       <Text style={[token.number[size], styles.number, { color: current ? token.ink.current : token.ink.ahead }]}>{number}</Text>
       <StateLayer visible={state === 'done'} fill={token.fill.done} border={token.fill.done} line={line} radius={t.radius.full} />
       <View style={styles.mark}>

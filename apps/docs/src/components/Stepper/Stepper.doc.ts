@@ -28,6 +28,9 @@ export default {
     { topic: 'Geniş kap', text: '600 px’ten genişte her adımın adı kendi dairesinin altındadır.' },
     { topic: 'Geri dönmek', text: 'Adımlara basılmaz. Geri ve ileri, ekranın butonlarıyla gidilir; doldurulan bilgi silinmez.' },
     { topic: 'Bitiş', text: '`done` verilince bütün daireler dolar ve "Done" yazar.' },
+    { topic: 'Uzun metin', text: 'Adımın adı alt satıra iner, daireler aynı hizada kalır.' },
+    { topic: 'Boş hâl', text: 'Yoktur: adımı olmayan kurulumda bileşen konmaz.' },
+    { topic: 'Hata hâli', text: 'Adım hatayı göstermez. Eksik alan kendi mesajını taşır ve ileri gidilmez.' },
   ],
   motion: {
     story: 'Live',
