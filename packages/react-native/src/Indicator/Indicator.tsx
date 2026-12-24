@@ -31,7 +31,14 @@ export function Indicator({ label, children, count, size = 'md', visible = true,
   return (
     <View ref={ref} testID={testID} style={[fitItem, styles.box, style]}>
       {children}
-      {children ? <View style={styles.corner}>{dot}</View> : dot}
+      {children ? (
+        <View style={styles.corner}>
+          {/* Köşe kutusu sayıdan dardır. Sayı kendi yerini iki yana taşan bu kutudan alır, "9+" ikiye bölünmez. */}
+          <View style={[styles.around, { left: -side, right: -side }]}>{dot}</View>
+        </View>
+      ) : (
+        dot
+      )}
     </View>
   );
 }
@@ -39,6 +46,7 @@ export function Indicator({ label, children, count, size = 'md', visible = true,
 const styles = StyleSheet.create({
   box: { flexDirection: 'row', flexShrink: 0, alignItems: 'center', maxWidth: '100%' },
   // Merkezi üstten ve yandan yüksekliğin %13'ü kadar içeridedir: damga çerçevesinin ve yuvarlağın köşesi oradan geçer.
-  corner: { position: 'absolute', top: 0, end: 0, height: '26%', aspectRatio: 1, alignItems: 'center', justifyContent: 'center', pointerEvents: 'none' },
+  corner: { position: 'absolute', top: 0, end: 0, height: '26%', aspectRatio: 1, pointerEvents: 'none' },
+  around: { position: 'absolute', top: 0, bottom: 0, alignItems: 'center', justifyContent: 'center' },
   dot: { flexShrink: 0, alignItems: 'center', justifyContent: 'center' },
 });
