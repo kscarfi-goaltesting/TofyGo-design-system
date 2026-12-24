@@ -4,17 +4,29 @@
  */
 .doc {
   /* token-dışı: yalnızca belgenin kapağında geçen başlık, uygulamada kullanılmaz */
-  --doc-title: clamp(2.75rem, 1.5rem + 5cqi, 6rem);
-  --doc-measure: 68ch;
-  --doc-contents: 13rem;
-  --doc-section: calc(var(--tg-space-2xl) * 1.5);
+  /* belge sitesinin kendi ızgarası, tek yerden yönetilir. Bileşenler bunları okumaz. */
+  --doc-w-2xs: 5rem; /* token-dışı: belge ızgarası */
+  --doc-w-xs: 7rem; /* token-dışı: belge ızgarası */
+  --doc-w-sm: 8.5rem; /* token-dışı: belge ızgarası */
+  --doc-w-md: 12rem; /* token-dışı: belge ızgarası */
+  --doc-w-lg: 15rem; /* token-dışı: belge ızgarası */
+  --doc-w-xl: 18rem; /* token-dışı: belge ızgarası */
+  --doc-w-2xl: 26rem; /* token-dışı: belge ızgarası */
+  --doc-w-3xl: 34rem; /* token-dışı: belge ızgarası */
+  --doc-w-4xl: 44rem; /* token-dışı: belge ızgarası */
+  --doc-title: clamp(2.75rem, 1.5rem + 5cqi, 6rem); /* token-dışı: belge ızgarası */
+  --doc-measure: 68ch; /* token-dışı: belge ızgarası */
+  --doc-contents: 13rem; /* token-dışı: belge ızgarası */
+  --doc-section: calc(var(--tg-space-2xl) * 1.5); /* token-dışı: belge ızgarası */
   color: var(--tg-text-default);
   font: var(--tg-type-body);
   text-wrap: pretty;
 }
 
 /* Canlı örneğin içine dokunmaz: bileşen kendi kutusunu kendisi kurar, eksiği burada saklanmasın. */
-.doc :where(*, ::before, ::after):not(.doc-live *) {
+.doc :where(:not(.doc-live *)),
+.doc :where(:not(.doc-live *))::before,
+.doc :where(:not(.doc-live *))::after {
   box-sizing: border-box;
 }
 
@@ -29,7 +41,7 @@
 
 .doc-page {
   container: doc / inline-size;
-  min-block-size: 100dvh;
+  min-block-size: 100dvh; /* token-dışı: pencerenin boyu */
 }
 
 /* Kapak */
@@ -43,14 +55,14 @@
   gap: var(--tg-space-lg);
   align-items: end;
   max-inline-size: var(--tg-size-content-wide);
-  min-block-size: 25rem;
+  min-block-size: var(--doc-w-2xl);
   margin-inline: auto;
   padding: var(--tg-space-xl) var(--tg-space-md) calc(var(--tg-space-xl) + var(--tg-space-xl));
 }
 
 .doc-hero__text {
-  flex: 1 1 20rem;
-  max-inline-size: 46rem;
+  flex: 1 1 var(--doc-w-xl);
+  max-inline-size: var(--doc-w-4xl);
 }
 
 .doc-hero__group {
@@ -62,7 +74,7 @@
   font: var(--tg-type-display-wide);
   font-size: var(--doc-title);
   line-height: 1;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.02em; /* token-dışı: çok büyük başlığın optik ayarı */
   overflow-wrap: anywhere;
 }
 
@@ -83,8 +95,8 @@
 .doc-facts a,
 .doc-link {
   color: inherit;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.25em;
+  text-decoration-thickness: var(--tg-line-width-control);
+  text-underline-offset: 0.25em; /* token-dışı: yazıyla büyür */
 }
 
 .doc-link {
@@ -315,12 +327,12 @@
 
 .doc-phone__screen {
   display: block;
-  inline-size: 390px;
+  inline-size: 390px; /* token-dışı: telefonun kendi ölçüsü */
   max-inline-size: 100%;
-  block-size: 640px;
+  block-size: 640px; /* token-dışı: telefonun kendi ölçüsü */
   margin-inline: auto;
-  border: 10px solid var(--tg-tone-night-surface);
-  border-radius: 40px;
+  border: 10px solid var(--tg-tone-night-surface); /* token-dışı: telefon çerçevesi */
+  border-radius: 40px; /* token-dışı: telefon çerçevesi */
   background-color: var(--tg-surface-canvas);
 }
 
@@ -355,7 +367,7 @@
 .doc :where(pre, code, kbd) {
   /* token-dışı: kod yazısı yalnızca belgede geçer */
   font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
-  font-size: 0.875em;
+  font-size: 0.875em; /* token-dışı: kod, içinde durduğu yazıyla büyür */
 }
 
 .doc pre {
@@ -365,7 +377,7 @@
 }
 
 .doc-play__code pre {
-  flex: 1 1 16rem;
+  flex: 1 1 var(--doc-w-lg);
 }
 
 .doc-snippet {
@@ -416,7 +428,7 @@
   position: relative;
   display: grid;
   align-items: center;
-  min-block-size: 16rem;
+  min-block-size: var(--doc-w-lg);
   padding-block: var(--tg-space-2xl);
   background-color: var(--tg-surface-canvas);
 }
@@ -472,7 +484,7 @@
 .doc-anatomy__list {
   display: grid;
   gap: var(--tg-space-xs) var(--tg-space-lg);
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--doc-w-xl)), 1fr));
 }
 
 .doc-anatomy__item {
@@ -490,8 +502,8 @@
 }
 
 .doc-code {
-  padding: 0.1em 0.4em;
-  border-radius: 6px;
+  padding: 0.1em 0.4em; /* token-dışı: yazıyla büyür */
+  border-radius: calc(var(--tg-radius-control-xs) / 2);
   background-color: var(--tg-surface-sunken);
   overflow-wrap: anywhere;
 }
@@ -499,7 +511,7 @@
 .doc-anatomy__item .doc-code {
   display: block;
   inline-size: fit-content;
-  margin-block-start: 0.25em;
+  margin-block-start: 0.25em; /* token-dışı: yazıyla büyür */
   color: var(--tg-text-soft);
 }
 
@@ -578,7 +590,7 @@
 .doc-behavior {
   display: grid;
   gap: var(--tg-space-md) var(--tg-space-lg);
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--doc-w-xl)), 1fr));
 }
 
 .doc-behavior > div {
@@ -594,7 +606,7 @@
   display: grid;
   gap: var(--tg-space-xs);
   max-inline-size: var(--doc-measure);
-  padding-inline-start: 1.25em !important;
+  padding-inline-start: 1.25em !important; /* token-dışı: madde imi yazıyla büyür */
   list-style: disc !important;
 }
 
@@ -614,7 +626,7 @@
 
 @container doc (min-width: tg(breakpoint.md)) {
   .doc-words > li {
-    grid-template-columns: 6rem 1fr 1fr;
+    grid-template-columns: var(--doc-w-2xs) 1fr 1fr;
   }
 }
 
@@ -636,11 +648,11 @@
 
 .doc-key {
   display: inline-block;
-  min-inline-size: 2.25em;
+  min-inline-size: 2.25em; /* token-dışı: tuş, yazıyla büyür */
   margin-inline-end: var(--tg-space-xs);
-  padding: 0.2em 0.6em;
+  padding: 0.2em 0.6em; /* token-dışı: yazıyla büyür */
   border: var(--tg-line-width-divider) solid var(--tg-border-control);
-  border-radius: 8px;
+  border-radius: calc(var(--tg-radius-control-xs) / 2);
   background-color: var(--tg-surface-canvas);
   text-align: center;
   white-space: nowrap;
@@ -688,12 +700,12 @@
 }
 
 .doc-table th {
-  inline-size: 14rem;
-  min-inline-size: 8rem;
+  inline-size: var(--doc-w-lg);
+  min-inline-size: var(--doc-w-sm);
 }
 
 .doc-table td {
-  min-inline-size: 11rem;
+  min-inline-size: var(--doc-w-md);
 }
 
 .doc-table thead th {
@@ -798,7 +810,7 @@
   inline-size: var(--tg-size-icon-sm);
   block-size: var(--tg-size-icon-sm);
   border: var(--tg-line-width-divider) solid var(--tg-border-control);
-  border-radius: 8px;
+  border-radius: calc(var(--tg-radius-control-xs) / 2);
 }
 
 .doc-more > summary {
@@ -834,14 +846,14 @@
 
 .doc-timeline__row {
   display: grid;
-  grid-template-columns: minmax(0, 12rem) minmax(0, 8rem);
+  grid-template-columns: minmax(0, var(--doc-w-md)) minmax(0, var(--doc-w-sm));
   gap: var(--tg-space-xs) var(--tg-space-md);
   align-items: center;
 }
 
 @container doc (min-width: tg(breakpoint.md)) {
   .doc-timeline__row {
-    grid-template-columns: 12rem 8rem 1fr auto;
+    grid-template-columns: var(--doc-w-md) var(--doc-w-sm) 1fr auto;
   }
 }
 
@@ -870,7 +882,7 @@
 }
 
 .doc-curve {
-  border-radius: 10px;
+  border-radius: var(--tg-radius-control-xs);
   background-color: var(--tg-surface-sunken);
   fill: none;
 }
@@ -901,15 +913,15 @@
   background-color: var(--tg-tone-night-surface);
   --doc-code-background: transparent;
   --doc-code-foreground: var(--tg-text-default);
-  --doc-code-token-constant: #ffd98a;
-  --doc-code-token-string: #a9e3b5;
-  --doc-code-token-comment: #c9b8e8;
-  --doc-code-token-keyword: #d3bdf7;
-  --doc-code-token-parameter: #fff;
-  --doc-code-token-function: #ffd98a;
-  --doc-code-token-string-expression: #a9e3b5;
-  --doc-code-token-punctuation: #e6dcf7;
-  --doc-code-token-link: #a9e3b5;
+  --doc-code-token-constant: var(--tg-fill-accent-default);
+  --doc-code-token-string: var(--tg-icon-correct);
+  --doc-code-token-comment: var(--tg-text-disabled);
+  --doc-code-token-keyword: var(--tg-text-link);
+  --doc-code-token-parameter: var(--tg-text-default);
+  --doc-code-token-function: var(--tg-fill-accent-default);
+  --doc-code-token-string-expression: var(--tg-icon-correct);
+  --doc-code-token-punctuation: var(--tg-text-soft);
+  --doc-code-token-link: var(--tg-icon-correct);
 }
 
 /* Üstte kopyala butonunun yeri: ilk satır onun altında kalmaz. */
@@ -940,7 +952,7 @@
 
 @container doc (min-width: tg(breakpoint.md)) {
   .doc-screens[data-device='phone'] {
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--doc-w-xl)), 1fr));
   }
 }
 
@@ -961,8 +973,8 @@
   box-sizing: content-box;
   margin-inline: auto;
   overflow: clip;
-  border: 8px solid var(--tg-tone-night-surface);
-  border-radius: 32px;
+  border: 8px solid var(--tg-tone-night-surface); /* token-dışı: tablet çerçevesi */
+  border-radius: 32px; /* token-dışı: tablet çerçevesi */
   background-color: var(--tg-surface-canvas);
 }
 
@@ -974,7 +986,7 @@
 }
 
 .doc-device {
-  padding-inline: 8px;
+  padding-inline: var(--tg-space-xs);
 }
 
 .doc-steps {

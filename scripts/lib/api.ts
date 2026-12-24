@@ -271,11 +271,20 @@ export function parity(names = components.map((c) => c.name)): string[] {
   return problems;
 }
 
+/** Açıklaması yazılmamış prop'lar. Belgedeki tablo ve düzenleyicideki ipucu bu açıklamadan gelir. */
+export function undescribed(names = components.map((c) => c.name)): string[] {
+  return Object.values(readApi(names)).flatMap(({ name, parts }) => parts.flatMap((part) => part.props.filter(({ text }) => !text?.trim()).map((prop) => `${part.name === name ? name : `${name} › ${part.name}`}.${prop.name}: açıklaması yok`)));
+}
+
 if (import.meta.main) {
   const names = process.argv.slice(2).filter((arg) => !arg.startsWith('--'));
   if (process.argv.includes('--parity')) {
     const problems = parity(names.length ? names : undefined);
     console.log(problems.length ? problems.join('\n') : 'İki kütüphane aynı prop ve varsayılanları kullanıyor.');
+    process.exitCode = problems.length ? 1 : 0;
+  } else if (process.argv.includes('--described')) {
+    const problems = undescribed(names.length ? names : undefined);
+    console.log(problems.length ? problems.join('\n') : 'Her prop açıklanmış.');
     process.exitCode = problems.length ? 1 : 0;
   } else console.log(JSON.stringify(readApi(names.length ? names : undefined), null, 2));
 }

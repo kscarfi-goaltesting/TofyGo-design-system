@@ -1,10 +1,10 @@
-import { Button, KeyboardAwareForm, PageHeader, PasswordField, SafeAreaScreen, Surface, TextField } from '@tofygo/ui';
+import { ActionBar, Button, KeyboardAwareForm, PageHeader, PasswordField, SafeAreaScreen, TextField } from '@tofygo/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const save = (label: string) => (
-  <Surface tone="morning" padding="md">
+  <ActionBar>
     <Button fullWidth>{label}</Button>
-  </Surface>
+  </ActionBar>
 );
 
 const meta = {

@@ -1,16 +1,11 @@
 import type { ReactNode } from 'react';
-import { AspectRatio, Button, KeyboardAwareForm, PageHeader, SafeAreaScreen, Surface, Text, TextField } from '@tofygo/ui';
+import { ActionBar, AspectRatio, Button, KeyboardAwareForm, PageHeader, SafeAreaScreen, Surface, Text, TextField } from '@tofygo/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 const Phone = ({ children }: { children: ReactNode }) => (
   <AspectRatio ratio="1:1">
     <SafeAreaScreen>{children}</SafeAreaScreen>
   </AspectRatio>
-);
-const Bar = ({ children }: { children: ReactNode }) => (
-  <Surface tone="morning" padding="md">
-    {children}
-  </Surface>
 );
 
 export default {
@@ -19,9 +14,9 @@ export default {
       <Phone>
         <KeyboardAwareForm
           footer={
-            <Bar>
+            <ActionBar>
               <Button fullWidth>Continue</Button>
-            </Bar>
+            </ActionBar>
           }
         >
           <TextField label="Your name" />
@@ -61,9 +56,9 @@ export default {
       <Phone>
         <KeyboardAwareForm
           footer={
-            <Bar>
+            <ActionBar>
               <Button fullWidth>Save</Button>
-            </Bar>
+            </ActionBar>
           }
         >
           <TextField label="Class name" description="Children see this name." />
@@ -74,10 +69,10 @@ export default {
       <Phone>
         <KeyboardAwareForm
           footer={
-            <Bar>
+            <Surface tone="morning" padding="md">
               <Text>Children see this name. You can change it later in settings.</Text>
               <Button fullWidth>Save</Button>
-            </Bar>
+            </Surface>
           }
         >
           <TextField label="Class name" />

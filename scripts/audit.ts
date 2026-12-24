@@ -198,7 +198,7 @@ async function work(browser: Browser, queue: StoryEntry[], problems: Problem[]) 
   const open = async (id: string) => {
     for (let round = 1; ; round++) {
       try {
-        await page.goto(`${base}/iframe.html?id=${encodeURIComponent(id)}&viewMode=story`, { waitUntil: 'load' });
+        await page.goto(`${base}/iframe.html?id=${encodeURIComponent(id)}&viewMode=story&globals=a11y.manual:!true`, { waitUntil: 'load' });
         await page.waitForFunction(() => document.querySelector('#storybook-root')?.childElementCount || document.body.classList.contains('sb-show-errordisplay'), null, { timeout: 60_000 });
         return;
       } catch (error) {

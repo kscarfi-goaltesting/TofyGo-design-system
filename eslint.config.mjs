@@ -66,11 +66,6 @@ export default tseslint.config(
       'tofygo/one-primary-button': 'off',
     },
   },
-  // GEÇİCİ: üzerinde çalışılan dosyaların bilinen bulguları. Dosya düzelince satırı kalkar.
-  { files: ['apps/docs-native/.storybook/preview.tsx', 'apps/docs/src/pages/{Color,Tokens,Typography}.tsx'], rules: { 'tofygo/no-raw-value': 'off' } },
-  { files: ['apps/docs/src/doc/motion.tsx'], rules: { 'tofygo/motion-properties': 'off' } },
-  { files: ['apps/docs/src/pages/Motion.tsx', 'packages/core/src/logic/media-controls.ts'], rules: { 'react-hooks/set-state-in-effect': 'off' } },
   // Kitap şu an yazılıyor.
   { files: ['apps/kitap/**'], rules: { 'tofygo/no-raw-value': 'off', 'tofygo/no-deep-import': 'off', 'tofygo/no-forbidden-copy': 'off' } },
-  { files: ['packages/tokens/test/*.ts'], rules: { '@typescript-eslint/no-explicit-any': 'off', '@typescript-eslint/ban-ts-comment': 'off' } },
 );

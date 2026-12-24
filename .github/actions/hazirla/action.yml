@@ -1,0 +1,24 @@
+name: Hazırla
+description: pnpm, Node, paketler ve tokenlar. Tarayıcı istenirse o da kurulur.
+inputs:
+  tarayici:
+    description: Kurulacak tarayıcılar, boşlukla ayrılır. Boşsa kurulmaz.
+    default: ''
+runs:
+  using: composite
+  steps:
+    - uses: pnpm/action-setup@v6
+    - uses: actions/setup-node@v7
+      with:
+        node-version: 22
+        cache: pnpm
+    - run: pnpm install --frozen-lockfile
+      shell: bash
+    # Token çıktıları depoda durmaz, kaynaktan üretilir.
+    - run: pnpm tokens
+      shell: bash
+    - if: inputs.tarayici != ''
+      run: pnpm exec playwright install --with-deps $TARAYICI
+      shell: bash
+      env:
+        TARAYICI: ${{ inputs.tarayici }}

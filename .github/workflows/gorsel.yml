@@ -1,0 +1,35 @@
+# Görsel karşılaştırmanın referanslarını yeniler ve `gorsel-referans` dalına yazar. Elle başlatılır.
+# Bir görünüm bilerek değiştiğinde koşturulur; önce farklara bakılır.
+name: Görsel referans
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: gorsel-referans
+jobs:
+  referans:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/hazirla
+        with:
+          tarayici: chromium
+      - run: node scripts/build-site.ts
+      - name: Görüntüleri çek
+        run: |
+          node scripts/lib/serve.ts dist-site 6020 &
+          sleep 2
+          node scripts/visual.ts --base http://127.0.0.1:6020/storybook --native-base http://127.0.0.1:6020/native --update
+      - name: Dala yaz
+        run: |
+          cd .gorsel/referans
+          git init -q -b gorsel-referans
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Görsel referanslar: $GITHUB_SHA"
+          git push -q --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gorsel-referans
+        env:
+          GH_TOKEN: ${{ github.token }}

@@ -18,6 +18,8 @@ const config: StorybookConfig = {
       // Native oynatıcının web karşılığı WASM'ı dışarıdaki bir sunucudan indirir. Burada kendi oynatıcımız çalışır.
       'lottie-react-native': here('./LottieView.tsx'),
     };
+    // Paketler react-native-web'i tanımaz; her içe aktarma bu uygulamanın kopyasına gider.
+    config.resolve.dedupe = [...(config.resolve.dedupe ?? []), 'react-native-web', 'react', 'react-dom'];
     config.plugins = [directImports('react-native'), ...(config.plugins ?? [])];
     // Storybook'un kendisi ve hikâyeler iki ayrı klasördedir.
     config.server = { ...config.server, fs: { allow: [here('../../..')] } };

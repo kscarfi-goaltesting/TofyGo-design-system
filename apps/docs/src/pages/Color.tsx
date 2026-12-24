@@ -1,4 +1,4 @@
-import { useMemo, useState, type CSSProperties } from 'react';
+import { useMemo, useState } from 'react';
 import { CheckCircleIcon, CloseCircleIcon, ListenIcon } from '@tofygo/icons';
 import { AnswerOption, Button, Icon, Select, Stack, Surface, Text, TextField } from '@tofygo/react';
 import { useTokenMeta, type TokenMeta } from '../doc/data.ts';
@@ -97,6 +97,8 @@ const sample = (
 export function ColorPage() {
   const tokens = useTokenMeta();
   const { theme } = useDocGlobals();
+  const value = (id: string) => tokens.find((token) => token.id === id)?.value as string;
+  const [ink, paper] = [value('ref.night-train.700'), value('ref.white')];
   const raw = (family: string) => tokens.filter((token) => token.id.startsWith(`ref.${family}.`));
   return (
     <Page
@@ -115,7 +117,7 @@ export function ColorPage() {
                   const hex = token.value as string;
                   return (
                     <CopyTile key={token.id} text={hex} label={`${token.id}, ${hex}`} className="doc-palette__color">
-                      <span className="doc-palette__ink" style={{ backgroundColor: hex, color: contrast(hex, '#3a2462') >= 4.5 ? '#3a2462' : '#ffffff' } as CSSProperties}>
+                      <span className="doc-palette__ink" style={{ backgroundColor: hex, color: contrast(hex, ink) >= 4.5 ? ink : paper }}>
                         <span>{token.id.split('.').at(-1)}</span>
                         <span>{hex}</span>
                       </span>

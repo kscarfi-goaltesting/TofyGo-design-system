@@ -7,7 +7,7 @@ import type { Bezier, Motion } from '@tofygo/tokens/native';
  * İkisi de Reanimated'in CSS motorunda, arayüz iş parçacığında çalışır; JavaScript meşgulken takılmaz.
  */
 const curves = new Map<string, ReturnType<typeof cubicBezier>>();
-export const curve = (easing: Bezier) => {
+export const curve = (easing: Bezier): ReturnType<typeof cubicBezier> => {
   const key = easing.join();
   const known = curves.get(key) ?? cubicBezier(...easing);
   curves.set(key, known);

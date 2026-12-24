@@ -1,4 +1,10 @@
 /* Bütün bileşenlerin ortak zemini. Seçiciler `:where` içinde: uygulamanın tek sınıfı her zaman kazanır. */
+
+/* Tarayıcının sayfa payı tam ekranın çevresinde çerçeve bırakır. Özgüllüğü sıfırdır, uygulamanın kendi kuralı kazanır. */
+:where(body) {
+  margin: 0;
+}
+
 :where([class^='tg-'], [class*=' tg-']),
 :where([class^='tg-'], [class*=' tg-'])::before,
 :where([class^='tg-'], [class*=' tg-'])::after {

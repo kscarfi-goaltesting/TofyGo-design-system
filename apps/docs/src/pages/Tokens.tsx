@@ -76,7 +76,7 @@ export function TokensPage() {
           <li>
             <strong>Ham</strong>
             <code>ref.passport.500</code>
-            <span className="doc-flow__chip" style={{ backgroundColor: '#8350da' }} aria-hidden="true" />
+            <span className="doc-flow__chip" style={{ backgroundColor: tokens.find((token) => token.id === 'ref.passport.500')?.value as string }} aria-hidden="true" />
             <p>Paletin kendisi. Kimse doğrudan kullanmaz.</p>
           </li>
           <li>

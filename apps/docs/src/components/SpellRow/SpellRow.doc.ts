@@ -28,6 +28,7 @@ export default {
     { topic: 'Denetim', text: 'Son harf konunca kelime kendiliğinden denetlenir. Denetle butonu yoktur.' },
     { topic: 'Henüz değilse', text: 'Doğru harfler yerinde kalır. Öbürleri kısa süre sonra tepsiye döner; çocuk beklemeden de devam eder.' },
     { topic: 'Uzun kelime', text: 'Sığmazsa ortasından bölünür, taşlar küçülmez.' },
+    { topic: 'Sunucuda çizim', text: 'Sıra her açılışta karışır. Sayfayı sunucuda çiziyorsanız karışık sırayı veriyle birlikte gönderin.' },
     { topic: 'Boşluk ve tire', text: 'Baştan yerindedir, çocuk doldurmaz.' },
     { topic: 'Süre', text: '`showTime` ile ileri sayar. Kelime bitince durur, hiçbir şeyi kısıtlamaz.' },
   ],

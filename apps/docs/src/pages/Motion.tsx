@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { answerMoment } from '@tofygo/core';
 import { PlayIcon } from '@tofygo/icons';
 import { AnswerGroup, Button, FeedbackBar, SegmentedControl, Stack, Text, useAnswerFlow, useReducedMotion } from '@tofygo/react';
@@ -198,13 +198,11 @@ function MotionTile({ token }: { token: TokenMeta }) {
 const words = ['Ağır kalkar,', 'hızlı basar,', 'iz bırakır.'];
 export function MotionPage() {
   const tokens = useTokenMeta();
-  const [visible, setVisible] = useState(false);
-  useEffect(() => setVisible(true), []);
   return (
     <Page
       hero={
         <Hero tone="dusk" group="Temeller" title="Hareket">
-          <p className="doc-steps" data-visible={visible || undefined}>
+          <p className="doc-steps">
             {words.map((word, index) => (
               <span key={word} style={{ '--i': index } as React.CSSProperties}>
                 {word}{' '}

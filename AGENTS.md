@@ -12,12 +12,13 @@ When rules conflict, this order decides: child safety and accessibility, brand, 
 
 ## Setup
 
-The packages are not published to a registry; an app takes them from this repository. Add them, then put `TofyProvider` once at the root.
+The packages are not on a registry. They install from the GitHub release page of this repository: every package is a file named `tofygo-<name>-<version>.tgz`. Then put `TofyProvider` once at the root. With pnpm, add `blockExoticSubdeps: false` to `pnpm-workspace.yaml`.
 
 React:
 
 ```tsx
-// pnpm add @tofygo/react @tofygo/icons @tofygo/art
+// R=https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v1.0.0
+// npm install $R/tofygo-react-1.0.0.tgz $R/tofygo-icons-1.0.0.tgz $R/tofygo-art-1.0.0.tgz
 import '@tofygo/react/styles.css';
 import '@tofygo/art/fonts.css';
 import { ToastProvider, TofyProvider } from '@tofygo/react';
@@ -34,7 +35,8 @@ export const Root = () => (
 React Native:
 
 ```tsx
-// pnpm add @tofygo/react-native @tofygo/icons @tofygo/art @tofygo/motion
+// R=https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v1.0.0
+// npm install $R/tofygo-react-native-1.0.0.tgz $R/tofygo-icons-1.0.0.tgz $R/tofygo-art-1.0.0.tgz $R/tofygo-motion-1.0.0.tgz
 import { useFonts } from 'expo-font';
 import { fontSources } from '@tofygo/art/native';
 import { TofyProvider } from '@tofygo/react-native';

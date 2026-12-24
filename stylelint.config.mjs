@@ -26,10 +26,5 @@ export default {
   overrides: [
     // `tg(...)` derlemede token değerine döner; kural değeri çözülmeden okur.
     { files: ['packages/react/src/{InkCounter,PawProgress,Spinner}/*.css'], rules: { 'value-no-invalid': null } },
-    // GEÇİCİ: belge sayfaları yeniden yazılıyor. Bitince bu blok kalkar, bulgular düzelir.
-    {
-      files: ['apps/docs/src/doc/*.css'],
-      rules: { 'tofygo/no-raw-value': null, 'tofygo/known-token': null, 'tofygo/no-forbidden-style': null, 'tofygo/motion-properties': null, 'selector-no-unmatchable': null },
-    },
   ],
 };

@@ -2,7 +2,6 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import postcss from 'postcss';
 import tofygoTokens from '../build/postcss.js';
-// @ts-ignore üretilen dosya
 import { getTokens } from '../dist/native.js';
 import { breakpoints, vars } from '../dist/index.js';
 

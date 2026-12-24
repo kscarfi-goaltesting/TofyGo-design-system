@@ -142,11 +142,13 @@ export function TypographyPage() {
               dont: 'Uzun yazı üç noktayla kesiliyor.',
               why: 'Kesilen yerde çoğu kez cümlenin anlamı durur.',
               good: (
+                // token-dışı: yazıyı alt satıra indiren örnek kap
                 <div style={{ maxInlineSize: '14rem' }}>
                   <Text>Your stamp for Istanbul is on the first page.</Text>
                 </div>
               ),
               bad: (
+                // token-dışı: yazıyı alt satıra indiren örnek kap
                 <div style={{ maxInlineSize: '14rem' }}>
                   <p className="doc-bad-cut">Your stamp for Istanbul is on the first page.</p>
                 </div>
