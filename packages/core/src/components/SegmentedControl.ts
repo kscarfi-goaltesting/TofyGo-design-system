@@ -6,7 +6,7 @@ export interface SegmentedControlProps extends CommonProps {
   label: string;
   /** Etiketi görünmez yapar. */
   hideLabel?: boolean | undefined;
-  options: readonly Pick<ChoiceOption, 'value' | 'label' | 'icon' | 'disabled'>[];
+  options: readonly Pick<ChoiceOption, 'value' | 'label' | 'icon' | 'lang' | 'disabled'>[];
   value?: string | undefined;
   defaultValue?: string | undefined;
   onChange?: ((value: string) => void) | undefined;

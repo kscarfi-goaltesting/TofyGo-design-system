@@ -72,6 +72,8 @@ export interface ChoiceOption {
   /** Adın altındaki kısa açıklama. */
   description?: string | undefined;
   icon?: IconData | undefined;
+  /** Etiket ekranın dilinden başka dildeyse o dil: "tr", "de". Ekran okuyucu onu o dilde söyler. */
+  lang?: string | undefined;
   disabled?: boolean | undefined;
 }
 

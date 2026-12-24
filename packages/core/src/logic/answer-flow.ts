@@ -129,6 +129,8 @@ export function answerMoment(kind: AnswerFeedbackKind): { steps: readonly Answer
 
 /** `useAnswerFlow` ayarları. */
 export interface AnswerFlowOptions extends AnswerFlowConfig {
+  /** Soru değişince değişir: şıklar yeniden açılır, denemeler baştan sayılır. */
+  questionId?: string | number | undefined;
   /** Şık seçilince. Sonuç sunucudan geliyorsa istek burada başlar. */
   onChoose?: ((id: string) => void) | undefined;
   /** Soru bitince bir kez. `correct`, çocuk kendisi bulduysa doğrudur. */
@@ -150,13 +152,13 @@ export interface AnswerFlow extends AnswerFlowState {
   proceed(): void;
 }
 
-/** Bir soruyu yürütür. Yeni soruda bileşene yeni `key` verilir. */
+/** Bir soruyu yürütür. Sıradaki soruya geçince `questionId` değişir, akış baştan başlar. */
 export function useAnswerFlow(options: AnswerFlowOptions = {}): AnswerFlow {
-  const { onChoose, onResult, clock = systemClock } = options;
+  const { onChoose, onResult, questionId, clock = systemClock } = options;
   const [state, send] = useMachine(answerFlow(options), (next, previous, event) => {
     if (event.type === 'choose') onChoose?.(event.id);
     if (isAnswerFinished(next) && !isAnswerFinished(previous)) onResult?.(next.attempts, next.phase === 'correct');
-  });
+  }, questionId);
   const feedback = answerFeedback(state);
   const { settled, attempts } = state;
   useEffect(() => {

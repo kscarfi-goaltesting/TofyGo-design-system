@@ -39,6 +39,21 @@ it('denemeler katı kipte yapılır', async () => {
 });
 
 describe('useAnswerFlow', () => {
+  it('soru değişince baştan başlar, eski sorunun sonucu yenisine taşınmaz', async () => {
+    const onResult = vi.fn();
+    const { result, rerender, act } = await renderHook((props?: { questionId: string; answer: string }) => useAnswerFlow({ ...(props ?? { questionId: '1', answer: 'cat' }), onResult }), { initialProps: { questionId: '1', answer: 'cat' } });
+    await act(() => result.current.choose('dog'));
+    await act(() => result.current.proceed());
+    await act(() => result.current.choose('cat'));
+    expect(result.current).toMatchObject({ feedback: 'correct', attempts: 2 });
+    await rerender({ questionId: '2', answer: 'dog' });
+    expect(result.current).toMatchObject({ feedback: null, attempts: 0, isFinished: false });
+    expect(result.current.option('dog')).toEqual({ status: 'idle', isOpen: true });
+    await act(() => result.current.choose('dog'));
+    expect(result.current.feedback).toBe('correct');
+    expect(onResult.mock.calls).toEqual([[2, true], [1, true]]);
+  });
+
   it('sonucu bir kez bildirir, hareket bitince son hâline oturur', async () => {
     const clock = fakeClock();
     const onChoose = vi.fn();
