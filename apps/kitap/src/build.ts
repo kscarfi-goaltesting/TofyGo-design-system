@@ -1,0 +1,93 @@
+// `kitap/` klasöründen siteyi üretir.
+//
+//   node apps/kitap/src/build.ts [--cikis apps/kitap/dist] [--taban /TofyGo-design-system/]
+//
+// Bağlantılar görelidir, site her klasörde açılır. Taban yol yalnızca 404 sayfası içindir.
+import { createHash } from 'node:crypto';
+import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { dirname } from 'node:path';
+import { gzipSync } from 'node:zlib';
+import { parseArgs } from 'node:util';
+import { build, transform } from 'esbuild';
+import { root } from '../../../scripts/lib/components.ts';
+import { read } from './kitap.ts';
+import { missing, shell } from './kabuk.ts';
+import { fold, icon, render, setMarks, type Page } from './markdown.ts';
+import { address, groupPath, groups } from './sayfalar.ts';
+import { marks, valueOf } from './sema.ts';
+import { prune } from './token.ts';
+
+const { values: options } = parseArgs({ options: { cikis: { type: 'string', default: `${root}apps/kitap/dist` }, taban: { type: 'string', default: new URL(address).pathname } } });
+const out = `${options.cikis.replace(/\/$/, '')}/`;
+const started = performance.now();
+rmSync(out, { recursive: true, force: true });
+mkdirSync(`${out}varlik`, { recursive: true });
+
+const write = (path: string, content: string | Uint8Array) => {
+  mkdirSync(dirname(out + path), { recursive: true });
+  writeFileSync(out + path, content);
+};
+const hashed = (name: string, ending: string, content: string) => {
+  const file = `${name}.${createHash('sha256').update(content).digest('hex').slice(0, 8)}.${ending}`;
+  write(`varlik/${file}`, content);
+  return file;
+};
+
+// ─── Sayfalar ──────────────────────────────────────────────────────
+const { pages, byPath } = read();
+setMarks(new Map([...marks, ...groups.map(({ name, mark }) => [groupPath(name).slice(11, -3), mark] as const)]));
+const rendered = pages.map((page) => {
+  const up = '../'.repeat(page.slug.split('/').length - 1);
+  return { page, up, ...render(page, byPath, up) };
+});
+
+// ─── Stil ve betik ─────────────────────────────────────────────────
+const art = `${root}packages/art/assets/`;
+const inside = (text: string) => text.replace(/tg\(([\w.-]+)\)/g, (_, id: string) => valueOf(id).replace(' ', ''));
+const site = inside(readFileSync(new URL('./site.css', import.meta.url), 'utf8'));
+const fonts = readFileSync(`${art}font/fonts.css`, 'utf8').replaceAll('url("./', 'url("');
+const tokens = prune(readFileSync(`${root}packages/tokens/dist/tokens.css`, 'utf8'), [site, ...rendered.map(({ html }) => html)].join('\n'));
+const small = async (code: string) => (await transform(code, { loader: 'css', minify: true, target: ['chrome120', 'safari17', 'firefox128'] })).code;
+const own = await small(site);
+const css = hashed('site', 'css', tokens + (await small(fonts)) + own);
+const bundle = await build({ entryPoints: [new URL('./site.ts', import.meta.url).pathname], bundle: true, minify: true, format: 'esm', target: 'es2022', write: false, legalComments: 'none' });
+const js = hashed('site', 'js', bundle.outputFiles[0]!.text);
+for (const font of ['Baloo2-Bold', 'Baloo2-Bold-ext', 'AtkinsonNext-Regular', 'AtkinsonNext-Regular-ext', 'AtkinsonNext-Bold', 'AtkinsonNext-Bold-ext']) cpSync(`${art}font/${font}.woff2`, `${out}varlik/${font}.woff2`);
+cpSync(`${art}lockup/horizontal.svg`, `${out}varlik/logo.svg`);
+cpSync(`${art}lockup/horizontal-on-dark.svg`, `${out}varlik/logo-koyu.svg`);
+cpSync(`${art}app-icon/favicon.svg`, `${out}varlik/favicon.svg`);
+cpSync(`${art}app-icon/apple-touch-icon.png`, `${out}varlik/apple-touch-icon.png`);
+cpSync(`${art}paw/paw.svg`, `${out}varlik/pati.svg`);
+cpSync(`${root}packages/motion/assets/svg/hello.svg`, `${out}varlik/hello.svg`);
+cpSync(`${root}kitap/.gitbook/assets`, `${out}gorsel`, { recursive: true });
+
+// ─── Yazım ─────────────────────────────────────────────────────────
+let html = 0;
+const sizes: number[] = [];
+const publish = (path: string, content: string) => {
+  html += content.length;
+  sizes.push(gzipSync(content).length);
+  write(path, content);
+};
+for (const [index, { page, up, html: body, headings }] of rendered.entries()) {
+  publish(`${page.slug}index.html`, shell({ page, up, body, headings, pages, previous: pages[index - 1], next: pages[index + 1], css, js }));
+  // Ham Markdown: GitBook'un görsel klasörü sitede `gorsel/` adını taşır.
+  write(page.path, readFileSync(`${root}kitap/${page.path}`, 'utf8').replaceAll('.gitbook/assets/', 'gorsel/'));
+}
+const lost: Page = missing();
+publish('404.html', shell({ page: lost, up: options.taban, body: `<p>Menüden bir bölüm seçin ya da arayın.</p><p><a class="git" data-ton="passport" href="${options.taban}"><span><strong>Kapağa dönün</strong><span>Bütün bölümler orada.</span></span>${icon('arrow-right')}</a></p><p class="kayip"><img src="${options.taban}gorsel/tofy/peek-in.svg" alt="Tofy kenardan merakla bakıyor." width="512" height="512" loading="lazy"></p>`, headings: [], pages, previous: undefined, next: undefined, css, js }));
+
+// Arama dizini: başlık, açıklama, bölümler. İlk aramada bir kez iner.
+const index = rendered.map(({ page, headings }) => [page.title, page.slug, page.description, page.group, page.tone, headings.map(({ id, text }) => [id, text]), page.keywords.map(fold).join(' ')]);
+write('varlik/arama.json', JSON.stringify(index));
+for (const file of ['llms.txt', 'llms-full.txt', 'AGENTS.md', 'DESIGN.md']) if (existsSync(root + file)) cpSync(root + file, out + file);
+// GitHub Pages alt çizgili ve noktalı dosyalara dokunmasın.
+write('.nojekyll', '');
+
+const kb = (bytes: number) => `${(bytes / 1024).toFixed(1)} KB`;
+const zip = (text: string) => kb(gzipSync(text).length);
+sizes.sort((a, b) => a - b);
+console.log(`${rendered.length + 1} sayfa, ${Math.round(performance.now() - started)} ms
+HTML ${kb(html)}, sayfa başına gzip ortanca ${kb(sizes[sizes.length >> 1]!)}, en büyük ${kb(sizes.at(-1)!)}
+JS ${zip(bundle.outputFiles[0]!.text)} gzip, CSS ${zip(own)} gzip + token ${zip(tokens)} gzip, arama ${zip(JSON.stringify(index))} gzip`);
+if (gzipSync(own).length > 12 * 1024 || gzipSync(bundle.outputFiles[0]!.text).length > 15 * 1024) throw new Error('Boyut sınırı aşıldı: JS 15 KB, CSS 12 KB (gzip).');

@@ -1,0 +1,347 @@
+// Kitabın görsellerini açık Storybook'tan alır. Çizim elle yapılmaz: yap/yapma örneği gerçek bileşendir.
+//   node apps/kitap/src/gorseller.ts                          hepsi
+//   node apps/kitap/src/gorseller.ts button temel-renk        yalnızca bunlar
+//   --site dist-site                                          derlenmiş site (önce: node scripts/build-site.ts)
+//   --yalniz kapak|kural|parca|sahne                          yalnızca bir tür
+//   --eksik                                                   yalnızca dosyası olmayanlar
+import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, unlinkSync, writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { dirname, resolve } from 'node:path';
+import { parseArgs } from 'node:util';
+import type { Browser, Locator, Page } from 'playwright';
+import type { ComponentDoc } from '../../docs/src/doc.ts';
+import { components, root } from '../../../scripts/lib/components.ts';
+import { serve } from '../../../scripts/lib/serve.ts';
+import { basePath } from '../../../scripts/lib/site.ts';
+import { firstStory, screens } from '../../../scripts/kitap.ts';
+import { valueOf } from './sema.ts';
+
+const { chromium } = createRequire(`${root}packages/react/package.json`)('playwright') as typeof import('playwright');
+const { values: options, positionals: only } = parseArgs({
+  allowPositionals: true,
+  options: {
+    site: { type: 'string', default: 'dist-site' },
+    yalniz: { type: 'string' },
+    eksik: { type: 'boolean', default: false },
+  },
+});
+const served = await serve(resolve(root, options.site), 0, basePath);
+const books = { web: `${served.url}/storybook`, native: `${served.url}/native` };
+const assets = `${root}kitap/.gitbook/assets/`;
+const limit = 12e6;
+const themes = ['light', 'dark'] as const;
+type Theme = (typeof themes)[number];
+/** Koyu temanın görseli aynı adın sonuna `-koyu` alır. */
+const named = (name: string, theme: Theme) => `${name}${theme === 'dark' ? '-koyu' : ''}.webp`;
+/** Çizimin çerçevesini site kendisi koyar; görselde kenar ve köşe kalmaz. */
+const frameless = '.doc-rule__side,.doc-rule__stage,.doc-anatomy__stage{border:0!important;border-radius:0!important}';
+
+let failed = 0;
+let written = 0;
+
+/** Sayfanın zemini, açık ve koyu. */
+const ground = ['light', 'dark'].map((mode) => valueOf('surface.canvas', mode));
+/** Düz renkli arayüzde 0,2 iki kat yoğunlukta gözle ayırt edilmez. Çizimle dolu ağır görsel bir kademe daha iner. */
+const quality = { normal: 0.2, heavy: 0.1, over: 2.5 * 1024 };
+/**
+ * Kayıplı WebP, düz zeminde bileşenin çevresinde gölgeye benzeyen lekeler bırakır. O yüzden zemin saydamlaşır:
+ * renk kayıplı, saydamlık kayıpsız sıkışır, ikisi tek dosyada birleşir. Zemini sayfa kendi rengiyle çizer.
+ */
+async function save(page: Page, png: Buffer, file: string): Promise<void> {
+  const webp = await page.evaluate(async ([data, level, grounds]) => {
+    const bitmap = await createImageBitmap(await (await fetch(`data:image/png;base64,${data}`)).blob());
+    // Kesirli yükseklikte son sıra yarım boyanır; kenardan 1 px kırpılır.
+    const [width, height] = [bitmap.width - 2, bitmap.height - 2];
+    const canvas = new OffscreenCanvas(width, height);
+    const context = canvas.getContext('2d')!;
+    context.drawImage(bitmap, 0, 0);
+    const encode = async (quality: number) => new Uint8Array(await (await canvas.convertToBlob({ type: 'image/webp', quality })).arrayBuffer());
+    const part = (bytes: Uint8Array, name: string) => {
+      const view = new DataView(bytes.buffer);
+      for (let at = 12; at < bytes.length; ) {
+        const length = 8 + view.getUint32(at + 4, true) + (view.getUint32(at + 4, true) & 1);
+        if (String.fromCharCode(...bytes.subarray(at, at + 4)) === name) return bytes.subarray(at, at + length);
+        at += length;
+      }
+      return undefined;
+    };
+    let file = await encode(level.normal);
+    if (file.length > level.over) file = await encode(level.heavy);
+
+    const pixels = new Uint32Array(context.getImageData(0, 0, width, height).data.buffer);
+    const first = `#${[0, 8, 16].map((shift) => ((pixels[0]! >> shift) & 255).toString(16).padStart(2, '0')).join('')}`;
+    if (grounds.includes(first)) {
+      // 4 × 4 piksellik kare bütünüyle zeminse saydamdır: maske görsel başına yaklaşık 160 bayt tutar.
+      const mask = new Uint32Array(pixels.length).fill(0xff000000);
+      const square = (x: number, y: number, each: (at: number) => boolean) => {
+        for (let row = y; row < Math.min(height, y + 4); row++) for (let at = row * width + x; at < row * width + Math.min(width, x + 4); at++) if (!each(at)) return false;
+        return true;
+      };
+      for (let y = 0; y < height; y += 4) for (let x = 0; x < width; x += 4) if (square(x, y, (at) => pixels[at] === pixels[0])) square(x, y, (at) => ((mask[at] = 0), true));
+      context.putImageData(new ImageData(new Uint8ClampedArray(mask.buffer), width, height), 0, 0);
+      const [alpha, color] = [part(await encode(0), 'ALPH'), part(file, 'VP8 ')];
+      if (alpha && color) {
+        const text = (value: string) => [...value].map((letter) => letter.charCodeAt(0));
+        const small = (value: number) => [value & 255, (value >> 8) & 255, value >> 16];
+        const head = new Uint8Array([...text('RIFF'), 0, 0, 0, 0, ...text('WEBPVP8X'), 10, 0, 0, 0, 16, 0, 0, 0, ...small(width - 1), ...small(height - 1)]);
+        file = new Uint8Array(await new Blob([head, alpha.slice(), color.slice()]).arrayBuffer());
+        new DataView(file.buffer).setUint32(4, file.length - 8, true);
+        await createImageBitmap(new Blob([file], { type: 'image/webp' }));
+      }
+    }
+    let text = '';
+    for (const byte of file) text += String.fromCharCode(byte);
+    return btoa(text);
+  }, [png.toString('base64'), quality, ground] as const);
+  mkdirSync(dirname(assets + file), { recursive: true });
+  writeFileSync(assets + file, Buffer.from(webp, 'base64'));
+  written++;
+}
+const shoot = async (page: Page, target: Locator, file: string) => save(page, await target.screenshot({ animations: 'disabled' }), file);
+
+interface Channel {
+  emit: (event: string, value: unknown) => void;
+  once: (event: string, listener: (value: unknown) => void) => void;
+}
+/** Storybook bir kez açılır, sonra sayfa yenilenmeden hikâyeden hikâyeye geçilir: yirmi kat hızlıdır. */
+async function open(page: Page, base: string, story: string, view: 'story' | 'docs', theme: Theme): Promise<void> {
+  const warm = page.url().startsWith(base) && (await page.evaluate(() => '__STORYBOOK_ADDONS_CHANNEL__' in window).catch(() => false));
+  if (warm) {
+    await page.evaluate(
+      async ([storyId, viewMode, mode]) => {
+        const channel = (window as unknown as { __STORYBOOK_ADDONS_CHANNEL__: Channel }).__STORYBOOK_ADDONS_CHANNEL__;
+        channel.emit('updateGlobals', { globals: { theme: mode, motion: 'reduce' } });
+        const done = new Promise((resolve, reject) => {
+          channel.once(viewMode === 'docs' ? 'docsRendered' : 'storyRendered', resolve);
+          setTimeout(() => reject(new Error(`${storyId} çizilmedi`)), 25_000);
+        });
+        channel.emit('setCurrentStory', { storyId, viewMode });
+        await done;
+        scrollTo(0, 0);
+      },
+      [story, view, theme] as const,
+    );
+  } else await page.goto(`${base}/iframe.html?id=${story}&viewMode=${view}&globals=theme:${theme};motion:reduce`, { waitUntil: 'load', timeout: 60_000 });
+}
+
+async function settle(page: Page): Promise<void> {
+  await page.addStyleTag({ content: frameless });
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    for (const image of document.images) image.loading = 'eager';
+    // Gizli kalan resmin çözülmesi hiç bitmeyebilir; en çok sekiz saniye beklenir.
+    await Promise.race([Promise.all([...document.images].map((image) => image.decode().catch(() => undefined))), new Promise((done) => setTimeout(done, 8000))]);
+  });
+  // Bekleme işareti ilk saniyede bilerek görünmez; görselde işaretin kendisi durmalı.
+  await page.waitForTimeout((await page.locator('[aria-busy="true"]').count()) ? 1400 : 500);
+}
+
+/** Hata ekranının görseli çekilmez. Belge sayfasıysa başlığı da bu bileşenin adıdır. */
+async function healthy(page: Page, name: string): Promise<void> {
+  if (await page.evaluate(() => document.body.classList.contains('sb-show-errordisplay'))) throw new Error(`${name}: sayfa açılmadı`);
+  const heading = name.includes('--') ? name : await page.locator('#storybook-docs h1').first().textContent();
+  if (heading !== name) throw new Error(`${name} yerine ${heading} açıldı`);
+}
+const docs = new Map(await Promise.all(components.map(async ({ name }) => [name, ((await import(`${root}apps/docs/src/components/${name}/${name}.doc.ts`)) as { default: ComponentDoc }).default] as const)));
+
+/** Yalnızca native olan bileşenin kuralları, native Storybook'un kural hikâyesinden. */
+async function nativeRules(page: Page, name: string, id: string, audience: string, theme: Theme): Promise<void> {
+  for (const { id: rule, audience: own } of docs.get(name)!.rules)
+    for (const [side, ending] of [['do', 'yap'], ['dont', 'yapma']] as const) {
+      // Çizim pencere kadar uzar: önce alçak pencerede kendi boyu ölçülür.
+      await page.setViewportSize({ width: 360, height: 160 });
+      await page.goto(`${books.native}/iframe.html?id=kural--drawing&viewMode=story&globals=theme:${theme};motion:reduce;locale:en;audience:${own ?? audience}&args=component:${name};rule:${rule};side:${side}`);
+      await page.waitForFunction(() => document.querySelector('#storybook-root')?.childElementCount, null, { timeout: 30_000 });
+      await settle(page);
+      await healthy(page, `${name}--${rule}`);
+      await page.setViewportSize({ width: 360, height: await page.evaluate(() => Math.min(480, document.documentElement.scrollHeight)) });
+      await save(page, await page.screenshot({ animations: 'disabled' }), `bilesen/${id}/${named(`${rule}-${ending}`, theme)}`);
+    }
+}
+/** Bileşenin belge sayfası: yap/yapma çiftleri iki sütun genişliğinde, parça çizimi telefon genişliğinde. */
+async function componentPage(page: Page, name: string, id: string, theme: Theme): Promise<void> {
+  const { rules, anatomy } = docs.get(name)!;
+  await page.setViewportSize({ width: 800, height: 900 });
+  await open(page, books.web, `${id}--belge`, 'docs', theme);
+  await page.waitForSelector('.doc-rule__stage', { timeout: 60_000 });
+  await settle(page);
+  await healthy(page, name);
+  if (options.yalniz !== 'parca') {
+    const stages = await page.locator('#kurallar .doc-rule__stage').all();
+    if (stages.length !== rules.length * 2) throw new Error(`${name}: ${rules.length} kural, ${stages.length} çizim`);
+    for (const [index, stage] of stages.entries()) await shoot(page, stage, `bilesen/${id}/${named(`${rules[index >> 1]!.id}-${index % 2 ? 'yapma' : 'yap'}`, theme)}`);
+  }
+  if (options.yalniz !== 'kural') {
+    await page.setViewportSize({ width: 560, height: 900 });
+    await settle(page);
+    await page.locator('.doc-anatomy__stage').scrollIntoViewIfNeeded();
+    // Numaraları sayfanın kendisi yerleştirir. Şehir sahnesi gibi parçalar ekrana gelince iner; numarası çıkana kadar beklenir.
+    const numbers = page.locator('.doc-anatomy__stage .doc-anatomy__number');
+    for (let waited = 0; waited < 40 && (await numbers.count()) < anatomy.parts.length; waited++) await page.waitForTimeout(200);
+    await page.waitForTimeout(1300);
+    if ((await numbers.count()) < anatomy.parts.length) throw new Error(`${name}: ${anatomy.parts.length} parçanın ${await numbers.count()} tanesi çizimde`);
+    await shoot(page, page.locator('.doc-anatomy__stage').first(), `bilesen/${id}/${named('parcalar', theme)}`);
+  }
+}
+/** Canlı örneğin kapağı: çerçeve yüklenene kadar tam onun yerinde durur. */
+async function poster(page: Page, story: string, theme: Theme, native: boolean, [min, max]: readonly [number, number]): Promise<void> {
+  const sizes = native ? ([['-native', 358]] as const) : ([['', 720], ['-dar', 358]] as const);
+  for (const [index, [ending, width]] of sizes.entries()) {
+    await page.setViewportSize({ width, height: min });
+    if (index === 0) await open(page, native ? books.native : books.web, story, 'story', theme);
+    await page.waitForFunction(() => document.querySelector('#storybook-root')?.childElementCount, null, { timeout: 30_000 });
+    await settle(page);
+    await healthy(page, story);
+    const height = await page.evaluate(() => document.documentElement.scrollHeight);
+    if (height > min) {
+      await page.setViewportSize({ width, height: Math.min(max, height) });
+      await page.waitForTimeout(200);
+    }
+    await save(page, await page.screenshot({ animations: 'disabled' }), `kapak/${named(`${story}${ending}`, theme)}`);
+  }
+}
+
+/** Temel sayfalardan alınan gerçek bileşenli çizimler. Boş adın çizimi kitapta kullanılmaz. Ölçek ve palet gibi şemalar SVG'dir, onları scripts/kitap.ts çizer. */
+const foundations: Record<string, { selector: string; names: string[]; width: number; settings?: string }[]> = {
+  ilkeler: [{ selector: '.doc-rule__stage', names: ['cikis-yap', 'cikis-yapma', 'henuz-degil-yap', 'henuz-degil-yapma', 'damga-yap', 'damga-yapma'], width: 800 }],
+  renk: [
+    { selector: '.doc-rule__stage', names: ['tek-buton-yap', 'tek-buton-yapma', 'kelime-yap', 'kelime-yapma', 'sari-yap', 'sari-yapma'], width: 800 },
+    { selector: '.doc-vision__view > :first-child', names: ['gorme-normal', 'gorme-gri', '', 'gorme-doteranopi', ''], width: 390 },
+  ],
+  'koyu-mod': [
+    { selector: '.doc-compare .doc-live', names: ['ekran-acik', 'ekran-koyu'], width: 390 },
+    { selector: '#ic-ice .doc-live', names: ['ic-ice'], width: 390 },
+    { selector: '.doc-rule__stage', names: ['elle-renk-yap', 'elle-renk-yapma'], width: 800 },
+  ],
+  yazi: [
+    { selector: '.doc-rule__stage', names: ['soru-yap', 'soru-yapma', 'uzun-yap', 'uzun-yapma'], width: 800 },
+    { selector: '#buyutme .doc-live', names: ['yuzde-100', 'yuzde-200'], width: 390 },
+  ],
+  bosluk: [
+    { selector: '#kontrol .doc-live', names: ['yukseklikler'], width: 390 },
+    { selector: '#dokunma .doc-live', names: ['dokunma'], width: 390 },
+    { selector: '.doc-rule__stage', names: ['ayni-boy-yap', 'ayni-boy-yapma'], width: 800 },
+  ],
+  hareket: [{ selector: '.doc-rule__stage', names: ['tek-hareket-yap', 'tek-hareket-yapma'], width: 800 }],
+  tofy: [{ selector: '.doc-rule__stage', names: ['oran-yap', 'oran-yapma'], width: 800 }],
+  ikonlar: [{ selector: '.doc-rule__stage', names: ['yazili-yap', 'yazili-yapma'], width: 800 }],
+  cizimler: [{ selector: '.doc-rule__stage', names: ['damga-yap', 'damga-yapma'], width: 800 }],
+  dil: [{ selector: '.doc-rule__stage', names: ['adim-yap', 'adim-yapma', 'buton-yap', 'buton-yapma', 'mesaj-yap', 'mesaj-yapma'], width: 800 }],
+  erisilebilirlik: [{ selector: '.doc-rule__stage', names: ['sonuc-yap', 'sonuc-yapma', 'ad-yap', 'ad-yapma'], width: 800 }],
+};
+
+async function foundation(page: Page, id: string, theme: Theme): Promise<void> {
+  for (const { selector, names, width } of foundations[id]!) {
+    await page.setViewportSize({ width, height: 900 });
+    await open(page, books.web, `temel-${id}--belge`, 'docs', theme);
+    await page.waitForSelector(selector, { timeout: 60_000 });
+    await settle(page);
+    // İki tema üst üste duran karşılaştırmada üstteki kırpılır; ikisi de tam görünsün.
+    await page.addStyleTag({ content: '.doc-compare__top{position:static;clip-path:none}.doc-compare__line,.doc-compare__range{display:none}' });
+    const found = await page.locator(selector).all();
+    if (found.length !== names.length) throw new Error(`temel-${id}: ${selector} ${names.length} yerine ${found.length} tane`);
+    for (const [index, target] of found.entries()) if (names[index]) await shoot(page, target, `temel/${id}/${named(names[index]!, theme)}`);
+  }
+}
+
+/** `file` işin yazdığı ilk dosyadır: `--eksik` ona bakar. */
+type Job = { name: string; file: string; native?: boolean; run: (page: Page) => Promise<void> };
+const wanted = (id: string) => only.length === 0 || only.includes(id);
+const kind = (name: string) => !options.yalniz || options.yalniz === name;
+const jobs: Job[] = [];
+const cover = (story: string, native: boolean, theme: Theme, size: readonly [number, number]) =>
+  jobs.push({ name: `${story} ${native ? 'native ' : ''}${theme}`, file: `kapak/${named(`${story}${native ? '-native' : ''}`, theme)}`, native, run: (page) => poster(page, story, theme, native, size) });
+for (const theme of themes) {
+  for (const { name, id, web, native, audience } of components.filter((component) => wanted(component.id))) {
+    if (web && (kind('kural') || kind('parca'))) jobs.push({ name: `${id} belge ${theme}`, file: `bilesen/${id}/${named('parcalar', theme)}`, run: (page) => componentPage(page, name, id, theme) });
+    if (!web && kind('kural')) jobs.push({ name: `${id} kurallar ${theme}`, file: `bilesen/${id}/${named(`${docs.get(name)!.rules.at(-1)!.id}-yapma`, theme)}`, native: true, run: (page) => nativeRules(page, name, id, audience.includes('child') ? 'child' : 'adult', theme) });
+    if (!kind('kapak')) continue;
+    const story = `${id}--${firstStory(name)}`;
+    if (web) cover(story, false, theme, [120, 640]);
+    // Ekranı kaplayan iki native bileşenin boyu pencereden gelir.
+    if (native) cover(story, true, theme, [name === 'KeyboardAwareForm' || name === 'PullToRefresh' ? 360 : 120, 640]);
+  }
+  if (kind('sahne'))
+    for (const id of Object.keys(foundations).filter((page) => wanted(`temel-${page}`)))
+      jobs.push({ name: `temel-${id} ${theme}`, file: `temel/${id}/${named(foundations[id]!.at(-1)!.names.findLast(Boolean)!, theme)}`, run: (page) => foundation(page, id, theme) });
+  if (kind('kapak'))
+    for (const screen of screens().filter(({ id }) => wanted(id)))
+      for (const { id: story } of screen.stories) for (const native of [false, true]) cover(story, native, theme, [700, 760]);
+}
+if (options.eksik) jobs.splice(0, jobs.length, ...jobs.filter(({ file }) => !existsSync(assets + file) && !existsSync(assets + file.replace('-native', '').replace(/(-koyu)?\.webp$/, '-dar$1.webp'))));
+// Bir sekme web'de, öteki native'de başlar: Storybook'lar arasında gidip gelinmez.
+jobs.sort((a, b) => Number(a.native ?? false) - Number(b.native ?? false));
+
+async function worker(browser: Browser, next: () => Job | undefined): Promise<void> {
+  const fresh = () => browser.newPage({ viewport: { width: 800, height: 900 }, deviceScaleFactor: 2, reducedMotion: 'reduce' });
+  let page = await fresh();
+  for (let job = next(); job; job = next()) {
+    for (let turn = 1; ; turn++) {
+      try {
+        await job.run(page);
+        break;
+      } catch (error) {
+        // Geliştirme sunucusu ilk istekte yavaş kalabilir; temiz bir sekmede bir kez daha denenir.
+        if (turn < 2) {
+          await page.close();
+          page = await fresh();
+          continue;
+        }
+        failed++;
+        console.log(`✗ ${job.name}: ${(error as Error).message.split('\n')[0]}`);
+        break;
+      }
+    }
+    if (jobs.length % 50 === 0 && jobs.length) console.log(`${jobs.length} iş kaldı`);
+  }
+  await page.close();
+}
+
+/**
+ * Aynı kapak iki kez saklanmaz: telefon kapağıyla gözle aynı olan native kapağı ve
+ * telefon kapağının sağına yalnızca boş zemin ekleyen geniş kapak silinir. Site o zaman telefon kapağını gösterir.
+ */
+async function dropTwins(page: Page): Promise<void> {
+  const read = (file: string) => readFileSync(`${assets}kapak/${file}`).toString('base64');
+  const same = async (file: string, twin: string) => {
+    if (!existsSync(`${assets}kapak/${file}`) || !existsSync(`${assets}kapak/${twin}`)) return false;
+    const share = await page.evaluate(async (pictures) => {
+      const [one, two] = await Promise.all(
+        pictures.map(async (data) => {
+          const bitmap = await createImageBitmap(await (await fetch(`data:image/webp;base64,${data}`)).blob());
+          const context = new OffscreenCanvas(bitmap.width, bitmap.height).getContext('2d')!;
+          context.drawImage(bitmap, 0, 0);
+          return context.getImageData(0, 0, bitmap.width, bitmap.height);
+        }),
+      );
+      if (one!.height !== two!.height) return 1;
+      let differs = 0;
+      for (let y = 0; y < one!.height; y++)
+        for (let x = 0; x < one!.width; x++) {
+          // Telefon kapağının dışında kalan yer onun zeminiyle karşılaştırılır.
+          const mine = one!.data[(y * one!.width + x) * 4 + 1]!;
+          const other = two!.data[(x < two!.width ? y * two!.width + x : 0) * 4 + 1]!;
+          if (Math.abs(mine - other) > (x < two!.width ? 48 : 8)) differs++;
+        }
+      return differs / (one!.width * one!.height);
+    }, [read(file), read(twin)]);
+    return share < 0.002;
+  };
+  const dark = (file: string) => file.replace('.webp', '-koyu.webp');
+  for (const twin of readdirSync(`${assets}kapak`).filter((name) => name.endsWith('-dar.webp')))
+    for (const file of [twin.replace('-dar', '-native'), twin.replace('-dar', '')])
+      if ((await same(file, twin)) && (await same(dark(file), dark(twin)))) for (const name of [file, dark(file)]) unlinkSync(`${assets}kapak/${name}`);
+}
+
+const size = (folder: string): number =>
+  existsSync(folder) ? readdirSync(folder, { withFileTypes: true, recursive: true }).reduce((sum, entry) => sum + (entry.name.endsWith('.webp') ? statSync(`${entry.parentPath}/${entry.name}`).size : 0), 0) : 0;
+
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM ?? '/opt/pw-browsers/chromium', args: ['--no-sandbox'] });
+// Bilgisayarda başka işler de çalışır: aynı anda en çok üç sayfa.
+await Promise.all([worker(browser, () => jobs.shift()), worker(browser, () => jobs.shift()), worker(browser, () => jobs.pop())]);
+await dropTwins(await browser.newPage());
+await browser.close();
+served.close();
+const total = size(assets);
+console.log(`${written} görsel yazıldı. Çekilen görsellerin toplamı ${(total / 1e6).toFixed(2)} MB, sınır ${limit / 1e6} MB.`);
+if (failed || total > limit) process.exitCode = 1;

@@ -1,0 +1,297 @@
+---
+description: "Ekranın altındaki tek ana iş; içerik kayarken yerinde kalır."
+icon: compass
+tone: mint
+keywords:
+  - "ActionBar"
+  - "Gezinme"
+  - "Çocuk"
+  - "Yetişkin"
+uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
+---
+
+# ActionBar
+
+| Grup | Platform | Kitle |
+| --- | --- | --- |
+| [Gezinme](grup-gezinme.md) | React ve React Native | Çocuk ve Yetişkin |
+
+## Canlı örnek
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/iframe.html?id=action-bar--default&viewMode=story" %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/native/iframe.html?id=action-bar--default&viewMode=story" %}
+
+{% endtab %}
+
+{% endtabs %}
+
+[Storybook'ta 6 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/action-bar--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+
+## Ne zaman kullanılır
+
+{% columns %}
+{% column width="50%" %}
+
+### Kullanın
+
+- Ekranda bir ana iş varsa: "Check", "Continue", "Save".
+- İçerik uzunsa ve buton hep elin altında kalsın istiyorsan.
+- Bir soru ya da form ekranında.
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+### Başkasını seçin
+
+- Cevabın sonucu gösterilecekse: [FeedbackBar](feedback-bar.md)
+- Uygulamanın bölümleri arasında geçilecekse: [NavigationBar](navigation-bar.md)
+- Birçok küçük iş varsa: [Toolbar](toolbar.md)
+- İş kısa bir bölümün içindeyse: [Button](button.md)
+
+{% endcolumn %}
+{% endcolumns %}
+
+## Yap ve yapma
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/action-bar/one-main-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/action-bar/one-main-yap.webp" alt="Yap: Tek dolu buton, yanındaki sessiz."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Tek dolu buton, yanındaki sessiz.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/action-bar/one-main-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/action-bar/one-main-yapma.webp" alt="Yapma: İki dolu buton yan yana."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** İki dolu buton yan yana.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Çocuk en belirgin butona basar. İkisi de belirginse düşünmeden birini seçer.
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/action-bar/say-the-step-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/action-bar/say-the-step-yap.webp" alt="Yap: Buton olacak işi söylüyor."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Buton olacak işi söylüyor.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/action-bar/say-the-step-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/action-bar/say-the-step-yapma.webp" alt="Yapma: Buton yalnızca onaylıyor."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Buton yalnızca onaylıyor.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Çocuk butona basmadan ne olacağını bilmeli. "OK" bunu söylemez.
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/action-bar/keep-in-place-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/action-bar/keep-in-place-yap.webp" alt="Yap: Ana buton hep sonda."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Ana buton hep sonda.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/action-bar/keep-in-place-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/action-bar/keep-in-place-yapma.webp" alt="Yapma: Ana buton başta, &quot;Skip&quot; sonda."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Ana buton başta, "Skip" sonda.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Parmak yeri ezberler. Yer değişirse çocuk "Check" diye "Skip" butonuna basar.
+
+## Parçaları
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/action-bar/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/action-bar/parcalar.webp" alt="ActionBar bileşeninin numaralı parçaları: 1 Çubuk, 2 İkincil buton, 3 Ana buton"></picture></figure>
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+1. **Çubuk.** Ekranın iki kenarına kadar uzanır.
+2. **İkincil buton.** En çok bir tane. Ana butondan önce gelir.
+3. **Ana buton.** Ekranın tek dolu butonu.
+
+{% endcolumn %}
+{% endcolumns %}
+
+## Davranış
+
+| Durum | Ne olur |
+| --- | --- |
+| **Dar kap** | Ana buton satırda kalan yeri doldurur. İkincil buton sığmazsa üst satıra çıkar. |
+| **Geniş kap** | Butonlar içerik sütununa hizalanır: ikincil buton başta, ana buton sonda. |
+| **Cevaptan sonra** | FeedbackBar aynı yere gelir ve butonu aynı noktada durur. Çocuk elini oynatmadan devam eder. |
+| **Web’de altta kalma** | Kayan kabın son çocuğu olmalı. `sticky={false}` verilirse akışta durur, zemini ve çizgisi kalkar. |
+| **Native’de altta kalma** | SafeAreaScreen ya da KeyboardAwareForm’un `footer` alanına koy. Güvenli payı kendi bırakır, klavye açılınca onun üstüne çıkar. |
+
+## Hareket
+
+| Ne zaman | Ne olur | Token'lar |
+| --- | --- | --- |
+| **Ekran açılınca ve içerik kayınca** | Hareket yoktur; ana iş hep aynı yerdedir. |  |
+
+## Metin
+
+- Ana buton tek eylemdir ve kısadır: "Check".
+- İkincil buton da bir eylemdir: "Skip", "Listen".
+
+| Kime | Yazın | Yazmayın |
+| --- | --- | --- |
+| Çocuk | *Check* | *Submit your answer* |
+| Yetişkin | *Save the lesson* | *OK* |
+
+## Erişilebilirlik
+
+**Ekran okuyucu şöyle okur:**
+
+> Skip, button
+>
+> Check, button
+
+| Tuş | Ne yapar |
+| --- | --- |
+| <kbd>Tab</kbd> | İçerikten sonra önce ikincil, sonra ana butona gelir. |
+
+- Çubuğun kendisi okunmaz, yalnızca butonları okunur.
+- Web’de odak alan öğe çubuğun altında kalmasın diye uzun sayfada `scroll-padding-block-end` ver.
+
+## Kod
+
+Olduğu gibi çalışır. Her derlemede denenir.
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="ActionBarExample.tsx" %}
+```tsx
+import { ActionBar, Button } from '@tofygo/react';
+
+export default function Example() {
+  return (
+    <ActionBar
+      secondary={
+        <Button variant="quiet" size="lg">
+          Skip
+        </Button>
+      }
+    >
+      <Button size="lg">Check</Button>
+    </ActionBar>
+  );
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="ActionBarExample.tsx" %}
+```tsx
+import { ActionBar, Button } from '@tofygo/react-native';
+
+export default function Example() {
+  return (
+    <ActionBar
+      secondary={
+        <Button variant="quiet" size="lg">
+          Skip
+        </Button>
+      }
+    >
+      <Button size="lg">Check</Button>
+    </ActionBar>
+  );
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
+
+## Prop'lar
+
+| Prop | Tip | Varsayılan | Ne yapar |
+| --- | --- | --- | --- |
+| `children` (zorunlu) | `ReactNode` |  | Ana buton. Bir tane. |
+| `secondary` | `ReactNode` |  | Ana butondan önce gelen ikincil ya da sessiz buton. |
+| `sticky` | `boolean` | `true` | İçerik kayarken altta kalır. |
+
+<details>
+
+<summary>Bütün bileşenlerde bulunan prop'lar</summary>
+
+| Prop | Tip | Varsayılan | Ne yapar |
+| --- | --- | --- | --- |
+| `testID` | `string` |  | Testte bileşeni bulmak için ad. Web'de `data-testid` olur. |
+| `className` | `string` |  | Ek sınıf. Bileşenin dışını düzenler: yer, genişlik. İçini değiştirmek için token kullanılır. Yalnızca React. |
+| `id` | `string` |  | Kök öğenin kimliği. Yalnızca React. |
+| `ref` | `Ref<HTMLDivElement>` |  | Kök öğeye ulaşır: odak vermek, ölçmek. Yalnızca React. |
+| `style` | `StyleProp<ViewStyle>` |  | Dış kutunun yeri ve boyu: `flex`, `margin`, `alignSelf`. Renk ve köşe token'dan gelir, burada değiştirilmez. Yalnızca React Native. |
+| `ref` | `Ref<HostInstance>` |  | Kök öğeye ulaşır: odak vermek, ölçmek. Yalnızca React Native. |
+
+</details>
+
+## Token'lar
+
+Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `packages/tokens/tokens/component`.
+
+<details>
+
+<summary>ActionBar okur: 4 bileşen token'ı</summary>
+
+| Token | Değer | Bağlı olduğu |
+| --- | --- | --- |
+| `action-bar.border` | açık `#d7cbf7`, koyu `#5b4386` | `border.divider` |
+| `action-bar.fill` | açık `#ffffff`, koyu `#3a2462` | `surface.raised` |
+| `action-bar.gap` | 16 px | `space.sm` |
+| `action-bar.padding` | 24 px | `space.md` |
+
+</details>
+
+Doğrudan okuduğu anlamsal değerler: `layer.sticky` `line-width.divider` `size.content.default`
+
+## Yakın bileşenler
+
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>Button</strong></td><td>Dokununca bir iş yapar: sonraki soruya geçer, kaydeder, dinletir.</td><td><a href="button.md">button.md</a></td><td></td></tr><tr><td><strong>FeedbackBar</strong></td><td>Cevaptan sonra alttan gelen çubuk: sonucu söyler ve sıradaki işi gösterir.</td><td><a href="feedback-bar.md">feedback-bar.md</a></td><td></td></tr><tr><td><strong>NavigationBar</strong></td><td>Uygulamanın ana sayfaları arasında geçiş yapan, ekranın altında duran menü.</td><td><a href="navigation-bar.md">navigation-bar.md</a></td><td></td></tr><tr><td><strong>Toolbar</strong></td><td>Aynı içerik üstünde çalışan ikonlu işler, yalnızca yetişkin ekranında.</td><td><a href="toolbar.md">toolbar.md</a></td><td></td></tr></tbody></table>

@@ -1,0 +1,385 @@
+---
+description: "Aynı türden kayıtları sütunlarla yan yana gösterir; dar kapta her satır bir kart olur."
+icon: table
+tone: sun
+keywords:
+  - "Table"
+  - "Veri ve içerik"
+  - "Yetişkin"
+uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
+---
+
+# Table
+
+| Grup | Platform | Kitle |
+| --- | --- | --- |
+| [Veri ve içerik](grup-veri-ve-icerik.md) | React ve React Native | Yetişkin |
+
+## Canlı örnek
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/iframe.html?id=table--default&viewMode=story" %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/native/iframe.html?id=table--default&viewMode=story" %}
+
+{% endtab %}
+
+{% endtabs %}
+
+[Storybook'ta 5 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/table--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+
+## Ne zaman kullanılır
+
+{% columns %}
+{% column width="50%" %}
+
+### Kullanın
+
+- Yetişkin birkaç kaydı aynı sütunlara bakarak karşılaştırır: kelime listeleri, haftalar.
+- Satırlar sıralanır ya da birkaçı birlikte seçilir.
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+### Başkasını seçin
+
+- Tek bir kaydın bilgileri gösterilecekse: [DescriptionList](description-list.md)
+- Satırda yalnızca bir ad ve bir ok varsa: [ListItem](list-item.md)
+- Çocukların başarısı sıralanacaksa. Hiçbir ekranda sıralama ve kıyas yoktur
+- Çocuk ekranında. Sütunlu bilgi çocuğa göre değildir: [Card](card.md)
+
+{% endcolumn %}
+{% endcolumns %}
+
+## Yap ve yapma
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/table/numbers-end-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/table/numbers-end-yap.webp" alt="Yap: Sayılar sütunun sonuna yaslı."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Sayılar sütunun sonuna yaslı.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/table/numbers-end-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/table/numbers-end-yapma.webp" alt="Yapma: Sayılar yazı gibi başa yaslı."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Sayılar yazı gibi başa yaslı.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Basamaklar alt alta gelince büyük sayı bakar bakmaz ayrılır.
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/table/no-ranking-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/table/no-ranking-yap.webp" alt="Yap: Tablo konuları gösteriyor."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Tablo konuları gösteriyor.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/table/no-ranking-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/table/no-ranking-yapma.webp" alt="Yapma: Tablo öğrencileri sıraya diziyor."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Tablo öğrencileri sıraya diziyor.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** TofyGo hiçbir ekranda çocukları birbiriyle kıyaslamaz.
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/table/more-than-one-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/table/more-than-one-yap.webp" alt="Yap: Tek kayıt ad ve değer olarak yazılı."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Tek kayıt ad ve değer olarak yazılı.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/table/more-than-one-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/table/more-than-one-yapma.webp" alt="Yapma: Tek satır için başlıklı tablo kurulmuş."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Tek satır için başlıklı tablo kurulmuş.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Karşılaştırılacak ikinci satır yoksa sütun başlığı yalnızca kalabalıktır.
+
+## Parçaları
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/table/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/table/parcalar.webp" alt="Table bileşeninin numaralı parçaları: 1 Ad, 2 Seçilen sayısı, 3 Seçme kutusu, 4 Kart, 5 Sütun adı ve değer"></picture></figure>
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+1. **Ad.** Tablonun neyi gösterdiği.
+2. **Seçilen sayısı.** Seçim varken görünür ve duyurulur.
+3. **Seçme kutusu.** Satırın adıyla okunur.
+4. **Kart.** Dar kapta bir satır. Başlığı `primary` sütunudur.
+5. **Sütun adı ve değer.** Geniş kapta aynı veri sütunlarda durur.
+
+{% endcolumn %}
+{% endcolumns %}
+
+## Davranış
+
+| Durum | Ne olur |
+| --- | --- |
+| **Dar kap** | 600 px altında her satır bir karttır. Sütun adı değerin yanında yazar. |
+| **Sıralama** | Geniş kapta başlığa basılır. Dar kapta sütun listeden, yön yanındaki butondan seçilir. Satırları uygulama sıralar. |
+| **Seçme** | `selected` verilince kutular gelir. Başka sayfada seçilen satırlar korunur. |
+| **Yüklenirken** | Satır yoksa dört yer tutucu durur. Satır varsa yenisi gelene kadar yerinde kalır. |
+| **Boşken** | `empty` görünür. Verilmezse "No rows yet." yazar. |
+| **Uzun metin** | Hücredeki yazı alt satıra iner, kesilmez. Tablo yana kaymaz. |
+
+## Hareket
+
+Bu bileşen kıpırdamaz. Göz, ekrandaki asıl harekete kalır.
+
+## Metin
+
+- Sütun adı bir ya da iki kelimedir.
+- Tablonun adı satırların ne olduğunu söyler.
+- Boş hâl ne yapılacağını söyler.
+
+| Kime | Yazın | Yazmayın |
+| --- | --- | --- |
+| Yetişkin | *Word lists* | *Data table* |
+| Yetişkin | *No word lists yet.* | *No data found.* |
+
+## Erişilebilirlik
+
+**Ekran okuyucu şöyle okur:**
+
+> Word lists, table, 5 rows, 4 columns
+>
+> Sort by Words, button
+>
+> Words, descending order
+>
+> Select Animals, checkbox, checked
+
+| Tuş | Ne yapar |
+| --- | --- |
+| <kbd>Tab</kbd> | Sıralama butonları ve seçme kutuları arasında gezer. |
+| <kbd>Enter ya da Boşluk</kbd> | Sütunu sıralar. Yeniden basınca ters çevirir. |
+| <kbd>Boşluk</kbd> | Satırı seçer ya da bırakır. |
+
+- Geniş kapta gerçek `table`, dar kapta liste ve ad değer çiftleri çizilir. İkisi de kendi rolüyle okunur.
+- Native ekran okuyucusu tablo gezinmesi sunmaz: hücreler sırayla okunur.
+
+## Kod
+
+Olduğu gibi çalışır. Her derlemede denenir.
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="TableExample.tsx" %}
+```tsx
+import { useState } from 'react';
+import { Button, Stack, Table, type TableColumn, type TableSort } from '@tofygo/react';
+
+interface WordList {
+  id: string;
+  name: string;
+  words: number;
+}
+const lists: WordList[] = [
+  { id: 'animals', name: 'Animals', words: 24 },
+  { id: 'city', name: 'In the city', words: 32 },
+  { id: 'food', name: 'Food and drinks', words: 18 },
+];
+const columns: TableColumn<WordList>[] = [
+  { id: 'name', header: 'Word list', cell: (row) => row.name, primary: true, sortable: true },
+  { id: 'words', header: 'Words', cell: (row) => row.words, align: 'end', sortable: true },
+];
+
+export default function Example() {
+  const [sort, setSort] = useState<TableSort>({ column: 'name', direction: 'ascending' });
+  const [selected, setSelected] = useState<string[]>([]);
+  const turn = sort.direction === 'ascending' ? 1 : -1;
+  const rows = lists.toSorted((a, b) => turn * (sort.column === 'words' ? a.words - b.words : a.name.localeCompare(b.name)));
+  return (
+    <Stack gap="md">
+      <Table caption="Word lists" columns={columns} rows={rows} rowId={(row) => row.id} rowLabel={(row) => row.name} sort={sort} onSortChange={setSort} selected={selected} onSelectedChange={setSelected} />
+      <Button disabled={selected.length === 0}>Give to the class</Button>
+    </Stack>
+  );
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="TableExample.tsx" %}
+```tsx
+import { useState } from 'react';
+import { Button, Stack, Table, type TableColumn, type TableSort } from '@tofygo/react-native';
+
+interface WordList {
+  id: string;
+  name: string;
+  words: number;
+}
+const lists: WordList[] = [
+  { id: 'animals', name: 'Animals', words: 24 },
+  { id: 'city', name: 'In the city', words: 32 },
+  { id: 'food', name: 'Food and drinks', words: 18 },
+];
+const columns: TableColumn<WordList>[] = [
+  { id: 'name', header: 'Word list', cell: (row) => row.name, primary: true, sortable: true },
+  { id: 'words', header: 'Words', cell: (row) => row.words, align: 'end', sortable: true },
+];
+
+export default function Example() {
+  const [sort, setSort] = useState<TableSort>({ column: 'name', direction: 'ascending' });
+  const [selected, setSelected] = useState<string[]>([]);
+  const turn = sort.direction === 'ascending' ? 1 : -1;
+  const rows = lists.toSorted((a, b) => turn * (sort.column === 'words' ? a.words - b.words : a.name.localeCompare(b.name)));
+  return (
+    <Stack gap="md">
+      <Table caption="Word lists" columns={columns} rows={rows} rowId={(row) => row.id} rowLabel={(row) => row.name} sort={sort} onSortChange={setSort} selected={selected} onSelectedChange={setSelected} />
+      <Button disabled={selected.length === 0}>Give to the class</Button>
+    </Stack>
+  );
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
+
+## Prop'lar
+
+| Prop | Tip | Varsayılan | Ne yapar |
+| --- | --- | --- | --- |
+| `caption` (zorunlu) | `string` |  | Tablonun adı. Ekranda görünür. |
+| `columns` (zorunlu) | `readonly TableColumn<Row>[]` |  | Sütunlar, soldan sağa. |
+| `rows` (zorunlu) | `readonly Row[]` |  | Satırların verisi. Sıralamayı siz yaparsınız. |
+| `rowId` (zorunlu) | `(row: Row) => string` |  | Satırın değişmeyen kimliğini verir. |
+| `rowLabel` (zorunlu) | `(row: Row) => string` |  | Satırın adı. Seçme kutusu ve kart bununla okunur. |
+| `hideCaption` | `boolean` |  | Yanında aynı başlık varsa adı görünmez yapar. |
+| `sort` | `TableSort \| null` |  | Şimdiki sıralama. Sıralama yoksa `null`. |
+| `onSortChange` | `(sort: TableSort) => void` |  | Başlığa basılınca yeni sıralamayla çalışır. |
+| `selected` | `readonly string[]` |  | Verilirse satırların başına seçme kutusu gelir. |
+| `onSelectedChange` | `(ids: string[]) => void` |  | Seçim değişince satır kimlikleriyle çalışır. |
+| `loading` | `boolean` |  | Veri beklenirken `true`. Yeri baştan ayrılır, sayfa zıplamaz. |
+| `empty` | `ReactNode` |  | Satır yokken görünen parça, çoğunlukla EmptyState. |
+| `size` | `'xs' \| 'sm' \| 'md'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
+
+### TableColumn
+
+| Prop | Tip | Varsayılan | Ne yapar |
+| --- | --- | --- | --- |
+| `header` (zorunlu) | `string` |  | Sütun başlığı. |
+| `cell` (zorunlu) | `(row: Row) => ReactNode` |  | Satırdan hücrenin içeriğini çizer. |
+| `align` | `'start' \| 'end'` |  | Sayı sütunu sona yaslanır. |
+| `primary` | `boolean` |  | Dar kapta kartın başlığı olan sütun. Bir tane. |
+| `sortable` | `boolean` |  | Başlığına basınca sıralansın mı? |
+
+### TableSort
+
+| Prop | Tip | Varsayılan | Ne yapar |
+| --- | --- | --- | --- |
+| `column` (zorunlu) | `string` |  | Sıralanan sütunun kimliği. |
+| `direction` (zorunlu) | `'ascending' \| 'descending'` |  | Artan ya da azalan. |
+
+<details>
+
+<summary>Bütün bileşenlerde bulunan prop'lar</summary>
+
+| Prop | Tip | Varsayılan | Ne yapar |
+| --- | --- | --- | --- |
+| `testID` | `string` |  | Testte bileşeni bulmak için ad. Web'de `data-testid` olur. |
+| `className` | `string` |  | Ek sınıf. Bileşenin dışını düzenler: yer, genişlik. İçini değiştirmek için token kullanılır. Yalnızca React. |
+| `id` | `string` |  | Kök öğenin kimliği. Yalnızca React. |
+| `ref` | `Ref<HTMLDivElement>` |  | Kök öğeye ulaşır: odak vermek, ölçmek. Yalnızca React. |
+| `style` | `StyleProp<ViewStyle>` |  | Dış kutunun yeri ve boyu: `flex`, `margin`, `alignSelf`. Renk ve köşe token'dan gelir, burada değiştirilmez. Yalnızca React Native. |
+| `ref` | `Ref<HostInstance>` |  | Kök öğeye ulaşır: odak vermek, ölçmek. Yalnızca React Native. |
+
+</details>
+
+## Token'lar
+
+Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `packages/tokens/tokens/component`.
+
+<details>
+
+<summary>Table okur: 29 bileşen token'ı</summary>
+
+| Token | Değer | Bağlı olduğu |
+| --- | --- | --- |
+| `table.caption` | Atkinson Hyperlegible Next 700, 18/1.3 | `type.label` |
+| `table.card-gap` | 8 px | `space.xs` |
+| `table.cell-block` | 8 px |  |
+| `table.cell-gap` | 16 px | `space.sm` |
+| `table.divider` | açık `#d7cbf7`, koyu `#5b4386` | `border.divider` |
+| `table.fill` | açık `#ffffff`, koyu `#2f1d52` | `surface.default` |
+| `table.gap` | 16 px | `space.sm` |
+| `table.header` | Atkinson Hyperlegible Next 700, 15/1.4 | `type.helper-strong` |
+| `table.padding` | 16 px | `space.sm` |
+| `table.pressed` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
+| `table.radius` | 24 px | `radius.card` |
+| `table.row.md` | 56 px |  |
+| `table.row.sm` | 48 px |  |
+| `table.row.xs` | 40 px |  |
+| `table.select` | 48 px | `size.touch` |
+| `table.selected` | açık `#efe8fb`, koyu `#4a3175` | `surface.selected` |
+| `table.selected-border` | açık `#8350da`, koyu `#b596e9` | `border.selected` |
+| `table.soft` | açık `#5f5180`, koyu `#d7cbf7` | `text.soft` |
+| `table.sort-gap` | 4 px |  |
+| `table.sort-pad` | 8 px |  |
+| `table.sort-radius` | 12 px | `radius.control.xs` |
+| `table.sorted` | açık `#8350da`, koyu `#b596e9` | `icon.primary` |
+| `table.strong.md` | Atkinson Hyperlegible Next 700, 18/1.2 | `type.control.md` |
+| `table.strong.sm` | Atkinson Hyperlegible Next 700, 16/1.2 | `type.control.sm` |
+| `table.strong.xs` | Atkinson Hyperlegible Next 700, 15/1.2 | `type.control.xs` |
+| `table.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
+| `table.type.md` | Atkinson Hyperlegible Next 400, 18/1.2 | `type.field.md` |
+| `table.type.sm` | Atkinson Hyperlegible Next 400, 16/1.2 | `type.field.sm` |
+| `table.type.xs` | Atkinson Hyperlegible Next 400, 16/1.2 | `type.field.xs` |
+
+</details>
+
+Doğrudan okuduğu anlamsal değerler: `line-width.control` `line-width.selected` `size.control.xs` `type.helper`
+
+## Yakın bileşenler
+
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>DescriptionList</strong></td><td>Bir kaydın bilgilerini ad ve değer çiftleri olarak dizer.</td><td><a href="description-list.md">description-list.md</a></td><td></td></tr><tr><td><strong>ListItem</strong></td><td>Alt alta duran satırlardan biri: adı var, dokununca tek bir iş yapar.</td><td><a href="list-item.md">list-item.md</a></td><td></td></tr><tr><td><strong>Pagination</strong></td><td>Uzun bir listeyi sayfalara böler ve sayfalar arasında gezdirir.</td><td><a href="pagination.md">pagination.md</a></td><td></td></tr><tr><td><strong>EmptyState</strong></td><td>Henüz içerik yokken ne olacağını ve ilk adımı gösteren boş ekran.</td><td><a href="empty-state.md">empty-state.md</a></td><td></td></tr><tr><td><strong>Checkbox</strong></td><td>Tek bir evet ya da hayır sorar: kutu işaretliyse evet, boşsa hayır.</td><td><a href="checkbox.md">checkbox.md</a></td><td></td></tr></tbody></table>

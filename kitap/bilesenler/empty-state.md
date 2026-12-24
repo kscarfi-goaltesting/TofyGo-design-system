@@ -1,0 +1,286 @@
+---
+description: "Henüz içerik yokken ne olacağını ve ilk adımı gösteren boş ekran."
+icon: table
+tone: sun
+keywords:
+  - "EmptyState"
+  - "Veri ve içerik"
+  - "Çocuk"
+  - "Yetişkin"
+uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
+---
+
+# EmptyState
+
+| Grup | Platform | Kitle |
+| --- | --- | --- |
+| [Veri ve içerik](grup-veri-ve-icerik.md) | React ve React Native | Çocuk ve Yetişkin |
+
+## Canlı örnek
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/iframe.html?id=empty-state--default&viewMode=story" %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/native/iframe.html?id=empty-state--default&viewMode=story" %}
+
+{% endtab %}
+
+{% endtabs %}
+
+[Storybook'ta 3 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/empty-state--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+
+## Ne zaman kullanılır
+
+{% columns %}
+{% column width="50%" %}
+
+### Kullanın
+
+- Pasaportta ilk damga, listede ilk kayıt beklenirken.
+- Arama ya da süzgeç hiçbir şey bulmadığında.
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+### Başkasını seçin
+
+- İçerik yoldaysa: [Skeleton](skeleton.md)
+- Bağlantı yoksa: [OfflineState](offline-state.md)
+- Günün işi bittiyse: [DayDone](day-done.md)
+
+{% endcolumn %}
+{% endcolumns %}
+
+## Yap ve yapma
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/empty-state/beginning-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/empty-state/beginning-yap.webp" alt="Yap: Ne geleceğini söylüyor."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Ne geleceğini söylüyor.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/empty-state/beginning-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/empty-state/beginning-yapma.webp" alt="Yapma: &quot;No data&quot; yazıyor."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** "No data" yazıyor.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Boşluk bir hata değil, başlangıçtır. Çocuk bir şeyi bozduğunu sanmaz.
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/empty-state/one-step-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/empty-state/one-step-yap.webp" alt="Yap: Tek buton var."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Tek buton var.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/empty-state/one-step-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/empty-state/one-step-yapma.webp" alt="Yapma: Üç yol birden sunuluyor."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Üç yol birden sunuluyor.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** İlk kez gelen birinin seçecek bilgisi yoktur. Tek kapı açılır.
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/empty-state/calm-adult-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/empty-state/calm-adult-yap.webp" alt="Yap: Yetişkin ekranında ikon var."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Yetişkin ekranında ikon var.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/empty-state/calm-adult-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/empty-state/calm-adult-yapma.webp" alt="Yapma: Yetişkin raporunda Tofy var."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Yetişkin raporunda Tofy var.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Tofy çocuğun arkadaşıdır. Ebeveyn raporunda bilgiyi örter.
+
+## Parçaları
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/empty-state/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/empty-state/parcalar.webp" alt="EmptyState bileşeninin numaralı parçaları: 1 Boş damga yeri, 2 Cümle, 3 İlk adım"></picture></figure>
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+1. **Boş damga yeri.** Kesik çizgi "burası dolacak" der. Çocuk ekranında hafifçe eğiktir.
+2. **Cümle.** En çok sekiz kelime. İkinci cümle isteğe bağlı.
+3. **İlk adım.** Bir buton. Çocuğu içeriğin başladığı yere götürür.
+
+{% endcolumn %}
+{% endcolumns %}
+
+## Davranış
+
+| Durum | Ne olur |
+| --- | --- |
+| **Boylar** | `md` kartın içindir. `lg` bütün ekran boşken kullanılır. |
+| **Çizim** | İkon verilmezse pati izi durur. `tofy` verilirse çocuk ekranında ikonun yerine Tofy gelir. |
+| **Butonsuz** | İçerik kendiliğinden gelecekse buton konmaz, ne zaman geleceği yazılır. |
+
+## Hareket
+
+| Ne zaman | Ne olur | Token'lar |
+| --- | --- | --- |
+| **Tofy ile açılınca** | Tofy bir kez bakar ve durur. İkonlu hâli kıpırdamaz. | `motion.fade` |
+
+## Metin
+
+- Bir cümle ve bir sonraki adım. Özür dilenmez.
+- "No data", "Nothing found", "Empty" yazılmaz.
+
+| Kime | Yazın | Yazmayın |
+| --- | --- | --- |
+| Çocuk | *No stamps yet. Where first?* | *You have no stamps* |
+| Yetişkin | *The first report comes on Monday* | *No data available* |
+
+## Erişilebilirlik
+
+**Ekran okuyucu şöyle okur:**
+
+> No stamps yet. Where first?, region
+>
+> Pick a city, button
+
+- Çizim süstür, okunmaz.
+
+## Kod
+
+Olduğu gibi çalışır. Her derlemede denenir.
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="EmptyStateExample.tsx" %}
+```tsx
+import { PassportIcon } from '@tofygo/icons';
+import { Button, EmptyState, Surface } from '@tofygo/react';
+
+export default function Example({ onPickCity }: { onPickCity?: () => void }) {
+  return (
+    <Surface tone="paper" paw="bottom-right" rounded>
+      <EmptyState size="lg" icon={PassportIcon} title="No stamps yet. Where first?" action={<Button onPress={onPickCity}>Pick a city</Button>} />
+    </Surface>
+  );
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="EmptyStateExample.tsx" %}
+```tsx
+import { PassportIcon } from '@tofygo/icons';
+import { Button, EmptyState, Surface } from '@tofygo/react-native';
+
+export default function Example({ onPickCity }: { onPickCity?: () => void }) {
+  return (
+    <Surface tone="paper" paw="bottom-right" rounded>
+      <EmptyState size="lg" icon={PassportIcon} title="No stamps yet. Where first?" action={<Button onPress={onPickCity}>Pick a city</Button>} />
+    </Surface>
+  );
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
+
+## Prop'lar
+
+| Prop | Tip | Varsayılan | Ne yapar |
+| --- | --- | --- | --- |
+| `title` (zorunlu) | `string` |  | Bir cümle: "No stamps yet. Where first?" |
+| `description` | `string` |  | Başlığın yetmediği yerde ikinci bir cümle. |
+| `action` | `ReactNode` |  | Bir sonraki adım. Bir buton. |
+| `icon` | `IconData` | `PawIcon` | Boş damga yerinin içindeki ikon. Verilmezse pati izi. |
+| `tofy` | `'correct' \| 'hello' \| 'breathe' \| 'listen' \| 'speak' \| 'point' \| 'think' \| 'found' \| 'stamp' \| 'jump' \| 'walk' \| 'rest' \| 'peek-in' \| 'not-yet' \| 'high-five' \| 'pass-by'` |  | Yalnızca çocuk ekranında: ikonun yerine Tofy. |
+| `size` | `'md' \| 'lg'` | `'md'` | `lg` bütün ekran boşken. |
+
+<details>
+
+<summary>Bütün bileşenlerde bulunan prop'lar</summary>
+
+| Prop | Tip | Varsayılan | Ne yapar |
+| --- | --- | --- | --- |
+| `testID` | `string` |  | Testte bileşeni bulmak için ad. Web'de `data-testid` olur. |
+| `className` | `string` |  | Ek sınıf. Bileşenin dışını düzenler: yer, genişlik. İçini değiştirmek için token kullanılır. Yalnızca React. |
+| `id` | `string` |  | Kök öğenin kimliği. Yalnızca React. |
+| `ref` | `Ref<HTMLElement>` |  | Kök öğeye ulaşır: odak vermek, ölçmek. Yalnızca React. |
+| `style` | `StyleProp<ViewStyle>` |  | Dış kutunun yeri ve boyu: `flex`, `margin`, `alignSelf`. Renk ve köşe token'dan gelir, burada değiştirilmez. Yalnızca React Native. |
+| `ref` | `Ref<HostInstance>` |  | Kök öğeye ulaşır: odak vermek, ölçmek. Yalnızca React Native. |
+
+</details>
+
+## Token'lar
+
+Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `packages/tokens/tokens/component`.
+
+<details>
+
+<summary>EmptyState okur: 9 bileşen token'ı</summary>
+
+| Token | Değer | Bağlı olduğu |
+| --- | --- | --- |
+| `empty-state.border` | açık `#8066b4`, koyu `#9c86cc` | `border.empty-stamp` |
+| `empty-state.gap` | 24 px | `space.md` |
+| `empty-state.padding.lg` | 48 px | `space.xl` |
+| `empty-state.padding.md` | 24 px | `space.md` |
+| `empty-state.place.lg` | 96 px |  |
+| `empty-state.place.md` | 72 px |  |
+| `empty-state.radius.lg` | 40 px |  |
+| `empty-state.radius.md` | 28 px |  |
+| `empty-state.text-gap` | 8 px | `space.xs` |
+
+</details>
+
+Doğrudan okuduğu anlamsal değerler: `line-width.control` `size.content.narrow` `tilt.mark`
+
+## Yakın bileşenler
+
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>OfflineState</strong></td><td>Bağlantı olmadığını kimseyi suçlamadan söyler ve yeniden denetir.</td><td><a href="offline-state.md">offline-state.md</a></td><td></td></tr><tr><td><strong>Skeleton</strong></td><td>İçerik gelene kadar yerini tutan, kıpırdamayan açık lila biçim.</td><td><a href="skeleton.md">skeleton.md</a></td><td></td></tr><tr><td><strong>TofyStage</strong></td><td>Tofy’nin sahnesi: on altı hareketinden birini doğru yerde ve bir kez oynatır.</td><td><a href="tofy-stage.md">tofy-stage.md</a></td><td></td></tr><tr><td><strong>PassportPage</strong></td><td>Pasaportun bir sayfası: basılan damgalar ve sıradaki şehirlerin yerleri.</td><td><a href="passport-page.md">passport-page.md</a></td><td></td></tr></tbody></table>

@@ -1,0 +1,328 @@
+---
+description: "Bir kelimenin her oyunda aynı duran kartı: çizim üstte ve büyük, kelime altında."
+icon: gamepad
+tone: mint
+keywords:
+  - "WordCard"
+  - "Oyun"
+  - "Çocuk"
+uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
+---
+
+# WordCard
+
+| Grup | Platform | Kitle |
+| --- | --- | --- |
+| [Oyun](grup-oyun.md) | React ve React Native | Çocuk |
+
+## Canlı örnek
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/iframe.html?id=word-card--default&viewMode=story" %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/native/iframe.html?id=word-card--default&viewMode=story" %}
+
+{% endtab %}
+
+{% endtabs %}
+
+[Storybook'ta 12 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/word-card--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+
+## Ne zaman kullanılır
+
+{% columns %}
+{% column width="50%" %}
+
+### Kullanın
+
+- Yeni bir kelime tanıtılırken.
+- Çocuk çizimler arasından bir kelime seçecekse.
+- Ders sonunda öğrenilen kelimeler gösterilirken.
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+### Başkasını seçin
+
+- Kart dönüp arkasında anlamını gösterecekse: [FlashCard](flash-card.md)
+- Bir sorunun şıklarıysa: [AnswerGroup](answer-group.md)
+- Oyunda kapalı duracaksa: [MemoryTile](memory-tile.md)
+
+{% endcolumn %}
+{% endcolumns %}
+
+## Yap ve yapma
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/word-card/same-art-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/word-card/same-art-yap.webp" alt="Yap: Kelime her yerde aynı çizimle duruyor."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Kelime her yerde aynı çizimle duruyor.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/word-card/same-art-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/word-card/same-art-yapma.webp" alt="Yapma: Aynı kelimenin iki ayrı görseli var."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Aynı kelimenin iki ayrı görseli var.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Çocuk kelimeyi çizimiyle hatırlar. Çizim değişince tanıdığı kelimeyi yeni bir kelime sanır.
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/word-card/one-word-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/word-card/one-word-yap.webp" alt="Yap: Kartta tek kelime var."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Kartta tek kelime var.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/word-card/one-word-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/word-card/one-word-yapma.webp" alt="Yapma: Kartta kelimeyle birlikte açıklaması da yazıyor."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Kartta kelimeyle birlikte açıklaması da yazıyor.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Göz önce çizime, sonra kelimeye gider. Araya cümle girince hangisinin öğretildiği karışır.
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/word-card/word-below-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/word-card/word-below-yap.webp" alt="Yap: Kelime çizimin altında yazıyor."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Kelime çizimin altında yazıyor.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/word-card/word-below-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/word-card/word-below-yapma.webp" alt="Yapma: Yazı kutusuz duruyor, çizim ayrı bir yerde."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Yazı kutusuz duruyor, çizim ayrı bir yerde.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Çizim ve kelime tek kart olunca birlikte okunur ve birlikte dokunulur.
+
+## Parçaları
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/word-card/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/word-card/parcalar.webp" alt="WordCard bileşeninin numaralı parçaları: 1 Kart, 2 Çizim, 3 Kelime, 4 Dinle butonu"></picture></figure>
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+1. **Kart.** Sade beyaz zemin. Kenarı yalnızca dokunulan kartta vardır.
+2. **Çizim.** TofyGo’nun kelime çizimi ya da uygulamanın görseli.
+3. **Kelime.** Atkinson ile yazılır. Çizimin üstüne binmez.
+4. **Dinle butonu.** `audio` verilince çıkar. Kartı seçmez, yalnızca kelimeyi çalar.
+
+{% endcolumn %}
+{% endcolumns %}
+
+## Davranış
+
+| Durum | Ne olur |
+| --- | --- |
+| **Dar kap** | Kart kabını doldurur, çizim onunla küçülür. Geniş kapta `md` 240, `lg` 400 px’te durur. |
+| **Uzun kelime** | Kelime alt satıra iner, kesilmez. |
+| **Çizim yoksa** | Kelime kartın ortasında durur. |
+| **Sonuç** | Seçili, doğru ve "henüz değil" kartın üstüne basılan işaretle görünür. Kartın boyu değişmez. |
+| **Ses gelmezse** | Butonun altında "No sound right now. Try again." yazar. Çocuk yeniden dokunur. |
+
+## Hareket
+
+| Ne zaman | Ne olur | Token'lar |
+| --- | --- | --- |
+| **Basınca** | Kart 2 px iner ve bir ton koyulaşır, bırakınca döner. | `motion.press-in` `motion.press-out` |
+| **Kelime çalarken** | Çizim hafifçe kalkar, ses bitince yerine basar. | `motion.lift` `motion.press-in` |
+| **Durum değişince** | Zemin rengi gelir, işaret eğik basılıp düz oturur. | `motion.state` `motion.check` |
+
+## Metin
+
+- Kelime küçük harfle yazılır; özel adlar büyük harfle başlar.
+- Başına "a" ya da "the" konmaz.
+- Sonunda nokta yoktur.
+
+| Kime | Yazın | Yazmayın |
+| --- | --- | --- |
+| Çocuk | *umbrella* | *An umbrella.* |
+| Çocuk | *ice cream* | *ICE CREAM* |
+
+## Erişilebilirlik
+
+**Ekran okuyucu şöyle okur:**
+
+> umbrella, button
+>
+> umbrella, Picked, button
+>
+> Listen: umbrella, button
+
+| Tuş | Ne yapar |
+| --- | --- |
+| <kbd>Tab</kbd> | Dokunulan karta, sonra dinle butonuna gelir. |
+| <kbd>Enter ya da Boşluk</kbd> | Kartı seçer ya da kelimeyi çalar. |
+
+- Çizim ayrıca okunmaz: kelime zaten altında yazar.
+- Durum renkten başka işaret ve kelimeyle de söylenir.
+- Native’de çalıcıyı uygulama verir: `TofyProvider` içindeki `createAudio`.
+
+## Kod
+
+Olduğu gibi çalışır. Her derlemede denenir.
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="WordCardExample.tsx" %}
+```tsx
+import { useState } from 'react';
+import { Button, Grid, Heading, Stack, WordCard, type WordName } from '@tofygo/react';
+
+const words: readonly WordName[] = ['key', 'bread', 'camera', 'boots'];
+
+export default function Example() {
+  const [picked, setPicked] = useState<string | null>(null);
+
+  return (
+    <Stack gap="md">
+      <Heading level={2}>Pack for the trip</Heading>
+      <Grid itemWidth="xs" maxColumns={2} gap="sm">
+        {words.map((word) => (
+          <WordCard key={word} text={word} word={word} status={picked === word ? 'selected' : 'idle'} onPress={() => setPicked(word)} />
+        ))}
+      </Grid>
+      <Button disabled={picked === null}>Continue</Button>
+    </Stack>
+  );
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="WordCardExample.tsx" %}
+```tsx
+import { useState } from 'react';
+import { Button, Grid, Heading, Stack, WordCard, type WordName } from '@tofygo/react-native';
+
+const words: readonly WordName[] = ['key', 'bread', 'camera', 'boots'];
+
+export default function Example() {
+  const [picked, setPicked] = useState<string | null>(null);
+
+  return (
+    <Stack gap="md">
+      <Heading level={2}>Pack for the trip</Heading>
+      <Grid itemWidth="xs" maxColumns={2} gap="sm">
+        {words.map((word) => (
+          <WordCard key={word} text={word} word={word} status={picked === word ? 'selected' : 'idle'} onPress={() => setPicked(word)} />
+        ))}
+      </Grid>
+      <Button disabled={picked === null}>Continue</Button>
+    </Stack>
+  );
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
+
+## Prop'lar
+
+| Prop | Tip | Varsayılan | Ne yapar |
+| --- | --- | --- | --- |
+| `text` (zorunlu) | `string` |  | İngilizce kelime. |
+| `word` | `'apple' \| 'backpack' \| 'ball' \| 'bench' \| 'bicycle' \| 'boots' \| 'bottle' \| 'bread' \| 'bus' \| 'camera' \| 'cheese' \| 'clock' \| 'flower' \| 'hat' \| 'ice-cream' \| 'key' \| 'lamp' \| 'letter' \| 'map' \| 'orange' \| 'suitcase' \| 'tea' \| 'ticket' \| 'umbrella'` |  | TofyGo'nun kelime çizimi. |
+| `source` | `ImageSource` |  | Uygulamanın görseli. |
+| `onPress` | `() => void` |  | Verilirse kartın tamamı dokunulur. |
+| `status` | `'idle' \| 'selected' \| 'correct' \| 'not-yet'` | `'idle'` | Kartın durumu: seçili, doğru ya da henüz değil. |
+| `audio` | `AudioSource` |  | Kelimenin sesi. Verilirse kartta dinle butonu çıkar. |
+| `size` | `'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
+
+<details>
+
+<summary>Bütün bileşenlerde bulunan prop'lar</summary>
+
+| Prop | Tip | Varsayılan | Ne yapar |
+| --- | --- | --- | --- |
+| `testID` | `string` |  | Testte bileşeni bulmak için ad. Web'de `data-testid` olur. |
+| `className` | `string` |  | Ek sınıf. Bileşenin dışını düzenler: yer, genişlik. İçini değiştirmek için token kullanılır. Yalnızca React. |
+| `id` | `string` |  | Kök öğenin kimliği. Yalnızca React. |
+| `ref` | `Ref<HTMLElement>` |  | Kök öğeye ulaşır: odak vermek, ölçmek. Yalnızca React. |
+| `style` | `StyleProp<ViewStyle>` |  | Dış kutunun yeri ve boyu: `flex`, `margin`, `alignSelf`. Renk ve köşe token'dan gelir, burada değiştirilmez. Yalnızca React Native. |
+| `ref` | `Ref<HostInstance>` |  | Kök öğeye ulaşır: odak vermek, ölçmek. Yalnızca React Native. |
+
+</details>
+
+## Token'lar
+
+Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `packages/tokens/tokens/component`.
+
+<details>
+
+<summary>WordCard okur: 15 bileşen token'ı</summary>
+
+| Token | Değer | Bağlı olduğu |
+| --- | --- | --- |
+| `word-card.gap` | 16 px | `space.sm` |
+| `word-card.max-width.lg` | 400 px |  |
+| `word-card.max-width.md` | 240 px |  |
+| `word-card.padding.lg` | 32 px | `space.lg` |
+| `word-card.padding.md` | 20 px |  |
+| `word-card.radius` | 24 px | `radius.card` |
+| `word-face.border.correct` | açık `#2f6b3b`, koyu `#57b269` | `border.correct` |
+| `word-face.border.default` | açık `#8066b4`, koyu `#9c86cc` | `border.control` |
+| `word-face.border.not-yet` | açık `#765e04`, koyu `#ffd966` | `border.not-yet` |
+| `word-face.border.selected` | açık `#8350da`, koyu `#b596e9` | `border.selected` |
+| `word-face.fill.correct` | açık `#c8f0d0`, koyu `#3a2462` | `fill.correct.subtle` |
+| `word-face.fill.default` | açık `#ffffff`, koyu `#2f1d52` | `surface.default` |
+| `word-face.fill.not-yet` | açık `#ffecb3`, koyu `#3a2462` | `fill.not-yet.subtle` |
+| `word-face.fill.pressed` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
+| `word-face.fill.selected` | açık `#efe8fb`, koyu `#4a3175` | `surface.selected` |
+
+</details>
+
+Doğrudan okuduğu anlamsal değerler: `line-width.control` `line-width.selected`
+
+## Yakın bileşenler
+
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>FlashCard</strong></td><td>Dokununca dönen büyük kelime kartı: önünde çizim ve kelime, arkasında anlamı ya da örnek cümlesi.</td><td><a href="flash-card.md">flash-card.md</a></td><td></td></tr><tr><td><strong>MemoryTile</strong></td><td>Hafıza oyununun taşı: kapalı durur, dokununca döner, eşini bulunca yeşil kalır.</td><td><a href="memory-tile.md">memory-tile.md</a></td><td></td></tr><tr><td><strong>MatchPair</strong></td><td>Eşleme oyunu: çocuk soldaki çizime, sonra sağdaki kelimeye dokunur.</td><td><a href="match-pair.md">match-pair.md</a></td><td></td></tr><tr><td><strong>AnswerGroup</strong></td><td>Bir sorunun şıklarını, denemelerini ve sırasını yönetir: yeniden dinle, ipucu, cevap.</td><td><a href="answer-group.md">answer-group.md</a></td><td></td></tr></tbody></table>

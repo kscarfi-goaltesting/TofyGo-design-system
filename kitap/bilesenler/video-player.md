@@ -1,0 +1,330 @@
+---
+description: "Kısa bir anlatım videosunu altyazısıyla oynatır."
+icon: table
+tone: sun
+keywords:
+  - "VideoPlayer"
+  - "Veri ve içerik"
+  - "Çocuk"
+  - "Yetişkin"
+uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
+---
+
+# VideoPlayer
+
+| Grup | Platform | Kitle |
+| --- | --- | --- |
+| [Veri ve içerik](grup-veri-ve-icerik.md) | React ve React Native | Çocuk ve Yetişkin |
+
+## Canlı örnek
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/iframe.html?id=video-player--default&viewMode=story" %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/native/iframe.html?id=video-player--default&viewMode=story" %}
+
+{% endtab %}
+
+{% endtabs %}
+
+[Storybook'ta 4 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/video-player--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+
+## Ne zaman kullanılır
+
+{% columns %}
+{% column width="50%" %}
+
+### Kullanın
+
+- Bir şeyin nasıl olduğu hareketle daha iyi anlaşılıyorsa.
+- Ebeveyne ya da öğretmene kısa bir tanıtım gösterilecekse.
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+### Başkasını seçin
+
+- Yalnızca ses varsa: [AudioPlayer](audio-player.md)
+- Tek kare yetiyorsa: [LearningImage](learning-image.md)
+- Tofy bir şeye tepki verecekse: [TofyStage](tofy-stage.md)
+- Ekran boş kalmasın diye, süs olarak
+
+{% endcolumn %}
+{% endcolumns %}
+
+## Yap ve yapma
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/video-player/poster-says-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/video-player/poster-says-yap.webp" alt="Yap: Kapak videonun konusunu gösterir."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Kapak videonun konusunu gösterir.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/video-player/poster-says-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/video-player/poster-says-yapma.webp" alt="Yapma: Kapaksız, yalnızca süslü bir zemin."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Kapaksız, yalnızca süslü bir zemin.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Okumayı yeni öğrenen çocuk videoyu görselinden seçer.
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/video-player/one-video-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/video-player/one-video-yap.webp" alt="Yap: Ekranda tek video."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Ekranda tek video.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/video-player/one-video-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/video-player/one-video-yapma.webp" alt="Yapma: Yan yana iki video."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Yan yana iki video.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** İki sarı buton çocuğa iki ayrı ilk adım gösterir.
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/video-player/title-names-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/video-player/title-names-yap.webp" alt="Yap: Başlık neyi izleyeceğini söyler."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Başlık neyi izleyeceğini söyler.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/video-player/title-names-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/video-player/title-names-yapma.webp" alt="Yapma: Başlık yalnızca bir sıra numarası."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Başlık yalnızca bir sıra numarası.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Numara, izlemeye değer olup olmadığını anlatmaz.
+
+## Parçaları
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/video-player/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/video-player/parcalar.webp" alt="VideoPlayer bileşeninin numaralı parçaları: 1 Görüntü, 2 Oynat, 3 Şerit"></picture></figure>
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+1. **Görüntü.** Oran 16:9. Oynarken hiçbir kenarı kesilmez.
+2. **Oynat.** Koyu zeminde tek sarı alan. Video yalnızca buna basınca başlar.
+3. **Şerit.** Önce başlık, video başlayınca altyazı. Görüntüyü hiç örtmez.
+
+{% endcolumn %}
+{% endcolumns %}
+
+## Davranış
+
+| Durum | Ne olur |
+| --- | --- |
+| **Başlangıç** | Hiçbir zaman kendiliğinden başlamaz ve önceden indirilmez. |
+| **Kontroller** | Durunca hep görünür. Oynarken üç saniye dokunulmazsa çekilir; dokununca ya da fare oynayınca döner. |
+| **Altyazı** | En az bir dil zorunludur ve açık gelir. Buton sırayla dilleri, en sonda kapalıyı seçer. |
+| **Altyazı dosyası** | WebVTT biçimindedir ve sayfayla aynı adresten gelir. Yer ve renk bilgisi kullanılmaz. |
+| **Video gelmezse** | Şeritte ne olduğu yazar. Oynat butonu yeniden dener. |
+| **`full`** | Kabını doldurur. Kabın yüksekliğini sen verirsin. |
+| **Tam ekran** | Web'de çerçevenin tamamı büyür, altyazı bizim kalır. iPhone'daki Safari buna izin vermez; orada buton görünmez. |
+| **Native** | Videoyu uygulama oynatır: `TofyProvider`’a `createVideo` verilir. Tam ekran butonu yalnızca uygulama `fullScreen` verirse görünür. |
+
+## Hareket
+
+| Ne zaman | Ne olur | Token'lar |
+| --- | --- | --- |
+| **Kontroller gelip giderken** | Yalnızca belirir ya da silinir, yer değiştirmez. | `motion.fade` |
+| **Oynat ve durdur** | Yeni ikon küçükten gelip yerine oturur. | `motion.check` `motion.fade` |
+
+## Metin
+
+- Altyazı satırı en çok 32 karakterdir ve söylenenin aynısıdır.
+- Önemli sesler köşeli ayraçla yazılır: "[a dog barks]".
+- Başlık en çok 8 kelimedir.
+
+| Kime | Yazın | Yazmayın |
+| --- | --- | --- |
+| Çocuk | *How do ants carry food?* | *Video 3* |
+| Yetişkin | *How Tofy teaches a new word, 1 minute* | *You must watch this first* |
+
+## Erişilebilirlik
+
+**Ekran okuyucu şöyle okur:**
+
+> A morning in Istanbul, group
+>
+> Play, button
+>
+> Position, slider, 0:04 of 0:12
+>
+> Captions: English, button
+>
+> Turn the sound off, button
+
+| Tuş | Ne yapar |
+| --- | --- |
+| <kbd>Tab</kbd> | Kontrolleri gezer. Çekilmiş kontroller odak gelince görünür. |
+| <kbd>Enter ya da Boşluk</kbd> | Üstünde durulan butona basar. |
+| <kbd>Ok tuşları</kbd> | Çubuktayken 5 saniye geri ya da ileri gider. |
+| <kbd>Esc</kbd> | Tam ekrandan çıkar. |
+
+- Altyazı duyurulmaz, okuyucu videonun sesiyle yarışmaz.
+- Native'de VoiceOver ya da TalkBack açıksa kontroller hiç çekilmez.
+- Görüntüde olup da söylenmeyen önemli bir şey varsa onu ekrandaki metinde de anlat.
+
+## Kod
+
+Olduğu gibi çalışır. Her derlemede denenir.
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="VideoPlayerExample.tsx" %}
+```tsx
+import { useState } from 'react';
+import { Button, Stack, VideoPlayer } from '@tofygo/react';
+
+const captions = [
+  { source: '/videos/ants.en.vtt', lang: 'en', label: 'English' },
+  { source: '/videos/ants.tr.vtt', lang: 'tr', label: 'Türkçe' },
+] as const;
+
+export default function Example({ onNext }: { onNext?: () => void }) {
+  const [watched, setWatched] = useState(false);
+  return (
+    <Stack gap="md" align="stretch">
+      <VideoPlayer title="How do ants carry food?" source="/videos/ants.mp4" poster="/videos/ants.webp" captions={captions} onEnd={() => setWatched(true)} />
+      <Button onPress={onNext} variant={watched ? 'primary' : 'secondary'}>
+        {watched ? 'Continue' : 'Skip the video'}
+      </Button>
+    </Stack>
+  );
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="VideoPlayerExample.tsx" %}
+```tsx
+import { useState } from 'react';
+import { Button, Stack, VideoPlayer } from '@tofygo/react-native';
+
+const captions = [
+  { source: '/videos/ants.en.vtt', lang: 'en', label: 'English' },
+  { source: '/videos/ants.tr.vtt', lang: 'tr', label: 'Türkçe' },
+] as const;
+
+export default function Example({ onNext }: { onNext?: () => void }) {
+  const [watched, setWatched] = useState(false);
+  return (
+    <Stack gap="md" align="stretch">
+      <VideoPlayer title="How do ants carry food?" source="/videos/ants.mp4" poster="/videos/ants.webp" captions={captions} onEnd={() => setWatched(true)} />
+      <Button onPress={onNext} variant={watched ? 'primary' : 'secondary'}>
+        {watched ? 'Continue' : 'Skip the video'}
+      </Button>
+    </Stack>
+  );
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
+
+## Prop'lar
+
+| Prop | Tip | Varsayılan | Ne yapar |
+| --- | --- | --- | --- |
+| `title` (zorunlu) | `string` |  | Videonun adı. |
+| `source` (zorunlu) | `string` |  | Videonun adresi. |
+| `captions` (zorunlu) | `readonly { source: string; lang: ContentLanguage; label: string }[]` |  | Altyazı dosyaları (WebVTT). En az biri zorunludur. |
+| `poster` | `ImageSource` |  | Başlamadan önce görünen kare. |
+| `onEnd` | `() => void` |  | Video sonuna gelince çalışır. |
+| `size` | `'md' \| 'full'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
+
+<details>
+
+<summary>Bütün bileşenlerde bulunan prop'lar</summary>
+
+| Prop | Tip | Varsayılan | Ne yapar |
+| --- | --- | --- | --- |
+| `testID` | `string` |  | Testte bileşeni bulmak için ad. Web'de `data-testid` olur. |
+| `className` | `string` |  | Ek sınıf. Bileşenin dışını düzenler: yer, genişlik. İçini değiştirmek için token kullanılır. Yalnızca React. |
+| `id` | `string` |  | Kök öğenin kimliği. Yalnızca React. |
+| `ref` | `Ref<HTMLDivElement>` |  | Kök öğeye ulaşır: odak vermek, ölçmek. Yalnızca React. |
+| `style` | `StyleProp<ViewStyle>` |  | Dış kutunun yeri ve boyu: `flex`, `margin`, `alignSelf`. Renk ve köşe token'dan gelir, burada değiştirilmez. Yalnızca React Native. |
+| `ref` | `Ref<HostInstance>` |  | Kök öğeye ulaşır: odak vermek, ölçmek. Yalnızca React Native. |
+
+</details>
+
+## Token'lar
+
+Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `packages/tokens/tokens/component`.
+
+<details>
+
+<summary>VideoPlayer okur: 12 bileşen token'ı</summary>
+
+| Token | Değer | Bağlı olduğu |
+| --- | --- | --- |
+| `surface.radius` | 24 px | `radius.card` |
+| `video-player.bar.fill` | `#241640` | `surface.media` |
+| `video-player.bar.padding` | 16 px |  |
+| `video-player.bar.radius` | 20 px | `radius.control.lg` |
+| `video-player.gap` | 8 px |  |
+| `video-player.max-width` | 640 px |  |
+| `video-player.media` | `#241640` | `surface.media` |
+| `video-player.min-height` | 192 px |  |
+| `video-player.ring` | 4 px |  |
+| `video-player.scrim` | açık `#241640a3`, koyu `#241640cc` | `scrim` |
+| `video-player.words.padding` | 16 px |  |
+| `video-player.words.type` | Atkinson Hyperlegible Next 700, 18/1.5 | `type.body-strong` |
+
+</details>
+
+Doğrudan okuduğu anlamsal değerler: `line-width.control` `motion.fade` `radius.full` `space.sm`
+
+## Yakın bileşenler
+
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>AudioPlayer</strong></td><td>Hikâye gibi uzun bir sesi çalar ve yazılı hâlini gösterir.</td><td><a href="audio-player.md">audio-player.md</a></td><td></td></tr><tr><td><strong>LearningImage</strong></td><td>Sorunun ya da metnin büyük görseli ve altındaki tek cümle.</td><td><a href="learning-image.md">learning-image.md</a></td><td></td></tr><tr><td><strong>Image</strong></td><td>Yerini baştan ayıran, gelmezse yerine ne olduğunu yazan görsel.</td><td><a href="image.md">image.md</a></td><td></td></tr><tr><td><strong>TofyStage</strong></td><td>Tofy’nin sahnesi: on altı hareketinden birini doğru yerde ve bir kez oynatır.</td><td><a href="tofy-stage.md">tofy-stage.md</a></td><td></td></tr></tbody></table>

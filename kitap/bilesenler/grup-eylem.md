@@ -1,0 +1,55 @@
+---
+description: "Dokununca bir iş yapan parçalar. Ekranda tek ana iş vardır."
+icon: hand-pointer
+tone: street-light
+uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
+---
+
+# Eylem
+
+Bu grupta 7 bileşen var. Birini seçin, örneğini ve kurallarını görün.
+
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>Button</strong></td><td>Dokununca bir iş yapar: sonraki soruya geçer, kaydeder, dinletir.</td><td><a href="button.md">button.md</a></td><td><a href="../.gitbook/assets/kapak/button--primary-dar.webp">kapak/button--primary-dar.webp</a></td></tr><tr><td><strong>IconButton</strong></td><td>Yalnızca ikonu görünen buton; adı ekran okuyucuya söylenir.</td><td><a href="icon-button.md">icon-button.md</a></td><td><a href="../.gitbook/assets/kapak/icon-button--default-dar.webp">kapak/icon-button--default-dar.webp</a></td></tr><tr><td><strong>Link</strong></td><td>Başka bir sayfaya ya da belgeye götürür.</td><td><a href="link.md">link.md</a></td><td><a href="../.gitbook/assets/kapak/link--in-sentence-dar.webp">kapak/link--in-sentence-dar.webp</a></td></tr><tr><td><strong>Chip</strong></td><td>Bir iki kelimelik, tam yuvarlak seçenek: süzgeç, konu seçimi ya da kaldırılabilen etiket.</td><td><a href="chip.md">chip.md</a></td><td><a href="../.gitbook/assets/kapak/chip--default-dar.webp">kapak/chip--default-dar.webp</a></td></tr><tr><td><strong>Toolbar</strong></td><td>Aynı içerik üstünde çalışan ikonlu işler, yalnızca yetişkin ekranında.</td><td><a href="toolbar.md">toolbar.md</a></td><td><a href="../.gitbook/assets/kapak/toolbar--default-dar.webp">kapak/toolbar--default-dar.webp</a></td></tr><tr><td><strong>SwipeActions</strong></td><td>iOS ve Android’de satırı kaydırınca çıkan ve satırdaki menüde de duran en fazla iki iş.</td><td><a href="swipe-actions.md">swipe-actions.md</a></td><td><a href="../.gitbook/assets/kapak/swipe-actions--default-native.webp">kapak/swipe-actions--default-native.webp</a></td></tr><tr><td><strong>PullToRefresh</strong></td><td>iOS ve Android’de listeyi aşağı çekerek ya da butona basarak yenileme.</td><td><a href="pull-to-refresh.md">pull-to-refresh.md</a></td><td><a href="../.gitbook/assets/kapak/pull-to-refresh--default-native.webp">kapak/pull-to-refresh--default-native.webp</a></td></tr></tbody></table>
+
+## Hangisini seçmeli
+
+Aklınızdaki bileşen soldaysa ve durum buna uyuyorsa sağdakini alın.
+
+| Şunun yerine | Durum buysa | Bunu alın |
+| --- | --- | --- |
+| [Button](button.md) | Yalnızca başka bir sayfaya götürüyorsa | [Link](link.md) |
+| [Button](button.md) | Yazıya yer yoksa ve ikon tek başına anlaşılıyorsa | [IconButton](icon-button.md) |
+| [Button](button.md) | Sorunun cevabıysa | [AnswerOption](answer-option.md) |
+| [Button](button.md) | Birkaç seçenekten biri seçiliyorsa | [SegmentedControl](segmented-control.md) |
+| [IconButton](icon-button.md) | İkonun anlamı tek başına belli değilse | [Button](button.md) |
+| [IconButton](icon-button.md) | Ekranın ana işiyse | [Button](button.md) |
+| [IconButton](icon-button.md) | Bir ses çalacaksa | [AudioButton](audio-button.md) |
+| [IconButton](icon-button.md) | Birden çok işi açacaksa | [DropdownMenu](dropdown-menu.md) |
+| [Link](link.md) | Bir iş yapıyorsa: kaydetmek, göndermek, başlatmak | [Button](button.md) |
+| [Link](link.md) | Satırın tamamı bir sayfaya gidiyorsa | [ListItem](list-item.md) |
+| [Link](link.md) | Uygulamanın ana sayfaları arasında geçiliyorsa | [NavigationBar](navigation-bar.md) |
+| [Chip](chip.md) | Yalnızca bir seçenek seçilecekse ve seçenek beşten azsa | [SegmentedControl](segmented-control.md) |
+| [Chip](chip.md) | Yalnızca durum söylenecekse | [Badge](badge.md) |
+| [Chip](chip.md) | Ekranın ana işi başlatılacaksa | [Button](button.md) |
+| [Chip](chip.md) | Bir sorunun cevabıysa | [AnswerGroup](answer-group.md) |
+| [Toolbar](toolbar.md) | Ekranda tek ana iş varsa | [ActionBar](action-bar.md) |
+| [Toolbar](toolbar.md) | İşler seyrek kullanılıyorsa | [DropdownMenu](dropdown-menu.md) |
+| [Toolbar](toolbar.md) | Seçeneklerden biri seçilecekse | [SegmentedControl](segmented-control.md) |
+| [Toolbar](toolbar.md) | Bölümler arasında geçilecekse | [Tabs](tabs.md) |
+| [SwipeActions](swipe-actions.md) | İkiden çok iş varsa | [DropdownMenu](dropdown-menu.md) |
+| [SwipeActions](swipe-actions.md) | Silmeden önce onay gerekiyorsa menüden açılır | [Dialog](dialog.md) |
+| [SwipeActions](swipe-actions.md) | Çocuk ekranında. Gizli hareket orada kullanılmaz | [Button](button.md) |
+| [PullToRefresh](pull-to-refresh.md) | Sayfa ilk kez yükleniyorsa | [Skeleton](skeleton.md) |
+| [PullToRefresh](pull-to-refresh.md) | Yükleme başarısız olduysa | [Alert](alert.md) |
+
+## Kim için, nerede
+
+| Bileşen | Platform | Kitle | Boylar |
+| --- | --- | --- | --- |
+| [Button](button.md) | React ve React Native | Çocuk ve Yetişkin | `xs` `sm` `md` `lg` `xl` |
+| [IconButton](icon-button.md) | React ve React Native | Çocuk ve Yetişkin | `xs` `sm` `md` `lg` `xl` |
+| [Link](link.md) | React ve React Native | Çocuk ve Yetişkin |  |
+| [Chip](chip.md) | React ve React Native | Çocuk ve Yetişkin | `sm` `md` |
+| [Toolbar](toolbar.md) | React ve React Native | Yetişkin | `xs` `sm` `md` |
+| [SwipeActions](swipe-actions.md) | Yalnızca React Native | Yetişkin |  |
+| [PullToRefresh](pull-to-refresh.md) | Yalnızca React Native | Yetişkin |  |

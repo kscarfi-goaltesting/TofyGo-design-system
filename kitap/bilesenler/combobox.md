@@ -1,0 +1,404 @@
+---
+description: "Uzun bir listede yazarak seçim, yalnızca yetişkin ekranında."
+icon: pen-to-square
+tone: lilac
+keywords:
+  - "Combobox"
+  - "Form"
+  - "Yetişkin"
+uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
+---
+
+# Combobox
+
+| Grup | Platform | Kitle |
+| --- | --- | --- |
+| [Form](grup-form.md) | React ve React Native | Yetişkin |
+
+## Canlı örnek
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/iframe.html?id=combobox--default&viewMode=story" %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/native/iframe.html?id=combobox--default&viewMode=story" %}
+
+{% endtab %}
+
+{% endtabs %}
+
+[Storybook'ta 10 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/combobox--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+
+## Ne zaman kullanılır
+
+{% columns %}
+{% column width="50%" %}
+
+### Kullanın
+
+- Liste yirmi satırdan uzunsa: il, okul, öğrenci.
+- Kişi aradığının adını biliyorsa.
+- Seçenekler yazdıkça sunucudan geliyorsa.
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+### Başkasını seçin
+
+- Liste kısaysa: [Select](select.md)
+- Listede olmayan bir şey de yazılabilecekse: [TextField](text-field.md)
+- Birkaç şey birden seçilecekse: [TagInput](tag-input.md)
+- Sayfadaki bir liste süzülecekse: [SearchField](search-field.md)
+
+{% endcolumn %}
+{% endcolumns %}
+
+## Yap ve yapma
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/combobox/long-list-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/combobox/long-list-yap.webp" alt="Yap: İki sınıf için Select."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** İki sınıf için Select.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/combobox/long-list-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/combobox/long-list-yapma.webp" alt="Yapma: İki sınıf için yazılan alan."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** İki sınıf için yazılan alan.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Yazı alanı telefonda klavyeyi açar. Kısa listede dokunmak daha kolaydır.
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/combobox/next-step-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/combobox/next-step-yap.webp" alt="Yap: Boş sonuç ne deneneceğini söylüyor."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Boş sonuç ne deneneceğini söylüyor.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/combobox/next-step-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/combobox/next-step-yapma.webp" alt="Yapma: Boş sonuç yalnızca sayıyı söylüyor."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Boş sonuç yalnızca sayıyı söylüyor.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Kişi adı yanlış mı yazdı, okul mu yok bilemez. Bir sonraki adım onu aramaya döndürür.
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/combobox/only-listed-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/combobox/only-listed-yap.webp" alt="Yap: Serbest ad TextField ile alınıyor."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Serbest ad TextField ile alınıyor.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/combobox/only-listed-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/combobox/only-listed-yapma.webp" alt="Yapma: Serbest ad listeden isteniyor."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Serbest ad listeden isteniyor.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Listede olmayan yazı alandan çıkınca silinir. Kişi yazdığının kaybolduğunu sanır.
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/combobox/say-what-to-type-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/combobox/say-what-to-type-yap.webp" alt="Yap: Yer tutucu ne yazılacağını söylüyor."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Yer tutucu ne yazılacağını söylüyor.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/combobox/say-what-to-type-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/combobox/say-what-to-type-yapma.webp" alt="Yapma: Yer tutucu alanın nasıl çalıştığını anlatıyor."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Yer tutucu alanın nasıl çalıştığını anlatıyor.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Uzun cümle dar alanda kesilir. Kişiye gereken tek bilgi aradığı şeyin adıdır.
+
+## Parçaları
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/combobox/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/combobox/parcalar.webp" alt="Combobox bileşeninin numaralı parçaları: 1 Etiket, 2 Alan, 3 Temizle, 4 Aç"></picture></figure>
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+1. **Etiket.** Neyin seçildiği. Hep görünür.
+2. **Alan.** Yazdıkça liste süzülür. Seçince adı burada durur.
+3. **Temizle.** Yalnızca doluyken görünür. İmleç alanda kalır.
+4. **Aç.** Yazmadan bütün listeyi gösterir.
+
+{% endcolumn %}
+{% endcolumns %}
+
+## Davranış
+
+| Durum | Ne olur |
+| --- | --- |
+| **Türkçe harfler** | "istanbul", "İstanbul" ve "ISTANBUL" aynı satırı bulur. "isik" yazan "Işık" sonucunu alır. |
+| **Sıra** | Önce yazılanla başlayanlar gelir, sonra içinde geçenler. |
+| **Sunucudan gelen liste** | `onSearch` verilirse liste süzülmez, gelen seçenekler olduğu gibi görünür. Beklerken `loading` ver; eski sonuçlar durur. |
+| **Yarım yazı** | Alandan çıkınca silinir ve son seçilen ad geri gelir. Yazıyı tamamen silmek seçimi de siler. |
+| **Dar pencere** | Web’de liste alanın yanında kalır, yazılan yazı görünür. Native’de alttan bir panel gelir, arama panelin içindedir. |
+
+## Hareket
+
+| Ne zaman | Ne olur | Token'lar |
+| --- | --- | --- |
+| **Liste açılınca** | Alanın altından iner, ok yukarı döner. | `motion.open` `motion.fade` |
+| **Bekleme bir saniyeyi geçince** | Okun yerine dolan bir pati gelir. | `motion.fade` |
+| **Seçince** | Tik satıra basılır, liste geri çekilir. | `motion.check` `motion.close` |
+
+## Metin
+
+- Etiket bir addır: "School".
+- Yer tutucu ne yazılacağını söyler: "Type a school name".
+- Boş sonuç önce durumu, sonra adımı söyler.
+
+| Kime | Yazın | Yazmayın |
+| --- | --- | --- |
+| Yetişkin | *No match. Try the first word of the name.* | *No results found* |
+| Yetişkin | *Type a school name* | *Search or select…* |
+
+## Erişilebilirlik
+
+**Ekran okuyucu şöyle okur:**
+
+> City, combo box, type a city
+>
+> 5 results
+>
+> İstanbul, 1 of 5
+>
+> No match. Try fewer letters.
+
+| Tuş | Ne yapar |
+| --- | --- |
+| <kbd>Yazmak</kbd> | Listeyi açar ve süzer. |
+| <kbd>Aşağı ve yukarı ok</kbd> | Satırlarda gezer. Liste kapalıysa hepsini açar. |
+| <kbd>Enter</kbd> | İşaretli satırı seçer. Hiçbir satır işaretli değilse seçim değişmez. |
+| <kbd>Esc</kbd> | Listeyi kapatır, seçili ad geri gelir. |
+
+- Yazarken imleç alandan ayrılmaz; gezilen satır yine okunur.
+- Liste açıkken dışarı dokunmak yalnızca listeyi kapatır, alttaki butona basmaz.
+
+## Kod
+
+Olduğu gibi çalışır. Her derlemede denenir.
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="ComboboxExample.tsx" %}
+```tsx
+import { useEffect, useState } from 'react';
+import { Combobox } from '@tofygo/react';
+
+const schools = [
+  { value: 'hill', label: 'Hill School', description: 'Ankara' },
+  { value: 'river', label: 'River School', description: 'Istanbul' },
+  { value: 'garden', label: 'Garden School', description: 'Izmir' },
+];
+
+/** Örnek: kendi sunucuna yapacağın istek burada durur. */
+const ask = (text: string) => new Promise<typeof schools>((answer) => setTimeout(() => answer(schools.filter(({ label }) => label.toLowerCase().includes(text.toLowerCase()))), 600));
+
+export default function Example() {
+  const [school, setSchool] = useState<string | null>(null);
+  const [text, setText] = useState('');
+  const [found, setFound] = useState({ text: '', options: schools });
+
+  useEffect(() => {
+    let current = true;
+    // Her harfte değil, yazmaya ara verince sorulur.
+    const wait = setTimeout(async () => {
+      const options = await ask(text);
+      if (current) setFound({ text, options });
+    }, 250);
+    return () => {
+      current = false;
+      clearTimeout(wait);
+    };
+  }, [text]);
+
+  return (
+    <Combobox
+      label="School"
+      placeholder="Type a school name"
+      options={found.options}
+      value={school}
+      onChange={setSchool}
+      onSearch={setText}
+      loading={found.text !== text}
+      emptyMessage="No match. Try the first word of the name."
+    />
+  );
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="ComboboxExample.tsx" %}
+```tsx
+import { useEffect, useState } from 'react';
+import { Combobox } from '@tofygo/react-native';
+
+const schools = [
+  { value: 'hill', label: 'Hill School', description: 'Ankara' },
+  { value: 'river', label: 'River School', description: 'Istanbul' },
+  { value: 'garden', label: 'Garden School', description: 'Izmir' },
+];
+
+/** Örnek: kendi sunucuna yapacağın istek burada durur. */
+const ask = (text: string) => new Promise<typeof schools>((answer) => setTimeout(() => answer(schools.filter(({ label }) => label.toLowerCase().includes(text.toLowerCase()))), 600));
+
+export default function Example() {
+  const [school, setSchool] = useState<string | null>(null);
+  const [text, setText] = useState('');
+  const [found, setFound] = useState({ text: '', options: schools });
+
+  useEffect(() => {
+    let current = true;
+    // Her harfte değil, yazmaya ara verince sorulur.
+    const wait = setTimeout(async () => {
+      const options = await ask(text);
+      if (current) setFound({ text, options });
+    }, 250);
+    return () => {
+      current = false;
+      clearTimeout(wait);
+    };
+  }, [text]);
+
+  return (
+    <Combobox
+      label="School"
+      placeholder="Type a school name"
+      options={found.options}
+      value={school}
+      onChange={setSchool}
+      onSearch={setText}
+      loading={found.text !== text}
+      emptyMessage="No match. Try the first word of the name."
+    />
+  );
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
+
+## Prop'lar
+
+| Prop | Tip | Varsayılan | Ne yapar |
+| --- | --- | --- | --- |
+| `options` (zorunlu) | `readonly ChoiceOption[]` |  | Seçenekler. `value` değişmez kimliktir, `label` ekranda görünür. |
+| `label` (zorunlu) | `string` |  | Alanın adı. Hep görünür; kaybolan yer tutucu etiketin yerine geçmez. |
+| `value` | `string \| null` |  | Seçili seçeneğin değeri. Seçim yoksa `null`. |
+| `defaultValue` | `string \| null` | `null` | İlk seçili değer. |
+| `onChange` | `(value: string \| null) => void` |  | Seçim değişince değeriyle, silinince `null` ile çalışır. |
+| `onSearch` | `(text: string) => void` |  | Yazdıkça. Liste sunucudan geliyorsa istek burada yapılır. |
+| `loading` | `boolean` | `false` | Seçenekler beklenirken `true`. |
+| `emptyMessage` | `string` |  | Sonuç yokken bir sonraki adım. |
+| `placeholder` | `string` |  | Boş alandaki örnek. Etiketin yerine geçmez. |
+| `size` | `'xs' \| 'sm' \| 'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
+| `hideLabel` | `boolean` |  | Etiketi görünmez yapar, ekran okuyucuya bırakır. Yalnızca anlamı çevresinden belli olan alanda. |
+| `description` | `string` |  | Etiketin altındaki kısa açıklama. Yazmaya başlamadan önce okunur. |
+| `message` | `string` |  | Alanın altındaki cümle. `status` ile birlikte sonucu ve ne yapılacağını söyler. |
+| `status` | `'default' \| 'correct' \| 'not-yet'` |  | Alanın sonucu. Kenar rengiyle birlikte ikon da değişir. |
+| `optional` | `boolean` |  | Boş bırakılabiliyorsa etiketin yanına "optional" yazar. Zorunlu alan yıldızla işaretlenmez. |
+| `disabled` | `boolean` |  | Şu an kullanılamıyor. Yazısı okunur kalır. |
+| `readOnly` | `boolean` |  | Değer okunur ve kopyalanır, değiştirilmez. |
+| `name` | `string` |  | Form gönderilince değerin adı. Yalnızca React. |
+| `form` | `string` |  | Bağlı olduğu formun kimliği, form dışındaysa. Yalnızca React. |
+| `required` | `boolean` |  | Tarayıcının zorunlu alan denetimi. Yalnızca React. |
+
+### ChoiceOption
+
+Seçenekli alanlarda bir seçenek.
+
+| Prop | Tip | Varsayılan | Ne yapar |
+| --- | --- | --- | --- |
+| `value` (zorunlu) | `string` |  | Seçilince `onChange` ile gelen değer. |
+| `label` (zorunlu) | `string` |  | Ekranda görünen ad. |
+| `description` | `string` |  | Adın altındaki kısa açıklama. |
+| `icon` | `IconData` |  | Adın yanındaki ikon. |
+| `lang` | `string` |  | Etiket ekranın dilinden başka dildeyse o dil: "tr", "de". Ekran okuyucu onu o dilde söyler. |
+| `disabled` | `boolean` |  | Şimdilik seçilemez. |
+
+<details>
+
+<summary>Bütün bileşenlerde bulunan prop'lar</summary>
+
+| Prop | Tip | Varsayılan | Ne yapar |
+| --- | --- | --- | --- |
+| `testID` | `string` |  | Testte bileşeni bulmak için ad. Web'de `data-testid` olur. |
+| `className` | `string` |  | Ek sınıf. Bileşenin dışını düzenler: yer, genişlik. İçini değiştirmek için token kullanılır. Yalnızca React. |
+| `id` | `string` |  | Kök öğenin kimliği. Yalnızca React. |
+| `ref` | `Ref<HTMLInputElement>` |  | Kök öğeye ulaşır: odak vermek, ölçmek. Yalnızca React. |
+| `style` | `StyleProp<ViewStyle>` |  | Dış kutunun yeri ve boyu: `flex`, `margin`, `alignSelf`. Renk ve köşe token'dan gelir, burada değiştirilmez. Yalnızca React Native. |
+| `ref` | `Ref<HostInstance>` |  | Kök öğeye ulaşır: odak vermek, ölçmek. Yalnızca React Native. |
+
+</details>
+
+## Token'lar
+
+Kendi token'ı yoktur. Anlamsal değerleri doğrudan okur.
+
+Doğrudan okuduğu anlamsal değerler: `motion.open` `size.icon.sm`
+
+## Yakın bileşenler
+
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>Select</strong></td><td>Bir listeden tek seçim; liste ancak dokununca açılır, ekranda az yer kaplar.</td><td><a href="select.md">select.md</a></td><td></td></tr><tr><td><strong>SearchField</strong></td><td>Bir listede ad ya da kelime aratır; yazdıkça sonuç gelir.</td><td><a href="search-field.md">search-field.md</a></td><td></td></tr><tr><td><strong>TagInput</strong></td><td>Yazarak eklenen kısa etiketler, yalnızca yetişkin ekranında.</td><td><a href="tag-input.md">tag-input.md</a></td><td></td></tr><tr><td><strong>TextField</strong></td><td>Kısa bir yazının girildiği alan: etiketi, yardımı ve sonucu hep birlikte durur.</td><td><a href="text-field.md">text-field.md</a></td><td></td></tr></tbody></table>

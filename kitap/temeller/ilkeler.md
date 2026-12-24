@@ -1,0 +1,135 @@
+---
+description: "Karar veremediğinizde buraya bakın."
+icon: compass
+tone: street-light
+---
+
+# İlkeler
+
+## Altı ilke
+
+{% columns %}
+{% column width="50%" %}
+
+### 1. Her şey pati izinden gelir
+
+Dört parmak dört beceridir: okuma, dinleme, konuşma, yazma. Biçim, hareket ve cümle bu izden çıkar.
+
+### 2. Kazanım geri alınmaz
+
+Can, kalp, geri sayım, seri kaybı ve sıralama yok. Basılan damga pasaportta kalır.
+
+### 3. Ekranda tek iş var
+
+Tek ana buton, en altta. Çocuk ne yapacağını iki saniyede görür.
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+### 4. Yanlış, yolun bir parçası
+
+Önce yeniden dinlenir, sonra ipucu gelir, en son cevap gösterilir. Kırmızı yoktur.
+
+### 5. Renk tek başına konuşmaz
+
+Yanında her zaman biçim, ikon ve kelime bulunur.
+
+### 6. Hareket bir şey anlatır
+
+Ağır kalkar, hızlı basar, iz bırakır. Anlatmıyorsa kıpırdamaz.
+
+{% endcolumn %}
+{% endcolumns %}
+
+<figure><img src="../.gitbook/assets/sema/ilkeler/pati.svg" alt="Pati izi. Dört parmak: reading, listening, speaking, writing"></figure>
+
+## Kurallar çatışırsa
+
+Yukarıdaki, alttakini her zaman yener.
+
+<figure><img src="../.gitbook/assets/sema/ilkeler/siralama.svg" alt="Sıra: güvenlik ve erişilebilirlik, marka, aynı davranış, performans, görsel gösteriş"></figure>
+
+## İlkeler ekranda
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/temel/ilkeler/cikis-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/ilkeler/cikis-yap.webp" alt="Yap: Tek ana iş, sakin bir çıkış."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Tek ana iş, sakin bir çıkış.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/temel/ilkeler/cikis-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/ilkeler/cikis-yapma.webp" alt="Yapma: Çıkarken suçlayan soru."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Çıkarken suçlayan soru.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Çocuk istediği an çıkabilir. Döndüğünde kaldığı yer onu bekler.
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/temel/ilkeler/henuz-degil-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/ilkeler/henuz-degil-yap.webp" alt="Yap: Henüz değil: ne yapacağını söylüyor, ses yeniden çalıyor."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Henüz değil: ne yapacağını söylüyor, ses yeniden çalıyor.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/temel/ilkeler/henuz-degil-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/ilkeler/henuz-degil-yapma.webp" alt="Yapma: Yanlış deyip cevabı hemen açıyor."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Yanlış deyip cevabı hemen açıyor.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Çocuk cevabı kendisi bulunca öğrenir. Hemen gösterilen cevap yalnızca geçilir.
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/temel/ilkeler/damga-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/ilkeler/damga-yap.webp" alt="Yap: Damga pasaportta kalıyor."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Damga pasaportta kalıyor.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/temel/ilkeler/damga-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/ilkeler/damga-yapma.webp" alt="Yapma: Kilit ve eksik işareti."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Kilit ve eksik işareti.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Henüz gidilmeyen şehir bir eksik değildir. Yalnızca sıradaki yoldur.
+
+## Üç kitle, tek sistem
+
+| Kitle | Ne ister | Ekran nasıl davranır |
+| --- | --- | --- |
+| Çocuk, 8 yaş ve üstü | Oynamak ve anlamak | Büyük buton, tek iş, Tofy ve damga |
+| Ebeveyn | Nasıl gittiğini görmek | Sakin, kısa, sayı yerine beceri |
+| Öğretmen | Sıradaki adımı bilmek | Tablo, filtre, dışa aktarma |
+
+Aynı bileşen iki kitlede de çalışır. Boyunu ve hareketini en yakın sağlayıcıdan öğrenir.

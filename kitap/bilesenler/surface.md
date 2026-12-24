@@ -1,0 +1,293 @@
+---
+description: "Markanın tek renkli büyük yüzeyi ve köşesinden taşan dev pati izi."
+icon: align-left
+tone: paper
+keywords:
+  - "Surface"
+  - "Yazı ve düzen"
+  - "Çocuk"
+  - "Yetişkin"
+uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
+---
+
+# Surface
+
+| Grup | Platform | Kitle |
+| --- | --- | --- |
+| [Yazı ve düzen](grup-yazi-ve-duzen.md) | React ve React Native | Çocuk ve Yetişkin |
+
+## Canlı örnek
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/iframe.html?id=surface--passport&viewMode=story" %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/native/iframe.html?id=surface--passport&viewMode=story" %}
+
+{% endtab %}
+
+{% endtabs %}
+
+[Storybook'ta 4 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/surface--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+
+## Ne zaman kullanılır
+
+{% columns %}
+{% column width="50%" %}
+
+### Kullanın
+
+- Karşılama, kutlama ve gün sonu gibi bir anı tam ekran anlatmak için.
+- Uzun bir ekranda en önemli tek parçayı öne çıkarmak için.
+- Bir şehrin ya da oyunun kendi rengini vermek için.
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+### Başkasını seçin
+
+- İlgili bilgiler bir kutuda toplanacaksa: [Card](card.md)
+- Bir uyarı verilecekse: [Alert](alert.md)
+- Görev ya da şehir bittiyse: [Celebration](celebration.md)
+
+{% endcolumn %}
+{% endcolumns %}
+
+## Yap ve yapma
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/surface/one-yellow-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/surface/one-yellow-yap.webp" alt="Yap: Ekranda tek sarı alan."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Ekranda tek sarı alan.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/surface/one-yellow-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/surface/one-yellow-yapma.webp" alt="Yapma: İki sarı alan üst üste."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** İki sarı alan üst üste.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Street Light gece yanan tek lambadır. İkincisi birincisini söndürür.
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/surface/one-print-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/surface/one-print-yap.webp" alt="Yap: Yüzeyde tek iz, köşeden taşıyor."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Yüzeyde tek iz, köşeden taşıyor.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/surface/one-print-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/surface/one-print-yapma.webp" alt="Yapma: İçteki yüzeyde ikinci bir iz var."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** İçteki yüzeyde ikinci bir iz var.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Tek büyük iz bir imzadır. Çoğalınca desene döner ve yazıyla yarışır.
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/surface/let-theme-follow-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/surface/let-theme-follow-yap.webp" alt="Yap: Koyu yüzeyde butonlar kendiliğinden uyuyor."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Koyu yüzeyde butonlar kendiliğinden uyuyor.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/surface/let-theme-follow-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/surface/let-theme-follow-yapma.webp" alt="Yapma: Yazı ve buton yüzeyin dışında, açık zeminde bırakılmış."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Yazı ve buton yüzeyin dışında, açık zeminde bırakılmış.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Yüzey içindekilere kendi modunu verir. Dışarıda kalan parça hangi renkte duracağını bilemez.
+
+## Parçaları
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/surface/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/surface/parcalar.webp" alt="Surface bileşeninin numaralı parçaları: 1 Yüzey, 2 Dev iz, 3 İçerik"></picture></figure>
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+1. **Yüzey.** Tek renk. Geçişli renk ve gölge yoktur.
+2. **Dev iz.** Bir köşeden taşar. Yüzeyde bir tanedir, yazının altına gelmez.
+3. **İçerik.** Koyu yüzeyde kendiliğinden koyu moda geçer.
+
+{% endcolumn %}
+{% endcolumns %}
+
+## Davranış
+
+| Durum | Ne olur |
+| --- | --- |
+| **Dar kap** | İz kısa kenara göre ölçülür. Dar telefonda da en az iki parmağı görünür. |
+| **Koyu ve açık yüzey** | `passport` ve `night` içindeki her bileşen koyu moda, `street-light` içindeki açık moda geçer. |
+| **İç içe** | En yakın yüzey kazanır. Koyu yüzeyin içindeki açık yüzey yine açıktır. |
+| **Tam ekran** | `fill` bulunduğu alanı doldurur. Tam ekranda köşe yuvarlanmaz, kart gibi durunca `rounded` verilir. |
+
+## Hareket
+
+Bu bileşen kıpırdamaz. Göz, ekrandaki asıl harekete kalır.
+
+## Metin
+
+- Kısa bir başlık, tek cümle ve tek buton yeter.
+- Yüzey ne kadar büyükse söz o kadar azdır.
+
+| Kime | Yazın | Yazmayın |
+| --- | --- | --- |
+| Çocuk | *That’s all for today!* | *You finished everything, now you should come back tomorrow!* |
+| Yetişkin | *Rapor hazır* | *Haftalık rapor oluşturma işlemi tamamlanmıştır* |
+
+## Erişilebilirlik
+
+**Ekran okuyucu şöyle okur:**
+
+> Yalnızca içindekiler okunur
+
+- Dev iz süstür, okuyucu atlar.
+- On tonun her birinde yazı en az 4,5:1 okunur. Bunu token derlemesi ölçer.
+
+## Kod
+
+Olduğu gibi çalışır. Her derlemede denenir.
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="SurfaceExample.tsx" %}
+```tsx
+import { Button, Heading, Stack, Surface, Text } from '@tofygo/react';
+
+export default function Example() {
+  return (
+    <Surface tone="passport" paw="bottom-right" rounded>
+      <Stack gap="md">
+        <Stack gap="xs">
+          <Heading level={2}>Istanbul is in your passport.</Heading>
+          <Text>Twenty-three days on the road.</Text>
+        </Stack>
+        <Stack direction="horizontal">
+          <Button variant="accent">Open passport</Button>
+        </Stack>
+      </Stack>
+    </Surface>
+  );
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="SurfaceExample.tsx" %}
+```tsx
+import { Button, Heading, Stack, Surface, Text } from '@tofygo/react-native';
+
+export default function Example() {
+  return (
+    <Surface tone="passport" paw="bottom-right" rounded>
+      <Stack gap="md">
+        <Stack gap="xs">
+          <Heading level={2}>Istanbul is in your passport.</Heading>
+          <Text>Twenty-three days on the road.</Text>
+        </Stack>
+        <Stack direction="horizontal">
+          <Button variant="accent">Open passport</Button>
+        </Stack>
+      </Stack>
+    </Surface>
+  );
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
+
+## Prop'lar
+
+| Prop | Tip | Varsayılan | Ne yapar |
+| --- | --- | --- | --- |
+| `children` (zorunlu) | `ReactNode` |  | İçerik. |
+| `tone` | `'morning' \| 'lilac' \| 'dusk' \| 'paper' \| 'sun' \| 'mint' \| 'coral' \| 'passport' \| 'night' \| 'street-light'` | `'morning'` | `passport` ve `night` içindeki her bileşen kendiliğinden koyu moda geçer. |
+| `paw` | `'none' \| 'top-left' \| 'top-right' \| 'bottom-left' \| 'bottom-right'` | `'none'` | Dev izin taştığı köşe. Yüzeyde tek iz olur, metnin altına gelmez. |
+| `padding` | `'none' \| 'md' \| 'lg'` | `'lg'` | İç boşluk. |
+| `rounded` | `boolean` |  | Kart gibi yuvarlak köşe. Tam ekran yüzeyde kapalıdır. |
+| `fill` | `boolean` |  | Bulunduğu alanın bütün yüksekliğini kaplar. |
+
+<details>
+
+<summary>Bütün bileşenlerde bulunan prop'lar</summary>
+
+| Prop | Tip | Varsayılan | Ne yapar |
+| --- | --- | --- | --- |
+| `testID` | `string` |  | Testte bileşeni bulmak için ad. Web'de `data-testid` olur. |
+| `className` | `string` |  | Ek sınıf. Bileşenin dışını düzenler: yer, genişlik. İçini değiştirmek için token kullanılır. Yalnızca React. |
+| `id` | `string` |  | Kök öğenin kimliği. Yalnızca React. |
+| `ref` | `Ref<HTMLDivElement>` |  | Kök öğeye ulaşır: odak vermek, ölçmek. Yalnızca React. |
+| `style` | `StyleProp<ViewStyle>` |  | Dış kutunun yeri ve boyu: `flex`, `margin`, `alignSelf`. Renk ve köşe token'dan gelir, burada değiştirilmez. Yalnızca React Native. |
+| `ref` | `Ref<HostInstance>` |  | Kök öğeye ulaşır: odak vermek, ölçmek. Yalnızca React Native. |
+
+</details>
+
+## Token'lar
+
+Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `packages/tokens/tokens/component`.
+
+<details>
+
+<summary>Surface okur: 3 bileşen token'ı</summary>
+
+| Token | Değer | Bağlı olduğu |
+| --- | --- | --- |
+| `surface.padding.lg` | 32 px | `space.lg` |
+| `surface.padding.md` | 24 px | `space.md` |
+| `surface.radius` | 24 px | `radius.card` |
+
+</details>
+
+Doğrudan okuduğu anlamsal değerler: `border.control` `icon.primary` `icon.soft` `logo.go` `logo.tofy` `size.content.narrow` `text.default` `text.link` `text.soft` `tilt.paw` `tone.coral.paw` `tone.coral.surface` `tone.dusk.paw` `tone.dusk.surface` `tone.lilac.paw` `tone.lilac.surface` `tone.mint.paw` `tone.mint.surface` `tone.morning.paw` `tone.morning.surface` `tone.night.paw` `tone.night.surface` `tone.paper.paw` `tone.paper.surface` `tone.passport.paw` `tone.passport.surface` `tone.street-light.paw` `tone.street-light.surface` `tone.sun.paw` `tone.sun.surface`
+
+## Yakın bileşenler
+
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>Card</strong></td><td>İlgili birkaç bilgiyi tek kutuda toplar; istenirse kartın tamamı dokunulur.</td><td><a href="card.md">card.md</a></td><td></td></tr><tr><td><strong>Celebration</strong></td><td>Görev ya da şehir bitince bir kez oynayan tam ekran an.</td><td><a href="celebration.md">celebration.md</a></td><td></td></tr><tr><td><strong>DayDone</strong></td><td>Günün işi bitince gelen, uygulamayı kapatmayı güzel bir son yapan gece ekranı.</td><td><a href="day-done.md">day-done.md</a></td><td></td></tr><tr><td><strong>EmptyState</strong></td><td>Henüz içerik yokken ne olacağını ve ilk adımı gösteren boş ekran.</td><td><a href="empty-state.md">empty-state.md</a></td><td></td></tr></tbody></table>

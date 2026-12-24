@@ -1,50 +1,112 @@
 # TofyGo Design System
 
-TofyGo'nun tasarım sistemi: tek token kaynağı, React ve React Native için aynı adlarla iki bileşen kütüphanesi, tek Storybook ve Tofy'nin hareketleri.
+Sekiz yaş ve üstü çocukların İngilizce yolculuğu için tek tasarım dili. React ve React Native'de aynı adlar, aynı prop'lar, aynı davranış.
 
-**Durum:** Faz 0 (keşif) bitti, DUR 1 onayı bekleniyor. Henüz kurulacak bir paket yok.
+<p align="center">
+  <picture>
+    <source srcset="docs/gorsel/tanitim-koyu.webp" media="(prefers-color-scheme: dark)">
+    <img src="docs/gorsel/tanitim.webp" alt="Örnek ekranlar: soru, doğru cevap, pasaport ve öğretmen paneli" width="960">
+  </picture>
+</p>
 
-## Nereden başlamalı
-
-| Aradığın | Yer |
+| Aç | Ne için |
 |---|---|
-| Nerede kaldık, sırada ne var | [docs/ilerleme.md](docs/ilerleme.md) |
-| Alınan kararlar ve nedenleri | [docs/decisions/](docs/decisions/) |
-| 115 bileşen: platform, kitle, boy, durum, hareket | [docs/bilesen-matrisi.md](docs/bilesen-matrisi.md) |
-| Duolingo'dan öğrendiklerimiz ve almadıklarımız | [docs/benchmark-duolingo.md](docs/benchmark-duolingo.md) |
-| Görevin tamamı | [docs/BRIEF.md](docs/BRIEF.md) |
-| Kuralların özeti | [CLAUDE.md](CLAUDE.md) |
+| [Kitap](https://kscarfi-goaltesting.github.io/TofyGo-design-system/) | Tasarımcı, geliştirici, yazar ve yönetici için anlatım |
+| [Storybook](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/) | Web bileşenlerini denemek, kodu kopyalamak |
+| [React Native önizlemesi](https://kscarfi-goaltesting.github.io/TofyGo-design-system/native/) | Telefon bileşenlerinin tarayıcıdaki görünümü |
 
-## Komutlar
+## İçinde ne var
 
-Bileşen matrisini JSON'dan üretir ve görev dosyasıyla karşılaştırır:
+- **120 bileşen:** Düğmeden oyun kartına. Her biri iki kitle (çocuk, yetişkin), açık ve koyu mod, yüksek kontrast ve tutarlı boylarla.
+- **Token'lar:** Ham, anlamsal ve bileşen katmanı. Bir renk değişince web, telefon ve Figma çıktısı birlikte değişir.
+- **225 ikon:** Solar Bold, TofyGo'nun kendi ikonları ve aynı dilde yeni ikon üreten bir düzen.
+- **Tofy'nin 16 hareketi:** Lottie ve SVG dosyaları, sesleriyle.
+- **Altı örnek ekran:** Karşılama, soru, cevap, pasaport, ebeveyn raporu, öğretmen paneli.
+- **Yapay zekâ için:** `AGENTS.md`, `DESIGN.md`, `llms.txt`, bir MCP sunucusu ve lint kuralları.
 
-```bash
-node scripts/matris.mjs
-```
+## Kurulum
 
-Renk kararındaki sayıları yeniden hesaplar:
-
-```bash
-node docs/olcumler/renk.mjs
-```
-
-İç içe tema denemesini yeniden koşturur (Playwright ve Chromium ister, yaklaşık 15 saniye):
+React:
 
 ```bash
-node docs/olcumler/ic-ice-mod.mjs
+npm install \
+  https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v1.0.0/tofygo-react-1.0.0.tgz \
+  https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v1.0.0/tofygo-icons-1.0.0.tgz \
+  https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v1.0.0/tofygo-art-1.0.0.tgz
 ```
 
-Şık grubunun klavye denemesini yeniden koşturur (Playwright ve Chromium ister, birkaç saniye):
+React Native (Expo):
 
 ```bash
-node docs/olcumler/sik-klavyesi.mjs
+npm install \
+  https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v1.0.0/tofygo-react-native-1.0.0.tgz \
+  https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v1.0.0/tofygo-icons-1.0.0.tgz \
+  https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v1.0.0/tofygo-art-1.0.0.tgz \
+  https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v1.0.0/tofygo-motion-1.0.0.tgz
 ```
 
-Radix ve React Aria ölçümünü yeniden koşturur (Playwright ister, yaklaşık yedi dakika; ayrıntı [kendi belgesinde](docs/olcumler/davranis-katmani/README.md)):
+Sonra sağlayıcıyı bir kez koyun:
+
+```tsx
+import '@tofygo/react/styles.css';
+import '@tofygo/art/fonts.css';
+import { ListenIcon } from '@tofygo/icons';
+import { Button, TofyProvider } from '@tofygo/react';
+
+export default function App() {
+  return (
+    <TofyProvider>
+      <Button icon={ListenIcon}>Listen</Button>
+    </TofyProvider>
+  );
+}
+```
+
+pnpm ayarı, Metro ayarı ve telefon paketleri [kurulum sayfasında](https://kscarfi-goaltesting.github.io/TofyGo-design-system/baslangic/kurulum/).
+
+## Bu depoda çalışmak
+
+Node 22.18 ya da yenisi ve pnpm 12 gerekir.
 
 ```bash
-cd docs/olcumler/davranis-katmani && npm ci && NODE_PATH=$(npm root -g) npm run olc
+pnpm install && pnpm tokens
 ```
 
-Bu depo özeldir. Paketler onaysız yayınlanmaz.
+Web Storybook'u açar:
+
+```bash
+pnpm storybook
+```
+
+Telefon önizlemesini açar:
+
+```bash
+pnpm storybook:native
+```
+
+Bütün kalite kapılarını koşar (tip, lint, testler, erişilebilirlik, boyut, site):
+
+```bash
+pnpm verify
+```
+
+| Klasör | İçinde |
+|---|---|
+| `packages/tokens` | Tek token kaynağı ve çıktıları |
+| `packages/core` | Ortak prop tipleri, mantık, hazır metinler |
+| `packages/react`, `packages/react-native` | İki kütüphane |
+| `packages/icons`, `packages/art`, `packages/motion` | İkonlar, çizimler ve fontlar, hareket ve sesler |
+| `packages/lint`, `packages/mcp-server` | Lint kuralları ve yapay zekâ araçları |
+| `apps/docs`, `apps/docs-native` | İki Storybook |
+| `kitap`, `apps/kitap` | GitBook düzeninde kitap ve onu siteye çeviren derleyici |
+| `docs` | [Görev](docs/BRIEF.md), [kararlar](docs/decisions/), [bileşen matrisi](docs/bilesen-matrisi.md), [ilerleme](docs/ilerleme.md), [hata günlüğü](docs/build-log.md) |
+
+Katkı kuralları: [kitabın katkı bölümü](kitap/katki.md), kısa özet [CLAUDE.md](CLAUDE.md).
+
+## Haklar
+
+TofyGo adı, logosu, Tofy ve çizimler TofyGo'nundur. Depo herkese açıktır, ama kod ve çizimler için bir kullanım lisansı verilmemiştir (`UNLICENSED`). İçindeki başkalarına ait parçalar kendi lisanslarıyla durur:
+
+- Solar ikonları: [480 Design](https://github.com/480-Design/Solar-Icon-Set), CC BY 4.0
+- Baloo 2 ve Atkinson Hyperlegible Next: SIL Open Font License 1.1
+- React Aria ve öbür kod: `packages/react/dist/LICENSE-THIRD-PARTY.txt` (derlemede üretilir)

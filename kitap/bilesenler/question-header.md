@@ -1,0 +1,324 @@
+---
+description: "Soru cümlesi ve onu okuyan dinle butonu."
+icon: circle-question
+tone: passport
+keywords:
+  - "QuestionHeader"
+  - "Soru"
+  - "Çocuk"
+uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
+---
+
+# QuestionHeader
+
+| Grup | Platform | Kitle |
+| --- | --- | --- |
+| [Soru](grup-soru.md) | React ve React Native | Çocuk |
+
+## Canlı örnek
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/iframe.html?id=question-header--default&viewMode=story" %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/native/iframe.html?id=question-header--default&viewMode=story" %}
+
+{% endtab %}
+
+{% endtabs %}
+
+[Storybook'ta 5 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/question-header--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+
+## Ne zaman kullanılır
+
+{% columns %}
+{% column width="50%" %}
+
+### Kullanın
+
+- Şıklı, eşlemeli ya da yazmalı her sorunun başında.
+- Oyunda çocuğa ne yapacağı bir cümleyle söylenirken.
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+### Başkasını seçin
+
+- Ekranın ya da bölümün adı yazılacaksa: [Heading](heading.md)
+- Yalnızca bir kelime çalınacaksa: [AudioButton](audio-button.md)
+- Uzun bir konuşma dinletilecekse: [AudioPlayer](audio-player.md)
+
+{% endcolumn %}
+{% endcolumns %}
+
+## Yap ve yapma
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/question-header/short-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/question-header/short-yap.webp" alt="Yap: Dört kelimelik soru."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Dört kelimelik soru.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/question-header/short-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/question-header/short-yapma.webp" alt="Yapma: İki satırı aşan yönerge."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** İki satırı aşan yönerge.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Çocuk okurken başını unutmaz. Uzun cümle dil değil sabır ölçer.
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/question-header/no-tofy-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/question-header/no-tofy-yap.webp" alt="Yap: Soru tek başına duruyor."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Soru tek başına duruyor.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/question-header/no-tofy-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/question-header/no-tofy-yapma.webp" alt="Yapma: Sorunun yanında Tofy var."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Sorunun yanında Tofy var.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Tofy cevaptan önce görünürse çocuk şıkka değil ona bakar.
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/question-header/font-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/question-header/font-yap.webp" alt="Yap: Soru Atkinson ile yazılmış."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Soru Atkinson ile yazılmış.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/question-header/font-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/question-header/font-yapma.webp" alt="Yapma: Soru başlık yazısıyla yazılmış."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Soru başlık yazısıyla yazılmış.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Atkinson birbirine benzeyen harfleri ayırır. Okumayı öğrenen çocuk soruyu bu yazıyla okur.
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/question-header/listen-again-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/question-header/listen-again-yap.webp" alt="Yap: Çocuk istediği kadar dinler."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Çocuk istediği kadar dinler.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/question-header/listen-again-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/question-header/listen-again-yapma.webp" alt="Yapma: Kalan dinleme sayısı yazıyor."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Kalan dinleme sayısı yazıyor.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Sayaç dinlemeyi pahalı gösterir. Yeniden dinlemek öğrenmenin kendisidir.
+
+## Parçaları
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/question-header/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/question-header/parcalar.webp" alt="QuestionHeader bileşeninin numaralı parçaları: 1 Dinle butonu, 2 Soru"></picture></figure>
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+1. **Dinle butonu.** Cümleyi okur. Çalarken çevresinde izi açılır. Ses verilmezse çizilmez.
+2. **Soru.** Ekranın başlığıdır. 20 px, kalın ve Atkinson.
+
+{% endcolumn %}
+{% endcolumns %}
+
+## Davranış
+
+| Durum | Ne olur |
+| --- | --- |
+| **Ses** | `audio` verilirse bileşen kendisi çalar. Sesi uygulama çalıyorsa `onListen` ve `playing` verilir. |
+| **Uzun soru** | Cümle alt satıra iner, buton ortada kalır. Satırlar dengeli bölünür. |
+| **Sorunun sırası** | `position` ekranda görünmez, okuyucu sorudan önce söyler. Görünen sıra LessonProgress içindedir. |
+| **Yeniden dinleme** | Çalarken basınca cümle baştan başlar. Sınırı ve sayacı yoktur. |
+
+## Hareket
+
+Bu bileşen kıpırdamaz. Göz, ekrandaki asıl harekete kalır.
+
+## Metin
+
+- En fazla sekiz kelime ve tek cümle.
+- Soru doğrudan sorulur: "Look and choose" gibi yönergeyle başlamaz.
+
+| Kime | Yazın | Yazmayın |
+| --- | --- | --- |
+| Çocuk | *What is the talk about?* | *Listen carefully and select the main idea of the talk.* |
+| Çocuk | *Where is the cat?* | *Can you find the correct answer?* |
+
+## Erişilebilirlik
+
+**Ekran okuyucu şöyle okur:**
+
+> Question 6 of 10. What is the talk about?, heading level 1
+>
+> Listen to the question, button
+
+| Tuş | Ne yapar |
+| --- | --- |
+| <kbd>Enter ya da Boşluk</kbd> | Dinle butonundayken soruyu okur. |
+
+- Ekranın birinci düzey başlığıdır. Ekran değişince ScreenTransition odağı buraya getirir.
+- Buton solda görünür ama sorudan sonra okunur.
+
+## Kod
+
+Olduğu gibi çalışır. Her derlemede denenir.
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="QuestionHeaderExample.tsx" %}
+```tsx
+import { AnswerGroup, QuestionHeader, Stack } from '@tofygo/react';
+
+export default function Example({ onResult }: { onResult?: (isCorrect: boolean) => void }) {
+  return (
+    <Stack gap="md" align="stretch">
+      <QuestionHeader audio="/audio/where-is-the-cat.mp3" position="Question 3 of 10">
+        Where is the cat?
+      </QuestionHeader>
+      <AnswerGroup
+        label="Where is the cat?"
+        options={[
+          { value: 'box', label: 'In the box' },
+          { value: 'tree', label: 'In the tree' },
+        ]}
+        answer="tree"
+        onResult={(_attempts, correct) => onResult?.(correct)}
+      />
+    </Stack>
+  );
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="QuestionHeaderExample.tsx" %}
+```tsx
+import { AnswerGroup, QuestionHeader, Stack } from '@tofygo/react-native';
+
+export default function Example({ onResult }: { onResult?: (isCorrect: boolean) => void }) {
+  return (
+    <Stack gap="md" align="stretch">
+      <QuestionHeader audio="/audio/where-is-the-cat.mp3" position="Question 3 of 10">
+        Where is the cat?
+      </QuestionHeader>
+      <AnswerGroup
+        label="Where is the cat?"
+        options={[
+          { value: 'box', label: 'In the box' },
+          { value: 'tree', label: 'In the tree' },
+        ]}
+        answer="tree"
+        onResult={(_attempts, correct) => onResult?.(correct)}
+      />
+    </Stack>
+  );
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
+
+## Prop'lar
+
+| Prop | Tip | Varsayılan | Ne yapar |
+| --- | --- | --- | --- |
+| `children` (zorunlu) | `string` |  | En fazla sekiz kelime: "Which one is a cat?" |
+| `audio` | `AudioSource` |  | Sorunun sesi. Verilirse dinle butonu çıkar. |
+| `onListen` | `() => void` |  | Sesi uygulama çalıyorsa: butona basılınca. |
+| `playing` | `boolean` |  | Uygulama sesi çalarken `true`. |
+| `position` | `string` |  | Görevdeki yeri: "Question 3 of 10". Ekran okuyucu başta söyler. |
+
+<details>
+
+<summary>Bütün bileşenlerde bulunan prop'lar</summary>
+
+| Prop | Tip | Varsayılan | Ne yapar |
+| --- | --- | --- | --- |
+| `testID` | `string` |  | Testte bileşeni bulmak için ad. Web'de `data-testid` olur. |
+| `className` | `string` |  | Ek sınıf. Bileşenin dışını düzenler: yer, genişlik. İçini değiştirmek için token kullanılır. Yalnızca React. |
+| `id` | `string` |  | Kök öğenin kimliği. Yalnızca React. |
+| `ref` | `Ref<HTMLElement>` |  | Kök öğeye ulaşır: odak vermek, ölçmek. Yalnızca React. |
+| `style` | `StyleProp<ViewStyle>` |  | Dış kutunun yeri ve boyu: `flex`, `margin`, `alignSelf`. Renk ve köşe token'dan gelir, burada değiştirilmez. Yalnızca React Native. |
+| `ref` | `Ref<HostInstance>` |  | Kök öğeye ulaşır: odak vermek, ölçmek. Yalnızca React Native. |
+
+</details>
+
+## Token'lar
+
+Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `packages/tokens/tokens/component`.
+
+<details>
+
+<summary>QuestionHeader okur: 2 bileşen token'ı</summary>
+
+| Token | Değer | Bağlı olduğu |
+| --- | --- | --- |
+| `question-header.gap` | 16 px | `space.sm` |
+| `question-header.type` | çocuk Atkinson Hyperlegible Next 700, 20/1.3, yetişkin Atkinson Hyperlegible Next 700, 18/1.3 | `type.question` |
+
+</details>
+
+Doğrudan okuduğu anlamsal değerler: `size.content.narrow` `text.default`
+
+## Yakın bileşenler
+
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>AnswerGroup</strong></td><td>Bir sorunun şıklarını, denemelerini ve sırasını yönetir: yeniden dinle, ipucu, cevap.</td><td><a href="answer-group.md">answer-group.md</a></td><td></td></tr><tr><td><strong>AudioButton</strong></td><td>Bir kelimeyi ya da cümleyi çalan büyük buton.</td><td><a href="audio-button.md">audio-button.md</a></td><td></td></tr><tr><td><strong>LearningImage</strong></td><td>Sorunun ya da metnin büyük görseli ve altındaki tek cümle.</td><td><a href="learning-image.md">learning-image.md</a></td><td></td></tr><tr><td><strong>LessonProgress</strong></td><td>Dersin kaçıncı sorusunda olunduğunu çubuk ve sayıyla gösterir.</td><td><a href="lesson-progress.md">lesson-progress.md</a></td><td></td></tr><tr><td><strong>HintButton</strong></td><td>İkinci denemeden sonra çocuğa bakılacak yeri söyleyen, bedelsiz ipucu.</td><td><a href="hint-button.md">hint-button.md</a></td><td></td></tr></tbody></table>

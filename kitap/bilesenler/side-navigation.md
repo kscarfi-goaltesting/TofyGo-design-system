@@ -1,0 +1,353 @@
+---
+description: "iPad ve masaüstünde ekranın solunda duran, ana sayfalar arasında geçiş yapan menü."
+icon: compass
+tone: mint
+keywords:
+  - "SideNavigation"
+  - "Gezinme"
+  - "Çocuk"
+  - "Yetişkin"
+uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
+---
+
+# SideNavigation
+
+| Grup | Platform | Kitle |
+| --- | --- | --- |
+| [Gezinme](grup-gezinme.md) | React ve React Native | Çocuk ve Yetişkin |
+
+## Canlı örnek
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/iframe.html?id=side-navigation--default&viewMode=story" %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/native/iframe.html?id=side-navigation--default&viewMode=story" %}
+
+{% endtab %}
+
+{% endtabs %}
+
+[Storybook'ta 5 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/side-navigation--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+
+## Ne zaman kullanılır
+
+{% columns %}
+{% column width="50%" %}
+
+### Kullanın
+
+- Kap 840 pikselden geniştir.
+- Uygulamanın üç ile yedi ana sayfası vardır.
+- Öğretmen ya da ebeveyn sayfalar arasında sık gidip gelir.
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+### Başkasını seçin
+
+- Telefonda. Aynı öğe listesi alttaki menüye verilir: [NavigationBar](navigation-bar.md)
+- Aynı sayfanın bölümleri arasında geçilecekse: [Tabs](tabs.md)
+- Solda sayfalar değil kayıtlar listelenecekse: [SplitView](split-view.md)
+
+{% endcolumn %}
+{% endcolumns %}
+
+## Yap ve yapma
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/side-navigation/one-menu-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/side-navigation/one-menu-yap.webp" alt="Yap: Yalnızca öğretmenin sayfaları."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Yalnızca öğretmenin sayfaları.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/side-navigation/one-menu-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/side-navigation/one-menu-yapma.webp" alt="Yapma: Çocuğun sayfaları da aynı menüde."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Çocuğun sayfaları da aynı menüde.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Öğretmen kendi işini, çocuğun gördüğü ekranla karıştırır. Her kitlenin menüsü ayrıdır.
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/side-navigation/no-main-action-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/side-navigation/no-main-action-yap.webp" alt="Yap: Menüde yalnızca sayfalar var."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Menüde yalnızca sayfalar var.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/side-navigation/no-main-action-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/side-navigation/no-main-action-yapma.webp" alt="Yapma: Yazdırma butonu menünün altında."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Yazdırma butonu menünün altında.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Menü her sayfada aynıdır. Yazdırma ise tek bir raporun işidir ve o raporun yanında durur.
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/side-navigation/open-first-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/side-navigation/open-first-yap.webp" alt="Yap: Menü açık başlar, isteyen daraltır."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Menü açık başlar, isteyen daraltır.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/side-navigation/open-first-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/side-navigation/open-first-yapma.webp" alt="Yapma: Yalnızca ikonlar var, genişletme butonu yok."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Yalnızca ikonlar var, genişletme butonu yok.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Yeni gelen öğretmen ikonların anlamını bilmez. Daralmayı bilen seçer.
+
+## Parçaları
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/side-navigation/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/side-navigation/parcalar.webp" alt="SideNavigation bileşeninin numaralı parçaları: 1 Üst bölüm, 2 Seçili sayfa, 3 Alt bölüm, 4 Daraltma butonu"></picture></figure>
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+1. **Üst bölüm.** Çoğunlukla logo. Daralınca logo menünün enine sığar.
+2. **Seçili sayfa.** Kelimenin ve ikonun altındaki yastık.
+3. **Alt bölüm.** Hangi sınıfa ya da çocuğa bakıldığı. Daralınca gizlenir.
+4. **Daraltma butonu.** İsteğe bağlı. `onCollapsedChange` verilince çıkar.
+
+{% endcolumn %}
+{% endcolumns %}
+
+## Davranış
+
+| Durum | Ne olur |
+| --- | --- |
+| **Daralınca** | Kelimeler gizlenir, ikonlar yerinden oynamaz. Ad, üzerine gelince ya da odakla açılır; dokunmatik ekranda basılı tutulur. |
+| **Alt bölüm** | Dar menüde gizlenir. Her an gereken bir sayfa alt bölüme değil öğelere konur. |
+| **Üst bölüm** | Dar menüde de durur. İstenirse orada `Logo` yerine uygulama simgesi verilir. |
+| **Uzun liste** | Ekrana sığmayan menü kendi içinde kayar, sayfa yerinde kalır. |
+| **Uzun kelime** | İki satıra iner, kesilmez. |
+| **Boylar** | Boy verilmezse çocukta `lg`, yetişkinde `md` olur. |
+
+## Hareket
+
+| Ne zaman | Ne olur | Token'lar |
+| --- | --- | --- |
+| **Sayfa değişince** | Yastık küçükten gelip yerine oturur, ikon bir kez basar. | `motion.place` `motion.fade` `motion.icon` |
+| **Menü genişleyince** | En hemen değişir. Kelimeler ikonların yanından gelir. | `motion.open` `motion.fade` |
+| **Azaltılmış harekette** | Yastık ve kelimeler yalnızca belirir. | `motion.fade` |
+
+## Metin
+
+- Sayfanın adıdır, bir ya da iki kelime.
+- NavigationBar ile aynı kelimeler kullanılır.
+
+| Kime | Yazın | Yazmayın |
+| --- | --- | --- |
+| Çocuk | *Journey* | *Go on your journey* |
+| Yetişkin | *Raporlar* | *Rapor yönetim merkezi* |
+
+## Erişilebilirlik
+
+**Ekran okuyucu şöyle okur:**
+
+> Main, navigation
+>
+> Reports, New report, current page, button
+>
+> Make the menu narrow, button
+
+| Tuş | Ne yapar |
+| --- | --- |
+| <kbd>Tab</kbd> | Öğeden öğeye, en son daraltma butonuna geçer. |
+| <kbd>Enter</kbd> | Sayfayı açar ya da menüyü daraltır. |
+| <kbd>Esc</kbd> | Dar menüde açılan adı kapatır. |
+
+- Dar menüde kelime görünmez ama okunur.
+- Menü daralınca odak daraltma butonunda kalır.
+
+## Kod
+
+Olduğu gibi çalışır. Her derlemede denenir.
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="SideNavigationExample.tsx" %}
+```tsx
+import { useState } from 'react';
+import { ChartIcon, ClassIcon, PrinterIcon } from '@tofygo/icons';
+import { Heading, Logo, SideNavigation, Stack, Surface } from '@tofygo/react';
+
+const pages = [
+  { id: 'class', label: 'Class 4B', icon: ClassIcon },
+  { id: 'reports', label: 'Reports', icon: ChartIcon, notice: 'New report' },
+  { id: 'print', label: 'To print', icon: PrinterIcon },
+];
+
+export default function Example() {
+  const [page, setPage] = useState('class');
+  const [collapsed, setCollapsed] = useState(false);
+  return (
+    <Stack direction="horizontal" align="stretch" gap="none">
+      <SideNavigation header={<Logo size="sm" />} items={pages} value={page} onChange={setPage} collapsed={collapsed} onCollapsedChange={setCollapsed} />
+      <Stack grow gap="none">
+        <Surface fill>
+          <Heading level={1}>{pages.find((item) => item.id === page)?.label}</Heading>
+        </Surface>
+      </Stack>
+    </Stack>
+  );
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="SideNavigationExample.tsx" %}
+```tsx
+import { useState } from 'react';
+import { ChartIcon, ClassIcon, PrinterIcon } from '@tofygo/icons';
+import { Heading, Logo, SideNavigation, Stack, Surface } from '@tofygo/react-native';
+
+const pages = [
+  { id: 'class', label: 'Class 4B', icon: ClassIcon },
+  { id: 'reports', label: 'Reports', icon: ChartIcon, notice: 'New report' },
+  { id: 'print', label: 'To print', icon: PrinterIcon },
+];
+
+export default function Example() {
+  const [page, setPage] = useState('class');
+  const [collapsed, setCollapsed] = useState(false);
+  return (
+    <Stack direction="horizontal" align="stretch" gap="none">
+      <SideNavigation header={<Logo size="sm" />} items={pages} value={page} onChange={setPage} collapsed={collapsed} onCollapsedChange={setCollapsed} />
+      <Stack grow gap="none">
+        <Surface fill>
+          <Heading level={1}>{pages.find((item) => item.id === page)?.label}</Heading>
+        </Surface>
+      </Stack>
+    </Stack>
+  );
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
+
+## Prop'lar
+
+| Prop | Tip | Varsayılan | Ne yapar |
+| --- | --- | --- | --- |
+| `items` (zorunlu) | `readonly NavigationItem[]` |  | Sayfalar: kimlik, ad ve ikon. |
+| `value` (zorunlu) | `string` |  | Açık sayfanın kimliği. |
+| `label` | `string` |  | Gezinmenin adı. Ekran okuyucu okur. |
+| `onChange` | `(id: string) => void` |  | Sayfa seçilince kimliğiyle çalışır. |
+| `collapsed` | `boolean` |  | Daraltılınca yalnızca ikonlar kalır; adları ipucu olarak açılır. |
+| `defaultCollapsed` | `boolean` | `false` | İlk açılışta yalnızca ikonlar mı görünsün? |
+| `onCollapsedChange` | `(collapsed: boolean) => void` |  | Verilirse daraltma butonu görünür. |
+| `header` | `ReactNode` |  | Üstte duran parça, çoğunlukla Logo. |
+| `footer` | `ReactNode` |  | En alttaki parça: hesap, çıkış. |
+| `size` | `'md' \| 'lg'` | `child 'lg', adult 'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
+
+### NavigationItem
+
+Alt menüde ve yan menüde bir sayfa.
+
+| Prop | Tip | Varsayılan | Ne yapar |
+| --- | --- | --- | --- |
+| `label` (zorunlu) | `string` |  | Sayfanın adı, bir ya da iki kelime. |
+| `icon` (zorunlu) | `IconData` |  | Adın yanındaki ya da üstündeki ikon. |
+| `selectedIcon` | `IconData` |  | Seçiliyken görünen ikon. Verilmezse aynı ikon kalır. |
+| `href` | `string` |  | Yalnızca web: sayfanın adresi. Verilirse öğe bağlantı olur. |
+| `notice` | `string` |  | Yeni bir şey olduğunu gösteren nokta. Yazı ekran okuyucuya söylenir. |
+
+<details>
+
+<summary>Bütün bileşenlerde bulunan prop'lar</summary>
+
+| Prop | Tip | Varsayılan | Ne yapar |
+| --- | --- | --- | --- |
+| `testID` | `string` |  | Testte bileşeni bulmak için ad. Web'de `data-testid` olur. |
+| `className` | `string` |  | Ek sınıf. Bileşenin dışını düzenler: yer, genişlik. İçini değiştirmek için token kullanılır. Yalnızca React. |
+| `id` | `string` |  | Kök öğenin kimliği. Yalnızca React. |
+| `ref` | `Ref<HTMLElement>` |  | Kök öğeye ulaşır: odak vermek, ölçmek. Yalnızca React. |
+| `style` | `StyleProp<ViewStyle>` |  | Dış kutunun yeri ve boyu: `flex`, `margin`, `alignSelf`. Renk ve köşe token'dan gelir, burada değiştirilmez. Yalnızca React Native. |
+| `ref` | `Ref<HostInstance>` |  | Kök öğeye ulaşır: odak vermek, ölçmek. Yalnızca React Native. |
+
+</details>
+
+## Token'lar
+
+Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `packages/tokens/tokens/component`.
+
+<details>
+
+<summary>SideNavigation okur: 16 bileşen token'ı</summary>
+
+| Token | Değer | Bağlı olduğu |
+| --- | --- | --- |
+| `navigation.border` | açık `#d7cbf7`, koyu `#5b4386` | `border.divider` |
+| `navigation.fill` | açık `#ffffff`, koyu `#2f1d52` | `surface.default` |
+| `side-navigation.gap` | 4 px |  |
+| `side-navigation.height.lg` | 56 px | `size.control.lg` |
+| `side-navigation.height.md` | 48 px | `size.control.md` |
+| `side-navigation.icon-gap.lg` | 16 px |  |
+| `side-navigation.icon-gap.md` | 12 px |  |
+| `side-navigation.item-inset` | 4 px |  |
+| `side-navigation.item-padding.lg` | 16 px | `space.sm` |
+| `side-navigation.item-padding.md` | 12 px |  |
+| `side-navigation.padding` | 16 px | `space.sm` |
+| `side-navigation.section-gap` | 24 px | `space.md` |
+| `side-navigation.toggle-type` | Atkinson Hyperlegible Next 700, 16/1.2 | `type.control.sm` |
+| `side-navigation.type.lg` | Atkinson Hyperlegible Next 700, 20/1.2 | `type.control.lg` |
+| `side-navigation.type.md` | Atkinson Hyperlegible Next 700, 18/1.2 | `type.control.md` |
+| `side-navigation.width` | 280 px |  |
+
+</details>
+
+Doğrudan okuduğu anlamsal değerler: `line-width.divider` `text.default`
+
+## Yakın bileşenler
+
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>NavigationBar</strong></td><td>Uygulamanın ana sayfaları arasında geçiş yapan, ekranın altında duran menü.</td><td><a href="navigation-bar.md">navigation-bar.md</a></td><td></td></tr><tr><td><strong>SplitView</strong></td><td>Solda kayıtların listesi, sağda seçilen kaydın ayrıntısı.</td><td><a href="split-view.md">split-view.md</a></td><td></td></tr><tr><td><strong>Logo</strong></td><td>TofyGo logosu: biçimi marka dosyasından, rengi bulunduğu yüzeyden gelir.</td><td><a href="logo.md">logo.md</a></td><td></td></tr><tr><td><strong>Tooltip</strong></td><td>Bir butona bağlı, bir cümlelik açıklama.</td><td><a href="tooltip.md">tooltip.md</a></td><td></td></tr></tbody></table>

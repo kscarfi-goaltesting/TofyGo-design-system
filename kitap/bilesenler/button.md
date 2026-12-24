@@ -1,0 +1,404 @@
+---
+description: "Dokununca bir iş yapar: sonraki soruya geçer, kaydeder, dinletir."
+icon: hand-pointer
+tone: street-light
+keywords:
+  - "Button"
+  - "Eylem"
+  - "Çocuk"
+  - "Yetişkin"
+uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
+---
+
+# Button
+
+| Grup | Platform | Kitle |
+| --- | --- | --- |
+| [Eylem](grup-eylem.md) | React ve React Native | Çocuk ve Yetişkin |
+
+## Canlı örnek
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/iframe.html?id=button--primary&viewMode=story" %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/native/iframe.html?id=button--primary&viewMode=story" %}
+
+{% endtab %}
+
+{% endtabs %}
+
+[Storybook'ta 10 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/button--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+
+## Ne zaman kullanılır
+
+{% columns %}
+{% column width="50%" %}
+
+### Kullanın
+
+- Ekrandaki ana işi başlatmak için.
+- Ana işin yanında ikinci bir yol sunmak için.
+- Bir formu göndermek için.
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+### Başkasını seçin
+
+- Yalnızca başka bir sayfaya götürüyorsa: [Link](link.md)
+- Yazıya yer yoksa ve ikon tek başına anlaşılıyorsa: [IconButton](icon-button.md)
+- Sorunun cevabıysa: [AnswerOption](answer-option.md)
+- Birkaç seçenekten biri seçiliyorsa: [SegmentedControl](segmented-control.md)
+
+{% endcolumn %}
+{% endcolumns %}
+
+## Yap ve yapma
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/button/one-primary-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/button/one-primary-yap.webp" alt="Yap: Ekranda tek ana buton var."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Ekranda tek ana buton var.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/button/one-primary-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/button/one-primary-yapma.webp" alt="Yapma: İki ana buton yan yana duruyor."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** İki ana buton yan yana duruyor.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Çocuk nereye basacağını iki saniyede görmeli. İki dolu mor buton onu seçim yapmaya zorlar.
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/button/verb-first-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/button/verb-first-yap.webp" alt="Yap: Yazı ne olacağını söylüyor."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Yazı ne olacağını söylüyor.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/button/verb-first-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/button/verb-first-yapma.webp" alt="Yapma: Yazı yalnızca onay veriyor."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Yazı yalnızca onay veriyor.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** "Yes" ya da "OK" tek başına okununca anlamsızdır. Ekran okuyucu butonu çevresinden ayrı okur.
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/button/keep-enabled-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/button/keep-enabled-yap.webp" alt="Yap: Buton açık, eksik olan alanın altında yazıyor."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Buton açık, eksik olan alanın altında yazıyor.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/button/keep-enabled-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/button/keep-enabled-yapma.webp" alt="Yapma: Buton kapalı, nedeni yazmıyor."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Buton kapalı, nedeni yazmıyor.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Kapalı buton neyin beklendiğini söylemez. Çocuk ekranın bozulduğunu sanır.
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/button/accent-on-dark-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/button/accent-on-dark-yap.webp" alt="Yap: Sarı buton koyu yüzeyde."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Sarı buton koyu yüzeyde.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/button/accent-on-dark-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/button/accent-on-dark-yapma.webp" alt="Yapma: Sarı buton açık yüzeyde."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Sarı buton açık yüzeyde.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Street Light gece ışığıdır. Açık zeminde hem kaybolur hem ana butonla yarışır.
+
+## Parçaları
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/button/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/button/parcalar.webp" alt="Button bileşeninin numaralı parçaları: 1 Zemin, 2 İkon, 3 Yazı"></picture></figure>
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+1. **Zemin.** Rengi önemi anlatır. Köşesi yüksekliğin üçte biri kadardır.
+2. **İkon.** İsteğe bağlı. Yazıyı destekler, yerine geçmez.
+3. **Yazı.** Fiille başlar. En fazla üç kelime.
+
+{% endcolumn %}
+{% endcolumns %}
+
+## Davranış
+
+| Durum | Ne olur |
+| --- | --- |
+| **Dar kap** | Genişliği yazısı kadardır ve kabını aşmaz. `fullWidth` verilirse kabı doldurur. |
+| **Uzun metin** | Yazı ikinci satıra iner, kesilmez. Buton yüksekliği birlikte uzar. |
+| **İş sürerken** | Yazının yerine dört parmak gelir. Genişlik değişmez, ikinci dokunuş sayılmaz, odak kaybolmaz. |
+| **Kapalıyken** | Yazı okunur kalır. Klavyeyle gelinir ama basılmaz. |
+| **Boy** | Verilmezse kitle belirler: çocukta 56 px, yetişkinde 48 px. Dokunma alanı her boyda en az 48 px. |
+
+## Hareket
+
+| Ne zaman | Ne olur | Token'lar |
+| --- | --- | --- |
+| **Basınca** | 2 px iner, zemin bir ton koyulaşır. | `motion.press-in` `offset.press` |
+| **Bırakınca** | Yerine döner. Koyu ton biraz geç silinir, iz bırakır. | `motion.press-out` `motion.trace` |
+| **İş başlayınca** | Yazı solar, dört parmak sırayla dolar. | `motion.fade` `motion.loading` |
+
+## Metin
+
+- Fiille başlar, en fazla üç kelime.
+- Ne olacağını söyler: "Continue", "Pick a city".
+- Sonunda nokta ya da ünlem olmaz.
+- Çocuğu acele ettirmez, suçlamaz.
+
+| Kime | Yazın | Yazmayın |
+| --- | --- | --- |
+| Çocuk | *Listen again* | *Try harder!* |
+| Çocuk | *Pick a city* | *OK* |
+| Yetişkin | *Save changes* | *Submit* |
+| Yetişkin | *Delete account* | *Yes, I am sure* |
+
+## Erişilebilirlik
+
+**Ekran okuyucu şöyle okur:**
+
+> Continue, button
+>
+> Continue, button, dimmed
+>
+> Saving…, button, busy
+
+| Tuş | Ne yapar |
+| --- | --- |
+| <kbd>Tab</kbd> | Butona gelir. Kapalı butona da gelir, nedeni okunabilsin diye. |
+| <kbd>Enter</kbd> <kbd>Boşluk</kbd> | Basar. Dokunuşla aynı hareket ve aynı ses. |
+
+- Sadece `icon` ile çizilen buton yoktur, onun için IconButton kullanılır.
+- Görünen yazı yetmiyorsa `accessibilityLabel` ver. Görünen yazı bu adın içinde geçmeli.
+
+## Kod
+
+Olduğu gibi çalışır. Her derlemede denenir.
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="ButtonExample.tsx" %}
+```tsx
+import { useState } from 'react';
+import { ArrowRightIcon, ListenIcon } from '@tofygo/icons';
+import { Button, Stack, Text } from '@tofygo/react';
+
+export default function Example() {
+  const [saving, setSaving] = useState(false);
+
+  async function save() {
+    setSaving(true);
+    await new Promise((resolve) => setTimeout(resolve, 2000));
+    setSaving(false);
+  }
+
+  return (
+    <Stack gap="sm">
+      <Text>Listen first, then go on.</Text>
+      <Button variant="secondary" icon={ListenIcon} fullWidth>
+        Listen again
+      </Button>
+      <Button icon={ArrowRightIcon} iconPosition="end" loading={saving} loadingLabel="Saving…" onPress={save} fullWidth>
+        Continue
+      </Button>
+    </Stack>
+  );
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="ButtonExample.tsx" %}
+```tsx
+import { useState } from 'react';
+import { ArrowRightIcon, ListenIcon } from '@tofygo/icons';
+import { Button, Stack, Text } from '@tofygo/react-native';
+
+export default function Example() {
+  const [saving, setSaving] = useState(false);
+
+  async function save() {
+    setSaving(true);
+    await new Promise((resolve) => setTimeout(resolve, 2000));
+    setSaving(false);
+  }
+
+  return (
+    <Stack gap="sm">
+      <Text>Listen first, then go on.</Text>
+      <Button variant="secondary" icon={ListenIcon} fullWidth>
+        Listen again
+      </Button>
+      <Button icon={ArrowRightIcon} iconPosition="end" loading={saving} loadingLabel="Saving…" onPress={save} fullWidth>
+        Continue
+      </Button>
+    </Stack>
+  );
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
+
+## Prop'lar
+
+| Prop | Tip | Varsayılan | Ne yapar |
+| --- | --- | --- | --- |
+| `children` (zorunlu) | `TextContent` |  | Fiille başlar, en fazla üç kelime: "Continue", "Pick a city". |
+| `onPress` | `() => void` |  | Basılınca çalışır. |
+| `variant` | `'primary' \| 'secondary' \| 'quiet' \| 'accent' \| 'critical'` | `'primary'` | `primary` ekranda bir tane. `accent` yalnızca Passport ve Night Train yüzeyde. `critical` silme içindir ve yalnızca `adult`. |
+| `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `child 'lg', adult 'md'` | Yükseklik: 32, 40, 48, 56, 64 px. `xs` yalnızca yetişkin ekranında. |
+| `icon` | `IconData` |  | `@tofygo/icons` içinden bir ikon: `icon={ListenIcon}`. |
+| `iconPosition` | `'start' \| 'end'` | `'start'` | İkon yazının başında mı, sonunda mı? Sonda yalnızca yön gösteren ok durur. |
+| `loading` | `boolean` |  | İş sürerken `true`. Genişlik değişmez, ikinci dokunuş sayılmaz, odak kaybolmaz. |
+| `loadingLabel` | `string` |  | Sürerken okunan yazı. Verilmezse butonun kendi yazısı kalır. |
+| `disabled` | `boolean` |  | Şimdilik kullanılamaz. Nedeni yakınında yazılır. |
+| `fullWidth` | `boolean` |  | Kabın bütün genişliğini kaplar. |
+| `type` | `'button' \| 'submit' \| 'reset'` |  | Formu gönderen buton için `submit`. Yalnızca React. |
+
+<details>
+
+<summary>Bütün bileşenlerde bulunan prop'lar</summary>
+
+| Prop | Tip | Varsayılan | Ne yapar |
+| --- | --- | --- | --- |
+| `testID` | `string` |  | Testte bileşeni bulmak için ad. Web'de `data-testid` olur. |
+| `accessibilityLabel` | `string` |  | Ekran okuyucunun söylediği ad. Verilmezse görünen yazı okunur. |
+| `className` | `string` |  | Ek sınıf. Bileşenin dışını düzenler: yer, genişlik. İçini değiştirmek için token kullanılır. Yalnızca React. |
+| `id` | `string` |  | Kök öğenin kimliği. Yalnızca React. |
+| `ref` | `Ref<HTMLButtonElement>` |  | Kök öğeye ulaşır: odak vermek, ölçmek. Yalnızca React. |
+| `style` | `StyleProp<ViewStyle>` |  | Dış kutunun yeri ve boyu: `flex`, `margin`, `alignSelf`. Renk ve köşe token'dan gelir, burada değiştirilmez. Yalnızca React Native. |
+| `ref` | `Ref<HostInstance>` |  | Kök öğeye ulaşır: odak vermek, ölçmek. Yalnızca React Native. |
+
+</details>
+
+## Token'lar
+
+Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `packages/tokens/tokens/component`.
+
+<details>
+
+<summary>Button okur: 49 bileşen token'ı</summary>
+
+| Token | Değer | Bağlı olduğu |
+| --- | --- | --- |
+| `button.accent.fill` | `#ffd966` | `fill.accent.default` |
+| `button.accent.pressed` | `#f5c94a` | `fill.accent.pressed` |
+| `button.accent.text` | `#3a2462` | `text.on-accent` |
+| `button.critical.fill` | açık `#3a2462`, koyu `#f7f5ff` | `fill.critical.default` |
+| `button.critical.pressed` | açık `#241640`, koyu `#d7cbf7` | `fill.critical.pressed` |
+| `button.critical.text` | açık `#ffffff`, koyu `#3a2462` | `text.on-critical` |
+| `button.disabled.fill` | açık `#efe8fb`, koyu `#3a2462` | `fill.disabled` |
+| `button.disabled.text` | açık `#5f5180`, koyu `#b596e9` | `text.disabled` |
+| `button.gap` | 8 px | `space.xs` |
+| `button.height.default` | çocuk 56 px, yetişkin 48 px | `button.height.lg` |
+| `button.height.lg` | 56 px | `size.control.lg` |
+| `button.height.md` | 48 px | `size.control.md` |
+| `button.height.sm` | 40 px | `size.control.sm` |
+| `button.height.xl` | 64 px | `size.control.xl` |
+| `button.height.xs` | 32 px | `size.control.xs` |
+| `button.padding-block.default` | 8 px | `button.padding-block.lg` |
+| `button.padding-block.lg` | 8 px |  |
+| `button.padding-block.md` | 8 px |  |
+| `button.padding-block.sm` | 8 px |  |
+| `button.padding-block.xl` | 8 px |  |
+| `button.padding-block.xs` | 4 px |  |
+| `button.padding.default` | çocuk 28 px, yetişkin 20 px | `button.padding.lg` |
+| `button.padding.lg` | 28 px |  |
+| `button.padding.md` | 20 px |  |
+| `button.padding.sm` | 16 px |  |
+| `button.padding.xl` | 32 px |  |
+| `button.padding.xs` | 12 px |  |
+| `button.primary.fill` | açık `#8350da`, koyu `#b596e9` | `fill.primary.default` |
+| `button.primary.pressed` | açık `#7345c4`, koyu `#a98ae0` | `fill.primary.pressed` |
+| `button.primary.text` | açık `#ffffff`, koyu `#3a2462` | `text.on-primary` |
+| `button.quiet.border` | açık `#8066b4`, koyu `#9c86cc` | `border.control` |
+| `button.quiet.pressed` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
+| `button.quiet.text` | açık `#7345c4`, koyu `#d7cbf7` | `text.link` |
+| `button.radius.default` | çocuk 20 px, yetişkin 16 px | `button.radius.lg` |
+| `button.radius.lg` | 20 px | `radius.control.lg` |
+| `button.radius.md` | 16 px | `radius.control.md` |
+| `button.radius.sm` | 14 px | `radius.control.sm` |
+| `button.radius.xl` | 24 px | `radius.control.xl` |
+| `button.radius.xs` | 12 px | `radius.control.xs` |
+| `button.secondary.fill` | açık `#e3ddfc`, koyu `#5b4386` | `fill.secondary.default` |
+| `button.secondary.pressed` | açık `#d7cbf7`, koyu `#6b529b` | `fill.secondary.pressed` |
+| `button.secondary.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-secondary` |
+| `button.type.default` | çocuk Atkinson Hyperlegible Next 700, 20/1.2, yetişkin Atkinson Hyperlegible Next 700, 18/1.2 | `button.type.lg` |
+| `button.type.lg` | Atkinson Hyperlegible Next 700, 20/1.2 | `type.control.lg` |
+| `button.type.md` | Atkinson Hyperlegible Next 700, 18/1.2 | `type.control.md` |
+| `button.type.sm` | Atkinson Hyperlegible Next 700, 16/1.2 | `type.control.sm` |
+| `button.type.xl` | Atkinson Hyperlegible Next 700, 20/1.2 | `type.control.xl` |
+| `button.type.xs` | Atkinson Hyperlegible Next 700, 15/1.2 | `type.control.xs` |
+| `spinner.size.sm` | 24 px |  |
+
+</details>
+
+Doğrudan okuduğu anlamsal değerler: `line-width.control` `motion.fade`
+
+## Yakın bileşenler
+
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>IconButton</strong></td><td>Yalnızca ikonu görünen buton; adı ekran okuyucuya söylenir.</td><td><a href="icon-button.md">icon-button.md</a></td><td></td></tr><tr><td><strong>Link</strong></td><td>Başka bir sayfaya ya da belgeye götürür.</td><td><a href="link.md">link.md</a></td><td></td></tr><tr><td><strong>ActionBar</strong></td><td>Ekranın altındaki tek ana iş; içerik kayarken yerinde kalır.</td><td><a href="action-bar.md">action-bar.md</a></td><td></td></tr><tr><td><strong>AnswerOption</strong></td><td>Sorunun bir şıkkı; dokunmak cevap vermektir.</td><td><a href="answer-option.md">answer-option.md</a></td><td></td></tr></tbody></table>
