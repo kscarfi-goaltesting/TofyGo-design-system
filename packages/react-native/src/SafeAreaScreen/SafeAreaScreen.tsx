@@ -1,9 +1,9 @@
-import { use, useMemo, type ReactNode } from 'react';
-import { ScrollView, StatusBar, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
+import { use, useMemo, useRef, type ReactNode } from 'react';
+import { ScrollView, StatusBar, StyleSheet, View, type GestureResponderEvent, type LayoutChangeEvent, type NativeScrollEvent, type NativeSyntheticEvent, type ScrollViewInstance, type StyleProp, type ViewStyle } from 'react-native';
 import { SafeAreaInsetsContext, type EdgeInsets } from 'react-native-safe-area-context';
 import { screenEdges, surfaceThemes, type SafeAreaScreenProps as CoreSafeAreaScreenProps } from '@tofygo/core';
 import { Surface } from '../Surface/Surface.tsx';
-import { useTokens } from '../TofyProvider/context.ts';
+import { useReducedMotion, useTokens } from '../TofyProvider/context.ts';
 import { useEdges } from '../internal/edges.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { ScreenContext, useWindowInsets, WindowInsetsContext } from '../internal/screen.ts';
@@ -15,7 +15,8 @@ const none: EdgeInsets = { top: 0, right: 0, bottom: 0, left: 0 };
 const statusBar = { light: 'dark-content', dark: 'light-content' } as const;
 
 export function SafeAreaScreen({ children, tone, paw, scroll = false, footer, width = 'default', edges = screenEdges, testID, style, ref }: SafeAreaScreenProps) {
-  const { padding, gap, width: widths } = useTokens().safeAreaScreen;
+  const t = useTokens();
+  const { padding, gap, width: widths } = t.safeAreaScreen;
   const insets = use(SafeAreaInsetsContext) ?? none;
   const windowInsets = useWindowInsets();
   const kept = useMemo(() => Object.fromEntries(screenEdges.map((edge) => [edge, edges.includes(edge) ? insets[edge] : 0])) as unknown as EdgeInsets, [edges, insets]);
@@ -39,7 +40,8 @@ export function SafeAreaScreen({ children, tone, paw, scroll = false, footer, wi
           <View style={[styles.fill, { paddingTop: kept.top, paddingLeft: kept.left, paddingRight: kept.right }]}>
             <SafeAreaInsetsContext value={left}>
               {scroll ? (
-                <Scroller content={[inside, content]}>{children}</Scroller>
+                // Sondaki pay alttaki çubuktan taşan Tofy'nin başına da yer bırakır: son öğe onun arkasında kalmaz.
+                <Scroller content={[inside, content, hasFooter && { paddingBottom: bottom + t.space.md }]}>{children}</Scroller>
               ) : (
                 <ScreenContext value={room}>
                   <View style={[inside, content, styles.fill]}>{children}</View>
@@ -54,12 +56,68 @@ export function SafeAreaScreen({ children, tone, paw, scroll = false, footer, wi
   );
 }
 
+/**
+ * Basılan yer görünür kalır: cevaptan sonra alttan çubuk gelince kayan kutu kısalır, basılan şık onun dışında kalırsa
+ * ekran şıkkı çubuğun üstüne kaydırır. Web'de bunu çubuğun kendisi yapar.
+ */
+function useTouchedInView() {
+  const t = useTokens();
+  const reduced = useReducedMotion();
+  const ref = useRef<ScrollViewInstance>(null);
+  const at = useRef(0);
+  const size = useRef({ width: 0, height: 0 });
+  /** Basılan yer, içeriğin başından. */
+  const touched = useRef<number | null>(null);
+  return {
+    ref,
+    onScroll: ({ nativeEvent }: NativeSyntheticEvent<NativeScrollEvent>) => {
+      at.current = nativeEvent.contentOffset.y;
+    },
+    // Ekranı kaydıran dokunuş bir basış değildir.
+    onScrollBeginDrag: () => {
+      touched.current = null;
+    },
+    onTouchStart: ({ nativeEvent: { changedTouches } }: GestureResponderEvent) => {
+      const finger = changedTouches[0];
+      if (!finger) return;
+      ref.current?.measureInWindow((_x: number, top: number) => {
+        touched.current = finger.pageY - top + at.current;
+      });
+    },
+    onLayout: ({ nativeEvent: { layout } }: LayoutChangeEvent) => {
+      const before = size.current;
+      size.current = { width: layout.width, height: layout.height };
+      // Ekran dönünce içerik yeniden dizilir, eski yer bir şey anlatmaz.
+      if (layout.width !== before.width) touched.current = null;
+      if (touched.current === null || layout.height >= before.height) return;
+      const below = touched.current + t.size.touch + t.space.lg - (at.current + layout.height);
+      if (below > 0) ref.current?.scrollTo({ y: at.current + below, animated: !reduced });
+    },
+  };
+}
+
 /** Kayarken yalnızca bu parça yenilenir. */
 function Scroller({ content, children }: { content: StyleProp<ViewStyle>; children: ReactNode }) {
   const { scrolls, view } = useEdges(true);
+  const touched = useTouchedInView();
   return (
     // Kayan ekran klavyeyle de kayar. Sığan ekranda boş bir durak olmaz.
-    <ScrollView style={styles.fill} contentContainerStyle={content} keyboardShouldPersistTaps="handled" tabIndex={scrolls ? 0 : undefined} {...view}>
+    <ScrollView
+      style={styles.fill}
+      contentContainerStyle={content}
+      keyboardShouldPersistTaps="handled"
+      tabIndex={scrolls ? 0 : undefined}
+      {...view}
+      {...touched}
+      onScroll={(event) => {
+        view.onScroll(event);
+        touched.onScroll(event);
+      }}
+      onLayout={(event) => {
+        view.onLayout(event);
+        touched.onLayout(event);
+      }}
+    >
       {children}
     </ScrollView>
   );

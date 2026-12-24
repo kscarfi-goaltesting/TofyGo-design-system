@@ -1,6 +1,7 @@
-import { StatusBar, StyleSheet, View, type ViewStyle } from 'react-native';
+import { ScrollView, StatusBar, StyleSheet, View, type ViewStyle } from 'react-native';
 import { SafeAreaInsetsContext, type EdgeInsets } from 'react-native-safe-area-context';
 import { use, type ReactNode } from 'react';
+import { fireEvent } from '@testing-library/react-native';
 import { render } from '../../test/render.tsx';
 import { Text } from '../Text/Text.tsx';
 import { SafeAreaScreen } from './SafeAreaScreen.tsx';
@@ -76,5 +77,50 @@ describe('SafeAreaScreen', () => {
     await render(screen('street-light'));
     expect(colored).toHaveBeenLastCalledWith(expect.objectContaining({ barStyle: 'dark-content' }));
     colored.mockRestore();
+  });
+
+  it('basılan yer çubuk gelince altında kalıyorsa ekran onu yukarı kaydırır; görünüyorsa yerinden oynamaz', async () => {
+    type Scroll = { scrollTo: (to: object) => void; measureInWindow: (done: (x: number, y: number) => void) => void };
+    const scrollTo = jest.spyOn(ScrollView.prototype as unknown as Scroll, 'scrollTo').mockImplementation(() => {});
+    const measure = jest.spyOn(ScrollView.prototype as unknown as Scroll, 'measureInWindow').mockImplementation((done) => done(0, 20));
+    const { getByTestId } = await render(
+      <SafeAreaScreen scroll>
+        <View testID="option" />
+      </SafeAreaScreen>,
+    );
+    const option = getByTestId('option');
+    let box = option;
+    while (!box.props.contentContainerStyle) box = box.parent!;
+    const height = (value: number, width = 844) => fireEvent(box, 'layout', { nativeEvent: { layout: { width, height: value } } });
+    const touch = (pageY: number) => fireEvent(option, 'touchStart', { nativeEvent: { changedTouches: [{ pageY }] } });
+    await height(370);
+    await touch(60);
+    await height(260);
+    expect(scrollTo).not.toHaveBeenCalled();
+    await height(370);
+    await touch(320);
+    await height(260);
+    // Basılan yer 300, altında şıkkın kalanına ve Tofy'nin başına 80 yer: 380 - 260.
+    expect(scrollTo).toHaveBeenLastCalledWith({ y: 120, animated: true });
+    scrollTo.mockClear();
+    // Kaydıran dokunuş basış sayılmaz.
+    await height(370);
+    await touch(320);
+    await fireEvent(box, 'scrollBeginDrag');
+    await height(260);
+    expect(scrollTo).not.toHaveBeenCalled();
+    scrollTo.mockRestore();
+    measure.mockRestore();
+  });
+
+  it('kayan ekranda alttaki çubuktan taşan Tofy son öğeyi örtmez: içeriğin sonunda ona da yer vardır', async () => {
+    const screen = await render(
+      <SafeAreaScreen scroll footer={<Text>Bar</Text>}>
+        <Text>Istanbul</Text>
+      </SafeAreaScreen>,
+    );
+    let box = screen.getByText('Istanbul').parent;
+    while (box && !box.props.contentContainerStyle) box = box.parent;
+    expect(StyleSheet.flatten(box?.props.contentContainerStyle as ViewStyle)).toMatchObject({ paddingBottom: 24 + 24 });
   });
 });

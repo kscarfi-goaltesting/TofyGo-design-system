@@ -63,7 +63,7 @@ export const Overview: Story = {
               Istanbul
             </Heading>
             <Text>Four words are waiting for you.</Text>
-            <Button>Let's go</Button>
+            <Button>Let’s go</Button>
           </Stack>
         </Card>
       </>
