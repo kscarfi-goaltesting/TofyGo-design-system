@@ -186,7 +186,6 @@ export const enMessages = {
   SkipLink: { content: 'Skip to content' },
 
   // Açılır katman
-  Sheet: { handle: 'Drag down to close' },
   Toast: { region: 'Messages' },
   /** İkonun okunuşu. Banner ve Toast da bunu kullanır. */
   Alert: { info: 'Note', correct: 'Done', 'not-yet': 'Not yet', critical: 'Important' },

@@ -1,4 +1,4 @@
-import { Children, createContext, Fragment, use } from 'react';
+import { Children, Fragment, use } from 'react';
 import { StyleSheet, Text as NativeText, View } from 'react-native';
 import type { ListItemProps as CoreListItemProps, ListProps as CoreListProps } from '@tofygo/core';
 import { CheckCircleIcon, ChevronRightIcon } from '@tofygo/icons';
@@ -8,6 +8,7 @@ import { Icon } from '../Icon/Icon.tsx';
 import { TokensContext, useTokens } from '../TofyProvider/context.ts';
 import { useRowItem } from '../internal/container.tsx';
 import { InkContext } from '../internal/ink.ts';
+import { ListContext } from '../internal/list.ts';
 import { Mark } from '../internal/Mark.tsx';
 import type { NativeProps } from '../internal/native-props.ts';
 import { PressBox, pressedState } from '../internal/press.tsx';
@@ -16,8 +17,6 @@ import { fromTokens } from '../internal/styles.ts';
 
 export interface ListProps extends CoreListProps, NativeProps {}
 export interface ListItemProps extends CoreListItemProps, NativeProps {}
-
-const ListContext = createContext(false);
 
 /** Kapalı satırda ikonlar ve verilen parçalar da yazının rengindedir. */
 const disabledTokens = fromTokens((t: Tokens) => {

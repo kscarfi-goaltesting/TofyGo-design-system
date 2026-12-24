@@ -1,0 +1,20 @@
+{
+  "$description": "DropdownMenu ve ContextMenu. Kabı overlay.json, satırı option.json içindedir",
+  "menu": {
+    "width": {
+      "$type": "dimension",
+      "sm": {
+        "$value": {
+          "value": 240,
+          "unit": "px"
+        }
+      },
+      "md": {
+        "$value": {
+          "value": 280,
+          "unit": "px"
+        }
+      }
+    }
+  }
+}

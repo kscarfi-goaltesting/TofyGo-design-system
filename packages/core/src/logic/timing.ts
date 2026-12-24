@@ -44,6 +44,8 @@ export const timing = {
   toastWithAction: 10_000,
   /** Yazarak seçmede iki tuş arasındaki en uzun ara. */
   typeahead: 1000,
+  /** Fare durduktan ya da parmak bastıktan sonra açıklamanın açılması. */
+  tooltip: 500,
   /** Art arda artan sayı bu kadar bekleyip bir kez duyurulur. */
   inkBatch: 600,
 } as const;

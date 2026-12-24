@@ -7,6 +7,8 @@ import tofygoTokens from '@tofygo/tokens/postcss';
 /** Bileşenler ve çekirdeğin hook'ları gerçek tarayıcıda denenir. `TOFYGO_BROWSERS=chromium,firefox,webkit` ile üçü birden. */
 const browsers = (process.env.TOFYGO_BROWSERS ?? 'chromium').split(',') as ('chromium' | 'firefox' | 'webkit')[];
 const local = '/opt/pw-browsers/chromium';
+/** React Aria'dan alınan parçalar baştan hazırlanır; test sırasında bulunursa sayfa yenilenir ve test düşer. */
+const behaviors = ['Dialog', 'Disclosure', 'DisclosureGroup', 'I18nProvider', 'Menu', 'Modal', 'Popover', 'Tabs', 'Toast', 'Tooltip', 'Slider', 'Select', 'ComboBox', 'ListBox', 'Calendar', 'DatePicker', 'TimeField', 'TagGroup', 'Toolbar'];
 
 export default defineConfig({
   plugins: [react()],
@@ -14,7 +16,7 @@ export default defineConfig({
   resolve: { dedupe: ['react', 'react-dom', 'vitest-browser-react', 'vitest'] },
   server: { fs: { allow: ['../..'] } },
   optimizeDeps: {
-    include: ['react', 'react-dom/client', 'react/jsx-runtime', 'react/jsx-dev-runtime', 'vitest-browser-react', 'vitest-browser-react/pure', 'axe-core', 'lottie-web/build/player/lottie_light.js'],
+    include: ['react', 'react-dom/client', 'react/jsx-runtime', 'react/jsx-dev-runtime', 'vitest-browser-react', 'vitest-browser-react/pure', 'axe-core', 'lottie-web/build/player/lottie_light.js', 'react-aria/useFocusVisible', 'react-stately/useTooltipTriggerState', ...behaviors.map((name) => `react-aria-components/${name}`)],
   },
   test: {
     include: ['src/**/*.test.tsx', '../core/test/hooks/**/*.test.tsx'],

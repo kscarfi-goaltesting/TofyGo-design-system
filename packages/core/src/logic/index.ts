@@ -18,6 +18,7 @@ export * from './locale.ts';
 export * from './machine.ts';
 export * from './match-pairs.ts';
 export * from './memory-game.ts';
+export * from './menu.ts';
 export * from './monotonic.ts';
 export * from './number-input.ts';
 export * from './pagination.ts';

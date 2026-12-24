@@ -47,6 +47,7 @@ node scripts/shot.ts x--default --out KLASÖR --press 'button' --one     # bası
 ```
 
 - İki Storybook zaten açık: web 6006, native 6007. Yenisini başlatma, durdurma.
+- Bir komutun çıktısı uzunsa dosyaya yaz ve yalnızca `✗`, `FAIL`, `error` satırlarına bak.
 - `check` ağır adımları sıraya koyar. Elle ağır komut koşacaksan başına `scripts/slot.sh` yaz.
 - Görüntüler scratchpad'e yazılır, depoya değil.
 - "Başka dosyalarda hata var" notu seni ilgilendirmez: aynı anda başkaları da çalışıyor. Hikâye başka bir dosya yüzünden açılmıyorsa yarım dakika bekle.
@@ -114,10 +115,18 @@ export function Chip({ children, selected, onPress, size = 'md', disabled, testI
 | `useReducedMotion` | Yalnızca JavaScript'in bilmesi gereken yerde. CSS bunu token'dan zaten alır |
 | `SvgArt`, `playLottie` | Marka çizimi, Lottie |
 | `TriggerProvider` | Açılan katman kendi butonuna bağlanır |
+| `AnchoredLayer`, `ModalLayer` | Butona bağlı panel ve perdeli pencere: yer, odak, hareket, dar pencerede alttan panel |
+| `Choice`, `ChoiceBox`, `tg-choices` | Kutu ya da daire, etiketi ve açıklamasıyla bir seçim satırı |
+| `FieldAction` | Alanın içindeki küçük buton: temizle, göster, artır |
+| `Notice` | Alert ve Banner'ın ortak kutusu |
+| `Slide` | Seçilenin altında kayan zemin |
+| `useDisabled(disabled)` | Kapalı bir `Fieldset` içindeki kontrol de kapanır |
 | `useScope()` | Gövdeye çizilen katmana tetikleyicinin modlarını taşır |
 | `useEffects()` | `sound(ad)`, `haptic(ad)` |
 | `tg-hidden` | Yalnızca ekran okuyucunun okuduğu yazı |
-| `tg-fade`, `tg-rise`, `tg-slide-up`, `tg-turn` | Ortak anahtar kareler |
+| `tg-fade`, `tg-rise`, `tg-settle`, `tg-slide-up`, `tg-turn` | Ortak anahtar kareler |
+
+Native'de aynı adlı karşılıkları vardır. Ayrıca: `announce(text)`, `useAnnounceChange(text)` (butonun değiştirdiği değer okunur), `moveFocus`, `PawPrint`, `rise`, `settleFrom`, `slideUp`, `fade`.
 
 Davranışı zor olanlar `react-aria-components` alt yolundan gelir: `import { Tabs } from 'react-aria-components/Tabs'`. Hangileri olduğu ve kendi eklememiz gerekenler: `docs/decisions/0004-web-davranis-katmani.md`. Denenmiş örnekler `docs/olcumler/davranis-katmani/src/` içinde. RAC'ın `className` ve `data-*` durumlarını bizim sınıf adlarımızla kullan. RAC kendi olay adını kullansa da bizim prop adımız `onPress` kalır.
 
@@ -308,3 +317,8 @@ Test bir kuralı anlatır ve adı Türkçe bir cümledir: "ilk yanlışta doğru
 - Yükleme yazısı butona sığmadı: yeri baştan ayrılmamıştı.
 - Odak halkası dokunuşta da göründü: `:focus` yerine `:focus-visible`.
 - Test yalnızca bileşenin çizildiğini sınadı ve bozuk klavye davranışı geçti.
+- Native `animate()` gidip gelen hareketi bilmez: `alternate` yerine `'0%'`, `'50%'`, `'100%'` kareleri yazılır.
+- Native'de ham bir `paddingHorizontal: 2` denetimden döndü: ölçü her zaman token'dan gelir.
+- axe, belirme bitmeden koştu ve yarı saydam yazıda kontrast hatası verdi. Test önce hareketin bitmesini bekler.
+- Gizli yazı komşusuyla birleşip okundu ("lettersdone"). Gizli parçanın başına ve sonuna noktalama konur.
+- jest'te `getByRole` yalnızca `accessible` öğeyi bulur; grup için `getByLabelText`, açık katmanın içi için `includeHiddenElements: true` gerekir.

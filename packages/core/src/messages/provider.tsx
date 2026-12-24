@@ -69,7 +69,7 @@ export function MessagesProvider({ messages, children }: Pick<LocaleProviderProp
   return <LocaleProvider messages={messages}>{children}</LocaleProvider>;
 }
 
-/** Bileşenin göstereceği hazır metinler: `useMessages().Sheet.handle`. */
+/** Bileşenin göstereceği hazır metinler: `useMessages().Tooltip.label`. */
 export function useMessages(): Messages {
   return useContext(LocaleContext).messages;
 }

@@ -27,6 +27,16 @@
       },
       "$description": "Butonuna bağlı panel ile ekranın kenarı arası. Web'de React Aria'nın varsayılanı budur"
     },
+    "list-padding": {
+      "$type": "dimension",
+      "$value": "{space.xs}",
+      "$description": "İçeriği satır listesi olan panel: menü, Select, Combobox. Satırın iç boşluğuyla birlikte 24 px eder"
+    },
+    "tallest": {
+      "$type": "number",
+      "$value": 0.9,
+      "$description": "Alttan gelen panelin en büyük yüksekliği, ekranın oranı. Üstte sayfadan bir şerit kalır"
+    },
     "handle-width": {
       "$type": "dimension",
       "$value": {

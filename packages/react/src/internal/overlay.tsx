@@ -10,24 +10,24 @@
  * hangi butona bağlı ve açık mı olduğu bağlamdan gelir:
  *   <Select><Button />…<AnchoredLayer title={label}><ListBox>…</ListBox></AnchoredLayer></Select>
  */
-import { use, useEffect, useId, useRef, useState, useSyncExternalStore, type HTMLAttributes, type PointerEvent, type ReactNode, type Ref, type RefObject } from 'react';
+import { use, useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore, type HTMLAttributes, type PointerEvent, type ReactNode, type Ref, type RefObject } from 'react';
+import { setInteractionModality } from 'react-aria/useFocusVisible';
 import { Dialog, OverlayTriggerStateContext } from 'react-aria-components/Dialog';
 import { I18nProvider } from 'react-aria-components/I18nProvider';
 import { Modal, ModalOverlay } from 'react-aria-components/Modal';
 import { Popover, type PopoverProps } from 'react-aria-components/Popover';
-import { useLocale, useMessages } from '@tofygo/core';
+import { useMessages } from '@tofygo/core';
 import { CloseIcon } from '@tofygo/icons';
 import { breakpoints } from '@tofygo/tokens';
 import { Heading } from '../Heading/Heading.tsx';
 import { IconButton } from '../IconButton/IconButton.tsx';
 import { Text } from '../Text/Text.tsx';
-import { useScope } from '../TofyProvider/context.ts';
 import { cx } from './cx.ts';
 import { useInterrupt } from './interrupt.ts';
+import { useLayer } from './layer.ts';
 import { PreviewContext } from './preview.ts';
 import { useMergedRef } from './refs.ts';
 import { TriggerProvider } from './trigger.tsx';
-
 
 const wide = `(min-width: ${breakpoints.md}px)`;
 const watchWidth = (notify: () => void) => {
@@ -63,12 +63,14 @@ export interface AnchoredLayerProps extends LayerProps {
   header?: boolean | undefined;
   /** Dar pencerede de öğesinin yanında kalsın: klavye açıkken yazılan Combobox. */
   stay?: boolean | undefined;
+  /** İçerik bir satır listesiyse kap dar boşluk bırakır: satırların kendi iç boşluğu vardır. */
+  list?: boolean | undefined;
   /** Yer bir öğeden değil bir noktadan ölçülecekse: sağ tık. */
   getTargetRect?: PopoverProps['getTargetRect'];
 }
 
 /** Bir öğeye bağlı panel. Genişliğini bileşenin sınıfı `--_width` ile verir. */
-export function AnchoredLayer({ anchor, title, header = false, stay = false, placement = 'bottom', getTargetRect, size, className, id, testID, children, ref }: AnchoredLayerProps) {
+export function AnchoredLayer({ anchor, title, header = false, stay = false, list = false, placement = 'bottom', getTargetRect, size, className, id, testID, children, ref }: AnchoredLayerProps) {
   const layer = useLayer();
   const inherited = use(OverlayTriggerStateContext);
   const narrow = useNarrowWindow() && !stay;
@@ -76,7 +78,8 @@ export function AnchoredLayer({ anchor, title, header = false, stay = false, pla
   const titled = header || (narrow && !preview);
   const titleId = useId();
   const close = () => (anchor ? anchor.onOpenChange(false) : inherited?.close());
-  const root = { ...layer.root, id, 'data-size': size, 'data-testid': testID, 'aria-label': titled ? undefined : title, 'aria-labelledby': titled ? titleId : undefined, className: cx('tg-overlay tg-scope', className) };
+  useKeyboardFocus(anchor?.isOpen ?? false);
+  const root = { ...layer.root, id, 'data-size': size, 'data-list': list || undefined, 'data-testid': testID, 'aria-label': titled ? undefined : title, 'aria-labelledby': titled ? titleId : undefined, className: cx('tg-overlay tg-scope', className) };
   const content = (sheet: boolean) => (
     <Frame title={titled ? title : undefined} titleId={titleId} onClose={close} drag={sheet}>
       {children}
@@ -124,6 +127,7 @@ export function ModalLayer({ open, onOpenChange, form, size, title, description,
   const preview = use(PreviewContext);
   const titleId = useId();
   const descriptionId = useId();
+  useKeyboardFocus(open);
   const labels = { 'aria-labelledby': titleId, 'aria-describedby': description ? descriptionId : undefined };
   const root = { ...layer.root, className: 'tg-overlay tg-scope', 'data-form': form, 'data-modal': '' };
   const panel = { id, 'data-size': size, 'data-testid': testID, className: cx('tg-overlay__panel', className) };
@@ -155,11 +159,14 @@ export function ModalLayer({ open, onOpenChange, form, size, title, description,
   );
 }
 
-/** Gövdeye çizilen kökün taşıdıkları: tetikleyicinin temasını, kitlesini, kontrastını ve dilini yitirmesin. */
-function useLayer() {
-  const ref = useRef<HTMLElement>(null);
-  const { tag } = useLocale();
-  return { ref, locale: tag, root: { ...useScope(), lang: tag } };
+/**
+ * Tarayıcı, butona Enter ile basılmasını ekran okuyucu tıklaması gibi bildirir; React Aria da odağı geçişler bitene kadar
+ * bekletir. Odak halkası görünüyorsa basan klavyedir: odak beklemeden katmana geçer, hemen basılan Escape de çalışır.
+ */
+function useKeyboardFocus(isOpen: boolean) {
+  useLayoutEffect(() => {
+    if (isOpen && document.activeElement?.matches(':focus-visible')) setInteractionModality('keyboard');
+  }, [isOpen]);
 }
 
 /** Geliş ya da gidiş sürerken ekrana dokunulursa katman beklemeden son hâline geçer. */

@@ -1,0 +1,8 @@
+/* Kabı `overlay.css`, satırları `options.css` içindedir. */
+.tg-menu:where([data-form='anchored']) {
+  --_width: var(--tg-menu-width-md);
+}
+
+.tg-menu:where([data-form='anchored'][data-size='sm']) {
+  --_width: var(--tg-menu-width-sm);
+}

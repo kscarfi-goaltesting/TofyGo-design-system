@@ -152,7 +152,6 @@ export const trMessages: Messages = {
   Stepper: { position: (step, count) => `${step}. adım, toplam ${count}`, done: 'Tamam', current: 'Buradasın', ahead: 'Sonra' },
   SkipLink: { content: 'İçeriğe geç' },
 
-  Sheet: { handle: 'Kapatmak için aşağı çek' },
   Toast: { region: 'Bildirimler' },
   Alert: { info: 'Bilgi', correct: 'Tamam', 'not-yet': 'Henüz değil', critical: 'Önemli' },
   Tooltip: { label: 'Daha fazla bilgi' },

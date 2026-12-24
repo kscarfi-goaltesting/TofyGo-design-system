@@ -7,8 +7,7 @@
   z-index: var(--tg-layer-overlay);
   outline: none;
   --_width: 100%;
-  /* token-dışı: oran. Alttan gelen panelin üstünde sayfadan bir şerit kalır. */
-  --_tallest: 0.9;
+  --_tallest: var(--tg-overlay-tallest);
   --_padding: var(--tg-overlay-padding);
   --_enter: var(--tg-motion-open);
   --_x: 0px;
@@ -84,6 +83,11 @@
   padding-block-start: var(--tg-overlay-gap);
 }
 
+/* Satır listesi: yazı başlıkla aynı hizada başlar, çünkü satırın kendi iç boşluğu vardır. */
+.tg-overlay:where([data-list]) .tg-overlay__body {
+  padding: var(--tg-overlay-list-padding);
+}
+
 .tg-overlay__actions {
   display: flex;
   flex: none;
@@ -93,6 +97,17 @@
   justify-content: flex-end;
   padding: 0 var(--_padding) var(--_padding);
   border-block-start: var(--tg-line-width-divider) solid transparent;
+}
+
+/* Dar panelde butonlar satırı doldurur, sığmayan alt satıra iner: başparmak ana butonu aramaz. */
+.tg-overlay__actions > * {
+  flex: 1 1 auto;
+}
+
+@container (min-width: tg(breakpoint.sm)) {
+  .tg-overlay__actions > * {
+    flex: 0 1 auto;
+  }
 }
 
 .tg-overlay__actions:where([data-scrolls]) {
@@ -117,7 +132,7 @@
   inset-block-end: calc(100% - var(--visual-viewport-height, 100%));
   inline-size: 100%;
   max-inline-size: var(--tg-size-content-default);
-  max-block-size: calc(var(--visual-viewport-height, 100%) * var(--_tallest));
+  max-block-size: min(calc(var(--visual-viewport-height, 100%) * var(--_tallest)), calc(var(--visual-viewport-height, 100%) - env(safe-area-inset-top)));
   margin-inline: auto;
   padding-block-end: env(safe-area-inset-bottom);
   border-width: var(--tg-line-width-control) 0 0;
@@ -257,6 +272,7 @@
   position: relative;
   inset: auto;
   max-block-size: none;
+  border-inline-width: var(--tg-line-width-control);
 }
 
 @media (forced-colors: active) {

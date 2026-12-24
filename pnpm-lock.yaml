@@ -306,6 +306,9 @@ catalogs:
     react:
       specifier: 19.3.0
       version: 19.3.0
+    react-aria:
+      specifier: 3.54.0
+      version: 3.54.0
     react-aria-components:
       specifier: 1.23.0
       version: 1.23.0
@@ -336,6 +339,9 @@ catalogs:
     react-native-worklets:
       specifier: 0.13.3
       version: 0.13.3
+    react-stately:
+      specifier: 3.52.0
+      version: 3.52.0
     shiki:
       specifier: 4.8.2
       version: 4.8.2
@@ -837,12 +843,18 @@ importers:
       react:
         specifier: 'catalog:'
         version: 19.3.0
+      react-aria:
+        specifier: 'catalog:'
+        version: 3.54.0(@types/react@19.3.4)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       react-aria-components:
         specifier: 'catalog:'
         version: 1.23.0(@types/react@19.3.4)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       react-dom:
         specifier: 'catalog:'
         version: 19.3.0(react@19.3.0)
+      react-stately:
+        specifier: 'catalog:'
+        version: 3.52.0(@types/react@19.3.4)(react@19.3.0)
       tsdown:
         specifier: 'catalog:'
         version: 0.23.11(typescript@6.0.3)
