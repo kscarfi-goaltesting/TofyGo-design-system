@@ -1,7 +1,7 @@
 import { page, userEvent } from 'vitest/browser';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ChartIcon, ClassIcon, PrinterIcon } from '@tofygo/icons';
-import { expectNoAxeProblems, render } from '../../test/render.tsx';
+import { expectNoAxeProblems, render, touchGap } from '../../test/render.tsx';
 import { Logo } from '../Logo/Logo.tsx';
 import { SideNavigation } from './SideNavigation.tsx';
 
@@ -82,5 +82,21 @@ describe('SideNavigation', () => {
     await userEvent.click(getByRole('button', { name: 'Make the menu narrow' }));
     expect(onCollapsedChange).toHaveBeenCalledWith(true);
     await expect.element(getByRole('button', { name: 'Make the menu narrow' })).toBeVisible();
+  });
+
+  it('dokunma alanları arasında en az 8 piksel kalır', async () => {
+    const { container } = await render(<SideNavigation items={items} value="class" onCollapsedChange={() => {}} />, { audience: 'adult' });
+    expect(touchGap([...container.querySelectorAll('button')])).toBeGreaterThanOrEqual(8);
+  });
+
+  it('daralınca logo kendiliğinden uygulama simgesine geçer, yeri değişmez', async () => {
+    const { getByRole, container } = await render(<SideNavigation items={items} value="class" onCollapsedChange={() => {}} header={<Logo size="sm" />} />, { audience: 'adult' });
+    const list = () => container.querySelector('ul')!.getBoundingClientRect().top;
+    const before = list();
+    expect(container.querySelector('.tg-logo__word')).not.toBeNull();
+    await userEvent.click(getByRole('button', { name: 'Make the menu narrow' }));
+    await expect.poll(() => container.querySelector('.tg-logo__icon')).not.toBeNull();
+    expect(container.querySelector('.tg-logo__word')).toBeNull();
+    expect(list()).toBe(before);
   });
 });

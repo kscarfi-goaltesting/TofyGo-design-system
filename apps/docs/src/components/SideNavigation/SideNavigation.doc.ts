@@ -11,7 +11,7 @@ export default {
   anatomy: {
     story: 'Adult',
     parts: [
-      { name: 'Üst bölüm', selector: '.tg-side-navigation__header', text: 'Çoğunlukla logo. Daralınca logo menünün enine sığar.' },
+      { name: 'Üst bölüm', selector: '.tg-side-navigation__header', text: 'Çoğunlukla logo. Menü daralınca logo uygulama simgesine döner.' },
       { name: 'Seçili sayfa', selector: '[data-selected] .tg-navigation__pillow', text: 'Kelimenin ve ikonun altındaki yastık.' },
       { name: 'Alt bölüm', selector: '.tg-side-navigation__end', text: 'Hangi sınıfa ya da çocuğa bakıldığı. Daralınca gizlenir.' },
       { name: 'Daraltma butonu', selector: '.tg-side-navigation__toggle', text: 'İsteğe bağlı. `onCollapsedChange` verilince çıkar.' },
@@ -23,12 +23,14 @@ export default {
     { id: 'open-first', do: 'Menü açık başlar, isteyen daraltır.', dont: 'Yalnızca ikonlar var, genişletme butonu yok.', why: 'Yeni gelen öğretmen ikonların anlamını bilmez. Daralmayı bilen seçer.' },
   ],
   behavior: [
-    { topic: 'Daralınca', text: 'Kelimeler gizlenir, ikonlar yerinden oynamaz. Ad, üzerine gelince ya da odakla açılır; dokunmatik ekranda basılı tutulur.' },
+    { topic: 'Dar kap', text: 'Dar menüde kelimeler gizlenir, ikonlar yerinden oynamaz. Ad, üzerine gelince ya da odakla açılır; dokunmatik ekranda basılı tutulur.' },
     { topic: 'Alt bölüm', text: 'Dar menüde gizlenir. Her an gereken bir sayfa alt bölüme değil öğelere konur.' },
-    { topic: 'Üst bölüm', text: 'Dar menüde de durur. İstenirse orada `Logo` yerine uygulama simgesi verilir.' },
+    { topic: 'Üst bölüm', text: 'Dar menüde de durur. Oradaki `Logo` uygulama simgesine kendiliğinden geçer.' },
     { topic: 'Uzun liste', text: 'Ekrana sığmayan menü kendi içinde kayar, sayfa yerinde kalır.' },
     { topic: 'Uzun kelime', text: 'İki satıra iner, kesilmez.' },
     { topic: 'Boylar', text: 'Boy verilmezse çocukta `lg`, yetişkinde `md` olur.' },
+    { topic: 'Boş hâl', text: 'Yoktur: en az iki sayfa verilir. Alt ve üst bölüm verilmezse yeri de kalmaz.' },
+    { topic: 'Hata hâli', text: 'Menü hatayı göstermez. Açılamayan sayfa kendi içinde anlatır, menü kullanılır kalır.' },
   ],
   motion: {
     story: 'Default',

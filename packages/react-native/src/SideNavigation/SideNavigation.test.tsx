@@ -1,4 +1,5 @@
 import { fireEvent, userEvent } from '@testing-library/react-native';
+import { StyleSheet } from 'react-native';
 import { ChartIcon, ClassIcon } from '@tofygo/icons';
 import { render } from '../../test/render.tsx';
 import { Text } from '../Text/Text.tsx';
@@ -49,5 +50,10 @@ describe('SideNavigation', () => {
     expect(view).toHaveProp('showsVerticalScrollIndicator', false);
     await fireEvent(view, 'contentSizeChange', 280, 900);
     expect(view).toHaveProp('showsVerticalScrollIndicator', true);
+  });
+
+  it('öğelerin arasında 8 nokta kalır', async () => {
+    const { getByLabelText } = await render(<SideNavigation items={items} value="class" />);
+    expect(StyleSheet.flatten(getByLabelText('Main').props.style)).toMatchObject({ gap: 8 });
   });
 });

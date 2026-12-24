@@ -63,10 +63,7 @@
     },
     "gap": {
       "$type": "dimension",
-      "$value": {
-        "value": 4,
-        "unit": "px"
-      },
+      "$value": "{offset.touch}",
       "$description": "İki satır arası"
     },
     "section-gap": {
