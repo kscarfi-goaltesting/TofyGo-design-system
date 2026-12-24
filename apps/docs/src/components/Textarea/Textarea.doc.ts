@@ -1,0 +1,51 @@
+import type { ComponentDoc } from '../../doc.ts';
+
+export default {
+  summary: 'Birkaç cümlelik yazı alır ve yazı geldikçe uzar.',
+  when: ['Çocuk bir iki cümle yazacaksa.', 'Öğretmen sınıfa not bırakacaksa.', 'Yetişkin bir sorunu kendi sözleriyle anlatacaksa.'],
+  whenNot: [
+    { text: 'Cevap bir iki kelimeyse', use: 'TextField' },
+    { text: 'Çocuk bir kelimeyi harf harf kuracaksa', use: 'SpellRow' },
+    { text: 'Cevap birkaç seçenekten biriyse', use: 'AnswerGroup' },
+  ],
+  anatomy: {
+    story: 'WithLimit',
+    parts: [
+      { name: 'Etiket', selector: '.tg-field__label', text: 'Ne yazılacağını söyler. Yazmaya başlayınca da yerinde durur.' },
+      { name: 'Kutu', selector: '.tg-field__box', text: 'Üç satırla başlar, yazıyla uzar. Sekiz satırdan sonrası içeride kayar.' },
+      { name: 'Kalan harf', selector: '.tg-field__aside', text: 'Yalnızca sınır varsa görünür. Kalanı yazıyla söyler.' },
+    ],
+  },
+  rules: [
+    { id: 'concrete-prompt', do: 'Etiket tek bir şey soruyor.', dont: 'Etiket yalnızca "yaz" diyor.', why: 'Boş sayfa çocuğu durdurur. Somut bir soru ilk kelimeyi buldurur.' },
+    { id: 'room-for-answer', do: 'Kısa cevap tek satırlık alanda.', dont: 'Kısa cevap üç satırlık alanda.', why: 'Kutunun boyu ne kadar yazılacağını anlatır. Büyük kutu, tek kelimeyi eksik gösterir.' },
+    { id: 'limit-first', do: 'Kalan harf yazarken görünüyor.', dont: 'Sınır yazı bitince söyleniyor.', why: 'Yazılanı sonradan silmek emek kaybıdır. Sınırı bilen kişi cümlesini baştan ona göre kurar.' },
+    { id: 'label-stays', do: 'Soru etikette.', dont: 'Soru yer tutucuda.', why: 'Yer tutucu ilk harfte kaybolur. Çocuk ne sorulduğunu unutur ve yazdığını siler.' },
+  ],
+  behavior: [
+    { topic: 'Yazı uzadıkça', text: 'Kutu her satırda uzar, sayfa birlikte aşağı iner. `maxRows` dolunca yazı kutunun içinde kayar.' },
+    { topic: 'Tek satırla başlama', text: '`minRows` 1 ise kutu aynı boydaki TextField ile eşit yüksekliktedir.' },
+    { topic: 'Sınır dolunca', text: 'Yeni harf eklenmez. "The field is full." yazar ve ekran okuyucu bunu söyler.' },
+    { topic: 'Enter', text: 'Yeni satır açar, formu göndermez. Göndermek için ayrı bir buton gerekir.' },
+    { topic: 'Kapalıyken', text: 'Yazı okunur kalır ama değiştirilemez. Kopyalanması gerekiyorsa `readOnly` ver.' },
+  ],
+  motion: { moments: [] },
+  writing: {
+    rules: ['Etiket soru ya da fiildir: "What did you see?", "Describe the problem".', 'Açıklama ne kadar yazılacağını söyler, neyin yazılacağını değil.', 'Yer tutucu cümlenin başını verir: "I saw a…".', 'Sonuç cümlesi bir sonraki adımı söyler.'],
+    examples: [
+      { audience: 'child', good: 'What did you see?', bad: 'Write something here' },
+      { audience: 'child', good: 'Add one more sentence.', bad: 'Your answer is too short!' },
+      { audience: 'adult', good: 'Describe the problem', bad: 'Message' },
+      { audience: 'adult', good: 'Keep it under 80 characters.', bad: 'Limit exceeded' },
+    ],
+  },
+  accessibility: {
+    keyboard: [
+      { keys: 'Tab', does: 'Alana gelir ve alandan çıkar. Sekme boşluğu yazmaz.' },
+      { keys: 'Enter', does: 'Yeni satır açar.' },
+    ],
+    says: ['What did you see?, text area, Two sentences are enough.', 'Note to the class, text area, 50 characters left', 'The field is full.'],
+    notes: ['Kalan harf her tuşta söylenmez: yalnızca alana gelince ve sınır dolunca.', 'Yazının dili ekranın dilinden farklıysa `lang` ver. Ekran okuyucu doğru sesle okur.'],
+  },
+  related: ['TextField', 'SpellRow', 'AnswerGroup'],
+} satisfies ComponentDoc;
