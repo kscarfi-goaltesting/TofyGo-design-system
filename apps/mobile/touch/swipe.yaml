@@ -7,9 +7,9 @@ name: SwipeActions satırı kayar, menüsü açılır
     env:
       STORY: swipe-actions--default
 - swipe:
-    from: Deniz.*
-    direction: LEFT
-    duration: 300
+    start: 75%, 12%
+    end: 15%, 12%
+    duration: 400
 - waitForAnimationToEnd
 - takeScreenshot: kaydirma-acik
 - tapOn: Deniz.*
