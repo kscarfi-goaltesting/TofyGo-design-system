@@ -1,0 +1,98 @@
+{
+  "$description": "Accordion: bölüm satırı, ok ve içerik",
+  "accordion": {
+    "height": {
+      "$type": "dimension",
+      "md": {
+        "$value": "{size.control.md}"
+      },
+      "lg": {
+        "$value": "{size.control.lg}"
+      }
+    },
+    "gap": {
+      "$type": "dimension",
+      "md": {
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        }
+      },
+      "lg": {
+        "$value": "{space.sm}"
+      }
+    },
+    "padding-block": {
+      "$type": "dimension",
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "$description": "Bölümün adı iki satıra inince üst ve alt boşluk"
+    },
+    "bleed": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$description": "Basılı zeminin yazıdan taşan payı, ListItem ile aynıdır"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.inner}"
+    },
+    "row-gap": {
+      "$type": "dimension",
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      },
+      "$description": "Satır ile çizginin arası"
+    },
+    "content-gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "İçeriğin altındaki boşluk"
+    },
+    "title": {
+      "$type": "typography",
+      "md": {
+        "$value": "{type.label}"
+      },
+      "lg": {
+        "$value": "{type.question}"
+      }
+    },
+    "text": {
+      "$type": "color",
+      "default": {
+        "$value": "{text.default}"
+      },
+      "disabled": {
+        "$value": "{text.disabled}"
+      }
+    },
+    "icon": {
+      "$type": "color",
+      "default": {
+        "$value": "{icon.primary}"
+      },
+      "disabled": {
+        "$value": "{icon.disabled}"
+      }
+    },
+    "arrow": {
+      "$type": "color",
+      "$value": "{icon.soft}"
+    },
+    "pressed": {
+      "$type": "color",
+      "$value": "{fill.neutral.default}"
+    },
+    "line": {
+      "$type": "color",
+      "$value": "{border.divider}"
+    }
+  }
+}
