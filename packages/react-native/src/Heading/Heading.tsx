@@ -2,6 +2,7 @@ import { Text as NativeText, type TextStyle } from 'react-native';
 import type { HeadingLevel, HeadingProps as CoreHeadingProps, HeadingSize } from '@tofygo/core';
 import { useTokens } from '../TofyProvider/context.ts';
 import { useAtLeast, useRowItem } from '../internal/container.tsx';
+import { useDisplayType } from '../internal/font-line.ts';
 import { InTextContext, useInk } from '../internal/ink.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 
@@ -14,6 +15,7 @@ export function Heading({ children, level, size = sizeOf(level), align, lang, te
   const t = useTokens();
   const ink = useInk();
   const wide = useAtLeast('lg');
+  const type = useDisplayType(t.type[size][wide ? 'wide' : 'narrow']);
   const rowItem = useRowItem();
   return (
     <NativeText
@@ -25,7 +27,7 @@ export function Heading({ children, level, size = sizeOf(level), align, lang, te
       // Son satırda tek kelime kalmaz: Android satırları dengeler, iOS kelimeyi aşağı iter.
       textBreakStrategy="balanced"
       lineBreakStrategyIOS="push-out"
-      style={[t.type[size][wide ? 'wide' : 'narrow'], { color: ink, textAlign: align === 'center' ? 'center' : 'auto' }, rowItem, style]}
+      style={[type, { color: ink, textAlign: align === 'center' ? 'center' : 'auto' }, rowItem, style]}
     >
       <InTextContext value>{children}</InTextContext>
     </NativeText>

@@ -22,6 +22,8 @@ Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
 Bileşenler GitHub'daki Android emülatöründe ve iPhone simülatöründe çizildi. Aşağıdakilerin hiçbiri web önizlemesinde görünmüyordu. Sonuncusu dışında hepsi `packages/react-native` içinde düzeldi.
 
+**iPhone'da her başlığın üstü kesikti.** "İstanbul" "Istanbul" görünüyordu, `i` harflerinin noktası yoktu. Baloo 2'nin kendi satırı yazı boyunun 1,6 katı, bizim başlık satırımız 1,1 ile 1,2 katı. Android ve tarayıcı aradaki farkı üstle alt arasında bölüyor, iPhone hepsini üstten kesiyor. Kural: başlık fontuyla yazılan yazı `useDisplayType()` alır.
+
 **Yazılar harf harf alt alta iniyordu.** Hizalı ya da yazısı kadar duran kapta `flex: 1` alan yazıya 0 genişlik kalıyor. Tarayıcı bunu kendisi toparlıyor, telefon toparlamıyor. Kural: yazı `flex: 1` değil `restOfRow` alır.
 
 **Yazısı kadar durması gereken parçalar iki kenara geriliyordu.** Telefon `fit-content` değerini okuyor ama uygulamıyor. Kural: çip, etiket, bağlantı gibi parça `useFitItem()` alır.

@@ -10,6 +10,7 @@ import { useEffects, useTokens } from '../TofyProvider/context.ts';
 import { TofyStage } from '../TofyStage/TofyStage.tsx';
 import { announce, moveFocus } from '../internal/announce.ts';
 import { ContainerProvider, useAtLeast } from '../internal/container.tsx';
+import { useDisplayType } from '../internal/font-line.ts';
 import { useInterrupt } from '../internal/interrupt.tsx';
 import { animate, fade, fadeOut, slideDown, slideUp } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
@@ -45,6 +46,7 @@ const Panel = memo(
     const messages = useMessages(FeedbackBarTexts);
     const effects = useEffects();
     const t = useTokens();
+    const titleType = useDisplayType(t.type.card.narrow);
     const wide = useAtLeast('md');
     const insets = use(SafeAreaInsetsContext);
     const action = useRef<HostInstance>(null);
@@ -88,7 +90,7 @@ const Panel = memo(
           <View style={[styles.text, { minWidth: token.textWidth }]}>
             <View style={[styles.title, { gap: t.space.xs }]}>
               <Icon {...icons[kind]} size="md" />
-              <Text style={[t.type.card.narrow, styles.shrink, { color: t.text.default }]}>{title ?? messages[kind]}</Text>
+              <Text style={[titleType, styles.shrink, { color: t.text.default }]}>{title ?? messages[kind]}</Text>
             </View>
             {message && <Text style={[t.type.body, { marginTop: t.space.xs, color: t.text.default }]}>{message}</Text>}
           </View>

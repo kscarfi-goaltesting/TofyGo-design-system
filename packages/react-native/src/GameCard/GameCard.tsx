@@ -8,6 +8,7 @@ import { Icon } from '../Icon/Icon.tsx';
 import { VisuallyHidden } from '../VisuallyHidden/VisuallyHidden.tsx';
 import { useTokens } from '../TofyProvider/context.ts';
 import { useUpTo } from '../internal/container.tsx';
+import { useDisplayType } from '../internal/font-line.ts';
 import { InkContext } from '../internal/ink.ts';
 import { animate, type Keyframes } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
@@ -30,6 +31,7 @@ export function GameCard({ title, description, icon, word, color = 1, done, onPr
   const t = useTokens();
   const token = t.gameCard;
   const upTo = useUpTo(token.maxWidth[size]);
+  const titleType = useDisplayType(token.title[size]);
   const large = size === 'lg';
   const side = token.art[size];
   const ink = t.text.default;
@@ -60,7 +62,7 @@ export function GameCard({ title, description, icon, word, color = 1, done, onPr
         </Animated.View>
       )}
       <View style={[styles.text, large && styles.fill, { gap: token.textGap }]}>
-        <Text style={[token.title[size], { color: ink }]}>{title}</Text>
+        <Text style={[titleType, { color: ink }]}>{title}</Text>
         {description !== undefined && <Text style={[token.description[size], { color: ink }]}>{description}</Text>}
         {done && <VisuallyHidden>{`(${messages.done})`}</VisuallyHidden>}
       </View>

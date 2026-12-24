@@ -7,6 +7,7 @@ import { useTokens } from '../TofyProvider/context.ts';
 import { VisuallyHidden } from '../VisuallyHidden/VisuallyHidden.tsx';
 import { useAnnounce } from './announce.ts';
 import { useRowItem, useWideItem } from './container.tsx';
+import { useDisplayType } from './font-line.ts';
 import { InkContext } from './ink.ts';
 import { touchSlop } from './press.tsx';
 
@@ -41,6 +42,7 @@ export function FieldShell({ label, hideLabel, description, message, status = 'd
   const shown = useRef(false);
   const rowItem = useRowItem();
   const wideItem = useWideItem();
+  const legendType = useDisplayType(t.fieldset.legend);
   useAnnounce(message, shown);
   const helper = [t.type.helper, { color: t.text.soft }];
   // Tek girişin adını giriş söyler. Grubun adını Android çevreden okur, iOS okumaz: orada etiketin kendisi okunur.
@@ -50,7 +52,7 @@ export function FieldShell({ label, hideLabel, description, message, status = 'd
       {hideLabel ? (
         spoken && <VisuallyHidden>{label}</VisuallyHidden>
       ) : (
-        <Text style={[legend ? t.fieldset.legend : t.type.label, { color: t.text.default }]} aria-hidden={!spoken}>
+        <Text style={[legend ? legendType : t.type.label, { color: t.text.default }]} aria-hidden={!spoken}>
           {label}
           {optional && <Text style={helper}> {messages.optional}</Text>}
         </Text>

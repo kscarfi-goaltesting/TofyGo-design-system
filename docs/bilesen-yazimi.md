@@ -172,6 +172,7 @@ export function Chip({ children, selected, onPress, size = 'md', disabled, testI
 
 - Token `useTokens()` ile okunur: `t.space.md`, `t.type.body`, `t.motion.open`. Adlar deve yazımıdır: `answer-option` → `answerOption`, `not-yet` → `notYet`, `2xl` olduğu gibi. Sabit stil `StyleSheet.create`, token'lı stil satır içi ya da `createStyles`.
 - **Yazı rengi miras alınmaz:** kap `InkContext` verir, yazı `useInk()` okur.
+- **Başlık fontuyla yazılan yazı** stilini `useDisplayType(t.type.card.narrow)` ile alır, yoksa iPhone üstünü keser. React Native'in `enableIOSCompressedTextFrameAdjustment` ayarı aynı işi yapar ve kapalı gelir; bir sürümde açılırsa bu pay kaldırılır.
 - **Dizinin içinde** kök öğe `useRowItem()` alır: yan yana dizide daralır, hizalı dizide kabını aşmaz. Yazısı kadar duran parça (çip, etiket, bağlantı) `useFitItem()`, yazılan kutu ve kaydırıcı `useWideItem()` alır. `fit-content` telefonda çalışmaz.
 - **Kendi sınırı olan parça** `useUpTo(sınır)` alır. `width: '100%'` ile sayı olan `maxWidth` birlikte yazılmaz: iç içe dizide parça ekrandan taşar.
 - **Satırda kalan yeri alan yazı** `restOfRow` alır, `flex: 1` almaz: hizalı kapta harfler alt alta iner. Sarılan satırda büyüyen yazıya `flexShrink: 0, maxWidth: '100%'` yazılır, yoksa satır bölünmez.

@@ -7,6 +7,7 @@ import { cityViewSources } from '@tofygo/art/native';
 import { enterScale, timing, useCityName, windowHeight, windowToes, windowWidth, type CityWindowProps as CoreCityWindowProps, type WindowToe } from '@tofygo/core';
 import { useReducedMotion, useTokens } from '../TofyProvider/context.ts';
 import { TofyStage } from '../TofyStage/TofyStage.tsx';
+import { useDisplayType } from '../internal/font-line.ts';
 import { useInterrupt } from '../internal/interrupt.tsx';
 import { animate, type Keyframes } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
@@ -38,6 +39,7 @@ const reveal: Keyframes = { '0%': { opacity: 0 }, '65%': { opacity: 0 }, '85%': 
 export function CityWindow({ city, label, onEnter, size = 'lg', testID, style, ref }: CityWindowProps) {
   const t = useTokens();
   const token = t.cityWindow;
+  const nameType = useDisplayType(t.type.title[size === 'xl' ? 'wide' : 'narrow']);
   const reduced = useReducedMotion();
   const name = useCityName()(city);
   // Pencere yeterince geniş mi? Dar yerde şehirler seçilmez, düz pati kalır. Ölçülene kadar hiçbiri çizilmez.
@@ -85,7 +87,7 @@ export function CityWindow({ city, label, onEnter, size = 'lg', testID, style, r
           {width > 0 && (isWide ? <PawWindow city={city} width={width} /> : <PawPrint size={width} color={token.paw} />)}
           {width > 0 && (
             <View style={styles.pad}>
-              <Text style={[t.type.title[size === 'xl' ? 'wide' : 'narrow'], styles.name, { color: token.text }]}>{name}</Text>
+              <Text style={[nameType, styles.name, { color: token.text }]}>{name}</Text>
             </View>
           )}
         </Animated.View>
