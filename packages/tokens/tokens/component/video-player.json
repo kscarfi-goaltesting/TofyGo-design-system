@@ -1,0 +1,77 @@
+{
+  "$description": "VideoPlayer: kısa anlatım videosu",
+  "video-player": {
+    "max-width": {
+      "$type": "dimension",
+      "$value": {
+        "value": 640,
+        "unit": "px"
+      }
+    },
+    "min-height": {
+      "$type": "dimension",
+      "$value": {
+        "value": 192,
+        "unit": "px"
+      },
+      "$description": "Dar ekranda da üst üste binmeden üç sıra kontrol sığar"
+    },
+    "media": {
+      "$type": "color",
+      "$value": "{surface.media}"
+    },
+    "scrim": {
+      "$type": "color",
+      "$value": "{scrim}",
+      "$description": "Kontroller görünürken görüntünün üstündeki örtü"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      }
+    },
+    "ring": {
+      "$type": "dimension",
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      }
+    },
+    "bar": {
+      "height": {
+        "$type": "dimension",
+        "$value": "{size.touch}"
+      },
+      "padding": {
+        "$type": "dimension",
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        }
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{radius.control.lg}"
+      },
+      "fill": {
+        "$type": "color",
+        "$value": "{surface.media}"
+      }
+    },
+    "words": {
+      "padding": {
+        "$type": "dimension",
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        }
+      },
+      "type": {
+        "$type": "typography",
+        "$value": "{type.body-strong}"
+      }
+    }
+  }
+}
