@@ -48,6 +48,22 @@ Tonlar markada yok; markanın rengi geceye çekilerek bulundu. Dev iz bir ton a�
 
 **Silme (`critical`) yeni bir renk almaz.** Çöp kutusu ikonu ve "Sil" fiili taşır. Her zaman ikinci bir onay ister ve yalnızca `adult` ekranında bulunur.
 
+## Rolün yoğunlukları
+
+Bir rol her yoğunlukta bulunmaz. Olmayan ton unutulmuş değildir (24 Aralık'ta yazıldı; canlı hâli Renk sayfasındadır).
+
+| Rol | Kendisi | Basılı | Güçlü | Sakin | En sakin | Olmayan neden yok |
+|---|---|---|---|---|---|---|
+| `primary` | var | var | var | var | var | Eksiği yok |
+| `secondary` | var | var | | | | Kendisi zaten sakindir |
+| `neutral` | var | var | var | | | Sakin zemin gerekirse `surface.sunken` kullanılır |
+| `accent` | var | var | | | | Ekranda tek ve dolu durur; sakin sarı “henüz değil” gibi okunur |
+| `correct` | var | | var | var | | Sonuçtur, basılmaz |
+| `not-yet` | var | | var | var | | Sonuçtur, basılmaz |
+| `info` | var | | | var | | Sakin bir nottur; güçlenirse doğru cevapla yarışır |
+| `critical` | var | var | | var | | Kendisi en güçlü tondur |
+| `inverse` | var | | | | | Açık ekrandaki tek koyu parçadır |
+
 ## Faz 1'de önerilecekler
 
 Marka bu değerleri vermiyor. Faz 1'de öneririm, DUR 2'de ekran üstünde onaylarsın.

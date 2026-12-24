@@ -66,7 +66,7 @@ Android'de dördüncü bir parça `overview` hikâyelerini ve örnek ekranları 
 
 ## Denetim
 
-- Kütüphane hem Expo hem düz React Native örnek uygulamasına kurulup derlenir.
+- Kütüphane Expo projesine ve Expo'suz düz React Native projesine npm ile kurulur, örneklerin hepsi tiplenir, Metro iki platform için paketler. Uygulamayı açan deneme Expo uygulamasıyla native iş akışında koşar; düz projede Gradle ve Xcode derlemesi denenmez.
 - JavaScript iş parçacığında çalışan hareket lint ile yakalanır.
 
 ## Kaynak

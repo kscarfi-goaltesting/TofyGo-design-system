@@ -23,6 +23,15 @@ Böylece sekiz ayrı set yerine dört renk ve iki ölçü seti yeter. Bir token 
 
 **Kitle bileşenin boyunu küçültmez.** `xs`-`xl` tablosu ve boşluklar iki kitlede aynıdır. `size` verilmeyen bileşen `default` takımını okur; onu kitle belirler ([0006](0006-yazi-ve-boyut.md)). Bileşen kodu hangi kitlede olduğunu bilmez.
 
+**İki uzantı, DTCG'nin bilmediğini söyler** (24 Aralık'ta eklendi). İkisi de grubun ya da token'ın `$extensions` alanında durur.
+
+| Uzantı | Ne der | Sonucu |
+|---|---|---|
+| `com.tofygo.default-size` | Bu grupta `size` verilmezse geçerli boy vardır | Derleme bir `default` takımı daha yazar; değerini kitle seçer |
+| `com.tofygo.with-text` | İçinde yazı duran bir genişliktir, yazıyla büyür | CSS'e `rem` yazılır. Native'de düz sayı kalır, bileşen `fontScale` ile çarpar |
+
+`with-text` yalnızca yazının sığması gereken en ve en küçük en içindir. Boşluk, köşe ve ikon yazıyla büyümez.
+
 **CSS'te her eksenin kendi anahtarı vardır.** Değer, her mod sınırında bu anahtarlardan yeniden hesaplanır. Bileşen tokenı da aynı sınırlarda yeniden bildirilir.
 
 **Kökte üç eksenin de varsayılanı yazılır:** `light`, `normal`, `child`. Yazılmazsa, uygulama bir ekseni belirtmediğinde renk kaybolur.

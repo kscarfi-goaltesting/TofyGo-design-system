@@ -26,7 +26,12 @@ Birkaç ölçü için iki ayrı değer var. Token tek değer ister.
 - **Şık ve giriş alanının köşesi 16 px'i geçmez.** `xs` 12, `sm` 14, `md` ve üstü 16 px. Buton görev dosyasındaki tabloyu izler: 12, 14, 16, 20, 24.
 - **Boşluk 8'in katıdır.** 4, 12, 20 ve 28 yalnızca bir kontrolün içinde, bileşen tokenı olarak kullanılır. Örnek: butonun 28 px yan boşluğu.
 - **Satır uzunluğu** `child` için en fazla 45 karakter (`tofygo-marka-tr.md:1772`), `adult` için 680 px (`:1377`).
-- **Dokunma alanı 48 px.** `xs` ve `sm` kontrollerin görünmeyen alanı 48 px'e tamamlanır ve komşuyla çakışmaz. Bu yüzden aralarındaki boşluk her ekranda `xs` için 24, `sm` için 16 px'tir (48 px alan + 8 px ara).
+- **Dokunma alanı 48 px.** `xs` ve `sm` kontrollerin görünmeyen alanı 48 px'e tamamlanır ve komşuyla çakışmaz. Bu yüzden aralarındaki boşluk her ekranda `xs` için 24, `sm` için 16 px'tir (48 px alan + 8 px ara). `md` ve üstünde görünen boy zaten 48 px'tir, 8 px yeter. Alt gezinme çubuğunda öğelerin arası da 8 px'tir. Çubuğun yan payı 8 px'tir, 320 px telefonda 0'a iner: yer öğelerin arasından değil kenardan alınır.
+- **Bilerek bitişik duranlar.** Tek parça bir nesnenin parçaları arasında 8 px aranmaz; komşuya kayan parmak orada hiçbir şeyi bozmaz. Liste ve nedenleri `scripts/lib/joined.ts` içindedir, denetim onu okur:
+  - SegmentedControl, LanguageSwitch, ThemeSwitch, Tabs: tek şeritte kayan tek seçim.
+  - Açılan listelerin satırları, Table'ın sütun başlıkları.
+  - Calendar'ın günleri: haftanın yedi günü 390 px ekrana 48 pikselle ancak bitişik sığar.
+  - Yazı alanının içindeki düğme; silinebilir Chip'in, kartın ve satırın ikinci işi.
 
 ## Kitlenin değiştirdiği
 

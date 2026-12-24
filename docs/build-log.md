@@ -2,6 +2,64 @@
 
 Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
+## Bağımsız denetimden sonra (24 Aralık)
+
+Üç bağımsız denetçi 86 bulgu yazdı. Düzeltirken öğrenilenler:
+
+### Büyük yazı ve dar telefon
+
+**Kelime ortadan bölünüyordu.** 320 px telefonda yüzde 200 yazıda "umbrel/la", "Pasapor/t" ve "passpor/t" görünüyordu. Taşma ölçümü bunu yakalamaz: bölünen kelime kutudan çıkmaz. Öğretilen kelime ve başlık artık en uzun kelime sığana kadar küçülür (`word-fit`). Alt menüde öğe en uzun kelimesinden dar olmaz, sığmayan öğe alt satıra iner. Kural: %200 yazıda yalnızca taşmaya değil, kelimenin bütün kaldığına da bakılır.
+
+**Sütun yazıyla birlikte büyümüyordu.** Izgaranın sütunu piksel yazılmıştı; yazı iki katına çıkınca sütun aynı kaldı ve yazıyı ezdi. Yazı taşıyan genişliğin tokenına `com.tofygo.with-text` eklendi: CSS'e `rem` yazılır, native'de bileşen onu `fontScale` ile çarpar. Kural: içinde yazı duran bir genişlik yazının birimiyle ölçülür.
+
+**Satırın boyunu hesaplamak yanıltıyordu.** Native'de satır boyunu `lineHeight * fontScale` diye buluyorduk. Android 14'ten beri büyük yazı doğrusal büyümez; hesap gerçek satırdan uzun çıkıyor, seçim kutusu yazının 9 dp altında duruyordu. Artık görünmeyen bir satır boyu telefona ölçtürür (`LineBox`, `BesideLine`). Kural: yazının boyu hesaplanmaz, ölçülür.
+
+**Görünmeyen satırın boyu sıfırdı.** O satıra tek bir boşluk yazmıştım. Önizlemede tek satıra sıkışan boşluk yok sayıldı, bütün seçim kutuları yukarı kaydı; testler geçiyordu, görüntü gösterdi. Bölünmeyen boşluk yer tutar.
+
+**Karşılamanın butonu ekranın dışındaydı.** Yatay telefonda (844 × 390) damga ve Tofy ekranı dolduruyor, "Press" görünmüyordu. Genişliğe bakan kırılım bunu göremez. `useAtLeast('md', 'height')` ekranın boyunu da sorar. Kural: ana buton yatay ve kısa telefonda da kaydırmadan görünür.
+
+**Kutlama dizüstünde sığmıyordu.** 1280 × 720 ekranda başlık, Tofy ve buton için kaydırmak gerekiyordu. Çizimin saydam payı kırpıldı, boyu ekranın boyundan alındı.
+
+**Sığma ölçülür, kırılım tahmin etmez.** Yatay seçenekler 480 px kırılımına bağlıydı. Yazının eni dile ve yazı boyuna göre değiştiği için bir satırda iki, altında bir seçenek kalabiliyordu. Artık dizi tek satırda ölçülür, sığan ilk görünüş seçilir. Ölçüye verilen yarım piksellik pay da hataydı: sığdı denen dizi 0,05 px yüzünden yine bölündü. Kural: içeriğe bağlı düzen ölçülür, payı toplama hatasından büyük olmaz.
+
+**Kuralı uygularken yazıya da bak.** Menü öğelerinin arası 4'ten 8 px'e çıkınca 390 px'te "Pasaport" ikiye bölündü. Bütün testler geçiyordu, hatayı görüntü gösterdi. Yer çubuğun yan payından alındı, kelimenin tek satır kaldığı teste yazıldı. Kural: boşluk değişince en uzun Türkçe kelimeyle en dar telefona bakılır.
+
+### Renk, yüzey ve işaret
+
+**Yüksek kontrastta iki lila aynıydı.** Açık temanın yüksek kontrastında iki lila yüzey tek renge iniyordu, oyun kartının izi de koyuda mor-siyah görünüyordu. Kontrast ölçümü yazıya bakar, birbirine değen iki yüzeye bakmaz. Kural: yan yana duran iki yüzeyin ayrıldığı da teste yazılır.
+
+**İz yazının altından boşluğa taşındı.** Dev pati izi bütün kartı kaplıyordu, uzun kelime onun üstüne düşüyordu. İzin kabı artık kartın boş kalan yeridir: yazı uzarsa kap daralır, iz küçülür ya da çizilmez. Kural: süs, yazının giremediği kendi yerinde durur.
+
+**İşaret kartın enini yazının birimiyle ölçer.** "Henüz değil" sözü dar kartta ve yüzde 200 yazıda kartın öbür kenarından taşıyordu. Sınır px yerine `em` ile yazıldı; dar kart ve büyük yazı tek kuralla çözüldü.
+
+**Aynı tonun içindeki kart.** Kâğıt ekrana kâğıt kart konunca kart görünmüyor, yalnızca 32 px'lik açıklanamayan bir girinti kalıyordu. Kural: yüzey tonunu bağlamla aşağı söyler, aynı tondaki kart zemin, köşe ve iç boşluk çizmez. Kendi zemini olan her kap bağlamı sıfırlar.
+
+**Durum rengi seçimin üstüne biner, seçeneğin değil.** `correct` boş kutuları da yeşile çiziyordu, yanlış şık doğru görünüyordu. İlk denemede grup kuralı üzerine gelme ve kapalı renklerini de ezdi, bunu yeni test yakaladı. Kural: bir durumu sıfırlayan ikinci kural yazma, ilk kuralı daralt.
+
+**Yüksek karşıtlıkta anlam tersine döndü.** Pati ve yıldızda dolu ile boş yalnızca dolgu rengiyle ayrılıyordu; saydam kenarlar da görünür olup her güne halka çizdi. Kural: durum dolgu ve çizgiyle ayrılır, yer tutmak için saydam kenar değil iç boşluk kullanılır, test `forced-colors` açıkken koşar.
+
+### Klavye, dokunma ve okuyucu
+
+**Çubuk kendi örttüğünü bildirir.** Alta yapışan çubuk Tab ile gelinen öğeyi örtüyordu. Belge payı uygulamanın vermesini istiyordu ve kimse vermiyordu. İlk çözüm yeni bir hata açtı: çubuğun kendi butonuna odaklanmak sayfayı kaydırdı. Kural: yer kaplayan bileşen bunu kendisi ölçer ve bildirir (`usePinned`), kullanana ödev bırakılmaz.
+
+**Odak, yerinden sökülen güne verilmişti.** 320 px pencerede DatePicker açılınca odak seçili güne geçiyor, hemen ardından takvim dar biçime dönüyor ve o gün yok oluyordu. Testler 360 px'te kaldığı için bunu yalnızca görüntüdeki sarı çerçeve gösterdi. Kural: biçim değiştiren bileşen, sökülen parçadaki odağı yenisine kendisi devreder ve eşiğin iki yanı da denenir.
+
+**Dokunma payını taşan parça ayırır.** Küçük çipin 48 px alanı görünen boyundan taşıyor, komşusuna giriyordu. Kural: dizi yalnızca boşluğu bilir, dokunma alanının yerini parça kendisi taşır.
+
+**`aria-label` tek dillidir.** "Dinle: cat" adında "cat" Türkçe okunuyordu, çünkü öznitelik `lang` taşıyamaz. Kural: öğretilen kelime arayüz cümlesinin içindeyse ad görünmeyen yazıdan kurulur.
+
+**Taşınan parça sayfayı da genişletiyordu.** Kaydırıcının dolgusu `transform` ile kayıyor, görünmeyen kısmı 390 px'te sayfayı yana kaydırıyordu. Raya `contain: layout` verildi. Kural: `transform` ile kayan parçanın kabı taşmayı kendi içinde tutar ve test sayfa genişliğini ölçer.
+
+### Test ve araçlar
+
+**Düşmeyen test bir şey kanıtlamaz.** Basılı tutulan Enter testi tuşu ikinci kez basıyor, tekrar üretmiyordu. ActivityRow testi eski kural geri konunca da geçti: seçilen genişlikler hatanın görüldüğü aralığın dışındaydı. Kural: düzeltme bir kez geri alınır; test o zaman kalmıyorsa henüz test değildir.
+
+**Storybook eski dosyayı gösterdi.** Native Storybook yük altında değişen dosyaların eski hâlini sundu; denetim çoktan düzelmiş bir hatayı raporladı. Kural: görüntü kodla çelişiyorsa önce sunucunun verdiği dosyaya bakılır, sonra kod değiştirilir.
+
+**React Native paketi web'in dosyalarını taşıyordu.** Metro parça ayırmaz: `loadMotion` gibi işlevler yüzünden web'in 3,7 MB hareket ve ses verisi uygulamaya giriyordu. `@tofygo/motion` ve `@tofygo/art` girişlerinde artık ayrı bir `react-native` yolu var. Kural: platforma özgü yükleyici, o platformun girişinde durur.
+
+**Kitabın ana sayfası ürünü göstermiyordu.** İlk ekranda ürüne ait hiçbir görüntü yoktu, aynı iz on iki kez duruyordu ve mor zemindeki logo 2,06'ya 1 kontrasttaydı. Sayfa gerçek ekranlarla yeniden kuruldu. Kural: tanıtım sayfasına, sistemi hiç görmemiş biri gibi bakılır.
+
 ## Kalite kapısı GitHub'da ilk kez koşunca (24 Aralık)
 
 - **Beş betik ve bir test yalnızca bu bilgisayarda çalışıyordu.** Tarayıcıyı `/opt/pw-browsers/chromium` yolunda arıyorlardı. Token testlerinin yedisi ve kitap denetimi GitHub'da düştü. Yol artık tek yerde (`scripts/lib/browser.ts`): hazır tarayıcı varsa o, yoksa Playwright'ınki açılır.
