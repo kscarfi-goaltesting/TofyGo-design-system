@@ -147,7 +147,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% column width="50%" %}
 
 1. **Grup.** Tek Tab durağıdır. Adı sorunun cümlesidir.
-2. **Şık.** İki ile dört tane. Aralarında 8 px ve üstü boşluk var.
+2. **Şık.** İki ile dört tane. Aralarında 16 px boşluk var.
 
 {% endcolumn %}
 {% endcolumns %}
@@ -376,7 +376,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `motion.fade` `space.xs` `space.sm`
+Doğrudan okuduğu anlamsal değerler: `motion.fade` `space.sm`
 
 ## Yakın bileşenler
 

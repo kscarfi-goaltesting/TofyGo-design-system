@@ -24,6 +24,7 @@ export default {
   ],
   behavior: [
     { topic: 'Dar kap', text: 'İz kısa kenara göre ölçülür. Dar telefonda da en az iki parmağı görünür.' },
+    { topic: 'Şehir penceresi', text: '`city` verilince izin parmaklarından bir günün dört şehri görünür. Verilen şehir kendi saatinin parmağındadır. İz en az 480 pikseldir, bu yüzden yalnızca tam ekranda kullanılır.' },
     { topic: 'Koyu ve açık yüzey', text: '`passport` ve `night` içindeki her bileşen koyu moda, `street-light` içindeki açık moda geçer.' },
     { topic: 'Passport üstünde ana buton', text: 'Zeminin tersine, beyaza yakın bir renge geçer. Lila buton mor zeminde kapalı gibi durur, zemine kontrastı 2,11 kalırdı.' },
     { topic: 'İç içe', text: 'En yakın yüzey kazanır. Koyu yüzeyin içindeki açık yüzey yine açıktır.' },

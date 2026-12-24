@@ -158,15 +158,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 | Boy | Sütun | Köşe | Ara | Varsayılan |
 | --- | --- | --- | --- | --- |
-| **md** | 128 px | 16 px | 16 px | Çocuk |
-| **lg** | 160 px | 16 px | 24 px |  |
+| **md** | 128 px | 16 px | 16 px |  |
+| **lg** | 160 px | 16 px | 24 px | Çocuk |
 
 ## Davranış
 
 | Durum | Ne olur |
 | --- | --- |
-| **Dar kap** | Telefonda iki damga yan yana durur. Sayfa genişledikçe damga sayısı artar. |
-| **Geniş sayfa** | Damga da büyür: 600 px’te 160, 840 px’te 240 px. En büyük boyda baskının dokusu görünür. |
+| **Dar kap** | Telefonda iki damga yan yana durur ve yerinin onda dokuzunu doldurur. Dört damga ilk ekrana sığar. |
+| **Geniş sayfa** | Damga da büyür: 600 px’te en çok 160, 840 px’te en çok 240 px. En büyük boyda baskının dokusu görünür. |
 | **Kâğıt ekranın içinde** | Sayfa kart gibi durmaz. Zemini, köşesi ve iç boşluğu kalkar, yazılar ekranın başlığıyla hizalanır. |
 | **Yeni damga** | `newStamp` verildikçe mürekkep halkası kalır. Çocuk sayfayı gördükten sonra verilmez. |
 | **Damganın yeri** | Sırasından gelir ve hep aynıdır. Yeni şehir eklenince eskiler yerinde kalır. |
@@ -400,7 +400,7 @@ export default function Example() {
 | `stamps` (zorunlu) | `readonly { city: CityName; stamped: boolean; note?: string \| undefined }[]` |  | Damgalar ve boş yerler. |
 | `newStamp` | `'cairo' \| 'istanbul' \| 'lisbon' \| 'london' \| 'new-york' \| 'rio' \| 'seoul' \| 'tokyo'` |  | Az önce kazanılan damga. Gözün önünde basılır. |
 | `onPressStamp` | `(city: CityName) => void` |  | Damgaya dokununca. |
-| `size` | `'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
+| `size` | `'md' \| 'lg'` | `'lg'` | Boy. `lg` varsayılandır; `md` damgaların sık durduğu sayfadır, örneğin raporda. |
 
 <details>
 
@@ -423,13 +423,14 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>PassportPage okur: 28 bileşen token'ı</summary>
+<summary>PassportPage okur: 29 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
 | `passport-page.column.md` | 128 px |  |
 | `passport-page.column.lg` | 160 px |  |
 | `passport-page.column.xl` | 200 px |  |
+| `passport-page.fill` | 0.9 |  |
 | `passport-page.gap.md` | 16 px | `space.sm` |
 | `passport-page.gap.lg` | 24 px | `space.md` |
 | `passport-page.gap.xl` | 40 px |  |

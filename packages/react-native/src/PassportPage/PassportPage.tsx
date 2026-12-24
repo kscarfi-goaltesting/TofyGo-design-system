@@ -22,7 +22,7 @@ export interface PassportPageProps extends CorePassportPageProps, NativeProps {}
 
 const sink = fromTokens<Keyframes>((t) => ({ '0%': { transform: [{ translateY: t.offset.press }] }, '100%': { transform: [{ translateY: 0 }] } }));
 
-export function PassportPage({ title, stamps, newStamp, onPressStamp, size = 'md', testID, style, ref }: PassportPageProps) {
+export function PassportPage({ title, stamps, newStamp, onPressStamp, size = 'lg', testID, style, ref }: PassportPageProps) {
   const messages = useMessages(PassportPageTexts);
   const t = useTokens();
   const token = t.passportPage;
@@ -38,7 +38,8 @@ export function PassportPage({ title, stamps, newStamp, onPressStamp, size = 'md
   return (
     <Animated.View ref={ref as never} testID={testID} role="region" aria-label={title} style={[upTo, playing && animate([sink(t), stampRing]), style]}>
       <Surface tone="paper" padding="lg" rounded>
-        <View style={{ gap: token.headGap }}>
+        {/* Sayfanın adı solda, damga sayısı sağda. Sığmazsa sayı alta iner. */}
+        <View style={[styles.head, { gap: token.headGap }]}>
           <Heading level={2}>{title}</Heading>
           <Text tone="soft">{count === 0 ? messages.empty : messages.count(count)}</Text>
         </View>
@@ -68,7 +69,8 @@ function Stamps({ stamps, newStamp, onPressStamp, size, landing, room }: StampsP
   const least = Math.min(token.column[step], (width - gap) / 2);
   const columns = Math.max(1, Math.floor((width + gap) / (least + gap)));
   const cell = Math.floor((width - (columns - 1) * gap) / columns);
-  const side = Math.min(t.stamp.size[step], cell);
+  // Kendi yerini tam doldurmaz: kayacak pay kalır.
+  const side = Math.min(t.stamp.size[step], cell * token.fill);
   return (
     <View role="list" onLayout={({ nativeEvent }) => setMeasured(nativeEvent.layout.width)} style={[styles.stamps, { columnGap: gap, rowGap: token.rowGap, marginTop: token.rowGap }]}>
       {stamps.map(({ city, stamped, note }, index) => {
@@ -120,6 +122,7 @@ function Name({ type: given, children }: { type: TypeStyle; children: string }) 
 }
 
 const styles = StyleSheet.create({
+  head: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'baseline', justifyContent: 'space-between' },
   stamps: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-start' },
   print: { alignItems: 'center' },
   stamp: { width: '100%', alignItems: 'center' },

@@ -38,6 +38,18 @@ describe('Surface', () => {
     expect(JSON.stringify(toJSON())).toContain('"aria-hidden":true');
   });
 
+  it('şehir verilince dev izin parmaklarında dört ayrı şehir görünür, iz en az 480 olur', async () => {
+    const { getByTestId, toJSON } = await render(
+      <Surface paw="bottom-right" city="london" testID="surface">
+        <Text>We were here!</Text>
+      </Surface>,
+    );
+    await fireEvent(getByTestId('surface'), 'layout', layout(390, 844));
+    const drawn = JSON.stringify(toJSON());
+    expect(drawn.match(/"type":"RNSVGImage"/g)).toHaveLength(4);
+    expect(drawn).toContain('"bbWidth":480');
+  });
+
   it('tam ekranda köşe düzdür, kart gibi durunca yuvarlanır', async () => {
     const { getByTestId } = await render(
       <>

@@ -50,7 +50,7 @@ describe('PassportPage', () => {
   });
 
   it.each([
-    [342, 2, 'md'],
+    [342, 2, 'lg'],
     [600, 3, 'lg'],
     [1100, 4, 'xl'],
   ] as const)('%i px sayfada %i sütun durur, damga sayfayla büyür', async (width, columns, step) => {
@@ -62,8 +62,9 @@ describe('PassportPage', () => {
     );
     const list = container.querySelector('ul')!;
     const most = parseFloat(getComputedStyle(list).getPropertyValue(`--tg-stamp-size-${step}`));
-    // Damga kendi boyundadır, sütunu daha darsa onu doldurur.
-    const column = parseFloat(getComputedStyle(list).gridTemplateColumns);
+    // Damga en çok kendi boyundadır; sütunu daha darsa onun belli bir payını doldurur, kalanında kayar.
+    const fill = parseFloat(getComputedStyle(list).getPropertyValue('--tg-passport-page-fill'));
+    const column = parseFloat(getComputedStyle(list).gridTemplateColumns) * fill;
     await expect.poll(() => Math.round(container.querySelector<HTMLElement>('.tg-stamp')!.offsetWidth)).toBe(Math.round(Math.min(most, column)));
     expect(getComputedStyle(list).gridTemplateColumns.split(' ')).toHaveLength(columns);
     const page = container.querySelector('.tg-surface')!;

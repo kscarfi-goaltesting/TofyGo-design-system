@@ -1,3 +1,4 @@
+import type { CityName } from '@tofygo/art';
 import type { ReactNode } from 'react';
 import type { CommonProps } from './shared.ts';
 
@@ -18,6 +19,8 @@ export interface SurfaceProps extends CommonProps {
   tone?: SurfaceTone | undefined;
   /** Dev izin taştığı köşe. Yüzeyde tek iz olur, metnin altına gelmez. */
   paw?: SurfacePaw | undefined;
+  /** Dev izin parmakları pencere olur: bir günün dört şehri. Verilen şehir kendi saatinin parmağındadır. Tam ekranda, `paw` ile birlikte verilir. */
+  city?: CityName | undefined;
   /** İç boşluk. */
   padding?: 'none' | 'md' | 'lg' | undefined;
   /** Kart gibi yuvarlak köşe. Tam ekran yüzeyde kapalıdır. */

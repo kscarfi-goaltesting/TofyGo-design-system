@@ -8,6 +8,7 @@ import { ContainerScope, useContainer, useRowItem } from '../internal/container.
 import { InkContext } from '../internal/ink.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { PawPrint } from '../internal/paw.tsx';
+import { PawWindow } from '../internal/paw-window.tsx';
 import { fromTokens } from '../internal/styles.ts';
 import { SurfaceContext } from '../internal/surface.ts';
 
@@ -24,7 +25,7 @@ const passportTokens = fromTokens((t: Tokens) => overrideColors(solidTokens(t), 
 
 const toneKey = (tone: SurfaceTone) => (tone === 'street-light' ? 'streetLight' : tone);
 
-export function Surface({ children, tone = 'morning', paw = 'none', padding = 'lg', rounded, fill, testID, style, ref }: SurfaceProps) {
+export function Surface({ children, tone = 'morning', paw = 'none', city, padding = 'lg', rounded, fill, testID, style, ref }: SurfaceProps) {
   const outer = useTofy();
   const outerTokens = useTokens();
   const device = useDevice();
@@ -56,7 +57,7 @@ export function Surface({ children, tone = 'morning', paw = 'none', padding = 'l
     >
       {hasPaw && box.width > 0 && (
         <View style={[StyleSheet.absoluteFill, styles.clip, { borderRadius: radius }]} aria-hidden>
-          <Print corner={paw} side={Math.min(box.width, box.height)} tilt={outerTokens.tilt.paw} color={colors.paw} />
+          <Print corner={paw} city={city} side={Math.min(box.width, box.height)} tilt={outerTokens.tilt.paw} color={colors.paw} pad={tone === 'morning' ? outerTokens.tone.lilac.paw : colors.paw} least={outerTokens.cityWindow.width.lg} />
         </View>
       )}
       <TofyContext value={inner}>
@@ -75,12 +76,13 @@ export function Surface({ children, tone = 'morning', paw = 'none', padding = 'l
 }
 
 /** Dev pati izi: kısa kenarın 1,2 katı. Köşeden taşar; en az iki parmak ve yastığın yarısı görünür. */
-function Print({ corner, side, tilt, color }: { corner: Exclude<SurfacePaw, 'none'>; side: number; tilt: number; color: string }) {
+function Print({ corner, city, side, tilt, color, pad, least }: { corner: Exclude<SurfacePaw, 'none'>; city: SurfaceProps['city']; side: number; tilt: number; color: string; pad: string; least: number }) {
   const left = corner.endsWith('left');
   const place: ViewStyle = { [left ? 'left' : 'right']: side * -0.34, ...(corner.startsWith('top') ? { top: side * -0.22 } : { bottom: side * -0.28 }) };
   return (
     <View style={[styles.print, place, { transform: [{ rotate: `${left ? tilt : -tilt}deg` }] }]}>
-      <PawPrint size={side * 1.2} color={color} />
+      {/* Parmaklarında şehir olan iz biraz küçüktür, yastığı bir ton koyudur. `least` genişlikten dar patide şehirler seçilmez. */}
+      {city ? <PawWindow city={city} width={Math.max(side * 0.96, least)} pad={pad} /> : <PawPrint size={side * 1.2} color={color} />}
     </View>
   );
 }

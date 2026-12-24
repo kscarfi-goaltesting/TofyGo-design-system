@@ -12,8 +12,8 @@ export default {
     story: 'Default',
     width: 520,
     parts: [
-      { name: 'Şehrin parmağı', selector: '.tg-city-window__toe[data-own]', text: 'İçine girilecek şehir. Günün hangi saatiyse o parmakta durur.' },
-      { name: 'Öbür parmaklar', selector: '.tg-city-window__toe:not([data-own])', text: 'Soldan sağa sabah, öğle, öğleden sonra ve akşam.' },
+      { name: 'Şehrin parmağı', selector: '.tg-paw-window__toe[data-own]', text: 'İçine girilecek şehir. Günün hangi saatiyse o parmakta durur.' },
+      { name: 'Öbür parmaklar', selector: '.tg-paw-window__toe:not([data-own])', text: 'Soldan sağa sabah, öğle, öğleden sonra ve akşam.' },
       { name: 'Yastık', selector: '.tg-city-window__name', text: 'Düz mor. Üstünde şehrin adı yazar. Sığmayan ad patinin altına iner.' },
     ],
   },

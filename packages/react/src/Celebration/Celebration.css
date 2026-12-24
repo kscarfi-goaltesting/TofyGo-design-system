@@ -52,12 +52,21 @@
   max-inline-size: 100%;
 }
 
-/* Damga büyük, Tofy onun önünde ve köşesinde. */
-.tg-celebration__scene:where([data-kind='city']) .tg-celebration__tofy {
+/* Damga sahnenin tamamıdır. Tofy bir adım önünde, köşesinde durur ve onunla birlikte küçülür. */
+.tg-celebration__scene:where([data-kind='city']) {
   position: relative;
-  flex: none;
-  margin-block-end: calc(var(--tg-celebration-trim-city) * -1);
-  margin-inline: calc(var(--tg-celebration-overlap) * -1) calc(var(--tg-celebration-trim-side) * -1);
+  display: block;
+  container-type: inline-size;
+  inline-size: min(100%, var(--tg-celebration-stamp), var(--tg-celebration-tallest) * 100dvh); /* token-dışı: ekranın kendi boyu */
+  padding-block-end: calc(var(--tg-celebration-below) * 100%);
+  --tg-stamp-size-xl: 100cqi;
+  --tg-tofy-stage-size-lg: calc(var(--tg-celebration-tofy) * 100cqi);
+}
+
+.tg-celebration__scene:where([data-kind='city']) .tg-celebration__tofy {
+  position: absolute;
+  inset-block-end: calc(var(--tg-tofy-stage-trim-bottom) * var(--tg-celebration-tofy) * -100cqi);
+  inset-inline-end: calc(var(--tg-celebration-aside) * -100cqi);
 }
 
 .tg-celebration__part {

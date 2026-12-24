@@ -22,7 +22,7 @@ export function AnswerGroup({ label, lang = 'en', options, flow: shared, onChoos
 
   // Kutular eşit genişlikte: sığdığı kadar yan yana, kalanı alt satıra. Son satırdaki kutu uzamaz.
   // Köşedeki işaret kartın üstünden taşar: üstteki sırayla arasında boşluk kalsın diye ızgaranın arası geniştir.
-  const gap = layout === 'grid' ? t.space.sm : t.space.xs;
+  const gap = t.space.sm;
   // Sütun yazıyla birlikte genişler: büyük yazıda kelime bölünmez, kartlar tek sütuna iner.
   const grown = useTextScale(t.answerOption.type.fontSize);
   const least = t.answerOption.tileMin * Math.max(1, grown);

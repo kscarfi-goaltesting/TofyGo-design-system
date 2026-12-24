@@ -160,6 +160,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Dokunma** | Ekranın her yeri son kareye götürür. Buton ilk andan çalışır, hareketin bitmesi beklenmez. |
 | **Sıra** | `taskNumber` tek ise Tofy damga basar, çift ise pati çakar. `useCelebration` bunu ve kutlanmış şehirleri tutar. |
 | **Şehir** | Damga basılır, Tofy zıplar ve şehrin eşyasıyla durur: simit, şemsiye, basketbol topu, öğle yemeği. Eşyası çizilmemiş şehirde sevinir. |
+| **Şehrin sahnesi** | Damga en çok 320 px olur, Tofy onun önünde durur. Kısa ekranda ikisi birlikte küçülür, başlık ve buton yerinde kalır. |
 | **Yerler** | Yıldız, başlık ve mürekkebin yeri baştan ayrılır. Gelirken hiçbir şey kaymaz. |
 | **Dar kap** | Ekranı doldurur, buton altta başparmağın yanındadır. |
 | **Geniş kap** | 600 px üstünde buton yazının altına gelir, dev iz küçülüp köşesine çekilir. |
@@ -504,13 +505,18 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>Celebration okur: 3 bileşen token'ı</summary>
+<summary>Celebration okur: 8 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `celebration.overlap` | 80 px |  |
-| `celebration.trim.city` | 16 px |  |
-| `celebration.trim.side` | 40 px |  |
+| `celebration.aside` | 0.23 |  |
+| `celebration.below` | 0.04 |  |
+| `celebration.stamp` | 320 px |  |
+| `celebration.tallest` | 0.38 |  |
+| `celebration.tofy` | 0.78 |  |
+| `stamp.size.xl` | 240 px |  |
+| `tofy-stage.size.lg` | 280 px |  |
+| `tofy-stage.trim.bottom` | 0.08 |  |
 
 </details>
 

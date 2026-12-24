@@ -3,10 +3,13 @@
   max-inline-size: var(--tg-passport-page-max-width);
 }
 
+/* Sayfanın adı solda, damga sayısı sağda. Sığmazsa sayı alta iner. */
 .tg-passport-page__head {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  display: flex;
+  flex-wrap: wrap;
   gap: var(--tg-passport-page-head-gap);
+  align-items: baseline;
+  justify-content: space-between;
 }
 
 /* Telefonda iki damga yan yana, geniş sayfada sığdığı kadar. */
@@ -39,9 +42,12 @@
 
 /* Elle basılmış gibi: her damga kendi yerinde biraz aşağıda, biraz yanda durur. */
 .tg-passport-page__spot {
+  inline-size: var(--_side);
   min-inline-size: 0;
   margin-block-start: calc(var(--_drop) * var(--_stamp));
-  margin-inline-start: calc(max(0%, 100% - var(--_stamp)) * var(--_shift));
+  margin-inline-start: calc((100% - var(--_side)) * var(--_shift));
+  /* Kendi yerini tam doldurmaz: kayacak pay kalır. */
+  --_side: min(var(--_stamp), var(--tg-passport-page-fill) * 100%);
 }
 
 .tg-passport-page__print {
@@ -50,8 +56,7 @@
   gap: var(--_gap);
   justify-items: center;
   container-type: inline-size;
-  inline-size: var(--_stamp);
-  max-inline-size: 100%;
+  inline-size: 100%;
   margin: 0;
   padding: 0;
   border: 0;

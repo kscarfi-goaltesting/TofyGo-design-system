@@ -52,6 +52,24 @@ describe('Surface', () => {
     expect(colors('Start')).toEqual(['rgb(181, 150, 233)', 'rgb(58, 36, 98)']);
   });
 
+  it('şehir verilince dev izin parmakları dört ayrı pencere olur, okuyucu onları atlar', async () => {
+    const { container, rerender } = await render(
+      <Surface paw="bottom-right" city="london">
+        We were here!
+      </Surface>,
+    );
+    const paw = container.querySelector('.tg-surface__paw')!;
+    expect(paw.querySelectorAll('.tg-paw-window__toe')).toHaveLength(4);
+    expect(paw.querySelectorAll('.tg-paw-window__toe[data-own]')).toHaveLength(1);
+    expect(paw.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
+    // Şehirler 480 pikselden dar patide seçilmez.
+    expect(paw.querySelector('svg')!.getBoundingClientRect().width).toBeGreaterThanOrEqual(480);
+    await expect.poll(() => new Set([...paw.querySelectorAll('image')].map((image) => image.getAttribute('href'))).size).toBe(4);
+    await rerender(<Surface paw="bottom-right">We were here!</Surface>);
+    expect(container.querySelector('.tg-paw-window')).toBeNull();
+    expect(container.querySelector('.tg-surface__paw svg')).not.toBeNull();
+  });
+
   it('aynı tonun içindeki kart çizilmez: girintisi, köşesi ve izi kalkar', async () => {
     const { getByTestId } = await render(
       <Surface tone="paper" padding="none">

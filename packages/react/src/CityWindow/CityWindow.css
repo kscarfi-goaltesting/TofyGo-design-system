@@ -41,10 +41,6 @@
   block-size: 100%;
 }
 
-.tg-city-window__pad {
-  fill: var(--tg-city-window-paw);
-}
-
 /* Dar yerde şehirler seçilmez. Parmaklar yine bir günü anlatır: sabah, öğle, öğleden sonra, akşam. */
 .tg-city-window__day :where([data-toe='0']) {
   fill: var(--tg-city-window-day-morning);
@@ -62,30 +58,18 @@
   fill: var(--tg-city-window-day-evening);
 }
 
-.tg-city-window__frame {
-  fill: var(--tg-city-window-frame);
-}
-
-.tg-city-window__wait {
-  fill: var(--tg-city-window-wait);
-}
-
-.tg-city-window__city {
-  animation: tg-fade var(--tg-motion-fade);
-}
-
 /* Fare gelince içine girilecek parmak kalkar: dokununca nereye gidileceği görünür. */
-.tg-city-window__toe {
+.tg-paw-window__toe {
   transition: transform var(--tg-motion-lift);
 }
 
 @media (hover: hover) {
-  .tg-city-window:where(:hover:not([data-phase='entering'])) .tg-city-window__toe:where([data-own]) {
+  .tg-city-window:where(:hover:not([data-phase='entering'])) .tg-paw-window__toe:where([data-own]) {
     transform: translateY(calc(var(--tg-city-window-lift) * -1));
   }
 }
 
-.tg-city-window:where(:focus-visible:not([data-phase='entering'])) .tg-city-window__toe:where([data-own]) {
+.tg-city-window:where(:focus-visible:not([data-phase='entering'])) .tg-paw-window__toe:where([data-own]) {
   transform: translateY(calc(var(--tg-city-window-lift) * -1));
 }
 
@@ -120,11 +104,11 @@
 }
 
 /* Parmağın içine girilir: parmak ortaya gelir ve bütün pencereyi kaplar. */
-.tg-city-window:where([data-phase='entering']) .tg-city-window__view:where(:has(.tg-city-window__paw)) {
+.tg-city-window:where([data-phase='entering']) .tg-city-window__view:where(:has(.tg-paw-window)) {
   animation: tg-city-window-enter var(--tg-motion-enter) forwards;
 }
 
-.tg-city-window:where([data-phase='inside']) .tg-city-window__view:where(:has(.tg-city-window__paw)) {
+.tg-city-window:where([data-phase='inside']) .tg-city-window__view:where(:has(.tg-paw-window)) {
   transform: translate(calc((0.5 - var(--_x)) * 100%), calc((0.5 - var(--_y)) * 100%)) scale(var(--_scale));
 }
 
@@ -146,7 +130,7 @@
     border: var(--tg-line-width-control) solid ButtonText;
   }
 
-  .tg-city-window__pad,
+  .tg-paw-window__pad,
   .tg-city-window__day,
   .tg-city-window__day :where([data-toe]) {
     fill: ButtonFace;

@@ -115,7 +115,7 @@ export interface AnswerProps {
 export function Answer({ title, audio, options, answer, start, progress, onNext, onClose }: AnswerProps) {
   const talk = useAudio(audio);
   const flow = useAnswerFlow({ answer, hasHint: false });
-  const wide = useAtLeast('lg');
+  const tall = useAtLeast('md', 'height');
   const { close } = useMessages(commonTexts);
   const choose = useEffectEvent(() => start && flow.choose(start));
   useEffect(() => {
@@ -138,7 +138,7 @@ export function Answer({ title, audio, options, answer, start, progress, onNext,
       </Stack>
       <Stack gap="md" grow>
         <QuestionHeader audio={talk}>{title}</QuestionHeader>
-        <AnswerGroup label={title} layout="grid" size={wide ? 'xl' : 'lg'} options={options.map((option) => ({ ...option, word: option.value }))} flow={flow} />
+        <AnswerGroup label={title} layout="grid" size={tall ? 'xl' : 'lg'} options={options.map((option) => ({ ...option, word: option.value }))} flow={flow} />
       </Stack>
     </SafeAreaScreen>
   );
@@ -173,7 +173,7 @@ export interface AnswerProps {
 export function Answer({ title, audio, options, answer, start, progress, onNext, onClose }: AnswerProps) {
   const talk = useAudio(audio);
   const flow = useAnswerFlow({ answer, hasHint: false });
-  const wide = useAtLeast('lg');
+  const tall = useAtLeast('md', 'height');
   const { close } = useMessages(commonTexts);
   const choose = useEffectEvent(() => start && flow.choose(start));
   useEffect(() => {
@@ -196,7 +196,7 @@ export function Answer({ title, audio, options, answer, start, progress, onNext,
       </Stack>
       <Stack gap="md" grow>
         <QuestionHeader audio={talk}>{title}</QuestionHeader>
-        <AnswerGroup label={title} layout="grid" size={wide ? 'xl' : 'lg'} options={options.map((option) => ({ ...option, word: option.value }))} flow={flow} />
+        <AnswerGroup label={title} layout="grid" size={tall ? 'xl' : 'lg'} options={options.map((option) => ({ ...option, word: option.value }))} flow={flow} />
       </Stack>
     </SafeAreaScreen>
   );

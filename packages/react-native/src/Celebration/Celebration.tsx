@@ -1,5 +1,5 @@
 import { useEffect, useEffectEvent, useRef, useState, type ReactNode } from 'react';
-import { StyleSheet, View, type HostInstance } from 'react-native';
+import { StyleSheet, useWindowDimensions, View, type HostInstance } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { celebrationDuration, celebrationMoments, celebrationMotion, CelebrationTexts, isTofyPose, useCelebrationMoments, useMessages, type CelebrationProps as CoreCelebrationProps } from '@tofygo/core';
 import { InkIcon } from '@tofygo/icons';
@@ -30,6 +30,7 @@ export function Celebration(props: CelebrationProps) {
   return <Show key={`${props.kind}|${props.taskNumber}|${props.city}`} {...props} />;
 }
 
+const percent = (part: number) => `${part * 100}%` as const;
 const inkRise = fromTokens((t: Tokens) => rise(t.offset.enter));
 
 function Show({ kind, title, stars, city, ink, taskNumber, actionLabel, onAction, testID, style, ref }: CelebrationProps) {
@@ -37,11 +38,13 @@ function Show({ kind, title, stars, city, ink, taskNumber, actionLabel, onAction
   const effects = useEffects();
   const t = useTokens();
   const token = t.celebration;
+  const { height: screen } = useWindowDimensions();
+  const side = Math.min(token.stamp, token.tallest * screen);
   const reduced = useReducedMotion();
   const rowItem = useRowItem();
   const heading = useRef<HostInstance>(null);
   const isCity = kind === 'city';
-  const size = isCity ? 'md' : 'xl';
+  const size = isCity ? 'lg' : 'xl';
   const tone = isCity ? 'paper' : 'passport';
   const motion = celebrationMotion(kind, taskNumber);
   const { playing } = useMoment(reduced ? null : 'show', celebrationDuration(kind));
@@ -79,9 +82,10 @@ function Show({ kind, title, stars, city, ink, taskNumber, actionLabel, onAction
           </Button>
         }
       >
-        <View style={styles.scene}>
-          {isCity && city && <Stamp city={city} size="xl" animated={playing} />}
-          <View style={isCity ? { marginBottom: -token.trim.city, marginStart: -token.overlap, marginEnd: -token.trim.side } : undefined}>
+        {/* Şehirde damga sahnenin tamamıdır. Tofy bir adım önünde, köşesinde durur ve onunla birlikte küçülür. */}
+        <View style={isCity ? { width: '100%', maxWidth: side, paddingBottom: percent(token.below) } : styles.scene}>
+          {isCity && city && <Stamp city={city} size="xl" animated={playing} style={styles.stamp} />}
+          <View style={isCity ? { position: 'absolute', width: percent(token.tofy), right: percent(-token.aside), bottom: percent((-t.tofyStage.trim.bottom * token.tofy) / (1 + token.below)) } : undefined}>
             {/* Şehirde Tofy damgayı bekler, sonra zıplar. Kutlama bitince sevinçli kare kalır. */}
             {playing || reduced ? <TofyStage motion={waits ? 'breathe' : motion} pose={waits ? undefined : souvenir} size={size} /> : <TofyStage motion="correct" pose={souvenir} size={size} paused />}
           </View>
@@ -146,6 +150,7 @@ const styles = StyleSheet.create({
   paw: { ...StyleSheet.absoluteFill, overflow: 'hidden', pointerEvents: 'none' },
   print: { position: 'absolute' },
   scene: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'center' },
+  stamp: { width: '100%' },
   part: { maxWidth: '100%', alignItems: 'center' },
   text: { alignItems: 'center' },
   ink: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center' },

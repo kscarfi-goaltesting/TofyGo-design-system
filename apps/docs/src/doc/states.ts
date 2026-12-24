@@ -36,7 +36,7 @@ export const stateRows: Record<string, StateRow> = {
   CheckboxGroup: close,
   ChildRow: {},
   Chip: {},
-  CityWindow: { target: '.tg-city-window__toe[data-own]', focus: '.tg-city-window', close: 'wide' },
+  CityWindow: { target: '.tg-paw-window__toe[data-own]', focus: '.tg-city-window', close: 'wide' },
   Collapsible: {},
   Combobox: field,
   DatePicker: field,

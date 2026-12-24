@@ -25,8 +25,8 @@ export default {
     { id: 'one-press', do: 'Yalnızca yeni damga basılır.', dont: 'Sayfa her açılınca bütün damgalar yeniden basılıyor.', why: 'Damga bir kez kazanılır. Her açılışta oynayan hareket kazanmanın değerini düşürür.' },
   ],
   behavior: [
-    { topic: 'Dar kap', text: 'Telefonda iki damga yan yana durur. Sayfa genişledikçe damga sayısı artar.' },
-    { topic: 'Geniş sayfa', text: 'Damga da büyür: 600 px’te 160, 840 px’te 240 px. En büyük boyda baskının dokusu görünür.' },
+    { topic: 'Dar kap', text: 'Telefonda iki damga yan yana durur ve yerinin onda dokuzunu doldurur. Dört damga ilk ekrana sığar.' },
+    { topic: 'Geniş sayfa', text: 'Damga da büyür: 600 px’te en çok 160, 840 px’te en çok 240 px. En büyük boyda baskının dokusu görünür.' },
     { topic: 'Kâğıt ekranın içinde', text: 'Sayfa kart gibi durmaz. Zemini, köşesi ve iç boşluğu kalkar, yazılar ekranın başlığıyla hizalanır.' },
     { topic: 'Yeni damga', text: '`newStamp` verildikçe mürekkep halkası kalır. Çocuk sayfayı gördükten sonra verilmez.' },
     { topic: 'Damganın yeri', text: 'Sırasından gelir ve hep aynıdır. Yeni şehir eklenince eskiler yerinde kalır.' },

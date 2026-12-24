@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { CloseIcon } from '@tofygo/icons';
-import { AnswerGroup, Celebration, commonTexts, FeedbackBar, HintButton, IconButton, LessonProgress, QuestionHeader, SafeAreaScreen, ScreenTransition, Stack, useAnswerFlow, useAtLeast, useAudio, useMessages, type AudioSource } from '@tofygo/ui';
+import { AnswerGroup, Celebration, commonTexts, FeedbackBar, HintButton, IconButton, LessonProgress, QuestionHeader, SafeAreaScreen, ScreenTransition, Stack, useAnswerFlow, useAtLeast, useAudio, useMessages, type AudioSource, type CityName } from '@tofygo/ui';
 
 export interface TalkQuestion {
   id: string;
@@ -15,14 +15,17 @@ export interface TalkQuestion {
 
 export interface QuestionProps {
   questions: TalkQuestion[];
+  /** Dersin geçtiği şehir. Dev izin parmaklarından görünür. */
+  city: CityName;
   onClose: () => void;
 }
 
 /** Dinleme görevi. Yanlışta önce yeniden dinlenir, sonra ipucu gelir, en son cevap gösterilir. */
-export function Question({ questions, onClose }: QuestionProps) {
+export function Question({ questions, city, onClose }: QuestionProps) {
   const [index, setIndex] = useState(0);
   const [firstTries, setFirstTries] = useState(0);
-  const wide = useAtLeast('lg');
+  // Yer varken şıklar büyür ve dev izin parmakları pencere olur. Yatay telefonda iz düz kalır.
+  const tall = useAtLeast('md', 'height');
   // Hazır sözler sağlayıcının dilinde gelir.
   const { close } = useMessages(commonTexts);
   const question = questions[Math.min(index, questions.length - 1)]!;
@@ -32,6 +35,9 @@ export function Question({ questions, onClose }: QuestionProps) {
     answer: question.answer,
     onResult: (attempts, correct) => correct && attempts === 1 && setFirstTries(firstTries + 1),
   });
+
+  // İpucu ikinci denemeden sonra gelir, çocuk denerken durur. Çubuk açılınca gider: ekranda tek Tofy kalır.
+  const hinting = flow.isHintReady && !flow.feedback;
 
   if (index === questions.length) {
     const stars = (1 + Math.floor((3 * firstTries) / questions.length)) as 1 | 2 | 3 | 4;
@@ -46,7 +52,7 @@ export function Question({ questions, onClose }: QuestionProps) {
   };
 
   return (
-    <SafeAreaScreen paw="bottom-right" scroll footer={<FeedbackBar kind={flow.feedback} playKey={flow.attempts} onAction={next} />}>
+    <SafeAreaScreen paw="bottom-right" city={tall && !hinting ? city : undefined} scroll footer={<FeedbackBar kind={flow.feedback} playKey={flow.attempts} onAction={next} />}>
       <Stack direction="horizontal" gap="sm">
         <IconButton icon={CloseIcon} label={close} onPress={onClose} />
         <Stack grow>
@@ -58,9 +64,8 @@ export function Question({ questions, onClose }: QuestionProps) {
           <QuestionHeader audio={talk} position={`Question ${index + 1} of ${questions.length}`}>
             {question.title}
           </QuestionHeader>
-          <AnswerGroup label={question.title} options={question.options} flow={flow} size={wide ? 'xl' : 'lg'} />
-          {/* İkinci denemeden sonra gelir, çocuk denerken durur. Çubuk açılınca gider: ekranda tek Tofy kalır. */}
-          {flow.isHintReady && !flow.feedback && <HintButton hint={question.hint} defaultOpen />}
+          <AnswerGroup label={question.title} options={question.options} flow={flow} size={tall ? 'xl' : 'lg'} />
+          {hinting && <HintButton hint={question.hint} defaultOpen />}
         </Stack>
       </ScreenTransition>
     </SafeAreaScreen>

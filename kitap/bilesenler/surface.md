@@ -182,6 +182,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | Durum | Ne olur |
 | --- | --- |
 | **Dar kap** | İz kısa kenara göre ölçülür. Dar telefonda da en az iki parmağı görünür. |
+| **Şehir penceresi** | `city` verilince izin parmaklarından bir günün dört şehri görünür. Verilen şehir kendi saatinin parmağındadır. İz en az 480 pikseldir, bu yüzden yalnızca tam ekranda kullanılır. |
 | **Koyu ve açık yüzey** | `passport` ve `night` içindeki her bileşen koyu moda, `street-light` içindeki açık moda geçer. |
 | **Passport üstünde ana buton** | Zeminin tersine, beyaza yakın bir renge geçer. Lila buton mor zeminde kapalı gibi durur, zemine kontrastı 2,11 kalırdı. |
 | **İç içe** | En yakın yüzey kazanır. Koyu yüzeyin içindeki açık yüzey yine açıktır. |
@@ -281,6 +282,7 @@ export default function Example() {
 | `children` (zorunlu) | `ReactNode` |  | İçerik. |
 | `tone` | `'morning' \| 'lilac' \| 'dusk' \| 'paper' \| 'sun' \| 'mint' \| 'coral' \| 'passport' \| 'night' \| 'street-light'` | `'morning'` | `passport` ve `night` içindeki her bileşen kendiliğinden koyu moda geçer. |
 | `paw` | `'none' \| 'top-left' \| 'top-right' \| 'bottom-left' \| 'bottom-right'` | `'none'` | Dev izin taştığı köşe. Yüzeyde tek iz olur, metnin altına gelmez. |
+| `city` | `'cairo' \| 'istanbul' \| 'lisbon' \| 'london' \| 'new-york' \| 'rio' \| 'seoul' \| 'tokyo'` |  | Dev izin parmakları pencere olur: bir günün dört şehri. Verilen şehir kendi saatinin parmağındadır. Tam ekranda, `paw` ile birlikte verilir. |
 | `padding` | `'none' \| 'md' \| 'lg'` | `'lg'` | İç boşluk. |
 | `rounded` | `boolean` |  | Kart gibi yuvarlak köşe. Tam ekran yüzeyde kapalıdır. |
 | `fill` | `boolean` |  | Bulunduğu alanın bütün yüksekliğini kaplar. |
@@ -306,10 +308,11 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>Surface okur: 3 bileşen token'ı</summary>
+<summary>Surface okur: 4 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
+| `city-window.width.lg` | 480 px |  |
 | `surface.padding.md` | 24 px | `space.md` |
 | `surface.padding.lg` | 32 px | `space.lg` |
 | `surface.radius` | 24 px | `radius.card` |

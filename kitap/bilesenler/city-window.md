@@ -340,7 +340,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>CityWindow okur: 13 bileşen token'ı</summary>
+<summary>CityWindow okur: 11 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
@@ -348,19 +348,17 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `city-window.day.evening` | `#4a3175` | `tone.night.paw` |
 | `city-window.day.morning` | `#ffd966` | `tone.street-light.surface` |
 | `city-window.day.noon` | `#b596e9` | `ink.dusk.fill` |
-| `city-window.frame` | `#3a2462` | `ink.night-train.fill` |
 | `city-window.lift` | 8 px |  |
 | `city-window.paw` | `#8350da` | `ink.passport.fill` |
 | `city-window.radius` | 24 px | `radius.card` |
 | `city-window.text` | `#ffffff` | `ink.passport.text` |
 | `city-window.text-gap` | 8 px | `space.xs` |
-| `city-window.wait` | açık `#e3ddfc`, koyu `#4a3175` | `fill.primary.subtle` |
 | `city-window.width.lg` | 480 px |  |
 | `city-window.width.xl` | 720 px |  |
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `line-width.control` `motion.enter` `motion.fade` `motion.lift` `text.default` `type.title.narrow` `type.title.wide`
+Doğrudan okuduğu anlamsal değerler: `line-width.control` `motion.enter` `motion.lift` `text.default` `type.title.narrow` `type.title.wide`
 
 ## Yakın bileşenler
 

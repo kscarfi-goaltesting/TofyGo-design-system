@@ -1,10 +1,11 @@
-import { useEffect, useId, useRef, useState, type CSSProperties, type RefObject } from 'react';
-import { loadCityView, pawShape, pawWindow, svgToUrl, type CityName, type ImageUrl } from '@tofygo/art';
-import { enterScale, timing, useCityName, windowHeight, windowToes, windowWidth, type CityWindowProps as CoreCityWindowProps, type WindowToe } from '@tofygo/core';
+import { useEffect, useRef, useState, type CSSProperties, type RefObject } from 'react';
+import { pawWindow, type CityName } from '@tofygo/art';
+import { enterScale, timing, useCityName, windowHeight, windowToes, windowWidth, type CityWindowProps as CoreCityWindowProps } from '@tofygo/core';
 import { TofyStage } from '../TofyStage/TofyStage.tsx';
 import { cx } from '../internal/cx.ts';
 import { useInterrupt } from '../internal/interrupt.ts';
 import { PawGlyph } from '../internal/paw.tsx';
+import { PawWindow } from '../internal/paw-window.tsx';
 import { usePress } from '../internal/press.ts';
 import { useReducedMotion } from '../internal/reduced-motion.ts';
 import type { WebProps } from '../internal/web-props.ts';
@@ -69,8 +70,7 @@ export function CityWindow({ city, label, onEnter, size = 'lg', testID, classNam
     return () => clearTimeout(timer);
   }, [phase]);
 
-  const toes = windowToes(city);
-  const own = toes.find(({ isOwn }) => isOwn)!;
+  const own = windowToes(city).find(({ isOwn }) => isOwn)!;
   const goal = {
     '--_x': own.toe.cx / windowWidth,
     '--_y': own.toe.cy / windowHeight,
@@ -87,14 +87,7 @@ export function CityWindow({ city, label, onEnter, size = 'lg', testID, classNam
           }}
         >
           {isWide === false && <PawGlyph flat className="tg-city-window__day" />}
-          {isWide && (
-            <svg className="tg-city-window__paw" viewBox={pawShape.viewBox} focusable="false">
-              <path className="tg-city-window__pad" d={pawShape.pad} />
-              {toes.map((toe) => (
-                <ToeView key={toe.toe.cx} {...toe} />
-              ))}
-            </svg>
-          )}
+          {isWide && <PawWindow city={city} />}
           <span ref={nameplate} className="tg-city-window__name" data-visible={(isWide !== null && isInside) || undefined}>
             {name}
           </span>
@@ -111,30 +104,5 @@ export function CityWindow({ city, label, onEnter, size = 'lg', testID, classNam
         </span>
       )}
     </button>
-  );
-}
-
-function ToeView({ city, toe, rx, ry, frame, view, isOwn }: WindowToe) {
-  const clip = useId();
-  const [art, setArt] = useState<{ city: CityName; url: ImageUrl } | null>(null);
-  useEffect(() => {
-    let live = true;
-    void loadCityView(city).then((svg) => {
-      if (live) setArt({ city, url: svgToUrl(svg) });
-    });
-    return () => {
-      live = false;
-    };
-  }, [city]);
-  const turn = `rotate(${toe.rotate} ${toe.cx} ${toe.cy})`;
-  return (
-    <g className="tg-city-window__toe" data-own={isOwn || undefined}>
-      <ellipse className="tg-city-window__frame" cx={toe.cx} cy={toe.cy} rx={rx + frame} ry={ry + frame} transform={turn} />
-      <ellipse className="tg-city-window__wait" cx={toe.cx} cy={toe.cy} rx={rx} ry={ry} transform={turn} />
-      <clipPath id={clip}>
-        <ellipse cx={toe.cx} cy={toe.cy} rx={rx} ry={ry} transform={turn} />
-      </clipPath>
-      {art?.city === city && <image className="tg-city-window__city" href={art.url} {...view} preserveAspectRatio="none" clipPath={`url(#${clip})`} />}
-    </g>
   );
 }

@@ -33,6 +33,12 @@ const noSelectionSpeech = {
   load: (id: string) => id === '\0selection-speech' ? 'export const useGridSelectionAnnouncement = () => {};' : null,
 };
 
+/** React Aria gölge DOM desteğini bir anahtarla açar, biz hiç açmayız. Anahtarın yerine `false` yazılır, kullanılmayan kolları pakete girmez. */
+const noShadowDom = {
+  name: 'tofygo-golge-dom',
+  transform: (code: string, id: string) => id.includes('/node_modules/') && code.includes('$shadowDOM)()') ? code.replace(/\(0, \$[\w$]+\$shadowDOM\)\(\)/g, 'false') : null,
+};
+
 /** Dil süzgeci, attığı dillerin anahtarını boş bırakır: `"ar-AE": void 0`. Boş anahtarlar da pakete girmez. */
 const noEmptyLocales = {
   name: 'tofygo-bos-diller',
@@ -76,7 +82,7 @@ export default defineConfig({
   deps: { onlyBundle: bundled },
   // Geliştirme uyarılarını uygulamanın derleyicisi ayıklar.
   define: { 'process.env.NODE_ENV': 'process.env.NODE_ENV' },
-  plugins: [devOnly, nativeStore, oneCalendar, noSelectionSpeech, optimizeLocales.rolldown({ locales: ['tr-TR', 'en-US'] }), noEmptyLocales, licences],
+  plugins: [devOnly, nativeStore, oneCalendar, noSelectionSpeech, noShadowDom, optimizeLocales.rolldown({ locales: ['tr-TR', 'en-US'] }), noEmptyLocales, licences],
   banner: { js: "'use client';" },
   outputOptions: { entryFileNames: ({ name }) => `${place(name.replace('\0', ''))}.js`, chunkFileNames: ({ name }) => `${place(name.replace('\0', ''))}.js` },
 });

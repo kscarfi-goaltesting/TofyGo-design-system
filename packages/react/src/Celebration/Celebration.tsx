@@ -31,7 +31,7 @@ function Show({ kind, title, stars, city, ink, taskNumber, actionLabel, onAction
   const titleId = useId();
   const heading = useRef<HTMLDivElement>(null);
   const isCity = kind === 'city';
-  const size = isCity ? 'md' : 'xl';
+  const size = isCity ? 'lg' : 'xl';
   const motion = celebrationMotion(kind, taskNumber);
   const { playing } = useMoment(reduced ? null : 'show', celebrationDuration(kind));
   const { reached, shown } = useCelebrationMoments(celebrationMoments(motion, tofyMotions[motion].cues[0] ?? 0, stars ?? 0), playing);

@@ -23,7 +23,7 @@ export function stampTurn(city: CityName, tilt?: number): number {
   return Math.min(maxTilt, steps) * (hash % 2 ? 1 : -1) / maxTilt;
 }
 
-const drops = [0, 0.36, 0.08, 0.44, 0.2];
+const drops = [0, 0.26, 0.06, 0.34, 0.16];
 const shifts = [0.1, 0.85, 0.35, 0.7, 0, 0.55, 1];
 
 /** Pasaport sayfasında damganın yeri: elle basılmış gibi kayar. `drop` damga boyunun, `shift` boş yerin oranı. */

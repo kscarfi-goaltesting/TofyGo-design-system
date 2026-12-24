@@ -14,7 +14,7 @@ const none: EdgeInsets = { top: 0, right: 0, bottom: 0, left: 0 };
 /** Saat ve pil, temasını kendi seçen zeminde okunan renktedir. Öteki zeminlerde rengi uygulama verir. */
 const statusBar = { light: 'dark-content', dark: 'light-content' } as const;
 
-export function SafeAreaScreen({ children, tone, paw, scroll = false, footer, width = 'default', edges = screenEdges, testID, style, ref }: SafeAreaScreenProps) {
+export function SafeAreaScreen({ children, tone, paw, city, scroll = false, footer, width = 'default', edges = screenEdges, testID, style, ref }: SafeAreaScreenProps) {
   const t = useTokens();
   const { padding, gap, width: widths } = t.safeAreaScreen;
   const insets = use(SafeAreaInsetsContext) ?? none;
@@ -34,7 +34,7 @@ export function SafeAreaScreen({ children, tone, paw, scroll = false, footer, wi
   return (
     <WindowInsetsContext value={windowInsets}>
       {ground && <StatusBar barStyle={statusBar[ground]} />}
-      <Surface ref={ref} testID={testID} tone={tone} paw={paw} padding="none" fill style={[styles.screen, style]}>
+      <Surface ref={ref} testID={testID} tone={tone} paw={paw} city={city} padding="none" fill style={[styles.screen, style]}>
         {/* Mutlak durur: Surface'in içi içeriğiyle uzar, burada boyu ekrandır ve uzun içerik kayar. */}
         <View style={StyleSheet.absoluteFill}>
           <View style={[styles.fill, { paddingTop: kept.top, paddingLeft: kept.left, paddingRight: kept.right }]}>

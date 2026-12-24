@@ -3,12 +3,13 @@ import { solidTones, surfaceThemes, type SurfaceProps as CoreSurfaceProps } from
 import { TofyContext, useTofy } from '../TofyProvider/context.ts';
 import { cx } from '../internal/cx.ts';
 import { PawGlyph } from '../internal/paw.tsx';
+import { PawWindow } from '../internal/paw-window.tsx';
 import { SurfaceContext } from '../internal/surface.ts';
 import type { WebProps } from '../internal/web-props.ts';
 
 export interface SurfaceProps extends CoreSurfaceProps, WebProps<HTMLDivElement> {}
 
-export function Surface({ children, tone = 'morning', paw = 'none', padding = 'lg', rounded, fill, testID, className, id, ref }: SurfaceProps) {
+export function Surface({ children, tone = 'morning', paw = 'none', city, padding = 'lg', rounded, fill, testID, className, id, ref }: SurfaceProps) {
   const outer = useTofy();
   const theme = surfaceThemes[tone];
   const solid = solidTones.includes(tone);
@@ -29,7 +30,7 @@ export function Surface({ children, tone = 'morning', paw = 'none', padding = 'l
     >
       {paw !== 'none' && !plain && (
         <div className="tg-surface__paw" data-corner={paw}>
-          <PawGlyph flat />
+          {city ? <PawWindow city={city} /> : <PawGlyph flat />}
         </div>
       )}
       <TofyContext value={inner}>

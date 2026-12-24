@@ -13,7 +13,7 @@ import { Whole } from '../internal/whole.tsx';
 
 export interface PassportPageProps extends CorePassportPageProps, WebProps<HTMLElement> {}
 
-export function PassportPage({ title, stamps, newStamp, onPressStamp, size = 'md', testID, className, id, ref }: PassportPageProps) {
+export function PassportPage({ title, stamps, newStamp, onPressStamp, size = 'lg', testID, className, id, ref }: PassportPageProps) {
   const messages = useMessages(PassportPageTexts);
   const nameOf = useCityName();
   const heading = useId();

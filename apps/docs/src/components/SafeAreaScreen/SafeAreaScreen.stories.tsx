@@ -49,6 +49,21 @@ export const BrandScreen: Story = {
     ),
   },
 };
+/** Dev izin parmakları pencere olur: bir günün dört şehri. Verilen şehir kendi saatinin parmağındadır. */
+export const CityPaw: Story = {
+  args: {
+    paw: 'bottom-right',
+    city: 'istanbul',
+    children: (
+      <>
+        <PageHeader title="Istanbul" onBack={() => {}} />
+        <Card>
+          <Text>Your first word is waiting.</Text>
+        </Card>
+      </>
+    ),
+  },
+};
 /** Alt menü ekranın kenarına kadar uzanır, güvenli payı kendi bırakır. */
 export const Overview: Story = {
   args: {

@@ -2651,6 +2651,7 @@ Related: Surface, PageHeader, NavigationBar, KeyboardAwareForm
 | children (required) | `ReactNode` |  | Ekranın içeriği. |
 | tone | `'morning' \| 'lilac' \| 'dusk' \| 'paper' \| 'sun' \| 'mint' \| 'coral' \| 'passport' \| 'night' \| 'street-light'` |  | Ekranın zemini. |
 | paw | `'none' \| 'top-left' \| 'top-right' \| 'bottom-left' \| 'bottom-right'` |  | Köşeden taşan dev pati izi. Ekranda bir tane bulunur. |
+| city | `'cairo' \| 'istanbul' \| 'lisbon' \| 'london' \| 'new-york' \| 'rio' \| 'seoul' \| 'tokyo'` |  | Dev izin parmakları pencere olur: bir günün dört şehri. Verilen şehir kendi saatinin parmağındadır. `paw` ile birlikte verilir. |
 | scroll | `boolean` | `false` | Yalnızca native'de etkilidir: içerik uzunsa kayar. Web'de sayfa zaten kayar. |
 | footer | `ReactNode` |  | Altta sabit duran parça, çoğunlukla ActionBar. |
 | width | `'default' \| 'wide'` | `'default'` | İçeriğin en çok genişliği: okunan ekran 680, tablolu yetişkin ekranı 1280 piksel. |
@@ -2668,6 +2669,7 @@ Also takes: testID, className, id, ref, style.
 
 - Güvenli alan: Çentik, alt çubuk ve yatay telefonun yan payı bırakılır. `edges` ile kenar seçilir.
 - Pay bir kez bırakılır: İçerideki bileşenler bırakılmış payı sıfır görür. Bırakılmayan kenarı kendileri öğrenir.
+- Şehir penceresi: `paw` ile birlikte `city` verilince dev izin parmaklarından şehirler görünür. İçeriğin yarım bıraktığı ekrana dersin şehrini getirir.
 - Alt parça: `footer` ekranın kenarına kadar uzanır ve güvenli payını kendi bırakır. `NavigationBar` bunu yapar.
 - Kaydırma: Telefonda `scroll` verilince içerik kayar, alt parça yerinde durur. Web’de sayfa zaten kayar.
 - Alttan çubuk gelince: Telefonda içerik kısalır. Basılan yer dışarıda kalacaksa ekran onu çubuğun üstüne kaydırır.
@@ -2759,6 +2761,7 @@ Related: Card, Celebration, DayDone, EmptyState
 | children (required) | `ReactNode` |  | İçerik. |
 | tone | `'morning' \| 'lilac' \| 'dusk' \| 'paper' \| 'sun' \| 'mint' \| 'coral' \| 'passport' \| 'night' \| 'street-light'` | `'morning'` | `passport` ve `night` içindeki her bileşen kendiliğinden koyu moda geçer. |
 | paw | `'none' \| 'top-left' \| 'top-right' \| 'bottom-left' \| 'bottom-right'` | `'none'` | Dev izin taştığı köşe. Yüzeyde tek iz olur, metnin altına gelmez. |
+| city | `'cairo' \| 'istanbul' \| 'lisbon' \| 'london' \| 'new-york' \| 'rio' \| 'seoul' \| 'tokyo'` |  | Dev izin parmakları pencere olur: bir günün dört şehri. Verilen şehir kendi saatinin parmağındadır. Tam ekranda, `paw` ile birlikte verilir. |
 | padding | `'none' \| 'md' \| 'lg'` | `'lg'` | İç boşluk. |
 | rounded | `boolean` |  | Kart gibi yuvarlak köşe. Tam ekran yüzeyde kapalıdır. |
 | fill | `boolean` |  | Bulunduğu alanın bütün yüksekliğini kaplar. |
@@ -2775,6 +2778,7 @@ Also takes: testID, className, id, ref, style.
 ### Behavior
 
 - Dar kap: İz kısa kenara göre ölçülür. Dar telefonda da en az iki parmağı görünür.
+- Şehir penceresi: `city` verilince izin parmaklarından bir günün dört şehri görünür. Verilen şehir kendi saatinin parmağındadır. İz en az 480 pikseldir, bu yüzden yalnızca tam ekranda kullanılır.
 - Koyu ve açık yüzey: `passport` ve `night` içindeki her bileşen koyu moda, `street-light` içindeki açık moda geçer.
 - Passport üstünde ana buton: Zeminin tersine, beyaza yakın bir renge geçer. Lila buton mor zeminde kapalı gibi durur, zemine kontrastı 2,11 kalırdı.
 - İç içe: En yakın yüzey kazanır. Koyu yüzeyin içindeki açık yüzey yine açıktır.
@@ -13698,7 +13702,7 @@ Related: Stamp, JourneyMap, VisitedDays, Celebration
 | stamps (required) | `readonly { city: CityName; stamped: boolean; note?: string \| undefined }[]` |  | Damgalar ve boş yerler. |
 | newStamp | `'cairo' \| 'istanbul' \| 'lisbon' \| 'london' \| 'new-york' \| 'rio' \| 'seoul' \| 'tokyo'` |  | Az önce kazanılan damga. Gözün önünde basılır. |
 | onPressStamp | `(city: CityName) => void` |  | Damgaya dokununca. |
-| size | `'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
+| size | `'md' \| 'lg'` | `'lg'` | Boy. `lg` varsayılandır; `md` damgaların sık durduğu sayfadır, örneğin raporda. |
 
 Also takes: testID, className, id, ref, style.
 
@@ -13710,8 +13714,8 @@ Also takes: testID, className, id, ref, style.
 
 ### Behavior
 
-- Dar kap: Telefonda iki damga yan yana durur. Sayfa genişledikçe damga sayısı artar.
-- Geniş sayfa: Damga da büyür: 600 px’te 160, 840 px’te 240 px. En büyük boyda baskının dokusu görünür.
+- Dar kap: Telefonda iki damga yan yana durur ve yerinin onda dokuzunu doldurur. Dört damga ilk ekrana sığar.
+- Geniş sayfa: Damga da büyür: 600 px’te en çok 160, 840 px’te en çok 240 px. En büyük boyda baskının dokusu görünür.
 - Kâğıt ekranın içinde: Sayfa kart gibi durmaz. Zemini, köşesi ve iç boşluğu kalkar, yazılar ekranın başlığıyla hizalanır.
 - Yeni damga: `newStamp` verildikçe mürekkep halkası kalır. Çocuk sayfayı gördükten sonra verilmez.
 - Damganın yeri: Sırasından gelir ve hep aynıdır. Yeni şehir eklenince eskiler yerinde kalır.
@@ -14590,6 +14594,7 @@ Also takes: testID, className, id, ref, style.
 - Dokunma: Ekranın her yeri son kareye götürür. Buton ilk andan çalışır, hareketin bitmesi beklenmez.
 - Sıra: `taskNumber` tek ise Tofy damga basar, çift ise pati çakar. `useCelebration` bunu ve kutlanmış şehirleri tutar.
 - Şehir: Damga basılır, Tofy zıplar ve şehrin eşyasıyla durur: simit, şemsiye, basketbol topu, öğle yemeği. Eşyası çizilmemiş şehirde sevinir.
+- Şehrin sahnesi: Damga en çok 320 px olur, Tofy onun önünde durur. Kısa ekranda ikisi birlikte küçülür, başlık ve buton yerinde kalır.
 - Yerler: Yıldız, başlık ve mürekkebin yeri baştan ayrılır. Gelirken hiçbir şey kaymaz.
 - Dar kap: Ekranı doldurur, buton altta başparmağın yanındadır.
 - Geniş kap: 600 px üstünde buton yazının altına gelir, dev iz küçülüp köşesine çekilir.
@@ -16574,7 +16579,7 @@ export interface AnswerProps {
 export function Answer({ title, audio, options, answer, start, progress, onNext, onClose }: AnswerProps) {
   const talk = useAudio(audio);
   const flow = useAnswerFlow({ answer, hasHint: false });
-  const wide = useAtLeast('lg');
+  const tall = useAtLeast('md', 'height');
   const { close } = useMessages(commonTexts);
   const choose = useEffectEvent(() => start && flow.choose(start));
   useEffect(() => {
@@ -16597,7 +16602,7 @@ export function Answer({ title, audio, options, answer, start, progress, onNext,
       </Stack>
       <Stack gap="md" grow>
         <QuestionHeader audio={talk}>{title}</QuestionHeader>
-        <AnswerGroup label={title} layout="grid" size={wide ? 'xl' : 'lg'} options={options.map((option) => ({ ...option, word: option.value }))} flow={flow} />
+        <AnswerGroup label={title} layout="grid" size={tall ? 'xl' : 'lg'} options={options.map((option) => ({ ...option, word: option.value }))} flow={flow} />
       </Stack>
     </SafeAreaScreen>
   );
@@ -16724,6 +16729,7 @@ export function FamilyReport({ name, weeks }: FamilyReportProps) {
 
 Uses: Heading, Text, Stack, Card, SafeAreaScreen, Logo, Button, NavigationBar, PageHeader, SideNavigation, LearningImage, PawProgress, PassportPage, JourneyMap, CityWindow, VisitedDays, TofyStage.
 
+- Damgalar önce gelir: Telefonda dört damga ve “Open Tokyo” butonu ilk ekrana sığar. Gelinen günler altta durur, çocuk ne yapacağını aramaz.
 - Kazanılan silinmez: Damga, gün ve yol geri alınmaz. Boş yer “eksik” diye adlandırılmaz, sıradaki şehirdir.
 - Günler seri değildir: “23 days on the road” yalnızca artar. Gelinmeyen gün bir şey kaybettirmez ve söylenmez.
 - Dört parmak, dört beceri: Sıra değişmez: reading, listening, speaking, writing. Sıradaki parmak kesik kenarla bekler, çocuk ne yapacağını oradan bulur.
@@ -16832,8 +16838,7 @@ export function Passport({ stops, current, view, skills, next, newStamp, days, t
       )}
       {page === 'passport' && (
         <SafeAreaScreen key="passport" tone="paper" width="wide" {...screen}>
-          <PageHeader size="lg" title="My passport" />
-          <VisitedDays days={days} today={today} total={totalDays} size={wide ? 'lg' : 'md'} />
+          <PageHeader size={wide ? 'lg' : 'md'} title="My passport" />
           <PassportPage
             title="First trip"
             stamps={stops.slice(0, 4).map(({ id, stampedOn }, index) => ({ city: id, stamped: index < reached, note: stampedOn }))}
@@ -16843,11 +16848,16 @@ export function Passport({ stops, current, view, skills, next, newStamp, days, t
               open('journey');
             }}
           />
+          {/* Boş yer sıradaki şehirdir. Tek ana buton onun altındadır ve oraya götürür. */}
+          <Button fullWidth={!wide} onPress={() => open('today')}>
+            {`Open ${city.name}`}
+          </Button>
+          <VisitedDays days={days} today={today} total={totalDays} size={wide ? 'lg' : 'md'} />
         </SafeAreaScreen>
       )}
       {page === 'journey' && (
         <SafeAreaScreen key="journey" tone="passport" width="wide" {...screen}>
-          <PageHeader size="lg" title="My journey" />
+          <PageHeader size={wide ? 'lg' : 'md'} title="My journey" />
           <JourneyMap label="My journey" stops={stops.map(({ id, name }) => ({ id, name, city: id }))} current={stop} reached={current} onPressStop={setStop} />
         </SafeAreaScreen>
       )}
@@ -16893,8 +16903,9 @@ Bir görevin soruları: dinle, seç, gerekirse ipucu al, sürdür.
 Uses: Stack, SafeAreaScreen, IconButton, QuestionHeader, AnswerGroup, FeedbackBar, HintButton, LessonProgress, Celebration, ScreenTransition.
 
 - Bekleyen ekran sakindir: Cevap verilmeden önce Tofy görünmez, hiçbir şey kıpırdamaz. Tofy yalnızca geri bildirim çubuğunda ve ipucunda durur.
+- Dersin şehri pencerede: Dev izin parmaklarından bir günün dört şehri görünür, dersin şehri aralarındadır. Pencere kıpırdamaz ve cevabı ele vermez.
 - İpucu çocuk denerken durur: Çubuktaki “Show a hint” ipucunu şıkların altına açar. Çocuk yeniden dinlerken ve seçerken onu görür.
-- Ekranda tek Tofy: Çubuk açılınca ipucu gider. İki ayı yan yana gelmez, çocuk hangisine bakacağını bilir.
+- Ekranda tek Tofy: Çubuk açılınca ipucu gider. İpucu açıkken pencere düz ize döner, göz Tofy’nin sözünde kalır.
 - Yol görünür: Biten her soru üstteki çubukta bir pati izi bırakır. Kalan sorular sayılabilir, yüzde yazmaz.
 - Yanlış diye bir şey yok: İlk denemede doğru şık açılmaz. Sıra hep aynıdır: yeniden dinle, ipucu, cevap.
 - Süre yok: Geri sayım, can ve puan kaybı bulunmaz. Kapatınca “Emin misin?” diye sorulmaz.
@@ -16903,7 +16914,7 @@ Uses: Stack, SafeAreaScreen, IconButton, QuestionHeader, AnswerGroup, FeedbackBa
 ```tsx
 import { useState } from 'react';
 import { CloseIcon } from '@tofygo/icons';
-import { AnswerGroup, Celebration, commonTexts, FeedbackBar, HintButton, IconButton, LessonProgress, QuestionHeader, SafeAreaScreen, ScreenTransition, Stack, useAnswerFlow, useAtLeast, useAudio, useMessages, type AudioSource } from '@tofygo/react';
+import { AnswerGroup, Celebration, commonTexts, FeedbackBar, HintButton, IconButton, LessonProgress, QuestionHeader, SafeAreaScreen, ScreenTransition, Stack, useAnswerFlow, useAtLeast, useAudio, useMessages, type AudioSource, type CityName } from '@tofygo/react';
 
 export interface TalkQuestion {
   id: string;
@@ -16918,14 +16929,17 @@ export interface TalkQuestion {
 
 export interface QuestionProps {
   questions: TalkQuestion[];
+  /** Dersin geçtiği şehir. Dev izin parmaklarından görünür. */
+  city: CityName;
   onClose: () => void;
 }
 
 /** Dinleme görevi. Yanlışta önce yeniden dinlenir, sonra ipucu gelir, en son cevap gösterilir. */
-export function Question({ questions, onClose }: QuestionProps) {
+export function Question({ questions, city, onClose }: QuestionProps) {
   const [index, setIndex] = useState(0);
   const [firstTries, setFirstTries] = useState(0);
-  const wide = useAtLeast('lg');
+  // Yer varken şıklar büyür ve dev izin parmakları pencere olur. Yatay telefonda iz düz kalır.
+  const tall = useAtLeast('md', 'height');
   // Hazır sözler sağlayıcının dilinde gelir.
   const { close } = useMessages(commonTexts);
   const question = questions[Math.min(index, questions.length - 1)]!;
@@ -16935,6 +16949,9 @@ export function Question({ questions, onClose }: QuestionProps) {
     answer: question.answer,
     onResult: (attempts, correct) => correct && attempts === 1 && setFirstTries(firstTries + 1),
   });
+
+  // İpucu ikinci denemeden sonra gelir, çocuk denerken durur. Çubuk açılınca gider: ekranda tek Tofy kalır.
+  const hinting = flow.isHintReady && !flow.feedback;
 
   if (index === questions.length) {
     const stars = (1 + Math.floor((3 * firstTries) / questions.length)) as 1 | 2 | 3 | 4;
@@ -16949,7 +16966,7 @@ export function Question({ questions, onClose }: QuestionProps) {
   };
 
   return (
-    <SafeAreaScreen paw="bottom-right" scroll footer={<FeedbackBar kind={flow.feedback} playKey={flow.attempts} onAction={next} />}>
+    <SafeAreaScreen paw="bottom-right" city={tall && !hinting ? city : undefined} scroll footer={<FeedbackBar kind={flow.feedback} playKey={flow.attempts} onAction={next} />}>
       <Stack direction="horizontal" gap="sm">
         <IconButton icon={CloseIcon} label={close} onPress={onClose} />
         <Stack grow>
@@ -16961,9 +16978,8 @@ export function Question({ questions, onClose }: QuestionProps) {
           <QuestionHeader audio={talk} position={`Question ${index + 1} of ${questions.length}`}>
             {question.title}
           </QuestionHeader>
-          <AnswerGroup label={question.title} options={question.options} flow={flow} size={wide ? 'xl' : 'lg'} />
-          {/* İkinci denemeden sonra gelir, çocuk denerken durur. Çubuk açılınca gider: ekranda tek Tofy kalır. */}
-          {flow.isHintReady && !flow.feedback && <HintButton hint={question.hint} defaultOpen />}
+          <AnswerGroup label={question.title} options={question.options} flow={flow} size={tall ? 'xl' : 'lg'} />
+          {hinting && <HintButton hint={question.hint} defaultOpen />}
         </Stack>
       </ScreenTransition>
     </SafeAreaScreen>

@@ -14,7 +14,7 @@ export default {
     width: 320,
     parts: [
       { name: 'Grup', selector: '.tg-answer-group', text: 'Tek Tab durağıdır. Adı sorunun cümlesidir.' },
-      { name: 'Şık', selector: '.tg-answer-option', text: 'İki ile dört tane. Aralarında 8 px ve üstü boşluk var.' },
+      { name: 'Şık', selector: '.tg-answer-option', text: 'İki ile dört tane. Aralarında 16 px boşluk var.' },
     ],
   },
   rules: [
