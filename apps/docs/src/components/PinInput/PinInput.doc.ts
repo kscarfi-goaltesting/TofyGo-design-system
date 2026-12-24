@@ -27,6 +27,9 @@ export default {
     { topic: 'İmleç', text: 'Yazı hep sona eklenir, silme hep sondan başlar.' },
     { topic: 'Dar ekran', text: 'Kutular birlikte daralır, alt satıra inmez.' },
     { topic: 'Mesajla gelen kod', text: 'Telefon onu yalnızca yetişkin ekranında önerir.' },
+    { topic: 'Uzun metin', text: 'Yoktur: uzunluğu `length` belirler, fazlası yazılmaz. Etiket ve mesaj alt satıra iner.' },
+    { topic: 'Boş hâl', text: 'Bütün kutular boş çizilir, sıradaki kutu odağı gösterir.' },
+    { topic: 'Hata hâli', text: '`status="not-yet"` ile kutuların kenarı ve `message` gelir. Kod silinmez, kişi düzeltir.' },
   ],
   motion: { story: 'Default', moments: [{ when: 'Karakter yazılınca', what: 'Kutusuna küçükten büyüğe gelip oturur.', tokens: ['motion.check', 'motion.fade'] }] },
   writing: {
