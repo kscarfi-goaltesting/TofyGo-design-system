@@ -1,5 +1,5 @@
 import { use, useMemo } from 'react';
-import { LocaleProvider, localeTag, MessagesProvider, type TofyProviderProps as CoreTofyProviderProps } from '@tofygo/core';
+import { LocaleProvider, localeTag, MessagesProvider, useLocale, type TofyProviderProps as CoreTofyProviderProps } from '@tofygo/core';
 import { cx } from '../internal/cx.ts';
 import type { WebProps } from '../internal/web-props.ts';
 import { fallback, TofyContext, type TofyContextValue } from './context.ts';
@@ -9,6 +9,7 @@ export interface TofyProviderProps extends CoreTofyProviderProps, WebProps<HTMLD
 export function TofyProvider({ children, theme, audience, contrast, motion, locale, messages, onSound, onHaptic, createAudio, createSpeech, className, id, ref }: TofyProviderProps) {
   const parent = use(TofyContext);
   const base = parent ?? fallback;
+  const inherited = useLocale();
   const value = useMemo<TofyContextValue>(
     () => ({
       theme: theme ?? (parent ? base.theme : 'auto'),
@@ -31,7 +32,8 @@ export function TofyProvider({ children, theme, audience, contrast, motion, loca
         ref={ref}
         id={id}
         className={cx('tg-scope', !parent && 'tg-root', className)}
-        lang={locale && localeTag[locale]}
+        // Kökte her zaman yazılır: dil verilmese de hazır metinler bir dildedir, okuyucu onları sayfanın diliyle okumasın.
+        lang={locale ? localeTag[locale] : parent ? undefined : inherited.tag}
         data-theme={own.theme}
         data-contrast={own.contrast}
         data-audience={own.audience}
