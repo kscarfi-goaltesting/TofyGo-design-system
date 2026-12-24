@@ -1,0 +1,63 @@
+import { createContext, use, useCallback, useMemo, useState, type ReactNode, type Ref } from 'react';
+import { useWindowDimensions, View, type HostInstance, type LayoutChangeEvent, type StyleProp, type ViewStyle } from 'react-native';
+import { breakpointNames, type BreakpointName } from '@tofygo/core';
+import { useTokens } from '../TofyProvider/context.ts';
+
+type Reached = readonly BreakpointName[];
+const ContainerContext = createContext<Reached | null>(null);
+/** En yakın dizi yan yana mı? `Stack grow` tabanını buna göre seçer. Yeni bir kap alt alta başlar. */
+export const RowContext = createContext(false);
+
+/** Yan yana dizideki parça daralabilir ve yazısı alt satıra iner. Native'de bu kendiliğinden olmaz. */
+export const useRowItem = (): ViewStyle | undefined => (use(RowContext) ? rowItem : undefined);
+const rowItem: ViewStyle = { flexShrink: 1, minWidth: 0 };
+
+function useReached(width: number): Reached {
+  const { breakpoint } = useTokens();
+  const key = breakpointNames.filter((name) => width >= breakpoint[name]).join(' ');
+  return useMemo(() => (key ? (key.split(' ') as BreakpointName[]) : []), [key]);
+}
+
+/** Kabın genişliğini ölçer. Ölçülene kadar üstteki kabın değeri geçerlidir, ekran bir kare bile yanlış boyda durmaz. */
+export function useContainer() {
+  const outer = use(ContainerContext);
+  const window = useWindowDimensions();
+  const [width, setWidth] = useState<number | null>(null);
+  const own = useReached(width ?? window.width);
+  const onLayout = useCallback((event: LayoutChangeEvent) => setWidth(Math.round(event.nativeEvent.layout.width)), []);
+  return { reached: width === null && outer ? outer : own, width, onLayout };
+}
+
+/** En yakın kap bu genişliğe ulaştı mı? Web'deki `@container (min-width: …)`. */
+export function useAtLeast(name: BreakpointName | undefined): boolean {
+  const reached = use(ContainerContext);
+  const window = useWindowDimensions();
+  const { breakpoint } = useTokens();
+  if (!name) return false;
+  return reached ? reached.includes(name) : window.width >= breakpoint[name];
+}
+
+export interface ContainerProviderProps {
+  children: ReactNode;
+  style?: StyleProp<ViewStyle>;
+  ref?: Ref<HostInstance> | undefined;
+}
+
+/** İçindeki başlık ve düzen kırılımı bu kabın genişliğine bakar: Card, Surface, Dialog, uygulamanın kökü. */
+export function ContainerProvider({ children, style, ref }: ContainerProviderProps) {
+  const { reached, onLayout } = useContainer();
+  return (
+    <View ref={ref} style={style} onLayout={onLayout}>
+      <ContainerScope reached={reached}>{children}</ContainerScope>
+    </View>
+  );
+}
+
+/** Kendi `View`'unu çizen bileşen için: `const c = useContainer(); <View onLayout={c.onLayout}><ContainerScope reached={c.reached}>…`. */
+export function ContainerScope({ reached, children }: { reached: Reached; children: ReactNode }) {
+  return (
+    <ContainerContext value={reached}>
+      <RowContext value={false}>{children}</RowContext>
+    </ContainerContext>
+  );
+}

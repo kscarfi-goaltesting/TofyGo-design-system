@@ -24,6 +24,8 @@
 }
 
 .tg-field__box {
+  position: relative;
+  isolation: isolate;
   display: flex;
   align-items: center;
   gap: var(--tg-field-gap);
@@ -42,6 +44,17 @@
   --_fill: var(--tg-field-fill);
   --_border: var(--tg-field-border);
   --_text: var(--tg-field-text);
+}
+
+/* Küçük boylar da en az 48 px'lik alandan odaklanır. */
+.tg-field__box::after {
+  position: absolute;
+  z-index: -1;
+  inset-block-start: 50%;
+  inset-inline: 0;
+  block-size: max(100%, var(--tg-size-touch));
+  transform: translateY(-50%);
+  content: '';
 }
 
 .tg-field__box:where([data-size='xs']) {

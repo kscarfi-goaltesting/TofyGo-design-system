@@ -27,11 +27,12 @@ export function useLoadingDelay(active: boolean, options: LoadingDelayConfig & {
   }
   useEffect(() => {
     if (!active) return;
-    const to = (phase: LoadingPhase) => () => setState((held) => (held.active ? { active: true, phase } : held));
-    const show = clock.setTimeout(to('loading'), showAfter);
+    const to = (phase: LoadingPhase) => () => setState((held) => (held.active && held.phase !== phase ? { active: true, phase } : held));
+    // Hemen gösterilen beklemede ilk zamanlayıcıya gerek yok: ilk çizimde zaten `loading`.
+    const show = showAfter > 0 ? clock.setTimeout(to('loading'), showAfter) : undefined;
     const long = clock.setTimeout(to('long'), longAfter);
     return () => {
-      clock.clearTimeout(show);
+      if (show !== undefined) clock.clearTimeout(show);
       clock.clearTimeout(long);
     };
   }, [active, showAfter, longAfter, clock]);

@@ -76,7 +76,7 @@ export interface FieldBoxProps {
   children: ReactNode;
 }
 
-/** Girişin kutusu. İkona, birime ya da boşluğa basınca da yazı alanı odaklanır. */
+/** Girişin kutusu. İkona, birime ya da boşluğa basınca da yazı alanı odaklanır; `data-target` bu yüzden bütün kutudur. */
 export function FieldBox({ size = 'md', status = 'default', disabled, readOnly, multiline, className, children }: FieldBoxProps) {
   return (
     <span
@@ -86,6 +86,7 @@ export function FieldBox({ size = 'md', status = 'default', disabled, readOnly, 
       data-disabled={disabled || undefined}
       data-readonly={readOnly || undefined}
       data-multiline={multiline || undefined}
+      data-target=""
       onMouseDown={(event) => {
         if (event.target instanceof Element && event.target.closest('input, textarea, button, a, [role="button"]')) return;
         const control = event.currentTarget.querySelector<HTMLElement>('.tg-field__control');

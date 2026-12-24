@@ -3,6 +3,8 @@
   display: inline-grid;
   grid-template-areas: 'content';
   place-items: center;
+  inline-size: fit-content;
+  min-inline-size: var(--_height);
   min-block-size: var(--_height);
   max-inline-size: 100%;
   margin: 0;

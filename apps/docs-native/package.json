@@ -4,8 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "storybook": "storybook dev -p 6007 --ci",
-    "build": "storybook build -o storybook-static --quiet"
+    "storybook": "storybook dev -p 6007 --host 127.0.0.1 --ci",
+    "build": "storybook build -o storybook-static --quiet",
+    "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {
     "@tofygo/art": "workspace:*",
@@ -31,9 +32,11 @@
     "@react-native/babel-preset": "catalog:",
     "@react-native/metro-config": "catalog:",
     "@storybook/react-native-web-vite": "catalog:",
+    "@types/node": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
     "@vitejs/plugin-react": "catalog:",
+    "lottie-web": "catalog:",
     "storybook": "catalog:",
     "typescript": "catalog:",
     "vite": "catalog:"

@@ -1,0 +1,127 @@
+import { useRef, useState, type ReactNode } from 'react';
+import { Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
+import { useMessages, type ControlSize, type FieldProps } from '@tofygo/core';
+import { CheckCircleIcon, NotYetIcon } from '@tofygo/icons';
+import { Icon } from '../Icon/Icon.tsx';
+import { useTokens } from '../TofyProvider/context.ts';
+import { useAnnounce } from './announce.ts';
+import { useRowItem } from './container.tsx';
+import { InkContext } from './ink.ts';
+import { touchSlop } from './press.tsx';
+
+type FieldText = Pick<FieldProps, 'label' | 'hideLabel' | 'description' | 'message' | 'status' | 'optional'>;
+
+/** Ekran okuyucunun alan için söyledikleri: ad, sonra açıklama ve sonuç. */
+export function useFieldLabel({ label, description, message, optional }: FieldText, extra?: string) {
+  const messages = useMessages();
+  return {
+    'aria-label': optional ? `${label}, ${messages.common.optional}` : label,
+    accessibilityHint: [description, message, extra].filter(Boolean).join(' ') || undefined,
+  };
+}
+
+export interface FieldShellProps extends FieldText {
+  /** Mesajın sağında duran kısa yazı. Örnek: kalan karakter. */
+  aside?: ReactNode;
+  /** Grup alanında çevreye verilen rol ve ad. Tek girişli alanda verilmez. */
+  group?: 'radiogroup' | 'group' | undefined;
+  style?: StyleProp<ViewStyle>;
+  children: ReactNode;
+}
+
+/** Bütün alanların ortak iskeleti: etiket, açıklama, kutu, sonuç cümlesi. */
+export function FieldShell({ label, hideLabel, description, message, status = 'default', optional, aside, group, style, children }: FieldShellProps) {
+  const messages = useMessages();
+  const t = useTokens();
+  const shown = useRef(false);
+  const rowItem = useRowItem();
+  useAnnounce(message, shown);
+  const helper = [t.type.helper, { color: t.text.soft }];
+  return (
+    <View style={[{ gap: t.field.gap }, rowItem, style]} role={group} aria-label={group ? label : undefined}>
+      {/* Etiketi ekran okuyucu alanın adı olarak zaten söyler, ikinci kez okumaz. */}
+      {!hideLabel && (
+        <Text style={[t.type.label, { color: t.text.default }]} aria-hidden>
+          {label}
+          {optional && <Text style={helper}> {messages.common.optional}</Text>}
+        </Text>
+      )}
+      {description && (
+        <Text style={helper} aria-hidden={!group}>
+          {description}
+        </Text>
+      )}
+      {children}
+      {(message || aside) && (
+        <View style={[styles.foot, { gap: t.field.gap }]} aria-hidden={!group}>
+          {message && (
+            <View style={[styles.message, { gap: t.field.gap }]}>
+              {status === 'correct' && <Icon icon={CheckCircleIcon} tone="correct" />}
+              {status === 'not-yet' && <Icon icon={NotYetIcon} tone="not-yet" />}
+              <Text style={[t.type.helper, styles.shrink, { color: t.text.default }]}>{message}</Text>
+            </View>
+          )}
+          {aside && <View style={styles.aside}>{aside}</View>}
+        </View>
+      )}
+    </View>
+  );
+}
+
+export interface FieldBoxProps {
+  size?: ControlSize | undefined;
+  status?: FieldProps['status'];
+  disabled?: boolean | undefined;
+  readOnly?: boolean | undefined;
+  /** Birden çok satır: kutu yazıyla uzar. */
+  multiline?: boolean | undefined;
+  focused?: boolean | undefined;
+  /** Kutunun boş yerine basınca: girişi odakla ya da listeyi aç. */
+  onPress?: (() => void) | undefined;
+  children: ReactNode;
+}
+
+/** Girişin kutusu. Kendisi okunmaz ve odak almaz; içindeki giriş okunur. */
+export function FieldBox({ size = 'md', status = 'default', disabled, readOnly, multiline, focused, onPress, children }: FieldBoxProps) {
+  const t = useTokens();
+  const [hovered, setHovered] = useState(false);
+  const height = t.field.height[size];
+  const slop = touchSlop(t.size.touch, height);
+  const border = disabled ? t.field.disabledBorder : status === 'correct' ? t.field.correctBorder : status === 'not-yet' ? t.field.notYetBorder : hovered ? t.field.borderHover : t.field.border;
+  return (
+    <Pressable
+      accessible={false}
+      focusable={false}
+      disabled={disabled}
+      onPress={onPress}
+      onHoverIn={() => setHovered(true)}
+      onHoverOut={() => setHovered(false)}
+      hitSlop={{ top: slop, bottom: slop }}
+      style={[
+        styles.box,
+        {
+          minHeight: height,
+          gap: t.field.gap,
+          paddingHorizontal: t.field.padding[size] - t.lineWidth.control,
+          borderWidth: t.lineWidth.control,
+          borderColor: border,
+          borderRadius: t.field.radius[size],
+          backgroundColor: disabled ? t.field.disabledFill : readOnly ? t.field.readOnlyFill : t.field.fill,
+        },
+        multiline && styles.top,
+        focused && { outlineWidth: t.lineWidth.focus, outlineOffset: t.offset.focus, outlineColor: t.border.focus, outlineStyle: 'solid' },
+      ]}
+    >
+      <InkContext value={disabled ? t.field.disabledText : t.field.text}>{children}</InkContext>
+    </Pressable>
+  );
+}
+
+const styles = StyleSheet.create({
+  foot: { flexDirection: 'row', alignItems: 'flex-start' },
+  message: { flexDirection: 'row', alignItems: 'center', flexShrink: 1 },
+  shrink: { flexShrink: 1 },
+  aside: { marginStart: 'auto' },
+  box: { flexDirection: 'row', alignItems: 'center' },
+  top: { alignItems: 'flex-start' },
+});

@@ -1,0 +1,23 @@
+import { Text as NativeText, type TextStyle } from 'react-native';
+import type { HeadingLevel, HeadingProps as CoreHeadingProps, HeadingSize } from '@tofygo/core';
+import { useTokens } from '../TofyProvider/context.ts';
+import { useAtLeast, useRowItem } from '../internal/container.tsx';
+import { useInk } from '../internal/ink.ts';
+import type { NativeProps } from '../internal/native-props.ts';
+
+export interface HeadingProps extends CoreHeadingProps, NativeProps<TextStyle> {}
+
+const sizeOf = (level: HeadingLevel): HeadingSize => (level === 1 ? 'display' : level === 2 ? 'title' : 'card');
+
+/** iOS ve Android başlık düzeyini okumaz, yalnızca "başlık" der; düzey web'de ve görünen boyda kullanılır. */
+export function Heading({ children, level, size = sizeOf(level), align, lang, testID, style, ref }: HeadingProps) {
+  const t = useTokens();
+  const ink = useInk();
+  const wide = useAtLeast('lg');
+  const rowItem = useRowItem();
+  return (
+    <NativeText ref={ref} testID={testID} role="heading" aria-level={level} accessibilityLanguage={lang} style={[t.type[size][wide ? 'wide' : 'narrow'], { color: ink, textAlign: align === 'center' ? 'center' : 'auto' }, rowItem, style]}>
+      {children}
+    </NativeText>
+  );
+}

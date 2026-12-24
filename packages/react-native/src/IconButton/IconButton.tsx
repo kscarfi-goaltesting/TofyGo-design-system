@@ -1,0 +1,44 @@
+import { StyleSheet } from 'react-native';
+import { useMessages, type IconButtonProps as CoreIconButtonProps } from '@tofygo/core';
+import { buttonColors } from '../Button/Button.tsx';
+import { Icon } from '../Icon/Icon.tsx';
+import { Spinner } from '../Spinner/Spinner.tsx';
+import { useTokens } from '../TofyProvider/context.ts';
+import { InkContext } from '../internal/ink.ts';
+import type { NativeProps } from '../internal/native-props.ts';
+import { PressBox, pressedState } from '../internal/press.tsx';
+
+export interface IconButtonProps extends CoreIconButtonProps, NativeProps {}
+
+export function IconButton({ icon, label, onPress, variant = 'quiet', size, round, selected, selectedIcon, playing, loading, disabled, testID, style, ref }: IconButtonProps) {
+  const messages = useMessages();
+  const t = useTokens();
+  const key = size ?? 'default';
+  const quiet = variant === 'quiet';
+  const colors = buttonColors(t, variant);
+  const side = t.button.height[key];
+  const ink = disabled ? t.icon.disabled : quiet ? (selected ? t.icon.primary : t.icon.default) : colors.text;
+  return (
+    <PressBox
+      ref={ref}
+      testID={testID}
+      onPress={onPress}
+      inactive={disabled || loading}
+      pressedFill={colors.pressed}
+      radius={round ? t.radius.full : t.button.radius[key]}
+      touch={{ width: side, height: side }}
+      aria-label={loading ? `${label}, ${messages.common.loading}` : label}
+      aria-busy={loading}
+      {...pressedState(selected)}
+      style={[styles.box, { width: side, height: side, backgroundColor: disabled && !quiet ? t.button.disabled.fill : colors.fill }, style]}
+    >
+      {(presses) => (
+        <InkContext value={ink}>
+          {loading ? <Spinner size="sm" delayed={false} label="" tone="inherit" /> : <Icon icon={(selected && selectedIcon) || icon} tone="inherit" playing={playing} playKey={presses} />}
+        </InkContext>
+      )}
+    </PressBox>
+  );
+}
+
+const styles = StyleSheet.create({ box: { alignItems: 'center', justifyContent: 'center' } });

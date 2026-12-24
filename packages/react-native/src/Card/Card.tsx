@@ -1,0 +1,69 @@
+import { StyleSheet, View } from 'react-native';
+import type { CardProps as CoreCardProps } from '@tofygo/core';
+import { CheckCircleIcon } from '@tofygo/icons';
+import { overrideColors, type Tokens } from '@tofygo/tokens/native';
+import { TokensContext, useTokens } from '../TofyProvider/context.ts';
+import { ContainerScope, useContainer, useRowItem } from '../internal/container.tsx';
+import { InkContext } from '../internal/ink.ts';
+import { Mark } from '../internal/Mark.tsx';
+import type { NativeProps } from '../internal/native-props.ts';
+import { PressBox, pressedState } from '../internal/press.tsx';
+import { StateLayer } from '../internal/StateLayer.tsx';
+import { fromTokens } from '../internal/styles.ts';
+
+export interface CardProps extends CoreCardProps, NativeProps {}
+
+/** Pasif kartta ikonlar da yazının rengindedir. */
+const inactiveTokens = fromTokens((t: Tokens) => {
+  const ink = t.card.disabledText;
+  return overrideColors(t, { 'icon.default': ink, 'icon.primary': ink, 'icon.ink': ink });
+});
+
+/**
+ * Basılan kartta bütün kart tek öğedir: ekran okuyucu içindeki yazıları birlikte okur.
+ * Bu yüzden içine ayrıca buton konmaz.
+ */
+export function Card({ children, size = 'lg', onPress, selected, disabled, accessibilityLabel, testID, style, ref }: CardProps) {
+  const t = useTokens();
+  const { reached, onLayout } = useContainer();
+  const rowItem = useRowItem();
+  const selectable = selected !== undefined;
+  const line = onPress && !disabled ? t.lineWidth.control : 0;
+  const box = {
+    padding: t.card.padding[size] - line,
+    borderWidth: line,
+    borderColor: t.card.border,
+    borderRadius: t.card.radius,
+    backgroundColor: disabled ? t.card.disabledFill : t.card.fill,
+  };
+  const inside = (
+    <ContainerScope reached={reached}>
+      <TokensContext value={disabled ? inactiveTokens(t) : t}>
+        <InkContext value={disabled ? t.card.disabledText : t.text.default}>
+          {selectable && <StateLayer visible={selected} fill={t.card.selectedFill} border={t.card.selectedBorder} line={t.lineWidth.selected} radius={t.card.radius} boxLine={line} />}
+          <View style={selectable && { paddingEnd: t.size.icon.sm + t.space.xs }}>{children}</View>
+          {selectable && (
+            <View style={[styles.mark, { top: t.space.sm - line, end: t.space.sm - line }]}>
+              <Mark icon={CheckCircleIcon} visible={selected} tone="primary" />
+            </View>
+          )}
+        </InkContext>
+      </TokensContext>
+    </ContainerScope>
+  );
+  if (!onPress)
+    return (
+      <View ref={ref} testID={testID} onLayout={onLayout} style={[box, rowItem, style]} aria-label={accessibilityLabel}>
+        {inside}
+      </View>
+    );
+  return (
+    <View onLayout={onLayout} style={[rowItem, style]}>
+      <PressBox ref={ref} testID={testID} onPress={onPress} inactive={disabled} sound={selectable ? 'select' : 'tap'} pressedFill={t.card.pressed} radius={t.card.radius} line={line} aria-label={accessibilityLabel} {...pressedState(selected)} style={box}>
+        {inside}
+      </PressBox>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({ mark: { position: 'absolute' } });

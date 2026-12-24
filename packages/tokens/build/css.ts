@@ -65,7 +65,7 @@ function colorExpression(token: TokenRecord, table: TokenTable): string {
 }
 
 /** Azaltılmış harekette 0 olan hareketler. Belirme ve durum rengi kalır: karar 0011. */
-const keptWhenReduced = new Set(['motion.fade', 'motion.state', 'motion.reduced']);
+export const keptWhenReduced = new Set(['motion.fade', 'motion.state', 'motion.reduced']);
 
 export function buildCss(table: TokenTable): string {
   const tokens = table.tokens.filter(inCss);

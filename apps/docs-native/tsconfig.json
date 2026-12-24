@@ -1,0 +1,11 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["node", "vite/client"],
+    "paths": {
+      "@tofygo/ui": ["../../packages/react-native/src/index.ts"]
+    }
+  },
+  "include": [".storybook", "../docs/src/**/*.stories.tsx"],
+  "exclude": ["../docs/src/**/*.web.stories.tsx"]
+}

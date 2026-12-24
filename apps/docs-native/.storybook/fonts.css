@@ -1,0 +1,26 @@
+/* Cihazdaki font adları: her ağırlık ayrı dosyadır. */
+@font-face {
+  font-family: 'Baloo2-Bold';
+  src: url('@tofygo/art/assets/font/native/Baloo2-Bold.ttf');
+}
+
+@font-face {
+  font-family: 'AtkinsonNext-Regular';
+  src: url('@tofygo/art/assets/font/native/AtkinsonNext-Regular.ttf');
+}
+
+@font-face {
+  font-family: 'AtkinsonNext-Bold';
+  src: url('@tofygo/art/assets/font/native/AtkinsonNext-Bold.ttf');
+}
+
+body {
+  margin: 0;
+}
+
+/* Cihazdaki ekran gibi: kök pencereyi doldurur, içerik uzunsa birlikte uzar. */
+#storybook-root {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 100vh;
+}

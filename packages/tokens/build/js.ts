@@ -1,6 +1,6 @@
 // JavaScript ve TypeScript çıktıları: web için değişken adları, native için hazır nesneler.
 import { audiences, colorModes, type ModeKey, type TokenRecord, type TokenTable } from './load.ts';
-import { hexOf, inCss, type Transition, type Typography } from './css.ts';
+import { hexOf, inCss, keptWhenReduced, type Transition, type Typography } from './css.ts';
 import { cssName, jsKey, jsPath } from './names.ts';
 
 type Tree = { [key: string]: Tree | string };
@@ -81,6 +81,14 @@ export function buildNative(table: TokenTable): { js: string; dts: string } {
   const base = tree(tokens.filter((t) => t.dependsOn === 'none'), 'light|child');
   const color = Object.fromEntries(colorModes.map((m) => [m, tree(tokens.filter((t) => t.dependsOn === 'color'), `${m}|child`)]));
   const audience = Object.fromEntries(audiences.map((a) => [a, tree(tokens.filter((t) => t.dependsOn === 'audience'), `light|${a}`)]));
+  // Anlamsal renk → onu gösteren bileşen token'ları. CSS'te bunu değişken zinciri kendisi yapar.
+  const dependents: Record<string, string[]> = {};
+  const semanticColors = tokens.filter((t) => t.type === 'color' && t.layer !== 'component');
+  for (const t of tokens.filter((t) => t.type === 'color' && t.layer === 'component')) {
+    const from = Object.fromEntries(colorModes.map((m) => [m, t.alias[`${m}|child`]]));
+    if (new Set(Object.values(from)).size !== 1) throw new Error(`${t.id}: bileşen token'ı her modda aynı anlamsal adı göstermeli.`);
+    (dependents[jsPath(from.light!).join('.')] ??= []).push(jsPath(t.id).join('.'));
+  }
   const types: Tree = {};
   for (const t of tokens) {
     const type = t.type === 'string' ? [...new Set(Object.values(t.values))].map((v) => `'${String(v)}'`).join(' | ') : nativeTypes[t.type];
@@ -102,6 +110,19 @@ export const getTokens = ({ theme = 'light', contrast = 'normal', audience: who 
   const mode = contrast === 'high' ? theme + '-high' : theme;
   return (cache[mode + who] ??= merge(merge(base, color[mode]), audience[who]));
 };
+const dependents = ${JSON.stringify(dependents, null, 2)};
+const put = (tree, [key, ...rest], value) => ({ ...tree, [key]: rest.length ? put(tree[key], rest, value) : value });
+/** Anlamsal rengi ve onu gösteren bütün bileşen token'larını değiştirir. CSS değişkenini bir kapsamda ezmenin karşılığı. */
+export const overrideColors = (tokens, colors) => {
+  let out = tokens;
+  for (const name in colors) for (const path of [name, ...(dependents[name] ?? [])]) out = put(out, path.split('.'), colors[name]);
+  return out;
+};
+/** Azaltılmış hareket: belirme ve durum rengi dışındaki süreler 0 olur. \`data-motion=reduce\` karşılığı. */
+export const reduceMotion = (tokens) => ({
+  ...tokens,
+  motion: Object.fromEntries(Object.entries(tokens.motion).map(([name, value]) => [name, ${JSON.stringify([...keptWhenReduced].map((id) => jsPath(id).at(-1)))}.includes(name) ? value : { ...value, duration: 0, delay: 0 }])),
+});
 `;
   const dts = `${HEADER}import type { Audience, ColorScheme, Contrast } from './modes.js';
 export type Bezier = readonly [number, number, number, number];
@@ -111,6 +132,12 @@ export interface TokenModes { theme?: ColorScheme; contrast?: Contrast; audience
 export interface Tokens ${printType(types)}
 /** Üç mod için hazır token nesnesi. Aynı modlar hep aynı nesneyi verir. */
 export declare const getTokens: (modes?: TokenModes) => Tokens;
+/** Bir kapsamda değiştirilebilen anlamsal renkler. */
+export type ColorName = ${semanticColors.map((t) => `'${jsPath(t.id).join('.')}'`).join(' | ')};
+/** Anlamsal rengi ve onu gösteren bütün bileşen token'larını değiştirir. CSS değişkenini bir kapsamda ezmenin karşılığı. */
+export declare const overrideColors: (tokens: Tokens, colors: Partial<Record<ColorName, string>>) => Tokens;
+/** Azaltılmış hareket: belirme ve durum rengi dışındaki süreler 0 olur. \`data-motion=reduce\` karşılığı. */
+export declare const reduceMotion: (tokens: Tokens) => Tokens;
 export type { Audience, ColorScheme, Contrast } from './modes.js';
 `;
   return { js, dts };

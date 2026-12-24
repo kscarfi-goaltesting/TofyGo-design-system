@@ -1,0 +1,32 @@
+import { userEvent } from '@testing-library/react-native';
+import { render } from '../../test/render.tsx';
+import { TextField } from './TextField.tsx';
+
+const user = userEvent.setup();
+
+describe('TextField', () => {
+  it('adı, açıklaması ve sonucu ekran okuyucuya bağlıdır', async () => {
+    const { getByLabelText } = await render(<TextField label="Email" description="One report a week." status="not-yet" message="Add the part after the @ sign." />, { audience: 'adult' });
+    expect(getByLabelText('Email').props.accessibilityHint).toBe('One report a week. Add the part after the @ sign.');
+  });
+
+  it('yazılanı bildirir ve kalan harfi söyler', async () => {
+    const onChange = jest.fn();
+    const { getByLabelText, getByText } = await render(<TextField label="Class" maxLength={12} onChange={onChange} />);
+    await user.type(getByLabelText('Class'), 'Blue');
+    expect(onChange).toHaveBeenLastCalledWith('Blue');
+    expect(getByText('8 characters left', { includeHiddenElements: true })).toBeOnTheScreen();
+  });
+
+  it('klavyede "Bitti" formu gönderir', async () => {
+    const onSubmit = jest.fn();
+    const { getByLabelText } = await render(<TextField label="Class" defaultValue="Blue" onSubmit={onSubmit} />);
+    await user.type(getByLabelText('Class'), '', { submitEditing: true });
+    expect(onSubmit).toHaveBeenCalledWith('Blue');
+  });
+
+  it('doğru klavyeyi açar, çocukta eski yanıt önermez', async () => {
+    const { getByLabelText } = await render(<TextField label="Email" kind="email" />);
+    expect(getByLabelText('Email').props).toMatchObject({ inputMode: 'email', autoCapitalize: 'none', autoComplete: 'off' });
+  });
+});

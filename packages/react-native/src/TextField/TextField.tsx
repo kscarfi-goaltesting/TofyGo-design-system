@@ -1,0 +1,69 @@
+import { useRef, useState } from 'react';
+import { StyleSheet, Text, TextInput, type TextInputInstance, type TextInputProps } from 'react-native';
+import { useControllableState, useMessages, type TextFieldKind, type TextFieldProps as CoreTextFieldProps } from '@tofygo/core';
+import { Icon } from '../Icon/Icon.tsx';
+import { useTofy, useTokens } from '../TofyProvider/context.ts';
+import { FieldBox, FieldShell, useFieldLabel } from '../internal/field.tsx';
+import type { NativeProps } from '../internal/native-props.ts';
+import { useMergedRef } from '../internal/refs.ts';
+
+export interface TextFieldProps extends CoreTextFieldProps, Omit<NativeProps, 'ref'> {
+  ref?: React.Ref<TextInputInstance> | undefined;
+}
+
+/** Doğru klavye ve doğru yazım davranışı. */
+const kinds: Record<TextFieldKind, TextInputProps> = {
+  text: { inputMode: 'text' },
+  email: { inputMode: 'email', autoCapitalize: 'none', autoCorrect: false },
+  phone: { inputMode: 'tel', autoCorrect: false },
+  url: { inputMode: 'url', autoCapitalize: 'none', autoCorrect: false },
+};
+
+export function TextField({ value, defaultValue = '', onChange, onSubmit, placeholder, kind = 'text', autoComplete, maxLength, icon, suffix, lang, size = 'md', disabled, readOnly, testID, style, ref, ...field }: TextFieldProps) {
+  const messages = useMessages();
+  const { audience } = useTofy();
+  const t = useTokens();
+  const input = useRef<TextInputInstance>(null);
+  const [focused, setFocused] = useState(false);
+  const [text, setText] = useControllableState({ value, defaultValue, onChange });
+  const left = maxLength === undefined ? undefined : messages.TextField.charactersLeft(maxLength - text.length);
+  const { fontFamily, fontSize } = t.field.type[size];
+  return (
+    <FieldShell {...field} style={style} aside={left !== undefined && <Text style={[t.type.helper, { color: t.text.soft }]}>{left}</Text>}>
+      <FieldBox size={size} status={field.status} disabled={disabled} readOnly={readOnly} focused={focused} onPress={() => input.current?.focus()}>
+        {icon && <Icon icon={icon} tone={disabled ? 'inherit' : 'soft'} />}
+        <TextInput
+          {...kinds[kind]}
+          {...useFieldLabel(field, [suffix, left].filter(Boolean).join(' '))}
+          ref={useMergedRef(input, ref)}
+          testID={testID}
+          value={text}
+          onChangeText={setText}
+          onSubmitEditing={() => onSubmit?.(text)}
+          enterKeyHint={onSubmit && 'done'}
+          onFocus={() => setFocused(true)}
+          onBlur={() => setFocused(false)}
+          placeholder={placeholder}
+          placeholderTextColor={t.field.placeholder}
+          selectionColor={t.border.focus}
+          // Çocuk ekranında klavye eski yanıtları önermesin.
+          autoComplete={(autoComplete ?? (audience === 'child' ? 'off' : undefined)) as TextInputProps['autoComplete']}
+          maxLength={maxLength}
+          readOnly={disabled || readOnly}
+          aria-disabled={disabled}
+          accessibilityLanguage={lang}
+          underlineColorAndroid="transparent"
+          // Satır yüksekliği verilmez: iOS tek satırlık girişte yazıyı aşağı iter.
+          style={[styles.input, { fontFamily, fontSize, color: disabled ? t.field.disabledText : t.field.text }]}
+        />
+        {suffix && (
+          <Text style={[t.field.type[size], { color: t.text.soft }]} aria-hidden>
+            {suffix}
+          </Text>
+        )}
+      </FieldBox>
+    </FieldShell>
+  );
+}
+
+const styles = StyleSheet.create({ input: { flex: 1, minWidth: 0, padding: 0, outlineWidth: 0 } });

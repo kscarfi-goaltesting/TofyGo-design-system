@@ -28,3 +28,20 @@ test('web: adlar CSS değişkenini gösterir', () => {
   assert.equal(vars.fill.notYet.default, 'var(--tg-fill-not-yet-default)');
   assert.deepEqual(breakpoints, { sm: 480, md: 600, lg: 840, xl: 1280 });
 });
+
+test('native: anlamsal rengi ezmek ona bağlı bileşen renklerini de değiştirir', async () => {
+  const { getTokens, overrideColors } = await import('../dist/native.js');
+  const before = getTokens({ theme: 'dark' });
+  const after = overrideColors(before, { 'text.link': '#ffffff', 'border.control': '#eeeeee' });
+  assert.equal(after.text.link, '#ffffff');
+  assert.equal(after.button.quiet.text, '#ffffff');
+  assert.equal(after.answerOption.border.default, '#eeeeee');
+  assert.equal(after.text.soft, before.text.soft);
+  assert.notEqual(before.button.quiet.text, '#ffffff');
+});
+
+test('native: azaltılmış harekette yalnızca belirme ve durum rengi sürer', async () => {
+  const { getTokens, reduceMotion } = await import('../dist/native.js');
+  const { motion } = reduceMotion(getTokens());
+  assert.deepEqual(Object.entries(motion).filter(([, m]) => (m as { duration: number }).duration > 0).map(([name]) => name).sort(), ['fade', 'reduced', 'state']);
+});
