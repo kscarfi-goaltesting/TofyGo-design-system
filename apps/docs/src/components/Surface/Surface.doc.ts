@@ -19,13 +19,18 @@ export default {
   rules: [
     { id: 'one-yellow', do: 'Ekranda tek sarı alan.', dont: 'İki sarı alan üst üste.', why: 'Street Light gece yanan tek lambadır. İkincisi birincisini söndürür.' },
     { id: 'one-print', do: 'Yüzeyde tek iz, köşeden taşıyor.', dont: 'İçteki yüzeyde ikinci bir iz var.', why: 'Tek büyük iz bir imzadır. Çoğalınca desene döner ve yazıyla yarışır.' },
+    { id: 'other-tone', do: 'İçteki kart başka bir tonda.', dont: 'Kart, zeminle aynı tonda.', why: 'Aynı tondaki kart görünmez. Bileşen onu düz içerik gibi çizer, öne çıkan bir şey kalmaz.' },
     { id: 'let-theme-follow', do: 'Koyu yüzeyde butonlar kendiliğinden uyuyor.', dont: 'Yazı ve buton yüzeyin dışında, açık zeminde bırakılmış.', why: 'Yüzey içindekilere kendi modunu verir. Dışarıda kalan parça hangi renkte duracağını bilemez.' },
   ],
   behavior: [
     { topic: 'Dar kap', text: 'İz kısa kenara göre ölçülür. Dar telefonda da en az iki parmağı görünür.' },
     { topic: 'Koyu ve açık yüzey', text: '`passport` ve `night` içindeki her bileşen koyu moda, `street-light` içindeki açık moda geçer.' },
     { topic: 'İç içe', text: 'En yakın yüzey kazanır. Koyu yüzeyin içindeki açık yüzey yine açıktır.' },
+    { topic: 'Aynı tonun içinde', text: 'Kart görünmezdi, yalnızca girintisi kalırdı. Bu yüzden zemini, köşesi, iç boşluğu ve izi çizilmez. Araya Card girerse kart yine çizilir.' },
     { topic: 'Tam ekran', text: '`fill` bulunduğu alanı doldurur. Tam ekranda köşe yuvarlanmaz, kart gibi durunca `rounded` verilir.' },
+    { topic: 'Uzun metin', text: 'Yazı izin üstüne gelse de okunur, çünkü iz zeminin yalnızca bir ton farklısıdır. Yüzey içerikle uzar.' },
+    { topic: 'Boş hâl', text: 'Yoktur: boş yüzey yalnızca renkli bir alandır. İçinde her zaman bir söz ya da iş durur.' },
+    { topic: 'Hata hâli', text: 'Yoktur: yüzeyin rengi sonuç anlatmaz.' },
   ],
   motion: { moments: [] },
   writing: {

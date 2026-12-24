@@ -3,6 +3,7 @@ import { surfaceTones } from '@tofygo/core';
 import { getTokens } from '@tofygo/tokens/native';
 import { StyleSheet } from 'react-native';
 import { render } from '../../test/render.tsx';
+import { Card } from '../Card/Card.tsx';
 import { Text } from '../Text/Text.tsx';
 import { Surface } from './Surface.tsx';
 
@@ -49,5 +50,30 @@ describe('Surface', () => {
     );
     expect(flat(getByTestId('screen')).borderRadius).toBe(0);
     expect(flat(getByTestId('card')).borderRadius).toBeGreaterThan(0);
+  });
+
+  it('aynı tonun içindeki kart çizilmez: girintisi, köşesi ve zemini kalkar', async () => {
+    const { getByTestId } = await render(
+      <Surface tone="paper" padding="none">
+        <Surface tone="paper" rounded testID="same">
+          {null}
+        </Surface>
+        <Surface tone="sun" rounded>
+          <Surface tone="paper" rounded testID="again">
+            {null}
+          </Surface>
+        </Surface>
+        <Card>
+          <Surface tone="paper" rounded testID="card">
+            {null}
+          </Surface>
+        </Card>
+      </Surface>,
+    );
+    // Card kendi zeminini çizer: içindeki yüzey yine karttır.
+    expect(flat(getByTestId('card')).backgroundColor).toBe(getTokens().tone.paper.surface);
+    expect(flat(getByTestId('same'))).toMatchObject({ backgroundColor: 'transparent', borderRadius: 0 });
+    expect(flat(getByTestId('again')).backgroundColor).toBe(getTokens().tone.paper.surface);
+    expect(flat(getByTestId('again')).borderRadius).toBeGreaterThan(0);
   });
 });

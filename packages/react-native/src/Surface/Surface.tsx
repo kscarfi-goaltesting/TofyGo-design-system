@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { use, useMemo, useState } from 'react';
 import { StyleSheet, View, type LayoutChangeEvent, type ViewStyle } from 'react-native';
 import { solidTones, surfaceThemes, type SurfacePaw, type SurfaceProps as CoreSurfaceProps, type SurfaceTone } from '@tofygo/core';
 import { overrideColors, type Tokens } from '@tofygo/tokens/native';
@@ -9,6 +9,7 @@ import { InkContext } from '../internal/ink.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { PawPrint } from '../internal/paw.tsx';
 import { fromTokens } from '../internal/styles.ts';
+import { SurfaceContext } from '../internal/surface.ts';
 
 export interface SurfaceProps extends CoreSurfaceProps, NativeProps {}
 
@@ -33,7 +34,10 @@ export function Surface({ children, tone = 'morning', paw = 'none', padding = 'l
   const themed = theme ? resolveTokens(inner, device, still) : outerTokens;
   const tokens = solidTones.includes(tone) ? solidTokens(themed) : themed;
   const colors = outerTokens.tone[toneKey(tone)];
-  const radius = rounded ? outerTokens.surface.radius : 0;
+  // Aynı tondaki yüzeyin içinde kart görünmez, yalnızca açıklanamayan bir girinti bırakır: zemin, köşe, iç boşluk ve iz dıştakinindir.
+  const plain = use(SurfaceContext) === tone && padding !== 'none';
+  const hasPaw = paw !== 'none' && !plain;
+  const radius = rounded && !plain ? outerTokens.surface.radius : 0;
   return (
     <View
       ref={ref}
@@ -41,11 +45,11 @@ export function Surface({ children, tone = 'morning', paw = 'none', padding = 'l
       onLayout={(event: LayoutChangeEvent) => {
         onLayout(event);
         const { width, height } = event.nativeEvent.layout;
-        if (paw !== 'none') setBox({ width, height });
+        if (hasPaw) setBox({ width, height });
       }}
-      style={[{ backgroundColor: colors.surface, borderRadius: radius }, fill && styles.fill, rowItem, style]}
+      style={[{ backgroundColor: plain ? 'transparent' : colors.surface, borderRadius: radius }, fill && styles.fill, rowItem, style]}
     >
-      {paw !== 'none' && box.width > 0 && (
+      {hasPaw && box.width > 0 && (
         <View style={[StyleSheet.absoluteFill, styles.clip, { borderRadius: radius }]} aria-hidden>
           <Print corner={paw} side={Math.min(box.width, box.height)} tilt={outerTokens.tilt.paw} color={colors.paw} />
         </View>
@@ -54,7 +58,9 @@ export function Surface({ children, tone = 'morning', paw = 'none', padding = 'l
         <TokensContext value={tokens}>
           <InkContext value={tokens.text.default}>
             <ContainerScope reached={reached}>
-              <View style={[{ padding: padding === 'none' ? 0 : outerTokens.surface.padding[padding] }, fill && styles.fill]}>{children}</View>
+              <View style={[{ padding: padding === 'none' || plain ? 0 : outerTokens.surface.padding[padding] }, fill && styles.fill]}>
+                <SurfaceContext value={tone}>{children}</SurfaceContext>
+              </View>
             </ContainerScope>
           </InkContext>
         </TokensContext>

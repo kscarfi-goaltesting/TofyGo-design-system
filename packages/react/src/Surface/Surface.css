@@ -145,3 +145,15 @@
   --_surface: var(--tg-tone-street-light-surface);
   --_paw: var(--tg-tone-street-light-paw);
 }
+
+/* Aynı tonun içindeki yüzey: dıştakinin zemini ve izi görünür. */
+.tg-surface:where([data-plain]) {
+  --_surface: transparent;
+}
+
+/* Zorunlu renkte zemin sistemindir. Dev iz yazının arkasında açık renkli bir leke olarak kalırdı. */
+@media (forced-colors: active) {
+  .tg-surface__paw {
+    display: none;
+  }
+}

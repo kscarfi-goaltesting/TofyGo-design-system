@@ -44,6 +44,28 @@ export default {
       </Surface>
     ),
   },
+  'other-tone': {
+    do: (
+      <Surface tone="paper" rounded>
+        <Stack gap="sm">
+          <Heading level={3}>We were here!</Heading>
+          <Surface tone="sun" rounded padding="md">
+            <Text>Tokyo is next.</Text>
+          </Surface>
+        </Stack>
+      </Surface>
+    ),
+    dont: (
+      <Surface tone="paper" rounded>
+        <Stack gap="sm">
+          <Heading level={3}>We were here!</Heading>
+          <Surface tone="paper" rounded padding="md">
+            <Text>Tokyo is next.</Text>
+          </Surface>
+        </Stack>
+      </Surface>
+    ),
+  },
   'let-theme-follow': {
     do: (
       <Surface tone="night" rounded>
