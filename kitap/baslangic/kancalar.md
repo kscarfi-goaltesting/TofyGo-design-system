@@ -39,7 +39,7 @@ keywords:
 
 # Kancalar
 
-Bileşen görüneni çizer, kanca sırayı yürütür. Hepsi iki kütüphaneden aynı adla gelir.
+Bileşen görüneni çizer, kanca sırayı yürütür. Son iki satırdakiler dışında hepsi iki kütüphanede aynı adla durur.
 
 <figure><img src="../.gitbook/assets/sema/metin/basamak.svg" alt="Yanlış cevaptan sonra sıra: yeniden dinle, ipucu, cevap"></figure>
 
@@ -48,10 +48,17 @@ Bileşen görüneni çizer, kanca sırayı yürütür. Hepsi iki kütüphaneden 
 Bir sorunun sırasını yürütür: yeniden dinle, ipucu, cevap. Siz doğru şıkkı söylersiniz.
 
 ```tsx
-const flow = useAnswerFlow({ questionId: question.id, answer: question.answer });
+const flow = useAnswerFlow({
+  questionId: question.id,
+  answer: question.answer,
+});
 
 <AnswerGroup flow={flow} label={question.title} options={options} />
-<FeedbackBar kind={flow.feedback} playKey={flow.attempts} onAction={next} />
+<FeedbackBar
+  kind={flow.feedback}
+  playKey={flow.attempts}
+  onAction={next}
+/>
 ```
 
 | Verdiği | Ne söyler, ne yapar |
