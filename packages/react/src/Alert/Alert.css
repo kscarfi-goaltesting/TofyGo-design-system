@@ -3,6 +3,7 @@
   position: relative;
   container: tg / inline-size;
   contain-intrinsic-inline-size: var(--tg-alert-basis);
+  min-inline-size: 0;
   max-inline-size: var(--tg-alert-max-width);
   padding: var(--tg-alert-padding);
   border-radius: var(--tg-alert-radius);

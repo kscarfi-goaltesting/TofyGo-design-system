@@ -5,6 +5,7 @@
   inset-block-end: 0;
   container: tg / inline-size;
   contain-intrinsic-inline-size: var(--tg-size-content-narrow);
+  min-inline-size: 0;
 }
 
 /* Alttan gelen çubuk sayfayı uzatmasın. */

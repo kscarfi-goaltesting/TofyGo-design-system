@@ -3,6 +3,7 @@
   position: relative;
   container: tg / inline-size;
   contain-intrinsic-inline-size: var(--tg-banner-basis);
+  min-inline-size: 0;
 }
 
 .tg-banner__panel {

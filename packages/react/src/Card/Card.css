@@ -4,6 +4,7 @@
   isolation: isolate;
   container: tg / inline-size;
   contain-intrinsic-inline-size: var(--tg-card-basis);
+  min-inline-size: 0;
   padding: calc(var(--_padding) - var(--_line));
   border: var(--_line) solid var(--tg-card-border);
   border-radius: var(--_radius);
