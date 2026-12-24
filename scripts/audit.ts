@@ -124,6 +124,19 @@ const runAxe = (page: Page): Promise<Found[]> =>
     return violations.map((v) => ({ rule: `axe:${v.id}`, detail: `${v.help}: ${v.nodes.slice(0, 3).map((n) => `${n.html.slice(0, 140)}${n.any[0]?.message ? ` (${n.any[0].message.slice(0, 120)})` : ''}`).join(' | ')}` }));
   });
 
+/**
+ * Pencere daralınca native önizleme kırılımı ölçümden sonra uygular, düzen birkaç kare geç oturur.
+ * Bir sorun görülürse yarım saniyeye kadar yeniden bakılır; hâlâ duruyorsa gerçektir.
+ */
+async function inspectSettled(page: Page, rules: Parameters<typeof inspect>[0]) {
+  let found = await page.evaluate(inspect, rules);
+  for (let look = 0; found.length > 0 && look < 5; look++) {
+    await page.waitForTimeout(100);
+    found = await page.evaluate(inspect, rules);
+  }
+  return found;
+}
+
 /** Hikâyeyi sayfayı yeniden yüklemeden açar: yüzlerce hikâye dakikalar değil saniyeler sürer. */
 async function show(page: Page, story: StoryEntry, globals: Record<string, string>): Promise<string | null> {
   await page.setViewportSize({ width: 390, height: 844 });
@@ -190,16 +203,15 @@ async function work(browser: Browser, queue: StoryEntry[], problems: Problem[]) 
           for (const width of widths) {
             await page.setViewportSize({ width, height: 844 });
             await page.waitForTimeout(30);
-            add(`${width}`, await page.evaluate(inspect, ['overflow']));
+            add(`${width}`, await inspectSettled(page, ['overflow']));
           }
           for (const width of [390, 1280]) {
             await page.setViewportSize({ width, height: 844 });
             await page.evaluate(() => {
               document.documentElement.style.fontSize = '200%';
             });
-            // Native önizleme kırılımı ölçümden sonra uygular: 1280'den 390'a inen düzen bir iki kare bekler.
-            await page.waitForTimeout(options.native ? 260 : 60);
-            add(`${width}, yazı %200`, await page.evaluate(inspect, ['overflow', 'clipped']));
+            await page.waitForTimeout(60);
+            add(`${width}, yazı %200`, await inspectSettled(page, ['overflow', 'clipped']));
           }
         }
       }
