@@ -11,6 +11,7 @@ export type AvatarInk = (typeof avatarInks)[number];
 export interface AvatarProps extends CommonProps {
   /** Kişinin adı. Ekran okuyucu bunu söyler, `item` ve `city` yoksa baş harfi görünür. Çocuktan istenmez, ebeveyn yazar. */
   name: string;
+  /** Boy. Aynı ad bütün bileşenlerde aynı basamaktır. */
   size?: AvatarSize | undefined;
   /** Mürekkep rengi. Yanında ad bulunduğu için renk tek başına kişiyi anlatmaz. */
   ink?: AvatarInk | undefined;

@@ -6,8 +6,10 @@ export interface DayDoneProps extends CommonProps {
   reason?: 'day' | 'break' | undefined;
   /** Verilmezse "That's all for today!" ya da "Time for a break." */
   title?: string | undefined;
+  /** Başlığın altındaki cümle. */
   description?: string | undefined;
   /** Verilmezse "Bye, Tofy". */
   actionLabel?: string | undefined;
+  /** Çocuk kapatınca çalışır. */
   onClose: () => void;
 }

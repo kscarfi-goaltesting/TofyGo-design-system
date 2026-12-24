@@ -8,6 +8,7 @@ import type { ThemeChoice } from './ThemeSwitch.ts';
 
 /** Uygulamanın en dışında bir kez durur. İçeride ikinci kez kullanılınca yalnızca verilen değerleri değiştirir. */
 export interface TofyProviderProps {
+  /** Uygulamanın tamamı ya da ayarı değişen bölüm. */
   children: ReactNode;
   /** `auto` cihazın ayarına uyar. En dışta verilmezse `auto`. */
   theme?: ThemeChoice | undefined;

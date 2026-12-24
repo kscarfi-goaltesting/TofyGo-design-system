@@ -5,9 +5,13 @@ import type { CommonProps, FieldStatus } from './shared.ts';
 export interface FieldsetProps extends CommonProps {
   /** Grubun adı. Her alandan önce okunur. */
   legend: string;
+  /** Grubun adının altındaki açıklama. */
   description?: string | undefined;
+  /** Birlikte cevaplanan alanlar. */
   children: ReactNode;
+  /** Sonuç. `not-yet` düzeltilecek bir şey olduğunu ikon ve cümleyle söyler. */
   status?: FieldStatus | undefined;
+  /** Sonucun cümlesi: ne olduğunu ve ne yapılacağını söyler. */
   message?: string | undefined;
   /** İçindeki bütün alanları kapatır. */
   disabled?: boolean | undefined;

@@ -10,10 +10,12 @@ export interface AnswerGroupProps extends CommonProps, AnswerFlowConfig {
   options: readonly Pick<AnswerOptionProps, 'value' | 'label' | 'word' | 'source' | 'lang'>[];
   /** `useAnswerFlow()` sonucu. FeedbackBar da kullanılıyorsa ikisine aynısı verilir. */
   flow?: AnswerFlow | undefined;
+  /** Şıkka basılınca değeriyle çalışır. */
   onChoose?: ((value: string) => void) | undefined;
   /** Soru bitince bir kez. */
   onResult?: ((attempts: number, correct: boolean) => void) | undefined;
   /** Görselli şıkta yan yana durur, dar kapta ikişer iner. */
   layout?: 'list' | 'grid' | undefined;
+  /** Boy. Aynı ad bütün bileşenlerde aynı basamaktır. */
   size?: AnswerOptionSize | undefined;
 }

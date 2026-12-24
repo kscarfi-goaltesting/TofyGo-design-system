@@ -14,5 +14,6 @@ export interface CardProps extends CommonProps, NamedProps {
   onPress?: (() => void) | undefined;
   /** Seçilebilen kartta seçili olan. Kenar kalınlaşır ve onay işareti çıkar. */
   selected?: boolean | undefined;
+  /** Şimdilik kullanılamaz. Nedeni yakınında yazılır. */
   disabled?: boolean | undefined;
 }

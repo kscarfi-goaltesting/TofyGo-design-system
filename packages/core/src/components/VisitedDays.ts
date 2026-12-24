@@ -12,5 +12,6 @@ export interface VisitedDaysProps extends CommonProps {
   today: DayString;
   /** Bugüne kadarki toplam gün. Verilmezse `days` sayılır. */
   total?: number | undefined;
+  /** Boy. Aynı ad bütün bileşenlerde aynı basamaktır. */
   size?: VisitedDaysSize | undefined;
 }

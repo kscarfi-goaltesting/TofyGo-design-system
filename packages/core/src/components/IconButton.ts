@@ -4,10 +4,13 @@ import type { CommonProps, ControlSize } from './shared.ts';
 
 /** Yazısız buton. Çocuk ekranında yalnızca kapat, geri ve dinle içindir. */
 export interface IconButtonProps extends CommonProps {
+  /** `@tofygo/icons` içinden bir ikon: `icon={ListenIcon}`. */
   icon: IconData;
   /** Butonun adı. Görünmez, ekran okuyucu ve sesle kullanım için zorunludur. */
   label: string;
+  /** Basılınca çalışır. */
   onPress?: (() => void) | undefined;
+  /** Görünüşü. Çocuk ekranında yazısız ikon yalnızca kapat, geri ve dinle için kullanılır. */
   variant?: ButtonVariant | undefined;
   /** Dokunma alanı her boyda en az 48 px'tir. */
   size?: ControlSize | undefined;
@@ -19,8 +22,10 @@ export interface IconButtonProps extends CommonProps {
   selectedIcon?: IconData | undefined;
   /** Sürerken ikonun kendi hareketi döner. */
   playing?: boolean | undefined;
+  /** İş sürerken `true`. İkonun yerinde bekleme işareti durur, buton basılmaz. */
   loading?: boolean | undefined;
   /** Dokununca çalan efekt. Bir önceki ekrana dönen butonda `back`. */
   sound?: 'tap' | 'back' | undefined;
+  /** Şimdilik kullanılamaz. Nedeni yakınında yazılır. */
   disabled?: boolean | undefined;
 }

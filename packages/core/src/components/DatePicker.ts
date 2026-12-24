@@ -8,10 +8,16 @@ export type DatePickerSize = (typeof datePickerSizes)[number];
 export interface DatePickerProps extends FieldProps {
   /** `2026-12-23` biçiminde gün. */
   value?: DayString | null | undefined;
+  /** İlk tarih: `2026-12-23`. */
   defaultValue?: DayString | null | undefined;
+  /** Tarih değişince `2026-12-23` biçimiyle, silinince `null` ile çalışır. */
   onChange?: ((value: DayString | null) => void) | undefined;
+  /** Seçilebilen ilk gün. */
   min?: DayString | undefined;
+  /** Seçilebilen son gün. */
   max?: DayString | undefined;
+  /** Seçilemeyen günler için `true` döndürür. */
   isUnavailable?: ((day: DayString) => boolean) | undefined;
+  /** Boy. Aynı ad bütün bileşenlerde aynı basamaktır. */
   size?: DatePickerSize | undefined;
 }

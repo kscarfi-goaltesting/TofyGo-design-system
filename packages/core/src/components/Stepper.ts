@@ -7,10 +7,12 @@ export type StepperSize = (typeof stepperSizes)[number];
 export interface StepperProps extends CommonProps {
   /** Neyin adımları: "Set up". */
   label: string;
+  /** Adımlar, sırayla. */
   steps: readonly { id: string; label: string; description?: string | undefined }[];
   /** Bulunulan adımın kimliği. Öncekiler bitmiş sayılır. */
   current: string;
   /** Hepsi bittiyse `true`. */
   done?: boolean | undefined;
+  /** Boy. Aynı ad bütün bileşenlerde aynı basamaktır. */
   size?: StepperSize | undefined;
 }

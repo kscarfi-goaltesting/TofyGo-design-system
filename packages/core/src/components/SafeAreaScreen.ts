@@ -10,8 +10,11 @@ export type ScreenWidth = (typeof screenWidths)[number];
 
 /** Ekranın dış kabı: çentik, alt çubuk ve yatay telefon payını bırakır. */
 export interface SafeAreaScreenProps extends CommonProps {
+  /** Ekranın içeriği. */
   children: ReactNode;
+  /** Ekranın zemini. */
   tone?: SurfaceTone | undefined;
+  /** Köşeden taşan dev pati izi. Ekranda bir tane bulunur. */
   paw?: SurfacePaw | undefined;
   /** İçerik uzunsa kayar. Web'de sayfa zaten kayar, orada etkisi yoktur. */
   scroll?: boolean | undefined;

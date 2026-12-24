@@ -6,8 +6,11 @@ export type TextFieldKind = (typeof textFieldKinds)[number];
 
 /** Kısa yazı alanı. */
 export interface TextFieldProps extends FieldProps {
+  /** Yazılan. Verilirse siz yönetirsiniz. */
   value?: string | undefined;
+  /** İlk yazı. */
   defaultValue?: string | undefined;
+  /** Her harfte yeni yazıyla çalışır. */
   onChange?: ((value: string) => void) | undefined;
   /** Klavyede Enter'a ya da "Bitti"ye basılınca. */
   onSubmit?: ((value: string) => void) | undefined;
@@ -17,11 +20,14 @@ export interface TextFieldProps extends FieldProps {
   kind?: TextFieldKind | undefined;
   /** Kayıtlı bilgiyle doldurma: "email", "given-name". Çocuk ekranında verilmez. */
   autoComplete?: string | undefined;
+  /** En çok harf sayısı. */
   maxLength?: number | undefined;
+  /** Alanın başındaki ikon. */
   icon?: IconData | undefined;
   /** Değerin birimi: "words". */
   suffix?: string | undefined;
   /** Yazılacak dil. Yazım denetimi ve ekran okuyucu bunu kullanır. */
   lang?: ContentLanguage | undefined;
+  /** Boy. Aynı ad bütün bileşenlerde aynı basamaktır. */
   size?: ControlSize | undefined;
 }

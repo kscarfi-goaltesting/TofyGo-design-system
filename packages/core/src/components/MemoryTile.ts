@@ -11,10 +11,14 @@ export interface MemoryTileProps extends CommonProps {
   text: string;
   /** Verilirse yüzünde kelime yerine çizim durur. */
   word?: WordName | undefined;
+  /** Yüzünde duran kendi görseliniz. */
   source?: ImageSource | undefined;
   /** Taşın yeri: "Card 3 of 8". */
   position: string;
+  /** Kapalı, açık ya da eşi bulunmuş. */
   status: MemoryCardStatus;
+  /** Basılınca çalışır. */
   onPress: () => void;
+  /** Boy. Aynı ad bütün bileşenlerde aynı basamaktır. */
   size?: MemoryTileSize | undefined;
 }

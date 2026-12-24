@@ -12,9 +12,13 @@ export interface PopoverProps extends CommonProps {
   trigger: ReactElement;
   /** Panelin adı. Görünür başlıktır. */
   title: string;
+  /** Kutunun içeriği. */
   children: ReactNode;
+  /** Açık mı? Verilirse siz yönetirsiniz. */
   open?: boolean | undefined;
+  /** İlk hâli açık olsun mu? Sonrasını bileşen kendisi yönetir. */
   defaultOpen?: boolean | undefined;
+  /** Açılınca `true`, kapanınca `false` ile çalışır. */
   onOpenChange?: ((open: boolean) => void) | undefined;
   /** İstenen yön. Sığmazsa kendisi değiştirir. */
   placement?: Placement | undefined;

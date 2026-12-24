@@ -14,11 +14,13 @@ export interface AnswerOptionProps extends CommonProps {
   label: string;
   /** Durum kenar, ikon ve kelimeyle birlikte görünür. `revealed`: cevap sakince gösterildi. */
   status?: AnswerFlowOptionStatus | undefined;
+  /** Şıkka basılınca değeriyle çalışır. */
   onChoose?: ((value: string) => void) | undefined;
   /** TofyGo'nun kelime çizimi. */
   word?: WordName | undefined;
   /** Uygulamanın görseli. */
   source?: ImageSource | undefined;
+  /** Boy. Aynı ad bütün bileşenlerde aynı basamaktır. */
   size?: AnswerOptionSize | undefined;
   /** `grid` içinde çizim üstte, yazı altta durur. `AnswerGroup` kendisi verir. */
   layout?: 'list' | 'grid' | undefined;

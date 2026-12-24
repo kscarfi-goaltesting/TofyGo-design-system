@@ -6,6 +6,7 @@ export type ImageRatio = (typeof imageRatios)[number];
 
 /** Yeri önceden ayrılan görsel: yüklenince sayfa kaymaz. */
 export interface ImageProps extends CommonProps {
+  /** Görselin yeri: web’de adres, native’de adres ya da `require`. */
   source: ImageSource;
   /** Görselde ne olduğu, bir cümle. Süs görselinde boş dizgi verilir. */
   alt: string;
@@ -13,11 +14,14 @@ export interface ImageProps extends CommonProps {
   ratio?: ImageRatio | undefined;
   /** `cover` kırpar, `contain` tamamını gösterir. */
   fit?: 'cover' | 'contain' | undefined;
+  /** Köşe yuvarlaklığı. */
   corner?: 'none' | 'inner' | 'card' | undefined;
   /** Yüklenemezse görünen parça. Verilmezse açık lila zeminde alt metin yazar. */
   fallback?: ReactNode | undefined;
   /** Ekranın ilk görünen görseliyse `true`: tarayıcı onu beklemeden ister. */
   priority?: boolean | undefined;
+  /** Görsel gelince çalışır. */
   onLoad?: (() => void) | undefined;
+  /** Görsel gelmezse çalışır. */
   onError?: (() => void) | undefined;
 }

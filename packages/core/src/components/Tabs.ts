@@ -6,10 +6,15 @@ export const tabsSizes = ['sm', 'md', 'lg'] as const;
 export type TabsSize = (typeof tabsSizes)[number];
 
 export interface TabItem {
+  /** Sekmenin kimliği. */
   id: string;
+  /** Sekmenin adı. */
   label: string;
+  /** Adın yanındaki ikon. */
   icon?: IconData | undefined;
+  /** Sekme açılınca görünen içerik. */
   content: ReactNode;
+  /** Şimdilik açılamaz. */
   disabled?: boolean | undefined;
 }
 
@@ -17,9 +22,14 @@ export interface TabItem {
 export interface TabsProps extends CommonProps {
   /** Sekmelerin adı: "City skills". */
   label: string;
+  /** Sekmeler, sırayla. */
   tabs: readonly TabItem[];
+  /** Açık sekmenin kimliği. Verilirse siz yönetirsiniz. */
   value?: string | undefined;
+  /** İlk açılan sekme. Verilmezse birincisi. */
   defaultValue?: string | undefined;
+  /** Sekme değişince kimliğiyle çalışır. */
   onChange?: ((id: string) => void) | undefined;
+  /** Boy. Aynı ad bütün bileşenlerde aynı basamaktır. */
   size?: TabsSize | undefined;
 }

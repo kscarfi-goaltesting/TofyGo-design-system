@@ -10,5 +10,6 @@ export interface TooltipProps extends CommonProps {
   children?: ReactElement | undefined;
   /** Bilgi butonunun adı. Verilmezse "More info". */
   label?: string | undefined;
+  /** Hangi yanda açılsın? Sığmazsa karşı yana geçer. */
   placement?: Placement | undefined;
 }

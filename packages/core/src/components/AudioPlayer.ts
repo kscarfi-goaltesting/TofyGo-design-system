@@ -5,12 +5,16 @@ export type AudioPlayerSize = (typeof audioPlayerSizes)[number];
 
 /** Uzun ses ve hikâye. Tek kelime için AudioButton kullanılır. */
 export interface AudioPlayerProps extends CommonProps {
+  /** Dinlenenin adı. */
   title: string;
+  /** Ses dosyasının yeri. */
   source: AudioSource;
   /** Sesin yazılı hâli. Ekranda açılıp okunur; duymayan çocuk için zorunludur. */
   transcript: string;
   /** Seçilebilen hızlar. */
   speeds?: readonly number[] | undefined;
+  /** Sonuna gelince çalışır. */
   onEnd?: (() => void) | undefined;
+  /** Boy. Aynı ad bütün bileşenlerde aynı basamaktır. */
   size?: AudioPlayerSize | undefined;
 }

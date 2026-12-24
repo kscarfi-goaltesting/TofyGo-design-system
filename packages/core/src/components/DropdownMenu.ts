@@ -12,7 +12,10 @@ export interface DropdownMenuProps extends CommonProps {
   label: string;
   /** Silme maddesi en sonda durur. */
   items: readonly MenuEntry[];
+  /** Açık mı? Verilirse siz yönetirsiniz. */
   open?: boolean | undefined;
+  /** Açılınca `true`, kapanınca `false` ile çalışır. */
   onOpenChange?: ((open: boolean) => void) | undefined;
+  /** Boy. Aynı ad bütün bileşenlerde aynı basamaktır. */
   size?: MenuSize | undefined;
 }

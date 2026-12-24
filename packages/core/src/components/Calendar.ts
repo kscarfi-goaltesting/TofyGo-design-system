@@ -10,11 +10,16 @@ export interface CalendarProps extends CommonProps {
   label: string;
   /** `2026-12-23` biçiminde gün. Saat dilimi karışmaz. */
   value?: DayString | null | undefined;
+  /** İlk seçili gün: `2026-12-23`. */
   defaultValue?: DayString | null | undefined;
+  /** Gün seçilince `2026-12-23` biçimiyle çalışır. */
   onChange?: ((value: DayString) => void) | undefined;
+  /** Seçilebilen ilk gün. */
   min?: DayString | undefined;
+  /** Seçilebilen son gün. */
   max?: DayString | undefined;
   /** Seçilemeyen günler. Neden seçilemediği ekranda yazar. */
   isUnavailable?: ((day: DayString) => boolean) | undefined;
+  /** Boy. Aynı ad bütün bileşenlerde aynı basamaktır. */
   size?: CalendarSize | undefined;
 }

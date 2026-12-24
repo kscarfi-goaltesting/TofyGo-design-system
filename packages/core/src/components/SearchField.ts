@@ -9,11 +9,15 @@ export interface SearchFieldProps extends CommonProps {
   label: string;
   /** Etiketi görünmez yapar. Büyüteç ikonu aramayı anlatır. */
   hideLabel?: boolean | undefined;
+  /** Aranan yazı. Verilirse siz yönetirsiniz. */
   value?: string | undefined;
+  /** İlk yazı. */
   defaultValue?: string | undefined;
+  /** Her harfte yeni yazıyla çalışır. */
   onChange?: ((value: string) => void) | undefined;
   /** Enter'a basılınca. */
   onSubmit?: ((value: string) => void) | undefined;
+  /** Boş alandaki örnek. Etiketin yerine geçmez. */
   placeholder?: string | undefined;
   /** Sonuç beklenirken `true`. */
   loading?: boolean | undefined;
@@ -21,6 +25,8 @@ export interface SearchFieldProps extends CommonProps {
   resultCount?: number | undefined;
   /** Sonuç yokken bir sonraki adım: "No match. Try the first name." */
   emptyMessage?: string | undefined;
+  /** Boy. Aynı ad bütün bileşenlerde aynı basamaktır. */
   size?: SearchFieldSize | undefined;
+  /** Şimdilik kullanılamaz. Nedeni yakınında yazılır. */
   disabled?: boolean | undefined;
 }

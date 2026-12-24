@@ -20,5 +20,6 @@ export interface TofyStageProps extends CommonProps {
   alt?: string | undefined;
   /** Tofy'ye dokununca selam verir. Yalnızca soru ve şık olmayan ekranda. Ödülü ve sayacı yoktur. */
   interactive?: boolean | undefined;
+  /** Hareket bitince adıyla çalışır. */
   onEnd?: ((motion: TofyMotion) => void) | undefined;
 }

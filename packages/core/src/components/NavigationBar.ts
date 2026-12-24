@@ -11,6 +11,8 @@ export interface NavigationBarProps extends CommonProps {
   items: readonly NavigationItem[];
   /** Bulunulan sayfa. */
   value: string;
+  /** Sayfa seçilince kimliğiyle çalışır. */
   onChange?: ((id: string) => void) | undefined;
+  /** Boy. Aynı ad bütün bileşenlerde aynı basamaktır. */
   size?: NavigationBarSize | undefined;
 }

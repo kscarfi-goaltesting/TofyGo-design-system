@@ -10,6 +10,7 @@ import type { WebProps } from '../internal/web-props.ts';
 export interface AnswerOptionProps extends CoreAnswerOptionProps, WebProps<HTMLButtonElement> {
   /** Grubun tek Tab durağı. `AnswerGroup` kendisi verir. */
   tabIndex?: number | undefined;
+  /** Klavye bu şıkka gelince çalışır. Grup, okların nerede olduğunu bununla izler. */
   onFocus?: (() => void) | undefined;
 }
 

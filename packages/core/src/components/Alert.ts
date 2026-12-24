@@ -8,7 +8,9 @@ export interface AlertProps extends CommonProps {
   title: string;
   /** Ne yapılacağı, bir ya da iki cümle. */
   children?: ReactNode | undefined;
+  /** Anlamı ve rengi. Rengin yanında hep ikon ya da kelime durur. */
   tone?: MessageTone | undefined;
+  /** Verilmezse tonun kendi ikonu kullanılır. */
   icon?: IconData | undefined;
   /** Yapılacak iş. */
   action?: ReactNode | undefined;

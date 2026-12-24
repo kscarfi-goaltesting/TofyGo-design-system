@@ -4,7 +4,9 @@ import type { Ref } from 'react';
 export interface WebProps<Element = HTMLElement> {
   /** Ek sınıf. Bileşenin dışını düzenler: yer, genişlik. İçini değiştirmek için token kullanılır. */
   className?: string | undefined;
+  /** Kök öğenin kimliği. */
   id?: string | undefined;
+  /** Kök öğeye ulaşır: odak vermek, ölçmek. */
   ref?: Ref<Element> | undefined;
 }
 

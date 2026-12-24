@@ -3,10 +3,13 @@ import type { CommonProps } from './shared.ts';
 
 /** Solda liste, sağda ayrıntı. Dar kapta tek sütuna iner. @adult */
 export interface SplitViewProps extends CommonProps {
+  /** Liste sütunu. */
   list: ReactNode;
+  /** Seçilenin ayrıntısı. */
   detail: ReactNode;
   /** Listenin adı. Ekran okuyucu bölgeyi bununla bulur. */
   listLabel: string;
+  /** Ayrıntı sütununun adı. Ekran okuyucu okur. */
   detailLabel: string;
   /** Dar kapta hangisi görünsün? Geniş kapta ikisi de görünür. */
   showDetail: boolean;

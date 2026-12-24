@@ -7,8 +7,11 @@ export type PinInputSize = (typeof pinInputSizes)[number];
 export interface PinInputProps extends FieldProps {
   /** Kaç karakter. Verilmezse 4. */
   length?: 4 | 5 | 6 | undefined;
+  /** Yazılan kod. Verilirse siz yönetirsiniz. */
   value?: string | undefined;
+  /** İlk değer. Sonrasını bileşen kendisi yönetir. */
   defaultValue?: string | undefined;
+  /** Her hanede yeni kodla çalışır. */
   onChange?: ((value: string) => void) | undefined;
   /** Son karakter yazılınca bir kez. */
   onComplete?: ((value: string) => void) | undefined;
@@ -16,5 +19,6 @@ export interface PinInputProps extends FieldProps {
   kind?: 'digits' | 'letters' | undefined;
   /** Karakterleri gizler. */
   secret?: boolean | undefined;
+  /** Boy. Aynı ad bütün bileşenlerde aynı basamaktır. */
   size?: PinInputSize | undefined;
 }
