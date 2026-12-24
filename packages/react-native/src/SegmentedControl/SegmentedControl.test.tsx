@@ -1,5 +1,6 @@
 import { StyleSheet } from 'react-native';
 import { fireEvent, userEvent } from '@testing-library/react-native';
+import { BookIcon } from '@tofygo/icons';
 import { render } from '../../test/render.tsx';
 import { SegmentedControl } from './SegmentedControl.tsx';
 
@@ -56,5 +57,22 @@ describe('SegmentedControl', () => {
     await fireEvent(getByTestId('track'), 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 280, height: 48 } } });
     expect(new Set(bases()).size).toBe(1);
     expect(bases().reduce((sum, base) => sum + base)).toBeGreaterThan(280);
+  });
+
+  it('yer varsa ikonlar görünür', async () => {
+    const { container, getByText, getByTestId } = await render(<SegmentedControl testID="track" label="Practice" options={levels.map((level) => ({ ...level, icon: BookIcon }))} />);
+    const resize = (host: Host, width: number) => fireEvent(host, 'layout', { nativeEvent: { layout: { x: 0, y: 0, width, height: 48 } } });
+    for (const { label } of levels) await resize(getByText(label), 60);
+    await resize(getByTestId('track'), 400);
+    expect(container.queryAll((node) => node.type === 'RNSVGSvgView')).toHaveLength(3);
+  });
+
+  it('sığmayınca ikonlar gider, yazının iki yanı ezilmez', async () => {
+    const { container, getByText, getByTestId, getByRole } = await render(<SegmentedControl testID="track" label="Practice" options={levels.map((level) => ({ ...level, icon: BookIcon }))} />);
+    const resize = (host: Host, width: number) => fireEvent(host, 'layout', { nativeEvent: { layout: { x: 0, y: 0, width, height: 48 } } });
+    for (const { label } of levels) await resize(getByText(label), 60);
+    await resize(getByTestId('track'), 320);
+    expect(container.queryAll((node) => node.type === 'RNSVGSvgView')).toHaveLength(0);
+    expect(StyleSheet.flatten(getByRole('radio', { name: 'Medium' }).props.style)).toMatchObject({ paddingHorizontal: 16 });
   });
 });

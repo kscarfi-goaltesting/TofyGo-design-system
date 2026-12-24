@@ -24,10 +24,13 @@ export default {
     { id: 'short-words', do: 'Her parça tek kelime.', dont: 'Parçalar cümle gibi.', why: 'Uzun yazı parçayı büyütür, satırı böler. Kısa kelime tek bakışta okunur.' },
   ],
   behavior: [
-    { topic: 'Dar kap', text: 'Sığmayan parça alt satıra iner. Yazı kesilmez, satır yana kaymaz.' },
+    { topic: 'Dar kap', text: 'Sığmayınca önce ikonlar gider, sonra yan boşluk 12 px’e iner. Yine sığmayan parça alt satıra geçer.' },
     { topic: 'Bütün genişlik', text: '`fullWidth` ile parçalar eşitlenir. Yazısı sığmayan parça kendi yazısı kadar yer alır.' },
     { topic: 'Başlangıç', text: 'Seçim hiç boş kalmaz. Değer verilmezse açık olan ilk seçenek seçilidir.' },
     { topic: 'Boylar', text: 'Beş boyun hepsi Button ile aynı yüksekliktedir. `xs` ve `sm` yalnızca yetişkin ekranındadır.' },
+    { topic: 'Uzun metin', text: 'Yazı parçanın içinde alt satıra iner. Yan yana sığmayan parça bir alt satıra geçer.' },
+    { topic: 'Boş hâl', text: 'Yoktur: her zaman bir parça seçilidir. En az iki seçenek verilir.' },
+    { topic: 'Hata hâli', text: 'Yoktur: görünen her parça geçerli bir seçimdir.' },
   ],
   motion: {
     story: 'WithIcons',

@@ -87,12 +87,33 @@
 .tg-segmented-control__track:where([data-full-width]) .tg-segmented-control__segment {
   flex-basis: 0;
   min-inline-size: fit-content;
-  padding-inline: var(--tg-space-xs);
 }
 
 /* Tek harf de parmağa sığar: `fit-content` bir alt sınırla birlikte yazılamadığı için pay yazıya verilir. */
 .tg-segmented-control__track:where([data-full-width]) :where(.tg-segmented-control__input) + .tg-segmented-control__text {
-  min-inline-size: calc(var(--tg-size-touch) - 2 * var(--tg-space-xs));
+  min-inline-size: calc(var(--tg-size-touch) - 2 * var(--_padding));
+}
+
+/* Tek satıra sığmayınca ikonlar gider (`internal/fit.ts`): anlamı yazı taşır, yazının iki yanı ezilmez. */
+.tg-segmented-control__track:where([data-fit='plain'], [data-fit='close'], [data-fit='tight']) .tg-segmented-control__segment > .tg-icon {
+  display: none;
+}
+
+.tg-segmented-control__track:where([data-fit='snug'], [data-fit='close']) {
+  --_padding: var(--tg-segmented-control-padding-snug);
+}
+
+.tg-segmented-control__track:where([data-fit='tight']) {
+  --_padding: var(--tg-space-xs);
+}
+
+.tg-segmented-control__track:where([data-measure]) {
+  flex-wrap: nowrap;
+}
+
+.tg-segmented-control__track:where([data-measure]) .tg-segmented-control__segment {
+  flex: none;
+  max-inline-size: none;
 }
 
 .tg-segmented-control__segment:where([data-selected]) {

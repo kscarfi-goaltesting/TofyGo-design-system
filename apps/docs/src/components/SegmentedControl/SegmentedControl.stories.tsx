@@ -1,6 +1,7 @@
 import { controlSizes } from '@tofygo/core';
 import { BookIcon, ListeningIcon, SpeakingIcon } from '@tofygo/icons';
 import { Card, SegmentedControl, Stack } from '@tofygo/ui';
+import { AdultOnly } from '../../adult-only.tsx';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const levels = [
@@ -54,9 +55,12 @@ export const Overview: Story = {
   render: () => (
     <Stack gap="lg" horizontalFrom="md">
       <Stack gap="md" grow>
-        {controlSizes.map((size) => (
+        {controlSizes.filter((size) => size !== 'xs').map((size) => (
           <SegmentedControl key={size} label={`Level, ${size}`} size={size} options={levels} defaultValue="medium" />
         ))}
+        <AdultOnly>
+          <SegmentedControl label="Level, xs" size="xs" options={levels} defaultValue="medium" />
+        </AdultOnly>
       </Stack>
       <Stack gap="md" grow>
         <SegmentedControl label="Practice" options={practice} defaultValue="listen" fullWidth />
