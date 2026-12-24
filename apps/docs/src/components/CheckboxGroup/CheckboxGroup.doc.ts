@@ -24,9 +24,11 @@ export default {
   ],
   behavior: [
     { topic: 'Sıra', text: '`onChange` seçilenleri dokunma sırasıyla değil, listenin sırasıyla verir.' },
-    { topic: 'Yatay dizi', text: 'Kap 480 px’ten genişse yan yana durur, dar kapta alt alta iner.' },
-    { topic: 'Sonuç', text: '`message` grubun altına gelir. Kutuların kenarı da sonucun rengini alır.' },
+    { topic: 'Dar kap', text: 'Yatay dizi sığarsa tek satırdır, sığmazsa hepsi alt alta iner. Bir satırda iki, altında bir seçenek kalmaz.' },
+    { topic: 'Hata hâli', text: '`message` grubun altına gelir. `not-yet` seçimin tamamını çerçeveler, `correct` yalnızca seçilenleri yeşile boyar.' },
     { topic: 'Salt okunur', text: 'Seçim görünür ve okunur, dokunuş değiştirmez.' },
+    { topic: 'Uzun metin', text: 'Seçeneğin adı alt satıra iner. Kutu ilk satırın hizasında kalır.' },
+    { topic: 'Boş hâl', text: 'Hiçbir kutu seçili olmayabilir, `onChange` boş liste verir. Seçenek yoksa grup konmaz.' },
   ],
   motion: { moments: [{ when: 'Kutu işaretlenince', what: 'Checkbox ile aynı: onay damga gibi oturur.', tokens: ['motion.state', 'motion.check'] }] },
   writing: {

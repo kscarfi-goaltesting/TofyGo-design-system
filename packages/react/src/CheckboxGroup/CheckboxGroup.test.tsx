@@ -53,4 +53,39 @@ describe('CheckboxGroup', () => {
     await page.viewport(1024, 768);
     await expect.poll(() => top('Wednesday') - top('Monday')).toBe(0);
   });
+
+  it('doğru rengi yalnızca seçilendedir; "not-yet" kutuları değil grubu işaretler', async () => {
+    const three = ['easy', 'medium', 'hard'].map((value) => ({ value, label: value }));
+    const { container, getByText } = await render(
+      <>
+        <CheckboxGroup label="Plain" options={three} defaultValue={['easy']} />
+        <CheckboxGroup label="Correct" options={three} defaultValue={['easy']} status="correct" />
+        <CheckboxGroup label="Not yet" options={three} defaultValue={['easy']} status="not-yet" />
+        <p>Mouse</p>
+      </>,
+    );
+    // Önceki testin faresi bir satırın üstünde kalmış olabilir: üstüne gelinen kutunun çizgisi zaten farklıdır.
+    await userEvent.hover(getByText('Mouse'));
+    const colors = (box: Element) => [getComputedStyle(box).borderTopColor, getComputedStyle(box.querySelector('.tg-state')!).backgroundColor, getComputedStyle(box).color].join();
+    const [plain, correct, notYet] = [...container.querySelectorAll('.tg-choices')].map((group) => [...group.querySelectorAll('.tg-choice-box')].map(colors));
+    expect(correct![0]).not.toBe(plain![0]);
+    // Boş kutunun dolgusu görünmez, çizgisi karşılaştırılır.
+    const line = (color: string) => color.split(',rgb')[0];
+    expect(correct!.slice(1).map(line)).toEqual(plain!.slice(1).map(line));
+    expect(notYet).toEqual(plain);
+    expect(getComputedStyle(container.querySelector('.tg-choices[data-status="not-yet"]')!, '::before').borderTopStyle).toBe('solid');
+  });
+
+  it('yan yana seçenekler ya tek satırdadır ya alt alta', async () => {
+    const three = ['Photos and maps', 'Songs', 'Short stories'].map((label) => ({ value: label, label }));
+    for (const [width, rows] of [[700, 1], [320, 3], [180, 3]] as const) {
+      const { container, unmount } = await render(
+        <div style={{ inlineSize: width }}>
+          <CheckboxGroup label="Pick" orientation="horizontal" options={three} />
+        </div>,
+      );
+      expect(new Set([...container.querySelectorAll('.tg-choice')].map((row) => row.getBoundingClientRect().top)).size).toBe(rows);
+      await unmount();
+    }
+  });
 });

@@ -13,29 +13,27 @@ export function CheckboxGroup({ options, value, defaultValue = [], onChange, ori
   const toggle = (changed: string) => setPicked(options.filter((option) => picked.includes(option.value) !== (option.value === changed)).map((option) => option.value));
   return (
     <FieldShell {...field} group="group" hug style={style}>
-      <ChoiceList ref={ref} testID={testID} orientation={orientation}>
-        {(inline) =>
-          options.map((option) => {
-            const checked = picked.includes(option.value);
-            const closed = disabled || option.disabled;
-            return (
-              <Choice
-                key={option.value}
-                role="checkbox"
-                checked={checked}
-                label={option.label}
-                description={option.description}
-                icon={option.icon}
-                size={size}
-                disabled={closed}
-                readOnly={readOnly}
-                inline={inline}
-                onPress={() => toggle(option.value)}
-                control={<ChoiceBox checked={checked} size={size} status={field.status} disabled={closed} readOnly={readOnly} />}
-              />
-            );
-          })
-        }
+      <ChoiceList ref={ref} testID={testID} options={options} size={size} orientation={orientation} notYet={field.status === 'not-yet'}>
+        {(option, _index, inline) => {
+          const checked = picked.includes(option.value);
+          const closed = disabled || option.disabled;
+          return (
+            <Choice
+              key={option.value}
+              role="checkbox"
+              checked={checked}
+              label={option.label}
+              description={option.description}
+              icon={option.icon}
+              size={size}
+              disabled={closed}
+              readOnly={readOnly}
+              inline={inline}
+              onPress={() => toggle(option.value)}
+              control={<ChoiceBox checked={checked} size={size} status={field.status === 'not-yet' ? 'default' : field.status} disabled={closed} readOnly={readOnly} />}
+            />
+          );
+        }}
       </ChoiceList>
     </FieldShell>
   );
