@@ -1,0 +1,43 @@
+import type { ComponentDoc } from '../../doc.ts';
+
+export default {
+  summary: 'İçerik gelene kadar yerini tutan, kıpırdamayan açık lila biçim.',
+  when: ['Sayfanın düzeni belliyse ve yalnızca bilgisi bekleniyorsa.', 'İçerik gelince satırların yer değiştirmesi istenmiyorsa.'],
+  whenNot: [
+    { text: 'Bütün ekran yükleniyorsa', use: 'LoadingPaws' },
+    { text: 'Beklenen şey butona basınca başladıysa: butonun kendi `loading` hâli vardır', use: 'Button' },
+    { text: 'Ne kadarının bittiği biliniyorsa', use: 'ProgressBar' },
+    { text: 'Hiç içerik yoksa', use: 'EmptyState' },
+  ],
+  anatomy: {
+    story: 'Rows',
+    parts: [
+      { name: 'Blok', selector: '.tg-skeleton__block', text: 'Görselin, işaretin ya da butonun yeri. Köşesi gelecek parçanınkiyle aynıdır.' },
+      { name: 'Satır', selector: '.tg-skeleton__line', text: 'Yazının yeri. Boyu yazının satır yüksekliği kadardır.' },
+    ],
+  },
+  rules: [
+    { id: 'same-shape', do: 'Biçim gelecek içeriğe benziyor.', dont: 'Yerine büyük bir kutu konmuş.', why: 'İçerik gelince satırlar kayarsa çocuk yanlış yere dokunur.' },
+    { id: 'one-label', do: 'Ekranda bir tanesi "Loading reports" diyor.', dont: 'Her parça ayrı ayrı "Loading" diyor.', why: 'Ekran okuyucu aynı sözü altı kez okur ve sıra asıl içeriğe gelmez.' },
+    { id: 'known', do: 'Bilinen başlık hemen görünüyor.', dont: 'Başlık da gri çizgi olmuş.', why: 'Uygulamanın zaten bildiği yazı bekletilmez. Çocuk doğru yerde olduğunu ilk anda görür.' },
+  ],
+  behavior: [
+    { topic: 'Kısa bekleme', text: 'İçerik bir saniyeden önce gelirse ekran okuyucu hiç konuşmaz.' },
+    { topic: 'Büyük yazı', text: 'Telefonun yazı ayarı büyükse satırların yeri de büyür.' },
+    { topic: 'Parlama', text: 'Yoktur. Kayan ışık dikkat dağıtır ve beklemeyi uzun gösterir.' },
+  ],
+  motion: { moments: [] },
+  writing: {
+    rules: ['`label` neyin geldiğini söyler, "Please wait" demez.'],
+    examples: [
+      { audience: 'child', good: 'Loading your words', bad: 'Please wait...' },
+      { audience: 'adult', good: 'Loading reports', bad: 'Fetching data' },
+    ],
+  },
+  accessibility: {
+    keyboard: [],
+    says: ['Loading reports'],
+    notes: ['`label` verilmeyen parçalar ekran okuyucudan gizlidir.', 'İçerik gelince odak yerinde kalır, sayfa başa dönmez.'],
+  },
+  related: ['LoadingPaws', 'Spinner', 'ProgressBar', 'EmptyState'],
+} satisfies ComponentDoc;

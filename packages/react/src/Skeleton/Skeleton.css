@@ -1,0 +1,97 @@
+/* Gelecek içeriğin yeri: aynı satır yüksekliği, aynı köşe. İçerik gelince hiçbir şey kaymaz. */
+.tg-skeleton {
+  position: relative;
+  min-inline-size: 0;
+}
+
+/* Satırın boyu yazının satır yüksekliğidir, çizgi ortasında durur. */
+.tg-skeleton__line {
+  display: grid;
+  align-items: center;
+  block-size: 1lh;
+  font: var(--_type);
+  --_type: var(--tg-type-body);
+  --_line: var(--tg-skeleton-line);
+}
+
+.tg-skeleton__line::before {
+  inline-size: var(--_width, 100%);
+  block-size: var(--_line);
+  border-radius: var(--tg-radius-full);
+  background-color: var(--tg-skeleton-fill);
+  content: '';
+}
+
+.tg-skeleton__line:where([data-last]) {
+  --_width: 60%;
+}
+
+.tg-skeleton:where([data-shape='heading']) .tg-skeleton__line {
+  --_type: var(--tg-type-card-narrow);
+  --_line: var(--tg-skeleton-heading);
+  --_width: 60%;
+}
+
+.tg-skeleton__line:where([data-part='title']) {
+  --_type: var(--tg-list-item-title-default);
+  --_width: 40%;
+}
+
+.tg-skeleton__line:where([data-part='description']) {
+  --_type: var(--tg-list-item-description-default);
+  --_width: 70%;
+}
+
+.tg-skeleton__block {
+  display: block;
+  flex: none;
+  inline-size: var(--_side);
+  block-size: var(--_side);
+  border-radius: var(--_radius);
+  background-color: var(--tg-skeleton-fill);
+}
+
+.tg-skeleton:where([data-shape='image']) .tg-skeleton__block {
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 4 / 3;
+  --_radius: var(--tg-radius-inner);
+}
+
+.tg-skeleton:where([data-shape='avatar']) .tg-skeleton__block {
+  --_side: var(--tg-avatar-size-md);
+  --_radius: var(--tg-avatar-radius-md);
+}
+
+.tg-skeleton:where([data-shape='button']) .tg-skeleton__block {
+  inline-size: var(--tg-skeleton-button-width);
+  max-inline-size: 100%;
+  --_side: var(--tg-skeleton-button-default);
+  --_radius: var(--tg-skeleton-button-radius-default);
+}
+
+.tg-skeleton__row {
+  display: flex;
+  gap: var(--tg-list-item-gap-default);
+  align-items: center;
+  padding-block: var(--tg-list-item-padding-block-default);
+  --_side: var(--tg-list-item-tile-default);
+  --_radius: var(--tg-list-item-tile-radius);
+}
+
+.tg-skeleton__row + .tg-skeleton__row {
+  margin-block-start: var(--tg-list-item-row-gap);
+}
+
+.tg-skeleton__text {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+@media (forced-colors: active) {
+  .tg-skeleton__line::before,
+  .tg-skeleton__block {
+    background-color: GrayText;
+    forced-color-adjust: none;
+  }
+}
