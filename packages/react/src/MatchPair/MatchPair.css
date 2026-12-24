@@ -1,0 +1,90 @@
+.tg-match-pair {
+  display: flex;
+  flex-direction: column;
+  gap: var(--tg-match-pair-section-gap);
+  inline-size: 100%;
+  max-inline-size: var(--tg-match-pair-max-width);
+  min-inline-size: 0;
+  color: var(--tg-match-pair-text);
+}
+
+.tg-match-pair__columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--tg-match-pair-column-gap);
+}
+
+/* Satırlar eşittir: bir kelime iki satıra inse de iki sütun hizada kalır. */
+.tg-match-pair__column {
+  display: grid;
+  grid-auto-rows: 1fr;
+  gap: var(--tg-match-pair-gap);
+}
+
+.tg-match-pair__piece {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 0;
+  min-block-size: var(--tg-match-pair-height);
+  margin: 0;
+  padding: calc(var(--tg-match-pair-padding) - var(--_line));
+  border: var(--_line) solid var(--tg-word-face-border-default);
+  border-radius: var(--_radius);
+  background-color: var(--tg-word-face-fill-default);
+  color: inherit;
+  --_line: var(--tg-line-width-control);
+  --_radius: var(--tg-match-pair-radius);
+  --_pressed: var(--tg-word-face-fill-pressed);
+  --_state-line: var(--tg-line-width-selected);
+  --_state-fill: var(--tg-word-face-fill-selected);
+  --_state-border: var(--tg-word-face-border-selected);
+}
+
+.tg-match-pair__piece:where([data-status='not-yet']) {
+  --_state-fill: var(--tg-word-face-fill-not-yet);
+  --_state-border: var(--tg-word-face-border-not-yet);
+}
+
+/* Çift arka arkaya basar: önce ilk dokunulan, hemen ardından eşi. */
+.tg-match-pair__piece:where([data-status='correct']) {
+  cursor: default;
+  animation: tg-pat var(--tg-motion-place);
+  --_state-fill: var(--tg-word-face-fill-correct);
+  --_state-border: var(--tg-word-face-border-correct);
+}
+
+.tg-match-pair__piece:where([data-status='correct'][data-second]) {
+  animation-delay: var(--tg-delay-pair);
+  --_delay: var(--tg-delay-pair);
+}
+
+.tg-match-pair__piece:where([data-status='correct'][data-second]) :where(.tg-state) {
+  transition-delay: var(--tg-delay-pair);
+}
+
+.tg-match-pair__piece:where([data-status='correct'])::before {
+  display: none;
+}
+
+/* Cümlenin yeri hep hazırdır: gelince ekran kaymaz. */
+.tg-match-pair__message {
+  min-block-size: 1lh;
+  margin: 0;
+  font: var(--tg-match-pair-message);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.tg-match-pair__message :where(span) {
+  display: block;
+  animation:
+    tg-rise var(--tg-motion-open) both,
+    tg-fade var(--tg-motion-fade) both;
+}
+
+@media (forced-colors: active) {
+  .tg-match-pair__piece:where([data-status='correct']) {
+    border-color: GrayText;
+  }
+}
