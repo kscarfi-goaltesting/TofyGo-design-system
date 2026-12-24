@@ -106,6 +106,8 @@ Bileşenler GitHub'daki Android emülatöründe ve iPhone simülatöründe çizi
 
 **Dar telefonda video, kartının sağından taşıyordu.** Görüntü alanında 16:9 oran ile en küçük boy aynı kutudaydı. Boy 192’nin altına düşünce telefon boyu 192’ye çıkarıp eni orandan yeniden hesaplıyor, 312’lik kartta görüntü 341 oluyordu. Tarayıcı ene dokunmuyor. Kural: oran ile en küçük boy ayrı kutulara yazılır.
 
+**En büyük pati dar kartta kabından genişti.** Web’de PawProgress kabına sığar, native’de eni ve boyu sayıydı: `xl` pati 360 dp telefonda kartın içinde 16 dp taşıyordu. Sınır dıştaki kutuya, oran içtekine yazıldı; ikisi aynı kutuda olunca telefon yalnızca eni küçültüyor.
+
 **Altı iPhone görüntüsü önceki hikâyeyi gösteriyordu.** Hata veren bir hikâyeden sonra simülatörün ekranı 10-15 saniye donmuş, tur bu sürede üç hikâye geçip eski ekranı "çizildi" saymıştı. İki parçada altı görüntü böyle geçti; sayılar değil, görüntülere tek tek bakmak buldu. Neden donduğu bulunamadı. Tur artık önceki hikâyeyle birebir aynı kareyi hemen kabul etmez, aynı kalanı özette adıyla yazar.
 
 **Android turunun bir parçasını baştan sona başka bir uygulamanın kutusu örtmüştü.** Emülatörün ana ekranı açılırken takılmış, Android "Pixel Launcher isn't responding" kutusunu bizim uygulamanın önüne koymuştu. 249 görüntü ve 41 erişilebilirlik ağacı böyle alındı, sayılar hepsine "çizildi" diyordu. `hide_error_dialogs` ayarı yeni kutuyu önlüyor, açık duranı kapatmıyor. Kutu artık iş başlarken kapatılır. Tur da her görüntüden sonra öndeki pencereye bakar: başkasınınsa kapatıp yeniden çeker, kapatamazsa hikâyeyi hatalı sayar. iPhone simülatörü öndeki pencereyi söylemez, orada görüntüye bakmak gerekir.
