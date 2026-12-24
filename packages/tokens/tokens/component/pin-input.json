@@ -1,0 +1,55 @@
+{
+  "$description": "PinInput: kod alanı. Kutuların rengi field.json içindedir",
+  "pin-input": {
+    "height": {
+      "$type": "dimension",
+      "lg": {
+        "$value": "{size.control.lg}"
+      },
+      "xl": {
+        "$value": "{size.control.xl}"
+      }
+    },
+    "width": {
+      "$type": "dimension",
+      "$description": "En geniş hâli. Dar kapta kutular birlikte daralır",
+      "lg": {
+        "$value": {
+          "value": 48,
+          "unit": "px"
+        }
+      },
+      "xl": {
+        "$value": {
+          "value": 56,
+          "unit": "px"
+        }
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "lg": {
+        "$value": "{radius.field.lg}"
+      },
+      "xl": {
+        "$value": "{radius.field.xl}"
+      }
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.xs}"
+    },
+    "dot": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$description": "Gizli karakterin noktası"
+    },
+    "type": {
+      "$type": "typography",
+      "$value": "{type.number}"
+    }
+  }
+}

@@ -1,0 +1,77 @@
+import { StyleSheet, Text, TextInput, View, type TextInputInstance } from 'react-native';
+import Animated from 'react-native-reanimated';
+import { useMessages, usePinInput, type PinInputProps as CorePinInputProps } from '@tofygo/core';
+import { useTofy, useTokens } from '../TofyProvider/context.ts';
+import { useDisabled } from '../internal/disabled.ts';
+import { bareInput, useFieldInput } from '../internal/field-input.ts';
+import { FieldShell, useFieldLabel } from '../internal/field.tsx';
+import { animate, fade, settleFrom } from '../internal/motion.ts';
+import type { NativeProps } from '../internal/native-props.ts';
+
+export interface PinInputProps extends CorePinInputProps, Omit<NativeProps, 'ref'> {
+  ref?: React.Ref<TextInputInstance> | undefined;
+}
+
+/** Tek gerçek giriş kutuların üstünde durur, yazısı saydamdır. `opacity: 0` olsaydı iOS onu okumazdı. */
+export function PinInput({ length = 4, value, defaultValue, onChange, onComplete, kind = 'digits', secret, size = 'lg', disabled: off, readOnly, testID, style, ref, ...field }: PinInputProps) {
+  const messages = useMessages().PinInput;
+  const { audience } = useTofy();
+  const t = useTokens();
+  const token = t.pinInput;
+  const disabled = useDisabled(off);
+  const pin = usePinInput({ length, value, defaultValue, onChange, onComplete, kind });
+  const input = useFieldInput({ ref, disabled, readOnly });
+  const [width, line] = [token.width[size], t.lineWidth.control];
+  const border = disabled ? t.field.disabledBorder : field.status === 'correct' ? t.field.correctBorder : field.status === 'not-yet' ? t.field.notYetBorder : t.field.border;
+  const cell = {
+    maxWidth: width,
+    minHeight: token.height[size],
+    borderWidth: line,
+    borderColor: border,
+    borderRadius: token.radius[size],
+    backgroundColor: disabled ? t.field.disabledFill : readOnly ? t.field.readOnlyFill : t.field.fill,
+  };
+  const ring = { outlineWidth: t.lineWidth.focus, outlineOffset: t.offset.focus, outlineColor: t.border.focus, outlineStyle: 'solid' as const };
+  return (
+    <FieldShell {...field} style={style}>
+      <View style={[styles.row, { gap: token.gap, width: length * width + (length - 1) * token.gap }]}>
+        {pin.cells.map((character, index) => (
+          <View key={index} style={[styles.cell, cell, input.focused && index === pin.active && ring]} aria-hidden>
+            {character !== null && (
+              // Yazılan karakter kutusuna oturur. Alan dolu açıldıysa hareket oynamaz.
+              <Animated.View key={character} style={input.focused && animate([settleFrom(t.scale.mark), t.motion.check], [fade, t.motion.fade])}>
+                {secret ? (
+                  <View style={{ width: token.dot, height: token.dot, borderRadius: token.dot / 2, backgroundColor: input.color }} />
+                ) : (
+                  <Text style={[token.type, { color: input.color }]}>{character}</Text>
+                )}
+              </Animated.View>
+            )}
+          </View>
+        ))}
+        <TextInput
+          {...input.props}
+          {...useFieldLabel(field, messages[kind](length))}
+          testID={testID}
+          inputMode={kind === 'digits' ? 'numeric' : 'text'}
+          // Telefon mesajla gelen kodu yalnızca yetişkine önerir.
+          autoComplete={audience === 'adult' && kind === 'digits' ? 'one-time-code' : 'off'}
+          autoCapitalize="characters"
+          autoCorrect={false}
+          secureTextEntry={secret}
+          value={pin.value}
+          onChangeText={pin.write}
+          caretHidden
+          selectionColor="transparent"
+          style={[bareInput, StyleSheet.absoluteFill, styles.clear, { fontSize: token.type.fontSize }]}
+        />
+      </View>
+    </FieldShell>
+  );
+}
+
+const styles = StyleSheet.create({
+  row: { flexDirection: 'row', maxWidth: '100%' },
+  cell: { flex: 1, minWidth: 0, alignItems: 'center', justifyContent: 'center' },
+  clear: { color: 'transparent' },
+});

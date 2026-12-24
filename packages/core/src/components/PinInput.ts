@@ -5,7 +5,7 @@ export type PinInputSize = (typeof pinInputSizes)[number];
 
 /** Sınıf ya da ebeveyn kodu. Tek gerçek alandır: kod yapıştırılabilir. */
 export interface PinInputProps extends FieldProps {
-  /** Kaç karakter. */
+  /** Kaç karakter. Verilmezse 4. */
   length?: 4 | 5 | 6 | undefined;
   value?: string | undefined;
   defaultValue?: string | undefined;
