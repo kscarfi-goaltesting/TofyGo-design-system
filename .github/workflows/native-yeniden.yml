@@ -1,0 +1,41 @@
+# Tek seferlik: 51529286113 numaralı çalışmanın görüntülerini dala koyar. Kullanılınca silinir.
+name: Native görüntüleri yeniden koy
+on:
+  push:
+    branches: [native-kanit]
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+jobs:
+  goruntuler:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/kurulum
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: tur-*
+          path: kanit
+          merge-multiple: true
+          run-id: 51529286113
+          github-token: ${{ github.token }}
+      - run: find kanit/dokunma -type f -size +1M -printf '%s %f\n' | sort -rn | head -30
+      - run: GITHUB_RUN_ID=51529286113 GITHUB_SHA=eb7e80f node apps/mobile/tour/report.ts kanit
+      - env:
+          GIT_AUTHOR_NAME: github-actions[bot]
+          GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+          GIT_COMMITTER_NAME: github-actions[bot]
+          GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+          GIT_INDEX_FILE: ${{ runner.temp }}/goruntuler
+        run: |
+          size=$(du -sm kanit | cut -f1) && echo "$size MB"
+          test "$size" -lt 150
+          git --work-tree=kanit add --all .
+          commit=$(git commit-tree "$(git write-tree)" -m "Native görüntüler, eb7e80f")
+          git push --force origin "$commit:refs/heads/native-goruntuler"
