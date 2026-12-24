@@ -1,0 +1,24 @@
+/* Boyunu dizinin öbür yönünden alır: ortalanmış bir dizide de uçtan uca uzanır. */
+.tg-divider {
+  flex: none;
+  align-self: stretch;
+  inline-size: var(--_inline);
+  block-size: var(--_block);
+  margin: 0;
+  border: 0;
+  border-radius: var(--tg-divider-radius);
+  background-color: var(--tg-divider-fill);
+  --_inline: auto;
+  --_block: var(--tg-divider-thickness);
+}
+
+.tg-divider:where([data-orientation='vertical']) {
+  --_inline: var(--tg-divider-thickness);
+  --_block: auto;
+}
+
+@media (forced-colors: active) {
+  .tg-divider {
+    background-color: CanvasText;
+  }
+}
