@@ -15,6 +15,7 @@ const meta = {
   title: 'Bileşenler/Eylem/Chip',
   component: Chip,
   args: { children: 'Animals', onChange: () => {} },
+  parameters: { center: true },
 } satisfies Meta<typeof Chip>;
 export default meta;
 type Story = StoryObj<typeof meta>;

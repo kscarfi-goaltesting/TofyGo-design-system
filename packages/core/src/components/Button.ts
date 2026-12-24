@@ -12,7 +12,10 @@ export interface ButtonProps extends CommonProps, NamedProps {
   onPress?: (() => void) | undefined;
   /** `primary` ekranda bir tane. `accent` yalnızca Passport ve Night Train yüzeyde. `critical` silme içindir ve yalnızca `adult`. */
   variant?: ButtonVariant | undefined;
-  /** Verilmezse kitle belirler: `child` 56 px, `adult` 48 px. */
+  /**
+   * Yükseklik: 32, 40, 48, 56, 64 px. `xs` yalnızca yetişkin ekranında.
+   * @default child 'lg', adult 'md'
+   */
   size?: ControlSize | undefined;
   /** `@tofygo/icons` içinden bir ikon: `icon={ListenIcon}`. */
   icon?: IconData | undefined;

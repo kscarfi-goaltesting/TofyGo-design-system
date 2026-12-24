@@ -10,6 +10,7 @@ const meta = {
   title: 'Bileşenler/Eylem/Link',
   component: Link,
   args: { children: 'My Passport', href: '#passport', onPress: go },
+  parameters: { center: true },
 } satisfies Meta<typeof Link>;
 export default meta;
 type Story = StoryObj<typeof meta>;

@@ -8,6 +8,7 @@ const meta = {
   title: 'Bileşenler/Yolculuk/InkCounter',
   component: InkCounter,
   args: { value: 24, size: 'lg' },
+  parameters: { center: true },
 } satisfies Meta<typeof InkCounter>;
 export default meta;
 type Story = StoryObj<typeof meta>;

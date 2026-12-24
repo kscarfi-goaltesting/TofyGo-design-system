@@ -45,7 +45,7 @@ export default {
       { keys: 'Tab', does: 'Dokunulan karta gelir. Sırası gelmemiş kart atlanır.' },
       { keys: 'Enter ya da Boşluk', does: 'Oyunu açar. Bağlantıda yalnızca Enter.' },
     ],
-    says: ['Flashcards Turn a card., button', 'Flashcards (Done), button', 'Spell Sprint Opens on Friday.'],
+    says: ['Flashcards Turn a card, button', 'Flashcards (Done), button', 'Spell Sprint Opens on Friday.'],
     notes: ['Kartın tamamı tek hedeftir.', 'Dört rengin üstünde de yazı okunur kalır; kontrast her modda ölçülür.'],
   },
   related: ['WordCard', 'Card', 'ListItem', 'MemoryTile'],

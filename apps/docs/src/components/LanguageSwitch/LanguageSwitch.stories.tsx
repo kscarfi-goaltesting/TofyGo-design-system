@@ -20,7 +20,7 @@ const meta = {
   component: LanguageSwitch,
   args: { languages: two, value: 'en', onChange: () => {} },
   render: ({ value: _value, onChange: _onChange, ...props }) => <Live {...props} />,
-  parameters: { audience: 'adult' },
+  parameters: { center: true, audience: 'adult' },
 } satisfies Meta<typeof LanguageSwitch>;
 export default meta;
 type Story = StoryObj<typeof meta>;

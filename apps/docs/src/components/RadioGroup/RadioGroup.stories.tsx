@@ -18,6 +18,7 @@ const meta = {
   title: 'Bileşenler/Form/RadioGroup',
   component: RadioGroup,
   args: { label: 'How hard?', options: levels, defaultValue: 'easy' },
+  parameters: { center: true },
 } satisfies Meta<typeof RadioGroup>;
 export default meta;
 type Story = StoryObj<typeof meta>;

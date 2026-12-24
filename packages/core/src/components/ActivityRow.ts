@@ -16,6 +16,9 @@ export interface ActivityRowProps extends CommonProps {
   onPress?: (() => void) | undefined;
   /** Verilirse satır bağlantı olur. */
   href?: string | undefined;
-  /** Boy. Aynı ad bütün bileşenlerde aynı basamaktır. */
+  /**
+   * Boy. Aynı ad bütün bileşenlerde aynı basamaktır.
+   * @default 'md'
+   */
   size?: ListItemSize | undefined;
 }

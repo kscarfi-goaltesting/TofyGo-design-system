@@ -8,6 +8,7 @@ const meta = {
   title: 'Bileşenler/Yazı ve düzen/Badge',
   component: Badge,
   args: { children: 'New' },
+  parameters: { center: true },
 } satisfies Meta<typeof Badge>;
 export default meta;
 type Story = StoryObj<typeof meta>;

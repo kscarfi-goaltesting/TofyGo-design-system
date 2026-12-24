@@ -7,6 +7,7 @@ const meta = {
   title: 'Bileşenler/Açılır katman/Toast',
   component: Toast,
   args: { title: 'Saved to your notebook', tone: 'correct', onClose: () => {} },
+  parameters: { center: true },
 } satisfies Meta<typeof Toast>;
 export default meta;
 type Story = StoryObj<typeof meta>;

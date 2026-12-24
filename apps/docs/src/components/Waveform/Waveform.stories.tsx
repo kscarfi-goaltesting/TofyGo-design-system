@@ -7,6 +7,7 @@ const meta = {
   title: 'Bileşenler/Ses ve konuşma/Waveform',
   component: Waveform,
   args: { size: 'lg' },
+  parameters: { center: true },
 } satisfies Meta<typeof Waveform>;
 export default meta;
 type Story = StoryObj<typeof meta>;

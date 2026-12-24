@@ -11,6 +11,7 @@ const meta = {
   component: WordCard,
   args: { text: 'umbrella', word: 'umbrella' },
   decorators: [(Story) => <TofyProvider createAudio={pretendAudio}>{Story()}</TofyProvider>],
+  parameters: { center: true },
 } satisfies Meta<typeof WordCard>;
 export default meta;
 type Story = StoryObj<typeof meta>;

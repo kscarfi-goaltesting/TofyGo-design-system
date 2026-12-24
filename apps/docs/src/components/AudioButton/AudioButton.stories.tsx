@@ -18,6 +18,7 @@ const meta = {
       </TofyProvider>
     ),
   ],
+  parameters: { center: true },
 } satisfies Meta<typeof AudioButton>;
 export default meta;
 type Story = StoryObj<typeof meta>;

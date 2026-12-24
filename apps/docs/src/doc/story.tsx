@@ -15,6 +15,8 @@ export interface LiveStory {
   /** Kendi çizimi varsa prop değiştirmek onu değiştirmez. */
   fixed: boolean;
   bleed: boolean;
+  /** Küçük bileşen: sahnenin ortasında durur. Kabını dolduran bileşende verilmez. */
+  center: boolean;
   audience: 'child' | 'adult' | undefined;
   View: ComponentType<Args>;
 }
@@ -26,6 +28,7 @@ export const phoneStory = (component: string, key: string): LiveStory => ({
   args: {},
   fixed: true,
   bleed: true,
+  center: false,
   audience: undefined,
   View: () => null,
 });
@@ -51,6 +54,8 @@ export function readStories(csf: unknown, order: string[]): LiveStory[] {
       args: { ...meta.args, ...story.args },
       fixed: Boolean(story.render),
       bleed: Boolean(parameters.bleed),
+      // Kendi çizimi olan hikâye yerleşimini kendi kurar.
+      center: Boolean(parameters.center) && !story.render,
       audience: parameters.audience as LiveStory['audience'],
       View: composeStory(story as never, meta as never) as unknown as ComponentType<Args>,
     };
@@ -65,16 +70,18 @@ export interface LiveProps {
   audience?: DocGlobals['audience'] | undefined;
   /** Kenardan kenara duran örnek: iç boşluk yok. */
   bleed?: boolean | undefined;
+  /** Örnek kendi genişliğinde, ortada durur. */
+  center?: boolean | undefined;
   /** Zemini çevresinden alır. */
   bare?: boolean | undefined;
 }
 
 /** Canlı örneğin kapsamı: araç çubuğundaki ayarlar, istenirse başka tema. */
-export function Live({ theme, audience, bleed, bare, children }: LiveProps) {
+export function Live({ theme, audience, bleed, center, bare, children }: LiveProps) {
   const globals = useDocGlobals();
   return (
     <TofyProvider theme={theme ?? globals.theme} audience={audience ?? globals.audience} contrast={globals.contrast} motion={globals.motion} locale={globals.locale}>
-      <div className="doc-live" data-bleed={bleed || undefined} data-bare={bare || undefined} lang={globals.locale}>
+      <div className="doc-live" data-bleed={bleed || undefined} data-center={center || undefined} data-bare={bare || undefined} lang={globals.locale}>
         {children}
       </div>
     </TofyProvider>
@@ -83,7 +90,7 @@ export function Live({ theme, audience, bleed, bare, children }: LiveProps) {
 
 export function LiveView({ story, args, theme, audience }: { story: LiveStory; args?: Args | undefined; theme?: DocGlobals['theme'] | undefined; audience?: DocGlobals['audience'] | undefined }) {
   return (
-    <Live theme={theme} audience={story.audience ?? audience} bleed={story.bleed}>
+    <Live theme={theme} audience={story.audience ?? audience} bleed={story.bleed} center={story.center}>
       <story.View {...args} />
     </Live>
   );

@@ -51,13 +51,8 @@ export function Contents() {
   useEffect(() => {
     const sections = [...(box.current?.closest('.doc-page')?.querySelectorAll<HTMLElement>('.doc-section') ?? [])];
     setItems(sections.map((section) => ({ id: section.id, title: section.querySelector('.doc-h2')?.textContent ?? '' })));
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const seen = entries.find((entry) => entry.isIntersecting);
-        if (seen) setCurrent(seen.target.id);
-      },
-      { rootMargin: '-10% 0px -75% 0px' },
-    );
+    // Okunan bölüm, başı ekranın üst çeyreğine girmiş son bölümdür; sayfa başında ilk bölüm.
+    const observer = new IntersectionObserver(() => setCurrent((sections.findLast((section) => section.getBoundingClientRect().top < window.innerHeight / 4) ?? sections[0])?.id ?? ''), { rootMargin: '0px 0px -75% 0px' });
     for (const section of sections) observer.observe(section);
     return () => observer.disconnect();
   }, []);

@@ -45,7 +45,7 @@ export default {
   },
   accessibility: {
     keyboard: [],
-    says: ['London. Reading and listening done, speaking and writing next., image'],
+    says: ['London. Reading and listening done, speaking and writing next, image'],
     notes: ['Pati tek bir çizim olarak okunur, parmaklar tek tek gezilmez.', 'Dolan parmak kendiliğinden duyurulmaz: biten görevin ekranı bunu zaten söyler.'],
   },
   related: ['Stamp', 'LessonProgress', 'LoadingPaws', 'CityWindow'],

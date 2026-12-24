@@ -7,7 +7,7 @@ const meta = {
   title: 'Bileşenler/Form/DatePicker',
   component: DatePicker,
   args: { label: 'Report day', defaultValue: '2026-12-17' },
-  parameters: { audience: 'adult' },
+  parameters: { center: true, audience: 'adult' },
 } satisfies Meta<typeof DatePicker>;
 export default meta;
 type Story = StoryObj<typeof meta>;

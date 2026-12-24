@@ -1,6 +1,6 @@
 import { kebab } from '../kebab.ts';
 import { use } from 'react';
-import type { ComponentApi } from '../../../../scripts/lib/api.ts';
+import type { ComponentApi, PropApi } from '../../../../scripts/lib/api.ts';
 import type { ComponentDoc, RuleExamples, ScreenDoc } from '../doc.ts';
 import matrix from '../../../../docs/bilesen-matrisi.json';
 
@@ -23,6 +23,11 @@ export interface TokenMeta {
 export interface ExampleCode {
   web: { text: string; html: string };
   native: { text: string; html: string };
+}
+
+/** Verilmeyen prop'un değeri. Kitleye göre değişiyorsa o kitleninki: `child 'lg', adult 'md'`. */
+export function defaultOf(prop: PropApi, audience: 'child' | 'adult'): string | undefined {
+  return prop.default?.match(new RegExp(`\\b${audience} ('[^']*')`))?.[1] ?? prop.default;
 }
 
 const pathOf = (path: string) => path.split('/').at(-2)!;

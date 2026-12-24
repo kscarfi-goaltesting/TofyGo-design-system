@@ -230,6 +230,14 @@
   padding: 0;
 }
 
+.doc-live[data-center] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  justify-items: center;
+  min-block-size: var(--doc-w-md);
+}
+
 .doc-live[data-bare] {
   background: none;
 }
@@ -252,6 +260,18 @@
   padding: var(--tg-space-sm) var(--tg-space-md);
 }
 
+/* Telefonda sahne zaten dardır: genişlik seçimi ve tutamak yalnızca yer varken durur. */
+.doc-stage__widths,
+.doc-resize__handle {
+  display: none;
+}
+
+@container doc (min-width: tg(breakpoint.md)) {
+  .doc-stage__widths {
+    display: block;
+  }
+}
+
 .doc-stage__views {
   display: grid;
 }
@@ -267,9 +287,18 @@
 }
 
 .doc-resize {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) var(--tg-space-md);
   max-inline-size: 100%;
+}
+
+@container doc (min-width: tg(breakpoint.md)) {
+  .doc-resize {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--tg-space-md);
+  }
+
+  .doc-resize__handle {
+    display: grid;
+  }
 }
 
 .doc-resize__content {
@@ -277,7 +306,7 @@
 }
 
 .doc-resize__handle {
-  display: grid;
+  grid-template-columns: 100%;
   place-items: center;
   background-color: var(--tg-surface-sunken);
   cursor: ew-resize;
@@ -302,7 +331,7 @@
   position: relative;
   grid-area: 1 / 1;
   inset-inline-end: var(--tg-space-lg);
-  align-self: end;
+  place-self: end;
   margin-block-end: var(--tg-space-xs);
   padding: 0 var(--tg-space-xs);
   border-radius: var(--tg-radius-inner);

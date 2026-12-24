@@ -78,7 +78,11 @@ export function Stage({ story, args, native = true, web = true, resizable, audie
             ]}
           />
         )}
-        {resizable && platform === 'web' && <SegmentedControl label="Kap genişliği" hideLabel size="sm" value={width === null ? 'full' : String(width)} onChange={(value) => setWidth(value === 'full' ? null : Number(value))} options={widths} />}
+        {resizable && platform === 'web' && (
+          <div className="doc-stage__widths">
+            <SegmentedControl label="Kap genişliği" hideLabel size="sm" value={width === null ? 'full' : String(width)} onChange={(value) => setWidth(value === 'full' ? null : Number(value))} options={widths} />
+          </div>
+        )}
         <SegmentedControl
           label="Tema"
           hideLabel

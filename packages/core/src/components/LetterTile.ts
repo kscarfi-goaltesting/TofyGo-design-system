@@ -15,6 +15,9 @@ export interface LetterTileProps extends CommonProps {
   onPress?: (() => void) | undefined;
   /** Harfin yeri: "Letter 2 of 5". */
   position?: string | undefined;
-  /** Boy. Aynı ad bütün bileşenlerde aynı basamaktır. */
+  /**
+   * Boy. Aynı ad bütün bileşenlerde aynı basamaktır.
+   * @default 'lg'
+   */
   size?: LetterTileSize | undefined;
 }

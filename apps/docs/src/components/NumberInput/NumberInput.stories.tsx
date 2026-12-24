@@ -7,6 +7,7 @@ const meta = {
   title: 'Bileşenler/Form/NumberInput',
   component: NumberInput,
   args: { label: 'Daily time', defaultValue: 20, min: 5, max: 60, step: 5, unit: 'minutes' },
+  parameters: { center: true },
 } satisfies Meta<typeof NumberInput>;
 export default meta;
 type Story = StoryObj<typeof meta>;

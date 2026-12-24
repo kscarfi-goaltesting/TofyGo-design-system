@@ -9,6 +9,7 @@ const meta = {
   title: 'Bileşenler/Ses ve konuşma/SpeakButton',
   component: SpeakButton,
   args: { text: 'I like cats.', phase: 'idle', onStart: nothing, onStop: nothing, onSkip: nothing },
+  parameters: { center: true },
 } satisfies Meta<typeof SpeakButton>;
 export default meta;
 type Story = StoryObj<typeof meta>;

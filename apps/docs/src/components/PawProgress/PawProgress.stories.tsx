@@ -8,6 +8,7 @@ const meta = {
   title: 'Bileşenler/Yolculuk/PawProgress',
   component: PawProgress,
   args: { skills: { reading: true, listening: true }, size: 'lg', city: 'London' },
+  parameters: { center: true },
 } satisfies Meta<typeof PawProgress>;
 export default meta;
 type Story = StoryObj<typeof meta>;

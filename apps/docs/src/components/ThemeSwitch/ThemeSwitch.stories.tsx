@@ -14,7 +14,7 @@ const meta = {
   component: ThemeSwitch,
   args: { value: 'auto', onChange: () => {} },
   render: ({ value: _value, onChange: _onChange, ...props }) => <Live {...props} />,
-  parameters: { audience: 'adult' },
+  parameters: { center: true, audience: 'adult' },
 } satisfies Meta<typeof ThemeSwitch>;
 export default meta;
 type Story = StoryObj<typeof meta>;

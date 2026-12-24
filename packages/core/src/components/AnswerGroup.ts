@@ -16,6 +16,9 @@ export interface AnswerGroupProps extends CommonProps, AnswerFlowConfig {
   onResult?: ((attempts: number, correct: boolean) => void) | undefined;
   /** Görselli şıkta yan yana durur, dar kapta ikişer iner. */
   layout?: 'list' | 'grid' | undefined;
-  /** Boy. Aynı ad bütün bileşenlerde aynı basamaktır. */
+  /**
+   * Boy. Aynı ad bütün bileşenlerde aynı basamaktır.
+   * @default 'lg'
+   */
   size?: AnswerOptionSize | undefined;
 }

@@ -1,8 +1,10 @@
-import type { ComponentApi, PropApi, TokenMeta, TypeApi } from './data.ts';
+import { defaultOf, type ComponentApi, type PropApi, type TokenMeta, type TypeApi } from './data.ts';
+import { useDocGlobals } from './scope.tsx';
 
 const onlyIn = { web: 'Yalnızca web', native: 'Yalnızca native' };
 
 function PropRow({ prop }: { prop: PropApi }) {
+  const fallback = defaultOf(prop, useDocGlobals().audience);
   return (
     <tr>
       <th scope="row">
@@ -13,7 +15,7 @@ function PropRow({ prop }: { prop: PropApi }) {
       </th>
       <td>
         {prop.text && <p>{plainCode(prop.text)}</p>}
-        <span className="doc-types">{(prop.values ?? [prop.type]).map((value) => <code key={value} className="doc-code" data-default={value === prop.default || undefined}>{value}</code>)}</span>
+        <span className="doc-types">{(prop.values ?? [prop.type]).map((value) => <code key={value} className="doc-code" data-default={value === fallback || undefined}>{value}</code>)}</span>
         {prop.default && <span className="doc-default">Verilmezse {plainCode(`\`${prop.default}\``)}</span>}
       </td>
     </tr>

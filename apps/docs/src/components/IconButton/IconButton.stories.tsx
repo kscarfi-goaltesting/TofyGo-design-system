@@ -9,6 +9,7 @@ const meta = {
   title: 'Bileşenler/Eylem/IconButton',
   component: IconButton,
   args: { icon: CloseIcon, label: 'Close' },
+  parameters: { center: true },
 } satisfies Meta<typeof IconButton>;
 export default meta;
 type Story = StoryObj<typeof meta>;

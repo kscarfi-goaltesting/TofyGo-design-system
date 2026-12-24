@@ -15,6 +15,8 @@ interface Spot {
 
 const gap = 44;
 const reach = 40;
+/** Numara, en dıştaki parçadan bundan fazla uzaklaşmaz. */
+const farthest = 96;
 /** Küçük bileşen büyütülür ki parçaları seçilsin. */
 const wanted = 420;
 const largest = 2;
@@ -40,14 +42,25 @@ function placeBeside(boxes: (DOMRect | null)[], stage: DOMRect, phone: DOMRect):
   return spots;
 }
 
-/** Numaraları üst ve alt sıraya dağıtır, üst üste bindirmez. */
-function place(boxes: (DOMRect | null)[], stage: DOMRect): (Spot | null)[] {
+/** Bütün parçaları içine alan en küçük öğe: bileşenin kendisi. */
+function around(parts: (Element | null)[]): DOMRect | undefined {
+  const known = parts.filter((part) => part !== null);
+  let whole = known[0];
+  while (whole && !known.every((part) => whole!.contains(part))) whole = whole.parentElement ?? undefined;
+  return whole?.getBoundingClientRect();
+}
+
+/** Numaraları bileşenin üstüne ve altına dağıtır; birbirine ve bileşene bindirmez. */
+function place(boxes: (DOMRect | null)[], stage: DOMRect, whole: DOMRect | undefined): (Spot | null)[] {
   const relative = inStage(boxes, stage);
   const known = relative.map((box, index) => ({ box, index })).filter((entry): entry is { box: NonNullable<(typeof relative)[number]>; index: number } => Boolean(entry.box?.width));
   if (known.length === 0) return boxes.map(() => null);
-  const top = Math.min(...known.map(({ box }) => box.y));
-  const bottom = Math.max(...known.map(({ box }) => box.y + box.height));
-  const middle = (top + bottom) / 2;
+  const first = Math.min(...known.map(({ box }) => box.y));
+  const last = Math.max(...known.map(({ box }) => box.y + box.height));
+  const middle = (first + last) / 2;
+  // Bileşen parçalarından çok uzunsa (kayan bir liste) numara parçanın yanında kalır.
+  const top = whole ? Math.max(whole.y - stage.y, first - farthest) : first;
+  const bottom = whole ? Math.min(whole.bottom - stage.y, last + farthest) : last;
   const rows: Record<'above' | 'below', typeof known> = { above: [], below: [] };
   // Parça hangi yarıdaysa o tarafa; ortadakiler sırayla iki yana.
   for (const entry of [...known].sort((a, b) => a.box.x - b.box.x)) {
@@ -57,7 +70,7 @@ function place(boxes: (DOMRect | null)[], stage: DOMRect): (Spot | null)[] {
   }
   const spots: (Spot | null)[] = boxes.map(() => null);
   for (const [side, row] of Object.entries(rows) as ['above' | 'below', typeof known][]) {
-    const xs = row.map(({ box }) => box.x + Math.min(box.width / 2, 120));
+    const xs = row.map(({ box }) => box.x + Math.min(box.width / 2, 160));
     for (let i = 1; i < xs.length; i++) xs[i] = Math.max(xs[i]!, xs[i - 1]! + gap);
     const over = (xs.at(-1) ?? 0) - (stage.width - gap / 2);
     if (over > 0) for (let i = xs.length - 1, limit = stage.width - gap / 2; i >= 0; i--, limit -= gap) xs[i] = Math.min(xs[i]!, limit);
@@ -97,7 +110,8 @@ export function Anatomy({ doc, story, audience, phone }: { doc: ComponentDoc['an
       live.style.zoom = String(scale);
     }
     const find = (selector: string) => box.querySelector(selector) ?? document.querySelector(`body > :not(#storybook-root):not(#storybook-docs) ${selector}`);
-    setSpots(place(doc.parts.map(({ selector }) => find(selector)?.getBoundingClientRect() ?? null), box.getBoundingClientRect()));
+    const parts = doc.parts.map(({ selector }) => find(selector));
+    setSpots(place(parts.map((part) => part?.getBoundingClientRect() ?? null), box.getBoundingClientRect(), around(parts)));
   };
   useEffect(() => {
     measure();

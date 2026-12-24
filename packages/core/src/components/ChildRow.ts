@@ -18,6 +18,9 @@ export interface ChildRowProps extends CommonProps {
   selected?: boolean | undefined;
   /** Şimdilik kullanılamaz. Nedeni yakınında yazılır. */
   disabled?: boolean | undefined;
-  /** Boy. Aynı ad bütün bileşenlerde aynı basamaktır. */
+  /**
+   * Boy. Aynı ad bütün bileşenlerde aynı basamaktır.
+   * @default 'md'
+   */
   size?: ListItemSize | undefined;
 }

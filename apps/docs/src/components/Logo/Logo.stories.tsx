@@ -6,6 +6,7 @@ const meta = {
   id: 'logo',
   title: 'Bileşenler/Yazı ve düzen/Logo',
   component: Logo,
+  parameters: { center: true },
 } satisfies Meta<typeof Logo>;
 export default meta;
 type Story = StoryObj<typeof meta>;

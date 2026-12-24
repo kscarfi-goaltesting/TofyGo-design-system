@@ -140,7 +140,7 @@ function Component({ name, data, stories }: { name: string; data: ComponentData;
         <Anatomy doc={doc.anatomy} story={find(doc.anatomy.story)} audience={audience} phone={!web} />
       </Section>
 
-      <Section id="cesitler" title="Çeşit, boy ve durumlar" lead="Hepsi canlıdır: üzerine gelin, basın, klavyeyle gezin.">
+      <Section id="cesitler" title="Çeşit, boy ve durumlar" lead={doc.accessibility.keyboard.length ? 'Hepsi canlıdır: üzerine gelin, basın, klavyeyle gezin.' : 'Hepsi canlıdır: temayı, dili ve yazı boyunu değiştirin.'}>
         <Stage {...platforms} story={find('Overview')} audience={audience} resizable label={`${name} çeşitleri`} />
       </Section>
 

@@ -35,6 +35,9 @@ export interface ListItemProps extends CommonProps, NamedProps {
   selected?: boolean | undefined;
   /** Şimdilik kullanılamaz. Nedeni yakınında yazılır. */
   disabled?: boolean | undefined;
-  /** Yükseklik kontrollerle aynıdır: 40, 48, 56 px. Açıklama varsa uzar. */
+  /**
+   * Yükseklik kontrollerle aynıdır: 40, 48, 56 px. Açıklama varsa uzar.
+   * @default child 'lg', adult 'md'
+   */
   size?: ListItemSize | undefined;
 }

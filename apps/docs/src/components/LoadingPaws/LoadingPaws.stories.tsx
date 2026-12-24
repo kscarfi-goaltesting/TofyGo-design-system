@@ -6,7 +6,7 @@ const meta = {
   title: 'Bileşenler/Durum/LoadingPaws',
   component: LoadingPaws,
   args: {},
-  parameters: { bleed: true },
+  parameters: { center: true, bleed: true },
 } satisfies Meta<typeof LoadingPaws>;
 export default meta;
 type Story = StoryObj<typeof meta>;

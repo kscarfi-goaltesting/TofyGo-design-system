@@ -7,6 +7,7 @@ const meta = {
   title: 'Bileşenler/Tofy/TofyStage',
   component: TofyStage,
   args: { motion: 'hello', size: 'lg' },
+  parameters: { center: true },
 } satisfies Meta<typeof TofyStage>;
 export default meta;
 type Story = StoryObj<typeof meta>;

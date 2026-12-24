@@ -13,6 +13,9 @@ export interface NavigationBarProps extends CommonProps {
   value: string;
   /** Sayfa seçilince kimliğiyle çalışır. */
   onChange?: ((id: string) => void) | undefined;
-  /** Boy. Aynı ad bütün bileşenlerde aynı basamaktır. */
+  /**
+   * Boy. Aynı ad bütün bileşenlerde aynı basamaktır.
+   * @default child 'lg', adult 'md'
+   */
   size?: NavigationBarSize | undefined;
 }

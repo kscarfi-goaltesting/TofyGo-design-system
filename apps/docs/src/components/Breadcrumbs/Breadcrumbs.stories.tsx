@@ -22,6 +22,7 @@ const meta = {
   title: 'Bileşenler/Gezinme/Breadcrumbs',
   component: Breadcrumbs,
   args: { items, onPress: go },
+  parameters: { center: true },
 } satisfies Meta<typeof Breadcrumbs>;
 export default meta;
 type Story = StoryObj<typeof meta>;

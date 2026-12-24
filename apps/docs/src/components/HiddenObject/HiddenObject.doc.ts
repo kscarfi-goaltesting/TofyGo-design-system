@@ -50,7 +50,7 @@ export default {
       { keys: 'Tab', does: 'Listede sıradaki nesneye geçer. Sahneye girmez.' },
       { keys: 'Enter ya da Boşluk', does: 'Nesneyi seçer, yerini gösterir ve bulur.' },
     ],
-    says: ['A ferry by the sea. A tea stand., image', 'Find the teapot.', 'teapot, button, current', 'Look here for the teapot., button', 'You found the teapot.'],
+    says: ['A ferry by the sea. A tea stand, image', 'Find the teapot.', 'teapot, button, current', 'Look here for the teapot, button', 'You found the teapot.'],
     notes: ['Sahne fare ve parmak içindir; aynı işin tamamı listeden yapılır.', 'Halka koyu ve renkli iki çizgidir, her zeminde görünür.', 'Tofy süstür, ekran okuyucu onu atlar.'],
   },
   related: ['TofyStage', 'MatchPair', 'GameCard', 'Image'],

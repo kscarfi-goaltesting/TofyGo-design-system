@@ -8,6 +8,7 @@ const meta = {
   title: 'Bileşenler/Eylem/Button',
   component: Button,
   args: { children: 'Continue' },
+  parameters: { center: true },
 } satisfies Meta<typeof Button>;
 export default meta;
 type Story = StoryObj<typeof meta>;

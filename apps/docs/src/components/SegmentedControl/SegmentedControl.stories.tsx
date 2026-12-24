@@ -20,6 +20,7 @@ const meta = {
   title: 'Bileşenler/Form/SegmentedControl',
   component: SegmentedControl,
   args: { label: 'Level', options: levels },
+  parameters: { center: true },
 } satisfies Meta<typeof SegmentedControl>;
 export default meta;
 type Story = StoryObj<typeof meta>;

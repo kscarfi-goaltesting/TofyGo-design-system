@@ -8,6 +8,7 @@ const meta = {
   title: 'Bileşenler/Oyun/MemoryTile',
   component: MemoryTile,
   args: { text: 'umbrella', word: 'umbrella', position: 'Card 3 of 8', status: 'hidden', onPress: () => {} },
+  parameters: { center: true },
 } satisfies Meta<typeof MemoryTile>;
 export default meta;
 type Story = StoryObj<typeof meta>;

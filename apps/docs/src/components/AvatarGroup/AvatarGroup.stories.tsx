@@ -19,6 +19,7 @@ const meta = {
   title: 'Bileşenler/Yazı ve düzen/AvatarGroup',
   component: AvatarGroup,
   args: { label: 'Class 4A', avatars: people, max: 5 },
+  parameters: { center: true },
 } satisfies Meta<typeof AvatarGroup>;
 export default meta;
 type Story = StoryObj<typeof meta>;

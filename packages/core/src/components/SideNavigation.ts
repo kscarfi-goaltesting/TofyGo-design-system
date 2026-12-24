@@ -22,6 +22,9 @@ export interface SideNavigationProps extends CommonProps {
   header?: ReactNode | undefined;
   /** En alttaki parça: hesap, çıkış. */
   footer?: ReactNode | undefined;
-  /** Boy. Aynı ad bütün bileşenlerde aynı basamaktır. */
+  /**
+   * Boy. Aynı ad bütün bileşenlerde aynı basamaktır.
+   * @default child 'lg', adult 'md'
+   */
   size?: NavigationBarSize | undefined;
 }

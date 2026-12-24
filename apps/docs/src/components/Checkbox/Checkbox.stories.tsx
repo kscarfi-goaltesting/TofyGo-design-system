@@ -7,6 +7,7 @@ const meta = {
   title: 'Bileşenler/Form/Checkbox',
   component: Checkbox,
   args: { label: 'Show the words too' },
+  parameters: { center: true },
 } satisfies Meta<typeof Checkbox>;
 export default meta;
 type Story = StoryObj<typeof meta>;

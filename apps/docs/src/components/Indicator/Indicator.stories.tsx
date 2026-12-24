@@ -8,6 +8,7 @@ const meta = {
   title: 'Bileşenler/Yazı ve düzen/Indicator',
   component: Indicator,
   args: { label: 'New stamp', children: <IconButton icon={PassportIcon} label="Passport" variant="secondary" /> },
+  parameters: { center: true },
 } satisfies Meta<typeof Indicator>;
 export default meta;
 type Story = StoryObj<typeof meta>;

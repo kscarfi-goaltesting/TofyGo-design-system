@@ -7,6 +7,7 @@ const meta = {
   title: 'Bileşenler/Veri ve içerik/Spinner',
   component: Spinner,
   args: { delayed: false },
+  parameters: { center: true },
 } satisfies Meta<typeof Spinner>;
 export default meta;
 type Story = StoryObj<typeof meta>;
