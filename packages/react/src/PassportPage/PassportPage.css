@@ -89,6 +89,7 @@
 
 .tg-passport-page__label {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   /* Büyük yazıda ad ve tarih damgadan biraz geniş olabilir: kelime bölünmez, “24 May” iki satıra düşmez. */
   inline-size: max-content;
   max-inline-size: 130%;
