@@ -1,4 +1,4 @@
-import { useAnswerFlow } from '@tofygo/core';
+import { answerOptionSizes, useAnswerFlow } from '@tofygo/core';
 import { AnswerGroup, FeedbackBar, Stack, Text } from '@tofygo/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
@@ -46,7 +46,9 @@ export const WithFeedback: Story = {
 export const Overview: Story = {
   render: () => (
     <Stack gap="lg">
-      <AnswerGroup label="Which one is a cat?" options={plain} answer="cat" />
+      {answerOptionSizes.map((size) => (
+        <AnswerGroup key={size} label="Which one is a cat?" options={plain} answer="cat" size={size} />
+      ))}
       <AnswerGroup label="Which one can you ride?" options={words} answer="bicycle" layout="grid" />
     </Stack>
   ),

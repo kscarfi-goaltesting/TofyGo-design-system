@@ -3,12 +3,13 @@ import { AnswerGroupTexts, useAnswerFlow, useMessages, type AnswerGroupProps as 
 import { AnswerOption } from '../AnswerOption/AnswerOption.tsx';
 import { cx } from '../internal/cx.ts';
 import { useInterrupt } from '../internal/interrupt.ts';
+import { KeyboardHint } from '../internal/keyboard-hint.tsx';
 import { useRoving } from '../internal/roving.ts';
 import type { WebProps } from '../internal/web-props.ts';
 
 export interface AnswerGroupProps extends CoreAnswerGroupProps, WebProps<HTMLDivElement> {}
 
-export function AnswerGroup({ label, options, flow: shared, onChoose, onResult, answer, hasHint, hintAfter, revealAfter, layout = 'list', size, testID, className, id, ref }: AnswerGroupProps) {
+export function AnswerGroup({ label, lang = 'en', options, flow: shared, onChoose, onResult, answer, hasHint, hintAfter, revealAfter, layout = 'list', size, testID, className, id, ref }: AnswerGroupProps) {
   const messages = useMessages(AnswerGroupTexts);
   const keyboardId = useId();
   const own = useAnswerFlow({ answer, hasHint, hintAfter, revealAfter, onChoose, onResult });
@@ -25,6 +26,7 @@ export function AnswerGroup({ label, options, flow: shared, onChoose, onResult, 
       id={id}
       className={cx('tg-answer-group', className)}
       role="radiogroup"
+      lang={lang}
       aria-label={label}
       aria-describedby={keyboardId}
       data-layout={layout}
@@ -32,12 +34,12 @@ export function AnswerGroup({ label, options, flow: shared, onChoose, onResult, 
       data-testid={testID}
       onKeyDown={roving.onKeyDown}
     >
-      <span id={keyboardId} className="tg-hidden">
-        {messages.keyboard}
-      </span>
       {options.map((option, index) => (
         <AnswerOption key={option.value} {...option} {...roving.item(index)} size={size} layout={layout} status={states[index]?.status} onChoose={states[index]?.isOpen ? flow.choose : undefined} />
       ))}
+      <KeyboardHint id={keyboardId} quiet={!anyOpen || flow.feedback !== null}>
+        {messages.keyboard}
+      </KeyboardHint>
     </div>
   );
 }
