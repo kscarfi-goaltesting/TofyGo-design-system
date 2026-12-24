@@ -28,10 +28,12 @@ export default {
   behavior: [
     { topic: 'Ekleme', text: 'Enter, virgül, noktalı virgül ve yeni satır etiketi bitirir. Alandan çıkınca yarım kalan yazı da eklenir.' },
     { topic: 'Yapıştırma', text: 'Virgülle ya da satırla ayrılmış liste tek seferde ayrı etiketler olur.' },
-    { topic: 'Aynı etiket', text: 'Büyük küçük harf ve Türkçe harf farkı sayılmaz. Eklenmez, nedeni alanın altında yazar.' },
+    { topic: 'Hata hâli', text: 'Aynı etiket eklenmez, nedeni alanın altında yazar. Büyük küçük harf ve Türkçe harf farkı sayılmaz.' },
     { topic: 'Sınır', text: '`max` dolunca yazılan silinmez. Kişi bir etiketi kaldırıp yazdığını ekleyebilir.' },
     { topic: 'Öneri', text: 'Web’de alanın altında bir listedir. Native’de sayfanın içinde en çok dört satırdır; klavye kapanmaz.' },
-    { topic: 'Çok etiket', text: 'Kutu alta doğru uzar, etiket kesilmez.' },
+    { topic: 'Dar kap', text: 'Sığmayan etiket alt satıra iner. Kutu alta doğru uzar, etiket kesilmez. Yazılacak yer ancak alana gelince açılır, altta boş satır durmaz.' },
+    { topic: 'Uzun metin', text: 'Kabından uzun etiket kendi içinde alt satıra iner.' },
+    { topic: 'Boş hâl', text: 'Etiket yokken `placeholder` ve altında “Press Enter after each one.” görünür.' },
   ],
   motion: {
     story: 'Suggestions',

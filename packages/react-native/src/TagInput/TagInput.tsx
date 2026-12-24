@@ -65,13 +65,17 @@ export function TagInput({ value, defaultValue, onChange, suggestions, max, plac
   const line = t.lineWidth.control;
   // Etiketin kutunun kenarına uzaklığı dört yanda aynıdır.
   const inset = (t.field.height[size] - height) / 2 - line;
+  // Alt alta gelen kaldırma butonlarının 48 px'lik dokunma alanları arasında da boşluk kalır.
+  const between = fixed || tags.length === 0 ? token.gap : t.size.touch - height + t.offset.touch;
+  // Kimse yazmıyorken boş giriş son satırda kalan yerle yetinir, kendine yeni satır açmaz: etiketlerin altında boş satır kalmaz.
+  const resting = tags.length > 0 && !input.focused && text === '';
   const type = t.chip.type[size === 'md' ? 'sm' : 'md'];
   const { fontFamily, fontSize } = t.field.type[size];
   const found = fixed || text.trim() === '' ? [] : searchItems((suggestions ?? []).filter((tag) => !tags.includes(tag)), text, (tag) => tag).slice(0, suggested);
   return (
     <FieldShell {...shell} style={style}>
       <FieldBox size={size} status={shell.status} disabled={disabled} readOnly={readOnly} multiline focused={input.focused} onPress={input.focus}>
-        <View style={[styles.row, { gap: token.gap, paddingVertical: inset, marginStart: tags.length > 0 ? inset + line - t.field.padding[size] : 0 }]}>
+        <View style={[styles.row, { columnGap: token.gap, rowGap: between, paddingVertical: inset, marginStart: tags.length > 0 ? inset + line - t.field.padding[size] : 0 }]}>
           {tags.map((tag) => (
             <View
               key={tag}
@@ -126,7 +130,7 @@ export function TagInput({ value, defaultValue, onChange, suggestions, max, plac
               autoCorrect={false}
               autoComplete="off"
               placeholder={tags.length === 0 ? placeholder : undefined}
-              style={[bareInput, styles.input, { minWidth: token.inputWidth, minHeight: height, fontFamily, fontSize, color: input.color }]}
+              style={[bareInput, styles.input, resting ? { marginStart: -token.gap } : { minWidth: token.inputWidth }, { minHeight: height, fontFamily, fontSize, color: input.color }]}
             />
           )}
         </View>

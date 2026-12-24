@@ -1,4 +1,4 @@
-import { useEffect, useEffectEvent, useLayoutEffect, useRef, type ClipboardEvent, type KeyboardEvent } from 'react';
+import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState, type ClipboardEvent, type KeyboardEvent } from 'react';
 import { ComboBox as AriaCombobox, Input } from 'react-aria-components/ComboBox';
 import { ListBox } from 'react-aria-components/ListBox';
 import { Button, Tag, TagGroup, TagList } from 'react-aria-components/TagGroup';
@@ -6,6 +6,7 @@ import { searchItems, TagInputTexts, useMessages, useTagInput, type TagInputProp
 import { CloseIcon } from '@tofygo/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { useEffects } from '../TofyProvider/context.ts';
+import { useAfterPress } from '../internal/after-press.ts';
 import { useDisabled } from '../internal/disabled.ts';
 import { FieldBox, FieldShell, useField } from '../internal/field.tsx';
 import { optionRows } from '../internal/option-list.tsx';
@@ -43,6 +44,9 @@ export function TagInput({ value, defaultValue, onChange, suggestions, max, plac
     removed.current = tags.indexOf(tag);
     remove(tag);
   };
+  // Odaklanınca yazılacak yer açılır. Çıkarken hemen kapanmaz: alttaki buton, basan parmağın altından kaymasın.
+  const [writing, setWriting] = useState(false);
+  const afterPress = useAfterPress();
   const put = (tag?: string) => {
     if ((tag ?? text).trim() !== '') add(tag);
   };
@@ -84,9 +88,14 @@ export function TagInput({ value, defaultValue, onChange, suggestions, max, plac
       put(text + pasted);
     },
     // Alandan çıkarken yarım kalan yazı da etiket olur: form gönderilince kaybolmasın.
-    onBlur: () => put(),
+    onFocus: () => setWriting(true),
+    onBlur: () => {
+      put();
+      afterPress(() => setWriting(document.activeElement === input.current));
+    },
   };
-  const row = { className: 'tg-tag-input', 'data-size': size, 'data-filled': tags.length > 0 || undefined };
+  const filled = tags.length > 0;
+  const row = { className: 'tg-tag-input', 'data-size': size, 'data-filled': filled || undefined, 'data-removable': (filled && !disabled && !readOnly) || undefined, 'data-resting': (filled && !writing && text === '') || undefined };
   const values = name && !disabled && tags.map((tag) => <input key={tag} type="hidden" name={name} form={form} value={tag} />);
 
   if (readOnly)

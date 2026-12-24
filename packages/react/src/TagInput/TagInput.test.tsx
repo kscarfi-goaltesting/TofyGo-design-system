@@ -1,6 +1,6 @@
 import { page, userEvent } from 'vitest/browser';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { expectNoAxeProblems, render, touchSize } from '../../test/render.tsx';
+import { expectNoAxeProblems, render, touchGap, touchSize } from '../../test/render.tsx';
 import { TagInput, type TagInputProps } from './TagInput.tsx';
 
 const tagInput = (props: Partial<TagInputProps> = {}) => <TagInput label="Subjects" placeholder="Type a subject" {...props} />;
@@ -188,5 +188,30 @@ describe('TagInput', () => {
     );
     await expect.element(field()).toHaveAccessibleDescription('Up to three. Press Enter after each one.');
     await expectNoAxeProblems(document.body);
+  });
+
+  it('dolu satırın altında boş satır açılmaz; yazmaya gelince yer açılır', async () => {
+    const { container, getByRole } = await render(
+      <div style={{ inlineSize: 260 }}>
+        <TagInput label="Subjects" defaultValue={['Animals', 'Weather']} />
+      </div>,
+    );
+    const box = container.querySelector('.tg-field__box')!;
+    expect(box.getBoundingClientRect().height).toBe(48);
+    await userEvent.click(box);
+    expect(box.getBoundingClientRect().height).toBeGreaterThan(48);
+    expect(getByRole('textbox').element().getBoundingClientRect().width).toBeGreaterThanOrEqual(80);
+    await userEvent.tab();
+    await vi.waitFor(() => expect(box.getBoundingClientRect().height).toBe(48));
+  });
+
+  it('kaldırma alanları arasında yan yana da alt alta da 8 px kalır', async () => {
+    const { container } = await render(
+      <div style={{ inlineSize: 260 }}>
+        <TagInput label="a" defaultValue={['Animals', 'Weather', 'Science', 'Music', 'Art']} />
+        <TagInput label="b" size="lg" defaultValue={['Animals', 'Weather', 'Science', 'Music', 'Art']} />
+      </div>,
+    );
+    for (const box of container.querySelectorAll('.tg-field__box')) expect(touchGap([...box.querySelectorAll('button')])).toBeGreaterThanOrEqual(8);
   });
 });

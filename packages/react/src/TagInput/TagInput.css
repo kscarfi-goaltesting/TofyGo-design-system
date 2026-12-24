@@ -3,7 +3,7 @@
   display: flex;
   flex: 1 1 auto;
   flex-wrap: wrap;
-  gap: var(--tg-tag-input-gap);
+  gap: var(--_between) var(--tg-tag-input-gap);
   align-items: center;
   min-inline-size: 0;
   margin: 0;
@@ -12,6 +12,7 @@
   list-style: none;
   --_tag: var(--tg-tag-input-tag-height-md);
   --_font: var(--tg-chip-type-sm);
+  --_between: var(--tg-tag-input-gap);
   /* Etiketin kutunun kenarına uzaklığı dört yanda aynıdır. */
   --_inset: calc((var(--_height) - var(--_tag)) / 2 - var(--tg-line-width-control));
 }
@@ -23,6 +24,11 @@
 
 .tg-tag-input:where([data-filled]) {
   margin-inline-start: calc(var(--_inset) + var(--tg-line-width-control) - var(--_padding));
+}
+
+/* Alt alta gelen kaldırma butonlarının 48 px'lik dokunma alanları arasında da boşluk kalır. */
+.tg-tag-input:where([data-removable]) {
+  --_between: calc(var(--tg-size-touch) - var(--_tag) + var(--tg-offset-touch));
 }
 
 /* Etiket listesi kendi kutusunu çizmez: içindekiler dizinin parçasıdır. */
@@ -97,6 +103,16 @@
   align-items: center;
   min-inline-size: min(100%, var(--tg-tag-input-input-width));
   min-block-size: var(--_tag);
+}
+
+/*
+ * Kimse yazmıyorken boş giriş son satırda kalan yerle yetinir. Önündeki boşluğu da geri alır: dolu satırda bile
+ * kendine yeni satır açmaz, etiketlerin altında boş bir satır kalmaz.
+ */
+.tg-tag-input:where([data-resting]) .tg-tag-input__entry {
+  flex-basis: 0;
+  min-inline-size: 0;
+  margin-inline-start: calc(-1 * var(--tg-tag-input-gap));
 }
 
 @media (forced-colors: active) {

@@ -1,5 +1,5 @@
 import { fireEvent, userEvent } from '@testing-library/react-native';
-import { AccessibilityInfo } from 'react-native';
+import { AccessibilityInfo, StyleSheet } from 'react-native';
 import { render } from '../../test/render.tsx';
 import { TagInput } from './TagInput.tsx';
 
@@ -79,5 +79,14 @@ describe('TagInput', () => {
     expect(getByText('Art')).toBeTruthy();
     expect(queryByRole('button')).toBeNull();
     expect(getByLabelText('Off')).toBeDisabled();
+  });
+
+  it('kaldırma alanları alt alta 8 px aralıklıdır; yazılacak yer ancak alana gelince açılır', async () => {
+    const { getByTestId } = await render(<TagInput testID="input" label="Subjects" defaultValue={['Animals', 'Weather']} />);
+    const style = () => StyleSheet.flatten(getByTestId('input').props.style);
+    expect(StyleSheet.flatten(getByTestId('input').parent!.props.style)).toMatchObject({ columnGap: 8, rowGap: 24 });
+    expect(style().minWidth).toBe(0);
+    await fireEvent(getByTestId('input'), 'focus');
+    expect(style().minWidth).toBe(80);
   });
 });
