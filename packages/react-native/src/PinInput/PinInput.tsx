@@ -63,7 +63,8 @@ export function PinInput({ length = 4, value, defaultValue, onChange, onComplete
           onChangeText={pin.write}
           caretHidden
           selectionColor="transparent"
-          style={[bareInput, StyleSheet.absoluteFill, styles.clear, { fontSize: token.type.fontSize }]}
+          // `transparent` Android'de "renk verilmedi" demektir, yazı siyah çıkar.
+          style={[bareInput, StyleSheet.absoluteFill, { fontSize: token.type.fontSize, color: `${t.field.text}00` }]}
         />
       </View>
     </FieldShell>
@@ -73,5 +74,4 @@ export function PinInput({ length = 4, value, defaultValue, onChange, onComplete
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', maxWidth: '100%' },
   cell: { flex: 1, minWidth: 0, alignItems: 'center', justifyContent: 'center' },
-  clear: { color: 'transparent' },
 });
