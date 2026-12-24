@@ -1,0 +1,58 @@
+{
+  "$description": "JourneyMap: şehirler arası yol",
+  "journey-map": {
+    "max-width": {
+      "$type": "dimension",
+      "$description": "Aşağı inen yol en çok bu kadar genişler",
+      "$value": {
+        "value": 360,
+        "unit": "px"
+      }
+    },
+    "height": {
+      "$type": "dimension",
+      "$description": "Yana giden yolun yüksekliği",
+      "$value": {
+        "value": 320,
+        "unit": "px"
+      }
+    },
+    "stop": {
+      "$type": "dimension",
+      "$value": {
+        "value": 96,
+        "unit": "px"
+      }
+    },
+    "print": {
+      "$type": "dimension",
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      }
+    },
+    "text-gap": {
+      "$type": "dimension",
+      "$value": "{space.xs}"
+    },
+    "walked": {
+      "$type": "color",
+      "$description": "Yürünen yolun izleri",
+      "$value": "{text.default}"
+    },
+    "here": {
+      "$type": "color",
+      "$description": "Çocuğun bulunduğu yer",
+      "$value": "{text.default}"
+    },
+    "place": {
+      "$type": "color",
+      "$description": "Şehri henüz çizilmemiş durak",
+      "$value": "{tone.passport.paw}"
+    },
+    "pressed": {
+      "$type": "color",
+      "$value": "{tone.passport.paw}"
+    }
+  }
+}
