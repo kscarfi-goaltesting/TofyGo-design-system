@@ -55,7 +55,8 @@ describe('ReportCard', () => {
       const box = (selector: string) => screen.container.querySelector(selector)!.getBoundingClientRect();
       const [button, sentence, next] = [screen.getByRole('button').element().getBoundingClientRect(), box('.tg-report-card__step'), box('.tg-report-card__next')];
       await screen.unmount();
-      expect(button.right, `${width} px`).toBeLessThanOrEqual(next.right - 16);
+      // Firefox konumu kayan noktayla verir: 600 yerine 600,00002.
+      expect(button.right, `${width} px`).toBeLessThanOrEqual(next.right - 16 + 0.5);
       return { height: button.height, place: button.left >= sentence.right ? 'beside' : button.top >= sentence.bottom ? 'below' : 'over' };
     };
     // 48 px tek satırlık butonun boyudur.

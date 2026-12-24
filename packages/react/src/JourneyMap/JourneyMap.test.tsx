@@ -76,8 +76,8 @@ describe('JourneyMap', () => {
       const prints = boxes(container, '.tg-journey-map__print');
       expect(places).toHaveLength(count);
       for (const box of [...places, ...names, ...prints]) {
-        expect(box.left).toBeGreaterThanOrEqual(map.left);
-        expect(box.right).toBeLessThanOrEqual(map.right);
+        expect(box.left).toBeGreaterThanOrEqual(map.left - 0.5);
+        expect(box.right).toBeLessThanOrEqual(map.right + 0.5);
         expect(box.bottom).toBeLessThanOrEqual(map.bottom);
       }
       expect(names.flatMap((name) => [...places, ...prints].filter((box) => !apart(name, box)))).toEqual([]);

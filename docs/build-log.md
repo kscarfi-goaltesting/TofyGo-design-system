@@ -2,6 +2,12 @@
 
 Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
+## Son denemeler (24 Aralık, gece)
+
+**Bir deneme yalnızca Firefox'ta düştü.** Rapor kartının butonu yerindeydi; Firefox kenarını 600 yerine 600,00002 ölçtü. Aynı kalıbı taşıyan üç deneme artık yarım piksel pay bırakıyor. Kural: konum karşılaştıran deneme yuvarlama payı bırakır.
+
+**Öbür tarayıcılar son kodla koşmamıştı.** Yüzlerce görsel değişince GitHub dosya listesini kesiyor, iş akışı değişen paketi görmüyordu. Elle başlattım ve Firefox'taki düşüş böyle çıktı.
+
 ## Bağımsız tasarım eleştirisi (24 Aralık, gece)
 
 Sistemi yapmayan bir ajan altı ekrana, 34 bileşene ve kitaba yalnızca görüntüden baktı: 10 üzerinden 7 verdi, 12 bulgu yazdı. Bir insan tasarımcı değildir. Bulgular düzeldi, iki öneri bilerek yapılmadı:
@@ -19,7 +25,7 @@ Sistemi yapmayan bir ajan altı ekrana, 34 bileşene ve kitaba yalnızca görün
 
 **Işıklı kart kuralı ses çaları atladı.** Telefonda, koyu temada "Show the words" beyaz üstüne beyaz yazılıyordu. Kart ışıklı kalıyor, bileşenin kendi yazısı rengini kartın dışından alıyordu. GitHub'daki axe denetimi yakaladı. Yazı artık kartın renklerini okur, koyu temada bütün yazılarına bakan bir test var.
 
-**Renk sayfasında 550 numaralı tonun adı okunmuyordu.** Orta tonların üstünde ne beyaz ne koyu yazı 4,5'i geçer. Adlar artık boya kartındaki gibi rengin altında yazar.
+**Renk sayfasında 550 numaralı tonun adı okunmuyordu.** Orta tonların üstünde ne beyaz ne koyu yazı 4,5'i geçer. Adlar artık boya kartındaki gibi rengin altında yazar. Kitaptaki renk şeridi ayrı bir çizimdi, aynı hata orada da duruyordu. Kural: bir hata bulununca aynı bilgiyi gösteren öbür yerlere de bakılır.
 
 ### Yerleşim
 

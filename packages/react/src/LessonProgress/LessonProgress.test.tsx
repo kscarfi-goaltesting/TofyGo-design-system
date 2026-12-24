@@ -70,8 +70,8 @@ describe('LessonProgress', () => {
     });
     expect(prints).toHaveLength(10);
     for (const [index, print] of prints.entries()) {
-      expect(print.left).toBeGreaterThanOrEqual(track.left);
-      expect(print.right).toBeLessThanOrEqual(track.right);
+      expect(print.left).toBeGreaterThanOrEqual(track.left - 0.5);
+      expect(print.right).toBeLessThanOrEqual(track.right + 0.5);
       expect(print.top).toBeGreaterThanOrEqual(track.top);
       expect(print.bottom).toBeLessThanOrEqual(track.bottom);
       if (index) expect(print.left).toBeGreaterThanOrEqual(prints[index - 1]!.right);
