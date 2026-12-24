@@ -1,7 +1,7 @@
 import { use, useMemo, type ReactNode } from 'react';
-import { ScrollView, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
+import { ScrollView, StatusBar, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 import { SafeAreaInsetsContext, type EdgeInsets } from 'react-native-safe-area-context';
-import { screenEdges, type SafeAreaScreenProps as CoreSafeAreaScreenProps } from '@tofygo/core';
+import { screenEdges, surfaceThemes, type SafeAreaScreenProps as CoreSafeAreaScreenProps } from '@tofygo/core';
 import { Surface } from '../Surface/Surface.tsx';
 import { useTokens } from '../TofyProvider/context.ts';
 import { useEdges } from '../internal/edges.ts';
@@ -11,6 +11,8 @@ import { ScreenContext, useWindowInsets, WindowInsetsContext } from '../internal
 export interface SafeAreaScreenProps extends CoreSafeAreaScreenProps, NativeProps {}
 
 const none: EdgeInsets = { top: 0, right: 0, bottom: 0, left: 0 };
+/** Saat ve pil, temasını kendi seçen zeminde okunan renktedir. Öteki zeminlerde rengi uygulama verir. */
+const statusBar = { light: 'dark-content', dark: 'light-content' } as const;
 
 export function SafeAreaScreen({ children, tone, paw, scroll = false, footer, width = 'default', edges = screenEdges, testID, style, ref }: SafeAreaScreenProps) {
   const { padding, gap, width: widths } = useTokens().safeAreaScreen;
@@ -24,11 +26,13 @@ export function SafeAreaScreen({ children, tone, paw, scroll = false, footer, wi
   const safe = hasFooter ? 0 : kept.bottom;
   const bottom = padding + safe;
   const room = useMemo(() => ({ side: padding, bottom, safe }), [padding, bottom, safe]);
+  const ground = tone && surfaceThemes[tone];
   const content = { flexGrow: 1, gap, paddingTop: padding, paddingHorizontal: padding, paddingBottom: bottom };
   const inside = [styles.content, { maxWidth: widths[width] + padding * 2 }];
 
   return (
     <WindowInsetsContext value={windowInsets}>
+      {ground && <StatusBar barStyle={statusBar[ground]} />}
       <Surface ref={ref} testID={testID} tone={tone} paw={paw} padding="none" fill style={[styles.screen, style]}>
         {/* Mutlak durur: Surface'in içi içeriğiyle uzar, burada boyu ekrandır ve uzun içerik kayar. */}
         <View style={StyleSheet.absoluteFill}>

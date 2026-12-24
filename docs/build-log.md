@@ -52,6 +52,8 @@ Bileşenler GitHub'daki Android emülatöründe ve iPhone simülatöründe çizi
 
 **Dokunulan bir alanın adı yoktu.** ContextMenu'yü saran alan ekran okuyucuya adsız görünüyordu. Erişilebilirlik ağacının dökümü buldu.
 
+**Mor ekranda saat ve pil zor okunuyordu.** Durum çubuğunun rengini uygulama temaya göre seçer: açık temada koyu. `tone="passport"` verilen `SafeAreaScreen` ise açık temada da koyu zemin çizer; Android'de saatin kontrastı 2,8'e 1 kalıyordu, beyazla 5,1'e 1. Kendi temasını kuran zeminde çubuğun rengini artık ekran verir.
+
 **Hikâyelerdeki HTML ve `toSorted` telefonda çöküyor.** Telefonda `<div>` yok, JavaScript motoru Hermes de `toSorted()` bilmiyor. Kural: örnek kod `[...liste].sort()` kullanır, kap `@tofygo/ui` ile çizilir.
 
 ## Paketler ve kalite kapısı
