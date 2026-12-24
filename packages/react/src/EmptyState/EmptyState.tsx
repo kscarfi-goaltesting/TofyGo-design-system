@@ -1,5 +1,5 @@
 import { useId } from 'react';
-import { warnOnce, type EmptyStateProps as CoreEmptyStateProps } from '@tofygo/core';
+import { isTofyPose, warnOnce, type EmptyStateProps as CoreEmptyStateProps } from '@tofygo/core';
 import { PawIcon } from '@tofygo/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { TofyStage } from '../TofyStage/TofyStage.tsx';
@@ -16,7 +16,7 @@ export function EmptyState({ title, description, action, icon = PawIcon, tofy, s
   return (
     <section ref={ref} id={id} className={cx('tg-empty-state', className)} data-size={size} data-testid={testID} aria-labelledby={titleId}>
       {tofy && audience === 'child' ? (
-        <TofyStage motion={tofy} size={size} alt="" />
+        <TofyStage {...(isTofyPose(tofy) ? { pose: tofy } : { motion: tofy })} size={size === 'lg' ? 'xl' : size} alt="" />
       ) : (
         <span className="tg-empty-state__place">
           <Icon icon={icon} size={size} tone="primary" />
