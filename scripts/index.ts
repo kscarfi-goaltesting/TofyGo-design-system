@@ -1,10 +1,11 @@
-// İki kütüphanenin index.ts dosyasını ve web'in styles.css dosyasını klasörlerden üretir. Elle yazılmaz.
+// İki kütüphanenin index.ts dosyasını ve web'in styles.css dosyasını klasörlerden, çekirdeğin sürelerini token'lardan üretir. Elle yazılmaz.
 //   node scripts/index.ts           yazar
 //   node scripts/index.ts --check   güncel değilse hata verir
 //   node scripts/index.ts --stage   yalnızca depoya eklenmiş bileşenlerle üretip commit'e ekler; başkasının yarım bileşeni dışa verilmez
 import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { root } from './lib/components.ts';
+import { timingFile } from './lib/timing.ts';
 
 const note = 'scripts/index.ts yazar, elle değiştirme.';
 /** Ekranı kuranın kullandığı kancalar ve tipler. İki kütüphaneden de gelir; `@tofygo/core` ayrıca kurulmaz. */
@@ -39,7 +40,7 @@ const folders = (pkg: string, file: (name: string) => string) =>
     .sort();
 
 export function buildIndexes(): Record<string, string> {
-  const files: Record<string, string> = {};
+  const files: Record<string, string> = { 'packages/core/src/logic/timing.ts': timingFile() };
   for (const [pkg, head] of Object.entries(heads)) {
     const names = folders(pkg, (name) => `${name}.tsx`);
     files[`packages/${pkg}/src/index.ts`] = [`// ${note}`, ...kit, ...head, ...names.map((name) => `export * from './${name}/${name}.tsx';`), ''].join('\n');

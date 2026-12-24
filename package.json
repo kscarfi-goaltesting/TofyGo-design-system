@@ -10,7 +10,7 @@
     "node": ">=22.18.0"
   },
   "scripts": {
-    "tokens": "pnpm --filter @tofygo/tokens build",
+    "tokens": "pnpm --filter @tofygo/tokens build && node scripts/index.ts",
     "typecheck": "pnpm -r --parallel --if-present typecheck && tsc -p scripts/tsconfig.json",
     "lint": "eslint . --max-warnings 0 && stylelint \"packages/**/*.css\" \"apps/**/*.css\"",
     "test": "pnpm -r --if-present --workspace-concurrency=2 test",

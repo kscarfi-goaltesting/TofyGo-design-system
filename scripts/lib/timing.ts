@@ -1,0 +1,53 @@
+// Mantığın beklediği süreler. Çekirdek token paketine bağlı değildir, o yüzden değerleri dosyaya yazılır: süre yine tek yerden, token'dan değişir.
+import { readFileSync } from 'node:fs';
+import { root } from './components.ts';
+
+const { motion, delay, budget } = JSON.parse(readFileSync(`${root}packages/tokens/tokens/semantic/motion.json`, 'utf8')) as Record<'motion' | 'delay' | 'budget', Record<string, { $value: string | { duration: string } }>>;
+const raw = JSON.parse(readFileSync(`${root}packages/tokens/tokens/ref/motion.json`, 'utf8')) as { ref: { duration: Record<string, { $value?: { value: number } }> } };
+
+/** Token'ın milisaniyesi: `delay.spinner`, `motion.open`. */
+function ms(path: string): number {
+  const [group, name] = path.split('.') as ['motion' | 'delay' | 'budget', string];
+  const value = { motion, delay, budget }[group][name]?.$value;
+  const step = /^\{ref\.duration\.(\d+)\}$/.exec((typeof value === 'object' ? value.duration : value) ?? '')?.[1];
+  const found = step && raw.ref.duration[step]?.$value?.value;
+  if (typeof found !== 'number') throw new Error(`Süre okunamadı: ${path}`);
+  return found;
+}
+
+/** Ad, token'ı (birden çoksa toplanır) ve mantığın onu ne için beklediği. */
+const rows: readonly [name: string, tokens: string, text: string][] = [
+  ['loadingShow', 'delay.spinner', 'Yükleme göstergesi bu süre geçmeden görünmez.'],
+  ['loadingLong', 'delay.long', 'Bekleme bu süreyi geçince ne yapılabileceği yazılır.'],
+  ['pawStagger', 'delay.toe', 'Birden çok parmak bu arayla dolar.'],
+  ['pawFill', 'motion.paw-lift + motion.paw-press + motion.paw-settle', 'Bir parmağın dolması: kalkar, basar, oturur.'],
+  ['cityWait', 'delay.breath', 'Dördüncü parmaktan sonra şehir kutlamasına kadar geçen süre.'],
+  ['tofyBreath', 'delay.breath', "Tofy'nin iki hareketi arasındaki en kısa nefes."],
+  ['answerColor', 'motion.state', 'Cevaptan sonra rengin geldiği süre.'],
+  ['answerBar', 'motion.open', 'Geri bildirim çubuğunun gelişi.'],
+  ['close', 'motion.close', 'Kapanan katmanın çıkışı.'],
+  ['reduced', 'motion.reduced', 'Azaltılmış harekette son durumun belirmesi.'],
+  ['answerRetryTurn', 'budget.icon', '"Henüz değil" okunun bir turu.'],
+  ['tofyCorrect', 'budget.correct', "Tofy'nin doğru cevap hareketi."],
+  ['tofyNotYet', 'budget.not-yet', `Tofy'nin "henüz değil" hareketi.`],
+  ['taskCelebration', 'budget.task-done', 'Görev bitti kutlaması.'],
+  ['cityCelebration', 'budget.city-done', 'Şehir bitti kutlaması.'],
+  ['journeyStep', 'delay.step', 'Haritada bir adım.'],
+  ['toast', 'delay.toast', 'Kısa haberin ekranda kaldığı süre.'],
+  ['toastWithAction', 'delay.toast-action', "İçinde eylem olan haber daha uzun kalır. Web'de süre verilmediyse kapatılana kadar durur (WCAG 2.2.1)."],
+  ['memoryHold', 'delay.memory', 'Eşleşmeyen iki kartın açık kaldığı süre. Çocuk ikisini de okuyabilmeli.'],
+  ['typeahead', 'delay.typeahead', 'Yazarak seçmede iki tuş arasındaki en uzun ara.'],
+  ['tooltip', 'delay.tooltip', 'Fare durduktan ya da parmak bastıktan sonra açıklamanın açılması.'],
+  ['videoControls', 'delay.video-controls', 'Oynayan videonun kontrolleri son dokunuştan sonra bu kadar durur.'],
+  ['inkBatch', 'delay.ink', 'Art arda artan sayı bu kadar bekleyip bir kez duyurulur.'],
+];
+
+export const timingFile = (): string =>
+  [
+    '// scripts/index.ts yazar, elle değiştirme. Süreyi değiştirmek için packages/tokens/tokens/semantic/motion.json, listeyi değiştirmek için scripts/lib/timing.ts.',
+    '/** Mantığın kullandığı süreler, milisaniye. Bileşen hareketin süresini token\'dan okur; burası yalnızca sıra ve bekleme içindir. */',
+    'export const timing = {',
+    ...rows.flatMap(([name, tokens, text]) => [`  /** ${text} \`${tokens}\` */`, `  ${name}: ${tokens.split(' + ').reduce((sum, path) => sum + ms(path), 0)},`]),
+    '} as const;',
+    '',
+  ].join('\n');

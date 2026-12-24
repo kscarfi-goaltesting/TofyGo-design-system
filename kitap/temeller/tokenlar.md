@@ -98,7 +98,7 @@ Değerler `packages/tokens/tokens` klasöründedir. Biçimi DTCG 2025.10, bütü
 
 ### Üretin
 
-`pnpm tokens` CSS, TypeScript, React Native ve Figma dosyalarını birlikte yazar.
+`pnpm tokens` CSS, TypeScript, React Native ve Figma dosyalarını, bir de bileşenlerin bekleme sürelerini birlikte yazar.
 
 {% endstep %}
 
@@ -110,6 +110,29 @@ Bir kontrast sınırın altına düşerse komut durur ve hangi çift olduğunu s
 
 {% endstep %}
 {% endstepper %}
+
+### Tek değişiklik nereye kadar gider
+
+| Neyi değiştirdiniz | Ne değişir |
+| --- | --- |
+| Rol: `fill.primary.default` | O rolü okuyan bütün bileşenler |
+| Ortak ölçü: `space`, `inner`, `radius`, `size` | Onu okuyan bütün boşluklar, dolgular, köşeler ve boylar |
+| Süre: `motion`, `delay`, `budget` | Hareketler ve bileşenlerin bekleyişi, iki platformda birlikte |
+| Bileşenin kendi tokenı: `button.height.md` | Yalnızca o bileşen |
+
+Bir bileşene özgü ölçü kendi dosyasında durur, ortak ölçüyü izlemez. Örnek: `slider.thumb`, `stamp.size`.
+
+### Marka rengi değişirse
+
+{% code title="Üç komut" %}
+```bash
+pnpm --filter @tofygo/tokens color passport.500 #8350DA
+pnpm tokens
+pnpm verify --only taze,token
+```
+{% endcode %}
+
+İlk komut rengi yazar. Aynı değeri `packages/tokens/tokens/brand-source.json` dosyasına da yazın: derleme ikisini karşılaştırır. Kontrast düşerse `pnpm tokens` durur ve çifti söyler.
 
 {% hint style="warning" %}
 Tek bir ekran için elle değer yazılmaz. Gerekiyorsa yeni bir token açılır; böylece sonra gelen de onu bulur.
