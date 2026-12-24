@@ -229,9 +229,20 @@ function componentPage(component: Component, doc: ComponentDoc, api: ComponentAp
     read.length > 0 && `Doğrudan okuduğu anlamsal değerler: ${byScale(read).map((token) => `\`${token.id}\``).join(' ')}`,
 
     '## Yakın bileşenler',
-    cards(path, doc.related.map((other) => (other === 'TofyProvider' ? { title: other, text: 'Tema, dil, kitle, ses ve hareket ayarı', to: 'baslangic/kurulum.md' } : { title: other, text: summaries.get(other) ?? '', to: `bilesenler/${kebab(other)}.md` }))),
+    cards(path, [
+      ...(playersOf[name] ? [{ title: 'Telefonda sesi bağlamak', text: playersOf[name], to: 'baslangic/ses-ve-video.md' }] : []),
+      ...doc.related.map((other) => (other === 'TofyProvider' ? { title: other, text: 'Tema, dil, kitle, ses ve hareket ayarı', to: 'baslangic/kurulum.md' } : { title: other, text: summaries.get(other) ?? '', to: `bilesenler/${kebab(other)}.md` })),
+    ]),
   );
 }
+/** React Native'de çalıcısını ya da mikrofonunu uygulamadan bekleyen bileşenler. */
+const playersOf: Record<string, string> = {
+  AudioButton: 'React Native’de çalıcıyı uygulama verir: `createAudio`.',
+  AudioPlayer: 'React Native’de çalıcıyı uygulama verir: `createAudio`.',
+  WordCard: 'React Native’de çalıcıyı uygulama verir: `createAudio`.',
+  VideoPlayer: 'React Native’de oynatıcıyı uygulama verir: `createVideo`.',
+  SpeakButton: 'React Native’de mikrofonu uygulama verir: `createSpeech`.',
+};
 const summaries = new Map<string, string>();
 
 function groupPage(group: Group, docs: Map<string, ComponentDoc>): string {

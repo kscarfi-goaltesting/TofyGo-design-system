@@ -42,6 +42,13 @@ Bileşen telefonun ya da masaüstünün genişliğine bakmaz. İçine konduğu k
 
 Böylece aynı kart, tablette iki sütunda da telefonda tek sütunda da doğru görünür.
 
+Ekranın kendi düzeni için iki soru yeter:
+
+```tsx
+const wide = useAtLeast('md'); // Gezinme altta mı, yanda mı?
+const tall = useAtLeast('sm', 'height'); // Yan çevrilmiş telefon kısadır: büyük çizim küçülsün.
+```
+
 ## Üst üste gelen katmanlar
 
 Sıra token’la verilir. Kimse 9999 yazmaz.
