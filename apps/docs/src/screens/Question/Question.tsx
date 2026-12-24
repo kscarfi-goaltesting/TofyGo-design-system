@@ -37,10 +37,9 @@ export function Question({ questions, onClose }: QuestionProps) {
   }
 
   const next = () => {
-    if (flow.isFinished) {
-      setHintOpen(false);
-      return setIndex(index + 1);
-    }
+    // Çubuktaki Tofy giderken ipucundaki gelmez: ipucu istenince yeniden açılır.
+    setHintOpen(false);
+    if (flow.isFinished) return setIndex(index + 1);
     // "Henüz değil" ve ipucu soruya döner: önce ses yeniden çalar.
     flow.proceed();
     talk.play();
