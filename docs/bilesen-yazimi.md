@@ -11,7 +11,7 @@ Yeni bir bileşen yazan kişi ya da yapay zekâ ajanı için. Bir bileşen iki p
 5. `node scripts/check.ts X` temiz olana kadar düzelt.
 6. Görüntüsüne bak: iki platform, açık ve koyu, 390 ve 1280 px. Testten geçmek yetmez.
 
-Örnek alınacak bitmiş bileşenler: `Button` (basılan), `TextField` (alan), `Card` (kap), `AnswerOption` ve `FeedbackBar` (soru), `Spinner` (pati), `TofyStage` (Tofy). Belgesi tam olan örnek `apps/docs/src/components/Button/`.
+Örnek alınacak bitmiş bileşenler: `Button` (basılan), `TextField` ve `NumberInput` (alan), `ListItem` (satır), `Card` (kap), `AnswerOption` ve `FeedbackBar` (soru), `Stamp` ve `PawProgress` (pati ve damga), `TofyStage` (Tofy). Zor olanlar: `Tabs`, `Dialog`, `Sheet`, `DropdownMenu`, `Slider`, `Toast`. Belgesi tam olan örnek `apps/docs/src/components/Tabs/`.
 
 ## Dosyalar
 
@@ -110,7 +110,7 @@ export function Chip({ children, selected, onPress, size = 'md', disabled, testI
 | `Mark` | Onay işareti: eğik gelir, düz oturur. `turn`: bir tur dönen ok |
 | `PawGlyph` | Dört parmak ve yastık |
 | `useField`, `FieldShell`, `FieldBox`, `tg-field__control` | Form alanının iskeleti |
-| `useRoving` | Ok tuşuyla gezilen grup, tek Tab durağı |
+| `useRoving` | Ok tuşuyla gezilen grup, tek Tab durağı. `at` verilirse durak hep seçilen öğedir (Tabs) |
 | `useInterrupt` | Dokunuş süren hareketi son hâline getirir |
 | `useReducedMotion` | Yalnızca JavaScript'in bilmesi gereken yerde. CSS bunu token'dan zaten alır |
 | `SvgArt`, `playLottie` | Marka çizimi, Lottie |
@@ -118,7 +118,19 @@ export function Chip({ children, selected, onPress, size = 'md', disabled, testI
 | `AnchoredLayer`, `ModalLayer` | Butona bağlı panel ve perdeli pencere: yer, odak, hareket, dar pencerede alttan panel |
 | `Choice`, `ChoiceBox`, `tg-choices` | Kutu ya da daire, etiketi ve açıklamasıyla bir seçim satırı |
 | `FieldAction` | Alanın içindeki küçük buton: temizle, göster, artır |
-| `Notice` | Alert ve Banner'ın ortak kutusu |
+| `Notice` | Alert, Banner ve Toast'ın ortak kutusu |
+| `MenuLayer`, `tg-options`, `tg-option` | Açılan seçenek listesi ve satırı. Menü, Select ve Combobox aynı satırı kullanır |
+| `ListContext` | Liste kendi `ul`'unu çizdiyse içindeki satır `li` olduğunu bilir |
+| `useLayer()` | `react-aria-components` katmanını sağlayıcının diline, moduna ve köküne bağlar: `{ ref, locale, root }` |
+| `OverlayPreview` (`@tofygo/ui`) | Açık katmanı hikâyede sayfanın içinde çizer. Buton ile katmanı döndüren örnek `<Stack gap="xs">` ile sarılır |
+| `useSection`, `SectionArrow`, `tg-section__panel` | Açılıp kapanan bölüm. Kapalı içerik sayfada aranınca bulunur |
+| `useEdges(ref, yön)` | Kayan kutunun hangi yana devam ettiğini söyler |
+| `useDragAway` | Kutuyu iterek kapatma: Sheet ve Toast |
+| `SliderBox` | Slider ve RangeSlider'ın şeridi |
+| `Scrubber`, `PlayButton`, `JumpButton` | Ses ve video oynatıcısının ortak parçaları |
+| `WordFace`, `FaceBadge`, `Flip`, `LetterBox` | Oyunların kart yüzü, durum damgası, dönen kart, harf kutusu |
+| `useMoment(key, süre)` | Bir kez oynayan uzun hareket. Aynı `key` bir daha oynamaz |
+| `Announce` | Ekran okuyucuya tek cümle |
 | `Slide` | Seçilenin altında kayan zemin |
 | `useDisabled(disabled)` | Kapalı bir `Fieldset` içindeki kontrol de kapanır |
 | `useScope()` | Gövdeye çizilen katmana tetikleyicinin modlarını taşır |
@@ -128,7 +140,9 @@ export function Chip({ children, selected, onPress, size = 'md', disabled, testI
 
 Native'de aynı adlı karşılıkları vardır. Ayrıca: `announce(text)`, `useAnnounceChange(text)` (butonun değiştirdiği değer okunur), `moveFocus`, `PawPrint`, `rise`, `settleFrom`, `slideUp`, `fade`.
 
-Davranışı zor olanlar `react-aria-components` alt yolundan gelir: `import { Tabs } from 'react-aria-components/Tabs'`. Hangileri olduğu ve kendi eklememiz gerekenler: `docs/decisions/0004-web-davranis-katmani.md`. Denenmiş örnekler `docs/olcumler/davranis-katmani/src/` içinde. RAC'ın `className` ve `data-*` durumlarını bizim sınıf adlarımızla kullan. RAC kendi olay adını kullansa da bizim prop adımız `onPress` kalır.
+Davranışı zor olanlar `react-aria-components` alt yolundan gelir: `import { Select } from 'react-aria-components/Select'`. Hangileri olduğu ve kendi eklememiz gerekenler: `docs/decisions/0004-web-davranis-katmani.md`. Denenmiş örnekler `docs/olcumler/davranis-katmani/src/` içinde. RAC'ın `className` ve `data-*` durumlarını bizim sınıf adlarımızla kullan. RAC kendi olay adını kullansa da bizim prop adımız `onPress` kalır. Yeni bir alt yol alırsan `packages/react/vitest.config.ts` içindeki `behaviors` listesinde olduğuna bak; yoksa test sırasında "Vite unexpectedly reloaded" hatası çıkar.
+
+`useControllableState` art arda gelen iki değeri de doğru sayar. Denetimli ve denetimsiz kullanım için başka bir şey yazma.
 
 ## Native
 
@@ -161,6 +175,8 @@ export function Chip({ children, selected, onPress, size = 'md', disabled, testI
 - **Hareket** Reanimated'in CSS motorunda, web'dekiyle aynı token'larla: durum değişince `transition(t.motion.state, 'opacity')`, ekrana girince `animate([rise(t.offset.enter), t.motion.open], [fade, t.motion.fade])`. Anahtar kareyi `fromTokens` içinde ya da modül düzeyinde kur; her çizimde yeni nesne hareketi baştan başlatır. `useSharedValue` yalnızca parmağı izleyen harekette. `setState` ile kare kare hareket yok.
 - **Parmakla sürükleme** `react-native-gesture-handler` ile. Her sürüklemenin buton karşılığı bulunur.
 - Kapsamda renk değişecekse `overrideColors(t, { 'text.soft': … })` ve `TokensContext`.
+- **Yalnızca native'de olan parçalar:** `useSlide` ve `Slide` (kayan zemin), `SectionBody` (açılan bölüm), `useScreenReader()` (okuyucu açık mı), `Notice hug` (içeriği kadar geniş), `RowContext` (`true`, `'cell'` eşit pay, `'fill'` satırı doldurur).
+- `GestureHandlerRootView` `ref` almaz: dışına `View` konur.
 - Pencere açan bileşen `Modal` kullanır. `Modal` ayrı bir köktür: içine `InterruptArea` koy, bağlamlar kendiliğinden geçer.
 - React Native Web görünümü bir önizlemedir. Native'de olmayan bir şeyi (örneğin `onMouseEnter`, CSS sınıfı) kullanma.
 
@@ -200,11 +216,12 @@ Ağır kalkar, hızlı basar, iz bırakır.
 
 - Yalnızca `transform` ve `opacity` canlanır. Yükseklik, genişlik, renk ve `clip-path` canlanmaz.
 - `settle` eğrisi yalnızca konum, dönme ve boyutta; `opacity` ile kullanılmaz.
-- Giren parça iki animasyonu birlikte alır: `animation: tg-rise var(--tg-motion-open) both, tg-fade var(--tg-motion-fade) both`. Azaltılmış harekette ilki 0 ms olur, 150 ms'lik belirme kalır.
+- Giren parça iki animasyonu birlikte alır: `animation: tg-rise var(--tg-motion-open), tg-fade var(--tg-motion-fade)`. Azaltılmış harekette ilki 0 ms olur, 150 ms'lik belirme kalır. `both` yazma: hareket bitmiş sayılmaz, testler ve denetim beklemede kalır. Gecikmeli hareket `backwards`, zincirin sonraki halkaları `forwards` alır.
+- Anahtar karenin içindeki eğri `tg(ease.press)` diye yazılır. Chromium orada `var()` okumaz.
 - Çıkışı da düşün: `usePresence(isOpen, exitDuration)` parçayı kapanışı bitene kadar sayfada tutar.
 - Hareket dokunmayı bekletmez. Uzun süren hareket `useInterrupt` ile son hâline geçer.
 - Titreme, zıplayarak dikkat çekme, sonsuz döngü (Tofy'nin nefesi ve yükleme dışında), kırmızı parlama ve her doğruda konfeti yok.
-- Yetişkin ekranında eğim 0'dır, bunu `tilt.*` token'ları yapar. Bileşen kitleyi sormaz.
+- Yetişkin ekranında işaretler eğik gelmez, bunu `tilt.mark` yapar; bileşen kitleyi sormaz. Damga her yerde eğiktir: eğim onun kendi biçimidir.
 
 ## Ses ve titreşim
 
@@ -310,6 +327,11 @@ Test bir kuralı anlatır ve adı Türkçe bir cümledir: "ilk yanlışta doğru
 
 ## Daha önce yapılmış hatalar
 
+- Sekmenin kimliği gösterilen addan üretildi. Addaki boşluk `aria-controls`'u bozdu: kimlik sıra numarasıyla kurulur.
+- Küçük boyun dokunma alanı kayan bir kutuda kesildi. Pay kutunun kendi dolgusuna konur.
+- `useLocale()` metin vermez, dil verir. Metin `useMessages()` ile gelir.
+- Aynı token adı iki türde kullanıldı (yazı ve renk), derleme durdu.
+- `toHaveTextContent('…')` metnin tamamını ister. Bir parça aranıyorsa `element().textContent` okunur.
 - Kapsamda anlamsal değişken ezildi ama bileşen token'ı değişmedi: aynı öğede `data-theme` yoktu.
 - Native'de `flexBasis: 0` alt alta dizide parçayı sıfır yüksekliğe indirdi, kartlar üst üste bindi.
 - Native'de her çizimde yeni anahtar kare nesnesi kuruldu, hareket her çizimde baştan başladı.
