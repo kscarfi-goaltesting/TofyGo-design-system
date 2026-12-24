@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { StyleSheet, type LayoutChangeEvent, type LayoutRectangle } from 'react-native';
+import { useRef, useState } from 'react';
+import { Platform, StyleSheet, type LayoutChangeEvent, type LayoutRectangle } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { useReducedMotion, useTokens } from '../TofyProvider/context.ts';
 import { animate, fade, transition } from './motion.ts';
@@ -17,12 +17,21 @@ export interface SlideState extends Place {
   measure: (id: string) => (event: LayoutChangeEvent) => void;
 }
 
+/** Tarayıcı önizlemesindeki öğe. */
+interface WebNode {
+  offsetLeft: number;
+  offsetTop: number;
+  offsetWidth: number;
+  offsetHeight: number;
+}
+
 const same = (a: LayoutRectangle | undefined, b: LayoutRectangle) => a !== undefined && a.x === b.x && a.y === b.y && a.width === b.width && a.height === b.height;
 
 /** Kayan seçim zemininin yeri: `const slide = useSlide(value)`. SegmentedControl, Tabs ve NavigationBar kullanır. */
 export function useSlide(at: string | undefined): SlideState {
   const [boxes, setBoxes] = useState<Boxes>({});
   const [place, setPlace] = useState<Place>({ at, box: undefined, moving: false });
+  const nodes = useRef(new Map<string, WebNode>());
   const box = at === undefined ? undefined : boxes[at];
   let now = place;
   if (place.at !== at || place.box !== box) {
@@ -33,7 +42,17 @@ export function useSlide(at: string | undefined): SlideState {
     ...now,
     measure: (id) => (event) => {
       const { layout } = event.nativeEvent;
-      setBoxes((known) => (same(known[id], layout) ? known : { ...known, [id]: layout }));
+      const { target } = event.nativeEvent as { target?: unknown };
+      const found: [string, LayoutRectangle][] = [[id, layout]];
+      // Tarayıcı yalnızca eni değişen öğeyi bildirir. Komşusu genişleyince yeri kayan öğe susar; hepsi birlikte yeniden okunur.
+      if (Platform.OS === 'web' && target) {
+        nodes.current.set(id, target as WebNode);
+        found.splice(0, 1, ...[...nodes.current].map(([key, node]): [string, LayoutRectangle] => [key, { x: node.offsetLeft, y: node.offsetTop, width: node.offsetWidth, height: node.offsetHeight }]));
+      }
+      setBoxes((known) => {
+        const moved = found.filter(([key, box]) => !same(known[key], box));
+        return moved.length > 0 ? { ...known, ...Object.fromEntries(moved) } : known;
+      });
     },
   };
 }

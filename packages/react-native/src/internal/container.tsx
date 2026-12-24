@@ -5,12 +5,16 @@ import { useTokens } from '../TofyProvider/context.ts';
 
 type Reached = readonly BreakpointName[];
 const ContainerContext = createContext<Reached | null>(null);
-/** En yakın dizi yan yana mı? `Stack grow` tabanını buna göre seçer. Yeni bir kap alt alta başlar. */
-export const RowContext = createContext(false);
+/** En yakın dizi yan yana mı? `Stack grow` tabanını buna göre seçer. `cell`: parça, içinde durduğu ızgara gözünü doldurur. Yeni bir kap alt alta başlar. */
+export const RowContext = createContext<boolean | 'cell'>(false);
 
 /** Yan yana dizideki parça daralabilir ve yazısı alt satıra iner. Native'de bu kendiliğinden olmaz. */
-export const useRowItem = (): ViewStyle | undefined => (use(RowContext) ? rowItem : undefined);
+export function useRowItem(): ViewStyle | undefined {
+  const row = use(RowContext);
+  return row === 'cell' ? cellItem : row ? rowItem : undefined;
+}
 const rowItem: ViewStyle = { flexShrink: 1, minWidth: 0 };
+const cellItem: ViewStyle = { flex: 1, minWidth: 0 };
 
 function useReached(width: number): Reached {
   const { breakpoint } = useTokens();

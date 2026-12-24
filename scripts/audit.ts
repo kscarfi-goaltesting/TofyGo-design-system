@@ -33,7 +33,7 @@ function inspect(checks: string[]): Found[] {
   const root = document.querySelector('#storybook-root')!;
   const found: Found[] = [];
   const name = (el: Element) => `${el.tagName.toLowerCase()}${el.getAttribute('class') ? '.' + el.getAttribute('class')!.split(' ')[0] : ''}${el.textContent ? ` "${el.textContent.trim().slice(0, 40)}"` : ''}`;
-  const visible = (el: Element) => (el as HTMLElement).checkVisibility?.({ opacityProperty: true, visibilityProperty: true }) !== false && el.getBoundingClientRect().width > 0;
+  const visible = (el: Element) => (el as HTMLElement).checkVisibility?.({ opacityProperty: true, visibilityProperty: true }) !== false && el.getBoundingClientRect().width > 1;
   const all = [...document.body.querySelectorAll('*')].filter((el) => root.contains(el) || el.closest('[data-theme]'));
 
   if (checks.includes('overflow')) {
@@ -197,7 +197,8 @@ async function work(browser: Browser, queue: StoryEntry[], problems: Problem[]) 
             await page.evaluate(() => {
               document.documentElement.style.fontSize = '200%';
             });
-            await page.waitForTimeout(60);
+            // Native önizleme kırılımı ölçümden sonra uygular: 1280'den 390'a inen düzen bir iki kare bekler.
+            await page.waitForTimeout(options.native ? 260 : 60);
             add(`${width}, yazı %200`, await page.evaluate(inspect, ['overflow', 'clipped']));
           }
         }

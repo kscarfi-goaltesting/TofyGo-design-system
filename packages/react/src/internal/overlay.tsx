@@ -10,7 +10,7 @@
  * hangi butona bağlı ve açık mı olduğu bağlamdan gelir:
  *   <Select><Button />…<AnchoredLayer title={label}><ListBox>…</ListBox></AnchoredLayer></Select>
  */
-import { createContext, use, useEffect, useId, useRef, useState, useSyncExternalStore, type HTMLAttributes, type PointerEvent, type ReactNode, type Ref, type RefObject } from 'react';
+import { use, useEffect, useId, useRef, useState, useSyncExternalStore, type HTMLAttributes, type PointerEvent, type ReactNode, type Ref, type RefObject } from 'react';
 import { Dialog, OverlayTriggerStateContext } from 'react-aria-components/Dialog';
 import { I18nProvider } from 'react-aria-components/I18nProvider';
 import { Modal, ModalOverlay } from 'react-aria-components/Modal';
@@ -24,13 +24,10 @@ import { Text } from '../Text/Text.tsx';
 import { useScope } from '../TofyProvider/context.ts';
 import { cx } from './cx.ts';
 import { useInterrupt } from './interrupt.ts';
+import { PreviewContext } from './preview.ts';
 import { useMergedRef } from './refs.ts';
 import { TriggerProvider } from './trigger.tsx';
 
-const PreviewContext = createContext(false);
-
-/** Açık katmanı gövdeye değil bulunduğu yere çizer. Perde, odak tuzağı ve kaydırma kilidi yoktur; ürün ekranında kullanılmaz. */
-export const OverlayPreview = ({ children }: { children: ReactNode }) => <PreviewContext value>{children}</PreviewContext>;
 
 const wide = `(min-width: ${breakpoints.md}px)`;
 const watchWidth = (notify: () => void) => {
