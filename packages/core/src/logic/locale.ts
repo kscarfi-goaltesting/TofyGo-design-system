@@ -1,3 +1,5 @@
+import { clampNumber, ratioOf } from './number-input.ts';
+
 /** Hazır metinlerin dili. */
 export type Locale = 'en' | 'tr';
 
@@ -54,11 +56,12 @@ export function formatNumber(value: number, locale: Locale, options: Intl.Number
     formatter = new Intl.NumberFormat(localeTag[locale], options);
     numbers.set(key, formatter);
   }
-  return formatter.format(value);
+  // Verisi daha gelmemiş ekranda "NaN" yazmaz.
+  return formatter.format(clampNumber(value));
 }
 
 /** Yüzde yazılışı: İngilizcede "60%", Türkçede "%60". Değer 0 ile 1 arasıdır. */
 export function formatPercent(ratio: number, locale: Locale): string {
-  const whole = Math.round(Math.min(1, Math.max(0, ratio)) * 100);
+  const whole = Math.round(ratioOf(ratio, 1) * 100);
   return locale === 'tr' ? `%${whole}` : `${whole}%`;
 }

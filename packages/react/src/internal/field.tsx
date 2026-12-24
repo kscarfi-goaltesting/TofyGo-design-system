@@ -1,5 +1,5 @@
 import { useId, type ReactNode } from 'react';
-import { commonTexts, useMessages, type ControlSize, type FieldProps } from '@tofygo/core';
+import { commonTexts, TextFieldTexts, useMessages, type ControlSize, type FieldProps } from '@tofygo/core';
 import { CheckCircleIcon, NotYetIcon } from '@tofygo/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { useTofy } from '../TofyProvider/context.ts';
@@ -37,12 +37,16 @@ export interface FieldShellProps extends FieldText {
   children: ReactNode;
 }
 
+/** Sonucun ikonu. */
+export function StatusIcon({ status }: Pick<FieldProps, 'status'>) {
+  return status && <Icon icon={status === 'correct' ? CheckCircleIcon : NotYetIcon} tone={status} />;
+}
+
 /** Sonuç cümlesi ve ikonu. Boşken de sayfada durur; sonra gelen cümle ancak böyle duyurulur. */
 export function FieldMessage({ id, message, status }: Pick<FieldProps, 'message' | 'status'> & { id: string }) {
   return (
     <span id={id} className="tg-field__message" aria-live="polite">
-      {message && status === 'correct' && <Icon icon={CheckCircleIcon} tone="correct" />}
-      {message && status === 'not-yet' && <Icon icon={NotYetIcon} tone="not-yet" />}
+      {message && <StatusIcon status={status} />}
       {message}
     </span>
   );
@@ -69,6 +73,24 @@ export function FieldShell({ ids, group, label, hideLabel, description, message,
         {aside}
       </span>
     </div>
+  );
+}
+
+/** Kalan harf sayısı. Sınır yoksa bir şey çizilmez. */
+export function CharactersLeft({ id, left }: { id: string; left: number | undefined }) {
+  const messages = useMessages(TextFieldTexts);
+  if (left === undefined) return null;
+  const text = messages.charactersLeft(left);
+  return (
+    <>
+      <span id={id} className="tg-field__aside">
+        {text}
+      </span>
+      {/* Her harfte değil, yalnızca alan dolunca söylenir: yazılan harfin neden gelmediği anlaşılsın. */}
+      <span className="tg-hidden" role="status">
+        {left === 0 && text}
+      </span>
+    </>
   );
 }
 

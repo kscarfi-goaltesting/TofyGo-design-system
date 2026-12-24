@@ -102,4 +102,21 @@ describe('NumberInput', () => {
     await expect.element(getByText('Between 5 and 60')).toBeVisible();
     expect(onSave).toHaveBeenCalledOnce();
   });
+
+  it('form sayıyı her dilde aynı biçimde alır; zorunlu alan boşken gönderilmez', async () => {
+    const { container, getByRole } = await render(
+      <form>
+        <NumberInput label="Weight" name="weight" defaultValue={2.5} step={0.5} required />
+      </form>,
+      { ...adult, locale: 'tr' },
+    );
+    const form = container.querySelector('form')!;
+    const input = getByRole('spinbutton');
+    await expect.element(input).toHaveValue('2,5');
+    expect(new FormData(form).getAll('weight')).toEqual(['2.5']);
+    await userEvent.fill(input, '');
+    await userEvent.tab();
+    expect(new FormData(form).getAll('weight')).toEqual(['']);
+    expect(form.checkValidity()).toBe(false);
+  });
 });

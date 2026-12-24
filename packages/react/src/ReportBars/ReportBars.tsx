@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react';
-import { formatNumber, reportPrints, ReportBarsTexts, useLocale, useMessages, type ReportBarsProps as CoreReportBarsProps } from '@tofygo/core';
+import { clampNumber, formatNumber, ratioOf, reportPrints, ReportBarsTexts, useLocale, useMessages, type ReportBarsProps as CoreReportBarsProps } from '@tofygo/core';
 import { Skeleton } from '../Skeleton/Skeleton.tsx';
 import { Text } from '../Text/Text.tsx';
 import { cx } from '../internal/cx.ts';
@@ -8,9 +8,10 @@ import type { WebProps } from '../internal/web-props.ts';
 
 export interface ReportBarsProps extends CoreReportBarsProps, WebProps<HTMLElement> {}
 
-export function ReportBars({ caption, items, max, marks = 'bar', loading, emptyText, size = 'md', testID, className, id, ref }: ReportBarsProps) {
+export function ReportBars({ caption, items: given, max, marks = 'bar', loading, emptyText, size = 'md', testID, className, id, ref }: ReportBarsProps) {
   const messages = useMessages(ReportBarsTexts);
   const { locale } = useLocale();
+  const items = given.map((item) => ({ ...item, value: clampNumber(item.value) }));
   const root = { ref: ref as never, id, className: cx('tg-report-bars', className), 'data-size': size, 'data-testid': testID };
   if (loading || items.length === 0)
     return (
@@ -50,7 +51,7 @@ export function ReportBars({ caption, items, max, marks = 'bar', loading, emptyT
               ) : (
                 <span className="tg-report-bars__track" aria-hidden="true">
                   {value > 0 ? (
-                    <span className="tg-report-bars__bar" data-first={value === longest || undefined} style={{ '--_ratio': Math.min(value / scale, 1), '--_index': index } as CSSProperties} />
+                    <span className="tg-report-bars__bar" data-first={value === longest || undefined} style={{ '--_ratio': ratioOf(value, scale), '--_index': index } as CSSProperties} />
                   ) : (
                     <span className="tg-report-bars__zero" style={{ '--_index': index } as CSSProperties} />
                   )}

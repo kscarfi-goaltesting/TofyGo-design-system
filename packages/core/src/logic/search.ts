@@ -47,6 +47,12 @@ export function searchItems<T>(items: readonly T[], query: string, textOf: (item
     .map((entry) => entry.item);
 }
 
+/** Aranan listede bir seferde çizilen satır. Kimse daha çoğunu okumaz; her biri her harfte yeniden kurulur ve yazmayı bekletirdi. */
+const mostRows = 100;
+
+/** Çizilecek satırlar. `more`: gerisi yazınca bulunur. */
+export const firstRows = <T>(found: readonly T[]) => ({ rows: found.slice(0, mostRows), more: found.length > mostRows });
+
 /** Aranan kelimenin yazıdaki yeri: başlangıç ve bitiş. Eşleşen bölümü kalın yazmak için kullanılır. */
 export function searchRange(text: string, query: string): readonly [number, number] | null {
   const [first] = wordsOf(query);

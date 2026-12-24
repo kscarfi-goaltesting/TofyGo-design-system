@@ -1,4 +1,5 @@
 import { useHighest } from './monotonic.ts';
+import { clampNumber } from './number-input.ts';
 
 /** Ders ilerlemesinin görünen hâli. */
 export interface LessonProgressState {
@@ -14,8 +15,8 @@ export const mostPrints = 10;
 
 /** Değeri sınırların içine alır. Toplam en az 1 sayılır. */
 export function lessonProgress(value: number, total: number): LessonProgressState {
-  const safeTotal = Number.isFinite(total) ? Math.max(1, Math.floor(total)) : 1;
-  const safeValue = Number.isFinite(value) ? Math.min(safeTotal, Math.max(0, Math.floor(value))) : 0;
+  const safeTotal = Math.floor(clampNumber(total, { min: 1 }));
+  const safeValue = Math.floor(clampNumber(value, { min: 0, max: safeTotal }));
   return { value: safeValue, total: safeTotal, ratio: safeValue / safeTotal, done: safeValue === safeTotal };
 }
 

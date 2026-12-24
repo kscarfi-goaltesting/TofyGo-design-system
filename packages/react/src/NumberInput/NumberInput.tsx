@@ -1,19 +1,20 @@
 import { useState } from 'react';
 import { NumberInputTexts, useLocale, useMessages, useNumberInput, type NumberInputProps as CoreNumberInputProps } from '@tofygo/core';
 import { MinusIcon, PlusIcon } from '@tofygo/icons';
-import { useAfterPress } from '../internal/after-press.ts';
 import { useDisabled } from '../internal/disabled.ts';
 import { FieldAction } from '../internal/field-action.tsx';
 import { FieldBox, FieldShell, useField } from '../internal/field.tsx';
+import { useAfterPress, useFormField } from '../internal/form-field.ts';
 import type { WebFieldProps, WebProps } from '../internal/web-props.ts';
 
 export interface NumberInputProps extends CoreNumberInputProps, WebProps<HTMLInputElement>, WebFieldProps {}
 
-export function NumberInput({ value, defaultValue, onChange, min, max, step, unit, size = 'md', message, disabled: off, readOnly, name, form, required, testID, className, id, ref, ...field }: NumberInputProps) {
+export function NumberInput({ value, defaultValue, onChange, min: least, max: most, step: by, unit, size = 'md', message, disabled: off, readOnly, name, form, required, testID, className, id, ref, ...field }: NumberInputProps) {
   const messages = useMessages(NumberInputTexts);
   const { locale } = useLocale();
   const disabled = useDisabled(off);
-  const number = useNumberInput({ value, defaultValue, onChange, min, max, step, locale });
+  const number = useNumberInput({ value, defaultValue, onChange, min: least, max: most, step: by, locale });
+  const { min, max, step } = number;
   const afterPress = useAfterPress();
   const [corrected, setCorrected] = useState(false);
   const [said, setSaid] = useState(0);
@@ -52,7 +53,7 @@ export function NumberInput({ value, defaultValue, onChange, min, max, step, uni
           <span className="tg-number-input__size" data-value={number.text}>
             <input
               {...aria}
-              ref={ref}
+              ref={useFormField(number.reset, [ref])}
               id={ids.control}
               className="tg-field__control"
               role="spinbutton"
@@ -80,7 +81,6 @@ export function NumberInput({ value, defaultValue, onChange, min, max, step, uni
               }}
               disabled={disabled}
               readOnly={readOnly}
-              name={name}
               form={form}
               required={required}
               data-testid={testID}
@@ -93,6 +93,8 @@ export function NumberInput({ value, defaultValue, onChange, min, max, step, uni
           )}
         </span>
         {action('end')}
+        {/* Görünen yazı dile göre biçimlenir. Form hep aynı biçimi alır: 2.5. */}
+        {name && <input type="hidden" name={name} form={form} value={number.value ?? ''} disabled={disabled} />}
       </FieldBox>
     </FieldShell>
   );

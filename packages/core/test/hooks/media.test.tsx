@@ -10,6 +10,7 @@ import {
   type CreateAudio,
   type CreateSpeech,
   type SpeechAdapterEvent,
+  useWatchedAudio,
 } from '../../src/logic/index.ts';
 
 configure({ reactStrictMode: true });
@@ -136,6 +137,61 @@ describe('useAudioPlayer', () => {
     await rerender(1.25);
     expect(result.current.rate).toBe(1.25);
     expect(made[0]?.log.at(-1)).toBe('rate 1.25');
+  });
+
+  it('hatadan sonra yeni çalıcı kaldığı yerden başlar', async () => {
+    const { made, createAudio } = fakeAudio();
+    const { result, act } = await renderHook(() => useAudioPlayer({ source: 'story.mp3', createAudio }));
+    await act(() => result.current.play());
+    await act(() => {
+      made[0]?.emit({ type: 'ready', duration: 60 });
+      made[0]?.emit({ type: 'playing' });
+      made[0]?.emit({ type: 'time', position: 42 });
+      made[0]?.emit({ type: 'error' });
+    });
+    await act(() => result.current.play());
+    expect(made[1]?.log).toEqual(['rate 1', 'seek 42', 'play']);
+  });
+
+  it('izlenen çalıcı bir sınıf örneği olabilir; bırakılınca ses bitmiş sayılır', async () => {
+    const log: string[] = [];
+    let send: (event: AudioAdapterEvent) => void = () => {};
+    class Player {
+      play() {
+        log.push('play');
+      }
+      pause() {
+        log.push('pause');
+      }
+      seek(position: number) {
+        log.push(`seek ${position}`);
+      }
+      setRate(rate: number) {
+        log.push(`rate ${rate}`);
+      }
+      dispose() {
+        log.push('dispose');
+      }
+    }
+    const { result, act } = await renderHook(() =>
+      useWatchedAudio((_source, emit) => {
+        send = emit;
+        return new Player();
+      }),
+    );
+    const player = result.current.createAudio('cat.mp3', () => {});
+    player.setRate(1);
+    player.seek(3);
+    player.play();
+    await act(() => send({ type: 'playing' }));
+    expect(result.current.speaking).toBe(true);
+    await act(() => player.dispose());
+    expect(result.current.speaking).toBe(false);
+    await act(() => send({ type: 'error' }));
+    expect(result.current.failed).toBe(true);
+    await act(() => player.pause());
+    expect(result.current.failed).toBe(false);
+    expect(log).toEqual(['rate 1', 'seek 3', 'play', 'dispose', 'pause']);
   });
 });
 

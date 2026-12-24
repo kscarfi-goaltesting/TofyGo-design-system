@@ -1,5 +1,6 @@
+import { createRef } from 'react';
 import { fireEvent, userEvent } from '@testing-library/react-native';
-import { AccessibilityInfo, StyleSheet } from 'react-native';
+import { AccessibilityInfo, StyleSheet, type TextInputInstance } from 'react-native';
 import { render } from '../../test/render.tsx';
 import { TagInput } from './TagInput.tsx';
 
@@ -88,5 +89,20 @@ describe('TagInput', () => {
     expect(style().minWidth).toBe(0);
     await fireEvent(getByTestId('input'), 'focus');
     expect(style().minWidth).toBe(80);
+  });
+
+  it('salt okunurken de ref ve testID aynı öğededir', async () => {
+    const ref = createRef<TextInputInstance>();
+    const { getByTestId } = await render(<TagInput label="Subjects" defaultValue={['Art']} readOnly testID="subjects" ref={ref} />);
+    expect(getByTestId('subjects')).toBeOnTheScreen();
+    expect(ref.current).not.toBeNull();
+  });
+
+  it('sınırı aşan listeden sığmayanların hepsi alanda bekler', async () => {
+    const { getByLabelText, getByText } = await render(<TagInput label="Subjects" defaultValue={['Art']} max={2} />);
+    const field = getByLabelText('Subjects');
+    await fireEvent.changeText(field, 'Food, Music, Farm');
+    expect(getByText('Food')).toBeOnTheScreen();
+    expect(field).toHaveDisplayValue('Music, Farm');
   });
 });

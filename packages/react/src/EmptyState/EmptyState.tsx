@@ -12,7 +12,7 @@ export interface EmptyStateProps extends CoreEmptyStateProps, WebProps<HTMLEleme
 export function EmptyState({ title, description, action, icon = PawIcon, tofy, size = 'md', testID, className, id, ref }: EmptyStateProps) {
   const { audience } = useTofy();
   const titleId = useId();
-  if (tofy && audience === 'adult') warnOnce('empty-state:tofy', `Yetişkin ekranında Tofy durmaz, yerine ikon çizildi: "${title}".`);
+  warnOnce(!!tofy && audience === 'adult' && 'empty-state:tofy', `Yetişkin ekranında Tofy durmaz, yerine ikon çizildi: "${title}".`);
   return (
     <section ref={ref} id={id} className={cx('tg-empty-state', className)} data-size={size} data-testid={testID} aria-labelledby={titleId}>
       {tofy && audience === 'child' ? (

@@ -76,6 +76,7 @@ export const Combobox: Messages['Combobox'] = {
   loading: 'Liste yükleniyor',
   results: (count) => `${num(count)} sonuç`,
   empty: 'Sonuç yok. Daha az harf yaz.',
+  more: 'Devamı için yazmayı sürdür.',
 };
 
 export const Calendar: Messages['Calendar'] = {

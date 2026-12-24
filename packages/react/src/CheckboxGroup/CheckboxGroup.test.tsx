@@ -88,4 +88,26 @@ describe('CheckboxGroup', () => {
       await unmount();
     }
   });
+
+  it('listede olmayan seçim kaybolmaz: hem değerde hem formda kalır', async () => {
+    const onChange = vi.fn();
+    const { container, getByLabelText, update } = await render(
+      <form>
+        <CheckboxGroup label="Days" name="days" options={days} defaultValue={['sun', 'fri']} onChange={onChange} />
+      </form>,
+    );
+    const sent = () => new FormData(container.querySelector('form')!).getAll('days');
+    expect(sent()).toEqual(['sun', 'fri']);
+    await userEvent.click(getByLabelText('Monday'));
+    expect(onChange).toHaveBeenLastCalledWith(['sun', 'mon', 'fri']);
+    // Liste süzüldü: görünmeyen seçim de durur, dokununca yalnızca dokunulan değişir.
+    await update(
+      <form>
+        <CheckboxGroup label="Days" name="days" options={days.slice(1, 2)} onChange={onChange} />
+      </form>,
+    );
+    await userEvent.click(getByLabelText('Wednesday'));
+    expect(onChange.mock.lastCall![0]).toHaveLength(4);
+    expect(new Set(sent())).toEqual(new Set(['sun', 'mon', 'fri', 'wed']));
+  });
 });

@@ -36,6 +36,14 @@ function FromServer() {
 }
 /** Liste sunucudan gelir: `onSearch` ister, `loading` beklendiğini söyler. Eski sonuçlar yenisi gelene kadar durur. */
 export const Server: Story = { render: () => <FromServer /> };
+
+const syllables = ['Ka', 'Lo', 'Mi', 'Ra', 'Te', 'Bu', 'Sa', 'Ne', 'Vo', 'Di'];
+/** Bin okul: yüz satır çizilir, kalanı yazdıkça bulunur. */
+const manySchools: ChoiceOption[] = Array.from({ length: 1000 }, (_, index) => ({
+  value: String(index),
+  label: `${syllables[index % 10]}${syllables[Math.floor(index / 10) % 10]!.toLowerCase()}${syllables[Math.floor(index / 100)]!.toLowerCase()} School`,
+}));
+export const LongList: Story = { args: { label: 'School', placeholder: 'Type a school name', options: manySchools } };
 export const Loading: Story = { args: { loading: true, options: [] } };
 export const NotYet: Story = { args: { status: 'not-yet', message: 'Choose the city of the school.' } };
 export const ReadOnly: Story = { args: { readOnly: true, defaultValue: 'İstanbul' } };

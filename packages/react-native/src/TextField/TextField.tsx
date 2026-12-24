@@ -1,8 +1,9 @@
 import { useRef, useState } from 'react';
 import { StyleSheet, Text, TextInput, type TextInputInstance, type TextInputProps } from 'react-native';
-import { TextFieldTexts, useControllableState, useMessages, type TextFieldKind, type TextFieldProps as CoreTextFieldProps } from '@tofygo/core';
+import { realLimit, TextFieldTexts, useControllableState, useMessages, type TextFieldKind, type TextFieldProps as CoreTextFieldProps } from '@tofygo/core';
 import { Icon } from '../Icon/Icon.tsx';
 import { useTofy, useTokens } from '../TofyProvider/context.ts';
+import { useAnnounce } from '../internal/announce.ts';
 import { useDisabled } from '../internal/disabled.ts';
 import { useRoomyInput } from '../internal/field-input.ts';
 import { FieldBox, FieldShell, useFieldLabel } from '../internal/field.tsx';
@@ -22,15 +23,18 @@ const kinds: Record<TextFieldKind, TextInputProps> = {
   url: { inputMode: 'url', autoCapitalize: 'none', autoCorrect: false },
 };
 
-export function TextField({ value, defaultValue = '', onChange, onBlur, onSubmit, placeholder, kind = 'text', autoComplete, maxLength, icon, suffix, lang, size = 'md', disabled: off, readOnly, testID, style, ref, ...field }: TextFieldProps) {
+export function TextField({ value, defaultValue = '', onChange, onBlur, onSubmit, placeholder, kind = 'text', autoComplete, maxLength: most, icon, suffix, lang, size = 'md', disabled: off, readOnly, testID, style, ref, ...field }: TextFieldProps) {
   const disabled = useDisabled(off);
+  const maxLength = realLimit(most);
   const messages = useMessages(TextFieldTexts);
   const { audience } = useTofy();
   const t = useTokens();
   const input = useRef<TextInputInstance>(null);
   const [focused, setFocused] = useState(false);
   const [text, setText] = useControllableState({ value, defaultValue, onChange });
-  const left = maxLength === undefined ? undefined : messages.charactersLeft(maxLength - text.length);
+  const left = maxLength === undefined ? undefined : messages.charactersLeft(Math.max(0, maxLength - text.length));
+  // Her harfte değil, yalnızca alan dolunca söylenir: yazılan harfin neden gelmediği anlaşılsın.
+  useAnnounce(maxLength !== undefined && text.length >= maxLength ? left : undefined, useRef(false));
   const { fontFamily, fontSize } = t.field.type[size];
   const roomyInput = useRoomyInput();
   return (

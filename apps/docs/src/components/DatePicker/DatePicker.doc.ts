@@ -28,6 +28,7 @@ export default {
   behavior: [
     { topic: 'Yazınca', text: 'Alan yazarken susar. Alandan çıkınca ya da Enter ile okur. "12232026" da okunur.' },
     { topic: 'Hata hâli', text: 'Okunamayan yazı silinmez, yerinde kalır. Altında ne yazılacağı söylenir ve uygulamaya `null` gider.' },
+    { topic: 'Form', text: 'Okunamayan tarihle form gönderilmez. Tarayıcı altta yazan cümleyi söyler ve odağı alana getirir.' },
     { topic: 'Dil', text: 'Türkçede gün önce yazılır: 23.12.2026. İngilizcede ay önce yazılır: 12/23/2026.' },
     { topic: 'Dar pencere', text: 'Takvim alttan gelen panelde açılır. Haftanın yedi günü 360 px telefonda da yan yanadır. 336 px altında gün, ay ve yıl ayrı seçilir.' },
     { topic: 'Sınırlar', text: '`min` ve `max` hem yazılan tarihte hem takvimde geçerlidir.' },

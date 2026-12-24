@@ -24,6 +24,7 @@ export default {
   ],
   behavior: [
     { topic: 'Sıra', text: '`onChange` seçilenleri dokunma sırasıyla değil, listenin sırasıyla verir.' },
+    { topic: 'Listede olmayan seçim', text: 'Süzülen ya da henüz gelmeyen seçenek seçili kalır. `onChange` ve form onu listeden önce verir.' },
     { topic: 'Dar kap', text: 'Yatay dizi sığarsa tek satırdır, sığmazsa hepsi alt alta iner. Bir satırda iki, altında bir seçenek kalmaz.' },
     { topic: 'Hata hâli', text: '`message` grubun altına gelir. `not-yet` seçimin tamamını çerçeveler, `correct` yalnızca seçilenleri yeşile boyar.' },
     { topic: 'Salt okunur', text: 'Seçim görünür ve okunur, dokunuş değiştirmez.' },

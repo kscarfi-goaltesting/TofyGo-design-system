@@ -25,7 +25,10 @@ export interface ListItemProps extends CommonProps, NamedProps {
   icon?: IconData | undefined;
   /** İkonun yerine duran parça: Avatar, Image, Stamp. */
   leading?: ReactNode | undefined;
-  /** Sondaki bilgi: Badge, sayı. Dokunulan satırda ok kendiliğinden gelir. */
+  /**
+   * Sondaki bilgi: Badge, sayı. Dokunulan satırda ok kendiliğinden gelir.
+   * Basılan satır ekran okuyucuda tek öğedir: buraya konan buton ya da Switch'e ulaşılmaz.
+   */
   trailing?: ReactNode | undefined;
   /** Verilirse satır buton olur. */
   onPress?: (() => void) | undefined;

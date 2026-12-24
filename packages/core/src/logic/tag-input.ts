@@ -41,8 +41,8 @@ export function tagInput(config: { max?: number | undefined; tags?: readonly str
     }
     const news: TagNews =
       added.length > 0 ? { type: 'added', tags: added } : over.length > 0 ? { type: 'full', tags: over } : { type: 'duplicate', tags: repeated };
-    // Sığmayan etiket alanda kalır; yazılan kaybolmaz.
-    return { tags, text: over.length > 0 && text === '' ? over.join(', ') : text, news };
+    // Sığmayan etiketler, yarım kalan yazıyla birlikte alanda kalır; yazılan kaybolmaz.
+    return { tags, text: over.length > 0 ? [...over, text.trimStart()].filter(Boolean).join(', ') : text, news };
   };
   const remove = (state: TagInputState, tag: string | undefined): TagInputState =>
     tag === undefined || !state.tags.includes(tag)
@@ -80,7 +80,7 @@ export interface TagInputOptions {
 /** Etiket alanı. `news` duyurulur: eklenen ve kaldırılan etiket sesle de söylenir. */
 export function useTagInput(options: TagInputOptions = {}) {
   const { tags: given, defaultTags = [], onChange, max } = options;
-  const [tags, setTags] = useControllableState({ value: given, defaultValue: defaultTags, onChange });
+  const [tags, setTags, resetTags] = useControllableState({ value: given, defaultValue: defaultTags, onChange });
   const [draft, setDraft] = useState<Omit<TagInputState, 'tags'>>({ text: '', news: null });
   const send = (event: TagInputEvent) => {
     const next = tagInput({ max }).reduce({ tags, ...draft }, event);
@@ -95,5 +95,10 @@ export function useTagInput(options: TagInputOptions = {}) {
     add: (text?: string) => send({ type: 'add', text }),
     remove: (tag: string) => send({ type: 'remove', tag }),
     back: () => send({ type: 'back' }),
+    /** Etiketler ilk hâline döner, yarım kalan yazı silinir. */
+    reset: () => {
+      resetTags();
+      setDraft({ text: '', news: null });
+    },
   };
 }

@@ -12,13 +12,14 @@ import { StateLayer } from '../internal/StateLayer.tsx';
 
 export interface PaginationProps extends CorePaginationProps, NativeProps {}
 
-export function Pagination({ label, page, pageCount, onChange, size = 'md', disabled: off, testID, style, ref }: PaginationProps) {
+export function Pagination({ label, page, pageCount: given, onChange, size = 'md', disabled: off, testID, style, ref }: PaginationProps) {
   const disabled = useDisabled(off);
   const messages = useMessages(PaginationTexts);
   const t = useTokens();
   const token = t.pagination;
   const { reached, onLayout } = useContainer();
-  const pages = usePagination({ page, pageCount, onPageChange: onChange });
+  const pages = usePagination({ page, pageCount: given, onPageChange: onChange });
+  const { pageCount } = pages;
   const said = messages.current(pages.page, pageCount);
   const asked = useAnnounceChange(said);
   if (pageCount <= 1) return null;

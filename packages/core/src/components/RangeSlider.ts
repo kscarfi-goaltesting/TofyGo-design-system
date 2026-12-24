@@ -17,11 +17,20 @@ export interface RangeSliderProps extends CommonProps {
   onChange?: ((value: [number, number]) => void) | undefined;
   /** Parmak kalkınca bir kez çalışır. */
   onChangeEnd?: ((value: [number, number]) => void) | undefined;
-  /** Kabul edilen en küçük değer. */
+  /**
+   * Kabul edilen en küçük değer.
+   * @default 0
+   */
   min?: number | undefined;
-  /** Kabul edilen en büyük değer. */
+  /**
+   * Kabul edilen en büyük değer. Adıma denk gelmezse son tam adımda durulur.
+   * @default 100
+   */
   max?: number | undefined;
-  /** Bir adımda değişen miktar. */
+  /**
+   * Bir adımda değişen miktar.
+   * @default 1
+   */
   step?: number | undefined;
   /** Değeri okunur yazar: `20 min`. Ekran okuyucu da bunu söyler. */
   formatValue?: ((value: number) => string) | undefined;

@@ -1,16 +1,14 @@
 import { useEffect, useEffectEvent } from 'react';
 
+/** Sayfanın olaylarını, öğeler görmeden önce dinler. Dönen işlev dinlemeyi bitirir. */
+export function listenAll<Name extends keyof WindowEventMap>(names: readonly Name[], listener: (event: WindowEventMap[Name]) => void): () => void {
+  const life = new AbortController();
+  for (const name of names) window.addEventListener(name, listener, { capture: true, signal: life.signal });
+  return () => life.abort();
+}
+
 /** Hareket sürerken ekrana dokunulursa ya da tuşa basılırsa haber verir. Dokunuş hareketi son durumuna getirir. */
 export function useInterrupt(active: boolean, onInterrupt: () => void): void {
   const interrupt = useEffectEvent(onInterrupt);
-  useEffect(() => {
-    if (!active) return;
-    const stop = () => interrupt();
-    window.addEventListener('pointerdown', stop, true);
-    window.addEventListener('keydown', stop, true);
-    return () => {
-      window.removeEventListener('pointerdown', stop, true);
-      window.removeEventListener('keydown', stop, true);
-    };
-  }, [active]);
+  useEffect(() => (active ? listenAll(['pointerdown', 'keydown'], () => interrupt()) : undefined), [active]);
 }

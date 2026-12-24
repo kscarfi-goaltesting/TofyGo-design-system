@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { formatNumber, ProgressBarTexts, useLocale, useMessages, warnOnce, type ProgressBarProps as CoreProgressBarProps } from '@tofygo/core';
+import { clampNumber, formatNumber, ProgressBarTexts, ratioOf, useLocale, useMessages, warnOnce, type ProgressBarProps as CoreProgressBarProps } from '@tofygo/core';
 import { CheckCircleIcon } from '@tofygo/icons';
 import { useTofy, useTokens } from '../TofyProvider/context.ts';
 import { useRowItem } from '../internal/container.tsx';
@@ -17,13 +17,15 @@ const wait = fromTokens<Keyframes>((t) => {
   return { '0%': { transform: [{ translateX: '0%' }] }, '50%': { transform: [{ translateX: far }] }, '100%': { transform: [{ translateX: '0%' }] } };
 });
 
-export function ProgressBar({ label, hideLabel, value, max = 100, valueLabel, size = 'md', testID, style, ref }: ProgressBarProps) {
+export function ProgressBar({ label, hideLabel, value, max: whole = 100, valueLabel, size = 'md', testID, style, ref }: ProgressBarProps) {
   const messages = useMessages(ProgressBarTexts);
   const { locale } = useLocale();
   const { audience } = useTofy();
   const t = useTokens();
   const rowItem = useRowItem();
-  const number = value === null ? null : Math.min(Math.max(value, 0), max);
+  // Boş ders ya da daha gelmemiş sayı: çubuk boş durur.
+  const max = clampNumber(whole, { min: 0 });
+  const number = value === null ? null : clampNumber(value, { min: 0, max });
   const written = [number ?? 0, max].map((part) => formatNumber(part, locale)) as [string, string];
   const text = number === null ? messages.unknown : (valueLabel ?? messages.short(...written));
   if (audience === 'child' && valueLabel?.includes('%')) warnOnce('progress-bar:percent', `Çocuk ekranında yüzde yazılmaz: "${valueLabel}". "6 / 10" gibi sayılabilen bir şey yaz.`);
@@ -38,14 +40,14 @@ export function ProgressBar({ label, hideLabel, value, max = 100, valueLabel, si
           { height: '100%', borderRadius: radius, backgroundColor: full },
           number === null
             ? [{ width: `${sizes.waitWidth * 100}%` }, animate([wait(t), t.motion.loading, { loop: true }])]
-            : [{ transform: [{ translateX: `${(number / max - 1) * 100}%` }] }, transition(t.motion.progress, 'transform')],
+            : [{ transform: [{ translateX: `${(ratioOf(number, max) - 1) * 100}%` }] }, transition(t.motion.progress, 'transform')],
         ]}
       />
     </View>
   );
   const count = (
     <View style={[styles.value, { gap: t.space.xs }]}>
-      <Mark icon={CheckCircleIcon} visible={number === max} tone="correct" />
+      <Mark icon={CheckCircleIcon} visible={max > 0 && number === max} tone="correct" />
       <Text style={[sizes.value, styles.number, { color: t.text.soft }]}>{text}</Text>
     </View>
   );

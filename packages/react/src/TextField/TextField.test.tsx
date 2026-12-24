@@ -6,6 +6,23 @@ import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { TextField } from './TextField.tsx';
 
 describe('TextField', () => {
+  it('alan dolunca neden yazılmadığını söyler, sınır yoksa bölge de yoktur', async () => {
+    const { container, getByLabelText } = await render(
+      <>
+        <TextField label="Class" maxLength={4} defaultValue="To" />
+        <TextField label="School" />
+      </>,
+    );
+    const [status, ...rest] = container.querySelectorAll('[role="status"]');
+    expect(rest).toEqual([]);
+    await userEvent.click(getByLabelText('Class'));
+    await userEvent.keyboard('{End}f');
+    expect(status!.textContent).toBe('');
+    await userEvent.keyboard('y');
+    await expect.element(getByLabelText('Class')).toHaveValue('Tofy');
+    expect(status!.textContent).toBe('The field is full.');
+  });
+
   it('etiketi, açıklaması ve sonucu alana bağlıdır', async () => {
     const { getByLabelText } = await render(<TextField label="Email" description="One report a week." status="not-yet" message="Add the part after the @ sign." />, { audience: 'adult' });
     const field = getByLabelText('Email');

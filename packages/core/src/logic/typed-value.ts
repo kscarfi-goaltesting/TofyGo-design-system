@@ -24,10 +24,10 @@ export interface TypedValueOptions {
  * Okunamayan yazı silinmez: yerinde kalır, altında ne yapılacağı yazar ve değer boşalır, form eskisini göndermez.
  */
 export function useTypedValue({ value, defaultValue, onChange, read, write, refuse, invalid, say = (show) => show() }: TypedValueOptions) {
-  const [held, setHeld] = useControllableState<string | null>({ value, defaultValue: defaultValue ?? null, onChange });
+  const [held, setHeld, resetHeld] = useControllableState<string | null>({ value, defaultValue: defaultValue ?? null, onChange });
   const [expected, setExpected] = useState(held);
   const [draft, setDraft] = useState<string | null>(null);
-  const [problem, setProblem] = useState<{ draft: string; said: string }>();
+  const [problem, setProblem] = useState<{ draft: string; said: string; shown: boolean }>();
   const settle = (next: string | null, left: string | null) => {
     setExpected(next);
     setHeld(next);
@@ -39,7 +39,7 @@ export function useTypedValue({ value, defaultValue, onChange, read, write, refu
     setDraft(null);
   }
   // Cümle, söylendiği yazıya aittir: yazı değişince ya da gidince o da gider.
-  const said = problem?.draft === draft ? problem?.said : undefined;
+  const own = problem?.draft === draft ? problem : undefined;
   return {
     value: held,
     text: draft ?? (held === null ? '' : write(held)),
@@ -54,10 +54,18 @@ export function useTypedValue({ value, defaultValue, onChange, read, write, refu
       const refused = next === null ? invalid : refuse(next);
       if (!refused) return settle(next, null);
       settle(null, draft);
-      say(() => setProblem({ draft, said: refused }));
+      setProblem({ draft, said: refused, shown: false });
+      say(() => setProblem({ draft, said: refused, shown: true }));
     },
     choose: (next: string | null) => settle(next, null),
+    /** İlk değere döner, yarım kalan yazı silinir. */
+    reset: () => {
+      setDraft(null);
+      resetHeld();
+    },
+    /** Yazılanın neden olmadığı. Cümle ekrana gelmeden de bellidir: form bu sırada gönderilmez. */
+    problem: own?.said,
     /** Alanın söyledikleri: yazılan okunamadıysa uygulamanın cümlesinin yerine bizimki geçer. */
-    result: (field: Pick<FieldProps, 'status' | 'message'>): Pick<FieldProps, 'status' | 'message'> => (said ? { status: 'not-yet', message: said } : { status: field.status, message: field.message }),
+    result: (field: Pick<FieldProps, 'status' | 'message'>): Pick<FieldProps, 'status' | 'message'> => (own?.shown ? { status: 'not-yet', message: own.said } : { status: field.status, message: field.message }),
   };
 }

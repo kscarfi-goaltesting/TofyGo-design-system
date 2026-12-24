@@ -180,4 +180,25 @@ describe('Combobox', () => {
     const arrow = buttons[1]!.querySelector('.tg-icon')!.getBoundingClientRect();
     expect(box.right - arrow.x - arrow.width / 2).toBeCloseTo(28, 0);
   });
+
+  it('bin seçenekte yüz satır çizilir; sonu yazmaya devam etmeyi söyler, seçilen ad durur', async () => {
+    const onChange = vi.fn();
+    const many = Array.from({ length: 1000 }, (_, index) => ({ value: String(index), label: `City ${index}` }));
+    await render(combobox({ options: many, defaultValue: '777', onChange }));
+    await expect.element(field()).toHaveValue('City 777');
+    await userEvent.fill(field(), 'city');
+    await expect.poll(() => names().length).toBe(100);
+    await expect.poll(status).toBe('Keep typing to see more.');
+    const notice = page.getByRole('dialog').or(page.elementLocator(document.querySelector('.tg-overlay')!)).getByText('Keep typing to see more.');
+    await expect.element(notice).toBeInTheDocument();
+    await userEvent.fill(field(), 'city 99');
+    await expect.poll(() => names().length).toBe(19);
+    await expect.element(notice).not.toBeInTheDocument();
+    await expect.poll(status).toContain('19');
+    // Yarım yazı bırakılınca listede çizilmeyen seçim geri gelir.
+    await userEvent.fill(field(), 'nowhere');
+    await userEvent.tab();
+    await expect.element(field()).toHaveValue('City 777');
+    expect(onChange).not.toHaveBeenCalled();
+  });
 });

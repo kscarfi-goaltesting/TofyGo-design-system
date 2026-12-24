@@ -1,15 +1,17 @@
-import { formatNumber, RangeSliderTexts, useControllableState, useLocale, useMessages, type RangeSliderProps as CoreRangeSliderProps } from '@tofygo/core';
+import { clampNumber, formatNumber, RangeSliderTexts, sliderLimits, useControllableState, useLocale, useMessages, type RangeSliderProps as CoreRangeSliderProps } from '@tofygo/core';
 import { useDisabled } from '../internal/disabled.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { SliderBox } from '../internal/slider.tsx';
 
 export interface RangeSliderProps extends CoreRangeSliderProps, NativeProps {}
 
-export function RangeSlider({ startLabel, endLabel, value, defaultValue, onChange, onChangeEnd, min = 0, max = 100, step = 1, formatValue, size = 'md', disabled: off, ...rest }: RangeSliderProps) {
+export function RangeSlider({ startLabel, endLabel, value, defaultValue, onChange, onChangeEnd, min, max, step, formatValue, size = 'md', disabled: off, ...rest }: RangeSliderProps) {
   const disabled = useDisabled(off);
   const { locale } = useLocale();
   const words = useMessages(RangeSliderTexts);
-  const [now, setNow] = useControllableState<readonly [number, number]>({ value, defaultValue: defaultValue ?? [min, max], onChange: ([from, to]) => onChange?.([from, to]) });
+  const limits = sliderLimits({ min, max, step });
+  const [held, setNow] = useControllableState<readonly [number, number]>({ value, defaultValue: defaultValue ?? [limits.min, limits.max], onChange: onChange && (([from, to]) => onChange([from, to])) });
+  const now = held.map((value) => clampNumber(value, limits)) as [number, number];
   const format = formatValue ?? ((amount: number) => formatNumber(amount, locale));
   return (
     <SliderBox
@@ -18,7 +20,7 @@ export function RangeSlider({ startLabel, endLabel, value, defaultValue, onChang
       values={now}
       onChange={([from, to]) => setNow([from!, to!])}
       onChangeEnd={([from, to]) => onChangeEnd?.([from!, to!])}
-      limits={{ min, max, step }}
+      limits={limits}
       format={format}
       text={words.value(format(now[0]), format(now[1]))}
       size={size}

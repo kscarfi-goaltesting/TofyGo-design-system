@@ -11,9 +11,12 @@ export function isDevelopment(): boolean {
 
 const warned = new Set<string>();
 
-/** Geliştiriciye uyarı yazar. Aynı anahtar bir kez yazılır, üründe hiç yazılmaz. */
-export function warnOnce(key: string, message: string): void {
-  if (warned.has(key) || !isDevelopment()) return;
+/**
+ * Geliştiriciye uyarı yazar. Aynı anahtar bir kez yazılır, üründe hiç yazılmaz.
+ * Koşul anahtarın önüne yazılır: `warnOnce(count > 5 && 'ad:sayı', '…')`. Dışarıdaki `if` ürün paketinde kalır, buradaki elenir.
+ */
+export function warnOnce(key: string | false, message: string): void {
+  if (!key || warned.has(key) || !isDevelopment()) return;
   warned.add(key);
   console.warn(`[TofyGo] ${message}`);
 }

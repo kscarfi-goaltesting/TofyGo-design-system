@@ -2,6 +2,7 @@ import { useControllableState, type SwitchProps as CoreSwitchProps } from '@tofy
 import { CheckIcon } from '@tofygo/icons';
 import { Choice } from '../internal/choice.tsx';
 import { useDisabled } from '../internal/disabled.ts';
+import { useFormField } from '../internal/form-field.ts';
 import { Mark } from '../internal/Mark.tsx';
 import type { WebFieldProps, WebProps } from '../internal/web-props.ts';
 
@@ -12,10 +13,10 @@ export interface SwitchProps extends CoreSwitchProps, WebProps<HTMLInputElement>
 
 export function Switch({ label, description, checked, defaultChecked = false, onChange, size = 'md', disabled: off, name, value, form, testID, className, id, ref }: SwitchProps) {
   const disabled = useDisabled(off);
-  const [on, setOn] = useControllableState({ value: checked, defaultValue: defaultChecked, onChange });
+  const [on, setOn, reset] = useControllableState({ value: checked, defaultValue: defaultChecked, onChange });
   return (
     <Choice
-      ref={ref}
+      ref={useFormField(reset, [ref])}
       id={id}
       className={className}
       type="checkbox"

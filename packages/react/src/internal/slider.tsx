@@ -1,7 +1,8 @@
 import { useEffect, useEffectEvent, useId, useRef, useState, type CSSProperties, type PointerEvent } from 'react';
-import { nearestThumb, sliderNotches, sliderRatio, sliderValue, useSliderMoves, type SliderLimits, type SliderSize } from '@tofygo/core';
+import { nearestThumb, ratioOf, sliderNotches, sliderValue, useSliderMoves, type SliderLimits, type SliderSize } from '@tofygo/core';
 import { useEffects } from '../TofyProvider/context.ts';
 import { cx } from './cx.ts';
+import { useFormField } from './form-field.ts';
 import type { WebFieldProps, WebProps } from './web-props.ts';
 
 /** Parmak yana bu kadar kayınca sürükleme başlar. Daha erken başlasa sayfayı kaydıran parmak değeri değiştirirdi. */
@@ -14,6 +15,8 @@ export interface SliderBoxProps extends WebProps<HTMLDivElement>, Omit<WebFieldP
   values: readonly number[];
   onChange: (values: readonly number[]) => void;
   onChangeEnd: (values: readonly number[]) => void;
+  /** Form sıfırlandı. */
+  onReset: () => void;
   limits: SliderLimits;
   format: (value: number) => string;
   /** Sağ üstte yazan değer. */
@@ -39,7 +42,7 @@ interface Grab {
  * Slider ve RangeSlider'ın şeridi. Klavye, form ve ekran okuyucu görünmeyen gerçek `input type="range"` ile çalışır;
  * sürükleme burada yapılır: topuz parmağı izler, bırakınca en yakın adıma oturur.
  */
-export function SliderBox({ label, names, values, onChange, onChangeEnd, limits, format, text, size, disabled, name, form, testID, className, id, ref }: SliderBoxProps) {
+export function SliderBox({ label, names, values, onChange, onChangeEnd, onReset, limits, format, text, size, disabled, name, form, testID, className, id, ref }: SliderBoxProps) {
   const root = useId();
   const effects = useEffects();
   const lane = useRef<HTMLDivElement>(null);
@@ -50,7 +53,7 @@ export function SliderBox({ label, names, values, onChange, onChangeEnd, limits,
   const [settling, setSettling] = useState(false);
   const moves = useSliderMoves({ values, onChange, onChangeEnd, limits });
   const notches = sliderNotches(limits);
-  const ratios = values.map((value, index) => (held?.thumb === index ? held.ratio : sliderRatio(value, limits)));
+  const ratios = values.map((value, index) => (held?.thumb === index ? held.ratio : ratioOf(value, limits.max, limits.min)));
   const end = ratios.at(-1)!;
   const start = names ? ratios[0]! : 0;
 
@@ -94,7 +97,7 @@ export function SliderBox({ label, names, values, onChange, onChangeEnd, limits,
   };
 
   return (
-    <div ref={ref} id={id} role={names && 'group'} aria-labelledby={names && `${root}label`} className={cx('tg-slider', className)} data-size={size} data-disabled={disabled || undefined} data-testid={testID}>
+    <div ref={useFormField(onReset, [ref])} id={id} role={names && 'group'} aria-labelledby={names && `${root}label`} className={cx('tg-slider', className)} data-size={size} data-disabled={disabled || undefined} data-testid={testID}>
       <div className="tg-slider__head">
         {names ? (
           <span id={`${root}label`} className="tg-slider__label">

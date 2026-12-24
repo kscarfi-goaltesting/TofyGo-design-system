@@ -7,7 +7,7 @@ import { useEffects } from '../TofyProvider/context.ts';
 import { TofyStage } from '../TofyStage/TofyStage.tsx';
 import { Announce } from '../internal/announce.tsx';
 import { cx } from '../internal/cx.ts';
-import { useInterrupt } from '../internal/interrupt.ts';
+import { listenAll, useInterrupt } from '../internal/interrupt.ts';
 import { usePinned } from '../internal/pinned.ts';
 import { useReducedMotion } from '../internal/reduced-motion.ts';
 import { useMergedRef } from '../internal/refs.ts';
@@ -49,13 +49,13 @@ export function FeedbackBar({ testID, className, id, ref, ...content }: Feedback
  */
 function useLastPress(): RefObject<Element | null> {
   const pressed = useRef<Element | null>(null);
-  useEffect(() => {
-    const look = ({ target }: Event) => {
-      pressed.current = target instanceof Element ? target.closest('button, a[href], [tabindex]') : null;
-    };
-    window.addEventListener('pointerdown', look, true);
-    return () => window.removeEventListener('pointerdown', look, true);
-  }, []);
+  useEffect(
+    () =>
+      listenAll(['pointerdown'], ({ target }) => {
+        pressed.current = target instanceof Element ? target.closest('button, a[href], [tabindex]') : null;
+      }),
+    [],
+  );
   return pressed;
 }
 

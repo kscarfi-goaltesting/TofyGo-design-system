@@ -1,24 +1,27 @@
 import { useRef } from 'react';
-import { Platform, StyleSheet, Text, TextInput, useWindowDimensions, type TextInputInstance, type TextStyle } from 'react-native';
-import { TextFieldTexts, useControllableState, useMessages, type TextareaProps as CoreTextareaProps } from '@tofygo/core';
+import { Platform, StyleSheet, Text, TextInput, type TextInputInstance, type TextStyle } from 'react-native';
+import { realLimit, TextFieldTexts, useControllableState, useMessages, type TextareaProps as CoreTextareaProps } from '@tofygo/core';
 import { useTofy, useTokens } from '../TofyProvider/context.ts';
 import { useAnnounce } from '../internal/announce.ts';
 import { useDisabled } from '../internal/disabled.ts';
 import { useFieldInput, useRoomyInput } from '../internal/field-input.ts';
 import { FieldBox, FieldShell, useFieldLabel } from '../internal/field.tsx';
 import type { NativeProps } from '../internal/native-props.ts';
+import { useTextScale } from '../internal/text-scale.ts';
 
 export interface TextareaProps extends CoreTextareaProps, Omit<NativeProps, 'ref'> {
   /** Yazı alanına ulaşır: `ref.current?.focus()`. */
   ref?: React.Ref<TextInputInstance> | undefined;
 }
 
-export function Textarea({ value, defaultValue = '', onChange, onBlur, placeholder, minRows = 3, maxRows = 8, maxLength, lang, size = 'md', disabled: off, readOnly, testID, style, ref, ...field }: TextareaProps) {
+export function Textarea({ value, defaultValue = '', onChange, onBlur, placeholder, minRows, maxRows, maxLength: most, lang, size = 'md', disabled: off, readOnly, testID, style, ref, ...field }: TextareaProps) {
   const disabled = useDisabled(off);
+  const maxLength = realLimit(most);
+  const least = realLimit(minRows) ?? 3;
   const messages = useMessages(TextFieldTexts);
   const { audience } = useTofy();
   const t = useTokens();
-  const { fontScale } = useWindowDimensions();
+  const grown = useTextScale(t.textarea.type.lineHeight);
   const input = useFieldInput({ ref, disabled, readOnly });
   const roomyInput = useRoomyInput();
   const [text, setText] = useControllableState({ value, defaultValue, onChange });
@@ -27,7 +30,7 @@ export function Textarea({ value, defaultValue = '', onChange, onBlur, placehold
   // Her harfte değil, yalnızca alan dolunca söylenir: yazılan harfin neden gelmediği anlaşılsın.
   useAnnounce(full ? left : undefined, useRef(false));
   const space = t.textarea.paddingBlock[size];
-  const rows = (count: number) => count * t.textarea.type.lineHeight * fontScale + space * 2;
+  const rows = (count: number) => count * t.textarea.type.lineHeight * grown + space * 2;
   return (
     <FieldShell {...field} style={style} aside={left !== undefined && <Text style={[t.type.helper, { color: t.text.soft }]}>{left}</Text>}>
       <FieldBox size={size} status={field.status} disabled={disabled} readOnly={readOnly} multiline focused={input.focused} onPress={input.focus}>
@@ -47,7 +50,7 @@ export function Textarea({ value, defaultValue = '', onChange, onBlur, placehold
           autoComplete={audience === 'child' ? 'off' : undefined}
           maxLength={maxLength}
           accessibilityLanguage={lang}
-          style={[roomyInput, styles.input, t.textarea.type, { color: input.color, minHeight: rows(minRows), maxHeight: rows(Math.max(minRows, maxRows)), paddingVertical: space }]}
+          style={[roomyInput, styles.input, t.textarea.type, { color: input.color, minHeight: rows(least), maxHeight: rows(Math.max(least, realLimit(maxRows) ?? 8)), paddingVertical: space }]}
         />
       </FieldBox>
     </FieldShell>

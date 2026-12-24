@@ -17,6 +17,9 @@ export interface FeedbackBarProps extends CommonProps {
   onAction: () => void;
   /** Aynı sonuç arka arkaya gelirse değişir: `flow.attempts`. Çubuk ve ses baştan başlar. */
   playKey?: string | number | undefined;
-  /** Tofy görünmesin istenirse `false`. */
+  /**
+   * Tofy görünmesin istenirse `false`.
+   * @default true
+   */
   tofy?: boolean | undefined;
 }

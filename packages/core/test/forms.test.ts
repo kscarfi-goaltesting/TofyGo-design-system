@@ -21,6 +21,10 @@ import {
   tagInput,
   toggleAll,
   toggleSelected,
+  ratioOf,
+  realLimit,
+  realNumber,
+  toggleOption,
 } from '../src/logic/index.ts';
 
 describe('sayı alanı', () => {
@@ -70,6 +74,19 @@ describe('sayı alanı', () => {
     expect(snapNumber(99, { min: 5, max: 60, step: 5 })).toBe(60);
     expect(snapNumber(7.3)).toBe(7.3);
     expect(clampNumber(-1, { min: 0 })).toBe(0);
+  });
+
+  it('geçersiz sayı sınırda durur, oran hep 0 ile 1 arasındadır', () => {
+    for (const wrong of [Number.NaN, Infinity, -Infinity, null as never]) {
+      expect(clampNumber(wrong)).toBe(0);
+      expect(ratioOf(wrong, 10), String(wrong)).toBeGreaterThanOrEqual(0);
+      expect(ratioOf(3, wrong)).toBe(0);
+      expect(realLimit(wrong)).toBeUndefined();
+      expect(realNumber(wrong)).toBeUndefined();
+    }
+    expect(clampNumber(Number.NaN, { min: 5, max: 9 })).toBe(5);
+    expect([ratioOf(5, 10), ratioOf(15, 10), ratioOf(-5, 10), ratioOf(4, 6, 2), ratioOf(3, 0), ratioOf(3, -4), ratioOf(2, 2, 2)]).toEqual([0.5, 1, 0, 0.5, 0, 0, 0]);
+    expect([realNumber(-2), realLimit(-2), realLimit(0), realLimit(4)]).toEqual([-2, undefined, undefined, 4]);
   });
 });
 
@@ -138,6 +155,11 @@ describe('etiket alanı', () => {
 
   it('boşluktan etiket çıkmaz', () => {
     expect(runMachine(field, [{ type: 'add', text: '  ' }]).tags).toEqual([]);
+  });
+
+  it('sınırı aşan listenin sığmayan bütün parçaları yazılı kalır', () => {
+    expect(runMachine(field, [{ type: 'write', text: 'a,b,c,d, e,f' }])).toMatchObject({ tags: ['a', 'b', 'c'], text: 'd, e, f' });
+    expect(runMachine(field, [{ type: 'add', text: 'a,b,c,d,e' }])).toMatchObject({ tags: ['a', 'b', 'c'], text: 'd, e' });
   });
 });
 
@@ -216,5 +238,11 @@ describe('seçim', () => {
     expect(toggleAll(['a', 'b'], ['a', 'z'])).toEqual(['z', 'a', 'b']);
     expect(toggleAll(['a', 'b'], ['z', 'a', 'b'])).toEqual(['z']);
     expect(selectionExtent([], ['a'])).toBe('none');
+  });
+
+  it('listede olmayan seçim yerinde kalır, kalanı listenin sırasıyla gelir', () => {
+    const options = [{ value: 'a' }, { value: 'b' }, { value: 'c' }];
+    expect(toggleOption(options, ['z', 'c'], 'a')).toEqual(['z', 'a', 'c']);
+    expect(toggleOption(options, ['z', 'c'], 'c')).toEqual(['z']);
   });
 });

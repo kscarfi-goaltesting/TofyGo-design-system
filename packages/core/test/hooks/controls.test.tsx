@@ -24,6 +24,9 @@ import {
   useToastQueue,
   useTypeahead,
   type UploadEntry,
+  resetWarnings,
+  useHighest,
+  useTypedValue,
 } from '../../src/logic/index.ts';
 import { fakeClock, fixedRandom } from '../helpers.ts';
 
@@ -179,6 +182,35 @@ describe('form alanları', () => {
     clock.advance(1500);
     expect(result.current('i', 2)).toBe(1);
   });
+
+  it('sıfırlanınca ilk değer, yarım kalan yazı silinmiş olarak gelir', async () => {
+    const onChange = vi.fn();
+    const number = await renderHook(() => useNumberInput({ defaultValue: 20, onChange }));
+    await number.act(() => number.result.current.write('45'));
+    await number.act(() => number.result.current.commit());
+    await number.act(() => number.result.current.write('4'));
+    await number.act(() => number.result.current.reset());
+    expect(number.result.current).toMatchObject({ text: '20', value: 20 });
+    expect(onChange.mock.calls.flat()).toEqual([45, 20]);
+
+    const typed = await renderHook(() => useTypedValue({ defaultValue: null, read: (text) => (text === 'ok' ? text : null), write: String, refuse: () => undefined, invalid: 'Write ok', say: () => {} }));
+    await typed.act(() => typed.result.current.type('no'));
+    await typed.act(() => typed.result.current.commit());
+    // Cümle ekrana sonra çıkabilir; formu durduran bilgi beklemez.
+    expect(typed.result.current).toMatchObject({ text: 'no', problem: 'Write ok' });
+    expect(typed.result.current.result({}).message).toBeUndefined();
+    await typed.act(() => typed.result.current.reset());
+    expect(typed.result.current).toMatchObject({ text: '', problem: undefined });
+  });
+
+  it('dışarıdan yönetilen değer sıfırlanınca ilk değerini uygulamadan ister', async () => {
+    const onChange = vi.fn();
+    const { result, rerender, act } = await renderHook((value?: string) => useControllableState({ value: value ?? 'a', defaultValue: '', onChange }), { initialProps: 'a' });
+    await rerender('b');
+    await act(() => result.current[2]());
+    expect(onChange).toHaveBeenLastCalledWith('a');
+    expect(result.current[0]).toBe('b');
+  });
 });
 
 describe('oyunlar', () => {
@@ -297,5 +329,46 @@ describe('ebeveyn kapısı ve haberler', () => {
     expect(result.current.current?.content).toBe('bir');
     await act(() => clock.advance(6000));
     expect(result.current.current).toBeNull();
+  });
+});
+
+describe('geliştirici uyarıları', () => {
+  const heard = async (check: () => Promise<void>) => {
+    resetWarnings();
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    await check();
+    const said = warn.mock.calls.map(([text]) => String(text));
+    warn.mockRestore();
+    return said;
+  };
+
+  it('`onChange` olmadan verilen değer değiştirilmek istenince uyarır; okumak uyarmaz', async () => {
+    const said = await heard(async () => {
+      const { result, act } = await renderHook(() => useControllableState({ value: 'a', defaultValue: '' }));
+      expect(console.warn).not.toHaveBeenCalled();
+      await act(() => result.current[1]('b'));
+      expect(result.current[0]).toBe('a');
+    });
+    expect(said).toHaveLength(1);
+    expect(said[0]).toContain('onChange');
+  });
+
+  it('değer sonradan verilir ya da geri alınırsa uyarır', async () => {
+    const said = await heard(async () => {
+      const { rerender } = await renderHook((value?: string) => useControllableState({ value, defaultValue: '', onChange: () => {} }));
+      expect(console.warn).not.toHaveBeenCalled();
+      await rerender('a');
+    });
+    expect(said).toHaveLength(1);
+  });
+
+  it('en yüksek değer geçersiz sayıyla bozulmaz, sonsuz çizime girmez', async () => {
+    const { result, rerender } = await renderHook((value?: number) => useHighest(value ?? 0, { name: 'Test' }), { initialProps: Number.NaN });
+    expect(result.current).toBe(0);
+    await rerender(5);
+    await rerender(Number.NaN);
+    expect(result.current).toBe(5);
+    await rerender(Infinity);
+    expect(result.current).toBe(5);
   });
 });

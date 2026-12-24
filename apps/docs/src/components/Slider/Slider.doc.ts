@@ -27,6 +27,7 @@ export default {
     { topic: 'Basınca', text: 'Şeridin neresine basılırsa topuz oraya gelir. Topuzdan tutunca sıçramaz.' },
     { topic: 'Sayfayı kaydırmak', text: 'Parmak yukarı ya da aşağı giderse sayfa kayar, değer değişmez.' },
     { topic: 'Bildirim', text: '`onChange` her adımda, `onChangeEnd` parmak ya da tuş kalkınca bir kez çağrılır. Kayıt ikincide yapılır.' },
+    { topic: 'Adım', text: '`max`, adımın tam katı olmalı. Değilse son tam adımda durulur ve geliştirme sırasında konsol söyler.' },
     { topic: 'Boylar', text: 'Şeridin yüksekliği aynı boydaki butonla birdir. Dokunma alanı her boyda en az 48 px.' },
     { topic: 'Kapalıyken', text: 'Seçilen kısım soluk da olsa şeritten ayrılır, değer okunur. Topuz iki temada da parlamaz.' },
     { topic: 'Dar kap', text: 'Şerit kabını doldurur ve onunla kısalır. Topuz ve dokunma alanı küçülmez.' },

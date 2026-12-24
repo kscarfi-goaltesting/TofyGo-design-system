@@ -5,7 +5,6 @@ import {
   isPawDone,
   journey,
   journeyStop,
-  keepHighest,
   lessonProgress,
   orderSkills,
   pawProgress,
@@ -17,18 +16,6 @@ import {
   visitedWeek,
   type JourneyEvent,
 } from '../src/logic/index.ts';
-
-describe('kazanım geri alınmaz', () => {
-  it('iki değerden büyüğü kalır', () => {
-    expect(keepHighest(6, 4)).toBe(6);
-    expect(keepHighest(6, 7)).toBe(7);
-    expect(keepHighest(6, Number.NaN)).toBe(6);
-  });
-
-  it('ilk değer geçersizse sonraki geçerli değeri alır', () => {
-    expect(keepHighest(Number.NaN, 3)).toBe(3);
-  });
-});
 
 describe('ders ilerlemesi', () => {
   it('sınırın dışına çıkmaz', () => {

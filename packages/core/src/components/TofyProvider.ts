@@ -18,7 +18,7 @@ export interface TofyProviderProps {
   contrast?: 'normal' | 'high' | 'auto' | undefined;
   /** `auto` cihazın hareket ayarına uyar. `reduce` hareketi her zaman azaltır. */
   motion?: 'auto' | 'reduce' | undefined;
-  /** Hazır metinlerin dili. Çocuk ekranında İngilizce kalır. */
+  /** Hazır sözlerin dili: buton, ileti ve ekran okuyucu metni. Sizin yazdığınız soru ve şıklar değişmez, İngilizce kalır. */
   locale?: Locale | undefined;
   /** Hazır metinlerden değiştirilenler. */
   messages?: MessageOverrides | undefined;

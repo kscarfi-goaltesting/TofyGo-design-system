@@ -1,6 +1,7 @@
 import type { PickedFile, UploadItem } from '../components/FileUpload.ts';
 import { formatNumber, type Locale } from './locale.ts';
 import { useMachine, type MachineSpec } from './machine.ts';
+import { clampNumber, ratioOf } from './number-input.ts';
 
 /** Dosyanın alınamama nedeni. */
 export type FileIssue = 'type' | 'size' | 'empty' | 'count';
@@ -56,7 +57,7 @@ export function acceptNames(accept: readonly string[] = []): string[] {
 /** Boyutun yazılışı: "2,4 MB" ya da "2.4 MB". */
 export function formatFileSize(bytes: number, locale: Locale): string {
   const units = ['B', 'KB', 'MB', 'GB'] as const;
-  let value = Math.max(0, bytes);
+  let value = clampNumber(bytes, { min: 0 });
   let unit = 0;
   while (value >= 1024 && unit < units.length - 1) {
     value /= 1024;
@@ -107,7 +108,7 @@ export function fileUpload(): MachineSpec<UploadState, UploadEvent> {
           return added.length === 0 ? state : { items: [...state.items, ...added], count: state.count + added.length };
         }
         case 'progress': {
-          const progress = Math.min(1, Math.max(0, event.progress));
+          const progress = ratioOf(event.progress, 1);
           return change(state, event.id, 'loading', (entry) => (progress > (entry.progress ?? -1) ? { ...entry, progress } : entry));
         }
         case 'done':

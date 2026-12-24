@@ -17,6 +17,6 @@ export function toggleSection(open: readonly string[], id: string, multiple = fa
 
 /** Açılıp kapanan bölümler: Accordion. */
 export function useSections({ value, defaultValue = [], onChange, multiple }: SectionsOptions) {
-  const [open, setOpen] = useControllableState<readonly string[]>({ value, defaultValue, onChange: (ids) => onChange?.([...ids]) });
+  const [open, setOpen] = useControllableState<readonly string[]>({ value, defaultValue, onChange: onChange && ((ids) => onChange([...ids])) });
   return { isOpen: (id: string) => open.includes(id), toggle: (id: string) => setOpen(toggleSection(open, id, multiple)) };
 }

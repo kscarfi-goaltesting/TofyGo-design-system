@@ -96,6 +96,7 @@ export const Combobox = {
   loading: 'Loading the list',
   results: (count: number) => counted(count, 'result', 'results'),
   empty: 'No match. Try fewer letters.',
+  more: 'Keep typing to see more.',
 };
 
 export const Calendar = {

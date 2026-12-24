@@ -27,6 +27,7 @@ export default {
   behavior: [
     { topic: 'Türkçe harfler', text: '"istanbul", "İstanbul" ve "ISTANBUL" aynı satırı bulur. "isik" yazan "Işık" sonucunu alır.' },
     { topic: 'Sıra', text: 'Önce yazılanla başlayanlar gelir, sonra içinde geçenler.' },
+    { topic: 'Çok uzun liste', text: 'Bir seferde yüz satır çizilir. Kalanı yazdıkça bulunur, listenin sonunda “Keep typing to see more.” yazar.' },
     { topic: 'Sunucudan gelen liste', text: '`onSearch` verilirse liste süzülmez, gelen seçenekler olduğu gibi görünür. Beklerken `loading` ver; eski sonuçlar durur.' },
     { topic: 'Yarım yazı', text: 'Alandan çıkınca silinir ve son seçilen ad geri gelir. Yazıyı tamamen silmek seçimi de siler.' },
     { topic: 'Dar pencere', text: 'Web’de liste alanın yanında kalır, yazılan yazı görünür. Native’de alttan bir panel gelir, arama panelin içindedir.' },

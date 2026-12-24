@@ -26,6 +26,12 @@ const oneCalendar = {
   load: (id: string) => id === '\0other-calendars' ? ['Buddhist', 'Ethiopic', 'EthiopicAmeteAlem', 'Coptic', 'Hebrew', 'Indian', 'IslamicCivil', 'IslamicTabular', 'IslamicUmalqura', 'Japanese', 'Persian', 'Taiwan'].map((name) => `export { GregorianCalendar as ${name}Calendar } from '@internationalized/date';`).join('\n') : null,
 };
 
+/** Dil süzgeci, attığı dillerin anahtarını boş bırakır: `"ar-AE": void 0`. Boş anahtarlar da pakete girmez. */
+const noEmptyLocales = {
+  name: 'tofygo-bos-diller',
+  renderChunk: (code: string) => (code.includes('": void 0') ? code.replace(/\s*"[a-z]{2}-[A-Z]{2}": void 0,?/g, '') : null),
+};
+
 /** Derlenen kütüphanelerin lisans metinleri tek dosyada toplanır. */
 const licences = {
   name: 'tofygo-lisanslar',
@@ -63,7 +69,7 @@ export default defineConfig({
   deps: { onlyBundle: bundled },
   // Geliştirme uyarılarını uygulamanın derleyicisi ayıklar.
   define: { 'process.env.NODE_ENV': 'process.env.NODE_ENV' },
-  plugins: [devOnly, nativeStore, oneCalendar, optimizeLocales.rolldown({ locales: ['tr-TR', 'en-US'] }), licences],
+  plugins: [devOnly, nativeStore, oneCalendar, optimizeLocales.rolldown({ locales: ['tr-TR', 'en-US'] }), noEmptyLocales, licences],
   banner: { js: "'use client';" },
   outputOptions: { entryFileNames: ({ name }) => `${place(name.replace('\0', ''))}.js`, chunkFileNames: ({ name }) => `${place(name.replace('\0', ''))}.js` },
 });

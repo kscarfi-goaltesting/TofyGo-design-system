@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { createStore, useLatest, useMachine, type MachineSpec, type Store } from './machine.ts';
+import { ratioOf } from './number-input.ts';
 import { soundGate, type SoundGate } from './sound-gate.ts';
 
 /** Mikrofonun bildirdikleri. `level` 0 ile 1 arası ses yüksekliğidir. */
@@ -118,7 +119,7 @@ export function useSpeech(options: SpeechOptions) {
     current.release = gate.speak(cancel);
     send({ type: 'start' });
     current.adapter ??= create.current((event) => {
-      if (event.type === 'level') level.set(Math.min(1, Math.max(0, event.level)));
+      if (event.type === 'level') level.set(ratioOf(event.level, 1));
       else send(event);
     });
     current.adapter.start();

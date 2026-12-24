@@ -12,7 +12,7 @@ export interface WebProps<Element = HTMLElement> {
 
 /** Forma katılan alanlar. */
 export interface WebFieldProps {
-  /** Form gönderilince değerin adı. */
+  /** Form gönderilince değerin adı. Form sıfırlanınca alan ilk değerine döner. */
   name?: string | undefined;
   /** Bağlı olduğu formun kimliği, form dışındaysa. */
   form?: string | undefined;

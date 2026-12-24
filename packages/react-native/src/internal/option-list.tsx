@@ -121,6 +121,7 @@ export function OptionField({ option, placeholder, size, open, onOpen, controls,
   return (
     <FieldBox size={size} status={status} disabled={disabled} readOnly={readOnly} focused={focused} onPress={inactive ? undefined : onOpen}>
       <Pressable
+        android_disableSound
         ref={ref}
         testID={testID}
         role="combobox"

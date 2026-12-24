@@ -15,9 +15,15 @@ export interface TextareaProps extends FieldProps {
   onBlur?: ((value: string) => void) | undefined;
   /** Boş alandaki örnek. Etiketin yerine geçmez. */
   placeholder?: string | undefined;
-  /** Boşken görünen satır sayısı. */
+  /**
+   * Boşken görünen satır sayısı.
+   * @default 3
+   */
   minRows?: number | undefined;
-  /** Bundan sonrası alanın içinde kayar. */
+  /**
+   * Bundan sonrası alanın içinde kayar.
+   * @default 8
+   */
   maxRows?: number | undefined;
   /** Sınır varsa kalan karakter yazıyla söylenir. */
   maxLength?: number | undefined;

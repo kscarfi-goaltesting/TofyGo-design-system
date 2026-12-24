@@ -61,7 +61,7 @@ export default {
       { keys: 'Enter, Boşluk', does: 'Basar. Bağlantı olan satırda yalnızca Enter.' },
     ],
     says: ['Settings, list, 3 items', 'Language English, button', 'Memory Game Find the pairs, button, selected'],
-    notes: ['Listeye `label` ver: ekran okuyucu listenin adını ve kaç satır olduğunu söyler.', 'Sona konan parça dokunulmaz olmalı: yazı, sayı ya da rozet.', 'Basılan satır en az 48 px yüksektir: satırlar aralıksız dizilir, komşu satıra yanlışlıkla basılmaz.'],
+    notes: ['Listeye `label` ver: ekran okuyucu listenin adını ve kaç satır olduğunu söyler.', 'Basılan satırın sonuna buton ya da `Switch` konmaz. Satır tek öğe okunur, ekran okuyucu içindeki butona ulaşamaz.', 'Basılan satır en az 48 px yüksektir: satırlar aralıksız dizilir, komşu satıra yanlışlıkla basılmaz.'],
   },
   related: ['ChildRow', 'ActivityRow', 'DescriptionList', 'Card', 'Switch'],
 } satisfies ComponentDoc;

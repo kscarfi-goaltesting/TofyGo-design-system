@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { StyleSheet, Text, TextInput, useWindowDimensions, View, type TextInputInstance } from 'react-native';
+import { StyleSheet, Text, TextInput, View, type TextInputInstance } from 'react-native';
 import { NumberInputTexts, useLocale, useMessages, useNumberInput, type NumberInputProps as CoreNumberInputProps } from '@tofygo/core';
 import { MinusIcon, PlusIcon } from '@tofygo/icons';
 import { useTokens } from '../TofyProvider/context.ts';
@@ -10,19 +10,20 @@ import { bareInput, useFieldInput } from '../internal/field-input.ts';
 import { FieldAction } from '../internal/field-action.tsx';
 import { FieldBox, FieldShell, useFieldLabel } from '../internal/field.tsx';
 import type { NativeProps } from '../internal/native-props.ts';
+import { useTextScale } from '../internal/text-scale.ts';
 
 export interface NumberInputProps extends CoreNumberInputProps, Omit<NativeProps, 'ref'> {
   /** Yazı alanına ulaşır: `ref.current?.focus()`. */
   ref?: React.Ref<TextInputInstance> | undefined;
 }
 
-export function NumberInput({ value, defaultValue, onChange, min, max, step, unit, size = 'md', message, disabled: off, readOnly, testID, style, ref, ...field }: NumberInputProps) {
+export function NumberInput({ value, defaultValue, onChange, min: least, max: most, step: by, unit, size = 'md', message, disabled: off, readOnly, testID, style, ref, ...field }: NumberInputProps) {
   const messages = useMessages(NumberInputTexts);
   const { locale } = useLocale();
-  const { fontScale } = useWindowDimensions();
   const t = useTokens();
   const disabled = useDisabled(off);
-  const number = useNumberInput({ value, defaultValue, onChange, min, max, step, locale });
+  const number = useNumberInput({ value, defaultValue, onChange, min: least, max: most, step: by, locale });
+  const { min, max, step } = number;
   const [corrected, setCorrected] = useState(false);
   const input = useFieldInput({ ref, disabled, readOnly });
   const written = (part: number) => part.toLocaleString(locale);
@@ -32,6 +33,7 @@ export function NumberInput({ value, defaultValue, onChange, min, max, step, uni
   const closed = disabled || readOnly;
   const announceChange = useAnnounceChange(unit ? `${number.text} ${unit}` : number.text);
   const type = t.field.type[size];
+  const grown = useTextScale(type.fontSize);
   const label = useFieldLabel({ ...field, message: note }, unit);
   const action = (at: 'start' | 'end') => {
     const [icon, name, change, can] = at === 'start' ? [MinusIcon, messages.decrease, number.decrease, number.canDecrease] : [PlusIcon, messages.increase, number.increase, number.canIncrease];
@@ -53,7 +55,7 @@ export function NumberInput({ value, defaultValue, onChange, min, max, step, uni
   };
   return (
     <FieldShell {...field} message={note} style={style}>
-      <View style={{ maxWidth: t.numberInput.maxWidth * fontScale }}>
+      <View style={{ maxWidth: t.numberInput.maxWidth * grown }}>
         <FieldBox size={size} status={field.status} disabled={disabled} readOnly={readOnly} focused={input.focused} onPress={input.focus}>
           {action('start')}
           <View style={[styles.value, { gap: t.numberInput.gap }]}>

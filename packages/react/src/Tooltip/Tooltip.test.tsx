@@ -103,4 +103,21 @@ describe('Tooltip', () => {
     await expect.element(page.getByRole('menuitem', { name: 'Print' })).toBeVisible();
     await page.viewport(414, 896);
   });
+
+  it('içerideki buton başka bir butonla değişince açıklama yenisinde de açılır', async () => {
+    const button = (label: string) => (
+      <Tooltip content="Prints both sides of the page.">
+        <IconButton key={label} icon={PrinterIcon} label={label} onPress={print} />
+      </Tooltip>
+    );
+    const { getByRole, update } = await render(button('Print'));
+    await update(button('Print again'));
+    const next = getByRole('button', { name: 'Print again' });
+    await userEvent.tab();
+    await expect.element(next).toHaveFocus();
+    await expect.element(bubble()).toBeVisible();
+    // Açık balon giden butonla birlikte kapanır.
+    await update(button('Print'));
+    await expect.element(bubble()).not.toBeInTheDocument();
+  });
 });

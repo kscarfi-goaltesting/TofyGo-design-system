@@ -3,6 +3,7 @@ import { page, userEvent } from 'vitest/browser';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { datePickerSizes } from '@tofygo/core';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
+import { Button } from '../Button/Button.tsx';
 import { DatePicker } from './DatePicker.tsx';
 
 const adult = { audience: 'adult' } as const;
@@ -121,5 +122,30 @@ describe('DatePicker', () => {
   it.each(datePickerSizes.map((size, index) => [size, [32, 40, 48, 56][index]!] as const))('%s boyu %i px’tir', async (size, height) => {
     const { container } = await render(<DatePicker label="Report day" size={size} />, adult);
     expect(container.querySelector('.tg-field__box')!.getBoundingClientRect().height).toBe(height);
+  });
+
+  it('okunamayan ve sınır dışı değer formu durdurur; tarayıcı alanın altındaki cümleyi söyler', async () => {
+    const onSubmit = vi.fn((event: SubmitEvent) => event.preventDefault());
+    const { getByLabelText, getByRole } = await render(
+      <form ref={(form) => form?.addEventListener('submit', onSubmit)}>
+        <DatePicker label="Report day" name="when" min="2026-01-01" />
+        <Button type="submit">Save</Button>
+      </form>,
+      adult,
+    );
+    const input = getByLabelText('Report day', { exact: true });
+    const control = input.element() as HTMLInputElement;
+    for (const wrong of ['99/99/2026', '12/23/2020']) {
+      await userEvent.fill(input, wrong);
+      await userEvent.keyboard('{Enter}');
+      await userEvent.click(getByRole('button', { name: 'Save' }));
+      expect(onSubmit).not.toHaveBeenCalled();
+      await expect.poll(() => document.querySelector('.tg-field__foot')!.textContent).toContain(control.validationMessage);
+      expect(control.validationMessage).not.toBe('');
+    }
+    await userEvent.fill(input, '12/23/2026');
+    await userEvent.click(getByRole('button', { name: 'Save' }));
+    expect(control.validationMessage).toBe('');
+    expect(onSubmit).toHaveBeenCalledOnce();
   });
 });

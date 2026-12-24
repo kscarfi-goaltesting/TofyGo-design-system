@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { AudioSource } from '../components/shared.ts';
 import { useLatest, useMachine, type MachineSpec } from './machine.ts';
 import { soundGate, type SoundGate } from './sound-gate.ts';
@@ -16,6 +16,7 @@ export type AudioAdapterEvent =
 export interface AudioAdapter {
   play(): void;
   pause(): void;
+  /** Ses daha yüklenmeden de gelebilir: hatadan sonra yeni çalıcı kalınan yerden başlar. */
   seek(position: number): void;
   setRate(rate: number): void;
   /** Sesi bırakır. Bundan sonra olay gelmez. */
@@ -165,6 +166,7 @@ export function useAudioPlayer(options: AudioPlayerOptions) {
     if (current.adapter === null) {
       current.adapter = create.current(source, send);
       current.adapter.setRate(state.rate);
+      if (state.position > 0) current.adapter.seek(state.position);
     }
     if (state.phase === 'ended') current.adapter.seek(0);
     current.adapter.play();
@@ -184,4 +186,35 @@ export function useAudioPlayer(options: AudioPlayerOptions) {
       send({ type: 'rate', rate: next });
     },
   };
+}
+
+/**
+ * Çalıcıyı izler: ses başladı mı, bitti mi, gelmedi mi? Durdurma, araya giren başka bir ses ve değişen kaynak da bitti sayılır.
+ * Kelime kartında çizim sesle kalkıp iner.
+ */
+export function useWatchedAudio(createAudio: CreateAudio) {
+  const [phase, setPhase] = useState<'quiet' | 'speaking' | 'failed'>('quiet');
+  const watched: CreateAudio = (source, emit) => {
+    const adapter = createAudio(source, (event) => {
+      if (event.type === 'playing') setPhase('speaking');
+      else if (event.type === 'ended') setPhase('quiet');
+      else if (event.type === 'error') setPhase('failed');
+      emit(event);
+    });
+    // Çalıcı bir sınıf örneği olabilir: kopyalanınca yöntemleri kaybolurdu, her biri kendisine iletilir.
+    return {
+      play: () => adapter.play(),
+      pause: () => {
+        setPhase('quiet');
+        adapter.pause();
+      },
+      seek: (position) => adapter.seek(position),
+      setRate: (rate) => adapter.setRate(rate),
+      dispose: () => {
+        setPhase('quiet');
+        adapter.dispose();
+      },
+    };
+  };
+  return { createAudio: watched, speaking: phase === 'speaking', failed: phase === 'failed' };
 }

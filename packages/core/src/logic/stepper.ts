@@ -1,4 +1,5 @@
 import { useControllableState } from './controllable.ts';
+import { clampNumber } from './number-input.ts';
 
 /** Adımın hâli. */
 export type StepState = 'done' | 'current' | 'ahead';
@@ -23,7 +24,7 @@ export interface StepperOptions {
 export function useStepper(options: StepperOptions) {
   const { count, step: value, defaultStep = 0, onStepChange, onDone } = options;
   const [held, setHeld] = useControllableState({ value, defaultValue: defaultStep, onChange: onStepChange });
-  const step = Math.min(Math.max(0, count), Math.max(0, held));
+  const step = clampNumber(held, { min: 0, max: clampNumber(count, { min: 0 }) });
   const isDone = step >= count;
   return {
     step,
