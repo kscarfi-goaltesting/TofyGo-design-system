@@ -7,7 +7,8 @@
   display: flex;
   flex: 1 0 auto;
   flex-direction: column;
-  min-block-size: 100%;
+  /* token-dışı: ekranın kendi boyu. Bir çerçevenin içinde `--tg-screen-height: 100%` verilir */
+  min-block-size: var(--tg-screen-height, 100dvh);
   --tg-spinner-size-lg: var(--tg-loading-paws-size);
 }
 
