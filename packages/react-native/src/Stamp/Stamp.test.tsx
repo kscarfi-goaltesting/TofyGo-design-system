@@ -50,4 +50,16 @@ describe('Stamp', () => {
     const { getByTestId } = await render(<Stamp city="rio" size="lg" testID="stamp" />);
     expect(StyleSheet.flatten(getByTestId('stamp').props.style)).toMatchObject({ width: 160, maxWidth: '100%' });
   });
+
+  it('dar kapta boş yerin patisi de küçülür, çizgisi incelmez', async () => {
+    const { getByTestId, toJSON } = await render(<Stamp city="rio" state="empty" size="lg" testID="stamp" />);
+    const drawn = () => {
+      const json = JSON.stringify(toJSON());
+      return { paw: Number(json.match(/"bbWidth":"?(\d+)"?[,}]/)?.[1]), line: Number(json.match(/"strokeWidth":"?([\d.]+)/)?.[1]) };
+    };
+    const wide = drawn();
+    expect(wide.paw).toBe(64);
+    await fireEvent(getByTestId('stamp'), 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 80, height: 80 } } });
+    expect(drawn()).toEqual({ paw: 32, line: wide.line * 2 });
+  });
 });

@@ -1,4 +1,4 @@
-import { useEffect, useEffectEvent } from 'react';
+import { useEffect, useEffectEvent, useState } from 'react';
 import { Image, StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import Svg, { Path } from 'react-native-svg';
@@ -45,10 +45,18 @@ export function Stamp({ city, state = 'stamped', tilt, size = 'md', animated, de
   }, [playing, landsAt]);
 
   const side = token.size[size];
+  // Dar kapta damga boyundan küçük durur; içindeki pati ve çizgi görünen boya göre çizilir.
+  const [seen, setSeen] = useState(side);
+  const drawn = Math.min(seen, side);
   // Çizgi ve kesik çizimin biriminde yazılır: ekranda her boyda aynı kalınlıkta görünür.
-  const unit = stampBox / side;
+  const unit = stampBox / drawn;
   return (
-    <View ref={ref} testID={testID} style={[{ width: side, maxWidth: '100%' }, style]}>
+    <View
+      ref={ref}
+      testID={testID}
+      onLayout={stamped ? undefined : ({ nativeEvent: { layout } }) => setSeen(layout.width || side)}
+      style={[{ width: side, maxWidth: '100%' }, style]}
+    >
       <View
         style={[styles.square, { transform: [{ rotate: `${stampTurn(city, tilt) * t.tilt.stamp}deg` }] }]}
         {...(decorative ? { 'aria-hidden': true } : { role: 'img', accessible: true, 'aria-label': stamped ? messages.stamped(name) : messages.empty(name) })}
@@ -59,7 +67,7 @@ export function Stamp({ city, state = 'stamped', tilt, size = 'md', animated, de
             <Svg style={StyleSheet.absoluteFill} width="100%" height="100%" viewBox={viewBox}>
               <Path d={stampOutline} fill="none" stroke={token.border} strokeWidth={token.line[size] * unit} strokeDasharray={[token.dash * unit, token.dashGap * unit]} />
             </Svg>
-            <PawPrint size={side * 0.4} color={token.paw} />
+            <PawPrint size={drawn * 0.4} color={token.paw} />
           </Animated.View>
         )}
         {playing && (
