@@ -11,7 +11,6 @@ import {
   roadColumn,
   stampBox,
   stampOutline,
-  stopNameLetter,
   stopNameRoom,
   tofySpot,
   useJourney,
@@ -99,7 +98,7 @@ function Road({ label, stops, current, reached, onPressStop, onArrive }: CoreJou
   const nameWidth = place * stopNameRoom;
   // Kelime ortadan bölünmez. Bütün adlar aynı boydadır: en uzun kelime neye sığıyorsa öbürleri de ona iner.
   const names = stops.map(({ name }) => name).join(' ');
-  const nameType = fitType(t.type.bodyStrong, fontScale, wordScale(names, nameWidth, t.type.bodyStrong.fontSize * grown, stopNameLetter));
+  const nameType = fitType(t.type.bodyStrong, fontScale, wordScale(names, nameWidth, t.type.bodyStrong.fontSize * grown));
   // En alttaki durakların adı haritanın boyunu belirler: yazı büyüyünce son ad kesilmez.
   const lowest = stops.filter((_, index) => road.stops[index]!.y + road.stop / 2 === road.height).reduce((longest, { name }) => (name.length > longest.length ? name : longest), '');
   const walker = Math.max(t.tofyStage.size.sm, place * 0.9);

@@ -32,7 +32,7 @@ export default {
     { topic: 'Bulunulan sayfaya basınca', text: '`onChange` yine çağrılır. Uygulama sayfayı başına kaydırır ya da ilk ekranına döner.' },
     { topic: 'Boylar', text: 'Boy verilmezse çocukta `lg`, yetişkinde `md` olur.' },
     { topic: 'İki platformun farkı', text: 'Web’de `href` verilen öğe gerçek bağlantıdır ve yeni sekmede açılabilir. Native’de `href` okunmaz.' },
-    { topic: 'Uzun metin', text: 'Sığmayan kelime alt satıra iner, çubuk uzar. Tek kelime yeğlenir.' },
+    { topic: 'Uzun metin', text: 'Büyük yazıda öğeler yan yana sığmazsa ikinci satıra iner, çubuk uzar. Tek kelime yeğlenir.' },
     { topic: 'Boş hâl', text: 'Yoktur: iki ile beş öğe verilir. Yeni bir şey yoksa yalnızca nokta kalkar.' },
     { topic: 'Hata hâli', text: 'Çubuk hatayı göstermez. Açılamayan sayfa kendi içinde anlatır, menü kullanılır kalır.' },
   ],

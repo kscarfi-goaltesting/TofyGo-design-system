@@ -20,13 +20,6 @@
   text-align: center;
 }
 
-/* Kelime ortadan bölünmez: en uzun kelime kaba sığmıyorsa yazı o kadar küçülür. Kap, iç payını `--tg-inset` ile söyler. */
-.tg-heading__text {
-  display: block;
-  /* token-dışı: yazı kendi boyunun yarısından küçük olmaz */
-  font-size: clamp(0.5em, (100cqi - var(--tg-inset, 0px)) / var(--_longest), 1em);
-}
-
 @container (min-width: tg(breakpoint.lg)) {
   .tg-heading {
     font: var(--tg-type-title-wide);

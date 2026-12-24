@@ -21,6 +21,7 @@ export const Default: Story = {};
 export const Small: Story = { args: { size: 'sm' } };
 /** İki boy, boş değer, içinde etiket ve bağlantı. */
 export const Overview: Story = {
+  parameters: { audit: { ignore: ['word'], why: 'E-posta adresi tek kelimedir, telefonda iki kat yazıyla bölünmeden sığmaz.' } },
   render: () => (
     <Stack gap="lg">
       <Card>

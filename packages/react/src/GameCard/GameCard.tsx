@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { loadWord } from '@tofygo/art';
-import { GameCardTexts, useMessages, warnOnce, type GameCardProps as CoreGameCardProps } from '@tofygo/core';
+import { GameCardTexts, titleLetterWidth, useMessages, warnOnce, type GameCardProps as CoreGameCardProps } from '@tofygo/core';
 import { Icon } from '../Icon/Icon.tsx';
 import { useTofy } from '../TofyProvider/context.ts';
 import { cx } from '../internal/cx.ts';
@@ -8,6 +8,7 @@ import { isOutside, linkClick } from '../internal/link.ts';
 import { usePress } from '../internal/press.ts';
 import { SvgArt } from '../internal/SvgArt.tsx';
 import type { WebProps } from '../internal/web-props.ts';
+import { Whole } from '../internal/whole.tsx';
 import { FaceBadge, FacePaw } from '../internal/word-face.tsx';
 
 export interface GameCardProps extends CoreGameCardProps, WebProps {}
@@ -39,7 +40,9 @@ export function GameCard({ title, description, icon, word, color = 1, done, onPr
         )}
       </span>
       <span className="tg-game-card__text">
-        <span className="tg-game-card__title">{title}</span>
+        <span className="tg-game-card__title">
+          <Whole letter={titleLetterWidth}>{title}</Whole>
+        </span>
         {description && <span className="tg-game-card__description">{description}</span>}
         {done && <span className="tg-hidden">({messages.done})</span>}
       </span>

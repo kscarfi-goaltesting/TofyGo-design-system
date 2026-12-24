@@ -193,7 +193,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | Durum | Ne olur |
 | --- | --- |
 | **Dar kap** | Genişliği yazısı kadardır ve kabını aşmaz. `fullWidth` verilirse kabı doldurur. |
-| **Uzun metin** | Yazı ikinci satıra iner, kesilmez. Buton yüksekliği birlikte uzar. |
+| **Uzun metin** | Yazı ikinci satıra iner, kesilmez. Buton yüksekliği birlikte uzar. Yan yana iki butonun dizisine `wrap` verin: büyük yazıda alt alta geçerler. |
 | **İş sürerken** | Yazının yerine dört parmak gelir. Genişlik değişmez, ikinci dokunuş sayılmaz, odak kaybolmaz. |
 | **Kapalıyken** | Yazı okunur kalır. Klavyeyle gelinir ama basılmaz. |
 | **Boy** | Verilmezse kitle belirler: çocukta 56 px, yetişkinde 48 px. Dokunma alanı her boyda en az 48 px. `xs` ve `critical` çocuk ekranında geliştiriciyi uyarır. |

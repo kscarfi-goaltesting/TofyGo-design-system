@@ -44,7 +44,7 @@ export const Vertical: Story = {
   render: (args) => (
     <Card>
       <Stack direction="horizontal" gap="md">
-        <Fact name="City" value="Istanbul" />
+        <Fact name="City" value="Cairo" />
         <Divider {...args} />
         <Fact name="Pages" value="12" />
       </Stack>
@@ -65,7 +65,7 @@ export const Overview: Story = {
             </Stack>
             <Divider />
             <Stack direction="horizontal" gap="md">
-              <Fact name="City" value="Istanbul" />
+              <Fact name="City" value="Cairo" />
               <Divider orientation="vertical" />
               <Fact name="Pages" value="12" />
             </Stack>

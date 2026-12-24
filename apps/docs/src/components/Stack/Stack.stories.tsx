@@ -17,7 +17,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Vertical: Story = {};
-export const Horizontal: Story = { args: { direction: 'horizontal', gap: 'xs' } };
+export const Horizontal: Story = { args: { direction: 'horizontal', gap: 'xs', wrap: true } };
 /** Kap 600 px olunca yan yana geçer. */
 export const HorizontalFrom: Story = { args: { horizontalFrom: 'md' } };
 

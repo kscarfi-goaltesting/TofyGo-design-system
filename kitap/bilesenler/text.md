@@ -166,7 +166,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 | Durum | Ne olur |
 | --- | --- |
-| **Dar kap** | Yazı kabına sarılır, harfler küçülmez. Çok uzun kelime gerekirse bölünür. |
+| **Dar kap** | Yazı kabına sarılır, harfler küçülmez. Çok uzun kelime gerekirse bölünür. Öğretilen kelime (`word`) bölünmez, küçülür. |
 | **Geniş kap** | Satır okunur uzunlukta kalır, ekranın sonuna kadar gitmez. |
 | **Büyük yazı ayarı** | Telefonun ya da tarayıcının yazı boyu büyüyünce yazı da büyür, içinde durduğu kutu uzar. |
 | **Kesilen metin** | `maxLines` fazlasını üç noktayla keser. Tamamı başka bir yerde okunabilmelidir. |

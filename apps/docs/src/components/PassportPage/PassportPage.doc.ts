@@ -32,7 +32,7 @@ export default {
     { topic: 'Damganın yeri', text: 'Sırasından gelir ve hep aynıdır. Yeni şehir eklenince eskiler yerinde kalır.' },
     { topic: 'Dokunma', text: '`onPressStamp` verilirse basılan damgalar buton olur. Boş yer buton olmaz.' },
     { topic: 'Boş hâl', text: 'Damga yoksa sayı yerine “No stamps yet. Where first?” yazar.' },
-    { topic: 'Uzun metin', text: 'Sayfanın adı alt satıra iner, damgalar aşağı kayar.' },
+    { topic: 'Uzun metin', text: 'Sayfanın adı alt satıra iner, damgalar aşağı kayar. Şehrin adı damgadan genişse biraz küçülür, kelime bölünmez.' },
     { topic: 'Hata hâli', text: 'Yoktur: kazanılan damga geri alınmaz. Kayıt gelemezse sayfanın yerine `OfflineState` konur.' },
   ],
   motion: {

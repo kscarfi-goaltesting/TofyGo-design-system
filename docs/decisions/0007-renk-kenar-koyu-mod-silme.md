@@ -62,7 +62,9 @@ Bir rol her yoğunlukta bulunmaz. Olmayan ton unutulmuş değildir (24 Aralık't
 | `not-yet` | var | | var | var | | Sonuçtur, basılmaz |
 | `info` | var | | | var | | Sakin bir nottur; güçlenirse doğru cevapla yarışır |
 | `critical` | var | var | | var | | Kendisi en güçlü tondur |
-| `inverse` | var | | | | | Açık ekrandaki tek koyu parçadır |
+| `inverse` | var | var | | | | Açık ekrandaki tek koyu parçadır; Passport yüzeyinde ana butonun dolgusudur |
+
+**Passport yüzeyinde ana buton ters dolgu alır (24 Aralık).** Butonun kendi moru bu zemine karşı 2,11'de kalıyordu, sınırımız 3. Dolgu beyaza yakındır, yazısı koyudur. Ana dolgunun her yüzeye kontrastı artık derlemede ölçülür. Street Light butonu (`accent`) yine ekrandaki tek sarı alan olarak durur.
 
 ## Markanın vermediği değerler
 

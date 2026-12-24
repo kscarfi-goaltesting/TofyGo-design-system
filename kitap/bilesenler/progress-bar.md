@@ -169,7 +169,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Süresi bilinmeyen** | Sayı yerine "In progress" yazar, parça gidip gelir. |
 | **Uzun ad** | Alt satıra iner, sayı sağ altta kalır. |
 | **Gizli ad** | `hideLabel` ile sayı çubuğun yanına geçer. Ekran okuyucu adı yine söyler. |
-| **Dar kap** | Çubuk kapla kısalır, sayı bölünmez. Adın yanında yer yoksa sayı sağ altta kalır. |
+| **Dar kap** | Çubuk kapla kısalır, sayı bölünmez. Adın ya da çubuğun yanında yer yoksa sayı alta iner. |
 | **Boş hâl** | Sıfırda çubuk boş görünür ve sayı yazar. Süresi bilinmeyen işte `value={null}` verilir. `max` henüz gelmediyse çubuk boş durur. |
 | **Hata hâli** | Çubuk hatayı göstermez, geldiği yerde durur. Nedenini yanındaki `Alert` söyler. |
 
@@ -393,7 +393,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>ProgressBar okur: 11 bileşen token'ı</summary>
+<summary>ProgressBar okur: 12 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
@@ -405,6 +405,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `progress.radius` | 9999 px | `radius.full` |
 | `progress-bar.gap` | 8 px | `space.xs` |
 | `progress-bar.label` | Atkinson Hyperlegible Next 700, 18/1.3 | `type.label` |
+| `progress-bar.least` | 64 px |  |
 | `progress-bar.space` | 16 px | `space.sm` |
 | `progress-bar.value` | Atkinson Hyperlegible Next 700, 15/1.4 | `type.helper-strong` |
 | `progress-bar.wait-width` | 0.4 |  |

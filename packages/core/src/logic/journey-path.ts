@@ -32,8 +32,6 @@ type Point = readonly [number, number];
 
 /** Durağın adı durağının en çok bu katı kadar genişler; Tofy bu payın dışında durur. */
 export const stopNameRoom = 1.75;
-/** Adda bir harfin eni, yazı boyunun katı. Sekiz harften uzun şehir adlarının en genişinden ("Hamamatsu") ölçüldü. */
-export const stopNameLetter = 0.62;
 
 /** Eğri üstünde eşit aralıkla basılan izler. Sol ve sağ ayak yolun iki yanındadır, her iz gidilen yöne bakar. */
 function printsAlong([from, first, second, to]: readonly [Point, Point, Point, Point], foot: number, count = printsPerRoad): Spot[] {

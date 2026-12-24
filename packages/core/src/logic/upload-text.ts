@@ -53,9 +53,9 @@ export function useUploadText({ accept, multiple = false, maxBytes, files = [], 
       if (bytes === undefined) return undefined;
       const whole = formatFileSize(bytes, locale);
       if (state !== 'loading' || progress === undefined) return whole;
-      const [sent = '', unit] = formatFileSize(bytes * progress, locale).split(' ');
+      const [sent = '', unit] = formatFileSize(bytes * progress, locale).split('\u00a0');
       // Birim aynıysa bir kez yazılır: "1.1 / 2.4 MB".
-      return `${whole.endsWith(` ${unit}`) ? sent : `${sent} ${unit}`} / ${whole}`;
+      return `${whole.endsWith(`\u00a0${unit}`) ? sent : `${sent}\u00a0${unit}`} / ${whole}`;
     },
   };
 }

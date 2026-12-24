@@ -33,7 +33,7 @@ export default {
     { topic: 'Çocuk ekranı', text: 'Durmaz. Çocuk ekranında çizilirse geliştiriciyi uyarır.' },
     { topic: 'Yükleme', text: 'Yüklemeyi uygulama yapar. Durumu `useFileUpload` tutar ve `files` ile gelir.' },
     { topic: 'Duyuru', text: 'Başlayan, biten ve yarıda kalan her dosya ekran okuyucuya söylenir.' },
-    { topic: 'Dar kap', text: 'Alan kabını doldurur. Dosya satırında adın altına durumu iner, butonlar sonda kalır.' },
+    { topic: 'Dar kap', text: 'Alan kabını doldurur. Dosya satırında durum adın altında durur. Ada yer kalmazsa butonlar da alta iner.' },
     { topic: 'Uzun metin', text: 'Uzun dosya adı alt satıra iner, uzantısı kesilmez.' },
     { topic: 'Boş hâl', text: 'Dosya yokken yalnızca seçme alanı durur. Kabul edilen türler ve boy içinde yazar.' },
   ],

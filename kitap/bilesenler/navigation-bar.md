@@ -196,7 +196,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Bulunulan sayfaya basınca** | `onChange` yine çağrılır. Uygulama sayfayı başına kaydırır ya da ilk ekranına döner. |
 | **Boylar** | Boy verilmezse çocukta `lg`, yetişkinde `md` olur. |
 | **İki platformun farkı** | Web’de `href` verilen öğe gerçek bağlantıdır ve yeni sekmede açılabilir. Native’de `href` okunmaz. |
-| **Uzun metin** | Sığmayan kelime alt satıra iner, çubuk uzar. Tek kelime yeğlenir. |
+| **Uzun metin** | Büyük yazıda öğeler yan yana sığmazsa ikinci satıra iner, çubuk uzar. Tek kelime yeğlenir. |
 | **Boş hâl** | Yoktur: iki ile beş öğe verilir. Yeni bir şey yoksa yalnızca nokta kalkar. |
 | **Hata hâli** | Çubuk hatayı göstermez. Açılamayan sayfa kendi içinde anlatır, menü kullanılır kalır. |
 

@@ -28,7 +28,7 @@ describe('ParentGate', () => {
     await press('1', '1', 'Check');
     expect(onPass).not.toHaveBeenCalled();
     expect(screen.getByText('Not yet. Here is a new question.', hidden)).toBeTruthy();
-    expect(say).toHaveBeenLastCalledWith('Not yet. Here is a new question. What is 15 × 4?', { queue: true });
+    expect(say).toHaveBeenLastCalledWith('Not yet. Here is a new question. What is 15\u00a0×\u00a04?', { queue: true });
     await press('6', '0', 'Check');
     expect(onPass).toHaveBeenCalledTimes(1);
     expect(onOpenChange).toHaveBeenCalledWith(false);

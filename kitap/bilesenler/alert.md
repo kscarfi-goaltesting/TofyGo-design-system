@@ -187,7 +187,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | --- | --- |
 | **Dar kap** | Eylem yazının altına iner ve yazıyla aynı hizada başlar. |
 | **Geniş kap** | Kutu 680 px genişlikte durur. Kap 600 px olunca eylem yazının sağına geçer. |
-| **Uzun metin** | Yazı alt satıra iner, kesilmez. İkon hep başlığın ilk satırının yanındadır. |
+| **Uzun metin** | Yazı alt satıra iner, kesilmez. İkon başlığın ilk satırının yanındadır; en uzun kelime sığmazsa üstüne çıkar. |
 | **Sonradan gelen bilgi** | `live` verilir ve ekran okuyucu bilgiyi hemen söyler. Sayfayla birlikte gelende gerekmez. |
 | **Kapatma** | Kapatma butonu yoktur. Durum düzelince uygulama kutuyu kaldırır. |
 | **Boş hâl** | Yoktur: söylenecek durum yoksa kutu çizilmez, yeri de ayrılmaz. |

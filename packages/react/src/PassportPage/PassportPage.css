@@ -49,6 +49,7 @@
   grid-template-columns: minmax(0, 1fr);
   gap: var(--_gap);
   justify-items: center;
+  container-type: inline-size;
   inline-size: var(--_stamp);
   max-inline-size: 100%;
   margin: 0;
@@ -95,6 +96,8 @@
   max-inline-size: 130%;
   text-align: center;
   overflow-wrap: break-word;
+  /* O pay da yetmezse yazı küçülür. */
+  --tg-inset: -30cqi;
 }
 
 .tg-passport-page__name {

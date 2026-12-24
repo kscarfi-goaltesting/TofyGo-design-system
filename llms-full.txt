@@ -950,7 +950,7 @@ Also takes: testID, className, id, ref, style.
 
 ### Behavior
 
-- Dar kap: Yazı kabına sarılır, harfler küçülmez. Çok uzun kelime gerekirse bölünür.
+- Dar kap: Yazı kabına sarılır, harfler küçülmez. Çok uzun kelime gerekirse bölünür. Öğretilen kelime (`word`) bölünmez, küçülür.
 - Geniş kap: Satır okunur uzunlukta kalır, ekranın sonuna kadar gitmez.
 - Büyük yazı ayarı: Telefonun ya da tarayıcının yazı boyu büyüyünce yazı da büyür, içinde durduğu kutu uzar.
 - Kesilen metin: `maxLines` fazlasını üç noktayla keser. Tamamı başka bir yerde okunabilmelidir.
@@ -2993,7 +2993,7 @@ Also takes: testID, accessibilityLabel, className, id, ref, style.
 ### Behavior
 
 - Dar kap: Genişliği yazısı kadardır ve kabını aşmaz. `fullWidth` verilirse kabı doldurur.
-- Uzun metin: Yazı ikinci satıra iner, kesilmez. Buton yüksekliği birlikte uzar.
+- Uzun metin: Yazı ikinci satıra iner, kesilmez. Buton yüksekliği birlikte uzar. Yan yana iki butonun dizisine `wrap` verin: büyük yazıda alt alta geçerler.
 - İş sürerken: Yazının yerine dört parmak gelir. Genişlik değişmez, ikinci dokunuş sayılmaz, odak kaybolmaz.
 - Kapalıyken: Yazı okunur kalır. Klavyeyle gelinir ama basılmaz.
 - Boy: Verilmezse kitle belirler: çocukta 56 px, yetişkinde 48 px. Dokunma alanı her boyda en az 48 px. `xs` ve `critical` çocuk ekranında geliştiriciyi uyarır.
@@ -5993,7 +5993,7 @@ Also takes: testID, className, id, ref, style.
 - Çocuk ekranı: Durmaz. Çocuk ekranında çizilirse geliştiriciyi uyarır.
 - Yükleme: Yüklemeyi uygulama yapar. Durumu `useFileUpload` tutar ve `files` ile gelir.
 - Duyuru: Başlayan, biten ve yarıda kalan her dosya ekran okuyucuya söylenir.
-- Dar kap: Alan kabını doldurur. Dosya satırında adın altına durumu iner, butonlar sonda kalır.
+- Dar kap: Alan kabını doldurur. Dosya satırında durum adın altında durur. Ada yer kalmazsa butonlar da alta iner.
 - Uzun metin: Uzun dosya adı alt satıra iner, uzantısı kesilmez.
 - Boş hâl: Dosya yokken yalnızca seçme alanı durur. Kabul edilen türler ve boy içinde yazar.
 
@@ -7195,7 +7195,7 @@ Also takes: testID, className, id, ref, style.
 - Bulunulan sayfaya basınca: `onChange` yine çağrılır. Uygulama sayfayı başına kaydırır ya da ilk ekranına döner.
 - Boylar: Boy verilmezse çocukta `lg`, yetişkinde `md` olur.
 - İki platformun farkı: Web’de `href` verilen öğe gerçek bağlantıdır ve yeni sekmede açılabilir. Native’de `href` okunmaz.
-- Uzun metin: Sığmayan kelime alt satıra iner, çubuk uzar. Tek kelime yeğlenir.
+- Uzun metin: Büyük yazıda öğeler yan yana sığmazsa ikinci satıra iner, çubuk uzar. Tek kelime yeğlenir.
 - Boş hâl: Yoktur: iki ile beş öğe verilir. Yeni bir şey yoksa yalnızca nokta kalkar.
 - Hata hâli: Çubuk hatayı göstermez. Açılamayan sayfa kendi içinde anlatır, menü kullanılır kalır.
 
@@ -9121,7 +9121,7 @@ Also takes: testID, className, id, ref, style.
 
 - Dar kap: Eylem yazının altına iner ve yazıyla aynı hizada başlar.
 - Geniş kap: Kutu 680 px genişlikte durur. Kap 600 px olunca eylem yazının sağına geçer.
-- Uzun metin: Yazı alt satıra iner, kesilmez. İkon hep başlığın ilk satırının yanındadır.
+- Uzun metin: Yazı alt satıra iner, kesilmez. İkon başlığın ilk satırının yanındadır; en uzun kelime sığmazsa üstüne çıkar.
 - Sonradan gelen bilgi: `live` verilir ve ekran okuyucu bilgiyi hemen söyler. Sayfayla birlikte gelende gerekmez.
 - Kapatma: Kapatma butonu yoktur. Durum düzelince uygulama kutuyu kaldırır.
 - Boş hâl: Yoktur: söylenecek durum yoksa kutu çizilmez, yeri de ayrılmaz.
@@ -9554,7 +9554,7 @@ Also takes: testID, accessibilityLabel, className, id, ref, style.
 - Kapalıyken: Okunur ve klavyeyle gelinir ama basılmaz. Ne zaman açılacağı açıklamada yazar, kilit çizilmez.
 - Bağlantı olan satır: Web'de `href` verilince satır bağlantı olur. Dışarı çıkan adres yeni sekmede açılır, çocuk ekranında ise basılmaz.
 - Süs çizgisi: `divided` satırların arasına çizgi koyar, yüksekliği değiştirmez. Açıklamalı satırlarda boşluk yeter, çizgi gerekmez.
-- Dar kap: Satır kabını doldurur. Sondaki bilgi sığmazsa yazının altına geçer.
+- Dar kap: Satır kabını doldurur. Sondaki bilgi sığmazsa yazının altına geçer. En uzun kelime de sığmazsa yazı ikonun altına iner.
 - Boş hâl: Açıklama, ikon ve sondaki bilgi istenirse gelir, verilmeyenin yeri kalmaz. Boş listeyi `EmptyState` anlatır.
 - Hata hâli: Satırın hata hâli yoktur. Sorunu açıklama satırında bir cümle ya da bir `Badge` söyler.
 
@@ -9972,7 +9972,7 @@ Also takes: testID, className, id, ref, style.
 - Süresi bilinmeyen: Sayı yerine "In progress" yazar, parça gidip gelir.
 - Uzun ad: Alt satıra iner, sayı sağ altta kalır.
 - Gizli ad: `hideLabel` ile sayı çubuğun yanına geçer. Ekran okuyucu adı yine söyler.
-- Dar kap: Çubuk kapla kısalır, sayı bölünmez. Adın yanında yer yoksa sayı sağ altta kalır.
+- Dar kap: Çubuk kapla kısalır, sayı bölünmez. Adın ya da çubuğun yanında yer yoksa sayı alta iner.
 - Boş hâl: Sıfırda çubuk boş görünür ve sayı yazar. Süresi bilinmeyen işte `value={null}` verilir. `max` henüz gelmediyse çubuk boş durur.
 - Hata hâli: Çubuk hatayı göstermez, geldiği yerde durur. Nedenini yanındaki `Alert` söyler.
 
@@ -11813,7 +11813,7 @@ Also takes: testID, className, id, ref, style.
 - Alçak ekran: İpucu ekranın altında kalırsa ekran ona iner.
 - Kapatma: Aynı butonla kapanır, yazısı "Hide the hint" olur. Yeniden açmanın sınırı yoktur.
 - Boylar: `md` şıkların altında, `lg` tablette. Söz de aynı boya geçer.
-- Dar kap: Tofy küçülmez, söz alt satıra iner.
+- Dar kap: Tofy küçülmez, söz alt satıra iner. En uzun kelime yanına sığmazsa balon Tofy’nin altına geçer.
 - Uzun metin: İpucu alt satıra iner ve kutu uzar. Çocuğa en fazla iki kısa cümle verin.
 - Boş hâl: Yoktur: ipucu olmayan soruda buton konmaz.
 - Hata hâli: Yoktur: ipucu yazıyla birlikte gelir, sonradan inmez.
@@ -12563,7 +12563,7 @@ export default function Example() {
       <Heading level={2}>Flashcards</Heading>
       {/* `key`: yeni kart ön yüzüyle gelir. */}
       <FlashCard key={card.word} text={card.word} word={card.word} back={card.back} />
-      <Stack direction="horizontal" gap="sm">
+      <Stack direction="horizontal" gap="sm" wrap>
         <Button variant="secondary" onPress={() => setDeck([...rest, card])}>
           Again
         </Button>
@@ -12596,7 +12596,7 @@ export default function Example() {
       <Heading level={2}>Flashcards</Heading>
       {/* `key`: yeni kart ön yüzüyle gelir. */}
       <FlashCard key={card.word} text={card.word} word={card.word} back={card.back} />
-      <Stack direction="horizontal" gap="sm">
+      <Stack direction="horizontal" gap="sm" wrap>
         <Button variant="secondary" onPress={() => setDeck([...rest, card])}>
           Again
         </Button>
@@ -13336,7 +13336,7 @@ Also takes: testID, className, id, ref, style.
 - Biten oyun: İşaret alır ve yeniden oynanabilir. Kart darsa ya da yazı büyükse işaretin yalnızca ikonu kalır.
 - Uzun ad: Ad alt satıra iner, kart uzar.
 - Bağlantı: Web’de `href` verilince kart bağlantı olur. Çocuk ekranında uygulama dışına çıkan adres açılmaz.
-- Dar kap: Kabını doldurur, yazısı alt satıra iner. Yer kalmayınca pati izi çizilmez.
+- Dar kap: Kabını doldurur, yazısı alt satıra iner. Geniş kartta çizimin yanına sığmayan ad altına geçer. Yer kalmayınca pati izi çizilmez.
 - Boş hâl: Açıklama ve çizim istenirse gelir. Verilmezse yalnızca oyunun adı durur.
 - Hata hâli: Yoktur: açılamayan oyunun nedenini oyunun kendi ekranı söyler.
 
@@ -13717,7 +13717,7 @@ Also takes: testID, className, id, ref, style.
 - Damganın yeri: Sırasından gelir ve hep aynıdır. Yeni şehir eklenince eskiler yerinde kalır.
 - Dokunma: `onPressStamp` verilirse basılan damgalar buton olur. Boş yer buton olmaz.
 - Boş hâl: Damga yoksa sayı yerine “No stamps yet. Where first?” yazar.
-- Uzun metin: Sayfanın adı alt satıra iner, damgalar aşağı kayar.
+- Uzun metin: Sayfanın adı alt satıra iner, damgalar aşağı kayar. Şehrin adı damgadan genişse biraz küçülür, kelime bölünmez.
 - Hata hâli: Yoktur: kazanılan damga geri alınmaz. Kayıt gelemezse sayfanın yerine `OfflineState` konur.
 
 ### Writing

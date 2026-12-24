@@ -212,10 +212,10 @@ describe('dosya yükleme', () => {
   });
 
   it('boyu dilin düzeninde yazar', () => {
-    expect(formatFileSize(2_516_582, 'tr')).toBe('2,4 MB');
-    expect(formatFileSize(2_516_582, 'en')).toBe('2.4 MB');
-    expect(formatFileSize(10 * 1024 * 1024, 'tr')).toBe('10 MB');
-    expect(formatFileSize(512, 'en')).toBe('512 B');
+    expect(formatFileSize(2_516_582, 'tr')).toBe('2,4\u00a0MB');
+    expect(formatFileSize(2_516_582, 'en')).toBe('2.4\u00a0MB');
+    expect(formatFileSize(10 * 1024 * 1024, 'tr')).toBe('10\u00a0MB');
+    expect(formatFileSize(512, 'en')).toBe('512\u00a0B');
   });
 });
 

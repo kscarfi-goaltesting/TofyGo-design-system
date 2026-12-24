@@ -172,7 +172,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Damganın yeri** | Sırasından gelir ve hep aynıdır. Yeni şehir eklenince eskiler yerinde kalır. |
 | **Dokunma** | `onPressStamp` verilirse basılan damgalar buton olur. Boş yer buton olmaz. |
 | **Boş hâl** | Damga yoksa sayı yerine “No stamps yet. Where first?” yazar. |
-| **Uzun metin** | Sayfanın adı alt satıra iner, damgalar aşağı kayar. |
+| **Uzun metin** | Sayfanın adı alt satıra iner, damgalar aşağı kayar. Şehrin adı damgadan genişse biraz küçülür, kelime bölünmez. |
 | **Hata hâli** | Yoktur: kazanılan damga geri alınmaz. Kayıt gelemezse sayfanın yerine `OfflineState` konur. |
 
 ## Hareket

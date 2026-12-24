@@ -365,7 +365,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>Calendar okur: 24 bileşen token'ı</summary>
+<summary>Calendar okur: 25 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
@@ -393,6 +393,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `calendar.type.md` | Atkinson Hyperlegible Next 400, 18/1.2 | `type.field.md` |
 | `calendar.type.lg` | Atkinson Hyperlegible Next 400, 18/1.2 | `type.field.lg` |
 | `calendar.weekday` | Atkinson Hyperlegible Next 400, 15/1.4 | `type.helper` |
+| `calendar.weekday-width` | 2.1 |  |
 
 </details>
 

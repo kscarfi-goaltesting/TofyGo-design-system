@@ -6,8 +6,10 @@
 //   --self-test   Storybook gerekmez: bilerek bozuk örneklerin hepsini yakalıyor mu?
 //
 // Bakılanlar: hata, axe (WCAG 2.2 AA, açık ve koyu), 320-1280 px'te yana taşma, %200 yazıda taşma ve kesilen metin,
+// dar ekranda ve %200 yazıda harf ortasından bölünen kelime,
 // 48 px dokunma alanı, komşu dokunma alanları arasında 8 px, 15 px'ten küçük yazı, azaltılmış harekette süren animasyon.
 // Hikâye bir kuralın dışındaysa nedenini yazar: parameters: { audit: { ignore: ['target'], why: '…' } }
+// `previewOnly: true`: kural web'de geçerlidir, yalnızca native önizlemede sayılmaz (cihazın yaptığı işi tarayıcı bilmiyorsa).
 import { createRequire } from 'node:module';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
@@ -58,6 +60,24 @@ function inspect({ checks, joined }: { checks: string[]; joined: Joined[] }): Fo
       if (!/hidden|clip/.test(style.overflowY + style.overflowX) || style.webkitLineClamp !== 'none' || !visible(el)) continue;
       if (el.closest('.tg-hidden, [aria-hidden="true"], [data-clip]') || ![...el.childNodes].some((node) => node.nodeType === 3 && node.textContent!.trim())) continue;
       if (el.scrollHeight > el.clientHeight + 2 || el.scrollWidth > el.clientWidth + 2) found.push({ rule: 'clipped', detail: `metin kesiliyor: ${name(el)}` });
+    }
+  }
+  if (checks.includes('word')) {
+    const range = document.createRange();
+    for (const el of all) {
+      if (!visible(el) || el.closest('.tg-hidden, svg')) continue;
+      const broken = [...el.childNodes].flatMap((node) =>
+        node.nodeType !== 3
+          ? []
+          : [...node.textContent!.matchAll(/[\p{L}\p{N}]{2,}/gu)]
+              .filter(({ 0: word, index }) => {
+                range.setStart(node, index);
+                range.setEnd(node, index + word.length);
+                return new Set([...range.getClientRects()].filter((box) => box.width > 0).map((box) => Math.round(box.top))).size > 1;
+              })
+              .map(([word]) => word),
+      );
+      if (broken.length) found.push({ rule: 'word', detail: `kelime bölünüyor: ${[...new Set(broken)].slice(0, 4).join(', ')} (${name(el)})` });
     }
   }
   if (checks.includes('small-text')) {
@@ -302,23 +322,24 @@ async function work(browser: Browser, queue: StoryEntry[], problems: Problem[]) 
       const failed = await show(page, story, { theme: 'light', contrast: 'normal', audience: 'child', motion: 'auto' });
       if (failed) add('light', [{ rule: 'error', detail: failed.slice(0, 300) }]);
       else {
-        ignore = await page.evaluate(() => (window as unknown as { __STORYBOOK_PREVIEW__?: { currentRender?: { story?: { parameters?: { audit?: { ignore?: string[] } } } } } }).__STORYBOOK_PREVIEW__?.currentRender?.story?.parameters?.audit?.ignore ?? []);
+        const audit = await page.evaluate(() => (window as unknown as { __STORYBOOK_PREVIEW__?: { currentRender?: { story?: { parameters?: { audit?: { ignore?: string[]; previewOnly?: boolean } } } } } }).__STORYBOOK_PREVIEW__?.currentRender?.story?.parameters?.audit);
+        if (audit && (options.native || !audit.previewOnly)) ignore = audit.ignore ?? [];
         add('light', await axeSettled(page));
         add('390', await look(page, ['small-text', 'target', 'gap', 'clipped']));
         for (const width of widths) {
-          const rules = (width === 1280 ? ['overflow', 'gap'] : ['overflow']).filter(wants);
+          const rules = ['overflow', ...(width === 1280 ? ['gap'] : []), ...(width === 320 ? ['word'] : [])].filter(wants);
           if (!rules.length) continue;
           await page.setViewportSize({ width, height: 844 });
           await page.waitForTimeout(30);
           add(`${width}`, await inspectSettled(page, rules));
         }
-        for (const width of wants('overflow') || wants('clipped') ? [390, 1280] : []) {
+        for (const width of wants('overflow') || wants('clipped') || wants('word') ? [360, 390, 1280] : []) {
           await page.setViewportSize({ width, height: 844 });
           await page.evaluate(() => {
             document.documentElement.style.fontSize = '200%';
           });
           await page.waitForTimeout(60);
-          add(`${width}, yazı %200`, await inspectSettled(page, ['overflow', 'clipped']));
+          add(`${width}, yazı %200`, await inspectSettled(page, ['overflow', 'clipped', ...(width === 360 ? ['word'] : [])]));
         }
         // Koyu mod her hikâyede; yüksek kontrast ve öbür kitle bütün durumları gösterenlerde, durum hikâyelerinde ve ekranlarda.
         const modes: [string, Record<string, string>][] = [['dark', { theme: 'dark' }], ...(everyMode(story) ? ([['light, yüksek kontrast', { contrast: 'high' }], ['dark, yüksek kontrast', { theme: 'dark', contrast: 'high' }]] as [string, Record<string, string>][]) : [])];
@@ -353,6 +374,7 @@ async function selfTest(browser: Browser): Promise<void> {
   const cases: [string, string, string[]][] = [
     ['overflow', '<div style="width:900px;height:20px">geniş</div>', ['overflow']],
     ['clipped', '<div style="width:60px;height:18px;overflow:hidden;font-size:16px">kesilen uzun metin burada</div>', ['clipped']],
+    ['word', '<p style="width:60px;font-size:16px;overflow-wrap:anywhere">karşılaştırma</p>', ['word']],
     ['small-text', '<p style="font-size:12px">küçük</p>', ['small-text']],
     ['target', '<button style="width:30px;height:30px;padding:0;font-size:16px">x</button><button style="width:30px;height:30px;padding:0;font-size:16px">y</button>', ['target']],
     ['gap', '<button style="width:60px;height:60px">Bir</button><button style="width:60px;height:60px;margin-left:4px">İki</button>', ['gap']],

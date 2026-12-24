@@ -67,7 +67,9 @@
 /* Yazı kabın öbür içeriğiyle hizalıdır; basılı ve seçili zemin iki yana taşar. Satır yerinden oynamaz, yalnızca tonu değişir. */
 .tg-list-item__row {
   display: flex;
-  gap: var(--_gap);
+  /* En uzun kelime ikonun yanına sığmıyorsa yazı ikonun altına iner; işaret ve ok yazının yanında kalır. */
+  flex-wrap: wrap;
+  gap: var(--tg-list-item-wrap-gap) var(--_gap);
   align-items: center;
   inline-size: calc(100% + 2 * var(--tg-list-item-bleed));
   min-block-size: var(--_height);
@@ -107,6 +109,14 @@
   background-color: var(--_tile-fill);
 }
 
+.tg-list-item__main {
+  display: flex;
+  flex: 1 1 0%;
+  gap: var(--_gap);
+  align-items: center;
+  max-inline-size: 100%;
+}
+
 /* Başlık tek satırda kalırsa sondaki bilgi yanında durur, kalmazsa altına iner. Kural her boyda aynıdır; ok satırın sonunda kalır. */
 .tg-list-item__body {
   display: flex;
@@ -118,8 +128,9 @@
 }
 
 .tg-list-item__text {
-  display: grid;
+  display: flex;
   flex: 1 1 auto;
+  flex-direction: column;
   min-inline-size: 0;
   overflow-wrap: break-word;
 }
@@ -135,9 +146,10 @@
 }
 
 .tg-list-item__description {
-  /* Uzun açıklama yer istemez, kalan yere sarılır: bilginin yerini yalnızca başlık belirler. */
-  contain: inline-size;
-  min-inline-size: 0;
+  /* Uzun açıklama en uzun kelimesinden çok yer istemez, kalan yere sarılır: bilginin yerini başlık belirler. */
+  inline-size: min-content;
+  min-inline-size: 100%;
+  max-inline-size: 100%;
   color: var(--tg-list-item-text-description);
   font: var(--_description);
 }

@@ -1,4 +1,5 @@
 import { fireEvent } from '@testing-library/react-native';
+import { letterWidth, longestWord } from '@tofygo/core';
 import { Dimensions, Platform, StyleSheet } from 'react-native';
 import { render } from '../../test/render.tsx';
 import { textScale } from './text-scale.ts';
@@ -17,7 +18,7 @@ describe('WordFace', () => {
     expect(size()).toEqual(before);
     await layout(200);
     // Yazı ölçeğiyle birlikte sekiz harf 200 noktaya sığar.
-    expect(size().fontSize * 2 * 8 * 0.66).toBeCloseTo(200, 1);
+    expect(size().fontSize * 2 * longestWord('umbrella') * letterWidth).toBeCloseTo(200, 1);
     expect(size().lineHeight / size().fontSize).toBeCloseTo(before.lineHeight / before.fontSize, 5);
     jest.restoreAllMocks();
   });
@@ -32,10 +33,10 @@ describe('WordFace, Android 14 ve sonrası', () => {
     const { getByText } = await render(<WordFace text="umbrella" size="lg" />);
     let face = getByText('umbrella').parent!;
     while (!face.props.onLayout) face = face.parent!;
-    await fireEvent(face, 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 200, height: 200 } } });
+    await fireEvent(face, 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 160, height: 160 } } });
     const { fontSize } = StyleSheet.flatten(getByText('umbrella').props.style) as { fontSize: number };
-    // Ekranda çizilen boy sekiz harfi tam 200 noktaya sığdırır.
-    expect(fontSize * textScale(fontSize, 2) * 8 * 0.66).toBeCloseTo(200, 1);
+    // Ekranda çizilen boy kelimeyi tam 160 noktaya sığdırır.
+    expect(fontSize * textScale(fontSize, 2) * longestWord('umbrella') * letterWidth).toBeCloseTo(160, 1);
     jest.restoreAllMocks();
     Object.defineProperty(Platform, 'Version', version);
   });

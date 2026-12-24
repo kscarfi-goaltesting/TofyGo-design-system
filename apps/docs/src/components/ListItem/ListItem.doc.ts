@@ -34,7 +34,7 @@ export default {
     { topic: 'Kapalıyken', text: 'Okunur ve klavyeyle gelinir ama basılmaz. Ne zaman açılacağı açıklamada yazar, kilit çizilmez.' },
     { topic: 'Bağlantı olan satır', text: 'Web\'de `href` verilince satır bağlantı olur. Dışarı çıkan adres yeni sekmede açılır, çocuk ekranında ise basılmaz.' },
     { topic: 'Süs çizgisi', text: '`divided` satırların arasına çizgi koyar, yüksekliği değiştirmez. Açıklamalı satırlarda boşluk yeter, çizgi gerekmez.' },
-    { topic: 'Dar kap', text: 'Satır kabını doldurur. Sondaki bilgi sığmazsa yazının altına geçer.' },
+    { topic: 'Dar kap', text: 'Satır kabını doldurur. Sondaki bilgi sığmazsa yazının altına geçer. En uzun kelime de sığmazsa yazı ikonun altına iner.' },
     { topic: 'Boş hâl', text: 'Açıklama, ikon ve sondaki bilgi istenirse gelir, verilmeyenin yeri kalmaz. Boş listeyi `EmptyState` anlatır.' },
     { topic: 'Hata hâli', text: 'Satırın hata hâli yoktur. Sorunu açıklama satırında bir cümle ya da bir `Badge` söyler.' },
   ],

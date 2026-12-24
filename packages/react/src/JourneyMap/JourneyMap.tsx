@@ -4,12 +4,12 @@ import {
   isWalked,
   JourneyMapTexts,
   journeyRoad,
+  letterWidth,
   longestWord,
   printsPerRoad,
   roadColumn,
   stampBox,
   stampOutline,
-  stopNameLetter,
   tofySpot,
   useJourney,
   useMessages,
@@ -72,7 +72,7 @@ export function JourneyMap({ label, stops, current, reached, onPressStop, onArri
     '--_wide-print': part(wide, wide.print),
     '--_wide-columns': wide.width / roadColumn,
     // Bütün adlar aynı boydadır: en uzun kelime neye sığıyorsa öbürleri de ona iner.
-    '--_longest': longestWord(stops.map(({ name }) => name).join(' ')) * stopNameLetter,
+    '--_longest': longestWord(stops.map(({ name }) => name).join(' ')) * letterWidth,
   } as CSSProperties;
   return (
     <div ref={ref} id={id} className={cx('tg-journey-map', className)} data-testid={testID}>

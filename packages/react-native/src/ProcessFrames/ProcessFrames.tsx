@@ -70,7 +70,7 @@ function Body({ frame, step, beside }: { frame: ProcessFrame; step?: number; bes
         <Picture source={frame.source} word={frame.word} scene={frame.scene} alt={frame.alt} ratio="4:3" corner="inner" />
       </View>
       {(frame.caption ?? step) !== undefined && (
-        <View style={[styles.text, { gap: t.space.xs }, beside === undefined ? { paddingHorizontal: token.padding, paddingBottom: step === undefined ? 0 : token.padding }  : [styles.words, { flexBasis: WORDS * grown }]]}>
+        <View style={[styles.text, { gap: t.space.xs }, beside === undefined ? { paddingHorizontal: token.padding, paddingBottom: step === undefined ? 0 : token.padding }  : [styles.words, { width: WORDS * grown }]]}>
           {step !== undefined && (
             <Text aria-hidden style={[token.number, { color: token.numberColor }]}>
               {step}

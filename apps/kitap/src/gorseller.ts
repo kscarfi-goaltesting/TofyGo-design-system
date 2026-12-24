@@ -194,10 +194,13 @@ async function poster(page: Page, story: string, theme: Theme, native: boolean, 
     await page.waitForFunction(() => document.querySelector('#storybook-root')?.childElementCount, null, { timeout: 30_000 });
     await settle(page);
     await healthy(page, story);
-    const height = await page.evaluate(() => document.documentElement.scrollHeight);
-    if (height > min) {
-      await page.setViewportSize({ width, height: Math.min(max, height) });
+    // Ekranı kaplayan bileşen pencere yükselince Tofy'yi büyütür ve daha çok yer ister: boyu oturana kadar yeniden ölçülür.
+    for (let shown = min, turn = 0; turn < 4; turn++) {
+      const height = Math.min(max, await page.evaluate(() => document.documentElement.scrollHeight));
+      if (height <= shown) break;
+      await page.setViewportSize({ width, height });
       await page.waitForTimeout(200);
+      shown = height;
     }
     await save(page, await page.screenshot({ animations: 'disabled' }), `kapak/${named(`${story}${ending}`, theme)}`);
   }

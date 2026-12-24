@@ -173,7 +173,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Çocuk ekranı** | Durmaz. Çocuk ekranında çizilirse geliştiriciyi uyarır. |
 | **Yükleme** | Yüklemeyi uygulama yapar. Durumu `useFileUpload` tutar ve `files` ile gelir. |
 | **Duyuru** | Başlayan, biten ve yarıda kalan her dosya ekran okuyucuya söylenir. |
-| **Dar kap** | Alan kabını doldurur. Dosya satırında adın altına durumu iner, butonlar sonda kalır. |
+| **Dar kap** | Alan kabını doldurur. Dosya satırında durum adın altında durur. Ada yer kalmazsa butonlar da alta iner. |
 | **Uzun metin** | Uzun dosya adı alt satıra iner, uzantısı kesilmez. |
 | **Boş hâl** | Dosya yokken yalnızca seçme alanı durur. Kabul edilen türler ve boy içinde yazar. |
 

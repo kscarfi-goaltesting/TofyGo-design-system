@@ -10,6 +10,14 @@
       "$value": "{space.sm}",
       "$description": "Ad ile sayının arası"
     },
+    "least": {
+      "$type": "dimension",
+      "$value": {
+        "value": 64,
+        "unit": "px"
+      },
+      "$description": "Sayının yanındaki çubuğun en kısa boyu. Bu kadar yer kalmazsa sayı alta iner"
+    },
     "wait-width": {
       "$type": "number",
       "$value": 0.4,

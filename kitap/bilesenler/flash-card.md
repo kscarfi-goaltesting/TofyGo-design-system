@@ -367,7 +367,7 @@ export default function Example() {
       <Heading level={2}>Flashcards</Heading>
       {/* `key`: yeni kart ön yüzüyle gelir. */}
       <FlashCard key={card.word} text={card.word} word={card.word} back={card.back} />
-      <Stack direction="horizontal" gap="sm">
+      <Stack direction="horizontal" gap="sm" wrap>
         <Button variant="secondary" onPress={() => setDeck([...rest, card])}>
           Again
         </Button>
@@ -404,7 +404,7 @@ export default function Example() {
       <Heading level={2}>Flashcards</Heading>
       {/* `key`: yeni kart ön yüzüyle gelir. */}
       <FlashCard key={card.word} text={card.word} word={card.word} back={card.back} />
-      <Stack direction="horizontal" gap="sm">
+      <Stack direction="horizontal" gap="sm" wrap>
         <Button variant="secondary" onPress={() => setDeck([...rest, card])}>
           Again
         </Button>

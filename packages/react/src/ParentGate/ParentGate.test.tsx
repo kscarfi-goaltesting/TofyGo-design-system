@@ -60,7 +60,7 @@ describe('ParentGate', () => {
       await expect.element(page.getByText(next, { exact: true })).toBeVisible();
       await expect.element(page.getByText('Not yet. Here is a new question.', { exact: true })).toBeVisible();
       await expect.element(answer()).toHaveValue('');
-      await expect.poll(() => [...gate().element().querySelectorAll('[role=status]')].some((region) => region.textContent === `Not yet. Here is a new question. ${next}`)).toBe(true);
+      await expect.poll(() => [...gate().element().querySelectorAll('[role=status]')].some((region) => region.textContent?.replaceAll('\u00a0', ' ') === `Not yet. Here is a new question. ${next}`)).toBe(true);
     }
     expect(top()).toBe(before);
     expect(onPass).not.toHaveBeenCalled();

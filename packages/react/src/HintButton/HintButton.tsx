@@ -34,9 +34,11 @@ export function HintButton({ hint, open, defaultOpen, onOpenChange, size = 'md',
           <div className="tg-hint-button__tofy">
             <TofyStage motion="think" alt="" />
           </div>
-          <SpeechBubble size={size} lang="en">
-            {hint}
-          </SpeechBubble>
+          <div className="tg-hint-button__bubble">
+            <SpeechBubble size={size} lang="en">
+              {hint}
+            </SpeechBubble>
+          </div>
         </div>
       )}
       {isOpen && !quiet && <Announce text={`${speechBubbleMessages.says} ${hint}`} />}

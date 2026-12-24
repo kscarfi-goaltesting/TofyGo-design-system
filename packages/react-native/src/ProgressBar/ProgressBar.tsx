@@ -33,7 +33,7 @@ export function ProgressBar({ label, hideLabel, value, max: whole = 100, valueLa
   const sizes = t.progressBar;
 
   const track = (
-    <View style={[styles.track, hideLabel && styles.grow, { height: height[size], borderRadius: radius, backgroundColor: empty }]}>
+    <View style={[styles.track, hideLabel && [styles.grow, { flexBasis: sizes.least }], { height: height[size], borderRadius: radius, backgroundColor: empty }]}>
       <Animated.View
         key={number === null ? 'waiting' : 'known'}
         style={[
@@ -46,7 +46,7 @@ export function ProgressBar({ label, hideLabel, value, max: whole = 100, valueLa
     </View>
   );
   const count = (
-    <View style={[styles.value, { gap: t.space.xs }]}>
+    <View style={[styles.value, hideLabel && styles.under, { gap: t.space.xs }]}>
       <Mark icon={CheckCircleIcon} visible={max > 0 && number === max} tone="correct" />
       <Text style={[sizes.value, styles.number, { color: t.text.soft }]}>{text}</Text>
     </View>
@@ -83,11 +83,12 @@ export function ProgressBar({ label, hideLabel, value, max: whole = 100, valueLa
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: 'row', alignItems: 'center' },
+  row: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center' },
   text: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between' },
   label: { flexShrink: 1 },
   value: { flexDirection: 'row', alignItems: 'center', maxWidth: '60%' },
+  under: { maxWidth: '100%', marginStart: 'auto' },
   number: { flexShrink: 1, fontVariant: ['tabular-nums'] },
   track: { overflow: 'hidden' },
-  grow: { flex: 1, minWidth: 0 },
+  grow: { flexGrow: 1, flexShrink: 1 },
 });

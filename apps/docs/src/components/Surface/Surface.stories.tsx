@@ -49,7 +49,7 @@ export const Overview: Story = {
           <Stack gap="xs">
             <Heading level={3}>{tone}</Heading>
             <Text>Twenty-three days on the road.</Text>
-            <Stack direction="horizontal" gap="sm">
+            <Stack direction="horizontal" gap="sm" wrap>
               <Button size="sm" variant={tone === 'passport' || tone === 'night' ? 'accent' : 'primary'}>
                 Continue
               </Button>

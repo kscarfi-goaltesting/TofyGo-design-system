@@ -9,7 +9,7 @@ const BLANK = '\u00A0';
  * Bir satır yazı kadar yüksek kutu; içindeki parça satırın ortasında durur. Android'de büyük yazı doğrusal büyümez:
  * satırın boyu `fontScale` ile çarpılarak bulunmaz. Görünmeyen bir satır onu telefonun kendisine ölçtürür.
  */
-export function LineBox({ type, children }: { type: TypeStyle; children: ReactNode }) {
+export function LineBox({ type, children }: { type: TypeStyle; children?: ReactNode }) {
   return (
     <View>
       <Text aria-hidden style={[type, styles.line]}>

@@ -54,7 +54,7 @@ export function acceptNames(accept: readonly string[] = []): string[] {
   return [...new Set(names)];
 }
 
-/** Boyutun yazılışı: "2,4 MB" ya da "2.4 MB". */
+/** Boyutun yazılışı: "2,4 MB" ya da "2.4 MB". Sayı ile birimin arası kesintisiz boşluktur, ikisi ayrı satırlara düşmez. */
 export function formatFileSize(bytes: number, locale: Locale): string {
   const units = ['B', 'KB', 'MB', 'GB'] as const;
   let value = clampNumber(bytes, { min: 0 });
@@ -63,7 +63,7 @@ export function formatFileSize(bytes: number, locale: Locale): string {
     value /= 1024;
     unit += 1;
   }
-  return `${formatNumber(value, locale, { maximumFractionDigits: value < 10 && unit > 0 ? 1 : 0 })} ${units[unit]}`;
+  return `${formatNumber(value, locale, { maximumFractionDigits: value < 10 && unit > 0 ? 1 : 0 })}\u00a0${units[unit]}`;
 }
 
 /** Yüklenen dosya ve seçiciden gelen hâli. */

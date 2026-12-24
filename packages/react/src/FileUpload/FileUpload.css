@@ -150,6 +150,8 @@
 
 .tg-file-upload__row {
   display: flex;
+  /* Büyük yazıda ada yer kalmazsa butonlar altına iner. */
+  flex-wrap: wrap;
   gap: var(--tg-file-upload-gap);
   align-items: center;
   padding: var(--tg-file-upload-row-padding);
@@ -163,10 +165,21 @@
 
 .tg-file-upload__about {
   display: flex;
-  flex: 1;
+  /* token-dışı: ölçü yazının kendisidir, butonların yanında ada en az bu kadar yer kalır */
+  flex: 1 1 6em;
   flex-direction: column;
   gap: var(--tg-file-upload-text-gap);
   min-inline-size: 0;
+}
+
+.tg-file-upload__acts {
+  display: flex;
+  gap: var(--tg-file-upload-gap);
+  margin-inline-start: auto;
+}
+
+.tg-file-upload__acts:empty {
+  display: none;
 }
 
 .tg-file-upload__name {

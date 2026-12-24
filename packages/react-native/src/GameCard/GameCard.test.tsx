@@ -1,5 +1,6 @@
-import { Dimensions } from 'react-native';
+import { Dimensions, StyleSheet } from 'react-native';
 import { fireEvent, userEvent } from '@testing-library/react-native';
+import { longestWord, titleLetterWidth } from '@tofygo/core';
 import { FlashcardsIcon } from '@tofygo/icons';
 import { render } from '../../test/render.tsx';
 import { GameCard } from './GameCard.tsx';
@@ -27,6 +28,15 @@ describe('GameCard', () => {
     expect(getByText('Done', { includeHiddenElements: true })).toBeTruthy();
     await user.press(getByRole('button', { name: /^Flashcards.*\(Done\)/ }));
     expect(onPress).toHaveBeenCalledTimes(1);
+  });
+
+  it('geniş kartta ada, küçülmüş hâliyle sığacağı kadar yer ayrılır; yer yoksa ad çizimin altına iner', async () => {
+    jest.spyOn(Dimensions, 'get').mockReturnValue({ width: 390, height: 844, scale: 3, fontScale: 1 });
+    const { getByText } = await render(<GameCard size="lg" title="Flashcards" description="Turn a card." word="umbrella" onPress={() => {}} />);
+    const beside = () => (StyleSheet.flatten(getByText('Flashcards').parent!.props.style) as { flexBasis: number }).flexBasis;
+    // Başlık 28 px'tir, dörtte bir küçülmüş hâli ölçülür.
+    expect(beside()).toBeCloseTo(longestWord('Flashcards') * titleLetterWidth * 28 * 0.75);
+    jest.restoreAllMocks();
   });
 
   it('dar kartta işaretin sözü çekilir, adı yine okunur', async () => {

@@ -1,7 +1,7 @@
 import { use } from 'react';
 import { Image, StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { AnswerOptionTexts, useMessages, type AnswerOptionProps as CoreAnswerOptionProps } from '@tofygo/core';
+import { AnswerOptionTexts, letterWidth, longestWord, useMessages, type AnswerOptionProps as CoreAnswerOptionProps } from '@tofygo/core';
 import { wordSources } from '@tofygo/art/native';
 import { CheckIcon, NotYetIcon } from '@tofygo/icons';
 import { useTokens } from '../TofyProvider/context.ts';
@@ -77,7 +77,8 @@ export function AnswerOption({ value, label, status = 'idle', onChoose, word, so
       {image && (
         <Image source={image} style={{ width: picture, height: picture, maxWidth: '100%' }} resizeMode="contain" accessible={false} />
       )}
-      <View style={grid ? styles.caption : [styles.label, { flexBasis: LABEL * grown }]}>
+      {/* Sonuç yazının yanına sığmazsa alta iner, uzun kelime onun için bölünmez. */}
+      <View style={grid ? styles.caption : [styles.label, { width: Math.max(LABEL, longestWord(label) * letterWidth * token.type.fontSize) * grown }]}>
         <Text accessibilityLanguage={lang} style={[token.type, { color: t.text.default }, grid && styles.center]}>
           {label}
         </Text>

@@ -51,6 +51,18 @@ describe('NavigationBar', () => {
     expect(StyleSheet.flatten(getByLabelText('Main').props.style)).toMatchObject({ flexWrap: 'wrap' });
   });
 
+  it('ikinci satıra inince öğenin tabanı kendi eni olur, tek satırda pay eşittir', async () => {
+    const { getAllByText, getByLabelText, getByRole } = await render(<NavigationBar items={items} value="home" />);
+    const wide = async (width: number) => {
+      for (const { label } of items) await fireEvent(getAllByText(label, { includeHiddenElements: true })[0]!, 'layout', { nativeEvent: { layout: { x: 0, y: 0, width, height: 40 } } });
+      await fireEvent(getByLabelText('Main'), 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 344, height: 80 } } });
+      return items.map(({ label }): number => StyleSheet.flatten(getByRole('tab', { name: new RegExp(label) }).parent!.props.style).width);
+    };
+    expect(await wide(90)).toEqual([0, 0, 0]);
+    // Tabanların toplamı satırdan büyük olmalıdır: Yoga satırı ancak o zaman bölünmüş sayar.
+    expect((await wide(130)).reduce((sum, each) => sum + each)).toBeGreaterThan(344);
+  });
+
   it('öğelerin arasında 8 nokta kalır', async () => {
     const { getByLabelText } = await render(<NavigationBar items={items} value="home" />);
     expect(StyleSheet.flatten(getByLabelText('Main').props.style)).toMatchObject({ gap: 8 });

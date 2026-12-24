@@ -68,6 +68,19 @@ describe('AnswerOption', () => {
     await expectNoAxeProblems(container);
   });
 
+  it('sonuç uzun kelimeyi ortadan bölmez: sığmazsa alt satıra iner', async () => {
+    const { container, rerender } = await render(<AnswerOption value="a" label="strawberries" />);
+    const line = () => container.querySelector('.tg-answer-option__label')!.getBoundingClientRect();
+    const alone = line().height;
+    await rerender(
+      <div style={{ inlineSize: 220 }}>
+        <AnswerOption value="a" label="strawberries" status="selected" />
+      </div>,
+    );
+    expect(line().height).toBe(alone);
+    expect(container.querySelector('.tg-answer-option__result')!.getBoundingClientRect().top).toBeGreaterThanOrEqual(line().bottom);
+  });
+
   it('uygulamanın açtığı cevap seçili sayılmaz: çocuk onu seçmedi', async () => {
     const checked = { idle: 'false', selected: 'true', correct: 'true', 'not-yet': 'false', revealed: 'false', disabled: 'false' };
     for (const layout of ['list', 'grid'] as const)

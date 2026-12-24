@@ -4,7 +4,7 @@ import Animated from 'react-native-reanimated';
 import { StepperTexts, stepState, useMessages, warnOnce, type StepperProps as CoreStepperProps, type StepState } from '@tofygo/core';
 import { CheckIcon } from '@tofygo/icons';
 import { useTokens } from '../TofyProvider/context.ts';
-import { ContainerScope, useContainer, useRowItem } from '../internal/container.tsx';
+import { ContainerScope, equalPart, useContainer, useRowItem } from '../internal/container.tsx';
 import { InkContext } from '../internal/ink.ts';
 import { Mark } from '../internal/Mark.tsx';
 import { transition } from '../internal/motion.ts';
@@ -95,7 +95,7 @@ export function Stepper({ label, steps, current, done, size = 'md', testID, styl
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center' },
-  column: { flex: 1, alignSelf: 'flex-start' },
+  column: { ...equalPart, alignSelf: 'flex-start' },
   rail: { flexDirection: 'row', alignItems: 'center' },
   dot: { flexShrink: 0 },
   circle: { alignItems: 'center', justifyContent: 'center', flexShrink: 0 },

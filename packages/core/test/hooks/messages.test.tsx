@@ -17,7 +17,7 @@ function Words({ id }: { id: string }) {
   );
 }
 
-const text = (id: string) => document.querySelector(`[data-testid="${id}"]`)?.textContent;
+const text = (id: string) => document.querySelector(`[data-testid="${id}"]`)?.textContent?.replaceAll('\u00a0', ' ');
 
 describe('LocaleProvider', () => {
   it('sağlayıcı yoksa İngilizcedir', async () => {

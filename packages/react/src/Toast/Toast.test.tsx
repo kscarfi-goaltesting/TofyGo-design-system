@@ -64,6 +64,9 @@ describe('Toast', () => {
   });
 
   it('içinde iş olan haber kendiliğinden kapanmaz: odak ve fare gelip gidince de; uygulama süre verdiyse o geçerlidir', async () => {
+    // Önceki denemeden kalan fare haberin yerindeyse süreyi durdurur: önce sayfanın altına alınır.
+    const away = await render(<button style={{ position: 'fixed', bottom: 0 }}>away</button>);
+    await userEvent.hover(away.getByRole('button', { name: 'away' }));
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date', 'performance'] });
     try {
       const queue = createToastQueue<ToastContent>();
@@ -78,8 +81,10 @@ describe('Toast', () => {
       await act(async () => queue.dismiss());
       await act(async () => vi.advanceTimersByTime(1000));
       await act(async () => void queue.show(content, { duration: 3000 }));
+      // Süre, haber ekrana çizilince işlemeye başlar.
+      await expect.poll(button).toBeDefined();
       await act(async () => vi.advanceTimersByTime(3500));
-      expect(queue.get().current).toBeNull();
+      await expect.poll(() => queue.get().current).toBeNull();
     } finally {
       vi.useRealTimers();
     }

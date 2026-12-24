@@ -30,7 +30,7 @@ export default {
     { topic: 'Biten oyun', text: 'İşaret alır ve yeniden oynanabilir. Kart darsa ya da yazı büyükse işaretin yalnızca ikonu kalır.' },
     { topic: 'Uzun ad', text: 'Ad alt satıra iner, kart uzar.' },
     { topic: 'Bağlantı', text: 'Web’de `href` verilince kart bağlantı olur. Çocuk ekranında uygulama dışına çıkan adres açılmaz.' },
-    { topic: 'Dar kap', text: 'Kabını doldurur, yazısı alt satıra iner. Yer kalmayınca pati izi çizilmez.' },
+    { topic: 'Dar kap', text: 'Kabını doldurur, yazısı alt satıra iner. Geniş kartta çizimin yanına sığmayan ad altına geçer. Yer kalmayınca pati izi çizilmez.' },
     { topic: 'Boş hâl', text: 'Açıklama ve çizim istenirse gelir. Verilmezse yalnızca oyunun adı durur.' },
     { topic: 'Hata hâli', text: 'Yoktur: açılamayan oyunun nedenini oyunun kendi ekranı söyler.' },
   ],

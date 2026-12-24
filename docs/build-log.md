@@ -4,6 +4,16 @@ Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
 ## Son tur (24 Aralık, akşam)
 
+**İki kat yazıda kelimeler ortadan bölünüyordu.** "Continu/e", "Wednes/day", "Flash/cards" gibi. Taşma olmadığı için hiçbir denetim görmedi. Dar telefon turunun 127 görüntüsüne tek tek bakınca gördüm. Denetçiye `word` kuralını ekledim; web'de 36 yer buldu. Neden hep aynıydı: esnek kutudaki yazıya `min-inline-size: 0` verilmişti, yazı yanındaki ikona yer açmak için kendi kelimesinden dar oluyordu. Artık yazı ya da yanındaki parça alta iner. Tek kelimelik ad da biraz küçülür, 15 px'in altına inmez. Kural: "taşmıyor" yetmez, kelimenin bütün kaldığı da ölçülür.
+
+**Alttaki menünün dördüncü öğesi telefonda görünmüyordu.** İki kat yazıda dört öğe iki satıra iniyor, ikinci satır çubuğun dışına düşüyordu. Yoga, sarılan satırda taban genişlik 0 ise satırın bölündüğünü görmüyor. Telefon turu bu ekrana "hata yok" demişti, çünkü hiçbir şey çökmüyordu. Kural: turun sonucu görüntülere bakılmadan yazılmaz.
+
+**Sonradan değişen `flexBasis` telefonda okunmuyordu.** Tam genişlikteki parça seçici ikinci satıra inince son parça satırı doldurmuyordu. React Native ilk düzenden sonra yeni tabanı kullanmıyor. Ölçüden gelen genişlik artık `width` ile verilir.
+
+**Takvimin gün adları üst üste biniyordu.** İki kat yazıda "Mo…" diye kısalıyor, dar biçimde sayının üstüne biniyordu. Ad artık sütununa sığacak kadar küçülür.
+
+**"14 ×" bir satırda, "6" öbür satırdaydı.** Ebeveyn kapısının sorusu ve "10 MB" gibi boylar da bölünüyordu. Sayı ile birimin arasına bölünmez boşluk kondu.
+
 **Kutlamadaki buton kapalı gibi duruyordu.** Sistemi hiç görmemiş denekçi söyledi, ölçünce hak verdim: Passport zemininde ana butonun zemine kontrastı 2,11 idi. Kendi sınırımız 3. Kontrast listesi bu çifti hiç ölçmüyordu, o yüzden derleme durmadı. Ana dolgu bu yüzeyde zeminin tersine geçti, iki yeni çift listeye girdi. Kural: yüzey rengi değişiyorsa butonun zemine kontrastı da ölçülür.
 
 **Telefon kapakları yetişkin yazı boyuyla çekilmişti.** Görsel betiği hikâyeden hikâyeye geçerken yalnızca temayı yeniliyordu. Yetişkin bir çizimden sonra gelen kapaklarda yazı bir boy küçük kaldı. Artık dört ayar da her geçişte baştan yazılır.
@@ -13,6 +23,8 @@ Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 **Akış değişti, deneme eskisini bekledi.** İpucu ikinci yanlışa alınınca kabul yürüyüşü ve telefondaki dokunma senaryosu eski sözü aradı, ikisi de düştü. Kural: bir ekranın akışı değişince önce `scripts/acceptance.ts` ve `apps/mobile/touch/` aranır.
 
 **Deneme kendi kaydırdığı sayfayı ölçtü.** Yatay telefonda "çubuk şıkkı örtüyor" diye düşen adımın önünde odak gezdiriliyordu; sayfayı kaydıran oydu. Ölçüm basışın hemen ardına alındı.
+
+**Sığan kelime de küçülüyordu.** Kelimenin eni harf sayısıyla ve en geniş harfe göre hesaplanınca "Flashcards" kartta yeri varken yanındaki karttan küçük çıktı. Artık ince, orta ve geniş harfler ayrı tartılır. Hesap, tarayıcının ölçtüğü enle yirmi kelimede karşılaştırılır: hiçbirinde az değildir.
 
 ## Sistemi hiç görmemiş geliştirici (24 Aralık)
 

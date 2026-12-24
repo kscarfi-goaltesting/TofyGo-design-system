@@ -1,10 +1,12 @@
-import { Text as NativeText, type TextStyle } from 'react-native';
-import { realLimit, type TextProps as CoreTextProps, type TextSize } from '@tofygo/core';
+import type { ReactNode } from 'react';
+import { Text as NativeText, type StyleProp, type TextProps as NativeTextProps, type TextStyle } from 'react-native';
+import { letterWidth, realLimit, type TextProps as CoreTextProps, type TextSize } from '@tofygo/core';
 import type { Tokens, TypeStyle } from '@tofygo/tokens/native';
 import { useTokens } from '../TofyProvider/context.ts';
 import { useRowItem } from '../internal/container.tsx';
 import { InTextContext, useInk } from '../internal/ink.ts';
 import type { NativeProps } from '../internal/native-props.ts';
+import { useWholeWords } from '../internal/whole-words.ts';
 
 export interface TextProps extends CoreTextProps, NativeProps<TextStyle> {}
 
@@ -14,26 +16,43 @@ const typeOf = (t: Tokens, size: TextSize, strong: boolean | undefined): TypeSty
   return t.type[size];
 };
 
+interface WordProps extends Omit<NativeTextProps, 'style'>, NativeProps<TextStyle> {
+  children: ReactNode;
+  type: TypeStyle;
+  styleOf: (type: TypeStyle) => StyleProp<TextStyle>;
+}
+
+/** Öğretilen kelime ortadan bölünmez: sığmazsa yazı küçülür. */
+function Word({ children, type: given, styleOf, ...rest }: WordProps) {
+  const { type, onTextLayout } = useWholeWords(children, given, letterWidth);
+  return (
+    <NativeText {...rest} onTextLayout={onTextLayout} style={styleOf(type)}>
+      <InTextContext value={type}>{children}</InTextContext>
+    </NativeText>
+  );
+}
+
 export function Text({ children, size = 'body', strong, tone = 'default', align = 'start', lang, maxLines, testID, style, ref }: TextProps) {
   const t = useTokens();
   const ink = useInk();
   const rowItem = useRowItem();
   const type = typeOf(t, size, strong);
+  const styleOf = (shown: TypeStyle): StyleProp<TextStyle> => [
+    rowItem,
+    shown,
+    { color: tone === 'soft' ? t.text.soft : ink, maxWidth: t.measure, textAlign: align === 'start' ? 'auto' : align === 'end' ? 'right' : 'center' },
+    align === 'center' && { alignSelf: 'center' },
+    align === 'end' && { alignSelf: 'flex-end' },
+    style,
+  ];
+  if (size === 'word')
+    return (
+      <Word ref={ref} testID={testID} accessibilityLanguage={lang} numberOfLines={realLimit(maxLines)} type={type} styleOf={styleOf}>
+        {children}
+      </Word>
+    );
   return (
-    <NativeText
-      ref={ref}
-      testID={testID}
-      accessibilityLanguage={lang}
-      numberOfLines={realLimit(maxLines)}
-      style={[
-        rowItem,
-        type,
-        { color: tone === 'soft' ? t.text.soft : ink, maxWidth: t.measure, textAlign: align === 'start' ? 'auto' : align === 'end' ? 'right' : 'center' },
-        align === 'center' && { alignSelf: 'center' },
-        align === 'end' && { alignSelf: 'flex-end' },
-        style,
-      ]}
-    >
+    <NativeText ref={ref} testID={testID} accessibilityLanguage={lang} numberOfLines={realLimit(maxLines)} style={styleOf(type)}>
       <InTextContext value={type}>{children}</InTextContext>
     </NativeText>
   );

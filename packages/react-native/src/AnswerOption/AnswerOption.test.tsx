@@ -1,4 +1,5 @@
 import { userEvent } from '@testing-library/react-native';
+import { StyleSheet } from 'react-native';
 import { answerOptionStatuses } from '@tofygo/core';
 import { render } from '../../test/render.tsx';
 import { AnswerOption } from './AnswerOption.tsx';
@@ -42,6 +43,19 @@ describe('AnswerOption', () => {
     expect(getByTestId('lg')).toHaveStyle({ minHeight: 56 });
     expect(getByTestId('xl')).toHaveStyle({ minHeight: 64 });
     expect(getAllByText('an apple')[0]).toHaveProp('accessibilityLanguage', 'en');
+  });
+
+  it('sonuç uzun kelimeyi ortadan bölmez: yazının tabanı en uzun kelimesidir, sığmayan sonuç alta iner', async () => {
+    const least = async (label: string) => {
+      const { getByText, unmount } = await render(<AnswerOption value="a" label={label} status="selected" />);
+      const { width, flexShrink } = StyleSheet.flatten(getByText(label).parent!.props.style) as { width: number; flexShrink: number };
+      await unmount();
+      return { width, flexShrink };
+    };
+    const [short, long] = [await least('a cat'), await least('two strawberries')];
+    expect(short.flexShrink).toBe(0);
+    expect(long.width).toBeGreaterThan(short.width * 1.5);
+    expect((await least('a cat and a dog and a bird')).width).toBe(short.width);
   });
 
   it('uygulamanın açtığı cevap seçili sayılmaz, sözü iki dizilişte de okunur', async () => {

@@ -19,8 +19,6 @@ export const common = {
   optional: 'optional',
   selected: 'selected',
   today: 'Today',
-  yesterday: 'Yesterday',
-  tomorrow: 'Tomorrow',
   /** Listedeki yeri: seçenek, menü satırı, sayfa. */
   position: (index: number, count: number) => `${index} of ${count}`,
 };
@@ -504,7 +502,8 @@ export const DayDone = { day: 'That’s all for today!', break: 'Time for a brea
 export const ParentGate = {
   title: 'Ask a grown-up',
   description: 'This part is for grown-ups.',
-  question: (a: number, b: number) => `What is ${a} × ${b}?`,
+  // Kesintisiz boşluk: çarpma iki satıra bölünmez.
+  question: (a: number, b: number) => `What is ${a}\u00a0×\u00a0${b}?`,
   answer: 'Answer',
   'not-yet': 'Not yet. Here is a new question.',
 };

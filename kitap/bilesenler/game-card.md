@@ -171,7 +171,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Biten oyun** | İşaret alır ve yeniden oynanabilir. Kart darsa ya da yazı büyükse işaretin yalnızca ikonu kalır. |
 | **Uzun ad** | Ad alt satıra iner, kart uzar. |
 | **Bağlantı** | Web’de `href` verilince kart bağlantı olur. Çocuk ekranında uygulama dışına çıkan adres açılmaz. |
-| **Dar kap** | Kabını doldurur, yazısı alt satıra iner. Yer kalmayınca pati izi çizilmez. |
+| **Dar kap** | Kabını doldurur, yazısı alt satıra iner. Geniş kartta çizimin yanına sığmayan ad altına geçer. Yer kalmayınca pati izi çizilmez. |
 | **Boş hâl** | Açıklama ve çizim istenirse gelir. Verilmezse yalnızca oyunun adı durur. |
 | **Hata hâli** | Yoktur: açılamayan oyunun nedenini oyunun kendi ekranı söyler. |
 

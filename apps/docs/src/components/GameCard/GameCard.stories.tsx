@@ -22,6 +22,7 @@ export const LongText: Story = { args: { title: 'Match the Words with the Right 
 
 /** Dört renk sırayla döner ve bir anlam taşımaz. */
 export const Overview: Story = {
+  parameters: { audit: { ignore: ['word'], previewOnly: true, why: 'Telefon satırları ölçüp adı küçültür (`onTextLayout`), tarayıcı önizlemesi bunu bilmez.' } },
   render: () => (
     <Stack gap="md">
       <GameCard size="lg" title="Match the Words" description="Find each pair." word="camera" color={4} onPress={() => {}} />

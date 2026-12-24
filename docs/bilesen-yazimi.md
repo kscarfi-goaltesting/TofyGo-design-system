@@ -298,7 +298,7 @@ export const Overview: Story = { render: () => <Stack gap="lg">…</Stack> };
 - İlk hikâye en sade hâlidir. Her anlamlı durum kendi hikâyesi olur. `Overview` bütün görünüm, boy ve durumları tek ekranda gösterir.
 - Yalnızca yetişkin bileşeninde `parameters: { audience: 'adult' }`. Kenardan kenara duran bileşende `parameters: { bleed: true }`. Kabını doldurmayan küçük bileşende `parameters: { center: true }`: belge sahnesinde ve kural çizimlerinde ortada durur. Öbürleri sahneyi doldurur.
 - Açık katman (Dialog, menü) hikâyesinde açık hâli de gösterilir.
-- Denetçinin bir kuralı bu hikâyede geçersizse nedeni yazılır: `parameters: { audit: { ignore: ['target'], why: '…' } }`. Kolay yol diye kullanılmaz.
+- Denetçinin bir kuralı bu hikâyede geçersizse nedeni yazılır: `parameters: { audit: { ignore: ['target'], why: '…' } }`. Kolay yol diye kullanılmaz. `previewOnly: true` kuralı yalnızca native önizlemede kapatır.
 
 ## Belge
 
@@ -363,6 +363,10 @@ Altı örnek `apps/docs/src/screens/` içindedir. Hepsi tek dosyadır ve iki pla
 
 ## Daha önce yapılmış hatalar
 
+- Esnek kutudaki yazıya `min-inline-size: 0` verildi, iki kat yazıda kelime harf ortasından bölündü. Doğrusu: kaba `flex-wrap: wrap`, yazıya `flex: 1 1 0%; min-inline-size: auto; max-inline-size: 100%`. Yazının kabı ızgaraysa `minmax(0, 1fr)` en uzun kelimeyi gizler, `flex-direction: column` kullanılır. Alta inecek yer yoksa `internal/whole.tsx` yazıyı küçültür. `node scripts/audit.ts --rules word` ölçer.
+- Native'de sarılan satırın hücrelerine taban 0 verildi (`flex: 1`), ikinci satır kabın dışına düştü. Hücreler sığmıyorsa her birine kendi en az eni `width` ile verilir (`NavigationBar`).
+- Native'de ölçüden gelen genişlik `flexBasis` ile verildi, ilk düzenden sonra okunmadı. `width` ile verilir (`internal/container.tsx`, `equalPart`).
+- Sayı ile birimi iki satıra düştü ("10 / MB"). Araya bölünmez boşluk (`\u00a0`) konur.
 - Sekmenin kimliği gösterilen addan üretildi. Addaki boşluk `aria-controls`'u bozdu: kimlik sıra numarasıyla kurulur.
 - Küçük boyun dokunma alanı kayan bir kutuda kesildi. Pay kutunun kendi dolgusuna konur.
 - `useLocale()` metin vermez, dil verir. Metin `useMessages(XTexts)` ile gelir.

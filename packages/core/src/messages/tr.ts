@@ -20,8 +20,6 @@ export const common: Messages['common'] = {
   optional: 'isteğe bağlı',
   selected: 'seçili',
   today: 'Bugün',
-  yesterday: 'Dün',
-  tomorrow: 'Yarın',
   position: (index, count) => `${count} içinden ${index}.`,
 };
 
@@ -427,7 +425,7 @@ export const DayDone: Messages['DayDone'] = { day: 'Bugünlük bu kadar!', break
 export const ParentGate: Messages['ParentGate'] = {
   title: 'Bir büyüğünü çağır',
   description: 'Bu bölüm yetişkinler için.',
-  question: (a, b) => `${a} × ${b} kaç eder?`,
+  question: (a, b) => `${a}\u00a0×\u00a0${b} kaç eder?`,
   answer: 'Cevap',
   'not-yet': 'Henüz değil. Yeni bir soru geldi.',
 };

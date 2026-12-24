@@ -167,7 +167,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Alçak ekran** | İpucu ekranın altında kalırsa ekran ona iner. |
 | **Kapatma** | Aynı butonla kapanır, yazısı "Hide the hint" olur. Yeniden açmanın sınırı yoktur. |
 | **Boylar** | `md` şıkların altında, `lg` tablette. Söz de aynı boya geçer. |
-| **Dar kap** | Tofy küçülmez, söz alt satıra iner. |
+| **Dar kap** | Tofy küçülmez, söz alt satıra iner. En uzun kelime yanına sığmazsa balon Tofy’nin altına geçer. |
 | **Uzun metin** | İpucu alt satıra iner ve kutu uzar. Çocuğa en fazla iki kısa cümle verin. |
 | **Boş hâl** | Yoktur: ipucu olmayan soruda buton konmaz. |
 | **Hata hâli** | Yoktur: ipucu yazıyla birlikte gelir, sonradan inmez. |

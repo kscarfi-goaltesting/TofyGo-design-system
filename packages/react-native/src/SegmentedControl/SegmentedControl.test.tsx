@@ -48,11 +48,13 @@ describe('SegmentedControl', () => {
 
   it('tam genişlikte sığan parçalar eşittir, sığmayanlar kendi eni kadar yer isteyip alt satıra iner', async () => {
     const { getByText, getByTestId } = await render(<SegmentedControl testID="track" label="Level" options={levels} fullWidth />);
-    const bases = () => (getByTestId('track').children.slice(-levels.length) as Host[]).map(({ props }): number => StyleSheet.flatten(props.style).flexBasis);
+    const bases = () => (getByTestId('track').children.slice(-levels.length) as Host[]).map(({ props }): number => StyleSheet.flatten(props.style).width);
     const measure = async (name: string, width: number) => fireEvent(getByText(name), 'layout', { nativeEvent: { layout: { x: 0, y: 0, width, height: 22 } } });
     for (const { label } of levels) await measure(label, 90);
     await fireEvent(getByTestId('track'), 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 400, height: 48 } } });
     expect(bases()).toEqual([0, 0, 0]);
+    // Telefon ilk düzenden sonra değişen `flexBasis` değerini okumaz: pay hep `width` ile verilir.
+    expect((getByTestId('track').children.slice(-levels.length) as Host[]).every(({ props }) => StyleSheet.flatten(props.style).flexBasis === undefined)).toBe(true);
     // Tabanların toplamı oluktan büyük olmalıdır: Yoga satırı ancak o zaman bölünmüş sayar.
     await fireEvent(getByTestId('track'), 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 280, height: 48 } } });
     expect(new Set(bases()).size).toBe(1);

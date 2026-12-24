@@ -14,6 +14,7 @@ import { usePress } from '../internal/press.ts';
 import { useMergedRef } from '../internal/refs.ts';
 import { useRoving } from '../internal/roving.ts';
 import type { WebProps } from '../internal/web-props.ts';
+import { Whole } from '../internal/whole.tsx';
 
 export interface CalendarProps extends CoreCalendarProps, WebProps<HTMLDivElement> {}
 
@@ -155,7 +156,7 @@ function Month({ root, refocus, view, label, min, max, isUnavailable }: GridProp
     >
       {/* Ay değişince ızgara yeniden doğar ve geldiği yandan kayar. */}
       <CalendarGrid key={view.cursor.slice(0, 7)} weekdayStyle="short" className="tg-calendar__grid" data-way={view.way}>
-        <CalendarGridHeader>{(weekday) => <CalendarHeaderCell className="tg-calendar__weekday">{weekday}</CalendarHeaderCell>}</CalendarGridHeader>
+        <CalendarGridHeader>{(weekday) => <CalendarHeaderCell className="tg-calendar__weekday"><span>{weekday}</span></CalendarHeaderCell>}</CalendarGridHeader>
         <CalendarGridBody>
           {(date) => {
             const day = date.toString();
@@ -208,7 +209,7 @@ function Parts({ root, refocus, view }: GridProps) {
           face: (
             <>
               <span className="tg-state" data-visible={each.selected || undefined} />
-              {each.label}
+              <Whole>{each.label}</Whole>
             </>
           ),
         }));

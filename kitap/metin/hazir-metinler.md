@@ -11,7 +11,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Hazır metinler
 
-Bileşenler 327 sözü hazır taşır. Sayı ve şehir adı geçen satırlarda örnek değer vardır. Birini değiştirmek için `TofyProvider` bileşenine `messages` verin.
+Bileşenler 325 sözü hazır taşır. Sayı ve şehir adı geçen satırlarda örnek değer vardır. Birini değiştirmek için `TofyProvider` bileşenine `messages` verin.
 
 ## Kendi butonunuzda
 
@@ -70,8 +70,6 @@ export function CloseButton({ onClose }: { onClose: () => void }) {
 | `optional` | optional | isteğe bağlı |
 | `selected` | selected | seçili |
 | `today` | Today | Bugün |
-| `yesterday` | Yesterday | Dün |
-| `tomorrow` | Tomorrow | Yarın |
 | `position` | 3 of 10 | 10 içinden 3. |
 
 ## AvatarGroup
@@ -721,7 +719,7 @@ export function CloseButton({ onClose }: { onClose: () => void }) {
 | --- | --- | --- |
 | `title` | Ask a grown-up | Bir büyüğünü çağır |
 | `description` | This part is for grown-ups. | Bu bölüm yetişkinler için. |
-| `question` | What is 3 × 10? | 3 × 10 kaç eder? |
+| `question` | What is 3 × 10? | 3 × 10 kaç eder? |
 | `answer` | Answer | Cevap |
 | `not-yet` | Not yet. Here is a new question. | Henüz değil. Yeni bir soru geldi. |
 

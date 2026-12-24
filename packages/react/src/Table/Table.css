@@ -225,22 +225,25 @@
 
 .tg-table__fact {
   display: flex;
-  gap: var(--tg-table-cell-gap);
+  /* Değer, adın en uzun kelimesinin yanına sığmıyorsa altına iner. */
+  flex-wrap: wrap;
+  gap: 0 var(--tg-table-cell-gap);
   align-items: center;
-  justify-content: space-between;
 }
 
 .tg-table__fact > dt {
-  min-inline-size: 0;
+  flex: 1 1 0%;
+  max-inline-size: 100%;
   color: var(--tg-table-soft);
   font: var(--tg-type-helper);
 }
 
 .tg-table__fact > dd {
-  min-inline-size: 0;
+  max-inline-size: 100%;
   margin: 0;
+  margin-inline-start: auto;
   text-align: end;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .tg-table__empty {
