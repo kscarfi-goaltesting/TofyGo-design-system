@@ -23,7 +23,8 @@ export default function directImports(library: 'react' | 'react-native'): Plugin
       for (const [, name] of code.matchAll(/^export (?:function|const|class) (\w+)/gm)) files.set(name!, file);
     }
   };
-  const pattern = new RegExp(`import \\{([^}]*)\\} from '(?:@tofygo/ui|@tofygo/${library})';`, 'g');
+  // Yalnızca satır başındaki gerçek içe aktarma: bir kod kutusunun metni olduğu gibi kalır.
+  const pattern = new RegExp(`^import \\{([^}]*)\\} from '(?:@tofygo/ui|@tofygo/${library})';`, 'gm');
   return {
     name: 'tofygo-direct-imports',
     enforce: 'pre',

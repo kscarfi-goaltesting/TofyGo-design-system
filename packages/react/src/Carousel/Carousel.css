@@ -1,0 +1,102 @@
+.tg-carousel {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--tg-carousel-controls-gap) - var(--tg-carousel-bleed));
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+.tg-carousel__track {
+  position: relative;
+  display: flex;
+  gap: var(--tg-carousel-gap);
+  margin: calc(-1 * var(--tg-carousel-bleed));
+  margin-block-end: 0;
+  padding: var(--tg-carousel-bleed);
+  overflow: auto hidden;
+  overscroll-behavior-inline: contain;
+  scroll-padding-inline: var(--tg-carousel-bleed);
+  scroll-snap-type: inline mandatory;
+  scrollbar-width: none;
+}
+
+.tg-carousel__track:focus-visible {
+  border-radius: var(--tg-radius-card);
+  outline: var(--tg-line-width-focus) solid var(--tg-border-focus);
+  outline-offset: calc(-1 * var(--tg-line-width-focus));
+}
+
+.tg-carousel__slide {
+  flex: none;
+  inline-size: min(var(--tg-carousel-item), 100% - var(--tg-carousel-peek));
+  scroll-snap-align: start;
+  /* Hızlı çekiş tek kart geçirir. */
+  scroll-snap-stop: always;
+}
+
+.tg-carousel__slide:only-child {
+  inline-size: min(var(--tg-carousel-item), 100%);
+}
+
+.tg-carousel__controls {
+  display: flex;
+  gap: var(--tg-carousel-controls-gap);
+  align-items: center;
+  justify-content: center;
+}
+
+.tg-carousel__dots {
+  display: flex;
+}
+
+.tg-carousel__dot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: var(--tg-carousel-dot-wide);
+  block-size: var(--tg-carousel-dot);
+}
+
+.tg-carousel__dot::before {
+  inline-size: var(--tg-carousel-dot);
+  block-size: var(--tg-carousel-dot);
+  border-radius: var(--tg-radius-full);
+  background-color: var(--tg-carousel-dot-fill);
+  content: '';
+}
+
+/* Bulunulan nokta genişler: yeri baştan ayrılmıştır, komşusu kaymaz. */
+.tg-carousel__dot::after {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--tg-radius-full);
+  background-color: var(--tg-carousel-dot-current);
+  opacity: 0;
+  transform: scaleX(var(--tg-carousel-dot-scale));
+  content: '';
+  transition:
+    transform var(--tg-motion-open),
+    opacity var(--tg-motion-fade);
+}
+
+.tg-carousel__dot[data-current]::after {
+  opacity: 1;
+  transform: none;
+}
+
+.tg-carousel__count {
+  color: var(--tg-carousel-count-text);
+  font: var(--tg-carousel-count);
+}
+
+@media (forced-colors: active) {
+  .tg-carousel__dot::before {
+    background-color: CanvasText;
+    forced-color-adjust: none;
+  }
+
+  .tg-carousel__dot[data-current]::after {
+    background-color: Highlight;
+    forced-color-adjust: none;
+  }
+}

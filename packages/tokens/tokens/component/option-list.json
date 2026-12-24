@@ -1,0 +1,47 @@
+{
+  "$description": "Bir alana bağlı seçenek listesi: Select, Combobox ve TagInput önerileri. Kabı overlay.json, satırı option.json içindedir",
+  "option-list": {
+    "min-width": {
+      "$type": "dimension",
+      "$value": {
+        "value": 200,
+        "unit": "px"
+      },
+      "$description": "Liste alanla aynı genişliktedir; dar alanda bundan küçülmez"
+    },
+    "value-padding": {
+      "$type": "dimension",
+      "$description": "Seçilenin adı iki satıra inince kutunun kenarına kalan boşluk. En küçük boyda tek satırın kutuyu uzatmaması için dardır",
+      "xs": {
+        "$value": {
+          "value": 4,
+          "unit": "px"
+        }
+      },
+      "sm": {
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        }
+      },
+      "md": {
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        }
+      },
+      "lg": {
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        }
+      },
+      "xl": {
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        }
+      }
+    }
+  }
+}

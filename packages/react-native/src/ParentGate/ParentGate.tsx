@@ -1,0 +1,67 @@
+import { useRef, useState } from 'react';
+import { StyleSheet, Text as NativeText, useWindowDimensions, View } from 'react-native';
+import { gateAnswerLength, useMessages, useParentGate, type GateQuestion, type ParentGateProps as CoreParentGateProps } from '@tofygo/core';
+import { NotYetIcon } from '@tofygo/icons';
+import { Icon } from '../Icon/Icon.tsx';
+import { NumberPad } from '../NumberPad/NumberPad.tsx';
+import { useTokens } from '../TofyProvider/context.ts';
+import { useAnnounce } from '../internal/announce.ts';
+import type { NativeProps } from '../internal/native-props.ts';
+import { ModalLayer } from '../internal/overlay.tsx';
+
+export interface ParentGateProps extends CoreParentGateProps, NativeProps {}
+
+export function ParentGate({ open, onOpenChange, onPass, description, createQuestion, testID, style, ref }: ParentGateProps) {
+  const messages = useMessages().ParentGate;
+  const t = useTokens();
+  // Her açılış yeni bir sorudur: kapanırken yeniden açılan kapı eski cevapla kalmaz.
+  const [opening, setOpening] = useState({ open, count: 0 });
+  if (opening.open !== open) setOpening({ open, count: opening.count + (open ? 1 : 0) });
+  return (
+    <ModalLayer open={open} onOpenChange={onOpenChange} form="window" width={t.dialog.width.sm} title={messages.title} description={description ?? messages.description} ref={ref} testID={testID} style={style}>
+      <Question
+        key={opening.count}
+        createQuestion={createQuestion}
+        onPass={() => {
+          onOpenChange(false);
+          onPass();
+        }}
+      />
+    </ModalLayer>
+  );
+}
+
+function Question({ createQuestion, onPass }: { createQuestion: (() => GateQuestion) | undefined; onPass: () => void }) {
+  const messages = useMessages().ParentGate;
+  const t = useTokens();
+  const { fontScale } = useWindowDimensions();
+  const gate = useParentGate({ onPass, createQuestion });
+  const question = messages.question(gate.question.a, gate.question.b);
+  const missed = gate.phase === 'not-yet';
+  useAnnounce(missed ? `${messages['not-yet']} ${question}` : undefined, useRef(true));
+  const token = t.parentGate;
+  return (
+    <View style={{ gap: token.gap }}>
+      <View style={{ gap: token.noteGap }}>
+        <NativeText style={[token.question, styles.question, { color: t.text.default }]}>{question}</NativeText>
+        {/* Satırının yeri baştan ayrılır: cümle gelince tuşlar yerinden oynamaz. */}
+        <View style={[styles.note, { gap: token.noteGap, minHeight: Math.max(t.size.icon.sm, token.note.lineHeight * fontScale) }]}>
+          {missed && (
+            <>
+              <Icon icon={NotYetIcon} tone="not-yet" />
+              <NativeText style={[token.note, styles.words, { color: t.text.default }]}>{messages['not-yet']}</NativeText>
+            </>
+          )}
+        </View>
+      </View>
+      <NumberPad label={messages.answer} value={gate.input} onChange={gate.write} maxLength={gateAnswerLength} onSubmit={gate.submit} style={[styles.pad, { maxWidth: t.numberPad.maxWidth.md }]} />
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  question: { textAlign: 'center' },
+  pad: { width: '100%', alignSelf: 'center' },
+  note: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center' },
+  words: { flexShrink: 1 },
+});

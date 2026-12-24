@@ -1,6 +1,8 @@
 # 0007. Renk: kenarlar, koyu mod ve silme
 
-**Durum:** Öneri. Yeni tonlar marka kararıdır; DUR 1'de yön, DUR 2'de ekran üstünde son onay · 23 Aralık 2026
+**Durum:** Onaylandı. Kullanıcı kararları bana bıraktı (23 Aralık 2026)
+
+**24 Aralık 2026:** Tonları ve yüksek kontrast değerlerini ben seçtim, son bakış senindir. Beğenmediğin tonu `packages/tokens/tokens/semantic/color.*.json` içinde tek yerde değiştirebilirsin; kontrast yetmezse derleme durur.
 
 ## Sorun
 

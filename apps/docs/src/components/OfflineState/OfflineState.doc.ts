@@ -1,0 +1,45 @@
+import type { ComponentDoc } from '../../doc.ts';
+
+export default {
+  summary: 'Bağlantı olmadığını kimseyi suçlamadan söyler ve yeniden denetir.',
+  when: ['Ekranın içeriği internetten gelecekken bağlantı yoksa.', 'Kartın içeriği gelmediyse ama ekranın kalanı çalışıyorsa.'],
+  whenNot: [
+    { text: 'Ekran çalışıyor, yalnızca bağlantı zayıfsa', use: 'Banner' },
+    { text: 'İçerik henüz hiç yoksa', use: 'EmptyState' },
+    { text: 'Cevap hâlâ bekleniyorsa', use: 'LoadingPaws' },
+  ],
+  anatomy: {
+    story: 'Default',
+    parts: [
+      { name: 'İkon', selector: '.tg-empty-state__place', text: 'Bağlantının olmadığını gösterir. Tofy bu ekranda durmaz.' },
+      { name: 'Cümle', selector: '.tg-empty-state__text', text: 'Ne olduğu ve bağlantısız neyin hâlâ durduğu.' },
+      { name: 'Buton', selector: '.tg-button', text: '"Try again". Denerken bekler ve ne yaptığını yazar.' },
+    ],
+  },
+  rules: [
+    { id: 'no-blame', do: '"No internet right now." yazıyor.', dont: '"Connection error 503" yazıyor.', why: 'Kod çocuğa bir şey anlatmaz, bir şeyi bozduğunu düşündürür. "Right now" bunun geçeceğini söyler.' },
+    { id: 'what-stays', do: 'Damgaların durduğu yazıyor.', dont: 'Neyin kaybolabileceği yazıyor.', why: 'Çocuğun ilk korkusu yaptığının silinmesidir. Cümle bu korkuyu giderir, büyütmez.' },
+    { id: 'one-button', do: 'Denerken aynı buton bekliyor.', dont: 'Denerken buton kapanıyor, yanına dönen bir gösterge geliyor.', why: 'Bastığı yer cevap verirse çocuk ikinci kez basmaz. Odak da kaybolmaz.' },
+  ],
+  behavior: [
+    { topic: 'Boylar', text: '`md` kartın içindir. `full` bulunduğu alanı kaplar; buton dar kapta altta durur.' },
+    { topic: 'Denerken', text: '`retrying` verilince buton bekler, ikinci dokunuş sayılmaz. Ekranda başka hiçbir şey yerinden oynamaz.' },
+    { topic: 'Bağlantı gelince', text: 'Ekranı uygulama değiştirir. Çocuğun butona basmasını beklemeden içerik açılmalı.' },
+    { topic: 'Kitle', text: 'Çocukta sıcak sarı bir yüzeydir. Yetişkinde uygulamanın sakin zemininde durur.' },
+  ],
+  motion: { moments: [] },
+  writing: {
+    rules: ['Suçlu, özür ve teknik kelime yok: "server", "error", "timeout" yazılmaz.', '`description` bağlantı olmadan ne yapılabileceğini ya da neyin durduğunu söyler.'],
+    examples: [
+      { audience: 'child', good: 'No internet right now.', bad: 'Oops! Something went wrong.' },
+      { audience: 'child', good: 'Your stamps are still here.', bad: 'You may lose your progress.' },
+      { audience: 'adult', good: 'The last report is still here.', bad: 'Network request failed (503)' },
+    ],
+  },
+  accessibility: {
+    keyboard: [{ keys: 'Tab', does: 'Butona gelir. Denerken de odak butonda kalır.' }, { keys: 'Enter, Boşluk', does: 'Yeniden dener.' }],
+    says: ['No internet right now.', 'Try again, button', 'Looking…'],
+    notes: ['Ekran belirince cümle kendiliğinden söylenir.', 'Deneme sonuç vermezse ekran değişmez; cümle bu yüzden yeniden söylenir.'],
+  },
+  related: ['EmptyState', 'LoadingPaws', 'Banner', 'Toast'],
+} satisfies ComponentDoc;

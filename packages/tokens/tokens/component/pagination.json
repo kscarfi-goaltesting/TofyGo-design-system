@@ -1,0 +1,17 @@
+{
+  "$description": "Pagination: sayfa numaraları. Okları IconButton çizer",
+  "pagination": {
+    "size": { "$type": "dimension", "xs": { "$value": "{size.control.xs}" }, "sm": { "$value": "{size.control.sm}" }, "md": { "$value": "{size.control.md}" } },
+    "radius": { "$type": "dimension", "xs": { "$value": "{radius.control.xs}" }, "sm": { "$value": "{radius.control.sm}" }, "md": { "$value": "{radius.control.md}" } },
+    "type": { "$type": "typography", "xs": { "$value": "{type.control.xs}" }, "sm": { "$value": "{type.control.sm}" }, "md": { "$value": "{type.control.md}" } },
+    "gap": { "$type": "dimension", "$value": "{space.xs}" },
+    "short-width": { "$type": "dimension", "$value": { "value": 80, "unit": "px" }, "$description": "\"3 / 12\" yazısının yeri. Sayı uzayınca oklar kaymaz" },
+    "$type": "color",
+    "text": { "$value": "{text.default}" },
+    "soft": { "$value": "{text.soft}" },
+    "pressed": { "$value": "{fill.neutral.pressed}" },
+    "current-fill": { "$value": "{fill.primary.default}" },
+    "current-text": { "$value": "{text.on-primary}" },
+    "disabled": { "$value": "{text.disabled}" }
+  }
+}

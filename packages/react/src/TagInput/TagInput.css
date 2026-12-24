@@ -1,0 +1,106 @@
+/* Etiketler ve yazılan yer tek dizidir; sığmayan alt satıra iner, kutu uzar. */
+.tg-tag-input {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  gap: var(--tg-tag-input-gap);
+  align-items: center;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  padding-block: var(--_inset);
+  list-style: none;
+  --_tag: var(--tg-tag-input-tag-height-md);
+  --_font: var(--tg-chip-type-sm);
+  /* Etiketin kutunun kenarına uzaklığı dört yanda aynıdır. */
+  --_inset: calc((var(--_height) - var(--_tag)) / 2 - var(--tg-line-width-control));
+}
+
+.tg-tag-input:where([data-size='lg']) {
+  --_tag: var(--tg-tag-input-tag-height-lg);
+  --_font: var(--tg-chip-type-md);
+}
+
+.tg-tag-input:where([data-filled]) {
+  margin-inline-start: calc(var(--_inset) + var(--tg-line-width-control) - var(--_padding));
+}
+
+/* Etiket listesi kendi kutusunu çizmez: içindekiler dizinin parçasıdır. */
+.tg-tag-input__tags {
+  display: contents;
+}
+
+.tg-tag-input__tag {
+  display: inline-flex;
+  align-items: center;
+  max-inline-size: 100%;
+  min-block-size: var(--_tag);
+  padding-block: var(--tg-tag-input-tag-padding-block);
+  padding-inline-start: var(--tg-tag-input-tag-padding);
+  border-radius: min(var(--tg-chip-radius), var(--_tag) / 2);
+  background-color: var(--tg-chip-fill-plain);
+  color: var(--tg-chip-text-plain);
+  font: var(--_font);
+  outline: 0;
+  cursor: default;
+}
+
+.tg-tag-input__tag:where(:focus-visible) {
+  outline: var(--tg-line-width-focus) solid var(--tg-border-focus);
+}
+
+.tg-tag-input__tag:where([data-fixed]) {
+  padding-inline-end: var(--tg-tag-input-tag-padding);
+}
+
+.tg-tag-input__tag:where([data-disabled]) {
+  /* Kapalı kutunun zemini de aynıdır: etiketi kenarı ayırır. */
+  padding-inline: calc(var(--tg-tag-input-tag-padding) - var(--tg-line-width-control));
+  border: var(--tg-line-width-control) solid var(--tg-field-disabled-border);
+  background-color: var(--tg-chip-fill-disabled);
+  color: var(--tg-chip-text-disabled);
+}
+
+/* Satırın hücresi: yazı ve kaldırma butonu. */
+.tg-tag-input__tag > [role='gridcell'] {
+  display: inline-flex;
+  align-items: center;
+  min-inline-size: 0;
+}
+
+.tg-tag-input__text {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.tg-tag-input__remove {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: var(--_tag);
+  block-size: var(--_tag);
+  /* Buton etiketin boyundadır, boşluğun dışına taşar. */
+  margin: calc(-1 * var(--tg-tag-input-tag-padding-block)) 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  --_line: 0px;
+  --_radius: var(--tg-radius-full);
+  --_pressed: var(--tg-chip-fill-plain-pressed);
+}
+
+/* Yazılan yer etiketle aynı satırda, onunla aynı yüksekliktedir. */
+.tg-tag-input__entry {
+  display: flex;
+  flex: 1 1 var(--tg-tag-input-input-width);
+  align-items: center;
+  min-inline-size: min(100%, var(--tg-tag-input-input-width));
+  min-block-size: var(--_tag);
+}
+
+@media (forced-colors: active) {
+  .tg-tag-input__tag {
+    border: var(--tg-line-width-control) solid ButtonBorder;
+  }
+}

@@ -1,6 +1,7 @@
 .tg-description-list {
   container: tg / inline-size;
   contain-intrinsic-inline-size: var(--tg-size-content-narrow);
+  min-inline-size: 0;
   margin: 0;
   color: var(--tg-description-list-text);
   --_padding: var(--tg-description-list-padding-block-md);

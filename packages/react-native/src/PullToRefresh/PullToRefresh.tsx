@@ -1,0 +1,179 @@
+import { useEffect, useState } from 'react';
+import { StyleSheet, Text, View } from 'react-native';
+import { GestureDetector, GestureHandlerRootView, useNativeGesture, usePanGesture } from 'react-native-gesture-handler';
+import Animated, { Easing, useAnimatedScrollHandler, useAnimatedStyle, useDerivedValue, useSharedValue, withTiming, type SharedValue } from 'react-native-reanimated';
+import { scheduleOnRN } from 'react-native-worklets';
+import { useMessages, type PullToRefreshProps as CorePullToRefreshProps } from '@tofygo/core';
+import { CheckCircleIcon, RetryIcon } from '@tofygo/icons';
+import type { Motion } from '@tofygo/tokens/native';
+import { Button } from '../Button/Button.tsx';
+import { Icon } from '../Icon/Icon.tsx';
+import { Spinner } from '../Spinner/Spinner.tsx';
+import { useEffects, useTokens } from '../TofyProvider/context.ts';
+import { announce } from '../internal/announce.ts';
+import { InkContext } from '../internal/ink.ts';
+import { animate, fade } from '../internal/motion.ts';
+import type { NativeProps } from '../internal/native-props.ts';
+import { PawGlyph } from '../internal/paw.tsx';
+import { useScroller } from '../internal/screen.ts';
+
+export interface PullToRefreshProps extends CorePullToRefreshProps, NativeProps {}
+
+/** Parmak aşağı bu kadar kayınca çekme başlar; yana kayarsa satırın kendi hareketine bırakır. */
+const START = 8;
+const GIVE_UP = 16;
+/** Sayfa parmağın yarısı kadar iner: çekildiği hissedilir. */
+const PULL = 0.5;
+
+const withMotion = (to: number, { duration, easing }: Motion) => {
+  'worklet';
+  return withTiming(to, { duration, easing: Easing.bezier(...easing) });
+};
+
+/** Parmak kendi payına düşen yolda dolar ve dolarken yerine basar. */
+function useToe(pulled: SharedValue<number>, index: number, reach: number, rest: number) {
+  const part = useDerivedValue(() => Math.min(1, Math.max(0, (pulled.value / reach) * 4 - index)));
+  return {
+    toe: useAnimatedStyle(() => ({ transform: [{ scale: rest + (1 - rest) * part.value }] })),
+    full: useAnimatedStyle(() => ({ opacity: part.value })),
+  };
+}
+
+export function PullToRefresh({ children, onRefresh, refreshing, testID, style, ref }: PullToRefreshProps) {
+  const t = useTokens();
+  const token = t.pullToRefresh;
+  const messages = useMessages().PullToRefresh;
+  const effects = useEffects();
+  const { outer, inner } = useScroller();
+
+  /** Sayfanın indiği yer, parmak bırakınca yenilenecek mi, içerik ne kadar kaymış. */
+  const pulled = useSharedValue(0);
+  const armed = useSharedValue(false);
+  const origin = useSharedValue(0);
+  const scrolled = useSharedValue(0);
+  const [ready, setReady] = useState(false);
+  /** Yenileme çekerek mi başladı? Butonla başlayan sayfayı yerinden oynatmaz. */
+  const [held, setHeld] = useState(false);
+  const [done, setDone] = useState(false);
+
+  const [before, setBefore] = useState(refreshing);
+  if (before !== refreshing) {
+    setBefore(refreshing);
+    setDone(!refreshing);
+  }
+  useEffect(() => {
+    if (done) announce(messages.done);
+  }, [done, messages.done]);
+  // Yenileme bitince ya da hiç başlamayınca sayfa yerine döner.
+  const open = held && refreshing;
+  useEffect(() => {
+    if (!open) pulled.set(withMotion(0, t.motion.place));
+  }, [open, pulled, t]);
+
+  const cross = (next: boolean) => {
+    setReady(next);
+    if (next) effects.haptic('tap');
+  };
+  const refresh = (byPull: boolean) => {
+    setHeld(byPull);
+    setReady(false);
+    announce(messages.loading);
+    onRefresh();
+  };
+
+  const scroll = useNativeGesture();
+  const { reach, most } = token;
+  const place = t.motion.place;
+  const pan = usePanGesture({
+    enabled: !refreshing,
+    testID: 'pull',
+    simultaneousWith: scroll,
+    activeOffsetY: START,
+    failOffsetY: -START,
+    failOffsetX: [-GIVE_UP, GIVE_UP],
+    onActivate: (event) => {
+      'worklet';
+      origin.value = event.translationY;
+      armed.value = false;
+    },
+    onUpdate: (event) => {
+      'worklet';
+      // İçerik önce başına kadar kayar, çekme oradan başlar.
+      if (scrolled.value > 0 && pulled.value === 0) origin.value = event.translationY;
+      pulled.value = Math.min(most, Math.max(0, (event.translationY - origin.value) * PULL));
+      const next = pulled.value >= reach;
+      if (next === armed.value) return;
+      armed.value = next;
+      scheduleOnRN(cross, next);
+    },
+    onDeactivate: (event) => {
+      'worklet';
+      const go = armed.value && !event.canceled;
+      armed.value = false;
+      pulled.value = withMotion(go ? reach : 0, place);
+      if (go) scheduleOnRN(refresh, true);
+      else scheduleOnRN(setReady, false);
+    },
+  });
+  const onScroll = useAnimatedScrollHandler((event) => {
+    scrolled.value = event.contentOffset.y;
+  });
+
+  const page = useAnimatedStyle(() => ({ transform: [{ translateY: pulled.value }] }));
+  // Çekilen sayfada yenileme satırı silinir, sonra pati belirir: iki yazı üst üste gelmez.
+  const swap = reach / 3;
+  const bar = useAnimatedStyle(() => ({ opacity: 1 - Math.min(1, pulled.value / swap) }));
+  const area = useAnimatedStyle(() => ({ opacity: Math.min(1, Math.max(0, pulled.value / swap - 1)) }));
+  const rest = t.scale.rest;
+  const toes = [useToe(pulled, 0, reach, rest), useToe(pulled, 1, reach, rest), useToe(pulled, 2, reach, rest), useToe(pulled, 3, reach, rest)];
+
+  const word = [token.type, { color: token.text }];
+  return (
+    <GestureHandlerRootView style={[outer, style]}>
+      <GestureDetector gesture={pan}>
+        <View ref={ref} testID={testID} style={styles.fill}>
+          <GestureDetector gesture={scroll}>
+            {/* Kenarda esneme kapalıdır: sayfayı aşağı çeken yalnızca bu harekettir, sistemin halkası da gelmez. */}
+            <Animated.ScrollView style={styles.fill} contentContainerStyle={inner} bounces={false} overScrollMode="never" scrollEventThrottle={16} onScroll={onScroll} keyboardShouldPersistTaps="handled">
+              <Animated.View style={[styles.grow, page]}>
+                <Animated.View aria-hidden style={[styles.area, { top: token.bar - token.height, height: token.height, gap: token.gap }, area]}>
+                  {open ? (
+                    <Spinner size="md" delayed={false} label="" />
+                  ) : (
+                    <PawGlyph size={token.paw} empty={t.spinner.empty} full={t.spinner.full} toeStyle={(index) => toes[index]!.toe} fullStyle={(index) => toes[index]!.full} />
+                  )}
+                  <Text style={word}>{open ? messages.loading : ready ? messages.release : messages.pull}</Text>
+                </Animated.View>
+                <Animated.View style={[styles.bar, { minHeight: token.bar, marginBottom: token.gap, gap: token.gap }, bar]}>
+                  <View style={[styles.done, { gap: token.gap }]}>
+                    {done && (
+                      <Animated.View style={[styles.done, { gap: token.gap }, animate([fade, t.motion.fade])]}>
+                        <InkContext value={token.text}>
+                          <Icon icon={CheckCircleIcon} tone="inherit" />
+                        </InkContext>
+                        <Text style={[word, styles.shrink]}>{messages.done}</Text>
+                      </Animated.View>
+                    )}
+                  </View>
+                  <Button size="sm" variant="secondary" icon={RetryIcon} loading={refreshing} loadingLabel={messages.loading} accessibilityLabel={refreshing ? messages.loading : messages.refresh} onPress={() => refresh(false)}>
+                    {messages.refresh}
+                  </Button>
+                </Animated.View>
+                {children}
+              </Animated.View>
+            </Animated.ScrollView>
+          </GestureDetector>
+        </View>
+      </GestureDetector>
+    </GestureHandlerRootView>
+  );
+}
+
+const styles = StyleSheet.create({
+  fill: { flex: 1 },
+  grow: { flexGrow: 1 },
+  area: { position: 'absolute', left: 0, right: 0, alignItems: 'center', justifyContent: 'center', pointerEvents: 'none' },
+  bar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  done: { flexShrink: 1, flexDirection: 'row', alignItems: 'center' },
+  shrink: { flexShrink: 1 },
+});

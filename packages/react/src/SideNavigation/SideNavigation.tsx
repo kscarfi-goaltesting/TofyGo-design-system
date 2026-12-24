@@ -1,0 +1,53 @@
+import { useLayoutEffect, useRef, useState } from 'react';
+import { useControllableState, useMessages, type SideNavigationProps as CoreSideNavigationProps } from '@tofygo/core';
+import { SidebarCloseIcon, SidebarOpenIcon } from '@tofygo/icons';
+import { cx } from '../internal/cx.ts';
+import { NavigationButton, NavigationList, useNavigationSize } from '../internal/navigation.tsx';
+import type { WebProps } from '../internal/web-props.ts';
+
+export interface SideNavigationProps extends CoreSideNavigationProps, WebProps {}
+
+export function SideNavigation({ label, items, value, onChange, collapsed, defaultCollapsed = false, onCollapsedChange, header, footer, size: asked, testID, className, id, ref }: SideNavigationProps) {
+  const messages = useMessages();
+  const size = useNavigationSize(asked);
+  const [isCollapsed, setCollapsed] = useControllableState({ value: collapsed, defaultValue: defaultCollapsed, onChange: onCollapsedChange });
+  // Kelimeler ilk çizimde değil, yalnızca menü genişleyince belirir.
+  const [first] = useState(isCollapsed);
+  const [changed, setChanged] = useState(false);
+  if (!changed && first !== isCollapsed) setChanged(true);
+  // Dar menüde buton ipucunun içine girer ve yeniden kurulur: odak onunla birlikte gider.
+  const toggle = useRef<HTMLElement>(null);
+  const toggled = useRef(false);
+  useLayoutEffect(() => {
+    if (toggled.current) toggle.current?.focus({ preventScroll: true });
+    toggled.current = false;
+  }, [isCollapsed]);
+  const row = { collapsed: isCollapsed, entering: changed && !isCollapsed };
+  return (
+    <nav ref={ref} id={id} aria-label={label ?? messages.NavigationBar.label} className={cx('tg-side-navigation', className)} data-size={size} data-collapsed={isCollapsed || undefined} data-testid={testID}>
+      <div className="tg-side-navigation__inside">
+        {header && <div className="tg-side-navigation__header">{header}</div>}
+        <NavigationList items={items} value={value} onChange={onChange} {...row} className="tg-side-navigation__list" />
+        {((footer && !isCollapsed) || onCollapsedChange) && (
+          <div className="tg-side-navigation__end">
+            {!isCollapsed && footer}
+            {/* Buton altta, ikonların hizasında durur: menü daralınca yerinden oynamaz, art arda basılabilir. */}
+            {onCollapsedChange && (
+              <NavigationButton
+                ref={toggle}
+                icon={isCollapsed ? SidebarOpenIcon : SidebarCloseIcon}
+                label={isCollapsed ? messages.SideNavigation.expand : messages.SideNavigation.collapse}
+                onPress={() => {
+                  toggled.current = true;
+                  setCollapsed(!isCollapsed);
+                }}
+                {...row}
+                className="tg-side-navigation__toggle"
+              />
+            )}
+          </div>
+        )}
+      </div>
+    </nav>
+  );
+}

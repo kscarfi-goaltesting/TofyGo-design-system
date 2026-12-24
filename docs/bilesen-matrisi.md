@@ -11,7 +11,7 @@
 | E. Ekranlar için eklediklerimiz | 5 |
 | **Toplam** | **120** |
 
-Web'de 116, native'de 119 bileşen var. Faz 1: 13, Faz 3: 72, Faz 4: 35.
+Web'de 117, native'de 119 bileşen var. Faz 1: 13, Faz 3: 72, Faz 4: 35.
 
 **Nasıl okunur**
 
@@ -41,7 +41,7 @@ Web'de 116, native'de 119 bileşen var. Faz 1: 13, Faz 3: 72, Faz 4: 35.
 | **ScrollArea** | 3 | Yerli kaydırma | `ScrollView` | Çocuk, Yetişkin | - | focus | Yok | Kaydırma çubuğu yeniden çizilmez. Klavyeyle kaydırılır. |
 | **SplitView** | 3 | `div`, container query | `View`, `onLayout` | Yetişkin | - | hover, focus, pressed | Yok | Liste ve ayrıntı. Dar kapta tek sütuna iner. |
 | **VisuallyHidden** | 3 | `span` | `Text`, görünmez | Çocuk, Yetişkin | - | - | Yok | Yalnızca ekran okuyucu metni. Taşma yaratmadığı 320 px'te test edilir. |
-| **SafeAreaScreen** | 3 | Yok | Güvenli alan boşlukları | Çocuk, Yetişkin | - | - | Yok | Çentik, alt çubuk ve yatay telefon payı. Ekranın dış kabı. |
+| **SafeAreaScreen** | 3 | `div`, `env(safe-area-inset-*)` | Güvenli alan boşlukları | Çocuk, Yetişkin | - | - | Yok | Çentik, alt çubuk ve yatay telefon payı. Ekranın dış kabı. Görev dosyasında yalnızca native; aynı ekran kodu iki platformda çalışsın diye web'e de yazıldı. |
 | **Surface** | 3 | `div`, container query | `View`, `onLayout` | Çocuk, Yetişkin | - | - | Yok | Markanın tek renkli büyük yüzeyi. Köşeden taşan dev pati izi yüzeyde bir tane olur, metnin altına gelmez. Koyu tonların içi kendiliğinden koyu moda geçer. |
 | **Logo** | 3 | SVG | `react-native-svg` | Çocuk, Yetişkin | sm, md, lg | - | Yok | Dosyadan gelir; rengi, oranı ve yazısı değişmez. Koyu zemine uygun olanı tema seçer. |
 

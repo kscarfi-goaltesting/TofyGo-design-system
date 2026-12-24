@@ -14,6 +14,11 @@
   text-wrap: pretty;
 }
 
+/* Canlı örneğin içine dokunmaz: bileşen kendi kutusunu kendisi kurar, eksiği burada saklanmasın. */
+.doc :where(*, ::before, ::after):not(.doc-live *) {
+  box-sizing: border-box;
+}
+
 .doc :where(p, ul, ol, dl, dd, figure, h1, h2, h3, h4, pre) {
   margin: 0;
 }
@@ -50,6 +55,7 @@
 }
 
 .doc-hero__group {
+  margin-block-end: var(--tg-space-sm) !important;
   font: var(--tg-type-label);
 }
 
@@ -118,6 +124,13 @@
   block-size: 1px;
   overflow: hidden;
   clip-path: inset(50%);
+}
+
+/* Kapağın üstüne binen ilk bölümün kâğıdı. */
+.doc-panel {
+  padding: var(--tg-space-md);
+  border-radius: var(--tg-radius-card);
+  background-color: var(--tg-surface-raised);
 }
 
 .doc-h2 {
@@ -198,6 +211,8 @@
   position: relative;
   padding: var(--tg-space-lg) var(--tg-space-md);
   background-color: var(--tg-surface-canvas);
+  /* token-dışı: tam ekran örnek belgede bir telefon ekranı boyunda durur */
+  --tg-screen-height: 40rem;
 }
 
 .doc-live[data-bleed] {
@@ -535,6 +550,7 @@
   grid-template-columns: minmax(0, 1fr);
   align-content: center;
   justify-items: center;
+  --tg-screen-height: 100%;
 }
 
 .doc-rule__stage .doc-live > * {
@@ -674,10 +690,58 @@
 
 .doc-table th {
   inline-size: 14rem;
+  min-inline-size: 8rem;
 }
 
 .doc-table td {
-  min-inline-size: 16rem;
+  min-inline-size: 11rem;
+}
+
+.doc-table thead th {
+  color: var(--tg-text-soft);
+  font: var(--tg-type-helper-strong);
+}
+
+/* Dar yerde sütun kalmaz: satır alt alta okunur, hücre başlığını kendi söyler. */
+@container doc not (min-width: tg(breakpoint.sm)) {
+  .doc-table :is(table, caption, tbody, tr, th, td) {
+    display: block;
+    inline-size: auto;
+    min-inline-size: 0;
+  }
+
+  .doc-table thead {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .doc-table tr {
+    padding: var(--tg-space-sm) var(--tg-space-md);
+    border-block-start: var(--tg-line-width-divider) solid var(--tg-border-divider);
+  }
+
+  .doc-table :is(th, td) {
+    padding: 0;
+    border: 0;
+  }
+
+  .doc-table th[scope='row'] {
+    font: var(--tg-type-label);
+  }
+
+  .doc-table th + td {
+    margin-block-start: var(--tg-space-xs);
+  }
+
+  .doc-table [data-label]::before {
+    margin-inline-end: var(--tg-space-xs);
+    color: var(--tg-text-soft);
+    content: attr(data-label);
+    font: var(--tg-type-helper-strong);
+  }
 }
 
 .doc-tag {
@@ -849,8 +913,9 @@
   --doc-code-token-link: #a9e3b5;
 }
 
+/* Üstte kopyala butonunun yeri: ilk satır onun altında kalmaz. */
 .doc-source pre {
-  padding: var(--tg-space-lg) var(--tg-space-md);
+  padding: calc(var(--tg-size-control-sm) + var(--tg-space-sm)) var(--tg-space-md) var(--tg-space-lg);
   line-height: 1.6;
 }
 

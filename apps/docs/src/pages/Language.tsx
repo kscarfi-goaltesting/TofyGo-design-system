@@ -59,8 +59,8 @@ function Messages() {
                     <th scope="row">
                       <code className="doc-code">{row.key}</code>
                     </th>
-                    <td lang="en">{row.en}</td>
-                    <td lang="tr">{row.tr}</td>
+                    <td lang="en" data-label="English">{row.en}</td>
+                    <td lang="tr" data-label="Türkçe">{row.tr}</td>
                   </tr>
                 </Fragment>
               ))}

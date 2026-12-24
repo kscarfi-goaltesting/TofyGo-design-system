@@ -1,12 +1,14 @@
 # 0001. Depo ve çalışma düzeni
 
-**Durum:** Öneri, DUR 1 onayı bekliyor · 23 Aralık 2026
+**Durum:** Onaylandı. Kullanıcı kararları bana bıraktı (23 Aralık 2026)
+
+**24 Aralık 2026:** Depo herkese açıldı ve çalışma doğrudan `main` dalında yürüyor. İkisini de sen istedin. Pages aynı depodan yayınlanıyor.
 
 ## Karar
 
-- Depo `kscarfi-goaltesting/tofygo-design-system`, **özel**, ana dal `main`.
-- Faz 0 belgeleri doğrudan `main` dalına yazıldı. Depo yeniydi ve bunu sen istedin.
-- Faz 1'den itibaren her faz kendi dalında yürür ve tek bir PR ile gelir. Birleştirmeyi sen onaylarsın.
+- Depo `kscarfi-goaltesting/tofygo-design-system`, herkese açık, ana dal `main`.
+- Commit'ler doğrudan `main` dalına gider, ayrı onay istenmez. Kitap ve Storybook GitHub Pages'te aynı depodan yayınlanır.
+- `native-goruntuler` dalı yalnızca simülatör görüntülerini taşır, `main` ile birleşmez.
 - Her bileşen tek commit: iki platformun kodu, testi, hikâyesi ve belgesi birlikte.
 
 ## Görev dosyasından farkı
@@ -20,4 +22,4 @@ Depo ileride kuruluşa taşınabilir. GitHub eski bağlantıları yeni adrese y�
 
 ## Marka deposu
 
-`tofygo-branding-website` yalnızca okunur. Font, logo, ikon ve Tofy dosyaları oradan kopyalanır, elle değiştirilmez. Hangi dosyanın hangi commit'ten geldiği `docs/kaynak-dosyalar.md` içinde tutulacak (Faz 1).
+`tofygo-branding-website` yalnızca okunur. Font, logo, ikon ve Tofy dosyaları oradan kopyalanır, elle değiştirilmez. Hangi dosyanın hangi commit'ten geldiği `docs/kaynak-dosyalar.md` içindedir.

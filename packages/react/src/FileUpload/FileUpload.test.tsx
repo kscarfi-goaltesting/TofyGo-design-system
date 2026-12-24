@@ -1,0 +1,104 @@
+import { useState } from 'react';
+import { page, userEvent } from 'vitest/browser';
+import { describe, expect, it, vi } from 'vitest';
+import type { UploadItem } from '@tofygo/core';
+import { expectNoAxeProblems, render } from '../../test/render.tsx';
+import { FileUpload } from './FileUpload.tsx';
+
+const adult = { audience: 'adult' } as const;
+const csv = (name = 'class-list.csv', bytes = 12) => new File(['x'.repeat(bytes)], name, { type: 'text/csv' });
+const inputOf = (container: Element) => container.querySelector<HTMLInputElement>('input[type="file"]')!;
+const drop = (container: Element, files: File[]) => {
+  const dataTransfer = new DataTransfer();
+  for (const file of files) dataTransfer.items.add(file);
+  const zone = container.querySelector('.tg-file-upload__zone')!;
+  for (const type of ['dragenter', 'dragover']) zone.dispatchEvent(new DragEvent(type, { bubbles: true, cancelable: true, dataTransfer }));
+  return { over: zone, drop: () => zone.dispatchEvent(new DragEvent('drop', { bubbles: true, cancelable: true, dataTransfer })) };
+};
+const items: UploadItem[] = [
+  { id: 'a', name: 'grade-3.csv', bytes: 2048, state: 'done' },
+  { id: 'b', name: 'grade-4.csv', bytes: 4096, state: 'loading', progress: 0.5 },
+  { id: 'c', name: 'grade-5.csv', bytes: 4096, state: 'not-yet' },
+];
+
+describe('FileUpload', () => {
+  it('gerçek bir dosya girişidir; adını, sınırlarını ve açıklamasını söyler', async () => {
+    const { container, getByLabelText } = await render(<FileUpload label="Class list" description="One row for each student." accept={['.csv', 'application/pdf']} maxBytes={10 * 1024 * 1024} onPick={() => {}} />, adult);
+    const input = getByLabelText('Class list');
+    await expect.element(input).toHaveAttribute('type', 'file');
+    await expect.element(input).toHaveAttribute('accept', '.csv,application/pdf');
+    await expect.element(input).toHaveAccessibleDescription('One row for each student. CSV or PDF · Up to 10 MB');
+    await expectNoAxeProblems(container);
+  });
+
+  it('seçilen dosya uygulamaya gider, uymayan dosya ne yapılacağını söyler', async () => {
+    const onPick = vi.fn();
+    const { container, getByLabelText } = await render(<FileUpload label="Class list" multiple accept={['.csv']} maxBytes={100} onPick={onPick} />, adult);
+    await userEvent.upload(inputOf(container), [csv(), csv('photo.png'), csv('huge.csv', 200)]);
+    expect(onPick).toHaveBeenCalledExactlyOnceWith([expect.objectContaining({ name: 'class-list.csv', bytes: 12, file: expect.any(File) })]);
+    await expect.element(getByLabelText('Class list')).toHaveAccessibleDescription('CSV · Up to 100 B photo.png is another file type. Choose CSV. huge.csv is over 100 B. Choose a smaller file.');
+    await userEvent.upload(inputOf(container), [csv()]);
+    await expect.element(getByLabelText('Class list')).toHaveAccessibleDescription('CSV · Up to 100 B');
+  });
+
+  it('dosya üstüne gelince alan ne olacağını söyler, bırakılan dosya alınır', async () => {
+    const onPick = vi.fn();
+    const { container, update } = await render(<FileUpload label="Class list" onPick={onPick} />, adult);
+    const first = drop(container, [csv()]);
+    await expect.element(page.elementLocator(first.over)).toHaveAttribute('data-over');
+    first.drop();
+    await expect.element(page.elementLocator(first.over)).not.toHaveAttribute('data-over');
+    expect(onPick).toHaveBeenCalledOnce();
+    await update(<FileUpload label="Class list" disabled onPick={onPick} />);
+    drop(container, [csv()]).drop();
+    expect(onPick).toHaveBeenCalledOnce();
+    expect(inputOf(container).disabled).toBe(true);
+  });
+
+  it('tek dosyalık alana iki dosya bırakılınca ilki alınır, sınır söylenir', async () => {
+    const onPick = vi.fn();
+    const { container, getByText } = await render(<FileUpload label="Class list" onPick={onPick} />, adult);
+    drop(container, [csv(), csv('second.csv')]).drop();
+    expect(onPick).toHaveBeenCalledExactlyOnceWith([expect.objectContaining({ name: 'class-list.csv' })]);
+    await expect.element(getByText('You can add up to 1 file.')).toBeVisible();
+  });
+
+  it('her dosya bir satırdır: süren iş çubukla, yarıda kalan cümleyle ve yeniden dene butonuyla', async () => {
+    const onRetry = vi.fn();
+    const onRemove = vi.fn();
+    const { container, getByRole, getByText } = await render(<FileUpload label="Class list" multiple files={items} onPick={() => {}} onRetry={onRetry} onRemove={onRemove} />, adult);
+    expect(getByRole('listitem').elements()).toHaveLength(3);
+    await expect.element(getByRole('progressbar', { name: 'Uploading grade-4.csv' })).toHaveAttribute('aria-valuenow', '0.5');
+    await expect.element(getByText('2 / 4 KB')).toBeVisible();
+    await expect.element(getByText('grade-5.csv stopped halfway. Try again.')).toBeVisible();
+    await userEvent.click(getByRole('button', { name: 'Try again: grade-5.csv' }));
+    expect(onRetry).toHaveBeenCalledExactlyOnceWith('c');
+    await userEvent.click(getByRole('button', { name: 'Remove grade-3.csv' }));
+    expect(onRemove).toHaveBeenCalledExactlyOnceWith('a');
+    await expect.poll(() => container.getAnimations({ subtree: true }).filter((animation) => animation.effect?.getTiming().iterations === 1).length).toBe(0);
+    await expectNoAxeProblems(container);
+  });
+
+  it('biten dosya duyurulur; dosya kaldırılınca odak sıradakine, sonra alana geçer', async () => {
+    const App = () => {
+      const [files, setFiles] = useState(items.slice(0, 2));
+      return (
+        <>
+          <button type="button" onClick={() => setFiles((now) => now.map((file) => ({ ...file, state: 'done' })))}>
+            Finish
+          </button>
+          <FileUpload label="Class list" files={files} onPick={() => {}} onRemove={(id) => setFiles((now) => now.filter((file) => file.id !== id))} />
+        </>
+      );
+    };
+    const { getByRole, getByText, container } = await render(<App />, adult);
+    expect(inputOf(container)).toBeNull();
+    await userEvent.click(getByRole('button', { name: 'Finish' }));
+    await expect.element(getByText('grade-4.csv is uploaded.')).toBeInTheDocument();
+    (getByRole('button', { name: 'Remove grade-3.csv' }).element() as HTMLElement).focus();
+    await userEvent.keyboard('{Enter}');
+    await expect.element(getByRole('button', { name: 'Remove grade-4.csv' })).toHaveFocus();
+    await userEvent.keyboard('{Enter}');
+    await expect.poll(() => document.activeElement).toBe(inputOf(container));
+  });
+});

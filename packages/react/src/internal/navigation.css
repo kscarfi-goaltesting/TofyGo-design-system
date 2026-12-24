@@ -1,0 +1,105 @@
+/*
+ * NavigationBar ve SideNavigation'ın öğeleri (`internal/navigation.tsx`). Menü yerleşimi verir:
+ * `--_height`, `--_type`, `--_item-padding`, `--_item-inset`, `--_icon-gap`, `--_direction`, `--_align`.
+ */
+.tg-navigation {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tg-navigation__cell {
+  min-inline-size: 0;
+}
+
+/* Seçilince ve basılınca satır kıpırdamaz; yalnızca yastığı ve ikonu oynar. */
+.tg-navigation__item {
+  display: flex;
+  flex-direction: var(--_direction);
+  gap: var(--_icon-gap);
+  align-items: center;
+  justify-content: var(--_align);
+  inline-size: 100%;
+  block-size: 100%;
+  min-block-size: var(--_height);
+  margin: 0;
+  padding: var(--_item-inset) var(--_item-padding);
+  border: 0;
+  border-radius: var(--_radius);
+  background: none;
+  color: var(--tg-navigation-text-default);
+  font: var(--_type);
+  text-align: start;
+  text-decoration: none;
+  transform: none;
+  --_radius: var(--tg-navigation-radius);
+  --_pressed: var(--tg-navigation-pressed-default);
+}
+
+.tg-navigation__item:where([data-selected]) {
+  color: var(--tg-navigation-text-selected);
+  --_pressed: var(--tg-navigation-pressed-selected);
+}
+
+/* Seçili öğenin yastığı: küçükten gelip yerine oturur. Basılı tonun da altındadır. */
+.tg-navigation__pillow {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  border-radius: var(--_radius);
+  background-color: var(--tg-navigation-pillow);
+  opacity: 0;
+  transform: scale(var(--tg-scale-rest));
+  /* Bırakılan yastık yerinde silinir, küçülmez: yatay menüde kenarı kelimenin üstünden geçerdi. */
+  transition:
+    transform var(--tg-motion-fade),
+    opacity var(--tg-motion-fade);
+  transition-timing-function: step-end, var(--tg-ease-lift);
+  pointer-events: none;
+}
+
+.tg-navigation__item:where([data-selected]) > .tg-navigation__pillow {
+  opacity: 1;
+  transform: none;
+  transition:
+    transform var(--tg-motion-place),
+    opacity var(--tg-motion-fade);
+}
+
+.tg-navigation__icon {
+  display: inline-flex;
+  flex: none;
+  color: var(--tg-navigation-icon-default);
+  --tg-indicator-paper: var(--tg-navigation-fill);
+}
+
+.tg-navigation__item:where([data-selected]) > .tg-navigation__icon {
+  color: var(--tg-navigation-icon-selected);
+  --tg-indicator-paper: var(--tg-navigation-pillow);
+}
+
+.tg-navigation__label {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow-wrap: break-word;
+}
+
+/* Genişleyen menüde kelime ikonun yanından belirir. */
+.tg-navigation__label:where([data-entering]) {
+  animation:
+    tg-navigation-label var(--tg-motion-open),
+    tg-fade var(--tg-motion-fade);
+}
+
+@keyframes tg-navigation-label {
+  from {
+    transform: translateX(calc(-1 * var(--tg-offset-enter)));
+  }
+}
+
+@media (forced-colors: active) {
+  .tg-navigation__item:where([data-selected]) > .tg-navigation__pillow {
+    border: var(--tg-line-width-selected) solid Highlight;
+  }
+}

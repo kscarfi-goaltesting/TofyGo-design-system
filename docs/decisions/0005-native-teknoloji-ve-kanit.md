@@ -1,6 +1,8 @@
 # 0005. Native teknoloji ve kanıt
 
-**Durum:** Öneri. Sürüm ve deneme yeri yanıtını bekliyor · 23 Aralık 2026
+**Durum:** Onaylandı. Kullanıcı kararları bana bıraktı (23 Aralık 2026)
+
+**24 Aralık 2026:** Uygulama bu sistemle baştan yazılacak, sürüm **Expo 58** olarak kesinleşti. Depo herkese açık olduğu için GitHub Actions ücretsiz; aşağıdaki ücret hesabı artık geçerli değil. Native deneme `.github/workflows/native.yml` içindedir.
 
 ## Karar
 

@@ -1,0 +1,36 @@
+{
+  "$description": "Tam ekran durumların ortak düzeni: LoadingPaws, OfflineState ve DayDone. Çizim ve cümle ortada, buton altta",
+  "state-screen": {
+    "min-height": {
+      "$type": "dimension",
+      "$value": {
+        "value": 400,
+        "unit": "px"
+      },
+      "$description": "Kabın yüksekliği verilmemişse de bir ekran gibi durur"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.md}",
+      "$description": "Çizim ile yazı arası"
+    },
+    "text-gap": {
+      "$type": "dimension",
+      "$value": "{space.xs}",
+      "$description": "Başlık ile açıklama arası"
+    },
+    "action-gap": {
+      "$type": "dimension",
+      "$value": "{space.lg}",
+      "$description": "Yazı ile buton arası"
+    },
+    "action-width": {
+      "$type": "dimension",
+      "$description": "Butonun yeri. Dar kapta satırı doldurur, geniş kapta bu kadarla kalır",
+      "$value": {
+        "value": 360,
+        "unit": "px"
+      }
+    }
+  }
+}

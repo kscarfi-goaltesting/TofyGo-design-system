@@ -1,0 +1,45 @@
+import type { ComponentDoc } from '../../doc.ts';
+
+export default {
+  summary: 'Uzun bir listeyi sayfalara böler ve sayfalar arasında gezdirir.',
+  when: ['Yetişkin listesinde bir ekrana sığmayan kayıt vardır: raporlar, kelime listeleri.', 'Kişi belli bir sayfaya geri dönmek isteyebilir.'],
+  whenNot: [
+    { text: 'Sırayla geçilen kurulum adımlarında', use: 'Stepper' },
+    { text: 'Birkaç kart yana kayacaksa', use: 'Carousel' },
+    { text: 'Aynı sayfanın bölümleri arasında geçilecekse', use: 'Tabs' },
+    { text: 'Çocuk ekranında. Çocuk listesi kısa tutulur, sayfalara bölünmez' },
+  ],
+  anatomy: {
+    story: 'Default',
+    parts: [
+      { name: 'Önceki', selector: '.tg-pagination .tg-icon-button', text: 'İlk sayfada kapalıdır, yerinde durur.' },
+      { name: 'Yer', selector: '.tg-pagination__short', text: 'Dar kapta bulunulan sayfa ve toplam. Geniş kapta yerine numaralar gelir.' },
+    ],
+  },
+  rules: [
+    { id: 'after-list', do: 'Sayfalar listenin altında.', dont: 'Sayfalar listeden önce geliyor.', why: 'Kişi listeyi okuyup bitirdiğinde sıradaki sayfa elinin altında olur.' },
+    { id: 'not-steps', do: 'Kurulumda tek bir devam butonu var.', dont: 'Kurulum adımları sayfa numarasıyla gösteriliyor.', why: 'Numaraya basan kişi doldurmadığı adımı atlayabilir.' },
+    { id: 'one-only', do: 'Listenin tek bir sayfa çubuğu var.', dont: 'Aynı çubuk üstte de altta da duruyor.', why: 'İki çubuk ekran okuyucuda iki ayrı gezinme bölgesi olarak okunur.' },
+  ],
+  behavior: [
+    { topic: 'Dar kap', text: '600 px altında numaralar yerine "3 / 12" ve iki ok kalır.' },
+    { topic: 'Çok sayfa', text: 'Yediden çok sayfada ilk, son ve bulunulan sayfanın çevresi görünür. Buton sayısı değişmez.' },
+    { topic: 'Tek sayfa', text: 'Tek sayfa varsa hiç çizilmez.' },
+    { topic: 'Yükleme', text: 'Sayfa beklenirken `disabled` verilir. Yer değişmez.' },
+    { topic: 'Değer', text: 'Sayfayı uygulama tutar: `page` verir, `onChange` ile yenisini alır.' },
+  ],
+  motion: { moments: [] },
+  writing: {
+    rules: ['Ad, neyin sayfaları olduğunu söyler.', 'Ada "pages" yazma, bileşen kendisi ekler.'],
+    examples: [{ audience: 'adult', good: 'Reports', bad: 'Page navigation' }],
+  },
+  accessibility: {
+    keyboard: [
+      { keys: 'Tab', does: 'Önceki, numaralar ve sonraki arasında gezer.' },
+      { keys: 'Enter ya da Boşluk', does: 'O sayfaya gider. Odak basılan butonda kalır.' },
+    ],
+    says: ['Reports: pages, navigation', 'Page 3, current page, button', 'Page 4 of 12'],
+    notes: ['Sayfa değişince yeni yer duyurulur.', 'Listenin başına kaydırmak uygulamanın işidir.'],
+  },
+  related: ['Table', 'Tabs', 'Stepper', 'Carousel'],
+} satisfies ComponentDoc;

@@ -36,7 +36,7 @@ export function useContainer() {
   return { reached: width === null && outer ? outer : own, width, onLayout };
 }
 
-/** En yakın kap bu genişliğe ulaştı mı? Web'deki `@container (min-width: …)`. */
+/** En yakın kap bu genişliğe ulaştı mı? Web'deki `@container (min-width: …)`. Ekranda da kullanılır: altta NavigationBar mı, yanda SideNavigation mı. */
 export function useAtLeast(name: BreakpointName | undefined): boolean {
   const reached = use(ContainerContext);
   const window = useWindowDimensions();

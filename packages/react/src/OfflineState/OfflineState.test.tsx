@@ -1,0 +1,48 @@
+import { describe, expect, it, vi } from 'vitest';
+import { offlineStateSizes } from '@tofygo/core';
+import { userEvent } from 'vitest/browser';
+import { expectNoAxeProblems, render } from '../../test/render.tsx';
+import { OfflineState } from './OfflineState.tsx';
+
+describe('OfflineState', () => {
+  it.each(offlineStateSizes)('%s boyunda ne olduğunu yazar, buton yeniden dener', async (size) => {
+    const onRetry = vi.fn();
+    const screen = await render(<OfflineState size={size} description="Your stamps are still here." onRetry={onRetry} />);
+    await expect.element(screen.getByRole('region', { name: 'No internet right now.' })).toBeVisible();
+    await expect.element(screen.getByText('Your stamps are still here.')).toBeVisible();
+    await userEvent.keyboard('{Tab}{Enter}');
+    expect(onRetry).toHaveBeenCalledOnce();
+    await expectNoAxeProblems(screen.container);
+  });
+
+  it('denerken ikinci dokunuşu saymaz, odak butonda kalır, ekran yerinden oynamaz', async () => {
+    const onRetry = vi.fn();
+    const screen = await render(<OfflineState size="full" onRetry={onRetry} testID="offline" />);
+    const button = screen.getByRole('button');
+    const box = () => [screen.getByTestId('offline').element().getBoundingClientRect().height, button.element().getBoundingClientRect().height];
+    const before = box();
+    await userEvent.click(button);
+    await screen.update(<OfflineState size="full" onRetry={onRetry} retrying testID="offline" />);
+    await expect.element(button).toHaveAccessibleName('Looking…');
+    await expect.element(button).toHaveFocus();
+    await userEvent.click(button, { force: true });
+    expect(onRetry).toHaveBeenCalledOnce();
+    expect(box()).toEqual(before);
+  });
+
+  it('deneme sonuçsuz bitince cümle yeniden söylenir', async () => {
+    const screen = await render(<OfflineState onRetry={() => {}} retrying />);
+    const said = () => [...screen.container.querySelectorAll('[role=status]')].map((region) => region.textContent).join('');
+    await expect.poll(said).toBe('Looking…');
+    await screen.update(<OfflineState onRetry={() => {}} retrying={false} />);
+    await expect.poll(said).toBe('No internet right now.');
+  });
+
+  it('Tofy hiçbir kitlede görünmez', async () => {
+    for (const audience of ['child', 'adult'] as const) {
+      const screen = await render(<OfflineState size="full" onRetry={() => {}} />, { audience });
+      expect(screen.container.querySelector('.tg-tofy-stage')).toBeNull();
+      await screen.unmount();
+    }
+  });
+});

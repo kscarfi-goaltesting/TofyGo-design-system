@@ -1,0 +1,8 @@
+{
+  "$description": "TimePicker: saat alanı. Kutusu field.json, satırları option.json içindedir",
+  "time-picker": {
+    "max-width": { "$type": "dimension", "$value": { "value": 240, "unit": "px" } },
+    "list-width": { "$type": "dimension", "$value": { "value": 200, "unit": "px" }, "$description": "Geniş pencerede açılan listenin genişliği" },
+    "list-height": { "$type": "dimension", "$value": { "value": 320, "unit": "px" }, "$description": "Son satır yarım görünür: liste devam ediyor" }
+  }
+}

@@ -1,0 +1,58 @@
+import type { ComponentDoc } from '../../doc.ts';
+
+export default {
+  summary: 'iPad ve masaüstünde ekranın solunda duran, ana sayfalar arasında geçiş yapan menü.',
+  when: ['Kap 840 pikselden geniştir.', 'Uygulamanın üç ile yedi ana sayfası vardır.', 'Öğretmen ya da ebeveyn sayfalar arasında sık gidip gelir.'],
+  whenNot: [
+    { text: 'Telefonda. Aynı öğe listesi alttaki menüye verilir', use: 'NavigationBar' },
+    { text: 'Aynı sayfanın bölümleri arasında geçilecekse', use: 'Tabs' },
+    { text: 'Solda sayfalar değil kayıtlar listelenecekse', use: 'SplitView' },
+  ],
+  anatomy: {
+    story: 'Adult',
+    parts: [
+      { name: 'Üst bölüm', selector: '.tg-side-navigation__header', text: 'Çoğunlukla logo. Daralınca logo menünün enine sığar.' },
+      { name: 'Seçili sayfa', selector: '[data-selected] .tg-navigation__pillow', text: 'Kelimenin ve ikonun altındaki yastık.' },
+      { name: 'Alt bölüm', selector: '.tg-side-navigation__end', text: 'Hangi sınıfa ya da çocuğa bakıldığı. Daralınca gizlenir.' },
+      { name: 'Daraltma butonu', selector: '.tg-side-navigation__toggle', text: 'İsteğe bağlı. `onCollapsedChange` verilince çıkar.' },
+    ],
+  },
+  rules: [
+    { id: 'one-menu', do: 'Yalnızca öğretmenin sayfaları.', dont: 'Çocuğun sayfaları da aynı menüde.', why: 'Öğretmen kendi işini, çocuğun gördüğü ekranla karıştırır. Her kitlenin menüsü ayrıdır.' },
+    { id: 'no-main-action', do: 'Menüde yalnızca sayfalar var.', dont: 'Yazdırma butonu menünün altında.', why: 'Menü her sayfada aynıdır. Yazdırma ise tek bir raporun işidir ve o raporun yanında durur.' },
+    { id: 'open-first', do: 'Menü açık başlar, isteyen daraltır.', dont: 'Yalnızca ikonlar var, genişletme butonu yok.', why: 'Yeni gelen öğretmen ikonların anlamını bilmez. Daralmayı bilen seçer.' },
+  ],
+  behavior: [
+    { topic: 'Daralınca', text: 'Kelimeler gizlenir, ikonlar yerinden oynamaz. Ad, üzerine gelince ya da odakla açılır; dokunmatik ekranda basılı tutulur.' },
+    { topic: 'Alt bölüm', text: 'Dar menüde gizlenir. Her an gereken bir sayfa alt bölüme değil öğelere konur.' },
+    { topic: 'Üst bölüm', text: 'Dar menüde de durur. İstenirse orada `Logo` yerine uygulama simgesi verilir.' },
+    { topic: 'Uzun liste', text: 'Ekrana sığmayan menü kendi içinde kayar, sayfa yerinde kalır.' },
+    { topic: 'Uzun kelime', text: 'İki satıra iner, kesilmez.' },
+    { topic: 'Boylar', text: 'Boy verilmezse çocukta `lg`, yetişkinde `md` olur.' },
+  ],
+  motion: {
+    story: 'Default',
+    moments: [
+      { when: 'Sayfa değişince', what: 'Yastık küçükten gelip yerine oturur, ikon bir kez basar.', tokens: ['motion.place', 'motion.fade', 'motion.icon'] },
+      { when: 'Menü genişleyince', what: 'En hemen değişir. Kelimeler ikonların yanından gelir.', tokens: ['motion.open', 'motion.fade'] },
+      { when: 'Azaltılmış harekette', what: 'Yastık ve kelimeler yalnızca belirir.', tokens: ['motion.fade'] },
+    ],
+  },
+  writing: {
+    rules: ['Sayfanın adıdır, bir ya da iki kelime.', 'NavigationBar ile aynı kelimeler kullanılır.'],
+    examples: [
+      { audience: 'child', good: 'Journey', bad: 'Go on your journey' },
+      { audience: 'adult', good: 'Raporlar', bad: 'Rapor yönetim merkezi' },
+    ],
+  },
+  accessibility: {
+    keyboard: [
+      { keys: 'Tab', does: 'Öğeden öğeye, en son daraltma butonuna geçer.' },
+      { keys: 'Enter', does: 'Sayfayı açar ya da menüyü daraltır.' },
+      { keys: 'Esc', does: 'Dar menüde açılan adı kapatır.' },
+    ],
+    says: ['Main, navigation', 'Reports, New report, current page, button', 'Make the menu narrow, button'],
+    notes: ['Dar menüde kelime görünmez ama okunur.', 'Menü daralınca odak daraltma butonunda kalır.'],
+  },
+  related: ['NavigationBar', 'SplitView', 'Logo', 'Tooltip'],
+} satisfies ComponentDoc;

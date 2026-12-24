@@ -73,6 +73,13 @@ export interface ParentGateOptions {
   question?: GateQuestion | undefined;
 }
 
+/** Sıradaki soru öncekinin aynısı olmaz: cümle "yeni bir soru" der. Soru hep aynı üretiliyorsa (testte) o kalır. */
+export function nextGateQuestion(previous: GateQuestion, create: () => GateQuestion): GateQuestion {
+  let question = create();
+  for (let tries = 0; tries < 20 && question.a === previous.a && question.b === previous.b; tries++) question = create();
+  return question;
+}
+
 /** Ebeveyn kapısını yürütür. */
 export function useParentGate(options: ParentGateOptions = {}) {
   const { onPass, createQuestion = () => gateQuestion(), question } = options;
@@ -85,7 +92,7 @@ export function useParentGate(options: ParentGateOptions = {}) {
     digit: (digit: number) => send({ type: 'digit', digit }),
     write: (text: string) => send({ type: 'write', text }),
     remove: () => send({ type: 'delete' }),
-    submit: () => send({ type: 'submit', nextQuestion: createQuestion() }),
+    submit: () => send({ type: 'submit', nextQuestion: nextGateQuestion(state.question, createQuestion) }),
     restart: () => send({ type: 'restart', question: createQuestion() }),
   };
 }

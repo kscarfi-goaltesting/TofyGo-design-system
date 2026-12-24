@@ -1,0 +1,71 @@
+import { useState } from 'react';
+import { Button, Heading, QuestionHeader, ScreenTransition, Stack, Stamp, Surface, Text } from '@tofygo/ui';
+import type { Meta, StoryObj } from '../../story.ts';
+
+const questions = ['Where is the red bus?', 'What does Mia buy?', 'Who is at the station?'];
+
+function Questions() {
+  const [{ at, direction }, setPlace] = useState<{ at: number; direction: 'forward' | 'back' }>({ at: 0, direction: 'forward' });
+  const go = (by: 1 | -1) => setPlace({ at: at + by, direction: by > 0 ? 'forward' : 'back' });
+  return (
+    <ScreenTransition screenKey={String(at)} direction={direction}>
+      <Surface tone={at % 2 ? 'lilac' : 'morning'} fill>
+        <Stack gap="lg" align="stretch">
+          <QuestionHeader position={`Question ${at + 1} of 3`}>{questions[at]!}</QuestionHeader>
+          <Stack direction="horizontal" gap="sm">
+            <Button variant="secondary" disabled={at === 0} onPress={() => go(-1)}>
+              Back
+            </Button>
+            <Button disabled={at === 2} onPress={() => go(1)}>
+              Next
+            </Button>
+          </Stack>
+        </Stack>
+      </Surface>
+    </ScreenTransition>
+  );
+}
+
+const names = { london: 'London', istanbul: 'Istanbul' } as const;
+
+function Cities() {
+  const [city, setCity] = useState<keyof typeof names>('london');
+  return (
+    <ScreenTransition screenKey={city} kind="city">
+      <Surface tone={city === 'london' ? 'morning' : 'sun'} fill>
+        <Stack gap="lg" align="center">
+          <Heading level={1} lang="en">
+            {names[city]}
+          </Heading>
+          <Stamp city={city} size="lg" />
+          <Button onPress={() => setCity(city === 'london' ? 'istanbul' : 'london')}>Next city</Button>
+        </Stack>
+      </Surface>
+    </ScreenTransition>
+  );
+}
+
+const meta = {
+  id: 'screen-transition',
+  title: 'Bileşenler/Tofy/ScreenTransition',
+  component: ScreenTransition,
+  args: {
+    screenKey: 'one',
+    children: (
+      <Surface fill>
+        <Heading level={1}>London</Heading>
+        <Text>Four tasks are here.</Text>
+      </Surface>
+    ),
+  },
+  parameters: { bleed: true },
+} satisfies Meta<typeof ScreenTransition>;
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+/** Çocuk her soruda geçişi böyle görür: iki sayfa yan yana. */
+export const Overview: Story = { render: () => <Questions /> };
+/** İleri ve geri: sayfa gidilen yöne kayar. */
+export const Default: Story = { render: () => <Questions /> };
+/** Yeni şehre geçerken dar ekranda Tofy yürür. Geniş ekranda sayfa kayar. */
+export const City: Story = { render: () => <Cities /> };

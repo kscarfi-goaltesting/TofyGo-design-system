@@ -1,0 +1,60 @@
+import { AnswerGroup, Card, LearningImage, QuestionHeader, Stack, TofyProvider } from '@tofygo/ui';
+import { silentAudio } from '../../media/demo-sound.ts';
+import { pictures } from '../../media/index.ts';
+import type { Meta, StoryObj } from '../../story.ts';
+
+const sentence = silentAudio(1.8);
+
+const meta = {
+  id: 'question-header',
+  title: 'Bileşenler/Soru/QuestionHeader',
+  component: QuestionHeader,
+  args: { children: 'What is the talk about?', audio: 'talk.mp3', position: 'Question 6 of 10' },
+  decorators: [
+    (Story) => (
+      <TofyProvider createAudio={sentence}>
+        <Story />
+      </TofyProvider>
+    ),
+  ],
+} satisfies Meta<typeof QuestionHeader>;
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+/** Örnek çalıcı sessizdir: basınca görünen her şey gerçektir, ses çıkmaz. */
+export const Default: Story = {};
+/** Okuma sorusunda dinle butonu yoktur. */
+export const TextOnly: Story = { args: { children: 'Which place keeps old things?', audio: undefined } };
+export const Playing: Story = { args: { audio: undefined, onListen: () => {}, playing: true } };
+/** İki satıra inen soru. Buton ortada kalır. */
+export const TwoLines: Story = { args: { children: 'What will the girl do after her music lesson?' } };
+
+const options = [
+  { value: 'station', label: 'A train station' },
+  { value: 'museum', label: 'A museum' },
+  { value: 'greenhouse', label: 'A greenhouse' },
+];
+
+function Question() {
+  return (
+    <Stack gap="md" align="stretch">
+      <QuestionHeader audio="where.mp3" position="Question 3 of 10">
+        Where is the family?
+      </QuestionHeader>
+      <LearningImage source={pictures.museum} alt="Three people look at a big stone statue" />
+      <AnswerGroup label="Where is the family?" options={options} answer="museum" />
+    </Stack>
+  );
+}
+
+/** Sorunun yeri: başlık, görsel, şıklar. */
+export const Overview: Story = {
+  render: () => (
+    <Stack gap="lg" align="stretch">
+      <Question />
+      <Card>
+        <QuestionHeader>Which word starts with K?</QuestionHeader>
+      </Card>
+    </Stack>
+  ),
+};

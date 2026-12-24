@@ -37,6 +37,7 @@ export const trMessages: Messages = {
   Chip: { remove: (label) => `Kaldır: ${label}` },
   Link: { external: 'TofyGo dışında açılır', newTab: 'yeni sekmede açılır' },
   PullToRefresh: {
+    refresh: 'Yenile',
     pull: 'Yenilemek için çek',
     release: 'Yenilemek için bırak',
     loading: 'Yenileniyor',
@@ -358,16 +359,14 @@ export const trMessages: Messages = {
   Celebration: { action: 'Devam et', ink: (count) => `${num(count)} mürekkep damlası daha` },
 
   LoadingPaws: { title: 'Valiz hazırlanıyor…', long: 'Hâlâ hazırlanıyor. Bekleyebilir ya da geri dönebilirsin.' },
-  OfflineState: { title: 'Şu an internet yok.', retry: 'Yeniden dene', retrying: 'İnternet aranıyor…' },
+  OfflineState: { title: 'Şu an internet yok.', retry: 'Yeniden dene', retrying: 'Aranıyor…' },
   DayDone: { day: 'Bugünlük bu kadar!', break: 'Mola zamanı.', action: 'Hoşça kal, Tofy' },
   ParentGate: {
     title: 'Bir büyüğünü çağır',
     description: 'Bu bölüm yetişkinler için.',
     question: (a, b) => `${a} × ${b} kaç eder?`,
     answer: 'Cevap',
-    submit: 'Devam et',
     'not-yet': 'Henüz değil. Yeni bir soru geldi.',
-    close: 'Geri dön',
   },
 
   ReportCard: { nextStep: 'Sıradaki adım', loading: 'Rapor yükleniyor', empty: 'Rapor ilk dersten sonra başlar.' },

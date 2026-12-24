@@ -129,6 +129,16 @@ const runAxe = (page: Page): Promise<Found[]> =>
     return violations.map((v) => ({ rule: `axe:${v.id}`, detail: `${v.help}: ${v.nodes.slice(0, 3).map((n) => `${n.html.slice(0, 140)}${n.any[0]?.message ? ` (${n.any[0].message.slice(0, 120)})` : ''}`).join(' | ')}` }));
   });
 
+/** Kutlama gibi sırayla beliren ekranda yazı ölçüm anında yarı saydam olabilir. Sorun görülürse hareket bitince yeniden bakılır; hâlâ duruyorsa gerçektir. */
+async function axeSettled(page: Page): Promise<Found[]> {
+  const found = await runAxe(page);
+  if (!found.length) return found;
+  // En uzun hareket şehir kutlamasıdır: 2800 ms.
+  await page.waitForTimeout(3000);
+  await settle(page);
+  return runAxe(page);
+}
+
 /**
  * Pencere daralınca native önizleme kırılımı ölçümden sonra uygular, düzen birkaç kare geç oturur.
  * Bir sorun görülürse yarım saniyeye kadar yeniden bakılır; hâlâ duruyorsa gerçektir.
@@ -184,8 +194,20 @@ async function work(browser: Browser, queue: StoryEntry[], problems: Problem[]) 
   page.on('console', (message) => {
     if (message.type() === 'error' && !message.text().includes('404')) problems.push({ story: current, rule: 'console', where: '', detail: message.text().slice(0, 300) });
   });
-  await page.goto(`${base}/iframe.html?id=${encodeURIComponent(first.id)}&viewMode=story`, { waitUntil: 'load' });
-  await page.waitForFunction(() => document.querySelector('#storybook-root')?.childElementCount || document.body.classList.contains('sb-show-errordisplay'), null, { timeout: 60_000 });
+  /** Storybook değişen dosyaları hazırlarken sayfa geç açılabilir ya da açılırken yenilenebilir. */
+  const open = async (id: string) => {
+    for (let round = 1; ; round++) {
+      try {
+        await page.goto(`${base}/iframe.html?id=${encodeURIComponent(id)}&viewMode=story`, { waitUntil: 'load' });
+        await page.waitForFunction(() => document.querySelector('#storybook-root')?.childElementCount || document.body.classList.contains('sb-show-errordisplay'), null, { timeout: 60_000 });
+        return;
+      } catch (error) {
+        if (round === 3) throw error;
+      }
+    }
+  };
+  await open(first.id);
+  const again = new Set<string>();
   for (let story = queue.shift(); story; story = queue.shift()) {
     current = story.id;
     const own: Problem[] = [];
@@ -199,10 +221,7 @@ async function work(browser: Browser, queue: StoryEntry[], problems: Problem[]) 
           break;
         }
         ignore = await page.evaluate(() => (window as unknown as { __STORYBOOK_PREVIEW__?: { currentRender?: { story?: { parameters?: { audit?: { ignore?: string[] } } } } } }).__STORYBOOK_PREVIEW__?.currentRender?.story?.parameters?.audit?.ignore ?? []);
-        add(
-          theme,
-          await runAxe(page),
-        );
+        add(theme, await axeSettled(page));
         if (theme === 'light') {
           add('390', await page.evaluate(inspect, ['small-text', 'target', 'clipped']));
           for (const width of widths) {
@@ -223,15 +242,22 @@ async function work(browser: Browser, queue: StoryEntry[], problems: Problem[]) 
       // Bütün durumları gösteren hikâye yüksek kontrastta ve öbür kitlede de denetlenir.
       if (story.id.endsWith('--overview')) {
         for (const theme of ['light', 'dark'])
-          if (!(await show(page, story, { theme, contrast: 'high', motion: 'auto' }))) add(`${theme}, yüksek kontrast`, await runAxe(page));
+          if (!(await show(page, story, { theme, contrast: 'high', motion: 'auto' }))) add(`${theme}, yüksek kontrast`, await axeSettled(page));
         if (audienceOf(story.id).length === 2 && !(await show(page, story, { theme: 'light', contrast: 'normal', audience: 'adult' }))) {
-          add('yetişkin', await runAxe(page));
+          add('yetişkin', await axeSettled(page));
           add('yetişkin', await page.evaluate(inspect, ['small-text', 'target', 'clipped', 'overflow']));
         }
       }
       const failed = await show(page, story, { theme: 'light', contrast: 'normal', audience: 'child', motion: 'reduce' });
       if (!failed) add('azaltılmış hareket', await page.evaluate(inspect, ['motion']));
     } catch (error) {
+      // Bir dosya değişince Storybook sayfayı yeniler ve denetim yarıda kalır: aynı hikâye bir kez daha denenir.
+      if (!again.has(story.id)) {
+        again.add(story.id);
+        queue.unshift(story);
+        await open(story.id);
+        continue;
+      }
       own.push({ story: story.id, rule: 'crash', where: '', detail: String(error).slice(0, 300) });
     }
     problems.push(...own.filter((problem) => !ignore.includes(problem.rule.replace('axe:', '')) && !ignore.includes(problem.rule)));

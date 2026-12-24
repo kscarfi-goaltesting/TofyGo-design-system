@@ -20,5 +20,7 @@ export interface IconButtonProps extends CommonProps {
   /** Sürerken ikonun kendi hareketi döner. */
   playing?: boolean | undefined;
   loading?: boolean | undefined;
+  /** Dokununca çalan efekt. Bir önceki ekrana dönen butonda `back`. */
+  sound?: 'tap' | 'back' | undefined;
   disabled?: boolean | undefined;
 }

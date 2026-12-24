@@ -50,6 +50,8 @@ export const enMessages = {
     newTab: 'opens in a new tab',
   },
   PullToRefresh: {
+    /** Çekmeden yenileyen, görünen butonun yazısı. */
+    refresh: 'Refresh',
     pull: 'Pull to refresh',
     release: 'Let go to refresh',
     loading: 'Refreshing',
@@ -432,16 +434,14 @@ export const enMessages = {
 
   // Durum
   LoadingPaws: { title: 'Packing…', long: 'Still packing. You can wait or go back.' },
-  OfflineState: { title: 'No internet right now.', retry: 'Try again', retrying: 'Looking for the internet…' },
+  OfflineState: { title: 'No internet right now.', retry: 'Try again', retrying: 'Looking…' },
   DayDone: { day: 'That’s all for today!', break: 'Time for a break.', action: 'Bye, Tofy' },
   ParentGate: {
     title: 'Ask a grown-up',
     description: 'This part is for grown-ups.',
     question: (a: number, b: number) => `What is ${a} × ${b}?`,
     answer: 'Answer',
-    submit: 'Continue',
     'not-yet': 'Not yet. Here is a new question.',
-    close: 'Go back',
   },
 
   // Rapor

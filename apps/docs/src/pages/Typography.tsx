@@ -4,6 +4,7 @@ import { useTokenMeta } from '../doc/data.ts';
 import { List, PageRules, Table } from '../doc/kit.tsx';
 import { Hero, Page, Section } from '../doc/layout.tsx';
 import { Live } from '../doc/story.tsx';
+import { plainCode } from '../doc/tables.tsx';
 
 const specimens = [
   { id: 'type.display', sample: 'We were here!', use: 'Ekran başlığı', wide: true },
@@ -123,7 +124,7 @@ export function TypographyPage() {
             </Live>
           ))}
         </div>
-        <p>Bütün yazı boyları `rem` ile verilir. Araç çubuğundaki “Yazı boyu” bu denemeyi her sayfada yapar.</p>
+        <p>{plainCode('Bütün yazı boyları `rem` ile verilir. Araç çubuğundaki “Yazı boyu” bu denemeyi her sayfada yapar.')}</p>
       </Section>
 
       <Section id="dogru-yanlis" title="Doğru ve yanlış">

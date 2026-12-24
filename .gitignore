@@ -14,3 +14,4 @@ apps/mobile/ios
 test-results
 playwright-report
 .tmp
+.claude/worktrees

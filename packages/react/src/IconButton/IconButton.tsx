@@ -23,6 +23,7 @@ export function IconButton({
   selectedIcon,
   playing,
   loading,
+  sound,
   disabled: off,
   type = 'button',
   testID,
@@ -32,7 +33,7 @@ export function IconButton({
 }: IconButtonProps) {
   const disabled = useDisabled(off);
   const messages = useMessages();
-  const { props, presses } = usePress({ onPress, inactive: disabled || loading, ref, id });
+  const { props, presses } = usePress({ onPress, inactive: disabled || loading, sound, ref, id });
   return (
     <>
       <button

@@ -1,0 +1,45 @@
+{
+  "$description": "Calendar: ay ızgarası. Dar kapta gün, ay ve yıl ayrı seçilir",
+  "calendar": {
+    "day": {
+      "$type": "dimension",
+      "$description": "Gün kutusu. Yedisi ve aralarındaki boşluk sığmıyorsa takvim dar biçime geçer",
+      "md": { "$value": "{size.control.md}" },
+      "lg": { "$value": "{size.control.lg}" }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$description": "Yastık köşe",
+      "md": { "$value": "{radius.control.md}" },
+      "lg": { "$value": "{radius.control.lg}" }
+    },
+    "gap": { "$type": "dimension", "$value": "{space.xs}" },
+    "section-gap": { "$type": "dimension", "$value": "{space.sm}", "$description": "Seçim satırı, ay adı, ızgara ve alttaki cümle arası" },
+    "slide": { "$type": "dimension", "$value": { "value": 48, "unit": "px" }, "$description": "Yeni ay bu kadar yandan gelir" },
+    "type": {
+      "$type": "typography",
+      "md": { "$value": "{type.field.md}" },
+      "lg": { "$value": "{type.field.lg}" }
+    },
+    "strong": {
+      "$type": "typography",
+      "$description": "Seçili gün",
+      "md": { "$value": "{type.control.md}" },
+      "lg": { "$value": "{type.control.lg}" }
+    },
+    "part": { "$type": "typography", "$value": "{type.field.sm}", "$description": "Dar biçimde ay ve yıl adları" },
+    "part-strong": { "$type": "typography", "$value": "{type.control.sm}" },
+    "word": { "$type": "typography", "$value": "{type.helper-strong}", "$description": "Bugünün altındaki kelime" },
+    "weekday": { "$type": "typography", "$value": "{type.helper}" },
+    "text": {
+      "$type": "color",
+      "default": { "$value": "{text.default}" },
+      "soft": { "$value": "{text.soft}" },
+      "selected": { "$value": "{text.on-primary}" },
+      "disabled": { "$value": "{text.disabled}" }
+    },
+    "pressed": { "$type": "color", "$value": "{fill.neutral.pressed}" },
+    "selected": { "$type": "color", "$value": "{fill.primary.default}" },
+    "today": { "$type": "color", "$value": "{border.selected}" }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "$description": "NavigationBar ve SideNavigation: ortak öğe ve seçili öğenin yastığı",
+  "navigation": {
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.control.lg}",
+      "$description": "Yastığın köşesi"
+    },
+    "pillow": {
+      "$type": "color",
+      "$value": "{fill.primary.subtle}",
+      "$description": "Seçili öğenin altındaki yumuşak zemin"
+    },
+    "pressed": {
+      "default": {
+        "$type": "color",
+        "$value": "{fill.neutral.default}"
+      },
+      "selected": {
+        "$type": "color",
+        "$value": "{fill.secondary.pressed}"
+      }
+    },
+    "text": {
+      "default": {
+        "$type": "color",
+        "$value": "{text.soft}"
+      },
+      "selected": {
+        "$type": "color",
+        "$value": "{text.on-primary-subtle}",
+        "$description": "Yazı koyulaşır, kalınlaşmaz: satır yerinden oynamaz"
+      }
+    },
+    "icon": {
+      "default": {
+        "$type": "color",
+        "$value": "{icon.soft}"
+      },
+      "selected": {
+        "$type": "color",
+        "$value": "{icon.primary}"
+      }
+    },
+    "fill": {
+      "$type": "color",
+      "$value": "{surface.default}",
+      "$description": "Çubuğun ve yan menünün zemini"
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{border.divider}",
+      "$description": "İçerikle arasındaki çizgi"
+    }
+  }
+}

@@ -1,0 +1,51 @@
+.tg-action-bar {
+  container: tg / inline-size;
+  padding: var(--tg-action-bar-padding);
+  padding-block-end: max(var(--tg-action-bar-padding), env(safe-area-inset-bottom));
+}
+
+.tg-action-bar:where([data-sticky]) {
+  position: sticky;
+  z-index: var(--tg-layer-sticky);
+  inset-block-end: 0;
+  border-block-start: var(--tg-line-width-divider) solid var(--tg-action-bar-border);
+  background-color: var(--tg-action-bar-fill);
+}
+
+/* Dar kapta ana buton satırda kalan bütün yeri alır; ikincisi sığmazsa üst satıra çıkar ve orayı doldurur. */
+.tg-action-bar__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--tg-action-bar-gap);
+  max-inline-size: var(--tg-size-content-default);
+  margin-inline: auto;
+}
+
+.tg-action-bar__secondary,
+.tg-action-bar__main {
+  display: flex;
+  flex: 1 1 auto;
+  max-inline-size: 100%;
+}
+
+.tg-action-bar__main {
+  flex-grow: 999;
+}
+
+/* Butonun genişliğini çubuk belirler, buton kendisi `fullWidth` istemez. */
+.tg-action-bar__secondary > *,
+.tg-action-bar__main > * {
+  flex: 1 1 auto;
+}
+
+/* Geniş kapta ana buton içerik sütununun sonundadır: FeedbackBar'ın butonuyla aynı yerde. */
+@container (min-width: tg(breakpoint.md)) {
+  .tg-action-bar__secondary,
+  .tg-action-bar__main {
+    flex: none;
+  }
+
+  .tg-action-bar__main {
+    margin-inline-start: auto;
+  }
+}

@@ -1,0 +1,71 @@
+/* Bulunduğu satırın bütün yüksekliğini kaplar. */
+.tg-side-navigation {
+  flex: none;
+  align-self: stretch;
+  inline-size: var(--_width);
+  border-inline-end: var(--tg-line-width-divider) solid var(--tg-navigation-border);
+  background-color: var(--tg-navigation-fill);
+  color: var(--tg-text-default);
+  --_width: var(--tg-side-navigation-width);
+  --_height: var(--tg-side-navigation-height-md);
+  --_type: var(--tg-side-navigation-type-md);
+  --_item-padding: var(--tg-side-navigation-item-padding-md);
+  --_icon-gap: var(--tg-side-navigation-icon-gap-md);
+  --_item-inset: var(--tg-side-navigation-item-inset);
+  --_direction: row;
+  --_align: flex-start;
+}
+
+/* Sayfa kayınca yerinde kalır; öğeler ekrana sığmazsa kendi içinde kayar. */
+.tg-side-navigation__inside {
+  position: sticky;
+  inset-block-start: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--tg-side-navigation-section-gap);
+  /* token-dışı: ekranın kendi boyu */
+  block-size: min(100%, 100dvh);
+  padding: var(--tg-side-navigation-padding);
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+}
+
+.tg-side-navigation:where([data-size='lg']) {
+  --_height: var(--tg-side-navigation-height-lg);
+  --_type: var(--tg-side-navigation-type-lg);
+  --_item-padding: var(--tg-side-navigation-item-padding-lg);
+  --_icon-gap: var(--tg-side-navigation-icon-gap-lg);
+}
+
+/* Daralınca satır kare olur; ikon yerinden oynamaz. Genişlik canlanmaz. */
+.tg-side-navigation:where([data-collapsed]) {
+  --_width: calc(var(--_height) + 2 * var(--tg-side-navigation-padding) + var(--tg-line-width-divider));
+}
+
+.tg-side-navigation__header {
+  display: flex;
+  align-items: center;
+  min-block-size: var(--_height);
+  padding-inline: var(--_item-padding);
+}
+
+.tg-side-navigation:where([data-collapsed]) .tg-side-navigation__header {
+  justify-content: center;
+  padding-inline: 0;
+}
+
+.tg-side-navigation__list {
+  flex-direction: column;
+  gap: var(--tg-side-navigation-gap);
+}
+
+.tg-side-navigation__end {
+  display: flex;
+  flex-direction: column;
+  gap: var(--tg-side-navigation-gap);
+  margin-block-start: auto;
+}
+
+.tg-side-navigation__toggle {
+  --_type: var(--tg-side-navigation-toggle-type);
+}

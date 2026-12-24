@@ -1,0 +1,99 @@
+import { ActionBar, Button, Card, Heading, Stack, Text } from '@tofygo/ui';
+import type { Meta, StoryObj } from '../../story.ts';
+
+const meta = {
+  id: 'action-bar',
+  title: 'Bileşenler/Gezinme/ActionBar',
+  component: ActionBar,
+  args: { children: <Button size="lg">Check</Button> },
+  parameters: { bleed: true },
+} satisfies Meta<typeof ActionBar>;
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Default: Story = {};
+export const WithSecondary: Story = {
+  args: {
+    secondary: (
+      <Button variant="quiet" size="lg">
+        Skip
+      </Button>
+    ),
+  },
+};
+/** Sığmayan ikincil buton üst satıra çıkar, ana buton altta kalır. */
+export const LongLabels: Story = {
+  args: {
+    children: <Button size="lg">Start the next lesson</Button>,
+    secondary: (
+      <Button variant="secondary" size="lg">
+        Listen to the story again
+      </Button>
+    ),
+  },
+};
+/** Sayfanın içinde, akışta: zemini ve çizgisi yoktur. */
+export const InFlow: Story = { args: { sticky: false } };
+
+/** İçerik altından kayar, buton hep aynı yerdedir. */
+export const OnAPage: Story = {
+  render: () => (
+    <Stack gap="none">
+      <Stack padding="md">
+        <Card>
+          <Stack>
+            <Heading level={1}>
+              The road to the sea
+            </Heading>
+            {['Tofy packs a small bag. Inside are a map, an apple and a warm hat.', 'The bus is yellow. The driver says good morning and counts the bags.', 'They pass a farm. Three cows look at the bus and then at the grass.', 'After the bridge the air smells of salt. Tofy closes his eyes.', 'The road turns, and there it is. The sea is bigger than the map.', 'He puts his paws in the water. It is cold, and he laughs.'].map((line) => (
+              <Text key={line} size="body">
+                {line}
+              </Text>
+            ))}
+          </Stack>
+        </Card>
+      </Stack>
+      <ActionBar
+        secondary={
+          <Button variant="quiet" size="lg">
+            Listen
+          </Button>
+        }
+      >
+        <Button size="lg">Continue</Button>
+      </ActionBar>
+    </Stack>
+  ),
+};
+
+/** Dört düzen alt alta. */
+export const Overview: Story = {
+  render: () => (
+    <Stack>
+      <ActionBar sticky={false}>
+        <Button size="lg">Check</Button>
+      </ActionBar>
+      <ActionBar>
+        <Button size="lg">Check</Button>
+      </ActionBar>
+      <ActionBar
+        secondary={
+          <Button variant="quiet" size="lg">
+            Skip
+          </Button>
+        }
+      >
+        <Button size="lg">Check</Button>
+      </ActionBar>
+      <ActionBar
+        secondary={
+          <Button variant="secondary" size="lg">
+            Listen to the story again
+          </Button>
+        }
+      >
+        <Button size="lg">Start the next lesson</Button>
+      </ActionBar>
+    </Stack>
+  ),
+};

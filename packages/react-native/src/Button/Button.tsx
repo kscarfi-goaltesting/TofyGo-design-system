@@ -73,7 +73,7 @@ export function Button({ children, onPress, variant = 'primary', size, icon, ico
               </View>
             )}
             {loading && (
-              <Animated.View style={[styles.content, styles.over, { gap: t.button.gap }, animate([fadeIn, t.motion.fade])]} aria-hidden>
+              <Animated.View style={[styles.content, styles.over, { gap: t.button.gap, paddingHorizontal: t.button.padding[key] - line }, animate([fadeIn, t.motion.fade])]} aria-hidden>
                 <Spinner size="sm" delayed={false} label="" tone="inherit" />
                 {loadingLabel && <Text style={label}>{loadingLabel}</Text>}
               </Animated.View>

@@ -16,7 +16,7 @@ export default defineConfig({
   resolve: { dedupe: ['react', 'react-dom', 'vitest-browser-react', 'vitest'] },
   server: { fs: { allow: ['../..'] } },
   optimizeDeps: {
-    include: ['react', 'react-dom/client', 'react/jsx-runtime', 'react/jsx-dev-runtime', 'vitest-browser-react', 'vitest-browser-react/pure', 'axe-core', 'lottie-web/build/player/lottie_light.js', 'react-aria/useFocusVisible', 'react-stately/useTooltipTriggerState', ...behaviors.map((name) => `react-aria-components/${name}`)],
+    include: ['react', 'react-dom/client', 'react/jsx-runtime', 'react/jsx-dev-runtime', 'vitest-browser-react', 'vitest-browser-react/pure', 'axe-core', 'lottie-web/build/player/lottie_light.js', 'react-aria/useFocusVisible', 'react-aria/private/live-announcer/LiveAnnouncer', 'react-stately/useTooltipTriggerState', ...behaviors.map((name) => `react-aria-components/${name}`)],
   },
   test: {
     include: ['src/**/*.test.tsx', '../core/test/hooks/**/*.test.tsx'],

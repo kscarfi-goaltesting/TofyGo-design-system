@@ -1,6 +1,8 @@
 # 0012. Sürümler
 
-**Durum:** Öneri. Uygulamanın sürümü belli olunca kesinleşir ([0005](0005-native-teknoloji-ve-kanit.md)) · 23 Aralık 2026
+**Durum:** Onaylandı. Kullanıcı kararları bana bıraktı (23 Aralık 2026)
+
+**24 Aralık 2026:** Expo 58 kesinleşti. Sürümler `pnpm-workspace.yaml` içindeki `catalog:` bölümünde bir kez yazılır. Aşağıdaki tablo denemenin yapıldığı günü gösterir.
 
 ## Karar
 

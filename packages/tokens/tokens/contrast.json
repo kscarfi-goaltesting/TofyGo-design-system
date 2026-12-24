@@ -1,6 +1,6 @@
 {
   "$description": "Her modda ölçülen renk çiftleri. Sayı beklenenden farklıysa derleme durur: bir çift sessizce kaybolmasın.",
-  "expected": 918,
+  "expected": 934,
   "minimum": {
     "normal": {
       "text": 4.5,
@@ -24,6 +24,7 @@
         "surface.canvas",
         "surface.default",
         "surface.raised",
+        "surface.lifted",
         "surface.overlay",
         "surface.sunken",
         "surface.selected",
@@ -363,6 +364,7 @@
       "on": [
         "surface.default",
         "surface.raised",
+        "surface.lifted",
         "surface.selected",
         "surface.canvas"
       ]
@@ -439,6 +441,17 @@
         "surface.overlay",
         "surface.sunken",
         "surface.paper"
+      ]
+    },
+    {
+      "what": "Seçili menü öğesinin ikonu",
+      "kind": "ui",
+      "fg": [
+        "icon.primary"
+      ],
+      "on": [
+        "fill.primary.subtle",
+        "fill.primary.subtlest"
       ]
     },
     {

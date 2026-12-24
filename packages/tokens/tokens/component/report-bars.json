@@ -1,0 +1,101 @@
+{
+  "$description": "ReportBars: yatay çubuklar. En uzunu Passport, kalanı koyu kenarlı Dusk",
+  "report-bars": {
+    "bar": {
+      "$type": "dimension",
+      "$description": "Çubuğun kalınlığı",
+      "md": {
+        "$value": {
+          "value": 20,
+          "unit": "px"
+        }
+      },
+      "lg": {
+        "$value": {
+          "value": 28,
+          "unit": "px"
+        }
+      }
+    },
+    "bar-radius": {
+      "$type": "dimension",
+      "md": {
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        }
+      },
+      "lg": {
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        }
+      }
+    },
+    "trace": {
+      "$type": "dimension",
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "$description": "Sıfırın izi: satır boş kalmaz, çubuk da uzamaz"
+    },
+    "row-gap": {
+      "$type": "dimension",
+      "$description": "İki satır arası",
+      "md": {
+        "$value": "{space.sm}"
+      },
+      "lg": {
+        "$value": {
+          "value": 20,
+          "unit": "px"
+        }
+      }
+    },
+    "label-gap": {
+      "$type": "dimension",
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      },
+      "$description": "Dar kapta ad ile altındaki çubuk arası"
+    },
+    "space": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Ad, çubuk ve sayı arası"
+    },
+    "caption-gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Çubukların neyi saydığı ile ilk satır arası"
+    },
+    "caption": {
+      "$type": "typography",
+      "$value": "{type.helper}"
+    },
+    "label": {
+      "$type": "typography",
+      "$value": "{type.body}"
+    },
+    "value": {
+      "$type": "typography",
+      "$value": "{type.label}"
+    },
+    "fill": {
+      "$type": "color",
+      "first": {
+        "$value": "{chart.first}"
+      },
+      "rest": {
+        "$value": "{chart.rest}"
+      }
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{chart.rest-border}",
+      "$description": "Dusk tek başına 3:1 vermez"
+    }
+  }
+}

@@ -6,6 +6,7 @@
   flex-direction: column;
   container: tg / inline-size;
   contain-intrinsic-inline-size: var(--tg-size-content-narrow);
+  min-inline-size: 0;
   border-radius: var(--_radius);
   background-color: var(--_surface);
   --_radius: 0px;
@@ -33,6 +34,8 @@
   flex: 1 0 auto;
   min-inline-size: 0;
   padding: var(--_padding);
+  /* İçerideki ekran geçişi ayrıca bir ekran boyu istemez. */
+  --tg-screen-height: auto;
 }
 
 /* Yoğun zeminde ikinci yazı tonu ve ince kenar okunmaz: ikisi de ana metnin rengine geçer. */

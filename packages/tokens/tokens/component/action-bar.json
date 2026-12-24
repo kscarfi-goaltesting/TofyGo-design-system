@@ -1,0 +1,21 @@
+{
+  "$description": "ActionBar: ekranın altındaki ana iş. Ölçüleri FeedbackBar ile aynıdır: cevaptan sonra gelen buton aynı yerde durur",
+  "action-bar": {
+    "padding": {
+      "$type": "dimension",
+      "$value": "{space.md}"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}"
+    },
+    "fill": {
+      "$type": "color",
+      "$value": "{surface.raised}"
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{border.divider}"
+    }
+  }
+}

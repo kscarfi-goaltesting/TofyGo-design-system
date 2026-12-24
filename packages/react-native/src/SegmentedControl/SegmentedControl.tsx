@@ -36,6 +36,7 @@ function Segment({ option, size, padding, selected, disabled, onChoose, text }: 
     <PressBox
       role="radio"
       aria-checked={selected}
+      accessibilityLanguage={option.lang}
       inactive={disabled}
       onPress={() => {
         if (selected) return;

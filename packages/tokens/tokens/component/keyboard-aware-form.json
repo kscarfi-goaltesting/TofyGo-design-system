@@ -1,0 +1,15 @@
+{
+  "$description": "KeyboardAwareForm. Yalnızca native",
+  "keyboard-aware-form": {
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.md}",
+      "$description": "Alanlar arası"
+    },
+    "clearance": {
+      "$type": "dimension",
+      "$value": "{space.md}",
+      "$description": "Odaktaki alan ile klavye ya da ana buton arasında kalan en az boşluk"
+    }
+  }
+}

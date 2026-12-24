@@ -5,6 +5,7 @@
   grid-template: minmax(min-content, 1fr) / minmax(0, 1fr);
   inline-size: 100%;
   aspect-ratio: var(--_ratio);
+  --tg-screen-height: 100%;
 }
 
 /* Kendi doğal boyu olan öğe oranı bozmasın: kabı doldurur. */

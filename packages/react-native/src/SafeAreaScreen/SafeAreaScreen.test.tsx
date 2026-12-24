@@ -1,0 +1,50 @@
+import { StyleSheet, View, type ViewStyle } from 'react-native';
+import { SafeAreaInsetsContext, type EdgeInsets } from 'react-native-safe-area-context';
+import { use, type ReactNode } from 'react';
+import { render } from '../../test/render.tsx';
+import { Text } from '../Text/Text.tsx';
+import { SafeAreaScreen } from './SafeAreaScreen.tsx';
+
+const phone: EdgeInsets = { top: 59, right: 0, bottom: 34, left: 0 };
+const Phone = ({ children }: { children: ReactNode }) => <SafeAreaInsetsContext value={phone}>{children}</SafeAreaInsetsContext>;
+/** İçindeki yere kalan payı yazar. */
+const Seen = ({ testID }: { testID: string }) => <View testID={testID} accessibilityHint={JSON.stringify(use(SafeAreaInsetsContext))} />;
+const insetsAt = (element: { props: Record<string, unknown> }) => JSON.parse(element.props.accessibilityHint as string) as EdgeInsets;
+
+describe('SafeAreaScreen', () => {
+  it('payı kendisi bırakır, içeridekine ikinci kez bıraktırmaz; alt parça kendi payını alır', async () => {
+    const { getByTestId } = await render(
+      <Phone>
+        <SafeAreaScreen footer={<Seen testID="footer" />}>
+          <Seen testID="inside" />
+        </SafeAreaScreen>
+      </Phone>,
+    );
+    expect(insetsAt(getByTestId('inside'))).toEqual({ top: 0, right: 0, bottom: 0, left: 0 });
+    expect(insetsAt(getByTestId('footer'))).toEqual(phone);
+  });
+
+  it('istenmeyen kenarda pay bırakmaz, onu içeriye bildirir', async () => {
+    const { getByTestId } = await render(
+      <Phone>
+        <SafeAreaScreen edges={['bottom']}>
+          <Seen testID="inside" />
+        </SafeAreaScreen>
+      </Phone>,
+    );
+    expect(insetsAt(getByTestId('inside'))).toMatchObject({ top: 59, bottom: 0 });
+  });
+
+  it('kayan ekranda alttaki pay içeriğin sonundadır', async () => {
+    const screen = await render(
+      <Phone>
+        <SafeAreaScreen scroll>
+          <Text>Istanbul</Text>
+        </SafeAreaScreen>
+      </Phone>,
+    );
+    let box = screen.getByText('Istanbul').parent;
+    while (box && !box.props.contentContainerStyle) box = box.parent;
+    expect(StyleSheet.flatten(box?.props.contentContainerStyle as ViewStyle)).toMatchObject({ paddingBottom: 24 + 34 });
+  });
+});

@@ -1,0 +1,32 @@
+import { act, userEvent } from '@testing-library/react-native';
+import { render } from '../../test/render.tsx';
+import { Celebration } from './Celebration.tsx';
+
+const wait = (ms: number) => act(async () => new Promise((done) => setTimeout(done, ms)));
+
+describe('Celebration', () => {
+  it('buton ilk andan çalışır, her şey baştan okunur', async () => {
+    const onAction = jest.fn();
+    const { getByRole, getByText, getByLabelText } = await render(<Celebration kind="task" title="Task done!" stars={3} ink={2} onAction={onAction} />);
+    expect(getByRole('heading', { name: 'Task done!' })).toBeOnTheScreen();
+    expect(getByText('2 more ink drops')).toBeOnTheScreen();
+    expect(getByLabelText(/^3 .*star/i)).toBeOnTheScreen();
+    await userEvent.press(getByRole('button', { name: 'Continue' }));
+    expect(onAction).toHaveBeenCalledTimes(1);
+  });
+
+  it('anlar sırayla gelir, sonunda hepsi görünür', async () => {
+    const { getByText } = await render(<Celebration kind="task" title="Task done!" stars={1} ink={2} onAction={() => {}} />);
+    expect(getByText('Task done!')).not.toBeVisible();
+    await wait(1000);
+    expect(getByText('Task done!')).toBeVisible();
+    expect(getByText('2 more ink drops')).toBeVisible();
+  });
+
+  it('şehirde damga vardır, yıldız yoktur', async () => {
+    const { getByLabelText, queryByLabelText, getByRole } = await render(<Celebration kind="city" city="london" title="We were here!" actionLabel="Next city" onAction={() => {}} />);
+    expect(getByLabelText(/London/)).toBeOnTheScreen();
+    expect(queryByLabelText(/star/i)).toBeNull();
+    expect(getByRole('button', { name: 'Next city' })).toBeOnTheScreen();
+  });
+});

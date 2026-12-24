@@ -1,0 +1,25 @@
+.tg-time-picker__box {
+  inline-size: 100%;
+  max-inline-size: var(--tg-time-picker-max-width);
+}
+
+.tg-time-picker__panel:where([data-form='anchored']) {
+  --_width: var(--tg-time-picker-list-width);
+}
+
+.tg-time-picker__list {
+  position: relative;
+  max-block-size: var(--tg-time-picker-list-height);
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+}
+
+/* Esneyen dizide satırlar ezilmesin: liste kayar. */
+.tg-time-picker__list > * {
+  flex: none;
+}
+
+.tg-time-picker__list :where([role='option']) {
+  border: 0;
+  background: none;
+}

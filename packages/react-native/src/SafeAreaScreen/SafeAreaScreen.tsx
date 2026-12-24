@@ -1,0 +1,64 @@
+import { use, useMemo, type ReactNode } from 'react';
+import { ScrollView, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
+import { SafeAreaInsetsContext, type EdgeInsets } from 'react-native-safe-area-context';
+import { screenEdges, type SafeAreaScreenProps as CoreSafeAreaScreenProps } from '@tofygo/core';
+import { Surface } from '../Surface/Surface.tsx';
+import { useTokens } from '../TofyProvider/context.ts';
+import { useEdges } from '../internal/edges.ts';
+import type { NativeProps } from '../internal/native-props.ts';
+import { ScreenContext } from '../internal/screen.ts';
+
+export interface SafeAreaScreenProps extends CoreSafeAreaScreenProps, NativeProps {}
+
+const none: EdgeInsets = { top: 0, right: 0, bottom: 0, left: 0 };
+
+export function SafeAreaScreen({ children, tone, paw, scroll = false, footer, edges = screenEdges, testID, style, ref }: SafeAreaScreenProps) {
+  const { padding, gap, width } = useTokens().safeAreaScreen;
+  const insets = use(SafeAreaInsetsContext) ?? none;
+  const kept = useMemo(() => Object.fromEntries(screenEdges.map((edge) => [edge, edges.includes(edge) ? insets[edge] : 0])) as unknown as EdgeInsets, [edges, insets]);
+  // İçerideki parça ekranın bıraktığı payı ikinci kez bırakmaz.
+  const left = useMemo(() => Object.fromEntries(screenEdges.map((edge) => [edge, edges.includes(edge) ? 0 : insets[edge]])) as unknown as EdgeInsets, [edges, insets]);
+
+  const hasFooter = footer !== undefined && footer !== null && footer !== false;
+  const bottom = padding + (hasFooter ? 0 : kept.bottom);
+  const room = useMemo(() => ({ side: padding, bottom }), [padding, bottom]);
+  const content = { flexGrow: 1, gap, paddingTop: padding, paddingHorizontal: padding, paddingBottom: bottom };
+  const inside = [styles.content, { maxWidth: width + padding * 2 }];
+
+  return (
+    <Surface ref={ref} testID={testID} tone={tone} paw={paw} padding="none" fill style={[styles.screen, style]}>
+      {/* Mutlak durur: Surface'in içi içeriğiyle uzar, burada boyu ekrandır ve uzun içerik kayar. */}
+      <View style={StyleSheet.absoluteFill}>
+        <View style={[styles.fill, { paddingTop: kept.top, paddingLeft: kept.left, paddingRight: kept.right }]}>
+          <SafeAreaInsetsContext value={left}>
+            {scroll ? (
+              <Scroller content={[inside, content]}>{children}</Scroller>
+            ) : (
+              <ScreenContext value={room}>
+                <View style={[inside, content, styles.fill]}>{children}</View>
+              </ScreenContext>
+            )}
+          </SafeAreaInsetsContext>
+        </View>
+        {hasFooter && <SafeAreaInsetsContext value={kept}>{footer}</SafeAreaInsetsContext>}
+      </View>
+    </Surface>
+  );
+}
+
+/** Kayarken yalnızca bu parça yenilenir. */
+function Scroller({ content, children }: { content: StyleProp<ViewStyle>; children: ReactNode }) {
+  const { scrolls, view } = useEdges(true);
+  return (
+    // Kayan ekran klavyeyle de kayar. Sığan ekranda boş bir durak olmaz.
+    <ScrollView style={styles.fill} contentContainerStyle={content} keyboardShouldPersistTaps="handled" tabIndex={scrolls ? 0 : undefined} {...view}>
+      {children}
+    </ScrollView>
+  );
+}
+
+const styles = StyleSheet.create({
+  screen: { flex: 1 },
+  fill: { flex: 1, minHeight: 0 },
+  content: { width: '100%', alignSelf: 'center' },
+});

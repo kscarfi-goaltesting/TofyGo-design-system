@@ -1,0 +1,111 @@
+import { useState } from 'react';
+import { page, userEvent } from 'vitest/browser';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { expectNoAxeProblems, render } from '../../test/render.tsx';
+import { Button } from '../Button/Button.tsx';
+import { Carousel } from './Carousel.tsx';
+
+const cities = ['Istanbul', 'London', 'Tokyo', 'Cairo', 'New York'];
+const items = cities.map((city) => ({ id: city, label: city, content: <Button>{`Open ${city}`}</Button> }));
+const trackOf = (container: Element) => container.querySelector<HTMLElement>('.tg-carousel__track')!;
+const currentDot = (container: Element) => [...container.querySelectorAll('.tg-carousel__dot')].findIndex((dot) => dot.hasAttribute('data-current'));
+
+describe('Carousel', () => {
+  afterEach(() => page.viewport(390, 800));
+
+  it('butonlar tek kart geçirir, sonda durur ve yeni kart söylenir', async () => {
+    const onChange = vi.fn();
+    const { getByRole, getByText, container } = await render(<Carousel label="Cities" items={items} defaultValue={3} onChange={onChange} />);
+    await expect.element(getByRole('region', { name: 'Cities' })).toHaveAttribute('aria-roledescription', 'carousel');
+    await expect.element(getByRole('button', { name: 'Open Cairo' })).toBeInViewport();
+    const next = getByRole('button', { name: 'Next' });
+    await userEvent.click(next);
+    expect(onChange).toHaveBeenCalledExactlyOnceWith(4);
+    expect(currentDot(container)).toBe(4);
+    await expect.element(getByText('New York, 5 of 5')).toBeInTheDocument();
+    await expect.element(next).toHaveAttribute('aria-disabled', 'true');
+    await expect.element(getByRole('button', { name: 'Open New York' })).toBeInViewport({ ratio: 1 });
+    await userEvent.click(next, { force: true });
+    expect(onChange).toHaveBeenCalledOnce();
+    await expectNoAxeProblems(container);
+  });
+
+  it('görünmeyen kart Tab ile odak almaz', async () => {
+    const { getByRole } = await render(<Carousel label="Cities" items={items} />);
+    (getByRole('button', { name: 'Open Istanbul' }).element() as HTMLElement).focus();
+    await userEvent.tab();
+    await userEvent.tab();
+    // Önceki butonu kapalıdır ama yerindedir; aradaki dört kart atlanır.
+    await expect.element(getByRole('button', { name: 'Next' })).toHaveFocus();
+  });
+
+  it('elle kaydırınca öndeki kart durunca bir kez bildirilir', async () => {
+    const onChange = vi.fn();
+    const { container } = await render(<Carousel label="Cities" items={items} onChange={onChange} />);
+    const track = trackOf(container);
+    const [first, second] = track.children as unknown as [HTMLElement, HTMLElement];
+    track.scrollTo({ left: 2 * (second.offsetLeft - first.offsetLeft), behavior: 'smooth' });
+    await expect.poll(() => onChange.mock.calls).toEqual([[2]]);
+    expect(currentDot(container)).toBe(2);
+  });
+
+  it('uygulama kabul etmezse kart yerine döner', async () => {
+    const { container } = await render(<Carousel label="Cities" items={items} value={0} />);
+    const track = trackOf(container);
+    track.scrollTo({ left: 300, behavior: 'instant' });
+    await expect.poll(() => track.scrollLeft, { timeout: 3000 }).toBe(0);
+  });
+
+  it('kap bir an daralıp genişleyince kart yerinde kalır', async () => {
+    const onChange = vi.fn();
+    const { container } = await render(<Carousel label="Cities" items={items} defaultValue={2} onChange={onChange} />);
+    const track = trackOf(container);
+    const [first, second] = track.children as unknown as [HTMLElement, HTMLElement];
+    const step = () => second.offsetLeft - first.offsetLeft;
+    await expect.poll(() => Math.round(track.scrollLeft)).toBe(2 * step());
+    await page.viewport(40, 800);
+    await page.viewport(390, 800);
+    await expect.poll(() => Math.round(track.scrollLeft)).toBe(2 * step());
+    // Yeni bir kaydırma sayılmaz: uygulamaya da söylenmez.
+    await new Promise((done) => setTimeout(done, 400));
+    expect(Math.round(track.scrollLeft)).toBe(2 * step());
+    expect(currentDot(container)).toBe(2);
+    expect(onChange).not.toHaveBeenCalled();
+  });
+
+  it('dışarıdan verilen kart öne gelir', async () => {
+    const App = () => {
+      const [at, setAt] = useState(0);
+      return (
+        <>
+          <button type="button" onClick={() => setAt(2)}>
+            Tokyo
+          </button>
+          <Carousel label="Cities" items={items} value={at} onChange={setAt} />
+        </>
+      );
+    };
+    const { getByRole, container } = await render(<App />);
+    await userEvent.click(getByRole('button', { name: 'Tokyo', exact: true }));
+    await expect.element(getByRole('button', { name: 'Open Tokyo' })).toBeInViewport({ ratio: 1 });
+    expect(currentDot(container)).toBe(2);
+  });
+
+  it('geniş kapta birkaç kart birden açıktır; hepsi sığarsa buton kalmaz', async () => {
+    await page.viewport(1100, 800);
+    const { getByRole, container, update } = await render(<Carousel label="Cities" items={items} />);
+    await expect.poll(() => container.querySelectorAll('.tg-carousel__slide:not([inert])').length).toBe(3);
+    expect(container.querySelectorAll('.tg-carousel__dot')).toHaveLength(3);
+    await update(<Carousel label="Cities" items={items.slice(0, 2)} />);
+    await expect.element(getByRole('button', { name: 'Next' })).not.toBeInTheDocument();
+    expect(container.querySelectorAll('[inert]')).toHaveLength(0);
+  });
+
+  it('çok kartta noktalar yerine sayı yazar', async () => {
+    const many = Array.from({ length: 12 }, (_, index) => ({ id: `${index}`, label: `Card ${index + 1}`, content: <p>{index + 1}</p> }));
+    const { getByText, container } = await render(<Carousel label="Cards" items={many} defaultValue={2} />);
+    await expect.element(getByText('3 / 12')).toBeVisible();
+    expect(container.querySelector('.tg-carousel__dot')).toBeNull();
+    await expectNoAxeProblems(container);
+  });
+});

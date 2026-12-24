@@ -1,0 +1,58 @@
+/*
+ * Geri butonu ve sağdaki iş başlığın ilk satırının ortasındadır; başlık iki satıra inince yerlerinden oynamazlar.
+ * Bunun için kap başlığın yazısını taşır: `1lh` başlığın bir satırıdır.
+ */
+.tg-page-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--tg-page-header-action-gap);
+  align-items: flex-start;
+  padding-block: max(0px, var(--_overhang));
+  color: var(--tg-text-default);
+  font: var(--tg-type-title-narrow);
+  --_overhang: calc((var(--tg-page-header-control) - 1lh) / 2);
+}
+
+.tg-page-header:where([data-size='lg']) {
+  font: var(--tg-type-display-narrow);
+}
+
+.tg-page-header__back,
+.tg-page-header__action {
+  display: flex;
+  flex: none;
+  align-items: center;
+  min-block-size: var(--tg-page-header-control);
+  margin-block: calc((1lh - var(--tg-page-header-control)) / 2);
+}
+
+.tg-page-header__back {
+  margin-inline: calc(-1 * var(--tg-page-header-pull)) calc(var(--tg-page-header-gap) - var(--tg-page-header-action-gap));
+}
+
+.tg-page-header__action:where([data-bare]) {
+  margin-inline-end: calc(-1 * var(--tg-page-header-pull));
+}
+
+.tg-page-header__text {
+  flex: 1 1 var(--tg-page-header-text-basis);
+  min-inline-size: 0;
+}
+
+.tg-page-header__description {
+  max-inline-size: var(--tg-measure);
+  margin: var(--tg-page-header-description-gap) 0 0;
+  color: var(--tg-page-header-text);
+  font: var(--tg-page-header-description);
+  text-wrap: pretty;
+}
+
+@container (min-width: tg(breakpoint.lg)) {
+  .tg-page-header {
+    font: var(--tg-type-title-wide);
+  }
+
+  .tg-page-header:where([data-size='lg']) {
+    font: var(--tg-type-display-wide);
+  }
+}
