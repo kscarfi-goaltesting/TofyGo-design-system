@@ -66,7 +66,7 @@ const preview: Preview = {
         order: [
           'Başlangıç',
           'Temeller',
-          ['İlkeler', 'Renk', 'Koyu mod', 'Yazı', 'Boşluk ve boyut', 'Hareket', 'Tofy', 'İkonlar', 'Çizimler', 'Ses', 'Dil', 'Erişilebilirlik', 'Tokenlar'],
+          ['İlkeler', 'Renk', 'Koyu mod', 'Yazı', 'Boşluk ve boyut', 'Hareket', 'Tofy', 'İkonlar', 'Çizimler', 'Ses', 'Dil', 'Erişilebilirlik', 'Performans', 'Tokenlar'],
           'Bileşenler',
           ['Yazı ve düzen', 'Eylem', 'Form', 'Gezinme', 'Açılır katman', 'Veri ve içerik', 'Soru', 'Ses ve konuşma', 'Oyun', 'Yolculuk', 'Tofy', 'Durum', 'Rapor'],
           'Ekranlar',

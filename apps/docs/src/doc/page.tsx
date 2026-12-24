@@ -1,3 +1,4 @@
+import sizes from '../../../../docs/boyutlar.json';
 import { repository } from '../../../../docs/yayin.json';
 import { Suspense, use } from 'react';
 import type { SurfaceTone } from '@tofygo/core';
@@ -105,6 +106,7 @@ function Component({ name, data, stories }: { name: string; data: ComponentData;
                 </a>
               </li>
             )}
+            {name in sizes.components && <li>Web’de {sizes.components[name as keyof typeof sizes.components].toLocaleString('tr')} KB (gzip)</li>}
           </ul>
         </Hero>
       }

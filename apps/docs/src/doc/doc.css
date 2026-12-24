@@ -1031,7 +1031,6 @@
 
 .doc .doc-device__screen {
   box-sizing: content-box;
-  margin-inline: auto;
   overflow: clip;
   border: 8px solid var(--tg-tone-night-surface); /* token-dışı: tablet çerçevesi */
   border-radius: 32px; /* token-dışı: tablet çerçevesi */
@@ -1045,7 +1044,11 @@
   transform-origin: 0 0;
 }
 
+/* Çerçevenin kenarı ölçülen genişliğin dışındadır: ızgara onu iki yana eşit taşırır. */
 .doc-device {
+  display: grid;
+  grid-template-columns: 100%;
+  justify-items: center;
   padding-inline: var(--tg-space-xs);
 }
 
