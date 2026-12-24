@@ -5,7 +5,7 @@ import { Suspense, useEffect, useRef, useState, type CSSProperties } from 'react
 import { CodeTabs } from './code.tsx';
 import { kebab, useScreenData } from './data.ts';
 import { DocLink, Hero, Page, Section } from './layout.tsx';
-import { useDocGlobals, type DocGlobals } from './scope.tsx';
+import { useDocGlobals, usePlatform, type DocGlobals } from './scope.tsx';
 import { nativeUrl, webUrl } from './stage.tsx';
 import { plainCode } from './tables.tsx';
 
@@ -82,7 +82,7 @@ function Loaded({ name }: { name: string }) {
 
 function ScreenStage({ views, audience, first }: { views: { id: string; label: string }[]; audience: DocGlobals['audience']; first: DeviceName }) {
   const globals = useDocGlobals();
-  const [platform, setPlatform] = useState('web');
+  const [platform, setPlatform] = usePlatform();
   const [theme, setTheme] = useState<string>('');
   const [device, setDevice] = useState<string>(() => (window.innerWidth < 600 ? 'phone' : first));
   const [round, setRound] = useState(0);

@@ -14,6 +14,7 @@ Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
 - **Menü sırası yok sayılıyordu.** Storybook 11 sırayı `preview` içindeki `storySort` yerine `main` içindeki `storySorts` ayarından okur. Sıra `apps/docs/.storybook/order.ts` dosyasında.
 - **Örneklerin altındaki panel `size`, `variant` gibi prop'ları tanımıyordu.** Tipler `core` paketinden geldiği için Storybook'un kendi okuyucusu göremiyordu. Bu yüzden adresteki `args` ve belgedeki telefon önizlemesi de bu değerleri almıyordu. Panel artık belgenin kullandığı prop verisinden doluyor (`arg-types.ts`).
+- **Belge sayfası kendi ayarını kaybediyordu.** Sayfadaki telefon önizlemesi de bir Storybook'tur ve ayar olayını üst pencereye yollar. Sayfa o olayı kendisininki sanıp temayı, kitleyi ve platformu telefonunkine çeviriyordu. Artık olayın içeriğine değil, sayfanın kendi deposuna bakılıyor. Araç çubuğundaki web/native seçimi de belge sayfalarında geçerli.
 
 ## Belge sayfaları
 

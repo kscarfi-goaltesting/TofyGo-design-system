@@ -370,6 +370,8 @@
   border: 10px solid var(--tg-tone-night-surface); /* token-dışı: telefon çerçevesi */
   border-radius: 40px; /* token-dışı: telefon çerçevesi */
   background-color: var(--tg-surface-canvas);
+  /* Önizleme `color-scheme` bilmez. İkisi farklıysa tarayıcı çerçevenin altına beyaz bir zemin koyar. */
+  color-scheme: light;
 }
 
 /* Prop paneli */
