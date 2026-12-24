@@ -507,6 +507,8 @@ function Frame({ title, description, actions, onClose, padding, list, startAt, g
   const space = padding ?? t.overlay.padding;
   // Kapatma butonunun boşluğu dokunma alanıdır: ikonu yazıyla aynı hizada dursun diye kutusu kenara taşar.
   const pull = (t.size.icon.sm - t.size.touch) / 2;
+  // İçerik, satırın altına taşan dokunma alanından en az bir dokunma aralığı uzakta başlar.
+  const under = Math.max(gap, t.offset.touch - pull);
   const head = title !== undefined && (
     <View collapsable={false} style={{ paddingHorizontal: space, paddingTop: drag ? gap : space }}>
       {drag && <View style={[styles.handle, { width: t.overlay.handleWidth, height: t.overlay.handleHeight, marginBottom: gap, borderRadius: t.radius.full, backgroundColor: t.overlay.handle }]} />}
@@ -537,7 +539,7 @@ function Frame({ title, description, actions, onClose, padding, list, startAt, g
           // Kayan içerik klavyeyle de kayar. Sığan içerikte boş bir durak olmaz.
           tabIndex={scrolls ? 0 : undefined}
           style={styles.body}
-          contentContainerStyle={list ? { padding: t.overlay.listPadding } : { gap, padding: space, paddingTop: title === undefined ? space : gap }}
+          contentContainerStyle={list ? { padding: t.overlay.listPadding } : { gap, padding: space, paddingTop: title === undefined ? space : under }}
           onLayout={({ nativeEvent }) => setRoom(nativeEvent.layout.height)}
           onContentSizeChange={(_width, height) => setLength(height)}
         >

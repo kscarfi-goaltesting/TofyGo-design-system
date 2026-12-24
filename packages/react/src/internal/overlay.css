@@ -92,7 +92,8 @@
 }
 
 .tg-overlay__body:where([data-titled]) {
-  padding-block-start: var(--tg-overlay-gap);
+  /* Kapatma butonunun dokunma alanı satırın altına taşar; içerik ondan en az bir dokunma aralığı uzakta başlar. */
+  padding-block-start: max(var(--tg-overlay-gap), calc((var(--tg-size-touch) - var(--tg-size-icon-sm)) / 2 + var(--tg-offset-touch)));
 }
 
 /* Satır listesi: yazı başlıkla aynı hizada başlar, çünkü satırın kendi iç boşluğu vardır. */
