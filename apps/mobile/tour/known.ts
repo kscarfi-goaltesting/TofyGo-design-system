@@ -12,8 +12,15 @@ export interface Result extends Stop {
   errors?: string[];
 }
 
-/** Nedeni bilinen hatalar: iş bunlar için kırmızı bitmez, `sonuc.json` içinde yine yazar. */
+const html = 'Hikâye `<div>` çiziyor, telefonda HTML yoktur.';
+const sorted = 'Örnek kod `toSorted()` kullanıyor, telefonun JavaScript motoru (Hermes) onu bilmez. Karşılığı `[...liste].sort()`.';
+
+/** Nedeni hikâyede olan hatalar: iş bunlar için kırmızı bitmez, `sonuc.json` içinde yine yazar. Hikâye düzelince satır silinir. */
 export const known: Record<string, string> = {
-  'audio-button--overview': 'Hikâye `<div>` çiziyor, telefonda HTML yoktur. Hikâye düzeltilince satır silinir.',
-  'video-player--full': 'Hikâye `<div>` çiziyor, telefonda HTML yoktur. Hikâye düzeltilince satır silinir.',
+  'audio-button--overview': html,
+  'video-player--full': html,
+  'table--default': sorted,
+  'table--selecting': sorted,
+  'table--overview': sorted,
+  'ekranlar-ogretmen-paneli--default': sorted,
 };

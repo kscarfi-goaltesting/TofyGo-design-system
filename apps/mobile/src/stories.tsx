@@ -2,12 +2,14 @@ import type { ComponentType } from 'react';
 import { composeStories } from 'storybook/internal/preview-api';
 
 /** Hikâyeler ortak klasörden gelir, kopyalanmaz. Yalnızca web'de olan bileşenin hikâyesi alınmaz. */
-export const files = require.context('../../docs/src/components', true, /(?<!\.web)\.stories\.tsx$/);
+export const files = require.context('../../docs/src', true, /(?<!\.web)\.stories\.tsx$/);
 
 export interface StoryParameters {
   audience?: 'child' | 'adult';
   /** Kenar boşluğu olmadan, ekranı kaplayarak çizilir. */
   bleed?: boolean;
+  /** Örnek ekranın adı. Güvenli payı da kaydırması da kendindedir. */
+  screen?: string;
 }
 export type Story = ComponentType & { id: string; parameters: StoryParameters };
 

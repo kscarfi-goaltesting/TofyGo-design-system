@@ -27,7 +27,7 @@ export interface Ready extends Stop {
 export type Order = { go: Stop } | { scroll: number } | { done: true };
 
 /**
- * Gezilecek duraklar: her `overview` açık ve koyu, öbürleri yalnızca açık.
+ * Gezilecek duraklar: her `overview` ve örnek ekran açık ve koyu, öbürleri yalnızca açık.
  * `part`: `2/3` listeyi üçe böler, ikincisini verir. `filter`: virgülle ayrılmış parçalardan birini içeren kimlikler (`dialog--,--default`).
  */
 export function planTour(ids: readonly string[], { part = '1/1', filter = '' }: { part?: string; filter?: string }): Stop[] {
@@ -35,6 +35,6 @@ export function planTour(ids: readonly string[], { part = '1/1', filter = '' }: 
   const wanted = filter.split(',').filter(Boolean);
   return ids
     .filter((id) => wanted.length === 0 || wanted.some((word) => id.includes(word)))
-    .flatMap((id): Stop[] => (id.endsWith('--overview') ? [{ id, theme: 'light' }, { id, theme: 'dark' }] : [{ id, theme: 'light' }]))
+    .flatMap((id): Stop[] => (/--overview$|^ekranlar-/.test(id) ? [{ id, theme: 'light' }, { id, theme: 'dark' }] : [{ id, theme: 'light' }]))
     .filter((_, at) => at % of === nth - 1);
 }

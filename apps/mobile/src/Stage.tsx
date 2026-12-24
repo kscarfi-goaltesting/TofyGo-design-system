@@ -7,7 +7,7 @@ import type { StoryParameters } from './stories.tsx';
 
 /** Önizlemenin kenar boşluğu, web'deki native önizlemesiyle aynı. */
 const margin = 24;
-/** Kendisi ekran olan bileşenler: güvenli payı da kaydırması da kendindedir, hikâye ekranın tamamıdır. */
+/** Kendisi ekran olan bileşenler: örnek ekranlar gibi onların da güvenli payı ve kaydırması kendindedir. */
 const screens = ['safe-area-screen', 'pull-to-refresh', 'keyboard-aware-form'];
 
 export interface StageProps extends Pick<ScrollViewProps, 'onLayout' | 'onContentSizeChange' | 'onScroll'> {
@@ -20,11 +20,11 @@ export interface StageProps extends Pick<ScrollViewProps, 'onLayout' | 'onConten
 }
 
 /** Hikâyenin ekranı: sağlayıcı, güvenli alan ve kaydırma. Storybook da tur da bunu kullanır. */
-export function Stage({ id, theme, parameters: { audience, bleed = false }, children, ref, ...scroll }: StageProps) {
+export function Stage({ id, theme, parameters: { audience, bleed = false, screen }, children, ref, ...scroll }: StageProps) {
   const { top, bottom } = useSafeAreaInsets();
   const device = useColorScheme();
   const dark = (theme === 'auto' ? device : theme) === 'dark';
-  const whole = screens.some((name) => id.startsWith(name));
+  const whole = screen !== undefined || screens.some((name) => id.startsWith(name));
   const page = whole ? { flex: 1 } : bleed ? { flexGrow: 1, paddingTop: top } : { padding: margin, paddingTop: top + margin, paddingBottom: bottom + margin };
   return (
     <TofyProvider theme={theme} audience={audience ?? audienceFor(id, 'child')} contrast="auto" motion="auto" locale="en">

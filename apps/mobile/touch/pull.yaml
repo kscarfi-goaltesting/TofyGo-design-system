@@ -13,8 +13,13 @@ name: PullToRefresh çekince ve butonla yeniler
 - extendedWaitUntil:
     visible: Up to date
     timeout: 10000
-- tapOn: Refresh
-- assertNotVisible: Up to date
+# Yenileme iki saniye sürer: ekranın durulması beklenirse bitmiş hâli görülür.
+- tapOn:
+    text: Refresh
+    waitToSettleTimeoutMs: 100
+- extendedWaitUntil:
+    notVisible: Up to date
+    timeout: 5000
 - extendedWaitUntil:
     visible: Up to date
     timeout: 10000

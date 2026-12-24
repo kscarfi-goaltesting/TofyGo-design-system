@@ -22,13 +22,13 @@ const results = parts.flatMap((part) => part.results).sort((a, b) => a.platform.
 const broken = parts.flatMap((part) => part.broken);
 const trees = Object.assign({}, ...parts.map((part) => part.trees)) as Part['trees'];
 
-/** Hikâyenin grubu başlığından okunur: `Bileşenler/Form/TextField` → `Form`. */
-const stories = resolve(import.meta.dirname, '../../docs/src/components');
+/** Hikâyenin grubu başlığından okunur: `Bileşenler/Form/TextField` → `Form`, `Ekranlar/Soru` → `Ekranlar`. */
+const stories = resolve(import.meta.dirname, '../../docs/src');
 const groups = new Map(
-  globSync('*/*.stories.tsx', { cwd: stories }).map((name) => {
+  globSync('**/*.stories.tsx', { cwd: stories }).map((name) => {
     // Örnek verinin de `id` alanı olur: başlıkla yan yana duran, hikâyeninkidir.
-    const [, id, group] = /\bid: '([^']+)',\s+title: '[^/']+\/([^/']+)\//.exec(readFileSync(join(stories, name), 'utf8')) ?? [];
-    return [id, group] as const;
+    const [, id, title] = /\bid: '([^']+)',\s+title: '((?:Bileşenler|Ekranlar)\/[^']+)'/.exec(readFileSync(join(stories, name), 'utf8')) ?? [];
+    return [id, title?.split('/').at(-2)] as const;
   }),
 );
 const groupOf = ({ id }: Result) => groups.get(id.split('--')[0]) ?? 'Diğer';
