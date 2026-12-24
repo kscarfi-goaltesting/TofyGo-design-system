@@ -11,7 +11,8 @@
     "prebuild": "expo prebuild --clean --no-install",
     "android": "expo run:android",
     "ios": "expo run:ios",
-    "typecheck": "tsc -p tsconfig.json"
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "node --experimental-test-module-mocks --test \"test/*.test.ts\""
   },
   "dependencies": {
     "@gorhom/bottom-sheet": "catalog:",

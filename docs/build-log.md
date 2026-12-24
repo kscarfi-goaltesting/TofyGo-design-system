@@ -12,6 +12,8 @@ Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
 **Şehirler bazen boş çekiliyordu.** Görsel karşılaştırma şehir penceresinde fark buldu; ilk açıklamam "makine yavaştı" oldu ve yanlıştı. Yerelde aynı fark aynı piksel sayısıyla çıktı. Fotoğraf aracı sayfayı bir an 1 × 1 piksele indiriyordu; pencere kendini çok dar sanıp şehirleri söküyor, sonra yeniden yüklüyordu. Kapalı bir sekmede de aynısı olurdu. Genişlik 0 gelince artık son karar durur, iki platformda da testi var. Boş görüntü bir referansa da girmişti, o yeniden çekildi. Kural: tek tük düşen denemeye "yavaşlık" demeden önce aynı hata yerelde aranır.
 
+**iPhone'da kelime ikinci kez çalmıyordu.** Gerçek sesle dokunma denemesi iPhone'da ilk kez koştu ve orada düştü; Android'de geçiyordu. Kitaptaki ses kodu "başa sar" ile "çal" komutlarını peş peşe veriyordu. iPhone'da birincisi arka planda sürerken ikincisi hemen çalışıyor, sonda duran ses için boşa gidebiliyordu. Kod artık önce yerine varır, sonra çalar. iPhone gibi davranan bir sahteyle altı testi var, eski kod üçünden düşüyor. Kural: iki platformda aynı sırayla çalışan komut varsayılmaz, sözü biten komutun ardından öbürü verilir.
+
 ## Bağımsız tasarım eleştirisi (24 Aralık, gece)
 
 Sistemi yapmayan bir ajan altı ekrana, 34 bileşene ve kitaba yalnızca görüntüden baktı: 10 üzerinden 7 verdi, 12 bulgu yazdı. Bir insan tasarımcı değildir. Bulgular düzeldi, iki öneri bilerek yapılmadı:
