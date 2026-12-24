@@ -27,7 +27,7 @@ export const Full: Story = {
           <Story />
         </Stack>
       ) : (
-        // token-dışı: telefon ekranı yerine geçen kap
+        // eslint-disable-next-line no-restricted-syntax -- token-dışı: yalnızca tarayıcıda, telefon ekranının yerine geçer
         <div style={{ display: 'flex', flexDirection: 'column', height: 560 }}>
           <Story />
         </div>

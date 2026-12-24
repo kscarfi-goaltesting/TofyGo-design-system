@@ -29,7 +29,7 @@ Surfaces:
 | `surface.sunken` | `#efe8fb` | `#241640` | A sunken area inside a card |
 | `surface.selected` | `#efe8fb` | `#4a3175` | Selected row or option |
 | `surface.overlay` | `#ffffff` | `#3a2462` | Dialog, Sheet, Popover, Toast |
-| `surface.paper` | `#fff4e0` | `#3a2462` | Passport page and speech bubble |
+| `surface.paper` | `#fff4e0` | `#4e353d` | Passport page and speech bubble |
 | `surface.inverse` | `#3a2462` | `#f7f5ff` | Inverse background: Tooltip |
 | `surface.media` | `#241640` | `#241640` | Behind a video |
 | `scrim` | `#241640a3` | `#241640cc` | The cover behind an overlay |
@@ -65,9 +65,9 @@ Fills:
 | `fill.accent.default` | `#ffd966` | `#ffd966` | Accent button, only on passport and night surfaces |
 | `fill.neutral.default` | `#efe8fb` | `#4a3175` | Badge, chip and icon button background |
 | `fill.correct.default` | `#57b269` | `#57b269` | Correct answer and confirmation |
-| `fill.correct.subtle` | `#c8f0d0` | `#3a2462` | Background of the correct option |
+| `fill.correct.subtle` | `#c8f0d0` | `#194829` | Background of the correct option |
 | `fill.not-yet.default` | `#ffd966` | `#ffd966` | Not yet; at most one area on a screen |
-| `fill.not-yet.subtle` | `#ffecb3` | `#3a2462` | Background of the not-yet option |
+| `fill.not-yet.subtle` | `#ffecb3` | `#4f390f` | Background of the not-yet option |
 | `fill.info.default` | `#8350da` | `#b596e9` | Information |
 | `fill.critical.default` | `#3a2462` | `#f7f5ff` | Delete; adult screens only, with a trash icon and a verb |
 | `fill.disabled` | `#efe8fb` | `#3a2462` | Disabled control |
@@ -104,10 +104,10 @@ Brand surfaces, used through `<Surface tone="â€¦">` and `<SafeAreaScreen tone="â
 | `morning` | `#f7f5ff` | `#241640` | Brand surface, very light |
 | `lilac` | `#e3ddfc` | `#2f1d52` | Loading screen |
 | `dusk` | `#b596e9` | `#4a3175` | Welcome screen |
-| `paper` | `#fff4e0` | `#3a2462` | Passport and empty screen |
-| `sun` | `#ffecb3` | `#3a2462` | Parent gate and offline screen |
-| `mint` | `#c8f0d0` | `#3a2462` | Green surface |
-| `coral` | `#ffd4cc` | `#3a2462` | Coral surface; decoration, never an error |
+| `paper` | `#fff4e0` | `#4e353d` | Passport and empty screen |
+| `sun` | `#ffecb3` | `#4f390f` | Parent gate and offline screen |
+| `mint` | `#c8f0d0` | `#194829` | Green surface |
+| `coral` | `#ffd4cc` | `#5f2840` | Coral surface; decoration, never an error |
 | `passport` | `#8350da` | `#7345c4` | Journey screen; parts inside it use dark mode |
 | `night` | `#3a2462` | `#3a2462` | First stamp and end of the day; parts inside it use dark mode |
 | `street-light` | `#ffd966` | `#ffd966` | The one highlighted area; parts inside it use light mode |

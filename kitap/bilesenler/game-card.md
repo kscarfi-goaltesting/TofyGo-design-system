@@ -333,9 +333,9 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `game-card.art.md` | 80 px |  |
 | `game-card.description.lg` | Atkinson Hyperlegible Next 400, 18/1.5 | `type.body` |
 | `game-card.description.md` | Atkinson Hyperlegible Next 400, 15/1.4 | `type.helper` |
-| `game-card.fill.1` | açık `#ffecb3`, koyu `#633da4` | `game.1` |
-| `game-card.fill.2` | açık `#c8f0d0`, koyu `#245530` | `game.2` |
-| `game-card.fill.3` | açık `#ffd4cc`, koyu `#4a3175` | `game.3` |
+| `game-card.fill.1` | açık `#ffecb3`, koyu `#4f390f` | `game.1` |
+| `game-card.fill.2` | açık `#c8f0d0`, koyu `#194829` | `game.2` |
+| `game-card.fill.3` | açık `#ffd4cc`, koyu `#5f2840` | `game.3` |
 | `game-card.fill.4` | açık `#e3ddfc`, koyu `#5b4386` | `game.4` |
 | `game-card.fill.waiting` | açık `#ffffff`, koyu `#2f1d52` | `surface.default` |
 | `game-card.gap` | 16 px | `space.sm` |

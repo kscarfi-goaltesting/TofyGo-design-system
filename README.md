@@ -98,6 +98,7 @@ pnpm verify
 | `packages/icons`, `packages/art`, `packages/motion` | İkonlar, çizimler ve fontlar, hareket ve sesler |
 | `packages/lint`, `packages/mcp-server` | Lint kuralları ve yapay zekâ araçları |
 | `apps/docs`, `apps/docs-native` | İki Storybook |
+| `apps/mobile` | Hikâyeleri Android emülatöründe ve iPhone simülatöründe çizen uygulama |
 | `kitap`, `apps/kitap` | GitBook düzeninde kitap ve onu siteye çeviren derleyici |
 | `docs` | [Görev](docs/BRIEF.md), [kararlar](docs/decisions/), [bileşen matrisi](docs/bilesen-matrisi.md), [ilerleme](docs/ilerleme.md), [hata günlüğü](docs/build-log.md) |
 

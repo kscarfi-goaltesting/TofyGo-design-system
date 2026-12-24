@@ -326,8 +326,8 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `word-face.border.correct` | açık `#2f6b3b`, koyu `#57b269` | `border.correct` |
 | `word-face.border.not-yet` | açık `#765e04`, koyu `#ffd966` | `border.not-yet` |
 | `word-face.border.selected` | açık `#8350da`, koyu `#b596e9` | `border.selected` |
-| `word-face.fill.correct` | açık `#c8f0d0`, koyu `#3a2462` | `fill.correct.subtle` |
-| `word-face.fill.not-yet` | açık `#ffecb3`, koyu `#3a2462` | `fill.not-yet.subtle` |
+| `word-face.fill.correct` | açık `#c8f0d0`, koyu `#194829` | `fill.correct.subtle` |
+| `word-face.fill.not-yet` | açık `#ffecb3`, koyu `#4f390f` | `fill.not-yet.subtle` |
 | `word-face.fill.selected` | açık `#efe8fb`, koyu `#4a3175` | `surface.selected` |
 
 </details>

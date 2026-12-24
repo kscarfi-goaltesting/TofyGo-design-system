@@ -48,13 +48,13 @@ Web’de adın başına `--tg-` gelir, nokta tire olur: `space.md` için `--tg-s
 | `fill.accent.pressed` | `#f5c94a` |  |
 | `fill.correct.default` | `#57b269` | Doğru cevap ve onay |
 | `fill.correct.strong` | açık `#2f6b3b`, koyu `#c8f0d0` |  |
-| `fill.correct.subtle` | açık `#c8f0d0`, koyu `#3a2462` | Doğru şıkkın zemini. Koyu modda renklenmez |
+| `fill.correct.subtle` | açık `#c8f0d0`, koyu `#194829` | Doğru şıkkın zemini. Koyu modda renklenmez |
 | `fill.critical.default` | açık `#3a2462`, koyu `#f7f5ff` | Silme. Yalnızca adult, çöp kutusu ikonu ve fiille |
 | `fill.critical.pressed` | açık `#241640`, koyu `#d7cbf7` |  |
 | `fill.critical.subtle` | açık `#efe8fb`, koyu `#4a3175` |  |
 | `fill.disabled` | açık `#efe8fb`, koyu `#3a2462` | Pasif kontrol |
 | `fill.info.default` | açık `#8350da`, koyu `#b596e9` |  |
-| `fill.info.subtle` | açık `#e3ddfc`, koyu `#3a2462` |  |
+| `fill.info.subtle` | açık `#e3ddfc`, koyu `#4a3175` |  |
 | `fill.inverse.default` | açık `#3a2462`, koyu `#f7f5ff` |  |
 | `fill.knob` | açık `#ffffff`, koyu `#f7f5ff` | Anahtar ve sürgü topuzu |
 | `fill.neutral.default` | açık `#efe8fb`, koyu `#4a3175` | Etiket, çip, ikon butonu zemini |
@@ -62,7 +62,7 @@ Web’de adın başına `--tg-` gelir, nokta tire olur: `space.md` için `--tg-s
 | `fill.neutral.strong` | açık `#5f5180`, koyu `#d7cbf7` |  |
 | `fill.not-yet.default` | `#ffd966` | Henüz değil. Ekranda en fazla bir alan |
 | `fill.not-yet.strong` | açık `#765e04`, koyu `#ffecb3` |  |
-| `fill.not-yet.subtle` | açık `#ffecb3`, koyu `#3a2462` | Henüz değil şıkkının zemini. Koyu modda renklenmez |
+| `fill.not-yet.subtle` | açık `#ffecb3`, koyu `#4f390f` | Henüz değil şıkkının zemini. Koyu modda renklenmez |
 | `fill.primary.default` | açık `#8350da`, koyu `#b596e9` | Ana buton. Ekranda bir tane |
 | `fill.primary.pressed` | açık `#7345c4`, koyu `#a98ae0` | Basılan ana buton: bir ton koyu |
 | `fill.primary.strong` | açık `#633da4`, koyu `#d7cbf7` |  |
@@ -85,7 +85,7 @@ Web’de adın başına `--tg-` gelir, nokta tire olur: `space.md` için `--tg-s
 | `surface.lifted` | açık `#ffffff`, koyu `#4a3175` | Oyuğun içinde kalkan parça: SegmentedControl'ün seçimi. Her modda oyuktan açık |
 | `surface.media` | `#241640` | Videonun arkası |
 | `surface.overlay` | açık `#ffffff`, koyu `#3a2462` | Açılır katman: Dialog, Sheet, Popover, Toast |
-| `surface.paper` | açık `#fff4e0`, koyu `#3a2462` | Pasaport sayfası ve konuşma balonu |
+| `surface.paper` | açık `#fff4e0`, koyu `#4e353d` | Pasaport sayfası ve konuşma balonu |
 | `surface.raised` | açık `#ffffff`, koyu `#3a2462` | Kartın üstünde duran parça: şık, giriş alanı, geri bildirim çubuğu |
 | `surface.selected` | açık `#efe8fb`, koyu `#4a3175` | Seçili satır ve şık zemini |
 | `surface.sunken` | açık `#efe8fb`, koyu `#241640` | Kartın içindeki çukur zemin, seçilebilir satır alanı |
@@ -124,26 +124,26 @@ Web’de adın başına `--tg-` gelir, nokta tire olur: `space.md` için `--tg-s
 
 | Token | Değer | Ne için |
 | --- | --- | --- |
-| `tone.coral.paw` | açık `#ffc2b7`, koyu `#4a3175` |  |
-| `tone.coral.surface` | açık `#ffd4cc`, koyu `#3a2462` |  |
+| `tone.coral.paw` | açık `#ffc2b7`, koyu `#6b2f49` |  |
+| `tone.coral.surface` | açık `#ffd4cc`, koyu `#5f2840` |  |
 | `tone.dusk.paw` | açık `#a98ae0`, koyu `#5b4386` |  |
 | `tone.dusk.surface` | açık `#b596e9`, koyu `#4a3175` | Karşılama ekranı |
 | `tone.lilac.paw` | açık `#d7cbf7`, koyu `#3a2462` |  |
 | `tone.lilac.surface` | açık `#e3ddfc`, koyu `#2f1d52` | Yükleniyor ekranı |
-| `tone.mint.paw` | açık `#b0e4bb`, koyu `#4a3175` |  |
-| `tone.mint.surface` | açık `#c8f0d0`, koyu `#3a2462` |  |
+| `tone.mint.paw` | açık `#b0e4bb`, koyu `#1d502e` |  |
+| `tone.mint.surface` | açık `#c8f0d0`, koyu `#194829` |  |
 | `tone.morning.paw` | açık `#efe8fb`, koyu `#2f1d52` | Yüzeyin dev izi: zeminin bir ton yanı |
 | `tone.morning.surface` | açık `#f7f5ff`, koyu `#241640` | Marka yüzeyi |
 | `tone.night.paw` | `#4a3175` |  |
 | `tone.night.surface` | `#3a2462` | İlk damga ve gün bitti ekranı. İçi koyu mod sayılır |
-| `tone.paper.paw` | açık `#ffe7bf`, koyu `#4a3175` |  |
-| `tone.paper.surface` | açık `#fff4e0`, koyu `#3a2462` | Pasaport ve boş ekran |
+| `tone.paper.paw` | açık `#ffe7bf`, koyu `#593d46` |  |
+| `tone.paper.surface` | açık `#fff4e0`, koyu `#4e353d` | Pasaport ve boş ekran |
 | `tone.passport.paw` | açık `#7345c4`, koyu `#633da4` |  |
 | `tone.passport.surface` | açık `#8350da`, koyu `#7345c4` | Yolculuk ekranı. İçi koyu mod sayılır |
 | `tone.street-light.paw` | `#f5c94a` |  |
 | `tone.street-light.surface` | `#ffd966` | Tek vurgu alanı. İçi açık mod sayılır |
-| `tone.sun.paw` | açık `#ffe292`, koyu `#4a3175` |  |
-| `tone.sun.surface` | açık `#ffecb3`, koyu `#3a2462` | Ebeveyn kapısı ve bağlantı yok ekranı |
+| `tone.sun.paw` | açık `#ffe292`, koyu `#594112` |  |
+| `tone.sun.surface` | açık `#ffecb3`, koyu `#4f390f` | Ebeveyn kapısı ve bağlantı yok ekranı |
 
 ## Yazı stili
 
@@ -412,9 +412,9 @@ Web’de adın başına `--tg-` gelir, nokta tire olur: `space.md` için `--tg-s
 
 | Token | Değer | Ne için |
 | --- | --- | --- |
-| `game.1` | açık `#ffecb3`, koyu `#633da4` | Oyun kartı, yalnızca süs |
-| `game.2` | açık `#c8f0d0`, koyu `#245530` | Oyun kartı, yalnızca süs |
-| `game.3` | açık `#ffd4cc`, koyu `#4a3175` | Oyun kartı, yalnızca süs |
+| `game.1` | açık `#ffecb3`, koyu `#4f390f` | Oyun kartı, yalnızca süs |
+| `game.2` | açık `#c8f0d0`, koyu `#194829` | Oyun kartı, yalnızca süs |
+| `game.3` | açık `#ffd4cc`, koyu `#5f2840` | Oyun kartı, yalnızca süs |
 | `game.4` | açık `#e3ddfc`, koyu `#5b4386` | Oyun kartı, yalnızca süs |
 
 ## ink

@@ -271,7 +271,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `speech-bubble.fill` | açık `#fff4e0`, koyu `#3a2462` | `surface.paper` |
+| `speech-bubble.fill` | açık `#fff4e0`, koyu `#4e353d` | `surface.paper` |
 | `speech-bubble.padding-inline.lg` | 24 px |  |
 | `speech-bubble.padding-inline.md` | 20 px |  |
 | `speech-bubble.padding.lg` | 20 px |  |

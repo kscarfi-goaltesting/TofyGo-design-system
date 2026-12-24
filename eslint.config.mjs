@@ -66,4 +66,10 @@ export default tseslint.config(
       'tofygo/one-primary-button': 'off',
     },
   },
+  // Hikâye, örnek ve ekran telefonda da çizilir; orada HTML etiketi yoktur.
+  {
+    files: ['apps/docs/src/components/**/*.{stories,example}.tsx', 'apps/docs/src/screens/**/*.tsx'],
+    ignores: ['**/*.web.*'],
+    rules: { 'no-restricted-syntax': ['error', { selector: 'JSXOpeningElement > JSXIdentifier.name[name=/^[a-z]/]', message: 'HTML etiketi telefonda çöker. `@tofygo/ui` içinden Stack, Grid ya da Card kullan.' }] },
+  },
 );

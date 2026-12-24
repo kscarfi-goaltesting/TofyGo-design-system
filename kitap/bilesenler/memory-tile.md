@@ -333,7 +333,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `memory-tile.radius.md` | 16 px | `radius.inner` |
 | `word-face.border.correct` | açık `#2f6b3b`, koyu `#57b269` | `border.correct` |
 | `word-face.border.default` | açık `#8066b4`, koyu `#9c86cc` | `border.control` |
-| `word-face.fill.correct` | açık `#c8f0d0`, koyu `#3a2462` | `fill.correct.subtle` |
+| `word-face.fill.correct` | açık `#c8f0d0`, koyu `#194829` | `fill.correct.subtle` |
 | `word-face.fill.default` | açık `#ffffff`, koyu `#2f1d52` | `surface.default` |
 
 </details>
