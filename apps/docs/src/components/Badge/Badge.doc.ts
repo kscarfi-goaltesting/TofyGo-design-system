@@ -29,6 +29,8 @@ export default {
     { topic: 'Vurgu', text: '`strong` dolu zemindir. `inverse` hep doludur ve resmin üstü içindir.' },
     { topic: 'Koyu mod', text: 'Durum zemini koyu kalır. Yeşil ve sarı, kenarda ve ikonda görünür.' },
     { topic: 'Aynı sarı', text: '`accent` ile `not-yet` aynı sarıdır. Soru ekranında sarı "henüz değil" demektir, orada `accent` kullanılmaz.' },
+    { topic: 'Boş hâl', text: 'Yoktur: söyleyecek bir durum yoksa etiket konmaz.' },
+    { topic: 'Hata hâli', text: 'Etiket hatayı kendisi anlatmaz. `not-yet` tonu ikon ve kelimeyle gelir, renk tek başına kalmaz.' },
   ],
   motion: { moments: [] },
   writing: {
