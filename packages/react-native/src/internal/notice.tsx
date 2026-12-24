@@ -8,6 +8,7 @@ import { IconButton } from '../IconButton/IconButton.tsx';
 import { TokensContext, useTokens } from '../TofyProvider/context.ts';
 import { restOfRow, useAtLeast } from './container.tsx';
 import { InkContext } from './ink.ts';
+import { BesideLine } from './line-box.tsx';
 import { fromTokens } from './styles.ts';
 
 export type NoticeTone = MessageTone | 'neutral';
@@ -41,7 +42,7 @@ export function Notice({ tone, icon = icons[tone], title, children, action, onCl
   const token = t.notice;
   const key = tone === 'not-yet' ? 'notYet' : tone;
   const ink = t.text.default;
-  // Başlığın ilk satırı ikonun ortasıyla hizalıdır. Yazı büyüyünce pay sıfıra iner.
+  // İkon başlığın ilk satırıyla ortalanır. Satırdan uzunsa taşan yarısının payı üsttedir; yazı büyüyünce pay sıfıra iner.
   const lead = Math.max(0, (token.iconSize - token.type.title.lineHeight * fontScale) / 2);
   const parts = Children.toArray(children);
   const grow = hug ? styles.hug : styles.grow;
@@ -51,15 +52,17 @@ export function Notice({ tone, icon = icons[tone], title, children, action, onCl
       <InkContext value={ink}>
         <View style={[styles.row, { gap: token.gap }, wide && styles.middle]}>
           <View style={[grow, { gap: token.gap }, wide && [styles.row, styles.middle]]}>
-            <View style={[styles.row, { gap: token.gap }, wide && grow]}>
+            <View style={[styles.row, { gap: token.gap, minHeight: token.iconSize, paddingTop: lead }, wide && grow]}>
               {icon && (
-                <View style={[styles.icon, { width: token.iconSize, height: token.iconSize, borderRadius: t.radius.full, backgroundColor: token.cushion[key] }]}>
-                  <InkContext value={token.icon[key]}>
-                    <Icon icon={icon} tone="inherit" />
-                  </InkContext>
-                </View>
+                <BesideLine type={token.type.title}>
+                  <View style={[styles.icon, { width: token.iconSize, height: token.iconSize, borderRadius: t.radius.full, backgroundColor: token.cushion[key] }]}>
+                    <InkContext value={token.icon[key]}>
+                      <Icon icon={icon} tone="inherit" />
+                    </InkContext>
+                  </View>
+                </BesideLine>
               )}
-              <View style={[grow, { gap: token.textGap, maxWidth: t.measure, paddingTop: lead }]}>
+              <View style={[grow, { gap: token.textGap, maxWidth: t.measure }]}>
                 <Text aria-label={tone === 'neutral' ? undefined : `${messages[tone]}: ${title}`} style={[token.type.title, { color: ink }]}>
                   {title}
                 </Text>

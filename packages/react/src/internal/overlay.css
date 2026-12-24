@@ -42,6 +42,7 @@
   color: var(--tg-text-default);
   overflow: clip;
   transition: transform var(--tg-motion-open);
+  --tg-inset: calc(2 * var(--_padding));
 }
 
 .tg-overlay__panel:where([data-dragging]) {

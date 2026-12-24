@@ -9,7 +9,7 @@ import { nearest } from './nearest.js';
 export const tokens = JSON.parse(readFileSync(createRequire(import.meta.url).resolve('@tofygo/tokens/meta.json'), 'utf8'));
 
 /** Bileşenlerin okuduğu, token olmayan değişkenler. Uygulama bunlara değer verebilir. */
-const settings = ['--tg-screen-height'];
+const settings = ['--tg-screen-height', '--tg-inset'];
 const variables = new Set([...tokens.flatMap((token) => (token.css ? [token.css] : [])), ...settings]);
 const ids = new Set(tokens.map((token) => token.id));
 
