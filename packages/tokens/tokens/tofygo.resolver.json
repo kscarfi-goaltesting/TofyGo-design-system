@@ -90,6 +90,9 @@
           "$ref": "./component/field.json"
         },
         {
+          "$ref": "./component/fieldset.json"
+        },
+        {
           "$ref": "./component/grid.json"
         },
         {
@@ -111,7 +114,19 @@
           "$ref": "./component/notice.json"
         },
         {
+          "$ref": "./component/number-input.json"
+        },
+        {
+          "$ref": "./component/number-pad.json"
+        },
+        {
           "$ref": "./component/overlay.json"
+        },
+        {
+          "$ref": "./component/password-field.json"
+        },
+        {
+          "$ref": "./component/pin-input.json"
         },
         {
           "$ref": "./component/popover.json"
@@ -139,6 +154,9 @@
         },
         {
           "$ref": "./component/surface.json"
+        },
+        {
+          "$ref": "./component/switch.json"
         },
         {
           "$ref": "./component/textarea.json"

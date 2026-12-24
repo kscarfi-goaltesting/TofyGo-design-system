@@ -27,6 +27,7 @@
 @import './Divider/Divider.css';
 @import './EmptyState/EmptyState.css';
 @import './FeedbackBar/FeedbackBar.css';
+@import './Fieldset/Fieldset.css';
 @import './Grid/Grid.css';
 @import './Heading/Heading.css';
 @import './Icon/Icon.css';
@@ -37,6 +38,10 @@
 @import './Link/Link.css';
 @import './ListItem/ListItem.css';
 @import './Logo/Logo.css';
+@import './NumberInput/NumberInput.css';
+@import './NumberPad/NumberPad.css';
+@import './PasswordField/PasswordField.css';
+@import './PinInput/PinInput.css';
 @import './Popover/Popover.css';
 @import './ProgressBar/ProgressBar.css';
 @import './ScrollArea/ScrollArea.css';
@@ -47,6 +52,7 @@
 @import './Spinner/Spinner.css';
 @import './Stack/Stack.css';
 @import './Surface/Surface.css';
+@import './Switch/Switch.css';
 @import './Text/Text.css';
 @import './Textarea/Textarea.css';
 @import './TofyStage/TofyStage.css';
