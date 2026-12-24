@@ -1,0 +1,43 @@
+import type { ComponentDoc } from '../../doc.ts';
+
+export default {
+  summary: 'Kişinin damga biçimindeki küçük işareti: baş harfi, şehir damgası ya da eşyası.',
+  when: ['Bir satırda ya da başlıkta kimin olduğunu göstermek için.', 'Çocuk profilini kendine göre süslesin istendiğinde: şehir, eşya ve mürekkep rengi seçer.'],
+  whenNot: [
+    { text: 'Birden çok kişi yan yana duracaksa', use: 'AvatarGroup' },
+    { text: 'Kazanılan bir damga gösterilecekse', use: 'Stamp' },
+    { text: 'Tofy gösterilecekse', use: 'TofyStage' },
+  ],
+  anatomy: {
+    story: 'Default',
+    parts: [
+      { name: 'Damga çerçevesi', selector: '.tg-avatar', text: 'Rengi `ink` verir. İçindeki ince halka 48 px ve üstünde çizilir.' },
+      { name: 'Baş harf', selector: '.tg-avatar__initial', text: 'Şehir ya da eşya seçilmediyse görünür.' },
+    ],
+  },
+  rules: [
+    { id: 'no-photo', do: 'Kişiyi eşyası ve rengi anlatıyor.', dont: 'Çocuğun fotoğrafı isteniyor.', why: 'Çocuğun yüzü kişisel veridir ve öğrenmesine katkısı yoktur. Fotoğraf yükleme yeri bu yüzden hiç yoktur.' },
+    { id: 'name-near', do: 'Ad işaretin yanında yazıyor.', dont: 'İki kişi yalnızca renkle ayrılıyor.', why: 'Rengi ayırt edemeyen biri iki işareti aynı görür. Adı aynı harfle başlayan iki çocuk da karışır.' },
+    { id: 'say-once', do: 'Ad yazıyorsa işaret susuyor: `decorative`.', dont: 'Ad iki kez okunuyor.', why: 'Ekran okuyucu "Deniz, image, Deniz" derse listenin her satırı iki kat uzar.' },
+  ],
+  behavior: [
+    { topic: 'Öncelik', text: 'Eşya verilirse eşya, yoksa şehir damgası, o da yoksa baş harf görünür.' },
+    { topic: 'Boş ad', text: 'Ad yazılana kadar pati izi durur ve ekran okuyucu bunu atlar.' },
+    { topic: 'Damga gelirken', text: 'Yerinde baş harf bekler, damga gelince yumuşakça belirir. Boyu değişmez.' },
+    { topic: 'Küçük boy', text: '32 px boyda şehir damgası seçilmez: ayrıntısı okunmaz. Harf ya da eşya kullanılır.' },
+  ],
+  motion: { moments: [] },
+  writing: {
+    rules: ['Çocuğun adını ebeveyn yazar, uygulama çocuktan istemez.', 'Yalnızca ilk ad kullanılır. Soyadı yazılmaz.'],
+    examples: [
+      { audience: 'child', good: 'Deniz', bad: 'Student 14' },
+      { audience: 'adult', good: 'Deniz', bad: 'Deniz Y. (last in class)' },
+    ],
+  },
+  accessibility: {
+    keyboard: [],
+    says: ['Deniz, image'],
+    notes: ['Beş mürekkebin üstündeki harf her temada en az 4,5:1 kontrasttadır.', 'Renk tek başına kişiyi anlatmaz, yanında ad bulunur.'],
+  },
+  related: ['AvatarGroup', 'ChildRow', 'Stamp', 'ListItem'],
+} satisfies ComponentDoc;
