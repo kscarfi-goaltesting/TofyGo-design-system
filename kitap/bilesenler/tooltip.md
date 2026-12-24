@@ -4,6 +4,7 @@ icon: layer-group
 tone: dusk
 keywords:
   - "Tooltip"
+  - "bilgi balonu açıklama balonu"
   - "Açılır katman"
   - "Çocuk"
   - "Yetişkin"

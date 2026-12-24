@@ -9,7 +9,7 @@ import { componentLine, componentPage, iconLine, motionLine, recipePage, screenP
 import { tofyMotionFiles } from '../packages/core/src/names/tofy.ts';
 import { sounds } from '../packages/motion/src/sounds.ts';
 import type { ComponentDoc, ScreenDoc } from '../apps/docs/src/doc.ts';
-import { catalog, familyWords, groupNames, roleWords, rootCode, tokenUse } from './lib/ai-catalog.ts';
+import { catalog, familyWords, groupNames, roleWords, rootCode, tokenUse, turkishWords } from './lib/ai-catalog.ts';
 import { readApi } from './lib/api.ts';
 import { components as rows, root } from './lib/components.ts';
 import { release, tarball, type PackageName } from './lib/site.ts';
@@ -39,10 +39,11 @@ async function readComponents(): Promise<ComponentInfo[]> {
       const { default: doc } = (await import(`${root}${base}.doc.ts`)) as { default: ComponentDoc };
       const { parts, types, vars } = must(api[name], `${name} prop'ları`);
       const [text, words] = must(catalog[name], `scripts/lib/ai-catalog.ts içinde ${name}`);
+      const turkish = must(turkishWords[name], `scripts/lib/ai-catalog.ts içinde ${name} için Türkçe arama sözleri`);
       return {
         name,
         text,
-        words,
+        words: `${words} ${turkish}`,
         group: must(groupNames[group], `"${group}" grubunun İngilizce adı`),
         platforms: [...(web ? (['web'] as const) : []), ...(native ? (['native'] as const) : [])],
         audience,

@@ -4,6 +4,7 @@ icon: circle-question
 tone: passport
 keywords:
   - "QuestionHeader"
+  - "soru başlığı soru cümlesi"
   - "Soru"
   - "Çocuk"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."

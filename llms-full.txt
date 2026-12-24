@@ -6859,7 +6859,7 @@ Related: LanguageSwitch, SegmentedControl, Switch, ParentGate
 | value (required) | `'light' \| 'dark' \| 'auto'` |  | Seçili tema. `auto` cihazı izler. |
 | onChange (required) | `(value: ThemeChoice) => void` |  | Tema seçilince adıyla çalışır. |
 | label | `string` |  | Verilmezse "Theme" yazar. |
-| size | `'sm' \| 'md' \| 'lg'` |  | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
+| size | `'sm' \| 'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
 | name | `string` |  | Form gönderilince değerin adı. Form sıfırlanınca alan ilk değerine döner. React only. |
 | form | `string` |  | Bağlı olduğu formun kimliği, form dışındaysa. React only. |
 | required | `boolean` |  | Tarayıcının zorunlu alan denetimi. React only. |

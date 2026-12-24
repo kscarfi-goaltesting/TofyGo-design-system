@@ -4,6 +4,7 @@ icon: paw
 tone: morning
 keywords:
   - "Celebration"
+  - "kutlama görev bitti tebrik"
   - "Tofy"
   - "Çocuk"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."

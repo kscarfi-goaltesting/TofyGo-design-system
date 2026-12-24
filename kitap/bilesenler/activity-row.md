@@ -4,6 +4,7 @@ icon: chart-simple
 tone: sun
 keywords:
   - "ActivityRow"
+  - "etkinlik satırı geçmiş"
   - "Rapor"
   - "Yetişkin"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."

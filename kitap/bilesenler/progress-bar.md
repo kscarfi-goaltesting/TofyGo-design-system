@@ -4,6 +4,7 @@ icon: table
 tone: sun
 keywords:
   - "ProgressBar"
+  - "ilerleme çubuğu yüzde"
   - "Veri ve içerik"
   - "Çocuk"
   - "Yetişkin"

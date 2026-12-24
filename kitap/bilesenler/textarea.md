@@ -4,6 +4,7 @@ icon: pen-to-square
 tone: lilac
 keywords:
   - "Textarea"
+  - "çok satırlı yazı alanı not mesaj"
   - "Form"
   - "Çocuk"
   - "Yetişkin"

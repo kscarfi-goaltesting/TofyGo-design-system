@@ -4,6 +4,7 @@ icon: compass
 tone: mint
 keywords:
   - "PageHeader"
+  - "sayfa başlığı üst çubuk geri"
   - "Gezinme"
   - "Çocuk"
   - "Yetişkin"

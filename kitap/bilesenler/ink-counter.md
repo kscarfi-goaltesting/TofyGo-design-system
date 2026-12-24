@@ -4,6 +4,7 @@ icon: passport
 tone: night
 keywords:
   - "InkCounter"
+  - "mürekkep sayacı puan"
   - "Yolculuk"
   - "Çocuk"
   - "Yetişkin"

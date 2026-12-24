@@ -4,6 +4,7 @@ icon: compass
 tone: mint
 keywords:
   - "Stepper"
+  - "adımlar adım göstergesi sihirbaz"
   - "Gezinme"
   - "Çocuk"
   - "Yetişkin"

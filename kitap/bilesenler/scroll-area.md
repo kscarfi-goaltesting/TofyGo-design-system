@@ -4,6 +4,7 @@ icon: align-left
 tone: paper
 keywords:
   - "ScrollArea"
+  - "kaydırma alanı"
   - "Yazı ve düzen"
   - "Çocuk"
   - "Yetişkin"

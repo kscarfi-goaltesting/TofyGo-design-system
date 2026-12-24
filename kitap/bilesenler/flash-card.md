@@ -4,6 +4,7 @@ icon: gamepad
 tone: mint
 keywords:
   - "FlashCard"
+  - "dönen kart ezber kartı"
   - "Oyun"
   - "Çocuk"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."

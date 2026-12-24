@@ -4,6 +4,7 @@ icon: align-left
 tone: paper
 keywords:
   - "SplitView"
+  - "bölünmüş görünüm iki sütun liste ayrıntı"
   - "Yazı ve düzen"
   - "Yetişkin"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."

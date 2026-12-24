@@ -4,6 +4,7 @@ icon: align-left
 tone: paper
 keywords:
   - "Indicator"
+  - "nokta bildirim noktası yeni işareti"
   - "Yazı ve düzen"
   - "Çocuk"
   - "Yetişkin"

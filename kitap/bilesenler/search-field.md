@@ -4,6 +4,7 @@ icon: pen-to-square
 tone: lilac
 keywords:
   - "SearchField"
+  - "arama kutusu arama alanı ara"
   - "Form"
   - "Çocuk"
   - "Yetişkin"

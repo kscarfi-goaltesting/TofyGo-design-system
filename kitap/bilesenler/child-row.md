@@ -4,6 +4,7 @@ icon: chart-simple
 tone: sun
 keywords:
   - "ChildRow"
+  - "çocuk satırı öğrenci satırı"
   - "Rapor"
   - "Yetişkin"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."

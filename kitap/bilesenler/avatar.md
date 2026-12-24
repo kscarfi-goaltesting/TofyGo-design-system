@@ -4,6 +4,7 @@ icon: align-left
 tone: paper
 keywords:
   - "Avatar"
+  - "profil resmi kullanıcı resmi"
   - "Yazı ve düzen"
   - "Çocuk"
   - "Yetişkin"

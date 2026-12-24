@@ -4,6 +4,7 @@ icon: pen-to-square
 tone: lilac
 keywords:
   - "DatePicker"
+  - "tarih seçici tarih alanı takvim"
   - "Form"
   - "Yetişkin"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."

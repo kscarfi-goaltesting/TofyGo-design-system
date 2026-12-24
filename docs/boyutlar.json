@@ -9,11 +9,11 @@
    "limit": 1
   },
   "question": {
-   "kb": 27.3,
+   "kb": 27.4,
    "limit": 55
   },
   "library": {
-   "kb": 189.2,
+   "kb": 189.3,
    "limit": 190
   },
   "player": {
@@ -35,7 +35,7 @@
  },
  "components": {
   "Accordion": 3.6,
-  "ActionBar": 0.9,
+  "ActionBar": 1,
   "ActivityRow": 4.3,
   "Alert": 5.9,
   "AnswerGroup": 7.2,
@@ -60,7 +60,7 @@
   "CityWindow": 10.5,
   "Collapsible": 3.3,
   "Combobox": 65,
-  "ContextMenu": 51.8,
+  "ContextMenu": 51.9,
   "DatePicker": 55.1,
   "DayDone": 11.6,
   "DescriptionList": 0.6,
@@ -68,7 +68,7 @@
   "Divider": 0.2,
   "DropdownMenu": 51.9,
   "EmptyState": 9.5,
-  "FeedbackBar": 13.5,
+  "FeedbackBar": 13.6,
   "Fieldset": 2.9,
   "FileUpload": 9.6,
   "FlashCard": 9.2,

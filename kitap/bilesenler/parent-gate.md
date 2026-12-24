@@ -4,6 +4,7 @@ icon: hourglass-half
 tone: paper
 keywords:
   - "ParentGate"
+  - "ebeveyn kapısı yetişkin onayı"
   - "Durum"
   - "Çocuk"
   - "Yetişkin"

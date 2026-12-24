@@ -4,6 +4,7 @@ icon: pen-to-square
 tone: lilac
 keywords:
   - "CheckboxGroup"
+  - "onay kutuları çoklu seçim"
   - "Form"
   - "Çocuk"
   - "Yetişkin"

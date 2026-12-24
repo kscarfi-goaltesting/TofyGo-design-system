@@ -4,6 +4,7 @@ icon: layer-group
 tone: dusk
 keywords:
   - "Toast"
+  - "kısa bildirim geçici mesaj"
   - "Açılır katman"
   - "Çocuk"
   - "Yetişkin"

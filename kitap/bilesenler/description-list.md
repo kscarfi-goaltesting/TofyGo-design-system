@@ -4,6 +4,7 @@ icon: table
 tone: sun
 keywords:
   - "DescriptionList"
+  - "bilgi listesi ad ve değer ayrıntılar"
   - "Veri ve içerik"
   - "Yetişkin"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."

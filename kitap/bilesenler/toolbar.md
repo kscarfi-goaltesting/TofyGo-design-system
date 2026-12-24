@@ -4,6 +4,7 @@ icon: hand-pointer
 tone: street-light
 keywords:
   - "Toolbar"
+  - "araç çubuğu"
   - "Eylem"
   - "Yetişkin"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."

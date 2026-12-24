@@ -4,6 +4,7 @@ icon: pen-to-square
 tone: lilac
 keywords:
   - "RangeSlider"
+  - "aralık kaydırıcı en az en çok"
   - "Form"
   - "Yetişkin"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."

@@ -4,6 +4,7 @@ icon: hourglass-half
 tone: paper
 keywords:
   - "DayDone"
+  - "gün bitti günlük iş"
   - "Durum"
   - "Çocuk"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."

@@ -4,6 +4,7 @@ icon: align-left
 tone: paper
 keywords:
   - "Divider"
+  - "ayırıcı çizgi"
   - "Yazı ve düzen"
   - "Çocuk"
   - "Yetişkin"

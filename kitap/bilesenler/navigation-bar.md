@@ -4,6 +4,7 @@ icon: compass
 tone: mint
 keywords:
   - "NavigationBar"
+  - "alt menü alt çubuk gezinme"
   - "Gezinme"
   - "Çocuk"
   - "Yetişkin"

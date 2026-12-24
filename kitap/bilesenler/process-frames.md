@@ -4,6 +4,7 @@ icon: circle-question
 tone: passport
 keywords:
   - "ProcessFrames"
+  - "sıralı kareler resimli adımlar"
   - "Soru"
   - "Çocuk"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."

@@ -4,6 +4,7 @@ icon: circle-question
 tone: passport
 keywords:
   - "LearningImage"
+  - "soru görseli soru resmi"
   - "Soru"
   - "Çocuk"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."

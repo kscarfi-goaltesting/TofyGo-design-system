@@ -4,6 +4,7 @@ icon: hourglass-half
 tone: paper
 keywords:
   - "LoadingPaws"
+  - "yükleniyor bekleme ekranı"
   - "Durum"
   - "Çocuk"
   - "Yetişkin"

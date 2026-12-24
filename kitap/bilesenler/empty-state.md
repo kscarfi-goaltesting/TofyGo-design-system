@@ -4,6 +4,7 @@ icon: table
 tone: sun
 keywords:
   - "EmptyState"
+  - "boş durum sonuç yok veri yok"
   - "Veri ve içerik"
   - "Çocuk"
   - "Yetişkin"

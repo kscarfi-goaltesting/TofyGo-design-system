@@ -4,6 +4,7 @@ icon: layer-group
 tone: dusk
 keywords:
   - "Dialog"
+  - "pencere açılır pencere onay silme uyarısı"
   - "Açılır katman"
   - "Çocuk"
   - "Yetişkin"

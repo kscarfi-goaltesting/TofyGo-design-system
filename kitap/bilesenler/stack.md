@@ -4,6 +4,7 @@ icon: align-left
 tone: paper
 keywords:
   - "Stack"
+  - "dizi sütun satır aralık boşluk yerleşim"
   - "Yazı ve düzen"
   - "Çocuk"
   - "Yetişkin"

@@ -4,6 +4,7 @@ icon: paw
 tone: morning
 keywords:
   - "SpeechBubble"
+  - "konuşma balonu"
   - "Tofy"
   - "Çocuk"
   - "Yetişkin"

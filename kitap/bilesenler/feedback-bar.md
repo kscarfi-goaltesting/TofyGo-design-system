@@ -4,6 +4,7 @@ icon: circle-question
 tone: passport
 keywords:
   - "FeedbackBar"
+  - "geri bildirim doğru cevap henüz değil"
   - "Soru"
   - "Çocuk"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."

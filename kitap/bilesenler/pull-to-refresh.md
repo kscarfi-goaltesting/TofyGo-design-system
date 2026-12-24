@@ -4,6 +4,7 @@ icon: hand-pointer
 tone: street-light
 keywords:
   - "PullToRefresh"
+  - "aşağı çek yenile yenileme"
   - "Eylem"
   - "Yetişkin"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."

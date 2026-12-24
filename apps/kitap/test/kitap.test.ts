@@ -45,6 +45,12 @@ test('açılıp kapanmayan blok yok', () => {
 });
 
 const rendered = new Map<string, Rendered>();
+test('kartın içi HTML’dir: Markdown işareti yazı olarak kalmaz', () => {
+  const problems: string[] = [];
+  for (const { path, source } of pages) for (const [, cell] of source.matchAll(/<td>([^<]*)/g)) if (/`|\*\*|\]\(/.test(cell!)) problems.push(`${path}: ${cell}`);
+  collect(problems);
+});
+
 test('bütün sayfalar çizilir; iç bağlantı ve çapa kırık değil', () => {
   for (const page of pages) rendered.set(page.path, render(page, byPath, '/'));
   const bySlug = new Map(pages.map((page) => [`/${page.slug}`, page.path]));

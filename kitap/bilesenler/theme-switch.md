@@ -4,6 +4,7 @@ icon: pen-to-square
 tone: lilac
 keywords:
   - "ThemeSwitch"
+  - "tema seçimi koyu mod karanlık mod"
   - "Form"
   - "Yetişkin"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -155,7 +156,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | Boy | Yükseklik | Köşe | Yan boşluk | Yazı | Varsayılan |
 | --- | --- | --- | --- | --- | --- |
 | **sm** | 40 px | 14 px | 16 px | 16 px kalın |  |
-| **md** | 48 px | 16 px | 16 px | 18 px kalın |  |
+| **md** | 48 px | 16 px | 16 px | 18 px kalın | Yetişkin |
 | **lg** | 56 px | 20 px | 20 px | 20 px kalın |  |
 
 ## Davranış
@@ -286,7 +287,7 @@ export default function Example() {
 | `value` (zorunlu) | `'light' \| 'dark' \| 'auto'` |  | Seçili tema. `auto` cihazı izler. |
 | `onChange` (zorunlu) | `(value: ThemeChoice) => void` |  | Tema seçilince adıyla çalışır. |
 | `label` | `string` |  | Verilmezse "Theme" yazar. |
-| `size` | `'sm' \| 'md' \| 'lg'` |  | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
 | `name` | `string` |  | Form gönderilince değerin adı. Form sıfırlanınca alan ilk değerine döner. Yalnızca React. |
 | `form` | `string` |  | Bağlı olduğu formun kimliği, form dışındaysa. Yalnızca React. |
 | `required` | `boolean` |  | Tarayıcının zorunlu alan denetimi. Yalnızca React. |

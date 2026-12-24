@@ -4,6 +4,7 @@ icon: align-left
 tone: paper
 keywords:
   - "AspectRatio"
+  - "en boy oranı"
   - "Yazı ve düzen"
   - "Çocuk"
   - "Yetişkin"

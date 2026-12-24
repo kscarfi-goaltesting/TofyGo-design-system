@@ -4,6 +4,7 @@ icon: chart-simple
 tone: sun
 keywords:
   - "ReportBars"
+  - "çubuk grafik karşılaştırma"
   - "Rapor"
   - "Yetişkin"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."

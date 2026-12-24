@@ -4,6 +4,7 @@ icon: align-left
 tone: paper
 keywords:
   - "Logo"
+  - "logo marka"
   - "Yazı ve düzen"
   - "Çocuk"
   - "Yetişkin"

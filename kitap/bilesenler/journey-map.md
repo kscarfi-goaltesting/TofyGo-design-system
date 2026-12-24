@@ -4,6 +4,7 @@ icon: passport
 tone: night
 keywords:
   - "JourneyMap"
+  - "yolculuk haritası"
   - "Yolculuk"
   - "Çocuk"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."

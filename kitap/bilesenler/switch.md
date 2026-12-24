@@ -4,6 +4,7 @@ icon: pen-to-square
 tone: lilac
 keywords:
   - "Switch"
+  - "anahtar aç kapat"
   - "Form"
   - "Çocuk"
   - "Yetişkin"

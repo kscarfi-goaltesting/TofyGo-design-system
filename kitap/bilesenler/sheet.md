@@ -4,6 +4,7 @@ icon: layer-group
 tone: dusk
 keywords:
   - "Sheet"
+  - "alttan panel alt panel çekmece"
   - "Açılır katman"
   - "Çocuk"
   - "Yetişkin"

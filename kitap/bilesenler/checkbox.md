@@ -4,6 +4,7 @@ icon: pen-to-square
 tone: lilac
 keywords:
   - "Checkbox"
+  - "onay kutusu işaret kutusu"
   - "Form"
   - "Çocuk"
   - "Yetişkin"

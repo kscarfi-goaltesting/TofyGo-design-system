@@ -4,6 +4,7 @@ icon: pen-to-square
 tone: lilac
 keywords:
   - "TextField"
+  - "yazı alanı metin kutusu giriş alanı"
   - "Form"
   - "Çocuk"
   - "Yetişkin"

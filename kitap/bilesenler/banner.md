@@ -4,6 +4,7 @@ icon: layer-group
 tone: dusk
 keywords:
   - "Banner"
+  - "duyuru şeridi bildirim"
   - "Açılır katman"
   - "Çocuk"
   - "Yetişkin"

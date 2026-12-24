@@ -20,7 +20,15 @@ const thin = (text: string) => text.replace(/(.)\1/g, '$1');
 const starters = ['baslangic/kurulum/', 'baslangic/ilk-ekran/', 'temeller/ilkeler/', 'temeller/renk/', 'bilesenler/', 'metin/yasak-sozler/'];
 
 export function search(rows: Row[], query: string, limit = 12): Hit[] {
-  const words = flat(query).split(/[^a-z0-9#-]+/).filter(Boolean);
+  const asked = flat(query);
+  const small = (text: string) => text.toLocaleLowerCase('tr').replaceAll('ı', 'i');
+  const typed = small(query);
+  const words = [...asked.matchAll(/[a-z0-9#-]+/g)].map((match) => match[0]);
+  /** Türkçe harfle yazılan söz başlıkta da öyle durmalı: `şık` arayan `Sık sorulanlar`ı istemez. */
+  const exact = (word: string, found: string) => {
+    const raw = typed.slice(asked.indexOf(word), asked.indexOf(word) + word.length);
+    return raw === word || small(found) === raw;
+  };
   if (words.length === 0) return starters.flatMap((slug) => rows.filter((row) => row[1] === slug)).map(([title, slug, line, , tone]) => ({ title: [title], slug, line, tone }));
   const found: (Hit & { score: number })[] = [];
   for (const [title, slug, description, group, tone, sections, keywords] of rows) {
@@ -30,8 +38,9 @@ export function search(rows: Row[], query: string, limit = 12): Hit[] {
     let score = 0;
     let missed = false;
     for (const word of words) {
-      const at = name.indexOf(word);
-      if (name === word || joined === word) score += 100;
+      const place = name.indexOf(word);
+      const at = place >= 0 && exact(word, title.slice(place, place + word.length)) ? place : -1;
+      if (at === 0 && name === word || at !== -1 && joined === word) score += 100;
       else if (at === 0) score += 60;
       else if (at > 0) score += /[^a-z0-9]/.test(name[at - 1]!) || /[A-Z]/.test(title[at]!) ? 45 : 25;
       else if (joined.includes(word)) score += 30;

@@ -4,6 +4,7 @@ icon: gamepad
 tone: mint
 keywords:
   - "MatchPair"
+  - "eşleştirme eşleştir"
   - "Oyun"
   - "Çocuk"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."

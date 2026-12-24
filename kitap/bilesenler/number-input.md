@@ -4,6 +4,7 @@ icon: pen-to-square
 tone: lilac
 keywords:
   - "NumberInput"
+  - "sayı alanı adet artır azalt"
   - "Form"
   - "Yetişkin"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."

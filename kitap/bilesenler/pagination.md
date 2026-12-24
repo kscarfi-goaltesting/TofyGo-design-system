@@ -4,6 +4,7 @@ icon: compass
 tone: mint
 keywords:
   - "Pagination"
+  - "sayfalama sayfa numarası"
   - "Gezinme"
   - "Yetişkin"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."

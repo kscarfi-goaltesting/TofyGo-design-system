@@ -4,6 +4,7 @@ icon: align-left
 tone: paper
 keywords:
   - "Text"
+  - "yazı metin paragraf gövde"
   - "Yazı ve düzen"
   - "Çocuk"
   - "Yetişkin"

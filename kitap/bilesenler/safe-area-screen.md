@@ -4,6 +4,7 @@ icon: align-left
 tone: paper
 keywords:
   - "SafeAreaScreen"
+  - "ekran güvenli alan çentik ekran iskeleti"
   - "Yazı ve düzen"
   - "Çocuk"
   - "Yetişkin"

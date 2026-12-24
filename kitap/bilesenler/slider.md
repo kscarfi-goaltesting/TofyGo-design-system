@@ -4,6 +4,7 @@ icon: pen-to-square
 tone: lilac
 keywords:
   - "Slider"
+  - "kaydırıcı sürgü"
   - "Form"
   - "Çocuk"
   - "Yetişkin"

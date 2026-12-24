@@ -4,6 +4,7 @@ icon: align-left
 tone: paper
 keywords:
   - "VisuallyHidden"
+  - "gizli yazı ekran okuyucu"
   - "Yazı ve düzen"
   - "Çocuk"
   - "Yetişkin"

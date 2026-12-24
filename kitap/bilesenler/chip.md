@@ -4,6 +4,7 @@ icon: hand-pointer
 tone: street-light
 keywords:
   - "Chip"
+  - "süzgeç filtre seçilebilir etiket"
   - "Eylem"
   - "Çocuk"
   - "Yetişkin"

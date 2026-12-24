@@ -4,6 +4,7 @@ icon: compass
 tone: mint
 keywords:
   - "SkipLink"
+  - "içeriğe geç atlama bağlantısı"
   - "Gezinme"
   - "Çocuk"
   - "Yetişkin"

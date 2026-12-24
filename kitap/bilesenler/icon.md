@@ -4,6 +4,7 @@ icon: align-left
 tone: paper
 keywords:
   - "Icon"
+  - "ikon simge sembol"
   - "Yazı ve düzen"
   - "Çocuk"
   - "Yetişkin"

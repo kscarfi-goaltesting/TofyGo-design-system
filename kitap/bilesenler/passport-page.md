@@ -4,6 +4,7 @@ icon: passport
 tone: night
 keywords:
   - "PassportPage"
+  - "pasaport sayfası damgalar"
   - "Yolculuk"
   - "Çocuk"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."

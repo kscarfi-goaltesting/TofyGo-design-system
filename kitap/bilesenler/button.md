@@ -4,6 +4,7 @@ icon: hand-pointer
 tone: street-light
 keywords:
   - "Button"
+  - "düğme buton ana buton gönder kaydet"
   - "Eylem"
   - "Çocuk"
   - "Yetişkin"

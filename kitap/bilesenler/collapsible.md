@@ -4,6 +4,7 @@ icon: table
 tone: sun
 keywords:
   - "Collapsible"
+  - "açılıp kapanan bölüm daha fazla göster"
   - "Veri ve içerik"
   - "Çocuk"
   - "Yetişkin"

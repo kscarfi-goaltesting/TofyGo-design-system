@@ -4,6 +4,7 @@ icon: hand-pointer
 tone: street-light
 keywords:
   - "Link"
+  - "bağlantı"
   - "Eylem"
   - "Çocuk"
   - "Yetişkin"

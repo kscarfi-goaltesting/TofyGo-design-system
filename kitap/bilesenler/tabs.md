@@ -4,6 +4,7 @@ icon: compass
 tone: mint
 keywords:
   - "Tabs"
+  - "sekme sekmeler"
   - "Gezinme"
   - "Çocuk"
   - "Yetişkin"

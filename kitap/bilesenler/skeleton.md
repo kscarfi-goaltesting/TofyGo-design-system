@@ -4,6 +4,7 @@ icon: table
 tone: sun
 keywords:
   - "Skeleton"
+  - "iskelet yükleniyor yer tutucu"
   - "Veri ve içerik"
   - "Çocuk"
   - "Yetişkin"

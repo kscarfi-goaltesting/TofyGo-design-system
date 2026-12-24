@@ -4,6 +4,7 @@ icon: layer-group
 tone: dusk
 keywords:
   - "DropdownMenu"
+  - "açılır menü üç nokta"
   - "Açılır katman"
   - "Yetişkin"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."

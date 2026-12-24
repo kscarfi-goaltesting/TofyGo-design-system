@@ -4,6 +4,7 @@ icon: pen-to-square
 tone: lilac
 keywords:
   - "FileUpload"
+  - "dosya yükleme dosya yükle belge ekle"
   - "Form"
   - "Yetişkin"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."

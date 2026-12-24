@@ -4,6 +4,7 @@ icon: align-left
 tone: paper
 keywords:
   - "AvatarGroup"
+  - "profil resimleri sınıf"
   - "Yazı ve düzen"
   - "Yetişkin"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."

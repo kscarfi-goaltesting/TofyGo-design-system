@@ -4,6 +4,7 @@ icon: passport
 tone: night
 keywords:
   - "VisitedDays"
+  - "gelinen günler haftanın günleri"
   - "Yolculuk"
   - "Çocuk"
   - "Yetişkin"

@@ -4,6 +4,7 @@ icon: gamepad
 tone: mint
 keywords:
   - "MemoryTile"
+  - "hafıza oyunu eş kart"
   - "Oyun"
   - "Çocuk"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."

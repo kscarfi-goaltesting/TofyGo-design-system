@@ -4,6 +4,7 @@ icon: volume-high
 tone: coral
 keywords:
   - "Waveform"
+  - "ses dalgası"
   - "Ses ve konuşma"
   - "Çocuk"
   - "Yetişkin"

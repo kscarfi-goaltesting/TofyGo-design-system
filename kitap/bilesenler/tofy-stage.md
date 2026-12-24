@@ -4,6 +4,7 @@ icon: paw
 tone: morning
 keywords:
   - "TofyStage"
+  - "ayı karakter sahne"
   - "Tofy"
   - "Çocuk"
   - "Yetişkin"

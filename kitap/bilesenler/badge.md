@@ -4,6 +4,7 @@ icon: align-left
 tone: paper
 keywords:
   - "Badge"
+  - "rozet etiket durum"
   - "Yazı ve düzen"
   - "Çocuk"
   - "Yetişkin"

@@ -4,6 +4,7 @@ icon: align-left
 tone: paper
 keywords:
   - "Heading"
+  - "başlık manşet"
   - "Yazı ve düzen"
   - "Çocuk"
   - "Yetişkin"

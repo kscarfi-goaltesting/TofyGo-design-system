@@ -21,6 +21,15 @@ test('bileşen adıyla, parçasıyla ve aralıklı yazımla bulunur', () => {
   assert.equal(first('answer group'), 'bilesenler/answer-group/');
 });
 
+test('Türkçe adıyla bulunur', () => {
+  const wanted: Record<string, string> = {
+    sekme: 'tabs', düğme: 'button', şık: 'answer-option', takvim: 'calendar', 'onay kutusu': 'checkbox', tablo: 'table', sayfalama: 'pagination', 'açılır menü': 'dropdown-menu',
+    'tarih seç': 'date-picker', 'dosya yükle': 'file-upload', 'ilerleme çubuğu': 'progress-bar', şifre: 'password-field', 'alt menü': 'navigation-bar', yükleniyor: 'spinner', pencere: 'dialog',
+  };
+  const lost = Object.entries(wanted).filter(([query, id]) => !search(rows, query).slice(0, 4).some(({ slug }) => slug === `bilesenler/${id}/`));
+  assert.deepEqual(lost, []);
+});
+
 test('elle yazılan sayfada bölüme götürür', () => assert.ok(search(rows, 'kurallar çatışırsa').some(({ slug }) => slug === 'temeller/ilkeler/#kurallar-catisirsa')));
 test('boş aramada başlanacak yerleri, olmayan sözde boş liste verir', () => {
   assert.equal(search(rows, '').length, 6);

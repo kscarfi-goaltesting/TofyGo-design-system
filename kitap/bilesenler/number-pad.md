@@ -4,6 +4,7 @@ icon: pen-to-square
 tone: lilac
 keywords:
   - "NumberPad"
+  - "sayı tuşları tuş takımı rakam"
   - "Form"
   - "Çocuk"
   - "Yetişkin"

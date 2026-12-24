@@ -4,6 +4,7 @@ icon: gamepad
 tone: mint
 keywords:
   - "SpellRow"
+  - "heceleme kelimeyi harf harf yazma"
   - "Oyun"
   - "Çocuk"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."

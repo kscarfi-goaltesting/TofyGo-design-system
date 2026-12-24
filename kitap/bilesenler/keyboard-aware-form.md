@@ -4,6 +4,7 @@ icon: pen-to-square
 tone: lilac
 keywords:
   - "KeyboardAwareForm"
+  - "klavye açılınca form"
   - "Form"
   - "Çocuk"
   - "Yetişkin"

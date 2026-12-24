@@ -11,7 +11,7 @@ import { byScale, defaultText, sizeTable, sizeText } from '../../docs/src/doc/si
 import { enMessages } from '../../../packages/core/src/messages/en.ts';
 import { trMessages } from '../../../packages/core/src/messages/tr.ts';
 /* eslint-enable tofygo/no-deep-import */
-import { rootCode } from '../../../scripts/lib/ai-catalog.ts';
+import { rootCode, turkishWords } from '../../../scripts/lib/ai-catalog.ts';
 import { readApi, type ComponentApi, type PropApi, type TypeApi } from '../../../scripts/lib/api.ts';
 import { components, kebab, root, type Component } from '../../../scripts/lib/components.ts';
 import { site } from '../../../scripts/lib/site.ts';
@@ -170,7 +170,7 @@ function componentPage(component: Component, doc: ComponentDoc, api: ComponentAp
   const read = api.vars.map((css) => tokens.find((token) => token.css === css)).filter((token): token is TokenRow => token?.layer === 'semantic');
   const stories = storiesIn(storyFile(name));
   return page(
-    front({ description: doc.summary, icon: groups.find((group) => group.name === component.group)!.icon, tone: toneOf(component), keywords: [name, component.group, ...audience.map((kind) => audiences[kind])] }) + `\n# ${name}`,
+    front({ description: doc.summary, icon: groups.find((group) => group.name === component.group)!.icon, tone: toneOf(component), keywords: [name, turkishWords[name]!, component.group, ...audience.map((kind) => audiences[kind])] }) + `\n# ${name}`,
     table(['Grup', 'Platform', 'Kitle'], [[`[${component.group}](${relative(path, groupPath(component.group))})`, platformText(component), audience.map((kind) => audiences[kind]).join(' ve ')]]),
 
     '## Canlı örnek',
@@ -237,11 +237,11 @@ function componentPage(component: Component, doc: ComponentDoc, api: ComponentAp
 }
 /** React Native'de çalıcısını ya da mikrofonunu uygulamadan bekleyen bileşenler. */
 const playersOf: Record<string, string> = {
-  AudioButton: 'React Native’de çalıcıyı uygulama verir: `createAudio`.',
-  AudioPlayer: 'React Native’de çalıcıyı uygulama verir: `createAudio`.',
-  WordCard: 'React Native’de çalıcıyı uygulama verir: `createAudio`.',
-  VideoPlayer: 'React Native’de oynatıcıyı uygulama verir: `createVideo`.',
-  SpeakButton: 'React Native’de mikrofonu uygulama verir: `createSpeech`.',
+  AudioButton: 'React Native’de çalıcıyı uygulama verir. Hazır kodu burada.',
+  AudioPlayer: 'React Native’de çalıcıyı uygulama verir. Hazır kodu burada.',
+  WordCard: 'React Native’de çalıcıyı uygulama verir. Hazır kodu burada.',
+  VideoPlayer: 'React Native’de oynatıcıyı uygulama verir. Hazır kodu burada.',
+  SpeakButton: 'React Native’de mikrofonu uygulama verir. Hazır kodu burada.',
 };
 const summaries = new Map<string, string>();
 

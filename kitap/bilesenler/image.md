@@ -4,6 +4,7 @@ icon: align-left
 tone: paper
 keywords:
   - "Image"
+  - "görsel resim fotoğraf"
   - "Yazı ve düzen"
   - "Çocuk"
   - "Yetişkin"

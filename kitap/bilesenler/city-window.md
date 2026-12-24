@@ -4,6 +4,7 @@ icon: passport
 tone: night
 keywords:
   - "CityWindow"
+  - "şehir penceresi parmaktan görünen şehir"
   - "Yolculuk"
   - "Çocuk"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."

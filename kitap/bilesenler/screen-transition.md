@@ -4,6 +4,7 @@ icon: paw
 tone: morning
 keywords:
   - "ScreenTransition"
+  - "ekran geçişi sayfa geçişi"
   - "Tofy"
   - "Çocuk"
   - "Yetişkin"

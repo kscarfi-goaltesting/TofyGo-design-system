@@ -4,6 +4,7 @@ icon: table
 tone: sun
 keywords:
   - "ListItem"
+  - "liste satırı liste öğesi"
   - "Veri ve içerik"
   - "Çocuk"
   - "Yetişkin"

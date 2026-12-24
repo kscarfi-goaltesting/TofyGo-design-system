@@ -4,6 +4,7 @@ icon: pen-to-square
 tone: lilac
 keywords:
   - "SegmentedControl"
+  - "parçalı seçim görünüm değiştirme"
   - "Form"
   - "Çocuk"
   - "Yetişkin"

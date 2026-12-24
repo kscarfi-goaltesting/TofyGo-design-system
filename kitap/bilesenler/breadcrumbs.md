@@ -4,6 +4,7 @@ icon: compass
 tone: mint
 keywords:
   - "Breadcrumbs"
+  - "sayfa yolu içerik haritası"
   - "Gezinme"
   - "Yetişkin"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."

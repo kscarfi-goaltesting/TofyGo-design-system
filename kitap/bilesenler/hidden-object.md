@@ -4,6 +4,7 @@ icon: gamepad
 tone: mint
 keywords:
   - "HiddenObject"
+  - "gizli nesne bulma"
   - "Oyun"
   - "Çocuk"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."

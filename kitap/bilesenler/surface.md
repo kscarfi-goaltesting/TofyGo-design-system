@@ -4,6 +4,7 @@ icon: align-left
 tone: paper
 keywords:
   - "Surface"
+  - "yüzey zemin renkli alan arka plan"
   - "Yazı ve düzen"
   - "Çocuk"
   - "Yetişkin"

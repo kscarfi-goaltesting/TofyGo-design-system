@@ -4,6 +4,7 @@ icon: layer-group
 tone: dusk
 keywords:
   - "Alert"
+  - "uyarı hata mesajı bilgi kutusu bildirim"
   - "Açılır katman"
   - "Çocuk"
   - "Yetişkin"

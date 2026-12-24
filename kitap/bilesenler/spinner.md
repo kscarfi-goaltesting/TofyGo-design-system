@@ -4,6 +4,7 @@ icon: table
 tone: sun
 keywords:
   - "Spinner"
+  - "yükleniyor bekleme dönen halka"
   - "Veri ve içerik"
   - "Çocuk"
   - "Yetişkin"

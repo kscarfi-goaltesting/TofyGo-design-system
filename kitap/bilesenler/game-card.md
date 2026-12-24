@@ -4,6 +4,7 @@ icon: gamepad
 tone: mint
 keywords:
   - "GameCard"
+  - "oyun kartı oyun seçimi"
   - "Oyun"
   - "Çocuk"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."

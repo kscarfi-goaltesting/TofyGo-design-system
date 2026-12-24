@@ -4,6 +4,7 @@ icon: passport
 tone: night
 keywords:
   - "PawProgress"
+  - "pati izi ilerleme dört beceri"
   - "Yolculuk"
   - "Çocuk"
   - "Yetişkin"

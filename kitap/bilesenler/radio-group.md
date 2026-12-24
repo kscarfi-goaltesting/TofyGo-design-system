@@ -4,6 +4,7 @@ icon: pen-to-square
 tone: lilac
 keywords:
   - "RadioGroup"
+  - "radyo düğmesi tek seçim seçenekler"
   - "Form"
   - "Çocuk"
   - "Yetişkin"

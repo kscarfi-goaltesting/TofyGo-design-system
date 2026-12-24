@@ -4,6 +4,7 @@ icon: table
 tone: sun
 keywords:
   - "Carousel"
+  - "kaydırmalı kartlar yana kaydırma slayt"
   - "Veri ve içerik"
   - "Çocuk"
   - "Yetişkin"

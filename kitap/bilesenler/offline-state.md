@@ -4,6 +4,7 @@ icon: hourglass-half
 tone: paper
 keywords:
   - "OfflineState"
+  - "çevrimdışı internet yok bağlantı yok"
   - "Durum"
   - "Çocuk"
   - "Yetişkin"

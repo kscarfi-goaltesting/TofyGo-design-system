@@ -4,6 +4,7 @@ icon: table
 tone: sun
 keywords:
   - "Table"
+  - "tablo sütunlar kayıtlar"
   - "Veri ve içerik"
   - "Yetişkin"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."

@@ -4,6 +4,7 @@ icon: passport
 tone: night
 keywords:
   - "TaskStars"
+  - "yıldız görev sonucu"
   - "Yolculuk"
   - "Çocuk"
   - "Yetişkin"

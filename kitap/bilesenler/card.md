@@ -4,6 +4,7 @@ icon: align-left
 tone: paper
 keywords:
   - "Card"
+  - "kart kutu"
   - "Yazı ve düzen"
   - "Çocuk"
   - "Yetişkin"

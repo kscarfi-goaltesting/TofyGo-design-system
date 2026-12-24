@@ -4,6 +4,7 @@ icon: passport
 tone: night
 keywords:
   - "Stamp"
+  - "damga şehir damgası"
   - "Yolculuk"
   - "Çocuk"
   - "Yetişkin"

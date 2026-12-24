@@ -4,6 +4,7 @@ icon: pen-to-square
 tone: lilac
 keywords:
   - "PinInput"
+  - "doğrulama kodu tek kullanımlık kod"
   - "Form"
   - "Çocuk"
   - "Yetişkin"

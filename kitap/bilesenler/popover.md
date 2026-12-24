@@ -4,6 +4,7 @@ icon: layer-group
 tone: dusk
 keywords:
   - "Popover"
+  - "açılır kutu küçük panel"
   - "Açılır katman"
   - "Çocuk"
   - "Yetişkin"

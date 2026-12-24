@@ -4,6 +4,7 @@ icon: circle-question
 tone: passport
 keywords:
   - "AnswerGroup"
+  - "şıklar çoktan seçmeli soru cevaplar"
   - "Soru"
   - "Çocuk"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."

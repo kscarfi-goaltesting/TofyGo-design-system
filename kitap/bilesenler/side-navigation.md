@@ -4,6 +4,7 @@ icon: compass
 tone: mint
 keywords:
   - "SideNavigation"
+  - "yan menü kenar çubuğu sol menü"
   - "Gezinme"
   - "Çocuk"
   - "Yetişkin"

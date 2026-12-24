@@ -4,6 +4,7 @@ icon: layer-group
 tone: dusk
 keywords:
   - "ContextMenu"
+  - "sağ tık menüsü uzun basma menüsü"
   - "Açılır katman"
   - "Yetişkin"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."

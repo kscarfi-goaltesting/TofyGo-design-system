@@ -4,6 +4,7 @@ icon: hand-pointer
 tone: street-light
 keywords:
   - "SwipeActions"
+  - "satırı kaydırma kaydırarak silme"
   - "Eylem"
   - "Yetişkin"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."

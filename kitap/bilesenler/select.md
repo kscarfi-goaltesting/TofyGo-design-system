@@ -4,6 +4,7 @@ icon: pen-to-square
 tone: lilac
 keywords:
   - "Select"
+  - "açılır liste seçim kutusu"
   - "Form"
   - "Çocuk"
   - "Yetişkin"

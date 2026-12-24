@@ -4,6 +4,7 @@ icon: table
 tone: sun
 keywords:
   - "Accordion"
+  - "akordeon açılır bölümler sorular ve cevaplar"
   - "Veri ve içerik"
   - "Çocuk"
   - "Yetişkin"

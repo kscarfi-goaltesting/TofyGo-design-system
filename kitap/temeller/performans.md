@@ -13,19 +13,19 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 ## Bütçe
 
-Çocuğun soru ekranı bütün koduyla 27,3 KB. Her sayının bir sınırı var, aşılırsa yayın durur.
+Çocuğun soru ekranı bütün koduyla 27,4 KB. Her sayının bir sınırı var, aşılırsa yayın durur.
 
-<figure><img src="../.gitbook/assets/sema/performans/butce.svg" alt="Ölçülen boy ve sınırı. Soru ekranının tamamı 27,3 KB, sınır 55 KB; Yalnızca Button 4,4 KB, sınır 6 KB; Tek ikon 0,5 KB, sınır 1 KB; Fontlar 42,3 KB, sınır 55 KB; Bütün stiller 48,8 KB, sınır 50 KB; Tofy’nin oynatıcısı 47,3 KB, sınır 50 KB; Kütüphanenin tamamı 189,2 KB, sınır 190 KB."></figure>
+<figure><img src="../.gitbook/assets/sema/performans/butce.svg" alt="Ölçülen boy ve sınırı. Soru ekranının tamamı 27,4 KB, sınır 55 KB; Yalnızca Button 4,4 KB, sınır 6 KB; Tek ikon 0,5 KB, sınır 1 KB; Fontlar 42,3 KB, sınır 55 KB; Bütün stiller 48,8 KB, sınır 50 KB; Tofy’nin oynatıcısı 47,3 KB, sınır 50 KB; Kütüphanenin tamamı 189,3 KB, sınır 190 KB."></figure>
 
 | Ne | Ölçülen | Sınır | Not |
 | --- | --- | --- | --- |
-| Soru ekranının tamamı | 27,3 KB | 55 KB | Çocuğun en çok gördüğü ekran. |
+| Soru ekranının tamamı | 27,4 KB | 55 KB | Çocuğun en çok gördüğü ekran. |
 | Yalnızca Button | 4,4 KB | 6 KB | Basış, ses ve titreşim dahil. |
 | Tek ikon | 0,5 KB | 1 KB | Yalnızca kullandığınız ikon gelir. |
 | Fontlar | 42,3 KB | 55 KB | İngilizce ve Türkçe için üç dosya. |
 | Bütün stiller | 48,8 KB | 50 KB | Token’lar içinde. Bir kez iner, önbellekte kalır. |
 | Tofy’nin oynatıcısı | 47,3 KB | 50 KB | Yalnızca Tofy ekrana gelince iner. |
-| Kütüphanenin tamamı | 189,2 KB | 190 KB | Hiçbir uygulama bunu indirmez. |
+| Kütüphanenin tamamı | 189,3 KB | 190 KB | Hiçbir uygulama bunu indirmez. |
 
 ## Ne zaman ne iner
 
@@ -84,8 +84,8 @@ Tek başına alındığında web’de kaç KB geldiği. Bileşenler ortak parça
 | [Select](../bilesenler/select.md) | 60,7 KB |
 | [Toolbar](../bilesenler/toolbar.md) | 55,2 KB |
 | [DatePicker](../bilesenler/date-picker.md) | 55,1 KB |
+| [ContextMenu](../bilesenler/context-menu.md) | 51,9 KB |
 | [DropdownMenu](../bilesenler/dropdown-menu.md) | 51,9 KB |
-| [ContextMenu](../bilesenler/context-menu.md) | 51,8 KB |
 | [Calendar](../bilesenler/calendar.md) | 37,4 KB |
 
 {% hint style="info" %}

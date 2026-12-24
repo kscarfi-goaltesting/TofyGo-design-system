@@ -4,6 +4,7 @@ icon: compass
 tone: mint
 keywords:
   - "ActionBar"
+  - "yapışan çubuk alttaki ana buton"
   - "Gezinme"
   - "Çocuk"
   - "Yetişkin"
