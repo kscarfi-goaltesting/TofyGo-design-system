@@ -17,7 +17,7 @@
 }
 
 .tg-tofy-stage__still,
-.tg-tofy-stage__motion,
+.tg-tofy-stage__motion > :where(*),
 .tg-tofy-stage__greet {
   position: absolute;
   inset: 0;

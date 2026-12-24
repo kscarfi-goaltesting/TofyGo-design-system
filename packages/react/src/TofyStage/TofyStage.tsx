@@ -52,8 +52,10 @@ export function TofyStage({ motion, size = 'md', playKey, paused, delay = 0, alt
   const canPlay = shouldTofyPlay({ isVisible, reducedMotion, paused });
   const stage = useTofyStage({ motion: greets > 0 ? 'hello' : motion, playKey: `${asked}|${greets}`, paused: !canPlay, delay: greets > 0 ? 0 : delay, onEnd });
   const { loop, sound, cues } = tofyMotions[stage.motion];
-  const [drawn, setDrawn] = useState<TofyMotion | null>(null);
   const plays = stage.phase !== 'still';
+  /** Ekranda çizili duran hareket. Yenisi çizilene kadar yerinde kalır: Tofy iki hareket arasında kaybolmaz. */
+  const shown = useRef<AbortController | null>(null);
+  const [drawn, setDrawn] = useState(false);
 
   const cue = useEffectEvent(() => {
     if (sound) effects.sound(sound);
@@ -62,6 +64,7 @@ export function TofyStage({ motion, size = 'md', playKey, paused, delay = 0, alt
   useEffect(() => {
     if (!plays || !box.current) return;
     const run = new AbortController();
+    let current = true;
     const timers: ReturnType<typeof setTimeout>[] = [];
     const cueAll = () => cues.forEach((at) => timers.push(setTimeout(cue, at)));
     const goesOn = loop && !calm.includes(stage.motion);
@@ -71,20 +74,30 @@ export function TofyStage({ motion, size = 'md', playKey, paused, delay = 0, alt
       {
         loop: goesOn,
         onStart: () => {
-          setDrawn(stage.motion);
+          shown.current?.abort();
+          shown.current = run;
+          setDrawn(true);
           cueAll();
         },
-        onLoop: stage.motion === 'walk' ? cueAll : undefined,
-        onEnd: loop ? undefined : () => end(),
+        onLoop: stage.motion === 'walk' ? () => current && cueAll() : undefined,
+        onEnd: loop ? undefined : () => current && end(),
       },
       run.signal,
     );
     return () => {
+      current = false;
       timers.forEach(clearTimeout);
-      run.abort();
-      setDrawn(null);
+      if (shown.current !== run) run.abort();
     };
   }, [plays, stage.motion, asked, greets, loop, cues]);
+  useEffect(() => {
+    if (!plays) return;
+    return () => {
+      shown.current?.abort();
+      shown.current = null;
+      setDrawn(false);
+    };
+  }, [plays]);
 
   // Azaltılmış harekette hiçbir şey oynamaz, ama bekleyen uygulama takılmaz.
   const finish = useEffectEvent(() => onEnd?.(motion));
@@ -106,7 +119,7 @@ export function TofyStage({ motion, size = 'md', playKey, paused, delay = 0, alt
       className={cx('tg-tofy-stage', className)}
       data-size={size}
       data-motion-name={stage.motion}
-      data-playing={drawn === stage.motion || undefined}
+      data-playing={drawn || undefined}
       data-testid={testID}
       {...(interactive ? {} : label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': true })}
     >

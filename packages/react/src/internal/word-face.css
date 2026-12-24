@@ -1,0 +1,161 @@
+/* Yazı tipi kabın üstündedir: `1lh` kelimenin satır yüksekliğidir, yalnız duran çizim onun yarısı kadar aşağı iner. */
+.tg-word-face {
+  display: flex;
+  flex-direction: column;
+  gap: var(--tg-word-face-gap);
+  align-items: center;
+  justify-content: center;
+  inline-size: 100%;
+  min-inline-size: 0;
+  color: var(--tg-text-default);
+  font: var(--_type);
+  text-align: center;
+  --_art: var(--tg-word-face-art-md);
+  --_type: var(--tg-word-face-type-md);
+}
+
+.tg-word-face:where([data-size='sm']) {
+  --_art: var(--tg-word-face-art-sm);
+  --_type: var(--tg-word-face-type-sm);
+}
+
+.tg-word-face:where([data-size='lg']) {
+  --_art: var(--tg-word-face-art-lg);
+  --_type: var(--tg-word-face-type-lg);
+}
+
+.tg-word-face__art {
+  flex: none;
+  inline-size: min(100%, var(--_art));
+  block-size: var(--_art);
+  object-fit: contain;
+  transition: transform var(--tg-motion-lift);
+}
+
+.tg-word-face__text {
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+  transition: opacity var(--tg-motion-fade);
+}
+
+.tg-word-face:where([data-quiet]) .tg-word-face__art {
+  transform: translateY(calc((1lh + var(--tg-word-face-gap)) / 2));
+}
+
+.tg-word-face:where([data-quiet]) .tg-word-face__text {
+  opacity: 0;
+}
+
+/* Ağır kalkar, hızlı basar: çizim adını söylüyor gibi. */
+.tg-word-face:where(:not([data-speaking], [data-quiet])) .tg-word-face__art {
+  transition: transform var(--tg-motion-press-in);
+}
+
+.tg-word-face:where([data-speaking]) .tg-word-face__art {
+  transform: translateY(calc(var(--tg-word-face-lift) * -1)) scale(var(--tg-scale-lifted));
+}
+
+/* Üst kenara basılan işaret: yüksekliği yoktur, kartın içini itmez. */
+.tg-face-badge {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: var(--tg-word-face-badge-center);
+  inset-inline: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  block-size: 0;
+  pointer-events: none;
+  --_fill: var(--tg-word-face-badge-fill-selected);
+  --_text: var(--tg-word-face-badge-text-selected);
+}
+
+.tg-face-badge:where([data-status='correct']) {
+  --_fill: var(--tg-word-face-badge-fill-correct);
+  --_text: var(--tg-word-face-badge-text-correct);
+}
+
+.tg-face-badge:where([data-status='not-yet']) {
+  --_fill: var(--tg-word-face-badge-fill-not-yet);
+  --_text: var(--tg-word-face-badge-text-not-yet);
+}
+
+.tg-face-badge__pill {
+  display: inline-flex;
+  flex: none;
+  gap: var(--tg-word-face-badge-gap);
+  align-items: center;
+  justify-content: center;
+  min-inline-size: var(--tg-word-face-badge-height);
+  min-block-size: var(--tg-word-face-badge-height);
+  padding-inline: var(--tg-word-face-badge-padding-icon) var(--tg-word-face-badge-padding);
+  border-radius: var(--tg-radius-full);
+  background-color: var(--_fill);
+  color: var(--_text);
+  font: var(--tg-word-face-badge-type);
+  white-space: nowrap;
+  animation:
+    tg-stamp-in var(--tg-motion-check) var(--_delay, 0ms) both,
+    tg-fade var(--tg-motion-fade) var(--_delay, 0ms) both;
+}
+
+.tg-face-badge:where([data-corner]) {
+  justify-content: flex-end;
+}
+
+.tg-face-badge:where([data-corner]) .tg-face-badge__pill {
+  padding: 0;
+  margin-inline-end: calc(var(--tg-word-face-badge-center) * -1);
+}
+
+.tg-face-badge:where([data-end]) {
+  justify-content: flex-end;
+  padding-inline-end: var(--tg-space-sm);
+}
+
+.tg-face-badge__icon {
+  display: grid;
+}
+
+/* "Henüz değil" oku bir tur döner. */
+.tg-face-badge:where([data-status='not-yet']) .tg-face-badge__icon {
+  animation: tg-turn var(--tg-motion-icon) var(--_delay, 0ms) both;
+}
+
+/* Dev iz: kartın köşesinden taşar. */
+.tg-face-paw {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  container-type: size;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.tg-face-paw :where(.tg-paw) {
+  position: absolute;
+  inset-block-end: -28cqmin;
+  inset-inline-end: -34cqmin;
+  inline-size: 120cqmin;
+  transform: rotate(calc(var(--tg-tilt-paw) * -1deg));
+}
+
+/* Eşleşen kart bir kez basar: iner ve yerine oturur. */
+@keyframes tg-pat {
+  40% {
+    transform: scale(var(--tg-scale-pressed));
+  }
+}
+
+@keyframes tg-stamp-in {
+  from {
+    transform: rotate(calc(var(--tg-tilt-mark) * -1deg)) scale(var(--tg-scale-mark));
+  }
+}
+
+@media (forced-colors: active) {
+  .tg-face-badge__pill {
+    border: var(--tg-line-width-control) solid Highlight;
+  }
+}

@@ -1,0 +1,73 @@
+import type { CSSProperties, Ref } from 'react';
+import type { LetterTileSize, LetterTileStatus } from '@tofygo/core';
+import { CheckIcon, NotYetIcon } from '@tofygo/icons';
+import { Icon } from '../Icon/Icon.tsx';
+import { cx } from './cx.ts';
+import { usePress } from './press.ts';
+
+export interface LetterBoxProps {
+  /** `null`: kelimede boş yer. */
+  letter: string | null;
+  /** Ekran okuyucunun söylediği ad. */
+  name: string;
+  status?: LetterTileStatus | undefined;
+  size?: LetterTileSize | undefined;
+  onPress?: (() => void) | undefined;
+  /** Sıradaki harf buraya düşer. */
+  next?: boolean | undefined;
+  /** Kelime tamamlanınca basma sırası, soldan sağa. */
+  wave?: number | undefined;
+  testID?: string | undefined;
+  className?: string | undefined;
+  id?: string | undefined;
+  ref?: Ref<HTMLElement> | undefined;
+}
+
+/**
+ * Harfin yuvası ve üstündeki taş. LetterTile ile SpellRow aynı parçayı çizer.
+ * Harf gidince yuva yerinde kalır: ne tepsi kayar ne de odak kaybolur.
+ */
+export function LetterBox({ letter, name, status = 'idle', size = 'lg', onPress, next, wave, testID, className, id, ref }: LetterBoxProps) {
+  const away = letter === null || status === 'placed';
+  const inactive = away || status === 'correct' || status === 'disabled';
+  const { props } = usePress<HTMLElement>({ onPress, inactive, sound: 'letter', ref, id });
+  const mark = status === 'correct' || status === 'not-yet' ? status : null;
+  const inside = (
+    <>
+      {!away && (
+        <span className="tg-letter__face" lang="en">
+          <span className="tg-state" data-visible={mark ? true : undefined} />
+          {letter}
+          {mark && (
+            <span key={mark} className="tg-letter__mark">
+              <Icon icon={mark === 'correct' ? CheckIcon : NotYetIcon} size="sm" tone="inherit" />
+            </span>
+          )}
+        </span>
+      )}
+    </>
+  );
+  const box = {
+    className: cx('tg-letter', onPress && 'tg-press', className),
+    'data-size': size,
+    'data-status': letter === null ? 'empty' : status,
+    'data-next': next || undefined,
+    'data-wave': wave === undefined ? undefined : '',
+    'data-disabled': (onPress && inactive) || undefined,
+    'data-testid': testID,
+    'aria-label': name,
+    style: wave === undefined ? undefined : ({ '--_order': wave } as CSSProperties),
+  };
+  if (!onPress)
+    return (
+      <span {...box} role="img" id={id} ref={ref}>
+        {inside}
+      </span>
+    );
+  return (
+    // Boş yuva Tab sırasında durmaz, ama odak üstündeyse orada kalır.
+    <button {...props} {...box} ref={props.ref as Ref<HTMLButtonElement>} type="button" aria-disabled={inactive || undefined} tabIndex={away ? -1 : undefined}>
+      {inside}
+    </button>
+  );
+}

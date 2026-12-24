@@ -9,7 +9,7 @@ import { useDevice } from './device.ts';
 
 export interface TofyProviderProps extends CoreTofyProviderProps, NativeProps {}
 
-export function TofyProvider({ children, theme, audience, contrast, motion, locale, messages, onSound, onHaptic, createAudio, createSpeech, style, ref }: TofyProviderProps) {
+export function TofyProvider({ children, theme, audience, contrast, motion, locale, messages, onSound, onHaptic, createAudio, createVideo, createSpeech, style, ref }: TofyProviderProps) {
   const parent = use(TofyContext);
   const base = parent ?? fallback;
   const device = useDevice();
@@ -22,9 +22,10 @@ export function TofyProvider({ children, theme, audience, contrast, motion, loca
       onSound: onSound ?? base.onSound,
       onHaptic: onHaptic ?? base.onHaptic,
       createAudio: createAudio ?? base.createAudio,
+      createVideo: createVideo ?? base.createVideo,
       createSpeech: createSpeech ?? base.createSpeech,
     }),
-    [parent, base, theme, contrast, audience, motion, onSound, onHaptic, createAudio, createSpeech],
+    [parent, base, theme, contrast, audience, motion, onSound, onHaptic, createAudio, createVideo, createSpeech],
   );
   const still = value.motion === 'reduce' || device.reducedMotion;
   const tokens = resolveTokens(value, device, still);

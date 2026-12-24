@@ -1,5 +1,5 @@
 import { createContext, use, useMemo } from 'react';
-import { canPlayEffect, type CreateAudio, type CreateSpeech, type HapticName, type SoundName, type TofyProviderProps } from '@tofygo/core';
+import { canPlayEffect, type CreateAudio, type CreateSpeech, type CreateVideo, type HapticName, type SoundName, type TofyProviderProps } from '@tofygo/core';
 import { getTokens, reduceMotion, type Tokens } from '@tofygo/tokens/native';
 import type { DeviceSettings } from './device.ts';
 
@@ -12,6 +12,7 @@ export interface TofyContextValue {
   onSound: ((name: SoundName) => void) | undefined;
   onHaptic: ((name: HapticName) => void) | undefined;
   createAudio: CreateAudio | undefined;
+  createVideo: CreateVideo | undefined;
   createSpeech: CreateSpeech | undefined;
 }
 
@@ -23,6 +24,7 @@ export const fallback: TofyContextValue = {
   onSound: undefined,
   onHaptic: undefined,
   createAudio: undefined,
+  createVideo: undefined,
   createSpeech: undefined,
 };
 
