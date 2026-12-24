@@ -6,7 +6,8 @@ import type { Tokens } from '@tofygo/tokens/native';
 import { Heading } from '../Heading/Heading.tsx';
 import { Spinner } from '../Spinner/Spinner.tsx';
 import { Text } from '../Text/Text.tsx';
-import { TokensContext, useTokens } from '../TofyProvider/context.ts';
+import { TofyStage } from '../TofyStage/TofyStage.tsx';
+import { TokensContext, useTofy, useTokens } from '../TofyProvider/context.ts';
 import { useAnnounce } from '../internal/announce.ts';
 import { RowContext, useRowItem } from '../internal/container.tsx';
 import { animate, fade, transition } from '../internal/motion.ts';
@@ -22,6 +23,7 @@ const bigPaws = fromTokens((t: Tokens): Tokens => ({ ...t, spinner: { ...t.spinn
 export function LoadingPaws({ title, longMessage, action, size = 'lg', phase: fixed, testID, style, ref }: LoadingPawsProps) {
   const messages = useMessages(LoadingPawsTexts);
   const t = useTokens();
+  const { audience } = useTofy();
   const rowItem = useRowItem();
   const counted = useLoadingDelay(fixed === undefined);
   const phase = fixed ?? counted;
@@ -44,6 +46,8 @@ export function LoadingPaws({ title, longMessage, action, size = 'lg', phase: fi
   );
   const paws = (
     <>
+      {/* Çocuk ekranında valizi Tofy hazırlar. Poz durur; tek hareket parmaklarındır. */}
+      {size === 'lg' && audience === 'child' && <TofyStage pose="suitcase" size="xl" alt="" />}
       <LargeSpinner size={size} />
       <Heading level={2} size={size === 'lg' ? 'title' : 'card'} align="center">
         {name}

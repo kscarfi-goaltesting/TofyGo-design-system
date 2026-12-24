@@ -1,6 +1,8 @@
 import { LoadingPawsTexts, useLoadingDelay, useMessages, type LoadingPawsProps as CoreLoadingPawsProps } from '@tofygo/core';
 import { Spinner } from '../Spinner/Spinner.tsx';
 import { Text } from '../Text/Text.tsx';
+import { useTofy } from '../TofyProvider/context.ts';
+import { TofyStage } from '../TofyStage/TofyStage.tsx';
 import { cx } from '../internal/cx.ts';
 import { StateScreen } from '../internal/state-screen.tsx';
 import type { WebProps } from '../internal/web-props.ts';
@@ -9,6 +11,7 @@ export interface LoadingPawsProps extends CoreLoadingPawsProps, WebProps<HTMLDiv
 
 export function LoadingPaws({ title, longMessage, action, size = 'lg', phase: fixed, testID, className, id, ref }: LoadingPawsProps) {
   const messages = useMessages(LoadingPawsTexts);
+  const { audience } = useTofy();
   const counted = useLoadingDelay(fixed === undefined);
   const phase = fixed ?? counted;
   const name = title ?? messages.title;
@@ -27,6 +30,8 @@ export function LoadingPaws({ title, longMessage, action, size = 'lg', phase: fi
   );
   const paws = (
     <>
+      {/* Çocuk ekranında valizi Tofy hazırlar. Poz durur; tek hareket parmaklarındır. */}
+      {size === 'lg' && audience === 'child' && <TofyStage pose="suitcase" size="xl" alt="" />}
       <Spinner size={size} delayed={false} label="" />
       <p className="tg-heading" data-size={size === 'lg' ? 'title' : 'card'} aria-hidden="true">
         {name}

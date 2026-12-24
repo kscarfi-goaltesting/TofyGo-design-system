@@ -12,6 +12,7 @@ export default {
   anatomy: {
     story: 'Long',
     parts: [
+      { name: 'Tofy', selector: '.tg-tofy-stage', text: 'Valiziyle durur, kıpırdamaz. Yalnızca çocuğun tam ekranında bulunur.' },
       { name: 'Dört parmak', selector: '.tg-spinner', text: 'Sırayla dolar, hepsi dolunca birlikte silinir.' },
       { name: 'Cümle', selector: '.tg-heading', text: 'Ne olduğunu bir iki kelimeyle söyler. Verilmezse "Packing…" yazar.' },
       { name: 'Yardım', selector: '.tg-loading-paws__help', text: 'Sekizinci saniyede gelir. Ne yapılabileceğini yazar, altında bir buton olabilir.' },
@@ -20,15 +21,17 @@ export default {
   rules: [
     { id: 'no-percent', do: 'Ne yapıldığı yazıyor.', dont: 'Yüzde yazıyor.', why: 'Yüzde çocuğa bir şey anlatmaz. Takılınca da bekleyişi uzatır.' },
     { id: 'way-out', do: 'Uzun beklemede çıkış butonu var.', dont: 'Uzun beklemede yalnızca "Please wait" yazıyor.', why: 'Sekiz saniye çocuk için uzundur. Elinde bir seçenek yoksa ekranı bozuk sanır.' },
-    { id: 'no-tofy', do: 'Yalnızca parmaklar kıpırdıyor.', dont: 'Beklerken Tofy de oynuyor.', why: 'Tofy yolculukta karşılaşılan arkadaştır. Her beklemede çıkarsa sevimliliği kalmaz, ekran da geç açılır.' },
+    { id: 'still-tofy', do: 'Tofy valiziyle duruyor, yalnızca parmaklar kıpırdıyor.', dont: 'Beklerken Tofy de yürüyor.', why: 'Ekranda tek hareket olur. Yürüyen Tofy beklemeyi eğlenceye çevirir ve uzun gösterir.' },
   ],
   behavior: [
-    { topic: 'İlk saniye', text: 'Hiçbir şey çizilmez. Hızlı gelen ekran göz kırpmadan açılır.' },
-    { topic: 'Sekizinci saniye', text: 'Yardım cümlesi ve `action` belirir. Yerleri baştan ayrılır, parmaklar yerinden oynamaz.' },
-    { topic: 'Boylar', text: '`lg` bulunduğu alanı lila yüzeyle kaplar. `md` kartın içinde durur ve zemini yoktur.' },
+    { topic: 'Boş hâl', text: 'İlk bir saniye hiçbir şey çizilmez. Hızlı gelen ekran göz kırpmadan açılır.' },
+    { topic: 'Hata hâli', text: 'Bekleme sekiz saniyeyi geçerse yardım cümlesi ve `action` belirir. Yerleri baştan ayrılır, parmaklar yerinden oynamaz.' },
+    { topic: 'Boylar', text: '`lg` bulunduğu alanı lila yüzeyle kaplar, çocukta valizli Tofy de durur. `md` kartın içindedir ve zemini yoktur.' },
     { topic: 'Buton', text: 'Lila yüzeyde `quiet` buton kullanılır. `secondary` butonun zemini yüzeyle aynı renktir, görünmez.' },
     { topic: 'Geri', text: '"You can wait or go back" yazıyorsa ekranda gerçekten bir geri yolu olmalı: `action` ya da üstteki geri butonu.' },
     { topic: '`phase`', text: 'Yalnızca belge ve görsel test içindir: saati beklemeden o anı çizer. Ürün ekranında verilmez.' },
+    { topic: 'Dar kap', text: 'Ortalı durur, cümle kalan yere sarılır. Pati küçülmez.' },
+    { topic: 'Uzun metin', text: 'Başlık ve yardım cümlesi alt satıra iner, kesilmez.' },
   ],
   motion: {
     story: 'Default',

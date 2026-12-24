@@ -34,10 +34,13 @@ export default {
       </Card>
     ),
   },
-  'no-tofy': {
+  'still-tofy': {
     do: (
       <Card>
-        <LoadingPaws size="md" phase="loading" />
+        <Stack gap="none" align="center">
+          <TofyStage pose="suitcase" alt="" />
+          <LoadingPaws size="md" phase="loading" />
+        </Stack>
       </Card>
     ),
     dont: (
