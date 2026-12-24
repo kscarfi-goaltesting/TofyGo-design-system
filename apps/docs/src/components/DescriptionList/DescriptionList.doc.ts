@@ -23,6 +23,8 @@ export default {
   behavior: [
     { topic: 'Dar kap', text: 'Kap 480 px’ten darsa ad üstte, değer altta durur.' },
     { topic: 'Uzun değer', text: 'Alt satıra iner, kesilmez. Uzun e-posta adresi harften bölünür.' },
+    { topic: 'Boş hâl', text: 'Değeri olmayan satırda “Not added yet” yazar. Cümleyi `emptyText` değiştirir.' },
+    { topic: 'Hata hâli', text: 'Yoktur: yalnızca okunur. Bilgi gelemezse listenin yerine `Alert` konur.' },
   ],
   motion: { moments: [] },
   writing: {
