@@ -24,7 +24,7 @@ export default {
   ],
   behavior: [
     { topic: 'Boylar', text: '`md` yan yana duran kartlar içindir. `lg` sayfanın ana raporudur, başlığı ve iç boşluğu büyüktür.' },
-    { topic: 'Dar kap', text: 'Buton yapılacak işin altına iner. Kart 480 pikselden genişse yanında durur.' },
+    { topic: 'Dar kap', text: 'Buton yazısını bölmeden cümlenin yanına sığıyorsa orada durur. Sığmıyorsa alt satıra iner.' },
     { topic: 'Buton', text: 'Sayfada tek rapor kartı varsa butonu ana butondur. Yan yana birkaç kart varsa yalnızca birinde buton olur.' },
     { topic: 'Yan yana kartlar', text: 'Boyları eşitlenirse yapılacak işler hep en altta, aynı hizada kalır.' },
     { topic: 'Yüklenirken', text: 'Başlık yazar, içeriğin yerini sabit çizgiler tutar. Yapılacak iş veri gelince görünür.' },

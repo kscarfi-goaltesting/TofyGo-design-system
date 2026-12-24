@@ -37,7 +37,7 @@ export default {
     moments: [{ when: 'Basınca', what: 'Satırın arkasında bir ton belirir, bırakınca yavaşça silinir. Satır yerinden oynamaz.', tokens: ['motion.press-in', 'motion.trace'] }],
   },
   writing: {
-    rules: ['Ad beceri ve şehirdir, en fazla dört kelime.', 'Sonuç ne yapıldığını söyler. Yüzde, not ve yargı yazılmaz.'],
+    rules: ['Ad beceri ve şehirdir, en fazla dört kelime.', 'Sonuç ne yapıldığını söyler. Yüzde, not ve yargı yazılmaz.', 'Bir listedeki sonuçlar bir iki kelimedir, hepsi sağda durur. Ayrıntı satırın açtığı yerde yazar.'],
     examples: [
       { audience: 'adult', good: '8 of 10 words', bad: '80%' },
       { audience: 'adult', good: 'Said it twice', bad: 'Poor speaking' },

@@ -44,6 +44,26 @@ describe('ReportCard', () => {
     expect(screen.getByText('Old numbers').query()).toBeNull();
   });
 
+  it('butonun yazısı bölünmez: sığıyorsa cümlenin yanında, sığmıyorsa altındadır', async () => {
+    const place = async (width: number, label: string) => {
+      const screen = await render(
+        <div style={{ width }}>
+          <ReportCard title="Deniz’s week" nextStep="Kelimenin anlamını cümlenin gelişinden çıkarma alıştırması, 10 dakika." action={<Button size="md">{label}</Button>} />
+        </div>,
+        { audience: 'adult' },
+      );
+      const box = (selector: string) => screen.container.querySelector(selector)!.getBoundingClientRect();
+      const [button, sentence, next] = [screen.getByRole('button').element().getBoundingClientRect(), box('.tg-report-card__step'), box('.tg-report-card__next')];
+      await screen.unmount();
+      expect(button.right, `${width} px`).toBeLessThanOrEqual(next.right - 16);
+      return { height: button.height, place: button.left >= sentence.right ? 'beside' : button.top >= sentence.bottom ? 'below' : 'over' };
+    };
+    // 48 px tek satırlık butonun boyudur.
+    expect(await place(640, 'Open lesson')).toEqual({ height: 48, place: 'beside' });
+    expect(await place(390, 'Open lesson')).toEqual({ height: 48, place: 'below' });
+    expect(await place(640, 'Çıkarım yapma alıştırmasını şimdi birlikte aç')).toEqual({ height: 48, place: 'below' });
+  });
+
   it('dar kapta taşmaz', async () => {
     const screen = await render(
       <div style={{ width: 240 }}>

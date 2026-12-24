@@ -11,7 +11,8 @@ export interface FamilyWeek {
   /** O işin iki çizimi: ebeveyn ne arayacağını okumadan görür. */
   pictures: ImageSource[];
   skills: { id: string; label: string; value: number }[];
-  tasks: { id: string; title: string; time: string; result: string; icon: IconData; words: string[] }[];
+  /** `result` satırın sonunda kısa durur. Söyleyecek daha çok şey varsa `detail` açılan panelde yazar. */
+  tasks: { id: string; title: string; time: string; result: string; detail?: string; icon: IconData; words: string[] }[];
 }
 
 export interface FamilyReportProps {
@@ -68,7 +69,7 @@ export function FamilyReport({ name, weeks }: FamilyReportProps) {
         </Stack>
         {/* Rapor tek işle biter. Raporda Tofy durmaz (karar 0011); kartı çizimler ve iz taşır. */}
         <Stack grow>
-          <Surface tone="sun" paw="bottom-right" padding="lg" rounded>
+          <Surface tone="sun" paw="bottom-right" padding="md" rounded>
             <Stack gap="md">
               <Stack gap="xs">
                 <Heading level={2} size="title">
@@ -85,7 +86,7 @@ export function FamilyReport({ name, weeks }: FamilyReportProps) {
           </Surface>
         </Stack>
       </Stack>
-      <Sheet open={isOpen} onOpenChange={setOpen} title={task?.title ?? ''} description={task && `${task.time}. ${task.result}.`}>
+      <Sheet open={isOpen} onOpenChange={setOpen} title={task?.title ?? ''} description={task && `${task.time}. ${task.detail ?? task.result}.`}>
         <Stack gap="sm">
           <Text strong>New words in this task</Text>
           <Stack direction="horizontal" gap="xs" wrap>

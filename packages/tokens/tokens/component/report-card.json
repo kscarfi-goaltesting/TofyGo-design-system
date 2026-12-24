@@ -43,6 +43,14 @@
         "$value": "{inner.xs}",
         "$description": "\"Next step\" ile cümle arası"
       },
+      "text-basis": {
+        "$type": "dimension",
+        "$value": {
+          "value": 240,
+          "unit": "px"
+        },
+        "$description": "Cümlenin istediği en dar yer. Sığmazsa buton alt satıra iner"
+      },
       "radius": {
         "$type": "dimension",
         "$value": "{radius.inner}"

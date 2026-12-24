@@ -7,7 +7,7 @@ import { Heading } from '../Heading/Heading.tsx';
 import { Skeleton } from '../Skeleton/Skeleton.tsx';
 import { Text } from '../Text/Text.tsx';
 import { useTokens } from '../TofyProvider/context.ts';
-import { ContainerScope, RowContext, useAtLeast, useContainer, useRowItem } from '../internal/container.tsx';
+import { ContainerScope, RowContext, useContainer, useRowItem } from '../internal/container.tsx';
 import { InkContext } from '../internal/ink.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 
@@ -38,26 +38,23 @@ export function ReportCard({ title, summary, children, nextStep, action, loading
   );
 }
 
-/** Kart yapılacak tek işle biter. Kırılım kartın genişliğine bakar, bu yüzden kartın içindedir. */
+/** Kart yapılacak tek işle biter. Buton yazısını bölmeden cümlenin yanına sığıyorsa orada durur, sığmıyorsa altına iner. */
 function Next({ name, sentence, action }: { name: string; sentence: string; action: ReactNode }) {
-  const t = useTokens();
-  const wide = useAtLeast('sm');
-  const token = t.reportCard.next;
+  const token = useTokens().reportCard.next;
   const ink = { color: token.text };
   return (
-    <View style={[wide ? styles.row : styles.column, { gap: token.gap, padding: token.padding, borderRadius: token.radius, backgroundColor: token.fill }]}>
-      <View accessible style={[wide ? styles.step : styles.full, { gap: token.textGap }]}>
+    <View testID="next" style={[styles.next, { gap: token.gap, padding: token.padding, borderRadius: token.radius, backgroundColor: token.fill }]}>
+      <View accessible style={[styles.step, { gap: token.textGap, flexBasis: token.textBasis }]}>
         <NativeText style={[token.name, ink]}>{name}</NativeText>
         <NativeText style={[token.type, ink]}>{sentence}</NativeText>
       </View>
-      <RowContext value={wide}>{action}</RowContext>
+      <RowContext value="aligned">{action}</RowContext>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: 'row', alignItems: 'center', marginTop: 'auto' },
-  column: { alignItems: 'flex-start', marginTop: 'auto' },
-  step: { flex: 1, minWidth: 0 },
-  full: { maxWidth: '100%' },
+  next: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', marginTop: 'auto' },
+  // Daralabilseydi Yoga tabanını 0 sayar, sığmayan buton alta inmek yerine cümleyi ezerdi.
+  step: { flexGrow: 1, flexShrink: 0, maxWidth: '100%' },
 });
