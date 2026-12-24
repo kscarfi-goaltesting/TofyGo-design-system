@@ -1,4 +1,5 @@
 import { ListeningIcon, ReadingIcon, SpeakingIcon, WritingIcon } from '@tofygo/icons';
+import { words } from '../../media/index.ts';
 import type { Meta, StoryObj } from '../../story.ts';
 import { FamilyReport } from './FamilyReport.tsx';
 
@@ -14,6 +15,7 @@ const meta = {
         label: 'This week',
         summary: 'Deniz can follow a short talk about a trip.',
         atHome: 'Ask Deniz what is in the fridge.',
+        pictures: [words.apple, words.orange],
         skills: [
           { id: 'reading', label: 'Reading', value: 5 },
           { id: 'listening', label: 'Listening', value: 4 },
@@ -30,7 +32,8 @@ const meta = {
         id: 'last',
         label: 'Last week',
         summary: 'Deniz can name the rooms of a house.',
-        atHome: 'Ask Deniz to name five things in the kitchen.',
+        atHome: 'Ask Deniz to name two things in the kitchen.',
+        pictures: [words.tea, words.clock],
         skills: [
           { id: 'reading', label: 'Reading', value: 4 },
           { id: 'listening', label: 'Listening', value: 4 },

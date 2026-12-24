@@ -1,6 +1,6 @@
 import type { IconData } from '@tofygo/icons';
 import { useState } from 'react';
-import { ActivityRow, Card, Chip, Heading, List, PageHeader, ReportBars, SafeAreaScreen, SegmentedControl, Sheet, Stack, Surface, Text, TofyStage, useAtLeast } from '@tofygo/ui';
+import { ActivityRow, Card, Chip, Grid, Heading, Image, type ImageSource, List, PageHeader, ReportBars, SafeAreaScreen, SegmentedControl, Sheet, Stack, Surface, Text, useAtLeast } from '@tofygo/ui';
 
 export interface FamilyWeek {
   id: string;
@@ -8,6 +8,8 @@ export interface FamilyWeek {
   summary: string;
   /** Raporun sonundaki tek iş: evde, uygulamasız yapılır. */
   atHome: string;
+  /** O işin iki çizimi: ebeveyn ne arayacağını okumadan görür. */
+  pictures: ImageSource[];
   skills: { id: string; label: string; value: number }[];
   tasks: { id: string; title: string; time: string; result: string; icon: IconData; words: string[] }[];
 }
@@ -64,18 +66,21 @@ export function FamilyReport({ name, weeks }: FamilyReportProps) {
             </Stack>
           </Card>
         </Stack>
-        {/* Rapor tek işle biter. Tofy yalnızca burada durur, verinin yanında değil. */}
+        {/* Rapor tek işle biter. Raporda Tofy durmaz (karar 0011); kartı çizimler ve iz taşır. */}
         <Stack grow>
           <Surface tone="sun" paw="bottom-right" padding="lg" rounded>
-            <Stack gap="xs">
-              <Heading level={2} size="title">
-                Try this at home
-              </Heading>
-              <Text>{week.atHome}</Text>
-              {/* Tofy sağ alttaki izin üstünde durur. */}
-              <Stack align="end">
-                <TofyStage motion="found" playKey={weekId} size={wide ? 'lg' : 'md'} alt="" />
+            <Stack gap="md">
+              <Stack gap="xs">
+                <Heading level={2} size="title">
+                  Try this at home
+                </Heading>
+                <Text>{week.atHome}</Text>
               </Stack>
+              <Grid itemWidth="xs" maxColumns={2} gap="sm">
+                {week.pictures.map((picture, index) => (
+                  <Image key={index} source={picture} alt="" ratio="1:1" fit="contain" corner="none" />
+                ))}
+              </Grid>
             </Stack>
           </Surface>
         </Stack>
