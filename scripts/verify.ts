@@ -6,7 +6,7 @@ import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { serve } from './lib/serve.ts';
-import { root } from './lib/site.ts';
+import { basePath, root } from './lib/site.ts';
 
 const { values } = parseArgs({ options: { only: { type: 'string' }, skip: { type: 'string' }, site: { type: 'string' }, list: { type: 'boolean' }, jobs: { type: 'string', default: '3' }, shard: { type: 'string', default: '1/1' } } });
 interface Step { id: string; what: string; run: string[][]; needsSite?: boolean; cwd?: string }
@@ -27,10 +27,11 @@ const steps: Step[] = [
   { id: 'boyut', what: 'Paket derlemesi ve boyut bütçeleri', run: [['pnpm', 'build'], ['pnpm', 'size']] },
   { id: 'denetci', what: 'Denetçi bilerek bozulmuş örnekleri yakalıyor', run: [node('scripts/audit.ts', '--self-test')] },
   { id: 'site', what: 'Site: kitap ve iki Storybook', run: [node('scripts/build-site.ts', '--out', site)] },
-  { id: 'kitap', what: 'Kitap: kırık bağlantı, taşma, erişilebilirlik', needsSite: true, run: [node('apps/kitap/src/denetim.ts')] },
+  { id: 'kitap', what: 'Kitap: kırık bağlantı, taşma, erişilebilirlik', needsSite: true, run: [node('apps/kitap/src/denetim.ts', '--base', '{site}', '--hepsi', '--jobs', values.jobs)] },
   { id: 'axe-web', what: 'Web: axe, taşma, dokunma alanı, %200 yazı', needsSite: true, run: [node('scripts/audit.ts', '--base', '{site}/storybook', '--jobs', values.jobs)] },
   { id: 'axe-belge', what: 'Belge sayfaları: hata, kırık bağlantı, axe, taşma', needsSite: true, run: [node('scripts/audit-docs.ts', '--base', '{site}/storybook', '--jobs', values.jobs)] },
   { id: 'axe-native', what: 'React Native önizlemesi: aynı denetim', needsSite: true, run: [node('scripts/audit.ts', '--native', '--base', '{site}/native', '--jobs', values.jobs)] },
+  { id: 'kabul', what: 'Uçtan uca: ekranlar oynanıyor, belgenin her bölümü çalışıyor', needsSite: true, run: [node('scripts/acceptance.ts', '--base', '{site}', '--jobs', values.jobs)] },
   { id: 'gorsel', what: 'Görsel karşılaştırma', needsSite: true, run: [node('scripts/visual.ts', '--base', '{site}/storybook', '--native-base', '{site}/native', '--shard', values.shard)] },
   { id: 'kurulum', what: 'Paketler boş web ve telefon projesinde', run: [['pnpm', 'build'], node('scripts/install-test.ts')] },
 ];
@@ -62,7 +63,7 @@ for (const { id, what, run: commands, needsSite } of chosen) {
       console.log(`✗ ${what}: sitenin derlemesi yok (${site}). Önce: node scripts/build-site.ts`);
       continue;
     }
-    served = await serve(site);
+    served = await serve(site, 0, basePath);
   }
   let code = 0;
   let output = '';

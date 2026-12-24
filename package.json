@@ -32,7 +32,7 @@
     "kitap:check": "node scripts/kitap.ts --check",
     "kitap:gorseller": "node apps/kitap/src/gorseller.ts",
     "kitap:denetim": "node apps/kitap/src/denetim.ts",
-    "kitap:ac": "node apps/kitap/src/sunucu.ts",
+    "kitap:ac": "node scripts/lib/serve.ts dist-site 6010 /TofyGo-design-system",
     "verify": "node scripts/verify.ts"
   },
   "devDependencies": {

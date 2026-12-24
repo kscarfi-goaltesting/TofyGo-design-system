@@ -13,12 +13,12 @@ Yeni oturum buradan devam eder.
 | Çizimler ve fontlar | Bitti, [çizimler](cizimler.md) |
 | Tofy'nin 16 hareketi, üç pati hareketi, 44 ses dosyası | Bitti, [0013](decisions/0013-tofy-oynatici.md) |
 | 120 bileşen: web, native, test, belge | Bitti, [matris](bilesen-matrisi.md) |
-| Storybook'un görünümü ve temel sayfaları | Bitti: 141 belge sayfası, denetimi `scripts/audit-docs.ts` |
+| Storybook'un görünümü ve temel sayfaları | Bitti: 142 belge sayfası, denetimi `scripts/audit-docs.ts` |
 | Altı örnek ekran | Bitti: `apps/docs/src/screens/` |
 | Kitap sitesi ve GitHub Pages | Sürüyor |
 | Yapay zekâ katmanı ve lint kuralları | Bitti: `AGENTS.md`, `DESIGN.md`, `llms.txt`, `packages/mcp-server`, `packages/lint` |
 | Kurulabilir paketler | Bitti: `pnpm pack:all`, boş projede deneyen `pnpm test:install` |
-| Kalite kapıları (`pnpm verify`) | Sürüyor: 19 adım kuruldu, görsel referanslar eksik |
+| Kalite kapıları (`pnpm verify`) | Sürüyor: 20 adım kuruldu, görsel referanslar eksik |
 | Android ve iOS simülatörü | Sürüyor, `native-kanit` dalında |
 | Son denetim ve rapor | En sonda |
 

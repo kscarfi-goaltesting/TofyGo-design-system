@@ -61,10 +61,21 @@ await Promise.all(Array.from({ length: Number(values.jobs) }, async () => {
       if (await page.evaluate(() => document.body.classList.contains('sb-show-errordisplay'))) throw new Error('hikâye çöktü');
       await page.evaluate(async () => {
         await document.fonts.ready;
-        await Promise.all([...document.images].map((image) => image.decode().catch(() => {})));
+        // Ekranın altında kalan resim kendiliğinden yüklenmez: beklenirse sayfa hiç bitmez, beklenmezse görüntüde boş kalır.
+        for (const image of document.images) image.loading = 'eager';
+        await Promise.race([Promise.all([...document.images].map((image) => image.decode().catch(() => {}))), new Promise((done) => setTimeout(done, 8000))]);
       });
-      await page.waitForTimeout(500);
-      const png = await page.screenshot({ fullPage: true, animations: 'disabled', caret: 'hide' });
+      // Bekleme işareti ilk saniyede bilerek görünmez; görüntüde işaretin kendisi durmalı.
+      if (await page.locator('[aria-busy="true"]').count()) await page.waitForTimeout(1000);
+      // Sayfa durulana kadar çekilir: art arda iki görüntü aynı olunca biter. Makine doluyken ölçü geç gelebilir.
+      let png: Buffer = Buffer.alloc(0);
+      for (let turn = 0; turn < 8; turn += 1) {
+        await page.waitForTimeout(turn === 0 ? 400 : 250);
+        const next = await page.screenshot({ fullPage: true, animations: 'disabled', caret: 'hide' });
+        const same = next.equals(png);
+        png = next;
+        if (same) break;
+      }
       const file = join(reference, name);
       if (values.update) {
         writeFileSync(file, png);
