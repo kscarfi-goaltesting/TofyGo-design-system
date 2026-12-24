@@ -112,4 +112,60 @@ describe('ProcessFrames', () => {
     await update(at(680));
     expect(tops()).toBe(1);
   });
+
+  it('denetimin sonucu tek cümleyle duyurulur, taşınan kare yeni yerini söyler', async () => {
+    const screen = await render(<ProcessFrames {...props('bacd')} />);
+    const said = () => screen.getByRole('status').element().textContent;
+    expect(said()).toBe('');
+    await screen.update(<ProcessFrames {...props('bacd', { checked: true })} />);
+    expect(said()).toBe('2 of 4 in place. Not yet.');
+    await screen.update(<ProcessFrames {...props('bacd', { checked: false })} />);
+    await userEvent.click(screen.getByRole('button', { name: 'Move later: picture b' }));
+    expect(said()).toBe('Place 2 of 4: picture b');
+    expect(screen.container.querySelector('[role=status] [lang=en]')!.textContent).toBe('picture b');
+    await screen.update(<ProcessFrames {...props('bacd', { checked: true })} />);
+    expect(said()).toBe('Yes! All in place.');
+  });
+
+  it('işaret kartın sağ üst köşesindedir, taşıma butonuna ve yazıya değmez', async () => {
+    for (const [width, text] of [[326, ''], [288, '200%'], [640, '']] as const) {
+      document.documentElement.style.fontSize = text;
+      const frames = [...'bacd'].map((id) => ({ ...frame(id), caption: 'The rock stopped the water.' }));
+      const { container, unmount } = await render(
+        <div style={{ width }}>
+          <ProcessFrames label="How it grows" frames={frames} answer={answer} checked />
+        </div>,
+      );
+      await vi.waitFor(() => {
+        const cards = [...container.querySelectorAll('.tg-process-frames__card')];
+        expect(cards.map((card) => card.querySelectorAll('.tg-face-badge__pill').length)).toEqual([1, 1, 1, 1]);
+        for (const card of cards) {
+          const [box, mark] = [card.getBoundingClientRect(), card.querySelector('.tg-face-badge__pill')!.getBoundingClientRect()];
+          expect(Math.abs(mark.right - box.right)).toBeLessThan(8);
+          expect(mark.left).toBeGreaterThanOrEqual(box.left);
+          expect(mark.top).toBeLessThan(box.top);
+          for (const other of card.querySelectorAll('button, .tg-process-frames__text')) {
+            const near = other.getBoundingClientRect();
+            expect(near.top >= mark.bottom || near.right <= mark.left, `${width} ${text}`).toBe(true);
+          }
+        }
+      });
+      await unmount();
+    }
+    document.documentElement.style.fontSize = '';
+  });
+
+  it('yazı iki katına çıkınca okunan süreç tek sütuna iner, hiçbir kelime taşmaz', async () => {
+    const frames = [...'abcd'].map((id) => ({ ...frame(id), caption: 'Photosynthesis happens here.' }));
+    const { container } = await render(
+      <div style={{ width: 326 }}>
+        <ProcessFrames label="How it grows" frames={frames} />
+      </div>,
+    );
+    const columns = () => new Set([...container.querySelectorAll('li')].map((item) => Math.round(item.getBoundingClientRect().left))).size;
+    expect(columns()).toBe(2);
+    document.documentElement.style.fontSize = '200%';
+    await vi.waitFor(() => expect(columns()).toBe(1));
+    document.documentElement.style.fontSize = '';
+  });
 });

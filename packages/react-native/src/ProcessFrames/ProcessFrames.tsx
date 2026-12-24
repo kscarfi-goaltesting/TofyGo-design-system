@@ -1,5 +1,5 @@
 import { useRef, useState, type ReactNode } from 'react';
-import { StyleSheet, Text, View, type LayoutRectangle } from 'react-native';
+import { StyleSheet, Text, useWindowDimensions, View, type LayoutRectangle } from 'react-native';
 import { GestureDetector, GestureHandlerRootView, usePanGesture } from 'react-native-gesture-handler';
 import Animated, { Easing, LinearTransition, useAnimatedStyle, useSharedValue, type SharedValue } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
@@ -8,7 +8,7 @@ import { ArrowDownIcon, ArrowLeftIcon, ArrowRightIcon, ArrowUpIcon } from '@tofy
 import type { Tokens } from '@tofygo/tokens/native';
 import { IconButton } from '../IconButton/IconButton.tsx';
 import { useEffects, useTokens } from '../TofyProvider/context.ts';
-import { announce } from '../internal/announce.ts';
+import { announce, useAnnounce } from '../internal/announce.ts';
 import { ContainerScope, useContainer, useUpTo } from '../internal/container.tsx';
 import { animate, transition, type Keyframes } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
@@ -31,8 +31,11 @@ export function ProcessFrames({ size = 'md', testID, style, ref, ...props }: Pro
   const upTo = useUpTo(t.processFrames.width[size]);
   const { reached, width, onLayout } = useContainer();
   const strip = reached.includes('md');
-  const columns = strip ? across(props.frames.length) : props.answer || (size === 'lg' && !reached.includes('sm')) ? 1 : 2;
-  const { gap } = t.processFrames;
+  const { gap, least } = t.processFrames;
+  const { fontScale } = useWindowDimensions();
+  // Sütun yazıyla birlikte genişler: büyük yazıda kelime bölünmez, kareler alt alta iner.
+  const fits = width === null ? Infinity : Math.max(1, Math.floor((width + gap) / (least * fontScale + gap)));
+  const columns = Math.min(fits, strip ? across(props.frames.length) : props.answer || (size === 'lg' && !reached.includes('sm')) ? 1 : 2);
   // Yüzde ile boşluk toplanamaz: sütunun eni ölçülen kaptan hesaplanır.
   const column = columns === 1 ? ('100%' as const) : width === null ? `${Math.floor(94 / columns)}%` as const : Math.floor((width - gap * (columns - 1)) / columns);
   const Content = props.answer ? Order : Steps;
@@ -52,17 +55,21 @@ interface ContentProps extends CoreProcessFramesProps {
   column: number | `${number}%`;
 }
 
+/** Görselin yanında en az bu kadar yazı kalır, yoksa cümle altına iner. Web'de `8ch`. */
+const WORDS = 80;
+
 /** Görsel ve altındaki ya da yanındaki yazı. */
 function Body({ frame, step, beside }: { frame: ProcessFrame; step?: number; beside?: number | undefined }) {
   const t = useTokens();
   const token = t.processFrames;
+  const { fontScale } = useWindowDimensions();
   return (
     <>
       <View style={beside === undefined ? undefined : { width: beside, flexShrink: 0 }}>
         <Picture source={frame.source} word={frame.word} scene={frame.scene} alt={frame.alt} ratio="4:3" corner="inner" />
       </View>
       {(frame.caption ?? step) !== undefined && (
-        <View style={[styles.text, { gap: t.space.xs }, beside === undefined ? { paddingHorizontal: token.padding, paddingBottom: step === undefined ? 0 : token.padding } : styles.grow]}>
+        <View style={[styles.text, { gap: t.space.xs }, beside === undefined ? { paddingHorizontal: token.padding, paddingBottom: step === undefined ? 0 : token.padding }  : [styles.words, { flexBasis: WORDS * fontScale }]]}>
           {step !== undefined && (
             <Text aria-hidden style={[token.number, { color: token.numberColor }]}>
               {step}
@@ -118,6 +125,11 @@ function Order({ label, frames, answer, onOrder, checked, size, strip, column }:
   const y = useSharedValue(0);
   const byId = (id: string) => frames.find((frame) => frame.id === id)!;
   const moved = (id: string, to: number) => announce(messages.moved(nameOf(byId(id)), to + 1, order.length));
+
+  // Denetimin sonucu ekranda kartlarda görünür, okuyucuya burada tek cümleyle söylenir.
+  const right = order.filter((id) => game.status(id) === 'correct').length;
+  const judged = game.isDone || order.some((id) => game.status(id) === 'not-yet');
+  useAnnounce(judged ? messages.result(right, order.length) : undefined, useRef(false));
 
   const step = (id: string, to: number | undefined) => {
     if (to === undefined) return;
@@ -226,11 +238,11 @@ function Order({ label, frames, answer, onOrder, checked, size, strip, column }:
                     ]}
                   >
                     <StateLayer {...faceState(t, isHeld ? 'selected' : status)} radius={token.radius} />
-                    <View style={[styles.grip, { gap: token.innerGap }, !strip && styles.beside]}>
+                    <View style={[styles.grip, { gap: token.innerGap }, !strip && [styles.beside, styles.wrap]]}>
                       <Body frame={frame} beside={strip ? undefined : token.picture[size]} />
                     </View>
-                    {/* Butonların yeri hep ayrılır: kart yerini bulunca yazı kaymaz. */}
-                    <View style={[strip ? styles.across : styles.down, { gap: t.space.xs, minWidth: t.size.control.md, minHeight: strip ? t.size.control.md : 2 * t.size.control.md + t.space.xs }]}>
+                    {/* Butonların yeri hep ayrılır: kart yerini bulunca yazı kaymaz. Üstlerindeki boşluk köşeye basılan işaretindir. */}
+                    <View style={[strip ? styles.across : styles.down, { gap: t.space.xs, minWidth: t.size.control.md, minHeight: strip ? t.size.control.md : 2 * t.size.control.md + t.space.xs, marginTop: strip ? 0 : token.badgeRoom }]}>
                       {status !== 'correct' &&
                         ([-1, 1] as const).map((by) => (
                           <IconButton
@@ -244,10 +256,7 @@ function Order({ label, frames, answer, onOrder, checked, size, strip, column }:
                           />
                         ))}
                     </View>
-                    {/* İşaret görselin üstüne basılır, cümleyi örtmez. */}
-                    <View pointerEvents="none" style={[styles.badge, { width: strip ? undefined : token.picture[size] + 2 * token.padding, right: strip ? 0 : undefined }]}>
-                      <FaceBadge status={status} label={status ? messages[status] : undefined} />
-                    </View>
+                    <FaceBadge status={status} label={status ? messages[status] : undefined} />
                   </Animated.View>
                 </Follow>
               </Animated.View>
@@ -270,13 +279,15 @@ const styles = StyleSheet.create({
   list: { flexDirection: 'row', flexWrap: 'wrap' },
   card: { flexGrow: 1, borderCurve: 'continuous' },
   beside: { flexDirection: 'row', alignItems: 'center' },
+  wrap: { flexWrap: 'wrap' },
+  // Daralabilseydi Yoga tabanını 0 sayar, cümle görselin altına inmek yerine ezilirdi.
+  words: { flexGrow: 1, flexShrink: 0, maxWidth: '100%' },
   grip: { flexGrow: 1, flexShrink: 1, minWidth: 0 },
   grow: { flexGrow: 1, flexShrink: 1, minWidth: 0 },
   text: { flexDirection: 'row', alignItems: 'baseline' },
   caption: { flexShrink: 1 },
   across: { flexDirection: 'row', justifyContent: 'space-between' },
   down: { justifyContent: 'center' },
-  badge: { position: 'absolute', top: 0, left: 0 },
   held: { position: 'absolute' },
   slot: { borderStyle: 'dashed', borderCurve: 'continuous' },
 });

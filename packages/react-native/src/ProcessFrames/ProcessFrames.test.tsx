@@ -72,4 +72,14 @@ describe('ProcessFrames', () => {
     expect(onOrder).not.toHaveBeenCalled();
     expect(getAllByRole('img').map((item) => item.props['aria-label'])).toEqual(['picture b', 'picture a', 'picture c', 'picture d']);
   });
+
+  it('denetimin sonucu tek cümleyle duyurulur, ilk çizimde susar', async () => {
+    const say = jest.spyOn(AccessibilityInfo, 'announceForAccessibilityWithOptions').mockImplementation(() => {});
+    say.mockClear();
+    const { update } = await render(<ProcessFrames {...props('bacd')} />);
+    expect(say).not.toHaveBeenCalled();
+    await update(<ProcessFrames {...props('bacd', { checked: true })} />);
+    expect(say.mock.calls.map(([text]) => text)).toEqual(['2 of 4 in place. Not yet.']);
+    say.mockRestore();
+  });
 });

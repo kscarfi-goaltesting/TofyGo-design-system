@@ -6,6 +6,17 @@
       "$value": "{space.sm}",
       "$description": "Kartlar arası"
     },
+    "least": {
+      "$type": "dimension",
+      "$description": "Bir kartın en dar yeri. Yazıyla birlikte büyür",
+      "$value": {
+        "value": 128,
+        "unit": "px"
+      },
+      "$extensions": {
+        "com.tofygo.with-text": true
+      }
+    },
     "padding": {
       "$type": "dimension",
       "$value": {
@@ -25,6 +36,14 @@
         "unit": "px"
       },
       "$description": "Görsel, yazı ve butonların arası"
+    },
+    "badge-room": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$description": "Alt alta dizilen kartta taşıma butonlarının üstünde, köşedeki işarete kalan yer"
     },
     "picture": {
       "md": {

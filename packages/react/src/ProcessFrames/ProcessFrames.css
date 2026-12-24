@@ -11,6 +11,7 @@
   max-inline-size: var(--_width);
   --_picture: var(--tg-process-frames-picture-md);
   --_width: var(--tg-process-frames-width-md);
+  --_most: 2;
 }
 
 .tg-process-frames:where([data-size='lg']) {
@@ -21,7 +22,8 @@
 .tg-process-frames__list {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* token-dışı: en çok `--_most` sütun ve yuvarlama payı. Sütun yazıyla birlikte genişler; büyük yazıda kelime bölünmez, kareler alt alta iner */
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, max(var(--tg-process-frames-least), (100% - (var(--_most) - 1) * var(--tg-process-frames-gap)) / var(--_most) - 0.05px)), 1fr));
   gap: var(--tg-process-frames-gap);
   margin: 0;
   padding: 0;
@@ -29,7 +31,7 @@
 }
 
 .tg-process-frames:where([data-size='lg'], [data-order]) .tg-process-frames__list {
-  grid-template-columns: minmax(0, 1fr);
+  --_most: 1;
 }
 
 .tg-process-frames__item {
@@ -86,7 +88,7 @@
 .tg-process-frames__grip {
   display: flex;
   flex: 1 1 0;
-  flex-direction: inherit;
+  flex-flow: row wrap;
   gap: inherit;
   align-items: center;
   min-inline-size: 0;
@@ -103,7 +105,8 @@
 }
 
 .tg-process-frames__grip :where(.tg-process-frames__text) {
-  flex: 1 1 0;
+  /* token-dışı: ölçü yazının kendisidir. Görselin yanında sekiz harf sığmazsa cümle altına iner */
+  flex: 1 1 8ch;
   padding: 0;
 }
 
@@ -111,21 +114,14 @@
   cursor: auto;
 }
 
-/* Butonların yeri hep ayrılır: kart yerini bulunca yazı kaymaz. */
+/* Butonların yeri hep ayrılır: kart yerini bulunca yazı kaymaz. Üstlerindeki boşluk köşeye basılan işaretindir. */
 .tg-process-frames__moves {
   display: grid;
   flex: none;
   gap: var(--tg-space-xs);
   min-inline-size: var(--tg-size-control-md);
   min-block-size: calc(var(--tg-size-control-md) * 2 + var(--tg-space-xs));
-}
-
-/* İşaret görselin üstüne basılır, cümleyi örtmez. */
-.tg-process-frames__badge {
-  position: absolute;
-  inset-block-start: 0;
-  inset-inline-start: 0;
-  inline-size: calc(var(--_picture) + 2 * var(--tg-process-frames-padding));
+  margin-block-start: var(--tg-process-frames-badge-room);
 }
 
 .tg-process-frames__card:where([data-status='correct']) {
@@ -168,13 +164,13 @@
 
 @container (min-width: tg(breakpoint.sm)) {
   .tg-process-frames:where([data-size='lg']:not([data-order])) .tg-process-frames__list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    --_most: 2;
   }
 }
 
 @container (min-width: tg(breakpoint.md)) {
   .tg-process-frames:where([data-size]) .tg-process-frames__list {
-    grid-template-columns: repeat(var(--_across), minmax(0, 1fr));
+    --_most: var(--_across);
   }
 
   .tg-process-frames:where([data-order]) .tg-process-frames__card {
@@ -183,6 +179,7 @@
   }
 
   .tg-process-frames__grip {
+    flex-flow: column nowrap;
     align-items: stretch;
   }
 
@@ -193,17 +190,15 @@
   }
 
   .tg-process-frames__grip :where(.tg-process-frames__text) {
+    flex-basis: auto;
     padding: 0 var(--tg-process-frames-padding);
-  }
-
-  .tg-process-frames__badge {
-    inline-size: 100%;
   }
 
   .tg-process-frames__moves {
     grid-auto-flow: column;
     justify-content: space-between;
     min-block-size: var(--tg-size-control-md);
+    margin-block-start: 0;
   }
 
   /* Şeritte "önce" sola, "sonra" sağa bakar: yukarı ve aşağı oklar çeyrek tur döner. */

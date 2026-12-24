@@ -25,10 +25,14 @@ export default {
   behavior: [
     { topic: 'İki kullanım', text: '`answer` verilmezse süreç okunur ve numaralar görünür. Verilirse kareler taşınır, numara görünmez.' },
     { topic: 'Denetleme', text: '`checked` her `true` olduğunda sıra bir kez denetlenir. Kare taşınınca uygulama onu `false` yapar.' },
-    { topic: 'Yerini bulan kare', text: 'Yeşil olur ve kilitlenir. Öbür kareler onun üstünden atlayarak yer değiştirir.' },
+    { topic: 'Yerini bulan kare', text: 'Yeşil olur, sağ üst köşesine işaret basılır ve kilitlenir. Öbür kareler onun üstünden atlayarak yer değiştirir.' },
     { topic: 'Dar kap', text: 'Okunan süreç ikişer durur, `lg` boyda alt alta iner. Sıralama hep alt altadır, butonlar yukarı ve aşağı bakar.' },
+    { topic: 'Büyük yazı', text: 'Sütunlar yazıyla birlikte genişler, kareler alt alta iner. Kelime bölünmez.' },
     { topic: 'Geniş kap', text: '600 px üstünde kareler soldan sağa dizilir. Dörtten çok kare iki sıraya bölünür.' },
     { topic: 'Sürükleme', text: "Web'de görselden tutulur. Native'de kart kısa bir an basılı tutulunca kalkar, ekran kaydırması bozulmaz." },
+    { topic: 'Uzun metin', text: 'Karenin altındaki yazı alt satıra iner. Aynı sıradaki kareler birlikte uzar.' },
+    { topic: 'Boş hâl', text: 'Yoktur: en az iki kare verilir. Çizimi olmayan karede yalnızca yazı durur.' },
+    { topic: 'Hata hâli', text: 'Yanlış sıra kırmızı olmaz. Yerini bulan kareler kalır, öbürleri yeniden taşınır.' },
   ],
   motion: {
     story: 'Playable',
@@ -51,8 +55,8 @@ export default {
       { keys: 'Enter ya da Boşluk', does: 'Kareyi bir yer taşır. Odak aynı butonda kalır.' },
       { keys: 'Esc', does: 'Süren sürüklemeden vazgeçer, kare eski yerine döner.' },
     ],
-    says: ['Step 1. A river runs past a tall mountain, image', 'Move earlier: The rock stopped the water, button', 'Place 2 of 4: The rock stopped the water.'],
-    notes: ['Karenin yeri ekranda yazmaz, yalnızca okuyucuya söylenir.', 'Taşınan karenin yeni yeri duyurulur.'],
+    says: ['Step 1. A river runs past a tall mountain, image', 'Move earlier: The rock stopped the water, button', 'Place 2 of 4: The rock stopped the water.', '2 of 4 in place. Not yet.', 'Yes! All in place.'],
+    notes: ['Karenin yeri ekranda yazmaz, yalnızca okuyucuya söylenir.', 'Taşınan karenin yeni yeri duyurulur.', 'Denetimin sonucu tek cümleyle duyurulur: kaç kare yerinde, sıra tamam mı.'],
   },
   related: ['LearningImage', 'QuestionHeader', 'MatchPair', 'FeedbackBar'],
 } satisfies ComponentDoc;

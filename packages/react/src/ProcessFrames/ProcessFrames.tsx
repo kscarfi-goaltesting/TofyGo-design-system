@@ -1,10 +1,11 @@
-import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent as PressEvent } from 'react';
+import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent as PressEvent, type ReactNode } from 'react';
 import { ProcessFramesTexts, useFrameOrder, useMessages, type ProcessFrame, type ProcessFramesProps as CoreProcessFramesProps } from '@tofygo/core';
 import { ArrowDownIcon, ArrowUpIcon } from '@tofygo/icons';
 import { IconButton } from '../IconButton/IconButton.tsx';
 import { useEffects } from '../TofyProvider/context.ts';
 import { cx } from '../internal/cx.ts';
 import { Picture } from '../internal/picture.tsx';
+import { withWord } from '../internal/spoken.tsx';
 import type { WebProps } from '../internal/web-props.ts';
 import { FaceBadge } from '../internal/word-face.tsx';
 
@@ -74,7 +75,7 @@ function Order({ label, frames, answer, onOrder, checked }: ProcessFramesProps) 
   const effects = useEffects();
   const game = useFrameOrder({ ids: frames.map((frame) => frame.id), answer, checked, onOrder });
   const { order, free } = game;
-  const [note, setNote] = useState('');
+  const [note, setNote] = useState<ReactNode>(null);
   const [held, setHeld] = useState<Held | null>(null);
   const list = useRef<HTMLOListElement>(null);
   const items = useRef(new Map<string, HTMLLIElement>());
@@ -109,7 +110,7 @@ function Order({ label, frames, answer, onOrder, checked }: ProcessFramesProps) 
     if (to === undefined) return;
     remember();
     game.commit(game.place(id, to));
-    setNote(messages.moved(nameOf(byId(id)), to + 1, order.length));
+    setNote(withWord((name) => messages.moved(name, to + 1, order.length), nameOf(byId(id))));
   };
 
   const follow = useEffectEvent((event: PointerEvent) => {
@@ -146,7 +147,7 @@ function Order({ label, frames, answer, onOrder, checked }: ProcessFramesProps) 
     if (now.from.every((id, index) => id === order[index])) return;
     effects.sound('select');
     game.commit(order);
-    setNote(messages.moved(nameOf(byId(now.id)), order.indexOf(now.id) + 1, order.length));
+    setNote(withWord((name) => messages.moved(name, order.indexOf(now.id) + 1, order.length), nameOf(byId(now.id))));
   });
   // Kart taşınırken listede yer değiştirir ve olayları yitirebilir: parmak pencereden izlenir.
   useEffect(() => {
@@ -163,6 +164,9 @@ function Order({ label, frames, answer, onOrder, checked }: ProcessFramesProps) 
     drag.current = { id, x: event.clientX, y: event.clientY, from: order, begun: false };
   };
 
+  // Denetimin sonucu ekranda kartlarda görünür, okuyucuya burada tek cümleyle söylenir.
+  const right = order.filter((id) => game.status(id) === 'correct').length;
+  const judged = game.isDone || order.some((id) => game.status(id) === 'not-yet');
   return (
     <>
       <ol ref={list} className="tg-process-frames__list" aria-label={label} data-done={game.isDone || undefined}>
@@ -204,9 +208,7 @@ function Order({ label, frames, answer, onOrder, checked }: ProcessFramesProps) 
                       />
                     ))}
                 </span>
-                <span className="tg-process-frames__badge">
-                  <FaceBadge status={status} label={status && messages[status]} />
-                </span>
+                <FaceBadge status={status} label={status && messages[status]} />
               </div>
             </li>
           );
@@ -214,7 +216,7 @@ function Order({ label, frames, answer, onOrder, checked }: ProcessFramesProps) 
         })}
       </ol>
       <span className="tg-hidden" role="status">
-        {note}
+        {judged ? messages.result(right, order.length) : note}
       </span>
     </>
   );
