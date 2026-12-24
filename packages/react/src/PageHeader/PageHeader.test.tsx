@@ -56,4 +56,17 @@ describe('PageHeader', () => {
     expect(getByRole('button', { name: 'Print all pages' }).element().getBoundingClientRect().top).toBeGreaterThanOrEqual(heading.bottom);
     expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(innerWidth);
   });
+
+  it('kaptan uzun buton yazısı ikinci satıra iner, sayfayı yana taşırmaz', async () => {
+    await page.viewport(390, 800);
+    const { getByRole, container } = await render(
+      <div style={{ inlineSize: 240 }}>
+        <PageHeader title="Class 4B" action={<Button size="md">Give a task to 24 children</Button>} />
+      </div>,
+    );
+    const button = getByRole('button').element();
+    expect(button.getBoundingClientRect().width).toBeLessThanOrEqual(240);
+    expect(button.getBoundingClientRect().height).toBeGreaterThan(48);
+    expect(container.scrollWidth).toBeLessThanOrEqual(container.clientWidth);
+  });
 });

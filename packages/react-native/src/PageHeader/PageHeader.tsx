@@ -36,7 +36,7 @@ export function PageHeader({ title, description, onBack, backLabel, action, size
           {description && <Text style={[token.description, { marginTop: token.descriptionGap, maxWidth: t.measure, color: token.text }]}>{description}</Text>}
         </RowContext>
       </View>
-      {action && <View style={[beside, bare && { marginRight: -token.pull }]}>{action}</View>}
+      {action && <View style={[beside, bare ? { marginRight: -token.pull } : styles.action]}>{action}</View>}
     </View>
   );
 }
@@ -44,5 +44,7 @@ export function PageHeader({ title, description, onBack, backLabel, action, size
 const styles = StyleSheet.create({
   header: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-start' },
   beside: { flexShrink: 0, flexDirection: 'row', alignItems: 'center' },
+  // Yazısı başlık satırından uzun buton kabı aşmaz, kendi içinde ikinci satıra iner.
+  action: { maxWidth: '100%' },
   text: { flexGrow: 1, flexShrink: 1, minWidth: 0 },
 });
