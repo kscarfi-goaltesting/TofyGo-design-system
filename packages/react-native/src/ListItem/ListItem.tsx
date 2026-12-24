@@ -77,11 +77,11 @@ export function ListItem({ title, description, icon, leading, trailing, onPress,
         {(leading || icon) && (
           <View style={[styles.center, { minWidth: token.tile[key] }, !leading && { height: token.tile[key], borderRadius: token.tileRadius, backgroundColor: size === 'sm' ? 'transparent' : token.fill.tile }]}>{leading ? <RowContext value="aligned">{leading}</RowContext> : <Icon icon={icon!} />}</View>
         )}
-        {/* Sondaki bilgi yazıyla aynı satıra sığmazsa altına iner; ok satırın sonunda kalır. */}
+        {/* Başlık tek satırda kalırsa sondaki bilgi yanında durur, kalmazsa altına iner. Kural her boyda aynıdır; ok satırın sonunda kalır. */}
         <View style={[styles.body, { columnGap: token.gap[key], rowGap: token.wrapGap }]}>
-          <View style={[styles.text, { flexBasis: token.textBasis }]}>
+          <View style={[styles.text, description ? { minWidth: token.textBasis } : undefined]}>
             <NativeText style={[token.title[key], { color: ink }]}>{title}</NativeText>
-            {description && <NativeText style={[token.description[key], { color: soft }]}>{description}</NativeText>}
+            {description && <NativeText style={[token.description[key], styles.quiet, { color: soft }]}>{description}</NativeText>}
           </View>
           {hasTrailing && <View style={styles.shrink}>{words ? <NativeText style={[token.trailing, { color: soft }]}>{trailing}</NativeText> : trailing}</View>}
         </View>
@@ -123,6 +123,8 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center' },
   center: { flexShrink: 0, alignItems: 'center', justifyContent: 'center' },
   body: { ...restOfRow, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center' },
-  text: { flexGrow: 1, flexShrink: 1 },
+  text: { flexGrow: 1, flexShrink: 1, flexBasis: 'auto' },
+  // Uzun açıklama yer istemez, kalan yere sarılır: bilginin yerini yalnızca başlık belirler.
+  quiet: { width: 0, minWidth: '100%' },
   shrink: { flexShrink: 1 },
 });
