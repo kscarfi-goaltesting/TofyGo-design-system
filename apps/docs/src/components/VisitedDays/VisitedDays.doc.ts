@@ -1,0 +1,47 @@
+import type { ComponentDoc } from '../../doc.ts';
+
+export default {
+  summary: 'Bu haftanın yedi gününü izlerle, bugüne kadarki toplam günü yazıyla gösterir.',
+  when: ['Pasaportun ya da ana ekranın üstünde.', 'Gün bitince o günün izi gösterilirken.', 'Ebeveyn haftanın kaç gününde ders yapıldığını görecekse.'],
+  whenNot: [
+    { text: 'Tarih seçtirilecekse', use: 'Calendar' },
+    { text: 'Şehrin ilerlemesi gösterilecekse', use: 'PawProgress' },
+    { text: 'Toplanan ödül gösterilecekse', use: 'InkCounter' },
+  ],
+  anatomy: {
+    story: 'Today',
+    parts: [
+      { name: 'Toplam', selector: '.tg-visited-days__total', text: 'Yolda geçen gün sayısı. Arada boşluk olması sayıyı değiştirmez.' },
+      { name: 'İz', selector: '.tg-visited-days__paw', text: 'Gelinen gün dolu, öbür günler soluktur. Pazartesiyle başlar.' },
+      { name: 'Bugün', selector: '[data-today]', text: 'Adı kalındır. İzi basılana kadar kesik çizgiyle bekler.' },
+    ],
+  },
+  rules: [
+    { id: 'total', do: 'Toplam gün yazılır.', dont: '"3 day streak" yazıyor.', why: 'Zincir bir gün atlayınca sıfırlanır. Hastalanan çocuk emeğini kaybetmemeli.' },
+    { id: 'quiet-gap', do: 'Gelinmeyen gün soluk kalır.', dont: 'Altında "You missed Tuesday" yazıyor.', why: 'Boş gün bir hata değildir. Çocuğa hatırlatılmaz, ebeveyne de şikâyet edilmez.' },
+    { id: 'first-task', do: 'Bugünün izi ilk görev bitince basılır.', dont: 'Bugün gelinmiş ama izi günün sonunu bekliyor.', why: 'Kısa bir gün de gündür. Çocuk geldiği anda karşılığını görür.' },
+  ],
+  behavior: [
+    { topic: 'Hafta', text: 'Pazartesiden pazara yedi gün. Yeni haftada izler baştan başlar, toplam kalır.' },
+    { topic: 'Toplam verilmezse', text: '`days` içindeki farklı günler sayılır.' },
+    { topic: 'Dar kap', text: 'Yedi yer birlikte daralır, alt satıra inmez.' },
+    { topic: 'İlk gün', text: 'Hiç gün yokken "Ready for day one." yazar.' },
+  ],
+  motion: {
+    story: 'Today',
+    moments: [{ when: 'Günün ilk görevi bitince', what: 'Bugünün izi küçükten gelir ve yerine oturur. Öbür izler kıpırdamaz.', tokens: ['motion.place', 'motion.fade'] }],
+  },
+  writing: {
+    rules: ['"Streak", "chain" ve "missed" yazılmaz.', 'Sayı toplam gündür.'],
+    examples: [
+      { audience: 'child', good: '23 days on the road', bad: "Don't break your streak!" },
+      { audience: 'adult', good: '3 days this week', bad: 'Missed 4 days' },
+    ],
+  },
+  accessibility: {
+    keyboard: [],
+    says: ['23 days on the road', 'This week, list, 7 items', 'Monday, paw print', 'Tuesday', 'Thursday, today, paw print'],
+    notes: ['Gelinmeyen günde yalnızca günün adı okunur.', 'İz renkle birlikte koyulukla da ayrılır, gri tonda okunur.'],
+  },
+  related: ['DayDone', 'PassportPage', 'InkCounter', 'ReportBars'],
+} satisfies ComponentDoc;

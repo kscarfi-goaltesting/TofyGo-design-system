@@ -1,0 +1,44 @@
+import { describe, expect, it } from 'vitest';
+import { expectNoAxeProblems, render } from '../../test/render.tsx';
+import { VisitedDays } from './VisitedDays.tsx';
+
+// 23 Aralık 2026 çarşambadır.
+const today = '2026-12-23';
+
+describe('VisitedDays', () => {
+  it('pazartesiden pazara yedi iz okur, gelinmeyen günü adıyla bırakır', async () => {
+    const { container, getByRole } = await render(<VisitedDays days={['2026-12-21', today]} today={today} />);
+    await expect.element(getByRole('list', { name: 'This week' })).toBeVisible();
+    const said = [...container.querySelectorAll('li')].map((day) => day.querySelector('.tg-hidden')!.textContent);
+    expect(said).toEqual(['Monday, paw print', 'Tuesday', 'Wednesday, today, paw print', 'Thursday', 'Friday', 'Saturday', 'Sunday']);
+    await expectNoAxeProblems(container);
+  });
+
+  it('toplam günü yazar, zincir saymaz', async () => {
+    const { container, update } = await render(<VisitedDays days={['2026-12-01', '2026-12-01', '2026-12-21']} today={today} />);
+    expect(container.querySelector('p')!.textContent).toBe('2 days on the road');
+    await update(<VisitedDays days={[]} today={today} />);
+    expect(container.querySelector('p')!.textContent).toBe('Ready for day one.');
+    await update(<VisitedDays days={[today]} total={23} today={today} />);
+    expect(container.querySelector('p')!.textContent).toBe('23 days on the road');
+  });
+
+  it('yalnızca gözün önünde basılan iz oynar', async () => {
+    const { container, update } = await render(<VisitedDays days={['2026-12-21']} today={today} />);
+    expect(container.querySelector('[data-new]')).toBeNull();
+    await update(<VisitedDays days={['2026-12-21', today]} today={today} />);
+    expect(container.querySelectorAll('[data-new]')).toHaveLength(1);
+    expect(container.querySelector('[data-new]')!.hasAttribute('data-today')).toBe(true);
+  });
+
+  it('dar kapta yedisi birlikte daralır, taşmaz', async () => {
+    const { container } = await render(
+      <div style={{ inlineSize: 280 }}>
+        <VisitedDays days={[today]} today={today} size="lg" />
+      </div>,
+    );
+    const week = container.querySelector('ol')!;
+    expect(week.scrollWidth).toBeLessThanOrEqual(280);
+    expect(new Set([...week.children].map((day) => Math.round(day.getBoundingClientRect().width))).size).toBe(1);
+  });
+});
