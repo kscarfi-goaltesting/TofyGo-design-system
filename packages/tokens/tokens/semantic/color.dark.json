@@ -425,7 +425,7 @@
   "game": {
     "1": {
       "$type": "color",
-      "$value": "{ref.street-light.900}",
+      "$value": "{ref.passport.700}",
       "$description": "Oyun kartı, yalnızca süs"
     },
     "2": {
