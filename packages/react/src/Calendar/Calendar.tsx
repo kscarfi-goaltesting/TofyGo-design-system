@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef, useState, type Ref, type RefObject } from 'rea
 import { parseDate } from '@internationalized/date';
 import { Calendar as AriaCalendar, CalendarCell, CalendarGrid, CalendarGridBody, CalendarGridHeader, CalendarHeaderCell } from 'react-aria-components/Calendar';
 import { I18nProvider } from 'react-aria-components/I18nProvider';
-import { CalendarTexts, commonTexts, formatDay, monthWeeks, useCalendarView, useLocale, useMessages, type CalendarPart, type CalendarProps as CoreCalendarProps, type CalendarSize, type DayString } from '@tofygo/core';
+import { CalendarTexts, commonTexts, formatDay, monthWeeks, useCalendarView, useLocale, useMessages, weekdayIndex, weekdayNames, type CalendarPart, type CalendarProps as CoreCalendarProps, type DayString } from '@tofygo/core';
 import { ChevronLeftIcon, ChevronRightIcon, InfoIcon } from '@tofygo/icons';
 import { Heading } from '../Heading/Heading.tsx';
 import { Icon } from '../Icon/Icon.tsx';
@@ -19,14 +19,22 @@ export interface CalendarProps extends CoreCalendarProps, WebProps<HTMLDivElemen
 
 type View = ReturnType<typeof useCalendarView>;
 
+interface GridProps {
+  /** Takvimin kökü. */
+  root: RefObject<HTMLElement | null>;
+  /** Doğan ızgara odağı alsın mı? */
+  refocus: RefObject<boolean>;
+  view: View;
+}
+
 export function Calendar({ label, value, defaultValue, onChange, min, max, isUnavailable, size = 'md', testID, className, id, ref }: CalendarProps) {
   const messages = useMessages(CalendarTexts);
   const common = useMessages(commonTexts);
   const { locale, tag } = useLocale();
   const root = useRef<HTMLDivElement>(null);
-  const narrow = useNarrow(root, size);
-  /** Ay ya da yıl seçildi: basılan kutu kaybolur, odak yeni ızgaraya geçer. */
+  /** Odaktaki kutu kaybolacak: ay ya da yıl seçildi, ya da kap değişince biçim değişti. Odak yeni ızgaraya geçer. */
   const refocus = useRef(false);
+  const narrow = useNarrow(root, refocus);
   const view = useCalendarView({ value, defaultValue, onChange, min, max, isUnavailable }, locale);
   const part = narrow ? view.part : 'day';
   const { previousMonth, nextMonth } = messages;
@@ -44,22 +52,24 @@ export function Calendar({ label, value, defaultValue, onChange, min, max, isUna
           options={(['day', 'month', 'year'] as const).map((each) => ({ value: each, label: messages[each] }))}
         />
       )}
-      <div className="tg-calendar__head">
-        <IconButton icon={ChevronLeftIcon} label={part === 'day' ? previousMonth : previous} size="md" disabled={!view.canPrevious} onPress={() => view.step(-1)} />
-        <div className="tg-calendar__title" aria-live="polite">
-          <Heading level={3} size="card" align="center">
-            {view.title}
-          </Heading>
+      <div className="tg-calendar__month">
+        <div className="tg-calendar__head">
+          <IconButton icon={ChevronLeftIcon} label={part === 'day' ? previousMonth : previous} size="md" disabled={!view.canPrevious} onPress={() => view.step(-1)} />
+          <div className="tg-calendar__title" aria-live="polite">
+            <Heading level={3} size="card" align="center">
+              {view.title}
+            </Heading>
+          </div>
+          <IconButton icon={ChevronRightIcon} label={part === 'day' ? nextMonth : next} size="md" disabled={!view.canNext} onPress={() => view.step(1)} />
         </div>
-        <IconButton icon={ChevronRightIcon} label={part === 'day' ? nextMonth : next} size="md" disabled={!view.canNext} onPress={() => view.step(1)} />
+        {narrow ? (
+          <Parts key={part} root={root} view={view} refocus={refocus} />
+        ) : (
+          <I18nProvider locale={tag}>
+            <Month root={root} refocus={refocus} view={view} label={label} min={min} max={max} isUnavailable={isUnavailable} />
+          </I18nProvider>
+        )}
       </div>
-      {narrow ? (
-        <Parts key={part} view={view} refocus={refocus} />
-      ) : (
-        <I18nProvider locale={tag}>
-          <Month view={view} label={label} min={min} max={max} isUnavailable={isUnavailable} />
-        </I18nProvider>
-      )}
       <p className="tg-calendar__about" aria-live="polite">
         {view.asksUnavailable && <Icon icon={InfoIcon} tone="info" />}
         {about}
@@ -68,8 +78,8 @@ export function Calendar({ label, value, defaultValue, onChange, min, max, isUna
   );
 }
 
-/** Yedi gün kutusu ve aralarındaki boşluk kaba sığmıyor mu? Ölçü token'dandır; ekran çizilmeden bir kez, sonra kap değiştikçe bakılır. */
-function useNarrow(root: RefObject<HTMLElement | null>, size: CalendarSize): boolean {
+/** Yedi gün kutusu, kabın iki yanına taşabildiği payla birlikte de sığmıyor mu? Ölçü token'dandır; ekran çizilmeden bir kez, sonra kap değiştikçe bakılır. */
+function useNarrow(root: RefObject<HTMLElement | null>, refocus: RefObject<boolean>): boolean {
   const [narrow, setNarrow] = useState(false);
   useLayoutEffect(() => {
     const box = root.current;
@@ -77,38 +87,54 @@ function useNarrow(root: RefObject<HTMLElement | null>, size: CalendarSize): boo
     const measure = () => {
       if (box.offsetWidth === 0) return;
       const style = getComputedStyle(box);
-      const [day, gap] = [`--tg-calendar-day-${size}`, '--tg-calendar-gap'].map((name) => parseFloat(style.getPropertyValue(name))) as [number, number];
-      setNarrow(box.offsetWidth < 7 * day + 6 * gap);
+      const [day, overhang] = ['--tg-calendar-day-md', '--tg-calendar-overhang'].map((name) => parseFloat(style.getPropertyValue(name))) as [number, number];
+      setNarrow(box.offsetWidth + 2 * overhang < 7 * day);
     };
     measure();
     const observer = new ResizeObserver(measure);
     observer.observe(box);
     return () => observer.disconnect();
-  }, [root, size]);
+  }, [root]);
+  useLayoutEffect(() => {
+    if (refocus.current) root.current?.querySelector<HTMLElement>('.tg-calendar__day[tabindex="0"]')?.focus({ preventScroll: true });
+    refocus.current = false;
+  }, [narrow, root, refocus]);
   return narrow;
 }
 
-/** Günün yüzü: sayı, bugünse altında kelime, seçiliyse Passport zemin. */
-function DayFace({ day, view }: { day: DayString; view: View }) {
-  const messages = useMessages(commonTexts);
+/** Izgara sökülürken odak bir günündeyse bunu yazar: açılan panelde odak kaybolan güne değil yenisine geçer. */
+function useHandover(root: RefObject<HTMLElement | null>, refocus: RefObject<boolean>) {
+  useLayoutEffect(
+    () => () => {
+      const at = document.activeElement;
+      if (at?.matches('.tg-calendar__day') && root.current?.contains(at)) refocus.current = true;
+    },
+    [root, refocus],
+  );
+}
+
+/** Günün yüzü: sayı, bugünse çerçeve ve nokta, seçiliyse Passport zemin. Hafta satırı yoksa günün adı altında yazar. */
+function DayFace({ day, view, weekday }: { day: DayString; view: View; weekday?: string | undefined }) {
   const { selected, today } = view.stateOf(day);
   return (
     <>
       <span className="tg-state" data-visible={selected || undefined} />
+      {today && <span className="tg-calendar__today" />}
       {Number(day.slice(8))}
-      {/* Kelimeyi günün adı zaten söyler; yazı CSS'ten gelir, iki kez okunmaz. */}
-      {today && <span className="tg-calendar__word" data-word={messages.today} />}
+      {/* Butonun adında zaten vardır; yazı CSS'ten gelir, iki kez okunmaz. */}
+      {weekday && <span className="tg-calendar__name" data-word={weekday} />}
     </>
   );
 }
 
 /** Geniş biçim: haftanın günleriyle ay ızgarası. Klavye, odak ve okuyucu React Aria'dan gelir. */
-function Month({ view, label, min, max, isUnavailable }: { view: View; label: string } & Pick<CoreCalendarProps, 'min' | 'max' | 'isUnavailable'>) {
+function Month({ root, refocus, view, label, min, max, isUnavailable }: GridProps & { label: string } & Pick<CoreCalendarProps, 'min' | 'max' | 'isUnavailable'>) {
+  useHandover(root, refocus);
   const effects = useEffects();
   return (
     <AriaCalendar
       aria-label={label}
-      className="tg-calendar__month"
+      className="tg-calendar__weeks"
       // React Aria kapalı günün odak olayını yutar; klavyeyle gelişi `onFocusChange`, dokunuşu burası duyar.
       onClick={({ target }) => {
         const day = target instanceof Element && target.closest<HTMLElement>('[data-unavailable]')?.dataset.day;
@@ -133,9 +159,8 @@ function Month({ view, label, min, max, isUnavailable }: { view: View; label: st
         <CalendarGridBody>
           {(date) => {
             const day = date.toString();
-            const { today } = view.stateOf(day);
             return (
-              <CalendarCell date={date} data-day={day} className="tg-calendar__day tg-press" data-today={today || undefined}>
+              <CalendarCell date={date} data-day={day} className="tg-calendar__day tg-press">
                 {({ isOutsideMonth }) => !isOutsideMonth && <DayFace day={day} view={view} />}
               </CalendarCell>
             );
@@ -147,12 +172,14 @@ function Month({ view, label, min, max, isUnavailable }: { view: View; label: st
 }
 
 /** Dar biçim: gün, ay ya da yıl. Ay ya da yıl seçilince sıradaki parçaya geçilir. */
-function Parts({ view, refocus }: { view: View; refocus: RefObject<boolean> }) {
+function Parts({ root, refocus, view }: GridProps) {
+  useHandover(root, refocus);
   const messages = useMessages(commonTexts);
   const { locale } = useLocale();
   const grid = useRef<HTMLDivElement>(null);
   const { part, cursor } = view;
   const [year, month] = cursor.split('-').map(Number) as [number, number];
+  const weekdays = weekdayNames(locale, 'short');
   const days = part === 'day' ? monthWeeks(year, month).flatMap((week) => week.filter((each) => each.inMonth).map((each) => view.stateOf(each.day))) : [];
   const items =
     part === 'day'
@@ -162,10 +189,9 @@ function Parts({ view, refocus }: { view: View; refocus: RefObject<boolean> }) {
           open: each.inRange,
           unavailable: each.unavailable,
           selected: each.selected,
-          today: each.today,
           onPress: () => view.pick(each.day),
           onFocus: () => view.look(each.day),
-          face: <DayFace day={each.day} view={view} />,
+          face: <DayFace day={each.day} view={view} weekday={weekdays[weekdayIndex(each.day)]} />,
         }))
       : view.choices.map((each) => ({
           key: each.key,
@@ -173,7 +199,6 @@ function Parts({ view, refocus }: { view: View; refocus: RefObject<boolean> }) {
           open: each.open,
           unavailable: false,
           selected: each.selected,
-          today: false,
           onPress: () => {
             refocus.current = true;
             each.go();
@@ -220,7 +245,6 @@ interface PartProps {
   open: boolean;
   unavailable: boolean;
   selected: boolean;
-  today: boolean;
   onPress: () => void;
   onFocus: () => void;
   tabIndex: number;
@@ -228,7 +252,7 @@ interface PartProps {
   children: React.ReactNode;
 }
 
-function Part({ name, open, unavailable, selected, today, onPress, onFocus, tabIndex, ref, children }: PartProps) {
+function Part({ name, open, unavailable, selected, onPress, onFocus, tabIndex, ref, children }: PartProps) {
   const inactive = !open || unavailable;
   const { props } = usePress<HTMLButtonElement>({ onPress, inactive, sound: 'select', ref });
   return (
@@ -241,7 +265,6 @@ function Part({ name, open, unavailable, selected, today, onPress, onFocus, tabI
       aria-disabled={inactive || undefined}
       data-disabled={!open || undefined}
       data-unavailable={unavailable || undefined}
-      data-today={today || undefined}
       data-selected={selected || undefined}
       tabIndex={tabIndex}
       onFocus={onFocus}

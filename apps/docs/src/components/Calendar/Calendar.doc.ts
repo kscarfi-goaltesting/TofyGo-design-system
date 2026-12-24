@@ -11,13 +11,13 @@ export default {
   ],
   anatomy: {
     story: 'Default',
-    width: 360,
+    width: 440,
     parts: [
       { name: 'Ay adı', selector: '.tg-calendar__title', text: 'Gösterilen ay ve yıl.' },
       { name: 'Oklar', selector: '.tg-calendar__head .tg-icon-button', text: 'Önceki ve sonraki ay. Sınıra gelince kapanır.' },
+      { name: 'Hafta günü', selector: '.tg-calendar__weekday', text: 'Her sütunun başında durur. Hafta pazartesi başlar.' },
       { name: 'Seçili gün', selector: '.tg-calendar__day[data-selected]', text: 'Dolu Passport yastık.' },
-      { name: 'Bugün', selector: '.tg-calendar__day[data-today]', text: 'Çerçevesi ve altında kelimesi vardır.' },
-      { name: 'Cümle', selector: '.tg-calendar__about', text: 'Gün seçilemiyorsa nedeni, dar kapta seçilen günün tam adı.' },
+      { name: 'Bugün', selector: '.tg-calendar__today', text: 'İnce bir çerçevesi ve sayının altında bir noktası vardır.' },
     ],
   },
   rules: [
@@ -26,12 +26,17 @@ export default {
     { id: 'clear-label', do: 'Ad, günün ne günü olduğunu söylüyor: "Report day".', dont: 'Ad yalnızca "Date".', why: 'Ekran okuyucu ızgaraya girerken bu adı söyler. "Date" hiçbir şey anlatmaz.' },
   ],
   behavior: [
-    { topic: 'Dar kap', text: 'Yedi gün 384 px ister. Daha dar kapta gün, ay ve yıl ayrı ayrı seçilir. Yıl seçilince aya, ay seçilince güne geçilir.' },
+    { topic: 'Dar kap', text: 'Yedi gün 336 px ister. Kap 304 px olunca da sığar: kutular iki yandaki boşluğa en çok 16 px taşar.' },
+    { topic: 'Daha dar kap', text: 'Gün, ay ve yıl ayrı ayrı seçilir. Her sayının altında günün adı yazar. Yıl seçilince aya, ay seçilince güne geçilir.' },
+    { topic: 'Telefonda', text: 'Takvimi karta koyma, doğrudan ekrana koy. Kartın içine yedi gün sığmaz.' },
+    { topic: 'Alttaki cümle', text: 'Gün seçilemiyorsa nedeni yazar. Dar kapta seçilen günün tam adı da burada durur.' },
     { topic: 'Değer ne zaman değişir', text: 'Yalnızca bir güne basınca. Ay ya da yıl değiştirmek takvimi çevirir, seçimi bozmaz.' },
     { topic: 'Kapalı günler', text: '`min` ve `max` dışındaki gün basılmaz. `isUnavailable` olan günün üstüne gelinir ve nedeni altta yazar.' },
-    { topic: 'Değer yokken', text: 'Takvim bugünün ayında açılır. Bugün sınırın dışındaysa en yakın güne gider.' },
+    { topic: 'Boş hâl', text: 'Gün seçilmemişse takvim bugünün ayında açılır. Bugün sınırın dışındaysa en yakın güne gider.' },
     { topic: 'Hafta', text: 'Her dilde pazartesi başlar.' },
     { topic: 'Saat dilimi', text: 'Gün `2026-12-23` yazısıyla taşınır. Başka ülkede açılınca bir gün kaymaz.' },
+    { topic: 'Uzun metin', text: 'Yoktur: gün sayıdır, ay adı iki satıra bölünmeden sığar.' },
+    { topic: 'Hata hâli', text: 'Yoktur: seçilemeyen gün basılmaz. Nedeni takvimin altında yazar.' },
   ],
   motion: {
     story: 'Default',
@@ -54,7 +59,7 @@ export default {
       { keys: 'Enter ya da Boşluk', does: 'Günü seçer.' },
     ],
     says: ['Report day, group', 'December 2026, heading', 'Thursday, December 24, 2026, Today, button'],
-    notes: ['Her gün haftanın günüyle birlikte okunur.', 'Seçilemeyen günün üstü çizilidir; yalnızca renkle anlatılmaz.'],
+    notes: ['"Bugün" kelimesi hücrede yazmaz, günün adında okunur.', 'Her gün haftanın günüyle birlikte okunur.', 'Seçilemeyen günün üstü çizilidir; yalnızca renkle anlatılmaz.'],
   },
   related: ['DatePicker', 'TimePicker', 'VisitedDays', 'SegmentedControl'],
 } satisfies ComponentDoc;

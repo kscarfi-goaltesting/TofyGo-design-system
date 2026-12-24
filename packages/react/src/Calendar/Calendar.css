@@ -3,7 +3,7 @@
   gap: var(--tg-calendar-section-gap);
   inline-size: 100%;
   min-inline-size: 0;
-  max-inline-size: calc(7 * var(--_day) + 6 * var(--tg-calendar-gap));
+  max-inline-size: calc(7 * var(--_day));
   color: var(--tg-calendar-text-default);
   --_day: var(--tg-calendar-day-md);
   --_corner: var(--tg-calendar-radius-md);
@@ -25,16 +25,26 @@
   align-items: center;
 }
 
+/* Gün kutusu 48 px, içindeki sayı 20 px'tir: kutular kabın iç boşluğuna taşınca sayılar yazıyla aynı hizada başlar ve yedi gün telefona sığar. */
 .tg-calendar__month {
+  display: grid;
+  gap: var(--tg-calendar-gap);
+  min-inline-size: 0;
+  margin-inline: min(0px, calc((100% - 7 * var(--tg-calendar-day-md)) / 2));
+}
+
+.tg-calendar:where([data-narrow]) .tg-calendar__month {
+  margin-inline: 0;
+}
+
+.tg-calendar__weeks {
   min-inline-size: 0;
 }
 
-/* Hücre aralığı tablonun dışına da eklenir; eksi boşluk onu geri alır ve ilk sütun kenara oturur. */
+/* Günler bitişiktir: dokunulan yer boşluğa düşmez. Aralığı yastığın içeriden çizilmesi verir. */
 .tg-calendar__grid {
-  inline-size: calc(100% + 2 * var(--tg-calendar-gap));
-  margin: calc(-1 * var(--tg-calendar-gap));
-  border-spacing: var(--tg-calendar-gap);
-  border-collapse: separate;
+  inline-size: 100%;
+  border-spacing: 0;
   table-layout: fixed;
 }
 
@@ -44,9 +54,17 @@
 }
 
 .tg-calendar__weekday {
+  padding-block-end: var(--tg-calendar-gap);
   color: var(--tg-calendar-text-soft);
   font: var(--tg-calendar-weekday);
   text-align: center;
+}
+
+/* React Aria'nın dokunmatik ekran okuyucu için en sona koyduğu görünmez "sonraki ay" butonu. Kendi kutusu da bir nokta kadardır, günlerin üstüne binmez. */
+.tg-calendar__weeks button {
+  inline-size: 1px; /* token-dışı: yalnızca ekran okuyucu içindir, görünmez */
+  padding: 0;
+  border: 0;
 }
 
 .tg-calendar__parts {
@@ -93,42 +111,86 @@
   min-block-size: var(--_day);
   margin: 0;
   padding: 0;
-  border: var(--_line) solid var(--_border);
+  border: 0;
   border-radius: var(--_radius);
   background: none;
   color: var(--_ink);
   font: var(--_type);
   white-space: nowrap;
-  --_line: var(--tg-line-width-control);
   --_radius: var(--_corner);
-  --_border: transparent;
   --_ink: inherit;
+  --_soft: var(--tg-calendar-text-soft);
   --_pressed: var(--tg-calendar-pressed);
   --_state-fill: var(--tg-calendar-selected);
 }
 
-/* Bugün: çerçeve ve altında kelimesi. */
-.tg-calendar__day:where([data-today]) {
-  --_border: var(--tg-calendar-today);
+/* Yastık kutunun biraz içinde durur: komşu iki gün birbirine değmez. */
+.tg-calendar__day::before,
+.tg-calendar__day > .tg-state,
+.tg-calendar__today {
+  inset: var(--tg-calendar-inset);
+  border-radius: var(--_radius);
 }
 
-.tg-calendar__word {
-  font: var(--tg-calendar-word);
+.tg-calendar__day:focus-visible {
+  z-index: 1;
+  outline-offset: calc(var(--tg-offset-focus) - var(--tg-calendar-inset));
+}
+
+/* Bugün: ince çerçeve ve altında bir nokta. Kelimesi günün adındadır. */
+.tg-calendar__today {
+  position: absolute;
+  z-index: -1;
+  border: var(--tg-line-width-control) solid var(--tg-calendar-today);
+  pointer-events: none;
+}
+
+.tg-calendar__today::after {
+  position: absolute;
+  inset-block-end: var(--tg-calendar-dot-gap);
+  inset-inline-start: calc(50% - var(--tg-calendar-dot) / 2);
+  inline-size: var(--tg-calendar-dot);
+  block-size: var(--tg-calendar-dot);
+  border-radius: var(--tg-radius-full);
+  background-color: var(--tg-calendar-today);
+  content: '';
+}
+
+/* Dar biçimde altta günün adı vardır, nokta köşeye geçer. */
+.tg-calendar__parts .tg-calendar__today::after {
+  inset-block: var(--tg-calendar-gap) auto;
+  inset-inline: auto var(--tg-calendar-dot-gap);
+}
+
+.tg-calendar__day:where([data-selected]) > .tg-calendar__today {
+  border-color: transparent;
+}
+
+.tg-calendar__day:where([data-selected]) > .tg-calendar__today::after {
+  background-color: var(--tg-calendar-text-selected);
+}
+
+/* Hafta satırı olmayan dar biçimde günün adı sayının altındadır. */
+.tg-calendar__name {
+  color: var(--_soft);
+  font: var(--tg-calendar-weekday);
   line-height: 1;
 }
 
-.tg-calendar__word::before {
+.tg-calendar__name::before {
   content: attr(data-word);
 }
 
 .tg-calendar__day:where([data-selected]) {
   font: var(--_strong);
   --_ink: var(--tg-calendar-text-selected);
+  --_soft: currentcolor;
 }
 
 .tg-calendar__day:where([data-disabled], [data-unavailable]) {
   cursor: not-allowed;
   --_ink: var(--tg-calendar-text-disabled);
+  --_soft: currentcolor;
   --_pressed: transparent;
 }
 
@@ -156,8 +218,8 @@
 }
 
 @media (forced-colors: active) {
-  .tg-calendar__day:where([data-selected]) {
-    border-color: Highlight;
+  .tg-calendar__today::after {
+    background-color: CanvasText;
   }
 
   .tg-calendar__day:where([data-disabled], [data-unavailable]) {

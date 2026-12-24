@@ -1,4 +1,5 @@
 import { fireEvent, userEvent } from '@testing-library/react-native';
+import { today } from '@tofygo/core';
 import { render } from '../../test/render.tsx';
 import { Calendar, type CalendarProps } from './Calendar.tsx';
 
@@ -29,9 +30,23 @@ describe('Calendar', () => {
     expect(getByRole('button', { name: 'Monday, January 11, 2027' })).toBeDisabled();
   });
 
+  it('360 px telefonda da yedi sütundur: kutular iç boşluğa taşar', async () => {
+    const { getByText, queryByRole } = await show(312);
+    expect(getByText('Mon', { includeHiddenElements: true })).toBeOnTheScreen();
+    expect(queryByRole('radio')).toBeNull();
+  });
+
+  it('bugünün kelimesi hücrede değil adındadır', async () => {
+    const { getByRole, queryByText } = await show(400, { defaultValue: null });
+    expect(getByRole('button', { name: /, Today$/ })).toHaveTextContent(String(Number(today().slice(8))));
+    expect(queryByText(/Today/)).toBeNull();
+  });
+
   it('dar kapta yıl, ay ve gün ayrı seçilir', async () => {
     const onChange = jest.fn();
-    const { getByRole, getByText } = await show(310, { onChange });
+    const { getByRole, getByText, getAllByText } = await show(303, { onChange });
+    expect(getByRole('button', { name: 'Thursday, December 31, 2026' })).toHaveTextContent('31');
+    expect(getAllByText('Thu', { includeHiddenElements: true })).toHaveLength(5);
     await user.press(getByRole('radio', { name: 'Year' }));
     await user.press(getByRole('button', { name: '2027' }));
     await user.press(getByRole('button', { name: 'February 2027' }));

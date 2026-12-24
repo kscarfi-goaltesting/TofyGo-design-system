@@ -48,7 +48,7 @@ describe('Calendar', () => {
     await expect.element(getByRole('button', { name: 'Next month' })).toHaveAttribute('aria-disabled', 'true');
   });
 
-  it.each([900, 340])('seçilemeyen gün seçilmez, nedeni yazar (%i px)', async (width) => {
+  it.each([900, 300])('seçilemeyen gün seçilmez, nedeni yazar (%i px)', async (width) => {
     await page.viewport(width, 900);
     const onChange = vi.fn();
     const { getByRole, getByText } = await render(<Calendar label="Lesson day" defaultValue="2026-12-17" isUnavailable={(day) => day === '2026-12-18'} onChange={onChange} />, adult);
@@ -63,7 +63,7 @@ describe('Calendar', () => {
   it('dar kapta yıl, ay ve gün ayrı seçilir; odak sıradaki parçaya geçer', async () => {
     const onChange = vi.fn();
     const { container, getByRole } = await render(<Calendar label="Report day" defaultValue="2026-12-31" onChange={onChange} />, adult);
-    await page.viewport(340, 900);
+    await page.viewport(300, 900);
     await expect.element(getByRole('radio', { name: 'Year' })).toBeInTheDocument();
     await userEvent.click(page.elementLocator(getByRole('radio', { name: 'Year' }).element().closest('label')!));
     await userEvent.click(getByRole('button', { name: '2027' }));
@@ -78,11 +78,36 @@ describe('Calendar', () => {
     await expectNoAxeProblems(container);
   });
 
-  it('bugün kelimesiyle belli olur, okunur da', async () => {
-    await page.viewport(340, 900);
-    const { container, getByRole } = await render(<Calendar label="Report day" defaultValue={today()} />, adult);
-    await expect.element(getByRole('button', { name: /, Today$/ })).toHaveAttribute('aria-pressed', 'true');
-    expect(getComputedStyle(container.querySelector('.tg-calendar__word')!, '::before').content).toBe('"Today"');
+  it.each(['md', 'lg'] as const)('360 px telefonda da yedi sütundur, bitişik kutular en az 48 × 48 px kalır ve sayfa yana kaymaz (%s)', async (size) => {
+    await page.viewport(360, 900);
+    const { container, getByRole } = await render(
+      <div style={{ padding: 24 }}>
+        <Calendar label="Report day" size={size} defaultValue="2026-12-17" />
+      </div>,
+      adult,
+    );
+    expect(container.querySelectorAll('th')).toHaveLength(7);
+    const [day, next] = [/December 17, 2026/, /December 18, 2026/].map((name) => getByRole('button', { name }).element().getBoundingClientRect()) as [DOMRect, DOMRect];
+    expect(day.width).toBeGreaterThanOrEqual(48);
+    expect(day.height).toBeGreaterThanOrEqual(48);
+    expect(next.left).toBeCloseTo(day.right, 1);
+    expect(document.documentElement.scrollWidth).toBe(360);
+  });
+
+  it('yedi gün sığmayan kapta günün adı sayının altında yazar', async () => {
+    await page.viewport(303, 900);
+    const { container, getByRole } = await render(<Calendar label="Report day" defaultValue="2026-12-17" />, adult);
+    expect(container.querySelectorAll('th')).toHaveLength(0);
+    await expect.element(getByRole('button', { name: /December 17, 2026/ })).toBeVisible();
+    expect([...container.querySelectorAll('.tg-calendar__name')].slice(0, 3).map((each) => getComputedStyle(each, '::before').content)).toEqual(['"Tue"', '"Wed"', '"Thu"']);
+  });
+
+  it.each([900, 300])('bugünün kelimesi hücrede değil adındadır, hücrede çerçeve ve nokta kalır (%i px)', async (width) => {
+    await page.viewport(width, 900);
+    const { container, getByRole } = await render(<Calendar label="Report day" />, adult);
+    await expect.element(getByRole('button', { name: /Today/ })).toHaveTextContent(String(Number(today().slice(8))));
+    expect(container.textContent).not.toContain('Today');
+    expect(container.querySelectorAll('.tg-calendar__today')).toHaveLength(1);
   });
 
   it('değer dışarıdan değişince o aya geçer', async () => {
