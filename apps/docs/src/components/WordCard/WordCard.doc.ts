@@ -25,9 +25,9 @@ export default {
   behavior: [
     { topic: 'Dar kap', text: 'Kart kabını doldurur, çizim onunla küçülür. Geniş kapta `md` 240, `lg` 400 px’te durur.' },
     { topic: 'Uzun kelime', text: 'Kelime alt satıra iner, kesilmez.' },
-    { topic: 'Çizim yoksa', text: 'Kelime kartın ortasında durur.' },
-    { topic: 'Sonuç', text: 'Seçili, doğru ve "henüz değil" kartın üstüne basılan işaretle görünür. Kartın boyu değişmez.' },
-    { topic: 'Ses gelmezse', text: 'Butonun altında "No sound right now. Try again." yazar. Çocuk yeniden dokunur.' },
+    { topic: 'Boş hâl', text: 'Çizim yoksa kelime kartın ortasında durur.' },
+    { topic: 'Sonuç', text: 'Seçili, doğru ve "henüz değil" işareti sağ üst köşeye basılır. Kartın boyu değişmez. Kart darsa ya da yazı büyükse yalnızca ikonu kalır.' },
+    { topic: 'Hata hâli', text: 'Ses gelmezse butonun altında “No sound right now. Try again.” yazar. Çocuk yeniden dokunur.' },
   ],
   motion: {
     story: 'WithAudio',
@@ -49,8 +49,8 @@ export default {
       { keys: 'Tab', does: 'Dokunulan karta, sonra dinle butonuna gelir.' },
       { keys: 'Enter ya da Boşluk', does: 'Kartı seçer ya da kelimeyi çalar.' },
     ],
-    says: ['umbrella, button', 'umbrella, Picked, button', 'Listen: umbrella, button'],
-    notes: ['Çizim ayrıca okunmaz: kelime zaten altında yazar.', 'Durum renkten başka işaret ve kelimeyle de söylenir.', 'Native’de çalıcıyı uygulama verir: `TofyProvider` içindeki `createAudio`.'],
+    says: ['umbrella, button', 'umbrella Picked, button', 'Listen: umbrella, button'],
+    notes: ['Çizim ayrıca okunmaz: kelime zaten altında yazar.', 'Basılan kartta kelimeyi yalnızca buton söyler, kartın içi ikinci kez okunmaz.', 'Durum renkten başka işaret ve kelimeyle de söylenir.', 'Native’de çalıcıyı uygulama verir: `TofyProvider` içindeki `createAudio`.'],
   },
   related: ['FlashCard', 'MemoryTile', 'MatchPair', 'AnswerGroup'],
 } satisfies ComponentDoc;

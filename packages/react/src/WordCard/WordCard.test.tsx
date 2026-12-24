@@ -37,7 +37,7 @@ describe('WordCard', () => {
 
   it('durum yazıyla da görünür ve kartın adında okunur', async () => {
     const { container, getByRole, update } = await render(<WordCard text="key" word="key" status="selected" onPress={() => {}} />);
-    await expect.element(getByRole('button', { name: 'key , Picked' })).toBeVisible();
+    await expect.element(getByRole('button', { name: 'key Picked', exact: true })).toBeVisible();
     await update(<WordCard text="key" word="key" status="not-yet" onPress={() => {}} />);
     expect(container.querySelector('.tg-face-badge')!.textContent).toBe('Not yet');
     await update(<WordCard text="key" word="key" status="correct" onPress={() => {}} />);
@@ -76,5 +76,19 @@ describe('WordCard', () => {
     );
     const card = container.querySelector('.tg-word-card')!;
     expect(card.scrollWidth).toBeLessThanOrEqual(128);
+  });
+
+  it('basılan kartta kelimeyi yalnızca buton söyler, kelime İngilizce okunur', async () => {
+    const { container, getByRole, update } = await render(<WordCard text="key" word="key" onPress={() => {}} />, { locale: 'tr' });
+    await expect.element(getByRole('button', { name: 'key', exact: true })).toBeVisible();
+    expect(getByRole('button').element().querySelector('[lang=en]')!.textContent).toBe('key');
+    // Kartın içindeki her yazı ya butonun adıdır ya da okuyucuya kapalıdır.
+    const heard = () => [...container.querySelectorAll('.tg-word-card *')].filter((node) => node.childNodes.length > 0 && node.firstChild!.nodeType === Node.TEXT_NODE && !node.closest('[aria-hidden], button'));
+    expect(heard()).toEqual([]);
+    await update(<WordCard text="key" word="key" status="correct" onPress={() => {}} />);
+    await expect.element(getByRole('button', { name: 'key Evet', exact: true })).toBeVisible();
+    expect(heard()).toEqual([]);
+    await update(<WordCard text="key" word="key" />);
+    expect(heard().map((node) => node.textContent)).toEqual(['key']);
   });
 });

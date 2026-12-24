@@ -29,6 +29,7 @@ export function WordCard({ text, word, source, onPress, status = 'idle', audio, 
     borderRadius: token.radius,
     backgroundColor: fill.default,
   };
+  // Yalnızca kelimeyse İngilizce okunur. Durum arayüz dilindedir, native'de ad tek dil taşır.
   const name = mark ? `${text}, ${messages[mark]}` : text;
   const inside = (
     <>
@@ -39,11 +40,11 @@ export function WordCard({ text, word, source, onPress, status = 'idle', audio, 
   return (
     <View ref={ref} testID={testID} style={[upTo, style]}>
       {onPress ? (
-        <PressBox onPress={onPress} sound="select" pressedFill={fill.pressed} radius={token.radius} line={line} aria-label={name} style={[styles.box, box]}>
+        <PressBox onPress={onPress} sound="select" pressedFill={fill.pressed} radius={token.radius} line={line} aria-label={name} accessibilityLanguage={mark ? undefined : 'en'} style={[styles.box, box]}>
           {inside}
         </PressBox>
       ) : (
-        <View accessible role="article" aria-label={name} style={[styles.box, box]}>
+        <View accessible role="article" aria-label={name} accessibilityLanguage={mark ? undefined : 'en'} style={[styles.box, box]}>
           {inside}
         </View>
       )}

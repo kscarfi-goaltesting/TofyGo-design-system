@@ -54,4 +54,11 @@ describe('WordCard', () => {
     await audio.emit({ type: 'error' });
     expect(getByText('No sound right now. Try again.')).toBeTruthy();
   });
+
+  it('adı yalnızca kelimeyse İngilizce okunur', async () => {
+    const { getByRole, update } = await render(<WordCard text="key" word="key" onPress={() => {}} />, { locale: 'tr' });
+    expect(getByRole('button', { name: 'key' }).props.accessibilityLanguage).toBe('en');
+    await update(<WordCard text="key" word="key" status="correct" onPress={() => {}} />);
+    expect(getByRole('button', { name: 'key, Evet' }).props.accessibilityLanguage).toBeUndefined();
+  });
 });
