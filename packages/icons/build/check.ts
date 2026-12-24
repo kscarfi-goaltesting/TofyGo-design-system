@@ -7,11 +7,13 @@ import { mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { launch } from './lib/browser.ts';
-import { buildAll, root, type BuiltIcon } from './lib/icons.ts';
+import { help, tryArgs } from './lib/entry.ts';
+import { buildIcon, readManifest, root, type BuiltIcon } from './lib/icons.ts';
 import { inkRatio } from './lib/raster.ts';
 import { inspect, maskOf, weakSpots, type Finding, type Metrics } from './lib/rules.ts';
 import { nearestSolar, solarSet, solarSvg } from './lib/solar.ts';
 import { staticSvg } from './lib/svg.ts';
+import { untouched } from './lib/template.ts';
 
 const comma = (n: number, digits = 1) => n.toFixed(digits).replace('.', ',');
 const mean = (list: readonly number[]) => (list.length ? list.reduce((a, b) => a + b, 0) / list.length : 0);
@@ -120,23 +122,36 @@ async function comparison(
   return path;
 }
 
-const { values, positionals } = parseArgs({
-  allowPositionals: true,
-  options: {
-    ayrinti: { type: 'boolean', default: false },
-    goruntu: { type: 'boolean', default: true },
-    solar: { type: 'string', default: '' },
-  },
-  allowNegative: true,
-});
-const icons = await buildAll();
-const missing = positionals.filter((n) => !icons.some((i) => i.entry.name === n));
+help(import.meta.url);
+const { values, positionals } = tryArgs(() =>
+  parseArgs({
+    allowPositionals: true,
+    options: {
+      ayrinti: { type: 'boolean', default: false },
+      goruntu: { type: 'boolean', default: true },
+      solar: { type: 'string', default: '' },
+    },
+    allowNegative: true,
+  }),
+);
+// Çizilemeyen ikon kendi satırında yazılır, ötekilerin denetimini durdurmaz.
+const { icons: entries } = readManifest();
+const broken: { name: string; message: string }[] = [];
+const icons: BuiltIcon[] = [];
+for (const entry of entries) await buildIcon(entry).then((icon) => icons.push(icon), (error: Error) => broken.push({ name: entry.name, message: error.message }));
+const missing = positionals.filter((n) => !entries.some(({ name }) => name === n));
 if (missing.length) {
   console.error(`Listede yok: ${missing.join(', ')}. Adlar source/icons.json içinde.`);
   process.exit(1);
 }
 const chosen = positionals.length ? icons.filter((i) => positionals.includes(i.entry.name)) : icons;
-const results = chosen.map((icon) => ({ icon, ...inspect(icon) }));
+const results = chosen.map((icon) => {
+  const { metrics, findings } = inspect(icon);
+  const blank: Finding[] = untouched(icon.entry) ? [{ level: 'error', rule: 'template', message: 'Şablon duruyor: çizimi yap.' }] : [];
+  return { icon, metrics, findings: [...blank, ...findings] };
+});
+const unbuilt = broken.filter(({ name }) => !positionals.length || positionals.includes(name));
+for (const { name, message } of unbuilt) console.log(`  HATA   ${name.padEnd(18)} ${message.replace(`${name}: `, '')}`);
 
 let hidden = 0;
 for (const { icon, findings } of results)
@@ -166,7 +181,7 @@ if (positionals.length) {
   if (hidden) console.log(`\n  Marka ve Solar ikonlarında ${hidden} uyarı var; görmek için --ayrinti ekle.`);
 }
 
-const errors = results.flatMap((r) => r.findings).filter((f) => f.level === 'error').length;
+const errors = unbuilt.length + results.flatMap((r) => r.findings).filter((f) => f.level === 'error').length;
 const warnings = results.flatMap((r) => r.findings).filter((f) => f.level === 'warning').length;
-console.log(`\n  ${results.length} ikon, ${errors} hata, ${warnings} uyarı.`);
+console.log(`\n  ${results.length + unbuilt.length} ikon, ${errors} hata, ${warnings} uyarı.`);
 process.exit(errors ? 1 : 0);

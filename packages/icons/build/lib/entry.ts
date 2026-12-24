@@ -1,4 +1,5 @@
 // icons:new ve icons:add için ortak parçalar: ad kuralı, seçenekler, listeye kayıt.
+import { readFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 import { iconMotions } from '../../src/motion.ts';
 import type { IconMotionName } from '../../src/types.ts';
@@ -7,6 +8,26 @@ import type { Entry, Manifest } from './icons.ts';
 export function fail(message: string): never {
   console.error(`Olmadı: ${message}`);
   process.exit(1);
+}
+
+/** Komutun hatası tek satırdır: yazan kişi yığın izinden bir şey öğrenmez. */
+export const guard = <T>(work: Promise<T>): Promise<T> => work.catch((error: Error) => fail(error.message));
+
+/** `--help`: betiğin başındaki açıklamayı yazar. */
+export function help(url: string): void {
+  if (!process.argv.slice(2).some((arg) => arg === '--help' || arg === '-h')) return;
+  const lines = readFileSync(new URL(url), 'utf8').split('\n');
+  console.log(lines.slice(0, lines.findIndex((line) => !line.startsWith('//'))).map((line) => line.slice(3)).join('\n'));
+  process.exit(0);
+}
+
+/** Bilinmeyen seçenekte Node'un yığın izi yerine tek satır. */
+export function tryArgs<T>(read: () => T): T {
+  try {
+    return read();
+  } catch (error) {
+    return fail(`${(error as Error).message.split('.')[0]}. Yardım için --help yaz.`);
+  }
 }
 
 /** `PawTrail`, `pawTrail` ve `paw-trail` aynı addır. */
@@ -33,7 +54,7 @@ export const options = {
   svg: { type: 'boolean', default: false },
 } as const;
 
-export const readArgs = () => parseArgs({ allowPositionals: true, options });
+export const readArgs = () => tryArgs(() => parseArgs({ allowPositionals: true, options }));
 
 type Values = ReturnType<typeof readArgs>['values'];
 
