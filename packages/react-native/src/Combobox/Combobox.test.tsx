@@ -1,5 +1,5 @@
-import { TextInput } from 'react-native';
-import { fireEvent, userEvent, waitFor } from '@testing-library/react-native';
+import { Keyboard, Platform, TextInput } from 'react-native';
+import { act, fireEvent, userEvent, waitFor } from '@testing-library/react-native';
 import { render } from '../../test/render.tsx';
 import { Combobox } from './Combobox.tsx';
 
@@ -48,6 +48,27 @@ describe('Combobox', () => {
     expect(focus).not.toHaveBeenCalled();
     await fireEvent(container.queryAll((node) => node.type === 'Modal')[0]!, 'show');
     await waitFor(() => expect(focus).toHaveBeenCalledTimes(1));
+  });
+
+  it.each([
+    ['klavye ikinci istekte gelince durur', 2, 2],
+    ['klavye hiç gelmezse üçten fazla istemez', Infinity, 3],
+  ])('Android pencereye odağı geç verirse klavyeyi yeniden ister: %s', async (_name, comesAt, asked) => {
+    const { focus } = (TextInput as unknown as { prototype: { focus: jest.Mock } }).prototype;
+    focus.mockClear();
+    jest.useFakeTimers();
+    const platform = jest.replaceProperty(Platform, 'OS', 'android');
+    const visible = jest.spyOn(Keyboard, 'isVisible').mockImplementation(() => focus.mock.calls.length >= comesAt);
+    const { container, getByRole } = await render(<Combobox label="City" options={options} />);
+    await fireEvent.press(getByRole('combobox'));
+    await act(() => jest.advanceTimersByTimeAsync(1000));
+    expect(focus).not.toHaveBeenCalled();
+    await fireEvent(container.queryAll((node) => node.type === 'Modal')[0]!, 'show');
+    await act(() => jest.advanceTimersByTimeAsync(5000));
+    expect(focus).toHaveBeenCalledTimes(asked);
+    platform.restore();
+    visible.mockRestore();
+    jest.useRealTimers();
   });
 
   it('temizleme butonu seçimi siler ve paneli açmaz', async () => {

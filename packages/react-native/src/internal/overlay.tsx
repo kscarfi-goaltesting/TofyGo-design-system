@@ -10,7 +10,7 @@
  *   <AnchoredLayer anchor={{ ref: button, isOpen, onOpenChange }} title={label} width={t.popover.width.sm}>…</AnchoredLayer>
  */
 import { createContext, use, useCallback, useEffect, useEffectEvent, useMemo, useRef, useState, type ReactNode, type Ref, type RefObject } from 'react';
-import { KeyboardAvoidingView, Modal, Platform, ScrollView, StyleSheet, useWindowDimensions, View, type HostInstance, type ScrollViewInstance, type StyleProp, type TextInputInstance, type ViewProps, type ViewStyle } from 'react-native';
+import { Keyboard, KeyboardAvoidingView, Modal, Platform, ScrollView, StyleSheet, useWindowDimensions, View, type HostInstance, type ScrollViewInstance, type StyleProp, type TextInputInstance, type ViewProps, type ViewStyle } from 'react-native';
 import { GestureDetector, GestureHandlerRootView, usePanGesture } from 'react-native-gesture-handler';
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming, type AnimatedProps } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
@@ -154,8 +154,12 @@ const FocusContext = createContext<((target: HostInstance | null) => void) | und
 /** Pencere ekrana geldi mi? */
 const ShownContext = createContext(false);
 
-/** Android, pencereye odağı `onShow`dan bir an sonra verir ve o ana kadar klavye isteğini sessizce yok sayar. Bu kadar (ms) beklenir. */
-const FOCUS_AFTER = Platform.OS === 'android' ? 300 : 0;
+/**
+ * Android, pencereye odağı `onShow`dan bir an sonra verir, o ana kadar klavye isteğini sessizce yok sayar ve odağın geldiğini
+ * haber vermez. Bu yüzden klavye istenir, gelmediyse yeniden istenir. Beklemeler ms'dir. Sayılıdır: takılı bir klavye varken
+ * ekrandaki hiç gelmez.
+ */
+const askAfter = { android: [300, 500, 900], other: [0] };
 
 /** Yazmak için açılan panel imleci alana kendisi koyar, klavye de onunla gelir. */
 export function useTypeOnOpen(input: RefObject<TextInputInstance | null>, wanted: boolean) {
@@ -164,7 +168,21 @@ export function useTypeOnOpen(input: RefObject<TextInputInstance | null>, wanted
   const isReady = wanted && isShown && !closing;
   useEffect(() => {
     if (!isReady) return;
-    const timer = setTimeout(() => input.current?.focus(), FOCUS_AFTER);
+    const waits = askAfter[Platform.OS === 'android' ? 'android' : 'other'];
+    let timer: ReturnType<typeof setTimeout>;
+    const ask = (turn: number) => {
+      if (turn === waits.length) return;
+      timer = setTimeout(() => {
+        if (turn > 0) {
+          if (Keyboard.isVisible()) return;
+          // İmleç zaten alandayken istenen odak bir şey yapmaz, önce bırakılır.
+          input.current?.blur();
+        }
+        input.current?.focus();
+        ask(turn + 1);
+      }, waits[turn]);
+    };
+    ask(0);
     return () => clearTimeout(timer);
   }, [input, isReady]);
 }
