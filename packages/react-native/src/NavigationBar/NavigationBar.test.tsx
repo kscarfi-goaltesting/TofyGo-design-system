@@ -1,0 +1,42 @@
+import { userEvent } from '@testing-library/react-native';
+import { StyleSheet } from 'react-native';
+import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
+import { GamepadIcon, HomeIcon, PassportIcon } from '@tofygo/icons';
+import { render } from '../../test/render.tsx';
+import { NavigationBar } from './NavigationBar.tsx';
+
+const user = userEvent.setup();
+const items = [
+  { id: 'home', label: 'Home', icon: HomeIcon },
+  { id: 'games', label: 'Games', icon: GamepadIcon },
+  { id: 'passport', label: 'Passport', icon: PassportIcon, notice: 'New stamp' },
+];
+
+describe('NavigationBar', () => {
+  it('bulunulan sayfa seçili okunur, noktanın sözü addan sonra gelir', async () => {
+    const { getByRole, getByLabelText, getByText } = await render(<NavigationBar items={items} value="home" />);
+    expect(getByLabelText('Main')).toBeTruthy();
+    expect(getByRole('tab', { name: 'Home' })).toBeSelected();
+    expect(getByRole('tab', { name: 'Passport, New stamp' })).not.toBeSelected();
+    // Kelime her öğede görünür.
+    for (const { label } of items) expect(getByText(label)).toBeTruthy();
+  });
+
+  it('dokununca haber verir ve ses ister; bulunulan sayfaya basınca da haber verir', async () => {
+    const onChange = jest.fn();
+    const { getByRole, onSound } = await render(<NavigationBar items={items} value="home" onChange={onChange} />);
+    await user.press(getByRole('tab', { name: 'Games' }));
+    await user.press(getByRole('tab', { name: 'Home' }));
+    expect(onChange.mock.calls).toEqual([['games'], ['home']]);
+    expect(onSound.mock.calls).toEqual([['tap'], ['tap']]);
+  });
+
+  it('telefonun alt çizgisi kadar pay bırakır', async () => {
+    const { getByTestId } = await render(
+      <SafeAreaInsetsContext value={{ top: 59, bottom: 34, left: 0, right: 0 }}>
+        <NavigationBar testID="bar" items={items} value="home" />
+      </SafeAreaInsetsContext>,
+    );
+    expect(StyleSheet.flatten(getByTestId('bar').props.style).paddingBottom).toBe(34);
+  });
+});
