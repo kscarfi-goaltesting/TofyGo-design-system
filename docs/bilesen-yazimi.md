@@ -190,7 +190,7 @@ export function Chip({ children, selected, onPress, size = 'md', disabled, testI
 - Ses ve video bağdaştırıcısı prop ile değil `TofyProvider` ile gelir: `createAudio`, `createVideo`.
 - Pencere açan bileşen `Modal` kullanır. `Modal` ayrı bir köktür: içine `InterruptArea` koy, bağlamlar kendiliğinden geçer. Güvenli pay `useWindowInsets()` ile okunur; ekranın içindeki `SafeAreaInsetsContext` payı sıfır gösterir.
 - React Native Web görünümü bir önizlemedir. Native'de olmayan bir şeyi (örneğin `onMouseEnter`, CSS sınıfı) kullanma.
-- **Telefonda dene:** `apps/mobile` hikâyeleri telefonda açar. `Native` iş akışı hepsini Android emülatöründe ve iPhone simülatöründe çizer; görüntüler `native-goruntuler` dalındadır.
+- **Telefonda dene:** `pnpm --filter @tofygo/mobile android` ya da `ios` hikâyeleri kendi emülatöründe açar (Android Studio ya da Xcode ister). `Native kanıt` iş akışı hepsini Android emülatöründe ve iPhone simülatöründe çizer; görüntüler `native-goruntuler` dalındadır, özeti `sonuc.json`.
 
 ## Token dosyası
 

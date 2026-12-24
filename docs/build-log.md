@@ -34,7 +34,7 @@ Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
 ## Telefonda denenirken
 
-Bileşenler GitHub'daki Android emülatöründe ve iPhone simülatöründe çizildi. Aşağıdakilerin hiçbiri web önizlemesinde görünmüyordu. Sonuncusu dışında hepsi `packages/react-native` içinde düzeldi.
+Bileşenler GitHub'daki Android emülatöründe ve iPhone simülatöründe çizildi. Aşağıdakilerin hiçbiri web önizlemesinde görünmüyordu. Son ikisi dışında hepsi `packages/react-native` içinde düzeldi.
 
 **iPhone'da her başlığın üstü kesikti.** "İstanbul" "Istanbul" görünüyordu, `i` harflerinin noktası yoktu. Baloo 2'nin kendi satırı yazı boyunun 1,6 katı, bizim başlık satırımız 1,1 ile 1,2 katı. Android ve tarayıcı aradaki farkı üstle alt arasında bölüyor, iPhone hepsini üstten kesiyor. Kural: başlık fontuyla yazılan yazı `useDisplayType()` alır.
 
@@ -67,6 +67,8 @@ Bileşenler GitHub'daki Android emülatöründe ve iPhone simülatöründe çizi
 **Dokunulan bir alanın adı yoktu.** ContextMenu'yü saran alan ekran okuyucuya adsız görünüyordu. Erişilebilirlik ağacının dökümü buldu.
 
 **Mor ekranda saat ve pil zor okunuyordu.** Durum çubuğunun rengini uygulama temaya göre seçer: açık temada koyu. `tone="passport"` verilen `SafeAreaScreen` ise açık temada da koyu zemin çizer; Android'de saatin kontrastı 2,8'e 1 kalıyordu, beyazla 5,1'e 1. Kendi temasını kuran zeminde çubuğun rengini artık ekran verir.
+
+**Altı iPhone görüntüsü önceki hikâyeyi gösteriyordu.** Hata veren bir hikâyeden sonra simülatörün ekranı 10-15 saniye donmuş, tur bu sürede üç hikâye geçip eski ekranı "çizildi" saymıştı. İki parçada altı görüntü böyle geçti; sayılar değil, görüntülere tek tek bakmak buldu. Neden donduğu bulunamadı. Tur artık önceki hikâyeyle birebir aynı kareyi hemen kabul etmez, aynı kalanı özette adıyla yazar.
 
 **Hikâyelerdeki HTML ve `toSorted` telefonda çöküyor.** Telefonda `<div>` yok, JavaScript motoru Hermes de `toSorted()` bilmiyor. Kural: örnek kod `[...liste].sort()` kullanır, kap `@tofygo/ui` ile çizilir.
 

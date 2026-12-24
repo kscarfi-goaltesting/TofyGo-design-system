@@ -41,7 +41,15 @@ React Native Web görünümü kanıt sayılmaz. Bu çalışma ortamında simüla
 
 Android, native kodu değiştiren her gönderimde çalışır. iOS faz sonunda çalışır.
 
-**Süre bilinmiyor, ilk çalışmada ölçülüp buraya yazılacak.** Faz 3'te 68 bileşen, yani 68 commit var. Hepsi bir ayda biterse Android çalışması başına 29 dakikadan fazlası ücretsiz payı aşar.
+**Ölçülen süreler** (24 Aralık 2026, 120 bileşen; platform başına 619 hikâye, 746 görüntü):
+
+| İş | Android | iPhone |
+|---|---|---|
+| Derleme | 5 ile 7 dakika, önbelleksiz 12 | 33 ile 39 dakika |
+| Tur, üç parça yan yana | 12 ile 16 dakika | 30 ile 34 dakika |
+| Dokunma denemesi | 5 ile 7 dakika | 29 dakika |
+
+Bütün çalışma yaklaşık 75 dakika sürer; Android ilk yarım saatte biter, gerisi iPhone'u bekler. Buna iPhone makinesinin sırası eklenir, 10 dakikayı geçtiği oldu.
 
 **Ekran görüntüleri depoda ayrı bir dala konur** (`native-goruntuler`). Actions'ın çıktı dosyaları `*.blob.core.windows.net` adresinden iner ve bu ortamın ağ ayarı orayı kapatıyor. Ayrı dal, ağ izni istemez. Dal `main` ile birleşmez, her çalışmada baştan yazılır; depo büyümez.
 
