@@ -206,6 +206,11 @@ function Component({ name, data, stories }: { name: string; data: ComponentData;
   );
 }
 
+/** Farkı satırın sonunda olan çizim dar ekranda sonundan başlar. */
+const toEnd = (stage: HTMLElement | null) => {
+  if (stage) stage.scrollLeft = stage.scrollWidth;
+};
+
 /** `small`: bileşen kendi genişliğinde, ortada durur; öbürleri sahneyi doldurur. `phone`: yalnızca native'de bulunan bileşenin adı. Çizimleri native önizlemeden gelir. */
 export function Rules({ doc, examples, audience, small, phone }: { doc: ComponentData['doc']['rules']; examples: ComponentData['rules']; audience: 'child' | 'adult'; small?: boolean; phone?: string | undefined }) {
   return (
@@ -216,7 +221,7 @@ export function Rules({ doc, examples, audience, small, phone }: { doc: Componen
           <article key={rule.id} className="doc-rule" data-wide={rule.wide}>
             {(['do', 'dont'] as const).map((side) => (
               <figure key={side} className="doc-rule__side" data-side={side}>
-                <div className="doc-rule__stage">{phone ? <PhoneRule component={phone} rule={rule.id} side={side} audience={rule.audience ?? audience} /> : <Live audience={rule.audience ?? audience} center={small && !rule.wide}>
+                <div className="doc-rule__stage" ref={rule.wide === 'end' ? toEnd : undefined}>{phone ? <PhoneRule component={phone} rule={rule.id} side={side} audience={rule.audience ?? audience} /> : <Live audience={rule.audience ?? audience} center={small && !rule.wide}>
                       {example?.[side]}
                     </Live>}</div>
                 <figcaption className="doc-rule__text">

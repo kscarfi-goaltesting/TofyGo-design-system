@@ -19,9 +19,9 @@ export interface ComponentDoc {
   anatomy: { story?: string; args?: Record<string, unknown>; width?: number; parts: { name: string; selector: string; text: string; frame?: true }[] };
   /**
    * En az üç çift. Örnekleri `X.rules.tsx` içinde aynı `id` ile çizilir. `audience`: çizim o kitlenin ekranıdır; verilmezse sayfada seçili olan.
-   * `wide`: fark yalnızca bileşenin geniş hâlinde görünür; iki çizim alt alta, geniş durur.
+   * `wide`: fark yalnızca bileşenin geniş hâlinde görünür; iki çizim alt alta, geniş durur. `'end'`: fark satırın sonundadır, dar ekranda sahne oradan başlar.
    */
-  rules: { id: string; audience?: 'child' | 'adult'; wide?: true; do: string; dont: string; why: string }[];
+  rules: { id: string; audience?: 'child' | 'adult'; wide?: true | 'end'; do: string; dont: string; why: string }[];
   /** Dar kap, uzun metin, boş hâl, sonuç hâli gibi durumlarda ne olur. */
   behavior: { topic: string; text: string }[];
   /** Hareketler. Kıpırdamayan bileşende boş dizi. `story` hareketi gösteren hikâyedir. `tokens` token adıdır: `motion.press-in`. */

@@ -10,9 +10,11 @@ export interface Part {
   avoid: Box[];
   /** Kutusu kesik çerçeveyle çizilen grup. */
   group?: boolean;
+  /** Saydam payı olan çizimde, kenardan içeri doğru görünen ilk nokta. */
+  reach?: (edge: Point, side: Side) => Point;
 }
 const sides = ['top', 'bottom', 'left', 'right'] as const;
-type Side = (typeof sides)[number];
+export type Side = (typeof sides)[number];
 export interface Spot { box: Box; at: Point; to: Point; side: Side; group?: boolean | undefined }
 
 /** Numaranın yarıçapı, bileşene uzaklığı ve iki numaranın arası. */
@@ -52,7 +54,7 @@ export function placeNumbers(parts: (Part | null)[], body: Box, stage: { width: 
   const line: Record<Side, number> = { top: body.y - ring, bottom: body.y + body.height + ring, left: body.x - ring, right: body.x + body.width + ring };
   const options = parts.map((part) => {
     if (!part) return [];
-    const { box, target, avoid, group } = part;
+    const { box, target, avoid, group, reach } = part;
     return allowed.flatMap((side) =>
       stops.flatMap((stop) =>
         shifts.map((shift) => {
@@ -60,7 +62,8 @@ export function placeNumbers(parts: (Part | null)[], body: Box, stage: { width: 
           const inset = (size: number) => Math.min(6, size / 2);
           const along = flat ? target.x + Math.max(inset(target.width), Math.min(target.width - inset(target.width), target.width * stop)) : target.y + Math.max(inset(target.height), Math.min(target.height - inset(target.height), target.height * stop));
           const edge = { top: target.y, bottom: target.y + target.height, left: target.x, right: target.x + target.width }[side];
-          const to = flat ? { x: along, y: edge } : { x: edge, y: along };
+          const rim = flat ? { x: along, y: edge } : { x: edge, y: along };
+          const to = reach?.(rim, side) ?? rim;
           const at = flat ? { x: along + shift, y: line[side] } : { x: line[side], y: along + shift };
           const outside = at.x < radius || at.y < radius || at.x > stage.width - radius || at.y > stage.height - radius;
           const covered = avoid.filter((other) => crosses(at, to, grown(other, 1))).length;

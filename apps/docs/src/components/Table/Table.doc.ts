@@ -22,7 +22,7 @@ export default {
     ],
   },
   rules: [
-    { id: 'numbers-end', wide: true, do: 'Sayılar sütunun sonuna yaslı.', dont: 'Sayılar yazı gibi başa yaslı.', why: 'Basamaklar alt alta gelince büyük sayı bakar bakmaz ayrılır.' },
+    { id: 'numbers-end', wide: 'end', do: 'Sayılar sütunun sonuna yaslı.', dont: 'Sayılar yazı gibi başa yaslı.', why: 'Basamaklar alt alta gelince büyük sayı bakar bakmaz ayrılır.' },
     { id: 'no-ranking', wide: true, do: 'Tablo konuları gösteriyor.', dont: 'Tablo öğrencileri sıraya diziyor.', why: 'TofyGo hiçbir ekranda çocukları birbiriyle kıyaslamaz.' },
     { id: 'more-than-one', wide: true, do: 'Tek kayıt ad ve değer olarak yazılı.', dont: 'Tek satır için başlıklı tablo kurulmuş.', why: 'Karşılaştırılacak ikinci satır yoksa sütun başlığı yalnızca kalabalıktır.' },
   ],

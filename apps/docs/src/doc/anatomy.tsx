@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { ComponentDoc } from '../doc.ts';
-import { placeNumbers, radius, ring, type Box, type Part, type Spot } from './place.ts';
+import { placeNumbers, radius, ring, type Box, type Part, type Point, type Side, type Spot } from './place.ts';
 import { Phone } from './stage.tsx';
 import { plainCode } from './tables.tsx';
 import { LiveView, type LiveStory } from './story.tsx';
@@ -55,6 +55,47 @@ function inkOf(root: Element): { element: Element; box: DOMRect }[] {
     if (texts.currentNode.textContent?.trim()) add(texts.currentNode.parentElement!, range.getClientRects());
   }
   return ink;
+}
+
+const inward: Record<Side, Point> = { left: { x: 1, y: 0 }, right: { x: -1, y: 0 }, top: { x: 0, y: 1 }, bottom: { x: 0, y: -1 } };
+
+/** SVG'nin dolu biçimlerini kutunun boyuna çizer. */
+function paint(pen: CanvasRenderingContext2D, drawing: SVGSVGElement, width: number, height: number): boolean {
+  const view = drawing.viewBox.baseVal;
+  const root = drawing.getScreenCTM()?.inverse();
+  if (!view?.width || !root) return false;
+  const scale = Math.min(width / view.width, height / view.height);
+  const fit = new DOMMatrix([scale, 0, 0, scale, (width - view.width * scale) / 2 - view.x * scale, (height - view.height * scale) / 2 - view.y * scale]);
+  for (const shape of drawing.querySelectorAll<SVGGeometryElement>('path, circle, ellipse')) {
+    const own = shape.getScreenCTM();
+    if (!own || shape.closest('defs, clipPath, mask') || getComputedStyle(shape).fill === 'none') continue;
+    const outline = new Path2D(shape.getAttribute('d') ?? undefined);
+    if (shape instanceof SVGCircleElement) outline.arc(shape.cx.baseVal.value, shape.cy.baseVal.value, shape.r.baseVal.value, 0, Math.PI * 2);
+    if (shape instanceof SVGEllipseElement) outline.ellipse(shape.cx.baseVal.value, shape.cy.baseVal.value, shape.rx.baseVal.value, shape.ry.baseVal.value, 0, 0, Math.PI * 2);
+    pen.setTransform(fit.multiply(root.multiply(own)));
+    pen.fill(outline);
+  }
+  return true;
+}
+
+/** Çizimin çevresinde saydam pay vardır. Çizgi kutunun kenarında, boşlukta bitmesin diye görünen ilk noktaya kadar iner. */
+function reachInto(picture: Element, box: Box): Part['reach'] {
+  const [width, height] = [Math.round(box.width), Math.round(box.height)];
+  const pen = Object.assign(document.createElement('canvas'), { width, height }).getContext('2d');
+  if (!pen || !width || !height) return undefined;
+  if (picture instanceof HTMLImageElement) {
+    if (!picture.complete || !picture.naturalWidth) return undefined;
+    const scale = Math.min(width / picture.naturalWidth, height / picture.naturalHeight);
+    const [wide, high] = [picture.naturalWidth * scale, picture.naturalHeight * scale];
+    pen.drawImage(picture, (width - wide) / 2, (height - high) / 2, wide, high);
+  } else if (!(picture instanceof SVGSVGElement) || !paint(pen, picture, width, height)) return undefined;
+  const { data } = pen.getImageData(0, 0, width, height);
+  return (edge, side) => {
+    const step = inward[side];
+    for (let x = Math.min(width - 1, Math.max(0, Math.round(edge.x - box.x))), y = Math.min(height - 1, Math.max(0, Math.round(edge.y - box.y))); x >= 0 && y >= 0 && x < width && y < height; x += step.x, y += step.y)
+      if (data[(y * width + x) * 4 + 3]! > 127) return { x: box.x + x, y: box.y + y };
+    return edge;
+  };
 }
 
 function around(boxes: Box[]): DOMRect | undefined {
@@ -116,7 +157,10 @@ function readParts(root: Element, parts: (Element | null)[], framed: boolean[], 
     }
     // Zemini olmayan parçada çizgi boşluğa değil, görünen yazıya ya da kutuya gider.
     const inside = filled(part) ? [] : [...ink.filter(({ element }) => part.contains(element)).map(({ box: own }) => own), ...[...part.querySelectorAll('*')].filter(filled).map((element) => element.getBoundingClientRect())];
-    return { box: move(box), target: within(move(around(inside.filter((own) => own.width > 1)) ?? box), body), avoid: ink.filter(({ element }) => !part.contains(element)).map(({ box: own }) => move(own)) };
+    const pictures = ink.filter(({ element }) => part.contains(element));
+    const [only] = pictures;
+    const reach = pictures.length === 1 && only!.box.width > 96 ? reachInto(only!.element, move(only!.box)) : undefined;
+    return { ...(reach && { reach }), box: move(box), target: within(move(around(inside.filter((own) => own.width > 1)) ?? box), body), avoid: ink.filter(({ element }) => !part.contains(element)).map(({ box: own }) => move(own)) };
   });
 }
 
