@@ -23,8 +23,8 @@
 
 .tg-visited-days__week {
   display: grid;
-  /* token-dışı: yer yazıyla birlikte büyür; yazı iki katına çıkınca gün adları sığmaz, sıra alta iner */
-  grid-template-columns: repeat(auto-fill, minmax(max(1.75rem, calc((100% - 6 * var(--_gap)) / 7)), 1fr));
+  /* Yer yazıyla birlikte büyür; yazı iki katına çıkınca gün adları sığmaz, sıra alta iner */
+  grid-template-columns: repeat(auto-fill, minmax(max(var(--tg-visited-days-least), calc((100% - 6 * var(--_gap)) / 7)), 1fr));
   gap: var(--_gap);
   max-inline-size: calc(7 * var(--_spot) + 6 * var(--_gap));
   margin: 0;
@@ -43,18 +43,20 @@
   --_full: var(--tg-visited-days-full);
 }
 
-/* Bugünün boş yeri, basılmamış damga gibi kesik çizgiyle bekler. */
+/* Kenarın payı her günde ayrılır, kenarın kendisi yalnızca bugünde çizilir. Saydam kenar zorunlu renkte yedi günde de görünürdü. */
 .tg-visited-days__spot {
   display: grid;
   place-items: center;
   inline-size: 100%;
+  padding: var(--tg-line-width-control);
   aspect-ratio: 1;
-  border: var(--tg-line-width-control) dashed transparent;
   border-radius: var(--tg-radius-full);
 }
 
+/* Bugünün boş yeri, basılmamış damga gibi kesik çizgiyle bekler. */
 .tg-visited-days__day:where([data-today]:not([data-visited])) .tg-visited-days__spot {
-  border-color: var(--tg-visited-days-today);
+  padding: 0;
+  border: var(--tg-line-width-control) dashed var(--tg-visited-days-today);
 }
 
 /* Sol ayak, sağ ayak: izler yürüyen bir yol gibi dizilir. */

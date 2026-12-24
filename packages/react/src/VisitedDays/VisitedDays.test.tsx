@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { withForcedColors } from '../../test/forced.ts';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { VisitedDays } from './VisitedDays.tsx';
 
@@ -40,5 +41,17 @@ describe('VisitedDays', () => {
     const week = container.querySelector('ol')!;
     expect(week.scrollWidth).toBeLessThanOrEqual(280);
     expect(new Set([...week.children].map((day) => Math.round(day.getBoundingClientRect().width))).size).toBe(1);
+  });
+
+  it('kesik halka yalnızca daha gelinmemiş bugündedir, yüksek karşıtlıkta da', async () => {
+    const rings = (container: Element) => [...container.querySelectorAll('.tg-visited-days__spot')].map((spot) => getComputedStyle(spot).borderTopStyle === 'dashed');
+    const { container } = await render(<VisitedDays days={['2026-12-21']} today={today} />);
+    expect(rings(container)).toEqual([false, false, true, false, false, false, false]);
+    await withForcedColors(async () => {
+      expect(rings(container)).toEqual([false, false, true, false, false, false, false]);
+      const [came, not] = container.querySelectorAll('.tg-paw');
+      expect(getComputedStyle(came!.querySelector('.tg-paw__full')!).fill).not.toBe('none');
+      expect(getComputedStyle(not!.querySelector('.tg-paw__toe > :first-child')!).fill).toBe('none');
+    });
   });
 });

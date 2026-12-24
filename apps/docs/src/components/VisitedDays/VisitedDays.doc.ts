@@ -25,7 +25,9 @@ export default {
     { topic: 'Hafta', text: 'Pazartesiden pazara yedi gün. Yeni haftada izler baştan başlar, toplam kalır.' },
     { topic: 'Toplam verilmezse', text: '`days` içindeki farklı günler sayılır.' },
     { topic: 'Dar kap', text: 'Yedi yer birlikte daralır, alt satıra inmez.' },
-    { topic: 'İlk gün', text: 'Hiç gün yokken "Ready for day one." yazar.' },
+    { topic: 'Boş hâl', text: 'Hiç gün yokken “Ready for day one.” yazar.' },
+    { topic: 'Uzun metin', text: 'Toplam cümlesi alt satıra iner. Gün adları birkaç harftir, bölünmez.' },
+    { topic: 'Hata hâli', text: 'Yoktur: gelinmeyen gün boş kalır, eksik diye işaretlenmez. Seri ve ceza yoktur.' },
   ],
   motion: {
     story: 'Today',
@@ -34,7 +36,7 @@ export default {
   writing: {
     rules: ['"Streak", "chain" ve "missed" yazılmaz.', 'Sayı toplam gündür.'],
     examples: [
-      { audience: 'child', good: '23 days on the road', bad: "Don't break your streak!" },
+      { audience: 'child', good: '23 days on the road', bad: 'Don’t break your streak!' },
       { audience: 'adult', good: '3 days this week', bad: 'Missed 4 days' },
     ],
   },

@@ -23,6 +23,9 @@
       "$value": {
         "value": 28,
         "unit": "px"
+      },
+      "$extensions": {
+        "com.tofygo.with-text": true
       }
     },
     "paw": {
