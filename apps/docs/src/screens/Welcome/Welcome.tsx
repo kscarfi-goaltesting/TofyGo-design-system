@@ -18,15 +18,21 @@ export function Welcome({ onDone }: WelcomeProps) {
   const [step, setStep] = useState<'hello' | 'where' | 'stamp'>('hello');
   const [city, setCity] = useState(cities[0]!);
   const [stamped, setStamped] = useState(false);
+  const wide = useAtLeast('lg');
+  // Kısa ekranda damga ve Tofy küçülür: ana buton kaydırmadan görünür.
+  const tall = useAtLeast(wide ? 'md' : 'lg', 'height');
 
   return (
     <ScreenTransition screenKey={step}>
       {step === 'hello' && (
-        <Moment tone="dusk" art={<TofyStage motion="hello" size="lg" />} title="Hi! I'm Tofy." text="This is your passport." action={{ children: 'Open it', onPress: () => setStep('where') }} />
+        <Scene tone="dusk" title="Hi! I’m Tofy." text="This is your passport." action={{ children: 'Open it', onPress: () => setStep('where') }}>
+          {/* Önce el sallar, sonra pasaportu uzatır. */}
+          <TofyStage motion="hello" pose="passport" size="xl" />
+        </Scene>
       )}
       {step === 'where' && (
         <SafeAreaScreen paw="bottom-right" scroll>
-          <Stack grow justify="center" gap="lg">
+          <Stack grow justify={wide ? 'center' : 'start'} gap="lg">
             <Heading level={1} size="display">
               Where first?
             </Heading>
@@ -53,38 +59,53 @@ export function Welcome({ onDone }: WelcomeProps) {
         </SafeAreaScreen>
       )}
       {step === 'stamp' && (
-        <Moment
+        <Scene
           tone="night"
-          art={<Stamp city={city.id} size="xl" state={stamped ? 'stamped' : 'empty'} animated={stamped} />}
           title={stamped ? `${city.name} is in your passport.` : 'Press your first stamp!'}
           action={stamped ? { children: 'Open passport', onPress: () => onDone(city.id) } : { children: 'Press', variant: 'accent', onPress: () => setStamped(true) }}
-        />
+        >
+          <Stamp city={city.id} size={tall ? 'xl' : 'lg'} state={stamped ? 'stamped' : 'empty'} animated={stamped} />
+          {/* Damga oturur, sonra Tofy zıplar. */}
+          <TofyStage motion={stamped ? 'jump' : 'breathe'} delay={stamped ? 900 : 0} size={tall ? 'lg' : 'md'} alt="" />
+        </Scene>
       )}
     </ScreenTransition>
   );
 }
 
-/** Tek renk ekran: ortada çizim ve söz, altta tek buton. Geniş ekranda buton sözün hemen altındadır. */
-function Moment({ tone, art, title, text, action }: { tone: 'dusk' | 'night'; art: ReactNode; title: string; text?: string; action: ButtonProps }) {
-  const wide = useAtLeast('md');
+/** Tek renk ekran: söz üstte, Tofy dev pati izinin üstünde, tek buton altta. Geniş ekranda söz ile buton solda durur, yatay telefonda çizimler yan yana gelir. */
+function Scene({ tone, title, text, action, children }: { tone: 'dusk' | 'night'; title: string; text?: string; action: ButtonProps; children: ReactNode }) {
+  const wide = useAtLeast('lg');
+  const tall = useAtLeast('md', 'height');
+  const words = (
+    <Stack gap="xs">
+      <Heading level={1} size="display">
+        {title}
+      </Heading>
+      {text && <Text size="question">{text}</Text>}
+    </Stack>
+  );
   return (
-    <SafeAreaScreen tone={tone} paw="top-right" scroll>
-      <Stack grow justify="center" gap="lg">
-        <Stack grow={!wide} align="center" justify="center" gap="md">
-          {art}
-          <Heading level={1} size="display" align="center">
-            {title}
-          </Heading>
-          {text && (
-            <Text size="question" align="center">
-              {text}
-            </Text>
-          )}
+    <SafeAreaScreen tone={tone} paw="bottom-right" width="wide" scroll>
+      {wide ? (
+        <Stack direction="horizontal" align="center" gap="xl" padding={tall ? 'xl' : 'none'} grow>
+          <Stack align="start" gap="lg" grow>
+            {words}
+            <Button {...action} />
+          </Stack>
+          <Stack direction={tall ? 'vertical' : 'horizontal'} align="center" justify="center" grow>
+            {children}
+          </Stack>
         </Stack>
-        <Stack align={wide ? 'center' : 'stretch'}>
-          <Button {...action} fullWidth={!wide} />
+      ) : (
+        <Stack gap="md" grow>
+          {words}
+          <Stack align="center" justify="end" grow>
+            {children}
+          </Stack>
+          <Button {...action} fullWidth />
         </Stack>
-      </Stack>
+      )}
     </SafeAreaScreen>
   );
 }
