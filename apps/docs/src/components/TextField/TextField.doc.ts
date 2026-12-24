@@ -1,0 +1,50 @@
+import type { ComponentDoc } from '../../doc.ts';
+
+export default {
+  summary: 'Kısa bir yazının girildiği alan: etiketi, yardımı ve sonucu hep birlikte durur.',
+  when: ['Bir satırı geçmeyen yazı için: sınıf adı, e-posta, kelime.', 'Yazılacak şey önceden bilinmiyorsa.'],
+  whenNot: [
+    { text: 'Birkaç cümle yazılacaksa', use: 'Textarea' },
+    { text: 'Az sayıda hazır seçenek varsa', use: 'RadioGroup' },
+    { text: 'Sayı seçilecekse', use: 'NumberInput' },
+    { text: 'Liste süzülecekse', use: 'SearchField' },
+  ],
+  anatomy: {
+    story: 'NotYet',
+    parts: [
+      { name: 'Etiket', selector: '.tg-field__label', text: 'Hep görünür. Ne yazılacağını söyler.' },
+      { name: 'Kutu', selector: '.tg-field__box', text: 'Boyu, aynı boydaki butonla aynıdır.' },
+      { name: 'Yazı', selector: '.tg-field__control', text: 'En az 16 px. Küçük olsa iPhone sayfayı büyütürdü.' },
+      { name: 'Mesaj', selector: '.tg-field__message', text: 'İkonu ve cümlesi vardır, yalnızca renkle anlatmaz.' },
+    ],
+  },
+  rules: [
+    { id: 'label-stays', do: 'Etiket kutunun üstünde.', dont: 'Etiket yok, yalnızca örnek yazı var.', why: 'Örnek yazı ilk harfte silinir. Çocuk ne yazdığını unutunca geri dönüp bakamaz.' },
+    { id: 'say-the-fix', do: 'Mesaj ne yapılacağını söylüyor.', dont: 'Mesaj yalnızca "geçersiz" diyor.', why: 'Suçlayan kelime yardım etmez. Kısa bir örnek hatayı hemen düzelttirir.' },
+    { id: 'width-fits', do: 'Birim kutunun içinde yazıyor.', dont: 'Birim etikette unutulmuş, sayı çıplak.', why: 'Yazan kişi 12’nin dakika mı kelime mi olduğunu o an görmeli.' },
+  ],
+  behavior: [
+    { topic: 'Dar kap', text: 'Kabının genişliğini doldurur. Uzun etiket ikinci satıra iner.' },
+    { topic: 'Uzun yazı', text: 'Kutu uzamaz, yazı içinde kayar. Uzun metin için Textarea vardır.' },
+    { topic: 'Sınır', text: '`maxLength` verilince kalan harf sayısı altta yazar.' },
+    { topic: 'Sonuç', text: '`status` ile "correct" ya da "not-yet" gösterilir. Kutu kıpırdamaz, yazı silinmez.' },
+    { topic: 'Kapalı ve salt okunur', text: 'Salt okunur yazı seçilip kopyalanır. Kapalı alan seçilmez.' },
+  ],
+  motion: { moments: [] },
+  writing: {
+    rules: ['Etiket bir addır: "Class name".', 'Örnek, gerçek bir örnektir ve açıkça örnek olduğu anlaşılır.', 'Mesaj önce ne yapılacağını söyler.'],
+    examples: [
+      { audience: 'child', good: 'Write the word you hear.', bad: 'Invalid input' },
+      { audience: 'adult', good: 'E-posta adresinde @ olmalı.', bad: 'Hata: geçersiz biçim' },
+    ],
+  },
+  accessibility: {
+    keyboard: [
+      { keys: 'Tab', does: 'Alana gelir.' },
+      { keys: 'Enter', does: '`onSubmit` verilmişse yazıyı gönderir.' },
+    ],
+    says: ['Class name, text field', 'Class name, text field, Write a name first.'],
+    notes: ['Mesaj ve yardım yazısı alanla birlikte okunur.', 'Çocuktan ad, okul, adres ve telefon istenmez. Bu alanlar yalnızca yetişkin ekranındadır.'],
+  },
+  related: ['Textarea', 'PasswordField', 'SearchField', 'Fieldset'],
+} satisfies ComponentDoc;
