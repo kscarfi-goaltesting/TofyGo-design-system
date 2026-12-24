@@ -1,6 +1,8 @@
 # 0011. Hareket ve Tofy'nin yeri
 
-**Durum:** Öneri, DUR 1 onayı bekliyor · 23 Aralık 2026
+**Durum:** Onaylandı. Kullanıcı kararları bana bıraktı (23 Aralık 2026)
+
+**24 Aralık 2026:** Tofy'ye dokununca el sallıyor (`interactive`). Ödülü ve sayacı yok, soru ekranında kapalı. Oynatıcı ölçümü ve kararı: [0013](0013-tofy-oynatici.md).
 
 ## Sorun
 

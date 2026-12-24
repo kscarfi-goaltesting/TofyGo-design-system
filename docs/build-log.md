@@ -2,6 +2,37 @@
 
 Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
+## Bileşenler yazılırken
+
+**Aynı hata üç yerde: hareket bitince bırakmıyordu.** Beliren parçaların CSS hareketi `both` ile yazılmıştı. Hareket bitse bile parça üstünde duruyor, testler "hareket sürüyor" sanıp bekliyordu. Hepsi `backwards` oldu. Kural: beliren parçada `both` yok, yalnızca kapanan parçada son kare tutulur.
+
+**Etiketli ikon iPhone'da okunmuyordu.** Native `Icon`, adı verilince `role="img"` alıyordu ama `accessible` değildi; VoiceOver onu atlardı. Yeni test buldu. Kural: `role` tek başına yetmez, testte `getByRole` ile bulunabilmeli.
+
+**Tarayıcı kare içindeki değişkeni okumuyor.** Chromium, `@keyframes` içindeki `animation-timing-function: var(--…)` satırını sessizce yok sayıyor. Eğriler artık derlemede yerine yazılıyor ve test, tarayıcının okuduğu eğriyi token'la karşılaştırıyor.
+
+**Tofy bir an kayboluyordu.** Bir hareketten öbürüne geçerken yeni dosya çizilene kadar yaklaşık 150 ms boşluk vardı. Önceki kare artık yenisi çizilene kadar yerinde duruyor.
+
+**Pati dosyalarının ölçeği bileşenden farklıydı.** Lottie dosyası parmağı yüzde 108 büyütüyordu, bileşen 112. Sabitler token'lara eşitlendi, testi yazıldı.
+
+**Arka arkaya gelen iki değerden biri kayboluyordu.** `useControllableState` ikinci değeri eski değerle karşılaştırıyordu. Son değer artık anında saklanıyor; Slider'ı hızlı sürüklerken çıktı.
+
+**Gizli girişler sayfayı taşırıyordu.** Slider'ın 48 px'lik görünmeyen girişi sayfayı 24 px, Tabs satırının eksi payı 8 px genişletiyordu. Leeward'daki "360 px'te taşma yaratan gizli metin" hatasının aynısı. Taşma denetimi yakaladı.
+
+**Kimlikte boşluk vardı.** "New York" adlı sekmenin `aria-controls` bağı kopuyordu. Kimlikler artık sıra numarasından üretiliyor.
+
+**Dokunma alanı yanlış ölçülüyordu.** Denetçi, alanın yalnızca ortadan iki yana eşit büyüdüğünü varsayıyordu. Kenara yaslı butonlarda yanlış alarm verdi. Artık iki yönün toplamı ölçülüyor.
+
+**Yanlış cümleler, doğru testler.**
+
+- *Toast'un "yukarı it" hareketi hiç oynamıyordu.* Testin hatası sanmıştım, kodun da hatasıymış.
+- *Kendi raporumda sayı yanlıştı.* Oynatıcı kararına "12 ölçümün 11'inde" yazmıştım, doğrusu altı karşılaştırmanın beşi. Kural: sayı, çıktının yanına konup yeniden sayılır.
+
+**Klavyeyle açılan katmanda odak görünmüyordu.** Panel açılınca odak içeri giriyor ama halkası çizilmiyordu. Klavyeyle açıldıysa halka artık görünüyor.
+
+**Tooltip fareyle üstüne gidince kapanıyordu.** Balonun kendisi de tetikleyicinin parçası sayılıyor (WCAG 1.4.13).
+
+**Ortak token dosyaları commit dışında kalmıştı.** Gönderme betiği dosyayı bileşenin adıyla arıyordu, ortak dosyaların adı başkaydı. Depoyu sıfırdan kuran biri derleyemezdi. Kural: her dalganın sonunda `git status` boş olmalı.
+
 ## Faz 0
 
 **Doğru sayı, yanlış ad.** Onay sayfası "çocuğun soru ekranı 38 KB" diyordu. Sayı doğruydu, ama ölçülen ekran değil, altı çıplak bileşendi. Şıklar, geri bildirim çubuğu ve Tofy içinde yoktu; tamamı için tahmin 48 KB. Koyduğum 45 KB sınırı ilk günden aşılacaktı. Aynı incelemede çıkan öbür dersler:

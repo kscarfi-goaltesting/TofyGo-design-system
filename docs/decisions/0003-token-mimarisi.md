@@ -1,6 +1,6 @@
 # 0003. Token mimarisi
 
-**Durum:** Öneri, DUR 1 onayı bekliyor · 23 Aralık 2026
+**Durum:** Onaylandı. Kullanıcı kararları bana bıraktı (23 Aralık 2026)
 
 ## Sorun
 

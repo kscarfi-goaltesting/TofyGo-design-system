@@ -1,6 +1,14 @@
 # 0004. Web davranış katmanı
 
-**Durum:** Öneri, DUR 1 onayı bekliyor · 23 Aralık 2026
+**Durum:** Onaylandı. Kullanıcı kararları bana bıraktı (23 Aralık 2026)
+
+**24 Aralık 2026, bileşenler yazılırken değişen:** Accordion, Collapsible, Tabs, Toast, Slider ve RangeSlider React Aria'sız yazıldı: yerel HTML ve `core` içindeki ortak mantıkla. Neden:
+
+- Native'de zaten aynı mantığı kendimiz yazıyoruz. İki platform aynı kodu kullanınca davranışları ayrışmıyor.
+- Toast'un hazır parçası `UNSTABLE_` ön ekliydi, Slider'ınki dikey kaydırmada değeri değiştiriyordu. İkisi de aşağıdaki tabloda yazıyor.
+- Tarayıcının kendi `details` benzeri davranışı (`hidden="until-found"`) kapalı bölümde sayfa içi aramayı da çalıştırıyor.
+
+React Aria'da kalanlar: Dialog, Sheet, Popover, Tooltip, DropdownMenu, ContextMenu, Select, Combobox, Calendar, DatePicker, TimePicker ve TagInput. Boyut tahminleri aşağıda eski hâliyle duruyor; gerçek ölçü `pnpm verify` çıktısındadır.
 
 ## Sorun
 
