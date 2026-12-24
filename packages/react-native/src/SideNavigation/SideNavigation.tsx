@@ -48,7 +48,7 @@ export function SideNavigation({ label, items, value, onChange, collapsed, defau
     >
       <RowContext value={false}>
         <ScrollView contentContainerStyle={[styles.content, { gap: token.sectionGap, paddingTop: top, paddingBottom: bottom, paddingLeft: start, paddingRight: token.padding }]}>
-          {header && <View style={[styles.header, { minHeight: height, paddingHorizontal: isCollapsed ? 0 : row.padding }, isCollapsed && styles.centered]}>{header}</View>}
+          {header && <View style={[styles.header, { minHeight: height, paddingHorizontal: isCollapsed ? 0 : row.padding }, isCollapsed && styles.centered]}><RowContext value>{header}</RowContext></View>}
           <View role="tablist" aria-label={label ?? messages.NavigationBar.label} style={{ gap: token.gap }}>
             {items.map(({ id, icon, selectedIcon, label: name, notice }) => (
               <NavigationButton key={id} {...row} icon={(id === value && selectedIcon) || icon} label={name} notice={notice} selected={id === value} onPress={() => onChange?.(id)} type={token.type[size]} />

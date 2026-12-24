@@ -36,7 +36,11 @@ export function PageHeader({ title, description, onBack, backLabel, action, size
           {description && <Text style={[token.description, { marginTop: token.descriptionGap, maxWidth: t.measure, color: token.text }]}>{description}</Text>}
         </RowContext>
       </View>
-      {action && <View style={[beside, bare && { marginRight: -token.pull }]}>{action}</View>}
+      {action && (
+        <View style={[beside, bare && { marginRight: -token.pull }]}>
+          <RowContext value>{action}</RowContext>
+        </View>
+      )}
     </View>
   );
 }

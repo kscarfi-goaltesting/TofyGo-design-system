@@ -85,7 +85,7 @@ export function SpeakButton({ text, phase, onStart, onStop, level = 0, onSkip, s
         )}
       </View>
       {shut && onSkip && (
-        <Button icon={ListenIcon} onPress={onSkip}>
+        <Button icon={ListenIcon} onPress={onSkip} style={styles.middle}>
           {messages.skip}
         </Button>
       )}
@@ -96,6 +96,7 @@ export function SpeakButton({ text, phase, onStart, onStop, level = 0, onSkip, s
 
 const styles = StyleSheet.create({
   root: { width: '100%', alignItems: 'center' },
+  middle: { alignSelf: 'center' },
   stage: { alignItems: 'center', justifyContent: 'center' },
   ring: { position: 'absolute', pointerEvents: 'none' },
   press: { alignItems: 'center', justifyContent: 'center' },

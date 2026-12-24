@@ -155,7 +155,7 @@ export function PullToRefresh({ children, onRefresh, refreshing, testID, style, 
                       </Animated.View>
                     )}
                   </View>
-                  <Button size="sm" variant="secondary" icon={RetryIcon} loading={refreshing} loadingLabel={messages.loading} accessibilityLabel={refreshing ? messages.loading : messages.refresh} onPress={() => refresh(false)}>
+                  <Button size="sm" variant="secondary" icon={RetryIcon} loading={refreshing} loadingLabel={messages.loading} accessibilityLabel={refreshing ? messages.loading : messages.refresh} onPress={() => refresh(false)} style={styles.middle}>
                     {messages.refresh}
                   </Button>
                 </Animated.View>
@@ -175,5 +175,6 @@ const styles = StyleSheet.create({
   area: { position: 'absolute', left: 0, right: 0, alignItems: 'center', justifyContent: 'center', pointerEvents: 'none' },
   bar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   done: { flexShrink: 1, flexDirection: 'row', alignItems: 'center' },
+  middle: { alignSelf: 'center' },
   shrink: { flexShrink: 1 },
 });

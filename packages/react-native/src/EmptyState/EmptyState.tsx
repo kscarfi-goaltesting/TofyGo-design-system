@@ -6,7 +6,7 @@ import { Icon } from '../Icon/Icon.tsx';
 import { Text } from '../Text/Text.tsx';
 import { TofyStage } from '../TofyStage/TofyStage.tsx';
 import { useTofy, useTokens } from '../TofyProvider/context.ts';
-import { useRowItem } from '../internal/container.tsx';
+import { RowContext, useRowItem } from '../internal/container.tsx';
 import type { NativeProps } from '../internal/native-props.ts';
 
 export interface EmptyStateProps extends CoreEmptyStateProps, NativeProps {}
@@ -39,7 +39,7 @@ export function EmptyState({ title, description, action, icon = PawIcon, tofy, s
         </Heading>
         {description !== undefined && <Text align="center">{description}</Text>}
       </View>
-      {action}
+      <RowContext value="aligned">{action}</RowContext>
     </View>
   );
 }

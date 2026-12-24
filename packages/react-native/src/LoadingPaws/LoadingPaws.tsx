@@ -8,7 +8,7 @@ import { Spinner } from '../Spinner/Spinner.tsx';
 import { Text } from '../Text/Text.tsx';
 import { TokensContext, useTokens } from '../TofyProvider/context.ts';
 import { useAnnounce } from '../internal/announce.ts';
-import { useRowItem } from '../internal/container.tsx';
+import { RowContext, useRowItem } from '../internal/container.tsx';
 import { animate, fade, transition } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { StateScreen } from '../internal/state-screen.tsx';
@@ -39,7 +39,7 @@ export function LoadingPaws({ title, longMessage, action, size = 'lg', phase: fi
       importantForAccessibility={long ? 'auto' : 'no-hide-descendants'}
     >
       <Text align="center">{help}</Text>
-      {action}
+      <RowContext value="aligned">{action}</RowContext>
     </Animated.View>
   );
   const paws = (

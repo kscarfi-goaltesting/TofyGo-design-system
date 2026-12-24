@@ -6,7 +6,7 @@ import { overrideColors, type Tokens } from '@tofygo/tokens/native';
 import { Divider } from '../Divider/Divider.tsx';
 import { Icon } from '../Icon/Icon.tsx';
 import { TokensContext, useTokens } from '../TofyProvider/context.ts';
-import { useRowItem } from '../internal/container.tsx';
+import { RowContext, useRowItem } from '../internal/container.tsx';
 import { InkContext } from '../internal/ink.ts';
 import { ListContext } from '../internal/list.ts';
 import { Mark } from '../internal/Mark.tsx';
@@ -75,7 +75,7 @@ export function ListItem({ title, description, icon, leading, trailing, onPress,
       <InkContext value={ink}>
         {selectable && <StateLayer visible={selected} fill={token.fill.selected} border={token.border.selected} line={t.lineWidth.selected} radius={token.radius} />}
         {(leading || icon) && (
-          <View style={[styles.center, { minWidth: token.tile[key] }, !leading && { height: token.tile[key], borderRadius: token.tileRadius, backgroundColor: size === 'sm' ? 'transparent' : token.fill.tile }]}>{leading || <Icon icon={icon!} />}</View>
+          <View style={[styles.center, { minWidth: token.tile[key] }, !leading && { height: token.tile[key], borderRadius: token.tileRadius, backgroundColor: size === 'sm' ? 'transparent' : token.fill.tile }]}>{leading ? <RowContext value="aligned">{leading}</RowContext> : <Icon icon={icon!} />}</View>
         )}
         {/* Sondaki bilgi yazıyla aynı satıra sığmazsa altına iner; ok satırın sonunda kalır. */}
         <View style={[styles.body, { columnGap: token.gap[key], rowGap: token.wrapGap }]}>

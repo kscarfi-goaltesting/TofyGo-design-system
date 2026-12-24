@@ -33,7 +33,7 @@ export function Stack({ children, direction = 'vertical', gap = 'sm', align, jus
         style,
       ]}
     >
-      <RowContext value={row}>{children}</RowContext>
+      <RowContext value={row || (align !== undefined && align !== 'stretch' && 'aligned')}>{children}</RowContext>
     </View>
   );
 }

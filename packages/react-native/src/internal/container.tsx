@@ -7,15 +7,26 @@ type Reached = readonly BreakpointName[];
 const ContainerContext = createContext<Reached | null>(null);
 /**
  * En yakın dizi yan yana mı? `Stack grow` tabanını buna göre seçer. `cell`: parça, içinde durduğu ızgara gözünü doldurur.
- * `fill`: parçalar satırı paylaşır, sığmayan alt satırı tek başına doldurur. Yeni bir kap alt alta başlar.
+ * `fill`: parçalar satırı paylaşır, sığmayan alt satırı tek başına doldurur. `aligned`: alt alta, ama yatay yerini kap verir (`align="center"`).
+ * Yeni bir kap alt alta başlar.
  */
-export const RowContext = createContext<boolean | 'cell' | 'fill'>(false);
+export const RowContext = createContext<boolean | 'cell' | 'fill' | 'aligned'>(false);
 
 /** Yan yana dizideki parça daralabilir ve yazısı alt satıra iner. Native'de bu kendiliğinden olmaz. */
 export function useRowItem(): ViewStyle | undefined {
   const row = use(RowContext);
-  return row === 'cell' ? cellItem : row === 'fill' ? fillItem : row ? rowItem : undefined;
+  return row === 'cell' ? cellItem : row === 'fill' ? fillItem : row === true ? rowItem : undefined;
 }
+
+/**
+ * Genişliği yazısı kadar olan parça: web'deki `inline-size: fit-content`. Yoga bu değeri okur ama uygulamaz;
+ * alt alta dizide parçayı iki kenara gerer. Hizayı kap vermiyorsa parça başta durur.
+ */
+export function useFitItem(): ViewStyle | undefined {
+  const row = use(RowContext);
+  return row === false ? startItem : row === 'fill' ? fillItem : row === 'aligned' ? undefined : rowItem;
+}
+const startItem: ViewStyle = { alignSelf: 'flex-start' };
 const rowItem: ViewStyle = { flexShrink: 1, minWidth: 0 };
 const cellItem: ViewStyle = { flex: 1, minWidth: 0 };
 const fillItem: ViewStyle = { flexGrow: 1, flexShrink: 1 };

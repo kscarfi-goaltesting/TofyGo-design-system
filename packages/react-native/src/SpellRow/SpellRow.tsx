@@ -94,7 +94,7 @@ export function SpellRow({ word, letters, audio, onCorrect, onNotYet, showTime, 
         </View>
       )}
       {/* Ad kelimeyi söylemez: çocuk onu dinleyerek bulur. */}
-      {audio !== undefined && <AudioButton text={word} label={messages.AudioButton.play} source={audio} />}
+      {audio !== undefined && <AudioButton text={word} label={messages.AudioButton.play} source={audio} style={styles.middle} />}
       <View role="group" aria-label={words.word} onLayout={hold('word')} style={[styles.row, { columnGap: token.wordGap, rowGap: token.lineGap }, rising && styles.above]}>
         {groups.map((parts) => (
           <View key={parts[0]![0]} onLayout={hold(wordKey(parts[0]![0]!))} style={[styles.row, lines]}>
@@ -153,6 +153,7 @@ export function SpellRow({ word, letters, audio, onCorrect, onNotYet, showTime, 
 
 const styles = StyleSheet.create({
   root: { alignItems: 'center', width: '100%' },
+  middle: { alignSelf: 'center' },
   // `maxWidth`: iç içe satır kabına sığmayınca o da bölünür.
   row: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', maxWidth: '100%', flexShrink: 1 },
   above: { zIndex: 1 },

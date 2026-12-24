@@ -10,7 +10,7 @@ import { Skeleton } from '../Skeleton/Skeleton.tsx';
 import { useTokens } from '../TofyProvider/context.ts';
 import { useAnnounce } from '../internal/announce.ts';
 import { ChoiceBox } from '../internal/choice.tsx';
-import { useContainer } from '../internal/container.tsx';
+import { RowContext, useContainer } from '../internal/container.tsx';
 import { InkContext } from '../internal/ink.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { PressBox } from '../internal/press.tsx';
@@ -48,7 +48,10 @@ export function Table<Row>({ caption, hideCaption, empty, size = 'md', testID, s
       ) : narrow ? (
         <Cards {...form} />
       ) : (
-        <Rows {...form} />
+        // Hücredeki parçanın yatay yerini sütun verir.
+        <RowContext value="aligned">
+          <Rows {...form} />
+        </RowContext>
       )}
     </View>
   );

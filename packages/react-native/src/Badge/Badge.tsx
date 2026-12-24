@@ -3,6 +3,7 @@ import type { BadgeProps as CoreBadgeProps, BadgeTone, IconTone } from '@tofygo/
 import type { Tokens } from '@tofygo/tokens/native';
 import { Icon } from '../Icon/Icon.tsx';
 import { useTokens } from '../TofyProvider/context.ts';
+import { useFitItem } from '../internal/container.tsx';
 import { InkContext } from '../internal/ink.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 
@@ -20,6 +21,7 @@ function colorsOf(t: Tokens, tone: BadgeTone, subtle: boolean): { fill: string; 
 
 export function Badge({ children, tone = 'neutral', emphasis = 'subtle', icon, size = 'md', testID, style, ref }: BadgeProps) {
   const t = useTokens();
+  const fitItem = useFitItem();
   const subtle = emphasis === 'subtle';
   const { fill, text, border = fill } = colorsOf(t, tone, subtle);
   const line = t.lineWidth.control;
@@ -28,6 +30,7 @@ export function Badge({ children, tone = 'neutral', emphasis = 'subtle', icon, s
       ref={ref}
       testID={testID}
       style={[
+        fitItem,
         styles.box,
         {
           gap: t.badge.gap,
@@ -50,7 +53,7 @@ export function Badge({ children, tone = 'neutral', emphasis = 'subtle', icon, s
 }
 
 const styles = StyleSheet.create({
-  // Genişliği yazısı kadardır. Dizide daralmaz: kelime ortadan bölünmez, yanındaki başlık yer açar. Kabını yine de aşmaz.
-  box: { flexDirection: 'row', flexShrink: 0, alignItems: 'center', width: 'fit-content', maxWidth: '100%' },
+  // Dizide daralmaz: kelime ortadan bölünmez, yanındaki başlık yer açar. Kabını yine de aşmaz.
+  box: { flexDirection: 'row', flexShrink: 0, alignItems: 'center', maxWidth: '100%' },
   label: { flexShrink: 1 },
 });
