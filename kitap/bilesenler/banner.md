@@ -60,7 +60,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -165,6 +165,8 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Dar kap** | Eylem yazının altına iner, kapatma butonu sağ üstte kalır. |
 | **Geniş kap** | Zemin kenardan kenara uzar. İçindeki satır 1280 px'i geçmez. |
 | **Uzun metin** | Yazı alt satıra iner, kesilmez. |
+| **Boş hâl** | Yoktur: haber yoksa şerit çizilmez ve sayfa en üstten başlar. |
+| **Hata hâli** | Bütün ekranı ilgilendiren sorunu `not-yet` tonuyla söyler. Tek alanın hatası şeritte yazılmaz. |
 
 ## Hareket
 
@@ -173,6 +175,45 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Geliş** | Hareketsiz belirir. Sayfanın üstünde zıplayan bir şey okumayı böler. |  |
 | **Kapanış** | Şerit yukarı kayar ve üst kenarda kaybolur. Ekrana dokunulursa hareket orada biter. | `motion.open` |
 | **Azaltılmış hareket** | Kaymaz, olduğu yerde 150 ms içinde silinir. | `motion.reduced` |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="banner.css" %}
+```css
+/* Kapanış */
+.banner__panel {
+  transform: translateY(var(--y));
+  transition: transform var(--tg-motion-open);
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { transition, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Kapanış
+<Animated.View
+  style={[
+    { transform: [{ translateY: y }] },
+    transition(t.motion.open, 'transform'),
+  ]}
+/>
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 

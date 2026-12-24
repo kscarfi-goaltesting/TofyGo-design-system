@@ -62,7 +62,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -180,17 +180,28 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
+## Boylar
+
+| Boy | Yükseklik | Köşe | Dikey boşluk | Yazı | İkonun yeri | Ara | Varsayılan |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **sm** | 40 px | 16 px | 8 px | 16 px kalın | 24 px | 12 px |  |
+| **md** | 48 px | 16 px | 12 px | 18 px kalın | 32 px | 12 px | Yetişkin |
+| **lg** | 56 px | 16 px | 12 px | 18 px kalın | 40 px | 16 px | Çocuk |
+
 ## Davranış
 
 | Durum | Ne olur |
 | --- | --- |
 | **Boy** | Tek satırda 40, 48 ve 56 px. Basılan satır en az 48 px olur. Verilmezse kitle belirler: çocukta 56, yetişkinde 48. Açıklama gelince satır uzar. |
-| **Uzun metin** | Ad ve açıklama alt satıra iner, kesilmez. Sondaki bilgi sığmazsa yazının altına geçer. |
+| **Uzun metin** | Ad ve açıklama alt satıra iner, kesilmez. Ad ile sondaki bilgi tek satıra sığmazsa bilgi her boyda alta geçer. |
 | **Hizalama** | Yazı, kabın başlığıyla aynı hizada başlar. Kabın iki yanında en az 12 px boşluk olmalı, basılı ton oraya taşar. |
 | **Seçim** | `selected` verilen satır seçilebilir. Seçili olan ton, çerçeve ve onay işaretiyle ayrılır; renk tek başına kalmaz. |
 | **Kapalıyken** | Okunur ve klavyeyle gelinir ama basılmaz. Ne zaman açılacağı açıklamada yazar, kilit çizilmez. |
 | **Bağlantı olan satır** | Web'de `href` verilince satır bağlantı olur. Dışarı çıkan adres yeni sekmede açılır, çocuk ekranında ise basılmaz. |
 | **Süs çizgisi** | `divided` satırların arasına çizgi koyar, yüksekliği değiştirmez. Açıklamalı satırlarda boşluk yeter, çizgi gerekmez. |
+| **Dar kap** | Satır kabını doldurur. Sondaki bilgi sığmazsa yazının altına geçer. |
+| **Boş hâl** | Açıklama, ikon ve sondaki bilgi istenirse gelir, verilmeyenin yeri kalmaz. Boş listeyi `EmptyState` anlatır. |
+| **Hata hâli** | Satırın hata hâli yoktur. Sorunu açıklama satırında bir cümle ya da bir `Badge` söyler. |
 
 ## Hareket
 
@@ -199,6 +210,77 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Basınca** | Satırın arkasında bir ton belirir. Satır yerinden oynamaz, liste kıpırdamaz. | `motion.press-in` |
 | **Bırakınca** | Ton yavaşça silinir, iz bırakır. | `motion.trace` |
 | **Seçilince** | Çerçeve belirir, onay işareti damga gibi hafif eğik gelip düz oturur. | `motion.fade` `motion.check` |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="list-item.css" %}
+```css
+/* Basınca */
+.list-item:active .list-item__tone {
+  opacity: 1;
+  transition: opacity var(--tg-motion-press-in);
+}
+
+/* Bırakınca */
+.list-item__tone {
+  opacity: 0;
+  transition: opacity var(--tg-motion-trace);
+}
+
+/* Seçilince */
+.list-item__mark {
+  transition: transform var(--tg-motion-check);
+
+  @starting-style {
+    transform: rotate(calc(var(--tg-tilt-mark) * -1)) scale(var(--tg-scale-mark));
+  }
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { animate, transition, useTokens, type Keyframes } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Basınca
+<Animated.View
+  style={[
+    { opacity: pressed ? 1 : 0 },
+    transition(pressed ? t.motion.pressIn : t.motion.trace, 'opacity'),
+  ]}
+/>
+
+// Bırakınca
+<Animated.View
+  style={[
+    { opacity: pressed ? 1 : 0 },
+    transition(pressed ? t.motion.pressIn : t.motion.trace, 'opacity'),
+  ]}
+/>
+
+// Seçilince
+// İşaret eğik ve küçük gelir, düz oturur.
+const press: Keyframes = {
+  from: { transform: [{ rotate: `${-t.tilt.mark}deg` }, { scale: t.scale.mark }] },
+  to: { transform: [{ rotate: '0deg' }, { scale: 1 }] },
+};
+
+<Animated.View style={animate([press, t.motion.check])} />
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -230,7 +312,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | <kbd>Enter</kbd> <kbd>Boşluk</kbd> | Basar. Bağlantı olan satırda yalnızca Enter. |
 
 - Listeye `label` ver: ekran okuyucu listenin adını ve kaç satır olduğunu söyler.
-- Sona konan parça dokunulmaz olmalı: yazı, sayı ya da rozet.
+- Basılan satırın sonuna buton ya da `Switch` konmaz. Satır tek öğe okunur, ekran okuyucu içindeki butona ulaşamaz.
 - Basılan satır en az 48 px yüksektir: satırlar aralıksız dizilir, komşu satıra yanlışlıkla basılmaz.
 
 ## Kod
@@ -323,7 +405,7 @@ Tek satır, tek iş. Satırın tamamı dokunulur.
 | `description` | `string` |  | Adın altındaki kısa açıklama. |
 | `icon` | `IconData` |  | Satırın başındaki ikon. |
 | `leading` | `ReactNode` |  | İkonun yerine duran parça: Avatar, Image, Stamp. |
-| `trailing` | `ReactNode` |  | Sondaki bilgi: Badge, sayı. Dokunulan satırda ok kendiliğinden gelir. |
+| `trailing` | `ReactNode` |  | Sondaki bilgi: Badge, sayı. Dokunulan satırda ok kendiliğinden gelir. Basılan satır ekran okuyucuda tek öğedir: buraya konan buton ya da Switch'e ulaşılmaz. |
 | `onPress` | `() => void` |  | Verilirse satır buton olur. |
 | `href` | `string` |  | Yalnızca web: satır bağlantı olur. |
 | `selected` | `boolean` |  | Seçili mi? |
@@ -367,46 +449,46 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
 | `list-item.arrow-pull` | 8 px |  |
-| `list-item.bleed` | 12 px |  |
+| `list-item.bleed` | 12 px | `inner.md` |
 | `list-item.border.divider` | açık `#d7cbf7`, koyu `#5b4386` | `border.divider` |
 | `list-item.border.selected` | açık `#8350da`, koyu `#b596e9` | `border.selected` |
 | `list-item.description.default` | çocuk Atkinson Hyperlegible Next 400, 18/1.5, yetişkin Atkinson Hyperlegible Next 400, 15/1.4 | `list-item.description.lg` |
-| `list-item.description.lg` | Atkinson Hyperlegible Next 400, 18/1.5 | `type.body` |
-| `list-item.description.md` | Atkinson Hyperlegible Next 400, 15/1.4 | `type.helper` |
 | `list-item.description.sm` | Atkinson Hyperlegible Next 400, 15/1.4 | `type.helper` |
+| `list-item.description.md` | Atkinson Hyperlegible Next 400, 15/1.4 | `type.helper` |
+| `list-item.description.lg` | Atkinson Hyperlegible Next 400, 18/1.5 | `type.body` |
 | `list-item.fill.pressed` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
 | `list-item.fill.selected` | açık `#efe8fb`, koyu `#4a3175` | `surface.selected` |
 | `list-item.fill.tile` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
 | `list-item.gap.default` | çocuk 16 px, yetişkin 12 px | `list-item.gap.lg` |
-| `list-item.gap.lg` | 16 px |  |
-| `list-item.gap.md` | 12 px |  |
-| `list-item.gap.sm` | 12 px |  |
+| `list-item.gap.sm` | 12 px | `inner.md` |
+| `list-item.gap.md` | 12 px | `inner.md` |
+| `list-item.gap.lg` | 16 px | `inner.lg` |
 | `list-item.height.default` | çocuk 56 px, yetişkin 48 px | `list-item.height.lg` |
-| `list-item.height.lg` | 56 px | `size.control.lg` |
-| `list-item.height.md` | 48 px | `size.control.md` |
 | `list-item.height.sm` | 40 px | `size.control.sm` |
-| `list-item.inset` | 8 px |  |
+| `list-item.height.md` | 48 px | `size.control.md` |
+| `list-item.height.lg` | 56 px | `size.control.lg` |
+| `list-item.inset` | 8 px | `inner.sm` |
 | `list-item.padding-block.default` | 12 px | `list-item.padding-block.lg` |
-| `list-item.padding-block.lg` | 12 px |  |
-| `list-item.padding-block.md` | 12 px |  |
-| `list-item.padding-block.sm` | 8 px |  |
+| `list-item.padding-block.sm` | 8 px | `inner.sm` |
+| `list-item.padding-block.md` | 12 px | `inner.md` |
+| `list-item.padding-block.lg` | 12 px | `inner.md` |
 | `list-item.radius` | 16 px | `radius.inner` |
 | `list-item.row-gap` | 8 px | `space.xs` |
-| `list-item.text-basis` | 120 px |  |
 | `list-item.text.description` | açık `#5f5180`, koyu `#d7cbf7` | `text.soft` |
 | `list-item.text.disabled` | açık `#5f5180`, koyu `#b596e9` | `text.disabled` |
 | `list-item.text.title` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
+| `list-item.text-basis` | 120 px |  |
 | `list-item.tile.default` | çocuk 40 px, yetişkin 32 px | `list-item.tile.lg` |
-| `list-item.tile.lg` | 40 px |  |
-| `list-item.tile.md` | 32 px |  |
-| `list-item.tile-radius` | 12 px | `radius.control.xs` |
 | `list-item.tile.sm` | 24 px |  |
+| `list-item.tile.md` | 32 px |  |
+| `list-item.tile.lg` | 40 px |  |
+| `list-item.tile-radius` | 12 px | `radius.control.xs` |
 | `list-item.title.default` | Atkinson Hyperlegible Next 700, 18/1.3 | `list-item.title.lg` |
-| `list-item.title.lg` | Atkinson Hyperlegible Next 700, 18/1.3 | `type.label` |
-| `list-item.title.md` | Atkinson Hyperlegible Next 700, 18/1.3 | `type.label` |
 | `list-item.title.sm` | Atkinson Hyperlegible Next 700, 16/1.2 | `type.control.sm` |
+| `list-item.title.md` | Atkinson Hyperlegible Next 700, 18/1.3 | `type.label` |
+| `list-item.title.lg` | Atkinson Hyperlegible Next 700, 18/1.3 | `type.label` |
 | `list-item.trailing` | Atkinson Hyperlegible Next 700, 15/1.4 | `type.helper-strong` |
-| `list-item.wrap-gap` | 4 px |  |
+| `list-item.wrap-gap` | 4 px | `inner.xs` |
 
 </details>
 

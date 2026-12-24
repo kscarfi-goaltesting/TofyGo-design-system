@@ -33,7 +33,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 9 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/letter-tile--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+[Storybook'ta 10 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/letter-tile--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
 ## Ne zaman kullanılır
 
@@ -58,7 +58,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -145,27 +145,116 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 1. **Yuva.** Taşın altındaki çukur. Harf gidince de yerinde kalır.
 2. **Taş.** Harfi taşır ve yuvadan yuvaya uçar.
-3. **İşaret.** Doğru harfte onay, henüz doğru olmayanda ok.
+3. **İşaret.** Doğru harfte onay, henüz doğru olmayanda ok. Köşeden dışarı taşar, harfe değmez.
 
 {% endcolumn %}
 {% endcolumns %}
+
+## Boylar
+
+| Boy | Yükseklik | Genişlik | Köşe | Yazı | Varsayılan |
+| --- | --- | --- | --- | --- | --- |
+| **lg** | 56 px | 48 px | 14 px | 28 px kalın | Çocuk |
+| **xl** | 64 px | 56 px | 16 px | 36 px kalın |  |
 
 ## Davranış
 
 | Durum | Ne olur |
 | --- | --- |
 | **Boylar** | `lg` 48 × 56, `xl` 56 × 64 px. Boy kelimeye göre daralmaz. |
+| **Büyük yazı** | Taş yazıyla birlikte büyür. Yan yana sığmayan taş alt satıra iner. |
 | **Giden harf** | `placed` olunca taş kalkar. Odak yuvada kalır ama Tab sırası onu atlar. |
 | **Doğru harf** | Yerinde kalır ve basılmaz. |
 | **Dokunulmayan harf** | `onPress` verilmezse buton değil resim olarak okunur. |
 | **Benzer harfler** | Yazı Atkinson’dır: büyük I, küçük l ve 1 birbirinden ayrılır. |
+| **Dar kap** | Taş küçülmez. Yan yana sığmayan taş alt satıra iner. |
+| **Uzun metin** | Yoktur: taşta tek harf durur. |
+| **Boş hâl** | Harfi giden taşın yuvası kalır, öbür taşlar kaymaz. |
+| **Hata hâli** | Yerini bulmayan harf sarıya döner ve “not yet” okunur. Kırmızı yoktur. |
 
 ## Hareket
 
 | Ne zaman | Ne olur | Token'lar |
 | --- | --- | --- |
 | **Basınca** | Taş yuvasıyla birlikte 2 px iner. | `motion.press-in` `motion.press-out` |
-| **Denetlenince** | Renk gelir, işaret eğik basılıp düz oturur. | `motion.state` `motion.check` `delay.answer` |
+| **Denetlenince** | Renk gelir, işaret sağ üst köşeye eğik basılıp düz oturur. | `motion.state` `motion.check` `delay.answer` |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="letter-tile.css" %}
+```css
+/* Basınca */
+.letter-tile {
+  transition: transform var(--tg-motion-press-out);
+}
+
+.letter-tile:active {
+  transform: translateY(var(--tg-offset-press));
+  transition: transform var(--tg-motion-press-in);
+}
+
+/* Denetlenince */
+.letter-tile__fill {
+  opacity: 0;
+  transition: opacity var(--tg-motion-state);
+}
+
+.letter-tile[data-selected] .letter-tile__fill {
+  opacity: 1;
+}
+
+.letter-tile__mark {
+  transition: transform var(--tg-motion-check);
+
+  @starting-style {
+    transform: rotate(calc(var(--tg-tilt-mark) * -1)) scale(var(--tg-scale-mark));
+  }
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { animate, transition, useTokens, type Keyframes } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Basınca
+<Animated.View
+  style={[
+    { transform: [{ translateY: pressed ? t.offset.press : 0 }] },
+    transition(pressed ? t.motion.pressIn : t.motion.pressOut, 'transform'),
+  ]}
+/>
+
+// Denetlenince
+<Animated.View
+  style={[
+    { opacity: selected ? 1 : 0 },
+    transition(t.motion.state, 'opacity'),
+  ]}
+/>
+
+// İşaret eğik ve küçük gelir, düz oturur.
+const press: Keyframes = {
+  from: { transform: [{ rotate: `${-t.tilt.mark}deg` }, { scale: t.scale.mark }] },
+  to: { transform: [{ rotate: '0deg' }, { scale: 1 }] },
+};
+
+<Animated.View style={animate([press, t.motion.check, { delay: t.delay.answer }])} />
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 

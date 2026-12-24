@@ -60,7 +60,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -113,6 +113,30 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
+<figure><picture><source srcset="../.gitbook/assets/bilesen/surface/other-tone-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/surface/other-tone-yap.webp" alt="Yap: İçteki kart başka bir tonda."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** İçteki kart başka bir tonda.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/surface/other-tone-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/surface/other-tone-yapma.webp" alt="Yapma: Kart, zeminle aynı tonda."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Kart, zeminle aynı tonda.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Aynı tondaki kart görünmez. Bileşen onu düz içerik gibi çizer, öne çıkan bir şey kalmaz.
+
+{% columns %}
+{% column width="50%" %}
+
 <figure><picture><source srcset="../.gitbook/assets/bilesen/surface/let-theme-follow-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/surface/let-theme-follow-yap.webp" alt="Yap: Koyu yüzeyde butonlar kendiliğinden uyuyor."></picture></figure>
 
 {% hint style="success" %}
@@ -159,7 +183,11 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Dar kap** | İz kısa kenara göre ölçülür. Dar telefonda da en az iki parmağı görünür. |
 | **Koyu ve açık yüzey** | `passport` ve `night` içindeki her bileşen koyu moda, `street-light` içindeki açık moda geçer. |
 | **İç içe** | En yakın yüzey kazanır. Koyu yüzeyin içindeki açık yüzey yine açıktır. |
+| **Aynı tonun içinde** | Kart görünmezdi, yalnızca girintisi kalırdı. Bu yüzden zemini, köşesi, iç boşluğu ve izi çizilmez. Araya Card girerse kart yine çizilir. |
 | **Tam ekran** | `fill` bulunduğu alanı doldurur. Tam ekranda köşe yuvarlanmaz, kart gibi durunca `rounded` verilir. |
+| **Uzun metin** | Yazı izin üstüne gelse de okunur, çünkü iz zeminin yalnızca bir ton farklısıdır. Yüzey içerikle uzar. |
+| **Boş hâl** | Yoktur: boş yüzey yalnızca renkli bir alandır. İçinde her zaman bir söz ya da iş durur. |
+| **Hata hâli** | Yoktur: yüzeyin rengi sonuç anlatmaz. |
 
 ## Hareket
 
@@ -280,8 +308,8 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `surface.padding.lg` | 32 px | `space.lg` |
 | `surface.padding.md` | 24 px | `space.md` |
+| `surface.padding.lg` | 32 px | `space.lg` |
 | `surface.radius` | 24 px | `radius.card` |
 
 </details>

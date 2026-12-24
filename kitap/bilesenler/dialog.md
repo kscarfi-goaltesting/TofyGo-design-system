@@ -60,7 +60,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -153,6 +153,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
+## Boylar
+
+| Boy | Genişlik | Varsayılan |
+| --- | --- | --- |
+| **sm** | 400 px |  |
+| **md** | 560 px | Her ekranda |
+| **lg** | 720 px |  |
+
 ## Davranış
 
 | Durum | Ne olur |
@@ -161,6 +169,8 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Dışarı dokunma** | Pencereyi kapatır. Doldurulan bir form kaybolacaksa `closeOnOutsidePress={false}` ver. |
 | **Uzun içerik** | İçerik kayar, başlık ve butonlar yerinde kalır. |
 | **Ekran klavyesi** | Pencere klavyenin üstüne çıkar, yazılan alan görünür. |
+| **Boş hâl** | Başlık zorunludur, açıklama ve butonlar istenirse gelir. Verilmeyenin yeri kalmaz. |
+| **Hata hâli** | İş yarıda kalırsa pencere açık kalır. Nedeni içine konan `Alert` söyler, yazılanlar durur. |
 
 ## Hareket
 
@@ -168,6 +178,58 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | --- | --- | --- |
 | **Açılınca** | Perde koyulaşır, pencere 16 px aşağıdan gelir. | `motion.open` `motion.fade` |
 | **Kapanınca** | Daha hızlı gider. Ekrana dokunmak hareketi bitirir. | `motion.close` `motion.fade` |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="dialog.css" %}
+```css
+/* Açılınca */
+.dialog__panel {
+  animation:
+    tg-rise var(--tg-motion-open) backwards,
+    tg-fade var(--tg-motion-fade) backwards;
+}
+
+/* Kapanınca */
+.dialog[data-closing] {
+  opacity: 0;
+  transform: translateY(var(--tg-offset-enter));
+  transition:
+    transform var(--tg-motion-close),
+    opacity var(--tg-motion-close);
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { animate, fade, rise, transitions, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Açılınca
+<Animated.View style={animate([rise(t.offset.enter), t.motion.open], [fade, t.motion.fade])} />
+
+// Kapanınca
+<Animated.View
+  style={[
+    { opacity: open ? 1 : 0, transform: [{ translateY: open ? 0 : t.offset.enter }] },
+    transitions([t.motion.close, 'transform'], [t.motion.close, 'opacity']),
+  ]}
+/>
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -188,11 +250,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 | Tuş | Ne yapar |
 | --- | --- |
+| <kbd>Enter</kbd> | Pencereyi açan butondayken açar. Odak pencereye, silme penceresinde zararsız butona geçer. |
 | <kbd>Tab</kbd> | Yalnızca pencerenin içinde gezer. |
-| <kbd>Escape</kbd> | Pencereyi kapatır, odak onu açan butona döner. |
+| <kbd>Escape</kbd> | Pencereyi kapatır. Web’de odak onu açan butona döner. |
 
+- Klavyeyle açılınca odak halkası pencerenin çevresinde görünür.
+- Native’de ekran okuyucu önce başlığa gelir.
 - Pencere açıkken sayfanın kalanı okunmaz ve kaymaz.
-- Android geri tuşu pencereyi kapatır.
+- Android geri tuşu ve iOS’ta iki parmakla Z çizmek pencereyi kapatır.
+- Kapanınca telefonda okuyucunun odağını sistem döndürür. Bileşen de açan butonu gösterir; gerçek cihazda elle denenir.
 
 ## Kod
 
@@ -324,9 +390,9 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `dialog.width.lg` | 720 px |  |
-| `dialog.width.md` | 560 px |  |
 | `dialog.width.sm` | 400 px |  |
+| `dialog.width.md` | 560 px |  |
+| `dialog.width.lg` | 720 px |  |
 
 </details>
 

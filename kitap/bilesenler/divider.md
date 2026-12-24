@@ -59,7 +59,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -181,6 +181,8 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Uzun metin** | Dikey çizgi dizinin yüksekliğini alır. Yazı iki satıra inince birlikte uzar. |
 | **Yönü değişen dizi** | `Stack` geniş kapta yan yana geçse de çizgi dönmez. Böyle bir dizide yalnızca boşluk kullan. |
 | **Koyu yüzey** | Rengi durduğu yüzeyin temasına uyar, ayrıca renk verilmez. |
+| **Boş hâl** | Yoktur: çizginin bir yanında içerik yoksa çizgi de konmaz. |
+| **Hata hâli** | Yoktur: yalnızca ayırır, bir durum anlatmaz. |
 
 ## Hareket
 

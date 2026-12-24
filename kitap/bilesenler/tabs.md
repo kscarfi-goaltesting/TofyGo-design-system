@@ -61,7 +61,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -124,10 +124,10 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/tabs/no-hidden-work-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tabs/no-hidden-work-yapma.webp" alt="Yapma: Kaydet butonu yalnızca son sekmede."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/tabs/no-hidden-work-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tabs/no-hidden-work-yapma.webp" alt="Yapma: Yazdır butonu yalnızca son sekmede."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Kaydet butonu yalnızca son sekmede.
+**Yapma.** Yazdır butonu yalnızca son sekmede.
 {% endhint %}
 
 {% endcolumn %}
@@ -154,6 +154,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
+## Boylar
+
+| Boy | Yükseklik | Köşe | Yan boşluk | Yazı | Varsayılan |
+| --- | --- | --- | --- | --- | --- |
+| **sm** | 40 px | 12 px | 12 px | 16 px kalın |  |
+| **md** | 48 px | 12 px | 16 px | 18 px kalın | Her ekranda |
+| **lg** | 56 px | 12 px | 16 px | 20 px kalın |  |
+
 ## Davranış
 
 | Durum | Ne olur |
@@ -162,6 +170,9 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Paneller** | Bir panel ilk açılışta kurulur. Sonra gizlenir ama yazılan ve seçilenler durur. |
 | **Odak** | Panel değişince odak sekmede kalır, içeriğe atlamaz. |
 | **Boylar** | `sm`, `md` ve `lg`, aynı boydaki butonla aynı yüksekliktedir. |
+| **Uzun metin** | Sekmenin adı bölünmez, satır kayar. Panelin yazısı alt satıra iner ve sayfa uzar. |
+| **Boş hâl** | Bir sekme her zaman seçilidir. İçeriği olmayan panele `EmptyState` konur, sekme kalkmaz. |
+| **Hata hâli** | Sekmenin hata hâli yoktur. Yüklenemeyen panelin içine `Alert` konur, öbür sekmeler çalışır. |
 
 ## Hareket
 
@@ -170,6 +181,70 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Sekme değişince** | İşaret yeni sekmeye kayar, yazı koyulaşır, içerik belirir. | `motion.slide` `motion.fade` |
 | **Basınca** | Sekme bir ton koyulaşır. | `motion.press-in` `motion.trace` |
 | **Azaltılmış harekette** | İşaret kaymaz, yeni yerinde belirir. | `motion.reduced` |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="tabs.css" %}
+```css
+/* Sekme değişince */
+.tabs__marker {
+  transform: translateX(var(--x));
+  transition: transform var(--tg-motion-slide);
+}
+
+.tabs__content {
+  animation: tg-fade var(--tg-motion-fade) backwards;
+}
+
+/* Basınca */
+.tabs__tone {
+  opacity: 0;
+  transition: opacity var(--tg-motion-trace);
+}
+
+.tabs:active .tabs__tone {
+  opacity: 1;
+  transition: opacity var(--tg-motion-press-in);
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { animate, fade, transition, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Sekme değişince
+<Animated.View
+  style={[
+    { transform: [{ translateX: x }] },
+    transition(t.motion.slide, 'transform'),
+  ]}
+/>
+
+<Animated.View style={animate([fade, t.motion.fade])} />
+
+// Basınca
+<Animated.View
+  style={[
+    { opacity: pressed ? 1 : 0 },
+    transition(pressed ? t.motion.pressIn : t.motion.trace, 'opacity'),
+  ]}
+/>
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -303,29 +378,29 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `tabs.gap` | 8 px |  |
-| `tabs.height.lg` | 56 px | `size.control.lg` |
-| `tabs.height.md` | 48 px | `size.control.md` |
+| `tabs.gap` | 8 px | `inner.sm` |
 | `tabs.height.sm` | 40 px | `size.control.sm` |
+| `tabs.height.md` | 48 px | `size.control.md` |
+| `tabs.height.lg` | 56 px | `size.control.lg` |
 | `tabs.icon.default` | açık `#5f5180`, koyu `#d7cbf7` | `icon.soft` |
 | `tabs.icon.selected` | açık `#8350da`, koyu `#b596e9` | `icon.primary` |
 | `tabs.line` | 2 px | `line-width.divider` |
 | `tabs.line-color` | açık `#d7cbf7`, koyu `#5b4386` | `border.divider` |
 | `tabs.mark` | açık `#8350da`, koyu `#b596e9` | `border.selected` |
 | `tabs.mark-height` | 4 px |  |
-| `tabs.mark-inset` | 8 px |  |
-| `tabs.padding.lg` | 16 px | `space.sm` |
+| `tabs.mark-inset` | 8 px | `inner.sm` |
+| `tabs.padding.sm` | 12 px | `inner.md` |
 | `tabs.padding.md` | 16 px | `space.sm` |
-| `tabs.padding.sm` | 12 px |  |
+| `tabs.padding.lg` | 16 px | `space.sm` |
 | `tabs.panel-gap` | 24 px | `space.md` |
 | `tabs.pressed` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
 | `tabs.radius` | 12 px | `radius.control.xs` |
 | `tabs.text.default` | açık `#5f5180`, koyu `#d7cbf7` | `text.soft` |
 | `tabs.text.disabled` | açık `#5f5180`, koyu `#b596e9` | `text.disabled` |
 | `tabs.text.selected` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
-| `tabs.type.lg` | Atkinson Hyperlegible Next 700, 20/1.2 | `type.control.lg` |
-| `tabs.type.md` | Atkinson Hyperlegible Next 700, 18/1.2 | `type.control.md` |
 | `tabs.type.sm` | Atkinson Hyperlegible Next 700, 16/1.2 | `type.control.sm` |
+| `tabs.type.md` | Atkinson Hyperlegible Next 700, 18/1.2 | `type.control.md` |
+| `tabs.type.lg` | Atkinson Hyperlegible Next 700, 20/1.2 | `type.control.lg` |
 
 </details>
 

@@ -61,7 +61,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -151,6 +151,16 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
+## Boylar
+
+| Boy | Yazı | Varsayılan |
+| --- | --- | --- |
+| **word** | 36 px kalın |  |
+| **question** | 20 px kalın, yetişkinde 18 px kalın |  |
+| **body** | 18 px | Her ekranda |
+| **label** | 18 px kalın |  |
+| **helper** | 15 px |  |
+
 ## Davranış
 
 | Durum | Ne olur |
@@ -159,6 +169,9 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Geniş kap** | Satır okunur uzunlukta kalır, ekranın sonuna kadar gitmez. |
 | **Büyük yazı ayarı** | Telefonun ya da tarayıcının yazı boyu büyüyünce yazı da büyür, içinde durduğu kutu uzar. |
 | **Kesilen metin** | `maxLines` fazlasını üç noktayla keser. Tamamı başka bir yerde okunabilmelidir. |
+| **Uzun metin** | Alt satıra iner ve kutusu uzar. Yalnızca `maxLines` verilirse kesilir. |
+| **Boş hâl** | Yoktur: yazı yoksa bileşen de konmaz. |
+| **Hata hâli** | Yoktur: yalnızca okunur. Sonuç rengi gerekiyorsa `Alert` ya da alanın mesajı kullanılır. |
 
 ## Hareket
 

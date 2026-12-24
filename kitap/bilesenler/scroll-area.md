@@ -59,7 +59,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -155,15 +155,51 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | Durum | Ne olur |
 | --- | --- |
 | **Yükseklik** | 200, 320 ya da 480 px. İçerik kısaysa alan da kısadır. |
-| **Sığan içerik** | Kaymayan alanda çizgi ve Tab durağı yoktur. |
+| **Boş hâl** | İçerik yoksa ya da sığıyorsa alan kaymaz. Çizgi ve Tab durağı da olmaz. |
 | **Yana kayma** | İçerik doğal genişliğinde durur, sayfa taşmaz. |
 | **Kaydırma çubuğu** | Sistemin çubuğudur. Yeniden çizilmez, yalnızca rengi uyar. |
+| **Dar kap** | Kabının genişliğini doldurur. Yazılar alt satıra iner, alan uzamaz ve içi kayar. |
+| **Uzun metin** | Alanın içinde kayar. Devamı olduğunu kenardaki çizgi gösterir. |
+| **Hata hâli** | Yoktur: yalnızca kaydırır. Yüklenemeyen içeriğin yerine `Alert` konur. |
 
 ## Hareket
 
 | Ne zaman | Ne olur | Token'lar |
 | --- | --- | --- |
 | **Uca gelince** | Devam çizgisi silinir, karşı uçtaki belirir. | `motion.fade` |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="scroll-area.css" %}
+```css
+/* Uca gelince */
+.scroll-area {
+  animation: tg-fade var(--tg-motion-fade) backwards;
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { animate, fade, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Uca gelince
+<Animated.View style={animate([fade, t.motion.fade])} />
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -289,9 +325,9 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
 | `scroll-area.edge` | açık `#8066b4`, koyu `#9c86cc` | `border.control` |
-| `scroll-area.height.lg` | 480 px |  |
-| `scroll-area.height.md` | 320 px |  |
 | `scroll-area.height.sm` | 200 px |  |
+| `scroll-area.height.md` | 320 px |  |
+| `scroll-area.height.lg` | 480 px |  |
 | `scroll-area.line` | 2 px | `line-width.divider` |
 | `scroll-area.radius` | 16 px | `radius.inner` |
 | `scroll-area.thumb` | açık `#8066b4`, koyu `#9c86cc` | `border.control` |

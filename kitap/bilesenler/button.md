@@ -61,7 +61,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -177,6 +177,16 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
+## Boylar
+
+| Boy | Yükseklik | Köşe | Yan boşluk | Yazı | Varsayılan |
+| --- | --- | --- | --- | --- | --- |
+| **xs** | 32 px | 12 px | 12 px | 15 px kalın |  |
+| **sm** | 40 px | 14 px | 16 px | 16 px kalın |  |
+| **md** | 48 px | 16 px | 20 px | 18 px kalın | Yetişkin |
+| **lg** | 56 px | 20 px | 28 px | 20 px kalın | Çocuk |
+| **xl** | 64 px | 24 px | 32 px | 20 px kalın |  |
+
 ## Davranış
 
 | Durum | Ne olur |
@@ -185,7 +195,9 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Uzun metin** | Yazı ikinci satıra iner, kesilmez. Buton yüksekliği birlikte uzar. |
 | **İş sürerken** | Yazının yerine dört parmak gelir. Genişlik değişmez, ikinci dokunuş sayılmaz, odak kaybolmaz. |
 | **Kapalıyken** | Yazı okunur kalır. Klavyeyle gelinir ama basılmaz. |
-| **Boy** | Verilmezse kitle belirler: çocukta 56 px, yetişkinde 48 px. Dokunma alanı her boyda en az 48 px. |
+| **Boy** | Verilmezse kitle belirler: çocukta 56 px, yetişkinde 48 px. Dokunma alanı her boyda en az 48 px. `xs` ve `critical` çocuk ekranında geliştiriciyi uyarır. |
+| **Boş hâl** | Yoktur: yazısız buton olmaz. Yalnızca ikon görünecekse `IconButton` kullanılır. |
+| **Hata hâli** | Buton hatayı göstermez, iş yarıda kalınca yeniden basılır hâle döner. Nedenini `Alert` ya da `Toast` söyler. |
 
 ## Hareket
 
@@ -194,6 +206,98 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Basınca** | 2 px iner, zemin bir ton koyulaşır. | `motion.press-in` `offset.press` |
 | **Bırakınca** | Yerine döner. Koyu ton biraz geç silinir, iz bırakır. | `motion.press-out` `motion.trace` |
 | **İş başlayınca** | Yazı solar, dört parmak sırayla dolar. | `motion.fade` `motion.loading` |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="button.css" %}
+```css
+/* Basınca */
+.button:active {
+  transform: translateY(var(--tg-offset-press));
+  transition: transform var(--tg-motion-press-in);
+}
+
+.button:active .button__tone {
+  opacity: 1;
+  transition: opacity var(--tg-motion-press-in);
+}
+
+/* Bırakınca */
+.button {
+  transition: transform var(--tg-motion-press-out);
+}
+
+.button__tone {
+  opacity: 0;
+  transition: opacity var(--tg-motion-trace);
+}
+
+/* İş başlayınca */
+.button__label[data-closing] {
+  animation: tg-fade-out var(--tg-motion-fade) forwards;
+}
+```
+{% endcode %}
+
+{% code title="Bileşenle" %}
+```tsx
+<Spinner label="Loading" />
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { Spinner, animate, fade, fadeOut, transition, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Basınca
+<Animated.View
+  style={[
+    { transform: [{ translateY: pressed ? t.offset.press : 0 }] },
+    transition(pressed ? t.motion.pressIn : t.motion.pressOut, 'transform'),
+  ]}
+/>
+
+<Animated.View
+  style={[
+    { opacity: pressed ? 1 : 0 },
+    transition(pressed ? t.motion.pressIn : t.motion.trace, 'opacity'),
+  ]}
+/>
+
+// Bırakınca
+<Animated.View
+  style={[
+    { transform: [{ translateY: pressed ? t.offset.press : 0 }] },
+    transition(pressed ? t.motion.pressIn : t.motion.pressOut, 'transform'),
+  ]}
+/>
+
+<Animated.View
+  style={[
+    { opacity: pressed ? 1 : 0 },
+    transition(pressed ? t.motion.pressIn : t.motion.trace, 'opacity'),
+  ]}
+/>
+
+// İş başlayınca
+<Spinner label="Loading" />
+
+<Animated.View style={animate([fadeOut, t.motion.fade])} />
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -246,7 +350,7 @@ export default function Example() {
 
   async function save() {
     setSaving(true);
-    await new Promise((resolve) => setTimeout(resolve, 2000));
+    await new Promise<void>((resolve) => setTimeout(resolve, 2000));
     setSaving(false);
   }
 
@@ -280,7 +384,7 @@ export default function Example() {
 
   async function save() {
     setSaving(true);
-    await new Promise((resolve) => setTimeout(resolve, 2000));
+    await new Promise<void>((resolve) => setTimeout(resolve, 2000));
     setSaving(false);
   }
 
@@ -355,23 +459,23 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `button.disabled.text` | açık `#5f5180`, koyu `#b596e9` | `text.disabled` |
 | `button.gap` | 8 px | `space.xs` |
 | `button.height.default` | çocuk 56 px, yetişkin 48 px | `button.height.lg` |
-| `button.height.lg` | 56 px | `size.control.lg` |
-| `button.height.md` | 48 px | `size.control.md` |
-| `button.height.sm` | 40 px | `size.control.sm` |
-| `button.height.xl` | 64 px | `size.control.xl` |
 | `button.height.xs` | 32 px | `size.control.xs` |
-| `button.padding-block.default` | 8 px | `button.padding-block.lg` |
-| `button.padding-block.lg` | 8 px |  |
-| `button.padding-block.md` | 8 px |  |
-| `button.padding-block.sm` | 8 px |  |
-| `button.padding-block.xl` | 8 px |  |
-| `button.padding-block.xs` | 4 px |  |
+| `button.height.sm` | 40 px | `size.control.sm` |
+| `button.height.md` | 48 px | `size.control.md` |
+| `button.height.lg` | 56 px | `size.control.lg` |
+| `button.height.xl` | 64 px | `size.control.xl` |
 | `button.padding.default` | çocuk 28 px, yetişkin 20 px | `button.padding.lg` |
+| `button.padding.xs` | 12 px | `inner.md` |
+| `button.padding.sm` | 16 px | `inner.lg` |
+| `button.padding.md` | 20 px | `inner.xl` |
 | `button.padding.lg` | 28 px |  |
-| `button.padding.md` | 20 px |  |
-| `button.padding.sm` | 16 px |  |
-| `button.padding.xl` | 32 px |  |
-| `button.padding.xs` | 12 px |  |
+| `button.padding.xl` | 32 px | `space.lg` |
+| `button.padding-block.default` | 8 px | `button.padding-block.lg` |
+| `button.padding-block.xs` | 4 px | `inner.xs` |
+| `button.padding-block.sm` | 8 px | `inner.sm` |
+| `button.padding-block.md` | 8 px | `inner.sm` |
+| `button.padding-block.lg` | 8 px | `inner.sm` |
+| `button.padding-block.xl` | 8 px | `inner.sm` |
 | `button.primary.fill` | açık `#8350da`, koyu `#b596e9` | `fill.primary.default` |
 | `button.primary.pressed` | açık `#7345c4`, koyu `#a98ae0` | `fill.primary.pressed` |
 | `button.primary.text` | açık `#ffffff`, koyu `#3a2462` | `text.on-primary` |
@@ -379,21 +483,21 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `button.quiet.pressed` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
 | `button.quiet.text` | açık `#7345c4`, koyu `#d7cbf7` | `text.link` |
 | `button.radius.default` | çocuk 20 px, yetişkin 16 px | `button.radius.lg` |
-| `button.radius.lg` | 20 px | `radius.control.lg` |
-| `button.radius.md` | 16 px | `radius.control.md` |
-| `button.radius.sm` | 14 px | `radius.control.sm` |
-| `button.radius.xl` | 24 px | `radius.control.xl` |
 | `button.radius.xs` | 12 px | `radius.control.xs` |
+| `button.radius.sm` | 14 px | `radius.control.sm` |
+| `button.radius.md` | 16 px | `radius.control.md` |
+| `button.radius.lg` | 20 px | `radius.control.lg` |
+| `button.radius.xl` | 24 px | `radius.control.xl` |
 | `button.secondary.fill` | açık `#e3ddfc`, koyu `#5b4386` | `fill.secondary.default` |
 | `button.secondary.pressed` | açık `#d7cbf7`, koyu `#6b529b` | `fill.secondary.pressed` |
 | `button.secondary.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-secondary` |
 | `button.type.default` | çocuk Atkinson Hyperlegible Next 700, 20/1.2, yetişkin Atkinson Hyperlegible Next 700, 18/1.2 | `button.type.lg` |
-| `button.type.lg` | Atkinson Hyperlegible Next 700, 20/1.2 | `type.control.lg` |
-| `button.type.md` | Atkinson Hyperlegible Next 700, 18/1.2 | `type.control.md` |
-| `button.type.sm` | Atkinson Hyperlegible Next 700, 16/1.2 | `type.control.sm` |
-| `button.type.xl` | Atkinson Hyperlegible Next 700, 20/1.2 | `type.control.xl` |
 | `button.type.xs` | Atkinson Hyperlegible Next 700, 15/1.2 | `type.control.xs` |
-| `spinner.size.sm` | 24 px |  |
+| `button.type.sm` | Atkinson Hyperlegible Next 700, 16/1.2 | `type.control.sm` |
+| `button.type.md` | Atkinson Hyperlegible Next 700, 18/1.2 | `type.control.md` |
+| `button.type.lg` | Atkinson Hyperlegible Next 700, 20/1.2 | `type.control.lg` |
+| `button.type.xl` | Atkinson Hyperlegible Next 700, 20/1.2 | `type.control.xl` |
+| `spinner.size.sm` | 24 px | `size.icon.sm` |
 
 </details>
 

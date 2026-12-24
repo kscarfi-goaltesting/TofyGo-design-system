@@ -58,7 +58,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -149,12 +149,23 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
+## Boylar
+
+| Boy | Ölçü | Köşe | Yazı | Ara | Varsayılan |
+| --- | --- | --- | --- | --- | --- |
+| **sm** | 32 px | 12 px | 16 px kalın | 4 px |  |
+| **md** | 48 px | 20 px | 20 px kalın, yetişkinde 18 px kalın | 4 px | Yetişkin |
+| **lg** | 80 px | 32 px | 36 px kalın | 8 px |  |
+
 ## Davranış
 
 | Durum | Ne olur |
 | --- | --- |
 | **Dar kap** | Sığmayan işaretler alt satıra iner, hiçbiri kesilmez. |
 | **Kalan sayı** | `max` verilmezse herkes görünür. Verilirse kalanlar "+3" diye yazılır. |
+| **Uzun metin** | Adlar görünmez, ekran okuyucu tek tek söyler. Adı okunması gereken yerde `ChildRow` kullanılır. |
+| **Boş hâl** | Kimse yoksa grup konmaz. Yerine bir `EmptyState` gelir. |
+| **Hata hâli** | Bir damga inemezse o kişinin baş harfi görünür. Öbürleri yerinden oynamaz. |
 
 ## Hareket
 
@@ -278,17 +289,17 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `avatar.gap.lg` | 8 px |  |
-| `avatar.gap.md` | 4 px |  |
-| `avatar.gap.sm` | 4 px |  |
+| `avatar.gap.sm` | 4 px | `inner.xs` |
+| `avatar.gap.md` | 4 px | `inner.xs` |
+| `avatar.gap.lg` | 8 px | `inner.sm` |
 | `avatar.more.fill` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
 | `avatar.more.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-neutral` |
-| `avatar.radius.lg` | 32 px |  |
-| `avatar.radius.md` | 20 px |  |
 | `avatar.radius.sm` | 12 px |  |
-| `avatar.size.lg` | 80 px |  |
-| `avatar.size.md` | 48 px |  |
+| `avatar.radius.md` | 20 px |  |
+| `avatar.radius.lg` | 32 px |  |
 | `avatar.size.sm` | 32 px |  |
+| `avatar.size.md` | 48 px |  |
+| `avatar.size.lg` | 80 px |  |
 
 </details>
 

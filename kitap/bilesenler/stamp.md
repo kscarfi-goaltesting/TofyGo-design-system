@@ -59,7 +59,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -150,6 +150,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
+## Boylar
+
+| Boy | Ölçü | Varsayılan |
+| --- | --- | --- |
+| **md** | 96 px | Her ekranda |
+| **lg** | 160 px |  |
+| **xl** | 240 px |  |
+
 ## Davranış
 
 | Durum | Ne olur |
@@ -159,6 +167,9 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Dar kap** | Damga kabın genişliğine küçülür, oranı bozulmaz. |
 | **Yetişkin ekranı** | Damga orada da eğik durur: eğim damganın kendi biçimidir, süs hareketi değil. |
 | **Yeniden açılınca** | `animated` yalnızca kazanıldığı anda verilir. Aynı şehir bir daha basılmaz. |
+| **Uzun metin** | Yoktur: şehrin adı çizimin içindedir ve onunla birlikte küçülür. |
+| **Boş hâl** | `state="empty"` damganın yerini ve soluk bir pati izini gösterir. |
+| **Hata hâli** | Yoktur: basılan damga geri alınmaz, eksik damga suçlamaz. |
 
 ## Hareket
 
@@ -167,6 +178,119 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Damga kazanılınca** | Damga yukarıda bekler, hızla iner ve basar. O anda ses ve titreşim gelir. | `motion.stamp-press` `scale.stamp` |
 | **Bastıktan sonra** | Kenarından bir mürekkep halkası açılır ve söner. | `motion.stamp-ring` |
 | **Ekrana dokununca** | Damga hemen basılmış hâline geçer. |  |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="Damganın basması" %}
+```css
+.stamp {
+  display: grid;
+  place-items: center;
+}
+
+.stamp > * {
+  grid-area: 1 / 1;
+}
+
+.stamp__art {
+  inline-size: 8rem; /* token-dışı: örneğin ölçüsü */
+  rotate: calc(var(--tg-tilt-stamp) * 1deg);
+
+  /* Yukarıda bekler, hızlı basar. Bekleme token'ın içindedir. */
+  animation:
+    stamp-press var(--tg-motion-stamp-press) both,
+    stamp-fade var(--tg-motion-fade) both;
+}
+
+.stamp__ring {
+  inline-size: 8rem; /* token-dışı: örneğin ölçüsü */
+  aspect-ratio: 1;
+  border: var(--tg-line-width-focus) solid var(--tg-tone-paper-paw);
+  border-radius: 50%;
+
+  /* Bastıktan sonra mürekkep halkası açılır ve söner: iz bırakır. */
+  animation: stamp-ring var(--tg-motion-stamp-ring) both;
+}
+
+@keyframes stamp-press {
+  from {
+    transform: scale(var(--tg-scale-stamp));
+  }
+}
+
+@keyframes stamp-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes stamp-ring {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(var(--tg-scale-stamp));
+  }
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Damganın basması" %}
+```tsx
+import { Image, View } from 'react-native';
+import Animated from 'react-native-reanimated';
+import { stampSources } from '@tofygo/art/native';
+import { animate, fade, useTokens, type Keyframes } from '@tofygo/react-native';
+
+export default function StampPress() {
+  const t = useTokens();
+  // Yukarıda bekler, hızlı basar. Bekleme token'ın içindedir.
+  const press: Keyframes = {
+    from: { transform: [{ rotate: `${t.tilt.stamp}deg` }, { scale: t.scale.stamp }] },
+    to: { transform: [{ rotate: `${t.tilt.stamp}deg` }, { scale: 1 }] },
+  };
+  // Bastıktan sonra mürekkep halkası açılır ve söner: iz bırakır.
+  const ring: Keyframes = {
+    '0%': { opacity: 0, transform: [{ scale: 0.8 }] },
+    '20%': { opacity: 1, transform: [{ scale: 0.9 }] },
+    '100%': { opacity: 0, transform: [{ scale: t.scale.stamp }] },
+  };
+
+  return (
+    <View style={{ alignItems: 'center', justifyContent: 'center' }}>
+      <Animated.View
+        style={[
+          // token-dışı: örnek damganın ölçüsü
+          { position: 'absolute', width: 128, height: 128, borderRadius: t.radius.full, borderWidth: t.lineWidth.focus, borderColor: t.tone.paper.paw },
+          animate([ring, t.motion.stampRing]),
+        ]}
+      />
+      <Animated.View style={animate([press, t.motion.stampPress], [fade, t.motion.fade])}>
+        {/* token-dışı: örnek damganın ölçüsü */}
+        <Image source={stampSources.istanbul} accessibilityLabel="Istanbul stamp" style={{ width: 128, height: 128 }} />
+      </Animated.View>
+    </View>
+  );
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -287,13 +411,13 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `stamp.dash` | 8 px |  |
 | `stamp.dash-gap` | 8 px |  |
 | `stamp.ink` | açık `#8350da`, koyu `#b596e9` | `icon.ink` |
-| `stamp.line.lg` | 3 px | `line-width.selected` |
 | `stamp.line.md` | 2 px | `line-width.control` |
+| `stamp.line.lg` | 3 px | `line-width.selected` |
 | `stamp.line.xl` | 3 px | `line-width.selected` |
 | `stamp.paw` | açık `#d7cbf7`, koyu `#5b4386` | `fill.progress.empty` |
 | `stamp.ring` | 24 |  |
-| `stamp.size.lg` | 160 px |  |
 | `stamp.size.md` | 96 px |  |
+| `stamp.size.lg` | 160 px |  |
 | `stamp.size.xl` | 240 px |  |
 
 </details>

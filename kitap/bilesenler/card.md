@@ -61,7 +61,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -153,6 +153,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
+## Boylar
+
+| Boy | Köşe | İç boşluk | Varsayılan |
+| --- | --- | --- | --- |
+| **md** | 24 px | 16 px |  |
+| **lg** | 24 px | 24 px | Her ekranda |
+
 ## Davranış
 
 | Durum | Ne olur |
@@ -161,6 +168,9 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Dokunulan kart** | `onPress` verilince kenarı görünür, basınca 2 px iner. |
 | **Seçilen kart** | Kenar kalınlaşır ve onay işareti çıkar. Kart kıpırdamaz, boyu değişmez. |
 | **Boylar** | Boy yalnızca iç boşluktur: `md` 16 px, `lg` 24 px. |
+| **Uzun metin** | İçerik alt satıra iner ve kart uzar. Hiçbir şey kesilmez. |
+| **Boş hâl** | Boş kart çizilmez. İçerik henüz yoksa içine `EmptyState`, bekleniyorsa `Skeleton` konur. |
+| **Hata hâli** | Kartın kendi hata hâli yoktur. Yüklenemeyen içeriğin yerine `Alert` konur. |
 
 ## Hareket
 
@@ -169,6 +179,100 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Basınca** | Kart 2 px iner ve bir ton koyulaşır. | `motion.press-in` `offset.press` |
 | **Bırakınca** | Yerine döner, koyu ton biraz geç silinir. | `motion.press-out` `motion.trace` |
 | **Seçilince** | Onay işareti eğik gelir, düz oturur. | `motion.check` `tilt.mark` |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="card.css" %}
+```css
+/* Basınca */
+.card:active {
+  transform: translateY(var(--tg-offset-press));
+  transition: transform var(--tg-motion-press-in);
+}
+
+.card:active .card__tone {
+  opacity: 1;
+  transition: opacity var(--tg-motion-press-in);
+}
+
+/* Bırakınca */
+.card {
+  transition: transform var(--tg-motion-press-out);
+}
+
+.card__tone {
+  opacity: 0;
+  transition: opacity var(--tg-motion-trace);
+}
+
+/* Seçilince */
+.card__mark {
+  transition: transform var(--tg-motion-check);
+
+  @starting-style {
+    transform: rotate(calc(var(--tg-tilt-mark) * -1)) scale(var(--tg-scale-mark));
+  }
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { animate, transition, useTokens, type Keyframes } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Basınca
+<Animated.View
+  style={[
+    { transform: [{ translateY: pressed ? t.offset.press : 0 }] },
+    transition(pressed ? t.motion.pressIn : t.motion.pressOut, 'transform'),
+  ]}
+/>
+
+<Animated.View
+  style={[
+    { opacity: pressed ? 1 : 0 },
+    transition(pressed ? t.motion.pressIn : t.motion.trace, 'opacity'),
+  ]}
+/>
+
+// Bırakınca
+<Animated.View
+  style={[
+    { transform: [{ translateY: pressed ? t.offset.press : 0 }] },
+    transition(pressed ? t.motion.pressIn : t.motion.pressOut, 'transform'),
+  ]}
+/>
+
+<Animated.View
+  style={[
+    { opacity: pressed ? 1 : 0 },
+    transition(pressed ? t.motion.pressIn : t.motion.trace, 'opacity'),
+  ]}
+/>
+
+// Seçilince
+// İşaret eğik ve küçük gelir, düz oturur.
+const press: Keyframes = {
+  from: { transform: [{ rotate: `${-t.tilt.mark}deg` }, { scale: t.scale.mark }] },
+  to: { transform: [{ rotate: '0deg' }, { scale: 1 }] },
+};
+
+<Animated.View style={animate([press, t.motion.check])} />
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -313,8 +417,8 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `card.disabled-fill` | açık `#efe8fb`, koyu `#3a2462` | `fill.disabled` |
 | `card.disabled-text` | açık `#5f5180`, koyu `#b596e9` | `text.disabled` |
 | `card.fill` | açık `#ffffff`, koyu `#2f1d52` | `surface.default` |
-| `card.padding.lg` | 24 px | `space.md` |
 | `card.padding.md` | 16 px | `space.sm` |
+| `card.padding.lg` | 24 px | `space.md` |
 | `card.pressed` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
 | `card.radius` | 24 px | `radius.card` |
 | `card.selected-border` | açık `#8350da`, koyu `#b596e9` | `border.selected` |
@@ -322,7 +426,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `icon.default` `icon.ink` `icon.primary` `line-width.control` `line-width.selected` `size.icon.sm` `space.sm` `space.xs`
+Doğrudan okuduğu anlamsal değerler: `icon.default` `icon.ink` `icon.primary` `line-width.control` `line-width.selected` `size.icon.sm` `space.xs` `space.sm`
 
 ## Yakın bileşenler
 

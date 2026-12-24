@@ -61,7 +61,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -177,6 +177,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
+## Boylar
+
+| Boy | Yükseklik | Kutu | Yazı | Varsayılan |
+| --- | --- | --- | --- | --- |
+| **sm** | 48 px | 24 px | 16 px |  |
+| **md** | 48 px | 28 px | 18 px | Her ekranda |
+| **lg** | 56 px | 32 px | 18 px |  |
+
 ## Davranış
 
 | Durum | Ne olur |
@@ -186,9 +194,11 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Geniş kap** | Yazı en çok 680 px yer kaplar. Satır geniş ekranda uzayıp gitmez. |
 | **Yarım işaret** | `indeterminate` verilince onay yerine çizgi durur: listenin bir kısmı seçilidir. Dokununca `onChange(true)` gelir, çizgiyi ekran kaldırır. |
 | **Gizli ad** | `hideLabel` adı ekrandan kaldırır, ekran okuyucu yine okur. Tablo satırındaki kutu böyledir. |
-| **Sonuç** | `message` satırın altına gelir. İkonu kutunun, cümlesi adın hizasındadır. |
+| **Hata hâli** | `status="not-yet"` ile kutunun kenarı ve `message` birlikte gelir. İkonu kutunun, cümlesi adın hizasındadır. |
 | **Kapalıyken** | Yazı okunur kalır. Web’de Tab kapalı kutuyu atlar, native’de ekran okuyucu onu kapalı diye okur. |
 | **Boy** | Verilmezse `md`. Kutu 24, 28 ya da 32 px olur. |
+| **Dar kap** | Yazı kalan yere sarılır, kutu ezilmez. |
+| **Boş hâl** | Boş kutu “hayır” demektir, eksik cevap değildir. Bir cevap şartsa `required` ve bir `message` verin. |
 
 ## Hareket
 
@@ -198,6 +208,140 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **İşaretlenince** | Kutu dolar. Onay damga gibi eğik gelir, düz oturur. Yetişkin ekranında eğim yoktur. | `motion.state` `motion.check` `tilt.mark` |
 | **İşaret kalkınca** | Onay ve dolgu birlikte solar. | `motion.fade` `motion.state` |
 | **Bırakınca** | Satır yerine döner. Ton biraz geç silinir, iz bırakır. | `motion.press-out` `motion.trace` |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="checkbox.css" %}
+```css
+/* Basınca */
+.checkbox:active {
+  transform: translateY(var(--tg-offset-press));
+  transition: transform var(--tg-motion-press-in);
+}
+
+.checkbox:active .checkbox__tone {
+  opacity: 1;
+  transition: opacity var(--tg-motion-press-in);
+}
+
+/* İşaretlenince */
+.checkbox__fill {
+  opacity: 0;
+  transition: opacity var(--tg-motion-state);
+}
+
+.checkbox[data-selected] .checkbox__fill {
+  opacity: 1;
+}
+
+.checkbox__mark {
+  transition: transform var(--tg-motion-check);
+
+  @starting-style {
+    transform: rotate(calc(var(--tg-tilt-mark) * -1)) scale(var(--tg-scale-mark));
+  }
+}
+
+/* İşaret kalkınca */
+.checkbox__fill {
+  opacity: 0;
+  transition: opacity var(--tg-motion-state);
+}
+
+.checkbox[data-selected] .checkbox__fill {
+  opacity: 1;
+}
+
+.checkbox__mark[data-closing] {
+  animation: tg-fade-out var(--tg-motion-fade) forwards;
+}
+
+/* Bırakınca */
+.checkbox {
+  transition: transform var(--tg-motion-press-out);
+}
+
+.checkbox__tone {
+  opacity: 0;
+  transition: opacity var(--tg-motion-trace);
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { animate, fade, fadeOut, transition, useTokens, type Keyframes } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Basınca
+<Animated.View
+  style={[
+    { transform: [{ translateY: pressed ? t.offset.press : 0 }] },
+    transition(pressed ? t.motion.pressIn : t.motion.pressOut, 'transform'),
+  ]}
+/>
+
+<Animated.View
+  style={[
+    { opacity: pressed ? 1 : 0 },
+    transition(pressed ? t.motion.pressIn : t.motion.trace, 'opacity'),
+  ]}
+/>
+
+// İşaretlenince
+<Animated.View
+  style={[
+    { opacity: selected ? 1 : 0 },
+    transition(t.motion.state, 'opacity'),
+  ]}
+/>
+
+// İşaret eğik ve küçük gelir, düz oturur.
+const press: Keyframes = {
+  from: { transform: [{ rotate: `${-t.tilt.mark}deg` }, { scale: t.scale.mark }] },
+  to: { transform: [{ rotate: '0deg' }, { scale: 1 }] },
+};
+
+<Animated.View style={animate([press, t.motion.check])} />
+
+// İşaret kalkınca
+<Animated.View
+  style={[
+    { opacity: selected ? 1 : 0 },
+    transition(t.motion.state, 'opacity'),
+  ]}
+/>
+
+<Animated.View style={animate([fadeOut, t.motion.fade])} />
+
+// Bırakınca
+<Animated.View
+  style={[
+    { transform: [{ translateY: pressed ? t.offset.press : 0 }] },
+    transition(pressed ? t.motion.pressIn : t.motion.pressOut, 'transform'),
+  ]}
+/>
+
+<Animated.View
+  style={[
+    { opacity: pressed ? 1 : 0 },
+    transition(pressed ? t.motion.pressIn : t.motion.trace, 'opacity'),
+  ]}
+/>
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -318,7 +462,7 @@ export default function Example() {
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
 | `disabled` | `boolean` |  | Şimdilik kullanılamaz. Nedeni yakınında yazılır. |
 | `value` | `string` |  | Form gönderilince giden değer. Verilmezse tarayıcı "on" gönderir. Yalnızca React. |
-| `name` | `string` |  | Form gönderilince değerin adı. Yalnızca React. |
+| `name` | `string` |  | Form gönderilince değerin adı. Form sıfırlanınca alan ilk değerine döner. Yalnızca React. |
 | `form` | `string` |  | Bağlı olduğu formun kimliği, form dışındaysa. Yalnızca React. |
 | `required` | `boolean` |  | Tarayıcının zorunlu alan denetimi. Yalnızca React. |
 
@@ -347,10 +491,10 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `choice.box.lg` | 32 px |  |
-| `choice.box.md` | 28 px |  |
 | `choice.box.sm` | 24 px |  |
-| `choice.gap` | 12 px |  |
+| `choice.box.md` | 28 px |  |
+| `choice.box.lg` | 32 px |  |
+| `choice.gap` | 12 px | `inner.md` |
 
 </details>
 

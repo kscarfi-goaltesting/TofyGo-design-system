@@ -60,7 +60,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -156,6 +156,10 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | --- | --- |
 | **`live`** | Yazı değişince okunur. `polite` sırasını bekler, `assertive` sözü keser. |
 | **İlk çizim** | Bölge baştan ekranda durur, yazısı sonradan değişir. Yazısıyla birlikte eklenen bölge söylenmez. |
+| **Dar kap** | Yoktur: yazı görünmez ve yer kaplamaz. |
+| **Uzun metin** | Tamamı okunur. Uzun açıklama dinleyeni yorar, bir iki cümlede bitirin. |
+| **Boş hâl** | Boş bölge susar. `live` bölge baştan boş durabilir, yazısı gelince okunur. |
+| **Hata hâli** | Hatayı göstermek için kullanılmaz. Ekran okuyucuya söylenen hata ekranda da yazmalıdır. |
 
 ## Hareket
 

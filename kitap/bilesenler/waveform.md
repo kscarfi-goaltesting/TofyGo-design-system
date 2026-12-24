@@ -60,7 +60,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -150,6 +150,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
+## Boylar
+
+| Boy | Yükseklik | Çubuk | Ara | Varsayılan |
+| --- | --- | --- | --- | --- |
+| **md** | 32 px | 4 px | 4 px | Her ekranda |
+| **lg** | 56 px | 8 px | 4 px |  |
+
 ## Davranış
 
 | Durum | Ne olur |
@@ -157,7 +164,10 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Dinlerken** | Çubuklar `level` ile uzar. `useSpeech().level` doğrudan verilir. |
 | **Çalarken** | Çubuklar sırayla inip kalkar. Gerçek sesin ölçümü değildir. |
 | **Azaltılmış hareket** | Çubuklar durur. Ne olduğunu yanındaki yazı söyler. |
-| **Genişlik** | Boyu sabittir: `md` 68, `lg` 200 px. Kapla birlikte uzamaz. |
+| **Dar kap** | Boyu sabittir: `md` 68, `lg` 200 px. Kapla birlikte uzamaz ve daralmaz. |
+| **Uzun metin** | Yoktur: yazı taşımaz. Ne olduğunu yanındaki söz anlatır. |
+| **Boş hâl** | Ses yokken çubuklar kısa ve durgundur, yeri değişmez. |
+| **Hata hâli** | Yoktur: gelmeyen sesi `AudioButton` ya da `SpeakButton` söyler. |
 
 ## Hareket
 
@@ -166,6 +176,69 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Ses yükselince** | Çubuk uzar, alçalınca kısalır. | `motion.state` |
 | **Çalarken** | Çubuklar sırayla inip kalkar. | `motion.icon` `delay.step` |
 | **Ses bitince** | Çubuklar yerlerine oturur. | `motion.place` |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="waveform.css" %}
+```css
+/* Ses yükselince */
+.waveform__bar {
+  transform: scaleY(var(--level));
+  transition: transform var(--tg-motion-state);
+}
+
+/* Ses bitince */
+.waveform__item {
+  transform: translateY(var(--y));
+  transition: transform var(--tg-motion-place);
+}
+```
+{% endcode %}
+
+{% code title="Bileşenle" %}
+```tsx
+<Icon icon={StarIcon} playing={playing} />
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { StarIcon } from '@tofygo/icons';
+import { Icon, transition, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Ses yükselince
+<Animated.View
+  style={[
+    { transform: [{ scaleY: level }] },
+    transition(t.motion.state, 'transform'),
+  ]}
+/>
+
+// Çalarken
+<Icon icon={StarIcon} playing={playing} />
+
+// Ses bitince
+<Animated.View
+  style={[
+    { transform: [{ translateY: y }] },
+    transition(t.motion.place, 'transform'),
+  ]}
+/>
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -279,15 +352,15 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `waveform.bar.lg` | 8 px |  |
 | `waveform.bar.md` | 4 px |  |
+| `waveform.bar.lg` | 8 px |  |
 | `waveform.dip` | 0.35 |  |
 | `waveform.empty` | açık `#d7cbf7`, koyu `#5b4386` | `fill.progress.empty` |
 | `waveform.full` | açık `#8350da`, koyu `#b596e9` | `fill.progress.full` |
-| `waveform.gap.lg` | 4 px |  |
 | `waveform.gap.md` | 4 px |  |
-| `waveform.height.lg` | 56 px |  |
+| `waveform.gap.lg` | 4 px |  |
 | `waveform.height.md` | 32 px |  |
+| `waveform.height.lg` | 56 px |  |
 
 </details>
 

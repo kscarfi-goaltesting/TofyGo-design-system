@@ -60,7 +60,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -152,6 +152,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
+## Boylar
+
+| Boy | İz | Varsayılan |
+| --- | --- | --- |
+| **md** | 28 px | Her ekranda |
+| **lg** | 40 px |  |
+
 ## Davranış
 
 | Durum | Ne olur |
@@ -159,13 +166,50 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Hafta** | Pazartesiden pazara yedi gün. Yeni haftada izler baştan başlar, toplam kalır. |
 | **Toplam verilmezse** | `days` içindeki farklı günler sayılır. |
 | **Dar kap** | Yedi yer birlikte daralır, alt satıra inmez. |
-| **İlk gün** | Hiç gün yokken "Ready for day one." yazar. |
+| **Boş hâl** | Hiç gün yokken “Ready for day one.” yazar. |
+| **Uzun metin** | Toplam cümlesi alt satıra iner. Gün adları birkaç harftir, bölünmez. |
+| **Hata hâli** | Yoktur: gelinmeyen gün boş kalır, eksik diye işaretlenmez. Seri ve ceza yoktur. |
 
 ## Hareket
 
 | Ne zaman | Ne olur | Token'lar |
 | --- | --- | --- |
 | **Günün ilk görevi bitince** | Bugünün izi küçükten gelir ve yerine oturur. Öbür izler kıpırdamaz. | `motion.place` `motion.fade` |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="visited-days.css" %}
+```css
+/* Günün ilk görevi bitince */
+.visited-days__mark {
+  animation:
+    tg-settle var(--tg-motion-place) backwards,
+    tg-fade var(--tg-motion-fade) backwards;
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { animate, fade, settleFrom, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Günün ilk görevi bitince
+<Animated.View style={animate([settleFrom(t.scale.mark), t.motion.place], [fade, t.motion.fade])} />
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -174,7 +218,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 | Kime | Yazın | Yazmayın |
 | --- | --- | --- |
-| Çocuk | *23 days on the road* | *Don't break your streak!* |
+| Çocuk | *23 days on the road* | *Don’t break your streak!* |
 | Yetişkin | *3 days this week* | *Missed 4 days* |
 
 ## Erişilebilirlik
@@ -280,19 +324,20 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>VisitedDays okur: 11 bileşen token'ı</summary>
+<summary>VisitedDays okur: 12 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `visited-days.empty` | açık `#e3ddfc`, koyu `#4a3175` | `fill.primary.subtle` |
+| `visited-days.empty` | açık `#d7cbf7`, koyu `#5b4386` | `fill.progress.empty` |
 | `visited-days.full` | açık `#8350da`, koyu `#b596e9` | `fill.progress.full` |
-| `visited-days.gap` | 4 px |  |
-| `visited-days.paw.lg` | 40 px |  |
+| `visited-days.gap` | 4 px | `inner.xs` |
+| `visited-days.least` | 28 px |  |
 | `visited-days.paw.md` | 28 px |  |
-| `visited-days.spot.lg` | 56 px |  |
+| `visited-days.paw.lg` | 40 px |  |
 | `visited-days.spot.md` | 40 px |  |
-| `visited-days.sway.lg` | 8 px |  |
+| `visited-days.spot.lg` | 56 px |  |
 | `visited-days.sway.md` | 4 px |  |
+| `visited-days.sway.lg` | 8 px |  |
 | `visited-days.text-gap` | 8 px | `space.xs` |
 | `visited-days.today` | açık `#8066b4`, koyu `#9c86cc` | `border.empty-stamp` |
 

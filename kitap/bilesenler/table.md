@@ -59,7 +59,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -138,7 +138,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/table/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/table/parcalar.webp" alt="Table bileşeninin numaralı parçaları: 1 Ad, 2 Seçilen sayısı, 3 Seçme kutusu, 4 Kart, 5 Sütun adı ve değer"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/table/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/table/parcalar.webp" alt="Table bileşeninin numaralı parçaları: 1 Ad, 2 Seçilen sayısı, 3 Sütun başlığı, 4 Sıralama, 5 Seçme kutusu, 6 Satır"></picture></figure>
 
 {% endcolumn %}
 
@@ -146,23 +146,34 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 1. **Ad.** Tablonun neyi gösterdiği.
 2. **Seçilen sayısı.** Seçim varken görünür ve duyurulur.
-3. **Seçme kutusu.** Satırın adıyla okunur.
-4. **Kart.** Dar kapta bir satır. Başlığı `primary` sütunudur.
-5. **Sütun adı ve değer.** Geniş kapta aynı veri sütunlarda durur.
+3. **Sütun başlığı.** Değerlerin ne olduğu. Sayı sütununda değer gibi sona yaslanır.
+4. **Sıralama.** Basınca satırlar o sütuna göre dizilir. Sıralı sütunun oku mordur.
+5. **Seçme kutusu.** Satırın adıyla okunur.
+6. **Satır.** Bir kayıt. Adı kalın yazılan `primary` sütunudur. Seçilince zemini mora döner.
 
 {% endcolumn %}
 {% endcolumns %}
+
+## Boylar
+
+| Boy | Satır | Köşe | Yan boşluk | Yazı | Varsayılan |
+| --- | --- | --- | --- | --- | --- |
+| **xs** | 40 px | 24 px | 16 px | 15 px |  |
+| **sm** | 48 px | 24 px | 16 px | 16 px |  |
+| **md** | 56 px | 24 px | 16 px | 18 px | Yetişkin |
 
 ## Davranış
 
 | Durum | Ne olur |
 | --- | --- |
-| **Dar kap** | 600 px altında her satır bir karttır. Sütun adı değerin yanında yazar. |
+| **Dar kap** | 600 px altında her satır bir karttır. Başlığı `primary` sütunudur, öbür sütunların adı değerin yanında yazar. |
+| **Boylar** | Satır 40, 48 ya da 56 px’tir. İçine konan bir Badge satırı uzatmaz. |
 | **Sıralama** | Geniş kapta başlığa basılır. Dar kapta sütun listeden, yön yanındaki butondan seçilir. Satırları uygulama sıralar. |
 | **Seçme** | `selected` verilince kutular gelir. Başka sayfada seçilen satırlar korunur. |
 | **Yüklenirken** | Satır yoksa dört yer tutucu durur. Satır varsa yenisi gelene kadar yerinde kalır. |
-| **Boşken** | `empty` görünür. Verilmezse "No rows yet." yazar. |
+| **Boş hâl** | Kayıt yoksa `empty` görünür. Verilmezse “No rows yet.” yazar. |
 | **Uzun metin** | Hücredeki yazı alt satıra iner, kesilmez. Tablo yana kaymaz. |
+| **Hata hâli** | Tablonun hata hâli yoktur. Kayıtlar gelemezse tablonun yerine `Alert` ve yeniden deneme butonu konur. |
 
 ## Hareket
 
@@ -342,13 +353,15 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>Table okur: 29 bileşen token'ı</summary>
+<summary>Table okur: 31 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
 | `table.caption` | Atkinson Hyperlegible Next 700, 18/1.3 | `type.label` |
 | `table.card-gap` | 8 px | `space.xs` |
-| `table.cell-block` | 8 px |  |
+| `table.cell-block.xs` | 4 px |  |
+| `table.cell-block.sm` | 8 px |  |
+| `table.cell-block.md` | 12 px |  |
 | `table.cell-gap` | 16 px | `space.sm` |
 | `table.divider` | açık `#d7cbf7`, koyu `#5b4386` | `border.divider` |
 | `table.fill` | açık `#ffffff`, koyu `#2f1d52` | `surface.default` |
@@ -357,24 +370,24 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `table.padding` | 16 px | `space.sm` |
 | `table.pressed` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
 | `table.radius` | 24 px | `radius.card` |
-| `table.row.md` | 56 px |  |
-| `table.row.sm` | 48 px |  |
 | `table.row.xs` | 40 px |  |
+| `table.row.sm` | 48 px |  |
+| `table.row.md` | 56 px |  |
 | `table.select` | 48 px | `size.touch` |
 | `table.selected` | açık `#efe8fb`, koyu `#4a3175` | `surface.selected` |
 | `table.selected-border` | açık `#8350da`, koyu `#b596e9` | `border.selected` |
 | `table.soft` | açık `#5f5180`, koyu `#d7cbf7` | `text.soft` |
-| `table.sort-gap` | 4 px |  |
+| `table.sort-gap` | 4 px | `inner.xs` |
 | `table.sort-pad` | 8 px |  |
 | `table.sort-radius` | 12 px | `radius.control.xs` |
 | `table.sorted` | açık `#8350da`, koyu `#b596e9` | `icon.primary` |
-| `table.strong.md` | Atkinson Hyperlegible Next 700, 18/1.2 | `type.control.md` |
-| `table.strong.sm` | Atkinson Hyperlegible Next 700, 16/1.2 | `type.control.sm` |
 | `table.strong.xs` | Atkinson Hyperlegible Next 700, 15/1.2 | `type.control.xs` |
+| `table.strong.sm` | Atkinson Hyperlegible Next 700, 16/1.2 | `type.control.sm` |
+| `table.strong.md` | Atkinson Hyperlegible Next 700, 18/1.2 | `type.control.md` |
 | `table.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
-| `table.type.md` | Atkinson Hyperlegible Next 400, 18/1.2 | `type.field.md` |
+| `table.type.xs` | Atkinson Hyperlegible Next 400, 15/1.4 | `type.helper` |
 | `table.type.sm` | Atkinson Hyperlegible Next 400, 16/1.2 | `type.field.sm` |
-| `table.type.xs` | Atkinson Hyperlegible Next 400, 16/1.2 | `type.field.xs` |
+| `table.type.md` | Atkinson Hyperlegible Next 400, 18/1.2 | `type.field.md` |
 
 </details>
 

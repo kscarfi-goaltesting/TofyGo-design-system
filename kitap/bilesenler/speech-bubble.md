@@ -59,7 +59,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -149,6 +149,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
+## Boylar
+
+| Boy | Genişlik | Köşe | İç boşluk | Yan boşluk | Yazı | Varsayılan |
+| --- | --- | --- | --- | --- | --- | --- |
+| **md** | 280 px | 20 px | 16 px | 20 px | 18 px kalın | Her ekranda |
+| **lg** | 360 px | 20 px | 20 px | 24 px | 20 px kalın, yetişkinde 18 px kalın |  |
+
 ## Davranış
 
 | Durum | Ne olur |
@@ -158,12 +165,55 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Aradaki boşluk** | `TofyStage` karesinin yanlarında saydam pay vardır. `sm` Tofy yanında `Stack` boşluksuz yazılır, göze 16 px kalır. |
 | **Dar kap** | Söz alt satıra iner. Tofy küçülmez, balon daralır. |
 | **Yetişkin ekranı** | Yalnızca karşılama ve kurulumda kullanılır. Ayarlarda ve raporda kullanılmaz. |
+| **Uzun metin** | Söz alt satıra iner ve balon uzar. Tofy en fazla iki kısa cümle söyler. |
+| **Boş hâl** | Yoktur: söyleyecek sözü yoksa balon çizilmez. |
+| **Hata hâli** | Tofy suçlamaz: yanlışta “Not yet” der ve yolu gösterir. Teknik hatayı Tofy anlatmaz. |
 
 ## Hareket
 
 | Ne zaman | Ne olur | Token'lar |
 | --- | --- | --- |
 | **Söz gelince** | Balon Tofy'nin yanından kısa bir yol kayarak belirir. | `motion.appear` `motion.fade` |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="speech-bubble.css" %}
+```css
+/* Söz gelince */
+.speech-bubble {
+  transition:
+    transform var(--tg-motion-appear),
+    opacity var(--tg-motion-fade);
+
+  @starting-style {
+    opacity: 0;
+    transform: translateX(var(--tg-offset-enter));
+  }
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { animate, fade, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Söz gelince
+<Animated.View style={animate([{ from: { transform: [{ translateX: t.offset.enter }] }, to: { transform: [{ translateX: 0 }] } }, t.motion.appear], [fade, t.motion.fade])} />
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -272,16 +322,16 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
 | `speech-bubble.fill` | açık `#fff4e0`, koyu `#4e353d` | `surface.paper` |
-| `speech-bubble.padding-inline.lg` | 24 px |  |
-| `speech-bubble.padding-inline.md` | 20 px |  |
-| `speech-bubble.padding.lg` | 20 px |  |
-| `speech-bubble.padding.md` | 16 px |  |
+| `speech-bubble.padding.md` | 16 px | `inner.lg` |
+| `speech-bubble.padding.lg` | 20 px | `inner.xl` |
+| `speech-bubble.padding-inline.md` | 20 px | `inner.xl` |
+| `speech-bubble.padding-inline.lg` | 24 px | `space.md` |
 | `speech-bubble.radius` | 20 px | `radius.control.lg` |
 | `speech-bubble.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
-| `speech-bubble.type.lg` | çocuk Atkinson Hyperlegible Next 700, 20/1.3, yetişkin Atkinson Hyperlegible Next 700, 18/1.3 | `type.question` |
 | `speech-bubble.type.md` | Atkinson Hyperlegible Next 700, 18/1.3 | `type.label` |
-| `speech-bubble.width.lg` | 360 px |  |
+| `speech-bubble.type.lg` | çocuk Atkinson Hyperlegible Next 700, 20/1.3, yetişkin Atkinson Hyperlegible Next 700, 18/1.3 | `type.question` |
 | `speech-bubble.width.md` | 280 px |  |
+| `speech-bubble.width.lg` | 360 px |  |
 
 </details>
 
@@ -289,4 +339,4 @@ Doğrudan okuduğu anlamsal değerler: `line-width.control` `motion.appear` `mot
 
 ## Yakın bileşenler
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>TofyStage</strong></td><td>Tofy’nin sahnesi: on altı hareketinden birini doğru yerde ve bir kez oynatır.</td><td><a href="tofy-stage.md">tofy-stage.md</a></td><td></td></tr><tr><td><strong>HintButton</strong></td><td>İkinci denemeden sonra çocuğa bakılacak yeri söyleyen, bedelsiz ipucu.</td><td><a href="hint-button.md">hint-button.md</a></td><td></td></tr><tr><td><strong>FeedbackBar</strong></td><td>Cevaptan sonra alttan gelen çubuk: sonucu söyler ve sıradaki işi gösterir.</td><td><a href="feedback-bar.md">feedback-bar.md</a></td><td></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>TofyStage</strong></td><td>Tofy’nin sahnesi: on altı hareketinden birini bir kez oynatır ya da onu dört pozdan birinde tutar.</td><td><a href="tofy-stage.md">tofy-stage.md</a></td><td></td></tr><tr><td><strong>HintButton</strong></td><td>İkinci denemeden sonra çocuğa bakılacak yeri söyleyen, bedelsiz ipucu.</td><td><a href="hint-button.md">hint-button.md</a></td><td></td></tr><tr><td><strong>FeedbackBar</strong></td><td>Cevaptan sonra alttan gelen çubuk: sonucu söyler ve sıradaki işi gösterir.</td><td><a href="feedback-bar.md">feedback-bar.md</a></td><td></td></tr></tbody></table>

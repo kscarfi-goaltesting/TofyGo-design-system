@@ -58,7 +58,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -149,12 +149,21 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
+## Boylar
+
+| Boy | Dikey boşluk | Yazı | Varsayılan |
+| --- | --- | --- | --- |
+| **sm** | 8 px | 15 px |  |
+| **md** | 12 px | 18 px | Yetişkin |
+
 ## Davranış
 
 | Durum | Ne olur |
 | --- | --- |
 | **Dar kap** | Kap 480 px’ten darsa ad üstte, değer altta durur. |
 | **Uzun değer** | Alt satıra iner, kesilmez. Uzun e-posta adresi harften bölünür. |
+| **Boş hâl** | Değeri olmayan satırda “Not added yet” yazar. Cümleyi `emptyText` değiştirir. |
+| **Hata hâli** | Yoktur: yalnızca okunur. Bilgi gelemezse listenin yerine `Alert` konur. |
 
 ## Hareket
 
@@ -275,16 +284,16 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
 | `description-list.divider` | açık `#d7cbf7`, koyu `#5b4386` | `border.divider` |
-| `description-list.gap` | 4 px |  |
-| `description-list.padding-block.md` | 12 px |  |
-| `description-list.padding-block.sm` | 8 px |  |
+| `description-list.gap` | 4 px | `inner.xs` |
+| `description-list.padding-block.sm` | 8 px | `inner.sm` |
+| `description-list.padding-block.md` | 12 px | `inner.md` |
 | `description-list.soft` | açık `#5f5180`, koyu `#d7cbf7` | `text.soft` |
 | `description-list.term` | 200 px |  |
-| `description-list.term-type.md` | Atkinson Hyperlegible Next 400, 15/1.4 | `type.helper` |
 | `description-list.term-type.sm` | Atkinson Hyperlegible Next 400, 15/1.4 | `type.helper` |
+| `description-list.term-type.md` | Atkinson Hyperlegible Next 400, 15/1.4 | `type.helper` |
 | `description-list.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
-| `description-list.type.md` | Atkinson Hyperlegible Next 400, 18/1.5 | `type.body` |
 | `description-list.type.sm` | Atkinson Hyperlegible Next 400, 15/1.4 | `type.helper` |
+| `description-list.type.md` | Atkinson Hyperlegible Next 400, 18/1.5 | `type.body` |
 
 </details>
 

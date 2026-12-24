@@ -59,7 +59,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -157,6 +157,9 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Üst sınır** | `maxColumns` geniş ekranda da aşılmaz. |
 | **Dar kap** | Parça kabından geniş olamaz. En sonunda tek sütuna iner. |
 | **Yükseklik** | Aynı satırdaki kartlar en uzununa eşitlenir. |
+| **Uzun metin** | Yazısı uzayan kart satırını uzatır. Aynı satırdaki öbür kartlar da onunla uzar. |
+| **Boş hâl** | Parça yoksa yer kaplamaz. Listenin boş olduğunu `EmptyState` söyler. |
+| **Hata hâli** | Yoktur: yalnızca dizer. Yüklenemeyen listenin yerine `Alert` konur. |
 
 ## Hareket
 
@@ -281,14 +284,14 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `grid.item.lg` | 320 px |  |
-| `grid.item.md` | 240 px |  |
-| `grid.item.sm` | 160 px |  |
 | `grid.item.xs` | 128 px |  |
+| `grid.item.sm` | 160 px |  |
+| `grid.item.md` | 240 px |  |
+| `grid.item.lg` | 320 px |  |
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `space.2xl` `space.lg` `space.md` `space.sm` `space.xl` `space.xs`
+Doğrudan okuduğu anlamsal değerler: `space.2xl` `space.xs` `space.sm` `space.md` `space.lg` `space.xl`
 
 ## Yakın bileşenler
 

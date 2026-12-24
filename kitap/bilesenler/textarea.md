@@ -60,7 +60,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -176,16 +176,26 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
+## Boylar
+
+| Boy | Köşe | Yan boşluk | Dikey boşluk | Yazı | Varsayılan |
+| --- | --- | --- | --- | --- | --- |
+| **md** | 16 px | 16 px | 8 px | 18 px | Her ekranda |
+| **lg** | 16 px | 16 px | 12 px | 18 px |  |
+
 ## Davranış
 
 | Durum | Ne olur |
 | --- | --- |
-| **Yazı uzadıkça** | Kutu her satırda uzar, sayfa birlikte aşağı iner. `maxRows` dolunca yazı kutunun içinde kayar. |
+| **Uzun metin** | Kutu her satırda uzar, sayfa birlikte aşağı iner. `maxRows` dolunca yazı kutunun içinde kayar. |
 | **Tek satırla başlama** | `minRows` 1 ise kutu aynı boydaki TextField ile eşit yüksekliktedir. |
 | **Sınır dolunca** | Yeni harf eklenmez. "The field is full." yazar ve ekran okuyucu bunu söyler. |
 | **Enter** | Yeni satır açar, formu göndermez. Göndermek için ayrı bir buton gerekir. |
 | **Kapalıyken** | Yazı okunur kalır ama değiştirilemez. Kopyalanması gerekiyorsa `readOnly` ver. |
 | **Uyarı zamanı** | `onBlur` alandan çıkınca çalışır. Uyarıyı orada göster; yazarken çıkan uyarı kişiyi böler. |
+| **Dar kap** | Kabının genişliğini doldurur. Satırlar daha çabuk dolar, kutu birlikte uzar. |
+| **Boş hâl** | `minRows` kadar satır açık durur. `placeholder` örnek gösterir, yazınca kaybolur. |
+| **Hata hâli** | `status="not-yet"` ile kenar, ikon ve `message` birlikte gelir. Yazılan silinmez. |
 
 ## Hareket
 
@@ -331,11 +341,11 @@ export default function Example() {
 | `hideLabel` | `boolean` |  | Etiketi görünmez yapar, ekran okuyucuya bırakır. Yalnızca anlamı çevresinden belli olan alanda. |
 | `description` | `string` |  | Etiketin altındaki kısa açıklama. Yazmaya başlamadan önce okunur. |
 | `message` | `string` |  | Alanın altındaki cümle. `status` ile birlikte sonucu ve ne yapılacağını söyler. |
-| `status` | `'default' \| 'correct' \| 'not-yet'` |  | Alanın sonucu. Kenar rengiyle birlikte ikon da değişir. |
+| `status` | `'default' \| 'correct' \| 'not-yet'` | `'default'` | Alanın sonucu. Kenar rengiyle birlikte ikon da değişir. |
 | `optional` | `boolean` |  | Boş bırakılabiliyorsa etiketin yanına "optional" yazar. Zorunlu alan yıldızla işaretlenmez. |
 | `disabled` | `boolean` |  | Şu an kullanılamıyor. Yazısı okunur kalır. |
 | `readOnly` | `boolean` |  | Değer okunur ve kopyalanır, değiştirilmez. |
-| `name` | `string` |  | Form gönderilince değerin adı. Yalnızca React. |
+| `name` | `string` |  | Form gönderilince değerin adı. Form sıfırlanınca alan ilk değerine döner. Yalnızca React. |
 | `form` | `string` |  | Bağlı olduğu formun kimliği, form dışındaysa. Yalnızca React. |
 | `required` | `boolean` |  | Tarayıcının zorunlu alan denetimi. Yalnızca React. |
 
@@ -363,8 +373,8 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `textarea.padding-block.lg` | 12 px |  |
 | `textarea.padding-block.md` | 8 px | `space.xs` |
+| `textarea.padding-block.lg` | 12 px | `inner.md` |
 | `textarea.type` | Atkinson Hyperlegible Next 400, 18/1.5 | `type.body` |
 
 </details>

@@ -33,7 +33,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 4 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/passport-page--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+[Storybook'ta 5 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/passport-page--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
 ## Ne zaman kullanılır
 
@@ -59,7 +59,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -138,7 +138,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/passport-page/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/passport-page/parcalar.webp" alt="PassportPage bileşeninin numaralı parçaları: 1 Başlık, 2 Damga, 3 Boş yer"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/passport-page/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/passport-page/parcalar.webp" alt="PassportPage bileşeninin numaralı parçaları: 1 Başlık, 2 Damga, 3 Ad ve tarih, 4 Yeni damga, 5 Boş yer"></picture></figure>
 
 {% endcolumn %}
 
@@ -146,32 +146,159 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 1. **Başlık.** Sayfanın adı ve damga sayısı.
 2. **Damga.** Bitirilen şehir. Elle basılmış gibi eğik ve biraz kaymış durur.
-3. **Boş yer.** Sıradaki şehrin yeri. Altında şehrin adı yazar.
+3. **Ad ve tarih.** Şehrin adı kalın, altında damganın günü.
+4. **Yeni damga.** Az önce kazanılan damganın çevresinde ıslak mürekkep kalır.
+5. **Boş yer.** Sıradaki şehrin yeri. Altında şehrin adı yazar.
 
 {% endcolumn %}
 {% endcolumns %}
+
+## Boylar
+
+| Boy | Sütun | Köşe | Ara | Varsayılan |
+| --- | --- | --- | --- | --- |
+| **md** | 128 px | 16 px | 16 px | Çocuk |
+| **lg** | 160 px | 16 px | 24 px |  |
 
 ## Davranış
 
 | Durum | Ne olur |
 | --- | --- |
-| **Telefon** | İki damga yan yana durur. Sayfa genişledikçe damga sayısı artar. |
+| **Dar kap** | Telefonda iki damga yan yana durur. Sayfa genişledikçe damga sayısı artar. |
+| **Geniş sayfa** | Damga da büyür: 600 px’te 160, 840 px’te 240 px. En büyük boyda baskının dokusu görünür. |
+| **Kâğıt ekranın içinde** | Sayfa kart gibi durmaz. Zemini, köşesi ve iç boşluğu kalkar, yazılar ekranın başlığıyla hizalanır. |
+| **Yeni damga** | `newStamp` verildikçe mürekkep halkası kalır. Çocuk sayfayı gördükten sonra verilmez. |
 | **Damganın yeri** | Sırasından gelir ve hep aynıdır. Yeni şehir eklenince eskiler yerinde kalır. |
 | **Dokunma** | `onPressStamp` verilirse basılan damgalar buton olur. Boş yer buton olmaz. |
-| **Damga yoksa** | Sayı yerine "No stamps yet. Where first?" yazar. |
+| **Boş hâl** | Damga yoksa sayı yerine “No stamps yet. Where first?” yazar. |
+| **Uzun metin** | Sayfanın adı alt satıra iner, damgalar aşağı kayar. |
+| **Hata hâli** | Yoktur: kazanılan damga geri alınmaz. Kayıt gelemezse sayfanın yerine `OfflineState` konur. |
 
 ## Hareket
 
 | Ne zaman | Ne olur | Token'lar |
 | --- | --- | --- |
 | **Şehir bitince** | Damga yukarıdan iner ve basar. Sesi ve titreşimi o anda gelir. | `motion.stamp-press` |
-| **Bastığı anda** | Sayfa damgayla birlikte 2 px iner ve geri gelir. Mürekkep halkası açılır. | `motion.stamp-ring` `offset.press` |
+| **Bastığı anda** | Sayfa damgayla birlikte 2 px iner ve geri gelir. Mürekkep halkası açılır, izi çevresinde kalır. | `motion.stamp-ring` `offset.press` |
 | **Ekrana dokununca** | Damga hemen basılmış hâline geçer. |  |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="Damganın basması" %}
+```css
+.stamp {
+  display: grid;
+  place-items: center;
+}
+
+.stamp > * {
+  grid-area: 1 / 1;
+}
+
+.stamp__art {
+  inline-size: 8rem; /* token-dışı: örneğin ölçüsü */
+  rotate: calc(var(--tg-tilt-stamp) * 1deg);
+
+  /* Yukarıda bekler, hızlı basar. Bekleme token'ın içindedir. */
+  animation:
+    stamp-press var(--tg-motion-stamp-press) both,
+    stamp-fade var(--tg-motion-fade) both;
+}
+
+.stamp__ring {
+  inline-size: 8rem; /* token-dışı: örneğin ölçüsü */
+  aspect-ratio: 1;
+  border: var(--tg-line-width-focus) solid var(--tg-tone-paper-paw);
+  border-radius: 50%;
+
+  /* Bastıktan sonra mürekkep halkası açılır ve söner: iz bırakır. */
+  animation: stamp-ring var(--tg-motion-stamp-ring) both;
+}
+
+@keyframes stamp-press {
+  from {
+    transform: scale(var(--tg-scale-stamp));
+  }
+}
+
+@keyframes stamp-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes stamp-ring {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(var(--tg-scale-stamp));
+  }
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Damganın basması" %}
+```tsx
+import { Image, View } from 'react-native';
+import Animated from 'react-native-reanimated';
+import { stampSources } from '@tofygo/art/native';
+import { animate, fade, useTokens, type Keyframes } from '@tofygo/react-native';
+
+export default function StampPress() {
+  const t = useTokens();
+  // Yukarıda bekler, hızlı basar. Bekleme token'ın içindedir.
+  const press: Keyframes = {
+    from: { transform: [{ rotate: `${t.tilt.stamp}deg` }, { scale: t.scale.stamp }] },
+    to: { transform: [{ rotate: `${t.tilt.stamp}deg` }, { scale: 1 }] },
+  };
+  // Bastıktan sonra mürekkep halkası açılır ve söner: iz bırakır.
+  const ring: Keyframes = {
+    '0%': { opacity: 0, transform: [{ scale: 0.8 }] },
+    '20%': { opacity: 1, transform: [{ scale: 0.9 }] },
+    '100%': { opacity: 0, transform: [{ scale: t.scale.stamp }] },
+  };
+
+  return (
+    <View style={{ alignItems: 'center', justifyContent: 'center' }}>
+      <Animated.View
+        style={[
+          // token-dışı: örnek damganın ölçüsü
+          { position: 'absolute', width: 128, height: 128, borderRadius: t.radius.full, borderWidth: t.lineWidth.focus, borderColor: t.tone.paper.paw },
+          animate([ring, t.motion.stampRing]),
+        ]}
+      />
+      <Animated.View style={animate([press, t.motion.stampPress], [fade, t.motion.fade])}>
+        {/* token-dışı: örnek damganın ölçüsü */}
+        <Image source={stampSources.istanbul} accessibilityLabel="Istanbul stamp" style={{ width: 128, height: 128 }} />
+      </Animated.View>
+    </View>
+  );
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
 - Başlık sayfanın adıdır, en çok üç kelime.
-- Damganın notu kısa bir tarih ya da bir isimdir.
+- Damganın altında şehrin adı, onun altında kısa bir tarih durur.
 - Boş yerin altında yalnızca şehrin adı yazar.
 
 | Kime | Yazın | Yazmayın |
@@ -218,8 +345,8 @@ export default function Example() {
       <PassportPage
         title="My passport"
         stamps={[
-          { city: 'istanbul', stamped: true },
-          { city: 'london', stamped: done },
+          { city: 'istanbul', stamped: true, note: '24 May' },
+          { city: 'london', stamped: done, note: '2 June' },
           { city: 'tokyo', stamped: false },
         ]}
         newStamp={done ? 'london' : undefined}
@@ -247,8 +374,8 @@ export default function Example() {
       <PassportPage
         title="My passport"
         stamps={[
-          { city: 'istanbul', stamped: true },
-          { city: 'london', stamped: done },
+          { city: 'istanbul', stamped: true, note: '24 May' },
+          { city: 'london', stamped: done, note: '2 June' },
           { city: 'tokyo', stamped: false },
         ]}
         newStamp={done ? 'london' : undefined}
@@ -295,23 +422,42 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>PassportPage okur: 9 bileşen token'ı</summary>
+<summary>PassportPage okur: 28 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `passport-page.column.lg` | 200 px |  |
 | `passport-page.column.md` | 128 px |  |
-| `passport-page.gap` | 16 px | `space.sm` |
-| `passport-page.max-width` | 680 px | `size.content.default` |
+| `passport-page.column.lg` | 160 px |  |
+| `passport-page.column.xl` | 200 px |  |
+| `passport-page.gap.md` | 16 px | `space.sm` |
+| `passport-page.gap.lg` | 24 px | `space.md` |
+| `passport-page.gap.xl` | 40 px |  |
+| `passport-page.head-gap` | 8 px | `space.xs` |
+| `passport-page.max-width` | 1280 px | `size.content.wide` |
+| `passport-page.name.md` | Atkinson Hyperlegible Next 700, 15/1.4 | `type.helper-strong` |
+| `passport-page.name.lg` | Atkinson Hyperlegible Next 700, 18/1.5 | `type.body-strong` |
+| `passport-page.name.xl` | çocuk Atkinson Hyperlegible Next 700, 20/1.3, yetişkin Atkinson Hyperlegible Next 700, 18/1.3 | `type.question` |
+| `passport-page.new` | `#ffd966` | `fill.accent.default` |
+| `passport-page.new-ring` | 40 |  |
+| `passport-page.note.md` | Atkinson Hyperlegible Next 400, 15/1.4 | `type.helper` |
+| `passport-page.note.lg` | Atkinson Hyperlegible Next 400, 15/1.4 | `type.helper` |
+| `passport-page.note.xl` | Atkinson Hyperlegible Next 400, 18/1.5 | `type.body` |
 | `passport-page.pressed` | açık `#ffe7bf`, koyu `#593d46` | `tone.paper.paw` |
 | `passport-page.radius` | 16 px | `radius.inner` |
-| `passport-page.text-gap` | 8 px | `space.xs` |
-| `stamp.size.lg` | 160 px |  |
+| `passport-page.row-gap` | 24 px | `space.md` |
+| `passport-page.text-gap.md` | 8 px | `space.xs` |
+| `passport-page.text-gap.lg` | 12 px | `inner.md` |
+| `passport-page.text-gap.xl` | 16 px | `space.sm` |
+| `stamp.line.md` | 2 px | `line-width.control` |
+| `stamp.line.lg` | 3 px | `line-width.selected` |
+| `stamp.line.xl` | 3 px | `line-width.selected` |
 | `stamp.size.md` | 96 px |  |
+| `stamp.size.lg` | 160 px |  |
+| `stamp.size.xl` | 240 px |  |
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `motion.stamp-ring` `offset.press` `text.default` `text.soft` `type.helper` `type.helper-strong`
+Doğrudan okuduğu anlamsal değerler: `motion.stamp-ring` `offset.press` `text.default` `text.soft` `tilt.stamp`
 
 ## Yakın bileşenler
 

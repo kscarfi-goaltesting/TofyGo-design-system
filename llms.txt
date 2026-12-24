@@ -1,6 +1,6 @@
 # TofyGo Design System
 
-> The design system of TofyGo, a free English app for children aged 8 and up. 120 components with the same names and props for React and React Native, 289 semantic design tokens, 225 icons and 16 motions of Tofy the bear.
+> The design system of TofyGo, a free English app for children aged 8 and up. 120 components with the same names and props for React and React Native, 291 semantic design tokens, 225 icons and 16 motions of Tofy the bear.
 
 The book is written in Turkish; code, props, tokens and child-facing copy are English. Every page below is raw Markdown.
 
@@ -183,6 +183,7 @@ Rules to know before writing anything:
 - [Başlarken](https://kscarfi-goaltesting.github.io/TofyGo-design-system/baslangic/README.md): Rolünüze göre nereden başlayacağınız.
 - [Kurulum](https://kscarfi-goaltesting.github.io/TofyGo-design-system/baslangic/kurulum.md): React ve React Native için paketleri ekleme ve ilk ayar.
 - [30 dakikada soru ekranı](https://kscarfi-goaltesting.github.io/TofyGo-design-system/baslangic/ilk-ekran.md): Çalışan bir soru ekranını adım adım kurun. İki platformda da aynı kod.
+- [Ses, video ve mikrofon](https://kscarfi-goaltesting.github.io/TofyGo-design-system/baslangic/ses-ve-video.md): Kelime, video ve mikrofon telefonda nasıl bağlanır. Web’de bir şey yapmanız gerekmez.
 - [Sık sorulanlar](https://kscarfi-goaltesting.github.io/TofyGo-design-system/baslangic/sik-sorulanlar.md): Kısa cevaplar ve gidilecek sayfa.
 
 ## Temeller
@@ -192,7 +193,7 @@ Rules to know before writing anything:
 - [Renk](https://kscarfi-goaltesting.github.io/TofyGo-design-system/temeller/renk.md): Bir ekranda tek renk konuşur, ötekiler susar.
 - [Koyu mod](https://kscarfi-goaltesting.github.io/TofyGo-design-system/temeller/koyu-mod.md): Gece treninde de aynı ekran: aynı yer, aynı anlam, dinlenen göz.
 - [Yazı](https://kscarfi-goaltesting.github.io/TofyGo-design-system/temeller/yazi.md): Başlık gülümser, metin okunur.
-- [Boşluk ve boyut](https://kscarfi-goaltesting.github.io/TofyGo-design-system/temeller/bosluk.md): Her şey 8’in katına oturur. Göz düzeni ölçmeden sezer.
+- [Boşluk ve boyut](https://kscarfi-goaltesting.github.io/TofyGo-design-system/temeller/bosluk.md): Boşluklar 8’in katıdır. Kontrolün kendi içinde 4, 12 ve 20 de olur.
 - [Hareket](https://kscarfi-goaltesting.github.io/TofyGo-design-system/temeller/hareket.md): Ağır kalkar, hızlı basar, iz bırakır.
 - [Tofy](https://kscarfi-goaltesting.github.io/TofyGo-design-system/temeller/tofy.md): Yol arkadaşı. Öğretmez, yargılamaz; yanında yürür.
 - [Tofy’nin hareketleri](https://kscarfi-goaltesting.github.io/TofyGo-design-system/temeller/tofy-hareketleri.md): Tofy’nin 16 hareketi. Her birinin tek bir yeri vardır.
@@ -206,7 +207,7 @@ Rules to know before writing anything:
 - [Ekran okuyucu denetimi](https://kscarfi-goaltesting.github.io/TofyGo-design-system/temeller/ekran-okuyucu.md): VoiceOver ve TalkBack ile elle bakılacak liste: ne yapılır, ne duyulur.
 - [Performans](https://kscarfi-goaltesting.github.io/TofyGo-design-system/temeller/performans.md): Ekran önce açılır, süs sonra gelir. Her dosyanın bir boy sınırı var.
 - [Tokenlar](https://kscarfi-goaltesting.github.io/TofyGo-design-system/temeller/tokenlar.md): Bütün kararlar tek yerde. Bir değer değişir, iki platform birlikte değişir.
-- [Token listesi](https://kscarfi-goaltesting.github.io/TofyGo-design-system/temeller/token-listesi.md): Kodda ve tasarımda kullanılan 289 anlamsal değer, adı ve karşılığıyla.
+- [Token listesi](https://kscarfi-goaltesting.github.io/TofyGo-design-system/temeller/token-listesi.md): Kodda ve tasarımda kullanılan 291 anlamsal değer, adı ve karşılığıyla.
 
 ## Hareket tarifleri
 

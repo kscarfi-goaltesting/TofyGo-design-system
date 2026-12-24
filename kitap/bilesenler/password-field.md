@@ -58,7 +58,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -150,6 +150,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
+## Boylar
+
+| Boy | Yükseklik | Köşe | Yan boşluk | Yazı | Varsayılan |
+| --- | --- | --- | --- | --- | --- |
+| **sm** | 40 px | 14 px | 12 px | 16 px |  |
+| **md** | 48 px | 16 px | 16 px | 18 px | Yetişkin |
+| **lg** | 56 px | 16 px | 16 px | 18 px |  |
+
 ## Davranış
 
 | Durum | Ne olur |
@@ -158,12 +166,51 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Göster** | Alan açılınca yazı düz yazıya döner. Ekran okuyucu bunu bir cümleyle söyler. |
 | **Kurallar** | Doğruluğunu uygulama hesaplar ve `met` ile verir. Bileşen şifreyi hiçbir yere göndermez. |
 | **Uyarı zamanı** | `onBlur` alandan çıkınca çalışır. Uyarıyı orada göster; yazarken çıkan uyarı kişiyi böler. |
+| **Dar kap** | Kabının genişliğini doldurur. Göster butonu sonda kalır, kurallar alt alta iner. |
+| **Uzun metin** | Şifre tek satırda kalır, yazdıkça kayar. Göster butonu hep görünür. |
+| **Boş hâl** | Kurallar yazmadan önce de görünür, hiçbiri işaretli değildir. |
+| **Hata hâli** | `status="not-yet"` ile kenar, ikon ve `message` birlikte gelir. Yazılan silinmez. |
 
 ## Hareket
 
 | Ne zaman | Ne olur | Token'lar |
 | --- | --- | --- |
 | **Kural sağlanınca** | Boş yuvarlak solar, yeşil onay oturur. | `motion.fade` `motion.check` |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="password-field.css" %}
+```css
+/* Kural sağlanınca */
+.password-field__mark {
+  animation:
+    tg-settle var(--tg-motion-check) backwards,
+    tg-fade var(--tg-motion-fade) backwards;
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { animate, fade, settleFrom, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Kural sağlanınca
+<Animated.View style={animate([settleFrom(t.scale.mark), t.motion.check], [fade, t.motion.fade])} />
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -276,11 +323,11 @@ export default function Example({ onSave }: { onSave?: (password: string) => voi
 | `hideLabel` | `boolean` |  | Etiketi görünmez yapar, ekran okuyucuya bırakır. Yalnızca anlamı çevresinden belli olan alanda. |
 | `description` | `string` |  | Etiketin altındaki kısa açıklama. Yazmaya başlamadan önce okunur. |
 | `message` | `string` |  | Alanın altındaki cümle. `status` ile birlikte sonucu ve ne yapılacağını söyler. |
-| `status` | `'default' \| 'correct' \| 'not-yet'` |  | Alanın sonucu. Kenar rengiyle birlikte ikon da değişir. |
+| `status` | `'default' \| 'correct' \| 'not-yet'` | `'default'` | Alanın sonucu. Kenar rengiyle birlikte ikon da değişir. |
 | `optional` | `boolean` |  | Boş bırakılabiliyorsa etiketin yanına "optional" yazar. Zorunlu alan yıldızla işaretlenmez. |
 | `disabled` | `boolean` |  | Şu an kullanılamıyor. Yazısı okunur kalır. |
 | `readOnly` | `boolean` |  | Değer okunur ve kopyalanır, değiştirilmez. |
-| `name` | `string` |  | Form gönderilince değerin adı. Yalnızca React. |
+| `name` | `string` |  | Form gönderilince değerin adı. Form sıfırlanınca alan ilk değerine döner. Yalnızca React. |
 | `form` | `string` |  | Bağlı olduğu formun kimliği, form dışındaysa. Yalnızca React. |
 | `required` | `boolean` |  | Tarayıcının zorunlu alan denetimi. Yalnızca React. |
 
@@ -311,7 +358,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `field.gap` | 8 px | `space.xs` |
 | `password-field.ring` | 20 px |  |
 | `password-field.ring-border` | açık `#8066b4`, koyu `#9c86cc` | `border.control` |
-| `password-field.rule-gap` | 4 px |  |
+| `password-field.rule-gap` | 4 px | `inner.xs` |
 
 </details>
 

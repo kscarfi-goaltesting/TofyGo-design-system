@@ -58,7 +58,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -144,11 +144,19 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% column width="50%" %}
 
 1. **Etiket.** Verilmezse "Theme" yazar.
-2. **Seçenek.** İkon ve ad birlikte: güneş, ay, cihaz.
+2. **Seçenek.** Ad, yer varsa ikonuyla: güneş, ay, cihaz.
 3. **Seçili zemin.** Şu an kullanılan ayar.
 
 {% endcolumn %}
 {% endcolumns %}
+
+## Boylar
+
+| Boy | Yükseklik | Köşe | Yan boşluk | Yazı | Varsayılan |
+| --- | --- | --- | --- | --- | --- |
+| **sm** | 40 px | 14 px | 16 px | 16 px kalın |  |
+| **md** | 48 px | 16 px | 16 px | 18 px kalın |  |
+| **lg** | 56 px | 20 px | 20 px | 20 px kalın |  |
 
 ## Davranış
 
@@ -156,13 +164,55 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | --- | --- |
 | **Değer** | Temayı kendi değiştirmez ve saklamaz. Seçimi TofyProvider’a `theme` olarak sen verirsin. |
 | **Başlangıç** | İlk açılışta `auto` ver. Kişi seçene kadar cihazın ayarı geçerlidir. |
-| **Dar kap** | Sığmayan seçenek alt satıra iner, yazısı kesilmez. |
+| **Dar kap** | Tek satıra sığmazsa ikonlar gider, yazının iki yanındaki boşluk aynı kalır. Boşluk ancak 320 px telefonda 12 px’e iner. |
+| **Uzun metin** | Yoktur: üç kısa sözü bileşenin kendisindedir. |
+| **Boş hâl** | Yoktur: üç seçenekten biri her zaman seçilidir. |
+| **Hata hâli** | Yoktur: görünen her seçenek geçerlidir. |
 
 ## Hareket
 
 | Ne zaman | Ne olur | Token'lar |
 | --- | --- | --- |
 | **Tema seçilince** | Zemin seçilenin altına kayar, ikonu bir kez kıpırdar. | `motion.slide` |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="theme-switch.css" %}
+```css
+/* Tema seçilince */
+.theme-switch__marker {
+  transform: translateX(var(--x));
+  transition: transform var(--tg-motion-slide);
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { transition, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Tema seçilince
+<Animated.View
+  style={[
+    { transform: [{ translateX: x }] },
+    transition(t.motion.slide, 'transform'),
+  ]}
+/>
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -236,8 +286,8 @@ export default function Example() {
 | `value` (zorunlu) | `'light' \| 'dark' \| 'auto'` |  | Seçili tema. `auto` cihazı izler. |
 | `onChange` (zorunlu) | `(value: ThemeChoice) => void` |  | Tema seçilince adıyla çalışır. |
 | `label` | `string` |  | Verilmezse "Theme" yazar. |
-| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
-| `name` | `string` |  | Form gönderilince değerin adı. Yalnızca React. |
+| `size` | `'sm' \| 'md' \| 'lg'` |  | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
+| `name` | `string` |  | Form gönderilince değerin adı. Form sıfırlanınca alan ilk değerine döner. Yalnızca React. |
 | `form` | `string` |  | Bağlı olduğu formun kimliği, form dışındaysa. Yalnızca React. |
 | `required` | `boolean` |  | Tarayıcının zorunlu alan denetimi. Yalnızca React. |
 
@@ -258,19 +308,7 @@ export default function Example() {
 
 ## Token'lar
 
-Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `packages/tokens/tokens/component`.
-
-<details>
-
-<summary>ThemeSwitch okur: 3 bileşen token'ı</summary>
-
-| Token | Değer | Bağlı olduğu |
-| --- | --- | --- |
-| `theme-switch.max-width.lg` | 400 px |  |
-| `theme-switch.max-width.md` | 360 px |  |
-| `theme-switch.max-width.sm` | 320 px |  |
-
-</details>
+Kendi token'ı yoktur. Anlamsal değerleri doğrudan okur.
 
 ## Yakın bileşenler
 

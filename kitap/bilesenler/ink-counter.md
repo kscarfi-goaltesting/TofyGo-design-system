@@ -59,7 +59,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -150,13 +150,23 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
+## Boylar
+
+| Boy | Yazı | Ara | Varsayılan |
+| --- | --- | --- | --- |
+| **sm** | 16 px kalın | 4 px |  |
+| **md** | 20 px kalın | 8 px | Her ekranda |
+| **lg** | 28 px kalın | 8 px |  |
+
 ## Davranış
 
 | Durum | Ne olur |
 | --- | --- |
-| **Azalan değer** | Uygulama daha küçük bir sayı verirse ekrandaki sayı değişmez, geliştirici uyarılır. |
-| **Büyük sayı** | Dilin düzeninde yazılır: 1,240 ya da 1.240. |
+| **Hata hâli** | Uygulama daha küçük bir sayı verirse ekrandaki sayı değişmez, geliştirici uyarılır. |
+| **Uzun metin** | Büyük sayı dilin düzeninde yazılır: 1,240 ya da 1.240. Kutusu sayıyla uzar. |
 | **Art arda artış** | Sayı her seferinde değişir ama ekran okuyucu 600 ms bekleyip tek cümle söyler. |
+| **Dar kap** | Sayı bölünmez ve küçülmez, kutu dar satırda ezilmez. |
+| **Boş hâl** | Hiç damla yokken 0 yazar, sayaç yerinde durur. |
 
 ## Hareket
 
@@ -164,6 +174,49 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | --- | --- | --- |
 | **Sayı artınca** | Damla yukarıdan düşer, yayılır ve toparlanır. Mürekkep sesi gelir. | `motion.icon` `scale.lifted` |
 | **Aynı anda** | Yeni sayı alttan yerine kayar. | `motion.place` `motion.fade` |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="ink-counter.css" %}
+```css
+/* Sayı artınca */
+.ink-counter__drop {
+  animation: tg-settle var(--tg-motion-icon) backwards;
+}
+
+/* Aynı anda */
+.ink-counter__value {
+  animation:
+    tg-rise var(--tg-motion-place) backwards,
+    tg-fade var(--tg-motion-fade) backwards;
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { animate, fade, rise, settleFrom, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Sayı artınca
+<Animated.View style={animate([settleFrom(t.scale.mark), t.motion.icon])} />
+
+// Aynı anda
+<Animated.View style={animate([rise(t.offset.enter), t.motion.place], [fade, t.motion.fade])} />
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -277,13 +330,13 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `ink-counter.gap.lg` | 8 px | `space.xs` |
+| `ink-counter.gap.sm` | 4 px | `inner.xs` |
 | `ink-counter.gap.md` | 8 px | `space.xs` |
-| `ink-counter.gap.sm` | 4 px |  |
+| `ink-counter.gap.lg` | 8 px | `space.xs` |
 | `ink-counter.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
-| `ink-counter.type.lg` | Atkinson Hyperlegible Next 700, 28/1.2 | `type.number` |
-| `ink-counter.type.md` | Atkinson Hyperlegible Next 700, 20/1.2 | `type.control.lg` |
 | `ink-counter.type.sm` | Atkinson Hyperlegible Next 700, 16/1.2 | `type.control.sm` |
+| `ink-counter.type.md` | Atkinson Hyperlegible Next 700, 20/1.2 | `type.control.lg` |
+| `ink-counter.type.lg` | Atkinson Hyperlegible Next 700, 28/1.2 | `type.number` |
 
 </details>
 

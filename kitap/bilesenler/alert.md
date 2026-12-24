@@ -62,7 +62,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -189,6 +189,8 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Uzun metin** | Yazı alt satıra iner, kesilmez. İkon hep başlığın ilk satırının yanındadır. |
 | **Sonradan gelen bilgi** | `live` verilir ve ekran okuyucu bilgiyi hemen söyler. Sayfayla birlikte gelende gerekmez. |
 | **Kapatma** | Kapatma butonu yoktur. Durum düzelince uygulama kutuyu kaldırır. |
+| **Boş hâl** | Yoktur: söylenecek durum yoksa kutu çizilmez, yeri de ayrılmaz. |
+| **Hata hâli** | Hatayı anlatmanın yolu budur: `not-yet` ya da `critical` tonu, bir cümle ve bir iş. |
 
 ## Hareket
 

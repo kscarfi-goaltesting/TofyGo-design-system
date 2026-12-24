@@ -60,7 +60,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -152,20 +152,80 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
+## Boylar
+
+| Boy | Yükseklik | Kutu | Yazı | Varsayılan |
+| --- | --- | --- | --- | --- |
+| **sm** | 48 px | 24 px | 16 px |  |
+| **md** | 48 px | 28 px | 18 px | Her ekranda |
+| **lg** | 56 px | 32 px | 18 px |  |
+
 ## Davranış
 
 | Durum | Ne olur |
 | --- | --- |
 | **Sıra** | `onChange` seçilenleri dokunma sırasıyla değil, listenin sırasıyla verir. |
-| **Yatay dizi** | Kap 480 px’ten genişse yan yana durur, dar kapta alt alta iner. |
-| **Sonuç** | `message` grubun altına gelir. Kutuların kenarı da sonucun rengini alır. |
+| **Listede olmayan seçim** | Süzülen ya da henüz gelmeyen seçenek seçili kalır. `onChange` ve form onu listeden önce verir. |
+| **Dar kap** | Yatay dizi sığarsa tek satırdır, sığmazsa hepsi alt alta iner. Bir satırda iki, altında bir seçenek kalmaz. |
+| **Hata hâli** | `message` grubun altına gelir. `not-yet` seçimin tamamını çerçeveler, `correct` yalnızca seçilenleri yeşile boyar. |
 | **Salt okunur** | Seçim görünür ve okunur, dokunuş değiştirmez. |
+| **Uzun metin** | Seçeneğin adı alt satıra iner. Kutu ilk satırın hizasında kalır. |
+| **Boş hâl** | Hiçbir kutu seçili olmayabilir, `onChange` boş liste verir. Seçenek yoksa grup konmaz. |
 
 ## Hareket
 
 | Ne zaman | Ne olur | Token'lar |
 | --- | --- | --- |
 | **Kutu işaretlenince** | Checkbox ile aynı: onay damga gibi oturur. | `motion.state` `motion.check` |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="checkbox-group.css" %}
+```css
+/* Kutu işaretlenince */
+.checkbox-group__fill {
+  opacity: 0;
+  transition: opacity var(--tg-motion-state);
+}
+
+.checkbox-group[data-selected] .checkbox-group__fill {
+  opacity: 1;
+}
+
+.checkbox-group__mark {
+  animation: tg-settle var(--tg-motion-check) backwards;
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { animate, settleFrom, transition, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Kutu işaretlenince
+<Animated.View
+  style={[
+    { opacity: selected ? 1 : 0 },
+    transition(t.motion.state, 'opacity'),
+  ]}
+/>
+
+<Animated.View style={animate([settleFrom(t.scale.mark), t.motion.check])} />
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -280,13 +340,13 @@ export default function Example({ onSave }: { onSave?: (days: string[]) => void 
 | `label` (zorunlu) | `string` |  | Alanın adı. Hep görünür; kaybolan yer tutucu etiketin yerine geçmez. |
 | `value` | `readonly string[]` |  | Seçili değerler. Verilirse siz yönetirsiniz. |
 | `defaultValue` | `readonly string[]` | `[]` | İlk seçili değerler. |
-| `onChange` | `(value: string[]) => void` |  | Seçenekler, listedeki sırayla. |
+| `onChange` | `(value: string[]) => void` |  | Seçilenler, listedeki sırayla. Listede olmayan seçim silinmez, başta gelir. |
 | `orientation` | `'vertical' \| 'horizontal'` | `'vertical'` | Yatay dizi dar kapta alt alta iner. |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
 | `hideLabel` | `boolean` |  | Etiketi görünmez yapar, ekran okuyucuya bırakır. Yalnızca anlamı çevresinden belli olan alanda. |
 | `description` | `string` |  | Etiketin altındaki kısa açıklama. Yazmaya başlamadan önce okunur. |
 | `message` | `string` |  | Alanın altındaki cümle. `status` ile birlikte sonucu ve ne yapılacağını söyler. |
-| `status` | `'default' \| 'correct' \| 'not-yet'` |  | Alanın sonucu. Kenar rengiyle birlikte ikon da değişir. |
+| `status` | `'default' \| 'correct' \| 'not-yet'` | `'default'` | Alanın sonucu. Kenar rengiyle birlikte ikon da değişir. |
 | `optional` | `boolean` |  | Boş bırakılabiliyorsa etiketin yanına "optional" yazar. Zorunlu alan yıldızla işaretlenmez. |
 | `disabled` | `boolean` |  | Şu an kullanılamıyor. Yazısı okunur kalır. |
 | `readOnly` | `boolean` |  | Değer okunur ve kopyalanır, değiştirilmez. |

@@ -60,7 +60,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -178,16 +178,25 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
+## Boylar
+
+| Boy | Yükseklik | Etiketin boyu | Köşe | Yazı | Varsayılan |
+| --- | --- | --- | --- | --- | --- |
+| **md** | 48 px | 32 px | 16 px | 18 px | Yetişkin |
+| **lg** | 56 px | 40 px | 16 px | 18 px |  |
+
 ## Davranış
 
 | Durum | Ne olur |
 | --- | --- |
 | **Ekleme** | Enter, virgül, noktalı virgül ve yeni satır etiketi bitirir. Alandan çıkınca yarım kalan yazı da eklenir. |
 | **Yapıştırma** | Virgülle ya da satırla ayrılmış liste tek seferde ayrı etiketler olur. |
-| **Aynı etiket** | Büyük küçük harf ve Türkçe harf farkı sayılmaz. Eklenmez, nedeni alanın altında yazar. |
-| **Sınır** | `max` dolunca yazılan silinmez. Kişi bir etiketi kaldırıp yazdığını ekleyebilir. |
+| **Hata hâli** | Aynı etiket eklenmez, nedeni alanın altında yazar. Büyük küçük harf ve Türkçe harf farkı sayılmaz. |
+| **Sınır** | `max` dolunca yazılan silinmez. Yapıştırılan listeden sığmayanların hepsi alanda bekler. |
 | **Öneri** | Web’de alanın altında bir listedir. Native’de sayfanın içinde en çok dört satırdır; klavye kapanmaz. |
-| **Çok etiket** | Kutu alta doğru uzar, etiket kesilmez. |
+| **Dar kap** | Sığmayan etiket alt satıra iner. Kutu alta doğru uzar, etiket kesilmez. Yazılacak yer ancak alana gelince açılır, altta boş satır durmaz. |
+| **Uzun metin** | Kabından uzun etiket kendi içinde alt satıra iner. |
+| **Boş hâl** | Etiket yokken `placeholder` ve altında “Press Enter after each one.” görünür. |
 
 ## Hareket
 
@@ -195,6 +204,46 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | --- | --- | --- |
 | **Eklenince ya da kaldırılınca** | Hareket yoktur; yazan kişi beklemez. |  |
 | **Öneri çıkınca** | Web’de liste alanın altından iner. | `motion.open` `motion.fade` |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="tag-input.css" %}
+```css
+/* Öneri çıkınca */
+.tag-input__panel {
+  transition:
+    transform var(--tg-motion-open),
+    opacity var(--tg-motion-fade);
+
+  @starting-style {
+    opacity: 0;
+    transform: translateY(calc(var(--tg-offset-enter) * -1));
+  }
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { animate, fade, rise, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Öneri çıkınca
+<Animated.View style={animate([rise(-t.offset.enter), t.motion.open], [fade, t.motion.fade])} />
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -306,11 +355,11 @@ export default function Example() {
 | `hideLabel` | `boolean` |  | Etiketi görünmez yapar, ekran okuyucuya bırakır. Yalnızca anlamı çevresinden belli olan alanda. |
 | `description` | `string` |  | Etiketin altındaki kısa açıklama. Yazmaya başlamadan önce okunur. |
 | `message` | `string` |  | Alanın altındaki cümle. `status` ile birlikte sonucu ve ne yapılacağını söyler. |
-| `status` | `'default' \| 'correct' \| 'not-yet'` |  | Alanın sonucu. Kenar rengiyle birlikte ikon da değişir. |
+| `status` | `'default' \| 'correct' \| 'not-yet'` | `'default'` | Alanın sonucu. Kenar rengiyle birlikte ikon da değişir. |
 | `optional` | `boolean` |  | Boş bırakılabiliyorsa etiketin yanına "optional" yazar. Zorunlu alan yıldızla işaretlenmez. |
 | `disabled` | `boolean` |  | Şu an kullanılamıyor. Yazısı okunur kalır. |
 | `readOnly` | `boolean` |  | Değer okunur ve kopyalanır, değiştirilmez. |
-| `name` | `string` |  | Form gönderilince değerin adı. Yalnızca React. |
+| `name` | `string` |  | Form gönderilince değerin adı. Form sıfırlanınca alan ilk değerine döner. Yalnızca React. |
 | `form` | `string` |  | Bağlı olduğu formun kimliği, form dışındaysa. Yalnızca React. |
 | `required` | `boolean` |  | Tarayıcının zorunlu alan denetimi. Yalnızca React. |
 
@@ -344,19 +393,19 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `chip.radius` | 9999 px | `radius.full` |
 | `chip.text.disabled` | açık `#5f5180`, koyu `#b596e9` | `text.disabled` |
 | `chip.text.plain` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-secondary` |
-| `chip.type.md` | Atkinson Hyperlegible Next 700, 18/1.2 | `type.control.md` |
 | `chip.type.sm` | Atkinson Hyperlegible Next 700, 16/1.2 | `type.control.sm` |
+| `chip.type.md` | Atkinson Hyperlegible Next 700, 18/1.2 | `type.control.md` |
 | `field.disabled-border` | açık `#d7cbf7`, koyu `#5b4386` | `border.disabled` |
-| `tag-input.gap` | 8 px |  |
+| `tag-input.gap` | 8 px | `inner.sm` |
 | `tag-input.input-width` | 80 px |  |
-| `tag-input.tag-height.lg` | 40 px | `size.control.sm` |
 | `tag-input.tag-height.md` | 32 px | `size.control.xs` |
-| `tag-input.tag-padding` | 12 px |  |
-| `tag-input.tag-padding-block` | 4 px |  |
+| `tag-input.tag-height.lg` | 40 px | `size.control.sm` |
+| `tag-input.tag-padding` | 12 px | `inner.md` |
+| `tag-input.tag-padding-block` | 4 px | `inner.xs` |
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `border.focus` `line-width.control` `line-width.focus` `radius.full`
+Doğrudan okuduğu anlamsal değerler: `border.focus` `line-width.control` `line-width.focus` `offset.touch` `radius.full` `size.touch`
 
 ## Yakın bileşenler
 

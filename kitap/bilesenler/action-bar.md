@@ -61,7 +61,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -161,7 +161,11 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Geniş kap** | Butonlar içerik sütununa hizalanır: ikincil buton başta, ana buton sonda. |
 | **Cevaptan sonra** | FeedbackBar aynı yere gelir ve butonu aynı noktada durur. Çocuk elini oynatmadan devam eder. |
 | **Web’de altta kalma** | Kayan kabın son çocuğu olmalı. `sticky={false}` verilirse akışta durur, zemini ve çizgisi kalkar. |
+| **Büyük yazı** | Web’de çubuk kayan kabın yarısını geçerse yapışmaz, içeriğin sonunda durur. |
 | **Native’de altta kalma** | SafeAreaScreen ya da KeyboardAwareForm’un `footer` alanına koy. Güvenli payı kendi bırakır, klavye açılınca onun üstüne çıkar. |
+| **Uzun metin** | Butonun yazısı alt satıra iner ve çubuk uzar. İkincil buton üst satıra geçer. |
+| **Boş hâl** | Yoktur: ana iş yoksa çubuk da konmaz. |
+| **Hata hâli** | Çubuk hatayı göstermez. Eksik alan kendi mesajını taşır, buton yeniden basılır kalır. |
 
 ## Hareket
 
@@ -192,7 +196,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | <kbd>Tab</kbd> | İçerikten sonra önce ikincil, sonra ana butona gelir. |
 
 - Çubuğun kendisi okunmaz, yalnızca butonları okunur.
-- Web’de odak alan öğe çubuğun altında kalmasın diye uzun sayfada `scroll-padding-block-end` ver.
+- Web’de odak alan öğe çubuğun altında kalmaz: çubuk kayan kaba kendi boyu kadar `scroll-padding-block-end` verir.
 
 ## Kod
 

@@ -60,7 +60,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -153,6 +153,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
+## Boylar
+
+| Boy | Yükseklik | Şerit | Topuz | Varsayılan |
+| --- | --- | --- | --- | --- |
+| **sm** | 40 px | 8 px | 24 px |  |
+| **md** | 48 px | 12 px | 28 px | Her ekranda |
+| **lg** | 56 px | 16 px | 32 px |  |
+
 ## Davranış
 
 | Durum | Ne olur |
@@ -160,7 +168,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Basınca** | Şeridin neresine basılırsa topuz oraya gelir. Topuzdan tutunca sıçramaz. |
 | **Sayfayı kaydırmak** | Parmak yukarı ya da aşağı giderse sayfa kayar, değer değişmez. |
 | **Bildirim** | `onChange` her adımda, `onChangeEnd` parmak ya da tuş kalkınca bir kez çağrılır. Kayıt ikincide yapılır. |
+| **Adım** | `max`, adımın tam katı olmalı. Değilse son tam adımda durulur ve geliştirme sırasında konsol söyler. |
 | **Boylar** | Şeridin yüksekliği aynı boydaki butonla birdir. Dokunma alanı her boyda en az 48 px. |
+| **Kapalıyken** | Seçilen kısım soluk da olsa şeritten ayrılır, değer okunur. Topuz iki temada da parlamaz. |
+| **Dar kap** | Şerit kabını doldurur ve onunla kısalır. Topuz ve dokunma alanı küçülmez. |
+| **Uzun metin** | Uzun ad alt satıra iner. Değer sağ altta tek satırda kalır. |
+| **Boş hâl** | Yoktur: şeritte her zaman bir değer vardır. Verilmezse en küçük değerden başlar. |
+| **Hata hâli** | Yoktur: şerit sınırın dışına çıkamaz, yanlış değer seçilemez. |
 
 ## Hareket
 
@@ -170,6 +184,73 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Bırakınca** | Topuz en yakın adıma oturur. | `motion.place` `motion.press-out` |
 | **Şeride ya da tuşa basınca** | Topuz yeni yerine kayar. | `motion.slide` |
 | **Azaltılmış harekette** | Topuz parmağı izler, bırakınca doğrudan yerine geçer. | `motion.reduced` |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="slider.css" %}
+```css
+/* Tutunca */
+.slider__thumb:active {
+  transform: scale(var(--tg-scale-lifted));
+  transition: transform var(--tg-motion-press-in);
+}
+
+/* Bırakınca */
+.slider__item {
+  transform: translateX(var(--x));
+  transition: transform var(--tg-motion-place);
+}
+
+/* Şeride ya da tuşa basınca */
+.slider__marker {
+  transform: translateX(var(--x));
+  transition: transform var(--tg-motion-slide);
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { transition, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Tutunca
+<Animated.View
+  style={[
+    { transform: [{ scale: pressed ? t.scale.lifted : 1 }] },
+    transition(pressed ? t.motion.pressIn : t.motion.pressOut, 'transform'),
+  ]}
+/>
+
+// Bırakınca
+<Animated.View
+  style={[
+    { transform: [{ translateX: x }] },
+    transition(t.motion.place, 'transform'),
+  ]}
+/>
+
+// Şeride ya da tuşa basınca
+<Animated.View
+  style={[
+    { transform: [{ translateX: x }] },
+    transition(t.motion.slide, 'transform'),
+  ]}
+/>
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -265,7 +346,7 @@ export default function Example() {
 | `onChange` | `(value: number) => void` |  | Topuz kayarken. |
 | `onChangeEnd` | `(value: number) => void` |  | Topuz bırakılınca bir kez. Kayıt burada yapılır. |
 | `min` | `number` | `0` | Kabul edilen en küçük değer. |
-| `max` | `number` | `100` | Kabul edilen en büyük değer. |
+| `max` | `number` | `100` | Kabul edilen en büyük değer. Adıma denk gelmezse son tam adımda durulur. |
 | `step` | `number` | `1` | Bir adımda değişen miktar. |
 | `formatValue` | `(value: number) => string` |  | Görünen ve okunan değer: `(v) => v + ' minutes'`. |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |

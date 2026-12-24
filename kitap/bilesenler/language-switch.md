@@ -59,7 +59,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -175,6 +175,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
+## Boylar
+
+| Boy | Yükseklik | Köşe | Yan boşluk | Yazı | Varsayılan |
+| --- | --- | --- | --- | --- | --- |
+| **sm** | 40 px | 14 px | 16 px | 16 px kalın |  |
+| **md** | 48 px | 16 px | 16 px | 18 px kalın | Yetişkin |
+| **lg** | 56 px | 20 px | 20 px | 20 px kalın |  |
+
 ## Davranış
 
 | Durum | Ne olur |
@@ -182,6 +190,10 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Kaç dil** | İki ve üç dil SegmentedControl, dört ve fazlası Select olur. Karar kendiliğinden verilir. |
 | **Değer** | Seçimi saklamaz ve uygulamanın dilini kendi değiştirmez. Kodu alıp TofyProvider’a `locale` olarak sen verirsin. |
 | **Çocuk ekranı** | Çocuk ekranında ParentGate’in arkasında durur. |
+| **Dar kap** | İki ya da üç dil yan yana sığmazsa alt alta iner. Yazı kesilmez. |
+| **Uzun metin** | Dilin kendi adı yazılır ve kısadır. Uzun ad alt satıra iner. |
+| **Boş hâl** | Yoktur: bir dil her zaman seçilidir. Tek dil varsa bileşen konmaz. |
+| **Hata hâli** | Yoktur: görünen her dil geçerlidir. Dil dosyası gelemezse uygulama eski dilde kalır. |
 
 ## Hareket
 
@@ -189,6 +201,55 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | --- | --- | --- |
 | **Dil değişince** | Zemin seçilen dilin altına kayar. | `motion.slide` |
 | **Liste açılınca** | Select ile aynıdır. | `motion.open` `motion.fade` |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="language-switch.css" %}
+```css
+/* Dil değişince */
+.language-switch__marker {
+  transform: translateX(var(--x));
+  transition: transform var(--tg-motion-slide);
+}
+
+/* Liste açılınca */
+.language-switch__panel {
+  animation:
+    tg-rise var(--tg-motion-open) backwards,
+    tg-fade var(--tg-motion-fade) backwards;
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { animate, fade, rise, transition, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Dil değişince
+<Animated.View
+  style={[
+    { transform: [{ translateX: x }] },
+    transition(t.motion.slide, 'transform'),
+  ]}
+/>
+
+// Liste açılınca
+<Animated.View style={animate([rise(t.offset.enter), t.motion.open], [fade, t.motion.fade])} />
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -277,7 +338,7 @@ export default function Example() {
 | `onChange` (zorunlu) | `(code: string) => void` |  | Dil değişince koduyla çalışır. |
 | `label` | `string` |  | Verilmezse "Language" yazar. |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
-| `name` | `string` |  | Form gönderilince değerin adı. Yalnızca React. |
+| `name` | `string` |  | Form gönderilince değerin adı. Form sıfırlanınca alan ilk değerine döner. Yalnızca React. |
 | `form` | `string` |  | Bağlı olduğu formun kimliği, form dışındaysa. Yalnızca React. |
 | `required` | `boolean` |  | Tarayıcının zorunlu alan denetimi. Yalnızca React. |
 

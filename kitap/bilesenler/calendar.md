@@ -60,7 +60,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -139,7 +139,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/calendar/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/calendar/parcalar.webp" alt="Calendar bileşeninin numaralı parçaları: 1 Ay adı, 2 Oklar, 3 Seçili gün, 4 Bugün, 5 Cümle"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/calendar/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/calendar/parcalar.webp" alt="Calendar bileşeninin numaralı parçaları: 1 Ay adı, 2 Oklar, 3 Hafta günü, 4 Seçili gün, 5 Bugün"></picture></figure>
 
 {% endcolumn %}
 
@@ -147,23 +147,35 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 1. **Ay adı.** Gösterilen ay ve yıl.
 2. **Oklar.** Önceki ve sonraki ay. Sınıra gelince kapanır.
-3. **Seçili gün.** Dolu Passport yastık.
-4. **Bugün.** Çerçevesi ve altında kelimesi vardır.
-5. **Cümle.** Gün seçilemiyorsa nedeni, dar kapta seçilen günün tam adı.
+3. **Hafta günü.** Her sütunun başında durur. Hafta pazartesi başlar.
+4. **Seçili gün.** Dolu Passport yastık.
+5. **Bugün.** İnce bir çerçevesi ve sayının altında bir noktası vardır.
 
 {% endcolumn %}
 {% endcolumns %}
+
+## Boylar
+
+| Boy | Gün | Köşe | Yazı | Varsayılan |
+| --- | --- | --- | --- | --- |
+| **md** | 48 px | 16 px | 18 px | Yetişkin |
+| **lg** | 56 px | 20 px | 18 px |  |
 
 ## Davranış
 
 | Durum | Ne olur |
 | --- | --- |
-| **Dar kap** | Yedi gün 384 px ister. Daha dar kapta gün, ay ve yıl ayrı ayrı seçilir. Yıl seçilince aya, ay seçilince güne geçilir. |
+| **Dar kap** | Yedi gün 336 px ister. Kap 304 px olunca da sığar: kutular iki yandaki boşluğa en çok 16 px taşar. |
+| **Daha dar kap** | Gün, ay ve yıl ayrı ayrı seçilir. Her sayının altında günün adı yazar. Yıl seçilince aya, ay seçilince güne geçilir. |
+| **Telefonda** | Takvimi karta koyma, doğrudan ekrana koy. Kartın içine yedi gün sığmaz. |
+| **Alttaki cümle** | Gün seçilemiyorsa nedeni yazar. Dar kapta seçilen günün tam adı da burada durur. |
 | **Değer ne zaman değişir** | Yalnızca bir güne basınca. Ay ya da yıl değiştirmek takvimi çevirir, seçimi bozmaz. |
 | **Kapalı günler** | `min` ve `max` dışındaki gün basılmaz. `isUnavailable` olan günün üstüne gelinir ve nedeni altta yazar. |
-| **Değer yokken** | Takvim bugünün ayında açılır. Bugün sınırın dışındaysa en yakın güne gider. |
+| **Boş hâl** | Gün seçilmemişse takvim bugünün ayında açılır. Bugün sınırın dışındaysa en yakın güne gider. |
 | **Hafta** | Her dilde pazartesi başlar. |
 | **Saat dilimi** | Gün `2026-12-23` yazısıyla taşınır. Başka ülkede açılınca bir gün kaymaz. |
+| **Uzun metin** | Yoktur: gün sayıdır, ay adı iki satıra bölünmeden sığar. |
+| **Hata hâli** | Yoktur: seçilemeyen gün basılmaz. Nedeni takvimin altında yazar. |
 
 ## Hareket
 
@@ -172,6 +184,64 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Ay değişince** | Yeni ay gidilen yandan kayarak gelir. | `motion.open` `motion.fade` |
 | **Gün seçilince** | Passport zemin hemen dolar. | `motion.state` `motion.press-in` |
 | **Azaltılmış harekette** | Ay kaymaz, yerinde belirir. | `motion.reduced` |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="calendar.css" %}
+```css
+/* Ay değişince */
+.calendar__panel {
+  transition:
+    transform var(--tg-motion-open),
+    opacity var(--tg-motion-fade);
+
+  @starting-style {
+    opacity: 0;
+    transform: translateX(var(--tg-offset-enter));
+  }
+}
+
+/* Gün seçilince */
+.calendar__fill {
+  opacity: 0;
+  transition: opacity var(--tg-motion-state);
+}
+
+.calendar[data-selected] .calendar__fill {
+  opacity: 1;
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { animate, fade, transition, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Ay değişince
+<Animated.View style={animate([{ from: { transform: [{ translateX: t.offset.enter }] }, to: { transform: [{ translateX: 0 }] } }, t.motion.open], [fade, t.motion.fade])} />
+
+// Gün seçilince
+<Animated.View
+  style={[
+    { opacity: selected ? 1 : 0 },
+    transition(t.motion.state, 'opacity'),
+  ]}
+/>
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -200,6 +270,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | <kbd>Home ve End</kbd> | Geniş kapta ayın, dar kapta ızgaranın ilk ve son gününe gider. |
 | <kbd>Enter ya da Boşluk</kbd> | Günü seçer. |
 
+- "Bugün" kelimesi hücrede yazmaz, günün adında okunur.
 - Her gün haftanın günüyle birlikte okunur.
 - Seçilemeyen günün üstü çizilidir; yalnızca renkle anlatılmaz.
 
@@ -214,20 +285,18 @@ Olduğu gibi çalışır. Her derlemede denenir.
 {% code title="CalendarExample.tsx" %}
 ```tsx
 import { useState } from 'react';
-import { Calendar, Card, Heading, Stack, Text, formatDay } from '@tofygo/react';
+import { Calendar, Heading, Stack, Text, formatDay } from '@tofygo/react';
 
 export default function Example() {
   const [day, setDay] = useState('2026-12-17');
   return (
-    <Card>
-      <Stack>
-        <Heading level={2} size="card">
-          Next report
-        </Heading>
-        <Calendar label="Report day" value={day} onChange={setDay} min="2026-12-07" max="2027-03-31" />
-        <Text>The report comes on {formatDay(day, 'en')}.</Text>
-      </Stack>
-    </Card>
+    <Stack>
+      <Heading level={2} size="card">
+        Next report
+      </Heading>
+      <Calendar label="Report day" value={day} onChange={setDay} min="2026-12-07" max="2027-03-31" />
+      <Text>The report comes on {formatDay(day, 'en')}.</Text>
+    </Stack>
   );
 }
 ```
@@ -240,20 +309,18 @@ export default function Example() {
 {% code title="CalendarExample.tsx" %}
 ```tsx
 import { useState } from 'react';
-import { Calendar, Card, Heading, Stack, Text, formatDay } from '@tofygo/react-native';
+import { Calendar, Heading, Stack, Text, formatDay } from '@tofygo/react-native';
 
 export default function Example() {
   const [day, setDay] = useState('2026-12-17');
   return (
-    <Card>
-      <Stack>
-        <Heading level={2} size="card">
-          Next report
-        </Heading>
-        <Calendar label="Report day" value={day} onChange={setDay} min="2026-12-07" max="2027-03-31" />
-        <Text>The report comes on {formatDay(day, 'en')}.</Text>
-      </Stack>
-    </Card>
+    <Stack>
+      <Heading level={2} size="card">
+        Next report
+      </Heading>
+      <Calendar label="Report day" value={day} onChange={setDay} min="2026-12-07" max="2027-03-31" />
+      <Text>The report comes on {formatDay(day, 'en')}.</Text>
+    </Stack>
   );
 }
 ```
@@ -297,36 +364,38 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>Calendar okur: 22 bileşen token'ı</summary>
+<summary>Calendar okur: 24 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `calendar.day.lg` | 56 px | `size.control.lg` |
 | `calendar.day.md` | 48 px | `size.control.md` |
+| `calendar.day.lg` | 56 px | `size.control.lg` |
+| `calendar.dot` | 4 px |  |
+| `calendar.dot-gap` | 4 px |  |
 | `calendar.gap` | 8 px | `space.xs` |
+| `calendar.inset` | 2 px |  |
 | `calendar.part` | Atkinson Hyperlegible Next 400, 16/1.2 | `type.field.sm` |
 | `calendar.part-strong` | Atkinson Hyperlegible Next 700, 16/1.2 | `type.control.sm` |
 | `calendar.pressed` | açık `#e3ddfc`, koyu `#5b4386` | `fill.neutral.pressed` |
-| `calendar.radius.lg` | 20 px | `radius.control.lg` |
 | `calendar.radius.md` | 16 px | `radius.control.md` |
+| `calendar.radius.lg` | 20 px | `radius.control.lg` |
 | `calendar.section-gap` | 16 px | `space.sm` |
 | `calendar.selected` | açık `#8350da`, koyu `#b596e9` | `fill.primary.default` |
 | `calendar.slide` | 48 px |  |
-| `calendar.strong.lg` | Atkinson Hyperlegible Next 700, 20/1.2 | `type.control.lg` |
 | `calendar.strong.md` | Atkinson Hyperlegible Next 700, 18/1.2 | `type.control.md` |
+| `calendar.strong.lg` | Atkinson Hyperlegible Next 700, 20/1.2 | `type.control.lg` |
 | `calendar.text.default` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
 | `calendar.text.disabled` | açık `#5f5180`, koyu `#b596e9` | `text.disabled` |
 | `calendar.text.selected` | açık `#ffffff`, koyu `#3a2462` | `text.on-primary` |
 | `calendar.text.soft` | açık `#5f5180`, koyu `#d7cbf7` | `text.soft` |
 | `calendar.today` | açık `#8350da`, koyu `#b596e9` | `border.selected` |
-| `calendar.type.lg` | Atkinson Hyperlegible Next 400, 18/1.2 | `type.field.lg` |
 | `calendar.type.md` | Atkinson Hyperlegible Next 400, 18/1.2 | `type.field.md` |
+| `calendar.type.lg` | Atkinson Hyperlegible Next 400, 18/1.2 | `type.field.lg` |
 | `calendar.weekday` | Atkinson Hyperlegible Next 400, 15/1.4 | `type.helper` |
-| `calendar.word` | Atkinson Hyperlegible Next 700, 15/1.4 | `type.helper-strong` |
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `line-width.control` `motion.fade` `motion.open` `type.helper`
+Doğrudan okuduğu anlamsal değerler: `line-width.control` `motion.fade` `motion.open` `offset.focus` `radius.full` `type.helper`
 
 ## Yakın bileşenler
 

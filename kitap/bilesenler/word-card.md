@@ -59,7 +59,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -152,15 +152,22 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
+## Boylar
+
+| Boy | En geniş | Köşe | İç boşluk | Varsayılan |
+| --- | --- | --- | --- | --- |
+| **md** | 240 px | 24 px | 20 px | Çocuk |
+| **lg** | 400 px | 24 px | 32 px |  |
+
 ## Davranış
 
 | Durum | Ne olur |
 | --- | --- |
 | **Dar kap** | Kart kabını doldurur, çizim onunla küçülür. Geniş kapta `md` 240, `lg` 400 px’te durur. |
 | **Uzun kelime** | Kelime alt satıra iner, kesilmez. |
-| **Çizim yoksa** | Kelime kartın ortasında durur. |
-| **Sonuç** | Seçili, doğru ve "henüz değil" kartın üstüne basılan işaretle görünür. Kartın boyu değişmez. |
-| **Ses gelmezse** | Butonun altında "No sound right now. Try again." yazar. Çocuk yeniden dokunur. |
+| **Boş hâl** | Çizim yoksa kelime kartın ortasında durur. |
+| **Sonuç** | Seçili, doğru ve "henüz değil" işareti sağ üst köşeye basılır. Kartın boyu değişmez. Kart darsa ya da yazı büyükse yalnızca ikonu kalır. |
+| **Hata hâli** | Ses gelmezse butonun altında “No sound right now. Try again.” yazar. Çocuk yeniden dokunur. |
 
 ## Hareket
 
@@ -169,6 +176,113 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Basınca** | Kart 2 px iner ve bir ton koyulaşır, bırakınca döner. | `motion.press-in` `motion.press-out` |
 | **Kelime çalarken** | Çizim hafifçe kalkar, ses bitince yerine basar. | `motion.lift` `motion.press-in` |
 | **Durum değişince** | Zemin rengi gelir, işaret eğik basılıp düz oturur. | `motion.state` `motion.check` |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="word-card.css" %}
+```css
+/* Basınca */
+.word-card {
+  transition: transform var(--tg-motion-press-out);
+}
+
+.word-card:active {
+  transform: translateY(var(--tg-offset-press));
+  transition: transform var(--tg-motion-press-in);
+}
+
+.word-card:active .word-card__tone {
+  opacity: 1;
+  transition: opacity var(--tg-motion-press-in);
+}
+
+/* Kelime çalarken */
+.word-card__picture {
+  transition: transform var(--tg-motion-press-in);
+}
+
+.word-card[data-lifted] .word-card__picture {
+  transform: scale(var(--tg-scale-lifted));
+  transition: transform var(--tg-motion-lift);
+}
+
+/* Durum değişince */
+.word-card__fill {
+  opacity: 0;
+  transition: opacity var(--tg-motion-state);
+}
+
+.word-card[data-selected] .word-card__fill {
+  opacity: 1;
+}
+
+.word-card__mark {
+  transition: transform var(--tg-motion-check);
+
+  @starting-style {
+    transform: rotate(calc(var(--tg-tilt-mark) * -1)) scale(var(--tg-scale-mark));
+  }
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { animate, transition, useTokens, type Keyframes } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Basınca
+<Animated.View
+  style={[
+    { transform: [{ translateY: pressed ? t.offset.press : 0 }] },
+    transition(pressed ? t.motion.pressIn : t.motion.pressOut, 'transform'),
+  ]}
+/>
+
+<Animated.View
+  style={[
+    { opacity: pressed ? 1 : 0 },
+    transition(pressed ? t.motion.pressIn : t.motion.trace, 'opacity'),
+  ]}
+/>
+
+// Kelime çalarken
+<Animated.View
+  style={[
+    { transform: [{ scale: lifted ? t.scale.lifted : 1 }] },
+    transition(lifted ? t.motion.lift : t.motion.pressIn, 'transform'),
+  ]}
+/>
+
+// Durum değişince
+<Animated.View
+  style={[
+    { opacity: selected ? 1 : 0 },
+    transition(t.motion.state, 'opacity'),
+  ]}
+/>
+
+// İşaret eğik ve küçük gelir, düz oturur.
+const press: Keyframes = {
+  from: { transform: [{ rotate: `${-t.tilt.mark}deg` }, { scale: t.scale.mark }] },
+  to: { transform: [{ rotate: '0deg' }, { scale: 1 }] },
+};
+
+<Animated.View style={animate([press, t.motion.check])} />
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -187,7 +301,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 > umbrella, button
 >
-> umbrella, Picked, button
+> umbrella Picked, button
 >
 > Listen: umbrella, button
 
@@ -197,6 +311,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | <kbd>Enter ya da Boşluk</kbd> | Kartı seçer ya da kelimeyi çalar. |
 
 - Çizim ayrıca okunmaz: kelime zaten altında yazar.
+- Basılan kartta kelimeyi yalnızca buton söyler, kartın içi ikinci kez okunmaz.
 - Durum renkten başka işaret ve kelimeyle de söylenir.
 - Native’de çalıcıyı uygulama verir: `TofyProvider` içindeki `createAudio`.
 
@@ -304,10 +419,10 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
 | `word-card.gap` | 16 px | `space.sm` |
-| `word-card.max-width.lg` | 400 px |  |
 | `word-card.max-width.md` | 240 px |  |
+| `word-card.max-width.lg` | 400 px |  |
+| `word-card.padding.md` | 20 px | `inner.xl` |
 | `word-card.padding.lg` | 32 px | `space.lg` |
-| `word-card.padding.md` | 20 px |  |
 | `word-card.radius` | 24 px | `radius.card` |
 | `word-face.border.correct` | açık `#2f6b3b`, koyu `#57b269` | `border.correct` |
 | `word-face.border.default` | açık `#8066b4`, koyu `#9c86cc` | `border.control` |

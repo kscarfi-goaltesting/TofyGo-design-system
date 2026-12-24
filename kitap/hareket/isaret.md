@@ -64,7 +64,7 @@ export default function Mark() {
 
 @keyframes mark-press {
   from {
-    transform: rotate(calc(var(--tg-tilt-mark) * -1)) scale(var(--tg-scale-mark));
+    transform: rotate(calc(var(--tg-tilt-mark) * -1deg)) scale(var(--tg-scale-mark));
   }
 }
 

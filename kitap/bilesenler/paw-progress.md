@@ -34,7 +34,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 5 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/paw-progress--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+[Storybook'ta 6 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/paw-progress--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
 ## Ne zaman kullanılır
 
@@ -60,7 +60,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -113,6 +113,30 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
+<figure><picture><source srcset="../.gitbook/assets/bilesen/paw-progress/one-next-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/paw-progress/one-next-yap.webp" alt="Yap: Sıradaki parmak kesik kenarla bekliyor, adı kalın."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Sıradaki parmak kesik kenarla bekliyor, adı kalın.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/paw-progress/one-next-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/paw-progress/one-next-yapma.webp" alt="Yapma: Sıradaki işi patinin altındaki bir cümle anlatıyor."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Sıradaki işi patinin altındaki bir cümle anlatıyor.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Çocuk önce patiye bakar. Yapacağı iş orada görünürse okumadan bulur.
+
+{% columns %}
+{% column width="50%" %}
+
 <figure><picture><source srcset="../.gitbook/assets/bilesen/paw-progress/labels-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/paw-progress/labels-yap.webp" alt="Yap: İlk karşılaşmada beceri adları yazılı."></picture></figure>
 
 {% hint style="success" %}
@@ -139,7 +163,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/paw-progress/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/paw-progress/parcalar.webp" alt="PawProgress bileşeninin numaralı parçaları: 1 Parmaklar, 2 Yastık, 3 Beceri adları"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/paw-progress/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/paw-progress/parcalar.webp" alt="PawProgress bileşeninin numaralı parçaları: 1 Parmaklar, 2 Yastık, 3 Sıradaki, 4 Beceri adları"></picture></figure>
 
 {% endcolumn %}
 
@@ -147,19 +171,33 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 1. **Parmaklar.** Soldan sağa okuma, dinleme, konuşma, yazma. Sıra hiç değişmez.
 2. **Yastık.** Dört parmak dolunca dolar.
-3. **Beceri adları.** İsteğe bağlı. Bitenin adı kalın yazılır.
+3. **Sıradaki.** `current` verilirse o parmak kesik kenarla bekler. Boş damga yeriyle aynı çizgidir.
+4. **Beceri adları.** İsteğe bağlı. Sıradaki belliyse yalnızca onun adı kalındır, değilse bitenlerin adı.
 
 {% endcolumn %}
 {% endcolumns %}
+
+## Boylar
+
+| Boy | Ölçü | Varsayılan |
+| --- | --- | --- |
+| **sm** | 48 px |  |
+| **md** | 96 px | Her ekranda |
+| **lg** | 160 px |  |
+| **xl** | 280 px |  |
 
 ## Davranış
 
 | Durum | Ne olur |
 | --- | --- |
 | **Geri gitmez** | Dolan parmak boşalmaz. Yeni şehirde `cityId` değişir ve pati baştan başlar. |
+| **Sıradaki** | `current` biten bir beceriyse yok sayılır: dolu parmak dolu kalır. |
 | **Boylar** | 48 px satırın içinde, 96 px kartta, 160 ve 280 px ekranın ortasında durur. |
 | **İlk açılış** | Önceden biten beceriler hareketsiz ve sessiz gelir. Yalnızca yeni biten parmak oynar. |
 | **Dar kap** | Pati kabın genişliğine küçülür, adlar alt satıra iner. |
+| **Uzun metin** | Becerinin adı alt satıra iner. Patinin boyu değişmez. |
+| **Boş hâl** | Hiç beceri bitmemişken dört parmak da açık lila durur. `current` verilirse sıradaki parmak belli olur. |
+| **Hata hâli** | Yoktur: yanlış cevap parmağı boşaltmaz. |
 
 ## Hareket
 
@@ -169,6 +207,79 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Birden çok beceri birlikte gelince** | Parmaklar 110 ms arayla dolar. Dördü birden markanın ezgisini çalar. | `delay.toe` |
 | **Dördüncü parmaktan sonra** | Yastık da basar ve dolar. | `motion.paw-press` |
 | **Ekrana dokununca** | Dolum hemen biter, kalan notalar çalmaz. |  |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="Sırayla gelme" %}
+```css
+.toes {
+  display: flex;
+  gap: var(--tg-space-xs);
+}
+
+.toe {
+  inline-size: var(--tg-size-icon-md);
+  aspect-ratio: 3 / 4;
+  border-radius: 50%;
+  background-color: var(--tg-fill-progress-full);
+  animation: toe-land var(--tg-motion-place) both;
+
+  /* Her parmak bir öncekinden biraz sonra basar. */
+  animation-delay: calc(var(--toe) * var(--tg-delay-toe));
+}
+
+@keyframes toe-land {
+  from {
+    opacity: 0;
+    transform: translateY(calc(var(--tg-offset-enter) * -1)) scale(var(--tg-scale-lifted));
+  }
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Sırayla gelme" %}
+```tsx
+import { View } from 'react-native';
+import Animated from 'react-native-reanimated';
+import { animate, fade, useTokens, type Keyframes } from '@tofygo/react-native';
+
+export default function Toes() {
+  const t = useTokens();
+  const land: Keyframes = {
+    from: { transform: [{ translateY: -t.offset.enter }, { scale: t.scale.lifted }] },
+    to: { transform: [{ translateY: 0 }, { scale: 1 }] },
+  };
+
+  return (
+    <View style={{ flexDirection: 'row', gap: t.space.xs }}>
+      {[0, 1, 2, 3].map((toe) => {
+        // Her parmak bir öncekinden biraz sonra basar.
+        const delay = toe * t.delay.toe;
+        return (
+          <Animated.View
+            key={toe}
+            style={[
+              { width: t.size.icon.md, aspectRatio: 3 / 4, borderRadius: t.radius.full, backgroundColor: t.fill.progress.full },
+              animate([land, t.motion.place, { delay }], [fade, t.motion.fade, { delay }]),
+            ]}
+          />
+        );
+      })}
+    </View>
+  );
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -186,6 +297,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 > London. Reading and listening done, speaking and writing next, image
 
+- Zorunlu renk modunda dolu parmak yazının rengiyle dolar, boş parmak yalnızca kenardır.
 - Pati tek bir çizim olarak okunur, parmaklar tek tek gezilmez.
 - Dolan parmak kendiliğinden duyurulmaz: biten görevin ekranı bunu zaten söyler.
 
@@ -211,7 +323,7 @@ export default function Example() {
   return (
     <Stack gap="lg" align="center">
       <Heading level={2}>London</Heading>
-      <PawProgress city="London" cityId="london" skills={skills} size="xl" showLabels />
+      <PawProgress city="London" cityId="london" skills={skills} current={next} size="xl" showLabels />
       {next && <Button onPress={() => setDone([...done, next])}>Start {next}</Button>}
     </Stack>
   );
@@ -237,7 +349,7 @@ export default function Example() {
   return (
     <Stack gap="lg" align="center">
       <Heading level={2}>London</Heading>
-      <PawProgress city="London" cityId="london" skills={skills} size="xl" showLabels />
+      <PawProgress city="London" cityId="london" skills={skills} current={next} size="xl" showLabels />
       {next && <Button onPress={() => setDone([...done, next])}>Start {next}</Button>}
     </Stack>
   );
@@ -254,6 +366,7 @@ export default function Example() {
 | Prop | Tip | Varsayılan | Ne yapar |
 | --- | --- | --- | --- |
 | `skills` (zorunlu) | `PawSkillSet` |  | Biten beceriler: `{ reading: true }`. Dolan parmak boşalmaz. |
+| `current` | `'reading' \| 'listening' \| 'speaking' \| 'writing'` |  | Sıradaki beceri. Parmağının kenarı kesik çizilir, adı kalın yazılır. Verilmezse biri öne çıkmaz. |
 | `size` | `'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | 48, 96, 160 ya da 280 px. |
 | `city` | `string` |  | Şehrin adı. Ekran okuyucu "London: reading and listening done" der. |
 | `cityId` | `string \| number` |  | Yeni şehre geçince değişir; pati baştan başlar. |
@@ -291,17 +404,26 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>PawProgress okur: 8 bileşen token'ı</summary>
+<summary>PawProgress okur: 17 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
+| `paw-progress.dash.sm` | 2 px |  |
+| `paw-progress.dash.md` | 3 px |  |
+| `paw-progress.dash.lg` | 4 px |  |
+| `paw-progress.dash.xl` | 8 px |  |
 | `paw-progress.empty` | açık `#d7cbf7`, koyu `#5b4386` | `fill.progress.empty` |
 | `paw-progress.full` | açık `#8350da`, koyu `#b596e9` | `fill.progress.full` |
 | `paw-progress.gap` | 16 px | `space.sm` |
 | `paw-progress.label-gap` | 8 px | `space.xs` |
-| `paw-progress.size.lg` | 160 px |  |
-| `paw-progress.size.md` | 96 px |  |
+| `paw-progress.line.sm` | 2 px | `line-width.control` |
+| `paw-progress.line.md` | 2 px | `line-width.control` |
+| `paw-progress.line.lg` | 2 px | `line-width.control` |
+| `paw-progress.line.xl` | 3 px | `line-width.selected` |
+| `paw-progress.next` | açık `#8066b4`, koyu `#9c86cc` | `border.empty-stamp` |
 | `paw-progress.size.sm` | 48 px |  |
+| `paw-progress.size.md` | 96 px |  |
+| `paw-progress.size.lg` | 160 px |  |
 | `paw-progress.size.xl` | 280 px |  |
 
 </details>

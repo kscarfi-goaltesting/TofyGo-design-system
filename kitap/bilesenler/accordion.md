@@ -61,7 +61,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -154,6 +154,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
+## Boylar
+
+| Boy | Yükseklik | Köşe | Yazı | Ara | Varsayılan |
+| --- | --- | --- | --- | --- | --- |
+| **md** | 48 px | 16 px | 18 px kalın | 12 px | Her ekranda |
+| **lg** | 56 px | 16 px | 20 px kalın, yetişkinde 18 px kalın | 16 px |  |
+
 ## Davranış
 
 | Durum | Ne olur |
@@ -163,6 +170,9 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Arama** | Kapalı yazı tarayıcının sayfada aramasıyla bulunur ve bölümü kendiliğinden açılır. |
 | **Başlık düzeyi** | Bölüm adları web’de gerçek başlıktır. `level` sayfanın başlık sırasına göre verilir. |
 | **Boylar** | Çocuk ekranında `lg`, yetişkin ekranında `md`. Satır yüksekliği aynı boydaki butonla aynıdır. |
+| **Dar kap** | Kabını doldurur. Başlık kalan yere sarılır, ok sonda kalır. |
+| **Boş hâl** | Yoktur: içeriği olmayan bölüm listeye konmaz. |
+| **Hata hâli** | Bölümün hata hâli yoktur. Gelemeyen içeriğin yerine bölümün içine `Alert` konur. |
 
 ## Hareket
 
@@ -171,6 +181,81 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Bölüm açılınca** | Ok döner, içerik belirir. Yükseklik canlanmaz. | `motion.open` `motion.fade` |
 | **Basınca** | Satır bir ton koyulaşır, yerinden oynamaz. | `motion.press-in` `motion.trace` |
 | **Azaltılmış harekette** | Ok doğrudan döner, içerik yine belirir. | `motion.fade` |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="accordion.css" %}
+```css
+/* Bölüm açılınca */
+.accordion__arrow {
+  transition: transform var(--tg-motion-open);
+}
+
+.accordion[data-open] .accordion__arrow {
+  transform: rotate(180deg);
+}
+
+.accordion__content {
+  animation: tg-fade var(--tg-motion-fade) backwards;
+}
+
+/* Basınca */
+.accordion__tone {
+  opacity: 0;
+  transition: opacity var(--tg-motion-trace);
+}
+
+.accordion:active .accordion__tone {
+  opacity: 1;
+  transition: opacity var(--tg-motion-press-in);
+}
+
+/* Azaltılmış harekette */
+.accordion {
+  animation: tg-fade var(--tg-motion-fade) backwards;
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { animate, fade, transition, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Bölüm açılınca
+<Animated.View
+  style={[
+    { transform: [{ rotate: open ? '180deg' : '0deg' }] },
+    transition(t.motion.open, 'transform'),
+  ]}
+/>
+
+<Animated.View style={animate([fade, t.motion.fade])} />
+
+// Basınca
+<Animated.View
+  style={[
+    { opacity: pressed ? 1 : 0 },
+    transition(pressed ? t.motion.pressIn : t.motion.trace, 'opacity'),
+  ]}
+/>
+
+// Azaltılmış harekette
+<Animated.View style={animate([fade, t.motion.fade])} />
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -293,22 +378,22 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
 | `accordion.arrow` | açık `#5f5180`, koyu `#d7cbf7` | `icon.soft` |
-| `accordion.bleed` | 12 px |  |
+| `accordion.bleed` | 12 px | `inner.md` |
 | `accordion.content-gap` | 16 px | `space.sm` |
+| `accordion.gap.md` | 12 px | `inner.md` |
 | `accordion.gap.lg` | 16 px | `space.sm` |
-| `accordion.gap.md` | 12 px |  |
-| `accordion.height.lg` | 56 px | `size.control.lg` |
 | `accordion.height.md` | 48 px | `size.control.md` |
+| `accordion.height.lg` | 56 px | `size.control.lg` |
 | `accordion.icon.default` | açık `#8350da`, koyu `#b596e9` | `icon.primary` |
 | `accordion.line` | açık `#d7cbf7`, koyu `#5b4386` | `border.divider` |
-| `accordion.padding-block` | 8 px |  |
+| `accordion.padding-block` | 8 px | `inner.sm` |
 | `accordion.pressed` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
 | `accordion.radius` | 16 px | `radius.inner` |
-| `accordion.row-gap` | 4 px |  |
+| `accordion.row-gap` | 4 px | `inner.xs` |
 | `accordion.text.default` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
 | `accordion.text.disabled` | açık `#5f5180`, koyu `#b596e9` | `text.disabled` |
-| `accordion.title.lg` | çocuk Atkinson Hyperlegible Next 700, 20/1.3, yetişkin Atkinson Hyperlegible Next 700, 18/1.3 | `type.question` |
 | `accordion.title.md` | Atkinson Hyperlegible Next 700, 18/1.3 | `type.label` |
+| `accordion.title.lg` | çocuk Atkinson Hyperlegible Next 700, 20/1.3, yetişkin Atkinson Hyperlegible Next 700, 18/1.3 | `type.question` |
 
 </details>
 

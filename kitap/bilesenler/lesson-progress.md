@@ -59,7 +59,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -138,15 +138,16 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/lesson-progress/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/lesson-progress/parcalar.webp" alt="LessonProgress bileşeninin numaralı parçaları: 1 Çubuk, 2 Dolan kısım, 3 Sayı"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/lesson-progress/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/lesson-progress/parcalar.webp" alt="LessonProgress bileşeninin numaralı parçaları: 1 Çubuk, 2 Dolan kısım, 3 Pati izi, 4 Sayı"></picture></figure>
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-1. **Çubuk.** 20 px yüksekliğinde. Her soru bir çentik.
+1. **Çubuk.** 20 px yüksekliğinde. Boyu görevdeki soru sayısına bölünür.
 2. **Dolan kısım.** Yalnızca ileri gider.
-3. **Sayı.** "6 / 10" gibi. Yüzde yazılmaz.
+3. **Pati izi.** Biten her soru bir iz bırakır. Ondan çok soruda izin yerini ince bir çentik alır.
+4. **Sayı.** "6 / 10" gibi. Yüzde yazılmaz.
 
 {% endcolumn %}
 {% endcolumns %}
@@ -156,16 +157,112 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | Durum | Ne olur |
 | --- | --- |
 | **Geri gitmez** | Daha küçük bir `value` gelirse çubuk olduğu yerde kalır. |
+| **Pati izleri** | On soruya kadar her biten soru bir iz bırakır. Daha uzun görevde izler sıkışır; o zaman çubuk çentiklere bölünür. |
 | **Yeni ders** | `lessonId` değişince çubuk baştan başlar. |
 | **Dar kap** | Çubuk kısalır, sayı tam görünür. İki basamaklı sayı gelince çubuk zıplamaz. |
+| **Uzun metin** | Yoktur: yalnızca sayı yazar. `label` görünmez, ekran okuyucu söyler. |
+| **Boş hâl** | Derse başlarken çubuk boştur ve “0 / 10” yazar. |
+| **Hata hâli** | Yoktur: yanlış cevap çubuğu geri götürmez, rengini değiştirmez. |
 
 ## Hareket
 
 | Ne zaman | Ne olur | Token'lar |
 | --- | --- | --- |
 | **Soru bitince** | Dolan kısım yeni yerine kayar. | `motion.progress` |
-| **Yerine varınca** | Geçilen çentik belirir. | `motion.notch` |
+| **Yerine varınca** | Biten sorunun pati izi belirir. | `motion.notch` |
 | **Azaltılmış harekette** | Çubuk kaymadan yeni hâlini alır. | `motion.reduced` |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="lesson-progress.css" %}
+```css
+/* Yerine varınca */
+.lesson-progress__notch {
+  animation: tg-fade var(--tg-motion-notch) backwards;
+}
+```
+{% endcode %}
+
+{% code title="Çubuğun dolması" %}
+```css
+.bar {
+  overflow: clip;
+  inline-size: 16rem; /* token-dışı: örneğin ölçüsü */
+  block-size: 20px; /* token-dışı: örneğin ölçüsü */
+  border-radius: var(--tg-radius-full);
+  background-color: var(--tg-fill-progress-empty);
+}
+
+.bar__fill {
+  block-size: 100%;
+  border-radius: inherit;
+  background-color: var(--tg-fill-progress-full);
+
+  /* Genişlik değil konum canlanır: sayfa yeniden dizilmez. */
+  transform: translateX(calc((var(--ratio) - 1) * 100%));
+  transition: transform var(--tg-motion-progress);
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { animate, fade, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Yerine varınca
+<Animated.View style={animate([fade, t.motion.notch])} />
+```
+{% endcode %}
+
+{% code title="Çubuğun dolması" %}
+```tsx
+import { useState } from 'react';
+import { View } from 'react-native';
+import Animated from 'react-native-reanimated';
+import { Button, Stack, transition, useTokens } from '@tofygo/react-native';
+
+export default function Bar() {
+  const t = useTokens();
+  const [done, setDone] = useState(2);
+
+  return (
+    <Stack gap="sm">
+      <View
+        accessibilityRole="progressbar"
+        accessibilityLabel="Lesson"
+        accessibilityValue={{ min: 0, max: 10, now: done }}
+        // token-dışı: örneğin ölçüsü
+        style={{ width: 256, height: 20, overflow: 'hidden', borderRadius: t.radius.full, backgroundColor: t.fill.progress.empty }}
+      >
+        <Animated.View
+          style={[
+            // Genişlik değil konum canlanır: ekran yeniden dizilmez.
+            { height: '100%', borderRadius: t.radius.full, backgroundColor: t.fill.progress.full, transform: [{ translateX: `${(done / 10 - 1) * 100}%` }] },
+            transition(t.motion.progress, 'transform'),
+          ]}
+        />
+      </View>
+      <Button size="sm" variant="secondary" onPress={() => setDone(done === 10 ? 2 : done + 1)}>
+        Next
+      </Button>
+    </Stack>
+  );
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -265,21 +362,24 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>LessonProgress okur: 7 bileşen token'ı</summary>
+<summary>LessonProgress okur: 10 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
 | `progress.empty` | açık `#d7cbf7`, koyu `#5b4386` | `fill.progress.empty` |
 | `progress.full` | açık `#8350da`, koyu `#b596e9` | `fill.progress.full` |
 | `progress.height.lg` | 20 px |  |
-| `progress.notch-color` | açık `#7345c4`, koyu `#a98ae0` | `fill.primary.pressed` |
 | `progress.notch.height` | 8 px |  |
 | `progress.notch.width` | 2 px |  |
+| `progress.notch-color` | açık `#7345c4`, koyu `#a98ae0` | `fill.primary.pressed` |
+| `progress.print.size` | 12 px |  |
+| `progress.print.sway` | 2 px |  |
+| `progress.print-color` | açık `#ffffff`, koyu `#3a2462` | `text.on-primary` |
 | `progress.radius` | 9999 px | `radius.full` |
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `line-width.control` `motion.notch` `motion.progress` `space.sm` `text.default` `type.helper-strong`
+Doğrudan okuduğu anlamsal değerler: `line-width.control` `motion.notch` `motion.progress` `scale.stamp` `space.sm` `text.default` `type.helper-strong`
 
 ## Yakın bileşenler
 

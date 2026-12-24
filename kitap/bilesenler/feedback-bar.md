@@ -58,7 +58,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -143,7 +143,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-1. **Tofy.** Arayüz durunca oynar. Cevaptan önce görünmez.
+1. **Tofy.** Cevaptan önce görünmez. Başı çubuğun üst kenarından taşar, böylece büyür ama çubuğu büyütmez.
 2. **Sonuç.** Bir ikon ve bir cümle. Zemin beyaz kalır, renk ikondadır.
 3. **Açıklama.** İsteğe bağlı. İpucu burada yazar.
 4. **Ana buton.** İlk andan çalışır. Odak kendiliğinden buraya gelir.
@@ -158,8 +158,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Sıra** | Önce şıkkın rengi, sonra işareti, sonra bu çubuk, en son Tofy. Hiçbiri çocuğu bekletmez. |
 | **Dokununca** | Ekrana dokunmak süren hareketi son hâline getirir. Sonraki soruya yalnızca buton geçirir. |
 | **Dar kap** | Buton sözün altına iner ve satırı doldurur. Geniş kapta sağda durur. |
+| **Yatay telefon** | Ekran 600 pikselden alçaksa çubuk tek satıra iner ve incelir. Basılan şık çubuğun üstünde görünür kalır. |
+| **Örtmemek** | Web’de çubuk kayan kaba kendi boyu kadar pay bırakır. Native’de içerik kısalır, `SafeAreaScreen` basılan yeri görünür tutar. |
+| **Büyük yazı** | Web’de çubuk ekranın yarısını geçerse yapışmaz, sayfanın sonunda durur ve ekran ona kayar. |
 | **Aynı sonuç** | Art arda iki "henüz değil" gelirse `playKey` değiştirilir. Çubuk ve ses baştan başlar. |
 | **Kapanınca** | Aşağı iner. Odak, geldiği şıkka döner. |
+| **Uzun metin** | Söz alt satıra iner ve çubuk uzar. İçerik onun kadar yukarı çıkar. |
+| **Boş hâl** | `kind={null}` iken çubuk çizilmez ve yer kaplamaz. |
+| **Hata hâli** | Yanlış cevabın dili budur: “Not yet. Listen once more.” ve bir iş. Suçlayan söz yoktur. |
 
 ## Hareket
 
@@ -169,6 +175,68 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Çubuk durunca** | Tofy başını sallar ya da patisini uzatır. Bir kez. | `budget.correct` `budget.not-yet` |
 | **Kapanırken** | Belirdiğinden hızlı çekilir. | `motion.close` |
 | **Azaltılmış harekette** | Çubuk kaymadan belirir, Tofy tek karede durur. | `motion.reduced` |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="feedback-bar.css" %}
+```css
+/* Gelirken */
+.feedback-bar {
+  animation:
+    tg-slide-up var(--tg-motion-slide) backwards,
+    tg-fade var(--tg-motion-fade) backwards;
+  animation-delay: var(--tg-delay-answer);
+}
+
+/* Kapanırken */
+.feedback-bar[data-closing] {
+  opacity: 0;
+  transform: translateY(var(--tg-offset-enter));
+  transition:
+    transform var(--tg-motion-close),
+    opacity var(--tg-motion-close);
+}
+```
+{% endcode %}
+
+{% code title="Bileşenle" %}
+```tsx
+<TofyStage motion="correct" playKey={count} />
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { TofyStage, animate, fade, slideUp, transitions, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Gelirken
+<Animated.View style={animate([slideUp, t.motion.slide, { delay: t.delay.answer }], [fade, t.motion.fade, { delay: t.delay.answer }])} />
+
+// Çubuk durunca
+<TofyStage motion="correct" playKey={count} />
+
+// Kapanırken
+<Animated.View
+  style={[
+    { opacity: open ? 1 : 0, transform: [{ translateY: open ? 0 : t.offset.enter }] },
+    transitions([t.motion.close, 'transform'], [t.motion.close, 'opacity']),
+  ]}
+/>
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -194,7 +262,8 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | <kbd>Enter</kbd> <kbd>Boşluk</kbd> | Odak butonda olduğu için sıradaki işi başlatır. |
 | <kbd>Shift + Tab</kbd> | Şıklara geri döner. |
 
-- Sonuç bir kez duyurulur.
+- Sonuç bir kez duyurulur. Duyuru söylendikten sonra silinir, gezinirken aynı cümle ikinci kez okunmaz.
+- Şıkta basılı tutulan Enter çubuğun butonuna basmaz.
 - Tofy süstür, okuyucu atlar. Söylediği her şey yazıda da vardır.
 - Sesin karşılığı ekranda hep görünür.
 
@@ -266,7 +335,7 @@ export default function Example() {
 | `message` | `string` |  | İpucu ya da kısa açıklama. En fazla sekiz kelime. |
 | `actionLabel` | `string` |  | Butonun yazısı. Verilmezse duruma göre "Next" ya da "Listen". |
 | `playKey` | `string \| number` |  | Aynı sonuç arka arkaya gelirse değişir: `flow.attempts`. Çubuk ve ses baştan başlar. |
-| `tofy` | `boolean` |  | Tofy görünmesin istenirse `false`. |
+| `tofy` | `boolean` | `true` | Tofy görünmesin istenirse `false`. |
 
 <details>
 
@@ -289,7 +358,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>FeedbackBar okur: 6 bileşen token'ı</summary>
+<summary>FeedbackBar okur: 13 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
@@ -297,13 +366,20 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `feedback-bar.fill` | açık `#ffffff`, koyu `#3a2462` | `surface.raised` |
 | `feedback-bar.gap` | 16 px | `space.sm` |
 | `feedback-bar.padding` | 24 px | `space.md` |
+| `feedback-bar.padding-short` | 16 px | `space.sm` |
 | `feedback-bar.radius` | 24 px | `radius.card` |
 | `feedback-bar.text-width` | 120 px |  |
+| `feedback-bar.tofy.rise` | 56 px |  |
+| `feedback-bar.tofy.room` | 56 px | `size.control.lg` |
+| `feedback-bar.tofy.trim.bottom` | 0.1 |  |
+| `feedback-bar.tofy.trim.end` | 0.25 |  |
+| `feedback-bar.tofy.trim.start` | 0.28 |  |
+| `tofy-stage.size.md` | 160 px |  |
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `delay.answer` `layer.sticky` `line-width.divider` `motion.close` `motion.fade` `motion.slide` `size.content.default` `size.content.narrow` `space.xs` `text.default` `type.body` `type.card.narrow`
+Doğrudan okuduğu anlamsal değerler: `delay.answer` `layer.sticky` `line-width.divider` `motion.close` `motion.fade` `motion.slide` `size.content.default` `size.content.narrow` `size.icon.md` `space.xs` `space.md` `text.default` `type.body` `type.card.narrow`
 
 ## Yakın bileşenler
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>AnswerGroup</strong></td><td>Bir sorunun şıklarını, denemelerini ve sırasını yönetir: yeniden dinle, ipucu, cevap.</td><td><a href="answer-group.md">answer-group.md</a></td><td></td></tr><tr><td><strong>HintButton</strong></td><td>İkinci denemeden sonra çocuğa bakılacak yeri söyleyen, bedelsiz ipucu.</td><td><a href="hint-button.md">hint-button.md</a></td><td></td></tr><tr><td><strong>Celebration</strong></td><td>Görev ya da şehir bitince bir kez oynayan tam ekran an.</td><td><a href="celebration.md">celebration.md</a></td><td></td></tr><tr><td><strong>TofyStage</strong></td><td>Tofy’nin sahnesi: on altı hareketinden birini doğru yerde ve bir kez oynatır.</td><td><a href="tofy-stage.md">tofy-stage.md</a></td><td></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>AnswerGroup</strong></td><td>Bir sorunun şıklarını, denemelerini ve sırasını yönetir: yeniden dinle, ipucu, cevap.</td><td><a href="answer-group.md">answer-group.md</a></td><td></td></tr><tr><td><strong>HintButton</strong></td><td>İkinci denemeden sonra çocuğa bakılacak yeri söyleyen, bedelsiz ipucu.</td><td><a href="hint-button.md">hint-button.md</a></td><td></td></tr><tr><td><strong>Celebration</strong></td><td>Görev ya da şehir bitince bir kez oynayan tam ekran an.</td><td><a href="celebration.md">celebration.md</a></td><td></td></tr><tr><td><strong>TofyStage</strong></td><td>Tofy’nin sahnesi: on altı hareketinden birini bir kez oynatır ya da onu dört pozdan birinde tutar.</td><td><a href="tofy-stage.md">tofy-stage.md</a></td><td></td></tr></tbody></table>

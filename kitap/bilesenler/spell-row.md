@@ -58,7 +58,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -158,11 +158,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | --- | --- |
 | **Dokunma** | Tepsideki harf ilk boş yere oturur. Yerdeki harfe dokununca tepsiye döner. |
 | **Denetim** | Son harf konunca kelime kendiliğinden denetlenir. Denetle butonu yoktur. |
-| **Henüz değilse** | Doğru harfler yerinde kalır. Öbürleri kısa süre sonra tepsiye döner; çocuk beklemeden de devam eder. |
-| **Uzun kelime** | Sığmazsa ortasından bölünür, taşlar küçülmez. |
+| **Hata hâli** | Kelime tutmazsa doğru harfler yerinde kalır. Öbürleri kısa süre sonra tepsiye döner; çocuk beklemeden de devam eder. |
+| **Uzun kelime** | Sığmazsa ortasından bölünür, taşlar küçülmez. Yazı büyütülünce taşlar da büyür ve satırlar yeniden bölünür. |
 | **Sunucuda çizim** | Sıra her açılışta karışır. Sayfayı sunucuda çiziyorsanız karışık sırayı veriyle birlikte gönderin. |
 | **Boşluk ve tire** | Baştan yerindedir, çocuk doldurmaz. |
 | **Süre** | `showTime` ile ileri sayar. Kelime bitince durur, hiçbir şeyi kısıtlamaz. |
+| **Dar kap** | Yerler ve tepsi alt satıra iner. Taşlar küçülmez, dokunma alanı korunur. |
+| **Boş hâl** | Başlarken bütün yerler boş çizilir. Kaç harf olduğu baştan görünür. |
 
 ## Hareket
 
@@ -171,6 +173,144 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Harfe dokununca** | Taş yuvasından kalkıp yerine uçar. Azaltılmış harekette yerinde belirir. | `motion.place` `motion.fade` |
 | **Kelime tamamlanınca** | Harfler soldan sağa sırayla basar ve yeşile döner. | `delay.letter` `motion.place` `motion.state` |
 | **Henüz değilse** | Yerinde olmayan harfler tepsiye geri uçar. Titreme yoktur. | `delay.memory` `motion.place` |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="spell-row.css" %}
+```css
+/* Harfe dokununca */
+.spell-row__item {
+  transform: translateY(var(--y));
+  transition: transform var(--tg-motion-place);
+}
+
+.spell-row__content {
+  animation: tg-fade var(--tg-motion-fade) backwards;
+}
+
+/* Kelime tamamlanınca */
+.spell-row__fill {
+  opacity: 0;
+  transition: opacity var(--tg-motion-state);
+}
+
+.spell-row[data-selected] .spell-row__fill {
+  opacity: 1;
+}
+
+/* Henüz değilse */
+.spell-row__item {
+  transform: translateY(var(--y));
+  transition: transform var(--tg-motion-place);
+}
+```
+{% endcode %}
+
+{% code title="Sırayla gelme" %}
+```css
+.toes {
+  display: flex;
+  gap: var(--tg-space-xs);
+}
+
+.toe {
+  inline-size: var(--tg-size-icon-md);
+  aspect-ratio: 3 / 4;
+  border-radius: 50%;
+  background-color: var(--tg-fill-progress-full);
+  animation: toe-land var(--tg-motion-place) both;
+
+  /* Her parmak bir öncekinden biraz sonra basar. */
+  animation-delay: calc(var(--toe) * var(--tg-delay-toe));
+}
+
+@keyframes toe-land {
+  from {
+    opacity: 0;
+    transform: translateY(calc(var(--tg-offset-enter) * -1)) scale(var(--tg-scale-lifted));
+  }
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { animate, fade, transition, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Harfe dokununca
+<Animated.View
+  style={[
+    { transform: [{ translateY: y }] },
+    transition(t.motion.place, 'transform'),
+  ]}
+/>
+
+<Animated.View style={animate([fade, t.motion.fade])} />
+
+// Kelime tamamlanınca
+<Animated.View
+  style={[
+    { opacity: selected ? 1 : 0 },
+    transition(t.motion.state, 'opacity'),
+  ]}
+/>
+
+// Henüz değilse
+<Animated.View
+  style={[
+    { transform: [{ translateY: y }] },
+    transition(t.motion.place, 'transform'),
+  ]}
+/>
+```
+{% endcode %}
+
+{% code title="Sırayla gelme" %}
+```tsx
+import { View } from 'react-native';
+import Animated from 'react-native-reanimated';
+import { animate, fade, useTokens, type Keyframes } from '@tofygo/react-native';
+
+export default function Toes() {
+  const t = useTokens();
+  const land: Keyframes = {
+    from: { transform: [{ translateY: -t.offset.enter }, { scale: t.scale.lifted }] },
+    to: { transform: [{ translateY: 0 }, { scale: 1 }] },
+  };
+
+  return (
+    <View style={{ flexDirection: 'row', gap: t.space.xs }}>
+      {[0, 1, 2, 3].map((toe) => {
+        // Her parmak bir öncekinden biraz sonra basar.
+        const delay = toe * t.delay.toe;
+        return (
+          <Animated.View
+            key={toe}
+            style={[
+              { width: t.size.icon.md, aspectRatio: 3 / 4, borderRadius: t.radius.full, backgroundColor: t.fill.progress.full },
+              animate([land, t.motion.place, { delay }], [fade, t.motion.fade, { delay }]),
+            ]}
+          />
+        );
+      })}
+    </View>
+  );
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -337,7 +477,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `spell-row.message` | Atkinson Hyperlegible Next 700, 18/1.5 | `type.body-strong` |
 | `spell-row.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
 | `spell-row.time` | Atkinson Hyperlegible Next 700, 15/1.4 | `type.helper-strong` |
-| `spell-row.time-gap` | 4 px |  |
+| `spell-row.time-gap` | 4 px | `inner.xs` |
 | `spell-row.word-gap` | 24 px | `space.md` |
 
 </details>

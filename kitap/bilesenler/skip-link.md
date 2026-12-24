@@ -52,7 +52,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -148,6 +148,10 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | --- | --- |
 | **Hedef** | `href` ana içeriğin kimliğidir: `#content`. Hedef odak alamıyorsa bileşen onu odaklanır yapar. |
 | **Adres** | Adres çubuğu değişmez. Sayfaları `#` ile gezen uygulamada da çalışır. |
+| **Dar kap** | Yazısı kadar geniştir, dar pencerede kenardan taşmaz. |
+| **Uzun metin** | Yazı kısadır: “Skip to content”. Çeviride uzarsa alt satıra iner. |
+| **Boş hâl** | Yoktur: odak gelene kadar görünmez ve yer kaplamaz. |
+| **Hata hâli** | `href` sayfada olmayan bir yeri gösterirse odak taşınmaz. Bu yüzden hedef her sayfada bulunmalı. |
 
 ## Hareket
 

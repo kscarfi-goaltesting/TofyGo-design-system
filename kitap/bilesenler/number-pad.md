@@ -59,7 +59,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -152,20 +152,89 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
+## Boylar
+
+| Boy | Tuş | En geniş | Köşe | Yazı | Varsayılan |
+| --- | --- | --- | --- | --- | --- |
+| **md** | 56 px | 280 px | 20 px | 28 px kalın | Her ekranda |
+| **lg** | 64 px | 320 px | 24 px | 28 px kalın |  |
+
 ## Davranış
 
 | Durum | Ne olur |
 | --- | --- |
 | **Telefonun klavyesi** | Açılmaz. Göstergeye dokununca da tuşlar ekranda kalır. |
 | **Bağlı klavye** | Rakamlar, silme tuşu ve Enter çalışır. |
-| **Boşken** | Silme ve onay tuşu kapalıdır. |
-| **Genişlik** | En çok 280 ya da 320 px. Tuşlar başparmağın yetiştiği yerde kalır. |
+| **Boş hâl** | Henüz rakam yokken silme ve onay tuşu kapalıdır. |
+| **Dar kap** | Tuşlar kapla birlikte daralır. Geniş yerde en çok 280 ya da 320 px olur, başparmağın yanında kalır. |
+| **Uzun metin** | `maxLength` dolunca yeni rakam eklenmez. Gösterge taşmaz. |
+| **Hata hâli** | Yanlış sayıyı bileşen bilmez. Sonucu uygulama, göstergenin yakınında bir cümleyle söyler. |
 
 ## Hareket
 
 | Ne zaman | Ne olur | Token'lar |
 | --- | --- | --- |
 | **Tuşa basınca** | Tuş 2 px iner ve bir ton koyulaşır, bırakınca döner. | `motion.press-in` `motion.press-out` `motion.trace` |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="number-pad.css" %}
+```css
+/* Tuşa basınca */
+.number-pad {
+  transition: transform var(--tg-motion-press-out);
+}
+
+.number-pad:active {
+  transform: translateY(var(--tg-offset-press));
+  transition: transform var(--tg-motion-press-in);
+}
+
+.number-pad__tone {
+  opacity: 0;
+  transition: opacity var(--tg-motion-trace);
+}
+
+.number-pad:active .number-pad__tone {
+  opacity: 1;
+  transition: opacity var(--tg-motion-press-in);
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { transition, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Tuşa basınca
+<Animated.View
+  style={[
+    { transform: [{ translateY: pressed ? t.offset.press : 0 }] },
+    transition(pressed ? t.motion.pressIn : t.motion.pressOut, 'transform'),
+  ]}
+/>
+
+<Animated.View
+  style={[
+    { opacity: pressed ? 1 : 0 },
+    transition(pressed ? t.motion.pressIn : t.motion.trace, 'opacity'),
+  ]}
+/>
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -278,13 +347,13 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `number-pad.disabled.text` | açık `#5f5180`, koyu `#b596e9` | `text.disabled` |
 | `number-pad.fill` | açık `#e3ddfc`, koyu `#5b4386` | `fill.secondary.default` |
 | `number-pad.gap` | 8 px | `space.xs` |
-| `number-pad.key.lg` | 64 px | `size.control.xl` |
 | `number-pad.key.md` | 56 px | `size.control.lg` |
-| `number-pad.max-width.lg` | 320 px |  |
+| `number-pad.key.lg` | 64 px | `size.control.xl` |
 | `number-pad.max-width.md` | 280 px |  |
+| `number-pad.max-width.lg` | 320 px |  |
 | `number-pad.pressed` | açık `#d7cbf7`, koyu `#6b529b` | `fill.secondary.pressed` |
-| `number-pad.radius.lg` | 24 px | `radius.control.xl` |
 | `number-pad.radius.md` | 20 px | `radius.control.lg` |
+| `number-pad.radius.lg` | 24 px | `radius.control.xl` |
 | `number-pad.submit.fill` | açık `#8350da`, koyu `#b596e9` | `fill.primary.default` |
 | `number-pad.submit.pressed` | açık `#7345c4`, koyu `#a98ae0` | `fill.primary.pressed` |
 | `number-pad.submit.text` | açık `#ffffff`, koyu `#3a2462` | `text.on-primary` |

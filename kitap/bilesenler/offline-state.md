@@ -59,7 +59,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -138,13 +138,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/offline-state/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/offline-state/parcalar.webp" alt="OfflineState bileşeninin numaralı parçaları: 1 İkon, 2 Cümle, 3 Buton"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/offline-state/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/offline-state/parcalar.webp" alt="OfflineState bileşeninin numaralı parçaları: 1 Tofy, 2 Cümle, 3 Buton"></picture></figure>
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-1. **İkon.** Bağlantının olmadığını gösterir. Tofy bu ekranda durmaz.
+1. **Tofy.** Haritasına bakar, kıpırdamaz. Kartta ve yetişkin ekranında yerine bir ikon durur.
 2. **Cümle.** Ne olduğu ve bağlantısız neyin hâlâ durduğu.
 3. **Buton.** "Try again". Denerken bekler ve ne yaptığını yazar.
 
@@ -158,7 +158,11 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Boylar** | `md` kartın içindir. `full` bulunduğu alanı kaplar; buton dar kapta altta durur. |
 | **Denerken** | `retrying` verilince buton bekler, ikinci dokunuş sayılmaz. Ekranda başka hiçbir şey yerinden oynamaz. |
 | **Bağlantı gelince** | Ekranı uygulama değiştirir. Çocuğun butona basmasını beklemeden içerik açılmalı. |
-| **Kitle** | Çocukta sıcak sarı bir yüzeydir. Yetişkinde uygulamanın sakin zemininde durur. |
+| **Kitle** | Çocukta sıcak sarı bir yüzey ve haritalı Tofy vardır. Yetişkinde uygulamanın sakin zemininde bir ikon durur. |
+| **Dar kap** | Kabı doldurur. `full` boyda buton altta, başparmağın yanındadır. |
+| **Uzun metin** | Başlık ve açıklama alt satıra iner, alan içeriğiyle uzar. |
+| **Boş hâl** | Yoktur: bağlantı varsa bileşen çizilmez. Başlık verilmezse hazır cümlesi yazar. |
+| **Hata hâli** | Bileşenin işi budur. Yeniden denemek yine olmazsa aynı ekran sessizce kalır. |
 
 ## Hareket
 

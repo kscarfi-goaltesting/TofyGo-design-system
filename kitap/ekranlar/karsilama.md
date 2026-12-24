@@ -40,7 +40,7 @@ React Native sekmesi tarayıcıdaki önizlemedir. Ekrandaki veri örnektir.
 
 Ekran 10 hazır bileşenden kurulur. Kendi rengi ve ölçüsü yoktur.
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>Button</strong></td><td>Dokununca bir iş yapar: sonraki soruya geçer, kaydeder, dinletir.</td><td><a href="../bilesenler/button.md">../bilesenler/button.md</a></td><td></td></tr><tr><td><strong>Card</strong></td><td>İlgili birkaç bilgiyi tek kutuda toplar; istenirse kartın tamamı dokunulur.</td><td><a href="../bilesenler/card.md">../bilesenler/card.md</a></td><td></td></tr><tr><td><strong>Grid</strong></td><td>Eşit genişlikte parçaları kaba göre bir ya da birkaç sütuna dizen düzen.</td><td><a href="../bilesenler/grid.md">../bilesenler/grid.md</a></td><td></td></tr><tr><td><strong>Heading</strong></td><td>Ekranın, bölümün ya da kartın adı.</td><td><a href="../bilesenler/heading.md">../bilesenler/heading.md</a></td><td></td></tr><tr><td><strong>SafeAreaScreen</strong></td><td>Ekranın dış kabı: zemin rengi, güvenli alan payı, kenar boşluğu ve altta duran parça.</td><td><a href="../bilesenler/safe-area-screen.md">../bilesenler/safe-area-screen.md</a></td><td></td></tr><tr><td><strong>ScreenTransition</strong></td><td>Yeni ekranı pasaport sayfası gibi yana kaydırarak getirir, eskisini gönderir.</td><td><a href="../bilesenler/screen-transition.md">../bilesenler/screen-transition.md</a></td><td></td></tr><tr><td><strong>Stack</strong></td><td>Parçaları alt alta ya da yan yana, hep aynı boşluklarla dizer.</td><td><a href="../bilesenler/stack.md">../bilesenler/stack.md</a></td><td></td></tr><tr><td><strong>Stamp</strong></td><td>Biten bir şehrin damgası ve henüz basılmamış damganın yeri.</td><td><a href="../bilesenler/stamp.md">../bilesenler/stamp.md</a></td><td></td></tr><tr><td><strong>Text</strong></td><td>Başlık dışındaki her yazı: soru, metin, etiket, yardımcı cümle ve öğretilen kelime.</td><td><a href="../bilesenler/text.md">../bilesenler/text.md</a></td><td></td></tr><tr><td><strong>TofyStage</strong></td><td>Tofy’nin sahnesi: on altı hareketinden birini doğru yerde ve bir kez oynatır.</td><td><a href="../bilesenler/tofy-stage.md">../bilesenler/tofy-stage.md</a></td><td></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>Button</strong></td><td>Dokununca bir iş yapar: sonraki soruya geçer, kaydeder, dinletir.</td><td><a href="../bilesenler/button.md">../bilesenler/button.md</a></td><td></td></tr><tr><td><strong>Card</strong></td><td>İlgili birkaç bilgiyi tek kutuda toplar; istenirse kartın tamamı dokunulur.</td><td><a href="../bilesenler/card.md">../bilesenler/card.md</a></td><td></td></tr><tr><td><strong>Grid</strong></td><td>Eşit genişlikte parçaları kaba göre bir ya da birkaç sütuna dizen düzen.</td><td><a href="../bilesenler/grid.md">../bilesenler/grid.md</a></td><td></td></tr><tr><td><strong>Heading</strong></td><td>Ekranın, bölümün ya da kartın adı.</td><td><a href="../bilesenler/heading.md">../bilesenler/heading.md</a></td><td></td></tr><tr><td><strong>SafeAreaScreen</strong></td><td>Ekranın dış kabı: zemin rengi, güvenli alan payı, kenar boşluğu ve altta duran parça.</td><td><a href="../bilesenler/safe-area-screen.md">../bilesenler/safe-area-screen.md</a></td><td></td></tr><tr><td><strong>ScreenTransition</strong></td><td>Yeni ekranı pasaport sayfası gibi yana kaydırarak getirir, eskisini gönderir.</td><td><a href="../bilesenler/screen-transition.md">../bilesenler/screen-transition.md</a></td><td></td></tr><tr><td><strong>Stack</strong></td><td>Parçaları alt alta ya da yan yana, hep aynı boşluklarla dizer.</td><td><a href="../bilesenler/stack.md">../bilesenler/stack.md</a></td><td></td></tr><tr><td><strong>Stamp</strong></td><td>Biten bir şehrin damgası ve henüz basılmamış damganın yeri.</td><td><a href="../bilesenler/stamp.md">../bilesenler/stamp.md</a></td><td></td></tr><tr><td><strong>Text</strong></td><td>Başlık dışındaki her yazı: soru, metin, etiket, yardımcı cümle ve öğretilen kelime.</td><td><a href="../bilesenler/text.md">../bilesenler/text.md</a></td><td></td></tr><tr><td><strong>TofyStage</strong></td><td>Tofy’nin sahnesi: on altı hareketinden birini bir kez oynatır ya da onu dört pozdan birinde tutar.</td><td><a href="../bilesenler/tofy-stage.md">../bilesenler/tofy-stage.md</a></td><td></td></tr></tbody></table>
 
 ## Kod
 
@@ -72,15 +72,21 @@ export function Welcome({ onDone }: WelcomeProps) {
   const [step, setStep] = useState<'hello' | 'where' | 'stamp'>('hello');
   const [city, setCity] = useState(cities[0]!);
   const [stamped, setStamped] = useState(false);
+  const wide = useAtLeast('lg');
+  // Kısa ekranda damga ve Tofy küçülür: ana buton kaydırmadan görünür.
+  const tall = useAtLeast(wide ? 'md' : 'lg', 'height');
 
   return (
     <ScreenTransition screenKey={step}>
       {step === 'hello' && (
-        <Moment tone="dusk" art={<TofyStage motion="hello" size="lg" />} title="Hi! I'm Tofy." text="This is your passport." action={{ children: 'Open it', onPress: () => setStep('where') }} />
+        <Scene tone="dusk" title="Hi! I’m Tofy." text="This is your passport." action={{ children: 'Open it', onPress: () => setStep('where') }}>
+          {/* Önce el sallar, sonra pasaportu uzatır. */}
+          <TofyStage motion="hello" pose="passport" size="xl" />
+        </Scene>
       )}
       {step === 'where' && (
         <SafeAreaScreen paw="bottom-right" scroll>
-          <Stack grow justify="center" gap="lg">
+          <Stack grow justify={wide ? 'center' : 'start'} gap="lg">
             <Heading level={1} size="display">
               Where first?
             </Heading>
@@ -107,38 +113,53 @@ export function Welcome({ onDone }: WelcomeProps) {
         </SafeAreaScreen>
       )}
       {step === 'stamp' && (
-        <Moment
+        <Scene
           tone="night"
-          art={<Stamp city={city.id} size="xl" state={stamped ? 'stamped' : 'empty'} animated={stamped} />}
           title={stamped ? `${city.name} is in your passport.` : 'Press your first stamp!'}
           action={stamped ? { children: 'Open passport', onPress: () => onDone(city.id) } : { children: 'Press', variant: 'accent', onPress: () => setStamped(true) }}
-        />
+        >
+          <Stamp city={city.id} size={tall ? 'xl' : 'lg'} state={stamped ? 'stamped' : 'empty'} animated={stamped} />
+          {/* Damga oturur, sonra Tofy zıplar. */}
+          <TofyStage motion={stamped ? 'jump' : 'breathe'} delay={stamped ? 900 : 0} size={tall ? 'lg' : 'md'} alt="" />
+        </Scene>
       )}
     </ScreenTransition>
   );
 }
 
-/** Tek renk ekran: ortada çizim ve söz, altta tek buton. Geniş ekranda buton sözün hemen altındadır. */
-function Moment({ tone, art, title, text, action }: { tone: 'dusk' | 'night'; art: ReactNode; title: string; text?: string; action: ButtonProps }) {
-  const wide = useAtLeast('md');
+/** Tek renk ekran: söz üstte, Tofy dev pati izinin üstünde, tek buton altta. Geniş ekranda söz ile buton solda durur, yatay telefonda çizimler yan yana gelir. */
+function Scene({ tone, title, text, action, children }: { tone: 'dusk' | 'night'; title: string; text?: string; action: ButtonProps; children: ReactNode }) {
+  const wide = useAtLeast('lg');
+  const tall = useAtLeast('md', 'height');
+  const words = (
+    <Stack gap="xs">
+      <Heading level={1} size="display">
+        {title}
+      </Heading>
+      {text && <Text size="question">{text}</Text>}
+    </Stack>
+  );
   return (
-    <SafeAreaScreen tone={tone} paw="top-right" scroll>
-      <Stack grow justify="center" gap="lg">
-        <Stack grow={!wide} align="center" justify="center" gap="md">
-          {art}
-          <Heading level={1} size="display" align="center">
-            {title}
-          </Heading>
-          {text && (
-            <Text size="question" align="center">
-              {text}
-            </Text>
-          )}
+    <SafeAreaScreen tone={tone} paw="bottom-right" width="wide" scroll>
+      {wide ? (
+        <Stack direction="horizontal" align="center" gap="xl" padding={tall ? 'xl' : 'none'} grow>
+          <Stack align="start" gap="lg" grow>
+            {words}
+            <Button {...action} />
+          </Stack>
+          <Stack direction={tall ? 'vertical' : 'horizontal'} align="center" justify="center" grow>
+            {children}
+          </Stack>
         </Stack>
-        <Stack align={wide ? 'center' : 'stretch'}>
-          <Button {...action} fullWidth={!wide} />
+      ) : (
+        <Stack gap="md" grow>
+          {words}
+          <Stack align="center" justify="end" grow>
+            {children}
+          </Stack>
+          <Button {...action} fullWidth />
         </Stack>
-      </Stack>
+      )}
     </SafeAreaScreen>
   );
 }
@@ -171,15 +192,21 @@ export function Welcome({ onDone }: WelcomeProps) {
   const [step, setStep] = useState<'hello' | 'where' | 'stamp'>('hello');
   const [city, setCity] = useState(cities[0]!);
   const [stamped, setStamped] = useState(false);
+  const wide = useAtLeast('lg');
+  // Kısa ekranda damga ve Tofy küçülür: ana buton kaydırmadan görünür.
+  const tall = useAtLeast(wide ? 'md' : 'lg', 'height');
 
   return (
     <ScreenTransition screenKey={step}>
       {step === 'hello' && (
-        <Moment tone="dusk" art={<TofyStage motion="hello" size="lg" />} title="Hi! I'm Tofy." text="This is your passport." action={{ children: 'Open it', onPress: () => setStep('where') }} />
+        <Scene tone="dusk" title="Hi! I’m Tofy." text="This is your passport." action={{ children: 'Open it', onPress: () => setStep('where') }}>
+          {/* Önce el sallar, sonra pasaportu uzatır. */}
+          <TofyStage motion="hello" pose="passport" size="xl" />
+        </Scene>
       )}
       {step === 'where' && (
         <SafeAreaScreen paw="bottom-right" scroll>
-          <Stack grow justify="center" gap="lg">
+          <Stack grow justify={wide ? 'center' : 'start'} gap="lg">
             <Heading level={1} size="display">
               Where first?
             </Heading>
@@ -206,38 +233,53 @@ export function Welcome({ onDone }: WelcomeProps) {
         </SafeAreaScreen>
       )}
       {step === 'stamp' && (
-        <Moment
+        <Scene
           tone="night"
-          art={<Stamp city={city.id} size="xl" state={stamped ? 'stamped' : 'empty'} animated={stamped} />}
           title={stamped ? `${city.name} is in your passport.` : 'Press your first stamp!'}
           action={stamped ? { children: 'Open passport', onPress: () => onDone(city.id) } : { children: 'Press', variant: 'accent', onPress: () => setStamped(true) }}
-        />
+        >
+          <Stamp city={city.id} size={tall ? 'xl' : 'lg'} state={stamped ? 'stamped' : 'empty'} animated={stamped} />
+          {/* Damga oturur, sonra Tofy zıplar. */}
+          <TofyStage motion={stamped ? 'jump' : 'breathe'} delay={stamped ? 900 : 0} size={tall ? 'lg' : 'md'} alt="" />
+        </Scene>
       )}
     </ScreenTransition>
   );
 }
 
-/** Tek renk ekran: ortada çizim ve söz, altta tek buton. Geniş ekranda buton sözün hemen altındadır. */
-function Moment({ tone, art, title, text, action }: { tone: 'dusk' | 'night'; art: ReactNode; title: string; text?: string; action: ButtonProps }) {
-  const wide = useAtLeast('md');
+/** Tek renk ekran: söz üstte, Tofy dev pati izinin üstünde, tek buton altta. Geniş ekranda söz ile buton solda durur, yatay telefonda çizimler yan yana gelir. */
+function Scene({ tone, title, text, action, children }: { tone: 'dusk' | 'night'; title: string; text?: string; action: ButtonProps; children: ReactNode }) {
+  const wide = useAtLeast('lg');
+  const tall = useAtLeast('md', 'height');
+  const words = (
+    <Stack gap="xs">
+      <Heading level={1} size="display">
+        {title}
+      </Heading>
+      {text && <Text size="question">{text}</Text>}
+    </Stack>
+  );
   return (
-    <SafeAreaScreen tone={tone} paw="top-right" scroll>
-      <Stack grow justify="center" gap="lg">
-        <Stack grow={!wide} align="center" justify="center" gap="md">
-          {art}
-          <Heading level={1} size="display" align="center">
-            {title}
-          </Heading>
-          {text && (
-            <Text size="question" align="center">
-              {text}
-            </Text>
-          )}
+    <SafeAreaScreen tone={tone} paw="bottom-right" width="wide" scroll>
+      {wide ? (
+        <Stack direction="horizontal" align="center" gap="xl" padding={tall ? 'xl' : 'none'} grow>
+          <Stack align="start" gap="lg" grow>
+            {words}
+            <Button {...action} />
+          </Stack>
+          <Stack direction={tall ? 'vertical' : 'horizontal'} align="center" justify="center" grow>
+            {children}
+          </Stack>
         </Stack>
-        <Stack align={wide ? 'center' : 'stretch'}>
-          <Button {...action} fullWidth={!wide} />
+      ) : (
+        <Stack gap="md" grow>
+          {words}
+          <Stack align="center" justify="end" grow>
+            {children}
+          </Stack>
+          <Button {...action} fullWidth />
         </Stack>
-      </Stack>
+      )}
     </SafeAreaScreen>
   );
 }

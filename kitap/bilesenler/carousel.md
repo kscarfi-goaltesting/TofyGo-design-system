@@ -60,7 +60,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -163,6 +163,9 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Çok kart** | Sekizden çok durakta noktalar yerine "3 / 12" yazar. |
 | **Değer** | `onChange` kart durunca bir kez gelir, geçerken önünden geçilenler söylenmez. |
 | **Ses** | Butonlar dokunma sesi verir, kaydırma sessizdir. |
+| **Uzun metin** | Kart içindeki yazıyla uzar. Sıra en uzun kartın yüksekliğini alır. |
+| **Boş hâl** | Yoktur: gösterilecek kart yoksa sıra konmaz. Tek kartta butonlar görünmez. |
+| **Hata hâli** | Kendi hata hâli yoktur. Gelemeyen görsel yerine kartın içindeki `Image` alt metni yazar. |
 
 ## Hareket
 
@@ -171,6 +174,65 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Parmak kaydırırken** | Kart parmağı izler, bırakınca en yakın durağa oturur. | `motion.open` |
 | **Durak değişince** | Bulunulan nokta genişler, öncekiler küçülür. | `motion.open` `motion.fade` |
 | **Azaltılmış harekette** | Buton kartı kaydırmadan yerine koyar. | `motion.reduced` |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="carousel.css" %}
+```css
+/* Parmak kaydırırken */
+.carousel__track {
+  transform: translateX(var(--x));
+  transition: transform var(--tg-motion-open);
+}
+
+/* Durak değişince */
+.carousel__track {
+  transform: translateX(var(--x));
+  transition: transform var(--tg-motion-open);
+}
+
+.carousel__content {
+  animation: tg-fade var(--tg-motion-fade) backwards;
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { animate, fade, transition, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Parmak kaydırırken
+<Animated.View
+  style={[
+    { transform: [{ translateX: x }] },
+    transition(t.motion.open, 'transform'),
+  ]}
+/>
+
+// Durak değişince
+<Animated.View
+  style={[
+    { transform: [{ translateX: x }] },
+    transition(t.motion.open, 'transform'),
+  ]}
+/>
+
+<Animated.View style={animate([fade, t.motion.fade])} />
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 

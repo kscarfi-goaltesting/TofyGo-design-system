@@ -60,7 +60,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -160,10 +160,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Kontroller** | Durunca hep görünür. Oynarken üç saniye dokunulmazsa çekilir; dokununca ya da fare oynayınca döner. |
 | **Altyazı** | En az bir dil zorunludur ve açık gelir. Buton sırayla dilleri, en sonda kapalıyı seçer. |
 | **Altyazı dosyası** | WebVTT biçimindedir ve sayfayla aynı adresten gelir. Yer ve renk bilgisi kullanılmaz. |
-| **Video gelmezse** | Şeritte ne olduğu yazar. Oynat butonu yeniden dener. |
+| **Hata hâli** | Video gelmezse şeritte ne olduğu yazar. Oynat butonu yeniden dener. |
 | **`full`** | Kabını doldurur. Kabın yüksekliğini sen verirsin. |
 | **Tam ekran** | Web'de çerçevenin tamamı büyür, altyazı bizim kalır. iPhone'daki Safari buna izin vermez; orada buton görünmez. |
 | **Native** | Videoyu uygulama oynatır: `TofyProvider`’a `createVideo` verilir. Tam ekran butonu yalnızca uygulama `fullScreen` verirse görünür. |
+| **Dar kap** | Çerçeve oranını koruyarak küçülür. Butonların dokunma alanı küçülmez. |
+| **Uzun metin** | Altyazı kutusunda alt satıra iner, kesilmez. Uzun sözü altyazı dosyasında kısa parçalara bölün. |
+| **Boş hâl** | Oynatılana kadar `poster` görünür. Verilmezse gece renginde bir zemin ve pati izi durur. |
 
 ## Hareket
 
@@ -171,6 +174,55 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | --- | --- | --- |
 | **Kontroller gelip giderken** | Yalnızca belirir ya da silinir, yer değiştirmez. | `motion.fade` |
 | **Oynat ve durdur** | Yeni ikon küçükten gelip yerine oturur. | `motion.check` `motion.fade` |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="video-player.css" %}
+```css
+/* Kontroller gelip giderken */
+.video-player {
+  animation: tg-fade var(--tg-motion-fade) backwards;
+}
+
+.video-player[data-closing] {
+  animation: tg-fade-out var(--tg-motion-fade) forwards;
+}
+
+/* Oynat ve durdur */
+.video-player__mark {
+  animation:
+    tg-settle var(--tg-motion-check) backwards,
+    tg-fade var(--tg-motion-fade) backwards;
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { animate, fade, fadeOut, settleFrom, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Kontroller gelip giderken
+<Animated.View style={animate([fade, t.motion.fade])} />
+
+<Animated.View style={animate([fadeOut, t.motion.fade])} />
+
+// Oynat ve durdur
+<Animated.View style={animate([settleFrom(t.scale.mark), t.motion.check], [fade, t.motion.fade])} />
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -310,15 +362,15 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | --- | --- | --- |
 | `surface.radius` | 24 px | `radius.card` |
 | `video-player.bar.fill` | `#241640` | `surface.media` |
-| `video-player.bar.padding` | 16 px |  |
+| `video-player.bar.padding` | 16 px | `inner.lg` |
 | `video-player.bar.radius` | 20 px | `radius.control.lg` |
-| `video-player.gap` | 8 px |  |
+| `video-player.gap` | 8 px | `inner.sm` |
 | `video-player.max-width` | 640 px |  |
 | `video-player.media` | `#241640` | `surface.media` |
 | `video-player.min-height` | 192 px |  |
 | `video-player.ring` | 4 px |  |
 | `video-player.scrim` | açık `#241640a3`, koyu `#241640cc` | `scrim` |
-| `video-player.words.padding` | 16 px |  |
+| `video-player.words.padding` | 16 px | `inner.lg` |
 | `video-player.words.type` | Atkinson Hyperlegible Next 700, 18/1.5 | `type.body-strong` |
 
 </details>
@@ -327,4 +379,4 @@ Doğrudan okuduğu anlamsal değerler: `line-width.control` `motion.fade` `radiu
 
 ## Yakın bileşenler
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>AudioPlayer</strong></td><td>Hikâye gibi uzun bir sesi çalar ve yazılı hâlini gösterir.</td><td><a href="audio-player.md">audio-player.md</a></td><td></td></tr><tr><td><strong>LearningImage</strong></td><td>Sorunun ya da metnin büyük görseli ve altındaki tek cümle.</td><td><a href="learning-image.md">learning-image.md</a></td><td></td></tr><tr><td><strong>Image</strong></td><td>Yerini baştan ayıran, gelmezse yerine ne olduğunu yazan görsel.</td><td><a href="image.md">image.md</a></td><td></td></tr><tr><td><strong>TofyStage</strong></td><td>Tofy’nin sahnesi: on altı hareketinden birini doğru yerde ve bir kez oynatır.</td><td><a href="tofy-stage.md">tofy-stage.md</a></td><td></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>AudioPlayer</strong></td><td>Hikâye gibi uzun bir sesi çalar ve yazılı hâlini gösterir.</td><td><a href="audio-player.md">audio-player.md</a></td><td></td></tr><tr><td><strong>LearningImage</strong></td><td>Sorunun ya da metnin büyük görseli ve altındaki tek cümle.</td><td><a href="learning-image.md">learning-image.md</a></td><td></td></tr><tr><td><strong>Image</strong></td><td>Yerini baştan ayıran, gelmezse yerine ne olduğunu yazan görsel.</td><td><a href="image.md">image.md</a></td><td></td></tr><tr><td><strong>TofyStage</strong></td><td>Tofy’nin sahnesi: on altı hareketinden birini bir kez oynatır ya da onu dört pozdan birinde tutar.</td><td><a href="tofy-stage.md">tofy-stage.md</a></td><td></td></tr></tbody></table>

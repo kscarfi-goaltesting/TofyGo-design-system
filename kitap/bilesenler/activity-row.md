@@ -58,7 +58,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -151,21 +151,76 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
+## Boylar
+
+| Boy | Yükseklik | Köşe | Dikey boşluk | Yazı | İkonun yeri | Ara | Varsayılan |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **sm** | 40 px | 16 px | 8 px | 16 px kalın | 24 px | 12 px |  |
+| **md** | 48 px | 16 px | 12 px | 18 px kalın | 32 px | 12 px | Yetişkin |
+| **lg** | 56 px | 16 px | 12 px | 18 px kalın | 40 px | 16 px |  |
+
 ## Davranış
 
 | Durum | Ne olur |
 | --- | --- |
 | **Dokunma** | `onPress` verilirse satırın tamamı basılır ve sonda ok görünür. Verilmezse satır yalnızca okunur. |
 | **Zaman** | Yakın günlerde "Today" ve "Yesterday" yazılır. Daha eski günü `formatDay` ekranın diliyle yazar. |
-| **Uzun metin** | Kesilmez, alt satıra iner. Sonuç sığmazsa yazının altına geçer. |
+| **Uzun metin** | Kesilmez, alt satıra iner. Başlık ile sonuç tek satıra sığmazsa sonuç her boyda alta geçer. |
 | **Boy** | `sm` sık listelerdedir ve ikonunun zemini yoktur. Verilmezse kitle belirler. |
 | **İkonsuz** | Bir listede ya bütün satırların ikonu olur ya hiçbirinin. Karışırsa yazılar hizadan çıkar. |
+| **Dar kap** | Satır kabını doldurur. Sonuç sığmazsa yazının altına geçer, ikon ezilmez. |
+| **Boş hâl** | Sonuç verilmezse yeri kalmaz. Hiç iş yoksa listeye `EmptyState` konur. |
+| **Hata hâli** | Yarım kalan iş de kelimeyle yazılır: “Not finished”. Kırmızı ve ünlem yoktur. |
 
 ## Hareket
 
 | Ne zaman | Ne olur | Token'lar |
 | --- | --- | --- |
 | **Basınca** | Satırın arkasında bir ton belirir, bırakınca yavaşça silinir. Satır yerinden oynamaz. | `motion.press-in` `motion.trace` |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="activity-row.css" %}
+```css
+/* Basınca */
+.activity-row__tone {
+  opacity: 0;
+  transition: opacity var(--tg-motion-trace);
+}
+
+.activity-row:active .activity-row__tone {
+  opacity: 1;
+  transition: opacity var(--tg-motion-press-in);
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { transition, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Basınca
+<Animated.View
+  style={[
+    { opacity: pressed ? 1 : 0 },
+    transition(pressed ? t.motion.pressIn : t.motion.trace, 'opacity'),
+  ]}
+/>
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 

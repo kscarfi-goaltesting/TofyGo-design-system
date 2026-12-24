@@ -54,7 +54,7 @@ Kopyalayın, verileri kendi verinizle değiştirin.
 ```tsx
 import { useState } from 'react';
 import { CloseIcon } from '@tofygo/icons';
-import { AnswerGroup, Celebration, FeedbackBar, HintButton, IconButton, LessonProgress, QuestionHeader, SafeAreaScreen, ScreenTransition, Stack, useAnswerFlow, useAudio } from '@tofygo/react';
+import { AnswerGroup, Celebration, FeedbackBar, HintButton, IconButton, LessonProgress, QuestionHeader, SafeAreaScreen, ScreenTransition, Stack, useAnswerFlow, useAtLeast, useAudio } from '@tofygo/react';
 
 export interface TalkQuestion {
   id: string;
@@ -75,6 +75,8 @@ export interface QuestionProps {
 export function Question({ questions, onClose }: QuestionProps) {
   const [index, setIndex] = useState(0);
   const [firstTries, setFirstTries] = useState(0);
+  const [hintOpen, setHintOpen] = useState(false);
+  const wide = useAtLeast('lg');
   const question = questions[Math.min(index, questions.length - 1)]!;
   const talk = useAudio(question.audio);
   const flow = useAnswerFlow({
@@ -89,6 +91,8 @@ export function Question({ questions, onClose }: QuestionProps) {
   }
 
   const next = () => {
+    // Çubuktaki Tofy giderken ipucundaki gelmez: ipucu istenince yeniden açılır.
+    setHintOpen(false);
     if (flow.isFinished) return setIndex(index + 1);
     // "Henüz değil" ve ipucu soruya döner: önce ses yeniden çalar.
     flow.proceed();
@@ -96,7 +100,7 @@ export function Question({ questions, onClose }: QuestionProps) {
   };
 
   return (
-    <SafeAreaScreen scroll footer={<FeedbackBar kind={flow.feedback} playKey={flow.attempts} message={flow.feedback === 'hint' ? question.hint : undefined} onAction={next} />}>
+    <SafeAreaScreen paw="bottom-right" scroll footer={<FeedbackBar kind={flow.feedback} playKey={flow.attempts} message={flow.feedback === 'hint' ? question.hint : undefined} onAction={next} />}>
       <Stack direction="horizontal" gap="sm">
         <IconButton icon={CloseIcon} label="Close" onPress={onClose} />
         <Stack grow>
@@ -104,12 +108,13 @@ export function Question({ questions, onClose }: QuestionProps) {
         </Stack>
       </Stack>
       <ScreenTransition screenKey={question.id}>
-        <Stack gap="md">
+        <Stack gap="md" justify={wide ? 'center' : 'start'} grow>
           <QuestionHeader onListen={talk.toggle} playing={talk.playing} position={`Question ${index + 1} of ${questions.length}`}>
             {question.title}
           </QuestionHeader>
-          <AnswerGroup label={question.title} options={question.options} flow={flow} />
-          <HintButton hint={question.hint} disabled={flow.isFinished} />
+          <AnswerGroup label={question.title} options={question.options} flow={flow} size={wide ? 'xl' : 'lg'} />
+          {/* Cevap gelince ipucu kapanır: ekranda tek Tofy kalır. */}
+          <HintButton hint={question.hint} open={hintOpen && !flow.feedback} onOpenChange={setHintOpen} disabled={flow.isFinished} />
         </Stack>
       </ScreenTransition>
     </SafeAreaScreen>
@@ -126,7 +131,7 @@ export function Question({ questions, onClose }: QuestionProps) {
 ```tsx
 import { useState } from 'react';
 import { CloseIcon } from '@tofygo/icons';
-import { AnswerGroup, Celebration, FeedbackBar, HintButton, IconButton, LessonProgress, QuestionHeader, SafeAreaScreen, ScreenTransition, Stack, useAnswerFlow, useAudio } from '@tofygo/react-native';
+import { AnswerGroup, Celebration, FeedbackBar, HintButton, IconButton, LessonProgress, QuestionHeader, SafeAreaScreen, ScreenTransition, Stack, useAnswerFlow, useAtLeast, useAudio } from '@tofygo/react-native';
 
 export interface TalkQuestion {
   id: string;
@@ -147,6 +152,8 @@ export interface QuestionProps {
 export function Question({ questions, onClose }: QuestionProps) {
   const [index, setIndex] = useState(0);
   const [firstTries, setFirstTries] = useState(0);
+  const [hintOpen, setHintOpen] = useState(false);
+  const wide = useAtLeast('lg');
   const question = questions[Math.min(index, questions.length - 1)]!;
   const talk = useAudio(question.audio);
   const flow = useAnswerFlow({
@@ -161,6 +168,8 @@ export function Question({ questions, onClose }: QuestionProps) {
   }
 
   const next = () => {
+    // Çubuktaki Tofy giderken ipucundaki gelmez: ipucu istenince yeniden açılır.
+    setHintOpen(false);
     if (flow.isFinished) return setIndex(index + 1);
     // "Henüz değil" ve ipucu soruya döner: önce ses yeniden çalar.
     flow.proceed();
@@ -168,7 +177,7 @@ export function Question({ questions, onClose }: QuestionProps) {
   };
 
   return (
-    <SafeAreaScreen scroll footer={<FeedbackBar kind={flow.feedback} playKey={flow.attempts} message={flow.feedback === 'hint' ? question.hint : undefined} onAction={next} />}>
+    <SafeAreaScreen paw="bottom-right" scroll footer={<FeedbackBar kind={flow.feedback} playKey={flow.attempts} message={flow.feedback === 'hint' ? question.hint : undefined} onAction={next} />}>
       <Stack direction="horizontal" gap="sm">
         <IconButton icon={CloseIcon} label="Close" onPress={onClose} />
         <Stack grow>
@@ -176,12 +185,13 @@ export function Question({ questions, onClose }: QuestionProps) {
         </Stack>
       </Stack>
       <ScreenTransition screenKey={question.id}>
-        <Stack gap="md">
+        <Stack gap="md" justify={wide ? 'center' : 'start'} grow>
           <QuestionHeader onListen={talk.toggle} playing={talk.playing} position={`Question ${index + 1} of ${questions.length}`}>
             {question.title}
           </QuestionHeader>
-          <AnswerGroup label={question.title} options={question.options} flow={flow} />
-          <HintButton hint={question.hint} disabled={flow.isFinished} />
+          <AnswerGroup label={question.title} options={question.options} flow={flow} size={wide ? 'xl' : 'lg'} />
+          {/* Cevap gelince ipucu kapanır: ekranda tek Tofy kalır. */}
+          <HintButton hint={question.hint} open={hintOpen && !flow.feedback} onOpenChange={setHintOpen} disabled={flow.isFinished} />
         </Stack>
       </ScreenTransition>
     </SafeAreaScreen>

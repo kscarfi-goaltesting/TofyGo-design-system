@@ -58,7 +58,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -159,13 +159,90 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Eşleşmezse** | İkili kısa süre durur, sonra sessizce kapanır. Yeni dokunuş beklemez. |
 | **Dar kap** | İki sütun kalır, yazı alt satıra iner. Satırlar birlikte uzar. |
 | **Sıra** | Bileşen karıştırmaz. Uygulama sağ sütunu bir kez karıştırıp verir. |
+| **Uzun metin** | Yazı kutusunda alt satıra iner. Yan yana duran iki parça birlikte uzar. |
+| **Boş hâl** | Yoktur: iki sütunda da en az iki parça verilir. |
+| **Hata hâli** | Eşleşmeyen ikili kısa süre durur ve sessizce kapanır. Ekran okuyucu “Not a pair yet.” der. |
 
 ## Hareket
 
 | Ne zaman | Ne olur | Token'lar |
 | --- | --- | --- |
-| **Seçince** | Zemin ve kenar renk alır, köşeye işaret basılır. | `motion.state` `motion.check` |
+| **Seçince** | Zemin ve kenar renk alır, sağ üst köşeye işaret basılır. | `motion.state` `motion.check` |
 | **Çift bulununca** | Önce ilk dokunulan basar, hemen ardından eşi. Çizim kalkar, kelimesi altında belirir. | `motion.place` `delay.pair` `motion.lift` |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="match-pair.css" %}
+```css
+/* Seçince */
+.match-pair__fill {
+  opacity: 0;
+  transition: opacity var(--tg-motion-state);
+}
+
+.match-pair[data-selected] .match-pair__fill {
+  opacity: 1;
+}
+
+.match-pair__mark {
+  animation: tg-settle var(--tg-motion-check) backwards;
+}
+
+/* Çift bulununca */
+.match-pair__picture {
+  transition: transform var(--tg-motion-press-in);
+}
+
+.match-pair[data-lifted] .match-pair__picture {
+  transform: scale(var(--tg-scale-lifted));
+  transition: transform var(--tg-motion-lift);
+}
+
+.match-pair__mark {
+  animation: tg-settle var(--tg-motion-place) backwards;
+  animation-delay: var(--tg-delay-pair);
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { animate, settleFrom, transition, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Seçince
+<Animated.View
+  style={[
+    { opacity: selected ? 1 : 0 },
+    transition(t.motion.state, 'opacity'),
+  ]}
+/>
+
+<Animated.View style={animate([settleFrom(t.scale.mark), t.motion.check])} />
+
+// Çift bulununca
+<Animated.View
+  style={[
+    { transform: [{ scale: lifted ? t.scale.lifted : 1 }] },
+    transition(lifted ? t.motion.lift : t.motion.pressIn, 'transform'),
+  ]}
+/>
+
+<Animated.View style={animate([settleFrom(t.scale.mark), t.motion.place, { delay: t.delay.pair }])} />
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -188,6 +265,8 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 >
 > key, button
 >
+> key Picked, button
+>
 > Picked: key. Now pick its pair.
 >
 > key: pair found.
@@ -201,6 +280,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 - Sürükleme yoktur, her şey dokunarak yapılır.
 - Seçili, doğru ve henüz eşleşmeyen parça işaretle de ayrılır.
+- Klavyeyle gelince cümlenin yerinde kısa bir ipucu belirir. Ekran okuyucu onu sütunun açıklaması olarak okur.
 - Çizimin adı okuyucuya söylenir; görmeyen çocuk da oynar.
 
 ## Kod
@@ -316,7 +396,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `match-pair.height` | 96 px |  |
 | `match-pair.max-width` | 480 px | `size.content.narrow` |
 | `match-pair.message` | Atkinson Hyperlegible Next 700, 18/1.5 | `type.body-strong` |
-| `match-pair.padding` | 8 px |  |
+| `match-pair.padding` | 8 px | `inner.sm` |
 | `match-pair.radius` | 20 px | `radius.control.lg` |
 | `match-pair.section-gap` | 24 px | `space.md` |
 | `match-pair.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |

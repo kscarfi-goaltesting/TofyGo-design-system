@@ -59,7 +59,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -148,26 +148,104 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 2. **İkon ya da çizim.** Oyunun ikonu ya da bir kelime çizimi.
 3. **Ad.** Baloo ile yazılan oyun adı.
 4. **Açıklama.** En çok sekiz kelime.
-5. **İşaret.** Bugün oynandıysa "Done" yazar.
+5. **İşaret.** Bugün oynandıysa sağ üst köşede "Done" yazar.
 
 {% endcolumn %}
 {% endcolumns %}
+
+## Boylar
+
+| Boy | Yükseklik | En geniş | Köşe | İç boşluk | Yazı | Çizim | Varsayılan |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **md** | 192 px | 320 px | 24 px | 20 px | 22 px kalın Baloo | 80 px | Çocuk |
+| **lg** | 200 px | 680 px | 24 px | 24 px | 28 px kalın Baloo | 96 px |  |
 
 ## Davranış
 
 | Durum | Ne olur |
 | --- | --- |
 | **Boylar** | `md` ikon üstte, yazı altta durur; ızgara içindir. `lg` satırı kaplar, yazı solda, çizim sağdadır. |
+| **Pati izi** | Yazının durmadığı köşededir: `md` boyda sağ üstte, `lg` boyda çizimin altında. Yer kalmayınca çizilmez. |
 | **Dokunulmayan kart** | `onPress` ve `href` verilmezse kart sakin zeminde durur, basılmaz ama okunur. |
-| **Biten oyun** | İşaret alır ve yeniden oynanabilir. |
+| **Biten oyun** | İşaret alır ve yeniden oynanabilir. Kart darsa ya da yazı büyükse işaretin yalnızca ikonu kalır. |
 | **Uzun ad** | Ad alt satıra iner, kart uzar. |
 | **Bağlantı** | Web’de `href` verilince kart bağlantı olur. Çocuk ekranında uygulama dışına çıkan adres açılmaz. |
+| **Dar kap** | Kabını doldurur, yazısı alt satıra iner. Yer kalmayınca pati izi çizilmez. |
+| **Boş hâl** | Açıklama ve çizim istenirse gelir. Verilmezse yalnızca oyunun adı durur. |
+| **Hata hâli** | Yoktur: açılamayan oyunun nedenini oyunun kendi ekranı söyler. |
 
 ## Hareket
 
 | Ne zaman | Ne olur | Token'lar |
 | --- | --- | --- |
 | **Basınca** | Kart 2 px iner ve bir ton değişir. Üstündeki çizim bir an geride kalıp yerine oturur. | `motion.press-in` `motion.press-out` `motion.place` |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="game-card.css" %}
+```css
+/* Basınca */
+.game-card {
+  transition: transform var(--tg-motion-press-out);
+}
+
+.game-card:active {
+  transform: translateY(var(--tg-offset-press));
+  transition: transform var(--tg-motion-press-in);
+}
+
+.game-card:active .game-card__tone {
+  opacity: 1;
+  transition: opacity var(--tg-motion-press-in);
+}
+
+.game-card__item {
+  transform: translateY(var(--y));
+  transition: transform var(--tg-motion-place);
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { transition, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Basınca
+<Animated.View
+  style={[
+    { transform: [{ translateY: pressed ? t.offset.press : 0 }] },
+    transition(pressed ? t.motion.pressIn : t.motion.pressOut, 'transform'),
+  ]}
+/>
+
+<Animated.View
+  style={[
+    { opacity: pressed ? 1 : 0 },
+    transition(pressed ? t.motion.pressIn : t.motion.trace, 'opacity'),
+  ]}
+/>
+
+<Animated.View
+  style={[
+    { transform: [{ translateY: y }] },
+    transition(t.motion.place, 'transform'),
+  ]}
+/>
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -325,37 +403,40 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>GameCard okur: 23 bileşen token'ı</summary>
+<summary>GameCard okur: 26 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `game-card.art.lg` | 96 px |  |
 | `game-card.art.md` | 80 px |  |
-| `game-card.description.lg` | Atkinson Hyperlegible Next 400, 18/1.5 | `type.body` |
+| `game-card.art.lg` | 96 px |  |
 | `game-card.description.md` | Atkinson Hyperlegible Next 400, 15/1.4 | `type.helper` |
+| `game-card.description.lg` | Atkinson Hyperlegible Next 400, 18/1.5 | `type.body` |
 | `game-card.fill.1` | açık `#ffecb3`, koyu `#4f390f` | `game.1` |
 | `game-card.fill.2` | açık `#c8f0d0`, koyu `#194829` | `game.2` |
 | `game-card.fill.3` | açık `#ffd4cc`, koyu `#5f2840` | `game.3` |
 | `game-card.fill.4` | açık `#e3ddfc`, koyu `#5b4386` | `game.4` |
 | `game-card.fill.waiting` | açık `#ffffff`, koyu `#2f1d52` | `surface.default` |
 | `game-card.gap` | 16 px | `space.sm` |
-| `game-card.height.lg` | 200 px |  |
 | `game-card.height.md` | 192 px |  |
-| `game-card.max-width.lg` | 680 px | `size.content.default` |
+| `game-card.height.lg` | 200 px |  |
 | `game-card.max-width.md` | 320 px |  |
+| `game-card.max-width.lg` | 680 px | `size.content.default` |
+| `game-card.padding.md` | 20 px | `inner.xl` |
 | `game-card.padding.lg` | 24 px | `space.md` |
-| `game-card.padding.md` | 20 px |  |
-| `game-card.paw` | açık `#f7f5ff`, koyu `#241640` | `surface.canvas` |
-| `game-card.pressed` | açık `#f7f5ff`, koyu `#241640` | `surface.canvas` |
+| `game-card.paw.1` | açık `#ffe292`, koyu `#594112` | `tone.sun.paw` |
+| `game-card.paw.2` | açık `#b0e4bb`, koyu `#1d502e` | `tone.mint.paw` |
+| `game-card.paw.3` | açık `#ffc2b7`, koyu `#6b2f49` | `tone.coral.paw` |
+| `game-card.paw.4` | açık `#d7cbf7`, koyu `#6b529b` | `fill.secondary.pressed` |
+| `game-card.paw.waiting` | açık `#efe8fb`, koyu `#3a2462` | `fill.primary.subtlest` |
 | `game-card.radius` | 24 px | `radius.card` |
-| `game-card.text-gap` | 4 px |  |
-| `game-card.title.lg` | Baloo 2 700, 28/1.1 | `type.title.narrow` |
+| `game-card.text-gap` | 4 px | `inner.xs` |
 | `game-card.title.md` | Baloo 2 700, 22/1.2 | `type.card.narrow` |
+| `game-card.title.lg` | Baloo 2 700, 28/1.1 | `type.title.narrow` |
 | `word-face.lift` | 8 px |  |
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `line-width.control` `motion.place` `opacity.hover` `opacity.rest` `opacity.waiting` `text.default`
+Doğrudan okuduğu anlamsal değerler: `line-width.control` `motion.place` `opacity.waiting` `size.icon.lg` `text.default`
 
 ## Yakın bileşenler
 

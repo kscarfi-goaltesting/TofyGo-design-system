@@ -60,7 +60,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -151,21 +151,67 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
+## Boylar
+
+| Boy | Yükseklik | Köşe | Yan boşluk | Yazı | Varsayılan |
+| --- | --- | --- | --- | --- | --- |
+| **lg** | 56 px | 16 px | 16 px | 20 px kalın, yetişkinde 18 px kalın | Çocuk |
+| **xl** | 64 px | 16 px | 16 px | 20 px kalın, yetişkinde 18 px kalın |  |
+
 ## Davranış
 
 | Durum | Ne olur |
 | --- | --- |
 | **Sıra** | Birinci yanlışta "yeniden dinle", ikincide ipucu, üçüncüde cevap sakince gösterilir. Sınırlar `hintAfter` ve `revealAfter` ile değişir. |
-| **Çizimli şıklar** | `layout="grid"` ile yan yana durur, dar kapta ikişer iner. |
+| **Çizimli şıklar** | `layout="grid"` ile yan yana durur, dar kapta ikişer iner. Yazı büyütülünce tek sütuna iner, kelime bölünmez. |
+| **Dil** | `lang` sorunun ve şıkların dilidir, varsayılanı `en`. Klavye ipucu arayüzün dilinde kalır. |
 | **Sonuç sunucudaysa** | `answer` verilmez. Şık "Checking…" der, sonuç gelince `flow.resolve` çağrılır. |
 | **Birlikte çalışma** | `useAnswerFlow` sonucunu hem buna hem FeedbackBar’a ver. İkisi aynı anda, doğru sırayla oynar. |
 | **Acele yok** | Süre, can ve sayaç yoktur. Çocuk istediği kadar bekler. |
+| **Dar kap** | Şıklar alt alta durur ve kabı doldurur. Çizimli şıklar ikişer iner. |
+| **Uzun metin** | Uzun şık kendi kutusunu uzatır, öbürleri yerinde kalır. |
+| **Boş hâl** | Yoktur: en az iki şık verilir. Soru gelene kadar ekranda `Skeleton` durur. |
+| **Hata hâli** | Yanlış şık “Not yet” der, sonra kapanır. Öbürleri açık kalır, puan ve can eksilmez. |
 
 ## Hareket
 
 | Ne zaman | Ne olur | Token'lar |
 | --- | --- | --- |
 | **Cevaptan sonra** | Şıklar yerinde kalır. Önce renk, sonra işaret, sonra alttaki çubuk gelir. | `delay.answer` `motion.check` |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="answer-group.css" %}
+```css
+/* Cevaptan sonra */
+.answer-group__mark {
+  animation: tg-settle var(--tg-motion-check) backwards;
+  animation-delay: var(--tg-delay-answer);
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { animate, settleFrom, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Cevaptan sonra
+<Animated.View style={animate([settleFrom(t.scale.mark), t.motion.check, { delay: t.delay.answer }])} />
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -192,6 +238,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | <kbd>Boşluk</kbd> <kbd>Enter</kbd> | Cevap verir. |
 
 - Ok tuşu cevap vermez. Tarayıcının kendi davranışı seçerdi, bu yüzden değiştirildi.
+- Klavyeyle gelince grubun altında kısa bir ipucu belirir. Ekran okuyucu aynı cümleyi grubun açıklaması olarak okur.
 - Sonuç FeedbackBar tarafından bir kez duyurulur.
 
 ## Kod
@@ -266,6 +313,7 @@ export default function Example() {
 | --- | --- | --- | --- |
 | `label` (zorunlu) | `string` |  | Sorunun cümlesi. Ekran okuyucu şıklardan önce okur. |
 | `options` (zorunlu) | `readonly Pick<AnswerOptionProps, 'value' \| 'label' \| 'word' \| 'source' \| 'lang'>[]` |  | İki ile dört şık. |
+| `lang` | `'en' \| 'tr'` | `'en'` | Sorunun dili. Ekran okuyucu doğru sesle okur. Şıkkın dili ayrıca verilebilir. |
 | `flow` | `AnswerFlow` |  | `useAnswerFlow()` sonucu. FeedbackBar da kullanılıyorsa ikisine aynısı verilir. |
 | `onChoose` | `(value: string) => void` |  | Şıkka basılınca değeriyle çalışır. |
 | `onResult` | `(attempts: number, correct: boolean) => void` |  | Soru bitince bir kez. |
@@ -325,7 +373,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `motion.fade` `space.xs`
+Doğrudan okuduğu anlamsal değerler: `motion.fade` `space.xs` `space.sm`
 
 ## Yakın bileşenler
 

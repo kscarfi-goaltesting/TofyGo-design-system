@@ -71,7 +71,7 @@ export default function StampPress() {
 
 .stamp__art {
   inline-size: 8rem; /* token-dışı: örneğin ölçüsü */
-  rotate: var(--tg-tilt-stamp);
+  rotate: calc(var(--tg-tilt-stamp) * 1deg);
 
   /* Yukarıda bekler, hızlı basar. Bekleme token'ın içindedir. */
   animation:

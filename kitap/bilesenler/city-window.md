@@ -58,7 +58,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -145,19 +145,29 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 1. **Şehrin parmağı.** İçine girilecek şehir. Günün hangi saatiyse o parmakta durur.
 2. **Öbür parmaklar.** Soldan sağa sabah, öğle, öğleden sonra ve akşam.
-3. **Yastık.** Düz mor. Üstünde şehrin adı yazar.
+3. **Yastık.** Düz mor. Üstünde şehrin adı yazar. Sığmayan ad patinin altına iner.
 
 {% endcolumn %}
 {% endcolumns %}
+
+## Boylar
+
+| Boy | Genişlik | Köşe | Varsayılan |
+| --- | --- | --- | --- |
+| **lg** | 480 px | 24 px | Çocuk |
+| **xl** | 720 px | 24 px |  |
 
 ## Davranış
 
 | Durum | Ne olur |
 | --- | --- |
-| **Dar yer** | 480 px altında şehirler seçilmez. Düz pati kalır, dokununca Tofy geçer ve şehir açılır. |
+| **Dar kap** | 480 px altında şehirler seçilmez. Parmaklar düz renktir ama yine bir günü anlatır: sabah, öğle, öğleden sonra, akşam. Dokununca Tofy geçer ve şehir açılır. |
+| **Büyük yazı** | Ad yastığa sığmazsa patinin altına iner. Kelime ortasından bölünmez. |
 | **Şehrin yeri** | Verilen şehir kendi saatinin parmağında durur. Öbür parmaklarda ilk dört şehir görünür. |
 | **Aynı şehir** | Giriş hareketi bir kez oynar. İkinci dokunuşta şehir hemen açılır. |
-| **Çizim gelene kadar** | Parmakların içi açık liladır, yeri baştan ayrılır. |
+| **Boş hâl** | Çizim gelene kadar parmakların içi açık liladır, yeri baştan ayrılır. |
+| **Uzun metin** | Yoktur: şehrin adı pencerede yazmaz, `label` ekran okuyucu içindir. |
+| **Hata hâli** | Çizim gelmezse parmaklar açık lila kalır. Dokununca şehir yine açılır. |
 
 ## Hareket
 
@@ -166,6 +176,62 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Fare gelince** | Şehrin parmağı 8 px kalkar. | `motion.lift` |
 | **Dokununca** | Parmak ortaya gelir ve pencereyi kaplar. 3000 ms sürer. | `ease.flow` |
 | **Yeniden dokununca** | Beklemeden şehre girilir. |  |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="city-window.css" %}
+```css
+/* Fare gelince */
+.city-window__picture {
+  transition: transform var(--tg-motion-press-in);
+}
+
+.city-window[data-lifted] .city-window__picture {
+  transform: scale(var(--tg-scale-lifted));
+  transition: transform var(--tg-motion-lift);
+}
+
+/* Dokununca */
+.city-window__window {
+  transition: transform 3000ms var(--tg-ease-flow);
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { transition, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Fare gelince
+<Animated.View
+  style={[
+    { transform: [{ scale: lifted ? t.scale.lifted : 1 }] },
+    transition(lifted ? t.motion.lift : t.motion.pressIn, 'transform'),
+  ]}
+/>
+
+// Dokununca
+<Animated.View
+  style={[
+    { transform: [{ scale }] },
+    transition({ duration: 3000, delay: 0, easing: t.ease.flow }, 'transform'),
+  ]}
+/>
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -273,23 +339,28 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>CityWindow okur: 8 bileşen token'ı</summary>
+<summary>CityWindow okur: 13 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
+| `city-window.day.afternoon` | açık `#ffc2b7`, koyu `#6b2f49` | `tone.coral.paw` |
+| `city-window.day.evening` | `#4a3175` | `tone.night.paw` |
+| `city-window.day.morning` | `#ffd966` | `tone.street-light.surface` |
+| `city-window.day.noon` | `#b596e9` | `ink.dusk.fill` |
 | `city-window.frame` | `#3a2462` | `ink.night-train.fill` |
 | `city-window.lift` | 8 px |  |
 | `city-window.paw` | `#8350da` | `ink.passport.fill` |
 | `city-window.radius` | 24 px | `radius.card` |
 | `city-window.text` | `#ffffff` | `ink.passport.text` |
+| `city-window.text-gap` | 8 px | `space.xs` |
 | `city-window.wait` | açık `#e3ddfc`, koyu `#4a3175` | `fill.primary.subtle` |
 | `city-window.width.lg` | 480 px |  |
 | `city-window.width.xl` | 720 px |  |
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `line-width.control` `motion.enter` `motion.fade` `motion.lift` `type.title.narrow` `type.title.wide`
+Doğrudan okuduğu anlamsal değerler: `line-width.control` `motion.enter` `motion.fade` `motion.lift` `text.default` `type.title.narrow` `type.title.wide`
 
 ## Yakın bileşenler
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>JourneyMap</strong></td><td>Şehirler arası yol: gezilen şehirler, çocuğun bulunduğu yer ve sıradaki durak.</td><td><a href="journey-map.md">journey-map.md</a></td><td></td></tr><tr><td><strong>Stamp</strong></td><td>Biten bir şehrin damgası ve henüz basılmamış damganın yeri.</td><td><a href="stamp.md">stamp.md</a></td><td></td></tr><tr><td><strong>PawProgress</strong></td><td>Bir şehrin dört becerisini patinin dört parmağıyla gösterir.</td><td><a href="paw-progress.md">paw-progress.md</a></td><td></td></tr><tr><td><strong>TofyStage</strong></td><td>Tofy’nin sahnesi: on altı hareketinden birini doğru yerde ve bir kez oynatır.</td><td><a href="tofy-stage.md">tofy-stage.md</a></td><td></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>JourneyMap</strong></td><td>Şehirler arası yol: gezilen şehirler, çocuğun bulunduğu yer ve sıradaki durak.</td><td><a href="journey-map.md">journey-map.md</a></td><td></td></tr><tr><td><strong>Stamp</strong></td><td>Biten bir şehrin damgası ve henüz basılmamış damganın yeri.</td><td><a href="stamp.md">stamp.md</a></td><td></td></tr><tr><td><strong>PawProgress</strong></td><td>Bir şehrin dört becerisini patinin dört parmağıyla gösterir.</td><td><a href="paw-progress.md">paw-progress.md</a></td><td></td></tr><tr><td><strong>TofyStage</strong></td><td>Tofy’nin sahnesi: on altı hareketinden birini bir kez oynatır ya da onu dört pozdan birinde tutar.</td><td><a href="tofy-stage.md">tofy-stage.md</a></td><td></td></tr></tbody></table>

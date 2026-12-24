@@ -68,7 +68,7 @@ export default function Root() {
 
 If the app shows messages with `useToast`, put `<ToastProvider>` right inside `TofyProvider`.
 
-The app also installs these native modules: `lottie-react-native` ^7.5.0, `react` ^19.0.0, `react-native` >=0.88.0, `react-native-gesture-handler` ^3.3.0, `react-native-keyboard-controller` ^1.22.0, `react-native-reanimated` ^4.7.0, `react-native-safe-area-context` ^5.11.0, `react-native-svg` ^15.16.0, `react-native-worklets` >=0.13.0.
+The app also installs these native modules: `lottie-react-native` ^7.5.0, `react` ^19.0.0, `react-native` 0.88.x, `react-native-gesture-handler` ^3.3.0, `react-native-keyboard-controller` ^1.22.0, `react-native-reanimated` ~4.7.0, `react-native-safe-area-context` ^5.11.0, `react-native-svg` ^15.16.0, `react-native-worklets` 0.13.x.
 
 Metro must know the `.lottie` files of Tofy: `module.exports = withTofyMotion(getDefaultConfig(__dirname))` in `metro.config.js`, with `withTofyMotion` from `@tofygo/motion/metro`.
 
@@ -99,26 +99,43 @@ Wrap adult screens in `<TofyProvider audience="adult">`. The nearest provider wi
 A complete question screen. `useAnswerFlow` keeps the order of listen again, hint, answer:
 
 ```tsx
-import { AnswerGroup, FeedbackBar, LessonProgress, Stack, Text, useAnswerFlow } from '@tofygo/react';
+import { useState } from 'react';
+import { AnswerGroup, FeedbackBar, LessonProgress, SafeAreaScreen, Text, useAnswerFlow } from '@tofygo/react';
+
+const options = [
+  { value: 'cat', label: 'A cat' },
+  { value: 'dog', label: 'A dog' },
+  { value: 'bird', label: 'A bird' },
+];
+const questions = [
+  { id: 'q1', title: 'Which one is a dog?', answer: 'dog', hint: 'It says woof.' },
+  { id: 'q2', title: 'Which one can fly?', answer: 'bird', hint: 'It has two wings.' },
+];
 
 export default function QuestionScreen() {
-  const flow = useAnswerFlow({ answer: 'dog', hasHint: true });
+  const [index, setIndex] = useState(0);
+  const question = questions[index]!;
+  const flow = useAnswerFlow({ questionId: question.id, answer: question.answer });
+
+  // Doğru cevaptan sonra sıradaki soru gelir. "Henüz değil"de çocuk yeniden dener.
+  const next = () => (flow.isFinished ? setIndex((index + 1) % questions.length) : flow.proceed());
 
   return (
-    <Stack gap="lg">
-      <LessonProgress value={6} total={10} />
-      <Text size="question">Which one is a dog?</Text>
-      <AnswerGroup
-        label="Which one is a dog?"
-        flow={flow}
-        options={[
-          { value: 'cat', label: 'A cat' },
-          { value: 'dog', label: 'A dog' },
-          { value: 'bird', label: 'A bird' },
-        ]}
-      />
-      <FeedbackBar kind={flow.feedback} playKey={flow.attempts} onAction={flow.proceed} />
-    </Stack>
+    <SafeAreaScreen
+      scroll
+      footer={
+        <FeedbackBar
+          kind={flow.feedback}
+          playKey={flow.attempts}
+          message={flow.feedback === 'hint' ? question.hint : undefined}
+          onAction={next}
+        />
+      }
+    >
+      <LessonProgress value={index + (flow.isFinished ? 1 : 0)} total={questions.length} />
+      <Text size="question">{question.title}</Text>
+      <AnswerGroup label={question.title} options={options} flow={flow} />
+    </SafeAreaScreen>
   );
 }
 ```
@@ -3724,7 +3741,7 @@ Also takes: testID, ref, style.
 - Vazgeçmek: Dördüncü parmak dolmadan bırakılırsa ya da geri itilirse hiçbir şey olmaz.
 - Buton: Listenin üstündeki buton aynı işi yapar. Butonla başlayan yenileme listeyi yerinden oynatmaz.
 - Bitince: Liste yerine döner ve butonun yanında "Up to date" yazar. Yeni yenilemeye kadar orada kalır.
-- `refreshing`: `onRefresh` içinde hemen `true` yapılır. Yapılmazsa liste beklemeden yerine döner.
+- `refreshing`: `onRefresh` içinde `true` yapılır. Liste bunu yarım saniye bekler, gelmezse yerine döner ve yeniden çekilebilir.
 - Dar kap: Liste kabını doldurur. Buton ve yanındaki söz dar yerde alt alta iner.
 - Uzun metin: Yoktur: yalnızca kendi kısa sözleri görünür. Uzun liste her zamanki gibi kayar.
 - Boş hâl: Boş liste de çekilir ve yenilenir. İçine `EmptyState` konur.
@@ -3821,7 +3838,7 @@ Related: Textarea, PasswordField, SearchField, Fieldset
 | optional | `boolean` |  | Boş bırakılabiliyorsa etiketin yanına "optional" yazar. Zorunlu alan yıldızla işaretlenmez. |
 | disabled | `boolean` |  | Şu an kullanılamıyor. Yazısı okunur kalır. |
 | readOnly | `boolean` |  | Değer okunur ve kopyalanır, değiştirilmez. |
-| name | `string` |  | Form gönderilince değerin adı. React only. |
+| name | `string` |  | Form gönderilince değerin adı. Form sıfırlanınca alan ilk değerine döner. React only. |
 | form | `string` |  | Bağlı olduğu formun kimliği, form dışındaysa. React only. |
 | required | `boolean` |  | Tarayıcının zorunlu alan denetimi. React only. |
 
@@ -3837,9 +3854,10 @@ Also takes: testID, className, id, ref.
 
 - Dar kap: Kabının genişliğini doldurur. Uzun etiket ikinci satıra iner.
 - Uzun yazı: Kutu uzamaz, yazı içinde kayar. Uzun metin için Textarea vardır.
-- Sınır: `maxLength` verilince kalan harf sayısı altta yazar.
+- Sınır: `maxLength` verilince kalan harf sayısı altta yazar. Alan dolunca ekran okuyucu bunu bir kez söyler.
 - Hata hâli: `status="not-yet"` ile kenar, ikon ve `message` birlikte gelir. Kutu kıpırdamaz, yazı silinmez.
 - Kapalı ve salt okunur: Salt okunur yazı seçilip kopyalanır. Kapalı alan seçilmez.
+- Form sıfırlanınca: Web’de alan ilk yazısına döner. Bunu `name` alan bütün alanlar yapar. Dışarıdan yönetilen alan ilk değerini `onChange` ile ister.
 - Uyarı zamanı: `onBlur` alandan çıkınca çalışır. Uyarıyı orada göster; yazarken çıkan uyarı kişiyi böler.
 - Boş hâl: `placeholder` yalnızca örnek gösterir, etiketin yerini tutmaz. Yazınca kaybolur.
 
@@ -3962,7 +3980,7 @@ Related: TextField, SpellRow, AnswerGroup
 | optional | `boolean` |  | Boş bırakılabiliyorsa etiketin yanına "optional" yazar. Zorunlu alan yıldızla işaretlenmez. |
 | disabled | `boolean` |  | Şu an kullanılamıyor. Yazısı okunur kalır. |
 | readOnly | `boolean` |  | Değer okunur ve kopyalanır, değiştirilmez. |
-| name | `string` |  | Form gönderilince değerin adı. React only. |
+| name | `string` |  | Form gönderilince değerin adı. Form sıfırlanınca alan ilk değerine döner. React only. |
 | form | `string` |  | Bağlı olduğu formun kimliği, form dışındaysa. React only. |
 | required | `boolean` |  | Tarayıcının zorunlu alan denetimi. React only. |
 
@@ -4122,7 +4140,7 @@ Related: TextField, Combobox, ListItem, EmptyState
 | emptyMessage | `string` |  | Sonuç yokken bir sonraki adım: "No match. Try the first name." |
 | size | `'xs' \| 'sm' \| 'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
 | disabled | `boolean` |  | Şimdilik kullanılamaz. Nedeni yakınında yazılır. |
-| name | `string` |  | Form gönderilince değerin adı. React only. |
+| name | `string` |  | Form gönderilince değerin adı. Form sıfırlanınca alan ilk değerine döner. React only. |
 | form | `string` |  | Bağlı olduğu formun kimliği, form dışındaysa. React only. |
 | required | `boolean` |  | Tarayıcının zorunlu alan denetimi. React only. |
 
@@ -4260,7 +4278,7 @@ Related: Slider, NumberPad, TextField, SegmentedControl
 | optional | `boolean` |  | Boş bırakılabiliyorsa etiketin yanına "optional" yazar. Zorunlu alan yıldızla işaretlenmez. |
 | disabled | `boolean` |  | Şu an kullanılamıyor. Yazısı okunur kalır. |
 | readOnly | `boolean` |  | Değer okunur ve kopyalanır, değiştirilmez. |
-| name | `string` |  | Form gönderilince değerin adı. React only. |
+| name | `string` |  | Form gönderilince değerin adı. Form sıfırlanınca alan ilk değerine döner. React only. |
 | form | `string` |  | Bağlı olduğu formun kimliği, form dışındaysa. React only. |
 | required | `boolean` |  | Tarayıcının zorunlu alan denetimi. React only. |
 
@@ -4278,6 +4296,7 @@ Also takes: testID, className, id, ref.
 - Hata hâli: Sınırın dışındaki sayı en yakın sınıra çekilir ve altına “Between 5 and 60” yazar. Başka bir nedeni `message` söyler.
 - Boş hâl: Alan silinince `onChange(null)` gelir. Boş ile sıfır ayrı şeylerdir.
 - Dil: Türkçede ondalık virgülle, İngilizcede noktayla yazılır. Öbürü de okunur.
+- Form: Form sayıyı her dilde aynı yazar: 2.5. Kişi alanda kendi dilinin yazımını görür.
 - Genişlik: En çok 240 px. İki buton birbirine yakın kalır.
 - Dar kap: Alan daralır, iki buton boyunu korur. Etiket alt satıra iner.
 - Uzun metin: Sayı kısadır. `unit` yazısını kısa tutun: “min”, “kg”.
@@ -4362,7 +4381,7 @@ Related: CheckboxGroup, Switch, RadioGroup, Fieldset
 | size | `'sm' \| 'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
 | disabled | `boolean` |  | Şimdilik kullanılamaz. Nedeni yakınında yazılır. |
 | value | `string` |  | Form gönderilince giden değer. Verilmezse tarayıcı "on" gönderir. React only. |
-| name | `string` |  | Form gönderilince değerin adı. React only. |
+| name | `string` |  | Form gönderilince değerin adı. Form sıfırlanınca alan ilk değerine döner. React only. |
 | form | `string` |  | Bağlı olduğu formun kimliği, form dışındaysa. React only. |
 | required | `boolean` |  | Tarayıcının zorunlu alan denetimi. React only. |
 
@@ -4495,7 +4514,7 @@ Related: Checkbox, RadioGroup, Chip, Fieldset
 | label (required) | `string` |  | Alanın adı. Hep görünür; kaybolan yer tutucu etiketin yerine geçmez. |
 | value | `readonly string[]` |  | Seçili değerler. Verilirse siz yönetirsiniz. |
 | defaultValue | `readonly string[]` | `[]` | İlk seçili değerler. |
-| onChange | `(value: string[]) => void` |  | Seçenekler, listedeki sırayla. |
+| onChange | `(value: string[]) => void` |  | Seçilenler, listedeki sırayla. Listede olmayan seçim silinmez, başta gelir. |
 | orientation | `'vertical' \| 'horizontal'` | `'vertical'` | Yatay dizi dar kapta alt alta iner. |
 | size | `'sm' \| 'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
 | hideLabel | `boolean` |  | Etiketi görünmez yapar, ekran okuyucuya bırakır. Yalnızca anlamı çevresinden belli olan alanda. |
@@ -4530,6 +4549,7 @@ Also takes: testID, className, id, ref, style.
 ### Behavior
 
 - Sıra: `onChange` seçilenleri dokunma sırasıyla değil, listenin sırasıyla verir.
+- Listede olmayan seçim: Süzülen ya da henüz gelmeyen seçenek seçili kalır. `onChange` ve form onu listeden önce verir.
 - Dar kap: Yatay dizi sığarsa tek satırdır, sığmazsa hepsi alt alta iner. Bir satırda iki, altında bir seçenek kalmaz.
 - Hata hâli: `message` grubun altına gelir. `not-yet` seçimin tamamını çerçeveler, `correct` yalnızca seçilenleri yeşile boyar.
 - Salt okunur: Seçim görünür ve okunur, dokunuş değiştirmez.
@@ -4647,7 +4667,7 @@ Related: CheckboxGroup, SegmentedControl, Select, AnswerGroup
 | label (required) | `string` |  | Alanın adı. Hep görünür; kaybolan yer tutucu etiketin yerine geçmez. |
 | value | `string \| null` |  | Seçili değer. Seçim yoksa `null`. |
 | defaultValue | `string \| null` | `null` | İlk seçili değer. |
-| onChange | `(value: string) => void` |  | Değer değişince yeni değerle çalışır. |
+| onChange | `(value: string) => void` |  | Değer değişince yeni değerle çalışır. Boş başlayan seçim web'de form sıfırlanınca boşalır ama burada haber verilmez. Değeri uygulama tutuyorsa onu formun `onReset` olayında boşalt. |
 | orientation | `'vertical' \| 'horizontal'` | `'vertical'` | Yatay dizi dar kapta alt alta iner. |
 | size | `'sm' \| 'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
 | hideLabel | `boolean` |  | Etiketi görünmez yapar, ekran okuyucuya bırakır. Yalnızca anlamı çevresinden belli olan alanda. |
@@ -4657,7 +4677,7 @@ Related: CheckboxGroup, SegmentedControl, Select, AnswerGroup
 | optional | `boolean` |  | Boş bırakılabiliyorsa etiketin yanına "optional" yazar. Zorunlu alan yıldızla işaretlenmez. |
 | disabled | `boolean` |  | Şu an kullanılamıyor. Yazısı okunur kalır. |
 | readOnly | `boolean` |  | Değer okunur ve kopyalanır, değiştirilmez. |
-| name | `string` |  | Form gönderilince değerin adı. React only. |
+| name | `string` |  | Form gönderilince değerin adı. Form sıfırlanınca alan ilk değerine döner. React only. |
 | form | `string` |  | Bağlı olduğu formun kimliği, form dışındaysa. React only. |
 | required | `boolean` |  | Tarayıcının zorunlu alan denetimi. React only. |
 
@@ -4887,7 +4907,7 @@ Related: RangeSlider, NumberInput, SegmentedControl, ProgressBar
 | onChange | `(value: number) => void` |  | Topuz kayarken. |
 | onChangeEnd | `(value: number) => void` |  | Topuz bırakılınca bir kez. Kayıt burada yapılır. |
 | min | `number` | `0` | Kabul edilen en küçük değer. |
-| max | `number` | `100` | Kabul edilen en büyük değer. |
+| max | `number` | `100` | Kabul edilen en büyük değer. Adıma denk gelmezse son tam adımda durulur. |
 | step | `number` | `1` | Bir adımda değişen miktar. |
 | formatValue | `(value: number) => string` |  | Görünen ve okunan değer: `(v) => v + ' minutes'`. |
 | size | `'sm' \| 'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
@@ -4906,6 +4926,7 @@ Also takes: testID, className, id, ref, style.
 - Basınca: Şeridin neresine basılırsa topuz oraya gelir. Topuzdan tutunca sıçramaz.
 - Sayfayı kaydırmak: Parmak yukarı ya da aşağı giderse sayfa kayar, değer değişmez.
 - Bildirim: `onChange` her adımda, `onChangeEnd` parmak ya da tuş kalkınca bir kez çağrılır. Kayıt ikincide yapılır.
+- Adım: `max`, adımın tam katı olmalı. Değilse son tam adımda durulur ve geliştirme sırasında konsol söyler.
 - Boylar: Şeridin yüksekliği aynı boydaki butonla birdir. Dokunma alanı her boyda en az 48 px.
 - Kapalıyken: Seçilen kısım soluk da olsa şeritten ayrılır, değer okunur. Topuz iki temada da parlamaz.
 - Dar kap: Şerit kabını doldurur ve onunla kısalır. Topuz ve dokunma alanı küçülmez.
@@ -5009,7 +5030,7 @@ Related: RadioGroup, Select, Tabs, Chip
 | size | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
 | fullWidth | `boolean` |  | Kabın bütün genişliğini kaplar, parçalar eşit olur. |
 | disabled | `boolean` |  | Şimdilik kullanılamaz. Nedeni yakınında yazılır. |
-| name | `string` |  | Form gönderilince değerin adı. React only. |
+| name | `string` |  | Form gönderilince değerin adı. Form sıfırlanınca alan ilk değerine döner. React only. |
 | form | `string` |  | Bağlı olduğu formun kimliği, form dışındaysa. React only. |
 | required | `boolean` |  | Tarayıcının zorunlu alan denetimi. React only. |
 
@@ -5039,7 +5060,7 @@ Also takes: testID, className, id, ref, style.
 - Dar kap: Sığmayınca önce ikonlar gider, sonra yan boşluk 12 px’e iner. Yine sığmayan parça alt satıra geçer.
 - Bütün genişlik: `fullWidth` ile parçalar eşitlenir. Yazısı sığmayan parça kendi yazısı kadar yer alır.
 - Başlangıç: Seçim hiç boş kalmaz. Değer verilmezse açık olan ilk seçenek seçilidir.
-- Boylar: Beş boyun hepsi Button ile aynı yüksekliktedir. `xs` ve `sm` yalnızca yetişkin ekranındadır.
+- Boylar: Beş boyun hepsi Button ile aynı yüksekliktedir. `xs` yalnızca yetişkin ekranındadır.
 - Uzun metin: Yazı parçanın içinde alt satıra iner. Yan yana sığmayan parça bir alt satıra geçer.
 - Boş hâl: Yoktur: her zaman bir parça seçilidir. En az iki seçenek verilir.
 - Hata hâli: Yoktur: görünen her parça geçerli bir seçimdir.
@@ -5138,11 +5159,11 @@ Related: Combobox, RadioGroup, SegmentedControl, DropdownMenu
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
-| options (required) | `readonly ChoiceOption[]` |  | Seçenekler. `value` değişmez kimliktir, `label` ekranda görünür. |
+| options (required) | `readonly ChoiceOption[]` |  | Seçenekler. `value` değişmez kimliktir, `label` ekranda görünür. Elliden çoksa Combobox kullanılır. |
 | label (required) | `string` |  | Alanın adı. Hep görünür; kaybolan yer tutucu etiketin yerine geçmez. |
 | value | `string \| null` |  | Seçili değer. Seçim yoksa `null`. |
 | defaultValue | `string \| null` | `null` | İlk seçili değer. |
-| onChange | `(value: string) => void` |  | Değer değişince yeni değerle çalışır. |
+| onChange | `(value: string) => void` |  | Değer değişince yeni değerle çalışır. Boş başlayan seçim web'de form sıfırlanınca boşalır ama burada haber verilmez. Değeri uygulama tutuyorsa onu formun `onReset` olayında boşalt. |
 | placeholder | `string` |  | Seçim yokken: "Pick a city". |
 | size | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
 | hideLabel | `boolean` |  | Etiketi görünmez yapar, ekran okuyucuya bırakır. Yalnızca anlamı çevresinden belli olan alanda. |
@@ -5152,7 +5173,7 @@ Related: Combobox, RadioGroup, SegmentedControl, DropdownMenu
 | optional | `boolean` |  | Boş bırakılabiliyorsa etiketin yanına "optional" yazar. Zorunlu alan yıldızla işaretlenmez. |
 | disabled | `boolean` |  | Şu an kullanılamıyor. Yazısı okunur kalır. |
 | readOnly | `boolean` |  | Değer okunur ve kopyalanır, değiştirilmez. |
-| name | `string` |  | Form gönderilince değerin adı. React only. |
+| name | `string` |  | Form gönderilince değerin adı. Form sıfırlanınca alan ilk değerine döner. React only. |
 | form | `string` |  | Bağlı olduğu formun kimliği, form dışındaysa. React only. |
 | required | `boolean` |  | Tarayıcının zorunlu alan denetimi. React only. |
 
@@ -5181,7 +5202,7 @@ Also takes: testID, className, id, ref, style.
 ### Behavior
 
 - Dar pencere: Liste ekranın altından gelir. Başlığı ve kapatma butonu vardır, aşağı çekince kapanır.
-- Uzun liste: Liste kayar ve seçili satır görünür açılır. Native’de liste baştan açılır.
+- Uzun liste: Liste kayar ve seçili satır görünür açılır. Native’de liste baştan açılır. Elliden çok seçenek `Combobox` ister; geliştirme sırasında konsol bunu söyler.
 - Uzun ad: Kesilmez: hem kutuda hem listede alt satıra iner, kutu da onunla uzar.
 - Salt okunur: Değer bir yazı olur: seçilir ve kopyalanır. Ok kalkar, liste açılmaz.
 - Geri alma: Seçim boşaltılamaz. Boş kalabilecekse "No class" gibi bir seçenek ekle.
@@ -5292,7 +5313,7 @@ Related: Select, SearchField, TagInput, TextField
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
-| options (required) | `readonly ChoiceOption[]` |  | Seçenekler. `value` değişmez kimliktir, `label` ekranda görünür. |
+| options (required) | `readonly ChoiceOption[]` |  | Seçenekler. `value` değişmez kimliktir, `label` ekranda görünür. İlk yüz eşleşme çizilir, gerisi yazınca bulunur. |
 | label (required) | `string` |  | Alanın adı. Hep görünür; kaybolan yer tutucu etiketin yerine geçmez. |
 | value | `string \| null` |  | Seçili seçeneğin değeri. Seçim yoksa `null`. |
 | defaultValue | `string \| null` | `null` | İlk seçili değer. |
@@ -5309,7 +5330,7 @@ Related: Select, SearchField, TagInput, TextField
 | optional | `boolean` |  | Boş bırakılabiliyorsa etiketin yanına "optional" yazar. Zorunlu alan yıldızla işaretlenmez. |
 | disabled | `boolean` |  | Şu an kullanılamıyor. Yazısı okunur kalır. |
 | readOnly | `boolean` |  | Değer okunur ve kopyalanır, değiştirilmez. |
-| name | `string` |  | Form gönderilince değerin adı. React only. |
+| name | `string` |  | Form gönderilince değerin adı. Form sıfırlanınca alan ilk değerine döner. React only. |
 | form | `string` |  | Bağlı olduğu formun kimliği, form dışındaysa. React only. |
 | required | `boolean` |  | Tarayıcının zorunlu alan denetimi. React only. |
 
@@ -5339,6 +5360,7 @@ Also takes: testID, className, id, ref, style.
 
 - Türkçe harfler: "istanbul", "İstanbul" ve "ISTANBUL" aynı satırı bulur. "isik" yazan "Işık" sonucunu alır.
 - Sıra: Önce yazılanla başlayanlar gelir, sonra içinde geçenler.
+- Çok uzun liste: Bir seferde yüz satır çizilir. Kalanı yazdıkça bulunur, listenin sonunda “Keep typing to see more.” yazar.
 - Sunucudan gelen liste: `onSearch` verilirse liste süzülmez, gelen seçenekler olduğu gibi görünür. Beklerken `loading` ver; eski sonuçlar durur.
 - Yarım yazı: Alandan çıkınca silinir ve son seçilen ad geri gelir. Yazıyı tamamen silmek seçimi de siler.
 - Dar pencere: Web’de liste alanın yanında kalır, yazılan yazı görünür. Native’de alttan bir panel gelir, arama panelin içindedir.
@@ -5627,7 +5649,7 @@ Related: Calendar, TimePicker, TextField, NumberInput
 | optional | `boolean` |  | Boş bırakılabiliyorsa etiketin yanına "optional" yazar. Zorunlu alan yıldızla işaretlenmez. |
 | disabled | `boolean` |  | Şu an kullanılamıyor. Yazısı okunur kalır. |
 | readOnly | `boolean` |  | Değer okunur ve kopyalanır, değiştirilmez. |
-| name | `string` |  | Form gönderilince değerin adı. React only. |
+| name | `string` |  | Form gönderilince değerin adı. Form sıfırlanınca alan ilk değerine döner. React only. |
 | form | `string` |  | Bağlı olduğu formun kimliği, form dışındaysa. React only. |
 | required | `boolean` |  | Tarayıcının zorunlu alan denetimi. React only. |
 
@@ -5644,6 +5666,7 @@ Also takes: testID, className, id, ref.
 
 - Yazınca: Alan yazarken susar. Alandan çıkınca ya da Enter ile okur. "12232026" da okunur.
 - Hata hâli: Okunamayan yazı silinmez, yerinde kalır. Altında ne yazılacağı söylenir ve uygulamaya `null` gider.
+- Form: Okunamayan tarihle form gönderilmez. Tarayıcı altta yazan cümleyi söyler ve odağı alana getirir.
 - Dil: Türkçede gün önce yazılır: 23.12.2026. İngilizcede ay önce yazılır: 12/23/2026.
 - Dar pencere: Takvim alttan gelen panelde açılır. Haftanın yedi günü 360 px telefonda da yan yanadır. 336 px altında gün, ay ve yıl ayrı seçilir.
 - Sınırlar: `min` ve `max` hem yazılan tarihte hem takvimde geçerlidir.
@@ -6072,7 +6095,7 @@ Related: TextField, PinInput, Fieldset
 | optional | `boolean` |  | Boş bırakılabiliyorsa etiketin yanına "optional" yazar. Zorunlu alan yıldızla işaretlenmez. |
 | disabled | `boolean` |  | Şu an kullanılamıyor. Yazısı okunur kalır. |
 | readOnly | `boolean` |  | Değer okunur ve kopyalanır, değiştirilmez. |
-| name | `string` |  | Form gönderilince değerin adı. React only. |
+| name | `string` |  | Form gönderilince değerin adı. Form sıfırlanınca alan ilk değerine döner. React only. |
 | form | `string` |  | Bağlı olduğu formun kimliği, form dışındaysa. React only. |
 | required | `boolean` |  | Tarayıcının zorunlu alan denetimi. React only. |
 
@@ -6205,7 +6228,7 @@ Related: TextField, PasswordField, NumberPad, ParentGate
 | optional | `boolean` |  | Boş bırakılabiliyorsa etiketin yanına "optional" yazar. Zorunlu alan yıldızla işaretlenmez. |
 | disabled | `boolean` |  | Şu an kullanılamıyor. Yazısı okunur kalır. |
 | readOnly | `boolean` |  | Değer okunur ve kopyalanır, değiştirilmez. |
-| name | `string` |  | Form gönderilince değerin adı. React only. |
+| name | `string` |  | Form gönderilince değerin adı. Form sıfırlanınca alan ilk değerine döner. React only. |
 | form | `string` |  | Bağlı olduğu formun kimliği, form dışındaysa. React only. |
 | required | `boolean` |  | Tarayıcının zorunlu alan denetimi. React only. |
 
@@ -6221,7 +6244,7 @@ Also takes: testID, className, id, ref.
 
 - Yapıştırma: "12-34 56" yapıştırılınca altı rakam yerine oturur.
 - Harfler: `kind="letters"` harfleri büyütür. Türkçe ı ve İ de I sayılır.
-- İmleç: Yazı hep sona eklenir, silme hep sondan başlar.
+- İmleç: Hangi kutuya dokunulursa dokunulsun yazı sona eklenir. Silme de sondan başlar.
 - Dar ekran: Kutular birlikte daralır, alt satıra inmez.
 - Mesajla gelen kod: Telefon onu yalnızca yetişkin ekranında önerir.
 - Uzun metin: Yoktur: uzunluğu `length` belirler, fazlası yazılmaz. Etiket ve mesaj alt satıra iner.
@@ -6333,7 +6356,7 @@ Related: DatePicker, NumberInput, Select, Switch
 | optional | `boolean` |  | Boş bırakılabiliyorsa etiketin yanına "optional" yazar. Zorunlu alan yıldızla işaretlenmez. |
 | disabled | `boolean` |  | Şu an kullanılamıyor. Yazısı okunur kalır. |
 | readOnly | `boolean` |  | Değer okunur ve kopyalanır, değiştirilmez. |
-| name | `string` |  | Form gönderilince değerin adı. React only. |
+| name | `string` |  | Form gönderilince değerin adı. Form sıfırlanınca alan ilk değerine döner. React only. |
 | form | `string` |  | Bağlı olduğu formun kimliği, form dışındaysa. React only. |
 | required | `boolean` |  | Tarayıcının zorunlu alan denetimi. React only. |
 
@@ -6349,6 +6372,7 @@ Also takes: testID, className, id, ref.
 
 - Yazınca: Alandan çıkınca ya da Enter ile okur. "18:30", "18.30", "1830" ve "9" okunur.
 - Hata hâli: Okunamayan yazı silinmez, yerinde kalır. Altında örnek bir saat yazar ve uygulamaya `null` gider.
+- Form: Okunamayan saatle form gönderilmez. Tarayıcı altta yazan cümleyi söyler ve odağı alana getirir.
 - Liste: Seçili saat ortada açılır. Seçim yoksa şu ana en yakın saat ortadadır.
 - Aralık: Liste yarım saatte birdir, `step` değiştirir. Aradaki saat yine yazılabilir.
 - Dil: Her dilde 24 saat biçimindedir.
@@ -6460,7 +6484,7 @@ Related: Chip, Combobox, CheckboxGroup, TextField
 | optional | `boolean` |  | Boş bırakılabiliyorsa etiketin yanına "optional" yazar. Zorunlu alan yıldızla işaretlenmez. |
 | disabled | `boolean` |  | Şu an kullanılamıyor. Yazısı okunur kalır. |
 | readOnly | `boolean` |  | Değer okunur ve kopyalanır, değiştirilmez. |
-| name | `string` |  | Form gönderilince değerin adı. React only. |
+| name | `string` |  | Form gönderilince değerin adı. Form sıfırlanınca alan ilk değerine döner. React only. |
 | form | `string` |  | Bağlı olduğu formun kimliği, form dışındaysa. React only. |
 | required | `boolean` |  | Tarayıcının zorunlu alan denetimi. React only. |
 
@@ -6478,7 +6502,7 @@ Also takes: testID, className, id, ref.
 - Ekleme: Enter, virgül, noktalı virgül ve yeni satır etiketi bitirir. Alandan çıkınca yarım kalan yazı da eklenir.
 - Yapıştırma: Virgülle ya da satırla ayrılmış liste tek seferde ayrı etiketler olur.
 - Hata hâli: Aynı etiket eklenmez, nedeni alanın altında yazar. Büyük küçük harf ve Türkçe harf farkı sayılmaz.
-- Sınır: `max` dolunca yazılan silinmez. Kişi bir etiketi kaldırıp yazdığını ekleyebilir.
+- Sınır: `max` dolunca yazılan silinmez. Yapıştırılan listeden sığmayanların hepsi alanda bekler.
 - Öneri: Web’de alanın altında bir listedir. Native’de sayfanın içinde en çok dört satırdır; klavye kapanmaz.
 - Dar kap: Sığmayan etiket alt satıra iner. Kutu alta doğru uzar, etiket kesilmez. Yazılacak yer ancak alana gelince açılır, altta boş satır durmaz.
 - Uzun metin: Kabından uzun etiket kendi içinde alt satıra iner.
@@ -6586,7 +6610,7 @@ Related: Slider, NumberInput, DatePicker
 | onChange | `(value: [number, number]) => void` |  | Sürüklerken iki ucun değeriyle çalışır. |
 | onChangeEnd | `(value: [number, number]) => void` |  | Parmak kalkınca bir kez çalışır. |
 | min | `number` | `0` | Kabul edilen en küçük değer. |
-| max | `number` | `100` | Kabul edilen en büyük değer. |
+| max | `number` | `100` | Kabul edilen en büyük değer. Adıma denk gelmezse son tam adımda durulur. |
 | step | `number` | `1` | Bir adımda değişen miktar. |
 | formatValue | `(value: number) => string` |  | Değeri okunur yazar: `20 min`. Ekran okuyucu da bunu söyler. |
 | size | `'sm' \| 'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
@@ -6606,6 +6630,7 @@ Also takes: testID, className, id, ref, style.
 - Basınca: Basılan yere yakın olan topuz gelir.
 - Sayfayı kaydırmak: Parmak yukarı ya da aşağı giderse sayfa kayar, aralık değişmez.
 - Bildirim: `onChange` her adımda, `onChangeEnd` bırakınca bir kez çağrılır. Liste ikincide süzülür.
+- Adım: `max`, adımın tam katı olmalı. Değilse son tam adımda durulur ve geliştirme sırasında konsol söyler.
 - Kapalıyken: Seçilen aralık soluk da olsa şeritten ayrılır, değer okunur. Topuz iki temada da parlamaz.
 - Dar kap: Şerit kabını doldurur ve onunla kısalır. İki topuzun dokunma alanı küçülmez.
 - Uzun metin: Uzun ad alt satıra iner. Aralık tek satırda kalır.
@@ -6729,7 +6754,7 @@ Related: ThemeSwitch, SegmentedControl, Select, ParentGate
 | onChange (required) | `(code: string) => void` |  | Dil değişince koduyla çalışır. |
 | label | `string` |  | Verilmezse "Language" yazar. |
 | size | `'sm' \| 'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
-| name | `string` |  | Form gönderilince değerin adı. React only. |
+| name | `string` |  | Form gönderilince değerin adı. Form sıfırlanınca alan ilk değerine döner. React only. |
 | form | `string` |  | Bağlı olduğu formun kimliği, form dışındaysa. React only. |
 | required | `boolean` |  | Tarayıcının zorunlu alan denetimi. React only. |
 
@@ -6835,7 +6860,7 @@ Related: LanguageSwitch, SegmentedControl, Switch, ParentGate
 | onChange (required) | `(value: ThemeChoice) => void` |  | Tema seçilince adıyla çalışır. |
 | label | `string` |  | Verilmezse "Theme" yazar. |
 | size | `'sm' \| 'md' \| 'lg'` |  | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
-| name | `string` |  | Form gönderilince değerin adı. React only. |
+| name | `string` |  | Form gönderilince değerin adı. Form sıfırlanınca alan ilk değerine döner. React only. |
 | form | `string` |  | Bağlı olduğu formun kimliği, form dışındaysa. React only. |
 | required | `boolean` |  | Tarayıcının zorunlu alan denetimi. React only. |
 
@@ -7394,7 +7419,7 @@ Also takes: testID, className, id, ref, style.
 
 - Do: Üçü de pasaportun parçası. Don't: Pasaportun yanında ayarlar duruyor. Why: Sekme aynı şeyin başka bir yanını açar. Başka bir yere giden şey gezinme çubuğundadır.
 - Do: Sekmeler tek kelime. Don't: Sekmeler cümle gibi. Why: Uzun ad satırı kaydırır, sağdaki sekme görünmez olur.
-- Do: Ana buton panelin altında, her sekmede yerinde. Don't: Kaydet butonu yalnızca son sekmede. Why: Görünmeyen sekmedeki iş yapılmadan kalır. Herkesi ilgilendiren iş sekmenin dışındadır.
+- Do: Ana buton panelin altında, her sekmede yerinde. Don't: Yazdır butonu yalnızca son sekmede. Why: Görünmeyen sekmedeki iş yapılmadan kalır. Herkesi ilgilendiren iş sekmenin dışındadır.
 
 ### Behavior
 
@@ -8233,11 +8258,12 @@ Also takes: testID, className, id, ref, style.
 - Screen reader says: "Delete Class 4B?, dialog, Its reports are deleted too."
 - Enter: Pencereyi açan butondayken açar. Odak pencereye, silme penceresinde zararsız butona geçer.
 - Tab: Yalnızca pencerenin içinde gezer.
-- Escape: Pencereyi kapatır, odak onu açan butona döner.
+- Escape: Pencereyi kapatır. Web’de odak onu açan butona döner.
 - Klavyeyle açılınca odak halkası pencerenin çevresinde görünür.
 - Native’de ekran okuyucu önce başlığa gelir.
 - Pencere açıkken sayfanın kalanı okunmaz ve kaymaz.
-- Android geri tuşu pencereyi kapatır.
+- Android geri tuşu ve iOS’ta iki parmakla Z çizmek pencereyi kapatır.
+- Kapanınca telefonda okuyucunun odağını sistem döndürür. Bileşen de açan butonu gösterir; gerçek cihazda elle denenir.
 
 ### Example
 
@@ -8361,7 +8387,7 @@ Also takes: testID, className, id, ref, style.
 ### Behavior
 
 - Boy: `md` ekranın yarısını, `lg` onda dokuzunu, `full` tamamını geçmez. Kısa içerikte panel kısalır.
-- Çekme: Üçte biri indiyse ya da hızla atıldıysa kapanır, yoksa yerine döner.
+- Çekme: Üçte biri indiyse ya da hızla atıldıysa kapanır, yoksa yerine döner. Uygulama kapatmazsa panel yine yerine çıkar.
 - Geniş pencere: En çok 680 px genişler ve altta ortalı durur.
 - Ekran klavyesi: Panel klavyenin üstüne çıkar.
 - Dar kap: Panel ekranın genişliğini doldurur. Kenar boşluğu 24 pikselde kalır.
@@ -8380,11 +8406,12 @@ Also takes: testID, className, id, ref, style.
 
 - Screen reader says: "New words, dialog"
 - Tab: Yalnızca panelin içinde gezer.
-- Escape: Paneli kapatır, odak onu açan butona döner.
+- Escape: Paneli kapatır. Web’de odak onu açan butona döner.
 - Yukarı ve Aşağı ok: Uzun içerikteyken içeriği kaydırır.
 - Klavyeyle açılınca odak halkası panelin kenarında görünür.
 - Çekerek yapılan tek iş kapatmadır ve butonla da yapılır.
-- Android geri tuşu paneli kapatır.
+- Android geri tuşu ve iOS’ta iki parmakla Z çizmek paneli kapatır.
+- Kapanınca telefonda okuyucunun odağını sistem döndürür. Bileşen de açan butonu gösterir; gerçek cihazda elle denenir.
 
 ### Example
 
@@ -8520,6 +8547,7 @@ Also takes: testID, className, id, ref, style.
 - Escape: Kapatır, odak butona döner.
 - Klavyeyle açılınca odak halkası panelin çevresinde görünür.
 - Panel açıkken sayfanın kalanı okunmaz.
+- Android geri tuşu ve iOS’ta iki parmakla Z çizmek paneli kapatır.
 - Üstüne gelince açılmaz: dokunmatik ekranda ve klavyede de aynı çalışsın diye dokunuş ister.
 
 ### Example
@@ -8945,7 +8973,7 @@ Also takes: testID, className, id, ref, style.
 - İçinde iş varsa: Web’de kapatılana kadar durur. Native’de on saniye durur, ekran okuyucu açıkken o da kapanmaz.
 - Sıra: Aynı anda tek haber görünür, öbürleri sırada bekler. Aynı kimlikle verilen haber yerinde yenilenir.
 - Kapatma: Kapat butonu, Esc ya da yukarı itmek kapatır.
-- Pencere açıkken: Native’de haber açık pencerenin arkasında kalır. Önce pencere kapatılır, sonra haber verilir.
+- Pencere açıkken: Haber en üstteki pencerenin üstünde görünür. Pencere kapanınca süresi baştan başlamadan sayfada kalır.
 - React dışından: `createToastQueue()` ile açılan sıra `queue` olarak verilir; haber bir servis dosyasından da gösterilir.
 - Dar kap: Ekranın iki kenarından içeride durur, iş butonu yazının altına iner.
 - Uzun metin: Başlık ve açıklama alt satıra iner, kesilmez. Uzun haber için `Alert` daha uygundur.
@@ -8967,6 +8995,7 @@ Also takes: testID, className, id, ref, style.
 - Tab: Haberin butonlarına gelir. Odaktayken haber gitmez.
 - Esc: Haberi kapatır, odak geldiği yere döner.
 - Haber gelince okunur, odak yerinden oynamaz.
+- iOS’ta iki parmakla Z çizmek haberi kapatır.
 - İçinde iş olan habere klavyeyle ya da okuyucuyla ulaşmak zaman ister. Bu yüzden web’de kendiliğinden kapanmaz.
 
 ### Example
@@ -9467,7 +9496,7 @@ Related: ChildRow, ActivityRow, DescriptionList, Card, Switch
 | description | `string` |  | Adın altındaki kısa açıklama. |
 | icon | `IconData` |  | Satırın başındaki ikon. |
 | leading | `ReactNode` |  | İkonun yerine duran parça: Avatar, Image, Stamp. |
-| trailing | `ReactNode` |  | Sondaki bilgi: Badge, sayı. Dokunulan satırda ok kendiliğinden gelir. |
+| trailing | `ReactNode` |  | Sondaki bilgi: Badge, sayı. Dokunulan satırda ok kendiliğinden gelir. Basılan satır ekran okuyucuda tek öğedir: buraya konan buton ya da Switch'e ulaşılmaz. |
 | onPress | `() => void` |  | Verilirse satır buton olur. |
 | href | `string` |  | Yalnızca web: satır bağlantı olur. |
 | selected | `boolean` |  | Seçili mi? |
@@ -9525,7 +9554,7 @@ Also takes: testID, accessibilityLabel, className, id, ref, style.
 - Tab: Sıradaki satıra gelir. Yalnızca okunan satırı atlar.
 - Enter, Boşluk: Basar. Bağlantı olan satırda yalnızca Enter.
 - Listeye `label` ver: ekran okuyucu listenin adını ve kaç satır olduğunu söyler.
-- Sona konan parça dokunulmaz olmalı: yazı, sayı ya da rozet.
+- Basılan satırın sonuna buton ya da `Switch` konmaz. Satır tek öğe okunur, ekran okuyucu içindeki butona ulaşamaz.
 - Basılan satır en az 48 px yüksektir: satırlar aralıksız dizilir, komşu satıra yanlışlıkla basılmaz.
 
 ### Example
@@ -9921,7 +9950,7 @@ Also takes: testID, className, id, ref, style.
 - Uzun ad: Alt satıra iner, sayı sağ altta kalır.
 - Gizli ad: `hideLabel` ile sayı çubuğun yanına geçer. Ekran okuyucu adı yine söyler.
 - Dar kap: Çubuk kapla kısalır, sayı bölünmez. Adın yanında yer yoksa sayı sağ altta kalır.
-- Boş hâl: Sıfırda çubuk boş görünür ve sayı yazar. Süresi bilinmeyen işte `value={null}` verilir.
+- Boş hâl: Sıfırda çubuk boş görünür ve sayı yazar. Süresi bilinmeyen işte `value={null}` verilir. `max` henüz gelmediyse çubuk boş durur.
 - Hata hâli: Çubuk hatayı göstermez, geldiği yerde durur. Nedenini yanındaki `Alert` söyler.
 
 ### Writing
@@ -10738,7 +10767,7 @@ Also takes: testID, className, id, ref, style.
 - Başlangıç: Kendiliğinden başlamaz. Ses ilk dokunuşta istenir, önceden indirilmez.
 - Boş hâl: Ses henüz inmemişken çubuk ve ileri butonu kapalıdır. Ses gelince açılır.
 - Başka bir ses başlayınca: Hikâye durur, yeri kaybolmaz.
-- Hata hâli: Ses gelmezse ne olduğu yazar. Oynat butonu yeniden dener, metin yine okunur.
+- Hata hâli: Ses gelmezse ne olduğu yazar. Oynat butonu kaldığı yerden yeniden dener, metin yine okunur.
 - Dar kap: Alt butonlar alt satıra iner. Geniş yerde `md` en çok 480, `lg` en çok 640 px olur.
 - Native: Sesi çalan parçayı uygulama `TofyProvider` ile verir. Sürükleme için uygulamanın kökünde Gesture Handler bulunur.
 - Uzun metin: Başlık alt satıra iner. Hikâyenin yazısı butonla açılır ve oynatıcının altında uzar.
@@ -11606,7 +11635,7 @@ Related: AnswerGroup, HintButton, Celebration, TofyStage
 | message | `string` |  | İpucu ya da kısa açıklama. En fazla sekiz kelime. |
 | actionLabel | `string` |  | Butonun yazısı. Verilmezse duruma göre "Next" ya da "Listen". |
 | playKey | `string \| number` |  | Aynı sonuç arka arkaya gelirse değişir: `flow.attempts`. Çubuk ve ses baştan başlar. |
-| tofy | `boolean` |  | Tofy görünmesin istenirse `false`. |
+| tofy | `boolean` | `true` | Tofy görünmesin istenirse `false`. |
 
 Also takes: testID, className, id, ref, style.
 
@@ -12563,7 +12592,7 @@ Also takes: testID, className, id, ref, style.
 - Üçüncü dokunuş: İki taş açıkken başka taşa dokununca beklenmez: ikisi kapanır, yenisi açılır.
 - Dar kap: Taş sütununu doldurur. `md` 128, `lg` 192 px yüksektir.
 - Uzun kelime: Kelime alt satıra iner.
-- Sunucuda çizim: Sıra her açılışta karışır. Sayfayı sunucuda çiziyorsanız karışık sırayı veriyle birlikte gönderin.
+- Sunucuda çizim: Karışık sıra veriyle gelir: `dealMemoryCards` sunucuda ya da oyun başlarken bir kez çağrılır. Çizerken karıştırılmaz.
 - Boş hâl: Çizim verilmezse taşın üstünde yalnızca kelime durur.
 - Hata hâli: Eşleşmeyen iki taş sessizce kapanır. Kırmızı, ses ve hamle sayısı yoktur.
 
@@ -12592,14 +12621,12 @@ Also takes: testID, className, id, ref, style.
 React:
 
 ```tsx
-import { useState } from 'react';
-import { dealMemoryCards, Grid, Heading, MemoryTile, Stack, Text, useMemoryGame, type WordName } from '@tofygo/react';
+import { Grid, Heading, MemoryTile, Stack, Text, useMemoryGame, type WordName } from '@tofygo/react';
 
-const words: readonly WordName[] = ['key', 'bread', 'camera', 'boots'];
+/** Kartların sırası oyunun verisiyle gelir. Çizerken karıştırılsa sunucu ile tarayıcı ayrı taşlar dizerdi. */
+const cards = ['boots-a', 'key-b', 'bread-a', 'camera-b', 'key-a', 'boots-b', 'camera-a', 'bread-b'].map((id) => ({ id, pairId: id.slice(0, -2) }));
 
 export default function Example() {
-  // Kartlar bir kez karıştırılır; her çizimde yeniden dağıtılmaz.
-  const [cards] = useState(() => dealMemoryCards(words));
   const game = useMemoryGame({ cards });
 
   return (
@@ -12626,14 +12653,12 @@ export default function Example() {
 React Native:
 
 ```tsx
-import { useState } from 'react';
-import { dealMemoryCards, Grid, Heading, MemoryTile, Stack, Text, useMemoryGame, type WordName } from '@tofygo/react-native';
+import { Grid, Heading, MemoryTile, Stack, Text, useMemoryGame, type WordName } from '@tofygo/react-native';
 
-const words: readonly WordName[] = ['key', 'bread', 'camera', 'boots'];
+/** Kartların sırası oyunun verisiyle gelir. Çizerken karıştırılsa sunucu ile tarayıcı ayrı taşlar dizerdi. */
+const cards = ['boots-a', 'key-b', 'bread-a', 'camera-b', 'key-a', 'boots-b', 'camera-a', 'bread-b'].map((id) => ({ id, pairId: id.slice(0, -2) }));
 
 export default function Example() {
-  // Kartlar bir kez karıştırılır; her çizimde yeniden dağıtılmaz.
-  const [cards] = useState(() => dealMemoryCards(words));
   const game = useMemoryGame({ cards });
 
   return (
@@ -13753,9 +13778,9 @@ Also takes: testID, className, id, ref, style.
 
 - Dar kap: Dar kapta yol aşağı iner, duraklar bir sola bir sağa dizilir.
 - Geniş kap: 600 px ve üstünde yol sıra sıra kıvrılır. Bir sırada en çok dört şehir durur, sıra bitince yol geri döner. Yana kaymaz.
-- Büyük yazı: Harita adlarla birlikte uzar, son ad kesilmez. Yazı iki katıysa sıralı biçim 1200 px ister.
+- Büyük yazı: Harita adlarla birlikte uzar, son ad kesilmez. Uzun kelime bölünmez, sığana kadar küçülür. Yazı iki katıysa sıralı biçim 1200 px ister.
 - Uzun yol: Harita aşağı uzar. Ekran açılınca bulunulan şehre siz kaydırırsınız.
-- Eski şehre dönüş: `reached` verilirse sonraki şehirler gezilmiş kalır. Tofy damganın yanında durur.
+- Eski şehre dönüş: `reached` verilirse sonraki şehirler gezilmiş kalır. Tofy damganın yanında, yolun açıklığında durur.
 - Dokunma: `onPressStop` verilirse gezilen ve bulunulan şehir buton olur. İleridekiler olmaz.
 - Boş hâl: `city` verilmeyen durak düz bir damga yeri olarak görünür. Yol en az bir durak ister.
 - Hata hâli: Yoktur: yarım kalan görev çocuğu geri götürmez. Yol gelemezse yerine `OfflineState` konur.
@@ -14524,7 +14549,7 @@ Also takes: testID, className, id, ref, style.
 - Herhangi bir tuş: Hareketi son karesine götürür.
 - Tab: Butona gider.
 - Enter ya da Boşluk: Butona basar.
-- Açılınca odak başlığa gider. Yazıların hepsi ilk andan okunur, görünmesi beklenmez.
+- Web’de odak açılınca, telefonda başlık görününce başlığa gider. Yazıların hepsi ilk andan okunabilir.
 - Azaltılmış harekette son kare 150 ms içinde belirir.
 
 ### Example
@@ -14637,6 +14662,7 @@ Also takes: testID, className, id, ref, style.
 - Screen reader says: "Question 2 of 3. What does Mia buy?, heading level 1"
 - Herhangi bir tuş: Süren geçişi bitirir, tuş yeni ekranda çalışır.
 - Odak yeni ekranın ilk başlığına gider. Ekran kendi odağını seçtiyse yerinde kalır.
+- Telefonda odak, geçiş bitip ekran yerine oturunca gider.
 - Eski ekran geçiş sürerken okuyucuya kapalıdır.
 - Azaltılmış harekette hiçbir şey kaymaz, yeni ekran 150 ms içinde belirir. Tofy yürümez.
 
@@ -15912,7 +15938,7 @@ web.css:
 
 @keyframes mark-press {
   from {
-    transform: rotate(calc(var(--tg-tilt-mark) * -1)) scale(var(--tg-scale-mark));
+    transform: rotate(calc(var(--tg-tilt-mark) * -1deg)) scale(var(--tg-scale-mark));
   }
 }
 
@@ -16172,7 +16198,7 @@ web.css:
 
 .stamp__art {
   inline-size: 8rem; /* token-dışı: örneğin ölçüsü */
-  rotate: var(--tg-tilt-stamp);
+  rotate: calc(var(--tg-tilt-stamp) * 1deg);
 
   /* Yukarıda bekler, hızlı basar. Bekleme token'ın içindedir. */
   animation:
@@ -16518,17 +16544,17 @@ export function Answer({ title, audio, options, answer, start, progress, onNext,
 
 Ebeveynin haftalık raporu: çocuk ne yaptı, evde ne yapılabilir.
 
-Uses: Heading, Text, Stack, Card, SafeAreaScreen, Surface, Chip, SegmentedControl, PageHeader, Sheet, TofyStage, ReportBars, ActivityRow.
+Uses: Heading, Text, Stack, Card, Image, Grid, SafeAreaScreen, Surface, Chip, SegmentedControl, PageHeader, Sheet, ReportBars, ActivityRow.
 
 - Kıyas yok: Yüzde, sıralama ve düşen ok bulunmaz. Çubuklar yalnızca biten görevleri sayar.
 - Tek işle biter: Raporun sonunda yapılacak tek iş vardır. Ebeveyn uzun bir listeyle baş başa kalmaz.
 - Evde, ekransız: Sarı kart uygulama istemeyen küçük bir iş önerir. Ekrandaki tek vurgu odur.
-- Tofy yalnızca ev kartında: Rapor yetişkinle yetişkin gibi konuşur, verinin yanında ayı durmaz. Tofy yalnızca evde yapılacak işi gösterir.
+- Raporda Tofy yok: Rapor yetişkinle yetişkin gibi konuşur. Ev kartını kelimelerin kendi çizimleri anlatır.
 
 ```tsx
 import type { IconData } from '@tofygo/icons';
 import { useState } from 'react';
-import { ActivityRow, Card, Chip, Heading, List, PageHeader, ReportBars, SafeAreaScreen, SegmentedControl, Sheet, Stack, Surface, Text, TofyStage, useAtLeast } from '@tofygo/react';
+import { ActivityRow, Card, Chip, Grid, Heading, Image, type ImageSource, List, PageHeader, ReportBars, SafeAreaScreen, SegmentedControl, Sheet, Stack, Surface, Text, useAtLeast } from '@tofygo/react';
 
 export interface FamilyWeek {
   id: string;
@@ -16536,6 +16562,8 @@ export interface FamilyWeek {
   summary: string;
   /** Raporun sonundaki tek iş: evde, uygulamasız yapılır. */
   atHome: string;
+  /** O işin iki çizimi: ebeveyn ne arayacağını okumadan görür. */
+  pictures: ImageSource[];
   skills: { id: string; label: string; value: number }[];
   tasks: { id: string; title: string; time: string; result: string; icon: IconData; words: string[] }[];
 }
@@ -16592,18 +16620,21 @@ export function FamilyReport({ name, weeks }: FamilyReportProps) {
             </Stack>
           </Card>
         </Stack>
-        {/* Rapor tek işle biter. Tofy yalnızca burada durur, verinin yanında değil. */}
+        {/* Rapor tek işle biter. Raporda Tofy durmaz (karar 0011); kartı çizimler ve iz taşır. */}
         <Stack grow>
           <Surface tone="sun" paw="bottom-right" padding="lg" rounded>
-            <Stack gap="xs">
-              <Heading level={2} size="title">
-                Try this at home
-              </Heading>
-              <Text>{week.atHome}</Text>
-              {/* Tofy sağ alttaki izin üstünde durur. */}
-              <Stack align="end">
-                <TofyStage motion="found" playKey={weekId} size={wide ? 'lg' : 'md'} alt="" />
+            <Stack gap="md">
+              <Stack gap="xs">
+                <Heading level={2} size="title">
+                  Try this at home
+                </Heading>
+                <Text>{week.atHome}</Text>
               </Stack>
+              <Grid itemWidth="xs" maxColumns={2} gap="sm">
+                {week.pictures.map((picture, index) => (
+                  <Image key={index} source={picture} alt="" ratio="1:1" fit="contain" corner="none" />
+                ))}
+              </Grid>
             </Stack>
           </Surface>
         </Stack>
@@ -17154,28 +17185,28 @@ function Scene({ tone, title, text, action, children }: { tone: 'dusk' | 'night'
 # Semantic tokens
 
 - border.control: light #8066b4, dark #9c86cc, light-high #4a3175, dark-high #d7cbf7. CSS var(--tg-border-control), native t.border.control. Şık, giriş alanı, sessiz buton
-- border.control-hover: light #7345c4, dark #b596e9, light-high #3a2462, dark-high #e3ddfc. CSS var(--tg-border-control-hover), native t.border.controlHover
-- border.correct: light #2f6b3b, dark #57b269, light-high #1d502e, dark-high #c8f0d0. CSS var(--tg-border-correct), native t.border.correct
-- border.critical: light #3a2462, dark #f7f5ff, light-high #3a2462, dark-high #f7f5ff. CSS var(--tg-border-critical), native t.border.critical
-- border.disabled: light #d7cbf7, dark #5b4386, light-high #8066b4, dark-high #9c86cc. CSS var(--tg-border-disabled), native t.border.disabled
+- border.control-hover: light #7345c4, dark #b596e9, light-high #3a2462, dark-high #e3ddfc. CSS var(--tg-border-control-hover), native t.border.controlHover. Fare kontrolün üstündeyken
+- border.correct: light #2f6b3b, dark #57b269, light-high #1d502e, dark-high #c8f0d0. CSS var(--tg-border-correct), native t.border.correct. Doğru şık ve onaylanan alan
+- border.critical: light #3a2462, dark #f7f5ff, light-high #3a2462, dark-high #f7f5ff. CSS var(--tg-border-critical), native t.border.critical. Silme etiketi
+- border.disabled: light #d7cbf7, dark #5b4386, light-high #8066b4, dark-high #9c86cc. CSS var(--tg-border-disabled), native t.border.disabled. Kapalı kontrol
 - border.divider: light #d7cbf7, dark #5b4386, light-high #8066b4, dark-high #9c86cc. CSS var(--tg-border-divider), native t.border.divider. Yalnızca süs çizgisi
 - border.empty-stamp: light #8066b4, dark #9c86cc, light-high #4a3175, dark-high #d7cbf7. CSS var(--tg-border-empty-stamp), native t.border.emptyStamp. Boş damga yerinin kesik çizgisi
 - border.focus: light #3a2462, dark #ffd966, light-high #3a2462, dark-high #ffd966. CSS var(--tg-border-focus), native t.border.focus. Odak halkası, 4 px
-- border.info: light #8350da, dark #b596e9, light-high #633da4, dark-high #d7cbf7. CSS var(--tg-border-info), native t.border.info
-- border.not-yet: light #765e04, dark #ffd966, light-high #594112, dark-high #ffd966. CSS var(--tg-border-not-yet), native t.border.notYet
+- border.info: light #8350da, dark #b596e9, light-high #633da4, dark-high #d7cbf7. CSS var(--tg-border-info), native t.border.info. Bilgi kutusu. Uygulamanın kendi parçası için
+- border.not-yet: light #765e04, dark #ffd966, light-high #594112, dark-high #ffd966. CSS var(--tg-border-not-yet), native t.border.notYet. Henüz doğru olmayan şık, düzeltilecek alan
 - border.overlay: light #8066b4, dark #9c86cc, light-high #4a3175, dark-high #d7cbf7. CSS var(--tg-border-overlay), native t.border.overlay. Açılır katmanın kenarı
-- border.selected: light #8350da, dark #b596e9, light-high #633da4, dark-high #d7cbf7. CSS var(--tg-border-selected), native t.border.selected
+- border.selected: light #8350da, dark #b596e9, light-high #633da4, dark-high #d7cbf7. CSS var(--tg-border-selected), native t.border.selected. Seçili olan
 - breakpoint.lg: 840 px. CSS @container (min-width: tg(breakpoint.lg)), native t.breakpoint.lg. Tablet ve pencere
 - breakpoint.md: 600 px. CSS @container (min-width: tg(breakpoint.md)), native t.breakpoint.md. Küçük tablet
 - breakpoint.sm: 480 px. CSS @container (min-width: tg(breakpoint.sm)), native t.breakpoint.sm. Büyük telefon, yatay telefon
 - breakpoint.xl: 1280 px. CSS @container (min-width: tg(breakpoint.xl)), native t.breakpoint.xl. Masaüstü
-- budget.city-done: 2800 ms. CSS var(--tg-budget-city-done), native t.budget.cityDone
-- budget.correct: 900 ms. CSS var(--tg-budget-correct), native t.budget.correct
-- budget.icon: 420 ms. CSS var(--tg-budget-icon), native t.budget.icon
-- budget.not-yet: 1500 ms. CSS var(--tg-budget-not-yet), native t.budget.notYet
-- budget.press: 100 ms. CSS var(--tg-budget-press), native t.budget.press
-- budget.screen: 280 ms. CSS var(--tg-budget-screen), native t.budget.screen
-- budget.task-done: 1900 ms. CSS var(--tg-budget-task-done), native t.budget.taskDone
+- budget.city-done: 2800 ms. CSS var(--tg-budget-city-done), native t.budget.cityDone. Şehir bitti kutlaması
+- budget.correct: 900 ms. CSS var(--tg-budget-correct), native t.budget.correct. Doğru cevap
+- budget.icon: 420 ms. CSS var(--tg-budget-icon), native t.budget.icon. Bir ikonun kendi hareketi
+- budget.not-yet: 1500 ms. CSS var(--tg-budget-not-yet), native t.budget.notYet. "Henüz değil": ok döner, Tofy düşünür
+- budget.press: 100 ms. CSS var(--tg-budget-press), native t.budget.press. Basış: dokununca hemen görülür
+- budget.screen: 280 ms. CSS var(--tg-budget-screen), native t.budget.screen. Ekran değişimi
+- budget.task-done: 1900 ms. CSS var(--tg-budget-task-done), native t.budget.taskDone. Görev bitti kutlaması
 - chart.first: light #8350da, dark #b596e9, light-high #633da4, dark-high #d7cbf7. CSS var(--tg-chart-first), native t.chart.first. Rapordaki en uzun çubuk
 - chart.rest: light #b596e9, dark #5b4386, light-high #b596e9, dark-high #5b4386. CSS var(--tg-chart-rest), native t.chart.rest. Kalan çubuklar
 - chart.rest-border: light #8066b4, dark #9c86cc, light-high #4a3175, dark-high #d7cbf7. CSS var(--tg-chart-rest-border), native t.chart.restBorder. Kalan çubukların kenarı: Dusk tek başına 3:1 vermez
@@ -17196,7 +17227,7 @@ function Scene({ tone, title, text, action, children }: { tone: 'dusk' | 'night'
 - delay.toast: 6000 ms. CSS var(--tg-delay-toast), native t.delay.toast. Haberin ekranda kaldığı süre
 - delay.toast-action: 10000 ms. CSS var(--tg-delay-toast-action), native t.delay.toastAction. Butonu olan haberin ekranda kaldığı süre
 - delay.toe: 110 ms. CSS var(--tg-delay-toe), native t.delay.toe. İki parmak arası
-- delay.tooltip: 500 ms. CSS var(--tg-delay-tooltip), native t.delay.tooltip
+- delay.tooltip: 500 ms. CSS var(--tg-delay-tooltip), native t.delay.tooltip. Fare durduktan sonra açıklamanın açılması
 - delay.typeahead: 1000 ms. CSS var(--tg-delay-typeahead), native t.delay.typeahead. Listede yazarak aramada harfler bu süre içinde birleşir
 - delay.video-controls: 3000 ms. CSS var(--tg-delay-video-controls), native t.delay.videoControls. Oynayan videonun kontrolleri dokunulmazsa çekilir
 - ease.flow: 0.45, 0, 0.2, 1. CSS var(--tg-ease-flow), native t.ease.flow. Akar
@@ -17204,72 +17235,75 @@ function Scene({ tone, title, text, action, children }: { tone: 'dusk' | 'night'
 - ease.press: 0.6, 0, 1, 0.6. CSS var(--tg-ease-press), native t.ease.press. Hızlı basar
 - ease.settle: 0.2, 1.4, 0.4, 1. CSS var(--tg-ease-settle), native t.ease.settle. Yerine oturur
 - fill.accent.default: #ffd966. CSS var(--tg-fill-accent-default), native t.fill.accent.default. Vurgu butonu: yalnızca Passport ve Night Train yüzeyde
-- fill.accent.pressed: #f5c94a. CSS var(--tg-fill-accent-pressed), native t.fill.accent.pressed
+- fill.accent.pressed: #f5c94a. CSS var(--tg-fill-accent-pressed), native t.fill.accent.pressed. Basılı vurgu butonu
 - fill.correct.default: light #57b269, dark #57b269, light-high #c8f0d0, dark-high #c8f0d0. CSS var(--tg-fill-correct-default), native t.fill.correct.default. Doğru cevap ve onay
-- fill.correct.strong: light #2f6b3b, dark #c8f0d0, light-high #1d502e, dark-high #c8f0d0. CSS var(--tg-fill-correct-strong), native t.fill.correct.strong
+- fill.correct.strong: light #2f6b3b, dark #c8f0d0, light-high #1d502e, dark-high #c8f0d0. CSS var(--tg-fill-correct-strong), native t.fill.correct.strong. Doğru işaretlenen kutu ve yuvarlak
 - fill.correct.subtle: light #c8f0d0, dark #194829, light-high #c8f0d0, dark-high #194829. CSS var(--tg-fill-correct-subtle), native t.fill.correct.subtle. Doğru şıkkın zemini. Koyu modda renklenmez
 - fill.critical.default: light #3a2462, dark #f7f5ff, light-high #3a2462, dark-high #f7f5ff. CSS var(--tg-fill-critical-default), native t.fill.critical.default. Silme. Yalnızca adult, çöp kutusu ikonu ve fiille
-- fill.critical.pressed: light #241640, dark #d7cbf7, light-high #241640, dark-high #d7cbf7. CSS var(--tg-fill-critical-pressed), native t.fill.critical.pressed
-- fill.critical.subtle: light #efe8fb, dark #4a3175, light-high #efe8fb, dark-high #4a3175. CSS var(--tg-fill-critical-subtle), native t.fill.critical.subtle
+- fill.critical.pressed: light #241640, dark #d7cbf7, light-high #241640, dark-high #d7cbf7. CSS var(--tg-fill-critical-pressed), native t.fill.critical.pressed. Basılı silme butonu
+- fill.critical.subtle: light #efe8fb, dark #4a3175, light-high #efe8fb, dark-high #4a3175. CSS var(--tg-fill-critical-subtle), native t.fill.critical.subtle. Silme etiketinin sakin zemini
 - fill.disabled: light #efe8fb, dark #3a2462, light-high #efe8fb, dark-high #3a2462. CSS var(--tg-fill-disabled), native t.fill.disabled. Pasif kontrol
-- fill.info.default: light #8350da, dark #b596e9, light-high #633da4, dark-high #d7cbf7. CSS var(--tg-fill-info-default), native t.fill.info.default
-- fill.info.subtle: light #e3ddfc, dark #4a3175, light-high #e3ddfc, dark-high #4a3175. CSS var(--tg-fill-info-subtle), native t.fill.info.subtle
-- fill.inverse.default: light #3a2462, dark #f7f5ff, light-high #3a2462, dark-high #f7f5ff. CSS var(--tg-fill-inverse-default), native t.fill.inverse.default
+- fill.info.default: light #8350da, dark #b596e9, light-high #633da4, dark-high #d7cbf7. CSS var(--tg-fill-info-default), native t.fill.info.default. Bilgi etiketi
+- fill.info.subtle: light #e3ddfc, dark #4a3175, light-high #e3ddfc, dark-high #4a3175. CSS var(--tg-fill-info-subtle), native t.fill.info.subtle. Bilgi ikonunun yuvarlağı ve sakin etiket
+- fill.inverse.default: light #3a2462, dark #f7f5ff, light-high #3a2462, dark-high #f7f5ff. CSS var(--tg-fill-inverse-default), native t.fill.inverse.default. Zeminin tersi olan etiket
 - fill.knob: light #ffffff, dark #f7f5ff, light-high #ffffff, dark-high #f7f5ff. CSS var(--tg-fill-knob), native t.fill.knob. Anahtar ve sürgü topuzu
 - fill.neutral.default: light #efe8fb, dark #4a3175, light-high #efe8fb, dark-high #4a3175. CSS var(--tg-fill-neutral-default), native t.fill.neutral.default. Etiket, çip, ikon butonu zemini
-- fill.neutral.pressed: light #e3ddfc, dark #5b4386, light-high #e3ddfc, dark-high #5b4386. CSS var(--tg-fill-neutral-pressed), native t.fill.neutral.pressed
-- fill.neutral.strong: light #5f5180, dark #d7cbf7, light-high #4a3175, dark-high #e3ddfc. CSS var(--tg-fill-neutral-strong), native t.fill.neutral.strong
+- fill.neutral.pressed: light #e3ddfc, dark #5b4386, light-high #e3ddfc, dark-high #5b4386. CSS var(--tg-fill-neutral-pressed), native t.fill.neutral.pressed. Basılı satır, gün ve sekme
+- fill.neutral.strong: light #5f5180, dark #d7cbf7, light-high #4a3175, dark-high #e3ddfc. CSS var(--tg-fill-neutral-strong), native t.fill.neutral.strong. Koyu nötr etiket
 - fill.not-yet.default: #ffd966. CSS var(--tg-fill-not-yet-default), native t.fill.notYet.default. Henüz değil. Ekranda en fazla bir alan
-- fill.not-yet.strong: light #765e04, dark #ffecb3, light-high #594112, dark-high #ffecb3. CSS var(--tg-fill-not-yet-strong), native t.fill.notYet.strong
+- fill.not-yet.strong: light #765e04, dark #ffecb3, light-high #594112, dark-high #ffecb3. CSS var(--tg-fill-not-yet-strong), native t.fill.notYet.strong. "Henüz değil" için koyu dolgu. Uygulamanın kendi parçası için
 - fill.not-yet.subtle: light #ffecb3, dark #4f390f, light-high #ffecb3, dark-high #4f390f. CSS var(--tg-fill-not-yet-subtle), native t.fill.notYet.subtle. Henüz değil şıkkının zemini. Koyu modda renklenmez
 - fill.primary.default: light #8350da, dark #b596e9, light-high #633da4, dark-high #d7cbf7. CSS var(--tg-fill-primary-default), native t.fill.primary.default. Ana buton. Ekranda bir tane
 - fill.primary.pressed: light #7345c4, dark #a98ae0, light-high #4a3175, dark-high #e3ddfc. CSS var(--tg-fill-primary-pressed), native t.fill.primary.pressed. Basılan ana buton: bir ton koyu
-- fill.primary.strong: light #633da4, dark #d7cbf7, light-high #3a2462, dark-high #e3ddfc. CSS var(--tg-fill-primary-strong), native t.fill.primary.strong
-- fill.primary.subtle: light #e3ddfc, dark #4a3175, light-high #e3ddfc, dark-high #4a3175. CSS var(--tg-fill-primary-subtle), native t.fill.primary.subtle
-- fill.primary.subtlest: light #efe8fb, dark #3a2462, light-high #efe8fb, dark-high #3a2462. CSS var(--tg-fill-primary-subtlest), native t.fill.primary.subtlest
+- fill.primary.strong: light #633da4, dark #d7cbf7, light-high #3a2462, dark-high #e3ddfc. CSS var(--tg-fill-primary-strong), native t.fill.primary.strong. En koyu ana dolgu. Uygulamanın kendi parçası için
+- fill.primary.subtle: light #e3ddfc, dark #4a3175, light-high #e3ddfc, dark-high #4a3175. CSS var(--tg-fill-primary-subtle), native t.fill.primary.subtle. Gezinmede bulunulan yerin yastığı ve sakin etiket
+- fill.primary.subtlest: light #efe8fb, dark #3a2462, light-high #efe8fb, dark-high #3a2462. CSS var(--tg-fill-primary-subtlest), native t.fill.primary.subtlest. En açık mor zemin: dosya alanı, bölmeli seçim rayı
 - fill.progress.empty: light #d7cbf7, dark #5b4386, light-high #d7cbf7, dark-high #5b4386. CSS var(--tg-fill-progress-empty), native t.fill.progress.empty. Çubuğun boş kısmı, kapalı anahtar, boş parmak
 - fill.progress.full: light #8350da, dark #b596e9, light-high #633da4, dark-high #d7cbf7. CSS var(--tg-fill-progress-full), native t.fill.progress.full. Dolan çubuk, açık anahtar, dolu parmak
 - fill.secondary.default: light #e3ddfc, dark #5b4386, light-high #e3ddfc, dark-high #5b4386. CSS var(--tg-fill-secondary-default), native t.fill.secondary.default. İkincil buton
-- fill.secondary.pressed: light #d7cbf7, dark #6b529b, light-high #d7cbf7, dark-high #4a3175. CSS var(--tg-fill-secondary-pressed), native t.fill.secondary.pressed
+- fill.secondary.pressed: light #d7cbf7, dark #6b529b, light-high #d7cbf7, dark-high #4a3175. CSS var(--tg-fill-secondary-pressed), native t.fill.secondary.pressed. Basılı ikincil buton ve basılı çip
 - fill.star.empty: light #d7cbf7, dark #5b4386, light-high #d7cbf7, dark-high #5b4386. CSS var(--tg-fill-star-empty), native t.fill.star.empty. Boş yıldız: gri değil, açık lila
 - fill.star.full: light #3a2462, dark #ffd966, light-high #3a2462, dark-high #ffd966. CSS var(--tg-fill-star-full), native t.fill.star.full. Dolu yıldız
 - game.1: light #ffecb3, dark #4f390f, light-high #ffecb3, dark-high #4f390f. CSS var(--tg-game-1), native t.game[1]. Oyun kartı, yalnızca süs
 - game.2: light #c8f0d0, dark #194829, light-high #c8f0d0, dark-high #194829. CSS var(--tg-game-2), native t.game[2]. Oyun kartı, yalnızca süs
 - game.3: light #ffd4cc, dark #5f2840, light-high #ffd4cc, dark-high #5f2840. CSS var(--tg-game-3), native t.game[3]. Oyun kartı, yalnızca süs
 - game.4: light #e3ddfc, dark #5b4386, light-high #e3ddfc, dark-high #5b4386. CSS var(--tg-game-4), native t.game[4]. Oyun kartı, yalnızca süs
-- haptic.celebrate: notification-success. not in CSS, native t.haptic.celebrate
-- haptic.correct: notification-success. not in CSS, native t.haptic.correct
+- haptic.celebrate: notification-success. not in CSS, native t.haptic.celebrate. Görev ya da şehir bitince
+- haptic.correct: notification-success. not in CSS, native t.haptic.correct. Doğru cevapta
 - haptic.not-yet: impact-light. not in CSS, native t.haptic.notYet. Uyarı titreşimi değil: yanlış cevap cezalandırılmaz
-- haptic.press: impact-light. not in CSS, native t.haptic.press
-- haptic.stamp: impact-heavy. not in CSS, native t.haptic.stamp
-- haptic.tap: selection. not in CSS, native t.haptic.tap
-- icon.correct: light #2f6b3b, dark #57b269, light-high #1d502e, dark-high #c8f0d0. CSS var(--tg-icon-correct), native t.icon.correct
-- icon.default: light #3a2462, dark #f7f5ff, light-high #3a2462, dark-high #f7f5ff. CSS var(--tg-icon-default), native t.icon.default
-- icon.disabled: light #5f5180, dark #b596e9, light-high #4a3175, dark-high #d7cbf7. CSS var(--tg-icon-disabled), native t.icon.disabled
-- icon.info: light #8350da, dark #b596e9, light-high #633da4, dark-high #d7cbf7. CSS var(--tg-icon-info), native t.icon.info
+- haptic.press: impact-light. not in CSS, native t.haptic.press. Ana butona basınca
+- haptic.stamp: impact-heavy. not in CSS, native t.haptic.stamp. Damga basılınca
+- haptic.tap: selection. not in CSS, native t.haptic.tap. Küçük bir seçimde
+- icon.correct: light #2f6b3b, dark #57b269, light-high #1d502e, dark-high #c8f0d0. CSS var(--tg-icon-correct), native t.icon.correct. Doğru işareti
+- icon.default: light #3a2462, dark #f7f5ff, light-high #3a2462, dark-high #f7f5ff. CSS var(--tg-icon-default), native t.icon.default. Yazıyla aynı ağırlıktaki ikon
+- icon.disabled: light #5f5180, dark #b596e9, light-high #4a3175, dark-high #d7cbf7. CSS var(--tg-icon-disabled), native t.icon.disabled. Kapalı kontrolün ikonu
+- icon.info: light #8350da, dark #b596e9, light-high #633da4, dark-high #d7cbf7. CSS var(--tg-icon-info), native t.icon.info. Bilgi ikonu
 - icon.ink: light #8350da, dark #b596e9, light-high #633da4, dark-high #d7cbf7. CSS var(--tg-icon-ink), native t.icon.ink. Mürekkep damlası
-- icon.not-yet: light #765e04, dark #ffd966, light-high #594112, dark-high #ffd966. CSS var(--tg-icon-not-yet), native t.icon.notYet
-- icon.primary: light #8350da, dark #b596e9, light-high #633da4, dark-high #d7cbf7. CSS var(--tg-icon-primary), native t.icon.primary
-- icon.soft: light #5f5180, dark #d7cbf7, light-high #4a3175, dark-high #e3ddfc. CSS var(--tg-icon-soft), native t.icon.soft
+- icon.not-yet: light #765e04, dark #ffd966, light-high #594112, dark-high #ffd966. CSS var(--tg-icon-not-yet), native t.icon.notYet. "Henüz değil" oku
+- icon.primary: light #8350da, dark #b596e9, light-high #633da4, dark-high #d7cbf7. CSS var(--tg-icon-primary), native t.icon.primary. Vurgulanan ikon: seçili sekme, menü satırı
+- icon.soft: light #5f5180, dark #d7cbf7, light-high #4a3175, dark-high #e3ddfc. CSS var(--tg-icon-soft), native t.icon.soft. Geri planda kalan ikon: ok, kapalı sekme
 - ink.city-park.fill: light #57b269, dark #57b269, light-high #c8f0d0, dark-high #c8f0d0. CSS var(--tg-ink-city-park-fill), native t.ink.cityPark.fill. Kişinin mürekkep rengi. İki temada aynıdır
-- ink.city-park.text: #3a2462. CSS var(--tg-ink-city-park-text), native t.ink.cityPark.text
+- ink.city-park.text: #3a2462. CSS var(--tg-ink-city-park-text), native t.ink.cityPark.text. City Park mürekkebinin üstündeki yazı
 - ink.dusk.fill: light #b596e9, dark #b596e9, light-high #e3ddfc, dark-high #e3ddfc. CSS var(--tg-ink-dusk-fill), native t.ink.dusk.fill. Kişinin mürekkep rengi. İki temada aynıdır
-- ink.dusk.text: #3a2462. CSS var(--tg-ink-dusk-text), native t.ink.dusk.text
+- ink.dusk.text: #3a2462. CSS var(--tg-ink-dusk-text), native t.ink.dusk.text. Dusk mürekkebinin üstündeki yazı
 - ink.night-train.fill: #3a2462. CSS var(--tg-ink-night-train-fill), native t.ink.nightTrain.fill. Kişinin mürekkep rengi. İki temada aynıdır
-- ink.night-train.text: #ffffff. CSS var(--tg-ink-night-train-text), native t.ink.nightTrain.text
+- ink.night-train.text: #ffffff. CSS var(--tg-ink-night-train-text), native t.ink.nightTrain.text. Night Train mürekkebinin üstündeki yazı
 - ink.passport.fill: light #8350da, dark #8350da, light-high #633da4, dark-high #633da4. CSS var(--tg-ink-passport-fill), native t.ink.passport.fill. Kişinin mürekkep rengi. İki temada aynıdır
-- ink.passport.text: #ffffff. CSS var(--tg-ink-passport-text), native t.ink.passport.text
+- ink.passport.text: #ffffff. CSS var(--tg-ink-passport-text), native t.ink.passport.text. Passport mürekkebinin üstündeki yazı
 - ink.street-light.fill: #ffd966. CSS var(--tg-ink-street-light-fill), native t.ink.streetLight.fill. Kişinin mürekkep rengi. İki temada aynıdır
-- ink.street-light.text: #3a2462. CSS var(--tg-ink-street-light-text), native t.ink.streetLight.text
-- layer.base: 0. CSS var(--tg-layer-base), native t.layer.base
-- layer.header: 200. CSS var(--tg-layer-header), native t.layer.header
-- layer.overlay: 1000. CSS var(--tg-layer-overlay), native t.layer.overlay
-- layer.popover: 1100. CSS var(--tg-layer-popover), native t.layer.popover
-- layer.raised: 10. CSS var(--tg-layer-raised), native t.layer.raised
-- layer.skip-link: 1400. CSS var(--tg-layer-skip-link), native t.layer.skipLink
-- layer.sticky: 100. CSS var(--tg-layer-sticky), native t.layer.sticky
-- layer.toast: 1200. CSS var(--tg-layer-toast), native t.layer.toast
-- layer.tooltip: 1300. CSS var(--tg-layer-tooltip), native t.layer.tooltip
+- ink.street-light.text: #3a2462. CSS var(--tg-ink-street-light-text), native t.ink.streetLight.text. Street Light mürekkebinin üstündeki yazı
+- inner.lg: 16 px. CSS var(--tg-inner-lg), native t.inner.lg. Alanın ve orta kontrolün yan payı
+- inner.md: 12 px. CSS var(--tg-inner-md), native t.inner.md. Satırın ve küçük kontrolün yan payı
+- inner.sm: 8 px. CSS var(--tg-inner-sm), native t.inner.sm. Üst ve alt pay, küçük parçalar arası
+- inner.xl: 20 px. CSS var(--tg-inner-xl), native t.inner.xl. Büyük kontrolün yan payı
+- inner.xs: 4 px. CSS var(--tg-inner-xs), native t.inner.xs. İki satır arası, ikon ile küçük yazı
+- layer.header: 200. CSS var(--tg-layer-header), native t.layer.header. Sayfanın üst çubuğu
+- layer.overlay: 1000. CSS var(--tg-layer-overlay), native t.layer.overlay. Pencere, alttan gelen panel ve menü
+- layer.raised: 10. CSS var(--tg-layer-raised), native t.layer.raised. Komşusunun üstüne taşan parça
+- layer.skip-link: 1400. CSS var(--tg-layer-skip-link), native t.layer.skipLink. İçeriğe atla bağlantısı: her şeyin üstünde
+- layer.sticky: 100. CSS var(--tg-layer-sticky), native t.layer.sticky. Alta ya da üste yapışan çubuk
+- layer.toast: 1200. CSS var(--tg-layer-toast), native t.layer.toast. Kısa haber: açık pencerenin de üstünde
+- layer.tooltip: 1300. CSS var(--tg-layer-tooltip), native t.layer.tooltip. Açıklama balonu
 - line-width.control: 2 px. CSS var(--tg-line-width-control), native t.lineWidth.control. Giriş alanı, şık, sessiz buton
 - line-width.divider: 2 px. CSS var(--tg-line-width-divider), native t.lineWidth.divider. Süs çizgisi
 - line-width.focus: 4 px. CSS var(--tg-line-width-focus), native t.lineWidth.focus. Odak halkası
@@ -17289,7 +17323,7 @@ function Scene({ tone, title, text, action, children }: { tone: 'dusk' | 'night'
 - motion.loading: 2400 ms flow. CSS var(--tg-motion-loading), native t.motion.loading. Dört parmak dolar, birlikte silinir, baştan başlar
 - motion.notch: 150 ms lift, 360 ms sonra. CSS var(--tg-motion-notch), native t.motion.notch. Çubuk ilerledikten sonra çentik belirir
 - motion.open: 280 ms flow. CSS var(--tg-motion-open), native t.motion.open. Panel, liste, çubuk açılır
-- motion.paw-lift: 120 ms lift. CSS var(--tg-motion-paw-lift), native t.motion.pawLift
+- motion.paw-lift: 120 ms lift. CSS var(--tg-motion-paw-lift), native t.motion.pawLift. Parmak basmadan önce kalkar
 - motion.paw-press: 80 ms press, 120 ms sonra. CSS var(--tg-motion-paw-press), native t.motion.pawPress. Parmak basar. Kalkışın ardından başlar
 - motion.paw-settle: 140 ms settle, 200 ms sonra. CSS var(--tg-motion-paw-settle), native t.motion.pawSettle. settle alt sınırının tek istisnası (karar 0011)
 - motion.place: 240 ms settle. CSS var(--tg-motion-place), native t.motion.place. Kart ya da harf yerine oturur
@@ -17300,7 +17334,6 @@ function Scene({ tone, title, text, action, children }: { tone: 'dusk' | 'night'
 - motion.screen: 280 ms flow. CSS var(--tg-motion-screen), native t.motion.screen. Ekran pasaport sayfası gibi yana kayar
 - motion.sheet: 360 ms flow. CSS var(--tg-motion-sheet), native t.motion.sheet. Alt panel
 - motion.slide: 280 ms flow. CSS var(--tg-motion-slide), native t.motion.slide. Seçim işareti kayar, ay değişir
-- motion.stamp-lift: 240 ms lift. CSS var(--tg-motion-stamp-lift), native t.motion.stampLift. Damga yukarıda bekler
 - motion.stamp-press: 80 ms press, 240 ms sonra. CSS var(--tg-motion-stamp-press), native t.motion.stampPress. Damga basar. Kalkışın ardından başlar
 - motion.stamp-ring: 380 ms lift, 320 ms sonra. CSS var(--tg-motion-stamp-ring), native t.motion.stampRing. Mürekkep halkası açılır. Basıştan sonra başlar
 - motion.state: 100 ms lift. CSS var(--tg-motion-state), native t.motion.state. Durum rengi belirir
@@ -17310,22 +17343,22 @@ function Scene({ tone, title, text, action, children }: { tone: 'dusk' | 'night'
 - offset.focus: 3 px. CSS var(--tg-offset-focus), native t.offset.focus. Odak halkası ile kontrol arası
 - offset.press: 2 px. CSS var(--tg-offset-press), native t.offset.press. Basınca inen mesafe
 - offset.touch: 8 px. CSS var(--tg-offset-touch), native t.offset.touch. İki dokunma hedefi arası
-- opacity.hidden: 0. CSS var(--tg-opacity-hidden), native t.opacity.hidden
+- opacity.hidden: 0. CSS var(--tg-opacity-hidden), native t.opacity.hidden. Görünmez, yerini korur
 - opacity.hover: 0.5. CSS var(--tg-opacity-hover), native t.opacity.hover. Üzerine gelince basılı tonun yarısı görünür
-- opacity.pressed: 1. CSS var(--tg-opacity-pressed), native t.opacity.pressed
+- opacity.pressed: 1. CSS var(--tg-opacity-pressed), native t.opacity.pressed. Basılı katmanın görünmesi
 - opacity.rest: 0.4. CSS var(--tg-opacity-rest), native t.opacity.rest. Dolmamış parmak: yazının renginde, soluk
 - opacity.waiting: 0.6. CSS var(--tg-opacity-waiting), native t.opacity.waiting. Sırası gelmemiş süs
-- radius.card: 24 px. CSS var(--tg-radius-card), native t.radius.card
-- radius.control.lg: 20 px. CSS var(--tg-radius-control-lg), native t.radius.control.lg
-- radius.control.md: 16 px. CSS var(--tg-radius-control-md), native t.radius.control.md
-- radius.control.sm: 14 px. CSS var(--tg-radius-control-sm), native t.radius.control.sm
-- radius.control.xl: 24 px. CSS var(--tg-radius-control-xl), native t.radius.control.xl
-- radius.control.xs: 12 px. CSS var(--tg-radius-control-xs), native t.radius.control.xs
-- radius.field.lg: 16 px. CSS var(--tg-radius-field-lg), native t.radius.field.lg
-- radius.field.md: 16 px. CSS var(--tg-radius-field-md), native t.radius.field.md
-- radius.field.sm: 14 px. CSS var(--tg-radius-field-sm), native t.radius.field.sm
-- radius.field.xl: 16 px. CSS var(--tg-radius-field-xl), native t.radius.field.xl
-- radius.field.xs: 12 px. CSS var(--tg-radius-field-xs), native t.radius.field.xs
+- radius.card: 24 px. CSS var(--tg-radius-card), native t.radius.card. Kart, pencere ve panel
+- radius.control.lg: 20 px. CSS var(--tg-radius-control-lg), native t.radius.control.lg. 56 px yüksek kontrol
+- radius.control.md: 16 px. CSS var(--tg-radius-control-md), native t.radius.control.md. 48 px yüksek kontrol
+- radius.control.sm: 14 px. CSS var(--tg-radius-control-sm), native t.radius.control.sm. 40 px yüksek kontrol
+- radius.control.xl: 24 px. CSS var(--tg-radius-control-xl), native t.radius.control.xl. 64 px yüksek kontrol
+- radius.control.xs: 12 px. CSS var(--tg-radius-control-xs), native t.radius.control.xs. 32 px yüksek kontrol
+- radius.field.lg: 16 px. CSS var(--tg-radius-field-lg), native t.radius.field.lg. 56 px yüksek alan ve şık
+- radius.field.md: 16 px. CSS var(--tg-radius-field-md), native t.radius.field.md. 48 px yüksek alan
+- radius.field.sm: 14 px. CSS var(--tg-radius-field-sm), native t.radius.field.sm. 40 px yüksek alan
+- radius.field.xl: 16 px. CSS var(--tg-radius-field-xl), native t.radius.field.xl. 64 px yüksek alan ve şık
+- radius.field.xs: 12 px. CSS var(--tg-radius-field-xs), native t.radius.field.xs. 32 px yüksek alan
 - radius.full: 9999 px. CSS var(--tg-radius-full), native t.radius.full. Etiket, çip, ilerleme
 - radius.inner: 16 px. CSS var(--tg-radius-inner), native t.radius.inner. Kartın içindeki parça
 - scale.lifted: 1.12. CSS var(--tg-scale-lifted), native t.scale.lifted. Parmak, damla ya da çizim kalkınca
@@ -17343,22 +17376,22 @@ function Scene({ tone, title, text, action, children }: { tone: 'dusk' | 'night'
 - size.control.sm: 40 px. CSS var(--tg-size-control-sm), native t.size.control.sm. Kart içi, ikincil iş
 - size.control.xl: 64 px. CSS var(--tg-size-control-xl), native t.size.control.xl. Karşılama ve bitiş ekranı
 - size.control.xs: 32 px. CSS var(--tg-size-control-xs), native t.size.control.xs. Yalnızca adult: masaüstü tablo ve araç çubuğu
-- size.icon.lg: 48 px. CSS var(--tg-size-icon-lg), native t.size.icon.lg
-- size.icon.md: 32 px. CSS var(--tg-size-icon-md), native t.size.icon.md
-- size.icon.sm: 24 px. CSS var(--tg-size-icon-sm), native t.size.icon.sm
+- size.icon.lg: 48 px. CSS var(--tg-size-icon-lg), native t.size.icon.lg. Tek başına duran büyük ikon
+- size.icon.md: 32 px. CSS var(--tg-size-icon-md), native t.size.icon.md. Kartta ve boş ekranda ikon
+- size.icon.sm: 24 px. CSS var(--tg-size-icon-sm), native t.size.icon.sm. Butonda ve satırda ikon
 - size.touch: 48 px. CSS var(--tg-size-touch), native t.size.touch. En küçük dokunma alanı
-- sound.button: -30. not in CSS, native t.sound.button
-- sound.city-done: -15.5. not in CSS, native t.sound.cityDone
-- sound.correct: -22. not in CSS, native t.sound.correct
+- sound.button: -30. not in CSS, native t.sound.button. Buton basışı
+- sound.city-done: -15.5. not in CSS, native t.sound.cityDone. Şehir bitti
+- sound.correct: -22. not in CSS, native t.sound.correct. Doğru cevap
 - sound.music: -20. not in CSS, native t.sound.music. Kelime çalarken 12 dB iner
-- sound.not-yet: -28. not in CSS, native t.sound.notYet
-- sound.tap: -38. not in CSS, native t.sound.tap
-- sound.task-done: -18. not in CSS, native t.sound.taskDone
+- sound.not-yet: -28. not in CSS, native t.sound.notYet. "Henüz değil"
+- sound.tap: -38. not in CSS, native t.sound.tap. Küçük dokunuş
+- sound.task-done: -18. not in CSS, native t.sound.taskDone. Görev bitti
 - sound.voice: -16. not in CSS, native t.sound.voice. Kelime sesi. Ölçünün başlangıcı
 - space.2xl: 64 px. CSS var(--tg-space-2xl), native t.space['2xl']. Geniş ekranda bölümler arası
 - space.lg: 32 px. CSS var(--tg-space-lg), native t.space.lg. Kartlar arası, tablette ekran kenarı
 - space.md: 24 px. CSS var(--tg-space-md), native t.space.md. Kart iç boşluğu, telefonda ekran kenarı
-- space.none: 0 px. CSS var(--tg-space-none), native t.space.none
+- space.none: 0 px. CSS var(--tg-space-none), native t.space.none. Bitişik
 - space.sm: 16 px. CSS var(--tg-space-sm), native t.space.sm. Kart içi satırlar
 - space.xl: 48 px. CSS var(--tg-space-xl), native t.space.xl. Bölümler arası
 - space.xs: 8 px. CSS var(--tg-space-xs), native t.space.xs. İkon ile yazı, iki küçük parça arası
@@ -17376,71 +17409,71 @@ function Scene({ tone, title, text, action, children }: { tone: 'dusk' | 'night'
 - text.disabled: light #5f5180, dark #b596e9, light-high #4a3175, dark-high #d7cbf7. CSS var(--tg-text-disabled), native t.text.disabled. Pasif kontrolün yazısı. Okunur kalır
 - text.inverse: light #ffffff, dark #3a2462, light-high #ffffff, dark-high #3a2462. CSS var(--tg-text-inverse), native t.text.inverse. Ters zeminde metin
 - text.link: light #7345c4, dark #d7cbf7, light-high #3a2462, dark-high #e3ddfc. CSS var(--tg-text-link), native t.text.link. Bağlantı ve sessiz buton. Bağlantının altı çizilidir
-- text.on-accent: #3a2462. CSS var(--tg-text-on-accent), native t.text.onAccent
+- text.on-accent: #3a2462. CSS var(--tg-text-on-accent), native t.text.onAccent. Street Light dolgunun üstünde
 - text.on-correct: #3a2462. CSS var(--tg-text-on-correct), native t.text.onCorrect. City Park üstünde. Beyaz yazılmaz
-- text.on-correct-strong: light #ffffff, dark #3a2462, light-high #ffffff, dark-high #3a2462. CSS var(--tg-text-on-correct-strong), native t.text.onCorrectStrong
-- text.on-correct-subtle: light #3a2462, dark #f7f5ff, light-high #3a2462, dark-high #f7f5ff. CSS var(--tg-text-on-correct-subtle), native t.text.onCorrectSubtle
-- text.on-critical: light #ffffff, dark #3a2462, light-high #ffffff, dark-high #3a2462. CSS var(--tg-text-on-critical), native t.text.onCritical
-- text.on-critical-subtle: light #3a2462, dark #f7f5ff, light-high #3a2462, dark-high #f7f5ff. CSS var(--tg-text-on-critical-subtle), native t.text.onCriticalSubtle
-- text.on-info: light #ffffff, dark #3a2462, light-high #ffffff, dark-high #3a2462. CSS var(--tg-text-on-info), native t.text.onInfo
-- text.on-info-subtle: light #3a2462, dark #f7f5ff, light-high #3a2462, dark-high #f7f5ff. CSS var(--tg-text-on-info-subtle), native t.text.onInfoSubtle
-- text.on-inverse: light #ffffff, dark #3a2462, light-high #ffffff, dark-high #3a2462. CSS var(--tg-text-on-inverse), native t.text.onInverse
+- text.on-correct-strong: light #ffffff, dark #3a2462, light-high #ffffff, dark-high #3a2462. CSS var(--tg-text-on-correct-strong), native t.text.onCorrectStrong. Koyu yeşil dolgunun üstünde
+- text.on-correct-subtle: light #3a2462, dark #f7f5ff, light-high #3a2462, dark-high #f7f5ff. CSS var(--tg-text-on-correct-subtle), native t.text.onCorrectSubtle. Açık yeşil zeminde
+- text.on-critical: light #ffffff, dark #3a2462, light-high #ffffff, dark-high #3a2462. CSS var(--tg-text-on-critical), native t.text.onCritical. Silme butonunun üstünde
+- text.on-critical-subtle: light #3a2462, dark #f7f5ff, light-high #3a2462, dark-high #f7f5ff. CSS var(--tg-text-on-critical-subtle), native t.text.onCriticalSubtle. Sakin silme etiketinde
+- text.on-info: light #ffffff, dark #3a2462, light-high #ffffff, dark-high #3a2462. CSS var(--tg-text-on-info), native t.text.onInfo. Bilgi dolgusunun üstünde
+- text.on-info-subtle: light #3a2462, dark #f7f5ff, light-high #3a2462, dark-high #f7f5ff. CSS var(--tg-text-on-info-subtle), native t.text.onInfoSubtle. Sakin bilgi etiketinde
+- text.on-inverse: light #ffffff, dark #3a2462, light-high #ffffff, dark-high #3a2462. CSS var(--tg-text-on-inverse), native t.text.onInverse. Ters etikette
 - text.on-media: #ffffff. CSS var(--tg-text-on-media), native t.text.onMedia. Video ve görsel üstündeki kontrol
-- text.on-neutral: light #3a2462, dark #f7f5ff, light-high #3a2462, dark-high #f7f5ff. CSS var(--tg-text-on-neutral), native t.text.onNeutral
-- text.on-neutral-strong: light #ffffff, dark #3a2462, light-high #ffffff, dark-high #3a2462. CSS var(--tg-text-on-neutral-strong), native t.text.onNeutralStrong
+- text.on-neutral: light #3a2462, dark #f7f5ff, light-high #3a2462, dark-high #f7f5ff. CSS var(--tg-text-on-neutral), native t.text.onNeutral. Nötr zeminde: rozet, resim yeri, sayı
+- text.on-neutral-strong: light #ffffff, dark #3a2462, light-high #ffffff, dark-high #3a2462. CSS var(--tg-text-on-neutral-strong), native t.text.onNeutralStrong. Koyu nötr etikette
 - text.on-not-yet: #3a2462. CSS var(--tg-text-on-not-yet), native t.text.onNotYet. Street Light üstünde. Beyaz yazılmaz
-- text.on-not-yet-strong: light #ffffff, dark #3a2462, light-high #ffffff, dark-high #3a2462. CSS var(--tg-text-on-not-yet-strong), native t.text.onNotYetStrong
-- text.on-not-yet-subtle: light #3a2462, dark #f7f5ff, light-high #3a2462, dark-high #f7f5ff. CSS var(--tg-text-on-not-yet-subtle), native t.text.onNotYetSubtle
+- text.on-not-yet-strong: light #ffffff, dark #3a2462, light-high #ffffff, dark-high #3a2462. CSS var(--tg-text-on-not-yet-strong), native t.text.onNotYetStrong. Koyu "henüz değil" dolgusunun üstünde. Uygulamanın kendi parçası için
+- text.on-not-yet-subtle: light #3a2462, dark #f7f5ff, light-high #3a2462, dark-high #f7f5ff. CSS var(--tg-text-on-not-yet-subtle), native t.text.onNotYetSubtle. Sarı "henüz değil" zemininde
 - text.on-primary: light #ffffff, dark #3a2462, light-high #ffffff, dark-high #3a2462. CSS var(--tg-text-on-primary), native t.text.onPrimary. Ana buton üstünde
-- text.on-primary-subtle: light #3a2462, dark #f7f5ff, light-high #3a2462, dark-high #f7f5ff. CSS var(--tg-text-on-primary-subtle), native t.text.onPrimarySubtle
-- text.on-secondary: light #3a2462, dark #f7f5ff, light-high #3a2462, dark-high #f7f5ff. CSS var(--tg-text-on-secondary), native t.text.onSecondary
+- text.on-primary-subtle: light #3a2462, dark #f7f5ff, light-high #3a2462, dark-high #f7f5ff. CSS var(--tg-text-on-primary-subtle), native t.text.onPrimarySubtle. Açık mor yastığın üstünde
+- text.on-secondary: light #3a2462, dark #f7f5ff, light-high #3a2462, dark-high #f7f5ff. CSS var(--tg-text-on-secondary), native t.text.onSecondary. İkincil butonun ve çipin üstünde
 - text.soft: light #5f5180, dark #d7cbf7, light-high #4a3175, dark-high #e3ddfc. CSS var(--tg-text-soft), native t.text.soft. Yardımcı metin
 - tilt.mark: child 8, adult 0. CSS var(--tg-tilt-mark), native t.tilt.mark. İşaret damga gibi eğik gelir, düz oturur
 - tilt.paw: 16. CSS var(--tg-tilt-paw), native t.tilt.paw. Dev pati izinin duruşu
 - tilt.stamp: 9. CSS var(--tg-tilt-stamp), native t.tilt.stamp. Damganın en çok döndüğü açı, iki yöne
-- tone.coral.paw: light #ffc2b7, dark #6b2f49, light-high #ffc2b7, dark-high #6b2f49. CSS var(--tg-tone-coral-paw), native t.tone.coral.paw
-- tone.coral.surface: light #ffd4cc, dark #5f2840, light-high #ffd4cc, dark-high #5f2840. CSS var(--tg-tone-coral-surface), native t.tone.coral.surface
-- tone.dusk.paw: light #a98ae0, dark #5b4386, light-high #b596e9, dark-high #5b4386. CSS var(--tg-tone-dusk-paw), native t.tone.dusk.paw
+- tone.coral.paw: light #ffc2b7, dark #6b2f49, light-high #ffc2b7, dark-high #6b2f49. CSS var(--tg-tone-coral-paw), native t.tone.coral.paw. Mercan zeminin dev izi
+- tone.coral.surface: light #ffd4cc, dark #5f2840, light-high #ffd4cc, dark-high #5f2840. CSS var(--tg-tone-coral-surface), native t.tone.coral.surface. Mercan zemin
+- tone.dusk.paw: light #a98ae0, dark #5b4386, light-high #b596e9, dark-high #5b4386. CSS var(--tg-tone-dusk-paw), native t.tone.dusk.paw. Dusk zeminin dev izi
 - tone.dusk.surface: light #b596e9, dark #4a3175, light-high #d7cbf7, dark-high #4a3175. CSS var(--tg-tone-dusk-surface), native t.tone.dusk.surface. Karşılama ekranı
-- tone.lilac.paw: light #d7cbf7, dark #3a2462, light-high #d7cbf7, dark-high #3a2462. CSS var(--tg-tone-lilac-paw), native t.tone.lilac.paw
+- tone.lilac.paw: light #d7cbf7, dark #3a2462, light-high #d7cbf7, dark-high #3a2462. CSS var(--tg-tone-lilac-paw), native t.tone.lilac.paw. Lila zeminin dev izi
 - tone.lilac.surface: light #e3ddfc, dark #2f1d52, light-high #e3ddfc, dark-high #2f1d52. CSS var(--tg-tone-lilac-surface), native t.tone.lilac.surface. Yükleniyor ekranı
-- tone.mint.paw: light #b0e4bb, dark #1d502e, light-high #b0e4bb, dark-high #1d502e. CSS var(--tg-tone-mint-paw), native t.tone.mint.paw
-- tone.mint.surface: light #c8f0d0, dark #194829, light-high #c8f0d0, dark-high #194829. CSS var(--tg-tone-mint-surface), native t.tone.mint.surface
+- tone.mint.paw: light #b0e4bb, dark #1d502e, light-high #b0e4bb, dark-high #1d502e. CSS var(--tg-tone-mint-paw), native t.tone.mint.paw. Yeşil zeminin dev izi
+- tone.mint.surface: light #c8f0d0, dark #194829, light-high #c8f0d0, dark-high #194829. CSS var(--tg-tone-mint-surface), native t.tone.mint.surface. Yeşil zemin
 - tone.morning.paw: light #efe8fb, dark #2f1d52, light-high #efe8fb, dark-high #2f1d52. CSS var(--tg-tone-morning-paw), native t.tone.morning.paw. Yüzeyin dev izi: zeminin bir ton yanı
 - tone.morning.surface: light #f7f5ff, dark #241640, light-high #f7f5ff, dark-high #241640. CSS var(--tg-tone-morning-surface), native t.tone.morning.surface. Marka yüzeyi
-- tone.night.paw: #4a3175. CSS var(--tg-tone-night-paw), native t.tone.night.paw
+- tone.night.paw: #4a3175. CSS var(--tg-tone-night-paw), native t.tone.night.paw. Gece zemininin dev izi
 - tone.night.surface: #3a2462. CSS var(--tg-tone-night-surface), native t.tone.night.surface. İlk damga ve gün bitti ekranı. İçi koyu mod sayılır
-- tone.paper.paw: light #ffe7bf, dark #593d46, light-high #ffe7bf, dark-high #593d46. CSS var(--tg-tone-paper-paw), native t.tone.paper.paw
+- tone.paper.paw: light #ffe7bf, dark #593d46, light-high #ffe7bf, dark-high #593d46. CSS var(--tg-tone-paper-paw), native t.tone.paper.paw. Pasaport kâğıdının dev izi
 - tone.paper.surface: light #fff4e0, dark #4e353d, light-high #fff4e0, dark-high #4e353d. CSS var(--tg-tone-paper-surface), native t.tone.paper.surface. Pasaport ve boş ekran
-- tone.passport.paw: light #7345c4, dark #633da4, light-high #4a3175, dark-high #4a3175. CSS var(--tg-tone-passport-paw), native t.tone.passport.paw
+- tone.passport.paw: light #7345c4, dark #633da4, light-high #4a3175, dark-high #4a3175. CSS var(--tg-tone-passport-paw), native t.tone.passport.paw. Passport zeminin dev izi
 - tone.passport.surface: light #8350da, dark #7345c4, light-high #633da4, dark-high #633da4. CSS var(--tg-tone-passport-surface), native t.tone.passport.surface. Yolculuk ekranı. İçi koyu mod sayılır
-- tone.street-light.paw: #f5c94a. CSS var(--tg-tone-street-light-paw), native t.tone.streetLight.paw
+- tone.street-light.paw: #f5c94a. CSS var(--tg-tone-street-light-paw), native t.tone.streetLight.paw. Street Light zeminin dev izi
 - tone.street-light.surface: #ffd966. CSS var(--tg-tone-street-light-surface), native t.tone.streetLight.surface. Tek vurgu alanı. İçi açık mod sayılır
-- tone.sun.paw: light #ffe292, dark #594112, light-high #ffe292, dark-high #594112. CSS var(--tg-tone-sun-paw), native t.tone.sun.paw
+- tone.sun.paw: light #ffe292, dark #594112, light-high #ffe292, dark-high #594112. CSS var(--tg-tone-sun-paw), native t.tone.sun.paw. Sarı zeminin dev izi
 - tone.sun.surface: light #ffecb3, dark #4f390f, light-high #ffecb3, dark-high #4f390f. CSS var(--tg-tone-sun-surface), native t.tone.sun.surface. Ebeveyn kapısı ve bağlantı yok ekranı
 - type.body: Atkinson Hyperlegible Next 400, 18/1.5. CSS var(--tg-type-body), native t.type.body. Metin
 - type.body-strong: Atkinson Hyperlegible Next 700, 18/1.5. CSS var(--tg-type-body-strong), native t.type.bodyStrong. Metin içinde vurgu
 - type.card.narrow: Baloo 2 700, 22/1.2. CSS var(--tg-type-card-narrow), native t.type.card.narrow. Kart adı
-- type.card.wide: child Baloo 2 700, 28/1.2, adult Baloo 2 700, 22/1.2. CSS var(--tg-type-card-wide), native t.type.card.wide
-- type.control.lg: Atkinson Hyperlegible Next 700, 20/1.2. CSS var(--tg-type-control-lg), native t.type.control.lg
-- type.control.md: Atkinson Hyperlegible Next 700, 18/1.2. CSS var(--tg-type-control-md), native t.type.control.md
-- type.control.sm: Atkinson Hyperlegible Next 700, 16/1.2. CSS var(--tg-type-control-sm), native t.type.control.sm
-- type.control.xl: Atkinson Hyperlegible Next 700, 20/1.2. CSS var(--tg-type-control-xl), native t.type.control.xl
-- type.control.xs: Atkinson Hyperlegible Next 700, 15/1.2. CSS var(--tg-type-control-xs), native t.type.control.xs
+- type.card.wide: child Baloo 2 700, 28/1.2, adult Baloo 2 700, 22/1.2. CSS var(--tg-type-card-wide), native t.type.card.wide. Kart başlığı, 840 px ve üstü kapta
+- type.control.lg: Atkinson Hyperlegible Next 700, 20/1.2. CSS var(--tg-type-control-lg), native t.type.control.lg. 56 px yüksek kontrolün yazısı
+- type.control.md: Atkinson Hyperlegible Next 700, 18/1.2. CSS var(--tg-type-control-md), native t.type.control.md. 48 px yüksek kontrolün yazısı
+- type.control.sm: Atkinson Hyperlegible Next 700, 16/1.2. CSS var(--tg-type-control-sm), native t.type.control.sm. 40 px yüksek kontrolün yazısı
+- type.control.xl: Atkinson Hyperlegible Next 700, 20/1.2. CSS var(--tg-type-control-xl), native t.type.control.xl. 64 px yüksek kontrolün yazısı
+- type.control.xs: Atkinson Hyperlegible Next 700, 15/1.2. CSS var(--tg-type-control-xs), native t.type.control.xs. 32 px yüksek kontrolün yazısı
 - type.display.narrow: Baloo 2 700, 36/1.1. CSS var(--tg-type-display-narrow), native t.type.display.narrow. Ekran başlığı, 840 px’ten dar kapta
 - type.display.wide: child Baloo 2 700, 64/1.1, adult Baloo 2 700, 36/1.1. CSS var(--tg-type-display-wide), native t.type.display.wide. Ekran başlığı, 840 px ve üstü kapta
-- type.field.lg: Atkinson Hyperlegible Next 400, 18/1.2. CSS var(--tg-type-field-lg), native t.type.field.lg
-- type.field.md: Atkinson Hyperlegible Next 400, 18/1.2. CSS var(--tg-type-field-md), native t.type.field.md
-- type.field.sm: Atkinson Hyperlegible Next 400, 16/1.2. CSS var(--tg-type-field-sm), native t.type.field.sm
-- type.field.xl: Atkinson Hyperlegible Next 400, 20/1.2. CSS var(--tg-type-field-xl), native t.type.field.xl
-- type.field.xs: Atkinson Hyperlegible Next 400, 16/1.2. CSS var(--tg-type-field-xs), native t.type.field.xs. 16 px altına inmez: iOS Safari sayfayı büyütür
+- type.field.lg: Atkinson Hyperlegible Next 400, 18/1.2. CSS var(--tg-type-field-lg), native t.type.field.lg. 56 px yüksek alanın yazısı
+- type.field.md: Atkinson Hyperlegible Next 400, 18/1.2. CSS var(--tg-type-field-md), native t.type.field.md. 48 px yüksek alanın yazısı
+- type.field.sm: Atkinson Hyperlegible Next 400, 16/1.2. CSS var(--tg-type-field-sm), native t.type.field.sm. 40 px yüksek alanın yazısı
+- type.field.xl: Atkinson Hyperlegible Next 400, 20/1.2. CSS var(--tg-type-field-xl), native t.type.field.xl. 64 px yüksek alanın yazısı
+- type.field.xs: Atkinson Hyperlegible Next 400, 16/1.2. CSS var(--tg-type-field-xs), native t.type.field.xs. 32 px yüksek alanın yazısı
 - type.helper: Atkinson Hyperlegible Next 400, 15/1.4. CSS var(--tg-type-helper), native t.type.helper. Yardımcı metin. En küçük yazı
 - type.helper-strong: Atkinson Hyperlegible Next 700, 15/1.4. CSS var(--tg-type-helper-strong), native t.type.helperStrong. Etiket ve sayaç
 - type.label: Atkinson Hyperlegible Next 700, 18/1.3. CSS var(--tg-type-label), native t.type.label. Form etiketi, liste satırının adı
 - type.number: Atkinson Hyperlegible Next 700, 28/1.2. CSS var(--tg-type-number), native t.type.number. Büyük sayı: tuş takımı, rapor, sayaç
 - type.question: child Atkinson Hyperlegible Next 700, 20/1.3, adult Atkinson Hyperlegible Next 700, 18/1.3. CSS var(--tg-type-question), native t.type.question. Soru cümlesi
 - type.title.narrow: Baloo 2 700, 28/1.1. CSS var(--tg-type-title-narrow), native t.type.title.narrow. Bölüm başlığı
-- type.title.wide: child Baloo 2 700, 44/1.1, adult Baloo 2 700, 28/1.1. CSS var(--tg-type-title-wide), native t.type.title.wide
+- type.title.wide: child Baloo 2 700, 44/1.1, adult Baloo 2 700, 28/1.1. CSS var(--tg-type-title-wide), native t.type.title.wide. Ekran başlığı, 840 px ve üstü kapta
 - type.word: Atkinson Hyperlegible Next 700, 36/1.2. CSS var(--tg-type-word), native t.type.word. Öğretilen kelime
 
 # Icons

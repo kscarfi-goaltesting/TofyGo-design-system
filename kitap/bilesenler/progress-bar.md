@@ -60,7 +60,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -152,6 +152,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
+## Boylar
+
+| Boy | Yükseklik | Varsayılan |
+| --- | --- | --- |
+| **sm** | 8 px |  |
+| **md** | 12 px | Her ekranda |
+| **lg** | 20 px |  |
+
 ## Davranış
 
 | Durum | Ne olur |
@@ -160,6 +168,9 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Süresi bilinmeyen** | Sayı yerine "In progress" yazar, parça gidip gelir. |
 | **Uzun ad** | Alt satıra iner, sayı sağ altta kalır. |
 | **Gizli ad** | `hideLabel` ile sayı çubuğun yanına geçer. Ekran okuyucu adı yine söyler. |
+| **Dar kap** | Çubuk kapla kısalır, sayı bölünmez. Adın yanında yer yoksa sayı sağ altta kalır. |
+| **Boş hâl** | Sıfırda çubuk boş görünür ve sayı yazar. Süresi bilinmeyen işte `value={null}` verilir. `max` henüz gelmediyse çubuk boş durur. |
+| **Hata hâli** | Çubuk hatayı göstermez, geldiği yerde durur. Nedenini yanındaki `Alert` söyler. |
 
 ## Hareket
 
@@ -168,6 +179,107 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Değer artınca** | Çubuk sağa kayar. Kabı kıpırdamaz. | `motion.progress` |
 | **Dolunca** | Sayının yanında yeşil işaret oturur. | `motion.check` |
 | **Süre bilinmiyorsa** | Parça gidip gelir. Azaltılmış harekette başta durur. | `motion.loading` |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="progress-bar.css" %}
+```css
+/* Dolunca */
+.progress-bar__mark {
+  animation: tg-settle var(--tg-motion-check) backwards;
+}
+```
+{% endcode %}
+
+{% code title="Bileşenle" %}
+```tsx
+<ProgressBar label="Loading" value={null} />
+```
+{% endcode %}
+
+{% code title="Çubuğun dolması" %}
+```css
+.bar {
+  overflow: clip;
+  inline-size: 16rem; /* token-dışı: örneğin ölçüsü */
+  block-size: 20px; /* token-dışı: örneğin ölçüsü */
+  border-radius: var(--tg-radius-full);
+  background-color: var(--tg-fill-progress-empty);
+}
+
+.bar__fill {
+  block-size: 100%;
+  border-radius: inherit;
+  background-color: var(--tg-fill-progress-full);
+
+  /* Genişlik değil konum canlanır: sayfa yeniden dizilmez. */
+  transform: translateX(calc((var(--ratio) - 1) * 100%));
+  transition: transform var(--tg-motion-progress);
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { ProgressBar, animate, settleFrom, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Dolunca
+<Animated.View style={animate([settleFrom(t.scale.mark), t.motion.check])} />
+
+// Süre bilinmiyorsa
+<ProgressBar label="Loading" value={null} />
+```
+{% endcode %}
+
+{% code title="Çubuğun dolması" %}
+```tsx
+import { useState } from 'react';
+import { View } from 'react-native';
+import Animated from 'react-native-reanimated';
+import { Button, Stack, transition, useTokens } from '@tofygo/react-native';
+
+export default function Bar() {
+  const t = useTokens();
+  const [done, setDone] = useState(2);
+
+  return (
+    <Stack gap="sm">
+      <View
+        accessibilityRole="progressbar"
+        accessibilityLabel="Lesson"
+        accessibilityValue={{ min: 0, max: 10, now: done }}
+        // token-dışı: örneğin ölçüsü
+        style={{ width: 256, height: 20, overflow: 'hidden', borderRadius: t.radius.full, backgroundColor: t.fill.progress.empty }}
+      >
+        <Animated.View
+          style={[
+            // Genişlik değil konum canlanır: ekran yeniden dizilmez.
+            { height: '100%', borderRadius: t.radius.full, backgroundColor: t.fill.progress.full, transform: [{ translateX: `${(done / 10 - 1) * 100}%` }] },
+            transition(t.motion.progress, 'transform'),
+          ]}
+        />
+      </View>
+      <Button size="sm" variant="secondary" onPress={() => setDone(done === 10 ? 2 : done + 1)}>
+        Next
+      </Button>
+    </Stack>
+  );
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -284,17 +396,17 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
+| `progress.empty` | açık `#d7cbf7`, koyu `#5b4386` | `fill.progress.empty` |
+| `progress.full` | açık `#8350da`, koyu `#b596e9` | `fill.progress.full` |
+| `progress.height.sm` | 8 px |  |
+| `progress.height.md` | 12 px |  |
+| `progress.height.lg` | 20 px |  |
+| `progress.radius` | 9999 px | `radius.full` |
 | `progress-bar.gap` | 8 px | `space.xs` |
 | `progress-bar.label` | Atkinson Hyperlegible Next 700, 18/1.3 | `type.label` |
 | `progress-bar.space` | 16 px | `space.sm` |
 | `progress-bar.value` | Atkinson Hyperlegible Next 700, 15/1.4 | `type.helper-strong` |
 | `progress-bar.wait-width` | 0.4 |  |
-| `progress.empty` | açık `#d7cbf7`, koyu `#5b4386` | `fill.progress.empty` |
-| `progress.full` | açık `#8350da`, koyu `#b596e9` | `fill.progress.full` |
-| `progress.height.lg` | 20 px |  |
-| `progress.height.md` | 12 px |  |
-| `progress.height.sm` | 8 px |  |
-| `progress.radius` | 9999 px | `radius.full` |
 
 </details>
 

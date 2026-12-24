@@ -58,7 +58,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -181,6 +181,9 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Uzun soru** | Cümle alt satıra iner, buton ortada kalır. Satırlar dengeli bölünür. |
 | **Sorunun sırası** | `position` ekranda görünmez, okuyucu sorudan önce söyler. Görünen sıra LessonProgress içindedir. |
 | **Yeniden dinleme** | Çalarken basınca cümle baştan başlar. Sınırı ve sayacı yoktur. |
+| **Dar kap** | Buton solda kalır, cümle yanındaki yere sarılır. |
+| **Boş hâl** | Ses verilmezse buton çizilmez ve cümle başa gelir. Soru cümlesi her zaman vardır. |
+| **Hata hâli** | Ses gelmezse buton bunu söyler ve dokununca yeniden dener. Soru yazıyla okunur kalır. |
 
 ## Hareket
 

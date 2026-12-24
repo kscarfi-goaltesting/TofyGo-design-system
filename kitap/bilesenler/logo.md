@@ -59,7 +59,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -150,6 +150,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
+## Boylar
+
+| Boy | Yükseklik | Varsayılan |
+| --- | --- | --- |
+| **sm** | 32 px |  |
+| **md** | 48 px | Her ekranda |
+| **lg** | 96 px |  |
+
 ## Davranış
 
 | Durum | Ne olur |
@@ -157,8 +165,11 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Boy** | Boy, yazının yüksekliğidir: 32, 48 ve 96 px. Simge buna göre büyür. |
 | **Renk** | Açık yüzeyde iki renk, gecede açık renkler, dolu renkli yüzeyde tek renk olur. Seçmek gerekmez. |
 | **Zemin** | Yalnızca düz renkte durur. Fotoğrafın ve desenin üstüne konmaz, çünkü açık ve koyu yerler harfleri böler. |
-| **Dar kap** | Sığmazsa oranını bozmadan küçülür. 64 px altına inecekse `app-icon` kullanılır. |
-| **Tek renk** | `mono` yalnızca yazıyı çizer. Uygulama simgesinin tek renkli hâli yoktur. |
+| **Dar kap** | Sığmazsa oranını bozmadan küçülür. 64 px altında harfler okunmaz, kendiliğinden uygulama simgesine geçer. Yer açılınca yazı döner. |
+| **Tek renk** | `mono` yalnızca yazıyı çizer. Uygulama simgesinin tek renkli hâli yoktur, bu yüzden dar kapta da yazı kalır. |
+| **Uzun metin** | Yoktur: logo tek bir çizimdir, dile göre değişmez. |
+| **Boş hâl** | Yoktur: logo hiçbir şey beklemeden çizilir. |
+| **Hata hâli** | Yoktur: çizim paketin içindedir, sonradan inmez. |
 
 ## Hareket
 
@@ -270,9 +281,9 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | --- | --- | --- |
 | `logo.color.go` | açık `#8350da`, koyu `#b596e9` | `logo.go` |
 | `logo.color.tofy` | açık `#3a2462`, koyu `#ffffff` | `logo.tofy` |
-| `logo.height.lg` | 96 px |  |
-| `logo.height.md` | 48 px |  |
 | `logo.height.sm` | 32 px |  |
+| `logo.height.md` | 48 px |  |
+| `logo.height.lg` | 96 px |  |
 
 </details>
 
@@ -280,4 +291,4 @@ Doğrudan okuduğu anlamsal değerler: `text.default`
 
 ## Yakın bileşenler
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>Surface</strong></td><td>Markanın tek renkli büyük yüzeyi ve köşesinden taşan dev pati izi.</td><td><a href="surface.md">surface.md</a></td><td></td></tr><tr><td><strong>PageHeader</strong></td><td>Ekranın adı, geri butonu ve en fazla bir yan iş.</td><td><a href="page-header.md">page-header.md</a></td><td></td></tr><tr><td><strong>TofyStage</strong></td><td>Tofy’nin sahnesi: on altı hareketinden birini doğru yerde ve bir kez oynatır.</td><td><a href="tofy-stage.md">tofy-stage.md</a></td><td></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>Surface</strong></td><td>Markanın tek renkli büyük yüzeyi ve köşesinden taşan dev pati izi.</td><td><a href="surface.md">surface.md</a></td><td></td></tr><tr><td><strong>PageHeader</strong></td><td>Ekranın adı, geri butonu ve en fazla bir yan iş.</td><td><a href="page-header.md">page-header.md</a></td><td></td></tr><tr><td><strong>TofyStage</strong></td><td>Tofy’nin sahnesi: on altı hareketinden birini bir kez oynatır ya da onu dört pozdan birinde tutar.</td><td><a href="tofy-stage.md">tofy-stage.md</a></td><td></td></tr></tbody></table>

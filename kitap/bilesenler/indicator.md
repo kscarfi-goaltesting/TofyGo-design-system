@@ -60,7 +60,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -151,15 +151,25 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
+## Boylar
+
+| Boy | Ölçü | Köşe | Yan boşluk | Yazı | Varsayılan |
+| --- | --- | --- | --- | --- | --- |
+| **sm** | 12 px | Tam yuvarlak | 4 px | 15 px kalın |  |
+| **md** | 16 px | Tam yuvarlak | 4 px | 15 px kalın | Her ekranda |
+
 ## Davranış
 
 | Durum | Ne olur |
 | --- | --- |
-| **Yeni bir şey yokken** | `visible={false}` verilir. Nokta gider, yeri kalır, sayfa kaymaz. |
+| **Boş hâl** | Yeni bir şey yokken `visible={false}` verilir. Nokta gider, yeri kalır, sayfa kaymaz. |
 | **Yer** | Noktanın merkezi parçanın köşe eğrisine oturur. Yuvarlakta da yumuşak köşede de havada kalmaz. |
 | **Tek başına** | Parça verilmezse yazının başında bir satır işareti gibi durur. |
 | **Sayı** | Yalnızca yetişkin ekranında yazılır. 9'dan fazlası "9+" olur, 0 ise nokta çizilmez. |
 | **Dokunma** | Nokta dokunuşu kesmez, dokunuş altındaki butona gider. |
+| **Dar kap** | Nokta parçanın köşesine bağlıdır, kap daralınca onunla birlikte gelir. |
+| **Uzun metin** | Yoktur: noktanın yazısı görünmez. Sayı en fazla “9+” olur. |
+| **Hata hâli** | Yoktur: nokta yalnızca yeniyi haber verir. Hata `Alert` ile anlatılır. |
 
 ## Hareket
 
@@ -281,15 +291,15 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `indicator.count.md` | 24 px |  |
 | `indicator.count.sm` | 20 px |  |
+| `indicator.count.md` | 24 px |  |
 | `indicator.fill` | açık `#8350da`, koyu `#b596e9` | `fill.primary.default` |
 | `indicator.gap` | 2 px |  |
-| `indicator.padding` | 4 px |  |
+| `indicator.padding` | 4 px | `inner.xs` |
 | `indicator.paper` | açık `#ffffff`, koyu `#2f1d52` | `surface.default` |
 | `indicator.radius` | 9999 px | `radius.full` |
-| `indicator.size.md` | 16 px |  |
 | `indicator.size.sm` | 12 px |  |
+| `indicator.size.md` | 16 px |  |
 | `indicator.text` | açık `#ffffff`, koyu `#3a2462` | `text.on-primary` |
 | `indicator.type` | Atkinson Hyperlegible Next 700, 15/1.2 | `type.control.xs` |
 

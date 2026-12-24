@@ -60,7 +60,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -153,15 +153,27 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
+## Boylar
+
+| Boy | Yükseklik | Köşe | Ara | Varsayılan |
+| --- | --- | --- | --- | --- |
+| **xs** | 32 px | 12 px | 24 px |  |
+| **sm** | 40 px | 14 px | 16 px |  |
+| **md** | 48 px | 16 px | 8 px | Yetişkin |
+
 ## Davranış
 
 | Durum | Ne olur |
 | --- | --- |
-| **Sığmayan işler** | Sondan başlayarak "More" menüsüne geçer. Kap genişleyince geri gelir. |
+| **Dar kap** | Sığmayan işler sondan başlayarak “More” menüsüne geçer. Kap genişleyince geri gelir. |
 | **Sıra** | En çok kullanılanı başa koy: dar ekranda yalnızca baştakiler görünür kalır. |
+| **Aradaki boşluk** | Her boyda dokunma alanları arasında 8 piksel kalır. Küçük butonların görünen arası bu yüzden daha açıktır. |
 | **Ayraç** | Sıranın ucuna denk gelen ayraç çizilmez. |
 | **Genişlik** | Bulunduğu kabın bütün genişliğini alır. Yanındaki başlıkla aynı satırda kalan yeri kullanır. |
 | **Kapalı iş** | Yerinde kalır ve odak alır, basınca bir şey yapmaz. |
+| **Uzun metin** | Adlar satırda görünmez, ikonun ipucunda yazar. “More” menüsünde uzun ad alt satıra iner. |
+| **Boş hâl** | Yoktur: iş yoksa araç çubuğu da konmaz. Kullanılamayan iş yerinde kapalı durur. |
+| **Hata hâli** | Çubuk hatayı göstermez. Yarıda kalan işi `Toast` söyler. |
 
 ## Hareket
 
@@ -169,6 +181,61 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | --- | --- | --- |
 | **Butona basınca** | Buton iner, ikonun kendi hareketi varsa bir kez oynar. | `motion.press-in` `motion.press-out` |
 | **Sığan buton sayısı değişince** | Hareket yoktur; pencere boyu değişirken göz yorulmaz. |  |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="toolbar.css" %}
+```css
+/* Butona basınca */
+.toolbar {
+  transition: transform var(--tg-motion-press-out);
+}
+
+.toolbar:active {
+  transform: translateY(var(--tg-offset-press));
+  transition: transform var(--tg-motion-press-in);
+}
+
+.toolbar:active .toolbar__tone {
+  opacity: 1;
+  transition: opacity var(--tg-motion-press-in);
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { transition, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Butona basınca
+<Animated.View
+  style={[
+    { transform: [{ translateY: pressed ? t.offset.press : 0 }] },
+    transition(pressed ? t.motion.pressIn : t.motion.pressOut, 'transform'),
+  ]}
+/>
+
+<Animated.View
+  style={[
+    { opacity: pressed ? 1 : 0 },
+    transition(pressed ? t.motion.pressIn : t.motion.trace, 'opacity'),
+  ]}
+/>
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -299,9 +366,9 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `toolbar.gap.md` | 4 px |  |
-| `toolbar.gap.sm` | 8 px |  |
-| `toolbar.gap.xs` | 16 px |  |
+| `toolbar.gap.xs` | 24 px | `space.md` |
+| `toolbar.gap.sm` | 16 px | `inner.lg` |
+| `toolbar.gap.md` | 8 px | `offset.touch` |
 | `toolbar.selected` | açık `#efe8fb`, koyu `#4a3175` | `surface.selected` |
 | `toolbar.separator` | açık `#d7cbf7`, koyu `#5b4386` | `border.divider` |
 | `toolbar.separator-height` | 24 px |  |

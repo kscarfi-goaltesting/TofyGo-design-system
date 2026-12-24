@@ -59,7 +59,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -159,12 +159,55 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Dokunma** | Bilgi butonuna dokununca açılır. İş yapan butonda yarım saniye basılı tutunca açılır ve butonun işi yapılmaz. |
 | **Yer yoksa** | Karşı yana geçer ve ekranın kenarından 8 px içeride kalır. |
 | **Menüyle birlikte** | Menü açan butonu da sarabilir. İkisi aynı butona bağlanır. |
+| **Dar kap** | Balon en çok 280 px genişler ve ekranın iki kenarından içeride kalır. |
+| **Uzun metin** | Cümle balonun içinde alt satıra iner. İki cümleyi aşıyorsa `Popover` kullanılır. |
+| **Boş hâl** | Yoktur: açıklaması olmayan butona sarılmaz. |
+| **Hata hâli** | Hata balonda söylenmez, çünkü dokununca kapanır. Alanın mesajı ya da `Alert` kullanılır. |
 
 ## Hareket
 
 | Ne zaman | Ne olur | Token'lar |
 | --- | --- | --- |
 | **Açılınca ve kapanınca** | Yerinde belirir ve silinir. Yol almaz. | `motion.fade` |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="tooltip.css" %}
+```css
+/* Açılınca ve kapanınca */
+.tooltip {
+  animation: tg-fade var(--tg-motion-fade) backwards;
+}
+
+.tooltip[data-closing] {
+  animation: tg-fade-out var(--tg-motion-fade) forwards;
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { animate, fade, fadeOut, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Açılınca ve kapanınca
+<Animated.View style={animate([fade, t.motion.fade])} />
+
+<Animated.View style={animate([fadeOut, t.motion.fade])} />
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -282,11 +325,11 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `overlay.edge` | 12 px |  |
+| `overlay.edge` | 12 px | `inner.md` |
 | `tooltip.fill` | açık `#3a2462`, koyu `#f7f5ff` | `surface.inverse` |
 | `tooltip.gap` | 8 px | `space.xs` |
-| `tooltip.padding` | 12 px |  |
-| `tooltip.padding-block` | 8 px |  |
+| `tooltip.padding` | 12 px | `inner.md` |
+| `tooltip.padding-block` | 8 px | `inner.sm` |
 | `tooltip.radius` | 12 px |  |
 | `tooltip.text` | açık `#ffffff`, koyu `#3a2462` | `text.inverse` |
 | `tooltip.type` | Atkinson Hyperlegible Next 400, 15/1.4 | `type.helper` |

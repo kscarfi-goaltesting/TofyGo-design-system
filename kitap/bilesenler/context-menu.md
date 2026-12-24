@@ -59,7 +59,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -150,6 +150,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
+## Boylar
+
+| Boy | Satır yüksekliği | Yan boşluk | Yazı | Genişlik | Varsayılan |
+| --- | --- | --- | --- | --- | --- |
+| **sm** | 40 px | 16 px | 16 px | 240 px |  |
+| **md** | 48 px | 16 px | 18 px | 280 px | Yetişkin |
+
 ## Davranış
 
 | Durum | Ne olur |
@@ -158,6 +165,9 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Uzun basış** | Telefonda satıra uzun basınca açılır. Kısa dokunuş satırın kendi işini yapar. |
 | **Dar pencere** | 600 px altında alttan açılan panel olur. |
 | **iPhone tarayıcısı** | Safari uzun basışı bildirmez. Orada üç nokta butonu kullanılır. |
+| **Uzun metin** | İşin adı alt satıra iner, kesilmez. Sığmayan satırlar menünün içinde kayar. |
+| **Boş hâl** | Yoktur: yapılacak iş yoksa satır menüyle sarılmaz. |
+| **Hata hâli** | Menü iş seçilince kapanır. Yarıda kalan işi `Toast` söyler. |
 
 ## Hareket
 
@@ -165,6 +175,58 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | --- | --- | --- |
 | **Açılınca** | Menü tıklanan yerden 16 px yol alarak gelir. | `motion.open` `motion.fade` |
 | **Kapanınca** | Geldiği yere daha hızlı döner. | `motion.close` `motion.fade` |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="context-menu.css" %}
+```css
+/* Açılınca */
+.context-menu__panel {
+  animation:
+    tg-rise var(--tg-motion-open) backwards,
+    tg-fade var(--tg-motion-fade) backwards;
+}
+
+/* Kapanınca */
+.context-menu[data-closing] {
+  opacity: 0;
+  transform: translateY(var(--tg-offset-enter));
+  transition:
+    transform var(--tg-motion-close),
+    opacity var(--tg-motion-close);
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { animate, fade, rise, transitions, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Açılınca
+<Animated.View style={animate([rise(t.offset.enter), t.motion.open], [fade, t.motion.fade])} />
+
+// Kapanınca
+<Animated.View
+  style={[
+    { opacity: open ? 1 : 0, transform: [{ translateY: open ? 0 : t.offset.enter }] },
+    transitions([t.motion.close, 'transform'], [t.motion.close, 'opacity']),
+  ]}
+/>
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -188,7 +250,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | <kbd>Tab</kbd> | Önce satıra, sonra menü butonuna gider. |
 | <kbd>Menü tuşu ya da Shift ve F10</kbd> | Odaktaki satırın menüsünü açar. |
 | <kbd>Yukarı ve Aşağı ok</kbd> | Menünün satırları arasında gezer. |
-| <kbd>Escape</kbd> | Menüyü kapatır. |
+| <kbd>Escape</kbd> | Menüyü kapatır. Odak açıldığı yere döner: satıra ya da butona. |
 
 - Hiçbir iş yalnızca sağ tıkla ya da uzun basışla yapılmaz.
 

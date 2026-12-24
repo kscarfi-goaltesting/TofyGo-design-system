@@ -58,7 +58,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -154,6 +154,9 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | --- | --- |
 | **Oran** | `1:1`, `4:3`, `3:2` ve `16:9`. Varsayılan 4:3, öğretim görsellerinin oranıdır. |
 | **Uzun içerik** | Oran en küçük boydur. İçerik sığmazsa kap uzar, hiçbir şey kesilmez. |
+| **Dar kap** | Kabının genişliğini alır, yüksekliği orandan gelir. Daralınca birlikte küçülür. |
+| **Boş hâl** | Oran yerini korur, bu yüzden içerik gelmeden de sayfa kaymaz. |
+| **Hata hâli** | Yoktur: boş bir çerçevedir. Gelmeyen görseli içindeki `Image` anlatır. |
 
 ## Hareket
 

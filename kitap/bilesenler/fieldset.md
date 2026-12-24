@@ -59,7 +59,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -156,8 +156,11 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | Durum | Ne olur |
 | --- | --- |
 | **Kapatma** | `disabled` içindeki alanları, butonları ve iç içe grupları birlikte kapatır. |
-| **Sonuç** | Grubun `message` cümlesi en altta durur. Alanın kendi sonucu alanda kalır. |
+| **Hata hâli** | Birden çok alanı ilgilendiren `message` en altta durur. Tek alanın sonucu o alanda kalır. |
 | **Düzen** | Alanlar alt alta dizilir. Yan yana gerekiyorsa içine `Grid` konur. |
+| **Dar kap** | Alanlar zaten alt altadır, kapla birlikte daralır. |
+| **Uzun metin** | Başlık ve açıklama alt satıra iner, kesilmez. |
+| **Boş hâl** | Yoktur: içinde alan olmayan grup konmaz. |
 
 ## Hareket
 
@@ -261,7 +264,7 @@ export default function Example({ onSave }: { onSave?: () => Promise<void> }) {
 | `legend` (zorunlu) | `string` |  | Grubun adı. Her alandan önce okunur. |
 | `children` (zorunlu) | `ReactNode` |  | Birlikte cevaplanan alanlar. |
 | `description` | `string` |  | Grubun adının altındaki açıklama. |
-| `status` | `'default' \| 'correct' \| 'not-yet'` |  | Sonuç. `not-yet` düzeltilecek bir şey olduğunu ikon ve cümleyle söyler. |
+| `status` | `'default' \| 'correct' \| 'not-yet'` | `'default'` | Sonuç. `not-yet` düzeltilecek bir şey olduğunu ikon ve cümleyle söyler. |
 | `message` | `string` |  | Sonucun cümlesi: ne olduğunu ve ne yapılacağını söyler. |
 | `disabled` | `boolean` |  | İçindeki bütün alanları kapatır. |
 

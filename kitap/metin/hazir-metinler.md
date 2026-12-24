@@ -11,7 +11,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Hazır metinler
 
-Bileşenler 318 sözü hazır taşır. Sayı ve şehir adı geçen satırlarda örnek değer vardır. Birini değiştirmek için `TofyProvider` bileşenine `messages` verin.
+Bileşenler 325 sözü hazır taşır. Sayı ve şehir adı geçen satırlarda örnek değer vardır. Birini değiştirmek için `TofyProvider` bileşenine `messages` verin.
 
 ## Ortak sözler
 
@@ -131,6 +131,7 @@ Bileşenler 318 sözü hazır taşır. Sayı ve şehir adı geçen satırlarda �
 | `loading` | Loading the list | Liste yükleniyor |
 | `results` | 3 results | 3 sonuç |
 | `empty` | No match. Try fewer letters. | Sonuç yok. Daha az harf yaz. |
+| `more` | Keep typing to see more. | Devamı için yazmayı sürdür. |
 
 ## Calendar
 
@@ -399,6 +400,7 @@ Bileşenler 318 sözü hazır taşır. Sayı ve şehir adı geçen satırlarda �
 | `moved` | Place 3 of 5: London | 3. sıra, toplam 5: London |
 | `earlier` | Move earlier: 3 | Öne al: 3 |
 | `later` | Move later: 3 | Arkaya al: 3 |
+| `result` | 3 of 10 in place. Not yet. | 10 kareden 3 tanesi yerinde. Henüz değil. |
 | `correct` | In place | Yerinde |
 | `not-yet` | Not yet | Henüz değil |
 
@@ -506,6 +508,7 @@ Bileşenler 318 sözü hazır taşır. Sayı ve şehir adı geçen satırlarda �
 | --- | --- | --- |
 | `left` | Left side | Sol taraf |
 | `right` | Right side | Sağ taraf |
+| `keyboard` | Use arrow keys to move, Space to pick. | Ok tuşlarıyla gez, Boşluk tuşuyla seç. |
 | `selected` | Picked: 3. Now pick its pair. | Seçildi: 3. Şimdi eşini seç. |
 | `matched` | 3: pair found. | 3: eşi bulundu. |
 | `not-yet` | Not a pair yet. | Henüz eş değil. |
@@ -628,6 +631,10 @@ Bileşenler 318 sözü hazır taşır. Sayı ve şehir adı geçen satırlarda �
 | `walk` | Tofy is walking. | Tofy yürüyor. |
 | `pass-by` | Tofy walks past, leaving paw prints. | Tofy iz bırakarak yürüyüp geçiyor. |
 | `rest` | Tofy sits and rests, eyes closed. | Tofy oturmuş, gözleri kapalı dinleniyor. |
+| `passport` | Tofy holds out a purple passport. | Tofy mor bir pasaport uzatıyor. |
+| `suitcase` | Tofy packs a purple suitcase. | Tofy mor bir valiz hazırlıyor. |
+| `map` | Tofy looks at a map. | Tofy haritaya bakıyor. |
+| `waiting` | Tofy sits and looks up. | Tofy oturmuş, yukarı bakıyor. |
 | `greet` | Say hi to Tofy | Tofy’ye selam ver |
 
 ## SpeechBubble

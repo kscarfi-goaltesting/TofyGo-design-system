@@ -61,7 +61,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -151,6 +151,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
+## Boylar
+
+| Boy | Ölçü | Varsayılan |
+| --- | --- | --- |
+| **sm** | 24 px |  |
+| **md** | 48 px | Her ekranda |
+| **lg** | 96 px |  |
+
 ## Davranış
 
 | Durum | Ne olur |
@@ -158,6 +166,10 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **İlk saniye** | Hiçbir şey görünmez. Kısa bekleme göz kırpması gibi durmasın diye. |
 | **Renk** | Butonun içinde yazının rengini alır, boş parmaklar aynı rengin soluğudur. |
 | **Boylar** | 24, 48 ve 96 px. En küçüğü buton ve satır içindir. |
+| **Dar kap** | Boyu değişmez, dar kapta ezilmez. |
+| **Uzun metin** | Yoktur: sözü görünmez, ekran okuyucu söyler. Görünen bir cümle için `LoadingPaws` kullanılır. |
+| **Boş hâl** | Yoktur: beklenen bir şey yoksa konmaz. |
+| **Hata hâli** | Kendisi durmaz: iş yarıda kalınca uygulama onu kaldırır. Yerine `Alert` ya da `OfflineState` gelir. |
 
 ## Hareket
 
@@ -166,6 +178,48 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Beklerken** | Parmaklar yarım saniye arayla kalkar, basar ve dolar. Dördü dolunca birlikte boşalır. | `motion.loading` `delay.loading-toe` |
 | **Belirirken** | 150 ms’de görünür. | `motion.fade` |
 | **Azaltılmış harekette** | Dolu pati durur, yanındaki yazı beklendiğini söyler. | `motion.reduced` |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="spinner.css" %}
+```css
+/* Belirirken */
+.spinner {
+  animation: tg-fade var(--tg-motion-fade) backwards;
+}
+```
+{% endcode %}
+
+{% code title="Bileşenle" %}
+```tsx
+<Spinner label="Loading" />
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { Spinner, animate, fade, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Beklerken
+<Spinner label="Loading" />
+
+// Belirirken
+<Animated.View style={animate([fade, t.motion.fade])} />
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -299,9 +353,9 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | --- | --- | --- |
 | `spinner.empty` | açık `#d7cbf7`, koyu `#5b4386` | `fill.progress.empty` |
 | `spinner.full` | açık `#8350da`, koyu `#b596e9` | `fill.progress.full` |
-| `spinner.size.lg` | 96 px |  |
+| `spinner.size.sm` | 24 px | `size.icon.sm` |
 | `spinner.size.md` | 48 px |  |
-| `spinner.size.sm` | 24 px |  |
+| `spinner.size.lg` | 96 px |  |
 
 </details>
 

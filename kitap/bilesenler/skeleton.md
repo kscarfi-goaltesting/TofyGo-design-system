@@ -60,7 +60,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -158,6 +158,10 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Kısa bekleme** | İçerik bir saniyeden önce gelirse ekran okuyucu hiç konuşmaz. |
 | **Büyük yazı** | Telefonun yazı ayarı büyükse satırların yeri de büyür. |
 | **Parlama** | Yoktur. Kayan ışık dikkat dağıtır ve beklemeyi uzun gösterir. |
+| **Dar kap** | Kabını doldurur, satırlar kapla birlikte kısalır. |
+| **Uzun metin** | Yoktur: yazı taşımaz. `count` gelecek satır sayısına göre verilir. |
+| **Boş hâl** | İçerik boş gelirse kalkar ve yerine `EmptyState` konur. |
+| **Hata hâli** | İçerik gelemezse kalkar ve yerine `Alert` konur. Sonsuza kadar beklemez, bunu uygulama yapar. |
 
 ## Hareket
 

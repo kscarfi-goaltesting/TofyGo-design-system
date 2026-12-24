@@ -21,12 +21,13 @@ Bütün paketler bugün `1.0.0` numarasını taşır ve birlikte yayımlanır. D
 | React Native | Expo | 58.1.4 |
 | React Native | React Native | 0.88.2 |
 | React Native | Reanimated | 4.7.1 |
+| React Native | Worklets | 0.13.3 |
 | React Native | Gesture Handler | 3.3.0 |
 | React Native | SVG | 15.16.2 |
 | React Native | Lottie | 7.5.2 |
 
 {% hint style="info" %}
-Uygulamanızın sürümü bu aralığın dışındaysa kurulum uyarır. Aralık yalnızca denenen sürümleri kapsar.
+Uygulamanızın sürümü aralığın dışındaysa kurulum uyarır. React Native, Reanimated ve Worklets birbirine bağlıdır, onlarda aralık denenen sürümle sınırlıdır. Öbürlerinde aynı büyük sürüm yeter.
 {% endhint %}
 
 ## Sürüm yükseltirken
