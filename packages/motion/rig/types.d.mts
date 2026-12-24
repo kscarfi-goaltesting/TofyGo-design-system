@@ -20,5 +20,9 @@ export interface RigClip {
   zoom?: number;
   dx?: number;
   bg: string;
+  /** Kanal → anahtarlar [ms, değer, eğri]. Sabit değer ya da işlev de olabilir. */
+  k: Record<string, unknown>;
+  /** Göz kırpma anları, ms. */
+  blink?: number[];
 }
 export type RigPose = Record<string, number> & { lean: number; hr: number; hx: number; hy: number; x: number; y: number };

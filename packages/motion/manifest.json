@@ -1,0 +1,1291 @@
+{
+  "motions": [
+    {
+      "name": "hello",
+      "brandFile": "merhaba",
+      "duration": 2200,
+      "loop": false,
+      "fps": 60,
+      "frames": 132,
+      "stillFrame": 46,
+      "sound": "tofy-hello",
+      "cues": [
+        180
+      ],
+      "alt": {
+        "en": "Tofy smiles and waves.",
+        "tr": "Tofy gülümseyerek el sallıyor."
+      },
+      "use": "Karşılama ekranında ve uygulama açılırken.",
+      "avoid": "Her ekran açılışında yinelenmez.",
+      "files": {
+        "lottie": "lottie/hello.json",
+        "dotLottie": "dotlottie/hello.lottie",
+        "svg": "svg/hello.svg",
+        "still": "still/hello.svg",
+        "png": "still/hello.png"
+      },
+      "size": {
+        "lottie": {
+          "raw": 179189,
+          "gzip": 37844
+        },
+        "dotLottie": 38188,
+        "svg": {
+          "raw": 311746,
+          "gzip": 69695
+        },
+        "still": {
+          "raw": 12593,
+          "gzip": 4369
+        },
+        "png": 36833
+      }
+    },
+    {
+      "name": "peek-in",
+      "brandFile": "giris",
+      "duration": 2000,
+      "loop": false,
+      "fps": 60,
+      "frames": 120,
+      "stillFrame": 72,
+      "cues": [],
+      "alt": {
+        "en": "Tofy peeks over the edge.",
+        "tr": "Tofy kenardan merakla bakıyor."
+      },
+      "use": "Kartın, hikâyenin ya da boş ekranın kenarında.",
+      "avoid": "Cevap verilmeden önce soru ve şıkların yanında.",
+      "files": {
+        "lottie": "lottie/peek-in.json",
+        "dotLottie": "dotlottie/peek-in.lottie",
+        "svg": "svg/peek-in.svg",
+        "still": "still/peek-in.svg",
+        "png": "still/peek-in.png"
+      },
+      "size": {
+        "lottie": {
+          "raw": 95301,
+          "gzip": 17308
+        },
+        "dotLottie": 17654,
+        "svg": {
+          "raw": 184495,
+          "gzip": 39795
+        },
+        "still": {
+          "raw": 12581,
+          "gzip": 4118
+        },
+        "png": 26847
+      }
+    },
+    {
+      "name": "breathe",
+      "brandFile": "nefes",
+      "duration": 4000,
+      "loop": true,
+      "fps": 60,
+      "frames": 240,
+      "stillFrame": 36,
+      "cues": [],
+      "alt": {
+        "en": "Tofy stands and smiles.",
+        "tr": "Tofy ayakta duruyor, gülümsüyor."
+      },
+      "use": "TofyStage içinde, iki hareketin arasında.",
+      "avoid": "Okunan ekranda 4 saniyeden uzun sürmez.",
+      "files": {
+        "lottie": "lottie/breathe.json",
+        "dotLottie": "dotlottie/breathe.lottie",
+        "svg": "svg/breathe.svg",
+        "still": "still/breathe.svg",
+        "png": "still/breathe.png"
+      },
+      "size": {
+        "lottie": {
+          "raw": 83627,
+          "gzip": 11145
+        },
+        "dotLottie": 11490,
+        "svg": {
+          "raw": 153068,
+          "gzip": 26138
+        },
+        "still": {
+          "raw": 10485,
+          "gzip": 3274
+        },
+        "png": 34401
+      }
+    },
+    {
+      "name": "listen",
+      "brandFile": "dinle",
+      "duration": 2400,
+      "loop": true,
+      "fps": 60,
+      "frames": 144,
+      "stillFrame": 20,
+      "cues": [],
+      "alt": {
+        "en": "Tofy holds a paw to one ear.",
+        "tr": "Tofy patisini kulağına koymuş, dinliyor."
+      },
+      "use": "Ses çalarken, ekranda soru ve şık yokken.",
+      "avoid": "Cevap verilmeden önce soru ve şıkların yanında.",
+      "files": {
+        "lottie": "lottie/listen.json",
+        "dotLottie": "dotlottie/listen.lottie",
+        "svg": "svg/listen.svg",
+        "still": "still/listen.svg",
+        "png": "still/listen.png"
+      },
+      "size": {
+        "lottie": {
+          "raw": 74866,
+          "gzip": 9195
+        },
+        "dotLottie": 9536,
+        "svg": {
+          "raw": 113660,
+          "gzip": 19050
+        },
+        "still": {
+          "raw": 11092,
+          "gzip": 3275
+        },
+        "png": 35666
+      }
+    },
+    {
+      "name": "speak",
+      "brandFile": "konus",
+      "duration": 2400,
+      "loop": true,
+      "fps": 60,
+      "frames": 144,
+      "stillFrame": 62,
+      "cues": [],
+      "alt": {
+        "en": "Tofy is talking, paws open.",
+        "tr": "Tofy patilerini açmış, konuşuyor."
+      },
+      "use": "Kayıtlı bir İngilizce cümle çalarken.",
+      "avoid": "Sessiz ekranda ya da soru ve şık görünürken.",
+      "files": {
+        "lottie": "lottie/speak.json",
+        "dotLottie": "dotlottie/speak.lottie",
+        "svg": "svg/speak.svg",
+        "still": "still/speak.svg",
+        "png": "still/speak.png"
+      },
+      "size": {
+        "lottie": {
+          "raw": 181269,
+          "gzip": 27163
+        },
+        "dotLottie": 27499,
+        "svg": {
+          "raw": 308125,
+          "gzip": 60778
+        },
+        "still": {
+          "raw": 13656,
+          "gzip": 3994
+        },
+        "png": 38778
+      }
+    },
+    {
+      "name": "point",
+      "brandFile": "goster",
+      "duration": 1900,
+      "loop": false,
+      "fps": 60,
+      "frames": 114,
+      "stillFrame": 42,
+      "cues": [],
+      "alt": {
+        "en": "Tofy points to one side.",
+        "tr": "Tofy patisiyle yanı gösteriyor."
+      },
+      "use": "Sıradaki adımı ya da ilk kez görülen butonu gösterirken.",
+      "avoid": "Soru ve şık görünürken: cevabı gösterdiği sanılır.",
+      "files": {
+        "lottie": "lottie/point.json",
+        "dotLottie": "dotlottie/point.lottie",
+        "svg": "svg/point.svg",
+        "still": "still/point.svg",
+        "png": "still/point.png"
+      },
+      "size": {
+        "lottie": {
+          "raw": 123112,
+          "gzip": 23418
+        },
+        "dotLottie": 23758,
+        "svg": {
+          "raw": 236953,
+          "gzip": 53751
+        },
+        "still": {
+          "raw": 11408,
+          "gzip": 3888
+        },
+        "png": 35007
+      }
+    },
+    {
+      "name": "correct",
+      "brandFile": "dogru",
+      "duration": 900,
+      "loop": false,
+      "fps": 60,
+      "frames": 54,
+      "stillFrame": 20,
+      "sound": "tofy-correct",
+      "cues": [
+        0
+      ],
+      "alt": {
+        "en": "Tofy smiles with joy.",
+        "tr": "Tofy sevinçle gülümsüyor."
+      },
+      "use": "Yalnızca FeedbackBar içinde, doğru cevaptan sonra.",
+      "avoid": "Görev ya da şehir bitince. Orada damga, pati çakma ve zıplama var.",
+      "files": {
+        "lottie": "lottie/correct.json",
+        "dotLottie": "dotlottie/correct.lottie",
+        "svg": "svg/correct.svg",
+        "still": "still/correct.svg",
+        "png": "still/correct.png"
+      },
+      "size": {
+        "lottie": {
+          "raw": 163448,
+          "gzip": 37344
+        },
+        "dotLottie": 37681,
+        "svg": {
+          "raw": 246570,
+          "gzip": 63468
+        },
+        "still": {
+          "raw": 11381,
+          "gzip": 3914
+        },
+        "png": 33004
+      }
+    },
+    {
+      "name": "not-yet",
+      "brandFile": "henuz-degil",
+      "duration": 1500,
+      "loop": false,
+      "fps": 60,
+      "frames": 90,
+      "stillFrame": 48,
+      "sound": "tofy-not-yet",
+      "cues": [
+        200
+      ],
+      "alt": {
+        "en": "Tofy holds out a paw, smiling.",
+        "tr": "Tofy gülümsüyor ve patisini uzatıyor."
+      },
+      "use": "Yalnızca FeedbackBar içinde, “henüz değil” cevabından sonra.",
+      "avoid": "Hata mesajında ve silme uyarısında.",
+      "files": {
+        "lottie": "lottie/not-yet.json",
+        "dotLottie": "dotlottie/not-yet.lottie",
+        "svg": "svg/not-yet.svg",
+        "still": "still/not-yet.svg",
+        "png": "still/not-yet.png"
+      },
+      "size": {
+        "lottie": {
+          "raw": 103610,
+          "gzip": 18837
+        },
+        "dotLottie": 19183,
+        "svg": {
+          "raw": 190966,
+          "gzip": 42203
+        },
+        "still": {
+          "raw": 11987,
+          "gzip": 4011
+        },
+        "png": 36771
+      }
+    },
+    {
+      "name": "think",
+      "brandFile": "dusun",
+      "duration": 3200,
+      "loop": true,
+      "fps": 60,
+      "frames": 192,
+      "stillFrame": 54,
+      "sound": "tofy-think",
+      "cues": [
+        0
+      ],
+      "alt": {
+        "en": "Tofy thinks, paw on the chin.",
+        "tr": "Tofy patisi çenesinde, düşünüyor."
+      },
+      "use": "HintButton içinde, ipucu açılırken.",
+      "avoid": "Yükleme ekranında.",
+      "files": {
+        "lottie": "lottie/think.json",
+        "dotLottie": "dotlottie/think.lottie",
+        "svg": "svg/think.svg",
+        "still": "still/think.svg",
+        "png": "still/think.png"
+      },
+      "size": {
+        "lottie": {
+          "raw": 131657,
+          "gzip": 22869
+        },
+        "dotLottie": 23208,
+        "svg": {
+          "raw": 212156,
+          "gzip": 44541
+        },
+        "still": {
+          "raw": 11598,
+          "gzip": 3276
+        },
+        "png": 33353
+      }
+    },
+    {
+      "name": "found",
+      "brandFile": "sasir",
+      "duration": 1500,
+      "loop": false,
+      "fps": 60,
+      "frames": 90,
+      "stillFrame": 14,
+      "sound": "tofy-found",
+      "cues": [
+        100
+      ],
+      "alt": {
+        "en": "Tofy looks surprised and happy.",
+        "tr": "Tofy şaşırmış ve sevinmiş."
+      },
+      "use": "Yalnızca Hidden Objects oyununda, nesne bulununca.",
+      "avoid": "Sıradan bir doğru cevapta.",
+      "files": {
+        "lottie": "lottie/found.json",
+        "dotLottie": "dotlottie/found.lottie",
+        "svg": "svg/found.svg",
+        "still": "still/found.svg",
+        "png": "still/found.png"
+      },
+      "size": {
+        "lottie": {
+          "raw": 148599,
+          "gzip": 29955
+        },
+        "dotLottie": 30321,
+        "svg": {
+          "raw": 243108,
+          "gzip": 58973
+        },
+        "still": {
+          "raw": 12517,
+          "gzip": 4235
+        },
+        "png": 35288
+      }
+    },
+    {
+      "name": "stamp",
+      "brandFile": "damga",
+      "duration": 1900,
+      "loop": false,
+      "fps": 60,
+      "frames": 114,
+      "stillFrame": 54,
+      "sound": "stamp",
+      "cues": [
+        320
+      ],
+      "alt": {
+        "en": "Tofy presses a yellow paw print.",
+        "tr": "Tofy sarı bir pati izi basıyor."
+      },
+      "use": "Celebration içinde, görev bitince. Pati çakmayla dönüşümlü.",
+      "avoid": "Her soruda.",
+      "files": {
+        "lottie": "lottie/stamp.json",
+        "dotLottie": "dotlottie/stamp.lottie",
+        "svg": "svg/stamp.svg",
+        "still": "still/stamp.svg",
+        "png": "still/stamp.png"
+      },
+      "size": {
+        "lottie": {
+          "raw": 223300,
+          "gzip": 43213
+        },
+        "dotLottie": 43570,
+        "svg": {
+          "raw": 354297,
+          "gzip": 78905
+        },
+        "still": {
+          "raw": 11654,
+          "gzip": 3920
+        },
+        "png": 32794
+      }
+    },
+    {
+      "name": "high-five",
+      "brandFile": "cak",
+      "duration": 1900,
+      "loop": false,
+      "fps": 60,
+      "frames": 114,
+      "stillFrame": 72,
+      "sound": "tofy-high-five",
+      "cues": [
+        1060
+      ],
+      "alt": {
+        "en": "Tofy holds up a paw to high-five.",
+        "tr": "Tofy pati çakmak için patisini kaldırmış."
+      },
+      "use": "Celebration içinde, görev bitince. Damgayla dönüşümlü.",
+      "avoid": "Her soruda.",
+      "files": {
+        "lottie": "lottie/high-five.json",
+        "dotLottie": "dotlottie/high-five.lottie",
+        "svg": "svg/high-five.svg",
+        "still": "still/high-five.svg",
+        "png": "still/high-five.png"
+      },
+      "size": {
+        "lottie": {
+          "raw": 165349,
+          "gzip": 32808
+        },
+        "dotLottie": 33170,
+        "svg": {
+          "raw": 290727,
+          "gzip": 63855
+        },
+        "still": {
+          "raw": 12269,
+          "gzip": 4290
+        },
+        "png": 38244
+      }
+    },
+    {
+      "name": "jump",
+      "brandFile": "zipla",
+      "duration": 2200,
+      "loop": false,
+      "fps": 60,
+      "frames": 132,
+      "stillFrame": 36,
+      "sound": "tofy-jump",
+      "cues": [
+        270
+      ],
+      "alt": {
+        "en": "Tofy jumps with both paws up.",
+        "tr": "Tofy iki patisi havada zıplıyor."
+      },
+      "use": "Yalnızca şehir bitince.",
+      "avoid": "Görev ya da soru bitince.",
+      "files": {
+        "lottie": "lottie/jump.json",
+        "dotLottie": "dotlottie/jump.lottie",
+        "svg": "svg/jump.svg",
+        "still": "still/jump.svg",
+        "png": "still/jump.png"
+      },
+      "size": {
+        "lottie": {
+          "raw": 278475,
+          "gzip": 54548
+        },
+        "dotLottie": 54950,
+        "svg": {
+          "raw": 438292,
+          "gzip": 98879
+        },
+        "still": {
+          "raw": 13275,
+          "gzip": 4608
+        },
+        "png": 32565
+      }
+    },
+    {
+      "name": "walk",
+      "brandFile": "yuru",
+      "duration": 960,
+      "loop": true,
+      "fps": 62.5,
+      "frames": 60,
+      "stillFrame": 15,
+      "sound": "tofy-walk",
+      "cues": [
+        58,
+        538
+      ],
+      "alt": {
+        "en": "Tofy is walking.",
+        "tr": "Tofy yürüyor."
+      },
+      "use": "JourneyMap üstünde, yeni şehre yürürken.",
+      "avoid": "Yüklemede. Orada dolan pati var.",
+      "files": {
+        "lottie": "lottie/walk.json",
+        "dotLottie": "dotlottie/walk.lottie",
+        "svg": "svg/walk.svg",
+        "still": "still/walk.svg",
+        "png": "still/walk.png"
+      },
+      "size": {
+        "lottie": {
+          "raw": 129270,
+          "gzip": 21940
+        },
+        "dotLottie": 22277,
+        "svg": {
+          "raw": 194921,
+          "gzip": 36549
+        },
+        "still": {
+          "raw": 11582,
+          "gzip": 3358
+        },
+        "png": 26740
+      }
+    },
+    {
+      "name": "pass-by",
+      "brandFile": "gecis",
+      "duration": 2400,
+      "loop": false,
+      "fps": 60,
+      "frames": 144,
+      "stillFrame": 75,
+      "sound": "tofy-walk",
+      "cues": [
+        48,
+        448,
+        848,
+        1248,
+        1648,
+        2048
+      ],
+      "alt": {
+        "en": "Tofy walks past, leaving paw prints.",
+        "tr": "Tofy iz bırakarak yürüyüp geçiyor."
+      },
+      "use": "480 px’ten dar ekranda, yeni şehre geçerken.",
+      "avoid": "Sıradan ekran geçişinde.",
+      "files": {
+        "lottie": "lottie/pass-by.json",
+        "dotLottie": "dotlottie/pass-by.lottie",
+        "svg": "svg/pass-by.svg",
+        "still": "still/pass-by.svg",
+        "png": "still/pass-by.png"
+      },
+      "size": {
+        "lottie": {
+          "raw": 255593,
+          "gzip": 23782
+        },
+        "dotLottie": 24129,
+        "svg": {
+          "raw": 379812,
+          "gzip": 47388
+        },
+        "still": {
+          "raw": 13309,
+          "gzip": 3633
+        },
+        "png": 19432
+      }
+    },
+    {
+      "name": "rest",
+      "brandFile": "mola",
+      "duration": 4000,
+      "loop": true,
+      "fps": 60,
+      "frames": 240,
+      "stillFrame": 84,
+      "sound": "tofy-rest",
+      "cues": [
+        0
+      ],
+      "alt": {
+        "en": "Tofy sits and rests, eyes closed.",
+        "tr": "Tofy oturmuş, gözleri kapalı dinleniyor."
+      },
+      "use": "DayDone ekranında: gün sonu ve 20 dakikalık mola.",
+      "avoid": "Çocuk çıkarken. Tofy geri çağırmaz.",
+      "files": {
+        "lottie": "lottie/rest.json",
+        "dotLottie": "dotlottie/rest.lottie",
+        "svg": "svg/rest.svg",
+        "still": "still/rest.svg",
+        "png": "still/rest.png"
+      },
+      "size": {
+        "lottie": {
+          "raw": 51241,
+          "gzip": 6484
+        },
+        "dotLottie": 6820,
+        "svg": {
+          "raw": 77333,
+          "gzip": 13483
+        },
+        "still": {
+          "raw": 10631,
+          "gzip": 3338
+        },
+        "png": 34997
+      }
+    },
+    {
+      "name": "paw-fill",
+      "duration": 1400,
+      "loop": false,
+      "fps": 60,
+      "frames": 84,
+      "stillFrame": 84,
+      "cues": [
+        200,
+        310,
+        420,
+        530,
+        1150
+      ],
+      "use": "Dört beceri birlikte dolarken: tanıtım, video, kutlama.",
+      "avoid": "Tek beceri bitince. Orada PawProgress yalnızca o parmağı doldurur.",
+      "alt": {
+        "en": "A full paw print.",
+        "tr": "Dört parmağı da dolu pati izi."
+      },
+      "files": {
+        "lottie": "lottie/paw-fill.json",
+        "dotLottie": "dotlottie/paw-fill.lottie",
+        "svg": "svg/paw-fill.svg",
+        "still": "still/paw-fill.svg",
+        "png": "still/paw-fill.png"
+      },
+      "size": {
+        "lottie": {
+          "raw": 8981,
+          "gzip": 1069
+        },
+        "dotLottie": 1418,
+        "svg": {
+          "raw": 6005,
+          "gzip": 1014
+        },
+        "still": {
+          "raw": 1581,
+          "gzip": 466
+        },
+        "png": 18489
+      }
+    },
+    {
+      "name": "paw-loading",
+      "duration": 2400,
+      "loop": true,
+      "fps": 60,
+      "frames": 144,
+      "stillFrame": 114,
+      "cues": [],
+      "use": "Bekleme bir saniyeyi aşınca.",
+      "avoid": "Bir saniyeden kısa beklemede. Yüzde ve halka eklenmez.",
+      "alt": {
+        "en": "A paw print fills toe by toe.",
+        "tr": "Pati izi parmak parmak doluyor."
+      },
+      "files": {
+        "lottie": "lottie/paw-loading.json",
+        "dotLottie": "dotlottie/paw-loading.lottie",
+        "svg": "svg/paw-loading.svg",
+        "still": "still/paw-loading.svg",
+        "png": "still/paw-loading.png"
+      },
+      "size": {
+        "lottie": {
+          "raw": 8196,
+          "gzip": 1007
+        },
+        "dotLottie": 1363,
+        "svg": {
+          "raw": 5365,
+          "gzip": 977
+        },
+        "still": {
+          "raw": 1449,
+          "gzip": 467
+        },
+        "png": 17649
+      }
+    },
+    {
+      "name": "stamp-press",
+      "duration": 900,
+      "loop": false,
+      "fps": 60,
+      "frames": 54,
+      "stillFrame": 54,
+      "cues": [
+        280
+      ],
+      "use": "Şehri olmayan bir damga basılırken.",
+      "avoid": "Şehir bitince. Orada o şehrin damgası basılır.",
+      "alt": {
+        "en": "A yellow stamp with a paw print.",
+        "tr": "Üstünde pati izi olan sarı damga."
+      },
+      "files": {
+        "lottie": "lottie/stamp-press.json",
+        "dotLottie": "dotlottie/stamp-press.lottie",
+        "svg": "svg/stamp-press.svg",
+        "still": "still/stamp-press.svg",
+        "png": "still/stamp-press.png"
+      },
+      "size": {
+        "lottie": {
+          "raw": 13587,
+          "gzip": 1344
+        },
+        "dotLottie": 1701,
+        "svg": {
+          "raw": 13101,
+          "gzip": 1968
+        },
+        "still": {
+          "raw": 1411,
+          "gzip": 648
+        },
+        "png": 22665
+      }
+    }
+  ],
+  "sounds": [
+    {
+      "name": "tap",
+      "files": [
+        "sound/dokun.m4a"
+      ],
+      "kind": "paper",
+      "level": -38,
+      "gain": 1,
+      "duration": 156,
+      "audible": 22,
+      "when": "Her dokunuş",
+      "size": 4499
+    },
+    {
+      "name": "button",
+      "files": [
+        "sound/buton.m4a"
+      ],
+      "kind": "wood",
+      "level": -30,
+      "gain": 1,
+      "duration": 230,
+      "audible": 101,
+      "when": "Ana buton",
+      "size": 6157
+    },
+    {
+      "name": "select",
+      "files": [
+        "sound/secim.m4a"
+      ],
+      "kind": "ink",
+      "level": -31,
+      "gain": 1,
+      "duration": 203,
+      "audible": 65,
+      "when": "Şık ya da kart seçimi",
+      "size": 5406
+    },
+    {
+      "name": "back",
+      "files": [
+        "sound/geri.m4a"
+      ],
+      "kind": "paper",
+      "level": -33,
+      "gain": 1,
+      "duration": 269,
+      "audible": 161,
+      "when": "Bir önceki ekran",
+      "size": 6909
+    },
+    {
+      "name": "screen-change",
+      "files": [
+        "sound/gecis.m4a"
+      ],
+      "kind": "paper",
+      "level": -31,
+      "gain": 1,
+      "duration": 338,
+      "audible": 258,
+      "when": "Ekran geçişi",
+      "size": 8141
+    },
+    {
+      "name": "switch-on",
+      "files": [
+        "sound/anahtar-acik.m4a"
+      ],
+      "kind": "paper",
+      "level": -31,
+      "gain": 1,
+      "duration": 234,
+      "audible": 93,
+      "when": "Ayar açıldı",
+      "size": 6203
+    },
+    {
+      "name": "switch-off",
+      "files": [
+        "sound/anahtar-kapali.m4a"
+      ],
+      "kind": "paper",
+      "level": -31,
+      "gain": 1,
+      "duration": 235,
+      "audible": 98,
+      "when": "Ayar kapandı",
+      "size": 6121
+    },
+    {
+      "name": "mic-on",
+      "files": [
+        "sound/mikrofon-acik.m4a"
+      ],
+      "kind": "wood",
+      "level": -26,
+      "gain": 1,
+      "duration": 354,
+      "audible": 206,
+      "when": "Kayıt başladı",
+      "size": 7961
+    },
+    {
+      "name": "mic-off",
+      "files": [
+        "sound/mikrofon-kapali.m4a"
+      ],
+      "kind": "wood",
+      "level": -26,
+      "gain": 1,
+      "duration": 364,
+      "audible": 202,
+      "when": "Kayıt bitti",
+      "size": 7799
+    },
+    {
+      "name": "correct",
+      "files": [
+        "sound/dogru-1.m4a",
+        "sound/dogru-2.m4a",
+        "sound/dogru-3.m4a",
+        "sound/dogru-4.m4a"
+      ],
+      "kind": "wood",
+      "level": -22,
+      "gain": 1,
+      "duration": 1054,
+      "audible": 421,
+      "when": "Doğru cevap",
+      "size": 61875
+    },
+    {
+      "name": "not-yet",
+      "files": [
+        "sound/henuz-degil.m4a"
+      ],
+      "kind": "wood",
+      "level": -28,
+      "gain": 1,
+      "duration": 561,
+      "audible": 260,
+      "when": "Henüz değil",
+      "size": 8691
+    },
+    {
+      "name": "hint",
+      "files": [
+        "sound/ipucu.m4a"
+      ],
+      "kind": "wood",
+      "level": -27,
+      "gain": 1,
+      "duration": 1155,
+      "audible": 680,
+      "when": "İpucu açıldı",
+      "size": 16972
+    },
+    {
+      "name": "paw-reading",
+      "files": [
+        "sound/parmak-reading.m4a"
+      ],
+      "kind": "wood",
+      "level": -21,
+      "gain": 1,
+      "duration": 1314,
+      "audible": 608,
+      "when": "Reading görevi bitti",
+      "size": 19022
+    },
+    {
+      "name": "paw-listening",
+      "files": [
+        "sound/parmak-listening.m4a"
+      ],
+      "kind": "wood",
+      "level": -21,
+      "gain": 1,
+      "duration": 1113,
+      "audible": 507,
+      "when": "Listening görevi bitti",
+      "size": 16874
+    },
+    {
+      "name": "paw-speaking",
+      "files": [
+        "sound/parmak-speaking.m4a"
+      ],
+      "kind": "wood",
+      "level": -21,
+      "gain": 1,
+      "duration": 1085,
+      "audible": 531,
+      "when": "Speaking görevi bitti",
+      "size": 16554
+    },
+    {
+      "name": "paw-writing",
+      "files": [
+        "sound/parmak-writing.m4a"
+      ],
+      "kind": "wood",
+      "level": -21,
+      "gain": 1,
+      "duration": 1230,
+      "audible": 576,
+      "when": "Writing görevi bitti",
+      "size": 18296
+    },
+    {
+      "name": "ink",
+      "files": [
+        "sound/xp-murekkep.m4a"
+      ],
+      "kind": "ink",
+      "level": -28,
+      "gain": 1,
+      "duration": 398,
+      "audible": 239,
+      "when": "XP kazanıldı",
+      "size": 8556
+    },
+    {
+      "name": "stamp",
+      "files": [
+        "sound/damga.m4a"
+      ],
+      "kind": "wood",
+      "level": -19,
+      "gain": 1,
+      "duration": 861,
+      "audible": 196,
+      "when": "Damga basıldı",
+      "size": 14192
+    },
+    {
+      "name": "task-done",
+      "files": [
+        "sound/gorev-bitti.m4a"
+      ],
+      "kind": "wood",
+      "level": -18,
+      "gain": 1,
+      "duration": 1408,
+      "audible": 649,
+      "when": "Görev bitti",
+      "size": 28553
+    },
+    {
+      "name": "city-done",
+      "files": [
+        "sound/sehir-bitti.m4a"
+      ],
+      "kind": "wood",
+      "level": -15.5,
+      "gain": 1,
+      "duration": 3064,
+      "audible": 1499,
+      "when": "Şehir bitti",
+      "size": 63262
+    },
+    {
+      "name": "passport-open",
+      "files": [
+        "sound/pasaport-acilis.m4a"
+      ],
+      "kind": "paper",
+      "level": -26,
+      "gain": 1,
+      "duration": 595,
+      "audible": 504,
+      "when": "Pasaport açıldı",
+      "size": 13354
+    },
+    {
+      "name": "card-flip",
+      "files": [
+        "sound/kart-cevir.m4a"
+      ],
+      "kind": "paper",
+      "level": -33,
+      "gain": 1,
+      "duration": 208,
+      "audible": 114,
+      "when": "Kart döndü (Flashcards, Memory Game)",
+      "size": 5714
+    },
+    {
+      "name": "match",
+      "files": [
+        "sound/eslesti.m4a"
+      ],
+      "kind": "wood",
+      "level": -23,
+      "gain": 1,
+      "duration": 1028,
+      "audible": 433,
+      "when": "Çift eşleşti (Match the Words)",
+      "size": 14832
+    },
+    {
+      "name": "letter",
+      "files": [
+        "sound/harf.m4a"
+      ],
+      "kind": "paper",
+      "level": -33,
+      "gain": 1,
+      "duration": 179,
+      "audible": 41,
+      "when": "Harf yerleşti (Spell Sprint)",
+      "size": 4996
+    },
+    {
+      "name": "object-found",
+      "files": [
+        "sound/nesne-bulundu.m4a"
+      ],
+      "kind": "wood",
+      "level": -23,
+      "gain": 1,
+      "duration": 945,
+      "audible": 485,
+      "when": "Nesne bulundu (Hidden Objects)",
+      "size": 13873
+    },
+    {
+      "name": "tofy-hello",
+      "files": [
+        "sound/tofy-merhaba.m4a"
+      ],
+      "kind": "voice",
+      "level": -22,
+      "gain": 1,
+      "duration": 733,
+      "audible": 579,
+      "when": "Tofy el sallıyor",
+      "size": 16051
+    },
+    {
+      "name": "tofy-correct",
+      "files": [
+        "sound/tofy-evet.m4a"
+      ],
+      "kind": "voice",
+      "level": -22,
+      "gain": 1,
+      "duration": 472,
+      "audible": 360,
+      "when": "Tofy evet diyor",
+      "size": 10873
+    },
+    {
+      "name": "tofy-not-yet",
+      "files": [
+        "sound/tofy-henuz.m4a"
+      ],
+      "kind": "voice",
+      "level": -26,
+      "gain": 1,
+      "duration": 659,
+      "audible": 537,
+      "when": "Tofy patisini uzatıyor",
+      "size": 14701
+    },
+    {
+      "name": "tofy-found",
+      "files": [
+        "sound/tofy-buldum.m4a"
+      ],
+      "kind": "voice",
+      "level": -22,
+      "gain": 1,
+      "duration": 545,
+      "audible": 457,
+      "when": "Tofy şaşırıyor",
+      "size": 12466
+    },
+    {
+      "name": "tofy-think",
+      "files": [
+        "sound/tofy-dusun.m4a"
+      ],
+      "kind": "voice",
+      "level": -28,
+      "gain": 1,
+      "duration": 1214,
+      "audible": 1099,
+      "when": "Tofy düşünüyor",
+      "size": 25943
+    },
+    {
+      "name": "tofy-rest",
+      "files": [
+        "sound/tofy-mola.m4a"
+      ],
+      "kind": "voice",
+      "level": -27,
+      "gain": 1,
+      "duration": 2654,
+      "audible": 2251,
+      "when": "Tofy dinleniyor",
+      "size": 54882
+    },
+    {
+      "name": "tofy-jump",
+      "files": [
+        "sound/tofy-zipla.m4a"
+      ],
+      "kind": "wood",
+      "level": -20,
+      "gain": 1,
+      "duration": 1366,
+      "audible": 893,
+      "when": "Tofy şehir bitince zıplıyor",
+      "size": 27515
+    },
+    {
+      "name": "tofy-high-five",
+      "files": [
+        "sound/tofy-cak.m4a"
+      ],
+      "kind": "wood",
+      "level": -20,
+      "gain": 1,
+      "duration": 887,
+      "audible": 280,
+      "when": "Tofy pati çakıyor",
+      "size": 14749
+    },
+    {
+      "name": "tofy-walk",
+      "files": [
+        "sound/tofy-adim-1.m4a",
+        "sound/tofy-adim-2.m4a",
+        "sound/tofy-adim-3.m4a",
+        "sound/tofy-adim-4.m4a"
+      ],
+      "kind": "paper",
+      "level": -33,
+      "gain": 1,
+      "duration": 163,
+      "audible": 36,
+      "when": "Tofy adım atıyor, 480 ms arayla",
+      "size": 19148
+    },
+    {
+      "name": "signature",
+      "files": [
+        "sound/marka-imza.m4a"
+      ],
+      "kind": "wood",
+      "level": -15,
+      "gain": 1,
+      "duration": 2210,
+      "audible": 1325,
+      "when": "Video sonu ve reklam",
+      "size": 44713
+    },
+    {
+      "name": "signature-short",
+      "files": [
+        "sound/marka-imza-kisa.m4a"
+      ],
+      "kind": "wood",
+      "level": -16,
+      "gain": 1,
+      "duration": 1712,
+      "audible": 841,
+      "when": "Uygulama açılışı ve kısa video",
+      "size": 28606
+    },
+    {
+      "name": "app-open",
+      "files": [
+        "sound/uygulama-acilis.m4a"
+      ],
+      "kind": "wood",
+      "level": -17,
+      "gain": 1,
+      "duration": 1970,
+      "audible": 1188,
+      "when": "Logo açılış hareketi",
+      "size": 40418
+    },
+    {
+      "name": "notification",
+      "files": [
+        "sound/bildirim.m4a"
+      ],
+      "kind": "wood",
+      "level": -21,
+      "gain": 1,
+      "duration": 1516,
+      "audible": 1002,
+      "when": "Ebeveynin açtığı bildirim",
+      "size": 31930
+    }
+  ]
+}

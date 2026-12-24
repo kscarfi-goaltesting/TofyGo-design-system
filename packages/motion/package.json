@@ -14,8 +14,31 @@
     "./svg/*": "./assets/svg/*",
     "./still/*": "./assets/still/*",
     "./sound/*": "./assets/sound/*",
-    "./package.json": "./package.json",
-    "./native": "./src/native.ts"
+    "./native": {
+      "types": "./native/index.d.ts",
+      "react-native": "./native/index.js",
+      "default": "./native/web.js"
+    },
+    "./native/motions": {
+      "types": "./native/motions.d.ts",
+      "react-native": "./native/motions.js",
+      "default": "./native/motions.web.js"
+    },
+    "./native/stills": {
+      "types": "./native/stills.d.ts",
+      "react-native": "./native/stills.js",
+      "default": "./native/stills.web.js"
+    },
+    "./native/sounds": {
+      "types": "./native/sounds.d.ts",
+      "react-native": "./native/sounds.js",
+      "default": "./native/sounds.web.js"
+    },
+    "./metro": {
+      "types": "./metro.d.cts",
+      "default": "./metro.cjs"
+    },
+    "./package.json": "./package.json"
   },
   "publishConfig": {
     "exports": {
@@ -29,20 +52,44 @@
       "./svg/*": "./assets/svg/*",
       "./still/*": "./assets/still/*",
       "./sound/*": "./assets/sound/*",
-      "./package.json": "./package.json",
       "./native": {
-        "types": "./dist/native.d.ts",
-        "default": "./dist/native.js"
-      }
+        "types": "./native/index.d.ts",
+        "react-native": "./native/index.js",
+        "default": "./native/web.js"
+      },
+      "./native/motions": {
+        "types": "./native/motions.d.ts",
+        "react-native": "./native/motions.js",
+        "default": "./native/motions.web.js"
+      },
+      "./native/stills": {
+        "types": "./native/stills.d.ts",
+        "react-native": "./native/stills.js",
+        "default": "./native/stills.web.js"
+      },
+      "./native/sounds": {
+        "types": "./native/sounds.d.ts",
+        "react-native": "./native/sounds.js",
+        "default": "./native/sounds.web.js"
+      },
+      "./metro": {
+        "types": "./metro.d.cts",
+        "default": "./metro.cjs"
+      },
+      "./package.json": "./package.json"
     }
   },
   "files": [
     "dist",
     "assets",
-    "manifest.json"
+    "native",
+    "manifest.json",
+    "metro.cjs",
+    "metro.d.cts"
   ],
   "scripts": {
     "generate": "node build/generate.ts",
+    "compare": "node build/compare.ts",
     "build": "tsdown",
     "typecheck": "tsc -p tsconfig.json",
     "test": "node --test \"test/*.test.ts\""

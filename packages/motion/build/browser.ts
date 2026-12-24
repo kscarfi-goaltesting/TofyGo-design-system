@@ -28,13 +28,14 @@ export interface Cell {
   /** Lottie verisi ve karesi. */
   data?: object;
   frame?: number;
-  /** Ya da hazır SVG metni. */
+  /** Ya da hazır SVG metni. `time` verilirse canlı SVG o saniyeye sarılır. */
   svg?: string;
+  time?: number;
 }
 
 /** Hücreleri yan yana çizer, tek ekran görüntüsünü hücrelere böler. */
 export const renderCells = async (page: Page, size: number, columns: number, cells: Cell[]): Promise<PNG[]> => {
-  const errors = await page.evaluate(async (list) => {
+  const errors = await page.evaluate(async ({ list, side }) => {
     const player = (window as unknown as { lottie: { destroy(): void; loadAnimation(o: object): { goToAndStop(f: number, isFrame: boolean): void; addEventListener(n: string, f: (e: unknown) => void): void } } }).lottie;
     player.destroy();
     document.body.replaceChildren();
@@ -43,7 +44,15 @@ export const renderCells = async (page: Page, size: number, columns: number, cel
       const box = document.createElement('div');
       document.body.append(box);
       if (cell.svg !== undefined) {
-        box.innerHTML = cell.svg;
+        // Gölge ağacı: aynı dosyanın kopyaları birbirinin kırpma yolunu kullanmasın.
+        const root = box.attachShadow({ mode: 'open' });
+        root.innerHTML = cell.svg;
+        const drawing = root.querySelector('svg')!;
+        drawing.style.cssText = `display:block;width:${side}px;height:${side}px`;
+        if (cell.time !== undefined) {
+          drawing.pauseAnimations();
+          drawing.setCurrentTime(cell.time);
+        }
         continue;
       }
       const animation = player.loadAnimation({ container: box, renderer: 'svg', loop: false, autoplay: false, animationData: structuredClone(cell.data) });
@@ -54,7 +63,7 @@ export const renderCells = async (page: Page, size: number, columns: number, cel
     }
     await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
     return failed;
-  }, cells);
+  }, { list: cells, side: size });
   if (errors.length > 0) throw new Error(`Oynatıcı: ${errors.join(', ')}`);
   const shot = PNG.sync.read(await page.screenshot({ omitBackground: true }));
   return cells.map((_, i) => {

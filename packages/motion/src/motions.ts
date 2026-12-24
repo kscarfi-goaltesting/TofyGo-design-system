@@ -1,9 +1,9 @@
 import type { TofyMotion } from '@tofygo/core';
 import type { PawMotion, PawMotionInfo, TofyMotionInfo } from './types.ts';
 
-// Bu dosyadaki süre ve kare sayılarını `test/manifest.test.ts` üretilen dosyalarla karşılaştırır.
+// Bu dosyadaki süre ve kare sayılarını `test/files.test.ts` üretilen dosyalarla karşılaştırır.
 
-const once = (file: string, duration: number, frames: number, stillFrame: number, rest: Pick<TofyMotionInfo, 'alt' | 'sound'>): TofyMotionInfo => ({
+const once = (file: string, duration: number, frames: number, stillFrame: number, rest: Pick<TofyMotionInfo, 'alt' | 'sound' | 'cues'>): TofyMotionInfo => ({
   file,
   duration,
   loop: false,
@@ -15,69 +15,85 @@ const once = (file: string, duration: number, frames: number, stillFrame: number
 const loop = (...args: Parameters<typeof once>): TofyMotionInfo => ({ ...once(...args), loop: true });
 
 export const tofyMotions: Record<TofyMotion, TofyMotionInfo> = {
-  hello: once('merhaba', 2200, 132, 45.6, {
+  hello: once('merhaba', 2200, 132, 46, {
     sound: 'tofy-hello',
-    alt: { en: 'Tofy waves hello.', tr: 'Tofy el sallıyor.' },
+    cues: [180],
+    alt: { en: 'Tofy smiles and waves.', tr: 'Tofy gülümseyerek el sallıyor.' },
   }),
   'peek-in': once('giris', 2000, 120, 72, {
-    alt: { en: 'Tofy peeks over the edge.', tr: 'Tofy kenardan başını uzatıyor.' },
+    cues: [],
+    alt: { en: 'Tofy peeks over the edge.', tr: 'Tofy kenardan merakla bakıyor.' },
   }),
   breathe: loop('nefes', 4000, 240, 36, {
-    alt: { en: 'Tofy stands and smiles.', tr: 'Tofy gülümseyerek duruyor.' },
+    cues: [],
+    alt: { en: 'Tofy stands and smiles.', tr: 'Tofy ayakta duruyor, gülümsüyor.' },
   }),
-  listen: loop('dinle', 2400, 144, 19.8, {
-    alt: { en: 'Tofy holds a paw to one ear.', tr: 'Tofy patisini kulağına götürmüş dinliyor.' },
+  listen: loop('dinle', 2400, 144, 20, {
+    cues: [],
+    alt: { en: 'Tofy holds a paw to one ear.', tr: 'Tofy patisini kulağına koymuş, dinliyor.' },
   }),
-  speak: loop('konus', 2400, 144, 62.4, {
-    alt: { en: 'Tofy is talking.', tr: 'Tofy konuşuyor.' },
+  speak: loop('konus', 2400, 144, 62, {
+    cues: [],
+    alt: { en: 'Tofy is talking, paws open.', tr: 'Tofy patilerini açmış, konuşuyor.' },
   }),
   point: once('goster', 1900, 114, 42, {
-    alt: { en: 'Tofy points to the next step.', tr: 'Tofy sıradaki adımı gösteriyor.' },
+    cues: [],
+    alt: { en: 'Tofy points to one side.', tr: 'Tofy patisiyle yanı gösteriyor.' },
   }),
-  correct: once('dogru', 900, 54, 19.8, {
+  correct: once('dogru', 900, 54, 20, {
     sound: 'tofy-correct',
-    alt: { en: 'Tofy says yes with both paws up.', tr: 'Tofy iki patisini kaldırıp evet diyor.' },
+    cues: [0],
+    alt: { en: 'Tofy smiles with joy.', tr: 'Tofy sevinçle gülümsüyor.' },
   }),
   'not-yet': once('henuz-degil', 1500, 90, 48, {
     sound: 'tofy-not-yet',
-    alt: { en: 'Tofy leans in and holds out a paw.', tr: 'Tofy eğilip patisini uzatıyor.' },
+    cues: [200],
+    alt: { en: 'Tofy holds out a paw, smiling.', tr: 'Tofy gülümsüyor ve patisini uzatıyor.' },
   }),
   think: loop('dusun', 3200, 192, 54, {
     sound: 'tofy-think',
-    alt: { en: 'Tofy thinks with a paw on the chin.', tr: 'Tofy patisi çenesinde düşünüyor.' },
+    cues: [0],
+    alt: { en: 'Tofy thinks, paw on the chin.', tr: 'Tofy patisi çenesinde, düşünüyor.' },
   }),
-  found: once('sasir', 1500, 90, 14.4, {
+  found: once('sasir', 1500, 90, 14, {
     sound: 'tofy-found',
-    alt: { en: 'Tofy jumps with surprise.', tr: 'Tofy şaşırıp hopluyor.' },
+    cues: [100],
+    alt: { en: 'Tofy looks surprised and happy.', tr: 'Tofy şaşırmış ve sevinmiş.' },
   }),
   stamp: once('damga', 1900, 114, 54, {
     sound: 'stamp',
-    alt: { en: 'Tofy leaves a yellow paw print.', tr: 'Tofy sarı bir pati izi bırakıyor.' },
+    cues: [320],
+    alt: { en: 'Tofy presses a yellow paw print.', tr: 'Tofy sarı bir pati izi basıyor.' },
   }),
   'high-five': once('cak', 1900, 114, 72, {
     sound: 'tofy-high-five',
-    alt: { en: 'Tofy gives a high five.', tr: 'Tofy pati çakıyor.' },
+    cues: [1060],
+    alt: { en: 'Tofy holds up a paw to high-five.', tr: 'Tofy pati çakmak için patisini kaldırmış.' },
   }),
   jump: once('zipla', 2200, 132, 36, {
     sound: 'tofy-jump',
+    cues: [270],
     alt: { en: 'Tofy jumps with both paws up.', tr: 'Tofy iki patisi havada zıplıyor.' },
   }),
   walk: loop('yuru', 960, 60, 15, {
     sound: 'tofy-walk',
-    alt: { en: 'Tofy walks to the right.', tr: 'Tofy sağa doğru yürüyor.' },
+    cues: [58, 538],
+    alt: { en: 'Tofy is walking.', tr: 'Tofy yürüyor.' },
   }),
   'pass-by': once('gecis', 2400, 144, 75, {
     sound: 'tofy-walk',
-    alt: { en: 'Tofy walks past.', tr: 'Tofy yürüyerek geçiyor.' },
+    cues: [48, 448, 848, 1248, 1648, 2048],
+    alt: { en: 'Tofy walks past, leaving paw prints.', tr: 'Tofy iz bırakarak yürüyüp geçiyor.' },
   }),
   rest: loop('mola', 4000, 240, 84, {
     sound: 'tofy-rest',
-    alt: { en: 'Tofy sits and rests, eyes closed.', tr: 'Tofy gözleri kapalı oturup dinleniyor.' },
+    cues: [0],
+    alt: { en: 'Tofy sits and rests, eyes closed.', tr: 'Tofy oturmuş, gözleri kapalı dinleniyor.' },
   }),
 };
 
 export const pawMotions: Record<PawMotion, PawMotionInfo> = {
-  'paw-fill': { duration: 900, loop: false, fps: 60, frames: 54, stillFrame: 54 },
-  'paw-loading': { duration: 2400, loop: true, fps: 60, frames: 144, stillFrame: 60 },
-  'stamp-press': { duration: 900, loop: false, fps: 60, frames: 54, stillFrame: 54 },
+  'paw-fill': { duration: 1400, loop: false, fps: 60, frames: 84, stillFrame: 84, cues: [200, 310, 420, 530, 1150] },
+  'paw-loading': { duration: 2400, loop: true, fps: 60, frames: 144, stillFrame: 114, cues: [] },
+  'stamp-press': { duration: 900, loop: false, fps: 60, frames: 54, stillFrame: 54, cues: [280] },
 };

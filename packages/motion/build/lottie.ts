@@ -1,7 +1,6 @@
 import { type Path, segmentCount } from './geometry.ts';
 import type { Joint, Layer, Motion, Shape, Transform } from './ir.ts';
 import type { Track } from './track.ts';
-import { STAGE } from './tofy.ts';
 
 /** Yollar onda bir piksel duyarlıkta tam sayı yazılır, katman %10 ölçeklenir: aynı duyarlık, daha az karakter. */
 const UNIT = 10;
@@ -110,8 +109,8 @@ export const toLottie = (motion: Motion): object => {
     fr: motion.fps,
     ip: 0,
     op: motion.frames,
-    w: STAGE,
-    h: STAGE,
+    w: motion.width,
+    h: motion.height,
     nm: `TofyGo-${motion.name}`,
     ddd: 0,
     assets: [],
@@ -119,6 +118,6 @@ export const toLottie = (motion: Motion): object => {
       ...[...motion.layers].reverse().map((l, i) => shapeLayer(l, first + i, parentOf(l.parent), motion.frames)),
       ...motion.joints.map((j) => joint(j, index.get(j.name)!, parentOf(j.parent), motion.frames)),
     ],
-    markers: [],
+    markers: (motion.markers ?? []).map((m) => ({ tm: m.from, cm: m.name, dr: m.frames })),
   };
 };
