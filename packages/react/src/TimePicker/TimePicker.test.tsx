@@ -1,0 +1,92 @@
+import { page, userEvent } from 'vitest/browser';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { timePickerSizes } from '@tofygo/core';
+import { expectNoAxeProblems, render } from '../../test/render.tsx';
+import { TimePicker } from './TimePicker.tsx';
+
+const adult = { audience: 'adult' } as const;
+
+describe('TimePicker', () => {
+  beforeEach(() => page.viewport(1024, 900));
+  afterEach(() => page.viewport(390, 800));
+
+  it.each([
+    ['1830', '18:30'],
+    ['9', '09:00'],
+    ['18.45', '18:45'],
+  ])('"%s" yazısını %s diye okur', async (typed, time) => {
+    const onChange = vi.fn();
+    const { getByLabelText } = await render(<TimePicker label="Reminder" onChange={onChange} />, adult);
+    const input = getByLabelText('Reminder', { exact: true });
+    await userEvent.fill(input, typed);
+    await userEvent.keyboard('{Enter}');
+    expect(onChange).toHaveBeenCalledExactlyOnceWith(time);
+    await expect.element(input).toHaveValue(time);
+  });
+
+  it('okunamayan ve sınırın dışındaki saat ne yapılacağını söyler', async () => {
+    const { getByLabelText } = await render(<TimePicker label="Reminder" min="08:00" max="21:00" />, adult);
+    const input = getByLabelText('Reminder', { exact: true });
+    for (const [typed, said] of [
+      ['25:10', 'Enter the time as 18:30.'],
+      ['06:30', 'Choose 08:00 or later.'],
+      ['22:00', 'Choose 21:00 or earlier.'],
+    ] as const) {
+      await userEvent.fill(input, typed);
+      await userEvent.keyboard('{Enter}');
+      await expect.element(input).toHaveAccessibleDescription(said);
+    }
+  });
+
+  it('liste seçili saati ortada açar, oklarla gezilir, Enter seçip kapatır', async () => {
+    const onChange = vi.fn();
+    const { getByRole, onSound } = await render(<TimePicker label="Reminder" defaultValue="18:30" onChange={onChange} />, adult);
+    const button = getByRole('button', { name: 'Open the list of times: Reminder' });
+    (button.element() as HTMLElement).focus();
+    await userEvent.keyboard('{Enter}');
+    const selected = page.getByRole('option', { selected: true });
+    await expect.element(selected).toHaveFocus();
+    const list = page.getByRole('listbox', { name: 'Reminder' }).element().getBoundingClientRect();
+    const row = selected.element().getBoundingClientRect();
+    expect(Math.abs(row.top + row.height / 2 - (list.top + list.height / 2))).toBeLessThan(2);
+    await userEvent.keyboard('{ArrowDown}{Enter}');
+    expect(onChange).toHaveBeenCalledExactlyOnceWith('19:00');
+    expect(onSound).toHaveBeenLastCalledWith('select');
+    await expect.element(page.getByRole('dialog')).not.toBeInTheDocument();
+    await expect.element(button).toHaveFocus();
+  });
+
+  it('seçili saate yeniden basmak listeyi kapatır, değeri bozmaz', async () => {
+    const onChange = vi.fn();
+    const { getByRole, getByLabelText } = await render(<TimePicker label="Reminder" defaultValue="18:30" onChange={onChange} />, adult);
+    await userEvent.click(getByRole('button', { name: 'Open the list of times: Reminder' }));
+    await userEvent.click(page.getByRole('option', { name: '18:30' }));
+    await expect.element(page.getByRole('dialog')).not.toBeInTheDocument();
+    expect(onChange).not.toHaveBeenCalled();
+    await expect.element(getByLabelText('Reminder', { exact: true })).toHaveValue('18:30');
+  });
+
+  it('dar pencerede alttan gelir, aralık ve sınır listeye uyar, erişilebilirlik sorunu yoktur', async () => {
+    await page.viewport(390, 800);
+    const { getByRole } = await render(<TimePicker label="Reminder" step={60} min="08:00" max="11:00" optional defaultValue="09:00" />, adult);
+    await userEvent.click(getByRole('button', { name: 'Open the list of times: Reminder' }));
+    const dialog = page.getByRole('dialog', { name: 'Reminder' });
+    await expect.element(dialog).toHaveAttribute('data-form', 'sheet');
+    expect(page.getByRole('option').elements().map((row) => row.textContent)).toEqual(['08:00', '09:00', '10:00', '11:00']);
+    await expect.poll(() => dialog.element().getAnimations({ subtree: true }).length).toBe(0);
+    await expectNoAxeProblems(document.body);
+    await userEvent.click(page.getByRole('button', { name: 'Clear the time' }));
+    await expect.element(dialog).not.toBeInTheDocument();
+  });
+
+  it('kapalıyken liste açılmaz', async () => {
+    const { getByRole } = await render(<TimePicker label="Reminder" disabled />, adult);
+    await userEvent.click(getByRole('button', { name: 'Open the list of times: Reminder' }), { force: true });
+    await expect.element(page.getByRole('dialog')).not.toBeInTheDocument();
+  });
+
+  it.each(timePickerSizes.map((size, index) => [size, [32, 40, 48, 56][index]!] as const))('%s boyu %i px’tir', async (size, height) => {
+    const { container } = await render(<TimePicker label="Reminder" size={size} />, adult);
+    expect(container.querySelector('.tg-field__box')!.getBoundingClientRect().height).toBe(height);
+  });
+});
