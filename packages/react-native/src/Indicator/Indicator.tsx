@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { warnOnce, type IndicatorProps as CoreIndicatorProps } from '@tofygo/core';
 import { useTofy, useTokens } from '../TofyProvider/context.ts';
 import { useFitItem } from '../internal/container.tsx';
@@ -10,12 +10,14 @@ export function Indicator({ label, children, count, size = 'md', visible = true,
   const t = useTokens();
   const { audience } = useTofy();
   const fitItem = useFitItem();
+  const { fontScale } = useWindowDimensions();
   const token = t.indicator;
   const counted = count !== undefined && audience === 'adult';
   if (count !== undefined && !counted) warnOnce('indicator:count', `Çocuk ekranında sayı kullanılmaz, yalnızca nokta çizildi: ${label}.`);
   const shown = visible && count !== 0;
   const gap = children ? token.gap : 0;
   const side = (counted ? token.count[size] : token.size[size]) + 2 * gap;
+  const reach = -(counted ? (side / 2 + token.padding) * fontScale : side / 2);
   const dot = (
     <View
       {...(shown ? { accessible: true, role: 'img' as const, 'aria-label': counted ? `${label}: ${count}` : label } : { 'aria-hidden': true })}
@@ -36,7 +38,7 @@ export function Indicator({ label, children, count, size = 'md', visible = true,
         <View style={styles.over}>
           <View style={styles.corner}>
             {/* Köşe kutusu sayıdan dardır. Sayı kendi yerini iki yana taşan bu kutudan alır, "9+" ikiye bölünmez. */}
-            <View style={[styles.around, { left: -side, right: -side }]}>{dot}</View>
+            <View style={[styles.around, { left: reach, right: reach }]}>{dot}</View>
           </View>
         </View>
       ) : (
