@@ -2,6 +2,46 @@
 
 Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
+## İkinci bağımsız denetim (24 Aralık)
+
+Dört yeni denetçi 71 bulgu yazdı: native 16, ortak mantık 15, token ve üreticiler 12, belge ve kitap 28.
+
+### Örnekler ve belge
+
+**Örnek yayımlanmış, oynanmamıştı.** "İlk soru ekranı" derleniyor, ilk bakışta da çalışıyordu. Doğru cevaptan sonra "Next" hiçbir şey yapmıyor, ipucu da görünmüyordu. Tip denetimi ve ekran görüntüsü bunu yakalamaz. Kural: kopyalansın diye yazılan ekran, son sorusuna kadar oynanır.
+
+**Kopyalanan kod eksikti.** Canlı örneğin altındaki kod, yazamadığı değeri sessizce atlıyordu; 39 sayfada zorunlu bir prop yoktu. Artık listeyi, nesneyi ve ikonu yazar, yazamadığını not eder. 104 örneğin kodu gerçek tiplerle derlendi. Kural: üretilen kod da derlenir.
+
+**Eklenti, gösterilen kodu da çeviriyordu.** Storybook'un içe aktarmaları dosya yoluna çeviren eklentisi, bir kod kutusunun metnini de çevirmiş. Ses sayfası derleme makinesinin yolunu gösteriyordu. Artık yalnızca dosyanın başındaki satırlara bakar.
+
+**Örnek yalnızca Expo'da derleniyordu.** Button örneği Expo'nun yönlendiricisini kullanıyordu. Düz React Native projesine kurunca ortaya çıktı. Kural: kurulum denemesi iki tür native projede koşar.
+
+### Stil ve token
+
+**Geçersiz satır sessizce atılıyordu.** `rotate` birimsiz sayı kabul etmez. Damga ve işaret tarifleri birimsiz token'ı olduğu gibi yazmıştı, tarayıcı satırı attı, damga dik bastı. `css-values.test.tsx` bütün stil satırlarında token'ı değeriyle çözer ve tarayıcıya sorar.
+
+**Yastık zeminle aynı renkti.** Koyu temada Alert ve Banner'ın ikon yastığı kutunun zeminiyle aynı değere iniyordu. Yazının kontrastı ölçülüyordu, yastığınki değil. Artık o da testte.
+
+**Okunmayan token birikmişti.** On iki bileşen token'ını hiçbir kod okumuyordu, 115 rolün açıklaması yoktu. İkisi de artık derlemeyi durdurur.
+
+**Geliştirici uyarısı ürüne giriyordu.** Uyarıların Türkçe metinleri ürün paketinde yer tutuyordu. Kaynakta yalnızca `warnOnce` yazılır; derleme onu geliştirme koşulunun arkasına alır.
+
+### Ölçmek ve görmek
+
+**Görünmeyen başlık sayfayı genişletti.** Ekran okuyucu için gizlenen yazı, kaydırılan bir kutunun dışında konumlanıyor ve sayfayı yana taşırıyordu. Gizli yazı taşıyan kaydırma kutusu `position: relative` alır.
+
+**Hâli taklit etme, stili çağır.** Hâller sayfası basılı görünümü elle çiziyordu, bileşen değişince ikisi ayrıldı. Artık bileşenin kendi stil kuralı çağrılır.
+
+**Renk denemesi yazının kenarını ölçüyordu.** Yumuşatılmış harf kenarı ara renk verir. Ölçüm dolu alandan yapılır.
+
+**Kod doğruyken iki Tofy görünüyordu.** Biri çıkarken öbürü giriyor, ikisi yaklaşık 100 ms yan yana duruyordu. Son kareye bakmak yetmez; ekrandaki Tofy her karede sayılır.
+
+**Damga sayfayı 27 px genişletiyordu.** Basılmadan önce büyük duran damga, kutusundan taşıyordu. `contain: layout` taşmayı sayfaya geçirmez ve damgayı kesmez.
+
+**Kapatma butonu içeriğe fazla yakındı.** Açılan panelde içeriğin ilk butonu, kapatma butonunun dokunma alanına giriyordu. Panel artık içeriği en az 8 px uzakta başlatır, `audit.ts` bunu ölçer.
+
+**Firefox'ta test titriyordu.** Sekme tuşu test çerçevesinin dışına gidiyordu: çerçeve odağı hiç almamıştı. `test/render.tsx` önce odağı verir. Kural: titreyen test yeniden koşulmaz, nedeni bulunur.
+
 ## Bağımsız denetimden sonra (24 Aralık)
 
 Üç bağımsız denetçi 86 bulgu yazdı. Düzeltirken öğrenilenler:
