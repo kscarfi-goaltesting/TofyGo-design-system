@@ -34,7 +34,7 @@ export default {
     { topic: 'Kapalıyken', text: 'Okunur ve klavyeyle gelinir ama basılmaz. Ne zaman açılacağı açıklamada yazar, kilit çizilmez.' },
     { topic: 'Bağlantı olan satır', text: 'Web\'de `href` verilince satır bağlantı olur. Dışarı çıkan adres yeni sekmede açılır, çocuk ekranında ise basılmaz.' },
     { topic: 'Süs çizgisi', text: '`divided` satırların arasına çizgi koyar, yüksekliği değiştirmez. Açıklamalı satırlarda boşluk yeter, çizgi gerekmez.' },
-    { topic: 'Dar kap', text: 'Satır kabını doldurur. Sondaki bilgi sığmazsa yazının altına geçer.' },
+    { topic: 'Dar kap', text: 'Satır kabını doldurur. Sondaki bilgi sığmazsa yazının altına geçer. En uzun kelime de sığmazsa yazı ikonun altına iner.' },
     { topic: 'Boş hâl', text: 'Açıklama, ikon ve sondaki bilgi istenirse gelir, verilmeyenin yeri kalmaz. Boş listeyi `EmptyState` anlatır.' },
     { topic: 'Hata hâli', text: 'Satırın hata hâli yoktur. Sorunu açıklama satırında bir cümle ya da bir `Badge` söyler.' },
   ],
@@ -61,7 +61,7 @@ export default {
       { keys: 'Enter, Boşluk', does: 'Basar. Bağlantı olan satırda yalnızca Enter.' },
     ],
     says: ['Settings, list, 3 items', 'Language English, button', 'Memory Game Find the pairs, button, selected'],
-    notes: ['Listeye `label` ver: ekran okuyucu listenin adını ve kaç satır olduğunu söyler.', 'Sona konan parça dokunulmaz olmalı: yazı, sayı ya da rozet.', 'Basılan satır en az 48 px yüksektir: satırlar aralıksız dizilir, komşu satıra yanlışlıkla basılmaz.'],
+    notes: ['Listeye `label` ver: ekran okuyucu listenin adını ve kaç satır olduğunu söyler.', 'Basılan satırın sonuna buton ya da `Switch` konmaz. Satır tek öğe okunur, ekran okuyucu içindeki butona ulaşamaz.', 'Basılan satır en az 48 px yüksektir: satırlar aralıksız dizilir, komşu satıra yanlışlıkla basılmaz.'],
   },
   related: ['ChildRow', 'ActivityRow', 'DescriptionList', 'Card', 'Switch'],
 } satisfies ComponentDoc;

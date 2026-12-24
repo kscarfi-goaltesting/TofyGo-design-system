@@ -73,7 +73,7 @@
     },
     "subtle": {
       "$type": "color",
-      "$description": "Yumuşak zemin ve bir ton koyu kenar. Koyu modda durum zemini renklenmez, durumu kenar söyler (karar 0007)",
+      "$description": "Yumuşak zemin ve bir ton koyu kenar. Doğru, henüz değil ve vurgu koyu temada da ışıklıdır (karar 0007)",
       "neutral": {
         "fill": {
           "$value": "{fill.neutral.default}"

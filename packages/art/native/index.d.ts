@@ -133,7 +133,14 @@ export declare const poseSources: Readonly<
     | 'passport'
     | 'suitcase'
     | 'map'
-    | 'waiting',
+    | 'waiting'
+    | 'reading'
+    | 'writing'
+    | 'sign'
+    | 'istanbul'
+    | 'london'
+    | 'new-york'
+    | 'tokyo',
     NativeImage
   >
 >

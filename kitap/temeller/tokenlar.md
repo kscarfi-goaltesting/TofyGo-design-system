@@ -2,6 +2,12 @@
 description: "Bütün kararlar tek yerde. Bir değer değişir, iki platform birlikte değişir."
 icon: sliders
 tone: lilac
+keywords:
+  - "variable"
+  - "değişken"
+  - "css"
+  - "figma"
+  - "dtcg"
 ---
 
 # Tokenlar

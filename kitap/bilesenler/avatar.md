@@ -4,6 +4,7 @@ icon: align-left
 tone: paper
 keywords:
   - "Avatar"
+  - "profil resmi kullanıcı resmi"
   - "Yazı ve düzen"
   - "Çocuk"
   - "Yetişkin"
@@ -59,7 +60,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -150,14 +151,25 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
+## Boylar
+
+| Boy | Ölçü | Köşe | Yazı | Ara | Varsayılan |
+| --- | --- | --- | --- | --- | --- |
+| **sm** | 32 px | 12 px | 16 px kalın | 4 px |  |
+| **md** | 48 px | 20 px | 20 px kalın, yetişkinde 18 px kalın | 4 px | Her ekranda |
+| **lg** | 80 px | 32 px | 36 px kalın | 8 px |  |
+
 ## Davranış
 
 | Durum | Ne olur |
 | --- | --- |
 | **Öncelik** | Eşya verilirse eşya, yoksa şehir damgası, o da yoksa baş harf görünür. |
-| **Boş ad** | Ad yazılana kadar pati izi durur ve ekran okuyucu bunu atlar. |
+| **Boş hâl** | Ad yazılana kadar pati izi durur ve ekran okuyucu bunu atlar. |
 | **Damga gelirken** | Yerinde baş harf bekler, damga gelince yumuşakça belirir. Boyu değişmez. |
 | **Küçük boy** | 32 px boyda şehir damgası seçilmez: ayrıntısı okunmaz. Harf ya da eşya kullanılır. |
+| **Dar kap** | Boyu sabittir, dar satırda ezilmez. Yanındaki ad alt satıra iner. |
+| **Uzun metin** | Yoktur: uzun addan da yalnızca baş harf görünür. |
+| **Hata hâli** | Damga inemezse yerinde baş harf kalır. Boş yuvarlak görünmez. |
 
 ## Hareket
 
@@ -271,23 +283,23 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `avatar.fill.night-train` | `#3a2462` | `ink.night-train.fill` |
 | `avatar.fill.passport` | `#8350da` | `ink.passport.fill` |
 | `avatar.fill.street-light` | `#ffd966` | `ink.street-light.fill` |
-| `avatar.radius.lg` | 32 px |  |
-| `avatar.radius.md` | 20 px |  |
 | `avatar.radius.sm` | 12 px |  |
+| `avatar.radius.md` | 20 px |  |
+| `avatar.radius.lg` | 32 px |  |
+| `avatar.ring.md` | 3 px |  |
 | `avatar.ring.lg` | 4 px |  |
 | `avatar.ring-line` | 2 px | `line-width.control` |
-| `avatar.ring.md` | 3 px |  |
-| `avatar.size.lg` | 80 px |  |
-| `avatar.size.md` | 48 px |  |
 | `avatar.size.sm` | 32 px |  |
+| `avatar.size.md` | 48 px |  |
+| `avatar.size.lg` | 80 px |  |
 | `avatar.text.city-park` | `#3a2462` | `ink.city-park.text` |
 | `avatar.text.dusk` | `#3a2462` | `ink.dusk.text` |
 | `avatar.text.night-train` | `#ffffff` | `ink.night-train.text` |
 | `avatar.text.passport` | `#ffffff` | `ink.passport.text` |
 | `avatar.text.street-light` | `#3a2462` | `ink.street-light.text` |
-| `avatar.type.lg` | Atkinson Hyperlegible Next 700, 36/1.2 | `type.word` |
-| `avatar.type.md` | çocuk Atkinson Hyperlegible Next 700, 20/1.3, yetişkin Atkinson Hyperlegible Next 700, 18/1.3 | `type.question` |
 | `avatar.type.sm` | Atkinson Hyperlegible Next 700, 16/1.2 | `type.control.sm` |
+| `avatar.type.md` | çocuk Atkinson Hyperlegible Next 700, 20/1.3, yetişkin Atkinson Hyperlegible Next 700, 18/1.3 | `type.question` |
+| `avatar.type.lg` | Atkinson Hyperlegible Next 700, 36/1.2 | `type.word` |
 
 </details>
 

@@ -11,6 +11,11 @@
       "$description": "Bu genişlikteki sayfada damga en büyük boyundadır",
       "$value": "{breakpoint.lg}"
     },
+    "fill": {
+      "$type": "number",
+      "$description": "Damga kendi yerinin en çok bu kadarını doldurur; kalanında elle basılmış gibi kayar",
+      "$value": 0.9
+    },
     "column": {
       "$type": "dimension",
       "$description": "Bir damganın en dar yeri. Sayfa genişledikçe damga büyür ve sayısı artar",

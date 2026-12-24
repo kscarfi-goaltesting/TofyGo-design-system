@@ -4,6 +4,7 @@ icon: align-left
 tone: paper
 keywords:
   - "SafeAreaScreen"
+  - "ekran güvenli alan çentik ekran iskeleti"
   - "Yazı ve düzen"
   - "Çocuk"
   - "Yetişkin"
@@ -34,7 +35,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 4 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/safe-area-screen--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+[Storybook'ta 5 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/safe-area-screen--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
 ## Ne zaman kullanılır
 
@@ -60,7 +61,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -157,9 +158,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | --- | --- |
 | **Güvenli alan** | Çentik, alt çubuk ve yatay telefonun yan payı bırakılır. `edges` ile kenar seçilir. |
 | **Pay bir kez bırakılır** | İçerideki bileşenler bırakılmış payı sıfır görür. Bırakılmayan kenarı kendileri öğrenir. |
+| **Şehir penceresi** | `paw` ile birlikte `city` verilince dev izin parmaklarından şehirler görünür. İçeriğin yarım bıraktığı ekrana dersin şehrini getirir. |
 | **Alt parça** | `footer` ekranın kenarına kadar uzanır ve güvenli payını kendi bırakır. `NavigationBar` bunu yapar. |
 | **Kaydırma** | Telefonda `scroll` verilince içerik kayar, alt parça yerinde durur. Web’de sayfa zaten kayar. |
+| **Alttan çubuk gelince** | Telefonda içerik kısalır. Basılan yer dışarıda kalacaksa ekran onu çubuğun üstüne kaydırır. |
 | **Geniş ekran** | İçerik 680 pikselde durur ve ortalanır. Tablolu yetişkin ekranına `width="wide"` verilir, sınır 1280 olur. |
+| **Dar kap** | Telefonda kenar boşluğu 24 pikseldir, içerik ekranı doldurur. Yatayda çentiğin payı da bırakılır. |
+| **Uzun metin** | İçerik uzayınca ekran kayar, alt parça yerinde kalır. |
+| **Boş hâl** | Zemin ekranı doldurur, içerik az olsa da altta başka renk görünmez. Boş ekranı `EmptyState` anlatır. |
+| **Hata hâli** | Kendi hata hâli yoktur. Bağlantı yoksa içine `OfflineState` konur. |
 
 ## Hareket
 
@@ -245,6 +252,7 @@ export default function Example() {
 | `children` (zorunlu) | `ReactNode` |  | Ekranın içeriği. |
 | `tone` | `'morning' \| 'lilac' \| 'dusk' \| 'paper' \| 'sun' \| 'mint' \| 'coral' \| 'passport' \| 'night' \| 'street-light'` |  | Ekranın zemini. |
 | `paw` | `'none' \| 'top-left' \| 'top-right' \| 'bottom-left' \| 'bottom-right'` |  | Köşeden taşan dev pati izi. Ekranda bir tane bulunur. |
+| `city` | `'cairo' \| 'istanbul' \| 'lisbon' \| 'london' \| 'new-york' \| 'rio' \| 'seoul' \| 'tokyo'` |  | Dev izin parmakları pencere olur: bir günün dört şehri. Verilen şehir kendi saatinin parmağındadır. `paw` ile birlikte verilir. |
 | `scroll` | `boolean` | `false` | Yalnızca native'de etkilidir: içerik uzunsa kayar. Web'de sayfa zaten kayar. |
 | `footer` | `ReactNode` |  | Altta sabit duran parça, çoğunlukla ActionBar. |
 | `width` | `'default' \| 'wide'` | `'default'` | İçeriğin en çok genişliği: okunan ekran 680, tablolu yetişkin ekranı 1280 piksel. |

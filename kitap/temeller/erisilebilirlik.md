@@ -2,6 +2,12 @@
 description: "Görmeyen, duymayan, eli titreyen, yavaş okuyan çocuk da aynı yolculukta."
 icon: universal-access
 tone: mint
+keywords:
+  - "renk körlüğü"
+  - "kontrast"
+  - "wcag"
+  - "a11y"
+  - "klavye"
 ---
 
 # Erişilebilirlik

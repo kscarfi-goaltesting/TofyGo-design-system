@@ -1,5 +1,6 @@
 import { page, userEvent } from 'vitest/browser';
-import { controlSizes } from '@tofygo/core';
+import { createRef } from 'react';
+import { controlSizes, resetWarnings } from '@tofygo/core';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { Fieldset } from '../Fieldset/Fieldset.tsx';
@@ -173,5 +174,25 @@ describe('Select', () => {
     await expect.element(row('Ankara')).toBeVisible();
     await settled();
     await expectNoAxeProblems(document.body);
+  });
+
+  it('salt okunurken de ref, id ve testID aynı öğededir', async () => {
+    const ref = createRef<HTMLButtonElement>();
+    await render(select({ readOnly: true, defaultValue: 'Sivas', ref, id: 'city', testID: 'city-field' }));
+    expect(ref.current).toBe(document.getElementById('city'));
+    expect(ref.current).toBe(document.querySelector('[data-testid="city-field"]'));
+    expect(ref.current).toHaveProperty('value', 'Sivas');
+  });
+
+  it('elliden çok seçenekte geliştiriciye Combobox önerir', async () => {
+    resetWarnings();
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const many = (count: number) => Array.from({ length: count }, (_, index) => ({ value: String(index), label: `Class ${index}` }));
+    const { update } = await render(select({ options: many(50) }));
+    expect(warn).not.toHaveBeenCalled();
+    await update(select({ options: many(51) }));
+    expect(warn).toHaveBeenCalledOnce();
+    expect(warn.mock.lastCall![0]).toContain('Combobox');
+    warn.mockRestore();
   });
 });

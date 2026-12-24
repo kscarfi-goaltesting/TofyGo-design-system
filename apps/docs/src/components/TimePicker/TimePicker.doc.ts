@@ -26,6 +26,7 @@ export default {
   behavior: [
     { topic: 'Yazınca', text: 'Alandan çıkınca ya da Enter ile okur. "18:30", "18.30", "1830" ve "9" okunur.' },
     { topic: 'Hata hâli', text: 'Okunamayan yazı silinmez, yerinde kalır. Altında örnek bir saat yazar ve uygulamaya `null` gider.' },
+    { topic: 'Form', text: 'Okunamayan saatle form gönderilmez. Tarayıcı altta yazan cümleyi söyler ve odağı alana getirir.' },
     { topic: 'Liste', text: 'Seçili saat ortada açılır. Seçim yoksa şu ana en yakın saat ortadadır.' },
     { topic: 'Aralık', text: 'Liste yarım saatte birdir, `step` değiştirir. Aradaki saat yine yazılabilir.' },
     { topic: 'Dil', text: 'Her dilde 24 saat biçimindedir.' },

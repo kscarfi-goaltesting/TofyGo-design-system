@@ -618,6 +618,11 @@
   pointer-events: none;
 }
 
+.doc-anatomy__lines [data-halo] {
+  stroke: var(--tg-surface-canvas);
+  stroke-width: 6;
+}
+
 .doc-anatomy__part {
   position: absolute;
   border: var(--tg-line-width-selected) solid var(--tg-border-focus);

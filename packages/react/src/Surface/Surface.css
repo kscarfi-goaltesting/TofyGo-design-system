@@ -50,6 +50,12 @@
   --tg-logo-go: var(--tg-text-default);
 }
 
+/* Koyu temanın lila butonu mor zemine 2,11 kalır ve kapalı buton gibi durur. Burada ana dolgu zeminin tersidir. */
+.tg-surface:where([data-tone='passport']) > .tg-surface__content {
+  --tg-fill-primary-default: var(--tg-fill-inverse-default);
+  --tg-fill-primary-pressed: var(--tg-fill-inverse-pressed);
+}
+
 /* Dolu yüzeyde içerik bütün yüksekliği kullanır: ana buton altta kalabilir. */
 .tg-surface:where([data-fill]) .tg-surface__content {
   display: flex;
@@ -71,6 +77,12 @@
 .tg-surface__paw :where(.tg-paw) {
   position: absolute;
   inline-size: 120cqmin;
+}
+
+/* Parmaklarında şehir olan iz kendini gösterir: biraz küçüktür, yastığı bir ton koyudur. 480 pikselden dar patide şehirler seçilmez. */
+.tg-surface__paw :where(.tg-paw-window) {
+  inline-size: max(96cqmin, var(--tg-city-window-width-lg));
+  --_empty: var(--_window, var(--_paw));
 }
 
 .tg-surface__paw:where([data-corner='top-left']) .tg-paw {
@@ -98,6 +110,7 @@
 }
 
 .tg-surface:where([data-tone='morning']) {
+  --_window: var(--tg-tone-lilac-paw);
   --_surface: var(--tg-tone-morning-surface);
   --_paw: var(--tg-tone-morning-paw);
 }

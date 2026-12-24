@@ -6,6 +6,7 @@ import { useEffects, useTokens } from '../TofyProvider/context.ts';
 import { announce } from '../internal/announce.ts';
 import { useUpTo } from '../internal/container.tsx';
 import { Flip, useTurn } from '../internal/flip.tsx';
+import { Lit, useLitTokens } from '../internal/lit.tsx';
 import { animate, fade } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { PressBox } from '../internal/press.tsx';
@@ -26,12 +27,13 @@ export function MemoryTile({ text, word, source, position, status, onPress, size
     if (status === 'matched' && before === 'hidden') effects.sound('match');
   });
   const matched = status === 'matched' && !turning;
+  const { wordFace } = useLitTokens(matched);
   const second = from === 'hidden';
   const delay = second && !cut ? t.delay.pair : 0;
   const name = status === 'matched' ? messages.matched(text) : status === 'flipped' ? messages.flipped(text, position) : messages.hidden(position);
   const line = t.lineWidth.control;
   const radius = token.radius[size];
-  const face = { flexGrow: 1, minHeight: token.height[size], padding: token.padding[size] - line, borderWidth: line, borderColor: t.wordFace.border.default, borderRadius: radius };
+  const face = { flexGrow: 1, minHeight: token.height[size], padding: token.padding[size] - line, borderWidth: line, borderColor: wordFace.border.default, borderRadius: radius };
 
   // Odak taşın üstünde kalır; değişen adını her okuyucu kendiliğinden söylemez. Çift bir kez duyurulur.
   const said = turning || !second || !open ? '' : status === 'matched' ? name : text;
@@ -62,14 +64,16 @@ export function MemoryTile({ text, word, source, position, status, onPress, size
               </View>
             }
             back={
-              <View style={[face, styles.face, { backgroundColor: t.wordFace.fill.default }]}>
-                {matched && (
-                  <Animated.View style={[StyleSheet.absoluteFill, from !== 'matched' && !cut && animate([fade, t.motion.state, { delay }])]}>
-                    <StateLayer {...faceState(t, 'correct')} radius={radius} boxLine={line} settled />
-                  </Animated.View>
-                )}
-                <WordFace text={text} word={word} source={source} size={size === 'md' ? 'sm' : 'md'} caption={matched} />
-                <FaceBadge status={matched ? 'correct' : null} delay={delay} />
+              <View style={[face, styles.face, { backgroundColor: wordFace.fill.default }]}>
+                <Lit on={matched}>
+                  {matched && (
+                    <Animated.View style={[StyleSheet.absoluteFill, from !== 'matched' && !cut && animate([fade, t.motion.state, { delay }])]}>
+                      <StateLayer {...faceState({ ...t, wordFace }, 'correct')} radius={radius} boxLine={line} settled />
+                    </Animated.View>
+                  )}
+                  <WordFace text={text} word={word} source={source} size={size === 'md' ? 'sm' : 'md'} caption={matched} spot={!matched} />
+                  <FaceBadge status={matched ? 'correct' : null} delay={delay} />
+                </Lit>
               </View>
             }
           />

@@ -1,5 +1,5 @@
 import { use, useEffect, useRef, useState } from 'react';
-import { Pressable, StyleSheet, Text, useWindowDimensions, View, type AccessibilityActionEvent } from 'react-native';
+import { Pressable, StyleSheet, Text, View, type AccessibilityActionEvent } from 'react-native';
 import { GestureDetector, GestureHandlerRootView, usePanGesture } from 'react-native-gesture-handler';
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
@@ -15,6 +15,7 @@ import { InkContext } from '../internal/ink.ts';
 import { ListContext } from '../internal/list.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { PressBox } from '../internal/press.tsx';
+import { useTextScale } from '../internal/text-scale.ts';
 import { TriggerProvider, type TriggerValue } from '../internal/trigger.tsx';
 
 export interface SwipeActionsProps extends CoreSwipeActionsProps, NativeProps {}
@@ -52,7 +53,7 @@ export function SwipeActions({ children, actions: all, menuLabel, testID, style,
   const [measured, setMeasured] = useState<number | null>(null);
   const room = measured ?? start - token.gap + shown.length * (token.width + token.gap);
 
-  const { fontScale } = useWindowDimensions();
+  const grown = useTextScale(token.type.fontSize);
   const shift = useSharedValue(0);
   const from = useSharedValue(0);
   const armed = useSharedValue(false);
@@ -135,7 +136,7 @@ export function SwipeActions({ children, actions: all, menuLabel, testID, style,
               </View>
             </View>
             {/* Açık satıra dokunmak onu kapatır, içindekine basmaz. */}
-            {isOpen && <Pressable aria-hidden focusable={false} style={StyleSheet.absoluteFill} onPress={() => settle(false)} />}
+            {isOpen && <Pressable android_disableSound aria-hidden focusable={false} style={StyleSheet.absoluteFill} onPress={() => settle(false)} />}
             {/* Kaydırınca gelen işler okuyucudan ve klavyeden gizlidir: aynıları menüde durur. */}
             <View aria-hidden onLayout={(event) => setMeasured(event.nativeEvent.layout.width)} style={[styles.actions, { gap: token.gap, paddingLeft: start }]}>
               {shown.map(({ id, label, icon, tone = 'default', onPress }) => (
@@ -149,7 +150,7 @@ export function SwipeActions({ children, actions: all, menuLabel, testID, style,
                   }}
                   pressedFill={token.pressed[tone]}
                   radius={token.radius}
-                  style={[styles.action, { minWidth: token.width, maxWidth: token.width * Math.max(1, fontScale), gap: token.iconGap, padding: token.padding, backgroundColor: token.fill[tone] }]}
+                  style={[styles.action, { minWidth: token.width, maxWidth: token.width * Math.max(1, grown), gap: token.iconGap, padding: token.padding, backgroundColor: token.fill[tone] }]}
                 >
                   {(presses) => (
                     <InkContext value={token.text[tone]}>

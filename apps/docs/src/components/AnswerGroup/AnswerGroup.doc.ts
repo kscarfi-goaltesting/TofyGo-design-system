@@ -14,7 +14,7 @@ export default {
     width: 320,
     parts: [
       { name: 'Grup', selector: '.tg-answer-group', text: 'Tek Tab durağıdır. Adı sorunun cümlesidir.' },
-      { name: 'Şık', selector: '.tg-answer-option', text: 'İki ile dört tane. Aralarında 8 px ve üstü boşluk var.' },
+      { name: 'Şık', selector: '.tg-answer-option', text: 'İki ile dört tane. Aralarında 16 px boşluk var.' },
     ],
   },
   rules: [
@@ -28,6 +28,7 @@ export default {
     { topic: 'Dil', text: '`lang` sorunun ve şıkların dilidir, varsayılanı `en`. Klavye ipucu arayüzün dilinde kalır.' },
     { topic: 'Sonuç sunucudaysa', text: '`answer` verilmez. Şık "Checking…" der, sonuç gelince `flow.resolve` çağrılır.' },
     { topic: 'Birlikte çalışma', text: '`useAnswerFlow` sonucunu hem buna hem FeedbackBar’a ver. İkisi aynı anda, doğru sırayla oynar.' },
+    { topic: 'İpucu', text: 'Sırası gelince `flow.isHintReady` olur, ekran HintButton’ı şıkların altına koyar.' },
     { topic: 'Acele yok', text: 'Süre, can ve sayaç yoktur. Çocuk istediği kadar bekler.' },
     { topic: 'Dar kap', text: 'Şıklar alt alta durur ve kabı doldurur. Çizimli şıklar ikişer iner.' },
     { topic: 'Uzun metin', text: 'Uzun şık kendi kutusunu uzatır, öbürleri yerinde kalır.' },

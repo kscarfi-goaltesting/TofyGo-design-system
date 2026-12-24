@@ -17,15 +17,17 @@ export interface WordFaceProps {
   caption?: boolean | undefined;
   /** Kelime çalıyor: çizim kalkar, susunca yerine basar. */
   speaking?: boolean | undefined;
+  /** Kart renksizdir: çizim lila bir lekenin üstünde durur, krem parçaları silinmez. Renkli kartta gerekmez. */
+  spot?: boolean | undefined;
 }
 
 /** Kelimenin yüzü: çizim üstte ve büyük, kelime altında. WordCard, MemoryTile, FlashCard ve MatchPair aynı yüzü taşır. */
-export function WordFace({ text, word, source, size, caption = true, speaking }: WordFaceProps) {
+export function WordFace({ text, word, source, size, caption = true, speaking, spot }: WordFaceProps) {
   const picture = source !== undefined || word !== undefined;
   return (
     <span className="tg-word-face" data-size={size} data-quiet={(picture && !caption) || undefined} data-speaking={speaking || undefined}>
       {source !== undefined && <img className="tg-word-face__art" src={String(source)} alt="" draggable={false} />}
-      {source === undefined && word && <SvgArt className="tg-word-face__art" name={word} load={() => loadWord(word)} />}
+      {source === undefined && word && <SvgArt className={spot ? 'tg-word-face__art tg-spot' : 'tg-word-face__art'} name={word} load={() => loadWord(word)} />}
       {/* Öğretilen kelime ortadan bölünmez: kart en uzun kelimeye dar gelirse yazı o kadar küçülür. */}
       <span className="tg-word-face__text" lang="en" style={{ '--_longest': longestWord(text) * letterWidth } as CSSProperties}>
         {text}

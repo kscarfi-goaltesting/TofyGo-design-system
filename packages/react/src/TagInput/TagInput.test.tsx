@@ -1,3 +1,4 @@
+import { createRef } from 'react';
 import { page, userEvent } from 'vitest/browser';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { expectNoAxeProblems, render, touchGap, touchSize } from '../../test/render.tsx';
@@ -213,5 +214,22 @@ describe('TagInput', () => {
       </div>,
     );
     for (const box of container.querySelectorAll('.tg-field__box')) expect(touchGap([...box.querySelectorAll('button')])).toBeGreaterThanOrEqual(8);
+  });
+
+  it('salt okunurken de ref, id ve testID aynı öğededir', async () => {
+    const ref = createRef<HTMLInputElement>();
+    await render(tagInput({ readOnly: true, defaultValue: ['Art'], ref, id: 'subjects', testID: 'subjects-field' }));
+    expect(ref.current).toBe(document.getElementById('subjects'));
+    expect(ref.current).toBe(document.querySelector('[data-testid="subjects-field"]'));
+    ref.current!.focus();
+    expect(document.activeElement).toBe(ref.current);
+  });
+
+  it('yapıştırılan listeden sığmayanların hepsi alanda bekler', async () => {
+    await render(tagInput({ max: 2, defaultValue: ['Art'] }));
+    await userEvent.click(field());
+    paste('Food, Music, Farm');
+    await expect.poll(tags).toEqual(['Art', 'Food']);
+    await expect.element(field()).toHaveValue('Music, Farm');
   });
 });

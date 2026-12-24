@@ -1,17 +1,18 @@
 import { use } from 'react';
-import { Image, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { Image, StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { AnswerOptionTexts, useMessages, type AnswerOptionProps as CoreAnswerOptionProps } from '@tofygo/core';
+import { AnswerOptionTexts, letterWidth, longestWord, useMessages, type AnswerOptionProps as CoreAnswerOptionProps } from '@tofygo/core';
 import { wordSources } from '@tofygo/art/native';
 import { CheckIcon, NotYetIcon } from '@tofygo/icons';
-import { useTokens } from '../TofyProvider/context.ts';
 import { imageSource } from '../internal/image-source.ts';
+import { Lit, useLitTokens } from '../internal/lit.tsx';
 import { Mark } from '../internal/Mark.tsx';
 import { animate, fade } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { PressBox } from '../internal/press.tsx';
 import { SettledContext } from '../internal/settled.ts';
 import { StateLayer } from '../internal/StateLayer.tsx';
+import { useTextScale } from '../internal/text-scale.ts';
 import { FaceBadge } from '../internal/word-face.tsx';
 import { VisuallyHidden } from '../VisuallyHidden/VisuallyHidden.tsx';
 
@@ -22,14 +23,14 @@ const LABEL = 72;
 
 export function AnswerOption({ value, label, status = 'idle', onChoose, word, source, size = 'lg', layout = 'list', lang = 'en', testID, style, ref }: AnswerOptionProps) {
   const messages = useMessages(AnswerOptionTexts);
-  const t = useTokens();
-  const settled = use(SettledContext);
-  const { fontScale } = useWindowDimensions();
-  const token = t.answerOption;
-  const grid = layout === 'grid';
-  const open = status === 'idle' && onChoose !== undefined;
   const found = status === 'correct' || status === 'revealed';
   const missed = status === 'not-yet';
+  const t = useLitTokens(found || missed);
+  const settled = use(SettledContext);
+  const token = t.answerOption;
+  const grown = useTextScale(token.type.fontSize);
+  const grid = layout === 'grid';
+  const open = status === 'idle' && onChoose !== undefined;
   const line = t.lineWidth.control;
   const state =
     status === 'selected'
@@ -72,34 +73,40 @@ export function AnswerOption({ value, label, status = 'idle', onChoose, word, so
         style,
       ]}
     >
-      <StateLayer visible={status !== 'idle' && status !== 'disabled'} {...state} radius={token.radius} boxLine={line} settled={settled} />
-      {image && (
-        <Image source={image} style={{ width: picture, height: picture, maxWidth: '100%' }} resizeMode="contain" accessible={false} />
-      )}
-      <View style={grid ? styles.caption : [styles.label, { flexBasis: LABEL * fontScale }]}>
-        <Text accessibilityLanguage={lang} style={[token.type, { color: t.text.default }, grid && styles.center]}>
-          {label}
-        </Text>
-      </View>
-      {grid ? (
-        // Resim ve kelime yerinden oynamaz: sonuç öbür kartlardaki gibi köşeye basılır.
-        status !== 'idle' && (
-          <>
-            <VisuallyHidden>{messages[status]}</VisuallyHidden>
-            <FaceBadge status={status === 'revealed' ? 'correct' : status} label={messages[status]} plain={status === 'selected' || status === 'disabled'} delay={delay} />
-          </>
-        )
-      ) : (
-        <View style={[styles.result, { gap: token.gap }]}>
-          {status !== 'idle' && (
-            <Animated.View key={status} style={[styles.word, !settled && animate([fade, t.motion.fade, { delay }])]}>
-              <Text style={[t.type.helperStrong, { color: t.text.default }]}>{messages[status]}</Text>
-            </Animated.View>
-          )}
-          {found && <Mark icon={CheckIcon} visible tone="correct" delay={delay} settled={settled} />}
-          {missed && <Mark icon={NotYetIcon} visible tone="not-yet" turn delay={delay} settled={settled} />}
+      <Lit on={found || missed}>
+        <StateLayer visible={status !== 'idle' && status !== 'disabled'} {...state} radius={token.radius} boxLine={line} settled={settled} />
+        {image && (
+          // Bekleyen kart renksizdir: çizim lila bir lekenin üstünde durur, krem parçaları silinmez.
+          <View style={[styles.art, source === undefined && !found && !missed && { borderRadius: t.radius.full, backgroundColor: t.surface.picture }]}>
+            <Image source={image} style={{ width: picture, height: picture, maxWidth: '100%' }} resizeMode="contain" accessible={false} />
+          </View>
+        )}
+        {/* Sonuç yazının yanına sığmazsa alta iner, uzun kelime onun için bölünmez. */}
+        <View style={grid ? styles.caption : [styles.label, { width: Math.max(LABEL, longestWord(label) * letterWidth * token.type.fontSize) * grown }]}>
+          <Text accessibilityLanguage={lang} style={[token.type, { color: t.text.default }, grid && styles.center]}>
+            {label}
+          </Text>
         </View>
-      )}
+        {grid ? (
+          // Resim ve kelime yerinden oynamaz: sonuç öbür kartlardaki gibi köşeye basılır.
+          status !== 'idle' && (
+            <>
+              <VisuallyHidden>{messages[status]}</VisuallyHidden>
+              <FaceBadge status={status === 'revealed' ? 'correct' : status} label={messages[status]} plain={status === 'selected' || status === 'disabled'} delay={delay} />
+            </>
+          )
+        ) : (
+          <View style={[styles.result, { gap: token.gap }]}>
+            {status !== 'idle' && (
+              <Animated.View key={status} style={[styles.word, !settled && animate([fade, t.motion.fade, { delay }])]}>
+                <Text style={[t.type.helperStrong, { color: t.text.default }]}>{messages[status]}</Text>
+              </Animated.View>
+            )}
+            {found && <Mark icon={CheckIcon} visible tone="correct" delay={delay} settled={settled} />}
+            {missed && <Mark icon={NotYetIcon} visible tone="not-yet" turn delay={delay} settled={settled} />}
+          </View>
+        )}
+      </Lit>
     </PressBox>
   );
 }
@@ -113,5 +120,6 @@ const styles = StyleSheet.create({
   caption: { flexShrink: 1, maxWidth: '100%' },
   center: { textAlign: 'center' },
   result: { flexDirection: 'row', alignItems: 'center', maxWidth: '100%' },
+  art: { maxWidth: '100%' },
   word: { flexShrink: 1 },
 });

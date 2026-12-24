@@ -10,7 +10,7 @@ export interface StepperProps extends CoreStepperProps, WebProps<HTMLOListElemen
 export function Stepper({ label, steps, current, done, size = 'md', testID, className, id, ref }: StepperProps) {
   const messages = useMessages(StepperTexts);
   const found = steps.findIndex((step) => step.id === current);
-  if (found === -1 && !done) warnOnce(`stepper:${current}`, `Stepper: "${current}" adımlar arasında yok.`);
+  warnOnce(found === -1 && !done && `stepper:${current}`, `Stepper: "${current}" adımlar arasında yok.`);
   const at = done ? steps.length : Math.max(0, found);
   const shown = Math.min(at, steps.length - 1);
   return (

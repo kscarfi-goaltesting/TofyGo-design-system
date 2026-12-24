@@ -49,10 +49,10 @@ export default {
     keyboard: [
       { keys: 'Enter', does: 'Pencereyi açan butondayken açar. Odak pencereye, silme penceresinde zararsız butona geçer.' },
       { keys: 'Tab', does: 'Yalnızca pencerenin içinde gezer.' },
-      { keys: 'Escape', does: 'Pencereyi kapatır, odak onu açan butona döner.' },
+      { keys: 'Escape', does: 'Pencereyi kapatır. Web’de odak onu açan butona döner.' },
     ],
     says: ['Delete Class 4B?, dialog, Its reports are deleted too.'],
-    notes: ['Klavyeyle açılınca odak halkası pencerenin çevresinde görünür.', 'Native’de ekran okuyucu önce başlığa gelir.', 'Pencere açıkken sayfanın kalanı okunmaz ve kaymaz.', 'Android geri tuşu pencereyi kapatır.'],
+    notes: ['Klavyeyle açılınca odak halkası pencerenin çevresinde görünür.', 'Native’de ekran okuyucu önce başlığa gelir.', 'Pencere açıkken sayfanın kalanı okunmaz ve kaymaz.', 'Android geri tuşu ve iOS’ta iki parmakla Z çizmek pencereyi kapatır.', 'Kapanınca telefonda okuyucunun odağını sistem döndürür. Bileşen de açan butonu gösterir; gerçek cihazda elle denenir.'],
   },
   related: ['Sheet', 'Popover', 'Toast', 'ParentGate'],
 } satisfies ComponentDoc;

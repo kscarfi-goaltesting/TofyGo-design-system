@@ -4,10 +4,10 @@ import Animated from 'react-native-reanimated';
 import { FlashCardTexts, useControllableState, useMessages, type FlashCardProps as CoreFlashCardProps } from '@tofygo/core';
 import { FlashcardsIcon } from '@tofygo/icons';
 import { Icon } from '../Icon/Icon.tsx';
-import { useTokens } from '../TofyProvider/context.ts';
 import { announce } from '../internal/announce.ts';
 import { useUpTo } from '../internal/container.tsx';
 import { Flip, useTurn } from '../internal/flip.tsx';
+import { Lit, useLitTokens } from '../internal/lit.tsx';
 import { transition } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { PressBox } from '../internal/press.tsx';
@@ -18,7 +18,7 @@ export interface FlashCardProps extends CoreFlashCardProps, NativeProps {}
 
 export function FlashCard({ text, word, source, back, backLang = 'en', audio, flipped, defaultFlipped = false, onFlip, testID, style, ref }: FlashCardProps) {
   const messages = useMessages(FlashCardTexts);
-  const t = useTokens();
+  const t = useLitTokens(true);
   const token = t.flashCard;
   const upTo = useUpTo(token.maxWidth);
   const [open, setOpen] = useControllableState({ value: flipped, defaultValue: defaultFlipped, onChange: onFlip });
@@ -74,34 +74,38 @@ export function FlashCard({ text, word, source, back, backLang = 'en', audio, fl
         accessibilityLanguage={open ? backLang : 'en'}
         accessibilityHint={messages.flip}
       >
-        <Flip
-          open={open}
-          turning={turning}
-          motion={t.motion.flip}
-          front={
-            <View style={[styles.face, face, { backgroundColor: token.front.fill }]}>
-              {room}
-              <WordFace text={text} word={word} source={source} size="lg" speaking={sound.speaking} />
-              {pawRoom(token.front.paw)}
-              {hint}
-            </View>
-          }
-          back={
-            <View style={[styles.face, face, { backgroundColor: token.back.fill }]}>
-              {room}
-              <Text accessibilityLanguage={backLang} style={[token.backType, styles.meaning, { color: t.text.default }]}>
-                {back}
-              </Text>
-              {pawRoom(token.back.paw)}
-              {hint}
-            </View>
-          }
-        />
+        <Lit on>
+          <Flip
+            open={open}
+            turning={turning}
+            motion={t.motion.flip}
+            front={
+              <View style={[styles.face, face, { backgroundColor: token.front.fill }]}>
+                {room}
+                <WordFace text={text} word={word} source={source} size="lg" speaking={sound.speaking} />
+                {pawRoom(token.front.paw)}
+                {hint}
+              </View>
+            }
+            back={
+              <View style={[styles.face, face, { backgroundColor: token.back.fill }]}>
+                {room}
+                <Text accessibilityLanguage={backLang} style={[token.backType, styles.meaning, { color: t.text.default }]}>
+                  {back}
+                </Text>
+                {pawRoom(token.back.paw)}
+                {hint}
+              </View>
+            }
+          />
+        </Lit>
       </PressBox>
       {/* Kart dönerken buton çekilir, kart yerine oturunca geri gelir. Yeri değişmez, hep basılır. */}
       {sound.has && (
         <Animated.View style={[styles.audio, { bottom: token.padding, opacity: turning ? t.opacity.hidden : 1 }, transition(t.motion.fade, 'opacity')]}>
-          <ListenButton audio={sound} text={text} />
+          <Lit on>
+            <ListenButton audio={sound} text={text} />
+          </Lit>
         </Animated.View>
       )}
     </View>

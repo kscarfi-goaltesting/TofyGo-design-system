@@ -4,6 +4,7 @@ icon: layer-group
 tone: dusk
 keywords:
   - "Toast"
+  - "kısa bildirim geçici mesaj"
   - "Açılır katman"
   - "Çocuk"
   - "Yetişkin"
@@ -34,7 +35,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 9 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/toast--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+[Storybook'ta 10 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/toast--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
 ## Ne zaman kullanılır
 
@@ -61,7 +62,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -159,11 +160,16 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | --- | --- |
 | **Kurulum** | `ToastProvider` uygulamanın kökünde bir kez durur. Haber `useToast().show(...)` ile verilir. |
 | **Yer** | Ekranın üstünde, ortada durur. Ana buton her zaman alttadır, haber onu örtmez. |
-| **Süre** | Altı saniye, içinde iş varsa on saniye. Dokunurken, üstündeyken ya da odaktayken beklenir. |
+| **Süre** | Altı saniye. Dokunurken, üstündeyken ya da odaktayken beklenir. `duration` verilirse o geçerlidir. |
+| **İçinde iş varsa** | Web’de kapatılana kadar durur. Native’de on saniye durur, ekran okuyucu açıkken o da kapanmaz. |
 | **Sıra** | Aynı anda tek haber görünür, öbürleri sırada bekler. Aynı kimlikle verilen haber yerinde yenilenir. |
 | **Kapatma** | Kapat butonu, Esc ya da yukarı itmek kapatır. |
-| **Pencere açıkken** | Native’de haber açık pencerenin arkasında kalır. Önce pencere kapatılır, sonra haber verilir. |
+| **Pencere açıkken** | Haber en üstteki pencerenin üstünde görünür. Pencere kapanınca süresi baştan başlamadan sayfada kalır. |
 | **React dışından** | `createToastQueue()` ile açılan sıra `queue` olarak verilir; haber bir servis dosyasından da gösterilir. |
+| **Dar kap** | Ekranın iki kenarından içeride durur, iş butonu yazının altına iner. |
+| **Uzun metin** | Başlık ve açıklama alt satıra iner, kesilmez. Uzun haber için `Alert` daha uygundur. |
+| **Boş hâl** | Yoktur: haber yokken ekranda hiçbir şey durmaz. Okuyucunun dinlediği bölge görünmez. |
+| **Hata hâli** | Yarıda kalan iş `not-yet` tonuyla ve “Try again” işiyle verilir. Düzeltilmesi gereken hata `Alert` ile kalıcı yazılır. |
 
 ## Hareket
 
@@ -173,6 +179,91 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Gidince** | Yukarı çıkar ve solar. | `motion.close` `motion.fade` |
 | **Parmakla itince** | Parmağı izler. Üçte biri gittiyse kapanır, yoksa yerine döner. | `motion.open` |
 | **Azaltılmış harekette** | Kaymaz, yerinde belirir ve solar. | `motion.fade` |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="toast.css" %}
+```css
+/* Gelince */
+.toast__panel {
+  transition:
+    transform var(--tg-motion-open),
+    opacity var(--tg-motion-fade);
+
+  @starting-style {
+    opacity: 0;
+    transform: translateY(calc(var(--tg-offset-enter) * -1));
+  }
+}
+
+/* Gidince */
+.toast[data-closing] {
+  opacity: 0;
+  transform: translateY(calc(var(--tg-offset-enter) * -1));
+  transition:
+    transform var(--tg-motion-close),
+    opacity var(--tg-motion-close);
+}
+
+/* Parmakla itince */
+.toast__panel {
+  transform: translateY(var(--y));
+  transition: transform var(--tg-motion-open);
+}
+
+/* Azaltılmış harekette */
+.toast {
+  animation: tg-fade var(--tg-motion-fade) backwards;
+}
+
+.toast[data-closing] {
+  animation: tg-fade-out var(--tg-motion-fade) forwards;
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { animate, fade, fadeOut, rise, transition, transitions, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Gelince
+<Animated.View style={animate([rise(-t.offset.enter), t.motion.open], [fade, t.motion.fade])} />
+
+// Gidince
+<Animated.View
+  style={[
+    { opacity: open ? 1 : 0, transform: [{ translateY: open ? 0 : -t.offset.enter }] },
+    transitions([t.motion.close, 'transform'], [t.motion.close, 'opacity']),
+  ]}
+/>
+
+// Parmakla itince
+<Animated.View
+  style={[
+    { transform: [{ translateY: y }] },
+    transition(t.motion.open, 'transform'),
+  ]}
+/>
+
+// Azaltılmış harekette
+<Animated.View style={animate([fade, t.motion.fade])} />
+
+<Animated.View style={animate([fadeOut, t.motion.fade])} />
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -199,7 +290,8 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | <kbd>Esc</kbd> | Haberi kapatır, odak geldiği yere döner. |
 
 - Haber gelince okunur, odak yerinden oynamaz.
-- Native’de ekran okuyucu açıkken içinde iş olan haber kendiliğinden kapanmaz.
+- iOS’ta iki parmakla Z çizmek haberi kapatır.
+- İçinde iş olan habere klavyeyle ya da okuyucuyla ulaşmak zaman ister. Bu yüzden web’de kendiliğinden kapanmaz.
 
 ## Kod
 
@@ -333,6 +425,7 @@ Sıradaki bir haber.
 | --- | --- | --- | --- |
 | `content` (zorunlu) | `T` |  |  |
 | `duration` (zorunlu) | `number \| null` |  | Ekranda kalacağı süre. `null` ise kendiliğinden kapanmaz. |
+| `isTimed` (zorunlu) | `boolean` |  | Süreyi uygulama verdi. Vermediyse içinde iş olan haber web'de kapatılana kadar durur. |
 
 ### ToastShowOptions
 

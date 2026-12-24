@@ -4,6 +4,7 @@ icon: pen-to-square
 tone: lilac
 keywords:
   - "Switch"
+  - "anahtar aç kapat"
   - "Form"
   - "Çocuk"
   - "Yetişkin"
@@ -59,7 +60,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -152,14 +153,24 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
+## Boylar
+
+| Boy | Satır yüksekliği | Genişlik | Yükseklik | Topuz | Yazı | Varsayılan |
+| --- | --- | --- | --- | --- | --- | --- |
+| **sm** | 48 px | 40 px | 24 px | 16 px | 16 px |  |
+| **md** | 48 px | 48 px | 28 px | 20 px | 18 px | Her ekranda |
+| **lg** | 56 px | 56 px | 32 px | 24 px | 18 px |  |
+
 ## Davranış
 
 | Durum | Ne olur |
 | --- | --- |
 | **Dokunma** | Satırın tamamı basılır. Anahtar sonda, ad başta durur. |
 | **Uzun ad** | Alt satıra iner, anahtar ilk satırın hizasında kalır. |
-| **İş başarısız olursa** | Uygulama değeri geri alır ve nedenini `Toast` ile söyler. |
+| **Hata hâli** | İş yarıda kalırsa uygulama değeri geri alır ve nedenini `Toast` ile söyler. |
 | **Boy** | Verilmezse `md`. Anahtar 40, 48 ya da 56 px geniştir. |
+| **Dar kap** | Ad kalan yere sarılır. Anahtar sonda kalır ve ezilmez. |
+| **Boş hâl** | Yoktur: anahtar ya açıktır ya kapalı. Kararsız bir soru için `RadioGroup` kullanılır. |
 
 ## Hareket
 
@@ -167,6 +178,85 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | --- | --- | --- |
 | **Açılıp kapanınca** | Topuz öbür uca kayar ve oturur. Zemin dolar, onay belirir. | `motion.toggle` `motion.state` `motion.check` |
 | **Basınca** | Satır 2 px iner. | `motion.press-in` `motion.press-out` |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="switch.css" %}
+```css
+/* Açılıp kapanınca */
+.switch__fill {
+  opacity: 0;
+  transition: opacity var(--tg-motion-state);
+}
+
+.switch[data-selected] .switch__fill {
+  opacity: 1;
+}
+
+.switch__knob {
+  transform: translateX(var(--x));
+  transition: transform var(--tg-motion-toggle);
+}
+
+.switch__mark {
+  animation: tg-settle var(--tg-motion-check) backwards;
+}
+
+/* Basınca */
+.switch {
+  transition: transform var(--tg-motion-press-out);
+}
+
+.switch:active {
+  transform: translateY(var(--tg-offset-press));
+  transition: transform var(--tg-motion-press-in);
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { animate, settleFrom, transition, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Açılıp kapanınca
+<Animated.View
+  style={[
+    { opacity: selected ? 1 : 0 },
+    transition(t.motion.state, 'opacity'),
+  ]}
+/>
+
+<Animated.View
+  style={[
+    { transform: [{ translateX: x }] },
+    transition(t.motion.toggle, 'transform'),
+  ]}
+/>
+
+<Animated.View style={animate([settleFrom(t.scale.mark), t.motion.check])} />
+
+// Basınca
+<Animated.View
+  style={[
+    { transform: [{ translateY: pressed ? t.offset.press : 0 }] },
+    transition(pressed ? t.motion.pressIn : t.motion.pressOut, 'transform'),
+  ]}
+/>
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -293,25 +383,25 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `switch.border.default` | açık `#8066b4`, koyu `#9c86cc` | `border.control` |
 | `switch.border.disabled` | açık `#d7cbf7`, koyu `#5b4386` | `border.disabled` |
 | `switch.border.hover` | açık `#7345c4`, koyu `#b596e9` | `border.control-hover` |
-| `switch.height.lg` | 32 px |  |
-| `switch.height.md` | 28 px |  |
 | `switch.height.sm` | 24 px |  |
+| `switch.height.md` | 28 px |  |
+| `switch.height.lg` | 32 px |  |
+| `switch.knob.sm` | 16 px |  |
+| `switch.knob.md` | 20 px |  |
+| `switch.knob.lg` | 24 px |  |
 | `switch.knob-fill.disabled` | açık `#5f5180`, koyu `#b596e9` | `text.disabled` |
 | `switch.knob-fill.off` | açık `#8066b4`, koyu `#9c86cc` | `border.control` |
 | `switch.knob-fill.on` | açık `#ffffff`, koyu `#3a2462` | `text.on-primary` |
-| `switch.knob.lg` | 24 px |  |
-| `switch.knob.md` | 20 px |  |
-| `switch.knob.sm` | 16 px |  |
 | `switch.mark` | açık `#8350da`, koyu `#b596e9` | `fill.primary.default` |
-| `switch.mark-scale.lg` | 0.66 |  |
-| `switch.mark-scale.md` | 0.58 |  |
 | `switch.mark-scale.sm` | 0.5 |  |
+| `switch.mark-scale.md` | 0.58 |  |
+| `switch.mark-scale.lg` | 0.66 |  |
 | `switch.track.disabled` | açık `#efe8fb`, koyu `#3a2462` | `fill.disabled` |
 | `switch.track.off` | açık `#ffffff`, koyu `#3a2462` | `surface.raised` |
 | `switch.track.on` | açık `#8350da`, koyu `#b596e9` | `fill.primary.default` |
-| `switch.width.lg` | 56 px |  |
-| `switch.width.md` | 48 px |  |
 | `switch.width.sm` | 40 px |  |
+| `switch.width.md` | 48 px |  |
+| `switch.width.lg` | 56 px |  |
 
 </details>
 

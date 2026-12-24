@@ -125,6 +125,18 @@
         },
         "$description": "Koyu modda kontrol kenarı. Görev dosyasından"
       },
+      "550": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.5294,
+            0.4314,
+            0.7294
+          ],
+          "hex": "#876eba"
+        },
+        "$description": "Koyu modda raporun ikincil çubuğu. Sistemin eklediği ton"
+      },
       "600": {
         "$value": {
           "colorSpace": "srgb",
@@ -295,19 +307,7 @@
           ],
           "hex": "#594112"
         },
-        "$description": "Yüksek kontrastta “henüz değil”, koyu modda sarı yüzeyin dev izi. Sistemin eklediği ton"
-      },
-      "950": {
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.3098,
-            0.2235,
-            0.0588
-          ],
-          "hex": "#4f390f"
-        },
-        "$description": "Koyu modda sarı yüzey. Sistemin eklediği ton"
+        "$description": "Yüksek kontrastta “henüz değil”. Sistemin eklediği ton"
       }
     },
     "paper": {
@@ -334,30 +334,6 @@
           "hex": "#ffe7bf"
         },
         "$description": "Paper üstündeki dev iz"
-      },
-      "900": {
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.349,
-            0.2392,
-            0.2745
-          ],
-          "hex": "#593d46"
-        },
-        "$description": "Koyu modda pasaport sayfasının dev izi. Sistemin eklediği ton"
-      },
-      "950": {
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.3059,
-            0.2078,
-            0.2392
-          ],
-          "hex": "#4e353d"
-        },
-        "$description": "Koyu modda pasaport sayfası: lamba ışığındaki kâğıt. Sistemin eklediği ton"
       }
     },
     "morning": {
@@ -433,19 +409,7 @@
           ],
           "hex": "#1d502e"
         },
-        "$description": "Yüksek kontrastta “doğru”, koyu modda yeşil yüzeyin dev izi. Sistemin eklediği ton"
-      },
-      "950": {
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.098,
-            0.2824,
-            0.1608
-          ],
-          "hex": "#194829"
-        },
-        "$description": "Koyu modda yeşil yüzey. Sistemin eklediği ton"
+        "$description": "Yüksek kontrastta “doğru”. Sistemin eklediği ton"
       }
     },
     "reef": {
@@ -484,30 +448,6 @@
           "hex": "#f2695a"
         },
         "$description": "Tofy’nin yanağı, küçük sıcak dokunuş. Hata rengi değildir"
-      },
-      "900": {
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.4196,
-            0.1843,
-            0.2863
-          ],
-          "hex": "#6b2f49"
-        },
-        "$description": "Koyu modda mercan yüzeyin dev izi. Sistemin eklediği ton"
-      },
-      "950": {
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.3725,
-            0.1569,
-            0.251
-          ],
-          "hex": "#5f2840"
-        },
-        "$description": "Koyu modda mercan yüzey, yalnızca süs. Sistemin eklediği ton"
       }
     },
     "tofy": {

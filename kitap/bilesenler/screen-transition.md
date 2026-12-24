@@ -4,6 +4,7 @@ icon: paw
 tone: morning
 keywords:
   - "ScreenTransition"
+  - "ekran geçişi sayfa geçişi"
   - "Tofy"
   - "Çocuk"
   - "Yetişkin"
@@ -60,7 +61,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -159,6 +160,10 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Yön** | `back` geri dönüştür, sayfa öbür yana kayar. |
 | **Yeni şehir** | `kind="city"` dar kapta Tofy'yi 2,4 saniye yürütür. 600 px ve üstünde sayfa kayar, çünkü şehre `CityWindow` içinden girilir. |
 | **Boy** | Bulunduğu alanı doldurur. İçindeki ekran kendi zeminini getirir. |
+| **Dar kap** | Alanı ne kadarsa sayfa o kadar kayar. |
+| **Uzun metin** | Yoktur: kendi yazısı yoktur. Metni içindeki ekran taşır. |
+| **Boş hâl** | İlk ekran hareketsiz gelir, çünkü arkasında gidecek bir ekran yoktur. |
+| **Hata hâli** | Yoktur: gelemeyen ekranın yerine uygulama `OfflineState` verir, o da aynı geçişle gelir. |
 
 ## Hareket
 
@@ -166,6 +171,59 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | --- | --- | --- |
 | **Ekran değişince** | İki sayfa birlikte yana kayar. Çocuk ekranında yola üç pati izi düşer ve silinir. | `motion.screen` `motion.fade` |
 | **Yeni şehre geçince** | Tek renk zemin gelir, Tofy baştan başa yürür. Yeni şehir o geçince belirir. | `motion.fade` |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="screen-transition.css" %}
+```css
+/* Ekran değişince */
+.screen-transition__page {
+  transform: translateX(var(--x));
+  transition: transform var(--tg-motion-screen);
+}
+
+.screen-transition__mark[data-closing] {
+  animation: tg-fade-out var(--tg-motion-fade) forwards;
+}
+
+/* Yeni şehre geçince */
+.screen-transition {
+  animation: tg-fade var(--tg-motion-fade) backwards;
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { animate, fade, fadeOut, transition, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Ekran değişince
+<Animated.View
+  style={[
+    { transform: [{ translateX: x }] },
+    transition(t.motion.screen, 'transform'),
+  ]}
+/>
+
+<Animated.View style={animate([fadeOut, t.motion.fade])} />
+
+// Yeni şehre geçince
+<Animated.View style={animate([fade, t.motion.fade])} />
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -188,6 +246,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | <kbd>Herhangi bir tuş</kbd> | Süren geçişi bitirir, tuş yeni ekranda çalışır. |
 
 - Odak yeni ekranın ilk başlığına gider. Ekran kendi odağını seçtiyse yerinde kalır.
+- Telefonda odak, geçiş bitip ekran yerine oturunca gider.
 - Eski ekran geçiş sürerken okuyucuya kapalıdır.
 - Azaltılmış harekette hiçbir şey kaymaz, yeni ekran 150 ms içinde belirir. Tofy yürümez.
 
@@ -292,7 +351,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | --- | --- | --- |
 | `screen-transition.steps.bottom` | 96 px |  |
 | `screen-transition.steps.fill` | açık `#8350da`, koyu `#b596e9` | `icon.primary` |
-| `screen-transition.steps.gap` | 16 px |  |
+| `screen-transition.steps.gap` | 16 px | `inner.lg` |
 | `screen-transition.steps.size` | 32 px |  |
 | `screen-transition.walk` | açık `#e3ddfc`, koyu `#2f1d52` | `tone.lilac.surface` |
 
@@ -302,4 +361,4 @@ Doğrudan okuduğu anlamsal değerler: `delay.pair` `layer.raised` `motion.fade`
 
 ## Yakın bileşenler
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>QuestionHeader</strong></td><td>Soru cümlesi ve onu okuyan dinle butonu.</td><td><a href="question-header.md">question-header.md</a></td><td></td></tr><tr><td><strong>CityWindow</strong></td><td>Dev patinin dört parmağından dört şehrin göründüğü, dokununca içine girilen pencere.</td><td><a href="city-window.md">city-window.md</a></td><td></td></tr><tr><td><strong>Celebration</strong></td><td>Görev ya da şehir bitince bir kez oynayan tam ekran an.</td><td><a href="celebration.md">celebration.md</a></td><td></td></tr><tr><td><strong>TofyStage</strong></td><td>Tofy’nin sahnesi: on altı hareketinden birini doğru yerde ve bir kez oynatır.</td><td><a href="tofy-stage.md">tofy-stage.md</a></td><td></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>QuestionHeader</strong></td><td>Soru cümlesi ve onu okuyan dinle butonu.</td><td><a href="question-header.md">question-header.md</a></td><td></td></tr><tr><td><strong>CityWindow</strong></td><td>Dev patinin dört parmağından dört şehrin göründüğü, dokununca içine girilen pencere.</td><td><a href="city-window.md">city-window.md</a></td><td></td></tr><tr><td><strong>Celebration</strong></td><td>Görev ya da şehir bitince bir kez oynayan tam ekran an.</td><td><a href="celebration.md">celebration.md</a></td><td></td></tr><tr><td><strong>TofyStage</strong></td><td>Tofy’nin sahnesi: on altı hareketinden birini bir kez oynatır ya da onu on bir pozdan birinde tutar.</td><td><a href="tofy-stage.md">tofy-stage.md</a></td><td></td></tr></tbody></table>

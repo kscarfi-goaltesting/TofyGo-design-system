@@ -4,6 +4,7 @@ icon: compass
 tone: mint
 keywords:
   - "Pagination"
+  - "sayfalama sayfa numarası"
   - "Gezinme"
   - "Yetişkin"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -59,7 +60,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -150,15 +151,26 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
+## Boylar
+
+| Boy | Ölçü | Köşe | Yazı | Ara | Varsayılan |
+| --- | --- | --- | --- | --- | --- |
+| **xs** | 32 px | 12 px | 15 px kalın | 24 px |  |
+| **sm** | 40 px | 14 px | 16 px kalın | 16 px |  |
+| **md** | 48 px | 16 px | 18 px kalın | 8 px | Yetişkin |
+
 ## Davranış
 
 | Durum | Ne olur |
 | --- | --- |
 | **Dar kap** | 600 px altında numaralar yerine "3 / 12" ve iki ok kalır. |
 | **Çok sayfa** | Yediden çok sayfada ilk, son ve bulunulan sayfanın çevresi görünür. Buton sayısı değişmez. |
-| **Tek sayfa** | Tek sayfa varsa hiç çizilmez. |
+| **Boş hâl** | Tek sayfa varsa ya da liste boşsa hiç çizilmez. |
+| **Boylar** | Kutu 32, 40 ya da 48 px’tir. Dokunma alanı hep 48 px’tir ve komşusuyla arasında 8 px kalır. |
 | **Yükleme** | Sayfa beklenirken `disabled` verilir. Yer değişmez. |
 | **Değer** | Sayfayı uygulama tutar: `page` verir, `onChange` ile yenisini alır. |
+| **Uzun metin** | Yoktur: yalnızca sayılar yazar. Binlerce sayfada da buton sayısı değişmez. |
+| **Hata hâli** | Sayfa gelemezse uygulama eski sayfayı ve numarasını korur. Nedenini listenin üstündeki `Alert` söyler. |
 
 ## Hareket
 
@@ -287,27 +299,29 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>Pagination okur: 17 bileşen token'ı</summary>
+<summary>Pagination okur: 19 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
 | `pagination.current-fill` | açık `#8350da`, koyu `#b596e9` | `fill.primary.default` |
 | `pagination.current-text` | açık `#ffffff`, koyu `#3a2462` | `text.on-primary` |
 | `pagination.disabled` | açık `#5f5180`, koyu `#b596e9` | `text.disabled` |
-| `pagination.gap` | 8 px | `space.xs` |
+| `pagination.gap.xs` | 24 px | `space.md` |
+| `pagination.gap.sm` | 16 px | `inner.lg` |
+| `pagination.gap.md` | 8 px | `inner.sm` |
 | `pagination.pressed` | açık `#e3ddfc`, koyu `#5b4386` | `fill.neutral.pressed` |
-| `pagination.radius.md` | 16 px | `radius.control.md` |
-| `pagination.radius.sm` | 14 px | `radius.control.sm` |
 | `pagination.radius.xs` | 12 px | `radius.control.xs` |
+| `pagination.radius.sm` | 14 px | `radius.control.sm` |
+| `pagination.radius.md` | 16 px | `radius.control.md` |
 | `pagination.short-width` | 80 px |  |
-| `pagination.size.md` | 48 px | `size.control.md` |
-| `pagination.size.sm` | 40 px | `size.control.sm` |
 | `pagination.size.xs` | 32 px | `size.control.xs` |
+| `pagination.size.sm` | 40 px | `size.control.sm` |
+| `pagination.size.md` | 48 px | `size.control.md` |
 | `pagination.soft` | açık `#5f5180`, koyu `#d7cbf7` | `text.soft` |
 | `pagination.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
-| `pagination.type.md` | Atkinson Hyperlegible Next 700, 18/1.2 | `type.control.md` |
-| `pagination.type.sm` | Atkinson Hyperlegible Next 700, 16/1.2 | `type.control.sm` |
 | `pagination.type.xs` | Atkinson Hyperlegible Next 700, 15/1.2 | `type.control.xs` |
+| `pagination.type.sm` | Atkinson Hyperlegible Next 700, 16/1.2 | `type.control.sm` |
+| `pagination.type.md` | Atkinson Hyperlegible Next 700, 18/1.2 | `type.control.md` |
 
 </details>
 

@@ -1,6 +1,7 @@
-import { userEvent, waitFor } from '@testing-library/react-native';
+import { fireEvent, userEvent, waitFor } from '@testing-library/react-native';
 import type { MenuEntry } from '@tofygo/core';
 import { EditIcon, SendIcon, TrashIcon } from '@tofygo/icons';
+import { escapeOf } from '../../test/escape-of.ts';
 import { render } from '../../test/render.tsx';
 import { Button } from '../Button/Button.tsx';
 import { DropdownMenu } from './DropdownMenu.tsx';
@@ -42,5 +43,16 @@ describe('DropdownMenu', () => {
     await user.press(getByRole('menuitem', { name: 'Delete', ...hidden }));
     expect(press.remove).toHaveBeenCalledTimes(1);
     expect(onOpenChange).toHaveBeenCalledWith(false);
+  });
+
+  it('başlıksız menüyü okuyucu da kapatır: gizli buton ve VoiceOver hareketi', async () => {
+    const onOpenChange = jest.fn();
+    const { getByRole, queryByRole } = await render(<DropdownMenu open onOpenChange={onOpenChange} trigger={<Button>Report</Button>} label="Report actions" items={items} />, { audience: 'adult' });
+    await waitFor(() => expect(getByRole('menuitem', { name: 'Rename', ...hidden })).toBeTruthy());
+    expect(queryByRole('heading', hidden)).toBeNull();
+    await user.press(getByRole('button', { name: 'Close', ...hidden }));
+    expect(onOpenChange.mock.calls).toEqual([[false]]);
+    await fireEvent(escapeOf(getByRole('menuitem', { name: 'Rename', ...hidden })), 'accessibilityEscape');
+    expect(onOpenChange).toHaveBeenCalledTimes(2);
   });
 });

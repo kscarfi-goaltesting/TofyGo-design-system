@@ -1,16 +1,16 @@
 /* Ad ve sayı üstte, çubuk altta. Ad gizliyse sayı çubuğun yanına geçer. */
 .tg-progress-bar {
   position: relative;
-  display: grid;
-  grid-template: 'label value' 'track track' / minmax(0, 1fr) fit-content(60%);
+  display: flex;
+  /* Sayı adın en uzun kelimesinin yanına sığmıyorsa altına iner. */
+  flex-wrap: wrap;
   gap: var(--tg-progress-bar-gap) var(--tg-progress-bar-space);
-  align-items: end;
+  align-items: flex-end;
   min-inline-size: 0;
   --_height: var(--tg-progress-height-md);
 }
 
 .tg-progress-bar:where([data-beside]) {
-  grid-template: 'track value' / minmax(0, 1fr) auto;
   align-items: center;
 }
 
@@ -23,29 +23,40 @@
 }
 
 .tg-progress-bar__label {
-  grid-area: label;
+  flex: 1 1 0%;
+  max-inline-size: 100%;
   color: var(--tg-text-default);
   font: var(--tg-progress-bar-label);
   overflow-wrap: break-word;
 }
 
 .tg-progress-bar__value {
-  overflow-wrap: anywhere;
   display: inline-flex;
-  grid-area: value;
+  flex: 0 1 auto;
   gap: var(--tg-space-xs);
   align-items: center;
+  max-inline-size: 100%;
+  margin-inline-start: auto;
   color: var(--tg-text-soft);
   font: var(--tg-progress-bar-value);
   font-variant-numeric: tabular-nums;
 }
 
 .tg-progress-bar__track {
-  grid-area: track;
+  flex: 1 0 100%;
   block-size: var(--_height);
   overflow: hidden;
   border-radius: var(--tg-progress-radius);
   background-color: var(--tg-progress-empty);
+}
+
+/* Ad gizliyse sayı çubuğun yanında durur; çubuğa yer kalmazsa altına iner. */
+.tg-progress-bar:where([data-beside]) > .tg-progress-bar__track {
+  flex: 1 1 var(--tg-progress-bar-least);
+}
+
+.tg-progress-bar:where([data-beside]) > .tg-progress-bar__value {
+  order: 1;
 }
 
 .tg-progress-bar__fill {

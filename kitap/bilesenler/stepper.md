@@ -4,6 +4,7 @@ icon: compass
 tone: mint
 keywords:
   - "Stepper"
+  - "adımlar adım göstergesi sihirbaz"
   - "Gezinme"
   - "Çocuk"
   - "Yetişkin"
@@ -60,7 +61,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -153,6 +154,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
+## Boylar
+
+| Boy | Daire | Yazı | Varsayılan |
+| --- | --- | --- | --- |
+| **md** | 32 px | 18 px kalın | Her ekranda |
+| **lg** | 40 px | 20 px kalın, yetişkinde 18 px kalın |  |
+
 ## Davranış
 
 | Durum | Ne olur |
@@ -161,6 +169,9 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Geniş kap** | 600 px’ten genişte her adımın adı kendi dairesinin altındadır. |
 | **Geri dönmek** | Adımlara basılmaz. Geri ve ileri, ekranın butonlarıyla gidilir; doldurulan bilgi silinmez. |
 | **Bitiş** | `done` verilince bütün daireler dolar ve "Done" yazar. |
+| **Uzun metin** | Adımın adı alt satıra iner, daireler aynı hizada kalır. |
+| **Boş hâl** | Yoktur: adımı olmayan kurulumda bileşen konmaz. |
+| **Hata hâli** | Adım hatayı göstermez. Eksik alan kendi mesajını taşır ve ileri gidilmez. |
 
 ## Hareket
 
@@ -169,6 +180,114 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Adım bitince** | Dolgu belirir, tik büyüyerek oturur. | `motion.state` `motion.check` |
 | **Sonraki adıma geçince** | Çizgi yeni adıma doğru dolar. | `motion.progress` |
 | **Azaltılmış harekette** | Son hâl doğrudan belirir. | `motion.reduced` |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="stepper.css" %}
+```css
+/* Adım bitince */
+.stepper__fill {
+  opacity: 0;
+  transition: opacity var(--tg-motion-state);
+}
+
+.stepper[data-selected] .stepper__fill {
+  opacity: 1;
+}
+
+.stepper__mark {
+  animation: tg-settle var(--tg-motion-check) backwards;
+}
+```
+{% endcode %}
+
+{% code title="Çubuğun dolması" %}
+```css
+.bar {
+  overflow: clip;
+  inline-size: 16rem; /* token-dışı: örneğin ölçüsü */
+  block-size: 20px; /* token-dışı: örneğin ölçüsü */
+  border-radius: var(--tg-radius-full);
+  background-color: var(--tg-fill-progress-empty);
+}
+
+.bar__fill {
+  block-size: 100%;
+  border-radius: inherit;
+  background-color: var(--tg-fill-progress-full);
+
+  /* Genişlik değil konum canlanır: sayfa yeniden dizilmez. */
+  transform: translateX(calc((var(--ratio) - 1) * 100%));
+  transition: transform var(--tg-motion-progress);
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { animate, settleFrom, transition, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Adım bitince
+<Animated.View
+  style={[
+    { opacity: selected ? 1 : 0 },
+    transition(t.motion.state, 'opacity'),
+  ]}
+/>
+
+<Animated.View style={animate([settleFrom(t.scale.mark), t.motion.check])} />
+```
+{% endcode %}
+
+{% code title="Çubuğun dolması" %}
+```tsx
+import { useState } from 'react';
+import { View } from 'react-native';
+import Animated from 'react-native-reanimated';
+import { Button, Stack, transition, useTokens } from '@tofygo/react-native';
+
+export default function Bar() {
+  const t = useTokens();
+  const [done, setDone] = useState(2);
+
+  return (
+    <Stack gap="sm">
+      <View
+        accessibilityRole="progressbar"
+        accessibilityLabel="Lesson"
+        accessibilityValue={{ min: 0, max: 10, now: done }}
+        // token-dışı: örneğin ölçüsü
+        style={{ width: 256, height: 20, overflow: 'hidden', borderRadius: t.radius.full, backgroundColor: t.fill.progress.empty }}
+      >
+        <Animated.View
+          style={[
+            // Genişlik değil konum canlanır: ekran yeniden dizilmez.
+            { height: '100%', borderRadius: t.radius.full, backgroundColor: t.fill.progress.full, transform: [{ translateX: `${(done / 10 - 1) * 100}%` }] },
+            transition(t.motion.progress, 'transform'),
+          ]}
+        />
+      </View>
+      <Button size="sm" variant="secondary" onPress={() => setDone(done === 10 ? 2 : done + 1)}>
+        Next
+      </Button>
+    </Stack>
+  );
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -308,8 +427,8 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | --- | --- | --- |
 | `stepper.border.ahead` | açık `#8066b4`, koyu `#9c86cc` | `border.control` |
 | `stepper.border.current` | açık `#8350da`, koyu `#b596e9` | `border.selected` |
-| `stepper.circle.lg` | 40 px | `size.control.sm` |
 | `stepper.circle.md` | 32 px | `size.control.xs` |
+| `stepper.circle.lg` | 40 px | `size.control.sm` |
 | `stepper.description` | Atkinson Hyperlegible Next 400, 15/1.4 | `type.helper` |
 | `stepper.fill.ahead` | açık `#ffffff`, koyu `#3a2462` | `surface.raised` |
 | `stepper.fill.current` | açık `#ffffff`, koyu `#3a2462` | `surface.raised` |
@@ -317,19 +436,19 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `stepper.gap` | 8 px | `space.xs` |
 | `stepper.ink.ahead` | açık `#5f5180`, koyu `#d7cbf7` | `text.soft` |
 | `stepper.ink.current` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
-| `stepper.label.lg` | çocuk Atkinson Hyperlegible Next 700, 20/1.3, yetişkin Atkinson Hyperlegible Next 700, 18/1.3 | `type.question` |
 | `stepper.label.md` | Atkinson Hyperlegible Next 700, 18/1.3 | `type.label` |
+| `stepper.label.lg` | çocuk Atkinson Hyperlegible Next 700, 20/1.3, yetişkin Atkinson Hyperlegible Next 700, 18/1.3 | `type.question` |
 | `stepper.line` | 4 px |  |
 | `stepper.line-color.empty` | açık `#d7cbf7`, koyu `#5b4386` | `fill.progress.empty` |
 | `stepper.line-color.full` | açık `#8350da`, koyu `#b596e9` | `fill.progress.full` |
 | `stepper.mark` | açık `#ffffff`, koyu `#3a2462` | `text.on-primary` |
-| `stepper.number.lg` | Atkinson Hyperlegible Next 700, 18/1.2 | `type.control.md` |
 | `stepper.number.md` | Atkinson Hyperlegible Next 700, 16/1.2 | `type.control.sm` |
+| `stepper.number.lg` | Atkinson Hyperlegible Next 700, 18/1.2 | `type.control.md` |
 | `stepper.position` | Atkinson Hyperlegible Next 700, 15/1.4 | `type.helper-strong` |
 | `stepper.text.ahead` | açık `#5f5180`, koyu `#d7cbf7` | `text.soft` |
 | `stepper.text.description` | açık `#5f5180`, koyu `#d7cbf7` | `text.soft` |
-| `stepper.text-gap` | 2 px |  |
 | `stepper.text.label` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
+| `stepper.text-gap` | 2 px |  |
 
 </details>
 

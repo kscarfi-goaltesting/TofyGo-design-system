@@ -81,7 +81,11 @@ export function ListItem({ title, description, icon, leading, trailing, onPress,
         <View style={[styles.body, { columnGap: token.gap[key], rowGap: token.wrapGap }]}>
           <View style={[styles.text, description ? { minWidth: token.textBasis } : undefined]}>
             <NativeText style={[token.title[key], { color: ink }]}>{title}</NativeText>
-            {description && <NativeText style={[token.description[key], styles.quiet, { color: soft }]}>{description}</NativeText>}
+            {description && (
+              <View style={styles.across}>
+                <NativeText style={[token.description[key], styles.quiet, { color: soft }]}>{description}</NativeText>
+              </View>
+            )}
           </View>
           {hasTrailing && <View style={styles.shrink}>{words ? <NativeText style={[token.trailing, { color: soft }]}>{trailing}</NativeText> : trailing}</View>}
         </View>
@@ -124,7 +128,9 @@ const styles = StyleSheet.create({
   center: { flexShrink: 0, alignItems: 'center', justifyContent: 'center' },
   body: { ...restOfRow, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center' },
   text: { flexGrow: 1, flexShrink: 1, flexBasis: 'auto' },
-  // Uzun açıklama yer istemez, kalan yere sarılır: bilginin yerini yalnızca başlık belirler.
-  quiet: { width: 0, minWidth: '100%' },
+  // Uzun açıklama yer istemez, kalan yere sarılır: bilginin yerini yalnızca başlık belirler. Satırın içinde sıfırdan büyür;
+  // `minWidth: '100%'` ile olmaz: Yoga yazının boyunu sıfır enle ölçer ve satır ekran boyu uzar.
+  across: { flexDirection: 'row' },
+  quiet: { width: 0, flexGrow: 1 },
   shrink: { flexShrink: 1 },
 });

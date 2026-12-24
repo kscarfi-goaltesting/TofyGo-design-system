@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { AudioButtonTexts, audioRates, soundGate, useAudioPlayer, useLoadingDelay, useMessages, type AudioButtonProps as CoreAudioButtonProps } from '@tofygo/core';
+import { AudioButtonTexts, audioRates, soundGate, toSharedAudio, useAudioPlayer, useLoadingDelay, useMessages, type AudioButtonProps as CoreAudioButtonProps } from '@tofygo/core';
 import { ListenIcon, SlowIcon, SoundOffIcon } from '@tofygo/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { Spinner } from '../Spinner/Spinner.tsx';
@@ -24,15 +24,18 @@ export function AudioButton({ text, label, source, onPress, playing: given, load
   const fitItem = useFitItem();
   const token = t.audioButton;
   const { createAudio = missingAudio } = useTofy();
-  const player = useAudioPlayer({ source: source ?? '', createAudio, rate: slow ? audioRates[0] : 1, onPhaseChange: (phase) => phase === 'ended' && onEnd?.() });
-  const playing = given ?? player.phase === 'playing';
-  const loading = waiting ?? player.phase === 'loading';
-  const failed = player.phase === 'error';
+  const [shared, file] = typeof source === 'object' ? [source] : [undefined, source];
+  const own = useAudioPlayer({ source: file ?? '', createAudio, rate: slow ? audioRates[0] : 1, onPhaseChange: (phase) => phase === 'ended' && onEnd?.() });
+  const audio = shared ?? toSharedAudio(own);
+  const playing = given ?? audio.playing;
+  const loading = waiting ?? audio.loading;
+  const { failed } = audio;
   const late = !['idle', 'waiting'].includes(useLoadingDelay(loading));
   const announceChange = useAnnounceChange(failed ? messages.error : late ? messages.loading : '');
 
-  // Sesi uygulama çalıyorsa kapıyı da buton kapatır: kelime sürerken efekt çalmaz.
-  useEffect(() => (given ? soundGate.speak() : undefined), [given]);
+  // Sesi uygulama kendi çalıcısıyla çalıyorsa kapıyı da buton kapatır: kelime sürerken efekt çalmaz.
+  const held = given && source === undefined;
+  useEffect(() => (held ? soundGate.hold() : undefined), [held]);
 
   // Dalga ses başladığında bir kez oynar, sonra ikon sakin durur.
   const [wave, setWave] = useState({ playing, count: 0 });
@@ -42,10 +45,9 @@ export function AudioButton({ text, label, source, onPress, playing: given, load
     onPress?.();
     if (source === undefined) return;
     announceChange();
-    if (!player.isBusy) return player.play();
     // Kelime sürerken yeniden dokunan çocuk onu baştan duymak istiyor.
-    player.seek(0);
-    setWave((held) => ({ ...held, count: held.count + 1 }));
+    audio.replay();
+    if (playing) setWave((last) => ({ ...last, count: last.count + 1 }));
   };
   const side = token.size[size];
   const radius = token.radius[size];

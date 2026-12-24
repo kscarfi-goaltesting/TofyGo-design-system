@@ -4,6 +4,7 @@ icon: table
 tone: sun
 keywords:
   - "EmptyState"
+  - "boş durum sonuç yok veri yok"
   - "Veri ve içerik"
   - "Çocuk"
   - "Yetişkin"
@@ -34,7 +35,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 3 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/empty-state--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+[Storybook'ta 4 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/empty-state--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
 ## Ne zaman kullanılır
 
@@ -59,7 +60,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -151,19 +152,63 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
+## Boylar
+
+| Boy | Köşe | İç boşluk | İkonun yeri | Varsayılan |
+| --- | --- | --- | --- | --- |
+| **md** | 28 px | 24 px | 72 px | Her ekranda |
+| **lg** | 40 px | 48 px | 96 px |  |
+
 ## Davranış
 
 | Durum | Ne olur |
 | --- | --- |
 | **Boylar** | `md` kartın içindir. `lg` bütün ekran boşken kullanılır. |
-| **Çizim** | İkon verilmezse pati izi durur. `tofy` verilirse çocuk ekranında ikonun yerine Tofy gelir. |
+| **Çizim** | İkon verilmezse pati izi durur. `tofy` verilirse çocuk ekranında ikonun yerine Tofy gelir: bir hareket ya da bir poz. |
 | **Butonsuz** | İçerik kendiliğinden gelecekse buton konmaz, ne zaman geleceği yazılır. |
+| **Dar kap** | Ortalı durur, yazı kalan yere sarılır. Buton yazısı uzunsa iki satıra iner. |
+| **Uzun metin** | Başlık ve açıklama alt satıra iner, kesilmez. Açıklama iki cümleyi geçmez. |
+| **Boş hâl** | Bileşenin işi budur: henüz içerik yokken ilk adımı gösterir. |
+| **Hata hâli** | Hata için kullanılmaz. Gelemeyen içeriği `Alert`, kopan bağlantıyı `OfflineState` anlatır. |
 
 ## Hareket
 
 | Ne zaman | Ne olur | Token'lar |
 | --- | --- | --- |
-| **Tofy ile açılınca** | Tofy bir kez bakar ve durur. İkonlu hâli kıpırdamaz. | `motion.fade` |
+| **Tofy bir hareketle açılınca** | Tofy bir kez bakar ve durur. İkonlu ve pozlu hâli kıpırdamaz. | `motion.fade` |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="empty-state.css" %}
+```css
+/* Tofy bir hareketle açılınca */
+.empty-state {
+  animation: tg-fade var(--tg-motion-fade) backwards;
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { animate, fade, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Tofy bir hareketle açılınca
+<Animated.View style={animate([fade, t.motion.fade])} />
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -239,7 +284,7 @@ export default function Example({ onPickCity }: { onPickCity?: () => void }) {
 | `description` | `string` |  | Başlığın yetmediği yerde ikinci bir cümle. |
 | `action` | `ReactNode` |  | Bir sonraki adım. Bir buton. |
 | `icon` | `IconData` | `PawIcon` | Boş damga yerinin içindeki ikon. Verilmezse pati izi. |
-| `tofy` | `'correct' \| 'hello' \| 'breathe' \| 'listen' \| 'speak' \| 'point' \| 'think' \| 'found' \| 'stamp' \| 'jump' \| 'walk' \| 'rest' \| 'peek-in' \| 'not-yet' \| 'high-five' \| 'pass-by'` |  | Yalnızca çocuk ekranında: ikonun yerine Tofy. |
+| `tofy` | `'correct' \| 'hello' \| 'breathe' \| 'listen' \| 'speak' \| 'point' \| 'think' \| 'found' \| 'stamp' \| 'jump' \| 'walk' \| 'rest' \| 'peek-in' \| 'not-yet' \| 'high-five' \| 'pass-by' \| 'passport' \| 'suitcase' \| 'map' \| 'waiting' \| 'reading' \| 'writing' \| 'sign' \| 'istanbul' \| 'london' \| 'new-york' \| 'tokyo'` |  | Yalnızca çocuk ekranında: ikonun yerine Tofy. Bir hareket ya da bir poz; boş ekranda çoğu zaman `waiting`. |
 | `size` | `'md' \| 'lg'` | `'md'` | `lg` bütün ekran boşken. |
 
 <details>
@@ -269,12 +314,12 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | --- | --- | --- |
 | `empty-state.border` | açık `#8066b4`, koyu `#9c86cc` | `border.empty-stamp` |
 | `empty-state.gap` | 24 px | `space.md` |
-| `empty-state.padding.lg` | 48 px | `space.xl` |
 | `empty-state.padding.md` | 24 px | `space.md` |
-| `empty-state.place.lg` | 96 px |  |
+| `empty-state.padding.lg` | 48 px | `space.xl` |
 | `empty-state.place.md` | 72 px |  |
-| `empty-state.radius.lg` | 40 px |  |
+| `empty-state.place.lg` | 96 px |  |
 | `empty-state.radius.md` | 28 px |  |
+| `empty-state.radius.lg` | 40 px |  |
 | `empty-state.text-gap` | 8 px | `space.xs` |
 
 </details>
@@ -283,4 +328,4 @@ Doğrudan okuduğu anlamsal değerler: `line-width.control` `size.content.narrow
 
 ## Yakın bileşenler
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>OfflineState</strong></td><td>Bağlantı olmadığını kimseyi suçlamadan söyler ve yeniden denetir.</td><td><a href="offline-state.md">offline-state.md</a></td><td></td></tr><tr><td><strong>Skeleton</strong></td><td>İçerik gelene kadar yerini tutan, kıpırdamayan açık lila biçim.</td><td><a href="skeleton.md">skeleton.md</a></td><td></td></tr><tr><td><strong>TofyStage</strong></td><td>Tofy’nin sahnesi: on altı hareketinden birini doğru yerde ve bir kez oynatır.</td><td><a href="tofy-stage.md">tofy-stage.md</a></td><td></td></tr><tr><td><strong>PassportPage</strong></td><td>Pasaportun bir sayfası: basılan damgalar ve sıradaki şehirlerin yerleri.</td><td><a href="passport-page.md">passport-page.md</a></td><td></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>OfflineState</strong></td><td>Bağlantı olmadığını kimseyi suçlamadan söyler ve yeniden denetir.</td><td><a href="offline-state.md">offline-state.md</a></td><td></td></tr><tr><td><strong>Skeleton</strong></td><td>İçerik gelene kadar yerini tutan, kıpırdamayan açık lila biçim.</td><td><a href="skeleton.md">skeleton.md</a></td><td></td></tr><tr><td><strong>TofyStage</strong></td><td>Tofy’nin sahnesi: on altı hareketinden birini bir kez oynatır ya da onu on bir pozdan birinde tutar.</td><td><a href="tofy-stage.md">tofy-stage.md</a></td><td></td></tr><tr><td><strong>PassportPage</strong></td><td>Pasaportun bir sayfası: basılan damgalar ve sıradaki şehirlerin yerleri.</td><td><a href="passport-page.md">passport-page.md</a></td><td></td></tr></tbody></table>

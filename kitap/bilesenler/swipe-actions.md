@@ -4,6 +4,7 @@ icon: hand-pointer
 tone: street-light
 keywords:
   - "SwipeActions"
+  - "satırı kaydırma kaydırarak silme"
   - "Eylem"
   - "Yetişkin"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -53,7 +54,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -141,6 +142,10 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Kapanmak** | İş yapılınca, satıra dokununca ya da başka bir satır açılınca kapanır. |
 | **Kaydırmak silmez** | Satır sonuna kadar çekilse de iş kendiliğinden yapılmaz. Butonuna basmak gerekir. |
 | **Silme** | `critical` iş her zaman en dıştadır ve menüde en sondadır. |
+| **Dar kap** | Satır kabını doldurur. Kaydırınca açılan butonlar yazılarının genişliğindedir. |
+| **Uzun metin** | Satırdaki yazı alt satıra iner, butonlar satırın yüksekliğini alır. İşlerin adını kısa tutun. |
+| **Boş hâl** | Yoktur: yapılacak iş yoksa satır `SwipeActions` içine konmaz. |
+| **Hata hâli** | Bileşen işin sonucunu bilmez. Silinemeyen satır yerinde kalır ve nedenini `Toast` söyler. |
 
 ## Hareket
 
@@ -148,6 +153,31 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | --- | --- | --- |
 | **Kaydırırken** | Satır parmağı izler. Süresi yoktur. |  |
 | **Bırakınca** | Satır açık ya da kapalı yerine kayar. | `motion.slide` |
+
+{% tabs %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { transition, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Bırakınca
+<Animated.View
+  style={[
+    { transform: [{ translateX: x }] },
+    transition(t.motion.slide, 'transform'),
+  ]}
+/>
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 

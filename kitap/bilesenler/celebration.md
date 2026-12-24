@@ -4,6 +4,7 @@ icon: paw
 tone: morning
 keywords:
   - "Celebration"
+  - "kutlama görev bitti tebrik"
   - "Tofy"
   - "Çocuk"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -58,7 +59,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -158,10 +159,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | --- | --- |
 | **Dokunma** | Ekranın her yeri son kareye götürür. Buton ilk andan çalışır, hareketin bitmesi beklenmez. |
 | **Sıra** | `taskNumber` tek ise Tofy damga basar, çift ise pati çakar. `useCelebration` bunu ve kutlanmış şehirleri tutar. |
+| **Şehir** | Damga basılır, Tofy zıplar ve şehrin eşyasıyla durur: simit, şemsiye, basketbol topu, öğle yemeği. Eşyası çizilmemiş şehirde sevinir. |
+| **Şehrin sahnesi** | Damga en çok 320 px olur, Tofy onun önünde durur. Kısa ekranda ikisi birlikte küçülür, başlık ve buton yerinde kalır. |
 | **Yerler** | Yıldız, başlık ve mürekkebin yeri baştan ayrılır. Gelirken hiçbir şey kaymaz. |
 | **Dar kap** | Ekranı doldurur, buton altta başparmağın yanındadır. |
 | **Geniş kap** | 600 px üstünde buton yazının altına gelir, dev iz küçülüp köşesine çekilir. |
-| **Boş alan** | `stars` ya da `ink` verilmezse yeri de ayrılmaz. |
+| **Boş hâl** | `stars` ya da `ink` verilmezse yeri de ayrılmaz. |
+| **Uzun metin** | Başlık alt satıra iner. Ekran içeriğiyle uzar, buton altında kalır. |
+| **Hata hâli** | Yoktur: kutlama yalnızca biten işte çıkar. Kayıt yarıda kalırsa kutlama beklemez, uygulama sonra yeniden gönderir. |
 
 ## Hareket
 
@@ -171,6 +176,209 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Görev bitince, 1900 ms** | Tofy vurunca yıldızlar sırayla oturur. Başlık son yıldızla birlikte eğik basılır. | `delay.toe` `motion.place` |
 | **Şehir bitince, 2800 ms** | Damga iner, mürekkep halkası açılır. Tofy zıplar ve başlık basılır. | `motion.stamp-press` `motion.stamp-ring` `motion.place` |
 | **En son** | Kazanılan mürekkep yükselerek gelir. | `motion.open` |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="celebration.css" %}
+```css
+/* Ekran açılınca */
+.celebration__mark {
+  animation: tg-settle var(--tg-motion-place) backwards;
+}
+
+/* En son */
+.celebration__panel {
+  animation: tg-rise var(--tg-motion-open) backwards;
+}
+```
+{% endcode %}
+
+{% code title="Sırayla gelme" %}
+```css
+.toes {
+  display: flex;
+  gap: var(--tg-space-xs);
+}
+
+.toe {
+  inline-size: var(--tg-size-icon-md);
+  aspect-ratio: 3 / 4;
+  border-radius: 50%;
+  background-color: var(--tg-fill-progress-full);
+  animation: toe-land var(--tg-motion-place) both;
+
+  /* Her parmak bir öncekinden biraz sonra basar. */
+  animation-delay: calc(var(--toe) * var(--tg-delay-toe));
+}
+
+@keyframes toe-land {
+  from {
+    opacity: 0;
+    transform: translateY(calc(var(--tg-offset-enter) * -1)) scale(var(--tg-scale-lifted));
+  }
+}
+```
+{% endcode %}
+
+{% code title="Damganın basması" %}
+```css
+.stamp {
+  display: grid;
+  place-items: center;
+}
+
+.stamp > * {
+  grid-area: 1 / 1;
+}
+
+.stamp__art {
+  inline-size: 8rem; /* token-dışı: örneğin ölçüsü */
+  rotate: calc(var(--tg-tilt-stamp) * 1deg);
+
+  /* Yukarıda bekler, hızlı basar. Bekleme token'ın içindedir. */
+  animation:
+    stamp-press var(--tg-motion-stamp-press) both,
+    stamp-fade var(--tg-motion-fade) both;
+}
+
+.stamp__ring {
+  inline-size: 8rem; /* token-dışı: örneğin ölçüsü */
+  aspect-ratio: 1;
+  border: var(--tg-line-width-focus) solid var(--tg-tone-paper-paw);
+  border-radius: 50%;
+
+  /* Bastıktan sonra mürekkep halkası açılır ve söner: iz bırakır. */
+  animation: stamp-ring var(--tg-motion-stamp-ring) both;
+}
+
+@keyframes stamp-press {
+  from {
+    transform: scale(var(--tg-scale-stamp));
+  }
+}
+
+@keyframes stamp-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes stamp-ring {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(var(--tg-scale-stamp));
+  }
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { animate, rise, settleFrom, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Ekran açılınca
+<Animated.View style={animate([settleFrom(t.scale.mark), t.motion.place])} />
+
+// En son
+<Animated.View style={animate([rise(t.offset.enter), t.motion.open])} />
+```
+{% endcode %}
+
+{% code title="Sırayla gelme" %}
+```tsx
+import { View } from 'react-native';
+import Animated from 'react-native-reanimated';
+import { animate, fade, useTokens, type Keyframes } from '@tofygo/react-native';
+
+export default function Toes() {
+  const t = useTokens();
+  const land: Keyframes = {
+    from: { transform: [{ translateY: -t.offset.enter }, { scale: t.scale.lifted }] },
+    to: { transform: [{ translateY: 0 }, { scale: 1 }] },
+  };
+
+  return (
+    <View style={{ flexDirection: 'row', gap: t.space.xs }}>
+      {[0, 1, 2, 3].map((toe) => {
+        // Her parmak bir öncekinden biraz sonra basar.
+        const delay = toe * t.delay.toe;
+        return (
+          <Animated.View
+            key={toe}
+            style={[
+              { width: t.size.icon.md, aspectRatio: 3 / 4, borderRadius: t.radius.full, backgroundColor: t.fill.progress.full },
+              animate([land, t.motion.place, { delay }], [fade, t.motion.fade, { delay }]),
+            ]}
+          />
+        );
+      })}
+    </View>
+  );
+}
+```
+{% endcode %}
+
+{% code title="Damganın basması" %}
+```tsx
+import { Image, View } from 'react-native';
+import Animated from 'react-native-reanimated';
+import { stampSources } from '@tofygo/art/native';
+import { animate, fade, useTokens, type Keyframes } from '@tofygo/react-native';
+
+export default function StampPress() {
+  const t = useTokens();
+  // Yukarıda bekler, hızlı basar. Bekleme token'ın içindedir.
+  const press: Keyframes = {
+    from: { transform: [{ rotate: `${t.tilt.stamp}deg` }, { scale: t.scale.stamp }] },
+    to: { transform: [{ rotate: `${t.tilt.stamp}deg` }, { scale: 1 }] },
+  };
+  // Bastıktan sonra mürekkep halkası açılır ve söner: iz bırakır.
+  const ring: Keyframes = {
+    '0%': { opacity: 0, transform: [{ scale: 0.8 }] },
+    '20%': { opacity: 1, transform: [{ scale: 0.9 }] },
+    '100%': { opacity: 0, transform: [{ scale: t.scale.stamp }] },
+  };
+
+  return (
+    <View style={{ alignItems: 'center', justifyContent: 'center' }}>
+      <Animated.View
+        style={[
+          // token-dışı: örnek damganın ölçüsü
+          { position: 'absolute', width: 128, height: 128, borderRadius: t.radius.full, borderWidth: t.lineWidth.focus, borderColor: t.tone.paper.paw },
+          animate([ring, t.motion.stampRing]),
+        ]}
+      />
+      <Animated.View style={animate([press, t.motion.stampPress], [fade, t.motion.fade])}>
+        {/* token-dışı: örnek damganın ölçüsü */}
+        <Image source={stampSources.istanbul} accessibilityLabel="Istanbul stamp" style={{ width: 128, height: 128 }} />
+      </Animated.View>
+    </View>
+  );
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -200,7 +408,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | <kbd>Tab</kbd> | Butona gider. |
 | <kbd>Enter ya da Boşluk</kbd> | Butona basar. |
 
-- Açılınca odak başlığa gider. Yazıların hepsi ilk andan okunur, görünmesi beklenmez.
+- Web’de odak açılınca, telefonda başlık görününce başlığa gider. Yazıların hepsi ilk andan okunabilir.
 - Azaltılmış harekette son kare 150 ms içinde belirir.
 
 ## Kod
@@ -297,14 +505,18 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>Celebration okur: 4 bileşen token'ı</summary>
+<summary>Celebration okur: 8 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `celebration.overlap` | 80 px |  |
-| `celebration.trim.city` | 16 px |  |
-| `celebration.trim.side` | 40 px |  |
-| `celebration.trim.task` | 24 px |  |
+| `celebration.aside` | 0.23 |  |
+| `celebration.below` | 0.04 |  |
+| `celebration.stamp` | 320 px |  |
+| `celebration.tallest` | 0.38 |  |
+| `celebration.tofy` | 0.78 |  |
+| `stamp.size.xl` | 240 px |  |
+| `tofy-stage.size.lg` | 280 px |  |
+| `tofy-stage.trim.bottom` | 0.08 |  |
 
 </details>
 
@@ -312,4 +524,4 @@ Doğrudan okuduğu anlamsal değerler: `motion.fade` `motion.open` `motion.place
 
 ## Yakın bileşenler
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>TofyStage</strong></td><td>Tofy’nin sahnesi: on altı hareketinden birini doğru yerde ve bir kez oynatır.</td><td><a href="tofy-stage.md">tofy-stage.md</a></td><td></td></tr><tr><td><strong>Stamp</strong></td><td>Biten bir şehrin damgası ve henüz basılmamış damganın yeri.</td><td><a href="stamp.md">stamp.md</a></td><td></td></tr><tr><td><strong>TaskStars</strong></td><td>Biten bir görevin dört üzerinden kaç yıldız aldığını gösterir.</td><td><a href="task-stars.md">task-stars.md</a></td><td></td></tr><tr><td><strong>InkCounter</strong></td><td>Çocuğun görevlerden topladığı mürekkep damlalarını sayar.</td><td><a href="ink-counter.md">ink-counter.md</a></td><td></td></tr><tr><td><strong>DayDone</strong></td><td>Günün işi bitince gelen, uygulamayı kapatmayı güzel bir son yapan gece ekranı.</td><td><a href="day-done.md">day-done.md</a></td><td></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>TofyStage</strong></td><td>Tofy’nin sahnesi: on altı hareketinden birini bir kez oynatır ya da onu on bir pozdan birinde tutar.</td><td><a href="tofy-stage.md">tofy-stage.md</a></td><td></td></tr><tr><td><strong>Stamp</strong></td><td>Biten bir şehrin damgası ve henüz basılmamış damganın yeri.</td><td><a href="stamp.md">stamp.md</a></td><td></td></tr><tr><td><strong>TaskStars</strong></td><td>Biten bir görevin dört üzerinden kaç yıldız aldığını gösterir.</td><td><a href="task-stars.md">task-stars.md</a></td><td></td></tr><tr><td><strong>InkCounter</strong></td><td>Çocuğun görevlerden topladığı mürekkep damlalarını sayar.</td><td><a href="ink-counter.md">ink-counter.md</a></td><td></td></tr><tr><td><strong>DayDone</strong></td><td>Günün işi bitince gelen, uygulamayı kapatmayı güzel bir son yapan gece ekranı.</td><td><a href="day-done.md">day-done.md</a></td><td></td></tr></tbody></table>

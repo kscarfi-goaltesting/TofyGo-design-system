@@ -75,8 +75,8 @@
 .tg-answer-option__label {
   /* token-dışı: ölçü yazının kendisidir, ikonun yanında en az beş harf kalır */
   flex: 1 1 5ch;
-  min-inline-size: 0;
-  overflow-wrap: anywhere;
+  max-inline-size: 100%;
+  overflow-wrap: break-word;
 }
 
 .tg-answer-option__result {

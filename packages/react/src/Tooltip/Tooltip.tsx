@@ -1,11 +1,12 @@
-import { use, useEffect, useEffectEvent, useId, useRef } from 'react';
+import { use, useCallback, useEffect, useEffectEvent, useId, useRef } from 'react';
 import { I18nProvider } from 'react-aria-components/I18nProvider';
 import { Tooltip as AriaTooltip, TooltipTriggerStateContext } from 'react-aria-components/Tooltip';
 import { useTooltipTriggerState } from 'react-stately/useTooltipTriggerState';
-import { timing, TooltipTexts, useMessages, warnOnce, type TooltipProps as CoreTooltipProps } from '@tofygo/core';
+import { timing, TooltipTexts, useLatest, useMessages, warnOnce, type TooltipProps as CoreTooltipProps } from '@tofygo/core';
 import { InfoIcon } from '@tofygo/icons';
 import { IconButton } from '../IconButton/IconButton.tsx';
 import { cx } from '../internal/cx.ts';
+import { listenAll } from '../internal/interrupt.ts';
 import { useLayer } from '../internal/layer.ts';
 import { PreviewContext } from '../internal/preview.ts';
 import { useMergedRef } from '../internal/refs.ts';
@@ -28,7 +29,7 @@ export function Tooltip({ content, children, label, placement = 'top', testID, c
   const held = useRef(false);
   const descriptionId = useId();
 
-  const onButton = useEffectEvent((event: Event) => {
+  const onButton = useLatest((event: Event) => {
     const touch = (event as PointerEvent).pointerType === 'touch';
     if (event.type !== 'pointerenter' && event.type !== 'focusin') window.clearTimeout(hold.current);
     switch (event.type) {
@@ -63,17 +64,22 @@ export function Tooltip({ content, children, label, placement = 'top', testID, c
         break;
     }
   });
+  // Bağ `ref` ile kurulur: içerideki buton başka bir butonla değişince React onu yeniden çağırır.
+  const listen = useCallback((event: Event) => onButton.current(event), [onButton]);
+  const attach = useCallback(
+    (element: HTMLElement | null) => {
+      for (const type of watched) {
+        button.current?.removeEventListener(type, listen);
+        element?.addEventListener(type, listen);
+      }
+      // Giden butonun açıklaması yenisinin üstünde kalmaz: odak ondan ayrılmış sayılır.
+      if (button.current) listen(new Event('focusout'));
+      button.current = element;
+    },
+    [listen],
+  );
   useEffect(() => {
-    const element = button.current;
-    if (!element) {
-      warnOnce('Tooltip', 'Tooltip bir butona ya da bağlantıya bağlanır. İçinde odaklanabilen bir TofyGo öğesi yok.');
-      return;
-    }
-    for (const type of watched) element.addEventListener(type, onButton);
-    return () => {
-      window.clearTimeout(hold.current);
-      for (const type of watched) element.removeEventListener(type, onButton);
-    };
+    if (!button.current) warnOnce('Tooltip', 'Tooltip bir butona ya da bağlantıya bağlanır. İçinde odaklanabilen bir TofyGo öğesi yok.');
   }, []);
 
   const onDocument = useEffectEvent((event: Event) => {
@@ -86,12 +92,7 @@ export function Tooltip({ content, children, label, placement = 'top', testID, c
   });
   useEffect(() => {
     if (!state.isOpen) return;
-    document.addEventListener('keydown', onDocument, true);
-    document.addEventListener('pointerdown', onDocument, true);
-    return () => {
-      document.removeEventListener('keydown', onDocument, true);
-      document.removeEventListener('pointerdown', onDocument, true);
-    };
+    return listenAll(['keydown', 'pointerdown'], onDocument);
   }, [state.isOpen]);
 
   /** Bilgi butonunun tek işi açıklamadır. Fare zaten açmışsa basınca kapanmaz. */
@@ -100,7 +101,7 @@ export function Tooltip({ content, children, label, placement = 'top', testID, c
   const bubbleRef = useMergedRef(layer.ref, ref);
   const trigger = (
     <>
-      <TriggerProvider value={{ ref: button, onPress: children ? undefined : toggle, props: { 'aria-describedby': descriptionId } }}>{children ?? <IconButton icon={InfoIcon} label={label ?? messages.label} size="sm" />}</TriggerProvider>
+      <TriggerProvider value={{ ref: attach, onPress: children ? undefined : toggle, props: { 'aria-describedby': descriptionId } }}>{children ?? <IconButton icon={InfoIcon} label={label ?? messages.label} size="sm" />}</TriggerProvider>
       {/* Açıklama ekran okuyucuya her zaman bağlıdır; görünmesini beklemez. */}
       <span id={descriptionId} className="tg-hidden">
         {content}

@@ -3,6 +3,7 @@ import { StyleSheet, Text as RNText, useWindowDimensions, View } from 'react-nat
 import Animated from 'react-native-reanimated';
 import Svg, { Path } from 'react-native-svg';
 import { PassportPageTexts, stampBox, stampOutline, stampSpot, StampTexts, stampTurn, useCityName, useMessages, type PassportPageProps as CorePassportPageProps } from '@tofygo/core';
+import type { TypeStyle } from '@tofygo/tokens/native';
 import { Heading } from '../Heading/Heading.tsx';
 import { Stamp } from '../Stamp/Stamp.tsx';
 import { Surface } from '../Surface/Surface.tsx';
@@ -15,12 +16,13 @@ import type { NativeProps } from '../internal/native-props.ts';
 import { PressBox } from '../internal/press.tsx';
 import { fromTokens } from '../internal/styles.ts';
 import { SurfaceContext } from '../internal/surface.ts';
+import { useWholeWords } from '../internal/whole-words.ts';
 
 export interface PassportPageProps extends CorePassportPageProps, NativeProps {}
 
 const sink = fromTokens<Keyframes>((t) => ({ '0%': { transform: [{ translateY: t.offset.press }] }, '100%': { transform: [{ translateY: 0 }] } }));
 
-export function PassportPage({ title, stamps, newStamp, onPressStamp, size = 'md', testID, style, ref }: PassportPageProps) {
+export function PassportPage({ title, stamps, newStamp, onPressStamp, size = 'lg', testID, style, ref }: PassportPageProps) {
   const messages = useMessages(PassportPageTexts);
   const t = useTokens();
   const token = t.passportPage;
@@ -36,7 +38,8 @@ export function PassportPage({ title, stamps, newStamp, onPressStamp, size = 'md
   return (
     <Animated.View ref={ref as never} testID={testID} role="region" aria-label={title} style={[upTo, playing && animate([sink(t), stampRing]), style]}>
       <Surface tone="paper" padding="lg" rounded>
-        <View style={{ gap: token.headGap }}>
+        {/* Sayfanın adı solda, damga sayısı sağda. Sığmazsa sayı alta iner. */}
+        <View style={[styles.head, { gap: token.headGap }]}>
           <Heading level={2}>{title}</Heading>
           <Text tone="soft">{count === 0 ? messages.empty : messages.count(count)}</Text>
         </View>
@@ -66,7 +69,8 @@ function Stamps({ stamps, newStamp, onPressStamp, size, landing, room }: StampsP
   const least = Math.min(token.column[step], (width - gap) / 2);
   const columns = Math.max(1, Math.floor((width + gap) / (least + gap)));
   const cell = Math.floor((width - (columns - 1) * gap) / columns);
-  const side = Math.min(t.stamp.size[step], cell);
+  // Kendi yerini tam doldurmaz: kayacak pay kalır.
+  const side = Math.min(t.stamp.size[step], cell * token.fill);
   return (
     <View role="list" onLayout={({ nativeEvent }) => setMeasured(nativeEvent.layout.width)} style={[styles.stamps, { columnGap: gap, rowGap: token.rowGap, marginTop: token.rowGap }]}>
       {stamps.map(({ city, stamped, note }, index) => {
@@ -87,10 +91,7 @@ function Stamps({ stamps, newStamp, onPressStamp, size, landing, room }: StampsP
               <Stamp city={city} state={stamped ? 'stamped' : 'empty'} size={step} animated={isNew} />
             </View>
             <View style={styles.label}>
-              {/* Şehrin adını damganın okunuşu zaten söyler. Sondaki boşluk adı günden ayırır: ikisi tek yazı sayılınca bitişmez. */}
-              <RNText aria-hidden style={[token.name[step], styles.text, { color: t.text.default }]}>
-                {`${nameOf(city)} `}
-              </RNText>
+              <Name type={token.name[step]}>{nameOf(city)}</Name>
               {stamped && note && <RNText style={[token.note[step], styles.text, { color: t.text.soft }]}>{note}</RNText>}
             </View>
           </View>
@@ -109,12 +110,25 @@ function Stamps({ stamps, newStamp, onPressStamp, size, landing, room }: StampsP
   );
 }
 
+/** Şehrin adını damganın okunuşu zaten söyler. Sondaki boşluk adı günden ayırır: ikisi tek yazı sayılınca bitişmez. */
+function Name({ type: given, children }: { type: TypeStyle; children: string }) {
+  const t = useTokens();
+  const { type, onTextLayout } = useWholeWords(children, given);
+  return (
+    <RNText aria-hidden onTextLayout={onTextLayout} style={[type, styles.text, { color: t.text.default }]}>
+      {`${children} `}
+    </RNText>
+  );
+}
+
 const styles = StyleSheet.create({
+  head: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'baseline', justifyContent: 'space-between' },
   stamps: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-start' },
   print: { alignItems: 'center' },
   stamp: { width: '100%', alignItems: 'center' },
   over: { overflow: 'visible' },
-  // Büyük yazıda ad ve tarih damgadan biraz geniş olabilir: “24 May” iki satıra düşmez.
-  label: { maxWidth: '130%' },
+  // Büyük yazıda ad ve tarih damgadan biraz geniş olabilir: “Istanbul” bölünmez, “24 May” iki satıra düşmez. `maxWidth` yetmez:
+  // Yoga yazıyı kabın eninde ölçer, sınır onu genişletmez.
+  label: { width: '130%' },
   text: { textAlign: 'center' },
 });

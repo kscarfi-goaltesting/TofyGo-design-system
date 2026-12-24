@@ -6,11 +6,39 @@ import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { TextField } from './TextField.tsx';
 
 describe('TextField', () => {
+  it('alan dolunca neden yazılmadığını söyler, sınır yoksa bölge de yoktur', async () => {
+    const { container, getByLabelText } = await render(
+      <>
+        <TextField label="Class" maxLength={4} defaultValue="To" />
+        <TextField label="School" />
+      </>,
+    );
+    const [status, ...rest] = container.querySelectorAll('[role="status"]');
+    expect(rest).toEqual([]);
+    await userEvent.click(getByLabelText('Class'));
+    await userEvent.keyboard('{End}f');
+    expect(status!.textContent).toBe('');
+    await userEvent.keyboard('y');
+    await expect.element(getByLabelText('Class')).toHaveValue('Tofy');
+    expect(status!.textContent).toBe('The field is full.');
+  });
+
   it('etiketi, açıklaması ve sonucu alana bağlıdır', async () => {
     const { getByLabelText } = await render(<TextField label="Email" description="One report a week." status="not-yet" message="Add the part after the @ sign." />, { audience: 'adult' });
     const field = getByLabelText('Email');
     await expect.element(field).toHaveAccessibleDescription('One report a week. Add the part after the @ sign.');
     await expect.element(field).toHaveAttribute('aria-invalid', 'true');
+  });
+
+  it('sonucu olmayan alanın cümlesi ikonsuzdur; `status="default"` yazmak hiç yazmamakla aynıdır', async () => {
+    const { container } = await render(
+      <>
+        <TextField label="One" message="Read it once more." />
+        <TextField label="Two" message="Read it once more." status="default" />
+        <TextField label="Three" message="Read it once more." status="not-yet" />
+      </>,
+    );
+    expect([...container.querySelectorAll('.tg-field__message')].map((message) => message.querySelectorAll('svg').length)).toEqual([0, 0, 1]);
   });
 
   it('çocuğa "geçersiz" denmez', async () => {

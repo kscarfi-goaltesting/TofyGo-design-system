@@ -4,6 +4,7 @@ icon: pen-to-square
 tone: lilac
 keywords:
   - "NumberInput"
+  - "sayı alanı adet artır azalt"
   - "Form"
   - "Yetişkin"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -59,7 +60,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -153,21 +154,88 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
+## Boylar
+
+| Boy | Yükseklik | Köşe | Yan boşluk | Yazı | Varsayılan |
+| --- | --- | --- | --- | --- | --- |
+| **xs** | 32 px | 12 px | 8 px | 16 px |  |
+| **sm** | 40 px | 14 px | 12 px | 16 px |  |
+| **md** | 48 px | 16 px | 16 px | 18 px | Yetişkin |
+| **lg** | 56 px | 16 px | 16 px | 18 px |  |
+
 ## Davranış
 
 | Durum | Ne olur |
 | --- | --- |
 | **Yazarken** | Alan karışmaz. Çıkınca ya da Enter ile değer okunur. |
-| **Sınırın dışı** | Sayı en yakın sınıra çekilir ve altına "Between 5 and 60" yazar. |
-| **Boşaltma** | `onChange(null)` gelir. Boş ile sıfır ayrı şeylerdir. |
+| **Hata hâli** | Sınırın dışındaki sayı en yakın sınıra çekilir ve altına “Between 5 and 60” yazar. Başka bir nedeni `message` söyler. |
+| **Boş hâl** | Alan silinince `onChange(null)` gelir. Boş ile sıfır ayrı şeylerdir. |
 | **Dil** | Türkçede ondalık virgülle, İngilizcede noktayla yazılır. Öbürü de okunur. |
+| **Form** | Form sayıyı her dilde aynı yazar: 2.5. Kişi alanda kendi dilinin yazımını görür. |
 | **Genişlik** | En çok 240 px. İki buton birbirine yakın kalır. |
+| **Dar kap** | Alan daralır, iki buton boyunu korur. Etiket alt satıra iner. |
+| **Uzun metin** | Sayı kısadır. `unit` yazısını kısa tutun: “min”, “kg”. |
 
 ## Hareket
 
 | Ne zaman | Ne olur | Token'lar |
 | --- | --- | --- |
 | **Butona basınca** | Buton 2 px iner, tonu koyulaşır. | `motion.press-in` `motion.press-out` |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="number-input.css" %}
+```css
+/* Butona basınca */
+.number-input {
+  transition: transform var(--tg-motion-press-out);
+}
+
+.number-input:active {
+  transform: translateY(var(--tg-offset-press));
+  transition: transform var(--tg-motion-press-in);
+}
+
+.number-input:active .number-input__tone {
+  opacity: 1;
+  transition: opacity var(--tg-motion-press-in);
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { transition, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Butona basınca
+<Animated.View
+  style={[
+    { transform: [{ translateY: pressed ? t.offset.press : 0 }] },
+    transition(pressed ? t.motion.pressIn : t.motion.pressOut, 'transform'),
+  ]}
+/>
+
+<Animated.View
+  style={[
+    { opacity: pressed ? 1 : 0 },
+    transition(pressed ? t.motion.pressIn : t.motion.trace, 'opacity'),
+  ]}
+/>
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -250,11 +318,11 @@ export default function Example() {
 | `hideLabel` | `boolean` |  | Etiketi görünmez yapar, ekran okuyucuya bırakır. Yalnızca anlamı çevresinden belli olan alanda. |
 | `description` | `string` |  | Etiketin altındaki kısa açıklama. Yazmaya başlamadan önce okunur. |
 | `message` | `string` |  | Alanın altındaki cümle. `status` ile birlikte sonucu ve ne yapılacağını söyler. |
-| `status` | `'default' \| 'correct' \| 'not-yet'` |  | Alanın sonucu. Kenar rengiyle birlikte ikon da değişir. |
+| `status` | `'default' \| 'correct' \| 'not-yet'` | `'default'` | Alanın sonucu. Kenar rengiyle birlikte ikon da değişir. |
 | `optional` | `boolean` |  | Boş bırakılabiliyorsa etiketin yanına "optional" yazar. Zorunlu alan yıldızla işaretlenmez. |
 | `disabled` | `boolean` |  | Şu an kullanılamıyor. Yazısı okunur kalır. |
 | `readOnly` | `boolean` |  | Değer okunur ve kopyalanır, değiştirilmez. |
-| `name` | `string` |  | Form gönderilince değerin adı. Yalnızca React. |
+| `name` | `string` |  | Form gönderilince değerin adı. Form sıfırlanınca alan ilk değerine döner. Yalnızca React. |
 | `form` | `string` |  | Bağlı olduğu formun kimliği, form dışındaysa. Yalnızca React. |
 | `required` | `boolean` |  | Tarayıcının zorunlu alan denetimi. Yalnızca React. |
 
@@ -282,7 +350,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `number-input.gap` | 4 px |  |
+| `number-input.gap` | 4 px | `inner.xs` |
 | `number-input.max-width` | 240 px |  |
 
 </details>

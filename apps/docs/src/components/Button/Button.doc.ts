@@ -25,7 +25,7 @@ export default {
   ],
   behavior: [
     { topic: 'Dar kap', text: 'Genişliği yazısı kadardır ve kabını aşmaz. `fullWidth` verilirse kabı doldurur.' },
-    { topic: 'Uzun metin', text: 'Yazı ikinci satıra iner, kesilmez. Buton yüksekliği birlikte uzar.' },
+    { topic: 'Uzun metin', text: 'Yazı ikinci satıra iner, kesilmez. Buton yüksekliği birlikte uzar. Yan yana iki butonun dizisine `wrap` verin: büyük yazıda alt alta geçerler.' },
     { topic: 'İş sürerken', text: 'Yazının yerine dört parmak gelir. Genişlik değişmez, ikinci dokunuş sayılmaz, odak kaybolmaz.' },
     { topic: 'Kapalıyken', text: 'Yazı okunur kalır. Klavyeyle gelinir ama basılmaz.' },
     { topic: 'Boy', text: 'Verilmezse kitle belirler: çocukta 56 px, yetişkinde 48 px. Dokunma alanı her boyda en az 48 px. `xs` ve `critical` çocuk ekranında geliştiriciyi uyarır.' },

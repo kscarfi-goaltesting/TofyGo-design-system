@@ -262,6 +262,27 @@ export const poseSources = {
   get waiting() {
     return require('../assets/native/pose/waiting.webp')
   },
+  get reading() {
+    return require('../assets/native/pose/reading.webp')
+  },
+  get writing() {
+    return require('../assets/native/pose/writing.webp')
+  },
+  get sign() {
+    return require('../assets/native/pose/sign.webp')
+  },
+  get istanbul() {
+    return require('../assets/native/pose/istanbul.webp')
+  },
+  get london() {
+    return require('../assets/native/pose/london.webp')
+  },
+  get 'new-york'() {
+    return require('../assets/native/pose/new-york.webp')
+  },
+  get tokyo() {
+    return require('../assets/native/pose/tokyo.webp')
+  },
 }
 
 export const patternSources = {

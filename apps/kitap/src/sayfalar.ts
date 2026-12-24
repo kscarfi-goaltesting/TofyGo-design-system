@@ -4,14 +4,17 @@ import { iconCategories, iconMeta } from '@tofygo/icons/meta';
 import { sounds } from '@tofygo/motion';
 import type { ComponentDoc } from '../../docs/src/doc.ts';
 import { momentCode, nativeSetup, recipeNames, split } from '../../docs/src/doc/motion-code.ts';
+import { poseUses } from '../../docs/src/doc/poses.ts';
 import { gestures, resultText, sayEnglish, sayTurkish, subjects } from '../../docs/src/pages/screen-reader.ts';
 import { byScale, defaultText, sizeTable, sizeText } from '../../docs/src/doc/sizes.ts';
 // Paketin girişinde bileşen de var; Node .tsx dosyasını çalıştırmaz.
 /* eslint-disable tofygo/no-deep-import */
 import { enMessages } from '../../../packages/core/src/messages/en.ts';
 import { trMessages } from '../../../packages/core/src/messages/tr.ts';
+import { poses } from '../../../packages/art/src/poses.ts';
+import { platformCode } from '../../../packages/mcp-server/src/platform-code.ts';
 /* eslint-enable tofygo/no-deep-import */
-import { rootCode } from '../../../scripts/lib/ai-catalog.ts';
+import { rootCode, turkishWords } from '../../../scripts/lib/ai-catalog.ts';
 import { readApi, type ComponentApi, type PropApi, type TypeApi } from '../../../scripts/lib/api.ts';
 import { components, kebab, root, type Component } from '../../../scripts/lib/components.ts';
 import { site } from '../../../scripts/lib/site.ts';
@@ -103,8 +106,8 @@ export const codeTabs = (items: { tab: string; files: { title: string; lang: str
   ['{% tabs %}', ...items.flatMap(({ tab, files }) => [`{% tab title="${tab}" %}`, ...files.map(({ title, lang, code }) => `{% code title="${title}" %}\n\`\`\`${lang}\n${code.trim()}\n\`\`\`\n{% endcode %}`), '{% endtab %}']), '{% endtabs %}'].join('\n\n');
 const both = (code: string, title: string, { web, native }: { web: boolean; native: boolean }) =>
   codeTabs([
-    ...(web ? [{ tab: 'React', files: [{ title, lang: 'tsx', code: code.replaceAll("'@tofygo/ui'", "'@tofygo/react'") }] }] : []),
-    ...(native ? [{ tab: 'React Native', files: [{ title, lang: 'tsx', code: code.replaceAll("'@tofygo/ui'", "'@tofygo/react-native'") }] }] : []),
+    ...(web ? [{ tab: 'React', files: [{ title, lang: 'tsx', code: platformCode(code, 'web') }] }] : []),
+    ...(native ? [{ tab: 'React Native', files: [{ title, lang: 'tsx', code: platformCode(code, 'native') }] }] : []),
   ]);
 const page = (...parts: (string | false | undefined)[]) => `${parts.filter(Boolean).join('\n\n')}\n`;
 
@@ -170,7 +173,7 @@ function componentPage(component: Component, doc: ComponentDoc, api: ComponentAp
   const read = api.vars.map((css) => tokens.find((token) => token.css === css)).filter((token): token is TokenRow => token?.layer === 'semantic');
   const stories = storiesIn(storyFile(name));
   return page(
-    front({ description: doc.summary, icon: groups.find((group) => group.name === component.group)!.icon, tone: toneOf(component), keywords: [name, component.group, ...audience.map((kind) => audiences[kind])] }) + `\n# ${name}`,
+    front({ description: doc.summary, icon: groups.find((group) => group.name === component.group)!.icon, tone: toneOf(component), keywords: [name, turkishWords[name]!, component.group, ...audience.map((kind) => audiences[kind])] }) + `\n# ${name}`,
     table(['Grup', 'Platform', 'Kitle'], [[`[${component.group}](${relative(path, groupPath(component.group))})`, platformText(component), audience.map((kind) => audiences[kind]).join(' ve ')]]),
 
     '## Canlı örnek',
@@ -229,9 +232,20 @@ function componentPage(component: Component, doc: ComponentDoc, api: ComponentAp
     read.length > 0 && `Doğrudan okuduğu anlamsal değerler: ${byScale(read).map((token) => `\`${token.id}\``).join(' ')}`,
 
     '## Yakın bileşenler',
-    cards(path, doc.related.map((other) => (other === 'TofyProvider' ? { title: other, text: 'Tema, dil, kitle, ses ve hareket ayarı', to: 'baslangic/kurulum.md' } : { title: other, text: summaries.get(other) ?? '', to: `bilesenler/${kebab(other)}.md` }))),
+    cards(path, [
+      ...(playersOf[name] ? [{ title: 'Telefonda sesi bağlamak', text: playersOf[name], to: 'baslangic/ses-ve-video.md' }] : []),
+      ...doc.related.map((other) => (other === 'TofyProvider' ? { title: other, text: 'Tema, dil, kitle, ses ve hareket ayarı', to: 'baslangic/kurulum.md' } : { title: other, text: summaries.get(other) ?? '', to: `bilesenler/${kebab(other)}.md` })),
+    ]),
   );
 }
+/** React Native'de çalıcısını ya da mikrofonunu uygulamadan bekleyen bileşenler. */
+const playersOf: Record<string, string> = {
+  AudioButton: 'React Native’de çalıcıyı uygulama verir. Hazır kodu burada.',
+  AudioPlayer: 'React Native’de çalıcıyı uygulama verir. Hazır kodu burada.',
+  WordCard: 'React Native’de çalıcıyı uygulama verir. Hazır kodu burada.',
+  VideoPlayer: 'React Native’de oynatıcıyı uygulama verir. Hazır kodu burada.',
+  SpeakButton: 'React Native’de mikrofonu uygulama verir. Hazır kodu burada.',
+};
 const summaries = new Map<string, string>();
 
 function groupPage(group: Group, docs: Map<string, ComponentDoc>): string {
@@ -385,6 +399,9 @@ function motionList(): string {
     cards(path, bears.map(({ name, alt, use }) => ({ title: name, text: `${alt.tr} ${use}`, to: 'bilesenler/tofy-stage.md', cover: `tofy/${name}.svg` }))),
     '## Yeri ve durmadığı yer',
     table(['Hareket', 'Süre', 'Yeri', 'Durmadığı yer'], bears.map(row)),
+    '## Duran pozları',
+    'Hareketin ardından ya da hareketsiz ekranda durur. `TofyStage`’e `pose` verilir: `<TofyStage motion="hello" pose="passport" />`.',
+    cards(path, Object.entries(poseUses).map(([name, use]) => ({ title: name, text: `${poses[name as keyof typeof poseUses].altTr} ${use}`, to: 'bilesenler/tofy-stage.md', cover: `tofy/poz/${name}.svg` }))),
     '## Pati ve damga',
     'Uygulamada bunları bileşenler çizer. Dosyalar tanıtım, video ve başka ekipler içindir.',
     table(['Hareket', 'Süre', 'Yeri', 'Durmadığı yer'], manifest.motions.filter(({ name }) => isPaw(name)).map(row)),
@@ -425,7 +442,7 @@ function performance(): string {
   return page(
     front({ description: 'Ekran önce açılır, süs sonra gelir. Her dosyanın bir boy sınırı var.', icon: 'gauge-high', tone: 'mint', keywords: ['boyut', 'yükleme', 'hız'] }) + '\n# Performans',
     '## Bütçe',
-    'Her sayının bir sınırı var. Sınır aşılırsa yayın durur.',
+    `Çocuğun soru ekranı bütün koduyla ${kb(weights.totals.question!.kb)}. Her sayının bir sınırı var, aşılırsa yayın durur.`,
     `<figure><img src="../.gitbook/assets/sema/performans/butce.svg" alt="${drawings['performans/butce']!.alt}"></figure>`,
     table(['Ne', 'Ölçülen', 'Sınır', 'Not'], weightNames.map(([id, name, note]) => [name, kb(weights.totals[id]!.kb), kb(weights.totals[id]!.limit), note])),
     '## Ne zaman ne iner',
@@ -469,6 +486,9 @@ function messageList(): string {
   return page(
     front({ description: 'Bileşenlerin içinde duran bütün sözler, İngilizce ve Türkçe.', icon: 'language', tone: 'passport', keywords: ['çeviri', 'messages', 'locale'] }) + '\n# Hazır metinler',
     `Bileşenler ${sets.reduce((sum, { rows }) => sum + rows.length, 0)} sözü hazır taşır. Sayı ve şehir adı geçen satırlarda örnek değer vardır. Birini değiştirmek için \`TofyProvider\` bileşenine \`messages\` verin.`,
+    '## Kendi butonunuzda',
+    'Ortak sözler uygulamanın kendi parçalarında da kullanılır. Sağlayıcının dili değişince söz de değişir.',
+    both("import { CloseIcon } from '@tofygo/icons';\nimport { commonTexts, IconButton, useMessages } from '@tofygo/ui';\n\nexport function CloseButton({ onClose }: { onClose: () => void }) {\n  const { close } = useMessages(commonTexts);\n  return <IconButton icon={CloseIcon} label={close} onPress={onClose} />;\n}", 'CloseButton.tsx', { web: true, native: true }),
     ...sets.flatMap(({ group, rows }) => [`## ${group === 'common' ? 'Ortak sözler' : group}`, table(['Anahtar', 'English', 'Türkçe'], rows as string[][])]),
   );
 }
@@ -520,10 +540,13 @@ export async function pages(): Promise<Map<string, string>> {
   return files;
 }
 
-/** Kurulum sayfası elle yazılır, kök kodları tek kaynaktan dolar: sırasıyla React ve React Native. */
+/** Kurulum sayfası elle yazılır, kök kodları ve sürüm aralıkları tek kaynaktan dolar: sırasıyla React ve React Native. */
 function withRoots(source: string): string {
   const codes = [rootCode.web, rootCode.native];
-  return source.replace(/(\{% code title="Root\.tsx" %\}\n```tsx\n)[\s\S]*?(\n```)/g, (_, head: string, end: string) => `${head}${codes.shift()!}${end}`);
+  const { peerDependencies } = JSON.parse(readFileSync(`${root}packages/react-native/package.json`, 'utf8')) as { peerDependencies: Record<string, string> };
+  // Tablodaki aralık paketin kendi aralığıdır.
+  const ranged = source.replace(/^\| `([\w-]+)` \| `[^`]*` \|/gm, (row, name: string) => (peerDependencies[name] ? `| \`${name}\` | \`${peerDependencies[name]}\` |` : row));
+  return ranged.replace(/(\{% code title="Root\.tsx" %\}\n```tsx\n)[\s\S]*?(\n```)/g, (_, head: string, end: string) => `${head}${codes.shift()!}${end}`);
 }
 
 /** İlk ekranın tam kodu, Storybook'ta oynanan ve tip denetiminden geçen dosyadır: sırasıyla React ve React Native. */
@@ -549,6 +572,7 @@ function summary(ready: Screen[]): string {
     at('Başlarken', 'baslangic/README.md'),
     at('Kurulum', 'baslangic/kurulum.md'),
     at('30 dakikada soru ekranı', 'baslangic/ilk-ekran.md'),
+    at('Kancalar', 'baslangic/kancalar.md'),
     at('Ses, video ve mikrofon', 'baslangic/ses-ve-video.md'),
     at('Sık sorulanlar', 'baslangic/sik-sorulanlar.md'),
     '',

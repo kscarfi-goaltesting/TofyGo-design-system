@@ -4,6 +4,7 @@ icon: hourglass-half
 tone: paper
 keywords:
   - "LoadingPaws"
+  - "yükleniyor bekleme ekranı"
   - "Durum"
   - "Çocuk"
   - "Yetişkin"
@@ -60,7 +61,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -113,55 +114,65 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/loading-paws/no-tofy-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/loading-paws/no-tofy-yap.webp" alt="Yap: Yalnızca parmaklar kıpırdıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/loading-paws/still-tofy-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/loading-paws/still-tofy-yap.webp" alt="Yap: Tofy valiziyle duruyor, yalnızca parmaklar kıpırdıyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Yalnızca parmaklar kıpırdıyor.
+**Yap.** Tofy valiziyle duruyor, yalnızca parmaklar kıpırdıyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/loading-paws/no-tofy-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/loading-paws/no-tofy-yapma.webp" alt="Yapma: Beklerken Tofy de oynuyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/loading-paws/still-tofy-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/loading-paws/still-tofy-yapma.webp" alt="Yapma: Beklerken Tofy de yürüyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Beklerken Tofy de oynuyor.
+**Yapma.** Beklerken Tofy de yürüyor.
 {% endhint %}
 
 {% endcolumn %}
 {% endcolumns %}
 
-**Neden?** Tofy yolculukta karşılaşılan arkadaştır. Her beklemede çıkarsa sevimliliği kalmaz, ekran da geç açılır.
+**Neden?** Ekranda tek hareket olur. Yürüyen Tofy beklemeyi eğlenceye çevirir ve uzun gösterir.
 
 ## Parçaları
 
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/loading-paws/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/loading-paws/parcalar.webp" alt="LoadingPaws bileşeninin numaralı parçaları: 1 Dört parmak, 2 Cümle, 3 Yardım"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/loading-paws/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/loading-paws/parcalar.webp" alt="LoadingPaws bileşeninin numaralı parçaları: 1 Tofy, 2 Dört parmak, 3 Cümle, 4 Yardım"></picture></figure>
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-1. **Dört parmak.** Sırayla dolar, hepsi dolunca birlikte silinir.
-2. **Cümle.** Ne olduğunu bir iki kelimeyle söyler. Verilmezse "Packing…" yazar.
-3. **Yardım.** Sekizinci saniyede gelir. Ne yapılabileceğini yazar, altında bir buton olabilir.
+1. **Tofy.** Valiziyle durur, kıpırdamaz. Yalnızca çocuğun tam ekranında bulunur.
+2. **Dört parmak.** Sırayla dolar, hepsi dolunca birlikte silinir.
+3. **Cümle.** Ne olduğunu bir iki kelimeyle söyler. Verilmezse "Packing…" yazar.
+4. **Yardım.** Sekizinci saniyede gelir. Ne yapılabileceğini yazar, altında bir buton olabilir.
 
 {% endcolumn %}
 {% endcolumns %}
+
+## Boylar
+
+| Boy | Pati | Yazı | Varsayılan |
+| --- | --- | --- | --- |
+| **md** | 48 px | 22 px kalın Baloo |  |
+| **lg** | 128 px | 28 px kalın Baloo | Her ekranda |
 
 ## Davranış
 
 | Durum | Ne olur |
 | --- | --- |
-| **İlk saniye** | Hiçbir şey çizilmez. Hızlı gelen ekran göz kırpmadan açılır. |
-| **Sekizinci saniye** | Yardım cümlesi ve `action` belirir. Yerleri baştan ayrılır, parmaklar yerinden oynamaz. |
-| **Boylar** | `lg` bulunduğu alanı lila yüzeyle kaplar. `md` kartın içinde durur ve zemini yoktur. |
+| **Boş hâl** | İlk bir saniye hiçbir şey çizilmez. Hızlı gelen ekran göz kırpmadan açılır. |
+| **Hata hâli** | Bekleme sekiz saniyeyi geçerse yardım cümlesi ve `action` belirir. Yerleri baştan ayrılır, parmaklar yerinden oynamaz. |
+| **Boylar** | `lg` bulunduğu alanı lila yüzeyle kaplar, çocukta valizli Tofy de durur. `md` kartın içindedir ve zemini yoktur. |
 | **Buton** | Lila yüzeyde `quiet` buton kullanılır. `secondary` butonun zemini yüzeyle aynı renktir, görünmez. |
 | **Geri** | "You can wait or go back" yazıyorsa ekranda gerçekten bir geri yolu olmalı: `action` ya da üstteki geri butonu. |
 | **`phase`** | Yalnızca belge ve görsel test içindir: saati beklemeden o anı çizer. Ürün ekranında verilmez. |
+| **Dar kap** | Ortalı durur, cümle kalan yere sarılır. Pati küçülmez. |
+| **Uzun metin** | Başlık ve yardım cümlesi alt satıra iner, kesilmez. |
 
 ## Hareket
 
@@ -170,6 +181,56 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Birinci saniyede** | Yüzey ve parmaklar birlikte belirir. | `motion.fade` |
 | **Beklerken** | Her parmak sırası gelince kalkar, basar ve dolar. Azaltılmış harekette dolu pati sabit durur. | `motion.loading` `delay.loading-toe` |
 | **Sekizinci saniyede** | Yardım cümlesi yerinde belirir. | `motion.fade` |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="loading-paws.css" %}
+```css
+/* Birinci saniyede */
+.loading-paws {
+  animation: tg-fade var(--tg-motion-fade) backwards;
+}
+
+/* Sekizinci saniyede */
+.loading-paws {
+  animation: tg-fade var(--tg-motion-fade) backwards;
+}
+```
+{% endcode %}
+
+{% code title="Bileşenle" %}
+```tsx
+<Spinner label="Loading" />
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { Spinner, animate, fade, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Birinci saniyede
+<Animated.View style={animate([fade, t.motion.fade])} />
+
+// Beklerken
+<Spinner label="Loading" />
+
+// Sekizinci saniyede
+<Animated.View style={animate([fade, t.motion.fade])} />
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 

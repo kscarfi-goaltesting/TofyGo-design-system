@@ -1,5 +1,6 @@
 import { useRef } from 'react';
-import { clampNumber, roundLike, type NumberLimits } from './number-input.ts';
+import { warnOnce } from './dev.ts';
+import { clampNumber, ratioOf, realLimit, realNumber, roundLike, type NumberLimits } from './number-input.ts';
 
 /** Kaydırıcının sınırları. */
 export interface SliderLimits extends NumberLimits {
@@ -7,18 +8,18 @@ export interface SliderLimits extends NumberLimits {
   max: number;
 }
 
+/** Verilen sınırlar; gelmeyenin ve geçersizin yerinde alışılmış olan durur: 0, 100 ve 1. */
+export const sliderLimits = ({ min, max, step }: NumberLimits) => ({ min: realNumber(min) ?? 0, max: realNumber(max) ?? 100, step: realLimit(step) ?? 1 });
+
 /** Değerin yeri, 0 ile 1 arası. */
-export function sliderRatio(value: number, limits: SliderLimits): number {
-  const { min, max } = limits;
-  return max <= min ? 0 : (clampNumber(value, limits) - min) / (max - min);
+export function sliderRatio(value: number, { min, max }: SliderLimits): number {
+  return ratioOf(value, max, min);
 }
 
 /** Yere karşılık gelen değer, en yakın adıma oturur. */
 export function sliderValue(ratio: number, limits: SliderLimits): number {
   const { min, max, step = 1 } = limits;
-  // Sınır adıma denk gelmiyorsa tarayıcının kendi alanı gibi son tam adımda durur.
-  const last = Math.floor((max - min) / step + 1e-9);
-  const at = Math.min(last, Math.round((Math.min(1, Math.max(0, ratio)) * (max - min)) / step));
+  const at = Math.min(sliderSteps(limits), Math.round((ratioOf(ratio, 1) * (max - min)) / step));
   return clampNumber(roundLike(min + at * step, min, step), limits);
 }
 
@@ -38,15 +39,18 @@ export function nearestThumb(values: readonly [number, number], at: number): 0 |
 /** Bundan çok adımı olan kaydırıcıda adımların yeri çizilmez, noktalar birbirine karışırdı. */
 const MOST_NOTCHES = 10;
 
-/** Adım sayısı. */
+/** Tam adımların sayısı. Sınır adıma denk gelmiyorsa tarayıcının kendi alanı gibi son tam adımda durulur. */
 function sliderSteps({ min, max, step = 1 }: SliderLimits): number {
-  return max <= min ? 0 : Math.round((max - min) / step);
+  const steps = Math.floor((max - min) / step + 1e-9);
+  return steps > 0 && Number.isFinite(steps) ? steps : 0;
 }
 
 /** Az adımlı kaydırıcıda her adımın yeri, 0 ile 1 arası. */
 export function sliderNotches(limits: SliderLimits): number[] {
+  const { min, max, step = 1 } = limits;
   const steps = sliderSteps(limits);
-  return steps === 0 || steps > MOST_NOTCHES ? [] : Array.from({ length: steps + 1 }, (_, index) => index / steps);
+  warnOnce(steps > 0 && Math.abs((max - min) / step - steps) > 1e-6 && `slider:${min}:${max}:${step}`, `Kaydırıcının üst sınırı ${max}, ${step} adımla tutmuyor: en çok ${roundLike(min + steps * step, min, step)} seçilir. max değerini ya da adımı düzelt.`);
+  return steps === 0 || steps > MOST_NOTCHES ? [] : Array.from({ length: steps + 1 }, (_, index) => ratioOf(index * step, max - min));
 }
 
 /** Ekran okuyucunun bir kaydırışta aldığı yol: çok adımlı kaydırıcıda bütün yolun yirmide biri. */

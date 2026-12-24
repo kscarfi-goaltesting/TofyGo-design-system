@@ -25,6 +25,16 @@ Her Expo sürümü bu paketleri kendi sabitlediği sürümle getirir. Reanimated
 
 Kaynak: her Expo paketinin içindeki `bundledNativeModules.json`, 23 Aralık 2026.
 
+**Kabul edilen aralık (24 Aralık 2026).** Üst sınır da yazılır. Reanimated 4.7 yalnızca React Native 0.86 ile 0.88 arasında ve Worklets 0.13 ile çalışır.
+
+| Paket | Aralık |
+|---|---|
+| `react-native` | `0.88.x` |
+| `react-native-reanimated` | `~4.7.0` |
+| `react-native-worklets` | `0.13.x` |
+
+Üçü birlikte yükseltilir. Yeni aralık, kurulu Reanimated'in `compatibility.json` dosyasından okunur. Üst sınır olmayınca npm uyumsuz bir sürümü uyarısız kurar, uygulama açılırken durur.
+
 **En düşük cihaz:** Dört sürüm de en az iOS ve iPadOS 16.4 ister (`Expo.podspec`). Okullarda daha eski iPad varsa bu listeden seçilemez.
 
 **Öneri.** Marka belgeleri bugün mağazada bir uygulama olduğunu yazıyor (`tofygo-marka-tr.md:429` ve `:1800`). O sürecekse onun sürümüne uyulur. Baştan yazılacaksa Expo 58 ile başlanır; güncel kararlı sürüm odur. Expo 59 henüz ön sürüm; getirdiği React Native Web 0.22, Storybook'un desteklediği aralığın (0.19 ile 0.21) dışında.

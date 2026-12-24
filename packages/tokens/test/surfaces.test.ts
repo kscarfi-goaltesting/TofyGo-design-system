@@ -12,8 +12,13 @@ const enough = 0.03;
 
 /** Bilerek aynı renge bağlananlar. Yeni satır ancak iki ad gerçekten aynı şeyi anlatıyorsa eklenir. */
 const same: { ids: string[]; modes: readonly ColorMode[]; why: string }[] = [
-  { ids: ['fill.correct.subtle', 'tone.mint.surface'], modes: colorModes, why: 'Doğru cevabın zemini nane yüzeyidir' },
-  { ids: ['fill.not-yet.subtle', 'tone.sun.surface'], modes: colorModes, why: '"Henüz değil" zemini güneş yüzeyidir' },
+  { ids: ['fill.correct.subtle', 'tone.mint.surface'], modes: ['light', 'light-high'], why: 'Doğru cevabın zemini nane yüzeyidir' },
+  { ids: ['fill.not-yet.subtle', 'tone.sun.surface'], modes: ['light', 'light-high'], why: '"Henüz değil" zemini güneş yüzeyidir' },
+  {
+    ids: ['tone.lilac.surface', 'tone.paper.surface', 'tone.sun.surface', 'tone.mint.surface', 'tone.coral.surface'],
+    modes: ['dark', 'dark-high'],
+    why: 'Koyu temada tam ekran zemin tek gecedir. Tonun rengini ışıklı kart taşır',
+  },
   { ids: ['fill.primary.subtle', 'fill.info.subtle'], modes: colorModes, why: 'Bilgi ayrı bir renk değildir, ana rengin açık tonudur' },
   { ids: ['fill.primary.subtle', 'fill.info.subtle', 'tone.lilac.surface'], modes: ['light', 'light-high'], why: 'Açık modda ana rengin açık tonu lila yüzeydir' },
   {

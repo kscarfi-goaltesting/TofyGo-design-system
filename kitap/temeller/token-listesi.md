@@ -1,5 +1,5 @@
 ---
-description: "Kodda ve tasarımda kullanılan 291 anlamsal değer, adı ve karşılığıyla."
+description: "Kodda ve tasarımda kullanılan 292 anlamsal değer, adı ve karşılığıyla."
 icon: list
 tone: lilac
 keywords:
@@ -56,6 +56,7 @@ Web’de adın başına `--tg-` gelir, nokta tire olur: `space.md` için `--tg-s
 | `fill.info.default` | açık `#8350da`, koyu `#b596e9` | Bilgi etiketi |
 | `fill.info.subtle` | açık `#e3ddfc`, koyu `#4a3175` | Bilgi ikonunun yuvarlağı ve sakin etiket |
 | `fill.inverse.default` | açık `#3a2462`, koyu `#f7f5ff` | Zeminin tersi olan etiket |
+| `fill.inverse.pressed` | açık `#2f1d52`, koyu `#e3ddfc` | Basılan ters dolgu |
 | `fill.knob` | açık `#ffffff`, koyu `#f7f5ff` | Anahtar ve sürgü topuzu |
 | `fill.neutral.default` | açık `#efe8fb`, koyu `#4a3175` | Etiket, çip, ikon butonu zemini |
 | `fill.neutral.pressed` | açık `#e3ddfc`, koyu `#5b4386` | Basılı satır, gün ve sekme |
@@ -460,4 +461,4 @@ Web’de adın başına `--tg-` gelir, nokta tire olur: `space.md` için `--tg-s
 
 ## Bileşen token’ları
 
-1431 bileşen token'ı daha var. Her biri kendi bileşeninin sayfasında, en alttadır.
+1436 bileşen token'ı daha var. Her biri kendi bileşeninin sayfasında, en alttadır.

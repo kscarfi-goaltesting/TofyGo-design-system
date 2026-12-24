@@ -1,94 +1,32 @@
-import { use, useId, useLayoutEffect, useRef, useState } from 'react';
-import { minutesOf, parseTypedTime, timeOptions, TimePickerTexts, timeString, useMessages, useTypedValue, type TimePickerProps as CoreTimePickerProps, type TimePickerSize, type TimeString } from '@tofygo/core';
+import { use, useLayoutEffect, useRef, useState } from 'react';
+import { minutesOf, parseTypedTime, timeOptions, TimePickerTexts, timeString, useMessages, type TimePickerProps as CoreTimePickerProps, type TimePickerSize, type TimeString } from '@tofygo/core';
 import { CheckIcon, ClockIcon } from '@tofygo/icons';
-import { Button } from '../Button/Button.tsx';
-import { useAfterPress } from '../internal/after-press.ts';
-import { useDisabled } from '../internal/disabled.ts';
-import { FieldAction } from '../internal/field-action.tsx';
-import { FieldBox, FieldShell, useField } from '../internal/field.tsx';
-import { cx } from '../internal/cx.ts';
 import { Mark } from '../internal/Mark.tsx';
 import { optionSizes } from '../internal/option-list.tsx';
-import { AnchoredLayer } from '../internal/overlay.tsx';
 import { usePress } from '../internal/press.ts';
 import { PreviewContext } from '../internal/preview.ts';
 import { useRoving } from '../internal/roving.ts';
-import { TriggerProvider } from '../internal/trigger.tsx';
+import { TypedPicker } from '../internal/typed-picker.tsx';
 import type { WebFieldProps, WebProps } from '../internal/web-props.ts';
-
-/** Panel butona değil kutuya hizalanır; odak yine butona döner. */
-const boxOf = (button: Element) => (button.closest('.tg-field__box') ?? button).getBoundingClientRect();
 
 export interface TimePickerProps extends CoreTimePickerProps, WebProps<HTMLInputElement>, WebFieldProps {}
 
-export function TimePicker({ value, defaultValue, onChange, min, max, step = 30, size = 'md', disabled: off, readOnly, name, form, required, testID, className, id, ref, ...given }: TimePickerProps) {
-  const disabled = useDisabled(off);
+export function TimePicker({ min, max, step = 30, size = 'md', ...field }: TimePickerProps) {
   const messages = useMessages(TimePickerTexts);
-  const [isOpen, setOpen] = useState(use(PreviewContext));
-  const button = useRef<HTMLElement>(null);
-  const panel = useId();
-  const typed = useTypedValue({
-    value,
-    defaultValue,
-    onChange,
-    read: parseTypedTime,
-    write: (time) => time,
-    refuse: (time) => (min !== undefined && time < min ? messages.tooEarly(min) : max !== undefined && time > max ? messages.tooLate(max) : undefined),
-    invalid: messages.invalid,
-    say: useAfterPress(),
-  });
-  const field = { ...given, ...typed.result(given) };
-  const { ids, aria } = useField({ ...field, id });
-  const choose = (time: string | null) => {
-    typed.choose(time);
-    setOpen(false);
-  };
-  const closed = disabled || readOnly;
   return (
-    <>
-      <FieldShell {...field} ids={ids} className={cx('tg-time-picker', className)}>
-        <FieldBox size={size} status={field.status} disabled={disabled} readOnly={readOnly} className="tg-time-picker__box">
-          <input
-            {...aria}
-            ref={ref}
-            id={ids.control}
-            className="tg-field__control"
-            type="text"
-            // Rakam klavyesinde ayraç yoktur; "1830" da okunur.
-            inputMode="numeric"
-            autoComplete="off"
-            placeholder={messages.format}
-            value={typed.text}
-            onChange={(event) => typed.type(event.target.value)}
-            onBlur={typed.commit}
-            onKeyDown={(event) => {
-              if (event.key === 'Enter') typed.commit();
-              if (event.key !== 'ArrowDown' || !event.altKey || closed) return;
-              event.preventDefault();
-              typed.commit();
-              setOpen(true);
-            }}
-            disabled={disabled}
-            readOnly={readOnly}
-            required={required}
-            form={form}
-            data-testid={testID}
-          />
-          <TriggerProvider value={{ ref: button, onPress: () => setOpen(!isOpen), props: { 'aria-haspopup': 'dialog', 'aria-expanded': isOpen, 'aria-controls': isOpen ? panel : undefined } }}>
-            <FieldAction icon={ClockIcon} label={`${messages.open}: ${field.label}`} onPress={() => {}} size={size} inactive={closed} />
-          </TriggerProvider>
-          {name && <input type="hidden" name={name} form={form} value={typed.value ?? ''} disabled={disabled} />}
-        </FieldBox>
-      </FieldShell>
-      <AnchoredLayer id={panel} className="tg-time-picker__panel" anchor={{ ref: button, isOpen, onOpenChange: setOpen }} title={field.label} placement="bottom start" getTargetRect={boxOf} list>
-        <Times label={field.label} value={typed.value} onChange={choose} times={timeOptions({ step, min, max })} size={size} />
-        {field.optional && typed.value !== null && (
-          <Button variant="quiet" size="sm" fullWidth onPress={() => choose(null)}>
-            {messages.clear}
-          </Button>
-        )}
-      </AnchoredLayer>
-    </>
+    <TypedPicker
+      {...field}
+      root="tg-time-picker"
+      icon={ClockIcon}
+      messages={messages}
+      size={size}
+      list
+      read={parseTypedTime}
+      write={(time) => time}
+      refuse={(time) => (min !== undefined && time < min ? messages.tooEarly(min) : max !== undefined && time > max ? messages.tooLate(max) : undefined)}
+    >
+      {(value, choose) => <Times label={field.label} value={value} onChange={choose} times={timeOptions({ step, min, max })} size={size} />}
+    </TypedPicker>
   );
 }
 

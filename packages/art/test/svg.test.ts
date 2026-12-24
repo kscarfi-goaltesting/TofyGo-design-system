@@ -27,7 +27,8 @@ const brand = {
   white: '#FFFFFF',
 }
 const calm = [brand.passport, brand.nightTrain, brand.streetLight, brand.paper, brand.dusk]
-/** Komşuların ten tonları ve öğretim okunun mavisi kitteki çizimlerden gelir. */
+/** Komşuların ten tonları, simidin rengi ve öğretim okunun mavisi kitteki çizimlerden gelir. */
+const simit = ['#DE9236']
 const skin = ['#F3D3AE', '#DDA574', '#B97A4B', '#8A5433']
 
 const allowed: Readonly<Record<Family, readonly string[]>> = {
@@ -39,7 +40,7 @@ const allowed: Readonly<Record<Family, readonly string[]>> = {
   'city-view': [...calm, brand.reef],
   word: [...calm, brand.reef],
   neighbour: [...calm, brand.reef, ...skin],
-  pose: [brand.passport, brand.nightTrain, brand.streetLight, brand.paper, brand.reef, brand.tofy, brand.white],
+  pose: [brand.passport, brand.nightTrain, brand.streetLight, brand.paper, brand.reef, brand.tofy, brand.white, ...simit],
   pattern: calm,
   arrow: [brand.paper, '#293F6D'],
 }
@@ -113,7 +114,8 @@ test('ağırlık bütçesi', () => {
     'city-view': 55_000,
     word: 6_000,
     neighbour: 13_000,
-    pose: 18_000,
+    // En ağırı İstanbul: simidin susamları tek tek çizilidir.
+    pose: 22_000,
     pattern: 16_000,
     arrow: 600,
   }

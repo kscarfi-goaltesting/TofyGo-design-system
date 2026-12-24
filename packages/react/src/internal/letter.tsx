@@ -38,7 +38,7 @@ export function LetterBox({ letter, name, status = 'idle', size = 'lg', onPress,
         {name}
       </span>
       {!away && (
-        <span className="tg-letter__face" lang="en">
+        <span className="tg-letter__face" data-lit={mark ? true : undefined} lang="en">
           <span className="tg-state" data-visible={mark ? true : undefined} />
           {letter}
           {/* Taşın köşesinden dışarı taşar: harfin hiçbir parçasını örtmez. */}

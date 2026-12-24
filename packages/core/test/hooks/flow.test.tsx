@@ -54,6 +54,21 @@ describe('useAnswerFlow', () => {
     expect(onResult.mock.calls).toEqual([[2, true], [1, true]]);
   });
 
+  it('ipucunun sırası ikinci denemeden sonra gelir, soru bitince geçer; ipucu olmayan soruda hiç gelmez', async () => {
+    const { result, act } = await renderHook(() => ({ hinted: useAnswerFlow({ answer: 'cat' }), plain: useAnswerFlow({ answer: 'cat', hasHint: false }) }));
+    const both = (move: (flow: ReturnType<typeof useAnswerFlow>) => void) => act(() => [result.current.hinted, result.current.plain].forEach(move));
+    const ready = () => [result.current.hinted.isHintReady, result.current.plain.isHintReady];
+    await both((flow) => flow.choose('dog'));
+    await both((flow) => flow.proceed());
+    expect(ready()).toEqual([false, false]);
+    await both((flow) => flow.choose('bird'));
+    expect(ready()).toEqual([true, false]);
+    await both((flow) => flow.proceed());
+    expect(ready()).toEqual([true, false]);
+    await both((flow) => flow.choose('cat'));
+    expect(ready()).toEqual([false, false]);
+  });
+
   it('sonucu bir kez bildirir, hareket bitince son hâline oturur', async () => {
     const clock = fakeClock();
     const onChoose = vi.fn();

@@ -4,6 +4,7 @@ icon: align-left
 tone: paper
 keywords:
   - "Stack"
+  - "dizi sütun satır aralık boşluk yerleşim"
   - "Yazı ve düzen"
   - "Çocuk"
   - "Yetişkin"
@@ -60,7 +61,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -158,6 +159,8 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Boşluklar** | Yalnızca ölçekteki adlar: xs 8, sm 16, md 24, lg 32, xl 48, 2xl 64 px. |
 | **Uzun yazı** | Yan yana dizide yazı kalan yere sarılır, satırı taşırmaz. |
 | **Kalan yer** | `grow` alan parça boş yeri doldurur. İkisi birden alırsa yer eşit bölünür. |
+| **Boş hâl** | İçinde parça yoksa yer kaplamaz. Yalnızca `padding` verildiyse o boşluk kalır. |
+| **Hata hâli** | Yoktur: yalnızca dizer. Hatayı içindeki parça gösterir. |
 
 ## Hareket
 
@@ -273,7 +276,7 @@ export default function Example() {
 
 Kendi token'ı yoktur. Anlamsal değerleri doğrudan okur.
 
-Doğrudan okuduğu anlamsal değerler: `space.2xl` `space.lg` `space.md` `space.sm` `space.xl` `space.xs`
+Doğrudan okuduğu anlamsal değerler: `space.2xl` `space.xs` `space.sm` `space.md` `space.lg` `space.xl`
 
 ## Yakın bileşenler
 

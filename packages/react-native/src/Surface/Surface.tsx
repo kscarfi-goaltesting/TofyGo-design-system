@@ -1,6 +1,6 @@
 import { use, useMemo, useState } from 'react';
 import { StyleSheet, View, type LayoutChangeEvent, type ViewStyle } from 'react-native';
-import { solidTones, surfaceThemes, type SurfacePaw, type SurfaceProps as CoreSurfaceProps, type SurfaceTone } from '@tofygo/core';
+import { litTones, solidTones, surfaceThemes, type SurfacePaw, type SurfaceProps as CoreSurfaceProps, type SurfaceTone } from '@tofygo/core';
 import { overrideColors, type Tokens } from '@tofygo/tokens/native';
 import { resolveTokens, TofyContext, TokensContext, useReducedMotion, useTofy, useTokens } from '../TofyProvider/context.ts';
 import { useDevice } from '../TofyProvider/device.ts';
@@ -8,6 +8,7 @@ import { ContainerScope, useContainer, useRowItem } from '../internal/container.
 import { InkContext } from '../internal/ink.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { PawPrint } from '../internal/paw.tsx';
+import { PawWindow } from '../internal/paw-window.tsx';
 import { fromTokens } from '../internal/styles.ts';
 import { SurfaceContext } from '../internal/surface.ts';
 
@@ -19,9 +20,12 @@ const solidTokens = fromTokens((t: Tokens) => {
   return overrideColors(t, { 'text.soft': ink, 'text.link': ink, 'icon.soft': ink, 'icon.primary': ink, 'border.control': ink, 'logo.tofy': ink, 'logo.go': ink });
 });
 
+/** Koyu temanın lila butonu mor zemine 2,11 kalır ve kapalı buton gibi durur. Passport yüzeyde ana dolgu zeminin tersidir. */
+const passportTokens = fromTokens((t: Tokens) => overrideColors(solidTokens(t), { 'fill.primary.default': t.fill.inverse.default, 'fill.primary.pressed': t.fill.inverse.pressed }));
+
 const toneKey = (tone: SurfaceTone) => (tone === 'street-light' ? 'streetLight' : tone);
 
-export function Surface({ children, tone = 'morning', paw = 'none', padding = 'lg', rounded, fill, testID, style, ref }: SurfaceProps) {
+export function Surface({ children, tone = 'morning', paw = 'none', city, padding = 'lg', rounded, fill, testID, style, ref }: SurfaceProps) {
   const outer = useTofy();
   const outerTokens = useTokens();
   const device = useDevice();
@@ -29,13 +33,16 @@ export function Surface({ children, tone = 'morning', paw = 'none', padding = 'l
   const { reached, onLayout } = useContainer();
   const rowItem = useRowItem();
   const [box, setBox] = useState({ width: 0, height: 0 });
-  const theme = surfaceThemes[tone];
-  const inner = useMemo(() => (theme ? { ...outer, theme } : outer), [outer, theme]);
-  const themed = theme ? resolveTokens(inner, device, still) : outerTokens;
-  const tokens = solidTones.includes(tone) ? solidTokens(themed) : themed;
-  const colors = outerTokens.tone[toneKey(tone)];
   // Aynı tondaki yüzeyin içinde kart görünmez, yalnızca açıklanamayan bir girinti bırakır: zemin, köşe, iç boşluk ve iz dıştakinindir.
   const plain = use(SurfaceContext) === tone && padding !== 'none';
+  const lit = !fill && !plain && litTones.includes(tone);
+  const theme = lit ? 'light' : surfaceThemes[tone];
+  const inner = useMemo(() => (theme ? { ...outer, theme } : outer), [outer, theme]);
+  const solid = solidTones.includes(tone);
+  // Yoğun yüzey kendi renklerini baştan kurar: dıştaki yüzeyin mürekkebi ve ana dolgusu içeri taşınmaz.
+  const themed = theme || solid ? resolveTokens(inner, device, still) : outerTokens;
+  const tokens = tone === 'passport' ? passportTokens(themed) : solid ? solidTokens(themed) : themed;
+  const colors = (lit ? tokens : outerTokens).tone[toneKey(tone)];
   const hasPaw = paw !== 'none' && !plain;
   const radius = rounded && !plain ? outerTokens.surface.radius : 0;
   return (
@@ -51,7 +58,7 @@ export function Surface({ children, tone = 'morning', paw = 'none', padding = 'l
     >
       {hasPaw && box.width > 0 && (
         <View style={[StyleSheet.absoluteFill, styles.clip, { borderRadius: radius }]} aria-hidden>
-          <Print corner={paw} side={Math.min(box.width, box.height)} tilt={outerTokens.tilt.paw} color={colors.paw} />
+          <Print corner={paw} city={city} side={Math.min(box.width, box.height)} tilt={outerTokens.tilt.paw} color={colors.paw} pad={tone === 'morning' ? outerTokens.tone.lilac.paw : colors.paw} least={outerTokens.cityWindow.width.lg} />
         </View>
       )}
       <TofyContext value={inner}>
@@ -70,12 +77,13 @@ export function Surface({ children, tone = 'morning', paw = 'none', padding = 'l
 }
 
 /** Dev pati izi: kısa kenarın 1,2 katı. Köşeden taşar; en az iki parmak ve yastığın yarısı görünür. */
-function Print({ corner, side, tilt, color }: { corner: Exclude<SurfacePaw, 'none'>; side: number; tilt: number; color: string }) {
+function Print({ corner, city, side, tilt, color, pad, least }: { corner: Exclude<SurfacePaw, 'none'>; city: SurfaceProps['city']; side: number; tilt: number; color: string; pad: string; least: number }) {
   const left = corner.endsWith('left');
   const place: ViewStyle = { [left ? 'left' : 'right']: side * -0.34, ...(corner.startsWith('top') ? { top: side * -0.22 } : { bottom: side * -0.28 }) };
   return (
     <View style={[styles.print, place, { transform: [{ rotate: `${left ? tilt : -tilt}deg` }] }]}>
-      <PawPrint size={side * 1.2} color={color} />
+      {/* Parmaklarında şehir olan iz biraz küçüktür, yastığı bir ton koyudur. `least` genişlikten dar patide şehirler seçilmez. */}
+      {city ? <PawWindow city={city} width={Math.max(side * 0.96, least)} pad={pad} /> : <PawPrint size={side * 1.2} color={color} />}
     </View>
   );
 }

@@ -4,6 +4,7 @@ icon: pen-to-square
 tone: lilac
 keywords:
   - "PinInput"
+  - "doğrulama kodu tek kullanımlık kod"
   - "Form"
   - "Çocuk"
   - "Yetişkin"
@@ -59,7 +60,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -151,21 +152,66 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
+## Boylar
+
+| Boy | Yükseklik | Genişlik | Köşe | Yazı | Varsayılan |
+| --- | --- | --- | --- | --- | --- |
+| **lg** | 56 px | 48 px | 16 px | 28 px kalın | Her ekranda |
+| **xl** | 64 px | 56 px | 16 px | 28 px kalın |  |
+
 ## Davranış
 
 | Durum | Ne olur |
 | --- | --- |
 | **Yapıştırma** | "12-34 56" yapıştırılınca altı rakam yerine oturur. |
 | **Harfler** | `kind="letters"` harfleri büyütür. Türkçe ı ve İ de I sayılır. |
-| **İmleç** | Yazı hep sona eklenir, silme hep sondan başlar. |
+| **İmleç** | Hangi kutuya dokunulursa dokunulsun yazı sona eklenir. Silme de sondan başlar. |
 | **Dar ekran** | Kutular birlikte daralır, alt satıra inmez. |
 | **Mesajla gelen kod** | Telefon onu yalnızca yetişkin ekranında önerir. |
+| **Uzun metin** | Yoktur: uzunluğu `length` belirler, fazlası yazılmaz. Etiket ve mesaj alt satıra iner. |
+| **Boş hâl** | Bütün kutular boş çizilir, sıradaki kutu odağı gösterir. |
+| **Hata hâli** | `status="not-yet"` ile kutuların kenarı ve `message` gelir. Kod silinmez, kişi düzeltir. |
 
 ## Hareket
 
 | Ne zaman | Ne olur | Token'lar |
 | --- | --- | --- |
 | **Karakter yazılınca** | Kutusuna küçükten büyüğe gelip oturur. | `motion.check` `motion.fade` |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="pin-input.css" %}
+```css
+/* Karakter yazılınca */
+.pin-input__mark {
+  animation:
+    tg-settle var(--tg-motion-check) backwards,
+    tg-fade var(--tg-motion-fade) backwards;
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { animate, fade, settleFrom, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Karakter yazılınca
+<Animated.View style={animate([settleFrom(t.scale.mark), t.motion.check], [fade, t.motion.fade])} />
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -272,11 +318,11 @@ export default function Example({ openClass }: { openClass?: (code: string) => P
 | `hideLabel` | `boolean` |  | Etiketi görünmez yapar, ekran okuyucuya bırakır. Yalnızca anlamı çevresinden belli olan alanda. |
 | `description` | `string` |  | Etiketin altındaki kısa açıklama. Yazmaya başlamadan önce okunur. |
 | `message` | `string` |  | Alanın altındaki cümle. `status` ile birlikte sonucu ve ne yapılacağını söyler. |
-| `status` | `'default' \| 'correct' \| 'not-yet'` |  | Alanın sonucu. Kenar rengiyle birlikte ikon da değişir. |
+| `status` | `'default' \| 'correct' \| 'not-yet'` | `'default'` | Alanın sonucu. Kenar rengiyle birlikte ikon da değişir. |
 | `optional` | `boolean` |  | Boş bırakılabiliyorsa etiketin yanına "optional" yazar. Zorunlu alan yıldızla işaretlenmez. |
 | `disabled` | `boolean` |  | Şu an kullanılamıyor. Yazısı okunur kalır. |
 | `readOnly` | `boolean` |  | Değer okunur ve kopyalanır, değiştirilmez. |
-| `name` | `string` |  | Form gönderilince değerin adı. Yalnızca React. |
+| `name` | `string` |  | Form gönderilince değerin adı. Form sıfırlanınca alan ilk değerine döner. Yalnızca React. |
 | `form` | `string` |  | Bağlı olduğu formun kimliği, form dışındaysa. Yalnızca React. |
 | `required` | `boolean` |  | Tarayıcının zorunlu alan denetimi. Yalnızca React. |
 
@@ -321,8 +367,8 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `pin-input.radius.lg` | 16 px | `radius.field.lg` |
 | `pin-input.radius.xl` | 16 px | `radius.field.xl` |
 | `pin-input.type` | Atkinson Hyperlegible Next 700, 28/1.2 | `type.number` |
-| `pin-input.width.lg` | 48 px |  |
-| `pin-input.width.xl` | 56 px |  |
+| `pin-input.width.lg` | 48 px | `size.touch` |
+| `pin-input.width.xl` | 56 px | `size.control.lg` |
 
 </details>
 

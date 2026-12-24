@@ -1,5 +1,6 @@
 import type { Locale } from './locale.ts';
 import { localeTag } from './locale.ts';
+import { clampNumber, realLimit } from './number-input.ts';
 
 /** Gün: "2026-12-23". Saat dilimi taşımaz, iki platformda aynıdır. */
 export type DayString = string;
@@ -184,8 +185,8 @@ export function minutesOf(time: TimeString): number {
 
 /** Seçilebilecek saatler, eşit arayla. */
 export function timeOptions(options: { step?: number | undefined; min?: TimeString | undefined; max?: TimeString | undefined } = {}): TimeString[] {
-  const { step = 30, min = '00:00', max = '23:59' } = options;
-  const gap = Math.max(1, Math.floor(step));
+  const { min = '00:00', max = '23:59' } = options;
+  const gap = Math.max(1, Math.floor(realLimit(options.step) ?? 30));
   const times: TimeString[] = [];
   for (let minute = Math.ceil(minutesOf(min) / gap) * gap; minute <= minutesOf(max); minute += gap) {
     times.push(timeString(Math.floor(minute / 60), minute % 60));
@@ -195,7 +196,7 @@ export function timeOptions(options: { step?: number | undefined; min?: TimeStri
 
 /** Süreyi yazar: 65 saniye "1:05". */
 export function formatDuration(seconds: number): string {
-  const whole = Math.max(0, Math.floor(seconds));
+  const whole = Math.floor(clampNumber(seconds, { min: 0 }));
   const hours = Math.floor(whole / 3600);
   const minutes = Math.floor((whole % 3600) / 60);
   return hours > 0 ? `${hours}:${two(minutes)}:${two(whole % 60)}` : `${minutes}:${two(whole % 60)}`;

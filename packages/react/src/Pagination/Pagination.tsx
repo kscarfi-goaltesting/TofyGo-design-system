@@ -8,10 +8,11 @@ import type { WebProps } from '../internal/web-props.ts';
 
 export interface PaginationProps extends CorePaginationProps, WebProps<HTMLElement> {}
 
-export function Pagination({ label, page, pageCount, onChange, size = 'md', disabled: off, testID, className, id, ref }: PaginationProps) {
+export function Pagination({ label, page, pageCount: given, onChange, size = 'md', disabled: off, testID, className, id, ref }: PaginationProps) {
   const disabled = useDisabled(off);
   const messages = useMessages(PaginationTexts);
-  const pages = usePagination({ page, pageCount, onPageChange: onChange });
+  const pages = usePagination({ page, pageCount: given, onPageChange: onChange });
+  const { pageCount } = pages;
   // Tek sayfada gidilecek yer yoktur.
   if (pageCount <= 1) return null;
   return (

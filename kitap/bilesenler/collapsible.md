@@ -4,6 +4,7 @@ icon: table
 tone: sun
 keywords:
   - "Collapsible"
+  - "açılıp kapanan bölüm daha fazla göster"
   - "Veri ve içerik"
   - "Çocuk"
   - "Yetişkin"
@@ -60,7 +61,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -159,6 +160,10 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Yer** | İçerik butonun altında açılır. Sayfa kaymaz, odak butonda kalır. |
 | **Arama** | Kapalı yazı tarayıcının sayfada aramasıyla bulunur ve kendiliğinden açılır. |
 | **Native** | Kapalı içerik hiç çizilmez. Yeniden açılınca baştan kurulur; içindeki girişin değeri ekranda tutulur. |
+| **Dar kap** | Kabını doldurur. Butonun yazısı alt satıra iner, ok yerinde kalır. |
+| **Uzun metin** | İçerik ne kadar uzunsa o kadar açılır, sayfa birlikte uzar. |
+| **Boş hâl** | Yoktur: devamı olmayan içeriğe buton konmaz. |
+| **Hata hâli** | Kendi hata hâli yoktur. Gelemeyen içeriğin yerine içine `Alert` konur. |
 
 ## Hareket
 
@@ -166,6 +171,62 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | --- | --- | --- |
 | **Açılınca** | Ok yukarı döner, içerik belirir. Yükseklik canlanmaz. | `motion.open` `motion.fade` |
 | **Azaltılmış harekette** | Ok doğrudan döner, içerik yine belirir. | `motion.fade` |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="collapsible.css" %}
+```css
+/* Açılınca */
+.collapsible__arrow {
+  transition: transform var(--tg-motion-open);
+}
+
+.collapsible[data-open] .collapsible__arrow {
+  transform: rotate(180deg);
+}
+
+.collapsible__content {
+  animation: tg-fade var(--tg-motion-fade) backwards;
+}
+
+/* Azaltılmış harekette */
+.collapsible {
+  animation: tg-fade var(--tg-motion-fade) backwards;
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { animate, fade, transition, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Açılınca
+<Animated.View
+  style={[
+    { transform: [{ rotate: open ? '180deg' : '0deg' }] },
+    transition(t.motion.open, 'transform'),
+  ]}
+/>
+
+<Animated.View style={animate([fade, t.motion.fade])} />
+
+// Azaltılmış harekette
+<Animated.View style={animate([fade, t.motion.fade])} />
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -284,8 +345,8 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `collapsible.bleed` | 12 px |  |
-| `collapsible.gap` | 4 px |  |
+| `collapsible.bleed` | 12 px | `inner.md` |
+| `collapsible.gap` | 4 px | `inner.xs` |
 | `collapsible.height` | 48 px | `size.touch` |
 | `collapsible.pressed` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
 | `collapsible.radius` | 12 px | `radius.control.xs` |

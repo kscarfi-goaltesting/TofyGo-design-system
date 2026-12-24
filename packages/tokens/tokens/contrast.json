@@ -1,6 +1,6 @@
 {
   "$description": "Her modda ölçülen renk çiftleri. Sayı beklenenden farklıysa derleme durur: bir çift sessizce kaybolmasın.",
-  "expected": 942,
+  "expected": 1018,
   "minimum": {
     "normal": {
       "text": 4.5,
@@ -29,8 +29,6 @@
         "surface.sunken",
         "surface.selected",
         "surface.paper",
-        "fill.correct.subtle",
-        "fill.not-yet.subtle",
         "fill.info.subtle",
         "fill.primary.subtle",
         "fill.primary.subtlest",
@@ -51,6 +49,18 @@
         "tone.mint.paw",
         "tone.coral.surface",
         "tone.coral.paw"
+      ]
+    },
+    {
+      "what": "Sonuçlanan şık her temada ışıklıdır: içi açık temanın renklerini taşır",
+      "kind": "text",
+      "scope": "light",
+      "fg": [
+        "text.default"
+      ],
+      "on": [
+        "fill.correct.subtle",
+        "fill.not-yet.subtle"
       ]
     },
     {
@@ -377,7 +387,6 @@
         "icon.correct"
       ],
       "on": [
-        "fill.correct.subtle",
         "surface.canvas",
         "surface.default",
         "surface.raised",
@@ -392,11 +401,60 @@
         "icon.not-yet"
       ],
       "on": [
-        "fill.not-yet.subtle",
         "surface.canvas",
         "surface.default",
         "surface.raised",
         "surface.overlay"
+      ]
+    },
+    {
+      "what": "Işıklı şıkta doğru işareti ve kenarı",
+      "kind": "ui",
+      "scope": "light",
+      "fg": [
+        "border.correct",
+        "icon.correct"
+      ],
+      "on": [
+        "fill.correct.subtle"
+      ]
+    },
+    {
+      "what": "Işıklı şıkta “henüz değil” işareti ve kenarı",
+      "kind": "ui",
+      "scope": "light",
+      "fg": [
+        "border.not-yet",
+        "icon.not-yet"
+      ],
+      "on": [
+        "fill.not-yet.subtle"
+      ]
+    },
+    {
+      "what": "Işıklı kart gece zemininden ayrılır",
+      "kind": "ui",
+      "scope": "light",
+      "only": [
+        "dark",
+        "dark-high"
+      ],
+      "fg": [
+        "fill.correct.subtle",
+        "fill.not-yet.subtle",
+        "surface.paper",
+        "game.1",
+        "game.2",
+        "game.3",
+        "game.4",
+        "tone.paper.surface",
+        "tone.sun.surface",
+        "tone.mint.surface",
+        "tone.coral.surface"
+      ],
+      "on": [
+        "surface.canvas",
+        "surface.default"
       ]
     },
     {
@@ -520,7 +578,8 @@
       "kind": "ui",
       "fg": [
         "chart.first",
-        "chart.rest-border"
+        "chart.rest-border",
+        "chart.rest"
       ],
       "on": [
         "surface.default",
@@ -579,6 +638,30 @@
       "on": [
         "tone.passport.surface",
         "tone.passport.paw"
+      ]
+    },
+    {
+      "what": "Passport yüzeyde ana buton",
+      "kind": "ui",
+      "scope": "dark",
+      "fg": [
+        "fill.inverse.default",
+        "fill.inverse.pressed"
+      ],
+      "on": [
+        "tone.passport.surface",
+        "tone.passport.paw"
+      ]
+    },
+    {
+      "what": "Passport yüzeyde ana butonun yazısı",
+      "kind": "text",
+      "fg": [
+        "text.on-primary"
+      ],
+      "on": [
+        "fill.inverse.default",
+        "fill.inverse.pressed"
       ]
     },
     {

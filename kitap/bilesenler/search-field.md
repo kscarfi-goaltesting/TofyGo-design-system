@@ -4,6 +4,7 @@ icon: pen-to-square
 tone: lilac
 keywords:
   - "SearchField"
+  - "arama kutusu arama alanı ara"
   - "Form"
   - "Çocuk"
   - "Yetişkin"
@@ -60,7 +61,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -177,21 +178,92 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
+## Boylar
+
+| Boy | Yükseklik | Köşe | Yan boşluk | Yazı | Varsayılan |
+| --- | --- | --- | --- | --- | --- |
+| **xs** | 32 px | 12 px | 8 px | 16 px |  |
+| **sm** | 40 px | 14 px | 12 px | 16 px |  |
+| **md** | 48 px | 16 px | 16 px | 18 px | Her ekranda |
+| **lg** | 56 px | 16 px | 16 px | 18 px |  |
+
 ## Davranış
 
 | Durum | Ne olur |
 | --- | --- |
-| **Sonuç yokken** | `resultCount` sıfırsa `emptyMessage` alanın altında yazar ve okunur. Alan boşsa hiçbir şey yazmaz. |
+| **Boş hâl** | `resultCount` sıfırsa `emptyMessage` alanın altında yazar ve okunur. Alan boşsa hiçbir şey yazmaz. |
 | **Ararken** | İlk bir saniye büyüteç kalır. Daha uzun sürerse yerine pati gelir ve "Searching…" söylenir. |
 | **Türkçe harfler** | Süzmek için `searchItems` kullan. "canak" yazan "Çanakkale"yi, "istanbul" yazan "İstanbul"u bulur. |
 | **Uzun yazı** | Tek satırda kalır, yazdıkça kayar. Silme butonu hep görünür. |
 | **Klavyedeki Ara tuşu** | `onSubmit` ile gelen iş yapılır. Yazdıkça sonuç geliyorsa vermek gerekmez. |
+| **Dar kap** | Kabının genişliğini doldurur. Büyüteç ve silme butonu yerinde kalır, yazıya kalan yer daralır. |
+| **Hata hâli** | Alanın hata hâli yoktur, çünkü arama yanlış olmaz. Liste gelemezse nedeni sonuçların yerinde yazar. |
 
 ## Hareket
 
 | Ne zaman | Ne olur | Token'lar |
 | --- | --- | --- |
 | **Sil butonuna basınca** | 2 px iner, altında yumuşak bir zemin belirir. | `motion.press-in` `motion.press-out` `motion.trace` |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="search-field.css" %}
+```css
+/* Sil butonuna basınca */
+.search-field {
+  transition: transform var(--tg-motion-press-out);
+}
+
+.search-field:active {
+  transform: translateY(var(--tg-offset-press));
+  transition: transform var(--tg-motion-press-in);
+}
+
+.search-field__tone {
+  opacity: 0;
+  transition: opacity var(--tg-motion-trace);
+}
+
+.search-field:active .search-field__tone {
+  opacity: 1;
+  transition: opacity var(--tg-motion-press-in);
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { transition, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Sil butonuna basınca
+<Animated.View
+  style={[
+    { transform: [{ translateY: pressed ? t.offset.press : 0 }] },
+    transition(pressed ? t.motion.pressIn : t.motion.pressOut, 'transform'),
+  ]}
+/>
+
+<Animated.View
+  style={[
+    { opacity: pressed ? 1 : 0 },
+    transition(pressed ? t.motion.pressIn : t.motion.trace, 'opacity'),
+  ]}
+/>
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -308,7 +380,7 @@ export default function Example() {
 | `emptyMessage` | `string` |  | Sonuç yokken bir sonraki adım: "No match. Try the first name." |
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
 | `disabled` | `boolean` |  | Şimdilik kullanılamaz. Nedeni yakınında yazılır. |
-| `name` | `string` |  | Form gönderilince değerin adı. Yalnızca React. |
+| `name` | `string` |  | Form gönderilince değerin adı. Form sıfırlanınca alan ilk değerine döner. Yalnızca React. |
 | `form` | `string` |  | Bağlı olduğu formun kimliği, form dışındaysa. Yalnızca React. |
 | `required` | `boolean` |  | Tarayıcının zorunlu alan denetimi. Yalnızca React. |
 

@@ -23,7 +23,7 @@ export function Picture({ source, word, scene, alt, ratio, corner }: PictureProp
   const [across, down] = ratio.split(':').map(Number) as [number, number];
   return (
     // Çizim paketin içindedir: yüklenmesi beklenmez, zemin göstermez.
-    <View {...(alt !== '' && { accessible: true, role: 'img', 'aria-label': alt })} style={[styles.frame, { aspectRatio: across / down, borderRadius: t.image.radius[corner], backgroundColor: t.surface.default }]}>
+    <View {...(alt !== '' && { accessible: true, role: 'img', 'aria-label': alt })} style={[styles.frame, { aspectRatio: across / down, borderRadius: t.image.radius[corner], backgroundColor: word ? t.surface.picture : t.surface.default }]}>
       {/* Kelime çizimi beyaz kartın ortasında durur, kırpılmaz. */}
       <NativeImage aria-hidden source={art} resizeMode={word ? 'contain' : 'cover'} fadeDuration={0} style={word ? styles.word : styles.scene} />
     </View>

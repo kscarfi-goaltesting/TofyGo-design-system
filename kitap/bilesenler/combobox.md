@@ -4,6 +4,7 @@ icon: pen-to-square
 tone: lilac
 keywords:
   - "Combobox"
+  - "yazarak seçme aramalı liste otomatik tamamlama"
   - "Form"
   - "Yetişkin"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -33,7 +34,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 10 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/combobox--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+[Storybook'ta 11 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/combobox--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
 ## Ne zaman kullanılır
 
@@ -60,7 +61,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -177,15 +178,28 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
+## Boylar
+
+| Boy | Yükseklik | Köşe | Yan boşluk | Yazı | Varsayılan |
+| --- | --- | --- | --- | --- | --- |
+| **xs** | 32 px | 12 px | 8 px | 16 px |  |
+| **sm** | 40 px | 14 px | 12 px | 16 px |  |
+| **md** | 48 px | 16 px | 16 px | 18 px | Yetişkin |
+| **lg** | 56 px | 16 px | 16 px | 18 px |  |
+
 ## Davranış
 
 | Durum | Ne olur |
 | --- | --- |
 | **Türkçe harfler** | "istanbul", "İstanbul" ve "ISTANBUL" aynı satırı bulur. "isik" yazan "Işık" sonucunu alır. |
 | **Sıra** | Önce yazılanla başlayanlar gelir, sonra içinde geçenler. |
+| **Çok uzun liste** | Bir seferde yüz satır çizilir. Kalanı yazdıkça bulunur, listenin sonunda “Keep typing to see more.” yazar. |
 | **Sunucudan gelen liste** | `onSearch` verilirse liste süzülmez, gelen seçenekler olduğu gibi görünür. Beklerken `loading` ver; eski sonuçlar durur. |
 | **Yarım yazı** | Alandan çıkınca silinir ve son seçilen ad geri gelir. Yazıyı tamamen silmek seçimi de siler. |
 | **Dar pencere** | Web’de liste alanın yanında kalır, yazılan yazı görünür. Native’de alttan bir panel gelir, arama panelin içindedir. |
+| **Uzun metin** | Listedeki uzun ad alt satıra iner. Alanda tek satırda kalır ve yazdıkça kayar. |
+| **Boş hâl** | Eşleşme yoksa “No match. Try fewer letters.” yazar ve okunur. Cümleyi `emptyMessage` değiştirir. |
+| **Hata hâli** | `status="not-yet"` ile kenar, ikon ve `message` birlikte gelir. Seçim silinmez. |
 
 ## Hareket
 
@@ -194,6 +208,92 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Liste açılınca** | Alanın altından iner, ok yukarı döner. | `motion.open` `motion.fade` |
 | **Bekleme bir saniyeyi geçince** | Okun yerine dolan bir pati gelir. | `motion.fade` |
 | **Seçince** | Tik satıra basılır, liste geri çekilir. | `motion.check` `motion.close` |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="combobox.css" %}
+```css
+/* Liste açılınca */
+.combobox__panel {
+  transition:
+    transform var(--tg-motion-open),
+    opacity var(--tg-motion-fade);
+
+  @starting-style {
+    opacity: 0;
+    transform: translateY(calc(var(--tg-offset-enter) * -1));
+  }
+}
+
+.combobox__arrow {
+  transition: transform var(--tg-motion-open);
+}
+
+.combobox[data-open] .combobox__arrow {
+  transform: rotate(180deg);
+}
+
+/* Bekleme bir saniyeyi geçince */
+.combobox {
+  animation: tg-fade var(--tg-motion-fade) backwards;
+}
+
+/* Seçince */
+.combobox__mark {
+  animation: tg-settle var(--tg-motion-check) backwards;
+}
+
+.combobox[data-closing] {
+  opacity: 0;
+  transform: translateY(var(--tg-offset-enter));
+  transition:
+    transform var(--tg-motion-close),
+    opacity var(--tg-motion-close);
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { animate, fade, rise, settleFrom, transition, transitions, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Liste açılınca
+<Animated.View style={animate([rise(-t.offset.enter), t.motion.open], [fade, t.motion.fade])} />
+
+<Animated.View
+  style={[
+    { transform: [{ rotate: open ? '180deg' : '0deg' }] },
+    transition(t.motion.open, 'transform'),
+  ]}
+/>
+
+// Bekleme bir saniyeyi geçince
+<Animated.View style={animate([fade, t.motion.fade])} />
+
+// Seçince
+<Animated.View style={animate([settleFrom(t.scale.mark), t.motion.check])} />
+
+<Animated.View
+  style={[
+    { opacity: open ? 1 : 0, transform: [{ translateY: open ? 0 : t.offset.enter }] },
+    transitions([t.motion.close, 'transform'], [t.motion.close, 'opacity']),
+  ]}
+/>
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -344,7 +444,7 @@ export default function Example() {
 
 | Prop | Tip | Varsayılan | Ne yapar |
 | --- | --- | --- | --- |
-| `options` (zorunlu) | `readonly ChoiceOption[]` |  | Seçenekler. `value` değişmez kimliktir, `label` ekranda görünür. |
+| `options` (zorunlu) | `readonly ChoiceOption[]` |  | Seçenekler. `value` değişmez kimliktir, `label` ekranda görünür. İlk yüz eşleşme çizilir, gerisi yazınca bulunur. |
 | `label` (zorunlu) | `string` |  | Alanın adı. Hep görünür; kaybolan yer tutucu etiketin yerine geçmez. |
 | `value` | `string \| null` |  | Seçili seçeneğin değeri. Seçim yoksa `null`. |
 | `defaultValue` | `string \| null` | `null` | İlk seçili değer. |
@@ -357,11 +457,11 @@ export default function Example() {
 | `hideLabel` | `boolean` |  | Etiketi görünmez yapar, ekran okuyucuya bırakır. Yalnızca anlamı çevresinden belli olan alanda. |
 | `description` | `string` |  | Etiketin altındaki kısa açıklama. Yazmaya başlamadan önce okunur. |
 | `message` | `string` |  | Alanın altındaki cümle. `status` ile birlikte sonucu ve ne yapılacağını söyler. |
-| `status` | `'default' \| 'correct' \| 'not-yet'` |  | Alanın sonucu. Kenar rengiyle birlikte ikon da değişir. |
+| `status` | `'default' \| 'correct' \| 'not-yet'` | `'default'` | Alanın sonucu. Kenar rengiyle birlikte ikon da değişir. |
 | `optional` | `boolean` |  | Boş bırakılabiliyorsa etiketin yanına "optional" yazar. Zorunlu alan yıldızla işaretlenmez. |
 | `disabled` | `boolean` |  | Şu an kullanılamıyor. Yazısı okunur kalır. |
 | `readOnly` | `boolean` |  | Değer okunur ve kopyalanır, değiştirilmez. |
-| `name` | `string` |  | Form gönderilince değerin adı. Yalnızca React. |
+| `name` | `string` |  | Form gönderilince değerin adı. Form sıfırlanınca alan ilk değerine döner. Yalnızca React. |
 | `form` | `string` |  | Bağlı olduğu formun kimliği, form dışındaysa. Yalnızca React. |
 | `required` | `boolean` |  | Tarayıcının zorunlu alan denetimi. Yalnızca React. |
 
@@ -397,7 +497,7 @@ Seçenekli alanlarda bir seçenek.
 
 Kendi token'ı yoktur. Anlamsal değerleri doğrudan okur.
 
-Doğrudan okuduğu anlamsal değerler: `motion.open` `size.icon.sm`
+Doğrudan okuduğu anlamsal değerler: `motion.open`
 
 ## Yakın bileşenler
 

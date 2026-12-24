@@ -1,7 +1,7 @@
 import { use, useRef, useState } from 'react';
 import { Button, ComboBox as AriaCombobox, ComboBoxStateContext, Input } from 'react-aria-components/ComboBox';
 import { ListBox } from 'react-aria-components/ListBox';
-import { ComboboxTexts, searchItems, useControllableState, useLoadingDelay, useMessages, type ChoiceOption, type ComboboxProps as CoreComboboxProps, type ComboboxSize } from '@tofygo/core';
+import { ComboboxTexts, firstRows, searchItems, useControllableState, useLoadingDelay, useMessages, type ChoiceOption, type ComboboxProps as CoreComboboxProps, type ComboboxSize } from '@tofygo/core';
 import { ChevronDownIcon, CloseCircleIcon } from '@tofygo/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { Spinner } from '../Spinner/Spinner.tsx';
@@ -9,9 +9,9 @@ import { useEffects } from '../TofyProvider/context.ts';
 import { useDisabled } from '../internal/disabled.ts';
 import { FieldAction } from '../internal/field-action.tsx';
 import { FieldBox, FieldShell, useField } from '../internal/field.tsx';
+import { useFormField } from '../internal/form-field.ts';
 import { optionRows } from '../internal/option-list.tsx';
 import { PreviewContext } from '../internal/preview.ts';
-import { useMergedRef } from '../internal/refs.ts';
 import { OptionLayer, OptionStatus, useFieldBox } from '../internal/typed-options.tsx';
 import type { WebFieldProps, WebProps } from '../internal/web-props.ts';
 
@@ -25,7 +25,7 @@ export function Combobox({ options, value, defaultValue = null, onChange, onSear
   const { ids, aria } = useField({ ...field, id });
   const [box, attachBox] = useFieldBox();
   const input = useRef<HTMLInputElement>(null);
-  const [chosen, setChosen] = useControllableState<string | null>({ value, defaultValue, onChange });
+  const [chosen, setChosen, reset] = useControllableState<string | null>({ value, defaultValue, onChange });
   /** Yazılan arama. `null`: liste butonla açıldı, seçeneklerin hepsi görünür. */
   const [query, setQuery] = useState<string | null>(null);
   const search = (text: string) => {
@@ -37,11 +37,11 @@ export function Combobox({ options, value, defaultValue = null, onChange, onSear
   const listed = options.find((option) => option.value === chosen);
   const [held, setHeld] = useState<ChoiceOption | undefined>(listed);
   if (listed && listed !== held) setHeld(listed);
-  const missing = !listed && held?.value === chosen ? [held] : [];
-  // Süzgeç React Aria'nındır, sıra bizim: önce baştan tutanlar. Uymayan satır listede kalır ama görünmez, seçilen de böylece unutulmaz.
-  const found = query === null ? options : onSearch ? options : searchItems(options, query, (option) => option.label);
-  const labels = new Set(found.map((option) => option.label));
-  const rows = [...found, ...options.filter((option) => !found.includes(option)), ...missing];
+  // Sıra bizimdir: önce baştan tutanlar.
+  const { rows, more } = firstRows(query === null || onSearch ? options : searchItems(options, query, (option) => option.label));
+  const labels = new Set(rows.map((option) => option.label));
+  // Seçilen, satırların arasında değilse de listeye verilir ki React Aria adını unutmasın; süzgeç onu gizler.
+  const hidden = held?.value === chosen && !rows.some((option) => option.value === chosen) ? [held] : [];
 
   const phase = useLoadingDelay(loading);
   const waiting = phase === 'loading' || phase === 'long';
@@ -56,6 +56,8 @@ export function Combobox({ options, value, defaultValue = null, onChange, onSear
       isDisabled={disabled}
       isReadOnly={readOnly}
       value={chosen}
+      // React Aria formu kendisi de sıfırlar ve sesi çaldırırdı: onun için ilk değer hep şimdikidir.
+      defaultSelectedKey={chosen}
       onChange={(key) => {
         const next = key === null ? null : String(key);
         if (next !== null && next !== chosen) {
@@ -71,16 +73,16 @@ export function Combobox({ options, value, defaultValue = null, onChange, onSear
         if (query) onSearch?.('');
         setQuery(null);
       }}
-      defaultFilter={(label) => query === null || labels.has(label)}
+      defaultFilter={(label) => labels.has(label)}
       allowsEmptyCollection
       form={form}
     >
-      <FieldShell {...field} ids={ids} aside={<OptionStatus field={box} loading={loading} empty={empty} />}>
+      <FieldShell {...field} ids={ids} aside={<OptionStatus field={box} loading={loading} empty={empty} more={more} />}>
         <FieldBox size={size} status={field.status} disabled={disabled} readOnly={readOnly}>
           {listed?.icon && <Icon icon={listed.icon} tone={disabled ? 'inherit' : 'soft'} />}
           <Input
             {...aria}
-            ref={useMergedRef(input, ref, attachBox)}
+            ref={useFormField(reset, [input, ref, attachBox])}
             id={ids.control}
             className="tg-field__control"
             onChange={(event) => search(event.target.value)}
@@ -111,9 +113,9 @@ export function Combobox({ options, value, defaultValue = null, onChange, onSear
           )}
         </FieldBox>
       </FieldShell>
-      <OptionLayer box={box} title={field.label} size={size}>
+      <OptionLayer box={box} title={field.label} size={size} more={more}>
         <ListBox className="tg-options" {...(preview && { 'aria-label': field.label, selectionMode: 'single', selectedKeys: chosen === null ? [] : [chosen] })} renderEmptyState={() => <span className="tg-option-list__notice">{loading ? <span className={waiting ? undefined : 'tg-hidden'}>{messages.loading}</span> : empty}</span>}>
-          {optionRows(rows, size)}
+          {optionRows([...rows, ...hidden], size)}
         </ListBox>
       </OptionLayer>
     </AriaCombobox>

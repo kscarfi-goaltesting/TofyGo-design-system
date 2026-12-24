@@ -131,7 +131,7 @@ export function TofyStage({ motion: wanted, pose, size = 'md', playKey, paused, 
             <Image source={poseSources[pose] as never} style={styles.fill} resizeMode="contain" accessible={false} />
           </Animated.View>
         )}
-        {interactive && <Pressable role="button" aria-label={messages.greet} onPress={() => setGreeting({ asked, count: greets + 1 })} style={[styles.fill, { borderRadius: t.radius.card }]} />}
+        {interactive && <Pressable android_disableSound role="button" aria-label={messages.greet} onPress={() => setGreeting({ asked, count: greets + 1 })} style={[styles.fill, { borderRadius: t.radius.card }]} />}
       </View>
     </View>
   );

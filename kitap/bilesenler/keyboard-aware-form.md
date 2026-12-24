@@ -4,6 +4,7 @@ icon: pen-to-square
 tone: lilac
 keywords:
   - "KeyboardAwareForm"
+  - "klavye açılınca form"
   - "Form"
   - "Çocuk"
   - "Yetişkin"
@@ -54,7 +55,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -141,6 +142,10 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Alt parça** | Klavyeyle birlikte yükselir ve iner. Güvenli alan payı klavyenin arkasında kalır. |
 | **Butona dokunmak** | Klavye açıkken ilk dokunuş sayılır. Önce klavyeyi kapatmak gerekmez. |
 | **Ekranın içinde** | `SafeAreaScreen` içinde kenardan kenara uzanır. Ekranın `scroll` seçeneği açılmaz, form kendisi kayar. |
+| **Dar kap** | Form ekranın genişliğini alır. Yatay telefonda klavyeden kalan yer kısalır, form içinde kayar. |
+| **Uzun metin** | Alan uzayınca form kayar, imleç klavyenin üstünde kalır. |
+| **Boş hâl** | Yoktur: alanı olmayan ekranda gerekmez. |
+| **Hata hâli** | Kendi hata hâli yoktur. Eksik alanın mesajı alanın altındadır, uygulama odağı oraya taşır. |
 
 ## Hareket
 

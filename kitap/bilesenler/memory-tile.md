@@ -4,6 +4,7 @@ icon: gamepad
 tone: mint
 keywords:
   - "MemoryTile"
+  - "hafıza oyunu eş kart"
   - "Oyun"
   - "Çocuk"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -58,7 +59,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -146,10 +147,17 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 1. **Taş.** Kapalı yüzünde dev pati izi vardır. Bütün kapalı taşlar aynıdır.
 2. **Çizim.** Yalnızca taş açıkken görünür. Eşi çizim yerine kelime taşır.
 3. **Kelime.** Çift bulununca çizimin altında belirir.
-4. **İşaret.** Bulunan çiftin köşesindeki onay.
+4. **İşaret.** Bulunan çiftin sağ üst köşesindeki onay.
 
 {% endcolumn %}
 {% endcolumns %}
+
+## Boylar
+
+| Boy | Yükseklik | En geniş | Köşe | İç boşluk | Varsayılan |
+| --- | --- | --- | --- | --- | --- |
+| **md** | 128 px | 160 px | 16 px | 12 px | Çocuk |
+| **lg** | 192 px | 240 px | 24 px | 16 px |  |
 
 ## Davranış
 
@@ -160,7 +168,9 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Üçüncü dokunuş** | İki taş açıkken başka taşa dokununca beklenmez: ikisi kapanır, yenisi açılır. |
 | **Dar kap** | Taş sütununu doldurur. `md` 128, `lg` 192 px yüksektir. |
 | **Uzun kelime** | Kelime alt satıra iner. |
-| **Sunucuda çizim** | Sıra her açılışta karışır. Sayfayı sunucuda çiziyorsanız karışık sırayı veriyle birlikte gönderin. |
+| **Sunucuda çizim** | Karışık sıra veriyle gelir: `dealMemoryCards` sunucuda ya da oyun başlarken bir kez çağrılır. Çizerken karıştırılmaz. |
+| **Boş hâl** | Çizim verilmezse taşın üstünde yalnızca kelime durur. |
+| **Hata hâli** | Eşleşmeyen iki taş sessizce kapanır. Kırmızı, ses ve hamle sayısı yoktur. |
 
 ## Hareket
 
@@ -168,6 +178,129 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | --- | --- | --- |
 | **Açılınca ve kapanınca** | Taş kendi çevresinde döner. Azaltılmış harekette dönmez, yüzü değişir. | `motion.flip-small` `motion.fade` |
 | **Eş bulununca** | Önce biri, hemen ardından öbürü basar: iki pati gibi. İkisi yeşile döner. | `motion.place` `delay.pair` `motion.check` |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="memory-tile.css" %}
+```css
+/* Eş bulununca */
+.memory-tile__item {
+  animation: tg-settle var(--tg-motion-place) backwards;
+  animation-delay: var(--tg-delay-pair);
+}
+
+.memory-tile__mark {
+  animation: tg-settle var(--tg-motion-check) backwards;
+  animation-delay: var(--tg-delay-pair);
+}
+```
+{% endcode %}
+
+{% code title="Kartın dönmesi" %}
+```css
+.flip {
+  inline-size: 12rem; /* token-dışı: örneğin ölçüsü */
+  padding: 0;
+  border: 0;
+  background: none;
+  perspective: 60rem; /* token-dışı: dönüşün derinliği */
+}
+
+.flip__card {
+  display: grid;
+  transition: transform var(--tg-motion-flip);
+  transform-style: preserve-3d;
+}
+
+.flip[aria-pressed='true'] .flip__card {
+  transform: rotateY(180deg);
+}
+
+.flip__side {
+  display: grid;
+  grid-area: 1 / 1;
+  place-items: center;
+  min-block-size: 8rem; /* token-dışı: örneğin ölçüsü */
+  border-radius: var(--tg-radius-card);
+  background-color: var(--tg-surface-selected);
+  color: var(--tg-text-default);
+  font: var(--tg-type-card-narrow);
+  backface-visibility: hidden;
+}
+
+.flip__side:last-child {
+  background-color: var(--tg-fill-correct-subtle);
+  color: var(--tg-text-on-correct-subtle);
+  transform: rotateY(180deg);
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { animate, settleFrom, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Eş bulununca
+<Animated.View style={animate([settleFrom(t.scale.mark), t.motion.place, { delay: t.delay.pair }])} />
+
+<Animated.View style={animate([settleFrom(t.scale.mark), t.motion.check, { delay: t.delay.pair }])} />
+```
+{% endcode %}
+
+{% code title="Kartın dönmesi" %}
+```tsx
+import { useState } from 'react';
+import { Pressable, Text } from 'react-native';
+import Animated from 'react-native-reanimated';
+import { transition, useTokens } from '@tofygo/react-native';
+
+export default function Flip() {
+  const t = useTokens();
+  const [flipped, setFlipped] = useState(false);
+  const side = (angle: number, color: string) => ({
+    position: 'absolute' as const,
+    inset: 0,
+    alignItems: 'center' as const,
+    justifyContent: 'center' as const,
+    borderRadius: t.radius.card,
+    backgroundColor: color,
+    backfaceVisibility: 'hidden' as const,
+    // `perspective` her zaman ilk sırada durur.
+    transform: [{ perspective: 960 }, { rotateY: `${angle}deg` }],
+  });
+
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel="Umbrella card"
+      onPress={() => setFlipped(!flipped)}
+      // token-dışı: örnek kartın ölçüsü
+      style={{ width: 192, height: 128 }}
+    >
+      <Animated.View style={[side(flipped ? 180 : 0, t.surface.selected), transition(t.motion.flip, 'transform')]}>
+        <Text style={[t.type.card.narrow, { color: t.text.default }]}>umbrella</Text>
+      </Animated.View>
+      <Animated.View style={[side(flipped ? 360 : 180, t.fill.correct.subtle), transition(t.motion.flip, 'transform')]}>
+        <Text style={[t.type.card.narrow, { color: t.text.onCorrectSubtle }]}>şemsiye</Text>
+      </Animated.View>
+    </Pressable>
+  );
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -196,6 +329,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | <kbd>Enter ya da Boşluk</kbd> | Taşı açar. Odak taşın üstünde kalır. |
 
 - Kapalı taşın kelimesi hiçbir yerde söylenmez.
+- Kelime İngilizce, taşın yeri arayüzün dilinde okunur. Native’de ad tek dil taşır.
 - Açılan taşın kelimesi ve bulunan çift ayrıca duyurulur.
 - Bulunan çift renkten başka işaretle de belli olur.
 
@@ -209,14 +343,12 @@ Olduğu gibi çalışır. Her derlemede denenir.
 
 {% code title="MemoryTileExample.tsx" %}
 ```tsx
-import { useState } from 'react';
-import { dealMemoryCards, Grid, Heading, MemoryTile, Stack, Text, useMemoryGame, type WordName } from '@tofygo/react';
+import { Grid, Heading, MemoryTile, Stack, Text, useMemoryGame, type WordName } from '@tofygo/react';
 
-const words: readonly WordName[] = ['key', 'bread', 'camera', 'boots'];
+/** Kartların sırası oyunun verisiyle gelir. Çizerken karıştırılsa sunucu ile tarayıcı ayrı taşlar dizerdi. */
+const cards = ['boots-a', 'key-b', 'bread-a', 'camera-b', 'key-a', 'boots-b', 'camera-a', 'bread-b'].map((id) => ({ id, pairId: id.slice(0, -2) }));
 
 export default function Example() {
-  // Kartlar bir kez karıştırılır; her çizimde yeniden dağıtılmaz.
-  const [cards] = useState(() => dealMemoryCards(words));
   const game = useMemoryGame({ cards });
 
   return (
@@ -247,14 +379,12 @@ export default function Example() {
 
 {% code title="MemoryTileExample.tsx" %}
 ```tsx
-import { useState } from 'react';
-import { dealMemoryCards, Grid, Heading, MemoryTile, Stack, Text, useMemoryGame, type WordName } from '@tofygo/react-native';
+import { Grid, Heading, MemoryTile, Stack, Text, useMemoryGame, type WordName } from '@tofygo/react-native';
 
-const words: readonly WordName[] = ['key', 'bread', 'camera', 'boots'];
+/** Kartların sırası oyunun verisiyle gelir. Çizerken karıştırılsa sunucu ile tarayıcı ayrı taşlar dizerdi. */
+const cards = ['boots-a', 'key-b', 'bread-a', 'camera-b', 'key-a', 'boots-b', 'camera-a', 'bread-b'].map((id) => ({ id, pairId: id.slice(0, -2) }));
 
 export default function Example() {
-  // Kartlar bir kez karıştırılır; her çizimde yeniden dağıtılmaz.
-  const [cards] = useState(() => dealMemoryCards(words));
   const game = useMemoryGame({ cards });
 
   return (
@@ -323,14 +453,14 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `memory-tile.back.fill` | açık `#b596e9`, koyu `#4a3175` | `tone.dusk.surface` |
 | `memory-tile.back.paw` | açık `#a98ae0`, koyu `#5b4386` | `tone.dusk.paw` |
 | `memory-tile.back.pressed` | açık `#a98ae0`, koyu `#5b4386` | `tone.dusk.paw` |
-| `memory-tile.height.lg` | 192 px |  |
 | `memory-tile.height.md` | 128 px |  |
-| `memory-tile.max-width.lg` | 240 px |  |
+| `memory-tile.height.lg` | 192 px |  |
 | `memory-tile.max-width.md` | 160 px |  |
+| `memory-tile.max-width.lg` | 240 px |  |
+| `memory-tile.padding.md` | 12 px | `inner.md` |
 | `memory-tile.padding.lg` | 16 px | `space.sm` |
-| `memory-tile.padding.md` | 12 px |  |
-| `memory-tile.radius.lg` | 24 px | `radius.card` |
 | `memory-tile.radius.md` | 16 px | `radius.inner` |
+| `memory-tile.radius.lg` | 24 px | `radius.card` |
 | `word-face.border.correct` | açık `#2f6b3b`, koyu `#57b269` | `border.correct` |
 | `word-face.border.default` | açık `#8066b4`, koyu `#9c86cc` | `border.control` |
 | `word-face.fill.correct` | açık `#c8f0d0`, koyu `#194829` | `fill.correct.subtle` |

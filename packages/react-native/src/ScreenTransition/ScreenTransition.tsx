@@ -4,7 +4,7 @@ import Animated from 'react-native-reanimated';
 import { useScreens, type ScreenTransitionProps as CoreScreenTransitionProps } from '@tofygo/core';
 import { TofyStage } from '../TofyStage/TofyStage.tsx';
 import { useEffects, useReducedMotion, useTofy, useTokens } from '../TofyProvider/context.ts';
-import { moveFocus } from '../internal/announce.ts';
+import { useFocusWhenSeen } from '../internal/announce.ts';
 import { ContainerScope, useContainer, useRowItem } from '../internal/container.tsx';
 import { useInterrupt } from '../internal/interrupt.tsx';
 import { animate, fade, fadeOut, transition, type Keyframes } from '../internal/motion.ts';
@@ -48,11 +48,12 @@ export function ScreenTransition({ screenKey, children, direction, kind, onEnd, 
   }, [isPage, run, length]);
   const arrive = useEffectEvent(() => {
     if (!isWalk) effects.sound('screen-change');
-    moveFocus(screen.current);
   });
   useEffect(() => {
     if (run > 0) arrive();
   }, [run]);
+  // Yeni ekran geçiş bitince görünür: Tofy yürürken altında saydam bekler.
+  useFocusWhenSeen(screen, run > 0 && !playing, t.motion.fade.duration);
 
   const page = pages[way.direction];
   return (

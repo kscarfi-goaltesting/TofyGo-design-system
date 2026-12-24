@@ -4,6 +4,7 @@ icon: align-left
 tone: paper
 keywords:
   - "Badge"
+  - "rozet etiket durum"
   - "Yazı ve düzen"
   - "Çocuk"
   - "Yetişkin"
@@ -61,7 +62,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -177,6 +178,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
+## Boylar
+
+| Boy | Yükseklik | Köşe | Yan boşluk | Yazı | Varsayılan |
+| --- | --- | --- | --- | --- | --- |
+| **sm** | 28 px | 16 px | 12 px | 15 px kalın |  |
+| **md** | 32 px | 16 px | 12 px | 16 px kalın | Her ekranda |
+
 ## Davranış
 
 | Durum | Ne olur |
@@ -186,6 +194,8 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Vurgu** | `strong` dolu zemindir. `inverse` hep doludur ve resmin üstü içindir. |
 | **Koyu mod** | Durum zemini koyu kalır. Yeşil ve sarı, kenarda ve ikonda görünür. |
 | **Aynı sarı** | `accent` ile `not-yet` aynı sarıdır. Soru ekranında sarı "henüz değil" demektir, orada `accent` kullanılmaz. |
+| **Boş hâl** | Yoktur: söyleyecek bir durum yoksa etiket konmaz. |
+| **Hata hâli** | Etiket hatayı kendisi anlatmaz. `not-yet` tonu ikon ve kelimeyle gelir, renk tek başına kalmaz. |
 
 ## Hareket
 
@@ -334,15 +344,15 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `badge.gap` | 4 px |  |
-| `badge.height.md` | 32 px |  |
+| `badge.gap` | 4 px | `inner.xs` |
 | `badge.height.sm` | 28 px |  |
-| `badge.padding-block.md` | 4 px |  |
+| `badge.height.md` | 32 px |  |
+| `badge.padding.sm` | 12 px | `inner.md` |
+| `badge.padding.md` | 12 px | `inner.md` |
 | `badge.padding-block.sm` | 2 px |  |
-| `badge.padding-icon.md` | 4 px |  |
-| `badge.padding-icon.sm` | 4 px |  |
-| `badge.padding.md` | 12 px |  |
-| `badge.padding.sm` | 12 px |  |
+| `badge.padding-block.md` | 4 px | `inner.xs` |
+| `badge.padding-icon.sm` | 4 px | `inner.xs` |
+| `badge.padding-icon.md` | 4 px | `inner.xs` |
 | `badge.radius` | 16 px |  |
 | `badge.strong.accent.fill` | `#ffd966` | `fill.accent.default` |
 | `badge.strong.accent.text` | `#3a2462` | `text.on-accent` |
@@ -386,8 +396,8 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `badge.subtle.secondary.border` | açık `#d7cbf7`, koyu `#6b529b` | `fill.secondary.pressed` |
 | `badge.subtle.secondary.fill` | açık `#e3ddfc`, koyu `#5b4386` | `fill.secondary.default` |
 | `badge.subtle.secondary.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-secondary` |
-| `badge.type.md` | Atkinson Hyperlegible Next 700, 16/1.2 | `type.control.sm` |
 | `badge.type.sm` | Atkinson Hyperlegible Next 700, 15/1.4 | `type.helper-strong` |
+| `badge.type.md` | Atkinson Hyperlegible Next 700, 16/1.2 | `type.control.sm` |
 
 </details>
 

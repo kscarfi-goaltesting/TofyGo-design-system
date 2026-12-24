@@ -1,5 +1,5 @@
 import { fireEvent, userEvent, waitFor } from '@testing-library/react-native';
-import { controlSizes } from '@tofygo/core';
+import { controlSizes, resetWarnings } from '@tofygo/core';
 import { ScrollView, StyleSheet } from 'react-native';
 import { render } from '../../test/render.tsx';
 import { Select } from './Select.tsx';
@@ -74,5 +74,17 @@ describe('Select', () => {
   it('boylar alan ölçeğiyle aynıdır', async () => {
     const { getAllByRole } = await render(<>{controlSizes.map((size) => <Select key={size} size={size} label={size} options={options} />)}</>);
     expect(getAllByRole('combobox').map((field) => StyleSheet.flatten(field.props.style).minHeight)).toEqual([32, 40, 48, 56, 64]);
+  });
+
+  it('elliden çok seçenekte geliştiriciye Combobox önerir', async () => {
+    resetWarnings();
+    const warn = jest.spyOn(console, 'warn').mockImplementation(() => {});
+    const many = (count: number) => Array.from({ length: count }, (_, index) => ({ value: String(index), label: `Class ${index}` }));
+    const { update } = await render(<Select label="Class" options={many(50)} />);
+    expect(warn).not.toHaveBeenCalled();
+    await update(<Select label="Class" options={many(51)} />);
+    expect(warn).toHaveBeenCalledTimes(1);
+    expect(warn.mock.lastCall![0]).toContain('Combobox');
+    warn.mockRestore();
   });
 });

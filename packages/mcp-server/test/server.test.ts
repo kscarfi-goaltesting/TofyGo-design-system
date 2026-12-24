@@ -39,7 +39,10 @@ test('bir saniyeden önce açılır, araçlarını ve nasıl kullanılacağını
 
 test('search ne istendiğini İngilizce ve Türkçe bulur', async () => {
   assert.match((await says('search', { query: 'play a word' })).split('\n')[0]!, /AudioButton/);
-  assert.match(await says('search', { query: 'şık' }), /AnswerOption|AnswerGroup/);
+  // Türkçe adıyla sorulan bileşen ilk sıradadır; token'lar ve ikonlar onu listeden itmez.
+  for (const [query, name] of [['şık', 'AnswerOption'], ['takvim', 'Calendar'], ['sekme', 'Tabs'], ['düğme', 'Button'], ['tarih seçici', 'DatePicker'], ['Icon', 'Icon']] as const)
+    assert.match((await says('search', { query })).split('\n')[0]!, new RegExp(`Component ${name}:`), query);
+  assert.match((await says('search', { query: 'card corner radius' })).split('\n').slice(0, 3).join(), /radius\.card/);
   assert.match(await says('search', { query: 'bottom sheet' }), /Component Sheet/);
   await refuses('search', { query: 'qqzzxx' }, 'Nothing found');
 });

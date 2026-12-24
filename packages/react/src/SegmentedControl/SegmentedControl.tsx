@@ -6,8 +6,8 @@ import { useAdultOnly } from '../internal/adult-only.ts';
 import { cx } from '../internal/cx.ts';
 import { useDisabled } from '../internal/disabled.ts';
 import { FieldShell, useField } from '../internal/field.tsx';
+import { useFormField } from '../internal/form-field.ts';
 import { segmentForms, useFit, wideSegmentForms } from '../internal/fit.ts';
-import { useMergedRef } from '../internal/refs.ts';
 import { Slide } from '../internal/slide.tsx';
 import type { WebFieldProps, WebProps } from '../internal/web-props.ts';
 
@@ -49,13 +49,13 @@ export function SegmentedControl({ label, hideLabel, options, value: given, defa
   const group = useId();
   const { ids } = useField({ label, id });
   // Seçim hiç boş kalmaz: değer verilmezse açık olan ilk seçenek seçilidir.
-  const [value, setValue] = useControllableState({ value: given, defaultValue: defaultValue ?? options.find((option) => !option.disabled)?.value ?? '', onChange });
+  const [value, setValue, reset] = useControllableState({ value: given, defaultValue: defaultValue ?? options.find((option) => !option.disabled)?.value ?? '', onChange });
   const track = useRef<HTMLDivElement>(null);
   useFit(track, fullWidth ? wideSegmentForms : segmentForms);
   return (
     <FieldShell ids={ids} group label={label} hideLabel={hideLabel} className={cx('tg-segmented-control', className)}>
       <div
-        ref={useMergedRef(track, ref)}
+        ref={useFormField(reset, [track, ref])}
         id={ids.control}
         role="radiogroup"
         aria-labelledby={ids.label}

@@ -26,6 +26,25 @@ const oneCalendar = {
   load: (id: string) => id === '\0other-calendars' ? ['Buddhist', 'Ethiopic', 'EthiopicAmeteAlem', 'Coptic', 'Hebrew', 'Indian', 'IslamicCivil', 'IslamicTabular', 'IslamicUmalqura', 'Japanese', 'Persian', 'Taiwan'].map((name) => `export { GregorianCalendar as ${name}Calendar } from '@internationalized/date';`).join('\n') : null,
 };
 
+/** Etiket listesi yalnızca `TagInput` içindedir ve orada seçim yoktur. "3 öğe seçildi" duyurusu pakete girmez. */
+const noSelectionSpeech = {
+  name: 'tofygo-secim-duyurusu',
+  resolveId: (id: string) => /\/useGridSelectionAnnouncement\.m?js$/.test(id) ? '\0selection-speech' : null,
+  load: (id: string) => id === '\0selection-speech' ? 'export const useGridSelectionAnnouncement = () => {};' : null,
+};
+
+/** React Aria gölge DOM desteğini bir anahtarla açar, biz hiç açmayız. Anahtarın yerine `false` yazılır, kullanılmayan kolları pakete girmez. */
+const noShadowDom = {
+  name: 'tofygo-golge-dom',
+  transform: (code: string, id: string) => id.includes('/node_modules/') && code.includes('$shadowDOM)()') ? code.replace(/\(0, \$[\w$]+\$shadowDOM\)\(\)/g, 'false') : null,
+};
+
+/** Dil süzgeci, attığı dillerin anahtarını boş bırakır: `"ar-AE": void 0`. Boş anahtarlar da pakete girmez. */
+const noEmptyLocales = {
+  name: 'tofygo-bos-diller',
+  renderChunk: (code: string) => (code.includes('": void 0') ? code.replace(/\s*"[a-z]{2}-[A-Z]{2}": void 0,?/g, '') : null),
+};
+
 /** Derlenen kütüphanelerin lisans metinleri tek dosyada toplanır. */
 const licences = {
   name: 'tofygo-lisanslar',
@@ -63,7 +82,7 @@ export default defineConfig({
   deps: { onlyBundle: bundled },
   // Geliştirme uyarılarını uygulamanın derleyicisi ayıklar.
   define: { 'process.env.NODE_ENV': 'process.env.NODE_ENV' },
-  plugins: [devOnly, nativeStore, oneCalendar, optimizeLocales.rolldown({ locales: ['tr-TR', 'en-US'] }), licences],
+  plugins: [devOnly, nativeStore, oneCalendar, noSelectionSpeech, noShadowDom, optimizeLocales.rolldown({ locales: ['tr-TR', 'en-US'] }), noEmptyLocales, licences],
   banner: { js: "'use client';" },
   outputOptions: { entryFileNames: ({ name }) => `${place(name.replace('\0', ''))}.js`, chunkFileNames: ({ name }) => `${place(name.replace('\0', ''))}.js` },
 });

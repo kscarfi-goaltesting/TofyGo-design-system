@@ -13,6 +13,7 @@ import { announce } from '../internal/announce.ts';
 import { useUpTo } from '../internal/container.tsx';
 import { imageSource } from '../internal/image-source.ts';
 import { InkContext } from '../internal/ink.ts';
+import { useLitTokens } from '../internal/lit.tsx';
 import { animate, fade, settleFrom, type Keyframes } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { PawPrint } from '../internal/paw.tsx';
@@ -32,7 +33,7 @@ interface ItemProps {
 }
 
 function Item({ text, name, status, onPress }: ItemProps) {
-  const t = useTokens();
+  const t = useLitTokens(status === 'hint' || status === 'found');
   const token = t.hiddenObject.item;
   const line = t.lineWidth.control;
   const key = status === 'hidden' ? 'target' : status;
@@ -116,7 +117,7 @@ export function HiddenObject({ label, scene, source, alt, objects, onFound, onDo
   return (
     <View ref={ref} testID={testID} role="group" aria-label={label} style={[upTo, { gap: token.gap }, style]}>
       {/* Sahneye parmakla dokunulur. Klavye ve ekran okuyucu aynı işi alttaki listeden yapar. */}
-      <Pressable accessible={false} focusable={false} testID="scene" onPressIn={down} onPress={touch} onLayout={({ nativeEvent: { layout } }) => setSize(layout)} style={[styles.scene, { aspectRatio: sceneAspectRatio, borderRadius: token.radius }]}>
+      <Pressable android_disableSound accessible={false} focusable={false} testID="scene" onPressIn={down} onPress={touch} onLayout={({ nativeEvent: { layout } }) => setSize(layout)} style={[styles.scene, { aspectRatio: sceneAspectRatio, borderRadius: token.radius }]}>
         {/* Çocukları dokunuş almaz: yer hep sahneye göre ölçülür. */}
         <View style={styles.layer}>
           {picture && <Image source={picture} accessible role="img" aria-label={alt} style={styles.picture} resizeMode="cover" fadeDuration={0} />}

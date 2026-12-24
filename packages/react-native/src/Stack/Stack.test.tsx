@@ -32,7 +32,8 @@ describe('Stack', () => {
         </Stack>
       </Stack>,
     );
-    expect(['in-column', 'in-row', 'in-card'].map((id) => style(getByTestId(id)).flexBasis)).toEqual(['auto', 0, 'auto']);
+    // Yan yana dizide pay `width` ile verilir: telefon ilk düzenden sonra değişen `flexBasis` değerini okumaz.
+    expect(['in-column', 'in-row', 'in-card'].map((id) => [style(getByTestId(id)).flexBasis, style(getByTestId(id)).width])).toEqual([['auto', undefined], [undefined, '0%'], ['auto', undefined]]);
   });
 
   it('boşluklar ölçekten gelir', async () => {

@@ -4,6 +4,7 @@ icon: passport
 tone: night
 keywords:
   - "TaskStars"
+  - "yıldız görev sonucu"
   - "Yolculuk"
   - "Çocuk"
   - "Yetişkin"
@@ -59,7 +60,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -150,6 +151,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
+## Boylar
+
+| Boy | Ölçü | Ara | Varsayılan |
+| --- | --- | --- | --- |
+| **sm** | 24 px | 4 px |  |
+| **md** | 32 px | 4 px | Her ekranda |
+| **lg** | 56 px | 8 px |  |
+
 ## Davranış
 
 | Durum | Ne olur |
@@ -157,6 +166,9 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Boylar** | 24 px listede, 32 px kartta, 56 px sonuç ekranında durur. |
 | **Büyük boy** | Ortadaki iki yıldız yukarı kalkar: dördü patinin parmakları gibi dizilir. |
 | **Dar kap** | Dört yıldız birlikte küçülür, alt satıra inmez. |
+| **Uzun metin** | Yoktur: yazısı görünmez, ekran okuyucu “3 stars” der. |
+| **Boş hâl** | Alınmamış yıldız açık liladır. Biten görev en az bir yıldız alır. |
+| **Hata hâli** | Yoktur: yıldız geri alınmaz ve eksik diye anlatılmaz. |
 
 ## Hareket
 
@@ -164,6 +176,79 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | --- | --- | --- |
 | **Görev bitince** | Yıldızlar soldan sağa, 110 ms arayla yerine oturur. | `motion.place` `delay.toe` |
 | **Ekrana dokununca** | Bütün yıldızlar hemen yerindedir. |  |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="Sırayla gelme" %}
+```css
+.toes {
+  display: flex;
+  gap: var(--tg-space-xs);
+}
+
+.toe {
+  inline-size: var(--tg-size-icon-md);
+  aspect-ratio: 3 / 4;
+  border-radius: 50%;
+  background-color: var(--tg-fill-progress-full);
+  animation: toe-land var(--tg-motion-place) both;
+
+  /* Her parmak bir öncekinden biraz sonra basar. */
+  animation-delay: calc(var(--toe) * var(--tg-delay-toe));
+}
+
+@keyframes toe-land {
+  from {
+    opacity: 0;
+    transform: translateY(calc(var(--tg-offset-enter) * -1)) scale(var(--tg-scale-lifted));
+  }
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Sırayla gelme" %}
+```tsx
+import { View } from 'react-native';
+import Animated from 'react-native-reanimated';
+import { animate, fade, useTokens, type Keyframes } from '@tofygo/react-native';
+
+export default function Toes() {
+  const t = useTokens();
+  const land: Keyframes = {
+    from: { transform: [{ translateY: -t.offset.enter }, { scale: t.scale.lifted }] },
+    to: { transform: [{ translateY: 0 }, { scale: 1 }] },
+  };
+
+  return (
+    <View style={{ flexDirection: 'row', gap: t.space.xs }}>
+      {[0, 1, 2, 3].map((toe) => {
+        // Her parmak bir öncekinden biraz sonra basar.
+        const delay = toe * t.delay.toe;
+        return (
+          <Animated.View
+            key={toe}
+            style={[
+              { width: t.size.icon.md, aspectRatio: 3 / 4, borderRadius: t.radius.full, backgroundColor: t.fill.progress.full },
+              animate([land, t.motion.place, { delay }], [fade, t.motion.fade, { delay }]),
+            ]}
+          />
+        );
+      })}
+    </View>
+  );
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -271,19 +356,19 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | --- | --- | --- |
 | `task-stars.empty` | açık `#d7cbf7`, koyu `#5b4386` | `fill.star.empty` |
 | `task-stars.full` | açık `#3a2462`, koyu `#ffd966` | `fill.star.full` |
-| `task-stars.gap.lg` | 8 px |  |
-| `task-stars.gap.md` | 4 px |  |
-| `task-stars.gap.sm` | 4 px |  |
-| `task-stars.rise.lg` | 16 px |  |
-| `task-stars.rise.md` | 0 px |  |
+| `task-stars.gap.sm` | 4 px | `inner.xs` |
+| `task-stars.gap.md` | 4 px | `inner.xs` |
+| `task-stars.gap.lg` | 8 px | `inner.sm` |
 | `task-stars.rise.sm` | 0 px |  |
-| `task-stars.size.lg` | 56 px |  |
-| `task-stars.size.md` | 32 px | `size.icon.md` |
+| `task-stars.rise.md` | 0 px |  |
+| `task-stars.rise.lg` | 16 px |  |
 | `task-stars.size.sm` | 24 px | `size.icon.sm` |
+| `task-stars.size.md` | 32 px | `size.icon.md` |
+| `task-stars.size.lg` | 56 px |  |
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `delay.toe` `motion.fade` `motion.place`
+Doğrudan okuduğu anlamsal değerler: `delay.toe` `line-width.control` `motion.fade` `motion.place`
 
 ## Yakın bileşenler
 

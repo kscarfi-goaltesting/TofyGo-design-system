@@ -32,6 +32,7 @@ export function AnswerOption({ value, label, status = 'idle', onChoose, word, so
       data-size={size}
       data-layout={layout}
       data-status={status}
+      data-lit={found || missed || undefined}
       data-inert={!open || undefined}
       data-testid={testID}
       // Uygulamanın açtığı cevabı çocuk seçmedi: seçili sayılmaz, "This one" sözü yeter.
@@ -43,7 +44,7 @@ export function AnswerOption({ value, label, status = 'idle', onChoose, word, so
     >
       <span className="tg-state" data-visible={(status !== 'idle' && status !== 'disabled') || undefined} />
       {source !== undefined && <img className="tg-answer-option__art" src={String(source)} alt="" />}
-      {source === undefined && word && <SvgArt className="tg-answer-option__art" name={word} load={() => loadWord(word)} />}
+      {source === undefined && word && <SvgArt className={cx('tg-answer-option__art', !found && !missed && 'tg-spot')} name={word} load={() => loadWord(word)} />}
       <span className="tg-answer-option__label">
         {label}
       </span>

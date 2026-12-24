@@ -27,7 +27,7 @@ export default {
     { topic: 'Başlangıç', text: 'Kendiliğinden başlamaz. Ses ilk dokunuşta istenir, önceden indirilmez.' },
     { topic: 'Boş hâl', text: 'Ses henüz inmemişken çubuk ve ileri butonu kapalıdır. Ses gelince açılır.' },
     { topic: 'Başka bir ses başlayınca', text: 'Hikâye durur, yeri kaybolmaz.' },
-    { topic: 'Hata hâli', text: 'Ses gelmezse ne olduğu yazar. Oynat butonu yeniden dener, metin yine okunur.' },
+    { topic: 'Hata hâli', text: 'Ses gelmezse ne olduğu yazar. Oynat butonu kaldığı yerden yeniden dener, metin yine okunur.' },
     { topic: 'Dar kap', text: 'Alt butonlar alt satıra iner. Geniş yerde `md` en çok 480, `lg` en çok 640 px olur.' },
     { topic: 'Native', text: 'Sesi çalan parçayı uygulama `TofyProvider` ile verir. Sürükleme için uygulamanın kökünde Gesture Handler bulunur.' },
     { topic: 'Uzun metin', text: 'Başlık alt satıra iner. Hikâyenin yazısı butonla açılır ve oynatıcının altında uzar.' },

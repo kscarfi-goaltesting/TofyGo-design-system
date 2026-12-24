@@ -108,7 +108,9 @@ export const Overview: Story = {
         <Listening key={size} size={size} title={`Size ${size}`} source={`${size}.mp3`} transcript={transcript} />
       ))}
       <Listening title="With the words" source="words.mp3" transcript={transcript} open />
-      <AudioPlayer title="Not touched yet" source="new.mp3" transcript={transcript} />
+      <TofyProvider createAudio={silentAudio(length)}>
+        <AudioPlayer title="Not touched yet" source="new.mp3" transcript={transcript} />
+      </TofyProvider>
       <Listening title="Playing" source="playing.mp3" transcript={transcript} playing />
     </Grid>
   ),

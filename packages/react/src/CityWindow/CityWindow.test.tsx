@@ -16,7 +16,7 @@ describe('CityWindow', () => {
     await expect.element(getByRole('button', { name: 'Open Rio de Janeiro' })).toBeVisible();
     await expect.poll(() => container.querySelectorAll('image').length).toBe(4);
     // Rio öğleden sonradır: üçüncü parmak.
-    expect([...container.querySelectorAll('.tg-city-window__toe')].map((toe) => toe.hasAttribute('data-own'))).toEqual([false, false, true, false]);
+    expect([...container.querySelectorAll('.tg-paw-window__toe')].map((toe) => toe.hasAttribute('data-own'))).toEqual([false, false, true, false]);
     await expectNoAxeProblems(container);
   });
 

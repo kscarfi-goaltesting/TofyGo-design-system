@@ -12,6 +12,9 @@ export interface ThemeSwitchProps extends CommonProps {
   value: ThemeChoice;
   /** Tema seçilince adıyla çalışır. */
   onChange: (value: ThemeChoice) => void;
-  /** Boy. Aynı ad bütün bileşenlerde aynı basamaktır. */
+  /**
+   * Boy. Aynı ad bütün bileşenlerde aynı basamaktır.
+   * @default 'md'
+   */
   size?: SwitcherSize | undefined;
 }

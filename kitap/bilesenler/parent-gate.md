@@ -4,6 +4,7 @@ icon: hourglass-half
 tone: paper
 keywords:
   - "ParentGate"
+  - "ebeveyn kapısı yetişkin onayı"
   - "Durum"
   - "Çocuk"
   - "Yetişkin"
@@ -59,7 +60,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -157,11 +158,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 | Durum | Ne olur |
 | --- | --- |
+| **Açılınca** | Web’de odak yanıt alanındadır, yetişkin hemen yazar. Ekran klavyesi açılmaz, tuşlar ekrandadır. |
 | **Doğru cevap** | Pencere kapanır, `onPass` çalışır. Odak kapıyı açan butona döner. |
-| **Tutmayan cevap** | Ceza, bekletme ve deneme sınırı yoktur. Sade bir cümle ve yeni bir soru gelir. |
+| **Hata hâli** | Tutmayan cevapta ceza, bekletme ve deneme sınırı yoktur. Sade bir cümle ve yeni bir soru gelir. |
 | **Dar pencere** | Ekranın altına yaslanır, tuşlar başparmağın yetiştiği yerde durur. |
 | **Güvenlik** | Bu bir şifre değildir, küçük çocuğu durduran bir eşiktir. Satın alma ayrıca mağazanın kendi onayını ister. |
 | **Test** | `createQuestion` sabit bir soru verir. Ürün ekranında verilmez. |
+| **Uzun metin** | Açıklama alt satıra iner. Pencere sığmazsa içi kayar, başlık yerinde kalır. |
+| **Boş hâl** | Sayı yazılmadan onay tuşu kapalıdır. `description` verilmezse hazır cümle yazar. |
 
 ## Hareket
 
@@ -169,6 +173,60 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | --- | --- | --- |
 | **Açılınca** | Pencere yukarı süzülür, dar ekranda alttan gelir. | `motion.open` `motion.fade` |
 | **Tuşa basınca** | Tuş koyulaşır, bırakınca izi yavaşça silinir. | `motion.press-in` `motion.trace` |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="parent-gate.css" %}
+```css
+/* Açılınca */
+.parent-gate__panel {
+  animation:
+    tg-rise var(--tg-motion-open) backwards,
+    tg-fade var(--tg-motion-fade) backwards;
+}
+
+/* Tuşa basınca */
+.parent-gate__tone {
+  opacity: 0;
+  transition: opacity var(--tg-motion-trace);
+}
+
+.parent-gate:active .parent-gate__tone {
+  opacity: 1;
+  transition: opacity var(--tg-motion-press-in);
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { animate, fade, rise, transition, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Açılınca
+<Animated.View style={animate([rise(t.offset.enter), t.motion.open], [fade, t.motion.fade])} />
+
+// Tuşa basınca
+<Animated.View
+  style={[
+    { opacity: pressed ? 1 : 0 },
+    transition(pressed ? t.motion.pressIn : t.motion.trace, 'opacity'),
+  ]}
+/>
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -198,6 +256,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | <kbd>Enter</kbd> | Alandayken cevabı onaylar. |
 | <kbd>Esc</kbd> | Kapatır ve geri döner. |
 
+- Native’de ekran okuyucu önce başlığa gelir, soru sonra okunur.
 - Yeni soru gelince ekran okuyucu cümleyi ve soruyu birlikte söyler.
 
 ## Kod

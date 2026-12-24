@@ -189,7 +189,7 @@ function Order({ label, frames, answer, onOrder, checked }: ProcessFramesProps) 
               <span className="tg-hidden">
                 {messages.place(index + 1, order.length)}. {status && `${messages[status]}. `}
               </span>
-              <div className="tg-process-frames__card" data-status={status ?? undefined} style={{ '--_turn': index } as CSSProperties}>
+              <div className="tg-process-frames__card" data-status={status ?? undefined} data-lit={status ? true : undefined} style={{ '--_turn': index } as CSSProperties}>
                 <span className="tg-state" data-visible={status || isHeld ? true : undefined} />
                 <span className="tg-process-frames__grip" onPointerDown={status === 'correct' ? undefined : grab(id)}>
                   <Body frame={frame} />

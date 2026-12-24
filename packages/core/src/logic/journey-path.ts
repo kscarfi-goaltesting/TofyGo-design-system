@@ -25,16 +25,13 @@ export interface Road {
 /** İki durak arasındaki iz sayısı. */
 export const printsPerRoad = 6;
 
-const tall = { width: 320, stop: 96, print: 24, step: 200, foot: 8, clear: 14 };
-const wide = { column: 280, stop: 160, print: 32, row: 320, drop: 120, foot: 11, clear: 22, turn: 88 };
 /** Geniş yolun sütunu. Bileşenin token'ı bu birimin ekrandaki en büyük hâlini söyler. */
-export const roadColumn = wide.column;
+export const roadColumn = 280;
 
 type Point = readonly [number, number];
 
-const toward = (from: Point, to: Point, part: number): Point => [from[0] + (to[0] - from[0]) * part, from[1] + (to[1] - from[1]) * part];
-/** Köşeden dönen yolun iki kolu. */
-const bend = (from: Point, corner: Point, to: Point) => [from, toward(from, corner, 2 / 3), toward(to, corner, 2 / 3), to] as const;
+/** Durağın adı durağının en çok bu katı kadar genişler; Tofy bu payın dışında durur. */
+export const stopNameRoom = 1.75;
 
 /** Eğri üstünde eşit aralıkla basılan izler. Sol ve sağ ayak yolun iki yanındadır, her iz gidilen yöne bakar. */
 function printsAlong([from, first, second, to]: readonly [Point, Point, Point, Point], foot: number, count = printsPerRoad): Spot[] {
@@ -58,24 +55,31 @@ function printsAlong([from, first, second, to]: readonly [Point, Point, Point, P
   });
 }
 
-/** Telefonda duraklar iki yana sırayla dizilir, yol aralarından aşağı kıvrılır. */
+/**
+ * Telefonda duraklar iki yana sırayla dizilir, yol dışarıdan dolanıp aşağı iner. Kıvrımın içinde Tofy'nin yeri kalır:
+ * adın en geniş hâlinin yanında, yolun iç tarafında. Yazı ne kadar büyürse büyüsün adla Tofy yan yanadır.
+ */
 function tallRoad(count: number): Road {
-  const { width, stop, print, step, foot } = tall;
-  const reach = stop / 2 + tall.clear;
+  const width = 320;
+  const stop = 96;
+  const step = 224;
+  // Yol damgaya bu uzaklıkta başlar ve biter.
+  const reach = stop / 2 + 14;
   const stops = Array.from({ length: count }, (_, index): Spot => ({ x: index % 2 ? width - 84 : 84, y: stop / 2 + index * step, turn: 0 }));
   return {
     width,
     height: Math.max(0, count - 1) * step + stop,
     stop,
-    print,
+    print: 24,
     stops,
     prints: stops.slice(1).map((next, index) => {
       const from = stops[index]!;
       const way = Math.sign(next.x - from.x);
-      return printsAlong(bend([from.x + way * reach, from.y], [next.x, from.y], [next.x, next.y - reach]), foot);
+      const corner: Point = [next.x + way * 44, from.y];
+      return printsAlong([[from.x + way * reach, from.y], corner, corner, [next.x + way * 28, next.y - reach + 1]], 8 * way);
     }),
-    // Yol dışarıdan döner; haritanın ortası boş kalır.
-    beside: stops.map(({ x, y }, index) => ({ x: x + (index % 2 ? -76 : 76), y: y + 60 })),
+    // Son duraktan yol çıkmaz: Tofy yukarıda, damganın hizasında durur ve haritanın altına taşmaz.
+    beside: stops.map(({ x, y }, index) => ({ x: x + (index % 2 ? -122 : 122), y: y + (index === count - 1 ? 41 : 80) })),
   };
 }
 
@@ -84,36 +88,41 @@ const columnsOf = (count: number) => (count <= 4 ? Math.max(2, count) : count <=
 
 /** Geniş kapta duraklar bir yukarı bir aşağı dizilir. Sıra bitince yol dışarıdan döner, alt sırada geri gelir. */
 function wideRoad(count: number): Road {
-  const { column, stop, print, row, drop, foot, turn } = wide;
-  const reach = stop / 2 + wide.clear;
+  const stop = 160;
+  const reach = stop / 2 + 22;
+  // Üstteki duraktan yol omuz hizasının altından çıkar, alttakine üstünden varır: Tofy'nin ayağı ve başı ize değmez.
+  const shoulder = 18;
+  const foot = 11;
   const columns = columnsOf(count);
-  const side = count > columns ? turn : 0;
-  const width = columns * column + side * 2;
+  const side = count > columns ? 88 : 0;
+  const width = columns * roadColumn + side * 2;
+  // Üstte 40 birim boştur: ilk sıradaki Tofy damgadan yüksek durur.
   const places = Array.from({ length: count }, (_, index) => {
     const line = Math.floor(index / columns);
     const way = line % 2 ? -1 : 1;
     const at = way === 1 ? index % columns : columns - 1 - (index % columns);
     const low = at % 2 === 1;
-    return { x: count === 1 ? width / 2 : side + (at + 0.5) * column, y: stop / 2 + line * row + (low ? drop : 0), way, low, line };
+    return { x: count === 1 ? width / 2 : side + (at + 0.5) * roadColumn, y: 40 + stop / 2 + line * 320 + (low ? 120 : 0), way, low, line };
   });
   return {
     width,
     height: Math.max(...places.map(({ y }) => y), 0) + stop / 2,
     stop,
-    print,
+    print: 32,
     stops: places.map(({ x, y }) => ({ x, y, turn: 0 })),
     prints: places.slice(1).map((next, index) => {
       const from = places[index]!;
-      const start: Point = [from.x + from.way * reach, from.y];
+      const start: Point = [from.x + from.way * reach, from.y + (from.low ? 0 : shoulder)];
+      const landing = next.y - (next.low ? shoulder : 0);
       if (from.line !== next.line) {
         const out = start[0] + from.way * 128;
-        return printsAlong([start, [out, from.y], [out, next.y], [start[0], next.y]], foot, printsPerRoad * 2);
+        return printsAlong([start, [out, start[1]], [out, landing], [start[0], landing]], foot * from.way, printsPerRoad * 2);
       }
-      const end: Point = [next.x - from.way * reach, next.y];
-      return printsAlong([start, [end[0], start[1]], [start[0], end[1]], end], foot);
+      const end: Point = [next.x - from.way * reach, landing];
+      return printsAlong([start, [end[0], start[1]], [start[0], end[1]], end], foot * from.way);
     }),
-    // Üstteki durağın üst köşesi, alttakinin yolun geldiği yandaki alt köşesi hep boştur.
-    beside: places.map(({ x, y, way, low }) => (low ? { x: x - way * 118, y: y + 64 } : { x: x + way * 118, y: y - 50 })),
+    // Üstteki durağın üst köşesi, alttakinin yolun geldiği yandaki alt köşesi hep boştur. Altta Tofy uzun adın da dışında kalır.
+    beside: places.map(({ x, y, way, low }) => (low ? { x: x - way * 148, y: y + 66 } : { x: x + way * 118, y: y - 72 })),
   };
 }
 

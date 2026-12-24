@@ -103,6 +103,7 @@ export function FieldBox({ size = 'md', status = 'default', disabled, readOnly, 
   const border = disabled ? t.field.disabledBorder : status === 'correct' ? t.field.correctBorder : status === 'not-yet' ? t.field.notYetBorder : hovered ? t.field.borderHover : t.field.border;
   return (
     <Pressable
+      android_disableSound
       accessible={false}
       focusable={false}
       disabled={disabled}

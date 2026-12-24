@@ -1,19 +1,23 @@
 import { useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { CalendarTexts, commonTexts, formatDay, monthWeeks, useCalendarView, useLocale, useMessages, weekdayIndex, weekdayNames, type CalendarPart, type CalendarProps as CoreCalendarProps, type CalendarSize, type DayString } from '@tofygo/core';
 import { ChevronLeftIcon, ChevronRightIcon, InfoIcon } from '@tofygo/icons';
+import type { TypeStyle } from '@tofygo/tokens/native';
 import { Heading } from '../Heading/Heading.tsx';
 import { Icon } from '../Icon/Icon.tsx';
 import { IconButton } from '../IconButton/IconButton.tsx';
 import { SegmentedControl } from '../SegmentedControl/SegmentedControl.tsx';
 import { useTokens } from '../TofyProvider/context.ts';
-import { announce } from '../internal/announce.ts';
+import { announce, useLiveRegion } from '../internal/announce.ts';
 import { useUpTo } from '../internal/container.tsx';
+import { LineBox } from '../internal/line-box.tsx';
 import { animate, fade, transition, type Keyframes } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { PressBox, pressedState } from '../internal/press.tsx';
 import { fromTokens } from '../internal/styles.ts';
+import { textScale } from '../internal/text-scale.ts';
+import { fitType, useWholeWords } from '../internal/whole-words.ts';
 
 export interface CalendarProps extends CoreCalendarProps, NativeProps {}
 
@@ -37,6 +41,7 @@ export function Calendar({ label, value, defaultValue, onChange, min, max, isUna
   // Ölçülene kadar kap geniş sayılır.
   const [width, setWidth] = useState(Infinity);
   const view = useCalendarView({ value, defaultValue, onChange, min, max, isUnavailable }, locale);
+  const titleRegion = useLiveRegion(view.title);
   const upTo = useUpTo(7 * token.day[size]);
   // Gün kutusu 48 px, içindeki sayı 20 px'tir: kutular kabın iç boşluğuna taşınca sayılar yazıyla aynı hizada başlar ve yedi gün telefona sığar.
   const short = Math.max(0, 7 * token.day.md - width);
@@ -49,6 +54,10 @@ export function Calendar({ label, value, defaultValue, onChange, min, max, isUna
   const weeks = monthWeeks(year, month).map((week) => week.map((each) => (each.inMonth ? each.day : undefined)));
   const weekdays = weekdayNames(locale, 'short');
   const gap = narrow ? token.gap : 0;
+  // Gün adı kısaltılmaz: büyük yazıda en geniş ad kutusuna sığana kadar yedisi birlikte küçülür.
+  const { fontScale } = useWindowDimensions();
+  const cell = (width + (narrow ? 0 : short) - gap * (columns - 1)) / columns;
+  const name = fitType(token.weekday, fontScale, cell / (token.weekdayWidth * token.weekday.fontSize * textScale(token.weekday.fontSize, fontScale)));
   const rows = narrow ? rowsOf(weeks.flat().filter((day) => day !== undefined), columns) : weeks;
   return (
     <View
@@ -72,7 +81,7 @@ export function Calendar({ label, value, defaultValue, onChange, min, max, isUna
       <View style={{ gap: token.gap, marginHorizontal: narrow ? 0 : -short / 2 }}>
         <View style={[styles.row, { gap: token.gap }]}>
           <IconButton icon={ChevronLeftIcon} label={part === 'day' ? messages.previousMonth : common.previous} size="md" disabled={!view.canPrevious} onPress={() => turn(-1)} />
-          <View style={styles.cell} accessibilityLiveRegion="polite">
+          <View style={styles.cell} {...titleRegion}>
             <Heading level={3} size="card" align="center">
               {view.title}
             </Heading>
@@ -83,9 +92,9 @@ export function Calendar({ label, value, defaultValue, onChange, min, max, isUna
           {!narrow && (
             // Her günün adında haftanın günü de okunur.
             <View style={styles.row} aria-hidden>
-              {weekdays.map((name) => (
-                <Text key={name} numberOfLines={1} style={[token.weekday, styles.cell, styles.center, { paddingBottom: token.gap, color: token.text.soft }]}>
-                  {name}
+              {weekdays.map((each) => (
+                <Text key={each} numberOfLines={1} style={[name, styles.cell, styles.center, { paddingBottom: token.gap, color: token.text.soft }]}>
+                  {each}
                 </Text>
               ))}
             </View>
@@ -93,7 +102,7 @@ export function Calendar({ label, value, defaultValue, onChange, min, max, isUna
           {part === 'day'
             ? rows.map((row, index) => (
                 <View key={index} style={[styles.row, { gap }]}>
-                  {row.map((day, column) => (day === undefined ? <View key={column} style={[styles.cell, { borderWidth: token.inset, borderColor: 'transparent' }]} /> : <Day key={day} day={day} size={size} view={view} weekday={narrow ? weekdays[weekdayIndex(day)] : undefined} />))}
+                  {row.map((day, column) => (day === undefined ? <View key={column} style={[styles.cell, { borderWidth: token.inset, borderColor: 'transparent' }]} /> : <Day key={day} day={day} size={size} view={view} weekday={narrow ? weekdays[weekdayIndex(day)] : undefined} name={name} />))}
                 </View>
               ))
             : rowsOf(view.choices, columns).map((row, index) => (
@@ -112,7 +121,9 @@ export function Calendar({ label, value, defaultValue, onChange, min, max, isUna
                             view.setPart(part === 'year' ? 'month' : 'day');
                           }}
                         >
-                          <Text style={[each.selected ? token.partStrong : token.part, { color: each.open ? (each.selected ? token.text.selected : token.text.default) : token.text.disabled }]}>{each.label}</Text>
+                          <PartName type={each.selected ? token.partStrong : token.part} color={each.open ? (each.selected ? token.text.selected : token.text.default) : token.text.disabled}>
+                            {each.label}
+                          </PartName>
                         </Face>
                       ),
                   )}
@@ -130,7 +141,17 @@ export function Calendar({ label, value, defaultValue, onChange, min, max, isUna
   );
 }
 
-function Day({ day, size, view, weekday }: { day: DayString; size: CalendarSize; view: CalendarView; weekday: string | undefined }) {
+/** Ayın ya da yılın adı. Uzun ad ("September") büyük yazıda bölünmez, kutusuna sığana kadar küçülür. */
+function PartName({ type: given, color, children }: { type: TypeStyle; color: string; children: string }) {
+  const { type, onTextLayout } = useWholeWords(children, given);
+  return (
+    <Text onTextLayout={onTextLayout} style={[type, styles.center, { color }]}>
+      {children}
+    </Text>
+  );
+}
+
+function Day({ day, size, view, weekday, name }: { day: DayString; size: CalendarSize; view: CalendarView; weekday: string | undefined; name: TypeStyle }) {
   const common = useMessages(commonTexts);
   const messages = useMessages(CalendarTexts);
   const { locale } = useLocale();
@@ -138,6 +159,7 @@ function Day({ day, size, view, weekday }: { day: DayString; size: CalendarSize;
   const { inRange, unavailable, selected, today } = view.stateOf(day);
   const ink = selected ? token.text.selected : inRange && !unavailable ? token.text.default : token.text.disabled;
   const type = selected ? token.strong[size] : token.type[size];
+  const below = { ...name, lineHeight: name.fontSize };
   const face = (
     <Face
       size={size}
@@ -154,17 +176,17 @@ function Day({ day, size, view, weekday }: { day: DayString; size: CalendarSize;
       }}
     >
       <Text style={[type, !(inRange && !unavailable) && styles.struck, { color: ink }]}>{Number(day.slice(8))}</Text>
-      {weekday && <View style={{ height: token.weekday.fontSize }} />}
+      {weekday && <LineBox type={below} />}
     </Face>
   );
   if (!weekday) return face;
   return (
     <View style={styles.cell}>
       {face}
-      {/* Tam gün adı butonun adındadır. Kısası süstür ve butonun dışında durur, okunan ad ile yazı karışmaz. */}
+      {/* Tam gün adı butonun adındadır. Kısası süstür ve butonun dışında durur, okunan ad ile yazı karışmaz. İki satırın boyunu telefon ölçer: büyük yazıda üst üste binmezler. */}
       <View aria-hidden style={[styles.ground, styles.face]}>
-        <View style={{ height: type.lineHeight }} />
-        <Text numberOfLines={1} style={[token.weekday, { lineHeight: token.weekday.fontSize, color: selected || !inRange || unavailable ? ink : token.text.soft }]}>
+        <LineBox type={type} />
+        <Text numberOfLines={1} style={[below, { color: selected || !inRange || unavailable ? ink : token.text.soft }]}>
           {weekday}
         </Text>
       </View>

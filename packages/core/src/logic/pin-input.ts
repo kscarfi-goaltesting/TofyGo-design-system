@@ -29,7 +29,7 @@ export interface PinInputOptions {
 /** Kod alanı. Tek gerçek alandır, kutular yalnızca görünüştür; yapıştırma çalışır. */
 export function usePinInput(options: PinInputOptions) {
   const { length, value: given, defaultValue = '', onChange, onComplete, kind = 'digits' } = options;
-  const [held, setHeld] = useControllableState({ value: given, defaultValue, onChange });
+  const [held, setHeld, reset] = useControllableState({ value: given, defaultValue, onChange });
   const value = pinText(held, length, kind);
   return {
     value,
@@ -37,6 +37,7 @@ export function usePinInput(options: PinInputOptions) {
     /** Sıradaki kutu; kod dolduysa son kutu. */
     active: Math.min(value.length, length - 1),
     isComplete: value.length === length,
+    reset,
     write: (raw: string) => {
       const next = pinText(raw, length, kind);
       if (next === value) return;

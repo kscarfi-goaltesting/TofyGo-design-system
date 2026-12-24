@@ -7,6 +7,7 @@ import { initialWindowMetrics, SafeAreaProvider } from 'react-native-safe-area-c
 import { fontSources } from '@tofygo/art/native';
 import { useAddress, type Address } from './address.ts';
 import { Catch } from './Catch.tsx';
+import { Sound } from './Sound.tsx';
 import { Stage } from './Stage.tsx';
 import { loadStories, Shown } from './stories.tsx';
 import { Tour } from './Tour.tsx';
@@ -29,6 +30,7 @@ function OneStory({ id = '', theme = 'light' }: { id?: string; theme?: 'light' |
 function Page({ page, query }: Address) {
   if (page === 'tour') return <Tour key={JSON.stringify(query)} query={query} />;
   if (page === 'story') return <OneStory key={JSON.stringify(query)} {...query} />;
+  if (page === 'sound') return <Sound />;
   return (
     <Suspense>
       <Storybook />

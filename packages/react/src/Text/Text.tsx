@@ -2,6 +2,7 @@ import type { CSSProperties } from 'react';
 import type { TextProps as CoreTextProps } from '@tofygo/core';
 import { cx } from '../internal/cx.ts';
 import type { WebProps } from '../internal/web-props.ts';
+import { Whole } from '../internal/whole.tsx';
 
 export interface TextProps extends CoreTextProps, WebProps {
   /** HTML öğesi. Cümlenin içindeki parça için `span`, form etiketi için `label`. */
@@ -23,7 +24,8 @@ export function Text({ children, size = 'body', strong, tone, align, lang, maxLi
       style={maxLines ? ({ '--_lines': maxLines } as CSSProperties) : undefined}
       data-testid={testID}
     >
-      {children}
+      {/* Öğretilen kelime ortadan bölünmez. */}
+      {size === 'word' ? <Whole>{children}</Whole> : children}
     </Tag>
   );
 }

@@ -1,15 +1,16 @@
 import { Fragment } from 'react';
-import { StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { StepperTexts, stepState, useMessages, warnOnce, type StepperProps as CoreStepperProps, type StepState } from '@tofygo/core';
 import { CheckIcon } from '@tofygo/icons';
 import { useTokens } from '../TofyProvider/context.ts';
-import { ContainerScope, useContainer, useRowItem } from '../internal/container.tsx';
+import { ContainerScope, equalPart, useContainer, useRowItem } from '../internal/container.tsx';
 import { InkContext } from '../internal/ink.ts';
 import { Mark } from '../internal/Mark.tsx';
 import { transition } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { StateLayer } from '../internal/StateLayer.tsx';
+import { useTextScale } from '../internal/text-scale.ts';
 
 export interface StepperProps extends CoreStepperProps, NativeProps {}
 type Size = NonNullable<StepperProps['size']>;
@@ -17,12 +18,12 @@ type Size = NonNullable<StepperProps['size']>;
 /** Adımın dairesi: sayı, bitince üstüne gelen dolgu ve tik. */
 function Circle({ number, state, size }: { number: number; state: StepState; size: Size }) {
   const t = useTokens();
-  const { fontScale } = useWindowDimensions();
   const token = t.stepper;
+  const grown = useTextScale(token.number[size].lineHeight);
   const current = state === 'current';
   const line = current ? t.lineWidth.selected : t.lineWidth.control;
   // Eni de boyu da yazıyla birlikte büyür: büyük yazıda daire ovalleşmez.
-  const side = Math.max(token.circle[size], token.number[size].lineHeight * fontScale + line * 2);
+  const side = Math.max(token.circle[size], token.number[size].lineHeight * grown + line * 2);
   return (
     <View style={[styles.circle, { minWidth: side, minHeight: side, borderRadius: t.radius.full, borderWidth: line, borderColor: current ? token.border.current : token.border.ahead, backgroundColor: current ? token.fill.current : token.fill.ahead }]}>
       <Text style={[token.number[size], styles.number, { color: current ? token.ink.current : token.ink.ahead }]}>{number}</Text>
@@ -94,7 +95,7 @@ export function Stepper({ label, steps, current, done, size = 'md', testID, styl
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center' },
-  column: { flex: 1, alignSelf: 'flex-start' },
+  column: { ...equalPart, alignSelf: 'flex-start' },
   rail: { flexDirection: 'row', alignItems: 'center' },
   dot: { flexShrink: 0 },
   circle: { alignItems: 'center', justifyContent: 'center', flexShrink: 0 },

@@ -1,12 +1,12 @@
 import { useState, type ReactNode } from 'react';
 import { Button, Card, Grid, Heading, SafeAreaScreen, ScreenTransition, Stack, Stamp, Text, TofyStage, useAtLeast, type ButtonProps, type CityName } from '@tofygo/ui';
 
-const cities: { id: CityName; name: string }[] = [
+const cities = [
   { id: 'istanbul', name: 'Istanbul' },
   { id: 'london', name: 'London' },
   { id: 'new-york', name: 'New York' },
   { id: 'tokyo', name: 'Tokyo' },
-];
+] as const;
 
 export interface WelcomeProps {
   /** İlk damga basıldıktan sonra. Pasaport ekranı açılır. */
@@ -16,7 +16,7 @@ export interface WelcomeProps {
 /** İlk iki dakika: tanış, şehrini seç, ilk damganı bas. Form ve hesap sorulmaz. */
 export function Welcome({ onDone }: WelcomeProps) {
   const [step, setStep] = useState<'hello' | 'where' | 'stamp'>('hello');
-  const [city, setCity] = useState(cities[0]!);
+  const [city, setCity] = useState<(typeof cities)[number]>(cities[0]);
   const [stamped, setStamped] = useState(false);
   const wide = useAtLeast('lg');
   // Kısa ekranda damga ve Tofy küçülür: ana buton kaydırmadan görünür.
@@ -25,8 +25,8 @@ export function Welcome({ onDone }: WelcomeProps) {
   return (
     <ScreenTransition screenKey={step}>
       {step === 'hello' && (
-        <Scene tone="dusk" title="Hi! I’m Tofy." text="This is your passport." action={{ children: 'Open it', onPress: () => setStep('where') }}>
-          {/* Önce el sallar, sonra pasaportu uzatır. */}
+        <Scene tone="dusk" title="Hi! I’m Tofy." text="I have a passport for you." action={{ children: 'Open it', onPress: () => setStep('where') }}>
+          {/* Önce el sallar, sonra pasaportu uzatır. Söz ikisinde de doğrudur: pasaport henüz görünmüyorken “This is” denmez. */}
           <TofyStage motion="hello" pose="passport" size="xl" />
         </Scene>
       )}
@@ -65,8 +65,8 @@ export function Welcome({ onDone }: WelcomeProps) {
           action={stamped ? { children: 'Open passport', onPress: () => onDone(city.id) } : { children: 'Press', variant: 'accent', onPress: () => setStamped(true) }}
         >
           <Stamp city={city.id} size={tall ? 'xl' : 'lg'} state={stamped ? 'stamped' : 'empty'} animated={stamped} />
-          {/* Damga oturur, sonra Tofy zıplar. */}
-          <TofyStage motion={stamped ? 'jump' : 'breathe'} delay={stamped ? 900 : 0} size={tall ? 'lg' : 'md'} alt="" />
+          {/* Damga oturur, Tofy zıplar, sonra şehrin eşyasıyla durur: simit, şemsiye, top, öğle yemeği. */}
+          <TofyStage motion={stamped ? 'jump' : 'breathe'} pose={stamped ? city.id : undefined} delay={stamped ? 900 : 0} size={tall ? 'lg' : 'md'} alt="" />
         </Scene>
       )}
     </ScreenTransition>

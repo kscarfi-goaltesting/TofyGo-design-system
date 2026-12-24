@@ -27,6 +27,7 @@ export default {
     { topic: 'Efektler', text: 'Ses sürerken bütün efektler susar. Butonun kendi tıklama sesi de yoktur.' },
     { topic: 'Boş hâl', text: 'Ses henüz gelmemişken buton basılır kalır. Bir saniye sonra ikonun yerine pati gelir.' },
     { topic: 'Hata hâli', text: 'Ses gelmezse ikon değişir ve altında “No sound right now. Try again.” yazar. Yeniden dokununca yeniden dener.' },
+    { topic: 'Paylaşılan ses', text: 'Aynı sesi ekrandaki başka bir buton da çalacaksa `source` olarak `useAudio` sonucu verilir.' },
     { topic: 'Sesi uygulama çalıyorsa', text: '`source` verilmez. `onPress`, `playing` ve `loading` kullanılır.' },
     { topic: 'Native', text: 'Sesi çalan parçayı uygulama `TofyProvider` ile verir. Web\'de verilmezse tarayıcı çalar.' },
     { topic: 'Dar kap', text: 'Butonun boyu değişmez. Altındaki söz kalan yere sarılır.' },

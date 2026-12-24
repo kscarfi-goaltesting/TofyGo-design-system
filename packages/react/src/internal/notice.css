@@ -7,32 +7,10 @@
   gap: var(--tg-notice-gap);
   align-items: flex-start;
   color: var(--tg-text-default);
-  --_cushion: var(--tg-notice-cushion-neutral);
-  --_ink: var(--tg-notice-icon-neutral);
   --_inset: 0px;
 
   /* Kutunun zemini sessiz butonun basılı tonuyla aynıdır; içindeki buton bir ton koyusuna basar. */
   --tg-fill-neutral-default: var(--tg-fill-neutral-pressed);
-}
-
-.tg-notice:where([data-tone='info']) {
-  --_cushion: var(--tg-notice-cushion-info);
-  --_ink: var(--tg-notice-icon-info);
-}
-
-.tg-notice:where([data-tone='correct']) {
-  --_cushion: var(--tg-notice-cushion-correct);
-  --_ink: var(--tg-notice-icon-correct);
-}
-
-.tg-notice:where([data-tone='not-yet']) {
-  --_cushion: var(--tg-notice-cushion-not-yet);
-  --_ink: var(--tg-notice-icon-not-yet);
-}
-
-.tg-notice:where([data-tone='critical']) {
-  --_cushion: var(--tg-notice-cushion-critical);
-  --_ink: var(--tg-notice-icon-critical);
 }
 
 .tg-notice:where([data-icon]) {
@@ -50,6 +28,8 @@
 .tg-notice__body {
   display: flex;
   flex: 1 1 auto;
+  /* En uzun kelime ikonun yanına sığmıyorsa yazı ikonun altına iner, kelime bölünmez. */
+  flex-wrap: wrap;
   gap: var(--tg-notice-gap);
   align-items: flex-start;
   min-inline-size: 0;
@@ -62,18 +42,38 @@
   inline-size: var(--tg-notice-icon-size);
   block-size: var(--tg-notice-icon-size);
   border-radius: var(--tg-radius-full);
-  background-color: var(--_cushion);
-  color: var(--_ink);
+  background-color: var(--tg-notice-cushion-neutral);
+  color: var(--tg-notice-icon-neutral);
+}
+
+.tg-notice__icon:where([data-tone='info']) {
+  background-color: var(--tg-notice-cushion-info);
+  color: var(--tg-notice-icon-info);
+}
+
+/* Sonucun yastığı her temada ışıklıdır (`data-lit`). */
+.tg-notice__icon:where([data-tone='correct']) {
+  background-color: var(--tg-notice-cushion-correct);
+  color: var(--tg-notice-icon-correct);
+}
+
+.tg-notice__icon:where([data-tone='not-yet']) {
+  background-color: var(--tg-notice-cushion-not-yet);
+  color: var(--tg-notice-icon-not-yet);
+}
+
+.tg-notice__icon:where([data-tone='critical']) {
+  background-color: var(--tg-notice-cushion-critical);
+  color: var(--tg-notice-icon-critical);
 }
 
 /* Başlığın ilk satırı ikonun ortasıyla hizalıdır. Yazı büyüyünce pay sıfıra iner. */
 .tg-notice__text {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  display: flex;
   flex: 1 1 0%;
+  flex-direction: column;
   gap: var(--tg-notice-text-gap);
-  min-inline-size: 0;
-  max-inline-size: var(--tg-measure);
+  max-inline-size: min(100%, var(--tg-measure));
   padding-block-start: max(0px, (var(--tg-notice-icon-size) - 1lh) / 2);
   overflow-wrap: break-word;
   font: var(--tg-notice-type-title);

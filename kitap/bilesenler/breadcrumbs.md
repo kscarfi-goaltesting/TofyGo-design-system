@@ -4,6 +4,7 @@ icon: compass
 tone: mint
 keywords:
   - "Breadcrumbs"
+  - "sayfa yolu içerik haritası"
   - "Gezinme"
   - "Yetişkin"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -59,7 +60,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -150,6 +151,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
+## Boylar
+
+| Boy | Yükseklik | Köşe | Yan boşluk | Yazı | Varsayılan |
+| --- | --- | --- | --- | --- | --- |
+| **sm** | 32 px | 12 px | 8 px | 15 px |  |
+| **md** | 40 px | 12 px | 8 px | 18 px | Yetişkin |
+
 ## Davranış
 
 | Durum | Ne olur |
@@ -159,6 +167,8 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Uzun ad** | Kesilmez, alt satıra iner. |
 | **İki platformun farkı** | iOS ve Android’de her zaman bir üst sayfaya dönen tek başlıktır. Üstte sayfa yoksa çizilmez. |
 | **Adres** | Web’de `href` verilen sayfa gerçek bağlantıdır. İkisi de verilmezse yalnızca yazıdır. |
+| **Boş hâl** | Tek sayfa varsa üst sayfa yoktur ve yol çizilmez. |
+| **Hata hâli** | Yoktur: yol yalnızca gösterir. Silinmiş bir üst sayfa listeden çıkarılır. |
 
 ## Hareket
 
@@ -303,18 +313,18 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | --- | --- | --- |
 | `breadcrumbs.arrow` | açık `#5f5180`, koyu `#d7cbf7` | `icon.soft` |
 | `breadcrumbs.arrow-size` | 16 px |  |
-| `breadcrumbs.current.md` | Atkinson Hyperlegible Next 700, 18/1.5 | `type.body-strong` |
 | `breadcrumbs.current.sm` | Atkinson Hyperlegible Next 700, 15/1.4 | `type.helper-strong` |
-| `breadcrumbs.gap` | 4 px |  |
-| `breadcrumbs.height.md` | 40 px | `size.control.sm` |
+| `breadcrumbs.current.md` | Atkinson Hyperlegible Next 700, 18/1.5 | `type.body-strong` |
+| `breadcrumbs.gap` | 4 px | `inner.xs` |
 | `breadcrumbs.height.sm` | 32 px | `size.control.xs` |
-| `breadcrumbs.padding` | 8 px |  |
+| `breadcrumbs.height.md` | 40 px | `size.control.sm` |
+| `breadcrumbs.padding` | 8 px | `inner.sm` |
 | `breadcrumbs.pressed` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
 | `breadcrumbs.radius` | 12 px | `radius.control.xs` |
 | `breadcrumbs.text.current` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
 | `breadcrumbs.text.link` | açık `#7345c4`, koyu `#d7cbf7` | `text.link` |
-| `breadcrumbs.type.md` | Atkinson Hyperlegible Next 400, 18/1.5 | `type.body` |
 | `breadcrumbs.type.sm` | Atkinson Hyperlegible Next 400, 15/1.4 | `type.helper` |
+| `breadcrumbs.type.md` | Atkinson Hyperlegible Next 400, 18/1.5 | `type.body` |
 | `link.underline.default` | 2 px |  |
 | `link.underline.offset` | 4 px |  |
 

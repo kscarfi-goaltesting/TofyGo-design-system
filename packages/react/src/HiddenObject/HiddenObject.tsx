@@ -27,7 +27,7 @@ function Item({ text, say, status, onPress }: ItemProps) {
   const { props } = usePress({ onPress, inactive: status === 'found', sound: status === 'hint' ? null : status === 'target' ? 'hint' : 'select' });
   return (
     <li>
-      <button {...props} type="button" className="tg-hidden-object__item tg-press" data-status={status} lang={say ? undefined : 'en'} aria-labelledby={say && nameId} aria-current={status === 'target' || status === 'hint' || undefined} aria-disabled={status === 'found' || undefined}>
+      <button {...props} type="button" className="tg-hidden-object__item tg-press" data-status={status} data-lit={status === 'hint' || status === 'found' || undefined} lang={say ? undefined : 'en'} aria-labelledby={say && nameId} aria-current={status === 'target' || status === 'hint' || undefined} aria-disabled={status === 'found' || undefined}>
         <span className="tg-state" data-visible={status === 'hidden' ? undefined : true} />
         <Icon icon={status === 'found' ? CheckIcon : status === 'hint' ? LightbulbIcon : SearchIcon} tone="inherit" />
         <span lang="en">{text}</span>

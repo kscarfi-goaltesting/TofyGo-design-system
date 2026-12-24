@@ -2,6 +2,10 @@
 description: "Kelime, video ve mikrofon telefonda nasıl bağlanır. Web’de bir şey yapmanız gerekmez."
 icon: volume-high
 tone: mint
+keywords:
+  - "expo-audio"
+  - "expo-video"
+  - "izin"
 ---
 
 # Ses, video ve mikrofon
@@ -12,7 +16,7 @@ Tarayıcının kendi çalıcısı vardır, web’de `source` vermek yeter. Telef
 
 | İşlev | Kim kullanır | Verilmezse |
 | --- | --- | --- |
-| `createAudio` | [AudioButton](../bilesenler/audio-button.md), [AudioPlayer](../bilesenler/audio-player.md), [WordCard](../bilesenler/word-card.md) | Kelime çalmaz, geliştirirken konsol uyarır |
+| `createAudio` | [AudioButton](../bilesenler/audio-button.md), [AudioPlayer](../bilesenler/audio-player.md), [QuestionHeader](../bilesenler/question-header.md), [WordCard](../bilesenler/word-card.md), [FlashCard](../bilesenler/flash-card.md), [SpellRow](../bilesenler/spell-row.md) ve [`useAudio`](kancalar.md) | Kelime ve soru çalmaz, geliştirirken konsol uyarır |
 | `createVideo` | [VideoPlayer](../bilesenler/video-player.md) | Video açılmaz, geliştirirken konsol uyarır |
 | `createSpeech` | [SpeakButton](../bilesenler/speak-button.md) | Bileşene `useSpeech` ile siz verirsiniz |
 
@@ -28,6 +32,20 @@ Aşağıdaki kod Expo’nun iki paketini kullanır. Başka bir çalıcınız var
 ```bash
 npx expo install expo-audio expo-video
 ```
+
+`expo-audio` mikrofon iznini kendiliğinden ekler. Uygulamanız yalnızca ses çalıyorsa bu izni kapatın.
+
+{% code title="app.json" %}
+```json
+{
+  "expo": {
+    "plugins": [["expo-audio", { "microphonePermission": false, "recordAudioAndroid": false }]]
+  }
+}
+```
+{% endcode %}
+
+[SpeakButton](../bilesenler/speak-button.md) kullanıyorsanız izin gerekir, bu ayarı yazmayın.
 
 {% endstep %}
 

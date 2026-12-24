@@ -1,0 +1,12 @@
+name: Xcode 26
+description: macos-15 makinesinde varsayılan Xcode 16'dır, 26 da kuruludur. Öbür makinelerde bir şey değişmez.
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: |
+        case "$(xcodebuild -version)" in
+          'Xcode 26'*) ;;
+          *) sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)" ;;
+        esac
+        xcodebuild -version

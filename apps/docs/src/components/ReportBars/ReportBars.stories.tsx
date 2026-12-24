@@ -40,6 +40,7 @@ export const Equal: Story = {
 };
 /** Uzun Türkçe adlar alt satıra iner, çubuklar aynı ölçekte kalır. */
 export const LongLabels: Story = {
+  parameters: { audit: { ignore: ['word'], why: 'Kelime telefon ekranından uzun: bölünmeden sığmaz.' } },
   args: {
     caption: 'Yeniden bakılacak soru türleri, 4B sınıfı',
     items: [

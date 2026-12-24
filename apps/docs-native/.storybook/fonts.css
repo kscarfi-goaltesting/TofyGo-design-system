@@ -5,12 +5,12 @@
 }
 
 @font-face {
-  font-family: 'AtkinsonNext-Regular';
+  font-family: AtkinsonNext-Regular;
   src: url('@tofygo/art/assets/font/native/AtkinsonNext-Regular.ttf');
 }
 
 @font-face {
-  font-family: 'AtkinsonNext-Bold';
+  font-family: AtkinsonNext-Bold;
   src: url('@tofygo/art/assets/font/native/AtkinsonNext-Bold.ttf');
 }
 
@@ -22,5 +22,5 @@ body {
 #storybook-root {
   display: flex;
   flex-direction: column;
-  min-block-size: 100vh;
+  min-block-size: 100vh; /* token-dışı: pencerenin kendi boyu */
 }

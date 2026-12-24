@@ -4,6 +4,7 @@ icon: table
 tone: sun
 keywords:
   - "AudioPlayer"
+  - "ses oynatıcı ses çalar hikâye dinleme"
   - "Veri ve içerik"
   - "Çocuk"
   - "Yetişkin"
@@ -34,7 +35,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 5 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/audio-player--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+[Storybook'ta 6 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/audio-player--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
 ## Ne zaman kullanılır
 
@@ -60,7 +61,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -154,16 +155,24 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
+## Boylar
+
+| Boy | En geniş | Varsayılan |
+| --- | --- | --- |
+| **md** | 480 px | Her ekranda |
+| **lg** | 640 px |  |
+
 ## Davranış
 
 | Durum | Ne olur |
 | --- | --- |
 | **Başlangıç** | Kendiliğinden başlamaz. Ses ilk dokunuşta istenir, önceden indirilmez. |
-| **Süre bilinmeden** | Çubuk ve ileri butonu kapalıdır. Ses gelince açılır. |
+| **Boş hâl** | Ses henüz inmemişken çubuk ve ileri butonu kapalıdır. Ses gelince açılır. |
 | **Başka bir ses başlayınca** | Hikâye durur, yeri kaybolmaz. |
-| **Ses gelmezse** | Ne olduğu yazar. Oynat butonu yeniden dener, metin yine okunur. |
-| **Genişlik** | `md` en çok 480, `lg` en çok 640 px olur. Dar kapta alt butonlar alt satıra iner. |
+| **Hata hâli** | Ses gelmezse ne olduğu yazar. Oynat butonu kaldığı yerden yeniden dener, metin yine okunur. |
+| **Dar kap** | Alt butonlar alt satıra iner. Geniş yerde `md` en çok 480, `lg` en çok 640 px olur. |
 | **Native** | Sesi çalan parçayı uygulama `TofyProvider` ile verir. Sürükleme için uygulamanın kökünde Gesture Handler bulunur. |
+| **Uzun metin** | Başlık alt satıra iner. Hikâyenin yazısı butonla açılır ve oynatıcının altında uzar. |
 
 ## Hareket
 
@@ -172,6 +181,79 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Oynat ve durdur** | Yeni ikon küçükten gelip yerine oturur. | `motion.check` `motion.fade` |
 | **Çubuğu tutunca** | Topuz biraz büyür, bırakınca döner. | `motion.press-out` |
 | **Metin açılınca** | Metin alttan gelir, ok döner. Kapanınca yalnızca silinir. | `motion.open` `motion.fade` `motion.toggle` |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="audio-player.css" %}
+```css
+/* Oynat ve durdur */
+.audio-player__mark {
+  animation:
+    tg-settle var(--tg-motion-check) backwards,
+    tg-fade var(--tg-motion-fade) backwards;
+}
+
+/* Çubuğu tutunca */
+.audio-player__thumb {
+  transition: transform var(--tg-motion-press-out);
+}
+
+/* Metin açılınca */
+.audio-player__arrow {
+  transition: transform var(--tg-motion-toggle);
+}
+
+.audio-player[data-open] .audio-player__arrow {
+  transform: rotate(180deg);
+}
+
+.audio-player__panel {
+  animation:
+    tg-rise var(--tg-motion-open) backwards,
+    tg-fade var(--tg-motion-fade) backwards;
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { animate, fade, rise, settleFrom, transition, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Oynat ve durdur
+<Animated.View style={animate([settleFrom(t.scale.mark), t.motion.check], [fade, t.motion.fade])} />
+
+// Çubuğu tutunca
+<Animated.View
+  style={[
+    { transform: [{ scale: pressed ? t.scale.lifted : 1 }] },
+    transition(pressed ? t.motion.pressIn : t.motion.pressOut, 'transform'),
+  ]}
+/>
+
+// Metin açılınca
+<Animated.View
+  style={[
+    { transform: [{ rotate: open ? '180deg' : '0deg' }] },
+    transition(t.motion.toggle, 'transform'),
+  ]}
+/>
+
+<Animated.View style={animate([rise(t.offset.enter), t.motion.open], [fade, t.motion.fade])} />
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -253,7 +335,7 @@ export default function Example({ onNext }: { onNext?: () => void }) {
   const [heard, setHeard] = useState(false);
   return (
     <Stack gap="md" align="stretch">
-      <AudioPlayer title="The little seal" source="/stories/the-little-seal.mp3" transcript={words} onEnd={() => setHeard(true)} />
+      <AudioPlayer title="The little seal" source={require('./stories/the-little-seal.mp3')} transcript={words} onEnd={() => setHeard(true)} />
       <Button onPress={onNext} variant={heard ? 'primary' : 'secondary'}>
         {heard ? 'Continue' : 'Skip the story'}
       </Button>
@@ -306,14 +388,14 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `audio-player.chip.fill` | açık `#ffffff`, koyu `#2f1d52` | `surface.default` |
 | `audio-player.chip.gap` | 8 px | `space.xs` |
 | `audio-player.chip.height` | 48 px | `size.control.md` |
-| `audio-player.chip.padding` | 16 px |  |
+| `audio-player.chip.padding` | 16 px | `inner.lg` |
 | `audio-player.chip.pressed` | açık `#e3ddfc`, koyu `#5b4386` | `fill.neutral.pressed` |
 | `audio-player.chip.radius` | 16 px | `radius.control.md` |
 | `audio-player.chip.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
 | `audio-player.chip.type` | Atkinson Hyperlegible Next 700, 16/1.2 | `type.control.sm` |
 | `audio-player.gap` | 16 px | `space.sm` |
-| `audio-player.max-width.lg` | 640 px |  |
 | `audio-player.max-width.md` | 480 px |  |
+| `audio-player.max-width.lg` | 640 px |  |
 | `audio-player.message` | Atkinson Hyperlegible Next 700, 18/1.5 | `type.body-strong` |
 | `audio-player.words.fill` | açık `#ffffff`, koyu `#2f1d52` | `surface.default` |
 | `audio-player.words.padding` | 24 px | `space.md` |
@@ -327,4 +409,4 @@ Doğrudan okuduğu anlamsal değerler: `line-width.control` `motion.fade` `motio
 
 ## Yakın bileşenler
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>AudioButton</strong></td><td>Bir kelimeyi ya da cümleyi çalan büyük buton.</td><td><a href="audio-button.md">audio-button.md</a></td><td></td></tr><tr><td><strong>VideoPlayer</strong></td><td>Kısa bir anlatım videosunu altyazısıyla oynatır.</td><td><a href="video-player.md">video-player.md</a></td><td></td></tr><tr><td><strong>ProgressBar</strong></td><td>Süren bir işin ne kadarının bittiğini çubuk ve sayıyla gösterir.</td><td><a href="progress-bar.md">progress-bar.md</a></td><td></td></tr><tr><td><strong>Waveform</strong></td><td>Sesin sürdüğünü gösteren çubuklar.</td><td><a href="waveform.md">waveform.md</a></td><td></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>Telefonda sesi bağlamak</strong></td><td>React Native’de çalıcıyı uygulama verir. Hazır kodu burada.</td><td><a href="../baslangic/ses-ve-video.md">../baslangic/ses-ve-video.md</a></td><td></td></tr><tr><td><strong>AudioButton</strong></td><td>Bir kelimeyi ya da cümleyi çalan büyük buton.</td><td><a href="audio-button.md">audio-button.md</a></td><td></td></tr><tr><td><strong>VideoPlayer</strong></td><td>Kısa bir anlatım videosunu altyazısıyla oynatır.</td><td><a href="video-player.md">video-player.md</a></td><td></td></tr><tr><td><strong>ProgressBar</strong></td><td>Süren bir işin ne kadarının bittiğini çubuk ve sayıyla gösterir.</td><td><a href="progress-bar.md">progress-bar.md</a></td><td></td></tr><tr><td><strong>Waveform</strong></td><td>Sesin sürdüğünü gösteren çubuklar.</td><td><a href="waveform.md">waveform.md</a></td><td></td></tr></tbody></table>

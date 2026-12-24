@@ -3,6 +3,7 @@ import { surfaceTones } from '@tofygo/core';
 import { getTokens } from '@tofygo/tokens/native';
 import { StyleSheet } from 'react-native';
 import { render } from '../../test/render.tsx';
+import { Button } from '../Button/Button.tsx';
 import { Card } from '../Card/Card.tsx';
 import { Text } from '../Text/Text.tsx';
 import { Surface } from './Surface.tsx';
@@ -25,6 +26,23 @@ describe('Surface', () => {
     for (const name of surfaceTones) expect(flat(getByTestId(name)).backgroundColor).toBe(tone[name === 'street-light' ? 'streetLight' : name].surface);
   });
 
+  it('koyu temada renkli kart ışıklı kalır, aynı ton tam ekranda geceye döner', async () => {
+    const [light, dark] = [getTokens(), getTokens({ theme: 'dark' })];
+    const { getByTestId, getByText } = await render(
+      <>
+        <Surface tone="mint" testID="card">
+          <Text>card</Text>
+        </Surface>
+        <Surface tone="mint" fill testID="screen">
+          <Text>screen</Text>
+        </Surface>
+      </>,
+      { theme: 'dark' },
+    );
+    expect([flat(getByTestId('card')).backgroundColor, flat(getByText('card')).color]).toEqual([light.tone.mint.surface, light.text.default]);
+    expect([flat(getByTestId('screen')).backgroundColor, flat(getByText('screen')).color]).toEqual([dark.tone.mint.surface, dark.text.default]);
+  });
+
   it('dev iz ölçü gelince çizilir, okuyucu onu atlar', async () => {
     const { getByTestId, toJSON } = await render(
       <Surface paw="bottom-right" testID="surface">
@@ -35,6 +53,18 @@ describe('Surface', () => {
     await fireEvent(getByTestId('surface'), 'layout', layout(320, 480));
     expect(JSON.stringify(toJSON())).toContain('RNSVG');
     expect(JSON.stringify(toJSON())).toContain('"aria-hidden":true');
+  });
+
+  it('şehir verilince dev izin parmaklarında dört ayrı şehir görünür, iz en az 480 olur', async () => {
+    const { getByTestId, toJSON } = await render(
+      <Surface paw="bottom-right" city="london" testID="surface">
+        <Text>We were here!</Text>
+      </Surface>,
+    );
+    await fireEvent(getByTestId('surface'), 'layout', layout(390, 844));
+    const drawn = JSON.stringify(toJSON());
+    expect(drawn.match(/"type":"RNSVGImage"/g)).toHaveLength(4);
+    expect(drawn).toContain('"bbWidth":480');
   });
 
   it('tam ekranda köşe düzdür, kart gibi durunca yuvarlanır', async () => {
@@ -50,6 +80,24 @@ describe('Surface', () => {
     );
     expect(flat(getByTestId('screen')).borderRadius).toBe(0);
     expect(flat(getByTestId('card')).borderRadius).toBeGreaterThan(0);
+  });
+
+  it('Passport yüzeyin ana butonu zeminin tersidir; içindeki başka yüzey kendi butonuna döner', async () => {
+    const { getByTestId } = await render(
+      <Surface tone="passport">
+        <Button testID="on-passport">Continue</Button>
+        <Surface tone="night">
+          <Button testID="on-night">Start</Button>
+        </Surface>
+        <Surface tone="dusk">
+          <Button testID="on-dusk">Listen</Button>
+        </Surface>
+      </Surface>,
+    );
+    const { fill } = getTokens({ theme: 'dark' });
+    const drawn = (id: string) => JSON.stringify(getByTestId(id).toJSON());
+    expect(drawn('on-passport')).toContain(`"backgroundColor":"${fill.inverse.default}"`);
+    for (const id of ['on-night', 'on-dusk']) expect(drawn(id)).toContain(`"backgroundColor":"${fill.primary.default}"`);
   });
 
   it('aynı tonun içindeki kart çizilmez: girintisi, köşesi ve zemini kalkar', async () => {

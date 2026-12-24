@@ -4,6 +4,7 @@ icon: align-left
 tone: paper
 keywords:
   - "Surface"
+  - "yüzey zemin renkli alan arka plan"
   - "Yazı ve düzen"
   - "Çocuk"
   - "Yetişkin"
@@ -60,7 +61,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -113,6 +114,30 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
+<figure><picture><source srcset="../.gitbook/assets/bilesen/surface/other-tone-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/surface/other-tone-yap.webp" alt="Yap: İçteki kart başka bir tonda."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** İçteki kart başka bir tonda.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/surface/other-tone-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/surface/other-tone-yapma.webp" alt="Yapma: Kart, zeminle aynı tonda."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Kart, zeminle aynı tonda.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Aynı tondaki kart görünmez. Bileşen onu düz içerik gibi çizer, öne çıkan bir şey kalmaz.
+
+{% columns %}
+{% column width="50%" %}
+
 <figure><picture><source srcset="../.gitbook/assets/bilesen/surface/let-theme-follow-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/surface/let-theme-follow-yap.webp" alt="Yap: Koyu yüzeyde butonlar kendiliğinden uyuyor."></picture></figure>
 
 {% hint style="success" %}
@@ -157,9 +182,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | Durum | Ne olur |
 | --- | --- |
 | **Dar kap** | İz kısa kenara göre ölçülür. Dar telefonda da en az iki parmağı görünür. |
+| **Şehir penceresi** | `city` verilince izin parmaklarından bir günün dört şehri görünür. Verilen şehir kendi saatinin parmağındadır. İz en az 480 pikseldir, bu yüzden yalnızca tam ekranda kullanılır. |
 | **Koyu ve açık yüzey** | `passport` ve `night` içindeki her bileşen koyu moda, `street-light` içindeki açık moda geçer. |
+| **Passport üstünde ana buton** | Zeminin tersine, beyaza yakın bir renge geçer. Lila buton mor zeminde kapalı gibi durur, zemine kontrastı 2,11 kalırdı. |
 | **İç içe** | En yakın yüzey kazanır. Koyu yüzeyin içindeki açık yüzey yine açıktır. |
+| **Aynı tonun içinde** | Kart görünmezdi, yalnızca girintisi kalırdı. Bu yüzden zemini, köşesi, iç boşluğu ve izi çizilmez. Araya Card girerse kart yine çizilir. |
 | **Tam ekran** | `fill` bulunduğu alanı doldurur. Tam ekranda köşe yuvarlanmaz, kart gibi durunca `rounded` verilir. |
+| **Uzun metin** | Yazı izin üstüne gelse de okunur, çünkü iz zeminin yalnızca bir ton farklısıdır. Yüzey içerikle uzar. |
+| **Boş hâl** | Yoktur: boş yüzey yalnızca renkli bir alandır. İçinde her zaman bir söz ya da iş durur. |
+| **Hata hâli** | Yoktur: yüzeyin rengi sonuç anlatmaz. |
 
 ## Hareket
 
@@ -251,6 +282,7 @@ export default function Example() {
 | `children` (zorunlu) | `ReactNode` |  | İçerik. |
 | `tone` | `'morning' \| 'lilac' \| 'dusk' \| 'paper' \| 'sun' \| 'mint' \| 'coral' \| 'passport' \| 'night' \| 'street-light'` | `'morning'` | `passport` ve `night` içindeki her bileşen kendiliğinden koyu moda geçer. |
 | `paw` | `'none' \| 'top-left' \| 'top-right' \| 'bottom-left' \| 'bottom-right'` | `'none'` | Dev izin taştığı köşe. Yüzeyde tek iz olur, metnin altına gelmez. |
+| `city` | `'cairo' \| 'istanbul' \| 'lisbon' \| 'london' \| 'new-york' \| 'rio' \| 'seoul' \| 'tokyo'` |  | Dev izin parmakları pencere olur: bir günün dört şehri. Verilen şehir kendi saatinin parmağındadır. Tam ekranda, `paw` ile birlikte verilir. |
 | `padding` | `'none' \| 'md' \| 'lg'` | `'lg'` | İç boşluk. |
 | `rounded` | `boolean` |  | Kart gibi yuvarlak köşe. Tam ekran yüzeyde kapalıdır. |
 | `fill` | `boolean` |  | Bulunduğu alanın bütün yüksekliğini kaplar. |
@@ -276,17 +308,18 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>Surface okur: 3 bileşen token'ı</summary>
+<summary>Surface okur: 4 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `surface.padding.lg` | 32 px | `space.lg` |
+| `city-window.width.lg` | 480 px |  |
 | `surface.padding.md` | 24 px | `space.md` |
+| `surface.padding.lg` | 32 px | `space.lg` |
 | `surface.radius` | 24 px | `radius.card` |
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `border.control` `icon.primary` `icon.soft` `logo.go` `logo.tofy` `size.content.narrow` `text.default` `text.link` `text.soft` `tilt.paw` `tone.coral.paw` `tone.coral.surface` `tone.dusk.paw` `tone.dusk.surface` `tone.lilac.paw` `tone.lilac.surface` `tone.mint.paw` `tone.mint.surface` `tone.morning.paw` `tone.morning.surface` `tone.night.paw` `tone.night.surface` `tone.paper.paw` `tone.paper.surface` `tone.passport.paw` `tone.passport.surface` `tone.street-light.paw` `tone.street-light.surface` `tone.sun.paw` `tone.sun.surface`
+Doğrudan okuduğu anlamsal değerler: `border.control` `fill.inverse.default` `fill.inverse.pressed` `fill.primary.default` `fill.primary.pressed` `icon.primary` `icon.soft` `logo.go` `logo.tofy` `size.content.narrow` `text.default` `text.link` `text.soft` `tilt.paw` `tone.coral.paw` `tone.coral.surface` `tone.dusk.paw` `tone.dusk.surface` `tone.lilac.paw` `tone.lilac.surface` `tone.mint.paw` `tone.mint.surface` `tone.morning.paw` `tone.morning.surface` `tone.night.paw` `tone.night.surface` `tone.paper.paw` `tone.paper.surface` `tone.passport.paw` `tone.passport.surface` `tone.street-light.paw` `tone.street-light.surface` `tone.sun.paw` `tone.sun.surface`
 
 ## Yakın bileşenler
 

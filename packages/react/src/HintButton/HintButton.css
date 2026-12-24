@@ -9,9 +9,16 @@
 
 .tg-hint-button__hint {
   display: flex;
+  /* Uzun kelime Tofy'nin yanına sığmıyorsa balon altına iner. */
+  flex-wrap: wrap;
   align-items: center;
   max-inline-size: 100%;
   animation: tg-fade var(--tg-motion-fade);
+}
+
+.tg-hint-button__bubble {
+  flex: 1 1 0%;
+  max-inline-size: 100%;
 }
 
 .tg-hint-button__tofy {

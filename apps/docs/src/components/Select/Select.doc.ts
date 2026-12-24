@@ -25,7 +25,7 @@ export default {
   ],
   behavior: [
     { topic: 'Dar pencere', text: 'Liste ekranın altından gelir. Başlığı ve kapatma butonu vardır, aşağı çekince kapanır.' },
-    { topic: 'Uzun liste', text: 'Liste kayar ve seçili satır görünür açılır. Native’de liste baştan açılır.' },
+    { topic: 'Uzun liste', text: 'Liste kayar ve seçili satır görünür açılır. Native’de liste baştan açılır. Elliden çok seçenek `Combobox` ister; geliştirme sırasında konsol bunu söyler.' },
     { topic: 'Uzun ad', text: 'Kesilmez: hem kutuda hem listede alt satıra iner, kutu da onunla uzar.' },
     { topic: 'Salt okunur', text: 'Değer bir yazı olur: seçilir ve kopyalanır. Ok kalkar, liste açılmaz.' },
     { topic: 'Geri alma', text: 'Seçim boşaltılamaz. Boş kalabilecekse "No class" gibi bir seçenek ekle.' },

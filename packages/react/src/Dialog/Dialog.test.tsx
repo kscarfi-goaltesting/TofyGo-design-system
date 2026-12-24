@@ -88,17 +88,14 @@ describe('Dialog', () => {
     await expect.poll(() => dialog().element().closest('.tg-overlay__panel')!.getBoundingClientRect().bottom).toBeCloseTo(700, 0);
   });
 
-  it('klavyeyle açılan pencerenin odağı görünür: halka panelin çevresindedir, fareyle açılınca yoktur', async () => {
-    const { getByRole } = await render(<Report />, { audience: 'adult' });
-    const ring = () => getComputedStyle(document.querySelector('.tg-overlay__panel')!).outlineStyle;
-    await userEvent.click(getByRole('button', { name: 'Delete class' }));
+  it.each([
+    ['klavyeyle açılan pencerenin odağı görünür: halka panelin çevresindedir', 'solid', () => userEvent.tab().then(() => userEvent.keyboard('{Enter}'))],
+    ['fareyle açılan pencerede halka yoktur', 'none', () => userEvent.click(page.getByRole('button', { name: 'Delete class' }))],
+  ])('%s', async (_name, ring, open) => {
+    await render(<Report />, { audience: 'adult' });
+    await open();
     await expect.element(dialog()).toBeVisible();
-    expect(ring()).toBe('none');
-    await userEvent.keyboard('{Escape}');
-    await expect.element(dialog()).not.toBeInTheDocument();
-    await userEvent.keyboard('{Enter}');
-    await expect.element(dialog()).toBeVisible();
-    expect(ring()).toBe('solid');
+    expect(getComputedStyle(document.querySelector('.tg-overlay__panel')!).outlineStyle).toBe(ring);
   });
 
   it('silme penceresinde ilk odak zararsız butondadır: hemen basılan Enter silmez', async () => {

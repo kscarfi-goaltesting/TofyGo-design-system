@@ -1,8 +1,8 @@
 import { use } from 'react';
-import { View, type ViewStyle } from 'react-native';
+import { StyleSheet, View, type ViewStyle } from 'react-native';
 import type { StackProps as CoreStackProps } from '@tofygo/core';
 import { useTokens } from '../TofyProvider/context.ts';
-import { RowContext, useAtLeast, useRowItem } from '../internal/container.tsx';
+import { equalPart, RowContext, useAtLeast, useRowItem } from '../internal/container.tsx';
 import type { NativeProps } from '../internal/native-props.ts';
 
 export interface StackProps extends CoreStackProps, NativeProps {}
@@ -31,7 +31,7 @@ export function Stack({ children, direction = 'vertical', gap = 'sm', align, jus
         },
         rowItem,
         // Yan yana dizide kalan yer eşit paylaşılır. Alt alta dizide taban 0 olursa parça sıfır yüksekliğe iner ve taşar.
-        grow && { flexGrow: 1, flexShrink: 1, flexBasis: around && around !== 'aligned' ? 0 : 'auto' },
+        grow && (around && around !== 'aligned' ? equalPart : styles.grow),
         style,
       ]}
     >
@@ -39,3 +39,5 @@ export function Stack({ children, direction = 'vertical', gap = 'sm', align, jus
     </View>
   );
 }
+
+const styles = StyleSheet.create({ grow: { flexGrow: 1, flexShrink: 1, flexBasis: 'auto' } });

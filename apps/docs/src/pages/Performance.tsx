@@ -12,9 +12,9 @@ import { plainCode } from '../doc/tables.tsx';
 const { totals } = sizes;
 const kb = (value: number) => `${value.toLocaleString('tr', { maximumFractionDigits: 1 })} KB`;
 const budgets: { id: keyof typeof totals; name: string; note: string }[] = [
-  { id: 'icon', name: 'Tek ikon', note: 'Yalnızca kullandığınız ikon gelir.' },
-  { id: 'button', name: 'Yalnızca Button', note: 'Basış, ses ve titreşim dahil.' },
   { id: 'question', name: 'Soru ekranının tamamı', note: 'Çocuğun en çok gördüğü ekran.' },
+  { id: 'button', name: 'Yalnızca Button', note: 'Basış, ses ve titreşim dahil.' },
+  { id: 'icon', name: 'Tek ikon', note: 'Yalnızca kullandığınız ikon gelir.' },
   { id: 'fonts', name: 'Fontlar', note: 'İngilizce ve Türkçe için üç dosya.' },
   { id: 'styles', name: 'Bütün stiller', note: 'Token’lar içinde. Bir kez iner, önbellekte kalır.' },
   { id: 'player', name: 'Tofy’nin oynatıcısı', note: 'Yalnızca Tofy ekrana gelince iner.' },
@@ -87,7 +87,7 @@ export function PerformancePage() {
         </Hero>
       }
     >
-      <Section id="butce" title="Bütçe" lead="Her sayının bir sınırı var. Sınır aşılırsa yayın durur." panel>
+      <Section id="butce" title="Bütçe" lead={`Çocuğun soru ekranı bütün koduyla ${kb(totals.question.kb)}. Her sayının bir sınırı var, aşılırsa yayın durur.`} panel>
         <Budgets />
       </Section>
 

@@ -1045,6 +1045,22 @@
   outline-offset: var(--tg-offset-focus);
 }
 
+.doc-poses {
+  display: grid;
+  gap: var(--tg-space-lg) var(--tg-space-md);
+  /* Telefonda iki sütun, büyük yazıda tek. */
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, max(var(--doc-w-sm), min(45%, var(--doc-w-md)))), 1fr)); /* token-dışı: belge ızgarası */
+}
+
+.doc-poses > li {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: var(--tg-space-xs);
+  font: var(--tg-type-helper);
+  text-align: center;
+}
+
 .doc-bad-tofy {
   transform: scale(1.35, 0.7);
 }

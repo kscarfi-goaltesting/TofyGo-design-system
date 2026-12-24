@@ -2,6 +2,11 @@
 description: "Kod yazan araçların sistemi doğru kullanması için hazırlanan dosyalar."
 icon: robot
 tone: lilac
+keywords:
+  - "mcp"
+  - "ai"
+  - "llms.txt"
+  - "agents.md"
 ---
 
 # Yapay zekâ ile çalışmak

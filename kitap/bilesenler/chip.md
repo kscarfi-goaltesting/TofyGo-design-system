@@ -4,6 +4,7 @@ icon: hand-pointer
 tone: street-light
 keywords:
   - "Chip"
+  - "süzgeç filtre seçilebilir etiket"
   - "Eylem"
   - "Çocuk"
   - "Yetişkin"
@@ -61,7 +62,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -153,6 +154,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
+## Boylar
+
+| Boy | Yükseklik | Köşe | Yan boşluk | Yazı | Varsayılan |
+| --- | --- | --- | --- | --- | --- |
+| **sm** | 40 px | Tam yuvarlak | 16 px | 16 px kalın |  |
+| **md** | 48 px | Tam yuvarlak | 20 px | 18 px kalın | Her ekranda |
+
 ## Davranış
 
 | Durum | Ne olur |
@@ -161,7 +169,9 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Uzun yazı** | Yazı çipin içinde alt satıra iner, kesilmez. Köşe aynı kalır. |
 | **Seçilince** | Onay işareti ikonun yerine gelir. İkon yoksa yeri baştan ayrılmıştır, komşular kaymaz. |
 | **Kaldırma** | Kaldırma butonu ayrı bir butondur. Seçimi değiştirmez. |
-| **Boylar** | `md` 48, `sm` 40 px yüksektir. İkisinde de dokunma alanı 48 px olur. |
+| **Boylar** | `md` 48, `sm` 40 px yüksektir. İkisinde de dokunma alanı 48 px olur, yerini çip kendi ayırır. Aradaki 8 px’i dizinin boşluğu verir. |
+| **Boş hâl** | Yoktur: yazısız çip olmaz. Seçenek kalmadıysa sıranın yerine bir cümle yazılır. |
+| **Hata hâli** | Çipin hata hâli yoktur. Seçim eksikse nedenini grubun altındaki yazı söyler. |
 
 ## Hareket
 
@@ -169,6 +179,85 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | --- | --- | --- |
 | **Basınca** | 2 px iner ve bir ton koyulaşır, bırakınca döner. | `motion.press-in` `motion.press-out` |
 | **Seçilince** | Zemin gelir, onay işareti oturur, ikonsuz çipte yazı yana kayar. | `motion.state` `motion.check` |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="chip.css" %}
+```css
+/* Basınca */
+.chip {
+  transition: transform var(--tg-motion-press-out);
+}
+
+.chip:active {
+  transform: translateY(var(--tg-offset-press));
+  transition: transform var(--tg-motion-press-in);
+}
+
+.chip:active .chip__tone {
+  opacity: 1;
+  transition: opacity var(--tg-motion-press-in);
+}
+
+/* Seçilince */
+.chip__fill {
+  opacity: 0;
+  transition: opacity var(--tg-motion-state);
+}
+
+.chip[data-selected] .chip__fill {
+  opacity: 1;
+}
+
+.chip__mark {
+  animation: tg-settle var(--tg-motion-check) backwards;
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { animate, settleFrom, transition, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Basınca
+<Animated.View
+  style={[
+    { transform: [{ translateY: pressed ? t.offset.press : 0 }] },
+    transition(pressed ? t.motion.pressIn : t.motion.pressOut, 'transform'),
+  ]}
+/>
+
+<Animated.View
+  style={[
+    { opacity: pressed ? 1 : 0 },
+    transition(pressed ? t.motion.pressIn : t.motion.trace, 'opacity'),
+  ]}
+/>
+
+// Seçilince
+<Animated.View
+  style={[
+    { opacity: selected ? 1 : 0 },
+    transition(t.motion.state, 'opacity'),
+  ]}
+/>
+
+<Animated.View style={animate([settleFrom(t.scale.mark), t.motion.check])} />
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -327,27 +416,27 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `chip.fill.pressed` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
 | `chip.fill.selected` | açık `#efe8fb`, koyu `#4a3175` | `surface.selected` |
 | `chip.fill.selected-pressed` | açık `#e3ddfc`, koyu `#5b4386` | `fill.neutral.pressed` |
-| `chip.gap` | 4 px |  |
-| `chip.height.md` | 48 px | `size.control.md` |
+| `chip.gap` | 4 px | `inner.xs` |
 | `chip.height.sm` | 40 px | `size.control.sm` |
-| `chip.padding-block` | 8 px |  |
-| `chip.padding-icon.md` | 12 px |  |
-| `chip.padding-icon.sm` | 8 px |  |
-| `chip.padding.md` | 20 px |  |
-| `chip.padding-remove.md` | 8 px |  |
-| `chip.padding-remove.sm` | 4 px |  |
-| `chip.padding.sm` | 16 px |  |
+| `chip.height.md` | 48 px | `size.control.md` |
+| `chip.padding.sm` | 16 px | `inner.lg` |
+| `chip.padding.md` | 20 px | `inner.xl` |
+| `chip.padding-block` | 8 px | `inner.sm` |
+| `chip.padding-icon.sm` | 8 px | `inner.sm` |
+| `chip.padding-icon.md` | 12 px | `inner.md` |
+| `chip.padding-remove.sm` | 4 px | `inner.xs` |
+| `chip.padding-remove.md` | 8 px | `inner.sm` |
 | `chip.radius` | 9999 px | `radius.full` |
 | `chip.remove-size` | 32 px |  |
 | `chip.text.default` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
 | `chip.text.disabled` | açık `#5f5180`, koyu `#b596e9` | `text.disabled` |
 | `chip.text.plain` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-secondary` |
-| `chip.type.md` | Atkinson Hyperlegible Next 700, 18/1.2 | `type.control.md` |
 | `chip.type.sm` | Atkinson Hyperlegible Next 700, 16/1.2 | `type.control.sm` |
+| `chip.type.md` | Atkinson Hyperlegible Next 700, 18/1.2 | `type.control.md` |
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `line-width.control` `motion.fade` `motion.state` `opacity.hidden` `radius.full` `size.icon.sm`
+Doğrudan okuduğu anlamsal değerler: `line-width.control` `motion.fade` `motion.state` `opacity.hidden` `radius.full` `size.icon.sm` `size.touch`
 
 ## Yakın bileşenler
 

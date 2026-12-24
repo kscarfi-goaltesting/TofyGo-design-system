@@ -27,6 +27,7 @@ export default {
     { topic: 'Basınca', text: 'Basılan yere yakın olan topuz gelir.' },
     { topic: 'Sayfayı kaydırmak', text: 'Parmak yukarı ya da aşağı giderse sayfa kayar, aralık değişmez.' },
     { topic: 'Bildirim', text: '`onChange` her adımda, `onChangeEnd` bırakınca bir kez çağrılır. Liste ikincide süzülür.' },
+    { topic: 'Adım', text: '`max`, adımın tam katı olmalı. Değilse son tam adımda durulur ve geliştirme sırasında konsol söyler.' },
     { topic: 'Kapalıyken', text: 'Seçilen aralık soluk da olsa şeritten ayrılır, değer okunur. Topuz iki temada da parlamaz.' },
     { topic: 'Dar kap', text: 'Şerit kabını doldurur ve onunla kısalır. İki topuzun dokunma alanı küçülmez.' },
     { topic: 'Uzun metin', text: 'Uzun ad alt satıra iner. Aralık tek satırda kalır.' },

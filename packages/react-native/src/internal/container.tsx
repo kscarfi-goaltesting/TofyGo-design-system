@@ -59,6 +59,12 @@ export function useUpTo(most: number): ViewStyle {
  */
 export const restOfRow: ViewStyle = { flexGrow: 1, flexShrink: 1, minWidth: 0 };
 
+/**
+ * Satırda eşit pay: web'deki `flex: 1 1 0`. Taban `flexBasis: 0` ya da `flex: 1` ile yazılmaz. React Native ilk düzenden
+ * sonra değişen `flexBasis` değerini okumaz: ekran dönüp dizi yan yana gelince eski boy yeni en sayılır.
+ */
+export const equalPart: ViewStyle = { flexGrow: 1, flexShrink: 1, width: '0%' };
+
 const rowItem: ViewStyle = { flexShrink: 1, minWidth: 0 };
 // Yoga hizalı dizideki satırı ancak bu sınır varsa daraltır; olmasa uzun yazı kaptan taşar.
 const alignedItem: ViewStyle = { maxWidth: '100%' };

@@ -1,12 +1,13 @@
-import { AvatarGroupTexts, useMessages, type AvatarGroupProps as CoreAvatarGroupProps } from '@tofygo/core';
+import { AvatarGroupTexts, realLimit, useMessages, type AvatarGroupProps as CoreAvatarGroupProps } from '@tofygo/core';
 import { Avatar } from '../Avatar/Avatar.tsx';
 import { cx } from '../internal/cx.ts';
 import type { WebProps } from '../internal/web-props.ts';
 
 export interface AvatarGroupProps extends CoreAvatarGroupProps, WebProps<HTMLUListElement> {}
 
-export function AvatarGroup({ label, avatars, max = Infinity, size = 'md', testID, className, id, ref }: AvatarGroupProps) {
+export function AvatarGroup({ label, avatars, max: most = Infinity, size = 'md', testID, className, id, ref }: AvatarGroupProps) {
   const messages = useMessages(AvatarGroupTexts);
+  const max = realLimit(most) ?? avatars.length;
   const rest = avatars.length - max;
   return (
     // Safari imi kaldırılmış listeyi liste saymaz; rol onu geri verir.

@@ -27,6 +27,11 @@ jobs:
       - uses: ./.github/actions/hazirla
         with:
           tarayici: ${{ matrix.tarayici }}
+      - name: İç içe temalar
+        if: matrix.parca == 1
+        run: node --test packages/tokens/test/nested-modes.test.ts
+        env:
+          TOFYGO_BROWSERS: ${{ matrix.tarayici }}
       - run: node scripts/verify.ts --only web --shard ${{ matrix.parca }}/2
         env:
           TOFYGO_BROWSERS: ${{ matrix.tarayici }}

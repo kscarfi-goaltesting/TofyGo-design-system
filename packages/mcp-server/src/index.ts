@@ -28,7 +28,7 @@ const same = (a: string, b: string) => a.toLowerCase().replace(/[^a-z\d]/g, '') 
 
 /** Aramanın baktığı her şey, tek liste. */
 const everything = ({ components, hooks, tokens, icons, motions, recipes, guides, screens }: Data): Entry<string>[] => [
-  ...components.map((component) => ({ item: `Component ${componentLine(component)}`, name: component.name, words: `${component.words} ${component.text}`, text: `${component.summary} ${component.when.join(' ')}` })),
+  ...components.map((component) => ({ item: `Component ${componentLine(component)}`, name: component.name, words: `${component.words} ${component.text} ${component.summary}`, text: component.when.join(' '), first: true })),
   ...hooks.map(({ name, text, signature }) => ({ item: `Hook ${signature}: ${text}`, name, words: text })),
   ...screens.map(({ name, summary }) => ({ item: `Screen ${name}: ${summary} (get_screen)`, name, words: `screen example page ${summary}` })),
   ...guides.map(({ topic, title, words, body }) => ({ item: `Guide ${topic}: ${title} (get_guide)`, name: topic, words: `${title} ${words}`, text: body })),

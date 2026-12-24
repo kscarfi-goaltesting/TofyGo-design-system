@@ -1,4 +1,4 @@
-import type { AudioAdapterEvent, CreateAudio } from '@tofygo/core';
+import type { AudioAdapter, AudioAdapterEvent, CreateAudio } from '@tofygo/core';
 import { userEvent } from 'vitest/browser';
 import { describe, expect, it, vi } from 'vitest';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
@@ -33,6 +33,14 @@ describe('WordCard', () => {
     await userEvent.keyboard('{Enter}');
     expect(onPress).toHaveBeenCalledTimes(2);
     expect(onSound).toHaveBeenCalledWith('select');
+  });
+
+  it('renksiz kartta çizim lekenin üstündedir, sonuçlanan kartta leke yoktur', async () => {
+    const { container, update } = await render(<WordCard text="key" word="key" />);
+    const ground = () => getComputedStyle(container.querySelector('.tg-word-face__art')!).backgroundColor;
+    expect(ground()).toBe('rgb(215, 203, 247)');
+    await update(<WordCard text="key" word="key" status="correct" />);
+    expect(ground()).toBe('rgba(0, 0, 0, 0)');
   });
 
   it('durum yazıyla da görünür ve kartın adında okunur', async () => {
@@ -90,5 +98,43 @@ describe('WordCard', () => {
     expect(heard()).toEqual([]);
     await update(<WordCard text="key" word="key" />);
     expect(heard().map((node) => node.textContent)).toEqual(['key']);
+  });
+
+  it('çalıcı bir sınıf örneği olabilir; kaynak değişince ya da ses durunca kart yerine iner', async () => {
+    const calls: string[] = [];
+    let send: (event: AudioAdapterEvent) => void = () => {};
+    class Player implements AudioAdapter {
+      play() {
+        calls.push('play');
+      }
+      pause() {
+        calls.push('pause');
+      }
+      seek(position: number) {
+        calls.push(`seek ${position}`);
+      }
+      setRate(rate: number) {
+        calls.push(`rate ${rate}`);
+      }
+      dispose() {
+        calls.push('dispose');
+      }
+    }
+    const createAudio: CreateAudio = (_source, emit) => {
+      send = emit;
+      return new Player();
+    };
+    const { container, getByRole, update } = await render(<WordCard text="key" word="key" audio="cat.mp3" />, { createAudio });
+    await userEvent.click(getByRole('button'));
+    expect(calls).toContain('play');
+    const card = container.querySelector('.tg-word-card')!;
+    const lifted = () => container.querySelectorAll('[data-speaking]').length;
+    send({ type: 'ready', duration: 1 });
+    send({ type: 'playing' });
+    await expect.poll(lifted).toBeGreaterThan(0);
+    await update(<WordCard text="key" word="key" audio="other.mp3" />);
+    await expect.poll(lifted).toBe(0);
+    expect(calls).toContain('dispose');
+    expect(card.isConnected).toBe(true);
   });
 });

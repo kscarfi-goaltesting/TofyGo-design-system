@@ -4,6 +4,7 @@ icon: layer-group
 tone: dusk
 keywords:
   - "Popover"
+  - "açılır kutu küçük panel"
   - "Açılır katman"
   - "Çocuk"
   - "Yetişkin"
@@ -60,7 +61,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -152,6 +153,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
+## Boylar
+
+| Boy | Genişlik | İç boşluk | Varsayılan |
+| --- | --- | --- | --- |
+| **sm** | 280 px | 20 px | Her ekranda |
+| **md** | 360 px | 20 px |  |
+
 ## Davranış
 
 | Durum | Ne olur |
@@ -160,6 +168,8 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Yer yoksa** | İstenen yöne sığmazsa karşı yana geçer, pencerenin dışına taşmaz. |
 | **Uzun içerik** | Panelin içi kayar. Başlık ve kapatma butonu yerinde durur. |
 | **Kapanınca** | Odak, paneli açan butona döner. |
+| **Boş hâl** | Yoktur: söyleyecek bir şey yoksa buton da konmaz. |
+| **Hata hâli** | Kendi hata hâli yoktur. İçerik gelemezse panelin içine bir cümle yazılır. |
 
 ## Hareket
 
@@ -168,6 +178,142 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Açılınca** | Butonun tarafından 16 px yol alarak gelir ve belirir. | `motion.open` `motion.fade` |
 | **Kapanınca** | Geldiği yere daha hızlı döner. | `motion.close` `motion.fade` |
 | **Dar pencerede** | Alttan yükselir, başlığından tutulup aşağı çekilince kapanır. | `motion.sheet` |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="popover.css" %}
+```css
+/* Açılınca */
+.popover__panel {
+  animation:
+    tg-rise var(--tg-motion-open) backwards,
+    tg-fade var(--tg-motion-fade) backwards;
+}
+
+/* Kapanınca */
+.popover[data-closing] {
+  opacity: 0;
+  transform: translateY(var(--tg-offset-enter));
+  transition:
+    transform var(--tg-motion-close),
+    opacity var(--tg-motion-close);
+}
+```
+{% endcode %}
+
+{% code title="Alttan gelen panel" %}
+```css
+.panel {
+  inset-block: auto 0;
+  inline-size: 100%;
+  max-inline-size: none;
+  margin: 0;
+  padding: var(--tg-space-lg) var(--tg-space-md);
+  border: 0;
+  border-radius: var(--tg-radius-card) var(--tg-radius-card) 0 0;
+  background-color: var(--tg-surface-overlay);
+  color: var(--tg-text-default);
+  opacity: 0;
+  transform: translateY(100%);
+
+  /* Kapanırken: yerinden kalkar gibi hızla iner. */
+  transition:
+    transform var(--tg-motion-close),
+    opacity var(--tg-motion-close),
+    display var(--tg-motion-close) allow-discrete,
+    overlay var(--tg-motion-close) allow-discrete;
+}
+
+.panel[open] {
+  opacity: 1;
+  transform: none;
+
+  /* Açılırken: alttan akar. */
+  transition:
+    transform var(--tg-motion-sheet),
+    opacity var(--tg-motion-fade),
+    display var(--tg-motion-sheet) allow-discrete,
+    overlay var(--tg-motion-sheet) allow-discrete;
+
+  @starting-style {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+}
+
+.panel::backdrop {
+  background-color: var(--tg-scrim);
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { animate, fade, rise, transitions, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Açılınca
+<Animated.View style={animate([rise(t.offset.enter), t.motion.open], [fade, t.motion.fade])} />
+
+// Kapanınca
+<Animated.View
+  style={[
+    { opacity: open ? 1 : 0, transform: [{ translateY: open ? 0 : t.offset.enter }] },
+    transitions([t.motion.close, 'transform'], [t.motion.close, 'opacity']),
+  ]}
+/>
+```
+{% endcode %}
+
+{% code title="Alttan gelen panel" %}
+```tsx
+import { useState } from 'react';
+import { Modal, View } from 'react-native';
+import Animated from 'react-native-reanimated';
+import { Button, Stack, Text, animate, slideUp, useTokens } from '@tofygo/react-native';
+
+export default function Panel() {
+  const t = useTokens();
+  const [open, setOpen] = useState(false);
+
+  return (
+    <>
+      <Button variant="secondary" onPress={() => setOpen(true)}>
+        Open
+      </Button>
+      <Modal visible={open} transparent onRequestClose={() => setOpen(false)}>
+        <View style={{ flex: 1, justifyContent: 'flex-end', backgroundColor: t.scrim }}>
+          <Animated.View
+            style={[
+              { padding: t.space.lg, borderTopLeftRadius: t.radius.card, borderTopRightRadius: t.radius.card, backgroundColor: t.surface.overlay },
+              // Alttan akar.
+              animate([slideUp, t.motion.sheet]),
+            ]}
+          >
+            <Stack gap="md">
+              <Text size="question">Next stop: London</Text>
+              <Button onPress={() => setOpen(false)}>Close</Button>
+            </Stack>
+          </Animated.View>
+        </View>
+      </Modal>
+    </>
+  );
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -193,7 +339,9 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | <kbd>Tab</kbd> | Panelin içinde gezer, dışarı çıkmaz. |
 | <kbd>Escape</kbd> | Kapatır, odak butona döner. |
 
+- Klavyeyle açılınca odak halkası panelin çevresinde görünür.
 - Panel açıkken sayfanın kalanı okunmaz.
+- Android geri tuşu ve iOS’ta iki parmakla Z çizmek paneli kapatır.
 - Üstüne gelince açılmaz: dokunmatik ekranda ve klavyede de aynı çalışsın diye dokunuş ister.
 
 ## Kod
@@ -300,9 +448,9 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `popover.padding` | 20 px |  |
-| `popover.width.md` | 360 px |  |
+| `popover.padding` | 20 px | `inner.xl` |
 | `popover.width.sm` | 280 px |  |
+| `popover.width.md` | 360 px |  |
 
 </details>
 

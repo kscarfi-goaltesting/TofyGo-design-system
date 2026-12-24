@@ -11,6 +11,7 @@ const meta = {
   title: 'Ekranlar/Soru',
   component: Question,
   args: {
+    city: 'london',
     questions: [
       {
         id: 'trip',

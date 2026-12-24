@@ -1,22 +1,23 @@
 import { execFile } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { promisify } from 'node:util';
+import { platformCode } from '../packages/mcp-server/src/platform-code.ts';
 import { chromium, chromiumOptions } from './lib/browser.ts';
 import { packAll } from './pack.ts';
 import { serve } from './lib/serve.ts';
 import { catalog, root, tarball, type PackageName } from './lib/site.ts';
 
 /**
- * Paketleri boş bir web ve boş bir telefon projesine kurar: `node scripts/install-test.ts [--web] [--native] [--dir klasör]`.
+ * Paketleri boş bir web ve boş bir telefon projesine kurar: `node scripts/install-test.ts [--web] [--native] [--lint] [--dir klasör]`.
  * Belgedeki her örnek kurulan paketle derlenir. Web'de örnekler sunucuda çizilir, tarayıcıda canlanır, soru ekranı oynanır.
  * Uygulamanın kökü elle yazılmaz: belgedeki kök kodu olduğu gibi kopyalanır. Kopyalayan geliştiricide ne eksikse burada da eksiktir.
  */
 const args = process.argv.slice(2);
 const at = args.indexOf('--dir');
 const work = at >= 0 && args[at + 1] ? resolve(args[at + 1]!) : mkdtempSync(join(tmpdir(), 'tofygo-kurulum-'));
-const wants = (name: string) => args.includes(`--${name}`) || (!args.includes('--web') && !args.includes('--native'));
+const wants = (name: string) => args.includes(`--${name}`) || !['--web', '--native', '--lint'].some((each) => args.includes(each));
 const env = { ...process.env, CI: '1', EXPO_NO_TELEMETRY: '1', EXPO_OFFLINE: '1', NEXT_TELEMETRY_DISABLED: '1' };
 
 /** Kartları ve harfleri her açılışta karıştırır. Sunucuda çizen uygulama karışık sırayı veriyle birlikte gönderir. */
@@ -55,7 +56,16 @@ const { components } = JSON.parse(readFileSync(join(root, 'docs/bilesen-matrisi.
 function copyExamples(dir: string, platform: 'web' | 'native', library: string): Row[] {
   mkdirSync(join(dir, 'examples'), { recursive: true });
   const rows = components.filter((row) => row[platform]);
-  const adapt = (from: string, to: string) => writeFileSync(join(dir, to), readFileSync(from, 'utf8').replaceAll('@tofygo/ui', library));
+  const adapt = (from: string, to: string) => {
+    const code = platformCode(readFileSync(from, 'utf8'), platform);
+    writeFileSync(join(dir, to), code);
+    // Örneğin çağırdığı ses, video ve resim: geliştiricinin kendi dosyasının yerini tutar.
+    for (const [, file] of code.matchAll(/require\('\.\/([^']+)'\)/g)) {
+      const asset = join(dir, dirname(to), file!);
+      mkdirSync(dirname(asset), { recursive: true });
+      cpSync(join(root, file!.endsWith('.webp') ? 'kitap/.gitbook/assets/kapak/button--primary-dar.webp' : 'packages/motion/assets/sound/gecis.m4a'), asset);
+    }
+  };
   for (const { name } of rows) {
     const folder = join(root, 'apps/docs/src/components', name);
     const file = [`${name}.example.${platform}.tsx`, `${name}.${platform}.example.tsx`, `${name}.example.tsx`].map((option) => join(folder, option)).find(existsSync);
@@ -105,7 +115,7 @@ const url = (name: PackageName) => `${store.url}/${tarball(name)}`;
 try {
   await step('Paketler hazır', () => packAll(packages, store.url));
   // Biri düşerse öbürü yine denenir, iki sonuç da görülür.
-  const results = [wants('web') && (() => web(join(work, 'web'))), wants('native') && (() => native(join(work, 'telefon')))];
+  const results = [wants('web') && (() => web(join(work, 'web'))), wants('native') && (() => native(join(work, 'telefon'))), wants('lint') && (() => lint(join(work, 'denetci')))];
   for (const test of results) if (test) await test().catch((error: unknown) => { if (failures.length === 0) { failures.push('beklenmeyen hata'); console.error(error); } });
 } catch (error) {
   if (failures.length === 0) { failures.push('beklenmeyen hata'); console.error(error); }
@@ -229,6 +239,32 @@ async function native(dir: string) {
   }
   cpSync(join(dir, 'dist-android/metadata.json'), join(work, 'metadata.json'));
   await bare(`${dir}-duz`);
+}
+
+/** Belgedeki kod denetçisi: iki ayar dosyası sayfadan olduğu gibi kopyalanır. Bozuk ekranı yakalamalı, doğrusuna dokunmamalıdır. */
+async function lint(dir: string) {
+  mkdirSync(join(dir, 'src'), { recursive: true });
+  const write = (path: string, text: string) => writeFileSync(join(dir, path), text);
+  const shown = (page: string, start: RegExp) => {
+    const [, code] = start.exec(readFileSync(join(root, page), 'utf8')) ?? [];
+    if (!code) throw new Error(`${page} içinde ayar dosyası yok`);
+    return code;
+  };
+  write('package.json', JSON.stringify({ name: 'deneme-denetci', private: true, devDependencies: { '@tofygo/lint': url('lint'), ...versions('eslint', 'typescript-eslint', 'stylelint', 'typescript') } }));
+  write('eslint.config.mjs', shown('kitap/baslangic/kurulum.md', /title="eslint\.config\.mjs" %\}\n```js\n([\s\S]*?)\n```/));
+  write('stylelint.config.mjs', shown('AGENTS.md', /\/\/ stylelint\.config\.mjs\n([\s\S]*?)\n```/));
+  write('src/good.tsx', `export const Good = () => <p style={{ color: 'var(--tg-text-default)' }}>Not yet.</p>;\n`);
+  write('src/bad.tsx', `export const Bad = () => <p style={{ color: '#ff0000' }}>You lost!</p>;\n`);
+  write('src/good.css', '.good { color: var(--tg-text-default); }\n');
+  write('src/bad.css', '.bad { color: #ff0000; }\n');
+  await step('Kod denetçisi: boş projeye npm ile kuruldu', () => install(dir));
+  await step('Kod denetçisi: belgedeki ayarla bozuk ekranı yakaladı, doğrusuna dokunmadı', async () => {
+    await run(dir, 'npx', 'eslint', 'src/good.tsx');
+    await run(dir, 'npx', 'stylelint', 'src/good.css');
+    const caught = async (...command: string[]) => run(dir, 'npx', ...command).then(() => '', (error: { stdout?: string; stderr?: string }) => `${error.stdout}${error.stderr}`);
+    const said = (await caught('eslint', 'src/bad.tsx')) + (await caught('stylelint', 'src/bad.css'));
+    for (const rule of ['tofygo/no-raw-value', 'tofygo/no-forbidden-copy', 'bad.css']) if (!said.includes(rule)) throw new Error(`${rule} yakalanmadı\n${said}`);
+  });
 }
 
 /** Expo'suz React Native (karar 0005): kütüphane Expo'ya ait bir paket istemez. Metro'nun kendisi iki platform için paketler; Gradle ve Xcode koşmaz. */

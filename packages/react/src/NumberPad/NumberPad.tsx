@@ -1,9 +1,9 @@
 import { useState, type ReactNode } from 'react';
-import { NumberPadTexts, useControllableState, useMessages, type NumberPadProps as CoreNumberPadProps } from '@tofygo/core';
+import { NumberPadTexts, useMessages, type NumberPadProps as CoreNumberPadProps } from '@tofygo/core';
 import { BackspaceIcon, CheckIcon } from '@tofygo/icons';
 import { Icon } from '../Icon/Icon.tsx';
-import { useDisabled } from '../internal/disabled.ts';
 import { FieldBox, FieldShell, useField } from '../internal/field.tsx';
+import { useTextEntry } from '../internal/form-field.ts';
 import { usePress } from '../internal/press.ts';
 import type { WebFieldProps, WebProps } from '../internal/web-props.ts';
 
@@ -11,22 +11,18 @@ export interface NumberPadProps extends CoreNumberPadProps, WebProps<HTMLInputEl
 
 const digits = ['1', '2', '3', '4', '5', '6', '7', '8', '9'] as const;
 
-export function NumberPad({ label, value, defaultValue = '', onChange, maxLength, onSubmit, size = 'md', disabled: off, name, form, testID, className, id, ref }: NumberPadProps) {
+export function NumberPad({ label, defaultValue = '', onSubmit, size = 'md', className, id, ref, ...entry }: NumberPadProps) {
   const messages = useMessages(NumberPadTexts);
-  const disabled = useDisabled(off);
+  const submit = (text: string) => void (text && onSubmit?.(text));
+  const { text: typed, setText, disabled, props } = useTextEntry({ ...entry, defaultValue, onSubmit: submit }, [ref]);
   const { ids } = useField({ label, id });
-  const [typed, setTyped] = useControllableState({ value, defaultValue, onChange });
   const [said, setSaid] = useState(false);
-  const write = (raw: string) => {
-    const next = raw.replace(/\D/g, '').slice(0, maxLength);
-    if (next !== typed) setTyped(next);
-  };
+  const write = (raw: string) => setText(raw.replace(/\D/g, '').slice(0, props.maxLength));
   // Odak tuştayken göstergenin değişen değerini okuyucu kendiliğinden söylemez.
   const press = (raw: string) => {
     setSaid(true);
     write(raw);
   };
-  const submit = () => void (typed && onSubmit?.(typed));
   const key = (digit: string) => (
     <Key key={digit} inactive={disabled} onPress={() => press(typed + digit)}>
       {digit}
@@ -51,22 +47,18 @@ export function NumberPad({ label, value, defaultValue = '', onChange, maxLength
       <span className="tg-number-pad" data-size={size}>
         <FieldBox size={size === 'lg' ? 'xl' : 'lg'} disabled={disabled}>
           <input
-            ref={ref}
+            {...props}
             id={ids.control}
             className="tg-field__control tg-number-pad__value"
             // Telefonun kendi klavyesi açılmaz: tuşlar zaten ekranda.
             inputMode="none"
             autoComplete="off"
-            value={typed}
             onChange={(event) => {
               setSaid(false);
               write(event.target.value);
             }}
-            onKeyDown={(event) => event.key === 'Enter' && submit()}
-            disabled={disabled}
-            name={name}
-            form={form}
-            data-testid={testID}
+            // Yapıştırılan boşluk ve çizgi ayıklanır, sınırı `write` koyar.
+            maxLength={undefined}
           />
         </FieldBox>
         <span
@@ -82,7 +74,7 @@ export function NumberPad({ label, value, defaultValue = '', onChange, maxLength
           {onSubmit ? remove : <span />}
           {key('0')}
           {onSubmit ? (
-            <Key label={messages.submit} look="submit" inactive={disabled || !typed} onPress={submit}>
+            <Key label={messages.submit} look="submit" inactive={disabled || !typed} onPress={() => submit(typed)}>
               {(presses) => <Icon icon={CheckIcon} size="md" tone="inherit" playKey={presses} />}
             </Key>
           ) : (

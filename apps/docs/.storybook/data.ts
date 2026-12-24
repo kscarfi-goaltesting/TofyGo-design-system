@@ -1,6 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { createCssVariablesTheme, createHighlighter } from 'shiki';
 import type { Plugin } from 'vite';
+// Kitap ve yapay zekâ sunucusu da aynı işlevi okur; sunucu paketi kendi klasörünün dışından alamaz.
+// eslint-disable-next-line tofygo/no-deep-import
+import { platformCode } from '../../../packages/mcp-server/src/platform-code.ts';
 import { readApi } from '../../../scripts/lib/api.ts';
 
 const api = 'virtual:tofygo/api';
@@ -14,9 +17,6 @@ export async function highlight(code: string, lang: 'tsx' | 'css' | 'bash' | 'js
   highlighter ??= createHighlighter({ themes: [theme], langs: ['tsx', 'css', 'bash', 'json'] });
   return (await highlighter).codeToHtml(code.trim(), { lang, theme: 'tofygo' });
 }
-
-/** Belgede iki sekme: aynı örnek, yalnızca paket adı değişir. */
-export const forPlatform = (code: string, library: 'react' | 'react-native') => code.replaceAll("'@tofygo/ui'", `'@tofygo/${library}'`).trim();
 
 /**
  * Belge sayfalarının verisi.
@@ -44,11 +44,11 @@ export default function tofygoData(): Plugin {
       }
       if (!id.endsWith('?code')) return null;
       const source = readFileSync(id.slice(0, -'?code'.length), 'utf8');
-      const entry = async (library: 'react' | 'react-native') => {
-        const text = forPlatform(source, library);
+      const entry = async (platform: 'web' | 'native') => {
+        const text = platformCode(source, platform).trim();
         return { text, html: await highlight(text) };
       };
-      return `export default ${JSON.stringify({ web: await entry('react'), native: await entry('react-native') })};`;
+      return `export default ${JSON.stringify({ web: await entry('web'), native: await entry('native') })};`;
     },
     hotUpdate({ file }) {
       if (!/\/packages\/(?:core\/src\/components|react(?:-native)?\/src)\/.*\.tsx?$/.test(file)) return;

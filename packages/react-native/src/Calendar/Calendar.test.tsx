@@ -1,3 +1,4 @@
+import { Dimensions, StyleSheet } from 'react-native';
 import { fireEvent, userEvent } from '@testing-library/react-native';
 import { today } from '@tofygo/core';
 import { render } from '../../test/render.tsx';
@@ -34,6 +35,16 @@ describe('Calendar', () => {
     const { getByText, queryByRole } = await show(312);
     expect(getByText('Mon', { includeHiddenElements: true })).toBeOnTheScreen();
     expect(queryByRole('radio')).toBeNull();
+  });
+
+  it('iki kat yazıda gün adı kısaltılmaz, yedisi birlikte küçülür', async () => {
+    jest.spyOn(Dimensions, 'get').mockReturnValue({ width: 360, height: 800, scale: 3, fontScale: 2 });
+    const { getByText } = await show(312);
+    const sizes = ['Mon', 'Tue', 'Wed', 'Sun'].map((name): number => StyleSheet.flatten(getByText(name, { includeHiddenElements: true }).props.style).fontSize);
+    expect(new Set(sizes).size).toBe(1);
+    // Kutu 48 px, en geniş ad yazı boyunun 2,1 katı.
+    expect(sizes[0]! * 2 * 2.1).toBeCloseTo(48);
+    jest.restoreAllMocks();
   });
 
   it('bugünün kelimesi hücrede değil adındadır', async () => {

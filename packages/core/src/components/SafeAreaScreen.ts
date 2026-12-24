@@ -1,3 +1,4 @@
+import type { CityName } from '@tofygo/art';
 import type { ReactNode } from 'react';
 import type { CommonProps } from './shared.ts';
 import type { SurfacePaw, SurfaceTone } from './Surface.ts';
@@ -16,6 +17,8 @@ export interface SafeAreaScreenProps extends CommonProps {
   tone?: SurfaceTone | undefined;
   /** Köşeden taşan dev pati izi. Ekranda bir tane bulunur. */
   paw?: SurfacePaw | undefined;
+  /** Dev izin parmakları pencere olur: bir günün dört şehri. Verilen şehir kendi saatinin parmağındadır. `paw` ile birlikte verilir. */
+  city?: CityName | undefined;
   /** Yalnızca native'de etkilidir: içerik uzunsa kayar. Web'de sayfa zaten kayar. */
   scroll?: boolean | undefined;
   /** Altta sabit duran parça, çoğunlukla ActionBar. */

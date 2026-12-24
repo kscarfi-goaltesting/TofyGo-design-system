@@ -156,10 +156,17 @@ const neighbourFiles: Record<NeighbourName, string> = {
 }
 
 const poseFiles: Record<PoseName, string> = {
-  passport: 'defter-uzatma',
-  suitcase: 'valiz',
-  map: 'harita-okuma',
-  waiting: 'bekleme',
+  passport: 'R17-defter-uzatma',
+  suitcase: 'R17-valiz',
+  map: 'R17-harita-okuma',
+  waiting: 'R17-bekleme',
+  reading: 'R4B-okuma',
+  writing: 'R4B-yazma',
+  sign: 'R4C-bos-levha',
+  istanbul: 'R5-istanbul',
+  london: 'R5-londra',
+  'new-york': 'R5-new-york',
+  tokyo: 'R5-tokyo',
 }
 
 const patternFiles: Record<PatternName, string> = { night: 'gece', day: 'gunduz' }
@@ -252,7 +259,7 @@ export const drawings: readonly Drawing[] = [
   ...poseNames.map<Drawing>((name) => ({
     family: 'pose',
     name,
-    source: `tofy/svg/TofyGo-R17-${poseFiles[name]}.svg`,
+    source: `tofy/svg/TofyGo-${poseFiles[name]}.svg`,
     simplify: { tolerance: 0.3, grid: 2 },
     compareSize: 1200,
     nativeSize: 1200,

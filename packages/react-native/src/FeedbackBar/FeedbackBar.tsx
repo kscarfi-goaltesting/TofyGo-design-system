@@ -2,7 +2,7 @@ import { memo, use, useEffect, useEffectEvent, useRef, useState } from 'react';
 import { StyleSheet, Text, useWindowDimensions, View, type HostInstance } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
-import { answerMoment, FeedbackBarTexts, timing, useMessages, usePresence, type FeedbackBarProps as CoreFeedbackBarProps } from '@tofygo/core';
+import { answerMoment, feedbackWords, FeedbackBarTexts, timing, useMessages, usePresence, type FeedbackBarProps as CoreFeedbackBarProps } from '@tofygo/core';
 import { CheckCircleIcon, LightbulbIcon, NotYetIcon } from '@tofygo/icons';
 import { Button } from '../Button/Button.tsx';
 import { Icon } from '../Icon/Icon.tsx';
@@ -15,6 +15,7 @@ import { useInterrupt } from '../internal/interrupt.tsx';
 import { BesideLine } from '../internal/line-box.tsx';
 import { animate, fade, fadeOut, slideDown, slideUp } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
+import { textScale } from '../internal/text-scale.ts';
 
 export interface FeedbackBarProps extends CoreFeedbackBarProps, NativeProps {}
 
@@ -48,7 +49,7 @@ export function FeedbackBar({ testID, style, ref, ...content }: FeedbackBarProps
 
 /** Kapanırken son içeriğiyle kalır: `kind` boşalınca yeniden çizilmez. */
 const Panel = memo(
-  function Panel({ kind, title, message, actionLabel, onAction, tofy = true }: Omit<FeedbackBarProps, 'testID' | 'style' | 'ref'>) {
+  function Panel({ kind, onAction, tofy = true, ...content }: Omit<FeedbackBarProps, 'testID' | 'style' | 'ref'>) {
     const messages = useMessages(FeedbackBarTexts);
     const effects = useEffects();
     const t = useTokens();
@@ -64,7 +65,7 @@ const Panel = memo(
     const speak = useEffectEvent((now: Kind) => {
       effects.sound(now === 'revealed' ? 'hint' : now);
       effects.haptic(now === 'correct' || now === 'not-yet' ? now : 'tap');
-      announce([title ?? messages[now], message].filter(Boolean).join(' '));
+      announce([feedbackWords(messages, { ...content, kind: now }).title, content.message].filter(Boolean).join(' '));
     });
     useEffect(() => {
       if (!kind) return;
@@ -75,6 +76,7 @@ const Panel = memo(
     useInterrupt(!settled, () => setSettled(true));
 
     if (!kind) return null;
+    const { title, action: label } = feedbackWords(messages, { ...content, kind });
     const token = t.feedbackBar;
     const moment = answerMoment(kind).steps.find((step) => step.part === 'tofy');
     const delay = t.delay.answer;
@@ -105,20 +107,20 @@ const Panel = memo(
             <TofyStage motion={kind} delay={moment.start} alt="" style={{ alignSelf: 'flex-end', marginTop: room - side * (1 - trim.bottom), marginBottom: -side * trim.bottom, marginLeft: -side * trim.start, marginRight: -side * trim.end, flexShrink: 0 }} />
           )}
           {/* Sınır yazıyla birlikte büyür: büyük yazıda cümle harf harf inmez, Tofy'nin altına geçer. */}
-          <View style={[styles.text, { minWidth: token.textWidth * window.fontScale }]}>
+          <View style={[styles.text, { minWidth: token.textWidth * textScale(t.type.body.fontSize, window.fontScale) }]}>
             {/* İkon yazının ilk satırıyla ortalanır. */}
-            <View style={[styles.title, { gap: t.space.xs, minHeight: t.size.icon.md, paddingTop: Math.max(0, (t.size.icon.md - t.type.card.narrow.lineHeight * window.fontScale) / 2) }]}>
+            <View style={[styles.title, { gap: t.space.xs, minHeight: t.size.icon.md, paddingTop: Math.max(0, (t.size.icon.md - t.type.card.narrow.lineHeight * textScale(t.type.card.narrow.lineHeight, window.fontScale)) / 2) }]}>
               <BesideLine type={t.type.card.narrow}>
                 <Icon {...icons[kind]} size="md" />
               </BesideLine>
               <View style={styles.shrink}>
-                <Text style={[titleType, { color: t.text.default }]}>{title ?? messages[kind]}</Text>
+                <Text style={[titleType, { color: t.text.default }]}>{title}</Text>
               </View>
             </View>
-            {message && <Text style={[t.type.body, { marginTop: t.space.xs, color: t.text.default }]}>{message}</Text>}
+            {content.message && <Text style={[t.type.body, { marginTop: t.space.xs, color: t.text.default }]}>{content.message}</Text>}
           </View>
           <Button ref={action} onPress={onAction} fullWidth={!wide} style={wide ? styles.centered : styles.line}>
-            {actionLabel ?? messages[`${kind}-action`]}
+            {label}
           </Button>
         </View>
       </Animated.View>

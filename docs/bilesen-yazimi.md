@@ -100,6 +100,7 @@ export function Chip({ children, selected, onPress, size = 'md', disabled, testI
 - Kırılım ekrana değil kaba bakar: `@container (min-width: tg(breakpoint.md))`. Kap olan bileşen `container: tg / inline-size` alır.
 - Sabit boyda taşma olmasın: `inline-size: var(--_size); max-inline-size: 100%`. Esneyen parçada `min-inline-size: 0`.
 - Başka bileşenin kök sınıfını ezme. Onu bir kaba koy, kabı düzenle. İçindeki rengi değiştirmek için anlamsal değişkeni ez; bileşen token'ları ancak aynı öğede `data-theme` varsa yeniden hesaplanır.
+- **Işıklı parça:** sarı, yeşil, mercan ya da kâğıt zeminli kart ve sonuçlanan şık koyu temada da açık temanın rengini taşır. Web'de zemini çizen öğeye `data-lit` ver; yazı rengini de o öğede yaz, yoksa dıştaki temanınkini alır. Native'de `useLitTokens(on)` kartın kendi rengini, `<Lit on>` içindekilerinkini verir; `PressBox` sağlayıcının dışında kalır, halkası çevrenin rengindedir. Tam ekran zemin ışıklı olmaz (0007).
 - Bileşen CSS dosyası TypeScript'ten alınmaz.
 - Kap olan bileşen (`container: tg / inline-size`) `contain-intrinsic-inline-size` satırından sonra `min-inline-size: 0` alır. Yoksa ızgaranın içinde daralmaz.
 - Tam ekran boyu `min-block-size: var(--tg-screen-height, 100dvh)`. Çerçeve ve bölme içinde bu değişken yeniden verilir.
@@ -113,6 +114,7 @@ export function Chip({ children, selected, onPress, size = 'md', disabled, testI
 |---|---|
 | `usePress` + `tg-press` | Basış, ses, titreşim, 48 px dokunma alanı, tetikleyici bağı. `--_pressed`, `--_radius`, `--_line` ister |
 | `<span className="tg-state" data-visible>` | Durum rengi katmanı: `--_state-fill`, `--_state-border`, `--_state-line` |
+| `data-lit`, native'de `Lit` ve `useLitTokens` | Koyu temada ışıklı kalan parça |
 | `Mark` | Onay işareti: eğik gelir, düz oturur. `turn`: bir tur dönen ok |
 | `PawGlyph` | Dört parmak ve yastık |
 | `useField`, `FieldShell`, `FieldBox`, `tg-field__control` | Form alanının iskeleti |
@@ -298,7 +300,7 @@ export const Overview: Story = { render: () => <Stack gap="lg">…</Stack> };
 - İlk hikâye en sade hâlidir. Her anlamlı durum kendi hikâyesi olur. `Overview` bütün görünüm, boy ve durumları tek ekranda gösterir.
 - Yalnızca yetişkin bileşeninde `parameters: { audience: 'adult' }`. Kenardan kenara duran bileşende `parameters: { bleed: true }`. Kabını doldurmayan küçük bileşende `parameters: { center: true }`: belge sahnesinde ve kural çizimlerinde ortada durur. Öbürleri sahneyi doldurur.
 - Açık katman (Dialog, menü) hikâyesinde açık hâli de gösterilir.
-- Denetçinin bir kuralı bu hikâyede geçersizse nedeni yazılır: `parameters: { audit: { ignore: ['target'], why: '…' } }`. Kolay yol diye kullanılmaz.
+- Denetçinin bir kuralı bu hikâyede geçersizse nedeni yazılır: `parameters: { audit: { ignore: ['target'], why: '…' } }`. Kolay yol diye kullanılmaz. `previewOnly: true` kuralı yalnızca native önizlemede kapatır.
 
 ## Belge
 
@@ -363,6 +365,10 @@ Altı örnek `apps/docs/src/screens/` içindedir. Hepsi tek dosyadır ve iki pla
 
 ## Daha önce yapılmış hatalar
 
+- Esnek kutudaki yazıya `min-inline-size: 0` verildi, iki kat yazıda kelime harf ortasından bölündü. Doğrusu: kaba `flex-wrap: wrap`, yazıya `flex: 1 1 0%; min-inline-size: auto; max-inline-size: 100%`. Yazının kabı ızgaraysa `minmax(0, 1fr)` en uzun kelimeyi gizler, `flex-direction: column` kullanılır. Alta inecek yer yoksa `internal/whole.tsx` yazıyı küçültür. `node scripts/audit.ts --rules word` ölçer.
+- Native'de sarılan satırın hücrelerine taban 0 verildi (`flex: 1`), ikinci satır kabın dışına düştü. Hücreler sığmıyorsa her birine kendi en az eni `width` ile verilir (`NavigationBar`).
+- Native'de ölçüden gelen genişlik `flexBasis` ile verildi, ilk düzenden sonra okunmadı. `width` ile verilir (`internal/container.tsx`, `equalPart`).
+- Sayı ile birimi iki satıra düştü ("10 / MB"). Araya bölünmez boşluk (`\u00a0`) konur.
 - Sekmenin kimliği gösterilen addan üretildi. Addaki boşluk `aria-controls`'u bozdu: kimlik sıra numarasıyla kurulur.
 - Küçük boyun dokunma alanı kayan bir kutuda kesildi. Pay kutunun kendi dolgusuna konur.
 - `useLocale()` metin vermez, dil verir. Metin `useMessages(XTexts)` ile gelir.

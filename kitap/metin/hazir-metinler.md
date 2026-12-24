@@ -11,7 +11,47 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Hazır metinler
 
-Bileşenler 318 sözü hazır taşır. Sayı ve şehir adı geçen satırlarda örnek değer vardır. Birini değiştirmek için `TofyProvider` bileşenine `messages` verin.
+Bileşenler 332 sözü hazır taşır. Sayı ve şehir adı geçen satırlarda örnek değer vardır. Birini değiştirmek için `TofyProvider` bileşenine `messages` verin.
+
+## Kendi butonunuzda
+
+Ortak sözler uygulamanın kendi parçalarında da kullanılır. Sağlayıcının dili değişince söz de değişir.
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="CloseButton.tsx" %}
+```tsx
+import { CloseIcon } from '@tofygo/icons';
+import { commonTexts, IconButton, useMessages } from '@tofygo/react';
+
+export function CloseButton({ onClose }: { onClose: () => void }) {
+  const { close } = useMessages(commonTexts);
+  return <IconButton icon={CloseIcon} label={close} onPress={onClose} />;
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="CloseButton.tsx" %}
+```tsx
+import { CloseIcon } from '@tofygo/icons';
+import { commonTexts, IconButton, useMessages } from '@tofygo/react-native';
+
+export function CloseButton({ onClose }: { onClose: () => void }) {
+  const { close } = useMessages(commonTexts);
+  return <IconButton icon={CloseIcon} label={close} onPress={onClose} />;
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Ortak sözler
 
@@ -30,8 +70,6 @@ Bileşenler 318 sözü hazır taşır. Sayı ve şehir adı geçen satırlarda �
 | `optional` | optional | isteğe bağlı |
 | `selected` | selected | seçili |
 | `today` | Today | Bugün |
-| `yesterday` | Yesterday | Dün |
-| `tomorrow` | Tomorrow | Yarın |
 | `position` | 3 of 10 | 10 içinden 3. |
 
 ## AvatarGroup
@@ -131,6 +169,7 @@ Bileşenler 318 sözü hazır taşır. Sayı ve şehir adı geçen satırlarda �
 | `loading` | Loading the list | Liste yükleniyor |
 | `results` | 3 results | 3 sonuç |
 | `empty` | No match. Try fewer letters. | Sonuç yok. Daha az harf yaz. |
+| `more` | Keep typing to see more. | Devamı için yazmayı sürdür. |
 
 ## Calendar
 
@@ -399,6 +438,7 @@ Bileşenler 318 sözü hazır taşır. Sayı ve şehir adı geçen satırlarda �
 | `moved` | Place 3 of 5: London | 3. sıra, toplam 5: London |
 | `earlier` | Move earlier: 3 | Öne al: 3 |
 | `later` | Move later: 3 | Arkaya al: 3 |
+| `result` | 3 of 10 in place. Not yet. | 10 kareden 3 tanesi yerinde. Henüz değil. |
 | `correct` | In place | Yerinde |
 | `not-yet` | Not yet | Henüz değil |
 
@@ -424,12 +464,14 @@ Bileşenler 318 sözü hazır taşır. Sayı ve şehir adı geçen satırlarda �
 | --- | --- | --- |
 | `correct` | Yes! That’s the one. | Evet! İşte bu. |
 | `not-yet` | Not yet. Listen once more. | Henüz değil. Bir daha dinle. |
+| `not-yet-silent` | Not yet. Look once more. | Henüz değil. Bir daha bak. |
 | `hint` | Let’s look at it together. | Gel, birlikte bakalım. |
 | `revealed` | This is the one. | Cevap bu. |
 | `correct-action` | Next | Sonraki |
 | `not-yet-action` | Listen | Dinle |
 | `hint-action` | Show a hint | İpucu göster |
 | `revealed-action` | Next | Sonraki |
+| `again-action` | Try again | Yeniden dene |
 
 ## HintButton
 
@@ -506,6 +548,7 @@ Bileşenler 318 sözü hazır taşır. Sayı ve şehir adı geçen satırlarda �
 | --- | --- | --- |
 | `left` | Left side | Sol taraf |
 | `right` | Right side | Sağ taraf |
+| `keyboard` | Use arrow keys to move, Space to pick. | Ok tuşlarıyla gez, Boşluk tuşuyla seç. |
 | `selected` | Picked: 3. Now pick its pair. | Seçildi: 3. Şimdi eşini seç. |
 | `matched` | 3: pair found. | 3: eşi bulundu. |
 | `not-yet` | Not a pair yet. | Henüz eş değil. |
@@ -628,6 +671,17 @@ Bileşenler 318 sözü hazır taşır. Sayı ve şehir adı geçen satırlarda �
 | `walk` | Tofy is walking. | Tofy yürüyor. |
 | `pass-by` | Tofy walks past, leaving paw prints. | Tofy iz bırakarak yürüyüp geçiyor. |
 | `rest` | Tofy sits and rests, eyes closed. | Tofy oturmuş, gözleri kapalı dinleniyor. |
+| `passport` | Tofy holds out a purple passport. | Tofy mor bir pasaport uzatıyor. |
+| `suitcase` | Tofy packs a purple suitcase. | Tofy mor bir valiz hazırlıyor. |
+| `map` | Tofy looks at a map. | Tofy haritaya bakıyor. |
+| `waiting` | Tofy sits and looks up. | Tofy oturmuş, yukarı bakıyor. |
+| `reading` | Tofy reads a purple book. | Tofy mor bir kitap okuyor. |
+| `writing` | Tofy writes with a yellow pencil. | Tofy sarı bir kalemle yazıyor. |
+| `sign` | Tofy holds a blank sign. | Tofy boş bir levha tutuyor. |
+| `istanbul` | Tofy holds up a simit. | Tofy bir simit kaldırıyor. |
+| `london` | Tofy holds a purple umbrella. | Tofy mor bir şemsiye tutuyor. |
+| `new-york` | Tofy holds a basketball. | Tofy bir basketbol topu tutuyor. |
+| `tokyo` | Tofy holds a wrapped lunch. | Tofy bohçaya sarılı öğle yemeği tutuyor. |
 | `greet` | Say hi to Tofy | Tofy’ye selam ver |
 
 ## SpeechBubble
@@ -672,7 +726,7 @@ Bileşenler 318 sözü hazır taşır. Sayı ve şehir adı geçen satırlarda �
 | --- | --- | --- |
 | `title` | Ask a grown-up | Bir büyüğünü çağır |
 | `description` | This part is for grown-ups. | Bu bölüm yetişkinler için. |
-| `question` | What is 3 × 10? | 3 × 10 kaç eder? |
+| `question` | What is 3 × 10? | 3 × 10 kaç eder? |
 | `answer` | Answer | Cevap |
 | `not-yet` | Not yet. Here is a new question. | Henüz değil. Yeni bir soru geldi. |
 

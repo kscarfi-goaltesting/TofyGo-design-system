@@ -2,6 +2,9 @@
 description: "Çocuğa, ebeveyne ve öğretmene nasıl konuşuruz."
 icon: pen
 tone: coral
+keywords:
+  - "copy"
+  - "ton"
 ---
 
 # Metin yazmak

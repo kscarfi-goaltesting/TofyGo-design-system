@@ -2,6 +2,11 @@
 description: "Ağır kalkar, hızlı basar, iz bırakır."
 icon: wave-square
 tone: dusk
+keywords:
+  - "animasyon"
+  - "animation"
+  - "motion"
+  - "easing"
 ---
 
 # Hareket

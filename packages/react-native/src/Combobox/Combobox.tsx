@@ -1,6 +1,6 @@
 import { use, useEffect, useId, useRef, useState } from 'react';
 import { Keyboard, ScrollView, StyleSheet, useWindowDimensions, View, type ScrollViewInstance, type TextInputInstance } from 'react-native';
-import { ComboboxTexts, SearchFieldTexts, searchItems, useControllableState, useLoadingDelay, useMessages, type ChoiceOption, type ComboboxProps as CoreComboboxProps } from '@tofygo/core';
+import { ComboboxTexts, firstRows, SearchFieldTexts, searchItems, useControllableState, useLoadingDelay, useMessages, type ChoiceOption, type ComboboxProps as CoreComboboxProps } from '@tofygo/core';
 import { CloseCircleIcon } from '@tofygo/icons';
 import { SearchField } from '../SearchField/SearchField.tsx';
 import { useEffects, useTokens } from '../TofyProvider/context.ts';
@@ -87,6 +87,7 @@ function Options({ id, label, options, value, onSearch, loading = false, emptyMe
   const [longest, setLongest] = useState(0);
   const phase = useLoadingDelay(loading);
   const found = onSearch ? options : searchItems(options, query, (option) => option.label);
+  const { rows, more } = firstRows(found);
 
   // Ekran okuyucuda imleç önce panelin başlığını okur.
   useTypeOnOpen(input, !preview && !reads);
@@ -120,7 +121,7 @@ function Options({ id, label, options, value, onSearch, loading = false, emptyMe
         {found.length > 0 ? (
           <OptionList
             label={label}
-            options={found}
+            options={rows}
             value={value}
             size="md"
             onChoose={onChoose}
@@ -131,6 +132,7 @@ function Options({ id, label, options, value, onSearch, loading = false, emptyMe
         ) : (
           query === '' && <OptionNotice>{emptyMessage}</OptionNotice>
         )}
+        {more && <OptionNotice>{messages.more}</OptionNotice>}
       </ScrollView>
     </View>
   );

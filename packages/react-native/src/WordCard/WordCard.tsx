@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 import { useMessages, WordCardTexts, type WordCardProps as CoreWordCardProps } from '@tofygo/core';
-import { useTokens } from '../TofyProvider/context.ts';
 import { useUpTo } from '../internal/container.tsx';
+import { Lit, useLitTokens } from '../internal/lit.tsx';
 import type { NativeProps } from '../internal/native-props.ts';
 import { PressBox } from '../internal/press.tsx';
 import { StateLayer } from '../internal/StateLayer.tsx';
@@ -12,7 +12,8 @@ export interface WordCardProps extends CoreWordCardProps, NativeProps {}
 
 export function WordCard({ text, word, source, onPress, status = 'idle', audio, size = 'md', testID, style, ref }: WordCardProps) {
   const messages = useMessages(WordCardTexts);
-  const t = useTokens();
+  const lit = status === 'correct' || status === 'not-yet';
+  const t = useLitTokens(lit);
   const sound = useWordAudio(audio);
   const token = t.wordCard;
   const upTo = useUpTo(token.maxWidth[size]);
@@ -32,10 +33,10 @@ export function WordCard({ text, word, source, onPress, status = 'idle', audio, 
   // Yalnızca kelimeyse İngilizce okunur. Durum arayüz dilindedir, native'de ad tek dil taşır.
   const name = mark ? `${text}, ${messages[mark]}` : text;
   const inside = (
-    <>
+    <Lit on={lit}>
       <StateLayer {...faceState(t, mark)} radius={token.radius} boxLine={line} />
-      <WordFace text={text} word={word} source={source} size={size} speaking={sound.speaking} />
-    </>
+      <WordFace text={text} word={word} source={source} size={size} speaking={sound.speaking} spot={!lit} />
+    </Lit>
   );
   return (
     <View ref={ref} testID={testID} style={[upTo, style]}>
@@ -48,12 +49,14 @@ export function WordCard({ text, word, source, onPress, status = 'idle', audio, 
           {inside}
         </View>
       )}
-      <FaceBadge status={mark} label={mark ? messages[mark] : undefined} />
-      {sound.has && (
-        <View style={[styles.audio, { bottom: padding }]}>
-          <ListenButton audio={sound} text={text} />
-        </View>
-      )}
+      <Lit on={lit}>
+        <FaceBadge status={mark} label={mark ? messages[mark] : undefined} />
+        {sound.has && (
+          <View style={[styles.audio, { bottom: padding }]}>
+            <ListenButton audio={sound} text={text} />
+          </View>
+        )}
+      </Lit>
     </View>
   );
 }

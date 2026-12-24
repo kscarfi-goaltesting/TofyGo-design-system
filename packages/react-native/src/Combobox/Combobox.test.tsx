@@ -116,4 +116,16 @@ describe('Combobox', () => {
     expect(queryByRole('searchbox', hidden)).toBeNull();
     expect(queryByRole('button', { name: 'Clear' })).toBeNull();
   });
+
+  it('bin seçenekte yüz satır çizilir; sonu yazmaya devam etmeyi söyler', async () => {
+    const many = Array.from({ length: 1000 }, (_, index) => ({ value: String(index), label: `City ${index}` }));
+    const { getByRole, getAllByLabelText, getByText, queryByText } = await render(<Combobox label="City" options={many} />);
+    await user.press(getByRole('combobox', { name: 'City' }));
+    await waitFor(() => expect(getByRole('searchbox', hidden)).toBeTruthy());
+    expect(getAllByLabelText(/^City \d+$/, hidden)).toHaveLength(100);
+    expect(getByText('Keep typing to see more.', hidden)).toBeTruthy();
+    await fireEvent.changeText(getByRole('searchbox', hidden), 'city 999');
+    expect(getAllByLabelText(/^City \d+$/, hidden)).toHaveLength(1);
+    expect(queryByText('Keep typing to see more.', hidden)).toBeNull();
+  });
 });

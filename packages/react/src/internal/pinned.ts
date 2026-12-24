@@ -50,11 +50,19 @@ export function usePinned(ref: RefObject<HTMLElement | null>, enabled = true): v
       report(scroller, bar, loose ? 0 : (bar.querySelector<HTMLElement>('[data-covers]') ?? bar).offsetHeight);
     };
     measure();
+    // Firefox yarısı görünen öğeye odaklanınca kaydırmaz, öğenin altı çubuğun arkasında kalır. Öbürleri kendisi kaydırır: bir kare sonra bakılınca iş kalmamıştır.
+    const reveal = () =>
+      requestAnimationFrame(() => {
+        const focused = document.activeElement;
+        if (focused?.matches(':focus-visible') && !bar.contains(focused) && scrollerOf(focused) === scroller) focused.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      });
+    scroller.addEventListener('focusin', reveal);
     const observer = new ResizeObserver(measure);
     observer.observe(bar);
     if (scroller !== document.documentElement) observer.observe(scroller);
     window.addEventListener('resize', measure);
     return () => {
+      scroller.removeEventListener('focusin', reveal);
       observer.disconnect();
       window.removeEventListener('resize', measure);
       report(scroller, bar, 0);

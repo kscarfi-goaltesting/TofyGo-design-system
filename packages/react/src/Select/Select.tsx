@@ -2,21 +2,22 @@ import { use, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'reac
 import { ListBox } from 'react-aria-components/ListBox';
 import { setInteractionModality } from 'react-aria/useFocusVisible';
 import { Button, Select as AriaSelect } from 'react-aria-components/Select';
-import { SelectTexts, timing, useControllableState, useMessages, useTypeahead, type SelectProps as CoreSelectProps } from '@tofygo/core';
+import { SelectTexts, timing, useControllableState, useMessages, useTypeahead, warnOnce, type SelectProps as CoreSelectProps } from '@tofygo/core';
 import { ChevronDownIcon } from '@tofygo/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { useEffects } from '../TofyProvider/context.ts';
 import { useDisabled } from '../internal/disabled.ts';
 import { FieldBox, FieldShell, useField } from '../internal/field.tsx';
+import { useFormField } from '../internal/form-field.ts';
 import { optionRows, optionSizes } from '../internal/option-list.tsx';
 import { AnchoredLayer } from '../internal/overlay.tsx';
 import { PreviewContext } from '../internal/preview.ts';
-import { useMergedRef } from '../internal/refs.ts';
 import type { WebFieldProps, WebProps } from '../internal/web-props.ts';
 
 export interface SelectProps extends CoreSelectProps, WebProps<HTMLButtonElement>, WebFieldProps {}
 
 export function Select({ options, value, defaultValue = null, onChange, placeholder, size = 'md', disabled: off, readOnly, name, form, required, testID, className, id, ref, ...field }: SelectProps) {
+  warnOnce(options.length > 50 && `select:${field.label}`, `Select "${field.label}" ${options.length} seçenek taşıyor. 50'den uzun liste yazarak aranır: Combobox kullan.`);
   const disabled = useDisabled(off);
   const messages = useMessages(SelectTexts);
   const effects = useEffects();
@@ -24,9 +25,9 @@ export function Select({ options, value, defaultValue = null, onChange, placehol
   const { ids, aria } = useField({ ...field, id });
   const valueId = `${ids.control}-value`;
   const button = useRef<HTMLButtonElement>(null);
-  const buttonRef = useMergedRef(button, ref);
   const list = useRef<HTMLDivElement>(null);
-  const [chosen, setChosen] = useControllableState<string | null>({ value, defaultValue, onChange: (next) => next !== null && onChange?.(next) });
+  const [chosen, setChosen, reset] = useControllableState<string | null>({ value, defaultValue, onChange: onChange && ((next) => next !== null && onChange(next)) });
+  const buttonRef = useFormField(reset, [button, ref]);
   const [isOpen, setIsOpen] = useState(preview);
   const option = options.find((held) => held.value === chosen);
 
@@ -76,36 +77,35 @@ export function Select({ options, value, defaultValue = null, onChange, placehol
     </span>
   );
   const arrow = <Icon icon={ChevronDownIcon} tone="inherit" className="tg-select__arrow" />;
-  const control = { id: ids.control, 'data-testid': testID, 'aria-labelledby': `${ids.label} ${valueId}`, className: 'tg-field__control tg-select__button' };
+  const control = { ref: buttonRef, id: ids.control, form, 'data-testid': testID, 'aria-labelledby': `${ids.label} ${valueId}`, className: 'tg-field__control tg-select__button' };
   const box = { size, status: field.status, disabled, readOnly };
 
-  if (readOnly && !disabled)
+  // Açılmayan alan React Aria'ya hiç girmez. Salt okunurken değer bir yazıdır: seçilir ve kopyalanır.
+  if (disabled || readOnly)
     return (
       <FieldShell {...field} ids={ids} className={className}>
         <FieldBox {...box}>
-          {option?.icon && <Icon icon={option.icon} tone="soft" />}
-          <input {...aria} id={ids.control} data-testid={testID} className="tg-field__control" value={option?.label ?? ''} readOnly />
-          {name && <input type="hidden" name={name} form={form} value={chosen ?? ''} />}
-        </FieldBox>
-      </FieldShell>
-    );
-  if (disabled)
-    return (
-      <FieldShell {...field} ids={ids} className={className}>
-        <FieldBox {...box}>
-          <button {...aria} {...control} ref={buttonRef} type="button" aria-haspopup="listbox" aria-expanded={false} aria-disabled>
-            {face}
-            {arrow}
-          </button>
+          {disabled ? (
+            <button {...aria} {...control} type="button" aria-haspopup="listbox" aria-expanded={false} aria-disabled>
+              {face}
+              {arrow}
+            </button>
+          ) : (
+            <>
+              {option?.icon && <Icon icon={option.icon} tone="soft" />}
+              <input {...aria} {...control} ref={buttonRef as never} aria-labelledby={ids.label} className="tg-field__control" value={option?.label ?? ''} readOnly />
+              {name && <input type="hidden" name={name} form={form} value={chosen ?? ''} />}
+            </>
+          )}
         </FieldBox>
       </FieldShell>
     );
   return (
-    <AriaSelect className={className ?? ''} aria-labelledby={ids.label} name={name} form={form} isRequired={required} value={chosen} onChange={(key) => key !== null && choose(String(key))} isOpen={isOpen} onOpenChange={setOpen}>
+    <AriaSelect className={className ?? ''} aria-labelledby={ids.label} name={name} form={form} isRequired={required} value={chosen} defaultValue={chosen} onChange={(key) => key !== null && choose(String(key))} isOpen={isOpen} onOpenChange={setOpen}>
       <div role="presentation" onPointerDownCapture={() => (pointed.current = !isOpen)} onKeyDownCapture={type}>
         <FieldShell {...field} ids={ids}>
           <FieldBox {...box}>
-            <Button {...control} aria-describedby={aria['aria-describedby']} ref={buttonRef} render={(props) => <button {...props} aria-invalid={aria['aria-invalid']} />}>
+            <Button {...control} aria-describedby={aria['aria-describedby']} render={(props) => <button {...props} aria-invalid={aria['aria-invalid']} />}>
               {face}
               {arrow}
             </Button>

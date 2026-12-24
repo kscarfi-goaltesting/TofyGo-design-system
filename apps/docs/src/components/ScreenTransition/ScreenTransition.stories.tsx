@@ -12,7 +12,7 @@ function Questions() {
       <Surface tone={at % 2 ? 'lilac' : 'morning'} fill>
         <Stack gap="lg" align="stretch">
           <QuestionHeader position={`Question ${at + 1} of 3`}>{questions[at]!}</QuestionHeader>
-          <Stack direction="horizontal" gap="sm">
+          <Stack direction="horizontal" gap="sm" wrap>
             <Button variant="secondary" disabled={at === 0} onPress={() => go(-1)}>
               Back
             </Button>

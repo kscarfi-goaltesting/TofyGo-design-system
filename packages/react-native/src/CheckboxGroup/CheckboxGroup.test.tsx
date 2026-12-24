@@ -67,4 +67,11 @@ describe('CheckboxGroup', () => {
       await unmount();
     }
   });
+
+  it('listede olmayan seçim kaybolmaz', async () => {
+    const onChange = jest.fn();
+    const { getByRole } = await render(<CheckboxGroup label="Which days?" options={days} defaultValue={['sun', 'wed']} onChange={onChange} />);
+    await user.press(getByRole('checkbox', { name: 'Monday' }));
+    expect(onChange).toHaveBeenLastCalledWith(['sun', 'mon', 'wed']);
+  });
 });

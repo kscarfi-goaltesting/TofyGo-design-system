@@ -2,6 +2,11 @@
 description: "Dolu, yuvarlak, tek renk. Uzaktan bakınca bile tanınır."
 icon: icons
 tone: mint
+keywords:
+  - "solar"
+  - "icon"
+  - "ikon ekle"
+  - "svg"
 ---
 
 # İkonlar

@@ -4,6 +4,7 @@ icon: layer-group
 tone: dusk
 keywords:
   - "Sheet"
+  - "alttan panel alt panel çekmece"
   - "Açılır katman"
   - "Çocuk"
   - "Yetişkin"
@@ -59,7 +60,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -158,9 +159,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | Durum | Ne olur |
 | --- | --- |
 | **Boy** | `md` ekranın yarısını, `lg` onda dokuzunu, `full` tamamını geçmez. Kısa içerikte panel kısalır. |
-| **Çekme** | Üçte biri indiyse ya da hızla atıldıysa kapanır, yoksa yerine döner. |
+| **Çekme** | Üçte biri indiyse ya da hızla atıldıysa kapanır, yoksa yerine döner. Uygulama kapatmazsa panel yine yerine çıkar. |
 | **Geniş pencere** | En çok 680 px genişler ve altta ortalı durur. |
 | **Ekran klavyesi** | Panel klavyenin üstüne çıkar. |
+| **Dar kap** | Panel ekranın genişliğini doldurur. Kenar boşluğu 24 pikselde kalır. |
+| **Uzun metin** | İçerik kayar. Başlık, kapatma butonu ve alttaki butonlar yerinde durur. |
+| **Boş hâl** | Kısa içerikte panel kısalır. Liste boşsa içine `EmptyState` konur. |
+| **Hata hâli** | İş yarıda kalırsa panel açık kalır. Nedeni içine konan `Alert` söyler. |
 
 ## Hareket
 
@@ -169,6 +174,146 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Açılınca** | Alttan kayarak gelir, perde koyulaşır. | `motion.sheet` `motion.fade` |
 | **Çekilirken** | Parmağı izler. Bırakılınca kapanır ya da yerine döner. | `motion.open` |
 | **Kapanınca** | Aşağı iner ve silinir. | `motion.close` `motion.fade` |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="sheet.css" %}
+```css
+/* Çekilirken */
+.sheet__panel {
+  transform: translateY(var(--y));
+  transition: transform var(--tg-motion-open);
+}
+
+/* Kapanınca */
+.sheet[data-closing] {
+  opacity: 0;
+  transform: translateY(var(--tg-offset-enter));
+  transition:
+    transform var(--tg-motion-close),
+    opacity var(--tg-motion-close);
+}
+```
+{% endcode %}
+
+{% code title="Alttan gelen panel" %}
+```css
+.panel {
+  inset-block: auto 0;
+  inline-size: 100%;
+  max-inline-size: none;
+  margin: 0;
+  padding: var(--tg-space-lg) var(--tg-space-md);
+  border: 0;
+  border-radius: var(--tg-radius-card) var(--tg-radius-card) 0 0;
+  background-color: var(--tg-surface-overlay);
+  color: var(--tg-text-default);
+  opacity: 0;
+  transform: translateY(100%);
+
+  /* Kapanırken: yerinden kalkar gibi hızla iner. */
+  transition:
+    transform var(--tg-motion-close),
+    opacity var(--tg-motion-close),
+    display var(--tg-motion-close) allow-discrete,
+    overlay var(--tg-motion-close) allow-discrete;
+}
+
+.panel[open] {
+  opacity: 1;
+  transform: none;
+
+  /* Açılırken: alttan akar. */
+  transition:
+    transform var(--tg-motion-sheet),
+    opacity var(--tg-motion-fade),
+    display var(--tg-motion-sheet) allow-discrete,
+    overlay var(--tg-motion-sheet) allow-discrete;
+
+  @starting-style {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+}
+
+.panel::backdrop {
+  background-color: var(--tg-scrim);
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { transition, transitions, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Çekilirken
+<Animated.View
+  style={[
+    { transform: [{ translateY: y }] },
+    transition(t.motion.open, 'transform'),
+  ]}
+/>
+
+// Kapanınca
+<Animated.View
+  style={[
+    { opacity: open ? 1 : 0, transform: [{ translateY: open ? 0 : t.offset.enter }] },
+    transitions([t.motion.close, 'transform'], [t.motion.close, 'opacity']),
+  ]}
+/>
+```
+{% endcode %}
+
+{% code title="Alttan gelen panel" %}
+```tsx
+import { useState } from 'react';
+import { Modal, View } from 'react-native';
+import Animated from 'react-native-reanimated';
+import { Button, Stack, Text, animate, slideUp, useTokens } from '@tofygo/react-native';
+
+export default function Panel() {
+  const t = useTokens();
+  const [open, setOpen] = useState(false);
+
+  return (
+    <>
+      <Button variant="secondary" onPress={() => setOpen(true)}>
+        Open
+      </Button>
+      <Modal visible={open} transparent onRequestClose={() => setOpen(false)}>
+        <View style={{ flex: 1, justifyContent: 'flex-end', backgroundColor: t.scrim }}>
+          <Animated.View
+            style={[
+              { padding: t.space.lg, borderTopLeftRadius: t.radius.card, borderTopRightRadius: t.radius.card, backgroundColor: t.surface.overlay },
+              // Alttan akar.
+              animate([slideUp, t.motion.sheet]),
+            ]}
+          >
+            <Stack gap="md">
+              <Text size="question">Next stop: London</Text>
+              <Button onPress={() => setOpen(false)}>Close</Button>
+            </Stack>
+          </Animated.View>
+        </View>
+      </Modal>
+    </>
+  );
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -189,11 +334,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | Tuş | Ne yapar |
 | --- | --- |
 | <kbd>Tab</kbd> | Yalnızca panelin içinde gezer. |
-| <kbd>Escape</kbd> | Paneli kapatır, odak onu açan butona döner. |
+| <kbd>Escape</kbd> | Paneli kapatır. Web’de odak onu açan butona döner. |
 | <kbd>Yukarı ve Aşağı ok</kbd> | Uzun içerikteyken içeriği kaydırır. |
 
+- Klavyeyle açılınca odak halkası panelin kenarında görünür.
 - Çekerek yapılan tek iş kapatmadır ve butonla da yapılır.
-- Android geri tuşu paneli kapatır.
+- Android geri tuşu ve iOS’ta iki parmakla Z çizmek paneli kapatır.
+- Kapanınca telefonda okuyucunun odağını sistem döndürür. Bileşen de açan butonu gösterir; gerçek cihazda elle denenir.
 
 ## Kod
 
@@ -313,8 +460,8 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
 | `sheet.tallest.full` | 1 |  |
-| `sheet.tallest.lg` | 0.9 | `overlay.tallest` |
 | `sheet.tallest.md` | 0.5 |  |
+| `sheet.tallest.lg` | 0.9 | `overlay.tallest` |
 
 </details>
 

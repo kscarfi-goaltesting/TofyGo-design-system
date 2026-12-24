@@ -1,10 +1,12 @@
 import { type Ref } from 'react';
-import { StyleSheet, Text, useWindowDimensions, View, type HostInstance, type LayoutChangeEvent, type StyleProp, type ViewStyle } from 'react-native';
+import { StyleSheet, Text, View, type HostInstance, type LayoutChangeEvent, type StyleProp, type ViewStyle } from 'react-native';
 import Animated from 'react-native-reanimated';
 import type { LetterTileSize, LetterTileStatus } from '@tofygo/core';
 import { useReducedMotion, useTokens } from '../TofyProvider/context.ts';
+import { Lit, useLitTokens } from './lit.tsx';
 import { animate, fade, type Keyframes } from './motion.ts';
 import { PressBox } from './press.tsx';
+import { useTextScale } from './text-scale.ts';
 import { FaceBadge, pat } from './word-face.tsx';
 
 /** Harfin geldiği yer, yeni yuvasına göre. `key` değişince hareket yeniden başlar. */
@@ -43,12 +45,13 @@ export function LetterBox({ letter, name, status = 'idle', size = 'lg', onPress,
   const t = useTokens();
   const reduced = useReducedMotion();
   const token = t.letterTile;
-  const { fontScale } = useWindowDimensions();
   // Taş yazıyla birlikte büyür: "m" yanlardan, "p" ile "q" kuyruğundan taşmaz.
-  const em = token.type[size].fontSize * fontScale;
+  const em = token.type[size].fontSize * useTextScale(token.type[size].fontSize);
   const away = letter === null || status === 'placed';
   const mark = status === 'correct' || status === 'not-yet' ? status : null;
   const key = mark === 'not-yet' ? 'notYet' : 'correct';
+  // Sonuçlanan taş ışıklıdır, altındaki yuva çevrenin temasında kalır.
+  const { fill, border, text } = useLitTokens(mark !== null).letterTile;
   const off = status === 'disabled';
   const radius = token.radius[size];
   const line = t.lineWidth.control;
@@ -66,7 +69,7 @@ export function LetterBox({ letter, name, status = 'idle', size = 'lg', onPress,
       key={flight?.key}
       style={[
         styles.face,
-        { borderWidth: line, borderRadius: radius, borderColor: off ? token.border.disabled : token.border.default, backgroundColor: off ? token.fill.disabled : token.fill.default },
+        { borderWidth: line, borderRadius: radius, borderColor: off ? border.disabled : border.default, backgroundColor: off ? fill.disabled : fill.default },
         flight && animate(reduced ? [fade, t.motion.fade] : [fly(flight), t.motion.place]),
       ]}
     >
@@ -75,16 +78,18 @@ export function LetterBox({ letter, name, status = 'idle', size = 'lg', onPress,
           key={mark}
           style={[
             styles.state,
-            { top: -line, bottom: -line, left: -line, right: -line, borderWidth: t.lineWidth.selected, borderRadius: radius, borderColor: token.border[key], backgroundColor: token.fill[key] },
+            { top: -line, bottom: -line, left: -line, right: -line, borderWidth: t.lineWidth.selected, borderRadius: radius, borderColor: border[key], backgroundColor: fill[key] },
             animate([fade, t.motion.state, { delay }]),
           ]}
         />
       )}
-      <Text accessibilityLanguage="en" style={[token.type[size], { color: off ? token.text.disabled : token.text.default }]}>
+      <Text accessibilityLanguage="en" style={[token.type[size], { color: off ? text.disabled : text.default }]}>
         {letter}
       </Text>
       {/* Taşın köşesinden dışarı taşar: harfin hiçbir parçasını örtmez. */}
-      <FaceBadge status={mark} size="sm" delay={delay} />
+      <Lit on={mark !== null}>
+        <FaceBadge status={mark} size="sm" delay={delay} />
+      </Lit>
     </Animated.View>
   );
   return (

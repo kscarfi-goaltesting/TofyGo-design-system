@@ -19,8 +19,6 @@ export const common = {
   optional: 'optional',
   selected: 'selected',
   today: 'Today',
-  yesterday: 'Yesterday',
-  tomorrow: 'Tomorrow',
   /** Listedeki yeri: seçenek, menü satırı, sayfa. */
   position: (index: number, count: number) => `${index} of ${count}`,
 };
@@ -96,6 +94,7 @@ export const Combobox = {
   loading: 'Loading the list',
   results: (count: number) => counted(count, 'result', 'results'),
   empty: 'No match. Try fewer letters.',
+  more: 'Keep typing to see more.',
 };
 
 export const Calendar = {
@@ -304,16 +303,18 @@ export const AnswerGroup = { keyboard: 'Use arrow keys to move, Space to answer.
 /** Şıkkın üstünde görünen durum kelimesi. Renk tek başına anlam taşımaz. */
 export const AnswerOption = { selected: 'Checking…', correct: 'Yes', 'not-yet': 'Not yet', revealed: 'This one', disabled: 'Tried' };
 
-/** Çubuğun sözü `[kind]`, butonu `[kind-action]`. */
+/** Çubuğun sözü `[kind]`, butonu `[kind-action]`. Hangisinin söyleneceğini `feedbackWords` seçer. */
 export const FeedbackBar = {
   correct: 'Yes! That’s the one.',
   'not-yet': 'Not yet. Listen once more.',
+  'not-yet-silent': 'Not yet. Look once more.',
   hint: 'Let’s look at it together.',
   revealed: 'This is the one.',
   'correct-action': 'Next',
   'not-yet-action': 'Listen',
   'hint-action': 'Show a hint',
   'revealed-action': 'Next',
+  'again-action': 'Try again',
 };
 
 export const HintButton = { show: 'Show a hint', hide: 'Hide the hint' };
@@ -480,6 +481,13 @@ export const TofyStage = {
   suitcase: 'Tofy packs a purple suitcase.',
   map: 'Tofy looks at a map.',
   waiting: 'Tofy sits and looks up.',
+  reading: 'Tofy reads a purple book.',
+  writing: 'Tofy writes with a yellow pencil.',
+  sign: 'Tofy holds a blank sign.',
+  istanbul: 'Tofy holds up a simit.',
+  london: 'Tofy holds a purple umbrella.',
+  'new-york': 'Tofy holds a basketball.',
+  tokyo: 'Tofy holds a wrapped lunch.',
   /** Dokununca selam veren Tofy'nin buton adı. */
   greet: 'Say hi to Tofy',
 };
@@ -501,7 +509,8 @@ export const DayDone = { day: 'That’s all for today!', break: 'Time for a brea
 export const ParentGate = {
   title: 'Ask a grown-up',
   description: 'This part is for grown-ups.',
-  question: (a: number, b: number) => `What is ${a} × ${b}?`,
+  // Kesintisiz boşluk: çarpma iki satıra bölünmez.
+  question: (a: number, b: number) => `What is ${a}\u00a0×\u00a0${b}?`,
   answer: 'Answer',
   'not-yet': 'Not yet. Here is a new question.',
 };

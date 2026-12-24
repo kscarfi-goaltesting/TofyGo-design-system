@@ -4,6 +4,7 @@ icon: circle-question
 tone: passport
 keywords:
   - "LearningImage"
+  - "soru görseli soru resmi"
   - "Soru"
   - "Çocuk"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -59,7 +60,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -150,6 +151,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
+## Boylar
+
+| Boy | Genişlik | Varsayılan |
+| --- | --- | --- |
+| **md** | 280 px |  |
+| **lg** | 560 px | Çocuk |
+
 ## Davranış
 
 | Durum | Ne olur |
@@ -157,13 +165,49 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Boylar** | `md` en çok 280 px, `lg` en çok 560 px genişler. Dar kapta ikisi de kabı doldurur. |
 | **Kaynak** | Uygulamanın görseli `source` ile gelir. TofyGo çizimi için `word` ya da `scene` verilir. |
 | **Oran** | Verilmezse 4:3, sahnede 16:9. Kelime çizimi kırpılmaz, beyaz zeminde ortalanır. |
-| **Yüklenmezse** | Aynı yerde açık lila zemin ve anlatım yazar. Ekran kaymaz, soru cevaplanabilir kalır. |
+| **Hata hâli** | Görsel gelmezse aynı yerde açık lila zemin ve anlatım yazar. Ekran kaymaz, soru cevaplanabilir kalır. |
+| **Dar kap** | Kabını doldurur ve oranını korur. Altındaki cümle alt satıra iner. |
+| **Uzun metin** | Yalnızca `caption` görünür, uzunsa alt satıra iner. Tek cümle yeğlenir. |
+| **Boş hâl** | `caption` verilmezse yeri kalmaz. Görsel gelene kadar çerçevenin yeri ayrılmıştır. |
 
 ## Hareket
 
 | Ne zaman | Ne olur | Token'lar |
 | --- | --- | --- |
 | **Görsel yüklenince** | Ayrılan yerde belirir. Yerinden oynamaz. | `motion.fade` |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="learning-image.css" %}
+```css
+/* Görsel yüklenince */
+.learning-image {
+  animation: tg-fade var(--tg-motion-fade) backwards;
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { animate, fade, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Görsel yüklenince
+<Animated.View style={animate([fade, t.motion.fade])} />
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -287,8 +331,8 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | --- | --- | --- |
 | `learning-image.caption` | Atkinson Hyperlegible Next 400, 18/1.5 | `type.body` |
 | `learning-image.gap` | 16 px | `space.sm` |
-| `learning-image.width.lg` | 560 px |  |
 | `learning-image.width.md` | 280 px |  |
+| `learning-image.width.lg` | 560 px |  |
 
 </details>
 

@@ -5,7 +5,7 @@ export const open = {
   react: ['styles.css'],
   'react-native': [],
   core: [],
-  icons: ['icons/*', 'meta', 'svg/*'],
+  icons: ['icons/*', 'meta', 'motion', 'svg/*'],
   tokens: ['css', 'tokens.css', 'native', 'postcss', 'meta.json', 'figma.json'],
   motion: ['manifest.json', 'lottie/*', 'dotlottie/*', 'svg/*', 'still/*', 'sound/*', 'native', 'native/motions', 'native/stills', 'native/sounds', 'metro'],
   art: ['native', 'native/extra', 'fonts.css', 'assets/*'],

@@ -4,6 +4,7 @@ icon: pen-to-square
 tone: lilac
 keywords:
   - "SegmentedControl"
+  - "parçalı seçim görünüm değiştirme"
   - "Form"
   - "Çocuk"
   - "Yetişkin"
@@ -61,7 +62,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -154,14 +155,27 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
+## Boylar
+
+| Boy | Yükseklik | Köşe | Yan boşluk | Yazı | Varsayılan |
+| --- | --- | --- | --- | --- | --- |
+| **xs** | 32 px | 12 px | 12 px | 15 px kalın |  |
+| **sm** | 40 px | 14 px | 16 px | 16 px kalın |  |
+| **md** | 48 px | 16 px | 16 px | 18 px kalın | Her ekranda |
+| **lg** | 56 px | 20 px | 20 px | 20 px kalın |  |
+| **xl** | 64 px | 24 px | 24 px | 20 px kalın |  |
+
 ## Davranış
 
 | Durum | Ne olur |
 | --- | --- |
-| **Dar kap** | Sığmayan parça alt satıra iner. Yazı kesilmez, satır yana kaymaz. |
+| **Dar kap** | Sığmayınca önce ikonlar gider, sonra yan boşluk 12 px’e iner. Yine sığmayan parça alt satıra geçer. |
 | **Bütün genişlik** | `fullWidth` ile parçalar eşitlenir. Yazısı sığmayan parça kendi yazısı kadar yer alır. |
 | **Başlangıç** | Seçim hiç boş kalmaz. Değer verilmezse açık olan ilk seçenek seçilidir. |
-| **Boylar** | Beş boyun hepsi Button ile aynı yüksekliktedir. `xs` ve `sm` yalnızca yetişkin ekranındadır. |
+| **Boylar** | Beş boyun hepsi Button ile aynı yüksekliktedir. `xs` yalnızca yetişkin ekranındadır. |
+| **Uzun metin** | Yazı parçanın içinde alt satıra iner. Yan yana sığmayan parça bir alt satıra geçer. |
+| **Boş hâl** | Yoktur: her zaman bir parça seçilidir. En az iki seçenek verilir. |
+| **Hata hâli** | Yoktur: görünen her parça geçerli bir seçimdir. |
 
 ## Hareket
 
@@ -170,6 +184,64 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Seçim değişince** | Zemin eski yerinden yenisine kayar, yazı koyulaşır. | `motion.slide` |
 | **Basınca** | Parça bir ton koyulaşır. | `motion.press-in` `motion.trace` |
 | **Azaltılmış harekette** | Zemin kaymaz, yeni yerinde belirir. | `motion.reduced` |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="segmented-control.css" %}
+```css
+/* Seçim değişince */
+.segmented-control__marker {
+  transform: translateX(var(--x));
+  transition: transform var(--tg-motion-slide);
+}
+
+/* Basınca */
+.segmented-control__tone {
+  opacity: 0;
+  transition: opacity var(--tg-motion-trace);
+}
+
+.segmented-control:active .segmented-control__tone {
+  opacity: 1;
+  transition: opacity var(--tg-motion-press-in);
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { transition, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Seçim değişince
+<Animated.View
+  style={[
+    { transform: [{ translateX: x }] },
+    transition(t.motion.slide, 'transform'),
+  ]}
+/>
+
+// Basınca
+<Animated.View
+  style={[
+    { opacity: pressed ? 1 : 0 },
+    transition(pressed ? t.motion.pressIn : t.motion.trace, 'opacity'),
+  ]}
+/>
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -275,7 +347,7 @@ export default function Example() {
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
 | `fullWidth` | `boolean` |  | Kabın bütün genişliğini kaplar, parçalar eşit olur. |
 | `disabled` | `boolean` |  | Şimdilik kullanılamaz. Nedeni yakınında yazılır. |
-| `name` | `string` |  | Form gönderilince değerin adı. Yalnızca React. |
+| `name` | `string` |  | Form gönderilince değerin adı. Form sıfırlanınca alan ilk değerine döner. Yalnızca React. |
 | `form` | `string` |  | Bağlı olduğu formun kimliği, form dışındaysa. Yalnızca React. |
 | `required` | `boolean` |  | Tarayıcının zorunlu alan denetimi. Yalnızca React. |
 
@@ -313,7 +385,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>SegmentedControl okur: 30 bileşen token'ı</summary>
+<summary>SegmentedControl okur: 31 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
@@ -321,32 +393,33 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `segmented-control.ground` | açık `#ffffff`, koyu `#4a3175` | `surface.lifted` |
 | `segmented-control.ground-border` | açık `#8350da`, koyu `#b596e9` | `border.selected` |
 | `segmented-control.ground-border-disabled` | açık `#d7cbf7`, koyu `#5b4386` | `border.disabled` |
-| `segmented-control.height.lg` | 56 px | `size.control.lg` |
-| `segmented-control.height.md` | 48 px | `size.control.md` |
-| `segmented-control.height.sm` | 40 px | `size.control.sm` |
-| `segmented-control.height.xl` | 64 px | `size.control.xl` |
 | `segmented-control.height.xs` | 32 px | `size.control.xs` |
-| `segmented-control.inset` | 4 px |  |
-| `segmented-control.padding.lg` | 20 px |  |
-| `segmented-control.padding.md` | 16 px |  |
-| `segmented-control.padding.sm` | 16 px |  |
-| `segmented-control.padding.xl` | 24 px |  |
-| `segmented-control.padding.xs` | 12 px |  |
+| `segmented-control.height.sm` | 40 px | `size.control.sm` |
+| `segmented-control.height.md` | 48 px | `size.control.md` |
+| `segmented-control.height.lg` | 56 px | `size.control.lg` |
+| `segmented-control.height.xl` | 64 px | `size.control.xl` |
+| `segmented-control.inset` | 4 px | `inner.xs` |
+| `segmented-control.padding.xs` | 12 px | `inner.md` |
+| `segmented-control.padding.sm` | 16 px | `inner.lg` |
+| `segmented-control.padding.md` | 16 px | `inner.lg` |
+| `segmented-control.padding.lg` | 20 px | `inner.xl` |
+| `segmented-control.padding.xl` | 24 px | `space.md` |
+| `segmented-control.padding-snug` | 12 px | `inner.md` |
 | `segmented-control.pressed` | açık `#e3ddfc`, koyu `#5b4386` | `fill.neutral.pressed` |
-| `segmented-control.radius.lg` | 20 px | `radius.control.lg` |
-| `segmented-control.radius.md` | 16 px | `radius.control.md` |
-| `segmented-control.radius.sm` | 14 px | `radius.control.sm` |
-| `segmented-control.radius.xl` | 24 px | `radius.control.xl` |
 | `segmented-control.radius.xs` | 12 px | `radius.control.xs` |
+| `segmented-control.radius.sm` | 14 px | `radius.control.sm` |
+| `segmented-control.radius.md` | 16 px | `radius.control.md` |
+| `segmented-control.radius.lg` | 20 px | `radius.control.lg` |
+| `segmented-control.radius.xl` | 24 px | `radius.control.xl` |
 | `segmented-control.text` | açık `#5f5180`, koyu `#d7cbf7` | `text.soft` |
 | `segmented-control.text-disabled` | açık `#5f5180`, koyu `#b596e9` | `text.disabled` |
 | `segmented-control.text-selected` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
 | `segmented-control.track` | açık `#efe8fb`, koyu `#3a2462` | `fill.primary.subtlest` |
-| `segmented-control.type.lg` | Atkinson Hyperlegible Next 700, 20/1.2 | `type.control.lg` |
-| `segmented-control.type.md` | Atkinson Hyperlegible Next 700, 18/1.2 | `type.control.md` |
-| `segmented-control.type.sm` | Atkinson Hyperlegible Next 700, 16/1.2 | `type.control.sm` |
-| `segmented-control.type.xl` | Atkinson Hyperlegible Next 700, 20/1.2 | `type.control.xl` |
 | `segmented-control.type.xs` | Atkinson Hyperlegible Next 700, 15/1.2 | `type.control.xs` |
+| `segmented-control.type.sm` | Atkinson Hyperlegible Next 700, 16/1.2 | `type.control.sm` |
+| `segmented-control.type.md` | Atkinson Hyperlegible Next 700, 18/1.2 | `type.control.md` |
+| `segmented-control.type.lg` | Atkinson Hyperlegible Next 700, 20/1.2 | `type.control.lg` |
+| `segmented-control.type.xl` | Atkinson Hyperlegible Next 700, 20/1.2 | `type.control.xl` |
 
 </details>
 

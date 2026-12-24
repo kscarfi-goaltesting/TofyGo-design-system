@@ -10,6 +10,7 @@
     ".": "./src/index.ts",
     "./icons/*": "./src/icons/*.ts",
     "./meta": "./src/meta.ts",
+    "./motion": "./src/motion.ts",
     "./svg/*": "./svg/*",
     "./package.json": "./package.json"
   },
@@ -26,6 +27,10 @@
       "./meta": {
         "types": "./dist/meta.d.ts",
         "default": "./dist/meta.js"
+      },
+      "./motion": {
+        "types": "./dist/motion.d.ts",
+        "default": "./dist/motion.js"
       },
       "./svg/*": "./svg/*",
       "./package.json": "./package.json"

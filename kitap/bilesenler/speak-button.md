@@ -4,6 +4,7 @@ icon: volume-high
 tone: coral
 keywords:
   - "SpeakButton"
+  - "konuş mikrofon söyle"
   - "Ses ve konuşma"
   - "Çocuk"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -58,7 +59,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -151,17 +152,27 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
+## Boylar
+
+| Boy | Ölçü | Varsayılan |
+| --- | --- | --- |
+| **lg** | 96 px |  |
+| **xl** | 120 px | Çocuk |
+
 ## Davranış
 
 | Durum | Ne olur |
 | --- | --- |
 | **İzin** | İlk dokunuşta istenir, daha önce değil. |
 | **Dinlerken** | Basılı tutmak gerekmez. Yeniden dokununca söz biter. |
-| **İzin yoksa** | Cümle suçlamaz ve öbür yolu gösterir. Butona dokununca izin yeniden istenir. |
+| **Hata hâli** | İzin yoksa cümle suçlamaz ve öbür yolu gösterir. Butona dokununca izin yeniden istenir. |
 | **Cihaz dinleyemiyorsa** | Buton kapanır, "Listen instead" kalır. |
 | **Kaydın saklanması** | Bileşen bunu bilemez ve kendisi yazmaz. Uygulama doğru cümleyi `privacyNote` ile verir. |
 | **Efektler** | Dinlerken çalan kelime durur ve bütün efektler susar. |
 | **Bağlanış** | `useSpeech` sonucu doğrudan verilir. Mikrofonu dinleyen parçayı uygulama yazar. |
+| **Dar kap** | Butonun boyu değişmez. Altındaki söz ve “Listen instead” alt alta iner. |
+| **Uzun metin** | Söylenecek söz butonda görünmez, sorunun içindedir. Butonun altındaki söz alt satıra iner. |
+| **Boş hâl** | Konuşma başlamadan “Tap and speak” yazar. Ses duyulmazsa “Let’s say it once more.” der. |
 
 ## Hareket
 
@@ -170,6 +181,69 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Dinleme başlayınca** | Mikrofonun yerine çubuklar gelir, arkasında zemin açılır. | `motion.check` `motion.fade` |
 | **Konuşunca** | Zemin ve çubuklar sesle büyüyüp küçülür. | `motion.state` |
 | **Söz bitince** | Çubuklar düz bir noktalı çizgiye iner. | `motion.place` |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="speak-button.css" %}
+```css
+/* Dinleme başlayınca */
+.speak-button__mark {
+  animation:
+    tg-settle var(--tg-motion-check) backwards,
+    tg-fade var(--tg-motion-fade) backwards;
+}
+
+/* Konuşunca */
+.speak-button__bar {
+  transform: scaleY(var(--level));
+  transition: transform var(--tg-motion-state);
+}
+
+/* Söz bitince */
+.speak-button__item {
+  transform: translateY(var(--y));
+  transition: transform var(--tg-motion-place);
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { animate, fade, settleFrom, transition, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Dinleme başlayınca
+<Animated.View style={animate([settleFrom(t.scale.mark), t.motion.check], [fade, t.motion.fade])} />
+
+// Konuşunca
+<Animated.View
+  style={[
+    { transform: [{ scaleY: level }] },
+    transition(t.motion.state, 'transform'),
+  ]}
+/>
+
+// Söz bitince
+<Animated.View
+  style={[
+    { transform: [{ translateY: y }] },
+    transition(t.motion.place, 'transform'),
+  ]}
+/>
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -200,6 +274,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 - Odak hep aynı butonda kalır.
 - Azaltılmış harekette zemin ve çubuklar durur, cümle aynı kalır.
 - Hiçbir durum yalnızca renkle anlatılmaz: ikon ve cümle de değişir.
+- Butonun adında kelime İngilizce, gerisi arayüzün dilinde okunur. Native’de ad tek dil taşır.
 
 ## Kod
 
@@ -317,7 +392,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `speak-button.ring-rest` | 1.12 |  |
 | `speak-button.size.lg` | 96 px |  |
 | `speak-button.size.xl` | 120 px |  |
-| `speak-button.text-gap` | 4 px |  |
+| `speak-button.text-gap` | 4 px | `inner.xs` |
 | `speak-button.width` | 320 px |  |
 
 </details>
@@ -326,4 +401,4 @@ Doğrudan okuduğu anlamsal değerler: `line-width.control` `line-width.selected
 
 ## Yakın bileşenler
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>AudioButton</strong></td><td>Bir kelimeyi ya da cümleyi çalan büyük buton.</td><td><a href="audio-button.md">audio-button.md</a></td><td></td></tr><tr><td><strong>Waveform</strong></td><td>Sesin sürdüğünü gösteren çubuklar.</td><td><a href="waveform.md">waveform.md</a></td><td></td></tr><tr><td><strong>AnswerGroup</strong></td><td>Bir sorunun şıklarını, denemelerini ve sırasını yönetir: yeniden dinle, ipucu, cevap.</td><td><a href="answer-group.md">answer-group.md</a></td><td></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>Telefonda sesi bağlamak</strong></td><td>React Native’de mikrofonu uygulama verir. Hazır kodu burada.</td><td><a href="../baslangic/ses-ve-video.md">../baslangic/ses-ve-video.md</a></td><td></td></tr><tr><td><strong>AudioButton</strong></td><td>Bir kelimeyi ya da cümleyi çalan büyük buton.</td><td><a href="audio-button.md">audio-button.md</a></td><td></td></tr><tr><td><strong>Waveform</strong></td><td>Sesin sürdüğünü gösteren çubuklar.</td><td><a href="waveform.md">waveform.md</a></td><td></td></tr><tr><td><strong>AnswerGroup</strong></td><td>Bir sorunun şıklarını, denemelerini ve sırasını yönetir: yeniden dinle, ipucu, cevap.</td><td><a href="answer-group.md">answer-group.md</a></td><td></td></tr></tbody></table>

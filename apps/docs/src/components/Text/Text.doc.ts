@@ -16,7 +16,7 @@ export default {
     { id: 'one-idea', do: 'Her cümlede tek iş.', dont: 'Üç iş tek cümlede.', why: 'İngilizceyi yeni öğrenen biri uzun cümlenin başını sonuna gelince unutur.' },
   ],
   behavior: [
-    { topic: 'Dar kap', text: 'Yazı kabına sarılır, harfler küçülmez. Çok uzun kelime gerekirse bölünür.' },
+    { topic: 'Dar kap', text: 'Yazı kabına sarılır, harfler küçülmez. Çok uzun kelime gerekirse bölünür. Öğretilen kelime (`word`) bölünmez, küçülür.' },
     { topic: 'Geniş kap', text: 'Satır okunur uzunlukta kalır, ekranın sonuna kadar gitmez.' },
     { topic: 'Büyük yazı ayarı', text: 'Telefonun ya da tarayıcının yazı boyu büyüyünce yazı da büyür, içinde durduğu kutu uzar.' },
     { topic: 'Kesilen metin', text: '`maxLines` fazlasını üç noktayla keser. Tamamı başka bir yerde okunabilmelidir.' },

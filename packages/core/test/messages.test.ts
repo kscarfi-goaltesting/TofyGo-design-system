@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import matrix from '../../../docs/bilesen-matrisi.json';
-import { feedbackKinds } from '../src/components/FeedbackBar.ts';
+import { feedbackKinds, feedbackWords } from '../src/components/FeedbackBar.ts';
 import { messageTones } from '../src/components/shared.ts';
 import { speakPhases } from '../src/components/SpeakButton.ts';
 import { localeTag, pawSkills, type Locale, type PawSkill } from '../src/logic/index.ts';
@@ -184,6 +184,16 @@ describe('duruma bağlı metinler', () => {
 
   it('cevap anının sözleri markanındır', () => {
     expect(enMessages.FeedbackBar).toMatchObject({ correct: 'Yes! That’s the one.', 'not-yet': 'Not yet. Listen once more.', hint: 'Let’s look at it together.' });
+  });
+
+  it('çubuk sesi olmayan soruda dinletmez, yazdığı ipucunu ikinci kez önermez', () => {
+    const say = (words: Parameters<typeof feedbackWords>[1]) => Object.values(feedbackWords(enMessages.FeedbackBar, words));
+    expect(say({ kind: 'not-yet' })).toEqual(['Not yet. Listen once more.', 'Listen']);
+    expect(say({ kind: 'not-yet', hasAudio: false })).toEqual(['Not yet. Look once more.', 'Try again']);
+    expect(say({ kind: 'hint' })).toEqual(['Let’s look at it together.', 'Show a hint']);
+    expect(say({ kind: 'hint', message: 'It says woof.' })).toEqual(['Let’s look at it together.', 'Try again']);
+    expect(say({ kind: 'correct', hasAudio: false })).toEqual(['Yes! That’s the one.', 'Next']);
+    expect(say({ kind: 'hint', message: 'It says woof.', title: 'Look here.', actionLabel: 'OK' })).toEqual(['Look here.', 'OK']);
   });
 
   it('pati dört beceriyi tek cümlede okur', () => {

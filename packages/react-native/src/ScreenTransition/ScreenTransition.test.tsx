@@ -1,4 +1,4 @@
-import { Text } from 'react-native';
+import { AccessibilityInfo, Text } from 'react-native';
 import { act, fireEvent } from '@testing-library/react-native';
 import { render } from '../../test/render.tsx';
 import { ScreenTransition, type ScreenTransitionProps } from './ScreenTransition.tsx';
@@ -33,6 +33,7 @@ describe('ScreenTransition', () => {
   });
 
   it('dar kapta yeni şehre Tofy ile geçilir', async () => {
+    const focus = jest.spyOn(AccessibilityInfo, 'sendAccessibilityEvent').mockImplementation(() => {});
     const onEnd = jest.fn();
     const { getByText, getByTestId, update } = await render(screen('one', { kind: 'city', onEnd, testID: 'box' }));
     await fireEvent(getByTestId('box'), 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 360, height: 640 } } });
@@ -41,5 +42,12 @@ describe('ScreenTransition', () => {
     // Sayfa geçişi bu sürede biterdi: Tofy hâlâ yürüyor.
     expect(onEnd).not.toHaveBeenCalled();
     expect(getByText('Screen two')).toBeOnTheScreen();
+    // Yeni ekran altta saydam bekler: okuyucunun imleci o görününce geçer.
+    expect(focus).not.toHaveBeenCalled();
+    await fireEvent(getByTestId('lottie', hidden), 'animationFinish', false);
+    await wait(300);
+    expect(onEnd).toHaveBeenCalledTimes(1);
+    expect(focus.mock.calls.map(([, event]) => event)).toEqual(['focus']);
+    focus.mockRestore();
   });
 });

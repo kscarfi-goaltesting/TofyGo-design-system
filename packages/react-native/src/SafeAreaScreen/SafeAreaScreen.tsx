@@ -1,12 +1,12 @@
-import { use, useMemo, useRef, type ReactNode } from 'react';
-import { ScrollView, StatusBar, StyleSheet, View, type GestureResponderEvent, type LayoutChangeEvent, type NativeScrollEvent, type NativeSyntheticEvent, type ScrollViewInstance, type StyleProp, type ViewStyle } from 'react-native';
+import { use, useCallback, useMemo, useRef, type ReactNode } from 'react';
+import { ScrollView, StatusBar, StyleSheet, View, type GestureResponderEvent, type HostInstance, type LayoutChangeEvent, type NativeScrollEvent, type NativeSyntheticEvent, type ScrollViewInstance, type StyleProp, type ViewStyle } from 'react-native';
 import { SafeAreaInsetsContext, type EdgeInsets } from 'react-native-safe-area-context';
 import { screenEdges, surfaceThemes, type SafeAreaScreenProps as CoreSafeAreaScreenProps } from '@tofygo/core';
 import { Surface } from '../Surface/Surface.tsx';
 import { useReducedMotion, useTokens } from '../TofyProvider/context.ts';
 import { useEdges } from '../internal/edges.ts';
 import type { NativeProps } from '../internal/native-props.ts';
-import { ScreenContext, useWindowInsets, WindowInsetsContext } from '../internal/screen.ts';
+import { RevealContext, ScreenContext, useWindowInsets, WindowInsetsContext } from '../internal/screen.ts';
 
 export interface SafeAreaScreenProps extends CoreSafeAreaScreenProps, NativeProps {}
 
@@ -14,7 +14,7 @@ const none: EdgeInsets = { top: 0, right: 0, bottom: 0, left: 0 };
 /** Saat ve pil, temasını kendi seçen zeminde okunan renktedir. Öteki zeminlerde rengi uygulama verir. */
 const statusBar = { light: 'dark-content', dark: 'light-content' } as const;
 
-export function SafeAreaScreen({ children, tone, paw, scroll = false, footer, width = 'default', edges = screenEdges, testID, style, ref }: SafeAreaScreenProps) {
+export function SafeAreaScreen({ children, tone, paw, city, scroll = false, footer, width = 'default', edges = screenEdges, testID, style, ref }: SafeAreaScreenProps) {
   const t = useTokens();
   const { padding, gap, width: widths } = t.safeAreaScreen;
   const insets = use(SafeAreaInsetsContext) ?? none;
@@ -34,7 +34,7 @@ export function SafeAreaScreen({ children, tone, paw, scroll = false, footer, wi
   return (
     <WindowInsetsContext value={windowInsets}>
       {ground && <StatusBar barStyle={statusBar[ground]} />}
-      <Surface ref={ref} testID={testID} tone={tone} paw={paw} padding="none" fill style={[styles.screen, style]}>
+      <Surface ref={ref} testID={testID} tone={tone} paw={paw} city={city} padding="none" fill style={[styles.screen, style]}>
         {/* Mutlak durur: Surface'in içi içeriğiyle uzar, burada boyu ekrandır ve uzun içerik kayar. */}
         <View style={StyleSheet.absoluteFill}>
           <View style={[styles.fill, { paddingTop: kept.top, paddingLeft: kept.left, paddingRight: kept.right }]}>
@@ -57,7 +57,7 @@ export function SafeAreaScreen({ children, tone, paw, scroll = false, footer, wi
 }
 
 /**
- * Basılan yer görünür kalır: cevaptan sonra alttan çubuk gelince kayan kutu kısalır, basılan şık onun dışında kalırsa
+ * Bakılan yer görünür kalır. Sonradan açılan ipucu ekranın altında kalmaz. Basılan yer de çubuğun altında kalmaz: cevaptan sonra alttan çubuk gelince kayan kutu kısalır, basılan şık onun dışında kalırsa
  * ekran şıkkı çubuğun üstüne kaydırır. Web'de bunu çubuğun kendisi yapar.
  */
 function useTouchedInView() {
@@ -68,7 +68,18 @@ function useTouchedInView() {
   const size = useRef({ width: 0, height: 0 });
   /** Basılan yer, içeriğin başından. */
   const touched = useRef<number | null>(null);
-  return {
+  /** Sonradan gelen parça ekranın altında kaldıysa ekran ona iner. */
+  const reveal = useCallback(
+    (part: HostInstance | null) =>
+      part?.measureInWindow((_x, top, _width, height) => {
+        ref.current?.measureInWindow((_left: number, start: number, _across: number, room: number) => {
+          const below = top + height + t.space.md - (start + room);
+          if (below > 0) ref.current?.scrollTo({ y: at.current + Math.min(below, top - start), animated: !reduced });
+        });
+      }),
+    [t, reduced],
+  );
+  const handlers = {
     ref,
     onScroll: ({ nativeEvent }: NativeSyntheticEvent<NativeScrollEvent>) => {
       at.current = nativeEvent.contentOffset.y;
@@ -94,12 +105,13 @@ function useTouchedInView() {
       if (below > 0) ref.current?.scrollTo({ y: at.current + below, animated: !reduced });
     },
   };
+  return { reveal, handlers };
 }
 
 /** Kayarken yalnızca bu parça yenilenir. */
 function Scroller({ content, children }: { content: StyleProp<ViewStyle>; children: ReactNode }) {
   const { scrolls, view } = useEdges(true);
-  const touched = useTouchedInView();
+  const { reveal, handlers: touched } = useTouchedInView();
   return (
     // Kayan ekran klavyeyle de kayar. Sığan ekranda boş bir durak olmaz.
     <ScrollView
@@ -118,7 +130,7 @@ function Scroller({ content, children }: { content: StyleProp<ViewStyle>; childr
         touched.onLayout(event);
       }}
     >
-      {children}
+      <RevealContext value={reveal}>{children}</RevealContext>
     </ScrollView>
   );
 }

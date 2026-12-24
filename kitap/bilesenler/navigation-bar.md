@@ -4,6 +4,7 @@ icon: compass
 tone: mint
 keywords:
   - "NavigationBar"
+  - "alt menü alt çubuk gezinme"
   - "Gezinme"
   - "Çocuk"
   - "Yetişkin"
@@ -60,7 +61,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -177,16 +178,27 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
+## Boylar
+
+| Boy | Yükseklik | Yan boşluk | Yazı | Varsayılan |
+| --- | --- | --- | --- | --- |
+| **md** | 64 px | 8 px | 15 px kalın | Yetişkin |
+| **lg** | 80 px | 8 px | 16 px kalın | Çocuk |
+
 ## Davranış
 
 | Durum | Ne olur |
 | --- | --- |
 | **Dar ekran** | Öğeler eni eşit paylaşır. Sığmayan kelime alt satıra iner, küçülmez. |
+| **Aradaki boşluk** | Dokunma alanları arasında 8 piksel kalır; küçük parmak yandaki sayfayı açmaz. |
 | **Geniş ekran** | Öğeler 680 pikselden fazla açılmaz, ortada toplanır. |
 | **Güvenli alan** | Telefonun alt çizgisi ve yan çentiği için pay çubuğun içindedir. Ekranın kendisi ayrıca pay bırakmaz. |
 | **Bulunulan sayfaya basınca** | `onChange` yine çağrılır. Uygulama sayfayı başına kaydırır ya da ilk ekranına döner. |
 | **Boylar** | Boy verilmezse çocukta `lg`, yetişkinde `md` olur. |
 | **İki platformun farkı** | Web’de `href` verilen öğe gerçek bağlantıdır ve yeni sekmede açılabilir. Native’de `href` okunmaz. |
+| **Uzun metin** | Büyük yazıda öğeler yan yana sığmazsa ikinci satıra iner, çubuk uzar. Tek kelime yeğlenir. |
+| **Boş hâl** | Yoktur: iki ile beş öğe verilir. Yeni bir şey yoksa yalnızca nokta kalkar. |
+| **Hata hâli** | Çubuk hatayı göstermez. Açılamayan sayfa kendi içinde anlatır, menü kullanılır kalır. |
 
 ## Hareket
 
@@ -195,6 +207,77 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Sayfa değişince** | Yastık küçükten gelip kelimenin altına oturur. İkon bir kez basar, kelime koyulaşır. | `motion.place` `motion.fade` `motion.icon` |
 | **Basınca** | Öğe yerinde kalır, bir ton koyulaşır. | `motion.press-in` `motion.trace` |
 | **Azaltılmış harekette** | Yastık büyümeden belirir, ikon oynamaz. | `motion.fade` |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="navigation-bar.css" %}
+```css
+/* Sayfa değişince */
+.navigation-bar__mark {
+  animation:
+    tg-settle var(--tg-motion-place) backwards,
+    tg-fade var(--tg-motion-fade) backwards;
+}
+
+/* Basınca */
+.navigation-bar__tone {
+  opacity: 0;
+  transition: opacity var(--tg-motion-trace);
+}
+
+.navigation-bar:active .navigation-bar__tone {
+  opacity: 1;
+  transition: opacity var(--tg-motion-press-in);
+}
+
+/* Azaltılmış harekette */
+.navigation-bar {
+  animation: tg-fade var(--tg-motion-fade) backwards;
+}
+```
+{% endcode %}
+
+{% code title="Bileşenle" %}
+```tsx
+<Icon icon={StarIcon} playKey={count} />
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { StarIcon } from '@tofygo/icons';
+import { Icon, animate, fade, settleFrom, transition, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Sayfa değişince
+<Animated.View style={animate([settleFrom(t.scale.mark), t.motion.place], [fade, t.motion.fade])} />
+
+<Icon icon={StarIcon} playKey={count} />
+
+// Basınca
+<Animated.View
+  style={[
+    { opacity: pressed ? 1 : 0 },
+    transition(pressed ? t.motion.pressIn : t.motion.trace, 'opacity'),
+  ]}
+/>
+
+// Azaltılmış harekette
+<Animated.View style={animate([fade, t.motion.fade])} />
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -224,6 +307,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | <kbd>Boşluk</kbd> | `href` verilmemişse sayfayı açar. |
 
 - Web’de menü `nav` öğesidir, bulunulan sayfa `aria-current` taşır. iOS ve Android’de öğeler sekme olarak okunur: "Home, selected, tab, 1 of 4".
+- Web’de odak alan öğe çubuğun altında kalmaz: çubuk kayan kaba kendi boyu kadar pay bırakır.
 - Kelime kalınlaşmaz: genişliği ve yeri değişmez.
 
 ## Kod
@@ -341,26 +425,28 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>NavigationBar okur: 12 bileşen token'ı</summary>
+<summary>NavigationBar okur: 14 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `navigation-bar.gap` | 4 px |  |
-| `navigation-bar.height.lg` | 80 px |  |
-| `navigation-bar.height.md` | 64 px |  |
-| `navigation-bar.icon-gap` | 4 px |  |
-| `navigation-bar.item-inset.lg` | 12 px |  |
-| `navigation-bar.item-inset.md` | 8 px |  |
-| `navigation-bar.item-padding` | 2 px |  |
-| `navigation-bar.padding` | 8 px |  |
-| `navigation-bar.type.lg` | Atkinson Hyperlegible Next 700, 16/1.2 | `type.control.sm` |
-| `navigation-bar.type.md` | Atkinson Hyperlegible Next 700, 15/1.2 | `type.control.xs` |
 | `navigation.border` | açık `#d7cbf7`, koyu `#5b4386` | `border.divider` |
 | `navigation.fill` | açık `#ffffff`, koyu `#2f1d52` | `surface.default` |
+| `navigation-bar.edge` | 8 px | `inner.sm` |
+| `navigation-bar.gap` | 8 px | `offset.touch` |
+| `navigation-bar.height.md` | 64 px |  |
+| `navigation-bar.height.lg` | 80 px |  |
+| `navigation-bar.icon-gap` | 4 px | `inner.xs` |
+| `navigation-bar.item-inset.md` | 8 px | `inner.sm` |
+| `navigation-bar.item-inset.lg` | 12 px | `inner.md` |
+| `navigation-bar.item-padding` | 0 px |  |
+| `navigation-bar.narrow` | 320 px |  |
+| `navigation-bar.padding` | 8 px | `inner.sm` |
+| `navigation-bar.type.md` | Atkinson Hyperlegible Next 700, 15/1.2 | `type.control.xs` |
+| `navigation-bar.type.lg` | Atkinson Hyperlegible Next 700, 16/1.2 | `type.control.sm` |
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `layer.sticky` `line-width.divider` `size.content.default`
+Doğrudan okuduğu anlamsal değerler: `layer.sticky` `line-width.divider` `size.content.default` `size.touch`
 
 ## Yakın bileşenler
 

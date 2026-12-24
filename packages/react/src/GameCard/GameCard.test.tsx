@@ -83,7 +83,7 @@ describe('GameCard', () => {
               <GameCard size={size} title={title} description={description} icon={FlashcardsIcon} done onPress={() => {}} />
             </div>,
           );
-          expect(pawHits(container, '.tg-game-card__title, .tg-game-card__description')).toEqual([]);
+          expect({ size, width, hits: pawHits(container, '.tg-game-card__title, .tg-game-card__description') }).toEqual({ size, width, hits: [] });
           if (size === 'md' && width === 163 && title === 'Flashcards') {
             const card = container.querySelector('.tg-game-card')!.getBoundingClientRect();
             const parts = pawParts(container);

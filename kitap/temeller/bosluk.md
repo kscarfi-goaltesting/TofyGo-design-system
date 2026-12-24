@@ -2,6 +2,12 @@
 description: "Boşluklar 8’in katıdır. Kontrolün kendi içinde 4, 12 ve 20 de olur."
 icon: ruler
 tone: lilac
+keywords:
+  - "spacing"
+  - "breakpoint"
+  - "responsive"
+  - "grid"
+  - "ölçü"
 ---
 
 # Boşluk ve boyut
@@ -41,6 +47,13 @@ Bileşen telefonun ya da masaüstünün genişliğine bakmaz. İçine konduğu k
 <figure><img src="../.gitbook/assets/sema/bosluk/kirilimlar.svg" alt="Kap genişledikçe sütun sayısı artar: 480, 600, 840 ve 1280 px"></figure>
 
 Böylece aynı kart, tablette iki sütunda da telefonda tek sütunda da doğru görünür.
+
+Ekranın kendi düzeni için iki soru yeter:
+
+```tsx
+const wide = useAtLeast('md'); // Gezinme altta mı, yanda mı?
+const tall = useAtLeast('sm', 'height'); // Yan çevrilmiş telefon kısadır: büyük çizim küçülsün.
+```
 
 ## Üst üste gelen katmanlar
 

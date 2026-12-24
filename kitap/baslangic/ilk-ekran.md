@@ -2,6 +2,10 @@
 description: "Çalışan bir soru ekranını adım adım kurun. İki platformda da aynı kod."
 icon: stopwatch
 tone: passport
+keywords:
+  - "quick start"
+  - "örnek ekran"
+  - "başlangıç"
 ---
 
 # 30 dakikada soru ekranı
@@ -34,12 +38,12 @@ const questions = [
 
 ### Ekranı kurun
 
-`SafeAreaScreen` çentiğin ve alt çubuğun payını bırakır. Soru `Text` ile, `question` boyunda durur. Çocuk harfi doğru görsün diye başlık yazısı kullanılmaz.
+`SafeAreaScreen` çentiğin ve alt çubuğun payını bırakır. `QuestionHeader` ekranın başlığıdır. Yazısı, harfleri kolay ayırt edilen yazıdır.
 
 ```tsx
 <SafeAreaScreen scroll>
   <LessonProgress value={0} total={2} />
-  <Text size="question">Which one is a dog?</Text>
+  <QuestionHeader>Which one is a dog?</QuestionHeader>
   <AnswerGroup label="Which one is a dog?" options={options} />
 </SafeAreaScreen>
 ```
@@ -69,8 +73,10 @@ const flow = useAnswerFlow({ questionId: question.id, answer: question.answer })
 ```tsx
 const next = () => (flow.isFinished ? setIndex(index + 1) : flow.proceed());
 
-<FeedbackBar kind={flow.feedback} playKey={flow.attempts} onAction={next} />
+<FeedbackBar kind={flow.feedback} playKey={flow.attempts} hasAudio={false} onAction={next} />
 ```
+
+Bu sorunun sesi yok. `hasAudio={false}` çubuğa bunu söyler: “Listen” yerine “Try again” yazar.
 
 {% endstep %}
 {% endstepper %}
@@ -84,7 +90,7 @@ const next = () => (flow.isFinished ? setIndex(index + 1) : flow.proceed());
 {% code title="QuestionScreen.tsx" %}
 ```tsx
 import { useState } from 'react';
-import { AnswerGroup, FeedbackBar, LessonProgress, SafeAreaScreen, Text, useAnswerFlow } from '@tofygo/react';
+import { AnswerGroup, FeedbackBar, LessonProgress, QuestionHeader, SafeAreaScreen, useAnswerFlow } from '@tofygo/react';
 
 const options = [
   { value: 'cat', label: 'A cat' },
@@ -111,13 +117,14 @@ export default function QuestionScreen() {
         <FeedbackBar
           kind={flow.feedback}
           playKey={flow.attempts}
+          hasAudio={false}
           message={flow.feedback === 'hint' ? question.hint : undefined}
           onAction={next}
         />
       }
     >
       <LessonProgress value={index + (flow.isFinished ? 1 : 0)} total={questions.length} />
-      <Text size="question">{question.title}</Text>
+      <QuestionHeader>{question.title}</QuestionHeader>
       <AnswerGroup label={question.title} options={options} flow={flow} />
     </SafeAreaScreen>
   );
@@ -132,7 +139,7 @@ export default function QuestionScreen() {
 {% code title="QuestionScreen.tsx" %}
 ```tsx
 import { useState } from 'react';
-import { AnswerGroup, FeedbackBar, LessonProgress, SafeAreaScreen, Text, useAnswerFlow } from '@tofygo/react-native';
+import { AnswerGroup, FeedbackBar, LessonProgress, QuestionHeader, SafeAreaScreen, useAnswerFlow } from '@tofygo/react-native';
 
 const options = [
   { value: 'cat', label: 'A cat' },
@@ -159,13 +166,14 @@ export default function QuestionScreen() {
         <FeedbackBar
           kind={flow.feedback}
           playKey={flow.attempts}
+          hasAudio={false}
           message={flow.feedback === 'hint' ? question.hint : undefined}
           onAction={next}
         />
       }
     >
       <LessonProgress value={index + (flow.isFinished ? 1 : 0)} total={questions.length} />
-      <Text size="question">{question.title}</Text>
+      <QuestionHeader>{question.title}</QuestionHeader>
       <AnswerGroup label={question.title} options={options} flow={flow} />
     </SafeAreaScreen>
   );
@@ -178,6 +186,10 @@ export default function QuestionScreen() {
 {% endtabs %}
 
 Örnek, son sorudan sonra başa döner. Uygulamada orada [Celebration](../bilesenler/celebration.md) gösterin.
+
+{% hint style="info" %}
+**Sorunun sesi varsa** `useAudio` ekleyin ve `hasAudio` satırını silin. Tam hâli [Soru ekranı](../ekranlar/soru.md) sayfasında, bütün kancalar [Kancalar](kancalar.md) sayfasında.
+{% endhint %}
 
 ## Cevap anında ne olur
 

@@ -21,6 +21,16 @@ describe('AnswerOption', () => {
     expect(onChoose).toHaveBeenCalledOnce();
   });
 
+  it('koyu temada bekleyen şık koyudur, sonuçlanan şıkkın ışığı yanar', async () => {
+    const { container } = await render(
+      answerOptionStatuses.map((status) => <AnswerOption key={status} value={status} label={status} status={status} />),
+      { theme: 'dark' },
+    );
+    const ink = Object.fromEntries([...container.querySelectorAll('.tg-answer-option')].map((option) => [option.querySelector('.tg-answer-option__label')!.textContent, getComputedStyle(option.querySelector('.tg-answer-option__label')!).color]));
+    for (const status of ['correct', 'not-yet', 'revealed']) expect(ink[status]).toBe('rgb(58, 36, 98)');
+    for (const status of ['idle', 'selected']) expect(ink[status]).toBe('rgb(247, 245, 255)');
+  });
+
   it('sonucu yalnızca renkle değil, kelimeyle de söyler', async () => {
     const said = { correct: 'an apple Yes', 'not-yet': 'an apple Not yet', revealed: 'an apple This one', selected: 'an apple Checking…', disabled: 'an apple Tried' } as const;
     for (const [status, name] of Object.entries(said)) {
@@ -66,6 +76,19 @@ describe('AnswerOption', () => {
     }
     await expect.poll(() => container.getAnimations?.({ subtree: true }).length ?? 0).toBe(0);
     await expectNoAxeProblems(container);
+  });
+
+  it('sonuç uzun kelimeyi ortadan bölmez: sığmazsa alt satıra iner', async () => {
+    const { container, rerender } = await render(<AnswerOption value="a" label="strawberries" />);
+    const line = () => container.querySelector('.tg-answer-option__label')!.getBoundingClientRect();
+    const alone = line().height;
+    await rerender(
+      <div style={{ inlineSize: 220 }}>
+        <AnswerOption value="a" label="strawberries" status="selected" />
+      </div>,
+    );
+    expect(line().height).toBe(alone);
+    expect(container.querySelector('.tg-answer-option__result')!.getBoundingClientRect().top).toBeGreaterThanOrEqual(line().bottom);
   });
 
   it('uygulamanın açtığı cevap seçili sayılmaz: çocuk onu seçmedi', async () => {

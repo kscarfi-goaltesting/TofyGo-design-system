@@ -76,7 +76,8 @@ describe('NavigationBar', () => {
       const { container, unmount } = await render(<NavigationBar items={long} value="Oyunlar" size={size} />);
       for (const item of container.querySelectorAll<HTMLElement>('.tg-navigation__item')) {
         expect(touchSize(item).height).toBeGreaterThanOrEqual(size === 'lg' ? 80 : 64);
-        expect(item.scrollWidth).toBeLessThanOrEqual(item.clientWidth);
+        // WebKit kesirli genişliğin birini yukarı, öbürünü aşağı yuvarlar.
+        expect(item.scrollWidth).toBeLessThanOrEqual(item.clientWidth + 1);
       }
       expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(innerWidth);
       await unmount();

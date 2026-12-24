@@ -10,6 +10,7 @@ import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import type { BrowserContext, Locator, Page } from 'playwright';
+import { platformCode } from '../packages/mcp-server/src/platform-code.ts';
 import { readApi } from './lib/api.ts';
 import { chromium, chromiumOptions } from './lib/browser.ts';
 import { components, kebab } from './lib/components.ts';
@@ -349,17 +350,17 @@ async function screens(): Promise<Outcome> {
     ],
     soru: [
       ['soru görünür', (p) => see(p, 'What is the talk about?')],
-      ['yanlış şık', (p) => press(p, /A science fair/)],
+      // Yeri basışın hemen ardından ölçülür: sonraki adımlardan önce odak gezdirilir, sayfa kayar.
+      ['yanlış şık, çubuğun altında kalmaz', async (p) => { await press(p, /A science fair/); for (let tries = 0; !(await uncovered(p, /A science fair/)); tries++) { if (tries === 12) throw new Error('geri bildirim çubuğu basılan şıkkı örtüyor'); await p.waitForTimeout(250); } }],
       ['"Not yet" der, cevabı söylemez', async (p) => { await see(p, /Not yet/); if (await p.locator('[data-status=correct], [data-status=revealed]').count()) throw new Error('ilk yanlışta doğru şık açıldı'); }],
-      ['basılan şık çubuğun altında kalmaz', async (p) => { await p.waitForTimeout(500); if (!(await uncovered(p, /A science fair/))) throw new Error('geri bildirim çubuğu basılan şıkkı örtüyor'); }],
       ['yeniden dinler', (p) => answer(p, 'Listen')],
       ['doğru şık', async (p) => { await p.waitForTimeout(500); await press(p, /A school trip/); }],
       ['sonraki soru', async (p) => { await press(p, 'Next'); await see(p, 'When does the bus leave?'); }],
-      ['ipucunu açar', async (p) => { await p.waitForTimeout(500); await press(p, 'Show a hint'); await see(p, 'It is after eight.'); }],
-      ['ipucu açıkken yanlış şık', async (p) => { await press(p, /At eight/); await see(p, /Not yet/); }],
+      ['ipucu daha görünmez', async (p) => { await p.waitForTimeout(500); if (await p.getByRole('button', { name: 'Show a hint' }).count()) throw new Error('ilk yanlıştan önce ipucu butonu var'); }],
+      ['ilk yanlış', async (p) => { await press(p, /At eight/); await see(p, /Not yet/); }],
       ['yeniden dinler', (p) => answer(p, 'Listen')],
       ['ikinci yanlış', async (p) => { await p.waitForTimeout(500); await press(p, /At ten/); await p.waitForTimeout(900); }],
-      ['ipucuna döner', (p) => answer(p, 'Show a hint')],
+      ['ipucu açık gelir', async (p) => { await answer(p, 'Show a hint'); await see(p, 'It is after eight.'); }],
       ['doğru şık', async (p) => { await p.waitForTimeout(500); await press(p, /At nine/); }],
       ['son soru', async (p) => { await press(p, 'Next'); await see(p, 'What do the children bring?'); await p.waitForTimeout(500); await press(p, /A hat/); }],
       ['görev biter', async (p) => { await press(p, 'Next'); await see(p, 'Task done!'); }],
@@ -448,7 +449,7 @@ async function pages(): Promise<Outcome> {
       moments: document.querySelectorAll('.doc-motion__moment').length,
       props: document.querySelectorAll('#proplar tbody tr').length,
       play: document.querySelector('.doc-play__code pre')?.textContent,
-      leaks: /(?:\/home\/|\/runner\/|file:\/\/)\S*/.exec(document.querySelector('.doc-page')?.textContent ?? '')?.[0],
+      leaks: /\/(?:home|runner|Users)\/\S*/.exec(document.querySelector('.doc-page')?.textContent ?? '')?.[0],
     }));
     if (found.leaks) problems.push(`${name}: sayfada derleme makinesinin yolu yazıyor: ${found.leaks.slice(0, 80)}`);
     if (found.play !== undefined) {
@@ -466,14 +467,14 @@ async function pages(): Promise<Outcome> {
     rules += found.pairs.length;
     const file = ['', '.web', '.native'].map((part) => join(root, `apps/docs/src/components/${name}/${name}${part}.example.tsx`)).find(existsSync)!;
     const example = readFileSync(file, 'utf8').trim();
-    for (const [on, tab, library] of [[web, 'React (web)', 'react'], [native, 'React Native', 'react-native']] as const) {
+    for (const [on, tab, platform] of [[web, 'React (web)', 'web'], [native, 'React Native', 'native']] as const) {
       if (!on) continue;
       const box = page.locator('#kod');
       if (web && native) await box.locator('label').filter({ hasText: new RegExp(`^${tab.replace(/[()]/g, '\\$&')}$`) }).click();
       await box.getByRole('button', { name: /Kopyala/ }).first().click();
       await page.waitForFunction(() => 'copied' in window);
       const text = await page.evaluate(() => { const { copied } = window as unknown as { copied: string }; delete (window as { copied?: string }).copied; return copied; });
-      if (text.trim() !== example.replaceAll("'@tofygo/ui'", `'@tofygo/${library}'`)) problems.push(`${name}: kopyalanan ${tab} kodu dosyadakiyle aynı değil`);
+      if (text.trim() !== platformCode(example, platform)) problems.push(`${name}: kopyalanan ${tab} kodu dosyadakiyle aynı değil`);
       else copied++;
       await box.getByRole('button', { name: /Kopyala/ }).first().waitFor({ timeout: 6000 });
     }

@@ -10,5 +10,5 @@ const reasons = {
 /** Yalnızca yetişkinin gördüğü parça çocuk ekranında çizilirse geliştiriciye bir kez yazar. Parça yine çizilir. */
 export function useAdultOnly(part: keyof typeof reasons, used = true): void {
   const { audience } = useTofy();
-  if (used && audience === 'child') warnOnce(`adult-only:${part}`, reasons[part]);
+  warnOnce(used && audience === 'child' && `adult-only:${part}`, reasons[part]);
 }

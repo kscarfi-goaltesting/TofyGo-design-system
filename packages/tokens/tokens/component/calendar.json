@@ -101,6 +101,11 @@
       "$value": "{type.helper}",
       "$description": "Gün adı: ızgaranın başında, dar biçimde sayının altında"
     },
+    "weekday-width": {
+      "$type": "number",
+      "$value": 2.1,
+      "$description": "En geniş kısa gün adı (\"Cum\"), yazı boyunun katı. İki dilin on dört adı ölçüldü, küçük bir pay eklendi. Büyük yazıda yedi ad birlikte bu ölçüye göre küçülür"
+    },
     "text": {
       "$type": "color",
       "default": {

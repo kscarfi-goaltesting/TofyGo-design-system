@@ -40,7 +40,7 @@ export const Live: Story = {
         <Stack gap="md">
           <Stepper {...args} current={trip[Math.min(step, trip.length - 1)]!.id} done={isDone} />
           <Text>{isDone ? 'All aboard!' : 'Take your time.'}</Text>
-          <Stack direction="horizontal" gap="sm">
+          <Stack direction="horizontal" gap="sm" wrap>
             <Button variant="quiet" onPress={previous}>
               Back
             </Button>

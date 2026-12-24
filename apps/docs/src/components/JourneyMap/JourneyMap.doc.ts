@@ -25,9 +25,9 @@ export default {
   behavior: [
     { topic: 'Dar kap', text: 'Dar kapta yol aşağı iner, duraklar bir sola bir sağa dizilir.' },
     { topic: 'Geniş kap', text: '600 px ve üstünde yol sıra sıra kıvrılır. Bir sırada en çok dört şehir durur, sıra bitince yol geri döner. Yana kaymaz.' },
-    { topic: 'Büyük yazı', text: 'Harita adlarla birlikte uzar, son ad kesilmez. Yazı iki katıysa sıralı biçim 1200 px ister.' },
+    { topic: 'Büyük yazı', text: 'Harita adlarla birlikte uzar, son ad kesilmez. Uzun kelime bölünmez, sığana kadar küçülür. Yazı iki katıysa sıralı biçim 1200 px ister.' },
     { topic: 'Uzun yol', text: 'Harita aşağı uzar. Ekran açılınca bulunulan şehre siz kaydırırsınız.' },
-    { topic: 'Eski şehre dönüş', text: '`reached` verilirse sonraki şehirler gezilmiş kalır. Tofy damganın yanında durur.' },
+    { topic: 'Eski şehre dönüş', text: '`reached` verilirse sonraki şehirler gezilmiş kalır. Tofy damganın yanında, yolun açıklığında durur.' },
     { topic: 'Dokunma', text: '`onPressStop` verilirse gezilen ve bulunulan şehir buton olur. İleridekiler olmaz.' },
     { topic: 'Boş hâl', text: '`city` verilmeyen durak düz bir damga yeri olarak görünür. Yol en az bir durak ister.' },
     { topic: 'Hata hâli', text: 'Yoktur: yarım kalan görev çocuğu geri götürmez. Yol gelemezse yerine `OfflineState` konur.' },

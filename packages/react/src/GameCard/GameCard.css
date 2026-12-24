@@ -6,6 +6,8 @@
   gap: var(--tg-game-card-gap);
   align-items: flex-start;
   justify-content: space-between;
+  container-type: inline-size;
+  contain-intrinsic-inline-size: var(--_max);
   inline-size: 100%;
   max-inline-size: var(--_max);
   min-inline-size: 0;
@@ -28,11 +30,12 @@
   --_fill: var(--tg-game-card-fill-1);
   --_empty: var(--tg-game-card-paw-1);
   --_pressed: var(--_empty);
+  --tg-inset: 0px;
 }
 
-/* Geniş kart: yazı solda, çizim sağda dev izin üstünde. */
+/* Geniş kart: yazı solda, çizim sağda dev izin üstünde. Büyük yazıda ad çizimin yanına sığmıyorsa altına iner. */
 .tg-game-card:where([data-size='lg']) {
-  flex-direction: row-reverse;
+  flex-flow: row-reverse wrap;
   align-items: center;
   --_height: var(--tg-game-card-height-lg);
   --_max: var(--tg-game-card-max-width-lg);
@@ -40,6 +43,9 @@
   --_art: var(--tg-game-card-art-lg);
   --_title: var(--tg-game-card-title-lg);
   --_description: var(--tg-game-card-description-lg);
+  /* Adın yeri çizimden kalandır; ad biraz küçülür, yetmezse alta iner. */
+  --_least: 0.75em; /* token-dışı: yazı en çok dörtte bir küçülür */
+  --tg-inset: calc(var(--_art) + var(--tg-game-card-gap));
 }
 
 .tg-game-card:where([data-color='2']) {
@@ -87,15 +93,20 @@
   inset-inline: calc(var(--_drawing) + var(--tg-game-card-text-gap)) calc(var(--_padding) * -1);
 }
 
+/* Satırda yalnız kalan çizimin kutusu satırı doldurur, eni çizimin eninden ayrılır: iz, adın alta indiğini bundan anlar. */
 .tg-game-card:where([data-size='lg']) .tg-game-card__stage {
-  flex: 0 1 var(--_art);
+  container-type: inline-size;
+  flex: 1 1 var(--_art);
   align-items: center;
-  justify-content: center;
+  justify-content: flex-end;
+  min-inline-size: min(100%, var(--_art));
 }
 
+/* İz kartın altına kadar iner. Ad çizimin altındaysa çizimin kutusunda kalır, yazının altına girmez. */
 .tg-game-card:where([data-size='lg']) .tg-face-paw {
-  inset-block-end: calc(var(--_padding) * -1);
-  inset-inline-start: 0;
+  /* token-dışı: 1 px, satırı paylaşan kutunun yuvarlama payıdır */
+  inset-block-end: clamp(var(--_padding) * -1, (max(100cqi - var(--_art), var(--_art) - 100cqi) - 1px) * 999, 0px);
+  inset-inline-start: calc(100% - var(--_art));
 }
 
 .tg-game-card__art {
@@ -143,7 +154,8 @@
 }
 
 .tg-game-card:where([data-size='lg']) .tg-game-card__text {
-  flex: 1;
+  flex: 999 1 0%;
+  min-inline-size: auto;
 }
 
 .tg-game-card__title {

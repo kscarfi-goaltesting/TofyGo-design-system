@@ -4,6 +4,7 @@ icon: chart-simple
 tone: sun
 keywords:
   - "ChildRow"
+  - "çocuk satırı öğrenci satırı"
   - "Rapor"
   - "Yetişkin"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -58,7 +59,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -151,6 +152,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
+## Boylar
+
+| Boy | Yükseklik | Köşe | Dikey boşluk | Yazı | İkonun yeri | Ara | Varsayılan |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **sm** | 40 px | 16 px | 8 px | 16 px kalın | 24 px | 12 px |  |
+| **md** | 48 px | 16 px | 12 px | 18 px kalın | 32 px | 12 px | Yetişkin |
+| **lg** | 56 px | 16 px | 12 px | 18 px kalın | 40 px | 16 px |  |
+
 ## Davranış
 
 | Durum | Ne olur |
@@ -160,6 +169,9 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Uzun metin** | Ad ve son iş alt satıra iner, kesilmez. |
 | **Seçim** | `selected` verilen satır seçilebilir. Seçili olan zemin, çerçeve ve onay işaretiyle ayrılır. |
 | **Bağlantı** | Web'de `href` verilince satır bağlantı olur, yeni sekmede de açılır. iOS ve Android'de `onPress` kullanılır. |
+| **Dar kap** | Satır kabını doldurur. İşaret ezilmez, ad kalan yere sarılır. |
+| **Boş hâl** | Henüz iş yapmamış çocukta `activity` bunu söyler: “Ready to start”. Çocuk yoksa listeye `EmptyState` konur. |
+| **Hata hâli** | Yoktur: satır çocuğu eksik ya da geride diye işaretlemez. |
 
 ## Hareket
 
@@ -167,6 +179,60 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | --- | --- | --- |
 | **Basınca** | Satırın arkasında bir ton belirir, bırakınca yavaşça silinir. Satır yerinden oynamaz. | `motion.press-in` `motion.trace` |
 | **Seçilince** | Çerçeve ve onay işareti belirir. | `motion.fade` `motion.check` |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="child-row.css" %}
+```css
+/* Basınca */
+.child-row__tone {
+  opacity: 0;
+  transition: opacity var(--tg-motion-trace);
+}
+
+.child-row:active .child-row__tone {
+  opacity: 1;
+  transition: opacity var(--tg-motion-press-in);
+}
+
+/* Seçilince */
+.child-row__mark {
+  animation:
+    tg-settle var(--tg-motion-check) backwards,
+    tg-fade var(--tg-motion-fade) backwards;
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { animate, fade, settleFrom, transition, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Basınca
+<Animated.View
+  style={[
+    { opacity: pressed ? 1 : 0 },
+    transition(pressed ? t.motion.pressIn : t.motion.trace, 'opacity'),
+  ]}
+/>
+
+// Seçilince
+<Animated.View style={animate([settleFrom(t.scale.mark), t.motion.check], [fade, t.motion.fade])} />
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 

@@ -47,6 +47,7 @@ export default {
     says: ['Question 2 of 3. What does Mia buy?, heading level 1'],
     notes: [
       'Odak yeni ekranın ilk başlığına gider. Ekran kendi odağını seçtiyse yerinde kalır.',
+      'Telefonda odak, geçiş bitip ekran yerine oturunca gider.',
       'Eski ekran geçiş sürerken okuyucuya kapalıdır.',
       'Azaltılmış harekette hiçbir şey kaymaz, yeni ekran 150 ms içinde belirir. Tofy yürümez.',
     ],

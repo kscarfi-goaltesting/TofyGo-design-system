@@ -1,11 +1,9 @@
-import { useState } from 'react';
-import { dealMemoryCards, Grid, Heading, MemoryTile, Stack, Text, useMemoryGame, type WordName } from '@tofygo/ui';
+import { Grid, Heading, MemoryTile, Stack, Text, useMemoryGame, type WordName } from '@tofygo/ui';
 
-const words: readonly WordName[] = ['key', 'bread', 'camera', 'boots'];
+/** Kartların sırası oyunun verisiyle gelir. Çizerken karıştırılsa sunucu ile tarayıcı ayrı taşlar dizerdi. */
+const cards = ['boots-a', 'key-b', 'bread-a', 'camera-b', 'key-a', 'boots-b', 'camera-a', 'bread-b'].map((id) => ({ id, pairId: id.slice(0, -2) }));
 
 export default function Example() {
-  // Kartlar bir kez karıştırılır; her çizimde yeniden dağıtılmaz.
-  const [cards] = useState(() => dealMemoryCards(words));
   const game = useMemoryGame({ cards });
 
   return (

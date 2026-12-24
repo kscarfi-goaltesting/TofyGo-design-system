@@ -4,6 +4,7 @@ icon: align-left
 tone: paper
 keywords:
   - "Icon"
+  - "ikon simge sembol"
   - "Yazı ve düzen"
   - "Çocuk"
   - "Yetişkin"
@@ -61,7 +62,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -151,6 +152,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
+## Boylar
+
+| Boy | Ölçü | Varsayılan |
+| --- | --- | --- |
+| **sm** | 24 px | Her ekranda |
+| **md** | 32 px |  |
+| **lg** | 48 px |  |
+
 ## Davranış
 
 | Durum | Ne olur |
@@ -158,7 +167,12 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Boylar** | 24, 32 ve 48 px. Daha küçüğü yoktur, ayrıntısı kaybolur. |
 | **Renk** | Rengi `tone` verir. `inherit` yanındaki yazının rengini alır. |
 | **İndirme** | Yalnızca içe aktardığın ikon pakete girer. Bir ikon en çok 1 KB tutar. |
+| **Yüksek karşıtlık** | Sistem kendi renklerini kullanıyorsa ikon yanındaki yazının rengini alır. |
 | **Koyu mod** | Aynı adlı ton kendi koyu karşılığını alır, ikonda bir şey değişmez. |
+| **Dar kap** | Boyu değişmez, kap daralsa da ezilmez. Yer kalmazsa yanındaki yazı alt satıra iner. |
+| **Uzun metin** | Yazısı yoktur. `label` görünmez, yalnızca ekran okuyucu söyler. |
+| **Boş hâl** | Yoktur: ikon her zaman verilir. |
+| **Hata hâli** | Yoktur: ikon paketin içindedir, sonradan inmez. |
 
 ## Hareket
 
@@ -167,6 +181,38 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **`playKey` değişince** | İkon kendi hareketini bir kez oynar. Örnek: yıldız sayısı artınca yıldız ikonu. | `motion.icon` |
 | **`playing` sürerken** | Hareket tekrar eder. Örnek: ses çalarken dinleme dalgası. | `motion.icon` |
 | **Azaltılmış harekette** | İkon kıpırdamaz. | `motion.reduced` |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="Bileşenle" %}
+```tsx
+<Icon icon={StarIcon} playKey={count} />
+<Icon icon={StarIcon} playing={playing} />
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import { StarIcon } from '@tofygo/icons';
+import { Icon } from '@tofygo/react-native';
+
+// playKey değişince
+<Icon icon={StarIcon} playKey={count} />
+
+// playing sürerken
+<Icon icon={StarIcon} playing={playing} />
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -279,7 +325,7 @@ export default function Example() {
 
 Kendi token'ı yoktur. Anlamsal değerleri doğrudan okur.
 
-Doğrudan okuduğu anlamsal değerler: `icon.correct` `icon.default` `icon.info` `icon.ink` `icon.not-yet` `icon.primary` `icon.soft` `size.icon.lg` `size.icon.md` `size.icon.sm`
+Doğrudan okuduğu anlamsal değerler: `icon.correct` `icon.default` `icon.info` `icon.ink` `icon.not-yet` `icon.primary` `icon.soft` `size.icon.sm` `size.icon.md` `size.icon.lg`
 
 ## Yakın bileşenler
 

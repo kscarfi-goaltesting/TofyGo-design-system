@@ -44,12 +44,13 @@ function Piece({ item, status, second, joins, onPress, onFocusChange, roving }: 
       }}
       className="tg-match-pair__piece tg-press"
       data-status={status}
+      data-lit={status === 'correct' || status === 'not-yet' || undefined}
       data-second={second || undefined}
       lang={mark ? undefined : 'en'}
       aria-disabled={matched || undefined}
     >
       <span className="tg-state" data-visible={mark ? true : undefined} />
-      <WordFace text={item.text} word={item.word} source={item.source} size={picture ? 'sm' : 'md'} caption={!picture || matched} />
+      <WordFace text={item.text} word={item.word} source={item.source} size={picture ? 'sm' : 'md'} caption={!picture || matched} spot={status !== 'correct' && status !== 'not-yet'} />
       {mark && <span className="tg-hidden">{words[mark]}</span>}
       <FaceBadge status={mark} />
     </button>

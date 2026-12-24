@@ -26,11 +26,11 @@ export function Notice({ tone, icon = icons[tone], title, titleId, children, act
   const common = useMessages(commonTexts);
   const { theme } = useTofy();
   return (
-    <div className="tg-notice" data-tone={tone} data-icon={icon && ''} data-theme={theme}>
+    <div className="tg-notice" data-icon={icon && ''} data-theme={theme}>
       <div className="tg-notice__main">
         <div className="tg-notice__body">
           {icon && (
-            <span className="tg-notice__icon">
+            <span className="tg-notice__icon" data-tone={tone} data-lit={tone === 'correct' || tone === 'not-yet' || undefined}>
               <Icon icon={icon} tone="inherit" />
             </span>
           )}

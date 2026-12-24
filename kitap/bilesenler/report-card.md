@@ -4,6 +4,7 @@ icon: chart-simple
 tone: sun
 keywords:
   - "ReportCard"
+  - "rapor kartı özet"
   - "Rapor"
   - "Yetişkin"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -58,7 +59,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -151,6 +152,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
+## Boylar
+
+| Boy | Köşe | İç boşluk | Varsayılan |
+| --- | --- | --- | --- |
+| **md** | 24 px | 24 px | Yetişkin |
+| **lg** | 24 px | 32 px |  |
+
 ## Davranış
 
 | Durum | Ne olur |
@@ -160,7 +168,9 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Buton** | Sayfada tek rapor kartı varsa butonu ana butondur. Yan yana birkaç kart varsa yalnızca birinde buton olur. |
 | **Yan yana kartlar** | Boyları eşitlenirse yapılacak işler hep en altta, aynı hizada kalır. |
 | **Yüklenirken** | Başlık yazar, içeriğin yerini sabit çizgiler tutar. Yapılacak iş veri gelince görünür. |
-| **Boşken** | Özet ve içerik verilmezse raporun ne zaman başlayacağı yazar. Yapılacak iş yine görünür. |
+| **Boş hâl** | Özet ve içerik verilmezse raporun ne zaman başlayacağı yazar. Yapılacak iş yine görünür. |
+| **Uzun metin** | Başlık, özet ve yapılacak iş alt satıra iner. Kart uzar, hiçbir şey kesilmez. |
+| **Hata hâli** | Kartın hata hâli yoktur. Rapor gelemezse kartın içine `Alert` konur. |
 
 ## Hareket
 
@@ -316,10 +326,10 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `report-card.next.padding` | 16 px | `space.sm` |
 | `report-card.next.radius` | 16 px | `radius.inner` |
 | `report-card.next.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-neutral` |
-| `report-card.next.text-gap` | 4 px |  |
+| `report-card.next.text-gap` | 4 px | `inner.xs` |
 | `report-card.next.type` | Atkinson Hyperlegible Next 700, 18/1.5 | `type.body-strong` |
-| `report-card.padding.lg` | 32 px | `space.lg` |
 | `report-card.padding.md` | 24 px | `space.md` |
+| `report-card.padding.lg` | 32 px | `space.lg` |
 | `report-card.radius` | 24 px | `radius.card` |
 | `report-card.text-gap` | 8 px | `space.xs` |
 

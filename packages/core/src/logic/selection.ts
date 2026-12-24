@@ -19,6 +19,12 @@ export function toggleSelected(selected: readonly string[], id: string, rules: S
   return mode === 'single' ? [id] : [...selected, id];
 }
 
+/** Kutulu listede bir seçeneği işaretler ya da bırakır. Sıra seçeneklerindir; o an listede olmayan seçimler başta kalır. */
+export function toggleOption(options: readonly { value: string }[], picked: readonly string[], changed: string): readonly string[] {
+  const listed = options.map((option) => option.value);
+  return [...picked.filter((value) => !listed.includes(value)), ...listed.filter((value) => picked.includes(value) !== (value === changed))];
+}
+
 /** Listenin ne kadarı seçili? "Tümünü seç" kutusu bunu gösterir. */
 export function selectionExtent(ids: readonly string[], selected: readonly string[]): 'none' | 'some' | 'all' {
   const count = ids.filter((id) => selected.includes(id)).length;

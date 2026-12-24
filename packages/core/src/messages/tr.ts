@@ -20,8 +20,6 @@ export const common: Messages['common'] = {
   optional: 'isteğe bağlı',
   selected: 'seçili',
   today: 'Bugün',
-  yesterday: 'Dün',
-  tomorrow: 'Yarın',
   position: (index, count) => `${count} içinden ${index}.`,
 };
 
@@ -76,6 +74,7 @@ export const Combobox: Messages['Combobox'] = {
   loading: 'Liste yükleniyor',
   results: (count) => `${num(count)} sonuç`,
   empty: 'Sonuç yok. Daha az harf yaz.',
+  more: 'Devamı için yazmayı sürdür.',
 };
 
 export const Calendar: Messages['Calendar'] = {
@@ -257,12 +256,14 @@ export const AnswerOption: Messages['AnswerOption'] = { selected: 'Bakıyoruz…
 export const FeedbackBar: Messages['FeedbackBar'] = {
   correct: 'Evet! İşte bu.',
   'not-yet': 'Henüz değil. Bir daha dinle.',
+  'not-yet-silent': 'Henüz değil. Bir daha bak.',
   hint: 'Gel, birlikte bakalım.',
   revealed: 'Cevap bu.',
   'correct-action': 'Sonraki',
   'not-yet-action': 'Dinle',
   'hint-action': 'İpucu göster',
   'revealed-action': 'Sonraki',
+  'again-action': 'Yeniden dene',
 };
 
 export const HintButton: Messages['HintButton'] = { show: 'İpucu göster', hide: 'İpucunu gizle' };
@@ -408,6 +409,13 @@ export const TofyStage: Messages['TofyStage'] = {
   suitcase: 'Tofy mor bir valiz hazırlıyor.',
   map: 'Tofy haritaya bakıyor.',
   waiting: 'Tofy oturmuş, yukarı bakıyor.',
+  reading: 'Tofy mor bir kitap okuyor.',
+  writing: 'Tofy sarı bir kalemle yazıyor.',
+  sign: 'Tofy boş bir levha tutuyor.',
+  istanbul: 'Tofy bir simit kaldırıyor.',
+  london: 'Tofy mor bir şemsiye tutuyor.',
+  'new-york': 'Tofy bir basketbol topu tutuyor.',
+  tokyo: 'Tofy bohçaya sarılı öğle yemeği tutuyor.',
   greet: 'Tofy’ye selam ver',
 };
 
@@ -424,7 +432,7 @@ export const DayDone: Messages['DayDone'] = { day: 'Bugünlük bu kadar!', break
 export const ParentGate: Messages['ParentGate'] = {
   title: 'Bir büyüğünü çağır',
   description: 'Bu bölüm yetişkinler için.',
-  question: (a, b) => `${a} × ${b} kaç eder?`,
+  question: (a, b) => `${a}\u00a0×\u00a0${b} kaç eder?`,
   answer: 'Cevap',
   'not-yet': 'Henüz değil. Yeni bir soru geldi.',
 };

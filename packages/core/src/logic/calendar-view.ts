@@ -15,7 +15,7 @@ const strides: Record<CalendarPart, number> = { day: 1, month: 12, year: 12 * pa
 
 /** Takvimin durumu: seçilen gün, bakılan ay ve dar biçimdeki parça. */
 export function useCalendarView({ value, defaultValue, onChange, min, max, isUnavailable }: Pick<CalendarProps, 'value' | 'defaultValue' | 'onChange' | 'min' | 'max' | 'isUnavailable'>, locale: Locale) {
-  const [picked, setPicked] = useControllableState<DayString | null>({ value, defaultValue: defaultValue ?? null, onChange: (day) => day !== null && onChange?.(day) });
+  const [picked, setPicked] = useControllableState<DayString | null>({ value, defaultValue: defaultValue ?? null, onChange: onChange && ((day) => day !== null && onChange(day)) });
   const [cursor, setCursor] = useState(() => clampDay(picked ?? today(), min, max));
   const [seen, setSeen] = useState(picked);
   const [part, setPart] = useState<CalendarPart>('day');

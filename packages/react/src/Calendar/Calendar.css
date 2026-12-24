@@ -37,7 +37,14 @@
   margin-inline: 0;
 }
 
+/* Başlık iki butonun arasındadır: en uzun ay adı ("September") kabın değil, bu aralığın enine sığar. */
+.tg-calendar__title > .tg-heading {
+  container-type: inline-size;
+  --tg-inset: 0px;
+}
+
 .tg-calendar__weeks {
+  container-type: inline-size;
   min-inline-size: 0;
 }
 
@@ -58,6 +65,12 @@
   color: var(--tg-calendar-text-soft);
   font: var(--tg-calendar-weekday);
   text-align: center;
+  white-space: nowrap;
+}
+
+/* Gün adı bölünmez: büyük yazıda en geniş ad kutusuna sığana kadar yedisi birlikte küçülür. */
+.tg-calendar__weekday > span {
+  font-size: min(1em, 100cqi / 7 / var(--tg-calendar-weekday-width)); /* token-dışı: yazı token'dan gelir, burada yalnızca küçülür */
 }
 
 /* React Aria'nın dokunmatik ekran okuyucu için en sona koyduğu görünmez "sonraki ay" butonu. Kendi kutusu da bir nokta kadardır, günlerin üstüne binmez. */
@@ -177,7 +190,14 @@
   line-height: 1;
 }
 
+/* Dar biçimde her kutu kendi eniyle ölçülür: adı da, ayı da içine sığar. */
+.tg-calendar__parts .tg-calendar__day {
+  container-type: inline-size;
+  --tg-inset: 0px;
+}
+
 .tg-calendar__name::before {
+  font-size: min(1em, 100cqi / var(--tg-calendar-weekday-width)); /* token-dışı: yazı token'dan gelir, burada yalnızca küçülür */
   content: attr(data-word);
 }
 

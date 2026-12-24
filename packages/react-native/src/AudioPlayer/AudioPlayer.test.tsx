@@ -104,4 +104,13 @@ describe('AudioPlayer', () => {
     await user.press(getByRole('button', { name: 'Play' }));
     expect(audio.calls.filter((call) => call.startsWith('create'))).toHaveLength(2);
   });
+
+  it('hatadan sonra yeni çalıcı kaldığı yerden başlar', async () => {
+    const { audio, getByRole } = await setUp();
+    await user.press(getByRole('button', { name: /^Play/ }));
+    await audio.send({ type: 'ready', duration: 60 }, { type: 'playing' }, { type: 'time', position: 42 }, { type: 'error' });
+    audio.calls.length = 0;
+    await user.press(getByRole('button', { name: /^Play/ }));
+    expect(audio.calls.slice(-4)).toEqual(['create seal.mp3', 'rate 1', 'seek 42', 'play']);
+  });
 });

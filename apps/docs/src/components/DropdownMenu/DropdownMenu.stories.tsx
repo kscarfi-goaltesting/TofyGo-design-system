@@ -50,11 +50,11 @@ export const Overview: Story = {
       <Grid itemWidth="md" gap="lg">
         {menuSizes.map((size) => (
           <Stack key={size} gap="xs">
-            <DropdownMenu {...args} size={size} open />
+            <DropdownMenu {...args} size={size} open onOpenChange={() => {}} />
           </Stack>
         ))}
         <Stack gap="xs">
-          <DropdownMenu trigger={list} label="View" items={view} open />
+          <DropdownMenu trigger={list} label="View" items={view} open onOpenChange={() => {}} />
         </Stack>
       </Grid>
     </OverlayPreview>

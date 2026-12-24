@@ -2,6 +2,72 @@
 
 Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
+## Son tur (24 Aralık, akşam)
+
+**İki kat yazıda kelimeler ortadan bölünüyordu.** "Continu/e", "Wednes/day", "Flash/cards" gibi. Taşma olmadığı için hiçbir denetim görmedi. Dar telefon turunun 127 görüntüsüne tek tek bakınca gördüm. Denetçiye `word` kuralını ekledim; web'de 36 yer buldu. Neden hep aynıydı: esnek kutudaki yazıya `min-inline-size: 0` verilmişti, yazı yanındaki ikona yer açmak için kendi kelimesinden dar oluyordu. Artık yazı ya da yanındaki parça alta iner. Tek kelimelik ad da biraz küçülür, 15 px'in altına inmez. Kural: "taşmıyor" yetmez, kelimenin bütün kaldığı da ölçülür.
+
+**Alttaki menünün dördüncü öğesi telefonda görünmüyordu.** İki kat yazıda dört öğe iki satıra iniyor, ikinci satır çubuğun dışına düşüyordu. Yoga, sarılan satırda taban genişlik 0 ise satırın bölündüğünü görmüyor. Telefon turu bu ekrana "hata yok" demişti, çünkü hiçbir şey çökmüyordu. Kural: turun sonucu görüntülere bakılmadan yazılmaz.
+
+**Sonradan değişen `flexBasis` telefonda okunmuyordu.** Tam genişlikteki parça seçici ikinci satıra inince son parça satırı doldurmuyordu. React Native ilk düzenden sonra yeni tabanı kullanmıyor. Ölçüden gelen genişlik artık `width` ile verilir.
+
+**Takvimin gün adları üst üste biniyordu.** İki kat yazıda "Mo…" diye kısalıyor, dar biçimde sayının üstüne biniyordu. Ad artık sütununa sığacak kadar küçülür.
+
+**"14 ×" bir satırda, "6" öbür satırdaydı.** Ebeveyn kapısının sorusu ve "10 MB" gibi boylar da bölünüyordu. Sayı ile birimin arasına bölünmez boşluk kondu.
+
+**Kutlamadaki buton kapalı gibi duruyordu.** Sistemi hiç görmemiş denekçi söyledi, ölçünce hak verdim: Passport zemininde ana butonun zemine kontrastı 2,11 idi. Kendi sınırımız 3. Kontrast listesi bu çifti hiç ölçmüyordu, o yüzden derleme durmadı. Ana dolgu bu yüzeyde zeminin tersine geçti, iki yeni çift listeye girdi. Kural: yüzey rengi değişiyorsa butonun zemine kontrastı da ölçülür.
+
+**Telefon kapakları yetişkin yazı boyuyla çekilmişti.** Görsel betiği hikâyeden hikâyeye geçerken yalnızca temayı yeniliyordu. Yetişkin bir çizimden sonra gelen kapaklarda yazı bir boy küçük kaldı. Artık dört ayar da her geçişte baştan yazılır.
+
+**Adım başlığı üç sütuna bölünmüştü.** Kurulum sayfasında "Uygulamayı `Root` ile açın" başlığı esnek kutuydu, içindeki kod ayrı sütuna düştü ve 320 px'te sayfa yana taştı. Sayfaya 1280 px'te bakıp geçmiştim, taşmayı GitHub'daki kitap denetimi buldu. Başlığın metni artık tek parçadır.
+
+**Akış değişti, deneme eskisini bekledi.** İpucu ikinci yanlışa alınınca kabul yürüyüşü ve telefondaki dokunma senaryosu eski sözü aradı, ikisi de düştü. Kural: bir ekranın akışı değişince önce `scripts/acceptance.ts` ve `apps/mobile/touch/` aranır.
+
+**Deneme kendi kaydırdığı sayfayı ölçtü.** Yatay telefonda "çubuk şıkkı örtüyor" diye düşen adımın önünde odak gezdiriliyordu; sayfayı kaydıran oydu. Ölçüm basışın hemen ardına alındı.
+
+**Sığan kelime de küçülüyordu.** Kelimenin eni harf sayısıyla ve en geniş harfe göre hesaplanınca "Flashcards" kartta yeri varken yanındaki karttan küçük çıktı. Artık ince, orta ve geniş harfler ayrı tartılır. Hesap, tarayıcının ölçtüğü enle yirmi kelimede karşılaştırılır: hiçbirinde az değildir.
+
+## Sistemi hiç görmemiş geliştirici (24 Aralık)
+
+Kitaptan başka bir şey okumayan bir geliştirici yerine geçen ajan, web'de ve telefonda birer soru ekranı kurdu. Ekranlar çalıştı, ama yolda yanlış ve eksik yerler buldu. Bu ajan bir insan değildir; insanla deneme yapılmadı.
+
+### Ses ve ipucu
+
+**Dinle butonu gerçek sesle susuyordu.** Ekran kendi sesini `useAudio` ile çalınca dinle butonu "başka bir ses başladı" sanıp onu durduruyordu. Belgedeki örnek sessiz bir çalıcı kullandığı için kimse duymadı. Artık başlık ile çubuk aynı sesi paylaşır. Kural: sessiz örnek sesi kanıtlamaz, testte gerçek bir ses kapısı durur.
+
+**"Show a hint" ipucunu kapatıyordu.** Çubuk ipucunu önerince ekrandaki ipucu gizleniyor, basınca iki ayrı "Show a hint" görünüyordu. Artık çubuk kapanır, ipucu şıkların altında açık gelir. Kural: bir butonun sözü, basınca olan şeyle karşılaştırılır.
+
+**Olmayan ipucu öneriliyordu.** "Cevap" ekranı ikinci yanlışta ipucu vaat ediyor, hiçbir şey açmıyordu. Sesi olmayan soruda da çubuk "Listen" diyordu.
+
+**Şıklar geniş ekranda zıplıyordu.** İçerik ortalandığı için ipucu gelince şıklar 65 px yukarı kayıyordu. Çocuk basacağı yeri arıyordu. Artık kıpırdamaz; akış dört ekran boyunda baştan sona yürütülüp yerleri ölçüldü. Yan tutulan telefonda ise ekran ipucuna iner.
+
+### Kitap
+
+**Telefon sekmesindeki dosya yolu telefonda çalışmıyordu.** Web'in `/audio/…` adresi olduğu gibi duruyordu. Artık `require` yazar. Aynı kural Storybook'ta, kitapta, yapay zekâ sunucusunda ve kurulum denemesinde tek işlevden gelir.
+
+**Kurulum sayfası telefonu unutmuştu.** Expo projesinin açık temaya kilitli geldiği, mikrofon izninin kendiliğinden eklendiği ve sürüm aralıkları yazmıyordu. Tablodaki aralık artık paketin kendi dosyasından dolar.
+
+**"Yalnızca kullandığınız ikon girer" telefonda doğru değildi.** Kütüphane ikonları kökten alıyordu, Metro da 225 ikonun hepsini koyuyordu. Derleme artık her ikonu kendi dosyasından alır. Küçük bir uygulama 139 KB hafifledi.
+
+**Kancaların sayfası yoktu.** Dışa açık 29 kancanın çoğu kitapta hiç geçmiyordu. Artık her kancanın sayfada durduğunu bir test denetler.
+
+### Android görüntüleri
+
+**Açıklamalı liste satırı ekran boyu uzamıştı.** Öğlen yaptığım bir düzeltme web'de ve testlerde doğruydu, Android'de değildi. `width: 0` ile `minWidth: '100%'` yan yana gelince yazının boyu sıfır enle ölçülüyor. Tur "hata yok" dediği için görüntülere geç baktım; o arada paketler bu hatayla yenilendi. Kural: telefon turu bitince görüntüler önizlemeyle boy boy karşılaştırılır.
+
+**Şehrin adı bölünüyordu.** Dar Android'de %200 yazıda "Istanb/ul" oldu. Ad artık sığana kadar küçülür.
+
+**Kısa ses gözden kaçıyordu.** Telefondaki ses denemesi "çalıyor" yazısını arıyordu; üç saniyelik ses o ana kadar bitiyordu. Artık biten sesler sayılır.
+
+### Denetim
+
+**İç içe tema yalnızca Chromium'da deneniyordu.** 0003 üç tarayıcı sözü vermişti. Deneme artık Firefox'ta ve Safari'nin motorunda da koşar.
+
+**Denetçi yuvarlamaya takıldı.** Safari'nin motoru 8 px'lik aralığı 7 ölçüyordu. Bir piksel pay verildi.
+
+**Kitabın araması çok sözü bilmiyordu.** "Sekme", "düğme", "font", "ses çıkmıyor" yazan hiçbir şey bulamıyordu. Bileşenlerin Türkçe adı, sık sorulan sorular ve geliştiricinin yazacağı sözler artık aramada; testte de duruyor.
+
+**Varsayılanı yazılınca başka davranan iki prop vardı.** `status="default"` "henüz değil" ikonu gösteriyordu, `maxColumns={Infinity}` ızgarayı bozuyordu. Bütün varsayılanlar bir kez açıkça yazılıp görüntüsü karşılaştırıldı.
+
 ## İkinci bağımsız denetim (24 Aralık)
 
 Dört yeni denetçi 71 bulgu yazdı: native 16, ortak mantık 15, token ve üreticiler 12, belge ve kitap 28.
@@ -41,6 +107,20 @@ Dört yeni denetçi 71 bulgu yazdı: native 16, ortak mantık 15, token ve üret
 **Kapatma butonu içeriğe fazla yakındı.** Açılan panelde içeriğin ilk butonu, kapatma butonunun dokunma alanına giriyordu. Panel artık içeriği en az 8 px uzakta başlatır, `audit.ts` bunu ölçer.
 
 **Firefox'ta test titriyordu.** Sekme tuşu test çerçevesinin dışına gidiyordu: çerçeve odağı hiç almamıştı. `test/render.tsx` önce odağı verir. Kural: titreyen test yeniden koşulmaz, nedeni bulunur.
+
+### Alanlar ve telefon
+
+**Silinen token telefonda okunuyordu.** Kullanılmayan token temizliği `safe-area-screen.room` değerini de sildi, native kaydırma onu okuduğu için kenar payları sayı olmaktan çıktı. Bir token silinmeden önce iki kütüphanenin kaynağı da aranır ve native tip denetimi koşulur.
+
+**Üçüncü ref sessizce düştü.** Butona üçüncü bir `ref` verildi ama birleştiren işlev iki tane alıyordu; Popover ve menü butonunun yerini bulamazdı, jest testleri yine geçti. Tip denetimi yakaladı, iki ref'in aynı kutuyu gösterdiğini sınayan test eklendi. Testler yeşilken de tip denetimi koşulmadan iş bitmez.
+
+**Tofy'nin yeri elle kaydırılarak bulunmadı.** Tofy bir boyda addan kaçınca öbür boyda ize basıyordu. Yol, Tofy'ye hep boş bir yer bırakacak biçimde çizildi ve genişlik, yazı boyu ve ad uzunluğu birlikte test edildi. Çakışma tek ekrana bakarak değil, bütün boyları deneyen bir testle çözülür.
+
+**Form sıfırlanınca alan değişmiyordu.** Tarayıcı girişleri `reset` olayından sonra eski hâline döndürür; olayın içinde yapılan iş ezilir. React Aria da formu kendisi sıfırlayıp seçme sesini çaldırıyordu. Kural: sıfırlama işi olaydan bir adım sonra, tek ortak kancada yapılır.
+
+**Çalıcıyı yayarak kopyalamak yöntemlerini düşürür.** `{...adapter}` yalnızca nesnenin kendi alanlarını alır, sınıftan gelen `play` ve `setRate` kaybolur. Örneklerimiz düz nesne olduğu için hiçbir test bunu görmedi. Kural: uygulamanın verdiği nesne kopyalanmaz, yöntemleri tek tek iletilir ve testte bir sınıf örneği de denenir.
+
+**Uyarının koşulu ürün paketinde kalıyordu.** `if (koşul) warnOnce(…)` yazınca metin eleniyor ama koşul herkese iniyordu. Kural: koşul anahtarın önüne yazılır, `warnOnce(koşul && 'anahtar', '…')`, ikisi birlikte elenir.
 
 ## Bağımsız denetimden sonra (24 Aralık)
 
@@ -144,6 +224,14 @@ Taşma düzeltmelerinden önceki ve sonraki derlemenin 1008 görüntüsü piksel
 - **Firefox `auto-fill` sütunların en küçük genişliğini en büyük genişlikten hesaplıyor.** VisitedDays dar kapta 52 px taşıyordu. Kabın sütunu `minmax(0, 1fr)` oldu.
 - **Testte düzelenler:** Playwright WebKit'te `hidden="until-found"` içeriği görünür sayıyor, Firefox `ClipboardEvent` kurucusunda `clipboardData` almıyor, WebKit'te sekme tuşu tek duraklı sayfadan çıkınca geri dönmüyor.
 - **Önlem:** `.github/workflows/tarayicilar.yml` web testlerini ve bütün hikâyelerin denetimini Firefox ve WebKit'te koşar.
+
+**Menü tuşu Mac'te ve Safari'de çalışmıyordu.** ContextMenu yalnızca tarayıcının `contextmenu` olayını dinliyordu; Safari `Shift + F10` için bu olayı vermez. Testler Chromium'da geçiyordu. Artık tuşu bileşen dinler. Kural: klavye işi, tarayıcının verdiği bir olaya bırakılıyorsa üç motorda da denenir.
+
+**Firefox yarısı görünen öğeyi kaydırmıyordu.** Tab ile gelinen satırın altı, yapışan çubuğun arkasında kalıyordu. Çubuk artık bir kare sonra bakar ve öğeyi yerine kaydırır. Öbür tarayıcılarda iş kalmadığı için bir şey değişmez.
+
+**Üç test yalnızca Chromium'da koşabiliyordu.** Yüksek karşıtlığı testten açan komut öbür tarayıcılarda yok. O testler artık açıkça atlanır (`canForceColors`). Kural: tarayıcıya özgü bir komut kullanan test, hangi tarayıcıda koştuğunu kendisi yazar.
+
+**Aralık ölçümü Safari'de 7 px dedi, gerçek 8'di.** Kenar pikselin ortasına düşünce Safari o pikselin tamamını kutudan sayar. Denetçi artık bir sonraki tam pikselden başlar.
 
 ## Storybook'un menüsü ve paneli (24 Aralık)
 

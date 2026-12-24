@@ -15,6 +15,7 @@ import { InkContext } from '../internal/ink.ts';
 import { animate, fade, rise } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { PressBox } from '../internal/press.tsx';
+import { useTextScale } from '../internal/text-scale.ts';
 
 export interface FileUploadProps extends CoreFileUploadProps, NativeProps {}
 
@@ -106,6 +107,9 @@ export function FileUpload({ accept, multiple, maxBytes, files = [], onPick, onR
   );
 }
 
+/** Butonların yanında ada kalan en az yer, yazı boyunun katı. */
+const NAME = 6;
+
 interface RowProps {
   file: UploadItem;
   text: string | undefined;
@@ -119,6 +123,7 @@ function Row({ file: { name, state, progress, message }, text, disabled, onRetry
   const t = useTokens();
   const token = t.fileUpload;
   const note = state === 'not-yet' ? (message ?? messages.stopped(name)) : text;
+  const grown = useTextScale(token.name.fontSize);
   return (
     <Animated.View
       role="listitem"
@@ -126,7 +131,8 @@ function Row({ file: { name, state, progress, message }, text, disabled, onRetry
     >
       {/* Yeniden dene butonu NotYet ile aynı oku taşır; ikisi yan yana durmaz. */}
       <Icon icon={state === 'done' ? CheckCircleIcon : state === 'not-yet' && !onRetry ? NotYetIcon : iconOf(name)} tone={state === 'done' ? 'correct' : state === 'not-yet' ? 'not-yet' : 'primary'} />
-      <View style={[styles.about, { gap: token.textGap }]}>
+      {/* Büyük yazıda ada yer kalmazsa butonlar altına iner. */}
+      <View style={[styles.about, { flexBasis: NAME * token.name.fontSize * grown, gap: token.textGap }]}>
         <Text style={[token.name, { color: t.text.default }]}>{name}</Text>
         {state === 'loading' ? (
           <ProgressBar label={messages.loading(name)} hideLabel size="sm" value={progress ?? null} max={1} valueLabel={text} />
@@ -134,8 +140,12 @@ function Row({ file: { name, state, progress, message }, text, disabled, onRetry
           note !== undefined && <Text style={[t.type.helper, { color: state === 'not-yet' ? t.text.default : t.text.soft }]}>{note}</Text>
         )}
       </View>
-      {state === 'not-yet' && onRetry && <IconButton icon={RetryIcon} label={messages.retry(name)} size="sm" disabled={disabled} onPress={onRetry} />}
-      {onRemove && <IconButton icon={CloseIcon} label={messages.remove(name)} size="sm" disabled={disabled} onPress={onRemove} />}
+      {((state === 'not-yet' && onRetry) || onRemove) && (
+        <View style={[styles.acts, { gap: token.gap }]}>
+          {state === 'not-yet' && onRetry && <IconButton icon={RetryIcon} label={messages.retry(name)} size="sm" disabled={disabled} onPress={onRetry} />}
+          {onRemove && <IconButton icon={CloseIcon} label={messages.remove(name)} size="sm" disabled={disabled} onPress={onRemove} />}
+        </View>
+      )}
     </Animated.View>
   );
 }
@@ -145,6 +155,7 @@ const styles = StyleSheet.create({
   place: { alignItems: 'center', justifyContent: 'center' },
   choose: { alignItems: 'center', justifyContent: 'center', maxWidth: '100%' },
   center: { textAlign: 'center' },
-  row: { flexDirection: 'row', alignItems: 'center' },
-  about: { flex: 1 },
+  row: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center' },
+  about: { flexGrow: 1, flexShrink: 1 },
+  acts: { flexDirection: 'row', marginStart: 'auto' },
 });

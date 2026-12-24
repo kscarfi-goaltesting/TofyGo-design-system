@@ -4,6 +4,7 @@ icon: layer-group
 tone: dusk
 keywords:
   - "DropdownMenu"
+  - "açılır menü üç nokta"
   - "Açılır katman"
   - "Yetişkin"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -60,7 +61,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -152,6 +153,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
+## Boylar
+
+| Boy | Satır yüksekliği | Yan boşluk | Yazı | Genişlik | Varsayılan |
+| --- | --- | --- | --- | --- | --- |
+| **sm** | 40 px | 16 px | 16 px | 240 px |  |
+| **md** | 48 px | 16 px | 18 px | 280 px | Yetişkin |
+
 ## Davranış
 
 | Durum | Ne olur |
@@ -160,6 +168,8 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Seçim satırı** | `selected` verilen satır açılıp kapanır. Basınca menü kapanmaz, art arda birkaç seçim yapılabilir. |
 | **Uzun yazı** | Yazı ikinci satıra iner, kesilmez. |
 | **Yer yoksa** | Menü butonun üstüne geçer. Sığmayan satırlar menünün içinde kayar. |
+| **Boş hâl** | Yoktur: yapılacak iş yoksa menü butonu da konmaz. Kullanılamayan iş yerinde kapalı durur. |
+| **Hata hâli** | Menü iş seçilince kapanır. Yarıda kalan işi `Toast` söyler. |
 
 ## Hareket
 
@@ -168,6 +178,66 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Açılınca** | Butonun tarafından 16 px yol alarak gelir ve belirir. | `motion.open` `motion.fade` |
 | **Kapanınca** | Geldiği yere daha hızlı döner. | `motion.close` `motion.fade` |
 | **Seçim değişince** | Onay işareti belirir. | `motion.check` |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="dropdown-menu.css" %}
+```css
+/* Açılınca */
+.dropdown-menu__panel {
+  animation:
+    tg-rise var(--tg-motion-open) backwards,
+    tg-fade var(--tg-motion-fade) backwards;
+}
+
+/* Kapanınca */
+.dropdown-menu[data-closing] {
+  opacity: 0;
+  transform: translateY(var(--tg-offset-enter));
+  transition:
+    transform var(--tg-motion-close),
+    opacity var(--tg-motion-close);
+}
+
+/* Seçim değişince */
+.dropdown-menu__mark {
+  animation: tg-settle var(--tg-motion-check) backwards;
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { animate, fade, rise, settleFrom, transitions, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Açılınca
+<Animated.View style={animate([rise(t.offset.enter), t.motion.open], [fade, t.motion.fade])} />
+
+// Kapanınca
+<Animated.View
+  style={[
+    { opacity: open ? 1 : 0, transform: [{ translateY: open ? 0 : t.offset.enter }] },
+    transitions([t.motion.close, 'transform'], [t.motion.close, 'opacity']),
+  ]}
+/>
+
+// Seçim değişince
+<Animated.View style={animate([settleFrom(t.scale.mark), t.motion.check])} />
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 

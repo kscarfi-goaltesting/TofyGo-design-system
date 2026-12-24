@@ -1,11 +1,12 @@
 import { useControllableState } from './controllable.ts';
+import { clampNumber } from './number-input.ts';
 
 /** Sayfa numarası ya da atlanan sayfaların yerindeki üç nokta. */
 export type PaginationItem = number | 'gap-start' | 'gap-end';
 
 /** Sayfayı sınırların içine alır. Sayfalar 1'den başlar. */
 export function clampPage(page: number, pageCount: number): number {
-  return Math.min(Math.max(1, Math.floor(pageCount)), Math.max(1, Math.floor(page)));
+  return clampNumber(Math.floor(page), { min: 1, max: clampNumber(Math.floor(pageCount), { min: 1 }) });
 }
 
 /**
@@ -13,7 +14,7 @@ export function clampPage(page: number, pageCount: number): number {
  * Öğe sayısı sayfa değişince değişmez; butonlar parmağın altından kaymaz.
  */
 export function paginationItems(page: number, pageCount: number, siblings = 1): PaginationItem[] {
-  const total = Math.max(1, Math.floor(pageCount));
+  const total = clampPage(pageCount, pageCount);
   const slots = siblings * 2 + 5;
   if (total <= slots) return Array.from({ length: total }, (_, index) => index + 1);
   const current = clampPage(page, total);
@@ -35,15 +36,17 @@ export interface PaginationOptions {
 
 /** Sayfalar arasında gezinme. */
 export function usePagination(options: PaginationOptions) {
-  const { pageCount, page: value, defaultPage = 1, onPageChange, siblings = 1 } = options;
+  const { page: value, defaultPage = 1, onPageChange, siblings = 1 } = options;
   const [held, setHeld] = useControllableState({ value, defaultValue: defaultPage, onChange: onPageChange });
+  const pageCount = clampPage(options.pageCount, options.pageCount);
   const page = clampPage(held, pageCount);
   const go = (to: number) => setHeld(clampPage(to, pageCount));
   return {
     page,
+    pageCount,
     items: paginationItems(page, pageCount, siblings),
     canPrevious: page > 1,
-    canNext: page < clampPage(pageCount, pageCount),
+    canNext: page < pageCount,
     go,
     previous: () => go(page - 1),
     next: () => go(page + 1),

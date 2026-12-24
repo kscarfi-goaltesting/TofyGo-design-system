@@ -1,5 +1,6 @@
+import { fireEvent } from '@testing-library/react-native';
 import { textSizes } from '@tofygo/core';
-import { StyleSheet } from 'react-native';
+import { Dimensions, StyleSheet } from 'react-native';
 import { render } from '../../test/render.tsx';
 import { Text } from './Text.tsx';
 
@@ -35,6 +36,16 @@ describe('Text', () => {
     const { getByText } = await render(<Text>an umbrella</Text>);
     expect(getByText('an umbrella').props.allowFontScaling).not.toBe(false);
     expect(getByText('an umbrella').props.maxFontSizeMultiplier).toBeUndefined();
+  });
+
+  it('öğretilen kelime bölünmez: sığmazsa küçülür, 15 px altına inmez', async () => {
+    jest.spyOn(Dimensions, 'get').mockReturnValue({ width: 360, height: 800, scale: 3, fontScale: 1 });
+    const { getByText } = await render(<Text size="word">umbrella</Text>);
+    const whole = style(getByText('umbrella')).fontSize;
+    await fireEvent(getByText('umbrella'), 'textLayout', { nativeEvent: { lines: [{ text: 'umbrel', width: 90 }, { text: 'la', width: 20 }] } });
+    expect(style(getByText('umbrella')).fontSize).toBeLessThan(whole);
+    expect(style(getByText('umbrella')).fontSize).toBeGreaterThanOrEqual(15);
+    jest.restoreAllMocks();
   });
 
   it('kalın yazı aynı boyda kalır', async () => {

@@ -60,6 +60,16 @@ export const subjects: Subject[] = [
     ],
   },
   {
+    title: 'Sheet',
+    page: 'sheet--belge',
+    start: 'İlk örnekteki butonla paneli açın. Aynı denemeyi kapatma butonuyla da yapın.',
+    steps: [
+      step('Paneli aç', (_, say) => say('New words, heading', 'Yeni kelimeler, başlık')),
+      step('Geri hareketi', (_, say) => say('New words, button. The cursor is back on the opener', 'Yeni kelimeler, düğme. İmleç, paneli açan butona döner')),
+      step('Yeniden aç, kapatma butonunda iki kez dokun', (_, say) => say('New words, button. The page does not start from the top', 'Yeni kelimeler, düğme. Sayfa baştan okunmaz')),
+    ],
+  },
+  {
     title: 'Select',
     page: 'select--belge',
     start: 'Henüz seçilmemiş bir alanla başlayın.',
@@ -99,6 +109,7 @@ export const subjects: Subject[] = [
     steps: [
       step('Haberin gelmesini bekle', (m, say) => `${m.Alert.correct}: ${say('Saved to your notebook. The cursor does not move', 'Defterine eklendi. İmleç yerinden oynamaz')}`),
       step('Sağa kaydırıp habere gel', (m, say) => `${m.common.close}, ${say('button', 'düğme')}`),
+      step('“OverDialog” örneğinde pencereyi aç, butona bas', (m, say) => `${m.Alert.correct}: ${say('Link copied. The window stays open', 'Bağlantı kopyalandı. Pencere açık kalır')}`),
       step('İçinde iş olan haberi bekle', (_, say) => say('Bring it back, button. It stays until it is closed', 'Geri getir, düğme. Kapatılana kadar ekranda kalır')),
     ],
   },

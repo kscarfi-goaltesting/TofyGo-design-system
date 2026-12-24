@@ -27,6 +27,7 @@ export default {
     { topic: 'Dokununca', text: 'Renk 100 ms içinde değişir, sonra işaret gelir. Şık, çizimi ve yazısı yerinden oynamaz.' },
     { topic: 'Sonucun yeri', text: 'Alt alta dizilen şıkta satırın sağ ucundadır. Izgaradaki şıkta öbür kartlardaki gibi sağ üst köşeye basılır.' },
     { topic: 'Uzun yazı', text: 'İkinci satıra iner, kutu uzar. Sonuç kelimesi yazının üstüne binmez.' },
+    { topic: 'Koyu tema', text: 'Bekleyen şık koyudur. Sonuçlanan şıkkın ışığı yanar: zemini açık yeşil ya da açık sarı, yazısı koyu olur.' },
     { topic: 'Denenmiş şık', text: 'Bir daha seçilmez ama okunur. Öbür şıklar açık kalır.' },
     { topic: 'Boylar', text: '`lg` 56 px, `xl` 64 px. İkisi de çocuk parmağı içindir.' },
     { topic: 'Dar kap', text: 'Kabını doldurur. Sonuç kelimesi sığmazsa yazının altına iner, ikon yerinde kalır.' },

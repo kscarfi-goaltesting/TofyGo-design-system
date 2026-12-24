@@ -1,4 +1,4 @@
-import type { AudioSource, CommonProps } from './shared.ts';
+import type { AudioSource, CommonProps, SharedAudio } from './shared.ts';
 
 export const audioButtonSizes = ['md', 'lg', 'xl'] as const;
 export type AudioButtonSize = (typeof audioButtonSizes)[number];
@@ -9,9 +9,9 @@ export interface AudioButtonProps extends CommonProps {
   text: string;
   /** Cevabı söylemeyen ad: "Listen to the word". */
   label?: string | undefined;
-  /** Sesin yeri. Ses telaffuz listesinden gelir. */
-  source?: AudioSource | undefined;
-  /** Sesi uygulama çalıyorsa: butona basılınca. */
+  /** Sesin yeri ya da `useAudio`'nun verdiği ses. Ses telaffuz listesinden gelir. */
+  source?: AudioSource | SharedAudio | undefined;
+  /** Butona basılınca. Sesi uygulama kendi çalıcısıyla çalıyorsa `playing` ile birlikte verilir. */
   onPress?: (() => void) | undefined;
   /** Uygulama sesi çalarken `true`. */
   playing?: boolean | undefined;

@@ -9,7 +9,7 @@ export interface CheckboxGroupProps extends FieldProps {
   value?: readonly string[] | undefined;
   /** İlk seçili değerler. */
   defaultValue?: readonly string[] | undefined;
-  /** Seçenekler, listedeki sırayla. */
+  /** Seçilenler, listedeki sırayla. Listede olmayan seçim silinmez, başta gelir. */
   onChange?: ((value: string[]) => void) | undefined;
   /** Yatay dizi dar kapta alt alta iner. */
   orientation?: 'vertical' | 'horizontal' | undefined;

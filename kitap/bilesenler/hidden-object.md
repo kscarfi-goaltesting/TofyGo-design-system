@@ -4,6 +4,7 @@ icon: gamepad
 tone: mint
 keywords:
   - "HiddenObject"
+  - "gizli nesne bulma"
   - "Oyun"
   - "Çocuk"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -58,7 +59,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -156,11 +157,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | Durum | Ne olur |
 | --- | --- |
 | **Sıra** | Beklenmez. Çocuk önce hangisini bulursa o sayılır. |
-| **Boş yere dokunma** | Parmağın değdiği yerde bir pati izi belirip silinir. Dördüncü dokunuşta nesnenin yeri gösterilir. |
+| **Hata hâli** | Boş yere dokununca parmağın değdiği yerde bir pati izi belirip silinir. Dördüncü dokunuşta nesnenin yeri gösterilir. |
 | **Liste** | İlk dokunuş nesneyi seçer, ikincisi yerini gösterir, üçüncüsü bulundu sayar. |
 | **Dokunma alanı** | Küçük nesne 48 px’e tamamlanır. Üst üste binenlerden küçüğü öndedir. |
 | **Kendi görselin** | `source` ile verilir. Oranı 16:9 olmalıdır, yoksa nesnelerin yeri kayar. |
 | **Yer ölçüsü** | `x`, `y`, `width` ve `height` sahnenin sol üstünden 0 ile 1 arası verilir. |
+| **Dar kap** | Sahne kabını doldurur ve oranını korur, nesneler onunla küçülür. Liste sahnenin altındadır. |
+| **Uzun metin** | Nesnenin adı listede alt satıra iner. Sahnenin üstüne yazı konmaz. |
+| **Boş hâl** | Hepsi bulununca liste kalkmaz, “You found them all.” yazar. |
 
 ## Hareket
 
@@ -169,6 +173,63 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Bulununca** | Halka nesnenin üstüne basar, işaret köşesine oturur. Sahnenin dışında Tofy şaşırır ve gider. | `motion.place` `motion.check` `delay.answer` |
 | **Boş yere dokununca** | Pati izi basılır ve silinir. Titreme ve ses yoktur. | `motion.icon` |
 | **İpucunda** | Halka nesnenin çevresinde bir kez basar ve orada kalır. | `motion.place` |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="hidden-object.css" %}
+```css
+/* Bulununca */
+.hidden-object__item {
+  animation: tg-settle var(--tg-motion-place) backwards;
+  animation-delay: var(--tg-delay-answer);
+}
+
+.hidden-object__mark {
+  animation: tg-settle var(--tg-motion-check) backwards;
+  animation-delay: var(--tg-delay-answer);
+}
+
+/* Boş yere dokununca */
+.hidden-object__drop {
+  animation: tg-settle var(--tg-motion-icon) backwards;
+}
+
+/* İpucunda */
+.hidden-object__mark {
+  animation: tg-settle var(--tg-motion-place) backwards;
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { animate, settleFrom, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Bulununca
+<Animated.View style={animate([settleFrom(t.scale.mark), t.motion.place, { delay: t.delay.answer }])} />
+
+<Animated.View style={animate([settleFrom(t.scale.mark), t.motion.check, { delay: t.delay.answer }])} />
+
+// Boş yere dokununca
+<Animated.View style={animate([settleFrom(t.scale.mark), t.motion.icon])} />
+
+// İpucunda
+<Animated.View style={animate([settleFrom(t.scale.mark), t.motion.place])} />
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -201,6 +262,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | <kbd>Enter ya da Boşluk</kbd> | Nesneyi seçer, yerini gösterir ve bulur. |
 
 - Sahne fare ve parmak içindir; aynı işin tamamı listeden yapılır.
+- Nesnenin adı İngilizce, çevresindeki cümle arayüzün dilinde okunur. Native’de ad tek dil taşır.
 - Halka koyu ve renkli iki çizgidir, her zeminde görünür.
 - Tofy süstür, ekran okuyucu onu atlar.
 
@@ -331,8 +393,8 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `hidden-object.item.fill.target` | açık `#efe8fb`, koyu `#4a3175` | `surface.selected` |
 | `hidden-object.item.gap` | 8 px | `space.xs` |
 | `hidden-object.item.height` | 48 px | `size.control.md` |
-| `hidden-object.item.icon-gap` | 4 px |  |
-| `hidden-object.item.padding-x` | 16 px |  |
+| `hidden-object.item.icon-gap` | 4 px | `inner.xs` |
+| `hidden-object.item.padding-x` | 16 px | `inner.lg` |
 | `hidden-object.item.radius` | 16 px | `radius.control.md` |
 | `hidden-object.item.type` | Atkinson Hyperlegible Next 700, 18/1.2 | `type.control.md` |
 | `hidden-object.mark.fill` | `#57b269` | `fill.correct.default` |
@@ -362,4 +424,4 @@ Doğrudan okuduğu anlamsal değerler: `delay.answer` `line-width.control` `line
 
 ## Yakın bileşenler
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>TofyStage</strong></td><td>Tofy’nin sahnesi: on altı hareketinden birini doğru yerde ve bir kez oynatır.</td><td><a href="tofy-stage.md">tofy-stage.md</a></td><td></td></tr><tr><td><strong>MatchPair</strong></td><td>Eşleme oyunu: çocuk soldaki çizime, sonra sağdaki kelimeye dokunur.</td><td><a href="match-pair.md">match-pair.md</a></td><td></td></tr><tr><td><strong>GameCard</strong></td><td>Oyun seçme kartı: tek renkli büyük yüzey, köşeden taşan pati izi ve oyunun adı.</td><td><a href="game-card.md">game-card.md</a></td><td></td></tr><tr><td><strong>Image</strong></td><td>Yerini baştan ayıran, gelmezse yerine ne olduğunu yazan görsel.</td><td><a href="image.md">image.md</a></td><td></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>TofyStage</strong></td><td>Tofy’nin sahnesi: on altı hareketinden birini bir kez oynatır ya da onu on bir pozdan birinde tutar.</td><td><a href="tofy-stage.md">tofy-stage.md</a></td><td></td></tr><tr><td><strong>MatchPair</strong></td><td>Eşleme oyunu: çocuk soldaki çizime, sonra sağdaki kelimeye dokunur.</td><td><a href="match-pair.md">match-pair.md</a></td><td></td></tr><tr><td><strong>GameCard</strong></td><td>Oyun seçme kartı: tek renkli büyük yüzey, köşeden taşan pati izi ve oyunun adı.</td><td><a href="game-card.md">game-card.md</a></td><td></td></tr><tr><td><strong>Image</strong></td><td>Yerini baştan ayıran, gelmezse yerine ne olduğunu yazan görsel.</td><td><a href="image.md">image.md</a></td><td></td></tr></tbody></table>

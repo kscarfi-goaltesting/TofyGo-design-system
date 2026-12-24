@@ -29,7 +29,7 @@ export function TagInput({ value, defaultValue, onChange, suggestions, max, plac
   const t = useTokens();
   const token = t.tagInput;
   const input = useFieldInput({ ref, disabled, readOnly });
-  const { tags, text, news, isFull, write, add, remove, back } = useTagInput({ tags: value, defaultTags: defaultValue, onChange: (next) => onChange?.([...next]), max });
+  const { tags, text, news, isFull, write, add, remove, back } = useTagInput({ tags: value, defaultTags: defaultValue, onChange: onChange && ((next) => onChange([...next])), max });
   const fixed = disabled || readOnly;
 
   // Eklenmeyen etiketin nedeni herkese yazar. Yeni yazmaya başlayınca kalkar.
@@ -75,7 +75,8 @@ export function TagInput({ value, defaultValue, onChange, suggestions, max, plac
   return (
     <FieldShell {...shell} style={style}>
       <FieldBox size={size} status={shell.status} disabled={disabled} readOnly={readOnly} multiline focused={input.focused} onPress={input.focus}>
-        <View style={[styles.row, { columnGap: token.gap, rowGap: between, paddingVertical: inset, marginStart: tags.length > 0 ? inset + line - t.field.padding[size] : 0 }]}>
+        {/* Salt okunurken yazılacak yer yoktur; `ref` ve `testID` etiketlerin kabına geçer. */}
+        <View {...(readOnly && { ref: input.props.ref as never, testID })} style={[styles.row, { columnGap: token.gap, rowGap: between, paddingVertical: inset, marginStart: tags.length > 0 ? inset + line - t.field.padding[size] : 0 }]}>
           {tags.map((tag) => (
             <View
               key={tag}

@@ -1,6 +1,6 @@
-import { userEvent } from '@testing-library/react-native';
+import { fireEvent, userEvent } from '@testing-library/react-native';
 import { controlSizes, resetWarnings } from '@tofygo/core';
-import { StyleSheet } from 'react-native';
+import { Dimensions, StyleSheet } from 'react-native';
 import { render } from '../../test/render.tsx';
 import { Button } from './Button.tsx';
 
@@ -37,6 +37,20 @@ describe('Button', () => {
       </Button>,
     );
     expect(getByRole('button', { name: 'Saving…' })).toBeBusy();
+  });
+
+  it('kelimeyi ortadan bölen satır yazıyı küçültür, 15 px altına indirmez; sığan yazının boyu değişmez', async () => {
+    jest.spyOn(Dimensions, 'get').mockReturnValue({ width: 360, height: 800, scale: 3, fontScale: 1 });
+    const lines = (...parts: [string, number][]) => ({ nativeEvent: { lines: parts.map(([text, width]) => ({ text, width })) } });
+    const { getByText } = await render(<Button>Continue</Button>);
+    const size = () => (StyleSheet.flatten(getByText('Continue').props.style) as { fontSize: number }).fontSize;
+    const whole = size();
+    await fireEvent(getByText('Continue'), 'textLayout', lines(['Continue', 90]));
+    expect(size()).toBe(whole);
+    await fireEvent(getByText('Continue'), 'textLayout', lines(['Continu', 84], ['e', 10]));
+    expect(size()).toBeLessThan(whole);
+    expect(size()).toBeGreaterThanOrEqual(15);
+    jest.restoreAllMocks();
   });
 
   it('boylar 32, 40, 48, 56 ve 64 px; dokunma alanı hep en az 48 px', async () => {

@@ -78,8 +78,8 @@ function paint(pen: CanvasRenderingContext2D, drawing: SVGSVGElement, width: num
   return true;
 }
 
-/** Çizimin çevresinde saydam pay vardır. Çizgi kutunun kenarında, boşlukta bitmesin diye görünen ilk noktaya kadar iner. */
-function reachInto(picture: Element, box: Box): Part['reach'] {
+/** Çizimin çevresinde saydam pay vardır. Çizgi boşlukta bitmesin diye numara görünen kısmın ortasına bağlanır ve ilk dolu noktaya kadar iner. */
+function drawnIn(picture: Element, box: Box): { seen: Box; reach: NonNullable<Part['reach']> } | undefined {
   const [width, height] = [Math.round(box.width), Math.round(box.height)];
   const pen = Object.assign(document.createElement('canvas'), { width, height }).getContext('2d');
   if (!pen || !width || !height) return undefined;
@@ -90,11 +90,19 @@ function reachInto(picture: Element, box: Box): Part['reach'] {
     pen.drawImage(picture, (width - wide) / 2, (height - high) / 2, wide, high);
   } else if (!(picture instanceof SVGSVGElement) || !paint(pen, picture, width, height)) return undefined;
   const { data } = pen.getImageData(0, 0, width, height);
-  return (edge, side) => {
-    const step = inward[side];
-    for (let x = Math.min(width - 1, Math.max(0, Math.round(edge.x - box.x))), y = Math.min(height - 1, Math.max(0, Math.round(edge.y - box.y))); x >= 0 && y >= 0 && x < width && y < height; x += step.x, y += step.y)
-      if (data[(y * width + x) * 4 + 3]! > 127) return { x: box.x + x, y: box.y + y };
-    return edge;
+  const drawn = (x: number, y: number) => data[(y * width + x) * 4 + 3]! > 127;
+  let [left, top, right, bottom] = [width, height, -1, -1];
+  for (let y = 0; y < height; y++)
+    for (let x = 0; x < width; x++) if (drawn(x, y)) [left, top, right, bottom] = [Math.min(left, x), Math.min(top, y), Math.max(right, x), Math.max(bottom, y)];
+  if (right < 0) return undefined;
+  return {
+    seen: { x: box.x + left, y: box.y + top, width: right - left + 1, height: bottom - top + 1 },
+    reach: (edge, side) => {
+      const step = inward[side];
+      for (let x = Math.min(width - 1, Math.max(0, Math.round(edge.x - box.x))), y = Math.min(height - 1, Math.max(0, Math.round(edge.y - box.y))); x >= 0 && y >= 0 && x < width && y < height; x += step.x, y += step.y)
+        if (drawn(x, y)) return { x: box.x + x, y: box.y + y };
+      return edge;
+    },
   };
 }
 
@@ -159,8 +167,8 @@ function readParts(root: Element, parts: (Element | null)[], framed: boolean[], 
     const inside = filled(part) ? [] : [...ink.filter(({ element }) => part.contains(element)).map(({ box: own }) => own), ...[...part.querySelectorAll('*')].filter(filled).map((element) => element.getBoundingClientRect())];
     const pictures = ink.filter(({ element }) => part.contains(element));
     const [only] = pictures;
-    const reach = pictures.length === 1 && only!.box.width > 96 ? reachInto(only!.element, move(only!.box)) : undefined;
-    return { ...(reach && { reach }), box: move(box), target: within(move(around(inside.filter((own) => own.width > 1)) ?? box), body), avoid: ink.filter(({ element }) => !part.contains(element)).map(({ box: own }) => move(own)) };
+    const drawn = pictures.length === 1 && only!.box.width > 96 ? drawnIn(only!.element, move(only!.box)) : undefined;
+    return { ...(drawn && { reach: drawn.reach }), box: move(box), target: within(drawn?.seen ?? move(around(inside.filter((own) => own.width > 1)) ?? box), body), avoid: ink.filter(({ element }) => !part.contains(element)).map(({ box: own }) => move(own)) };
   });
 }
 
@@ -271,8 +279,9 @@ export function Anatomy({ doc, story, audience, phone }: { doc: ComponentDoc['an
     <div className="doc-anatomy">
       <div className="doc-anatomy__stage" ref={stage}>
         {phone ? <Phone id={story.id} audience={audience} title={`${story.key}, parçaları`} /> : <LiveView story={story} args={doc.args} audience={audience} />}
+        {/* Çizginin altındaki açık şerit, onu koyu kartın ve renkli butonun üstünde de seçtirir. */}
         <svg className="doc-anatomy__lines" aria-hidden="true">
-          {spots.map((spot, index) => spot && <path key={index} d={`M${spot.at.x} ${spot.at.y}L${spot.to.x} ${spot.to.y}`} data-active={active === index || undefined} />)}
+          {(['halo', 'line'] as const).map((layer) => spots.map((spot, index) => spot && <path key={`${layer} ${index}`} d={`M${spot.at.x} ${spot.at.y}L${spot.to.x} ${spot.to.y}`} data-halo={layer === 'halo' || undefined} />))}
         </svg>
         {spots.map(
           (spot, index) =>

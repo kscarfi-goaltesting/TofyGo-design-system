@@ -4,6 +4,7 @@ icon: compass
 tone: mint
 keywords:
   - "SideNavigation"
+  - "yan menü kenar çubuğu sol menü"
   - "Gezinme"
   - "Çocuk"
   - "Yetişkin"
@@ -60,7 +61,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -145,7 +146,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-1. **Üst bölüm.** Çoğunlukla logo. Daralınca logo menünün enine sığar.
+1. **Üst bölüm.** Çoğunlukla logo. Menü daralınca logo uygulama simgesine döner.
 2. **Seçili sayfa.** Kelimenin ve ikonun altındaki yastık.
 3. **Alt bölüm.** Hangi sınıfa ya da çocuğa bakıldığı. Daralınca gizlenir.
 4. **Daraltma butonu.** İsteğe bağlı. `onCollapsedChange` verilince çıkar.
@@ -153,16 +154,25 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
+## Boylar
+
+| Boy | Yükseklik | Yan boşluk | Yazı | Varsayılan |
+| --- | --- | --- | --- | --- |
+| **md** | 48 px | 12 px | 18 px kalın | Yetişkin |
+| **lg** | 56 px | 16 px | 20 px kalın | Çocuk |
+
 ## Davranış
 
 | Durum | Ne olur |
 | --- | --- |
-| **Daralınca** | Kelimeler gizlenir, ikonlar yerinden oynamaz. Ad, üzerine gelince ya da odakla açılır; dokunmatik ekranda basılı tutulur. |
+| **Dar kap** | Dar menüde kelimeler gizlenir, ikonlar yerinden oynamaz. Ad, üzerine gelince ya da odakla açılır; dokunmatik ekranda basılı tutulur. |
 | **Alt bölüm** | Dar menüde gizlenir. Her an gereken bir sayfa alt bölüme değil öğelere konur. |
-| **Üst bölüm** | Dar menüde de durur. İstenirse orada `Logo` yerine uygulama simgesi verilir. |
+| **Üst bölüm** | Dar menüde de durur. Oradaki `Logo` uygulama simgesine kendiliğinden geçer. |
 | **Uzun liste** | Ekrana sığmayan menü kendi içinde kayar, sayfa yerinde kalır. |
 | **Uzun kelime** | İki satıra iner, kesilmez. |
 | **Boylar** | Boy verilmezse çocukta `lg`, yetişkinde `md` olur. |
+| **Boş hâl** | Yoktur: en az iki sayfa verilir. Alt ve üst bölüm verilmezse yeri de kalmaz. |
+| **Hata hâli** | Menü hatayı göstermez. Açılamayan sayfa kendi içinde anlatır, menü kullanılır kalır. |
 
 ## Hareket
 
@@ -171,6 +181,73 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Sayfa değişince** | Yastık küçükten gelip yerine oturur, ikon bir kez basar. | `motion.place` `motion.fade` `motion.icon` |
 | **Menü genişleyince** | En hemen değişir. Kelimeler ikonların yanından gelir. | `motion.open` `motion.fade` |
 | **Azaltılmış harekette** | Yastık ve kelimeler yalnızca belirir. | `motion.fade` |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="side-navigation.css" %}
+```css
+/* Sayfa değişince */
+.side-navigation__mark {
+  animation:
+    tg-settle var(--tg-motion-place) backwards,
+    tg-fade var(--tg-motion-fade) backwards;
+}
+
+/* Menü genişleyince */
+.side-navigation__panel {
+  transition:
+    transform var(--tg-motion-open),
+    opacity var(--tg-motion-fade);
+
+  @starting-style {
+    opacity: 0;
+    transform: translateX(var(--tg-offset-enter));
+  }
+}
+
+/* Azaltılmış harekette */
+.side-navigation {
+  animation: tg-fade var(--tg-motion-fade) backwards;
+}
+```
+{% endcode %}
+
+{% code title="Bileşenle" %}
+```tsx
+<Icon icon={StarIcon} playKey={count} />
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { StarIcon } from '@tofygo/icons';
+import { Icon, animate, fade, settleFrom, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Sayfa değişince
+<Animated.View style={animate([settleFrom(t.scale.mark), t.motion.place], [fade, t.motion.fade])} />
+
+<Icon icon={StarIcon} playKey={count} />
+
+// Menü genişleyince
+<Animated.View style={animate([{ from: { transform: [{ translateX: t.offset.enter }] }, to: { transform: [{ translateX: 0 }] } }, t.motion.open], [fade, t.motion.fade])} />
+
+// Azaltılmış harekette
+<Animated.View style={animate([fade, t.motion.fade])} />
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -329,19 +406,19 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | --- | --- | --- |
 | `navigation.border` | açık `#d7cbf7`, koyu `#5b4386` | `border.divider` |
 | `navigation.fill` | açık `#ffffff`, koyu `#2f1d52` | `surface.default` |
-| `side-navigation.gap` | 4 px |  |
-| `side-navigation.height.lg` | 56 px | `size.control.lg` |
+| `side-navigation.gap` | 8 px | `offset.touch` |
 | `side-navigation.height.md` | 48 px | `size.control.md` |
-| `side-navigation.icon-gap.lg` | 16 px |  |
-| `side-navigation.icon-gap.md` | 12 px |  |
-| `side-navigation.item-inset` | 4 px |  |
+| `side-navigation.height.lg` | 56 px | `size.control.lg` |
+| `side-navigation.icon-gap.md` | 12 px | `inner.md` |
+| `side-navigation.icon-gap.lg` | 16 px | `inner.lg` |
+| `side-navigation.item-inset` | 4 px | `inner.xs` |
+| `side-navigation.item-padding.md` | 12 px | `inner.md` |
 | `side-navigation.item-padding.lg` | 16 px | `space.sm` |
-| `side-navigation.item-padding.md` | 12 px |  |
 | `side-navigation.padding` | 16 px | `space.sm` |
 | `side-navigation.section-gap` | 24 px | `space.md` |
 | `side-navigation.toggle-type` | Atkinson Hyperlegible Next 700, 16/1.2 | `type.control.sm` |
-| `side-navigation.type.lg` | Atkinson Hyperlegible Next 700, 20/1.2 | `type.control.lg` |
 | `side-navigation.type.md` | Atkinson Hyperlegible Next 700, 18/1.2 | `type.control.md` |
+| `side-navigation.type.lg` | Atkinson Hyperlegible Next 700, 20/1.2 | `type.control.lg` |
 | `side-navigation.width` | 280 px |  |
 
 </details>

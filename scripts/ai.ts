@@ -9,7 +9,7 @@ import { componentLine, componentPage, iconLine, motionLine, recipePage, screenP
 import { tofyMotionFiles } from '../packages/core/src/names/tofy.ts';
 import { sounds } from '../packages/motion/src/sounds.ts';
 import type { ComponentDoc, ScreenDoc } from '../apps/docs/src/doc.ts';
-import { catalog, familyWords, groupNames, roleWords, rootCode, tokenUse } from './lib/ai-catalog.ts';
+import { catalog, familyWords, groupNames, roleWords, rootCode, tokenUse, turkishWords } from './lib/ai-catalog.ts';
 import { readApi } from './lib/api.ts';
 import { components as rows, root } from './lib/components.ts';
 import { release, tarball, type PackageName } from './lib/site.ts';
@@ -39,10 +39,11 @@ async function readComponents(): Promise<ComponentInfo[]> {
       const { default: doc } = (await import(`${root}${base}.doc.ts`)) as { default: ComponentDoc };
       const { parts, types, vars } = must(api[name], `${name} prop'ları`);
       const [text, words] = must(catalog[name], `scripts/lib/ai-catalog.ts içinde ${name}`);
+      const turkish = must(turkishWords[name], `scripts/lib/ai-catalog.ts içinde ${name} için Türkçe arama sözleri`);
       return {
         name,
         text,
-        words,
+        words: `${words} ${turkish}`,
         group: must(groupNames[group], `"${group}" grubunun İngilizce adı`),
         platforms: [...(web ? (['web'] as const) : []), ...(native ? (['native'] as const) : [])],
         audience,
@@ -67,7 +68,7 @@ async function readComponents(): Promise<ComponentInfo[]> {
 
 /** İki kütüphanenin de dışa açtığı kancalar. Açıklaması `core` içindeki yorumun ilk cümlesidir. */
 function readHooks(): HookInfo[] {
-  const source = readdirSync(`${root}packages/core/src/logic`).map((file) => read(`packages/core/src/logic/${file}`)).join('\n');
+  const source = [...readdirSync(`${root}packages/core/src/logic`).map((file) => `logic/${file}`), 'messages/provider.tsx'].map((file) => read(`packages/core/src/${file}`)).join('\n');
   const names = (path: string) => [...read(path).matchAll(/export \{([^}]*)\} from '@tofygo\/core'/g)].flatMap(([, list]) => list!.split(',').map((name) => name.trim()));
   const native = new Set(names('packages/react-native/src/index.ts'));
   return names('packages/react/src/index.ts')

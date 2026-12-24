@@ -78,6 +78,13 @@ import posePassport from '../assets/native/pose/passport.webp'
 import poseSuitcase from '../assets/native/pose/suitcase.webp'
 import poseMap from '../assets/native/pose/map.webp'
 import poseWaiting from '../assets/native/pose/waiting.webp'
+import poseReading from '../assets/native/pose/reading.webp'
+import poseWriting from '../assets/native/pose/writing.webp'
+import poseSign from '../assets/native/pose/sign.webp'
+import poseIstanbul from '../assets/native/pose/istanbul.webp'
+import poseLondon from '../assets/native/pose/london.webp'
+import poseNewYork from '../assets/native/pose/new-york.webp'
+import poseTokyo from '../assets/native/pose/tokyo.webp'
 import patternDay from '../assets/native/pattern/day.webp'
 import patternNight from '../assets/native/pattern/night.webp'
 import fontBaloo2Bold from '../assets/font/native/Baloo2-Bold.ttf'
@@ -191,6 +198,13 @@ export const poseSources = /* @__PURE__ */ (() => ({
   suitcase: image(poseSuitcase, 1200, 1188),
   map: image(poseMap, 855, 1197),
   waiting: image(poseWaiting, 849, 1200),
+  reading: image(poseReading, 876, 1197),
+  writing: image(poseWriting, 816, 1197),
+  sign: image(poseSign, 780, 1200),
+  istanbul: image(poseIstanbul, 999, 1200),
+  london: image(poseLondon, 813, 1200),
+  'new-york': image(poseNewYork, 822, 1200),
+  tokyo: image(poseTokyo, 690, 1200),
 }))()
 
 export const patternSources = /* @__PURE__ */ (() => ({

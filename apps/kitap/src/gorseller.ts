@@ -102,14 +102,17 @@ interface Channel {
   emit: (event: string, value: unknown) => void;
   once: (event: string, listener: (value: unknown) => void) => void;
 }
+/** Her görselin ayarı. Hikâye değişince hepsi yeniden yazılır: yetişkin bir çizimden sonra gelen kapak yetişkin boyunda kalmasın. */
+const setup = (theme: Theme) => ({ theme, motion: 'reduce', audience: 'child', locale: 'en' });
+
 /** Storybook bir kez açılır, sonra sayfa yenilenmeden hikâyeden hikâyeye geçilir: yirmi kat hızlıdır. */
 async function open(page: Page, base: string, story: string, view: 'story' | 'docs', theme: Theme): Promise<void> {
   const warm = page.url().startsWith(base) && (await page.evaluate(() => '__STORYBOOK_ADDONS_CHANNEL__' in window).catch(() => false));
   if (warm) {
     await page.evaluate(
-      async ([storyId, viewMode, mode]) => {
+      async ([storyId, viewMode, globals]) => {
         const channel = (window as unknown as { __STORYBOOK_ADDONS_CHANNEL__: Channel }).__STORYBOOK_ADDONS_CHANNEL__;
-        channel.emit('updateGlobals', { globals: { theme: mode, motion: 'reduce' } });
+        channel.emit('updateGlobals', { globals });
         const done = new Promise((resolve, reject) => {
           channel.once(viewMode === 'docs' ? 'docsRendered' : 'storyRendered', resolve);
           setTimeout(() => reject(new Error(`${storyId} çizilmedi`)), 25_000);
@@ -118,9 +121,9 @@ async function open(page: Page, base: string, story: string, view: 'story' | 'do
         await done;
         scrollTo(0, 0);
       },
-      [story, view, theme] as const,
+      [story, view, setup(theme)] as const,
     );
-  } else await page.goto(`${base}/iframe.html?id=${story}&viewMode=${view}&globals=theme:${theme};motion:reduce`, { waitUntil: 'load', timeout: 60_000 });
+  } else await page.goto(`${base}/iframe.html?id=${story}&viewMode=${view}&globals=${Object.entries(setup(theme)).map((pair) => pair.join(':')).join(';')}`, { waitUntil: 'load', timeout: 60_000 });
 }
 
 async function settle(page: Page): Promise<void> {
@@ -191,10 +194,13 @@ async function poster(page: Page, story: string, theme: Theme, native: boolean, 
     await page.waitForFunction(() => document.querySelector('#storybook-root')?.childElementCount, null, { timeout: 30_000 });
     await settle(page);
     await healthy(page, story);
-    const height = await page.evaluate(() => document.documentElement.scrollHeight);
-    if (height > min) {
-      await page.setViewportSize({ width, height: Math.min(max, height) });
+    // Ekranı kaplayan bileşen pencere yükselince Tofy'yi büyütür ve daha çok yer ister: boyu oturana kadar yeniden ölçülür.
+    for (let shown = min, turn = 0; turn < 4; turn++) {
+      const height = Math.min(max, await page.evaluate(() => document.documentElement.scrollHeight));
+      if (height <= shown) break;
+      await page.setViewportSize({ width, height });
       await page.waitForTimeout(200);
+      shown = height;
     }
     await save(page, await page.screenshot({ animations: 'disabled' }), `kapak/${named(`${story}${ending}`, theme)}`);
   }

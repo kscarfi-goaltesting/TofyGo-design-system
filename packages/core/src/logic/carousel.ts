@@ -1,4 +1,5 @@
 import { useControllableState } from './controllable.ts';
+import { clampNumber } from './number-input.ts';
 
 /** Gösterilebilecek son başlangıç: aynı anda üç öğe görünüyorsa sondan üçüncü. */
 export function carouselLast(count: number, perView = 1): number {
@@ -42,8 +43,8 @@ export function useCarousel(options: CarouselOptions) {
   const { count, perView = 1, index: value, defaultIndex = 0, onIndexChange } = options;
   const [held, setHeld] = useControllableState({ value, defaultValue: defaultIndex, onChange: onIndexChange });
   const last = carouselLast(count, perView);
-  const index = Math.min(last, Math.max(0, held));
-  const go = (to: number) => setHeld(Math.min(last, Math.max(0, Math.round(to))));
+  const index = clampNumber(held, { min: 0, max: last });
+  const go = (to: number) => setHeld(clampNumber(Math.round(to), { min: 0, max: last }));
   return {
     index,
     last,

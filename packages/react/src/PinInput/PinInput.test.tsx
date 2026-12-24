@@ -38,6 +38,13 @@ describe('PinInput', () => {
     expect(cells(container)).toEqual(['1', '2', '', '']);
   });
 
+  it('dolu kutuya dokununca imleç araya girmez: yazı sona eklenir', async () => {
+    const { container } = await render(<PinInput label="Class code" defaultValue="24" />);
+    await userEvent.click(container.querySelector('input')!, { position: { x: 12, y: 24 } });
+    await userEvent.keyboard('9');
+    expect(cells(container)).toEqual(['2', '4', '9', '']);
+  });
+
   it('gizli kod yazıda görünmez', async () => {
     const { container } = await render(<PinInput label="Parent code" secret defaultValue="24" />, { audience: 'adult' });
     expect(container.textContent).not.toMatch(/24/);

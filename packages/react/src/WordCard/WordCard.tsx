@@ -24,13 +24,14 @@ export function WordCard({ text, word, source, onPress, status = 'idle', audio, 
       className={cx('tg-word-card', onPress && 'tg-press', className)}
       data-size={size}
       data-status={status}
+      data-lit={mark === 'correct' || mark === 'not-yet' || undefined}
       data-testid={testID}
       aria-labelledby={onPress ? undefined : name}
     >
       <span className="tg-state" data-visible={mark ? true : undefined} />
       {/* Basılan kartta kelimeyi buton söyler. Aynı yazı okuyucuya ikinci kez gelmez. */}
       <span id={wordId} className="tg-word-card__content" lang="en" aria-hidden={onPress ? true : undefined}>
-        <WordFace text={text} word={word} source={source} size={size} speaking={sound.speaking} />
+        <WordFace text={text} word={word} source={source} size={size} speaking={sound.speaking} spot={mark !== 'correct' && mark !== 'not-yet'} />
       </span>
       {mark && !onPress && (
         <span id={stateId} className="tg-hidden">

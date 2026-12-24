@@ -2,13 +2,15 @@ import { StyleSheet, Text, View } from 'react-native';
 import type { BadgeProps as CoreBadgeProps, BadgeTone, IconTone } from '@tofygo/core';
 import type { Tokens } from '@tofygo/tokens/native';
 import { Icon } from '../Icon/Icon.tsx';
-import { useTokens } from '../TofyProvider/context.ts';
 import { useFitItem } from '../internal/container.tsx';
 import { InkContext } from '../internal/ink.ts';
+import { Lit, useLitTokens } from '../internal/lit.tsx';
 import type { NativeProps } from '../internal/native-props.ts';
 
 export interface BadgeProps extends CoreBadgeProps, NativeProps {}
 
+/** Bu üç yumuşak zemin her temada ışıklıdır. */
+const lit: readonly BadgeTone[] = ['correct', 'not-yet', 'accent'];
 /** Yumuşak zeminde ikon durumun rengini taşır; öbür tonlarda yazının rengindedir. */
 const iconTones: Partial<Record<BadgeTone, IconTone>> = { primary: 'primary', correct: 'correct', 'not-yet': 'not-yet', info: 'info' };
 
@@ -20,9 +22,10 @@ function colorsOf(t: Tokens, tone: BadgeTone, subtle: boolean): { fill: string; 
 }
 
 export function Badge({ children, tone = 'neutral', emphasis = 'subtle', icon, size = 'md', testID, style, ref }: BadgeProps) {
-  const t = useTokens();
-  const fitItem = useFitItem();
   const subtle = emphasis === 'subtle';
+  const on = subtle && lit.includes(tone);
+  const t = useLitTokens(on);
+  const fitItem = useFitItem();
   const { fill, text, border = fill } = colorsOf(t, tone, subtle);
   const line = t.lineWidth.control;
   return (
@@ -46,7 +49,9 @@ export function Badge({ children, tone = 'neutral', emphasis = 'subtle', icon, s
         style,
       ]}
     >
-      <InkContext value={text}>{icon && <Icon icon={icon} tone={(subtle && iconTones[tone]) || 'inherit'} />}</InkContext>
+      <Lit on={on}>
+        <InkContext value={text}>{icon && <Icon icon={icon} tone={(subtle && iconTones[tone]) || 'inherit'} />}</InkContext>
+      </Lit>
       <Text style={[t.badge.type[size], styles.label, { color: text }]}>{children}</Text>
     </View>
   );

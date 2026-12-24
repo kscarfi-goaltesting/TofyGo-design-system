@@ -1,31 +1,10 @@
 {
   "$description": "Celebration: görev ve şehir bitince",
   "celebration": {
-    "trim": {
-      "city": {
-        "$type": "dimension",
-        "$value": {
-          "value": 16,
-          "unit": "px"
-        },
-        "$description": "Orta boy Tofy karesinin alt saydam payı"
-      },
-      "side": {
-        "$type": "dimension",
-        "$value": {
-          "value": 40,
-          "unit": "px"
-        },
-        "$description": "Orta boy Tofy karesinin yandaki saydam payı"
-      }
-    },
-    "overlap": {
-      "$type": "dimension",
-      "$value": {
-        "value": 80,
-        "unit": "px"
-      },
-      "$description": "Tofy damganın köşesine bu kadar girer"
-    }
+    "stamp": { "$type": "dimension", "$value": { "value": 320, "unit": "px" }, "$description": "Şehir damgasının en büyük boyu" },
+    "tallest": { "$type": "number", "$value": 0.38, "$description": "Damga ekran yüksekliğinin bu payını geçmez: başlık ve buton da görünür" },
+    "tofy": { "$type": "number", "$value": 0.78, "$description": "Damganın önündeki Tofy karesinin eni, damganın enine oranı" },
+    "aside": { "$type": "number", "$value": 0.23, "$description": "Tofy karesinin damganın yanından taşan payı" },
+    "below": { "$type": "number", "$value": 0.04, "$description": "Tofy damganın bu kadar altında, bir adım önde durur" }
   }
 }

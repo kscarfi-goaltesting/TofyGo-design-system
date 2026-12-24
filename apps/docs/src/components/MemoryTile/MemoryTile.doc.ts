@@ -28,7 +28,7 @@ export default {
     { topic: 'Üçüncü dokunuş', text: 'İki taş açıkken başka taşa dokununca beklenmez: ikisi kapanır, yenisi açılır.' },
     { topic: 'Dar kap', text: 'Taş sütununu doldurur. `md` 128, `lg` 192 px yüksektir.' },
     { topic: 'Uzun kelime', text: 'Kelime alt satıra iner.' },
-    { topic: 'Sunucuda çizim', text: 'Sıra her açılışta karışır. Sayfayı sunucuda çiziyorsanız karışık sırayı veriyle birlikte gönderin.' },
+    { topic: 'Sunucuda çizim', text: 'Karışık sıra veriyle gelir: `dealMemoryCards` sunucuda ya da oyun başlarken bir kez çağrılır. Çizerken karıştırılmaz.' },
     { topic: 'Boş hâl', text: 'Çizim verilmezse taşın üstünde yalnızca kelime durur.' },
     { topic: 'Hata hâli', text: 'Eşleşmeyen iki taş sessizce kapanır. Kırmızı, ses ve hamle sayısı yoktur.' },
   ],

@@ -34,7 +34,7 @@ export function FlashCard({ text, word, source, back, backLang = 'en', audio, fl
           turning={turning}
           onEnd={end}
           front={
-            <span className="tg-flash-card__face">
+            <span className="tg-flash-card__face" data-lit>
               <span className="tg-hidden">{messages.front}. </span>
               <span className="tg-flash-card__room" />
               <WordFace text={text} word={word} source={source} size="lg" speaking={sound.speaking} />
@@ -45,7 +45,7 @@ export function FlashCard({ text, word, source, back, backLang = 'en', audio, fl
             </span>
           }
           back={
-            <span className="tg-flash-card__face tg-flash-card__face--back">
+            <span className="tg-flash-card__face tg-flash-card__face--back" data-lit>
               <span className="tg-hidden">{messages.back}. </span>
               <span className="tg-flash-card__room" />
               <span className="tg-flash-card__meaning" lang={backLang}>
@@ -60,7 +60,7 @@ export function FlashCard({ text, word, source, back, backLang = 'en', audio, fl
         />
       </button>
       {sound.has && (
-        <span className="tg-flash-card__audio">
+        <span className="tg-flash-card__audio" data-lit>
           <ListenButton audio={sound} text={text} />
         </span>
       )}

@@ -14,7 +14,7 @@ export default {
     parts: [
       { name: 'Tofy', selector: '.tg-feedback-bar__tofy', text: 'Cevaptan önce görünmez. Başı çubuğun üst kenarından taşar, böylece büyür ama çubuğu büyütmez.' },
       { name: 'Sonuç', selector: '.tg-feedback-bar__title', text: 'Bir ikon ve bir cümle. Zemin beyaz kalır, renk ikondadır.' },
-      { name: 'Açıklama', selector: '.tg-feedback-bar__message', text: 'İsteğe bağlı. İpucu burada yazar.' },
+      { name: 'Açıklama', selector: '.tg-feedback-bar__message', text: 'İsteğe bağlı. Kısa ipucu burada yazar.' },
       { name: 'Ana buton', selector: '.tg-feedback-bar__action', text: 'İlk andan çalışır. Odak kendiliğinden buraya gelir.' },
     ],
   },
@@ -30,6 +30,8 @@ export default {
     { topic: 'Yatay telefon', text: 'Ekran 600 pikselden alçaksa çubuk tek satıra iner ve incelir. Basılan şık çubuğun üstünde görünür kalır.' },
     { topic: 'Örtmemek', text: 'Web’de çubuk kayan kaba kendi boyu kadar pay bırakır. Native’de içerik kısalır, `SafeAreaScreen` basılan yeri görünür tutar.' },
     { topic: 'Büyük yazı', text: 'Web’de çubuk ekranın yarısını geçerse yapışmaz, sayfanın sonunda durur ve ekran ona kayar.' },
+    { topic: 'İpucu', text: 'İki yol var. İpucu tek cümleyse `message` ile çubukta yazar, buton "Try again" olur. `message` verilmezse buton "Show a hint" der ve ekran HintButton’ı açar.' },
+    { topic: 'Sesi olmayan soru', text: '`hasAudio={false}` verilir. Çubuk "Not yet. Look once more." yazar, buton "Try again" olur.' },
     { topic: 'Aynı sonuç', text: 'Art arda iki "henüz değil" gelirse `playKey` değiştirilir. Çubuk ve ses baştan başlar.' },
     { topic: 'Kapanınca', text: 'Aşağı iner. Odak, geldiği şıkka döner.' },
     { topic: 'Uzun metin', text: 'Söz alt satıra iner ve çubuk uzar. İçerik onun kadar yukarı çıkar.' },

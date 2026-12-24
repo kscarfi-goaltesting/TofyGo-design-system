@@ -4,6 +4,7 @@ icon: compass
 tone: mint
 keywords:
   - "PageHeader"
+  - "sayfa başlığı üst çubuk geri"
   - "Gezinme"
   - "Çocuk"
   - "Yetişkin"
@@ -60,7 +61,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -153,6 +154,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
+## Boylar
+
+| Boy | Dar kapta | Geniş kapta | Varsayılan |
+| --- | --- | --- | --- |
+| **md** | 28 px kalın Baloo | 44 px kalın Baloo, yetişkinde 28 px kalın Baloo | Her ekranda |
+| **lg** | 36 px kalın Baloo | 64 px kalın Baloo, yetişkinde 36 px kalın Baloo |  |
+
 ## Davranış
 
 | Durum | Ne olur |
@@ -161,6 +169,8 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Dar kap** | Yan iş sığmıyorsa başlığın altına iner. İkon butonu her ekranda yanda kalır. |
 | **Kenar hizası** | Geri oku ve sağdaki ikon sayfanın içeriğiyle aynı dikey çizgidedir. Basılı tonları kenara taşar. |
 | **Boylar** | `md` çoğu ekran, `lg` yolculuğun büyük anları içindir. İkisi de kap genişledikçe büyür. |
+| **Boş hâl** | Geri butonu ve yan iş verilmezse yeri de kalmaz. Başlık her zaman vardır. |
+| **Hata hâli** | Yoktur: başlık sonuç söylemez. Sayfanın sorununu altındaki `Banner` ya da `Alert` anlatır. |
 
 ## Hareket
 
@@ -296,7 +306,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `page-header.control` | 48 px | `size.control.md` |
 | `page-header.description` | Atkinson Hyperlegible Next 400, 18/1.5 | `type.body` |
 | `page-header.description-gap` | 8 px | `space.xs` |
-| `page-header.gap` | 4 px |  |
+| `page-header.gap` | 4 px | `inner.xs` |
 | `page-header.pull` | 12 px |  |
 | `page-header.text` | açık `#5f5180`, koyu `#d7cbf7` | `text.soft` |
 | `page-header.text-basis` | 160 px |  |

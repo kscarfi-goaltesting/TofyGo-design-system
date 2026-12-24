@@ -4,6 +4,7 @@ icon: align-left
 tone: paper
 keywords:
   - "SplitView"
+  - "bölünmüş görünüm iki sütun liste ayrıntı"
   - "Yazı ve düzen"
   - "Yetişkin"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -59,7 +60,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -159,6 +160,8 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Geri dönünce** | Liste bıraktığı yerdedir. Web’de odak son basılan satıra döner. |
 | **Android** | Telefonun geri tuşu da ayrıntıdan listeye döner. |
 | **Boş hâl** | Hiçbir kayıt seçilmediyse ayrıntıya bir `EmptyState` konur. |
+| **Uzun metin** | Liste ve ayrıntı ayrı ayrı kayar. Uzun ayrıntı listeyi yerinden oynatmaz. |
+| **Hata hâli** | Kendi hata hâli yoktur. Yüklenemeyen kaydın yerine ayrıntıya `Alert` konur, liste kullanılır kalır. |
 
 ## Hareket
 
@@ -338,8 +341,8 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | --- | --- | --- |
 | `split-view.back-gap` | 16 px | `space.sm` |
 | `split-view.gap` | 24 px | `space.md` |
-| `split-view.list.md` | 360 px |  |
 | `split-view.list.sm` | 280 px |  |
+| `split-view.list.md` | 360 px |  |
 
 </details>
 

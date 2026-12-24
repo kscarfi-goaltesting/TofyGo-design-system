@@ -4,6 +4,7 @@ icon: circle-question
 tone: passport
 keywords:
   - "AnswerOption"
+  - "şık seçenek cevap"
   - "Soru"
   - "Çocuk"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -33,7 +34,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 7 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/answer-option--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+[Storybook'ta 8 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/answer-option--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
 ## Ne zaman kullanılır
 
@@ -59,7 +60,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -151,14 +152,25 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
+## Boylar
+
+| Boy | Yükseklik | Köşe | Yan boşluk | Yazı | Varsayılan |
+| --- | --- | --- | --- | --- | --- |
+| **lg** | 56 px | 16 px | 16 px | 20 px kalın, yetişkinde 18 px kalın | Çocuk |
+| **xl** | 64 px | 16 px | 16 px | 20 px kalın, yetişkinde 18 px kalın |  |
+
 ## Davranış
 
 | Durum | Ne olur |
 | --- | --- |
-| **Dokununca** | Renk 100 ms içinde değişir, sonra işaret gelir. Şık yerinden oynamaz, sallanmaz. |
+| **Dokununca** | Renk 100 ms içinde değişir, sonra işaret gelir. Şık, çizimi ve yazısı yerinden oynamaz. |
+| **Sonucun yeri** | Alt alta dizilen şıkta satırın sağ ucundadır. Izgaradaki şıkta öbür kartlardaki gibi sağ üst köşeye basılır. |
 | **Uzun yazı** | İkinci satıra iner, kutu uzar. Sonuç kelimesi yazının üstüne binmez. |
 | **Denenmiş şık** | Bir daha seçilmez ama okunur. Öbür şıklar açık kalır. |
 | **Boylar** | `lg` 56 px, `xl` 64 px. İkisi de çocuk parmağı içindir. |
+| **Dar kap** | Kabını doldurur. Sonuç kelimesi sığmazsa yazının altına iner, ikon yerinde kalır. |
+| **Boş hâl** | Yoktur: şıkkın her zaman bir yazısı vardır. Çizim verilmezse yeri kalmaz. |
+| **Hata hâli** | Yanlış seçim “Not yet” der ve sarı görünür. Kırmızı, çarpı ve ceza yoktur. |
 
 ## Hareket
 
@@ -167,6 +179,59 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Doğruysa** | Tik eğik gelir, düz oturur. | `delay.answer` `motion.check` |
 | **Henüz değilse** | Dönen ok bir tur atar ve durur. | `delay.answer` `motion.icon` |
 | **Azaltılmış harekette** | İşaret dönmeden belirir. | `motion.reduced` |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="answer-option.css" %}
+```css
+/* Doğruysa */
+.answer-option__mark {
+  transition: transform var(--tg-motion-check);
+
+  @starting-style {
+    transform: rotate(calc(var(--tg-tilt-mark) * -1)) scale(var(--tg-scale-mark));
+  }
+}
+```
+{% endcode %}
+
+{% code title="Bileşenle" %}
+```tsx
+<Icon icon={StarIcon} playKey={count} />
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { StarIcon } from '@tofygo/icons';
+import { Icon, animate, useTokens, type Keyframes } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Doğruysa
+// İşaret eğik ve küçük gelir, düz oturur.
+const press: Keyframes = {
+  from: { transform: [{ rotate: `${-t.tilt.mark}deg` }, { scale: t.scale.mark }] },
+  to: { transform: [{ rotate: '0deg' }, { scale: 1 }] },
+};
+
+<Animated.View style={animate([press, t.motion.check, { delay: t.delay.answer }])} />
+
+// Henüz değilse
+<Icon icon={StarIcon} playKey={count} />
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -186,6 +251,8 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 > an umbrella, radio button, not checked
 >
 > an umbrella Yes, radio button, checked
+>
+> a bicycle This one, radio button, not checked
 
 | Tuş | Ne yapar |
 | --- | --- |
@@ -193,7 +260,8 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | <kbd>Boşluk</kbd> <kbd>Enter</kbd> | Odaktaki şıkkı cevap olarak verir. |
 
 - Durum renk, işaret ve kelimeyle birlikte görünür. Gri tonda da ayrılır.
-- Şıkkın yazısı kendi diliyle okunur: `lang` varsayılanı `en`.
+- Şıkkın yazısı kendi diliyle okunur: `lang` varsayılanı `en`. Sonuç sözü arayüzün dilindedir.
+- Uygulamanın açtığı cevap seçili sayılmaz: çocuk onu seçmedi. "This one" sözü yeter.
 
 ## Kod
 
@@ -290,7 +358,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>AnswerOption okur: 21 bileşen token'ı</summary>
+<summary>AnswerOption okur: 22 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
@@ -311,14 +379,15 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `answer-option.height.lg` | 56 px | `size.control.lg` |
 | `answer-option.height.xl` | 64 px | `size.control.xl` |
 | `answer-option.padding` | 16 px | `space.sm` |
-| `answer-option.padding-block` | 8 px |  |
+| `answer-option.padding-block` | 8 px | `inner.sm` |
+| `answer-option.picture-padding` | 20 px | `inner.xl` |
 | `answer-option.picture-size` | 96 px |  |
 | `answer-option.radius` | 16 px | `radius.field.lg` |
 | `answer-option.type` | çocuk Atkinson Hyperlegible Next 700, 20/1.3, yetişkin Atkinson Hyperlegible Next 700, 18/1.3 | `type.question` |
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `delay.answer` `line-width.control` `line-width.selected` `motion.fade` `motion.lift` `size.icon.sm` `text.default` `type.helper-strong`
+Doğrudan okuduğu anlamsal değerler: `delay.answer` `line-width.control` `line-width.selected` `motion.fade` `text.default` `type.helper-strong`
 
 ## Yakın bileşenler
 

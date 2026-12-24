@@ -4,6 +4,7 @@ icon: align-left
 tone: paper
 keywords:
   - "Image"
+  - "görsel resim fotoğraf"
   - "Yazı ve düzen"
   - "Çocuk"
   - "Yetişkin"
@@ -60,7 +61,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -154,16 +155,51 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 | Durum | Ne olur |
 | --- | --- |
-| **Beklerken** | Yer baştan ayrılır, görsel gelince hiçbir şey kaymaz. |
-| **Gelmezse** | Çerçevede alt metin görünür. Uzunsa çerçeve uzar, yazı kesilmez. |
+| **Boş hâl** | Görsel beklenirken yeri ayrılmıştır. Gelince hiçbir şey kaymaz. |
+| **Hata hâli** | Görsel gelmezse çerçevede alt metin görünür. Uzunsa çerçeve uzar, yazı kesilmez. |
 | **Süs görseli** | `alt=""` verilir. Okunmaz, gelmezse yerine bir şey yazılmaz. |
 | **Yükleme** | Ekrana yaklaşınca yüklenir. İlk ekranda görünen görsele `priority` verilir. |
+| **Dar kap** | Kabını doldurur ve oranını korur. Daralınca yüksekliği de birlikte küçülür. |
+| **Uzun metin** | Yalnızca alt metin yazıdır. Ekran okuyucu tamamını söyler, görsel gelmezse çerçeve ona göre uzar. |
 
 ## Hareket
 
 | Ne zaman | Ne olur | Token'lar |
 | --- | --- | --- |
 | **Yüklenince** | Zemin silinir, görsel belirir. Yeri değişmez. | `motion.fade` |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="image.css" %}
+```css
+/* Yüklenince */
+.image {
+  animation: tg-fade var(--tg-motion-fade) backwards;
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { animate, fade, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Yüklenince
+<Animated.View style={animate([fade, t.motion.fade])} />
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 

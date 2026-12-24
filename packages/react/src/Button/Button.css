@@ -4,7 +4,8 @@
   grid-template-areas: 'content';
   place-items: center;
   inline-size: fit-content;
-  min-inline-size: var(--_height);
+  /* Yan yana dizilen buton en uzun kelimesinden dar olmaz. En küçük enini içindeki kutu tutar. */
+  min-inline-size: auto;
   min-block-size: var(--_height);
   max-inline-size: 100%;
   margin: 0;
@@ -36,7 +37,7 @@
   gap: var(--tg-button-gap);
   align-items: center;
   justify-content: center;
-  min-inline-size: 0;
+  min-inline-size: max(0px, var(--_height) - 2 * var(--_padding));
   max-inline-size: 100%;
   transition: opacity var(--tg-motion-fade);
 }

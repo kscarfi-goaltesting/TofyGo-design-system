@@ -51,6 +51,11 @@ export function isAnswerFinished(state: AnswerFlowState): boolean {
   return state.phase === 'correct' || state.phase === 'revealed';
 }
 
+/** İpucunun sırası geldi mi? */
+function reachesHint({ hasHint = true, hintAfter = 2 }: AnswerFlowConfig, missed: readonly string[]): boolean {
+  return hasHint && missed.length >= hintAfter;
+}
+
 /** Çubuğun göstereceği hâl. Çubuk kapalıysa `null`. */
 export function answerFeedback(state: AnswerFlowState): AnswerFeedbackKind | null {
   return state.phase === 'idle' || state.phase === 'checking' ? null : state.phase;
@@ -61,7 +66,7 @@ export function answerFeedback(state: AnswerFlowState): AnswerFeedbackKind | nul
  * İlk yanlışta doğru şık açılmaz, hak sayılmaz, öbür şıklar açık kalır.
  */
 export function answerFlow(config: AnswerFlowConfig = {}): MachineSpec<AnswerFlowState, AnswerFlowEvent> {
-  const { answer, hasHint = true, hintAfter = 2, revealAfter = 3 } = config;
+  const { answer, revealAfter = 3 } = config;
 
   const resolve = (state: AnswerFlowState, chosen: string, correct: boolean, known?: string): AnswerFlowState => {
     const attempts = state.attempts + 1;
@@ -70,7 +75,7 @@ export function answerFlow(config: AnswerFlowConfig = {}): MachineSpec<AnswerFlo
     if (missed.length >= revealAfter) {
       return { phase: 'revealed', chosen, missed, attempts, answer: known ?? answer ?? null, settled: false };
     }
-    const phase = hasHint && missed.length >= hintAfter ? 'hint' : 'not-yet';
+    const phase = reachesHint(config, missed) ? 'hint' : 'not-yet';
     return { phase, chosen, missed, attempts, answer: null, settled: false };
   };
 
@@ -140,8 +145,12 @@ export interface AnswerFlowOptions extends AnswerFlowConfig {
 
 /** Sorunun durumu ve yapılabilecekler. */
 export interface AnswerFlow extends AnswerFlowState {
+  /** Çubuğun hâli. Çubuk kapalıysa `null`. */
   feedback: AnswerFeedbackKind | null;
+  /** Doğru bulundu ya da cevap gösterildi. */
   isFinished: boolean;
+  /** İpucunun sırası geldi ve soru sürüyor: `HintButton` şimdi ekrana gelir. */
+  isHintReady: boolean;
   option(id: string): { status: AnswerFlowOptionStatus; isOpen: boolean };
   choose(id: string): void;
   /** Sunucudan gelen sonuç. */
@@ -170,6 +179,7 @@ export function useAnswerFlow(options: AnswerFlowOptions = {}): AnswerFlow {
     ...state,
     feedback,
     isFinished: isAnswerFinished(state),
+    isHintReady: !isAnswerFinished(state) && reachesHint(options, state.missed),
     option: (id) => answerOption(state, id),
     choose: (id) => send({ type: 'choose', id }),
     resolve: (correct, answer) => send({ type: 'resolve', correct, answer }),

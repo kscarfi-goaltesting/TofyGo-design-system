@@ -4,6 +4,7 @@ icon: pen-to-square
 tone: lilac
 keywords:
   - "FileUpload"
+  - "dosya yükleme dosya yükle belge ekle"
   - "Form"
   - "Yetişkin"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -33,7 +34,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 4 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/file-upload--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+[Storybook'ta 5 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/file-upload--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
 ## Ne zaman kullanılır
 
@@ -58,7 +59,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -153,16 +154,28 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
+## Boylar
+
+| Boy | Köşe | İç boşluk | İkonun yeri | Varsayılan |
+| --- | --- | --- | --- | --- |
+| **md** | 24 px | 24 px | 48 px | Yetişkin |
+| **lg** | 24 px | 32 px | 64 px |  |
+
 ## Davranış
 
 | Durum | Ne olur |
 | --- | --- |
 | **Seçme** | Bütün alan basılır. Web’de tarayıcının, native’de `openPicker` ile verilen seçici açılır. |
 | **Bırakma** | Web’de dosya alana sürüklenebilir. Aynı iş butonla da yapılır. |
-| **Uymayan dosya** | Uygulamaya gitmez. Hangi dosyanın neden alınmadığı alanın altında yazar. |
+| **Hata hâli** | Uymayan dosya uygulamaya gitmez, nedeni alanın altında yazar. Yarıda kalan yükleme satırında kalır ve yeniden denenir. |
 | **Tek dosya** | `multiple` yoksa dosya gelince yer kapanır, kaldırılınca geri gelir. |
+| **Salt okunur** | Dosyalar okunur. Yer kapanır, kaldırma butonu yoktur. |
+| **Çocuk ekranı** | Durmaz. Çocuk ekranında çizilirse geliştiriciyi uyarır. |
 | **Yükleme** | Yüklemeyi uygulama yapar. Durumu `useFileUpload` tutar ve `files` ile gelir. |
 | **Duyuru** | Başlayan, biten ve yarıda kalan her dosya ekran okuyucuya söylenir. |
+| **Dar kap** | Alan kabını doldurur. Dosya satırında durum adın altında durur. Ada yer kalmazsa butonlar da alta iner. |
+| **Uzun metin** | Uzun dosya adı alt satıra iner, uzantısı kesilmez. |
+| **Boş hâl** | Dosya yokken yalnızca seçme alanı durur. Kabul edilen türler ve boy içinde yazar. |
 
 ## Hareket
 
@@ -171,6 +184,118 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Dosya alanın üstüne gelince** | Yüzey tek renk olur ve "Drop to add" yazar. | `motion.state` |
 | **Dosya eklenince** | Satır aşağıdan yükselerek gelir. | `motion.open` `motion.fade` |
 | **Yükleme ilerleyince** | Çubuk uzar, geri gitmez. | `motion.progress` |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="file-upload.css" %}
+```css
+/* Dosya alanın üstüne gelince */
+.file-upload__fill {
+  opacity: 0;
+  transition: opacity var(--tg-motion-state);
+}
+
+.file-upload[data-selected] .file-upload__fill {
+  opacity: 1;
+}
+
+/* Dosya eklenince */
+.file-upload__panel {
+  animation:
+    tg-rise var(--tg-motion-open) backwards,
+    tg-fade var(--tg-motion-fade) backwards;
+}
+```
+{% endcode %}
+
+{% code title="Çubuğun dolması" %}
+```css
+.bar {
+  overflow: clip;
+  inline-size: 16rem; /* token-dışı: örneğin ölçüsü */
+  block-size: 20px; /* token-dışı: örneğin ölçüsü */
+  border-radius: var(--tg-radius-full);
+  background-color: var(--tg-fill-progress-empty);
+}
+
+.bar__fill {
+  block-size: 100%;
+  border-radius: inherit;
+  background-color: var(--tg-fill-progress-full);
+
+  /* Genişlik değil konum canlanır: sayfa yeniden dizilmez. */
+  transform: translateX(calc((var(--ratio) - 1) * 100%));
+  transition: transform var(--tg-motion-progress);
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { animate, fade, rise, transition, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Dosya alanın üstüne gelince
+<Animated.View
+  style={[
+    { opacity: selected ? 1 : 0 },
+    transition(t.motion.state, 'opacity'),
+  ]}
+/>
+
+// Dosya eklenince
+<Animated.View style={animate([rise(t.offset.enter), t.motion.open], [fade, t.motion.fade])} />
+```
+{% endcode %}
+
+{% code title="Çubuğun dolması" %}
+```tsx
+import { useState } from 'react';
+import { View } from 'react-native';
+import Animated from 'react-native-reanimated';
+import { Button, Stack, transition, useTokens } from '@tofygo/react-native';
+
+export default function Bar() {
+  const t = useTokens();
+  const [done, setDone] = useState(2);
+
+  return (
+    <Stack gap="sm">
+      <View
+        accessibilityRole="progressbar"
+        accessibilityLabel="Lesson"
+        accessibilityValue={{ min: 0, max: 10, now: done }}
+        // token-dışı: örneğin ölçüsü
+        style={{ width: 256, height: 20, overflow: 'hidden', borderRadius: t.radius.full, backgroundColor: t.fill.progress.empty }}
+      >
+        <Animated.View
+          style={[
+            // Genişlik değil konum canlanır: ekran yeniden dizilmez.
+            { height: '100%', borderRadius: t.radius.full, backgroundColor: t.fill.progress.full, transform: [{ translateX: `${(done / 10 - 1) * 100}%` }] },
+            transition(t.motion.progress, 'transform'),
+          ]}
+        />
+      </View>
+      <Button size="sm" variant="secondary" onPress={() => setDone(done === 10 ? 2 : done + 1)}>
+        Next
+      </Button>
+    </Stack>
+  );
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -294,7 +419,7 @@ export default function Example() {
 | `hideLabel` | `boolean` |  | Etiketi görünmez yapar, ekran okuyucuya bırakır. Yalnızca anlamı çevresinden belli olan alanda. |
 | `description` | `string` |  | Etiketin altındaki kısa açıklama. Yazmaya başlamadan önce okunur. |
 | `message` | `string` |  | Alanın altındaki cümle. `status` ile birlikte sonucu ve ne yapılacağını söyler. |
-| `status` | `'default' \| 'correct' \| 'not-yet'` |  | Alanın sonucu. Kenar rengiyle birlikte ikon da değişir. |
+| `status` | `'default' \| 'correct' \| 'not-yet'` | `'default'` | Alanın sonucu. Kenar rengiyle birlikte ikon da değişir. |
 | `optional` | `boolean` |  | Boş bırakılabiliyorsa etiketin yanına "optional" yazar. Zorunlu alan yıldızla işaretlenmez. |
 | `disabled` | `boolean` |  | Şu an kullanılamıyor. Yazısı okunur kalır. |
 | `readOnly` | `boolean` |  | Değer okunur ve kopyalanır, değiştirilmez. |
@@ -348,14 +473,14 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | --- | --- | --- |
 | `file-upload.border` | açık `#8066b4`, koyu `#9c86cc` | `border.empty-stamp` |
 | `file-upload.choose-fill` | açık `#e3ddfc`, koyu `#5b4386` | `fill.secondary.default` |
-| `file-upload.choose-height.lg` | 48 px | `size.control.md` |
 | `file-upload.choose-height.md` | 40 px | `size.control.sm` |
-| `file-upload.choose-padding` | 20 px |  |
-| `file-upload.choose-radius.lg` | 16 px | `radius.control.md` |
+| `file-upload.choose-height.lg` | 48 px | `size.control.md` |
+| `file-upload.choose-padding` | 20 px | `inner.xl` |
 | `file-upload.choose-radius.md` | 14 px | `radius.control.sm` |
+| `file-upload.choose-radius.lg` | 16 px | `radius.control.md` |
 | `file-upload.choose-text` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-secondary` |
-| `file-upload.choose-type.lg` | Atkinson Hyperlegible Next 700, 18/1.2 | `type.control.md` |
 | `file-upload.choose-type.md` | Atkinson Hyperlegible Next 700, 16/1.2 | `type.control.sm` |
+| `file-upload.choose-type.lg` | Atkinson Hyperlegible Next 700, 18/1.2 | `type.control.md` |
 | `file-upload.disabled-border` | açık `#d7cbf7`, koyu `#5b4386` | `border.disabled` |
 | `file-upload.disabled-text` | açık `#5f5180`, koyu `#b596e9` | `text.disabled` |
 | `file-upload.drop-fill` | açık `#8350da`, koyu `#b596e9` | `fill.primary.default` |
@@ -365,20 +490,20 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `file-upload.gap` | 16 px | `space.sm` |
 | `file-upload.name` | Atkinson Hyperlegible Next 700, 18/1.3 | `type.label` |
 | `file-upload.not-yet-border` | açık `#765e04`, koyu `#ffd966` | `border.not-yet` |
-| `file-upload.padding.lg` | 32 px | `space.lg` |
 | `file-upload.padding.md` | 24 px | `space.md` |
-| `file-upload.place-fill` | açık `#ffffff`, koyu `#2f1d52` | `surface.default` |
-| `file-upload.place.lg` | 64 px |  |
+| `file-upload.padding.lg` | 32 px | `space.lg` |
 | `file-upload.place.md` | 48 px |  |
-| `file-upload.place-radius.lg` | 24 px |  |
+| `file-upload.place.lg` | 64 px |  |
+| `file-upload.place-fill` | açık `#ffffff`, koyu `#2f1d52` | `surface.default` |
 | `file-upload.place-radius.md` | 16 px |  |
+| `file-upload.place-radius.lg` | 24 px |  |
 | `file-upload.pressed` | açık `#e3ddfc`, koyu `#4a3175` | `fill.primary.subtle` |
 | `file-upload.radius` | 24 px | `radius.card` |
 | `file-upload.row-fill` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
 | `file-upload.row-gap` | 8 px | `space.xs` |
 | `file-upload.row-padding` | 16 px | `space.sm` |
 | `file-upload.row-radius` | 16 px | `radius.inner` |
-| `file-upload.text-gap` | 4 px |  |
+| `file-upload.text-gap` | 4 px | `inner.xs` |
 
 </details>
 

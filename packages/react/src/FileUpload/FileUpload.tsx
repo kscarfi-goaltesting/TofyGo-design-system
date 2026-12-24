@@ -162,8 +162,10 @@ function Row({ file: { name, state, progress, message }, text, disabled, onRetry
           <span className="tg-file-upload__note">{state === 'not-yet' ? (message ?? messages.stopped(name)) : text}</span>
         )}
       </span>
-      {state === 'not-yet' && onRetry && <IconButton icon={RetryIcon} label={messages.retry(name)} size="sm" disabled={disabled} onPress={onRetry} />}
-      {onRemove && <IconButton icon={CloseIcon} label={messages.remove(name)} size="sm" disabled={disabled} onPress={onRemove} />}
+      <span className="tg-file-upload__acts">
+        {state === 'not-yet' && onRetry && <IconButton icon={RetryIcon} label={messages.retry(name)} size="sm" disabled={disabled} onPress={onRetry} />}
+        {onRemove && <IconButton icon={CloseIcon} label={messages.remove(name)} size="sm" disabled={disabled} onPress={onRemove} />}
+      </span>
     </li>
   );
 }

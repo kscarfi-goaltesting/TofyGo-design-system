@@ -29,7 +29,7 @@ export default {
   behavior: [
     { topic: 'Dar kap', text: 'Eylem yazının altına iner ve yazıyla aynı hizada başlar.' },
     { topic: 'Geniş kap', text: 'Kutu 680 px genişlikte durur. Kap 600 px olunca eylem yazının sağına geçer.' },
-    { topic: 'Uzun metin', text: 'Yazı alt satıra iner, kesilmez. İkon hep başlığın ilk satırının yanındadır.' },
+    { topic: 'Uzun metin', text: 'Yazı alt satıra iner, kesilmez. İkon başlığın ilk satırının yanındadır; en uzun kelime sığmazsa üstüne çıkar.' },
     { topic: 'Sonradan gelen bilgi', text: '`live` verilir ve ekran okuyucu bilgiyi hemen söyler. Sayfayla birlikte gelende gerekmez.' },
     { topic: 'Kapatma', text: 'Kapatma butonu yoktur. Durum düzelince uygulama kutuyu kaldırır.' },
     { topic: 'Boş hâl', text: 'Yoktur: söylenecek durum yoksa kutu çizilmez, yeri de ayrılmaz.' },

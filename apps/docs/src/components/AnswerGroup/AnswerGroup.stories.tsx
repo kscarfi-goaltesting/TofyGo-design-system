@@ -37,7 +37,7 @@ export const WithFeedback: Story = {
           <Text size="question">{args.label}</Text>
           <AnswerGroup {...args} flow={flow} />
         </Stack>
-        <FeedbackBar kind={flow.feedback} playKey={flow.attempts} message={flow.feedback === 'hint' ? 'It says “meow”.' : undefined} onAction={flow.proceed} />
+        <FeedbackBar kind={flow.feedback} playKey={flow.attempts} hasAudio={false} message={flow.feedback === 'hint' ? 'It says “meow”.' : undefined} onAction={flow.proceed} />
       </Stack>
     );
   },

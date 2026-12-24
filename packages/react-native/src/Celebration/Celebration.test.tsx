@@ -1,7 +1,10 @@
-import { act, userEvent } from '@testing-library/react-native';
+import { act, fireEvent, userEvent } from '@testing-library/react-native';
+import { AccessibilityInfo } from 'react-native';
 import { render } from '../../test/render.tsx';
 import { Celebration } from './Celebration.tsx';
 
+/** Ekranın bir yerine dokunur: sahne son karesine gider. */
+const skip = (element: Parameters<typeof fireEvent>[0]) => fireEvent(element, 'startShouldSetResponderCapture');
 const wait = (ms: number) => act(async () => new Promise((done) => setTimeout(done, ms)));
 
 describe('Celebration', () => {
@@ -21,6 +24,29 @@ describe('Celebration', () => {
     await wait(1000);
     expect(getByText('Task done!')).toBeVisible();
     expect(getByText('2 more ink drops')).toBeVisible();
+  });
+
+  it('okuyucunun imleci başlığa ancak başlık görününce geçer', async () => {
+    const focus = jest.spyOn(AccessibilityInfo, 'sendAccessibilityEvent').mockImplementation(() => {});
+    const { getByText } = await render(<Celebration kind="task" title="Task done!" stars={3} onAction={() => {}} />);
+    await wait(200);
+    expect(getByText('Task done!')).not.toBeVisible();
+    expect(focus).not.toHaveBeenCalled();
+    await wait(1500);
+    expect(getByText('Task done!')).toBeVisible();
+    await wait(250);
+    expect(focus.mock.calls.map(([, event]) => event)).toEqual(['focus']);
+    focus.mockRestore();
+  });
+
+  it('sonunda Tofy şehrin eşyasıyla durur; eşyası çizilmemiş şehirde sevinen karesiyle', async () => {
+    const { getByLabelText, queryByLabelText, getByText, rerender } = await render(<Celebration kind="city" city="tokyo" title="We were here!" onAction={() => {}} />);
+    expect(queryByLabelText('Tofy holds a wrapped lunch.')).toBeNull();
+    await skip(getByText('We were here!'));
+    expect(getByLabelText('Tofy holds a wrapped lunch.')).toBeOnTheScreen();
+    await rerender(<Celebration kind="city" city="cairo" title="We were here!" onAction={() => {}} />);
+    await skip(getByText('We were here!'));
+    expect(queryByLabelText(/^Tofy holds/)).toBeNull();
   });
 
   it('şehirde damga vardır, yıldız yoktur', async () => {

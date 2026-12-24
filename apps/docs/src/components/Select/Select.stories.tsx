@@ -72,6 +72,7 @@ export const InCard: Story = {
 
 /** Boylar ve durumlar. */
 export const Overview: Story = {
+  parameters: { audit: { ignore: ['word'], why: 'İki kat yazıda il adı alandan uzun: bölünmeden sığmaz.' } },
   render: () => (
     <Stack>
       {controlSizes.filter((size) => size !== 'xs').map((size) => (

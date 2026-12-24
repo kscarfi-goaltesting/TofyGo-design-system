@@ -71,7 +71,7 @@ export const Overview: Story = {
           { city: 'lisbon', stamped: false },
         ]}
       />
-      <PassportPage title="My first trip" size="lg" stamps={stamps.slice(0, 3)} />
+      <PassportPage title="My first trip" size="md" stamps={stamps.slice(0, 3)} />
       <PassportPage title="New passport" stamps={[{ city: 'london', stamped: false }, { city: 'rio', stamped: false }]} />
     </Stack>
   ),

@@ -4,6 +4,7 @@ icon: hand-pointer
 tone: street-light
 keywords:
   - "Link"
+  - "bağlantı"
   - "Eylem"
   - "Çocuk"
   - "Yetişkin"
@@ -60,7 +61,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -186,12 +187,60 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Uygulama içi geçiş** | Web'de `href` ve `onPress` birlikte verilir: sayfa yenilenmez, Ctrl ile basınca yeni sekme açılır. Native'de `onPress` yeter. |
 | **Ziyaret edilmiş** | Web'de bir belgeye giden bağlantı, açıldıktan sonra yardımcı yazının rengini alır. Uygulama içi geçişte renk değişmez. |
 | **İki platformun farkı** | Alt çizginin kalınlığını native'de sistem verir. Orada cümlenin dışındaki bağlantıya hep `standalone` yazılır. |
+| **Dar kap** | Cümleyle birlikte alt satıra iner. `standalone` bağlantı da kabından taşmaz. |
+| **Uzun metin** | İki satıra bölünür, alt çizgi iki satırda da sürer. |
+| **Boş hâl** | Yoktur: bağlantının yazısı gideceği yeri söyler. Yazısız bağlantı olmaz. |
+| **Hata hâli** | Bağlantı hatayı göstermez. Açılmayan sayfanın nedenini gidilen ekran söyler. |
 
 ## Hareket
 
 | Ne zaman | Ne olur | Token'lar |
 | --- | --- | --- |
 | **Tek başına duran bağlantıya basınca** | Yazının arkasında bir ton belirir, bırakınca yavaşça silinir. Yazı yerinden oynamaz. | `motion.press-in` `motion.trace` |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="link.css" %}
+```css
+/* Tek başına duran bağlantıya basınca */
+.link__tone {
+  opacity: 0;
+  transition: opacity var(--tg-motion-trace);
+}
+
+.link:active .link__tone {
+  opacity: 1;
+  transition: opacity var(--tg-motion-press-in);
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { transition, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Tek başına duran bağlantıya basınca
+<Animated.View
+  style={[
+    { opacity: pressed ? 1 : 0 },
+    transition(pressed ? t.motion.pressIn : t.motion.trace, 'opacity'),
+  ]}
+/>
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -353,7 +402,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `link.gap` | 4 px |  |
+| `link.gap` | 4 px | `inner.xs` |
 | `link.height` | 48 px | `size.touch` |
 | `link.icon-drop` | 4 px |  |
 | `link.icon-size` | 20 px |  |

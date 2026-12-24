@@ -125,6 +125,9 @@ export function SizingPage() {
             .map((token) => [<Dotted key="i" id={token.id} />, `${String(token.value)} ve üstü`, token.description ?? ''])}
         />
         <p>Böylece aynı kart, tablette yan yana iki sütunda da telefonda tek sütunda da doğru görünür. Her bileşen sayfasında kabı kenarından tutup daraltabilirsiniz.</p>
+        <p>
+          Ekranın kendi düzenini <code>useAtLeast('md')</code> sorar: gezinme altta mı, yanda mı. Yan çevrilmiş telefon kısadır, onu <code>useAtLeast('sm', 'height')</code> anlatır.
+        </p>
       </Section>
 
       <Section id="katman" title="Üst üste gelen katmanlar" lead="Sıra tokenla verilir. Kimse 9999 yazmaz.">

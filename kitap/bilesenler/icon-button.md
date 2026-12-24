@@ -4,6 +4,7 @@ icon: hand-pointer
 tone: street-light
 keywords:
   - "IconButton"
+  - "ikon butonu ikonlu düğme"
   - "Eylem"
   - "Çocuk"
   - "Yetişkin"
@@ -61,7 +62,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -152,6 +153,16 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
+## Boylar
+
+| Boy | Yükseklik | Köşe | İkon | Varsayılan |
+| --- | --- | --- | --- | --- |
+| **xs** | 32 px | 12 px | 24 px |  |
+| **sm** | 40 px | 14 px | 24 px |  |
+| **md** | 48 px | 16 px | 24 px | Yetişkin |
+| **lg** | 56 px | 20 px | 24 px | Çocuk |
+| **xl** | 64 px | 24 px | 24 px |  |
+
 ## Davranış
 
 | Durum | Ne olur |
@@ -159,7 +170,11 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Dokunma alanı** | Görünen boy 32 px bile olsa dokunma alanı 48 × 48 px’tir. |
 | **İş sürerken** | `loading` ikonun yerine dört parmağı koyar. Buton küçülmez, ikinci dokunuş sayılmaz. |
 | **Kapalıyken** | Klavyeyle gelinir ama basılmaz. Nedeni yakınında yazar. |
-| **Boy** | Verilmezse kitle belirler: çocukta 56 px, yetişkinde 48 px. 32 px yalnızca yetişkin ekranındadır. |
+| **Boy** | Verilmezse kitle belirler: çocukta 56 px, yetişkinde 48 px. `xs` ve `critical` yalnızca yetişkin ekranındadır, çocuk ekranında geliştiriciyi uyarır. |
+| **Dar kap** | Boyu değişmez, dar satırda ezilmez. |
+| **Uzun metin** | Yoktur: adı görünmez, ekran okuyucu söyler. Uzun ad gerekiyorsa yazılı `Button` kullanılır. |
+| **Boş hâl** | Yoktur: ikon ve ad her zaman verilir. |
+| **Hata hâli** | Buton hatayı göstermez, yeniden basılır hâle döner. Nedenini yanındaki yazı ya da `Toast` söyler. |
 
 ## Hareket
 
@@ -168,6 +183,95 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Basınca** | Buton 2 px iner, ikon kendi hareketini bir kez oynar. | `motion.press-in` `motion.icon` |
 | **Bırakınca** | Yerine döner, zemin yavaşça açılır. | `motion.press-out` `motion.trace` |
 | **`playing` sürerken** | İkonun hareketi tekrar eder: ses çalarken dalga. | `motion.icon` |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="icon-button.css" %}
+```css
+/* Basınca */
+.icon-button:active {
+  transform: translateY(var(--tg-offset-press));
+  transition: transform var(--tg-motion-press-in);
+}
+
+.icon-button:active .icon-button__tone {
+  opacity: 1;
+  transition: opacity var(--tg-motion-press-in);
+}
+
+/* Bırakınca */
+.icon-button {
+  transition: transform var(--tg-motion-press-out);
+}
+
+.icon-button__tone {
+  opacity: 0;
+  transition: opacity var(--tg-motion-trace);
+}
+```
+{% endcode %}
+
+{% code title="Bileşenle" %}
+```tsx
+<Icon icon={StarIcon} playKey={count} />
+<Icon icon={StarIcon} playing={playing} />
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { StarIcon } from '@tofygo/icons';
+import { Icon, transition, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Basınca
+<Animated.View
+  style={[
+    { transform: [{ translateY: pressed ? t.offset.press : 0 }] },
+    transition(pressed ? t.motion.pressIn : t.motion.pressOut, 'transform'),
+  ]}
+/>
+
+<Animated.View
+  style={[
+    { opacity: pressed ? 1 : 0 },
+    transition(pressed ? t.motion.pressIn : t.motion.trace, 'opacity'),
+  ]}
+/>
+
+<Icon icon={StarIcon} playKey={count} />
+
+// Bırakınca
+<Animated.View
+  style={[
+    { transform: [{ translateY: pressed ? t.offset.press : 0 }] },
+    transition(pressed ? t.motion.pressIn : t.motion.pressOut, 'transform'),
+  ]}
+/>
+
+<Animated.View
+  style={[
+    { opacity: pressed ? 1 : 0 },
+    transition(pressed ? t.motion.pressIn : t.motion.trace, 'opacity'),
+  ]}
+/>
+
+// playing sürerken
+<Icon icon={StarIcon} playing={playing} />
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -302,21 +406,21 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `button.critical.text` | açık `#ffffff`, koyu `#3a2462` | `text.on-critical` |
 | `button.disabled.fill` | açık `#efe8fb`, koyu `#3a2462` | `fill.disabled` |
 | `button.height.default` | çocuk 56 px, yetişkin 48 px | `button.height.lg` |
-| `button.height.lg` | 56 px | `size.control.lg` |
-| `button.height.md` | 48 px | `size.control.md` |
-| `button.height.sm` | 40 px | `size.control.sm` |
-| `button.height.xl` | 64 px | `size.control.xl` |
 | `button.height.xs` | 32 px | `size.control.xs` |
+| `button.height.sm` | 40 px | `size.control.sm` |
+| `button.height.md` | 48 px | `size.control.md` |
+| `button.height.lg` | 56 px | `size.control.lg` |
+| `button.height.xl` | 64 px | `size.control.xl` |
 | `button.primary.fill` | açık `#8350da`, koyu `#b596e9` | `fill.primary.default` |
 | `button.primary.pressed` | açık `#7345c4`, koyu `#a98ae0` | `fill.primary.pressed` |
 | `button.primary.text` | açık `#ffffff`, koyu `#3a2462` | `text.on-primary` |
 | `button.quiet.pressed` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
 | `button.radius.default` | çocuk 20 px, yetişkin 16 px | `button.radius.lg` |
-| `button.radius.lg` | 20 px | `radius.control.lg` |
-| `button.radius.md` | 16 px | `radius.control.md` |
-| `button.radius.sm` | 14 px | `radius.control.sm` |
-| `button.radius.xl` | 24 px | `radius.control.xl` |
 | `button.radius.xs` | 12 px | `radius.control.xs` |
+| `button.radius.sm` | 14 px | `radius.control.sm` |
+| `button.radius.md` | 16 px | `radius.control.md` |
+| `button.radius.lg` | 20 px | `radius.control.lg` |
+| `button.radius.xl` | 24 px | `radius.control.xl` |
 | `button.secondary.fill` | açık `#e3ddfc`, koyu `#5b4386` | `fill.secondary.default` |
 | `button.secondary.pressed` | açık `#d7cbf7`, koyu `#6b529b` | `fill.secondary.pressed` |
 | `button.secondary.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-secondary` |

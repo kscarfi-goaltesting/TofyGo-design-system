@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { StyleSheet, Text, TextInput, View, type TextInputInstance } from 'react-native';
-import { NumberPadTexts, useControllableState, useMessages, type NumberPadProps as CoreNumberPadProps, type NumberPadSize } from '@tofygo/core';
+import { NumberPadTexts, realLimit, useControllableState, useMessages, type NumberPadProps as CoreNumberPadProps, type NumberPadSize } from '@tofygo/core';
 import { BackspaceIcon, CheckIcon } from '@tofygo/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { useTokens } from '../TofyProvider/context.ts';
@@ -33,7 +33,7 @@ export function NumberPad({ label, value, defaultValue = '', onChange, maxLength
   const [typed, setTyped] = useControllableState({ value, defaultValue, onChange });
   const input = useFieldInput({ ref, disabled });
   const write = (raw: string) => {
-    const next = raw.replace(/\D/g, '').slice(0, maxLength);
+    const next = raw.replace(/\D/g, '').slice(0, realLimit(maxLength));
     if (next !== typed) setTyped(next);
   };
   const announceChange = useAnnounceChange(typed || messages.empty);

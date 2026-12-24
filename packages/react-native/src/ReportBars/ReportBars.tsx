@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { StyleSheet, Text as NativeText, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { formatNumber, reportPrints, ReportBarsTexts, useLocale, useMessages, type ReportBarsProps as CoreReportBarsProps } from '@tofygo/core';
+import { clampNumber, formatNumber, ratioOf, reportPrints, ReportBarsTexts, useLocale, useMessages, type ReportBarsProps as CoreReportBarsProps } from '@tofygo/core';
 import { Skeleton } from '../Skeleton/Skeleton.tsx';
 import { Text } from '../Text/Text.tsx';
 import { useTokens } from '../TofyProvider/context.ts';
@@ -16,9 +16,10 @@ export interface ReportBarsProps extends CoreReportBarsProps, NativeProps {}
 const settle = fromTokens((t) => settleFrom(t.scale.mark));
 const grow: Keyframes = { from: { transform: [{ translateX: '-100%' }] }, to: { transform: [{ translateX: '0%' }] } };
 
-export function ReportBars({ caption, items, max, marks = 'bar', loading, emptyText, size = 'md', testID, style, ref }: ReportBarsProps) {
+export function ReportBars({ caption, items: given, max, marks = 'bar', loading, emptyText, size = 'md', testID, style, ref }: ReportBarsProps) {
   const messages = useMessages(ReportBarsTexts);
   const { locale } = useLocale();
+  const items = given.map((item) => ({ ...item, value: clampNumber(item.value) }));
   const t = useTokens();
   const wide = useAtLeast('sm');
   const rowItem = useRowItem();
@@ -75,7 +76,7 @@ export function ReportBars({ caption, items, max, marks = 'bar', loading, emptyT
                           style={[
                             styles.bar,
                             {
-                              width: `${Math.min(value / scale, 1) * 100}%`,
+                              width: `${ratioOf(value, scale) * 100}%`,
                               minWidth: token.least,
                               borderWidth: t.lineWidth.control,
                               borderRadius: token.barRadius[size],

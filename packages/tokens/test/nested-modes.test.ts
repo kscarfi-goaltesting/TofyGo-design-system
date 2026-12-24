@@ -6,19 +6,21 @@ import { after, before, test } from 'node:test';
 import type { Browser, Page } from 'playwright';
 import type { TokenMeta } from '../build/meta.ts';
 
-const { chromium } = createRequire(new URL('../../../package.json', import.meta.url))('playwright') as typeof import('playwright');
+const engines = createRequire(new URL('../../../package.json', import.meta.url))('playwright') as typeof import('playwright');
+/** Firefox ve Safari'nin motoru GitHub'da denenir: `TOFYGO_BROWSERS=webkit`. */
+const engine = (process.env.TOFYGO_BROWSERS ?? 'chromium') as 'chromium' | 'firefox' | 'webkit';
 const css = readFileSync(new URL('../dist/tokens.css', import.meta.url), 'utf8');
 const meta = JSON.parse(readFileSync(new URL('../dist/meta.json', import.meta.url), 'utf8')) as TokenMeta[];
 let browser: Browser;
 let page: Page;
 before(async () => {
   const ready = '/opt/pw-browsers/chromium';
-  browser = await chromium.launch(existsSync(ready) ? { executablePath: ready, args: ['--no-sandbox'] } : {});
+  browser = await engines[engine].launch(engine === 'chromium' && existsSync(ready) ? { executablePath: ready, args: ['--no-sandbox'] } : {});
   page = await browser.newPage();
 });
 after(() => browser.close());
 
-type Attrs = Partial<Record<'theme' | 'contrast' | 'audience', string>>;
+type Attrs = Partial<Record<'theme' | 'contrast' | 'audience' | 'lit', string>>;
 const open = (a: Attrs) => `<div ${Object.entries(a).map(([k, v]) => `data-${k}="${v}"`).join(' ')}>`;
 const nest = (levels: Attrs[]) => `${levels.map(open).join('')}<i id="x"></i>${'</div>'.repeat(levels.length)}`;
 const colors = meta.filter((t) => t.css && t.type === 'color');
@@ -31,6 +33,7 @@ async function check(levels: Attrs[], root: { dark?: boolean; more?: boolean } =
   let contrast = 'normal';
   for (const l of levels) {
     if (l.theme) theme = l.theme === 'auto' ? (root.dark ? 'dark' : 'light') : l.theme;
+    if (l.lit !== undefined) theme = 'light';
     if (l.contrast) contrast = l.contrast === 'auto' ? (root.more ? 'high' : 'normal') : l.contrast;
   }
   const mode = contrast === 'high' ? `${theme}-high` : theme;
@@ -70,6 +73,33 @@ test('araya giren kontrast ve kitle temayı bozmaz', async () => {
     await check([{ audience: a }, { contrast: c }, { theme: t }]);
     await check([{ theme: t === 'dark' ? 'light' : 'dark', contrast: c }, { audience: a }, { theme: t }]);
   }
+});
+
+test('ışıklı kartın içi her temada açık temanın renklerini taşır', async () => {
+  for (const contrast of contrasts) {
+    await check([{ theme: 'dark', contrast }, { lit: '' }]);
+    await check([{ theme: 'light', contrast }, { lit: '' }]);
+    // Kartın içine konan koyu yüzey yine koyudur, onun içindeki kart yine ışıklıdır.
+    await check([{ theme: 'dark', contrast }, { lit: '' }, { theme: 'dark' }]);
+    await check([{ theme: 'dark', contrast }, { lit: '' }, { theme: 'dark' }, { lit: '' }]);
+  }
+  await check([{ theme: 'auto' }, { lit: '' }], { dark: true });
+});
+
+test('ışıklı kartın kendi odak halkası dışarıda çizilir: rengi çevresinindir', async () => {
+  const ring = meta.find((t) => t.id === 'border.focus')!;
+  await page.emulateMedia({ colorScheme: 'light', contrast: 'no-preference' });
+  await page.setContent(`<!doctype html><style>${css}</style><div data-theme="dark"><i id="card" data-lit><b id="inside"></b></i></div>`);
+  const read = (id: string) =>
+    page.evaluate(([at, name]) => {
+      const el = document.getElementById(at!)!;
+      el.style.color = `var(${name})`;
+      return `#${getComputedStyle(el).color.match(/\d+/g)!.map((v) => Number(v).toString(16).padStart(2, '0')).join('')}`;
+    }, [id, ring.css!]);
+  const of = ring.value as Record<string, string>;
+  assert.equal(await read('card'), hex(of.dark!));
+  assert.equal(await read('inside'), hex(of.light!));
+  assert.notEqual(of.dark, of.light);
 });
 
 test('auto, cihazın ayarına uyar ve açık seçim onu ezer', async () => {

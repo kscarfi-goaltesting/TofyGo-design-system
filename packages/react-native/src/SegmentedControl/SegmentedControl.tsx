@@ -183,8 +183,9 @@ function useShares(options: readonly Option[], size: Size, fullWidth: boolean) {
     style: (option: Option) => {
       if (!known || !fullWidth) return undefined;
       // Sığmayan parça alt satıra iner. Taban 0 kalırsa Yoga satırın taştığını görmez, her satırı bütün oluk kadar uzatır.
-      if (share === undefined) return { flexBasis: need(option) };
-      return need(option) > share ? { flexGrow: 0, flexBasis: need(option) } : { flexBasis: 0 };
+      // Taban `width` ile verilir: telefon ilk düzenden sonra değişen `flexBasis` değerini okumaz, parça ilk ölçüdeki eninde kalır.
+      if (share === undefined) return { width: need(option) };
+      return need(option) > share ? { flexGrow: 0, width: need(option) } : { width: 0 };
     },
   };
 }

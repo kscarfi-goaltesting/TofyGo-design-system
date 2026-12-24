@@ -1,5 +1,6 @@
 import { act, userEvent } from '@testing-library/react-native';
-import type { AudioAdapterEvent, CreateAudio } from '@tofygo/core';
+import type { AudioAdapter, AudioAdapterEvent, CreateAudio } from '@tofygo/core';
+import { getTokens } from '@tofygo/tokens/native';
 import { render } from '../../test/render.tsx';
 import { WordCard } from './WordCard.tsx';
 
@@ -20,6 +21,14 @@ describe('WordCard', () => {
     const { getByLabelText, queryByRole } = await render(<WordCard text="umbrella" word="umbrella" />);
     expect(getByLabelText('umbrella')).toBeTruthy();
     expect(queryByRole('button')).toBeNull();
+  });
+
+  it('renksiz kartta çizim lekenin üstündedir, sonuçlanan kartta leke yoktur', async () => {
+    const { surface } = getTokens();
+    const { toJSON, update } = await render(<WordCard text="key" word="key" />);
+    expect(JSON.stringify(toJSON())).toContain(surface.picture);
+    await update(<WordCard text="key" word="key" status="correct" />);
+    expect(JSON.stringify(toJSON())).not.toContain(surface.picture);
   });
 
   it('kartın tamamına basılır', async () => {
@@ -60,5 +69,31 @@ describe('WordCard', () => {
     expect(getByRole('button', { name: 'key' }).props.accessibilityLanguage).toBe('en');
     await update(<WordCard text="key" word="key" status="correct" onPress={() => {}} />);
     expect(getByRole('button', { name: 'key, Evet' }).props.accessibilityLanguage).toBeUndefined();
+  });
+
+  it('çalıcı bir sınıf örneği olabilir', async () => {
+    const calls: string[] = [];
+    class Player implements AudioAdapter {
+      play() {
+        calls.push('play');
+      }
+      pause() {
+        calls.push('pause');
+      }
+      seek(position: number) {
+        calls.push(`seek ${position}`);
+      }
+      setRate(rate: number) {
+        calls.push(`rate ${rate}`);
+      }
+      dispose() {
+        calls.push('dispose');
+      }
+    }
+    const { getByRole, unmount } = await render(<WordCard text="key" word="key" audio="key.mp3" />, { createAudio: () => new Player() });
+    await user.press(getByRole('button', { name: 'Listen: key' }));
+    expect(calls).toEqual(['rate 1', 'play']);
+    await unmount();
+    expect(calls.at(-1)).toBe('dispose');
   });
 });

@@ -102,6 +102,39 @@ describe('Calendar', () => {
     expect([...container.querySelectorAll('.tg-calendar__name')].slice(0, 3).map((each) => getComputedStyle(each, '::before').content)).toEqual(['"Tue"', '"Wed"', '"Thu"']);
   });
 
+  it.each([360, 280])('iki kat yazıda gün, ay ve başlık adı bölünmez, kutusundan taşmaz (%i px)', async (width) => {
+    await page.viewport(width, 1200);
+    document.documentElement.style.fontSize = '200%';
+    try {
+      const { container, getByRole } = await render(<Calendar label="Report day" defaultValue="2026-09-16" />, adult);
+      const words = () => {
+        const range = document.createRange();
+        const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT);
+        const broken: string[] = [];
+        for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+          for (const { 0: word, index } of node.textContent!.matchAll(/\p{L}+/gu)) {
+            range.setStart(node, index);
+            range.setEnd(node, index + word.length);
+            const lines = new Set([...range.getClientRects()].map((rect) => Math.round(rect.top)));
+            if (lines.size > 1) broken.push(word);
+          }
+        }
+        return broken;
+      };
+      await document.fonts.ready;
+      expect(words()).toEqual([]);
+      if (width === 280) {
+        await userEvent.click(page.elementLocator(getByRole('radio', { name: 'Month' }).element().closest('label')!));
+        await still(container);
+        const wide = [...container.querySelectorAll('.tg-calendar__day .tg-whole')].filter((each) => each.getBoundingClientRect().width > each.closest('button')!.getBoundingClientRect().width);
+        expect(wide.map((each) => each.textContent)).toEqual([]);
+      }
+      expect(document.documentElement.scrollWidth).toBe(width);
+    } finally {
+      document.documentElement.style.fontSize = '';
+    }
+  });
+
   it.each([900, 300])('bugünün kelimesi hücrede değil adındadır, hücrede çerçeve ve nokta kalır (%i px)', async (width) => {
     await page.viewport(width, 900);
     const { container, getByRole } = await render(<Calendar label="Report day" />, adult);

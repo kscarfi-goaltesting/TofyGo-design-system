@@ -2,6 +2,10 @@
 description: "Yeni bir ize yer var. Önce var olana bakın, sonra ekleyin."
 icon: code-branch
 tone: paper
+keywords:
+  - "yeni bileşen"
+  - "commit"
+  - "pull request"
 ---
 
 # Katkı

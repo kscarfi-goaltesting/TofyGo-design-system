@@ -1,10 +1,15 @@
-import { useId, type InputHTMLAttributes, type ReactNode, type Ref } from 'react';
-import type { FieldStatus, SoundName } from '@tofygo/core';
+import { useId, useRef, type InputHTMLAttributes, type ReactNode, type Ref } from 'react';
+import type { CheckboxGroupProps, FieldStatus, SoundName } from '@tofygo/core';
 import { CheckIcon, MinusIcon, type IconData } from '@tofygo/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { useEffects } from '../TofyProvider/context.ts';
 import { cx } from './cx.ts';
+import { useDisabled } from './disabled.ts';
+import { FieldShell, useField } from './field.tsx';
+import { choiceForms, useFit } from './fit.ts';
+import { useFormField } from './form-field.ts';
 import { Mark } from './Mark.tsx';
+import type { WebFieldProps, WebProps } from './web-props.ts';
 
 export type ChoiceSize = 'sm' | 'md' | 'lg';
 
@@ -100,5 +105,66 @@ export function Choice({ type, label, hideLabel, description, icon, size = 'md',
       </span>
       {controlAt === 'end' && side}
     </label>
+  );
+}
+
+export interface ChoiceGroupProps extends Omit<CheckboxGroupProps, 'value' | 'defaultValue' | 'onChange'>, WebProps<HTMLFieldSetElement>, WebFieldProps {
+  type: ChoiceProps['type'];
+  isPicked: (value: string) => boolean;
+  onPick: (value: string) => void;
+  /** Form sıfırlandı. */
+  onReset: () => void;
+  /** Seçeneklerden önce duran görünmeyen girişler. */
+  children?: ReactNode;
+}
+
+/** RadioGroup ve CheckboxGroup'un ortak gövdesi. Klavye, tek Tab durağı ve form değeri tarayıcının kendi girişlerindendir. */
+export function ChoiceGroup({ type, options, isPicked, onPick, onReset, children, orientation = 'vertical', size = 'md', disabled: off, readOnly, name, form, required, testID, className, id, ref, ...field }: ChoiceGroupProps) {
+  const disabled = useDisabled(off);
+  const { ids, aria } = useField({ ...field, id });
+  const row = useRef<HTMLFieldSetElement>(null);
+  useFit(row, choiceForms, orientation === 'horizontal');
+  const radio = type === 'radio';
+  // Radyo grubu sonucu bir kez, grubun kendisiyle söyler. Kutuların grubu bunu taşıyamaz, her kutu kendisi söyler.
+  const invalid = { 'aria-invalid': aria['aria-invalid'] };
+  return (
+    <FieldShell {...field} ids={ids} group className={className}>
+      <fieldset
+        ref={useFormField(onReset, [row, ref])}
+        form={form}
+        id={ids.control}
+        className="tg-choices"
+        aria-labelledby={ids.label}
+        aria-describedby={aria['aria-describedby']}
+        {...(radio && { ...invalid, role: 'radiogroup', 'aria-readonly': readOnly || undefined, 'aria-required': required || undefined })}
+        disabled={disabled}
+        data-orientation={orientation}
+        data-status={field.status}
+        data-testid={testID}
+      >
+        {children}
+        {options.map(({ value, label, description, icon, disabled: closed }) => (
+          <Choice
+            key={value}
+            {...(!radio && invalid)}
+            type={type}
+            label={label}
+            description={description}
+            icon={icon}
+            size={size}
+            status={field.status}
+            checked={isPicked(value)}
+            onChange={() => onPick(value)}
+            control={<ChoiceBox kind={type} checked={isPicked(value)} size={size} />}
+            disabled={closed}
+            readOnly={readOnly}
+            name={name}
+            form={form}
+            required={required}
+            value={value}
+          />
+        ))}
+      </fieldset>
+    </FieldShell>
   );
 }

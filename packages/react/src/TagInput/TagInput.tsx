@@ -6,11 +6,10 @@ import { searchItems, TagInputTexts, useMessages, useTagInput, type TagInputProp
 import { CloseIcon } from '@tofygo/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { useEffects } from '../TofyProvider/context.ts';
-import { useAfterPress } from '../internal/after-press.ts';
 import { useDisabled } from '../internal/disabled.ts';
 import { FieldBox, FieldShell, useField } from '../internal/field.tsx';
+import { useAfterPress, useFormField } from '../internal/form-field.ts';
 import { optionRows } from '../internal/option-list.tsx';
-import { useMergedRef } from '../internal/refs.ts';
 import { OptionLayer, OptionStatus, useFieldBox } from '../internal/typed-options.tsx';
 import type { WebFieldProps, WebProps } from '../internal/web-props.ts';
 
@@ -22,8 +21,8 @@ export function TagInput({ value, defaultValue, onChange, suggestions, max, plac
   const effects = useEffects();
   const [box, attachBox] = useFieldBox();
   const input = useRef<HTMLInputElement>(null);
-  const inputRef = useMergedRef(input, ref, attachBox);
-  const { tags, text, news, isFull, write, add, remove, back } = useTagInput({ tags: value, defaultTags: defaultValue, onChange: (next) => onChange?.([...next]), max });
+  const { tags, text, news, isFull, write, add, remove, back, reset } = useTagInput({ tags: value, defaultTags: defaultValue, onChange: onChange && ((next) => onChange([...next])), max });
+  const inputRef = useFormField(reset, [input, ref, attachBox]);
 
   // Eklenmeyen etiketin nedeni herkese yazar. Eklenen ve silinen zaten görünür, yalnızca okunur.
   // Yeni yazmaya başlayınca kalkar.
@@ -58,23 +57,25 @@ export function TagInput({ value, defaultValue, onChange, suggestions, max, plac
   });
   useEffect(() => happened(), [news]);
 
+  const filled = tags.length > 0;
   const control = {
     ...aria,
     ref: inputRef,
     id: ids.control,
     className: 'tg-field__control',
-    placeholder: tags.length === 0 ? placeholder : undefined,
+    placeholder: filled ? undefined : placeholder,
     autoComplete: 'off',
     autoCapitalize: 'none',
     spellCheck: false,
     enterKeyHint: 'done' as const,
     disabled,
-    required: required && tags.length === 0,
+    form,
+    required: required && !filled,
     'data-testid': testID,
     onKeyDown: (event: KeyboardEvent<HTMLInputElement>) => {
       // Harf birleştiren klavyede (IME) Enter kelimeyi onaylar, etiketi bitirmez.
       if (event.nativeEvent.isComposing) return;
-      if (event.key === 'Backspace' && text === '' && tags.length > 0 && !event.repeat) back();
+      if (event.key === 'Backspace' && text === '' && filled && !event.repeat) back();
       // Öneri işaretliyse Enter onu seçer; yazılanı eklemek React Aria'nın işini ikiye katlar.
       if (event.key === 'Enter' && text.trim() !== '' && !event.currentTarget.getAttribute('aria-activedescendant')) {
         event.preventDefault();
@@ -94,7 +95,6 @@ export function TagInput({ value, defaultValue, onChange, suggestions, max, plac
       afterPress(() => setWriting(document.activeElement === input.current));
     },
   };
-  const filled = tags.length > 0;
   const row = { className: 'tg-tag-input', 'data-size': size, 'data-filled': filled || undefined, 'data-removable': (filled && !disabled && !readOnly) || undefined, 'data-resting': (filled && !writing && text === '') || undefined };
   const values = name && !disabled && tags.map((tag) => <input key={tag} type="hidden" name={name} form={form} value={tag} />);
 
@@ -102,7 +102,7 @@ export function TagInput({ value, defaultValue, onChange, suggestions, max, plac
     return (
       <FieldShell {...shell} ids={ids} group className={className}>
         <FieldBox size={size} status={field.status} disabled={disabled} readOnly multiline>
-          <ul {...row} role="list" aria-labelledby={ids.label} aria-describedby={aria['aria-describedby']}>
+          <ul {...row} ref={inputRef as never} id={ids.control} data-testid={testID} tabIndex={-1} role="list" aria-labelledby={ids.label} aria-describedby={aria['aria-describedby']}>
             {tags.map((tag) => (
               <li key={tag} className="tg-tag-input__tag" data-fixed="">
                 <span className="tg-tag-input__text">{tag}</span>
@@ -117,7 +117,7 @@ export function TagInput({ value, defaultValue, onChange, suggestions, max, plac
   // Uyanlar başta durur, kalanını süzgeç eler: satırlar sonradan gelirse React Aria listeyi ancak bir sonraki harfte açar.
   const free = (suggestions ?? []).filter((tag) => !tags.includes(tag));
   const found = new Set(text.trim() === '' ? [] : searchItems(free, text, (tag) => tag));
-  const rows = [...found, ...free.filter((tag) => !found.has(tag))].map((tag) => ({ value: tag, label: tag }));
+  const rows = [...new Set([...found, ...free])].map((tag) => ({ value: tag, label: tag }));
   return (
     <FieldShell
       {...shell}
@@ -138,7 +138,7 @@ export function TagInput({ value, defaultValue, onChange, suggestions, max, plac
     >
       <FieldBox size={size} status={shell.status} disabled={disabled} multiline>
         <div {...row}>
-          {tags.length > 0 && (
+          {filled && (
             <TagGroup aria-label={field.label} className="tg-tag-input__tags" onRemove={(keys) => [...keys].forEach((key) => !disabled && drop(String(key)))}>
               <TagList className="tg-tag-input__tags">
                 {tags.map((tag) => (

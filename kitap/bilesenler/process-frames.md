@@ -4,6 +4,7 @@ icon: circle-question
 tone: passport
 keywords:
   - "ProcessFrames"
+  - "sıralı kareler resimli adımlar"
   - "Soru"
   - "Çocuk"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -58,7 +59,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -150,16 +151,27 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
+## Boylar
+
+| Boy | Genişlik | Köşe | İç boşluk | Çizim | Varsayılan |
+| --- | --- | --- | --- | --- | --- |
+| **md** | 680 px | 24 px | 8 px | 96 px | Çocuk |
+| **lg** | 960 px | 24 px | 8 px | 120 px |  |
+
 ## Davranış
 
 | Durum | Ne olur |
 | --- | --- |
 | **İki kullanım** | `answer` verilmezse süreç okunur ve numaralar görünür. Verilirse kareler taşınır, numara görünmez. |
 | **Denetleme** | `checked` her `true` olduğunda sıra bir kez denetlenir. Kare taşınınca uygulama onu `false` yapar. |
-| **Yerini bulan kare** | Yeşil olur ve kilitlenir. Öbür kareler onun üstünden atlayarak yer değiştirir. |
+| **Yerini bulan kare** | Yeşil olur, sağ üst köşesine işaret basılır ve kilitlenir. Öbür kareler onun üstünden atlayarak yer değiştirir. |
 | **Dar kap** | Okunan süreç ikişer durur, `lg` boyda alt alta iner. Sıralama hep alt altadır, butonlar yukarı ve aşağı bakar. |
+| **Büyük yazı** | Sütunlar yazıyla birlikte genişler, kareler alt alta iner. Kelime bölünmez. |
 | **Geniş kap** | 600 px üstünde kareler soldan sağa dizilir. Dörtten çok kare iki sıraya bölünür. |
 | **Sürükleme** | Web'de görselden tutulur. Native'de kart kısa bir an basılı tutulunca kalkar, ekran kaydırması bozulmaz. |
+| **Uzun metin** | Karenin altındaki yazı alt satıra iner. Aynı sıradaki kareler birlikte uzar. |
+| **Boş hâl** | Yoktur: en az iki kare verilir. Çizimi olmayan karede yalnızca yazı durur. |
+| **Hata hâli** | Yanlış sıra kırmızı olmaz. Yerini bulan kareler kalır, öbürleri yeniden taşınır. |
 
 ## Hareket
 
@@ -168,6 +180,124 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Kare yer değiştirince** | İki kare birbirinin yerine kayar ve oturur. | `motion.place` |
 | **Kare tutulunca** | Kart hafifçe büyür. Boşalan yer kesik çizgiyle bekler. | `motion.lift` |
 | **Sıra tamamlanınca** | Kareler soldan sağa birer kez basar, süreç oynamış gibi olur. | `motion.place` `delay.toe` |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="process-frames.css" %}
+```css
+/* Kare yer değiştirince */
+.process-frames__item {
+  transform: translateX(var(--x));
+  transition: transform var(--tg-motion-place);
+}
+
+/* Kare tutulunca */
+.process-frames__picture {
+  transition: transform var(--tg-motion-press-in);
+}
+
+.process-frames[data-lifted] .process-frames__picture {
+  transform: scale(var(--tg-scale-lifted));
+  transition: transform var(--tg-motion-lift);
+}
+```
+{% endcode %}
+
+{% code title="Sırayla gelme" %}
+```css
+.toes {
+  display: flex;
+  gap: var(--tg-space-xs);
+}
+
+.toe {
+  inline-size: var(--tg-size-icon-md);
+  aspect-ratio: 3 / 4;
+  border-radius: 50%;
+  background-color: var(--tg-fill-progress-full);
+  animation: toe-land var(--tg-motion-place) both;
+
+  /* Her parmak bir öncekinden biraz sonra basar. */
+  animation-delay: calc(var(--toe) * var(--tg-delay-toe));
+}
+
+@keyframes toe-land {
+  from {
+    opacity: 0;
+    transform: translateY(calc(var(--tg-offset-enter) * -1)) scale(var(--tg-scale-lifted));
+  }
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { transition, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Kare yer değiştirince
+<Animated.View
+  style={[
+    { transform: [{ translateX: x }] },
+    transition(t.motion.place, 'transform'),
+  ]}
+/>
+
+// Kare tutulunca
+<Animated.View
+  style={[
+    { transform: [{ scale: lifted ? t.scale.lifted : 1 }] },
+    transition(lifted ? t.motion.lift : t.motion.pressIn, 'transform'),
+  ]}
+/>
+```
+{% endcode %}
+
+{% code title="Sırayla gelme" %}
+```tsx
+import { View } from 'react-native';
+import Animated from 'react-native-reanimated';
+import { animate, fade, useTokens, type Keyframes } from '@tofygo/react-native';
+
+export default function Toes() {
+  const t = useTokens();
+  const land: Keyframes = {
+    from: { transform: [{ translateY: -t.offset.enter }, { scale: t.scale.lifted }] },
+    to: { transform: [{ translateY: 0 }, { scale: 1 }] },
+  };
+
+  return (
+    <View style={{ flexDirection: 'row', gap: t.space.xs }}>
+      {[0, 1, 2, 3].map((toe) => {
+        // Her parmak bir öncekinden biraz sonra basar.
+        const delay = toe * t.delay.toe;
+        return (
+          <Animated.View
+            key={toe}
+            style={[
+              { width: t.size.icon.md, aspectRatio: 3 / 4, borderRadius: t.radius.full, backgroundColor: t.fill.progress.full },
+              animate([land, t.motion.place, { delay }], [fade, t.motion.fade, { delay }]),
+            ]}
+          />
+        );
+      })}
+    </View>
+  );
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -188,6 +318,10 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 > Move earlier: The rock stopped the water, button
 >
 > Place 2 of 4: The rock stopped the water.
+>
+> 2 of 4 in place. Not yet.
+>
+> Yes! All in place.
 
 | Tuş | Ne yapar |
 | --- | --- |
@@ -197,6 +331,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 - Karenin yeri ekranda yazmaz, yalnızca okuyucuya söylenir.
 - Taşınan karenin yeni yeri duyurulur.
+- Denetimin sonucu tek cümleyle duyurulur: kaç kare yerinde, sıra tamam mı.
 
 ## Kod
 
@@ -306,23 +441,25 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>ProcessFrames okur: 19 bileşen token'ı</summary>
+<summary>ProcessFrames okur: 21 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
+| `process-frames.badge-room` | 16 px |  |
 | `process-frames.caption` | Atkinson Hyperlegible Next 400, 18/1.5 | `type.body` |
 | `process-frames.fill` | açık `#ffffff`, koyu `#2f1d52` | `surface.default` |
 | `process-frames.gap` | 16 px | `space.sm` |
-| `process-frames.inner-gap` | 12 px |  |
+| `process-frames.inner-gap` | 12 px | `inner.md` |
+| `process-frames.least` | 128 px |  |
 | `process-frames.number` | Atkinson Hyperlegible Next 700, 28/1.2 | `type.number` |
 | `process-frames.number-color` | açık `#8350da`, koyu `#b596e9` | `icon.primary` |
-| `process-frames.padding` | 8 px |  |
-| `process-frames.picture.lg` | 120 px |  |
+| `process-frames.padding` | 8 px | `inner.sm` |
 | `process-frames.picture.md` | 96 px |  |
+| `process-frames.picture.lg` | 120 px |  |
 | `process-frames.radius` | 24 px | `radius.card` |
 | `process-frames.slot` | açık `#8066b4`, koyu `#9c86cc` | `border.empty-stamp` |
-| `process-frames.width.lg` | 960 px |  |
 | `process-frames.width.md` | 680 px | `size.content.default` |
+| `process-frames.width.lg` | 960 px |  |
 | `word-face.border.correct` | açık `#2f6b3b`, koyu `#57b269` | `border.correct` |
 | `word-face.border.not-yet` | açık `#765e04`, koyu `#ffd966` | `border.not-yet` |
 | `word-face.border.selected` | açık `#8350da`, koyu `#b596e9` | `border.selected` |

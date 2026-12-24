@@ -79,7 +79,7 @@ export function MessagesProvider({ messages, children }: Pick<LocaleProviderProp
   return <LocaleProvider messages={messages}>{children}</LocaleProvider>;
 }
 
-/** Bileşenin göstereceği hazır metinler: `useMessages(TooltipTexts).label`. */
+/** Hazır metinler, sağlayıcının dilinde: `useMessages(commonTexts).close`. */
 export function useMessages<Group extends keyof Messages>(texts: Texts<Group>): Messages[Group] {
   return textsFor(texts, useContext(LocaleContext));
 }

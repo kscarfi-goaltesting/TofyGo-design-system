@@ -1,9 +1,10 @@
-import { useState, type ReactNode, type Ref } from 'react';
-import { Platform, Pressable, StyleSheet, type AccessibilityProps, type GestureResponderEvent, type Role, type HostInstance, type StyleProp, type ViewStyle } from 'react-native';
+import { use, useRef, useState, type ReactNode, type Ref } from 'react';
+import { Platform, Pressable, StyleSheet, type AccessibilityProps, type Role, type HostInstance, type StyleProp, type ViewStyle } from 'react-native';
 import Animated from 'react-native-reanimated';
 import type { HapticName, SoundName } from '@tofygo/core';
 import { useEffects, useTokens } from '../TofyProvider/context.ts';
 import { transition } from './motion.ts';
+import { OpenerContext, rememberPress } from './opener.ts';
 import { useMergedRef } from './refs.ts';
 import { useTrigger } from './trigger.tsx';
 
@@ -54,6 +55,7 @@ export function PressBox({ children, onPress, onLongPress, inactive = false, sou
   const t = useTokens();
   const effects = useEffects();
   const trigger = useTrigger();
+  const around = use(OpenerContext);
   const [pressed, setPressed] = useState(false);
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
@@ -61,8 +63,10 @@ export function PressBox({ children, onPress, onLongPress, inactive = false, sou
   const down = pressed && !inactive;
   const vertical = touchSlop(t.size.touch, touch?.height);
   const horizontal = touchSlop(t.size.touch, touch?.width);
-  const press = (_event: GestureResponderEvent) => {
+  const box = useRef<HostInstance>(null);
+  const press = () => {
     if (inactive) return;
+    if (box.current) rememberPress(box.current, around.current);
     setPresses((count) => count + 1);
     if (sound) effects.sound(sound);
     if (haptic) effects.haptic(haptic);
@@ -72,9 +76,11 @@ export function PressBox({ children, onPress, onLongPress, inactive = false, sou
   const hold = onLongPress ?? trigger?.onLongPress;
   return (
     <AnimatedPressable
+      // Android’in kendi dokunma sesi: sesi yalnızca uygulama açar, İngilizce kelime çalarken tık duyulmaz.
+      android_disableSound
       {...trigger?.props}
       {...rest}
-      ref={useMergedRef<HostInstance>(ref, trigger?.ref) as Ref<never>}
+      ref={useMergedRef<HostInstance>(box, ref, trigger?.ref) as Ref<never>}
       role={role}
       aria-disabled={inactive || undefined}
       // react-native-web `aria-disabled` değerini ezer ve yalnızca `disabled`a bakar.

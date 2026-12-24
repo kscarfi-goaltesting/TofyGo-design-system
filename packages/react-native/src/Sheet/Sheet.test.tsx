@@ -2,6 +2,7 @@ import { act, fireEvent, userEvent, waitFor } from '@testing-library/react-nativ
 import { State } from 'react-native-gesture-handler';
 import { fireGestureHandler, getByGestureTestId } from 'react-native-gesture-handler/jest-utils';
 import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
+import { pulledBy } from '../../test/pulled-by.ts';
 import { render } from '../../test/render.tsx';
 import { Button } from '../Button/Button.tsx';
 import { SafeAreaScreen } from '../SafeAreaScreen/SafeAreaScreen.tsx';
@@ -10,11 +11,14 @@ import { Sheet } from './Sheet.tsx';
 
 const user = userEvent.setup();
 const hidden = { includeHiddenElements: true };
-const words = (onOpenChange: (open: boolean) => void) => (
-  <Sheet open onOpenChange={onOpenChange} title="New words" size="md" testID="words" actions={<Button>Start</Button>}>
+const pull = (translationY: number, velocityY: number) => act(async () => fireGestureHandler(getByGestureTestId('overlay-drag'), [{ state: State.BEGAN }, { state: State.ACTIVE, translationY: 0 }, { translationY, velocityY }, { state: State.END, translationY, velocityY }]));
+const words = (onOpenChange: (open: boolean) => void, open = true) => (
+  <Sheet open={open} onOpenChange={onOpenChange} title="New words" size="md" testID="words" actions={<Button>Start</Button>}>
     <Text>suitcase, ticket, map</Text>
   </Sheet>
 );
+
+const wait = (ms: number) => act(async () => new Promise((done) => setTimeout(done, ms)));
 
 describe('Sheet', () => {
   it('başlığını, içeriğini ve butonunu gösterir; en çok ekranın yarısıdır', async () => {
@@ -32,11 +36,29 @@ describe('Sheet', () => {
     const { getByTestId } = await render(words(onOpenChange));
     await waitFor(() => expect(getByTestId('words', hidden)).toBeTruthy());
     await fireEvent(getByTestId('words', hidden), 'layout', { nativeEvent: { layout: { width: 390, height: 300 } } });
-    const pull = (translationY: number, velocityY: number) => act(async () => fireGestureHandler(getByGestureTestId('overlay-drag'), [{ state: State.BEGAN }, { state: State.ACTIVE, translationY: 0 }, { translationY, velocityY }, { state: State.END, translationY, velocityY }]));
     await pull(10, 40);
     expect(onOpenChange).not.toHaveBeenCalled();
     await pull(60, 900);
     await waitFor(() => expect(onOpenChange).toHaveBeenCalledWith(false));
+  });
+
+  it('uygulama kapatmazsa çekilen panel yerine döner', async () => {
+    const onOpenChange = jest.fn();
+    const { getByTestId } = await render(words(onOpenChange));
+    await waitFor(() => expect(getByTestId('words', hidden)).toBeTruthy());
+    await pull(300, 40);
+    expect(onOpenChange).toHaveBeenCalledWith(false);
+    await wait(600);
+    expect(pulledBy(getByTestId('words', hidden).parent!)).toBe(0);
+  });
+
+  it('kapanırken yeniden açılan panel de yerine döner', async () => {
+    const { getByTestId, update } = await render(words(() => {}));
+    await waitFor(() => expect(getByTestId('words', hidden)).toBeTruthy());
+    await update(words(() => {}, false));
+    await update(words(() => {}));
+    await wait(600);
+    expect(pulledBy(getByTestId('words', hidden).parent!)).toBe(0);
   });
 
   it('ekranın içinden açılınca da alttaki güvenli payı bırakır', async () => {

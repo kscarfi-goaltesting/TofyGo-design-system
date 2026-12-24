@@ -234,9 +234,9 @@ const bars = (items: readonly { name: string; value: number; label: string; fill
 export const weights = JSON.parse(readFileSync(`${root}docs/boyutlar.json`, 'utf8')) as { totals: Record<string, { kb: number; limit: number }>; components: Record<string, number> };
 export const kb = (value: number) => `${value.toLocaleString('tr', { maximumFractionDigits: 1 })} KB`;
 export const weightNames = [
-  ['icon', 'Tek ikon', 'Yalnızca kullandığınız ikon gelir.'],
-  ['button', 'Yalnızca Button', 'Basış, ses ve titreşim dahil.'],
   ['question', 'Soru ekranının tamamı', 'Çocuğun en çok gördüğü ekran.'],
+  ['button', 'Yalnızca Button', 'Basış, ses ve titreşim dahil.'],
+  ['icon', 'Tek ikon', 'Yalnızca kullandığınız ikon gelir.'],
   ['fonts', 'Fontlar', 'İngilizce ve Türkçe için üç dosya.'],
   ['styles', 'Bütün stiller', 'Token’lar içinde. Bir kez iner, önbellekte kalır.'],
   ['player', 'Tofy’nin oynatıcısı', 'Yalnızca Tofy ekrana gelince iner.'],

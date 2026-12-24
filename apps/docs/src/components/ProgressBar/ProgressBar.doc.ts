@@ -27,8 +27,8 @@ export default {
     { topic: 'Süresi bilinmeyen', text: 'Sayı yerine "In progress" yazar, parça gidip gelir.' },
     { topic: 'Uzun ad', text: 'Alt satıra iner, sayı sağ altta kalır.' },
     { topic: 'Gizli ad', text: '`hideLabel` ile sayı çubuğun yanına geçer. Ekran okuyucu adı yine söyler.' },
-    { topic: 'Dar kap', text: 'Çubuk kapla kısalır, sayı bölünmez. Adın yanında yer yoksa sayı sağ altta kalır.' },
-    { topic: 'Boş hâl', text: 'Sıfırda çubuk boş görünür ve sayı yazar. Süresi bilinmeyen işte `value={null}` verilir.' },
+    { topic: 'Dar kap', text: 'Çubuk kapla kısalır, sayı bölünmez. Adın ya da çubuğun yanında yer yoksa sayı alta iner.' },
+    { topic: 'Boş hâl', text: 'Sıfırda çubuk boş görünür ve sayı yazar. Süresi bilinmeyen işte `value={null}` verilir. `max` henüz gelmediyse çubuk boş durur.' },
     { topic: 'Hata hâli', text: 'Çubuk hatayı göstermez, geldiği yerde durur. Nedenini yanındaki `Alert` söyler.' },
   ],
   motion: {

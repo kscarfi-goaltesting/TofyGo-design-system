@@ -1,4 +1,4 @@
-import { StyleSheet } from 'react-native';
+import { AccessibilityInfo, StyleSheet } from 'react-native';
 import { fireEvent, userEvent } from '@testing-library/react-native';
 import { render } from '../../test/render.tsx';
 import { TextField } from './TextField.tsx';
@@ -6,6 +6,15 @@ import { TextField } from './TextField.tsx';
 const user = userEvent.setup();
 
 describe('TextField', () => {
+  it('alan dolunca neden yazılmadığını bir kez söyler', async () => {
+    const say = jest.spyOn(AccessibilityInfo, 'announceForAccessibilityWithOptions').mockClear();
+    const { getByLabelText } = await render(<TextField label="Class" maxLength={4} defaultValue="To" />);
+    await user.type(getByLabelText('Class'), 'f');
+    expect(say).not.toHaveBeenCalled();
+    await user.type(getByLabelText('Class'), 'y');
+    expect(say.mock.calls.map(([text]) => text)).toEqual(['The field is full.']);
+  });
+
   it('adı, açıklaması ve sonucu ekran okuyucuya bağlıdır', async () => {
     const { getByLabelText } = await render(<TextField label="Email" description="One report a week." status="not-yet" message="Add the part after the @ sign." />, { audience: 'adult' });
     expect(getByLabelText('Email').props.accessibilityHint).toBe('One report a week. Add the part after the @ sign.');
@@ -46,5 +55,10 @@ describe('TextField', () => {
     expect(onBlur).not.toHaveBeenCalled();
     await fireEvent(getByLabelText('Email'), 'blur');
     expect(onBlur.mock.calls).toEqual([['name']]);
+  });
+
+  it('sınırı aşan ilk değerde kalan harf eksiye düşmez', async () => {
+    const { getByText } = await render(<TextField label="Class" defaultValue="Blue Class" maxLength={4} />);
+    expect(getByText('The field is full.', { includeHiddenElements: true })).toBeOnTheScreen();
   });
 });

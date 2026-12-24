@@ -1900,6 +1900,174 @@
       "work": "drawn at 849 × 1200, 256 colours, lossless WebP"
     },
     {
+      "file": "assets/pose/reading.svg",
+      "source": "site/kit/tofy/svg/TofyGo-R4B-okuma.svg",
+      "sourceSha256": "3e78d1be8c99ee7c353a018794bf43730221bd88d3e7b79a3eb238190b8b3fc6",
+      "sha256": "5d44db73f868b7ab11e1913145af4b6bb1e0aafafad01e84a21123aa781efa62",
+      "bytes": 15128,
+      "gzip": 4128,
+      "work": "simplified: 3987 → 789 segments",
+      "difference": {
+        "width": 877,
+        "height": 1200,
+        "changed": 0.003162,
+        "lost": 0.000006,
+        "mean": 0.277
+      }
+    },
+    {
+      "file": "assets/native/pose/reading.webp",
+      "source": "site/kit/tofy/svg/TofyGo-R4B-okuma.svg",
+      "sourceSha256": "3e78d1be8c99ee7c353a018794bf43730221bd88d3e7b79a3eb238190b8b3fc6",
+      "sha256": "68bd51a353fa30760bb9ba512ea02bdfefa02c192c1afa1e97a44ac29b7a6c31",
+      "bytes": 45292,
+      "work": "drawn at 876 × 1197, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/pose/writing.svg",
+      "source": "site/kit/tofy/svg/TofyGo-R4B-yazma.svg",
+      "sourceSha256": "a19581ad4f2a99f85611361b802cdceb2b8277428cb400da368fd165eb086dac",
+      "sha256": "5846c4a7f652cd000adab7a74c6a6eef2e6b36e79b0cf9ee789faa3deef45734",
+      "bytes": 15785,
+      "gzip": 4294,
+      "work": "simplified: 3901 → 823 segments",
+      "difference": {
+        "width": 817,
+        "height": 1200,
+        "changed": 0.002953,
+        "lost": 0.000001,
+        "mean": 0.274
+      }
+    },
+    {
+      "file": "assets/native/pose/writing.webp",
+      "source": "site/kit/tofy/svg/TofyGo-R4B-yazma.svg",
+      "sourceSha256": "a19581ad4f2a99f85611361b802cdceb2b8277428cb400da368fd165eb086dac",
+      "sha256": "d8ed0cb000a5fdcf92c0acea552933d39f9b805ef90eaf7c1d728792df57d68f",
+      "bytes": 42706,
+      "work": "drawn at 816 × 1197, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/pose/sign.svg",
+      "source": "site/kit/tofy/svg/TofyGo-R4C-bos-levha.svg",
+      "sourceSha256": "5700ee98c0de1c9167408a0667cc9b6222db74787af81c9df18eb7b0ca01fadf",
+      "sha256": "c87e1a2c22b82fe84b3545a5d7e65558fc67935595c38b7bee8f4f2816a010ed",
+      "bytes": 12144,
+      "gzip": 3489,
+      "work": "simplified: 3035 → 646 segments",
+      "difference": {
+        "width": 780,
+        "height": 1200,
+        "changed": 0.002122,
+        "lost": 0.000002,
+        "mean": 0.211
+      }
+    },
+    {
+      "file": "assets/native/pose/sign.webp",
+      "source": "site/kit/tofy/svg/TofyGo-R4C-bos-levha.svg",
+      "sourceSha256": "5700ee98c0de1c9167408a0667cc9b6222db74787af81c9df18eb7b0ca01fadf",
+      "sha256": "380d9e29ba1eb8abc3d5790faa3ea4bdbc5ff20368d0cd32818a6d4ccc1294fa",
+      "bytes": 34868,
+      "work": "drawn at 780 × 1200, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/pose/istanbul.svg",
+      "source": "site/kit/tofy/svg/TofyGo-R5-istanbul.svg",
+      "sourceSha256": "b061235bb16c0c15c6c271b837dc6766836e2d2922e6dbdde0221a2294abd144",
+      "sha256": "3557923c563ac772ccf94a4a9ff3c5f072f40947efc7f267a4d01d5a8ae76177",
+      "bytes": 21348,
+      "gzip": 5591,
+      "work": "simplified: 4251 → 1138 segments",
+      "difference": {
+        "width": 1000,
+        "height": 1200,
+        "changed": 0.001602,
+        "lost": 0.000002,
+        "mean": 0.182
+      }
+    },
+    {
+      "file": "assets/native/pose/istanbul.webp",
+      "source": "site/kit/tofy/svg/TofyGo-R5-istanbul.svg",
+      "sourceSha256": "b061235bb16c0c15c6c271b837dc6766836e2d2922e6dbdde0221a2294abd144",
+      "sha256": "d861ffae39d14cf9e6a73e88762ad1efb5c0f52b8b3fbbe148ea4d4d18d727f5",
+      "bytes": 43776,
+      "work": "drawn at 999 × 1200, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/pose/london.svg",
+      "source": "site/kit/tofy/svg/TofyGo-R5-londra.svg",
+      "sourceSha256": "5dd7ca65d9fe5781ef0c6f24fc6d3eee0b61801526e2e64785423fb63cafef1f",
+      "sha256": "54413159049ac344dc4b86bf90dcbe30a6c0ed74d585c0d9d7f8c44592fd5185",
+      "bytes": 14322,
+      "gzip": 3926,
+      "work": "simplified: 3344 → 759 segments",
+      "difference": {
+        "width": 812,
+        "height": 1200,
+        "changed": 0.002149,
+        "lost": 0,
+        "mean": 0.215
+      }
+    },
+    {
+      "file": "assets/native/pose/london.webp",
+      "source": "site/kit/tofy/svg/TofyGo-R5-londra.svg",
+      "sourceSha256": "5dd7ca65d9fe5781ef0c6f24fc6d3eee0b61801526e2e64785423fb63cafef1f",
+      "sha256": "e6db58172aa585040bbf7a977ac8d66b32fca0c9d89bc0e006a63b3c04c5df8e",
+      "bytes": 39772,
+      "work": "drawn at 813 × 1200, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/pose/new-york.svg",
+      "source": "site/kit/tofy/svg/TofyGo-R5-new-york.svg",
+      "sourceSha256": "809b6363378e70f33cce1a6ac866fb400609ddb1bd5ab57063f4e2b5f5eaeed4",
+      "sha256": "330cd00e6db2fa8f915fe5ab622efd57cda88322672097ee92dee537b34b5927",
+      "bytes": 16745,
+      "gzip": 4490,
+      "work": "simplified: 3894 → 911 segments",
+      "difference": {
+        "width": 822,
+        "height": 1200,
+        "changed": 0.001938,
+        "lost": 0.000003,
+        "mean": 0.216
+      }
+    },
+    {
+      "file": "assets/native/pose/new-york.webp",
+      "source": "site/kit/tofy/svg/TofyGo-R5-new-york.svg",
+      "sourceSha256": "809b6363378e70f33cce1a6ac866fb400609ddb1bd5ab57063f4e2b5f5eaeed4",
+      "sha256": "350124074cd10c7d78df6a2b01f7a8f09ab483b8a865a3434e6617ced2d0c258",
+      "bytes": 39658,
+      "work": "drawn at 822 × 1200, 256 colours, lossless WebP"
+    },
+    {
+      "file": "assets/pose/tokyo.svg",
+      "source": "site/kit/tofy/svg/TofyGo-R5-tokyo.svg",
+      "sourceSha256": "75af30f8863cd15bba3430de7fd7253f88a307bc417145d52e0ccee5d9f6822e",
+      "sha256": "1c5325370bc4292254958c1234c0636ad03122027fc174ad59412ec209982acd",
+      "bytes": 16556,
+      "gzip": 4273,
+      "work": "simplified: 3685 → 872 segments",
+      "difference": {
+        "width": 690,
+        "height": 1200,
+        "changed": 0.00178,
+        "lost": 0.000041,
+        "mean": 0.228
+      }
+    },
+    {
+      "file": "assets/native/pose/tokyo.webp",
+      "source": "site/kit/tofy/svg/TofyGo-R5-tokyo.svg",
+      "sourceSha256": "75af30f8863cd15bba3430de7fd7253f88a307bc417145d52e0ccee5d9f6822e",
+      "sha256": "fefc7e8ab7e00efc506b86b4fd094bf0f3a703f6c0f4695570f5e2f99e722868",
+      "bytes": 38594,
+      "work": "drawn at 690 × 1200, 256 colours, lossless WebP"
+    },
+    {
       "file": "assets/pattern/day.svg",
       "source": "site/kit/iz/TofyGo-desen-gunduz.svg",
       "sourceSha256": "51901ca86ae09895fae739610cfd2931e6bff3110e55a660bfc819a099f7e6fb",

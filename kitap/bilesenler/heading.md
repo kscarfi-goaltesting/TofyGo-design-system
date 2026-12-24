@@ -4,6 +4,7 @@ icon: align-left
 tone: paper
 keywords:
   - "Heading"
+  - "başlık manşet"
   - "Yazı ve düzen"
   - "Çocuk"
   - "Yetişkin"
@@ -61,7 +62,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -151,6 +152,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
+## Boylar
+
+| Boy | Dar kapta | Geniş kapta | Varsayılan |
+| --- | --- | --- | --- |
+| **display** | 36 px kalın Baloo | 64 px kalın Baloo, yetişkinde 36 px kalın Baloo |  |
+| **title** | 28 px kalın Baloo | 44 px kalın Baloo, yetişkinde 28 px kalın Baloo |  |
+| **card** | 22 px kalın Baloo | 28 px kalın Baloo, yetişkinde 22 px kalın Baloo |  |
+
 ## Davranış
 
 | Durum | Ne olur |
@@ -158,6 +167,8 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Boy** | Verilmezse düzeyden gelir: 1 `display`, 2 `title`, 3 ve sonrası `card`. |
 | **Dar kap** | Yazı kabının genişliğine göre iki basamaktan birini alır. Ekrana değil, içinde durduğu yere bakar. |
 | **Uzun ad** | Satırlar dengeli bölünür, son satırda tek kelime kalmaz. En çok iki satır, 60 karakter hedeflenir. |
+| **Boş hâl** | Yoktur: adı olmayan bölüme başlık konmaz. |
+| **Hata hâli** | Yoktur: başlık sonuç söylemez. Sonucu `Alert` ya da alanın kendi cümlesi söyler. |
 
 ## Hareket
 

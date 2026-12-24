@@ -5,7 +5,7 @@ export type ComboboxSize = (typeof comboboxSizes)[number];
 
 /** Uzun listede yazarak seçim. "istanbul" ve "İstanbul" aynı sonucu bulur. @adult */
 export interface ComboboxProps extends FieldProps {
-  /** Seçenekler. `value` değişmez kimliktir, `label` ekranda görünür. */
+  /** Seçenekler. `value` değişmez kimliktir, `label` ekranda görünür. İlk yüz eşleşme çizilir, gerisi yazınca bulunur. */
   options: readonly ChoiceOption[];
   /** Seçili seçeneğin değeri. Seçim yoksa `null`. */
   value?: string | null | undefined;

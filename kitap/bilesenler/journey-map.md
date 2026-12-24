@@ -4,6 +4,7 @@ icon: passport
 tone: night
 keywords:
   - "JourneyMap"
+  - "yolculuk haritası"
   - "Yolculuk"
   - "Çocuk"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -58,7 +59,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -155,11 +156,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 | Durum | Ne olur |
 | --- | --- |
-| **Telefon** | Yol aşağı iner, duraklar bir sola bir sağa dizilir. |
-| **Geniş kap** | 600 px ve üstünde yol sağa gider. Sığmazsa yana kayar ve bulunulan şehir ortada başlar. |
-| **Eski şehre dönüş** | `reached` verilirse sonraki şehirler gezilmiş kalır. Tofy damganın yanında durur. |
+| **Dar kap** | Dar kapta yol aşağı iner, duraklar bir sola bir sağa dizilir. |
+| **Geniş kap** | 600 px ve üstünde yol sıra sıra kıvrılır. Bir sırada en çok dört şehir durur, sıra bitince yol geri döner. Yana kaymaz. |
+| **Büyük yazı** | Harita adlarla birlikte uzar, son ad kesilmez. Uzun kelime bölünmez, sığana kadar küçülür. Yazı iki katıysa sıralı biçim 1200 px ister. |
+| **Uzun yol** | Harita aşağı uzar. Ekran açılınca bulunulan şehre siz kaydırırsınız. |
+| **Eski şehre dönüş** | `reached` verilirse sonraki şehirler gezilmiş kalır. Tofy damganın yanında, yolun açıklığında durur. |
 | **Dokunma** | `onPressStop` verilirse gezilen ve bulunulan şehir buton olur. İleridekiler olmaz. |
-| **Çizimi olmayan şehir** | `city` verilmezse durak düz bir damga yeri olarak görünür. |
+| **Boş hâl** | `city` verilmeyen durak düz bir damga yeri olarak görünür. Yol en az bir durak ister. |
+| **Hata hâli** | Yoktur: yarım kalan görev çocuğu geri götürmez. Yol gelemezse yerine `OfflineState` konur. |
 
 ## Hareket
 
@@ -169,6 +173,75 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Varınca** | Tofy durağa geçer, sıradaki şehrin yeri bir kez belirir. | `motion.place` |
 | **Geri dönerken** | Tofy yürür, izler değişmez. | `motion.trace` |
 | **Ekrana dokununca** | Yürüyüş biter, Tofy varmış olur. |  |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="journey-map.css" %}
+```css
+/* current değişince */
+.journey-map__step {
+  opacity: 0;
+  transition: opacity var(--tg-motion-trace);
+}
+
+.journey-map[data-passed] .journey-map__step {
+  opacity: 1;
+}
+
+/* Varınca */
+.journey-map__mark {
+  animation: tg-settle var(--tg-motion-place) backwards;
+}
+
+/* Geri dönerken */
+.journey-map__step {
+  opacity: 0;
+  transition: opacity var(--tg-motion-trace);
+}
+
+.journey-map[data-passed] .journey-map__step {
+  opacity: 1;
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { animate, settleFrom, transition, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// current değişince
+<Animated.View
+  style={[
+    { opacity: passed ? 1 : 0 },
+    transition(t.motion.trace, 'opacity'),
+  ]}
+/>
+
+// Varınca
+<Animated.View style={animate([settleFrom(t.scale.mark), t.motion.place])} />
+
+// Geri dönerken
+<Animated.View
+  style={[
+    { opacity: passed ? 1 : 0 },
+    transition(t.motion.trace, 'opacity'),
+  ]}
+/>
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -195,8 +268,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 | Tuş | Ne yapar |
 | --- | --- |
-| <kbd>Tab</kbd> | Dokunulabilen bir sonraki durağa geçer. Yol sığmıyorsa önce kayan alana gelir. |
-| <kbd>Sol ve sağ ok</kbd> | Kayan alandayken yolu kaydırır. |
+| <kbd>Tab</kbd> | Dokunulabilen bir sonraki durağa geçer. Sıra yolun sırasıdır. |
 | <kbd>Enter ya da Boşluk</kbd> | Durağı açar. |
 
 - İzler ve Tofy okunmaz, sıra listeden anlaşılır.
@@ -309,22 +381,22 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `journey-map.height` | 320 px |  |
+| `journey-map.column` | 280 px |  |
 | `journey-map.here` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
 | `journey-map.max-width` | 360 px |  |
 | `journey-map.place` | açık `#7345c4`, koyu `#633da4` | `tone.passport.paw` |
-| `journey-map.print` | 24 px |  |
-| `journey-map.stop` | 96 px |  |
 | `journey-map.text-gap` | 8 px | `space.xs` |
 | `journey-map.walked` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
 | `stamp.border` | açık `#8066b4`, koyu `#9c86cc` | `border.empty-stamp` |
 | `stamp.dash` | 8 px |  |
 | `stamp.dash-gap` | 8 px |  |
 | `stamp.line.md` | 2 px | `line-width.control` |
+| `stamp.size.md` | 96 px |  |
+| `tofy-stage.size.sm` | 96 px |  |
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `border.empty-stamp` `fill.progress.empty` `motion.fade` `motion.place` `motion.trace` `opacity.rest` `opacity.waiting` `text.default` `tone.passport.paw` `type.body-strong`
+Doğrudan okuduğu anlamsal değerler: `border.empty-stamp` `fill.progress.empty` `motion.fade` `motion.place` `motion.trace` `opacity.rest` `opacity.waiting` `radius.card` `text.default` `tone.passport.paw` `type.body-strong`
 
 ## Yakın bileşenler
 

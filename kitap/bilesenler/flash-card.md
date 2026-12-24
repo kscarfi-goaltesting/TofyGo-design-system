@@ -4,6 +4,7 @@ icon: gamepad
 tone: mint
 keywords:
   - "FlashCard"
+  - "dönen kart ezber kartı"
   - "Oyun"
   - "Çocuk"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -59,7 +60,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -144,7 +145,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-1. **Kart.** Tek renkli büyük yüzey. Köşesinden dev pati izi taşar.
+1. **Kart.** Tek renkli büyük yüzey. Sağ alt köşesinden pati izi taşar.
 2. **Çizim.** Kelimenin çizimi. Çalarken kalkar.
 3. **Kelime.** Öğretilen kelime, Atkinson ile.
 4. **Dönme işareti.** Kartın arkası olduğunu gösterir.
@@ -159,9 +160,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | --- | --- |
 | **Dokunma** | Kartın her yeri çevirir. Yeniden dokununca ön yüze döner. |
 | **Boy** | En az 400 px yüksektir. Uzun cümlede iki yüz birlikte uzar. |
-| **Geniş kap** | Kart 400 px’ten geniş olmaz. |
+| **Pati izi** | Yazının altında kalan boşluktadır, yazıya ve butona değmez. Yazı uzayınca küçülür, yer kalmayınca çizilmez. |
+| **Dar kap** | Kart kabını doldurur ve onunla daralır. Geniş yerde 400 px’te durur. |
 | **Dil** | Arka yüz Türkçeyse `backLang="tr"` verilir; ekran okuyucu onu Türkçe okur. |
 | **Deste** | "Again" ve "I know it" butonları kartın dışındadır; sırayı uygulama yönetir. |
+| **Uzun metin** | Yazı alt satıra iner ve kart uzar. Uzun cümlede iki yüz birlikte büyür. |
+| **Boş hâl** | Çizim verilmezse kelime ön yüzün ortasında durur. Ses verilmezse buton çizilmez. |
+| **Hata hâli** | Ses gelmezse butonun altında ne olduğu yazar. Kart yine döner. |
 
 ## Hareket
 
@@ -170,6 +175,139 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Dokununca** | Kart kendi çevresinde döner. Azaltılmış harekette dönmez, yüzü değişir. | `motion.flip` `motion.fade` |
 | **Dönerken** | Dinle butonu çekilir, kart yerine oturunca geri gelir. Yeni dokunuş dönüşü beklemez. | `motion.fade` |
 | **Kelime çalarken** | Çizim kalkar, ses bitince yerine basar. | `motion.lift` `motion.press-in` |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="flash-card.css" %}
+```css
+/* Dönerken */
+.flash-card {
+  animation: tg-fade var(--tg-motion-fade) backwards;
+}
+
+/* Kelime çalarken */
+.flash-card__picture {
+  transition: transform var(--tg-motion-press-in);
+}
+
+.flash-card[data-lifted] .flash-card__picture {
+  transform: scale(var(--tg-scale-lifted));
+  transition: transform var(--tg-motion-lift);
+}
+```
+{% endcode %}
+
+{% code title="Kartın dönmesi" %}
+```css
+.flip {
+  inline-size: 12rem; /* token-dışı: örneğin ölçüsü */
+  padding: 0;
+  border: 0;
+  background: none;
+  perspective: 60rem; /* token-dışı: dönüşün derinliği */
+}
+
+.flip__card {
+  display: grid;
+  transition: transform var(--tg-motion-flip);
+  transform-style: preserve-3d;
+}
+
+.flip[aria-pressed='true'] .flip__card {
+  transform: rotateY(180deg);
+}
+
+.flip__side {
+  display: grid;
+  grid-area: 1 / 1;
+  place-items: center;
+  min-block-size: 8rem; /* token-dışı: örneğin ölçüsü */
+  border-radius: var(--tg-radius-card);
+  background-color: var(--tg-surface-selected);
+  color: var(--tg-text-default);
+  font: var(--tg-type-card-narrow);
+  backface-visibility: hidden;
+}
+
+.flip__side:last-child {
+  background-color: var(--tg-fill-correct-subtle);
+  color: var(--tg-text-on-correct-subtle);
+  transform: rotateY(180deg);
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { animate, fade, transition, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Dönerken
+<Animated.View style={animate([fade, t.motion.fade])} />
+
+// Kelime çalarken
+<Animated.View
+  style={[
+    { transform: [{ scale: lifted ? t.scale.lifted : 1 }] },
+    transition(lifted ? t.motion.lift : t.motion.pressIn, 'transform'),
+  ]}
+/>
+```
+{% endcode %}
+
+{% code title="Kartın dönmesi" %}
+```tsx
+import { useState } from 'react';
+import { Pressable, Text } from 'react-native';
+import Animated from 'react-native-reanimated';
+import { transition, useTokens } from '@tofygo/react-native';
+
+export default function Flip() {
+  const t = useTokens();
+  const [flipped, setFlipped] = useState(false);
+  const side = (angle: number, color: string) => ({
+    position: 'absolute' as const,
+    inset: 0,
+    alignItems: 'center' as const,
+    justifyContent: 'center' as const,
+    borderRadius: t.radius.card,
+    backgroundColor: color,
+    backfaceVisibility: 'hidden' as const,
+    // `perspective` her zaman ilk sırada durur.
+    transform: [{ perspective: 960 }, { rotateY: `${angle}deg` }],
+  });
+
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel="Umbrella card"
+      onPress={() => setFlipped(!flipped)}
+      // token-dışı: örnek kartın ölçüsü
+      style={{ width: 192, height: 128 }}
+    >
+      <Animated.View style={[side(flipped ? 180 : 0, t.surface.selected), transition(t.motion.flip, 'transform')]}>
+        <Text style={[t.type.card.narrow, { color: t.text.default }]}>umbrella</Text>
+      </Animated.View>
+      <Animated.View style={[side(flipped ? 360 : 180, t.fill.correct.subtle), transition(t.motion.flip, 'transform')]}>
+        <Text style={[t.type.card.narrow, { color: t.text.onCorrectSubtle }]}>şemsiye</Text>
+      </Animated.View>
+    </Pressable>
+  );
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -229,7 +367,7 @@ export default function Example() {
       <Heading level={2}>Flashcards</Heading>
       {/* `key`: yeni kart ön yüzüyle gelir. */}
       <FlashCard key={card.word} text={card.word} word={card.word} back={card.back} />
-      <Stack direction="horizontal" gap="sm">
+      <Stack direction="horizontal" gap="sm" wrap>
         <Button variant="secondary" onPress={() => setDeck([...rest, card])}>
           Again
         </Button>
@@ -266,7 +404,7 @@ export default function Example() {
       <Heading level={2}>Flashcards</Heading>
       {/* `key`: yeni kart ön yüzüyle gelir. */}
       <FlashCard key={card.word} text={card.word} word={card.word} back={card.back} />
-      <Stack direction="horizontal" gap="sm">
+      <Stack direction="horizontal" gap="sm" wrap>
         <Button variant="secondary" onPress={() => setDeck([...rest, card])}>
           Again
         </Button>
@@ -321,7 +459,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `audio-button.size.md` | 56 px |  |
+| `audio-button.size.md` | 56 px | `size.control.lg` |
 | `flash-card.back.fill` | açık `#e3ddfc`, koyu `#2f1d52` | `tone.lilac.surface` |
 | `flash-card.back.paw` | açık `#d7cbf7`, koyu `#3a2462` | `tone.lilac.paw` |
 | `flash-card.back-type` | Atkinson Hyperlegible Next 700, 28/1.2 | `type.number` |
@@ -336,7 +474,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `line-width.control` `motion.fade` `motion.flip` `space.sm` `text.default`
+Doğrudan okuduğu anlamsal değerler: `line-width.control` `motion.fade` `motion.flip` `space.xs` `space.sm` `text.default`
 
 ## Yakın bileşenler
 

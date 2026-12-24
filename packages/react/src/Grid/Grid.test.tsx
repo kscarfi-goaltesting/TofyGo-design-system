@@ -34,6 +34,10 @@ describe('Grid', () => {
     for (const width of [1280, 1279.37, 1000.1]) expect((await columnsAt(width, { maxColumns: 3, itemWidth: 'xs' })).columns).toBe(3);
   });
 
+  it('sınırsız sütun sınır yok demektir', async () => {
+    for (const maxColumns of [Infinity, 0, Number.NaN]) expect((await columnsAt(1024, { maxColumns })).columns).toBe(4);
+  });
+
   it('aynı satırdaki kartlar eşit yüksekliktedir', async () => {
     const { boxes } = await columnsAt(520);
     expect(boxes[0]!.height).toBe(boxes[1]!.height);

@@ -29,6 +29,7 @@ export default {
     { topic: 'Hata hâli', text: 'Sınırın dışındaki sayı en yakın sınıra çekilir ve altına “Between 5 and 60” yazar. Başka bir nedeni `message` söyler.' },
     { topic: 'Boş hâl', text: 'Alan silinince `onChange(null)` gelir. Boş ile sıfır ayrı şeylerdir.' },
     { topic: 'Dil', text: 'Türkçede ondalık virgülle, İngilizcede noktayla yazılır. Öbürü de okunur.' },
+    { topic: 'Form', text: 'Form sayıyı her dilde aynı yazar: 2.5. Kişi alanda kendi dilinin yazımını görür.' },
     { topic: 'Genişlik', text: 'En çok 240 px. İki buton birbirine yakın kalır.' },
     { topic: 'Dar kap', text: 'Alan daralır, iki buton boyunu korur. Etiket alt satıra iner.' },
     { topic: 'Uzun metin', text: 'Sayı kısadır. `unit` yazısını kısa tutun: “min”, “kg”.' },

@@ -1,9 +1,10 @@
 ---
-description: "Tofy’nin sahnesi: on altı hareketinden birini doğru yerde ve bir kez oynatır."
+description: "Tofy’nin sahnesi: on altı hareketinden birini bir kez oynatır ya da onu on bir pozdan birinde tutar."
 icon: paw
 tone: morning
 keywords:
   - "TofyStage"
+  - "ayı karakter sahne"
   - "Tofy"
   - "Çocuk"
   - "Yetişkin"
@@ -34,7 +35,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 4 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/tofy-stage--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+[Storybook'ta 5 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/tofy-stage--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
 ## Ne zaman kullanılır
 
@@ -46,6 +47,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 - Karşılamada, boş ekranda, ipucunda ve gün sonunda.
 - Cevaptan sonra, FeedbackBar içinde kendiliğinden.
 - Görev ve şehir kutlamasında, Celebration içinde kendiliğinden.
+- Tam ekran anlarda bir pozla: elinde pasaport, valiz ya da harita.
 
 {% endcolumn %}
 
@@ -54,13 +56,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 ### Başkasını seçin
 
 - Bir şey bekleniyorsa: [Spinner](spinner.md)
-- Bağlantı koptuysa ya da bir hata varsa: [OfflineState](offline-state.md)
+- Bağlantı koptuysa: haritalı Tofy onun içindedir: [OfflineState](offline-state.md)
+- Bir hata ya da silme uyarısı varsa: [Alert](alert.md)
 - Tofy bir cümle söyleyecekse, yanına: [SpeechBubble](speech-bubble.md)
 
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -151,6 +154,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
+## Boylar
+
+| Boy | Ölçü | Varsayılan |
+| --- | --- | --- |
+| **sm** | 96 px |  |
+| **md** | 160 px | Her ekranda |
+| **lg** | 280 px |  |
+| **xl** | 480 px |  |
+
 ## Davranış
 
 | Durum | Ne olur |
@@ -158,16 +170,66 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Tek hareket** | Aynı anda bir Tofy oynar. İkincisi varsa duran karede bekler. |
 | **Dokununca** | Süren hareket son karesine gider. `interactive` ise Tofy el sallar; ödülü ve sayacı yoktur. |
 | **Okurken** | `paused` verilince durur. Ekrandan çıkınca ve sekme arkada kalınca da durur. |
-| **Yavaş ağ** | Önce 4 KB’lık duran kare çizilir, hareket gelince onun yerini alır. Tofy hiç kaybolmaz. |
-| **Boylar** | 96, 160 ve 280 px. Dar kapta kabını aşmaz. |
+| **Hata hâli** | Hareket inemezse duran kare kalır, Tofy hiç kaybolmaz. Yavaş ağda önce 4 KB’lık bu kare çizilir. |
+| **Poz** | `pose` verilince Tofy elinde eşyasıyla durur: pasaport, kitap, kalem ya da şehrin simidi. `motion` da varsa önce o oynar. |
+| **Boylar** | 96, 160, 280 ve 480 px. `xl` tam ekran içindir: karenin saydam payı yer tutmaz, kısa ekranda küçülür. |
+| **Dar kap** | Kabını aşmaz, oranını koruyarak küçülür. |
+| **Uzun metin** | Yoktur: Tofy’nin sözü ayrı bir `SpeechBubble` içindedir. |
+| **Boş hâl** | `motion` verilmezse Tofy durduğu yerde nefes alır. |
 
 ## Hareket
 
 | Ne zaman | Ne olur | Token'lar |
 | --- | --- | --- |
 | **Ekran açılınca** | Verilen hareketi bir kez oynar, sonra bir tur nefes alır ve durur. | `delay.breath` |
+| **Poz verildiyse, hareket bitince** | Tofy pozuna oturur ve orada kalır. | `motion.place` |
 | **`playKey` değişince** | Aynı hareket yeniden oynar. | `delay.breath` |
 | **Azaltılmış harekette** | En anlamlı kare belirir. `onEnd` yine çağrılır, uygulama beklemez. | `motion.reduced` |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="tofy-stage.css" %}
+```css
+/* Poz verildiyse, hareket bitince */
+.tofy-stage__mark {
+  animation: tg-settle var(--tg-motion-place) backwards;
+}
+```
+{% endcode %}
+
+{% code title="Bileşenle" %}
+```tsx
+<TofyStage motion="hello" playKey={count} />
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { TofyStage, animate, settleFrom, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Ekran açılınca
+<TofyStage motion="hello" playKey={count} />
+
+// Poz verildiyse, hareket bitince
+<Animated.View style={animate([settleFrom(t.scale.mark), t.motion.place])} />
+
+// playKey değişince
+<TofyStage motion="hello" playKey={count} />
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -185,6 +247,8 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 **Ekran okuyucu şöyle okur:**
 
 > Tofy smiles and waves, image
+>
+> Tofy holds out a purple passport, image
 >
 > Say hi to Tofy, button
 
@@ -256,8 +320,9 @@ export default function Example() {
 
 | Prop | Tip | Varsayılan | Ne yapar |
 | --- | --- | --- | --- |
-| `motion` (zorunlu) | `'correct' \| 'hello' \| 'breathe' \| 'listen' \| 'speak' \| 'point' \| 'think' \| 'found' \| 'stamp' \| 'jump' \| 'walk' \| 'rest' \| 'peek-in' \| 'not-yet' \| 'high-five' \| 'pass-by'` |  | On altı hareketten biri. Hangisinin nerede kullanıldığı hareket sayfasında yazar. |
-| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | 96, 160 ya da 280 px. 96 px'ten küçük Tofy yoktur. |
+| `motion` | `'correct' \| 'hello' \| 'breathe' \| 'listen' \| 'speak' \| 'point' \| 'think' \| 'found' \| 'stamp' \| 'jump' \| 'walk' \| 'rest' \| 'peek-in' \| 'not-yet' \| 'high-five' \| 'pass-by'` |  | On altı hareketten biri. Hangisinin nerede kullanıldığı hareket sayfasında yazar. Yalnızca `pose` verilirse gerekmez. |
+| `pose` | `'passport' \| 'suitcase' \| 'map' \| 'waiting' \| 'reading' \| 'writing' \| 'sign' \| 'istanbul' \| 'london' \| 'new-york' \| 'tokyo'` |  | Elinde pasaport, valiz ya da haritayla, ya da oturup beklerken. `motion` da verilirse önce hareket oynar, sonra Tofy bu pozda kalır. |
+| `size` | `'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | 96, 160, 280 ya da 480 px. `xl` tam ekran içindir: saydam pay yer tutmaz, kısa ekranda küçülür. 96 px'ten küçük Tofy yoktur. |
 | `playKey` | `string \| number` |  | Aynı hareketi yeniden oynatmak için değiştirilir. |
 | `paused` | `boolean` |  | Çocuk okurken `true`: duran kare görünür. |
 | `delay` | `number` | `0` | Hareketten önce arayüzün bitmesi beklenir, milisaniye. |
@@ -286,17 +351,23 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>TofyStage okur: 3 bileşen token'ı</summary>
+<summary>TofyStage okur: 9 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `tofy-stage.size.lg` | 280 px |  |
-| `tofy-stage.size.md` | 160 px |  |
 | `tofy-stage.size.sm` | 96 px |  |
+| `tofy-stage.size.md` | 160 px |  |
+| `tofy-stage.size.lg` | 280 px |  |
+| `tofy-stage.size.xl` | 480 px |  |
+| `tofy-stage.tallest.narrow` | 0.6 |  |
+| `tofy-stage.tallest.wide` | 0.5 |  |
+| `tofy-stage.trim.bottom` | 0.08 |  |
+| `tofy-stage.trim.inline` | 0.16 |  |
+| `tofy-stage.trim.top` | 0.12 |  |
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `radius.card`
+Doğrudan okuduğu anlamsal değerler: `motion.place` `radius.card` `scale.pressed`
 
 ## Yakın bileşenler
 

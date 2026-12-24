@@ -4,6 +4,7 @@ icon: hand-pointer
 tone: street-light
 keywords:
   - "PullToRefresh"
+  - "aşağı çek yenile yenileme"
   - "Eylem"
   - "Yetişkin"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -53,7 +54,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -140,7 +141,11 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Vazgeçmek** | Dördüncü parmak dolmadan bırakılırsa ya da geri itilirse hiçbir şey olmaz. |
 | **Buton** | Listenin üstündeki buton aynı işi yapar. Butonla başlayan yenileme listeyi yerinden oynatmaz. |
 | **Bitince** | Liste yerine döner ve butonun yanında "Up to date" yazar. Yeni yenilemeye kadar orada kalır. |
-| **`refreshing`** | `onRefresh` içinde hemen `true` yapılır. Yapılmazsa liste beklemeden yerine döner. |
+| **`refreshing`** | `onRefresh` içinde `true` yapılır. Liste bunu yarım saniye bekler, gelmezse yerine döner ve yeniden çekilebilir. |
+| **Dar kap** | Liste kabını doldurur. Buton ve yanındaki söz dar yerde alt alta iner. |
+| **Uzun metin** | Yoktur: yalnızca kendi kısa sözleri görünür. Uzun liste her zamanki gibi kayar. |
+| **Boş hâl** | Boş liste de çekilir ve yenilenir. İçine `EmptyState` konur. |
+| **Hata hâli** | Yenileme başaramazsa uygulama `refreshing` değerini kapatır ve nedenini `Alert` ile yazar. Eski liste yerinde kalır. |
 
 ## Hareket
 
@@ -149,6 +154,34 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Çekerken** | Liste ve parmaklar parmağı izler. Süresi yoktur. |  |
 | **Bırakınca** | Liste yenileme yerine ya da başa oturur. | `motion.place` |
 | **Yenilerken** | Dört parmak sırayla dolar ve silinir. | `motion.loading` |
+
+{% tabs %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { Spinner, transition, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Bırakınca
+<Animated.View
+  style={[
+    { transform: [{ translateY: y }] },
+    transition(t.motion.place, 'transform'),
+  ]}
+/>
+
+// Yenilerken
+<Spinner label="Loading" />
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 

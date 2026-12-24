@@ -27,7 +27,7 @@ describe('FileUpload', () => {
     const input = getByLabelText('Class list');
     await expect.element(input).toHaveAttribute('type', 'file');
     await expect.element(input).toHaveAttribute('accept', '.csv,application/pdf');
-    await expect.element(input).toHaveAccessibleDescription('One row for each student. CSV or PDF · Up to 10 MB');
+    await expect.element(input).toHaveAccessibleDescription('One row for each student. CSV or PDF · Up to 10\u00a0MB');
     await expectNoAxeProblems(container);
   });
 
@@ -36,9 +36,9 @@ describe('FileUpload', () => {
     const { container, getByLabelText } = await render(<FileUpload label="Class list" multiple accept={['.csv']} maxBytes={100} onPick={onPick} />, adult);
     await userEvent.upload(inputOf(container), [csv(), csv('photo.png'), csv('huge.csv', 200)]);
     expect(onPick).toHaveBeenCalledExactlyOnceWith([expect.objectContaining({ name: 'class-list.csv', bytes: 12, file: expect.any(File) })]);
-    await expect.element(getByLabelText('Class list')).toHaveAccessibleDescription('CSV · Up to 100 B photo.png is another file type. Choose CSV. huge.csv is over 100 B. Choose a smaller file.');
+    await expect.element(getByLabelText('Class list')).toHaveAccessibleDescription('CSV · Up to 100\u00a0B photo.png is another file type. Choose CSV. huge.csv is over 100\u00a0B. Choose a smaller file.');
     await userEvent.upload(inputOf(container), [csv()]);
-    await expect.element(getByLabelText('Class list')).toHaveAccessibleDescription('CSV · Up to 100 B');
+    await expect.element(getByLabelText('Class list')).toHaveAccessibleDescription('CSV · Up to 100\u00a0B');
   });
 
   it('dosya üstüne gelince alan ne olacağını söyler, bırakılan dosya alınır', async () => {

@@ -11,7 +11,7 @@ export default {
   anatomy: {
     story: 'WithAudio',
     parts: [
-      { name: 'Kart', selector: '.tg-word-card', text: 'Sade beyaz zemin. Kenarı yalnızca dokunulan kartta vardır.' },
+      { name: 'Kart', selector: '.tg-word-card', text: 'Sade beyaz zemin. Çizim lila bir lekenin üstünde durur, krem parçaları beyazda silinmez. Kenar yalnızca dokunulan kartta vardır.' },
       { name: 'Çizim', selector: '.tg-word-face__art', text: 'TofyGo’nun kelime çizimi ya da uygulamanın görseli.' },
       { name: 'Kelime', selector: '.tg-word-face__text', text: 'Atkinson ile yazılır. Çizimin üstüne binmez.' },
       { name: 'Dinle butonu', selector: '.tg-word-card__audio', text: '`audio` verilince çıkar. Kartı seçmez, yalnızca kelimeyi çalar.' },

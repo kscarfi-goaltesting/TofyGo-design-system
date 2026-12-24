@@ -4,6 +4,7 @@ icon: align-left
 tone: paper
 keywords:
   - "Text"
+  - "yazı metin paragraf gövde"
   - "Yazı ve düzen"
   - "Çocuk"
   - "Yetişkin"
@@ -61,7 +62,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-## Yap ve yapma
+## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
@@ -151,14 +152,27 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
+## Boylar
+
+| Boy | Yazı | Varsayılan |
+| --- | --- | --- |
+| **word** | 36 px kalın |  |
+| **question** | 20 px kalın, yetişkinde 18 px kalın |  |
+| **body** | 18 px | Her ekranda |
+| **label** | 18 px kalın |  |
+| **helper** | 15 px |  |
+
 ## Davranış
 
 | Durum | Ne olur |
 | --- | --- |
-| **Dar kap** | Yazı kabına sarılır, harfler küçülmez. Çok uzun kelime gerekirse bölünür. |
+| **Dar kap** | Yazı kabına sarılır, harfler küçülmez. Çok uzun kelime gerekirse bölünür. Öğretilen kelime (`word`) bölünmez, küçülür. |
 | **Geniş kap** | Satır okunur uzunlukta kalır, ekranın sonuna kadar gitmez. |
 | **Büyük yazı ayarı** | Telefonun ya da tarayıcının yazı boyu büyüyünce yazı da büyür, içinde durduğu kutu uzar. |
 | **Kesilen metin** | `maxLines` fazlasını üç noktayla keser. Tamamı başka bir yerde okunabilmelidir. |
+| **Uzun metin** | Alt satıra iner ve kutusu uzar. Yalnızca `maxLines` verilirse kesilir. |
+| **Boş hâl** | Yoktur: yazı yoksa bileşen de konmaz. |
+| **Hata hâli** | Yoktur: yalnızca okunur. Sonuç rengi gerekiyorsa `Alert` ya da alanın mesajı kullanılır. |
 
 ## Hareket
 

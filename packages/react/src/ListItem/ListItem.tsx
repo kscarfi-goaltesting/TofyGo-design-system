@@ -50,20 +50,22 @@ export function ListItem({ title, description, icon, leading, trailing, onPress,
           {leading || <Icon icon={icon!} />}
         </span>
       )}
-      <span className="tg-list-item__body">
-        <span className="tg-list-item__text">
-          <span className="tg-list-item__title">{title}</span>
-          {description && <span className="tg-list-item__description">{description}</span>}
+      <span className="tg-list-item__main">
+        <span className="tg-list-item__body">
+          <span className="tg-list-item__text">
+            <span className="tg-list-item__title">{title}</span>
+            {description && <span className="tg-list-item__description">{description}</span>}
+          </span>
+          {hasTrailing && <span className="tg-list-item__trailing">{trailing}</span>}
         </span>
-        {hasTrailing && <span className="tg-list-item__trailing">{trailing}</span>}
+        {selectable && <Mark icon={CheckCircleIcon} visible={selected} tone="primary" />}
+        {leads && outside && <Icon icon={ExternalLinkIcon} tone="soft" />}
+        {leads && !outside && (
+          <span className="tg-list-item__arrow">
+            <Icon icon={ChevronRightIcon} tone="soft" />
+          </span>
+        )}
       </span>
-      {selectable && <Mark icon={CheckCircleIcon} visible={selected} tone="primary" />}
-      {leads && outside && <Icon icon={ExternalLinkIcon} tone="soft" />}
-      {leads && !outside && (
-        <span className="tg-list-item__arrow">
-          <Icon icon={ChevronRightIcon} tone="soft" />
-        </span>
-      )}
       {pressable && outside && <span className="tg-hidden">({messages.newTab})</span>}
       {!pressable && selected && <span className="tg-hidden">({common.selected})</span>}
     </>

@@ -1,5 +1,5 @@
 import { useRef, useState, type ReactNode } from 'react';
-import { StyleSheet, Text, useWindowDimensions, View, type LayoutRectangle } from 'react-native';
+import { StyleSheet, Text, View, type LayoutRectangle } from 'react-native';
 import { GestureDetector, GestureHandlerRootView, usePanGesture } from 'react-native-gesture-handler';
 import Animated, { Easing, LinearTransition, useAnimatedStyle, useSharedValue, type SharedValue } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
@@ -10,11 +10,13 @@ import { IconButton } from '../IconButton/IconButton.tsx';
 import { useEffects, useTokens } from '../TofyProvider/context.ts';
 import { announce, useAnnounce } from '../internal/announce.ts';
 import { ContainerScope, useContainer, useUpTo } from '../internal/container.tsx';
+import { Lit } from '../internal/lit.tsx';
 import { animate, transition, type Keyframes } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { Picture } from '../internal/picture.tsx';
 import { StateLayer } from '../internal/StateLayer.tsx';
 import { fromTokens } from '../internal/styles.ts';
+import { useTextScale } from '../internal/text-scale.ts';
 import { FaceBadge, faceState, pat } from '../internal/word-face.tsx';
 
 export interface ProcessFramesProps extends CoreProcessFramesProps, NativeProps {}
@@ -31,10 +33,10 @@ export function ProcessFrames({ size = 'md', testID, style, ref, ...props }: Pro
   const upTo = useUpTo(t.processFrames.width[size]);
   const { reached, width, onLayout } = useContainer();
   const strip = reached.includes('md');
-  const { gap, least } = t.processFrames;
-  const { fontScale } = useWindowDimensions();
+  const { gap, least, caption } = t.processFrames;
+  const grown = useTextScale(caption.fontSize);
   // Sütun yazıyla birlikte genişler: büyük yazıda kelime bölünmez, kareler alt alta iner.
-  const fits = width === null ? Infinity : Math.max(1, Math.floor((width + gap) / (least * fontScale + gap)));
+  const fits = width === null ? Infinity : Math.max(1, Math.floor((width + gap) / (least * grown + gap)));
   const columns = Math.min(fits, strip ? across(props.frames.length) : props.answer || (size === 'lg' && !reached.includes('sm')) ? 1 : 2);
   // Yüzde ile boşluk toplanamaz: sütunun eni ölçülen kaptan hesaplanır.
   const column = columns === 1 ? ('100%' as const) : width === null ? `${Math.floor(94 / columns)}%` as const : Math.floor((width - gap * (columns - 1)) / columns);
@@ -62,14 +64,14 @@ const WORDS = 80;
 function Body({ frame, step, beside }: { frame: ProcessFrame; step?: number; beside?: number | undefined }) {
   const t = useTokens();
   const token = t.processFrames;
-  const { fontScale } = useWindowDimensions();
+  const grown = useTextScale(token.caption.fontSize);
   return (
     <>
       <View style={beside === undefined ? undefined : { width: beside, flexShrink: 0 }}>
         <Picture source={frame.source} word={frame.word} scene={frame.scene} alt={frame.alt} ratio="4:3" corner="inner" />
       </View>
       {(frame.caption ?? step) !== undefined && (
-        <View style={[styles.text, { gap: t.space.xs }, beside === undefined ? { paddingHorizontal: token.padding, paddingBottom: step === undefined ? 0 : token.padding }  : [styles.words, { flexBasis: WORDS * fontScale }]]}>
+        <View style={[styles.text, { gap: t.space.xs }, beside === undefined ? { paddingHorizontal: token.padding, paddingBottom: step === undefined ? 0 : token.padding }  : [styles.words, { width: WORDS * grown }]]}>
           {step !== undefined && (
             <Text aria-hidden style={[token.number, { color: token.numberColor }]}>
               {step}
@@ -227,37 +229,42 @@ function Order({ label, frames, answer, onOrder, checked, size, strip, column }:
                 style={[{ width: column }, isHeld && [styles.held, { left: held.box.x, top: held.box.y, width: held.box.width, height: held.box.height, zIndex: t.layer.raised }], landed?.id === id && animate([landed.frames, t.motion.place])]}
               >
                 <Follow on={isHeld} x={x} y={y}>
-                  <Animated.View
-                    style={[
-                      styles.card,
-                      cardStyle(t),
-                      !strip && styles.beside,
-                      { transform: [{ scale: isHeld ? 1 / t.scale.page : 1 }] },
-                      // Sıra tamamlanınca kareler soldan sağa birer kez basar: süreç oynamış gibi.
-                      game.isDone ? animate([pat(t), t.motion.place, { delay: t.delay.toe * index }]) : transition(isHeld ? t.motion.lift : t.motion.place, 'transform'),
-                    ]}
-                  >
-                    <StateLayer {...faceState(t, isHeld ? 'selected' : status)} radius={token.radius} />
-                    <View style={[styles.grip, { gap: token.innerGap }, !strip && [styles.beside, styles.wrap]]}>
-                      <Body frame={frame} beside={strip ? undefined : token.picture[size]} />
-                    </View>
-                    {/* Butonların yeri hep ayrılır: kart yerini bulunca yazı kaymaz. Üstlerindeki boşluk köşeye basılan işaretindir. */}
-                    <View style={[strip ? styles.across : styles.down, { gap: t.space.xs, minWidth: t.size.control.md, minHeight: strip ? t.size.control.md : 2 * t.size.control.md + t.space.xs, marginTop: strip ? 0 : token.badgeRoom }]}>
-                      {status !== 'correct' &&
-                        ([-1, 1] as const).map((by) => (
-                          <IconButton
-                            key={by}
-                            icon={by < 0 ? (strip ? ArrowLeftIcon : ArrowUpIcon) : strip ? ArrowRightIcon : ArrowDownIcon}
-                            label={by < 0 ? messages.earlier(name) : messages.later(name)}
-                            variant="secondary"
-                            size="md"
-                            disabled={game.next(id, by) === undefined}
-                            onPress={() => step(id, game.next(id, by))}
-                          />
-                        ))}
-                    </View>
-                    <FaceBadge status={status} label={status ? messages[status] : undefined} />
-                  </Animated.View>
+                  {/* Sonuçlanan kart ışıklıdır: içindeki yazı ve buton açık temanın rengini alır. */}
+                  <Lit on={status === 'correct' || status === 'not-yet'}>
+                    {(t) => (
+                      <Animated.View
+                        style={[
+                          styles.card,
+                          cardStyle(t),
+                          !strip && styles.beside,
+                          { transform: [{ scale: isHeld ? 1 / t.scale.page : 1 }] },
+                          // Sıra tamamlanınca kareler soldan sağa birer kez basar: süreç oynamış gibi.
+                          game.isDone ? animate([pat(t), t.motion.place, { delay: t.delay.toe * index }]) : transition(isHeld ? t.motion.lift : t.motion.place, 'transform'),
+                        ]}
+                      >
+                        <StateLayer {...faceState(t, isHeld ? 'selected' : status)} radius={token.radius} />
+                        <View style={[styles.grip, { gap: token.innerGap }, !strip && [styles.beside, styles.wrap]]}>
+                          <Body frame={frame} beside={strip ? undefined : token.picture[size]} />
+                        </View>
+                        {/* Butonların yeri hep ayrılır: kart yerini bulunca yazı kaymaz. Üstlerindeki boşluk köşeye basılan işaretindir. */}
+                        <View style={[strip ? styles.across : styles.down, { gap: t.space.xs, minWidth: t.size.control.md, minHeight: strip ? t.size.control.md : 2 * t.size.control.md + t.space.xs, marginTop: strip ? 0 : token.badgeRoom }]}>
+                          {status !== 'correct' &&
+                            ([-1, 1] as const).map((by) => (
+                              <IconButton
+                                key={by}
+                                icon={by < 0 ? (strip ? ArrowLeftIcon : ArrowUpIcon) : strip ? ArrowRightIcon : ArrowDownIcon}
+                                label={by < 0 ? messages.earlier(name) : messages.later(name)}
+                                variant="secondary"
+                                size="md"
+                                disabled={game.next(id, by) === undefined}
+                                onPress={() => step(id, game.next(id, by))}
+                              />
+                            ))}
+                        </View>
+                        <FaceBadge status={status} label={status ? messages[status] : undefined} />
+                      </Animated.View>
+                    )}
+                  </Lit>
                 </Follow>
               </Animated.View>
             );

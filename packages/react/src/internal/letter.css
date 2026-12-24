@@ -62,6 +62,7 @@
   border: var(--_line) solid var(--tg-letter-tile-border-default);
   border-radius: var(--_radius);
   background-color: var(--tg-letter-tile-fill-default);
+  color: var(--tg-letter-tile-text-default);
   --_state-line: var(--tg-line-width-selected);
   --_state-fill: var(--tg-letter-tile-fill-correct);
   --_state-border: var(--tg-letter-tile-border-correct);

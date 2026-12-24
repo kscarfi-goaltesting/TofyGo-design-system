@@ -9,10 +9,11 @@ import { useNarrowBox } from '../internal/narrow.ts';
 import { usePress } from '../internal/press.ts';
 import { useMergedRef } from '../internal/refs.ts';
 import type { WebProps } from '../internal/web-props.ts';
+import { Whole } from '../internal/whole.tsx';
 
 export interface PassportPageProps extends CorePassportPageProps, WebProps<HTMLElement> {}
 
-export function PassportPage({ title, stamps, newStamp, onPressStamp, size = 'md', testID, className, id, ref }: PassportPageProps) {
+export function PassportPage({ title, stamps, newStamp, onPressStamp, size = 'lg', testID, className, id, ref }: PassportPageProps) {
   const messages = useMessages(PassportPageTexts);
   const nameOf = useCityName();
   const heading = useId();
@@ -46,9 +47,13 @@ export function PassportPage({ title, stamps, newStamp, onPressStamp, size = 'md
                 <span className="tg-passport-page__label">
                   {/* Şehrin adını damganın okunuşu zaten söyler. */}
                   <span className="tg-passport-page__name" aria-hidden="true">
-                    {nameOf(city)}
+                    <Whole>{nameOf(city)}</Whole>
                   </span>
-                  {stamped && note && <span className="tg-passport-page__note">{note}</span>}
+                  {stamped && note && (
+                    <span className="tg-passport-page__note">
+                      <Whole>{note}</Whole>
+                    </span>
+                  )}
                 </span>
               </>
             );
