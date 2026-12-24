@@ -81,12 +81,16 @@ export function useContainer() {
   return { reached: width === null && outer ? outer : own, width, onLayout };
 }
 
-/** En yakın kap bu genişliğe ulaştı mı? Web'deki `@container (min-width: …)`. Ekranda da kullanılır: altta NavigationBar mı, yanda SideNavigation mı. */
-export function useAtLeast(name: BreakpointName | undefined): boolean {
+/**
+ * En yakın kap bu genişliğe ulaştı mı? Web'deki `@container (min-width: …)`. Ekranda da kullanılır: altta NavigationBar mı, yanda SideNavigation mı.
+ * `height` verilirse ekranın boyuna bakar: yatay telefonda büyük çizim küçülür ya da yana geçer.
+ */
+export function useAtLeast(name: BreakpointName | undefined, side: 'width' | 'height' = 'width'): boolean {
   const reached = use(ContainerContext);
   const window = useWindowDimensions();
   const { breakpoint } = useTokens();
   if (!name) return false;
+  if (side === 'height') return window.height >= breakpoint[name];
   return reached ? reached.includes(name) : window.width >= breakpoint[name];
 }
 

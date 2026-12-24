@@ -10,7 +10,7 @@
  * hangi butona bağlı ve açık mı olduğu bağlamdan gelir:
  *   <Select><Button />…<AnchoredLayer title={label}><ListBox>…</ListBox></AnchoredLayer></Select>
  */
-import { use, useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore, type ReactNode, type Ref, type RefObject } from 'react';
+import { use, useEffect, useEffectEvent, useId, useLayoutEffect, useRef, useState, useSyncExternalStore, type ReactNode, type Ref, type RefObject } from 'react';
 import { setInteractionModality } from 'react-aria/useFocusVisible';
 import { Dialog, OverlayTriggerStateContext } from 'react-aria-components/Dialog';
 import { I18nProvider } from 'react-aria-components/I18nProvider';
@@ -28,6 +28,7 @@ import { useInterrupt } from './interrupt.ts';
 import { useLayer } from './layer.ts';
 import { PreviewContext } from './preview.ts';
 import { useMergedRef } from './refs.ts';
+import { SurfaceContext } from './surface.ts';
 import { TriggerProvider } from './trigger.tsx';
 
 const wide = `(min-width: ${breakpoints.md}px)`;
@@ -57,7 +58,7 @@ interface LayerProps {
 export interface AnchoredLayerProps extends LayerProps {
   ref?: Ref<HTMLElement> | undefined;
   /** Bağlı olduğu öğe ve açık mı. React Aria bağlamının içinde verilmez. */
-  anchor?: { ref: RefObject<Element | null>; isOpen: boolean; onOpenChange: (open: boolean) => void } | undefined;
+  anchor?: { ref: RefObject<Element | null>; isOpen: boolean; onOpenChange: (open: boolean) => void; /** Kapanınca odağın döneceği yer, butonu değilse: menü satırdan açıldıysa satır. */ returnTo?: RefObject<Element | null> | undefined } | undefined;
   /** İstenen yön. Sığmazsa karşı yana geçer. */
   placement?: PopoverProps['placement'];
   /** Geniş pencerede de başlık ve kapatma butonu olsun. Dar pencerede her zaman vardır. */
@@ -97,7 +98,7 @@ export function AnchoredLayer({ anchor, title, header = false, stay = false, lis
     <I18nProvider locale={layer.locale}>
       <Popover
         {...root}
-        {...(anchor && { triggerRef: anchor.ref, isOpen: anchor.isOpen, onOpenChange: anchor.onOpenChange, restoreFocus: anchor.ref as RefObject<HTMLElement | null> })}
+        {...(anchor && { triggerRef: anchor.ref, isOpen: anchor.isOpen, onOpenChange: anchor.onOpenChange, restoreFocus: (anchor.returnTo ?? anchor.ref) as RefObject<HTMLElement | null> })}
         ref={popover}
         placement={placement}
         getTargetRect={getTargetRect}
@@ -121,10 +122,15 @@ export interface ModalLayerProps extends LayerProps {
   description?: string | undefined;
   actions?: ReactNode;
   closeOnOutsidePress?: boolean | undefined;
+  /** Açılınca odağın gideceği öğe: yazılacak alan. Verilmezse odak pencerenin kendisindedir, silme penceresinde zararsız butondadır. */
+  firstFocus?: string | undefined;
 }
 
+/** Geri alınamayan bir iş varsa odak ondan önceki, zararsız butona gider: hemen basılan Enter hiçbir şeyi silmez. */
+const SAFE_ACTION = ".tg-overlay__actions:has(> [data-variant='critical']) > :not([data-variant='critical'])";
+
 /** Perdeli pencere. Açılınca odak pencereye geçer, kapanınca geldiği yere döner; arkası okunmaz ve kaymaz. */
-export function ModalLayer({ open, onOpenChange, form, size, title, description, actions, closeOnOutsidePress = true, className, id, testID, children, ref }: ModalLayerProps) {
+export function ModalLayer({ open, onOpenChange, form, size, title, description, actions, closeOnOutsidePress = true, firstFocus = SAFE_ACTION, className, id, testID, children, ref }: ModalLayerProps) {
   const layer = useLayer();
   const preview = use(PreviewContext);
   const titleId = useId();
@@ -141,6 +147,7 @@ export function ModalLayer({ open, onOpenChange, form, size, title, description,
   if (preview)
     return open ? (
       <div {...root} data-preview="" data-entering="">
+        {form === 'sheet' && <span className="tg-overlay__scrim" />}
         <div {...panel} {...labels} ref={ref as Ref<HTMLDivElement>} role="group">
           {content}
         </div>
@@ -153,12 +160,20 @@ export function ModalLayer({ open, onOpenChange, form, size, title, description,
         <span className="tg-overlay__scrim" />
         <Modal {...panel} ref={ref as Ref<HTMLDivElement>}>
           <Dialog {...labels} className="tg-overlay__dialog">
+            <FirstFocus root={layer.ref} on={firstFocus} />
             {content}
           </Dialog>
         </Modal>
       </ModalOverlay>
     </I18nProvider>
   );
+}
+
+/** React Aria odağı pencereye, içeride odaklanan bir öğe yoksa verir. Öğe ondan önce burada odaklanır. */
+function FirstFocus({ root, on }: { root: RefObject<HTMLElement | null>; on: string }) {
+  const first = useEffectEvent(() => root.current?.querySelector<HTMLElement>(on)?.focus({ preventScroll: true }));
+  useEffect(() => first(), []);
+  return null;
 }
 
 /**
@@ -219,7 +234,8 @@ function Frame({ title, titleId, description, descriptionId, actions, drag, onCl
               {description}
             </Text>
           )}
-          {children}
+          {/* Panel kendi zeminini çizer. */}
+          <SurfaceContext value={null}>{children}</SurfaceContext>
         </div>
       )}
       {actions && (

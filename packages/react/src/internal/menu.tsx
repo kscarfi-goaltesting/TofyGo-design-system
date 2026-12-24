@@ -21,6 +21,8 @@ export interface MenuLayerProps {
   start: true | 'first' | 'last';
   placement?: AnchoredLayerProps['placement'];
   getTargetRect?: AnchoredLayerProps['getTargetRect'];
+  /** Kapanınca odağın döneceği yer, menüyü açan buton değilse. */
+  returnTo?: RefObject<Element | null> | undefined;
   className?: string | undefined;
   id?: string | undefined;
   testID?: string | undefined;
@@ -28,7 +30,7 @@ export interface MenuLayerProps {
 }
 
 /** DropdownMenu ile ContextMenu'nün açılan menüsü. Dar pencerede alttan gelir. */
-export function MenuLayer({ button, label, items, size, open, onOpenChange, start, placement = 'bottom start', getTargetRect, className, id, testID, ref }: MenuLayerProps) {
+export function MenuLayer({ button, label, items, size, open, onOpenChange, start, placement = 'bottom start', getTargetRect, returnTo, className, id, testID, ref }: MenuLayerProps) {
   const effects = useEffects();
   const preview = use(PreviewContext);
   const groups = menuGroups(items);
@@ -39,7 +41,7 @@ export function MenuLayer({ button, label, items, size, open, onOpenChange, star
     item.onPress();
   };
   return (
-    <AnchoredLayer ref={ref} id={id} testID={testID} size={size} list className={cx('tg-menu', className)} anchor={{ ref: button, isOpen: open, onOpenChange }} title={label} placement={placement} getTargetRect={getTargetRect}>
+    <AnchoredLayer ref={ref} id={id} testID={testID} size={size} list className={cx('tg-menu', className)} anchor={{ ref: button, isOpen: open, onOpenChange, returnTo }} title={label} placement={placement} getTargetRect={getTargetRect}>
       <Menu aria-label={label} autoFocus={preview ? false : start} onClose={() => onOpenChange(false)} className="tg-options">
         {groups.map((group) => (
           <MenuSection

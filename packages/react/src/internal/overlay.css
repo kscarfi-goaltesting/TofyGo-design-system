@@ -12,6 +12,7 @@
   --_enter: var(--tg-motion-open);
   --_x: 0px;
   --_y: calc(-1 * var(--tg-offset-enter));
+  --_ring: var(--tg-offset-focus);
 
   /* Koyu temada panelin zemini nötr dolguyla aynı tondadır. Katmanın içinde her nötr ton bir basamak açılır ki basış ve seçim görünsün. */
   --tg-fill-neutral-default: var(--tg-fill-secondary-default);
@@ -52,6 +53,16 @@
   flex-direction: column;
   min-block-size: 0;
   outline: none;
+}
+
+/*
+ * Klavyeyle açılınca odak pencerenin kendisindedir: halka panelin çevresinde görünür.
+ * Alta yaslanan panelde dışarıda yer yoktur, halka kenarın içine çizilir.
+ */
+.tg-overlay:where(:focus-visible) .tg-overlay__panel,
+.tg-overlay__panel:where(:has(> .tg-overlay__dialog:focus-visible)) {
+  outline: var(--tg-line-width-focus) solid var(--tg-border-focus);
+  outline-offset: var(--_ring);
 }
 
 /* Kapatma butonunun boşluğu dokunma alanıdır: ikonu yazıyla aynı hizada dursun diye kutusu kenara taşar. */
@@ -139,6 +150,7 @@
   border-end-start-radius: 0;
   border-end-end-radius: 0;
   --_y: 100%;
+  --_ring: calc(-1 * var(--tg-line-width-focus));
 }
 
 .tg-overlay:where([data-form='sheet']) .tg-overlay__panel {
@@ -161,6 +173,7 @@
     border-width: var(--tg-line-width-control);
     border-radius: var(--tg-overlay-radius);
     --_y: var(--tg-offset-enter);
+    --_ring: var(--tg-offset-focus);
   }
 }
 
@@ -272,7 +285,30 @@
   position: relative;
   inset: auto;
   max-block-size: none;
-  border-inline-width: var(--tg-line-width-control);
+  border-width: var(--tg-line-width-control);
+  border-radius: var(--tg-overlay-radius);
+  --_ring: var(--tg-offset-focus);
+}
+
+/* Alttan gelen panel havada durmaz: perdesi inmiş bir ekranın dibine yaslı çizilir. */
+.tg-overlay:where([data-preview][data-form='sheet']) {
+  max-inline-size: var(--tg-overlay-preview-width);
+  margin-inline: auto;
+  padding-block-start: var(--tg-overlay-preview-page);
+  border: var(--tg-line-width-control) solid var(--tg-overlay-border);
+  border-radius: var(--tg-overlay-radius);
+  background-color: var(--tg-surface-canvas);
+  overflow: clip;
+}
+
+.tg-overlay:where([data-preview]) > .tg-overlay__scrim {
+  position: absolute;
+}
+
+.tg-overlay:where([data-preview][data-form='sheet']) .tg-overlay__panel {
+  border-width: var(--tg-line-width-control) 0 0;
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
 }
 
 @media (forced-colors: active) {

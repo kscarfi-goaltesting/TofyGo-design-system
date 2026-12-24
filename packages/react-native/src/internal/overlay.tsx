@@ -28,6 +28,7 @@ import { InterruptArea, useInterrupt } from './interrupt.tsx';
 import { animate, fade, fadeOut, slideDown, slideUp, type Keyframes } from './motion.ts';
 import { useWindowInsets } from './screen.ts';
 import { fromTokens } from './styles.ts';
+import { SurfaceContext } from './surface.ts';
 import { TriggerProvider } from './trigger.tsx';
 
 /** `OverlayPreview` içinde miyiz? */
@@ -124,14 +125,25 @@ export function ModalLayer({ open, onOpenChange, form, title, description, actio
   const close = () => onOpenChange(false);
   const frame = { title, description, actions, onClose: close };
   const bottom = form === 'sheet' || narrow;
-  if (preview)
-    return open ? (
-      <Panel form={bottom ? 'bottom' : 'window'} testID={testID} ref={ref} style={[styles.center, { width: '100%', maxWidth: width }, animate([bottom ? slideUp : motions(t).rise.in, t.motion.open], [fade, t.motion.fade]), style]}>
-        <Frame {...frame} drag={form === 'sheet'}>
-          {children}
-        </Frame>
+  if (preview && !open) return null;
+  if (preview && form === 'window')
+    return (
+      <Panel form="window" testID={testID} ref={ref} style={[styles.center, { width: '100%', maxWidth: width }, animate([motions(t).rise.in, t.motion.open], [fade, t.motion.fade]), style]}>
+        <Frame {...frame}>{children}</Frame>
       </Panel>
-    ) : null;
+    );
+  if (preview)
+    return (
+      // Alttan gelen panel havada durmaz: perdesi inmiş bir ekranın dibine yaslı çizilir.
+      <View style={[styles.center, styles.panel, { width: '100%', maxWidth: t.overlay.preview.width, paddingTop: t.overlay.preview.page, borderWidth: t.lineWidth.control, borderColor: t.overlay.border, borderRadius: t.overlay.radius, backgroundColor: t.surface.canvas }]}>
+        <View style={[StyleSheet.absoluteFill, { backgroundColor: t.overlay.scrim }]} />
+        <Panel form="bottom" testID={testID} ref={ref} style={[styles.flush, animate([slideUp, t.motion.open], [fade, t.motion.fade]), style]}>
+          <Frame {...frame} drag>
+            {children}
+          </Frame>
+        </Panel>
+      </View>
+    );
   return (
     <Shell open={open} onClose={close} dismissable={closeOnOutsidePress} label={title} scrim>
       {bottom ? (
@@ -310,7 +322,10 @@ function Panel({ form, testID, style, ref, onLayout, children }: PanelProps) {
         style,
       ]}
     >
-      <ContainerProvider style={styles.shrink}>{children}</ContainerProvider>
+      <ContainerProvider style={styles.shrink}>
+        {/* Panel kendi zeminini çizer. */}
+        <SurfaceContext value={null}>{children}</SurfaceContext>
+      </ContainerProvider>
     </Animated.View>
   );
 }

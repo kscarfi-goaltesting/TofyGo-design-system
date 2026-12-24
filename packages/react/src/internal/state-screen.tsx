@@ -10,6 +10,8 @@ export interface StateScreenProps {
   children: ReactNode;
   /** Alttaki tek iş. */
   action?: ReactNode;
+  /** Çizim ve cümlenin en geniş hâli. Tek satırlık büyük başlığa `default` yer açar. */
+  width?: 'narrow' | 'default' | undefined;
   /** Ekranın adını taşıyan öğe. Verilirse ekran adı okunan bir bölüm olur. */
   labelledBy?: string | undefined;
   className?: string | undefined;
@@ -19,12 +21,12 @@ export interface StateScreenProps {
 }
 
 /** Tam ekran durumların ortak düzeni: tek renkli yüzey, ortada çizim ve cümle, altta tek buton. */
-export function StateScreen({ tone, paw, children, action, labelledBy, className, id, testID, ref }: StateScreenProps) {
+export function StateScreen({ tone, paw, children, action, width, labelledBy, className, id, testID, ref }: StateScreenProps) {
   return (
     <section ref={ref} id={id} className={cx('tg-state-screen', className)} data-testid={testID} aria-labelledby={labelledBy}>
       <Surface tone={tone} paw={paw} fill>
         <div className="tg-state-screen__body">
-          <div className="tg-state-screen__main">{children}</div>
+          <div className="tg-state-screen__main" data-width={width}>{children}</div>
           {action && <div className="tg-state-screen__action">{action}</div>}
         </div>
       </Surface>
