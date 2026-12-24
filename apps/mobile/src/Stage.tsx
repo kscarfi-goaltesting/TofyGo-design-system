@@ -18,15 +18,16 @@ export interface StageProps extends Pick<ScrollViewProps, 'onLayout' | 'onConten
 }
 
 /** Hikâyenin ekranı: sağlayıcı, güvenli alan ve kaydırma. Storybook da tur da bunu kullanır. */
-export function Stage({ id, theme, parameters: { audience, bleed = false }, children, ref, ...scroll }: StageProps) {
+export function Stage({ id, theme, parameters: { audience, bleed = false, native = false }, children, ref, ...scroll }: StageProps) {
   const { top, bottom } = useSafeAreaInsets();
   const device = useColorScheme();
   const dark = (theme === 'auto' ? device : theme) === 'dark';
+  const whole = bleed && native;
   const space = bleed ? { paddingTop: top } : { padding: margin, paddingTop: top + margin, paddingBottom: bottom + margin };
   return (
     <TofyProvider theme={theme} audience={audience ?? audienceFor(id, 'child')} contrast="auto" motion="auto" locale="en">
       <StatusBar barStyle={dark ? 'light-content' : 'dark-content'} />
-      <ScrollView ref={ref} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerStyle={{ flexGrow: 1, ...space }} {...scroll}>
+      <ScrollView ref={ref} scrollEnabled={!whole} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerStyle={whole ? { flex: 1 } : { flexGrow: 1, ...space }} {...scroll}>
         {children}
       </ScrollView>
     </TofyProvider>

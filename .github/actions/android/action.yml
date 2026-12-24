@@ -27,6 +27,8 @@ runs:
         ram-size: 4096M
         # Hareket kapatılırsa bileşenler azaltılmış harekete geçer; görülmesi istenen hareketli hâlidir.
         disable-animations: false
+        # Sistemin kendi "yanıt vermiyor" kutusu ekranı örtmesin.
         script: |
+          adb shell settings put global hide_error_dialogs 1
           adb install "$RUNNER_TEMP/app-release.apk"
           ${{ inputs.script }}

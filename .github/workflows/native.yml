@@ -1,5 +1,8 @@
 name: Native kanıt
 on:
+  # Zamanlanmış çalışma yalnızca ana dalda işler: her pazartesi.
+  schedule:
+    - cron: '17 3 * * 1'
   push:
     branches: [native-kanit]
   workflow_dispatch:
