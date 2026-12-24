@@ -1,0 +1,129 @@
+import { Children, createContext, Fragment, use } from 'react';
+import { StyleSheet, Text as NativeText, View } from 'react-native';
+import type { ListItemProps as CoreListItemProps, ListProps as CoreListProps } from '@tofygo/core';
+import { CheckCircleIcon, ChevronRightIcon } from '@tofygo/icons';
+import { overrideColors, type Tokens } from '@tofygo/tokens/native';
+import { Divider } from '../Divider/Divider.tsx';
+import { Icon } from '../Icon/Icon.tsx';
+import { TokensContext, useTokens } from '../TofyProvider/context.ts';
+import { useRowItem } from '../internal/container.tsx';
+import { InkContext } from '../internal/ink.ts';
+import { Mark } from '../internal/Mark.tsx';
+import type { NativeProps } from '../internal/native-props.ts';
+import { PressBox, pressedState } from '../internal/press.tsx';
+import { StateLayer } from '../internal/StateLayer.tsx';
+import { fromTokens } from '../internal/styles.ts';
+
+export interface ListProps extends CoreListProps, NativeProps {}
+export interface ListItemProps extends CoreListItemProps, NativeProps {}
+
+const ListContext = createContext(false);
+
+/** Kapalı satırda ikonlar ve verilen parçalar da yazının rengindedir. */
+const disabledTokens = fromTokens((t: Tokens) => {
+  const ink = t.listItem.text.disabled;
+  return overrideColors(t, { 'text.soft': ink, 'icon.default': ink, 'icon.soft': ink, 'icon.primary': ink, 'icon.ink': ink });
+});
+
+export function List({ children, label, divided, testID, style, ref }: ListProps) {
+  const t = useTokens();
+  const rowItem = useRowItem();
+  const gap = t.listItem.rowGap;
+  return (
+    <ListContext value={true}>
+      <View ref={ref} testID={testID} role="list" aria-label={label} style={[{ gap: divided ? (gap - t.lineWidth.divider) / 2 : gap }, rowItem, style]}>
+        {divided
+          ? Children.toArray(children).map((row, index) => (
+              // Süs çizgisi iki satırın tam ortasındadır, satırların yerini değiştirmez.
+              <Fragment key={index}>
+                {index > 0 && <Divider />}
+                {row}
+              </Fragment>
+            ))
+          : children}
+      </View>
+    </ListContext>
+  );
+}
+
+export function ListItem({ title, description, icon, leading, trailing, onPress, selected, disabled, size, accessibilityLabel, testID, style, ref }: ListItemProps) {
+  const t = useTokens();
+  const rowItem = useRowItem();
+  const listed = use(ListContext);
+  const key = size ?? 'default';
+  const token = t.listItem;
+  const selectable = selected !== undefined;
+  const ink = disabled ? token.text.disabled : token.text.title;
+  const soft = disabled ? token.text.disabled : token.text.description;
+  const words = typeof trailing === 'string' || typeof trailing === 'number';
+  const hasTrailing = trailing !== undefined && trailing !== null && trailing !== false;
+
+  const box = [
+    styles.row,
+    {
+      gap: token.gap[key],
+      // Basılan satırlar aralıksız dizilir: dokunma alanı komşuya taşamaz, satırın kendisi 48 px olur.
+      minHeight: onPress ? Math.max(token.height[key], t.size.touch) : token.height[key],
+      paddingVertical: description ? token.paddingBlock[key] : token.inset,
+      // Yazı kabın öbür içeriğiyle hizalıdır; basılı ve seçili zemin iki yana taşar.
+      paddingHorizontal: token.bleed,
+      marginHorizontal: -token.bleed,
+      borderRadius: token.radius,
+    },
+  ];
+  const inside = (
+    <TokensContext value={disabled ? disabledTokens(t) : t}>
+      <InkContext value={ink}>
+        {selectable && <StateLayer visible={selected} fill={token.fill.selected} border={token.border.selected} line={t.lineWidth.selected} radius={token.radius} />}
+        {(leading || icon) && (
+          <View style={[styles.center, { minWidth: token.tile[key] }, !leading && { height: token.tile[key], borderRadius: token.tileRadius, backgroundColor: size === 'sm' ? 'transparent' : token.fill.tile }]}>{leading || <Icon icon={icon!} />}</View>
+        )}
+        {/* Sondaki bilgi yazıyla aynı satıra sığmazsa altına iner; ok satırın sonunda kalır. */}
+        <View style={[styles.body, { columnGap: token.gap[key], rowGap: token.wrapGap }]}>
+          <View style={[styles.text, { flexBasis: token.textBasis }]}>
+            <NativeText style={[token.title[key], { color: ink }]}>{title}</NativeText>
+            {description && <NativeText style={[token.description[key], { color: soft }]}>{description}</NativeText>}
+          </View>
+          {hasTrailing && <View style={styles.shrink}>{words ? <NativeText style={[token.trailing, { color: soft }]}>{trailing}</NativeText> : trailing}</View>}
+        </View>
+        {selectable && <Mark icon={CheckCircleIcon} visible={selected} tone="primary" />}
+        {onPress && !selectable && !disabled && <Icon icon={ChevronRightIcon} tone="soft" style={{ marginEnd: -token.arrowPull }} />}
+      </InkContext>
+    </TokensContext>
+  );
+
+  return (
+    <View role={listed ? 'listitem' : undefined} style={[rowItem, style]}>
+      {onPress ? (
+        <PressBox
+          ref={ref}
+          testID={testID}
+          still
+          onPress={onPress}
+          inactive={disabled}
+          sound={selectable ? 'select' : 'tap'}
+          pressedFill={token.fill.pressed}
+          radius={token.radius}
+          aria-label={accessibilityLabel}
+          {...pressedState(selected)}
+          style={box}
+        >
+          {inside}
+        </PressBox>
+      ) : (
+        // Yalnızca yazıdan oluşan satır tek seferde okunur. İçinde başka bir parça varsa ekran okuyucu ona da ulaşabilmelidir.
+        <View ref={ref} testID={testID} accessible={!hasTrailing || words} aria-label={accessibilityLabel} aria-selected={selected} style={box}>
+          {inside}
+        </View>
+      )}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  row: { flexDirection: 'row', alignItems: 'center' },
+  center: { flexShrink: 0, alignItems: 'center', justifyContent: 'center' },
+  body: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', flexGrow: 1, flexShrink: 1, flexBasis: 0 },
+  text: { flexGrow: 1, flexShrink: 1 },
+  shrink: { flexShrink: 1 },
+});
