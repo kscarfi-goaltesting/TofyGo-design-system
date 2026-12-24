@@ -11,13 +11,13 @@ export default {
   anatomy: {
     parts: [
       { name: 'Alan', selector: 'input', text: 'Odaklanınca klavyenin üstüne kayar.' },
-      { name: 'Ana buton', selector: '[role=button]:last-of-type', text: '`footer` ile verilir, klavyeyle birlikte yükselir.' },
+      { name: 'Ana buton', selector: '[data-testid=footer] [role=button]', text: '`footer` ile verilir, klavyeyle birlikte yükselir.' },
     ],
   },
   rules: [
     { id: 'button-in-footer', do: 'Ana buton klavyenin üstünde duruyor.', dont: 'Ana buton alanların altında kalıyor.', why: 'Klavye açılınca buton kaybolur. Çocuk klavyeyi nasıl kapatacağını bilemez.' },
-    { id: 'title-outside', do: 'Başlık formun üstünde, yerinde duruyor.', dont: 'Başlık alanlarla birlikte kayıyor.', why: 'Kullanıcı alan doldururken hangi ekranda olduğunu görmeye devam eder.' },
-    { id: 'only-action-in-footer', do: 'Altta yalnızca ana buton var.', dont: 'Altta açıklama ve buton birlikte.', why: 'Klavye açıkken görünen yer azdır. Açıklama alanın altına yazılır.' },
+    { id: 'title-outside', audience: 'adult', do: 'Başlık formun üstünde, yerinde duruyor.', dont: 'Başlık alanlarla birlikte kayıyor.', why: 'Kullanıcı alan doldururken hangi ekranda olduğunu görmeye devam eder.' },
+    { id: 'only-action-in-footer', audience: 'adult', do: 'Altta yalnızca ana buton var.', dont: 'Altta açıklama ve buton birlikte.', why: 'Klavye açıkken görünen yer azdır. Açıklama alanın altına yazılır.' },
   ],
   behavior: [
     { topic: 'Odaktaki alan', text: 'Klavyenin ya da alttaki butonun en az 24 piksel üstüne kayar. Uzun yazıda imleç izlenir.' },

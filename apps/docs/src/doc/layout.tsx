@@ -4,13 +4,16 @@ import { Surface } from '@tofygo/react';
 import { plainCode } from './tables.tsx';
 
 /** Sayfanın büyük renkli başı: tek ton, köşeden taşan dev pati, kalın başlık. */
+/** Uzun bileşen adı dar ekranda büyük harften önce bölünür: KeyboardAware / Form. */
+const breakable = (title: string) => title.split(/(?<=[a-z])(?=[A-Z])/).flatMap((part, index) => (index === 0 ? [part] : [<wbr key={part} />, part]));
+
 export function Hero({ tone, group, title, children, aside }: { tone: SurfaceTone; group?: string | undefined; title: string; children?: ReactNode; aside?: ReactNode }) {
   return (
     <Surface tone={tone} paw="bottom-right" padding="none" className="doc-hero">
       <header className="doc-hero__in">
         <div className="doc-hero__text">
           {group && <p className="doc-hero__group">{group}</p>}
-          <h1 className="doc-h1">{title}</h1>
+          <h1 className="doc-h1">{breakable(title)}</h1>
           <div className="doc-hero__lead">{children}</div>
         </div>
         {aside}

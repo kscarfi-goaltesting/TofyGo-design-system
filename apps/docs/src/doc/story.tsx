@@ -1,6 +1,7 @@
 import type { ComponentType, ReactNode } from 'react';
 import { composeStory } from '@storybook/react-vite';
 import { TofyProvider } from '@tofygo/react';
+import { kebab } from '../kebab.ts';
 import { useDocGlobals, type DocGlobals } from './scope.tsx';
 
 type Args = Record<string, unknown>;
@@ -17,6 +18,17 @@ export interface LiveStory {
   audience: 'child' | 'adult' | undefined;
   View: ComponentType<Args>;
 }
+
+/** Yalnızca native'de bulunan bileşenin hikâyesi: burada çizilmez, telefon çerçevesinde açılır. */
+export const phoneStory = (component: string, key: string): LiveStory => ({
+  id: `${component}--${kebab(key)}`,
+  key,
+  args: {},
+  fixed: true,
+  bleed: true,
+  audience: undefined,
+  View: () => null,
+});
 
 interface CsfFile {
   moduleExports: Record<string, unknown> & { default: { args?: Args; parameters?: Args } };

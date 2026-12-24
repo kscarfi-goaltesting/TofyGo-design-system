@@ -11,7 +11,7 @@ export default {
   rules: [
     { id: 'first', do: 'Sayfadaki ilk Tab durağı.', dont: 'Menüden sonra geliyor.', why: 'Menüden sonra gelen bağlantı atlanacak hiçbir şey bırakmaz.' },
     { id: 'visible', do: 'Odak gelince görünüyor.', dont: 'Odak gelse de görünmüyor.', why: 'Klavye kullanan herkes görmüyor değildir. Görünmeyen durak, odak kayboldu sandırır.' },
-    { id: 'where', do: 'Nereye gideceğini söylüyor.', dont: 'Yalnızca "Skip" yazıyor.', why: 'Kişi neyi atladığını ve nereye vardığını bilmek ister.' },
+    { id: 'where', audience: 'adult', do: 'Nereye gideceğini söylüyor.', dont: 'Yalnızca "Skip" yazıyor.', why: 'Kişi neyi atladığını ve nereye vardığını bilmek ister.' },
   ],
   behavior: [
     { topic: 'Hedef', text: '`href` ana içeriğin kimliğidir: `#content`. Hedef odak alamıyorsa bileşen onu odaklanır yapar.' },

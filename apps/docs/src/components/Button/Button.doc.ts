@@ -20,7 +20,7 @@ export default {
   rules: [
     { id: 'one-primary', do: 'Ekranda tek ana buton var.', dont: 'İki ana buton yan yana duruyor.', why: 'Çocuk nereye basacağını iki saniyede görmeli. İki dolu mor buton onu seçim yapmaya zorlar.' },
     { id: 'verb-first', do: 'Yazı ne olacağını söylüyor.', dont: 'Yazı yalnızca onay veriyor.', why: '"Yes" ya da "OK" tek başına okununca anlamsızdır. Ekran okuyucu butonu çevresinden ayrı okur.' },
-    { id: 'keep-enabled', do: 'Buton açık, eksik olan alanın altında yazıyor.', dont: 'Buton kapalı, nedeni yazmıyor.', why: 'Kapalı buton neyin beklendiğini söylemez. Çocuk ekranın bozulduğunu sanır.' },
+    { id: 'keep-enabled', audience: 'adult', do: 'Buton açık, eksik olan alanın altında yazıyor.', dont: 'Buton kapalı, nedeni yazmıyor.', why: 'Kapalı buton neyin beklendiğini söylemez. Çocuk ekranın bozulduğunu sanır.' },
     { id: 'accent-on-dark', do: 'Sarı buton koyu yüzeyde.', dont: 'Sarı buton açık yüzeyde.', why: 'Street Light gece ışığıdır. Açık zeminde hem kaybolur hem ana butonla yarışır.' },
   ],
   behavior: [

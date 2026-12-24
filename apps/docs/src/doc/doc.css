@@ -325,6 +325,10 @@
   background-color: var(--tg-surface-sunken);
 }
 
+.doc-anatomy__stage .doc-phone {
+  background: none;
+}
+
 .doc-phone__screen {
   display: block;
   inline-size: 390px; /* token-dışı: telefonun kendi ölçüsü */
@@ -513,7 +517,7 @@
   overflow-wrap: anywhere;
 }
 
-.doc-anatomy__item .doc-code {
+.doc-anatomy__selector {
   display: block;
   inline-size: fit-content;
   margin-block-start: 0.25em; /* token-dışı: yazıyla büyür */
@@ -559,6 +563,13 @@
 
 .doc-rule__stage > * {
   display: grid;
+}
+
+/* Kural çiziminin telefon hâli: kare bir pencere. */
+.doc-rule__phone {
+  inline-size: 100%;
+  aspect-ratio: 1;
+  border: 0;
 }
 
 .doc-rule__stage .doc-live {

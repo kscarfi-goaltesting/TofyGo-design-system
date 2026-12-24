@@ -4782,7 +4782,7 @@ Also takes: testID, className, id, ref, style.
 ### Rules
 
 - Do: Değer birimiyle yazıyor. Don't: Yalnızca bir sayı yazıyor. Why: "10" dakika mı, kelime mi, belli olmaz. Birim ekran okuyucuya da söylenir.
-- Do: Yaş için sayı alanı kullanılıyor. Don't: Doğum yılı şeritle seçiliyor. Why: Yüz adımlık bir şeritte tek yılı tutturmak parmakla çok zordur.
+- Do: Sınıf mevcudu için sayı alanı kullanılıyor. Don't: Doğum yılı şeritle seçiliyor. Why: Yüz adımlık bir şeritte tek yılı tutturmak parmakla çok zordur.
 - Do: Sağa gidince değer artıyor. Don't: Sağa gidince değer azalıyor. Why: Sağ her zaman daha çoktur. Ters dönen şerit her kullanışta yanıltır.
 
 ### Behavior

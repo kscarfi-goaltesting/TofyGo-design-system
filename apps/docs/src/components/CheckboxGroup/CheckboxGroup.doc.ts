@@ -20,7 +20,7 @@ export default {
   rules: [
     { id: 'ask', do: 'Grubun adı bir soru ya da istek.', dont: 'Grubun adı yok, kutular ortada duruyor.', why: 'Ekran okuyucu "Songs, checkbox" der ve durur. Kişi neyi seçtiğini bilemez.' },
     { id: 'say-how-many', do: 'Kaç tane seçileceği başta yazıyor.', dont: 'Sınır ancak yanlış yapınca söyleniyor.', why: 'Kural sonradan gelirse kişi yaptığını bozmak zorunda kalır.' },
-    { id: 'short-list', do: 'Seçenekler kısa ve benzer uzunlukta.', dont: 'Bir seçenek iki soruyu birden taşıyor.', why: 'Kutular göz ucuyla taranır. Uzun satır ötekileri görünmez yapar.' },
+    { id: 'short-list', audience: 'adult', do: 'Seçenekler kısa ve benzer uzunlukta.', dont: 'Bir seçenek iki soruyu birden taşıyor.', why: 'Kutular göz ucuyla taranır. Uzun satır ötekileri görünmez yapar.' },
   ],
   behavior: [
     { topic: 'Sıra', text: '`onChange` seçilenleri dokunma sırasıyla değil, listenin sırasıyla verir.' },

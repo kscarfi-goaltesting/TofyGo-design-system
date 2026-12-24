@@ -18,8 +18,8 @@ export default {
   },
   rules: [
     { id: 'same-shape', do: 'Biçim gelecek içeriğe benziyor.', dont: 'Yerine büyük bir kutu konmuş.', why: 'İçerik gelince satırlar kayarsa çocuk yanlış yere dokunur.' },
-    { id: 'one-label', do: 'Ekranda bir tanesi "Loading reports" diyor.', dont: 'Her parça ayrı ayrı "Loading" diyor.', why: 'Ekran okuyucu aynı sözü altı kez okur ve sıra asıl içeriğe gelmez.' },
-    { id: 'known', do: 'Bilinen başlık hemen görünüyor.', dont: 'Başlık da gri çizgi olmuş.', why: 'Uygulamanın zaten bildiği yazı bekletilmez. Çocuk doğru yerde olduğunu ilk anda görür.' },
+    { id: 'one-label', audience: 'adult', do: 'Ekranda bir tanesi "Loading reports" diyor.', dont: 'Her parça ayrı ayrı "Loading" diyor.', why: 'Ekran okuyucu aynı sözü altı kez okur ve sıra asıl içeriğe gelmez.' },
+    { id: 'known', audience: 'adult', do: 'Bilinen başlık hemen görünüyor.', dont: 'Başlık da gri çizgi olmuş.', why: 'Uygulamanın zaten bildiği yazı bekletilmez. Çocuk doğru yerde olduğunu ilk anda görür.' },
   ],
   behavior: [
     { topic: 'Kısa bekleme', text: 'İçerik bir saniyeden önce gelirse ekran okuyucu hiç konuşmaz.' },

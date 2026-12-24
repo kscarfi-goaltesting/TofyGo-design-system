@@ -7,7 +7,7 @@ const here = (path: string) => fileURLToPath(new URL(path, import.meta.url));
 /** Web Storybook'taki hikâyelerin aynısı, React Native bileşenleriyle. Tarayıcıda React Native Web çizer. */
 const config: StorybookConfig = {
   framework: { name: '@storybook/react-native-web-vite', options: { pluginReactOptions: { babel: { plugins: ['react-native-worklets/plugin'] } } } },
-  stories: ['../../docs/src/**/!(*.web).stories.tsx'],
+  stories: ['../../docs/src/**/!(*.web).stories.tsx', '../src/*.stories.tsx'],
   addons: [],
   core: { disableTelemetry: true },
   viteFinal: (config) => {

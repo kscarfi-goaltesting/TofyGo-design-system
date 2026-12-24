@@ -21,7 +21,7 @@ export default {
   rules: [
     { id: 'few', do: 'Üç adım var.', dont: 'Sekiz adım var.', why: 'Çok adım işi olduğundan uzun gösterir. Beşten çoğu birleştirilir ya da ikiye bölünür.' },
     { id: 'verbs', do: 'Adımlar yapılacak işi söylüyor.', dont: 'Adımlar "Step 1", "Step 2".', why: 'Sayı zaten dairede yazıyor. Ad, adımda ne yapılacağını söyler.' },
-    { id: 'not-a-lesson', do: 'Kurulum için kullanılıyor.', dont: 'Dersin soruları için kullanılıyor.', why: 'Çocuk derste adım saymaz. Sorular LessonProgress ile, beceriler patiyle gösterilir.' },
+    { id: 'not-a-lesson', audience: 'adult', do: 'Kurulum için kullanılıyor.', dont: 'Dersin soruları için kullanılıyor.', why: 'Çocuk derste adım saymaz. Sorular LessonProgress ile, beceriler patiyle gösterilir.' },
   ],
   behavior: [
     { topic: 'Dar kap', text: 'Daireler tek sırada kalır, altında yalnızca bulunulan adımın adı ve "Step 2 of 4" yazar.' },

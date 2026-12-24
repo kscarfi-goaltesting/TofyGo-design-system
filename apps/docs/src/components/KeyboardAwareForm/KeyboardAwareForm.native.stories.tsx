@@ -2,7 +2,7 @@ import { ActionBar, Button, KeyboardAwareForm, PageHeader, PasswordField, SafeAr
 import type { Meta, StoryObj } from '../../story.ts';
 
 const save = (label: string) => (
-  <ActionBar>
+  <ActionBar testID="footer">
     <Button fullWidth>{label}</Button>
   </ActionBar>
 );
@@ -11,10 +11,10 @@ const meta = {
   id: 'keyboard-aware-form',
   title: 'Bileşenler/Form/KeyboardAwareForm',
   component: KeyboardAwareForm,
-  args: { children: <TextField label="Your name" />, footer: save('Continue') },
+  args: { children: <TextField label="Write the word" lang="en" />, footer: save('Continue') },
   render: (args) => (
     <SafeAreaScreen>
-      <PageHeader title="Who is this?" onBack={() => {}} />
+      <PageHeader title="Listen and write" onBack={() => {}} />
       <KeyboardAwareForm {...args} />
     </SafeAreaScreen>
   ),

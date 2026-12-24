@@ -18,9 +18,9 @@ export default {
     ],
   },
   rules: [
-    { id: 'positive-label', do: 'Ad, işaretlenince ne olacağını söylüyor.', dont: 'Ad olumsuz kurulmuş.', why: 'Olumsuz cümlede işaret "evet, gelmesin" demek olur. Okuyan durup düşünür ve çoğu zaman ters kutuyu seçer.' },
-    { id: 'starts-empty', do: 'İzin kutusu boş geliyor.', dont: 'İzin kutusu işaretli geliyor.', why: 'İzin, kişinin kendi dokunuşudur. Önceden işaretlenmiş kutu Avrupa veri koruma kurallarında izin sayılmaz.' },
-    { id: 'one-question', do: 'Her kutu tek şey soruyor.', dont: 'Bir kutu iki şeyi birden soruyor.', why: 'Kişi rapora evet, habere hayır demek isteyebilir. Tek kutu bu cevaba yer bırakmaz.' },
+    { id: 'positive-label', audience: 'adult', do: 'Ad, işaretlenince ne olacağını söylüyor.', dont: 'Ad olumsuz kurulmuş.', why: 'Olumsuz cümlede işaret "evet, gelmesin" demek olur. Okuyan durup düşünür ve çoğu zaman ters kutuyu seçer.' },
+    { id: 'starts-empty', audience: 'adult', do: 'İzin kutusu boş geliyor.', dont: 'İzin kutusu işaretli geliyor.', why: 'İzin, kişinin kendi dokunuşudur. Önceden işaretlenmiş kutu Avrupa veri koruma kurallarında izin sayılmaz.' },
+    { id: 'one-question', audience: 'adult', do: 'Her kutu tek şey soruyor.', dont: 'Bir kutu iki şeyi birden soruyor.', why: 'Kişi rapora evet, habere hayır demek isteyebilir. Tek kutu bu cevaba yer bırakmaz.' },
     { id: 'say-what-is-missing', do: 'Buton açık, eksik kutunun altında ne yapılacağı yazıyor.', dont: 'Buton kapalı, nedeni yazmıyor.', why: 'Kapalı buton neyin beklendiğini söylemez. Uzun bir formda kişi boş kutuyu gözüyle arar.' },
   ],
   behavior: [

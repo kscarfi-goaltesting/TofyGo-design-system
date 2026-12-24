@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { ComponentDoc } from '../doc.ts';
+import { Phone } from './stage.tsx';
+import { plainCode } from './tables.tsx';
 import { LiveView, type LiveStory } from './story.tsx';
 
 interface Spot {
@@ -7,7 +9,8 @@ interface Spot {
   box: { x: number; y: number; width: number; height: number };
   /** Numaranın yeri. */
   at: { x: number; y: number };
-  above: boolean;
+  /** Çizginin parçaya değdiği yer. */
+  to: { x: number; y: number };
 }
 
 const gap = 44;
@@ -16,9 +19,30 @@ const reach = 40;
 const wanted = 420;
 const largest = 2;
 
+/** Kutuları sahnenin sol üst köşesine göre yazar. */
+const inStage = (boxes: (DOMRect | null)[], stage: DOMRect) => boxes.map((box) => box && { x: box.x - stage.x, y: box.y - stage.y, width: box.width, height: box.height });
+
+/** Telefonda numaralar çerçevenin kenarında, parçanın hizasında durur: ekranın içindeki yazıyı örtmez. */
+function placeBeside(boxes: (DOMRect | null)[], stage: DOMRect, phone: DOMRect): (Spot | null)[] {
+  const edges = { left: phone.x - stage.x, right: phone.right - stage.x };
+  const last = { left: -Infinity, right: -Infinity };
+  const spots: (Spot | null)[] = boxes.map(() => null);
+  const known = inStage(boxes, stage).flatMap((box, index) => (box?.width ? [{ box, index }] : []));
+  for (const { box, index } of known.sort((a, b) => a.box.y - b.box.y)) {
+    const y = box.y + box.height / 2;
+    const near = box.x + box.width / 2 <= (edges.left + edges.right) / 2 + 4 ? 'left' : 'right';
+    const far = near === 'left' ? 'right' : 'left';
+    const side = y - last[near] < gap && last[far] < last[near] ? far : near;
+    const at = { x: edges[side], y: Math.max(y, last[side] + gap) };
+    last[side] = at.y;
+    spots[index] = { box, at, to: { x: side === 'left' ? box.x : box.x + box.width, y } };
+  }
+  return spots;
+}
+
 /** Numaraları üst ve alt sıraya dağıtır, üst üste bindirmez. */
 function place(boxes: (DOMRect | null)[], stage: DOMRect): (Spot | null)[] {
-  const relative = boxes.map((box) => box && { x: box.x - stage.x, y: box.y - stage.y, width: box.width, height: box.height });
+  const relative = inStage(boxes, stage);
   const known = relative.map((box, index) => ({ box, index })).filter((entry): entry is { box: NonNullable<(typeof relative)[number]>; index: number } => Boolean(entry.box?.width));
   if (known.length === 0) return boxes.map(() => null);
   const top = Math.min(...known.map(({ box }) => box.y));
@@ -38,20 +62,34 @@ function place(boxes: (DOMRect | null)[], stage: DOMRect): (Spot | null)[] {
     const over = (xs.at(-1) ?? 0) - (stage.width - gap / 2);
     if (over > 0) for (let i = xs.length - 1, limit = stage.width - gap / 2; i >= 0; i--, limit -= gap) xs[i] = Math.min(xs[i]!, limit);
     row.forEach(({ box, index }, i) => {
-      spots[index] = { box, above: side === 'above', at: { x: Math.max(gap / 2, xs[i]!), y: side === 'above' ? top - reach : bottom + reach } };
+      const above = side === 'above';
+      const x = Math.max(gap / 2, xs[i]!);
+      spots[index] = { box, at: { x, y: above ? top - reach : bottom + reach }, to: { x: Math.min(Math.max(x, box.x + 4), box.x + box.width - 4), y: above ? box.y : box.y + box.height } };
     });
   }
   return spots;
 }
 
 /** Numaralı parça çizimi. Numaralar gerçek bileşenin üstünde ölçülür, elle yerleştirilmez. */
-export function Anatomy({ doc, story, audience }: { doc: ComponentDoc['anatomy']; story: LiveStory; audience: 'child' | 'adult' }) {
+export function Anatomy({ doc, story, audience, phone }: { doc: ComponentDoc['anatomy']; story: LiveStory; audience: 'child' | 'adult'; phone?: boolean | undefined }) {
   const stage = useRef<HTMLDivElement>(null);
   const [spots, setSpots] = useState<(Spot | null)[]>([]);
   const [active, setActive] = useState<number | null>(null);
   const measure = () => {
     const box = stage.current;
     if (!box) return;
+    const frame = box.querySelector('iframe');
+    if (frame) {
+      // Yayında önizleme aynı adrestedir ve içi ölçülür. Geliştirirken ayrı sunucudadır: numaralar yalnızca listede kalır.
+      const inside = frame.contentDocument;
+      const at = frame.getBoundingClientRect();
+      const boxes = doc.parts.map(({ selector }) => {
+        const part = inside?.querySelector(selector)?.getBoundingClientRect();
+        return part?.width ? new DOMRect(at.x + frame.clientLeft + part.x, at.y + frame.clientTop + part.y, part.width, part.height) : null;
+      });
+      setSpots(placeBeside(boxes, box.getBoundingClientRect(), at));
+      return;
+    }
     const live = box.querySelector<HTMLElement>('.doc-live > *');
     if (live) {
       live.style.zoom = '';
@@ -68,9 +106,20 @@ export function Anatomy({ doc, story, audience }: { doc: ComponentDoc['anatomy']
     void document.fonts.ready.then(measure);
     // Belirme hareketi ve çizimler geldikten sonra bir kez daha ölçülür.
     const late = window.setTimeout(measure, 1200);
+    // Telefon çerçevesi görünür olunca yüklenir; içi çizilene kadar birkaç kez bakılır.
+    const frame = stage.current?.querySelector('iframe');
+    let looks = 0;
+    let looking: number | undefined;
+    const look = () => {
+      measure();
+      if (++looks < 10) looking = window.setTimeout(look, 500);
+    };
+    frame?.addEventListener('load', look);
     return () => {
       observer.disconnect();
       window.clearTimeout(late);
+      window.clearTimeout(looking);
+      frame?.removeEventListener('load', look);
     };
     // Ölçüm yalnızca kutunun boyuna bağlıdır; `measure` her çizimde yeni bir işlevdir.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -78,14 +127,9 @@ export function Anatomy({ doc, story, audience }: { doc: ComponentDoc['anatomy']
   return (
     <div className="doc-anatomy">
       <div className="doc-anatomy__stage" ref={stage}>
-        <LiveView story={story} audience={audience} />
+        {phone ? <Phone id={story.id} audience={audience} title={`${story.key}, parçaları`} /> : <LiveView story={story} audience={audience} />}
         <svg className="doc-anatomy__lines" aria-hidden="true">
-          {spots.map((spot, index) => {
-            if (!spot) return null;
-            const x = Math.min(Math.max(spot.at.x, spot.box.x + 4), spot.box.x + spot.box.width - 4);
-            const y = spot.above ? spot.box.y : spot.box.y + spot.box.height;
-            return <path key={index} d={`M${spot.at.x} ${spot.at.y}L${x} ${y}`} data-active={active === index || undefined} />;
-          })}
+          {spots.map((spot, index) => spot && <path key={index} d={`M${spot.at.x} ${spot.at.y}L${spot.to.x} ${spot.to.y}`} data-active={active === index || undefined} />)}
         </svg>
         {spots.map(
           (spot, index) =>
@@ -106,8 +150,8 @@ export function Anatomy({ doc, story, audience }: { doc: ComponentDoc['anatomy']
               {index + 1}
             </span>
             <span>
-              <strong>{part.name}</strong> {part.text}
-              <code className="doc-code">{part.selector}</code>
+              <strong>{part.name}</strong> {plainCode(part.text)}
+              <code className="doc-code doc-anatomy__selector">{part.selector}</code>
             </span>
           </li>
         ))}

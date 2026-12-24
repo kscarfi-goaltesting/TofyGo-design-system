@@ -27,6 +27,11 @@ export function Phone({ id, args, theme, audience, title }: { id: string; args?:
   );
 }
 
+/** Kural çizimi, telefon genişliğinde. Yalnızca native'de bulunan bileşenler için: web'de çizilemezler. */
+export function PhoneRule({ component, rule, side, audience }: { component: string; rule: string; side: 'do' | 'dont'; audience: DocGlobals['audience'] }) {
+  return <iframe className="doc-rule__phone" src={nativeUrl('kural--drawing', { ...useDocGlobals(), audience }, { component, rule, side })} title={`${component}: ${side === 'do' ? 'doğru' : 'yanlış'}`} loading="lazy" />;
+}
+
 const widths = [
   { value: '320', label: '320' },
   { value: '390', label: '390' },

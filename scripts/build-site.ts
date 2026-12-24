@@ -4,6 +4,7 @@ import { execFile } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { promisify, parseArgs } from 'node:util';
+import { kebab } from '../apps/docs/src/kebab.ts';
 import { root, site } from './lib/site.ts';
 
 const { values } = parseArgs({ options: { out: { type: 'string', default: 'dist-site' } } });
@@ -35,6 +36,16 @@ writeFileSync(join(out, '.nojekyll'), '');
 const missing = ['index.html', '404.html', 'storybook/index.html', 'storybook/iframe.html', 'storybook/index.json', 'native/iframe.html', 'native/index.json'].filter((file) => !existsSync(join(out, file)));
 const files = readdirSync(out, { recursive: true, withFileTypes: true }).filter((entry) => entry.isFile());
 const rooted = ['index.html', 'storybook/index.html', 'storybook/iframe.html', 'native/iframe.html'].filter((file) => existsSync(join(out, file)) && /(?:src|href)="\/(?!\/)/.test(readFileSync(join(out, file), 'utf8')));
+// Her bileşenin Storybook'ta belgesi, kullanıldığı platformda canlı örneği vardır.
+const { components } = JSON.parse(readFileSync(join(root, 'docs/bilesen-matrisi.json'), 'utf8')) as { components: { name: string; web: string | null; native: string | null }[] };
+const shown = (file: string) => new Set(existsSync(join(out, file)) ? Object.keys((JSON.parse(readFileSync(join(out, file), 'utf8')) as { entries: object }).entries) : []);
+const [web, native] = [shown('storybook/index.json'), shown('native/index.json')];
+for (const { name, ...on } of components) {
+  const id = kebab(name);
+  if (!web.has(`${id}--belge`)) missing.push(`${name} belgesi`);
+  if (on.web !== null && !web.has(`${id}--overview`)) missing.push(`${name} web örneği`);
+  if (on.native !== null && !native.has(`${id}--overview`)) missing.push(`${name} native örneği`);
+}
 const bytes = files.reduce((sum, entry) => sum + statSync(join(entry.parentPath, entry.name)).size, 0);
 if (missing.length) throw new Error(`Sitede eksik: ${missing.join(', ')}`);
 if (rooted.length) throw new Error(`Kökten başlayan adres var: ${rooted.join(', ')}`);

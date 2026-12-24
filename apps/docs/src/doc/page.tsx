@@ -11,8 +11,8 @@ import { DocLink, Hero, Page, Section } from './layout.tsx';
 import { MotionLab } from './motion.tsx';
 import { Playground } from './playground.tsx';
 import { ScreenPage } from './screen.tsx';
-import { Stage } from './stage.tsx';
-import { Live, readStories, type LiveStory } from './story.tsx';
+import { PhoneRule, Stage } from './stage.tsx';
+import { Live, phoneStory, readStories, type LiveStory } from './story.tsx';
 import { plainCode, PropTables, TokenTable } from './tables.tsx';
 
 /** Her grubun bir rengi var: sayfa açılınca nerede olduğunuz renginden anlaşılır. */
@@ -48,6 +48,16 @@ function ComponentPage() {
   return (
     <Suspense fallback={null}>
       <Loaded name={name} stories={readStories(csfFile, order)} />
+    </Suspense>
+  );
+}
+
+/** Yalnızca native'de bulunan bileşenin belgesi. Örnekleri telefon çerçevesinde açılır. */
+export function PhonePage({ name }: { name: string }) {
+  const stories = ['Default', 'Overview'].map((key) => phoneStory(kebab(name), key));
+  return (
+    <Suspense fallback={null}>
+      <Loaded name={name} stories={stories} />
     </Suspense>
   );
 }
@@ -99,7 +109,7 @@ function Component({ name, data, stories }: { name: string; data: ComponentData;
         </Hero>
       }
     >
-      <Section id="ornek" title="Canlı örnek" lead="Değiştirin, kenarından tutup daraltın, kodunu alın.">
+      <Section id="ornek" title="Canlı örnek" lead={web ? 'Değiştirin, kenarından tutup daraltın, kodunu alın.' : 'Yalnızca iOS ve Android’de vardır. Burada telefon genişliğinde deneyin.'}>
         <Playground {...platforms} story={primary} part={part} audience={audience} resizable label={`${name} canlı örneği`} />
       </Section>
 
@@ -127,7 +137,7 @@ function Component({ name, data, stories }: { name: string; data: ComponentData;
       </Section>
 
       <Section id="parcalar" title="Parçaları">
-        <Anatomy doc={doc.anatomy} story={find(doc.anatomy.story)} audience={audience} />
+        <Anatomy doc={doc.anatomy} story={find(doc.anatomy.story)} audience={audience} phone={!web} />
       </Section>
 
       <Section id="cesitler" title="Çeşit, boy ve durumlar" lead="Hepsi canlıdır: üzerine gelin, basın, klavyeyle gezin.">
@@ -135,22 +145,22 @@ function Component({ name, data, stories }: { name: string; data: ComponentData;
       </Section>
 
       <Section id="kurallar" title="Doğru ve yanlış">
-        <Rules doc={doc.rules} examples={rules} audience={audience} />
+        <Rules doc={doc.rules} examples={rules} audience={audience} phone={web ? undefined : name} />
       </Section>
 
       <Section id="davranis" title="Nasıl davranır">
         <dl className="doc-behavior">
           {doc.behavior.map(({ topic, text }) => (
             <div key={topic}>
-              <dt>{topic}</dt>
+              <dt>{plainCode(topic)}</dt>
               <dd>{plainCode(text)}</dd>
             </div>
           ))}
         </dl>
       </Section>
 
-      <Section id="hareket" title="Hareket" lead={doc.motion.moments.length ? 'Yavaşlatın ve bakın: ağır kalkar, hızlı basar, iz bırakır.' : 'Bu bileşen kıpırdamaz.'}>
-        {doc.motion.moments.length > 0 && <MotionLab doc={doc.motion} story={find(doc.motion.story)} audience={audience} tokens={tokens} />}
+      <Section id="hareket" title="Hareket" lead={!doc.motion.moments.length ? 'Bu bileşen kıpırdamaz.' : web ? 'Yavaşlatın ve bakın: ağır kalkar, hızlı basar, iz bırakır.' : 'Ağır kalkar, hızlı basar, iz bırakır.'}>
+        {doc.motion.moments.length > 0 && <MotionLab doc={doc.motion} story={find(doc.motion.story)} audience={audience} tokens={tokens} phone={!web} />}
       </Section>
 
       <Section id="metin" title="Metin">
@@ -161,7 +171,7 @@ function Component({ name, data, stories }: { name: string; data: ComponentData;
         <Accessibility doc={doc.accessibility} />
       </Section>
 
-      <Section id="kod" title="Kod" lead="Kopyalayın, yapıştırın. İki platformda yalnızca paket adı değişir.">
+      <Section id="kod" title="Kod" lead={web && native ? 'Kopyalayın, yapıştırın. İki platformda yalnızca paket adı değişir.' : 'Kopyalayın, yapıştırın.'}>
         {example && <CodeTabs code={example} {...platforms} />}
       </Section>
 
@@ -191,7 +201,8 @@ function Component({ name, data, stories }: { name: string; data: ComponentData;
   );
 }
 
-export function Rules({ doc, examples, audience }: { doc: ComponentData['doc']['rules']; examples: ComponentData['rules']; audience: 'child' | 'adult' }) {
+/** `phone`: yalnızca native'de bulunan bileşenin adı. Çizimleri native önizlemeden gelir. */
+export function Rules({ doc, examples, audience, phone }: { doc: ComponentData['doc']['rules']; examples: ComponentData['rules']; audience: 'child' | 'adult'; phone?: string | undefined }) {
   return (
     <div className="doc-rules">
       {doc.map((rule) => {
@@ -200,9 +211,7 @@ export function Rules({ doc, examples, audience }: { doc: ComponentData['doc']['
           <article key={rule.id} className="doc-rule">
             {(['do', 'dont'] as const).map((side) => (
               <figure key={side} className="doc-rule__side" data-side={side}>
-                <div className="doc-rule__stage">
-                  <Live audience={audience}>{example?.[side]}</Live>
-                </div>
+                <div className="doc-rule__stage">{phone ? <PhoneRule component={phone} rule={rule.id} side={side} audience={rule.audience ?? audience} /> : <Live audience={rule.audience ?? audience}>{example?.[side]}</Live>}</div>
                 <figcaption className="doc-rule__text">
                   <strong className="doc-rule__word">
                     <Icon icon={side === 'do' ? CheckCircleIcon : CloseCircleIcon} />

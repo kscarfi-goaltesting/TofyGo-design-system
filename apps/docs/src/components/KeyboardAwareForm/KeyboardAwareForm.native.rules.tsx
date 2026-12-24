@@ -19,15 +19,15 @@ export default {
             </ActionBar>
           }
         >
-          <TextField label="Your name" />
+          <TextField label="Write the word" />
         </KeyboardAwareForm>
       </Phone>
     ),
     dont: (
       <Phone>
         <KeyboardAwareForm>
-          <TextField label="Your name" />
-          <TextField label="City" />
+          <TextField label="Write the word" />
+          <TextField label="Write one more" />
           <Button fullWidth>Continue</Button>
         </KeyboardAwareForm>
       </Phone>
