@@ -103,7 +103,7 @@ export function StartPage() {
         <ol className="doc-steplist">
           <li>
             <h3 className="doc-h3">Kurun</h3>
-            <div className="doc-pair">
+            <div className="doc-stacked">
               <Snippet title="React" text={install.web} />
               <Snippet title="React Native" text={install.native} />
             </div>

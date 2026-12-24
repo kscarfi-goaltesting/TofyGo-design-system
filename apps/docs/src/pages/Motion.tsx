@@ -133,10 +133,9 @@ function Moment() {
           <li key={step.part}>
             <span>{partNames[step.part]}</span>
             <span className="doc-gantt__track">
-              <span className="doc-gantt__bar" style={{ insetInlineStart: `${(step.start / 2100) * 100}%`, inlineSize: `${(step.duration / 2100) * 100}%` }}>
-                {step.duration} ms
-              </span>
+              <span className="doc-gantt__bar" style={{ insetInlineStart: `${(step.start / 2100) * 100}%`, inlineSize: `${(step.duration / 2100) * 100}%` }} />
             </span>
+            <strong>{step.duration} ms</strong>
           </li>
         ))}
       </ol>

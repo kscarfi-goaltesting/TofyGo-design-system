@@ -1,3 +1,4 @@
+import { repository } from '../../../../docs/yayin.json';
 import { Suspense, use } from 'react';
 import type { SurfaceTone } from '@tofygo/core';
 import { ArrowRightIcon, CheckCircleIcon, CloseCircleIcon } from '@tofygo/icons';
@@ -26,12 +27,12 @@ export const groupTones: Record<string, SurfaceTone> = {
   'Ses ve konuşma': 'coral',
   Oyun: 'mint',
   Yolculuk: 'night',
-  Tofy: 'morning',
+  Tofy: 'lilac',
   Durum: 'paper',
   Rapor: 'sun',
 };
 export const audienceNames = { child: 'Çocuk', adult: 'Yetişkin' } as const;
-const sourceUrl = 'https://github.com/kscarfi-goaltesting/TofyGo-design-system/tree/main/packages';
+const sourceUrl = `${repository}/tree/main/packages`;
 
 /** Kendiliğinden kurulan sayfa: örnek ekranın kendi düzeni vardır, kalanı bileşendir. */
 export function AutoPage() {

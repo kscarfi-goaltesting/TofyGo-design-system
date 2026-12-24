@@ -392,6 +392,11 @@
 }
 
 /* İki sütun */
+.doc-stacked {
+  display: grid;
+  gap: var(--tg-space-sm);
+}
+
 .doc-pair {
   display: grid;
   gap: var(--tg-space-md);
