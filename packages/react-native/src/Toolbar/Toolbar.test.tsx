@@ -1,4 +1,5 @@
 import { fireEvent, userEvent, waitFor } from '@testing-library/react-native';
+import { StyleSheet } from 'react-native';
 import type { ToolbarItem } from '@tofygo/core';
 import { CopyIcon, PinIcon, ShareIcon, TrashIcon } from '@tofygo/icons';
 import { render } from '../../test/render.tsx';
@@ -52,5 +53,17 @@ describe('Toolbar', () => {
     const { getByRole, getByLabelText } = await render(<Toolbar label="Lesson actions" items={items} />);
     await fireEvent(getByLabelText('Lesson actions'), 'layout', layout(400));
     expect(getByRole('button', { name: 'Copy' }).props.accessibilityHint).toBeUndefined();
+  });
+
+  it('dokunma alanları arasında üç boyda da 8 nokta kalır', async () => {
+    for (const [size, tool] of [['xs', 32], ['sm', 40], ['md', 48]] as const) {
+      const { getByLabelText, getByRole, unmount } = await render(<Toolbar label="Lesson actions" items={items} size={size} />, { audience: 'adult' });
+      await fireEvent(getByLabelText('Lesson actions'), 'layout', layout(600));
+      const { gap } = StyleSheet.flatten(getByLabelText('Lesson actions').props.style) as { gap: number };
+      const { left, right } = getByRole('button', { name: 'Copy' }).props.hitSlop as { left: number; right: number };
+      expect(tool + left + right).toBeGreaterThanOrEqual(48);
+      expect(gap - left - right).toBeGreaterThanOrEqual(8);
+      await unmount();
+    }
   });
 });

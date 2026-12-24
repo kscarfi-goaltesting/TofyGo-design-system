@@ -25,11 +25,15 @@ export default {
     { id: 'main-outside', do: 'Ana iş yazılı bir buton.', dont: 'Ana iş küçük ikonların arasında.', why: 'Kişi yapacağı ana işi ikonlardan tahmin etmemeli. Yazılı buton hemen bulunur.' },
   ],
   behavior: [
-    { topic: 'Sığmayan işler', text: 'Sondan başlayarak "More" menüsüne geçer. Kap genişleyince geri gelir.' },
+    { topic: 'Dar kap', text: 'Sığmayan işler sondan başlayarak “More” menüsüne geçer. Kap genişleyince geri gelir.' },
     { topic: 'Sıra', text: 'En çok kullanılanı başa koy: dar ekranda yalnızca baştakiler görünür kalır.' },
+    { topic: 'Aradaki boşluk', text: 'Her boyda dokunma alanları arasında 8 piksel kalır. Küçük butonların görünen arası bu yüzden daha açıktır.' },
     { topic: 'Ayraç', text: 'Sıranın ucuna denk gelen ayraç çizilmez.' },
     { topic: 'Genişlik', text: 'Bulunduğu kabın bütün genişliğini alır. Yanındaki başlıkla aynı satırda kalan yeri kullanır.' },
     { topic: 'Kapalı iş', text: 'Yerinde kalır ve odak alır, basınca bir şey yapmaz.' },
+    { topic: 'Uzun metin', text: 'Adlar satırda görünmez, ikonun ipucunda yazar. “More” menüsünde uzun ad alt satıra iner.' },
+    { topic: 'Boş hâl', text: 'Yoktur: iş yoksa araç çubuğu da konmaz. Kullanılamayan iş yerinde kapalı durur.' },
+    { topic: 'Hata hâli', text: 'Çubuk hatayı göstermez. Yarıda kalan işi `Toast` söyler.' },
   ],
   motion: {
     story: 'Default',

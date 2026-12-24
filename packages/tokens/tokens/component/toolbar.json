@@ -3,24 +3,21 @@
   "toolbar": {
     "gap": {
       "$type": "dimension",
-      "$description": "Küçük butonda boşluk büyür: iki butonun dokunma alanı üst üste binmez, her birine 48 px kalır",
+      "$description": "İki butonun 48 px'lik dokunma alanı arasında 8 px kalır. Küçük butonda alan kutudan taşar, boşluk o kadar büyür",
       "xs": {
         "$value": {
-          "value": 16,
+          "value": 24,
           "unit": "px"
         }
       },
       "sm": {
         "$value": {
-          "value": 8,
+          "value": 16,
           "unit": "px"
         }
       },
       "md": {
-        "$value": {
-          "value": 4,
-          "unit": "px"
-        }
+        "$value": "{offset.touch}"
       }
     },
     "separator-room": {

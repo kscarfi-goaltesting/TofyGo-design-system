@@ -3,7 +3,7 @@ import type { ToolbarItem } from '@tofygo/core';
 import { CopyIcon, EditIcon, PinIcon, ShareIcon, TrashIcon } from '@tofygo/icons';
 import type { ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { expectNoAxeProblems, render } from '../../test/render.tsx';
+import { expectNoAxeProblems, render, touchGap } from '../../test/render.tsx';
 import { Toolbar, type ToolbarProps } from './Toolbar.tsx';
 
 const onPress = vi.fn();
@@ -124,5 +124,13 @@ describe('Toolbar', () => {
       { audience: 'adult' },
     );
     await expectNoAxeProblems(container);
+  });
+
+  it('dokunma alanları arasında üç boyda da en az 8 piksel kalır', async () => {
+    for (const size of ['xs', 'sm', 'md'] as const) {
+      const { container, unmount } = await render(toolbar(700, { size }), { audience: 'adult' });
+      expect(touchGap([...container.querySelectorAll('button')]), size).toBeGreaterThanOrEqual(8);
+      await unmount();
+    }
   });
 });
