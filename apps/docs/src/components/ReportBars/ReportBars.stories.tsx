@@ -49,15 +49,31 @@ export const LongLabels: Story = {
     ],
   },
 };
+/** Her iş bir pati izi: sayı küçükken saymak, çubuğu ölçmekten kolaydır. */
+export const Paws: Story = {
+  args: {
+    caption: 'Tasks finished this week, Deniz',
+    marks: 'paw',
+    max: 5,
+    items: [
+      { id: 'reading', label: 'Reading', value: 5 },
+      { id: 'listening', label: 'Listening', value: 4 },
+      { id: 'speaking', label: 'Speaking', value: 3 },
+      { id: 'writing', label: 'Writing', value: 0 },
+    ],
+  },
+};
 export const Loading: Story = { args: { loading: true } };
 export const Empty: Story = { args: { items: [] } };
 
-/** İki boy, sıfır, eşit en uzun, yükleme ve boş hâl. */
+/** İki boy, sıfır, eşit en uzun, pati izi, yükleme ve boş hâl. */
 export const Overview: Story = {
   render: (args) => (
     <Stack gap="xl" align="stretch">
       <ReportBars {...args} />
       <ReportBars {...args} {...Equal.args} size="lg" />
+      <ReportBars {...args} {...Paws.args} />
+      <ReportBars {...args} {...Paws.args} size="lg" />
       <ReportBars caption="Class 4B, speaking" items={[]} loading />
       <ReportBars caption="Class 4B, writing" items={[]} />
     </Stack>

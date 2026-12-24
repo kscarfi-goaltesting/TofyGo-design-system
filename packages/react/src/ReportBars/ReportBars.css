@@ -7,12 +7,14 @@
   --_bar: var(--tg-report-bars-bar-md);
   --_radius: var(--tg-report-bars-bar-radius-md);
   --_row-gap: var(--tg-report-bars-row-gap-md);
+  --_print: var(--tg-report-bars-print-size-md);
 }
 
 .tg-report-bars:where([data-size='lg']) {
   --_bar: var(--tg-report-bars-bar-lg);
   --_radius: var(--tg-report-bars-bar-radius-lg);
   --_row-gap: var(--tg-report-bars-row-gap-lg);
+  --_print: var(--tg-report-bars-print-size-lg);
 }
 
 .tg-report-bars__caption {
@@ -59,14 +61,13 @@
 .tg-report-bars__track {
   display: block;
   block-size: var(--_bar);
-  border-radius: var(--_radius);
   overflow: hidden;
 }
 
 .tg-report-bars__bar {
   display: block;
   box-sizing: border-box;
-  inline-size: max(calc(var(--_ratio) * 100%), var(--tg-report-bars-trace));
+  inline-size: max(calc(var(--_ratio) * 100%), var(--tg-report-bars-least));
   block-size: 100%;
   border: var(--tg-line-width-control) solid var(--tg-report-bars-border);
   border-radius: var(--_radius);
@@ -80,6 +81,41 @@
 .tg-report-bars__bar:where([data-first]) {
   border-color: var(--tg-report-bars-fill-first);
   background-color: var(--tg-report-bars-fill-first);
+}
+
+/* Sıfırda çubuk yoktur: ölçeğin başladığı yerde ince bir çizgi durur, veri sanılmaz. */
+.tg-report-bars__zero {
+  display: block;
+  inline-size: var(--tg-report-bars-zero-width);
+  block-size: 100%;
+  background-color: var(--tg-report-bars-zero-fill);
+  animation: tg-fade var(--tg-motion-fade) backwards;
+  animation-delay: calc(var(--tg-delay-bar) * var(--_index));
+}
+
+/* Her iş bir pati izi. Dar kapta izler birlikte küçülür, alt satıra inmez. */
+.tg-report-bars__prints {
+  display: flex;
+  gap: var(--tg-report-bars-print-gap);
+  align-items: center;
+}
+
+.tg-report-bars__print {
+  flex: 0 1 var(--_print);
+  min-inline-size: 0;
+  --_empty: var(--tg-report-bars-print-empty);
+  --_full: var(--tg-report-bars-print-full);
+}
+
+.tg-report-bars__print:where([data-full]) {
+  animation:
+    tg-settle var(--tg-motion-place) backwards,
+    tg-fade var(--tg-motion-fade) backwards;
+  animation-delay: calc(var(--tg-delay-bar) * var(--_index));
+}
+
+.tg-report-bars__print:where([data-full]) .tg-paw__full {
+  opacity: 1;
 }
 
 .tg-report-bars__value {
@@ -114,6 +150,11 @@
     forced-color-adjust: none;
     border-color: CanvasText;
     background-color: Canvas;
+  }
+
+  .tg-report-bars__zero {
+    forced-color-adjust: none;
+    background-color: CanvasText;
   }
 
   .tg-report-bars__bar:where([data-first]) {

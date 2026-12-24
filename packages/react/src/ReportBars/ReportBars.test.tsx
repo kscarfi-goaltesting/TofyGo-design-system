@@ -22,13 +22,22 @@ describe('ReportBars', () => {
     await expectNoAxeProblems(screen.container);
   });
 
-  it('en uzun çubuk ayrılır, uzunluk sayıyla orantılıdır, sıfırda ince iz kalır', async () => {
+  it('en uzun çubuk ayrılır, uzunluk sayıyla orantılıdır', async () => {
     const screen = await render(<ReportBars caption="Minutes" items={items} />, adult);
     await settled(screen.container);
-    const [reading, listening, speaking] = bars(screen.container);
-    expect([reading!.first, listening!.first, speaking!.first]).toEqual([true, false, false]);
+    const [reading, listening] = bars(screen.container);
+    expect([reading!.first, listening!.first]).toEqual([true, false]);
     expect(listening!.width).toBeCloseTo(reading!.width / 2, 0);
-    expect(speaking!.width).toBe(8);
+  });
+
+  it('sıfırda çubuk çizilmez, ince bir başlangıç çizgisi durur; küçük değer çubuk kalır', async () => {
+    const screen = await render(<ReportBars caption="Minutes" items={[...items, { id: 'writing', label: 'Writing', value: 0.1 }]} />, adult);
+    await settled(screen.container);
+    expect(bars(screen.container)).toHaveLength(3);
+    expect(bars(screen.container)[2]!.width).toBe(8);
+    const lines = [...screen.container.querySelectorAll('.tg-report-bars__zero')].map((line) => line.getBoundingClientRect());
+    expect(lines.map((line) => line.width)).toEqual([2]);
+    expect(lines[0]!.left).toBe(screen.container.querySelector('.tg-report-bars__bar')!.getBoundingClientRect().left);
   });
 
   it('eşit en uzunların ikisi de ayrılır, hepsi sıfırsa hiçbiri', async () => {
@@ -36,7 +45,7 @@ describe('ReportBars', () => {
     const screen = await render(<ReportBars caption="Minutes" items={both(5)} />, adult);
     expect(bars(screen.container).map((bar) => bar.first)).toEqual([true, true]);
     await screen.update(<ReportBars caption="Minutes" items={both(0)} />);
-    expect(bars(screen.container).map((bar) => bar.first)).toEqual([false, false]);
+    expect(bars(screen.container)).toEqual([]);
   });
 
   it('ölçek verilirse çubuk ona göre uzar, sayının yazısı değiştirilebilir', async () => {
@@ -66,6 +75,31 @@ describe('ReportBars', () => {
       expect(tracks[1]!.left).toBe(tracks[0]!.left);
       await screen.unmount();
     }
+  });
+
+  it('küçük sayıda her iş bir pati izidir; dar kapta izler tek sırada kalır', async () => {
+    const screen = await render(
+      <div style={{ width: 272 }}>
+        <ReportBars caption="Tasks" marks="paw" max={10} items={[...items.slice(2), { id: 'writing', label: 'Writing', value: 7 }]} />
+      </div>,
+      adult,
+    );
+    await settled(screen.container);
+    const rows = [...screen.container.querySelectorAll('.tg-report-bars__prints')].map((row) => [...row.children]);
+    expect(rows.map((row) => row.length)).toEqual([10, 10]);
+    expect(rows.map((row) => row.filter((print) => print.hasAttribute('data-full')).length)).toEqual([0, 7]);
+    expect(new Set(rows[1]!.map((print) => print.getBoundingClientRect().top)).size).toBe(1);
+    expect(screen.container.scrollWidth).toBeLessThanOrEqual(screen.container.clientWidth);
+    expect(screen.getByRole('cell').elements().map((cell) => cell.textContent)).toEqual(['0', '7']);
+    await expectNoAxeProblems(screen.container);
+  });
+
+  it('sayılamayacak kadar çok işte ve kesirli sayıda iz yerine çubuk çizilir', async () => {
+    const screen = await render(<ReportBars caption="Minutes" marks="paw" items={items} />, adult);
+    expect(screen.container.querySelector('.tg-report-bars__prints')).toBeNull();
+    expect(bars(screen.container)).toHaveLength(2);
+    await screen.update(<ReportBars caption="Hours" marks="paw" items={[{ id: 'reading', label: 'Reading', value: 1.5 }]} />);
+    expect(screen.container.querySelector('.tg-report-bars__prints')).toBeNull();
   });
 
   it('yüklenirken ve boşken tablo yoktur, neyin sayısı olduğu yine yazar', async () => {
