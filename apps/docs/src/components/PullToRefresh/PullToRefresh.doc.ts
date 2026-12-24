@@ -25,6 +25,10 @@ export default {
     { topic: 'Buton', text: 'Listenin üstündeki buton aynı işi yapar. Butonla başlayan yenileme listeyi yerinden oynatmaz.' },
     { topic: 'Bitince', text: 'Liste yerine döner ve butonun yanında "Up to date" yazar. Yeni yenilemeye kadar orada kalır.' },
     { topic: '`refreshing`', text: '`onRefresh` içinde hemen `true` yapılır. Yapılmazsa liste beklemeden yerine döner.' },
+    { topic: 'Dar kap', text: 'Liste kabını doldurur. Buton ve yanındaki söz dar yerde alt alta iner.' },
+    { topic: 'Uzun metin', text: 'Yoktur: yalnızca kendi kısa sözleri görünür. Uzun liste her zamanki gibi kayar.' },
+    { topic: 'Boş hâl', text: 'Boş liste de çekilir ve yenilenir. İçine `EmptyState` konur.' },
+    { topic: 'Hata hâli', text: 'Yenileme başaramazsa uygulama `refreshing` değerini kapatır ve nedenini `Alert` ile yazar. Eski liste yerinde kalır.' },
   ],
   motion: {
     moments: [

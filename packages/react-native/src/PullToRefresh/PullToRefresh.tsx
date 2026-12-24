@@ -128,6 +128,8 @@ export function PullToRefresh({ children, onRefresh, refreshing, testID, style, 
   const toes = [useToe(pulled, 0, reach, rest), useToe(pulled, 1, reach, rest), useToe(pulled, 2, reach, rest), useToe(pulled, 3, reach, rest)];
 
   const word = [token.type, { color: token.text }];
+  // Butonun dokunma alanı satırın altına taşar; ilk satır ondan bir boşluk daha aşağıda başlar.
+  const under = token.gap + Math.max(0, (t.size.touch - token.bar) / 2);
   return (
     <GestureHandlerRootView style={[outer, style]}>
       <GestureDetector gesture={pan}>
@@ -144,7 +146,7 @@ export function PullToRefresh({ children, onRefresh, refreshing, testID, style, 
                   )}
                   <Text style={word}>{open ? messages.loading : ready ? messages.release : messages.pull}</Text>
                 </Animated.View>
-                <Animated.View style={[styles.bar, { minHeight: token.bar, marginBottom: token.gap, gap: token.gap }, bar]}>
+                <Animated.View style={[styles.bar, { minHeight: token.bar, marginBottom: under, gap: token.gap }, bar]}>
                   <View style={[styles.done, { gap: token.gap }]}>
                     {done && (
                       <Animated.View style={[styles.done, { gap: token.gap }, animate([fade, t.motion.fade])]}>
