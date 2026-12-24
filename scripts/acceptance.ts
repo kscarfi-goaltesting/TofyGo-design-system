@@ -448,7 +448,7 @@ async function pages(): Promise<Outcome> {
       moments: document.querySelectorAll('.doc-motion__moment').length,
       props: document.querySelectorAll('#proplar tbody tr').length,
       play: document.querySelector('.doc-play__code pre')?.textContent,
-      leaks: /(?:\/home\/|\/runner\/|file:\/\/)\S*/.exec(document.querySelector('.doc-page')?.textContent ?? '')?.[0],
+      leaks: /\/(?:home|runner|Users)\/\S*/.exec(document.querySelector('.doc-page')?.textContent ?? '')?.[0],
     }));
     if (found.leaks) problems.push(`${name}: sayfada derleme makinesinin yolu yazıyor: ${found.leaks.slice(0, 80)}`);
     if (found.play !== undefined) {
