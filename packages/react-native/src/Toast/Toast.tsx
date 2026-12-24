@@ -23,23 +23,25 @@ export function Toast({ title, description, tone = 'neutral', icon, action, onCl
   const t = useTokens();
   const token = t.toast;
   return (
-    <View ref={ref} testID={testID} style={[styles.box, { maxWidth: token.width, padding: token.padding, borderWidth: t.lineWidth.control, borderColor: token.border, borderRadius: token.radius, backgroundColor: token.fill }, style]}>
-      <Notice
-        tone={tone}
-        icon={icon}
-        title={title}
-        onClose={onClose}
-        hug
-        action={
-          action && (
-            <Button size="sm" variant="secondary" onPress={action.onPress}>
-              {action.label}
-            </Button>
-          )
-        }
-      >
-        {description}
-      </Notice>
+    <View ref={ref} testID={testID} style={[styles.box, { padding: token.padding, borderWidth: t.lineWidth.control, borderColor: token.border, borderRadius: token.radius, backgroundColor: token.fill }, style]}>
+      <View style={{ maxWidth: token.width - 2 * (token.padding + t.lineWidth.control) }}>
+        <Notice
+          tone={tone}
+          icon={icon}
+          title={title}
+          onClose={onClose}
+          hug
+          action={
+            action && (
+              <Button size="sm" variant="secondary" onPress={action.onPress}>
+                {action.label}
+              </Button>
+            )
+          }
+        >
+          {description}
+        </Notice>
+      </View>
     </View>
   );
 }
@@ -157,7 +159,8 @@ function ToastSpot({ content, closing, queue }: { content: ToastContent; closing
 }
 
 const styles = StyleSheet.create({
-  box: { alignSelf: 'flex-start' },
+  // Kabın sınırı burada, haberin kendi sınırı içindeki kutudadır. `100%` olmadan Yoga satırı daraltmaz, haber ekrandan taşar.
+  box: { alignSelf: 'flex-start', maxWidth: '100%' },
   region: { position: 'absolute', top: 0, left: 0, right: 0, flex: 0, pointerEvents: 'box-none' },
   lane: { alignItems: 'center', pointerEvents: 'box-none' },
   hold: { maxWidth: '100%' },
