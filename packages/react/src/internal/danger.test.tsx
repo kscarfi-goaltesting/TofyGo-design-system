@@ -82,9 +82,10 @@ describe('kırmızı yalnızca yetişkinindir', () => {
 
   it('başarısız iş bekleyen iş gibi görünmez: duran çubuk gidip gelmez', async () => {
     const { container, update } = await render(<T.ProgressBar label="Class list" value={null} />, { audience: 'adult' });
-    const fill = () => container.querySelector('.ds-progress-bar__fill')!;
-    expect(fill().getAnimations()).toHaveLength(1);
+    // Boyu değişen çubuğun kısa geçişi sayılmaz: sorulan, gidip gelen hareketin durması.
+    const loops = () => container.querySelector('.ds-progress-bar__fill')!.getAnimations().filter((animation) => animation instanceof CSSAnimation);
+    expect(loops()).toHaveLength(1);
     await update(<T.ProgressBar label="Class list" value={null} status="danger" message="The upload stopped. Try again." />);
-    expect(fill().getAnimations()).toHaveLength(0);
+    expect(loops()).toHaveLength(0);
   });
 });

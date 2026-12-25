@@ -3,7 +3,7 @@ import { meta } from './shared.js';
 /** Paketlerin dışa açtığı yollar. `package.json` içindeki `exports` ile aynıdır, testi karşılaştırır. */
 export const open = {
   react: ['styles.css'],
-  brand: ['messages', 'names', 'language.json'],
+  brand: ['messages', 'names', 'letters', 'language.json'],
   'react-native': [],
   core: [],
   icons: ['icons/*', 'meta', 'motion', 'svg/*'],

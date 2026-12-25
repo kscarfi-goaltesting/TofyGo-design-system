@@ -38,7 +38,7 @@ test('hareket kodu yalnızca var olan token, kare ve parçayı anar', () => {
 test('hareketi olan her bileşenin kitap sayfasında kod iki platform için durur', async () => {
   const book = await pages();
   const button = book.get('bilesenler/button.md')!.split('## Hareket')[1]!;
-  assert.match(button, /title="React"[\s\S]*var\(--ds-motion-/);
+  assert.match(button, /title="React"[\s\S]*var\(--tg-motion-/);
   assert.match(button, /title="React Native"[\s\S]*@tofygo\/react-native/);
 });
 

@@ -55,11 +55,17 @@ function addresses(): string[] {
   );
 }
 
+/** Sayfaların andığı ama klasörde olmayan görseller. Bileşenin ya da hikâyenin adı değişince görseli de yeni adla çekilir. */
+function missingPictures(): string[] {
+  const named = under('').filter((path) => path.endsWith('.md')).flatMap((path) => [...readFileSync(book + path, 'utf8').matchAll(/\.gitbook\/(assets\/[^\s"')>]+)/g)].map(([, picture]) => picture!));
+  return [...new Set(named)].filter((picture) => !existsSync(`${book}.gitbook/${picture}`)).map((picture) => `${picture} yok. Çözüm: node apps/kitap/src/gorseller.ts --eksik`);
+}
+
 /** Diskteki kitap ile üretilen arasındaki farklar. */
 export async function stale(): Promise<string[]> {
   const expected = await files();
   const changed = [...expected].filter(([path, content]) => !existsSync(book + path) || readFileSync(book + path, 'utf8') !== content).map(([path]) => path);
-  return [...changed, ...orphans(expected).map((path) => `${path} (kaynağı yok)`), ...addresses()];
+  return [...changed, ...orphans(expected).map((path) => `${path} (kaynağı yok)`), ...addresses(), ...missingPictures()];
 }
 
 if (process.argv[1] === new URL(import.meta.url).pathname) {

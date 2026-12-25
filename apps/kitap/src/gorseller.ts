@@ -4,10 +4,12 @@
 //   --site dist-site                                          derlenmiş site (önce: node scripts/build-site.ts)
 //   --yalniz kapak|kural|parca|sahne                          yalnızca bir tür
 //   --eksik                                                   yalnızca dosyası olmayanlar
+// Gözle aynı kalan görsel yeniden yazılmaz: depo her çekimde büyümez. Hepsi çekilince artık yazılmayan eski görseller silinir.
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, unlinkSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import type { Browser, Locator, Page } from 'playwright';
+import { PNG } from 'pngjs';
 import { chromium, chromiumOptions } from '../../../scripts/lib/browser.ts';
 import type { ComponentDoc } from '../../docs/src/doc.ts';
 import { components, root } from '../../../scripts/lib/components.ts';
@@ -40,6 +42,18 @@ let failed = 0;
 /** Rengi en çok sapan görsel, 0-255. */
 let worst = { file: '', error: 0 };
 let written = 0;
+/** Bu koşuda çekilen her görsel. Tam koşudan sonra burada olmayan dosya eskidir. */
+const taken = new Set<string>();
+
+/** İki görsel gözle aynı mı? Yazı kenarındaki küçük fark sayılmaz. */
+function looksSame(old: Buffer, next: Buffer): boolean {
+  if (old.equals(next)) return true;
+  const [a, b] = [PNG.sync.read(old), PNG.sync.read(next)];
+  if (a.width !== b.width || a.height !== b.height) return false;
+  let different = 0;
+  for (let at = 0; at < a.data.length; at += 4) if ([0, 1, 2, 3].some((part) => Math.abs(a.data[at + part]! - b.data[at + part]!) > 12)) different++;
+  return different <= Math.max(20, (a.width * a.height) / 5000);
+}
 
 /** Sayfanın zemini, açık ve koyu. */
 const ground = ['light', 'dark'].map((mode) => valueOf('surface.canvas', mode));
@@ -63,6 +77,8 @@ async function save(page: Page, png: Buffer, file: string): Promise<void> {
   const corner = `#${bytes.toString('hex', 0, 3)}`;
   const { file: small, error } = png8(new Uint32Array(new Uint8Array(bytes).buffer), width, height, ground.includes(corner));
   if (error > worst.error) worst = { file, error };
+  taken.add(file);
+  if (existsSync(assets + file) && looksSame(readFileSync(assets + file), small)) return;
   mkdirSync(dirname(assets + file), { recursive: true });
   writeFileSync(assets + file, small);
   written++;
@@ -326,6 +342,11 @@ const browser = await chromium.launch(chromiumOptions);
 // Bilgisayarda başka işler de çalışır: aynı anda en çok üç sayfa.
 await Promise.all([worker(browser, () => jobs.shift()), worker(browser, () => jobs.shift()), worker(browser, () => jobs.pop())]);
 await dropTwins(await browser.newPage());
+if (!failed && only.length === 0 && !options.yalniz && !options.eksik)
+  for (const entry of readdirSync(assets, { withFileTypes: true, recursive: true })) {
+    const file = `${entry.parentPath}/${entry.name}`.replaceAll('//', '/');
+    if (entry.isFile() && entry.name.endsWith('.png') && !taken.has(file.slice(assets.length))) unlinkSync(file);
+  }
 await browser.close();
 served.close();
 const total = size(assets);

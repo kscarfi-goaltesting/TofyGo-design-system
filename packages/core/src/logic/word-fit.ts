@@ -1,4 +1,5 @@
-import { letterGroupOf, letterShape } from '@ds/brand';
+import { letterShape } from '@ds/brand';
+import { letterGroupOf } from '@ds/brand/letters';
 
 /** Kalın yazıda sıradan bir harfin eni, yazı boyunun katı. Derleme markanın fontunda ölçer. */
 export const letterWidth = letterShape.strong;

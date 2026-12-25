@@ -2,7 +2,6 @@ import * as own from '../generated/index.js';
 import { brandedWith } from './branded.ts';
 import type { Brand, Character, EmblemShape, EmblemWindow, LetterShape, LogoShape, Segment } from './types.ts';
 
-export { letterGroupOf } from './letters.ts';
 export type { Brand, Character, EmblemShape, EmblemWindow, LetterShape, LogoShape, Segment } from './types.ts';
 
 export const brand = own.brand as Brand;

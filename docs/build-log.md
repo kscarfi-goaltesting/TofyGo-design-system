@@ -4,6 +4,12 @@ Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
 ## Son tur (25 Aralık)
 
+**Kitabın 35 görseli yeni adıyla yoktu.** Bileşenlerin ve örneklerin adı değişti, sayfalar yeni adı anıyordu, görseller eski adla duruyordu. Site ancak derlenirken, on dakika sonra düştü. Tazelik denetimi artık kitapta anılan her görselin dosyasını arıyor ve eksiği saniyede söylüyor. Kural: ad değişince o adı taşıyan dosyalar da listeye girer, yalnızca kod değil.
+
+**Kendi "hepsi" komutum hepsini koşmuyordu.** Çizim, ikon, hareket ve kitap testleri listemde yoktu. Çizim paketinin ilk yükü 9.000 bayt sınırını 80 bayt aşmıştı ve bunu GitHub söyledi. Harf öbekleri artık yalnızca onları okuyan çekirdekte, marka paketinin ayrı bir girişinde. Kural: göndermeden önce `pnpm verify` içindeki adımlar koşulur, elle yazılmış bir liste değil.
+
+**Safari motorunda bir test yanlış şeyi saydı.** Duran çubuğun hareketsiz olduğunu arıyordu; WebKit çubuğun boy değiştirirken yaptığı kısa geçişi de hareket sayıyor. Test artık yalnızca gidip gelen hareketi sayıyor.
+
 **Kurulum yalnızca temiz makinede düştü.** Marka üreticisi hazır metinleri çekirdekten okuyor. Çekirdeğin bir uyarı işlevi de marka adını, yani üreticinin kendi çıktısını okur olmuş. Burada her dosya önceden üretildiği için görünmedi, GitHub'da üç koşu birden düştü. Zincir iki yerden kesildi: beceri adları ve sayı yardımcıları artık hiçbir şey içe aktarmayan iki dosyada. Yeni test, üreticinin okuduğu bütün dosyaları izliyor; ilk koşusunda ikinci zinciri o buldu. Kural: üretici kendi çıktısını okumaz.
 
 **Yüz yirmi belge sayfası sessizce kayboldu.** Öbür markaların derlemesinde belge sayfası istemiyordum; koşulu Storybook'un `tags` satırına yazdım. Storybook o satırı çalıştırmaz, dosyadan okur. İfadeyi anlayamayınca bütün belgeyi bıraktı ve hiçbir hata vermedi. Yayından önce, başka bir şeyin görüntüsünü ararken gördüm. Koşul artık derleme ayarında duruyor. Kural: üretilen sitenin sayfa sayısı, bir önceki derlemeyle yan yana okunur.
