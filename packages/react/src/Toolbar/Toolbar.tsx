@@ -1,6 +1,6 @@
 import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState, type HTMLAttributes, type Ref } from 'react';
-import { fitting, ToolbarTexts, useMessages, type MenuEntry, type ToolbarProps as CoreToolbarProps } from '@tofygo/core';
-import { MoreHorizontalIcon, type IconData } from '@tofygo/icons';
+import { fitting, ToolbarTexts, useMessages, type MenuEntry, type ToolbarProps as CoreToolbarProps } from '@ds/core';
+import { MoreHorizontalIcon, type IconData } from '@ds/icons';
 import { DropdownMenu } from '../DropdownMenu/DropdownMenu.tsx';
 import { Icon } from '../Icon/Icon.tsx';
 import { Tooltip } from '../Tooltip/Tooltip.tsx';
@@ -31,7 +31,7 @@ function Tool({ label, icon, size, onPress, selected, disabled: off, tabIndex, o
     <button
       {...props}
       type="button"
-      className="tg-icon-button tg-toolbar__tool tg-press"
+      className="ds-icon-button ds-toolbar__tool ds-press"
       tabIndex={tabIndex}
       onFocus={onFocus}
       data-variant="quiet"
@@ -66,7 +66,7 @@ export function Toolbar({ label, items, size = 'md', testID, className, id, ref 
     const row = root.current;
     const tool = row?.querySelector<HTMLElement>('button')?.offsetWidth;
     if (!row || !tool) return;
-    separator.current = row.querySelector<HTMLElement>('.tg-toolbar__separator')?.offsetWidth ?? separator.current;
+    separator.current = row.querySelector<HTMLElement>('.ds-toolbar__separator')?.offsetWidth ?? separator.current;
     const next = fitting(items, row.clientWidth, { tool, separator: separator.current, gap: Number.parseFloat(getComputedStyle(row).columnGap) || 0 });
     held.current = row.contains(document.activeElement);
     setCount(next);
@@ -90,7 +90,7 @@ export function Toolbar({ label, items, size = 'md', testID, className, id, ref 
       id={id}
       role="toolbar"
       aria-label={label}
-      className={cx('tg-toolbar', className)}
+      className={cx('ds-toolbar', className)}
       data-size={size}
       data-measuring={count === null || undefined}
       data-testid={testID}
@@ -100,7 +100,7 @@ export function Toolbar({ label, items, size = 'md', testID, className, id, ref 
       }}
     >
       {shown.map((item) => {
-        if (item.type === 'separator') return <span key={item.id} role="separator" aria-orientation="vertical" className="tg-toolbar__separator" />;
+        if (item.type === 'separator') return <span key={item.id} role="separator" aria-orientation="vertical" className="ds-toolbar__separator" />;
         const { id: key, type: _type, ...tool } = item;
         return (
           <Tooltip key={key} content={item.label}>

@@ -45,6 +45,16 @@
         "letterSpacing": "{ref.letter-spacing.0}"
       },
       "$description": "Soru cümlesi"
+    },
+    "question-wide": {
+      "$value": {
+        "fontFamily": "{ref.font-family.text}",
+        "fontSize": "{ref.font-size.22}",
+        "fontWeight": "{ref.font-weight.bold}",
+        "lineHeight": "{ref.line-height.120}",
+        "letterSpacing": "{ref.letter-spacing.0}"
+      },
+      "$description": "Soru cümlesi, 600 px ve daha geniş kapta"
     }
   },
   "measure": {

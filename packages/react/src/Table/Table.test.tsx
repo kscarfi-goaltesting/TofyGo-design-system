@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { page, userEvent } from 'vitest/browser';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { tableSizes, type TableColumn, type TableSort } from '@tofygo/core';
-import { expectNoAxeProblems, render } from '../../test/render.tsx';
+import { tableSizes, type TableColumn, type TableSort } from '@ds/core';
+import { expectNoAxeProblems, render, touchGap, touchSize } from '../../test/render.tsx';
 import { Badge } from '../Badge/Badge.tsx';
 import { Table } from './Table.tsx';
 
@@ -31,7 +31,10 @@ const App = () => {
 
 describe('Table', () => {
   beforeEach(() => page.viewport(1000, 800));
-  afterEach(() => page.viewport(390, 800));
+  afterEach(async () => {
+    document.documentElement.style.fontSize = '';
+    await page.viewport(390, 800);
+  });
 
   it('geniş kapta gerçek tablodur: adı, sütun ve satır başlıkları vardır', async () => {
     const { getByRole, container } = await render(<Table {...base} />, adult);
@@ -44,7 +47,7 @@ describe('Table', () => {
   it.each(tableSizes.flatMap((size) => [false, true].map((selects) => [size, selects] as const)))('%s boyunda satır, rozet varken de token’daki yüksekliktedir (seçme: %s)', async (size, selects) => {
     const withBadge = columns.map((column) => (column.id === 'level' ? { ...column, cell: () => <Badge tone="correct">Easy</Badge> } : column));
     const { container } = await render(<Table {...base} size={size} columns={withBadge} {...(selects && { selected: [], onSelectedChange: () => {} })} />, adult);
-    const wanted = parseFloat(getComputedStyle(container.querySelector('.tg-table')!).getPropertyValue(`--tg-table-row-${size}`));
+    const wanted = parseFloat(getComputedStyle(container.querySelector('.ds-table')!).getPropertyValue(`--ds-table-row-${size}`));
     expect(wanted).toBe({ xs: 40, sm: 48, md: 56 }[size]);
     expect([...container.querySelectorAll('tr')].map((row) => row.getBoundingClientRect().height)).toEqual([wanted, wanted, wanted]);
   });
@@ -97,6 +100,42 @@ describe('Table', () => {
     await userEvent.click(getByRole('checkbox', { name: 'Select Food' }), { force: true });
     await expect.poll(() => document.getAnimations().length).toBe(0);
     await expectNoAxeProblems(container);
+  });
+
+  // 342, 312 ve 272: 390, 360 ve 320 px ekranda 24 px kenar payından kalan yer.
+  it.each([
+    [342, '100%', 1],
+    [312, '100%', 1],
+    [272, '100%', 1],
+    [342, '200%', 2],
+    [272, '200%', 2],
+  ])('kartların üstünde hepsini seçme ile sıralama tek satırdadır, büyük yazıda sıralama alta iner (%i px, yazı %s)', async (width, text, lines) => {
+    await page.viewport(390, 800);
+    document.documentElement.style.fontSize = text;
+    const { getByRole, container } = await render(
+      <div style={{ width }}>
+        <App />
+      </div>,
+      adult,
+    );
+    const all = getByRole('checkbox', { name: 'Select all rows' }).element();
+    const tools = [all, getByRole('button', { name: /^Sort by/ }).element(), getByRole('button', { name: 'Word list, ascending order' }).element()];
+    const middles = tools.map((tool) => tool.getBoundingClientRect()).map(({ top, height }) => Math.round(top + height / 2));
+    expect(new Set(middles).size).toBe(lines);
+    for (const tool of tools) expect(Math.min(...Object.values(touchSize(tool)))).toBeGreaterThanOrEqual(48);
+    expect(touchGap(tools)).toBeGreaterThanOrEqual(8);
+    // Kutu, kartların kutusuyla aynı sütundadır.
+    expect(all.getBoundingClientRect().left).toBe(getByRole('checkbox', { name: 'Select Food' }).element().getBoundingClientRect().left);
+    const table = container.querySelector('.ds-table')!;
+    expect(table.scrollWidth).toBeLessThanOrEqual(width);
+    expect(tools[2]!.getBoundingClientRect().right).toBeLessThanOrEqual(table.getBoundingClientRect().right + 0.5);
+  });
+
+  it('sıralama yoksa hepsini seçme yazısıyla durur', async () => {
+    await page.viewport(390, 800);
+    const plain = columns.map((column) => ({ ...column, sortable: false }));
+    const { getByText } = await render(<Table {...base} columns={plain} selected={[]} onSelectedChange={() => {}} />, adult);
+    expect(getByText('Select all rows').element().getBoundingClientRect().width).toBeGreaterThan(48);
   });
 
   it.each([1000, 390])('beklerken yer tutucu, boşken cümle görünür (%i px)', async (width) => {

@@ -1,54 +1,54 @@
 /* Yuvarlak mikrofon butonu ve altında ne olduğunu söyleyen cümle. Dinlerken arkasındaki zemin sesle büyür. */
-.tg-speak-button {
+.ds-speak-button {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--tg-speak-button-gap);
+  gap: var(--ds-speak-button-gap);
   justify-items: center;
   inline-size: 100%;
-  max-inline-size: var(--tg-speak-button-width);
-  color: var(--tg-text-default);
+  max-inline-size: var(--ds-speak-button-width);
+  color: var(--ds-text-default);
   text-align: center;
-  --_size: var(--tg-speak-button-size-xl);
+  --_size: var(--ds-speak-button-size-xl);
   --_level: 0;
 }
 
-.tg-speak-button:where([data-size='lg']) {
-  --_size: var(--tg-speak-button-size-lg);
+.ds-speak-button:where([data-size='lg']) {
+  --_size: var(--ds-speak-button-size-lg);
 }
 
-.tg-speak-button__stage {
+.ds-speak-button__stage {
   display: grid;
   place-items: center;
-  inline-size: calc(var(--_size) * var(--tg-speak-button-ring-full));
+  inline-size: calc(var(--_size) * var(--ds-speak-button-ring-full));
   aspect-ratio: 1;
 }
 
-.tg-speak-button__ring,
-.tg-speak-button__press {
+.ds-speak-button__ring,
+.ds-speak-button__press {
   grid-area: 1 / 1;
   inline-size: var(--_size);
   block-size: var(--_size);
-  border-radius: var(--tg-radius-full);
+  border-radius: var(--ds-radius-full);
 }
 
-.tg-speak-button__ring {
-  background-color: var(--tg-speak-button-ring);
+.ds-speak-button__ring {
+  background-color: var(--ds-speak-button-ring);
   opacity: 0;
   transform: scale(1);
   transition:
-    opacity var(--tg-motion-fade),
-    transform var(--tg-motion-place);
+    opacity var(--ds-motion-fade),
+    transform var(--ds-motion-place);
 }
 
-.tg-speak-button:where([data-phase='listening']) .tg-speak-button__ring {
+.ds-speak-button:where([data-phase='listening']) .ds-speak-button__ring {
   opacity: 1;
-  transform: scale(calc(var(--tg-speak-button-ring-rest) + var(--_level) * (var(--tg-speak-button-ring-full) - var(--tg-speak-button-ring-rest))));
+  transform: scale(calc(var(--ds-speak-button-ring-rest) + var(--_level) * (var(--ds-speak-button-ring-full) - var(--ds-speak-button-ring-rest))));
   transition:
-    opacity var(--tg-motion-fade),
-    transform var(--tg-motion-state);
+    opacity var(--ds-motion-fade),
+    transform var(--ds-motion-state);
 }
 
-.tg-speak-button__press {
+.ds-speak-button__press {
   display: grid;
   place-items: center;
   margin: 0;
@@ -56,69 +56,101 @@
   border: 0 solid transparent;
   background-color: var(--_fill);
   color: var(--_ink);
-  --_radius: var(--tg-radius-full);
-  --_fill: var(--tg-speak-button-fill);
-  --_pressed: var(--tg-speak-button-pressed);
-  --_ink: var(--tg-speak-button-icon);
+  --_radius: var(--ds-radius-full);
+  --_fill: var(--ds-speak-button-fill);
+  --_pressed: var(--ds-speak-button-pressed);
+  --_ink: var(--ds-speak-button-icon);
 }
 
-.tg-speak-button:where([data-phase='denied'], [data-phase='unavailable']) .tg-speak-button__press {
-  --_fill: var(--tg-speak-button-off-fill);
-  --_pressed: var(--tg-speak-button-off-pressed);
-  --_ink: var(--tg-speak-button-off-icon);
+.ds-speak-button:where([data-phase='denied'], [data-phase='unavailable'], [data-phase='offline']) .ds-speak-button__press {
+  --_fill: var(--ds-speak-button-off-fill);
+  --_pressed: var(--ds-speak-button-off-pressed);
+  --_ink: var(--ds-speak-button-off-icon);
 }
 
-.tg-speak-button:where([data-disabled]) .tg-speak-button__press {
-  --_fill: var(--tg-speak-button-disabled-fill);
-  --_ink: var(--tg-speak-button-disabled-icon);
+.ds-speak-button:where([data-disabled]) .ds-speak-button__press {
+  --_fill: var(--ds-speak-button-disabled-fill);
+  --_ink: var(--ds-speak-button-disabled-icon);
 }
 
-.tg-speak-button__face {
+.ds-speak-button__face {
   display: grid;
   place-items: center;
   animation:
-    tg-settle var(--tg-motion-check) both,
-    tg-fade var(--tg-motion-fade) both;
+    ds-settle var(--ds-motion-check) both,
+    ds-fade var(--ds-motion-fade) both;
 }
 
-.tg-speak-button__text {
+.ds-speak-button__text {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--tg-speak-button-text-gap);
+  gap: var(--ds-speak-button-text-gap);
   max-inline-size: 100%;
 }
 
-.tg-speak-button__label {
-  font: var(--tg-speak-button-label);
+.ds-speak-button__label {
+  font: var(--ds-speak-button-label);
   text-wrap: balance;
 }
 
-.tg-speak-button__hint {
-  color: var(--tg-text-soft);
-  font: var(--tg-speak-button-hint);
+.ds-speak-button__line {
+  display: grid;
+  place-items: center;
+}
+
+.ds-speak-button__line:where([data-parts]) {
+  min-block-size: var(--ds-speak-button-part-height);
+}
+
+.ds-speak-button__parts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-speak-button-part-gap);
+  justify-content: center;
+}
+
+.ds-speak-button__part {
+  display: grid;
+  place-items: center;
+  min-block-size: var(--ds-speak-button-part-height);
+  padding-inline: var(--ds-speak-button-part-padding);
+  border-radius: var(--ds-speak-button-part-radius);
+  background-color: var(--ds-speak-button-part-fill);
+  color: var(--ds-speak-button-part-text);
+  font: var(--ds-speak-button-part-type);
+  animation: ds-fade var(--ds-motion-fade) both;
+}
+
+.ds-speak-button__hint {
+  color: var(--ds-text-soft);
+  font: var(--ds-speak-button-hint);
   text-wrap: balance;
 }
 
-.tg-speak-button__hint:where([data-hidden]) {
+.ds-speak-button__hint:where([data-hidden]) {
   visibility: hidden;
 }
 
-.tg-speak-button__note {
-  color: var(--tg-text-soft);
-  font: var(--tg-speak-button-note);
+.ds-speak-button__note {
+  color: var(--ds-text-soft);
+  font: var(--ds-speak-button-note);
   text-wrap: balance;
 }
 
 @media (forced-colors: active) {
-  .tg-speak-button__press {
-    border: var(--tg-line-width-control) solid ButtonText;
+  .ds-speak-button__press {
+    border: var(--ds-line-width-control) solid ButtonText;
   }
 
-  .tg-speak-button:where([data-phase='listening']) .tg-speak-button__press {
-    border: var(--tg-line-width-selected) solid Highlight;
+  .ds-speak-button:where([data-phase='listening']) .ds-speak-button__press {
+    border: var(--ds-line-width-selected) solid Highlight;
   }
 
-  .tg-speak-button:where([data-disabled]) .tg-speak-button__press {
+  .ds-speak-button__part {
+    border: var(--ds-line-width-control) solid CanvasText;
+  }
+
+  .ds-speak-button:where([data-disabled]) .ds-speak-button__press {
     border-color: GrayText;
     color: GrayText;
   }

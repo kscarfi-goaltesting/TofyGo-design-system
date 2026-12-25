@@ -47,7 +47,7 @@ describe('Popover', () => {
     await userEvent.click(getByRole('button', { name: 'About this word' }));
     const dialog = page.getByRole('dialog', { name: 'Suitcase' });
     await expect.element(dialog).toHaveAttribute('data-form', 'sheet');
-    await expect.poll(() => dialog.element().querySelector('.tg-overlay__panel')!.getBoundingClientRect().bottom).toBeCloseTo(760, 0);
+    await expect.poll(() => dialog.element().querySelector('.ds-overlay__panel')!.getBoundingClientRect().bottom).toBeCloseTo(760, 0);
   });
 
   it('dışarıdan yönetilir ve erişilebilirlik sorunu yoktur', async () => {

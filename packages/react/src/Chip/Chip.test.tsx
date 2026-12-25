@@ -1,4 +1,4 @@
-import { StarIcon } from '@tofygo/icons';
+import { StarIcon } from '@ds/icons';
 import { userEvent } from 'vitest/browser';
 import { describe, expect, it, vi } from 'vitest';
 import { expectNoAxeProblems, render, touchGap, touchSize } from '../../test/render.tsx';
@@ -14,7 +14,7 @@ describe('Chip', () => {
 
   it('seçilir, bırakılır ve genişliği değişmez', async () => {
     const onChange = vi.fn();
-    const { getByRole, onSound } = await render(<Chip onChange={onChange}>Animals</Chip>);
+    const { getByRole, play } = await render(<Chip onChange={onChange}>Animals</Chip>);
     const chip = getByRole('button', { name: 'Animals' });
     const width = chip.element().getBoundingClientRect().width;
     await expect.element(chip).toHaveAttribute('aria-pressed', 'false');
@@ -23,7 +23,7 @@ describe('Chip', () => {
     expect(chip.element().getBoundingClientRect().width).toBe(width);
     await userEvent.click(chip);
     expect(onChange.mock.calls).toEqual([[true], [false]]);
-    expect(onSound.mock.calls).toEqual([['select'], ['select']]);
+    expect(play.mock.calls).toEqual([['select'], ['select']]);
   });
 
   it('klavyeyle seçilir', async () => {

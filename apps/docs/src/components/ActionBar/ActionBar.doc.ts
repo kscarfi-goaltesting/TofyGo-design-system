@@ -12,9 +12,9 @@ export default {
   anatomy: {
     story: 'WithSecondary',
     parts: [
-      { name: 'Çubuk', selector: '.tg-action-bar', text: 'Ekranın iki kenarına kadar uzanır.' },
-      { name: 'İkincil buton', selector: '.tg-action-bar__secondary', text: 'En çok bir tane. Ana butondan önce gelir.' },
-      { name: 'Ana buton', selector: '.tg-action-bar__main', text: 'Ekranın tek dolu butonu.' },
+      { name: 'Çubuk', selector: '.ds-action-bar', text: 'Ekranın iki kenarına kadar uzanır.' },
+      { name: 'İkincil buton', selector: '.ds-action-bar__secondary', text: 'En çok bir tane. Ana butondan önce gelir.' },
+      { name: 'Ana buton', selector: '.ds-action-bar__main', text: 'Ekranın tek dolu butonu.' },
     ],
   },
   rules: [
@@ -34,8 +34,12 @@ export default {
     { topic: 'Hata hâli', text: 'Çubuk hatayı göstermez. Eksik alan kendi mesajını taşır, buton yeniden basılır kalır.' },
   ],
   motion: {
-    story: 'OnAPage',
-    moments: [{ when: 'Ekran açılınca ve içerik kayınca', what: 'Hareket yoktur; ana iş hep aynı yerdedir.', tokens: [] }],
+    story: 'Selecting',
+    moments: [
+      { when: 'İş sonradan çıkınca', what: 'Çubuk ekranın altından gelir ve belirir. Sayfayla birlikte gelen çubuk kıpırdamaz.', tokens: ['motion.open', 'motion.fade'] },
+      { when: 'İş kalmayınca', what: 'Aşağı iner ve solar. O anda basılmaz olur.', tokens: ['motion.close'] },
+      { when: 'İçerik kayınca', what: 'Hareket yoktur; ana iş hep aynı yerdedir.', tokens: [] },
+    ],
   },
   writing: {
     rules: ['Ana buton tek eylemdir ve kısadır: "Check".', 'İkincil buton da bir eylemdir: "Skip", "Listen".'],

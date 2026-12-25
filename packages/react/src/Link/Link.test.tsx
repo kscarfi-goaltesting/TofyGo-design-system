@@ -22,12 +22,11 @@ describe('Link', () => {
 
   it('adını ve adresini söyler, dokununca hafif ses ister', async () => {
     const clicks = watchClicks();
-    const { getByRole, onSound, onHaptic } = await render(<Link href="/help">Help pages</Link>);
+    const { getByRole, play } = await render(<Link href="/help">Help pages</Link>);
     const link = getByRole('link', { name: 'Help pages' });
     await expect.element(link).toHaveAttribute('href', '/help');
     await link.click();
-    expect(onSound).toHaveBeenCalledExactlyOnceWith('tap');
-    expect(onHaptic).toHaveBeenCalledExactlyOnceWith('tap');
+    expect(play).toHaveBeenCalledExactlyOnceWith('tap');
     expect(clicks.prevented).toEqual([false]);
     clicks.stop();
   });

@@ -1,8 +1,8 @@
 {
-  "name": "@tofygo/lint",
+  "name": "@ds/lint",
   "version": "1.0.0",
   "private": true,
-  "description": "TofyGo lint kuralları: ham değer, bilinmeyen token, yasak kalıp ve kelime. ESLint, Stylelint ve düz metin.",
+  "description": "Tasarım sisteminin lint kuralları: ham değer, bilinmeyen token, yasak kalıp ve kelime. ESLint, Stylelint ve düz metin.",
   "license": "UNLICENSED",
   "type": "module",
   "exports": {
@@ -20,7 +20,8 @@
     "test": "node --test \"test/*.test.js\""
   },
   "dependencies": {
-    "@tofygo/tokens": "workspace:*"
+    "@ds/brand": "workspace:*",
+    "@ds/tokens": "workspace:*"
   },
   "peerDependencies": {
     "eslint": "^10.0.0",

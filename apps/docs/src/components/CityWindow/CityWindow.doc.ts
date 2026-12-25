@@ -6,15 +6,15 @@ export default {
   whenNot: [
     { text: 'Şehirler arasından seçim yapılacaksa', use: 'JourneyMap' },
     { text: 'Biten şehir gösterilecekse', use: 'Stamp' },
-    { text: 'Becerilerin ilerlemesi gösterilecekse', use: 'PawProgress' },
+    { text: 'Becerilerin ilerlemesi gösterilecekse', use: 'SkillProgress' },
   ],
   anatomy: {
     story: 'Default',
     width: 520,
     parts: [
-      { name: 'Şehrin parmağı', selector: '.tg-paw-window__toe[data-own]', text: 'İçine girilecek şehir. Günün hangi saatiyse o parmakta durur.' },
-      { name: 'Öbür parmaklar', selector: '.tg-paw-window__toe:not([data-own])', text: 'Soldan sağa sabah, öğle, öğleden sonra ve akşam.' },
-      { name: 'Yastık', selector: '.tg-city-window__name', text: 'Düz mor. Üstünde şehrin adı yazar. Sığmayan ad patinin altına iner.' },
+      { name: 'Şehrin parmağı', selector: '.ds-emblem-window__segment[data-own]', text: 'İçine girilecek şehir. Günün hangi saatiyse o parmakta durur.' },
+      { name: 'Öbür parmaklar', selector: '.ds-emblem-window__segment:not([data-own])', text: 'Soldan sağa sabah, öğle, öğleden sonra ve akşam.' },
+      { name: 'Yastık', selector: '.ds-city-window__name', text: 'Düz mor. Üstünde şehrin adı yazar. Sığmayan ad patinin altına iner.' },
     ],
   },
   rules: [
@@ -48,5 +48,5 @@ export default {
     says: ['Open London, button'],
     notes: ['Parmaklardaki şehirler süstür, okunmaz.', 'Hareketi azaltan çocukta şehir hemen açılır.'],
   },
-  related: ['JourneyMap', 'Stamp', 'PawProgress', 'TofyStage'],
+  related: ['JourneyMap', 'Stamp', 'SkillProgress', 'CharacterStage'],
 } satisfies ComponentDoc;

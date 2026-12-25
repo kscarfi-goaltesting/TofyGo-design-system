@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { tofyMotionNames } from '@tofygo/core';
-import { Button, SegmentedControl } from '@tofygo/react';
-import manifest from '@tofygo/motion/manifest.json';
+import { characterMotionNames } from '@ds/core';
+import { Button, SegmentedControl } from '@ds/react';
+import manifest from '@ds/motion/manifest.json';
 import sizes from '../../../../docs/boyutlar.json';
 import { kebab } from '../doc/data.ts';
 import { List } from '../doc/kit.tsx';
@@ -71,7 +71,7 @@ function Components() {
   );
 }
 
-const motions = manifest.motions.filter(({ name }) => (tofyMotionNames as readonly string[]).includes(name)).map(({ size }) => size.lottie.gzip / 1024);
+const motions = manifest.motions.filter(({ name }) => (characterMotionNames as readonly string[]).includes(name)).map(({ size }) => size.lottie.gzip / 1024);
 const when = [
   { title: 'İlk açılışta', items: ['Ekrandaki bileşenlerin kodu', 'Tek stil dosyası', 'İki dil için üç font dosyası'] },
   { title: 'Ekrana gelince', items: [`Tofy’nin oynatıcısı ve bir hareketi (${kb(Math.min(...motions))} ile ${kb(Math.max(...motions))} arası)`, 'Damga, şehir ve kelime çizimi', 'Aşağıda kalan fotoğraf'] },
@@ -82,7 +82,7 @@ export function PerformancePage() {
   return (
     <Page
       hero={
-        <Hero tone="mint" group="Temeller" title="Performans">
+        <Hero tone="success" group="Temeller" title="Performans">
           <p>Çocuk beklemez. Ekran önce açılır, süs sonra gelir.</p>
         </Hero>
       }
@@ -108,7 +108,7 @@ export function PerformancePage() {
 
       <Section id="ayir" title="Ağır ekranı ayrı yükleyin" lead="Takvim, tablo ve uzun listeli seçim yetişkin ekranındadır. Çocuğun indirdiği dosyaya girmesin.">
         <div className="doc-pair">
-          <Snippet title="Web" text={"const Report = lazy(() => import('./Report.tsx'));\n\n<Suspense fallback={<LoadingPaws />}>\n  <Report />\n</Suspense>"} />
+          <Snippet title="Web" text={"const Report = lazy(() => import('./Report.tsx'));\n\n<Suspense fallback={<LoadingState />}>\n  <Report />\n</Suspense>"} />
           <Snippet title="Expo Router" text={"// app/family/report.tsx\n// Her rota kendi dosyasıdır; ekran açılınca yüklenir.\nexport { Report as default } from '../../screens/Report';"} />
         </div>
       </Section>

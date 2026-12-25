@@ -11,8 +11,8 @@ export default {
   ],
   anatomy: {
     parts: [
-      { name: 'Görsel', selector: '.tg-image', text: 'Köşesi 24 px. Yeri yüklenmeden önce ayrılır.' },
-      { name: 'Cümle', selector: '.tg-learning-image__caption', text: 'Görselin altında gerçek yazıdır. Resmin içine yazılmaz.' },
+      { name: 'Görsel', selector: '.ds-image', text: 'Köşesi 24 px. Yeri yüklenmeden önce ayrılır.' },
+      { name: 'Cümle', selector: '.ds-learning-image__caption', text: 'Görselin altında gerçek yazıdır. Resmin içine yazılmaz.' },
     ],
   },
   rules: [

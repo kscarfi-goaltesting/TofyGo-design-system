@@ -11,9 +11,9 @@ export default {
   anatomy: {
     story: 'NewPassword',
     parts: [
-      { name: 'Etiket', selector: '.tg-field__label', text: 'Hangi şifre olduğunu söyler.' },
-      { name: 'Göster', selector: '.tg-field-action', text: 'Yazılanı açar ve kapatır. Odak yerinde kalır.' },
-      { name: 'Kurallar', selector: '.tg-password-field__rules', text: 'Baştan görünür, yazdıkça işaretlenir.' },
+      { name: 'Etiket', selector: '.ds-field__label', text: 'Hangi şifre olduğunu söyler.' },
+      { name: 'Göster', selector: '.ds-field-action', text: 'Yazılanı açar ve kapatır. Odak yerinde kalır.' },
+      { name: 'Kurallar', selector: '.ds-password-field__rules', text: 'Baştan görünür, yazdıkça işaretlenir.' },
     ],
   },
   rules: [
@@ -29,7 +29,7 @@ export default {
     { topic: 'Dar kap', text: 'Kabının genişliğini doldurur. Göster butonu sonda kalır, kurallar alt alta iner.' },
     { topic: 'Uzun metin', text: 'Şifre tek satırda kalır, yazdıkça kayar. Göster butonu hep görünür.' },
     { topic: 'Boş hâl', text: 'Kurallar yazmadan önce de görünür, hiçbiri işaretli değildir.' },
-    { topic: 'Hata hâli', text: '`status="not-yet"` ile kenar, ikon ve `message` birlikte gelir. Yazılan silinmez.' },
+    { topic: 'Hata hâli', text: '`status="danger"` ile kırmızı kenar, ikon ve `message` birlikte gelir. Yazılan silinmez.' },
   ],
   motion: { moments: [{ when: 'Kural sağlanınca', what: 'Boş yuvarlak solar, yeşil onay oturur.', tokens: ['motion.fade', 'motion.check'] }] },
   writing: {

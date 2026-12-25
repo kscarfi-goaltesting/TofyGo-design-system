@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { ActionBar, AspectRatio, Button, KeyboardAwareForm, PageHeader, SafeAreaScreen, Surface, Text, TextField } from '@tofygo/ui';
+import { ActionBar, AspectRatio, Button, KeyboardAwareForm, PageHeader, SafeAreaScreen, Surface, Text, TextField } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 const Phone = ({ children }: { children: ReactNode }) => (
@@ -69,7 +69,7 @@ export default {
       <Phone>
         <KeyboardAwareForm
           footer={
-            <Surface tone="morning" padding="md">
+            <Surface tone="page" padding="md">
               <Text>Children see this name. You can change it later in settings.</Text>
               <Button fullWidth>Save</Button>
             </Surface>

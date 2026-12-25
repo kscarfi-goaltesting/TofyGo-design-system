@@ -11,11 +11,11 @@ export default {
   anatomy: {
     story: 'Default',
     parts: [
-      { name: 'Başlık', selector: '.tg-heading', text: 'Neyin dinlendiği.' },
-      { name: 'Çubuk', selector: '.tg-scrubber__lane', text: 'Sürüklenir ya da dokunulur. Ses parmak kalkınca oraya gider.' },
-      { name: 'Oynat', selector: '.tg-play-button', text: '64 ya da 80 px. Çalarken durdurur, bitince baştan başlatır.' },
-      { name: 'On saniye', selector: '.tg-jump-button', text: 'Sürüklemenin buton karşılığı.' },
-      { name: 'Hız ve metin', selector: '.tg-audio-player__extras', text: 'Hız sırayla değişir. Metin aynı yerde açılır.' },
+      { name: 'Başlık', selector: '.ds-heading', text: 'Neyin dinlendiği.' },
+      { name: 'Çubuk', selector: '.ds-scrubber__lane', text: 'Sürüklenir ya da dokunulur. Ses parmak kalkınca oraya gider.' },
+      { name: 'Oynat', selector: '.ds-play-button', text: '64 ya da 80 px. Çalarken durdurur, bitince baştan başlatır.' },
+      { name: 'On saniye', selector: '.ds-jump-button', text: 'Sürüklemenin buton karşılığı.' },
+      { name: 'Hız ve metin', selector: '.ds-audio-player__extras', text: 'Hız sırayla değişir. Metin aynı yerde açılır.' },
     ],
   },
   rules: [
@@ -29,7 +29,7 @@ export default {
     { topic: 'Başka bir ses başlayınca', text: 'Hikâye durur, yeri kaybolmaz.' },
     { topic: 'Hata hâli', text: 'Ses gelmezse ne olduğu yazar. Oynat butonu kaldığı yerden yeniden dener, metin yine okunur.' },
     { topic: 'Dar kap', text: 'Alt butonlar alt satıra iner. Geniş yerde `md` en çok 480, `lg` en çok 640 px olur.' },
-    { topic: 'Native', text: 'Sesi çalan parçayı uygulama `TofyProvider` ile verir. Sürükleme için uygulamanın kökünde Gesture Handler bulunur.' },
+    { topic: 'Native', text: 'Sesi çalan parçayı uygulama `AppProvider` ile verir. Sürükleme için uygulamanın kökünde Gesture Handler bulunur.' },
     { topic: 'Uzun metin', text: 'Başlık alt satıra iner. Hikâyenin yazısı butonla açılır ve oynatıcının altında uzar.' },
   ],
   motion: {

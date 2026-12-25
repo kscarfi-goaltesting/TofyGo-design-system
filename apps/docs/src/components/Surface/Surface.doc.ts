@@ -11,9 +11,9 @@ export default {
   anatomy: {
     story: 'Passport',
     parts: [
-      { name: 'Yüzey', selector: '.tg-surface', text: 'Tek renk. Geçişli renk ve gölge yoktur.' },
-      { name: 'Dev iz', selector: '.tg-surface__paw', text: 'Bir köşeden taşar. Yüzeyde bir tanedir, yazının altına gelmez.' },
-      { name: 'İçerik', selector: '.tg-surface__content', text: 'Yüzeyin temasına kendiliğinden geçer.' },
+      { name: 'Yüzey', selector: '.ds-surface', text: 'Tek renk. Geçişli renk ve gölge yoktur.' },
+      { name: 'Dev iz', selector: '.ds-surface__emblem', text: 'Bir köşeden taşar. Yüzeyde bir tanedir, yazının altına gelmez.' },
+      { name: 'İçerik', selector: '.ds-surface__content', text: 'Yüzeyin temasına kendiliğinden geçer.' },
     ],
   },
   rules: [

@@ -5,7 +5,7 @@ export type AudioPlayerSize = (typeof audioPlayerSizes)[number];
 
 /** Uzun ses ve hikâye. Tek kelime için AudioButton kullanılır. */
 export interface AudioPlayerProps extends CommonProps {
-  /** Dinlenenin adı. */
+  /** Hikâyenin ya da şarkının adı: "The little seal". Çaların başlığı olur. */
   title: string;
   /** Ses dosyasının yeri. */
   source: AudioSource;

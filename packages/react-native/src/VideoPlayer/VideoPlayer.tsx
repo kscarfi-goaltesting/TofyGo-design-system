@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { Image, StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { useAudioPlayer, useLoadingDelay, useMediaControls, useMessages, videoJump, VideoPlayerTexts, warnOnce, type CreateAudio, type CreateVideo, type VideoAdapter, type VideoPlayerProps as CoreVideoPlayerProps } from '@tofygo/core';
-import { FullScreenIcon, ListenIcon, SoundOffIcon, SubtitlesIcon } from '@tofygo/icons';
+import { useAudioPlayer, useLoadingDelay, useMediaControls, useMessages, videoJump, VideoPlayerTexts, warnOnce, type CreateAudio, type CreateVideo, type VideoAdapter, type VideoPlayerProps as CoreVideoPlayerProps } from '@ds/core';
+import { FullScreenIcon, ListenIcon, SoundOffIcon, SubtitlesIcon } from '@ds/icons';
 import { Heading } from '../Heading/Heading.tsx';
 import { IconButton } from '../IconButton/IconButton.tsx';
 import { Surface } from '../Surface/Surface.tsx';
-import { useTofy, useTokens } from '../TofyProvider/context.ts';
+import { useApp, useTokens } from '../AppProvider/context.ts';
 import { useAnnounceChange } from '../internal/announce.ts';
 import { useCaption } from '../internal/captions.ts';
 import { useRowItem, useUpTo } from '../internal/container.tsx';
@@ -19,14 +19,14 @@ import { Scrubber } from '../internal/scrubber.tsx';
 export interface VideoPlayerProps extends CoreVideoPlayerProps, NativeProps {}
 
 const missingVideo: CreateVideo = (_source, emit) => {
-  warnOnce('video:missing', 'Native\'de videoyu uygulama oynatır. TofyProvider\'a `createVideo` ver, örneğin expo-video ile.');
+  warnOnce('video:missing', 'Native\'de videoyu uygulama oynatır. AppProvider\'a `createVideo` ver, örneğin expo-video ile.');
   const nothing = () => {};
   return { view: null, play: () => emit({ type: 'error' }), pause: nothing, seek: nothing, setRate: nothing, setMuted: nothing, dispose: nothing };
 };
 
 export function VideoPlayer({ title, source, captions, poster, onEnd, size = 'md', testID, style, ref }: VideoPlayerProps) {
   const messages = useMessages(VideoPlayerTexts);
-  const { createVideo = missingVideo } = useTofy();
+  const { createVideo = missingVideo } = useApp();
   const t = useTokens();
   const token = t.videoPlayer;
   const rowItem = useRowItem();
@@ -75,8 +75,8 @@ export function VideoPlayer({ title, source, captions, poster, onEnd, size = 'md
   };
   return (
     <View ref={ref} testID={testID} role="group" aria-label={title} onStartShouldSetResponderCapture={wake} style={[full ? [rowItem, styles.full] : upTo, style]}>
-      {/* Kapak görseli yoksa bütün kart tek gece yüzeyidir ve köşesinden dev pati izi taşar. */}
-      <Surface tone="night" paw={poster === undefined && !started ? 'top-right' : 'none'} rounded={!full} fill={full} padding="none">
+      {/* Kapak görseli yoksa bütün kart tek gece yüzeyidir ve köşesinden dev amblem taşar. */}
+      <Surface tone="finale" emblem={poster === undefined && !started ? 'top-right' : 'none'} rounded={!full} fill={full} padding="none">
         <View
           style={[
             styles.picture,

@@ -12,11 +12,11 @@ export default {
   anatomy: {
     story: 'Filled',
     parts: [
-      { name: 'Etiket', selector: '.tg-field__label', text: 'Ne yazılacağı. Hep görünür.' },
-      { name: 'İpucu', selector: '.tg-field__description', text: 'Enter ile eklendiğini söyler. Kendi açıklaman varsa yerini ona bırakır, okuyucu yine duyar.' },
-      { name: 'Eklenen', selector: '.tg-tag-input__tag', text: 'Yazılanın eklenmiş hâli.' },
-      { name: 'Kaldır', selector: '.tg-tag-input__remove', text: 'Yalnızca o etiketi kaldırır.' },
-      { name: 'Alan', selector: '.tg-field__control', text: 'Sıradaki etiket burada yazılır.' },
+      { name: 'Etiket', selector: '.ds-field__label', text: 'Ne yazılacağı. Hep görünür.' },
+      { name: 'İpucu', selector: '.ds-field__description', text: 'Enter ile eklendiğini söyler. Kendi açıklaman varsa yerini ona bırakır, okuyucu yine duyar.' },
+      { name: 'Eklenen', selector: '.ds-tag-input__tag', text: 'Yazılanın eklenmiş hâli.' },
+      { name: 'Kaldır', selector: '.ds-tag-input__remove', text: 'Yalnızca o etiketi kaldırır.' },
+      { name: 'Alan', selector: '.ds-field__control', text: 'Sıradaki etiket burada yazılır.' },
     ],
   },
   rules: [
@@ -36,10 +36,12 @@ export default {
     { topic: 'Boş hâl', text: 'Etiket yokken `placeholder` ve altında “Press Enter after each one.” görünür.' },
   ],
   motion: {
-    story: 'Suggestions',
+    story: 'Filled',
     moments: [
-      { when: 'Eklenince ya da kaldırılınca', what: 'Hareket yoktur; yazan kişi beklemez.', tokens: [] },
-      { when: 'Öneri çıkınca', what: 'Web’de liste alanın altından iner.', tokens: ['motion.open', 'motion.fade'] },
+      { when: 'Etiket eklenince ya da geri gelince', what: 'Yerine küçükten büyüyüp oturur. Sonrakiler ona yer açar.', tokens: ['motion.place', 'motion.fade'] },
+      { when: 'Etiket kaldırılınca', what: 'Yerini hemen boşaltır, küçülür ve solar.', tokens: ['motion.close'] },
+      { when: 'Etiketler yer değiştirince', what: 'Kalan etiketler ve yazılan yer, eski yerinden yenisine kayar. Hızlı eklemede hareket yarıda kesilir, zıplamaz.', tokens: ['motion.slide'] },
+      { when: 'Öneri çıkınca', what: 'Web’de liste alandan büyüyerek açılır.', tokens: ['motion.open', 'motion.fade'] },
     ],
   },
   writing: {

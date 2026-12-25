@@ -10,4 +10,9 @@ name: TextField’a yazılır
 - inputText: ada@example.com
 - assertVisible: .*ada@example.com.*
 - takeScreenshot: yazi-alani
-- hideKeyboard
+# iOS'ta deneme aracı klavyeyi kapatamıyor: alan tek satırdır, klavyede "bitti" tuşu bulamaz.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - hideKeyboard

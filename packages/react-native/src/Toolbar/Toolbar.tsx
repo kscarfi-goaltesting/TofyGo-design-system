@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { fitting, ToolbarTexts, useMessages, type MenuEntry, type ToolbarProps as CoreToolbarProps } from '@tofygo/core';
-import { MoreHorizontalIcon } from '@tofygo/icons';
+import { fitting, ToolbarTexts, useMessages, type MenuEntry, type ToolbarProps as CoreToolbarProps } from '@ds/core';
+import { MoreHorizontalIcon } from '@ds/icons';
 import { DropdownMenu } from '../DropdownMenu/DropdownMenu.tsx';
 import { IconButton } from '../IconButton/IconButton.tsx';
-import { useTokens } from '../TofyProvider/context.ts';
+import { useTokens } from '../AppProvider/context.ts';
 import { Tooltip } from '../Tooltip/Tooltip.tsx';
 import type { NativeProps } from '../internal/native-props.ts';
 import { TriggerProvider } from '../internal/trigger.tsx';

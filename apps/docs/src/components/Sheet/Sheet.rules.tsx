@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
-import type { SheetSize } from '@tofygo/core';
-import { Button, List, ListItem, OverlayPreview, Sheet, Text } from '@tofygo/ui';
+import type { SheetSize } from '@ds/core';
+import { Button, List, ListItem, OverlayPreview, Sheet, Text } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 const draw = (title: string, children: ReactNode, actions?: ReactNode, size?: SheetSize) => (

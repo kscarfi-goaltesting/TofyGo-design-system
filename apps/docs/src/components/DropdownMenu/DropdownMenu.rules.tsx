@@ -1,6 +1,6 @@
-import type { MenuEntry } from '@tofygo/core';
-import { DownloadIcon, EditIcon, PrinterIcon, SendIcon, TrashIcon } from '@tofygo/icons';
-import { Button, DropdownMenu, OverlayPreview, Stack } from '@tofygo/ui';
+import type { MenuEntry } from '@ds/core';
+import { DownloadIcon, EditIcon, PrinterIcon, SendIcon, TrashIcon } from '@ds/icons';
+import { Button, DropdownMenu, OverlayPreview, Stack } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 const onPress = () => {};
@@ -14,10 +14,10 @@ const menu = (items: MenuEntry[]) => (
 const rename: MenuEntry = { id: 'rename', label: 'Rename', icon: EditIcon, onPress };
 const print: MenuEntry = { id: 'print', label: 'Print', icon: PrinterIcon, onPress };
 const send: MenuEntry = { id: 'send', label: 'Send to parents', icon: SendIcon, onPress };
-const remove: MenuEntry = { id: 'delete', label: 'Delete', icon: TrashIcon, tone: 'critical', onPress };
+const remove: MenuEntry = { id: 'delete', label: 'Delete', icon: TrashIcon, tone: 'danger', onPress };
 
 export default {
-  'critical-last': {
+  'danger-last': {
     do: menu([rename, print, remove]),
     dont: menu([rename, { id: 'delete', label: 'Delete', icon: TrashIcon, onPress }, print]),
   },

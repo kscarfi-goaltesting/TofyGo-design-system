@@ -1,6 +1,6 @@
 import { userEvent } from 'vitest/browser';
-import { listItemSizes } from '@tofygo/core';
-import { ListenIcon } from '@tofygo/icons';
+import { listItemSizes } from '@ds/core';
+import { ListenIcon } from '@ds/icons';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { Stack } from '../Stack/Stack.tsx';
@@ -25,7 +25,7 @@ describe('ListItem', () => {
 
   it('satırın tamamı basılır, kenarındaki boşluk da', async () => {
     const onPress = vi.fn();
-    const { getByRole, onSound, onHaptic } = await render(
+    const { getByRole, play } = await render(
       <Stack padding="md">
         <List>
           <ListItem title="Flashcards" onPress={onPress} />
@@ -37,8 +37,7 @@ describe('ListItem', () => {
     await row.click({ position: { x: width - 3, y: height / 2 } });
     await row.click({ position: { x: 3, y: height / 2 } });
     expect(onPress).toHaveBeenCalledTimes(2);
-    expect(onSound).toHaveBeenLastCalledWith('tap');
-    expect(onHaptic).toHaveBeenLastCalledWith('tap');
+    expect(play).toHaveBeenLastCalledWith('tap');
   });
 
   it('klavyeyle gelinir, Enter ve Boşluk aynı işi yapar', async () => {
@@ -95,14 +94,14 @@ describe('ListItem', () => {
   });
 
   it('seçim söylenir, seçilen satırda ok yerine onay işareti durur', async () => {
-    const { container, getByRole, onSound, update } = await render(<ListItem title="Memory Game" selected={false} onPress={noop} />);
+    const { container, getByRole, play, update } = await render(<ListItem title="Memory Game" selected={false} onPress={noop} />);
     await expect.element(getByRole('button')).toHaveAttribute('aria-pressed', 'false');
     await getByRole('button').click();
-    expect(onSound).toHaveBeenCalledExactlyOnceWith('select');
+    expect(play).toHaveBeenCalledExactlyOnceWith('select');
     await update(<ListItem title="Memory Game" selected onPress={noop} />);
     await expect.element(getByRole('button')).toHaveAttribute('aria-pressed', 'true');
-    expect(container.querySelector('.tg-mark')?.hasAttribute('data-visible')).toBe(true);
-    expect(container.querySelector('.tg-list-item__arrow')).toBeNull();
+    expect(container.querySelector('.ds-mark')?.hasAttribute('data-visible')).toBe(true);
+    expect(container.querySelector('.ds-list-item__arrow')).toBeNull();
     await update(<ListItem title="Memory Game" selected href="/memory" />);
     await expect.element(getByRole('link')).toHaveAttribute('aria-current', 'true');
     await update(<ListItem title="Memory Game" selected />);
@@ -110,9 +109,18 @@ describe('ListItem', () => {
     expect(container.textContent).toContain('(selected)');
   });
 
+  it('seçili satır basılıyken kenarı kaybolmaz: basılı ton kenarın içinde durur', async () => {
+    const { getByRole } = await render(<ListItem title="Memory Game" selected onPress={noop} />);
+    const row = getByRole('button').element();
+    const line = getComputedStyle(row.querySelector('.ds-state')!).borderTopWidth;
+    expect(parseFloat(line)).toBeGreaterThan(0);
+    const { top, left, bottom, right } = getComputedStyle(row, '::before');
+    expect([top, right, bottom, left]).toEqual([line, line, line, line]);
+  });
+
   it('yalnızca okunan satır kontrol değildir, oku yoktur', async () => {
     const { container } = await render(<ListItem title="Students" trailing={12} />);
-    expect(container.querySelector('button, a, .tg-press, .tg-list-item__arrow')).toBeNull();
+    expect(container.querySelector('button, a, .ds-press, .ds-list-item__arrow')).toBeNull();
   });
 
   it('dışarı çıkan satır yeni sekmede açılır; çocuk ekranında basılmaz', async () => {

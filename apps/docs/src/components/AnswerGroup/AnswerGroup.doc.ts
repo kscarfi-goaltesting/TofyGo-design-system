@@ -13,8 +13,8 @@ export default {
     story: 'List',
     width: 320,
     parts: [
-      { name: 'Grup', selector: '.tg-answer-group', text: 'Tek Tab durağıdır. Adı sorunun cümlesidir.' },
-      { name: 'Şık', selector: '.tg-answer-option', text: 'İki ile dört tane. Aralarında 16 px boşluk var.' },
+      { name: 'Grup', selector: '.ds-answer-group', text: 'Tek Tab durağıdır. Adı sorunun cümlesidir.' },
+      { name: 'Şık', selector: '.ds-answer-option', text: 'İki ile dört tane. Aralarında 16 px boşluk var.' },
     ],
   },
   rules: [
@@ -24,7 +24,7 @@ export default {
   ],
   behavior: [
     { topic: 'Sıra', text: 'Birinci yanlışta "yeniden dinle", ikincide ipucu, üçüncüde cevap sakince gösterilir. Sınırlar `hintAfter` ve `revealAfter` ile değişir.' },
-    { topic: 'Çizimli şıklar', text: '`layout="grid"` ile yan yana durur, dar kapta ikişer iner. Yazı büyütülünce tek sütuna iner, kelime bölünmez.' },
+    { topic: 'Çizimli şıklar', text: '`layout="grid"` ile yan yana durur. Dört kart 840 px’ten dar kapta ikişer iner, daha genişinde tek sıra olur. Kart genişledikçe çizim de büyür. Yazı büyütülünce tek sütuna iner, kelime bölünmez.' },
     { topic: 'Dil', text: '`lang` sorunun ve şıkların dilidir, varsayılanı `en`. Klavye ipucu arayüzün dilinde kalır.' },
     { topic: 'Sonuç sunucudaysa', text: '`answer` verilmez. Şık "Checking…" der, sonuç gelince `flow.resolve` çağrılır.' },
     { topic: 'Birlikte çalışma', text: '`useAnswerFlow` sonucunu hem buna hem FeedbackBar’a ver. İkisi aynı anda, doğru sırayla oynar.' },
@@ -35,7 +35,12 @@ export default {
     { topic: 'Boş hâl', text: 'Yoktur: en az iki şık verilir. Soru gelene kadar ekranda `Skeleton` durur.' },
     { topic: 'Hata hâli', text: 'Yanlış şık “Not yet” der, sonra kapanır. Öbürleri açık kalır, puan ve can eksilmez.' },
   ],
-  motion: { moments: [{ when: 'Cevaptan sonra', what: 'Şıklar yerinde kalır. Önce renk, sonra işaret, sonra alttaki çubuk gelir.', tokens: ['delay.answer', 'motion.check'] }] },
+  motion: {
+    moments: [
+      { when: 'Soru gelince', what: 'Şıklar birlikte belirir, teker teker gelmez.', tokens: ['motion.fade'] },
+      { when: 'Cevaptan sonra', what: 'Şıklar yerinde kalır. Önce renk, sonra işaret, sonra alttaki çubuk gelir.', tokens: ['delay.answer', 'motion.check'] },
+    ],
+  },
   writing: {
     rules: ['`label` sorunun kendisidir, şıklardan önce okunur.', 'Şıklar aynı kalıpta yazılır.'],
     examples: [

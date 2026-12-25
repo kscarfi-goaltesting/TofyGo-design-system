@@ -5,7 +5,7 @@ import { Stack } from '../Stack/Stack.tsx';
 import { Text } from '../Text/Text.tsx';
 import { Divider } from './Divider.tsx';
 
-const box = (container: Element) => container.querySelector('.tg-divider')!.getBoundingClientRect();
+const box = (container: Element) => container.querySelector('.ds-divider')!.getBoundingClientRect();
 
 describe('Divider', () => {
   it('ekran okuyucu çizgiyi atlar', async () => {

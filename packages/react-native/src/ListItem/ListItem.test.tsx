@@ -1,8 +1,9 @@
 import { userEvent } from '@testing-library/react-native';
-import { listItemSizes } from '@tofygo/core';
-import { ListenIcon } from '@tofygo/icons';
-import { StyleSheet, View } from 'react-native';
+import { listItemSizes } from '@ds/core';
+import { ListenIcon } from '@ds/icons';
+import { StyleSheet, View, type ViewStyle } from 'react-native';
 import { render } from '../../test/render.tsx';
+import { Timestamp } from '../Timestamp/Timestamp.tsx';
 import { List, ListItem } from './ListItem.tsx';
 
 const user = userEvent.setup();
@@ -11,22 +12,27 @@ const noop = () => {};
 describe('ListItem', () => {
   it('satırın tamamı tek öğedir: adı, açıklaması ve sondaki bilgi birlikte okunur', async () => {
     const onPress = jest.fn();
-    const { getByRole, onSound, onHaptic } = await render(
+    const { getByRole, play } = await render(
       <List label="Settings">
         <ListItem title="Language" description="Buttons and menus" trailing="English" icon={ListenIcon} onPress={onPress} />
       </List>,
     );
     await user.press(getByRole('button', { name: 'Language Buttons and menus English' }));
     expect(onPress).toHaveBeenCalledTimes(1);
-    expect(onSound).toHaveBeenCalledWith('tap');
-    expect(onHaptic).toHaveBeenCalledWith('tap');
+    expect(play).toHaveBeenCalledWith('tap');
+  });
+
+  it('açıklamaya konan zaman açıklamanın boyunda ve rengindedir, satırla birlikte okunur', async () => {
+    const { getByTestId, getByRole } = await render(<ListItem title="Deniz" description={<Timestamp value={new Date(2020, 0, 5, 9)} testID="when" />} onPress={noop} />);
+    expect(StyleSheet.flatten(getByTestId('when').props.style)).toEqual({});
+    expect(getByRole('button', { name: /^Deniz .*2020$/ })).toBeOnTheScreen();
   });
 
   it('seçim söylenir ve seçim sesi ister', async () => {
-    const { getByRole, onSound, update } = await render(<ListItem title="Memory Game" selected={false} onPress={noop} />);
+    const { getByRole, play, update } = await render(<ListItem title="Memory Game" selected={false} onPress={noop} />);
     expect(getByRole('button')).not.toBeSelected();
     await user.press(getByRole('button'));
-    expect(onSound).toHaveBeenCalledWith('select');
+    expect(play).toHaveBeenCalledWith('select');
     await update(<ListItem title="Memory Game" selected onPress={noop} />);
     expect(getByRole('button')).toBeSelected();
   });
@@ -39,6 +45,13 @@ describe('ListItem', () => {
     expect(onPress).not.toHaveBeenCalled();
     expect(row).toBeDisabled();
     expect(row.props.focusable).toBe(true);
+  });
+
+  it('seçili satır basılıyken kenarı kaybolmaz: basılı ton kenarın içinde durur', async () => {
+    const { getByRole } = await render(<ListItem title="Memory Game" selected onPress={noop} />);
+    const [tone, chosen] = getByRole('button').children as { props: object }[];
+    const flat = ({ props }: { props: object }) => StyleSheet.flatten((props as { style: ViewStyle }).style) as ViewStyle;
+    expect(flat(tone!).top).toBe(flat(chosen!).borderWidth);
   });
 
   it('yalnızca okunan satır kontrol değildir ama tek seferde okunur', async () => {

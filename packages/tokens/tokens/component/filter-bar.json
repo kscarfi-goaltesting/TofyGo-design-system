@@ -1,0 +1,46 @@
+{
+  "$description": "FilterBar: listenin üstündeki süzgeçler. Kutusu field.json, satırı option.json, paneli overlay.json içindedir",
+  "filter-bar": {
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.xs}",
+      "$description": "İki süzgeç arası"
+    },
+    "result-gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Sonuç yazısının iki yanı"
+    },
+    "max-width": {
+      "$type": "dimension",
+      "$value": {
+        "value": 320,
+        "unit": "px"
+      },
+      "$description": "Uzun seçim bundan sonra kısalır, sayı yine görünür"
+    },
+    "type": {
+      "$type": "typography",
+      "$value": "{type.control.sm}",
+      "$description": "Kalan sonuç"
+    },
+    "pressed": {
+      "$type": "color",
+      "$value": "{fill.neutral.default}",
+      "$description": "Seçimi olmayan süzgecin basılı tonu"
+    },
+    "chosen": {
+      "$type": "color",
+      "$description": "Seçimi olan süzgeç, seçili Chip ile aynıdır",
+      "fill": {
+        "$value": "{surface.selected}"
+      },
+      "border": {
+        "$value": "{border.selected}"
+      },
+      "pressed": {
+        "$value": "{surface.selected-pressed}"
+      }
+    }
+  }
+}

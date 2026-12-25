@@ -1,9 +1,12 @@
 import { useState } from 'react';
-import type { FieldProps } from '../components/shared.ts';
+import type { FieldProps, FieldStatus } from '../components/shared.ts';
 import { useControllableState } from './controllable.ts';
+import { useFormProblem } from './form.ts';
 
 /** `useTypedValue` ayarları. */
 export interface TypedValueOptions {
+  /** Formdaki adı: yazılan okunamazken form gönderilmez. */
+  name?: string | undefined;
   value?: string | null | undefined;
   defaultValue?: string | null | undefined;
   onChange?: ((value: string | null) => void) | undefined;
@@ -15,6 +18,8 @@ export interface TypedValueOptions {
   refuse: (value: string) => string | undefined;
   /** Yazı okunamayınca görünen cümle. */
   invalid: string;
+  /** Okunamayan yazının sonucu: yetişkinde `danger`, çocukta `not-yet`. */
+  wrong: FieldStatus;
   /** Cümlenin ne zaman çıkacağı. Verilmezse hemen. */
   say?: ((show: () => void) => void) | undefined;
 }
@@ -23,7 +28,7 @@ export interface TypedValueOptions {
  * Elle yazılan tarih ve saat. Yazarken susar; alandan çıkınca ya da Enter'da okur.
  * Okunamayan yazı silinmez: yerinde kalır, altında ne yapılacağı yazar ve değer boşalır, form eskisini göndermez.
  */
-export function useTypedValue({ value, defaultValue, onChange, read, write, refuse, invalid, say = (show) => show() }: TypedValueOptions) {
+export function useTypedValue({ name, value, defaultValue, onChange, read, write, refuse, invalid, wrong, say = (show) => show() }: TypedValueOptions) {
   const [held, setHeld, resetHeld] = useControllableState<string | null>({ value, defaultValue: defaultValue ?? null, onChange });
   const [expected, setExpected] = useState(held);
   const [draft, setDraft] = useState<string | null>(null);
@@ -40,6 +45,7 @@ export function useTypedValue({ value, defaultValue, onChange, read, write, refu
   }
   // Cümle, söylendiği yazıya aittir: yazı değişince ya da gidince o da gider.
   const own = problem?.draft === draft ? problem : undefined;
+  useFormProblem(name, own?.said);
   return {
     value: held,
     text: draft ?? (held === null ? '' : write(held)),
@@ -66,6 +72,6 @@ export function useTypedValue({ value, defaultValue, onChange, read, write, refu
     /** Yazılanın neden olmadığı. Cümle ekrana gelmeden de bellidir: form bu sırada gönderilmez. */
     problem: own?.said,
     /** Alanın söyledikleri: yazılan okunamadıysa uygulamanın cümlesinin yerine bizimki geçer. */
-    result: (field: Pick<FieldProps, 'status' | 'message'>): Pick<FieldProps, 'status' | 'message'> => (own?.shown ? { status: 'not-yet', message: own.said } : { status: field.status, message: field.message }),
+    result: (field: Pick<FieldProps, 'status' | 'message'>): Pick<FieldProps, 'status' | 'message'> => (own?.shown ? { status: wrong, message: own.said } : { status: field.status, message: field.message }),
   };
 }

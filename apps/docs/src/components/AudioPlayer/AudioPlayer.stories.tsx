@@ -1,6 +1,6 @@
-import { audioPlayerSizes, type AudioPlayerProps, type CreateAudio } from '@tofygo/core';
-import { AudioPlayer, Grid, TofyProvider } from '@tofygo/ui';
-import { useEffect, useRef, useState } from 'react';
+import { audioPlayerSizes, type AudioPlayerProps, type CreateAudio } from '@ds/core';
+import { AudioPlayer, Grid, AppProvider } from '@ds/ui';
+import { useCallback, useEffect, useRef, useState, type Ref } from 'react';
 import { silentAudio } from '../../media/demo-sound.ts';
 import type { Meta, StoryObj } from '../../story.ts';
 
@@ -23,8 +23,14 @@ interface ListeningProps extends AudioPlayerProps {
  * Aynı anda tek ses çalar: sayfadaki başka bir örnek bunu durdurduysa ikinci basış yapılmaz. Çalan örnek ise
  * sayfa açılırken durdurulduysa yeniden başlar; sonra durduran kişidir, ona karışmaz.
  */
-function Listening({ playing = false, open = false, ...props }: ListeningProps) {
+function Listening({ playing = false, open = false, ref, ...props }: ListeningProps & { ref?: Ref<unknown> }) {
   const root = useRef<HTMLDivElement>(null);
+  // Hikâye kendi butonlarını bulmak için çalıcıyı tutar; dışarıdan verilen `ref` de onu alır.
+  const both = useCallback((part: HTMLDivElement | null) => {
+    root.current = part;
+    if (typeof ref === 'function') ref(part);
+    else if (ref) ref.current = part;
+  }, [ref]);
   const stopped = useRef(false);
   const [step, setStep] = useState(0);
   const [createAudio] = useState((): CreateAudio => {
@@ -63,9 +69,9 @@ function Listening({ playing = false, open = false, ...props }: ListeningProps) 
     return () => clearTimeout(next);
   }, [step, open, playing]);
   return (
-    <TofyProvider createAudio={createAudio}>
-      <AudioPlayer {...props} ref={root as never} />
-    </TofyProvider>
+    <AppProvider createAudio={createAudio}>
+      <AudioPlayer {...props} ref={both as never} />
+    </AppProvider>
   );
 }
 
@@ -74,7 +80,7 @@ const meta = {
   title: 'Bileşenler/Veri ve içerik/AudioPlayer',
   component: AudioPlayer,
   args: { title: 'The little seal', source: 'the-little-seal.mp3', transcript },
-  render: (args) => <Listening {...args} />,
+  render: (args) => <Listening {...(args as ListeningProps)} />,
 } satisfies Meta<typeof AudioPlayer>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -84,9 +90,9 @@ export const Default: Story = {};
 /** Daha dokunulmamış: süre bilinmez, çubuk ve atlama butonları kapalıdır. */
 export const BeforeSound: Story = {
   render: (args) => (
-    <TofyProvider createAudio={silentAudio(length)}>
+    <AppProvider createAudio={silentAudio(length)}>
       <AudioPlayer {...args} />
-    </TofyProvider>
+    </AppProvider>
   ),
 };
 export const Large: Story = { args: { size: 'lg' } };
@@ -95,9 +101,9 @@ export const OneSpeed: Story = { args: { speeds: [1] } };
 /** Ses gelmezse çubuk değil cümle söyler; yazılı metin yine okunur. */
 export const NoSound: Story = {
   render: () => (
-    <TofyProvider createAudio={(_source, emit) => ({ play: () => emit({ type: 'error' }), pause: () => {}, seek: () => {}, setRate: () => {}, dispose: () => {} })}>
+    <AppProvider createAudio={(_source, emit) => ({ play: () => emit({ type: 'error' }), pause: () => {}, seek: () => {}, setRate: () => {}, dispose: () => {} })}>
       <AudioPlayer title="The little seal" source="the-little-seal.mp3" transcript={transcript} />
-    </TofyProvider>
+    </AppProvider>
   ),
 };
 /** İki boy, yazısı açık, daha dokunulmamış ve çalan hâl. */
@@ -108,9 +114,9 @@ export const Overview: Story = {
         <Listening key={size} size={size} title={`Size ${size}`} source={`${size}.mp3`} transcript={transcript} />
       ))}
       <Listening title="With the words" source="words.mp3" transcript={transcript} open />
-      <TofyProvider createAudio={silentAudio(length)}>
+      <AppProvider createAudio={silentAudio(length)}>
         <AudioPlayer title="Not touched yet" source="new.mp3" transcript={transcript} />
-      </TofyProvider>
+      </AppProvider>
       <Listening title="Playing" source="playing.mp3" transcript={transcript} playing />
     </Grid>
   ),

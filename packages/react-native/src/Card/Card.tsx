@@ -1,8 +1,8 @@
 import { StyleSheet, View } from 'react-native';
-import type { CardProps as CoreCardProps } from '@tofygo/core';
-import { CheckCircleIcon } from '@tofygo/icons';
-import { overrideColors, type Tokens } from '@tofygo/tokens/native';
-import { TokensContext, useTokens } from '../TofyProvider/context.ts';
+import type { CardProps as CoreCardProps } from '@ds/core';
+import { CheckCircleIcon } from '@ds/icons';
+import { overrideColors, type Tokens } from '@ds/tokens/native';
+import { TokensContext, useTokens } from '../AppProvider/context.ts';
 import { ContainerScope, useContainer, useRowItem } from '../internal/container.tsx';
 import { InkContext } from '../internal/ink.ts';
 import { Mark } from '../internal/Mark.tsx';
@@ -17,7 +17,7 @@ export interface CardProps extends CoreCardProps, NativeProps {}
 /** Pasif kartta ikonlar da yazının rengindedir. */
 const inactiveTokens = fromTokens((t: Tokens) => {
   const ink = t.card.disabledText;
-  return overrideColors(t, { 'icon.default': ink, 'icon.primary': ink, 'icon.ink': ink });
+  return overrideColors(t, { 'icon.default': ink, 'icon.primary': ink, 'icon.reward': ink });
 });
 
 /**
@@ -26,7 +26,7 @@ const inactiveTokens = fromTokens((t: Tokens) => {
  */
 export function Card({ children, size = 'lg', onPress, selected, disabled, accessibilityLabel, testID, style, ref }: CardProps) {
   const t = useTokens();
-  const { reached, onLayout } = useContainer();
+  const { reached, onLayout } = useContainer(t.card.padding[size] * 2);
   const rowItem = useRowItem();
   const selectable = selected !== undefined;
   const line = onPress && !disabled ? t.lineWidth.control : 0;
@@ -41,7 +41,7 @@ export function Card({ children, size = 'lg', onPress, selected, disabled, acces
     <ContainerScope reached={reached}>
       <TokensContext value={disabled ? inactiveTokens(t) : t}>
         <InkContext value={disabled ? t.card.disabledText : t.text.default}>
-          {selectable && <StateLayer visible={selected} fill={t.card.selectedFill} border={t.card.selectedBorder} line={t.lineWidth.selected} radius={t.card.radius} boxLine={line} />}
+          {selectable && <StateLayer under visible={selected} fill={t.card.selectedFill} border={t.card.selectedBorder} line={t.lineWidth.selected} radius={t.card.radius} boxLine={line} />}
           <View style={selectable && { paddingEnd: t.size.icon.sm + t.space.xs }}>
             <SurfaceContext value={null}>{children}</SurfaceContext>
           </View>
@@ -62,7 +62,7 @@ export function Card({ children, size = 'lg', onPress, selected, disabled, acces
     );
   return (
     <View onLayout={onLayout} style={[rowItem, style]}>
-      <PressBox ref={ref} testID={testID} onPress={onPress} inactive={disabled} sound={selectable ? 'select' : 'tap'} pressedFill={t.card.pressed} radius={t.card.radius} line={line} aria-label={accessibilityLabel} {...pressedState(selected)} style={box}>
+      <PressBox ref={ref} testID={testID} onPress={onPress} inactive={disabled} moment={selectable ? 'select' : 'tap'} pressedFill={selected ? t.card.selectedPressed : t.card.pressed} radius={t.card.radius} line={line} within={selected ? t.lineWidth.selected - line : 0} aria-label={accessibilityLabel} {...pressedState(selected)} style={box}>
         {inside}
       </PressBox>
     </View>

@@ -1,6 +1,6 @@
 import { use, useRef, useState } from 'react';
-import type { ContextMenuProps as CoreContextMenuProps } from '@tofygo/core';
-import { MoreVerticalIcon } from '@tofygo/icons';
+import type { ContextMenuProps as CoreContextMenuProps } from '@ds/core';
+import { MoreVerticalIcon } from '@ds/icons';
 import { IconButton } from '../IconButton/IconButton.tsx';
 import { cx } from '../internal/cx.ts';
 import { ListContext } from '../internal/list.ts';
@@ -31,7 +31,7 @@ export function ContextMenu({ children, label, items, size = 'md', testID, class
     <Root
       ref={ref as never}
       id={id}
-      className={cx('tg-context-menu', className)}
+      className={cx('ds-context-menu', className)}
       data-testid={testID}
       onContextMenu={(event) => {
         event.preventDefault();
@@ -46,7 +46,7 @@ export function ContextMenu({ children, label, items, size = 'md', testID, class
         openAt(event.currentTarget, { x: left, y: bottom }, 'first');
       }}
     >
-      <div className="tg-context-menu__content">
+      <div className="ds-context-menu__content">
         <ListContext value={false}>{children}</ListContext>
       </div>
       <TriggerProvider

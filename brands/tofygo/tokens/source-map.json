@@ -1,0 +1,42 @@
+{
+  "$description": "Marka kitindeki ad → bizim ham token. Karşılığı olmayanın nedeni `skipped` içindedir.",
+  "map": {
+    "color.passport": "ref.brand.500",
+    "color.passport-dark": "ref.brand.600",
+    "color.passport-deep": "ref.brand.700",
+    "color.night-train": "ref.ink.700",
+    "color.text-soft": "ref.ink.500",
+    "color.street-light": "ref.accent.400",
+    "color.yellow-1": "ref.accent.100",
+    "color.paper": "ref.record.100",
+    "color.morning": "ref.page.100",
+    "color.dusk": "ref.soft.400",
+    "color.lilac-1": "ref.soft.100",
+    "color.lilac-2": "ref.soft.200",
+    "color.lilac-3": "ref.soft.300",
+    "color.city-park": "ref.green.500",
+    "color.green-1": "ref.green.100",
+    "color.green-ink": "ref.green.800",
+    "color.coral-1": "ref.play.100",
+    "color.tofy": "ref.character.500",
+    "color.reef": "ref.drawing.coral",
+    "color.white": "ref.white",
+    "font.title": "ref.font-family.title",
+    "font.text": "ref.font-family.text",
+    "weight.text": "ref.font-weight.regular",
+    "weight.text-bold": "ref.font-weight.bold",
+    "ease.lift": "ref.easing.lift",
+    "ease.press": "ref.easing.press",
+    "ease.settle": "ref.easing.settle",
+    "ease.flow": "ref.easing.flow"
+  },
+  "skipped": {
+    "weight.title": "800 yalnızca 72 px üstünde kullanılır; arayüzde o boyda başlık yok.",
+    "time.lift": "Süreler görev dosyası §10’daki basış bütçesinden gelir, `motion.*` içindedir.",
+    "time.press": "`motion.emblem-press` ile aynı: 80 ms.",
+    "time.settle": "`motion.place` ile aynı: 240 ms.",
+    "time.flow": "`motion.progress` ile aynı: 360 ms.",
+    "time.beat": "`delay.loading-segment` ile aynı: 480 ms.",
+    "time.reduced": "`motion.reduced` ile aynı: 150 ms."
+  }
+}

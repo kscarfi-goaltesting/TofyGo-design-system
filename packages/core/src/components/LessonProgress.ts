@@ -10,4 +10,6 @@ export interface LessonProgressProps extends CommonProps {
   label?: string | undefined;
   /** Yeni göreve geçince değişir; çubuk baştan başlar. */
   lessonId?: string | number | undefined;
+  /** Verilirse çubuğun solunda kapatma butonu çıkar: soru ekranından buradan çıkılır. */
+  onClose?: (() => void) | undefined;
 }

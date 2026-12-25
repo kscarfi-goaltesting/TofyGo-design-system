@@ -4,15 +4,15 @@ export default {
   summary: 'Biten bir görevin dört üzerinden kaç yıldız aldığını gösterir.',
   when: ['Görev bitince sonuç ekranında.', 'Görev listesinde ya da raporda biten görevin yanında.'],
   whenNot: [
-    { text: 'Şehrin becerileri gösterilecekse', use: 'PawProgress' },
+    { text: 'Şehrin becerileri gösterilecekse', use: 'SkillProgress' },
     { text: 'Toplanan bir sayı gösterilecekse', use: 'InkCounter' },
     { text: 'Dersin neresinde olunduğu gösterilecekse', use: 'LessonProgress' },
   ],
   anatomy: {
     story: 'Default',
     parts: [
-      { name: 'Dolu yıldız', selector: '.tg-task-stars__full', text: 'Kazanılan yıldız. Biten görevde en az bir tane vardır.' },
-      { name: 'Yıldızın yeri', selector: '.tg-task-stars__star', text: 'Dört yer hep durur. Boş yıldız açık liladır.' },
+      { name: 'Dolu yıldız', selector: '.ds-task-stars__full', text: 'Kazanılan yıldız. Biten görevde en az bir tane vardır.' },
+      { name: 'Yıldızın yeri', selector: '.ds-task-stars__star', text: 'Dört yer hep durur. Boş yıldız açık liladır.' },
     ],
   },
   rules: [
@@ -31,7 +31,7 @@ export default {
   motion: {
     story: 'Landing',
     moments: [
-      { when: 'Görev bitince', what: 'Yıldızlar soldan sağa, 110 ms arayla yerine oturur.', tokens: ['motion.place', 'delay.toe'] },
+      { when: 'Görev bitince', what: 'Yıldızlar soldan sağa, 110 ms arayla yerine oturur.', tokens: ['motion.place', 'delay.segment'] },
       { when: 'Ekrana dokununca', what: 'Bütün yıldızlar hemen yerindedir.', tokens: [] },
     ],
   },
@@ -47,5 +47,5 @@ export default {
     says: ['3 stars, image'],
     notes: ['Boş yıldızlar okunmaz.', 'Hareketi azaltan çocukta yıldızlar birlikte belirir.'],
   },
-  related: ['PawProgress', 'InkCounter', 'Celebration', 'ReportCard'],
+  related: ['SkillProgress', 'InkCounter', 'Celebration', 'ReportCard'],
 } satisfies ComponentDoc;

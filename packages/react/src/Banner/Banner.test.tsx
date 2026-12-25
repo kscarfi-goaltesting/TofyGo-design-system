@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react';
-import { messageTones } from '@tofygo/core';
+import { messageTones } from '@ds/core';
 import { describe, expect, it, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { expectNoAxeProblems, render, touchSize } from '../../test/render.tsx';
@@ -41,22 +41,21 @@ describe('Banner', () => {
 
   it('kapanınca yerini hemen bırakır, uygulamaya hareket bitince bir kez haber verir', async () => {
     const onClose = vi.fn();
-    const { getByRole, getByText, onSound, onHaptic } = await render(<Page onClose={onClose} />);
+    const { getByRole, getByText, play } = await render(<Page onClose={onClose} />);
     const page = getByText('Choose a city');
     const before = page.element().getBoundingClientRect().top;
     await getByRole('button', { name: 'Close' }).click();
     expect(page.element().getBoundingClientRect().top).toBeLessThan(before);
     await expect.element(getByRole('region')).not.toBeInTheDocument();
     await expect.poll(() => onClose.mock.calls.length).toBe(1);
-    expect(onSound).toHaveBeenCalledWith('tap');
-    expect(onHaptic).toHaveBeenCalledWith('tap');
+    expect(play).toHaveBeenCalledWith('tap');
   });
 
   it('kapanırken ekrana dokunulursa hareket beklenmez', async () => {
     const onClose = vi.fn();
     const { getByRole } = await render(<Page onClose={onClose} />);
     (getByRole('button', { name: 'Close' }).element() as HTMLElement).click();
-    await expect.poll(() => document.querySelector('.tg-banner')?.getAttribute('data-phase')).toBe('closing');
+    await expect.poll(() => document.querySelector('.ds-banner')?.getAttribute('data-phase')).toBe('closing');
     expect(onClose).not.toHaveBeenCalled();
     window.dispatchEvent(new PointerEvent('pointerdown'));
     await vi.waitFor(() => expect(onClose).toHaveBeenCalledOnce(), { timeout: 100, interval: 5 });

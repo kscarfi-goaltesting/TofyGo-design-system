@@ -18,11 +18,11 @@
       "$value": "{space.sm}",
       "$description": "Yatay telefonda çubuk incelir, basılan şık üstünde görünür kalır"
     },
-    "tofy": {
+    "character": {
       "room": {
         "$type": "dimension",
         "$value": "{size.control.lg}",
-        "$description": "Tofy'nin satırda tuttuğu yükseklik: butonunki kadar. Kalanı çubuğun üst kenarından yukarı taşar, çubuk büyümez"
+        "$description": "karakterin satırda tuttuğu yükseklik: butonunki kadar. Kalanı çubuğun üst kenarından yukarı taşar, çubuk büyümez"
       },
       "rise": {
         "$type": "dimension",
@@ -30,21 +30,7 @@
           "value": 56,
           "unit": "px"
         },
-        "$description": "Çubuğun üstünde Tofy'ye ayrılan yer"
-      },
-      "trim": {
-        "$type": "number",
-        "$description": "Tofy karesinin saydam payı, karenin oranı olarak. Kırpılınca ayakları satıra basar, gövdesi butonla aynı sol hizada başlar",
-        "start": {
-          "$value": 0.28
-        },
-        "end": {
-          "$value": 0.25,
-          "$description": "Uzattığı patiye yer kalır"
-        },
-        "bottom": {
-          "$value": 0.1
-        }
+        "$description": "Çubuğun üstünde karaktere ayrılan yer"
       }
     },
     "text-width": {
@@ -53,7 +39,7 @@
         "value": 120,
         "unit": "px"
       },
-      "$description": "Cümle bundan dar kalacaksa Tofy'nin altına iner"
+      "$description": "Cümle bundan dar kalacaksa karakterin altına iner"
     },
     "$type": "color",
     "fill": {

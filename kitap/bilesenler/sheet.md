@@ -1,7 +1,7 @@
 ---
 description: "Ekranın altından gelen, parmakla aşağı çekilerek kapanan panel."
 icon: layer-group
-tone: dusk
+tone: welcome
 keywords:
   - "Sheet"
   - "alttan panel alt panel çekmece"
@@ -65,7 +65,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/sheet/one-layer-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/sheet/one-layer-yap.webp" alt="Yap: Panelin içinde tek bir iş var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/sheet/one-layer-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/sheet/one-layer-yap.png" alt="Yap: Panelin içinde tek bir iş var."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Panelin içinde tek bir iş var.
@@ -75,7 +75,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/sheet/one-layer-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/sheet/one-layer-yapma.webp" alt="Yapma: Panel içinden ikinci bir panel açılıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/sheet/one-layer-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/sheet/one-layer-yapma.png" alt="Yapma: Panel içinden ikinci bir panel açılıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Panel içinden ikinci bir panel açılıyor.
@@ -89,7 +89,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/sheet/short-first-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/sheet/short-first-yap.webp" alt="Yap: İçerik kısaysa panel de kısa."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/sheet/short-first-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/sheet/short-first-yap.png" alt="Yap: İçerik kısaysa panel de kısa."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** İçerik kısaysa panel de kısa.
@@ -99,7 +99,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/sheet/short-first-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/sheet/short-first-yapma.webp" alt="Yapma: Tek cümle için bütün ekran kaplanıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/sheet/short-first-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/sheet/short-first-yapma.png" alt="Yapma: Tek cümle için bütün ekran kaplanıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Tek cümle için bütün ekran kaplanıyor.
@@ -113,7 +113,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/sheet/title-says-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/sheet/title-says-yap.webp" alt="Yap: Başlık içeriği söylüyor: &quot;New words&quot;."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/sheet/title-says-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/sheet/title-says-yap.png" alt="Yap: Başlık içeriği söylüyor: &quot;New words&quot;."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Başlık içeriği söylüyor: "New words".
@@ -123,7 +123,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/sheet/title-says-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/sheet/title-says-yapma.webp" alt="Yapma: Başlık &quot;Options&quot; ya da &quot;Menu&quot;."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/sheet/title-says-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/sheet/title-says-yapma.png" alt="Yapma: Başlık &quot;Options&quot; ya da &quot;Menu&quot;."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Başlık "Options" ya da "Menu".
@@ -139,7 +139,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/sheet/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/sheet/parcalar.webp" alt="Sheet bileşeninin numaralı parçaları: 1 Tutamak, 2 Başlık, 3 Kapatma, 4 İçerik, 5 Butonlar"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/sheet/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/sheet/parcalar.png" alt="Sheet bileşeninin numaralı parçaları: 1 Tutamak, 2 Başlık, 3 Kapatma, 4 İçerik, 5 Butonlar"></picture></figure>
 
 {% endcolumn %}
 
@@ -173,7 +173,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | --- | --- | --- |
 | **Açılınca** | Alttan kayarak gelir, perde koyulaşır. | `motion.sheet` `motion.fade` |
 | **Çekilirken** | Parmağı izler. Bırakılınca kapanır ya da yerine döner. | `motion.open` |
-| **Kapanınca** | Aşağı iner ve silinir. | `motion.close` `motion.fade` |
+| **Kapanınca** | Aşağı iner ve silinir. Açılırken kapatılırsa bulunduğu yerden döner. | `motion.close` `motion.fade` |
 
 {% tabs %}
 

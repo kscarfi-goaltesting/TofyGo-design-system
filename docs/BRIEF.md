@@ -30,21 +30,21 @@ Bir kural işi durduruyorsa sessizce dolanma. Hangi kural olduğunu yaz ve seçe
 
 ## 3. Kararlar
 
-Aşağıdakiler varsayılandır. Faz 0'da kullanıcıya bir kez göster, itiraz yoksa uygula.
+Aşağıdakiler geçerlidir. Ayrıntısı ve sonradan değişeni `docs/decisions/` içindedir.
 
 | Konu | Karar | Neden |
 |---|---|---|
-| Depo | `goal-testing-development/tofygo-design-system`, **özel** | Marka sitesi de şirket içi |
+| Depo | `kscarfi-goaltesting/TofyGo-design-system`, herkese açık | Belge ve Storybook GitHub Pages'te yayında |
 | Kütüphane yapısı | Web ve native ayrı kod; tip, davranış, metin ve token ortak | Tek kod React Native Web'e bağlanır; web'de anlamsal HTML ve hız kaybolur |
-| Web davranış katmanı | Radix ya da React Aria; Faz 0'da ölçerek birini seç | Odak, klavye ve ekran okuyucu yeniden yazılmaz |
+| Web davranış katmanı | React Aria ([karar 0004](decisions/0004-web-davranis-katmani.md)) | Odak, klavye ve ekran okuyucu yeniden yazılmaz |
 | Native hareket | Reanimated ve Gesture Handler | Arayüz iş parçacığında çalışır |
 | Kitle | `child` ve `adult` iki yoğunluk modu | Çocuk ekranı ile öğretmen paneli aynı ölçüyü kullanamaz |
 | Doküman dili | Türkçe metin, İngilizce kod ve prop adları | Ekip Türkçe okur |
 | İkon | Solar **Bold**, ayrıca TofyGo'nun 19 kendi ikonu | Marka ince çizgi ikonu yasaklıyor |
-| Kırmızı | Yok. Yanlış cevap "henüz değil", silme işlemi `critical` | Marka kuralı |
-| Yayın | Özel paket kaydı. npm'e ya da herkese açık adrese onaysız çıkılmaz | Geri alınamaz |
+| Kırmızı | Yalnızca yetişkinde: silme ve hata, `danger` ([karar 0014](decisions/0014-kirmizi-danger.md)). Çocuğun yanlış cevabı "henüz değil" | Geri alınamayan iş ilk bakışta ayrılmalı; çocuk ekranında baskı dili yok |
+| Yayın | GitHub sürümü ve GitHub Pages. npm'e çıkılmaz | npm'de yayımlanan geri alınamaz |
 
-**Kullanıcıya sor, tahmin etme:** Uygulama Expo mu, düz React Native mi, hangi sürümde? Paketler nereye yüklenecek?
+Uygulama Expo ile yazılacak; paketler GitHub sürümünden kurulur.
 
 ## 4. Kaynaklar
 
@@ -92,7 +92,7 @@ apps/
 
 ## 6. Token sistemi
 
-Biçim: DTCG 2025.10. Önek: `--tg-`.
+Biçim: DTCG 2025.10. Önek: kaynakta `--ds-`, yayımlanan TofyGo paketinde `--tg-` ([0015](decisions/0015-marka-paketi.md)).
 
 | Katman | Örnek | Kim kullanır |
 |---|---|---|
@@ -101,7 +101,7 @@ Biçim: DTCG 2025.10. Önek: `--tg-`.
 | Bileşen | `button.height.lg`, `answer-option.fill.correct` | Yalnızca o bileşen |
 
 - **Kapsam:** renk, yazı, boşluk, boyut, köşe, kenarlık, katman sırası, kırılım noktası, opaklık, hareket (süre, eğri, gecikme), ses, titreşim. Kodda bunlardan birinin elle yazılmış hâli hatadır.
-- **Roller:** `primary`, `secondary`, `neutral`, `correct`, `not-yet`, `info`, `accent`, `critical`, `inverse`.
+- **Roller:** `primary`, `secondary`, `neutral`, `correct`, `not-yet`, `info`, `accent`, `danger`, `inverse`.
 - **Yoğunluklar:** `default`, `strong`, `subtle`, `subtlest` ve üstüne gelen metin için `on-*`.
 - **Modlar:** tema (`light`, `dark`, `auto`) × kitle (`child`, `adult`) × kontrast (`normal`, `high`). Bileşen kodu hangi modda olduğunu bilmez.
 - **Web:** `data-theme`, `data-audience`, `data-contrast`. İç içe kullanılabilir, en yakın olan kazanır.
@@ -121,7 +121,7 @@ Değerler `site/kit/degerler/TofyGo-degerler.json` içindedir. Ölçülmüş ve 
 | "Doğru" kenarı `#57B269`, `#C8F0D0` üstünde | 2,11:1 | Kenar `#2F6B3B` (5,12) |
 | Passport `#8350DA`, Night Train `#3A2462` üstünde | 2,56:1 | Koyu modda çubuk, anahtar ve odak için kullanılmaz |
 
-**Koyu mod:** Markanın bugün koyu arayüz paleti yok. Aşağıdaki öneriyle başla, DUR 2'de onay al:
+**Koyu mod:** Markanın bugün koyu arayüz paleti yok. Sistemin koyu paleti şudur:
 
 - Yüzeyler: `#241640`, `#2F1D52`, `#3A2462`, `#4A3175`. Yükseldikçe açılır. Siyah ve gri yok.
 - Ana buton: Dusk `#B596E9` zemin, Night Train metin (5,29:1).
@@ -153,7 +153,7 @@ Bütün kontroller aynı ölçeği kullanır. Aynı boydaki Button, TextField, S
 
 ## 9. Bileşenler
 
-Her bileşen iki platformda da kullanılır. Aşağıda platformu yazılı olanlar dışında istisna yok. Faz 0'da bu listeyi bir matrise çevir: ad, web, native, kitle, boylar, durumlar, hareket.
+Her bileşen iki platformda da kullanılır. Aşağıda platformu yazılı olanlar dışında istisna yok. Güncel liste [bileşen matrisindedir](bilesen-matrisi.md): ad, katman, web, native, kitle, boylar, durumlar, hareket.
 
 **A. Leeward'daki 53 bileşenin tamamı:** Accordion, Alert, Avatar, AvatarGroup, Badge, Banner, Breadcrumbs, Button, Calendar, Card, Checkbox, CheckboxGroup, Chip, Combobox, DatePicker, Dialog, Divider, DropdownMenu, EmptyState, Fieldset, FileUpload, Heading, Icon, IconButton, Image, Indicator, Link, ListItem, NavigationBar, NumberInput, PageHeader, Pagination, Popover, ProgressBar, RadioGroup, SearchField, SegmentedControl, Select, Sheet, Skeleton, SkipLink, Slider, Spinner, Stack, Stepper, Switch, Table, Tabs, Text, TextField, Textarea, Toast, Tooltip.
 
@@ -166,7 +166,7 @@ Markaya uyması için değişenler:
 - **Breadcrumbs:** Native'de geri başlığı. **SkipLink:** yalnızca web.
 - **FileUpload, dış bağlantı, hesap silme:** yalnızca `adult`. Çocuktan ad, okul, adres, telefon ya da fotoğraf istenmez.
 
-**B. Leeward'ın 12 bankacılık kalıbı alınmaz.** İşi benzer olanlar TofyGo'ya çevrilir: tutar göstergesi → InkCounter, birikim hedefi → PawProgress, harcama dağılımı → ReportBars, işlem satırı → ActivityRow, alıcı satırı → ChildRow.
+**B. Leeward'ın 12 bankacılık kalıbı alınmaz.** İşi benzer olanlar TofyGo'ya çevrilir: tutar göstergesi → InkCounter, birikim hedefi → SkillProgress, harcama dağılımı → ReportBars, işlem satırı → ActivityRow, alıcı satırı → ChildRow.
 
 **C. Eksik genel bileşenler:** PasswordField, PinInput, TimePicker, TagInput, RangeSlider, ScrollArea, Carousel, Collapsible, ContextMenu, Toolbar, SideNavigation, SplitView, DescriptionList, AspectRatio, Grid, VisuallyHidden, LanguageSwitch, ThemeSwitch, AudioPlayer, VideoPlayer. Native için ayrıca: SafeAreaScreen, KeyboardAwareForm, PullToRefresh, SwipeActions.
 
@@ -177,15 +177,15 @@ Markaya uyması için değişenler:
 | Soru | QuestionHeader, LearningImage, ProcessFrames, AnswerOption, AnswerGroup, FeedbackBar, HintButton, LessonProgress |
 | Ses ve konuşma | AudioButton, SpeakButton, Waveform |
 | Oyun | WordCard, FlashCard, MemoryTile, MatchPair, LetterTile, SpellRow, HiddenObject, GameCard |
-| Yolculuk | PawProgress, Stamp, PassportPage, JourneyMap, CityWindow, VisitedDays, InkCounter |
-| Tofy | TofyStage, SpeechBubble, Celebration, ScreenTransition |
-| Durum | LoadingPaws, OfflineState, DayDone, ParentGate |
+| Yolculuk | SkillProgress, Stamp, PassportPage, JourneyMap, CityWindow, VisitedDays, InkCounter |
+| Tofy | CharacterStage, SpeechBubble, Celebration, ScreenTransition |
+| Durum | LoadingState, OfflineState, DayDone, ParentGate |
 | Rapor | ReportCard, ReportBars, ChildRow, ActivityRow |
 
 - **LearningImage:** Cümleyi görselin altında metin olarak gösterir. Alt metin cevabı söylemez.
 - **AnswerOption:** İlk yanlışta doğru şık açılmaz. Sıra: yeniden dinle, ipucu, cevap.
-- **TofyStage:** Ekranda aynı anda tek Tofy ve tek hareket olmasını kendisi sağlar.
-- **PawProgress:** İlerleme geri gitmez, yüzde yazmaz.
+- **CharacterStage:** Ekranda aynı anda tek Tofy ve tek hareket olmasını kendisi sağlar.
+- **SkillProgress:** İlerleme geri gitmez, yüzde yazmaz.
 - **ParentGate:** Mağaza, dış bağlantı ve ayarların önünde durur.
 
 Listeyi tamamlamak için boş kabuk yazma. Bitmemiş bileşen dışa aktarılmaz.
@@ -228,7 +228,7 @@ Bütçeler: basış 100 ms, ekran geçişi 280, doğru 900, henüz değil 1500, 
 5. Her hareketin liste dosyasında adı, süresi, döngüsü, boyutu, ne zaman kullanılacağı ve sesi yazar.
 6. Her dosyayı oynatıcıda açan ve beş karesini iskeletin karesiyle karşılaştıran test yaz.
 
-**Ses ve titreşim:** Bileşenler `onSound` ve `onHaptic` adlarını verir, varsayılan kapalıdır. İngilizce kelime çalarken efekt çalmaz.
+**Ses ve titreşim:** Bileşen ne olduğunu söyler, `AppProvider`'a verilen `player` sesi ve titreşimi birlikte başlatır. Üç kanal da kapalı başlar ([0016](decisions/0016-an-ve-oynatici.md)). İngilizce kelime çalarken efekt çalmaz.
 
 ## 11. İkonlar
 
@@ -243,7 +243,7 @@ Bütçeler: basış 100 ms, ekran geçişi 280, doğru 900, henüz değil 1500, 
 
 ## 12. Duolingo karşılaştırması
 
-Duolingo'nun hissini incele, görüntüsünü alma. Faz 0'da `docs/benchmark-duolingo.md` yaz: herkese açık kaynaklardan neyi neden yaptığı, bizim karşılığımız, almadığımız.
+Duolingo'nun hissini incele, görüntüsünü alma. Karşılaştırma `docs/benchmark-duolingo.md` içindedir: herkese açık kaynaklardan neyi neden yaptığı, bizim karşılığımız, almadığımız.
 
 | Öğren | Alma |
 |---|---|
@@ -306,23 +306,7 @@ Tek komut: `pnpm verify`. Biri düşerse iş bitmemiştir.
 - Fontlar: yalnızca gereken ağırlıklar, Latin ve Türkçe harf, `font-display: swap`
 - Orta seviye bir Android telefonda hareketler 60 kare. Ölçemediysen öyle yaz
 
-## 15. Fazlar
-
-Tek seferde yapmaya çalışma. Her faz çalışan bir şeyle biter.
-
-| Faz | İş | Sonunda |
-|---|---|---|
-| 0. Keşif | Kaynakları oku, depoyu aç, `CLAUDE.md`, bileşen matrisi, karşılaştırma, karar kayıtları | **DUR 1:** kararlar ve sorular |
-| 1. Dikey dilim | Token çekirdeği + Button, IconButton, TextField, Card, AnswerOption, FeedbackBar, LessonProgress, TofyStage. Web ve native, açık ve koyu. Tek tam belge sayfası ve bir soru ekranı | **DUR 2:** görsel onay |
-| 2. Temel | Token sisteminin tamamı, kontrast çözücü, ikonlar, hareket hattı, temel sayfalar | Kapılar çalışıyor |
-| 3. Genel bileşenler | A ve C listeleri. Sıra: yazı ve düzen, eylem, form, gezinme, açılır katman, veri | Her grupta kapılar |
-| 4. TofyGo bileşenleri | D listesi | Oynanabilir soru akışı |
-| 5. Bütünlük | Altı ekran, yapay zekâ katmanı, performans, cihaz testleri | Tam rapor |
-| 6. Yayın hazırlığı | Sürüm, değişiklik günlüğü, kurulum testi | **DUR 3:** yayın onayı |
-
-DUR noktalarında ekran görüntüleriyle göster ve bekle. Aralarda her adımda izin isteme.
-
-**DUR 2 en önemli andır.** Görsel yön onaylanmadan üçüncü faza geçilmez. O ekranlar şunlara cevap vermeli:
+## 15. Ekranı bitmiş saymadan önce
 
 - Logo kapatılınca TofyGo olduğu anlaşılıyor mu?
 - Aynı ekran başka bir eğitim uygulamasına ait olabilir mi? Olabiliyorsa yeniden tasarla.
@@ -331,12 +315,12 @@ DUR noktalarında ekran görüntüleriyle göster ve bekle. Aralarda her adımda
 
 ## 16. Çalışma biçimi
 
-- Her bileşen tek commit: kod, iki platform, test, hikâye, belge birlikte. Ana dala doğrudan yazma, faz başına bir PR aç.
+- Her bileşen tek commit: kod, iki platform, test, hikâye, belge birlikte. Ana dala doğrudan yazılır, her gönderimde kapılar yeşildir.
 - `docs/ilerleme.md` dosyasını her bileşenden sonra güncelle: biten, sıradaki, bilinen eksik. Yeni oturum oradan devam eder.
 - `docs/build-log.md` içine yaptığın hataları, nasıl yakaladığını ve düzelttiğini yaz.
 - Testten geçmek yetmez. Her bileşenin ekran görüntüsünü açıp bak: açık, koyu, 390 px ve 1280 px.
 - Çalıştırmadığın testi geçti diye yazma. Yapamadığını ayrı bir başlıkta söyle.
-- Dikey dilim onaylandıktan sonra birbirinden bağımsız bileşenleri paralel yapabilirsin; token ve `core` değişikliği tek elden yürür.
+- Birbirinden bağımsız bileşenler paralel yapılabilir; token ve `core` değişikliği tek elden yürür.
 
 **Leeward'da yaşanmış hatalar, tekrarlama:**
 
@@ -357,4 +341,4 @@ DUR noktalarında ekran görüntüleriyle göster ve bekle. Aralarda her adımda
 - "Yanlış", "kaybettin", "acele et" gibi metinler
 - Sahte veri, sahte yorum, uydurma sayı. Örnek veri açıkça örnek olsun
 - Leeward'ın ya da Duolingo'nun rengi, fontu, çizimi
-- Onaysız yayın, herkese açık depo ya da dış servise dosya yükleme
+- npm'e yayın, başka depoya yazma ya da dış servise dosya yükleme

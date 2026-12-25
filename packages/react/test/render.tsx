@@ -2,8 +2,8 @@ import type { ReactNode } from 'react';
 import axe from 'axe-core';
 import { expect, vi } from 'vitest';
 import { render as renderPlain } from 'vitest-browser-react';
-import { TofyProvider, type TofyProviderProps } from '../src/index.ts';
-import '@tofygo/art/fonts.css';
+import { AppProvider, type AppProviderProps, type MomentName } from '../src/index.ts';
+import '@ds/art/fonts.css';
 import '../src/styles.css';
 
 /**
@@ -21,23 +21,34 @@ async function takeKeyboard() {
   if (!holds()) throw new Error('Testin sayfası klavyeyi alamadı: Tab dıştaki sayfaya gider.');
 }
 
-/** Bileşeni sağlayıcının içinde çizer; istenen ses ve titreşimleri de toplar. */
-export async function render(ui: ReactNode, provider: Omit<TofyProviderProps, 'children'> = {}) {
-  const onSound = vi.fn();
-  const onHaptic = vi.fn();
+/** Bileşeni sağlayıcının içinde çizer. İstenen anlar `play` içinde toplanır; hiçbiri çalmaz, süre 0 döner. Yarıda kesilen an `stop` ister. */
+export async function render(ui: ReactNode, provider: Omit<AppProviderProps, 'children'> = {}) {
+  const play = vi.fn((_moment: MomentName) => 0);
+  const stop = vi.fn();
+  const player = { play, stop };
   const wrap = (children: ReactNode) => (
-    <TofyProvider theme="light" contrast="normal" onSound={onSound} onHaptic={onHaptic} {...provider}>
+    <AppProvider theme="light" contrast="normal" player={player} {...provider}>
       {children}
-    </TofyProvider>
+    </AppProvider>
   );
   const screen = await renderPlain(wrap(ui));
   await takeKeyboard();
-  return { ...screen, onSound, onHaptic, update: (next: ReactNode) => screen.rerender(wrap(next)) };
+  return { ...screen, play, stop, update: (next: ReactNode) => screen.rerender(wrap(next)) };
 }
+
+/** Süren, sonu olan hareketlerin bitişi. Belirirken yarı saydam duran yazının kontrastı bir an düşük ölçülür. */
+const settled = (container: Element) =>
+  Promise.allSettled(
+    container
+      .getAnimations({ subtree: true })
+      .filter((animation) => animation.playState === 'running' && Number.isFinite(animation.effect?.getComputedTiming().endTime))
+      .map((animation) => animation.finished),
+  );
 
 /** WCAG 2.2 AA denetimi. Bir sorun varsa hangi öğede olduğunu yazar. */
 export async function expectNoAxeProblems(container: Element) {
   await document.fonts.ready;
+  await settled(container);
   const { violations } = await axe.run(container, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'], rules: { region: { enabled: false }, 'page-has-heading-one': { enabled: false } } });
   expect(violations.map((v) => `${v.id}: ${v.help} → ${v.nodes.map((n) => n.html.slice(0, 160)).join(' | ')}`)).toEqual([]);
 }

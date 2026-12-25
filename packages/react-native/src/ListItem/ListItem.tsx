@@ -1,13 +1,13 @@
 import { Children, Fragment, use } from 'react';
 import { StyleSheet, Text as NativeText, View } from 'react-native';
-import type { ListItemProps as CoreListItemProps, ListProps as CoreListProps } from '@tofygo/core';
-import { CheckCircleIcon, ChevronRightIcon } from '@tofygo/icons';
-import { overrideColors, type Tokens } from '@tofygo/tokens/native';
+import type { ListItemProps as CoreListItemProps, ListProps as CoreListProps } from '@ds/core';
+import { CheckCircleIcon, ChevronRightIcon } from '@ds/icons';
+import { overrideColors, type Tokens } from '@ds/tokens/native';
 import { Divider } from '../Divider/Divider.tsx';
 import { Icon } from '../Icon/Icon.tsx';
-import { TokensContext, useTokens } from '../TofyProvider/context.ts';
+import { TokensContext, useTokens } from '../AppProvider/context.ts';
 import { restOfRow, RowContext, useRowItem } from '../internal/container.tsx';
-import { InkContext } from '../internal/ink.ts';
+import { InkContext, InTextContext } from '../internal/ink.ts';
 import { ListContext } from '../internal/list.ts';
 import { Mark } from '../internal/Mark.tsx';
 import type { NativeProps } from '../internal/native-props.ts';
@@ -21,7 +21,7 @@ export interface ListItemProps extends CoreListItemProps, NativeProps {}
 /** Kapalı satırda ikonlar ve verilen parçalar da yazının rengindedir. */
 const disabledTokens = fromTokens((t: Tokens) => {
   const ink = t.listItem.text.disabled;
-  return overrideColors(t, { 'text.soft': ink, 'icon.default': ink, 'icon.soft': ink, 'icon.primary': ink, 'icon.ink': ink });
+  return overrideColors(t, { 'text.soft': ink, 'icon.default': ink, 'icon.soft': ink, 'icon.primary': ink, 'icon.reward': ink });
 });
 
 export function List({ children, label, divided, testID, style, ref }: ListProps) {
@@ -73,7 +73,7 @@ export function ListItem({ title, description, icon, leading, trailing, onPress,
   const inside = (
     <TokensContext value={disabled ? disabledTokens(t) : t}>
       <InkContext value={ink}>
-        {selectable && <StateLayer visible={selected} fill={token.fill.selected} border={token.border.selected} line={t.lineWidth.selected} radius={token.radius} />}
+        {selectable && <StateLayer under visible={selected} fill={token.fill.selected} border={token.border.selected} line={t.lineWidth.selected} radius={token.radius} />}
         {(leading || icon) && (
           <View style={[styles.center, { minWidth: token.tile[key] }, !leading && { height: token.tile[key], borderRadius: token.tileRadius, backgroundColor: size === 'sm' ? 'transparent' : token.fill.tile }]}>{leading ? <RowContext value="aligned">{leading}</RowContext> : <Icon icon={icon!} />}</View>
         )}
@@ -83,7 +83,9 @@ export function ListItem({ title, description, icon, leading, trailing, onPress,
             <NativeText style={[token.title[key], { color: ink }]}>{title}</NativeText>
             {description && (
               <View style={styles.across}>
-                <NativeText style={[token.description[key], styles.quiet, { color: soft }]}>{description}</NativeText>
+                <NativeText style={[token.description[key], styles.quiet, { color: soft }]}>
+                  <InTextContext value={token.description[key]}>{description}</InTextContext>
+                </NativeText>
               </View>
             )}
           </View>
@@ -104,9 +106,10 @@ export function ListItem({ title, description, icon, leading, trailing, onPress,
           still
           onPress={onPress}
           inactive={disabled}
-          sound={selectable ? 'select' : 'tap'}
-          pressedFill={token.fill.pressed}
+          moment={selectable ? 'select' : 'tap'}
+          pressedFill={selected ? token.fill.selectedPressed : token.fill.pressed}
           radius={token.radius}
+          within={selected ? t.lineWidth.selected : 0}
           aria-label={accessibilityLabel}
           {...pressedState(selected)}
           style={box}

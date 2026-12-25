@@ -1,5 +1,5 @@
 import { fireEvent, userEvent } from '@testing-library/react-native';
-import type { HiddenObjectTarget } from '@tofygo/core';
+import type { HiddenObjectTarget } from '@ds/core';
 import { render } from '../../test/render.tsx';
 import { HiddenObject } from './HiddenObject.tsx';
 
@@ -9,7 +9,7 @@ const objects: HiddenObjectTarget[] = [
   { id: 'boat', text: 'boat', x: 0.05, y: 0.4, width: 0.5, height: 0.4 },
 ];
 
-/** Parmak değer ve kalkar; yer değdiği andan alınır. */
+/** Dokunur ve bırakır; yer dokunduğu andan alınır. */
 const touch = async (scene: Parameters<typeof fireEvent.press>[0], event: { nativeEvent: { locationX: number; locationY: number } }) => {
   await fireEvent(scene, 'pressIn', event);
   await fireEvent.press(scene);
@@ -18,7 +18,7 @@ const touch = async (scene: Parameters<typeof fireEvent.press>[0], event: { nati
 describe('HiddenObject', () => {
   it('sahnede dokunulan nesne bulunur; küçük nesne 48 px’lik alandan sayılır', async () => {
     const onFound = jest.fn();
-    const { getByTestId, getByText, onSound } = await render(<HiddenObject label="Find the objects" scene="istanbul" alt="A ferry." objects={objects} onFound={onFound} />);
+    const { getByTestId, getByText, play } = await render(<HiddenObject label="Find the objects" scene="istanbul" alt="A ferry." objects={objects} onFound={onFound} />);
     const scene = getByTestId('scene', { includeHiddenElements: true });
     await fireEvent(scene, 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 400, height: 225 } } });
     await touch(scene, { nativeEvent: { locationX: 62, locationY: 134 } });
@@ -26,7 +26,7 @@ describe('HiddenObject', () => {
     expect(getByText('You found the cup.')).toBeTruthy();
     await touch(scene, { nativeEvent: { locationX: 180, locationY: 135 } });
     expect(onFound).toHaveBeenLastCalledWith('boat');
-    expect(onSound).toHaveBeenCalledWith('object-found');
+    expect(play).toHaveBeenCalledWith('object-found');
   });
 
   it('boş yere dördüncü dokunuşta yeri gösterilir', async () => {

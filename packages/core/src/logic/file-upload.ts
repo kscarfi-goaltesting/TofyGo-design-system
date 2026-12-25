@@ -1,7 +1,7 @@
 import type { PickedFile, UploadItem } from '../components/FileUpload.ts';
 import { formatNumber, type Locale } from './locale.ts';
 import { useMachine, type MachineSpec } from './machine.ts';
-import { clampNumber, ratioOf } from './number-input.ts';
+import { clampNumber, ratioOf } from './number.ts';
 
 /** Dosyanın alınamama nedeni. */
 export type FileIssue = 'type' | 'size' | 'empty' | 'count';
@@ -114,9 +114,9 @@ export function fileUpload(): MachineSpec<UploadState, UploadEvent> {
         case 'done':
           return change(state, event.id, 'loading', (entry) => ({ ...entry, state: 'done', progress: 1 }));
         case 'stop':
-          return change(state, event.id, 'loading', (entry) => ({ ...entry, state: 'not-yet', message: event.message }));
+          return change(state, event.id, 'loading', (entry) => ({ ...entry, state: 'failed', message: event.message }));
         case 'retry':
-          return change(state, event.id, 'not-yet', (entry) => ({ ...entry, state: 'loading', progress: undefined, message: undefined }));
+          return change(state, event.id, 'failed', (entry) => ({ ...entry, state: 'loading', progress: undefined, message: undefined }));
         case 'remove': {
           const items = state.items.filter((entry) => entry.id !== event.id);
           return items.length === state.items.length ? state : { ...state, items };

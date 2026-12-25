@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef } from 'react';
-import { SplitViewTexts, useMessages, type SplitViewProps as CoreSplitViewProps } from '@tofygo/core';
-import { ArrowLeftIcon } from '@tofygo/icons';
+import { SplitViewTexts, useFresh, useMessages, type SplitViewProps as CoreSplitViewProps } from '@ds/core';
+import { ArrowLeftIcon } from '@ds/icons';
 import { Button } from '../Button/Button.tsx';
 import { Divider } from '../Divider/Divider.tsx';
 import { cx } from '../internal/cx.ts';
@@ -28,25 +28,26 @@ export function SplitView({ list, detail, listLabel, detailLabel, showDetail, on
     target?.focus();
   }, [showDetail]);
 
+  const [, fresh] = useFresh(showDetail);
   return (
-    <div ref={ref} id={id} className={cx('tg-split-view', className)} data-list={listWidth} data-detail={showDetail || undefined} data-testid={testID}>
-      <div className="tg-split-view__row">
+    <div ref={ref} id={id} className={cx('ds-split-view', className)} data-list={listWidth} data-detail={showDetail || undefined} data-fresh={fresh} data-testid={testID}>
+      <div className="ds-split-view__row">
         <section
           ref={listBox}
           aria-label={listLabel}
           tabIndex={-1}
-          className="tg-split-view__list"
+          className="ds-split-view__list"
           onFocus={(event) => {
             if (event.target !== event.currentTarget) place.current = event.target as HTMLElement;
           }}
         >
           {list}
         </section>
-        <div className="tg-split-view__line">
+        <div className="ds-split-view__line">
           <Divider orientation="vertical" />
         </div>
-        <section ref={detailBox} aria-label={detailLabel} tabIndex={-1} className="tg-split-view__detail">
-          <div className="tg-split-view__back">
+        <section ref={detailBox} aria-label={detailLabel} tabIndex={-1} className="ds-split-view__detail">
+          <div className="ds-split-view__back">
             <Button size="sm" variant="secondary" icon={ArrowLeftIcon} accessibilityLabel={messages.back(listLabel)} onPress={onBack}>
               {listLabel}
             </Button>

@@ -1,0 +1,51 @@
+{
+  "$description": "MultiSelect: birden çok seçimli liste. Kutusu field.json, satırı option.json, onay kutusu choice.json, kabı overlay.json içindedir",
+  "multi-select": {
+    "count": {
+      "$description": "İlk seçimin yanında kalanın sayısı",
+      "height": {
+        "$type": "dimension",
+        "$description": "xs ve sm alanda sm, md alanda md, lg ve xl alanda lg. Kutunun içine payla sığar, seçim çoğalınca alan uzamaz",
+        "sm": {
+          "$value": {
+            "value": 24,
+            "unit": "px"
+          }
+        },
+        "md": {
+          "$value": {
+            "value": 28,
+            "unit": "px"
+          }
+        },
+        "lg": {
+          "$value": {
+            "value": 32,
+            "unit": "px"
+          }
+        }
+      },
+      "padding": {
+        "$type": "dimension",
+        "$value": "{inner.sm}",
+        "$description": "Sayının iki yanı"
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{radius.full}"
+      },
+      "type": {
+        "$type": "typography",
+        "$value": "{type.control.xs}"
+      },
+      "fill": {
+        "$type": "color",
+        "$value": "{fill.secondary.default}"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{text.on-secondary}"
+      }
+    }
+  }
+}

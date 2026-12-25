@@ -1,35 +1,35 @@
 /* Boyu kabın genişliği belirler. En yakın kap: Card, Surface, Dialog ya da uygulamanın dış kabı. */
-.tg-heading {
+.ds-heading {
   min-inline-size: 0;
   margin: 0;
   color: inherit;
   text-wrap: balance;
   overflow-wrap: break-word;
-  font: var(--tg-type-title-narrow);
+  font: var(--ds-type-title-narrow);
 }
 
-.tg-heading:where([data-size='display']) {
-  font: var(--tg-type-display-narrow);
+.ds-heading:where([data-size='display']) {
+  font: var(--ds-type-display-narrow);
 }
 
-.tg-heading:where([data-size='card']) {
-  font: var(--tg-type-card-narrow);
+.ds-heading:where([data-size='card']) {
+  font: var(--ds-type-card-narrow);
 }
 
-.tg-heading:where([data-align='center']) {
+.ds-heading:where([data-align='center']) {
   text-align: center;
 }
 
-@container (min-width: tg(breakpoint.lg)) {
-  .tg-heading {
-    font: var(--tg-type-title-wide);
+@container (min-width: token(breakpoint.lg)) {
+  .ds-heading {
+    font: var(--ds-type-title-wide);
   }
 
-  .tg-heading:where([data-size='display']) {
-    font: var(--tg-type-display-wide);
+  .ds-heading:where([data-size='display']) {
+    font: var(--ds-type-display-wide);
   }
 
-  .tg-heading:where([data-size='card']) {
-    font: var(--tg-type-card-wide);
+  .ds-heading:where([data-size='card']) {
+    font: var(--ds-type-card-wide);
   }
 }

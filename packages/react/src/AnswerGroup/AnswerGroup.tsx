@@ -1,5 +1,5 @@
 import { useId } from 'react';
-import { AnswerGroupTexts, useAnswerFlow, useMessages, type AnswerGroupProps as CoreAnswerGroupProps } from '@tofygo/core';
+import { AnswerGroupTexts, useAnswerFlow, useFresh, useMessages, type AnswerGroupProps as CoreAnswerGroupProps } from '@ds/core';
 import { AnswerOption } from '../AnswerOption/AnswerOption.tsx';
 import { cx } from '../internal/cx.ts';
 import { useInterrupt } from '../internal/interrupt.ts';
@@ -15,6 +15,8 @@ export function AnswerGroup({ label, lang = 'en', options, flow: shared, onChoos
   const own = useAnswerFlow({ answer, hasHint, hintAfter, revealAfter, onChoose, onResult });
   const flow = shared ?? own;
   const states = options.map((option) => flow.option(option.value));
+  // Soru değişince şıklar yeniden doğar ve birlikte belirir: önceki sorunun rengi yeni şıkkın üstünde sönmez.
+  const [turn, fresh] = useFresh([label, ...options.map((option) => option.value).sort()].join('|'));
   const anyOpen = states.some((state) => state.isOpen);
   // Ok tuşu yalnızca odağı taşır; cevap Boşluk, Enter ya da dokunuştur. Soru bitince bütün şıklar yeniden gezilir.
   const roving = useRoving({ count: options.length, isDisabled: (index) => anyOpen && !states[index]?.isOpen });
@@ -24,18 +26,20 @@ export function AnswerGroup({ label, lang = 'en', options, flow: shared, onChoos
     <div
       ref={ref}
       id={id}
-      className={cx('tg-answer-group', className)}
+      className={cx('ds-answer-group', className)}
       role="radiogroup"
       lang={lang}
       aria-label={label}
       aria-describedby={keyboardId}
       data-layout={layout}
+      data-count={options.length}
+      data-fresh={fresh}
       data-settled={(flow.feedback !== null && flow.settled) || undefined}
       data-testid={testID}
       onKeyDown={roving.onKeyDown}
     >
       {options.map((option, index) => (
-        <AnswerOption key={option.value} {...option} {...roving.item(index)} size={size} layout={layout} status={states[index]?.status} onChoose={states[index]?.isOpen ? flow.choose : undefined} />
+        <AnswerOption key={`${turn}|${option.value}`} {...option} {...roving.item(index)} size={size} layout={layout} status={states[index]?.status} onChoose={states[index]?.isOpen ? flow.choose : undefined} />
       ))}
       <KeyboardHint id={keyboardId} quiet={!anyOpen || flow.feedback !== null}>
         {messages.keyboard}

@@ -1,5 +1,5 @@
 import { fireEvent, userEvent, waitFor } from '@testing-library/react-native';
-import { controlSizes, resetWarnings } from '@tofygo/core';
+import { controlSizes, resetWarnings } from '@ds/core';
 import { ScrollView, StyleSheet } from 'react-native';
 import { render } from '../../test/render.tsx';
 import { Select } from './Select.tsx';
@@ -11,18 +11,17 @@ const hidden = { includeHiddenElements: true };
 describe('Select', () => {
   it('adı ve değeriyle okunur; basınca liste açılır, seçince kapanır', async () => {
     const onChange = jest.fn();
-    const { getByRole, queryByRole, onSound, onHaptic } = await render(<Select label="City" placeholder="Pick a city" options={options} defaultValue="Ankara" onChange={onChange} />);
+    const { getByRole, queryByRole, play } = await render(<Select label="City" placeholder="Pick a city" options={options} defaultValue="Ankara" onChange={onChange} />);
     const field = getByRole('combobox', { name: 'City' });
     expect(field).toHaveAccessibilityValue({ text: 'Ankara' });
     expect(field).toBeCollapsed();
     await user.press(field);
-    expect(onSound).toHaveBeenLastCalledWith('tap');
+    expect(play).toHaveBeenLastCalledWith('tap');
     await waitFor(() => expect(getByRole('button', { name: 'Ankara', ...hidden })).toBeSelected());
     await user.press(getByRole('button', { name: 'İstanbul', ...hidden }));
     expect(onChange).toHaveBeenCalledTimes(1);
     expect(onChange).toHaveBeenCalledWith('İstanbul');
-    expect(onSound).toHaveBeenLastCalledWith('select');
-    expect(onHaptic).toHaveBeenLastCalledWith('tap');
+    expect(play).toHaveBeenLastCalledWith('select');
     await waitFor(() => expect(queryByRole('button', { name: 'Ankara', ...hidden })).toBeNull());
     expect(getByRole('combobox')).toHaveAccessibilityValue({ text: 'İstanbul' });
   });
@@ -64,10 +63,10 @@ describe('Select', () => {
   });
 
   it.each(['disabled', 'readOnly'] as const)('%s iken liste açılmaz', async (state) => {
-    const { getByRole, queryByRole, onSound } = await render(<Select label="City" options={options} defaultValue="Ankara" {...{ [state]: true }} />);
+    const { getByRole, queryByRole, play } = await render(<Select label="City" options={options} defaultValue="Ankara" {...{ [state]: true }} />);
     expect(getByRole('combobox')).toBeDisabled();
     await user.press(getByRole('combobox'));
-    expect(onSound).not.toHaveBeenCalled();
+    expect(play).not.toHaveBeenCalled();
     expect(queryByRole('button', { name: 'Ankara', ...hidden })).toBeNull();
   });
 

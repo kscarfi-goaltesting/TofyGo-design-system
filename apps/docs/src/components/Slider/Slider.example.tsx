@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Card, Slider, Stack, Text } from '@tofygo/ui';
+import { Card, Slider, Stack, Text } from '@ds/ui';
 
 export default function Example() {
   const [minutes, setMinutes] = useState(10);

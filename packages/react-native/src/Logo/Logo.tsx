@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { Image, StyleSheet, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
-import { LogoTexts, useMessages, type LogoKind, type LogoProps as CoreLogoProps } from '@tofygo/core';
-import { logoShape } from '@tofygo/art';
-import { lockupSources } from '@tofygo/art/native';
-import { useTokens } from '../TofyProvider/context.ts';
+import { LogoTexts, useMessages, type LogoKind, type LogoProps as CoreLogoProps } from '@ds/core';
+import { logoShape } from '@ds/brand';
+import { lockupSources } from '@ds/art/native';
+import { useTokens } from '../AppProvider/context.ts';
 import { useInk } from '../internal/ink.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 
@@ -25,7 +25,7 @@ export function Logo({ kind: asked = 'wordmark', mono, size = 'md', decorative, 
   const t = useTokens();
   const messages = useMessages(LogoTexts);
   const ink = useInk();
-  const [tofy, go] = mono ? [ink, ink] : [t.logo.color.tofy, t.logo.color.go];
+  const [first, second] = mono ? [ink, ink] : [t.logo.color.first, t.logo.color.second];
   // Tek renk baskıda uygulama simgesi bulunmaz, yalnızca yazı durur.
   const asks = mono ? 'wordmark' : asked;
   // Dar yerde harfler okunmaz: kutu yerini korur, içine uygulama simgesi gelir. Yer açılınca yazı döner.
@@ -49,8 +49,8 @@ export function Logo({ kind: asked = 'wordmark', mono, size = 'md', decorative, 
         {kind !== 'app-icon' && (
           <View style={{ width: wide ? percent(width, across) : '100%', aspectRatio: width / height }}>
             <Svg width="100%" height="100%" viewBox={logoShape.viewBox}>
-              <Path d={logoShape.letters.tofy} fill={tofy} fillRule="evenodd" />
-              <Path d={logoShape.letters.go} fill={go} fillRule="evenodd" />
+              <Path d={logoShape.letters.first} fill={first} fillRule={logoShape.fillRule} />
+              {logoShape.letters.second && <Path d={logoShape.letters.second} fill={second} fillRule={logoShape.fillRule} />}
             </Svg>
           </View>
         )}

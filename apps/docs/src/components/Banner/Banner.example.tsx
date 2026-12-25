@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { WifiOffIcon } from '@tofygo/icons';
-import { Banner, Button, Heading, Stack, Text } from '@tofygo/ui';
+import { WifiOffIcon } from '@ds/icons';
+import { Banner, Button, Heading, Stack, Text } from '@ds/ui';
 
 export default function Example() {
   const [online, setOnline] = useState(true);

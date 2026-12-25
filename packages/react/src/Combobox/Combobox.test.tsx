@@ -1,5 +1,5 @@
 import { page, userEvent } from 'vitest/browser';
-import { comboboxSizes } from '@tofygo/core';
+import { comboboxSizes } from '@ds/core';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { expectNoAxeProblems, render, touchGap, touchSize } from '../../test/render.tsx';
 import { Button } from '../Button/Button.tsx';
@@ -19,14 +19,14 @@ describe('Combobox', () => {
   it('yazdıkça süzer, ok tuşu ve Enter ile seçer', async () => {
     const onChange = vi.fn();
     const onSearch = vi.fn();
-    const { onSound } = await render(combobox({ onChange }));
+    const { play } = await render(combobox({ onChange }));
     await userEvent.type(field(), 'ank');
     await expect.poll(names).toEqual(['Ankara']);
     await userEvent.keyboard('{ArrowDown}');
     await expect.element(field()).toHaveAttribute('aria-activedescendant');
     await userEvent.keyboard('{Enter}');
     expect(onChange).toHaveBeenCalledExactlyOnceWith('Ankara');
-    expect(onSound).toHaveBeenLastCalledWith('select');
+    expect(play).toHaveBeenLastCalledWith('select');
     await expect.element(field()).toHaveValue('Ankara');
     await closed();
     await expect.element(field()).toHaveFocus();
@@ -133,12 +133,12 @@ describe('Combobox', () => {
     await render(combobox());
     await userEvent.type(field(), 'a');
     await expect.element(page.getByRole('listbox')).toBeVisible();
-    expect(document.querySelector('.tg-overlay')!.getAttribute('data-form')).toBe('anchored');
+    expect(document.querySelector('.ds-overlay')!.getAttribute('data-form')).toBe('anchored');
   });
 
   it('boylar ölçekle aynı, içindeki butonlar 48 px alandan basılır', async () => {
     const { container } = await render(comboboxSizes.map((size) => <Combobox key={size} size={size} label={size} options={options} defaultValue="Ankara" />));
-    expect([...container.querySelectorAll('.tg-field__box')].map((box) => box.getBoundingClientRect().height)).toEqual([32, 40, 48, 56]);
+    expect([...container.querySelectorAll('.ds-field__box')].map((box) => box.getBoundingClientRect().height)).toEqual([32, 40, 48, 56]);
     for (const button of container.querySelectorAll('button')) expect(touchSize(button).height).toBeGreaterThanOrEqual(48);
   });
 
@@ -160,24 +160,24 @@ describe('Combobox', () => {
   });
 
   it('erişilebilirlik sorunu yok: kapalı, açık ve boş sonuç', async () => {
-    await render(combobox({ status: 'not-yet', message: 'Choose the city.', description: 'For the map' }), { audience: 'adult' });
+    await render(combobox({ status: 'danger', message: 'Choose the city.', description: 'For the map' }), { audience: 'adult' });
     await expect.element(field()).toHaveAccessibleDescription('For the map Choose the city.');
     await expect.element(field()).toHaveAttribute('aria-invalid', 'true');
     await expectNoAxeProblems(document.body);
     await userEvent.type(field(), 'a');
     await expect.element(page.getByRole('listbox')).toBeVisible();
     await expect.poll(() => document.querySelector('[inert]')).not.toBeNull();
-    await expect.poll(() => document.querySelector('.tg-overlay')!.getAnimations({ subtree: true }).length).toBe(0);
+    await expect.poll(() => document.querySelector('.ds-overlay')!.getAnimations({ subtree: true }).length).toBe(0);
     await expectNoAxeProblems(document.body);
   });
 
   it('temizle ile aç arasında 8 px, ok ile kenar arasında 28 px kalır', async () => {
-    const { container } = await render(<Combobox label="City" options={[{ value: 'van', label: 'Van' }]} defaultValue="van" />);
-    const buttons = [...container.querySelectorAll('.tg-field__box button')];
+    const { container } = await render(<Combobox label="City" shape="rounded" options={[{ value: 'van', label: 'Van' }]} defaultValue="van" />);
+    const buttons = [...container.querySelectorAll('.ds-field__box button')];
     expect(buttons).toHaveLength(2);
     expect(touchGap(buttons)).toBeGreaterThanOrEqual(8);
-    const box = container.querySelector('.tg-field__box')!.getBoundingClientRect();
-    const arrow = buttons[1]!.querySelector('.tg-icon')!.getBoundingClientRect();
+    const box = container.querySelector('.ds-field__box')!.getBoundingClientRect();
+    const arrow = buttons[1]!.querySelector('.ds-icon')!.getBoundingClientRect();
     expect(box.right - arrow.x - arrow.width / 2).toBeCloseTo(28, 0);
   });
 
@@ -189,7 +189,7 @@ describe('Combobox', () => {
     await userEvent.fill(field(), 'city');
     await expect.poll(() => names().length).toBe(100);
     await expect.poll(status).toBe('Keep typing to see more.');
-    const notice = page.getByRole('dialog').or(page.elementLocator(document.querySelector('.tg-overlay')!)).getByText('Keep typing to see more.');
+    const notice = page.getByRole('dialog').or(page.elementLocator(document.querySelector('.ds-overlay')!)).getByText('Keep typing to see more.');
     await expect.element(notice).toBeInTheDocument();
     await userEvent.fill(field(), 'city 99');
     await expect.poll(() => names().length).toBe(19);

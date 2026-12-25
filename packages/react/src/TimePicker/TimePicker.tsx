@@ -1,6 +1,6 @@
 import { use, useLayoutEffect, useRef, useState } from 'react';
-import { minutesOf, parseTypedTime, timeOptions, TimePickerTexts, timeString, useMessages, type TimePickerProps as CoreTimePickerProps, type TimePickerSize, type TimeString } from '@tofygo/core';
-import { CheckIcon, ClockIcon } from '@tofygo/icons';
+import { minutesOf, parseTypedTime, timeOptions, TimePickerTexts, timeString, useMessages, type TimePickerProps as CoreTimePickerProps, type TimePickerSize, type TimeString } from '@ds/core';
+import { CheckIcon, ClockIcon } from '@ds/icons';
 import { Mark } from '../internal/Mark.tsx';
 import { optionSizes } from '../internal/option-list.tsx';
 import { usePress } from '../internal/press.ts';
@@ -16,7 +16,7 @@ export function TimePicker({ min, max, step = 30, size = 'md', ...field }: TimeP
   return (
     <TypedPicker
       {...field}
-      root="tg-time-picker"
+      root="ds-time-picker"
       icon={ClockIcon}
       messages={messages}
       size={size}
@@ -52,7 +52,7 @@ function Times({ label, value, onChange, times, size }: TimesProps) {
     if (!preview) row.focus({ preventScroll: true });
   }, [middle, preview]);
   return (
-    <div ref={list} role="listbox" aria-label={label} className="tg-options tg-time-picker__list" onKeyDown={roving.onKeyDown}>
+    <div ref={list} role="listbox" aria-label={label} className="ds-options ds-time-picker__list" onKeyDown={roving.onKeyDown}>
       {times.map((time, index) => (
         <Time key={time} time={time} size={optionSizes[size]} selected={time === value} onPress={() => onChange(time)} {...roving.item(index)} />
       ))}
@@ -76,10 +76,10 @@ interface TimeProps extends ReturnType<ReturnType<typeof useRoving>['item']> {
 }
 
 function Time({ time, size, selected, onPress, ref, tabIndex, onFocus }: TimeProps) {
-  const { props } = usePress<HTMLButtonElement>({ onPress, sound: 'select', ref });
+  const { props } = usePress<HTMLButtonElement>({ onPress, moment: 'select', ref });
   return (
-    <button {...props} type="button" role="option" aria-selected={selected} className="tg-option tg-press" data-size={size} tabIndex={tabIndex} onFocus={onFocus}>
-      <span className="tg-option__text">{time}</span>
+    <button {...props} type="button" role="option" aria-selected={selected} className="ds-option ds-press" data-size={size} tabIndex={tabIndex} onFocus={onFocus}>
+      <span className="ds-option__text">{time}</span>
       <Mark icon={CheckIcon} visible={selected} tone="primary" />
     </button>
   );

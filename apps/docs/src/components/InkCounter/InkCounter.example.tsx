@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Heading, InkCounter, Stack } from '@tofygo/ui';
+import { Button, Heading, InkCounter, Stack } from '@ds/ui';
 
 export default function Example() {
   const [drops, setDrops] = useState(24);

@@ -1,6 +1,6 @@
 import { Fragment, useMemo, useState } from 'react';
-import { enMessages, trMessages } from '@tofygo/core';
-import { AnswerOption, Button, SearchField, Stack, Text, TextField } from '@tofygo/react';
+import { enMessages, trMessages } from '@ds/core';
+import { AppProvider, AnswerOption, Button, SearchField, Stack, Text, TextField } from '@ds/react';
 import { List, PageRules, Table } from '../doc/kit.tsx';
 import { Hero, Page, Section } from '../doc/layout.tsx';
 import { Snippet } from '../doc/motion.tsx';
@@ -76,7 +76,7 @@ export function LanguagePage() {
   return (
     <Page
       hero={
-        <Hero tone="passport" group="Temeller" title="Dil">
+        <Hero tone="brand" group="Temeller" title="Dil">
           <p>Kısa, sıcak, dürüst. Sekiz yaşındaki çocuk da anlar.</p>
         </Hero>
       }
@@ -124,8 +124,8 @@ export function LanguagePage() {
               do: 'Mesaj nasıl düzeltileceğini söylüyor.',
               dont: 'Mesaj yalnızca hatayı bildiriyor.',
               why: '“Geçersiz” demek kapıyı kapatır. Ne yazılacağı kapıyı açar.',
-              good: <TextField label="Class code" status="not-yet" message="Use six letters or numbers." defaultValue="AB1" />,
-              bad: <TextField label="Class code" status="not-yet" message="Invalid input." defaultValue="AB1" />,
+              good: <AppProvider audience="adult"><TextField label="Class code" status="danger" message="Use six letters or numbers." defaultValue="AB1" /></AppProvider>,
+              bad: <AppProvider audience="adult"><TextField label="Class code" status="danger" message="Invalid input." defaultValue="AB1" /></AppProvider>,
             },
           ]}
         />
@@ -144,8 +144,8 @@ export function LanguagePage() {
 
       <Section id="kod" title="Kod">
         <div className="doc-pair">
-          <Snippet title="Dili seç" text={`<TofyProvider locale="tr">\n  <App />\n</TofyProvider>`} />
-          <Snippet title="Bir sözü değiştir" text={`<TofyProvider\n  locale="en"\n  messages={{ common: { retry: 'One more time' } }}\n>`} />
+          <Snippet title="Dili seç" text={`<AppProvider locale="tr">\n  <App />\n</AppProvider>`} />
+          <Snippet title="Bir sözü değiştir" text={`<AppProvider\n  locale="en"\n  messages={{ common: { retry: 'One more time' } }}\n>`} />
         </div>
         <List
           items={[

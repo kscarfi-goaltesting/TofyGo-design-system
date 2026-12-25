@@ -1,7 +1,7 @@
 ---
 description: "Yetişkine ait bir yere girmeden önce kısa bir çarpma sorusu soran pencere."
 icon: hourglass-half
-tone: paper
+tone: record
 keywords:
   - "ParentGate"
   - "ebeveyn kapısı yetişkin onayı"
@@ -65,7 +65,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/parent-gate/no-lock-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/parent-gate/no-lock-yap.webp" alt="Yap: Kime sorulacağı yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/parent-gate/no-lock-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/parent-gate/no-lock-yap.png" alt="Yap: Kime sorulacağı yazıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Kime sorulacağı yazıyor.
@@ -75,7 +75,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/parent-gate/no-lock-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/parent-gate/no-lock-yapma.webp" alt="Yapma: &quot;Locked&quot; yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/parent-gate/no-lock-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/parent-gate/no-lock-yapma.png" alt="Yapma: &quot;Locked&quot; yazıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** "Locked" yazıyor.
@@ -89,7 +89,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/parent-gate/new-question-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/parent-gate/new-question-yap.webp" alt="Yap: Tutmayınca yeni soru geliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/parent-gate/new-question-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/parent-gate/new-question-yap.png" alt="Yap: Tutmayınca yeni soru geliyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Tutmayınca yeni soru geliyor.
@@ -99,7 +99,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/parent-gate/new-question-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/parent-gate/new-question-yapma.webp" alt="Yapma: Tutmayınca kalan deneme sayılıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/parent-gate/new-question-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/parent-gate/new-question-yapma.png" alt="Yapma: Tutmayınca kalan deneme sayılıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Tutmayınca kalan deneme sayılıyor.
@@ -113,7 +113,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/parent-gate/plain-gate-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/parent-gate/plain-gate-yap.webp" alt="Yap: Kapı sade."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/parent-gate/plain-gate-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/parent-gate/plain-gate-yap.png" alt="Yap: Kapı sade."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Kapı sade.
@@ -123,7 +123,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/parent-gate/plain-gate-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/parent-gate/plain-gate-yapma.webp" alt="Yapma: Kapıda Tofy var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/parent-gate/plain-gate-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/parent-gate/plain-gate-yapma.png" alt="Yapma: Kapıda Tofy var."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Kapıda Tofy var.
@@ -139,7 +139,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/parent-gate/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/parent-gate/parcalar.webp" alt="ParentGate bileşeninin numaralı parçaları: 1 Başlık, 2 Açıklama, 3 Soru, 4 Tuşlar, 5 Kapatma butonu"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/parent-gate/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/parent-gate/parcalar.png" alt="ParentGate bileşeninin numaralı parçaları: 1 Başlık, 2 Açıklama, 3 Soru, 4 Tuşlar, 5 Kapatma butonu"></picture></figure>
 
 {% endcolumn %}
 
@@ -171,7 +171,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 | Ne zaman | Ne olur | Token'lar |
 | --- | --- | --- |
-| **Açılınca** | Pencere yukarı süzülür, dar ekranda alttan gelir. | `motion.open` `motion.fade` |
+| **Açılınca** | Pencere onu açan butonun yönünden büyür. Dar ekranda alttan gelir. | `motion.open` `motion.sheet` `motion.fade` |
 | **Tuşa basınca** | Tuş koyulaşır, bırakınca izi yavaşça silinir. | `motion.press-in` `motion.trace` |
 
 {% tabs %}
@@ -200,6 +200,52 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 ```
 {% endcode %}
 
+{% code title="Alttan gelen panel" %}
+```css
+.panel {
+  inset-block: auto 0;
+  inline-size: 100%;
+  max-inline-size: none;
+  margin: 0;
+  padding: var(--tg-space-lg) var(--tg-space-md);
+  border: 0;
+  border-radius: var(--tg-radius-card) var(--tg-radius-card) 0 0;
+  background-color: var(--tg-surface-overlay);
+  color: var(--tg-text-default);
+  opacity: 0;
+  transform: translateY(100%);
+
+  /* Kapanırken: yerinden kalkar gibi hızla iner. */
+  transition:
+    transform var(--tg-motion-close),
+    opacity var(--tg-motion-close),
+    display var(--tg-motion-close) allow-discrete,
+    overlay var(--tg-motion-close) allow-discrete;
+}
+
+.panel[open] {
+  opacity: 1;
+  transform: none;
+
+  /* Açılırken: alttan akar. */
+  transition:
+    transform var(--tg-motion-sheet),
+    opacity var(--tg-motion-fade),
+    display var(--tg-motion-sheet) allow-discrete,
+    overlay var(--tg-motion-sheet) allow-discrete;
+
+  @starting-style {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+}
+
+.panel::backdrop {
+  background-color: var(--tg-scrim);
+}
+```
+{% endcode %}
+
 {% endtab %}
 
 {% tab title="React Native" %}
@@ -221,6 +267,44 @@ const t = useTokens(); // bileşenin içinde
     transition(pressed ? t.motion.pressIn : t.motion.trace, 'opacity'),
   ]}
 />
+```
+{% endcode %}
+
+{% code title="Alttan gelen panel" %}
+```tsx
+import { useState } from 'react';
+import { Modal, View } from 'react-native';
+import Animated from 'react-native-reanimated';
+import { Button, Stack, Text, animate, slideUp, useTokens } from '@tofygo/react-native';
+
+export default function Panel() {
+  const t = useTokens();
+  const [open, setOpen] = useState(false);
+
+  return (
+    <>
+      <Button variant="secondary" onPress={() => setOpen(true)}>
+        Open
+      </Button>
+      <Modal visible={open} transparent onRequestClose={() => setOpen(false)}>
+        <View style={{ flex: 1, justifyContent: 'flex-end', backgroundColor: t.scrim }}>
+          <Animated.View
+            style={[
+              { padding: t.space.lg, borderTopLeftRadius: t.radius.card, borderTopRightRadius: t.radius.card, backgroundColor: t.surface.overlay },
+              // Alttan akar.
+              animate([slideUp, t.motion.sheet]),
+            ]}
+          >
+            <Stack gap="md">
+              <Text size="question">Next stop: London</Text>
+              <Button onPress={() => setOpen(false)}>Close</Button>
+            </Stack>
+          </Animated.View>
+        </View>
+      </Modal>
+    </>
+  );
+}
 ```
 {% endcode %}
 

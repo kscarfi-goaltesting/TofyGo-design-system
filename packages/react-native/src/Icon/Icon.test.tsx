@@ -1,5 +1,5 @@
-import { iconSizes } from '@tofygo/core';
-import { StarIcon } from '@tofygo/icons';
+import { iconSizes } from '@ds/core';
+import { StarIcon } from '@ds/icons';
 import { render } from '../../test/render.tsx';
 import { Icon } from './Icon.tsx';
 

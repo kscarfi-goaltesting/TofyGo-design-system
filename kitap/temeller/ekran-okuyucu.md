@@ -1,7 +1,7 @@
 ---
 description: "VoiceOver ve TalkBack ile elle bakılacak liste: ne yapılır, ne duyulur."
 icon: ear-listen
-tone: mint
+tone: success
 keywords:
   - "voiceover"
   - "talkback"
@@ -39,17 +39,17 @@ Soru ekranını açın ve ilk soruyu baştan sona çözün. Soru ve şıklar iki
 
 [Soru ekranını açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/ekranlar-soru--belge)
 
-## Dialog
+## AlertDialog
 
-İlk örnekteki butonla silme penceresini açın.
+İlk örnekteki butonla silme sorusunu açın.
 
 | Hareket | Beklenen okuma, EN | Beklenen okuma, TR | iOS | Android |
 | --- | --- | --- | --- | --- |
 | Pencereyi aç | Delete Class 4B?, heading | 4B silinsin mi?, başlık | Denenmedi | Denenmedi |
-| Sağa kaydır, sona kadar git | Delete class, button. The page behind is never read | Sınıfı sil, düğme. Arkadaki sayfa hiç okunmaz | Denenmedi | Denenmedi |
+| Sağa kaydır, sona kadar git | Keep class, button, comes last. The page behind is never read | Sınıfı koru, düğme, en son gelir. Arkadaki sayfa hiç okunmaz | Denenmedi | Denenmedi |
 | Geri hareketi | Delete class, button. The cursor is back on the opener | Sınıfı sil, düğme. İmleç, pencereyi açan butona döner | Denenmedi | Denenmedi |
 
-[Dialog](../bilesenler/dialog.md)
+[AlertDialog](../bilesenler/alert-dialog.md)
 
 ## Sheet
 

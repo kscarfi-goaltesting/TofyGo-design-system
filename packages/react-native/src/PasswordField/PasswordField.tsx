@@ -1,15 +1,16 @@
 import { useState } from 'react';
 import { StyleSheet, Text, TextInput, View, type TextInputInstance } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { PasswordFieldTexts, useControllableState, useMessages, type PasswordFieldProps as CorePasswordFieldProps } from '@tofygo/core';
-import { CheckCircleIcon, EyeIcon, EyeOffIcon } from '@tofygo/icons';
-import { useTokens } from '../TofyProvider/context.ts';
+import { PasswordFieldTexts, useControllableState, useMessages, type PasswordFieldProps as CorePasswordFieldProps } from '@ds/core';
+import { CheckCircleIcon, EyeIcon, EyeOffIcon } from '@ds/icons';
+import { useTokens } from '../AppProvider/context.ts';
 import { announce } from '../internal/announce.ts';
 import { useWideItem } from '../internal/container.tsx';
 import { useDisabled } from '../internal/disabled.ts';
 import { useFieldInput, useRoomyInput } from '../internal/field-input.ts';
 import { FieldAction } from '../internal/field-action.tsx';
 import { FieldBox, FieldShell, useFieldLabel } from '../internal/field.tsx';
+import { useFormProps } from '../internal/form-props.ts';
 import { Mark } from '../internal/Mark.tsx';
 import { transition } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
@@ -19,21 +20,22 @@ export interface PasswordFieldProps extends CorePasswordFieldProps, Omit<NativeP
   ref?: React.Ref<TextInputInstance> | undefined;
 }
 
-export function PasswordField({ value, defaultValue = '', onChange, onBlur, onSubmit, purpose = 'current', rules, size = 'md', disabled: off, readOnly, testID, style, ref, ...field }: PasswordFieldProps) {
+export function PasswordField({ value, defaultValue = '', onChange, onBlur, onSubmit, purpose = 'current', rules, size = 'md', shape, disabled: off, readOnly, testID, style, ref, ...given }: PasswordFieldProps) {
   const messages = useMessages(PasswordFieldTexts);
   const t = useTokens();
   const token = t.passwordField;
   const wideItem = useWideItem();
   const disabled = useDisabled(off);
-  const [text, setText] = useControllableState({ value, defaultValue, onChange });
-  const [shown, setShown] = useState(false);
   const input = useFieldInput({ ref, disabled, readOnly });
+  const field = useFormProps({ ...given, onChange }, input.focus);
+  const [text, setText] = useControllableState({ value, defaultValue, onChange: field.onChange });
+  const [shown, setShown] = useState(false);
   const roomyInput = useRoomyInput();
   const { fontFamily, fontSize } = t.field.type[size];
   return (
     <View style={[{ gap: t.field.gap }, wideItem, style]}>
       <FieldShell {...field}>
-        <FieldBox size={size} status={field.status} disabled={disabled} readOnly={readOnly} focused={input.focused} onPress={input.focus}>
+        <FieldBox size={size} shape={shape} status={field.status} disabled={disabled} readOnly={readOnly} focused={input.focused} onPress={input.focus}>
           <TextInput
             {...input.props}
             {...useFieldLabel(field, rules?.map((rule) => `${rule.label}, ${rule.met ? messages.ruleMet : messages.ruleNotMet}.`).join(' '))}

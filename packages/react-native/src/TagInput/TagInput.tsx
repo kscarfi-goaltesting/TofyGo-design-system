@@ -1,15 +1,18 @@
 import { useEffect, useEffectEvent, useLayoutEffect, useRef } from 'react';
 import { StyleSheet, Text, TextInput, View, type HostInstance, type TextInputInstance } from 'react-native';
-import { searchItems, TagInputTexts, useMessages, useTagInput, type TagInputProps as CoreTagInputProps } from '@tofygo/core';
-import { CloseIcon } from '@tofygo/icons';
+import Animated from 'react-native-reanimated';
+import { searchItems, TagInputTexts, useMessages, useTagInput, useMoment, type TagInputProps as CoreTagInputProps } from '@ds/core';
+import { CloseIcon } from '@ds/icons';
 import { Icon } from '../Icon/Icon.tsx';
-import { useEffects, useTokens } from '../TofyProvider/context.ts';
+import { useTokens } from '../AppProvider/context.ts';
 import { announce, moveFocus } from '../internal/announce.ts';
 import { restOfRow } from '../internal/container.tsx';
 import { useDisabled } from '../internal/disabled.ts';
 import { bareInput, useFieldInput } from '../internal/field-input.ts';
-import { FieldBox, FieldShell, useFieldLabel } from '../internal/field.tsx';
+import { FieldBox, FieldShell, useFieldLabel, useWrongStatus } from '../internal/field.tsx';
+import { useFormProps } from '../internal/form-props.ts';
 import { InkContext } from '../internal/ink.ts';
+import { useLate, useMoves } from '../internal/moving.tsx';
 import type { NativeProps } from '../internal/native-props.ts';
 import { OptionList } from '../internal/option-list.tsx';
 import { PressBox } from '../internal/press.tsx';
@@ -22,26 +25,29 @@ export interface TagInputProps extends CoreTagInputProps, Omit<NativeProps, 'ref
 /** Klavye ekranın yarısını kaplar: öneriler onun üstünde görünecek kadar kalır. */
 const suggested = 4;
 
-export function TagInput({ value, defaultValue, onChange, suggestions, max, placeholder, size = 'md', disabled: off, readOnly, testID, style, ref, ...field }: TagInputProps) {
+export function TagInput({ value, defaultValue, onChange, suggestions, max, placeholder, size = 'md', disabled: off, readOnly, testID, style, ref, ...given }: TagInputProps) {
   const disabled = useDisabled(off);
   const messages = useMessages(TagInputTexts);
-  const effects = useEffects();
+  const moment = useMoment();
   const t = useTokens();
   const token = t.tagInput;
   const input = useFieldInput({ ref, disabled, readOnly });
-  const { tags, text, news, isFull, write, add, remove, back } = useTagInput({ tags: value, defaultTags: defaultValue, onChange: onChange && ((next) => onChange([...next])), max });
+  const field = useFormProps({ ...given, onChange }, input.focus);
+  const { tags, text, news, isFull, write, add, remove, back } = useTagInput({ tags: value, defaultTags: defaultValue, onChange: (next) => field.onChange?.([...next]), max });
   const fixed = disabled || readOnly;
+  const late = useLate(tags);
+  const { arriving, ...stays } = useMoves('settle');
 
   // Eklenmeyen etiketin nedeni herkese yazar. Yeni yazmaya başlayınca kalkar.
+  const wrong = useWrongStatus();
   const refused = news?.type === 'duplicate' && text === '' ? messages.duplicate(news.tags) : isFull && text !== '' ? messages.full(max!) : undefined;
-  const shell = { ...field, description: field.description ?? (readOnly ? undefined : messages.hint), message: refused ?? field.message, status: refused ? ('not-yet' as const) : field.status };
+  const shell = { ...field, description: field.description ?? (readOnly ? undefined : messages.hint), message: refused ?? field.message, status: refused ? wrong : field.status };
   const fieldLabel = useFieldLabel(shell);
 
   // Etiket virgülle, Enter ile ya da yapıştırınca da eklenir: ses ve duyuru yola değil sonuca bağlıdır.
   const happened = useEffectEvent(() => {
     if (news?.type !== 'added' && news?.type !== 'removed') return;
-    effects.sound(news.type === 'added' ? 'select' : 'tap');
-    effects.haptic('tap');
+    moment(news.type === 'added' ? 'select' : 'tap');
     announce(news.type === 'added' ? messages.added(news.tags) : messages.removed(news.tags));
   });
   useEffect(() => happened(), [news]);
@@ -78,9 +84,11 @@ export function TagInput({ value, defaultValue, onChange, suggestions, max, plac
         {/* Salt okunurken yazılacak yer yoktur; `ref` ve `testID` etiketlerin kabına geçer. */}
         <View {...(readOnly && { ref: input.props.ref as never, testID })} style={[styles.row, { columnGap: token.gap, rowGap: between, paddingVertical: inset, marginStart: tags.length > 0 ? inset + line - t.field.padding[size] : 0 }]}>
           {tags.map((tag) => (
-            <View
+            <Animated.View
               key={tag}
+              {...stays}
               style={[
+                late(tag) && arriving,
                 styles.tag,
                 { minHeight: height, paddingVertical: token.tagPaddingBlock, paddingStart: token.tagPadding, paddingEnd: readOnly ? token.tagPadding : 0, borderRadius: Math.min(t.chip.radius, height / 2), backgroundColor: disabled ? t.chip.fill.disabled : t.chip.fill.plain },
                 // Kapalı kutunun zemini de aynıdır: etiketi kenarı ayırır.
@@ -97,8 +105,7 @@ export function TagInput({ value, defaultValue, onChange, suggestions, max, plac
                     }}
                     onPress={() => drop(tag)}
                     // Ses, etiket gerçekten kalkınca gelir.
-                    sound={null}
-                    haptic={null}
+                    moment={null}
                     pressedFill={t.chip.fill.plainPressed}
                     radius={height / 2}
                     touch={{ width: height, height }}
@@ -109,7 +116,7 @@ export function TagInput({ value, defaultValue, onChange, suggestions, max, plac
                   </PressBox>
                 )}
               </InkContext>
-            </View>
+            </Animated.View>
           ))}
           {!readOnly && (
             <TextInput

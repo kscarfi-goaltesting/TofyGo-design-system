@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
-import { listItemSizes } from '@tofygo/core';
+import { listItemSizes } from '@ds/core';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { List } from '../ListItem/ListItem.tsx';
 import { ChildRow } from './ChildRow.tsx';
@@ -23,7 +23,7 @@ describe('ChildRow', () => {
     await userEvent.keyboard('{Tab}{Enter}');
     await userEvent.click(row);
     expect(onPress).toHaveBeenCalledTimes(2);
-    expect(screen.onSound).toHaveBeenLastCalledWith('tap');
+    expect(screen.play).toHaveBeenLastCalledWith('tap');
     await expectNoAxeProblems(screen.container);
   });
 

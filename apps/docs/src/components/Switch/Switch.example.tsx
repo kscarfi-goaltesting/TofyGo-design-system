@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Card, Divider, Stack, Switch } from '@tofygo/ui';
+import { Card, Divider, Stack, Switch } from '@ds/ui';
 
 export default function Example() {
   const [sound, setSound] = useState(true);

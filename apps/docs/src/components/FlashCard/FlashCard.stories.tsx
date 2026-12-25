@@ -1,4 +1,4 @@
-import { FlashCard, Grid, TofyProvider } from '@tofygo/ui';
+import { FlashCard, Grid, AppProvider } from '@ds/ui';
 import { words } from '../../media/index.ts';
 import { pretendAudio } from '../../media/pretend-audio.ts';
 import type { Meta, StoryObj } from '../../story.ts';
@@ -8,7 +8,7 @@ const meta = {
   title: 'Bileşenler/Oyun/FlashCard',
   component: FlashCard,
   args: { text: 'umbrella', word: 'umbrella', back: 'It keeps you dry in the rain.' },
-  decorators: [(Story) => <TofyProvider createAudio={pretendAudio}>{Story()}</TofyProvider>],
+  decorators: [(Story) => <AppProvider createAudio={pretendAudio}>{Story()}</AppProvider>],
   parameters: { center: true },
 } satisfies Meta<typeof FlashCard>;
 export default meta;

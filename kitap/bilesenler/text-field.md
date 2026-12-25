@@ -1,7 +1,7 @@
 ---
 description: "Kısa bir yazının girildiği alan: etiketi, yardımı ve sonucu hep birlikte durur."
 icon: pen-to-square
-tone: lilac
+tone: calm
 keywords:
   - "TextField"
   - "yazı alanı metin kutusu giriş alanı"
@@ -35,7 +35,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 7 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/text-field--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+[Storybook'ta 9 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/text-field--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
 ## Ne zaman kullanılır
 
@@ -66,7 +66,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/text-field/label-stays-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/text-field/label-stays-yap.webp" alt="Yap: Etiket kutunun üstünde."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/text-field/label-stays-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/text-field/label-stays-yap.png" alt="Yap: Etiket kutunun üstünde."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Etiket kutunun üstünde.
@@ -76,7 +76,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/text-field/label-stays-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/text-field/label-stays-yapma.webp" alt="Yapma: Etiket yok, yalnızca örnek yazı var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/text-field/label-stays-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/text-field/label-stays-yapma.png" alt="Yapma: Etiket yok, yalnızca örnek yazı var."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Etiket yok, yalnızca örnek yazı var.
@@ -90,7 +90,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/text-field/say-the-fix-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/text-field/say-the-fix-yap.webp" alt="Yap: Mesaj ne yapılacağını söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/text-field/say-the-fix-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/text-field/say-the-fix-yap.png" alt="Yap: Mesaj ne yapılacağını söylüyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Mesaj ne yapılacağını söylüyor.
@@ -100,7 +100,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/text-field/say-the-fix-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/text-field/say-the-fix-yapma.webp" alt="Yapma: Mesaj yalnızca &quot;geçersiz&quot; diyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/text-field/say-the-fix-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/text-field/say-the-fix-yapma.png" alt="Yapma: Mesaj yalnızca &quot;geçersiz&quot; diyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Mesaj yalnızca "geçersiz" diyor.
@@ -114,7 +114,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/text-field/width-fits-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/text-field/width-fits-yap.webp" alt="Yap: Birim kutunun içinde yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/text-field/width-fits-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/text-field/width-fits-yap.png" alt="Yap: Birim kutunun içinde yazıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Birim kutunun içinde yazıyor.
@@ -124,7 +124,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/text-field/width-fits-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/text-field/width-fits-yapma.webp" alt="Yapma: Birim etikette unutulmuş, sayı çıplak."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/text-field/width-fits-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/text-field/width-fits-yapma.png" alt="Yapma: Birim etikette unutulmuş, sayı çıplak."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Birim etikette unutulmuş, sayı çıplak.
@@ -140,7 +140,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/text-field/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/text-field/parcalar.webp" alt="TextField bileşeninin numaralı parçaları: 1 Etiket, 2 Kutu, 3 Yazı, 4 Mesaj"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/text-field/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/text-field/parcalar.png" alt="TextField bileşeninin numaralı parçaları: 1 Etiket, 2 Kutu, 3 Yazı, 4 Mesaj"></picture></figure>
 
 {% endcolumn %}
 
@@ -171,7 +171,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Dar kap** | Kabının genişliğini doldurur. Uzun etiket ikinci satıra iner. |
 | **Uzun yazı** | Kutu uzamaz, yazı içinde kayar. Uzun metin için Textarea vardır. |
 | **Sınır** | `maxLength` verilince kalan harf sayısı altta yazar. Alan dolunca ekran okuyucu bunu bir kez söyler. |
-| **Hata hâli** | `status="not-yet"` ile kenar, ikon ve `message` birlikte gelir. Kutu kıpırdamaz, yazı silinmez. |
+| **Hata hâli** | `status="danger"` ile kırmızı kenar, ikon ve `message` birlikte gelir. Çocuk ekranında aynı işi sarı `not-yet` görür. Kutu kıpırdamaz, yazı silinmez. |
 | **Kapalı ve salt okunur** | Salt okunur yazı seçilip kopyalanır. Kapalı alan seçilmez. |
 | **Form sıfırlanınca** | Web’de alan ilk yazısına döner. Bunu `name` alan bütün alanlar yapar. Dışarıdan yönetilen alan ilk değerini `onChange` ile ister. |
 | **Uyarı zamanı** | `onBlur` alandan çıkınca çalışır. Uyarıyı orada göster; yazarken çıkan uyarı kişiyi böler. |
@@ -179,7 +179,79 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 ## Hareket
 
-Bu bileşen kıpırdamaz. Göz, ekrandaki asıl harekete kalır.
+| Ne zaman | Ne olur | Token'lar |
+| --- | --- | --- |
+| **Sonuç gelince** | Cümle kutunun altından iner ve belirir, ikonu bir kez oturur. Kenarın rengi geçişle değişir. | `motion.place` `motion.fade` `motion.state` |
+| **Düzelince** | Cümle geldiği yere döner ve solar. | `motion.close` |
+| **Alana girince** | Odak halkası anında gelir; geçiş beklemez. |  |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="text-field.css" %}
+```css
+/* Sonuç gelince */
+.text-field__fill {
+  opacity: 0;
+  transition: opacity var(--tg-motion-state);
+}
+
+.text-field[data-selected] .text-field__fill {
+  opacity: 1;
+}
+
+.text-field__mark {
+  animation:
+    tg-settle var(--tg-motion-place) backwards,
+    tg-fade var(--tg-motion-fade) backwards;
+}
+
+/* Düzelince */
+.text-field[data-closing] {
+  opacity: 0;
+  transform: translateY(var(--tg-offset-enter));
+  transition:
+    transform var(--tg-motion-close),
+    opacity var(--tg-motion-close);
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { animate, fade, settleFrom, transition, transitions, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Sonuç gelince
+<Animated.View
+  style={[
+    { opacity: selected ? 1 : 0 },
+    transition(t.motion.state, 'opacity'),
+  ]}
+/>
+
+<Animated.View style={animate([settleFrom(t.scale.mark), t.motion.place], [fade, t.motion.fade])} />
+
+// Düzelince
+<Animated.View
+  style={[
+    { opacity: open ? 1 : 0, transform: [{ translateY: open ? 0 : t.offset.enter }] },
+    transitions([t.motion.close, 'transform'], [t.motion.close, 'opacity']),
+  ]}
+/>
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -234,7 +306,7 @@ export default function Example() {
         value={name}
         onChange={setName}
         onSubmit={() => setAsked(true)}
-        status={missing ? 'not-yet' : undefined}
+        status={missing ? 'danger' : undefined}
         message={missing ? 'Write a name first, like Class 4B.' : undefined}
       />
       <Button onPress={() => setAsked(true)}>Save</Button>
@@ -266,7 +338,7 @@ export default function Example() {
         value={name}
         onChange={setName}
         onSubmit={() => setAsked(true)}
-        status={missing ? 'not-yet' : undefined}
+        status={missing ? 'danger' : undefined}
         message={missing ? 'Write a name first, like Class 4B.' : undefined}
       />
       <Button onPress={() => setAsked(true)}>Save</Button>
@@ -298,13 +370,15 @@ export default function Example() {
 | `suffix` | `string` |  | Değerin birimi: "words". |
 | `lang` | `'en' \| 'tr'` |  | Yazılacak dil. Yazım denetimi ve ekran okuyucu bunu kullanır. |
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
+| `name` | `string` |  | Formdaki adı. `Form` hatayı bu ada göre alana götürür; web'de gönderilen değerin de adıdır. |
 | `hideLabel` | `boolean` |  | Etiketi görünmez yapar, ekran okuyucuya bırakır. Yalnızca anlamı çevresinden belli olan alanda. |
 | `description` | `string` |  | Etiketin altındaki kısa açıklama. Yazmaya başlamadan önce okunur. |
 | `message` | `string` |  | Alanın altındaki cümle. `status` ile birlikte sonucu ve ne yapılacağını söyler. |
-| `status` | `'default' \| 'correct' \| 'not-yet'` | `'default'` | Alanın sonucu. Kenar rengiyle birlikte ikon da değişir. |
+| `status` | `'default' \| 'correct' \| 'not-yet' \| 'danger'` | `'default'` | Alanın sonucu. Kenar rengiyle birlikte ikon da değişir. Hata yetişkinde `danger`, çocukta `not-yet` olur. |
 | `optional` | `boolean` |  | Boş bırakılabiliyorsa etiketin yanına "optional" yazar. Zorunlu alan yıldızla işaretlenmez. |
 | `disabled` | `boolean` |  | Şu an kullanılamıyor. Yazısı okunur kalır. |
 | `readOnly` | `boolean` |  | Değer okunur ve kopyalanır, değiştirilmez. |
+| `shape` | `'rounded' \| 'pill'` | `markanın seçtiği biçim` | Köşe biçimi. `pill` iki ucu tam yuvarlak olan haptır. Bir ekranda tek biçim kullanılır, grubun içinde hep grubunki geçerlidir. |
 | `name` | `string` |  | Form gönderilince değerin adı. Form sıfırlanınca alan ilk değerine döner. Yalnızca React. |
 | `form` | `string` |  | Bağlı olduğu formun kimliği, form dışındaysa. Yalnızca React. |
 | `required` | `boolean` |  | Tarayıcının zorunlu alan denetimi. Yalnızca React. |

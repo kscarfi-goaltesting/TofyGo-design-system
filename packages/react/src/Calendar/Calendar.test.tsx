@@ -1,6 +1,6 @@
 import { page, userEvent } from 'vitest/browser';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { today } from '@tofygo/core';
+import { today } from '@ds/core';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { Calendar } from './Calendar.tsx';
 
@@ -13,13 +13,13 @@ describe('Calendar', () => {
   it('geniş kapta hafta pazartesi başlar, gün kutusu 48 px’tir ve basınca seçilir', async () => {
     await page.viewport(900, 800);
     const onChange = vi.fn();
-    const { container, getByRole, onSound } = await render(<Calendar label="Report day" defaultValue="2026-12-17" onChange={onChange} />, adult);
+    const { container, getByRole, play } = await render(<Calendar label="Report day" defaultValue="2026-12-17" onChange={onChange} />, adult);
     expect([...container.querySelectorAll('th')].map((each) => each.textContent)).toEqual(['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']);
     const day = getByRole('button', { name: /December 21, 2026/ });
     expect(day.element().getBoundingClientRect()).toMatchObject({ width: 48, height: 48 });
     await userEvent.click(day);
     expect(onChange).toHaveBeenCalledExactlyOnceWith('2026-12-21');
-    expect(onSound).toHaveBeenLastCalledWith('select');
+    expect(play).toHaveBeenLastCalledWith('select');
     await expect.element(getByRole('gridcell', { selected: true })).toHaveTextContent('21');
     await still(container);
     await expectNoAxeProblems(container);
@@ -99,7 +99,7 @@ describe('Calendar', () => {
     const { container, getByRole } = await render(<Calendar label="Report day" defaultValue="2026-12-17" />, adult);
     expect(container.querySelectorAll('th')).toHaveLength(0);
     await expect.element(getByRole('button', { name: /December 17, 2026/ })).toBeVisible();
-    expect([...container.querySelectorAll('.tg-calendar__name')].slice(0, 3).map((each) => getComputedStyle(each, '::before').content)).toEqual(['"Tue"', '"Wed"', '"Thu"']);
+    expect([...container.querySelectorAll('.ds-calendar__name')].slice(0, 3).map((each) => getComputedStyle(each, '::before').content)).toEqual(['"Tue"', '"Wed"', '"Thu"']);
   });
 
   it.each([360, 280])('iki kat yazıda gün, ay ve başlık adı bölünmez, kutusundan taşmaz (%i px)', async (width) => {
@@ -126,7 +126,7 @@ describe('Calendar', () => {
       if (width === 280) {
         await userEvent.click(page.elementLocator(getByRole('radio', { name: 'Month' }).element().closest('label')!));
         await still(container);
-        const wide = [...container.querySelectorAll('.tg-calendar__day .tg-whole')].filter((each) => each.getBoundingClientRect().width > each.closest('button')!.getBoundingClientRect().width);
+        const wide = [...container.querySelectorAll('.ds-calendar__day .ds-whole')].filter((each) => each.getBoundingClientRect().width > each.closest('button')!.getBoundingClientRect().width);
         expect(wide.map((each) => each.textContent)).toEqual([]);
       }
       expect(document.documentElement.scrollWidth).toBe(width);
@@ -140,7 +140,7 @@ describe('Calendar', () => {
     const { container, getByRole } = await render(<Calendar label="Report day" />, adult);
     await expect.element(getByRole('button', { name: /Today/ })).toHaveTextContent(String(Number(today().slice(8))));
     expect(container.textContent).not.toContain('Today');
-    expect(container.querySelectorAll('.tg-calendar__today')).toHaveLength(1);
+    expect(container.querySelectorAll('.ds-calendar__today')).toHaveLength(1);
   });
 
   it('değer dışarıdan değişince o aya geçer', async () => {

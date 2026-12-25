@@ -1,5 +1,5 @@
 import { StyleSheet, View } from 'react-native';
-import { useMessages, WordCardTexts, type WordCardProps as CoreWordCardProps } from '@tofygo/core';
+import { useMessages, WordCardTexts, type WordCardProps as CoreWordCardProps } from '@ds/core';
 import { useUpTo } from '../internal/container.tsx';
 import { Lit, useLitTokens } from '../internal/lit.tsx';
 import type { NativeProps } from '../internal/native-props.ts';
@@ -41,7 +41,7 @@ export function WordCard({ text, word, source, onPress, status = 'idle', audio, 
   return (
     <View ref={ref} testID={testID} style={[upTo, style]}>
       {onPress ? (
-        <PressBox onPress={onPress} sound="select" pressedFill={fill.pressed} radius={token.radius} line={line} aria-label={name} accessibilityLanguage={mark ? undefined : 'en'} style={[styles.box, box]}>
+        <PressBox onPress={onPress} moment="select" pressedFill={fill.pressed} radius={token.radius} line={line} aria-label={name} accessibilityLanguage={mark ? undefined : 'en'} style={[styles.box, box]}>
           {inside}
         </PressBox>
       ) : (

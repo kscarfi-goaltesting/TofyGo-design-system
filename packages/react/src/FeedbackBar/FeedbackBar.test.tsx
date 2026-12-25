@@ -1,7 +1,9 @@
 import { useState } from 'react';
-import { useAnswerFlow, type FeedbackBarProps } from '@tofygo/core';
+import { hasCharacter } from '@ds/brand';
+import { useAnswerFlow, type FeedbackBarProps } from '@ds/core';
+import { characterMotions } from '@ds/motion';
 import { describe, expect, it, vi } from 'vitest';
-import { userEvent } from 'vitest/browser';
+import { page, userEvent } from 'vitest/browser';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { AnswerGroup } from '../AnswerGroup/AnswerGroup.tsx';
 import { FeedbackBar } from './FeedbackBar.tsx';
@@ -44,6 +46,19 @@ function Question() {
 }
 
 describe('FeedbackBar', () => {
+  it('yerini tutan çubuk gelince içerik kaymaz, boş dururken dokunmayı engellemez', async () => {
+    await page.viewport(820, 1180);
+    const bar = (kind: 'correct' | null) => <FeedbackBar kind={kind} onAction={noop} keepSpace testID="bar" />;
+    const { getByTestId, update } = await render(bar(null));
+    const box = getByTestId('bar').element();
+    const empty = box.getBoundingClientRect().height;
+    expect(getComputedStyle(box).pointerEvents).toBe('none');
+    await update(bar('correct'));
+    await expect.element(getByTestId('bar').getByRole('button', { name: 'Next' })).toBeVisible();
+    expect(Math.abs(box.getBoundingClientRect().height - empty)).toBeLessThanOrEqual(1);
+    await page.viewport(390, 800);
+  });
+
   it('duyuru bölgesi çubuk kapalıyken de sayfadadır', async () => {
     const { getByRole, update } = await render(<FeedbackBar kind={null} onAction={noop} />);
     const status = getByRole('status').element();
@@ -70,21 +85,36 @@ describe('FeedbackBar', () => {
     // Kapanış kısa sürer: gerçek tıklama yavaş makinede çubuk gittikten sonra döner.
     (listen.element() as HTMLElement).click();
     await expect.poll(() => container.querySelector('[data-phase="closing"]')?.textContent, { interval: 10 }).toContain('Not yet. Listen once more.');
-    await expect.poll(() => container.querySelector('.tg-feedback-bar__panel')).toBeNull();
+    await expect.poll(() => container.querySelector('.ds-feedback-bar__panel')).toBeNull();
     await expect.element(getByRole('button', { name: 'answer' })).toHaveFocus();
   });
 
   it('aynı sonuç ikinci kez gelince sesi yeniden ister', async () => {
-    const { onSound, update } = await render(<FeedbackBar kind="not-yet" playKey={1} onAction={noop} />);
+    const { play, update } = await render(<FeedbackBar kind="not-yet" playKey={1} onAction={noop} />);
+    await expect.poll(() => play.mock.calls).toEqual([['not-yet']]);
     await update(<FeedbackBar kind="not-yet" playKey={2} onAction={noop} />);
-    expect(onSound.mock.calls).toEqual([['not-yet'], ['not-yet']]);
+    await expect.poll(() => play.mock.calls).toEqual([['not-yet'], ['not-yet']]);
   });
 
-  it('Tofy yalnızca doğruda ve henüz değilde görünür, okuyucu onu atlar', async () => {
-    const { container, update } = await render(<FeedbackBar kind="hint" message="It says “meow”." onAction={noop} />);
-    expect(container.querySelector('.tg-tofy-stage')).toBeNull();
+  it('cevap anında tek ses vardır; doğruda renkle, henüz değilde işaretle başlar', async () => {
+    const at: [string, number][] = [];
+    const start = performance.now();
+    const player = { play: (moment: string) => (at.push([moment, performance.now() - start]), 0) };
+    const { container, update } = await render(<FeedbackBar kind="not-yet" onAction={noop} />, { player });
+    await expect.poll(() => at.map(([moment]) => moment)).toEqual(['not-yet']);
+    // İşaret 100. ms'de değişir: tek vuruş onunladır, dokunuşla değil.
+    expect(at[0]![1]).toBeGreaterThanOrEqual(100);
     await update(<FeedbackBar kind="correct" onAction={noop} />);
-    await expect.poll(() => container.querySelector('.tg-tofy-stage')?.getAttribute('aria-hidden')).toBe('true');
+    await expect.poll(() => container.querySelector('.ds-character-stage')?.getAttribute('data-motion-name')).toBe(hasCharacter ? 'correct' : undefined);
+    await new Promise((done) => setTimeout(done, 700));
+    expect(at.map(([moment]) => moment)).toEqual(['not-yet', 'correct']);
+  });
+
+  it('karakter yalnızca doğruda ve henüz değilde görünür, okuyucu onu atlar', async () => {
+    const { container, update } = await render(<FeedbackBar kind="hint" message="It says “meow”." onAction={noop} />);
+    expect(container.querySelector('.ds-character-stage')).toBeNull();
+    await update(<FeedbackBar kind="correct" onAction={noop} />);
+    await expect.poll(() => container.querySelector('.ds-character-stage')?.getAttribute('aria-hidden')).toBe(hasCharacter ? 'true' : undefined);
   });
 
   it('işlem yalnızca uygulamanındır', async () => {
@@ -115,22 +145,27 @@ describe('FeedbackBar', () => {
     await expect.element(getByRole('status')).toHaveTextContent('Not yet. Listen once more.');
     expect(container.querySelector('[role="group"], [aria-labelledby]')).toBeNull();
     await expect.poll(() => getByRole('status').element().textContent, { timeout: 7000 }).toBe('');
-    expect(container.querySelector('.tg-feedback-bar__panel')!.textContent).toContain('Not yet. Listen once more.');
+    expect(container.querySelector('.ds-feedback-bar__panel')!.textContent).toContain('Not yet. Listen once more.');
   });
 
-  it('Tofy en az 96 px görünür, butonla aynı hizada başlar ve çubuğu büyütmez', async () => {
+  it('karakter en az 96 px görünür, butonla aynı hizada başlar ve çubuğu büyütmez', async () => {
     const { container, update } = await render(<FeedbackBar kind="correct" onAction={noop} />, { motion: 'reduce' });
-    const height = () => container.querySelector('.tg-feedback-bar__panel')!.getBoundingClientRect().height;
-    await expect.poll(() => container.querySelector('.tg-tofy-stage__still svg')).not.toBeNull();
-    const shapes = [...container.querySelectorAll('.tg-tofy-stage__still path')].map((shape) => shape.getBoundingClientRect()).filter((box) => box.width > 0);
-    const [left, top, bottom] = [Math.min(...shapes.map((box) => box.left)), Math.min(...shapes.map((box) => box.top)), Math.max(...shapes.map((box) => box.bottom))];
-    expect(bottom - top).toBeGreaterThanOrEqual(96);
-    // Firefox çizimin kutusunu 2-3 px geniş verir; kutu orada da aynı yerdedir.
-    expect(Math.abs(left - container.querySelector('.tg-button')!.getBoundingClientRect().left)).toBeLessThanOrEqual(3);
-    expect(top).toBeLessThan(container.querySelector('.tg-feedback-bar__panel')!.getBoundingClientRect().top);
-    const withTofy = height();
-    await update(<FeedbackBar kind="correct" tofy={false} onAction={noop} />);
-    // Tofy'siz çubuktan en çok, tek satırlık yazı ile buton boyu arasındaki fark kadar yüksektir.
-    expect(withTofy - height()).toBeLessThanOrEqual(24);
+    const height = () => container.querySelector('.ds-feedback-bar__panel')!.getBoundingClientRect().height;
+    if (hasCharacter) {
+      // Çizimin yeri karenin saydam payından bulunur: dönen bir kolun ya da kanadın kutusu çizgisinden geniştir, yanıltır.
+      const { trim } = characterMotions.correct;
+      const square = container.querySelector('.ds-character-stage')!.getBoundingClientRect();
+      const [left, top, bottom] = [square.left + square.width * trim.start, square.top + square.height * trim.top, square.bottom - square.height * trim.bottom];
+      const button = container.querySelector('.ds-button')!.getBoundingClientRect();
+      expect(bottom - top).toBeGreaterThanOrEqual(96);
+      expect(Math.abs(left - button.left)).toBeLessThanOrEqual(1);
+      expect(top).toBeLessThan(container.querySelector('.ds-feedback-bar__panel')!.getBoundingClientRect().top);
+      // Ayaklar satıra basar: buton satırın hemen altındadır.
+      expect(Math.abs(bottom - (button.top - parseFloat(getComputedStyle(container.querySelector('.ds-feedback-bar__row')!).rowGap)))).toBeLessThanOrEqual(1);
+    }
+    const withCharacter = height();
+    await update(<FeedbackBar kind="correct" character={false} onAction={noop} />);
+    // Karaktersiz çubuktan en çok, tek satırlık yazı ile buton boyu arasındaki fark kadar yüksektir. Maskotu olmayan markada fark yoktur.
+    expect(withCharacter - height()).toBeLessThanOrEqual(hasCharacter ? 24.1 : 0);
   });
 });

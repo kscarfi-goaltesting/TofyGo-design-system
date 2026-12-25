@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { useTokens } from '../TofyProvider/context.ts';
+import { useTokens } from '../AppProvider/context.ts';
 import { transition } from './motion.ts';
 
 export interface StateLayerProps {
@@ -16,16 +16,19 @@ export interface StateLayerProps {
   settled?: boolean | undefined;
   /** Eşleşen çiftin ikinci kartı biraz sonra basar. */
   delay?: number | undefined;
+  /** Yeniden basılınca kapanan seçimde basılı ton seçimin de üstünde görünür. */
+  under?: boolean | undefined;
 }
 
 /** Durum katmanı: seçili, doğru ya da henüz değil. Rengi ve kenarı öğenin üstüne `opacity` ile gelir. */
-export function StateLayer({ visible, fill, border = 'transparent', line = 0, radius, boxLine = 0, settled, delay }: StateLayerProps) {
+export function StateLayer({ visible, fill, border = 'transparent', line = 0, radius, boxLine = 0, settled, delay, under }: StateLayerProps) {
   const t = useTokens();
   const edge = -boxLine;
   return (
     <Animated.View
       style={[
         styles.layer,
+        under && styles.under,
         { top: edge, bottom: edge, left: edge, right: edge, borderWidth: line, borderColor: border, borderRadius: radius, backgroundColor: fill, opacity: visible ? t.opacity.pressed : t.opacity.hidden },
         !settled && transition(t.motion.state, 'opacity', delay),
       ]}
@@ -33,4 +36,4 @@ export function StateLayer({ visible, fill, border = 'transparent', line = 0, ra
   );
 }
 
-const styles = StyleSheet.create({ layer: { position: 'absolute', pointerEvents: 'none' } });
+const styles = StyleSheet.create({ layer: { position: 'absolute', pointerEvents: 'none' }, under: { zIndex: -1 } });

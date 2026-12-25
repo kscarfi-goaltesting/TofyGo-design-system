@@ -1,4 +1,4 @@
-import { Stack, Text, Waveform, useSpeech, type CreateSpeech } from '@tofygo/ui';
+import { Stack, Text, Waveform, useSpeech, type CreateSpeech } from '@ds/ui';
 
 export default function Example({ createSpeech }: { createSpeech: CreateSpeech }) {
   const speech = useSpeech({ createSpeech });

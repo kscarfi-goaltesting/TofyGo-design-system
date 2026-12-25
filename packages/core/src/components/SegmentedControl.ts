@@ -1,8 +1,8 @@
-import type { ChoiceOption, CommonProps, ControlSize } from './shared.ts';
+import type { ChoiceOption, CommonProps, ControlSize, ShapedProps } from './shared.ts';
 
 /** İki ile beş seçenek, hepsi görünür. Fazlası için Select. */
-export interface SegmentedControlProps extends CommonProps {
-  /** Seçimin adı. */
+export interface SegmentedControlProps extends CommonProps, ShapedProps {
+  /** Neyin seçildiği: "Level". Gizlense de ekran okuyucu okur. */
   label: string;
   /** Etiketi görünmez yapar. */
   hideLabel?: boolean | undefined;

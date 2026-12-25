@@ -2,7 +2,7 @@
   "$description": "KeyboardAwareForm. Yalnızca native",
   "keyboard-aware-form": {
     "$extensions": {
-      "com.tofygo.platform": "native"
+      "ds.platform": "native"
     },
     "gap": {
       "$type": "dimension",

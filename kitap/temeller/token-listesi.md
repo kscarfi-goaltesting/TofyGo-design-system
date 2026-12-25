@@ -1,7 +1,7 @@
 ---
-description: "Kodda ve tasarımda kullanılan 292 anlamsal değer, adı ve karşılığıyla."
+description: "Kodda ve tasarımda kullanılan 321 anlamsal değer, adı ve karşılığıyla."
 icon: list
-tone: lilac
+tone: calm
 keywords:
   - "token listesi"
   - "css değişkeni"
@@ -16,27 +16,29 @@ Web’de adın başına `--tg-` gelir, nokta tire olur: `space.md` için `--tg-s
 
 | Token | Değer | Ne için |
 | --- | --- | --- |
+| `text.danger` | açık `#a31c2f`, koyu `#ff8e93` | Hatanın cümlesi, silen satırın ve bağlantının yazısı. Yanında ikon durur |
 | `text.default` | açık `#3a2462`, koyu `#f7f5ff` | Bütün metin |
 | `text.disabled` | açık `#5f5180`, koyu `#b596e9` | Pasif kontrolün yazısı. Okunur kalır |
 | `text.inverse` | açık `#ffffff`, koyu `#3a2462` | Ters zeminde metin |
 | `text.link` | açık `#7345c4`, koyu `#d7cbf7` | Bağlantı ve sessiz buton. Bağlantının altı çizilidir |
-| `text.on-accent` | `#3a2462` | Street Light dolgunun üstünde |
-| `text.on-correct` | `#3a2462` | City Park üstünde. Beyaz yazılmaz |
+| `text.on-accent` | `#3a2462` | Vurgu dolgusunun üstünde |
+| `text.on-correct` | `#3a2462` | Doğru dolgusunun üstünde. Beyaz yazılmaz |
 | `text.on-correct-strong` | açık `#ffffff`, koyu `#3a2462` | Koyu yeşil dolgunun üstünde |
-| `text.on-correct-subtle` | açık `#3a2462`, koyu `#f7f5ff` | Açık yeşil zeminde |
-| `text.on-critical` | açık `#ffffff`, koyu `#3a2462` | Silme butonunun üstünde |
-| `text.on-critical-subtle` | açık `#3a2462`, koyu `#f7f5ff` | Sakin silme etiketinde |
+| `text.on-correct-subtle` | `#3a2462` | Açık yeşil zeminde |
+| `text.on-danger` | açık `#ffffff`, koyu `#3a2462` | Silme butonunun üstünde |
+| `text.on-danger-subtle` | açık `#3a2462`, koyu `#f7f5ff` | Sakin silme etiketinde |
 | `text.on-info` | açık `#ffffff`, koyu `#3a2462` | Bilgi dolgusunun üstünde |
 | `text.on-info-subtle` | açık `#3a2462`, koyu `#f7f5ff` | Sakin bilgi etiketinde |
 | `text.on-inverse` | açık `#ffffff`, koyu `#3a2462` | Ters etikette |
 | `text.on-media` | `#ffffff` | Video ve görsel üstündeki kontrol |
 | `text.on-neutral` | açık `#3a2462`, koyu `#f7f5ff` | Nötr zeminde: rozet, resim yeri, sayı |
 | `text.on-neutral-strong` | açık `#ffffff`, koyu `#3a2462` | Koyu nötr etikette |
-| `text.on-not-yet` | `#3a2462` | Street Light üstünde. Beyaz yazılmaz |
+| `text.on-not-yet` | `#3a2462` | Vurgu dolgusunun üstünde. Beyaz yazılmaz |
 | `text.on-not-yet-strong` | açık `#ffffff`, koyu `#3a2462` | Koyu "henüz değil" dolgusunun üstünde. Uygulamanın kendi parçası için |
-| `text.on-not-yet-subtle` | açık `#3a2462`, koyu `#f7f5ff` | Sarı "henüz değil" zemininde |
+| `text.on-not-yet-subtle` | `#3a2462` | Sarı "henüz değil" zemininde |
 | `text.on-primary` | açık `#ffffff`, koyu `#3a2462` | Ana buton üstünde |
-| `text.on-primary-subtle` | açık `#3a2462`, koyu `#f7f5ff` | Açık mor yastığın üstünde |
+| `text.on-primary-subtle` | açık `#3a2462`, koyu `#f7f5ff` | Açık ana renk yastığın üstünde |
+| `text.on-scan` | `#3a2462` | Kameranın okuduğu kareler ve altındaki yazı. Temayla değişmez |
 | `text.on-secondary` | açık `#3a2462`, koyu `#f7f5ff` | İkincil butonun ve çipin üstünde |
 | `text.soft` | açık `#5f5180`, koyu `#d7cbf7` | Yardımcı metin |
 
@@ -44,14 +46,14 @@ Web’de adın başına `--tg-` gelir, nokta tire olur: `space.md` için `--tg-s
 
 | Token | Değer | Ne için |
 | --- | --- | --- |
-| `fill.accent.default` | `#ffd966` | Vurgu butonu: yalnızca Passport ve Night Train yüzeyde |
+| `fill.accent.default` | `#ffd966` | Vurgu butonu: yalnızca marka ve kapanış yüzeyinde |
 | `fill.accent.pressed` | `#f5c94a` | Basılı vurgu butonu |
 | `fill.correct.default` | `#57b269` | Doğru cevap ve onay |
 | `fill.correct.strong` | açık `#2f6b3b`, koyu `#c8f0d0` | Doğru işaretlenen kutu ve yuvarlak |
-| `fill.correct.subtle` | açık `#c8f0d0`, koyu `#194829` | Doğru şıkkın zemini. Koyu modda renklenmez |
-| `fill.critical.default` | açık `#3a2462`, koyu `#f7f5ff` | Silme. Yalnızca adult, çöp kutusu ikonu ve fiille |
-| `fill.critical.pressed` | açık `#241640`, koyu `#d7cbf7` | Basılı silme butonu |
-| `fill.critical.subtle` | açık `#efe8fb`, koyu `#4a3175` | Silme etiketinin sakin zemini |
+| `fill.correct.subtle` | `#c8f0d0` | Doğru şıkkın zemini. Her temada açıktır, yazısı koyu metin |
+| `fill.danger.default` | açık `#c62838`, koyu `#ff8e93` | Silen ya da geri alınamayan işin butonu. Yalnızca yetişkin ekranında, ikon ve fiille |
+| `fill.danger.pressed` | açık `#a31c2f`, koyu `#ffb3b6` | Basılı silme butonu |
+| `fill.danger.subtle` | açık `#ffe4e3`, koyu `#5e2145` | Hata kutusunun zemini. Yüzeyden zor ayrılır: kenarla kullanılır |
 | `fill.disabled` | açık `#efe8fb`, koyu `#3a2462` | Pasif kontrol |
 | `fill.info.default` | açık `#8350da`, koyu `#b596e9` | Bilgi etiketi |
 | `fill.info.subtle` | açık `#e3ddfc`, koyu `#4a3175` | Bilgi ikonunun yuvarlağı ve sakin etiket |
@@ -63,17 +65,17 @@ Web’de adın başına `--tg-` gelir, nokta tire olur: `space.md` için `--tg-s
 | `fill.neutral.strong` | açık `#5f5180`, koyu `#d7cbf7` | Koyu nötr etiket |
 | `fill.not-yet.default` | `#ffd966` | Henüz değil. Ekranda en fazla bir alan |
 | `fill.not-yet.strong` | açık `#765e04`, koyu `#ffecb3` | "Henüz değil" için koyu dolgu. Uygulamanın kendi parçası için |
-| `fill.not-yet.subtle` | açık `#ffecb3`, koyu `#4f390f` | Henüz değil şıkkının zemini. Koyu modda renklenmez |
+| `fill.not-yet.subtle` | `#ffecb3` | Henüz değil şıkkının zemini. Her temada açıktır, yazısı koyu metin |
 | `fill.primary.default` | açık `#8350da`, koyu `#b596e9` | Ana buton. Ekranda bir tane |
 | `fill.primary.pressed` | açık `#7345c4`, koyu `#a98ae0` | Basılan ana buton: bir ton koyu |
 | `fill.primary.strong` | açık `#633da4`, koyu `#d7cbf7` | En koyu ana dolgu. Uygulamanın kendi parçası için |
 | `fill.primary.subtle` | açık `#e3ddfc`, koyu `#4a3175` | Gezinmede bulunulan yerin yastığı ve sakin etiket |
-| `fill.primary.subtlest` | açık `#efe8fb`, koyu `#3a2462` | En açık mor zemin: dosya alanı, bölmeli seçim rayı |
-| `fill.progress.empty` | açık `#d7cbf7`, koyu `#5b4386` | Çubuğun boş kısmı, kapalı anahtar, boş parmak |
-| `fill.progress.full` | açık `#8350da`, koyu `#b596e9` | Dolan çubuk, açık anahtar, dolu parmak |
+| `fill.primary.subtlest` | açık `#efe8fb`, koyu `#3a2462` | Ana rengin en açık zemini: dosya alanı, bölmeli seçim rayı |
+| `fill.progress.empty` | açık `#d7cbf7`, koyu `#5b4386` | Çubuğun boş kısmı, kapalı anahtar, boş parça |
+| `fill.progress.full` | açık `#8350da`, koyu `#b596e9` | Dolan çubuk, açık anahtar, dolu parça |
 | `fill.secondary.default` | açık `#e3ddfc`, koyu `#5b4386` | İkincil buton |
 | `fill.secondary.pressed` | açık `#d7cbf7`, koyu `#6b529b` | Basılı ikincil buton ve basılı çip |
-| `fill.star.empty` | açık `#d7cbf7`, koyu `#5b4386` | Boş yıldız: gri değil, açık lila |
+| `fill.star.empty` | açık `#d7cbf7`, koyu `#5b4386` | Boş yıldız: gri değil, açık marka tonu |
 | `fill.star.full` | açık `#3a2462`, koyu `#ffd966` | Dolu yıldız |
 
 ## Yüzey
@@ -83,12 +85,16 @@ Web’de adın başına `--tg-` gelir, nokta tire olur: `space.md` için `--tg-s
 | `surface.canvas` | açık `#f7f5ff`, koyu `#241640` | Sayfanın zemini |
 | `surface.default` | açık `#ffffff`, koyu `#2f1d52` | Kart ve bölüm |
 | `surface.inverse` | açık `#3a2462`, koyu `#f7f5ff` | Ters zemin: Tooltip |
+| `surface.layer-selected-pressed` | açık `#efe8fb`, koyu `#4a3175` | Açılır katmanda seçili satıra yeniden basılınca: seçimin tonu bir basamak geri çekilir |
 | `surface.lifted` | açık `#ffffff`, koyu `#4a3175` | Oyuğun içinde kalkan parça: SegmentedControl'ün seçimi. Her modda oyuktan açık |
 | `surface.media` | `#241640` | Videonun arkası |
 | `surface.overlay` | açık `#ffffff`, koyu `#3a2462` | Açılır katman: Dialog, Sheet, Popover, Toast |
-| `surface.paper` | açık `#fff4e0`, koyu `#4e353d` | Pasaport sayfası ve konuşma balonu |
+| `surface.picture` | açık `#d7cbf7`, koyu `#4a3175` | Kelime çiziminin arkasındaki leke. Krem kenar beyaz kartta silinmesin diye |
 | `surface.raised` | açık `#ffffff`, koyu `#3a2462` | Kartın üstünde duran parça: şık, giriş alanı, geri bildirim çubuğu |
+| `surface.record` | açık `#fff4e0`, koyu `#3a2462` | Pasaport sayfası ve konuşma balonu |
+| `surface.scan` | `#ffffff` | Kameranın okuduğu kart: kare kod. Temayla değişmez, ters kodu bazı telefonlar okumaz |
 | `surface.selected` | açık `#efe8fb`, koyu `#4a3175` | Seçili satır ve şık zemini |
+| `surface.selected-pressed` | açık `#e3ddfc`, koyu `#3a2462` | Seçili satıra, çipe ve karta yeniden basılınca |
 | `surface.sunken` | açık `#efe8fb`, koyu `#241640` | Kartın içindeki çukur zemin, seçilebilir satır alanı |
 
 ## Kenar rengi
@@ -98,14 +104,14 @@ Web’de adın başına `--tg-` gelir, nokta tire olur: `space.md` için `--tg-s
 | `border.control` | açık `#8066b4`, koyu `#9c86cc` | Şık, giriş alanı, sessiz buton |
 | `border.control-hover` | açık `#7345c4`, koyu `#b596e9` | Fare kontrolün üstündeyken |
 | `border.correct` | açık `#2f6b3b`, koyu `#57b269` | Doğru şık ve onaylanan alan |
-| `border.critical` | açık `#3a2462`, koyu `#f7f5ff` | Silme etiketi |
+| `border.danger` | açık `#c62838`, koyu `#ff8e93` | Hatalı alanın ve hata kutusunun kenarı |
 | `border.disabled` | açık `#d7cbf7`, koyu `#5b4386` | Kapalı kontrol |
 | `border.divider` | açık `#d7cbf7`, koyu `#5b4386` | Yalnızca süs çizgisi |
-| `border.empty-stamp` | açık `#8066b4`, koyu `#9c86cc` | Boş damga yerinin kesik çizgisi |
 | `border.focus` | açık `#3a2462`, koyu `#ffd966` | Odak halkası, 4 px |
 | `border.info` | açık `#8350da`, koyu `#b596e9` | Bilgi kutusu. Uygulamanın kendi parçası için |
 | `border.not-yet` | açık `#765e04`, koyu `#ffd966` | Henüz doğru olmayan şık, düzeltilecek alan |
 | `border.overlay` | açık `#8066b4`, koyu `#9c86cc` | Açılır katmanın kenarı |
+| `border.placeholder` | açık `#8066b4`, koyu `#9c86cc` | Boş damga yerinin kesik çizgisi |
 | `border.selected` | açık `#8350da`, koyu `#b596e9` | Seçili olan |
 
 ## İkon rengi
@@ -113,38 +119,39 @@ Web’de adın başına `--tg-` gelir, nokta tire olur: `space.md` için `--tg-s
 | Token | Değer | Ne için |
 | --- | --- | --- |
 | `icon.correct` | açık `#2f6b3b`, koyu `#57b269` | Doğru işareti |
+| `icon.danger` | açık `#c62838`, koyu `#ff8e93` | Hatanın ve silen işin ikonu |
 | `icon.default` | açık `#3a2462`, koyu `#f7f5ff` | Yazıyla aynı ağırlıktaki ikon |
 | `icon.disabled` | açık `#5f5180`, koyu `#b596e9` | Kapalı kontrolün ikonu |
 | `icon.info` | açık `#8350da`, koyu `#b596e9` | Bilgi ikonu |
-| `icon.ink` | açık `#8350da`, koyu `#b596e9` | Mürekkep damlası |
 | `icon.not-yet` | açık `#765e04`, koyu `#ffd966` | "Henüz değil" oku |
 | `icon.primary` | açık `#8350da`, koyu `#b596e9` | Vurgulanan ikon: seçili sekme, menü satırı |
+| `icon.reward` | açık `#8350da`, koyu `#b596e9` | Mürekkep damlası |
 | `icon.soft` | açık `#5f5180`, koyu `#d7cbf7` | Geri planda kalan ikon: ok, kapalı sekme |
 
 ## Marka tonu
 
 | Token | Değer | Ne için |
 | --- | --- | --- |
-| `tone.coral.paw` | açık `#ffc2b7`, koyu `#6b2f49` | Mercan zeminin dev izi |
-| `tone.coral.surface` | açık `#ffd4cc`, koyu `#5f2840` | Mercan zemin |
-| `tone.dusk.paw` | açık `#a98ae0`, koyu `#5b4386` | Dusk zeminin dev izi |
-| `tone.dusk.surface` | açık `#b596e9`, koyu `#4a3175` | Karşılama ekranı |
-| `tone.lilac.paw` | açık `#d7cbf7`, koyu `#3a2462` | Lila zeminin dev izi |
-| `tone.lilac.surface` | açık `#e3ddfc`, koyu `#2f1d52` | Yükleniyor ekranı |
-| `tone.mint.paw` | açık `#b0e4bb`, koyu `#1d502e` | Yeşil zeminin dev izi |
-| `tone.mint.surface` | açık `#c8f0d0`, koyu `#194829` | Yeşil zemin |
-| `tone.morning.paw` | açık `#efe8fb`, koyu `#2f1d52` | Yüzeyin dev izi: zeminin bir ton yanı |
-| `tone.morning.surface` | açık `#f7f5ff`, koyu `#241640` | Marka yüzeyi |
-| `tone.night.paw` | `#4a3175` | Gece zemininin dev izi |
-| `tone.night.surface` | `#3a2462` | İlk damga ve gün bitti ekranı. İçi koyu mod sayılır |
-| `tone.paper.paw` | açık `#ffe7bf`, koyu `#593d46` | Pasaport kâğıdının dev izi |
-| `tone.paper.surface` | açık `#fff4e0`, koyu `#4e353d` | Pasaport ve boş ekran |
-| `tone.passport.paw` | açık `#7345c4`, koyu `#633da4` | Passport zeminin dev izi |
-| `tone.passport.surface` | açık `#8350da`, koyu `#7345c4` | Yolculuk ekranı. İçi koyu mod sayılır |
-| `tone.street-light.paw` | `#f5c94a` | Street Light zeminin dev izi |
-| `tone.street-light.surface` | `#ffd966` | Tek vurgu alanı. İçi açık mod sayılır |
-| `tone.sun.paw` | açık `#ffe292`, koyu `#594112` | Sarı zeminin dev izi |
-| `tone.sun.surface` | açık `#ffecb3`, koyu `#4f390f` | Ebeveyn kapısı ve bağlantı yok ekranı |
+| `tone.accent.emblem` | `#f5c94a` | Vurgu zemininin dev izi |
+| `tone.accent.surface` | `#ffd966` | Tek vurgu alanı. İçi açık mod sayılır |
+| `tone.brand.emblem` | açık `#7345c4`, koyu `#633da4` | Marka zemininin dev izi |
+| `tone.brand.surface` | açık `#8350da`, koyu `#7345c4` | Yolculuk ekranı. İçi koyu mod sayılır |
+| `tone.calm.emblem` | açık `#d7cbf7`, koyu `#3a2462` | Lila zeminin dev izi |
+| `tone.calm.surface` | açık `#e3ddfc`, koyu `#2f1d52` | Yükleniyor ekranı |
+| `tone.finale.emblem` | `#4a3175` | Gece zemininin dev izi |
+| `tone.finale.surface` | `#3a2462` | İlk damga ve gün bitti ekranı. İçi koyu mod sayılır |
+| `tone.notice.emblem` | açık `#ffe292`, koyu `#3a2462` | Sarı zeminin dev izi |
+| `tone.notice.surface` | açık `#ffecb3`, koyu `#2f1d52` | Ebeveyn kapısı ve bağlantı yok ekranı |
+| `tone.page.emblem` | açık `#efe8fb`, koyu `#2f1d52` | Yüzeyin dev izi: zeminin bir ton yanı |
+| `tone.page.surface` | açık `#f7f5ff`, koyu `#241640` | Marka yüzeyi |
+| `tone.play.emblem` | açık `#ffc2b7`, koyu `#3a2462` | Mercan zeminin dev izi |
+| `tone.play.surface` | açık `#ffd4cc`, koyu `#2f1d52` | Mercan zemin |
+| `tone.record.emblem` | açık `#ffe7bf`, koyu `#3a2462` | Pasaport kâğıdının dev izi |
+| `tone.record.surface` | açık `#fff4e0`, koyu `#2f1d52` | Pasaport ve boş ekran |
+| `tone.success.emblem` | açık `#b0e4bb`, koyu `#3a2462` | Yeşil zeminin dev izi |
+| `tone.success.surface` | açık `#c8f0d0`, koyu `#2f1d52` | Yeşil zemin |
+| `tone.welcome.emblem` | açık `#a98ae0`, koyu `#5b4386` | Karşılama zemininin dev izi |
+| `tone.welcome.surface` | açık `#b596e9`, koyu `#4a3175` | Karşılama ekranı |
 
 ## Yazı stili
 
@@ -171,6 +178,7 @@ Web’de adın başına `--tg-` gelir, nokta tire olur: `space.md` için `--tg-s
 | `type.label` | Atkinson Hyperlegible Next 700, 18/1.3 | Form etiketi, liste satırının adı |
 | `type.number` | Atkinson Hyperlegible Next 700, 28/1.2 | Büyük sayı: tuş takımı, rapor, sayaç |
 | `type.question` | çocuk Atkinson Hyperlegible Next 700, 20/1.3, yetişkin Atkinson Hyperlegible Next 700, 18/1.3 | Soru cümlesi |
+| `type.question-wide` | çocuk Atkinson Hyperlegible Next 700, 28/1.2, yetişkin Atkinson Hyperlegible Next 700, 22/1.2 | Soru cümlesi, 600 px ve daha geniş kapta |
 | `type.title.narrow` | Baloo 2 700, 28/1.1 | Bölüm başlığı |
 | `type.title.wide` | çocuk Baloo 2 700, 44/1.1, yetişkin Baloo 2 700, 28/1.1 | Ekran başlığı, 840 px ve üstü kapta |
 | `type.word` | Atkinson Hyperlegible Next 700, 36/1.2 | Öğretilen kelime |
@@ -220,7 +228,15 @@ Web’de adın başına `--tg-` gelir, nokta tire olur: `space.md` için `--tg-s
 | `radius.field.lg` | 16 px | 56 px yüksek alan ve şık |
 | `radius.field.xl` | 16 px | 64 px yüksek alan ve şık |
 | `radius.full` | 9999 px | Etiket, çip, ilerleme |
+| `radius.inline` | 4 px | Satır içi bağlantının odak zemini |
 | `radius.inner` | 16 px | Kartın içindeki parça |
+| `radius.label` | 16 px | Rozet gibi küçük, dolu etiketin köşesi |
+| `radius.mark` | 8 px | Onay kutusu ve grafik çubuğu gibi küçük işaretin köşesi |
+| `radius.place.2xl` | 40 px | Daha büyüğü |
+| `radius.place.sm` | 12 px | 40 px’e kadar |
+| `radius.place.md` | 20 px | 64 px’e kadar |
+| `radius.place.lg` | 28 px | 96 px’e kadar |
+| `radius.place.xl` | 32 px | 120 px’e kadar |
 
 ## Hareket
 
@@ -229,18 +245,20 @@ Web’de adın başına `--tg-` gelir, nokta tire olur: `space.md` için `--tg-s
 | `motion.appear` | 280 ms flow | Balon, ipucu ve kart yerine kayar |
 | `motion.check` | 180 ms settle | Onay işareti, radyo noktası |
 | `motion.close` | 180 ms lift | Panel kapanır |
+| `motion.emblem-lift` | 120 ms lift | Amblemin parçası basmadan önce kalkar |
+| `motion.emblem-press` | 80 ms press, 120 ms sonra | Amblemin parçası basar. Kalkışın ardından başlar |
+| `motion.emblem-settle` | 140 ms settle, 200 ms sonra | settle alt sınırının tek istisnası (karar 0011) |
 | `motion.enter` | 3000 ms flow | Parmağın içinden şehre girilir |
 | `motion.fade` | 150 ms lift | Belirme, görsel yüklenmesi |
 | `motion.flip` | 360 ms flow | Kelime kartı döner |
 | `motion.flip-small` | 280 ms flow | Hafıza taşı döner |
 | `motion.icon` | 420 ms flow | İkonun tek turu. Üst sınır |
+| `motion.launch-letter` | 120 ms press | Uygulama açılışında harf yerine iner. Beklemesini `beat.launch-word` ve `beat.launch-end` verir |
+| `motion.launch-print` | 280 ms flow, 200 ms sonra | Basan amblem, zemindeki dev izine dönüşür |
 | `motion.lift` | 160 ms lift | Çizim, damla ya da nesne yerinden kalkar |
-| `motion.loading` | 2400 ms flow | Dört parmak dolar, birlikte silinir, baştan başlar |
+| `motion.loading` | 2400 ms flow | Dört parça dolar, birlikte silinir, baştan başlar |
 | `motion.notch` | 150 ms lift, 360 ms sonra | Çubuk ilerledikten sonra çentik belirir |
 | `motion.open` | 280 ms flow | Panel, liste, çubuk açılır |
-| `motion.paw-lift` | 120 ms lift | Parmak basmadan önce kalkar |
-| `motion.paw-press` | 80 ms press, 120 ms sonra | Parmak basar. Kalkışın ardından başlar |
-| `motion.paw-settle` | 140 ms settle, 200 ms sonra | settle alt sınırının tek istisnası (karar 0011) |
 | `motion.place` | 240 ms settle | Kart ya da harf yerine oturur |
 | `motion.press-in` | 60 ms press | Buton iner, bir ton koyulaşır |
 | `motion.press-out` | 180 ms settle | Buton geri döner |
@@ -271,7 +289,8 @@ Web’de adın başına `--tg-` gelir, nokta tire olur: `space.md` için `--tg-s
 | `budget.city-done` | 2800 ms | Şehir bitti kutlaması |
 | `budget.correct` | 900 ms | Doğru cevap |
 | `budget.icon` | 420 ms | Bir ikonun kendi hareketi |
-| `budget.not-yet` | 1500 ms | "Henüz değil": ok döner, Tofy düşünür |
+| `budget.launch` | 1200 ms | Uygulamanın açılışı |
+| `budget.not-yet` | 1500 ms | "Henüz değil": ok döner, karakter düşünür |
 | `budget.press` | 100 ms | Basış: dokununca hemen görülür |
 | `budget.screen` | 280 ms | Ekran değişimi |
 | `budget.task-done` | 1900 ms | Görev bitti kutlaması |
@@ -281,19 +300,26 @@ Web’de adın başına `--tg-` gelir, nokta tire olur: `space.md` için `--tg-s
 | Token | Değer | Ne için |
 | --- | --- | --- |
 | `delay.answer` | 100 ms | Şıkkın rengi gelir, işaret ve çubuk ondan sonra başlar |
-| `delay.bar` | 60 ms | Raporda iki çubuk arası |
-| `delay.breath` | 400 ms | Tofy’nin iki hareketi arası |
+| `delay.bar` | 60 ms | Raporda iki çubuk, ekran geçişinde iki iz arası |
+| `delay.breath` | 400 ms | karakterin iki hareketi arası |
+| `delay.copied` | 1500 ms | Kopyalama butonunun "Copied" sözü bu kadar durur, sonra buton eski yazısına döner |
+| `delay.found` | 1500 ms | Bulunan nesnenin cümlesi bu kadar durur, sonra sıradaki sorulur |
 | `delay.ink` | 600 ms | Arka arkaya gelen damlalar tek sayımda toplanır |
 | `delay.letter` | 40 ms | Biten kelimede iki harf arası |
-| `delay.loading-toe` | 480 ms | Beklemede parmak başına |
+| `delay.loading-segment` | 480 ms | Beklemede parça başına |
 | `delay.long` | 8000 ms | Uzun beklemede ne yapılabileceği söylenir |
 | `delay.memory` | 1200 ms | Eşleşmeyen iki kart bu kadar açık kalır |
-| `delay.pair` | 80 ms | Eşleşen iki kart arası: iki pati arka arkaya basar |
+| `delay.pair` | 40 ms | Eşleşen iki kart arası: iki amblem sesin iki tıkında basar |
+| `delay.passport` | 200 ms | Pasaport açılır, kâğıt yatışır; yeni damga bundan sonra iner |
+| `delay.segment` | 110 ms | İki parça arası |
+| `delay.speech-pause` | 3000 ms | Çocuk konuşurken durdu: düşünüyor olabilir, bu kadar beklenir |
+| `delay.speech-pause-adult` | 1500 ms | Yetişkin için aynı duraksama |
+| `delay.speech-start` | 10000 ms | Mikrofon açıldı, çocuk daha başlamadı: bu kadar beklenir |
+| `delay.speech-start-adult` | 6000 ms | Yetişkin için aynı bekleme |
 | `delay.spinner` | 1000 ms | İlk saniyede bekleme göstergesi çıkmaz |
 | `delay.step` | 170 ms | Haritada iki adım arası |
 | `delay.toast` | 6000 ms | Haberin ekranda kaldığı süre |
 | `delay.toast-action` | 10000 ms | Butonu olan haberin ekranda kaldığı süre |
-| `delay.toe` | 110 ms | İki parmak arası |
 | `delay.tooltip` | 500 ms | Fare durduktan sonra açıklamanın açılması |
 | `delay.typeahead` | 1000 ms | Listede yazarak aramada harfler bu süre içinde birleşir |
 | `delay.video-controls` | 3000 ms | Oynayan videonun kontrolleri dokunulmazsa çekilir |
@@ -318,17 +344,6 @@ Web’de adın başına `--tg-` gelir, nokta tire olur: `space.md` için `--tg-s
 | `breakpoint.md` | 600 px | Küçük tablet |
 | `breakpoint.lg` | 840 px | Tablet ve pencere |
 | `breakpoint.xl` | 1280 px | Masaüstü |
-
-## Titreşim
-
-| Token | Değer | Ne için |
-| --- | --- | --- |
-| `haptic.celebrate` | notification-success | Görev ya da şehir bitince |
-| `haptic.correct` | notification-success | Doğru cevapta |
-| `haptic.not-yet` | impact-light | Uyarı titreşimi değil: yanlış cevap cezalandırılmaz |
-| `haptic.press` | impact-light | Ana butona basınca |
-| `haptic.stamp` | impact-heavy | Damga basılınca |
-| `haptic.tap` | selection | Küçük bir seçimde |
 
 ## Ses düzeyi
 
@@ -356,19 +371,20 @@ Web’de adın başına `--tg-` gelir, nokta tire olur: `space.md` için `--tg-s
 
 | Token | Değer | Ne için |
 | --- | --- | --- |
-| `scale.lifted` | 1.12 | Parmak, damla ya da çizim kalkınca |
+| `scale.layer` | 0.96 | Açılır katman bu boyuttan büyür, kapanırken ona döner |
+| `scale.lifted` | 1.12 | Amblemin parçası, damla ya da çizim kalkınca |
 | `scale.mark` | 0.6 | İşaret küçük gelir, yerine oturur |
 | `scale.page` | 0.96 | Damga basınca sayfa birlikte esner |
-| `scale.pressed` | 0.92 | Parmak basınca |
-| `scale.rest` | 0.8 | Dolmamış parmak bekler |
+| `scale.pressed` | 0.92 | Amblemin parçası basınca |
+| `scale.rest` | 0.8 | Dolmamış parça bekler |
 | `scale.stamp` | 1.4 | Damga yukarıdan iner |
 
 ## Eğim
 
 | Token | Değer | Ne için |
 | --- | --- | --- |
+| `tilt.emblem` | 16 | Dev amblemin duruşu |
 | `tilt.mark` | çocuk 8, yetişkin 0 | İşaret damga gibi eğik gelir, düz oturur |
-| `tilt.paw` | 16 | Dev pati izinin duruşu |
 | `tilt.stamp` | 9 | Damganın en çok döndüğü açı, iki yöne |
 
 ## Opaklık
@@ -378,7 +394,7 @@ Web’de adın başına `--tg-` gelir, nokta tire olur: `space.md` için `--tg-s
 | `opacity.hidden` | 0 | Görünmez, yerini korur |
 | `opacity.hover` | 0.5 | Üzerine gelince basılı tonun yarısı görünür |
 | `opacity.pressed` | 1 | Basılı katmanın görünmesi |
-| `opacity.rest` | 0.4 | Dolmamış parmak: yazının renginde, soluk |
+| `opacity.rest` | 0.4 | Dolmamış parça: yazının renginde, soluk |
 | `opacity.waiting` | 0.6 | Sırası gelmemiş süs |
 
 ## Çizgi kalınlığı
@@ -390,13 +406,25 @@ Web’de adın başına `--tg-` gelir, nokta tire olur: `space.md` için `--tg-s
 | `line-width.focus` | 4 px | Odak halkası |
 | `line-width.selected` | 3 px | Seçili ve sonucu belli olan |
 
+## beat
+
+| Token | Değer | Ne için |
+| --- | --- | --- |
+| `beat.city` | 760 ms | Şehrin damgası kâğıda değer |
+| `beat.city-land` | 1700 ms | Karakter yere basar, son akor duyulur, başlık sayfaya basılır |
+| `beat.city-rise` | 1080 ms | Karakter yerden kalkar, dört notanın ilki duyulur |
+| `beat.launch` | 200 ms | Uygulama açılışında amblemin bastığı an |
+| `beat.launch-end` | 860 ms | Son harfin yerine oturduğu an, açılış sesinin son notası |
+| `beat.launch-word` | 400 ms | İlk harfin yerine oturduğu an |
+| `beat.skill` | 200 ms | Parça yere değer, becerinin notası duyulur |
+| `beat.task` | 320 ms | Damga kâğıda değer ya da iki pati çakışır, görev ezgisinin son akoru duyulur |
+
 ## chart
 
 | Token | Değer | Ne için |
 | --- | --- | --- |
 | `chart.first` | açık `#8350da`, koyu `#b596e9` | Rapordaki en uzun çubuk |
-| `chart.rest` | açık `#b596e9`, koyu `#5b4386` | Kalan çubuklar |
-| `chart.rest-border` | açık `#8066b4`, koyu `#9c86cc` | Kalan çubukların kenarı: Dusk tek başına 3:1 vermez |
+| `chart.rest` | açık `#9c86cc`, koyu `#876eba` | Kalan çubuklar |
 
 ## default-size
 
@@ -410,25 +438,10 @@ Web’de adın başına `--tg-` gelir, nokta tire olur: `space.md` için `--tg-s
 
 | Token | Değer | Ne için |
 | --- | --- | --- |
-| `game.1` | açık `#ffecb3`, koyu `#4f390f` | Oyun kartı, yalnızca süs |
-| `game.2` | açık `#c8f0d0`, koyu `#194829` | Oyun kartı, yalnızca süs |
-| `game.3` | açık `#ffd4cc`, koyu `#5f2840` | Oyun kartı, yalnızca süs |
-| `game.4` | açık `#e3ddfc`, koyu `#5b4386` | Oyun kartı, yalnızca süs |
-
-## ink
-
-| Token | Değer | Ne için |
-| --- | --- | --- |
-| `ink.city-park.fill` | `#57b269` | Kişinin mürekkep rengi. İki temada aynıdır |
-| `ink.city-park.text` | `#3a2462` | City Park mürekkebinin üstündeki yazı |
-| `ink.dusk.fill` | `#b596e9` | Kişinin mürekkep rengi. İki temada aynıdır |
-| `ink.dusk.text` | `#3a2462` | Dusk mürekkebinin üstündeki yazı |
-| `ink.night-train.fill` | `#3a2462` | Kişinin mürekkep rengi. İki temada aynıdır |
-| `ink.night-train.text` | `#ffffff` | Night Train mürekkebinin üstündeki yazı |
-| `ink.passport.fill` | `#8350da` | Kişinin mürekkep rengi. İki temada aynıdır |
-| `ink.passport.text` | `#ffffff` | Passport mürekkebinin üstündeki yazı |
-| `ink.street-light.fill` | `#ffd966` | Kişinin mürekkep rengi. İki temada aynıdır |
-| `ink.street-light.text` | `#3a2462` | Street Light mürekkebinin üstündeki yazı |
+| `game.1` | açık `#ffecb3`, koyu `#3a2462` | Oyun kartı, yalnızca süs |
+| `game.2` | açık `#c8f0d0`, koyu `#3a2462` | Oyun kartı, yalnızca süs |
+| `game.3` | açık `#ffd4cc`, koyu `#3a2462` | Oyun kartı, yalnızca süs |
+| `game.4` | açık `#e3ddfc`, koyu `#3a2462` | Oyun kartı, yalnızca süs |
 
 ## inner
 
@@ -444,14 +457,35 @@ Web’de adın başına `--tg-` gelir, nokta tire olur: `space.md` için `--tg-s
 
 | Token | Değer | Ne için |
 | --- | --- | --- |
-| `logo.go` | açık `#8350da`, koyu `#b596e9` | Logonun ikinci hecesi |
-| `logo.tofy` | açık `#3a2462`, koyu `#ffffff` | Logonun ilk hecesi. Marka dosyasındaki renktir, yüksek kontrastta da değişmez |
+| `logo.first` | açık `#3a2462`, koyu `#ffffff` | Logonun ilk hecesi. Marka dosyasındaki renktir, yüksek kontrastta da değişmez |
+| `logo.second` | açık `#8350da`, koyu `#b596e9` | Logonun ikinci hecesi |
 
 ## measure
 
 | Token | Değer | Ne için |
 | --- | --- | --- |
 | `measure` | çocuk 400 px, yetişkin 680 px | Satır uzunluğu: 18 px’te yaklaşık 45 karakter |
+
+## person
+
+| Token | Değer | Ne için |
+| --- | --- | --- |
+| `person.1.fill` | `#8350da` | Kişinin mürekkep rengi. İki temada aynıdır |
+| `person.1.text` | `#ffffff` | Birinci kişinin üstündeki yazı |
+| `person.2.fill` | `#b596e9` | Kişinin mürekkep rengi. İki temada aynıdır |
+| `person.2.text` | `#3a2462` | İkinci kişinin üstündeki yazı |
+| `person.3.fill` | `#57b269` | Kişinin mürekkep rengi. İki temada aynıdır |
+| `person.3.text` | `#3a2462` | Üçüncü kişinin üstündeki yazı |
+| `person.4.fill` | `#ffd966` | Kişinin mürekkep rengi. İki temada aynıdır |
+| `person.4.text` | `#3a2462` | Dördüncü kişinin üstündeki yazı |
+| `person.5.fill` | `#3a2462` | Kişinin mürekkep rengi. İki temada aynıdır |
+| `person.5.text` | `#ffffff` | Beşinci kişinin üstündeki yazı |
+
+## pill
+
+| Token | Değer | Ne için |
+| --- | --- | --- |
+| `pill.room` | 0.125 | Hap biçimde iki yana eklenen pay, kontrol boyunun oranı: yuvarlak uç yazıya yaklaşmaz |
 
 ## scrim
 
@@ -461,4 +495,4 @@ Web’de adın başına `--tg-` gelir, nokta tire olur: `space.md` için `--tg-s
 
 ## Bileşen token’ları
 
-1436 bileşen token'ı daha var. Her biri kendi bileşeninin sayfasında, en alttadır.
+1585 bileşen token'ı daha var. Her biri kendi bileşeninin sayfasında, en alttadır.

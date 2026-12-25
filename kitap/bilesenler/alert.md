@@ -1,7 +1,7 @@
 ---
 description: "Sayfanın içinde durur ve bir durumu, onunla birlikte ne yapılacağını anlatır."
 icon: layer-group
-tone: dusk
+tone: welcome
 keywords:
   - "Alert"
   - "uyarı hata mesajı bilgi kutusu bildirim"
@@ -68,7 +68,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/alert/next-step-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/alert/next-step-yap.webp" alt="Yap: Ne olduğu ve ne yapılabileceği yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/alert/next-step-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/alert/next-step-yap.png" alt="Yap: Ne olduğu ve ne yapılabileceği yazıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Ne olduğu ve ne yapılabileceği yazıyor.
@@ -78,7 +78,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/alert/next-step-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/alert/next-step-yapma.webp" alt="Yapma: Yalnızca sorun yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/alert/next-step-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/alert/next-step-yapma.png" alt="Yapma: Yalnızca sorun yazıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Yalnızca sorun yazıyor.
@@ -92,7 +92,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/alert/quiet-action-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/alert/quiet-action-yap.webp" alt="Yap: İçindeki eylem sessiz buton."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/alert/quiet-action-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/alert/quiet-action-yap.png" alt="Yap: İçindeki eylem sessiz buton."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** İçindeki eylem sessiz buton.
@@ -102,7 +102,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/alert/quiet-action-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/alert/quiet-action-yapma.webp" alt="Yapma: İçindeki eylem dolu mor buton."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/alert/quiet-action-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/alert/quiet-action-yapma.png" alt="Yapma: İçindeki eylem dolu mor buton."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** İçindeki eylem dolu mor buton.
@@ -116,7 +116,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/alert/one-box-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/alert/one-box-yap.webp" alt="Yap: Aynı konudaki bilgiler tek kutuda."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/alert/one-box-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/alert/one-box-yap.png" alt="Yap: Aynı konudaki bilgiler tek kutuda."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Aynı konudaki bilgiler tek kutuda.
@@ -126,7 +126,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/alert/one-box-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/alert/one-box-yapma.webp" alt="Yapma: Her cümle kendi kutusunda."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/alert/one-box-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/alert/one-box-yapma.png" alt="Yapma: Her cümle kendi kutusunda."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Her cümle kendi kutusunda.
@@ -140,33 +140,33 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/alert/critical-rare-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/alert/critical-rare-yap.webp" alt="Yap: `critical` yalnızca geri dönüşü olmayan işte."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/alert/danger-rare-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/alert/danger-rare-yap.png" alt="Yap: Kırmızı, geri alınamayan işi ve başarısız olan kaydı anlatıyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** `critical` yalnızca geri dönüşü olmayan işte.
+**Yap.** Kırmızı, geri alınamayan işi ve başarısız olan kaydı anlatıyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/alert/critical-rare-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/alert/critical-rare-yapma.webp" alt="Yapma: Sıradan bir uyarı da `critical`."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/alert/danger-rare-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/alert/danger-rare-yapma.png" alt="Yapma: Sıradan bir not da kırmızı."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Sıradan bir uyarı da `critical`.
+**Yapma.** Sıradan bir not da kırmızı.
 {% endhint %}
 
 {% endcolumn %}
 {% endcolumns %}
 
-**Neden?** Koyu yastık sık görülürse ağırlığı kalmaz. Gerçekten önemli olan gün kimse durup okumaz.
+**Neden?** Kırmızı sık görülürse ağırlığı kalmaz. Gerçekten önemli olan gün kimse durup okumaz.
 
 ## Parçaları
 
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/alert/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/alert/parcalar.webp" alt="Alert bileşeninin numaralı parçaları: 1 Zemin, 2 İkon yastığı, 3 Başlık, 4 Açıklama, 5 Eylem"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/alert/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/alert/parcalar.png" alt="Alert bileşeninin numaralı parçaları: 1 Zemin, 2 İkon yastığı, 3 Başlık, 4 Açıklama, 5 Eylem"></picture></figure>
 
 {% endcolumn %}
 
@@ -191,11 +191,96 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Sonradan gelen bilgi** | `live` verilir ve ekran okuyucu bilgiyi hemen söyler. Sayfayla birlikte gelende gerekmez. |
 | **Kapatma** | Kapatma butonu yoktur. Durum düzelince uygulama kutuyu kaldırır. |
 | **Boş hâl** | Yoktur: söylenecek durum yoksa kutu çizilmez, yeri de ayrılmaz. |
-| **Hata hâli** | Hatayı anlatmanın yolu budur: `not-yet` ya da `critical` tonu, bir cümle ve bir iş. |
+| **Hata hâli** | Hatayı anlatmanın yolu budur: çocukta `not-yet`, yetişkinde `danger` tonu, bir cümle ve bir iş. |
 
 ## Hareket
 
-Bu bileşen kıpırdamaz. Göz, ekrandaki asıl harekete kalır.
+| Ne zaman | Ne olur | Token'lar |
+| --- | --- | --- |
+| **`live` ile sonradan gelince** | Yukarıdan iner ve belirir, ikonu bir kez oturur. Web’de önce yeri açılır. | `motion.open` `motion.fade` `motion.place` `delay.answer` |
+| **Kalkınca** | Web’de geldiği yoldan döner. Native’de hemen gider, ekranı bekletmez. | `motion.close` |
+| **Altındakiler** | Web’de eski yerinden yenisine kayar, sayfa zıplamaz. | `motion.slide` |
+| **Sayfayla birlikte gelince** | Hareket yoktur; ilk okunan şey yerindedir. |  |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="alert.css" %}
+```css
+/* live ile sonradan gelince */
+.alert__panel {
+  transition:
+    transform var(--tg-motion-open),
+    opacity var(--tg-motion-fade);
+
+  @starting-style {
+    opacity: 0;
+    transform: translateY(calc(var(--tg-offset-enter) * -1));
+  }
+}
+
+.alert__mark {
+  animation:
+    tg-settle var(--tg-motion-place) backwards,
+    tg-fade var(--tg-motion-fade) backwards;
+  animation-delay: var(--tg-delay-answer);
+}
+
+/* Kalkınca */
+.alert[data-closing] {
+  opacity: 0;
+  transform: translateY(var(--tg-offset-enter));
+  transition:
+    transform var(--tg-motion-close),
+    opacity var(--tg-motion-close);
+}
+
+/* Altındakiler */
+.alert__marker {
+  transform: translateX(var(--x));
+  transition: transform var(--tg-motion-slide);
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { animate, fade, rise, settleFrom, transition, transitions, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// live ile sonradan gelince
+<Animated.View style={animate([rise(-t.offset.enter), t.motion.open], [fade, t.motion.fade])} />
+
+<Animated.View style={animate([settleFrom(t.scale.mark), t.motion.place, { delay: t.delay.answer }], [fade, t.motion.fade, { delay: t.delay.answer }])} />
+
+// Kalkınca
+<Animated.View
+  style={[
+    { opacity: open ? 1 : 0, transform: [{ translateY: open ? 0 : t.offset.enter }] },
+    transitions([t.motion.close, 'transform'], [t.motion.close, 'opacity']),
+  ]}
+/>
+
+// Altındakiler
+<Animated.View
+  style={[
+    { transform: [{ translateX: x }] },
+    transition(t.motion.slide, 'transform'),
+  ]}
+/>
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -226,7 +311,7 @@ Bu bileşen kıpırdamaz. Göz, ekrandaki asıl harekete kalır.
 | <kbd>Tab</kbd> | İçindeki eyleme gelir. Kutunun kendisi odak almaz. |
 
 - Tonun kelimesi başlıktan önce okunur, ekranda yazmaz. Renk ve ikon görülmese de haberin türü anlaşılır.
-- Web'de `live` ve `critical` birlikteyse okuyucu sözünü keser. Öbür tonlar ve native, okuyucunun susmasını bekler.
+- Web'de `live` ve `danger` birlikteyse okuyucu sözünü keser. Öbür tonlar ve native, okuyucunun susmasını bekler.
 
 ## Kod
 
@@ -320,10 +405,10 @@ export default function Example() {
 | --- | --- | --- | --- |
 | `title` (zorunlu) | `string` |  | Ne olduğu. İkonla birlikte anlamı taşır. |
 | `children` | `ReactNode` |  | Ne yapılacağı, bir ya da iki cümle. |
-| `tone` | `'info' \| 'correct' \| 'not-yet' \| 'critical'` | `'info'` | Anlamı ve rengi. Rengin yanında hep ikon ya da kelime durur. |
+| `tone` | `'info' \| 'correct' \| 'not-yet' \| 'danger'` | `'info'` | Anlamı ve rengi. Rengin yanında hep ikon ya da kelime durur. |
 | `icon` | `IconData` |  | Verilmezse tonun kendi ikonu kullanılır. |
-| `action` | `ReactNode` |  | Yapılacak iş. |
-| `live` | `boolean` |  | Sonradan ortaya çıkıyorsa `true`: ekran okuyucu söyler. |
+| `action` | `ReactNode` |  | Sorunu çözen tek buton ya da bağlantı. Kutunun içinde durur. |
+| `live` | `boolean` |  | Sonradan ortaya çıkıyorsa `true`: ekran okuyucu söyler, kutu yumuşak gelir ve gider. |
 
 <details>
 
@@ -346,11 +431,13 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>Alert okur: 5 bileşen token'ı</summary>
+<summary>Alert okur: 7 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
 | `alert.basis` | 280 px |  |
+| `alert.danger-border` | açık `#c62838`, koyu `#ff8e93` | `border.danger` |
+| `alert.danger-fill` | açık `#ffe4e3`, koyu `#5e2145` | `fill.danger.subtle` |
 | `alert.fill` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
 | `alert.max-width` | 680 px | `size.content.default` |
 | `alert.padding` | 16 px | `space.sm` |
@@ -358,7 +445,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `line-width.control`
+Doğrudan okuduğu anlamsal değerler: `delay.answer` `line-width.control` `motion.fade` `motion.open` `motion.place` `offset.enter`
 
 ## Yakın bileşenler
 

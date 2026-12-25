@@ -8,7 +8,7 @@ export const videoJump = 10;
 
 /** Kısa anlatım videosu. Kendiliğinden başlamaz, altyazısı vardır. */
 export interface VideoPlayerProps extends CommonProps {
-  /** Videonun adı. */
+  /** Neyi anlattığı: "How do ants carry food?" Görüntünün altında başlık olarak durur. */
   title: string;
   /** Videonun adresi. */
   source: string;

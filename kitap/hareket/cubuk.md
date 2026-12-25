@@ -1,7 +1,7 @@
 ---
 description: "Genişlik değil konum değişir; ekran yeniden dizilmez, takılmaz."
 icon: wand-magic-sparkles
-tone: dusk
+tone: welcome
 keywords:
   - "hareket"
   - "animasyon"

@@ -1,53 +1,53 @@
-/* Kuyruğu yoktur: Tofy'nin hemen yanında durduğu için kimin konuştuğu bellidir. */
-.tg-speech-bubble {
+/* Kuyruğu yoktur: karakterin hemen yanında durduğu için kimin konuştuğu bellidir. */
+.ds-speech-bubble {
   position: relative;
   inline-size: fit-content;
   min-inline-size: 0;
   max-inline-size: min(100%, var(--_width));
   margin: 0;
   padding: var(--_padding) var(--_padding-inline);
-  border-radius: var(--tg-speech-bubble-radius);
-  background-color: var(--tg-speech-bubble-fill);
-  color: var(--tg-speech-bubble-text);
+  border-radius: var(--ds-speech-bubble-radius);
+  background-color: var(--ds-speech-bubble-fill);
+  color: var(--ds-speech-bubble-text);
   font: var(--_type);
   text-wrap: pretty;
   overflow-wrap: break-word;
   animation:
-    tg-speech-bubble-in var(--tg-motion-appear),
-    tg-fade var(--tg-motion-fade);
-  --_width: var(--tg-speech-bubble-width-md);
-  --_padding: var(--tg-speech-bubble-padding-md);
-  --_padding-inline: var(--tg-speech-bubble-padding-inline-md);
-  --_type: var(--tg-speech-bubble-type-md);
-  --_x: calc(var(--tg-offset-enter) * -1);
+    ds-speech-bubble-in var(--ds-motion-appear),
+    ds-fade var(--ds-motion-fade);
+  --_width: var(--ds-speech-bubble-width-md);
+  --_padding: var(--ds-speech-bubble-padding-md);
+  --_padding-inline: var(--ds-speech-bubble-padding-inline-md);
+  --_type: var(--ds-speech-bubble-type-md);
+  --_x: calc(var(--ds-offset-enter) * -1);
   --_y: 0;
 }
 
-.tg-speech-bubble:where([data-size='lg']) {
-  --_width: var(--tg-speech-bubble-width-lg);
-  --_padding: var(--tg-speech-bubble-padding-lg);
-  --_padding-inline: var(--tg-speech-bubble-padding-inline-lg);
-  --_type: var(--tg-speech-bubble-type-lg);
+.ds-speech-bubble:where([data-size='lg']) {
+  --_width: var(--ds-speech-bubble-width-lg);
+  --_padding: var(--ds-speech-bubble-padding-lg);
+  --_padding-inline: var(--ds-speech-bubble-padding-inline-lg);
+  --_type: var(--ds-speech-bubble-type-lg);
 }
 
-.tg-speech-bubble:where([data-side='end']) {
-  --_x: var(--tg-offset-enter);
+.ds-speech-bubble:where([data-side='end']) {
+  --_x: var(--ds-offset-enter);
 }
 
-.tg-speech-bubble:where([data-side='bottom']) {
+.ds-speech-bubble:where([data-side='bottom']) {
   --_x: 0;
-  --_y: var(--tg-offset-enter);
+  --_y: var(--ds-offset-enter);
 }
 
-/* Söz Tofy'nin durduğu yandan çıkar. */
-@keyframes tg-speech-bubble-in {
+/* Söz karakterin durduğu yandan çıkar. */
+@keyframes ds-speech-bubble-in {
   from {
     transform: translate(var(--_x), var(--_y));
   }
 }
 
 @media (forced-colors: active) {
-  .tg-speech-bubble {
-    border: var(--tg-line-width-control) solid CanvasText;
+  .ds-speech-bubble {
+    border: var(--ds-line-width-control) solid CanvasText;
   }
 }

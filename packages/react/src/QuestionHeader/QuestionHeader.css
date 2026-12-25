@@ -1,23 +1,38 @@
-.tg-question-header {
+.ds-question-header {
   display: flex;
-  gap: var(--tg-question-header-gap);
+  gap: var(--ds-question-header-gap);
   align-items: center;
   min-inline-size: 0;
 }
 
-.tg-question-header__listen {
+.ds-question-header__listen {
   flex: none;
   order: -1;
 }
 
-.tg-question-header__text {
+.ds-question-header__text {
   position: relative;
   flex: 1 1 0;
   min-inline-size: 0;
-  max-inline-size: var(--tg-size-content-narrow);
+  max-inline-size: var(--ds-size-content-narrow);
   margin: 0;
-  color: var(--tg-text-default);
-  font: var(--tg-question-header-type);
+  color: var(--ds-text-default);
+  font: var(--ds-question-header-type-narrow);
   text-wrap: balance;
   overflow-wrap: break-word;
+}
+
+/* Başlık yerindeyken gelen yeni soru: cümle alttan gelir. Ekranla birlikte gelen soru ayrıca oynamaz. */
+.ds-question-header__sentence:where([data-fresh]) {
+  display: block;
+  animation:
+    ds-rise var(--ds-motion-open),
+    ds-fade var(--ds-motion-fade);
+}
+
+/* Uzaktan bakılan geniş ekranda soru da büyür. */
+@container ds (min-width: token(breakpoint.md)) {
+  .ds-question-header__text {
+    font: var(--ds-question-header-type-wide);
+  }
 }

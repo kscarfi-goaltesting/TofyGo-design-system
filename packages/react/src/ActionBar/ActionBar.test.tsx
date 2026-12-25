@@ -17,7 +17,7 @@ describe('ActionBar', () => {
         </ActionBar>
       </div>,
     );
-    const row = container.querySelector('.tg-action-bar__row')!.getBoundingClientRect();
+    const row = container.querySelector('.ds-action-bar__row')!.getBoundingClientRect();
     expect(box('Skip').left).toBeCloseTo(row.left, 0);
     expect(box('Check').right).toBeCloseTo(row.right, 0);
     expect(box('Check').top).toBe(box('Skip').top);
@@ -32,7 +32,7 @@ describe('ActionBar', () => {
         </ActionBar>
       </div>,
     );
-    const { width } = container.querySelector('.tg-action-bar__row')!.getBoundingClientRect();
+    const { width } = container.querySelector('.ds-action-bar__row')!.getBoundingClientRect();
     expect(box('Listen to the story again').bottom).toBeLessThan(box('Start the next lesson').top);
     expect(box('Listen to the story again').width).toBeCloseTo(width, 0);
     expect(box('Start the next lesson').width).toBeCloseTo(width, 0);
@@ -47,7 +47,7 @@ describe('ActionBar', () => {
         </ActionBar>
       </div>,
     );
-    const row = container.querySelector('.tg-action-bar__row')!.getBoundingClientRect();
+    const row = container.querySelector('.ds-action-bar__row')!.getBoundingClientRect();
     expect(row.width).toBe(680);
     expect(box('Check').right).toBeCloseTo(row.right, 0);
     expect(box('Check').width).toBeLessThan(200);

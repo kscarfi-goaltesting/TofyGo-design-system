@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import { ActivityRow, List, ListItem, PageHeader, PullToRefresh, SafeAreaScreen, Stack } from '@tofygo/ui';
+import { ActivityRow, List, ListItem, PageHeader, PullToRefresh, SafeAreaScreen, Stack, type PullToRefreshProps } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const reports = [
@@ -17,7 +17,7 @@ const rows = (
 );
 
 /** Yenileme iki saniye sürer. */
-function Live({ start = false, children = rows }: { start?: boolean; children?: ReactNode }) {
+function Live({ start = false, children = rows, ...props }: Partial<PullToRefreshProps> & { start?: boolean; children?: ReactNode }) {
   const [refreshing, setRefreshing] = useState(start);
   useEffect(() => {
     if (!refreshing || start) return;
@@ -27,7 +27,7 @@ function Live({ start = false, children = rows }: { start?: boolean; children?: 
   return (
     <SafeAreaScreen>
       <PageHeader title="Class 4B" />
-      <PullToRefresh refreshing={refreshing} onRefresh={() => setRefreshing(true)}>
+      <PullToRefresh {...props} refreshing={refreshing} onRefresh={() => setRefreshing(true)}>
         {children}
       </PullToRefresh>
     </SafeAreaScreen>
@@ -39,7 +39,7 @@ const meta = {
   title: 'Bileşenler/Eylem/PullToRefresh',
   component: PullToRefresh,
   args: { children: rows, onRefresh: () => {}, refreshing: false },
-  render: () => <Live />,
+  render: (args) => <Live {...args} />,
   parameters: { bleed: true },
 } satisfies Meta<typeof PullToRefresh>;
 export default meta;

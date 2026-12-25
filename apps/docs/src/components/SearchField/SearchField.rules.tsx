@@ -1,4 +1,4 @@
-import { SearchField, Spinner, Stack, Text, TextField } from '@tofygo/ui';
+import { SearchField, Spinner, Stack, Text, TextField } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 const words = ['bridge', 'bread'].map((word) => <Text key={word}>{word}</Text>);

@@ -1,7 +1,7 @@
 ---
 description: "Bir özelliği açar ya da kapatır ve hemen uygular."
 icon: pen-to-square
-tone: lilac
+tone: calm
 keywords:
   - "Switch"
   - "anahtar aç kapat"
@@ -65,7 +65,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/switch/name-the-thing-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/switch/name-the-thing-yap.webp" alt="Yap: Ad, açılan şeyi söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/switch/name-the-thing-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/switch/name-the-thing-yap.png" alt="Yap: Ad, açılan şeyi söylüyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Ad, açılan şeyi söylüyor.
@@ -75,7 +75,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/switch/name-the-thing-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/switch/name-the-thing-yapma.webp" alt="Yapma: Ad bir emir."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/switch/name-the-thing-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/switch/name-the-thing-yapma.png" alt="Yapma: Ad bir emir."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Ad bir emir.
@@ -89,7 +89,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/switch/works-now-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/switch/works-now-yap.webp" alt="Yap: Anahtar dokununca uygulanıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/switch/works-now-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/switch/works-now-yap.png" alt="Yap: Anahtar dokununca uygulanıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Anahtar dokununca uygulanıyor.
@@ -99,7 +99,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/switch/works-now-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/switch/works-now-yapma.webp" alt="Yapma: Anahtarın altında &quot;Save&quot; butonu var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/switch/works-now-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/switch/works-now-yapma.png" alt="Yapma: Anahtarın altında &quot;Save&quot; butonu var."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Anahtarın altında "Save" butonu var.
@@ -113,7 +113,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/switch/no-pressure-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/switch/no-pressure-yap.webp" alt="Yap: Hatırlatma kapalı geliyor, ebeveyn açıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/switch/no-pressure-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/switch/no-pressure-yap.png" alt="Yap: Hatırlatma kapalı geliyor, ebeveyn açıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Hatırlatma kapalı geliyor, ebeveyn açıyor.
@@ -123,7 +123,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/switch/no-pressure-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/switch/no-pressure-yapma.webp" alt="Yapma: Hatırlatma çocuğa açtırılıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/switch/no-pressure-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/switch/no-pressure-yapma.png" alt="Yapma: Hatırlatma çocuğa açtırılıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Hatırlatma çocuğa açtırılıyor.
@@ -139,7 +139,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/switch/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/switch/parcalar.webp" alt="Switch bileşeninin numaralı parçaları: 1 Ad, 2 Açıklama, 3 Anahtar, 4 Topuz"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/switch/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/switch/parcalar.png" alt="Switch bileşeninin numaralı parçaları: 1 Ad, 2 Açıklama, 3 Anahtar, 4 Topuz"></picture></figure>
 
 {% endcolumn %}
 

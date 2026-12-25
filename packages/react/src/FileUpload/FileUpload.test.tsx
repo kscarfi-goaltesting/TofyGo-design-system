@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { page, userEvent } from 'vitest/browser';
 import { describe, expect, it, vi } from 'vitest';
-import { resetWarnings, type UploadItem } from '@tofygo/core';
+import { resetWarnings, type UploadItem } from '@ds/core';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { FileUpload } from './FileUpload.tsx';
 
@@ -11,14 +11,14 @@ const inputOf = (container: Element) => container.querySelector<HTMLInputElement
 const drop = (container: Element, files: File[]) => {
   const dataTransfer = new DataTransfer();
   for (const file of files) dataTransfer.items.add(file);
-  const zone = container.querySelector('.tg-file-upload__zone')!;
+  const zone = container.querySelector('.ds-file-upload__zone')!;
   for (const type of ['dragenter', 'dragover']) zone.dispatchEvent(new DragEvent(type, { bubbles: true, cancelable: true, dataTransfer }));
   return { over: zone, drop: () => zone.dispatchEvent(new DragEvent('drop', { bubbles: true, cancelable: true, dataTransfer })) };
 };
 const items: UploadItem[] = [
   { id: 'a', name: 'grade-3.csv', bytes: 2048, state: 'done' },
   { id: 'b', name: 'grade-4.csv', bytes: 4096, state: 'loading', progress: 0.5 },
-  { id: 'c', name: 'grade-5.csv', bytes: 4096, state: 'not-yet' },
+  { id: 'c', name: 'grade-5.csv', bytes: 4096, state: 'failed' },
 ];
 
 describe('FileUpload', () => {

@@ -1,0 +1,35 @@
+{
+  "$description": "Başlığın ve metnin yazı ailesi, iki ağırlık.",
+  "ref": {
+    "font-family": {
+      "$type": "fontFamily",
+      "text": {
+        "$value": [
+          "Nunito",
+          "Nunito Fallback",
+          "system-ui",
+          "sans-serif"
+        ],
+        "$description": "Kalan her şey"
+      },
+      "title": {
+        "$value": [
+          "Fredoka",
+          "Fredoka Fallback",
+          "system-ui",
+          "sans-serif"
+        ],
+        "$description": "Başlık: yuvarlak ve kalın"
+      }
+    },
+    "font-weight": {
+      "$type": "fontWeight",
+      "bold": {
+        "$value": 700
+      },
+      "regular": {
+        "$value": 400
+      }
+    }
+  }
+}

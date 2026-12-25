@@ -31,7 +31,7 @@ export interface ComponentApi {
   parts: TypeApi[];
   /** Prop'larda geçen yardımcı tipler: TabItem, ToastContent. */
   types: TypeApi[];
-  /** Stilin okuduğu token değişkenleri: `--tg-button-fill-primary`. */
+  /** Stilin okuduğu token değişkenleri: `--ds-button-fill-primary`. */
   vars: string[];
 }
 
@@ -231,7 +231,7 @@ function read(name: string, { source, checker }: { source: ts.SourceFile; checke
     helpers(node, checker, types);
   }
   const css = `${root}packages/react/src/${name}/${name}.css`;
-  const vars = existsSync(css) ? [...new Set(readFileSync(css, 'utf8').match(/--tg-[\w-]+/g))].sort() : [];
+  const vars = existsSync(css) ? [...new Set(readFileSync(css, 'utf8').match(/--ds-[\w-]+/g))].sort() : [];
   return { name, parts: parts.sort((a, b) => Number(b.name === name) - Number(a.name === name)), types: [...types.values()], vars };
 }
 

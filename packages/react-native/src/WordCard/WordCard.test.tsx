@@ -1,6 +1,6 @@
 import { act, userEvent } from '@testing-library/react-native';
-import type { AudioAdapter, AudioAdapterEvent, CreateAudio } from '@tofygo/core';
-import { getTokens } from '@tofygo/tokens/native';
+import type { AudioAdapter, AudioAdapterEvent, CreateAudio } from '@ds/core';
+import { getTokens } from '@ds/tokens/native';
 import { render } from '../../test/render.tsx';
 import { WordCard } from './WordCard.tsx';
 
@@ -33,10 +33,10 @@ describe('WordCard', () => {
 
   it('kartın tamamına basılır', async () => {
     const onPress = jest.fn();
-    const { getByRole, onSound } = await render(<WordCard text="key" word="key" onPress={onPress} />);
+    const { getByRole, play } = await render(<WordCard text="key" word="key" onPress={onPress} />);
     await user.press(getByRole('button', { name: 'key' }));
     expect(onPress).toHaveBeenCalledTimes(1);
-    expect(onSound).toHaveBeenCalledWith('select');
+    expect(play).toHaveBeenCalledWith('select');
   });
 
   it('durum yazıyla görünür ve adın içinde okunur', async () => {

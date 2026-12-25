@@ -1,17 +1,23 @@
 {
-  "name": "@tofygo/icons",
+  "name": "@ds/icons",
   "version": "1.0.0",
   "private": true,
-  "description": "TofyGo ikonları: Solar Bold alt kümesi ve TofyGo'nun kendi ikonları, iki platform için tek veri.",
+  "description": "İkonlar: Solar Bold alt kümesi, bu sistem için çizilenler ve markanın kendi ikonları. İki platform için tek veri.",
   "license": "UNLICENSED",
   "type": "module",
   "sideEffects": false,
   "exports": {
     ".": "./src/index.ts",
-    "./icons/*": "./src/icons/*.ts",
-    "./meta": "./src/meta.ts",
+    "./icons/*": {
+      "types": "./generated/icons/*.d.ts",
+      "default": "./generated/icons/*.js"
+    },
+    "./meta": {
+      "types": "./generated/meta.d.ts",
+      "default": "./generated/meta.js"
+    },
     "./motion": "./src/motion.ts",
-    "./svg/*": "./svg/*",
+    "./svg/*": "./generated/svg/*",
     "./package.json": "./package.json"
   },
   "publishConfig": {
@@ -21,24 +27,24 @@
         "default": "./dist/index.js"
       },
       "./icons/*": {
-        "types": "./dist/icons/*.d.ts",
-        "default": "./dist/icons/*.js"
+        "types": "./generated/icons/*.d.ts",
+        "default": "./generated/icons/*.js"
       },
       "./meta": {
-        "types": "./dist/meta.d.ts",
-        "default": "./dist/meta.js"
+        "types": "./generated/meta.d.ts",
+        "default": "./generated/meta.js"
       },
       "./motion": {
         "types": "./dist/motion.d.ts",
         "default": "./dist/motion.js"
       },
-      "./svg/*": "./svg/*",
+      "./svg/*": "./generated/svg/*",
       "./package.json": "./package.json"
     }
   },
   "files": [
     "dist",
-    "svg",
+    "generated",
     "LICENSE-THIRD-PARTY.md"
   ],
   "scripts": {

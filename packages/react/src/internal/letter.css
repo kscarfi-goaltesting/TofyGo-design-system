@@ -1,5 +1,5 @@
 /* Yuva: harf gidince geride kalan çukur. Taş onun üstünde durur ve yuvadan yuvaya uçar. */
-.tg-letter {
+.ds-letter {
   position: relative;
   display: inline-grid;
   flex: none;
@@ -11,136 +11,136 @@
   padding: 0;
   border: 0 solid transparent;
   border-radius: var(--_radius);
-  background-color: var(--tg-letter-tile-well-fill);
-  color: var(--tg-letter-tile-text-default);
+  background-color: var(--ds-letter-tile-well-fill);
+  color: var(--ds-letter-tile-text-default);
   font: var(--_type);
   text-align: center;
-  --_width: var(--tg-letter-tile-width-lg);
-  --_height: var(--tg-letter-tile-height-lg);
-  --_radius: var(--tg-letter-tile-radius-lg);
-  --_type: var(--tg-letter-tile-type-lg);
-  --_line: var(--tg-line-width-control);
+  --_width: var(--ds-letter-tile-width-lg);
+  --_height: var(--ds-letter-tile-height-lg);
+  --_radius: var(--ds-letter-tile-radius-lg);
+  --_type: var(--ds-letter-tile-type-lg);
+  --_line: var(--ds-line-width-control);
   --_pressed: transparent;
 }
 
-.tg-letter:where([data-size='xl']) {
-  --_width: var(--tg-letter-tile-width-xl);
-  --_height: var(--tg-letter-tile-height-xl);
-  --_radius: var(--tg-letter-tile-radius-xl);
-  --_type: var(--tg-letter-tile-type-xl);
+.ds-letter:where([data-size='xl']) {
+  --_width: var(--ds-letter-tile-width-xl);
+  --_height: var(--ds-letter-tile-height-xl);
+  --_radius: var(--ds-letter-tile-radius-xl);
+  --_type: var(--ds-letter-tile-type-xl);
 }
 
-.tg-letter:where([data-status='empty'], [data-status='placed'], [data-status='correct']) {
+.ds-letter:where([data-status='empty'], [data-status='placed'], [data-status='correct']) {
   cursor: default;
 }
 
 /* Boş yerde bir yazı çizgisi durur: kaç harf gerektiği renge bakmadan sayılır. */
-.tg-letter:where([data-status='empty'])::before {
-  inset: auto auto var(--tg-letter-tile-well-line-inset) 50%;
+.ds-letter:where([data-status='empty'])::before {
+  inset: auto auto var(--ds-letter-tile-well-line-inset) 50%;
   z-index: 0;
-  inline-size: var(--tg-letter-tile-well-line);
-  block-size: var(--tg-letter-tile-well-line-height);
-  border-radius: var(--tg-radius-full);
-  background-color: var(--tg-letter-tile-well-ink);
+  inline-size: var(--ds-letter-tile-well-line);
+  block-size: var(--ds-letter-tile-well-line-height);
+  border-radius: var(--ds-radius-full);
+  background-color: var(--ds-letter-tile-well-ink);
   opacity: 1;
   transform: translateX(-50%);
   display: block;
 }
 
 /* Çerçeve yer kaplamaz: yazı çizgisi öbürleriyle aynı hizada kalır. */
-.tg-letter:where([data-next])::after {
-  border: var(--_line) solid var(--tg-letter-tile-well-next);
+.ds-letter:where([data-next])::after {
+  border: var(--_line) solid var(--ds-letter-tile-well-next);
   border-radius: var(--_radius);
 }
 
-.tg-letter__face {
+.ds-letter__face {
   position: absolute;
   isolation: isolate;
   inset: 0;
   display: grid;
   place-items: center;
-  border: var(--_line) solid var(--tg-letter-tile-border-default);
+  border: var(--_line) solid var(--ds-letter-tile-border-default);
   border-radius: var(--_radius);
-  background-color: var(--tg-letter-tile-fill-default);
-  color: var(--tg-letter-tile-text-default);
-  --_state-line: var(--tg-line-width-selected);
-  --_state-fill: var(--tg-letter-tile-fill-correct);
-  --_state-border: var(--tg-letter-tile-border-correct);
-  --_delay: calc(var(--tg-delay-answer) + var(--_order, 0) * var(--tg-delay-letter));
+  background-color: var(--ds-letter-tile-fill-default);
+  color: var(--ds-letter-tile-text-default);
+  --_state-line: var(--ds-line-width-selected);
+  --_state-fill: var(--ds-letter-tile-fill-correct);
+  --_state-border: var(--ds-letter-tile-border-correct);
+  --_delay: calc(var(--ds-delay-answer) + var(--_order, 0) * var(--ds-delay-letter));
 }
 
-.tg-letter:where([data-status='not-yet']) .tg-letter__face {
-  --_state-fill: var(--tg-letter-tile-fill-not-yet);
-  --_state-border: var(--tg-letter-tile-border-not-yet);
+.ds-letter:where([data-status='not-yet']) .ds-letter__face {
+  --_state-fill: var(--ds-letter-tile-fill-not-yet);
+  --_state-border: var(--ds-letter-tile-border-not-yet);
 }
 
-.tg-letter:where([data-status='disabled']) .tg-letter__face {
-  border-color: var(--tg-letter-tile-border-disabled);
-  background-color: var(--tg-letter-tile-fill-disabled);
-  color: var(--tg-letter-tile-text-disabled);
+.ds-letter:where([data-status='disabled']) .ds-letter__face {
+  border-color: var(--ds-letter-tile-border-disabled);
+  background-color: var(--ds-letter-tile-fill-disabled);
+  color: var(--ds-letter-tile-text-disabled);
 }
 
 /* Basılı ton taşın üstündedir: yuva taşın altında kalır. */
-.tg-letter__face::before {
+.ds-letter__face::before {
   position: absolute;
   z-index: -1;
   inset: 0;
   border-radius: calc(var(--_radius) - var(--_line));
-  background-color: var(--tg-letter-tile-fill-pressed);
+  background-color: var(--ds-letter-tile-fill-pressed);
   opacity: 0;
   content: '';
-  transition: opacity var(--tg-motion-trace);
+  transition: opacity var(--ds-motion-trace);
 }
 
 @media (hover: hover) {
-  .tg-letter:where(:hover:not([data-disabled])) .tg-letter__face::before {
-    opacity: var(--tg-opacity-hover);
+  .ds-letter:where(:hover:not([data-disabled])) .ds-letter__face::before {
+    opacity: var(--ds-opacity-hover);
   }
 }
 
-.tg-letter:where(:active, [data-pressed]):where(:not([data-disabled])) .tg-letter__face::before {
+.ds-letter:where(:active, [data-pressed]):where(:not([data-disabled])) .ds-letter__face::before {
   opacity: 1;
-  transition: opacity var(--tg-motion-press-in);
+  transition: opacity var(--ds-motion-press-in);
 }
 
 /* Uçan harf: eski yerinden kalkar, yenisine basar. Uzaklığı bileşen ölçer. */
-.tg-letter:where([data-flying]) {
+.ds-letter:where([data-flying]) {
   z-index: 1;
 }
 
-.tg-letter:where([data-flying]) .tg-letter__face {
-  animation: tg-letter-fly var(--tg-motion-place) backwards;
+.ds-letter:where([data-flying]) .ds-letter__face {
+  animation: ds-letter-fly var(--ds-motion-place) backwards;
 }
 
-.tg-letter:where([data-flying='fade']) .tg-letter__face {
-  animation: tg-fade var(--tg-motion-fade) backwards;
+.ds-letter:where([data-flying='fade']) .ds-letter__face {
+  animation: ds-fade var(--ds-motion-fade) backwards;
 }
 
-@keyframes tg-letter-fly {
+@keyframes ds-letter-fly {
   from {
     transform: translate(var(--_dx), var(--_dy));
   }
 }
 
 /* Denetim: renk son harf inerken gelir. Kelime tamamsa soldan sağa bir dalga geçer. */
-.tg-letter :where(.tg-state[data-visible]) {
-  animation: tg-fade var(--tg-motion-state) var(--_delay) backwards;
+.ds-letter :where(.ds-state[data-visible]) {
+  animation: ds-fade var(--ds-motion-state) var(--_delay) backwards;
 }
 
-.tg-letter:where([data-wave]) {
-  animation: tg-pat var(--tg-motion-place) calc(var(--tg-delay-answer) + var(--_order, 0) * var(--tg-delay-letter));
+.ds-letter:where([data-wave]) {
+  animation: ds-pat var(--ds-motion-place) calc(var(--ds-delay-answer) + var(--_order, 0) * var(--ds-delay-letter));
 }
 
 @media (forced-colors: active) {
-  .tg-letter {
-    border: var(--tg-line-width-control) dashed GrayText;
+  .ds-letter {
+    border: var(--ds-line-width-control) dashed GrayText;
   }
 
-  .tg-letter:where([data-next])::after {
+  .ds-letter:where([data-next])::after {
     border-color: Highlight;
   }
 
-  .tg-letter:where([data-status='disabled']) .tg-letter__face {
+  .ds-letter:where([data-status='disabled']) .ds-letter__face {
     border-color: GrayText;
     color: GrayText;
   }

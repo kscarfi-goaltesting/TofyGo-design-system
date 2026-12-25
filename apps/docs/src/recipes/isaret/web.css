@@ -1,16 +1,16 @@
 .mark {
   display: inline-grid;
-  color: var(--tg-icon-correct);
+  color: var(--ds-icon-correct);
 
   /* İşaret eğik ve küçük gelir, düz oturur. Damga gibi. */
   animation:
-    mark-press var(--tg-motion-check) both,
-    mark-fade var(--tg-motion-fade) both;
+    mark-press var(--ds-motion-check) both,
+    mark-fade var(--ds-motion-fade) both;
 }
 
 @keyframes mark-press {
   from {
-    transform: rotate(calc(var(--tg-tilt-mark) * -1deg)) scale(var(--tg-scale-mark));
+    transform: rotate(calc(var(--ds-tilt-mark) * -1deg)) scale(var(--ds-scale-mark));
   }
 }
 

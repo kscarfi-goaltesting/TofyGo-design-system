@@ -1,5 +1,5 @@
 {
-  "name": "@tofygo/core",
+  "name": "@ds/core",
   "version": "1.0.0",
   "private": true,
   "description": "İki kütüphanenin ortak çekirdeği: prop tipleri, durum makineleri, metinler, hareket ve ses adları.",
@@ -24,21 +24,26 @@
   ],
   "scripts": {
     "build": "tsdown",
-    "typecheck": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json && tsc -p test",
     "test": "vitest run"
   },
   "peerDependencies": {
     "react": "^19.0.0"
   },
   "devDependencies": {
+    "@types/node": "catalog:",
     "@types/react": "catalog:",
+    "jsqr": "catalog:",
     "react": "catalog:",
+    "react-dom": "catalog:",
     "tsdown": "catalog:",
     "typescript": "catalog:",
-    "vitest": "catalog:"
+    "vitest": "catalog:",
+    "vitest-browser-react": "catalog:"
   },
   "dependencies": {
-    "@tofygo/art": "workspace:*",
-    "@tofygo/icons": "workspace:*"
+    "@ds/art": "workspace:*",
+    "@ds/brand": "workspace:*",
+    "@ds/icons": "workspace:*"
   }
 }

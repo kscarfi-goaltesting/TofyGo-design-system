@@ -1,5 +1,5 @@
 import { useControllableState } from './controllable.ts';
-import { clampNumber } from './number-input.ts';
+import { clampNumber } from './number.ts';
 
 /** Sayfa numarası ya da atlanan sayfaların yerindeki üç nokta. */
 export type PaginationItem = number | 'gap-start' | 'gap-end';

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, dealLetters, Heading, SpellRow, Stack } from '@tofygo/ui';
+import { Button, dealLetters, Heading, SpellRow, Stack } from '@ds/ui';
 
 const words = ['key', 'bread', 'camera'];
 

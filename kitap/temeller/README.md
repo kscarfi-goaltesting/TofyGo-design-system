@@ -1,7 +1,7 @@
 ---
 description: "Renk, yazı, boşluk, hareket, Tofy, ses, dil ve hız. Her bileşen bu sayfalardan çıkar."
 icon: shapes
-tone: passport
+tone: brand
 ---
 
 # Temeller

@@ -12,9 +12,9 @@ export default {
   anatomy: {
     story: 'WithDescription',
     parts: [
-      { name: 'Kutu', selector: '.tg-choice-box', text: 'Boşken yalnızca kenarı var. İşaretlenince dolar ve onay gelir.' },
-      { name: 'Ad', selector: '.tg-choice__label', text: 'İşaretlenince ne olacağını söyler.' },
-      { name: 'Açıklama', selector: '.tg-choice__description', text: 'İsteğe bağlı. Nedeni ya da sonucu anlatır.' },
+      { name: 'Kutu', selector: '.ds-choice-box', text: 'Boşken yalnızca kenarı var. İşaretlenince dolar ve onay gelir.' },
+      { name: 'Ad', selector: '.ds-choice__label', text: 'İşaretlenince ne olacağını söyler.' },
+      { name: 'Açıklama', selector: '.ds-choice__description', text: 'İsteğe bağlı. Nedeni ya da sonucu anlatır.' },
     ],
   },
   rules: [
@@ -29,7 +29,7 @@ export default {
     { topic: 'Geniş kap', text: 'Yazı en çok 680 px yer kaplar. Satır geniş ekranda uzayıp gitmez.' },
     { topic: 'Yarım işaret', text: '`indeterminate` verilince onay yerine çizgi durur: listenin bir kısmı seçilidir. Dokununca `onChange(true)` gelir, çizgiyi ekran kaldırır.' },
     { topic: 'Gizli ad', text: '`hideLabel` adı ekrandan kaldırır, ekran okuyucu yine okur. Tablo satırındaki kutu böyledir.' },
-    { topic: 'Hata hâli', text: '`status="not-yet"` ile kutunun kenarı ve `message` birlikte gelir. İkonu kutunun, cümlesi adın hizasındadır.' },
+    { topic: 'Hata hâli', text: 'Çocuk ekranında `status="not-yet"`, yetişkin ekranında `status="danger"` ile kutunun kenarı ve `message` birlikte gelir. İkonu kutunun, cümlesi adın hizasındadır.' },
     { topic: 'Kapalıyken', text: 'Yazı okunur kalır. Web’de Tab kapalı kutuyu atlar, native’de ekran okuyucu onu kapalı diye okur.' },
     { topic: 'Boy', text: 'Verilmezse `md`. Kutu 24, 28 ya da 32 px olur.' },
     { topic: 'Dar kap', text: 'Yazı kalan yere sarılır, kutu ezilmez.' },
@@ -41,6 +41,7 @@ export default {
       { when: 'Basınca', what: 'Satır 2 px iner, arkasına yumuşak bir ton gelir.', tokens: ['motion.press-in', 'offset.press'] },
       { when: 'İşaretlenince', what: 'Kutu dolar. Onay damga gibi eğik gelir, düz oturur. Yetişkin ekranında eğim yoktur.', tokens: ['motion.state', 'motion.check', 'tilt.mark'] },
       { when: 'İşaret kalkınca', what: 'Onay ve dolgu birlikte solar.', tokens: ['motion.fade', 'motion.state'] },
+      { when: 'Sonuç gelince', what: 'Cümle adın altından iner ve belirir. Düzelince geldiği yere döner.', tokens: ['motion.place', 'motion.fade'] },
       { when: 'Bırakınca', what: 'Satır yerine döner. Ton biraz geç silinir, iz bırakır.', tokens: ['motion.press-out', 'motion.trace'] },
     ],
   },

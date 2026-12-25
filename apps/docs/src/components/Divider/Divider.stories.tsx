@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
-import { ListeningIcon, ReadingIcon, type IconData } from '@tofygo/icons';
-import { Card, Divider, Heading, Icon, Stack, Surface, Text } from '@tofygo/ui';
+import { ListeningIcon, ReadingIcon, type IconData } from '@ds/icons';
+import { Card, Divider, Heading, Icon, Stack, Surface, Text } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const meta = {
@@ -73,7 +73,7 @@ export const Overview: Story = {
         </Card>
       </Stack>
       <Stack gap="sm" grow>
-        <Surface tone="night" rounded>
+        <Surface tone="finale" rounded>
           <Stack gap="md">
             <Row icon={ReadingIcon}>Read the first page.</Row>
             <Divider />

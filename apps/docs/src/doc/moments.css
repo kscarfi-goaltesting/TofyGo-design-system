@@ -1,0 +1,65 @@
+/* Bileşenin istediği ses ve titreşim anları */
+.doc-moments-all {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ds-space-md);
+}
+
+.doc-moments {
+  display: grid;
+  gap: var(--ds-space-md) var(--ds-space-xl);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--doc-w-xl)), 1fr));
+}
+
+.doc-moments > li {
+  display: flex;
+  gap: var(--ds-space-sm);
+  align-items: center;
+}
+
+.doc-moments > li > div {
+  display: grid;
+  flex: 1;
+  min-inline-size: 0;
+}
+
+/* Sesi olmayan an: butonun yerinde, basılmayan bir işaret durur. */
+.doc-moments__still {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: var(--ds-size-touch);
+  block-size: var(--ds-size-touch);
+  color: var(--ds-text-soft);
+}
+
+.doc-moments__facts,
+.doc-moments__note {
+  color: var(--ds-text-soft);
+  font: var(--ds-type-helper);
+}
+
+/* Ses çubuk, titreşim nokta: ikisi aynı zaman çizgisinde durur. */
+.doc-moments__line {
+  position: relative;
+  block-size: var(--ds-space-xs);
+  margin-block-start: calc(var(--ds-space-xs) / 2);
+  border-radius: var(--ds-radius-full);
+  background-color: var(--ds-surface-sunken);
+}
+
+.doc-moments__line > * {
+  position: absolute;
+  inset-block: 0;
+  border-radius: inherit;
+}
+
+.doc-moments__line > i {
+  inset-inline-start: 0;
+  background-color: var(--ds-fill-progress-full);
+}
+
+.doc-moments__line > b {
+  inline-size: var(--ds-space-xs);
+  background-color: var(--ds-text-default);
+}

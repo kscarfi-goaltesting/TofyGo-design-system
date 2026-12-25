@@ -19,7 +19,7 @@ export interface AudioButtonProps extends CommonProps {
   loading?: boolean | undefined;
   /** Sonuna gelince çalışır. */
   onEnd?: (() => void) | undefined;
-  /** Yavaş çalar. */
+  /** Aynı kelimeyi 0,75 hızında çalar. İkonu kaplumbağa olur, sesin perdesi değişmez. */
   slow?: boolean | undefined;
   /** Boy. Aynı ad bütün bileşenlerde aynı basamaktır. */
   size?: AudioButtonSize | undefined;

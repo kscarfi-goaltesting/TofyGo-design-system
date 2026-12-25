@@ -11,10 +11,10 @@ export default {
   anatomy: {
     story: 'Filled',
     parts: [
-      { name: 'Etiket', selector: '.tg-field__label', text: 'Neyin arandığını söyler. Yeri belliyse `hideLabel` ile gizlenir.' },
-      { name: 'Büyüteç', selector: '.tg-search-field__lead', text: 'Alanın arama olduğunu anlatır. Uzun aramada yerine pati gelir.' },
-      { name: 'Yazı', selector: '.tg-search-field__control', text: 'Yazıldıkça `onChange` haber verir.' },
-      { name: 'Sil', selector: '.tg-field-action', text: 'Yalnızca yazı varken durur. Basınca imleç alanda kalır.' },
+      { name: 'Etiket', selector: '.ds-field__label', text: 'Neyin arandığını söyler. Yeri belliyse `hideLabel` ile gizlenir.' },
+      { name: 'Büyüteç', selector: '.ds-search-field__lead', text: 'Alanın arama olduğunu anlatır. Uzun aramada yerine pati gelir.' },
+      { name: 'Yazı', selector: '.ds-search-field__control', text: 'Yazıldıkça `onChange` haber verir.' },
+      { name: 'Sil', selector: '.ds-field-action', text: 'Yalnızca yazı varken durur. Basınca imleç alanda kalır.' },
     ],
   },
   rules: [
@@ -32,7 +32,14 @@ export default {
     { topic: 'Dar kap', text: 'Kabının genişliğini doldurur. Büyüteç ve silme butonu yerinde kalır, yazıya kalan yer daralır.' },
     { topic: 'Hata hâli', text: 'Alanın hata hâli yoktur, çünkü arama yanlış olmaz. Liste gelemezse nedeni sonuçların yerinde yazar.' },
   ],
-  motion: { story: 'Filled', moments: [{ when: 'Sil butonuna basınca', what: '2 px iner, altında yumuşak bir zemin belirir.', tokens: ['motion.press-in', 'motion.press-out', 'motion.trace'] }] },
+  motion: {
+    story: 'Filled',
+    moments: [
+      { when: 'Yazı gelince', what: 'Sil butonu küçükten büyüyüp yerine oturur.', tokens: ['motion.place', 'motion.fade'] },
+      { when: 'Yazı kalmayınca', what: 'Sil butonu küçülür ve solar. Yazılan yer kıpırdamaz.', tokens: ['motion.close'] },
+      { when: 'Sil butonuna basınca', what: '2 px iner, altında yumuşak bir zemin belirir.', tokens: ['motion.press-in', 'motion.press-out', 'motion.trace'] },
+    ],
+  },
   writing: {
     rules: ['Etiket "Search" ile başlar, aranan şeyle biter.', 'Yer tutucu örnek verir, kuralı anlatmaz.', 'Boş sonuç cümlesi önce durumu, sonra adımı söyler.'],
     examples: [

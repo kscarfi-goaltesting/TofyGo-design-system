@@ -1,25 +1,31 @@
+import { use } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { commonTexts, letterWidth, useMessages, type ButtonProps as CoreButtonProps } from '@tofygo/core';
+import { commonTexts, FormContext, letterWidth, useGroupSize, useMessages, type ButtonProps as CoreButtonProps } from '@ds/core';
 import { Icon } from '../Icon/Icon.tsx';
 import { Spinner } from '../Spinner/Spinner.tsx';
-import { useTokens } from '../TofyProvider/context.ts';
-import { useAdultOnly } from '../internal/adult-only.ts';
+import { useTokens } from '../AppProvider/context.ts';
+import { useAdultOnly, useDanger } from '../internal/adult-only.ts';
 import { useFitItem } from '../internal/container.tsx';
 import { useDisabled } from '../internal/disabled.ts';
 import { InkContext } from '../internal/ink.ts';
 import { animate, fade as fadeIn, transition } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
+import { usePill } from '../internal/pill.ts';
 import { PressBox } from '../internal/press.tsx';
 import { useWholeWords } from '../internal/whole-words.ts';
 import { buttonColors } from './colors.ts';
 
 export interface ButtonProps extends CoreButtonProps, NativeProps {}
 
-export function Button({ children, onPress, variant = 'primary', size, icon, iconPosition = 'start', loading, loadingLabel, disabled: off, fullWidth, accessibilityLabel, testID, style, ref }: ButtonProps) {
+export function Button({ children, onPress, variant = 'primary', size: own, shape, icon, iconPosition = 'start', loading, loadingLabel, moment, disabled: off, fullWidth, accessibilityLabel, submit, testID, style, ref }: ButtonProps) {
   const disabled = useDisabled(off);
+  const size = useGroupSize(own);
+  const form = use(FormContext);
+  // Formun kaydı sürüyorsa buton da bekler.
+  const busy = loading ?? (submit && form?.saving);
   useAdultOnly('xs', size === 'xs');
-  useAdultOnly('critical', variant === 'critical');
+  useDanger(variant === 'danger', icon);
   const messages = useMessages(commonTexts);
   const t = useTokens();
   const fitItem = useFitItem();
@@ -28,6 +34,8 @@ export function Button({ children, onPress, variant = 'primary', size, icon, ico
   const colors = disabled ? { ...t.button.disabled, pressed: t.button.disabled.fill } : buttonColors(t, variant);
   const line = variant === 'quiet' && !disabled ? t.lineWidth.control : 0;
   const height = t.button.height[key];
+  const { radius, room } = usePill(shape, height, t.button.radius[key]);
+  const padding = t.button.padding[key] + room - line;
   // Yan yana sıkışan butonda kelime ortadan bölünmez, yazı küçülür.
   const { type, onTextLayout } = useWholeWords(children, t.button.type[key], letterWidth);
   const label = [type, styles.label, { color: colors.text }];
@@ -36,22 +44,24 @@ export function Button({ children, onPress, variant = 'primary', size, icon, ico
     <PressBox
       ref={ref}
       testID={testID}
-      onPress={onPress}
-      inactive={disabled || loading}
-      sound={main ? 'button' : 'tap'}
-      haptic={main ? 'press' : 'tap'}
+      onPress={() => {
+        onPress?.();
+        if (submit) form?.submit();
+      }}
+      inactive={disabled || busy}
+      moment={moment ?? (main ? 'press' : 'tap')}
       pressedFill={colors.pressed}
-      radius={t.button.radius[key]}
+      radius={radius}
       line={line}
       touch={{ width: height, height }}
-      aria-label={accessibilityLabel ?? (loading ? (loadingLabel ?? messages.loading) : undefined)}
-      aria-busy={loading}
+      aria-label={accessibilityLabel ?? (busy ? (loadingLabel ?? messages.loading) : undefined)}
+      aria-busy={busy}
       style={[
         styles.box,
         {
           minWidth: height,
           minHeight: height,
-          paddingHorizontal: t.button.padding[key] - line,
+          paddingHorizontal: padding,
           paddingVertical: t.button.paddingBlock[key] - line,
           borderWidth: line,
           borderColor: t.button.quiet.border,
@@ -67,7 +77,7 @@ export function Button({ children, onPress, variant = 'primary', size, icon, ico
         return (
           <InkContext value={colors.text}>
             {/* Sürerken yazı yerinde kalır, genişlik değişmez. Sürerken okunacak yazının yeri de baştan ayrılır. */}
-            <Animated.View style={[styles.content, styles.within, { gap: t.button.gap, opacity: loading ? t.opacity.hidden : 1 }, fade]} aria-hidden={loading && !!loadingLabel}>
+            <Animated.View style={[styles.content, styles.within, { gap: t.button.gap, opacity: busy ? t.opacity.hidden : 1 }, fade]} aria-hidden={busy && !!loadingLabel}>
               {iconPosition === 'start' && glyph}
               <Text style={label} onTextLayout={onTextLayout}>
                 {children}
@@ -80,8 +90,8 @@ export function Button({ children, onPress, variant = 'primary', size, icon, ico
                 <Text style={label}>{loadingLabel}</Text>
               </View>
             )}
-            {loading && (
-              <Animated.View style={[styles.content, styles.over, { gap: t.button.gap, paddingHorizontal: t.button.padding[key] - line }, animate([fadeIn, t.motion.fade])]} aria-hidden>
+            {busy && (
+              <Animated.View style={[styles.content, styles.over, { gap: t.button.gap, paddingHorizontal: padding }, animate([fadeIn, t.motion.fade])]} aria-hidden>
                 <Spinner size="sm" delayed={false} label="" tone="inherit" />
                 {loadingLabel && <Text style={label}>{loadingLabel}</Text>}
               </Animated.View>

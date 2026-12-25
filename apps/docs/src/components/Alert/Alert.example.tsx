@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { MicrophoneIcon, MicrophoneOffIcon } from '@tofygo/icons';
-import { Alert, Button, Stack, Text } from '@tofygo/ui';
+import { MicrophoneIcon, MicrophoneOffIcon } from '@ds/icons';
+import { Alert, Button, Stack, Text } from '@ds/ui';
 
 export default function Example() {
   const [microphone, setMicrophone] = useState<'on' | 'off'>('off');

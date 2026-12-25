@@ -11,7 +11,7 @@ Yeni bir bileşen yazan kişi ya da yapay zekâ ajanı için. Bir bileşen iki p
 5. `node scripts/check.ts X` temiz olana kadar düzelt.
 6. Görüntüsüne bak: iki platform, açık ve koyu, 390 ve 1280 px. Testten geçmek yetmez.
 
-Örnek alınacak bitmiş bileşenler: `Button` (basılan), `TextField` ve `NumberInput` (alan), `ListItem` (satır), `Card` (kap), `AnswerOption` ve `FeedbackBar` (soru), `Stamp` ve `PawProgress` (pati ve damga), `TofyStage` (Tofy). Zor olanlar: `Tabs`, `Dialog`, `Sheet`, `DropdownMenu`, `Slider`, `Toast`. Belgesi tam olan örnek `apps/docs/src/components/Tabs/`.
+Örnek alınacak bitmiş bileşenler: `Button` (basılan), `TextField` ve `NumberInput` (alan), `ListItem` (satır), `Card` (kap), `AnswerOption` ve `FeedbackBar` (soru), `Stamp` ve `SkillProgress` (pati ve damga), `CharacterStage` (Tofy). Zor olanlar: `Tabs`, `Dialog`, `Sheet`, `DropdownMenu`, `Slider`, `Toast`. Belgesi tam olan örnek `apps/docs/src/components/Tabs/`.
 
 ## Dosyalar
 
@@ -64,7 +64,7 @@ node scripts/shot.ts x--default --out KLASÖR --press 'button' --one     # bası
 ## Web
 
 ```tsx
-import type { ChipProps as CoreChipProps } from '@tofygo/core';
+import type { ChipProps as CoreChipProps } from '@ds/core';
 import { cx } from '../internal/cx.ts';
 import { usePress } from '../internal/press.ts';
 import type { WebProps } from '../internal/web-props.ts';
@@ -74,7 +74,7 @@ export interface ChipProps extends CoreChipProps, WebProps<HTMLButtonElement> {}
 export function Chip({ children, selected, onPress, size = 'md', disabled, testID, className, id, ref }: ChipProps) {
   const { props } = usePress({ onPress, inactive: disabled, sound: 'select', ref, id });
   return (
-    <button {...props} type="button" className={cx('tg-chip tg-press', className)} data-size={size} data-disabled={disabled || undefined} data-testid={testID} aria-pressed={selected} aria-disabled={disabled || undefined}>
+    <button {...props} type="button" className={cx('ds-chip ds-press', className)} data-size={size} data-disabled={disabled || undefined} data-testid={testID} aria-pressed={selected} aria-disabled={disabled || undefined}>
       …
     </button>
   );
@@ -89,49 +89,50 @@ export function Chip({ children, selected, onPress, size = 'md', disabled, testI
 
 ### Stil
 
-- Kök sınıf kebab ad: `tg-answer-option`. Parça `tg-answer-option__label`. Durum `data-*`.
-- Varyant tek sınıfın içinde: `.tg-chip:where([data-size='sm']) { --_height: … }`. Özgüllük hep tek sınıf kalır; `!important`, iç içe seçici ve `@layer` yok.
+- Kök sınıf kebab ad: `ds-answer-option`. Parça `ds-answer-option__label`. Durum `data-*`.
+- Varyant tek sınıfın içinde: `.ds-chip:where([data-size='sm']) { --_height: … }`. Özgüllük hep tek sınıf kalır; `!important`, iç içe seçici ve `@layer` yok.
 - Özel değişken `--_ad`. Varyant yalnızca değişken değiştirir, kural tekrarlanmaz.
-- Renk, ölçü, süre, eğri, köşe, katman sırası yalnızca `var(--tg-…)`. `0`, `100%`, `1fr`, `50%` serbest. Zorunlu bir istisna varsa üst satıra `/* token-dışı: nedeni */`.
+- Renk, ölçü, süre, eğri, köşe, katman sırası yalnızca `var(--ds-…)`. `0`, `100%`, `1fr`, `50%` serbest. Zorunlu bir istisna varsa üst satıra `/* token-dışı: nedeni */`.
 - Yön mantıksaldır: `inline-size`, `padding-inline`, `inset-inline-start`.
 - Gölge, gradyan, `filter`, `backdrop-filter` yok. Yükseklik zemin rengiyle anlatılır: `surface.canvas` → `default` → `raised` → `overlay`.
 - Üzerine gelme `@media (hover: hover)` içinde; basılı tonun yarısıdır. Yalnızca üzerine gelince görünen bilgi yok.
 - `@media (forced-colors: active)`: renkle anlatılan her durumun bir kenarı olur.
-- Kırılım ekrana değil kaba bakar: `@container (min-width: tg(breakpoint.md))`. Kap olan bileşen `container: tg / inline-size` alır.
+- Kırılım ekrana değil kaba bakar: `@container (min-width: token(breakpoint.md))`. Kap olan bileşen `container: tg / inline-size` alır.
 - Sabit boyda taşma olmasın: `inline-size: var(--_size); max-inline-size: 100%`. Esneyen parçada `min-inline-size: 0`.
 - Başka bileşenin kök sınıfını ezme. Onu bir kaba koy, kabı düzenle. İçindeki rengi değiştirmek için anlamsal değişkeni ez; bileşen token'ları ancak aynı öğede `data-theme` varsa yeniden hesaplanır.
 - **Işıklı parça:** sarı, yeşil, mercan ya da kâğıt zeminli kart ve sonuçlanan şık koyu temada da açık temanın rengini taşır. Web'de zemini çizen öğeye `data-lit` ver; yazı rengini de o öğede yaz, yoksa dıştaki temanınkini alır. Native'de `useLitTokens(on)` kartın kendi rengini, `<Lit on>` içindekilerinkini verir; `PressBox` sağlayıcının dışında kalır, halkası çevrenin rengindedir. Tam ekran zemin ışıklı olmaz (0007).
 - Bileşen CSS dosyası TypeScript'ten alınmaz.
 - Kap olan bileşen (`container: tg / inline-size`) `contain-intrinsic-inline-size` satırından sonra `min-inline-size: 0` alır. Yoksa ızgaranın içinde daralmaz.
-- Tam ekran boyu `min-block-size: var(--tg-screen-height, 100dvh)`. Çerçeve ve bölme içinde bu değişken yeniden verilir.
+- Tam ekran boyu `min-block-size: var(--ds-screen-height, 100dvh)`. Çerçeve ve bölme içinde bu değişken yeniden verilir.
 - `useAtLeast('lg')` web'de pencereye bakar ve sunucuda `false` döner. Yalnızca düzen seçerken kullanılır, bileşen kendi kabına bakar.
 - `useAtLeast('md', 'height')` iki platformda da ekranın boyunu sorar. Yatay telefonda büyük çizim küçülür ya da yana geçer, ana buton görünür kalır.
+- Alta yapışan çubuğun içi `var(--ds-bar-width, var(--ds-size-content-default))` genişliğinde durur. Bu değişkeni `SafeAreaScreen` verir: `width="wide"` ekranda çubuğun içi, içerikle aynı iki kenarda başlar ve biter.
 - Alta yapışan her web bileşeni `usePinned` kullanır: çubuk kendi boyunu ölçer ve sayfaya bildirir, klavyeyle gelinen yer altında kalmaz.
 
 ### Hazır parçalar
 
 | Parça | Ne yapar |
 |---|---|
-| `usePress` + `tg-press` | Basış, ses, titreşim, 48 px dokunma alanı, tetikleyici bağı. `--_pressed`, `--_radius`, `--_line` ister |
-| `<span className="tg-state" data-visible>` | Durum rengi katmanı: `--_state-fill`, `--_state-border`, `--_state-line` |
+| `usePress` + `ds-press` | Basış, ses, titreşim, 48 px dokunma alanı, tetikleyici bağı. `--_pressed`, `--_radius`, `--_line` ister |
+| `<span className="ds-state" data-visible>` | Durum rengi katmanı: `--_state-fill`, `--_state-border`, `--_state-line` |
 | `data-lit`, native'de `Lit` ve `useLitTokens` | Koyu temada ışıklı kalan parça |
 | `Mark` | Onay işareti: eğik gelir, düz oturur. `turn`: bir tur dönen ok |
-| `PawGlyph` | Dört parmak ve yastık |
-| `useField`, `FieldShell`, `FieldBox`, `tg-field__control` | Form alanının iskeleti |
+| `EmblemGlyph` | Dört parmak ve yastık |
+| `useField`, `FieldShell`, `FieldBox`, `ds-field__control` | Form alanının iskeleti |
 | `useRoving` | Ok tuşuyla gezilen grup, tek Tab durağı. `at` verilirse durak hep seçilen öğedir (Tabs) |
 | `useInterrupt` | Dokunuş süren hareketi son hâline getirir |
 | `useReducedMotion` | Yalnızca JavaScript'in bilmesi gereken yerde. CSS bunu token'dan zaten alır |
 | `SvgArt`, `playLottie` | Marka çizimi, Lottie |
 | `TriggerProvider` | Açılan katman kendi butonuna bağlanır |
 | `AnchoredLayer`, `ModalLayer` | Butona bağlı panel ve perdeli pencere: yer, odak, hareket, dar pencerede alttan panel |
-| `Choice`, `ChoiceBox`, `tg-choices` | Kutu ya da daire, etiketi ve açıklamasıyla bir seçim satırı |
+| `Choice`, `ChoiceBox`, `ds-choices` | Kutu ya da daire, etiketi ve açıklamasıyla bir seçim satırı |
 | `FieldAction` | Alanın içindeki küçük buton: temizle, göster, artır |
 | `Notice` | Alert, Banner ve Toast'ın ortak kutusu |
-| `MenuLayer`, `tg-options`, `tg-option` | Açılan seçenek listesi ve satırı. Menü, Select ve Combobox aynı satırı kullanır |
+| `MenuLayer`, `ds-options`, `ds-option` | Açılan seçenek listesi ve satırı. Menü, Select ve Combobox aynı satırı kullanır |
 | `ListContext` | Liste kendi `ul`'unu çizdiyse içindeki satır `li` olduğunu bilir |
 | `useLayer()` | `react-aria-components` katmanını sağlayıcının diline, moduna ve köküne bağlar: `{ ref, locale, root }` |
-| `OverlayPreview` (`@tofygo/ui`) | Açık katmanı hikâyede sayfanın içinde çizer. Buton ile katmanı döndüren örnek `<Stack gap="xs">` ile sarılır |
-| `useSection`, `SectionArrow`, `tg-section__panel` | Açılıp kapanan bölüm. Kapalı içerik sayfada aranınca bulunur |
+| `OverlayPreview` (`@ds/ui`) | Açık katmanı hikâyede sayfanın içinde çizer. Buton ile katmanı döndüren örnek `<Stack gap="xs">` ile sarılır |
+| `useSection`, `SectionArrow`, `ds-section__panel` | Açılıp kapanan bölüm. Kapalı içerik sayfada aranınca bulunur |
 | `useEdges(ref, yön)` | Kayan kutunun hangi yana devam ettiğini söyler |
 | `useDragAway` | Kutuyu iterek kapatma: Sheet ve Toast |
 | `SliderBox` | Slider ve RangeSlider'ın şeridi |
@@ -143,10 +144,10 @@ export function Chip({ children, selected, onPress, size = 'md', disabled, testI
 | `useDisabled(disabled)` | Kapalı bir `Fieldset` içindeki kontrol de kapanır |
 | `useScope()` | Gövdeye çizilen katmana tetikleyicinin modlarını taşır |
 | `useEffects()` | `sound(ad)`, `haptic(ad)` |
-| `tg-hidden` | Yalnızca ekran okuyucunun okuduğu yazı |
-| `tg-fade`, `tg-rise`, `tg-settle`, `tg-slide-up`, `tg-turn` | Ortak anahtar kareler |
+| `ds-hidden` | Yalnızca ekran okuyucunun okuduğu yazı |
+| `ds-fade`, `ds-rise`, `ds-settle`, `ds-slide-up`, `ds-turn` | Ortak anahtar kareler |
 
-Native'de aynı adlı karşılıkları vardır. Ayrıca: `announce(text)`, `useAnnounceChange(text)` (butonun değiştirdiği değer okunur), `moveFocus`, `PawPrint`, `rise`, `settleFrom`, `slideUp`, `fade`.
+Native'de aynı adlı karşılıkları vardır. Ayrıca: `announce(text)`, `useAnnounceChange(text)` (butonun değiştirdiği değer okunur), `moveFocus`, `EmblemPrint`, `rise`, `settleFrom`, `slideUp`, `fade`.
 
 Davranışı zor olanlar `react-aria-components` alt yolundan gelir: `import { Select } from 'react-aria-components/Select'`. Hangileri olduğu ve kendi eklememiz gerekenler: `docs/decisions/0004-web-davranis-katmani.md`. Denenmiş örnekler `docs/olcumler/davranis-katmani/src/` içinde. RAC'ın `className` ve `data-*` durumlarını bizim sınıf adlarımızla kullan. RAC kendi olay adını kullansa da bizim prop adımız `onPress` kalır. Yeni bir alt yol alırsan `packages/react/vitest.config.ts` içindeki `behaviors` listesinde olduğuna bak; yoksa test sırasında "Vite unexpectedly reloaded" hatası çıkar.
 
@@ -158,7 +159,7 @@ Davranışı zor olanlar `react-aria-components` alt yolundan gelir: `import { S
 import { Text } from 'react-native';
 import { useFitItem } from '../internal/container.tsx';
 import { PressBox, pressedState } from '../internal/press.tsx';
-import { useTokens } from '../TofyProvider/context.ts';
+import { useTokens } from '../AppProvider/context.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 
 export interface ChipProps extends CoreChipProps, NativeProps {}
@@ -191,10 +192,10 @@ export function Chip({ children, selected, onPress, size = 'md', disabled, testI
 - Uygulamanın kökünde `SafeAreaProvider` bulunur ve fontlar yüklenmeden hiçbir şey çizilmez. Yazı ölçen bileşenler yanlış ölçer.
 - Alt parçalar (`NavigationBar`, `ActionBar`, `FeedbackBar`) güvenli alan payını kendileri bırakır. Kendi kayan kutusu olan ekran `useScroller()` kullanır.
 - **Kaydırma komutu** (`scrollTo`, `scrollToOffset`) boy ölçülünce verilir: `onLayout` ya da `onContentSizeChange`. Android, çizimle aynı anda verilen komutu içerik gelmeden çalıştırır ve komut boşa gider. Kaydırma çubuğu `useEdges` içindeki `scrolls` ile açılır.
-- Ses ve video bağdaştırıcısı prop ile değil `TofyProvider` ile gelir: `createAudio`, `createVideo`.
+- Ses ve video bağdaştırıcısı prop ile değil `AppProvider` ile gelir: `createAudio`, `createVideo`.
 - Pencere açan bileşen `Modal` kullanır. `Modal` ayrı bir köktür: içine `InterruptArea` koy, bağlamlar kendiliğinden geçer. Güvenli pay `useWindowInsets()` ile okunur; ekranın içindeki `SafeAreaInsetsContext` payı sıfır gösterir.
 - React Native Web görünümü bir önizlemedir. Native'de olmayan bir şeyi (örneğin `onMouseEnter`, CSS sınıfı) kullanma.
-- **Telefonda dene:** `pnpm --filter @tofygo/mobile android` ya da `ios` hikâyeleri kendi emülatöründe açar (Android Studio ya da Xcode ister). `Native kanıt` iş akışı hepsini Android emülatöründe ve iPhone simülatöründe çizer; görüntüler `native-goruntuler` dalındadır, özeti `sonuc.json`.
+- **Telefonda dene:** `pnpm --filter @ds/mobile android` ya da `ios` hikâyeleri kendi emülatöründe açar (Android Studio ya da Xcode ister). `Native kanıt` iş akışı hepsini Android emülatöründe ve iPhone simülatöründe çizer; görüntüler `native-goruntuler` dalındadır, özeti `sonuc.json`.
 
 ## Token dosyası
 
@@ -214,7 +215,7 @@ Ağır kalkar, hızlı basar, iz bırakır.
 
 | Ne | Token |
 |---|---|
-| Basış | `motion.press-in`, `press-out`, `trace` (hazır, `tg-press` ile gelir) |
+| Basış | `motion.press-in`, `press-out`, `trace` (hazır, `ds-press` ile gelir) |
 | Durum rengi | `motion.state` |
 | Belirme | `motion.fade` |
 | İşaret | `motion.check` |
@@ -226,14 +227,14 @@ Ağır kalkar, hızlı basar, iz bırakır.
 | Ekran | `motion.screen` |
 | Çubuk | `motion.progress` |
 | Kart dönüşü | `motion.flip`, `flip-small` |
-| Parmak | `motion.paw-lift`, `paw-press`, `paw-settle` |
+| Parmak | `motion.emblem-lift`, `emblem-press`, `emblem-settle` |
 | Damga | `motion.stamp-lift`, `stamp-press`, `stamp-ring` |
-| Sırayla gelme | `delay.toe`, `pair`, `bar`, `letter`, `step` |
+| Sırayla gelme | `delay.segment`, `pair`, `bar`, `letter`, `step` |
 
 - Yalnızca `transform` ve `opacity` canlanır. Yükseklik, genişlik, renk ve `clip-path` canlanmaz.
 - `settle` eğrisi yalnızca konum, dönme ve boyutta; `opacity` ile kullanılmaz.
-- Giren parça iki animasyonu birlikte alır: `animation: tg-rise var(--tg-motion-open), tg-fade var(--tg-motion-fade)`. Azaltılmış harekette ilki 0 ms olur, 150 ms'lik belirme kalır. `both` yazma: hareket bitmiş sayılmaz, testler ve denetim beklemede kalır. Gecikmeli hareket `backwards`, zincirin sonraki halkaları `forwards` alır.
-- Anahtar karenin içindeki eğri `tg(ease.press)` diye yazılır. Chromium orada `var()` okumaz.
+- Giren parça iki animasyonu birlikte alır: `animation: ds-rise var(--ds-motion-open), ds-fade var(--ds-motion-fade)`. Azaltılmış harekette ilki 0 ms olur, 150 ms'lik belirme kalır. `both` yazma: hareket bitmiş sayılmaz, testler ve denetim beklemede kalır. Gecikmeli hareket `backwards`, zincirin sonraki halkaları `forwards` alır.
+- Anahtar karenin içindeki eğri `token(ease.press)` diye yazılır. Chromium orada `var()` okumaz.
 - Çıkışı da düşün: `usePresence(isOpen, exitDuration)` parçayı kapanışı bitene kadar sayfada tutar.
 - Hareket dokunmayı bekletmez. Uzun süren hareket `useInterrupt` ile son hâline geçer.
 - Titreme, zıplayarak dikkat çekme, sonsuz döngü (Tofy'nin nefesi ve yükleme dışında), kırmızı parlama ve her doğruda konfeti yok.
@@ -249,7 +250,7 @@ Ağır kalkar, hızlı basar, iz bırakır.
 | Geri | `back` | `tap` |
 | Anahtar | `switch-on`, `switch-off` | `tap` |
 | Kart çevirme, eşleşme, harf, nesne | `card-flip`, `match`, `letter`, `object-found` | `tap` |
-| Damga, parmak, mürekkep | `stamp`, `paw-reading`…, `ink` | `stamp` |
+| Damga, parmak, mürekkep | `stamp`, `skill-reading`…, `ink` | `stamp` |
 | Doğru, henüz değil, ipucu | FeedbackBar ister | FeedbackBar ister |
 
 Bileşen dosya çalmaz, yalnızca adını verir. Sesin söylediği her şey ekranda da görünür.
@@ -264,8 +265,8 @@ TofyGo bir yolculuktur: büyük tek renkli yüzeyler, köşeden taşan dev pati 
 - **Durum hep üç şeyle anlatılır:** ikon ya da biçim, kelime ve renk. Gri tonda da ayırt edilir.
 - **Yazı** Atkinson. Baloo yalnızca ekran başlığında ve kart adında (`type.display`, `title`, `card`). Öğretilen kelime, soru, buton ve sayı Atkinson.
 - **Beyaz yazı** yalnızca Passport ve Night Train üstünde. Sarı ve yeşil üstünde Night Train.
-- **Yok:** emoji, ince çizgi ikon, gölge, gradyan, kırmızı, kabarık buton, dönen halka, parlayan iskelet, kilit simgesi, yüzde (çocukta), can ve seri sayacı.
-- **Tofy** `TofyStage` ile gelir ve soru cevaplanmadan önce, raporda, hata ve silme uyarısında görünmez.
+- **Yok:** emoji, ince çizgi ikon, gölge, gradyan, çocuk ekranında kırmızı, kabarık buton, dönen halka, parlayan iskelet, kilit simgesi, yüzde (çocukta), can ve seri sayacı.
+- **Tofy** `CharacterStage` ile gelir ve soru cevaplanmadan önce, raporda, hata ve silme uyarısında görünmez.
 - **Yetişkin ekranı** aynı dildedir ama sakindir: daha sık yerleşim, eğim yok, karakter yok.
 
 ## Metin
@@ -277,8 +278,8 @@ TofyGo bir yolculuktur: büyük tek renkli yüzeyler, köşeden taşan dev pati 
 ## Hikâye
 
 ```tsx
-import { chipSizes } from '@tofygo/core';
-import { Chip, Stack } from '@tofygo/ui';
+import { chipSizes } from '@ds/core';
+import { Chip, Stack } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const meta = {
@@ -313,6 +314,28 @@ export const Overview: Story = { render: () => <Stack gap="lg">…</Stack> };
 - **Hâl sırası** (duran, üzerinde, basılı, odaklı, kapalı, bekleyen) bileşenin kendi stilinden çizilir. Basılan ya da yazılan yeni bileşen `apps/docs/src/doc/states.ts` listesine eklenir.
 - **Hareket anının** her token'ı vardır; belgedeki kod o token'lardan kurulur.
 
+Sayfanın çizimleri gerçek bileşenden ve koddan üretilir. Elle çizim, ekran görüntüsü ve elle tutulan liste yoktur; yeni bileşen bunları kendiliğinden alır:
+
+| Sayfadaki parça | Nereden gelir | Yazarken |
+|---|---|---|
+| İlk ekran | `when`, `whenNot` ve ilk hikâye | Satır kısa olsun. Örnek ile "ne zaman" 390×844 ve 1280×800 ekranda kaydırmadan görünür |
+| Parçaları (`anatomy.tsx`) | `anatomy.parts` | `selector` o parçayı çizen öğeyi gösterir. Aynı seçiciler ölçü çiziminde ve token izinde de kullanılır. Sığmayan çizim küçülmez: önce bütün satırı alır, sonra yana kayar |
+| Ölçüler (`measure.tsx`) | Çizilmiş bileşen tarayıcıda ölçülür, token adı o özelliği yazan kuraldan okunur | Ölçülecek kutusu olmayan bileşen nedenini `measure-read.ts` içindeki `unmeasurable` listesine yazar |
+| Tek bakışta (`glance.tsx`) | Prop tipleri, `sizes.ts`, `states.ts` | `variant`, `tone`, `status`, `kind`, `state` satır olur. Cümlesi olmadan çizilmeyen değer `looks.ts` içine eklenir |
+| Token izi (`token-trace.tsx`) | Bileşenin stilindeki `var(--ds-…)` ve `meta.json` | Değer token'dan okunuyorsa zinciri de görünür. `--_ad` ara değişkenleri izlenir |
+| Ses ve titreşim (`moments.tsx`) | Koddaki `moment('…')`, `usePress({ moment })` ve `moment="…"`; süreler ses listesinden | Ayrıca yazılmaz. Anı bir `use…` kancası istiyorsa örnek (`X.example.tsx`) o kancayı kullanır |
+| Harita, Bağlar (`graph.ts`, `lineage.tsx`) | İçe aktarmalar ve stiller | Paylaşılan iç parça `internal/ad.tsx` ya da `internal/ad.css` dosyasıdır; araç işlevleri haritaya girmez |
+| Kod (`code.tsx`) | `X.example.tsx` | Geniş yerde iki platform yan yana, darda sekmedir. Öbüründe bulunmayan satır işaretlenir |
+
+Sayfaya kendi bölümünü ekliyorsan:
+
+- `<Section id title short>`: `id` kalıcı bağlantıdır (`#kod`), değişmez. `short` yapışkan gezintide yazan addır, en çok iki kelime.
+- İkincil ayrıntı `<More title>` içine girer. Kapalıyken de sayfada aranınca bulunur. Telefonda uzayan liste `<Folded>`, uzun sahne `<Peek>` ile kısalır.
+- Token adı `<TokenLink id>`, sayfa adı `<DocLink to>` ile yazılır. Denetim, bağlantının gittiği yerin var olduğuna da bakar.
+- Prop açıklaması adını tekrar etmez. `align` için "Yazının hizası." yazmak boş satırdır; hangi değerin ne zaman seçileceği ya da verilmeyince ne olduğu yazılır.
+
+Metinde:
+
 - Hiç kod bilmeyen bir ürün yöneticisi de anlasın: kısa cümle (en çok 22 kelime), düz kelime. Önce ne olduğu, sonra nedeni.
 - "Ne zaman kullanılmaz" satırı yerine ne kullanılacağını söyler.
 - **Doğru ve yanlış** en az üç çift. Gerçek hata olur, karikatür olmaz: bu sistemi kullanan birinin gerçekten yapacağı yanlış. `why` nedenini anlatır, kuralı tekrar etmez.
@@ -321,7 +344,7 @@ export const Overview: Story = { render: () => <Stack gap="lg">…</Stack> };
 - Doğru ile yanlış çizim gözle ayrılmalıdır. Fark yalnızca erişilebilir addaysa altına duyulan cümle yazılır: `Heard: Report day, December 2026`.
 - Kural bir yetişkin ekranını anlatıyorsa `rules` satırına `audience: 'adult'` yazılır. Çizim o kitlenin boyları ve renkleriyle gösterilir; çocuk görünümünde yetişkin içeriği kalmaz.
 - `X.rules.tsx` her kuralı gerçek bileşenlerle çizer. Çizim küçüktür (en çok 320 px genişlik), yalnızca o farkı gösterir.
-- `X.example.tsx` gerçek bir kullanımdır: durum yönetimiyle birlikte, kopyalanınca çalışır. `@tofygo/ui` içe aktarması belgede web ve native paket adına çevrilir. HTML öğesi içermez.
+- `X.example.tsx` gerçek bir kullanımdır: durum yönetimiyle birlikte, kopyalanınca çalışır. `@ds/ui` içe aktarması belgede web ve native paket adına çevrilir. HTML öğesi içermez.
 
 ## Testler
 
@@ -353,10 +376,11 @@ Test bir kuralı anlatır ve adı Türkçe bir cümledir: "ilk yanlışta doğru
 
 ## Ekran kurarken
 
-Altı örnek `apps/docs/src/screens/` içindedir. Hepsi tek dosyadır ve iki platformda çalışır.
+Örnekler `apps/docs/src/screens/` içindedir. Hepsi tek dosyadır ve iki platformda çalışır.
 
 - Dış kap `SafeAreaScreen`. Yetişkinin geniş ekranında `width="wide"`.
 - Alttaki ana iş `footer` ile verilir: `ActionBar`, `FeedbackBar` ya da `NavigationBar`.
+- Şıklar ekranın ortasında duruyorsa `FeedbackBar`'a `keepSpace` verilir. Çubuk kapalıyken de yerini tutar, gelince şıklar kıpırdamaz.
 - Sorudan soruya geçerken `useAnswerFlow({ questionId })` verilir, `key` gerekmez.
 - Lila ve renkli yüzeyde ikinci iş `quiet` butondur. Ana buton yine tektir.
 - Tofy'nin karesinde saydam pay vardır. `sm` Tofy'nin yanında `Stack gap="none"` kullanılır.

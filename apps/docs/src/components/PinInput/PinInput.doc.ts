@@ -11,9 +11,9 @@ export default {
   anatomy: {
     story: 'Default',
     parts: [
-      { name: 'Etiket', selector: '.tg-field__label', text: 'Hangi kod olduğunu söyler.' },
-      { name: 'Açıklama', selector: '.tg-field__description', text: 'Kodun nerede bulunduğunu yazar.' },
-      { name: 'Kutular', selector: '.tg-pin-input__cell', text: 'Yalnızca görünüş. Arkada tek bir gerçek alan var.' },
+      { name: 'Etiket', selector: '.ds-field__label', text: 'Hangi kod olduğunu söyler.' },
+      { name: 'Açıklama', selector: '.ds-field__description', text: 'Kodun nerede bulunduğunu yazar.' },
+      { name: 'Kutular', selector: '.ds-pin-input__cell', text: 'Yalnızca görünüş. Arkada tek bir gerçek alan var.' },
     ],
   },
   rules: [
@@ -29,7 +29,7 @@ export default {
     { topic: 'Mesajla gelen kod', text: 'Telefon onu yalnızca yetişkin ekranında önerir.' },
     { topic: 'Uzun metin', text: 'Yoktur: uzunluğu `length` belirler, fazlası yazılmaz. Etiket ve mesaj alt satıra iner.' },
     { topic: 'Boş hâl', text: 'Bütün kutular boş çizilir, sıradaki kutu odağı gösterir.' },
-    { topic: 'Hata hâli', text: '`status="not-yet"` ile kutuların kenarı ve `message` gelir. Kod silinmez, kişi düzeltir.' },
+    { topic: 'Hata hâli', text: 'Çocuk ekranında `status="not-yet"`, yetişkin ekranında `status="danger"` ile kutuların kenarı ve `message` gelir. Kod silinmez, kişi düzeltir.' },
   ],
   motion: { story: 'Default', moments: [{ when: 'Karakter yazılınca', what: 'Kutusuna küçükten büyüğe gelip oturur.', tokens: ['motion.check', 'motion.fade'] }] },
   writing: {

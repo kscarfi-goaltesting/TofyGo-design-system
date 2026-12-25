@@ -5,33 +5,41 @@
   margin: 0;
 }
 
-:where([class^='tg-'], [class*=' tg-']),
-:where([class^='tg-'], [class*=' tg-'])::before,
-:where([class^='tg-'], [class*=' tg-'])::after {
+:where([class^='ds-'], [class*=' ds-']),
+:where([class^='ds-'], [class*=' ds-'])::before,
+:where([class^='ds-'], [class*=' ds-'])::after {
   box-sizing: border-box;
 }
 
-:where([class^='tg-'], [class*=' tg-']):focus-visible {
-  outline: var(--tg-line-width-focus) solid var(--tg-border-focus);
-  outline-offset: var(--tg-offset-focus);
+:where([class^='ds-'], [class*=' ds-']):focus-visible {
+  outline: var(--ds-line-width-focus) solid var(--ds-border-focus);
+  outline-offset: var(--ds-offset-focus);
 }
 
 /* Kapsam: en yakın mod kazansın diye yazı rengi her sınırda yeniden verilir. Satıra sığmayan uzun kelime taşmaz, bölünür. */
-:where(.tg-scope) {
+:where(.ds-scope) {
   overflow-wrap: break-word;
-  color: var(--tg-text-default);
-  font: var(--tg-type-body);
+  color: var(--ds-text-default);
+  font: var(--ds-type-body);
+}
+
+/* Renk modu değişirken renk solmaz, hepsi aynı karede değişir (`internal/steady-colors.ts`). Süren yer, boy ve saydamlık geçişi kesilmez. */
+:root[data-recolor] :where(.ds-scope, .ds-scope *),
+:root[data-recolor] :where(.ds-scope, .ds-scope *)::before,
+:root[data-recolor] :where(.ds-scope, .ds-scope *)::after {
+  /* stylelint-disable-next-line declaration-no-important -- Bileşenin kendi geçişini ezer; iki kare sürer. */
+  transition-property: transform, translate, scale, rotate, opacity !important;
 }
 
 /*
  * Uygulamanın dış kabı. Başlık boyu ve düzen kırılımları en yakın kaba bakar.
  * `contain-intrinsic-inline-size`: kap içeriğinden genişlik almaz; ortalanmış bir düzende sıfıra inmesin.
  */
-:where(.tg-root) {
-  container: tg / inline-size;
-  contain-intrinsic-inline-size: var(--tg-size-content-default);
+:where(.ds-root) {
+  container: ds / inline-size;
+  contain-intrinsic-inline-size: var(--ds-size-content-default);
   min-block-size: 100%;
-  background-color: var(--tg-surface-canvas);
+  background-color: var(--ds-surface-canvas);
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
@@ -42,7 +50,7 @@
 }
 
 /* Yalnızca ekran okuyucunun okuduğu yazı. `clip-path` yer kaplamaz ve taşma yaratmaz. */
-:where(.tg-hidden) {
+:where(.ds-hidden) {
   position: absolute;
   inline-size: 1px;
   block-size: 1px;
@@ -54,49 +62,55 @@
   border: 0;
 }
 
+/* Öğenin geldiği yer. Miras kalmaz: içindekiler kendi yollarından gelir. */
+@property --_from {
+  syntax: '*';
+  inherits: false;
+}
+
 /*
  * Ortak gelişler. Bileşen ikisini birlikte yazar:
- *   animation: tg-rise var(--tg-motion-open) backwards, tg-fade var(--tg-motion-fade) backwards;
+ *   animation: ds-rise var(--ds-motion-open) backwards, ds-fade var(--ds-motion-fade) backwards;
  * Azaltılmış harekette ilki token'dan 0 ms olur, geriye 150 ms'lik belirme kalır.
  */
-@keyframes tg-fade {
+@keyframes ds-fade {
   from {
     opacity: 0;
   }
 }
 
-@keyframes tg-fade-out {
+@keyframes ds-fade-out {
   to {
     opacity: 0;
   }
 }
 
-@keyframes tg-rise {
+@keyframes ds-rise {
   from {
-    transform: translateY(var(--tg-offset-enter));
+    transform: var(--_from, translateY(var(--ds-offset-enter)));
   }
 }
 
-/* Küçükten büyüğe gelip yerine oturur: yazılan karakter, harf, damga. `--tg-motion-check` ile yazılır. */
-@keyframes tg-settle {
+/* Küçükten büyüğe gelip yerine oturur: yazılan karakter, harf, damga. `--ds-motion-check` ile yazılır. */
+@keyframes ds-settle {
   from {
-    transform: scale(var(--tg-scale-mark));
+    transform: scale(var(--ds-scale-mark));
   }
 }
 
-@keyframes tg-slide-up {
+@keyframes ds-slide-up {
   from {
     transform: translateY(100%);
   }
 }
 
-@keyframes tg-slide-down {
+@keyframes ds-slide-down {
   to {
     transform: translateY(100%);
   }
 }
 
-@keyframes tg-turn {
+@keyframes ds-turn {
   to {
     transform: rotate(360deg);
   }

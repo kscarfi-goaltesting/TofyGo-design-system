@@ -1,8 +1,8 @@
 {
-  "name": "@tofygo/react",
+  "name": "@ds/react",
   "version": "1.0.0",
   "private": true,
-  "description": "TofyGo web bileşenleri (React).",
+  "description": "Bileşenler, web için (React). React Native paketiyle aynı adlar ve prop'lar.",
   "license": "UNLICENSED",
   "type": "module",
   "sideEffects": [
@@ -37,11 +37,12 @@
     "react-dom": "^19.0.0"
   },
   "dependencies": {
-    "@tofygo/art": "workspace:*",
-    "@tofygo/core": "workspace:*",
-    "@tofygo/icons": "workspace:*",
-    "@tofygo/motion": "workspace:*",
-    "@tofygo/tokens": "workspace:*"
+    "@ds/art": "workspace:*",
+    "@ds/brand": "workspace:*",
+    "@ds/core": "workspace:*",
+    "@ds/icons": "workspace:*",
+    "@ds/motion": "workspace:*",
+    "@ds/tokens": "workspace:*"
   },
   "devDependencies": {
     "@internationalized/date": "catalog:",
@@ -53,6 +54,7 @@
     "@vitest/browser-playwright": "catalog:",
     "axe-core": "catalog:",
     "esbuild": "catalog:",
+    "jsqr": "catalog:",
     "lightningcss": "catalog:",
     "lottie-web": "catalog:",
     "playwright": "catalog:",

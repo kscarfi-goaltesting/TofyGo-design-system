@@ -11,11 +11,11 @@ export default {
   anatomy: {
     story: 'Overview',
     parts: [
-      { name: 'Tutamak', selector: '.tg-overlay__handle', text: 'Panelin çekilebildiğini gösterir. Bütün başlık satırı tutulabilir.' },
-      { name: 'Başlık', selector: '.tg-overlay__title', text: 'Panelin adı.' },
-      { name: 'Kapatma', selector: '.tg-overlay__close', text: 'Çekemeyen ya da çekmeyi bilmeyen için her zaman vardır.' },
-      { name: 'İçerik', selector: '.tg-overlay__body', text: 'Uzarsa panelin içinde kayar.' },
-      { name: 'Butonlar', selector: '.tg-overlay__actions', text: 'İsteğe bağlıdır. İçerik kayarken altta kalır.' },
+      { name: 'Tutamak', selector: '.ds-overlay__handle', text: 'Panelin çekilebildiğini gösterir. Bütün başlık satırı tutulabilir.' },
+      { name: 'Başlık', selector: '.ds-overlay__title', text: 'Panelin adı.' },
+      { name: 'Kapatma', selector: '.ds-overlay__close', text: 'Çekemeyen ya da çekmeyi bilmeyen için her zaman vardır.' },
+      { name: 'İçerik', selector: '.ds-overlay__body', text: 'Uzarsa panelin içinde kayar.' },
+      { name: 'Butonlar', selector: '.ds-overlay__actions', text: 'İsteğe bağlıdır. İçerik kayarken altta kalır.' },
     ],
   },
   rules: [
@@ -38,7 +38,7 @@ export default {
     moments: [
       { when: 'Açılınca', what: 'Alttan kayarak gelir, perde koyulaşır.', tokens: ['motion.sheet', 'motion.fade'] },
       { when: 'Çekilirken', what: 'Parmağı izler. Bırakılınca kapanır ya da yerine döner.', tokens: ['motion.open'] },
-      { when: 'Kapanınca', what: 'Aşağı iner ve silinir.', tokens: ['motion.close', 'motion.fade'] },
+      { when: 'Kapanınca', what: 'Aşağı iner ve silinir. Açılırken kapatılırsa bulunduğu yerden döner.', tokens: ['motion.close', 'motion.fade'] },
     ],
   },
   writing: {

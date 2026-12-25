@@ -1,5 +1,5 @@
-import { numberPadSizes } from '@tofygo/core';
-import { Card, Grid, Heading, NumberPad, Stack } from '@tofygo/ui';
+import { numberPadSizes } from '@ds/core';
+import { Card, Grid, Heading, NumberPad, Stack } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const meta = {

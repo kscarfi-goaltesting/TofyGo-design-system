@@ -12,9 +12,9 @@ export default {
   anatomy: {
     story: 'Overview',
     parts: [
-      { name: 'Başlık', selector: '.tg-overlay__title', text: 'Panelin adı. Ekran okuyucu paneli bununla duyurur.' },
-      { name: 'Kapatma butonu', selector: '.tg-overlay__close', text: 'Her zaman vardır. Dışarı dokunmak ve Escape de kapatır.' },
-      { name: 'İçerik', selector: '.tg-overlay__body', text: 'Bir iki cümle, bir görsel ya da kısa bir form.' },
+      { name: 'Başlık', selector: '.ds-overlay__title', text: 'Panelin adı. Ekran okuyucu paneli bununla duyurur.' },
+      { name: 'Kapatma butonu', selector: '.ds-overlay__close', text: 'Her zaman vardır. Dışarı dokunmak ve Escape de kapatır.' },
+      { name: 'İçerik', selector: '.ds-overlay__body', text: 'Bir iki cümle, bir görsel ya da kısa bir form.' },
     ],
   },
   rules: [
@@ -33,8 +33,8 @@ export default {
   motion: {
     story: 'Default',
     moments: [
-      { when: 'Açılınca', what: 'Butonun tarafından 16 px yol alarak gelir ve belirir.', tokens: ['motion.open', 'motion.fade'] },
-      { when: 'Kapanınca', what: 'Geldiği yere daha hızlı döner.', tokens: ['motion.close', 'motion.fade'] },
+      { when: 'Açılınca', what: 'Bağlı olduğu butondan büyür ve belirir.', tokens: ['motion.open', 'motion.fade'] },
+      { when: 'Kapanınca', what: 'Butona doğru daha hızlı küçülür. Açılırken kapatılırsa bulunduğu yerden döner.', tokens: ['motion.close', 'motion.fade'] },
       { when: 'Dar pencerede', what: 'Alttan yükselir, başlığından tutulup aşağı çekilince kapanır.', tokens: ['motion.sheet'] },
     ],
   },

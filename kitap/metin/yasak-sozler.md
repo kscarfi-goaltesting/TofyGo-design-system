@@ -1,7 +1,7 @@
 ---
 description: "Çocuğa ne demeyiz, yerine ne deriz."
 icon: ban
-tone: coral
+tone: play
 keywords:
   - "kelime"
 ---
@@ -13,7 +13,7 @@ Bir söz çocuğu suçluyor, korkutuyor ya da acele ettiriyorsa yazılmaz.
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/temel/dil/adim-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/dil/adim-yap.webp" alt="Yap: Sıradaki adımı söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/temel/dil/adim-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/dil/adim-yap.png" alt="Yap: Sıradaki adımı söylüyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Sıradaki adımı söylüyor.
@@ -23,7 +23,7 @@ Bir söz çocuğu suçluyor, korkutuyor ya da acele ettiriyorsa yazılmaz.
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/temel/dil/adim-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/dil/adim-yapma.webp" alt="Yapma: Sonucu yüzüne vuruyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/temel/dil/adim-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/dil/adim-yapma.png" alt="Yapma: Sonucu yüzüne vuruyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Sonucu yüzüne vuruyor.

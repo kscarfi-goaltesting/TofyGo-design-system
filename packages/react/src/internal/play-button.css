@@ -1,4 +1,4 @@
-.tg-play-button {
+.ds-play-button {
   display: grid;
   flex: none;
   place-items: center;
@@ -10,66 +10,66 @@
   border-radius: var(--_radius);
   background-color: var(--_fill);
   color: var(--_ink);
-  --_size: var(--tg-player-play-size-md);
-  --_radius: var(--tg-radius-full);
-  --_fill: var(--tg-player-play-fill);
-  --_pressed: var(--tg-player-play-pressed);
-  --_ink: var(--tg-player-play-icon);
+  --_size: var(--ds-player-play-size-md);
+  --_radius: var(--ds-radius-full);
+  --_fill: var(--ds-player-play-fill);
+  --_pressed: var(--ds-player-play-pressed);
+  --_ink: var(--ds-player-play-icon);
 }
 
-.tg-play-button:where([data-size='lg']) {
-  --_size: var(--tg-player-play-size-lg);
+.ds-play-button:where([data-size='lg']) {
+  --_size: var(--ds-player-play-size-lg);
 }
 
-.tg-play-button:where([data-accent]) {
-  --_fill: var(--tg-player-play-accent-fill);
-  --_pressed: var(--tg-player-play-accent-pressed);
-  --_ink: var(--tg-player-play-accent-icon);
+.ds-play-button:where([data-accent]) {
+  --_fill: var(--ds-player-play-accent-fill);
+  --_pressed: var(--ds-player-play-accent-pressed);
+  --_ink: var(--ds-player-play-accent-icon);
 }
 
-.tg-play-button__face {
+.ds-play-button__face {
   display: grid;
 }
 
-.tg-play-button__face:where([data-arrives]) {
+.ds-play-button__face:where([data-arrives]) {
   animation:
-    tg-settle var(--tg-motion-check) both,
-    tg-fade var(--tg-motion-fade) both;
+    ds-settle var(--ds-motion-check) both,
+    ds-fade var(--ds-motion-fade) both;
 }
 
-.tg-jump-button {
+.ds-jump-button {
   display: grid;
   flex: none;
   place-content: center;
   justify-items: center;
-  inline-size: var(--tg-player-jump-size);
-  block-size: var(--tg-player-jump-size);
+  inline-size: var(--ds-player-jump-size);
+  block-size: var(--ds-player-jump-size);
   margin: 0;
   padding: 0;
   border: 0 solid transparent;
   border-radius: var(--_radius);
   background-color: var(--_fill);
   color: var(--_ink);
-  font: var(--tg-player-jump-number);
+  font: var(--ds-player-jump-number);
   font-variant-numeric: tabular-nums;
-  --_radius: var(--tg-player-jump-radius);
-  --_fill: var(--tg-player-jump-fill);
-  --_pressed: var(--tg-player-jump-pressed);
-  --_ink: var(--tg-player-jump-icon);
+  --_radius: var(--ds-player-jump-radius);
+  --_fill: var(--ds-player-jump-fill);
+  --_pressed: var(--ds-player-jump-pressed);
+  --_ink: var(--ds-player-jump-icon);
 }
 
-.tg-jump-button:where([data-disabled]) {
-  --_fill: var(--tg-player-jump-disabled-fill);
-  --_ink: var(--tg-player-jump-disabled-icon);
+.ds-jump-button:where([data-disabled]) {
+  --_fill: var(--ds-player-jump-disabled-fill);
+  --_ink: var(--ds-player-jump-disabled-icon);
 }
 
 @media (forced-colors: active) {
-  .tg-play-button,
-  .tg-jump-button {
-    border: var(--tg-line-width-control) solid ButtonText;
+  .ds-play-button,
+  .ds-jump-button {
+    border: var(--ds-line-width-control) solid ButtonText;
   }
 
-  .tg-jump-button:where([data-disabled]) {
+  .ds-jump-button:where([data-disabled]) {
     border-color: GrayText;
     color: GrayText;
   }

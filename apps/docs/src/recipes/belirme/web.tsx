@@ -1,4 +1,4 @@
-import { Text } from '@tofygo/react';
+import { Text } from '@ds/react';
 import './web.css';
 
 export default function Arrive() {

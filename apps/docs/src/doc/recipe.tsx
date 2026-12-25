@@ -1,7 +1,8 @@
 import { Suspense, use, useRef, useState, type ComponentType } from 'react';
-import { RetryIcon } from '@tofygo/icons';
-import { Button, SegmentedControl } from '@tofygo/react';
+import { RetryIcon } from '@ds/icons';
+import { Button, SegmentedControl } from '@ds/react';
 import { CodeBlock } from './code.tsx';
+import { More } from './more.tsx';
 import { recipeNames } from './motion-code.ts';
 import { speeds, useSlowMotion } from './slow.ts';
 import { Live } from './story.tsx';
@@ -24,13 +25,21 @@ const load = (id: string) => {
 };
 
 /** Tarifin yalnızca kodu, kapalı gelir: bileşen sayfasında birkaç satıra sığmayan hareketin altında durur. */
-export function RecipeCode({ id, platform }: { id: string; platform: 'web' | 'native' }) {
-  const { css, web, native } = use(load(id));
+export function RecipeCode({ id, web, native }: { id: string; web: boolean; native: boolean }) {
+  const code = use(load(id));
   return (
-    <details className="doc-more">
-      <summary>Kodu: {recipeNames[id]}</summary>
-      <CodeBlock {...(platform === 'native' ? native : (css ?? web))} />
-    </details>
+    <>
+      {web && (
+        <More title={`${recipeNames[id]}, web kodu`}>
+          <CodeBlock {...(code.css ?? code.web)} />
+        </More>
+      )}
+      {native && (
+        <More title={`${recipeNames[id]}, native kodu`}>
+          <CodeBlock {...code.native} />
+        </More>
+      )}
+    </>
   );
 }
 

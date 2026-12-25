@@ -1,7 +1,7 @@
 ---
 description: "Süren bir işin ne kadarının bittiğini çubuk ve sayıyla gösterir."
 icon: table
-tone: sun
+tone: notice
 keywords:
   - "ProgressBar"
   - "ilerleme çubuğu yüzde"
@@ -35,7 +35,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 4 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/progress-bar--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+[Storybook'ta 5 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/progress-bar--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
 ## Ne zaman kullanılır
 
@@ -54,7 +54,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 ### Başkasını seçin
 
 - Görevin içindeki soru sayısı gösterilecekse: [LessonProgress](lesson-progress.md)
-- Okuma, dinleme, konuşma ve yazma gösterilecekse: [PawProgress](paw-progress.md)
+- Okuma, dinleme, konuşma ve yazma gösterilecekse: [SkillProgress](skill-progress.md)
 - Bekleme kısaysa: [Spinner](spinner.md)
 - Kurulumun adımları gösterilecekse: [Stepper](stepper.md)
 
@@ -66,7 +66,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/progress-bar/count-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/progress-bar/count-yap.webp" alt="Yap: Çocuk sayabildiği bir şey görüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/progress-bar/count-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/progress-bar/count-yap.png" alt="Yap: Çocuk sayabildiği bir şey görüyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Çocuk sayabildiği bir şey görüyor.
@@ -76,7 +76,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/progress-bar/count-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/progress-bar/count-yapma.webp" alt="Yapma: Çocuğa yüzde yazılmış."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/progress-bar/count-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/progress-bar/count-yapma.png" alt="Yapma: Çocuğa yüzde yazılmış."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Çocuğa yüzde yazılmış.
@@ -90,7 +90,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/progress-bar/one-thing-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/progress-bar/one-thing-yap.webp" alt="Yap: Çubuk tek bir işi gösteriyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/progress-bar/one-thing-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/progress-bar/one-thing-yap.png" alt="Yap: Çubuk tek bir işi gösteriyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Çubuk tek bir işi gösteriyor.
@@ -100,7 +100,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/progress-bar/one-thing-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/progress-bar/one-thing-yapma.webp" alt="Yapma: Bir çubukta üç ayrı iş var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/progress-bar/one-thing-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/progress-bar/one-thing-yapma.png" alt="Yapma: Bir çubukta üç ayrı iş var."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Bir çubukta üç ayrı iş var.
@@ -114,7 +114,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/progress-bar/no-debt-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/progress-bar/no-debt-yap.webp" alt="Yap: Biten sayı yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/progress-bar/no-debt-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/progress-bar/no-debt-yap.png" alt="Yap: Biten sayı yazıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Biten sayı yazıyor.
@@ -124,7 +124,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/progress-bar/no-debt-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/progress-bar/no-debt-yapma.webp" alt="Yapma: Eksik kalan yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/progress-bar/no-debt-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/progress-bar/no-debt-yapma.png" alt="Yapma: Eksik kalan yazıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Eksik kalan yazıyor.
@@ -140,7 +140,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/progress-bar/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/progress-bar/parcalar.webp" alt="ProgressBar bileşeninin numaralı parçaları: 1 Ad, 2 Sayı, 3 Çubuk"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/progress-bar/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/progress-bar/parcalar.png" alt="ProgressBar bileşeninin numaralı parçaları: 1 Ad, 2 Sayı, 3 Çubuk"></picture></figure>
 
 {% endcolumn %}
 
@@ -171,7 +171,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Gizli ad** | `hideLabel` ile sayı çubuğun yanına geçer. Ekran okuyucu adı yine söyler. |
 | **Dar kap** | Çubuk kapla kısalır, sayı bölünmez. Adın ya da çubuğun yanında yer yoksa sayı alta iner. |
 | **Boş hâl** | Sıfırda çubuk boş görünür ve sayı yazar. Süresi bilinmeyen işte `value={null}` verilir. `max` henüz gelmediyse çubuk boş durur. |
-| **Hata hâli** | Çubuk hatayı göstermez, geldiği yerde durur. Nedenini yanındaki `Alert` söyler. |
+| **Hata hâli** | `status="danger"` ile çubuk geldiği yerde durur ve kırmızıya döner, `message` ne yapılacağını söyler. Yalnızca yetişkin ekranında. Çocuk ekranında çubuk yerinde kalır, nedenini `Alert` söyler. |
 
 ## Hareket
 
@@ -179,6 +179,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | --- | --- | --- |
 | **Değer artınca** | Çubuk sağa kayar. Kabı kıpırdamaz. | `motion.progress` |
 | **Dolunca** | Sayının yanında yeşil işaret oturur. | `motion.check` |
+| **İş durunca** | Çubuk yerinden oynamaz. Rengi değişir, altına cümlesi gelir. | `motion.state` |
 | **Süre bilinmiyorsa** | Parça gidip gelir. Azaltılmış harekette başta durur. | `motion.loading` |
 
 {% tabs %}
@@ -190,6 +191,16 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 /* Dolunca */
 .progress-bar__mark {
   animation: tg-settle var(--tg-motion-check) backwards;
+}
+
+/* İş durunca */
+.progress-bar__fill {
+  opacity: 0;
+  transition: opacity var(--tg-motion-state);
+}
+
+.progress-bar[data-selected] .progress-bar__fill {
+  opacity: 1;
 }
 ```
 {% endcode %}
@@ -229,12 +240,20 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% code title="Reanimated" %}
 ```tsx
 import Animated from 'react-native-reanimated';
-import { ProgressBar, animate, settleFrom, useTokens } from '@tofygo/react-native';
+import { ProgressBar, animate, settleFrom, transition, useTokens } from '@tofygo/react-native';
 
 const t = useTokens(); // bileşenin içinde
 
 // Dolunca
 <Animated.View style={animate([settleFrom(t.scale.mark), t.motion.check])} />
+
+// İş durunca
+<Animated.View
+  style={[
+    { opacity: selected ? 1 : 0 },
+    transition(t.motion.state, 'opacity'),
+  ]}
+/>
 
 // Süre bilinmiyorsa
 <ProgressBar label="Loading" value={null} />
@@ -370,6 +389,8 @@ export default function Example() {
 | `hideLabel` | `boolean` |  | Ad görünmez, ekran okuyucu yine söyler. Sayı çubuğun yanına geçer. |
 | `max` | `number` | `100` | Hepsi kaç? Verilmezse 100. |
 | `valueLabel` | `string` |  | Yanındaki yazı. Verilmezse "6 / 10". Yüzde yalnızca `adult` ekranında yazılır. |
+| `status` | `'default' \| 'danger'` | `'default'` | `danger`: iş durdu. Çubuk kaldığı yerde kırmızıya döner. Yalnızca yetişkin ekranında. |
+| `message` | `string` |  | Çubuğun altındaki cümle: ne olduğu ve ne yapılacağı. |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Çubuğun kalınlığı: 8, 12 ya da 20 px. |
 
 <details>
@@ -393,7 +414,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>ProgressBar okur: 12 bileşen token'ı</summary>
+<summary>ProgressBar okur: 13 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
@@ -403,6 +424,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `progress.height.md` | 12 px |  |
 | `progress.height.lg` | 20 px |  |
 | `progress.radius` | 9999 px | `radius.full` |
+| `progress-bar.danger-fill` | açık `#c62838`, koyu `#ff8e93` | `fill.danger.default` |
 | `progress-bar.gap` | 8 px | `space.xs` |
 | `progress-bar.label` | Atkinson Hyperlegible Next 700, 18/1.3 | `type.label` |
 | `progress-bar.least` | 64 px |  |
@@ -412,8 +434,8 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `line-width.control` `motion.loading` `motion.progress` `space.xs` `text.default` `text.soft`
+Doğrudan okuduğu anlamsal değerler: `line-width.control` `motion.loading` `motion.progress` `space.xs` `text.danger` `text.default` `text.soft` `type.helper`
 
 ## Yakın bileşenler
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>LessonProgress</strong></td><td>Dersin kaçıncı sorusunda olunduğunu çubuk ve sayıyla gösterir.</td><td><a href="lesson-progress.md">lesson-progress.md</a></td><td></td></tr><tr><td><strong>PawProgress</strong></td><td>Bir şehrin dört becerisini patinin dört parmağıyla gösterir.</td><td><a href="paw-progress.md">paw-progress.md</a></td><td></td></tr><tr><td><strong>Spinner</strong></td><td>Bir şey beklenirken pati izinin dört parmağını sırayla doldurur.</td><td><a href="spinner.md">spinner.md</a></td><td></td></tr><tr><td><strong>Stepper</strong></td><td>Kısa bir kurulumun adımlarını, bulunulan yeri ve kalanını gösteren sıra.</td><td><a href="stepper.md">stepper.md</a></td><td></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>LessonProgress</strong></td><td>Dersin kaçıncı sorusunda olunduğunu çubuk ve sayıyla gösterir.</td><td><a href="lesson-progress.md">lesson-progress.md</a></td><td></td></tr><tr><td><strong>SkillProgress</strong></td><td>Bir şehrin dört becerisini patinin dört parmağıyla gösterir.</td><td><a href="skill-progress.md">skill-progress.md</a></td><td></td></tr><tr><td><strong>Spinner</strong></td><td>Bir şey beklenirken pati izinin dört parmağını sırayla doldurur.</td><td><a href="spinner.md">spinner.md</a></td><td></td></tr><tr><td><strong>Stepper</strong></td><td>Kısa bir kurulumun adımlarını, bulunulan yeri ve kalanını gösteren sıra.</td><td><a href="stepper.md">stepper.md</a></td><td></td></tr></tbody></table>

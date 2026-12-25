@@ -1,39 +1,37 @@
 import type { ReactNode } from 'react';
-import { CloseIcon, TrashIcon } from '@tofygo/icons';
-import { Button, Dialog, Heading, IconButton, OverlayPreview, Stack, Surface, Text } from '@tofygo/ui';
+import { CloseIcon } from '@ds/icons';
+import { Button, Dialog, Heading, IconButton, OverlayPreview, Stack, Surface, Text, TextField } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
-const draw = (title: string, description: string, actions: ReactNode) => (
+const draw = (title: string, actions: ReactNode, description?: string) => (
   <OverlayPreview>
-    <Dialog open size="sm" onOpenChange={() => {}} title={title} description={description} actions={actions} />
+    <Dialog open size="sm" onOpenChange={() => {}} title={title} description={description} actions={actions}>
+      {!description && <TextField label="Class name" defaultValue="Class 4B" />}
+    </Dialog>
   </OverlayPreview>
 );
-const keep = (
-  <Button key="keep" variant="secondary" size="md">
-    Keep class
+const cancel = (
+  <Button key="cancel" variant="secondary" size="md">
+    Cancel
   </Button>
 );
-const remove = (
-  <Button key="remove" variant="critical" size="md" icon={TrashIcon}>
-    Delete class
+const save = (
+  <Button key="save" size="md">
+    Save name
   </Button>
 );
 
 export default {
   'say-what': {
-    do: draw('Delete Class 4B?', 'Its reports are deleted too.', [keep, remove]),
-    dont: draw('Are you sure?', 'This action cannot be undone.', [
-      <Button key="no" variant="secondary" size="md">
-        No
-      </Button>,
-      <Button key="yes" size="md">
-        Yes
-      </Button>,
-    ]),
+    do: draw('New name for Class 4B', [cancel, save]),
+    dont: draw(
+      'Edit',
+      <Button size="md">OK</Button>,
+    ),
   },
   'two-actions': {
-    do: draw('Delete Class 4B?', 'Its reports are deleted too.', [keep, remove]),
-    dont: draw('What to do with Class 4B?', 'Choose one.', [
+    do: draw('New name for Class 4B', [cancel, save]),
+    dont: draw('What to do with Class 4B?', [
       <Button key="hide" variant="secondary" size="md">
         Hide
       </Button>,
@@ -43,14 +41,14 @@ export default {
       <Button key="copy" variant="secondary" size="md">
         Copy
       </Button>,
-      <Button key="delete" variant="critical" size="md">
-        Delete
+      <Button key="print" variant="secondary" size="md">
+        Print
       </Button>,
-    ]),
+    ], 'Choose one.'),
   },
   'child-leaves': {
     do: (
-      <Surface tone="paper" padding="md" rounded>
+      <Surface tone="record" padding="md" rounded>
         <Stack gap="md">
           <IconButton icon={CloseIcon} label="Back to the map" />
           <Heading level={3} size="card">
@@ -60,13 +58,13 @@ export default {
         </Stack>
       </Surface>
     ),
-    dont: draw('Are you sure you want to leave?', 'You did not finish.', [
+    dont: draw('Are you sure you want to leave?', [
       <Button key="leave" variant="secondary" size="md">
         Leave
       </Button>,
       <Button key="stay" size="md">
         Stay
       </Button>,
-    ]),
+    ], 'You did not finish.'),
   },
 } satisfies RuleExamples;

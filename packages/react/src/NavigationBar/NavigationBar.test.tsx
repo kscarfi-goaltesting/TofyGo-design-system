@@ -1,7 +1,7 @@
 import { userEvent } from 'vitest/browser';
 import { describe, expect, it, vi } from 'vitest';
-import { navigationBarSizes } from '@tofygo/core';
-import { GamepadIcon, HomeIcon, PassportIcon, PassportStampIcon } from '@tofygo/icons';
+import { navigationBarSizes } from '@ds/core';
+import { GamepadIcon, HomeIcon, PassportIcon, PassportStampIcon } from '@ds/icons';
 import { expectNoAxeProblems, render, touchGap, touchSize } from '../../test/render.tsx';
 import { NavigationBar } from './NavigationBar.tsx';
 
@@ -25,12 +25,11 @@ describe('NavigationBar', () => {
 
   it('dokununca haber verir ve ses ister; bulunulan sayfaya basınca da haber verir', async () => {
     const onChange = vi.fn();
-    const { getByRole, onSound, onHaptic } = await render(<NavigationBar items={items} value="home" onChange={onChange} />);
+    const { getByRole, play } = await render(<NavigationBar items={items} value="home" onChange={onChange} />);
     await userEvent.click(getByRole('button', { name: 'Games' }));
     await userEvent.click(getByRole('button', { name: 'Home' }));
     expect(onChange.mock.calls).toEqual([['games'], ['home']]);
-    expect(onSound.mock.calls).toEqual([['tap'], ['tap']]);
-    expect(onHaptic).toHaveBeenCalledWith('tap');
+    expect(play.mock.calls).toEqual([['tap'], ['tap']]);
   });
 
   it('klavyeyle gezilir: Tab her öğede durur, Enter ve Boşluk açar', async () => {
@@ -42,7 +41,7 @@ describe('NavigationBar', () => {
 
   it('seçilince hiçbir öğe yerinden oynamaz ve genişlemez', async () => {
     const { container, update } = await render(<NavigationBar items={items} value="home" />);
-    const boxes = () => [...container.querySelectorAll('.tg-navigation__label')].map((label) => JSON.stringify(label.getBoundingClientRect()));
+    const boxes = () => [...container.querySelectorAll('.ds-navigation__label')].map((label) => JSON.stringify(label.getBoundingClientRect()));
     const before = boxes();
     await update(<NavigationBar items={items} value="passport" />);
     await settled(container);
@@ -74,7 +73,7 @@ describe('NavigationBar', () => {
     const long = ['Ana sayfa', 'Yolculuk', 'Oyunlar', 'Pasaport', 'Kelimeler'].map((label) => ({ id: label, label, icon: HomeIcon }));
     for (const size of navigationBarSizes) {
       const { container, unmount } = await render(<NavigationBar items={long} value="Oyunlar" size={size} />);
-      for (const item of container.querySelectorAll<HTMLElement>('.tg-navigation__item')) {
+      for (const item of container.querySelectorAll<HTMLElement>('.ds-navigation__item')) {
         expect(touchSize(item).height).toBeGreaterThanOrEqual(size === 'lg' ? 80 : 64);
         // WebKit kesirli genişliğin birini yukarı, öbürünü aşağı yuvarlar.
         expect(item.scrollWidth).toBeLessThanOrEqual(item.clientWidth + 1);
@@ -92,12 +91,21 @@ describe('NavigationBar', () => {
       </div>
     );
     await document.fonts.ready;
+    /** Beş öğenin yan yana isteği: en uzun kelimeleri ya da 48 px, aralarda 8 px. Geniş harfli font daha çok yer ister. Sayılar token'dan okunmaz: çubuğun payı büyürse sınav düşer. */
+    const needed = (font: string) => {
+      const measure = document.createElement('canvas').getContext('2d')!;
+      measure.font = font;
+      const widths = labels.map((label) => Math.max(48, ...label.split(' ').map((word) => measure.measureText(word).width)));
+      return widths.reduce((sum, width) => sum + width, 8 * (labels.length - 1));
+    };
+    let font = '';
     const rows = async (width: number, text: string) => {
       document.documentElement.style.fontSize = text;
       const { container, unmount } = await render(bar(width));
-      const list = container.querySelector('.tg-navigation-bar__list')!;
+      const list = container.querySelector('.ds-navigation-bar__list')!;
+      font = getComputedStyle(container.querySelector('.ds-navigation__label')!).font;
       expect(list.scrollWidth, `${width} px, ${text}`).toBeLessThanOrEqual(list.clientWidth);
-      for (const label of container.querySelectorAll('.tg-navigation__label')) {
+      for (const label of container.querySelectorAll('.ds-navigation__label')) {
         const words = document.createRange();
         words.selectNodeContents(label);
         // En çok kelime sayısı kadar satır: fazlası bölünmüş kelimedir.
@@ -109,7 +117,7 @@ describe('NavigationBar', () => {
     };
     try {
       expect(await rows(360, '')).toBe(1);
-      expect(await rows(320, '')).toBe(1);
+      expect(await rows(320, '')).toBe(needed(font) <= 320 ? 1 : 2);
       expect(await rows(360, '200%')).toBeGreaterThan(1);
       expect(await rows(320, '200%')).toBeGreaterThan(1);
     } finally {

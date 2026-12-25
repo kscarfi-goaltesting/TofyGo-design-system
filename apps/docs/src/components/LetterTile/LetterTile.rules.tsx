@@ -1,4 +1,4 @@
-import { LetterTile, Stack } from '@tofygo/ui';
+import { LetterTile, Stack } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 const row = (letters: readonly string[], placed = -1) => (

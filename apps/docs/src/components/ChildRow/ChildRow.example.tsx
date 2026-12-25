@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Card, ChildRow, List, Stack, Text } from '@tofygo/ui';
+import { Card, ChildRow, List, Stack, Text } from '@ds/ui';
 
 const children = [
   { name: 'Ada', activity: 'Listening in Tokyo, today', city: 'tokyo' },

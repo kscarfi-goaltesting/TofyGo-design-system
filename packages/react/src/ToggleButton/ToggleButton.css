@@ -1,0 +1,22 @@
+/* Ölçüler, kapalı görünüş ve basış `Button.css` içindedir. Açılınca kenarın yerini dolu zemin alır. */
+.ds-toggle-button {
+  --_state-fill: var(--ds-toggle-button-fill);
+}
+
+.ds-toggle-button:where([data-selected]:not([data-disabled])) {
+  --_line: 0px;
+  --_pressed: var(--ds-toggle-button-pressed);
+  --_text: var(--ds-toggle-button-text);
+}
+
+/* İkon hep vardır: bölünen yazı ortaya toplanmaz, ikonun yanından başlar. */
+.ds-toggle-button .ds-button__label {
+  text-align: start;
+}
+
+/* Kenarı burada tarayıcı çizer; açılınca buton genişlemesin diye payı da kalır. */
+@media (forced-colors: active) {
+  .ds-toggle-button {
+    --_line: var(--ds-line-width-control);
+  }
+}

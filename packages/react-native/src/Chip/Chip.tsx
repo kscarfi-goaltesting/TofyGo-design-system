@@ -1,9 +1,9 @@
 import { StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { ChipTexts, useControllableState, useMessages, type ChipProps as CoreChipProps } from '@tofygo/core';
-import { CheckIcon, CloseIcon } from '@tofygo/icons';
+import { ChipTexts, useControllableState, useMessages, type ChipProps as CoreChipProps } from '@ds/core';
+import { CheckIcon, CloseIcon } from '@ds/icons';
 import { Icon } from '../Icon/Icon.tsx';
-import { useTokens } from '../TofyProvider/context.ts';
+import { useTokens } from '../AppProvider/context.ts';
 import { useFitItem } from '../internal/container.tsx';
 import { useDisabled } from '../internal/disabled.ts';
 import { InkContext } from '../internal/ink.ts';
@@ -61,7 +61,7 @@ export function Chip({ children, selected, defaultSelected = false, onChange, on
     if (selectable) setOn(!chosen);
     onPress?.();
   };
-  const state = selectable && <StateLayer visible={on && !disabled} fill={token.fill.selected} border={token.border.selected} line={line} radius={radius} boxLine={line} />;
+  const state = selectable && <StateLayer under visible={on && !disabled} fill={token.fill.selected} border={token.border.selected} line={line} radius={radius} boxLine={line} />;
   const content = (
     <>
       {(icon || selectable) && (
@@ -86,7 +86,7 @@ export function Chip({ children, selected, defaultSelected = false, onChange, on
 
   if (pressable && !split)
     return (
-      <PressBox ref={ref} testID={testID} onPress={press} inactive={disabled} sound={selectable ? 'select' : 'tap'} pressedFill={pressedFill} radius={radius} line={line} touch={{ height }} {...pressedState(selectable ? on : undefined)} style={[fitItem, styles.chip, box, room, style]}>
+      <PressBox ref={ref} testID={testID} onPress={press} inactive={disabled} moment={selectable ? 'select' : 'tap'} pressedFill={pressedFill} radius={radius} line={line} touch={{ height }} {...pressedState(selectable ? on : undefined)} style={[fitItem, styles.chip, box, room, style]}>
         <InkContext value={ink}>
           {state}
           {content}
@@ -101,7 +101,7 @@ export function Chip({ children, selected, defaultSelected = false, onChange, on
           <PressBox
             onPress={press}
             inactive={disabled}
-            sound={selectable ? 'select' : 'tap'}
+            moment={selectable ? 'select' : 'tap'}
             pressedFill={pressedFill}
             radius={radius - line}
             touch={{ height: height - 2 * line }}

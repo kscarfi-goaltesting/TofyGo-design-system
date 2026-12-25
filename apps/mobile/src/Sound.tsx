@@ -1,10 +1,37 @@
-import { useMemo, useState } from 'react';
-import { soundSources } from '@tofygo/motion/native';
-import { AudioPlayer, SafeAreaScreen, Stack, Text, TofyProvider, type CreateAudio } from '@tofygo/react-native';
+import { useEffect, useMemo, useState } from 'react';
+import { aloud } from '@ds/player/native';
+import manifest from '@ds/player/manifest.json';
+import { AppProvider, AudioPlayer, Button, Heading, SafeAreaScreen, Stack, Switch, Text, useSoundSettings, type CreateAudio, type MomentName } from '@ds/react-native';
+import testSound from '../assets/deneme-sesi.m4a';
 import { createAudio } from './adapters/audio.ts';
+import { music, player } from './player.ts';
 
-/** Telefonda `require` dosyanın numarasını verir. */
-const cityDone = soundSources['city-done'][0] as number;
+/** Kelime telefon sessizdeyken de duyulur, efekt ve müzik duyulmaz. */
+const createWord = aloud(createAudio, player);
+
+const moments = [...new Set([...Object.keys(manifest.haptics.moments), ...manifest.sounds.map(({ name }) => name)])] as MomentName[];
+const labels = { effects: 'Sounds', haptics: 'Vibration', music: 'Music' };
+
+/** Üç kanalın anahtarı ve her an için bir buton: titreşim deneme kartı buradan denenir. */
+function Moments() {
+  const { store, values } = useSoundSettings();
+  useEffect(() => {
+    music.start('calm');
+    return () => music.stop();
+  }, []);
+  return (
+    <>
+      <Heading level={2}>Moments</Heading>
+      {store?.channels.map((channel) => <Switch key={channel} label={labels[channel]} checked={values[channel]} onChange={(on) => store.set({ [channel]: on })} />)}
+      {moments.map((name) => (
+        // Telefon karakterin seslerini ve imzaları baştan yüklemez. Hazır ses yinelenmez: 60 ms içindeki aynı an tek sayılır.
+        <Button key={name} variant="secondary" size="md" moment={name} onPress={() => void player.load(name).then(() => player.play(name))}>
+          {name}
+        </Button>
+      ))}
+    </>
+  );
+}
 
 /**
  * `tofygo://sound`: gerçek ses dosyası, gerçek çalıcı. Hikâyeler sesi taklit eder, burası etmez.
@@ -14,20 +41,22 @@ export function Sound() {
   const [ends, setEnds] = useState(0);
   const counted = useMemo<CreateAudio>(
     () => (source, emit) =>
-      createAudio(source, (event) => {
+      createWord(source, (event) => {
         if (event.type === 'ended') setEnds((known) => known + 1);
         emit(event);
       }),
     [],
   );
   return (
-    <TofyProvider createAudio={counted}>
-      <SafeAreaScreen>
+    <AppProvider createAudio={counted} player={player}>
+      <SafeAreaScreen scroll>
         <Stack gap="md" padding="md">
-          <AudioPlayer title="City finished" source={cityDone} transcript="Three stamps and a drum." />
+          {/* Üç saniyelik düz bir ton: markanın sesi değildir, ses dosyası olmayan markada da durur. */}
+          <AudioPlayer title="Test sound" source={testSound} transcript="One long note." />
           <Text>{`Played ${ends}`}</Text>
+          <Moments />
         </Stack>
       </SafeAreaScreen>
-    </TofyProvider>
+    </AppProvider>
   );
 }

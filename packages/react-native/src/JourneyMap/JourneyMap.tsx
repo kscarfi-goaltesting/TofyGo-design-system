@@ -12,24 +12,25 @@ import {
   stampBox,
   stampOutline,
   stopNameRoom,
-  tofySpot,
+  characterSpot,
   useJourney,
   useMessages,
   wordScale,
   type JourneyMapProps as CoreJourneyMapProps,
   type Spot,
-} from '@tofygo/core';
-import { overrideColors, type Tokens, type TypeStyle } from '@tofygo/tokens/native';
+} from '@ds/core';
+import { hasCharacter } from '@ds/brand';
+import { overrideColors, type Tokens, type TypeStyle } from '@ds/tokens/native';
 import { Stamp } from '../Stamp/Stamp.tsx';
 import { Surface } from '../Surface/Surface.tsx';
-import { TokensContext, useReducedMotion, useTokens } from '../TofyProvider/context.ts';
-import { TofyStage } from '../TofyStage/TofyStage.tsx';
+import { TokensContext, useReducedMotion, useTokens } from '../AppProvider/context.ts';
+import { CharacterStage } from '../CharacterStage/CharacterStage.tsx';
 import { announce } from '../internal/announce.ts';
 import { useAtLeast } from '../internal/container.tsx';
 import { useInterrupt } from '../internal/interrupt.tsx';
 import { animate, fade, settleFrom, transition } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
-import { PawPrint, pawRatio } from '../internal/paw.tsx';
+import { EmblemPrint, emblemRatio } from '../internal/emblem.tsx';
 import { PressBox } from '../internal/press.tsx';
 import { fromTokens } from '../internal/styles.ts';
 import { useTextScale } from '../internal/text-scale.ts';
@@ -38,13 +39,13 @@ import { fitType } from '../internal/whole-words.ts';
 export interface JourneyMapProps extends CoreJourneyMapProps, NativeProps {}
 
 /** Damganın boş yeri mor zeminde de okunsun diye yazının rengini alır. */
-const roadTokens = fromTokens((t: Tokens) => overrideColors(t, { 'border.emptyStamp': t.text.default, 'fill.progress.empty': t.tone.passport.paw }));
+const roadTokens = fromTokens((t: Tokens) => overrideColors(t, { 'border.placeholder': t.text.default, 'fill.progress.empty': t.tone.brand.emblem }));
 const settle = fromTokens((t) => settleFrom(t.scale.mark));
 
 export function JourneyMap({ testID, style, ref, ...map }: JourneyMapProps) {
   return (
     <View ref={ref} testID={testID} style={style}>
-      <Surface tone="passport" padding="md" rounded>
+      <Surface tone="brand" padding="md" rounded>
         <RoadScope>
           <Road {...map} />
         </RoadScope>
@@ -93,18 +94,18 @@ function Road({ label, stops, current, reached, onPressStop, onArrive }: CoreJou
   // Harita kabın genişliğine uyar: yol, damgalar ve izler birlikte küçülür.
   const widest = isWide ? (road.width / roadColumn) * token.column : token.maxWidth;
   const scale = Math.min(seen || widest, widest) / road.width;
-  const [place, paw] = [road.stop * scale, road.print * scale];
-  // Ad durağından geniş olabilir; payı, yan sütuna kadar olan yerdir. Tofy onun dışında durur.
+  const [place, emblem] = [road.stop * scale, road.print * scale];
+  // Ad durağından geniş olabilir; payı, yan sütuna kadar olan yerdir. Karakter onun dışında durur.
   const nameWidth = place * stopNameRoom;
   // Kelime ortadan bölünmez. Bütün adlar aynı boydadır: en uzun kelime neye sığıyorsa öbürleri de ona iner.
   const names = stops.map(({ name }) => name).join(' ');
   const nameType = fitType(t.type.bodyStrong, fontScale, wordScale(names, nameWidth, t.type.bodyStrong.fontSize * grown));
   // En alttaki durakların adı haritanın boyunu belirler: yazı büyüyünce son ad kesilmez.
   const lowest = stops.filter((_, index) => road.stops[index]!.y + road.stop / 2 === road.height).reduce((longest, { name }) => (name.length > longest.length ? name : longest), '');
-  const walker = Math.max(t.tofyStage.size.sm, place * 0.9);
+  const walker = Math.max(t.characterStage.size.sm, place * 0.9);
 
   const at = ({ x, y }: Pick<Spot, 'x' | 'y'>, box: number, boxHeight = box) => ({ left: x * scale - box / 2, top: y * scale - boxHeight / 2 });
-  const tofy = tofySpot(road, trip, steps);
+  const character = characterSpot(road, trip, steps);
 
   const drawing = (
     <View style={[styles.road, { width: road.width * scale, paddingTop: road.height * scale + token.textGap }]}>
@@ -118,12 +119,12 @@ function Road({ label, stops, current, reached, onPressStop, onArrive }: CoreJou
             aria-hidden
             style={[
               styles.print,
-              at(print, paw, paw / pawRatio),
+              at(print, emblem, emblem / emblemRatio),
               { opacity: isWalked(trip, index, step, prints.length) ? 1 : t.opacity.rest, transform: [{ rotate: `${print.turn}deg` }] },
               transition(t.motion.fade, 'opacity'),
             ]}
           >
-            <PawPrint size={paw} color={token.walked} />
+            <EmblemPrint size={emblem} color={token.walked} />
           </Animated.View>
         )),
       )}
@@ -169,12 +170,13 @@ function Road({ label, stops, current, reached, onPressStop, onArrive }: CoreJou
         aria-hidden
         style={[
           styles.walker,
-          { width: walker, height: walker, marginLeft: -walker / 2, marginTop: -walker / 2, transform: [{ translateX: tofy.x * scale }, { translateY: tofy.y * scale }] },
+          { width: walker, height: walker, marginLeft: -walker / 2, marginTop: -walker / 2, transform: [{ translateX: character.x * scale }, { translateY: character.y * scale }] },
           transition(t.motion.trace, 'transform'),
         ]}
       >
-        <View style={{ transform: [{ scaleX: tofy.faces }] }}>
-          <TofyStage motion={trip.isWalking ? 'walk' : 'breathe'} size="sm" alt="" style={{ width: walker, height: walker }} />
+        <View style={{ transform: [{ scaleX: character.faces }] }}>
+          {/* Nerede olduğunu karakter gösterir; maskotu olmayan markada amblem. */}
+          {hasCharacter ? <CharacterStage motion={trip.isWalking ? 'walk' : 'breathe'} size="sm" alt="" style={{ width: walker, height: walker }} /> : <EmblemPrint size={walker * 0.6} color={token.here} />}
         </View>
       </Animated.View>
     </View>
@@ -202,7 +204,7 @@ function PlainPlace({ size, full }: { size: number; full: boolean }) {
           {...(full ? { fill: t.journeyMap.here } : { fill: 'none', stroke: token.border, strokeWidth: token.line.md * unit, strokeDasharray: [token.dash * unit, token.dashGap * unit] })}
         />
       </Svg>
-      <PawPrint size={size * 0.4} color={t.journeyMap.place} />
+      <EmblemPrint size={size * 0.4} color={t.journeyMap.place} />
     </View>
   );
 }
@@ -217,5 +219,5 @@ const styles = StyleSheet.create({
   name: { textAlign: 'center' },
   // Görünmez: yalnızca yer açar.
   room: { alignSelf: 'center', opacity: 0 },
-  walker: { position: 'absolute', left: 0, top: 0, pointerEvents: 'none' },
+  walker: { position: 'absolute', left: 0, top: 0, alignItems: 'center', justifyContent: 'center', pointerEvents: 'none' },
 });

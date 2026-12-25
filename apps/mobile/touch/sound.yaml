@@ -33,3 +33,10 @@ name: Gerçek ses çalar, biter, yeniden çalar
 - waitForAnimationToEnd:
     timeout: 8000
 - assertVisible: Played 2
+# Biten ses geri alınınca kendiliğinden çalmaz, çocuğun dokunmasını bekler. Çalsaydı altı saniyede biter ve üç yazardı.
+- tapOn: Back 10 seconds
+- extendedWaitUntil:
+    visible: Played 3
+    timeout: 6000
+    optional: true
+- assertVisible: Played 2

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import { useAudioPlayer, useLoadingDelay, useMediaControls, useMessages, videoJump, VideoPlayerTexts, type CreateAudio, type VideoPlayerProps as CoreVideoPlayerProps } from '@tofygo/core';
-import { ExitFullScreenIcon, FullScreenIcon, ListenIcon, SoundOffIcon, SubtitlesIcon } from '@tofygo/icons';
+import { useAudioPlayer, useLoadingDelay, useMediaControls, useMessages, videoJump, VideoPlayerTexts, type CreateAudio, type VideoPlayerProps as CoreVideoPlayerProps } from '@ds/core';
+import { ExitFullScreenIcon, FullScreenIcon, ListenIcon, SoundOffIcon, SubtitlesIcon } from '@ds/icons';
 import { Heading } from '../Heading/Heading.tsx';
 import { IconButton } from '../IconButton/IconButton.tsx';
 import { Surface } from '../Surface/Surface.tsx';
@@ -33,29 +33,29 @@ export function VideoPlayer({ title, source, captions, poster, onEnd, size = 'md
   // Satırlar arasındaki sessizlikte başlık geri gelmez, şerit boş bekler.
   const speaking = started && caption !== undefined && phase !== 'ended';
   return (
-    <div ref={useMergedRef(ref, root)} id={id} role="group" aria-label={title} className={cx('tg-video-player', className)} data-full={full || undefined} data-testid={testID} onPointerMove={wake} onPointerDown={wake}>
-      {/* Kapak görseli yoksa bütün kart tek gece yüzeyidir ve köşesinden dev pati izi taşar. */}
-      <Surface tone="night" paw={poster === undefined && !started ? 'top-right' : 'none'} rounded={!full} fill={full} padding="none">
-        <div className="tg-video-player__picture" data-started={started || undefined} data-poster={poster !== undefined || undefined}>
-          <video ref={video} className="tg-video-player__video" src={source} poster={poster === undefined ? undefined : String(poster)} preload="none" playsInline muted={muted} aria-hidden="true" tabIndex={-1}>
+    <div ref={useMergedRef(ref, root)} id={id} role="group" aria-label={title} className={cx('ds-video-player', className)} data-full={full || undefined} data-testid={testID} onPointerMove={wake} onPointerDown={wake}>
+      {/* Kapak görseli yoksa bütün kart tek gece yüzeyidir ve köşesinden dev amblem taşar. */}
+      <Surface tone="finale" emblem={poster === undefined && !started ? 'top-right' : 'none'} rounded={!full} fill={full} padding="none">
+        <div className="ds-video-player__picture" data-started={started || undefined} data-poster={poster !== undefined || undefined}>
+          <video ref={video} className="ds-video-player__video" src={source} poster={poster === undefined ? undefined : String(poster)} preload="none" playsInline muted={muted} aria-hidden="true" tabIndex={-1}>
             {captions.map(({ source: file, lang, label }) => (
               <track key={file} kind="captions" src={file} srcLang={lang} label={label} />
             ))}
           </video>
-          <div className="tg-video-player__controls" data-hidden={!shown || undefined} data-started={started || undefined}>
-            <div className="tg-video-player__middle">
+          <div className="ds-video-player__controls" data-hidden={!shown || undefined} data-started={started || undefined}>
+            <div className="ds-video-player__middle">
               {started && <JumpButton seconds={-videoJump} label={messages.backward(videoJump)} disabled={position === 0} onPress={() => player.seek(position - videoJump)} />}
-              <span key="play" className="tg-video-player__play">
+              <span key="play" className="ds-video-player__play">
                 <PlayButton phase={phase} words={messages} onPress={player.toggle} size={size === 'full' ? 'lg' : 'md'} accent />
               </span>
               {started && <JumpButton seconds={videoJump} label={messages.forward(videoJump)} disabled={position >= duration} onPress={() => player.seek(position + videoJump)} />}
             </div>
             {started && (
               <>
-                <div className="tg-video-player__bar">
+                <div className="ds-video-player__bar">
                   <Scrubber inline label={messages.position} position={position} duration={duration} describe={messages.time} onSeek={player.seek} />
                 </div>
-                <div className="tg-video-player__tools">
+                <div className="ds-video-player__tools">
                   <IconButton
                     size="md"
                     icon={SubtitlesIcon}
@@ -70,14 +70,14 @@ export function VideoPlayer({ title, source, captions, poster, onEnd, size = 'md
             )}
           </div>
         </div>
-        <div className="tg-video-player__words">
-          <Heading level={3} className={cx((speaking || phase === 'error') && 'tg-hidden')}>
+        <div className="ds-video-player__words">
+          <Heading level={3} className={cx((speaking || phase === 'error') && 'ds-hidden')}>
             {title}
           </Heading>
           {phase === 'error' ? <p>{messages.error}</p> : speaking && <p lang={caption.lang}>{words}</p>}
         </div>
       </Surface>
-      <span className="tg-hidden" role="status">
+      <span className="ds-hidden" role="status">
         {phase === 'error' ? messages.error : late ? messages.loading : ''}
       </span>
     </div>

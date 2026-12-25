@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import type { HostInstance } from 'react-native';
-import { useDisclosure, type PopoverProps as CorePopoverProps } from '@tofygo/core';
-import { useTokens } from '../TofyProvider/context.ts';
+import { useDisclosure, type PopoverProps as CorePopoverProps } from '@ds/core';
+import { useTokens } from '../AppProvider/context.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { AnchoredLayer } from '../internal/overlay.tsx';
 import { TriggerProvider } from '../internal/trigger.tsx';

@@ -6,8 +6,10 @@ const loadPlayer = () => (player ??= import('lottie-web/build/player/lottie_ligh
 
 export interface PlayOptions {
   loop: boolean;
+  /** Çizim hazır olunca sorulur: hareket kaçıncı milisaniyesinden başlasın? */
+  from?: (() => number) | undefined;
   /** İlk kare çizildi. */
-  onStart?: (() => void) | undefined;
+  onStart?: ((from: number) => void) | undefined;
   /** Döngünün her yeni turunda. */
   onLoop?: (() => void) | undefined;
   /** Döngü olmayan hareket bitti. */
@@ -28,7 +30,9 @@ export async function playLottie(box: HTMLElement, data: Promise<object>, option
     animationData: structuredClone(animationData),
     rendererSettings: { preserveAspectRatio: 'xMidYMid meet', focusable: false },
   });
-  item.addEventListener('DOMLoaded', () => options.onStart?.());
+  const from = options.from?.() ?? 0;
+  if (from > 0) item.goToAndPlay(from);
+  item.addEventListener('DOMLoaded', () => options.onStart?.(from));
   item.addEventListener('loopComplete', () => options.onLoop?.());
   item.addEventListener('complete', () => options.onEnd?.());
   signal.addEventListener(

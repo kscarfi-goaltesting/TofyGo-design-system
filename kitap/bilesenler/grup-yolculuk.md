@@ -1,7 +1,7 @@
 ---
 description: "Harita, pasaport, damga ve pati. Kazanılan hiçbir şey eksilmez."
 icon: passport
-tone: night
+tone: finale
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 ---
 
@@ -9,7 +9,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 Bu grupta 8 bileşen var. Birini seçin, örneğini ve kurallarını görün.
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>PawProgress</strong></td><td>Bir şehrin dört becerisini patinin dört parmağıyla gösterir.</td><td><a href="paw-progress.md">paw-progress.md</a></td><td><a href="../.gitbook/assets/kapak/paw-progress--default-dar.webp">kapak/paw-progress--default-dar.webp</a></td></tr><tr><td><strong>Stamp</strong></td><td>Biten bir şehrin damgası ve henüz basılmamış damganın yeri.</td><td><a href="stamp.md">stamp.md</a></td><td><a href="../.gitbook/assets/kapak/stamp--default-dar.webp">kapak/stamp--default-dar.webp</a></td></tr><tr><td><strong>PassportPage</strong></td><td>Pasaportun bir sayfası: basılan damgalar ve sıradaki şehirlerin yerleri.</td><td><a href="passport-page.md">passport-page.md</a></td><td><a href="../.gitbook/assets/kapak/passport-page--default-dar.webp">kapak/passport-page--default-dar.webp</a></td></tr><tr><td><strong>JourneyMap</strong></td><td>Şehirler arası yol: gezilen şehirler, çocuğun bulunduğu yer ve sıradaki durak.</td><td><a href="journey-map.md">journey-map.md</a></td><td><a href="../.gitbook/assets/kapak/journey-map--default-dar.webp">kapak/journey-map--default-dar.webp</a></td></tr><tr><td><strong>CityWindow</strong></td><td>Dev patinin dört parmağından dört şehrin göründüğü, dokununca içine girilen pencere.</td><td><a href="city-window.md">city-window.md</a></td><td><a href="../.gitbook/assets/kapak/city-window--default-dar.webp">kapak/city-window--default-dar.webp</a></td></tr><tr><td><strong>VisitedDays</strong></td><td>Bu haftanın yedi gününü izlerle, bugüne kadarki toplam günü yazıyla gösterir.</td><td><a href="visited-days.md">visited-days.md</a></td><td><a href="../.gitbook/assets/kapak/visited-days--default-dar.webp">kapak/visited-days--default-dar.webp</a></td></tr><tr><td><strong>InkCounter</strong></td><td>Çocuğun görevlerden topladığı mürekkep damlalarını sayar.</td><td><a href="ink-counter.md">ink-counter.md</a></td><td><a href="../.gitbook/assets/kapak/ink-counter--default-dar.webp">kapak/ink-counter--default-dar.webp</a></td></tr><tr><td><strong>TaskStars</strong></td><td>Biten bir görevin dört üzerinden kaç yıldız aldığını gösterir.</td><td><a href="task-stars.md">task-stars.md</a></td><td><a href="../.gitbook/assets/kapak/task-stars--default-dar.webp">kapak/task-stars--default-dar.webp</a></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>SkillProgress</strong></td><td>Bir şehrin dört becerisini patinin dört parmağıyla gösterir.</td><td><a href="skill-progress.md">skill-progress.md</a></td><td><a href="../.gitbook/assets/kapak/skill-progress--default-dar.png">kapak/skill-progress--default-dar.png</a></td></tr><tr><td><strong>Stamp</strong></td><td>Biten bir şehrin damgası ve henüz basılmamış damganın yeri.</td><td><a href="stamp.md">stamp.md</a></td><td><a href="../.gitbook/assets/kapak/stamp--default-dar.png">kapak/stamp--default-dar.png</a></td></tr><tr><td><strong>PassportPage</strong></td><td>Pasaportun bir sayfası: basılan damgalar ve sıradaki şehirlerin yerleri.</td><td><a href="passport-page.md">passport-page.md</a></td><td><a href="../.gitbook/assets/kapak/passport-page--default-dar.png">kapak/passport-page--default-dar.png</a></td></tr><tr><td><strong>JourneyMap</strong></td><td>Şehirler arası yol: gezilen şehirler, çocuğun bulunduğu yer ve sıradaki durak.</td><td><a href="journey-map.md">journey-map.md</a></td><td><a href="../.gitbook/assets/kapak/journey-map--default-dar.png">kapak/journey-map--default-dar.png</a></td></tr><tr><td><strong>CityWindow</strong></td><td>Dev patinin dört parmağından dört şehrin göründüğü, dokununca içine girilen pencere.</td><td><a href="city-window.md">city-window.md</a></td><td><a href="../.gitbook/assets/kapak/city-window--default-dar.png">kapak/city-window--default-dar.png</a></td></tr><tr><td><strong>VisitedDays</strong></td><td>Bu haftanın yedi gününü izlerle, bugüne kadarki toplam günü yazıyla gösterir.</td><td><a href="visited-days.md">visited-days.md</a></td><td><a href="../.gitbook/assets/kapak/visited-days--default-dar.png">kapak/visited-days--default-dar.png</a></td></tr><tr><td><strong>InkCounter</strong></td><td>Çocuğun görevlerden topladığı mürekkep damlalarını sayar.</td><td><a href="ink-counter.md">ink-counter.md</a></td><td><a href="../.gitbook/assets/kapak/ink-counter--default-dar.png">kapak/ink-counter--default-dar.png</a></td></tr><tr><td><strong>TaskStars</strong></td><td>Biten bir görevin dört üzerinden kaç yıldız aldığını gösterir.</td><td><a href="task-stars.md">task-stars.md</a></td><td><a href="../.gitbook/assets/kapak/task-stars--default-dar.png">kapak/task-stars--default-dar.png</a></td></tr></tbody></table>
 
 ## Hangisini seçmeli
 
@@ -17,28 +17,28 @@ Aklınızdaki bileşen soldaysa ve durum buna uyuyorsa sağdakini alın.
 
 | Şunun yerine | Durum buysa | Bunu alın |
 | --- | --- | --- |
-| [PawProgress](paw-progress.md) | Dersteki soru sayısı gösterilecekse | [LessonProgress](lesson-progress.md) |
-| [PawProgress](paw-progress.md) | Bekleme gösterilecekse | [LoadingPaws](loading-paws.md) |
-| [PawProgress](paw-progress.md) | Şehir bittiyse ve pasaportta duracaksa | [Stamp](stamp.md) |
+| [SkillProgress](skill-progress.md) | Dersteki soru sayısı gösterilecekse | [LessonProgress](lesson-progress.md) |
+| [SkillProgress](skill-progress.md) | Bekleme gösterilecekse | [LoadingState](loading-state.md) |
+| [SkillProgress](skill-progress.md) | Şehir bittiyse ve pasaportta duracaksa | [Stamp](stamp.md) |
 | [Stamp](stamp.md) | Damgaların tamamı gösterilecekse | [PassportPage](passport-page.md) |
-| [Stamp](stamp.md) | Şehir daha bitmediyse ve ilerleme gösterilecekse | [PawProgress](paw-progress.md) |
+| [Stamp](stamp.md) | Şehir daha bitmediyse ve ilerleme gösterilecekse | [SkillProgress](skill-progress.md) |
 | [Stamp](stamp.md) | Şehrin büyük resmi gerekiyorsa | [CityWindow](city-window.md) |
 | [PassportPage](passport-page.md) | Tek bir damga gösterilecekse | [Stamp](stamp.md) |
 | [PassportPage](passport-page.md) | Şehirler arası yol gösterilecekse | [JourneyMap](journey-map.md) |
 | [PassportPage](passport-page.md) | Gelinen günler gösterilecekse | [VisitedDays](visited-days.md) |
 | [JourneyMap](journey-map.md) | Toplanan damgalar gösterilecekse | [PassportPage](passport-page.md) |
-| [JourneyMap](journey-map.md) | Bir şehrin içindeki beceriler gösterilecekse | [PawProgress](paw-progress.md) |
+| [JourneyMap](journey-map.md) | Bir şehrin içindeki beceriler gösterilecekse | [SkillProgress](skill-progress.md) |
 | [JourneyMap](journey-map.md) | Dersin adımları gösterilecekse | [LessonProgress](lesson-progress.md) |
 | [CityWindow](city-window.md) | Şehirler arasından seçim yapılacaksa | [JourneyMap](journey-map.md) |
 | [CityWindow](city-window.md) | Biten şehir gösterilecekse | [Stamp](stamp.md) |
-| [CityWindow](city-window.md) | Becerilerin ilerlemesi gösterilecekse | [PawProgress](paw-progress.md) |
+| [CityWindow](city-window.md) | Becerilerin ilerlemesi gösterilecekse | [SkillProgress](skill-progress.md) |
 | [VisitedDays](visited-days.md) | Tarih seçtirilecekse | [Calendar](calendar.md) |
-| [VisitedDays](visited-days.md) | Şehrin ilerlemesi gösterilecekse | [PawProgress](paw-progress.md) |
+| [VisitedDays](visited-days.md) | Şehrin ilerlemesi gösterilecekse | [SkillProgress](skill-progress.md) |
 | [VisitedDays](visited-days.md) | Toplanan ödül gösterilecekse | [InkCounter](ink-counter.md) |
 | [InkCounter](ink-counter.md) | Gelinen günler sayılacaksa | [VisitedDays](visited-days.md) |
 | [InkCounter](ink-counter.md) | Bir görevin sonucu gösterilecekse | [TaskStars](task-stars.md) |
 | [InkCounter](ink-counter.md) | Bildirim sayısı gösterilecekse | [Indicator](indicator.md) |
-| [TaskStars](task-stars.md) | Şehrin becerileri gösterilecekse | [PawProgress](paw-progress.md) |
+| [TaskStars](task-stars.md) | Şehrin becerileri gösterilecekse | [SkillProgress](skill-progress.md) |
 | [TaskStars](task-stars.md) | Toplanan bir sayı gösterilecekse | [InkCounter](ink-counter.md) |
 | [TaskStars](task-stars.md) | Dersin neresinde olunduğu gösterilecekse | [LessonProgress](lesson-progress.md) |
 
@@ -46,7 +46,7 @@ Aklınızdaki bileşen soldaysa ve durum buna uyuyorsa sağdakini alın.
 
 | Bileşen | Platform | Kitle | Boylar |
 | --- | --- | --- | --- |
-| [PawProgress](paw-progress.md) | React ve React Native | Çocuk ve Yetişkin | `sm` `md` `lg` `xl` |
+| [SkillProgress](skill-progress.md) | React ve React Native | Çocuk ve Yetişkin | `sm` `md` `lg` `xl` |
 | [Stamp](stamp.md) | React ve React Native | Çocuk ve Yetişkin | `md` `lg` `xl` |
 | [PassportPage](passport-page.md) | React ve React Native | Çocuk | `md` `lg` |
 | [JourneyMap](journey-map.md) | React ve React Native | Çocuk | `full` |

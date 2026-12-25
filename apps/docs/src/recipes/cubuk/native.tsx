@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { Button, Stack, transition, useTokens } from '@tofygo/react-native';
+import { Button, Stack, transition, useTokens } from '@ds/react-native';
 
 export default function Bar() {
   const t = useTokens();

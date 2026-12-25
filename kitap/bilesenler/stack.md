@@ -1,7 +1,7 @@
 ---
 description: "Parçaları alt alta ya da yan yana, hep aynı boşluklarla dizer."
 icon: align-left
-tone: paper
+tone: record
 keywords:
   - "Stack"
   - "dizi sütun satır aralık boşluk yerleşim"
@@ -66,7 +66,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/stack/near-means-related-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stack/near-means-related-yap.webp" alt="Yap: Ad ile açıklaması yakın, iki grup uzak."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/stack/near-means-related-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stack/near-means-related-yap.png" alt="Yap: Ad ile açıklaması yakın, iki grup uzak."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Ad ile açıklaması yakın, iki grup uzak.
@@ -76,7 +76,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/stack/near-means-related-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stack/near-means-related-yapma.webp" alt="Yapma: Bütün satırların arası aynı."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/stack/near-means-related-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stack/near-means-related-yapma.png" alt="Yapma: Bütün satırların arası aynı."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Bütün satırların arası aynı.
@@ -90,7 +90,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/stack/wrap-buttons-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stack/wrap-buttons-yap.webp" alt="Yap: Sığmayan buton alt satıra iniyor: `wrap`."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/stack/wrap-buttons-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stack/wrap-buttons-yap.png" alt="Yap: Sığmayan buton alt satıra iniyor: `wrap`."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Sığmayan buton alt satıra iniyor: `wrap`.
@@ -100,7 +100,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/stack/wrap-buttons-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stack/wrap-buttons-yapma.webp" alt="Yapma: Butonlar sıkışmış, yazıları bölünmüş."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/stack/wrap-buttons-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stack/wrap-buttons-yapma.png" alt="Yapma: Butonlar sıkışmış, yazıları bölünmüş."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Butonlar sıkışmış, yazıları bölünmüş.
@@ -114,7 +114,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/stack/targets-apart-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stack/targets-apart-yap.webp" alt="Yap: Butonların arası 16 px."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/stack/targets-apart-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stack/targets-apart-yap.png" alt="Yap: Butonların arası 16 px."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Butonların arası 16 px.
@@ -124,7 +124,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/stack/targets-apart-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stack/targets-apart-yapma.webp" alt="Yapma: Butonlar birbirine değiyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/stack/targets-apart-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stack/targets-apart-yapma.png" alt="Yapma: Butonlar birbirine değiyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Butonlar birbirine değiyor.
@@ -140,7 +140,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/stack/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stack/parcalar.webp" alt="Stack bileşeninin numaralı parçaları: 1 Dizi"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/stack/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stack/parcalar.png" alt="Stack bileşeninin numaralı parçaları: 1 Dizi"></picture></figure>
 
 {% endcolumn %}
 
@@ -246,14 +246,14 @@ export default function Example() {
 
 | Prop | Tip | Varsayılan | Ne yapar |
 | --- | --- | --- | --- |
-| `children` (zorunlu) | `ReactNode` |  | Dizilen öğeler. |
-| `direction` | `'vertical' \| 'horizontal'` | `'vertical'` | Dizilme yönü. |
-| `gap` | `'none' \| 'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| '2xl'` | `'sm'` | Parçalar arası boşluk. |
+| `children` (zorunlu) | `ReactNode` |  | Her çocuk dizinin bir parçasıdır. Kaptan geniş olan parça daralır. |
+| `direction` | `'vertical' \| 'horizontal'` | `'vertical'` | `vertical` alt alta, `horizontal` yan yana. Yer açılınca yan yana olması için `horizontalFrom` verilir. |
+| `gap` | `'none' \| 'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| '2xl'` | `'sm'` | Komşu iki parçanın arası. Birbirine ait olan yakın, ayrı konu uzak durur. |
 | `align` | `'start' \| 'center' \| 'end' \| 'stretch' \| 'baseline'` |  | Dizilme yönüne dik hizalama. |
-| `justify` | `'start' \| 'center' \| 'end' \| 'between'` | `'start'` | Dizilme yönündeki dağılım. |
+| `justify` | `'start' \| 'center' \| 'end' \| 'between'` | `'start'` | Artan yerin nereye gittiği. `between` ilk ve son parçayı iki uca iter. |
 | `wrap` | `boolean` |  | Yatay dizide sığmayan parça alt satıra geçer. |
 | `horizontalFrom` | `'sm' \| 'md' \| 'lg' \| 'xl'` |  | Dikey dizi, kap bu genişliğe gelince yatay olur. Ekrana değil kaba bakılır. |
-| `padding` | `'none' \| 'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| '2xl'` | `'none'` | Çevresindeki iç boşluk. |
+| `padding` | `'none' \| 'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| '2xl'` | `'none'` | Dizinin kenarı ile parçaları arasında kalan pay. Kartın içinde gerekmez, onu Card verir. |
 | `grow` | `boolean` |  | Kalan yeri kaplar. |
 | `as` | `'div' \| 'section' \| 'article' \| 'main' \| 'header' \| 'footer' \| 'nav' \| 'ul' \| 'ol' \| 'li' \| 'form'` |  | HTML öğesi. Bölüm için `section`, liste için `ul`. Yalnızca React. |
 

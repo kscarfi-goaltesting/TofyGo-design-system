@@ -1,7 +1,7 @@
 ---
 description: "Yetişkinin dosya verdiği alan: seçer ya da bırakır, her dosya bir satır olur."
 icon: pen-to-square
-tone: lilac
+tone: calm
 keywords:
   - "FileUpload"
   - "dosya yükleme dosya yükle belge ekle"
@@ -64,7 +64,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/file-upload/say-limits-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/file-upload/say-limits-yap.webp" alt="Yap: Tür ve en büyük boy alanda yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/file-upload/say-limits-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/file-upload/say-limits-yap.png" alt="Yap: Tür ve en büyük boy alanda yazıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Tür ve en büyük boy alanda yazıyor.
@@ -74,7 +74,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/file-upload/say-limits-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/file-upload/say-limits-yapma.webp" alt="Yapma: Alan neyi aldığını söylemiyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/file-upload/say-limits-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/file-upload/say-limits-yapma.png" alt="Yapma: Alan neyi aldığını söylemiyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Alan neyi aldığını söylemiyor.
@@ -88,7 +88,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/file-upload/say-next-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/file-upload/say-next-yap.webp" alt="Yap: Satır ne yapılacağını söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/file-upload/say-next-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/file-upload/say-next-yap.png" alt="Yap: Satır ne yapılacağını söylüyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Satır ne yapılacağını söylüyor.
@@ -98,7 +98,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/file-upload/say-next-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/file-upload/say-next-yapma.webp" alt="Yapma: Satırda hata kodu var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/file-upload/say-next-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/file-upload/say-next-yapma.png" alt="Yapma: Satırda hata kodu var."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Satırda hata kodu var.
@@ -112,7 +112,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/file-upload/say-what-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/file-upload/say-what-yap.webp" alt="Yap: Ad dosyanın ne olduğunu, açıklama içini söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/file-upload/say-what-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/file-upload/say-what-yap.png" alt="Yap: Ad dosyanın ne olduğunu, açıklama içini söylüyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Ad dosyanın ne olduğunu, açıklama içini söylüyor.
@@ -122,7 +122,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/file-upload/say-what-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/file-upload/say-what-yapma.webp" alt="Yapma: Ad yalnızca &quot;Upload&quot;."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/file-upload/say-what-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/file-upload/say-what-yapma.png" alt="Yapma: Ad yalnızca &quot;Upload&quot;."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Ad yalnızca "Upload".
@@ -138,7 +138,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/file-upload/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/file-upload/parcalar.webp" alt="FileUpload bileşeninin numaralı parçaları: 1 Ad, 2 Dosya yeri, 3 Sınırlar, 4 Dosya satırı, 5 İlerleme, 6 Kaldır"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/file-upload/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/file-upload/parcalar.png" alt="FileUpload bileşeninin numaralı parçaları: 1 Ad, 2 Dosya yeri, 3 Sınırlar, 4 Dosya satırı, 5 İlerleme, 6 Kaldır"></picture></figure>
 
 {% endcolumn %}
 
@@ -182,7 +182,9 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | Ne zaman | Ne olur | Token'lar |
 | --- | --- | --- |
 | **Dosya alanın üstüne gelince** | Yüzey tek renk olur ve "Drop to add" yazar. | `motion.state` |
-| **Dosya eklenince** | Satır aşağıdan yükselerek gelir. | `motion.open` `motion.fade` |
+| **Dosya eklenince** | Satır alttan yerine oturur, altındakiler yer açar. | `motion.place` `motion.fade` |
+| **Dosya kaldırılınca** | Satır yerini hemen boşaltır ve aşağı doğru solar. | `motion.close` |
+| **Satırlar yer değiştirince** | Kalanlar eski yerinden yenisine kayar. | `motion.slide` |
 | **Yükleme ilerleyince** | Çubuk uzar, geri gitmez. | `motion.progress` |
 
 {% tabs %}
@@ -202,10 +204,25 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 }
 
 /* Dosya eklenince */
-.file-upload__panel {
+.file-upload__value {
   animation:
-    tg-rise var(--tg-motion-open) backwards,
+    tg-rise var(--tg-motion-place) backwards,
     tg-fade var(--tg-motion-fade) backwards;
+}
+
+/* Dosya kaldırılınca */
+.file-upload[data-closing] {
+  opacity: 0;
+  transform: translateY(var(--tg-offset-enter));
+  transition:
+    transform var(--tg-motion-close),
+    opacity var(--tg-motion-close);
+}
+
+/* Satırlar yer değiştirince */
+.file-upload__marker {
+  transform: translateX(var(--x));
+  transition: transform var(--tg-motion-slide);
 }
 ```
 {% endcode %}
@@ -239,7 +256,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% code title="Reanimated" %}
 ```tsx
 import Animated from 'react-native-reanimated';
-import { animate, fade, rise, transition, useTokens } from '@tofygo/react-native';
+import { animate, fade, rise, transition, transitions, useTokens } from '@tofygo/react-native';
 
 const t = useTokens(); // bileşenin içinde
 
@@ -252,7 +269,23 @@ const t = useTokens(); // bileşenin içinde
 />
 
 // Dosya eklenince
-<Animated.View style={animate([rise(t.offset.enter), t.motion.open], [fade, t.motion.fade])} />
+<Animated.View style={animate([rise(t.offset.enter), t.motion.place], [fade, t.motion.fade])} />
+
+// Dosya kaldırılınca
+<Animated.View
+  style={[
+    { opacity: open ? 1 : 0, transform: [{ translateY: open ? 0 : t.offset.enter }] },
+    transitions([t.motion.close, 'transform'], [t.motion.close, 'opacity']),
+  ]}
+/>
+
+// Satırlar yer değiştirince
+<Animated.View
+  style={[
+    { transform: [{ translateX: x }] },
+    transition(t.motion.slide, 'transform'),
+  ]}
+/>
 ```
 {% endcode %}
 
@@ -416,10 +449,11 @@ export default function Example() {
 | `onRetry` | `(id: string) => void` |  | “Try again” butonuna basılınca dosyanın kimliğiyle çalışır. |
 | `openPicker` | `() => Promise<PickedFile[]>` |  | Yalnızca native: sistem dosya seçicisini açan işlev. Kütüphane bir seçiciye bağlanmaz. |
 | `size` | `'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
+| `name` | `string` |  | Formdaki adı. `Form` hatayı bu ada göre alana götürür; web'de gönderilen değerin de adıdır. |
 | `hideLabel` | `boolean` |  | Etiketi görünmez yapar, ekran okuyucuya bırakır. Yalnızca anlamı çevresinden belli olan alanda. |
 | `description` | `string` |  | Etiketin altındaki kısa açıklama. Yazmaya başlamadan önce okunur. |
 | `message` | `string` |  | Alanın altındaki cümle. `status` ile birlikte sonucu ve ne yapılacağını söyler. |
-| `status` | `'default' \| 'correct' \| 'not-yet'` | `'default'` | Alanın sonucu. Kenar rengiyle birlikte ikon da değişir. |
+| `status` | `'default' \| 'correct' \| 'not-yet' \| 'danger'` | `'default'` | Alanın sonucu. Kenar rengiyle birlikte ikon da değişir. Hata yetişkinde `danger`, çocukta `not-yet` olur. |
 | `optional` | `boolean` |  | Boş bırakılabiliyorsa etiketin yanına "optional" yazar. Zorunlu alan yıldızla işaretlenmez. |
 | `disabled` | `boolean` |  | Şu an kullanılamıyor. Yazısı okunur kalır. |
 | `readOnly` | `boolean` |  | Değer okunur ve kopyalanır, değiştirilmez. |
@@ -430,9 +464,9 @@ export default function Example() {
 | --- | --- | --- | --- |
 | `name` (zorunlu) | `string` |  | Dosyanın adı. |
 | `bytes` | `number` |  | Bayt. |
-| `state` (zorunlu) | `'loading' \| 'done' \| 'not-yet'` |  | Yükleniyor, bitti ya da henüz olmadı. |
+| `state` (zorunlu) | `'loading' \| 'done' \| 'failed'` |  | Yükleniyor, bitti ya da yüklenemedi. |
 | `progress` | `number` |  | 0 ile 1 arası. Bilinmiyorsa verilmez. |
-| `message` | `string` |  | Olmadıysa ne yapılacağı: "This file is over 10 MB. Pick a smaller one." |
+| `message` | `string` |  | Yüklenemediyse ne yapılacağı: "This file is over 10 MB. Pick a smaller one." |
 
 ### PickedFile
 
@@ -471,7 +505,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `file-upload.border` | açık `#8066b4`, koyu `#9c86cc` | `border.empty-stamp` |
+| `file-upload.border` | açık `#8066b4`, koyu `#9c86cc` | `border.placeholder` |
 | `file-upload.choose-fill` | açık `#e3ddfc`, koyu `#5b4386` | `fill.secondary.default` |
 | `file-upload.choose-height.md` | 40 px | `size.control.sm` |
 | `file-upload.choose-height.lg` | 48 px | `size.control.md` |
@@ -481,6 +515,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `file-upload.choose-text` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-secondary` |
 | `file-upload.choose-type.md` | Atkinson Hyperlegible Next 700, 16/1.2 | `type.control.sm` |
 | `file-upload.choose-type.lg` | Atkinson Hyperlegible Next 700, 18/1.2 | `type.control.md` |
+| `file-upload.danger-border` | açık `#c62838`, koyu `#ff8e93` | `border.danger` |
 | `file-upload.disabled-border` | açık `#d7cbf7`, koyu `#5b4386` | `border.disabled` |
 | `file-upload.disabled-text` | açık `#5f5180`, koyu `#b596e9` | `text.disabled` |
 | `file-upload.drop-fill` | açık `#8350da`, koyu `#b596e9` | `fill.primary.default` |
@@ -489,14 +524,13 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `file-upload.fill` | açık `#efe8fb`, koyu `#3a2462` | `fill.primary.subtlest` |
 | `file-upload.gap` | 16 px | `space.sm` |
 | `file-upload.name` | Atkinson Hyperlegible Next 700, 18/1.3 | `type.label` |
-| `file-upload.not-yet-border` | açık `#765e04`, koyu `#ffd966` | `border.not-yet` |
 | `file-upload.padding.md` | 24 px | `space.md` |
 | `file-upload.padding.lg` | 32 px | `space.lg` |
 | `file-upload.place.md` | 48 px |  |
 | `file-upload.place.lg` | 64 px |  |
 | `file-upload.place-fill` | açık `#ffffff`, koyu `#2f1d52` | `surface.default` |
-| `file-upload.place-radius.md` | 16 px |  |
-| `file-upload.place-radius.lg` | 24 px |  |
+| `file-upload.place-radius.md` | 16 px | `radius.inner` |
+| `file-upload.place-radius.lg` | 24 px | `radius.card` |
 | `file-upload.pressed` | açık `#e3ddfc`, koyu `#4a3175` | `fill.primary.subtle` |
 | `file-upload.radius` | 24 px | `radius.card` |
 | `file-upload.row-fill` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
@@ -507,7 +541,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `border.focus` `fill.disabled` `line-width.control` `line-width.focus` `motion.fade` `motion.open` `motion.state` `offset.focus` `text.default` `text.soft` `type.body` `type.helper`
+Doğrudan okuduğu anlamsal değerler: `border.focus` `fill.disabled` `line-width.control` `line-width.focus` `motion.state` `offset.enter` `offset.focus` `text.danger` `text.default` `text.soft` `type.body` `type.helper`
 
 ## Yakın bileşenler
 

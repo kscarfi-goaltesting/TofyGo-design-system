@@ -10,7 +10,7 @@ export type Placement = (typeof placements)[number];
 export interface PopoverProps extends CommonProps {
   /** Paneli açan Button, IconButton ya da Chip. */
   trigger: ReactElement;
-  /** Panelin adı. Görünür başlıktır. */
+  /** İçinde ne olduğu: "Suitcase". Panelin başlığı olarak durur, açılınca okunur. */
   title: string;
   /** Kutunun içeriği. */
   children: ReactNode;

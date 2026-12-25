@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
-import { HomeIcon, MyJourneyIcon, PassportIcon } from '@tofygo/icons';
-import { Button, Card, CityWindow, Heading, JourneyMap, LearningImage, Logo, NavigationBar, PageHeader, PassportPage, PawProgress, SafeAreaScreen, SideNavigation, Stack, Text, TofyStage, useAtLeast, VisitedDays, type CityName, type DayString, type PawSkill } from '@tofygo/ui';
+import { HomeIcon, MyJourneyIcon, PassportIcon } from '@ds/icons';
+import { Button, Card, CityWindow, Heading, JourneyMap, LearningImage, Logo, NavigationBar, PageHeader, PassportPage, SkillProgress, SafeAreaScreen, SideNavigation, Stack, Text, CharacterStage, useAtLeast, VisitedDays, type CityName, type DayString, type Skill } from '@ds/ui';
 
 const pages = [
   { id: 'today', label: 'Today', icon: HomeIcon },
@@ -17,7 +17,7 @@ export interface PassportProps {
   view: string;
   /** Bu şehirde biten beceriler ve sıradaki. */
   skills: { reading?: boolean; listening?: boolean; speaking?: boolean; writing?: boolean };
-  next: { skill: PawSkill; title: string; action: string };
+  next: { skill: Skill; title: string; action: string };
   /** Son girişten sonra kazanılan damga. Pasaport ilk açılınca gözün önünde basılır. */
   newStamp?: CityName;
   days: DayString[];
@@ -56,7 +56,7 @@ export function Passport({ stops, current, view, skills, next, newStamp, days, t
               title={next.title}
               art={
                 <Stack grow align="center" justify="center">
-                  <PawProgress size="xl" skills={skills} current={next.skill} city={city.name} showLabels />
+                  <SkillProgress size="xl" skills={skills} current={next.skill} city={city.name} showLabels />
                 </Stack>
               }
               action={
@@ -73,7 +73,7 @@ export function Passport({ stops, current, view, skills, next, newStamp, days, t
               note={
                 hasWindow ? (
                   <Stack direction="horizontal" align="center" gap="sm">
-                    <PawProgress skills={skills} current={next.skill} />
+                    <SkillProgress skills={skills} current={next.skill} />
                     <Text size="question">{next.title}</Text>
                   </Stack>
                 ) : (
@@ -81,8 +81,8 @@ export function Passport({ stops, current, view, skills, next, newStamp, days, t
                     <Stack gap="xs">
                       <Text size="question">{next.title}</Text>
                       <Stack direction="horizontal" align="center" justify="between" gap="xs">
-                        <PawProgress size="lg" skills={skills} current={next.skill} />
-                        <TofyStage motion="breathe" size="md" alt="" />
+                        <SkillProgress size="lg" skills={skills} current={next.skill} />
+                        <CharacterStage motion="breathe" size="md" alt="" />
                       </Stack>
                     </Stack>
                   </Card>
@@ -98,7 +98,7 @@ export function Passport({ stops, current, view, skills, next, newStamp, days, t
         </SafeAreaScreen>
       )}
       {page === 'passport' && (
-        <SafeAreaScreen key="passport" tone="paper" width="wide" {...screen}>
+        <SafeAreaScreen key="passport" tone="record" width="wide" {...screen}>
           <PageHeader size={wide ? 'lg' : 'md'} title="My passport" />
           <PassportPage
             title="First trip"
@@ -117,7 +117,7 @@ export function Passport({ stops, current, view, skills, next, newStamp, days, t
         </SafeAreaScreen>
       )}
       {page === 'journey' && (
-        <SafeAreaScreen key="journey" tone="passport" width="wide" {...screen}>
+        <SafeAreaScreen key="journey" tone="brand" width="wide" {...screen}>
           <PageHeader size={wide ? 'lg' : 'md'} title="My journey" />
           <JourneyMap label="My journey" stops={stops.map(({ id, name }) => ({ id, name, city: id }))} current={stop} reached={current} onPressStop={setStop} />
         </SafeAreaScreen>

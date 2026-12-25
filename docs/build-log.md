@@ -2,6 +2,119 @@
 
 Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
+## Son tur (25 Aralık)
+
+**Uydurma marka, gerçek kusurları buldu.** Pırpır'ın geniş kollu maskotu yazının üstüne bindi, döngüye giren geçişi şehir penceresini kilitledi. Kerte'nin renklerinde "doğru" kutusu sayfadan ayrılmadı. Hepsi TofyGo'da görünmüyordu, çünkü kod TofyGo'nun çizimine ve renklerine göre ayarlanmıştı. Kural: bir bileşen en az iki ayrı markayla çizilmeden bitmiş sayılmaz.
+
+**Testler geçti, resim bozuktu.** Dar kartta çizimin arkasındaki daire elips oluyordu. Native'de resme `aspectRatio` verince bütün testler geçti ama daire upuzun bir hapa döndü: dosyanın kendi boyu öne geçiyor. Kare artık resmin kabındadır. Kural: boyuta dokunan değişikliğe testten sonra gözle bakılır.
+
+**Ortak sandığımız sayı tek markanın sayısıydı.** Ses ile görüntü TofyGo'da 25 ms içindeydi, çünkü hareketler onun ses dosyasına bakılarak ayarlanmıştı. Kendi sesi olan Pırpır'da dört yer 28-80 ms ayrı düştü. Şimdi görüntünün vuruşu tek listede durur, sekerek oturan eğrinin değdiği yer markadan hesaplanır, sesi uymayan markada derleme durur. Kural: ortak kodda bir ölçü varsa nereden geldiği yazar ve ikinci markayla denenir.
+
+**Seçili öge yeniden basılınca susuyordu.** Seçimin rengi ile basılı ton aynıydı; seçili çipe basınca hiçbir şey değişmiyordu. Gözle bakınca kolay kaçıyor, çünkü seçili hâl zaten renkli. Derleme artık her zeminin basılı tonunu kendi zemininden ayırt edilir mi diye ölçüyor ve Kerte'de iki yer daha buldu.
+
+**Ses ile görüntü ayrı ayrı doğruydu, birlikte değildi.** Her bileşenin sesi ve hareketi kendi testinden geçiyordu. İkisi aynı zaman çizgisine konunca dört yer ayrı düştü: eşleşen kartlar 44 ms, "henüz değil" 100 ms, listedeki işaret bir nota, hızlı tanınan söz ise bütün bir ses kadar. Kural: iki kanalın testi, ikisini aynı saatle ölçer.
+
+**Azaltılmış harekette bekleme kalmıştı.** Süreler sıfırlanıyor, gecikmeler kalıyordu: kutu hareketsiz ama 100 ms geç beliriyordu. Şimdi ikisi de sıfır.
+
+**Düşen komutun nedeni görünmüyordu.** Paketleme betiği alt komutun yalnızca hata çıktısını yazıyordu; derleyici hatayı öbür çıktıya yazar. Artık ikisi de yazılıyor.
+
+**Odak ikinci kutuya hiç gitmiyordu.** Native'de kutu kendi yerine yenisini koyunca hareket kütüphanesi değişen `ref`'i çağırmıyor. Ref artık hep aynı işlev, hangi kutuda durduğunu kendi içinde tutuyor.
+
+**Marka adı bir kelimenin içinden çıktı.** Deneme markası Kerte depoya girince denetçi 22 yerde sızıntı buldu. Aradığı harfler `PickerTexts` adının içindeydi. Arama artık sözcük sınırına bakıyor ve bunun kendi testi var. Kural: ad arayan denetim, adı içinde taşıyan masum bir sözcükle de denenir.
+
+**Sesin vurduğu yer yanlış yazılmıştı.** Titreşim, sesin başladığı an vuruyordu. Oysa görev sesinde damga 320, şehir sesinde 760 ms sonra iniyor. Vuruşlar artık dosyanın kendisinden ölçülüyor ve her sesin yanında yazıyor. Titreşim 25 ms'den fazla ayrılırsa derleme duruyor.
+
+**İlk "yavaş çal" yavaş değildi.** Çocuk kelimeyi hiç dinlemeden yavaş isterse ses olağan hızda çalıyordu, çünkü hız yalnızca hazır oynatıcıya yazılıyordu. Kural: ayar, oynatıcı doğmadan önce istense de saklanır.
+
+**Görünmeyen bir sayaç bütün harfleri yeniden çiziyordu.** SpellRow süreyi göstermese de her saniye baştan çiziliyordu. "Dokunulmadan geçen bir saniyede React çizmez" sorusu yakaladı. Sayaç kendi parçasına taşındı.
+
+**Boşa geçen deneme.** Yeni denetçinin iki sorusu ilk koşuda bütün bileşenlerde geçti; menüler hiç açılmamıştı. Artık katman açılmazsa deneme düşüyor. Kural: deneme, baktığı şeyi gerçekten gördüğünü önce kanıtlar.
+
+**Aynı değer değişiklik sayıldı.** "Yeniden çizince sayfa değişmesin" sorusu elli bileşeni suçladı. React giriş kutusunun `name` değerini her çizimde silip aynısını yazıyor. Denetçi artık özelliğin ilk ve son değerini karşılaştırıyor.
+
+**Örnekteki saat sunucuda başka, tarayıcıda başkaydı.** İki belge örneği `Date.now()` kullanıyordu. Sunucuda çizilen sayfa tarayıcıda uyarı verirdi. Örnekler artık veritabanından gelen gibi sabit bir an yazıyor.
+
+**Kitabın 35 görseli yeni adıyla yoktu.** Bileşenlerin ve örneklerin adı değişti, sayfalar yeni adı anıyordu, görseller eski adla duruyordu. Site ancak derlenirken, on dakika sonra düştü. Tazelik denetimi artık kitapta anılan her görselin dosyasını arıyor ve eksiği saniyede söylüyor. Kural: ad değişince o adı taşıyan dosyalar da listeye girer, yalnızca kod değil.
+
+**Kendi "hepsi" komutum hepsini koşmuyordu.** Çizim, ikon, hareket ve kitap testleri listemde yoktu. Çizim paketinin ilk yükü 9.000 bayt sınırını 80 bayt aşmıştı ve bunu GitHub söyledi. Harf öbekleri artık yalnızca onları okuyan çekirdekte, marka paketinin ayrı bir girişinde. Kural: göndermeden önce `pnpm verify` içindeki adımlar koşulur, elle yazılmış bir liste değil.
+
+**Safari motorunda bir test yanlış şeyi saydı.** Duran çubuğun hareketsiz olduğunu arıyordu; WebKit çubuğun boy değiştirirken yaptığı kısa geçişi de hareket sayıyor. Test artık yalnızca gidip gelen hareketi sayıyor.
+
+**Kurulum yalnızca temiz makinede düştü.** Marka üreticisi hazır metinleri çekirdekten okuyor. Çekirdeğin bir uyarı işlevi de marka adını, yani üreticinin kendi çıktısını okur olmuş. Burada her dosya önceden üretildiği için görünmedi, GitHub'da üç koşu birden düştü. Zincir iki yerden kesildi: beceri adları ve sayı yardımcıları artık hiçbir şey içe aktarmayan iki dosyada. Yeni test, üreticinin okuduğu bütün dosyaları izliyor; ilk koşusunda ikinci zinciri o buldu. Kural: üretici kendi çıktısını okumaz.
+
+**Yüz yirmi belge sayfası sessizce kayboldu.** Öbür markaların derlemesinde belge sayfası istemiyordum; koşulu Storybook'un `tags` satırına yazdım. Storybook o satırı çalıştırmaz, dosyadan okur. İfadeyi anlayamayınca bütün belgeyi bıraktı ve hiçbir hata vermedi. Yayından önce, başka bir şeyin görüntüsünü ararken gördüm. Koşul artık derleme ayarında duruyor. Kural: üretilen sitenin sayfa sayısı, bir önceki derlemeyle yan yana okunur.
+
+**Denetçi kendi açtığı satırı suçladı.** "Ekranda dört kırmızı buton var" dedi, ekran görüntüsünde hiç yoktu. Dokunma alanını ölçerken öğeleri ortaya kaydırıyor, kaydırınca kapalı satırlar açılıyordu. Renge artık kaydırmadan önce bakılıyor. Kural: ölçüm, ölçtüğü şeyi değiştirmeden önce okunur.
+
+**Testler yazılınca dört gerçek hata çıktı.** Kırmızı rol iki platforma elle eklenmişti ve gözle doğru görünüyordu. Aynı test iki pakette de koşunca telefondaki Checkbox'ın çocuk ekranında uyarmadığı, Toast'ın süreyi dinlemediği, ikonun iki satırda ortada durduğu ve kutuların kırılımı dış genişlikten aldığı görüldü. Kural: iki platforma giren her kuralın testi de iki platformda koşar.
+
+**Kelime genişlikleri bir fontun sabitiydi.** Dar kartta yazıyı küçülten hesap, harflerin enini koddaki bir tablodan okuyordu. TofyGo'da doğruydu, başka fontlu bir markada kelime taşacaktı. Genişlikler artık markanın font dosyasından ölçülüyor.
+
+## Son denemeler (24 Aralık, gece)
+
+**Bir deneme yalnızca Firefox'ta düştü.** Rapor kartının butonu yerindeydi; Firefox kenarını 600 yerine 600,00002 ölçtü. Aynı kalıbı taşıyan üç deneme artık yarım piksel pay bırakıyor. Kural: konum karşılaştıran deneme yuvarlama payı bırakır.
+
+**Öbür tarayıcılar son kodla koşmamıştı.** Yüzlerce görsel değişince GitHub dosya listesini kesiyor, iş akışı değişen paketi görmüyordu. Elle başlattım ve Firefox'taki düşüş böyle çıktı.
+
+**Belirirken ölçülen yazı.** Safari motorunda bekleme ekranının yazısı düşük kontrastlı göründü. Yazı daha belirirken, yarı saydamken ölçülmüştü. Ortak yardımcı artık süren hareketin bitmesini bekliyor. Kural: kontrast yalnızca duran ekranda ölçülür.
+
+**Şehirler bazen boş çekiliyordu.** Görsel karşılaştırma şehir penceresinde fark buldu; ilk açıklamam "makine yavaştı" oldu ve yanlıştı. Yerelde aynı fark aynı piksel sayısıyla çıktı. Fotoğraf aracı sayfayı bir an 1 × 1 piksele indiriyordu; pencere kendini çok dar sanıp şehirleri söküyor, sonra yeniden yüklüyordu. Kapalı bir sekmede de aynısı olurdu. Genişlik 0 gelince artık son karar durur, iki platformda da testi var. Boş görüntü bir referansa da girmişti, o yeniden çekildi. Kural: tek tük düşen denemeye "yavaşlık" demeden önce aynı hata yerelde aranır.
+
+**iPhone'da kelime ikinci kez çalmıyordu.** Gerçek sesle dokunma denemesi iPhone'da ilk kez koştu ve orada düştü; Android'de geçiyordu. Kitaptaki ses kodu "başa sar" ile "çal" komutlarını peş peşe veriyordu. iPhone'da birincisi arka planda sürerken ikincisi hemen çalışıyor, sonda duran ses için boşa gidebiliyordu. Kod artık önce yerine varır, sonra çalar. iPhone gibi davranan bir sahteyle altı testi var, eski kod üçünden düşüyor. Kural: iki platformda aynı sırayla çalışan komut varsayılmaz, sözü biten komutun ardından öbürü verilir.
+
+**O düzeltme Android'i susturdu.** Yeni kod, yer değiştirmeden önce çalıcının `isLoaded` özelliğine bakıyordu. Android bu özelliği ses bitince yanlış yapıyor, durum haberinde ise "yüklü" diyor. İkinci dinleme bu yüzden hiç başlamıyordu. Android turunu son kodla yeniden koşunca çıktı; birim testleri yalnızca iPhone'u taklit ettiği için geçiyordu. Yüklendiği artık bir kez akılda tutuluyor.
+
+- *Kaynağı okurken bir kusur daha bulundu.* Android bitişte çalıcıyı durdurmuyor: biten ses ya da video geri alınınca ekran "durdu" derken kendiliğinden çalıyor. İki bağdaştırıcı da artık bitişte duraklatıyor. Ses senaryosuna bunu arayan adım eklendi; video cihazda denenmedi.
+- *Efekt örneği çalıcı biriktiriyordu.* Ses sayfasındaki kod her efektte yeni bir çalıcı açıyor, hiçbirini bırakmıyordu; Expo da kendisi bırakmaz. Örnek artık ses bitince bırakıyor. Koddan okundu, cihazda ölçülmedi.
+- *Kural:* bir telefon için yapılan düzeltme iki telefonda da koşulmadan bitmiş sayılmaz. Sahte çalıcı artık ikisini de taklit eder.
+
+**iPhone'da düşen öbür dört senaryo denemenin hatasıydı.** Ekran görüntülerinde ürün doğruydu. iPhone konuşma balonunu "Tofy says: …" diye tek parça okur, kabın dışına kaymış satırı ekranda sayar, açık listenin arkasını okumaz, ekranın soluna kaymış ada dokunamaz. Senaryolar buna göre yazıldı. Kural: düşen senaryonun önce görüntüsüne bakılır, sonra ürün ya da deneme değişir.
+
+**iPhone'da pasaportun damga sayısı başlıktan 13 pt yukarıda duruyordu.** iOS bir yazının taban çizgisini üst payını saymadan bildirir; başlığın kutusu ise Baloo 2 kırpılmasın diye üstten paylıdır. Aynı satırda `baseline` ile dizilen başlık bu yüzden aşağı kayıyordu, şehir penceresinin altındaki ad da 6 pt. Kutu artık yerleşimde pay kadar aşağıda duruyor, `top` onu yerine kaldırıyor: görünen yer ve boy aynı, bildirilen çizgi doğru. Hiçbir test düşmemişti, görüntüye bakınca bulundu.
+
+**iPhone turu yarım kaldı, kod yüzünden değil.** Turun üç bölümünden biri hiç makine bulamadı: 636 hikâyenin 164'ü iPhone'da çizilmedi. Rapor bunu önce söylemiyordu, "472 hikâye hatasız" yazıyordu. Kural: bir sayı, bütünü yanında olmadan yazılmaz. GitHub `macos-26` ve `macos-15` makinelerini 15 dakikada veremeyip işi iptal etti. `macos-26-intel` geldi ama derlemenin 46. dakikasında sunucuyla bağlantısını yitirdi. Yeniden başlatmak için: `gh workflow run native.yml -f platform=iphone -f makine=macos-26`.
+
+## Bağımsız tasarım eleştirisi (24 Aralık, gece)
+
+Sistemi yapmayan bir ajan altı ekrana, 34 bileşene ve kitaba yalnızca görüntüden baktı: 10 üzerinden 7 verdi, 12 bulgu yazdı. Bir insan tasarımcı değildir. Bulgular düzeldi, iki öneri bilerek yapılmadı:
+
+- **"Henüz değil" hareketinde uzanan pati, çocuk dokunana kadar dursun.** Marka kuralı bir kez oynayan her hareketin başladığı duruşta bitmesini istiyor. Azaltılmış harekette pati zaten duruyor.
+- **Tofy'nin elindeki pasaportun kapağına pati konsun.** Tofy'yi yeniden çizmek yasak; bu marka ekibinin işi.
+
+### Renk
+
+**Koyu temada renkli kartlar çamura dönüyordu.** Sarı zeytin rengi, mercan bordo oluyordu. Renkli yüzeylerin hepsini aynı kuralla karartmıştım. Artık oda kararır, kart ışıklı kalır: renkli kart, balon ve sonuçlanan şık açık temanın rengini taşır, yalnızca bütün ekranı kaplayan zemin geceye döner. Kural: kontrastın geçmesi rengin güzel durduğunu göstermez, koyu temaya gözle de bakılır.
+
+**Çizimin krem parçaları beyaz kartta siliniyordu.** Anahtarın halkası ve çayın buharı görünmüyordu; o ekranda resim cevabın kendisiydi. Çizime dokunulmaz, arkasına lila bir leke kondu.
+
+**Kitabın görselleri lekeliydi.** Kayıplı sıkıştırma düz morun üstünde bulut, butonun kenarında gölge bırakıyordu. Gölgesiz bir markanın vitrini gölgeli görünüyordu. Görseller artık küçük paletli PNG'dir: renk tam, dosya hâlâ küçük.
+
+**Işıklı kart kuralı ses çaları atladı.** Telefonda, koyu temada "Show the words" beyaz üstüne beyaz yazılıyordu. Kart ışıklı kalıyor, bileşenin kendi yazısı rengini kartın dışından alıyordu. GitHub'daki axe denetimi yakaladı. Yazı artık kartın renklerini okur, koyu temada bütün yazılarına bakan bir test var.
+
+**Renk sayfasında 550 numaralı tonun adı okunmuyordu.** Orta tonların üstünde ne beyaz ne koyu yazı 4,5'i geçer. Adlar artık boya kartındaki gibi rengin altında yazar. Kitaptaki renk şeridi ayrı bir çizimdi, aynı hata orada da duruyordu. Kural: bir hata bulununca aynı bilgiyi gösteren öbür yerlere de bakılır.
+
+### Yerleşim
+
+**Soru ekranı kimsenin ekranıydı.** Logo kapanınca geriye mor bir buton kalıyordu. Dev izin parmakları artık dersin şehrine açılan pencerelerdir, şıklar ekrana yayılır.
+
+**En büyük an en küçük kareydi.** Şehir damgasının kutlaması görev kutlamasından küçüktü, pasaportta damgalar telefonda 94 px kalıyordu. Damga artık yerinin onda dokuzunu doldurur.
+
+**Söz ile resim tutmuyordu.** Karşılamada Tofy el sallarken "This is your passport." yazıyordu, pasaport daha yoktu. Kural: ekrandaki söz, o andaki kareyle birlikte okunur.
+
+**Öğretmenin ana butonu üstteydi.** Alta alınca ikinci bir hata çıktı: iki yapışan çubuk üst üste biniyordu. Çubukları taşıyan kap artık kendisi yapışır.
+
+**Çarpı içeriğin kenarında değildi, patiler kırıntı gibiydi.** Soru ekranının üst satırı iki bileşenle kuruluyordu, çarpı 20 px içeride kalıyordu. Satır artık tek bileşendir: `LessonProgress onClose`. Pati izleri de büyüdü.
+
+**Koyu modun ilk örneğinin ortası boştu.** Eski bir butonun yeri kalmış, son şık kenara yapışmıştı. Testler geçiyordu, görüntüye bakınca göründü.
+
+**Boş damganın patisi dar kapta küçülmüyordu.** Telefonda damga daralınca pati eski boyunda kalıyor, kesik çizgi inceliyordu. İki platformu yan yana koyunca göründü. Damga artık görünen boyunu ölçer.
+
+**Kurulum denemesi eski ekranı kuruyordu.** Soru ekranına `city` eklenince denemenin kendi örneği derlenmedi. Belgedeki örnekler doğruydu, yalnız denemenin kabı eskiydi.
+
+**Kitabın ana sayfasında üç ekran üç ayrı boydaydı.** Kapakların boyu içeriğe göre değişiyordu. Hepsi artık aynı boyda çekilir, uzun ekran kendi içinde kayar.
+
+**Sayı, saydığı patiden 150 px uzaktaydı.** Rapor çubuğunda sayı sağ kenara yaslıydı. Artık son patinin yanında durur. Sıfırda çizgi yok, ikincil çubuğun kenarı yok.
+
 ## Son tur (24 Aralık, akşam)
 
 **İki kat yazıda kelimeler ortadan bölünüyordu.** "Continu/e", "Wednes/day", "Flash/cards" gibi. Taşma olmadığı için hiçbir denetim görmedi. Dar telefon turunun 127 görüntüsüne tek tek bakınca gördüm. Denetçiye `word` kuralını ekledim; web'de 36 yer buldu. Neden hep aynıydı: esnek kutudaki yazıya `min-inline-size: 0` verilmişti, yazı yanındaki ikona yer açmak için kendi kelimesinden dar oluyordu. Artık yazı ya da yanındaki parça alta iner. Tek kelimelik ad da biraz küçülür, 15 px'in altına inmez. Kural: "taşmıyor" yetmez, kelimenin bütün kaldığı da ölçülür.
@@ -316,6 +429,8 @@ Bileşenler GitHub'daki Android emülatöründe ve iPhone simülatöründe çizi
 
 ## Paketler ve kalite kapısı
 
+**"Yayındaki site" denemesi adından azını yapıyordu.** Yayından sonraki iş sayfaları yalnızca indiriyordu, hiçbirini tarayıcıda açmıyordu; betiği eksik bir Storybook da geçerdi. Raporu kapatırken işin günlüğünü okuyunca gördüm. Artık aynı iş kitabı ve iki Storybook'u tarayıcıda açar, kitabın sayfalarını dolaşır, soru ekranını açık adreste iki platformda oynar. Dosyaları eksik bir kopyada denendi ve düştü. Yeni işin özeti de ilk hâliyle "altı ekran" yazıyordu, oysa yalnızca soru ekranını oynamıştı; özet artık oynadığı ekranları tek tek sayar. Kural: bir denemenin adı ve özeti, gerçekten yaptığından fazlasını söylemez.
+
 **"Derlendi" dedim, derlenmemişti.** İki Storybook'un yayın derlemesi hatayla durmuştu. Komut zincirinin sonunda başka bir komut vardı ve onun çıkış kodu 0'dı; ben onu okudum. Günlüğü açınca gördüm. Kural: çıkış kodu, sorulan komutun hemen ardından okunur. `scripts/build-site.ts` artık her derlemenin kodunu ayrı denetler.
 
 - *Web:* Belgedeki kod kutusu bir CSS dosyasını metin olarak okuyordu, Vite onu gerçek stil sanıp küçültmeye çalışıyordu. Geliştirme sunucusunda görünmüyordu.
@@ -407,7 +522,7 @@ Bileşenler GitHub'daki Android emülatöründe ve iPhone simülatöründe çizi
 
 **Ortak token dosyaları commit dışında kalmıştı.** Gönderme betiği dosyayı bileşenin adıyla arıyordu, ortak dosyaların adı başkaydı. Depoyu sıfırdan kuran biri derleyemezdi. Kural: her dalganın sonunda `git status` boş olmalı.
 
-## Faz 0
+## Keşif
 
 **Doğru sayı, yanlış ad.** Onay sayfası "çocuğun soru ekranı 38 KB" diyordu. Sayı doğruydu, ama ölçülen ekran değil, altı çıplak bileşendi. Şıklar, geri bildirim çubuğu ve Tofy içinde yoktu; tamamı için tahmin 48 KB. Koyduğum 45 KB sınırı ilk günden aşılacaktı. Aynı incelemede çıkan öbür dersler:
 
@@ -432,7 +547,7 @@ Bileşenler GitHub'daki Android emülatöründe ve iPhone simülatöründe çizi
 - *GitHub'ın paket kuralını yanlış yazmıştım.* Deponun paket adıyla aynı hesapta durması gerektiğini söylüyordum; bu şart yok. Eski sunucu sürümünün belgesini güncel sanmışım. Kural: belge okurken hangi sürüm için yazıldığına bakılır.
 - *Tutulamayacak bir süre yazmıştım.* Cevap anı "toplam 900 ms" diyordu, oysa Tofy'nin dosyası tek başına 900 ms. Kural: süre bütçesi yazılırken parçaların süresi toplanır.
 - *"En iyi hâliyle" sözü doğru değildi.* Alışılmış CSS yolunun 9.864 yanlış verdiğini yazmıştım. Daha iyi kurulunca iki katmanda sıfıra iniyor, üç katmanda yine yanılıyor. Kural: bir seçenek elenirken en güçlü hâli denenir, denenmediyse öyle yazılır.
-- *Koyu mod eksikti.* Silme, doğru, henüz değil ve odak renkleri yalnızca açık mod için yazılmıştı. Faz 1 ikisini de istiyor.
+- *Koyu mod eksikti.* Silme, doğru, henüz değil ve odak renkleri yalnızca açık mod için yazılmıştı. ilk dilim ikisini de istiyordu.
 
 **Sayfa tablette taşıyordu.** Onay sayfasını 1280, 390 ve 320 px'te denemiştim; 761 ile 995 px arasında tablo dışarı çıkıyordu. Kural: sayfa 320, 390, 600, 768, 840, 1024 ve 1280 px'in hepsinde ölçülür. Sonradan dört sütunlu bir tabloda hücreler telefonda bir kelimelik genişliğe indi. Taşma olmadığı için ölçüm geçti, görüntüye bakınca gördüm. Artık hücre genişliği de ölçülüyor.
 

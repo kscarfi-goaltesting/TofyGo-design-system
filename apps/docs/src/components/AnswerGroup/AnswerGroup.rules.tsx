@@ -1,4 +1,4 @@
-import { AnswerGroup, AnswerOption, Stack } from '@tofygo/ui';
+import { AnswerGroup, AnswerOption, Stack } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 const choose = () => undefined;

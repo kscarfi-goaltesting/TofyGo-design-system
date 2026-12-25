@@ -1,5 +1,5 @@
 import { userEvent } from '@testing-library/react-native';
-import { messageTones } from '@tofygo/core';
+import { messageTones } from '@ds/core';
 import { AccessibilityInfo, Text } from 'react-native';
 import { render } from '../../test/render.tsx';
 import { Button } from '../Button/Button.tsx';
@@ -15,7 +15,7 @@ beforeEach(() => {
 
 describe('Alert', () => {
   it('ne tür bir haber olduğunu renkle değil kelimeyle de söyler', async () => {
-    const words = { info: 'Note', correct: 'Done', 'not-yet': 'Not yet', critical: 'Important' };
+    const words = { info: 'Note', correct: 'Done', 'not-yet': 'Not yet', danger: 'Important' };
     const { getByLabelText } = await render(
       <>
         {messageTones.map((tone) => (

@@ -1,4 +1,4 @@
-import type { CityName } from '@tofygo/art';
+import type { CityName } from '@ds/art';
 import type { CommonProps } from './shared.ts';
 
 export const passportPageSizes = ['md', 'lg'] as const;

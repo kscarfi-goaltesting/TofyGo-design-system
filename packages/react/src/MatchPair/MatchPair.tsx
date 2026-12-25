@@ -1,6 +1,5 @@
 import { useEffect, useEffectEvent, useId, useState, type ReactNode } from 'react';
-import { MatchPairTexts, timing, useMatchPairs, useMessages, WordCardTexts, type MatchItemStatus, type MatchPairItem, type MatchPairProps as CoreMatchPairProps, type MatchSide } from '@tofygo/core';
-import { useEffects } from '../TofyProvider/context.ts';
+import { MatchPairTexts, timing, useMatchPairs, useMessages, WordCardTexts, useMoment, type MatchItemStatus, type MatchPairItem, type MatchPairProps as CoreMatchPairProps, type MatchSide } from '@ds/core';
 import { cx } from '../internal/cx.ts';
 import { KeyboardHint } from '../internal/keyboard-hint.tsx';
 import { usePress } from '../internal/press.ts';
@@ -26,7 +25,7 @@ function Piece({ item, status, second, joins, onPress, onFocusChange, roving }: 
   const words = useMessages(WordCardTexts);
   const matched = status === 'correct';
   // İkinci dokunuşun sesi sonuca bırakılır: iki ses üst üste binmez.
-  const { props } = usePress({ onPress, inactive: matched, sound: joins ? null : 'select', ref: roving.ref });
+  const { props } = usePress({ onPress, inactive: matched, moment: joins ? null : 'select', ref: roving.ref });
   const picture = item.word !== undefined || item.source !== undefined;
   const mark = status === 'idle' ? null : status;
   return (
@@ -42,16 +41,16 @@ function Piece({ item, status, second, joins, onPress, onFocusChange, roving }: 
         props.onBlur?.(event);
         onFocusChange(false);
       }}
-      className="tg-match-pair__piece tg-press"
+      className="ds-match-pair__piece ds-press"
       data-status={status}
       data-lit={status === 'correct' || status === 'not-yet' || undefined}
       data-second={second || undefined}
       lang={mark ? undefined : 'en'}
       aria-disabled={matched || undefined}
     >
-      <span className="tg-state" data-visible={mark ? true : undefined} />
+      <span className="ds-state" data-visible={mark ? true : undefined} />
       <WordFace text={item.text} word={item.word} source={item.source} size={picture ? 'sm' : 'md'} caption={!picture || matched} spot={status !== 'correct' && status !== 'not-yet'} />
-      {mark && <span className="tg-hidden">{words[mark]}</span>}
+      {mark && <span className="ds-hidden">{words[mark]}</span>}
       <FaceBadge status={mark} />
     </button>
   );
@@ -59,7 +58,7 @@ function Piece({ item, status, second, joins, onPress, onFocusChange, roving }: 
 
 export function MatchPair({ label, left, right, onMatch, onDone, testID, className, id, ref }: MatchPairProps) {
   const messages = useMessages(MatchPairTexts);
-  const effects = useEffects();
+  const moment = useMoment();
   const keyboardId = useId();
   const [note, setNote] = useState<{ key: string; text: ReactNode } | null>(null);
   /** Çiftin önce dokunulan yanı: önce o basar, eşi hemen ardından. */
@@ -68,8 +67,7 @@ export function MatchPair({ label, left, right, onMatch, onDone, testID, classNa
     left,
     right,
     onMatch: (pairId) => {
-      effects.sound('match');
-      effects.haptic('correct');
+      moment('match');
       setNote({ key: `matched-${pairId}`, text: withWord(messages.matched, left.find((item) => item.pairId === pairId)?.text) });
       onMatch?.(pairId);
     },
@@ -98,7 +96,7 @@ export function MatchPair({ label, left, right, onMatch, onDone, testID, classNa
   };
   const line = selected ? { key: selected.id, text: withWord(messages.selected, (selected.side === 'left' ? left : right).find((item) => item.id === selected.id)?.text) } : note;
   const column = (side: MatchSide, items: readonly MatchPairItem[]) => (
-    <div className="tg-match-pair__column" role="group" aria-label={messages[side]} aria-describedby={keyboardId} onKeyDown={rovings[side].onKeyDown}>
+    <div className="ds-match-pair__column" role="group" aria-label={messages[side]} aria-describedby={keyboardId} onKeyDown={rovings[side].onKeyDown}>
       {items.map((item, index) => (
         <Piece
           key={item.id}
@@ -117,8 +115,8 @@ export function MatchPair({ label, left, right, onMatch, onDone, testID, classNa
     </div>
   );
   return (
-    <div ref={ref} id={id} className={cx('tg-match-pair', className)} role="group" aria-label={label} data-testid={testID}>
-      <div className="tg-match-pair__columns">
+    <div ref={ref} id={id} className={cx('ds-match-pair', className)} role="group" aria-label={label} data-testid={testID}>
+      <div className="ds-match-pair__columns">
         {column('left', left)}
         {column('right', right)}
         {/* Cümlenin yerinde belirir: orada yazı varken susar. */}
@@ -126,7 +124,7 @@ export function MatchPair({ label, left, right, onMatch, onDone, testID, classNa
           {messages.keyboard}
         </KeyboardHint>
       </div>
-      <p className="tg-match-pair__message" role="status">
+      <p className="ds-match-pair__message" role="status">
         {line && <span key={line.key}>{line.text}</span>}
       </p>
     </div>

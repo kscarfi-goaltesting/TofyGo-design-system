@@ -1,6 +1,6 @@
 import { userEvent } from '@testing-library/react-native';
-import { controlSizes, resetWarnings } from '@tofygo/core';
-import { ListenIcon, StarIcon } from '@tofygo/icons';
+import { controlSizes, resetWarnings } from '@ds/core';
+import { ListenIcon, StarIcon } from '@ds/icons';
 import { StyleSheet } from 'react-native';
 import { render } from '../../test/render.tsx';
 import { IconButton } from './IconButton.tsx';
@@ -10,10 +10,10 @@ const user = userEvent.setup();
 describe('IconButton', () => {
   it('adı vardır, basılınca haber verir', async () => {
     const onPress = jest.fn();
-    const { getByRole, onSound } = await render(<IconButton icon={ListenIcon} label="Listen to apple" onPress={onPress} />);
+    const { getByRole, play } = await render(<IconButton icon={ListenIcon} label="Listen to apple" onPress={onPress} />);
     await user.press(getByRole('button', { name: 'Listen to apple' }));
     expect(onPress).toHaveBeenCalledTimes(1);
-    expect(onSound).toHaveBeenCalledWith('tap');
+    expect(play).toHaveBeenCalledWith('tap');
   });
 
   it('seçim butonu durumunu söyler', async () => {
@@ -51,13 +51,13 @@ describe('IconButton', () => {
     }
   });
 
-  it('çocuk ekranında "xs" ve "critical" geliştiriciyi bir kez uyarır, yetişkin ekranında susar', async () => {
+  it('çocuk ekranında "xs" ve "danger" geliştiriciyi bir kez uyarır, yetişkin ekranında susar', async () => {
     resetWarnings();
     const warn = jest.spyOn(console, 'warn').mockImplementation(() => {});
     const parts = (
       <>
         <IconButton icon={StarIcon} label="Close" size="xs" />
-        <IconButton icon={StarIcon} label="Delete" variant="critical" />
+        <IconButton icon={StarIcon} label="Delete" variant="danger" />
       </>
     );
     await render(parts, { audience: 'adult' });

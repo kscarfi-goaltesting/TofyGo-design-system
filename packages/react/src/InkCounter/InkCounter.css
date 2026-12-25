@@ -1,64 +1,73 @@
-.tg-ink-counter {
+.ds-ink-counter {
   position: relative;
   display: inline-flex;
   flex: none;
   vertical-align: middle;
-  --_gap: var(--tg-ink-counter-gap-md);
-  --_type: var(--tg-ink-counter-type-md);
+  --_gap: var(--ds-ink-counter-gap-md);
+  --_type: var(--ds-ink-counter-type-md);
 }
 
-.tg-ink-counter:where([data-size='sm']) {
-  --_gap: var(--tg-ink-counter-gap-sm);
-  --_type: var(--tg-ink-counter-type-sm);
+.ds-ink-counter:where([data-size='sm']) {
+  --_gap: var(--ds-ink-counter-gap-sm);
+  --_type: var(--ds-ink-counter-type-sm);
 }
 
-.tg-ink-counter:where([data-size='lg']) {
-  --_gap: var(--tg-ink-counter-gap-lg);
-  --_type: var(--tg-ink-counter-type-lg);
+.ds-ink-counter:where([data-size='lg']) {
+  --_gap: var(--ds-ink-counter-gap-lg);
+  --_type: var(--ds-ink-counter-type-lg);
 }
 
-.tg-ink-counter__shown {
+.ds-ink-counter__shown {
   display: inline-flex;
   gap: var(--_gap);
   align-items: center;
 }
 
-.tg-ink-counter__drop {
+.ds-ink-counter__drop {
   display: grid;
   transform-origin: 50% 100%;
 }
 
-.tg-ink-counter__value {
-  color: var(--tg-ink-counter-text);
+.ds-ink-counter__value {
+  color: var(--ds-ink-counter-text);
   font: var(--_type);
   font-variant-numeric: tabular-nums;
 }
 
-/* Damla yukarıdan sayaca düşer ve yayılır, rakam alttan kayar. */
-.tg-ink-counter__shown:where([data-new]) .tg-ink-counter__drop {
+/* Damla yukarıdan sayaca düşer ve yayılır, rakam alttan kayar. Düşüşün ve oturuşun eğrisi ayrıdır; ikisi üst üste çarpılır. */
+.ds-ink-counter__shown:where([data-new]) .ds-ink-counter__drop {
   animation:
-    tg-ink-counter-drop var(--tg-motion-icon) both,
-    tg-fade var(--tg-motion-fade) both;
+    ds-ink-counter-fall var(--ds-motion-icon) both,
+    ds-ink-counter-spread var(--ds-motion-icon) both,
+    ds-fade var(--ds-motion-fade) both;
+  animation-timing-function: var(--ds-ease-press), var(--ds-ease-settle), var(--ds-ease-lift);
+  animation-composition: replace, add, replace;
 }
 
-.tg-ink-counter__shown:where([data-new]) .tg-ink-counter__value {
+.ds-ink-counter__shown:where([data-new]) .ds-ink-counter__value {
   animation:
-    tg-rise var(--tg-motion-place) both,
-    tg-fade var(--tg-motion-fade) both;
+    ds-rise var(--ds-motion-place) both,
+    ds-fade var(--ds-motion-fade) both;
 }
 
-@keyframes tg-ink-counter-drop {
+@keyframes ds-ink-counter-fall {
   0% {
-    transform: translateY(calc(var(--tg-offset-enter) * -1)) scale(var(--tg-scale-lifted), var(--tg-scale-lifted));
-    animation-timing-function: tg(ease.press);
+    transform: translateY(calc(var(--ds-offset-enter) * -1)) scale(var(--ds-scale-lifted), var(--ds-scale-lifted));
   }
 
+  40%,
+  100% {
+    transform: translateY(0) scale(var(--ds-scale-lifted), var(--ds-scale-rest));
+  }
+}
+
+@keyframes ds-ink-counter-spread {
+  0%,
   40% {
-    transform: translateY(0) scale(var(--tg-scale-lifted), var(--tg-scale-rest));
-    animation-timing-function: tg(ease.settle);
+    transform: scale(1, 1);
   }
 
   100% {
-    transform: translateY(0) scale(1, 1);
+    transform: scale(calc(1 / var(--ds-scale-lifted)), calc(1 / var(--ds-scale-rest)));
   }
 }

@@ -1,12 +1,12 @@
-import '@tofygo/react/styles.css';
-import '@tofygo/art/fonts.css';
-import { TofyProvider } from '@tofygo/react';
+import '@ds/react/styles.css';
+import '@ds/art/fonts.css';
+import { AppProvider } from '@ds/react';
 import App from './App';
 
 export default function Root() {
   return (
-    <TofyProvider>
+    <AppProvider>
       <App />
-    </TofyProvider>
+    </AppProvider>
   );
 }

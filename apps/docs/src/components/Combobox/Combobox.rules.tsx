@@ -1,4 +1,4 @@
-import { Combobox, OverlayPreview, Select, Stack, TextField } from '@tofygo/ui';
+import { Combobox, OverlayPreview, Select, Stack, TextField } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 const list = (...labels: string[]) => labels.map((label) => ({ value: label, label }));

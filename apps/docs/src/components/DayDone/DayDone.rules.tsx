@@ -1,4 +1,4 @@
-import { Button, DayDone, Heading, Stack, Surface } from '@tofygo/ui';
+import { Button, DayDone, Heading, Stack, Surface } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 const nothing = () => {};
@@ -7,7 +7,7 @@ export default {
   'closing-wins': {
     do: <DayDone onClose={nothing} />,
     dont: (
-      <Surface tone="night" paw="top-right">
+      <Surface tone="finale" emblem="top-right">
         <Stack gap="md" align="stretch">
           <Heading level={1} align="center">
             That’s all for today!

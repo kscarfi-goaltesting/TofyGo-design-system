@@ -1,14 +1,14 @@
 import { useState } from 'react';
 import { StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { CalendarTexts, commonTexts, formatDay, monthWeeks, useCalendarView, useLocale, useMessages, weekdayIndex, weekdayNames, type CalendarPart, type CalendarProps as CoreCalendarProps, type CalendarSize, type DayString } from '@tofygo/core';
-import { ChevronLeftIcon, ChevronRightIcon, InfoIcon } from '@tofygo/icons';
-import type { TypeStyle } from '@tofygo/tokens/native';
+import { CalendarTexts, commonTexts, formatDay, monthWeeks, useCalendarView, useLocale, useMessages, weekdayIndex, weekdayNames, type CalendarPart, type CalendarProps as CoreCalendarProps, type CalendarSize, type DayString } from '@ds/core';
+import { ChevronLeftIcon, ChevronRightIcon, InfoIcon } from '@ds/icons';
+import type { TypeStyle } from '@ds/tokens/native';
 import { Heading } from '../Heading/Heading.tsx';
 import { Icon } from '../Icon/Icon.tsx';
 import { IconButton } from '../IconButton/IconButton.tsx';
 import { SegmentedControl } from '../SegmentedControl/SegmentedControl.tsx';
-import { useTokens } from '../TofyProvider/context.ts';
+import { useTokens } from '../AppProvider/context.ts';
 import { announce, useLiveRegion } from '../internal/announce.ts';
 import { useUpTo } from '../internal/container.tsx';
 import { LineBox } from '../internal/line-box.tsx';
@@ -79,7 +79,8 @@ export function Calendar({ label, value, defaultValue, onChange, min, max, isUna
         />
       )}
       <View style={{ gap: token.gap, marginHorizontal: narrow ? 0 : -short / 2 }}>
-        <View style={[styles.row, { gap: token.gap }]}>
+        {/* Dar kapta aralığı butonların kendi payı verir: geniş yazıda uzun ay adı bölünmez. */}
+        <View style={[styles.row, { gap: narrow ? 0 : token.gap }]}>
           <IconButton icon={ChevronLeftIcon} label={part === 'day' ? messages.previousMonth : common.previous} size="md" disabled={!view.canPrevious} onPress={() => turn(-1)} />
           <View style={styles.cell} {...titleRegion}>
             <Heading level={3} size="card" align="center">
@@ -221,8 +222,7 @@ function Face({ size, name, hint, selected, today, closed, unavailable, onPress,
       accessibilityHint={hint}
       onPress={onPress}
       inactive={closed}
-      sound={unavailable ? null : 'select'}
-      haptic={unavailable ? null : 'tap'}
+      moment={unavailable ? null : 'select'}
       pressedFill={unavailable ? 'transparent' : token.pressed}
       radius={radius + inset}
       line={inset}

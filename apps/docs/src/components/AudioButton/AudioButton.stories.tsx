@@ -1,5 +1,5 @@
-import { audioButtonSizes } from '@tofygo/core';
-import { AudioButton, Card, Grid, Image, Stack, Surface, Text, TofyProvider } from '@tofygo/ui';
+import { audioButtonSizes } from '@ds/core';
+import { AudioButton, Card, Grid, Image, Stack, Surface, Text, AppProvider } from '@ds/ui';
 import { silentAudio } from '../../media/demo-sound.ts';
 import { words } from '../../media/index.ts';
 import type { Meta, StoryObj } from '../../story.ts';
@@ -13,9 +13,9 @@ const meta = {
   args: { text: 'umbrella', source: 'umbrella.mp3' },
   decorators: [
     (Story) => (
-      <TofyProvider createAudio={word}>
+      <AppProvider createAudio={word}>
         <Story />
-      </TofyProvider>
+      </AppProvider>
     ),
   ],
   parameters: { center: true },
@@ -40,9 +40,9 @@ export const Slow: Story = {
 /** Ses gelmezse buton susmaz: ne olduğunu ve ne yapılacağını söyler. */
 export const NoSound: Story = {
   render: () => (
-    <TofyProvider createAudio={(_source, emit) => ({ play: () => emit({ type: 'error' }), pause: () => {}, seek: () => {}, setRate: () => {}, dispose: () => {} })}>
+    <AppProvider createAudio={(_source, emit) => ({ play: () => emit({ type: 'error' }), pause: () => {}, seek: () => {}, setRate: () => {}, dispose: () => {} })}>
       <AudioButton text="umbrella" source="umbrella.mp3" />
-    </TofyProvider>
+    </AppProvider>
   ),
 };
 
@@ -51,7 +51,7 @@ export const Overview: Story = {
   render: () => (
     <Stack gap="lg">
       <Grid itemWidth="lg">
-        <Surface tone="sun" paw="top-right" rounded>
+        <Surface tone="notice" emblem="top-right" rounded>
           <Stack gap="sm">
             <Image source={words.umbrella} alt="An umbrella" ratio="4:3" fit="contain" corner="none" />
             <Text size="word" align="center">

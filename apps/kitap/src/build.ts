@@ -11,6 +11,7 @@ import { gzipSync } from 'node:zlib';
 import { parseArgs } from 'node:util';
 import { build, transform } from 'esbuild';
 import { root } from '../../../scripts/lib/components.ts';
+import { emblemFile } from './amblem.ts';
 import { read } from './kitap.ts';
 import { missing, shell } from './kabuk.ts';
 import { fold, icon, missingPictures, render, setMarks, type Page } from './markdown.ts';
@@ -44,8 +45,8 @@ const rendered = pages.map((page) => {
 });
 
 // ─── Stil ve betik ─────────────────────────────────────────────────
-const art = `${root}packages/art/assets/`;
-const inside = (text: string) => text.replace(/tg\(([\w.-]+)\)/g, (_, id: string) => valueOf(id).replace(' ', ''));
+const art = `${root}packages/art/generated/assets/`;
+const inside = (text: string) => text.replace(/token\(([\w.-]+)\)/g, (_, id: string) => valueOf(id).replace(' ', ''));
 const site = inside(readFileSync(new URL('./site.css', import.meta.url), 'utf8'));
 const fonts = readFileSync(`${art}font/fonts.css`, 'utf8').replaceAll('url("./', 'url("');
 const tokens = prune(readFileSync(`${root}packages/tokens/dist/tokens.css`, 'utf8'), [site, ...rendered.map(({ html }) => html)].join('\n'));
@@ -60,8 +61,8 @@ cpSync(`${art}lockup/horizontal-on-dark.svg`, `${out}varlik/logo-koyu.svg`);
 cpSync(`${art}logo/mono-light.svg`, `${out}varlik/logo-beyaz.svg`);
 cpSync(`${art}app-icon/favicon.svg`, `${out}varlik/favicon.svg`);
 cpSync(`${art}app-icon/apple-touch-icon.png`, `${out}varlik/apple-touch-icon.png`);
-cpSync(`${art}paw/paw.svg`, `${out}varlik/pati.svg`);
-cpSync(`${root}packages/motion/assets/svg/hello.svg`, `${out}varlik/hello.svg`);
+write('varlik/pati.svg', emblemFile);
+cpSync(`${root}packages/motion/generated/assets/svg/hello.svg`, `${out}varlik/hello.svg`);
 cpSync(`${root}kitap/.gitbook/assets`, `${out}gorsel`, { recursive: true });
 
 // ─── Yazım ─────────────────────────────────────────────────────────
@@ -78,7 +79,7 @@ for (const [index, { page, up, html: body, headings }] of rendered.entries()) {
   write(page.path, readFileSync(`${root}kitap/${page.path}`, 'utf8').replaceAll('.gitbook/assets/', 'gorsel/'));
 }
 const lost: Page = missing();
-publish('404.html', shell({ page: lost, up: options.taban, body: `<p>Menüden bir bölüm seçin ya da arayın.</p><p><a class="git" data-ton="passport" href="${options.taban}"><span><strong>Kapağa dönün</strong><span>Bütün bölümler orada.</span></span>${icon('arrow-right')}</a></p><p class="kayip"><img src="${options.taban}gorsel/tofy/peek-in.svg" alt="Tofy kenardan merakla bakıyor." width="512" height="512" loading="lazy"></p>`, headings: [], pages, previous: undefined, next: undefined, css, js }));
+publish('404.html', shell({ page: lost, up: options.taban, body: `<p>Menüden bir bölüm seçin ya da arayın.</p><p><a class="git" data-ton="brand" href="${options.taban}"><span><strong>Kapağa dönün</strong><span>Bütün bölümler orada.</span></span>${icon('arrow-right')}</a></p><p class="kayip"><img src="${options.taban}gorsel/tofy/peek-in.svg" alt="Tofy kenardan merakla bakıyor." width="512" height="512" loading="lazy"></p>`, headings: [], pages, previous: undefined, next: undefined, css, js }));
 
 // Arama dizini: başlık, açıklama, bölümler. İlk aramada bir kez iner.
 const index = rendered.map(({ page, headings, questions }) => [page.title, page.slug, page.description, page.group, page.tone, [...headings, ...questions].map(({ id, text }) => [id, text]), page.keywords.map(fold).join(' ')]);

@@ -1,11 +1,11 @@
-import type { IconData } from '@tofygo/icons';
-import type { ContentLanguage, ControlSize, FieldProps } from './shared.ts';
+import type { IconData } from '@ds/icons';
+import type { ContentLanguage, ControlSize, FieldProps, ShapedProps } from './shared.ts';
 
 export const textFieldKinds = ['text', 'email', 'phone', 'url'] as const;
 export type TextFieldKind = (typeof textFieldKinds)[number];
 
 /** Kısa yazı alanı. */
-export interface TextFieldProps extends FieldProps {
+export interface TextFieldProps extends FieldProps, ShapedProps {
   /** Yazılan. Verilirse siz yönetirsiniz. */
   value?: string | undefined;
   /** İlk yazı. */

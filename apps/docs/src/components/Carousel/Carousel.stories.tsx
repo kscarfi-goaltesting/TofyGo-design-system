@@ -1,9 +1,9 @@
-import type { SurfaceTone } from '@tofygo/core';
-import { Card, Carousel, Heading, Stack, Stamp, Surface, Text, type CityName } from '@tofygo/ui';
+import type { SurfaceTone } from '@ds/core';
+import { Card, Carousel, Heading, Stack, Stamp, Surface, Text, type CityName } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const City = ({ city, name, tone }: { city: CityName; name: string; tone: SurfaceTone }) => (
-  <Surface tone={tone} paw="bottom-right" rounded>
+  <Surface tone={tone} emblem="bottom-right" rounded>
     <Stack gap="md" align="start">
       <Stamp city={city} size="lg" decorative />
       <Heading level={3} size="title">
@@ -13,11 +13,11 @@ const City = ({ city, name, tone }: { city: CityName; name: string; tone: Surfac
   </Surface>
 );
 const cities = [
-  { id: 'istanbul', label: 'Istanbul', content: <City city="istanbul" name="Istanbul" tone="sun" /> },
-  { id: 'london', label: 'London', content: <City city="london" name="London" tone="lilac" /> },
-  { id: 'tokyo', label: 'Tokyo', content: <City city="tokyo" name="Tokyo" tone="coral" /> },
-  { id: 'cairo', label: 'Cairo', content: <City city="cairo" name="Cairo" tone="mint" /> },
-  { id: 'new-york', label: 'New York', content: <City city="new-york" name="New York" tone="dusk" /> },
+  { id: 'istanbul', label: 'Istanbul', content: <City city="istanbul" name="Istanbul" tone="notice" /> },
+  { id: 'london', label: 'London', content: <City city="london" name="London" tone="calm" /> },
+  { id: 'tokyo', label: 'Tokyo', content: <City city="tokyo" name="Tokyo" tone="play" /> },
+  { id: 'cairo', label: 'Cairo', content: <City city="cairo" name="Cairo" tone="success" /> },
+  { id: 'new-york', label: 'New York', content: <City city="new-york" name="New York" tone="welcome" /> },
 ];
 const tips = [
   ['listen', 'Listen together', 'Play the word once more and say it with your child.'],

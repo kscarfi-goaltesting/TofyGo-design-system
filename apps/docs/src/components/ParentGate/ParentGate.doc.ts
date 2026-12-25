@@ -11,11 +11,11 @@ export default {
   anatomy: {
     story: 'Overview',
     parts: [
-      { name: 'Başlık', selector: '.tg-overlay__title', text: 'Çocuğa ne yapacağını söyler: bir yetişkine sor.' },
-      { name: 'Açıklama', selector: '.tg-overlay__body', text: 'Kapının arkasında ne olduğu, tek cümle.' },
-      { name: 'Soru', selector: '.tg-parent-gate__ask', text: 'Çarpım tablosunda olmayan iki sayı. Her açılışta değişir.' },
-      { name: 'Tuşlar', selector: '.tg-number-pad__keys', text: 'Üç sütun rakam, silme ve onay.' },
-      { name: 'Kapatma butonu', selector: '.tg-overlay__close', text: 'Çocuk buradan tek dokunuşla geri döner.' },
+      { name: 'Başlık', selector: '.ds-overlay__title', text: 'Çocuğa ne yapacağını söyler: bir yetişkine sor.' },
+      { name: 'Açıklama', selector: '.ds-overlay__body', text: 'Kapının arkasında ne olduğu, tek cümle.' },
+      { name: 'Soru', selector: '.ds-parent-gate__ask', text: 'Çarpım tablosunda olmayan iki sayı. Her açılışta değişir.' },
+      { name: 'Tuşlar', selector: '.ds-number-pad__keys', text: 'Üç sütun rakam, silme ve onay.' },
+      { name: 'Kapatma butonu', selector: '.ds-overlay__close', text: 'Çocuk buradan tek dokunuşla geri döner.' },
     ],
   },
   rules: [
@@ -36,7 +36,7 @@ export default {
   motion: {
     story: 'Default',
     moments: [
-      { when: 'Açılınca', what: 'Pencere yukarı süzülür, dar ekranda alttan gelir.', tokens: ['motion.open', 'motion.fade'] },
+      { when: 'Açılınca', what: 'Pencere onu açan butonun yönünden büyür. Dar ekranda alttan gelir.', tokens: ['motion.open', 'motion.sheet', 'motion.fade'] },
       { when: 'Tuşa basınca', what: 'Tuş koyulaşır, bırakınca izi yavaşça silinir.', tokens: ['motion.press-in', 'motion.trace'] },
     ],
   },

@@ -1,5 +1,5 @@
-import { CalendarIcon, CheckIcon, ListenIcon, MapPointIcon, MicrophoneIcon, NotYetIcon, PassportIcon, StarIcon } from '@tofygo/icons';
-import { Icon, Stack, Text } from '@tofygo/ui';
+import { CalendarIcon, CheckIcon, ListenIcon, MapPointIcon, MicrophoneIcon, NotYetIcon, PassportIcon, StarIcon } from '@ds/icons';
+import { Icon, Stack, Text } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 export default {

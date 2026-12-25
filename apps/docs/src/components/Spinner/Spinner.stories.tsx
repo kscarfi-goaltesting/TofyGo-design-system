@@ -1,5 +1,5 @@
-import { spinnerSizes } from '@tofygo/core';
-import { Spinner, Stack } from '@tofygo/ui';
+import { spinnerSizes } from '@ds/core';
+import { Spinner, Stack } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const meta = {

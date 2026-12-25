@@ -1,22 +1,22 @@
-.toes {
+.segments {
   display: flex;
-  gap: var(--tg-space-xs);
+  gap: var(--ds-space-xs);
 }
 
-.toe {
-  inline-size: var(--tg-size-icon-md);
+.segment {
+  inline-size: var(--ds-size-icon-md);
   aspect-ratio: 3 / 4;
   border-radius: 50%;
-  background-color: var(--tg-fill-progress-full);
-  animation: toe-land var(--tg-motion-place) both;
+  background-color: var(--ds-fill-progress-full);
+  animation: segment-land var(--ds-motion-place) both;
 
   /* Her parmak bir öncekinden biraz sonra basar. */
-  animation-delay: calc(var(--toe) * var(--tg-delay-toe));
+  animation-delay: calc(var(--segment) * var(--ds-delay-segment));
 }
 
-@keyframes toe-land {
+@keyframes segment-land {
   from {
     opacity: 0;
-    transform: translateY(calc(var(--tg-offset-enter) * -1)) scale(var(--tg-scale-lifted));
+    transform: translateY(calc(var(--ds-offset-enter) * -1)) scale(var(--ds-scale-lifted));
   }
 }

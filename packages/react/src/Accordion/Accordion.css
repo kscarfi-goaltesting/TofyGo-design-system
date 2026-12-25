@@ -1,35 +1,35 @@
-.tg-accordion {
+.ds-accordion {
   min-inline-size: 0;
-  color: var(--tg-accordion-text-default);
-  --_height: var(--tg-accordion-height-md);
-  --_gap: var(--tg-accordion-gap-md);
-  --_title: var(--tg-accordion-title-md);
+  color: var(--ds-accordion-text-default);
+  --_height: var(--ds-accordion-height-md);
+  --_gap: var(--ds-accordion-gap-md);
+  --_title: var(--ds-accordion-title-md);
 }
 
-.tg-accordion:where([data-size='lg']) {
-  --_height: var(--tg-accordion-height-lg);
-  --_gap: var(--tg-accordion-gap-lg);
-  --_title: var(--tg-accordion-title-lg);
+.ds-accordion:where([data-size='lg']) {
+  --_height: var(--ds-accordion-height-lg);
+  --_gap: var(--ds-accordion-gap-lg);
+  --_title: var(--ds-accordion-title-lg);
 }
 
-.tg-accordion__item:where(:not(:first-child)) {
-  border-block-start: var(--tg-line-width-divider) solid var(--tg-accordion-line);
+.ds-accordion__item:where(:not(:first-child)) {
+  border-block-start: var(--ds-line-width-divider) solid var(--ds-accordion-line);
 }
 
-.tg-accordion__heading {
+.ds-accordion__heading {
   margin: 0;
   font: inherit;
 }
 
 /* Yazı kabın öbür içeriğiyle hizalıdır; basılı zemin iki yana taşar. Satır yerinden oynamaz, yalnızca tonu değişir. */
-.tg-accordion__trigger {
+.ds-accordion__trigger {
   display: flex;
   gap: var(--_gap);
   align-items: center;
-  inline-size: calc(100% + 2 * var(--tg-accordion-bleed));
+  inline-size: calc(100% + 2 * var(--ds-accordion-bleed));
   min-block-size: var(--_height);
-  margin: var(--tg-accordion-row-gap) calc(-1 * var(--tg-accordion-bleed));
-  padding: var(--tg-accordion-padding-block) var(--tg-accordion-bleed);
+  margin: var(--ds-accordion-row-gap) calc(-1 * var(--ds-accordion-bleed));
+  padding: var(--ds-accordion-padding-block) var(--ds-accordion-bleed);
   border: 0;
   border-radius: var(--_radius);
   background: none;
@@ -37,38 +37,38 @@
   font: var(--_title);
   text-align: start;
   transform: none;
-  --_radius: var(--tg-accordion-radius);
-  --_pressed: var(--tg-accordion-pressed);
+  --_radius: var(--ds-accordion-radius);
+  --_pressed: var(--ds-accordion-pressed);
 }
 
-.tg-accordion__trigger:where([data-disabled]) {
-  color: var(--tg-accordion-text-disabled);
+.ds-accordion__trigger:where([data-disabled]) {
+  color: var(--ds-accordion-text-disabled);
 }
 
-.tg-accordion__icon {
+.ds-accordion__icon {
   flex: none;
 }
 
-.tg-accordion__trigger:where(:not([data-disabled])) > .tg-accordion__icon {
-  color: var(--tg-accordion-icon-default);
+.ds-accordion__trigger:where(:not([data-disabled])) > .ds-accordion__icon {
+  color: var(--ds-accordion-icon-default);
 }
 
-.tg-accordion__trigger:where(:not([data-disabled])) > .tg-section__arrow {
-  color: var(--tg-accordion-arrow);
+.ds-accordion__trigger:where(:not([data-disabled])) > .ds-section__arrow {
+  color: var(--ds-accordion-arrow);
 }
 
-.tg-accordion__title {
+.ds-accordion__title {
   flex: 1 1 0%;
   min-inline-size: 0;
   overflow-wrap: break-word;
 }
 
-.tg-accordion__content {
-  padding-block-end: var(--tg-accordion-content-gap);
+.ds-accordion__content {
+  padding-block-end: var(--ds-accordion-content-gap);
 }
 
 @media (forced-colors: active) {
-  .tg-accordion__trigger:where([data-disabled]) {
+  .ds-accordion__trigger:where([data-disabled]) {
     color: GrayText;
   }
 }

@@ -92,19 +92,64 @@ test('canlı örneklerin kapak görseli var', () => {
     for (const [, url] of source.matchAll(/\{% embed url="([^"]+)" %\}/g)) {
       if (!url!.startsWith(address)) problems.push(`${path}: ${url} sitenin dışında`);
       const story = new URL(url!).searchParams.get('id');
-      const has = (end: string) => existsSync(`${folder}.gitbook/assets/kapak/${story}${end}.webp`);
+      const has = (end: string) => existsSync(`${folder}.gitbook/assets/kapak/${story}${end}.png`);
       // Telefon kapağıyla aynı olan geniş ya da native kapak saklanmaz.
       const own = url!.includes('/native/') ? '-native' : '';
       const ends = [...(has(own) ? [own, `${own}-koyu`] : ['-dar', '-dar-koyu']), ...(own ? [] : ['-dar', '-dar-koyu'])];
-      for (const end of ends) if (!has(end)) problems.push(`${path}: kapak/${story}${end}.webp yok`);
+      for (const end of ends) if (!has(end)) problems.push(`${path}: kapak/${story}${end}.png yok`);
     }
   collect(problems);
 });
 
-test('çekilen görsellerin toplamı 12 MB altında', () => {
+test('yan yana duran ekranların kapakları aynı boydadır: başlıklar ve butonlar tek satırda kalır', () => {
+  const problems: string[] = [];
+  let compared = 0;
+  for (const page of pages) {
+    const rows = [...page.source.matchAll(/\{% columns %\}[\s\S]*?\{% endcolumns %\}/g)].map(([row]) => [...row.matchAll(/\{% embed url="([^"]+)" %\}/g)].map(([, url]) => new URL(url!).searchParams.get('id')!)).filter((stories) => stories.length > 1);
+    if (rows.length === 0) continue;
+    const boxes = new Map([...render(page, byPath, '/').html.matchAll(/<div class="canli" data-adres="[^"]*?id=([\w-]+)[^>]*>(.*?)<\/div>/gs)].map(([, story, inner]) => [story!, /class="dar"><img [^>]*width="(\d+)" height="(\d+)"/.exec(inner!)?.slice(1).join('×')]));
+    for (const stories of rows) {
+      compared += stories.length;
+      if (new Set(stories.map((story) => boxes.get(story) ?? 'ölçü yok')).size > 1 || !boxes.get(stories[0]!)) problems.push(`${page.path}: ${stories.map((story) => `${story} ${boxes.get(story)}`).join(', ')}`);
+    }
+  }
+  collect(problems);
+  assert.ok(compared >= 3, 'ilk sayfada yan yana üç canlı ekran durur');
+});
+
+test('Bileşenler kartındaki parçalar kendi oranını taşır: aynı yükseklikte dizilir, kenar payı kesilir', () => {
+  const { html } = render(byPath.get('README.md')!, byPath, '/');
+  const pieces = [...html.matchAll(/<span style="--oran:([\d.]+);--pay:([\d.]+)%"><img [^>]*width="(\d+)" height="(\d+)"/g)].map(([, ...values]) => values.map(Number));
+  assert.equal(pieces.length, 3);
+  for (const [ratio, edge, width, height] of pieces as [number, number, number, number][]) {
+    const inner = width / (1 + (2 * edge) / 100);
+    assert.ok(Math.abs(width - inner - 48) < 0.1, `pay iki yanda 24 px: ${(width - inner) / 2}`);
+    assert.ok(Math.abs(inner / ratio - (height - 48)) < 1, `oran ${ratio}, görsel ${width}×${height}`);
+  }
+});
+
+test('koyu temada sarı, yeşil, mercan ve kâğıt kart ışıklı kalır; öteki kartlar sayfanın temasındadır', () => {
+  const tones = (path: string, name: 'kart' | 'git') =>
+    [...render(byPath.get(path)!, byPath, '/').html.matchAll(new RegExp(`<a class="${name}"[^>]*>`, 'g'))].map(([tag]) => `${/data-ton="([^"]+)"/.exec(tag)![1]}${/ data-lit[ >]/.test(tag) ? ' ışıklı' : ''}`);
+  const all = (name: 'kart' | 'git', paths: string[]) => [...new Set(paths.flatMap((path) => tones(path, name)))].sort();
+  const lit = ['notice ışıklı', 'play ışıklı', 'record ışıklı', 'success ışıklı'];
+  const isLit = (tone: string) => /^(notice|play|record|success)/.test(tone);
+  assert.deepEqual(all('kart', ['README.md']).filter((tone) => tone.endsWith('ışıklı')), ['play ışıklı', 'success ışıklı']);
+  assert.deepEqual(all('kart', ['temeller/README.md', 'bilesenler/README.md', 'metin/README.md']).filter(isLit), lit);
+  const links = all('git', pages.map(({ path }) => path));
+  assert.deepEqual(links.filter(isLit), lit);
+  const themed = links.filter((tone) => /^(brand|calm|finale|page|welcome)/.test(tone));
+  assert.ok(themed.length > 1 && themed.every((tone) => !tone.endsWith('ışıklı')), themed.join(', '));
+  // Zemini renkli olmayan kart: tonu yalnızca küçük işaretindedir, kendisi sayfanın temasında kalır.
+  const plain = pages.flatMap(({ path }) => (path === 'README.md' ? [] : [...render(byPath.get(path)!, byPath, '/').html.matchAll(/<a class="kart" data-tur="(?:yazi|resim)"[^>]*>/g)].map(([tag]) => tag)));
+  assert.ok(plain.length > 0);
+  assert.deepEqual(plain.filter((tag) => tag.includes('data-lit')), []);
+});
+
+test('çekilen görsellerin toplamı 24 MB altında', () => {
   const assets = `${folder}.gitbook/assets/`;
-  const total = (readdirSync(assets, { recursive: true }) as string[]).filter((name) => name.endsWith('.webp')).reduce((sum, name) => sum + statSync(assets + name).size, 0);
-  assert.ok(total < 12 * 1024 * 1024, `${(total / 1024 / 1024).toFixed(1)} MB`);
+  const total = (readdirSync(assets, { recursive: true }) as string[]).filter((name) => name.endsWith('.png')).reduce((sum, name) => sum + statSync(assets + name).size, 0);
+  assert.ok(total < 24e6, `${(total / 1e6).toFixed(1)} MB`);
 });
 
 test('elle yazılan sayfalarda her sayfanın görseli var, cümle en çok 22 kelime, uzun tire yok', () => {

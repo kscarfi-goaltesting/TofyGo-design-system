@@ -1,7 +1,7 @@
 ---
 description: "Arayüzün dilini değiştirir; üç dile kadar hepsi görünür, fazlası listededir."
 icon: pen-to-square
-tone: lilac
+tone: calm
 keywords:
   - "LanguageSwitch"
   - "dil seçimi dil değiştirme"
@@ -65,7 +65,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/language-switch/own-name-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/language-switch/own-name-yap.webp" alt="Yap: Türkçe’nin adı Türkçe yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/language-switch/own-name-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/language-switch/own-name-yap.png" alt="Yap: Türkçe’nin adı Türkçe yazıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Türkçe’nin adı Türkçe yazıyor.
@@ -75,7 +75,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/language-switch/own-name-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/language-switch/own-name-yapma.webp" alt="Yapma: Türkçe’nin adı İngilizce yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/language-switch/own-name-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/language-switch/own-name-yapma.png" alt="Yapma: Türkçe’nin adı İngilizce yazıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Türkçe’nin adı İngilizce yazıyor.
@@ -89,7 +89,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/language-switch/no-flags-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/language-switch/no-flags-yap.webp" alt="Yap: Dilin adı yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/language-switch/no-flags-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/language-switch/no-flags-yap.png" alt="Yap: Dilin adı yazıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Dilin adı yazıyor.
@@ -99,7 +99,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/language-switch/no-flags-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/language-switch/no-flags-yapma.webp" alt="Yapma: Dilin yerine bayrak duruyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/language-switch/no-flags-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/language-switch/no-flags-yapma.png" alt="Yapma: Dilin yerine bayrak duruyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Dilin yerine bayrak duruyor.
@@ -113,7 +113,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/language-switch/app-language-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/language-switch/app-language-yap.webp" alt="Yap: Uygulamanın dili seçiliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/language-switch/app-language-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/language-switch/app-language-yap.png" alt="Yap: Uygulamanın dili seçiliyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Uygulamanın dili seçiliyor.
@@ -123,7 +123,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/language-switch/app-language-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/language-switch/app-language-yapma.webp" alt="Yapma: Öğrenilen dil aynı parçayla seçiliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/language-switch/app-language-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/language-switch/app-language-yapma.png" alt="Yapma: Öğrenilen dil aynı parçayla seçiliyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Öğrenilen dil aynı parçayla seçiliyor.
@@ -137,7 +137,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/language-switch/show-two-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/language-switch/show-two-yap.webp" alt="Yap: İki dil yan yana."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/language-switch/show-two-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/language-switch/show-two-yap.png" alt="Yap: İki dil yan yana."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** İki dil yan yana.
@@ -147,7 +147,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/language-switch/show-two-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/language-switch/show-two-yapma.webp" alt="Yapma: İki dil listenin arkasında."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/language-switch/show-two-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/language-switch/show-two-yapma.png" alt="Yapma: İki dil listenin arkasında."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** İki dil listenin arkasında.
@@ -163,7 +163,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/language-switch/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/language-switch/parcalar.webp" alt="LanguageSwitch bileşeninin numaralı parçaları: 1 Etiket, 2 Dil, 3 Seçili zemin"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/language-switch/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/language-switch/parcalar.png" alt="LanguageSwitch bileşeninin numaralı parçaları: 1 Etiket, 2 Dil, 3 Seçili zemin"></picture></figure>
 
 {% endcolumn %}
 
@@ -189,7 +189,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | Durum | Ne olur |
 | --- | --- |
 | **Kaç dil** | İki ve üç dil SegmentedControl, dört ve fazlası Select olur. Karar kendiliğinden verilir. |
-| **Değer** | Seçimi saklamaz ve uygulamanın dilini kendi değiştirmez. Kodu alıp TofyProvider’a `locale` olarak sen verirsin. |
+| **Değer** | Seçimi saklamaz ve uygulamanın dilini kendi değiştirmez. Kodu alıp AppProvider’a `locale` olarak sen verirsin. |
 | **Çocuk ekranı** | Çocuk ekranında ParentGate’in arkasında durur. |
 | **Dar kap** | İki ya da üç dil yan yana sığmazsa alt alta iner. Yazı kesilmez. |
 | **Uzun metin** | Dilin kendi adı yazılır ve kısadır. Uzun ad alt satıra iner. |
@@ -276,7 +276,7 @@ const t = useTokens(); // bileşenin içinde
 | <kbd>Ok tuşları</kbd> | Yandaki dili seçer. |
 | <kbd>Enter</kbd> <kbd>Boşluk ya da aşağı ok</kbd> | Dört ve üstünde listeyi açar. |
 
-- Dil değişince sayfanın dili de değişmelidir: TofyProvider `lang` değerini kendisi yazar.
+- Dil değişince sayfanın dili de değişmelidir: AppProvider `lang` değerini kendisi yazar.
 
 ## Kod
 
@@ -297,7 +297,7 @@ const languages = [
 ];
 
 export default function Example() {
-  // Seçilen kodu TofyProvider'a `locale` olarak ver ve sakla: bir sonraki açılışta aynı dil gelsin.
+  // Seçilen kodu AppProvider'a `locale` olarak ver ve sakla: bir sonraki açılışta aynı dil gelsin.
   const [language, setLanguage] = useState('en');
   return <LanguageSwitch languages={languages} value={language} onChange={setLanguage} />;
 }
@@ -319,7 +319,7 @@ const languages = [
 ];
 
 export default function Example() {
-  // Seçilen kodu TofyProvider'a `locale` olarak ver ve sakla: bir sonraki açılışta aynı dil gelsin.
+  // Seçilen kodu AppProvider'a `locale` olarak ver ve sakla: bir sonraki açılışta aynı dil gelsin.
   const [language, setLanguage] = useState('en');
   return <LanguageSwitch languages={languages} value={language} onChange={setLanguage} />;
 }

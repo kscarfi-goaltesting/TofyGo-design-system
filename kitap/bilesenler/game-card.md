@@ -1,7 +1,7 @@
 ---
 description: "Oyun seçme kartı: tek renkli büyük yüzey, köşeden taşan pati izi ve oyunun adı."
 icon: gamepad
-tone: mint
+tone: success
 keywords:
   - "GameCard"
   - "oyun kartı oyun seçimi"
@@ -65,7 +65,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/game-card/when-not-locked-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/game-card/when-not-locked-yap.webp" alt="Yap: Sırası gelmemiş oyunda ne zaman açılacağı yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/game-card/when-not-locked-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/game-card/when-not-locked-yap.png" alt="Yap: Sırası gelmemiş oyunda ne zaman açılacağı yazıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Sırası gelmemiş oyunda ne zaman açılacağı yazıyor.
@@ -75,7 +75,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/game-card/when-not-locked-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/game-card/when-not-locked-yapma.webp" alt="Yapma: Kartta yalnızca kapalı olduğu yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/game-card/when-not-locked-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/game-card/when-not-locked-yapma.png" alt="Yapma: Kartta yalnızca kapalı olduğu yazıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Kartta yalnızca kapalı olduğu yazıyor.
@@ -89,7 +89,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/game-card/color-is-decor-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/game-card/color-is-decor-yap.webp" alt="Yap: Yan yana kartların rengi sırayla değişiyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/game-card/color-is-decor-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/game-card/color-is-decor-yap.png" alt="Yap: Yan yana kartların rengi sırayla değişiyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Yan yana kartların rengi sırayla değişiyor.
@@ -99,7 +99,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/game-card/color-is-decor-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/game-card/color-is-decor-yapma.webp" alt="Yapma: Biten oyunlar yeşil, kalanlar sarı."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/game-card/color-is-decor-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/game-card/color-is-decor-yapma.png" alt="Yapma: Biten oyunlar yeşil, kalanlar sarı."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Biten oyunlar yeşil, kalanlar sarı.
@@ -113,7 +113,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/game-card/short-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/game-card/short-yap.webp" alt="Yap: Açıklama ne yapılacağını kısaca söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/game-card/short-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/game-card/short-yap.png" alt="Yap: Açıklama ne yapılacağını kısaca söylüyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Açıklama ne yapılacağını kısaca söylüyor.
@@ -123,7 +123,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/game-card/short-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/game-card/short-yapma.webp" alt="Yapma: Açıklama oyunun bütün kurallarını anlatıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/game-card/short-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/game-card/short-yapma.png" alt="Yapma: Açıklama oyunun bütün kurallarını anlatıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Açıklama oyunun bütün kurallarını anlatıyor.
@@ -139,7 +139,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/game-card/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/game-card/parcalar.webp" alt="GameCard bileşeninin numaralı parçaları: 1 Yüzey, 2 İkon ya da çizim, 3 Ad, 4 Açıklama, 5 İşaret"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/game-card/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/game-card/parcalar.png" alt="GameCard bileşeninin numaralı parçaları: 1 Yüzey, 2 İkon ya da çizim, 3 Ad, 4 Açıklama, 5 İşaret"></picture></figure>
 
 {% endcolumn %}
 
@@ -168,6 +168,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Boylar** | `md` ikon üstte, yazı altta durur; ızgara içindir. `lg` satırı kaplar, yazı solda, çizim sağdadır. |
 | **Pati izi** | Yazının durmadığı köşededir: `md` boyda sağ üstte, `lg` boyda çizimin altında. Yer kalmayınca çizilmez. |
 | **Dokunulmayan kart** | `onPress` ve `href` verilmezse kart sakin zeminde durur, basılmaz ama okunur. |
+| **Koyu tema** | Açık oyunun kartı ışıklı kalır, sırası gelmemiş oyunun kartı geceye karışır. Hangi oyunun oynandığı ilk bakışta görünür. |
 | **Biten oyun** | İşaret alır ve yeniden oynanabilir. Kart darsa ya da yazı büyükse işaretin yalnızca ikonu kalır. |
 | **Uzun ad** | Ad alt satıra iner, kart uzar. |
 | **Bağlantı** | Web’de `href` verilince kart bağlantı olur. Çocuk ekranında uygulama dışına çıkan adres açılmaz. |
@@ -376,7 +377,7 @@ export default function Example() {
 | `title` (zorunlu) | `string` |  | Oyunun adı: "Flashcards". |
 | `description` | `string` |  | Kısa açıklama, en fazla sekiz kelime. |
 | `icon` | `IconData` |  | Oyunun ikonu: `MemoryGameIcon`. |
-| `word` | `'apple' \| 'backpack' \| 'ball' \| 'bench' \| 'bicycle' \| 'boots' \| 'bottle' \| 'bread' \| 'bus' \| 'camera' \| 'cheese' \| 'clock' \| 'flower' \| 'hat' \| 'ice-cream' \| 'key' \| 'lamp' \| 'letter' \| 'map' \| 'orange' \| 'suitcase' \| 'tea' \| 'ticket' \| 'umbrella'` |  | İkonun yerine duran kelime çizimi. |
+| `word` | `'letter' \| 'suitcase' \| 'map' \| 'apple' \| 'backpack' \| 'ball' \| 'bench' \| 'bicycle' \| 'boots' \| 'bottle' \| 'bread' \| 'bus' \| 'camera' \| 'cheese' \| 'clock' \| 'flower' \| 'hat' \| 'ice-cream' \| 'key' \| 'lamp' \| 'orange' \| 'tea' \| 'ticket' \| 'umbrella'` |  | İkonun yerine duran kelime çizimi. |
 | `color` | `1 \| 2 \| 3 \| 4` | `1` | Sırayla dönen dört süs rengi. |
 | `done` | `boolean` |  | Bugün oynandı. Yanında onay işareti ve "Done" yazar. |
 | `onPress` | `() => void` |  | Karta basılınca çalışır. |
@@ -412,10 +413,15 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `game-card.art.lg` | 96 px |  |
 | `game-card.description.md` | Atkinson Hyperlegible Next 400, 15/1.4 | `type.helper` |
 | `game-card.description.lg` | Atkinson Hyperlegible Next 400, 18/1.5 | `type.body` |
-| `game-card.fill.1` | açık `#ffecb3`, koyu `#4f390f` | `game.1` |
-| `game-card.fill.2` | açık `#c8f0d0`, koyu `#194829` | `game.2` |
-| `game-card.fill.3` | açık `#ffd4cc`, koyu `#5f2840` | `game.3` |
-| `game-card.fill.4` | açık `#e3ddfc`, koyu `#5b4386` | `game.4` |
+| `game-card.emblem.1` | açık `#ffe292`, koyu `#3a2462` | `tone.notice.emblem` |
+| `game-card.emblem.2` | açık `#b0e4bb`, koyu `#3a2462` | `tone.success.emblem` |
+| `game-card.emblem.3` | açık `#ffc2b7`, koyu `#3a2462` | `tone.play.emblem` |
+| `game-card.emblem.4` | açık `#d7cbf7`, koyu `#6b529b` | `fill.secondary.pressed` |
+| `game-card.emblem.waiting` | açık `#efe8fb`, koyu `#3a2462` | `fill.primary.subtlest` |
+| `game-card.fill.1` | açık `#ffecb3`, koyu `#3a2462` | `game.1` |
+| `game-card.fill.2` | açık `#c8f0d0`, koyu `#3a2462` | `game.2` |
+| `game-card.fill.3` | açık `#ffd4cc`, koyu `#3a2462` | `game.3` |
+| `game-card.fill.4` | açık `#e3ddfc`, koyu `#3a2462` | `game.4` |
 | `game-card.fill.waiting` | açık `#ffffff`, koyu `#2f1d52` | `surface.default` |
 | `game-card.gap` | 16 px | `space.sm` |
 | `game-card.height.md` | 192 px |  |
@@ -424,11 +430,6 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `game-card.max-width.lg` | 680 px | `size.content.default` |
 | `game-card.padding.md` | 20 px | `inner.xl` |
 | `game-card.padding.lg` | 24 px | `space.md` |
-| `game-card.paw.1` | açık `#ffe292`, koyu `#594112` | `tone.sun.paw` |
-| `game-card.paw.2` | açık `#b0e4bb`, koyu `#1d502e` | `tone.mint.paw` |
-| `game-card.paw.3` | açık `#ffc2b7`, koyu `#6b2f49` | `tone.coral.paw` |
-| `game-card.paw.4` | açık `#d7cbf7`, koyu `#6b529b` | `fill.secondary.pressed` |
-| `game-card.paw.waiting` | açık `#efe8fb`, koyu `#3a2462` | `fill.primary.subtlest` |
 | `game-card.radius` | 24 px | `radius.card` |
 | `game-card.text-gap` | 4 px | `inner.xs` |
 | `game-card.title.md` | Baloo 2 700, 22/1.2 | `type.card.narrow` |

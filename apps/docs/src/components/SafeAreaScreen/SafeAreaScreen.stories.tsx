@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { GamepadIcon, HomeIcon, MyJourneyIcon, PassportIcon } from '@tofygo/icons';
-import { Button, Card, Heading, NavigationBar, PageHeader, SafeAreaScreen, Stack, Text } from '@tofygo/ui';
+import { GamepadIcon, HomeIcon, MyJourneyIcon, PassportIcon } from '@ds/icons';
+import { ActionBar, Button, Card, Heading, NavigationBar, PageHeader, SafeAreaScreen, Stack, Text } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const items = [
@@ -38,8 +38,8 @@ export const Default: Story = {};
 /** Markanın büyük yüzeyi ekranın tamamını kaplar; pay yüzeyin içindedir. */
 export const BrandScreen: Story = {
   args: {
-    tone: 'passport',
-    paw: 'bottom-right',
+    tone: 'brand',
+    emblem: 'bottom-right',
     children: (
       <Stack gap="lg" align="stretch">
         <Heading level={1} size="display">Welcome to Istanbul!</Heading>
@@ -50,9 +50,9 @@ export const BrandScreen: Story = {
   },
 };
 /** Dev izin parmakları pencere olur: bir günün dört şehri. Verilen şehir kendi saatinin parmağındadır. */
-export const CityPaw: Story = {
+export const CityEmblem: Story = {
   args: {
-    paw: 'bottom-right',
+    emblem: 'bottom-right',
     city: 'istanbul',
     children: (
       <>
@@ -67,7 +67,7 @@ export const CityPaw: Story = {
 /** Alt menü ekranın kenarına kadar uzanır, güvenli payı kendi bırakır. */
 export const Overview: Story = {
   args: {
-    paw: 'top-right',
+    emblem: 'top-right',
     footer: <Tabs />,
     children: (
       <>
@@ -85,22 +85,32 @@ export const Overview: Story = {
     ),
   },
 };
+const cityList = (
+  <>
+    <PageHeader title="My cities" />
+    {cities.map((city) => (
+      <Card key={city}>
+        <Heading level={2} size="card">
+          {city}
+        </Heading>
+      </Card>
+    ))}
+  </>
+);
 /** Uzun içerik kayar, alt menü yerinde durur. */
-export const Scrolling: Story = {
+export const Scrolling: Story = { args: { scroll: true, footer: <Tabs />, children: cityList } };
+/** Ana buton alt menünün üstünde durur. İçerik kayarken ikisi de yerinde kalır. */
+export const TwoBars: Story = {
   args: {
     scroll: true,
-    footer: <Tabs />,
-    children: (
+    footer: (
       <>
-        <PageHeader title="My cities" />
-        {cities.map((city) => (
-          <Card key={city}>
-            <Heading level={2} size="card">
-              {city}
-            </Heading>
-          </Card>
-        ))}
+        <ActionBar>
+          <Button>Start the next city</Button>
+        </ActionBar>
+        <Tabs />
       </>
     ),
+    children: cityList,
   },
 };

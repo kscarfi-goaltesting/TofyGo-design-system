@@ -1,8 +1,8 @@
 import { useEffect } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { MemoryTileTexts, useMessages, type MemoryTileProps as CoreMemoryTileProps } from '@tofygo/core';
-import { useEffects, useTokens } from '../TofyProvider/context.ts';
+import { MemoryTileTexts, useMessages, useMoment, type MemoryTileProps as CoreMemoryTileProps } from '@ds/core';
+import { useTokens } from '../AppProvider/context.ts';
 import { announce } from '../internal/announce.ts';
 import { useUpTo } from '../internal/container.tsx';
 import { Flip, useTurn } from '../internal/flip.tsx';
@@ -11,20 +11,20 @@ import { animate, fade } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { PressBox } from '../internal/press.tsx';
 import { StateLayer } from '../internal/StateLayer.tsx';
-import { FaceBadge, FacePaw, faceState, pat, WordFace } from '../internal/word-face.tsx';
+import { FaceBadge, FaceEmblem, faceState, pat, WordFace } from '../internal/word-face.tsx';
 
 export interface MemoryTileProps extends CoreMemoryTileProps, NativeProps {}
 
 export function MemoryTile({ text, word, source, position, status, onPress, size = 'md', testID, style, ref }: MemoryTileProps) {
   const messages = useMessages(MemoryTileTexts);
   const t = useTokens();
-  const effects = useEffects();
+  const moment = useMoment();
   const token = t.memoryTile;
   const upTo = useUpTo(token.maxWidth[size]);
   const open = status !== 'hidden';
-  // Sonradan açılan taş önce döner, sonra basar. Eşi o dönerken bekler: ikisi iki pati gibi arka arkaya basar.
+  // Sonradan açılan taş önce döner, sonra basar. Eşi o dönerken bekler: ikisi iki amblem gibi arka arkaya basar.
   const { turning, from, cut } = useTurn(status, t.motion.flipSmall, (before) => {
-    if (status === 'matched' && before === 'hidden') effects.sound('match');
+    if (status === 'matched' && before === 'hidden') moment('match');
   });
   const matched = status === 'matched' && !turning;
   const { wordFace } = useLitTokens(matched);
@@ -49,7 +49,7 @@ export function MemoryTile({ text, word, source, position, status, onPress, size
           testID={testID}
           onPress={onPress}
           inactive={open}
-          sound="card-flip"
+          moment="card-flip"
           pressedFill="transparent"
           radius={radius}
           aria-label={name}
@@ -60,7 +60,7 @@ export function MemoryTile({ text, word, source, position, status, onPress, size
             motion={t.motion.flipSmall}
             front={
               <View style={[face, { backgroundColor: token.back.fill }]}>
-                <FacePaw color={token.back.paw} radius={radius - line} />
+                <FaceEmblem color={token.back.emblem} radius={radius - line} />
               </View>
             }
             back={

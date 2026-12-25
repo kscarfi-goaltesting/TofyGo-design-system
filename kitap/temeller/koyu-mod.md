@@ -1,7 +1,7 @@
 ---
 description: "Gece treninde de aynı ekran: aynı yer, aynı anlam, dinlenen göz."
 icon: moon
-tone: night
+tone: finale
 keywords:
   - "dark mode"
   - "koyu tema"
@@ -17,13 +17,13 @@ Yerleşim kıpırdamaz, yalnızca renk değişir.
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/temel/koyu-mod/ekran-acik-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/koyu-mod/ekran-acik.webp" alt="Soru ekranı, açık tema"></picture><figcaption><p>Açık</p></figcaption></figure>
+<figure><picture><source srcset="../.gitbook/assets/temel/koyu-mod/ekran-acik-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/koyu-mod/ekran-acik.png" alt="Soru ekranı, açık tema"></picture><figcaption><p>Açık</p></figcaption></figure>
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/temel/koyu-mod/ekran-koyu-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/koyu-mod/ekran-koyu.webp" alt="Aynı soru ekranı, koyu tema"></picture><figcaption><p>Koyu</p></figcaption></figure>
+<figure><picture><source srcset="../.gitbook/assets/temel/koyu-mod/ekran-koyu-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/koyu-mod/ekran-koyu.png" alt="Aynı soru ekranı, koyu tema"></picture><figcaption><p>Koyu</p></figcaption></figure>
 
 {% endcolumn %}
 {% endcolumns %}
@@ -40,9 +40,19 @@ Sayfa, bölüm ve kart sırayla bir ton aydınlanır. Gölge kullanılmaz.
 
 <figure><img src="../.gitbook/assets/sema/koyu-mod/yukselen.svg" alt="Sayfa, bölüm, kart ve seçili yüzey, açık ve koyu temada"></figure>
 
-## Yüzeyler
+## Oda kararır, kart ışıklı kalır
 
-Renkli yüzeylerin koyu karşılığı. Passport, Night ve Street Light iki temada da kendisi kalır.
+Koyu temada zemin gece olur. Sarı, yeşil, mercan ve kâğıt kart açık temanın rengini taşır.
+
+<figure><picture><source srcset="../.gitbook/assets/temel/koyu-mod/isikli-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/koyu-mod/isikli.png" alt="Koyu zeminde sarı ve yeşil oyun kartı, sonuçlanan iki şık ve konuşma balonu ışıklı; sırası gelmeyen oyun ile bekleyen şık koyu"></picture></figure>
+
+Karartılmış sarı ve mercan çamura döner, o yüzden kart karartılmaz. Sırası gelmemiş oyun ve bekleyen şık koyu kalır: ışığı henüz yanmamıştır.
+
+Kendi kartınızda `Surface` kullanın. Tonu ışıklı tutma işi onundur.
+
+## Tam ekran yüzeyler
+
+Bütün ekranı kaplayan zemin geceye döner. Passport, Night ve Street Light iki temada da kendisi kalır.
 
 <figure><img src="../.gitbook/assets/sema/koyu-mod/yuzeyler.svg" alt="On yüzey tonu, sol yarısı açık, sağ yarısı koyu temada"></figure>
 
@@ -50,14 +60,14 @@ Renkli yüzeylerin koyu karşılığı. Passport, Night ve Street Light iki tema
 
 Açık ekranın içinde koyu bir yüzey olabilir. İçindeki bileşen kendiliğinden uyum sağlar.
 
-<figure><picture><source srcset="../.gitbook/assets/temel/koyu-mod/ic-ice-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/koyu-mod/ic-ice.webp" alt="Açık kartın içinde koyu bir yüzey ve sarı buton"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/temel/koyu-mod/ic-ice-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/koyu-mod/ic-ice.png" alt="Açık kartın içinde koyu bir yüzey ve sarı buton"></picture></figure>
 
 ## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/temel/koyu-mod/elle-renk-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/koyu-mod/elle-renk-yap.webp" alt="Yap: Koyu yüzeyin içi temaya bırakılıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/temel/koyu-mod/elle-renk-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/koyu-mod/elle-renk-yap.png" alt="Yap: Koyu yüzeyin içi temaya bırakılıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Koyu yüzeyin içi temaya bırakılıyor.
@@ -67,7 +77,7 @@ Açık ekranın içinde koyu bir yüzey olabilir. İçindeki bileşen kendiliği
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/temel/koyu-mod/elle-renk-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/koyu-mod/elle-renk-yapma.webp" alt="Yapma: Koyu yüzeye elle renk verilmiş, yazı kayboluyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/temel/koyu-mod/elle-renk-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/koyu-mod/elle-renk-yapma.png" alt="Yapma: Koyu yüzeye elle renk verilmiş, yazı kayboluyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Koyu yüzeye elle renk verilmiş, yazı kayboluyor.
@@ -84,9 +94,9 @@ Ayar tek yerde durur. Aynı prop iki platformda da çalışır.
 
 {% code title="React ve React Native" %}
 ```tsx
-<TofyProvider theme="auto" contrast="auto">
+<AppProvider theme="auto" contrast="auto">
   <App />
-</TofyProvider>
+</AppProvider>
 ```
 {% endcode %}
 

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Checkbox, Stack } from '@tofygo/ui';
+import { Button, Checkbox, Stack } from '@ds/ui';
 
 export default function Example() {
   const [agreed, setAgreed] = useState(false);
@@ -10,7 +10,7 @@ export default function Example() {
   return (
     <Stack gap="md">
       <Stack gap="xs">
-        <Checkbox label="I agree to the terms" checked={agreed} onChange={setAgreed} status={missing ? 'not-yet' : 'default'} message={missing ? 'Tick this box to go on.' : undefined} />
+        <Checkbox label="I agree to the terms" checked={agreed} onChange={setAgreed} status={missing ? 'danger' : 'default'} message={missing ? 'Tick this box to go on.' : undefined} />
         <Checkbox label="Email me a weekly report" description="One short email every Sunday." checked={report} onChange={setReport} />
       </Stack>
       <Button onPress={() => setTried(true)} fullWidth>

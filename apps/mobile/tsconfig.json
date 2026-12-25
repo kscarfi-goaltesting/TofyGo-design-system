@@ -3,5 +3,5 @@
   "compilerOptions": {
     "types": ["node", "@storybook/react-native/metro-env"]
   },
-  "include": ["index.ts", "src", "tour"]
+  "include": ["index.ts", "src", "test", "tour"]
 }

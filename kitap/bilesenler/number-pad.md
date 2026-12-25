@@ -1,7 +1,7 @@
 ---
 description: "Sayıyı büyük tuşlarla yazdırır, telefonun klavyesini açmaz."
 icon: pen-to-square
-tone: lilac
+tone: calm
 keywords:
   - "NumberPad"
   - "sayı tuşları tuş takımı rakam"
@@ -65,7 +65,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/number-pad/one-check-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/number-pad/one-check-yap.webp" alt="Yap: Onay tuşu tuş takımının içinde."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/number-pad/one-check-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/number-pad/one-check-yap.png" alt="Yap: Onay tuşu tuş takımının içinde."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Onay tuşu tuş takımının içinde.
@@ -75,7 +75,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/number-pad/one-check-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/number-pad/one-check-yapma.webp" alt="Yapma: Hem onay tuşu hem ayrı bir buton var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/number-pad/one-check-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/number-pad/one-check-yapma.png" alt="Yapma: Hem onay tuşu hem ayrı bir buton var."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Hem onay tuşu hem ayrı bir buton var.
@@ -89,7 +89,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/number-pad/limit-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/number-pad/limit-yap.webp" alt="Yap: Cevap iki rakamsa sınır iki."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/number-pad/limit-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/number-pad/limit-yap.png" alt="Yap: Cevap iki rakamsa sınır iki."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Cevap iki rakamsa sınır iki.
@@ -99,7 +99,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/number-pad/limit-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/number-pad/limit-yapma.webp" alt="Yapma: Sınır yok, çocuk uzun bir sayı yazabiliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/number-pad/limit-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/number-pad/limit-yapma.png" alt="Yapma: Sınır yok, çocuk uzun bir sayı yazabiliyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Sınır yok, çocuk uzun bir sayı yazabiliyor.
@@ -113,7 +113,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/number-pad/big-keys-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/number-pad/big-keys-yap.webp" alt="Yap: Tuşlar en az 56 px yüksek."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/number-pad/big-keys-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/number-pad/big-keys-yap.png" alt="Yap: Tuşlar en az 56 px yüksek."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Tuşlar en az 56 px yüksek.
@@ -123,7 +123,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/number-pad/big-keys-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/number-pad/big-keys-yapma.webp" alt="Yapma: Tuşlar küçültülmüş ve sıkışık."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/number-pad/big-keys-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/number-pad/big-keys-yapma.png" alt="Yapma: Tuşlar küçültülmüş ve sıkışık."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Tuşlar küçültülmüş ve sıkışık.
@@ -139,7 +139,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/number-pad/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/number-pad/parcalar.webp" alt="NumberPad bileşeninin numaralı parçaları: 1 Etiket, 2 Gösterge, 3 Rakamlar, 4 Onay"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/number-pad/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/number-pad/parcalar.png" alt="NumberPad bileşeninin numaralı parçaları: 1 Etiket, 2 Gösterge, 3 Rakamlar, 4 Onay"></picture></figure>
 
 {% endcolumn %}
 

@@ -1,5 +1,5 @@
-import { CheckCircleIcon } from '@tofygo/icons';
-import { Icon } from '@tofygo/react';
+import { CheckCircleIcon } from '@ds/icons';
+import { Icon } from '@ds/react';
 import './web.css';
 
 export default function Mark() {

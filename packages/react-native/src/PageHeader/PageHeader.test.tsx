@@ -1,5 +1,5 @@
 import { userEvent } from '@testing-library/react-native';
-import { PrinterIcon } from '@tofygo/icons';
+import { PrinterIcon } from '@ds/icons';
 import { render } from '../../test/render.tsx';
 import { IconButton } from '../IconButton/IconButton.tsx';
 import { PageHeader } from './PageHeader.tsx';

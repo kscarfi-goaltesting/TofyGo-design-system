@@ -1,12 +1,12 @@
-import { useRef } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { use, useRef } from 'react';
+import { StyleSheet, Text, View, type HostInstance } from 'react-native';
 import Animated, { useAnimatedStyle } from 'react-native-reanimated';
-import { SpeakButtonTexts, useLoadingDelay, useMessages, type SpeakButtonProps as CoreSpeakButtonProps } from '@tofygo/core';
-import { ListenIcon, MicrophoneIcon, MicrophoneOffIcon, SpeakingIcon } from '@tofygo/icons';
+import { SpeakButtonTexts, useLoadingDelay, useMessages, useSpeechHelp, type SpeakButtonProps as CoreSpeakButtonProps } from '@ds/core';
+import { ListenIcon, MicrophoneIcon, MicrophoneOffIcon, SpeakingIcon } from '@ds/icons';
 import { Button } from '../Button/Button.tsx';
 import { Icon } from '../Icon/Icon.tsx';
 import { Spinner } from '../Spinner/Spinner.tsx';
-import { useReducedMotion, useTokens } from '../TofyProvider/context.ts';
+import { useReducedMotion, useTokens } from '../AppProvider/context.ts';
 import { Waveform } from '../Waveform/Waveform.tsx';
 import { useAnnounce } from '../internal/announce.ts';
 import { useUpTo } from '../internal/container.tsx';
@@ -16,13 +16,14 @@ import { useLevel } from '../internal/level.ts';
 import { animate, fade, settleFrom, transition } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { PressBox } from '../internal/press.tsx';
+import { PressedPartContext } from '../internal/screen.ts';
 import { fromTokens } from '../internal/styles.ts';
 
 export interface SpeakButtonProps extends CoreSpeakButtonProps, NativeProps {}
 
 const arrive = fromTokens((t) => settleFrom(t.scale.mark));
 
-export function SpeakButton({ text, phase, onStart, onStop, level = 0, onSkip, size = 'xl', disabled: off, privacyNote, testID, style, ref }: SpeakButtonProps) {
+export function SpeakButton({ text, phase, misses, onSample, parts, onStart, onStop, level = 0, onSkip, size = 'xl', disabled: off, privacyNote, testID, style, ref }: SpeakButtonProps) {
   const messages = useMessages(SpeakButtonTexts);
   const disabled = useDisabled(off);
   const t = useTokens();
@@ -31,7 +32,11 @@ export function SpeakButton({ text, phase, onStart, onStop, level = 0, onSkip, s
   const reduced = useReducedMotion();
   const listening = phase === 'listening';
   const waiting = phase === 'asking' || phase === 'processing';
-  const shut = phase === 'denied' || phase === 'unavailable';
+  const help = useSpeechHelp({ phase, misses, onSample });
+  const shut = phase === 'denied' || phase === 'unavailable' || phase === 'offline';
+  const sentence = messages[phase === 'not-heard' && (help === 'slow' || help === 'other-way') ? help : phase];
+  // Kelime parçalandıysa parçalar konuşurken de görünür; "bitince dokun" satırı yerini onlara bırakır.
+  const split = parts !== undefined && !shut && phase !== 'heard' && (help === 'slow' || help === 'other-way');
   const late = !['idle', 'waiting'].includes(useLoadingDelay(waiting));
   const talking = listening || phase === 'asking';
   const inactive = disabled || phase === 'unavailable';
@@ -44,16 +49,23 @@ export function SpeakButton({ text, phase, onStart, onStop, level = 0, onSkip, s
   const grow = useAnimatedStyle(() => ({ transform: [{ scale: rest + (listening ? loudness.value : hidden) * (full - rest) }] }));
   const face = late ? 'wait' : listening || phase === 'processing' ? 'wave' : shut ? 'off' : phase === 'heard' ? 'heard' : 'mic';
   const hint = listening || phase === 'denied';
-  useAnnounce(messages[phase], useRef(false));
+  const root = useRef<HostInstance>(null);
+  const pressedPart = use(PressedPartContext);
+  const press = () => {
+    // Çubuk gelince yalnızca mikrofon değil, altındaki cümle de görünür kalır.
+    if (pressedPart) pressedPart.current = root.current;
+    (talking ? onStop : onStart)();
+  };
+  useAnnounce(sentence, useRef(false));
   return (
-    <View style={[upTo, styles.root, { gap: token.gap }, style]}>
+    <View ref={root} collapsable={false} style={[upTo, styles.root, { gap: token.gap }, style]}>
       <View style={[styles.stage, { width: side * full, height: side * full }]}>
         <Animated.View aria-hidden style={[styles.ring, { width: side, height: side, borderRadius: t.radius.full, backgroundColor: token.ring, opacity: listening ? 1 : t.opacity.hidden }, transition(t.motion.fade, 'opacity'), grow]} />
         <PressBox
           ref={ref}
           testID={testID}
-          onPress={talking ? onStop : onStart}
-          sound={talking ? 'mic-off' : 'mic-on'}
+          onPress={press}
+          moment={null}
           inactive={inactive || phase === 'processing'}
           pressedFill={colors.pressed}
           radius={t.radius.full}
@@ -78,16 +90,31 @@ export function SpeakButton({ text, phase, onStart, onStop, level = 0, onSkip, s
         </PressBox>
       </View>
       <View style={[styles.words, { gap: token.textGap }]}>
-        <Text textBreakStrategy="balanced" lineBreakStrategyIOS="push-out" style={[token.label, styles.text, { color: t.text.default }]}>{messages[phase]}</Text>
-        {/* Yeri baştan ayrılır: dinleme başlayınca altındaki hiçbir şey kaymaz. */}
-        {phase !== 'unavailable' && (
-          <Text style={[token.hint, styles.text, { color: t.text.soft, opacity: hint ? 1 : t.opacity.hidden }]} aria-hidden={!hint}>
-            {phase === 'denied' ? messages.help : messages.stop}
-          </Text>
+        <Text textBreakStrategy="balanced" lineBreakStrategyIOS="push-out" style={[token.label, styles.text, { color: t.text.default }]}>{sentence}</Text>
+        {/* Yeri baştan ayrılır: dinleme başlayınca ve kelime parçalanınca altındaki hiçbir şey kaymaz. */}
+        {phase !== 'unavailable' && phase !== 'offline' && (
+          <View style={[styles.line, parts && { minHeight: token.part.height }]}>
+            {split ? (
+              <View aria-hidden style={[styles.parts, { gap: token.part.gap }]}>
+                {parts.map((part, index) => (
+                  <Animated.View key={index} style={[styles.part, { minHeight: token.part.height, paddingHorizontal: token.part.padding, borderRadius: token.part.radius, backgroundColor: token.part.fill }, animate([fade, t.motion.fade])]}>
+                    <Text accessibilityLanguage="en" style={[token.part.type, { color: token.part.text }]}>
+                      {part}
+                    </Text>
+                  </Animated.View>
+                ))}
+              </View>
+            ) : (
+              <Text style={[token.hint, styles.text, { color: t.text.soft, opacity: hint ? 1 : t.opacity.hidden }]} aria-hidden={!hint}>
+                {phase === 'denied' ? messages.help : messages.stop}
+              </Text>
+            )}
+          </View>
         )}
       </View>
-      {shut && onSkip && (
-        <Button icon={ListenIcon} onPress={onSkip} style={styles.middle}>
+      {(shut || help === 'other-way') && onSkip && (
+        // Mikrofon kapalıyken tek yol budur ve ana butondur. Yeniden denenebiliyorsa mikrofonun yanında ikincidir.
+        <Button icon={ListenIcon} variant={shut ? 'primary' : 'secondary'} onPress={onSkip} style={styles.middle}>
           {messages.skip}
         </Button>
       )}
@@ -103,5 +130,8 @@ const styles = StyleSheet.create({
   ring: { position: 'absolute', pointerEvents: 'none' },
   press: { alignItems: 'center', justifyContent: 'center' },
   words: { maxWidth: '100%' },
+  line: { alignItems: 'center', justifyContent: 'center' },
+  parts: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center' },
+  part: { alignItems: 'center', justifyContent: 'center' },
   text: { textAlign: 'center' },
 });

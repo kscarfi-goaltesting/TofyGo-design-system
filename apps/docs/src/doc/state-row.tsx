@@ -1,7 +1,5 @@
 import { useEffect, useRef, type ReactNode } from 'react';
-import type { TypeApi } from './data.ts';
-import { forced, stateNames, stateRows, type StateName } from './states.ts';
-import { LiveView, type LiveStory } from './story.tsx';
+import { forced, type StateName, type StateRow } from './states.ts';
 
 const read = new WeakSet<CSSStyleSheet>();
 /** Sayfadaki her stil dosyasına, hâli sınıf gibi çağıran ikiz kurallar ekler. Kural özgün yerinin hemen arkasına girer, sıra bozulmaz. */
@@ -39,8 +37,8 @@ function onStyles(place: () => void): () => void {
 const inset = 16;
 const focusable = 'button, a[href], input, textarea, [tabindex]';
 
-/** Tek hâl: hareketsiz, basılamayan bir kopya. */
-function Cell({ state, target, focus, active, close, children }: { state: StateName; target: string; focus?: string | undefined; active?: string | undefined; close?: true | 'wide' | undefined; children: ReactNode }) {
+/** Bileşenin tek hâldeki kopyası: hareketsizdir, basılamaz. Hâl gerçekten yaşanmaz, bileşenin kendi stili çağrılır. */
+export function StateView({ state, row: { target = '.ds-press', focus, active, close }, children }: { state: StateName; row: StateRow; children: ReactNode }) {
   const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const window = box.current!;
@@ -80,33 +78,11 @@ function Cell({ state, target, focus, active, close, children }: { state: StateN
     };
   }, [state, target, focus, active, close]);
   return (
-    <li className="doc-state" data-state={state}>
-      <div className="doc-state__view" ref={box} inert data-close={close}>
-        {children}
-      </div>
-      <span className="doc-state__name">{stateNames[state]}</span>
-    </li>
-  );
-}
-
-/** Bileşenin hâlleri yan yana. Basılmayan ve yazılmayan bileşende çizilmez. */
-export function StateStrip({ name, part, stories, audience }: { name: string; part: TypeApi; stories: LiveStory[]; audience: 'child' | 'adult' }) {
-  const row = stateRows[name];
-  const story = stories.find((entry) => entry.key === row?.story) ?? stories[0];
-  if (!row || !story) return null;
-  const takes = (prop: string) => !story.fixed && part.props.some((entry) => entry.name === prop && !entry.only);
-  const states: StateName[] = ['rest', 'hover', ...(row.field ? [] : (['pressed'] as const)), 'focused', ...(takes('disabled') ? (['disabled'] as const) : []), ...(takes('loading') ? (['loading'] as const) : [])];
-  return (
-    <div className="doc-states">
-      <h3 className="doc-h3">Hâller</h3>
-      {row.close && <p>Pencere, hâli değişen parçaya yakından bakar.</p>}
-      <ul className="doc-states__row" data-size={row.close ? 'close' : story.small ? 'small' : 'wide'}>
-        {states.map((state) => (
-          <Cell key={state} state={state} target={row.target ?? '.tg-press'} focus={row.focus} active={row.active} close={row.close}>
-            <LiveView story={story} args={state === 'disabled' || state === 'loading' ? { [state]: true } : {}} audience={audience} />
-          </Cell>
-        ))}
-      </ul>
+    <div className="doc-state" ref={box} inert data-close={close}>
+      {children}
     </div>
   );
 }
+
+/** Bileşenin yaşayabildiği hâller. Yazı alanının basılı hâli yoktur. */
+export const statesOf = (row: StateRow, takes: (prop: string) => boolean): StateName[] => ['rest', 'hover', ...(row.field ? [] : (['pressed'] as const)), 'focused', ...(takes('disabled') ? (['disabled'] as const) : []), ...(takes('loading') ? (['loading'] as const) : [])];

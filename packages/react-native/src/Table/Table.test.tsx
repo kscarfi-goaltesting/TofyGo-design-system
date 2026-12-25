@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { fireEvent, userEvent } from '@testing-library/react-native';
-import { StyleSheet } from 'react-native';
-import { tableSizes, type TableColumn, type TableSort } from '@tofygo/core';
-import { getTokens } from '@tofygo/tokens/native';
+import { Dimensions, StyleSheet } from 'react-native';
+import type { TestInstance } from 'test-renderer';
+import { tableSizes, type TableColumn, type TableSort } from '@ds/core';
+import { getTokens } from '@ds/tokens/native';
 import { render } from '../../test/render.tsx';
 import { Table } from './Table.tsx';
 
@@ -62,6 +63,27 @@ describe('Table', () => {
     expect(getAllByText('Words')).toHaveLength(2);
     expect(getByText('Animals')).toBeTruthy();
     expect(queryByRole('button', { name: 'Sort by Words' })).toBeNull();
+  });
+
+  it.each([
+    [1, 180],
+    [2, 360],
+  ])('kartların üstünde hepsini seçme ile sıralama tek satırdadır; yazı %s kat büyüyünce sıralama %s px ister, sığmazsa alta iner', async (fontScale, wanted) => {
+    jest.spyOn(Dimensions, 'get').mockReturnValue({ width: 390, height: 844, scale: 3, fontScale });
+    const { getByRole, getByTestId } = await render(<App />, adult);
+    await fireEvent(getByTestId('table'), 'layout', layout(342));
+    expect(getByTestId('tools')).toHaveStyle({ flexDirection: 'row', flexWrap: 'wrap', columnGap: 16 });
+    const [all, order] = (getByTestId('tools').children as TestInstance[]).map((part) => StyleSheet.flatten(part.props.style));
+    // Kutunun sütunu kartların kutusuyla aynı yerde başlar: kartın 16 px iç payı ve 2 px kenarı.
+    expect(all).toMatchObject({ width: 48, height: 48, marginStart: 18 });
+    expect(order).toMatchObject({ width: wanted, flexGrow: 1, flexShrink: 0, maxWidth: '100%' });
+    // Yazıları görünmez ama ekran okuyucu ikisini de söyler.
+    await user.press(getByRole('checkbox', { name: 'Select all rows' }));
+    expect(getByRole('checkbox', { name: 'Select Food' })).toBeChecked();
+    await user.press(getByRole('button', { name: 'Word list, ascending order' }));
+    expect(getByRole('button', { name: 'Word list, descending order' })).toBeTruthy();
+    expect(getByRole('combobox', { name: 'Sort by' })).toHaveAccessibilityValue({ text: 'Word list' });
+    jest.restoreAllMocks();
   });
 
   it('beklerken yer tutucu, boşken cümle görünür', async () => {

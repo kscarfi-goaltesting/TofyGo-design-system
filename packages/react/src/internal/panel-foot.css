@@ -1,0 +1,29 @@
+/* Butonun yeri baştan ayrılır: ilk seçimde panel uzamaz. */
+.ds-panel-foot {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  /* Silme butonunun dokunma alanı kendisinden uzundur: alttaki butona yine 8 px uzak kalır. */
+  gap: calc(var(--ds-space-xs) + (var(--ds-size-touch) - var(--ds-size-control-sm)) / 2) var(--ds-space-xs);
+  align-items: center;
+  min-block-size: calc(var(--ds-size-control-sm) + var(--ds-space-xs) + var(--ds-line-width-divider));
+  padding-block-start: var(--ds-space-xs);
+  border-block-start: var(--ds-line-width-divider) solid var(--ds-option-line);
+}
+
+.ds-panel-foot__words {
+  display: grid;
+  flex: 1 1 0%;
+  min-inline-size: min-content;
+  color: var(--ds-text-default);
+  font: var(--ds-option-strong-sm);
+}
+
+.ds-panel-foot__words:where([data-icon]) {
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--ds-space-xs);
+}
+
+.ds-panel-foot__clear {
+  margin-inline-start: auto;
+}

@@ -3,7 +3,7 @@ import type { CommonProps } from './shared.ts';
 
 /** İki ucu seçilen aralık. Topuzlar birbirini geçmez. @adult */
 export interface RangeSliderProps extends CommonProps {
-  /** Ayarın adı. */
+  /** Neyin aralığı: "Ages". Çizginin üstünde yazar. */
   label: string;
   /** Baştaki topuzun adı: "From". */
   startLabel?: string | undefined;

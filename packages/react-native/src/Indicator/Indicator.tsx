@@ -1,7 +1,11 @@
-import { StyleSheet, Text, View } from 'react-native';
-import { clampNumber, warnOnce, type IndicatorProps as CoreIndicatorProps } from '@tofygo/core';
-import { useTofy, useTokens } from '../TofyProvider/context.ts';
+import { useState } from 'react';
+import { StyleSheet, View } from 'react-native';
+import Animated from 'react-native-reanimated';
+import { clampNumber, useFresh, warnOnce, type IndicatorProps as CoreIndicatorProps } from '@ds/core';
+import { useApp, useTokens } from '../AppProvider/context.ts';
 import { useFitItem } from '../internal/container.tsx';
+import { transitions } from '../internal/motion.ts';
+import { renew } from '../internal/moving.tsx';
 import type { NativeProps } from '../internal/native-props.ts';
 import { useTextScale } from '../internal/text-scale.ts';
 
@@ -9,7 +13,7 @@ export interface IndicatorProps extends CoreIndicatorProps, NativeProps {}
 
 export function Indicator({ label, children, count: given, size = 'md', visible = true, testID, style, ref }: IndicatorProps) {
   const t = useTokens();
-  const { audience } = useTofy();
+  const { audience } = useApp();
   const count = given === undefined ? undefined : clampNumber(given, { min: 0 });
   const fitItem = useFitItem();
   const token = t.indicator;
@@ -20,17 +24,27 @@ export function Indicator({ label, children, count: given, size = 'md', visible 
   const gap = children ? token.gap : 0;
   const side = (counted ? token.count[size] : token.size[size]) + 2 * gap;
   const reach = -(counted ? (side / 2 + token.padding) * grown : side / 2);
+  // Rozet giderken son sayı durur, "0" yazılmaz.
+  const [seen, setSeen] = useState(count);
+  if (count && count !== seen) setSeen(count);
+  const [key, fresh] = useFresh(seen);
   const dot = (
-    <View
+    <Animated.View
       {...(shown ? { accessible: true, role: 'img' as const, 'aria-label': counted ? `${label}: ${count}` : label } : { 'aria-hidden': true })}
       style={[
         styles.dot,
-        { minWidth: side, minHeight: side, borderWidth: gap, borderColor: token.paper, borderRadius: token.radius, backgroundColor: token.fill, opacity: shown ? 1 : t.opacity.hidden },
+        { minWidth: side, minHeight: side, borderWidth: gap, borderColor: token.paper, borderRadius: token.radius, backgroundColor: token.fill },
         counted && { paddingHorizontal: token.padding },
+        { opacity: shown ? 1 : t.opacity.hidden, transform: [{ scale: shown ? 1 : t.scale.mark }] },
+        transitions([t.motion.check, 'transform'], [t.motion.fade, 'opacity']),
       ]}
     >
-      {counted && <Text style={[token.type, { color: token.text }]}>{count > 9 ? '9+' : count}</Text>}
-    </View>
+      {counted && (
+        <Animated.Text key={key} style={[token.type, { color: token.text }, fresh && renew(t)]}>
+          {seen! > 9 ? '9+' : seen}
+        </Animated.Text>
+      )}
+    </Animated.View>
   );
   return (
     <View ref={ref} testID={testID} style={[fitItem, styles.box, style]}>

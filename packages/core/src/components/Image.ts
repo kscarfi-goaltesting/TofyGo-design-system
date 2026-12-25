@@ -14,7 +14,7 @@ export interface ImageProps extends CommonProps {
   ratio?: ImageRatio | undefined;
   /** `cover` kırpar, `contain` tamamını gösterir. */
   fit?: 'cover' | 'contain' | undefined;
-  /** Köşe yuvarlaklığı. */
+  /** Kartın içinde `inner`, kart gibi tek başına `card`, ekranın kenarına dayanınca `none`. */
   corner?: 'none' | 'inner' | 'card' | undefined;
   /** Yüklenemezse görünen parça. Verilmezse açık lila zeminde alt metin yazar. */
   fallback?: ReactNode | undefined;

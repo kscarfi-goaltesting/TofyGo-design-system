@@ -1,4 +1,4 @@
-import { Card, Heading, ScrollArea, Stack, Text } from '@tofygo/ui';
+import { Card, Heading, ScrollArea, Stack, Text } from '@ds/ui';
 
 const words = ['apple', 'backpack', 'bicycle', 'bottle', 'bread', 'bridge', 'camera', 'clock', 'flower', 'key', 'map', 'orange'];
 

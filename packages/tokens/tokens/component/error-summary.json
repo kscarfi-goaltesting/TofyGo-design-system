@@ -1,0 +1,33 @@
+{
+  "$description": "ErrorSummary: formun üstünde düzeltilecekler",
+  "error-summary": {
+    "padding": {
+      "$type": "dimension",
+      "$value": "{space.sm}"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.inner}"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.xs}",
+      "$description": "Başlık ile liste ve satırlar arası"
+    },
+    "bleed": {
+      "$type": "dimension",
+      "$value": "{inner.md}",
+      "$description": "Basılı zemin yazının iki yanına bu kadar taşar"
+    },
+    "max-width": {
+      "$type": "dimension",
+      "$value": "{size.content.default}",
+      "$description": "Geniş ekranda okuma sütununu aşmaz"
+    },
+    "pressed": {
+      "$type": "color",
+      "$value": "{surface.default}",
+      "$description": "Basılan satırın zemini"
+    }
+  }
+}

@@ -2,13 +2,12 @@ import { useLayoutEffect, useRef, useState, type Ref, type RefObject } from 'rea
 import { parseDate } from '@internationalized/date';
 import { Calendar as AriaCalendar, CalendarCell, CalendarGrid, CalendarGridBody, CalendarGridHeader, CalendarHeaderCell } from 'react-aria-components/Calendar';
 import { I18nProvider } from 'react-aria-components/I18nProvider';
-import { CalendarTexts, commonTexts, formatDay, monthWeeks, useCalendarView, useLocale, useMessages, weekdayIndex, weekdayNames, type CalendarPart, type CalendarProps as CoreCalendarProps, type DayString } from '@tofygo/core';
-import { ChevronLeftIcon, ChevronRightIcon, InfoIcon } from '@tofygo/icons';
+import { CalendarTexts, commonTexts, formatDay, monthWeeks, useCalendarView, useLocale, useMessages, weekdayIndex, weekdayNames, useMoment, type CalendarPart, type CalendarProps as CoreCalendarProps, type DayString } from '@ds/core';
+import { ChevronLeftIcon, ChevronRightIcon, InfoIcon } from '@ds/icons';
 import { Heading } from '../Heading/Heading.tsx';
 import { Icon } from '../Icon/Icon.tsx';
 import { IconButton } from '../IconButton/IconButton.tsx';
 import { SegmentedControl } from '../SegmentedControl/SegmentedControl.tsx';
-import { useEffects } from '../TofyProvider/context.ts';
 import { cx } from '../internal/cx.ts';
 import { usePress } from '../internal/press.ts';
 import { useMergedRef } from '../internal/refs.ts';
@@ -42,7 +41,7 @@ export function Calendar({ label, value, defaultValue, onChange, min, max, isUna
   const { previous, next } = common;
   const about = view.asksUnavailable ? messages.unavailable : narrow && view.picked ? formatDay(view.picked, locale, 'full') : '';
   return (
-    <div ref={useMergedRef(root, ref)} id={id} role="group" aria-label={label} className={cx('tg-calendar', className)} data-size={size} data-narrow={narrow || undefined} data-testid={testID}>
+    <div ref={useMergedRef(root, ref)} id={id} role="group" aria-label={label} className={cx('ds-calendar', className)} data-size={size} data-narrow={narrow || undefined} data-testid={testID}>
       {narrow && (
         <SegmentedControl
           label={label}
@@ -53,10 +52,10 @@ export function Calendar({ label, value, defaultValue, onChange, min, max, isUna
           options={(['day', 'month', 'year'] as const).map((each) => ({ value: each, label: messages[each] }))}
         />
       )}
-      <div className="tg-calendar__month">
-        <div className="tg-calendar__head">
+      <div className="ds-calendar__month">
+        <div className="ds-calendar__head">
           <IconButton icon={ChevronLeftIcon} label={part === 'day' ? previousMonth : previous} size="md" disabled={!view.canPrevious} onPress={() => view.step(-1)} />
-          <div className="tg-calendar__title" aria-live="polite">
+          <div className="ds-calendar__title" aria-live="polite">
             <Heading level={3} size="card" align="center">
               {view.title}
             </Heading>
@@ -71,7 +70,7 @@ export function Calendar({ label, value, defaultValue, onChange, min, max, isUna
           </I18nProvider>
         )}
       </div>
-      <p className="tg-calendar__about" aria-live="polite">
+      <p className="ds-calendar__about" aria-live="polite">
         {view.asksUnavailable && <Icon icon={InfoIcon} tone="info" />}
         {about}
       </p>
@@ -88,7 +87,7 @@ function useNarrow(root: RefObject<HTMLElement | null>, refocus: RefObject<boole
     const measure = () => {
       if (box.offsetWidth === 0) return;
       const style = getComputedStyle(box);
-      const [day, overhang] = ['--tg-calendar-day-md', '--tg-calendar-overhang'].map((name) => parseFloat(style.getPropertyValue(name))) as [number, number];
+      const [day, overhang] = ['--ds-calendar-day-md', '--ds-calendar-overhang'].map((name) => parseFloat(style.getPropertyValue(name))) as [number, number];
       setNarrow(box.offsetWidth + 2 * overhang < 7 * day);
     };
     measure();
@@ -97,7 +96,7 @@ function useNarrow(root: RefObject<HTMLElement | null>, refocus: RefObject<boole
     return () => observer.disconnect();
   }, [root]);
   useLayoutEffect(() => {
-    if (refocus.current) root.current?.querySelector<HTMLElement>('.tg-calendar__day[tabindex="0"]')?.focus({ preventScroll: true });
+    if (refocus.current) root.current?.querySelector<HTMLElement>('.ds-calendar__day[tabindex="0"]')?.focus({ preventScroll: true });
     refocus.current = false;
   }, [narrow, root, refocus]);
   return narrow;
@@ -108,22 +107,22 @@ function useHandover(root: RefObject<HTMLElement | null>, refocus: RefObject<boo
   useLayoutEffect(
     () => () => {
       const at = document.activeElement;
-      if (at?.matches('.tg-calendar__day') && root.current?.contains(at)) refocus.current = true;
+      if (at?.matches('.ds-calendar__day') && root.current?.contains(at)) refocus.current = true;
     },
     [root, refocus],
   );
 }
 
-/** Günün yüzü: sayı, bugünse çerçeve ve nokta, seçiliyse Passport zemin. Hafta satırı yoksa günün adı altında yazar. */
+/** Günün yüzü: sayı, bugünse çerçeve ve nokta, seçiliyse ana renk zemin. Hafta satırı yoksa günün adı altında yazar. */
 function DayFace({ day, view, weekday }: { day: DayString; view: View; weekday?: string | undefined }) {
   const { selected, today } = view.stateOf(day);
   return (
     <>
-      <span className="tg-state" data-visible={selected || undefined} />
-      {today && <span className="tg-calendar__today" />}
+      <span className="ds-state" data-visible={selected || undefined} />
+      {today && <span className="ds-calendar__today" />}
       {Number(day.slice(8))}
       {/* Butonun adında zaten vardır; yazı CSS'ten gelir, iki kez okunmaz. */}
-      {weekday && <span className="tg-calendar__name" data-word={weekday} />}
+      {weekday && <span className="ds-calendar__name" data-word={weekday} />}
     </>
   );
 }
@@ -131,11 +130,11 @@ function DayFace({ day, view, weekday }: { day: DayString; view: View; weekday?:
 /** Geniş biçim: haftanın günleriyle ay ızgarası. Klavye, odak ve okuyucu React Aria'dan gelir. */
 function Month({ root, refocus, view, label, min, max, isUnavailable }: GridProps & { label: string } & Pick<CoreCalendarProps, 'min' | 'max' | 'isUnavailable'>) {
   useHandover(root, refocus);
-  const effects = useEffects();
+  const moment = useMoment();
   return (
     <AriaCalendar
       aria-label={label}
-      className="tg-calendar__weeks"
+      className="ds-calendar__weeks"
       // React Aria kapalı günün odak olayını yutar; klavyeyle gelişi `onFocusChange`, dokunuşu burası duyar.
       onClick={({ target }) => {
         const day = target instanceof Element && target.closest<HTMLElement>('[data-unavailable]')?.dataset.day;
@@ -149,19 +148,18 @@ function Month({ root, refocus, view, label, min, max, isUnavailable }: GridProp
       focusedValue={parseDate(view.cursor)}
       onFocusChange={(date) => view.look(date.toString())}
       onChange={(date) => {
-        effects.sound('select');
-        effects.haptic('tap');
+        moment('select');
         view.pick(date.toString());
       }}
     >
       {/* Ay değişince ızgara yeniden doğar ve geldiği yandan kayar. */}
-      <CalendarGrid key={view.cursor.slice(0, 7)} weekdayStyle="short" className="tg-calendar__grid" data-way={view.way}>
-        <CalendarGridHeader>{(weekday) => <CalendarHeaderCell className="tg-calendar__weekday"><span>{weekday}</span></CalendarHeaderCell>}</CalendarGridHeader>
+      <CalendarGrid key={view.cursor.slice(0, 7)} weekdayStyle="short" className="ds-calendar__grid" data-way={view.way}>
+        <CalendarGridHeader>{(weekday) => <CalendarHeaderCell className="ds-calendar__weekday"><span>{weekday}</span></CalendarHeaderCell>}</CalendarGridHeader>
         <CalendarGridBody>
           {(date) => {
             const day = date.toString();
             return (
-              <CalendarCell date={date} data-day={day} className="tg-calendar__day tg-press">
+              <CalendarCell date={date} data-day={day} className="ds-calendar__day ds-press">
                 {({ isOutsideMonth }) => !isOutsideMonth && <DayFace day={day} view={view} />}
               </CalendarCell>
             );
@@ -208,7 +206,7 @@ function Parts({ root, refocus, view }: GridProps) {
           onFocus: undefined,
           face: (
             <>
-              <span className="tg-state" data-visible={each.selected || undefined} />
+              <span className="ds-state" data-visible={each.selected || undefined} />
               <Whole>{each.label}</Whole>
             </>
           ),
@@ -220,7 +218,7 @@ function Parts({ root, refocus, view }: GridProps) {
     refocus.current = false;
   }, [refocus]);
   return (
-    <div key={view.title} ref={grid} role="group" aria-label={view.title} className="tg-calendar__parts" data-part={part} data-way={view.way} onKeyDown={roving.onKeyDown}>
+    <div key={view.title} ref={grid} role="group" aria-label={view.title} className="ds-calendar__parts" data-part={part} data-way={view.way} onKeyDown={roving.onKeyDown}>
       {items.map(({ key, face, onFocus, ...each }, index) => {
         const { onFocus: hold, ...stop } = roving.item(index);
         return (
@@ -255,12 +253,12 @@ interface PartProps {
 
 function Part({ name, open, unavailable, selected, onPress, onFocus, tabIndex, ref, children }: PartProps) {
   const inactive = !open || unavailable;
-  const { props } = usePress<HTMLButtonElement>({ onPress, inactive, sound: 'select', ref });
+  const { props } = usePress<HTMLButtonElement>({ onPress, inactive, moment: 'select', ref });
   return (
     <button
       {...props}
       type="button"
-      className="tg-calendar__day tg-press"
+      className="ds-calendar__day ds-press"
       aria-label={name}
       aria-pressed={selected}
       aria-disabled={inactive || undefined}

@@ -1,4 +1,4 @@
-import { useAnswerFlow, type AnswerFlowOptions } from '@tofygo/core';
+import { useAnswerFlow, type AnswerFlowOptions } from '@ds/core';
 import { userEvent } from 'vitest/browser';
 import { describe, expect, it, vi } from 'vitest';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
@@ -67,18 +67,18 @@ describe('AnswerGroup', () => {
 
   it('doğru cevapta odak "Next" butonuna geçer, sonuç bir kez duyurulur', async () => {
     const onResult = vi.fn();
-    const { getByRole, onSound } = await render(<Question onResult={onResult} />);
+    const { getByRole, play } = await render(<Question onResult={onResult} />);
     await getByRole('radio', { name: 'a cat' }).click();
     await expect.element(getByRole('button', { name: 'Next' })).toHaveFocus();
     await expect.element(getByRole('status').first()).toHaveTextContent('Yes! That’s the one.');
-    expect(onSound.mock.calls.map(([name]) => name)).toEqual(['select', 'correct']);
+    expect(play.mock.calls.map(([name]) => name)).toEqual(['select', 'correct']);
     await expect.poll(() => onResult.mock.calls.length).toBe(1);
   });
 
   it('dokunuş hareketi son hâline getirir', async () => {
     const { container, getByRole } = await render(<Question />);
     await getByRole('radio', { name: 'a cat' }).click();
-    const group = container.querySelector('.tg-answer-group')!;
+    const group = container.querySelector('.ds-answer-group')!;
     expect(group.hasAttribute('data-settled')).toBe(false);
     window.dispatchEvent(new PointerEvent('pointerdown'));
     await expect.poll(() => group.hasAttribute('data-settled')).toBe(true);
@@ -92,12 +92,33 @@ describe('AnswerGroup', () => {
     await expect.element(getByRole('radio', { name: 'bus' })).toHaveFocus();
   });
 
+  it('dört kart ikişer durur, geniş kapta tek sıra olur; çizim kartla birlikte büyür', async () => {
+    const four = ['apple', 'ball', 'bus', 'hat'].map((word) => ({ value: word, label: word, word: word as 'apple' }));
+    const seen: [number, number][] = [];
+    for (const [width, options] of [[342, four], [680, four], [680, four.slice(0, 3)], [1232, four]] as const) {
+      const { container, getByRole, unmount } = await render(
+        <div style={{ width }}>
+          <AnswerGroup label="Which one can you eat?" options={options} answer="apple" layout="grid" />
+        </div>,
+      );
+      const art = container.querySelector('.ds-answer-option__art')!.getBoundingClientRect();
+      seen.push([getComputedStyle(getByRole('radiogroup').element()).gridTemplateColumns.split(' ').filter((track) => track !== '0px').length, Math.round(art.height)]);
+      await unmount();
+    }
+    expect(seen).toEqual([
+      [2, 96],
+      [2, 160],
+      [3, 110],
+      [4, 158],
+    ]);
+  });
+
   it('erişilebilirlik sorunu yok', async () => {
     const { container, getByRole } = await render(<Question />);
     await expectNoAxeProblems(container);
     await getByRole('radio', { name: 'a dog' }).click();
     await expect.element(getByRole('button', { name: 'Listen' })).toBeVisible();
-    await expect.poll(() => container.querySelector('.tg-answer-group')!.hasAttribute('data-settled'), { timeout: 4000 }).toBe(true);
+    await expect.poll(() => container.querySelector('.ds-answer-group')!.hasAttribute('data-settled'), { timeout: 4000 }).toBe(true);
     await expectNoAxeProblems(container);
   });
 
@@ -109,12 +130,12 @@ describe('AnswerGroup', () => {
     expect(hint.textContent).not.toBe('');
     expect(hint.closest('[lang]')!.getAttribute('lang')).toMatch(/^tr/);
     await userEvent.click(getByRole('radio', { name: 'a cat' }));
-    expect(container.querySelector('.tg-answer-option__result')!.getAttribute('lang')).toMatch(/^tr/);
+    expect(container.querySelector('.ds-answer-option__result')!.getAttribute('lang')).toMatch(/^tr/);
   });
 
   it('ipucu yalnızca klavyeyle gelince görünür, yer kaplamaz', async () => {
     const { getByRole, container } = await render(<AnswerGroup label="Which one is a cat?" options={options} answer="cat" />);
-    const hint = container.querySelector('.tg-keyboard-hint')!;
+    const hint = container.querySelector('.ds-keyboard-hint')!;
     const height = getByRole('radiogroup').element().getBoundingClientRect().height;
     expect(getComputedStyle(hint).display).toBe('none');
     await userEvent.tab();
@@ -129,7 +150,7 @@ describe('AnswerGroup', () => {
         <AnswerGroup label="Which one can you ride?" layout="grid" options={[{ value: 'backpack', label: 'a backpack', word: 'backpack' }, { value: 'ball', label: 'a ball', word: 'ball' }]} answer="ball" />
       </div>,
     );
-    const lefts = () => new Set([...container.querySelectorAll('.tg-answer-option')].map((node) => Math.round(node.getBoundingClientRect().left))).size;
+    const lefts = () => new Set([...container.querySelectorAll('.ds-answer-option')].map((node) => Math.round(node.getBoundingClientRect().left))).size;
     expect(lefts()).toBe(2);
     document.documentElement.style.fontSize = '200%';
     await vi.waitFor(() => expect(lefts()).toBe(1));

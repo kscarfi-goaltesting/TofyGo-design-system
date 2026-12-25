@@ -12,11 +12,11 @@ export default {
   anatomy: {
     story: 'Open',
     parts: [
-      { name: 'Ad', selector: '.tg-field__label', text: 'Günün ne günü olduğunu söyler.' },
-      { name: 'Alan', selector: '.tg-date-picker__box .tg-field__control', text: 'Tarih buraya yazılır. Boşken yazılacak biçimi gösterir.' },
-      { name: 'Takvim butonu', selector: '.tg-date-picker__box .tg-field-action', text: 'Takvimi açar.' },
-      { name: 'Takvim', selector: '.tg-calendar', text: 'Gün seçilince kapanır.' },
-      { name: 'Sil', selector: '.tg-date-picker__panel .tg-button', text: 'Yalnızca boş bırakılabilen alanda.' },
+      { name: 'Ad', selector: '.ds-field__label', text: 'Günün ne günü olduğunu söyler.' },
+      { name: 'Alan', selector: '.ds-date-picker__box .ds-field__control', text: 'Tarih buraya yazılır. Boşken yazılacak biçimi gösterir.' },
+      { name: 'Takvim butonu', selector: '.ds-date-picker__box .ds-field-action', text: 'Takvimi açar.' },
+      { name: 'Takvim', selector: '.ds-calendar', text: 'Gün seçilince kapanır.' },
+      { name: 'Sil', selector: '.ds-date-picker__panel .ds-button', text: 'Yalnızca boş bırakılabilen alanda.' },
     ],
   },
   rules: [
@@ -40,7 +40,7 @@ export default {
   motion: {
     story: 'Default',
     moments: [
-      { when: 'Takvim açılınca', what: 'Panel alandan aşağı iner. Dar pencerede alttan gelir.', tokens: ['motion.open', 'motion.sheet', 'motion.fade'] },
+      { when: 'Takvim açılınca', what: 'Panel alandan büyüyerek açılır. Dar pencerede alttan gelir.', tokens: ['motion.open', 'motion.sheet', 'motion.fade'] },
       { when: 'Gün seçilince', what: 'Panel geldiği yere döner, odak butonda kalır.', tokens: ['motion.close'] },
       { when: 'Azaltılmış harekette', what: 'Panel yerinde belirir.', tokens: ['motion.reduced'] },
     ],

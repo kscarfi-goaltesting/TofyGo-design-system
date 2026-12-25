@@ -1,5 +1,5 @@
-import { AlertIcon } from '@tofygo/icons';
-import { Button, Card, EmptyState, OfflineState, Spinner, Stack } from '@tofygo/ui';
+import { AlertIcon } from '@ds/icons';
+import { Button, Card, EmptyState, OfflineState, Spinner, Stack } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 const nothing = () => {};

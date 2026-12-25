@@ -13,18 +13,18 @@ export default {
   anatomy: {
     story: 'WithAction',
     parts: [
-      { name: 'Zemin', selector: '.tg-alert', text: 'Her tonda aynı sakin lila. Hem sayfanın hem kartın üstünde görünür.' },
-      { name: 'İkon yastığı', selector: '.tg-notice__icon', text: 'Tonu yalnızca bu küçük daire taşır. İkonu tondan gelir, `icon` ile değişir.' },
-      { name: 'Başlık', selector: '.tg-notice__title', text: 'Ne olduğunu söyler. Tek başına okununca da anlaşılır.' },
-      { name: 'Açıklama', selector: '.tg-notice__description', text: 'Ne yapılacağını söyler. En fazla iki cümle.' },
-      { name: 'Eylem', selector: '.tg-notice__action', text: 'İsteğe bağlı tek iş. Sessiz ve küçük butondur.' },
+      { name: 'Zemin', selector: '.ds-alert', text: 'Her tonda aynı sakin lila. Hem sayfanın hem kartın üstünde görünür.' },
+      { name: 'İkon yastığı', selector: '.ds-notice__icon', text: 'Tonu yalnızca bu küçük daire taşır. İkonu tondan gelir, `icon` ile değişir.' },
+      { name: 'Başlık', selector: '.ds-notice__title', text: 'Ne olduğunu söyler. Tek başına okununca da anlaşılır.' },
+      { name: 'Açıklama', selector: '.ds-notice__description', text: 'Ne yapılacağını söyler. En fazla iki cümle.' },
+      { name: 'Eylem', selector: '.ds-notice__action', text: 'İsteğe bağlı tek iş. Sessiz ve küçük butondur.' },
     ],
   },
   rules: [
     { id: 'next-step', do: 'Ne olduğu ve ne yapılabileceği yazıyor.', dont: 'Yalnızca sorun yazıyor.', why: 'Yolu yazılmayan sorun çocuğu durdurur. Çocuk uygulamanın bozulduğunu sanır ve çıkar.' },
     { id: 'quiet-action', do: 'İçindeki eylem sessiz buton.', dont: 'İçindeki eylem dolu mor buton.', why: 'Ekranın ana butonu zaten altta duruyor. İkinci mor buton, asıl işi bölen bir seçim yaratır.' },
     { id: 'one-box', do: 'Aynı konudaki bilgiler tek kutuda.', dont: 'Her cümle kendi kutusunda.', why: 'Üst üste duran kutular birbirini bastırır. Göz hepsini birden atlar, önemli olan da okunmaz.' },
-    { id: 'critical-rare', audience: 'adult', do: '`critical` yalnızca geri dönüşü olmayan işte.', dont: 'Sıradan bir uyarı da `critical`.', why: 'Koyu yastık sık görülürse ağırlığı kalmaz. Gerçekten önemli olan gün kimse durup okumaz.' },
+    { id: 'danger-rare', audience: 'adult', do: 'Kırmızı, geri alınamayan işi ve başarısız olan kaydı anlatıyor.', dont: 'Sıradan bir not da kırmızı.', why: 'Kırmızı sık görülürse ağırlığı kalmaz. Gerçekten önemli olan gün kimse durup okumaz.' },
   ],
   behavior: [
     { topic: 'Dar kap', text: 'Eylem yazının altına iner ve yazıyla aynı hizada başlar.' },
@@ -33,9 +33,17 @@ export default {
     { topic: 'Sonradan gelen bilgi', text: '`live` verilir ve ekran okuyucu bilgiyi hemen söyler. Sayfayla birlikte gelende gerekmez.' },
     { topic: 'Kapatma', text: 'Kapatma butonu yoktur. Durum düzelince uygulama kutuyu kaldırır.' },
     { topic: 'Boş hâl', text: 'Yoktur: söylenecek durum yoksa kutu çizilmez, yeri de ayrılmaz.' },
-    { topic: 'Hata hâli', text: 'Hatayı anlatmanın yolu budur: `not-yet` ya da `critical` tonu, bir cümle ve bir iş.' },
+    { topic: 'Hata hâli', text: 'Hatayı anlatmanın yolu budur: çocukta `not-yet`, yetişkinde `danger` tonu, bir cümle ve bir iş.' },
   ],
-  motion: { moments: [] },
+  motion: {
+    story: 'Live',
+    moments: [
+      { when: '`live` ile sonradan gelince', what: 'Yukarıdan iner ve belirir, ikonu bir kez oturur. Web’de önce yeri açılır.', tokens: ['motion.open', 'motion.fade', 'motion.place', 'delay.answer'] },
+      { when: 'Kalkınca', what: 'Web’de geldiği yoldan döner. Native’de hemen gider, ekranı bekletmez.', tokens: ['motion.close'] },
+      { when: 'Altındakiler', what: 'Web’de eski yerinden yenisine kayar, sayfa zıplamaz.', tokens: ['motion.slide'] },
+      { when: 'Sayfayla birlikte gelince', what: 'Hareket yoktur; ilk okunan şey yerindedir.', tokens: [] },
+    ],
+  },
   writing: {
     rules: ['Başlık olanı söyler, açıklama ne yapılacağını.', 'Suçlu aranmaz, teknik kelime geçmez.', 'Başlığın sonunda nokta olmaz.', 'İçinde Tofy ve şaka bulunmaz.'],
     examples: [
@@ -48,7 +56,7 @@ export default {
   accessibility: {
     keyboard: [{ keys: 'Tab', does: 'İçindeki eyleme gelir. Kutunun kendisi odak almaz.' }],
     says: ['Note: Your microphone is off', 'Done: Saved to your notebook. Find it on the passport page.', 'Important: Deleting is permanent'],
-    notes: ['Tonun kelimesi başlıktan önce okunur, ekranda yazmaz. Renk ve ikon görülmese de haberin türü anlaşılır.', 'Web\'de `live` ve `critical` birlikteyse okuyucu sözünü keser. Öbür tonlar ve native, okuyucunun susmasını bekler.'],
+    notes: ['Tonun kelimesi başlıktan önce okunur, ekranda yazmaz. Renk ve ikon görülmese de haberin türü anlaşılır.', 'Web\'de `live` ve `danger` birlikteyse okuyucu sözünü keser. Öbür tonlar ve native, okuyucunun susmasını bekler.'],
   },
   related: ['Banner', 'Toast', 'FeedbackBar', 'Dialog'],
 } satisfies ComponentDoc;

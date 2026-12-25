@@ -6,14 +6,14 @@ export default {
   whenNot: [
     { text: 'Yalnızca ses varsa', use: 'AudioPlayer' },
     { text: 'Tek kare yetiyorsa', use: 'LearningImage' },
-    { text: 'Tofy bir şeye tepki verecekse', use: 'TofyStage' },
+    { text: 'Tofy bir şeye tepki verecekse', use: 'CharacterStage' },
     { text: 'Ekran boş kalmasın diye, süs olarak' },
   ],
   anatomy: {
     parts: [
-      { name: 'Görüntü', selector: '.tg-video-player__picture', text: 'Oran 16:9. Oynarken hiçbir kenarı kesilmez.' },
-      { name: 'Oynat', selector: '.tg-play-button', text: 'Koyu zeminde tek sarı alan. Video yalnızca buna basınca başlar.' },
-      { name: 'Şerit', selector: '.tg-video-player__words', text: 'Önce başlık, video başlayınca altyazı. Görüntüyü hiç örtmez.' },
+      { name: 'Görüntü', selector: '.ds-video-player__picture', text: 'Oran 16:9. Oynarken hiçbir kenarı kesilmez.' },
+      { name: 'Oynat', selector: '.ds-play-button', text: 'Koyu zeminde tek sarı alan. Video yalnızca buna basınca başlar.' },
+      { name: 'Şerit', selector: '.ds-video-player__words', text: 'Önce başlık, video başlayınca altyazı. Görüntüyü hiç örtmez.' },
     ],
   },
   rules: [
@@ -29,7 +29,7 @@ export default {
     { topic: 'Hata hâli', text: 'Video gelmezse şeritte ne olduğu yazar. Oynat butonu yeniden dener.' },
     { topic: '`full`', text: 'Kabını doldurur. Kabın yüksekliğini sen verirsin.' },
     { topic: 'Tam ekran', text: 'Web\'de çerçevenin tamamı büyür, altyazı bizim kalır. iPhone\'daki Safari buna izin vermez; orada buton görünmez.' },
-    { topic: 'Native', text: 'Videoyu uygulama oynatır: `TofyProvider`’a `createVideo` verilir. Tam ekran butonu yalnızca uygulama `fullScreen` verirse görünür.' },
+    { topic: 'Native', text: 'Videoyu uygulama oynatır: `AppProvider`’a `createVideo` verilir. Tam ekran butonu yalnızca uygulama `fullScreen` verirse görünür.' },
     { topic: 'Dar kap', text: 'Çerçeve oranını koruyarak küçülür. Butonların dokunma alanı küçülmez.' },
     { topic: 'Uzun metin', text: 'Altyazı kutusunda alt satıra iner, kesilmez. Uzun sözü altyazı dosyasında kısa parçalara bölün.' },
     { topic: 'Boş hâl', text: 'Oynatılana kadar `poster` görünür. Verilmezse gece renginde bir zemin ve pati izi durur.' },
@@ -58,5 +58,5 @@ export default {
     says: ['A morning in Istanbul, group', 'Play, button', 'Position, slider, 0:04 of 0:12', 'Captions: English, button', 'Turn the sound off, button'],
     notes: ['Altyazı duyurulmaz, okuyucu videonun sesiyle yarışmaz.', 'Native\'de VoiceOver ya da TalkBack açıksa kontroller hiç çekilmez.', 'Görüntüde olup da söylenmeyen önemli bir şey varsa onu ekrandaki metinde de anlat.'],
   },
-  related: ['AudioPlayer', 'LearningImage', 'Image', 'TofyStage'],
+  related: ['AudioPlayer', 'LearningImage', 'Image', 'CharacterStage'],
 } satisfies ComponentDoc;

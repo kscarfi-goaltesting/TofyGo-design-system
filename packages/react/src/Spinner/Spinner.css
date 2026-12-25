@@ -1,84 +1,102 @@
-/* Dört parmak 480 ms arayla dolar, hepsi dolunca birlikte silinir. Azaltılmış harekette süre 0 olur, dolu pati kalır. */
-.tg-spinner {
+/* Dört parça 480 ms arayla dolar, hepsi dolunca birlikte silinir. Azaltılmış harekette süre 0 olur, dolu amblem kalır. */
+.ds-spinner {
   position: relative;
   display: inline-block;
   flex: none;
   inline-size: var(--_size);
   aspect-ratio: 5 / 4;
-  animation: tg-fade var(--tg-motion-fade) backwards;
-  --_size: var(--tg-spinner-size-md);
-  --_full: var(--tg-spinner-full);
-  --_empty: var(--tg-spinner-empty);
+  animation: ds-fade var(--ds-motion-fade) backwards;
+  --_size: var(--ds-spinner-size-md);
+  --_full: var(--ds-spinner-full);
+  --_empty: var(--ds-spinner-empty);
 }
 
-.tg-spinner:where([data-size='sm']) {
-  --_size: var(--tg-spinner-size-sm);
+.ds-spinner:where([data-size='sm']) {
+  --_size: var(--ds-spinner-size-sm);
 }
 
-.tg-spinner:where([data-size='lg']) {
-  --_size: var(--tg-spinner-size-lg);
+.ds-spinner:where([data-size='lg']) {
+  --_size: var(--ds-spinner-size-lg);
 }
 
-.tg-spinner:where([data-tone='inherit']) {
+.ds-spinner:where([data-tone='inherit']) {
   --_full: currentcolor;
   /* token-dışı: renk kabın yazısından gelir, oranı token'dır */
-  --_empty: color-mix(in srgb, currentcolor calc(var(--tg-opacity-rest) * 100%), transparent);
+  --_empty: color-mix(in srgb, currentcolor calc(var(--ds-opacity-rest) * 100%), transparent);
 }
 
-.tg-spinner :where(.tg-paw__toe) {
-  animation: tg-spinner-press var(--tg-motion-loading) infinite;
-  animation-delay: calc(var(--tg-delay-loading-toe) * var(--_toe));
+.ds-spinner :where(.ds-emblem__segment) {
+  animation:
+    ds-spinner-lift var(--ds-motion-loading) infinite,
+    ds-spinner-press var(--ds-motion-loading) infinite,
+    ds-spinner-settle var(--ds-motion-loading) infinite;
+  animation-delay: calc(var(--ds-delay-loading-segment) * var(--_segment));
+  animation-timing-function: var(--ds-ease-lift), var(--ds-ease-press), var(--ds-ease-settle);
+  animation-composition: replace, add, add;
 }
 
-.tg-spinner :where(.tg-paw__toe) .tg-paw__full {
+.ds-spinner :where(.ds-emblem__segment) .ds-emblem__full {
   opacity: 1;
-  animation: var(--_fill) var(--tg-motion-loading) infinite;
+  animation: var(--_fill) var(--ds-motion-loading) infinite;
 }
 
-.tg-spinner :where([data-toe='0']) {
-  --_toe: 0;
-  --_fill: tg-spinner-reading;
+.ds-spinner :where([data-segment='0']) {
+  --_segment: 0;
+  --_fill: ds-spinner-reading;
 }
 
-.tg-spinner :where([data-toe='1']) {
-  --_toe: 1;
-  --_fill: tg-spinner-listening;
+.ds-spinner :where([data-segment='1']) {
+  --_segment: 1;
+  --_fill: ds-spinner-listening;
 }
 
-.tg-spinner :where([data-toe='2']) {
-  --_toe: 2;
-  --_fill: tg-spinner-speaking;
+.ds-spinner :where([data-segment='2']) {
+  --_segment: 2;
+  --_fill: ds-spinner-speaking;
 }
 
-.tg-spinner :where([data-toe='3']) {
-  --_toe: 3;
-  --_fill: tg-spinner-writing;
+.ds-spinner :where([data-segment='3']) {
+  --_segment: 3;
+  --_fill: ds-spinner-writing;
 }
 
-/* 2400 ms: kalkış 120, basış 80, oturuş 140. */
-@keyframes tg-spinner-press {
+/* 2400 ms: kalkış 120, basış 80, oturuş 140. Her bölümün eğrisi ayrıdır; üç hareket üst üste çarpılır, sonunda boy yine 1'dir. */
+@keyframes ds-spinner-lift {
   0% {
-    transform: none;
-    animation-timing-function: tg(ease.lift);
+    transform: scale(1);
   }
 
+  5%,
+  100% {
+    transform: scale(var(--ds-scale-lifted));
+  }
+}
+
+@keyframes ds-spinner-press {
+  0%,
   5% {
-    transform: scale(var(--tg-scale-lifted));
-    animation-timing-function: tg(ease.press);
+    transform: scale(1);
   }
 
+  8.33%,
+  100% {
+    transform: scale(calc(var(--ds-scale-pressed) / var(--ds-scale-lifted)));
+  }
+}
+
+@keyframes ds-spinner-settle {
+  0%,
   8.33% {
-    transform: scale(var(--tg-scale-pressed));
-    animation-timing-function: tg(ease.settle);
+    transform: scale(1);
   }
 
   14.17%,
   100% {
-    transform: none;
+    transform: scale(calc(1 / var(--ds-scale-pressed)));
   }
 }
 
-@keyframes tg-spinner-reading {
+@keyframes ds-spinner-reading {
   0%,
   5% {
     opacity: 0;
@@ -95,7 +113,7 @@
   }
 }
 
-@keyframes tg-spinner-listening {
+@keyframes ds-spinner-listening {
   0%,
   25% {
     opacity: 0;
@@ -112,7 +130,7 @@
   }
 }
 
-@keyframes tg-spinner-speaking {
+@keyframes ds-spinner-speaking {
   0%,
   45% {
     opacity: 0;
@@ -129,7 +147,7 @@
   }
 }
 
-@keyframes tg-spinner-writing {
+@keyframes ds-spinner-writing {
   0%,
   65% {
     opacity: 0;

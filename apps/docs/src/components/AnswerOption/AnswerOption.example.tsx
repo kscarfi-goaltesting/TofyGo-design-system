@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { AnswerOption, Button, Stack } from '@tofygo/ui';
+import { AnswerOption, Button, Stack } from '@ds/ui';
 
 export default function Example() {
   const [answer, setAnswer] = useState<string | null>(null);

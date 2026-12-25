@@ -1,4 +1,4 @@
-import { titleLetterWidth, type HeadingLevel, type HeadingProps as CoreHeadingProps, type HeadingSize } from '@tofygo/core';
+import { titleLetterWidth, type HeadingLevel, type HeadingProps as CoreHeadingProps, type HeadingSize } from '@ds/core';
 import { cx } from '../internal/cx.ts';
 import type { WebProps } from '../internal/web-props.ts';
 import { Whole } from '../internal/whole.tsx';
@@ -10,7 +10,7 @@ const sizeOf = (level: HeadingLevel): HeadingSize => (level === 1 ? 'display' : 
 export function Heading({ children, level, size = sizeOf(level), align, lang, testID, className, id, ref }: HeadingProps) {
   const Tag = `h${level}` as const;
   return (
-    <Tag ref={ref} id={id} lang={lang} className={cx('tg-heading', className)} data-size={size} data-align={align} data-testid={testID}>
+    <Tag ref={ref} id={id} lang={lang} className={cx('ds-heading', className)} data-size={size} data-align={align} data-testid={testID}>
       <Whole letter={titleLetterWidth}>{children}</Whole>
     </Tag>
   );

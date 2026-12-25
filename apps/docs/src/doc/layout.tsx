@@ -1,17 +1,22 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import type { SurfaceTone } from '@tofygo/core';
-import { ChevronDownIcon } from '@tofygo/icons';
-import { Icon, Surface } from '@tofygo/react';
+import type { SurfaceTone } from '@ds/core';
+import { ChevronDownIcon, LinkIcon } from '@ds/icons';
+import { Icon, Surface } from '@ds/react';
+import { goTo, sectionUrl, useArrival } from './anchor.ts';
 import { plainCode } from './tables.tsx';
+import { pageUrl } from './urls.ts';
 
 /** Uzun bileşen adı dar ekranda büyük harften önce bölünür: KeyboardAware / Form. */
 const breakable = (title: string) => title.split(/(?<=[a-z])(?=[A-Z])/).flatMap((part, index) => (index === 0 ? [part] : [<wbr key={part} />, part]));
 
-/** Sayfanın büyük renkli başı: tek ton, köşeden taşan dev pati, kalın başlık. */
-export function Hero({ tone, group, title, children, aside }: { tone: SurfaceTone; group?: string | undefined; title: string; children?: ReactNode; aside?: ReactNode }) {
+/**
+ * Sayfanın büyük renkli başı: tek ton, köşeden taşan dev pati, kalın başlık.
+ * `compact`: alçak baş. Altındaki canlı örnek de ilk ekrana sığar; yanında kısa bir kart durur.
+ */
+export function Hero({ tone, group, title, children, aside, compact }: { tone: SurfaceTone; group?: string | undefined; title: string; children?: ReactNode; aside?: ReactNode; compact?: boolean }) {
   return (
-    <Surface tone={tone} paw="bottom-right" padding="none" className="doc-hero">
-      <header className="doc-hero__in">
+    <Surface tone={tone} emblem="bottom-right" padding="none" className="doc-hero">
+      <header className="doc-hero__in" data-compact={compact || undefined}>
         <div className="doc-hero__text">
           {group && <p className="doc-hero__group">{group}</p>}
           <h1 className="doc-h1">{breakable(title)}</h1>
@@ -26,34 +31,62 @@ export function Hero({ tone, group, title, children, aside }: { tone: SurfaceTon
 export interface SectionProps {
   id: string;
   title: string;
+  /** Bölüm şeridindeki kısa adı. Verilmezse başlığın kendisi. */
+  short?: string;
   lead?: ReactNode;
   /** İçerik kendi kartını taşımıyorsa beyaz bir kâğıda konur. İlk bölüm kapağın üstüne bindiği için gerekir. */
   panel?: boolean;
   children: ReactNode;
 }
 
-export function Section({ id, title, lead, panel, children }: SectionProps) {
-  return (
-    <section className="doc-section" id={id} aria-labelledby={`${id}-title`}>
-      <h2 className="doc-h2" id={`${id}-title`} tabIndex={-1}>
-        {title}
-      </h2>
+/** Bölüm. Başlığının yanındaki bağlantı kalıcıdır: kopyalanır, gönderilir, sayfa o bölümde açılır. */
+export function Section({ id, title, short, lead, panel, children }: SectionProps) {
+  const body = (
+    <>
+      <div className="doc-section__head">
+        <h2 className="doc-h2" id={`${id}-title`} tabIndex={-1}>
+          {title}
+        </h2>
+        <a
+          className="doc-anchor"
+          href={sectionUrl(id)}
+          target="_top"
+          aria-label={`${title}: bölümün bağlantısı`}
+          onClick={(event) => {
+            if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+            event.preventDefault();
+            goTo(id);
+          }}
+        >
+          <Icon icon={LinkIcon} tone="inherit" />
+        </a>
+      </div>
       {lead && <p className="doc-lead">{typeof lead === 'string' ? plainCode(lead) : lead}</p>}
-      {panel ? <div className="doc-panel">{children}</div> : children}
+      {children}
+    </>
+  );
+  // Kapağın üstüne binen kâğıt başlığını da taşır: bölümün adı renkli zeminin kenarında asılı kalmaz.
+  return (
+    <section className="doc-section" id={id} aria-labelledby={`${id}-title`} data-short={short}>
+      {panel ? <div className="doc-panel">{body}</div> : body}
     </section>
   );
 }
 
-/** Sayfanın içindekiler listesi. Okunan bölüm işaretlenir. Geniş ekranda yan sütun, darda başlığın altına yapışan açılır tek satırdır. */
-export function Contents() {
+/**
+ * Sayfanın içindekileri. Okunan bölüm işaretlenir. Dar yerde başlığın altına yapışan açılır tek satırdır.
+ * Geniş yerde yan sütun; `strip` verilirse yapışan tek satırda bütün bölümler yan yana.
+ */
+export function Contents({ strip }: { strip?: boolean | undefined }) {
   const box = useRef<HTMLElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
-  const [items, setItems] = useState<{ id: string; title: string }[]>([]);
+  const [items, setItems] = useState<{ id: string; title: string; short: string }[]>([]);
   const [current, setCurrent] = useState('');
   const [open, setOpen] = useState(false);
   useEffect(() => {
-    const sections = [...(box.current?.closest('.doc-page')?.querySelectorAll<HTMLElement>('.doc-section') ?? [])];
-    setItems(sections.map((section) => ({ id: section.id, title: section.querySelector('.doc-h2')?.textContent ?? '' })));
+    // Kapağın içindeki bölüm sayfanın başıdır, listede yinelenmez.
+    const sections = [...(box.current?.closest('.doc-page')?.querySelectorAll<HTMLElement>('.doc-section') ?? [])].filter((section) => !section.closest('.doc-hero'));
+    setItems(sections.map((section) => { const title = section.querySelector('.doc-h2')?.textContent ?? ''; return { id: section.id, title, short: section.dataset.short ?? title }; }));
     // Okunan bölüm, başı ekranın üst çeyreğine girmiş son bölümdür; sayfa başında ilk bölüm.
     const observer = new IntersectionObserver(() => setCurrent((sections.filter((section) => section.getBoundingClientRect().top < window.innerHeight / 4).at(-1) ?? sections[0])?.id ?? ''), { rootMargin: '0px 0px -75% 0px' });
     for (const section of sections) observer.observe(section);
@@ -67,10 +100,12 @@ export function Contents() {
     document.addEventListener('pointerdown', close);
     return () => document.removeEventListener('pointerdown', close);
   }, [open]);
+  const at = items.findIndex(({ id }) => id === current);
   return (
     <nav
       className="doc-contents"
       aria-label="Bu sayfada"
+      data-strip={strip || undefined}
       ref={box}
       onKeyDown={(event) => {
         if (event.key !== 'Escape' || !open) return;
@@ -81,11 +116,11 @@ export function Contents() {
       <p className="doc-contents__title">Bu sayfada</p>
       <button type="button" className="doc-contents__toggle" ref={toggle} aria-expanded={open} aria-controls="doc-contents-list" onClick={() => setOpen(!open)}>
         <span className="doc-contents__label">Bu sayfada</span>
-        <span className="doc-contents__now">{items.find(({ id }) => id === current)?.title}</span>
+        <span className="doc-contents__now">{at >= 0 && `${items[at]!.title}, ${at + 1}/${items.length}`}</span>
         <Icon icon={ChevronDownIcon} tone="inherit" />
       </button>
       <ul id="doc-contents-list" data-open={open || undefined}>
-        {items.map(({ id, title }) => (
+        {items.map(({ id, title, short }) => (
           <li key={id}>
             <button
               type="button"
@@ -93,11 +128,10 @@ export function Contents() {
               aria-current={current === id || undefined}
               onClick={() => {
                 setOpen(false);
-                document.getElementById(id)?.scrollIntoView();
-                document.getElementById(`${id}-title`)?.focus({ preventScroll: true });
+                goTo(id);
               }}
             >
-              {title}
+              {strip ? short : title}
             </button>
           </li>
         ))}
@@ -106,13 +140,14 @@ export function Contents() {
   );
 }
 
-/** Belge sayfasının iskeleti: başlık yüzeyi, bölümler, geniş ekranda içindekiler. */
-export function Page({ hero, children }: { hero: ReactNode; children: ReactNode }) {
+/** Belge sayfasının iskeleti: başlık yüzeyi, içindekiler, bölümler. `strip`: içindekiler yan sütun yerine yapışan satırdır, bölümler bütün genişliği kullanır. */
+export function Page({ hero, strip, children }: { hero: ReactNode; strip?: boolean; children: ReactNode }) {
+  useArrival();
   return (
-    <article className="doc-page">
+    <article className="doc-page" data-strip={strip || undefined}>
       {hero}
       <div className="doc-body">
-        <Contents />
+        <Contents strip={strip} />
         <div className="doc-main">{children}</div>
       </div>
     </article>
@@ -122,7 +157,7 @@ export function Page({ hero, children }: { hero: ReactNode; children: ReactNode 
 /** Storybook içindeki başka bir sayfaya bağlantı. */
 export function DocLink({ to, children }: { to: string; children: ReactNode }) {
   return (
-    <a className="doc-link" href={`./?path=/docs/${to}`} target="_top">
+    <a className="doc-link" href={pageUrl(to)} target="_top">
       {children}
     </a>
   );

@@ -2,11 +2,11 @@ const { dirname } = require('node:path');
 
 module.exports = {
   preset: '@react-native/jest-preset',
-  resolver: 'react-native-reanimated/jest/resolver.js',
+  resolver: '<rootDir>/test/resolver.cjs',
   setupFilesAfterEnv: ['<rootDir>/test/setup.ts'],
-  testMatch: ['<rootDir>/src/**/*.test.tsx'],
+  testMatch: ['<rootDir>/src/**/*.test.tsx', '<rootDir>/test/moments/**/*.test.tsx'],
   // Kendi paketlerimiz kaynaktan gelir; geri kalanını React Native'in kendi kuralı çevirir.
-  transformIgnorePatterns: ['node_modules/(?!(.pnpm/)?((jest-)?react-native|@react-native|expo|@expo|@tofygo|react-native-.*|lottie-react-native))'],
+  transformIgnorePatterns: ['node_modules/(?!(.pnpm/)?((jest-)?react-native|@react-native|expo|@expo|@ds|react-native-.*|lottie-react-native))'],
   moduleNameMapper: {
     '\\.lottie$': '<rootDir>/test/asset.cjs',
     // Testte arayüz iş parçacığı yok: Gesture Handler ona bağlanmaya çalışmasın.

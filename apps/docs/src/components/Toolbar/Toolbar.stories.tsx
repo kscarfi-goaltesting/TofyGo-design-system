@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { toolbarSizes, type ToolbarItem } from '@tofygo/core';
-import { ArchiveIcon, CopyIcon, DownloadIcon, EditIcon, PinIcon, PrinterIcon, ShareIcon, TrashIcon } from '@tofygo/icons';
-import { Card, Divider, Heading, Stack, Text, Toolbar, type ToolbarProps } from '@tofygo/ui';
+import { toolbarSizes, type ToolbarItem } from '@ds/core';
+import { ArchiveIcon, CopyIcon, DownloadIcon, EditIcon, PinIcon, PrinterIcon, ShareIcon, TrashIcon } from '@ds/icons';
+import { Card, Divider, Heading, Stack, Text, Toolbar, type ToolbarProps } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const nothing = () => {};

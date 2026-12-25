@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, PasswordField, Stack } from '@tofygo/ui';
+import { Button, PasswordField, Stack } from '@ds/ui';
 
 export default function Example({ onSave }: { onSave?: (password: string) => void }) {
   const [text, setText] = useState('');

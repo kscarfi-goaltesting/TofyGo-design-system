@@ -1,0 +1,78 @@
+{
+  "$description": "Timeline: yol, üstündeki noktalar, gün başlığı ve olayın yazısı. İkonlu noktanın renkleri Alert'in yastığından gelir",
+  "timeline": {
+    "circle": {
+      "$type": "dimension",
+      "$description": "İkonlu noktanın dairesi. Yolun eni de budur",
+      "sm": {
+        "$value": "{size.control.xs}"
+      },
+      "md": {
+        "$value": "{size.control.sm}"
+      }
+    },
+    "dot": {
+      "$type": "dimension",
+      "$description": "İkonsuz nokta. Hiçbir olayda ikon yoksa yol bu kadar daralır",
+      "sm": {
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        }
+      },
+      "md": {
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        }
+      }
+    },
+    "title": {
+      "$type": "typography",
+      "sm": {
+        "$value": "{type.control.sm}"
+      },
+      "md": {
+        "$value": "{type.label}"
+      }
+    },
+    "day": {
+      "$type": "typography",
+      "$description": "Gün başlığı: olayın adından küçüktür, olayları ayırır ama öne geçmez",
+      "$value": "{type.helper-strong}"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$description": "İki olay arası. İki daireyi bağlayan çizgi de bundan kısa olmaz",
+      "sm": {
+        "$value": "{inner.sm}"
+      },
+      "md": {
+        "$value": "{inner.lg}"
+      }
+    },
+    "inset": {
+      "$type": "dimension",
+      "$value": "{inner.md}",
+      "$description": "Yol ile yazı arası"
+    },
+    "line": {
+      "$type": "dimension",
+      "$value": "{line-width.divider}",
+      "$description": "İki noktayı bağlayan çizginin kalınlığı"
+    },
+    "line-gap": {
+      "$type": "dimension",
+      "$value": "{inner.xs}",
+      "$description": "Çizgi ile nokta arası"
+    },
+    "line-color": {
+      "$type": "color",
+      "$value": "{border.divider}"
+    },
+    "dot-color": {
+      "$type": "color",
+      "$value": "{border.control}"
+    }
+  }
+}

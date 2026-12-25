@@ -1,6 +1,6 @@
 import { AccessibilityInfo, StyleSheet, View } from 'react-native';
 import { fireEvent } from '@testing-library/react-native';
-import { cityNames } from '@tofygo/art';
+import { cityNames } from '@ds/art';
 import { render } from '../../test/render.tsx';
 import { Stamp } from './Stamp.tsx';
 
@@ -35,19 +35,30 @@ describe('Stamp', () => {
     jest.useFakeTimers();
     const first = await render(<Stamp city="london" animated />);
     await jest.advanceTimersByTimeAsync(400);
-    expect(first.onSound.mock.calls).toEqual([['stamp']]);
-    expect(first.onHaptic.mock.calls).toEqual([['stamp']]);
+    expect(first.play.mock.calls).toEqual([['stamp']]);
     expect(say).toHaveBeenCalledWith('London is in your passport.', { queue: true });
 
     const second = await render(<Stamp city="tokyo" animated testID="stamp" />);
     await fireEvent(second.getByTestId('stamp'), 'startShouldSetResponderCapture');
     await jest.advanceTimersByTimeAsync(1000);
-    expect(second.onSound).not.toHaveBeenCalled();
+    expect(second.play).not.toHaveBeenCalled();
     jest.useRealTimers();
   });
 
   it('boyunu ölçekten alır', async () => {
     const { getByTestId } = await render(<Stamp city="rio" size="lg" testID="stamp" />);
     expect(StyleSheet.flatten(getByTestId('stamp').props.style)).toMatchObject({ width: 160, maxWidth: '100%' });
+  });
+
+  it('dar kapta boş yerin amblemi de küçülür, çizgisi incelmez', async () => {
+    const { getByTestId, toJSON } = await render(<Stamp city="rio" state="empty" size="lg" testID="stamp" />);
+    const drawn = () => {
+      const json = JSON.stringify(toJSON());
+      return { emblem: Number(json.match(/"bbWidth":"?(\d+)"?[,}]/)?.[1]), line: Number(json.match(/"strokeWidth":"?([\d.]+)/)?.[1]) };
+    };
+    const wide = drawn();
+    expect(wide.emblem).toBe(64);
+    await fireEvent(getByTestId('stamp'), 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 80, height: 80 } } });
+    expect(drawn()).toEqual({ emblem: 32, line: wide.line * 2 });
   });
 });

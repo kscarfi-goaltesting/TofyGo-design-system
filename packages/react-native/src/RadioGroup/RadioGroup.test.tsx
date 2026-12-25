@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native';
 import { fireEvent, userEvent } from '@testing-library/react-native';
-import { getTokens } from '@tofygo/tokens/native';
+import { getTokens } from '@ds/tokens/native';
 import { render } from '../../test/render.tsx';
 import { RadioGroup } from './RadioGroup.tsx';
 
@@ -25,11 +25,11 @@ describe('RadioGroup', () => {
 
   it('seçili olana ve kapalı olana dokunuş ses çıkarmaz', async () => {
     const onChange = jest.fn();
-    const { getByRole, onSound } = await render(<RadioGroup label="How hard?" options={levels} defaultValue="easy" onChange={onChange} />);
+    const { getByRole, play } = await render(<RadioGroup label="How hard?" options={levels} defaultValue="easy" onChange={onChange} />);
     await user.press(getByRole('radio', { name: 'Easy' }));
     await user.press(getByRole('radio', { name: 'Hard' }));
     expect(onChange).not.toHaveBeenCalled();
-    expect(onSound).not.toHaveBeenCalled();
+    expect(play).not.toHaveBeenCalled();
   });
 
   it('doğru rengi yalnızca seçilendedir; "not-yet" kutuları değil grubu işaretler', async () => {

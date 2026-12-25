@@ -1,14 +1,14 @@
-import type { IconData } from '@tofygo/icons';
+import type { IconData } from '@ds/icons';
 import type { CommonProps } from './shared.ts';
 
 export const iconSizes = ['sm', 'md', 'lg'] as const;
 export type IconSize = (typeof iconSizes)[number];
-export const iconTones = ['default', 'soft', 'primary', 'correct', 'not-yet', 'info', 'ink', 'inherit'] as const;
+export const iconTones = ['default', 'soft', 'primary', 'correct', 'not-yet', 'danger', 'info', 'reward', 'inherit'] as const;
 export type IconTone = (typeof iconTones)[number];
 
-/** Solar Bold ve TofyGo ikonları. */
+/** Solar Bold ve marka ikonları. */
 export interface IconProps extends CommonProps {
-  /** İkonun kendisi: `import { ListenIcon } from '@tofygo/icons'`. Yalnızca kullandığın ikon indirilir. */
+  /** İkonun kendisi: `import { ListenIcon } from '@ds/icons'`. Yalnızca kullandığın ikon indirilir. */
   icon: IconData;
   /** 24, 32 ya da 48 px. 24'ten küçük ikon yoktur. */
   size?: IconSize | undefined;

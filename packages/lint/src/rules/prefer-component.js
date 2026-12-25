@@ -40,30 +40,30 @@ const native = /** @type {Record<string, string>} */ ({
   TouchableOpacity: 'Button, IconButton, Card or ListItem with onPress',
   TouchableHighlight: 'Button, IconButton, Card or ListItem with onPress',
   TouchableWithoutFeedback: 'Button, IconButton, Card or ListItem with onPress',
-  Button: 'Button from @tofygo/react-native',
-  Text: 'Text or Heading from @tofygo/react-native',
+  Button: 'Button from @ds/react-native',
+  Text: 'Text or Heading from @ds/react-native',
   TextInput: 'TextField, Textarea or SearchField',
-  Switch: 'Switch from @tofygo/react-native',
-  Image: 'Image from @tofygo/react-native, or LearningImage in a question',
+  Switch: 'Switch from @ds/react-native',
+  Image: 'Image from @ds/react-native, or LearningImage in a question',
   Modal: 'Dialog or Sheet',
   Alert: 'Dialog for a decision, Toast for news',
-  ActivityIndicator: 'Spinner, or LoadingPaws for a whole screen',
+  ActivityIndicator: 'Spinner, or LoadingState for a whole screen',
   SafeAreaView: 'SafeAreaScreen',
   RefreshControl: 'PullToRefresh (adult screens)',
   KeyboardAvoidingView: 'KeyboardAwareForm',
 });
 /** Başka ikon ve hareket kütüphaneleri. */
 const packages = /** @type {[RegExp, string][]} */ ([
-  [/^(?:lucide-react(?:-native)?|react-icons(?:\/.*)?|@expo\/vector-icons(?:\/.*)?|react-native-vector-icons(?:\/.*)?|@heroicons\/.*|phosphor-react(?:-native)?|@phosphor-icons\/.*|@mui\/icons-material(?:\/.*)?)$/, 'icons from @tofygo/icons: import { ListenIcon } from "@tofygo/icons"'],
-  [/^(?:lottie-react|lottie-web|lottie-react-native|@lottiefiles\/.*)$/, 'TofyStage for Tofy, Celebration for the end of a task'],
-  [/^(?:framer-motion|motion(?:\/.*)?|gsap|@react-spring\/.*|moti)$/, 'the motion that components already have, or a CSS transition with var(--tg-motion-…)'],
+  [/^(?:lucide-react(?:-native)?|react-icons(?:\/.*)?|@expo\/vector-icons(?:\/.*)?|react-native-vector-icons(?:\/.*)?|@heroicons\/.*|phosphor-react(?:-native)?|@phosphor-icons\/.*|@mui\/icons-material(?:\/.*)?)$/, 'icons from @ds/icons: import { ListenIcon } from "@ds/icons"'],
+  [/^(?:lottie-react|lottie-web|lottie-react-native|@lottiefiles\/.*)$/, 'CharacterStage for the character, Celebration for the end of a task'],
+  [/^(?:framer-motion|motion(?:\/.*)?|gsap|@react-spring\/.*|moti)$/, 'the motion that components already have, or a CSS transition with var(--ds-motion-…)'],
 ]);
 
 /** @type {import('eslint').Rule.RuleModule} */
 export default {
   meta: {
     type: 'suggestion',
-    docs: { description: 'Çıplak öğe yerine TofyGo bileşeni kullanılır.' },
+    docs: { description: 'Çıplak öğe yerine tasarım sistemi bileşeni kullanılır.' },
     messages: { found: '"{{ name }}" is bare. Use {{ component }}.' },
     schema: [],
   },

@@ -1,6 +1,8 @@
 {
   "ref": {
     "duration": {
+      "$type": "duration",
+      "$description": "Süre, ms.",
       "0": {
         "$value": {
           "value": 0,
@@ -139,6 +141,18 @@
           "unit": "ms"
         }
       },
+      "760": {
+        "$value": {
+          "value": 760,
+          "unit": "ms"
+        }
+      },
+      "860": {
+        "$value": {
+          "value": 860,
+          "unit": "ms"
+        }
+      },
       "900": {
         "$value": {
           "value": 900,
@@ -151,6 +165,12 @@
           "unit": "ms"
         }
       },
+      "1080": {
+        "$value": {
+          "value": 1080,
+          "unit": "ms"
+        }
+      },
       "1200": {
         "$value": {
           "value": 1200,
@@ -160,6 +180,12 @@
       "1500": {
         "$value": {
           "value": 1500,
+          "unit": "ms"
+        }
+      },
+      "1700": {
+        "$value": {
+          "value": 1700,
           "unit": "ms"
         }
       },
@@ -204,47 +230,6 @@
           "value": 10000,
           "unit": "ms"
         }
-      },
-      "$type": "duration",
-      "$description": "Süre, ms."
-    },
-    "easing": {
-      "$type": "cubicBezier",
-      "lift": {
-        "$value": [
-          0.3,
-          0,
-          0.2,
-          1
-        ],
-        "$description": "Ağır kalkar. 120-240 ms"
-      },
-      "press": {
-        "$value": [
-          0.6,
-          0,
-          1,
-          0.6
-        ],
-        "$description": "Hızlı basar. 60-100 ms"
-      },
-      "settle": {
-        "$value": [
-          0.2,
-          1.4,
-          0.4,
-          1
-        ],
-        "$description": "Yerine oturur. Yalnızca konum, dönme ve boyut. 180-320 ms"
-      },
-      "flow": {
-        "$value": [
-          0.45,
-          0,
-          0.2,
-          1
-        ],
-        "$description": "Akar. 280-450 ms"
       }
     }
   }

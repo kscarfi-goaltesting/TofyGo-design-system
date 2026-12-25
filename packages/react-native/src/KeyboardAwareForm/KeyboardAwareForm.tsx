@@ -1,11 +1,12 @@
-import { use, useMemo, useState } from 'react';
+import { use, useMemo, useState, type Ref } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { KeyboardAwareScrollView, KeyboardProvider, KeyboardStickyView } from 'react-native-keyboard-controller';
+import { KeyboardAwareScrollView, KeyboardProvider, KeyboardStickyView, type KeyboardAwareScrollViewRef } from 'react-native-keyboard-controller';
 import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
-import type { KeyboardAwareFormProps as CoreKeyboardAwareFormProps } from '@tofygo/core';
-import { useTokens } from '../TofyProvider/context.ts';
+import type { KeyboardAwareFormProps as CoreKeyboardAwareFormProps } from '@ds/core';
+import { useTokens } from '../AppProvider/context.ts';
 import type { NativeProps } from '../internal/native-props.ts';
-import { useScroller } from '../internal/screen.ts';
+import { useReveal } from '../internal/reveal.ts';
+import { RevealContext, useScroller } from '../internal/screen.ts';
 
 export interface KeyboardAwareFormProps extends CoreKeyboardAwareFormProps, NativeProps {}
 
@@ -19,6 +20,8 @@ export function KeyboardAwareForm({ children, footer, testID, style, ref }: Keyb
   const [footerHeight, setFooterHeight] = useState(0);
   const hasFooter = footer !== undefined && footer !== null && footer !== false;
   const { outer, inner, safe } = useScroller(hasFooter);
+  // Yazılmayan alanda (seçim, kutu) klavye açılmaz: hatası görülsün diye form ona kendisi kayar.
+  const { ref: scroller, at, reveal } = useReveal();
   const bottom = safe + (insets?.bottom ?? 0);
   const below = useMemo(() => ({ top: 0, right: 0, left: 0, ...insets, bottom }), [insets, bottom]);
   // Klavye açıkken payın fazlası klavyenin arkasında kalır: butonun altında her telefonda aynı boşluk durur.
@@ -27,12 +30,16 @@ export function KeyboardAwareForm({ children, footer, testID, style, ref }: Keyb
     <KeyboardProvider preload={false}>
       <View ref={ref} testID={testID} style={[outer, style]}>
         <KeyboardAwareScrollView
+          ref={scroller as Ref<KeyboardAwareScrollViewRef>}
+          onScroll={({ nativeEvent }) => {
+            at.current = nativeEvent.contentOffset.y;
+          }}
           style={styles.fill}
           contentContainerStyle={[inner, { gap: token.gap }]}
           keyboardShouldPersistTaps="handled"
           bottomOffset={token.clearance + (hasFooter ? footerHeight - sunk : 0)}
         >
-          {children}
+          <RevealContext value={reveal}>{children}</RevealContext>
         </KeyboardAwareScrollView>
         {hasFooter && (
           <KeyboardStickyView offset={{ closed: 0, opened: sunk }} onLayout={({ nativeEvent }) => setFooterHeight(nativeEvent.layout.height)}>

@@ -1,4 +1,4 @@
-import { SpeakButton, Stack, Text } from '@tofygo/ui';
+import { SpeakButton, Stack, Text } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 const nothing = () => {};

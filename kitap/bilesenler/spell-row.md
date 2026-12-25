@@ -1,7 +1,7 @@
 ---
 description: "Harf dizme oyunu: çocuk kelimeyi dinler ve tepsideki harflerden kurar."
 icon: gamepad
-tone: mint
+tone: success
 keywords:
   - "SpellRow"
   - "heceleme kelimeyi harf harf yazma"
@@ -64,7 +64,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/spell-row/few-extra-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/spell-row/few-extra-yap.webp" alt="Yap: Tepside yalnızca gereken harfler ve bir fazla harf var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/spell-row/few-extra-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/spell-row/few-extra-yap.png" alt="Yap: Tepside yalnızca gereken harfler ve bir fazla harf var."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Tepside yalnızca gereken harfler ve bir fazla harf var.
@@ -74,7 +74,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/spell-row/few-extra-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/spell-row/few-extra-yapma.webp" alt="Yapma: Tepside kelimenin iki katı harf var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/spell-row/few-extra-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/spell-row/few-extra-yapma.png" alt="Yapma: Tepside kelimenin iki katı harf var."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Tepside kelimenin iki katı harf var.
@@ -88,7 +88,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/spell-row/known-word-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/spell-row/known-word-yap.webp" alt="Yap: Kısa ve bilinen bir kelime."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/spell-row/known-word-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/spell-row/known-word-yap.png" alt="Yap: Kısa ve bilinen bir kelime."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Kısa ve bilinen bir kelime.
@@ -98,7 +98,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/spell-row/known-word-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/spell-row/known-word-yapma.webp" alt="Yapma: Uzun bir kelime tek başına soruluyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/spell-row/known-word-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/spell-row/known-word-yapma.png" alt="Yapma: Uzun bir kelime tek başına soruluyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Uzun bir kelime tek başına soruluyor.
@@ -112,7 +112,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/spell-row/let-listen-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/spell-row/let-listen-yap.webp" alt="Yap: Kelime yeniden dinlenebiliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/spell-row/let-listen-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/spell-row/let-listen-yap.png" alt="Yap: Kelime yeniden dinlenebiliyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Kelime yeniden dinlenebiliyor.
@@ -122,7 +122,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/spell-row/let-listen-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/spell-row/let-listen-yapma.webp" alt="Yapma: Ses yok, yalnızca karışık harfler var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/spell-row/let-listen-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/spell-row/let-listen-yapma.png" alt="Yapma: Ses yok, yalnızca karışık harfler var."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Ses yok, yalnızca karışık harfler var.
@@ -138,7 +138,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/spell-row/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/spell-row/parcalar.webp" alt="SpellRow bileşeninin numaralı parçaları: 1 Süre, 2 Dinle butonu, 3 Kelime, 4 Tepsi, 5 Cümle"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/spell-row/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/spell-row/parcalar.png" alt="SpellRow bileşeninin numaralı parçaları: 1 Süre, 2 Dinle butonu, 3 Kelime, 4 Tepsi, 5 Cümle"></picture></figure>
 
 {% endcolumn %}
 
@@ -211,23 +211,23 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% code title="Sırayla gelme" %}
 ```css
-.toes {
+.segments {
   display: flex;
   gap: var(--tg-space-xs);
 }
 
-.toe {
+.segment {
   inline-size: var(--tg-size-icon-md);
   aspect-ratio: 3 / 4;
   border-radius: 50%;
   background-color: var(--tg-fill-progress-full);
-  animation: toe-land var(--tg-motion-place) both;
+  animation: segment-land var(--tg-motion-place) both;
 
   /* Her parmak bir öncekinden biraz sonra basar. */
-  animation-delay: calc(var(--toe) * var(--tg-delay-toe));
+  animation-delay: calc(var(--segment) * var(--tg-delay-segment));
 }
 
-@keyframes toe-land {
+@keyframes segment-land {
   from {
     opacity: 0;
     transform: translateY(calc(var(--tg-offset-enter) * -1)) scale(var(--tg-scale-lifted));
@@ -290,12 +290,12 @@ export default function Toes() {
 
   return (
     <View style={{ flexDirection: 'row', gap: t.space.xs }}>
-      {[0, 1, 2, 3].map((toe) => {
+      {[0, 1, 2, 3].map((segment) => {
         // Her parmak bir öncekinden biraz sonra basar.
-        const delay = toe * t.delay.toe;
+        const delay = segment * t.delay.segment;
         return (
           <Animated.View
-            key={toe}
+            key={segment}
             style={[
               { width: t.size.icon.md, aspectRatio: 3 / 4, borderRadius: t.radius.full, backgroundColor: t.fill.progress.full },
               animate([land, t.motion.place, { delay }], [fade, t.motion.fade, { delay }]),

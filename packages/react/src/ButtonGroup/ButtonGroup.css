@@ -1,0 +1,103 @@
+/* Butonların kendisi `Button.css` ve `IconButton.css` içindedir. Burada yerleri, enleri ve bitişik köşeleri durur. */
+.ds-button-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-button-group-gap-md);
+  inline-size: fit-content;
+  max-inline-size: 100%;
+}
+
+.ds-button-group:where([data-size='xs']) {
+  gap: var(--ds-button-group-gap-xs);
+}
+
+.ds-button-group:where([data-size='sm']) {
+  gap: var(--ds-button-group-gap-sm);
+}
+
+.ds-button-group:where([data-full-width]) {
+  inline-size: 100%;
+}
+
+.ds-button-group:where([data-layout='joined']) {
+  flex-wrap: nowrap;
+  gap: var(--ds-button-group-seam);
+}
+
+.ds-button-group:where([data-full-width], [data-measure]) {
+  flex-wrap: nowrap;
+}
+
+/* Boy ve en gruptan gelir: komşu butonlar aynı yükseklikte, alt alta duranlar aynı ende biter. */
+.ds-button-group:where([data-layout='joined'], [data-orientation='vertical'], [data-full-width]) > button {
+  inline-size: auto;
+  min-inline-size: max(var(--_height), var(--ds-size-touch));
+  block-size: auto;
+  min-block-size: var(--_height);
+}
+
+/* Eşit pay. Yazısı paya sığmayan buton kendi yeri kadar alır, kalanı öbürleri bölüşür. */
+.ds-button-group:where([data-full-width]:not([data-measure])) > button {
+  flex: 1 1 max(var(--_height), var(--ds-size-touch));
+  min-inline-size: fit-content;
+}
+
+/* Yazılı butonun yanındaki ikon kare kalır, yer yazınındır. */
+.ds-button-group:where([data-full-width]:not([data-measure]):has(> .ds-button)) > .ds-icon-button {
+  flex: none;
+  min-inline-size: max(var(--_height), var(--ds-size-touch));
+}
+
+.ds-button-group:where([data-measure]) > button {
+  flex: none;
+}
+
+.ds-button-group:where([data-orientation='vertical'], [data-fit='stack'][data-layout='joined'], [data-fit='stack'][data-full-width]) {
+  flex-flow: column;
+}
+
+.ds-button-group:where([data-orientation='vertical'], [data-fit='stack'][data-layout='joined'], [data-fit='stack'][data-full-width]) > button {
+  flex: none;
+}
+
+/* Bitişik: yalnızca dıştaki köşeler butonun kendi köşesidir. Basılı ton kenarın içinde kaldığı için köşesi o kadar küçüktür. */
+.ds-button-group:where([data-layout='joined']) > button {
+  --_first: var(--ds-button-group-radius);
+  --_last: var(--ds-button-group-radius);
+  --_top-end: var(--_last);
+  --_bottom-start: var(--_first);
+}
+
+.ds-button-group:where([data-layout='joined']) > button:first-of-type {
+  --_first: var(--_radius);
+}
+
+.ds-button-group:where([data-layout='joined']) > button:last-of-type {
+  --_last: var(--_radius);
+}
+
+.ds-button-group:where([data-layout='joined'][data-orientation='vertical'], [data-layout='joined'][data-fit='stack']) > button {
+  min-block-size: max(var(--_height), var(--ds-size-touch));
+  --_top-end: var(--_first);
+  --_bottom-start: var(--_last);
+}
+
+.ds-button-group:where([data-layout='joined']) > button,
+.ds-button-group:where([data-layout='joined']) > button > .ds-state {
+  border-start-start-radius: var(--_first);
+  border-start-end-radius: var(--_top-end);
+  border-end-start-radius: var(--_bottom-start);
+  border-end-end-radius: var(--_last);
+}
+
+.ds-button-group:where([data-layout='joined']) > button::before {
+  border-start-start-radius: calc(var(--_first) - var(--_line, 0px));
+  border-start-end-radius: calc(var(--_top-end) - var(--_line, 0px));
+  border-end-start-radius: calc(var(--_bottom-start) - var(--_line, 0px));
+  border-end-end-radius: calc(var(--_last) - var(--_line, 0px));
+}
+
+/* Odak halkası komşunun altında kalmaz. */
+.ds-button-group > button:focus-visible {
+  z-index: 1;
+}

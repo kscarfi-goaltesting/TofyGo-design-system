@@ -1,0 +1,501 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/resolver.json",
+  "name": "tokens",
+  "version": "2025.10",
+  "description": "Ham → anlamsal → bileşen. Renk modu (tema × kontrast) ve kitle iki bağımsız eksendir.",
+  "sets": {
+    "ref": {
+      "description": "Ham değerler. `brand/` markanın klasöründen gelir, kalanı ortaktır.",
+      "sources": [
+        {
+          "$ref": "./brand/color.json"
+        },
+        {
+          "$ref": "./brand/type.json"
+        },
+        {
+          "$ref": "./brand/shape.json"
+        },
+        {
+          "$ref": "./brand/motion.json"
+        },
+        {
+          "$ref": "./ref/dimension.json"
+        },
+        {
+          "$ref": "./ref/type.json"
+        },
+        {
+          "$ref": "./ref/motion.json"
+        },
+        {
+          "$ref": "./ref/other.json"
+        }
+      ]
+    },
+    "semantic": {
+      "description": "Moddan etkilenmeyen anlamsal değerler",
+      "sources": [
+        {
+          "$ref": "./semantic/dimension.json"
+        },
+        {
+          "$ref": "./semantic/type.json"
+        },
+        {
+          "$ref": "./semantic/motion.json"
+        },
+        {
+          "$ref": "./semantic/other.json"
+        }
+      ]
+    },
+    "component": {
+      "description": "Bileşen değerleri. Her dosyayı yalnızca o bileşen okur",
+      "sources": [
+        {
+          "$ref": "./component/accordion.json"
+        },
+        {
+          "$ref": "./component/action-bar.json"
+        },
+        {
+          "$ref": "./component/alert-dialog.json"
+        },
+        {
+          "$ref": "./component/alert.json"
+        },
+        {
+          "$ref": "./component/answer-option.json"
+        },
+        {
+          "$ref": "./component/app-opening.json"
+        },
+        {
+          "$ref": "./component/audio-button.json"
+        },
+        {
+          "$ref": "./component/audio-player.json"
+        },
+        {
+          "$ref": "./component/avatar.json"
+        },
+        {
+          "$ref": "./component/badge.json"
+        },
+        {
+          "$ref": "./component/banner.json"
+        },
+        {
+          "$ref": "./component/breadcrumbs.json"
+        },
+        {
+          "$ref": "./component/button-group.json"
+        },
+        {
+          "$ref": "./component/button.json"
+        },
+        {
+          "$ref": "./component/calendar.json"
+        },
+        {
+          "$ref": "./component/card.json"
+        },
+        {
+          "$ref": "./component/carousel.json"
+        },
+        {
+          "$ref": "./component/celebration.json"
+        },
+        {
+          "$ref": "./component/character-stage.json"
+        },
+        {
+          "$ref": "./component/chip.json"
+        },
+        {
+          "$ref": "./component/choice.json"
+        },
+        {
+          "$ref": "./component/city-window.json"
+        },
+        {
+          "$ref": "./component/coach-mark.json"
+        },
+        {
+          "$ref": "./component/collapsible.json"
+        },
+        {
+          "$ref": "./component/copy-button.json"
+        },
+        {
+          "$ref": "./component/date-picker.json"
+        },
+        {
+          "$ref": "./component/date-range-picker.json"
+        },
+        {
+          "$ref": "./component/description-list.json"
+        },
+        {
+          "$ref": "./component/dialog.json"
+        },
+        {
+          "$ref": "./component/divider.json"
+        },
+        {
+          "$ref": "./component/empty-state.json"
+        },
+        {
+          "$ref": "./component/error-summary.json"
+        },
+        {
+          "$ref": "./component/feedback-bar.json"
+        },
+        {
+          "$ref": "./component/field-action.json"
+        },
+        {
+          "$ref": "./component/field.json"
+        },
+        {
+          "$ref": "./component/fieldset.json"
+        },
+        {
+          "$ref": "./component/file-upload.json"
+        },
+        {
+          "$ref": "./component/filter-bar.json"
+        },
+        {
+          "$ref": "./component/flash-card.json"
+        },
+        {
+          "$ref": "./component/flip.json"
+        },
+        {
+          "$ref": "./component/footer.json"
+        },
+        {
+          "$ref": "./component/form.json"
+        },
+        {
+          "$ref": "./component/game-card.json"
+        },
+        {
+          "$ref": "./component/grid.json"
+        },
+        {
+          "$ref": "./component/hidden-object.json"
+        },
+        {
+          "$ref": "./component/hint-button.json"
+        },
+        {
+          "$ref": "./component/image.json"
+        },
+        {
+          "$ref": "./component/indicator.json"
+        },
+        {
+          "$ref": "./component/ink-counter.json"
+        },
+        {
+          "$ref": "./component/journey-map.json"
+        },
+        {
+          "$ref": "./component/keyboard-aware-form.json"
+        },
+        {
+          "$ref": "./component/learning-image.json"
+        },
+        {
+          "$ref": "./component/letter-tile.json"
+        },
+        {
+          "$ref": "./component/link.json"
+        },
+        {
+          "$ref": "./component/list-item.json"
+        },
+        {
+          "$ref": "./component/loading-state.json"
+        },
+        {
+          "$ref": "./component/logo.json"
+        },
+        {
+          "$ref": "./component/match-pair.json"
+        },
+        {
+          "$ref": "./component/memory-tile.json"
+        },
+        {
+          "$ref": "./component/menu.json"
+        },
+        {
+          "$ref": "./component/multi-select.json"
+        },
+        {
+          "$ref": "./component/navigation-bar.json"
+        },
+        {
+          "$ref": "./component/navigation.json"
+        },
+        {
+          "$ref": "./component/notice.json"
+        },
+        {
+          "$ref": "./component/number-input.json"
+        },
+        {
+          "$ref": "./component/number-pad.json"
+        },
+        {
+          "$ref": "./component/option-list.json"
+        },
+        {
+          "$ref": "./component/option.json"
+        },
+        {
+          "$ref": "./component/overlay.json"
+        },
+        {
+          "$ref": "./component/page-header.json"
+        },
+        {
+          "$ref": "./component/pagination.json"
+        },
+        {
+          "$ref": "./component/parent-gate.json"
+        },
+        {
+          "$ref": "./component/passport-page.json"
+        },
+        {
+          "$ref": "./component/password-field.json"
+        },
+        {
+          "$ref": "./component/pin-input.json"
+        },
+        {
+          "$ref": "./component/player.json"
+        },
+        {
+          "$ref": "./component/popover.json"
+        },
+        {
+          "$ref": "./component/process-frames.json"
+        },
+        {
+          "$ref": "./component/progress-bar.json"
+        },
+        {
+          "$ref": "./component/progress.json"
+        },
+        {
+          "$ref": "./component/pull-to-refresh.json"
+        },
+        {
+          "$ref": "./component/qrcode.json"
+        },
+        {
+          "$ref": "./component/question-header.json"
+        },
+        {
+          "$ref": "./component/report-bars.json"
+        },
+        {
+          "$ref": "./component/report-card.json"
+        },
+        {
+          "$ref": "./component/safe-area-screen.json"
+        },
+        {
+          "$ref": "./component/sample-button.json"
+        },
+        {
+          "$ref": "./component/screen-transition.json"
+        },
+        {
+          "$ref": "./component/scroll-area.json"
+        },
+        {
+          "$ref": "./component/segmented-control.json"
+        },
+        {
+          "$ref": "./component/sheet.json"
+        },
+        {
+          "$ref": "./component/side-navigation.json"
+        },
+        {
+          "$ref": "./component/skeleton.json"
+        },
+        {
+          "$ref": "./component/skill-progress.json"
+        },
+        {
+          "$ref": "./component/skip-link.json"
+        },
+        {
+          "$ref": "./component/slider.json"
+        },
+        {
+          "$ref": "./component/sound-settings.json"
+        },
+        {
+          "$ref": "./component/sound-welcome.json"
+        },
+        {
+          "$ref": "./component/speak-button.json"
+        },
+        {
+          "$ref": "./component/speech-bubble.json"
+        },
+        {
+          "$ref": "./component/spell-row.json"
+        },
+        {
+          "$ref": "./component/spinner.json"
+        },
+        {
+          "$ref": "./component/split-view.json"
+        },
+        {
+          "$ref": "./component/stamp.json"
+        },
+        {
+          "$ref": "./component/state-screen.json"
+        },
+        {
+          "$ref": "./component/stepper.json"
+        },
+        {
+          "$ref": "./component/surface.json"
+        },
+        {
+          "$ref": "./component/swipe-actions.json"
+        },
+        {
+          "$ref": "./component/switch.json"
+        },
+        {
+          "$ref": "./component/table.json"
+        },
+        {
+          "$ref": "./component/tabs.json"
+        },
+        {
+          "$ref": "./component/tag-input.json"
+        },
+        {
+          "$ref": "./component/task-stars.json"
+        },
+        {
+          "$ref": "./component/textarea.json"
+        },
+        {
+          "$ref": "./component/time-picker.json"
+        },
+        {
+          "$ref": "./component/timeline.json"
+        },
+        {
+          "$ref": "./component/toast.json"
+        },
+        {
+          "$ref": "./component/toggle-button.json"
+        },
+        {
+          "$ref": "./component/toolbar.json"
+        },
+        {
+          "$ref": "./component/tooltip.json"
+        },
+        {
+          "$ref": "./component/video-player.json"
+        },
+        {
+          "$ref": "./component/visited-days.json"
+        },
+        {
+          "$ref": "./component/waveform.json"
+        },
+        {
+          "$ref": "./component/word-card.json"
+        },
+        {
+          "$ref": "./component/word-face.json"
+        }
+      ]
+    }
+  },
+  "modifiers": {
+    "color": {
+      "description": "Tema × kontrast",
+      "default": "light",
+      "contexts": {
+        "light": [
+          {
+            "$ref": "./semantic/color.light.json"
+          }
+        ],
+        "dark": [
+          {
+            "$ref": "./semantic/color.dark.json"
+          }
+        ],
+        "light-high": [
+          {
+            "$ref": "./semantic/color.light.json"
+          },
+          {
+            "$ref": "./semantic/color.light-high.json"
+          }
+        ],
+        "dark-high": [
+          {
+            "$ref": "./semantic/color.dark.json"
+          },
+          {
+            "$ref": "./semantic/color.dark-high.json"
+          }
+        ]
+      }
+    },
+    "audience": {
+      "description": "Kitle",
+      "default": "child",
+      "contexts": {
+        "child": [
+          {
+            "$ref": "./semantic/audience.child.json"
+          }
+        ],
+        "adult": [
+          {
+            "$ref": "./semantic/audience.adult.json"
+          }
+        ]
+      }
+    }
+  },
+  "resolutionOrder": [
+    {
+      "$ref": "#/sets/ref"
+    },
+    {
+      "$ref": "#/sets/semantic"
+    },
+    {
+      "$ref": "#/modifiers/color"
+    },
+    {
+      "$ref": "#/modifiers/audience"
+    },
+    {
+      "$ref": "#/sets/component"
+    }
+  ]
+}

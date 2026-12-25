@@ -3,7 +3,7 @@
  * Bileşen verir: `--_slide-fill`, `--_slide-radius`; isterse `--_slide-border`, `--_slide-line` ve yüksek kontrast için `--_slide-forced`.
  * Köşe, zeminin yarı yüksekliğini geçmez.
  */
-.tg-slide {
+.ds-slide {
   position: absolute;
   z-index: -1;
   inset: 0;
@@ -11,16 +11,16 @@
   pointer-events: none;
 }
 
-.tg-slide:where([data-placed]) {
+.ds-slide:where([data-placed]) {
   visibility: visible;
 }
 
-.tg-slide:where([data-reduced][data-moving]) {
-  animation: tg-fade var(--tg-motion-reduced) backwards;
+.ds-slide:where([data-reduced][data-moving]) {
+  animation: ds-fade var(--ds-motion-reduced) backwards;
 }
 
 /* Yer betikle ölçülür, ölçü sola göredir. */
-.tg-slide__part {
+.ds-slide__part {
   position: absolute;
   top: 0;
   left: 0;
@@ -31,30 +31,30 @@
   transform-origin: 0 0;
 }
 
-.tg-slide__part:where(:first-child) {
+.ds-slide__part:where(:first-child) {
   inline-size: var(--_slide-radius);
   border-start-start-radius: var(--_slide-radius);
   border-end-start-radius: var(--_slide-radius);
   border-inline-start-width: var(--_slide-line, 0);
 }
 
-.tg-slide__part:where(:nth-child(2)) {
+.ds-slide__part:where(:nth-child(2)) {
   inline-size: 100%;
 }
 
-.tg-slide__part:where(:last-child) {
+.ds-slide__part:where(:last-child) {
   inline-size: var(--_slide-radius);
   border-start-end-radius: var(--_slide-radius);
   border-end-end-radius: var(--_slide-radius);
   border-inline-end-width: var(--_slide-line, 0);
 }
 
-.tg-slide:where([data-moving]) .tg-slide__part {
-  transition: transform var(--tg-motion-slide);
+.ds-slide:where([data-moving]) .ds-slide__part {
+  transition: transform var(--ds-motion-slide);
 }
 
 @media (forced-colors: active) {
-  .tg-slide__part {
+  .ds-slide__part {
     border-color: Highlight;
     background-color: var(--_slide-forced, Canvas);
   }

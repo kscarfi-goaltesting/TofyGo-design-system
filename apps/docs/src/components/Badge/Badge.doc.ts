@@ -12,9 +12,9 @@ export default {
   anatomy: {
     story: 'WithIcon',
     parts: [
-      { name: 'Zemin', selector: '.tg-badge', text: 'Yumuşak bir renk ve bir ton koyu kenar. Tek satırda uçları tam yuvarlaktır.' },
-      { name: 'İkon', selector: '.tg-icon', text: 'İsteğe bağlı. Durumu renge bakmadan da ayırt ettirir.' },
-      { name: 'Yazı', selector: '.tg-badge__label', text: 'Bir ya da iki kelime. Anlamı hep o taşır.' },
+      { name: 'Zemin', selector: '.ds-badge', text: 'Yumuşak bir renk ve bir ton koyu kenar. Tek satırda uçları tam yuvarlaktır.' },
+      { name: 'İkon', selector: '.ds-icon', text: 'İsteğe bağlı. Durumu renge bakmadan da ayırt ettirir.' },
+      { name: 'Yazı', selector: '.ds-badge__label', text: 'Bir ya da iki kelime. Anlamı hep o taşır.' },
     ],
   },
   rules: [
@@ -30,9 +30,14 @@ export default {
     { topic: 'Koyu mod', text: 'Durum zemini koyu kalır. Yeşil ve sarı, kenarda ve ikonda görünür.' },
     { topic: 'Aynı sarı', text: '`accent` ile `not-yet` aynı sarıdır. Soru ekranında sarı "henüz değil" demektir, orada `accent` kullanılmaz.' },
     { topic: 'Boş hâl', text: 'Yoktur: söyleyecek bir durum yoksa etiket konmaz.' },
-    { topic: 'Hata hâli', text: 'Etiket hatayı kendisi anlatmaz. `not-yet` tonu ikon ve kelimeyle gelir, renk tek başına kalmaz.' },
+    { topic: 'Hata hâli', text: 'Etiket hatayı kendisi anlatmaz. Çocukta `not-yet`, yetişkinde `danger` tonu ikon ve kelimeyle gelir, renk tek başına kalmaz.' },
   ],
-  motion: { moments: [] },
+  motion: {
+    story: 'Counting',
+    moments: [
+      { when: 'Yazısı yerinde değişince', what: 'Yeni yazı küçükten büyüyüp oturur. Etiketin kendisi durur.', tokens: ['motion.check'] },
+    ],
+  },
   writing: {
     rules: ['Bir ya da iki kelime.', 'Fiille başlamaz: bir iş değil, bir durum söyler.', 'Yalnızca ilk harfi büyüktür, sonunda nokta olmaz.', 'Eksik kalanı "eksik" diye adlandırmaz.'],
     examples: [

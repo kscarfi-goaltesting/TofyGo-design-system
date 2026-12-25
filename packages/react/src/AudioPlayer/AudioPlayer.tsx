@@ -1,10 +1,10 @@
 import { useId, useState } from 'react';
-import { AudioPlayerTexts, audioRates, timing, useAudioPlayer, useLoadingDelay, useMessages, usePresence, type AudioPlayerProps as CoreAudioPlayerProps } from '@tofygo/core';
-import { ChevronDownIcon, SpeedIcon } from '@tofygo/icons';
+import { AudioPlayerTexts, audioRates, timing, useAudioPlayer, useLoadingDelay, useMessages, usePresence, type AudioPlayerProps as CoreAudioPlayerProps } from '@ds/core';
+import { ChevronDownIcon, SpeedIcon } from '@ds/icons';
 import { Heading } from '../Heading/Heading.tsx';
 import { Icon } from '../Icon/Icon.tsx';
 import { Surface } from '../Surface/Surface.tsx';
-import { useTofy } from '../TofyProvider/context.ts';
+import { useApp } from '../AppProvider/context.ts';
 import { browserAudio } from '../internal/audio.ts';
 import { cx } from '../internal/cx.ts';
 import { JumpButton, PlayButton } from '../internal/play-button.tsx';
@@ -19,7 +19,7 @@ const JUMP = 10;
 
 export function AudioPlayer({ title, source, transcript, speeds = audioRates, onEnd, size = 'md', testID, className, id, ref }: AudioPlayerProps) {
   const messages = useMessages(AudioPlayerTexts);
-  const { createAudio = browserAudio } = useTofy();
+  const { createAudio = browserAudio } = useApp();
   const player = useAudioPlayer({ source, createAudio, onPhaseChange: (phase) => phase === 'ended' && onEnd?.() });
   const { phase, position, duration, rate } = player;
   const late = !['idle', 'waiting'].includes(useLoadingDelay(phase === 'loading'));
@@ -35,41 +35,41 @@ export function AudioPlayer({ title, source, transcript, speeds = audioRates, on
   });
   const show = usePress({ onPress: () => setOpen(!open) });
   return (
-    <div ref={ref} id={id} role="group" aria-label={title} className={cx('tg-audio-player', className)} data-size={size} data-testid={testID}>
-      <Surface tone="paper" paw="top-right" rounded padding={size}>
-        <div className="tg-audio-player__body">
+    <div ref={ref} id={id} role="group" aria-label={title} className={cx('ds-audio-player', className)} data-size={size} data-testid={testID}>
+      <Surface tone="record" emblem="top-right" rounded padding={size}>
+        <div className="ds-audio-player__body">
           <Heading level={3} size={size === 'lg' ? 'title' : 'card'}>
             {title}
           </Heading>
           <Scrubber label={messages.position} position={position} duration={duration} describe={messages.time} onSeek={player.seek} />
-          <div className="tg-audio-player__controls">
+          <div className="ds-audio-player__controls">
             <JumpButton seconds={-JUMP} label={messages.backward(JUMP)} disabled={position === 0} onPress={() => player.seek(position - JUMP)} />
             <PlayButton phase={phase} words={messages} onPress={player.toggle} size={size} />
             <JumpButton seconds={JUMP} label={messages.forward(JUMP)} disabled={duration === null || position >= duration} onPress={() => player.seek(position + JUMP)} />
           </div>
-          {phase === 'error' && <p className="tg-audio-player__message">{messages.error}</p>}
-          <div className="tg-audio-player__extras">
+          {phase === 'error' && <p className="ds-audio-player__message">{messages.error}</p>}
+          <div className="ds-audio-player__extras">
             {speeds.length > 1 && (
-              <button {...speed.props} type="button" className="tg-audio-player__chip tg-press" aria-label={`${messages.speed}, ${messages.rate(rate)}`}>
+              <button {...speed.props} type="button" className="ds-audio-player__chip ds-press" aria-label={`${messages.speed}, ${messages.rate(rate)}`}>
                 <Icon icon={SpeedIcon} tone="inherit" />
                 {messages.rate(rate)}
               </button>
             )}
-            <button {...show.props} type="button" className="tg-audio-player__chip tg-press" aria-expanded={open} aria-controls={words.isMounted ? wordsId : undefined}>
+            <button {...show.props} type="button" className="ds-audio-player__chip ds-press" aria-expanded={open} aria-controls={words.isMounted ? wordsId : undefined}>
               {open ? messages.hideText : messages.showText}
-              <span className="tg-audio-player__chevron" data-open={open || undefined}>
+              <span className="ds-audio-player__chevron" data-open={open || undefined}>
                 <Icon icon={ChevronDownIcon} tone="inherit" />
               </span>
             </button>
           </div>
           {words.isMounted && (
-            <p id={wordsId} className="tg-audio-player__words" data-closing={words.phase === 'closing' || undefined}>
+            <p id={wordsId} className="ds-audio-player__words" data-closing={words.phase === 'closing' || undefined}>
               {transcript}
             </p>
           )}
         </div>
       </Surface>
-      <span className="tg-hidden" role="status">
+      <span className="ds-hidden" role="status">
         {phase === 'error' ? messages.error : late ? messages.loading : asked ? messages.rate(rate) : ''}
       </span>
     </div>

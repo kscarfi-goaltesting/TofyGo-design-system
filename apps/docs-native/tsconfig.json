@@ -3,9 +3,9 @@
   "compilerOptions": {
     "types": ["node", "vite/client"],
     "paths": {
-      "@tofygo/ui": ["../../packages/react-native/src/index.ts"]
+      "@ds/ui": ["../../packages/react-native/src/index.ts"]
     }
   },
-  "include": [".storybook", "src", "../docs/src/components/**/*.tsx", "../docs/src/recipes/*/native.tsx"],
+  "include": [".storybook", "src", "../docs/src/components/**/*.tsx", "../docs/src/recipes/*/native.tsx", "../docs/src/readme/*.tsx"],
   "exclude": ["../docs/src/**/*.web.*"]
 }

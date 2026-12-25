@@ -1,9 +1,11 @@
 import { use, useId, useRef, useState } from 'react';
 import { StyleSheet, type HostInstance } from 'react-native';
-import { SelectTexts, useControllableState, useMessages, warnOnce, type SelectProps as CoreSelectProps } from '@tofygo/core';
-import { useEffects, useTokens } from '../TofyProvider/context.ts';
+import { SelectTexts, useControllableState, useMessages, warnOnce, useMoment, type SelectProps as CoreSelectProps } from '@ds/core';
+import { useTokens } from '../AppProvider/context.ts';
+import { moveFocus } from '../internal/announce.ts';
 import { useDisabled } from '../internal/disabled.ts';
 import { FieldShell } from '../internal/field.tsx';
+import { useFormProps } from '../internal/form-props.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { OptionField, OptionList } from '../internal/option-list.tsx';
 import { AnchoredLayer, PreviewContext } from '../internal/overlay.tsx';
@@ -11,22 +13,22 @@ import { useMergedRef } from '../internal/refs.ts';
 
 export interface SelectProps extends CoreSelectProps, NativeProps {}
 
-export function Select({ options, value, defaultValue = null, onChange, placeholder, size = 'md', disabled: off, testID, style, ref, ...field }: SelectProps) {
-  if (options.length > 50) warnOnce(`select:${field.label}`, `Select "${field.label}" ${options.length} seçenek taşıyor. 50'den uzun liste yazarak aranır: Combobox kullan.`);
+export function Select({ options, value, defaultValue = null, onChange, placeholder, size = 'md', shape, disabled: off, testID, style, ref, ...given }: SelectProps) {
+  if (options.length > 50) warnOnce(`select:${given.label}`, `Select "${given.label}" ${options.length} seçenek taşıyor. 50'den uzun liste yazarak aranır: Combobox kullan.`);
   const disabled = useDisabled(off);
   const messages = useMessages(SelectTexts);
   const t = useTokens();
-  const effects = useEffects();
+  const moment = useMoment();
   const preview = use(PreviewContext);
   const control = useRef<HostInstance>(null);
-  const [chosen, setChosen] = useControllableState<string | null>({ value, defaultValue, onChange: onChange && ((next) => next !== null && onChange(next)) });
+  const field = useFormProps({ ...given, onChange }, () => moveFocus(control.current));
+  const [chosen, setChosen] = useControllableState<string | null>({ value, defaultValue, onChange: (next) => next !== null && field.onChange?.(next) });
   const listId = useId();
   const [isOpen, setOpen] = useState(preview);
   const [width, setWidth] = useState(0);
   const [chosenAt, setChosenAt] = useState<number>();
   const open = () => {
-    effects.sound('tap');
-    effects.haptic('tap');
+    moment('tap');
     setOpen(true);
   };
   return (
@@ -39,6 +41,7 @@ export function Select({ options, value, defaultValue = null, onChange, placehol
         option={options.find((option) => option.value === chosen)}
         placeholder={placeholder ?? messages.placeholder}
         size={size}
+        shape={shape}
         open={isOpen}
         onOpen={open}
         controls={listId}

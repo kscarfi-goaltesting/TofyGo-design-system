@@ -1,7 +1,7 @@
 ---
 description: "iOS ve Android’de listeyi aşağı çekerek ya da butona basarak yenileme."
 icon: hand-pointer
-tone: street-light
+tone: accent
 keywords:
   - "PullToRefresh"
   - "aşağı çek yenile yenileme"
@@ -59,7 +59,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/pull-to-refresh/one-indicator-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pull-to-refresh/one-indicator-yap.webp" alt="Yap: Yalnızca bu bileşenin göstergesi var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/pull-to-refresh/one-indicator-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pull-to-refresh/one-indicator-yap.png" alt="Yap: Yalnızca bu bileşenin göstergesi var."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Yalnızca bu bileşenin göstergesi var.
@@ -69,7 +69,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/pull-to-refresh/one-indicator-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pull-to-refresh/one-indicator-yapma.webp" alt="Yapma: Listenin üstünde ikinci bir gösterge."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/pull-to-refresh/one-indicator-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pull-to-refresh/one-indicator-yapma.png" alt="Yapma: Listenin üstünde ikinci bir gösterge."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Listenin üstünde ikinci bir gösterge.
@@ -83,7 +83,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/pull-to-refresh/lists-not-forms-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pull-to-refresh/lists-not-forms-yap.webp" alt="Yap: Yenilenen şey bir liste."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/pull-to-refresh/lists-not-forms-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pull-to-refresh/lists-not-forms-yap.png" alt="Yap: Yenilenen şey bir liste."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Yenilenen şey bir liste.
@@ -93,7 +93,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/pull-to-refresh/lists-not-forms-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pull-to-refresh/lists-not-forms-yapma.webp" alt="Yapma: Yenilenen sayfada yazı alanı var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/pull-to-refresh/lists-not-forms-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pull-to-refresh/lists-not-forms-yapma.png" alt="Yapma: Yenilenen sayfada yazı alanı var."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Yenilenen sayfada yazı alanı var.
@@ -107,7 +107,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/pull-to-refresh/title-stays-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pull-to-refresh/title-stays-yap.webp" alt="Yap: Başlık yenilenen alanın dışında."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/pull-to-refresh/title-stays-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pull-to-refresh/title-stays-yap.png" alt="Yap: Başlık yenilenen alanın dışında."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Başlık yenilenen alanın dışında.
@@ -117,7 +117,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/pull-to-refresh/title-stays-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pull-to-refresh/title-stays-yapma.webp" alt="Yapma: Başlık listeyle birlikte iniyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/pull-to-refresh/title-stays-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pull-to-refresh/title-stays-yapma.png" alt="Yapma: Başlık listeyle birlikte iniyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Başlık listeyle birlikte iniyor.

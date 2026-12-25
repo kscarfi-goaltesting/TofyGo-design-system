@@ -1,7 +1,7 @@
 ---
 description: "İlgili alanları tek başlık altında toplar ve hepsini birlikte kapatabilir."
 icon: pen-to-square
-tone: lilac
+tone: calm
 keywords:
   - "Fieldset"
   - "alan grubu form bölümü"
@@ -35,7 +35,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 3 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/fieldset--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+[Storybook'ta 4 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/fieldset--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
 ## Ne zaman kullanılır
 
@@ -65,7 +65,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/fieldset/short-legend-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/fieldset/short-legend-yap.webp" alt="Yap: Başlık iki kelime, alanlar kendi adını taşıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/fieldset/short-legend-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/fieldset/short-legend-yap.png" alt="Yap: Başlık iki kelime, alanlar kendi adını taşıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Başlık iki kelime, alanlar kendi adını taşıyor.
@@ -75,7 +75,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/fieldset/short-legend-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/fieldset/short-legend-yapma.webp" alt="Yapma: Her alan grubun adını yineliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/fieldset/short-legend-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/fieldset/short-legend-yapma.png" alt="Yapma: Her alan grubun adını yineliyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Her alan grubun adını yineliyor.
@@ -89,7 +89,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/fieldset/one-topic-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/fieldset/one-topic-yap.webp" alt="Yap: Bir grupta tek konu var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/fieldset/one-topic-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/fieldset/one-topic-yap.png" alt="Yap: Bir grupta tek konu var."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Bir grupta tek konu var.
@@ -99,7 +99,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/fieldset/one-topic-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/fieldset/one-topic-yapma.webp" alt="Yapma: Çocuğun adı ile ödeme aynı grupta."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/fieldset/one-topic-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/fieldset/one-topic-yapma.png" alt="Yapma: Çocuğun adı ile ödeme aynı grupta."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Çocuğun adı ile ödeme aynı grupta.
@@ -113,7 +113,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/fieldset/say-why-closed-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/fieldset/say-why-closed-yap.webp" alt="Yap: Kapalı grup nedenini yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/fieldset/say-why-closed-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/fieldset/say-why-closed-yap.png" alt="Yap: Kapalı grup nedenini yazıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Kapalı grup nedenini yazıyor.
@@ -123,7 +123,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/fieldset/say-why-closed-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/fieldset/say-why-closed-yapma.webp" alt="Yapma: Alanlar soluk, nedeni yok."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/fieldset/say-why-closed-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/fieldset/say-why-closed-yapma.png" alt="Yapma: Alanlar soluk, nedeni yok."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Alanlar soluk, nedeni yok.
@@ -139,7 +139,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/fieldset/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/fieldset/parcalar.webp" alt="Fieldset bileşeninin numaralı parçaları: 1 Başlık, 2 Açıklama, 3 Alanlar"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/fieldset/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/fieldset/parcalar.png" alt="Fieldset bileşeninin numaralı parçaları: 1 Başlık, 2 Açıklama, 3 Alanlar"></picture></figure>
 
 {% endcolumn %}
 
@@ -165,7 +165,62 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 ## Hareket
 
-Bu bileşen kıpırdamaz. Göz, ekrandaki asıl harekete kalır.
+| Ne zaman | Ne olur | Token'lar |
+| --- | --- | --- |
+| **Sonuç gelince** | Cümle alanların altından iner ve belirir, ikonu bir kez oturur. Grubun kendisi durur. | `motion.place` `motion.fade` |
+| **Düzelince** | Cümle geldiği yere döner ve solar. | `motion.close` |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="fieldset.css" %}
+```css
+/* Sonuç gelince */
+.fieldset__mark {
+  animation:
+    tg-settle var(--tg-motion-place) backwards,
+    tg-fade var(--tg-motion-fade) backwards;
+}
+
+/* Düzelince */
+.fieldset[data-closing] {
+  opacity: 0;
+  transform: translateY(var(--tg-offset-enter));
+  transition:
+    transform var(--tg-motion-close),
+    opacity var(--tg-motion-close);
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { animate, fade, settleFrom, transitions, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Sonuç gelince
+<Animated.View style={animate([settleFrom(t.scale.mark), t.motion.place], [fade, t.motion.fade])} />
+
+// Düzelince
+<Animated.View
+  style={[
+    { opacity: open ? 1 : 0, transform: [{ translateY: open ? 0 : t.offset.enter }] },
+    transitions([t.motion.close, 'transform'], [t.motion.close, 'opacity']),
+  ]}
+/>
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -264,8 +319,9 @@ export default function Example({ onSave }: { onSave?: () => Promise<void> }) {
 | --- | --- | --- | --- |
 | `legend` (zorunlu) | `string` |  | Grubun adı. Her alandan önce okunur. |
 | `children` (zorunlu) | `ReactNode` |  | Birlikte cevaplanan alanlar. |
+| `name` | `string` |  | Formdaki adı. `Form` grubun hatasını bu ada göre buraya götürür. |
 | `description` | `string` |  | Grubun adının altındaki açıklama. |
-| `status` | `'default' \| 'correct' \| 'not-yet'` | `'default'` | Sonuç. `not-yet` düzeltilecek bir şey olduğunu ikon ve cümleyle söyler. |
+| `status` | `'default' \| 'correct' \| 'not-yet' \| 'danger'` | `'default'` | Sonuç. Düzeltilecek bir şey varsa yetişkinde `danger`, çocukta `not-yet`: ikon ve cümleyle birlikte görünür. |
 | `message` | `string` |  | Sonucun cümlesi: ne olduğunu ve ne yapılacağını söyler. |
 | `disabled` | `boolean` |  | İçindeki bütün alanları kapatır. |
 

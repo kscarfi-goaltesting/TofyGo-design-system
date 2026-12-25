@@ -1,7 +1,8 @@
-import { controlSizes } from '@tofygo/core';
-import { BookIcon, ListeningIcon, SpeakingIcon } from '@tofygo/icons';
-import { Card, SegmentedControl, Stack } from '@tofygo/ui';
+import { controlSizes } from '@ds/core';
+import { BookIcon, ListeningIcon, SpeakingIcon } from '@ds/icons';
+import { Card, SegmentedControl, Stack } from '@ds/ui';
 import { AdultOnly } from '../../adult-only.tsx';
+import { inPill } from '../../pill.tsx';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const levels = [
@@ -75,3 +76,6 @@ export const Overview: Story = {
     </Stack>
   ),
 };
+
+/** Genel bakışın tamamı hap biçimde. */
+export const Pill: Story = { ...Overview, decorators: inPill };

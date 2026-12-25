@@ -1,17 +1,18 @@
 import { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { AudioPlayerTexts, audioRates, timing, useAudioPlayer, useLoadingDelay, useMessages, usePresence, type AudioPlayerProps as CoreAudioPlayerProps } from '@tofygo/core';
-import { ChevronDownIcon, SpeedIcon } from '@tofygo/icons';
-import type { Tokens } from '@tofygo/tokens/native';
+import { AudioPlayerTexts, audioRates, timing, useAudioPlayer, useLoadingDelay, useMessages, usePresence, type AudioPlayerProps as CoreAudioPlayerProps } from '@ds/core';
+import { ChevronDownIcon, SpeedIcon } from '@ds/icons';
+import type { Tokens } from '@ds/tokens/native';
 import { Heading } from '../Heading/Heading.tsx';
 import { Icon } from '../Icon/Icon.tsx';
 import { Surface } from '../Surface/Surface.tsx';
-import { useTofy, useTokens } from '../TofyProvider/context.ts';
+import { useApp, useTokens } from '../AppProvider/context.ts';
 import { useAnnounceChange } from '../internal/announce.ts';
 import { missingAudio } from '../internal/audio.ts';
 import { useUpTo } from '../internal/container.tsx';
 import { InkContext } from '../internal/ink.ts';
+import { useLitTokens } from '../internal/lit.tsx';
 import { animate, fade, fadeOut, rise, transition } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { JumpButton, PlayButton } from '../internal/play-button.tsx';
@@ -27,10 +28,11 @@ const enter = fromTokens((t: Tokens) => rise(t.offset.enter));
 
 export function AudioPlayer({ title, source, transcript, speeds = audioRates, onEnd, size = 'md', testID, style, ref }: AudioPlayerProps) {
   const messages = useMessages(AudioPlayerTexts);
-  const t = useTokens();
+  // Kart koyu temada da ışıklıdır; burada çizilen yazı da kartın rengini alır.
+  const t = useLitTokens(true);
   const token = t.audioPlayer;
   const upTo = useUpTo(token.maxWidth[size]);
-  const { createAudio = missingAudio } = useTofy();
+  const { createAudio = missingAudio } = useApp();
   const player = useAudioPlayer({ source, createAudio, onPhaseChange: (phase) => phase === 'ended' && onEnd?.() });
   const { phase, position, duration, rate } = player;
   const late = !['idle', 'waiting'].includes(useLoadingDelay(phase === 'loading'));
@@ -40,7 +42,7 @@ export function AudioPlayer({ title, source, transcript, speeds = audioRates, on
   const sayRate = useAnnounceChange(messages.rate(rate));
   return (
     <View ref={ref} testID={testID} role="group" aria-label={title} style={[upTo, style]}>
-      <Surface tone="paper" paw="top-right" rounded padding={size}>
+      <Surface tone="record" emblem="top-right" rounded padding={size}>
         <View style={{ gap: token.gap }}>
           <Heading level={3} size={size === 'lg' ? 'title' : 'card'}>
             {title}

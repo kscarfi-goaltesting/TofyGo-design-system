@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Card, DescriptionList, Heading, List, ListItem, SplitView, Stack, type SplitViewProps } from '@tofygo/ui';
+import { Card, DescriptionList, Grid, Heading, List, ListItem, SplitView, Stack, type SplitViewProps } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const children = [
@@ -8,12 +8,13 @@ const children = [
   { id: 'can', name: 'Can', words: '15 words', days: '5 days' },
 ];
 
-function Live({ showDetail, listWidth }: Pick<SplitViewProps, 'showDetail' | 'listWidth'>) {
+function Live({ showDetail, listWidth, ...props }: Omit<SplitViewProps, 'list' | 'detail' | 'listLabel' | 'detailLabel' | 'onBack'>) {
   const [picked, setPicked] = useState('deniz');
   const [open, setOpen] = useState(showDetail);
   const child = children.find(({ id }) => id === picked)!;
   return (
     <SplitView
+      {...props}
       listLabel="Class 4B"
       detailLabel={child.name}
       listWidth={listWidth}
@@ -57,7 +58,7 @@ const meta = {
   title: 'Bileşenler/Yazı ve düzen/SplitView',
   component: SplitView,
   args: { list: null, detail: null, listLabel: 'Class 4B', detailLabel: 'Deniz', showDetail: false, onBack: () => {} },
-  render: ({ showDetail, listWidth }) => <Live showDetail={showDetail} listWidth={listWidth} />,
+  render: ({ list: _list, detail: _detail, listLabel: _listLabel, detailLabel: _detailLabel, onBack: _onBack, ...args }) => <Live {...args} />,
 } satisfies Meta<typeof SplitView>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -67,6 +68,15 @@ export const Default: Story = {};
 /** Dar kapta satıra dokunulunca: liste gider, ayrıntı ve geri butonu gelir. */
 export const Detail: Story = { args: { showDetail: true } };
 export const WideList: Story = { args: { listWidth: 'md' } };
+
+/** Dar kap: satıra basınca ayrıntı sondan, geri dönünce liste baştan gelir. */
+export const Narrow: Story = {
+  render: () => (
+    <Grid itemWidth="md">
+      <Live showDetail={false} />
+    </Grid>
+  ),
+};
 
 /** Dar kapta iki hâli; genişte ikisi de iki sütundur. */
 export const Overview: Story = {

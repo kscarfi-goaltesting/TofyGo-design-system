@@ -1,6 +1,6 @@
 import { page, userEvent } from 'vitest/browser';
 import { createRef } from 'react';
-import { controlSizes, resetWarnings } from '@tofygo/core';
+import { controlSizes, resetWarnings } from '@ds/core';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { Fieldset } from '../Fieldset/Fieldset.tsx';
@@ -9,7 +9,7 @@ import { Select, type SelectProps } from './Select.tsx';
 const options = ['Ankara', 'Iğdır', 'Isparta', 'İstanbul', 'Işık', 'Sivas'].map((label) => ({ value: label, label }));
 const select = (props: Partial<SelectProps> = {}) => <Select label="City" placeholder="Pick a city" options={options} {...props} />;
 const row = (name: string) => page.getByRole('option', { name });
-const settled = () => expect.poll(() => document.querySelector('.tg-overlay')?.getAnimations({ subtree: true }).length ?? 0).toBe(0);
+const settled = () => expect.poll(() => document.querySelector('.ds-overlay')?.getAnimations({ subtree: true }).length ?? 0).toBe(0);
 
 describe('Select', () => {
   beforeEach(() => page.viewport(1024, 768));
@@ -17,17 +17,16 @@ describe('Select', () => {
 
   it('adı ve değeriyle okunur, dokununca liste açılır, seçince kapanır ve odak alana döner', async () => {
     const onChange = vi.fn();
-    const { getByRole, onSound, onHaptic } = await render(select({ onChange }));
+    const { getByRole, play } = await render(select({ onChange }));
     const field = getByRole('button', { name: 'City Pick a city' });
     await expect.element(field).toHaveAttribute('aria-haspopup', 'listbox');
     await userEvent.click(field);
-    expect(onSound).toHaveBeenLastCalledWith('tap');
+    expect(play).toHaveBeenLastCalledWith('tap');
     await expect.element(field).toHaveAttribute('aria-expanded', 'true');
     await expect.element(page.getByRole('listbox', { name: 'City' })).toBeVisible();
     await userEvent.click(row('Sivas'));
     expect(onChange).toHaveBeenCalledExactlyOnceWith('Sivas');
-    expect(onSound).toHaveBeenLastCalledWith('select');
-    expect(onHaptic).toHaveBeenLastCalledWith('tap');
+    expect(play).toHaveBeenLastCalledWith('select');
     await expect.element(page.getByRole('listbox')).not.toBeInTheDocument();
     await expect.element(getByRole('button', { name: 'City Sivas' })).toHaveFocus();
   });
@@ -111,21 +110,21 @@ describe('Select', () => {
     await expect.element(chosen).toBeInTheDocument();
     await settled();
     const box = chosen.element().getBoundingClientRect();
-    const body = chosen.element().closest('.tg-overlay__body')!.getBoundingClientRect();
+    const body = chosen.element().closest('.ds-overlay__body')!.getBoundingClientRect();
     expect(box.top).toBeGreaterThanOrEqual(body.top - 1);
     expect(box.bottom).toBeLessThanOrEqual(body.bottom + 1);
   });
 
   it('butonla aynı yüksekliktedir, liste alanla aynı genişliktedir ve kutunun kenarı da basılır', async () => {
     const { container } = await render(<div style={{ inlineSize: 400 }}>{controlSizes.map((size) => <Select key={size} size={size} label={size} options={options} />)}</div>);
-    const boxes = [...container.querySelectorAll('.tg-field__box')].map((box) => box.getBoundingClientRect());
+    const boxes = [...container.querySelectorAll('.ds-field__box')].map((box) => box.getBoundingClientRect());
     expect(boxes.map((box) => box.height)).toEqual([32, 40, 48, 56, 64]);
     const middle = boxes[2]!;
     const target = document.elementFromPoint(middle.left + 4, middle.top + middle.height / 2)!;
     await userEvent.click(target);
     await expect.element(page.getByRole('listbox')).toBeVisible();
     await settled();
-    expect(document.querySelector('.tg-overlay__panel')!.getBoundingClientRect().width).toBeCloseTo(middle.width, 0);
+    expect(document.querySelector('.ds-overlay__panel')!.getBoundingClientRect().width).toBeCloseTo(middle.width, 0);
   });
 
   it('kapalıyken odaklanır ama açılmaz; kapalı Fieldset de onu kapatır', async () => {
@@ -161,7 +160,7 @@ describe('Select', () => {
     await render(
       <>
         {select({ description: 'For the map', optional: true })}
-        {select({ label: 'Second', status: 'not-yet', message: 'Pick a city to go on.' })}
+        {select({ label: 'Second', status: 'danger', message: 'Pick a city to go on.' })}
         {select({ label: 'Third', readOnly: true, defaultValue: 'Ankara' })}
         {select({ label: 'Fourth', disabled: true })}
       </>,

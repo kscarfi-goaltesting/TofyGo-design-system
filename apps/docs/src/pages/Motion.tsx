@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
-import { answerMoment } from '@tofygo/core';
-import { PlayIcon } from '@tofygo/icons';
-import { AnswerGroup, Button, FeedbackBar, SegmentedControl, Stack, Text, useAnswerFlow, useReducedMotion } from '@tofygo/react';
+import { answerTimeline } from '@ds/core';
+import { PlayIcon } from '@ds/icons';
+import { AnswerGroup, Button, FeedbackBar, SegmentedControl, Stack, Text, useAnswerFlow, useReducedMotion } from '@ds/react';
 import { useTokenMeta, type TokenMeta } from '../doc/data.ts';
 import { List, PageRules, Table } from '../doc/kit.tsx';
 import { Hero, Page, Section } from '../doc/layout.tsx';
@@ -110,11 +110,11 @@ function Budgets({ tokens }: { tokens: TokenMeta[] }) {
   );
 }
 
-const partNames = { color: 'Renk', mark: 'İşaret', bar: 'Çubuk', tofy: 'Tofy' };
+const partNames = { color: 'Renk', mark: 'İşaret', bar: 'Çubuk', character: 'Tofy' };
 /** Cevap anının zaman çizgisi. Değerler ortak çekirdekten okunur; iki platform da onu uygular. */
 function Moment() {
   const [kind, setKind] = useState<'correct' | 'not-yet'>('correct');
-  const { steps, total } = answerMoment(kind);
+  const { steps, total } = answerTimeline(kind);
   return (
     <>
       <SegmentedControl
@@ -200,7 +200,7 @@ export function MotionPage() {
   return (
     <Page
       hero={
-        <Hero tone="dusk" group="Temeller" title="Hareket">
+        <Hero tone="welcome" group="Temeller" title="Hareket">
           <p className="doc-steps">
             {words.map((word, index) => (
               <span key={word} style={{ '--i': index } as React.CSSProperties}>

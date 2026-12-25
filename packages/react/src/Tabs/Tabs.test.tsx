@@ -28,10 +28,10 @@ describe('Tabs', () => {
 
   it('dokununca değişir, ses verir; gizlenen panel hâlini korur', async () => {
     const onChange = vi.fn();
-    const { getByRole, onSound } = await render(<Tabs label="My passport" tabs={tabs} onChange={onChange} />);
+    const { getByRole, play } = await render(<Tabs label="My passport" tabs={tabs} onChange={onChange} />);
     await userEvent.click(getByRole('tab', { name: 'Stamps' }));
     expect(onChange.mock.calls).toEqual([['stamps']]);
-    expect(onSound.mock.calls).toEqual([['select']]);
+    expect(play.mock.calls).toEqual([['select']]);
     await userEvent.click(getByRole('button', { name: 'Pressed 0' }));
     await userEvent.click(getByRole('tab', { name: 'Words' }));
     await expect.element(getByRole('tabpanel', { name: 'Words' })).toBeVisible();

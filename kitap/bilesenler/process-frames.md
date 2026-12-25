@@ -1,7 +1,7 @@
 ---
 description: "Bir işin adımlarını kare kare gösterir, istenirse çocuk kareleri sıraya koyar."
 icon: circle-question
-tone: passport
+tone: brand
 keywords:
   - "ProcessFrames"
   - "sıralı kareler resimli adımlar"
@@ -64,7 +64,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/process-frames/no-number-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/process-frames/no-number-yap.webp" alt="Yap: Karıştırılmış karelerde numara yok."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/process-frames/no-number-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/process-frames/no-number-yap.png" alt="Yap: Karıştırılmış karelerde numara yok."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Karıştırılmış karelerde numara yok.
@@ -74,7 +74,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/process-frames/no-number-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/process-frames/no-number-yapma.webp" alt="Yapma: Karelerin üstünde adım numarası var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/process-frames/no-number-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/process-frames/no-number-yapma.png" alt="Yapma: Karelerin üstünde adım numarası var."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Karelerin üstünde adım numarası var.
@@ -88,7 +88,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/process-frames/buttons-stay-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/process-frames/buttons-stay-yap.webp" alt="Yap: Her karede taşıma butonu var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/process-frames/buttons-stay-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/process-frames/buttons-stay-yap.png" alt="Yap: Her karede taşıma butonu var."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Her karede taşıma butonu var.
@@ -98,7 +98,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/process-frames/buttons-stay-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/process-frames/buttons-stay-yapma.webp" alt="Yapma: Yalnızca sürükleme anlatılıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/process-frames/buttons-stay-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/process-frames/buttons-stay-yapma.png" alt="Yapma: Yalnızca sürükleme anlatılıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Yalnızca sürükleme anlatılıyor.
@@ -112,7 +112,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/process-frames/same-shape-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/process-frames/same-shape-yap.webp" alt="Yap: Cümleler benzer uzunlukta."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/process-frames/same-shape-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/process-frames/same-shape-yap.png" alt="Yap: Cümleler benzer uzunlukta."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Cümleler benzer uzunlukta.
@@ -122,7 +122,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/process-frames/same-shape-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/process-frames/same-shape-yapma.webp" alt="Yapma: Bir kare uzun, öbürü tek kelime."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/process-frames/same-shape-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/process-frames/same-shape-yapma.png" alt="Yapma: Bir kare uzun, öbürü tek kelime."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Bir kare uzun, öbürü tek kelime.
@@ -138,7 +138,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/process-frames/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/process-frames/parcalar.webp" alt="ProcessFrames bileşeninin numaralı parçaları: 1 Kare, 2 Görsel ve cümle, 3 Taşıma butonları"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/process-frames/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/process-frames/parcalar.png" alt="ProcessFrames bileşeninin numaralı parçaları: 1 Kare, 2 Görsel ve cümle, 3 Taşıma butonları"></picture></figure>
 
 {% endcolumn %}
 
@@ -179,7 +179,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | --- | --- | --- |
 | **Kare yer değiştirince** | İki kare birbirinin yerine kayar ve oturur. | `motion.place` |
 | **Kare tutulunca** | Kart hafifçe büyür. Boşalan yer kesik çizgiyle bekler. | `motion.lift` |
-| **Sıra tamamlanınca** | Kareler soldan sağa birer kez basar, süreç oynamış gibi olur. | `motion.place` `delay.toe` |
+| **Sıra tamamlanınca** | Kareler soldan sağa birer kez basar, süreç oynamış gibi olur. | `motion.place` `delay.segment` |
 
 {% tabs %}
 
@@ -207,23 +207,23 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% code title="Sırayla gelme" %}
 ```css
-.toes {
+.segments {
   display: flex;
   gap: var(--tg-space-xs);
 }
 
-.toe {
+.segment {
   inline-size: var(--tg-size-icon-md);
   aspect-ratio: 3 / 4;
   border-radius: 50%;
   background-color: var(--tg-fill-progress-full);
-  animation: toe-land var(--tg-motion-place) both;
+  animation: segment-land var(--tg-motion-place) both;
 
   /* Her parmak bir öncekinden biraz sonra basar. */
-  animation-delay: calc(var(--toe) * var(--tg-delay-toe));
+  animation-delay: calc(var(--segment) * var(--tg-delay-segment));
 }
 
-@keyframes toe-land {
+@keyframes segment-land {
   from {
     opacity: 0;
     transform: translateY(calc(var(--tg-offset-enter) * -1)) scale(var(--tg-scale-lifted));
@@ -276,12 +276,12 @@ export default function Toes() {
 
   return (
     <View style={{ flexDirection: 'row', gap: t.space.xs }}>
-      {[0, 1, 2, 3].map((toe) => {
+      {[0, 1, 2, 3].map((segment) => {
         // Her parmak bir öncekinden biraz sonra basar.
-        const delay = toe * t.delay.toe;
+        const delay = segment * t.delay.segment;
         return (
           <Animated.View
-            key={toe}
+            key={segment}
             style={[
               { width: t.size.icon.md, aspectRatio: 3 / 4, borderRadius: t.radius.full, backgroundColor: t.fill.progress.full },
               animate([land, t.motion.place, { delay }], [fade, t.motion.fade, { delay }]),
@@ -415,8 +415,8 @@ export default function Example() {
 | Prop | Tip | Varsayılan | Ne yapar |
 | --- | --- | --- | --- |
 | `source` | `ImageSource` |  | Kendi görseliniz. |
-| `word` | `'apple' \| 'backpack' \| 'ball' \| 'bench' \| 'bicycle' \| 'boots' \| 'bottle' \| 'bread' \| 'bus' \| 'camera' \| 'cheese' \| 'clock' \| 'flower' \| 'hat' \| 'ice-cream' \| 'key' \| 'lamp' \| 'letter' \| 'map' \| 'orange' \| 'suitcase' \| 'tea' \| 'ticket' \| 'umbrella'` |  | TofyGo’nun kelime çizimi. |
-| `scene` | `'cairo' \| 'istanbul' \| 'lisbon' \| 'london' \| 'new-york' \| 'rio' \| 'seoul' \| 'tokyo' \| 'night-train' \| 'world-map'` |  | TofyGo’nun şehir sahnesi. |
+| `word` | `'letter' \| 'suitcase' \| 'map' \| 'apple' \| 'backpack' \| 'ball' \| 'bench' \| 'bicycle' \| 'boots' \| 'bottle' \| 'bread' \| 'bus' \| 'camera' \| 'cheese' \| 'clock' \| 'flower' \| 'hat' \| 'ice-cream' \| 'key' \| 'lamp' \| 'orange' \| 'tea' \| 'ticket' \| 'umbrella'` |  | Markanın hazır çizimi: `apple`. `source` verilirse o görünür. |
+| `scene` | `'cairo' \| 'istanbul' \| 'lisbon' \| 'london' \| 'new-york' \| 'rio' \| 'seoul' \| 'tokyo' \| 'night-train' \| 'world-map'` |  | Markanın şehir sahnesi. |
 | `alt` (zorunlu) | `string` |  | Kareyi anlatan cümle. |
 | `caption` | `string` |  | Karenin altındaki cümle. |
 
@@ -457,19 +457,19 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `process-frames.picture.md` | 96 px |  |
 | `process-frames.picture.lg` | 120 px |  |
 | `process-frames.radius` | 24 px | `radius.card` |
-| `process-frames.slot` | açık `#8066b4`, koyu `#9c86cc` | `border.empty-stamp` |
+| `process-frames.slot` | açık `#8066b4`, koyu `#9c86cc` | `border.placeholder` |
 | `process-frames.width.md` | 680 px | `size.content.default` |
 | `process-frames.width.lg` | 960 px |  |
 | `word-face.border.correct` | açık `#2f6b3b`, koyu `#57b269` | `border.correct` |
 | `word-face.border.not-yet` | açık `#765e04`, koyu `#ffd966` | `border.not-yet` |
 | `word-face.border.selected` | açık `#8350da`, koyu `#b596e9` | `border.selected` |
-| `word-face.fill.correct` | açık `#c8f0d0`, koyu `#194829` | `fill.correct.subtle` |
-| `word-face.fill.not-yet` | açık `#ffecb3`, koyu `#4f390f` | `fill.not-yet.subtle` |
+| `word-face.fill.correct` | `#c8f0d0` | `fill.correct.subtle` |
+| `word-face.fill.not-yet` | `#ffecb3` | `fill.not-yet.subtle` |
 | `word-face.fill.selected` | açık `#efe8fb`, koyu `#4a3175` | `surface.selected` |
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `delay.toe` `layer.raised` `line-width.control` `line-width.selected` `motion.lift` `motion.place` `scale.page` `size.content.narrow` `size.control.md` `space.xs` `text.default`
+Doğrudan okuduğu anlamsal değerler: `delay.segment` `layer.raised` `line-width.control` `line-width.selected` `motion.lift` `motion.place` `scale.page` `size.content.narrow` `size.control.md` `space.xs` `text.default`
 
 ## Yakın bileşenler
 

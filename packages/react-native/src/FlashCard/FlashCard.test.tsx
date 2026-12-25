@@ -1,5 +1,5 @@
 import { userEvent } from '@testing-library/react-native';
-import type { CreateAudio } from '@tofygo/core';
+import type { CreateAudio } from '@ds/core';
 import { render } from '../../test/render.tsx';
 import { FlashCard } from './FlashCard.tsx';
 
@@ -8,14 +8,14 @@ const user = userEvent.setup();
 describe('FlashCard', () => {
   it('hangi yüzün açık olduğunu söyler ve döner', async () => {
     const onFlip = jest.fn();
-    const { getByRole, onSound } = await render(<FlashCard text="umbrella" word="umbrella" back="It keeps you dry." onFlip={onFlip} />);
+    const { getByRole, play } = await render(<FlashCard text="umbrella" word="umbrella" back="It keeps you dry." onFlip={onFlip} />);
     const button = getByRole('button', { name: 'Front side. umbrella' });
     expect(button.props.accessibilityHint).toBe('Turn the card');
     await user.press(button);
     expect(getByRole('button', { name: 'Back side. It keeps you dry.' })).toBeTruthy();
     await user.press(getByRole('button'));
     expect(onFlip.mock.calls).toEqual([[true], [false]]);
-    expect(onSound).toHaveBeenCalledWith('card-flip');
+    expect(play).toHaveBeenCalledWith('card-flip');
   });
 
   it('uygulama yönetiyorsa kart kendiliğinden dönmez', async () => {

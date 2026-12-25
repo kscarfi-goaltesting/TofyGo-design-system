@@ -1,7 +1,7 @@
 import { fireEvent, userEvent, waitFor } from '@testing-library/react-native';
 import { StyleSheet } from 'react-native';
-import type { ToolbarItem } from '@tofygo/core';
-import { CopyIcon, PinIcon, ShareIcon, TrashIcon } from '@tofygo/icons';
+import type { ToolbarItem } from '@ds/core';
+import { CopyIcon, PinIcon, ShareIcon, TrashIcon } from '@ds/icons';
 import { render } from '../../test/render.tsx';
 import { Toolbar } from './Toolbar.tsx';
 
@@ -20,12 +20,12 @@ describe('Toolbar', () => {
   beforeEach(() => onPress.mockClear());
 
   it('adıyla okunur; hepsi sığıyorsa menü yoktur, basınca iş yapılır', async () => {
-    const { getByRole, getByLabelText, getAllByRole, onSound } = await render(<Toolbar label="Lesson actions" items={items} testID="bar" />);
+    const { getByRole, getByLabelText, getAllByRole, play } = await render(<Toolbar label="Lesson actions" items={items} testID="bar" />);
     await fireEvent(getByLabelText('Lesson actions'), 'layout', layout(400));
     expect(getAllByRole('button').map((button) => button.props['aria-label'] ?? button.props.accessibilityLabel)).toEqual(['Pin', 'Copy', 'Share', 'Delete']);
     await user.press(getByRole('button', { name: 'Copy' }));
     expect(onPress).toHaveBeenCalledWith('copy');
-    expect(onSound).toHaveBeenLastCalledWith('tap');
+    expect(play).toHaveBeenLastCalledWith('tap');
     expect(getByRole('button', { name: 'Pin' })).toBeSelected();
     await user.press(getByRole('button', { name: 'Delete' }));
     expect(onPress).toHaveBeenCalledTimes(1);

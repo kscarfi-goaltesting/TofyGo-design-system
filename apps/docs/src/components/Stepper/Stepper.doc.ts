@@ -7,15 +7,15 @@ export default {
     { text: 'Bir dersin soruları ilerliyorsa', use: 'LessonProgress' },
     { text: 'Yalnızca bir oran gösterilecekse', use: 'ProgressBar' },
     { text: 'Bölümler arasında serbestçe geçilecekse', use: 'Tabs' },
-    { text: 'Dört becerinin ilerlemesiyse', use: 'PawProgress' },
+    { text: 'Dört becerinin ilerlemesiyse', use: 'SkillProgress' },
   ],
   anatomy: {
     story: 'WithDescriptions',
     parts: [
-      { name: 'Biten adım', selector: '[data-state="done"] .tg-stepper__circle', text: 'Dolu daire ve tik.' },
-      { name: 'Bulunulan adım', selector: '[data-state="current"] .tg-stepper__circle', text: 'Kalın kenar ve sayı.' },
-      { name: 'Çizgi', selector: '.tg-stepper__line', text: 'Adım bitince sonrakine doğru dolar.' },
-      { name: 'Adımın adı', selector: '[data-shown] .tg-stepper__label', text: 'Dar kapta yalnızca bulunulan adımın adı yazar.' },
+      { name: 'Biten adım', selector: '[data-state="done"] .ds-stepper__circle', text: 'Dolu daire ve tik.' },
+      { name: 'Bulunulan adım', selector: '[data-state="current"] .ds-stepper__circle', text: 'Kalın kenar ve sayı.' },
+      { name: 'Çizgi', selector: '.ds-stepper__line', text: 'Adım bitince sonrakine doğru dolar.' },
+      { name: 'Adımın adı', selector: '[data-shown] .ds-stepper__label', text: 'Dar kapta yalnızca bulunulan adımın adı yazar.' },
     ],
   },
   rules: [
@@ -52,5 +52,5 @@ export default {
     says: ['Get ready, list, 3 items', 'Step 2 of 3, Try the microphone, You are here', 'Step 1 of 3, Pick a city, Done'],
     notes: ['Bulunulan adım `aria-current="step"` taşır.', 'Dar kapta yazmayan adlar da okunur.', 'Durum renkle birlikte tik, kalın kenar ve kelimeyle anlatılır.'],
   },
-  related: ['LessonProgress', 'ProgressBar', 'PawProgress', 'Tabs'],
+  related: ['LessonProgress', 'ProgressBar', 'SkillProgress', 'Tabs'],
 } satisfies ComponentDoc;

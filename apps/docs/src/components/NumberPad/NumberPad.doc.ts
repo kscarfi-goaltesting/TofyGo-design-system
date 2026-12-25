@@ -11,9 +11,9 @@ export default {
   anatomy: {
     story: 'WithCheck',
     parts: [
-      { name: 'Etiket', selector: '.tg-field__label', text: 'Neyin yazıldığını söyler.' },
-      { name: 'Gösterge', selector: '.tg-field__box', text: 'Yazılan sayı. Bağlı klavyeden de yazılır.' },
-      { name: 'Rakamlar', selector: '.tg-number-pad__key', text: 'Telefondaki sırayla: 1 sol üstte.' },
+      { name: 'Etiket', selector: '.ds-field__label', text: 'Neyin yazıldığını söyler.' },
+      { name: 'Gösterge', selector: '.ds-field__box', text: 'Yazılan sayı. Bağlı klavyeden de yazılır.' },
+      { name: 'Rakamlar', selector: '.ds-number-pad__key', text: 'Telefondaki sırayla: 1 sol üstte.' },
       { name: 'Onay', selector: '[data-look="submit"]', text: '`onSubmit` verilirse gelir. Sayı yazılınca açılır.' },
     ],
   },

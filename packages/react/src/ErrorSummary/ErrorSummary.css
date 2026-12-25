@@ -1,0 +1,91 @@
+/* Formun üstünde durur: her satır düzeltilecek tek şeydir ve alanına götürür. */
+.ds-error-summary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-error-summary-gap);
+  min-inline-size: 0;
+  max-inline-size: var(--ds-error-summary-max-width);
+  padding: calc(var(--ds-error-summary-padding) - var(--ds-line-width-control));
+  /* Son satırın basılı zemini kutunun üç kenarına eşit uzaklıkta durur. */
+  padding-block-end: calc(var(--ds-error-summary-padding) - var(--ds-error-summary-bleed) - var(--ds-line-width-control));
+  border: var(--ds-line-width-control) solid var(--ds-border-danger);
+  border-radius: var(--ds-error-summary-radius);
+  background-color: var(--ds-fill-danger-subtle);
+  color: var(--ds-text-on-danger-subtle);
+  scroll-margin-block: var(--ds-space-md);
+  animation:
+    ds-rise var(--ds-motion-open) var(--ds-delay-answer) backwards,
+    ds-fade var(--ds-motion-fade) var(--ds-delay-answer) backwards;
+  --_from: translateY(calc(-1 * var(--ds-offset-enter)));
+}
+
+.ds-error-summary__title {
+  display: flex;
+  gap: var(--ds-error-summary-gap);
+  align-items: flex-start;
+  margin: 0;
+  overflow-wrap: anywhere;
+  font: var(--ds-type-card-narrow);
+}
+
+.ds-error-summary__list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-error-summary-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Düzelen satır yukarı döner, kalanlar kayar (`internal/moving.ts`). */
+.ds-error-summary__item {
+  min-inline-size: 0;
+  --_from: translateY(calc(-1 * var(--ds-error-summary-gap)));
+}
+
+.ds-error-summary__row {
+  display: flex;
+  gap: var(--ds-error-summary-gap);
+  align-items: center;
+  box-sizing: border-box;
+  inline-size: calc(100% + 2 * var(--ds-error-summary-bleed));
+  min-block-size: var(--ds-size-touch);
+  margin-inline: calc(-1 * var(--ds-error-summary-bleed));
+  padding: var(--ds-error-summary-bleed);
+  border: 0;
+  border-radius: var(--_radius);
+  background: none;
+  color: inherit;
+  text-align: start;
+  font: var(--ds-type-helper);
+  --_pressed: var(--ds-error-summary-pressed);
+  /* Satırın köşesi kutununkiyle eş merkezlidir. */
+  --_radius: max(0px, var(--ds-error-summary-radius) - var(--ds-error-summary-padding) + var(--ds-error-summary-bleed));
+}
+
+/* Satır yerinden oynamaz, tonu değişir. */
+.ds-error-summary__row:where(:active, [data-pressed]) {
+  transform: none;
+}
+
+/* Ad ile cümle sığarsa yan yana, sığmazsa alt alta. */
+.ds-error-summary__words {
+  display: flex;
+  flex: 1 1 0%;
+  flex-wrap: wrap;
+  column-gap: var(--ds-error-summary-gap);
+  align-items: baseline;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.ds-error-summary__name {
+  font: var(--ds-type-label);
+}
+
+@media (forced-colors: active) {
+  .ds-error-summary {
+    border-color: CanvasText;
+  }
+}

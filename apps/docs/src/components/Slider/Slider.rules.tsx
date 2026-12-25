@@ -1,4 +1,4 @@
-import { NumberInput, Slider } from '@tofygo/ui';
+import { NumberInput, Slider } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 export default {

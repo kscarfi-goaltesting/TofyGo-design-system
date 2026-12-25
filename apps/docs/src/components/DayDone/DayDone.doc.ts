@@ -11,10 +11,10 @@ export default {
   anatomy: {
     story: 'Default',
     parts: [
-      { name: 'Gece yüzeyi', selector: '.tg-surface', text: 'Her temada aynı koyu renktir. Köşesinden dev pati izi taşar.' },
-      { name: 'Tofy', selector: '.tg-tofy-stage', text: 'Dinlenir. Bir kez kıpırdar, sonra durur.' },
-      { name: 'Başlık', selector: '.tg-heading', text: 'Günün bittiğini söyler. Ekranın en büyük yazısıdır.' },
-      { name: 'Buton', selector: '.tg-button', text: 'Tek butondur ve kapatır. Yeni ders butonu yoktur.' },
+      { name: 'Gece yüzeyi', selector: '.ds-surface', text: 'Her temada aynı koyu renktir. Köşesinden dev pati izi taşar.' },
+      { name: 'Tofy', selector: '.ds-character-stage', text: 'Dinlenir. Bir kez kıpırdar, sonra durur.' },
+      { name: 'Başlık', selector: '.ds-heading', text: 'Günün bittiğini söyler. Ekranın en büyük yazısıdır.' },
+      { name: 'Buton', selector: '.ds-button', text: 'Tek butondur ve kapatır. Yeni ders butonu yoktur.' },
     ],
   },
   rules: [
@@ -48,5 +48,5 @@ export default {
     says: ['That’s all for today!, heading level 1', 'Bye, Tofy, button'],
     notes: ['Tofy\'nin duruşu bir cümleyle anlatılır.', 'Ekran değişince odağı bu ekrana uygulama taşır.'],
   },
-  related: ['Celebration', 'TofyStage', 'Surface', 'EmptyState'],
+  related: ['Celebration', 'CharacterStage', 'Surface', 'EmptyState'],
 } satisfies ComponentDoc;

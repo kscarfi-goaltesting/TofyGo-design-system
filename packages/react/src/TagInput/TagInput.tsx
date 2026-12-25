@@ -2,33 +2,35 @@ import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState, type Clip
 import { ComboBox as AriaCombobox, Input } from 'react-aria-components/ComboBox';
 import { ListBox } from 'react-aria-components/ListBox';
 import { Button, Tag, TagGroup, TagList } from 'react-aria-components/TagGroup';
-import { searchItems, TagInputTexts, useMessages, useTagInput, type TagInputProps as CoreTagInputProps } from '@tofygo/core';
-import { CloseIcon } from '@tofygo/icons';
+import { searchItems, TagInputTexts, useMessages, useTagInput, useMoment, type TagInputProps as CoreTagInputProps } from '@ds/core';
+import { CloseIcon } from '@ds/icons';
 import { Icon } from '../Icon/Icon.tsx';
-import { useEffects } from '../TofyProvider/context.ts';
 import { useDisabled } from '../internal/disabled.ts';
-import { FieldBox, FieldShell, useField } from '../internal/field.tsx';
+import { FieldBox, FieldShell, useField, useWrongStatus } from '../internal/field.tsx';
 import { useAfterPress, useFormField } from '../internal/form-field.ts';
+import { useFormProps } from '../internal/form-props.ts';
 import { optionRows } from '../internal/option-list.tsx';
 import { OptionLayer, OptionStatus, useFieldBox } from '../internal/typed-options.tsx';
 import type { WebFieldProps, WebProps } from '../internal/web-props.ts';
 
 export interface TagInputProps extends CoreTagInputProps, WebProps<HTMLInputElement>, WebFieldProps {}
 
-export function TagInput({ value, defaultValue, onChange, suggestions, max, placeholder, size = 'md', disabled: off, readOnly, name, form, required, testID, className, id, ref, ...field }: TagInputProps) {
+export function TagInput({ value, defaultValue, onChange, suggestions, max, placeholder, size = 'md', disabled: off, readOnly, name, form, required, testID, className, id, ref, ...given }: TagInputProps) {
+  const field = useFormProps({ ...given, id, name, onChange });
   const disabled = useDisabled(off);
   const messages = useMessages(TagInputTexts);
-  const effects = useEffects();
+  const moment = useMoment();
   const [box, attachBox] = useFieldBox();
   const input = useRef<HTMLInputElement>(null);
-  const { tags, text, news, isFull, write, add, remove, back, reset } = useTagInput({ tags: value, defaultTags: defaultValue, onChange: onChange && ((next) => onChange([...next])), max });
+  const { tags, text, news, isFull, write, add, remove, back, reset } = useTagInput({ tags: value, defaultTags: defaultValue, onChange: (next) => field.onChange?.([...next]), max });
   const inputRef = useFormField(reset, [input, ref, attachBox]);
 
   // Eklenmeyen etiketin nedeni herkese yazar. Eklenen ve silinen zaten görünür, yalnızca okunur.
   // Yeni yazmaya başlayınca kalkar.
+  const wrong = useWrongStatus();
   const refused = news?.type === 'duplicate' && text === '' ? messages.duplicate(news.tags) : isFull && text !== '' ? messages.full(max!) : undefined;
-  const shell = { ...field, description: field.description ?? (readOnly ? undefined : messages.hint), message: refused ?? field.message, status: refused ? ('not-yet' as const) : field.status };
-  const { ids, aria } = useField({ ...shell, id }, { extra: field.description !== undefined });
+  const shell = { ...field, description: field.description ?? (readOnly ? undefined : messages.hint), message: refused ?? field.message, status: refused ? wrong : field.status };
+  const { ids, aria } = useField(shell, { extra: field.description !== undefined });
 
   // Kaldırma butonu etiketiyle birlikte gider: odak komşu etikete, son etiket de gittiyse yazılan yere geçer.
   const removed = useRef<number | null>(null);
@@ -36,7 +38,7 @@ export function TagInput({ value, defaultValue, onChange, suggestions, max, plac
     const at = removed.current;
     removed.current = null;
     if (at === null || (box.current?.contains(document.activeElement) && document.activeElement !== box.current)) return;
-    const rows = box.current?.querySelectorAll<HTMLElement>('[role="row"]') ?? [];
+    const rows = box.current?.querySelectorAll<HTMLElement>('[role="row"]:not([inert])') ?? [];
     (rows[Math.min(at, rows.length - 1)] ?? input.current)?.focus();
   }, [tags, box]);
   const drop = (tag: string) => {
@@ -52,8 +54,7 @@ export function TagInput({ value, defaultValue, onChange, suggestions, max, plac
   // Etiket virgülle, Enter ile ya da yapıştırınca da eklenir: ses yola değil sonuca bağlıdır.
   const happened = useEffectEvent(() => {
     if (news?.type !== 'added' && news?.type !== 'removed') return;
-    effects.sound(news.type === 'added' ? 'select' : 'tap');
-    effects.haptic('tap');
+    moment(news.type === 'added' ? 'select' : 'tap');
   });
   useEffect(() => happened(), [news]);
 
@@ -62,7 +63,7 @@ export function TagInput({ value, defaultValue, onChange, suggestions, max, plac
     ...aria,
     ref: inputRef,
     id: ids.control,
-    className: 'tg-field__control',
+    className: 'ds-field__control',
     placeholder: filled ? undefined : placeholder,
     autoComplete: 'off',
     autoCapitalize: 'none',
@@ -95,7 +96,7 @@ export function TagInput({ value, defaultValue, onChange, suggestions, max, plac
       afterPress(() => setWriting(document.activeElement === input.current));
     },
   };
-  const row = { className: 'tg-tag-input', 'data-size': size, 'data-filled': filled || undefined, 'data-removable': (filled && !disabled && !readOnly) || undefined, 'data-resting': (filled && !writing && text === '') || undefined };
+  const row = { className: 'ds-tag-input', 'data-size': size, 'data-filled': filled || undefined, 'data-removable': (filled && !disabled && !readOnly) || undefined, 'data-resting': (filled && !writing && text === '') || undefined };
   const values = name && !disabled && tags.map((tag) => <input key={tag} type="hidden" name={name} form={form} value={tag} />);
 
   if (readOnly)
@@ -104,8 +105,8 @@ export function TagInput({ value, defaultValue, onChange, suggestions, max, plac
         <FieldBox size={size} status={field.status} disabled={disabled} readOnly multiline>
           <ul {...row} ref={inputRef as never} id={ids.control} data-testid={testID} tabIndex={-1} role="list" aria-labelledby={ids.label} aria-describedby={aria['aria-describedby']}>
             {tags.map((tag) => (
-              <li key={tag} className="tg-tag-input__tag" data-fixed="">
-                <span className="tg-tag-input__text">{tag}</span>
+              <li key={tag} className="ds-tag-input__tag" data-fixed="">
+                <span className="ds-tag-input__text">{tag}</span>
               </li>
             ))}
           </ul>
@@ -125,11 +126,11 @@ export function TagInput({ value, defaultValue, onChange, suggestions, max, plac
       className={className}
       aside={
         <>
-          <span className="tg-hidden" role="status">
+          <span className="ds-hidden" role="status">
             {news?.type === 'added' ? messages.added(news.tags) : news?.type === 'removed' ? messages.removed(news.tags) : ''}
           </span>
           {field.description !== undefined && (
-            <span id={ids.extra} className="tg-hidden">
+            <span id={ids.extra} className="ds-hidden">
               {messages.hint}
             </span>
           )}
@@ -139,13 +140,13 @@ export function TagInput({ value, defaultValue, onChange, suggestions, max, plac
       <FieldBox size={size} status={shell.status} disabled={disabled} multiline>
         <div {...row}>
           {filled && (
-            <TagGroup aria-label={field.label} className="tg-tag-input__tags" onRemove={(keys) => [...keys].forEach((key) => !disabled && drop(String(key)))}>
-              <TagList className="tg-tag-input__tags">
+            <TagGroup aria-label={field.label} className="ds-tag-input__tags" onRemove={(keys) => [...keys].forEach((key) => !disabled && drop(String(key)))}>
+              <TagList className="ds-tag-input__tags">
                 {tags.map((tag) => (
-                  <Tag key={tag} id={tag} textValue={tag} className="tg-tag-input__tag" isDisabled={disabled} data-fixed={disabled ? '' : undefined}>
-                    <span className="tg-tag-input__text">{tag}</span>
+                  <Tag key={tag} id={tag} textValue={tag} className="ds-tag-input__tag" isDisabled={disabled} data-fixed={disabled ? '' : undefined}>
+                    <span className="ds-tag-input__text">{tag}</span>
                     {!disabled && (
-                      <Button slot="remove" excludeFromTabOrder aria-label={messages.remove(tag)} aria-labelledby="" className="tg-tag-input__remove tg-press">
+                      <Button slot="remove" excludeFromTabOrder aria-label={messages.remove(tag)} aria-labelledby="" className="ds-tag-input__remove ds-press">
                         <Icon icon={CloseIcon} tone="inherit" />
                       </Button>
                     )}
@@ -156,7 +157,7 @@ export function TagInput({ value, defaultValue, onChange, suggestions, max, plac
           )}
           {suggestions ? (
             <AriaCombobox
-              className="tg-tag-input__entry"
+              className="ds-tag-input__entry"
               aria-labelledby={ids.label}
               isDisabled={disabled}
               value={null}
@@ -169,11 +170,11 @@ export function TagInput({ value, defaultValue, onChange, suggestions, max, plac
               <Input {...control} onChange={(event) => write(event.target.value)} />
               <OptionStatus field={box} empty="" />
               <OptionLayer box={box} title={field.label} size={size}>
-                <ListBox className="tg-options">{optionRows(rows, size)}</ListBox>
+                <ListBox className="ds-options">{optionRows(rows, size)}</ListBox>
               </OptionLayer>
             </AriaCombobox>
           ) : (
-            <span className="tg-tag-input__entry">
+            <span className="ds-tag-input__entry">
               <input {...control} type="text" value={text} onChange={(event) => write(event.target.value)} />
             </span>
           )}

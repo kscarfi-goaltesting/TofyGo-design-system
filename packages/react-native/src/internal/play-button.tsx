@@ -1,11 +1,11 @@
 import type { Ref } from 'react';
 import { StyleSheet, Text, type HostInstance } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { useLoadingDelay, type AudioPhase } from '@tofygo/core';
-import { FastForwardIcon, PauseIcon, PlayIcon, RetryIcon, RewindIcon } from '@tofygo/icons';
+import { useLoadingDelay, type AudioPhase } from '@ds/core';
+import { FastForwardIcon, PauseIcon, PlayIcon, RetryIcon, RewindIcon } from '@ds/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { Spinner } from '../Spinner/Spinner.tsx';
-import { useTokens } from '../TofyProvider/context.ts';
+import { useTokens } from '../AppProvider/context.ts';
 import { InkContext } from './ink.ts';
 import { animate, fade, settleFrom } from './motion.ts';
 import { PressBox } from './press.tsx';
@@ -16,7 +16,7 @@ export interface PlayButtonProps {
   words: { play: string; pause: string; again: string };
   onPress: () => void;
   size?: 'md' | 'lg' | undefined;
-  /** Koyu zeminde tek Street Light alanı. */
+  /** Koyu zeminde tek vurgu alanı. */
   accent?: boolean | undefined;
   testID?: string | undefined;
   ref?: Ref<HostInstance> | undefined;
@@ -40,7 +40,7 @@ export function PlayButton({ phase, words, onPress, size = 'md', accent, testID,
       testID={testID}
       onPress={onPress}
       // Tıklama sesi istenmez: hemen ardından ses başlar.
-      sound={null}
+      moment="listen"
       pressedFill={colors.pressed}
       radius={t.radius.full}
       aria-label={busy ? words.pause : phase === 'ended' ? words.again : words.play}

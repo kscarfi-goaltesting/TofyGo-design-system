@@ -1,6 +1,7 @@
-// icons:new ve icons:add için ortak parçalar: ad kuralı, seçenekler, listeye kayıt.
+// İkon komutlarının ortak parçaları: ad kuralı, seçenekler, marka, listeye kayıt.
 import { readFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
+import { brandIds, readBrand, type Brand } from '../../../brand/build/read.ts';
 import { iconMotions } from '../../src/motion.ts';
 import type { IconMotionName } from '../../src/types.ts';
 import type { Entry, Manifest } from './icons.ts';
@@ -30,7 +31,13 @@ export function tryArgs<T>(read: () => T): T {
   }
 }
 
-/** `PawTrail`, `pawTrail` ve `paw-trail` aynı addır. */
+/** Komuta adı yazılan marka. */
+export function brandOf(id: string): Brand {
+  const ids = brandIds();
+  return ids.includes(id) ? readBrand(id) : fail(`"${id}" diye bir marka yok. Olanlar: ${ids.join(', ')}`);
+}
+
+/** `EmblemTrail`, `emblemTrail` ve `emblem-trail` aynı addır. */
 export const kebab = (name: string): string =>
   name
     .replace(/Icon$/, '')
@@ -40,7 +47,7 @@ export const kebab = (name: string): string =>
 export function checkName(name: string | undefined, manifest: Manifest, usage: string): string {
   if (!name) fail(`ad yaz.\nKullanım: ${usage}`);
   const id = kebab(name);
-  if (!/^[a-z][a-z0-9]*(-[a-z0-9]+)*$/.test(id)) fail(`"${name}" uygun değil. Ad İngilizce, küçük harfli ve tireli olur: paw-trail`);
+  if (!/^[a-z][a-z0-9]*(-[a-z0-9]+)*$/.test(id)) fail(`"${name}" uygun değil. Ad İngilizce, küçük harfli ve tireli olur: emblem-trail`);
   if (manifest.icons.some((i) => i.name === id)) fail(`"${id}" zaten var.`);
   return id;
 }

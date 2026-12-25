@@ -1,5 +1,5 @@
 // Bütün deponun Stylelint ayarı. TofyGo kuralları packages/lint içindedir, biri kapatılırsa nedeni burada yazar.
-import { system } from '@tofygo/lint/stylelint';
+import { system } from '@ds/lint/stylelint';
 
 /** @type {import('stylelint').Config} */
 export default {
@@ -8,7 +8,7 @@ export default {
   ignoreFiles: ['**/dist/**', '**/storybook-static/**', '**/node_modules/**'],
   rules: {
     ...system.rules,
-    // Adlar: `tg-blok__parça--hal` ve bileşenin kendi değişkeni `--_ad`.
+    // Adlar: `ds-blok__parça--hal` ve bileşenin kendi değişkeni `--_ad`.
     'selector-class-pattern': '^[a-z][a-z0-9]*(-[a-z0-9]+)*(__[a-z0-9]+(-[a-z0-9]+)*)?(--[a-z0-9]+(-[a-z0-9]+)*)?$',
     'custom-property-pattern': '^_?[a-z][a-z0-9]*(-[a-z0-9]+)*$',
     // Tek sınıf ve `:where` ile yazılır; sıra, özgüllüğe göre değil duruma göredir.
@@ -24,7 +24,7 @@ export default {
     'declaration-empty-line-before': null,
   },
   overrides: [
-    // `tg(...)` derlemede token değerine döner; kural değeri çözülmeden okur.
-    { files: ['packages/react/src/{InkCounter,PawProgress,Spinner}/*.css'], rules: { 'value-no-invalid': null } },
+    // `token(...)` derlemede token değerine döner; kural değeri çözülmeden okur.
+    { files: ['packages/react/src/{InkCounter,SkillProgress,Spinner}/*.css'], rules: { 'value-no-invalid': null } },
   ],
 };

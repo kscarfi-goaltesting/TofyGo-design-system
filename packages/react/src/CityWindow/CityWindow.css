@@ -1,8 +1,8 @@
-/* Pati ve gerekirse altında şehrin adı. */
-.tg-city-window {
+/* Amblem ve gerekirse altında şehrin adı. */
+.ds-city-window {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--tg-city-window-text-gap);
+  gap: var(--ds-city-window-text-gap);
   inline-size: var(--_width);
   max-inline-size: 100%;
   margin: 0;
@@ -10,17 +10,17 @@
   border: 0;
   border-radius: var(--_radius);
   background: none;
-  color: var(--tg-text-default);
-  --_width: var(--tg-city-window-width-lg);
-  --_radius: var(--tg-city-window-radius);
+  color: var(--ds-text-default);
+  --_width: var(--ds-city-window-width-lg);
+  --_radius: var(--ds-city-window-radius);
   --_pressed: transparent;
 }
 
-.tg-city-window:where([data-size='xl']) {
-  --_width: var(--tg-city-window-width-xl);
+.ds-city-window:where([data-size='xl']) {
+  --_width: var(--ds-city-window-width-xl);
 }
 
-.tg-city-window__scene {
+.ds-city-window__scene {
   position: relative;
   container-type: inline-size;
   aspect-ratio: 5 / 4;
@@ -28,59 +28,59 @@
   border-radius: var(--_radius);
 }
 
-.tg-city-window__view {
+.ds-city-window__view {
   position: absolute;
   inset: 0;
   display: grid;
   transform-origin: calc(var(--_x) * 100%) calc(var(--_y) * 100%);
-  --_empty: var(--tg-city-window-paw);
+  --_empty: var(--ds-city-window-emblem);
 }
 
-.tg-city-window__view > :where(svg) {
+.ds-city-window__view > :where(svg) {
   inline-size: 100%;
   block-size: 100%;
 }
 
-/* Dar yerde şehirler seçilmez. Parmaklar yine bir günü anlatır: sabah, öğle, öğleden sonra, akşam. */
-.tg-city-window__day :where([data-toe='0']) {
-  fill: var(--tg-city-window-day-morning);
+/* Dar yerde şehirler seçilmez. Parçalar yine bir günü anlatır: sabah, öğle, öğleden sonra, akşam. */
+.ds-city-window__day :where([data-segment='0']) {
+  fill: var(--ds-city-window-day-morning);
 }
 
-.tg-city-window__day :where([data-toe='1']) {
-  fill: var(--tg-city-window-day-noon);
+.ds-city-window__day :where([data-segment='1']) {
+  fill: var(--ds-city-window-day-noon);
 }
 
-.tg-city-window__day :where([data-toe='2']) {
-  fill: var(--tg-city-window-day-afternoon);
+.ds-city-window__day :where([data-segment='2']) {
+  fill: var(--ds-city-window-day-afternoon);
 }
 
-.tg-city-window__day :where([data-toe='3']) {
-  fill: var(--tg-city-window-day-evening);
+.ds-city-window__day :where([data-segment='3']) {
+  fill: var(--ds-city-window-day-evening);
 }
 
-/* Fare gelince içine girilecek parmak kalkar: dokununca nereye gidileceği görünür. */
-.tg-paw-window__toe {
-  transition: transform var(--tg-motion-lift);
+/* Fare gelince içine girilecek parça kalkar: dokununca nereye gidileceği görünür. */
+.ds-emblem-window__segment {
+  transition: transform var(--ds-motion-lift);
 }
 
 @media (hover: hover) {
-  .tg-city-window:where(:hover:not([data-phase='entering'])) .tg-paw-window__toe:where([data-own]) {
-    transform: translateY(calc(var(--tg-city-window-lift) * -1));
+  .ds-city-window:where(:hover:not([data-phase='entering'])) .ds-emblem-window__segment:where([data-own]) {
+    transform: translateY(calc(var(--ds-city-window-lift) * -1));
   }
 }
 
-.tg-city-window:where(:focus-visible:not([data-phase='entering'])) .tg-paw-window__toe:where([data-own]) {
-  transform: translateY(calc(var(--tg-city-window-lift) * -1));
+.ds-city-window:where(:focus-visible:not([data-phase='entering'])) .ds-emblem-window__segment:where([data-own]) {
+  transform: translateY(calc(var(--ds-city-window-lift) * -1));
 }
 
-/* Yastığın ortası, pati çiziminin yüzde 71'indedir. Kelime bölünmez: sığmayan ad patinin altına iner. */
-.tg-city-window__name {
+/* Ad amblemin gövdesinde durur, yerini marka verir. Kelime bölünmez: sığmayan ad amblemin altına iner. */
+.ds-city-window__name {
   position: absolute;
-  inset-block-start: 71%;
-  left: 50%;
-  inline-size: 60%;
-  color: var(--tg-city-window-text);
-  font: var(--tg-type-title-narrow);
+  inset-block-start: calc(var(--_label-y, 0.5) * 100%);
+  left: calc(var(--_label-x, 0.5) * 100%);
+  inline-size: calc(var(--_label-width, 1) * 100%);
+  color: var(--ds-city-window-text);
+  font: var(--ds-type-title-narrow);
   text-align: center;
   text-wrap: balance;
   overflow-wrap: normal;
@@ -88,57 +88,57 @@
   transform: translate(-50%, -50%);
 }
 
-.tg-city-window__name:where([data-visible]) {
+.ds-city-window__name:where([data-visible]) {
   visibility: visible;
 }
 
-.tg-city-window__below {
-  font: var(--tg-type-title-narrow);
+.ds-city-window__below {
+  font: var(--ds-type-title-narrow);
   text-align: center;
 }
 
-@container (min-width: tg(breakpoint.md)) {
-  .tg-city-window__name {
-    font: var(--tg-type-title-wide);
+@container (min-width: token(breakpoint.md)) {
+  .ds-city-window__name {
+    font: var(--ds-type-title-wide);
   }
 }
 
-/* Parmağın içine girilir: parmak ortaya gelir ve bütün pencereyi kaplar. */
-.tg-city-window:where([data-phase='entering']) .tg-city-window__view:where(:has(.tg-paw-window)) {
-  animation: tg-city-window-enter var(--tg-motion-enter) forwards;
+/* Parçanın içine girilir: parça ortaya gelir ve bütün pencereyi kaplar. */
+.ds-city-window:where([data-phase='entering']) .ds-city-window__view:where(:has(.ds-emblem-window)) {
+  animation: ds-city-window-enter var(--ds-motion-enter) forwards;
 }
 
-.tg-city-window:where([data-phase='inside']) .tg-city-window__view:where(:has(.tg-paw-window)) {
+.ds-city-window:where([data-phase='inside']) .ds-city-window__view:where(:has(.ds-emblem-window)) {
   transform: translate(calc((0.5 - var(--_x)) * 100%), calc((0.5 - var(--_y)) * 100%)) scale(var(--_scale));
 }
 
-.tg-city-window__tofy {
+.ds-city-window__character {
   position: absolute;
   inset: 0;
   display: grid;
   place-items: center;
 }
 
-@keyframes tg-city-window-enter {
+@keyframes ds-city-window-enter {
   to {
     transform: translate(calc((0.5 - var(--_x)) * 100%), calc((0.5 - var(--_y)) * 100%)) scale(var(--_scale));
   }
 }
 
 @media (forced-colors: active) {
-  .tg-city-window {
-    border: var(--tg-line-width-control) solid ButtonText;
+  .ds-city-window {
+    border: var(--ds-line-width-control) solid ButtonText;
   }
 
-  .tg-paw-window__pad,
-  .tg-city-window__day,
-  .tg-city-window__day :where([data-toe]) {
+  .ds-emblem-window__base,
+  .ds-city-window__day,
+  .ds-city-window__day :where([data-segment]) {
     fill: ButtonFace;
     stroke: ButtonText;
-    stroke-width: var(--tg-line-width-control);
+    stroke-width: var(--ds-line-width-control);
   }
 
-  .tg-city-window__name {
+  .ds-city-window__name {
     color: ButtonText;
   }
 }

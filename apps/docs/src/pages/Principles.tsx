@@ -1,5 +1,5 @@
-import { ListenIcon } from '@tofygo/icons';
-import { AnswerOption, Button, Card, Heading, Stack, Surface, Text } from '@tofygo/react';
+import { ListenIcon } from '@ds/icons';
+import { AnswerOption, Button, Card, Heading, Stack, Surface, Text } from '@ds/react';
 import { PageRules, Table } from '../doc/kit.tsx';
 import { Hero, Page, Section } from '../doc/layout.tsx';
 
@@ -7,7 +7,7 @@ const principles = [
   { title: 'Her şey pati izinden gelir', text: 'Dört parmak dört beceridir: okuma, dinleme, konuşma, yazma. Biçim, hareket ve cümle bu izden çıkar.' },
   { title: 'Kazanım geri alınmaz', text: 'Can, kalp, geri sayım, seri kaybı ve sıralama yok. Basılan damga pasaportta kalır.' },
   { title: 'Ekranda tek iş var', text: 'Tek ana buton, en altta. Çocuk ne yapacağını iki saniyede görür.' },
-  { title: 'Yanlış, yolun bir parçası', text: 'Önce yeniden dinlenir, sonra ipucu gelir, en son cevap gösterilir. Kırmızı yoktur.' },
+  { title: 'Yanlış, yolun bir parçası', text: 'Önce yeniden dinlenir, sonra ipucu gelir, en son cevap gösterilir. Çocuk kırmızı görmez.' },
   { title: 'Renk tek başına konuşmaz', text: 'Yanında her zaman biçim, ikon ve kelime bulunur.' },
   { title: 'Hareket bir şey anlatır', text: 'Ağır kalkar, hızlı basar, iz bırakır. Anlatmıyorsa kıpırdamaz.' },
 ];
@@ -16,7 +16,7 @@ export function PrinciplesPage() {
   return (
     <Page
       hero={
-        <Hero tone="street-light" group="Temeller" title="İlkeler">
+        <Hero tone="accent" group="Temeller" title="İlkeler">
           <p>Karar veremediğinizde buraya bakın.</p>
         </Hero>
       }
@@ -95,7 +95,7 @@ export function PrinciplesPage() {
               dont: 'Soru işareti ve eksik sayısı.',
               why: 'Henüz gidilmeyen şehir bir eksik değildir. Yalnızca sıradaki yoldur.',
               good: (
-                <Surface tone="paper" rounded>
+                <Surface tone="record" rounded>
                   <Stack gap="sm" align="center">
                     <img src="./cizim/stamp/istanbul.svg" alt="Istanbul stamp" width={110} height={110} />
                     <Text>We were here!</Text>
@@ -103,7 +103,7 @@ export function PrinciplesPage() {
                 </Surface>
               ),
               bad: (
-                <Surface tone="paper" rounded>
+                <Surface tone="record" rounded>
                   <Stack gap="sm" align="center">
                     <span className="doc-bad-lock">?</span>
                     <Text>7 stamps missing</Text>

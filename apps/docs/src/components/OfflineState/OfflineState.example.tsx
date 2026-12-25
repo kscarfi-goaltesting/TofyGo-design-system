@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Heading, OfflineState } from '@tofygo/ui';
+import { Heading, OfflineState } from '@ds/ui';
 
 /** `load` şehri getirir; bağlantı yoksa `false` döner. */
 export default function Example({ load = () => new Promise<boolean>((done) => setTimeout(() => done(true), 1500)) }: { load?: () => Promise<boolean> }) {

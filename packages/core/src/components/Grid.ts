@@ -12,6 +12,6 @@ export interface GridProps extends CommonProps {
   itemWidth?: GridItemWidth | undefined;
   /** Geniş kapta bile bundan fazla sütun olmaz. */
   maxColumns?: number | undefined;
-  /** Öğeler arası boşluk. */
+  /** Satırların da sütunların da arasına aynı boşluk girer. */
   gap?: SpaceName | undefined;
 }

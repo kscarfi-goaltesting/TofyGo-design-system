@@ -1,6 +1,6 @@
 import { userEvent } from 'vitest/browser';
 import { act } from 'react';
-import type { AudioAdapterEvent, CreateAudio } from '@tofygo/core';
+import type { AudioAdapterEvent, CreateAudio } from '@ds/core';
 import { describe, expect, it, vi } from 'vitest';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { AudioPlayer } from './AudioPlayer.tsx';
@@ -64,7 +64,7 @@ describe('AudioPlayer', () => {
     expect(audio.calls.filter((call) => call.startsWith('seek'))).toEqual(['seek 17', 'seek 12', 'seek 7', 'seek 0']);
   });
 
-  it('sürüklerken saat oynar, ses ancak parmak kalkınca gider', async () => {
+  it('sürüklerken saat oynar, ses ancak bırakınca gider', async () => {
     const { audio, getByRole, container } = await setUp();
     await getByRole('button', { name: 'Play' }).click();
     await audio.send({ type: 'ready', duration: 100 }, { type: 'playing' });
@@ -77,7 +77,7 @@ describe('AudioPlayer', () => {
     await act(() => input.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })));
     await move('40');
     await move('50');
-    expect(container.querySelector('.tg-scrubber__times')!.textContent).toBe('0:501:40');
+    expect(container.querySelector('.ds-scrubber__times')!.textContent).toBe('0:501:40');
     expect(audio.calls.some((call) => call.startsWith('seek'))).toBe(false);
     await act(() => input.dispatchEvent(new PointerEvent('pointerup', { bubbles: true })));
     expect(audio.calls.filter((call) => call.startsWith('seek'))).toEqual(['seek 50']);
@@ -87,8 +87,8 @@ describe('AudioPlayer', () => {
     const { audio, getByRole, container } = await setUp();
     await getByRole('button', { name: 'Play' }).click();
     await audio.send({ type: 'ready', duration: 100 }, { type: 'playing' }, { type: 'time', position: 100 });
-    const lane = container.querySelector('.tg-scrubber__lane')!.getBoundingClientRect();
-    const thumb = container.querySelector('.tg-scrubber__thumb')!.getBoundingClientRect();
+    const lane = container.querySelector('.ds-scrubber__lane')!.getBoundingClientRect();
+    const thumb = container.querySelector('.ds-scrubber__thumb')!.getBoundingClientRect();
     expect(thumb.right).toBeCloseTo(lane.right, 0);
     expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(innerWidth);
   });
@@ -119,7 +119,7 @@ describe('AudioPlayer', () => {
     const { audio, getByRole, container } = await setUp();
     await getByRole('button', { name: 'Play' }).click();
     await audio.send({ type: 'error' });
-    expect(container.querySelector('.tg-audio-player__message')!.textContent).toBe('No sound right now. Try again.');
+    expect(container.querySelector('.ds-audio-player__message')!.textContent).toBe('No sound right now. Try again.');
     await getByRole('button', { name: 'Play' }).click();
     expect(audio.calls.filter((call) => call.startsWith('create'))).toHaveLength(2);
   });

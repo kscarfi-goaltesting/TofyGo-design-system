@@ -1,9 +1,9 @@
 import { use, type Ref, type RefObject } from 'react';
 import { Header, Menu, MenuItem, MenuSection } from 'react-aria-components/Menu';
-import { menuGroups, type MenuAction, type MenuEntry, type MenuSize } from '@tofygo/core';
-import { CheckIcon } from '@tofygo/icons';
+import { menuGroups, useMoment, type MenuAction, type MenuEntry, type MenuSize } from '@ds/core';
+import { CheckIcon } from '@ds/icons';
 import { Icon } from '../Icon/Icon.tsx';
-import { useEffects } from '../TofyProvider/context.ts';
+import { useDanger } from './adult-only.ts';
 import { cx } from './cx.ts';
 import { Mark } from './Mark.tsx';
 import { AnchoredLayer, type AnchoredLayerProps } from './overlay.tsx';
@@ -31,31 +31,32 @@ export interface MenuLayerProps {
 
 /** DropdownMenu ile ContextMenu'nün açılan menüsü. Dar pencerede alttan gelir. */
 export function MenuLayer({ button, label, items, size, open, onOpenChange, start, placement = 'bottom start', getTargetRect, returnTo, className, id, testID, ref }: MenuLayerProps) {
-  const effects = useEffects();
+  const moment = useMoment();
   const preview = use(PreviewContext);
   const groups = menuGroups(items);
+  const risky = groups.flatMap((group) => group.items).find((item) => item.tone === 'danger');
+  useDanger(risky !== undefined, risky?.icon);
   const hasIcons = groups.some((group) => group.items.some((item) => item.icon));
   const press = (item: MenuAction) => {
-    effects.sound(item.selected === undefined ? 'tap' : 'select');
-    effects.haptic('tap');
+    moment(item.selected === undefined ? 'tap' : 'select');
     item.onPress();
   };
   return (
-    <AnchoredLayer ref={ref} id={id} testID={testID} size={size} list className={cx('tg-menu', className)} anchor={{ ref: button, isOpen: open, onOpenChange, returnTo }} title={label} placement={placement} getTargetRect={getTargetRect}>
-      <Menu aria-label={label} autoFocus={preview ? false : start} onClose={() => onOpenChange(false)} className="tg-options">
+    <AnchoredLayer ref={ref} id={id} testID={testID} size={size} list className={cx('ds-menu', className)} anchor={{ ref: button, isOpen: open, onOpenChange, returnTo }} title={label} placement={placement} getTargetRect={getTargetRect}>
+      <Menu aria-label={label} autoFocus={preview ? false : start} onClose={() => onOpenChange(false)} className="ds-options">
         {groups.map((group) => (
           <MenuSection
             key={group.id}
             id={group.id}
-            className="tg-options__group"
+            className="ds-options__group"
             // Seçim satırları birkaçı birden değişebilsin diye menüyü kapatmaz.
             {...(group.isChoice && { selectionMode: 'multiple', shouldCloseOnSelect: false, selectedKeys: group.items.filter((item) => item.selected).map((item) => item.id) })}
           >
-            {group.heading && <Header className="tg-options__heading">{group.heading}</Header>}
+            {group.heading && <Header className="ds-options__heading">{group.heading}</Header>}
             {group.items.map((item) => (
-              <MenuItem key={item.id} id={item.id} textValue={item.label} isDisabled={item.disabled} onAction={() => press(item)} className="tg-option tg-press" data-size={size} data-tone={item.tone}>
-                {hasIcons && <span className="tg-option__icon">{item.icon && <Icon icon={item.icon} tone="inherit" />}</span>}
-                <span className="tg-option__text">{item.label}</span>
+              <MenuItem key={item.id} id={item.id} textValue={item.label} isDisabled={item.disabled} onAction={() => press(item)} className="ds-option ds-press" data-size={size} data-tone={item.tone}>
+                {hasIcons && <span className="ds-option__icon">{item.icon && <Icon icon={item.icon} tone="inherit" />}</span>}
+                <span className="ds-option__text">{item.label}</span>
                 {group.isChoice && <Mark icon={CheckIcon} visible={item.selected === true} tone="primary" />}
               </MenuItem>
             ))}

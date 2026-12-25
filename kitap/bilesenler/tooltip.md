@@ -1,7 +1,7 @@
 ---
 description: "Bir butona bağlı, bir cümlelik açıklama."
 icon: layer-group
-tone: dusk
+tone: welcome
 keywords:
   - "Tooltip"
   - "bilgi balonu açıklama balonu"
@@ -65,7 +65,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/tooltip/extra-only-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tooltip/extra-only-yap.webp" alt="Yap: Açıklama, zaten anlaşılan şeye ek bilgi veriyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/tooltip/extra-only-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tooltip/extra-only-yap.png" alt="Yap: Açıklama, zaten anlaşılan şeye ek bilgi veriyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Açıklama, zaten anlaşılan şeye ek bilgi veriyor.
@@ -75,7 +75,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/tooltip/extra-only-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tooltip/extra-only-yapma.webp" alt="Yapma: Bilmeden devam edilemeyecek kural balonda saklı."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/tooltip/extra-only-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tooltip/extra-only-yapma.png" alt="Yapma: Bilmeden devam edilemeyecek kural balonda saklı."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Bilmeden devam edilemeyecek kural balonda saklı.
@@ -89,7 +89,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/tooltip/not-the-name-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tooltip/not-the-name-yap.webp" alt="Yap: Balon yeni bir şey söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/tooltip/not-the-name-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tooltip/not-the-name-yap.png" alt="Yap: Balon yeni bir şey söylüyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Balon yeni bir şey söylüyor.
@@ -99,7 +99,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/tooltip/not-the-name-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tooltip/not-the-name-yapma.webp" alt="Yapma: Balon, butonun yazısını yineliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/tooltip/not-the-name-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tooltip/not-the-name-yapma.png" alt="Yapma: Balon, butonun yazısını yineliyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Balon, butonun yazısını yineliyor.
@@ -113,7 +113,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/tooltip/one-sentence-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tooltip/one-sentence-yap.webp" alt="Yap: Tek kısa cümle."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/tooltip/one-sentence-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tooltip/one-sentence-yap.png" alt="Yap: Tek kısa cümle."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Tek kısa cümle.
@@ -123,7 +123,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/tooltip/one-sentence-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tooltip/one-sentence-yapma.webp" alt="Yapma: Bir paragraf."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/tooltip/one-sentence-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tooltip/one-sentence-yapma.png" alt="Yapma: Bir paragraf."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Bir paragraf.
@@ -139,7 +139,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/tooltip/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tooltip/parcalar.webp" alt="Tooltip bileşeninin numaralı parçaları: 1 Balon, 2 Buton"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/tooltip/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tooltip/parcalar.png" alt="Tooltip bileşeninin numaralı parçaları: 1 Balon, 2 Buton"></picture></figure>
 
 {% endcolumn %}
 
@@ -169,7 +169,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 | Ne zaman | Ne olur | Token'lar |
 | --- | --- | --- |
-| **Açılınca ve kapanınca** | Yerinde belirir ve silinir. Yol almaz. | `motion.fade` |
+| **Açılınca ve kapanınca** | Butonuna bakan kenarından büyür ve belirir. Kapanınca oraya doğru küçülür. | `motion.close` `motion.fade` |
 
 {% tabs %}
 
@@ -178,12 +178,12 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% code title="tooltip.css" %}
 ```css
 /* Açılınca ve kapanınca */
-.tooltip {
-  animation: tg-fade var(--tg-motion-fade) backwards;
-}
-
 .tooltip[data-closing] {
-  animation: tg-fade-out var(--tg-motion-fade) forwards;
+  opacity: 0;
+  transform: translateY(var(--tg-offset-enter));
+  transition:
+    transform var(--tg-motion-close),
+    opacity var(--tg-motion-close);
 }
 ```
 {% endcode %}
@@ -195,14 +195,17 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% code title="Reanimated" %}
 ```tsx
 import Animated from 'react-native-reanimated';
-import { animate, fade, fadeOut, useTokens } from '@tofygo/react-native';
+import { transitions, useTokens } from '@tofygo/react-native';
 
 const t = useTokens(); // bileşenin içinde
 
 // Açılınca ve kapanınca
-<Animated.View style={animate([fade, t.motion.fade])} />
-
-<Animated.View style={animate([fadeOut, t.motion.fade])} />
+<Animated.View
+  style={[
+    { opacity: open ? 1 : 0, transform: [{ translateY: open ? 0 : t.offset.enter }] },
+    transitions([t.motion.close, 'transform'], [t.motion.close, 'opacity']),
+  ]}
+/>
 ```
 {% endcode %}
 
@@ -322,23 +325,24 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>Tooltip okur: 9 bileşen token'ı</summary>
+<summary>Tooltip okur: 10 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
 | `overlay.edge` | 12 px | `inner.md` |
+| `overlay.scale` | 0.96 | `scale.layer` |
 | `tooltip.fill` | açık `#3a2462`, koyu `#f7f5ff` | `surface.inverse` |
 | `tooltip.gap` | 8 px | `space.xs` |
 | `tooltip.padding` | 12 px | `inner.md` |
 | `tooltip.padding-block` | 8 px | `inner.sm` |
-| `tooltip.radius` | 12 px |  |
+| `tooltip.radius` | 12 px | `radius.control.xs` |
 | `tooltip.text` | açık `#ffffff`, koyu `#3a2462` | `text.inverse` |
 | `tooltip.type` | Atkinson Hyperlegible Next 400, 15/1.4 | `type.helper` |
 | `tooltip.width` | 280 px |  |
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `line-width.control` `motion.fade`
+Doğrudan okuduğu anlamsal değerler: `line-width.control` `motion.close` `motion.fade`
 
 ## Yakın bileşenler
 

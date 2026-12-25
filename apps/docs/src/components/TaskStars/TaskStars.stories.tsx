@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { taskStarsSizes } from '@tofygo/core';
-import { Button, Card, Heading, Stack, TaskStars } from '@tofygo/ui';
+import { taskStarsSizes } from '@ds/core';
+import { Button, Card, Heading, Stack, TaskStars } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const meta = {

@@ -1,7 +1,7 @@
 ---
 description: "Bir listede ad ya da kelime aratır; yazdıkça sonuç gelir."
 icon: pen-to-square
-tone: lilac
+tone: calm
 keywords:
   - "SearchField"
   - "arama kutusu arama alanı ara"
@@ -35,7 +35,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 8 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/search-field--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+[Storybook'ta 9 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/search-field--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
 ## Ne zaman kullanılır
 
@@ -66,7 +66,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/search-field/say-what-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/search-field/say-what-yap.webp" alt="Yap: Etiket neyin arandığını söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/search-field/say-what-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/search-field/say-what-yap.png" alt="Yap: Etiket neyin arandığını söylüyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Etiket neyin arandığını söylüyor.
@@ -76,7 +76,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/search-field/say-what-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/search-field/say-what-yapma.webp" alt="Yapma: Etiket yalnızca &quot;ara&quot; diyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/search-field/say-what-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/search-field/say-what-yapma.png" alt="Yapma: Etiket yalnızca &quot;ara&quot; diyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Etiket yalnızca "ara" diyor.
@@ -90,7 +90,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/search-field/next-step-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/search-field/next-step-yap.webp" alt="Yap: Sonuç yokken ne yapılacağı yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/search-field/next-step-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/search-field/next-step-yap.png" alt="Yap: Sonuç yokken ne yapılacağı yazıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Sonuç yokken ne yapılacağı yazıyor.
@@ -100,7 +100,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/search-field/next-step-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/search-field/next-step-yapma.webp" alt="Yapma: Yalnızca sonuç olmadığı yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/search-field/next-step-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/search-field/next-step-yapma.png" alt="Yapma: Yalnızca sonuç olmadığı yazıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Yalnızca sonuç olmadığı yazıyor.
@@ -114,7 +114,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/search-field/search-to-find-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/search-field/search-to-find-yap.webp" alt="Yap: Bilgi TextField ile alınıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/search-field/search-to-find-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/search-field/search-to-find-yap.png" alt="Yap: Bilgi TextField ile alınıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Bilgi TextField ile alınıyor.
@@ -124,7 +124,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/search-field/search-to-find-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/search-field/search-to-find-yapma.webp" alt="Yapma: Bilgi arama alanıyla alınıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/search-field/search-to-find-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/search-field/search-to-find-yapma.png" alt="Yapma: Bilgi arama alanıyla alınıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Bilgi arama alanıyla alınıyor.
@@ -138,7 +138,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/search-field/calm-loading-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/search-field/calm-loading-yap.webp" alt="Yap: Bekleme alanın içinde, küçük bir patiyle."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/search-field/calm-loading-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/search-field/calm-loading-yap.png" alt="Yap: Bekleme alanın içinde, küçük bir patiyle."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Bekleme alanın içinde, küçük bir patiyle.
@@ -148,7 +148,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/search-field/calm-loading-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/search-field/calm-loading-yapma.webp" alt="Yapma: Her harfte bütün liste yerine büyük pati geliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/search-field/calm-loading-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/search-field/calm-loading-yapma.png" alt="Yapma: Her harfte bütün liste yerine büyük pati geliyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Her harfte bütün liste yerine büyük pati geliyor.
@@ -164,7 +164,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/search-field/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/search-field/parcalar.webp" alt="SearchField bileşeninin numaralı parçaları: 1 Etiket, 2 Büyüteç, 3 Yazı, 4 Sil"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/search-field/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/search-field/parcalar.png" alt="SearchField bileşeninin numaralı parçaları: 1 Etiket, 2 Büyüteç, 3 Yazı, 4 Sil"></picture></figure>
 
 {% endcolumn %}
 
@@ -203,6 +203,8 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 | Ne zaman | Ne olur | Token'lar |
 | --- | --- | --- |
+| **Yazı gelince** | Sil butonu küçükten büyüyüp yerine oturur. | `motion.place` `motion.fade` |
+| **Yazı kalmayınca** | Sil butonu küçülür ve solar. Yazılan yer kıpırdamaz. | `motion.close` |
 | **Sil butonuna basınca** | 2 px iner, altında yumuşak bir zemin belirir. | `motion.press-in` `motion.press-out` `motion.trace` |
 
 {% tabs %}
@@ -211,6 +213,22 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% code title="search-field.css" %}
 ```css
+/* Yazı gelince */
+.search-field__mark {
+  animation:
+    tg-settle var(--tg-motion-place) backwards,
+    tg-fade var(--tg-motion-fade) backwards;
+}
+
+/* Yazı kalmayınca */
+.search-field[data-closing] {
+  opacity: 0;
+  transform: translateY(var(--tg-offset-enter));
+  transition:
+    transform var(--tg-motion-close),
+    opacity var(--tg-motion-close);
+}
+
 /* Sil butonuna basınca */
 .search-field {
   transition: transform var(--tg-motion-press-out);
@@ -240,9 +258,20 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% code title="Reanimated" %}
 ```tsx
 import Animated from 'react-native-reanimated';
-import { transition, useTokens } from '@tofygo/react-native';
+import { animate, fade, settleFrom, transition, transitions, useTokens } from '@tofygo/react-native';
 
 const t = useTokens(); // bileşenin içinde
+
+// Yazı gelince
+<Animated.View style={animate([settleFrom(t.scale.mark), t.motion.place], [fade, t.motion.fade])} />
+
+// Yazı kalmayınca
+<Animated.View
+  style={[
+    { opacity: open ? 1 : 0, transform: [{ translateY: open ? 0 : t.offset.enter }] },
+    transitions([t.motion.close, 'transform'], [t.motion.close, 'opacity']),
+  ]}
+/>
 
 // Sil butonuna basınca
 <Animated.View
@@ -380,6 +409,7 @@ export default function Example() {
 | `emptyMessage` | `string` |  | Sonuç yokken bir sonraki adım: "No match. Try the first name." |
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
 | `disabled` | `boolean` |  | Şimdilik kullanılamaz. Nedeni yakınında yazılır. |
+| `shape` | `'rounded' \| 'pill'` | `markanın seçtiği biçim` | Köşe biçimi. `pill` iki ucu tam yuvarlak olan haptır. Bir ekranda tek biçim kullanılır, grubun içinde hep grubunki geçerlidir. |
 | `name` | `string` |  | Form gönderilince değerin adı. Form sıfırlanınca alan ilk değerine döner. Yalnızca React. |
 | `form` | `string` |  | Bağlı olduğu formun kimliği, form dışındaysa. Yalnızca React. |
 | `required` | `boolean` |  | Tarayıcının zorunlu alan denetimi. Yalnızca React. |

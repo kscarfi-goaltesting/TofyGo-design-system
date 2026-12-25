@@ -1,7 +1,7 @@
 ---
 description: "Şifreyi gizli yazdırır, istenince gösterir."
 icon: pen-to-square
-tone: lilac
+tone: calm
 keywords:
   - "PasswordField"
   - "şifre parola"
@@ -34,7 +34,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 3 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/password-field--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+[Storybook'ta 4 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/password-field--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
 ## Ne zaman kullanılır
 
@@ -64,7 +64,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/password-field/rules-first-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/password-field/rules-first-yap.webp" alt="Yap: Kurallar yazmadan önce görünüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/password-field/rules-first-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/password-field/rules-first-yap.png" alt="Yap: Kurallar yazmadan önce görünüyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Kurallar yazmadan önce görünüyor.
@@ -74,7 +74,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/password-field/rules-first-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/password-field/rules-first-yapma.webp" alt="Yapma: Kural ancak gönderince söyleniyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/password-field/rules-first-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/password-field/rules-first-yapma.png" alt="Yapma: Kural ancak gönderince söyleniyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Kural ancak gönderince söyleniyor.
@@ -88,7 +88,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/password-field/one-field-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/password-field/one-field-yap.webp" alt="Yap: Tek alan ve göster butonu var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/password-field/one-field-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/password-field/one-field-yap.png" alt="Yap: Tek alan ve göster butonu var."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Tek alan ve göster butonu var.
@@ -98,7 +98,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/password-field/one-field-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/password-field/one-field-yapma.webp" alt="Yapma: Aynı şifre iki kez yazdırılıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/password-field/one-field-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/password-field/one-field-yapma.png" alt="Yapma: Aynı şifre iki kez yazdırılıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Aynı şifre iki kez yazdırılıyor.
@@ -112,7 +112,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/password-field/few-rules-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/password-field/few-rules-yap.webp" alt="Yap: İki kural var: uzunluk ve sayı."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/password-field/few-rules-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/password-field/few-rules-yap.png" alt="Yap: İki kural var: uzunluk ve sayı."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** İki kural var: uzunluk ve sayı.
@@ -122,7 +122,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/password-field/few-rules-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/password-field/few-rules-yapma.webp" alt="Yapma: Altı kural var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/password-field/few-rules-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/password-field/few-rules-yapma.png" alt="Yapma: Altı kural var."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Altı kural var.
@@ -138,7 +138,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/password-field/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/password-field/parcalar.webp" alt="PasswordField bileşeninin numaralı parçaları: 1 Etiket, 2 Göster, 3 Kurallar"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/password-field/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/password-field/parcalar.png" alt="PasswordField bileşeninin numaralı parçaları: 1 Etiket, 2 Göster, 3 Kurallar"></picture></figure>
 
 {% endcolumn %}
 
@@ -170,7 +170,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Dar kap** | Kabının genişliğini doldurur. Göster butonu sonda kalır, kurallar alt alta iner. |
 | **Uzun metin** | Şifre tek satırda kalır, yazdıkça kayar. Göster butonu hep görünür. |
 | **Boş hâl** | Kurallar yazmadan önce de görünür, hiçbiri işaretli değildir. |
-| **Hata hâli** | `status="not-yet"` ile kenar, ikon ve `message` birlikte gelir. Yazılan silinmez. |
+| **Hata hâli** | `status="danger"` ile kırmızı kenar, ikon ve `message` birlikte gelir. Yazılan silinmez. |
 
 ## Hareket
 
@@ -321,13 +321,15 @@ export default function Example({ onSave }: { onSave?: (password: string) => voi
 | `purpose` | `'current' \| 'new'` | `'current'` | Girişte `current`, yeni şifrede `new`: şifre yöneticisi doğru öneriyi yapar. |
 | `rules` | `readonly { id: string; label: string; met: boolean }[]` |  | Yeni şifrenin kuralları. Yazdıkça işaretlenir. |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
+| `name` | `string` |  | Formdaki adı. `Form` hatayı bu ada göre alana götürür; web'de gönderilen değerin de adıdır. |
 | `hideLabel` | `boolean` |  | Etiketi görünmez yapar, ekran okuyucuya bırakır. Yalnızca anlamı çevresinden belli olan alanda. |
 | `description` | `string` |  | Etiketin altındaki kısa açıklama. Yazmaya başlamadan önce okunur. |
 | `message` | `string` |  | Alanın altındaki cümle. `status` ile birlikte sonucu ve ne yapılacağını söyler. |
-| `status` | `'default' \| 'correct' \| 'not-yet'` | `'default'` | Alanın sonucu. Kenar rengiyle birlikte ikon da değişir. |
+| `status` | `'default' \| 'correct' \| 'not-yet' \| 'danger'` | `'default'` | Alanın sonucu. Kenar rengiyle birlikte ikon da değişir. Hata yetişkinde `danger`, çocukta `not-yet` olur. |
 | `optional` | `boolean` |  | Boş bırakılabiliyorsa etiketin yanına "optional" yazar. Zorunlu alan yıldızla işaretlenmez. |
 | `disabled` | `boolean` |  | Şu an kullanılamıyor. Yazısı okunur kalır. |
 | `readOnly` | `boolean` |  | Değer okunur ve kopyalanır, değiştirilmez. |
+| `shape` | `'rounded' \| 'pill'` | `markanın seçtiği biçim` | Köşe biçimi. `pill` iki ucu tam yuvarlak olan haptır. Bir ekranda tek biçim kullanılır, grubun içinde hep grubunki geçerlidir. |
 | `name` | `string` |  | Form gönderilince değerin adı. Form sıfırlanınca alan ilk değerine döner. Yalnızca React. |
 | `form` | `string` |  | Bağlı olduğu formun kimliği, form dışındaysa. Yalnızca React. |
 | `required` | `boolean` |  | Tarayıcının zorunlu alan denetimi. Yalnızca React. |

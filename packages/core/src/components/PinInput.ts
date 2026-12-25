@@ -1,10 +1,10 @@
-import type { FieldProps } from './shared.ts';
+import type { FieldProps, ShapedProps } from './shared.ts';
 
 export const pinInputSizes = ['lg', 'xl'] as const;
 export type PinInputSize = (typeof pinInputSizes)[number];
 
 /** Sınıf ya da ebeveyn kodu. Tek gerçek alandır: kod yapıştırılabilir. */
-export interface PinInputProps extends FieldProps {
+export interface PinInputProps extends FieldProps, ShapedProps {
   /** Kaç karakter. Verilmezse 4. */
   length?: 4 | 5 | 6 | undefined;
   /** Yazılan kod. Verilirse siz yönetirsiniz. */

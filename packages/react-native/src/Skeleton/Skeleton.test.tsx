@@ -20,7 +20,7 @@ describe('Skeleton', () => {
   });
 
   it('adı verilmeyen ekran okuyucudan gizlenir', async () => {
-    const screen = await render(<Skeleton shape="row" count={2} testID="rows" />);
+    const screen = await render(<Skeleton kind="row" count={2} testID="rows" />);
     expect(screen.getByTestId('rows', { includeHiddenElements: true })).toHaveProp('aria-hidden', true);
   });
 });

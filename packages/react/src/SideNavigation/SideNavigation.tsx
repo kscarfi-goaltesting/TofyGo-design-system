@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react';
-import { NavigationBarTexts, SideNavigationTexts, useControllableState, useMessages, type SideNavigationProps as CoreSideNavigationProps } from '@tofygo/core';
-import { SidebarCloseIcon, SidebarOpenIcon } from '@tofygo/icons';
+import { NavigationBarTexts, SideNavigationTexts, useControllableState, useMessages, type SideNavigationProps as CoreSideNavigationProps } from '@ds/core';
+import { SidebarCloseIcon, SidebarOpenIcon } from '@ds/icons';
 import { cx } from '../internal/cx.ts';
 import { NavigationButton, NavigationList, useNavigationSize } from '../internal/navigation.tsx';
 import type { WebProps } from '../internal/web-props.ts';
@@ -25,12 +25,12 @@ export function SideNavigation({ label, items, value, onChange, collapsed, defau
   }, [isCollapsed]);
   const row = { collapsed: isCollapsed, entering: changed && !isCollapsed };
   return (
-    <nav ref={ref} id={id} aria-label={label ?? navigationBarMessages.label} className={cx('tg-side-navigation', className)} data-size={size} data-collapsed={isCollapsed || undefined} data-testid={testID}>
-      <div className="tg-side-navigation__inside">
-        {header && <div className="tg-side-navigation__header">{header}</div>}
-        <NavigationList items={items} value={value} onChange={onChange} {...row} className="tg-side-navigation__list" />
+    <nav ref={ref} id={id} aria-label={label ?? navigationBarMessages.label} className={cx('ds-side-navigation', className)} data-size={size} data-collapsed={isCollapsed || undefined} data-testid={testID}>
+      <div className="ds-side-navigation__inside">
+        {header && <div className="ds-side-navigation__header">{header}</div>}
+        <NavigationList items={items} value={value} onChange={onChange} {...row} className="ds-side-navigation__list" />
         {((footer && !isCollapsed) || onCollapsedChange) && (
-          <div className="tg-side-navigation__end">
+          <div className="ds-side-navigation__end">
             {!isCollapsed && footer}
             {/* Buton altta, ikonların hizasında durur: menü daralınca yerinden oynamaz, art arda basılabilir. */}
             {onCollapsedChange && (
@@ -43,7 +43,7 @@ export function SideNavigation({ label, items, value, onChange, collapsed, defau
                   setCollapsed(!isCollapsed);
                 }}
                 {...row}
-                className="tg-side-navigation__toggle"
+                className="ds-side-navigation__toggle"
               />
             )}
           </div>

@@ -1,4 +1,4 @@
-import type { SurfaceTone } from '@tofygo/react';
+import type { SurfaceTone } from '@ds/react';
 import type { ReactNode } from 'react';
 
 /**

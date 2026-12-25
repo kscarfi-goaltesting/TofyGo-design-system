@@ -1,6 +1,6 @@
 import { userEvent } from 'vitest/browser';
 import { act } from 'react';
-import { audioButtonSizes, soundGate, type AudioAdapterEvent, type CreateAudio } from '@tofygo/core';
+import { audioButtonSizes, soundGate, type AudioAdapterEvent, type CreateAudio } from '@ds/core';
 import { describe, expect, it, vi } from 'vitest';
 import { expectNoAxeProblems, render, touchSize } from '../../test/render.tsx';
 import { Button } from '../Button/Button.tsx';
@@ -47,9 +47,9 @@ describe('AudioButton', () => {
     expect(audio.calls).not.toContain('pause');
   });
 
-  it('kendi tıklama sesi yoktur ve çalarken öbür efektler de susar', async () => {
+  it('dokunuş yalnızca hissedilir, sesi kelimenin kendisidir; çalarken öbür anlar da susar', async () => {
     const audio = fakeAudio();
-    const { getByRole, onSound, onHaptic } = await render(
+    const { getByRole, play } = await render(
       <>
         <AudioButton text="cat" source="cat.mp3" />
         <Button>Next</Button>
@@ -57,13 +57,12 @@ describe('AudioButton', () => {
       { createAudio: audio.createAudio },
     );
     await getByRole('button', { name: 'Listen: cat' }).click();
-    expect(onHaptic).toHaveBeenCalledWith('tap');
     await getByRole('button', { name: 'Next' }).click();
-    expect(onSound).not.toHaveBeenCalled();
+    expect(play.mock.calls).toEqual([['listen']]);
     await audio.send({ type: 'playing' });
     await audio.send({ type: 'ended' });
     await getByRole('button', { name: 'Next' }).click();
-    expect(onSound).toHaveBeenCalledExactlyOnceWith('button');
+    expect(play.mock.calls).toEqual([['listen'], ['press']]);
   });
 
   it('başka bir kelime başlayınca öncekini durdurur', async () => {
@@ -109,11 +108,11 @@ describe('AudioButton', () => {
     const { getByRole, update } = await render(<AudioButton text="cat" onPress={onPress} />);
     await getByRole('button').click();
     expect(onPress).toHaveBeenCalledTimes(1);
-    expect(soundGate.get()).toBe(false);
+    expect(soundGate.get()).toBeNull();
     await update(<AudioButton text="cat" onPress={onPress} playing />);
-    expect(soundGate.get()).toBe(true);
+    expect(soundGate.get()).toBe('word');
     await update(<AudioButton text="cat" onPress={onPress} />);
-    expect(soundGate.get()).toBe(false);
+    expect(soundGate.get()).toBeNull();
   });
 
   it('kapalıyken odaklanır ama çalmaz', async () => {

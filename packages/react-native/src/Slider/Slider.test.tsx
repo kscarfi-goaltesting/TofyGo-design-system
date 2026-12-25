@@ -23,17 +23,16 @@ describe('Slider', () => {
     expect(getByRole('slider', { name: 'Daily goal' })).toHaveAccessibilityValue({ min: 5, max: 30, now: 10, text: '10 minutes' });
   });
 
-  it('sürükleyince değer değişir, bırakınca bir kez bildirilir', async () => {
+  it('sürükleyince değer değişir, her adım hissedilir; bırakınca bir kez bildirilir', async () => {
     const onChange = jest.fn();
     const onChangeEnd = jest.fn();
-    const { getByRole, getByTestId, onHaptic, onSound } = await render(<Slider testID="goal" label="Daily goal" min={0} max={4} defaultValue={2} onChange={onChange} onChangeEnd={onChangeEnd} />);
+    const { getByRole, getByTestId, play } = await render(<Slider testID="goal" label="Daily goal" min={0} max={4} defaultValue={2} onChange={onChange} onChangeEnd={onChangeEnd} />);
     await fireEvent(getByTestId('goal-lane'), 'layout', layout);
     // Topuzun ortası 14 + 150. On piksel sağından tutulur, topuz sıçramaz.
     await drag(174, 174 + 150);
     expect(onChange.mock.calls.map(([value]) => value)).toEqual([3, 4]);
     expect(onChangeEnd.mock.calls).toEqual([[4]]);
-    expect(onHaptic).toHaveBeenCalledTimes(2);
-    expect(onSound.mock.calls).toEqual([['select']]);
+    expect(play.mock.calls.flat()).toEqual(['step', 'step', 'select']);
     expect(getByRole('slider')).toHaveAccessibilityValue({ now: 4 });
   });
 

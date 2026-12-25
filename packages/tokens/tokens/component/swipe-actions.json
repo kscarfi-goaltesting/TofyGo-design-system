@@ -2,7 +2,7 @@
   "$description": "SwipeActions. Yalnızca native",
   "swipe-actions": {
     "$extensions": {
-      "com.tofygo.platform": "native"
+      "ds.platform": "native"
     },
     "width": {
       "$type": "dimension",
@@ -44,9 +44,9 @@
         "$type": "color",
         "$value": "{fill.secondary.default}"
       },
-      "critical": {
+      "danger": {
         "$type": "color",
-        "$value": "{fill.critical.default}"
+        "$value": "{fill.danger.default}"
       }
     },
     "pressed": {
@@ -54,9 +54,9 @@
         "$type": "color",
         "$value": "{fill.secondary.pressed}"
       },
-      "critical": {
+      "danger": {
         "$type": "color",
-        "$value": "{fill.critical.pressed}"
+        "$value": "{fill.danger.pressed}"
       }
     },
     "text": {
@@ -64,9 +64,9 @@
         "$type": "color",
         "$value": "{text.on-secondary}"
       },
-      "critical": {
+      "danger": {
         "$type": "color",
-        "$value": "{text.on-critical}"
+        "$value": "{text.on-danger}"
       }
     }
   }

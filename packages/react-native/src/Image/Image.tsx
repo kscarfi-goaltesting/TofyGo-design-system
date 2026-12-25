@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import { Image as NativeImage, StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import type { ImageProps as CoreImageProps, ImageSource } from '@tofygo/core';
-import { ImageIcon } from '@tofygo/icons';
+import type { ImageProps as CoreImageProps, ImageSource } from '@ds/core';
+import { ImageIcon } from '@ds/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { Text } from '../Text/Text.tsx';
-import { useTokens } from '../TofyProvider/context.ts';
+import { useTokens } from '../AppProvider/context.ts';
 import { VisuallyHidden } from '../VisuallyHidden/VisuallyHidden.tsx';
 import { ContainerScope, useContainer, useRowItem } from '../internal/container.tsx';
 import { imageSource } from '../internal/image-source.ts';

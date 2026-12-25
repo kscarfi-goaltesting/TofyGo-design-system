@@ -1,7 +1,7 @@
 ---
 description: "İçerik gelene kadar yerini tutan, kıpırdamayan açık lila biçim."
 icon: table
-tone: sun
+tone: notice
 keywords:
   - "Skeleton"
   - "iskelet yükleniyor yer tutucu"
@@ -35,7 +35,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 4 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/skeleton--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+[Storybook'ta 5 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/skeleton--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
 ## Ne zaman kullanılır
 
@@ -53,7 +53,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 ### Başkasını seçin
 
-- Bütün ekran yükleniyorsa: [LoadingPaws](loading-paws.md)
+- Bütün ekran yükleniyorsa: [LoadingState](loading-state.md)
 - Beklenen şey butona basınca başladıysa: butonun kendi `loading` hâli vardır: [Button](button.md)
 - Ne kadarının bittiği biliniyorsa: [ProgressBar](progress-bar.md)
 - Hiç içerik yoksa: [EmptyState](empty-state.md)
@@ -66,7 +66,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/skeleton/same-shape-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/skeleton/same-shape-yap.webp" alt="Yap: Biçim gelecek içeriğe benziyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/skeleton/same-shape-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/skeleton/same-shape-yap.png" alt="Yap: Biçim gelecek içeriğe benziyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Biçim gelecek içeriğe benziyor.
@@ -76,7 +76,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/skeleton/same-shape-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/skeleton/same-shape-yapma.webp" alt="Yapma: Yerine büyük bir kutu konmuş."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/skeleton/same-shape-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/skeleton/same-shape-yapma.png" alt="Yapma: Yerine büyük bir kutu konmuş."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Yerine büyük bir kutu konmuş.
@@ -90,7 +90,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/skeleton/one-label-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/skeleton/one-label-yap.webp" alt="Yap: Ekranda bir tanesi &quot;Loading reports&quot; diyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/skeleton/one-label-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/skeleton/one-label-yap.png" alt="Yap: Ekranda bir tanesi &quot;Loading reports&quot; diyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Ekranda bir tanesi "Loading reports" diyor.
@@ -100,7 +100,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/skeleton/one-label-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/skeleton/one-label-yapma.webp" alt="Yapma: Her parça ayrı ayrı &quot;Loading&quot; diyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/skeleton/one-label-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/skeleton/one-label-yapma.png" alt="Yapma: Her parça ayrı ayrı &quot;Loading&quot; diyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Her parça ayrı ayrı "Loading" diyor.
@@ -114,7 +114,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/skeleton/known-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/skeleton/known-yap.webp" alt="Yap: Bilinen başlık hemen görünüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/skeleton/known-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/skeleton/known-yap.png" alt="Yap: Bilinen başlık hemen görünüyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Bilinen başlık hemen görünüyor.
@@ -124,7 +124,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/skeleton/known-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/skeleton/known-yapma.webp" alt="Yapma: Başlık da gri çizgi olmuş."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/skeleton/known-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/skeleton/known-yapma.png" alt="Yapma: Başlık da gri çizgi olmuş."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Başlık da gri çizgi olmuş.
@@ -140,7 +140,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/skeleton/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/skeleton/parcalar.webp" alt="Skeleton bileşeninin numaralı parçaları: 1 Blok, 2 Satır"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/skeleton/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/skeleton/parcalar.png" alt="Skeleton bileşeninin numaralı parçaları: 1 Blok, 2 Satır"></picture></figure>
 
 {% endcolumn %}
 
@@ -166,7 +166,62 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 ## Hareket
 
-Bu bileşen kıpırdamaz. Göz, ekrandaki asıl harekete kalır.
+| Ne zaman | Ne olur | Token'lar |
+| --- | --- | --- |
+| **Bekleme bir saniyeyi geçince** | Yer tutucu yavaşça solup geri gelir: ekran donmamıştır. Üstünden parlama geçmez. | `motion.loading` `skeleton.breath` |
+| **İçerik gelince** | İçerik yerinde görünür, hiçbir satır kaymaz. Web’de yer tutucu onun üstünden solar. | `motion.close` |
+| **Azaltılmış harekette** | Nefes almaz, sabit durur. |  |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="skeleton.css" %}
+```css
+/* İçerik gelince */
+.skeleton[data-closing] {
+  opacity: 0;
+  transform: translateY(var(--tg-offset-enter));
+  transition:
+    transform var(--tg-motion-close),
+    opacity var(--tg-motion-close);
+}
+```
+{% endcode %}
+
+{% code title="Bileşenle" %}
+```tsx
+<Spinner label="Loading" />
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { Spinner, transitions, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Bekleme bir saniyeyi geçince
+<Spinner label="Loading" />
+
+// İçerik gelince
+<Animated.View
+  style={[
+    { opacity: open ? 1 : 0, transform: [{ translateY: open ? 0 : t.offset.enter }] },
+    transitions([t.motion.close, 'transform'], [t.motion.close, 'opacity']),
+  ]}
+/>
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -213,7 +268,7 @@ export default function Example({ books }: { books?: Book[] }) {
             ))}
           </List>
         ) : (
-          <Skeleton shape="row" count={3} label="Loading books" />
+          <Skeleton kind="row" count={3} label="Loading books" />
         )}
       </Stack>
     </Card>
@@ -245,7 +300,7 @@ export default function Example({ books }: { books?: Book[] }) {
             ))}
           </List>
         ) : (
-          <Skeleton shape="row" count={3} label="Loading books" />
+          <Skeleton kind="row" count={3} label="Loading books" />
         )}
       </Stack>
     </Card>
@@ -262,9 +317,10 @@ export default function Example({ books }: { books?: Book[] }) {
 
 | Prop | Tip | Varsayılan | Ne yapar |
 | --- | --- | --- | --- |
-| `shape` | `'text' \| 'heading' \| 'image' \| 'avatar' \| 'button' \| 'row'` | `'text'` | Yerini tuttuğu parça. |
-| `count` | `number` | `shape === 'text' ? 3 : 1` | `text` ve `row` için kaç tane. Verilmezse üç satır yazı, bir liste satırı. |
+| `kind` | `'text' \| 'heading' \| 'image' \| 'avatar' \| 'button' \| 'row'` | `'text'` | Yerini tuttuğu parça. |
+| `count` | `number` | `kind === 'text' ? 3 : 1` | `text` ve `row` için kaç tane. Verilmezse üç satır yazı, bir liste satırı. |
 | `label` | `string` |  | Ekranda bir tanesine verilir: "Loading reports". Öbürleri ekran okuyucudan gizlenir. |
+| `shape` | `'rounded' \| 'pill'` | `markanın seçtiği biçim` | Köşe biçimi. `pill` iki ucu tam yuvarlak olan haptır. Bir ekranda tek biçim kullanılır, grubun içinde hep grubunki geçerlidir. |
 
 <details>
 
@@ -287,11 +343,11 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>Skeleton okur: 15 bileşen token'ı</summary>
+<summary>Skeleton okur: 16 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `avatar.radius.md` | 20 px |  |
+| `avatar.radius.md` | 20 px | `radius.place.md` |
 | `avatar.size.md` | 48 px |  |
 | `list-item.description.default` | çocuk Atkinson Hyperlegible Next 400, 18/1.5, yetişkin Atkinson Hyperlegible Next 400, 15/1.4 | `list-item.description.lg` |
 | `list-item.gap.default` | çocuk 16 px, yetişkin 12 px | `list-item.gap.lg` |
@@ -300,6 +356,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `list-item.tile.default` | çocuk 40 px, yetişkin 32 px | `list-item.tile.lg` |
 | `list-item.tile-radius` | 12 px | `radius.control.xs` |
 | `list-item.title.default` | Atkinson Hyperlegible Next 700, 18/1.3 | `list-item.title.lg` |
+| `skeleton.breath` | 0.6 | `opacity.waiting` |
 | `skeleton.button.default` | çocuk 56 px, yetişkin 48 px | `skeleton.button.lg` |
 | `skeleton.button-radius.default` | çocuk 20 px, yetişkin 16 px | `skeleton.button-radius.lg` |
 | `skeleton.button-width` | 160 px |  |
@@ -309,8 +366,8 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `radius.full` `radius.inner` `type.body` `type.card.narrow`
+Doğrudan okuduğu anlamsal değerler: `motion.loading` `radius.full` `radius.inner` `type.body` `type.card.narrow`
 
 ## Yakın bileşenler
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>LoadingPaws</strong></td><td>Ekran gelene kadar sırayla dolan dört parmakla beklendiğini söyler.</td><td><a href="loading-paws.md">loading-paws.md</a></td><td></td></tr><tr><td><strong>Spinner</strong></td><td>Bir şey beklenirken pati izinin dört parmağını sırayla doldurur.</td><td><a href="spinner.md">spinner.md</a></td><td></td></tr><tr><td><strong>ProgressBar</strong></td><td>Süren bir işin ne kadarının bittiğini çubuk ve sayıyla gösterir.</td><td><a href="progress-bar.md">progress-bar.md</a></td><td></td></tr><tr><td><strong>EmptyState</strong></td><td>Henüz içerik yokken ne olacağını ve ilk adımı gösteren boş ekran.</td><td><a href="empty-state.md">empty-state.md</a></td><td></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>LoadingState</strong></td><td>Ekran gelene kadar sırayla dolan dört parmakla beklendiğini söyler.</td><td><a href="loading-state.md">loading-state.md</a></td><td></td></tr><tr><td><strong>Spinner</strong></td><td>Bir şey beklenirken pati izinin dört parmağını sırayla doldurur.</td><td><a href="spinner.md">spinner.md</a></td><td></td></tr><tr><td><strong>ProgressBar</strong></td><td>Süren bir işin ne kadarının bittiğini çubuk ve sayıyla gösterir.</td><td><a href="progress-bar.md">progress-bar.md</a></td><td></td></tr><tr><td><strong>EmptyState</strong></td><td>Henüz içerik yokken ne olacağını ve ilk adımı gösteren boş ekran.</td><td><a href="empty-state.md">empty-state.md</a></td><td></td></tr></tbody></table>

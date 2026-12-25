@@ -1,5 +1,6 @@
 import { fireEvent, userEvent } from '@testing-library/react-native';
-import { controlSizes, resetWarnings } from '@tofygo/core';
+import { ControlGroupContext, controlSizes, FormContext, resetWarnings, type FormScope } from '@ds/core';
+import { TrashIcon } from '@ds/icons';
 import { Dimensions, StyleSheet } from 'react-native';
 import { render } from '../../test/render.tsx';
 import { Button } from './Button.tsx';
@@ -9,11 +10,10 @@ const user = userEvent.setup();
 describe('Button', () => {
   it('basılınca bir kez haber verir, sesi ve titreşimi ister', async () => {
     const onPress = jest.fn();
-    const { getByRole, onSound, onHaptic } = await render(<Button onPress={onPress}>Continue</Button>);
+    const { getByRole, play } = await render(<Button onPress={onPress}>Continue</Button>);
     await user.press(getByRole('button', { name: 'Continue' }));
     expect(onPress).toHaveBeenCalledTimes(1);
-    expect(onSound).toHaveBeenCalledWith('button');
-    expect(onHaptic).toHaveBeenCalledWith('press');
+    expect(play).toHaveBeenCalledWith('press');
   });
 
   it.each([{ disabled: true }, { loading: true }])('%p iken dokunuş sayılmaz ama odaklanabilir', async (state) => {
@@ -28,6 +28,38 @@ describe('Button', () => {
     expect(onPress).not.toHaveBeenCalled();
     expect(button).toBeDisabled();
     expect(button.props.focusable).toBe(true);
+  });
+
+  it('gönder butonu formu gönderir; form kaydederken yalnız o bekler', async () => {
+    const submit = jest.fn();
+    const scope = (saving: boolean): FormScope => ({ errors: {}, saving, submit, register: () => () => {}, report: () => () => {}, focus: () => false, changed: () => {} });
+    const form = (saving: boolean) => (
+      <FormContext value={scope(saving)}>
+        <Button submit loadingLabel="Saving…">
+          Save
+        </Button>
+        <Button variant="quiet">Cancel</Button>
+      </FormContext>
+    );
+    const { getByRole, update } = await render(form(false));
+    await user.press(getByRole('button', { name: 'Cancel' }));
+    expect(submit).not.toHaveBeenCalled();
+    await user.press(getByRole('button', { name: /^Save/ }));
+    expect(submit).toHaveBeenCalledTimes(1);
+    await update(form(true));
+    expect(getByRole('button', { name: 'Saving…' })).toBeBusy();
+    expect(getByRole('button', { name: 'Cancel' })).not.toBeBusy();
+    await user.press(getByRole('button', { name: 'Saving…' }));
+    expect(submit).toHaveBeenCalledTimes(1);
+  });
+
+  it('grubun boyu butonun kendi boyunun önüne geçer', async () => {
+    const { getByRole } = await render(
+      <ControlGroupContext value={{ shape: 'rounded', size: 'sm' }}>
+        <Button size="xl">Save</Button>
+      </ControlGroupContext>,
+    );
+    expect(getByRole('button')).toHaveStyle({ minHeight: 40 });
   });
 
   it('sürerken ne olduğunu söyler', async () => {
@@ -80,14 +112,14 @@ describe('Button', () => {
     expect(adult.getByTestId('adult')).toHaveStyle({ minHeight: 48 });
   });
 
-  it('çocuk ekranında "xs" ve "critical" geliştiriciyi bir kez uyarır, yetişkin ekranında susar', async () => {
+  it('çocuk ekranında "xs" ve "danger" geliştiriciyi bir kez uyarır, yetişkin ekranında susar', async () => {
     resetWarnings();
     const warn = jest.spyOn(console, 'warn').mockImplementation(() => {});
     const parts = (
       <>
         <Button size="xs">Edit</Button>
         <Button size="xs">Copy</Button>
-        <Button variant="critical">Delete</Button>
+        <Button variant="danger" icon={TrashIcon}>Delete</Button>
       </>
     );
     await render(parts, { audience: 'adult' });

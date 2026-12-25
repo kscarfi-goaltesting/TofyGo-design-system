@@ -1,6 +1,6 @@
 import { use, useEffect, useRef } from 'react';
-import { CalendarTexts, DatePickerTexts, formatDay, isDayInRange, parseTypedDay, useLocale, useMessages, type CalendarProps as CoreCalendarProps, type DatePickerProps as CoreDatePickerProps } from '@tofygo/core';
-import { CalendarIcon } from '@tofygo/icons';
+import { CalendarTexts, DatePickerTexts, formatDay, isDayInRange, parseTypedDay, useLocale, useMessages, type CalendarProps as CoreCalendarProps, type DatePickerProps as CoreDatePickerProps } from '@ds/core';
+import { CalendarIcon } from '@ds/icons';
 import { Calendar } from '../Calendar/Calendar.tsx';
 import { PreviewContext } from '../internal/preview.ts';
 import { TypedPicker } from '../internal/typed-picker.tsx';
@@ -15,7 +15,7 @@ export function DatePicker({ min, max, isUnavailable, size = 'md', ...field }: D
   return (
     <TypedPicker
       {...field}
-      root="tg-date-picker"
+      root="ds-date-picker"
       icon={CalendarIcon}
       messages={messages}
       size={size}
@@ -37,7 +37,7 @@ function Panel(props: Pick<CoreCalendarProps, 'label' | 'value' | 'onChange' | '
   const calendar = useRef<HTMLDivElement>(null);
   const preview = use(PreviewContext);
   useEffect(() => {
-    if (!preview) calendar.current?.querySelector<HTMLElement>('.tg-calendar__day[tabindex="0"]')?.focus({ preventScroll: true });
+    if (!preview) calendar.current?.querySelector<HTMLElement>('.ds-calendar__day[tabindex="0"]')?.focus({ preventScroll: true });
   }, [preview]);
   return <Calendar {...props} ref={calendar} />;
 }

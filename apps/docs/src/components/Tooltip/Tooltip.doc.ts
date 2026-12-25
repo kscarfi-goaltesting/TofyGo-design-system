@@ -11,8 +11,8 @@ export default {
   anatomy: {
     story: 'Overview',
     parts: [
-      { name: 'Balon', selector: '.tg-tooltip', text: 'Ters renkli zemin ve en çok bir cümle. En geniş hâli 280 px.' },
-      { name: 'Buton', selector: '.tg-icon-button', text: 'Açıklamanın bağlı olduğu buton. Verilmezse bilgi butonu çizilir.' },
+      { name: 'Balon', selector: '.ds-tooltip', text: 'Ters renkli zemin ve en çok bir cümle. En geniş hâli 280 px.' },
+      { name: 'Buton', selector: '.ds-icon-button', text: 'Açıklamanın bağlı olduğu buton. Verilmezse bilgi butonu çizilir.' },
     ],
   },
   rules: [
@@ -33,7 +33,9 @@ export default {
   ],
   motion: {
     story: 'Default',
-    moments: [{ when: 'Açılınca ve kapanınca', what: 'Yerinde belirir ve silinir. Yol almaz.', tokens: ['motion.fade'] }],
+    moments: [
+      { when: 'Açılınca ve kapanınca', what: 'Butonuna bakan kenarından büyür ve belirir. Kapanınca oraya doğru küçülür.', tokens: ['motion.close', 'motion.fade'] },
+    ],
   },
   writing: {
     rules: ['Tek cümle yazılır, sonuna nokta konur.', 'Butonun adı balonda yinelenmez.'],

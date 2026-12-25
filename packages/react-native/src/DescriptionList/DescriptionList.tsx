@@ -1,6 +1,6 @@
 import { Text, View } from 'react-native';
-import { DescriptionListTexts, useMessages, type DescriptionListProps as CoreDescriptionListProps } from '@tofygo/core';
-import { useTokens } from '../TofyProvider/context.ts';
+import { DescriptionListTexts, useMessages, type DescriptionListProps as CoreDescriptionListProps } from '@ds/core';
+import { useTokens } from '../AppProvider/context.ts';
 import { ContainerScope, useContainer, useRowItem } from '../internal/container.tsx';
 import type { NativeProps } from '../internal/native-props.ts';
 

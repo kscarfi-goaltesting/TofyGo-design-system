@@ -1,7 +1,7 @@
 import { Dimensions, StyleSheet } from 'react-native';
 import { fireEvent, userEvent } from '@testing-library/react-native';
-import { longestWord, titleLetterWidth } from '@tofygo/core';
-import { FlashcardsIcon } from '@tofygo/icons';
+import { longestWord, titleLetterWidth } from '@ds/core';
+import { FlashcardsIcon } from '@ds/icons';
 import { render } from '../../test/render.tsx';
 import { GameCard } from './GameCard.tsx';
 
@@ -10,10 +10,10 @@ const user = userEvent.setup();
 describe('GameCard', () => {
   it('oyunun adını ve açıklamasını söyler, basınca açılır', async () => {
     const onPress = jest.fn();
-    const { getByRole, onSound } = await render(<GameCard title="Flashcards" description="Turn a card." icon={FlashcardsIcon} onPress={onPress} />);
+    const { getByRole, play } = await render(<GameCard title="Flashcards" description="Turn a card." icon={FlashcardsIcon} onPress={onPress} />);
     await user.press(getByRole('button', { name: 'Flashcards Turn a card.' }));
     expect(onPress).toHaveBeenCalledTimes(1);
-    expect(onSound).toHaveBeenCalledWith('tap');
+    expect(play).toHaveBeenCalledWith('tap');
   });
 
   it('sırası gelmemiş oyun basılmaz ama ne zaman geleceği okunur', async () => {

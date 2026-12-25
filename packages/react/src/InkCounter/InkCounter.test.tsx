@@ -1,27 +1,28 @@
-import { resetWarnings } from '@tofygo/core';
+import { resetWarnings } from '@ds/core';
+import { getTokens } from '@ds/tokens/native';
 import { describe, expect, it, vi } from 'vitest';
-import { easeOf } from '../../test/ease.ts';
+import { curveSets, easeOf, expectSameMotion } from '../../test/ease.ts';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { InkCounter } from './InkCounter.tsx';
 
-const shown = (container: Element) => container.querySelector('.tg-ink-counter__value')!.textContent;
+const shown = (container: Element) => container.querySelector('.ds-ink-counter__value')!.textContent;
 
 describe('InkCounter', () => {
   it('sayıyı neyin sayısı olduğuyla okur, ilk değeri duyurmaz', async () => {
-    const { container, getByText, getByRole, onSound } = await render(<InkCounter value={1240} />);
+    const { container, getByText, getByRole, play } = await render(<InkCounter value={1240} />);
     await expect.element(getByText('1,240 ink drops')).toBeInTheDocument();
     expect(shown(container)).toBe('1,240');
     expect(getByRole('status').element().textContent).toBe('');
-    expect(onSound).not.toHaveBeenCalled();
+    expect(play).not.toHaveBeenCalled();
     await expectNoAxeProblems(container);
   });
 
   it('art arda gelen artışı bir kez duyurur', async () => {
-    const { getByRole, onSound, update } = await render(<InkCounter value={10} />);
+    const { getByRole, play, update } = await render(<InkCounter value={10} />);
     await update(<InkCounter value={12} />);
     await update(<InkCounter value={15} />);
     await expect.element(getByRole('status')).toHaveTextContent('5 more ink drops. 15 in all.');
-    expect(onSound.mock.calls).toEqual([['ink'], ['ink']]);
+    expect(play.mock.calls).toEqual([['ink'], ['ink']]);
   });
 
   it('azalmaz', async () => {
@@ -39,11 +40,25 @@ describe('InkCounter', () => {
     expect(shown(container)).toBe('1.240');
   });
 
-  it('damla token eğrileriyle düşer ve oturur', async () => {
-    const { container, update } = await render(<InkCounter value={1} />);
-    await update(<InkCounter value={2} />);
-    const drop = container.querySelector('.tg-ink-counter__drop')!;
-    const fall = drop.getAnimations().find((animation) => (animation as CSSAnimation).animationName === 'tg-ink-counter-drop')!;
-    expect((fall.effect as KeyframeEffect).getKeyframes().slice(0, 2).map(({ easing }) => easing)).toEqual([easeOf(drop, 'press'), easeOf(drop, 'settle')]);
+  it.each(curveSets)('damla %s düşer ve oturur, iki hareketi tek hareket gibi görünür', async (_, style) => {
+    const counter = (value: number) => (
+      <div style={style}>
+        <InkCounter value={value} />
+      </div>
+    );
+    const { container, update } = await render(counter(1));
+    await update(counter(2));
+    const drop = container.querySelector('.ds-ink-counter__drop')!;
+    const { motion, offset, scale } = getTokens();
+    expectSameMotion(
+      drop,
+      [
+        { transform: `translateY(${-offset.enter}px) scale(${scale.lifted}, ${scale.lifted})`, easing: easeOf(drop, 'press') },
+        { offset: 0.4, transform: `translateY(0) scale(${scale.lifted}, ${scale.rest})`, easing: easeOf(drop, 'settle') },
+        { transform: 'translateY(0) scale(1, 1)' },
+      ],
+      { duration: motion.icon.duration },
+      [0, 60, 120, 160, 200, 270, 340, 420],
+    );
   });
 });

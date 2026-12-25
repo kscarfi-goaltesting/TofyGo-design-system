@@ -10,12 +10,12 @@ export default {
     { text: 'Liste süzülecekse', use: 'SearchField' },
   ],
   anatomy: {
-    story: 'NotYet',
+    story: 'Danger',
     parts: [
-      { name: 'Etiket', selector: '.tg-field__label', text: 'Hep görünür. Ne yazılacağını söyler.' },
-      { name: 'Kutu', selector: '.tg-field__box', text: 'Boyu, aynı boydaki butonla aynıdır.' },
-      { name: 'Yazı', selector: '.tg-field__control', text: 'En az 16 px. Küçük olsa iPhone sayfayı büyütürdü.' },
-      { name: 'Mesaj', selector: '.tg-field__message', text: 'İkonu ve cümlesi vardır, yalnızca renkle anlatmaz.' },
+      { name: 'Etiket', selector: '.ds-field__label', text: 'Hep görünür. Ne yazılacağını söyler.' },
+      { name: 'Kutu', selector: '.ds-field__box', text: 'Boyu, aynı boydaki butonla aynıdır.' },
+      { name: 'Yazı', selector: '.ds-field__control', text: 'En az 16 px. Küçük olsa iPhone sayfayı büyütürdü.' },
+      { name: 'Mesaj', selector: '.ds-field__message', text: 'İkonu ve cümlesi vardır, yalnızca renkle anlatmaz.' },
     ],
   },
   rules: [
@@ -27,13 +27,20 @@ export default {
     { topic: 'Dar kap', text: 'Kabının genişliğini doldurur. Uzun etiket ikinci satıra iner.' },
     { topic: 'Uzun yazı', text: 'Kutu uzamaz, yazı içinde kayar. Uzun metin için Textarea vardır.' },
     { topic: 'Sınır', text: '`maxLength` verilince kalan harf sayısı altta yazar. Alan dolunca ekran okuyucu bunu bir kez söyler.' },
-    { topic: 'Hata hâli', text: '`status="not-yet"` ile kenar, ikon ve `message` birlikte gelir. Kutu kıpırdamaz, yazı silinmez.' },
+    { topic: 'Hata hâli', text: '`status="danger"` ile kırmızı kenar, ikon ve `message` birlikte gelir. Çocuk ekranında aynı işi sarı `not-yet` görür. Kutu kıpırdamaz, yazı silinmez.' },
     { topic: 'Kapalı ve salt okunur', text: 'Salt okunur yazı seçilip kopyalanır. Kapalı alan seçilmez.' },
     { topic: 'Form sıfırlanınca', text: 'Web’de alan ilk yazısına döner. Bunu `name` alan bütün alanlar yapar. Dışarıdan yönetilen alan ilk değerini `onChange` ile ister.' },
     { topic: 'Uyarı zamanı', text: '`onBlur` alandan çıkınca çalışır. Uyarıyı orada göster; yazarken çıkan uyarı kişiyi böler.' },
     { topic: 'Boş hâl', text: '`placeholder` yalnızca örnek gösterir, etiketin yerini tutmaz. Yazınca kaybolur.' },
   ],
-  motion: { moments: [] },
+  motion: {
+    story: 'Checking',
+    moments: [
+      { when: 'Sonuç gelince', what: 'Cümle kutunun altından iner ve belirir, ikonu bir kez oturur. Kenarın rengi geçişle değişir.', tokens: ['motion.place', 'motion.fade', 'motion.state'] },
+      { when: 'Düzelince', what: 'Cümle geldiği yere döner ve solar.', tokens: ['motion.close'] },
+      { when: 'Alana girince', what: 'Odak halkası anında gelir; geçiş beklemez.', tokens: [] },
+    ],
+  },
   writing: {
     rules: ['Etiket bir addır: "Class name".', 'Örnek, gerçek bir örnektir ve açıkça örnek olduğu anlaşılır.', 'Mesaj önce ne yapılacağını söyler.'],
     examples: [

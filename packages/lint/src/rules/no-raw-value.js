@@ -17,7 +17,7 @@ export default {
       measure: 'Raw size or duration "{{ value }}". {{ fix }} {{ excuse }}',
       easing: 'Raw easing "{{ value }}". {{ fix }} {{ excuse }}',
       font: 'Raw font "{{ value }}". {{ fix }} {{ excuse }}',
-      layer: 'Raw stacking order "{{ value }}". Use a layer.* token: var(--tg-layer-overlay) on web, t.layer.overlay in React Native. {{ excuse }}',
+      layer: 'Raw stacking order "{{ value }}". Use a layer.* token: var(--ds-layer-overlay) on web, t.layer.overlay in React Native. {{ excuse }}',
     },
     schema: [
       {
@@ -64,7 +64,7 @@ export default {
         if (property === 'style') for (const [, name, value] of (textOf(node.value) ?? '').matchAll(/([\w-]+)\s*:\s*([^;]+)/g)) for (const part of rawParts(name, value).slice(0, 1)) say(node.value, name, part.match, part.kind);
       },
       Literal(/** @type {any} */ node) {
-        // Stil dışındaki renk kodu: `const purple = '#8350DA'`.
+        // Stil dışındaki renk kodu: `const purple = '#1F6FEB'`.
         if (typeof node.value !== 'string' || !/^#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(node.value)) return;
         if (node.parent.type === 'JSXAttribute' && address.test(nameOf(node.parent.name))) return;
         say(node, '', node.value, 'color');

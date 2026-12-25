@@ -1,7 +1,7 @@
 ---
 description: "TofyGo logosu: biçimi marka dosyasından, rengi bulunduğu yüzeyden gelir."
 icon: align-left
-tone: paper
+tone: record
 keywords:
   - "Logo"
   - "logo marka"
@@ -54,7 +54,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 ### Başkasını seçin
 
 - Çocuk zaten uygulamanın içindeyse: her ekranda logo durmaz: [PageHeader](page-header.md)
-- Tofy bir şey anlatacaksa: [TofyStage](tofy-stage.md)
+- Tofy bir şey anlatacaksa: [CharacterStage](character-stage.md)
 - Yalnızca bir süs gerekiyorsa: dev pati izi: [Surface](surface.md)
 
 {% endcolumn %}
@@ -65,7 +65,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/logo/space-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/logo/space-yap.webp" alt="Yap: Dört yanında bir &quot;o&quot; kadar boşluk var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/logo/space-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/logo/space-yap.png" alt="Yap: Dört yanında bir &quot;o&quot; kadar boşluk var."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Dört yanında bir "o" kadar boşluk var.
@@ -75,7 +75,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/logo/space-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/logo/space-yapma.webp" alt="Yapma: Yazı logoya yapışmış."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/logo/space-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/logo/space-yapma.png" alt="Yapma: Yazı logoya yapışmış."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Yazı logoya yapışmış.
@@ -89,7 +89,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/logo/once-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/logo/once-yap.webp" alt="Yap: Logo ekranda bir kez duruyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/logo/once-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/logo/once-yap.png" alt="Yap: Logo ekranda bir kez duruyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Logo ekranda bir kez duruyor.
@@ -99,7 +99,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/logo/once-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/logo/once-yapma.webp" alt="Yapma: Her kartın başında logo var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/logo/once-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/logo/once-yapma.png" alt="Yapma: Her kartın başında logo var."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Her kartın başında logo var.
@@ -113,7 +113,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/logo/typed-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/logo/typed-yap.webp" alt="Yap: Logo dosyadan geliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/logo/typed-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/logo/typed-yap.png" alt="Yap: Logo dosyadan geliyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Logo dosyadan geliyor.
@@ -123,7 +123,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/logo/typed-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/logo/typed-yapma.webp" alt="Yapma: Logo klavyeyle yazılmış."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/logo/typed-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/logo/typed-yapma.png" alt="Yapma: Logo klavyeyle yazılmış."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Logo klavyeyle yazılmış.
@@ -139,7 +139,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/logo/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/logo/parcalar.webp" alt="Logo bileşeninin numaralı parçaları: 1 Uygulama simgesi, 2 Yazı"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/logo/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/logo/parcalar.png" alt="Logo bileşeninin numaralı parçaları: 1 Uygulama simgesi, 2 Yazı"></picture></figure>
 
 {% endcolumn %}
 
@@ -208,7 +208,7 @@ import { Button, Logo, Stack, Surface, Text } from '@tofygo/react';
 
 export default function Example() {
   return (
-    <Surface tone="morning" paw="top-right" rounded>
+    <Surface tone="page" emblem="top-right" rounded>
       <Stack gap="lg" align="start">
         <Logo kind="horizontal" />
         <Text>Pack your bag. The first city is waiting.</Text>
@@ -230,7 +230,7 @@ import { Button, Logo, Stack, Surface, Text } from '@tofygo/react-native';
 
 export default function Example() {
   return (
-    <Surface tone="morning" paw="top-right" rounded>
+    <Surface tone="page" emblem="top-right" rounded>
       <Stack gap="lg" align="start">
         <Logo kind="horizontal" />
         <Text>Pack your bag. The first city is waiting.</Text>
@@ -280,8 +280,8 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `logo.color.go` | açık `#8350da`, koyu `#b596e9` | `logo.go` |
-| `logo.color.tofy` | açık `#3a2462`, koyu `#ffffff` | `logo.tofy` |
+| `logo.color.first` | açık `#3a2462`, koyu `#ffffff` | `logo.first` |
+| `logo.color.second` | açık `#8350da`, koyu `#b596e9` | `logo.second` |
 | `logo.height.sm` | 32 px |  |
 | `logo.height.md` | 48 px |  |
 | `logo.height.lg` | 96 px |  |
@@ -292,4 +292,4 @@ Doğrudan okuduğu anlamsal değerler: `text.default`
 
 ## Yakın bileşenler
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>Surface</strong></td><td>Markanın tek renkli büyük yüzeyi ve köşesinden taşan dev pati izi.</td><td><a href="surface.md">surface.md</a></td><td></td></tr><tr><td><strong>PageHeader</strong></td><td>Ekranın adı, geri butonu ve en fazla bir yan iş.</td><td><a href="page-header.md">page-header.md</a></td><td></td></tr><tr><td><strong>TofyStage</strong></td><td>Tofy’nin sahnesi: on altı hareketinden birini bir kez oynatır ya da onu on bir pozdan birinde tutar.</td><td><a href="tofy-stage.md">tofy-stage.md</a></td><td></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>Surface</strong></td><td>Markanın tek renkli büyük yüzeyi ve köşesinden taşan dev pati izi.</td><td><a href="surface.md">surface.md</a></td><td></td></tr><tr><td><strong>PageHeader</strong></td><td>Ekranın adı, geri butonu ve en fazla bir yan iş.</td><td><a href="page-header.md">page-header.md</a></td><td></td></tr><tr><td><strong>CharacterStage</strong></td><td>Tofy’nin sahnesi: on altı hareketinden birini bir kez oynatır ya da onu on bir pozdan birinde tutar.</td><td><a href="character-stage.md">character-stage.md</a></td><td></td></tr></tbody></table>

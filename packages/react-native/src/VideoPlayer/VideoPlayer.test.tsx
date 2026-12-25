@@ -1,6 +1,6 @@
 import { AccessibilityInfo, StyleSheet, View } from 'react-native';
 import { act, fireEvent, userEvent, waitFor } from '@testing-library/react-native';
-import type { AudioAdapterEvent, CreateVideo } from '@tofygo/core';
+import type { AudioAdapterEvent, CreateVideo } from '@ds/core';
 import { parseCaptions } from '../internal/captions.ts';
 import { render } from '../../test/render.tsx';
 import { VideoPlayer } from './VideoPlayer.tsx';
@@ -95,7 +95,7 @@ describe('VideoPlayer', () => {
   });
 
   it('WebVTT içindeki yer, renk ve biçim bilgisi atılır', () => {
-    const file = 'WEBVTT\r\n\r\nNOTE bir not\r\n\r\n1\r\n01:02:03.500 --> 01:02:05.000 align:start line:0\r\n<v Tofy><i>Hi</i> &amp; hello</v>\r\n- Bye\r\n\r\n00:01.000 --> 00:02.000\r\n';
+    const file = 'WEBVTT\r\n\r\nNOTE bir not\r\n\r\n1\r\n01:02:03.500 --> 01:02:05.000 align:start line:0\r\n<v Ada><i>Hi</i> &amp; hello</v>\r\n- Bye\r\n\r\n00:01.000 --> 00:02.000\r\n';
     expect(parseCaptions(file)).toEqual([{ from: 3723.5, to: 3725, text: 'Hi & hello\n- Bye' }]);
   });
 

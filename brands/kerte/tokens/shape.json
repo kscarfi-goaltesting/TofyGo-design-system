@@ -1,0 +1,69 @@
+{
+  "$description": "Köşe ölçeği, keskinden yumuşağa on basamak. Hepsi 0 olabilir.",
+  "ref": {
+    "radius": {
+      "1": {
+        "$value": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "2": {
+        "$value": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "3": {
+        "$value": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "4": {
+        "$value": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "5": {
+        "$value": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "6": {
+        "$value": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "7": {
+        "$value": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "8": {
+        "$value": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "9": {
+        "$value": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "10": {
+        "$value": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "$type": "dimension",
+      "$description": "Bütün köşeler keskin."
+    }
+  }
+}

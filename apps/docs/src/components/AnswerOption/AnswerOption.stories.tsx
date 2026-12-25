@@ -1,5 +1,5 @@
-import { answerOptionStatuses } from '@tofygo/core';
-import { AnswerOption, Grid, Stack } from '@tofygo/ui';
+import { answerOptionStatuses } from '@ds/core';
+import { AnswerOption, Grid, Stack } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const meta = {

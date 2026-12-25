@@ -1,5 +1,5 @@
 import { useId } from 'react';
-import { useControllableState, type RadioGroupProps as CoreRadioGroupProps } from '@tofygo/core';
+import { useControllableState, type RadioGroupProps as CoreRadioGroupProps } from '@ds/core';
 import { ChoiceGroup } from '../internal/choice.tsx';
 import type { WebFieldProps, WebProps } from '../internal/web-props.ts';
 

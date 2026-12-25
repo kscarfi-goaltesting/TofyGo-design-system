@@ -1,7 +1,7 @@
 ---
 description: "Tek bir evet ya da hayır sorar: kutu işaretliyse evet, boşsa hayır."
 icon: pen-to-square
-tone: lilac
+tone: calm
 keywords:
   - "Checkbox"
   - "onay kutusu işaret kutusu"
@@ -35,7 +35,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 9 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/checkbox--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+[Storybook'ta 10 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/checkbox--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
 ## Ne zaman kullanılır
 
@@ -67,7 +67,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox/positive-label-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox/positive-label-yap.webp" alt="Yap: Ad, işaretlenince ne olacağını söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox/positive-label-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox/positive-label-yap.png" alt="Yap: Ad, işaretlenince ne olacağını söylüyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Ad, işaretlenince ne olacağını söylüyor.
@@ -77,7 +77,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox/positive-label-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox/positive-label-yapma.webp" alt="Yapma: Ad olumsuz kurulmuş."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox/positive-label-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox/positive-label-yapma.png" alt="Yapma: Ad olumsuz kurulmuş."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Ad olumsuz kurulmuş.
@@ -91,7 +91,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox/starts-empty-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox/starts-empty-yap.webp" alt="Yap: İzin kutusu boş geliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox/starts-empty-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox/starts-empty-yap.png" alt="Yap: İzin kutusu boş geliyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** İzin kutusu boş geliyor.
@@ -101,7 +101,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox/starts-empty-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox/starts-empty-yapma.webp" alt="Yapma: İzin kutusu işaretli geliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox/starts-empty-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox/starts-empty-yapma.png" alt="Yapma: İzin kutusu işaretli geliyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** İzin kutusu işaretli geliyor.
@@ -115,7 +115,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox/one-question-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox/one-question-yap.webp" alt="Yap: Her kutu tek şey soruyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox/one-question-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox/one-question-yap.png" alt="Yap: Her kutu tek şey soruyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Her kutu tek şey soruyor.
@@ -125,7 +125,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox/one-question-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox/one-question-yapma.webp" alt="Yapma: Bir kutu iki şeyi birden soruyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox/one-question-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox/one-question-yapma.png" alt="Yapma: Bir kutu iki şeyi birden soruyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Bir kutu iki şeyi birden soruyor.
@@ -139,7 +139,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox/say-what-is-missing-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox/say-what-is-missing-yap.webp" alt="Yap: Buton açık, eksik kutunun altında ne yapılacağı yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox/say-what-is-missing-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox/say-what-is-missing-yap.png" alt="Yap: Buton açık, eksik kutunun altında ne yapılacağı yazıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Buton açık, eksik kutunun altında ne yapılacağı yazıyor.
@@ -149,7 +149,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox/say-what-is-missing-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox/say-what-is-missing-yapma.webp" alt="Yapma: Buton kapalı, nedeni yazmıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox/say-what-is-missing-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox/say-what-is-missing-yapma.png" alt="Yapma: Buton kapalı, nedeni yazmıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Buton kapalı, nedeni yazmıyor.
@@ -165,7 +165,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox/parcalar.webp" alt="Checkbox bileşeninin numaralı parçaları: 1 Kutu, 2 Ad, 3 Açıklama"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox/parcalar.png" alt="Checkbox bileşeninin numaralı parçaları: 1 Kutu, 2 Ad, 3 Açıklama"></picture></figure>
 
 {% endcolumn %}
 
@@ -195,7 +195,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Geniş kap** | Yazı en çok 680 px yer kaplar. Satır geniş ekranda uzayıp gitmez. |
 | **Yarım işaret** | `indeterminate` verilince onay yerine çizgi durur: listenin bir kısmı seçilidir. Dokununca `onChange(true)` gelir, çizgiyi ekran kaldırır. |
 | **Gizli ad** | `hideLabel` adı ekrandan kaldırır, ekran okuyucu yine okur. Tablo satırındaki kutu böyledir. |
-| **Hata hâli** | `status="not-yet"` ile kutunun kenarı ve `message` birlikte gelir. İkonu kutunun, cümlesi adın hizasındadır. |
+| **Hata hâli** | Çocuk ekranında `status="not-yet"`, yetişkin ekranında `status="danger"` ile kutunun kenarı ve `message` birlikte gelir. İkonu kutunun, cümlesi adın hizasındadır. |
 | **Kapalıyken** | Yazı okunur kalır. Web’de Tab kapalı kutuyu atlar, native’de ekran okuyucu onu kapalı diye okur. |
 | **Boy** | Verilmezse `md`. Kutu 24, 28 ya da 32 px olur. |
 | **Dar kap** | Yazı kalan yere sarılır, kutu ezilmez. |
@@ -208,6 +208,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Basınca** | Satır 2 px iner, arkasına yumuşak bir ton gelir. | `motion.press-in` `offset.press` |
 | **İşaretlenince** | Kutu dolar. Onay damga gibi eğik gelir, düz oturur. Yetişkin ekranında eğim yoktur. | `motion.state` `motion.check` `tilt.mark` |
 | **İşaret kalkınca** | Onay ve dolgu birlikte solar. | `motion.fade` `motion.state` |
+| **Sonuç gelince** | Cümle adın altından iner ve belirir. Düzelince geldiği yere döner. | `motion.place` `motion.fade` |
 | **Bırakınca** | Satır yerine döner. Ton biraz geç silinir, iz bırakır. | `motion.press-out` `motion.trace` |
 
 {% tabs %}
@@ -259,6 +260,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
   animation: tg-fade-out var(--tg-motion-fade) forwards;
 }
 
+/* Sonuç gelince */
+.checkbox__mark {
+  animation:
+    tg-settle var(--tg-motion-place) backwards,
+    tg-fade var(--tg-motion-fade) backwards;
+}
+
 /* Bırakınca */
 .checkbox {
   transition: transform var(--tg-motion-press-out);
@@ -278,7 +286,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% code title="Reanimated" %}
 ```tsx
 import Animated from 'react-native-reanimated';
-import { animate, fade, fadeOut, transition, useTokens, type Keyframes } from '@tofygo/react-native';
+import { animate, fade, fadeOut, settleFrom, transition, useTokens, type Keyframes } from '@tofygo/react-native';
 
 const t = useTokens(); // bileşenin içinde
 
@@ -322,6 +330,9 @@ const press: Keyframes = {
 />
 
 <Animated.View style={animate([fadeOut, t.motion.fade])} />
+
+// Sonuç gelince
+<Animated.View style={animate([settleFrom(t.scale.mark), t.motion.place], [fade, t.motion.fade])} />
 
 // Bırakınca
 <Animated.View
@@ -401,7 +412,7 @@ export default function Example() {
   return (
     <Stack gap="md">
       <Stack gap="xs">
-        <Checkbox label="I agree to the terms" checked={agreed} onChange={setAgreed} status={missing ? 'not-yet' : 'default'} message={missing ? 'Tick this box to go on.' : undefined} />
+        <Checkbox label="I agree to the terms" checked={agreed} onChange={setAgreed} status={missing ? 'danger' : 'default'} message={missing ? 'Tick this box to go on.' : undefined} />
         <Checkbox label="Email me a weekly report" description="One short email every Sunday." checked={report} onChange={setReport} />
       </Stack>
       <Button onPress={() => setTried(true)} fullWidth>
@@ -431,7 +442,7 @@ export default function Example() {
   return (
     <Stack gap="md">
       <Stack gap="xs">
-        <Checkbox label="I agree to the terms" checked={agreed} onChange={setAgreed} status={missing ? 'not-yet' : 'default'} message={missing ? 'Tick this box to go on.' : undefined} />
+        <Checkbox label="I agree to the terms" checked={agreed} onChange={setAgreed} status={missing ? 'danger' : 'default'} message={missing ? 'Tick this box to go on.' : undefined} />
         <Checkbox label="Email me a weekly report" description="One short email every Sunday." checked={report} onChange={setReport} />
       </Stack>
       <Button onPress={() => setTried(true)} fullWidth>
@@ -452,13 +463,14 @@ export default function Example() {
 | Prop | Tip | Varsayılan | Ne yapar |
 | --- | --- | --- | --- |
 | `label` (zorunlu) | `string` |  | İşaretlenince ne olacağı. Olumsuz cümle kurulmaz. |
+| `name` | `string` |  | Formdaki adı. `Form` hatayı bu ada göre alana götürür; web'de gönderilen değerin de adıdır. |
 | `hideLabel` | `boolean` |  | Etiketi ekranda gizler, ekran okuyucu yine okur. Yalnızca ne seçildiği yanındaki satırdan belliyse. |
 | `description` | `string` |  | Etiketin altındaki kısa açıklama. |
 | `checked` | `boolean` |  | İşaretli mi? Verilirse siz yönetirsiniz. |
 | `defaultChecked` | `boolean` | `false` | İlk hâli işaretli olsun mu? |
 | `onChange` | `(checked: boolean) => void` |  | İşaretlenince `true`, kaldırılınca `false` ile çalışır. |
 | `indeterminate` | `boolean` | `false` | Alt seçeneklerin bir kısmı işaretli. |
-| `status` | `'default' \| 'correct' \| 'not-yet'` | `'default'` | Sonuç. `not-yet` düzeltilecek bir şey olduğunu ikon ve cümleyle söyler. |
+| `status` | `'default' \| 'correct' \| 'not-yet' \| 'danger'` | `'default'` | Sonuç. Düzeltilecek bir şey varsa yetişkinde `danger`, çocukta `not-yet`: ikon ve cümleyle birlikte görünür. |
 | `message` | `string` |  | Sonucun cümlesi: ne olduğunu ve ne yapılacağını söyler. |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
 | `disabled` | `boolean` |  | Şimdilik kullanılamaz. Nedeni yakınında yazılır. |
@@ -488,18 +500,20 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>Checkbox okur: 4 bileşen token'ı</summary>
+<summary>Checkbox okur: 6 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
+| `choice.bleed` | 8 px | `space.xs` |
 | `choice.box.sm` | 24 px |  |
 | `choice.box.md` | 28 px |  |
 | `choice.box.lg` | 32 px |  |
 | `choice.gap` | 12 px | `inner.md` |
+| `choice.radius` | 16 px | `radius.inner` |
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `measure` `text.default` `type.helper`
+Doğrudan okuduğu anlamsal değerler: `border.focus` `line-width.focus` `measure` `offset.focus` `type.helper`
 
 ## Yakın bileşenler
 

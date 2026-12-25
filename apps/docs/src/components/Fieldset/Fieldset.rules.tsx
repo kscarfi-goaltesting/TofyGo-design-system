@@ -1,4 +1,4 @@
-import { Fieldset, TextField } from '@tofygo/ui';
+import { Fieldset, TextField } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 export default {

@@ -1,4 +1,4 @@
-import { Text, useReducedMotion } from '@tofygo/react-native';
+import { Text, useReducedMotion } from '@ds/react-native';
 
 // Token okuyan hareket kendiliğinden azalır: süresi 0 olur, son kare 150 ms içinde belirir.
 // Bu kanca yalnızca kendi hazırladığın video, çizim ya da oynatıcı için gerekir.

@@ -1,7 +1,7 @@
 import { useRef, useState, type Ref } from 'react';
 import type { TextInputInstance, TextInputProps, TextStyle } from 'react-native';
-import type { FieldProps } from '@tofygo/core';
-import { useTokens } from '../TofyProvider/context.ts';
+import type { FieldProps } from '@ds/core';
+import { useTokens } from '../AppProvider/context.ts';
 import { restOfRow } from './container.tsx';
 import { useMergedRef } from './refs.ts';
 

@@ -1,7 +1,7 @@
 ---
 description: "Günün bir saati: elle yazılır ya da listeden seçilir."
 icon: pen-to-square
-tone: lilac
+tone: calm
 keywords:
   - "TimePicker"
   - "saat seçici saat alanı"
@@ -34,7 +34,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 4 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/time-picker--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+[Storybook'ta 5 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/time-picker--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
 ## Ne zaman kullanılır
 
@@ -64,7 +64,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/time-picker/not-duration-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/time-picker/not-duration-yap.webp" alt="Yap: Süre dakika olarak soruluyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/time-picker/not-duration-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/time-picker/not-duration-yap.png" alt="Yap: Süre dakika olarak soruluyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Süre dakika olarak soruluyor.
@@ -74,7 +74,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/time-picker/not-duration-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/time-picker/not-duration-yapma.webp" alt="Yapma: Yirmi dakika &quot;00:20&quot; diye yazılıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/time-picker/not-duration-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/time-picker/not-duration-yapma.png" alt="Yapma: Yirmi dakika &quot;00:20&quot; diye yazılıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Yirmi dakika "00:20" diye yazılıyor.
@@ -88,7 +88,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/time-picker/say-limit-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/time-picker/say-limit-yap.webp" alt="Yap: Cümle en erken saati yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/time-picker/say-limit-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/time-picker/say-limit-yap.png" alt="Yap: Cümle en erken saati yazıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Cümle en erken saati yazıyor.
@@ -98,7 +98,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/time-picker/say-limit-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/time-picker/say-limit-yapma.webp" alt="Yapma: Cümle yalnızca bu saatin olmadığını söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/time-picker/say-limit-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/time-picker/say-limit-yapma.png" alt="Yapma: Cümle yalnızca bu saatin olmadığını söylüyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Cümle yalnızca bu saatin olmadığını söylüyor.
@@ -112,7 +112,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/time-picker/say-what-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/time-picker/say-what-yap.webp" alt="Yap: Ad ve açıklama saatte ne olacağını söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/time-picker/say-what-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/time-picker/say-what-yap.png" alt="Yap: Ad ve açıklama saatte ne olacağını söylüyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Ad ve açıklama saatte ne olacağını söylüyor.
@@ -122,7 +122,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/time-picker/say-what-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/time-picker/say-what-yapma.webp" alt="Yapma: Ad yalnızca &quot;Time&quot;."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/time-picker/say-what-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/time-picker/say-what-yapma.png" alt="Yapma: Ad yalnızca &quot;Time&quot;."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Ad yalnızca "Time".
@@ -138,7 +138,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/time-picker/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/time-picker/parcalar.webp" alt="TimePicker bileşeninin numaralı parçaları: 1 Ad, 2 Alan, 3 Saat butonu, 4 Liste, 5 Sil"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/time-picker/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/time-picker/parcalar.png" alt="TimePicker bileşeninin numaralı parçaları: 1 Ad, 2 Alan, 3 Saat butonu, 4 Liste, 5 Sil"></picture></figure>
 
 {% endcolumn %}
 
@@ -180,7 +180,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 | Ne zaman | Ne olur | Token'lar |
 | --- | --- | --- |
-| **Liste açılınca** | Panel alandan aşağı iner. Dar pencerede alttan gelir. | `motion.open` `motion.sheet` `motion.fade` |
+| **Liste açılınca** | Panel alandan büyüyerek açılır. Dar pencerede alttan gelir. | `motion.open` `motion.sheet` `motion.fade` |
 | **Saat seçilince** | Panel geldiği yere döner. | `motion.close` |
 | **Azaltılmış harekette** | Panel yerinde belirir. | `motion.reduced` |
 
@@ -192,14 +192,9 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 ```css
 /* Liste açılınca */
 .time-picker__panel {
-  transition:
-    transform var(--tg-motion-open),
-    opacity var(--tg-motion-fade);
-
-  @starting-style {
-    opacity: 0;
-    transform: translateY(calc(var(--tg-offset-enter) * -1));
-  }
+  animation:
+    tg-rise var(--tg-motion-open) backwards,
+    tg-fade var(--tg-motion-fade) backwards;
 }
 
 /* Saat seçilince */
@@ -271,7 +266,7 @@ import { animate, fade, rise, transitions, useTokens } from '@tofygo/react-nativ
 const t = useTokens(); // bileşenin içinde
 
 // Liste açılınca
-<Animated.View style={animate([rise(-t.offset.enter), t.motion.open], [fade, t.motion.fade])} />
+<Animated.View style={animate([rise(t.offset.enter), t.motion.open], [fade, t.motion.fade])} />
 
 // Saat seçilince
 <Animated.View
@@ -424,13 +419,15 @@ export default function Example() {
 | `max` | `TimeString` |  | Seçilebilen son saat. |
 | `step` | `5 \| 10 \| 15 \| 30 \| 60` | `30` | Listedeki aralık, dakika. |
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
+| `name` | `string` |  | Formdaki adı. `Form` hatayı bu ada göre alana götürür; web'de gönderilen değerin de adıdır. |
 | `hideLabel` | `boolean` |  | Etiketi görünmez yapar, ekran okuyucuya bırakır. Yalnızca anlamı çevresinden belli olan alanda. |
 | `description` | `string` |  | Etiketin altındaki kısa açıklama. Yazmaya başlamadan önce okunur. |
 | `message` | `string` |  | Alanın altındaki cümle. `status` ile birlikte sonucu ve ne yapılacağını söyler. |
-| `status` | `'default' \| 'correct' \| 'not-yet'` | `'default'` | Alanın sonucu. Kenar rengiyle birlikte ikon da değişir. |
+| `status` | `'default' \| 'correct' \| 'not-yet' \| 'danger'` | `'default'` | Alanın sonucu. Kenar rengiyle birlikte ikon da değişir. Hata yetişkinde `danger`, çocukta `not-yet` olur. |
 | `optional` | `boolean` |  | Boş bırakılabiliyorsa etiketin yanına "optional" yazar. Zorunlu alan yıldızla işaretlenmez. |
 | `disabled` | `boolean` |  | Şu an kullanılamıyor. Yazısı okunur kalır. |
 | `readOnly` | `boolean` |  | Değer okunur ve kopyalanır, değiştirilmez. |
+| `shape` | `'rounded' \| 'pill'` | `markanın seçtiği biçim` | Köşe biçimi. `pill` iki ucu tam yuvarlak olan haptır. Bir ekranda tek biçim kullanılır, grubun içinde hep grubunki geçerlidir. |
 | `name` | `string` |  | Form gönderilince değerin adı. Form sıfırlanınca alan ilk değerine döner. Yalnızca React. |
 | `form` | `string` |  | Bağlı olduğu formun kimliği, form dışındaysa. Yalnızca React. |
 | `required` | `boolean` |  | Tarayıcının zorunlu alan denetimi. Yalnızca React. |

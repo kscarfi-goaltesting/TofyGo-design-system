@@ -1,6 +1,6 @@
 import { View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { animate, fade, useTokens, type Keyframes } from '@tofygo/react-native';
+import { animate, fade, useTokens, type Keyframes } from '@ds/react-native';
 
 export default function Toes() {
   const t = useTokens();
@@ -11,12 +11,12 @@ export default function Toes() {
 
   return (
     <View style={{ flexDirection: 'row', gap: t.space.xs }}>
-      {[0, 1, 2, 3].map((toe) => {
+      {[0, 1, 2, 3].map((segment) => {
         // Her parmak bir öncekinden biraz sonra basar.
-        const delay = toe * t.delay.toe;
+        const delay = segment * t.delay.segment;
         return (
           <Animated.View
-            key={toe}
+            key={segment}
             style={[
               { width: t.size.icon.md, aspectRatio: 3 / 4, borderRadius: t.radius.full, backgroundColor: t.fill.progress.full },
               animate([land, t.motion.place, { delay }], [fade, t.motion.fade, { delay }]),

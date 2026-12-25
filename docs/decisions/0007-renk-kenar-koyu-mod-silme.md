@@ -1,6 +1,6 @@
 # 0007. Renk: kenarlar, koyu mod ve silme
 
-**Durum:** Onaylandı. Kullanıcı kararları bana bıraktı (23 Aralık 2026)
+**Durum:** Geçerli (23 Aralık 2026). Silme bölümünün yerine 25 Aralık'ta [0014](0014-kirmizi-danger.md) geçti: rolün adı `danger`, rengi kırmızıdır. Aşağıdaki `critical` satırları o günün kaydıdır.
 
 **24 Aralık 2026:** Tonları ve yüksek kontrast değerlerini ben seçtim, son bakış senindir. Beğenmediğin tonu `packages/tokens/tokens/semantic/color.*.json` içinde tek yerde değiştirebilirsin; kontrast yetmezse derleme durur.
 
@@ -86,7 +86,7 @@ Marka kitabı bunları vermiyor, ben seçtim:
 | Seçili yüzey | `#EFE8FB` | `#4A3175` |
 | Kart ve açılan panel | `#FFFFFF` | `#2F1D52`, `#3A2462` |
 
-**Yüksek kontrast ayrı değerler taşır.** Metin en az 7:1, büyük yazı, kenar ve ikon en az 4,5:1. Eşikler `packages/tokens/tokens/contrast.json` içindedir. Bütün modlarda 1018 çift her derlemede ölçülür; biri yetmezse derleme durur.
+**Yüksek kontrast ayrı değerler taşır.** Metin en az 7:1, büyük yazı, kenar ve ikon en az 4,5:1. Eşikler `packages/tokens/tokens/contrast.json` içindedir. Bütün modlarda 1010 çift her derlemede ölçülür; biri yetmezse derleme durur.
 
 ## Değerlendirilen seçenekler
 
@@ -112,4 +112,4 @@ Bu sayfadaki bütün sayılar `node docs/olcumler/renk.mjs` ile yeniden hesaplan
 
 Kontrast çözücü her modda her gerekli çifti ölçer, biri düşerse derleme durur. Düzeltmeyi önerir, marka rengini kendisi değiştirmez.
 
-**Görülmedi:** Yeni tonlar ve koyu mod henüz bir ekranda denenmedi. Son karar DUR 2'de.
+Yeni tonlar ve koyu mod bütün bileşenlerde ve örnek ekranlarda çizilir; görsel karşılaştırma iki temada da koşar.

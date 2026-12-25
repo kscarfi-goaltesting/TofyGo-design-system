@@ -1,6 +1,6 @@
-import { checkboxSizes } from '@tofygo/core';
-import { CameraIcon, LikeIcon, MapPointIcon, MusicIcon } from '@tofygo/icons';
-import { Card, CheckboxGroup, Grid, Stack } from '@tofygo/ui';
+import { checkboxSizes } from '@ds/core';
+import { CameraIcon, LikeIcon, MapPointIcon, MusicIcon } from '@ds/icons';
+import { Card, CheckboxGroup, Grid, Stack } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const likes = [
@@ -27,7 +27,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
 export const Horizontal: Story = { args: { orientation: 'horizontal' } };
-export const NotYet: Story = { args: { label: 'Send me', options: reports, defaultValue: [], status: 'not-yet', message: 'Pick at least one.' }, parameters: { audience: 'adult' } };
+export const Danger: Story = { args: { label: 'Send me', options: reports, defaultValue: [], status: 'danger', message: 'Pick at least one.' }, parameters: { audience: 'adult' } };
 /** Boylar, yatay dizi, sonuçlar, salt okunur ve kapalı hâller. */
 export const Overview: Story = {
   render: () => (

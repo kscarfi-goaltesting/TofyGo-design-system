@@ -1,6 +1,6 @@
 import { userEvent } from '@testing-library/react-native';
-import { resetWarnings } from '@tofygo/core';
-import { PassportIcon } from '@tofygo/icons';
+import { resetWarnings } from '@ds/core';
+import { PassportIcon } from '@ds/icons';
 import { render } from '../../test/render.tsx';
 import { IconButton } from '../IconButton/IconButton.tsx';
 import { Indicator } from './Indicator.tsx';
@@ -35,6 +35,16 @@ describe('Indicator', () => {
     const { getByText, getByLabelText } = await render(<Indicator label="New messages" count={12} />, { audience: 'adult' });
     expect(getByText('9+')).toBeOnTheScreen();
     expect(getByLabelText('New messages: 12')).toBeOnTheScreen();
+  });
+
+  it('sayı sıfıra inince rozet son sayısıyla gider, "0" yazılmaz', async () => {
+    const { update, queryByText, queryByLabelText, getByText } = await render(<Indicator label="New messages" count={2} />, { audience: 'adult' });
+    await update(<Indicator label="New messages" count={0} />);
+    expect(queryByText('0', { includeHiddenElements: true })).toBeNull();
+    expect(getByText('2', { includeHiddenElements: true })).toBeTruthy();
+    expect(queryByLabelText(/New messages/)).toBeNull();
+    await update(<Indicator label="New messages" count={3} />);
+    expect(getByText('3')).toBeOnTheScreen();
   });
 
   it('çocuk ekranında sayı yazılmaz, geliştirici uyarılır', async () => {

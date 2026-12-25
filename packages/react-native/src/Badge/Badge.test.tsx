@@ -1,6 +1,6 @@
-import { badgeSizes } from '@tofygo/core';
-import { CheckCircleIcon } from '@tofygo/icons';
-import { getTokens } from '@tofygo/tokens/native';
+import { badgeSizes } from '@ds/core';
+import { CheckCircleIcon } from '@ds/icons';
+import { getTokens } from '@ds/tokens/native';
 import { StyleSheet, type ViewStyle } from 'react-native';
 import { render } from '../../test/render.tsx';
 import { Badge } from './Badge.tsx';

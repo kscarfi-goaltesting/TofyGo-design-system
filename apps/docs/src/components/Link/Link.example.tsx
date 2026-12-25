@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Card, Heading, Link, Stack, Text } from '@tofygo/ui';
+import { Card, Heading, Link, Stack, Text } from '@ds/ui';
 
 export default function Example() {
   const [page, setPage] = useState<'home' | 'passport'>('home');

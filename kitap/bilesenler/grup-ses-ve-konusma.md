@@ -1,7 +1,7 @@
 ---
 description: "Dinleme ve konuşma. Her sesin yanında görünen bir işaret vardır."
 icon: volume-high
-tone: coral
+tone: play
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 ---
 
@@ -9,7 +9,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 Bu grupta 3 bileşen var. Birini seçin, örneğini ve kurallarını görün.
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>AudioButton</strong></td><td>Bir kelimeyi ya da cümleyi çalan büyük buton.</td><td><a href="audio-button.md">audio-button.md</a></td><td><a href="../.gitbook/assets/kapak/audio-button--default-dar.webp">kapak/audio-button--default-dar.webp</a></td></tr><tr><td><strong>SpeakButton</strong></td><td>Çocuğun konuşmasını dinleyen büyük mikrofon butonu.</td><td><a href="speak-button.md">speak-button.md</a></td><td><a href="../.gitbook/assets/kapak/speak-button--default-dar.webp">kapak/speak-button--default-dar.webp</a></td></tr><tr><td><strong>Waveform</strong></td><td>Sesin sürdüğünü gösteren çubuklar.</td><td><a href="waveform.md">waveform.md</a></td><td><a href="../.gitbook/assets/kapak/waveform--default-dar.webp">kapak/waveform--default-dar.webp</a></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>AudioButton</strong></td><td>Bir kelimeyi ya da cümleyi çalan büyük buton.</td><td><a href="audio-button.md">audio-button.md</a></td><td><a href="../.gitbook/assets/kapak/audio-button--default-dar.png">kapak/audio-button--default-dar.png</a></td></tr><tr><td><strong>SpeakButton</strong></td><td>Çocuğun konuşmasını dinleyen büyük mikrofon butonu.</td><td><a href="speak-button.md">speak-button.md</a></td><td><a href="../.gitbook/assets/kapak/speak-button--default-dar.png">kapak/speak-button--default-dar.png</a></td></tr><tr><td><strong>Waveform</strong></td><td>Sesin sürdüğünü gösteren çubuklar.</td><td><a href="waveform.md">waveform.md</a></td><td><a href="../.gitbook/assets/kapak/waveform--default-dar.png">kapak/waveform--default-dar.png</a></td></tr></tbody></table>
 
 ## Hangisini seçmeli
 

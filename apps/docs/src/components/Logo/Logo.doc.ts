@@ -5,14 +5,14 @@ export default {
   when: ['Açılış, giriş ve paylaşım ekranında uygulamanın kim olduğunu söylemek için.', 'Ebeveyn raporunun ve basılacak bir sayfanın altında.'],
   whenNot: [
     { text: 'Çocuk zaten uygulamanın içindeyse: her ekranda logo durmaz', use: 'PageHeader' },
-    { text: 'Tofy bir şey anlatacaksa', use: 'TofyStage' },
+    { text: 'Tofy bir şey anlatacaksa', use: 'CharacterStage' },
     { text: 'Yalnızca bir süs gerekiyorsa: dev pati izi', use: 'Surface' },
   ],
   anatomy: {
     story: 'Horizontal',
     parts: [
-      { name: 'Uygulama simgesi', selector: '.tg-logo__icon', text: 'Yatayda yazıyla aynı yükseklikte, dikeyde yazının yarı genişliğinde.' },
-      { name: 'Yazı', selector: '.tg-logo__word', text: 'Bir çizimdir, yazı tipiyle kurulmaz.' },
+      { name: 'Uygulama simgesi', selector: '.ds-logo__icon', text: 'Yatayda yazıyla aynı yükseklikte, dikeyde yazının yarı genişliğinde.' },
+      { name: 'Yazı', selector: '.ds-logo__word', text: 'Bir çizimdir, yazı tipiyle kurulmaz.' },
     ],
   },
   rules: [
@@ -39,5 +39,5 @@ export default {
     ],
   },
   accessibility: { keyboard: [], says: ['TofyGo, image'], notes: ['Yüksek kontrast modunda harfler sistemin yazı rengini alır.'] },
-  related: ['Surface', 'PageHeader', 'TofyStage'],
+  related: ['Surface', 'PageHeader', 'CharacterStage'],
 } satisfies ComponentDoc;

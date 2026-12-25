@@ -4,7 +4,7 @@
     "height": {
       "$type": "dimension",
       "$extensions": {
-        "com.tofygo.default-size": true
+        "ds.default-size": true
       },
       "xs": {
         "$value": "{size.control.xs}"
@@ -25,7 +25,7 @@
     "radius": {
       "$type": "dimension",
       "$extensions": {
-        "com.tofygo.default-size": true
+        "ds.default-size": true
       },
       "xs": {
         "$value": "{radius.control.xs}"
@@ -46,7 +46,7 @@
     "type": {
       "$type": "typography",
       "$extensions": {
-        "com.tofygo.default-size": true
+        "ds.default-size": true
       },
       "xs": {
         "$value": "{type.control.xs}"
@@ -68,7 +68,7 @@
       "$type": "dimension",
       "$description": "Yan boşluk",
       "$extensions": {
-        "com.tofygo.default-size": true
+        "ds.default-size": true
       },
       "xs": {
         "$value": "{inner.md}"
@@ -93,7 +93,7 @@
       "$type": "dimension",
       "$description": "Yazı iki satıra inince üstte ve altta kalan boşluk",
       "$extensions": {
-        "com.tofygo.default-size": true
+        "ds.default-size": true
       },
       "xs": {
         "$value": "{inner.xs}"
@@ -156,7 +156,7 @@
       "$type": "color",
       "fill": {
         "$value": "{fill.accent.default}",
-        "$description": "Yalnızca Passport ve Night Train yüzeyde"
+        "$description": "Yalnızca marka ve kapanış yüzeyinde"
       },
       "pressed": {
         "$value": "{fill.accent.pressed}"
@@ -165,17 +165,17 @@
         "$value": "{text.on-accent}"
       }
     },
-    "critical": {
+    "danger": {
       "$type": "color",
       "fill": {
-        "$value": "{fill.critical.default}",
+        "$value": "{fill.danger.default}",
         "$description": "Yalnızca adult. Çöp kutusu ikonu ve fiille"
       },
       "pressed": {
-        "$value": "{fill.critical.pressed}"
+        "$value": "{fill.danger.pressed}"
       },
       "text": {
-        "$value": "{text.on-critical}"
+        "$value": "{text.on-danger}"
       }
     },
     "disabled": {

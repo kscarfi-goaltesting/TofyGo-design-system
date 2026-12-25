@@ -1,7 +1,7 @@
 ---
 description: "Bir sorunun şıklarını, denemelerini ve sırasını yönetir: yeniden dinle, ipucu, cevap."
 icon: circle-question
-tone: passport
+tone: brand
 keywords:
   - "AnswerGroup"
   - "şıklar çoktan seçmeli soru cevaplar"
@@ -66,7 +66,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/answer-group/not-yet-first-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/answer-group/not-yet-first-yap.webp" alt="Yap: İlk yanlışta doğru şık kapalı kalıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/answer-group/not-yet-first-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/answer-group/not-yet-first-yap.png" alt="Yap: İlk yanlışta doğru şık kapalı kalıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** İlk yanlışta doğru şık kapalı kalıyor.
@@ -76,7 +76,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/answer-group/not-yet-first-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/answer-group/not-yet-first-yapma.webp" alt="Yapma: İlk yanlışta doğru şık açılmış."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/answer-group/not-yet-first-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/answer-group/not-yet-first-yapma.png" alt="Yapma: İlk yanlışta doğru şık açılmış."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** İlk yanlışta doğru şık açılmış.
@@ -90,7 +90,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/answer-group/few-options-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/answer-group/few-options-yap.webp" alt="Yap: Üç şık."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/answer-group/few-options-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/answer-group/few-options-yap.png" alt="Yap: Üç şık."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Üç şık.
@@ -100,7 +100,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/answer-group/few-options-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/answer-group/few-options-yapma.webp" alt="Yapma: Altı şık."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/answer-group/few-options-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/answer-group/few-options-yapma.png" alt="Yapma: Altı şık."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Altı şık.
@@ -114,7 +114,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/answer-group/same-kind-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/answer-group/same-kind-yap.webp" alt="Yap: Bütün şıklar çizimli."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/answer-group/same-kind-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/answer-group/same-kind-yap.png" alt="Yap: Bütün şıklar çizimli."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Bütün şıklar çizimli.
@@ -124,7 +124,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/answer-group/same-kind-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/answer-group/same-kind-yapma.webp" alt="Yapma: Bir şık çizimli, ikisi yazı."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/answer-group/same-kind-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/answer-group/same-kind-yapma.png" alt="Yapma: Bir şık çizimli, ikisi yazı."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Bir şık çizimli, ikisi yazı.
@@ -140,7 +140,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/answer-group/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/answer-group/parcalar.webp" alt="AnswerGroup bileşeninin numaralı parçaları: 1 Grup, 2 Şık"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/answer-group/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/answer-group/parcalar.png" alt="AnswerGroup bileşeninin numaralı parçaları: 1 Grup, 2 Şık"></picture></figure>
 
 {% endcolumn %}
 
@@ -164,7 +164,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | Durum | Ne olur |
 | --- | --- |
 | **Sıra** | Birinci yanlışta "yeniden dinle", ikincide ipucu, üçüncüde cevap sakince gösterilir. Sınırlar `hintAfter` ve `revealAfter` ile değişir. |
-| **Çizimli şıklar** | `layout="grid"` ile yan yana durur, dar kapta ikişer iner. Yazı büyütülünce tek sütuna iner, kelime bölünmez. |
+| **Çizimli şıklar** | `layout="grid"` ile yan yana durur. Dört kart 840 px’ten dar kapta ikişer iner, daha genişinde tek sıra olur. Kart genişledikçe çizim de büyür. Yazı büyütülünce tek sütuna iner, kelime bölünmez. |
 | **Dil** | `lang` sorunun ve şıkların dilidir, varsayılanı `en`. Klavye ipucu arayüzün dilinde kalır. |
 | **Sonuç sunucudaysa** | `answer` verilmez. Şık "Checking…" der, sonuç gelince `flow.resolve` çağrılır. |
 | **Birlikte çalışma** | `useAnswerFlow` sonucunu hem buna hem FeedbackBar’a ver. İkisi aynı anda, doğru sırayla oynar. |
@@ -179,6 +179,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 | Ne zaman | Ne olur | Token'lar |
 | --- | --- | --- |
+| **Soru gelince** | Şıklar birlikte belirir, teker teker gelmez. | `motion.fade` |
 | **Cevaptan sonra** | Şıklar yerinde kalır. Önce renk, sonra işaret, sonra alttaki çubuk gelir. | `delay.answer` `motion.check` |
 
 {% tabs %}
@@ -187,6 +188,11 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% code title="answer-group.css" %}
 ```css
+/* Soru gelince */
+.answer-group {
+  animation: tg-fade var(--tg-motion-fade) backwards;
+}
+
 /* Cevaptan sonra */
 .answer-group__mark {
   animation: tg-settle var(--tg-motion-check) backwards;
@@ -202,9 +208,12 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% code title="Reanimated" %}
 ```tsx
 import Animated from 'react-native-reanimated';
-import { animate, settleFrom, useTokens } from '@tofygo/react-native';
+import { animate, fade, settleFrom, useTokens } from '@tofygo/react-native';
 
 const t = useTokens(); // bileşenin içinde
+
+// Soru gelince
+<Animated.View style={animate([fade, t.motion.fade])} />
 
 // Cevaptan sonra
 <Animated.View style={animate([settleFrom(t.scale.mark), t.motion.check, { delay: t.delay.answer }])} />
@@ -368,10 +377,11 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>AnswerGroup okur: 1 bileşen token'ı</summary>
+<summary>AnswerGroup okur: 2 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
+| `answer-option.row` | 840 px | `breakpoint.lg` |
 | `answer-option.tile-min` | 128 px |  |
 
 </details>

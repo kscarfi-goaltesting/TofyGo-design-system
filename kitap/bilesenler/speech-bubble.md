@@ -1,7 +1,7 @@
 ---
 description: "Tofy'nin sözünü taşıyan, kuyruksuz ve sıcak renkli kutu."
-icon: paw
-tone: morning
+icon: emblem
+tone: page
 keywords:
   - "SpeechBubble"
   - "konuşma balonu"
@@ -65,7 +65,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/speech-bubble/two-sentences-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/speech-bubble/two-sentences-yap.webp" alt="Yap: İki kısa cümle."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/speech-bubble/two-sentences-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/speech-bubble/two-sentences-yap.png" alt="Yap: İki kısa cümle."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** İki kısa cümle.
@@ -75,7 +75,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/speech-bubble/two-sentences-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/speech-bubble/two-sentences-yapma.webp" alt="Yapma: Dört cümlelik açıklama."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/speech-bubble/two-sentences-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/speech-bubble/two-sentences-yapma.png" alt="Yapma: Dört cümlelik açıklama."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Dört cümlelik açıklama.
@@ -89,7 +89,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/speech-bubble/next-to-tofy-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/speech-bubble/next-to-tofy-yap.webp" alt="Yap: Balon Tofy'nin hemen yanında."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/speech-bubble/next-to-character-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/speech-bubble/next-to-character-yap.png" alt="Yap: Balon Tofy'nin hemen yanında."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Balon Tofy'nin hemen yanında.
@@ -99,7 +99,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/speech-bubble/next-to-tofy-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/speech-bubble/next-to-tofy-yapma.webp" alt="Yapma: Balon Tofy'den uzakta."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/speech-bubble/next-to-character-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/speech-bubble/next-to-character-yapma.png" alt="Yapma: Balon Tofy'den uzakta."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Balon Tofy'den uzakta.
@@ -113,7 +113,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/speech-bubble/only-tofy-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/speech-bubble/only-tofy-yap.webp" alt="Yap: Rapor bilgisi düz yazıyla."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/speech-bubble/only-character-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/speech-bubble/only-character-yap.png" alt="Yap: Rapor bilgisi düz yazıyla."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Rapor bilgisi düz yazıyla.
@@ -123,7 +123,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/speech-bubble/only-tofy-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/speech-bubble/only-tofy-yapma.webp" alt="Yapma: Rapor bilgisi balonda."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/speech-bubble/only-character-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/speech-bubble/only-character-yapma.png" alt="Yapma: Rapor bilgisi balonda."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Rapor bilgisi balonda.
@@ -139,7 +139,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/speech-bubble/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/speech-bubble/parcalar.webp" alt="SpeechBubble bileşeninin numaralı parçaları: 1 Söz"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/speech-bubble/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/speech-bubble/parcalar.png" alt="SpeechBubble bileşeninin numaralı parçaları: 1 Söz"></picture></figure>
 
 {% endcolumn %}
 
@@ -163,7 +163,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | --- | --- |
 | **Boylar** | `md` en çok 280 px, `lg` en çok 360 px. Kısa sözde kutu yazı kadar kalır. |
 | **Tofy'nin yeri** | `side` Tofy'nin durduğu yandır: solda, sağda ya da altta. Balon o yandan çıkar. |
-| **Aradaki boşluk** | `TofyStage` karesinin yanlarında saydam pay vardır. `sm` Tofy yanında `Stack` boşluksuz yazılır, göze 16 px kalır. |
+| **Aradaki boşluk** | `CharacterStage` karesinin yanlarında saydam pay vardır. `sm` Tofy yanında `Stack` boşluksuz yazılır, göze 16 px kalır. |
 | **Dar kap** | Söz alt satıra iner. Tofy küçülmez, balon daralır. |
 | **Yetişkin ekranı** | Yalnızca karşılama ve kurulumda kullanılır. Ayarlarda ve raporda kullanılmaz. |
 | **Uzun metin** | Söz alt satıra iner ve balon uzar. Tofy en fazla iki kısa cümle söyler. |
@@ -246,13 +246,13 @@ Olduğu gibi çalışır. Her derlemede denenir.
 
 {% code title="SpeechBubbleExample.tsx" %}
 ```tsx
-import { Button, SpeechBubble, Stack, TofyStage } from '@tofygo/react';
+import { Button, SpeechBubble, Stack, CharacterStage } from '@tofygo/react';
 
 export default function Example({ onStart }: { onStart?: () => void }) {
   return (
     <Stack gap="lg" align="stretch">
       <Stack direction="horizontal" gap="none" align="center">
-        <TofyStage motion="hello" size="sm" alt="" />
+        <CharacterStage motion="hello" size="sm" alt="" />
         <SpeechBubble size="lg">Ready for Istanbul?</SpeechBubble>
       </Stack>
       <Button onPress={onStart}>Continue</Button>
@@ -268,13 +268,13 @@ export default function Example({ onStart }: { onStart?: () => void }) {
 
 {% code title="SpeechBubbleExample.tsx" %}
 ```tsx
-import { Button, SpeechBubble, Stack, TofyStage } from '@tofygo/react-native';
+import { Button, SpeechBubble, Stack, CharacterStage } from '@tofygo/react-native';
 
 export default function Example({ onStart }: { onStart?: () => void }) {
   return (
     <Stack gap="lg" align="stretch">
       <Stack direction="horizontal" gap="none" align="center">
-        <TofyStage motion="hello" size="sm" alt="" />
+        <CharacterStage motion="hello" size="sm" alt="" />
         <SpeechBubble size="lg">Ready for Istanbul?</SpeechBubble>
       </Stack>
       <Button onPress={onStart}>Continue</Button>
@@ -293,7 +293,7 @@ export default function Example({ onStart }: { onStart?: () => void }) {
 | Prop | Tip | Varsayılan | Ne yapar |
 | --- | --- | --- | --- |
 | `children` (zorunlu) | `string` |  | En fazla iki cümle, cümle başına sekiz kelime. |
-| `side` | `'start' \| 'end' \| 'bottom'` | `'start'` | Tofy'nin durduğu taraf. Balon o yandan belirir. |
+| `side` | `'start' \| 'end' \| 'bottom'` | `'start'` | Karakterin durduğu taraf. Balon o yandan belirir. |
 | `lang` | `'en' \| 'tr'` |  | Cümlenin dili. Ekran okuyucu doğru sesle okur. |
 | `size` | `'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
 
@@ -322,7 +322,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `speech-bubble.fill` | açık `#fff4e0`, koyu `#4e353d` | `surface.paper` |
+| `speech-bubble.fill` | açık `#fff4e0`, koyu `#3a2462` | `surface.record` |
 | `speech-bubble.padding.md` | 16 px | `inner.lg` |
 | `speech-bubble.padding.lg` | 20 px | `inner.xl` |
 | `speech-bubble.padding-inline.md` | 20 px | `inner.xl` |
@@ -340,4 +340,4 @@ Doğrudan okuduğu anlamsal değerler: `line-width.control` `motion.appear` `mot
 
 ## Yakın bileşenler
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>TofyStage</strong></td><td>Tofy’nin sahnesi: on altı hareketinden birini bir kez oynatır ya da onu on bir pozdan birinde tutar.</td><td><a href="tofy-stage.md">tofy-stage.md</a></td><td></td></tr><tr><td><strong>HintButton</strong></td><td>İkinci denemeden sonra çocuğa bakılacak yeri söyleyen, bedelsiz ipucu.</td><td><a href="hint-button.md">hint-button.md</a></td><td></td></tr><tr><td><strong>FeedbackBar</strong></td><td>Cevaptan sonra alttan gelen çubuk: sonucu söyler ve sıradaki işi gösterir.</td><td><a href="feedback-bar.md">feedback-bar.md</a></td><td></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>CharacterStage</strong></td><td>Tofy’nin sahnesi: on altı hareketinden birini bir kez oynatır ya da onu on bir pozdan birinde tutar.</td><td><a href="character-stage.md">character-stage.md</a></td><td></td></tr><tr><td><strong>HintButton</strong></td><td>İkinci denemeden sonra çocuğa bakılacak yeri söyleyen, bedelsiz ipucu.</td><td><a href="hint-button.md">hint-button.md</a></td><td></td></tr><tr><td><strong>FeedbackBar</strong></td><td>Cevaptan sonra alttan gelen çubuk: sonucu söyler ve sıradaki işi gösterir.</td><td><a href="feedback-bar.md">feedback-bar.md</a></td><td></td></tr></tbody></table>

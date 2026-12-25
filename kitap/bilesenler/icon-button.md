@@ -1,7 +1,7 @@
 ---
 description: "Yalnızca ikonu görünen buton; adı ekran okuyucuya söylenir."
 icon: hand-pointer
-tone: street-light
+tone: accent
 keywords:
   - "IconButton"
   - "ikon butonu ikonlu düğme"
@@ -35,7 +35,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 7 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/icon-button--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+[Storybook'ta 8 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/icon-button--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
 ## Ne zaman kullanılır
 
@@ -67,7 +67,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/icon-button/known-icons-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/icon-button/known-icons-yap.webp" alt="Yap: Dinle ikonu: ses çıkaran her yerde aynı."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/icon-button/known-icons-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/icon-button/known-icons-yap.png" alt="Yap: Dinle ikonu: ses çıkaran her yerde aynı."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Dinle ikonu: ses çıkaran her yerde aynı.
@@ -77,7 +77,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/icon-button/known-icons-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/icon-button/known-icons-yapma.webp" alt="Yapma: Anlamı belirsiz ikon, yazısı yok."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/icon-button/known-icons-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/icon-button/known-icons-yapma.png" alt="Yapma: Anlamı belirsiz ikon, yazısı yok."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Anlamı belirsiz ikon, yazısı yok.
@@ -91,7 +91,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/icon-button/name-the-thing-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/icon-button/name-the-thing-yap.webp" alt="Yap: Adı &quot;Listen to apple&quot;."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/icon-button/name-the-thing-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/icon-button/name-the-thing-yap.png" alt="Yap: Adı &quot;Listen to apple&quot;."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Adı "Listen to apple".
@@ -101,7 +101,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/icon-button/name-the-thing-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/icon-button/name-the-thing-yapma.webp" alt="Yapma: Adı &quot;button&quot; ya da &quot;icon&quot;."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/icon-button/name-the-thing-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/icon-button/name-the-thing-yapma.png" alt="Yapma: Adı &quot;button&quot; ya da &quot;icon&quot;."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Adı "button" ya da "icon".
@@ -115,7 +115,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/icon-button/shape-shows-state-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/icon-button/shape-shows-state-yap.webp" alt="Yap: Seçilince ikon da değişiyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/icon-button/shape-shows-state-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/icon-button/shape-shows-state-yap.png" alt="Yap: Seçilince ikon da değişiyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Seçilince ikon da değişiyor.
@@ -125,7 +125,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/icon-button/shape-shows-state-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/icon-button/shape-shows-state-yapma.webp" alt="Yapma: Seçilince yalnızca renk değişiyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/icon-button/shape-shows-state-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/icon-button/shape-shows-state-yapma.png" alt="Yapma: Seçilince yalnızca renk değişiyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Seçilince yalnızca renk değişiyor.
@@ -141,7 +141,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/icon-button/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/icon-button/parcalar.webp" alt="IconButton bileşeninin numaralı parçaları: 1 Zemin, 2 İkon"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/icon-button/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/icon-button/parcalar.png" alt="IconButton bileşeninin numaralı parçaları: 1 Zemin, 2 İkon"></picture></figure>
 
 {% endcolumn %}
 
@@ -170,7 +170,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Dokunma alanı** | Görünen boy 32 px bile olsa dokunma alanı 48 × 48 px’tir. |
 | **İş sürerken** | `loading` ikonun yerine dört parmağı koyar. Buton küçülmez, ikinci dokunuş sayılmaz. |
 | **Kapalıyken** | Klavyeyle gelinir ama basılmaz. Nedeni yakınında yazar. |
-| **Boy** | Verilmezse kitle belirler: çocukta 56 px, yetişkinde 48 px. `xs` ve `critical` yalnızca yetişkin ekranındadır, çocuk ekranında geliştiriciyi uyarır. |
+| **Boy** | Verilmezse kitle belirler: çocukta 56 px, yetişkinde 48 px. `xs` ve `danger` yalnızca yetişkin ekranındadır, çocuk ekranında geliştiriciyi uyarır. |
 | **Dar kap** | Boyu değişmez, dar satırda ezilmez. |
 | **Uzun metin** | Yoktur: adı görünmez, ekran okuyucu söyler. Uzun ad gerekiyorsa yazılı `Button` kullanılır. |
 | **Boş hâl** | Yoktur: ikon ve ad her zaman verilir. |
@@ -361,17 +361,16 @@ export default function Example() {
 | --- | --- | --- | --- |
 | `icon` (zorunlu) | `IconData` |  | `@tofygo/icons` içinden bir ikon: `icon={ListenIcon}`. |
 | `label` (zorunlu) | `string` |  | Butonun adı. Görünmez, ekran okuyucu ve sesle kullanım için zorunludur. |
-| `onPress` | `() => void` |  | Basılınca çalışır. |
-| `variant` | `'primary' \| 'secondary' \| 'quiet' \| 'accent' \| 'critical'` | `'quiet'` | Görünüşü. Çocuk ekranında yazısız ikon yalnızca kapat, geri ve dinle için kullanılır. |
+| `onPress` | `() => void` |  | Dokununca, Enter ya da boşlukla çalışır. Kapalıyken ve yüklenirken çalışmaz. |
+| `variant` | `'primary' \| 'secondary' \| 'quiet' \| 'accent' \| 'danger'` | `'quiet'` | Görünüşü. Çocuk ekranında yazısız ikon yalnızca kapat, geri ve dinle için kullanılır. |
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `child 'lg', adult 'md'` | Yükseklik ve genişlik: 32, 40, 48, 56, 64 px. Dokunma alanı her boyda en az 48 px'tir. |
-| `round` | `boolean` |  | Köşe yerine tam yuvarlak. |
 | `selected` | `boolean` |  | Verilirse buton açılıp kapanan bir seçim olur. |
 | `selectedIcon` | `IconData` |  | Seçiliyken görünen ikon. Seçim yalnızca renkle anlatılmaz. |
 | `playing` | `boolean` |  | Sürerken ikonun kendi hareketi döner. |
 | `loading` | `boolean` |  | İş sürerken `true`. İkonun yerinde bekleme işareti durur, buton basılmaz. |
-| `sound` | `'tap' \| 'back'` |  | Dokununca çalan efekt. Bir önceki ekrana dönen butonda `back`. |
+| `moment` | `'tap' \| 'press' \| 'select' \| 'back' \| 'switch-on' \| 'switch-off' \| 'step' \| 'hold' \| 'listen' \| 'danger' \| 'screen-change' \| 'notice' \| 'correct' \| 'not-yet' \| 'hint' \| 'your-turn' \| 'recorded' \| 'skill-reading' \| 'skill-listening' \| 'skill-speaking' \| 'skill-writing' \| 'ink' \| 'stamp' \| 'task-done' \| 'city-done' \| 'passport-open' \| 'card-flip' \| 'match' \| 'letter' \| 'object-found' \| 'character-hello' \| 'character-correct' \| 'character-not-yet' \| 'character-found' \| 'character-think' \| 'character-rest' \| 'character-jump' \| 'character-high-five' \| 'character-walk' \| 'app-open' \| 'signature' \| 'signature-short'` | `'tap'` | Dokununca istenen an. Bir önceki ekrana dönen butonda `back`, duyulacak bir ses başlatan butonda `listen`. |
 | `disabled` | `boolean` |  | Şimdilik kullanılamaz. Nedeni yakınında yazılır. |
-| `type` | `'button' \| 'submit' \| 'reset'` |  | Formu gönderen buton için `submit`. Yalnızca React. |
+| `shape` | `'rounded' \| 'pill'` | `markanın seçtiği biçim` | Köşe biçimi. `pill` iki ucu tam yuvarlak olan haptır. Bir ekranda tek biçim kullanılır, grubun içinde hep grubunki geçerlidir. |
 
 <details>
 
@@ -401,9 +400,9 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `button.accent.fill` | `#ffd966` | `fill.accent.default` |
 | `button.accent.pressed` | `#f5c94a` | `fill.accent.pressed` |
 | `button.accent.text` | `#3a2462` | `text.on-accent` |
-| `button.critical.fill` | açık `#3a2462`, koyu `#f7f5ff` | `fill.critical.default` |
-| `button.critical.pressed` | açık `#241640`, koyu `#d7cbf7` | `fill.critical.pressed` |
-| `button.critical.text` | açık `#ffffff`, koyu `#3a2462` | `text.on-critical` |
+| `button.danger.fill` | açık `#c62838`, koyu `#ff8e93` | `fill.danger.default` |
+| `button.danger.pressed` | açık `#a31c2f`, koyu `#ffb3b6` | `fill.danger.pressed` |
+| `button.danger.text` | açık `#ffffff`, koyu `#3a2462` | `text.on-danger` |
 | `button.disabled.fill` | açık `#efe8fb`, koyu `#3a2462` | `fill.disabled` |
 | `button.height.default` | çocuk 56 px, yetişkin 48 px | `button.height.lg` |
 | `button.height.xs` | 32 px | `size.control.xs` |
@@ -427,7 +426,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `icon.default` `icon.disabled` `icon.primary` `line-width.control` `radius.full`
+Doğrudan okuduğu anlamsal değerler: `icon.default` `icon.disabled` `icon.primary` `line-width.control`
 
 ## Yakın bileşenler
 

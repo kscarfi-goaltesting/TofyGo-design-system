@@ -1,6 +1,7 @@
 // Stylelint eklentisi ve iki hazır ayar: `recommended` uygulamalar, `system` bu depo için.
 import stylelint from 'stylelint';
 import { forbiddenMotion, unknownKeyframe } from './motion.js';
+import { named, space } from './space.js';
 import { unknownTokens, tokenFor } from './tokens.js';
 import { forbiddenStyle, hasReason, howToExcuse, isLayer, rawParts } from './values.js';
 
@@ -15,7 +16,7 @@ const inside = (/** @type {any} */ node, /** @type {RegExp} */ name) => {
  * @param {(root: any, say: (node: any, message: string, word?: string) => void, options: { excusable?: boolean }) => void} check
  */
 function rule(name, description, check) {
-  const ruleName = `tofygo/${name}`;
+  const ruleName = `${space}/${name}`;
   const messages = stylelint.utils.ruleMessages(ruleName, { found: (/** @type {string} */ message) => message });
   /** @type {any} */
   const run = (/** @type {boolean} */ primary, /** @type {{ excusable?: boolean }} */ options = {}) => (/** @type {any} */ root, /** @type {any} */ result) => {
@@ -35,17 +36,17 @@ export default [
     // Dosyanın kendisi bir font tanımlıyorsa adı orada yazılır.
     root.walkDecls((/** @type {any} */ node) => {
       if (inside(node, /^font-face$/)) return;
-      if (isLayer(node.prop, Number(node.value)) && !hasReason(lines, node.source.start.line)) say(node, `Raw stacking order "${node.value}". Use a layer.* token such as var(--tg-layer-overlay). ${howToExcuse}`, node.value);
+      if (isLayer(node.prop, Number(node.value)) && !hasReason(lines, node.source.start.line)) say(node, `Raw stacking order "${node.value}". Use a layer.* token such as var(--ds-layer-overlay). ${howToExcuse}`, node.value);
       for (const { index, match, kind } of rawParts(node.prop, node.value)) {
         const line = node.source.start.line + (node.value.slice(0, index).match(/\n/g)?.length ?? 0);
         if (!hasReason(lines, line) && !hasReason(lines, node.source.start.line)) say(node, `${names[kind]} "${match}". ${tokenFor(node.prop, match, kind, true)} ${howToExcuse}`, match);
       }
     });
     root.walkAtRules(/^(?:container|media|custom-media)$/, (/** @type {any} */ node) => {
-      for (const { match } of rawParts('', node.params)) if (!hasReason(lines, node.source.start.line)) say(node, `Raw breakpoint "${match}". Ask the container, not the screen: @container (min-width: tg(breakpoint.md)), with the @tofygo/tokens/postcss plugin. ${howToExcuse}`, match);
+      for (const { match } of rawParts('', node.params)) if (!hasReason(lines, node.source.start.line)) say(node, `Raw breakpoint "${match}". Ask the container, not the screen: @container (min-width: token(breakpoint.md)), with the @ds/tokens/postcss plugin. ${howToExcuse}`, match);
     });
   }),
-  rule('known-token', '`var(--tg-…)` ve `tg(…)` adları token listesinde bulunur.', (root, say) => {
+  rule('known-token', '`var(--ds-…)` ve `token(…)` adları token listesinde bulunur.', (root, say) => {
     root.walkDecls((/** @type {any} */ node) => {
       for (const { match, message } of unknownTokens(`${node.prop}: ${node.value}`)) say(node, message, match);
     });
@@ -76,6 +77,6 @@ export default [
 
 const plugins = [import.meta.filename];
 /** Uygulamalar için. @type {import('stylelint').Config} */
-export const recommended = { plugins, rules: { 'tofygo/no-raw-value': true, 'tofygo/known-token': true, 'tofygo/no-forbidden-style': true, 'tofygo/motion-properties': true } };
+export const recommended = { plugins, rules: named({ 'no-raw-value': true, 'known-token': true, 'no-forbidden-style': true, 'motion-properties': true }) };
 /** Bu depo için: nedeni yazılmış istisna gölge ve süzgeçte de geçer (belgedeki yanlış örnekler). @type {import('stylelint').Config} */
-export const system = { plugins, rules: { ...recommended.rules, 'tofygo/no-forbidden-style': [true, { excusable: true }] } };
+export const system = { plugins, rules: { ...recommended.rules, ...named({ 'no-forbidden-style': [true, { excusable: true }] }) } };

@@ -4,7 +4,7 @@ import { useFonts } from 'expo-font';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { KeyboardProvider } from 'react-native-keyboard-controller';
 import { initialWindowMetrics, SafeAreaProvider } from 'react-native-safe-area-context';
-import { fontSources } from '@tofygo/art/native';
+import { fontSources } from '@ds/art/native';
 import { useAddress, type Address } from './address.ts';
 import { Catch } from './Catch.tsx';
 import { Sound } from './Sound.tsx';

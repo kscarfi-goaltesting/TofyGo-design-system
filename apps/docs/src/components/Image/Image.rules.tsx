@@ -1,4 +1,4 @@
-import { Image, Stack, Surface, Text } from '@tofygo/ui';
+import { Image, Stack, Surface, Text } from '@ds/ui';
 import { scenes, words } from '../../media/index.ts';
 import type { RuleExamples } from '../../doc.ts';
 
@@ -19,7 +19,7 @@ export default {
       </Stack>
     ),
     dont: (
-      <Surface tone="lilac" rounded padding="none">
+      <Surface tone="calm" rounded padding="none">
         <Image source={scenes.istanbul} alt="Istanbul by the sea" ratio="16:9" fallback={null} />
         <Text size="helper">Istanbul</Text>
       </Surface>

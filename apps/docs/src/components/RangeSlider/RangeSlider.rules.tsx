@@ -1,4 +1,4 @@
-import { Card, ListItem, RangeSlider, Stack } from '@tofygo/ui';
+import { Card, ListItem, RangeSlider, Stack } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 const min = (value: number) => `${value} min`;

@@ -1,7 +1,7 @@
 ---
 description: "Kelime, video ve mikrofon telefonda nasıl bağlanır. Web’de bir şey yapmanız gerekmez."
 icon: volume-high
-tone: mint
+tone: success
 keywords:
   - "expo-audio"
   - "expo-video"
@@ -12,7 +12,7 @@ keywords:
 
 Tarayıcının kendi çalıcısı vardır, web’de `source` vermek yeter. Telefonda çalıcıyı uygulama seçer. Kütüphane onu tek bir işlevle tanır, böylece hiçbir paketi size dayatmaz.
 
-<figure><picture><source srcset="../.gitbook/assets/kapak/audio-player--default-dar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/kapak/audio-player--default-dar.webp" alt="Ses çalar: ilerleme çizgisi, oynat butonu, on saniye ileri ve geri, hız ve metin"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/kapak/audio-player--default-dar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/kapak/audio-player--default-dar.png" alt="Ses çalar: ilerleme çizgisi, oynat butonu, on saniye ileri ve geri, hız ve metin"></picture></figure>
 
 | İşlev | Kim kullanır | Verilmezse |
 | --- | --- | --- |
@@ -27,7 +27,10 @@ Tarayıcının kendi çalıcısı vardır, web’de `source` vermek yeter. Telef
 
 ### Paketleri kurun
 
-Aşağıdaki kod Expo’nun iki paketini kullanır. Başka bir çalıcınız varsa aynı beş komutu ona bağlayın.
+Aşağıdaki kod Expo’nun iki paketini kullanır. Başka bir çalıcınız varsa aynı beş komutu ona bağlayın ve iki şeye dikkat edin:
+
+- `seek` sürerken gelen `play`, ses yerine varınca başlamalıdır. iPhone bunu kendiliğinden yapmaz.
+- Ses bitince çalıcı durdurulmalıdır. Yoksa Android, çubuk geri çekilince kendiliğinden çalar.
 
 ```bash
 npx expo install expo-audio expo-video
@@ -64,19 +67,62 @@ void setAudioModeAsync({ playsInSilentMode: true });
 /** Kelimeyi çalan parça. İlk dokunuşta kurulur; ses önceden indirilmez. */
 export const createAudio: CreateAudio = (source, emit) => {
   const player = createAudioPlayer(source, { updateInterval: 100 });
+  // iPhone, başa sarma bitmeden gelen "çal" komutunu yutabilir. Önce yerine varılır, sonra ses başlar.
+  let target: number | null = null;
+  let moving = false;
+  let wanted = false;
+  // Android biten sesi "yüklü değil" gösterir. Bu yüzden bir kez yüklendiği burada akılda tutulur.
+  let loaded = false;
+  const next = () => {
+    if (moving) return;
+    if (target === null) {
+      if (wanted) player.play();
+      return;
+    }
+    // Ses daha yüklenmediyse yüklendiği haberiyle yeniden sorulur.
+    loaded ||= player.isLoaded;
+    if (!loaded) return;
+    const arrive = () => {
+      moving = false;
+      next();
+    };
+    moving = true;
+    player.seekTo(target).then(arrive, arrive);
+    target = null;
+  };
   const watch = player.addListener('playbackStatusUpdate', (status) => {
+    loaded = !status.error && (loaded || status.isLoaded);
     if (status.error) return emit({ type: 'error' });
     if (status.isLoaded) emit({ type: 'ready', duration: status.duration });
-    if (status.didJustFinish) return emit({ type: 'ended' });
+    if (target !== null) next();
+    // Yer değişirken gelen haber eski yerindir.
+    if (moving || target !== null) return;
+    if (status.didJustFinish) {
+      // Android durdurulmayan sesi, çubuk geri çekilince kendiliğinden sürdürür.
+      wanted = false;
+      player.pause();
+      return emit({ type: 'ended' });
+    }
     if (status.playing) emit(status.isBuffering ? { type: 'waiting' } : { type: 'playing' });
     emit({ type: 'time', position: status.currentTime });
   });
   return {
-    play: () => player.play(),
-    pause: () => player.pause(),
-    seek: (position) => void player.seekTo(position),
+    play: () => {
+      wanted = true;
+      next();
+    },
+    pause: () => {
+      wanted = false;
+      player.pause();
+    },
+    seek: (position) => {
+      target = position;
+      next();
+    },
     setRate: (rate) => player.setPlaybackRate(rate),
     dispose: () => {
+      wanted = false;
+      target = null;
       watch.remove();
       player.remove();
     },
@@ -113,7 +159,11 @@ export const createVideo: CreateVideo = (source, emit) => {
       if (isPlaying) emit({ type: 'playing' });
     }),
     player.addListener('timeUpdate', ({ currentTime }) => emit({ type: 'time', position: currentTime })),
-    player.addListener('playToEnd', () => emit({ type: 'ended' })),
+    player.addListener('playToEnd', () => {
+      // Android durdurulmayan videoyu, çubuk geri çekilince kendiliğinden sürdürür.
+      player.pause();
+      emit({ type: 'ended' });
+    }),
   ];
   return {
     view: <VideoView ref={view} player={player} nativeControls={false} contentFit="contain" style={StyleSheet.absoluteFill} />,
@@ -146,7 +196,7 @@ export const createVideo: CreateVideo = (source, emit) => {
 
 {% code title="Root.tsx, sağlayıcının satırı" %}
 ```tsx
-<TofyProvider createAudio={createAudio} createVideo={createVideo}>
+<AppProvider createAudio={createAudio} createVideo={createVideo}>
 ```
 {% endcode %}
 
@@ -161,8 +211,10 @@ Konuşmayı tanıyan hizmet uygulamadan uygulamaya değişir. O yüzden burada y
 ```tsx
 import type { CreateSpeech } from '@tofygo/react-native';
 
-/** Çocuk izni vermediyse `listen` bunu fırlatır. */
+/** `listen` bunlardan birini fırlatır. Hiçbiri yanlış cevap değildir; başka her hata "mikrofon yok" sayılır. */
 export class NotAllowed extends Error {}
+export class TooNoisy extends Error {}
+export class Offline extends Error {}
 
 export interface ListenOptions {
   /** Çocuk vazgeçince kesilir: mikrofon kapanır, ses atılır. */
@@ -171,6 +223,8 @@ export interface ListenOptions {
   finished: Promise<void>;
   /** Mikrofon açıldı. Dalga bundan sonra görünür. */
   onStart: () => void;
+  /** Mikrofon gerçekten kapandı. "Kayıt bitti" sesi bunu bekler; erken haber verilirse ses kaydın içine girer. */
+  onStop: () => void;
   /** Sesin yüksekliği, 0 ile 1 arası. */
   onLevel: (level: number) => void;
 }
@@ -193,15 +247,18 @@ export const speechWith =
         let finish = () => {};
         const finished = new Promise<void>((resolve) => (finish = resolve));
         turn = { abort, finish };
-        listen({ signal: abort.signal, finished, onStart: () => emit({ type: 'listening' }), onLevel: (level) => emit({ type: 'level', level }) }).then(
+        listen({
+          signal: abort.signal,
+          finished,
+          onStart: () => emit({ type: 'listening' }),
+          onStop: () => abort.signal.aborted || emit({ type: 'processing' }),
+          onLevel: (level) => emit({ type: 'level', level }),
+        }).then(
           (text) => abort.signal.aborted || emit(text === null ? { type: 'not-heard' } : { type: 'heard', text }),
-          (error: unknown) => abort.signal.aborted || emit({ type: error instanceof NotAllowed ? 'denied' : 'unavailable' }),
+          (error: unknown) => abort.signal.aborted || emit({ type: error instanceof NotAllowed ? 'denied' : error instanceof TooNoisy ? 'noisy' : error instanceof Offline ? 'offline' : 'unavailable' }),
         );
       },
-      stop: () => {
-        turn?.finish();
-        emit({ type: 'processing' });
-      },
+      stop: () => turn?.finish(),
       cancel,
       dispose: cancel,
     };

@@ -1,7 +1,7 @@
 ---
 description: "Aynı içerik üstünde çalışan ikonlu işler, yalnızca yetişkin ekranında."
 icon: hand-pointer
-tone: street-light
+tone: accent
 keywords:
   - "Toolbar"
   - "araç çubuğu"
@@ -66,7 +66,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/toolbar/group-by-use-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toolbar/group-by-use-yap.webp" alt="Yap: Birlikte kullanılan işler yan yana."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/toolbar/group-by-use-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toolbar/group-by-use-yap.png" alt="Yap: Birlikte kullanılan işler yan yana."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Birlikte kullanılan işler yan yana.
@@ -76,7 +76,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/toolbar/group-by-use-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toolbar/group-by-use-yapma.webp" alt="Yapma: Her işin arasında çizgi var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/toolbar/group-by-use-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toolbar/group-by-use-yapma.png" alt="Yapma: Her işin arasında çizgi var."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Her işin arasında çizgi var.
@@ -90,7 +90,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/toolbar/delete-last-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toolbar/delete-last-yap.webp" alt="Yap: Silme sonda, çizginin ardında."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/toolbar/delete-last-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toolbar/delete-last-yap.png" alt="Yap: Silme sonda, çizginin ardında."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Silme sonda, çizginin ardında.
@@ -100,7 +100,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/toolbar/delete-last-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toolbar/delete-last-yapma.webp" alt="Yapma: Silme en başta."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/toolbar/delete-last-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toolbar/delete-last-yapma.png" alt="Yapma: Silme en başta."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Silme en başta.
@@ -114,7 +114,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/toolbar/main-outside-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toolbar/main-outside-yap.webp" alt="Yap: Ana iş yazılı bir buton."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/toolbar/main-outside-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toolbar/main-outside-yap.png" alt="Yap: Ana iş yazılı bir buton."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Ana iş yazılı bir buton.
@@ -124,7 +124,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/toolbar/main-outside-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toolbar/main-outside-yapma.webp" alt="Yapma: Ana iş küçük ikonların arasında."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/toolbar/main-outside-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toolbar/main-outside-yapma.png" alt="Yapma: Ana iş küçük ikonların arasında."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Ana iş küçük ikonların arasında.
@@ -140,7 +140,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/toolbar/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toolbar/parcalar.webp" alt="Toolbar bileşeninin numaralı parçaları: 1 Buton, 2 Seçili buton, 3 Ayraç, 4 More"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/toolbar/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toolbar/parcalar.png" alt="Toolbar bileşeninin numaralı parçaları: 1 Buton, 2 Seçili buton, 3 Ayraç, 4 More"></picture></figure>
 
 {% endcolumn %}
 

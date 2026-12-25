@@ -1,8 +1,11 @@
-import { describe, expect, it } from 'vitest';
+import { page, userEvent } from 'vitest/browser';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { LessonProgress } from './LessonProgress.tsx';
 
 describe('LessonProgress', () => {
+  afterEach(() => page.viewport(414, 896));
+
   it('kaçıncı soruda olduğunu cümleyle söyler', async () => {
     const { container, getByRole } = await render(<LessonProgress value={6} total={10} />);
     const bar = getByRole('progressbar');
@@ -19,20 +22,67 @@ describe('LessonProgress', () => {
     await expect.element(getByRole('progressbar')).toHaveAttribute('aria-valuenow', '1');
   });
 
-  it('biten her soru bir pati izi bırakır; on sorudan uzunsa çubuk çentiklere bölünür', async () => {
+  it('biten her soru bir amblem izi bırakır; on sorudan uzunsa çubuk çentiklere bölünür', async () => {
     const { container, update } = await render(<LessonProgress value={6} total={10} lessonId="a" />);
-    const seen = (part: string) => container.querySelectorAll(`.tg-lesson-progress__${part}[data-visible]`).length;
-    expect(container.querySelectorAll('.tg-lesson-progress__print')).toHaveLength(10);
+    const seen = (part: string) => container.querySelectorAll(`.ds-lesson-progress__${part}[data-visible]`).length;
+    expect(container.querySelectorAll('.ds-lesson-progress__print')).toHaveLength(10);
     expect(seen('print')).toBe(6);
     await update(<LessonProgress value={6} total={12} lessonId="b" />);
-    expect(container.querySelectorAll('.tg-lesson-progress__print')).toHaveLength(0);
-    expect(container.querySelectorAll('.tg-lesson-progress__notch')).toHaveLength(11);
+    expect(container.querySelectorAll('.ds-lesson-progress__print')).toHaveLength(0);
+    expect(container.querySelectorAll('.ds-lesson-progress__notch')).toHaveLength(11);
     expect(seen('notch')).toBe(5);
+  });
+
+  it('kapatma butonu yalnızca kapatılacak ekranda çıkar; 48 px kalır, çarpısı içeriğin kenarındadır', async () => {
+    await page.viewport(320, 640);
+    const onClose = vi.fn();
+    const { container, getByRole, update } = await render(
+      <div style={{ paddingInline: 24 }}>
+        <LessonProgress value={6} total={10} onClose={onClose} />
+      </div>,
+    );
+    const button = getByRole('button', { name: 'Close' });
+    await userEvent.click(button);
+    expect(onClose).toHaveBeenCalledOnce();
+    const box = button.element().getBoundingClientRect();
+    expect([box.width, box.height]).toEqual([48, 48]);
+    // Çarpının sol ucu ile içeriğin sol kenarı arasında en çok 1 px vardır; buton ekrandan taşmaz.
+    expect(Math.abs(button.element().querySelector('svg path')!.getBoundingClientRect().left - 24)).toBeLessThan(1);
+    expect(box.left).toBeGreaterThanOrEqual(0);
+    expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(innerWidth);
+    await expectNoAxeProblems(container);
+    await update(<LessonProgress value={6} total={10} />);
+    expect(getByRole('button').elements()).toHaveLength(0);
+  });
+
+  it('on iz 320 px ekrana sığar: kesilmez, üst üste binmez, çubuğun ortasında durur', async () => {
+    await page.viewport(320, 640);
+    const { container } = await render(
+      <div style={{ paddingInline: 24 }}>
+        <LessonProgress value={10} total={10} onClose={() => {}} />
+      </div>,
+    );
+    const track = container.querySelector('.ds-lesson-progress__track')!.getBoundingClientRect();
+    // Çizimin saydam payı değil, gövdenin ve parçaların kapladığı yer.
+    const prints = [...container.querySelectorAll('.ds-lesson-progress__print')].map((print) => {
+      const shapes = [...print.querySelectorAll('path, ellipse')].map((shape) => shape.getBoundingClientRect());
+      return { left: Math.min(...shapes.map(({ left }) => left)), right: Math.max(...shapes.map(({ right }) => right)), top: Math.min(...shapes.map(({ top }) => top)), bottom: Math.max(...shapes.map(({ bottom }) => bottom)) };
+    });
+    expect(prints).toHaveLength(10);
+    for (const [index, print] of prints.entries()) {
+      expect(print.left).toBeGreaterThanOrEqual(track.left - 0.5);
+      expect(print.right).toBeLessThanOrEqual(track.right + 0.5);
+      expect(print.top).toBeGreaterThanOrEqual(track.top);
+      expect(print.bottom).toBeLessThanOrEqual(track.bottom);
+      if (index) expect(print.left).toBeGreaterThanOrEqual(prints[index - 1]!.right);
+    }
+    const middle = prints.reduce((sum, { top, bottom }) => sum + (top + bottom) / 2, 0) / prints.length;
+    expect(Math.abs(middle - (track.top + track.bottom) / 2)).toBeLessThan(0.5);
   });
 
   it('sayı uzayınca çubuk kısalmaz', async () => {
     const { container, update } = await render(<LessonProgress value={9} total={10} />);
-    const width = () => container.querySelector('.tg-lesson-progress__track')!.getBoundingClientRect().width;
+    const width = () => container.querySelector('.ds-lesson-progress__track')!.getBoundingClientRect().width;
     const before = width();
     await update(<LessonProgress value={10} total={10} />);
     expect(width()).toBe(before);

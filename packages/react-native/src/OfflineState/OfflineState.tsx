@@ -1,9 +1,9 @@
 import { useRef } from 'react';
-import { OfflineStateTexts, useMessages, type OfflineStateProps as CoreOfflineStateProps } from '@tofygo/core';
-import { WifiOffIcon } from '@tofygo/icons';
+import { OfflineStateTexts, useMessages, type OfflineStateProps as CoreOfflineStateProps } from '@ds/core';
+import { WifiOffIcon } from '@ds/icons';
 import { Button } from '../Button/Button.tsx';
 import { EmptyState } from '../EmptyState/EmptyState.tsx';
-import { useTofy } from '../TofyProvider/context.ts';
+import { useApp } from '../AppProvider/context.ts';
 import { useAnnounce } from '../internal/announce.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { StateScreen } from '../internal/state-screen.tsx';
@@ -12,7 +12,7 @@ export interface OfflineStateProps extends CoreOfflineStateProps, NativeProps {}
 
 export function OfflineState({ title, description, onRetry, retrying = false, size = 'md', testID, style, ref }: OfflineStateProps) {
   const messages = useMessages(OfflineStateTexts);
-  const { audience } = useTofy();
+  const { audience } = useApp();
   const name = title ?? messages.title;
   const full = size === 'full';
   // Ekran yerinde değişir: okuyucu bağlantının gittiğini hemen, deneme sonuçsuz bitince de yeniden duyar.
@@ -26,8 +26,8 @@ export function OfflineState({ title, description, onRetry, retrying = false, si
   const root = { ref, testID, style };
   if (full)
     return (
-      <StateScreen {...root} tone={audience === 'child' ? 'sun' : 'morning'} paw="top-right" action={retry}>
-        <EmptyState size="lg" icon={WifiOffIcon} tofy={audience === 'child' ? 'map' : undefined} title={name} description={description} />
+      <StateScreen {...root} tone={audience === 'child' ? 'notice' : 'page'} emblem="top-right" action={retry}>
+        <EmptyState size="lg" icon={WifiOffIcon} character={audience === 'child' ? 'map' : undefined} title={name} description={description} />
       </StateScreen>
     );
   return <EmptyState {...root} icon={WifiOffIcon} title={name} description={description} action={retry} />;

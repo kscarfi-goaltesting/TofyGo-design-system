@@ -1,6 +1,6 @@
 import { page, userEvent } from 'vitest/browser';
-import type { ToolbarItem } from '@tofygo/core';
-import { CopyIcon, EditIcon, PinIcon, ShareIcon, TrashIcon } from '@tofygo/icons';
+import type { ToolbarItem } from '@ds/core';
+import { CopyIcon, EditIcon, PinIcon, ShareIcon, TrashIcon } from '@ds/icons';
 import type { ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { expectNoAxeProblems, render, touchGap } from '../../test/render.tsx';
@@ -39,12 +39,12 @@ describe('Toolbar', () => {
   afterEach(() => page.viewport(414, 896));
 
   it('hepsi sığıyorsa menü yoktur; basınca iş yapılır, kapalı olan yapmaz', async () => {
-    const { getByRole, onSound } = await render(toolbar(600));
+    const { getByRole, play } = await render(toolbar(600));
     await expect.element(getByRole('toolbar', { name: 'Lesson actions' })).toBeInTheDocument();
     expect(names()).toEqual(['Pin', 'Edit', 'Copy', 'Share', 'Delete']);
     await userEvent.click(button('Copy'));
     expect(onPress).toHaveBeenCalledExactlyOnceWith('copy');
-    expect(onSound).toHaveBeenLastCalledWith('tap');
+    expect(play).toHaveBeenLastCalledWith('tap');
     await expect.element(button('Pin')).toHaveAttribute('aria-pressed', 'false');
     await expect.element(button('Delete')).toHaveAttribute('aria-disabled', 'true');
     await userEvent.click(button('Delete'), { force: true });

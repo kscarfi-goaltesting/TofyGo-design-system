@@ -1,20 +1,22 @@
+import { enMessages } from '@ds/core';
 import { describe, expect, it } from 'vitest';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { SpeechBubble } from './SpeechBubble.tsx';
 
+const { says } = enMessages.SpeechBubble;
 const settled = async (element: Element) => Promise.all(element.getAnimations().map((animation) => animation.finished));
 
 describe('SpeechBubble', () => {
   it('sözün sahibini okuyucu öğrenir, ekranda yazmaz', async () => {
     const { getByTestId, container } = await render(<SpeechBubble testID="says">Ready for Istanbul?</SpeechBubble>);
     const bubble = getByTestId('says').element();
-    expect(bubble.textContent).toBe('Tofy says: Ready for Istanbul?');
-    expect(bubble.querySelector('.tg-hidden')!.textContent).toBe('Tofy says: ');
+    expect(bubble.textContent).toBe(`${says} Ready for Istanbul?`);
+    expect(bubble.querySelector('.ds-hidden')!.textContent).toBe(`${says} `);
     await settled(bubble);
     await expectNoAxeProblems(container);
   });
 
-  it('sözün dili verilir, "Tofy says" ekranın dilinde kalır', async () => {
+  it('sözün dili verilir, sahibini söyleyen cümle ekranın dilinde kalır', async () => {
     const { container } = await render(<SpeechBubble lang="tr">Haydi başlayalım.</SpeechBubble>);
     expect(container.querySelector('[lang="tr"]')!.textContent).toBe('Haydi başlayalım.');
   });
@@ -22,13 +24,13 @@ describe('SpeechBubble', () => {
   it.each([
     ['start', 'translateX', -1],
     ['end', 'translateX', 1],
-  ] as const)('Tofy %s yanındaysa balon o yandan gelir', async (side, _axis, sign) => {
+  ] as const)('karakter %s yanındaysa balon o yandan gelir', async (side, _axis, sign) => {
     const { getByTestId } = await render(
       <SpeechBubble testID="says" side={side}>
         Shall we go?
       </SpeechBubble>,
     );
-    const animation = getByTestId('says').element().getAnimations().find((one) => (one as CSSAnimation).animationName === 'tg-speech-bubble-in')!;
+    const animation = getByTestId('says').element().getAnimations().find((one) => (one as CSSAnimation).animationName === 'ds-speech-bubble-in')!;
     animation.pause();
     animation.currentTime = 0;
     expect(Math.sign(new DOMMatrix(getComputedStyle(getByTestId('says').element()).transform).m41)).toBe(sign);

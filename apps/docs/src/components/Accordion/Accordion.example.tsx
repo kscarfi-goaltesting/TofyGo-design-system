@@ -1,4 +1,4 @@
-import { Accordion, Card } from '@tofygo/ui';
+import { Accordion, Card } from '@ds/ui';
 
 const questions = [
   { id: 'task', title: 'What is a task?', content: 'One small job. You read, listen, speak or write.' },

@@ -3,14 +3,15 @@ import { flatten, subpaths, type Point, type Segment } from './path.ts';
 import { parts, rasterize } from './raster.ts';
 import { cutBand, orient, stroke } from './shapes.ts';
 
-export { brand, solar } from './base.ts';
+import type { Emblem } from './emblem.ts';
+
+export { solar } from './base.ts';
 export { parsePath as path, transformSegments as transform, place } from './path.ts';
 export {
   arcStroke,
   circle,
   cutBand,
   ellipse,
-  paw,
   polygon,
   rect,
   ring,
@@ -19,13 +20,13 @@ export {
   stroke,
 } from './shapes.ts';
 
-/** Çizginin, boşluğun ve kenar payının ölçüleri. 96'lık marka ızgarasında 8, 6 ve 8 birimdir. */
+/** Çizginin, boşluğun ve kenar payının ölçüleri. 96'lık ızgarada 8, 6 ve 8 birimdir. */
 export const rule = {
   grid: 24,
   padding: 2,
   /** En ince çizgi */
   minStroke: 2,
-  /** Temel işaretlerin çizgisi: markanın kapat ikonuyla aynı */
+  /** Temel işaretlerin çizgisi: kapat, artı, eksi */
   mark: 3,
   /** Ayrıntılı ikonun çizgisi */
   line: 2.5,
@@ -50,7 +51,18 @@ export interface Recipe {
   basedOn?: string;
 }
 
-export const defineIcon = (recipe: Recipe): Recipe => recipe;
+/** Markaya bakan tarifin aldığı parçalar. */
+export interface RecipeBrand {
+  /** Markanın amblemi. Dönen dizide önce dört parça, varsa sonra gövde vardır. */
+  emblem: Emblem;
+  /** Markanın çizdiği ikonun adı verilen parçası, 24'lük ızgarada. Marka çizmediyse `undefined`: tarif kendi biçimini kullanır. */
+  drawnPart: (icon: string, part: string) => Segment[] | undefined;
+}
+
+/** İşlev verilen tarif her marka için yeniden çizilir. */
+export type RecipeSource = Recipe | ((brand: RecipeBrand) => Recipe);
+
+export const defineIcon = (recipe: RecipeSource): RecipeSource => recipe;
 
 export const shapesOf = (s: Segment[] | Segment[][] | undefined): Segment[][] =>
   !s || !s.length ? [] : Array.isArray(s[0]) ? (s as Segment[][]) : [s as Segment[]];

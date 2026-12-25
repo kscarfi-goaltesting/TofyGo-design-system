@@ -33,14 +33,14 @@ describe('Canlı bölge iOS’ta da okunur', () => {
   });
 
   it.each<[string, ReactElement]>([
-    ['Skeleton', <Skeleton key="s" label="Packing…" />],
-    ['Spinner', <Spinner key="p" label="Packing…" />],
+    ['Skeleton', <Skeleton key="s" label="Getting the words…" />],
+    ['Spinner', <Spinner key="p" label="Getting the words…" />],
   ])('%s belirince ne beklendiğini söyler', async (_, ui) => {
     jest.useFakeTimers();
     await render(ui);
     expect(say).not.toHaveBeenCalled();
     await act(async () => jest.advanceTimersByTime(1000));
-    expect(say.mock.calls).toEqual([['Packing…', { queue: true }]]);
+    expect(say.mock.calls).toEqual([['Getting the words…', { queue: true }]]);
   });
 
   it('VisuallyHidden acil olanı araya girerek söyler', async () => {

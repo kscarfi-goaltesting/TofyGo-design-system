@@ -1,6 +1,7 @@
-import { paginationSizes, type PaginationProps } from '@tofygo/core';
-import { Fieldset, Pagination, Stack } from '@tofygo/ui';
+import { paginationSizes, type PaginationProps } from '@ds/core';
+import { Fieldset, Pagination, Stack } from '@ds/ui';
 import { useState } from 'react';
+import { inPill } from '../../pill.tsx';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const Working = ({ page: start, ...props }: PaginationProps) => {
@@ -41,3 +42,6 @@ export const Overview: Story = {
     </Stack>
   ),
 };
+
+/** Genel bakışın tamamı hap biçimde. */
+export const Pill: Story = { ...Overview, decorators: inPill };

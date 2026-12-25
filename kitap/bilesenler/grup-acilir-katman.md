@@ -1,15 +1,15 @@
 ---
 description: "Ekranın üstünde açılan parçalar. Kapanınca kaldığınız yere dönersiniz."
 icon: layer-group
-tone: dusk
+tone: welcome
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 ---
 
 # Açılır katman
 
-Bu grupta 9 bileşen var. Birini seçin, örneğini ve kurallarını görün.
+Bu grupta 11 bileşen var. Birini seçin, örneğini ve kurallarını görün.
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>Dialog</strong></td><td>Ekranın önüne geçen ve bir karar ya da kısa bir iş isteyen pencere.</td><td><a href="dialog.md">dialog.md</a></td><td><a href="../.gitbook/assets/kapak/dialog--default-dar.webp">kapak/dialog--default-dar.webp</a></td></tr><tr><td><strong>Sheet</strong></td><td>Ekranın altından gelen, parmakla aşağı çekilerek kapanan panel.</td><td><a href="sheet.md">sheet.md</a></td><td><a href="../.gitbook/assets/kapak/sheet--default-dar.webp">kapak/sheet--default-dar.webp</a></td></tr><tr><td><strong>Popover</strong></td><td>Bir butonun yanında açılan, ekranı kapatmayan küçük bilgi paneli.</td><td><a href="popover.md">popover.md</a></td><td><a href="../.gitbook/assets/kapak/popover--default-dar.webp">kapak/popover--default-dar.webp</a></td></tr><tr><td><strong>DropdownMenu</strong></td><td>Bir butondan açılan işler listesi.</td><td><a href="dropdown-menu.md">dropdown-menu.md</a></td><td><a href="../.gitbook/assets/kapak/dropdown-menu--default-dar.webp">kapak/dropdown-menu--default-dar.webp</a></td></tr><tr><td><strong>Tooltip</strong></td><td>Bir butona bağlı, bir cümlelik açıklama.</td><td><a href="tooltip.md">tooltip.md</a></td><td><a href="../.gitbook/assets/kapak/tooltip--default-dar.webp">kapak/tooltip--default-dar.webp</a></td></tr><tr><td><strong>Toast</strong></td><td>Yapılan işin olduğunu söyleyip kendiliğinden giden kısa haber.</td><td><a href="toast.md">toast.md</a></td><td><a href="../.gitbook/assets/kapak/toast--default-dar.webp">kapak/toast--default-dar.webp</a></td></tr><tr><td><strong>Alert</strong></td><td>Sayfanın içinde durur ve bir durumu, onunla birlikte ne yapılacağını anlatır.</td><td><a href="alert.md">alert.md</a></td><td><a href="../.gitbook/assets/kapak/alert--default-dar.webp">kapak/alert--default-dar.webp</a></td></tr><tr><td><strong>Banner</strong></td><td>Ekranın en üstünde, kenardan kenara durur ve bütün ekranı ilgilendiren bir haberi verir.</td><td><a href="banner.md">banner.md</a></td><td><a href="../.gitbook/assets/kapak/banner--default-dar.webp">kapak/banner--default-dar.webp</a></td></tr><tr><td><strong>ContextMenu</strong></td><td>Bir satır ya da kart için sağ tıkla, uzun basarak veya üç noktayla açılan menü.</td><td><a href="context-menu.md">context-menu.md</a></td><td><a href="../.gitbook/assets/kapak/context-menu--default-dar.webp">kapak/context-menu--default-dar.webp</a></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>Dialog</strong></td><td>Ekranın önüne geçen ve bir karar ya da kısa bir iş isteyen pencere.</td><td><a href="dialog.md">dialog.md</a></td><td><a href="../.gitbook/assets/kapak/dialog--default-dar.png">kapak/dialog--default-dar.png</a></td></tr><tr><td><strong>Sheet</strong></td><td>Ekranın altından gelen, parmakla aşağı çekilerek kapanan panel.</td><td><a href="sheet.md">sheet.md</a></td><td><a href="../.gitbook/assets/kapak/sheet--default-dar.png">kapak/sheet--default-dar.png</a></td></tr><tr><td><strong>Popover</strong></td><td>Bir butonun yanında açılan, ekranı kapatmayan küçük bilgi paneli.</td><td><a href="popover.md">popover.md</a></td><td><a href="../.gitbook/assets/kapak/popover--default-dar.png">kapak/popover--default-dar.png</a></td></tr><tr><td><strong>DropdownMenu</strong></td><td>Bir butondan açılan işler listesi.</td><td><a href="dropdown-menu.md">dropdown-menu.md</a></td><td><a href="../.gitbook/assets/kapak/dropdown-menu--default-dar.png">kapak/dropdown-menu--default-dar.png</a></td></tr><tr><td><strong>Tooltip</strong></td><td>Bir butona bağlı, bir cümlelik açıklama.</td><td><a href="tooltip.md">tooltip.md</a></td><td><a href="../.gitbook/assets/kapak/tooltip--default-dar.png">kapak/tooltip--default-dar.png</a></td></tr><tr><td><strong>Toast</strong></td><td>Yapılan işin olduğunu söyleyip kendiliğinden giden kısa haber.</td><td><a href="toast.md">toast.md</a></td><td><a href="../.gitbook/assets/kapak/toast--default-dar.png">kapak/toast--default-dar.png</a></td></tr><tr><td><strong>Alert</strong></td><td>Sayfanın içinde durur ve bir durumu, onunla birlikte ne yapılacağını anlatır.</td><td><a href="alert.md">alert.md</a></td><td><a href="../.gitbook/assets/kapak/alert--default-dar.png">kapak/alert--default-dar.png</a></td></tr><tr><td><strong>Banner</strong></td><td>Ekranın en üstünde, kenardan kenara durur ve bütün ekranı ilgilendiren bir haberi verir.</td><td><a href="banner.md">banner.md</a></td><td><a href="../.gitbook/assets/kapak/banner--default-dar.png">kapak/banner--default-dar.png</a></td></tr><tr><td><strong>ContextMenu</strong></td><td>Bir satır ya da kart için sağ tıkla, uzun basarak veya üç noktayla açılan menü.</td><td><a href="context-menu.md">context-menu.md</a></td><td><a href="../.gitbook/assets/kapak/context-menu--default-dar.png">kapak/context-menu--default-dar.png</a></td></tr><tr><td><strong>AlertDialog</strong></td><td>Geri alınamayan işten önce yetişkine bir kez soran, yalnızca iki çıkışı olan pencere.</td><td><a href="alert-dialog.md">alert-dialog.md</a></td><td><a href="../.gitbook/assets/kapak/alert-dialog--default-dar.png">kapak/alert-dialog--default-dar.png</a></td></tr><tr><td><strong>CoachMark</strong></td><td>İlk kez gelene tek bir öğeyi gösteren, öğeyi kapatmayan balon.</td><td><a href="coach-mark.md">coach-mark.md</a></td><td><a href="../.gitbook/assets/kapak/coach-mark--default-dar.png">kapak/coach-mark--default-dar.png</a></td></tr></tbody></table>
 
 ## Hangisini seçmeli
 
@@ -17,6 +17,7 @@ Aklınızdaki bileşen soldaysa ve durum buna uyuyorsa sağdakini alın.
 
 | Şunun yerine | Durum buysa | Bunu alın |
 | --- | --- | --- |
+| [Dialog](dialog.md) | Geri alınamayan bir iş onaylanacaksa | [AlertDialog](alert-dialog.md) |
 | [Dialog](dialog.md) | Yalnızca bir şeyin olduğunu söylüyorsan | [Toast](toast.md) |
 | [Dialog](dialog.md) | Uzun bir liste ya da seçim gösterilecekse | [Sheet](sheet.md) |
 | [Dialog](dialog.md) | Çocuk bir ekrandan çıkıyorsa pencere açma, doğrudan çıksın | [IconButton](icon-button.md) |
@@ -52,6 +53,14 @@ Aklınızdaki bileşen soldaysa ve durum buna uyuyorsa sağdakini alın.
 | [ContextMenu](context-menu.md) | Menü bir satıra değil sayfaya aitse | [DropdownMenu](dropdown-menu.md) |
 | [ContextMenu](context-menu.md) | Satırın tek işi açılmaksa | [ListItem](list-item.md) |
 | [ContextMenu](context-menu.md) | Telefonda satırı kaydırarak yapılacak tek iş varsa | [SwipeActions](swipe-actions.md) |
+| [AlertDialog](alert-dialog.md) | İş geri alınabiliyorsa sorma: hemen yap, "Undo" butonunu göster | [Toast](toast.md) |
+| [AlertDialog](alert-dialog.md) | Form doldurulacaksa ya da ikiden çok seçenek varsa | [Dialog](dialog.md) |
+| [AlertDialog](alert-dialog.md) | Çocuk bir ekrandan çıkıyorsa soru sorma, doğrudan çıksın | [IconButton](icon-button.md) |
+| [AlertDialog](alert-dialog.md) | Çocuk ayarlara ya da mağazaya gidiyorsa | [ParentGate](parent-gate.md) |
+| [CoachMark](coach-mark.md) | Soru cevaplanmadan önce sorunun ya da şıkların yanında: cevabı gösterdiği sanılır | [HintButton](hint-button.md) |
+| [CoachMark](coach-mark.md) | Açıklama her gelişte gerekliyse | [Tooltip](tooltip.md) |
+| [CoachMark](coach-mark.md) | Bilgi okunmadan devam edilemiyorsa, onu ekrana yaz | [Text](text.md) |
+| [CoachMark](coach-mark.md) | Karar ya da form gerekiyorsa | [Dialog](dialog.md) |
 
 ## Kim için, nerede
 
@@ -66,3 +75,5 @@ Aklınızdaki bileşen soldaysa ve durum buna uyuyorsa sağdakini alın.
 | [Alert](alert.md) | React ve React Native | Çocuk ve Yetişkin | `md` |
 | [Banner](banner.md) | React ve React Native | Çocuk ve Yetişkin | `md` |
 | [ContextMenu](context-menu.md) | React ve React Native | Yetişkin | `sm` `md` |
+| [AlertDialog](alert-dialog.md) | React ve React Native | Yetişkin |  |
+| [CoachMark](coach-mark.md) | React ve React Native | Çocuk ve Yetişkin |  |

@@ -1,6 +1,6 @@
-// Bütün deponun ESLint ayarı. TofyGo kuralları packages/lint içindedir, biri kapatılırsa nedeni burada yazar.
+// Bütün deponun ESLint ayarı. Sistemin kuralları packages/lint içindedir, biri kapatılırsa nedeni burada yazar.
 import { readFileSync } from 'node:fs';
-import { system } from '@tofygo/lint';
+import { system } from '@ds/lint';
 import reactHooks from 'eslint-plugin-react-hooks';
 import tseslint from 'typescript-eslint';
 
@@ -17,13 +17,11 @@ export default tseslint.config(
       '**/dist/**',
       '**/storybook-static/**',
       '.claude/**',
+      '.gorsel/**',
       // Üretilen dosyalar: kaynağı ve üreticisi denetlenir.
-      'packages/art/native/**',
-      'packages/motion/native/**',
-      'packages/*/src/data/**',
-      'packages/icons/src/icons/**',
-      // Tofy'nin iskeleti marka deposundan birebir kopyadır.
-      'packages/motion/rig/**',
+      '**/generated/**',
+      // Karakterin iskeleti marka deposundan birebir kopyadır.
+      'brands/*/tools/motion/rig/**',
       // Karar anındaki ölçüm düzenekleri: sonucu yazıldı, bakımı yapılmıyor.
       'docs/olcumler/**',
     ],
@@ -47,29 +45,29 @@ export default tseslint.config(
       'react-hooks/immutability': 'off',
     },
   },
-  // TofyGo kuralları: iki kütüphane, belge ve uygulamalar.
+  // Sistemin kuralları: iki kütüphane, belge ve uygulamalar.
   ...system.map((config) => ({ ...config, files: ['packages/{core,react,react-native}/src/**/*.{ts,tsx}', 'apps/**/*.{ts,tsx}'], ignores: tests })),
   // Bileşen kodunda stil olmayan nesne ve zamanlayıcı süresi de token'dan gelir.
-  { files: ['packages/{react,react-native}/src/**'], ignores: tests, rules: { 'tofygo/no-raw-value': ['error', { everywhere: true }] } },
+  { files: ['packages/{react,react-native}/src/**'], ignores: tests, rules: { 'ds/no-raw-value': ['error', { everywhere: true }] } },
   // Belge ve kitap yetişkine yazılır; yalnızca yetişkinde bulunan bileşenler de.
   {
     files: ['apps/docs/src/{doc,pages}/**/*.{ts,tsx}', 'apps/docs/.storybook*/**/*.{ts,tsx}', 'apps/kitap/**/*.{ts,tsx}', ...adultOnly.flatMap((name) => [`packages/{react,react-native}/src/${name}/**`, `apps/docs/src/components/${name}/**`])],
     ignores: tests,
-    rules: { 'tofygo/no-forbidden-copy': copy({ audience: 'adult' }) },
+    rules: { 'ds/no-forbidden-copy': copy({ audience: 'adult' }) },
   },
   {
     files: ['**/*.stories.tsx'],
     rules: {
       // Uzun metin hikâyesi taşmayı dener; ekran cümlesi değildir.
-      'tofygo/no-forbidden-copy': copy({ ignore: ['length'] }),
+      'ds/no-forbidden-copy': copy({ ignore: ['length'] }),
       // `Overview` bütün görünümleri yan yana çizer.
-      'tofygo/one-primary-button': 'off',
+      'ds/one-primary-button': 'off',
     },
   },
   // Hikâye, örnek ve ekran telefonda da çizilir; orada HTML etiketi yoktur.
   {
     files: ['apps/docs/src/components/**/*.{stories,example}.tsx', 'apps/docs/src/screens/**/*.tsx'],
     ignores: ['**/*.web.*'],
-    rules: { 'no-restricted-syntax': ['error', { selector: 'JSXOpeningElement > JSXIdentifier.name[name=/^[a-z]/]', message: 'HTML etiketi telefonda çöker. `@tofygo/ui` içinden Stack, Grid ya da Card kullan.' }] },
+    rules: { 'no-restricted-syntax': ['error', { selector: 'JSXOpeningElement > JSXIdentifier.name[name=/^[a-z]/]', message: 'HTML etiketi telefonda çöker. `@ds/ui` içinden Stack, Grid ya da Card kullan.' }] },
   },
 );

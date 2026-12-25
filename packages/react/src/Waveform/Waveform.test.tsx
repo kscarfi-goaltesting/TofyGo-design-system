@@ -1,14 +1,14 @@
 import { act } from 'react';
-import { createStore, waveformSizes } from '@tofygo/core';
+import { createStore, waveformSizes } from '@ds/core';
 import { describe, expect, it } from 'vitest';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { Waveform } from './Waveform.tsx';
 
-const bars = (container: Element) => [...container.querySelectorAll('.tg-waveform__bar')];
+const bars = (container: Element) => [...container.querySelectorAll('.ds-waveform__bar')];
 /** Uzayan gövdenin ekrandaki oranı. Hareket bitene kadar beklenir. */
 const grown = async (container: Element) => {
   await Promise.allSettled(document.getAnimations().filter((a) => a.effect?.getComputedTiming().iterations === 1).map((a) => a.finished));
-  return [...container.querySelectorAll('.tg-waveform__body')].map((body) => new DOMMatrix(getComputedStyle(body).transform).d);
+  return [...container.querySelectorAll('.ds-waveform__body')].map((body) => new DOMMatrix(getComputedStyle(body).transform).d);
 };
 
 describe('Waveform', () => {
@@ -59,6 +59,6 @@ describe('Waveform', () => {
 
   it('iki boy: 32 ve 56 px, çubuk uzasa da kutu değişmez', async () => {
     const { container } = await render(waveformSizes.map((size) => <Waveform key={size} size={size} />));
-    expect([...container.querySelectorAll('.tg-waveform')].map((wave) => wave.getBoundingClientRect().height)).toEqual([32, 56]);
+    expect([...container.querySelectorAll('.ds-waveform')].map((wave) => wave.getBoundingClientRect().height)).toEqual([32, 56]);
   });
 });

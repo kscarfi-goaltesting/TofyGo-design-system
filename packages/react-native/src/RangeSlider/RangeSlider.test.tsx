@@ -1,7 +1,7 @@
 import { act, fireEvent } from '@testing-library/react-native';
 import { State } from 'react-native-gesture-handler';
 import { fireGestureHandler, getByGestureTestId } from 'react-native-gesture-handler/jest-utils';
-import { getTokens } from '@tofygo/tokens/native';
+import { getTokens } from '@ds/tokens/native';
 import { render } from '../../test/render.tsx';
 import { RangeSlider } from './RangeSlider.tsx';
 

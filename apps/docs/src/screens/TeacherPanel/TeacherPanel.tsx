@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { ChartIcon, ClassIcon, PrinterIcon } from '@tofygo/icons';
-import { Button, Card, Dialog, Grid, Heading, List, ListItem, Logo, NavigationBar, PageHeader, ReportBars, ReportCard, SafeAreaScreen, Select, SideNavigation, Stack, Surface, Table, Text, useAtLeast, useToast, type TableColumn, type TableSort } from '@tofygo/ui';
+import { ChartIcon, ClassIcon, PrinterIcon } from '@ds/icons';
+import { ActionBar, Button, Card, Dialog, Grid, Heading, List, ListItem, Logo, NavigationBar, PageHeader, ReportBars, ReportCard, SafeAreaScreen, Select, SideNavigation, Stack, Surface, Table, Text, useAtLeast, useToast, type TableColumn, type TableSort } from '@ds/ui';
 
 export interface ClassChild {
   id: string;
@@ -50,6 +50,8 @@ export function TeacherPanel({ className, subject, children, questionTypes, next
   const count = selected.length || children.length;
   const who = `${count} ${count === 1 ? 'child' : 'children'}`;
   const menu = { items: pages, value: page, onChange: setPage };
+  // Telefonda ekranın dibinde durur: çocuk seçildikçe sayısı değişir, liste kayarken de görünür.
+  const giveTask = <Button size="md" onPress={() => setGiving(true)}>{`Give a task to ${who}`}</Button>;
 
   const give = () => {
     setGiving(false);
@@ -61,10 +63,22 @@ export function TeacherPanel({ className, subject, children, questionTypes, next
   return (
     <Stack direction="horizontal" align="stretch" gap="none" grow>
       {wide && <SideNavigation {...menu} header={<Logo size="sm" />} />}
-      <SafeAreaScreen key={page} width="wide" scroll footer={wide ? undefined : <NavigationBar {...menu} />}>
+      <SafeAreaScreen
+        key={page}
+        width="wide"
+        scroll
+        footer={
+          !wide && (
+            <>
+              {page === 'class' && <ActionBar>{giveTask}</ActionBar>}
+              <NavigationBar {...menu} />
+            </>
+          )
+        }
+      >
         {page === 'class' && (
           <>
-            <PageHeader title={className} description={`${children.length} children · ${subject}`} action={<Button size="md" onPress={() => setGiving(true)}>{`Give a task to ${who}`}</Button>} />
+            <PageHeader title={className} description={`${children.length} children · ${subject}`} action={wide && giveTask} />
             <Table
               caption="Children"
               columns={columns}
@@ -94,7 +108,7 @@ export function TeacherPanel({ className, subject, children, questionTypes, next
               >
                 <ReportBars caption="Children" items={questionTypes} />
               </ReportCard>
-              <Surface tone="mint" paw="bottom-right" padding="lg" rounded>
+              <Surface tone="success" emblem="bottom-right" padding="lg" rounded>
                 <Stack gap="xs">
                   <Text strong>Good news</Text>
                   <Heading level={2} size="title">

@@ -1,4 +1,5 @@
-import { ActionBar, Button, Card, Heading, Stack, Text } from '@tofygo/ui';
+import { useState } from 'react';
+import { ActionBar, Button, Card, CheckboxGroup, Heading, Stack, Text } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const meta = {
@@ -64,6 +65,26 @@ export const OnAPage: Story = {
       </ActionBar>
     </Stack>
   ),
+};
+
+const books = [
+  { value: 'train', label: 'The Night Train' },
+  { value: 'cat', label: 'A Cat in Istanbul' },
+  { value: 'sea', label: 'The Road to the Sea' },
+];
+/** Kitap seçilince çubuk alttan gelir, seçim kalmayınca geldiği yoldan gider. */
+export const Selecting: Story = {
+  render: function Render() {
+    const [picked, setPicked] = useState<string[]>([]);
+    return (
+      <Stack gap="none">
+        <Stack padding="md">
+          <CheckboxGroup label="Books for the class" options={books} value={picked} onChange={setPicked} />
+        </Stack>
+        <ActionBar>{picked.length > 0 && <Button size="lg">{picked.length === 1 ? 'Add 1 book' : `Add ${picked.length} books`}</Button>}</ActionBar>
+      </Stack>
+    );
+  },
 };
 
 /** Dört düzen alt alta. */

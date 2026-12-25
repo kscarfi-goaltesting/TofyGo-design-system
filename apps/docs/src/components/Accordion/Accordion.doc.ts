@@ -12,10 +12,10 @@ export default {
   anatomy: {
     story: 'WithIcons',
     parts: [
-      { name: 'İkon', selector: '.tg-accordion__icon', text: 'İsteğe bağlı. Varsa bütün bölümlerde vardır.' },
-      { name: 'Bölümün adı', selector: '.tg-accordion__title', text: 'Bir soru ya da ad. Aynı zamanda sayfanın başlığıdır.' },
-      { name: 'Ok', selector: '.tg-section__arrow', text: 'Bölüm açılınca yukarı döner.' },
-      { name: 'İçerik', selector: '.tg-section__panel:not([hidden]) .tg-accordion__content', text: 'Satırın altında açılır, altındakileri iter.' },
+      { name: 'İkon', selector: '.ds-accordion__icon', text: 'İsteğe bağlı. Varsa bütün bölümlerde vardır.' },
+      { name: 'Bölümün adı', selector: '.ds-accordion__title', text: 'Bir soru ya da ad. Aynı zamanda sayfanın başlığıdır.' },
+      { name: 'Ok', selector: '.ds-section__arrow', text: 'Bölüm açılınca yukarı döner.' },
+      { name: 'İçerik', selector: '.ds-section__panel:not([hidden]) .ds-accordion__content', text: 'Satırın altında açılır, altındakileri iter.' },
     ],
   },
   rules: [

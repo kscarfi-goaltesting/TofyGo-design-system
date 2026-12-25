@@ -1,16 +1,17 @@
 import type { ReactElement } from 'react';
 import { render as nativeRender } from '@testing-library/react-native';
-import { TofyProvider, type TofyProviderProps } from '../src/index.ts';
+import { AppProvider, type AppProviderProps, type MomentName } from '../src/index.ts';
 
-/** Bileşeni sağlayıcı içinde çizer. Ses ve titreşim istekleri `onSound` ile `onHaptic` içinde toplanır. */
-export async function render(ui: ReactElement, provider: Omit<TofyProviderProps, 'children'> = {}) {
-  const onSound = jest.fn();
-  const onHaptic = jest.fn();
+/** Bileşeni sağlayıcı içinde çizer. İstenen anlar `play` içinde toplanır; hiçbiri çalmaz, süre 0 döner. Yarıda kesilen an `stop` ister. */
+export async function render(ui: ReactElement, provider: Omit<AppProviderProps, 'children'> = {}) {
+  const play = jest.fn((_moment: MomentName) => 0);
+  const stop = jest.fn();
+  const player = { play, stop };
   const wrap = (children: ReactElement) => (
-    <TofyProvider theme="light" onSound={onSound} onHaptic={onHaptic} {...provider}>
+    <AppProvider theme="light" player={player} {...provider}>
       {children}
-    </TofyProvider>
+    </AppProvider>
   );
   const screen = await nativeRender(wrap(ui));
-  return { ...screen, onSound, onHaptic, update: (next: ReactElement) => screen.rerender(wrap(next)) };
+  return { ...screen, play, stop, update: (next: ReactElement) => screen.rerender(wrap(next)) };
 }

@@ -1,5 +1,5 @@
-import { surfacePaws, surfaceTones } from '@tofygo/core';
-import { Button, Heading, Stack, Surface, Text } from '@tofygo/ui';
+import { surfaceEmblems, surfaceTones } from '@ds/core';
+import { Button, Heading, Stack, Surface, Text } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const meta = {
@@ -7,8 +7,8 @@ const meta = {
   title: 'Bileşenler/Yazı ve düzen/Surface',
   component: Surface,
   args: {
-    tone: 'passport',
-    paw: 'bottom-right',
+    tone: 'brand',
+    emblem: 'bottom-right',
     rounded: true,
     children: (
       <Stack gap="sm">
@@ -25,11 +25,11 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Passport: Story = {};
-export const Night: Story = { args: { tone: 'night', paw: 'top-right' } };
+export const Night: Story = { args: { tone: 'finale', emblem: 'top-right' } };
 export const StreetLight: Story = {
   args: {
-    tone: 'street-light',
-    paw: 'top-right',
+    tone: 'accent',
+    emblem: 'top-right',
     children: (
       <Stack gap="sm">
         <Heading level={2}>Hi! I’m Tofy.</Heading>
@@ -45,12 +45,12 @@ export const Overview: Story = {
   render: () => (
     <Stack gap="sm">
       {surfaceTones.map((tone, index) => (
-        <Surface key={tone} tone={tone} paw={surfacePaws[1 + (index % 4)]} rounded>
+        <Surface key={tone} tone={tone} emblem={surfaceEmblems[1 + (index % 4)]} rounded>
           <Stack gap="xs">
             <Heading level={3}>{tone}</Heading>
             <Text>Twenty-three days on the road.</Text>
             <Stack direction="horizontal" gap="sm" wrap>
-              <Button size="sm" variant={tone === 'passport' || tone === 'night' ? 'accent' : 'primary'}>
+              <Button size="sm" variant={tone === 'brand' || tone === 'finale' ? 'accent' : 'primary'}>
                 Continue
               </Button>
               <Button size="sm" variant="quiet">

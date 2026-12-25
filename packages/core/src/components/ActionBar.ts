@@ -3,7 +3,7 @@ import type { CommonProps } from './shared.ts';
 
 /** Ekranın altında duran tek ana iş. */
 export interface ActionBarProps extends CommonProps {
-  /** Ana buton. Bir tane. */
+  /** Ana buton. Bir tane. Boşsa çubuk çizilmez; dolunca alttan gelir. */
   children: ReactNode;
   /** Ana butondan önce gelen ikincil ya da sessiz buton. */
   secondary?: ReactNode | undefined;

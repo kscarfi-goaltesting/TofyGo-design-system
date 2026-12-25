@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import type { IconData } from '@tofygo/icons';
+import type { IconData } from '@ds/icons';
 import type { CommonProps, NamedProps } from './shared.ts';
 
 export const listItemSizes = ['sm', 'md', 'lg'] as const;
@@ -17,10 +17,10 @@ export interface ListProps extends CommonProps {
 
 /** Tek satır, tek iş. Satırın tamamı dokunulur. */
 export interface ListItemProps extends CommonProps, NamedProps {
-  /** Satırın adı. */
+  /** Satırda önce okunan söz: bir ad, bir oyun, bir ayar. */
   title: string;
-  /** Adın altındaki kısa açıklama. */
-  description?: string | undefined;
+  /** Adın altındaki kısa açıklama. İçine `Timestamp` konabilir: "Last lesson yesterday, 17:40". */
+  description?: ReactNode | undefined;
   /** Satırın başındaki ikon. */
   icon?: IconData | undefined;
   /** İkonun yerine duran parça: Avatar, Image, Stamp. */
@@ -34,7 +34,7 @@ export interface ListItemProps extends CommonProps, NamedProps {
   onPress?: (() => void) | undefined;
   /** Yalnızca web: satır bağlantı olur. */
   href?: string | undefined;
-  /** Seçili mi? */
+  /** Verilirse satır seçilebilir olur. Seçilince zemini dolar, sonunda tik belirir. */
   selected?: boolean | undefined;
   /** Şimdilik kullanılamaz. Nedeni yakınında yazılır. */
   disabled?: boolean | undefined;

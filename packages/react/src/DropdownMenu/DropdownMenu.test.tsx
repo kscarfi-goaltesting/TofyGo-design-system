@@ -1,7 +1,7 @@
 import { page, userEvent } from 'vitest/browser';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { MenuEntry } from '@tofygo/core';
-import { EditIcon, SendIcon, TrashIcon } from '@tofygo/icons';
+import type { MenuEntry } from '@ds/core';
+import { EditIcon, SendIcon, TrashIcon } from '@ds/icons';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { Button } from '../Button/Button.tsx';
 import { DropdownMenu, type DropdownMenuProps } from './DropdownMenu.tsx';
@@ -11,7 +11,7 @@ const items = (names = false): MenuEntry[] => [
   { id: 'rename', label: 'Rename', icon: EditIcon, onPress: press.rename },
   { id: 'send', label: 'Send to parents', icon: SendIcon, onPress: press.send, disabled: true },
   { id: 'names', label: 'Show names', selected: names, onPress: press.names },
-  { id: 'delete', label: 'Delete', icon: TrashIcon, tone: 'critical', onPress: press.remove },
+  { id: 'delete', label: 'Delete', icon: TrashIcon, tone: 'danger', onPress: press.remove },
 ];
 const menu = (props: Partial<DropdownMenuProps> = {}) => <DropdownMenu trigger={<Button>Report</Button>} label="Report actions" items={items()} {...props} />;
 
@@ -23,7 +23,7 @@ describe('DropdownMenu', () => {
   });
 
   it('fareyle açılır, satıra basınca işi yapar ve kapanır', async () => {
-    const { getByRole, onSound } = await render(menu(), { audience: 'adult' });
+    const { getByRole, play } = await render(menu(), { audience: 'adult' });
     const button = getByRole('button', { name: 'Report' });
     await expect.element(button).toHaveAttribute('aria-haspopup', 'menu');
     await userEvent.click(button);
@@ -31,7 +31,7 @@ describe('DropdownMenu', () => {
     await expect.element(button).toHaveAttribute('aria-expanded', 'true');
     await userEvent.click(page.getByRole('menuitem', { name: 'Rename' }));
     expect(press.rename).toHaveBeenCalledOnce();
-    expect(onSound).toHaveBeenLastCalledWith('tap');
+    expect(play).toHaveBeenLastCalledWith('tap');
     await expect.element(page.getByRole('menu')).not.toBeInTheDocument();
     await expect.element(button).toHaveFocus();
   });
@@ -74,7 +74,7 @@ describe('DropdownMenu', () => {
     expect(press.send).not.toHaveBeenCalled();
     for (const row of page.getByRole('menuitem').elements()) expect(row.getBoundingClientRect().height).toBeGreaterThanOrEqual(48);
     const menuBox = page.getByRole('menu').element();
-    await expect.poll(() => menuBox.closest('.tg-overlay')!.getAnimations({ subtree: true }).length).toBe(0);
+    await expect.poll(() => menuBox.closest('.ds-overlay')!.getAnimations({ subtree: true }).length).toBe(0);
     await expectNoAxeProblems(document.body);
     await userEvent.keyboard('{Escape}');
     expect(onOpenChange).toHaveBeenLastCalledWith(false);

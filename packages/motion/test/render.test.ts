@@ -1,77 +1,123 @@
-/**
- * Her dosya tarayıcıda açılır, beş anı markanın iskeletiyle aynı anda karşılaştırılır.
- * Bütün çeyrek kareler için: pnpm --filter @tofygo/motion compare
- */
+/** Her markanın her dosyası tarayıcıda açılır: boş kare yok, dosyalar aynı anda aynı duruşu çizer, azaltılmış harekette canlı SVG duran karededir. */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
-import { after, before, test } from 'node:test';
-import { fileURLToPath } from 'node:url';
-import pixelmatch from 'pixelmatch';
-import type { Browser, Page } from 'playwright';
-import type { PNG } from 'pngjs';
-import { type Cell, openBrowser, openPlayer, renderCells } from '../build/browser.ts';
-import { referenceSvg } from '../build/reference.ts';
-import type { MotionManifest } from '../src/types.ts';
-
-const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const text = (path: string): string => readFileSync(join(root, path), 'utf8');
-const manifest = JSON.parse(text('manifest.json')) as MotionManifest;
+import { createRequire } from 'node:module';
+import { join } from 'node:path';
+import { after, test } from 'node:test';
+import type { Page } from 'playwright';
+import { launch } from '../../icons/build/lib/browser.ts';
+import { packs } from './packs.ts';
 
 const SIZE = 512;
 /** Beş an: hareketin neresinde ve karenin hangi evresinde. Oynatıcı karenin tam başında çizmek zorunda değildir. */
 const moments = [[0.08, 0.5], [0.27, 0.25], [0.45, 0.002], [0.63, 0.75], [0.86, 0.5]] as const;
 const COLUMNS = moments.length;
-/** Biçim farkı, kenar yumuşatması hariç: 512 × 512'de en çok 80 piksel (on binde üç). */
-const SHAPE_LIMIT = 80;
-/** Kenar yumuşatması dahil: en çok yüzde bir. */
-const EDGE_LIMIT = SIZE * SIZE * 0.01;
+/** Aynı duruşun iki dosyası arasındaki belirgin fark, kenarlar dahil: en çok binde bir. */
+const LIMIT = Math.round(SIZE * SIZE * 0.001);
 
-const difference = (a: PNG, b: PNG, includeAA: boolean): number => pixelmatch(a.data, b.data, undefined, SIZE, SIZE, { threshold: 0.1, includeAA });
+/** Tek dosya: Lottie bir karede, SVG bir saniyede ya da PNG. */
+type Cell = { lottie: object; frame: number } | { svg: string; time?: number } | { png: string };
 
-let browser: Browser;
-let page: Page;
-before(async () => {
-  browser = await openBrowser();
-  page = await openPlayer(browser, SIZE, COLUMNS, 3);
-});
+const player = readFileSync(createRequire(import.meta.url).resolve('lottie-web/build/player/lottie_light.min.js'), 'utf8');
+const browser = await launch(['--force-color-profile=srgb']);
 after(() => browser.close());
+const open = async (columns: number, rows: number, reducedMotion: 'no-preference' | 'reduce'): Promise<Page> => {
+  const page = await browser.newPage({ viewport: { width: SIZE * columns, height: SIZE * rows }, reducedMotion });
+  await page.setContent(`<!doctype html><style>*{margin:0}body{display:grid;grid-template-columns:repeat(${columns},${SIZE}px);background:transparent}div,div>*{display:block;width:${SIZE}px;height:${SIZE}px;overflow:hidden}</style>`);
+  await page.addScriptTag({ content: player });
+  return page;
+};
+const [sheet, reduced] = [await open(COLUMNS, 3, 'no-preference'), await open(1, 1, 'reduce')];
 
-for (const entry of manifest.motions) {
-  test(`${entry.name}: Lottie ve canlı SVG iskeletle aynı çiziyor`, async (t) => {
-    const data = JSON.parse(text(`assets/${entry.files.lottie}`)) as object;
-    const svg = text(`assets/${entry.files.svg}`);
-    const frames = moments.map(([part, phase]) => Math.floor(part * entry.frames) + phase);
-    const images = await renderCells(page, SIZE, COLUMNS, [
-      ...frames.map((frame): Cell => ({ data, frame })),
-      ...frames.map((frame): Cell => ({ svg, time: frame / entry.fps })),
-      ...frames.map((frame): Cell => ({ svg: referenceSvg(entry, frame) })),
-    ]);
-    const compare = (offset: number): { shape: number; edge: number } => {
-      const pairs = frames.map((_, i) => [images[offset + i]!, images[2 * COLUMNS + i]!] as const);
-      return { shape: Math.max(...pairs.map(([a, b]) => difference(a, b, false))), edge: Math.max(...pairs.map(([a, b]) => difference(a, b, true))) };
-    };
-    const lottie = compare(0);
-    const live = compare(COLUMNS);
-    t.diagnostic(`kareler ${frames.join(', ')} · Lottie ${lottie.shape} px (kenarla ${lottie.edge}) · canlı SVG ${live.shape} px (kenarla ${live.edge})`);
-    // Boş iki resim de birbirine eşittir: çizimin gerçekten görünür olduğu ayrıca sayılır.
-    for (const image of images) assert.ok(image.data.some((v, i) => i % 4 === 3 && v > 0), 'boş kare');
-    for (const [kind, found] of Object.entries({ lottie, live })) {
-      assert.ok(found.shape <= SHAPE_LIMIT, `${kind}: ${found.shape} piksel biçim farkı`);
-      assert.ok(found.edge <= EDGE_LIMIT, `${kind}: kenarla ${found.edge} piksel fark`);
+/** Dosyaları yan yana çizer, ekran görüntüsünü verir. */
+async function draw(page: Page, cells: Cell[]): Promise<Buffer> {
+  const errors = await page.evaluate(async (list) => {
+    type Animation = { goToAndStop(frame: number, isFrame: boolean): void; addEventListener(name: string, listener: () => void): void };
+    const { lottie } = window as unknown as { lottie: { destroy(): void; loadAnimation(options: object): Animation } };
+    lottie.destroy();
+    document.body.replaceChildren();
+    const failed: string[] = [];
+    for (const cell of list) {
+      const box = document.body.appendChild(document.createElement('div'));
+      if ('png' in cell) {
+        const image = box.appendChild(new Image());
+        image.src = `data:image/png;base64,${cell.png}`;
+        await image.decode();
+      } else if ('svg' in cell) {
+        const file = new DOMParser().parseFromString(cell.svg, 'image/svg+xml');
+        if (file.querySelector('parsererror')) failed.push('SVG okunamadı');
+        // Gölge ağacı: aynı dosyanın kopyaları birbirinin kırpma yolunu kullanmasın.
+        const drawing = box.attachShadow({ mode: 'open' }).appendChild(document.importNode(file.documentElement, true)) as unknown as SVGSVGElement;
+        drawing.style.cssText = 'display:block;width:100%;height:100%';
+        if (cell.time !== undefined) {
+          drawing.pauseAnimations();
+          drawing.setCurrentTime(cell.time);
+          // Hareketi SMIL ile değil CSS ile yazan marka da olabilir.
+          for (const animation of drawing.getAnimations({ subtree: true })) {
+            animation.pause();
+            animation.currentTime = cell.time * 1000;
+          }
+        }
+      } else {
+        const animation = lottie.loadAnimation({ container: box, renderer: 'svg', loop: false, autoplay: false, animationData: structuredClone(cell.lottie) });
+        for (const event of ['data_failed', 'error']) animation.addEventListener(event, () => failed.push(`Lottie: ${event}`));
+        animation.goToAndStop(cell.frame, true);
+      }
     }
-  });
+    await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+    return failed;
+  }, cells);
+  assert.deepEqual(errors, []);
+  return page.screenshot({ omitBackground: true });
 }
 
-test('azaltılmış harekette canlı SVG her an en anlamlı karede durur', async () => {
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  try {
-    for (const names of [manifest.motions.slice(0, 10), manifest.motions.slice(10)]) {
-      const live = await renderCells(page, SIZE, COLUMNS, names.map((m) => ({ svg: text(`assets/${m.files.svg}`), time: (m.duration / 1000) * 0.7 })));
-      const still = await renderCells(page, SIZE, COLUMNS, names.map((m) => ({ svg: text(`assets/${m.files.still}`) })));
-      names.forEach((m, i) => assert.equal(difference(live[i]!, still[i]!, true), 0, m.name));
-    }
-  } finally {
-    await page.emulateMedia({ reducedMotion: null });
+/** Görüntüdeki her dosyada kaç piksel boyalı, `like` içinde sırası yazan dosyadan kaçı belirgin farklı (bir kanalı dörtte birden çok değişmiş)? */
+const measure = (shot: Buffer, like: number[]): Promise<{ painted: number; changed: number }[]> =>
+  sheet.evaluate(
+    async ([data, like, size, columns]) => {
+      const image = await createImageBitmap(await (await fetch(`data:image/png;base64,${data}`)).blob());
+      const context = new OffscreenCanvas(image.width, image.height).getContext('2d')!;
+      context.drawImage(image, 0, 0);
+      const pictures = like.map((_, i) => context.getImageData((i % columns) * size, Math.floor(i / columns) * size, size, size).data);
+      return pictures.map((own, i) => {
+        const other = pictures[like[i]!]!;
+        let [painted, changed] = [0, 0];
+        for (let at = 0; at < own.length; at += 4) {
+          const [a, b] = [own[at + 3]!, other[at + 3]!];
+          let far = Math.abs(a - b);
+          for (let channel = at; channel < at + 3; channel++) far = Math.max(far, Math.abs(own[channel]! * a - other[channel]! * b) / 255);
+          painted += Number(a > 0);
+          changed += Number(far > 64);
+        }
+        return { painted, changed };
+      });
+    },
+    [shot.toString('base64'), like, SIZE, COLUMNS] as const,
+  );
+
+for (const { name: pack, dir, manifest } of packs)
+  for (const { name, files, fps, frames, stillFrame, duration } of manifest.motions) {
+    const read = (path: string): Buffer => readFileSync(join(dir, 'assets', path));
+    const live = read(files.svg).toString();
+    const still: Cell = { svg: read(files.still).toString() };
+
+    test(`${pack}, ${name}: dosyalar açılıyor, boş kare yok, hepsi aynı duruşu çiziyor`, async (t) => {
+      const lottie = JSON.parse(read(files.lottie).toString()) as object;
+      // Bir kez oynayan harekette en anlamlı kare sonuncu olabilir: çizilen son an, bitişin hemen öncesidir.
+      const pose = Math.min(stillFrame, frames - 0.002);
+      const at = [pose, ...moments.map(([part, phase]) => Math.floor(part * frames) + phase)];
+      const cells: Cell[] = [still, { png: read(files.png).toString('base64') }, ...at.flatMap((frame): Cell[] => [{ lottie, frame }, { svg: live, time: frame / fps }])];
+      const kinds = ['duran SVG', 'PNG', ...at.flatMap((frame) => [`Lottie ${frame}. kare`, `canlı SVG ${frame}. kare`])];
+      // En anlamlı kare duran SVG ile, öbür beş anın canlı SVG'si aynı andaki Lottie ile karşılaştırılır.
+      const found = await measure(await draw(sheet, cells), cells.map((_, i) => (i < 4 ? 0 : i - (i % 2))));
+      const worst = found.reduce((most, { changed }, i) => (changed > found[most]!.changed ? i : most), 0);
+      t.diagnostic(`en büyük fark: ${kinds[worst]}, ${found[worst]!.changed} px (sınır ${LIMIT})`);
+      assert.deepEqual(kinds.filter((_, i) => found[i]!.painted === 0), [], 'boş kare');
+      assert.deepEqual(kinds.filter((_, i) => found[i]!.changed > LIMIT), [], `başka duruş çiziyor: farkı ${LIMIT} pikselden çok`);
+    });
+
+    test(`${pack}, ${name}: azaltılmış harekette canlı SVG duran kareyle piksel piksel aynı`, async () => {
+      const expected = await draw(reduced, [still]);
+      for (const part of [0, 0.3, 0.7]) assert.ok((await draw(reduced, [{ svg: live, time: (part * duration) / 1000 }])).equals(expected), `${part * duration} ms`);
+    });
   }
-});

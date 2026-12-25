@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react';
 import { StyleSheet, Text, TextInput, View, type TextInputInstance } from 'react-native';
-import { NumberPadTexts, realLimit, useControllableState, useMessages, type NumberPadProps as CoreNumberPadProps, type NumberPadSize } from '@tofygo/core';
-import { BackspaceIcon, CheckIcon } from '@tofygo/icons';
+import { NumberPadTexts, realLimit, useControllableState, useMessages, type NumberPadProps as CoreNumberPadProps, type NumberPadSize } from '@ds/core';
+import { BackspaceIcon, CheckIcon } from '@ds/icons';
 import { Icon } from '../Icon/Icon.tsx';
-import { useTokens } from '../TofyProvider/context.ts';
+import { useTokens } from '../AppProvider/context.ts';
 import { useAnnounceChange } from '../internal/announce.ts';
 import { useUpTo } from '../internal/container.tsx';
 import { useDisabled } from '../internal/disabled.ts';
@@ -11,6 +11,7 @@ import { bareInput, useFieldInput } from '../internal/field-input.ts';
 import { FieldBox, FieldShell, useFieldLabel } from '../internal/field.tsx';
 import { InkContext } from '../internal/ink.ts';
 import type { NativeProps } from '../internal/native-props.ts';
+import { usePill } from '../internal/pill.ts';
 import { PressBox } from '../internal/press.tsx';
 
 export interface NumberPadProps extends CoreNumberPadProps, Omit<NativeProps, 'ref'> {
@@ -104,14 +105,14 @@ interface KeyProps {
 function Key({ label, look, size, inactive, onPress, children }: KeyProps) {
   const token = useTokens().numberPad;
   const colors = look ? token.submit : token;
+  const { radius } = usePill(undefined, token.key[size], token.radius[size]);
   return (
     <PressBox
       onPress={onPress}
       inactive={inactive}
-      sound={look ? 'button' : 'tap'}
-      haptic={look ? 'press' : 'tap'}
+      moment={look ? 'press' : 'tap'}
       pressedFill={colors.pressed}
-      radius={token.radius[size]}
+      radius={radius}
       aria-label={label}
       style={[styles.key, { minHeight: token.key[size], backgroundColor: inactive ? token.disabled.fill : colors.fill }]}
     >

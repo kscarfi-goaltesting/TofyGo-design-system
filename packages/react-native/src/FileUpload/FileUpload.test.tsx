@@ -1,5 +1,5 @@
 import { userEvent, waitFor } from '@testing-library/react-native';
-import { resetWarnings, type PickedFile, type UploadItem } from '@tofygo/core';
+import { resetWarnings, type PickedFile, type UploadItem } from '@ds/core';
 import { render } from '../../test/render.tsx';
 import { FileUpload } from './FileUpload.tsx';
 
@@ -10,7 +10,7 @@ const file = (name: string, bytes = 2048): PickedFile => ({ name, bytes, uri: `f
 const items: UploadItem[] = [
   { id: 'a', name: 'grade-3.csv', bytes: 2048, state: 'done' },
   { id: 'b', name: 'grade-4.csv', bytes: 4096, state: 'loading', progress: 0.5 },
-  { id: 'c', name: 'grade-5.csv', bytes: 4096, state: 'not-yet' },
+  { id: 'c', name: 'grade-5.csv', bytes: 4096, state: 'failed' },
 ];
 
 describe('FileUpload', () => {

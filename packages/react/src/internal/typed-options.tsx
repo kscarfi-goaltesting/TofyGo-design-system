@@ -4,7 +4,7 @@ import { destroyAnnouncer } from 'react-aria/private/live-announcer/LiveAnnounce
 import { ListBoxContext, ListStateContext } from 'react-aria-components/ListBox';
 import { PopoverContext } from 'react-aria-components/Popover';
 import { ComboBoxStateContext } from 'react-aria-components/ComboBox';
-import { ComboboxTexts, useMessages, type ControlSize } from '@tofygo/core';
+import { ComboboxTexts, useMessages, type ControlSize } from '@ds/core';
 import { optionSizes } from './option-list.tsx';
 import { AnchoredLayer } from './overlay.tsx';
 import { PreviewContext } from './preview.ts';
@@ -13,7 +13,7 @@ import { PreviewContext } from './preview.ts';
 export function useFieldBox() {
   const box = useRef<HTMLElement>(null);
   const attach = useCallback((control: HTMLElement | null) => {
-    box.current = control?.closest<HTMLElement>('.tg-field__box') ?? null;
+    box.current = control?.closest<HTMLElement>('.ds-field__box') ?? null;
   }, []);
   return [box, attach] as const;
 }
@@ -50,7 +50,7 @@ export function OptionLayer({ box, title, size, more, children }: OptionLayerPro
   // Belge görünümünde birkaç liste yan yana açık durur. Alana bağlansalar her biri ötekini okuyucudan gizlerdi: liste orada tek başınadır.
   if (preview)
     return (
-      <AnchoredLayer list className="tg-option-list" size={optionSizes[size]} title={title} anchor={{ ref: box, isOpen: true, onOpenChange: () => {} }}>
+      <AnchoredLayer list className="ds-option-list" size={optionSizes[size]} title={title} anchor={{ ref: box, isOpen: true, onOpenChange: () => {} }}>
         <ListStateContext value={null}>
           <ListBoxContext value={null}>{children}</ListBoxContext>
         </ListStateContext>
@@ -58,9 +58,9 @@ export function OptionLayer({ box, title, size, more, children }: OptionLayerPro
     );
   return (
     <PopoverContext value={{ ...popover, style: { '--trigger-width': `${width}px` } as CSSProperties }}>
-      <AnchoredLayer stay list className="tg-option-list" size={optionSizes[size]} title={title} placement="bottom start" anchor={{ ref: box, isOpen, onOpenChange: (open) => !open && state.close() }}>
+      <AnchoredLayer stay list className="ds-option-list" size={optionSizes[size]} title={title} placement="bottom start" anchor={{ ref: box, isOpen, onOpenChange: (open) => !open && state.close() }}>
         {children}
-        {more && <span className="tg-option-list__notice">{messages.more}</span>}
+        {more && <span className="ds-option-list__notice">{messages.more}</span>}
       </AnchoredLayer>
     </PopoverContext>
   );
@@ -80,7 +80,7 @@ export function OptionStatus({ field, loading, empty, more }: Pick<OptionLayerPr
   }, [open, count]);
   return (
     // İşaret, React Aria'nın sayfayı gizlerken bu bölgeyi açık bırakmasını sağlar.
-    <span className="tg-hidden" role="status" data-live-announcer="">
+    <span className="ds-hidden" role="status" data-live-announcer="">
       {!open ? '' : count > 0 ? (more ? messages.more : messages.results(count)) : loading ? messages.loading : empty}
     </span>
   );

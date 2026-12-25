@@ -47,7 +47,7 @@ export function useUploadText({ accept, multiple = false, maxBytes, files = [], 
     },
     clear: () => setRefused(undefined),
     /** Alınmayan dosya varsa uygulamanın cümlesinin yerine o yazar. */
-    result: refused ? ({ status: 'not-yet', message: refused } as const) : { status, message },
+    result: refused ? ({ status: 'danger', message: refused } as const) : { status, message },
     /** Yanındaki yazı: beklerken "1.2 / 2.4 MB", sonra "2.4 MB". */
     sizeOf: ({ bytes, state, progress }: UploadItem) => {
       if (bytes === undefined) return undefined;

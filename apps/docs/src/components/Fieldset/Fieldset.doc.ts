@@ -11,9 +11,9 @@ export default {
   anatomy: {
     story: 'Default',
     parts: [
-      { name: 'Başlık', selector: '.tg-fieldset__legend', text: 'Grubun adı. Ekran okuyucu her alandan önce onu söyler.' },
-      { name: 'Açıklama', selector: '.tg-fieldset__description', text: 'İsteğe bağlı tek cümle.' },
-      { name: 'Alanlar', selector: '.tg-fieldset__fields', text: 'Aralarında 24 px boşluk vardır.' },
+      { name: 'Başlık', selector: '.ds-fieldset__legend', text: 'Grubun adı. Ekran okuyucu her alandan önce onu söyler.' },
+      { name: 'Açıklama', selector: '.ds-fieldset__description', text: 'İsteğe bağlı tek cümle.' },
+      { name: 'Alanlar', selector: '.ds-fieldset__fields', text: 'Aralarında 24 px boşluk vardır.' },
     ],
   },
   rules: [
@@ -29,7 +29,13 @@ export default {
     { topic: 'Uzun metin', text: 'Başlık ve açıklama alt satıra iner, kesilmez.' },
     { topic: 'Boş hâl', text: 'Yoktur: içinde alan olmayan grup konmaz.' },
   ],
-  motion: { moments: [] },
+  motion: {
+    story: 'Checking',
+    moments: [
+      { when: 'Sonuç gelince', what: 'Cümle alanların altından iner ve belirir, ikonu bir kez oturur. Grubun kendisi durur.', tokens: ['motion.place', 'motion.fade'] },
+      { when: 'Düzelince', what: 'Cümle geldiği yere döner ve solar.', tokens: ['motion.close'] },
+    ],
+  },
   writing: {
     rules: ['Başlık bir addır, cümle değildir.', 'İçindeki etiketler başlığı yinelemez.'],
     examples: [

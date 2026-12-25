@@ -19,5 +19,16 @@ name: Storybook listesi açılır, aranan hikâye gelir
 - inputText: sheet
 - takeScreenshot: storybook-2-liste
 - tapOn: Sheet, .*
+# Liste açık kalır. Android arkasındaki hikâyeyi de okur, iPhone okumaz: orada liste aşağı çekilir.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - waitForAnimationToEnd
+      - swipe:
+          start: 50%, 27%
+          end: 50%, 95%
+          duration: 500
+      - waitForAnimationToEnd
 - assertVisible: New words
 - takeScreenshot: storybook-3-hikaye

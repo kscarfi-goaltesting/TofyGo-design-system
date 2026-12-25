@@ -1,4 +1,4 @@
-import { LetterTileTexts, useMessages, type LetterTileProps as CoreLetterTileProps } from '@tofygo/core';
+import { LetterTileTexts, useMessages, type LetterTileProps as CoreLetterTileProps } from '@ds/core';
 import { LetterBox } from '../internal/letter.tsx';
 import { withWord } from '../internal/spoken.tsx';
 import type { WebProps } from '../internal/web-props.ts';

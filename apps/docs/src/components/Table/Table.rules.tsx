@@ -1,4 +1,4 @@
-import { DescriptionList, Table } from '@tofygo/ui';
+import { DescriptionList, Table } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 interface Row {

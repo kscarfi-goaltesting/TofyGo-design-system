@@ -1,14 +1,18 @@
 // İkonları kurallara göre denetler.
-// pnpm icons:check                 bütün ikonlar
-// pnpm icons:check paw-trail       tek ikon; en yakın 12 Solar ikonuyla sheets/paw-trail.png basar
+// pnpm icons:check                 bütün ikonlar, varsayılan markanın çizimleriyle
+// pnpm icons:check --marka <ad>    başka bir markanın çizimleriyle
+// pnpm icons:check emblem-trail    tek ikon; en yakın 12 Solar ikonuyla sheets/emblem-trail.png basar
 // pnpm icons:check slow --solar turtle,scooter   karşılaştırmaya bu Solar ikonlarını da koyar
 // pnpm icons:check --ayrinti       marka ve Solar ikonlarının uyarılarını da yazar
 import { mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
-import { launch } from './lib/browser.ts';
-import { help, tryArgs } from './lib/entry.ts';
-import { buildIcon, readManifest, root, type BuiltIcon } from './lib/icons.ts';
+import { defaultBrand } from '../../brand/build/read.ts';
+import { loadTokens } from '../../tokens/build/load.ts';
+import { lookOf } from './generate.ts';
+import { launch, pageColors } from './lib/browser.ts';
+import { brandOf, help, tryArgs } from './lib/entry.ts';
+import { buildIcon, iconKit, readManifest, root, type BuiltIcon } from './lib/icons.ts';
 import { inkRatio } from './lib/raster.ts';
 import { inspect, maskOf, weakSpots, type Finding, type Metrics } from './lib/rules.ts';
 import { nearestSolar, solarSet, solarSvg } from './lib/solar.ts';
@@ -17,7 +21,7 @@ import { untouched } from './lib/template.ts';
 
 const comma = (n: number, digits = 1) => n.toFixed(digits).replace('.', ',');
 const mean = (list: readonly number[]) => (list.length ? list.reduce((a, b) => a + b, 0) / list.length : 0);
-const sourceName = { tofygo: 'TofyGo', solar: 'Solar', new: 'Yeni çizim' } as const;
+const sourceName = { brand: 'Marka', solar: 'Solar', new: 'Yeni çizim' } as const;
 
 const line = (name: string, f: Finding) =>
   `  ${f.level === 'error' ? 'HATA ' : 'uyarı'}  ${name.padEnd(18)} ${f.message}`;
@@ -40,7 +44,9 @@ async function comparison(
   asked: readonly string[],
   solarInk: number,
 ): Promise<string> {
-  const svg = staticSvg(icon.data);
+  const tokens = await loadTokens({ brand: values.marka });
+  const svg = staticSvg(icon.data, lookOf(tokens));
+  const [light, dark] = [pageColors(tokens, 'light'), pageColors(tokens, 'dark')];
   const set = solarSet();
   const wanted = asked.map((id) => {
     const body = set[`${id}-bold`]?.body;
@@ -56,18 +62,18 @@ async function comparison(
   const row = ([label, value, limit]: [string, string, string]) =>
     `<tr><th>${label}</th><td>${value}</td><td>${limit}</td></tr>`;
   const html = `<!doctype html><meta charset="utf-8"><style>
-    body{margin:0;padding:32px;width:1216px;background:#fff;color:#3A2462;font:15px/1.45 system-ui,sans-serif}
+    body{margin:0;padding:32px;width:1216px;background:${light.ground};color:${light.text};font:15px/1.45 system-ui,sans-serif}
     h1{font-size:26px;margin:0 0 20px} h2{font-size:17px;margin:32px 0 12px}
     .top{display:flex;gap:40px;align-items:flex-start}
-    .grid{position:relative;width:288px;height:288px;flex:none;background-image:linear-gradient(#E7DDF9 1px,transparent 1px),linear-gradient(90deg,#E7DDF9 1px,transparent 1px);background-size:12px 12px}
+    .grid{position:relative;width:288px;height:288px;flex:none;background-image:linear-gradient(${light.line} 1px,transparent 1px),linear-gradient(90deg,${light.line} 1px,transparent 1px);background-size:12px 12px}
     .grid>svg,.grid>span svg{position:absolute;inset:0;width:288px;height:288px}
-    .grid::after{content:"";position:absolute;inset:24px;border:1px dashed #8350DA}
+    .grid::after{content:"";position:absolute;inset:24px;border:1px dashed ${light.mark}}
     .sizes{display:flex;gap:20px;align-items:flex-end;padding:20px;border-radius:16px}
-    .dark{background:#1B1030;color:#F7F5FF;margin-top:12px}
-    table{border-collapse:collapse;font-size:15px} th,td{text-align:left;padding:4px 20px 4px 0;font-weight:400} td{font-variant-numeric:tabular-nums} td+td{color:#6B5A8C}
+    .dark{background:${dark.ground};color:${dark.text};margin-top:12px}
+    table{border-collapse:collapse;font-size:15px} th,td{text-align:left;padding:4px 20px 4px 0;font-weight:400} td{font-variant-numeric:tabular-nums} td+td{color:${light.soft}}
     .row{display:grid;grid-template-columns:repeat(13,1fr);gap:16px 6px}
     .cell{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;font-size:12px;line-height:1.25;overflow-wrap:anywhere}
-    .cell:first-child{font-weight:700} .cell small{color:#6B5A8C;font-weight:400}
+    .cell:first-child{font-weight:700} .cell small{color:${light.soft};font-weight:400}
     .px24 svg{width:24px;height:24px;display:block} canvas{width:72px;height:72px;image-rendering:pixelated}
     ul{margin:12px 0 0;padding-left:20px}
   </style>
@@ -104,18 +110,18 @@ async function comparison(
   const browser = await launch();
   const page = await browser.newPage({ viewport: { width: 1280, height: 400 }, deviceScaleFactor: 2 });
   await page.setContent(html);
-  await page.evaluate(async (list) => {
+  await page.evaluate(async ({ list, color }) => {
     await Promise.all(
       list.map(async (text, i) => {
         const img = new Image();
         img.width = img.height = 24;
-        const sized = text.replace('<svg', '<svg width="24" height="24" color="#3A2462"');
+        const sized = text.replace('<svg', `<svg width="24" height="24" color="${color}"`);
         img.src = `data:image/svg+xml,${encodeURIComponent(sized)}`;
         await img.decode();
         document.querySelector<HTMLCanvasElement>(`canvas[data-i="${i}"]`)!.getContext('2d')!.drawImage(img, 0, 0, 24, 24);
       }),
     );
-  }, cells.map((c) => c.svg));
+  }, { list: cells.map((c) => c.svg), color: light.text });
   const path = fileURLToPath(new URL(`${icon.entry.name}.png`, dir));
   await page.screenshot({ path, fullPage: true });
   await browser.close();
@@ -130,15 +136,17 @@ const { values, positionals } = tryArgs(() =>
       ayrinti: { type: 'boolean', default: false },
       goruntu: { type: 'boolean', default: true },
       solar: { type: 'string', default: '' },
+      marka: { type: 'string', default: defaultBrand },
     },
     allowNegative: true,
   }),
 );
 // Çizilemeyen ikon kendi satırında yazılır, ötekilerin denetimini durdurmaz.
 const { icons: entries } = readManifest();
+const kit = iconKit(brandOf(values.marka));
 const broken: { name: string; message: string }[] = [];
 const icons: BuiltIcon[] = [];
-for (const entry of entries) await buildIcon(entry).then((icon) => icons.push(icon), (error: Error) => broken.push({ name: entry.name, message: error.message }));
+for (const entry of entries) await buildIcon(entry, kit).then((icon) => icons.push(icon), (error: Error) => broken.push({ name: entry.name, message: error.message }));
 const missing = positionals.filter((n) => !entries.some(({ name }) => name === n));
 if (missing.length) {
   console.error(`Listede yok: ${missing.join(', ')}. Adlar source/icons.json içinde.`);
@@ -156,14 +164,14 @@ for (const { name, message } of unbuilt) console.log(`  HATA   ${name.padEnd(18)
 let hidden = 0;
 for (const { icon, findings } of results)
   for (const f of findings) {
-    const quiet = f.level === 'warning' && icon.entry.source !== 'new' && !values.ayrinti && !positionals.length;
+    const quiet = f.level === 'warning' && icon.source !== 'new' && !values.ayrinti && !positionals.length;
     if (quiet) hidden++;
     else console.log(line(icon.entry.name, f));
   }
 
 if (positionals.length) {
   const asked = values.solar.split(',').filter(Boolean);
-  const solarInk = mean(icons.filter((i) => i.entry.source === 'solar').map((i) => inkRatio(maskOf(i, 4)) * 100));
+  const solarInk = mean(icons.filter((i) => i.source === 'solar').map((i) => inkRatio(maskOf(i, 4)) * 100));
   for (const { icon, metrics: m, findings } of results) {
     console.log(
       `  ${icon.entry.name}: mürekkep %${comma(m.ink)}, gövde ${comma(m.body)}, pay ${comma(m.padding, 2)}, ${m.bytes} bayt`,
@@ -172,8 +180,8 @@ if (positionals.length) {
   }
 } else {
   console.log('\n  Kaynak       Adet  Mürekkep  Gövde  Kenar payı');
-  for (const source of ['tofygo', 'solar', 'new'] as const) {
-    const of = results.filter((r) => r.icon.entry.source === source);
+  for (const source of ['brand', 'solar', 'new'] as const) {
+    const of = results.filter((r) => r.icon.source === source);
     console.log(
       `  ${sourceName[source].padEnd(11)} ${String(of.length).padStart(5)}  ${`%${comma(mean(of.map((r) => r.metrics.ink)))}`.padStart(8)}  ${comma(mean(of.map((r) => r.metrics.body))).padStart(5)}  ${comma(mean(of.map((r) => r.metrics.padding)), 2).padStart(10)}`,
     );

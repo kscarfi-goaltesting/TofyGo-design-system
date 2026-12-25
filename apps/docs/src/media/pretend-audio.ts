@@ -1,4 +1,4 @@
-import type { CreateAudio } from '@tofygo/ui';
+import type { CreateAudio } from '@ds/ui';
 
 /** Hikâyelerin çalıcısı: ses dosyası istemez, bir kelime kadar "çalar" ve biter. Uygulama kendi çalıcısını verir. */
 export const pretendAudio: CreateAudio = (_source, emit) => {

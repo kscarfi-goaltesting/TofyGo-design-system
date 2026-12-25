@@ -1,4 +1,4 @@
-import { enMessages, trMessages } from '@tofygo/core';
+import { enMessages, trMessages } from '@ds/core';
 import { List, Table } from '../doc/kit.tsx';
 import { DocLink, Hero, Page, Section } from '../doc/layout.tsx';
 import { gestures, resultText, sayEnglish, sayTurkish, subjects } from './screen-reader.ts';
@@ -11,7 +11,7 @@ export function ScreenReaderPage() {
   return (
     <Page
       hero={
-        <Hero tone="mint" group="Temeller" title="Ekran okuyucu denetimi">
+        <Hero tone="success" group="Temeller" title="Ekran okuyucu denetimi">
           <p>VoiceOver ve TalkBack ile elle bakılacak liste: ne yapılır, ne duyulur.</p>
         </Hero>
       }

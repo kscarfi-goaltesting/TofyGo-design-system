@@ -1,33 +1,41 @@
 import { useState } from 'react';
-import { TrashIcon } from '@tofygo/icons';
-import { Button, Dialog, Stack, Text } from '@tofygo/ui';
+import { Button, Dialog, Stack, TextField } from '@ds/ui';
 
 export default function Example() {
   const [open, setOpen] = useState(false);
-  const [deleted, setDeleted] = useState(false);
-  if (deleted) return <Text>Class 4B is deleted.</Text>;
+  const [name, setName] = useState('Class 4B');
+  const [draft, setDraft] = useState(name);
+  const start = () => {
+    setDraft(name);
+    setOpen(true);
+  };
+  const save = () => {
+    setName(draft.trim());
+    setOpen(false);
+  };
   return (
     <Stack gap="sm" align="start">
-      <Button variant="secondary" icon={TrashIcon} onPress={() => setOpen(true)}>
-        Delete class
+      <Button variant="secondary" onPress={start}>
+        Rename class
       </Button>
       <Dialog
         open={open}
         onOpenChange={setOpen}
-        size="sm"
-        title="Delete Class 4B?"
-        description="Its reports are deleted too. This cannot be undone."
+        title={`New name for ${name}`}
+        description="Children see the new name."
         actions={
           <>
             <Button variant="secondary" size="md" onPress={() => setOpen(false)}>
-              Keep class
+              Cancel
             </Button>
-            <Button variant="critical" size="md" icon={TrashIcon} onPress={() => setDeleted(true)}>
-              Delete class
+            <Button size="md" disabled={!draft.trim()} onPress={save}>
+              Save name
             </Button>
           </>
         }
-      />
+      >
+        <TextField label="Class name" value={draft} onChange={setDraft} />
+      </Dialog>
     </Stack>
   );
 }

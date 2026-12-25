@@ -1,4 +1,4 @@
-import { clampNumber, ratioOf } from './number-input.ts';
+import { clampNumber, ratioOf } from './number.ts';
 
 /** Hazır metinlerin dili. */
 export type Locale = 'en' | 'tr';

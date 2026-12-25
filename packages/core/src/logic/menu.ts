@@ -32,10 +32,10 @@ export function menuGroups(entries: readonly MenuEntry[]): MenuGroup[] {
       continue;
     }
     const isChoice = entry.selected !== undefined;
-    const isCritical = entry.tone === 'critical';
+    const isDanger = entry.tone === 'danger';
     const last = open?.items.at(-1);
-    if (!open || (last && (open.isChoice !== isChoice || (last.tone === 'critical') !== isCritical))) {
-      if (last?.tone === 'critical' && !isCritical) warnOnce(`menu:${last.id}`, `Silme maddesi menünün sonunda durur: "${last.label}" satırından sonra "${entry.label}" geliyor.`);
+    if (!open || (last && (open.isChoice !== isChoice || (last.tone === 'danger') !== isDanger))) {
+      if (last?.tone === 'danger' && !isDanger) warnOnce(`menu:${last.id}`, `Silme maddesi menünün sonunda durur: "${last.label}" satırından sonra "${entry.label}" geliyor.`);
       open = { id: `${entry.id}-group`, isChoice, items: [] };
       groups.push(open);
     }

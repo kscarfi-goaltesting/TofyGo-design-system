@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
-import type { IconData } from '@tofygo/icons';
+import type { IconData } from '@ds/icons';
 import type { CommonProps, MessageTone } from './shared.ts';
 
-/** Sayfanın içinde duran bilgi. Tofy burada görünmez. */
+/** Sayfanın içinde duran bilgi. Karakter burada görünmez. */
 export interface AlertProps extends CommonProps {
   /** Ne olduğu. İkonla birlikte anlamı taşır. */
   title: string;
@@ -12,8 +12,8 @@ export interface AlertProps extends CommonProps {
   tone?: MessageTone | undefined;
   /** Verilmezse tonun kendi ikonu kullanılır. */
   icon?: IconData | undefined;
-  /** Yapılacak iş. */
+  /** Sorunu çözen tek buton ya da bağlantı. Kutunun içinde durur. */
   action?: ReactNode | undefined;
-  /** Sonradan ortaya çıkıyorsa `true`: ekran okuyucu söyler. */
+  /** Sonradan ortaya çıkıyorsa `true`: ekran okuyucu söyler, kutu yumuşak gelir ve gider. */
   live?: boolean | undefined;
 }

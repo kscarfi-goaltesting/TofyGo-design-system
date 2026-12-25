@@ -6,8 +6,9 @@ export const recipe = `import { circle, defineIcon, squircle } from '../build/li
 
 // Ne anlatıyor? Bir cümleyle yaz.
 // Izgara 24 × 24. Kenar payı 2, en ince çizgi 2 (temel işarette 3), en dar boşluk 1,5 birim.
-// Parçalar: rect, squircle, circle, ellipse, polygon, stroke, arcStroke, ring, paw, stamp, path('M…').
-// Hazır çizimden başlamak için: solar('bell'), brand('listen'). "Kapalı" hâli için: slash([...]).
+// Parçalar: rect, squircle, circle, ellipse, polygon, stroke, arcStroke, ring, stamp, path('M…').
+// Hazır çizimden başlamak için: solar('bell'). "Kapalı" hâli için: slash([...]).
+// Markanın amblemi ya da kendi ikonu gerekiyorsa işlev ver: defineIcon(({ emblem, drawnPart }) => ({ layers: [...] })).
 export default defineIcon({
   layers: [{ add: squircle(2, 2, 20, 20), cut: circle(12, 12, 4) }],
 });

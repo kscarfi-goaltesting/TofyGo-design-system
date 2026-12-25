@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isWalked, journeyRoad, printsPerRoad, tofySpot, type Road } from '../src/logic/journey-path.ts';
+import { isWalked, journeyRoad, printsPerRoad, characterSpot, type Road } from '../src/logic/journey-path.ts';
 
 const counts = [1, 2, 3, 4, 5, 6, 7, 8, 9, 12];
 const roads = counts.flatMap((count) => (['tall', 'wide'] as const).map((shape): [string, Road] => [`${shape}, ${count} durak`, journeyRoad(count, shape)]));
@@ -41,17 +41,17 @@ describe('haritanın yolu', () => {
     expect([full(6), full(12)]).toEqual([0.5, 0.5]);
   });
 
-  it.each(roads)('%s: damgalı durakta Tofy damganın ortasında durmaz', (_, road) => {
+  it.each(roads)('%s: damgalı durakta karakter damganın ortasında durmaz', (_, road) => {
     road.stops.forEach((place, index) => {
-      const spot = tofySpot(road, { at: index, to: null, step: 0, reached: road.stops.length, ratio: 0 }, printsPerRoad);
+      const spot = characterSpot(road, { at: index, to: null, step: 0, reached: road.stops.length, ratio: 0 }, printsPerRoad);
       expect(far(spot, place)).toBeGreaterThan(road.stop * 0.7);
       expect(spot.x).toBeGreaterThan(0);
       expect(spot.x).toBeLessThan(road.width);
     });
   });
 
-  describe('damgalı durakta Tofy', () => {
-    /** Tofy karesinin içinde çizilen beden: iki yanı, üstü ve altı saydamdır. */
+  describe('damgalı durakta karakter', () => {
+    /** Karakterin karesinde çizilen beden: iki yanı, üstü ve altı saydamdır. */
     const body = { side: 0.25, top: 0.37, bottom: 0.42 };
     /** Ad durağın altında başlar; en çok durağın 1,75 katı genişler. */
     const nameWidth = 1.75;
@@ -72,13 +72,13 @@ describe('haritanın yolu', () => {
           return { left: x - (road.stop * nameWidth) / 2, right: x + (road.stop * nameWidth) / 2, top, bottom: top + (line * text * lines) / scale };
         });
         road.stops.forEach((_, index) => {
-          const { x, y } = tofySpot(road, { at: index, to: null, step: 0, reached: count, ratio: 0 }, printsPerRoad);
-          const tofy = { left: x - side * body.side, right: x + side * body.side, top: y - side * body.top, bottom: y + side * body.bottom };
-          for (const print of road.prints.flat()) expect(reach(tofy, print)).toBeGreaterThanOrEqual(road.print / 2);
-          for (const place of road.stops) expect(reach(tofy, place)).toBeGreaterThanOrEqual(road.stop / 2);
-          for (const name of names) expect(apart(tofy, name)).toBe(true);
-          // Son durağın altında yer yoktur: Tofy adın altına inmez.
-          expect(tofy.bottom).toBeLessThanOrEqual(names.at(-1)!.bottom + 1);
+          const { x, y } = characterSpot(road, { at: index, to: null, step: 0, reached: count, ratio: 0 }, printsPerRoad);
+          const character = { left: x - side * body.side, right: x + side * body.side, top: y - side * body.top, bottom: y + side * body.bottom };
+          for (const print of road.prints.flat()) expect(reach(character, print)).toBeGreaterThanOrEqual(road.print / 2);
+          for (const place of road.stops) expect(reach(character, place)).toBeGreaterThanOrEqual(road.stop / 2);
+          for (const name of names) expect(apart(character, name)).toBe(true);
+          // Son durağın altında yer yoktur: karakter adın altına inmez.
+          expect(character.bottom).toBeLessThanOrEqual(names.at(-1)!.bottom + 1);
         });
       }
     });
@@ -88,12 +88,12 @@ describe('haritanın yolu', () => {
         const road = journeyRoad(count, 'wide');
         const side = road.stop * 0.9;
         road.stops.forEach((_, index) => {
-          const { x, y } = tofySpot(road, { at: index, to: null, step: 0, reached: count, ratio: 0 }, printsPerRoad);
-          const tofy = { left: x - side * body.side, right: x + side * body.side, top: y - side * body.top, bottom: y + side * body.bottom };
-          for (const print of road.prints.flat()) expect(reach(tofy, print)).toBeGreaterThanOrEqual(road.print / 2 - 2);
-          for (const place of road.stops) expect(reach(tofy, place)).toBeGreaterThanOrEqual(road.stop / 2 - 8);
+          const { x, y } = characterSpot(road, { at: index, to: null, step: 0, reached: count, ratio: 0 }, printsPerRoad);
+          const character = { left: x - side * body.side, right: x + side * body.side, top: y - side * body.top, bottom: y + side * body.bottom };
+          for (const print of road.prints.flat()) expect(reach(character, print)).toBeGreaterThanOrEqual(road.print / 2 - 2);
+          for (const place of road.stops) expect(reach(character, place)).toBeGreaterThanOrEqual(road.stop / 2 - 8);
           // "New York" iki kat yazıda 160 birimdir.
-          for (const place of road.stops) expect(apart(tofy, { left: place.x - 80, right: place.x + 80, top: place.y + road.stop / 2 + textGap, bottom: place.y + road.stop / 2 + textGap + line * 2 })).toBe(true);
+          for (const place of road.stops) expect(apart(character, { left: place.x - 80, right: place.x + 80, top: place.y + road.stop / 2 + textGap, bottom: place.y + road.stop / 2 + textGap + line * 2 })).toBe(true);
         });
       }
     });

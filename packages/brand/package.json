@@ -1,0 +1,59 @@
+{
+  "name": "@ds/brand",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Markanın kod tarafı: adı, amblemi, karakteri, logosu ve kendi cümleleri. Marka klasöründen üretilir.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./messages": "./src/messages.ts",
+    "./names": "./src/names.ts",
+    "./letters": "./src/letters.ts",
+    "./language.json": "./generated/language.json",
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "./messages": {
+        "types": "./dist/messages.d.ts",
+        "default": "./dist/messages.js"
+      },
+      "./names": {
+        "types": "./dist/names.d.ts",
+        "default": "./dist/names.js"
+      },
+      "./letters": {
+        "types": "./dist/letters.d.ts",
+        "default": "./dist/letters.js"
+      },
+      "./language.json": "./generated/language.json",
+      "./package.json": "./package.json"
+    }
+  },
+  "files": [
+    "dist",
+    "generated"
+  ],
+  "scripts": {
+    "generate": "node build/cli.ts",
+    "build": "tsdown",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "node --test \"test/*.test.ts\""
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "@types/pngjs": "catalog:",
+    "harfbuzzjs": "catalog:",
+    "playwright": "catalog:",
+    "pngjs": "catalog:",
+    "subset-font": "catalog:",
+    "tsdown": "catalog:",
+    "typescript": "catalog:"
+  }
+}

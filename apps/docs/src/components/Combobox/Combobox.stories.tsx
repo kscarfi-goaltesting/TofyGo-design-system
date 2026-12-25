@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
-import { comboboxSizes, searchItems, type ChoiceOption } from '@tofygo/core';
-import { Combobox, Grid, OverlayPreview, Stack } from '@tofygo/ui';
+import { comboboxSizes, searchItems, type ChoiceOption } from '@ds/core';
+import { Combobox, Grid, OverlayPreview, Stack } from '@ds/ui';
+import { inPill } from '../../pill.tsx';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const provinces: ChoiceOption[] = ['Adana', 'Ankara', 'Çanakkale', 'Diyarbakır', 'Eskişehir', 'Gaziantep', 'Iğdır', 'Isparta', 'İstanbul', 'İzmir', 'Kahramanmaraş', 'Muğla', 'Nevşehir', 'Rize', 'Sivas', 'Şanlıurfa', 'Trabzon', 'Van'].map((label) => ({ value: label, label }));
@@ -45,7 +46,7 @@ const manySchools: ChoiceOption[] = Array.from({ length: 1000 }, (_, index) => (
 }));
 export const LongList: Story = { args: { label: 'School', placeholder: 'Type a school name', options: manySchools } };
 export const Loading: Story = { args: { loading: true, options: [] } };
-export const NotYet: Story = { args: { status: 'not-yet', message: 'Choose the city of the school.' } };
+export const Danger: Story = { args: { status: 'danger', message: 'Choose the city of the school.' } };
 export const ReadOnly: Story = { args: { readOnly: true, defaultValue: 'İstanbul' } };
 export const Disabled: Story = { args: { disabled: true, defaultValue: 'İstanbul' } };
 
@@ -78,7 +79,7 @@ export const Overview: Story = {
       <Combobox label="Nothing picked yet" options={provinces} placeholder="Type a city" />
       <Combobox label="Home city" optional description="We use it for the map." options={provinces} placeholder="Type a city" />
       <Combobox label="Hidden label" hideLabel options={provinces} defaultValue="Rize" />
-      <Combobox label="Not yet" status="not-yet" message="Choose the city of the school." options={provinces} />
+      <Combobox label="Needs a change" status="danger" message="Choose the city of the school." options={provinces} />
       <Combobox label="Correct" status="correct" message="The school is on the list." options={provinces} defaultValue="Van" />
       <Combobox label="Waiting" loading options={provinces} defaultValue="Van" />
       <Combobox label="Read only" readOnly options={provinces} defaultValue="Sivas" />
@@ -86,3 +87,6 @@ export const Overview: Story = {
     </Stack>
   ),
 };
+
+/** Genel bakışın tamamı hap biçimde. */
+export const Pill: Story = { ...Overview, decorators: inPill };

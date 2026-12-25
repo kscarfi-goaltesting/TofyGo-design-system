@@ -1,8 +1,8 @@
 import { StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { useControllableState, type SwitchProps as CoreSwitchProps } from '@tofygo/core';
-import { CheckIcon } from '@tofygo/icons';
-import { useTokens } from '../TofyProvider/context.ts';
+import { useControllableState, type SwitchProps as CoreSwitchProps } from '@ds/core';
+import { CheckIcon } from '@ds/icons';
+import { useTokens } from '../AppProvider/context.ts';
 import { Choice } from '../internal/choice.tsx';
 import { useRowItem } from '../internal/container.tsx';
 import { useDisabled } from '../internal/disabled.ts';
@@ -30,7 +30,7 @@ export function Switch({ label, description, checked, defaultChecked = false, on
         size={size}
         disabled={disabled}
         onPress={() => setOn(!on)}
-        sound={on ? 'switch-off' : 'switch-on'}
+        moment={on ? 'switch-off' : 'switch-on'}
         controlAt="end"
         control={<Track on={on} size={size} disabled={disabled} />}
       />

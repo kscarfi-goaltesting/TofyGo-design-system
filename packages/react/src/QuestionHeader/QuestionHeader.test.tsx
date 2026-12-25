@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
-import type { AudioAdapterEvent, CreateAudio } from '@tofygo/core';
+import type { AudioAdapterEvent, CreateAudio } from '@ds/core';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { useAudio } from '../internal/use-audio.ts';
 import { QuestionHeader } from './QuestionHeader.tsx';
@@ -48,14 +48,14 @@ describe('QuestionHeader', () => {
     expect(onListen).toHaveBeenCalledOnce();
   });
 
-  it('sesi verilen dosyadan çalar ve tıklama sesi istemez', async () => {
-    const play = vi.fn();
-    const createAudio = vi.fn(() => ({ play, pause: () => {}, seek: () => {}, setRate: () => {}, dispose: () => {} }));
-    const { getByRole, onSound } = await render(<QuestionHeader audio="cat.mp3">Where is the cat?</QuestionHeader>, { createAudio });
+  it('sesi verilen dosyadan çalar; dokunuş yalnızca hissedilir', async () => {
+    const start = vi.fn();
+    const createAudio = vi.fn(() => ({ play: start, pause: () => {}, seek: () => {}, setRate: () => {}, dispose: () => {} }));
+    const { getByRole, play } = await render(<QuestionHeader audio="cat.mp3">Where is the cat?</QuestionHeader>, { createAudio });
     await userEvent.click(getByRole('button'));
     expect(createAudio).toHaveBeenCalledWith('cat.mp3', expect.any(Function));
-    expect(play).toHaveBeenCalledOnce();
-    expect(onSound).not.toHaveBeenCalled();
+    expect(start).toHaveBeenCalledOnce();
+    expect(play.mock.calls).toEqual([['listen']]);
   });
 
   it('ekranın sesini çubuktaki butonla paylaşır: susturmaz, yeniden dokununca baştan başlatır, gelmezse söyler', async () => {

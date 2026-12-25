@@ -2,13 +2,13 @@ import { use, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'reac
 import { ListBox } from 'react-aria-components/ListBox';
 import { setInteractionModality } from 'react-aria/useFocusVisible';
 import { Button, Select as AriaSelect } from 'react-aria-components/Select';
-import { SelectTexts, timing, useControllableState, useMessages, useTypeahead, warnOnce, type SelectProps as CoreSelectProps } from '@tofygo/core';
-import { ChevronDownIcon } from '@tofygo/icons';
+import { SelectTexts, timing, useControllableState, useMessages, useTypeahead, warnOnce, useMoment, type SelectProps as CoreSelectProps } from '@ds/core';
+import { ChevronDownIcon } from '@ds/icons';
 import { Icon } from '../Icon/Icon.tsx';
-import { useEffects } from '../TofyProvider/context.ts';
 import { useDisabled } from '../internal/disabled.ts';
 import { FieldBox, FieldShell, useField } from '../internal/field.tsx';
 import { useFormField } from '../internal/form-field.ts';
+import { useFormProps } from '../internal/form-props.ts';
 import { optionRows, optionSizes } from '../internal/option-list.tsx';
 import { AnchoredLayer } from '../internal/overlay.tsx';
 import { PreviewContext } from '../internal/preview.ts';
@@ -16,30 +16,29 @@ import type { WebFieldProps, WebProps } from '../internal/web-props.ts';
 
 export interface SelectProps extends CoreSelectProps, WebProps<HTMLButtonElement>, WebFieldProps {}
 
-export function Select({ options, value, defaultValue = null, onChange, placeholder, size = 'md', disabled: off, readOnly, name, form, required, testID, className, id, ref, ...field }: SelectProps) {
+export function Select({ options, value, defaultValue = null, onChange, placeholder, size = 'md', disabled: off, readOnly, name, form, required, testID, className, id, ref, ...given }: SelectProps) {
+  const field = useFormProps({ ...given, id, name, onChange });
   warnOnce(options.length > 50 && `select:${field.label}`, `Select "${field.label}" ${options.length} seçenek taşıyor. 50'den uzun liste yazarak aranır: Combobox kullan.`);
   const disabled = useDisabled(off);
   const messages = useMessages(SelectTexts);
-  const effects = useEffects();
+  const moment = useMoment();
   const preview = use(PreviewContext);
-  const { ids, aria } = useField({ ...field, id });
+  const { ids, aria } = useField(field);
   const valueId = `${ids.control}-value`;
   const button = useRef<HTMLButtonElement>(null);
   const list = useRef<HTMLDivElement>(null);
-  const [chosen, setChosen, reset] = useControllableState<string | null>({ value, defaultValue, onChange: onChange && ((next) => next !== null && onChange(next)) });
+  const [chosen, setChosen, reset] = useControllableState<string | null>({ value, defaultValue, onChange: (next) => next !== null && field.onChange?.(next) });
   const buttonRef = useFormField(reset, [button, ref]);
   const [isOpen, setIsOpen] = useState(preview);
   const option = options.find((held) => held.value === chosen);
 
   const choose = (next: string) => {
-    effects.sound('select');
-    effects.haptic('tap');
+    moment('select');
     setChosen(next);
   };
   const setOpen = (open: boolean) => {
     if (open) {
-      effects.sound('tap');
-      effects.haptic('tap');
+      moment('tap');
     }
     setIsOpen(open);
   };
@@ -71,14 +70,14 @@ export function Select({ options, value, defaultValue = null, onChange, placehol
   };
 
   const face = (
-    <span id={valueId} className="tg-option-value" data-empty={(!option && !disabled) || undefined}>
+    <span id={valueId} className="ds-option-value" data-empty={(!option && !disabled) || undefined}>
       {option?.icon && <Icon icon={option.icon} tone={disabled ? 'inherit' : 'soft'} />}
-      <span className="tg-option-value__text" lang={option?.lang}>{option?.label ?? placeholder ?? messages.placeholder}</span>
+      <span className="ds-option-value__text" lang={option?.lang}>{option?.label ?? placeholder ?? messages.placeholder}</span>
     </span>
   );
-  const arrow = <Icon icon={ChevronDownIcon} tone="inherit" className="tg-select__arrow" />;
-  const control = { ref: buttonRef, id: ids.control, form, 'data-testid': testID, 'aria-labelledby': `${ids.label} ${valueId}`, className: 'tg-field__control tg-select__button' };
-  const box = { size, status: field.status, disabled, readOnly };
+  const arrow = <Icon icon={ChevronDownIcon} tone="inherit" className="ds-select__arrow" />;
+  const control = { ref: buttonRef, id: ids.control, form, 'data-testid': testID, 'aria-labelledby': `${ids.label} ${valueId}`, className: 'ds-field__control ds-select__button' };
+  const box = { size, shape: field.shape, status: field.status, disabled, readOnly };
 
   // Açılmayan alan React Aria'ya hiç girmez. Salt okunurken değer bir yazıdır: seçilir ve kopyalanır.
   if (disabled || readOnly)
@@ -93,7 +92,7 @@ export function Select({ options, value, defaultValue = null, onChange, placehol
           ) : (
             <>
               {option?.icon && <Icon icon={option.icon} tone="soft" />}
-              <input {...aria} {...control} ref={buttonRef as never} aria-labelledby={ids.label} className="tg-field__control" value={option?.label ?? ''} readOnly />
+              <input {...aria} {...control} ref={buttonRef as never} aria-labelledby={ids.label} className="ds-field__control" value={option?.label ?? ''} readOnly />
               {name && <input type="hidden" name={name} form={form} value={chosen ?? ''} />}
             </>
           )}
@@ -111,8 +110,8 @@ export function Select({ options, value, defaultValue = null, onChange, placehol
             </Button>
           </FieldBox>
         </FieldShell>
-        <AnchoredLayer list className="tg-option-list" size={optionSizes[size]} title={field.label} placement="bottom start" anchor={{ ref: button, isOpen, onOpenChange: setOpen }}>
-          <ListBox ref={list} className="tg-options" {...(preview && { autoFocus: false })}>
+        <AnchoredLayer list className="ds-option-list" size={optionSizes[size]} title={field.label} placement="bottom start" anchor={{ ref: button, isOpen, onOpenChange: setOpen }}>
+          <ListBox ref={list} className="ds-options" {...(preview && { autoFocus: false })}>
             {optionRows(options, size)}
           </ListBox>
         </AnchoredLayer>

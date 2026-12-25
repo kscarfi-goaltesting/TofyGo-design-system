@@ -30,8 +30,8 @@
     },
     "walk": {
       "$type": "color",
-      "$value": "{tone.lilac.surface}",
-      "$description": "Tofy'nin geçtiği tek renk zemin"
+      "$value": "{tone.calm.surface}",
+      "$description": "karakterin geçtiği tek renk zemin"
     }
   }
 }

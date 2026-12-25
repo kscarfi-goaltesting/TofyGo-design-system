@@ -12,7 +12,7 @@ export interface SvgArtProps {
 
 /**
  * Marka çizimi. Yeri baştan ayrılır, çizim gelince 150 ms'de belirir; ekran zıplamaz.
- * Boyunu kabı verir. Rengi ve oranı değişmez. İçerik yalnızca `@tofygo/art` paketindendir, dışarıdan gelmez.
+ * Boyunu kabı verir. Rengi ve oranı değişmez. İçerik yalnızca `@ds/art` paketindendir, dışarıdan gelmez.
  */
 export function SvgArt({ name, load, label, className }: SvgArtProps) {
   const [art, setArt] = useState<{ name: string; svg: string } | null>(null);
@@ -30,7 +30,7 @@ export function SvgArt({ name, load, label, className }: SvgArtProps) {
   const ready = art?.name === name;
   return (
     <span
-      className={cx('tg-art', className)}
+      className={cx('ds-art', className)}
       data-ready={ready || undefined}
       {...(label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': true })}
       dangerouslySetInnerHTML={{ __html: ready ? art.svg : '' }}

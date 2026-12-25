@@ -1,4 +1,4 @@
-import type { Messages } from '@tofygo/core';
+import type { Messages } from '@ds/core';
 
 /**
  * VoiceOver ve TalkBack elle denetim listesi. Storybook'un ve kitabın sayfası aynı satırları buradan okur.
@@ -50,12 +50,12 @@ export const subjects: Subject[] = [
     ],
   },
   {
-    title: 'Dialog',
-    page: 'dialog--belge',
-    start: 'İlk örnekteki butonla silme penceresini açın.',
+    title: 'AlertDialog',
+    page: 'alert-dialog--belge',
+    start: 'İlk örnekteki butonla silme sorusunu açın.',
     steps: [
       step('Pencereyi aç', (_, say) => say('Delete Class 4B?, heading', '4B silinsin mi?, başlık')),
-      step('Sağa kaydır, sona kadar git', (_, say) => say('Delete class, button. The page behind is never read', 'Sınıfı sil, düğme. Arkadaki sayfa hiç okunmaz')),
+      step('Sağa kaydır, sona kadar git', (_, say) => say('Keep class, button, comes last. The page behind is never read', 'Sınıfı koru, düğme, en son gelir. Arkadaki sayfa hiç okunmaz')),
       step('Geri hareketi', (_, say) => say('Delete class, button. The cursor is back on the opener', 'Sınıfı sil, düğme. İmleç, pencereyi açan butona döner')),
     ],
   },

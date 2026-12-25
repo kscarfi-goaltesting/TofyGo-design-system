@@ -1,13 +1,5 @@
 import type { IconData, IconMotion, IconMotionName, IconMotionTrack } from './types.ts';
 
-/** Ağır kalkar, hızlı basar, iz bırakır. `settle` hedefi az aşar; opaklıkta kullanılmaz. */
-export const iconEasings = {
-  lift: [0.3, 0, 0.2, 1],
-  press: [0.6, 0, 1, 0.6],
-  settle: [0.2, 1.4, 0.4, 1],
-  flow: [0.45, 0, 0.2, 1],
-} as const;
-
 /**
  * İkonların mikro etkileşimleri. Tek tur oynar, son karede kalır.
  * `origin` ve `translate` 24'lük ızgaradadır; ikonun kendi ızgarasındaki değerler için `motionFor` kullanılır.
@@ -95,7 +87,7 @@ export const iconMotions: Record<IconMotionName, IconMotion> = {
     ],
   },
 
-  // İşaret pati gibi basar: küçük gelir, yerine oturur.
+  // İşaret amblem gibi basar: küçük gelir, yerine oturur.
   correct: {
     duration: 320,
     tracks: [
@@ -287,6 +279,64 @@ export const iconMotions: Record<IconMotionName, IconMotion> = {
         easing: 'settle',
         origin: [12, 21.5],
       },
+    ],
+  },
+
+  // Kutu bir kez basar, pes bir vuruş gibi.
+  thump: {
+    duration: 320,
+    tracks: [
+      {
+        part: 'all',
+        property: 'scaleY',
+        keyframes: [
+          { at: 0, value: 1 },
+          { at: 0.36, value: 0.88 },
+          { at: 1, value: 1 },
+        ],
+        easing: 'settle',
+        origin: [12, 22],
+      },
+    ],
+  },
+
+  // Telefon bir kez basar, izi iki yana açılır. Sallanmaz: his de tek vuruştur.
+  vibrate: {
+    duration: 380,
+    tracks: [
+      {
+        part: 'phone',
+        property: 'scale',
+        keyframes: [
+          { at: 0, value: 1 },
+          { at: 0.32, value: 0.88 },
+          { at: 1, value: 1 },
+        ],
+        easing: 'settle',
+      },
+      ...(['wave-left', 'wave-right'] as const).flatMap((part): IconMotionTrack[] => [
+        {
+          part,
+          property: 'translateX',
+          keyframes: [
+            { at: 0, value: part === 'wave-left' ? 2.5 : -2.5 },
+            { at: 0.32, value: part === 'wave-left' ? 2.5 : -2.5 },
+            { at: 1, value: 0 },
+          ],
+          easing: 'settle',
+        },
+        {
+          part,
+          property: 'opacity',
+          keyframes: [
+            { at: 0, value: 0 },
+            { at: 0.32, value: 0 },
+            { at: 0.6, value: 1 },
+            { at: 1, value: 1 },
+          ],
+          easing: 'flow',
+        },
+      ]),
     ],
   },
 };

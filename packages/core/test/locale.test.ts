@@ -31,7 +31,7 @@ describe('Türkçe büyük ve küçük harf', () => {
 
   it('yalnızca ilk harfi büyütür', () => {
     expect(capitalize('istanbul ve izmir', 'tr')).toBe('İstanbul ve izmir');
-    expect(capitalize('in TofyGo', 'en')).toBe('In TofyGo');
+    expect(capitalize('in New York', 'en')).toBe('In New York');
     expect(capitalize('', 'tr')).toBe('');
   });
 });

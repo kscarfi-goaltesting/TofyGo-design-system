@@ -1,0 +1,21 @@
+{
+  "$description": "Yazı yüzleri. `file` web ve native dosyasının adıdır; `family` tokens/type.json içindeki adla aynıdır.",
+  "faces": [
+    {
+      "file": "Baloo2-Bold",
+      "family": "Baloo 2",
+      "weight": 700
+    },
+    {
+      "file": "AtkinsonNext-Regular",
+      "family": "Atkinson Hyperlegible Next",
+      "weight": 400
+    },
+    {
+      "file": "AtkinsonNext-Bold",
+      "family": "Atkinson Hyperlegible Next",
+      "weight": 700
+    }
+  ],
+  "licence": "SIL Open Font License 1.1, iki font da. Metinler LICENSE-THIRD-PARTY.md içinde."
+}

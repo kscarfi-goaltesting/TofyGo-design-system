@@ -1,4 +1,4 @@
-import { createStore } from '@tofygo/core';
+import { createStore } from '@ds/core';
 import { act } from '@testing-library/react-native';
 import { render } from '../../test/render.tsx';
 import { Waveform } from './Waveform.tsx';

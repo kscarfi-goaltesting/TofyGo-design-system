@@ -1,7 +1,7 @@
 ---
 description: "Açılırken akar, kapanırken daha hızlı gider."
 icon: wand-magic-sparkles
-tone: dusk
+tone: welcome
 keywords:
   - "hareket"
   - "animasyon"

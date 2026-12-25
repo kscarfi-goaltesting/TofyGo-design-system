@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import { tofyPoseNames, type TofyMotion } from '@tofygo/core';
-import { DownloadIcon, PlayIcon } from '@tofygo/icons';
-import { Button, Icon, Surface, TofyStage } from '@tofygo/react';
-import manifest from '@tofygo/motion/manifest.json';
-import type { MotionManifestEntry } from '@tofygo/motion';
+import { characterPoseNames, type CharacterMotion } from '@ds/core';
+import { DownloadIcon, PlayIcon } from '@ds/icons';
+import { Button, Icon, Surface, CharacterStage } from '@ds/react';
+import manifest from '@ds/motion/manifest.json';
+import type { MotionManifestEntry } from '@ds/motion';
 import { List, PageRules, Table } from '../doc/kit.tsx';
 import { Hero, Page, Section } from '../doc/layout.tsx';
 import { poseUses } from '../doc/poses.ts';
@@ -11,9 +11,9 @@ import { Snippet } from '../doc/motion.tsx';
 import { Live } from '../doc/story.tsx';
 
 const all = manifest.motions as unknown as MotionManifestEntry[];
-const isPaw = (name: string) => ['paw-fill', 'paw-loading', 'stamp-press'].includes(name);
-const bears = all.filter((entry) => !isPaw(entry.name));
-const paws = all.filter((entry) => isPaw(entry.name));
+const isEmblem = (name: string) => ['emblem-fill', 'emblem-loading', 'stamp-press'].includes(name);
+const bears = all.filter((entry) => !isEmblem(entry.name));
+const emblems = all.filter((entry) => isEmblem(entry.name));
 const kb = (bytes: number) => `${(bytes / 1024).toLocaleString('tr', { maximumFractionDigits: 1 })} KB`;
 
 function Files({ entry }: { entry: MotionManifestEntry }) {
@@ -38,16 +38,16 @@ function Files({ entry }: { entry: MotionManifestEntry }) {
 }
 
 function Gallery() {
-  const [name, setName] = useState<TofyMotion>('hello');
+  const [name, setName] = useState<CharacterMotion>('hello');
   const [turn, setTurn] = useState(0);
   const entry = bears.find((motion) => motion.name === name)!;
   return (
     <div className="doc-gallery">
       <div className="doc-gallery__stage">
         <Live audience="child" bleed>
-          <Surface tone="lilac" paw="bottom-left" padding="lg">
+          <Surface tone="calm" emblem="bottom-left" padding="lg">
             <div className="doc-gallery__bear">
-              <TofyStage motion={name} size="lg" playKey={turn} />
+              <CharacterStage motion={name} size="lg" playKey={turn} />
             </div>
           </Surface>
         </Live>
@@ -74,7 +74,7 @@ function Gallery() {
               type="button"
               aria-pressed={motion.name === name}
               onClick={() => {
-                setName(motion.name as TofyMotion);
+                setName(motion.name as CharacterMotion);
                 setTurn((count) => count + 1);
               }}
             >
@@ -89,7 +89,7 @@ function Gallery() {
 }
 
 /** Canlı SVG bir kez oynar ve durur. Dokununca baştan oynar. */
-function Replay({ entry }: { entry: (typeof paws)[number] }) {
+function Replay({ entry }: { entry: (typeof emblems)[number] }) {
   const [turn, setTurn] = useState(0);
   return (
     <button type="button" className="doc-paws__stage" aria-label={`${entry.name}, yeniden oynat`} onClick={() => setTurn((count) => count + 1)}>
@@ -101,11 +101,11 @@ function Replay({ entry }: { entry: (typeof paws)[number] }) {
   );
 }
 
-export function TofyPage() {
+export function CharacterPage() {
   return (
     <Page
       hero={
-        <Hero tone="morning" group="Temeller" title="Tofy">
+        <Hero tone="page" group="Temeller" title="Tofy">
           <p>Yol arkadaşı. Öğretmez, yargılamaz; yanında yürür.</p>
         </Hero>
       }
@@ -114,12 +114,12 @@ export function TofyPage() {
         <Gallery />
       </Section>
 
-      <Section id="pozlar" title="On bir duran poz" lead="Hareketin ardından ya da hareketsiz ekranda durur. `TofyStage`’e `pose` verilir.">
+      <Section id="pozlar" title="On bir duran poz" lead="Hareketin ardından ya da hareketsiz ekranda durur. `CharacterStage`’e `pose` verilir.">
         <Live audience="child" bleed>
           <ul className="doc-poses">
-            {tofyPoseNames.map((pose) => (
+            {characterPoseNames.map((pose) => (
               <li key={pose}>
-                <TofyStage pose={pose} />
+                <CharacterStage pose={pose} />
                 <strong lang="en">{pose}</strong>
                 <span>{poseUses[pose]}</span>
               </li>
@@ -162,15 +162,15 @@ export function TofyPage() {
               dont: 'Tofy yassılmış.',
               why: 'Tofy bir kişidir. Çizimi yalnızca dosyasından gelir, bozulmaz.',
               good: <img src="./hareket/still/hello.svg" alt="Tofy smiles and waves." width={160} height={160} />,
-              bad: <img className="doc-bad-tofy" src="./hareket/still/hello.svg" alt="Tofy, stretched." width={160} height={160} />,
+              bad: <img className="doc-bad-character" src="./hareket/still/hello.svg" alt="Tofy, stretched." width={160} height={160} />,
             },
           ]}
         />
       </Section>
 
       <Section id="pati" title="Pati ve damga hareketleri" lead="Uygulamada bunları bileşenler çizer. Dosyalar tanıtım, video ve başka ekipler içindir.">
-        <ul className="doc-paws">
-          {paws.map((entry) => (
+        <ul className="doc-emblems">
+          {emblems.map((entry) => (
             <li key={entry.name}>
               <Replay entry={entry} />
               <div>
@@ -187,15 +187,15 @@ export function TofyPage() {
         <div className="doc-pair">
           <Snippet
             title="React"
-            text={`import { TofyStage } from '@tofygo/react';
+            text={`import { CharacterStage } from '@ds/react';
 
-<TofyStage motion="hello" size="lg" />`}
+<CharacterStage motion="hello" size="lg" />`}
           />
           <Snippet
             title="React Native"
-            text={`import { TofyStage } from '@tofygo/react-native';
+            text={`import { CharacterStage } from '@ds/react-native';
 
-<TofyStage motion="hello" size="lg" />`}
+<CharacterStage motion="hello" size="lg" />`}
           />
         </div>
         <Table

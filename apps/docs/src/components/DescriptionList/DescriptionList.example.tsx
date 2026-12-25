@@ -1,4 +1,4 @@
-import { Card, DescriptionList, Heading, Stack } from '@tofygo/ui';
+import { Card, DescriptionList, Heading, Stack } from '@ds/ui';
 
 export default function Example() {
   return (

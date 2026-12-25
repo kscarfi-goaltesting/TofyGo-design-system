@@ -1,8 +1,8 @@
 import { useEffect } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { FlashCardTexts, useControllableState, useMessages, type FlashCardProps as CoreFlashCardProps } from '@tofygo/core';
-import { FlashcardsIcon } from '@tofygo/icons';
+import { FlashCardTexts, useControllableState, useMessages, type FlashCardProps as CoreFlashCardProps } from '@ds/core';
+import { FlashcardsIcon } from '@ds/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { announce } from '../internal/announce.ts';
 import { useUpTo } from '../internal/container.tsx';
@@ -12,7 +12,7 @@ import { transition } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { PressBox } from '../internal/press.tsx';
 import { ListenButton, useWordAudio } from '../internal/word-audio.tsx';
-import { FacePaw, WordFace } from '../internal/word-face.tsx';
+import { FaceEmblem, WordFace } from '../internal/word-face.tsx';
 
 export interface FlashCardProps extends CoreFlashCardProps, NativeProps {}
 
@@ -46,10 +46,10 @@ export function FlashCard({ text, word, source, back, backLang = 'en', audio, fl
   );
   // Yazının üstünde ve altında kalan eşit boşluk. İz alttakinde durur: yazı izin yerine hiç giremez, uzadıkça iz küçülür.
   const room = !sound.failed && <View style={styles.room} />;
-  const pawRoom = (color: string) =>
+  const emblemRoom = (color: string) =>
     !sound.failed && (
       <View style={styles.room}>
-        <FacePaw
+        <FaceEmblem
           corner="bottom"
           color={color}
           radius={token.radius}
@@ -67,7 +67,7 @@ export function FlashCard({ text, word, source, back, backLang = 'en', audio, fl
         ref={ref}
         testID={testID}
         onPress={() => setOpen(!open)}
-        sound="card-flip"
+        moment="card-flip"
         pressedFill="transparent"
         radius={token.radius}
         aria-label={`${messages[side]}. ${open ? back : text}`}
@@ -83,7 +83,7 @@ export function FlashCard({ text, word, source, back, backLang = 'en', audio, fl
               <View style={[styles.face, face, { backgroundColor: token.front.fill }]}>
                 {room}
                 <WordFace text={text} word={word} source={source} size="lg" speaking={sound.speaking} />
-                {pawRoom(token.front.paw)}
+                {emblemRoom(token.front.emblem)}
                 {hint}
               </View>
             }
@@ -93,7 +93,7 @@ export function FlashCard({ text, word, source, back, backLang = 'en', audio, fl
                 <Text accessibilityLanguage={backLang} style={[token.backType, styles.meaning, { color: t.text.default }]}>
                   {back}
                 </Text>
-                {pawRoom(token.back.paw)}
+                {emblemRoom(token.back.emblem)}
                 {hint}
               </View>
             }

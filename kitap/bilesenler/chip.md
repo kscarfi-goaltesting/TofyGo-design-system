@@ -1,7 +1,7 @@
 ---
 description: "Bir iki kelimelik, tam yuvarlak seçenek: süzgeç, konu seçimi ya da kaldırılabilen etiket."
 icon: hand-pointer
-tone: street-light
+tone: accent
 keywords:
   - "Chip"
   - "süzgeç filtre seçilebilir etiket"
@@ -67,7 +67,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/chip/short-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/chip/short-yap.webp" alt="Yap: Konu tek kelime."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/chip/short-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/chip/short-yap.png" alt="Yap: Konu tek kelime."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Konu tek kelime.
@@ -77,7 +77,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/chip/short-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/chip/short-yapma.webp" alt="Yapma: Çipin içinde bir cümle var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/chip/short-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/chip/short-yapma.png" alt="Yapma: Çipin içinde bir cümle var."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Çipin içinde bir cümle var.
@@ -91,7 +91,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/chip/one-line-of-chips-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/chip/one-line-of-chips-yap.webp" alt="Yap: Seçenekler alt satıra iniyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/chip/one-line-of-chips-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/chip/one-line-of-chips-yap.png" alt="Yap: Seçenekler alt satıra iniyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Seçenekler alt satıra iniyor.
@@ -101,7 +101,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/chip/one-line-of-chips-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/chip/one-line-of-chips-yapma.webp" alt="Yapma: Seçenekler yana kayan bir şeritte saklı."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/chip/one-line-of-chips-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/chip/one-line-of-chips-yapma.png" alt="Yapma: Seçenekler yana kayan bir şeritte saklı."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Seçenekler yana kayan bir şeritte saklı.
@@ -115,7 +115,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/chip/kind-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/chip/kind-yap.webp" alt="Yap: Seçilen çip ve okunan çip farklı görünüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/chip/kind-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/chip/kind-yap.png" alt="Yap: Seçilen çip ve okunan çip farklı görünüyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Seçilen çip ve okunan çip farklı görünüyor.
@@ -125,7 +125,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/chip/kind-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/chip/kind-yapma.webp" alt="Yapma: Dokunulmayan bilgi seçenek gibi duruyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/chip/kind-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/chip/kind-yapma.png" alt="Yapma: Dokunulmayan bilgi seçenek gibi duruyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Dokunulmayan bilgi seçenek gibi duruyor.
@@ -141,7 +141,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/chip/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/chip/parcalar.webp" alt="Chip bileşeninin numaralı parçaları: 1 Zemin, 2 İkon, 3 Yazı"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/chip/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/chip/parcalar.png" alt="Chip bileşeninin numaralı parçaları: 1 Zemin, 2 İkon, 3 Yazı"></picture></figure>
 
 {% endcolumn %}
 
@@ -415,7 +415,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `chip.fill.plain-pressed` | açık `#d7cbf7`, koyu `#6b529b` | `fill.secondary.pressed` |
 | `chip.fill.pressed` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
 | `chip.fill.selected` | açık `#efe8fb`, koyu `#4a3175` | `surface.selected` |
-| `chip.fill.selected-pressed` | açık `#e3ddfc`, koyu `#5b4386` | `fill.neutral.pressed` |
+| `chip.fill.selected-pressed` | açık `#e3ddfc`, koyu `#3a2462` | `surface.selected-pressed` |
 | `chip.gap` | 4 px | `inner.xs` |
 | `chip.height.sm` | 40 px | `size.control.sm` |
 | `chip.height.md` | 48 px | `size.control.md` |

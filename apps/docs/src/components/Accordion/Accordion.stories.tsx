@@ -1,6 +1,6 @@
-import { accordionSizes } from '@tofygo/core';
-import { BookIcon, ClockIcon, LockIcon, MicrophoneIcon } from '@tofygo/icons';
-import { Accordion, Card, Grid } from '@tofygo/ui';
+import { accordionSizes } from '@ds/core';
+import { BookIcon, ClockIcon, LockIcon, MicrophoneIcon } from '@ds/icons';
+import { Accordion, Card, Grid } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const items = [

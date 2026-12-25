@@ -1,4 +1,4 @@
-import { ActionBar, Button } from '@tofygo/ui';
+import { ActionBar, Button } from '@ds/ui';
 
 export default function Example() {
   return (

@@ -1,10 +1,12 @@
 import { fireEvent, userEvent } from '@testing-library/react-native';
 import type { ComponentProps } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
+import { FormContext, useForm } from '@ds/core';
 import { render } from '../../test/render.tsx';
 import { ActionBar } from '../ActionBar/ActionBar.tsx';
 import { Button } from '../Button/Button.tsx';
+import { Checkbox } from '../Checkbox/Checkbox.tsx';
 import { SafeAreaScreen } from '../SafeAreaScreen/SafeAreaScreen.tsx';
 import { TextField } from '../TextField/TextField.tsx';
 import { KeyboardAwareForm } from './KeyboardAwareForm.tsx';
@@ -81,5 +83,28 @@ describe('KeyboardAwareForm', () => {
     expect(StyleSheet.flatten(getByTestId('scroll').props.contentContainerStyle)).toMatchObject({ paddingBottom: 24 });
     // Klavye açıkken payın 24 pikselden fazlası klavyenin arkasındadır.
     expect(getByTestId('sticky').props.offset).toEqual({ closed: 0, opened: 10 });
+  });
+
+  it('gidilen alan yazılan bir alan değilse form ona kayar: klavye açılmadığı için kitaplık kaydırmaz', async () => {
+    type Box = { scrollTo: (to: object) => void; measureInWindow: (done: (x: number, y: number, width: number, height: number) => void) => void };
+    const scrollTo = jest.spyOn(ScrollView.prototype as unknown as Box, 'scrollTo').mockImplementation(() => {});
+    const measure = jest.spyOn(ScrollView.prototype as unknown as Box, 'measureInWindow');
+    function Terms() {
+      const { scope } = useForm({ onSubmit: () => {} });
+      return (
+        <FormContext value={scope}>
+          <KeyboardAwareForm footer={<Button onPress={() => scope.focus('terms')}>Show it</Button>}>
+            <Checkbox name="terms" label="I agree to the terms" />
+          </KeyboardAwareForm>
+        </FormContext>
+      );
+    }
+    const { getByRole } = await render(<Terms />, { audience: 'adult' });
+    // Kutu ekranın altında, 900. pikselde; görünen yer 100'den 600'e kadar. Altında 48 pay kalır.
+    measure.mockImplementationOnce((done) => done(20, 900, 300, 48)).mockImplementationOnce((done) => done(0, 100, 375, 500));
+    await user.press(getByRole('button', { name: 'Show it' }));
+    expect(scrollTo).toHaveBeenLastCalledWith({ y: 396, animated: true });
+    scrollTo.mockRestore();
+    measure.mockRestore();
   });
 });

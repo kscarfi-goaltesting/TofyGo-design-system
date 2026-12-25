@@ -1,4 +1,4 @@
-import { letterWidth, longestWord, titleLetterWidth } from '@tofygo/core';
+import { letterWidth, longestWord, titleLetterWidth } from '@ds/core';
 import { describe, expect, it } from 'vitest';
 import { render } from '../../test/render.tsx';
 import { Heading } from '../Heading/Heading.tsx';
@@ -11,15 +11,17 @@ describe('Kelimesi bölünmeyen yazı', () => {
   it.each([
     ['başlık yazısında', () => <Heading level={2}>a</Heading>, titleLetterWidth],
     ['kalın yazıda', () => <Text strong>a</Text>, letterWidth],
-  ] as const)('%s hesaplanan en, tarayıcının ölçtüğünden az değildir ve en çok dörtte bir fazladır', async (_, sample, letter) => {
+  ] as const)('%s hesaplanan en, tarayıcının ölçtüğünden az değildir; kısa kelime dışında en çok üçte bir fazladır', async (_, sample, letter) => {
     const { container } = await render(sample());
-    const font = getComputedStyle(container.querySelector('.tg-heading, .tg-text')!);
+    const font = getComputedStyle(container.querySelector('.ds-heading, .ds-text')!);
     const measure = document.createElement('canvas').getContext('2d')!;
     measure.font = `${font.fontWeight} 100px ${font.fontFamily}`;
     await document.fonts.load(measure.font, words.join(''));
     const wrong = words
       .map((word) => ({ word, ratio: (longestWord(word) * letter * 100) / measure.measureText(word).width }))
-      .filter(({ ratio }) => ratio < 1.005 || ratio > 1.25);
+      // Öbeğin eni iki yazının büyüğünden gelir: başlığı metninden çok farklı olan markada pay üçte bire çıkar.
+      // Üç ince harfli kelimenin payı fontla değişir ve hiçbir kutuyu doldurmaz.
+      .filter(({ word, ratio }) => ratio < 1.005 || (word.length > 3 && ratio > 4 / 3));
     expect(wrong).toEqual([]);
   });
 
@@ -30,7 +32,7 @@ describe('Kelimesi bölünmeyen yazı', () => {
           <Whole>umbrella</Whole>
         </div>,
       );
-      return Number.parseFloat(getComputedStyle(container.querySelector('.tg-whole')!).fontSize);
+      return Number.parseFloat(getComputedStyle(container.querySelector('.ds-whole')!).fontSize);
     };
     expect(await at(200)).toBe(20);
     expect(await at(85)).toBeLessThan(20);
@@ -43,6 +45,6 @@ describe('Kelimesi bölünmeyen yazı', () => {
         <b>Read</b>
       </Whole>,
     );
-    expect(container.querySelector('.tg-whole')).toBeNull();
+    expect(container.querySelector('.ds-whole')).toBeNull();
   });
 });

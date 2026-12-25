@@ -1,12 +1,12 @@
 /* Yerler baştan ayrılır: yıldız, başlık ve mürekkep gelince hiçbir şey kaymaz. */
 
-/* 320 px telefonda Tofy karesinin saydam payı ekrandan taşar; sayfa yana kaymaz. */
-.tg-celebration {
+/* 320 px telefonda karakter karesinin saydam payı ekrandan taşar; sayfa yana kaymaz. */
+.ds-celebration {
   overflow: clip;
 }
 
 /* Tek dev iz: ilk karede köşededir, birkaç derece dönerek yerleşir. */
-.tg-celebration__paw {
+.ds-celebration__emblem {
   position: absolute;
   z-index: -1;
   inset: 0;
@@ -14,101 +14,101 @@
   container-type: size;
   pointer-events: none;
   /* Rengini yüzey verir. */
-  --_empty: var(--_paw);
+  --_empty: var(--_emblem);
   --_side: 1;
 }
 
-.tg-celebration__paw:where([data-kind='city']) {
+.ds-celebration__emblem:where([data-kind='city']) {
   --_side: -1;
 }
 
-.tg-celebration__paw :where(.tg-paw) {
+.ds-celebration__emblem :where(.ds-emblem) {
   position: absolute;
   inset-block-start: -22cqmin;
   inset-inline-end: -34cqmin;
   inline-size: 120cqmin;
-  transform: rotate(calc(var(--tg-tilt-paw) * -1deg));
+  transform: rotate(calc(var(--ds-tilt-emblem) * -1deg));
 }
 
-.tg-celebration__paw:where([data-kind='city']) .tg-paw {
+.ds-celebration__emblem:where([data-kind='city']) .ds-emblem {
   inset-inline: -34cqmin auto;
-  transform: rotate(calc(var(--tg-tilt-paw) * 1deg));
+  transform: rotate(calc(var(--ds-tilt-emblem) * 1deg));
 }
 
-.tg-celebration__paw:where([data-playing]) .tg-paw {
-  animation: tg-celebration-paw var(--tg-motion-place);
+.ds-celebration__emblem:where([data-playing]) .ds-emblem {
+  animation: ds-celebration-emblem var(--ds-motion-place);
 }
 
-@keyframes tg-celebration-paw {
+@keyframes ds-celebration-emblem {
   from {
-    transform: rotate(calc(var(--tg-tilt-paw) * -2.5deg * var(--_side))) scale(var(--tg-scale-pressed));
+    transform: rotate(calc(var(--ds-tilt-emblem) * -2.5deg * var(--_side))) scale(var(--ds-scale-pressed));
   }
 }
 
-.tg-celebration__scene {
+.ds-celebration__scene {
   display: flex;
   align-items: flex-end;
   justify-content: center;
   max-inline-size: 100%;
 }
 
-/* Damga sahnenin tamamıdır. Tofy bir adım önünde, köşesinde durur ve onunla birlikte küçülür. */
-.tg-celebration__scene:where([data-kind='city']) {
+/* Damga sahnenin tamamıdır. Karakter bir adım önünde, köşesinde durur ve onunla birlikte küçülür. */
+.ds-celebration__scene:where([data-kind='city']) {
   position: relative;
   display: block;
   container-type: inline-size;
-  inline-size: min(100%, var(--tg-celebration-stamp), var(--tg-celebration-tallest) * 100dvh); /* token-dışı: ekranın kendi boyu */
-  padding-block-end: calc(var(--tg-celebration-below) * 100%);
-  --tg-stamp-size-xl: 100cqi;
-  --tg-tofy-stage-size-lg: calc(var(--tg-celebration-tofy) * 100cqi);
+  inline-size: min(100%, var(--ds-celebration-stamp), var(--ds-celebration-tallest) * 100dvh); /* token-dışı: ekranın kendi boyu */
+  padding-block-end: calc(var(--ds-celebration-below) * 100%);
+  --ds-stamp-size-xl: 100cqi;
+  --ds-character-stage-size-lg: calc(var(--ds-celebration-character) * 100cqi);
 }
 
-.tg-celebration__scene:where([data-kind='city']) .tg-celebration__tofy {
+.ds-celebration__scene:where([data-kind='city']) .ds-celebration__character {
   position: absolute;
-  inset-block-end: calc(var(--tg-tofy-stage-trim-bottom) * var(--tg-celebration-tofy) * -100cqi);
-  inset-inline-end: calc(var(--tg-celebration-aside) * -100cqi);
+  inset-block-end: calc(var(--_bottom) * var(--ds-celebration-character) * -100cqi);
+  inset-inline-end: calc(var(--ds-celebration-aside) * -100cqi);
 }
 
-.tg-celebration__part {
+.ds-celebration__part {
   max-inline-size: 100%;
   opacity: 0;
 }
 
-.tg-celebration__part:where([data-shown]) {
+.ds-celebration__part:where([data-shown]) {
   opacity: 1;
 }
 
-.tg-celebration__title :where(h1):focus {
+.ds-celebration__title :where(h1):focus {
   outline: none;
 }
 
 /* Başlık sayfaya basılır: eğik gelir, düz oturur. */
-.tg-celebration__title:where([data-shown][data-playing]) {
+.ds-celebration__title:where([data-shown][data-playing]) {
   animation:
-    tg-stamp-in var(--tg-motion-place),
-    tg-fade var(--tg-motion-fade);
+    ds-stamp-in var(--ds-motion-place),
+    ds-fade var(--ds-motion-fade);
 }
 
-.tg-celebration__ink {
+.ds-celebration__ink {
   display: flex;
-  gap: var(--tg-space-xs);
+  gap: var(--ds-space-xs);
   align-items: center;
   justify-content: center;
 }
 
-.tg-celebration__ink:where([data-shown][data-playing]) {
+.ds-celebration__ink:where([data-shown][data-playing]) {
   animation:
-    tg-rise var(--tg-motion-open),
-    tg-fade var(--tg-motion-fade);
+    ds-rise var(--ds-motion-open),
+    ds-fade var(--ds-motion-fade);
 }
 
 /* Azaltılmış harekette son kare 150 ms içinde belirir. */
-.tg-celebration-still {
-  animation: tg-fade var(--tg-motion-reduced);
+.ds-celebration-still {
+  animation: ds-fade var(--ds-motion-reduced);
 }
 
-@container (min-width: tg(breakpoint.md)) {
-  .tg-celebration__paw :where(.tg-paw) {
+@container (min-width: token(breakpoint.md)) {
+  .ds-celebration__emblem :where(.ds-emblem) {
     inline-size: 90cqmin;
   }
 }

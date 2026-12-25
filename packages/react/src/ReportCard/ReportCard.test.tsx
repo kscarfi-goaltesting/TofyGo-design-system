@@ -26,7 +26,7 @@ describe('ReportCard', () => {
 
   it('yüklenirken yalnızca adı ve yer tutucu durur, sonra okuyucuya söylenir', async () => {
     const screen = await render(<ReportCard title="Class 4B" summary="Ready." nextStep={next} loading />, { audience: 'adult' });
-    expect(screen.container.querySelector('.tg-skeleton')).not.toBeNull();
+    expect(screen.container.querySelector('.ds-skeleton')).not.toBeNull();
     expect(screen.getByText(next).query()).toBeNull();
     await expect.poll(() => screen.getByRole('status').element().textContent, { timeout: 2500 }).toBe('Loading the report');
   });
@@ -42,6 +42,27 @@ describe('ReportCard', () => {
     );
     await expect.element(screen.getByText('The first report comes on Monday.')).toBeVisible();
     expect(screen.getByText('Old numbers').query()).toBeNull();
+  });
+
+  it('butonun yazısı bölünmez: sığıyorsa cümlenin yanında, sığmıyorsa altındadır', async () => {
+    const place = async (width: number, label: string) => {
+      const screen = await render(
+        <div style={{ width }}>
+          <ReportCard title="Deniz’s week" nextStep="Kelimenin anlamını cümlenin gelişinden çıkarma alıştırması, 10 dakika." action={<Button size="md">{label}</Button>} />
+        </div>,
+        { audience: 'adult' },
+      );
+      const box = (selector: string) => screen.container.querySelector(selector)!.getBoundingClientRect();
+      const [button, sentence, next] = [screen.getByRole('button').element().getBoundingClientRect(), box('.ds-report-card__step'), box('.ds-report-card__next')];
+      await screen.unmount();
+      // Firefox konumu kayan noktayla verir: 600 yerine 600,00002.
+      expect(button.right, `${width} px`).toBeLessThanOrEqual(next.right - 16 + 0.5);
+      return { height: button.height, place: button.left >= sentence.right ? 'beside' : button.top >= sentence.bottom ? 'below' : 'over' };
+    };
+    // 48 px tek satırlık butonun boyudur.
+    expect(await place(640, 'Open lesson')).toEqual({ height: 48, place: 'beside' });
+    expect(await place(390, 'Open lesson')).toEqual({ height: 48, place: 'below' });
+    expect(await place(640, 'Çıkarım yapma alıştırmasını şimdi birlikte aç')).toEqual({ height: 48, place: 'below' });
   });
 
   it('dar kapta taşmaz', async () => {

@@ -1,3 +1,7 @@
+import { cityNames, type CityName } from '@ds/art';
+import { hasCharacter } from '@ds/brand';
+import { celebrationMotion, celebrationTimeline, enMessages, isCharacterPose } from '@ds/core';
+import { characterMotions } from '@ds/motion';
 import { act, fireEvent, userEvent } from '@testing-library/react-native';
 import { AccessibilityInfo } from 'react-native';
 import { render } from '../../test/render.tsx';
@@ -21,9 +25,21 @@ describe('Celebration', () => {
   it('anlar sırayla gelir, sonunda hepsi görünür', async () => {
     const { getByText } = await render(<Celebration kind="task" title="Task done!" stars={1} ink={2} onAction={() => {}} />);
     expect(getByText('Task done!')).not.toBeVisible();
-    await wait(1000);
+    // Karakterin vuruş anı markanındır: damganın geldiği yer ona göre kayar.
+    const motion = celebrationMotion('task');
+    await wait(celebrationTimeline(motion, hasCharacter ? characterMotions[motion].cues[0] : undefined, 1).ink + 250);
     expect(getByText('Task done!')).toBeVisible();
     expect(getByText('2 more ink drops')).toBeVisible();
+  });
+
+  it('ezgi bir kez istenir, içindeki damga ve karakter ayrıca ses istemez; atlanınca kesilir', async () => {
+    const { getByText, play, stop } = await render(<Celebration kind="city" city="london" title="We were here!" onAction={() => {}} />);
+    await wait(1200);
+    expect(play.mock.calls).toEqual([['city-done']]);
+    expect(stop).not.toHaveBeenCalled();
+    await skip(getByText('We were here!'));
+    expect(stop).toHaveBeenCalledTimes(1);
+    expect(play).toHaveBeenCalledTimes(1);
   });
 
   it('okuyucunun imleci başlığa ancak başlık görününce geçer', async () => {
@@ -39,14 +55,19 @@ describe('Celebration', () => {
     focus.mockRestore();
   });
 
-  it('sonunda Tofy şehrin eşyasıyla durur; eşyası çizilmemiş şehirde sevinen karesiyle', async () => {
-    const { getByLabelText, queryByLabelText, getByText, rerender } = await render(<Celebration kind="city" city="tokyo" title="We were here!" onAction={() => {}} />);
-    expect(queryByLabelText('Tofy holds a wrapped lunch.')).toBeNull();
+  it('sonunda karakter şehrin eşyasıyla durur; eşyası çizilmemiş şehirde sevinen karesiyle', async () => {
+    // Hangi şehrin eşyası çizili, marka söyler.
+    const [drawn, plain] = [cityNames.find((city) => isCharacterPose(city)), cityNames.find((city) => !isCharacterPose(city))];
+    const at = (city: CityName) => <Celebration kind="city" city={city} title="We were here!" onAction={() => {}} />;
+    const { queryByLabelText, getByText, update } = await render(at(drawn ?? plain!));
+    const stands = (as: keyof typeof enMessages.CharacterStage) => queryByLabelText(enMessages.CharacterStage[as]) !== null;
+    if (drawn) expect(stands(drawn)).toBe(false);
     await skip(getByText('We were here!'));
-    expect(getByLabelText('Tofy holds a wrapped lunch.')).toBeOnTheScreen();
-    await rerender(<Celebration kind="city" city="cairo" title="We were here!" onAction={() => {}} />);
+    if (drawn) expect(stands(drawn)).toBe(true);
+    if (!plain) return;
+    await update(at(plain));
     await skip(getByText('We were here!'));
-    expect(queryByLabelText(/^Tofy holds/)).toBeNull();
+    expect(stands('correct')).toBe(hasCharacter);
   });
 
   it('şehirde damga vardır, yıldız yoktur', async () => {

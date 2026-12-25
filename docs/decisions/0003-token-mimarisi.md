@@ -75,11 +75,11 @@ Birleşim seçicileri de düzeltilebiliyor. Ama her yeni iç katman yeni seçici
 
 Kök bir ekseni yazmayınca ne olduğu da denendi: varsayılan yokken 2.592 denemenin 672'si yanlış, 432'sinde renk hiç yok. Varsayılanla ikisi de 0.
 
-Deney: `docs/olcumler/ic-ice-mod.mjs`. **Yalnızca Chromium'da koştu.** Safari ve Firefox Faz 1'de denenecek. Yöntem `--tg-d: ;` içindeki boşluğa dayanır; derleme o boşluğu silmemelidir.
+Deney: `docs/olcumler/ic-ice-mod.mjs`. Deney yalnızca Chromium'da koştu. Kurulan sistemin mod testleri her gönderimde Firefox ve WebKit'te de koşar ("Öbür tarayıcılar" iş akışı). Yöntem `--tg-d: ;` içindeki boşluğa dayanır; derleme o boşluğu silmemelidir.
 
 ## Native
 
-Aynı adlar `TofyProvider` ve `useTokens()` ile gelir. Görev dosyasındaki `ThemeProvider` adı değişti: aynı sağlayıcı temanın yanında dili, sesi ve titreşimi de taşır. En yakın sağlayıcı kazanır. Değerler derlemede hazır nesneye çevrilir; çalışırken hesap yapılmaz.
+Aynı adlar `AppProvider` ve `useTokens()` ile gelir. Görev dosyasındaki `ThemeProvider` adı değişti: aynı sağlayıcı temanın yanında dili, sesi ve titreşimi de taşır. En yakın sağlayıcı kazanır. Değerler derlemede hazır nesneye çevrilir; çalışırken hesap yapılmaz.
 
 ## Denetim
 

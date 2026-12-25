@@ -11,8 +11,8 @@ export default {
   anatomy: {
     story: 'Default',
     parts: [
-      { name: 'Ad', selector: '.tg-description-list dt', text: 'Kısa ve sakin. Değerin ne olduğunu söyler.' },
-      { name: 'Değer', selector: '.tg-description-list dd', text: 'Yazı, etiket ya da bağlantı olabilir.' },
+      { name: 'Ad', selector: '.ds-description-list dt', text: 'Kısa ve sakin. Değerin ne olduğunu söyler.' },
+      { name: 'Değer', selector: '.ds-description-list dd', text: 'Yazı, etiket ya da bağlantı olabilir.' },
     ],
   },
   rules: [

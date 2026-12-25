@@ -1,4 +1,4 @@
-import type { AudioAdapterEvent, CreateAudio, CreateSpeech, SpeechAdapterEvent } from '@tofygo/core';
+import type { AudioAdapterEvent, CreateAudio, CreateSpeech, SpeechAdapterEvent } from '@ds/core';
 
 /** Hikâyelerin sessiz çalıcısı: zamanı ilerletir, ses çıkarmaz. Gerçek uygulama telaffuz listesinden gelen dosyayı çalar. */
 export const silentAudio =
@@ -29,8 +29,9 @@ export const silentAudio =
     };
   };
 
-/** Hikâyelerin örnek mikrofonu: gerçek mikrofonu açmaz, konuşmaya benzeyen bir ses yüksekliği verir. */
-export const pretendSpeech: CreateSpeech = (emit: (event: SpeechAdapterEvent) => void) => {
+/** Hikâyelerin örnek mikrofonu: gerçek mikrofonu açmaz, konuşmaya benzeyen bir ses yüksekliği verir. `misses`: ilk kaç denemede duymaz. */
+export const pretendSpeechAfter = (misses: number): CreateSpeech => (emit: (event: SpeechAdapterEvent) => void) => {
+  let tries = 0;
   const step = 80;
   let tick = 0;
   let timer: ReturnType<typeof setInterval> | undefined;
@@ -50,9 +51,14 @@ export const pretendSpeech: CreateSpeech = (emit: (event: SpeechAdapterEvent) =>
     },
     stop() {
       quiet();
-      result = setTimeout(() => emit({ type: 'heard', text: 'I like cats.' }), step * 8);
+      emit({ type: 'processing' });
+      tries += 1;
+      result = setTimeout(() => emit(tries > misses ? { type: 'heard', text: 'I like cats.' } : { type: 'not-heard' }), step * 8);
     },
     cancel: quiet,
     dispose: quiet,
   };
 };
+
+/** Her seferinde duyan örnek mikrofon. */
+export const pretendSpeech = /* @__PURE__ */ pretendSpeechAfter(0);

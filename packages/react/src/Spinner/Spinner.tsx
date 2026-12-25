@@ -1,6 +1,6 @@
-import { commonTexts, useLoadingDelay, useMessages, type SpinnerProps as CoreSpinnerProps } from '@tofygo/core';
+import { commonTexts, useLoadingDelay, useMessages, type SpinnerProps as CoreSpinnerProps } from '@ds/core';
 import { cx } from '../internal/cx.ts';
-import { PawGlyph } from '../internal/paw.tsx';
+import { EmblemGlyph } from '../internal/emblem.tsx';
 import type { WebProps } from '../internal/web-props.ts';
 
 export interface SpinnerProps extends CoreSpinnerProps, WebProps<HTMLSpanElement> {
@@ -16,14 +16,14 @@ export function Spinner({ label, size = 'md', delayed = true, tone = 'default', 
     <span
       ref={ref}
       id={id}
-      className={cx('tg-spinner', className)}
+      className={cx('ds-spinner', className)}
       data-size={size}
       data-tone={tone}
       data-testid={testID}
       {...(text ? { role: 'status' } : { 'aria-hidden': true })}
     >
-      {!waiting && <PawGlyph />}
-      {text && <span className="tg-hidden">{waiting ? '' : text}</span>}
+      {!waiting && <EmblemGlyph />}
+      {text && <span className="ds-hidden">{waiting ? '' : text}</span>}
     </span>
   );
 }

@@ -1,6 +1,6 @@
 import { page, userEvent } from 'vitest/browser';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { timePickerSizes } from '@tofygo/core';
+import { timePickerSizes } from '@ds/core';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { Button } from '../Button/Button.tsx';
 import { TimePicker } from './TimePicker.tsx';
@@ -41,7 +41,7 @@ describe('TimePicker', () => {
 
   it('liste seçili saati ortada açar, oklarla gezilir, Enter seçip kapatır', async () => {
     const onChange = vi.fn();
-    const { getByRole, onSound } = await render(<TimePicker label="Reminder" defaultValue="18:30" onChange={onChange} />, adult);
+    const { getByRole, play } = await render(<TimePicker label="Reminder" defaultValue="18:30" onChange={onChange} />, adult);
     const button = getByRole('button', { name: 'Open the list of times: Reminder' });
     (button.element() as HTMLElement).focus();
     await userEvent.keyboard('{Enter}');
@@ -52,7 +52,7 @@ describe('TimePicker', () => {
     expect(Math.abs(row.top + row.height / 2 - (list.top + list.height / 2))).toBeLessThan(2);
     await userEvent.keyboard('{ArrowDown}{Enter}');
     expect(onChange).toHaveBeenCalledExactlyOnceWith('19:00');
-    expect(onSound).toHaveBeenLastCalledWith('select');
+    expect(play).toHaveBeenLastCalledWith('select');
     await expect.element(page.getByRole('dialog')).not.toBeInTheDocument();
     await expect.element(button).toHaveFocus();
   });
@@ -88,7 +88,7 @@ describe('TimePicker', () => {
 
   it.each(timePickerSizes.map((size, index) => [size, [32, 40, 48, 56][index]!] as const))('%s boyu %i px’tir', async (size, height) => {
     const { container } = await render(<TimePicker label="Reminder" size={size} />, adult);
-    expect(container.querySelector('.tg-field__box')!.getBoundingClientRect().height).toBe(height);
+    expect(container.querySelector('.ds-field__box')!.getBoundingClientRect().height).toBe(height);
   });
 
   it('okunamayan ve sınır dışı değer formu durdurur; tarayıcı alanın altındaki cümleyi söyler', async () => {
@@ -96,7 +96,7 @@ describe('TimePicker', () => {
     const { getByLabelText, getByRole } = await render(
       <form ref={(form) => form?.addEventListener('submit', onSubmit)}>
         <TimePicker label="Reminder" name="when" min="08:00" />
-        <Button type="submit">Save</Button>
+        <Button submit>Save</Button>
       </form>,
       adult,
     );
@@ -107,7 +107,7 @@ describe('TimePicker', () => {
       await userEvent.keyboard('{Enter}');
       await userEvent.click(getByRole('button', { name: 'Save' }));
       expect(onSubmit).not.toHaveBeenCalled();
-      await expect.poll(() => document.querySelector('.tg-field__foot')!.textContent).toContain(control.validationMessage);
+      await expect.poll(() => document.querySelector('.ds-field__foot')!.textContent).toContain(control.validationMessage);
       expect(control.validationMessage).not.toBe('');
     }
     await userEvent.fill(input, '18:30');

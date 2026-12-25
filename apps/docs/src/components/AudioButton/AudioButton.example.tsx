@@ -1,4 +1,4 @@
-import { AudioButton, Stack, Text, type AudioSource } from '@tofygo/ui';
+import { AudioButton, Stack, Text, type AudioSource } from '@ds/ui';
 
 export default function Example({ word = 'umbrella', source = '/words/umbrella.mp3' }: { word?: string; source?: AudioSource }) {
   return (

@@ -1,5 +1,5 @@
 import { useState, type CSSProperties, type KeyboardEvent } from 'react';
-import { clampNumber, formatDuration, sliderRatio } from '@tofygo/core';
+import { clampNumber, formatDuration, sliderRatio } from '@ds/core';
 
 /** Ok tuşunun ilerlettiği süre, saniye. */
 const STEP = 5;
@@ -39,14 +39,14 @@ export function Scrubber({ label, position, duration, describe, onSeek, inline }
     onSeek(clampNumber(shown + by, { min: 0, max }));
   };
   return (
-    <span className="tg-scrubber" data-inline={inline || undefined} data-dragging={dragging || undefined} data-disabled={duration === null || undefined} style={{ '--_ratio': sliderRatio(shown, { min: 0, max }) } as CSSProperties}>
-      <span className="tg-scrubber__lane">
-        <span className="tg-scrubber__track">
-          <span className="tg-scrubber__fill" />
+    <span className="ds-scrubber" data-inline={inline || undefined} data-dragging={dragging || undefined} data-disabled={duration === null || undefined} style={{ '--_ratio': sliderRatio(shown, { min: 0, max }) } as CSSProperties}>
+      <span className="ds-scrubber__lane">
+        <span className="ds-scrubber__track">
+          <span className="ds-scrubber__fill" />
         </span>
         <input
           type="range"
-          className="tg-scrubber__input"
+          className="ds-scrubber__input"
           min={0}
           max={max}
           step="any"
@@ -64,11 +64,11 @@ export function Scrubber({ label, position, duration, describe, onSeek, inline }
           onPointerUp={() => finish(true)}
           onPointerCancel={() => finish(false)}
         />
-        <span className="tg-scrubber__rail">
-          <span className="tg-scrubber__thumb" />
+        <span className="ds-scrubber__rail">
+          <span className="ds-scrubber__thumb" />
         </span>
       </span>
-      <span className="tg-scrubber__times" aria-hidden="true">
+      <span className="ds-scrubber__times" aria-hidden="true">
         <span>{times[0]}</span>
         {duration !== null && <span>{times[1]}</span>}
       </span>

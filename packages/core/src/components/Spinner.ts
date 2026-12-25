@@ -3,7 +3,7 @@ import type { CommonProps } from './shared.ts';
 export const spinnerSizes = ['sm', 'md', 'lg'] as const;
 export type SpinnerSize = (typeof spinnerSizes)[number];
 
-/** Bekleme göstergesi: dört parmak sırayla dolar. */
+/** Bekleme göstergesi: dört parça sırayla dolar. */
 export interface SpinnerProps extends CommonProps {
   /** Ne beklendiği. Verilmezse "Loading" okunur. Yanında aynı yazı duruyorsa boş dizgi verilir, gösterge süs olur. */
   label?: string | undefined;

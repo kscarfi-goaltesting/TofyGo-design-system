@@ -12,9 +12,9 @@ export default {
   anatomy: {
     story: 'Default',
     parts: [
-      { name: 'Soru', selector: '.tg-field__label', text: 'Grubun adıdır. Ekran okuyucu ilk kutudan önce onu söyler.' },
-      { name: 'Kutu', selector: '.tg-choice-box', text: 'Seçilince onay gelir.' },
-      { name: 'Seçenek', selector: '.tg-choice__label', text: 'Satırın tamamı basılır.' },
+      { name: 'Soru', selector: '.ds-field__label', text: 'Grubun adıdır. Ekran okuyucu ilk kutudan önce onu söyler.' },
+      { name: 'Kutu', selector: '.ds-choice-box', text: 'Seçilince onay gelir.' },
+      { name: 'Seçenek', selector: '.ds-choice__label', text: 'Satırın tamamı basılır.' },
     ],
   },
   rules: [
@@ -26,12 +26,17 @@ export default {
     { topic: 'Sıra', text: '`onChange` seçilenleri dokunma sırasıyla değil, listenin sırasıyla verir.' },
     { topic: 'Listede olmayan seçim', text: 'Süzülen ya da henüz gelmeyen seçenek seçili kalır. `onChange` ve form onu listeden önce verir.' },
     { topic: 'Dar kap', text: 'Yatay dizi sığarsa tek satırdır, sığmazsa hepsi alt alta iner. Bir satırda iki, altında bir seçenek kalmaz.' },
-    { topic: 'Hata hâli', text: '`message` grubun altına gelir. `not-yet` seçimin tamamını çerçeveler, `correct` yalnızca seçilenleri yeşile boyar.' },
+    { topic: 'Hata hâli', text: '`message` grubun altına gelir. `not-yet` ve `danger` seçimin tamamını çerçeveler, `correct` yalnızca seçilenleri yeşile boyar.' },
     { topic: 'Salt okunur', text: 'Seçim görünür ve okunur, dokunuş değiştirmez.' },
     { topic: 'Uzun metin', text: 'Seçeneğin adı alt satıra iner. Kutu ilk satırın hizasında kalır.' },
     { topic: 'Boş hâl', text: 'Hiçbir kutu seçili olmayabilir, `onChange` boş liste verir. Seçenek yoksa grup konmaz.' },
   ],
-  motion: { moments: [{ when: 'Kutu işaretlenince', what: 'Checkbox ile aynı: onay damga gibi oturur.', tokens: ['motion.state', 'motion.check'] }] },
+  motion: {
+    moments: [
+      { when: 'Kutu işaretlenince', what: 'Checkbox ile aynı: onay damga gibi oturur.', tokens: ['motion.state', 'motion.check'] },
+      { when: 'Sonuç gelince', what: 'Cümle kutuların altından iner ve belirir. Düzelince geldiği yere döner.', tokens: ['motion.place', 'motion.fade'] },
+    ],
+  },
   writing: {
     rules: ['Grubun adı soru ya da istek cümlesidir.', 'Seçenekler aynı türden kelimelerle kurulur: hepsi ad ya da hepsi eylem.'],
     examples: [

@@ -1,8 +1,9 @@
-import { ScrollView, StatusBar, StyleSheet, View, type ViewStyle } from 'react-native';
+import { ScrollView, StatusBar, StyleSheet, View, type HostInstance, type ViewStyle } from 'react-native';
 import { SafeAreaInsetsContext, type EdgeInsets } from 'react-native-safe-area-context';
-import { use, type ReactNode } from 'react';
+import { createRef, use, type ReactNode } from 'react';
 import { fireEvent } from '@testing-library/react-native';
 import { render } from '../../test/render.tsx';
+import { PressBox } from '../internal/press.tsx';
 import { Text } from '../Text/Text.tsx';
 import { SafeAreaScreen } from './SafeAreaScreen.tsx';
 
@@ -64,17 +65,17 @@ describe('SafeAreaScreen', () => {
 
   it('saat ve pil marka zemininde okunan renge geçer, öteki zeminde uygulamanın verdiği renk kalır', async () => {
     const colored = jest.spyOn(StatusBar, 'pushStackEntry');
-    const screen = (tone?: 'passport' | 'street-light' | 'lilac') => (
+    const screen = (tone?: 'brand' | 'accent' | 'calm') => (
       <SafeAreaScreen tone={tone}>
         <Text>Istanbul</Text>
       </SafeAreaScreen>
     );
     await render(screen());
-    await render(screen('lilac'));
+    await render(screen('calm'));
     expect(colored).not.toHaveBeenCalled();
-    await render(screen('passport'));
+    await render(screen('brand'));
     expect(colored).toHaveBeenLastCalledWith(expect.objectContaining({ barStyle: 'light-content' }));
-    await render(screen('street-light'));
+    await render(screen('accent'));
     expect(colored).toHaveBeenLastCalledWith(expect.objectContaining({ barStyle: 'dark-content' }));
     colored.mockRestore();
   });
@@ -100,8 +101,8 @@ describe('SafeAreaScreen', () => {
     await height(370);
     await touch(320);
     await height(260);
-    // Basılan yer 300, altında şıkkın kalanına ve Tofy'nin başına 80 yer: 380 - 260.
-    expect(scrollTo).toHaveBeenLastCalledWith({ y: 120, animated: true });
+    // Basılan yer 300, altında şıkkın kalanına 48, karakterin başına 48 yer: 396 - 260.
+    expect(scrollTo).toHaveBeenLastCalledWith({ y: 136, animated: true });
     scrollTo.mockClear();
     // Kaydıran dokunuş basış sayılmaz.
     await height(370);
@@ -113,7 +114,36 @@ describe('SafeAreaScreen', () => {
     measure.mockRestore();
   });
 
-  it('kayan ekranda alttaki çubuktan taşan Tofy son öğeyi örtmez: içeriğin sonunda ona da yer vardır', async () => {
+  it('basılan şık çubuk gelince bütünüyle görünür kalır: parmağın değdiği yere değil şıkkın altına bakılır', async () => {
+    type Box = { scrollTo: (to: object) => void; measureInWindow: (done: (x: number, y: number, width: number, height: number) => void) => void };
+    const scrollTo = jest.spyOn(ScrollView.prototype as unknown as Box, 'scrollTo').mockImplementation(() => {});
+    const screen = jest.spyOn(ScrollView.prototype as unknown as Box, 'measureInWindow').mockImplementation((done) => done(0, 20, 375, 460));
+    const part = createRef<HostInstance>();
+    const { getByRole } = await render(
+      <SafeAreaScreen scroll>
+        <PressBox ref={part} radius={0} pressedFill="transparent">
+          <Text>hat</Text>
+        </PressBox>
+      </SafeAreaScreen>,
+    );
+    const option = getByRole('button');
+    // Şık 400'den 560'a kadar: üst kenarına basılınca bile altı ekranın dışında kalır.
+    // Ortak sahte işlev bütün kutulara bakar; bu kutunun ölçüsü kendisine yazılır.
+    Object.assign(part.current!, { measureInWindow: (done: (x: number, y: number, width: number, height: number) => void) => done(20, 400, 160, 160) });
+    let box = option;
+    while (!box.props.contentContainerStyle) box = box.parent!;
+    const height = (value: number) => fireEvent(box, 'layout', { nativeEvent: { layout: { width: 375, height: value } } });
+    await height(600);
+    await fireEvent(option, 'touchStart', { nativeEvent: { changedTouches: [{ pageY: 410 }] } });
+    await fireEvent.press(option);
+    await height(460);
+    // 560 ve altında 48 pay: 608. Görünen yer 480'de biter.
+    expect(scrollTo).toHaveBeenLastCalledWith({ y: 128, animated: true });
+    scrollTo.mockRestore();
+    screen.mockRestore();
+  });
+
+  it('kayan ekranda alttaki çubuktan taşan karakter son öğeyi örtmez: içeriğin sonunda ona da yer vardır', async () => {
     const screen = await render(
       <SafeAreaScreen scroll footer={<Text>Bar</Text>}>
         <Text>Istanbul</Text>

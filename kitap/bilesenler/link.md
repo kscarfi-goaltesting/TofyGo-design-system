@@ -1,7 +1,7 @@
 ---
 description: "Başka bir sayfaya ya da belgeye götürür."
 icon: hand-pointer
-tone: street-light
+tone: accent
 keywords:
   - "Link"
   - "bağlantı"
@@ -35,7 +35,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 4 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/link--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+[Storybook'ta 5 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/link--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
 ## Ne zaman kullanılır
 
@@ -66,7 +66,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/link/say-where-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/link/say-where-yap.webp" alt="Yap: Yazı gittiği yerin adı."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/link/say-where-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/link/say-where-yap.png" alt="Yap: Yazı gittiği yerin adı."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Yazı gittiği yerin adı.
@@ -76,7 +76,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/link/say-where-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/link/say-where-yapma.webp" alt="Yapma: Yazı yalnızca &quot;click here&quot; diyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/link/say-where-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/link/say-where-yapma.png" alt="Yapma: Yazı yalnızca &quot;click here&quot; diyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Yazı yalnızca "click here" diyor.
@@ -90,7 +90,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/link/place-not-job-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/link/place-not-job-yap.webp" alt="Yap: Bağlantı götürüyor, buton iş yapıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/link/place-not-job-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/link/place-not-job-yap.png" alt="Yap: Bağlantı götürüyor, buton iş yapıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Bağlantı götürüyor, buton iş yapıyor.
@@ -100,7 +100,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/link/place-not-job-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/link/place-not-job-yapma.webp" alt="Yapma: Kaydetme işi bağlantı olarak duruyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/link/place-not-job-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/link/place-not-job-yapma.png" alt="Yapma: Kaydetme işi bağlantı olarak duruyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Kaydetme işi bağlantı olarak duruyor.
@@ -114,7 +114,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/link/one-in-sentence-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/link/one-in-sentence-yap.webp" alt="Yap: Cümlede tek bağlantı var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/link/one-in-sentence-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/link/one-in-sentence-yap.png" alt="Yap: Cümlede tek bağlantı var."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Cümlede tek bağlantı var.
@@ -124,7 +124,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/link/one-in-sentence-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/link/one-in-sentence-yapma.webp" alt="Yapma: Cümlenin yarısı bağlantı."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/link/one-in-sentence-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/link/one-in-sentence-yapma.png" alt="Yapma: Cümlenin yarısı bağlantı."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Cümlenin yarısı bağlantı.
@@ -138,7 +138,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/link/inside-only-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/link/inside-only-yap.webp" alt="Yap: Çocuk ekranı uygulamanın içinde kalıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/link/inside-only-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/link/inside-only-yap.png" alt="Yap: Çocuk ekranı uygulamanın içinde kalıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Çocuk ekranı uygulamanın içinde kalıyor.
@@ -148,7 +148,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/link/inside-only-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/link/inside-only-yapma.webp" alt="Yapma: Çocuk ekranından bir web sitesine çıkılıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/link/inside-only-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/link/inside-only-yapma.png" alt="Yapma: Çocuk ekranından bir web sitesine çıkılıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Çocuk ekranından bir web sitesine çıkılıyor.
@@ -164,7 +164,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/link/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/link/parcalar.webp" alt="Link bileşeninin numaralı parçaları: 1 Yazı, 2 Dışarı oku"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/link/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/link/parcalar.png" alt="Link bileşeninin numaralı parçaları: 1 Yazı, 2 Dışarı oku"></picture></figure>
 
 {% endcolumn %}
 
@@ -190,6 +190,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Dar kap** | Cümleyle birlikte alt satıra iner. `standalone` bağlantı da kabından taşmaz. |
 | **Uzun metin** | İki satıra bölünür, alt çizgi iki satırda da sürer. |
 | **Boş hâl** | Yoktur: bağlantının yazısı gideceği yeri söyler. Yazısız bağlantı olmaz. |
+| **Silme sayfası** | `tone="danger"` silme sayfasına götüren bağlantıdır, başında ikonuyla gelir. Silmenin kendisi orada butonla yapılır. Yalnızca yetişkin ekranında durur. |
 | **Hata hâli** | Bağlantı hatayı göstermez. Açılmayan sayfanın nedenini gidilen ekran söyler. |
 
 ## Hareket
@@ -373,6 +374,8 @@ export default function Example() {
 | `children` (zorunlu) | `TextContent` |  | Nereye gittiğini söyler: "Privacy notice". "Click here" yazılmaz. |
 | `href` | `string` |  | Web'de adres. |
 | `onPress` | `() => void` |  | Uygulama içi geçiş. Web'de `href` ile birlikte verilirse sayfa yenilenmez. |
+| `tone` | `'default' \| 'danger'` | `'default'` | `danger` geri alınamayan işe götürür: ikonuyla durur, ne silineceğini söyler. Yalnızca yetişkin ekranında. |
+| `icon` | `IconData` |  | Yazının önündeki ikon. |
 | `external` | `boolean` | `isOutside(href)` | Uygulamanın dışına çıkar: ok ikonu ve ekran okuyucuya bilgi eklenir. Yalnızca ParentGate arkasında. Yalnızca yetişkin ekranında. |
 | `standalone` | `boolean` |  | Cümlenin içinde değil, tek başına durur: 48 px dokunma alanı alır. |
 
@@ -398,7 +401,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>Link okur: 15 bileşen token'ı</summary>
+<summary>Link okur: 16 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
@@ -408,8 +411,9 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `link.icon-size` | 20 px |  |
 | `link.padding` | 8 px | `space.xs` |
 | `link.pressed` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
-| `link.radius.inline` | 4 px |  |
+| `link.radius.inline` | 4 px | `radius.inline` |
 | `link.radius.standalone` | 14 px | `radius.control.sm` |
+| `link.text.danger` | açık `#a31c2f`, koyu `#ff8e93` | `text.danger` |
 | `link.text.default` | açık `#7345c4`, koyu `#d7cbf7` | `text.link` |
 | `link.text.pressed` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
 | `link.text.visited` | açık `#5f5180`, koyu `#d7cbf7` | `text.soft` |

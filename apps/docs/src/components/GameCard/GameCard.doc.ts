@@ -11,11 +11,11 @@ export default {
   anatomy: {
     story: 'Done',
     parts: [
-      { name: 'Yüzey', selector: '.tg-game-card', text: 'Dört renk sırayla döner. Renk yalnızca süstür.' },
-      { name: 'İkon ya da çizim', selector: '.tg-game-card__art', text: 'Oyunun ikonu ya da bir kelime çizimi.' },
-      { name: 'Ad', selector: '.tg-game-card__title', text: 'Baloo ile yazılan oyun adı.' },
-      { name: 'Açıklama', selector: '.tg-game-card__description', text: 'En çok sekiz kelime.' },
-      { name: 'İşaret', selector: '.tg-face-badge__pill', text: 'Bugün oynandıysa sağ üst köşede "Done" yazar.' },
+      { name: 'Yüzey', selector: '.ds-game-card', text: 'Dört renk sırayla döner. Renk yalnızca süstür.' },
+      { name: 'İkon ya da çizim', selector: '.ds-game-card__art', text: 'Oyunun ikonu ya da bir kelime çizimi.' },
+      { name: 'Ad', selector: '.ds-game-card__title', text: 'Baloo ile yazılan oyun adı.' },
+      { name: 'Açıklama', selector: '.ds-game-card__description', text: 'En çok sekiz kelime.' },
+      { name: 'İşaret', selector: '.ds-face-badge__pill', text: 'Bugün oynandıysa sağ üst köşede "Done" yazar.' },
     ],
   },
   rules: [

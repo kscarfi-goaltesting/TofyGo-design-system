@@ -1,7 +1,7 @@
 ---
 description: "Dokununca bir iş yapar: sonraki soruya geçer, kaydeder, dinletir."
 icon: hand-pointer
-tone: street-light
+tone: accent
 keywords:
   - "Button"
   - "düğme buton ana buton gönder kaydet"
@@ -35,7 +35,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 10 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/button--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+[Storybook'ta 11 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/button--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
 ## Ne zaman kullanılır
 
@@ -67,7 +67,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/button/one-primary-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/button/one-primary-yap.webp" alt="Yap: Ekranda tek ana buton var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/button/one-primary-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/button/one-primary-yap.png" alt="Yap: Ekranda tek ana buton var."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Ekranda tek ana buton var.
@@ -77,7 +77,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/button/one-primary-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/button/one-primary-yapma.webp" alt="Yapma: İki ana buton yan yana duruyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/button/one-primary-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/button/one-primary-yapma.png" alt="Yapma: İki ana buton yan yana duruyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** İki ana buton yan yana duruyor.
@@ -91,7 +91,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/button/verb-first-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/button/verb-first-yap.webp" alt="Yap: Yazı ne olacağını söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/button/verb-first-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/button/verb-first-yap.png" alt="Yap: Yazı ne olacağını söylüyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Yazı ne olacağını söylüyor.
@@ -101,7 +101,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/button/verb-first-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/button/verb-first-yapma.webp" alt="Yapma: Yazı yalnızca onay veriyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/button/verb-first-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/button/verb-first-yapma.png" alt="Yapma: Yazı yalnızca onay veriyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Yazı yalnızca onay veriyor.
@@ -115,7 +115,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/button/keep-enabled-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/button/keep-enabled-yap.webp" alt="Yap: Buton açık, eksik olan alanın altında yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/button/keep-enabled-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/button/keep-enabled-yap.png" alt="Yap: Buton açık, eksik olan alanın altında yazıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Buton açık, eksik olan alanın altında yazıyor.
@@ -125,7 +125,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/button/keep-enabled-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/button/keep-enabled-yapma.webp" alt="Yapma: Buton kapalı, nedeni yazmıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/button/keep-enabled-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/button/keep-enabled-yapma.png" alt="Yapma: Buton kapalı, nedeni yazmıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Buton kapalı, nedeni yazmıyor.
@@ -139,7 +139,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/button/accent-on-dark-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/button/accent-on-dark-yap.webp" alt="Yap: Sarı buton koyu yüzeyde."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/button/accent-on-dark-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/button/accent-on-dark-yap.png" alt="Yap: Sarı buton koyu yüzeyde."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Sarı buton koyu yüzeyde.
@@ -149,7 +149,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/button/accent-on-dark-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/button/accent-on-dark-yapma.webp" alt="Yapma: Sarı buton açık yüzeyde."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/button/accent-on-dark-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/button/accent-on-dark-yapma.png" alt="Yapma: Sarı buton açık yüzeyde."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Sarı buton açık yüzeyde.
@@ -165,7 +165,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/button/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/button/parcalar.webp" alt="Button bileşeninin numaralı parçaları: 1 Zemin, 2 İkon, 3 Yazı"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/button/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/button/parcalar.png" alt="Button bileşeninin numaralı parçaları: 1 Zemin, 2 İkon, 3 Yazı"></picture></figure>
 
 {% endcolumn %}
 
@@ -196,7 +196,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Uzun metin** | Yazı ikinci satıra iner, kesilmez. Buton yüksekliği birlikte uzar. Yan yana iki butonun dizisine `wrap` verin: büyük yazıda alt alta geçerler. |
 | **İş sürerken** | Yazının yerine dört parmak gelir. Genişlik değişmez, ikinci dokunuş sayılmaz, odak kaybolmaz. |
 | **Kapalıyken** | Yazı okunur kalır. Klavyeyle gelinir ama basılmaz. |
-| **Boy** | Verilmezse kitle belirler: çocukta 56 px, yetişkinde 48 px. Dokunma alanı her boyda en az 48 px. `xs` ve `critical` çocuk ekranında geliştiriciyi uyarır. |
+| **Boy** | Verilmezse kitle belirler: çocukta 56 px, yetişkinde 48 px. Dokunma alanı her boyda en az 48 px. `xs` ve `danger` çocuk ekranında geliştiriciyi uyarır. |
 | **Boş hâl** | Yoktur: yazısız buton olmaz. Yalnızca ikon görünecekse `IconButton` kullanılır. |
 | **Hata hâli** | Buton hatayı göstermez, iş yarıda kalınca yeniden basılır hâle döner. Nedenini `Alert` ya da `Toast` söyler. |
 
@@ -413,16 +413,18 @@ export default function Example() {
 | Prop | Tip | Varsayılan | Ne yapar |
 | --- | --- | --- | --- |
 | `children` (zorunlu) | `TextContent` |  | Fiille başlar, en fazla üç kelime: "Continue", "Pick a city". |
-| `onPress` | `() => void` |  | Basılınca çalışır. |
-| `variant` | `'primary' \| 'secondary' \| 'quiet' \| 'accent' \| 'critical'` | `'primary'` | `primary` ekranda bir tane. `accent` yalnızca Passport ve Night Train yüzeyde. `critical` silme içindir ve yalnızca `adult`. |
+| `onPress` | `() => void` |  | Dokununca, Enter ya da boşlukla çalışır. Kapalıyken ve yüklenirken çalışmaz. |
+| `variant` | `'primary' \| 'secondary' \| 'quiet' \| 'accent' \| 'danger'` | `'primary'` | `primary` ekranda bir tane. `accent` yalnızca `brand` ve `finale` yüzeyinde. `danger` silme içindir ve yalnızca `adult`. |
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `child 'lg', adult 'md'` | Yükseklik: 32, 40, 48, 56, 64 px. `xs` yalnızca yetişkin ekranında. |
 | `icon` | `IconData` |  | `@tofygo/icons` içinden bir ikon: `icon={ListenIcon}`. |
 | `iconPosition` | `'start' \| 'end'` | `'start'` | İkon yazının başında mı, sonunda mı? Sonda yalnızca yön gösteren ok durur. |
 | `loading` | `boolean` |  | İş sürerken `true`. Genişlik değişmez, ikinci dokunuş sayılmaz, odak kaybolmaz. |
 | `loadingLabel` | `string` |  | Sürerken okunan yazı. Verilmezse butonun kendi yazısı kalır. |
+| `moment` | `'tap' \| 'press' \| 'select' \| 'back' \| 'switch-on' \| 'switch-off' \| 'step' \| 'hold' \| 'listen' \| 'danger' \| 'screen-change' \| 'notice' \| 'correct' \| 'not-yet' \| 'hint' \| 'your-turn' \| 'recorded' \| 'skill-reading' \| 'skill-listening' \| 'skill-speaking' \| 'skill-writing' \| 'ink' \| 'stamp' \| 'task-done' \| 'city-done' \| 'passport-open' \| 'card-flip' \| 'match' \| 'letter' \| 'object-found' \| 'character-hello' \| 'character-correct' \| 'character-not-yet' \| 'character-found' \| 'character-think' \| 'character-rest' \| 'character-jump' \| 'character-high-five' \| 'character-walk' \| 'app-open' \| 'signature' \| 'signature-short'` |  | Basınca duyulan ve hissedilen an. Verilmezse ana buton `press`, ötekiler `tap` ister. Geri alınamayan işin onayında `danger`: tek net vuruş, ses yok. |
 | `disabled` | `boolean` |  | Şimdilik kullanılamaz. Nedeni yakınında yazılır. |
 | `fullWidth` | `boolean` |  | Kabın bütün genişliğini kaplar. |
-| `type` | `'button' \| 'submit' \| 'reset'` |  | Formu gönderen buton için `submit`. Yalnızca React. |
+| `submit` | `boolean` |  | Formu gönderir. `Form` kaydederken kendiliğinden bekler. |
+| `shape` | `'rounded' \| 'pill'` | `markanın seçtiği biçim` | Köşe biçimi. `pill` iki ucu tam yuvarlak olan haptır. Bir ekranda tek biçim kullanılır, grubun içinde hep grubunki geçerlidir. |
 
 <details>
 
@@ -453,9 +455,9 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `button.accent.fill` | `#ffd966` | `fill.accent.default` |
 | `button.accent.pressed` | `#f5c94a` | `fill.accent.pressed` |
 | `button.accent.text` | `#3a2462` | `text.on-accent` |
-| `button.critical.fill` | açık `#3a2462`, koyu `#f7f5ff` | `fill.critical.default` |
-| `button.critical.pressed` | açık `#241640`, koyu `#d7cbf7` | `fill.critical.pressed` |
-| `button.critical.text` | açık `#ffffff`, koyu `#3a2462` | `text.on-critical` |
+| `button.danger.fill` | açık `#c62838`, koyu `#ff8e93` | `fill.danger.default` |
+| `button.danger.pressed` | açık `#a31c2f`, koyu `#ffb3b6` | `fill.danger.pressed` |
+| `button.danger.text` | açık `#ffffff`, koyu `#3a2462` | `text.on-danger` |
 | `button.disabled.fill` | açık `#efe8fb`, koyu `#3a2462` | `fill.disabled` |
 | `button.disabled.text` | açık `#5f5180`, koyu `#b596e9` | `text.disabled` |
 | `button.gap` | 8 px | `space.xs` |

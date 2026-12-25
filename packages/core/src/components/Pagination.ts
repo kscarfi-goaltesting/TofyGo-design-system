@@ -1,10 +1,10 @@
-import type { CommonProps } from './shared.ts';
+import type { CommonProps, ShapedProps } from './shared.ts';
 
 export const paginationSizes = ['xs', 'sm', 'md'] as const;
 export type PaginationSize = (typeof paginationSizes)[number];
 
 /** Uzun listede sayfalar. Dar kapta "3 / 12" ve iki ok kalır. @adult */
-export interface PaginationProps extends CommonProps {
+export interface PaginationProps extends CommonProps, ShapedProps {
   /** Neyin sayfaları: "Reports". */
   label: string;
   /** Bulunulan sayfa, 1'den başlar. */

@@ -1,4 +1,4 @@
-import type { ChildRowProps as CoreChildRowProps } from '@tofygo/core';
+import type { ChildRowProps as CoreChildRowProps } from '@ds/core';
 import { Avatar } from '../Avatar/Avatar.tsx';
 import { ListItem } from '../ListItem/ListItem.tsx';
 import type { WebProps } from '../internal/web-props.ts';

@@ -1,5 +1,5 @@
-import { GamepadIcon, HelpIcon, HomeIcon, LockIcon, MyJourneyIcon, PassportIcon, SettingsIcon } from '@tofygo/icons';
-import { NavigationBar } from '@tofygo/ui';
+import { GamepadIcon, HelpIcon, HomeIcon, LockIcon, MyJourneyIcon, PassportIcon, SettingsIcon } from '@ds/icons';
+import { NavigationBar } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 const home = { id: 'home', label: 'Home', icon: HomeIcon };

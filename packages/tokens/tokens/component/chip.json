@@ -85,7 +85,7 @@
         "$description": "Basılı tonla aynı renk: seçim basışın izidir"
       },
       "selected-pressed": {
-        "$value": "{fill.neutral.pressed}"
+        "$value": "{surface.selected-pressed}"
       },
       "plain": {
         "$value": "{fill.secondary.default}",

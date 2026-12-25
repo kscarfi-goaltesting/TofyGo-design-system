@@ -38,7 +38,20 @@
         "value": 96,
         "unit": "px"
       },
-      "$description": "Yan yana duran şıkta yazının üstündeki çizim"
+      "$description": "Yan yana duran şıkta yazının üstündeki çizimin en küçük hâli"
+    },
+    "picture-wide": {
+      "$type": "dimension",
+      "$value": {
+        "value": 160,
+        "unit": "px"
+      },
+      "$description": "O çizimin geniş karttaki en büyük hâli"
+    },
+    "picture-share": {
+      "$type": "number",
+      "$value": 0.6,
+      "$description": "İki sınırın arasında çizim kartın iç eninin bu kadarıdır"
     },
     "picture-padding": {
       "$type": "dimension",
@@ -99,8 +112,13 @@
       },
       "$description": "Yan yana duran şıkkın en dar hâli. Kap daralınca alt satıra iner",
       "$extensions": {
-        "com.tofygo.with-text": true
+        "ds.with-text": true
       }
+    },
+    "row": {
+      "$type": "dimension",
+      "$value": "{breakpoint.lg}",
+      "$description": "Dört kart bu genişlikte tek sıraya dizilir, daha darında ikişer durur"
     }
   }
 }

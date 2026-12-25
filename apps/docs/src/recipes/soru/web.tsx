@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { AnswerGroup, FeedbackBar, LessonProgress, QuestionHeader, SafeAreaScreen, useAnswerFlow } from '@tofygo/react';
+import { AnswerGroup, FeedbackBar, LessonProgress, QuestionHeader, SafeAreaScreen, useAnswerFlow } from '@ds/react';
 
 const options = [
   { value: 'cat', label: 'A cat' },

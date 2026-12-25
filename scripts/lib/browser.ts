@@ -5,3 +5,20 @@ import { createRequire } from 'node:module';
 const ready = process.env.CHROMIUM ?? '/opt/pw-browsers/chromium';
 export const { chromium } = createRequire(new URL('../../packages/react/package.json', import.meta.url))('playwright') as typeof import('playwright');
 export const chromiumOptions = existsSync(ready) ? { executablePath: ready, args: ['--no-sandbox'] } : {};
+
+/** PNG'yi tarayıcının kendi kodlayıcısıyla WebP'ye çevirir: ek araç kurulmaz. */
+export async function webp(page: import('playwright').Page, png: Buffer, quality = 0.8): Promise<Buffer> {
+  const text = await page.evaluate(
+    async ([data, wanted]) => {
+      const bitmap = await createImageBitmap(await (await fetch(`data:image/png;base64,${data}`)).blob());
+      const canvas = new OffscreenCanvas(bitmap.width, bitmap.height);
+      canvas.getContext('2d')!.drawImage(bitmap, 0, 0);
+      const bytes = new Uint8Array(await (await canvas.convertToBlob({ type: 'image/webp', quality: wanted })).arrayBuffer());
+      let out = '';
+      for (const byte of bytes) out += String.fromCharCode(byte);
+      return btoa(out);
+    },
+    [png.toString('base64'), quality] as const,
+  );
+  return Buffer.from(text, 'base64');
+}

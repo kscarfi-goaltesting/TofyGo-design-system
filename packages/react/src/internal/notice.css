@@ -2,116 +2,121 @@
  * Alert, Banner ve Toast'un ortak satırı: ikon yastığı, yazı, eylem, kapatma. Zemini ve yeri bileşenin kendisi verir.
  * Dar kapta eylem yazının altına iner ve onunla aynı hizada başlar, geniş kapta sağına geçer.
  */
-.tg-notice {
+.ds-notice {
   display: flex;
-  gap: var(--tg-notice-gap);
+  gap: var(--ds-notice-gap);
   align-items: flex-start;
-  color: var(--tg-text-default);
+  color: var(--ds-text-default);
   --_inset: 0px;
 
   /* Kutunun zemini sessiz butonun basılı tonuyla aynıdır; içindeki buton bir ton koyusuna basar. */
-  --tg-fill-neutral-default: var(--tg-fill-neutral-pressed);
+  --ds-fill-neutral-default: var(--ds-fill-neutral-pressed);
 }
 
-.tg-notice:where([data-icon]) {
-  --_inset: calc(var(--tg-notice-icon-size) + var(--tg-notice-gap));
+.ds-notice:where([data-icon]) {
+  --_inset: calc(var(--ds-notice-icon-size) + var(--ds-notice-gap));
 }
 
-.tg-notice__main {
+/* Kırmızı kutunun kendi yazı rengi vardır. */
+.ds-notice:where([data-tone='danger']) {
+  --ds-text-default: var(--ds-text-on-danger-subtle);
+}
+
+.ds-notice__main {
   display: flex;
   flex: 1 1 0%;
   flex-direction: column;
-  gap: var(--tg-notice-gap);
+  gap: var(--ds-notice-gap);
   min-inline-size: 0;
 }
 
-.tg-notice__body {
+.ds-notice__body {
   display: flex;
   flex: 1 1 auto;
   /* En uzun kelime ikonun yanına sığmıyorsa yazı ikonun altına iner, kelime bölünmez. */
   flex-wrap: wrap;
-  gap: var(--tg-notice-gap);
+  gap: var(--ds-notice-gap);
   align-items: flex-start;
   min-inline-size: 0;
 }
 
-.tg-notice__icon {
+.ds-notice__icon {
   display: grid;
   flex: none;
   place-items: center;
-  inline-size: var(--tg-notice-icon-size);
-  block-size: var(--tg-notice-icon-size);
-  border-radius: var(--tg-radius-full);
-  background-color: var(--tg-notice-cushion-neutral);
-  color: var(--tg-notice-icon-neutral);
+  inline-size: var(--ds-notice-icon-size);
+  block-size: var(--ds-notice-icon-size);
+  border-radius: var(--ds-radius-full);
+  background-color: var(--ds-notice-cushion-neutral);
+  color: var(--ds-notice-icon-neutral);
 }
 
-.tg-notice__icon:where([data-tone='info']) {
-  background-color: var(--tg-notice-cushion-info);
-  color: var(--tg-notice-icon-info);
+.ds-notice__icon:where([data-tone='info']) {
+  background-color: var(--ds-notice-cushion-info);
+  color: var(--ds-notice-icon-info);
 }
 
 /* Sonucun yastığı her temada ışıklıdır (`data-lit`). */
-.tg-notice__icon:where([data-tone='correct']) {
-  background-color: var(--tg-notice-cushion-correct);
-  color: var(--tg-notice-icon-correct);
+.ds-notice__icon:where([data-tone='correct']) {
+  background-color: var(--ds-notice-cushion-correct);
+  color: var(--ds-notice-icon-correct);
 }
 
-.tg-notice__icon:where([data-tone='not-yet']) {
-  background-color: var(--tg-notice-cushion-not-yet);
-  color: var(--tg-notice-icon-not-yet);
+.ds-notice__icon:where([data-tone='not-yet']) {
+  background-color: var(--ds-notice-cushion-not-yet);
+  color: var(--ds-notice-icon-not-yet);
 }
 
-.tg-notice__icon:where([data-tone='critical']) {
-  background-color: var(--tg-notice-cushion-critical);
-  color: var(--tg-notice-icon-critical);
+.ds-notice__icon:where([data-tone='danger']) {
+  background-color: var(--ds-notice-cushion-danger);
+  color: var(--ds-notice-icon-danger);
 }
 
 /* Başlığın ilk satırı ikonun ortasıyla hizalıdır. Yazı büyüyünce pay sıfıra iner. */
-.tg-notice__text {
+.ds-notice__text {
   display: flex;
   flex: 1 1 0%;
   flex-direction: column;
-  gap: var(--tg-notice-text-gap);
-  max-inline-size: min(100%, var(--tg-measure));
-  padding-block-start: max(0px, (var(--tg-notice-icon-size) - 1lh) / 2);
+  gap: var(--ds-notice-text-gap);
+  max-inline-size: min(100%, var(--ds-measure));
+  padding-block-start: max(0px, (var(--ds-notice-icon-size) - 1lh) / 2);
   overflow-wrap: break-word;
-  font: var(--tg-notice-type-title);
+  font: var(--ds-notice-type-title);
 }
 
-.tg-notice__title {
+.ds-notice__title {
   margin: 0;
   text-wrap: balance;
 }
 
-.tg-notice__description {
+.ds-notice__description {
   text-wrap: pretty;
-  font: var(--tg-notice-type-text);
+  font: var(--ds-notice-type-text);
 }
 
-.tg-notice__action {
+.ds-notice__action {
   min-inline-size: 0;
   padding-inline-start: var(--_inset);
 }
 
-@container (min-width: tg(breakpoint.md)) {
-  .tg-notice {
+@container (min-width: token(breakpoint.md)) {
+  .ds-notice {
     align-items: center;
     --_inset: 0px;
   }
 
-  .tg-notice__main {
+  .ds-notice__main {
     flex-direction: row;
     align-items: center;
   }
 
-  .tg-notice__action {
+  .ds-notice__action {
     flex: none;
   }
 }
 
 @media (forced-colors: active) {
-  .tg-notice__icon {
-    border: var(--tg-line-width-control) solid CanvasText;
+  .ds-notice__icon {
+    border: var(--ds-line-width-control) solid CanvasText;
   }
 }

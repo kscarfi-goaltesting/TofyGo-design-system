@@ -8,13 +8,13 @@ export interface ChildRowProps extends CommonProps {
   name: string;
   /** Son yapılan iş: "Finished London, yesterday". */
   activity: string;
-  /** Çocuğun pasaport resmi: mürekkep, şehir ya da eşya. Fotoğraf kullanılmaz. */
-  avatar?: Pick<AvatarProps, 'ink' | 'city' | 'item'> | undefined;
+  /** Çocuğun küçük resmi: renk, şehir ya da eşya. Fotoğraf kullanılmaz. */
+  avatar?: Pick<AvatarProps, 'color' | 'city' | 'item'> | undefined;
   /** Verilirse satır buton olur. */
   onPress?: (() => void) | undefined;
   /** Yalnızca web: satır bağlantı olur. */
   href?: string | undefined;
-  /** Seçili mi? */
+  /** Verilirse satır seçilebilir olur. Seçilince zemini dolar, sonunda tik belirir. */
   selected?: boolean | undefined;
   /** Şimdilik kullanılamaz. Nedeni yakınında yazılır. */
   disabled?: boolean | undefined;

@@ -35,7 +35,7 @@ describe('NumberInput', () => {
     await userEvent.keyboard('{ArrowUp}{ArrowUp}{ArrowDown}');
     await expect.element(getByRole('spinbutton')).toHaveValue('25');
     await userEvent.tab();
-    expect(document.activeElement?.closest('.tg-field')).toBeNull();
+    expect(document.activeElement?.closest('.ds-field')).toBeNull();
   });
 
   it('yazarken karışmaz, çıkınca sınıra çeker ve nedenini yazar', async () => {
@@ -71,7 +71,7 @@ describe('NumberInput', () => {
       </>,
       adult,
     );
-    const [one, three] = [...container.querySelectorAll('.tg-number-input__value')].map((value) => {
+    const [one, three] = [...container.querySelectorAll('.ds-number-input__value')].map((value) => {
       const [number, unit] = [...value.children].map((node) => node.getBoundingClientRect());
       return { digits: number!.width, gap: unit!.left - number!.right };
     });
@@ -88,7 +88,7 @@ describe('NumberInput', () => {
     expect(onChange).not.toHaveBeenCalled();
   });
 
-  it('düzeltilen sayının cümlesi, basılan butonu parmağın altından kaçırmaz', async () => {
+  it('düzeltilen sayının cümlesi, basılan butonu yerinden kaydırmaz', async () => {
     const onSave = vi.fn();
     const { getByRole, getByText } = await render(
       <>

@@ -1,10 +1,10 @@
 import { useRef, useState } from 'react';
 import { StyleSheet, Text as NativeText, View } from 'react-native';
-import { gateAnswerLength, ParentGateTexts, useMessages, useParentGate, type GateQuestion, type ParentGateProps as CoreParentGateProps } from '@tofygo/core';
-import { NotYetIcon } from '@tofygo/icons';
+import { gateAnswerLength, ParentGateTexts, useMessages, useParentGate, type GateQuestion, type ParentGateProps as CoreParentGateProps } from '@ds/core';
+import { NotYetIcon } from '@ds/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { NumberPad } from '../NumberPad/NumberPad.tsx';
-import { useTokens } from '../TofyProvider/context.ts';
+import { useTokens } from '../AppProvider/context.ts';
 import { useAnnounce } from '../internal/announce.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { ModalLayer } from '../internal/overlay.tsx';

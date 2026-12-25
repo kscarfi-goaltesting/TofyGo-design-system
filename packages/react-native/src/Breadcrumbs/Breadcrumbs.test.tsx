@@ -8,12 +8,12 @@ const items = ['Reports', 'Class 4B', 'Deniz'].map((label) => ({ id: label, labe
 describe('Breadcrumbs', () => {
   it('bir üst sayfaya döner ve nereye dönüldüğü okunur', async () => {
     const onPress = jest.fn();
-    const { getByRole, getByText, queryByText, onSound } = await render(<Breadcrumbs items={items} onPress={onPress} />, { audience: 'adult' });
+    const { getByRole, getByText, queryByText, play } = await render(<Breadcrumbs items={items} onPress={onPress} />, { audience: 'adult' });
     expect(getByText('Class 4B')).toBeTruthy();
     expect(queryByText('Reports')).toBeNull();
     await user.press(getByRole('button', { name: 'Back to Class 4B' }));
     expect(onPress.mock.calls).toEqual([['Class 4B']]);
-    expect(onSound).toHaveBeenCalledWith('back');
+    expect(play).toHaveBeenCalledWith('back');
   });
 
   it('üstte sayfa yoksa çizilmez', async () => {

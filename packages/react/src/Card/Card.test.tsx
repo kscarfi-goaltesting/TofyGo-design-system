@@ -19,7 +19,7 @@ describe('Card', () => {
       </Card>,
     );
     await expect.element(getByRole('button', { name: 'Flashcards' })).toBeVisible();
-    const box = container.querySelector('.tg-card')!.getBoundingClientRect();
+    const box = container.querySelector('.ds-card')!.getBoundingClientRect();
     const button = getByRole('button').element().getBoundingClientRect();
     expect(button.width).toBeGreaterThanOrEqual(box.width - 6);
     expect(button.height).toBeGreaterThanOrEqual(box.height - 6);
@@ -34,6 +34,14 @@ describe('Card', () => {
     await update(<Card selected onPress={() => {}}>Memory Game</Card>);
     await expect.element(getByRole('button')).toHaveAttribute('aria-pressed', 'true');
     await expectNoAxeProblems(container);
+  });
+
+  it('seçili kart basılıyken kenarı incelmez: basılı ton kenarın içinde durur', async () => {
+    const { container } = await render(<Card selected onPress={() => {}}>Flashcards</Card>);
+    const card = container.querySelector('.ds-card')!;
+    const own = parseFloat(getComputedStyle(card).borderTopWidth);
+    const chosen = parseFloat(getComputedStyle(card.querySelector('.ds-state')!).borderTopWidth);
+    expect(parseFloat(getComputedStyle(card, '::before').top) + own).toBe(chosen);
   });
 
   it('içindeki buton kartla karışmaz', async () => {

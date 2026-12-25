@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
-import type { IconProps as CoreIconProps } from '@tofygo/core';
-import { iconEasings, motionFor, type IconData } from '@tofygo/icons';
+import type { IconProps as CoreIconProps } from '@ds/core';
+import { iconEasings, motionFor, type IconData } from '@ds/icons';
 import { cx } from '../internal/cx.ts';
 import { useMergedRef } from '../internal/refs.ts';
 import { useReducedMotion } from '../internal/reduced-motion.ts';
@@ -55,7 +55,7 @@ export function Icon({ icon, size = 'sm', tone, label, playing = false, playKey,
     <svg
       ref={useMergedRef(svg, ref)}
       id={id}
-      className={cx('tg-icon', className)}
+      className={cx('ds-icon', className)}
       viewBox={`0 0 ${icon.grid} ${icon.grid}`}
       data-size={size}
       data-tone={tone}

@@ -3,7 +3,7 @@ import { audiences, colorModes, type ModeKey, type TokenRecord, type TokenTable 
 import { hexOf, inCss, type Transition, type Typography } from './css.ts';
 import { cssName, jsPath } from './names.ts';
 
-/** İnsan okusun diye kısa değer: `#8350da`, `56 px`, `280 ms flow`. */
+/** İnsan okusun diye kısa değer: `#1f6feb`, `56 px`, `280 ms flow`. */
 export function display(token: TokenRecord, key: ModeKey, table: TokenTable): string {
   const v = token.values[key];
   switch (token.type) {

@@ -1,21 +1,21 @@
-import { gameCardSizes } from '@tofygo/core';
-import { FlashcardsIcon } from '@tofygo/icons';
+import { gameCardSizes } from '@ds/core';
+import { FlashcardsIcon } from '@ds/icons';
 import { userEvent } from 'vitest/browser';
 import { describe, expect, it, vi } from 'vitest';
-import { pawHits, pawParts } from '../../test/paw.ts';
+import { emblemHits, expectEmblem } from '../../test/emblem.ts';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { GameCard } from './GameCard.tsx';
 
 describe('GameCard', () => {
   it('oyunun adını ve açıklamasını söyler, kart fareyle ve klavyeyle açılır', async () => {
     const onPress = vi.fn();
-    const { container, getByRole, onSound } = await render(<GameCard title="Flashcards" description="Turn a card." icon={FlashcardsIcon} onPress={onPress} />);
+    const { container, getByRole, play } = await render(<GameCard title="Flashcards" description="Turn a card." icon={FlashcardsIcon} onPress={onPress} />);
     const card = getByRole('button', { name: 'Flashcards Turn a card.' });
     await userEvent.click(card);
     await expect.element(card).toHaveFocus();
     await userEvent.keyboard('{Enter}');
     expect(onPress).toHaveBeenCalledTimes(2);
-    expect(onSound).toHaveBeenCalledWith('tap');
+    expect(play).toHaveBeenCalledWith('tap');
     await expectNoAxeProblems(container);
   });
 
@@ -47,7 +47,7 @@ describe('GameCard', () => {
   it('biten oyun yazıyla ve işaretle belli olur, yine oynanır', async () => {
     const onPress = vi.fn();
     const { container, getByRole } = await render(<GameCard title="Flashcards" done onPress={onPress} />);
-    expect(container.querySelector('.tg-face-badge')!.textContent).toBe('Done');
+    expect(container.querySelector('.ds-face-badge')!.textContent).toBe('Done');
     await userEvent.click(getByRole('button', { name: 'Flashcards (Done)' }));
     expect(onPress).toHaveBeenCalledOnce();
     await vi.waitFor(() => expectNoAxeProblems(container));
@@ -60,16 +60,16 @@ describe('GameCard', () => {
           <GameCard size={size} title="Match the Words with the Right Pictures" description="Touch a picture, then touch its word." onPress={() => {}} />
         </div>,
       );
-      const card = container.querySelector<HTMLElement>('.tg-game-card')!;
+      const card = container.querySelector<HTMLElement>('.ds-game-card')!;
       expect(card.offsetWidth).toBeLessThanOrEqual(160);
-      const text = card.querySelector('.tg-game-card__text')!.getBoundingClientRect();
+      const text = card.querySelector('.ds-game-card__text')!.getBoundingClientRect();
       expect(text.bottom).toBeLessThanOrEqual(card.getBoundingClientRect().bottom);
       expect(text.right).toBeLessThanOrEqual(card.getBoundingClientRect().right);
       await unmount();
     }
   });
 
-  it('pati izi yazının altına girmez, dar kartta sağ üst köşededir', async () => {
+  it('amblem izi yazının altına girmez, dar kartta sağ üst köşededir', async () => {
     const titles = [
       ['Flashcards', 'Turn a card.'],
       ['Hidden Objects', 'Look for hidden things.'],
@@ -83,12 +83,10 @@ describe('GameCard', () => {
               <GameCard size={size} title={title} description={description} icon={FlashcardsIcon} done onPress={() => {}} />
             </div>,
           );
-          expect({ size, width, hits: pawHits(container, '.tg-game-card__title, .tg-game-card__description') }).toEqual({ size, width, hits: [] });
+          expect({ size, width, hits: emblemHits(container, '.ds-game-card__title, .ds-game-card__description') }).toEqual({ size, width, hits: [] });
           if (size === 'md' && width === 163 && title === 'Flashcards') {
-            const card = container.querySelector('.tg-game-card')!.getBoundingClientRect();
-            const parts = pawParts(container);
-            expect(parts.length).toBeGreaterThan(1);
-            for (const part of parts) expect(part.bottom).toBeLessThan(card.top + card.height / 2);
+            const card = container.querySelector('.ds-game-card')!.getBoundingClientRect();
+            for (const part of expectEmblem(container)) expect(part.bottom).toBeLessThan(card.top + card.height / 2);
           }
           await unmount();
         }
@@ -100,9 +98,9 @@ describe('GameCard', () => {
         <GameCard title="Flashcards" done onPress={() => {}} />
       </div>,
     );
-    const card = container.querySelector('.tg-game-card')!;
-    const pill = card.querySelector('.tg-face-badge__pill')!;
-    const word = card.querySelector('.tg-face-badge__word')!;
+    const card = container.querySelector('.ds-game-card')!;
+    const pill = card.querySelector('.ds-face-badge__pill')!;
+    const word = card.querySelector('.ds-face-badge__word')!;
     const inside = () => {
       const [outer, mark] = [card.getBoundingClientRect(), pill.getBoundingClientRect()];
       expect(mark.left).toBeGreaterThan(outer.left);

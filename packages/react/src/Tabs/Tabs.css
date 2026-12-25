@@ -1,43 +1,45 @@
-.tg-tabs {
+.ds-tabs {
   min-inline-size: 0;
-  --_height: var(--tg-tabs-height-md);
-  --_padding: var(--tg-tabs-padding-md);
-  --_type: var(--tg-tabs-type-md);
+  --_height: var(--ds-tabs-height-md);
+  --_padding: var(--ds-tabs-padding-md);
+  --_type: var(--ds-tabs-type-md);
+  --_radius: var(--ds-tabs-radius);
+  --_room: 0px;
   /* Küçük boyun dokunma alanı yukarı taşar. Kayan satır taşanı kestiği için pay satırın kendisindedir. */
-  --_reach: max(0px, calc(var(--tg-size-touch) - var(--_height)));
+  --_reach: max(0px, calc(var(--ds-size-touch) - var(--_height)));
 }
 
-.tg-tabs:where([data-size='sm']) {
-  --_height: var(--tg-tabs-height-sm);
-  --_padding: var(--tg-tabs-padding-sm);
-  --_type: var(--tg-tabs-type-sm);
+.ds-tabs:where([data-size='sm']) {
+  --_height: var(--ds-tabs-height-sm);
+  --_padding: var(--ds-tabs-padding-sm);
+  --_type: var(--ds-tabs-type-sm);
 }
 
-.tg-tabs:where([data-size='lg']) {
-  --_height: var(--tg-tabs-height-lg);
-  --_padding: var(--tg-tabs-padding-lg);
-  --_type: var(--tg-tabs-type-lg);
+.ds-tabs:where([data-size='lg']) {
+  --_height: var(--ds-tabs-height-lg);
+  --_padding: var(--ds-tabs-padding-lg);
+  --_type: var(--ds-tabs-type-lg);
 }
 
-.tg-tabs__bar {
+.ds-tabs__bar {
   position: relative;
   isolation: isolate;
 }
 
 /* Sekmelerin durduğu çizgi. İşaret bunun üstünde kayar. */
-.tg-tabs__bar::before {
+.ds-tabs__bar::before {
   position: absolute;
   z-index: -1;
   inset-block-end: 0;
   inset-inline: 0;
-  block-size: var(--tg-tabs-line);
-  border-radius: var(--tg-radius-full);
-  background-color: var(--tg-tabs-line-color);
+  block-size: var(--ds-tabs-line);
+  border-radius: var(--ds-radius-full);
+  background-color: var(--ds-tabs-line-color);
   content: '';
 }
 
 /* Sığmayan sekme gizlenmez, satır kayar. */
-.tg-tabs__view {
+.ds-tabs__view {
   margin-block-start: calc(-1 * var(--_reach));
   padding-block-start: var(--_reach);
   overflow: auto hidden;
@@ -45,108 +47,128 @@
   scrollbar-width: none;
 }
 
-.tg-tabs__view::-webkit-scrollbar {
+.ds-tabs__view::-webkit-scrollbar {
   display: none;
 }
 
-.tg-tabs__list {
+.ds-tabs__list {
   position: relative;
   isolation: isolate;
   display: flex;
   inline-size: max-content;
 }
 
-.tg-tabs__tab {
+.ds-tabs__tab {
   display: flex;
-  gap: var(--tg-tabs-gap);
+  gap: var(--ds-tabs-gap);
   align-items: center;
   justify-content: center;
-  min-inline-size: var(--tg-size-touch);
+  min-inline-size: var(--ds-size-touch);
   min-block-size: var(--_height);
   margin: 0;
-  padding: 0 var(--_padding);
+  padding: 0 calc(var(--_padding) + var(--_room));
   border: 0;
   border-radius: var(--_radius);
   background: none;
-  color: var(--tg-tabs-text-default);
+  color: var(--ds-tabs-text-default);
   font: var(--_type);
   white-space: nowrap;
-  --_radius: var(--tg-tabs-radius);
-  --_pressed: var(--tg-tabs-pressed);
+  --_pressed: var(--ds-tabs-pressed);
 }
 
-.tg-tabs__tab::after {
+.ds-tabs__tab::after {
   inset-block: auto 0;
   transform: translateX(-50%);
 }
 
 /* Kayan satır taşanı keser: halka sekmenin içindedir. */
-.tg-tabs__tab:focus-visible {
-  outline-offset: calc(-1 * var(--tg-line-width-focus));
+.ds-tabs__tab:focus-visible {
+  outline-offset: calc(-1 * var(--ds-line-width-focus));
 }
 
-.tg-tabs__tab:where([data-selected]) {
+.ds-tabs__tab:where([data-selected]) {
   transform: none;
-  color: var(--tg-tabs-text-selected);
+  color: var(--ds-tabs-text-selected);
   cursor: default;
   --_pressed: transparent;
 }
 
-.tg-tabs__tab:where([data-disabled]) {
-  color: var(--tg-tabs-text-disabled);
+.ds-tabs__tab:where([data-disabled]) {
+  color: var(--ds-tabs-text-disabled);
   font-weight: normal;
 }
 
-.tg-tabs__tab:where(:not([data-disabled])) > .tg-tabs__icon {
-  color: var(--tg-tabs-icon-default);
+.ds-tabs__tab:where(:not([data-disabled])) > .ds-tabs__icon {
+  color: var(--ds-tabs-icon-default);
 }
 
-.tg-tabs__tab:where([data-selected]) > .tg-tabs__icon {
-  color: var(--tg-tabs-icon-selected);
+.ds-tabs__tab:where([data-selected]) > .ds-tabs__icon {
+  color: var(--ds-tabs-icon-selected);
 }
 
 /* İşaretin duracağı yer. Görünmez; kayan parça buraya oturur. */
-.tg-tabs__place {
+.ds-tabs__place {
   position: absolute;
   inset-block-end: 0;
-  inset-inline: var(--tg-tabs-mark-inset);
-  block-size: var(--tg-tabs-mark-height);
+  inset-inline: var(--ds-tabs-mark-inset);
+  block-size: var(--ds-tabs-mark-height);
 }
 
-.tg-tabs__mark {
-  --_slide-fill: var(--tg-tabs-mark);
-  --_slide-radius: calc(var(--tg-tabs-mark-height) / 2);
+.ds-tabs__mark {
+  --_slide-fill: var(--ds-tabs-mark);
+  --_slide-radius: calc(var(--ds-tabs-mark-height) / 2);
   --_slide-forced: Highlight;
 }
 
+/* Hap biçimde çizgi yoktur: seçilen sekmenin arkasına dolu hap kayar. */
+.ds-tabs:where(.ds-pill) .ds-tabs__bar::before {
+  display: none;
+}
+
+.ds-tabs:where(.ds-pill) .ds-tabs__tab:where([data-selected]) {
+  color: var(--ds-tabs-pill-text);
+}
+
+.ds-tabs:where(.ds-pill) .ds-tabs__place {
+  inset: 0;
+  block-size: auto;
+}
+
+.ds-tabs:where(.ds-pill) .ds-tabs__mark {
+  --_slide-fill: var(--ds-tabs-pill-fill);
+  --_slide-radius: var(--_radius);
+  --_slide-line: var(--ds-line-width-selected);
+  --_slide-forced: Canvas;
+}
+
 /* Bu uçta devamı var. */
-.tg-tabs__edge {
+.ds-tabs__edge {
   position: absolute;
   inset-block: 0;
-  inline-size: var(--tg-tabs-line);
-  background-color: var(--tg-border-control);
+  inline-size: var(--ds-tabs-line);
+  background-color: var(--ds-border-control);
   opacity: 0;
-  transition: opacity var(--tg-motion-fade);
+  transition: opacity var(--ds-motion-fade);
   pointer-events: none;
 }
 
-.tg-tabs__edge:where([data-visible]) {
+.ds-tabs__edge:where([data-visible]) {
   opacity: 1;
 }
 
-.tg-tabs__edge:where([data-at='start']) { inset-inline-start: 0; }
-.tg-tabs__edge:where([data-at='end']) { inset-inline-end: 0; }
+.ds-tabs__edge:where([data-at='start']) { inset-inline-start: 0; }
+.ds-tabs__edge:where([data-at='end']) { inset-inline-end: 0; }
 
-.tg-tabs__panel {
-  padding-block-start: var(--tg-tabs-panel-gap);
+.ds-tabs__panel {
+  padding-block-start: var(--ds-tabs-panel-gap);
 }
 
-.tg-tabs__panel:where([data-entering]) {
-  animation: tg-fade var(--tg-motion-fade);
+.ds-tabs__panel:where([data-entering]) {
+  animation: ds-fade var(--ds-motion-fade);
 }
 
 @media (forced-colors: active) {
-  .tg-tabs__tab:where([data-disabled]) {
+  .ds-tabs__tab:where([data-disabled]) {
     color: GrayText;
   }
 }

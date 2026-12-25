@@ -1,0 +1,222 @@
+/*
+ * Kök kutu yalnızca balonun yeridir, görünüş içindeki `__balloon` parçasındadır: yer ölçülürken küçülme hesaba girmez.
+ * Kök sayfanın en üst katmanındadır (`popover`). Onu tanımayan tarayıcıda sabit konumla ve katman sırasıyla durur.
+ */
+.ds-coach-mark {
+  position: fixed;
+  z-index: var(--ds-layer-tooltip);
+  inset: 0 auto auto 0;
+  inline-size: max-content;
+  max-inline-size: min(var(--ds-coach-mark-width), calc(100vi - 2 * var(--ds-overlay-edge)));
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: start;
+  white-space: normal;
+  visibility: hidden;
+  opacity: 0;
+  overflow: visible;
+  transition: opacity var(--ds-motion-fade);
+  --_tail: 50%;
+  --_origin: var(--_tail) 100%;
+}
+
+/* Görünürlük çevresinden gelir: gizlenen bölümün balonu da gizlenir. */
+.ds-coach-mark:where([data-shown]) {
+  visibility: inherit;
+  opacity: 1;
+}
+
+/*
+ * Öğeye bakan kenarından büyür, ona doğru küçülür. Yazı karakterin yanına sığmazsa üstüne çıkar: karakter her zaman balonun
+ * alt kenarına basar.
+ */
+.ds-coach-mark__balloon {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap-reverse;
+  row-gap: var(--ds-coach-mark-gap);
+  align-items: end;
+  padding: var(--ds-coach-mark-padding);
+  border: var(--ds-line-width-control) solid var(--ds-coach-mark-border);
+  border-radius: var(--ds-coach-mark-radius);
+  background-color: var(--ds-coach-mark-fill);
+  color: var(--ds-coach-mark-text);
+  transform-origin: var(--_origin);
+  transition: transform var(--ds-motion-open);
+}
+
+/* Karakterin eli hep aynı yanı gösterir. Balon öğenin başındaysa karakter öğeye bitişik durur, eli ona uzanır. */
+.ds-coach-mark:where([data-side='start']) .ds-coach-mark__balloon {
+  flex-direction: row-reverse;
+}
+
+/* Karenin saydam payı yer tutmaz: ayakları balonun alt kenarına basar, uzattığı el yazıya değmez. */
+.ds-coach-mark__character {
+  flex: none;
+  margin-block: calc(var(--_side) * var(--_top) * -1) calc(var(--ds-coach-mark-padding) * -1 - var(--_side) * var(--_bottom));
+  margin-inline: calc(var(--_step) - var(--_side) * var(--_start)) calc(var(--ds-coach-mark-gap) - var(--_step) - var(--_side) * var(--_end));
+  pointer-events: none;
+  --_side: var(--ds-character-stage-size-sm);
+  --_step: 0px;
+}
+
+/* Yanda durunca karakter öğeye bir adım yaklaşır: yazıyla arasında yer kalır, balonun eni değişmez. */
+.ds-coach-mark:where([data-side='start']) .ds-coach-mark__character {
+  --_step: var(--ds-coach-mark-gap);
+}
+
+.ds-coach-mark__words {
+  display: flex;
+  flex: 1 1 var(--ds-coach-mark-words-width);
+  flex-direction: column;
+  gap: var(--ds-coach-mark-gap);
+  min-inline-size: 0;
+}
+
+.ds-coach-mark__message {
+  margin: 0;
+  font: var(--ds-coach-mark-type);
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+
+.ds-coach-mark__end {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-xs) var(--ds-coach-mark-gap);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ds-coach-mark__step {
+  color: var(--ds-coach-mark-soft);
+  font: var(--ds-coach-mark-step-type);
+}
+
+/* Kare döndürülür: kuyruk her yönde tabanından balona oturur, ucu öğeye bakar. */
+.ds-coach-mark__tail {
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline-start: calc(var(--_tail) - var(--_half) - var(--ds-line-width-control));
+  inline-size: var(--ds-coach-mark-tail);
+  block-size: var(--ds-coach-mark-tail);
+  pointer-events: none;
+  --_half: calc(var(--ds-coach-mark-tail) / 2);
+}
+
+.ds-coach-mark__tail-fill {
+  fill: var(--ds-coach-mark-fill);
+}
+
+.ds-coach-mark__tail-line {
+  fill: none;
+  stroke: var(--ds-coach-mark-border);
+  stroke-width: var(--ds-line-width-control);
+}
+
+.ds-coach-mark:where([data-side='bottom']) {
+  --_origin: var(--_tail) 0;
+}
+
+.ds-coach-mark:where([data-side='bottom']) .ds-coach-mark__tail {
+  inset-block: auto 100%;
+  transform: rotate(180deg);
+}
+
+.ds-coach-mark:where([data-side='start']) {
+  --_origin: 100% var(--_tail);
+}
+
+.ds-coach-mark:where([data-side='start']) .ds-coach-mark__tail {
+  inset-block-start: calc(var(--_tail) - var(--_half) - var(--ds-line-width-control));
+  inset-inline-start: 100%;
+  transform: rotate(-90deg);
+}
+
+.ds-coach-mark:where([data-side='end']) {
+  --_origin: 0 var(--_tail);
+}
+
+.ds-coach-mark:where([data-side='end']) .ds-coach-mark__tail {
+  inset-block-start: calc(var(--_tail) - var(--_half) - var(--ds-line-width-control));
+  inset-inline: auto 100%;
+  transform: rotate(90deg);
+}
+
+/* Öğenin arkasında durur: öğenin odak halkası çerçevenin üstünde görünür. */
+.ds-coach-mark-halo {
+  position: absolute;
+  inset: 0 auto auto 0;
+  /* İç kenarı öğenin altına girer, arada çizgi kalmaz. Ortası boştur: zemini olmayan butonun ikonu kendi zemininde okunur. */
+  border: calc(var(--ds-coach-mark-halo) + var(--ds-line-width-divider)) solid var(--ds-coach-mark-halo-fill);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--ds-motion-fade);
+}
+
+.ds-coach-mark-halo:where([data-shown]) {
+  opacity: 1;
+}
+
+/* Geliş ve gidiş birer geçiştir: yarıda kapanan balon bulunduğu yerden döner. */
+.ds-coach-mark:where([data-closing]),
+.ds-coach-mark-halo:where([data-closing]) {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ds-coach-mark:where(:not([data-shown]), [data-closing]):where(:not([data-motion='reduce'])) .ds-coach-mark__balloon {
+  transform: scale(var(--ds-overlay-scale));
+}
+
+.ds-coach-mark:where([data-closing]) .ds-coach-mark__balloon {
+  transition: transform var(--ds-motion-close);
+}
+
+/* Belgede balon öğenin yanında, akışın içinde durur. */
+.ds-coach-mark-spot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-coach-mark-offset);
+  align-items: center;
+  padding: var(--ds-coach-mark-halo);
+}
+
+.ds-coach-mark-spot:where([data-side='top']) {
+  flex-direction: column-reverse;
+}
+
+.ds-coach-mark-spot:where([data-side='end']) {
+  flex-direction: row;
+}
+
+.ds-coach-mark-spot:where([data-side='start']) {
+  flex-direction: row-reverse;
+}
+
+.ds-coach-mark-spot > .ds-coach-mark {
+  position: static;
+  min-inline-size: 0;
+  max-inline-size: min(var(--ds-coach-mark-width), 100%);
+}
+
+@media (forced-colors: active) {
+  .ds-coach-mark__balloon {
+    border-color: CanvasText;
+  }
+
+  .ds-coach-mark__tail-fill {
+    fill: Canvas;
+  }
+
+  .ds-coach-mark__tail-line {
+    stroke: CanvasText;
+  }
+
+  .ds-coach-mark-halo {
+    border-color: Highlight;
+  }
+}

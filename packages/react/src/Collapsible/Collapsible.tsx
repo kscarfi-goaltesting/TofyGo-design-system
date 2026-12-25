@@ -1,4 +1,4 @@
-import { useDisclosure, type CollapsibleProps as CoreCollapsibleProps } from '@tofygo/core';
+import { useDisclosure, type CollapsibleProps as CoreCollapsibleProps } from '@ds/core';
 import { cx } from '../internal/cx.ts';
 import { usePress } from '../internal/press.ts';
 import { SectionArrow, useSection } from '../internal/section.tsx';
@@ -12,13 +12,13 @@ export function Collapsible({ label, openLabel = label, children, open, defaultO
   const { trigger, panel } = useSection(isOpen, toggle);
   const { props } = usePress({ onPress: toggle });
   return (
-    <div ref={ref} id={id} className={cx('tg-collapsible', className)} data-testid={testID}>
-      <button {...props} {...trigger} className="tg-collapsible__trigger tg-press">
-        <span className="tg-collapsible__label">{isOpen ? openLabel : label}</span>
+    <div ref={ref} id={id} className={cx('ds-collapsible', className)} data-testid={testID}>
+      <button {...props} {...trigger} className="ds-collapsible__trigger ds-press">
+        <span className="ds-collapsible__label">{isOpen ? openLabel : label}</span>
         <SectionArrow />
       </button>
-      <div {...panel} className="tg-section__panel">
-        <div className="tg-collapsible__content">{typeof children === 'string' ? <Text>{children}</Text> : children}</div>
+      <div {...panel} className="ds-section__panel">
+        <div className="ds-collapsible__content">{typeof children === 'string' ? <Text>{children}</Text> : children}</div>
       </div>
     </div>
   );

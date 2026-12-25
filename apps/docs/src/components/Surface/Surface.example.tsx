@@ -1,8 +1,8 @@
-import { Button, Heading, Stack, Surface, Text } from '@tofygo/ui';
+import { Button, Heading, Stack, Surface, Text } from '@ds/ui';
 
 export default function Example() {
   return (
-    <Surface tone="passport" paw="bottom-right" rounded>
+    <Surface tone="brand" emblem="bottom-right" rounded>
       <Stack gap="md">
         <Stack gap="xs">
           <Heading level={2}>Istanbul is in your passport.</Heading>

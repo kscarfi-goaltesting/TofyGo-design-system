@@ -1,7 +1,7 @@
 ---
 description: "Bir aralığın iki ucunu aynı şeritte seçtiren yetişkin alanı."
 icon: pen-to-square
-tone: lilac
+tone: calm
 keywords:
   - "RangeSlider"
   - "aralık kaydırıcı en az en çok"
@@ -64,7 +64,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/range-slider/both-ends-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/range-slider/both-ends-yap.webp" alt="Yap: İki uç da seçiliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/range-slider/both-ends-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/range-slider/both-ends-yap.png" alt="Yap: İki uç da seçiliyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** İki uç da seçiliyor.
@@ -74,7 +74,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/range-slider/both-ends-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/range-slider/both-ends-yapma.webp" alt="Yapma: Baştaki topuz hep en solda duruyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/range-slider/both-ends-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/range-slider/both-ends-yapma.png" alt="Yapma: Baştaki topuz hep en solda duruyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Baştaki topuz hep en solda duruyor.
@@ -88,7 +88,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/range-slider/result-nearby-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/range-slider/result-nearby-yap.webp" alt="Yap: Süzülen liste şeridin altında."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/range-slider/result-nearby-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/range-slider/result-nearby-yap.png" alt="Yap: Süzülen liste şeridin altında."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Süzülen liste şeridin altında.
@@ -98,7 +98,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/range-slider/result-nearby-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/range-slider/result-nearby-yapma.webp" alt="Yapma: Şerit tek başına, sonuç başka ekranda."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/range-slider/result-nearby-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/range-slider/result-nearby-yapma.png" alt="Yapma: Şerit tek başına, sonuç başka ekranda."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Şerit tek başına, sonuç başka ekranda.
@@ -112,7 +112,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/range-slider/short-values-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/range-slider/short-values-yap.webp" alt="Yap: Değerler kısa: &quot;10 min&quot;."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/range-slider/short-values-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/range-slider/short-values-yap.png" alt="Yap: Değerler kısa: &quot;10 min&quot;."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Değerler kısa: "10 min".
@@ -122,7 +122,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/range-slider/short-values-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/range-slider/short-values-yapma.webp" alt="Yapma: Değerler uzun: &quot;10 minutes in the app&quot;."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/range-slider/short-values-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/range-slider/short-values-yapma.png" alt="Yapma: Değerler uzun: &quot;10 minutes in the app&quot;."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Değerler uzun: "10 minutes in the app".
@@ -138,7 +138,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/range-slider/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/range-slider/parcalar.webp" alt="RangeSlider bileşeninin numaralı parçaları: 1 Etiket, 2 Aralık, 3 Baştaki topuz, 4 Seçilen kısım"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/range-slider/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/range-slider/parcalar.png" alt="RangeSlider bileşeninin numaralı parçaları: 1 Etiket, 2 Aralık, 3 Baştaki topuz, 4 Seçilen kısım"></picture></figure>
 
 {% endcolumn %}
 
@@ -351,7 +351,7 @@ export default function Example() {
 
 | Prop | Tip | Varsayılan | Ne yapar |
 | --- | --- | --- | --- |
-| `label` (zorunlu) | `string` |  | Ayarın adı. |
+| `label` (zorunlu) | `string` |  | Neyin aralığı: "Ages". Çizginin üstünde yazar. |
 | `startLabel` | `string` |  | Baştaki topuzun adı: "From". |
 | `endLabel` | `string` |  | Sondaki topuzun adı: "To". |
 | `value` | `readonly [number, number]` |  | İki ucun değeri: `[10, 20]`. |

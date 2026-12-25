@@ -1,5 +1,6 @@
 // ESLint eklentisi ve iki hazır ayar: `recommended` uygulamalar, `system` bu depo için.
 import tseslint from 'typescript-eslint';
+import dangerButton from './rules/danger-button.js';
 import knownToken from './rules/known-token.js';
 import motionProperties from './rules/motion-properties.js';
 import noDeepImport from './rules/no-deep-import.js';
@@ -8,10 +9,12 @@ import noForbiddenStyle from './rules/no-forbidden-style.js';
 import noRawValue from './rules/no-raw-value.js';
 import onePrimaryButton from './rules/one-primary-button.js';
 import preferComponent from './rules/prefer-component.js';
+import { named, space } from './space.js';
 
 export const plugin = {
-  meta: { name: '@tofygo/lint', version: '1.0.0' },
+  meta: { name: '@ds/lint', version: '1.0.0' },
   rules: {
+    'danger-button': dangerButton,
     'known-token': knownToken,
     'motion-properties': motionProperties,
     'no-deep-import': noDeepImport,
@@ -27,28 +30,29 @@ export const plugin = {
 const base = {
   files: ['**/*.{js,jsx,mjs,ts,tsx}'],
   languageOptions: { parser: /** @type {import('eslint').Linter.Parser} */ (tseslint.parser), parserOptions: { ecmaFeatures: { jsx: true } } },
-  plugins: { tofygo: plugin },
+  plugins: { [space]: plugin },
 };
 
 /**
  * Uygulamalar için. Ekranlar çocuk ekranı sayılır; yetişkin klasörü ayrıca söylenir:
- * `{ files: ['src/parent/**'], rules: { 'tofygo/no-forbidden-copy': ['error', { audience: 'parent' }] } }`
+ * `{ files: ['src/parent/**'], rules: { 'ds/no-forbidden-copy': ['error', { audience: 'parent' }] } }`
  * @type {import('eslint').Linter.Config[]}
  */
 export const recommended = [
   {
     ...base,
-    name: 'tofygo/recommended',
-    rules: {
-      'tofygo/known-token': 'error',
-      'tofygo/motion-properties': 'error',
-      'tofygo/no-deep-import': 'error',
-      'tofygo/no-forbidden-copy': 'error',
-      'tofygo/no-forbidden-style': 'error',
-      'tofygo/no-raw-value': 'error',
-      'tofygo/one-primary-button': 'error',
-      'tofygo/prefer-component': 'warn',
-    },
+    name: `${space}/recommended`,
+    rules: named({
+      'danger-button': 'error',
+      'known-token': 'error',
+      'motion-properties': 'error',
+      'no-deep-import': 'error',
+      'no-forbidden-copy': 'error',
+      'no-forbidden-style': 'error',
+      'no-raw-value': 'error',
+      'one-primary-button': 'error',
+      'prefer-component': 'warn',
+    }),
   },
 ];
 
@@ -58,16 +62,17 @@ const counterExamples = ['dont', 'bad'];
 export const system = [
   {
     ...base,
-    name: 'tofygo/system',
-    rules: {
-      'tofygo/known-token': 'error',
-      'tofygo/motion-properties': ['error', { counterExamples }],
-      'tofygo/no-deep-import': ['error', { repository: true }],
-      'tofygo/no-forbidden-copy': ['error', { counterExamples }],
-      'tofygo/no-forbidden-style': ['error', { excusable: true, counterExamples }],
-      'tofygo/no-raw-value': ['error', { counterExamples }],
-      'tofygo/one-primary-button': ['error', { counterExamples }],
-    },
+    name: `${space}/system`,
+    rules: named({
+      'danger-button': ['error', { counterExamples }],
+      'known-token': 'error',
+      'motion-properties': ['error', { counterExamples }],
+      'no-deep-import': ['error', { repository: true }],
+      'no-forbidden-copy': ['error', { counterExamples }],
+      'no-forbidden-style': ['error', { excusable: true, counterExamples }],
+      'no-raw-value': ['error', { counterExamples }],
+      'one-primary-button': ['error', { counterExamples }],
+    }),
   },
 ];
 

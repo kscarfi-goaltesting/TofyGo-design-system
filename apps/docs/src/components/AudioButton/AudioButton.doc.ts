@@ -11,9 +11,9 @@ export default {
   anatomy: {
     story: 'Playing',
     parts: [
-      { name: 'Yastık', selector: '.tg-audio-button__press', text: '56, 80 ya da 96 px. Yazısı yoktur, hoparlör her dilde aynı şeyi söyler.' },
-      { name: 'İkon', selector: '.tg-audio-button__icon', text: 'Hoparlör. Yavaş dinlemede kaplumbağa.' },
-      { name: 'İz', selector: '.tg-audio-button__halo', text: 'Ses sürdükçe butonun çevresinde durur.' },
+      { name: 'Yastık', selector: '.ds-audio-button__press', text: '56, 80 ya da 96 px. Yazısı yoktur, hoparlör her dilde aynı şeyi söyler.' },
+      { name: 'İkon', selector: '.ds-audio-button__icon', text: 'Hoparlör. Yavaş dinlemede kaplumbağa.' },
+      { name: 'İz', selector: '.ds-audio-button__halo', text: 'Ses sürdükçe butonun çevresinde durur.' },
     ],
   },
   rules: [
@@ -29,7 +29,7 @@ export default {
     { topic: 'Hata hâli', text: 'Ses gelmezse ikon değişir ve altında “No sound right now. Try again.” yazar. Yeniden dokununca yeniden dener.' },
     { topic: 'Paylaşılan ses', text: 'Aynı sesi ekrandaki başka bir buton da çalacaksa `source` olarak `useAudio` sonucu verilir.' },
     { topic: 'Sesi uygulama çalıyorsa', text: '`source` verilmez. `onPress`, `playing` ve `loading` kullanılır.' },
-    { topic: 'Native', text: 'Sesi çalan parçayı uygulama `TofyProvider` ile verir. Web\'de verilmezse tarayıcı çalar.' },
+    { topic: 'Native', text: 'Sesi çalan parçayı uygulama `AppProvider` ile verir. Web\'de verilmezse tarayıcı çalar.' },
     { topic: 'Dar kap', text: 'Butonun boyu değişmez. Altındaki söz kalan yere sarılır.' },
     { topic: 'Uzun metin', text: 'Kelime butonda görünmez, ekran okuyucu tamamını söyler. Altındaki söz alt satıra iner.' },
   ],

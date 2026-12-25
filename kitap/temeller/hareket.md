@@ -1,7 +1,7 @@
 ---
 description: "Ağır kalkar, hızlı basar, iz bırakır."
 icon: wave-square
-tone: dusk
+tone: welcome
 keywords:
   - "animasyon"
   - "animation"
@@ -54,7 +54,7 @@ Her anın bir üst sınırı var. Kutlama büyüdükçe seyrekleşir.
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/temel/hareket/tek-hareket-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/hareket/tek-hareket-yap.webp" alt="Yap: Tek şey kıpırdıyor: işaret basıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/temel/hareket/tek-hareket-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/hareket/tek-hareket-yap.png" alt="Yap: Tek şey kıpırdıyor: işaret basıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Tek şey kıpırdıyor: işaret basıyor.
@@ -64,7 +64,7 @@ Her anın bir üst sınırı var. Kutlama büyüdükçe seyrekleşir.
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/temel/hareket/tek-hareket-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/hareket/tek-hareket-yapma.webp" alt="Yapma: Her şey aynı anda kıpırdıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/temel/hareket/tek-hareket-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/hareket/tek-hareket-yapma.png" alt="Yapma: Her şey aynı anda kıpırdıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Her şey aynı anda kıpırdıyor.

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Select, Stack } from '@tofygo/ui';
+import { Button, Select, Stack } from '@ds/ui';
 
 const cities = [
   { value: 'istanbul', label: 'Istanbul' },

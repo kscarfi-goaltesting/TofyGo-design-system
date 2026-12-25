@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { PinInput } from '@tofygo/ui';
+import { PinInput } from '@ds/ui';
 
 export default function Example({ openClass }: { openClass?: (code: string) => Promise<boolean> }) {
   const [status, setStatus] = useState<'default' | 'correct' | 'not-yet'>('default');

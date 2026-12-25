@@ -1,0 +1,328 @@
+import { useEffect, useId, useRef, useState, type ReactNode, type RefObject } from 'react';
+import { controlShapes, type ControlShape } from '@ds/core';
+import type { TypeApi } from './data.ts';
+import { isAdultOnly, looksOf, type Look } from './looks.ts';
+import { ShapeRule, shapeNames } from './shape.tsx';
+import { defaultText, sizeText, type SizeTable } from './sizes.ts';
+import { StateView, statesOf } from './state-row.tsx';
+import { stateNames, stateRows, type StateName, type StateRow } from './states.ts';
+import { LiveView, type LiveStory } from './story.tsx';
+import { Dotted } from './tables.tsx';
+import './glance.css';
+
+type Audience = 'child' | 'adult';
+type Args = Record<string, unknown>;
+interface Column { key: string; name: string; args: Args; state?: StateName; adult?: boolean; code?: boolean }
+
+/** Kabını dolduran bileşenin bir hücrede düzgün durduğu en dar yer. */
+const wide = 232;
+/** Daha yüksek örnek her çeşit için her hâlde çizilmez: çeşitler bir sıra, hâller bir sıra olur. */
+const tall = 128;
+/** Bundan yüksek örnek tabloya girmez, genel görünümde durur. */
+const huge = 300;
+/** Dar kartın eni. Bundan sonra pay ve hücre arası büyür: `glance.css` ile aynıdır. */
+const narrow = 600;
+const gapOf = (room: number) => (room < narrow - 32 ? 8 : 16);
+/** Kod yazısında bir harfin eni. Ad kelimenin ortasından bölünmez, sütunu ona göre açılır. */
+const letter = 9.2;
+/** Kalın yardımcı yazıda bir harfin eni. */
+const strong = 8.2;
+const long = (names: string[]) => Math.ceil(Math.max(0, ...names.map((name) => name.length)) * letter);
+/** Boy tablosunda satır adının ve bir ölçünün sütunu. */
+const sizeName = 96;
+const measureWidth = 88;
+/** Satırda duran boy örneğinin en yüksek hâli. */
+const sampled = 96;
+
+interface Natural { width: number; height: number }
+
+interface View { args: Args; audience: Audience }
+
+/** Sahnenin dışında, ölçülmek için duran kopyalar. Hücrelerin eni en genişinden gelir: bileşen ezilmez, kelimesi bölünmez. */
+function Probe({ story, views, onSize }: { story: LiveStory; views: View[]; onSize: (size: Natural & { still: boolean }) => void }) {
+  const box = useRef<HTMLDivElement>(null);
+  const shown = views.map(({ args, audience }) => [audience, ...Object.keys(args)].join(' ')).join();
+  useEffect(() => {
+    const lives = [...box.current!.querySelectorAll<HTMLElement>('.doc-live')];
+    const measure = () => {
+      const sizes = lives.flatMap((live) => {
+        const parts = [...live.children].map((part) => part.getBoundingClientRect()).filter(({ width }) => width > 0);
+        return parts.length ? [{ width: Math.ceil(Math.max(...parts.map(({ right }) => right)) - Math.min(...parts.map(({ left }) => left))), height: Math.ceil(live.getBoundingClientRect().height) }] : [];
+      });
+      if (!sizes.length) return;
+      onSize({ width: story.small ? Math.max(...sizes.map(({ width }) => width)) : wide, height: Math.max(...sizes.map(({ height }) => height)), still: !box.current!.querySelector('.ds-character') });
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    for (const live of lives) for (const part of [live, ...live.children]) observer.observe(part);
+    return () => observer.disconnect();
+  }, [story, shown, onSize]);
+  return (
+    <div className="doc-glance__probe" data-small={story.small || undefined} ref={box} inert aria-hidden="true">
+      {views.map((view, index) => (
+        <LiveView key={index} story={story} {...view} />
+      ))}
+    </div>
+  );
+}
+
+function useNatural(): [Natural & { still: boolean } | undefined, (size: Natural & { still: boolean }) => void] {
+  const [size, setSize] = useState<Natural & { still: boolean }>();
+  // Aynı ölçü yeniden çizdirmez.
+  const [keep] = useState(() => (next: Natural & { still: boolean }) => setSize((now) => (now && now.width === next.width && now.height === next.height && now.still === next.still ? now : next)));
+  return [size, keep];
+}
+
+function useRoom(box: RefObject<HTMLElement | null>): number {
+  const [room, setRoom] = useState(0);
+  useEffect(() => {
+    // Bölümün iki yanındaki pay `glance.css` ile aynıdır.
+    const observer = new ResizeObserver(([entry]) => setRoom(Math.floor(entry!.contentRect.width) - 2 * (entry!.contentRect.width < narrow ? 16 : 24)));
+    observer.observe(box.current!);
+    return () => observer.disconnect();
+  }, [box]);
+  return room;
+}
+
+/** Yan yana kaç hücre sığar, satırın adı yanında mı üstünde mi durur. Sığmayan sütunlar eşit sayılı bölümlere ayrılır. `label`: satır adının eni, adı yoksa 0. */
+export function fit(count: number, cell: number, room: number, label: number): { across: number; beside: boolean } {
+  const gap = gapOf(room);
+  const holds = (space: number) => Math.max(0, Math.floor((space + gap) / (cell + gap)));
+  const [beside, above] = [label ? holds(room - label - gap) : 0, holds(room)];
+  const near = beside > 0 && (beside >= Math.min(count, 2) || beside >= above);
+  const most = Math.max(1, near ? beside : above);
+  return { across: Math.ceil(count / Math.ceil(count / most)), beside: near };
+}
+
+/** Satır adının eni. Tek satırlı tablonun adı yoktur. */
+const labelOf = (lines: Look[], room: number) => (lines.length > 1 ? Math.max(room >= 720 ? 112 : 0, long(lines.map(({ name }) => name))) : 0);
+/** Sütun başlığından dar olmaz: "Üzerinde" ortasından bölünmez. */
+const headed = (columns: Column[], cell: number) => Math.max(cell, long(columns.filter(({ code }) => code).map(({ name }) => name)), Math.ceil(Math.max(0, ...columns.filter(({ code }) => !code).map(({ name }) => name.length)) * strong));
+
+/** Dokunmatik ekranda fare yoktur; üzerinde hâli de çizilmez. */
+const touch = window.matchMedia('(hover: none)').matches;
+
+const Name = ({ text, code = true }: { text: string; code?: boolean | undefined }) => (code ? <code>{text}</code> : <>{text}</>);
+
+/** Çeşitler satır, hâller sütun. Yer yetmezse sütunlar iki bölüme ayrılır. O da yetmezse hâl düğmeyle seçilir, duran hâl kıyas için yanında kalır. */
+function Looks({ caption, lines, columns, cell, room, row, story, audience, quiet }: { caption: string; lines: (Look & { code?: boolean })[]; columns: Column[]; cell: number; room: number; row?: StateRow | undefined; story: LiveStory; audience: Audience; quiet: Args }) {
+  const named = lines.length > 1;
+  const label = labelOf(lines, room);
+  const { across, beside } = fit(columns.length, headed(columns, cell), room, label);
+  const count = Math.ceil(columns.length / across);
+  const choose = columns[0]!.state !== undefined && (across === 1 ? columns.length > 1 : named && count > 2);
+  const paired = across > 1;
+  const [chosen, setChosen] = useState<number>();
+  // Yan yana iki hücre varken ilki zaten duran hâldir; hücrelerin eni ölçülünce tek hücreden ikiye geçilebilir.
+  const picked = paired ? Math.max(1, chosen ?? 1) : (chosen ?? 0);
+  const parts = choose ? [[...(paired ? [columns[0]!] : []), columns[picked]!]] : Array.from({ length: count }, (_, index) => columns.slice(index * across, (index + 1) * across));
+  const box = useRef<HTMLTableElement>(null);
+  const group = useId();
+  // Basılmayan çeşidin (verilmiş cevap) her hâli aynıdır: bir kez çizilir, yanında nedeni yazar.
+  const [still, setStill] = useState<ReadonlySet<string>>(new Set());
+  const target = row?.target ?? '.ds-press';
+  useEffect(() => {
+    if (!row || !named) return;
+    const fixed = [...box.current!.querySelectorAll<HTMLElement>('tbody:first-of-type > tr[data-line]')].filter((line) => {
+      const part = [...line.querySelectorAll(target)].find((element) => element.getClientRects().length > 0);
+      return line.querySelector('.doc-live')?.childElementCount && (!part || part.matches(':disabled, [aria-disabled="true"]'));
+    });
+    setStill(new Set(fixed.map((line) => line.dataset.line!)));
+  }, [row, named, target]);
+  return (
+    <div className="doc-glance__part">
+      {choose && (
+        <fieldset className="doc-chips">
+          <legend>Hâl</legend>
+          {columns.map(
+            ({ key, name }, index) =>
+              !(paired && index === 0) && (
+                <label key={key}>
+                  <input type="radio" name={group} checked={picked === index} onChange={() => setChosen(index)} />
+                  <span>{name}</span>
+                </label>
+              ),
+          )}
+        </fieldset>
+      )}
+      <table className="doc-glance__table" ref={box} data-beside={beside || undefined} data-named={named || undefined} style={{ '--_across': choose ? parts[0]!.length : across, '--_name': `${label}px` } as React.CSSProperties}>
+        <caption className="ds-hidden">{caption}</caption>
+        {parts.map((part, index) => (
+          <tbody key={part[0]!.key}>
+            {!(choose && !paired) && (
+              <tr className="doc-glance__head">
+                {named && <td />}
+                {part.map(({ key, name, code }) => (
+                  <th key={key} scope="col">
+                    <Name text={name} code={code ?? false} />
+                  </th>
+                ))}
+              </tr>
+            )}
+            {lines.map((line) => {
+              const alone = still.has(line.name);
+              if (alone && index > 0) return null;
+              const shown = alone ? part.slice(0, 1) : part;
+              return (
+                <tr key={line.name} data-line={line.name}>
+                  {named && (
+                    <th scope="row">
+                      <Name text={line.name} code={line.code} />
+                      {line.adult && audience === 'child' && <span>yetişkin</span>}
+                    </th>
+                  )}
+                  {shown.map((column) => (
+                    <td key={column.key}>
+                      <Sample story={story} args={{ ...quiet, ...line.args, ...column.args }} audience={line.adult || column.adult ? 'adult' : audience} state={column.state} row={row} />
+                    </td>
+                  ))}
+                  {alone && part.length > 1 && (
+                    <td colSpan={part.length - 1} className="doc-glance__still">
+                      Basılmaz, hâli değişmez.
+                    </td>
+                  )}
+                </tr>
+              );
+            })}
+          </tbody>
+        ))}
+      </table>
+    </div>
+  );
+}
+
+function Sample({ story, args, audience, state, row }: { story: LiveStory; args: Args; audience: Audience; state?: StateName | undefined; row?: StateRow | undefined }) {
+  const view = <LiveView story={story} args={args} audience={audience} />;
+  return state && row ? (
+    <StateView state={state} row={row}>
+      {view}
+    </StateView>
+  ) : (
+    <div className="doc-state" inert>
+      {view}
+    </div>
+  );
+}
+
+/** Boylar satır; biçimin iki örneği ve token'dan okunan ölçüler sütun. Dar yerde ölçüler örneğin altına iner. */
+function Sizes({ name, table, audiences, audience, story, cell, room, shapes, live, quiet }: { name: string; table: SizeTable; audiences: Audience[]; audience: Audience; story: LiveStory; cell: number; room: number; shapes: boolean; live: boolean; quiet: Args }) {
+  const [picked, setPicked] = useState<ControlShape>('rounded');
+  const group = useId();
+  const all: (ControlShape | undefined)[] = !live ? [] : shapes ? [...controlShapes] : [undefined];
+  const gap = gapOf(room);
+  const flat = sizeName + all.length * (cell + gap) + table.columns.length * (measureWidth + gap) <= room;
+  const choose = !flat && all.length > 1 && 2 * cell + gap > room;
+  const samples = choose ? [picked] : all;
+  const beside = samples.length === 1 && sizeName + gap + cell <= room;
+  return (
+    <div className="doc-glance__part">
+      {choose && (
+        <fieldset className="doc-chips">
+          <legend>Biçim</legend>
+          {controlShapes.map((shape) => (
+            <label key={shape}>
+              <input type="radio" name={group} checked={picked === shape} onChange={() => setPicked(shape)} />
+              <span>{shapeNames[shape]}</span>
+            </label>
+          ))}
+        </fieldset>
+      )}
+      <table className="doc-glance__table doc-glance__sizes" data-flat={flat || undefined} data-beside={beside || undefined} style={{ '--_across': samples.length || 1, '--_measures': table.columns.length, '--_cell': `${cell}px` } as React.CSSProperties}>
+        <caption className="ds-hidden">{name} boyları</caption>
+        <thead>
+          <tr className="doc-glance__head">
+            <th scope="col">Boy</th>
+            {samples.map((shape) => (
+              <th key={shape ?? 'tek'} scope="col">
+                {shape ? shapeNames[shape] : 'Örnek'}
+              </th>
+            ))}
+            {table.columns.map(({ label, token }) => (
+              <th key={label} scope="col" className="doc-glance__measure">
+                {label}
+                <Dotted id={token} />
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {table.rows.map(({ size, defaults, cells }) => (
+            <tr key={size}>
+              <th scope="row">
+                <code>{size}</code>
+                {defaults.length > 0 ? <span>{defaultText(defaults, audiences)}</span> : isAdultOnly(size) && audiences.includes('child') && <span>yetişkin</span>}
+              </th>
+              {samples.map((shape) => (
+                <td key={shape ?? 'tek'}>
+                  <Sample story={story} args={{ ...quiet, size, ...(shape && { shape }) }} audience={isAdultOnly(size) ? 'adult' : audience} />
+                </td>
+              ))}
+              {cells.map((token, index) => (
+                <td key={table.columns[index]!.label} className="doc-glance__measure" data-label={table.columns[index]!.label}>
+                  {token && sizeText(token)}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+/**
+ * Tek bakışta: bütün çeşitler, hâller, boylar ve biçimler bir kartta, gerçek bileşenle.
+ * Eksenler API'den ve `states.ts` içinden gelir; yeni bir çeşit eklenince tabloya kendiliğinden girer.
+ * `children`: tablonun göstermediği karışık örnekler (genel görünüm hikâyesi).
+ */
+export function Glance({ name, part, stories, audience, audiences, sizes, shapes, web, children }: { name: string; part: TypeApi; stories: LiveStory[]; audience: Audience; audiences: Audience[]; sizes: SizeTable | null; shapes: boolean; web: boolean; children: (covered: boolean) => ReactNode }) {
+  const box = useRef<HTMLDivElement>(null);
+  const room = useRoom(box);
+  const primary = stories[0]!;
+  const row = web ? stateRows[name] : undefined;
+  const acting = stories.find(({ key }) => key === row?.story) ?? primary;
+  const [one, setOne] = useNatural();
+  const [many, setMany] = useNatural();
+  const [big, setBig] = useNatural();
+  const { main, second } = looksOf(part);
+  const looks = web && !primary.fixed && !primary.bleed ? main : [];
+  const known = one && many && big && room > 0;
+  const cell = (natural: Natural | undefined) => (primary.small && natural ? Math.min(natural.width, room) : wide);
+  const cropped = Boolean(row?.close);
+  const states: Column[] = row ? statesOf(row, (prop) => part.props.some((one) => one.name === prop)).filter((state) => !(touch && state === 'hover')).map((state) => ({ key: state, name: stateNames[state], state, args: state === 'disabled' || state === 'loading' ? { [state]: true } : {} })) : [];
+  const small = (natural: (Natural & { still: boolean }) | undefined) => natural && natural.still && natural.height <= huge;
+  const drawn = known && small(one) ? looks : [];
+  // Çeşitlerin hepsi aynı hikâyeden ve alçaksa her çeşit her hâlde durur.
+  const crossed = known && drawn.length > 1 && drawn.length <= 8 && states.length > 0 && acting === primary && !cropped && one.height <= tall;
+  const asColumns = (list: Look[]): Column[] => list.map((look) => ({ key: look.name, name: look.name, args: look.args, adult: look.adult, code: look.name !== 'varsayılan' }));
+  const lead = sizes ? sizes.columns.findIndex(({ label }) => ['Yükseklik', 'Ölçü', 'Satır yüksekliği', 'Kutu', 'Daire', 'Pati'].includes(label)) : -1;
+  const live = Boolean(web && sizes && lead >= 0 && !primary.fixed && !primary.bleed && sizes.rows.every(({ cells }) => Number.parseFloat(String(cells[lead]?.value)) <= sampled));
+  const covered = crossed || drawn.length > 1 || live;
+  // Açıklama cümlesi her hücrede yinelenmez.
+  const quiet: Args = part.props.some((prop) => prop.name === 'description') ? { description: undefined } : {};
+  // İkonuyla çizilen çeşit (silme) öbürlerinden geniştir.
+  const withIcon: View[] = primary.small ? looks.filter(({ args }) => 'icon' in args).map((look) => ({ args: { ...quiet, ...look.args }, audience: look.adult ? 'adult' : audience })) : [];
+  const plain: Look[] = [{ name: '', args: {}, adult: false }];
+  // İki eksenli çeşitte (ton × dolgu) hangi yön daha alçaksa o çizilir: genişte tonlar yan yana, darda alt alta.
+  const height = (lines: Look[], columns: Look[]) => Math.ceil(columns.length / fit(columns.length, headed(asColumns(columns), cell(one)), room, labelOf(lines, room)).across) * (2 + lines.length);
+  const turned = second.length > 0 && height(drawn, second) < height(second, drawn);
+  return (
+    <>
+      <div className="doc-glance" ref={box}>
+        {web && (
+          <>
+            <Probe story={primary} views={[{ args: quiet, audience }, ...withIcon]} onSize={setOne} />
+            <Probe story={acting} views={[{ args: quiet, audience }]} onSize={setMany} />
+            <Probe story={primary} views={[{ args: sizes && !primary.fixed ? { ...quiet, size: sizes.rows.at(-1)!.size, ...(shapes && { shape: 'pill' }) } : {}, audience }]} onSize={setBig} />
+          </>
+        )}
+        {crossed && <Looks caption={`${name}: çeşitler ve hâller`} lines={drawn} columns={states} cell={cell(one)} room={room} row={row} story={primary} audience={audience} quiet={quiet} />}
+        {!crossed && drawn.length > 1 && <Looks caption={`${name}: çeşitler`} {...(turned ? { lines: drawn, columns: asColumns(second) } : { lines: second.length ? second : plain, columns: asColumns(drawn) })} cell={cell(one)} room={room} story={primary} audience={audience} quiet={quiet} />}
+        {!crossed && known && states.length > 0 && <Looks caption={`${name}: hâller`} lines={plain} columns={states} cell={acting.small && !cropped ? Math.min(many.width, room) : wide} room={room} row={row} story={acting} audience={audience} quiet={quiet} />}
+        {sizes && (!web || known) && <Sizes name={name} table={sizes} audiences={audiences} audience={audience} story={primary} cell={cell(big)} room={room} shapes={shapes} live={live} quiet={quiet} />}
+        {shapes && <ShapeRule />}
+      </div>
+      {children(covered)}
+    </>
+  );
+}

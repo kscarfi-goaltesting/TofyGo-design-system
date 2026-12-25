@@ -1,7 +1,7 @@
 import { Children } from 'react';
 import { PixelRatio, StyleSheet, useWindowDimensions, View } from 'react-native';
-import { realLimit, type GridProps as CoreGridProps } from '@tofygo/core';
-import { useTokens } from '../TofyProvider/context.ts';
+import { realLimit, type GridProps as CoreGridProps } from '@ds/core';
+import { useTokens } from '../AppProvider/context.ts';
 import { RowContext, useContainer, useRowItem } from '../internal/container.tsx';
 import type { NativeProps } from '../internal/native-props.ts';
 import { textScale } from '../internal/text-scale.ts';

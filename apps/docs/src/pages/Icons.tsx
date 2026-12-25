@@ -1,8 +1,8 @@
 import { useDeferredValue, useMemo, useState } from 'react';
-import * as icons from '@tofygo/icons';
-import type { IconData } from '@tofygo/icons';
-import { iconCategories, iconMeta, type IconMeta } from '@tofygo/icons/meta';
-import { Button, Icon, SearchField, SegmentedControl, Select } from '@tofygo/react';
+import * as icons from '@ds/icons';
+import type { IconData } from '@ds/icons';
+import { iconCategories, iconMeta, type IconMeta } from '@ds/icons/meta';
+import { Button, Icon, SearchField, SegmentedControl, Select } from '@ds/react';
 import { CodeText, CopyButton } from '../doc/code.tsx';
 import { Facts, List, PageRules, Table } from '../doc/kit.tsx';
 import { Hero, Page, Section } from '../doc/layout.tsx';
@@ -10,7 +10,7 @@ import { Snippet } from '../doc/motion.tsx';
 import { plainCode } from '../doc/tables.tsx';
 
 const drawing = (meta: IconMeta) => (icons as unknown as Record<string, IconData>)[meta.exportName]!;
-const sources = { tofygo: 'TofyGo çizimi', solar: 'Solar Bold', new: 'Yeni çizim' };
+const sources = { brand: 'TofyGo çizimi', solar: 'Solar Bold', new: 'Yeni çizim' };
 const plain = (text: string) => text.toLocaleLowerCase('tr').normalize('NFD').replace(/\p{M}/gu, '').replaceAll('ı', 'i');
 
 /** İkon üstüne gelince ya da odaklanınca kendi hareketini bir kez oynar. */
@@ -29,7 +29,7 @@ function Tile({ meta, size, picked, onPick }: { meta: IconMeta; size: 'sm' | 'md
 
 function Picked({ meta }: { meta: IconMeta }) {
   const [turn, setTurn] = useState(0);
-  const code = `import { ${meta.exportName} } from '@tofygo/icons';\n\n<Icon icon={${meta.exportName}} />`;
+  const code = `import { ${meta.exportName} } from '@ds/icons';\n\n<Icon icon={${meta.exportName}} />`;
   return (
     <aside className="doc-icon-detail" aria-label={`${meta.name} ikonu`}>
       <div className="doc-icon-grid" aria-hidden="true">
@@ -105,7 +105,7 @@ export function IconsPage() {
   return (
     <Page
       hero={
-        <Hero tone="mint" group="Temeller" title="İkonlar">
+        <Hero tone="success" group="Temeller" title="İkonlar">
           <p>Dolu, yuvarlak, tek renk. Uzaktan bakınca bile tanınır.</p>
         </Hero>
       }
@@ -117,7 +117,7 @@ export function IconsPage() {
       <Section id="kaynak" title="Üç kaynak, tek görünüş" lead="Sıra değişmez: önce TofyGo'nun ikonu, sonra Solar Bold, ikisinde de yoksa yeni çizim.">
         <Facts
           items={[
-            { value: count('tofygo'), label: 'TofyGo çizimi' },
+            { value: count('brand'), label: 'TofyGo çizimi' },
             { value: count('solar'), label: 'Solar Bold' },
             { value: count('new'), label: 'yeni çizim' },
           ]}
@@ -129,13 +129,13 @@ export function IconsPage() {
           <Snippet title="Bir kez oynat" text={`<Icon icon={BookmarkIcon} playKey={saveCount} />`} />
           <Snippet title="Sürerken oynat" text={`<Icon icon={ListenIcon} playing={isPlaying} />`} />
         </div>
-        <p>{plainCode('Kendi kendine oynayan SVG dosyaları `packages/icons/svg/live` klasöründedir. İçlerinde betik yoktur, en çok 5 saniyede durur.')}</p>
+        <p>{plainCode('Kendi kendine oynayan SVG dosyaları `packages/icons/generated/svg/live` klasöründedir. İçlerinde betik yoktur, en çok 5 saniyede durur.')}</p>
       </Section>
 
       <Section id="uret" title="Solar'da yoksa üret" lead="Komut bir tarif açar. Tarif, Solar'ın köşesini ve markanın pati biçimini hazır parça olarak verir.">
         <div className="doc-pair">
           <Snippet title="Solar'da varsa" text={`pnpm icons:add bell-bing Reminder \\\n  --kategori device --tr "hatırlatma" --en "reminder"`} />
-          <Snippet title="Yoksa çiz ve denetle" text={`pnpm icons:new paw-trail \\\n  --kategori travel --tr "pati izi" --en "paw trail"\npnpm icons:check paw-trail\npnpm icons:build`} />
+          <Snippet title="Yoksa çiz ve denetle" text={`pnpm icons:new emblem-trail \\\n  --kategori travel --tr "pati izi" --en "paw trail"\npnpm icons:check emblem-trail\npnpm icons:build`} />
         </div>
         <Table
           title="Çizim kuralları, 24 birimlik ızgarada"

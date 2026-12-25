@@ -1,5 +1,5 @@
-import { feedbackKinds } from '@tofygo/core';
-import { FeedbackBar, Stack } from '@tofygo/ui';
+import { feedbackKinds } from '@ds/core';
+import { FeedbackBar, Stack, Text } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const meta = {
@@ -24,9 +24,13 @@ export const Revealed: Story = { args: { kind: 'revealed', message: 'A cat says 
 
 export const Overview: Story = {
   render: () => (
+    // Karakterin başı çubuğun üstünden taşar: her çubuğun üstünde adı ve ona yetecek yer durur.
     <Stack gap="md">
       {feedbackKinds.map((kind) => (
-        <Stack key={kind}>
+        <Stack key={kind} gap="xl">
+          <Stack padding="md">
+            <Text tone="soft">{kind}</Text>
+          </Stack>
           <FeedbackBar kind={kind} message={kind === 'hint' ? 'It says “meow”.' : undefined} onAction={() => {}} />
         </Stack>
       ))}

@@ -114,19 +114,19 @@
         "$description": "Sırası gelmemiş oyun"
       }
     },
-    "paw": {
+    "emblem": {
       "$description": "Kartın boş köşesindeki dev iz: kendi zemininin bir ton yanı. Kart basılınca zemin de bu tona gelir",
       "1": {
         "$type": "color",
-        "$value": "{tone.sun.paw}"
+        "$value": "{tone.notice.emblem}"
       },
       "2": {
         "$type": "color",
-        "$value": "{tone.mint.paw}"
+        "$value": "{tone.success.emblem}"
       },
       "3": {
         "$type": "color",
-        "$value": "{tone.coral.paw}"
+        "$value": "{tone.play.emblem}"
       },
       "4": {
         "$type": "color",

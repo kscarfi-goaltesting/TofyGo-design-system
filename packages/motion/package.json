@@ -1,8 +1,8 @@
 {
-  "name": "@tofygo/motion",
+  "name": "@ds/motion",
   "version": "1.0.0",
   "private": true,
-  "description": "Tofy'nin 16 hareketi, damga ve dört parmak: Lottie, canlı SVG, duran kare, ses ve liste dosyası.",
+  "description": "Karakterin 16 hareketi ve amblemin hareketleri: Lottie, canlı SVG, duran kare ve liste dosyası. Dosyalar markadan üretilir.",
   "license": "UNLICENSED",
   "type": "module",
   "sideEffects": false,
@@ -11,31 +11,25 @@
       "react-native": "./src/index.native.ts",
       "default": "./src/index.ts"
     },
-    "./manifest.json": "./manifest.json",
-    "./lottie/*": "./assets/lottie/*",
-    "./dotlottie/*": "./assets/dotlottie/*",
-    "./svg/*": "./assets/svg/*",
-    "./still/*": "./assets/still/*",
-    "./sound/*": "./assets/sound/*",
+    "./manifest.json": "./generated/manifest.json",
+    "./lottie/*": "./generated/assets/lottie/*",
+    "./dotlottie/*": "./generated/assets/dotlottie/*",
+    "./svg/*": "./generated/assets/svg/*",
+    "./still/*": "./generated/assets/still/*",
     "./native": {
       "types": "./native/index.d.ts",
-      "react-native": "./native/index.js",
-      "default": "./native/web.js"
+      "react-native": "./generated/native/index.js",
+      "default": "./generated/native/web.js"
     },
     "./native/motions": {
       "types": "./native/motions.d.ts",
-      "react-native": "./native/motions.js",
-      "default": "./native/motions.web.js"
+      "react-native": "./generated/native/motions.js",
+      "default": "./generated/native/motions.web.js"
     },
     "./native/stills": {
       "types": "./native/stills.d.ts",
-      "react-native": "./native/stills.js",
-      "default": "./native/stills.web.js"
-    },
-    "./native/sounds": {
-      "types": "./native/sounds.d.ts",
-      "react-native": "./native/sounds.js",
-      "default": "./native/sounds.web.js"
+      "react-native": "./generated/native/stills.js",
+      "default": "./generated/native/stills.web.js"
     },
     "./metro": {
       "types": "./metro.d.cts",
@@ -53,31 +47,25 @@
         "types": "./dist/index.d.ts",
         "default": "./dist/index.js"
       },
-      "./manifest.json": "./manifest.json",
-      "./lottie/*": "./assets/lottie/*",
-      "./dotlottie/*": "./assets/dotlottie/*",
-      "./svg/*": "./assets/svg/*",
-      "./still/*": "./assets/still/*",
-      "./sound/*": "./assets/sound/*",
+      "./manifest.json": "./generated/manifest.json",
+      "./lottie/*": "./generated/assets/lottie/*",
+      "./dotlottie/*": "./generated/assets/dotlottie/*",
+      "./svg/*": "./generated/assets/svg/*",
+      "./still/*": "./generated/assets/still/*",
       "./native": {
         "types": "./native/index.d.ts",
-        "react-native": "./native/index.js",
-        "default": "./native/web.js"
+        "react-native": "./generated/native/index.js",
+        "default": "./generated/native/web.js"
       },
       "./native/motions": {
         "types": "./native/motions.d.ts",
-        "react-native": "./native/motions.js",
-        "default": "./native/motions.web.js"
+        "react-native": "./generated/native/motions.js",
+        "default": "./generated/native/motions.web.js"
       },
       "./native/stills": {
         "types": "./native/stills.d.ts",
-        "react-native": "./native/stills.js",
-        "default": "./native/stills.web.js"
-      },
-      "./native/sounds": {
-        "types": "./native/sounds.d.ts",
-        "react-native": "./native/sounds.js",
-        "default": "./native/sounds.web.js"
+        "react-native": "./generated/native/stills.js",
+        "default": "./generated/native/stills.web.js"
       },
       "./metro": {
         "types": "./metro.d.cts",
@@ -88,31 +76,24 @@
   },
   "files": [
     "dist",
-    "assets",
+    "generated",
     "native",
-    "manifest.json",
     "metro.cjs",
     "metro.d.cts"
   ],
   "scripts": {
-    "generate": "node build/generate.ts",
-    "compare": "node build/compare.ts",
     "build": "tsdown",
     "typecheck": "tsc -p tsconfig.json",
     "test": "node --test \"test/*.test.ts\""
   },
+  "dependencies": {
+    "@ds/brand": "workspace:*"
+  },
   "devDependencies": {
     "@types/node": "catalog:",
-    "@types/pngjs": "catalog:",
-    "fflate": "catalog:",
     "lottie-web": "catalog:",
-    "pixelmatch": "catalog:",
     "playwright": "catalog:",
-    "pngjs": "catalog:",
     "tsdown": "catalog:",
     "typescript": "catalog:"
-  },
-  "dependencies": {
-    "@tofygo/core": "workspace:*"
   }
 }

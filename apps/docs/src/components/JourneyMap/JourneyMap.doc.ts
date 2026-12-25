@@ -5,7 +5,7 @@ export default {
   when: ['Uygulamanın ana ekranında.', 'Bir şehir bitip sıradakine geçilirken.'],
   whenNot: [
     { text: 'Toplanan damgalar gösterilecekse', use: 'PassportPage' },
-    { text: 'Bir şehrin içindeki beceriler gösterilecekse', use: 'PawProgress' },
+    { text: 'Bir şehrin içindeki beceriler gösterilecekse', use: 'SkillProgress' },
     { text: 'Dersin adımları gösterilecekse', use: 'LessonProgress' },
   ],
   anatomy: {
@@ -14,7 +14,7 @@ export default {
       { name: 'Gezilen şehir', selector: '[data-status="done"]', text: 'Damgası basılı. Damga silinmez.' },
       { name: 'Bulunulan şehir', selector: '[data-status="current"]', text: 'Tofy burada durur. Ekranda tek Tofy vardır.' },
       { name: 'Sıradaki şehir', selector: '[data-status="next"]', text: 'Kesik çizgiyle bekler. Adı yazar.' },
-      { name: 'Yol', selector: '.tg-journey-map__print', text: 'Yürünen izler beyaz, sıradakiler soluktur.' },
+      { name: 'Yol', selector: '.ds-journey-map__print', text: 'Yürünen izler beyaz, sıradakiler soluktur.' },
     ],
   },
   rules: [
@@ -53,5 +53,5 @@ export default {
     says: ['Your journey, list, 4 items', 'Istanbul, visited', 'London, you are here', 'Tokyo, next stop', 'You are in Tokyo.'],
     notes: ['İzler ve Tofy okunmaz, sıra listeden anlaşılır.', 'Hareketi azaltan çocukta Tofy yürümez, yeni durakta belirir.'],
   },
-  related: ['PassportPage', 'Stamp', 'CityWindow', 'PawProgress'],
+  related: ['PassportPage', 'Stamp', 'CityWindow', 'SkillProgress'],
 } satisfies ComponentDoc;

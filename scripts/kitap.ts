@@ -6,7 +6,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync
 import { dirname } from 'node:path';
 import { chapters, cover, drawAll, manifest } from '../apps/kitap/src/sema.ts';
 import { groupPath, groups, pages } from '../apps/kitap/src/sayfalar.ts';
-import { packageNames, release, repository, root as home, tarball, version } from './lib/site.ts';
+import { branded, defaultBrand, packageNames, release, repository, root as home, tarball, version } from './lib/site.ts';
 import { root } from './lib/components.ts';
 
 export { firstStory, screens } from '../apps/kitap/src/sayfalar.ts';
@@ -17,19 +17,20 @@ const assets = '.gitbook/assets/';
 /** Marka çizimlerinin kitaptaki kopyası: GitBook yalnızca kendi klasörünü görür. */
 function artwork(): Map<string, string> {
   const files = new Map<string, string>();
-  const art = `${root}packages/art/assets/`;
+  const art = `${root}packages/art/generated/assets/`;
   for (const folder of ['stamp', 'word', 'neighbour', 'logo'])
     for (const name of readdirSync(art + folder).filter((file) => file.endsWith('.svg'))) files.set(`cizim/${folder}/${name}`, readFileSync(`${art}${folder}/${name}`, 'utf8'));
   for (const name of ['istanbul', 'night-train', 'world-map']) files.set(`cizim/scene/${name}.svg`, readFileSync(`${art}scene/${name}.svg`, 'utf8'));
   for (const name of readdirSync(`${art}pose`).filter((file) => file.endsWith('.svg'))) files.set(`tofy/poz/${name}`, readFileSync(`${art}pose/${name}`, 'utf8'));
-  for (const { name } of manifest.motions) files.set(`tofy/${name}.svg`, readFileSync(`${root}packages/motion/assets/still/${name}.svg`, 'utf8'));
+  for (const { name, files: { still } } of manifest.motions) files.set(`tofy/${name}.svg`, readFileSync(`${root}packages/motion/generated/assets/${still}`, 'utf8'));
   return files;
 }
 
 /** Üretilen her dosya: `kitap/` altındaki yol → içerik. */
 export async function files(): Promise<Map<string, string>> {
-  const all = await pages();
-  for (const [path, content] of drawAll()) all.set(assets + path, content);
+  // Kitap okuyana kurduğu paketin adlarını gösterir. Çizimin rengi sitenin kendi değişkeninden gelir, orada yalnızca paket adı çevrilir.
+  const all = new Map([...(await pages())].map(([path, content]) => [path, branded(content)]));
+  for (const [path, content] of drawAll()) all.set(assets + path, content.replaceAll('@ds/', `${defaultBrand.scope}/`));
   for (const [path, content] of artwork()) all.set(assets + path, content);
   for (const [name, [tone, icon]] of Object.entries(chapters)) all.set(`${assets}sema/kapak/${name}.svg`, cover(tone, icon));
   for (const { name, tone, mark } of groups) all.set(`${assets}sema/kapak/${groupPath(name).slice(11, -3)}.svg`, cover(tone, mark));
@@ -54,11 +55,17 @@ function addresses(): string[] {
   );
 }
 
+/** Sayfaların andığı ama klasörde olmayan görseller. Bileşenin ya da hikâyenin adı değişince görseli de yeni adla çekilir. */
+function missingPictures(): string[] {
+  const named = under('').filter((path) => path.endsWith('.md')).flatMap((path) => [...readFileSync(book + path, 'utf8').matchAll(/\.gitbook\/(assets\/[^\s"')>]+)/g)].map(([, picture]) => picture!));
+  return [...new Set(named)].filter((picture) => !existsSync(`${book}.gitbook/${picture}`)).map((picture) => `${picture} yok. Çözüm: node apps/kitap/src/gorseller.ts --eksik`);
+}
+
 /** Diskteki kitap ile üretilen arasındaki farklar. */
 export async function stale(): Promise<string[]> {
   const expected = await files();
   const changed = [...expected].filter(([path, content]) => !existsSync(book + path) || readFileSync(book + path, 'utf8') !== content).map(([path]) => path);
-  return [...changed, ...orphans(expected).map((path) => `${path} (kaynağı yok)`), ...addresses()];
+  return [...changed, ...orphans(expected).map((path) => `${path} (kaynağı yok)`), ...addresses(), ...missingPictures()];
 }
 
 if (process.argv[1] === new URL(import.meta.url).pathname) {

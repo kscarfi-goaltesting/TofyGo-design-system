@@ -1,5 +1,5 @@
-import { PassportIcon, ChartIcon } from '@tofygo/icons';
-import { Button, Card, EmptyState, Stack, TofyStage } from '@tofygo/ui';
+import { PassportIcon, ChartIcon } from '@ds/icons';
+import { Button, Card, EmptyState, Stack, CharacterStage } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 export default {
@@ -32,7 +32,7 @@ export default {
     dont: (
       <Card>
         <Stack gap="sm" align="center">
-          <TofyStage motion="jump" alt="" paused />
+          <CharacterStage motion="jump" alt="" paused />
           <EmptyState icon={ChartIcon} title="The first report comes on Monday" />
         </Stack>
       </Card>

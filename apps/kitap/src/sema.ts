@@ -1,12 +1,16 @@
 // Kitabın şemaları: palet, ölçek, eğri, zaman çizgisi. Değerler token listesinden okunur, elle yazılmaz.
 // Her şema iki genişlikte çizilir: `ad.svg` ve telefon için `ad-dar.svg`.
-// Renkler `var(--tg-…, #…)` biçimindedir: dosya tek başına açık temada, sitenin içinde seçili temada görünür.
+// Renkler `var(--ds-…, #…)` biçimindedir: dosya tek başına açık temada, sitenin içinde seçili temada görünür.
 import { readFileSync } from 'node:fs';
-// eslint-disable-next-line tofygo/no-deep-import -- Paketin girişinde bileşen de var; Node .tsx dosyasını çalıştırmaz.
-import { answerMoment } from '../../../packages/core/src/logic/answer-flow.ts';
-import { iconCategories, iconMeta } from '@tofygo/icons/meta';
-import { sounds } from '@tofygo/motion';
+// Paketin girişinde bileşen de var; Node .tsx dosyasını çalıştırmaz.
+/* eslint-disable ds/no-deep-import */
+import { litTones, type SurfaceTone } from '../../../packages/core/src/components/Surface.ts';
+import { answerTimeline } from '../../../packages/core/src/logic/answer-flow.ts';
+/* eslint-enable ds/no-deep-import */
+import { emblemShape } from '@ds/brand';
+import { iconCategories, iconMeta } from '@ds/icons/meta';
 import { components, root } from '../../../scripts/lib/components.ts';
+import { baseMarkup, emblemMarkup, segmentMarkup } from './amblem.ts';
 
 export interface TokenRow {
   id: string;
@@ -21,9 +25,16 @@ export interface TokenRow {
 export const tokens = JSON.parse(readFileSync(`${root}packages/tokens/dist/meta.json`, 'utf8')) as TokenRow[];
 const byId = new Map(tokens.map((token) => [token.id, token]));
 const css = readFileSync(`${root}packages/tokens/dist/tokens.css`, 'utf8');
-export const manifest = JSON.parse(readFileSync(`${root}packages/motion/manifest.json`, 'utf8')) as {
-  motions: { name: string; duration: number; loop: boolean; alt: { tr: string }; use: string; avoid: string; size: { lottie: { gzip: number } } }[];
+export const manifest = JSON.parse(readFileSync(`${root}packages/motion/generated/manifest.json`, 'utf8')) as {
+  motions: { name: string; duration: number; loop: boolean; alt: { tr: string }; use: string; avoid: string; files: { still: string }; size: { lottie: { gzip: number } } }[];
 };
+
+/** Markanın sesleri ve titreşimleri. */
+const player = JSON.parse(readFileSync(`${root}packages/player/generated/manifest.json`, 'utf8')) as {
+  sounds: { name: string; kind: string; when: string; audible: number; level: number; beats?: number[] }[];
+  haptics: { feels: Record<string, { web: [at: number, length: number][] }>; moments: Record<string, string> };
+};
+export const { sounds } = player;
 
 export const tokenOf = (id: string): TokenRow => {
   const token = byId.get(id);
@@ -35,13 +46,13 @@ export const valueOf = (id: string, mode = 'light'): string => {
   const { value } = tokenOf(id);
   return typeof value === 'string' ? value : (value[mode] ?? value.child ?? value.light)!;
 };
-const [nightTrain, white] = [valueOf('ref.night-train.700'), valueOf('ref.white')];
+const [nightTrain, white] = [valueOf('ref.ink.700'), valueOf('ref.white')];
 /** Zeminin üstündeki metin: koyu mor ya da beyaz, hangisi daha iyi okunuyorsa. */
 const readableOn = (back: string) => (contrast(nightTrain, back) >= contrast(white, back) ? nightTrain : white);
 const px = (id: string) => Number.parseFloat(valueOf(id));
 /** CSS çıktısındaki yazılışı: hareket ve yazı stili için. */
-const written = (id: string) => new RegExp(`--tg-${id.replaceAll('.', '-')}:([^;}]*)`).exec(css)![1]!;
-const variable = (id: string, value: string) => `var(--tg-${id.replaceAll('.', '-')}, ${value})`;
+const written = (id: string) => new RegExp(`--ds-${id.replaceAll('.', '-')}:([^;}]*)`).exec(css)![1]!;
+const variable = (id: string, value: string) => `var(--ds-${id.replaceAll('.', '-')}, ${value})`;
 const color = (id: string) => variable(id, valueOf(id));
 /** Çukur kutu. Koyu temada sayfayla aynı ton kalmasın diye site onu bir basamak açar. */
 const well = `var(--k-kutu,${valueOf('surface.sunken')})`;
@@ -92,6 +103,10 @@ function lines(content: string, width: number, size = 17, bold = false): string[
   }
   return rows;
 }
+/** Sarı, yeşil, mercan ve kâğıt kart koyu temada da ışıklıdır (karar 0007): zemini, yazısı ve içindekiler açık temanındır. */
+export const isLit = (tone: SurfaceTone) => litTones.includes(tone);
+const lit = (body: string) => `<g data-lit>${body}</g>`;
+const card = (tone: SurfaceTone, body: string) => (isLit(tone) ? lit(body) : body);
 /** Bölünmüş metin ve kapladığı yükseklik. */
 function block(x: number, y: number, width: number, content: string, style: TextStyle = {}): { body: string; height: number } {
   const size = style.size ?? 17;
@@ -102,28 +117,17 @@ function block(x: number, y: number, width: number, content: string, style: Text
 const rect = (x: number, y: number, width: number, height: number, fill: string, radius = 0, extra = '') =>
   `<rect x="${n(x)}" y="${n(y)}" width="${n(width)}" height="${n(height)}"${radius ? ` rx="${radius}"` : ''} fill="${fill}"${extra}/>`;
 
-/** Markanın pati izi. Biçimi packages/art/assets/paw/paw.svg dosyasındandır. */
-const pawToes = [
-  [76, 160, 46, 54, -24],
-  [182, 86, 44, 58, -6],
-  [298, 86, 44, 58, 6],
-  [404, 160, 46, 54, 24],
-] as const;
-const pawPad = 'M240 175c96 0 160 58 160 122 0 48-36 73-84 73-28 0-48-12-76-12s-48 12-76 12c-48 0-84-25-84-73 0-64 64-122 160-122z';
-const toe = (index: number, fill: string, extra = '') => {
-  const [cx, cy, rx, ry, turn] = pawToes[index]!;
-  return `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" transform="rotate(${turn} ${cx} ${cy})" fill="${fill}"${extra}/>`;
-};
+const segment = (index: number, fill: string, extra = '') => segmentMarkup(index, ` fill="${fill}"${extra}`);
 /** Pati izi, `width` genişliğinde, ortasından `turn` derece dönük. */
-export const paw = (x: number, y: number, width: number, fill: string, turn = 0) =>
-  `<g transform="translate(${n(x)} ${n(y)}) scale(${n(width / 480)}) rotate(${turn} 240 192)">${pawToes.map((_, index) => toe(index, fill)).join('')}<path d="${pawPad}" fill="${fill}"/></g>`;
+export const emblem = (x: number, y: number, width: number, fill: string, turn = 0) =>
+  `<g transform="translate(${n(x)} ${n(y)}) scale(${n(width / 480)}) rotate(${turn} 240 192) translate(0 8)">${emblemMarkup(` fill="${fill}"`)}</g>`;
 
 /** İkonun çizimi, `size` px'lik kutuda. */
 const iconFile = new Map<string, { box: number; body: string }>();
 function icon(name: string, x: number, y: number, size: number, fill = ink): string {
   let drawing = iconFile.get(name);
   if (!drawing) {
-    const svg = readFileSync(`${root}packages/icons/svg/${name}.svg`, 'utf8');
+    const svg = readFileSync(`${root}packages/icons/generated/svg/${name}.svg`, 'utf8');
     drawing = { box: Number(/viewBox="0 0 (\d+)/.exec(svg)![1]), body: svg.replace(/^<svg[^>]*>(<style>.*?<\/style>)?/s, '').replace(/<\/svg>\s*$/, '') };
     iconFile.set(name, drawing);
   }
@@ -138,28 +142,28 @@ export interface Drawing {
 const wide = 660;
 const small = 328;
 
-const tones = ['morning', 'lilac', 'dusk', 'paper', 'sun', 'mint', 'coral', 'passport', 'night', 'street-light'] as const;
+const tones = ['page', 'calm', 'welcome', 'record', 'notice', 'success', 'play', 'brand', 'finale', 'accent'] as const;
 const toneUse: Record<(typeof tones)[number], string> = {
-  morning: 'Marka yüzeyi',
-  lilac: 'Bekleme',
-  dusk: 'Karşılama',
-  paper: 'Pasaport, boş ekran',
-  sun: 'Ebeveyn kapısı',
-  mint: 'Oyun',
-  coral: 'Oyun',
-  passport: 'Yolculuk',
-  night: 'İlk damga, gün bitti',
-  'street-light': 'Tek vurgu',
+  page: 'Sayfa zemini',
+  calm: 'Bekleme',
+  welcome: 'Karşılama',
+  record: 'Pasaport, boş ekran',
+  notice: 'Ebeveyn kapısı',
+  success: 'Biten iş',
+  play: 'Oyun',
+  brand: 'Yolculuk',
+  finale: 'İlk damga, gün bitti',
+  accent: 'Tek vurgu',
 };
 const families = [
-  ['passport', 'Passport', 'Marka, ana buton, seçili olan'],
-  ['night-train', 'Night Train', 'Bütün yazı ve koyu zemin'],
-  ['dusk', 'Dusk', 'İkincil yüzey, kenar, boş yol'],
-  ['street-light', 'Street Light', 'Tek vurgu ve “henüz değil”'],
-  ['city-park', 'City Park', 'Doğru cevap, biten iş'],
-  ['reef', 'Reef', 'Sıcak dokunuş, hata değil'],
-  ['paper', 'Paper', 'Damganın ve pasaportun kâğıdı'],
-  ['morning', 'Morning', 'Her ekranın sessiz zemini'],
+  ['brand', 'Passport', 'Marka, ana buton, seçili olan'],
+  ['ink', 'Night Train', 'Bütün yazı ve koyu zemin'],
+  ['soft', 'Dusk', 'İkincil yüzey, kenar, boş yol'],
+  ['accent', 'Street Light', 'Tek vurgu ve “henüz değil”'],
+  ['green', 'City Park', 'Doğru cevap, biten iş'],
+  ['play', 'Reef', 'Sıcak dokunuş, hata değil'],
+  ['record', 'Paper', 'Damganın ve pasaportun kâğıdı'],
+  ['page', 'Morning', 'Her ekranın sessiz zemini'],
 ] as const;
 const roles = [
   ['primary', 'Ana', 'Ekrandaki tek ana iş'],
@@ -169,7 +173,7 @@ const roles = [
   ['correct', 'Doğru', 'Doğru cevap, biten iş'],
   ['not-yet', 'Henüz değil', 'Yanlış cevap, eksik alan'],
   ['info', 'Bilgi', 'Not ve ipucu'],
-  ['critical', 'Önemli', 'Silme, yalnızca yetişkin'],
+  ['danger', 'Önemli', 'Silme, yalnızca yetişkin'],
   ['inverse', 'Ters', 'Açık ekranda koyu parça'],
 ] as const;
 
@@ -244,11 +248,11 @@ export const weightNames = [
 ] as const;
 
 const moment = (kind: 'correct' | 'not-yet'): Drawing => ({
-  alt: `Cevap anının zaman çizgisi, ${kind === 'correct' ? 'doğru cevap' : 'henüz değil'}: ${answerMoment(kind)
+  alt: `Cevap anının zaman çizgisi, ${kind === 'correct' ? 'doğru cevap' : 'henüz değil'}: ${answerTimeline(kind)
     .steps.map(({ part, start, duration }) => `${partNames[part]} ${start}. milisaniyede başlar, ${duration} sürer`)
     .join('; ')}.`,
   draw: (width, narrow) => {
-    const { steps, total } = answerMoment(kind);
+    const { steps, total } = answerTimeline(kind);
     const left = narrow ? 72 : 120;
     const scale = (width - left) / total;
     const step = 52;
@@ -261,13 +265,13 @@ const moment = (kind: 'correct' | 'not-yet'): Drawing => ({
             const x = left + start * scale;
             const long = Math.max(duration * scale, 10);
             const outside = long < 84;
-            return `${rect(left, index * step + 6, width - left, 36, well, 18)}${rect(x, index * step + 6, long, 36, part === 'tofy' ? color('fill.primary.subtle') : fills, 18)}${text(0, index * step + 30, partNames[part], { bold: true })}${text(outside ? x + long + 8 : x + 14, index * step + 30, `${duration} ms`, { fill: outside ? ink : part === 'tofy' ? color('text.on-primary-subtle') : color(kind === 'correct' ? 'text.on-correct' : 'text.on-not-yet') })}`;
+            return `${rect(left, index * step + 6, width - left, 36, well, 18)}${rect(x, index * step + 6, long, 36, part === 'character' ? color('fill.primary.subtle') : fills, 18)}${text(0, index * step + 30, partNames[part], { bold: true })}${text(outside ? x + long + 8 : x + 14, index * step + 30, `${duration} ms`, { fill: outside ? ink : part === 'character' ? color('text.on-primary-subtle') : color(kind === 'correct' ? 'text.on-correct' : 'text.on-not-yet') })}`;
           })
           .join('') + text(width, steps.length * step + 24, `Toplam ${total} ms`, { anchor: 'end', fill: soft }),
     };
   },
 });
-const partNames = { color: 'Renk', mark: 'İşaret', bar: 'Çubuk', tofy: 'Tofy' };
+const partNames = { color: 'Renk', mark: 'İşaret', bar: 'Çubuk', character: 'Tofy' };
 
 /** Bir hareket tarifinin sahnesi: bir kez oynar, durur. Süre ve eğriler token'dandır. */
 const scene = (alt: string, style: string, body: (middle: number) => string, height = 220): Drawing => ({
@@ -278,36 +282,39 @@ const button = (x: number, y: number, width: number, label: string, extra = '') 
   `<g${extra}>${rect(x, y, width, 56, color('fill.primary.default'), 20)}${text(x + width / 2, y + 35, label, { bold: true, size: 20, fill: color('text.on-primary'), anchor: 'middle' })}</g>`;
 
 const chapterIcon: Record<string, [tone: (typeof tones)[number], icon: string]> = {
-  baslangic: ['lilac', 'play'],
-  temeller: ['passport', 'paw'],
-  hareket: ['dusk', 'paw-trail'],
-  bilesenler: ['mint', 'blocks'],
-  ekranlar: ['night', 'smartphone'],
-  metin: ['coral', 'chat'],
-  'yapay-zeka': ['lilac', 'code'],
+  baslangic: ['calm', 'play'],
+  temeller: ['brand', 'emblem'],
+  hareket: ['welcome', 'emblem-trail'],
+  bilesenler: ['success', 'blocks'],
+  ekranlar: ['finale', 'smartphone'],
+  metin: ['play', 'chat'],
+  'yapay-zeka': ['calm', 'code'],
   // Temel sayfaların kapağı. Ton, sayfanın kendi tonudur.
-  'temel-ilkeler': ['street-light', 'lightbulb'],
-  'temel-renk': ['passport', 'palette'],
-  'temel-koyu-mod': ['night', 'moon'],
-  'temel-yazi': ['paper', 'text'],
-  'temel-bosluk': ['lilac', 'columns'],
-  'temel-hareket': ['dusk', 'paw-trail'],
-  'temel-tofy': ['morning', 'smile'],
-  'temel-ikonlar': ['mint', 'star'],
-  'temel-cizimler': ['coral', 'paint-brush'],
-  'temel-ses': ['sun', 'music'],
-  'temel-dil': ['passport', 'translate'],
-  'temel-erisilebilirlik': ['mint', 'accessibility'],
-  'temel-performans': ['mint', 'speed'],
-  'temel-tokenlar': ['lilac', 'tuning'],
+  'temel-ilkeler': ['accent', 'lightbulb'],
+  'temel-renk': ['brand', 'palette'],
+  'temel-koyu-mod': ['finale', 'moon'],
+  'temel-yazi': ['record', 'text'],
+  'temel-bosluk': ['calm', 'columns'],
+  'temel-hareket': ['welcome', 'emblem-trail'],
+  'temel-tofy': ['page', 'smile'],
+  'temel-ikonlar': ['success', 'star'],
+  'temel-cizimler': ['play', 'paint-brush'],
+  'temel-ses': ['notice', 'music'],
+  'temel-dil': ['brand', 'translate'],
+  'temel-erisilebilirlik': ['success', 'accessibility'],
+  'temel-performans': ['success', 'speed'],
+  'temel-tokenlar': ['calm', 'tuning'],
 };
 
 /** İlk sayfadaki sayıların altında duran küçük örnekler: sayının neyi saydığı görünür. */
 const samples: Record<'bileşen' | 'token' | 'ikon' | 'hareket', (x: number, y: number) => string> = {
   bileşen: (x, y) => rect(x, y, 56, 24, color('fill.primary.default'), 9) + icon('play', x + 20, y + 4, 16, color('text.on-primary')) + rect(x + 65, y + 1, 42, 22, color('fill.primary.default'), 11) + `<circle cx="${n(x + 96)}" cy="${n(y + 12)}" r="8" fill="${color('fill.knob')}"/>`,
-  token: (x, y) => (['passport', 'dusk', 'mint', 'street-light', 'coral'] as const).map((tone, index) => `<circle cx="${n(x + 12 + index * 20)}" cy="${n(y + 12)}" r="12" fill="${color(`tone.${tone}.surface`)}" stroke="${color('tone.lilac.surface')}" stroke-width="3"/>`).join(''),
+  token: (x, y) => (['brand', 'welcome', 'success', 'accent', 'play'] as const).map((tone, index) => {
+    const dot = (r: number, fill: string) => `<circle cx="${n(x + 12 + index * 20)}" cy="${n(y + 12)}" r="${r}" fill="${fill}"/>`;
+    return dot(13.5, color('tone.calm.surface')) + card(tone, dot(10.5, color(`tone.${tone}.surface`)));
+  }).join(''),
   ikon: (x, y) => ['listen', 'reading', 'passport', 'star'].map((name, index) => icon(name, x + index * 28, y, 24)).join(''),
-  hareket: (x, y) => [0, 1, 2, 3].map((index) => paw(x + index * 28, y + (index % 2 ? 0 : 5), 22, color('fill.primary.default'), 90)).join(''),
+  hareket: (x, y) => [0, 1, 2, 3].map((index) => emblem(x + index * 28, y + (index % 2 ? 0 : 5), 22, color('fill.primary.default'), 90)).join(''),
 };
 
 export const drawings: Record<string, Drawing> = {
@@ -317,17 +324,17 @@ export const drawings: Record<string, Drawing> = {
     draw: (width, narrow) =>
       grid(
         [
-          [components.length, 'bileşen', 'mint'],
-          [tokens.length, 'token', 'lilac'],
-          [iconMeta.length, 'ikon', 'sun'],
-          [manifest.motions.length, 'hareket', 'coral'],
+          [components.length, 'bileşen', 'success'],
+          [tokens.length, 'token', 'calm'],
+          [iconMeta.length, 'ikon', 'notice'],
+          [manifest.motions.length, 'hareket', 'play'],
         ] as const,
         narrow ? 2 : 4,
         width,
         12,
         152,
         ([count, name, tone], x, y, w) =>
-          rect(x, y, w, 152, color(`tone.${tone}.surface`), 24) + text(x + 20, y + 68, String(count), { title: true, size: 48 }) + text(x + 20, y + 98, name) + samples[name](x + 20, y + 112),
+          card(tone, rect(x, y, w, 152, color(`tone.${tone}.surface`), 24) + text(x + 20, y + 68, String(count), { title: true, size: 48 }) + text(x + 20, y + 98, name) + samples[name](x + 20, y + 112)),
       ),
   },
   'performans/butce': {
@@ -359,8 +366,8 @@ export const drawings: Record<string, Drawing> = {
       return {
         height,
         body:
-          `<g transform="translate(${x} 28) scale(${k})">${pawToes.map((_, index) => toe(index, color('fill.primary.default'))).join('')}<path d="${pawPad}" fill="${color('fill.primary.subtle')}"/></g>` +
-          pawToes.map(([cx, cy], index) => text(x + cx * k, 28 + cy * k + 6, String(index + 1), { title: true, size: 28, fill: color('text.on-primary'), anchor: 'middle' })).join('') +
+          `<g transform="translate(${x} ${n(28 + 8 * k)}) scale(${k})">${emblemShape.segments.map((_, index) => segment(index, color('fill.primary.default'))).join('')}${baseMarkup(` fill="${color('fill.primary.subtle')}"`)}</g>` +
+          emblemShape.segments.map(({ cx, cy }, index) => text(x + cx * k, 28 + (cy + 8) * k + 6, String(index + 1), { title: true, size: 28, fill: color('text.on-primary'), anchor: 'middle' })).join('') +
           names.map((name, index) => text(x + 240 * k + (index % 2 ? 1 : -1) * 62 * k * (narrow ? 1.05 : 1), 28 + (index < 2 ? 262 : 312) * k, `${index + 1} ${name}`, { bold: true, size: narrow ? 15 : 18, fill: color('text.on-primary-subtle'), anchor: 'middle' })).join(''),
       };
     },
@@ -393,20 +400,22 @@ export const drawings: Record<string, Drawing> = {
         const shades = tokens.filter((token) => token.id.startsWith(`ref.${id}.`));
         body += text(0, y + 22, name, { title: true, size: 24 }) + (narrow ? text(0, y + 48, use, { size: 16, fill: soft }) : text(width, y + 20, use, { fill: soft, anchor: 'end' }));
         const top = y + (narrow ? 60 : 36);
-        // Her kutuya adı ve değeri sığar; sığmayan aile iki sıraya bölünür.
+        // Her kutuya adı sığar; sığmayan aile iki sıraya bölünür.
         const perRow = shades.length > (narrow ? 6 : 8) ? Math.ceil(shades.length / 2) : shades.length;
         const rows = Math.ceil(shades.length / perRow);
+        // Boya kartı gibi: üstte renk, altında adı. Orta tonların üstünde ne beyaz ne koyu yazı okunur.
+        const coded = width / perRow > 90;
+        const step = 60 + (coded ? 58 : 34);
         const cells = shades.map((token, index) => {
           const hex = token.value as string;
-          const on = readableOn(hex);
           const row = Math.floor(index / perRow);
           const w = width / (row === rows - 1 ? shades.length - perRow * row : perRow);
           const x = (index % perRow) * w;
-          const at = top + row * 72;
-          return rect(x, at, w + 1, 72, hex) + text(x + 10, at + 28, token.id.split('.').at(-1)!, { bold: true, fill: on, size: narrow ? 15 : 17 }) + (w > 90 ? text(x + 10, at + 54, hex, { fill: on, size: 15 }) : '');
+          const at = top + row * step;
+          return rect(x, at, w + 1, 60, hex) + text(x + 10, at + 83, token.id.split('.').at(-1)!, { bold: true, size: narrow ? 15 : 17 }) + (coded ? text(x + 10, at + 106, hex, { fill: soft, size: 15 }) : '');
         });
-        body += clipped(0, top, width, rows * 72, 16, cells.join('')) + (id === 'morning' || id === 'night-train' ? hairline(0, top, width, rows * 72, 16) : '');
-        y = top + rows * 72 + 28;
+        body += clipped(0, top, width, rows * step, 16, rect(0, top, width, rows * step, color('surface.raised')) + cells.join('')) + hairline(0, top, width, rows * step, 16);
+        y = top + rows * step + 28;
       }
       return { height: y - 28, body };
     },
@@ -435,10 +444,10 @@ export const drawings: Record<string, Drawing> = {
     draw: (width, narrow) =>
       grid(
         [
-          ['ref.night-train.700', 'ref.street-light.400', 'Sarı üstüne koyu mor'],
-          ['ref.white', 'ref.street-light.400', 'Sarı üstüne beyaz'],
-          ['ref.white', 'ref.passport.500', 'Passport üstüne beyaz'],
-          ['ref.night-train.700', 'ref.morning.100', 'Morning üstüne koyu mor'],
+          ['ref.ink.700', 'ref.accent.400', 'Sarı üstüne koyu mor'],
+          ['ref.white', 'ref.accent.400', 'Sarı üstüne beyaz'],
+          ['ref.white', 'ref.brand.500', 'Passport üstüne beyaz'],
+          ['ref.ink.700', 'ref.page.100', 'Morning üstüne koyu mor'],
         ] as const,
         2,
         width,
@@ -450,7 +459,7 @@ export const drawings: Record<string, Drawing> = {
           const ratio = contrast(a, b);
           const passes = ratio >= 4.5;
           const readable = readableOn(b);
-          return rect(x, y, w, narrow ? 188 : 160, b, 24) + (back === 'ref.morning.100' ? hairline(x, y, w, narrow ? 188 : 160, 24) : '') + text(x + 20, y + 58, 'Aa', { title: true, size: 48, fill: a }) + block(x + 20, y + 74, w - 28, label, { fill: readable, size: narrow ? 16 : 17 }).body + icon(passes ? 'check-circle' : 'close-circle', x + 20, y + (narrow ? 140 : 116), 28, readable) + text(x + 56, y + (narrow ? 160 : 136), `${ratio.toFixed(1).replace('.', ',')} : 1`, { bold: true, fill: readable });
+          return rect(x, y, w, narrow ? 188 : 160, b, 24) + (back === 'ref.page.100' ? hairline(x, y, w, narrow ? 188 : 160, 24) : '') + text(x + 20, y + 58, 'Aa', { title: true, size: 48, fill: a }) + block(x + 20, y + 74, w - 28, label, { fill: readable, size: narrow ? 16 : 17 }).body + icon(passes ? 'check-circle' : 'close-circle', x + 20, y + (narrow ? 140 : 116), 28, readable) + text(x + 56, y + (narrow ? 160 : 136), `${ratio.toFixed(1).replace('.', ',')} : 1`, { bold: true, fill: readable });
         },
       ),
   },
@@ -460,7 +469,7 @@ export const drawings: Record<string, Drawing> = {
       grid(tones, narrow ? 1 : 2, width, narrow ? 12 : 16, 112, (tone, x, y, w) => {
         const half = (mode: string, from: number, id: string) => {
           const back = valueOf(`tone.${tone}.surface`, mode);
-          return clipped(from, y, w / 2, 72, 0, rect(from, y, w / 2, 72, back) + paw(from + w / 2 - 72, y + 14, 110, valueOf(`tone.${tone}.paw`, mode), -16)) + text(from + 16, y + 42, id, { bold: true, fill: readableOn(back) });
+          return clipped(from, y, w / 2, 72, 0, rect(from, y, w / 2, 72, back) + emblem(from + w / 2 - 72, y + 14, 110, valueOf(`tone.${tone}.emblem`, mode), -16)) + text(from + 16, y + 42, id, { bold: true, fill: readableOn(back) });
         };
         return clipped(x, y, w, 72, 20, half('light', x, 'Açık') + half('dark', x + w / 2, 'Koyu')) + text(x, y + 96, tone, { bold: true }) + text(x + widthOf(tone, 17, true) + 12, y + 96, toneUse[tone], { fill: soft });
       }),
@@ -515,9 +524,9 @@ export const drawings: Record<string, Drawing> = {
     alt: 'Baloo 2 yalnızca başlıkta: kalın ve yuvarlak. Atkinson Hyperlegible Next kalan her şeyde: benzeyen harfler karışmaz.',
     draw: (width, narrow) => {
       const w = narrow ? width : (width - 16) / 2;
-      const one = (x: number, y: number, tone: string, title: boolean, name: string, use: string) =>
-        clipped(x, y, w, 260, 24, rect(x, y, w, 260, color(`tone.${tone}.surface`)) + text(x + w - 8, y + 244, 'ğ', { size: 260, title, bold: true, fill: color(`tone.${tone}.paw`), anchor: 'end' })) + text(x + 24, y + 116, 'Aa', { size: 112, title, bold: true }) + text(x + 24, y + 168, name, { size: 24, title, bold: true }) + block(x + 24, y + 182, w - 48, use).body;
-      return { height: narrow ? 536 : 260, body: one(0, 0, 'paper', true, 'Baloo 2', 'Yalnızca başlıkta. Kalın, yuvarlak, neşeli.') + one(narrow ? 0 : w + 16, narrow ? 276 : 0, 'lilac', false, 'Atkinson', 'Kalan her şeyde. Harfler birbirine karışmaz.') };
+      const one = (x: number, y: number, tone: 'record' | 'calm', title: boolean, name: string, use: string) =>
+        card(tone, clipped(x, y, w, 260, 24, rect(x, y, w, 260, color(`tone.${tone}.surface`)) + text(x + w - 8, y + 244, 'ğ', { size: 260, title, bold: true, fill: color(`tone.${tone}.emblem`), anchor: 'end' })) + text(x + 24, y + 116, 'Aa', { size: 112, title, bold: true }) + text(x + 24, y + 168, name, { size: 24, title, bold: true }) + block(x + 24, y + 182, w - 48, use).body);
+      return { height: narrow ? 536 : 260, body: one(0, 0, 'record', true, 'Baloo 2', 'Yalnızca başlıkta. Kalın, yuvarlak, neşeli.') + one(narrow ? 0 : w + 16, narrow ? 276 : 0, 'calm', false, 'Atkinson', 'Kalan her şeyde. Harfler birbirine karışmaz.') };
     },
   },
   'yazi/benzeyenler': {
@@ -636,7 +645,7 @@ export const drawings: Record<string, Drawing> = {
   'hareket/isaret': scene('Tik eğik ve küçük gelir, düz oturur.', `.i{transform-box:fill-box;transform-origin:center;animation:otur ${motion('check')} 500ms both,sol ${motion('fade')} 500ms both}@keyframes otur{from{transform:rotate(-8deg) scale(.6)}}@keyframes sol{from{opacity:0}}`, (middle) => `<g class="i">${icon('check-circle', middle - 48, 62, 96, color('icon.correct'))}</g>`),
   'hareket/kart': scene('Kart ortasından döner, arkasındaki kelime görünür.', `.o,.r{transform-box:fill-box;transform-origin:center}.o{animation:git ${motion('flip')} 600ms both}.r{animation:gel ${motion('flip')} 600ms both}@keyframes git{0%{transform:none;opacity:1}49%{opacity:1}50%{transform:scaleX(0);opacity:0}100%{transform:scaleX(0);opacity:0}}@keyframes gel{0%{transform:scaleX(0);opacity:0}50%{transform:scaleX(0);opacity:0}51%{opacity:1}100%{transform:none;opacity:1}}`, (middle) => `<g class="o" opacity="0">${rect(middle - 96, 46, 192, 128, color('surface.selected'), 24)}${text(middle, 119, 'cat', { title: true, size: 28, anchor: 'middle' })}</g><g class="r">${rect(middle - 96, 46, 192, 128, color('fill.correct.subtle'), 24)}${text(middle, 119, 'kedi', { title: true, size: 28, anchor: 'middle', fill: color('text.on-correct-subtle') })}</g>`),
   'hareket/cubuk': scene('Çubuk soldan sağa dolar. Genişliği değil yeri değişir.', `.d{animation:dol ${motion('progress')} 500ms both}@keyframes dol{from{transform:translateX(-128px)}}`, (middle) => clipped(middle - 128, 98, 256, 24, 12, rect(middle - 128, 98, 256, 24, color('fill.progress.empty')) + `<g class="d">${rect(middle - 256, 98, 320, 24, color('fill.progress.full'), 12)}</g>`)),
-  'hareket/damga': scene('Damga yukarıda bekler, hızlı basar, çevresinde mürekkep halkası açılıp söner.', `.s,.h{transform-box:fill-box;transform-origin:center}.s{animation:bas ${motion('stamp-press')} both,sol ${motion('fade')} both}.h{animation:halka ${motion('stamp-ring')} both}@keyframes bas{from{transform:scale(1.4)}}@keyframes sol{from{opacity:0}}@keyframes halka{0%{opacity:0;transform:scale(.8)}20%{opacity:1}100%{opacity:0;transform:scale(1.4)}}`, (middle) => `<circle class="h" cx="${middle}" cy="110" r="66" fill="none" stroke="${color('tone.paper.paw')}" stroke-width="6" opacity="0"/><g transform="rotate(9 ${middle} 110)"><g class="s"><svg x="${middle - 64}" y="46" width="128" height="128"${readFileSync(`${root}packages/art/assets/stamp/istanbul.svg`, 'utf8').replace(/<\?xml.*?\?>|<title>.*?<\/title>/gs, '').replace(/^\s*<svg[^>]*?(viewBox="[^"]*")[^>]*>/s, ' $1>')}</g></g>`),
+  'hareket/damga': scene('Damga yukarıda bekler, hızlı basar, çevresinde mürekkep halkası açılıp söner.', `.s,.h{transform-box:fill-box;transform-origin:center}.s{animation:bas ${motion('stamp-press')} both,sol ${motion('fade')} both}.h{animation:halka ${motion('stamp-ring')} both}@keyframes bas{from{transform:scale(1.4)}}@keyframes sol{from{opacity:0}}@keyframes halka{0%{opacity:0;transform:scale(.8)}20%{opacity:1}100%{opacity:0;transform:scale(1.4)}}`, (middle) => `<circle class="h" cx="${middle}" cy="110" r="66" fill="none" stroke="${color('tone.record.emblem')}" stroke-width="6" opacity="0"/><g transform="rotate(9 ${middle} 110)"><g class="s"><svg x="${middle - 64}" y="46" width="128" height="128"${readFileSync(`${root}packages/art/generated/assets/stamp/istanbul.svg`, 'utf8').replace(/<\?xml.*?\?>|<title>.*?<\/title>/gs, '').replace(/^\s*<svg[^>]*?(viewBox="[^"]*")[^>]*>/s, ' $1>')}</g></g>`),
   'hareket/panel': scene('Panel ekranın altından akarak gelir.', `.p{animation:ak ${motion('sheet')} 600ms both}@keyframes ak{from{transform:translateY(150px)}}`, (middle) => clipped(middle - 130, 0, 260, 220, 0, rect(middle - 130, 24, 260, 220, color('surface.default'), 24) + text(middle, 66, 'Pick a city', { bold: true, anchor: 'middle' }) + `<g class="p">${rect(middle - 130, 92, 260, 160, color('fill.primary.subtle'), 24)}${button(middle - 100, 132, 200, 'Istanbul')}</g>`)),
   'hareket/azaltilmis': {
     alt: 'Solda tam hareket: kart 16 px alttan kayar. Sağda azaltılmış hareket: kart yerinde belirir.',
@@ -647,10 +656,10 @@ export const drawings: Record<string, Drawing> = {
     },
   },
   'tokenlar/katman': {
-    alt: 'Üç katman. Ham ref.passport.500, anlamsal fill.primary.default, bileşen button.primary.fill. Değer hamdan bileşene akar.',
+    alt: 'Üç katman. Ham ref.brand.500, anlamsal fill.primary.default, bileşen button.primary.fill. Değer hamdan bileşene akar.',
     draw: (width, narrow) => {
       const steps = [
-        ['Ham', 'ref.passport.500', 'Paletin kendisi', valueOf('ref.passport.500'), white],
+        ['Ham', 'ref.brand.500', 'Paletin kendisi', valueOf('ref.brand.500'), white],
         ['Anlamsal', 'fill.primary.default', 'İşin adı', color('fill.primary.default'), color('text.on-primary')],
         ['Bileşen', 'button.primary.fill', 'Tek bileşenin kararı', color('fill.primary.default'), color('text.on-primary')],
       ] as const;
@@ -672,14 +681,43 @@ export const drawings: Record<string, Drawing> = {
       };
     },
   },
+  'ses/an': {
+    alt: `Şehir kutlaması, tek zaman çizgisinde. Damga ${px('beat.city')}. milisaniyede vurur, ses ve en güçlü titreşim o karededir. Ardından gelen beş notanın her biri kendi titreşimiyle duyulur.`,
+    draw: (width, narrow) => {
+      const [left, end, lane, first] = [narrow ? 20 : 132, 2000, narrow ? 86 : 72, narrow ? 62 : 58];
+      const at = (ms: number) => left + (ms / end) * (width - left - 28);
+      const y = (index: number) => first + index * lane;
+      const beats = sounds.find(({ name }) => name === 'city-done')!.beats!;
+      const feels = player.haptics.feels[player.haptics.moments['city-done']!]!.web;
+      const seen = [
+        [px('beat.city'), narrow ? 'damga' : 'damga basar', 'end', -14],
+        [px('beat.city-rise'), 'zıplar', 'start', 14],
+        [px('beat.city-land'), 'iner', 'start', 14],
+      ] as const;
+      const names = ['Görüntü', 'Ses', 'Titreşim'];
+      const height = y(2) + 78;
+      return {
+        height,
+        body:
+          rect(0, 0, width, height, well, 24) +
+          // Aynı kare: çizgi, vuruşu olan bütün satırları keser.
+          beats.map((ms) => ({ ms, top: seen.some(([when]) => when === ms) ? y(0) : y(1) })).map(({ ms, top }) => rect(at(ms) - 1, top, 2, y(2) - top, color('border.divider'))).join('') +
+          names.map((name, index) => text(20, narrow ? y(index) - 26 : y(index) + 6, name, { bold: true })).join('') +
+          seen.map(([ms, name, anchor, away]) => rect(at(ms) - 9, y(0) - 9, 18, 18, color('fill.primary.default'), 6) + text(at(ms) + away, y(0) + 6, name, { anchor })).join('') +
+          beats.map((ms) => `<circle cx="${n(at(ms))}" cy="${y(1)}" r="8" fill="${color('fill.correct.default')}"/>`).join('') +
+          feels.map(([ms, length]) => rect(at(ms) - 5, y(2) - (8 + length * 0.4), 10, 2 * (8 + length * 0.4), color('icon.reward'), 5)).join('') +
+          [0, 1000, 2000].map((ms) => text(at(ms), height - 14, ms ? `${ms / 1000} sn` : '0', { size: 15, fill: soft, anchor: ms ? 'middle' : 'start' })).join(''),
+      };
+    },
+  },
   'ses/aileler': {
     alt: `Dört ses ailesi: ${kinds.map(([, name, use]) => `${name}: ${use}`).join(' ')}`,
     draw: (width, narrow) =>
       grid(kinds, narrow ? 1 : 2, width, 12, 132, ([kind, name, use], x, y, w, index) => {
-        const list = Object.values(sounds).filter((sound) => sound.kind === kind);
-        const tone = (['sun', 'paper', 'lilac', 'mint'] as const)[index]!;
+        const list = sounds.filter((sound) => sound.kind === kind);
+        const tone = (['notice', 'record', 'calm', 'success'] as const)[index]!;
         const level = (value: number) => ((value + 40) / 26) * (w - 40);
-        return rect(x, y, w, 132, color(`tone.${tone}.surface`), 24) + text(x + 20, y + 42, name, { title: true, size: 28 }) + text(x + w - 20, y + 40, `${list.length} ses`, { anchor: 'end', bold: true }) + text(x + 20, y + 70, use) + rect(x + 20, y + 92, w - 40, 16, color(`tone.${tone}.paw`), 8) + list.map((sound) => `<circle cx="${n(x + 20 + level(sound.level))}" cy="${y + 100}" r="6" fill="${ink}"/>`).join('');
+        return card(tone, rect(x, y, w, 132, color(`tone.${tone}.surface`), 24) + text(x + 20, y + 42, name, { title: true, size: 28 }) + text(x + w - 20, y + 40, `${list.length} ses`, { anchor: 'end', bold: true }) + text(x + 20, y + 70, use) + rect(x + 20, y + 92, w - 40, 16, color(`tone.${tone}.emblem`), 8) + list.map((sound) => `<circle cx="${n(x + 20 + level(sound.level))}" cy="${y + 100}" r="6" fill="${ink}"/>`).join(''));
       }),
   },
   'dil/cumle': {
@@ -728,7 +766,7 @@ export const drawings: Record<string, Drawing> = {
       const down = (x: number, y: number) => icon('arrow-down', x - 14, y, 28);
       return {
         height: 424,
-        body: box(0, 0, width, '@tofygo/tokens', 'renk, yazı, ölçü, hareket', 'fill.primary.subtlest') + down(width / 2, 76) + box(0, 108, width, '@tofygo/core', 'ortak davranış ve metin', 'fill.primary.subtle', 'text.on-primary-subtle') + down(half / 2, 184) + down(width - half / 2, 184) + box(0, 216, half, narrow ? 'react' : '@tofygo/react', 'web', 'fill.primary.default', 'text.on-primary') + box(half + 12, 216, half, narrow ? 'react-native' : '@tofygo/react-native', 'iOS, Android', 'fill.primary.default', 'text.on-primary') + icon('arrow-up', half / 2 - 14, 292, 28) + icon('arrow-up', width - half / 2 - 14, 292, 28) + [['icons', 'ikon'], ['art', 'çizim, font'], ['motion', 'Tofy, ses']].map(([name, use], index) => box(index * (third + 12), 324, third, narrow ? name! : `@tofygo/${name}`, use!, 'tone.sun.surface')).join('').replaceAll('height="72"', 'height="84"'),
+        body: box(0, 0, width, '@ds/tokens', 'renk, yazı, ölçü, hareket', 'fill.primary.subtlest') + down(width / 2, 76) + box(0, 108, width, '@ds/core', 'ortak davranış ve metin', 'fill.primary.subtle', 'text.on-primary-subtle') + down(half / 2, 184) + down(width - half / 2, 184) + box(0, 216, half, narrow ? 'react' : '@ds/react', 'web', 'fill.primary.default', 'text.on-primary') + box(half + 12, 216, half, narrow ? 'react-native' : '@ds/react-native', 'iOS, Android', 'fill.primary.default', 'text.on-primary') + icon('arrow-up', half / 2 - 14, 292, 28) + icon('arrow-up', width - half / 2 - 14, 292, 28) + [['icons', 'ikon'], ['art', 'çizim, font'], ['motion', 'Tofy, ses']].map(([name, use], index) => box(index * (third + 12), 324, third, narrow ? name! : `@ds/${name}`, use!, 'tone.notice.surface')).join('').replaceAll('height="72"', 'height="84"'),
       };
     },
   },
@@ -739,21 +777,22 @@ export const drawings: Record<string, Drawing> = {
       const h = 64;
       if (narrow) return { height: 104 + 40 + targets.length * (h + 8), body: rect(0, 0, width, 96, color('fill.primary.default'), 24) + text(24, 44, 'Tek kaynak', { title: true, size: 28, fill: color('text.on-primary') }) + text(24, 72, 'belge, token, tip', { fill: color('text.on-primary') }) + icon('arrow-down', width / 2 - 14, 104, 28) + targets.map(([name, use], index) => rect(0, 144 + index * (h + 8), width, h, color('fill.primary.subtlest'), 20) + text(20, 144 + index * (h + 8) + 28, name, { bold: true }) + text(20, 144 + index * (h + 8) + 50, use, { size: 15, fill: soft })).join('') };
       const height = targets.length * (h + 8) - 8;
-      return { height, body: rect(0, 0, 240, height, color('fill.primary.default'), 24) + paw(30, height - 160, 240, color('fill.primary.pressed'), -16) + text(28, 60, 'Tek kaynak', { title: true, size: 32, fill: color('text.on-primary') }) + text(28, 92, 'belge, token, tip', { fill: color('text.on-primary') }) + targets.map(([name, use], index) => icon('arrow-right', 256, index * (h + 8) + 18, 28) + rect(300, index * (h + 8), width - 300, h, color('fill.primary.subtlest'), 20) + text(324, index * (h + 8) + 39, name, { bold: true, size: 18 }) + text(width - 24, index * (h + 8) + 39, use, { fill: soft, anchor: 'end' })).join('') };
+      return { height, body: rect(0, 0, 240, height, color('fill.primary.default'), 24) + emblem(30, height - 160, 240, color('fill.primary.pressed'), -16) + text(28, 60, 'Tek kaynak', { title: true, size: 32, fill: color('text.on-primary') }) + text(28, 92, 'belge, token, tip', { fill: color('text.on-primary') }) + targets.map(([name, use], index) => icon('arrow-right', 256, index * (h + 8) + 18, 28) + rect(300, index * (h + 8), width - 300, h, color('fill.primary.subtlest'), 20) + text(324, index * (h + 8) + 39, name, { bold: true, size: 18 }) + text(width - 24, index * (h + 8) + 39, use, { fill: soft, anchor: 'end' })).join('') };
     },
   },
   'surumler/numara': {
     alt: 'Sürüm numarası üç parçadır. Büyük: kodunuzu değiştirmeniz gerekir. Küçük: yeni bir şey eklenir. Yama: bir hata düzelir.',
     draw: (width, narrow) =>
-      grid([['1', 'Büyük', 'Kodunuzu değiştirmeniz gerekir.', 'coral'], ['0', 'Küçük', 'Yeni bir şey eklenir, eskisi çalışır.', 'sun'], ['0', 'Yama', 'Bir hata düzelir.', 'mint']] as const, narrow ? 1 : 3, width, 12, narrow ? 124 : 236, ([digit, name, use, tone], x, y, w) =>
-        rect(x, y, w, narrow ? 124 : 236, color(`tone.${tone}.surface`), 24) + (narrow ? text(x + 28, y + 84, digit, { title: true, size: 72 }) + text(x + 96, y + 40, name, { title: true, size: 24 }) + block(x + 96, y + 52, w - 112, use, { size: 16 }).body : text(x + 24, y + 104, digit, { title: true, size: 104 }) + text(x + 24, y + 152, name, { title: true, size: 24 }) + block(x + 24, y + 166, w - 40, use).body),
+      grid([['1', 'Büyük', 'Kodunuzu değiştirmeniz gerekir.', 'play'], ['0', 'Küçük', 'Yeni bir şey eklenir, eskisi çalışır.', 'notice'], ['0', 'Yama', 'Bir hata düzelir.', 'success']] as const, narrow ? 1 : 3, width, 12, narrow ? 124 : 236, ([digit, name, use, tone], x, y, w) =>
+        card(tone, rect(x, y, w, narrow ? 124 : 236, color(`tone.${tone}.surface`), 24) + (narrow ? text(x + 28, y + 84, digit, { title: true, size: 72 }) + text(x + 96, y + 40, name, { title: true, size: 24 }) + block(x + 96, y + 52, w - 112, use, { size: 16 }).body : text(x + 24, y + 104, digit, { title: true, size: 104 }) + text(x + 24, y + 152, name, { title: true, size: 24 }) + block(x + 24, y + 166, w - 40, use).body)),
       ),
   },
   'metin/basamak': {
     alt: 'Yanlış cevaptan sonra sıra: yeniden dinle, ipucu, cevap. Doğru şık ilk yanlışta açılmaz.',
     draw: (width, narrow) =>
       grid([['listen', 'Yeniden dinle', 'Not yet. Listen once more.'], ['lightbulb', 'İpucu', 'Here is a hint.'], ['check-circle', 'Cevap', 'This one is it.']] as const, narrow ? 1 : 3, width, 12, narrow ? 104 : 168, ([name, title, sample], x, y, w, index) =>
-        rect(x, y, w, narrow ? 104 : 168, color(['fill.not-yet.subtle', 'fill.info.subtle', 'fill.correct.subtle'][index]!), 24) + icon(name, x + 20, y + (narrow ? 32 : 24), 40) + text(x + (narrow ? 80 : 20), y + (narrow ? 44 : 100), `${index + 1}. ${title}`, { title: true, size: 24 }) + block(x + (narrow ? 80 : 20), y + (narrow ? 58 : 112), w - (narrow ? 90 : 28), sample, { size: 16 }).body,
+        // İpucunun kutusu sayfanın temasındadır, sonuç kutuları ışıklıdır.
+        (index === 1 ? String : lit)(rect(x, y, w, narrow ? 104 : 168, color(['fill.not-yet.subtle', 'fill.info.subtle', 'fill.correct.subtle'][index]!), 24) + icon(name, x + 20, y + (narrow ? 32 : 24), 40) + text(x + (narrow ? 80 : 20), y + (narrow ? 44 : 100), `${index + 1}. ${title}`, { title: true, size: 24 }) + block(x + (narrow ? 80 : 20), y + (narrow ? 58 : 112), w - (narrow ? 90 : 28), sample, { size: 16 }).body),
       ),
   },
   'katki/yol': {
@@ -765,7 +804,7 @@ export const drawings: Record<string, Drawing> = {
         const up = index % 2 === 0;
         const px = narrow ? (up ? 0 : 48) : x + w / 2 - 34;
         const py = narrow ? y : up ? 0 : 44;
-        return paw(px, py, 68, color(index === 6 ? 'fill.correct.default' : 'fill.primary.default'), narrow ? 100 : 82 + (up ? 6 : -6)) + (narrow ? text(136, y + 40, `${index + 1}. ${name}`, { bold: true, size: 20 }) : text(x + w / 2, 148, name, { bold: true, anchor: 'middle' }));
+        return emblem(px, py, 68, color(index === 6 ? 'fill.correct.default' : 'fill.primary.default'), narrow ? 100 : 82 + (up ? 6 : -6)) + (narrow ? text(136, y + 40, `${index + 1}. ${name}`, { bold: true, size: 20 }) : text(x + w / 2, 148, name, { bold: true, anchor: 'middle' }));
       });
     },
   },
@@ -773,8 +812,8 @@ export const drawings: Record<string, Drawing> = {
 
 /** Bölüm, grup ve kart kapakları: tek renkli yüzey, köşeden taşan pati, tek ikon. */
 export const cover = (tone: string, name: string): string => {
-  const front = tone === 'passport' || tone === 'night' ? white : valueOf('text.default');
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="640" height="320">${rect(0, 0, 640, 320, valueOf(`tone.${tone}.surface`))}${paw(330, 60, 440, valueOf(`tone.${tone}.paw`), -16)}${icon(name, 56, 96, 128, front)}</svg>\n`;
+  const front = tone === 'brand' || tone === 'finale' ? white : valueOf('text.default');
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="640" height="320">${rect(0, 0, 640, 320, valueOf(`tone.${tone}.surface`))}${emblem(330, 60, 440, valueOf(`tone.${tone}.emblem`), -16)}${icon(name, 56, 96, 128, front)}</svg>\n`;
 };
 export const chapters = chapterIcon;
 /** Kapak dosyası → ikonu. Site kapağı dosyadan değil, yüzey renginden çizer. */

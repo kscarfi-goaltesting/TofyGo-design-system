@@ -1,5 +1,5 @@
-import type { HiddenObjectTarget } from '@tofygo/core';
-import { HiddenObject } from '@tofygo/ui';
+import type { HiddenObjectTarget } from '@ds/core';
+import { HiddenObject } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 const at = (text: string, x: number, y: number, width: number, height: number): HiddenObjectTarget => ({ id: text, text, x, y, width, height });

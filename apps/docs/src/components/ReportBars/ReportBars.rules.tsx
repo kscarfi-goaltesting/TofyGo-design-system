@@ -1,4 +1,4 @@
-import { Card, ReportBars } from '@tofygo/ui';
+import { Card, ReportBars } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 const caption = 'Questions to look at again';

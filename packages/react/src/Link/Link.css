@@ -1,54 +1,67 @@
 /* Cümlenin içindeki bağlantı çevresinin yazısını alır, satırın boyunu değiştirmez. Altı hep çizilidir: renk tek başına yetmez. */
-.tg-link {
+.ds-link {
   border-radius: var(--_radius);
-  color: var(--tg-link-text-default);
+  color: var(--ds-link-text-default);
   text-decoration: underline;
   text-decoration-thickness: var(--_underline);
-  text-underline-offset: var(--tg-link-underline-offset);
+  text-underline-offset: var(--ds-link-underline-offset);
   overflow-wrap: break-word;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  --_radius: var(--tg-link-radius-inline);
-  --_underline: var(--tg-link-underline-default);
+  --_radius: var(--ds-link-radius-inline);
+  --_underline: var(--ds-link-underline-default);
 }
 
 /* Yalnızca bir belgeye giden bağlantıda. Uygulama içinde aynı sayfaya hep dönülür, orada ziyaret bir şey söylemez. */
-.tg-link:where(:visited:not([data-in-app])) {
-  color: var(--tg-link-text-visited);
+.ds-link:where(:visited:not([data-in-app])) {
+  color: var(--ds-link-text-visited);
+}
+
+/* Geri alınamayan işe götüren bağlantı. Ziyaret edilmiş olması onu yumuşatmaz. */
+.ds-link:where([data-tone='danger']) {
+  color: var(--ds-link-text-danger);
 }
 
 @media (hover: hover) {
-  .tg-link:where(:hover) {
-    --_underline: var(--tg-link-underline-hover);
+  .ds-link:where(:hover) {
+    --_underline: var(--ds-link-underline-hover);
   }
 }
 
-.tg-link:where(:active:not([data-standalone])) {
-  color: var(--tg-link-text-pressed);
+.ds-link:where(:active:not([data-standalone])) {
+  color: var(--ds-link-text-pressed);
 }
 
-.tg-link__icon {
-  margin-inline-start: var(--tg-link-gap);
-  --tg-size-icon-sm: var(--tg-link-icon-size);
+.ds-link__icon {
+  margin-inline-start: var(--ds-link-gap);
 }
 
-.tg-link__icon :where(.tg-icon) {
-  vertical-align: calc(-1 * var(--tg-link-icon-drop));
+.ds-link__lead {
+  margin-inline-end: var(--ds-link-gap);
+}
+
+.ds-link__icon,
+.ds-link__lead {
+  --ds-size-icon-sm: var(--ds-link-icon-size);
+}
+
+:where(.ds-link__icon, .ds-link__lead) :where(.ds-icon) {
+  vertical-align: calc(-1 * var(--ds-link-icon-drop));
 }
 
 /* Tek başına duran bağlantı yazısıyla hizalıdır; basılı tonu iki yandan taşar. Yerinden oynamaz. */
-.tg-link:where([data-standalone]) {
+.ds-link:where([data-standalone]) {
   display: inline-flex;
   align-items: center;
   inline-size: fit-content;
-  min-block-size: var(--tg-link-height);
+  min-block-size: var(--ds-link-height);
   /* Yandan taşan pay da sayılır; yoksa kendi boyundaki kapta gereksiz yere alt satıra iner. */
-  max-inline-size: calc(100% + 2 * var(--tg-link-padding));
+  max-inline-size: calc(100% + 2 * var(--ds-link-padding));
   overflow-wrap: anywhere;
-  margin-inline: calc(-1 * var(--tg-link-padding));
-  padding-inline: var(--tg-link-padding);
-  font: var(--tg-link-type);
+  margin-inline: calc(-1 * var(--ds-link-padding));
+  padding-inline: var(--ds-link-padding);
+  font: var(--ds-link-type);
   transform: none;
-  --_pressed: var(--tg-link-pressed);
-  --_radius: var(--tg-link-radius-standalone);
+  --_pressed: var(--ds-link-pressed);
+  --_radius: var(--ds-link-radius-standalone);
 }

@@ -1,29 +1,29 @@
-import type { CityName } from '@tofygo/art';
+import type { CityName } from '@ds/art';
 import type { ReactNode } from 'react';
 import type { CommonProps } from './shared.ts';
 
-export const surfaceTones = ['morning', 'lilac', 'dusk', 'paper', 'sun', 'mint', 'coral', 'passport', 'night', 'street-light'] as const;
+export const surfaceTones = ['page', 'calm', 'welcome', 'record', 'notice', 'success', 'play', 'brand', 'finale', 'accent'] as const;
 export type SurfaceTone = (typeof surfaceTones)[number];
 /** Koyu temada da ışıklı kalan tonlar: kart açık temanın renklerini taşır. Tam ekran zemin (`fill`) olunca geceye döner. */
-export const litTones: readonly SurfaceTone[] = ['paper', 'sun', 'mint', 'coral'];
+export const litTones: readonly SurfaceTone[] = ['record', 'notice', 'success', 'play'];
 /** Zemini her temada aynı kalan tonlar: içindeki her bileşen o zemine uyan temaya geçer. */
-export const surfaceThemes: Partial<Record<SurfaceTone, 'light' | 'dark'>> = { passport: 'dark', night: 'dark', 'street-light': 'light' };
+export const surfaceThemes: Partial<Record<SurfaceTone, 'light' | 'dark'>> = { brand: 'dark', finale: 'dark', accent: 'light' };
 /** Yoğun tonlar: ikinci yazı tonu ve ince kenar bu zeminlerde okunmaz, ana metnin rengine geçer. */
-export const solidTones: readonly SurfaceTone[] = ['lilac', 'dusk', 'mint', 'coral', 'passport', 'street-light'];
-export const surfacePaws = ['none', 'top-left', 'top-right', 'bottom-left', 'bottom-right'] as const;
-export type SurfacePaw = (typeof surfacePaws)[number];
+export const solidTones: readonly SurfaceTone[] = ['calm', 'welcome', 'success', 'play', 'brand', 'accent'];
+export const surfaceEmblems = ['none', 'top-left', 'top-right', 'bottom-left', 'bottom-right'] as const;
+export type SurfaceEmblem = (typeof surfaceEmblems)[number];
 
-/** Markanın tek renkli büyük yüzeyi ve üstündeki dev pati izi. */
+/** Markanın tek renkli büyük yüzeyi ve üstündeki dev amblem. */
 export interface SurfaceProps extends CommonProps {
-  /** İçerik. */
+  /** Zeminin üstünde duran her şey. Yazı ve ikon rengi zemine göre kendiliğinden değişir. */
   children: ReactNode;
-  /** `passport` ve `night` içindeki her bileşen kendiliğinden koyu moda geçer. `paper`, `sun`, `mint` ve `coral` kart koyu temada da ışıklı kalır. */
+  /** Yüzeyin işi: `page` sayfa zemini, `calm` bekleme, `welcome` karşılama, `record` kalıcı kayıt, `notice` haber, `success` başarı, `play` oyun, `brand` markanın kendisi, `finale` kapanış, `accent` tek vurgu. `brand` ve `finale` içindeki her bileşen kendiliğinden koyu moda geçer. */
   tone?: SurfaceTone | undefined;
-  /** Dev izin taştığı köşe. Yüzeyde tek iz olur, metnin altına gelmez. */
-  paw?: SurfacePaw | undefined;
-  /** Dev izin parmakları pencere olur: bir günün dört şehri. Verilen şehir kendi saatinin parmağındadır. Tam ekranda, `paw` ile birlikte verilir. */
+  /** Dev izin taştığı köşe. Yüzeyde tek iz olur, metnin altına gelmez. Amblemi olmayan markada iz çizilmez. */
+  emblem?: SurfaceEmblem | undefined;
+  /** Dev izin parçaları pencere olur: bir günün dört şehri. Verilen şehir kendi saatinin parçasındadır. Tam ekranda, `emblem` ile birlikte verilir. */
   city?: CityName | undefined;
-  /** İç boşluk. */
+  /** Kenar ile içerik arası. Kendi payını veren bir parça sarılıyorsa `none`. */
   padding?: 'none' | 'md' | 'lg' | undefined;
   /** Kart gibi yuvarlak köşe. Tam ekran yüzeyde kapalıdır. */
   rounded?: boolean | undefined;

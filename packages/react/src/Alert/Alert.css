@@ -1,17 +1,38 @@
-/* Zemin her tonda aynıdır: anlamı ikonun yastığı ve başlık taşır. */
-.tg-alert {
+/* Zemin `danger` dışında her tonda aynıdır: anlamı ikonun yastığı ve başlık taşır. */
+.ds-alert {
   position: relative;
-  container: tg / inline-size;
-  contain-intrinsic-inline-size: var(--tg-alert-basis);
+  container: ds / inline-size;
+  contain-intrinsic-inline-size: var(--ds-alert-basis);
   min-inline-size: 0;
-  max-inline-size: var(--tg-alert-max-width);
-  padding: var(--tg-alert-padding);
-  border-radius: var(--tg-alert-radius);
-  background-color: var(--tg-alert-fill);
+  max-inline-size: var(--ds-alert-max-width);
+  padding: var(--ds-alert-padding);
+  border-radius: var(--ds-alert-radius);
+  background-color: var(--ds-alert-fill);
+}
+
+.ds-alert:where([data-tone='danger']) {
+  padding: calc(var(--ds-alert-padding) - var(--ds-line-width-control));
+  border: var(--ds-line-width-control) solid var(--ds-alert-danger-border);
+  background-color: var(--ds-alert-danger-fill);
+}
+
+/*
+ * Sonradan ortaya çıkan uyarı yukarıdan iner, ikonu bir kez oturur ve aynı yoldan gider. Sayfayla birlikte gelen durur.
+ * Önce yeri açılır, sonra kendisi görünür: iki yazı birbirinin üstünden geçmez.
+ */
+.ds-alert:where([data-live]) {
+  animation:
+    ds-rise var(--ds-motion-open) var(--ds-delay-answer) backwards,
+    ds-fade var(--ds-motion-fade) var(--ds-delay-answer) backwards;
+  --_from: translateY(calc(-1 * var(--ds-offset-enter)));
+}
+
+.ds-alert:where([data-live]) .ds-notice__icon {
+  animation: ds-settle var(--ds-motion-place) var(--ds-delay-answer) backwards;
 }
 
 @media (forced-colors: active) {
-  .tg-alert {
-    border: var(--tg-line-width-control) solid CanvasText;
+  .ds-alert {
+    border: var(--ds-line-width-control) solid CanvasText;
   }
 }

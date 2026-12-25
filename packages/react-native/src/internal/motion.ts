@@ -1,6 +1,6 @@
 import type { ViewStyle } from 'react-native';
 import { cubicBezier, type CSSAnimationKeyframes, type CSSAnimationProperties, type CSSTransitionProperties } from 'react-native-reanimated';
-import type { Bezier, Motion } from '@tofygo/tokens/native';
+import type { Bezier, Motion } from '@ds/tokens/native';
 
 /**
  * Native hareket web'dekiyle aynı kurallarla yazılır: durum değişince `transition`, ekrana girince `animate`.
@@ -33,6 +33,8 @@ export const transitions = (...list: [motion: Motion, property: Animatable, dela
 });
 
 export type Keyframes = CSSAnimationKeyframes<ViewStyle>;
+/** İki ucu olan yol: öğenin geldiği ve döndüğü yer, bir de kendi yeri. */
+export type Path = Record<'away' | 'home', NonNullable<ViewStyle['transform']>>;
 
 /** Ekrana giriş: `animate([rise(t.offset.enter), t.motion.open], [fade, t.motion.fade])`. Süresi 0 olan parça oynamaz, son hâlinde durur. */
 export function animate(...list: [frames: Keyframes, motion: Motion, options?: { delay?: number; loop?: boolean }][]): CSSAnimationProperties {
@@ -55,4 +57,5 @@ export const rise = (offset: number): Keyframes => ({ from: { transform: [{ tran
 export const settleFrom = (scale: number): Keyframes => ({ from: { transform: [{ scale }] }, to: { transform: [{ scale: 1 }] } });
 export const slideUp: Keyframes = { from: { transform: [{ translateY: '100%' }] }, to: { transform: [{ translateY: '0%' }] } };
 export const slideDown: Keyframes = { from: { transform: [{ translateY: '0%' }] }, to: { transform: [{ translateY: '100%' }] } };
+export const travel = ({ away, home }: Path): Keyframes => ({ from: { transform: away }, to: { transform: home } });
 export const turn: Keyframes = { from: { transform: [{ rotate: '0deg' }] }, to: { transform: [{ rotate: '360deg' }] } };

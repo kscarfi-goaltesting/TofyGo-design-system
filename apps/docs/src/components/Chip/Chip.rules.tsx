@@ -1,5 +1,5 @@
-import { BookIcon } from '@tofygo/icons';
-import { Chip, Stack } from '@tofygo/ui';
+import { BookIcon } from '@ds/icons';
+import { Chip, ScrollArea, Stack } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 export default {
@@ -23,14 +23,15 @@ export default {
       </Stack>
     ),
     dont: (
-      <Stack direction="horizontal" gap="xs">
-        {['Animals', 'Food'].map((topic) => (
-          <Chip key={topic} onChange={() => {}}>
-            {topic}
-          </Chip>
-        ))}
-        <Chip>…</Chip>
-      </Stack>
+      <ScrollArea orientation="horizontal" label="Topics">
+        <Stack direction="horizontal" gap="xs">
+          {['Animals', 'Food', 'Space', 'Sport', 'Music'].map((topic) => (
+            <Chip key={topic} onChange={() => {}}>
+              {topic}
+            </Chip>
+          ))}
+        </Stack>
+      </ScrollArea>
     ),
   },
   'kind': {

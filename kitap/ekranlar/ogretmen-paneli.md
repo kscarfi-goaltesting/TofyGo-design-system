@@ -1,7 +1,7 @@
 ---
 description: "Öğretmenin paneli. Çocuklar yalnızca ada göre dizilir; puan sütunu ve kıyas yoktur."
 icon: chalkboard-user
-tone: paper
+tone: record
 keywords:
   - "Öğretmen paneli"
   - "örnek ekran"
@@ -38,9 +38,9 @@ React Native sekmesi tarayıcıdaki önizlemedir. Ekrandaki veri örnektir.
 
 ## Kullandığı bileşenler
 
-Ekran 18 hazır bileşenden kurulur. Kendi rengi ve ölçüsü yoktur.
+Ekran 19 hazır bileşenden kurulur. Kendi rengi ve ölçüsü yoktur.
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>Button</strong></td><td>Dokununca bir iş yapar: sonraki soruya geçer, kaydeder, dinletir.</td><td><a href="../bilesenler/button.md">../bilesenler/button.md</a></td><td></td></tr><tr><td><strong>Card</strong></td><td>İlgili birkaç bilgiyi tek kutuda toplar; istenirse kartın tamamı dokunulur.</td><td><a href="../bilesenler/card.md">../bilesenler/card.md</a></td><td></td></tr><tr><td><strong>Dialog</strong></td><td>Ekranın önüne geçen ve bir karar ya da kısa bir iş isteyen pencere.</td><td><a href="../bilesenler/dialog.md">../bilesenler/dialog.md</a></td><td></td></tr><tr><td><strong>Grid</strong></td><td>Eşit genişlikte parçaları kaba göre bir ya da birkaç sütuna dizen düzen.</td><td><a href="../bilesenler/grid.md">../bilesenler/grid.md</a></td><td></td></tr><tr><td><strong>Heading</strong></td><td>Ekranın, bölümün ya da kartın adı.</td><td><a href="../bilesenler/heading.md">../bilesenler/heading.md</a></td><td></td></tr><tr><td><strong>ListItem</strong></td><td>Alt alta duran satırlardan biri: adı var, dokununca tek bir iş yapar.</td><td><a href="../bilesenler/list-item.md">../bilesenler/list-item.md</a></td><td></td></tr><tr><td><strong>Logo</strong></td><td>TofyGo logosu: biçimi marka dosyasından, rengi bulunduğu yüzeyden gelir.</td><td><a href="../bilesenler/logo.md">../bilesenler/logo.md</a></td><td></td></tr><tr><td><strong>NavigationBar</strong></td><td>Uygulamanın ana sayfaları arasında geçiş yapan, ekranın altında duran menü.</td><td><a href="../bilesenler/navigation-bar.md">../bilesenler/navigation-bar.md</a></td><td></td></tr><tr><td><strong>PageHeader</strong></td><td>Ekranın adı, geri butonu ve en fazla bir yan iş.</td><td><a href="../bilesenler/page-header.md">../bilesenler/page-header.md</a></td><td></td></tr><tr><td><strong>ReportBars</strong></td><td>Birkaç sayıyı yan yana koyup en büyüğünü öne çıkaran yatay çubuklar.</td><td><a href="../bilesenler/report-bars.md">../bilesenler/report-bars.md</a></td><td></td></tr><tr><td><strong>ReportCard</strong></td><td>Ebeveyne ya da öğretmene bir konuyu anlatan ve yapılacak tek işle biten rapor kartı.</td><td><a href="../bilesenler/report-card.md">../bilesenler/report-card.md</a></td><td></td></tr><tr><td><strong>SafeAreaScreen</strong></td><td>Ekranın dış kabı: zemin rengi, güvenli alan payı, kenar boşluğu ve altta duran parça.</td><td><a href="../bilesenler/safe-area-screen.md">../bilesenler/safe-area-screen.md</a></td><td></td></tr><tr><td><strong>Select</strong></td><td>Bir listeden tek seçim; liste ancak dokununca açılır, ekranda az yer kaplar.</td><td><a href="../bilesenler/select.md">../bilesenler/select.md</a></td><td></td></tr><tr><td><strong>SideNavigation</strong></td><td>iPad ve masaüstünde ekranın solunda duran, ana sayfalar arasında geçiş yapan menü.</td><td><a href="../bilesenler/side-navigation.md">../bilesenler/side-navigation.md</a></td><td></td></tr><tr><td><strong>Stack</strong></td><td>Parçaları alt alta ya da yan yana, hep aynı boşluklarla dizer.</td><td><a href="../bilesenler/stack.md">../bilesenler/stack.md</a></td><td></td></tr><tr><td><strong>Surface</strong></td><td>Markanın tek renkli büyük yüzeyi ve köşesinden taşan dev pati izi.</td><td><a href="../bilesenler/surface.md">../bilesenler/surface.md</a></td><td></td></tr><tr><td><strong>Table</strong></td><td>Aynı türden kayıtları sütunlarla yan yana gösterir; dar kapta her satır bir kart olur.</td><td><a href="../bilesenler/table.md">../bilesenler/table.md</a></td><td></td></tr><tr><td><strong>Text</strong></td><td>Başlık dışındaki her yazı: soru, metin, etiket, yardımcı cümle ve öğretilen kelime.</td><td><a href="../bilesenler/text.md">../bilesenler/text.md</a></td><td></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>ActionBar</strong></td><td>Ekranın altındaki tek ana iş; içerik kayarken yerinde kalır.</td><td><a href="../bilesenler/action-bar.md">../bilesenler/action-bar.md</a></td><td></td></tr><tr><td><strong>Button</strong></td><td>Dokununca bir iş yapar: sonraki soruya geçer, kaydeder, dinletir.</td><td><a href="../bilesenler/button.md">../bilesenler/button.md</a></td><td></td></tr><tr><td><strong>Card</strong></td><td>İlgili birkaç bilgiyi tek kutuda toplar; istenirse kartın tamamı dokunulur.</td><td><a href="../bilesenler/card.md">../bilesenler/card.md</a></td><td></td></tr><tr><td><strong>Dialog</strong></td><td>Ekranın önüne geçen ve bir karar ya da kısa bir iş isteyen pencere.</td><td><a href="../bilesenler/dialog.md">../bilesenler/dialog.md</a></td><td></td></tr><tr><td><strong>Grid</strong></td><td>Eşit genişlikte parçaları kaba göre bir ya da birkaç sütuna dizen düzen.</td><td><a href="../bilesenler/grid.md">../bilesenler/grid.md</a></td><td></td></tr><tr><td><strong>Heading</strong></td><td>Ekranın, bölümün ya da kartın adı.</td><td><a href="../bilesenler/heading.md">../bilesenler/heading.md</a></td><td></td></tr><tr><td><strong>ListItem</strong></td><td>Alt alta duran satırlardan biri: adı var, dokununca tek bir iş yapar.</td><td><a href="../bilesenler/list-item.md">../bilesenler/list-item.md</a></td><td></td></tr><tr><td><strong>Logo</strong></td><td>TofyGo logosu: biçimi marka dosyasından, rengi bulunduğu yüzeyden gelir.</td><td><a href="../bilesenler/logo.md">../bilesenler/logo.md</a></td><td></td></tr><tr><td><strong>NavigationBar</strong></td><td>Uygulamanın ana sayfaları arasında geçiş yapan, ekranın altında duran menü.</td><td><a href="../bilesenler/navigation-bar.md">../bilesenler/navigation-bar.md</a></td><td></td></tr><tr><td><strong>PageHeader</strong></td><td>Ekranın adı, geri butonu ve en fazla bir yan iş.</td><td><a href="../bilesenler/page-header.md">../bilesenler/page-header.md</a></td><td></td></tr><tr><td><strong>ReportBars</strong></td><td>Birkaç sayıyı yan yana koyup en büyüğünü öne çıkaran yatay çubuklar.</td><td><a href="../bilesenler/report-bars.md">../bilesenler/report-bars.md</a></td><td></td></tr><tr><td><strong>ReportCard</strong></td><td>Ebeveyne ya da öğretmene bir konuyu anlatan ve yapılacak tek işle biten rapor kartı.</td><td><a href="../bilesenler/report-card.md">../bilesenler/report-card.md</a></td><td></td></tr><tr><td><strong>SafeAreaScreen</strong></td><td>Ekranın dış kabı: zemin rengi, güvenli alan payı, kenar boşluğu ve altta duran parça.</td><td><a href="../bilesenler/safe-area-screen.md">../bilesenler/safe-area-screen.md</a></td><td></td></tr><tr><td><strong>Select</strong></td><td>Bir listeden tek seçim; liste ancak dokununca açılır, ekranda az yer kaplar.</td><td><a href="../bilesenler/select.md">../bilesenler/select.md</a></td><td></td></tr><tr><td><strong>SideNavigation</strong></td><td>iPad ve masaüstünde ekranın solunda duran, ana sayfalar arasında geçiş yapan menü.</td><td><a href="../bilesenler/side-navigation.md">../bilesenler/side-navigation.md</a></td><td></td></tr><tr><td><strong>Stack</strong></td><td>Parçaları alt alta ya da yan yana, hep aynı boşluklarla dizer.</td><td><a href="../bilesenler/stack.md">../bilesenler/stack.md</a></td><td></td></tr><tr><td><strong>Surface</strong></td><td>Markanın tek renkli büyük yüzeyi ve köşesinden taşan dev pati izi.</td><td><a href="../bilesenler/surface.md">../bilesenler/surface.md</a></td><td></td></tr><tr><td><strong>Table</strong></td><td>Aynı türden kayıtları sütunlarla yan yana gösterir; dar kapta her satır bir kart olur.</td><td><a href="../bilesenler/table.md">../bilesenler/table.md</a></td><td></td></tr><tr><td><strong>Text</strong></td><td>Başlık dışındaki her yazı: soru, metin, etiket, yardımcı cümle ve öğretilen kelime.</td><td><a href="../bilesenler/text.md">../bilesenler/text.md</a></td><td></td></tr></tbody></table>
 
 ## Kod
 
@@ -54,7 +54,7 @@ Kopyalayın, verileri kendi verinizle değiştirin.
 ```tsx
 import { useState } from 'react';
 import { ChartIcon, ClassIcon, PrinterIcon } from '@tofygo/icons';
-import { Button, Card, Dialog, Grid, Heading, List, ListItem, Logo, NavigationBar, PageHeader, ReportBars, ReportCard, SafeAreaScreen, Select, SideNavigation, Stack, Surface, Table, Text, useAtLeast, useToast, type TableColumn, type TableSort } from '@tofygo/react';
+import { ActionBar, Button, Card, Dialog, Grid, Heading, List, ListItem, Logo, NavigationBar, PageHeader, ReportBars, ReportCard, SafeAreaScreen, Select, SideNavigation, Stack, Surface, Table, Text, useAtLeast, useToast, type TableColumn, type TableSort } from '@tofygo/react';
 
 export interface ClassChild {
   id: string;
@@ -104,6 +104,8 @@ export function TeacherPanel({ className, subject, children, questionTypes, next
   const count = selected.length || children.length;
   const who = `${count} ${count === 1 ? 'child' : 'children'}`;
   const menu = { items: pages, value: page, onChange: setPage };
+  // Telefonda ekranın dibinde durur: çocuk seçildikçe sayısı değişir, liste kayarken de görünür.
+  const giveTask = <Button size="md" onPress={() => setGiving(true)}>{`Give a task to ${who}`}</Button>;
 
   const give = () => {
     setGiving(false);
@@ -115,10 +117,22 @@ export function TeacherPanel({ className, subject, children, questionTypes, next
   return (
     <Stack direction="horizontal" align="stretch" gap="none" grow>
       {wide && <SideNavigation {...menu} header={<Logo size="sm" />} />}
-      <SafeAreaScreen key={page} width="wide" scroll footer={wide ? undefined : <NavigationBar {...menu} />}>
+      <SafeAreaScreen
+        key={page}
+        width="wide"
+        scroll
+        footer={
+          !wide && (
+            <>
+              {page === 'class' && <ActionBar>{giveTask}</ActionBar>}
+              <NavigationBar {...menu} />
+            </>
+          )
+        }
+      >
         {page === 'class' && (
           <>
-            <PageHeader title={className} description={`${children.length} children · ${subject}`} action={<Button size="md" onPress={() => setGiving(true)}>{`Give a task to ${who}`}</Button>} />
+            <PageHeader title={className} description={`${children.length} children · ${subject}`} action={wide && giveTask} />
             <Table
               caption="Children"
               columns={columns}
@@ -148,7 +162,7 @@ export function TeacherPanel({ className, subject, children, questionTypes, next
               >
                 <ReportBars caption="Children" items={questionTypes} />
               </ReportCard>
-              <Surface tone="mint" paw="bottom-right" padding="lg" rounded>
+              <Surface tone="success" emblem="bottom-right" padding="lg" rounded>
                 <Stack gap="xs">
                   <Text strong>Good news</Text>
                   <Heading level={2} size="title">
@@ -199,7 +213,7 @@ export function TeacherPanel({ className, subject, children, questionTypes, next
 ```tsx
 import { useState } from 'react';
 import { ChartIcon, ClassIcon, PrinterIcon } from '@tofygo/icons';
-import { Button, Card, Dialog, Grid, Heading, List, ListItem, Logo, NavigationBar, PageHeader, ReportBars, ReportCard, SafeAreaScreen, Select, SideNavigation, Stack, Surface, Table, Text, useAtLeast, useToast, type TableColumn, type TableSort } from '@tofygo/react-native';
+import { ActionBar, Button, Card, Dialog, Grid, Heading, List, ListItem, Logo, NavigationBar, PageHeader, ReportBars, ReportCard, SafeAreaScreen, Select, SideNavigation, Stack, Surface, Table, Text, useAtLeast, useToast, type TableColumn, type TableSort } from '@tofygo/react-native';
 
 export interface ClassChild {
   id: string;
@@ -249,6 +263,8 @@ export function TeacherPanel({ className, subject, children, questionTypes, next
   const count = selected.length || children.length;
   const who = `${count} ${count === 1 ? 'child' : 'children'}`;
   const menu = { items: pages, value: page, onChange: setPage };
+  // Telefonda ekranın dibinde durur: çocuk seçildikçe sayısı değişir, liste kayarken de görünür.
+  const giveTask = <Button size="md" onPress={() => setGiving(true)}>{`Give a task to ${who}`}</Button>;
 
   const give = () => {
     setGiving(false);
@@ -260,10 +276,22 @@ export function TeacherPanel({ className, subject, children, questionTypes, next
   return (
     <Stack direction="horizontal" align="stretch" gap="none" grow>
       {wide && <SideNavigation {...menu} header={<Logo size="sm" />} />}
-      <SafeAreaScreen key={page} width="wide" scroll footer={wide ? undefined : <NavigationBar {...menu} />}>
+      <SafeAreaScreen
+        key={page}
+        width="wide"
+        scroll
+        footer={
+          !wide && (
+            <>
+              {page === 'class' && <ActionBar>{giveTask}</ActionBar>}
+              <NavigationBar {...menu} />
+            </>
+          )
+        }
+      >
         {page === 'class' && (
           <>
-            <PageHeader title={className} description={`${children.length} children · ${subject}`} action={<Button size="md" onPress={() => setGiving(true)}>{`Give a task to ${who}`}</Button>} />
+            <PageHeader title={className} description={`${children.length} children · ${subject}`} action={wide && giveTask} />
             <Table
               caption="Children"
               columns={columns}
@@ -293,7 +321,7 @@ export function TeacherPanel({ className, subject, children, questionTypes, next
               >
                 <ReportBars caption="Children" items={questionTypes} />
               </ReportCard>
-              <Surface tone="mint" paw="bottom-right" padding="lg" rounded>
+              <Surface tone="success" emblem="bottom-right" padding="lg" rounded>
                 <Stack gap="xs">
                   <Text strong>Good news</Text>
                   <Heading level={2} size="title">

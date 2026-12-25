@@ -1,8 +1,8 @@
 import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { usePresence, type BannerProps as CoreBannerProps } from '@tofygo/core';
-import { useReducedMotion, useTokens } from '../TofyProvider/context.ts';
+import { usePresence, type BannerProps as CoreBannerProps } from '@ds/core';
+import { useReducedMotion, useTokens } from '../AppProvider/context.ts';
 import { useAnnounce } from '../internal/announce.ts';
 import { ContainerScope, useContainer, useRowItem } from '../internal/container.tsx';
 import { useInterrupt } from '../internal/interrupt.tsx';
@@ -43,6 +43,7 @@ export function Banner({ title, description, tone = 'info', icon, action, onClos
         <Animated.View
           style={[
             { paddingVertical: token.padding.block, paddingHorizontal: reached.includes('lg') ? token.padding.wide : token.padding.narrow, backgroundColor: token.fill },
+            tone === 'danger' && { borderBottomWidth: t.lineWidth.control, borderBottomColor: token.dangerBorder, backgroundColor: token.dangerFill },
             closing && (still ? animate([fadeOut, t.motion.reduced]) : animate([away, t.motion.open])),
           ]}
         >

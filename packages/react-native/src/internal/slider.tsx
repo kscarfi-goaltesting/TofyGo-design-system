@@ -3,9 +3,9 @@ import { StyleSheet, Text, View } from 'react-native';
 import { GestureDetector, GestureHandlerRootView, useExclusiveGestures, usePanGesture, useTapGesture } from 'react-native-gesture-handler';
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming, type SharedValue } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
-import { sliderJump, sliderNotches, sliderRatio, sliderValue, useSliderMoves, type SliderLimits, type SliderSize } from '@tofygo/core';
-import type { Motion } from '@tofygo/tokens/native';
-import { useEffects, useTokens } from '../TofyProvider/context.ts';
+import { sliderJump, sliderNotches, sliderRatio, sliderValue, useSliderMoves, useMoment, type SliderLimits, type SliderSize } from '@ds/core';
+import type { Motion } from '@ds/tokens/native';
+import { useTokens } from '../AppProvider/context.ts';
 import { useWideItem } from './container.tsx';
 import { transition } from './motion.ts';
 import type { NativeProps } from './native-props.ts';
@@ -36,7 +36,7 @@ export interface SliderBoxProps extends NativeProps {
  */
 export function SliderBox({ label, names, values, onChange, onChangeEnd, limits, format, text, size, disabled, testID, style, ref }: SliderBoxProps) {
   const t = useTokens();
-  const effects = useEffects();
+  const moment = useMoment();
   const wideItem = useWideItem();
   const token = t.slider;
   const thumb = token.thumb[size];
@@ -67,11 +67,11 @@ export function SliderBox({ label, names, values, onChange, onChangeEnd, limits,
 
   const move = (index: number, ratio: number) => {
     // Az adımlı kaydırıcıda her adım elde hissedilir.
-    if (moves.move(index, sliderValue(ratio, limits)) && notches.length > 0) effects.haptic('tap');
+    if (moves.move(index, sliderValue(ratio, limits)) && notches.length > 0) moment('step');
   };
   const release = (canceled: boolean) => {
     if (canceled) moves.cancel();
-    else if (moves.settle()) effects.sound('select');
+    else if (moves.settle()) moment('select');
     settling.current = true;
     setHeld(null);
   };
@@ -180,7 +180,7 @@ export function SliderBox({ label, names, values, onChange, onChangeEnd, limits,
                 max={values[index + 1] ?? limits.max}
                 onStep={(direction) => {
                   moves.move(index, value + direction * jump);
-                  if (moves.settle()) effects.sound('select');
+                  if (moves.settle()) moment('select');
                 }}
               />
             ))}

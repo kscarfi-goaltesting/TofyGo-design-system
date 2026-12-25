@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react';
-import { useTofy } from '../TofyProvider/context.ts';
+import { useApp } from '../AppProvider/context.ts';
 
 const query = '(prefers-reduced-motion: reduce)';
 const subscribe = (listener: () => void) => {
@@ -11,5 +11,5 @@ const subscribe = (listener: () => void) => {
 /** Cihazın ya da uygulamanın hareket azaltma isteği. */
 export function useReducedMotion(): boolean {
   const device = useSyncExternalStore(subscribe, () => window.matchMedia(query).matches, () => false);
-  return useTofy().motion === 'reduce' || device;
+  return useApp().motion === 'reduce' || device;
 }

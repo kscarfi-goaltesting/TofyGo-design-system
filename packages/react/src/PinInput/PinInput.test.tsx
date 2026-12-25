@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { PinInput } from './PinInput.tsx';
 
-const cells = (container: Element) => [...container.querySelectorAll('.tg-pin-input__cell')].map((cell) => cell.textContent);
+const cells = (container: Element) => [...container.querySelectorAll('.ds-pin-input__cell')].map((cell) => cell.textContent);
 
 describe('PinInput', () => {
   it('tek bir alandır, kaç karakter istediğini söyler', async () => {
@@ -48,7 +48,7 @@ describe('PinInput', () => {
   it('gizli kod yazıda görünmez', async () => {
     const { container } = await render(<PinInput label="Parent code" secret defaultValue="24" />, { audience: 'adult' });
     expect(container.textContent).not.toMatch(/24/);
-    expect(container.querySelectorAll('.tg-pin-input__dot')).toHaveLength(2);
+    expect(container.querySelectorAll('.ds-pin-input__dot')).toHaveLength(2);
     expect(container.querySelector('input')).toHaveAttribute('type', 'password');
   });
 
@@ -65,8 +65,8 @@ describe('PinInput', () => {
         <PinInput label="Class code" length={6} size="xl" />
       </div>,
     );
-    const widths = [...container.querySelectorAll('.tg-pin-input__cell')].map((cell) => Math.round(cell.getBoundingClientRect().width));
+    const widths = [...container.querySelectorAll('.ds-pin-input__cell')].map((cell) => Math.round(cell.getBoundingClientRect().width));
     expect(new Set(widths).size).toBe(1);
-    expect(container.querySelector('.tg-pin-input')!.getBoundingClientRect().width).toBeLessThanOrEqual(240);
+    expect(container.querySelector('.ds-pin-input')!.getBoundingClientRect().width).toBeLessThanOrEqual(240);
   });
 });

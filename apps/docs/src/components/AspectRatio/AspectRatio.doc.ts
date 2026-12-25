@@ -7,7 +7,7 @@ export default {
     { text: 'İçinde yalnızca bir görsel varsa: oranı kendisi tutar', use: 'Image' },
     { text: 'Video konacaksa: çerçevesi hazırdır', use: 'VideoPlayer' },
   ],
-  anatomy: { story: 'Default', parts: [{ name: 'Çerçeve', selector: '.tg-aspect-ratio', text: 'Genişliği kabından alır, yüksekliği orandan çıkar.' }] },
+  anatomy: { story: 'Default', parts: [{ name: 'Çerçeve', selector: '.ds-aspect-ratio', text: 'Genişliği kabından alır, yüksekliği orandan çıkar.' }] },
   rules: [
     { id: 'one-ratio', do: 'Yan yana kartlar aynı oranda.', dont: 'Her kart başka oranda.', why: 'Farklı oranlar satırı dişli gösterir. Göz kartların başlığını aynı çizgide bulamaz.' },
     { id: 'fits', do: 'Kare çizim kare çerçevede.', dont: 'Kare çizim çok geniş bir çerçevede.', why: 'Orana uymayan içerik ya kesilir ya iki yanında boşluk kalır.' },

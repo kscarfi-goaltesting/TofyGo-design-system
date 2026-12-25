@@ -1,6 +1,6 @@
 import { useRef } from 'react';
-import { SearchFieldTexts, useLoadingDelay, useMessages, type SearchFieldProps as CoreSearchFieldProps } from '@tofygo/core';
-import { CloseCircleIcon, SearchIcon } from '@tofygo/icons';
+import { SearchFieldTexts, useLoadingDelay, useMessages, type SearchFieldProps as CoreSearchFieldProps } from '@ds/core';
+import { CloseCircleIcon, SearchIcon } from '@ds/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { Spinner } from '../Spinner/Spinner.tsx';
 import { FieldAction } from '../internal/field-action.tsx';
@@ -25,19 +25,19 @@ export function SearchField({ defaultValue = '', loading = false, resultCount, e
       message={message}
       className={className}
       aside={
-        <span className="tg-hidden" role="status">
+        <span className="ds-hidden" role="status">
           {searching ? messages.loading : resultCount ? messages.results(resultCount) : ''}
         </span>
       }
     >
-      <FieldBox size={size} disabled={disabled}>
-        <span className="tg-search-field__lead">{searching ? <Spinner size="sm" delayed={false} label="" /> : <Icon icon={SearchIcon} tone={disabled ? 'inherit' : 'soft'} />}</span>
+      <FieldBox size={size} shape={field.shape} disabled={disabled}>
+        <span className="ds-search-field__lead">{searching ? <Spinner size="sm" delayed={false} label="" /> : <Icon icon={SearchIcon} tone={disabled ? 'inherit' : 'soft'} />}</span>
         <input
           {...aria}
           {...props}
           id={ids.control}
           type="search"
-          className="tg-field__control tg-search-field__control"
+          className="ds-field__control ds-search-field__control"
           onKeyDown={(event) => {
             props.onKeyDown(event);
             // Harf birleştiren klavyede (IME) Esc birleştirmeyi bırakır.

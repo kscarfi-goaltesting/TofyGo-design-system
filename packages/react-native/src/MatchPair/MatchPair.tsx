@@ -1,8 +1,8 @@
 import { useEffect, useEffectEvent, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { MatchPairTexts, timing, useMatchPairs, useMessages, WordCardTexts, type MatchItemStatus, type MatchPairItem, type MatchPairProps as CoreMatchPairProps, type MatchSide } from '@tofygo/core';
-import { useEffects, useTokens } from '../TofyProvider/context.ts';
+import { MatchPairTexts, timing, useMatchPairs, useMessages, WordCardTexts, useMoment, type MatchItemStatus, type MatchPairItem, type MatchPairProps as CoreMatchPairProps, type MatchSide } from '@ds/core';
+import { useTokens } from '../AppProvider/context.ts';
 import { announce } from '../internal/announce.ts';
 import { useUpTo } from '../internal/container.tsx';
 import { Lit, useLitTokens } from '../internal/lit.tsx';
@@ -40,7 +40,7 @@ function Piece({ item, status, second, joins, onPress }: PieceProps) {
         onPress={onPress}
         inactive={matched}
         // İkinci dokunuşun sesi sonuca bırakılır: iki ses üst üste binmez.
-        sound={joins ? null : 'select'}
+        moment={joins ? null : 'select'}
         pressedFill={t.wordFace.fill.pressed}
         radius={token.radius}
         line={line}
@@ -63,7 +63,7 @@ export function MatchPair({ label, left, right, onMatch, onDone, testID, style, 
   const t = useTokens();
   const token = t.matchPair;
   const upTo = useUpTo(token.maxWidth);
-  const effects = useEffects();
+  const moment = useMoment();
   const [note, setNote] = useState('');
   /** Çiftin önce dokunulan yanı: önce o basar, eşi hemen ardından. */
   const [firsts, setFirsts] = useState<Record<string, MatchSide>>({});
@@ -71,8 +71,7 @@ export function MatchPair({ label, left, right, onMatch, onDone, testID, style, 
     left,
     right,
     onMatch: (pairId) => {
-      effects.sound('match');
-      effects.haptic('correct');
+      moment('match');
       setNote(messages.matched(left.find((item) => item.pairId === pairId)?.text ?? ''));
       onMatch?.(pairId);
     },

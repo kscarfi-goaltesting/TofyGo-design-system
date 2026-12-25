@@ -17,10 +17,7 @@
     },
     "radius": {
       "inline": {
-        "$value": {
-          "value": 4,
-          "unit": "px"
-        },
+        "$value": "{radius.inline}",
         "$description": "Cümlenin içindeki bağlantının odak halkası. Yalnızca web"
       },
       "standalone": {
@@ -70,6 +67,9 @@
       "$type": "color",
       "default": {
         "$value": "{text.link}"
+      },
+      "danger": {
+        "$value": "{text.danger}"
       },
       "pressed": {
         "$value": "{text.default}"

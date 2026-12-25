@@ -1,7 +1,7 @@
 ---
 description: "Markanın tek renkli büyük yüzeyi ve köşesinden taşan dev pati izi."
 icon: align-left
-tone: paper
+tone: record
 keywords:
   - "Surface"
   - "yüzey zemin renkli alan arka plan"
@@ -66,7 +66,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/surface/one-yellow-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/surface/one-yellow-yap.webp" alt="Yap: Ekranda tek sarı alan."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/surface/one-yellow-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/surface/one-yellow-yap.png" alt="Yap: Ekranda tek sarı alan."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Ekranda tek sarı alan.
@@ -76,7 +76,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/surface/one-yellow-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/surface/one-yellow-yapma.webp" alt="Yapma: İki sarı alan üst üste."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/surface/one-yellow-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/surface/one-yellow-yapma.png" alt="Yapma: İki sarı alan üst üste."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** İki sarı alan üst üste.
@@ -90,7 +90,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/surface/one-print-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/surface/one-print-yap.webp" alt="Yap: Yüzeyde tek iz, köşeden taşıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/surface/one-print-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/surface/one-print-yap.png" alt="Yap: Yüzeyde tek iz, köşeden taşıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Yüzeyde tek iz, köşeden taşıyor.
@@ -100,7 +100,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/surface/one-print-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/surface/one-print-yapma.webp" alt="Yapma: İçteki yüzeyde ikinci bir iz var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/surface/one-print-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/surface/one-print-yapma.png" alt="Yapma: İçteki yüzeyde ikinci bir iz var."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** İçteki yüzeyde ikinci bir iz var.
@@ -114,7 +114,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/surface/other-tone-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/surface/other-tone-yap.webp" alt="Yap: İçteki kart başka bir tonda."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/surface/other-tone-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/surface/other-tone-yap.png" alt="Yap: İçteki kart başka bir tonda."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** İçteki kart başka bir tonda.
@@ -124,7 +124,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/surface/other-tone-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/surface/other-tone-yapma.webp" alt="Yapma: Kart, zeminle aynı tonda."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/surface/other-tone-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/surface/other-tone-yapma.png" alt="Yapma: Kart, zeminle aynı tonda."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Kart, zeminle aynı tonda.
@@ -138,7 +138,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/surface/let-theme-follow-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/surface/let-theme-follow-yap.webp" alt="Yap: Koyu yüzeyde butonlar kendiliğinden uyuyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/surface/let-theme-follow-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/surface/let-theme-follow-yap.png" alt="Yap: Koyu yüzeyde butonlar kendiliğinden uyuyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Koyu yüzeyde butonlar kendiliğinden uyuyor.
@@ -148,7 +148,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/surface/let-theme-follow-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/surface/let-theme-follow-yapma.webp" alt="Yapma: Yazı ve buton yüzeyin dışında, açık zeminde bırakılmış."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/surface/let-theme-follow-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/surface/let-theme-follow-yapma.png" alt="Yapma: Yazı ve buton yüzeyin dışında, açık zeminde bırakılmış."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Yazı ve buton yüzeyin dışında, açık zeminde bırakılmış.
@@ -164,7 +164,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/surface/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/surface/parcalar.webp" alt="Surface bileşeninin numaralı parçaları: 1 Yüzey, 2 Dev iz, 3 İçerik"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/surface/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/surface/parcalar.png" alt="Surface bileşeninin numaralı parçaları: 1 Yüzey, 2 Dev iz, 3 İçerik"></picture></figure>
 
 {% endcolumn %}
 
@@ -172,7 +172,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 1. **Yüzey.** Tek renk. Geçişli renk ve gölge yoktur.
 2. **Dev iz.** Bir köşeden taşar. Yüzeyde bir tanedir, yazının altına gelmez.
-3. **İçerik.** Koyu yüzeyde kendiliğinden koyu moda geçer.
+3. **İçerik.** Yüzeyin temasına kendiliğinden geçer.
 
 {% endcolumn %}
 {% endcolumns %}
@@ -184,6 +184,8 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Dar kap** | İz kısa kenara göre ölçülür. Dar telefonda da en az iki parmağı görünür. |
 | **Şehir penceresi** | `city` verilince izin parmaklarından bir günün dört şehri görünür. Verilen şehir kendi saatinin parmağındadır. İz en az 480 pikseldir, bu yüzden yalnızca tam ekranda kullanılır. |
 | **Koyu ve açık yüzey** | `passport` ve `night` içindeki her bileşen koyu moda, `street-light` içindeki açık moda geçer. |
+| **Koyu temada kart** | `paper`, `sun`, `mint` ve `coral` kart ışıklı kalır: zemini, yazısı ve butonu açık temanındır. Karartılmış sarı ve yeşil çamura döner. |
+| **Koyu temada tam ekran** | Aynı ton `fill` ile bütün ekranı kaplayınca geceye döner. Geniş ve parlak alan gözü yorar. |
 | **Passport üstünde ana buton** | Zeminin tersine, beyaza yakın bir renge geçer. Lila buton mor zeminde kapalı gibi durur, zemine kontrastı 2,11 kalırdı. |
 | **İç içe** | En yakın yüzey kazanır. Koyu yüzeyin içindeki açık yüzey yine açıktır. |
 | **Aynı tonun içinde** | Kart görünmezdi, yalnızca girintisi kalırdı. Bu yüzden zemini, köşesi, iç boşluğu ve izi çizilmez. Araya Card girerse kart yine çizilir. |
@@ -229,7 +231,7 @@ import { Button, Heading, Stack, Surface, Text } from '@tofygo/react';
 
 export default function Example() {
   return (
-    <Surface tone="passport" paw="bottom-right" rounded>
+    <Surface tone="brand" emblem="bottom-right" rounded>
       <Stack gap="md">
         <Stack gap="xs">
           <Heading level={2}>Istanbul is in your passport.</Heading>
@@ -255,7 +257,7 @@ import { Button, Heading, Stack, Surface, Text } from '@tofygo/react-native';
 
 export default function Example() {
   return (
-    <Surface tone="passport" paw="bottom-right" rounded>
+    <Surface tone="brand" emblem="bottom-right" rounded>
       <Stack gap="md">
         <Stack gap="xs">
           <Heading level={2}>Istanbul is in your passport.</Heading>
@@ -279,13 +281,13 @@ export default function Example() {
 
 | Prop | Tip | Varsayılan | Ne yapar |
 | --- | --- | --- | --- |
-| `children` (zorunlu) | `ReactNode` |  | İçerik. |
-| `tone` | `'morning' \| 'lilac' \| 'dusk' \| 'paper' \| 'sun' \| 'mint' \| 'coral' \| 'passport' \| 'night' \| 'street-light'` | `'morning'` | `passport` ve `night` içindeki her bileşen kendiliğinden koyu moda geçer. |
-| `paw` | `'none' \| 'top-left' \| 'top-right' \| 'bottom-left' \| 'bottom-right'` | `'none'` | Dev izin taştığı köşe. Yüzeyde tek iz olur, metnin altına gelmez. |
-| `city` | `'cairo' \| 'istanbul' \| 'lisbon' \| 'london' \| 'new-york' \| 'rio' \| 'seoul' \| 'tokyo'` |  | Dev izin parmakları pencere olur: bir günün dört şehri. Verilen şehir kendi saatinin parmağındadır. Tam ekranda, `paw` ile birlikte verilir. |
-| `padding` | `'none' \| 'md' \| 'lg'` | `'lg'` | İç boşluk. |
+| `children` (zorunlu) | `ReactNode` |  | Zeminin üstünde duran her şey. Yazı ve ikon rengi zemine göre kendiliğinden değişir. |
+| `tone` | `'page' \| 'calm' \| 'welcome' \| 'record' \| 'notice' \| 'success' \| 'play' \| 'brand' \| 'finale' \| 'accent'` | `'page'` | Yüzeyin işi: `page` sayfa zemini, `calm` bekleme, `welcome` karşılama, `record` kalıcı kayıt, `notice` haber, `success` başarı, `play` oyun, `brand` markanın kendisi, `finale` kapanış, `accent` tek vurgu. `brand` ve `finale` içindeki her bileşen kendiliğinden koyu moda geçer. |
+| `emblem` | `'none' \| 'top-left' \| 'top-right' \| 'bottom-left' \| 'bottom-right'` | `'none'` | Dev izin taştığı köşe. Yüzeyde tek iz olur, metnin altına gelmez. Amblemi olmayan markada iz çizilmez. |
+| `city` | `'cairo' \| 'istanbul' \| 'lisbon' \| 'london' \| 'new-york' \| 'rio' \| 'seoul' \| 'tokyo'` |  | Dev izin parçaları pencere olur: bir günün dört şehri. Verilen şehir kendi saatinin parçasındadır. Tam ekranda, `emblem` ile birlikte verilir. |
+| `padding` | `'none' \| 'md' \| 'lg'` | `'lg'` | Kenar ile içerik arası. Kendi payını veren bir parça sarılıyorsa `none`. |
 | `rounded` | `boolean` |  | Kart gibi yuvarlak köşe. Tam ekran yüzeyde kapalıdır. |
-| `fill` | `boolean` |  | Bulunduğu alanın bütün yüksekliğini kaplar. |
+| `fill` | `boolean` |  | Bulunduğu alanın bütün yüksekliğini kaplar. Tam ekran zemin koyu temada gecedir. |
 
 <details>
 
@@ -319,7 +321,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `border.control` `fill.inverse.default` `fill.inverse.pressed` `fill.primary.default` `fill.primary.pressed` `icon.primary` `icon.soft` `logo.go` `logo.tofy` `size.content.narrow` `text.default` `text.link` `text.soft` `tilt.paw` `tone.coral.paw` `tone.coral.surface` `tone.dusk.paw` `tone.dusk.surface` `tone.lilac.paw` `tone.lilac.surface` `tone.mint.paw` `tone.mint.surface` `tone.morning.paw` `tone.morning.surface` `tone.night.paw` `tone.night.surface` `tone.paper.paw` `tone.paper.surface` `tone.passport.paw` `tone.passport.surface` `tone.street-light.paw` `tone.street-light.surface` `tone.sun.paw` `tone.sun.surface`
+Doğrudan okuduğu anlamsal değerler: `border.control` `fill.inverse.default` `fill.inverse.pressed` `fill.primary.default` `fill.primary.pressed` `icon.primary` `icon.soft` `logo.first` `logo.second` `size.content.narrow` `text.default` `text.link` `text.soft` `tilt.emblem` `tone.accent.emblem` `tone.accent.surface` `tone.brand.emblem` `tone.brand.surface` `tone.calm.emblem` `tone.calm.surface` `tone.finale.emblem` `tone.finale.surface` `tone.notice.emblem` `tone.notice.surface` `tone.page.emblem` `tone.page.surface` `tone.play.emblem` `tone.play.surface` `tone.record.emblem` `tone.record.surface` `tone.success.emblem` `tone.success.surface` `tone.welcome.emblem` `tone.welcome.surface`
 
 ## Yakın bileşenler
 

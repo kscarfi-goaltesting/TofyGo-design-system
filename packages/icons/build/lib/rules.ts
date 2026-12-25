@@ -1,4 +1,4 @@
-// İkon kuralları. Dayanak: marka ikon ızgarası (96 birimde pay 8, çizgi 8, boşluk 6) ve 0008 kararı.
+// İkon kuralları. Dayanak: 96'lık ızgarada pay 8, çizgi 8, boşluk 6 (karar 0008).
 import { gzipSync } from 'node:zlib';
 import type { IconPath } from '../../src/types.ts';
 import type { BuiltIcon } from './icons.ts';
@@ -137,24 +137,23 @@ function expected(icon: BuiltIcon): Mask {
 }
 
 export function inspect(icon: BuiltIcon): { metrics: Metrics; findings: Finding[] } {
-  const { entry, data } = icon;
+  const { entry, data, source, solarId, tags } = icon;
   const findings: Finding[] = [];
   const mask = maskOf(icon);
   const m = measure(icon, mask);
-  const isNew = entry.source === 'new';
+  const isNew = source === 'new';
   const strict: Level = isNew ? 'error' : 'warning';
   const add = (level: Level, name: Finding['rule'], message: string) => findings.push({ level, rule: name, message });
 
-  const grid = entry.source === 'tofygo' ? 96 : 24;
-  if (data.grid !== grid) add('error', 'grid', `viewBox ${data.grid}; bu kaynakta ${grid} olmalı`);
+  if (source !== 'brand' && data.grid !== 24) add('error', 'grid', `viewBox ${data.grid}; bu kaynakta 24 olmalı`);
 
-  const limit = entry.source === 'solar' ? 1 : rule.padding;
+  const limit = source === 'solar' ? 1 : rule.padding;
   if (m.padding < limit - 0.02)
-    add(entry.source === 'solar' ? 'error' : strict, 'padding', `kenar payı ${comma(m.padding, 2)}; en az ${limit} birim`);
+    add(source === 'solar' ? 'error' : strict, 'padding', `kenar payı ${comma(m.padding, 2)}; en az ${limit} birim`);
   else if (m.padding < rule.padding - 0.02)
     add('warning', 'padding', `kenar payı ${comma(m.padding, 2)}; ızgara 2 birim ister`);
 
-  if (entry.source === 'solar') {
+  if (source === 'solar') {
     if (m.thin > MAX_THIN)
       add('error', 'stroke', `ince çizgi payı %${comma(m.thin)}; Solar'dan yalnızca lekeler alınır, kalın hâlini çiz`);
   } else if (m.thin > 0.5) add(strict, 'stroke', `2 birimden ince yer var (mürekkebin %${comma(m.thin)} kadarı)`);
@@ -162,7 +161,7 @@ export function inspect(icon: BuiltIcon): { metrics: Metrics; findings: Finding[
   if (m.tight > 0) add(strict, 'gap', `1,5 birimden dar boşluk var (${comma(m.tight)} birim kare)`);
 
   const crumbs = parts(mask).filter((p) => p.area > 0.02 && p.area < MAX_CRUMB && p.inscribed < rule.minStroke * 0.9);
-  if (crumbs.length && entry.source !== 'solar') {
+  if (crumbs.length && source !== 'solar') {
     const at = crumbs.slice(0, 3).map((p) => `(${comma(p.center[0])}; ${comma(p.center[1])})`);
     add(strict, 'crumb', `${crumbs.length} kopuk küçük parça: ${at.join(', ')}. Büyüt ya da at`);
   }
@@ -189,14 +188,14 @@ export function inspect(icon: BuiltIcon): { metrics: Metrics; findings: Finding[
       add('warning', 'center', `çizim ortada değil: yatay ${comma(off[0])}, dikey ${comma(off[1])} birim kayık`);
   }
 
-  if (data.paths.some((p) => p.tone && entry.name !== 'ink'))
+  if (data.paths.some((p) => p.tone !== entry.tone))
     add('error', 'color', 'ikon tek renktir; sabit renk yalnızca mürekkepte kullanılır');
   if (m.bytes >= MAX_BYTES) add('error', 'size', `${m.bytes} bayt (gzip); sınır ${MAX_BYTES}`);
 
-  const words = [...entry.tags.tr, ...entry.tags.en];
-  if (!entry.tags.tr.length || !entry.tags.en.length || words.some((w) => !w || w.includes('TODO')))
+  const words = [...tags.tr, ...tags.en];
+  if (!tags.tr.length || !tags.en.length || words.some((w) => !w || w.includes('TODO')))
     add('error', 'text', 'Türkçe ve İngilizce arama kelimesi yaz (source/icons.json, tags)');
-  if (entry.childAllowed && (/^(lock|key)(-|$)/.test(entry.name) || /^(lock|key)(-|$)/.test(entry.solarId ?? '')))
+  if (entry.childAllowed && (/^(lock|key)(-|$)/.test(entry.name) || /^(lock|key)(-|$)/.test(solarId ?? '')))
     add('error', 'child', 'kilit ve anahtar çocuk ekranında kullanılmaz: childAllowed false olmalı');
 
   return { metrics: m, findings };

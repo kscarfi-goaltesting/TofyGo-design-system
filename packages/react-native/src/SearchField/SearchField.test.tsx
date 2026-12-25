@@ -17,12 +17,12 @@ describe('SearchField', () => {
 
   it('silme butonu yalnızca yazı varken durur ve yazıyı siler', async () => {
     const onChange = jest.fn();
-    const { getByRole, queryByRole, onSound } = await render(<SearchField label="Search words" onChange={onChange} />);
+    const { getByRole, queryByRole, play } = await render(<SearchField label="Search words" onChange={onChange} />);
     expect(queryByRole('button')).toBeNull();
     await user.type(getByRole('searchbox'), 'cat');
     await user.press(getByRole('button', { name: 'Clear search' }));
     expect(onChange).toHaveBeenLastCalledWith('');
-    expect(onSound).toHaveBeenCalledWith('tap');
+    expect(play).toHaveBeenCalledWith('tap');
     expect(queryByRole('button')).toBeNull();
   });
 

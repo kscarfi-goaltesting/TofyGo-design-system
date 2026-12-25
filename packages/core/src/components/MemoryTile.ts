@@ -1,4 +1,4 @@
-import type { WordName } from '@tofygo/art';
+import type { WordName } from '@ds/art';
 import type { MemoryCardStatus } from '../logic/memory-game.ts';
 import type { CommonProps, ImageSource } from './shared.ts';
 
@@ -17,7 +17,7 @@ export interface MemoryTileProps extends CommonProps {
   position: string;
   /** Kapalı, açık ya da eşi bulunmuş. */
   status: MemoryCardStatus;
-  /** Basılınca çalışır. */
+  /** Kapalı taş çevrilince çalışır. Açık taş yeniden basılmaz. */
   onPress: () => void;
   /** Boy. Aynı ad bütün bileşenlerde aynı basamaktır. */
   size?: MemoryTileSize | undefined;

@@ -1,8 +1,8 @@
-import { Button, Logo, Stack, Surface, Text } from '@tofygo/ui';
+import { Button, Logo, Stack, Surface, Text } from '@ds/ui';
 
 export default function Example() {
   return (
-    <Surface tone="morning" paw="top-right" rounded>
+    <Surface tone="page" emblem="top-right" rounded>
       <Stack gap="lg" align="start">
         <Logo kind="horizontal" />
         <Text>Pack your bag. The first city is waiting.</Text>

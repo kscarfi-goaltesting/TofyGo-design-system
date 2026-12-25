@@ -1,4 +1,4 @@
-import { DescriptionList } from '@tofygo/ui';
+import { DescriptionList } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 export default {

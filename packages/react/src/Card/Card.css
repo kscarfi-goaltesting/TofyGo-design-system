@@ -1,46 +1,51 @@
 /* Kart bir kaptır: içindeki başlık kartın genişliğine göre boy alır. */
-.tg-card {
+.ds-card {
   position: relative;
   isolation: isolate;
-  container: tg / inline-size;
-  contain-intrinsic-inline-size: var(--tg-card-basis);
+  container: ds / inline-size;
+  contain-intrinsic-inline-size: var(--ds-card-basis);
   min-inline-size: 0;
   padding: calc(var(--_padding) - var(--_line));
-  border: var(--_line) solid var(--tg-card-border);
+  border: var(--_line) solid var(--ds-card-border);
   border-radius: var(--_radius);
   background-color: var(--_fill);
   text-align: start;
-  --_radius: var(--tg-card-radius);
-  --_padding: var(--tg-card-padding-lg);
+  --_radius: var(--ds-card-radius);
+  --_padding: var(--ds-card-padding-lg);
   --_line: 0px;
-  --_fill: var(--tg-card-fill);
-  --_pressed: var(--tg-card-pressed);
-  --_state-fill: var(--tg-card-selected-fill);
-  --_state-border: var(--tg-card-selected-border);
-  --_state-line: var(--tg-line-width-selected);
-  --tg-inset: 0px;
+  --_fill: var(--ds-card-fill);
+  --_pressed: var(--ds-card-pressed);
+  --_state-fill: var(--ds-card-selected-fill);
+  --_state-border: var(--ds-card-selected-border);
+  --_state-line: var(--ds-line-width-selected);
+  --ds-inset: 0px;
 }
 
-.tg-card:where([data-size='md']) {
-  --_padding: var(--tg-card-padding-md);
+.ds-card:where([data-selected]) {
+  --_pressed: var(--ds-card-selected-pressed);
+  --_within: calc(var(--_state-line) - var(--_line));
+}
+
+.ds-card:where([data-size='md']) {
+  --_padding: var(--ds-card-padding-md);
 }
 
 /* Kenar yalnızca dokunulan kartta görünür: çocuk neye basılacağını buradan anlar. */
-.tg-card:where(.tg-press) {
-  --_line: var(--tg-line-width-control);
+.ds-card:where(.ds-press) {
+  --_line: var(--ds-line-width-control);
 }
 
-.tg-card__content:where([data-marked]) {
-  padding-inline-end: calc(var(--tg-size-icon-sm) + var(--tg-space-xs));
+.ds-card__content:where([data-marked]) {
+  padding-inline-end: calc(var(--ds-size-icon-sm) + var(--ds-space-xs));
 }
 
-.tg-card__mark {
+.ds-card__mark {
   position: absolute;
-  inset-block-start: calc(var(--tg-space-sm) - var(--_line));
-  inset-inline-end: calc(var(--tg-space-sm) - var(--_line));
+  inset-block-start: calc(var(--ds-space-sm) - var(--_line));
+  inset-inline-end: calc(var(--ds-space-sm) - var(--_line));
 }
 
-.tg-card__press {
+.ds-card__press {
   position: absolute;
   z-index: 1;
   inset: calc(-1 * var(--_line));
@@ -54,21 +59,21 @@
   appearance: none;
 }
 
-.tg-card:where([data-disabled]) {
-  color: var(--tg-card-disabled-text);
+.ds-card:where([data-disabled]) {
+  color: var(--ds-card-disabled-text);
   --_line: 0px;
-  --tg-icon-default: currentcolor;
-  --tg-icon-primary: currentcolor;
-  --tg-icon-ink: currentcolor;
-  --_fill: var(--tg-card-disabled-fill);
+  --ds-icon-default: currentcolor;
+  --ds-icon-primary: currentcolor;
+  --ds-icon-reward: currentcolor;
+  --_fill: var(--ds-card-disabled-fill);
 }
 
 @media (forced-colors: active) {
-  .tg-card {
-    border: var(--tg-line-width-control) solid CanvasText;
+  .ds-card {
+    border: var(--ds-line-width-control) solid CanvasText;
   }
 
-  .tg-card:where([data-disabled]) {
+  .ds-card:where([data-disabled]) {
     border-color: GrayText;
   }
 }

@@ -1,0 +1,34 @@
+{
+  "$description": "Yazı yüzleri. `source` özgün dosyayı gösterir (fonts/ klasörüne göre), `axes` değişken fontta sabitlenen eksendir.",
+  "faces": [
+    {
+      "file": "Fredoka-Bold",
+      "family": "Fredoka",
+      "weight": 700,
+      "source": "source/Fredoka.ttf",
+      "axes": {
+        "wght": 700,
+        "wdth": 100
+      }
+    },
+    {
+      "file": "Nunito-Regular",
+      "family": "Nunito",
+      "weight": 400,
+      "source": "source/Nunito.ttf",
+      "axes": {
+        "wght": 400
+      }
+    },
+    {
+      "file": "Nunito-Bold",
+      "family": "Nunito",
+      "weight": 700,
+      "source": "source/Nunito.ttf",
+      "axes": {
+        "wght": 700
+      }
+    }
+  ],
+  "licence": "SIL Open Font License 1.1. Metinler LICENSE-THIRD-PARTY.md içinde."
+}

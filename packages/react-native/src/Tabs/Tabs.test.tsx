@@ -26,10 +26,10 @@ describe('Tabs', () => {
 
   it('dokununca değişir, ses verir; gizlenen panel hâlini korur', async () => {
     const onChange = jest.fn();
-    const { getByRole, onSound } = await render(<Tabs label="My passport" tabs={tabs} onChange={onChange} />);
+    const { getByRole, play } = await render(<Tabs label="My passport" tabs={tabs} onChange={onChange} />);
     await user.press(getByRole('tab', { name: 'Stamps' }));
     expect(onChange.mock.calls).toEqual([['stamps']]);
-    expect(onSound.mock.calls).toEqual([['select']]);
+    expect(play.mock.calls).toEqual([['select']]);
     await user.press(getByRole('button', { name: 'Pressed 0' }));
     await user.press(getByRole('tab', { name: 'Words' }));
     await user.press(getByRole('tab', { name: 'Stamps' }));
@@ -38,11 +38,11 @@ describe('Tabs', () => {
 
   it('kapalı sekme açılmaz, seçiliye dokunmak bir şey yapmaz', async () => {
     const onChange = jest.fn();
-    const { getByRole, onSound } = await render(<Tabs label="My passport" tabs={tabs} onChange={onChange} />);
+    const { getByRole, play } = await render(<Tabs label="My passport" tabs={tabs} onChange={onChange} />);
     expect(getByRole('tab', { name: 'Closed' })).toBeDisabled();
     await user.press(getByRole('tab', { name: 'Closed' }));
     await user.press(getByRole('tab', { name: 'Words' }));
     expect(onChange).not.toHaveBeenCalled();
-    expect(onSound).not.toHaveBeenCalled();
+    expect(play).not.toHaveBeenCalled();
   });
 });

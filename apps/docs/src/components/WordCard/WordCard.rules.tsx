@@ -1,6 +1,6 @@
-import { Card, Image, Stack, Text, WordCard } from '@tofygo/ui';
+import { Card, Image, Stack, Text, WordCard } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
-import { pictures } from '../../media/index.ts';
+import { pictures, words } from '../../media/index.ts';
 
 export default {
   'same-art': {
@@ -26,8 +26,8 @@ export default {
     dont: (
       <Card size="md">
         <Stack direction="horizontal" gap="sm" align="center">
-          <Text>station</Text>
-          <Image source={pictures.station} alt="" />
+          <Text>clock</Text>
+          <Image source={words.clock} alt="" />
         </Stack>
       </Card>
     ),

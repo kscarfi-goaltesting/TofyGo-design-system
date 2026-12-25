@@ -1,8 +1,8 @@
 import Animated from 'react-native-reanimated';
-import type { IconSize, IconTone } from '@tofygo/core';
-import type { IconData } from '@tofygo/icons';
+import type { IconSize, IconTone } from '@ds/core';
+import type { IconData } from '@ds/icons';
 import { Icon } from '../Icon/Icon.tsx';
-import { useTokens } from '../TofyProvider/context.ts';
+import { useTokens } from '../AppProvider/context.ts';
 import { animate, transitions, turn as fullTurn } from './motion.ts';
 
 export interface MarkProps {

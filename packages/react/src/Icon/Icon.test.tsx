@@ -1,5 +1,5 @@
-import { iconSizes } from '@tofygo/core';
-import { StarIcon } from '@tofygo/icons';
+import { iconSizes } from '@ds/core';
+import { StarIcon } from '@ds/icons';
 import { describe, expect, it } from 'vitest';
 import { canForceColors, withForcedColors } from '../../test/forced.ts';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
@@ -57,7 +57,7 @@ describe('Icon', () => {
       const { container } = await render(
         <button type="button">
           Save <Icon icon={StarIcon} tone="correct" />
-          <Icon icon={StarIcon} tone="ink" />
+          <Icon icon={StarIcon} tone="reward" />
         </button>,
       );
       const color = getComputedStyle(container.querySelector('button')!).color;

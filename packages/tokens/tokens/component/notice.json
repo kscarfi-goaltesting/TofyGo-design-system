@@ -26,7 +26,7 @@
     },
     "cushion": {
       "$type": "color",
-      "$description": "Rengi yalnızca bu küçük yastık taşır, kutunun zemini her tonda aynıdır. Yastık, durduğu kutunun zemininden her modda ayrılır",
+      "$description": "Rengi bu küçük yastık taşır; kutunun zemini yalnızca `danger` tonunda değişir. Yastık, durduğu kutunun zemininden her modda ayrılır",
       "neutral": {
         "$value": "{fill.secondary.default}"
       },
@@ -39,9 +39,9 @@
       "not-yet": {
         "$value": "{fill.not-yet.subtle}"
       },
-      "critical": {
-        "$value": "{fill.critical.default}",
-        "$description": "Kırmızı yok: önemli olan, koyu yastıkla ayrılır"
+      "danger": {
+        "$value": "{fill.danger.default}",
+        "$description": "Dolu kırmızı. Yanında hep uyarı ikonu ve başlık durur"
       }
     },
     "icon": {
@@ -58,8 +58,8 @@
       "not-yet": {
         "$value": "{icon.not-yet}"
       },
-      "critical": {
-        "$value": "{text.on-critical}"
+      "danger": {
+        "$value": "{text.on-danger}"
       }
     }
   }

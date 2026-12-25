@@ -1,8 +1,8 @@
 import { type Ref } from 'react';
 import { StyleSheet, Text, View, type HostInstance, type LayoutChangeEvent, type StyleProp, type ViewStyle } from 'react-native';
 import Animated from 'react-native-reanimated';
-import type { LetterTileSize, LetterTileStatus } from '@tofygo/core';
-import { useReducedMotion, useTokens } from '../TofyProvider/context.ts';
+import type { LetterTileSize, LetterTileStatus } from '@ds/core';
+import { useReducedMotion, useTokens } from '../AppProvider/context.ts';
 import { Lit, useLitTokens } from './lit.tsx';
 import { animate, fade, type Keyframes } from './motion.ts';
 import { PressBox } from './press.tsx';
@@ -95,7 +95,7 @@ export function LetterBox({ letter, name, status = 'idle', size = 'lg', onPress,
   return (
     <Animated.View onLayout={onLayout} style={[flight && !away && styles.flying, wave !== undefined && animate([pat(t), t.motion.place, { delay }]), style]}>
       {onPress ? (
-        <PressBox ref={ref} testID={testID} onPress={onPress} inactive={away || status === 'correct' || off} sound="letter" pressedFill="transparent" radius={radius} focusable={!away} aria-label={name} style={well}>
+        <PressBox ref={ref} testID={testID} onPress={onPress} inactive={away || status === 'correct' || off} moment="letter" pressedFill="transparent" radius={radius} focusable={!away} aria-label={name} style={well}>
           {blank}
           {face}
         </PressBox>

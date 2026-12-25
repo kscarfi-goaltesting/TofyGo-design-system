@@ -1,9 +1,9 @@
 import { Fragment } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { StepperTexts, stepState, useMessages, warnOnce, type StepperProps as CoreStepperProps, type StepState } from '@tofygo/core';
-import { CheckIcon } from '@tofygo/icons';
-import { useTokens } from '../TofyProvider/context.ts';
+import { StepperTexts, stepState, useMessages, warnOnce, type StepperProps as CoreStepperProps, type StepState } from '@ds/core';
+import { CheckIcon } from '@ds/icons';
+import { useTokens } from '../AppProvider/context.ts';
 import { ContainerScope, equalPart, useContainer, useRowItem } from '../internal/container.tsx';
 import { InkContext } from '../internal/ink.ts';
 import { Mark } from '../internal/Mark.tsx';

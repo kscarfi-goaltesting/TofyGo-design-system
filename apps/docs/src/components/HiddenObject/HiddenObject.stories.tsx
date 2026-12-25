@@ -1,5 +1,5 @@
-import type { HiddenObjectTarget } from '@tofygo/core';
-import { HiddenObject } from '@tofygo/ui';
+import type { HiddenObjectTarget } from '@ds/core';
+import { HiddenObject } from '@ds/ui';
 import { scenes } from '../../media/index.ts';
 import type { Meta, StoryObj } from '../../story.ts';
 

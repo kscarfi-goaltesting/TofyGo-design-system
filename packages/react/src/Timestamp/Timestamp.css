@@ -1,0 +1,4 @@
+/* Boyu verilmezse çevresindeki yazının boyundadır: cümlenin içinde satırın dışına çıkmaz. */
+.ds-timestamp:where(:not([data-size])) {
+  font: inherit;
+}

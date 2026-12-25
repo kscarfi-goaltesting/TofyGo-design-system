@@ -1,94 +1,94 @@
-.tg-audio-player {
+.ds-audio-player {
   position: relative;
   inline-size: 100%;
-  max-inline-size: var(--tg-audio-player-max-width-md);
+  max-inline-size: var(--ds-audio-player-max-width-md);
 }
 
-.tg-audio-player:where([data-size='lg']) {
-  max-inline-size: var(--tg-audio-player-max-width-lg);
+.ds-audio-player:where([data-size='lg']) {
+  max-inline-size: var(--ds-audio-player-max-width-lg);
 }
 
-.tg-audio-player__body {
+.ds-audio-player__body {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--tg-audio-player-gap);
+  gap: var(--ds-audio-player-gap);
 }
 
-.tg-audio-player__controls {
+.ds-audio-player__controls {
   display: flex;
-  gap: var(--tg-audio-player-gap);
+  gap: var(--ds-audio-player-gap);
   align-items: center;
   justify-content: center;
 }
 
-.tg-audio-player__message {
+.ds-audio-player__message {
   margin: 0;
-  font: var(--tg-audio-player-message);
+  font: var(--ds-audio-player-message);
   text-align: center;
   text-wrap: balance;
-  animation: tg-fade var(--tg-motion-fade) backwards;
+  animation: ds-fade var(--ds-motion-fade) backwards;
 }
 
-.tg-audio-player__extras {
+.ds-audio-player__extras {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--tg-audio-player-chip-gap);
+  gap: var(--ds-audio-player-chip-gap);
   justify-content: space-between;
 }
 
-.tg-audio-player__chip {
+.ds-audio-player__chip {
   display: inline-flex;
-  gap: var(--tg-audio-player-chip-gap);
+  gap: var(--ds-audio-player-chip-gap);
   align-items: center;
   max-inline-size: 100%;
-  min-block-size: var(--tg-audio-player-chip-height);
+  min-block-size: var(--ds-audio-player-chip-height);
   margin: 0;
-  padding: 0 var(--tg-audio-player-chip-padding);
+  padding: 0 var(--ds-audio-player-chip-padding);
   border: 0 solid transparent;
   border-radius: var(--_radius);
-  background-color: var(--tg-audio-player-chip-fill);
-  color: var(--tg-audio-player-chip-text);
-  font: var(--tg-audio-player-chip-type);
+  background-color: var(--ds-audio-player-chip-fill);
+  color: var(--ds-audio-player-chip-text);
+  font: var(--ds-audio-player-chip-type);
   font-variant-numeric: tabular-nums;
   text-align: start;
   overflow-wrap: anywhere;
-  --_radius: var(--tg-audio-player-chip-radius);
-  --_pressed: var(--tg-audio-player-chip-pressed);
+  --_radius: var(--ds-audio-player-chip-radius);
+  --_pressed: var(--ds-audio-player-chip-pressed);
 }
 
-.tg-audio-player__chevron {
+.ds-audio-player__chevron {
   display: grid;
-  transition: transform var(--tg-motion-toggle);
+  transition: transform var(--ds-motion-toggle);
 }
 
-.tg-audio-player__chevron:where([data-open]) {
+.ds-audio-player__chevron:where([data-open]) {
   transform: rotate(180deg);
 }
 
-.tg-audio-player__words {
+.ds-audio-player__words {
   margin: 0;
-  padding: var(--tg-audio-player-words-padding);
-  border-radius: var(--tg-audio-player-words-radius);
-  background-color: var(--tg-audio-player-words-fill);
-  color: var(--tg-audio-player-words-text);
-  font: var(--tg-audio-player-words-type);
+  padding: var(--ds-audio-player-words-padding);
+  border-radius: var(--ds-audio-player-words-radius);
+  background-color: var(--ds-audio-player-words-fill);
+  color: var(--ds-audio-player-words-text);
+  font: var(--ds-audio-player-words-type);
   overflow-wrap: break-word;
   white-space: pre-line;
   animation:
-    tg-rise var(--tg-motion-open) both,
-    tg-fade var(--tg-motion-fade) both;
+    ds-rise var(--ds-motion-open) both,
+    ds-fade var(--ds-motion-fade) both;
 }
 
-.tg-audio-player__words:where([data-closing]) {
-  animation: tg-fade-out var(--tg-motion-fade) both;
+.ds-audio-player__words:where([data-closing]) {
+  animation: ds-fade-out var(--ds-motion-fade) both;
 }
 
 @media (forced-colors: active) {
-  .tg-audio-player__chip {
-    border: var(--tg-line-width-control) solid ButtonText;
+  .ds-audio-player__chip {
+    border: var(--ds-line-width-control) solid ButtonText;
   }
 
-  .tg-audio-player__words {
-    border: var(--tg-line-width-control) solid CanvasText;
+  .ds-audio-player__words {
+    border: var(--ds-line-width-control) solid CanvasText;
   }
 }

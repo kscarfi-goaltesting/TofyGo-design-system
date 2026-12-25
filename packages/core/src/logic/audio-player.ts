@@ -128,7 +128,8 @@ export interface AudioPlayerOptions {
 /** Tek sesi çalar. Başka bir kelime başlayınca bu durur. */
 export function useAudioPlayer(options: AudioPlayerOptions) {
   const { source, createAudio, rate = 1, onPhaseChange, shared, gate = soundGate } = options;
-  const held = useRef<{ adapter: AudioAdapter | null; release: (() => void) | null }>({ adapter: null, release: null });
+  // `rate`: istenen son hız. Çalıcı aynı dokunuşta kurulursa durumun henüz bilmediği hızı buradan alır.
+  const held = useRef<{ adapter: AudioAdapter | null; release: (() => void) | null; rate: number }>({ adapter: null, release: null, rate: clampRate(rate) });
   const create = useLatest(createAudio);
   const [state, send] = useMachine(audioPlayer(rate), (next, previous) => {
     if (!isAudioBusy(next.phase)) {
@@ -147,7 +148,8 @@ export function useAudioPlayer(options: AudioPlayerOptions) {
     };
   }, [source, send]);
   useEffect(() => {
-    held.current.adapter?.setRate(clampRate(rate));
+    held.current.rate = clampRate(rate);
+    held.current.adapter?.setRate(held.current.rate);
     send({ type: 'rate', rate });
   }, [rate, send]);
 
@@ -167,7 +169,7 @@ export function useAudioPlayer(options: AudioPlayerOptions) {
     }
     if (current.adapter === null) {
       current.adapter = create.current(source, send);
-      current.adapter.setRate(state.rate);
+      current.adapter.setRate(current.rate);
       if (state.position > 0) current.adapter.seek(state.position);
     }
     if (state.phase === 'ended') current.adapter.seek(0);
@@ -184,14 +186,15 @@ export function useAudioPlayer(options: AudioPlayerOptions) {
       send({ type: 'seek', position });
     },
     setRate: (next: number) => {
-      held.current.adapter?.setRate(clampRate(next));
+      held.current.rate = clampRate(next);
+      held.current.adapter?.setRate(held.current.rate);
       send({ type: 'rate', rate: next });
     },
   };
 }
 
 /** Çalıcının ekrana verilen yüzü. Dinle butonu kendi sesini de, `useAudio`'nun sesini de böyle okur. */
-export function toSharedAudio({ phase, isBusy, play, pause, toggle, seek }: ReturnType<typeof useAudioPlayer>): SharedAudio {
+export function toSharedAudio({ phase, isBusy, play, pause, toggle, seek, setRate }: ReturnType<typeof useAudioPlayer>): SharedAudio {
   return {
     playing: phase === 'playing',
     loading: phase === 'loading',
@@ -199,7 +202,9 @@ export function toSharedAudio({ phase, isBusy, play, pause, toggle, seek }: Retu
     play,
     pause,
     toggle,
-    replay: () => {
+    setRate,
+    replay: (speed) => {
+      if (speed) setRate(speed === 'slow' ? audioRates[0] : 1);
       if (phase !== 'error') seek(0);
       if (!isBusy) play();
     },

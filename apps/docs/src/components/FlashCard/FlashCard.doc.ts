@@ -11,11 +11,11 @@ export default {
   anatomy: {
     story: 'WithAudio',
     parts: [
-      { name: 'Kart', selector: '.tg-flash-card__card', text: 'Tek renkli büyük yüzey. Sağ alt köşesinden pati izi taşar.' },
-      { name: 'Çizim', selector: '.tg-flash-card__face .tg-word-face__art', text: 'Kelimenin çizimi. Çalarken kalkar.' },
-      { name: 'Kelime', selector: '.tg-flash-card__face .tg-word-face__text', text: 'Öğretilen kelime, Atkinson ile.' },
-      { name: 'Dönme işareti', selector: '.tg-flash-card__hint', text: 'Kartın arkası olduğunu gösterir.' },
-      { name: 'Dinle butonu', selector: '.tg-flash-card__audio', text: 'İki yüzde de aynı yerdedir. Kartı çevirmez.' },
+      { name: 'Kart', selector: '.ds-flash-card__card', text: 'Tek renkli büyük yüzey. Sağ alt köşesinden pati izi taşar.' },
+      { name: 'Çizim', selector: '.ds-flash-card__face .ds-word-face__art', text: 'Kelimenin çizimi. Çalarken kalkar.' },
+      { name: 'Kelime', selector: '.ds-flash-card__face .ds-word-face__text', text: 'Öğretilen kelime, Atkinson ile.' },
+      { name: 'Dönme işareti', selector: '.ds-flash-card__hint', text: 'Kartın arkası olduğunu gösterir.' },
+      { name: 'Dinle butonu', selector: '.ds-flash-card__audio', text: 'İki yüzde de aynı yerdedir. Kartı çevirmez.' },
     ],
   },
   rules: [

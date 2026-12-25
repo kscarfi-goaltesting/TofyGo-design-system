@@ -1,6 +1,6 @@
-import { listItemSizes } from '@tofygo/core';
-import { ListeningIcon, ReadingIcon, SpeakingIcon, WritingIcon } from '@tofygo/icons';
-import { ActivityRow, Card, List, Stack } from '@tofygo/ui';
+import { listItemSizes } from '@ds/core';
+import { ListeningIcon, ReadingIcon, SpeakingIcon, WritingIcon } from '@ds/icons';
+import { ActivityRow, Card, List, Stack } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const meta = {

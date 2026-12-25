@@ -1,7 +1,7 @@
 ---
 description: "Birkaç seçenekten yalnızca birini seçtirir."
 icon: pen-to-square
-tone: lilac
+tone: calm
 keywords:
   - "RadioGroup"
   - "radyo düğmesi tek seçim seçenekler"
@@ -66,7 +66,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/radio-group/start-with-one-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/radio-group/start-with-one-yap.webp" alt="Yap: En çok seçilen hazır geliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/radio-group/start-with-one-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/radio-group/start-with-one-yap.png" alt="Yap: En çok seçilen hazır geliyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** En çok seçilen hazır geliyor.
@@ -76,7 +76,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/radio-group/start-with-one-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/radio-group/start-with-one-yapma.webp" alt="Yapma: Her seçenek boş, kişi her seferinde seçiyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/radio-group/start-with-one-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/radio-group/start-with-one-yapma.png" alt="Yapma: Her seçenek boş, kişi her seferinde seçiyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Her seçenek boş, kişi her seferinde seçiyor.
@@ -90,7 +90,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/radio-group/all-answers-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/radio-group/all-answers-yap.webp" alt="Yap: Her cevaba yer var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/radio-group/all-answers-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/radio-group/all-answers-yap.png" alt="Yap: Her cevaba yer var."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Her cevaba yer var.
@@ -100,7 +100,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/radio-group/all-answers-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/radio-group/all-answers-yapma.webp" alt="Yapma: Bazı çocuklara uyan seçenek yok."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/radio-group/all-answers-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/radio-group/all-answers-yapma.png" alt="Yapma: Bazı çocuklara uyan seçenek yok."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Bazı çocuklara uyan seçenek yok.
@@ -114,7 +114,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/radio-group/tell-apart-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/radio-group/tell-apart-yap.webp" alt="Yap: Seçenekler farkını söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/radio-group/tell-apart-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/radio-group/tell-apart-yap.png" alt="Yap: Seçenekler farkını söylüyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Seçenekler farkını söylüyor.
@@ -124,7 +124,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/radio-group/tell-apart-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/radio-group/tell-apart-yapma.webp" alt="Yapma: Seçenekler sayı ve harf."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/radio-group/tell-apart-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/radio-group/tell-apart-yapma.png" alt="Yapma: Seçenekler sayı ve harf."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Seçenekler sayı ve harf.
@@ -140,7 +140,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/radio-group/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/radio-group/parcalar.webp" alt="RadioGroup bileşeninin numaralı parçaları: 1 Soru, 2 Yuvarlak, 3 Seçenek, 4 Açıklama"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/radio-group/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/radio-group/parcalar.png" alt="RadioGroup bileşeninin numaralı parçaları: 1 Soru, 2 Yuvarlak, 3 Seçenek, 4 Açıklama"></picture></figure>
 
 {% endcolumn %}
 
@@ -170,7 +170,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Boş hâl** | `value={null}` hiçbirini seçmez. Seçildikten sonra kişi boşaltamaz. |
 | **Dar kap** | Yatay dizi sığarsa tek satırdır, sığmazsa hepsi alt alta iner. Bir satırda iki, altında bir seçenek kalmaz. |
 | **Uzun metin** | Alt satıra iner. Yuvarlak ilk satırın hizasında kalır. |
-| **Hata hâli** | `message` grubun altına gelir. `not-yet` seçimin tamamını çerçeveler, `correct` yalnızca seçileni yeşile boyar. Seçim silinmez. |
+| **Hata hâli** | `message` grubun altına gelir. `not-yet` ve `danger` seçimin tamamını çerçeveler, `correct` yalnızca seçileni yeşile boyar. Seçim silinmez. |
 
 ## Hareket
 
@@ -334,10 +334,11 @@ export default function Example() {
 | `onChange` | `(value: string) => void` |  | Değer değişince yeni değerle çalışır. Boş başlayan seçim web'de form sıfırlanınca boşalır ama burada haber verilmez. Değeri uygulama tutuyorsa onu formun `onReset` olayında boşalt. |
 | `orientation` | `'vertical' \| 'horizontal'` | `'vertical'` | Yatay dizi dar kapta alt alta iner. |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
+| `name` | `string` |  | Formdaki adı. `Form` hatayı bu ada göre alana götürür; web'de gönderilen değerin de adıdır. |
 | `hideLabel` | `boolean` |  | Etiketi görünmez yapar, ekran okuyucuya bırakır. Yalnızca anlamı çevresinden belli olan alanda. |
 | `description` | `string` |  | Etiketin altındaki kısa açıklama. Yazmaya başlamadan önce okunur. |
 | `message` | `string` |  | Alanın altındaki cümle. `status` ile birlikte sonucu ve ne yapılacağını söyler. |
-| `status` | `'default' \| 'correct' \| 'not-yet'` | `'default'` | Alanın sonucu. Kenar rengiyle birlikte ikon da değişir. |
+| `status` | `'default' \| 'correct' \| 'not-yet' \| 'danger'` | `'default'` | Alanın sonucu. Kenar rengiyle birlikte ikon da değişir. Hata yetişkinde `danger`, çocukta `not-yet` olur. |
 | `optional` | `boolean` |  | Boş bırakılabiliyorsa etiketin yanına "optional" yazar. Zorunlu alan yıldızla işaretlenmez. |
 | `disabled` | `boolean` |  | Şu an kullanılamıyor. Yazısı okunur kalır. |
 | `readOnly` | `boolean` |  | Değer okunur ve kopyalanır, değiştirilmez. |

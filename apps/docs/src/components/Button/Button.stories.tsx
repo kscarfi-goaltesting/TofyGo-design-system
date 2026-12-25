@@ -1,7 +1,8 @@
-import { buttonVariants, controlSizes } from '@tofygo/core';
-import { ArrowRightIcon, DownloadIcon, ListenIcon, TrashIcon } from '@tofygo/icons';
-import { Button, Stack, Surface, Text } from '@tofygo/ui';
+import { buttonVariants, controlSizes } from '@ds/core';
+import { ArrowRightIcon, DownloadIcon, ListenIcon, TrashIcon } from '@ds/icons';
+import { Button, Stack, Surface, Text } from '@ds/ui';
 import { AdultOnly } from '../../adult-only.tsx';
+import { inPill } from '../../pill.tsx';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const meta = {
@@ -20,12 +21,12 @@ export const Quiet: Story = { args: { variant: 'quiet', children: 'Skip' } };
 export const Accent: Story = {
   args: { variant: 'accent', children: 'Press' },
   render: (args) => (
-    <Surface tone="passport" rounded>
+    <Surface tone="brand" rounded>
       <Button {...args} />
     </Surface>
   ),
 };
-export const Critical: Story = { args: { variant: 'critical', children: 'Delete account', icon: TrashIcon }, parameters: { audience: 'adult' } };
+export const Danger: Story = { args: { variant: 'danger', children: 'Delete account', icon: TrashIcon }, parameters: { audience: 'adult' } };
 export const WithIcon: Story = { args: { icon: ArrowRightIcon, iconPosition: 'end', children: 'Next' } };
 export const Loading: Story = { args: { loading: true, loadingLabel: 'Saving…', children: 'Save' } };
 export const Disabled: Story = { args: { disabled: true } };
@@ -36,7 +37,7 @@ export const Overview: Story = {
   render: () => (
     <Stack gap="lg">
       <Stack direction="horizontal" gap="sm" wrap>
-        {buttonVariants.filter((variant) => variant !== 'critical').map((variant) => (
+        {buttonVariants.filter((variant) => variant !== 'danger').map((variant) => (
           <Button key={variant} variant={variant}>
             {variant}
           </Button>
@@ -75,10 +76,15 @@ export const Overview: Story = {
       </Stack>
       <AdultOnly>
         <Stack direction="horizontal" gap="sm" wrap>
-          <Button variant="critical">critical</Button>
+          <Button variant="danger" icon={TrashIcon}>
+            Delete class 4B
+          </Button>
           <Button size="xs">xs</Button>
         </Stack>
       </AdultOnly>
     </Stack>
   ),
 };
+
+/** Genel bakışın tamamı hap biçimde. */
+export const Pill: Story = { ...Overview, decorators: inPill };

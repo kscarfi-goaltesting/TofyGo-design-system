@@ -1,4 +1,4 @@
-import { Calendar, DatePicker, Stack, Text, TextField } from '@tofygo/ui';
+import { Calendar, DatePicker, Stack, Text, TextField } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 const heard = (label: string) => (

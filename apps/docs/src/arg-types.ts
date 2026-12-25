@@ -1,4 +1,4 @@
-import types from 'virtual:tofygo/arg-types';
+import types from 'virtual:ds/arg-types';
 
 interface Context { title: string; initialArgs: Record<string, unknown>; argTypes: Record<string, object> }
 

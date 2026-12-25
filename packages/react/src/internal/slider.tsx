@@ -1,6 +1,5 @@
 import { useEffect, useEffectEvent, useId, useRef, useState, type CSSProperties, type PointerEvent } from 'react';
-import { nearestThumb, ratioOf, sliderNotches, sliderValue, useSliderMoves, type SliderLimits, type SliderSize } from '@tofygo/core';
-import { useEffects } from '../TofyProvider/context.ts';
+import { nearestThumb, ratioOf, sliderNotches, sliderValue, useSliderMoves, useMoment, type SliderLimits, type SliderSize } from '@ds/core';
 import { cx } from './cx.ts';
 import { useFormField } from './form-field.ts';
 import type { WebFieldProps, WebProps } from './web-props.ts';
@@ -44,7 +43,7 @@ interface Grab {
  */
 export function SliderBox({ label, names, values, onChange, onChangeEnd, onReset, limits, format, text, size, disabled, name, form, testID, className, id, ref }: SliderBoxProps) {
   const root = useId();
-  const effects = useEffects();
+  const moment = useMoment();
   const lane = useRef<HTMLDivElement>(null);
   const inputs = useRef<(HTMLInputElement | null)[]>([]);
   const grab = useRef<Grab | null>(null);
@@ -59,7 +58,7 @@ export function SliderBox({ label, names, values, onChange, onChangeEnd, onReset
 
   const measure = () => {
     const box = lane.current!.getBoundingClientRect();
-    const thumb = lane.current!.querySelector<HTMLElement>('.tg-slider__thumb')!.offsetWidth;
+    const thumb = lane.current!.querySelector<HTMLElement>('.ds-slider__thumb')!.offsetWidth;
     return { from: box.left + thumb / 2, length: Math.max(1, box.width - thumb), reach: inputs.current[0]!.offsetWidth / 2 };
   };
   const follow = (now: Grab, x: number) => {
@@ -73,7 +72,7 @@ export function SliderBox({ label, names, values, onChange, onChangeEnd, onReset
     const ratio = Math.min(ratios[thumb + 1] ?? 1, Math.max(ratios[thumb - 1] ?? 0, (x - now.offset - from) / length));
     setHeld({ thumb, ratio });
     // Az adımlı kaydırıcıda her adım elde hissedilir.
-    if (moves.move(thumb, sliderValue(ratio, limits)) && notches.length > 0) effects.haptic('tap');
+    if (moves.move(thumb, sliderValue(ratio, limits)) && notches.length > 0) moment('step');
   };
   const begin = (now: Grab, node: HTMLElement, x: number) => {
     now.active = true;
@@ -82,7 +81,7 @@ export function SliderBox({ label, names, values, onChange, onChangeEnd, onReset
     follow(now, x);
   };
   const settle = () => {
-    if (moves.settle()) effects.sound('select');
+    if (moves.settle()) moment('select');
   };
   const release = (event: PointerEvent<HTMLElement>, canceled: boolean) => {
     const now = grab.current;
@@ -97,24 +96,24 @@ export function SliderBox({ label, names, values, onChange, onChangeEnd, onReset
   };
 
   return (
-    <div ref={useFormField(onReset, [ref])} id={id} role={names && 'group'} aria-labelledby={names && `${root}label`} className={cx('tg-slider', className)} data-size={size} data-disabled={disabled || undefined} data-testid={testID}>
-      <div className="tg-slider__head">
+    <div ref={useFormField(onReset, [ref])} id={id} role={names && 'group'} aria-labelledby={names && `${root}label`} className={cx('ds-slider', className)} data-size={size} data-disabled={disabled || undefined} data-testid={testID}>
+      <div className="ds-slider__head">
         {names ? (
-          <span id={`${root}label`} className="tg-slider__label">
+          <span id={`${root}label`} className="ds-slider__label">
             {label}
           </span>
         ) : (
-          <label htmlFor={`${root}0`} className="tg-slider__label">
+          <label htmlFor={`${root}0`} className="ds-slider__label">
             {label}
           </label>
         )}
-        <span className="tg-slider__value" aria-hidden="true">
+        <span className="ds-slider__value" aria-hidden="true">
           {text}
         </span>
       </div>
       <div
         ref={lane}
-        className="tg-slider__lane"
+        className="ds-slider__lane"
         data-moving={held ? 'drag' : settling ? 'settle' : undefined}
         style={{ '--_start': start, '--_end': end } as CSSProperties}
         // Odağı topuz alır, yazı seçilmez.
@@ -140,12 +139,12 @@ export function SliderBox({ label, names, values, onChange, onChangeEnd, onReset
         onPointerUp={(event) => release(event, false)}
         onPointerCancel={(event) => release(event, true)}
       >
-        <span className="tg-slider__track">
-          <span className="tg-slider__fill" />
-          {names && <span className="tg-slider__cover" />}
+        <span className="ds-slider__track">
+          <span className="ds-slider__fill" />
+          {names && <span className="ds-slider__cover" />}
         </span>
         {notches.map((at) => (
-          <span key={at} className="tg-slider__notch" data-full={(at >= start && at <= end) || undefined} style={{ '--_at': at } as CSSProperties} />
+          <span key={at} className="ds-slider__notch" data-full={(at >= start && at <= end) || undefined} style={{ '--_at': at } as CSSProperties} />
         ))}
         {values.map((value, index) => (
           <Thumb
@@ -166,7 +165,7 @@ export function SliderBox({ label, names, values, onChange, onChangeEnd, onReset
             disabled={disabled}
             onMove={(next) => {
               setSettling(false);
-              if (moves.move(index, next) && notches.length > 0) effects.haptic('tap');
+              if (moves.move(index, next) && notches.length > 0) moment('step');
             }}
             onSettle={settle}
           />
@@ -217,7 +216,7 @@ function Thumb({ id, attach, name, form, label, value, text, limits: { min, max,
         type="range"
         name={name}
         form={form}
-        className="tg-slider__input"
+        className="ds-slider__input"
         style={place}
         min={min}
         max={max}
@@ -233,8 +232,8 @@ function Thumb({ id, attach, name, form, label, value, text, limits: { min, max,
         onKeyUp={release}
         onBlur={release}
       />
-      <span className="tg-slider__rail" data-held={held || undefined} style={place}>
-        <span className="tg-slider__thumb" />
+      <span className="ds-slider__rail" data-held={held || undefined} style={place}>
+        <span className="ds-slider__thumb" />
       </span>
     </>
   );

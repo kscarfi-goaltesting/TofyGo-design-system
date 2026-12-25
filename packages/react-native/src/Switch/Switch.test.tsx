@@ -7,15 +7,17 @@ const user = userEvent.setup();
 describe('Switch', () => {
   it('anahtar olarak okunur, dokununca döner, sesleri ayrıdır', async () => {
     const onChange = jest.fn();
-    const { getByRole, onSound } = await render(<Switch label="Sound" description="Tofy talks out loud." onChange={onChange} />);
+    const { getByRole, play } = await render(<Switch label="Sound" description="Stories are read out loud." onChange={onChange} />);
     const row = getByRole('switch', { name: 'Sound' });
     expect(row).not.toBeChecked();
-    expect(row.props.accessibilityHint).toBe('Tofy talks out loud.');
+    expect(row.props.accessibilityHint).toBe('Stories are read out loud.');
     await user.press(row);
     expect(getByRole('switch')).toBeChecked();
     await user.press(row);
     expect(onChange.mock.calls).toEqual([[true], [false]]);
-    expect(onSound.mock.calls).toEqual([['switch-on'], ['switch-off']]);
+    expect(play.mock.calls).toEqual([['switch-on'], ['switch-off']]);
+    // Ses değişiklikten sonra istenir: efektleri açan anahtarın kendi sesi de duyulur.
+    expect(play.mock.invocationCallOrder[0]).toBeGreaterThan(onChange.mock.invocationCallOrder[0]!);
   });
 
   it('kapalıyken dönmez', async () => {

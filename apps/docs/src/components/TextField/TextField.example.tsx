@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Stack, TextField } from '@tofygo/ui';
+import { Button, Stack, TextField } from '@ds/ui';
 
 export default function Example() {
   const [name, setName] = useState('');
@@ -14,7 +14,7 @@ export default function Example() {
         value={name}
         onChange={setName}
         onSubmit={() => setAsked(true)}
-        status={missing ? 'not-yet' : undefined}
+        status={missing ? 'danger' : undefined}
         message={missing ? 'Write a name first, like Class 4B.' : undefined}
       />
       <Button onPress={() => setAsked(true)}>Save</Button>

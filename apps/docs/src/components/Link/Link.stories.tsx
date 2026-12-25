@@ -1,4 +1,5 @@
-import { Card, Link, Stack, Text, TofyProvider } from '@tofygo/ui';
+import { TrashIcon } from '@ds/icons';
+import { Card, Link, Stack, Text, AppProvider } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const go = () => {};
@@ -32,6 +33,12 @@ export const External: Story = {
   parameters: { audience: 'adult' },
 };
 
+/** Silme sayfasına götürür. Silmenin kendisi orada, butonla yapılır. */
+export const Danger: Story = {
+  args: { tone: 'danger', icon: TrashIcon, standalone: true, children: 'Delete the account', href: '#delete' },
+  parameters: { audience: 'adult' },
+};
+
 /** Cümlenin içinde ve tek başına, uygulamanın içinde ve dışında. */
 export const Overview: Story = {
   parameters: { audit },
@@ -50,7 +57,7 @@ export const Overview: Story = {
           </Link>
         </Stack>
       </Card>
-      <TofyProvider audience="adult">
+      <AppProvider audience="adult">
         <Card>
           <Stack gap="xs">
             <Text>
@@ -74,9 +81,12 @@ export const Overview: Story = {
             <Link standalone external href="https://example.com/contact">
               Contact us
             </Link>
+            <Link standalone tone="danger" icon={TrashIcon} href="#delete" onPress={go}>
+              Delete the account
+            </Link>
           </Stack>
         </Card>
-      </TofyProvider>
+      </AppProvider>
     </Stack>
   ),
 };

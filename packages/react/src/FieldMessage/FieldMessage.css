@@ -1,0 +1,10 @@
+/* Cümlenin rengi, ikonu ve kendi üst payı `internal/field.css` içindedir. */
+.ds-field-message {
+  display: block;
+  font: var(--ds-type-helper);
+}
+
+/* Dizinin boşluğunu geri verir: boşken yer açılmaz, cümle gelince kontrolden hazır alandaki kadar uzak durur. */
+:where(.ds-stack[data-direction='vertical']:not([data-from])) > .ds-field-message {
+  margin-block-start: calc(-1 * var(--_gap));
+}

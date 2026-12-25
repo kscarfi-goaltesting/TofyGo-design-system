@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { wordCardStatuses } from '@tofygo/core';
-import { Grid, Stack, TofyProvider, WordCard } from '@tofygo/ui';
+import { wordCardStatuses } from '@ds/core';
+import { Grid, Stack, AppProvider, WordCard } from '@ds/ui';
 import { words } from '../../media/index.ts';
 import { pretendAudio } from '../../media/pretend-audio.ts';
 import type { Meta, StoryObj } from '../../story.ts';
@@ -10,7 +10,7 @@ const meta = {
   title: 'Bileşenler/Oyun/WordCard',
   component: WordCard,
   args: { text: 'umbrella', word: 'umbrella' },
-  decorators: [(Story) => <TofyProvider createAudio={pretendAudio}>{Story()}</TofyProvider>],
+  decorators: [(Story) => <AppProvider createAudio={pretendAudio}>{Story()}</AppProvider>],
   parameters: { center: true },
 } satisfies Meta<typeof WordCard>;
 export default meta;

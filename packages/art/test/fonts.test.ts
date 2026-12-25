@@ -1,146 +1,124 @@
-import assert from 'node:assert/strict'
-import { existsSync, readFileSync, statSync } from 'node:fs'
-import { extname, join } from 'node:path'
-import { test } from 'node:test'
-import subsetFont from 'subset-font'
-import { brandAvailable, packageRoot, readKit } from '../build/brand.ts'
-import { openBrowser } from '../build/browser.ts'
-import { extendedCharacters, fallbackFamily, fontFaces } from '../build/fonts.ts'
-import { readFont, type SfntFont } from '../build/sfnt.ts'
+// Fontlar: harfler tam mı, telif satırı duruyor mu, yazı inince satır kayar mı, ne kadar ağır? Her marka ayrı denetlenir.
+// eslint-disable-next-line @typescript-eslint/triple-slash-reference -- `subset-font` kendi türleriyle gelmez
+/// <reference path="../../brand/build/subset-font.d.ts" />
+import assert from 'node:assert/strict';
+import { readFileSync, statSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { join } from 'node:path';
+import { after, test } from 'node:test';
+import { extendedCharacters, fallbackFamily } from '../../brand/build/fonts.ts';
+import { brandIds, readBrand } from '../../brand/build/read.ts';
+import { readFont, type SfntFont } from '../../brand/build/sfnt.ts';
+import { outputOf } from '../../brand/build/write.ts';
+import { openBrowser } from '../../brand/build/canvas.ts';
 
-const folder = join(packageRoot, 'assets/font')
-const css = readFileSync(join(folder, 'fonts.css'), 'utf8')
-const open = async (file: string): Promise<SfntFont> =>
-  readFont(await subsetFont(readFileSync(join(folder, file)), '', { targetFormat: 'sfnt', keepAllGlyphs: true }))
+// Alt küme aracı font aracının bağımlılığıdır, onun yerinden alınır.
+const subsetFont = createRequire(new URL('../../brand/build/fonts.ts', import.meta.url))('subset-font') as (typeof import('subset-font'))['default'];
 
-const required = 'İıŞşĞğÇçÖöÜüâîûéñß“”’…–×'
-/** Fontun özgün dosyasında hiç bulunmayan işaretler. Ok yerine ikon kullanılır; ₺ sistem yazısıyla çıkar. */
-const notInSource: Readonly<Record<string, string>> = {
-  'Baloo 2': '↔✓',
-  'Atkinson Hyperlegible Next': '→←↑↓↔✓₺′″',
-}
-const lacking = (font: SfntFont, text: string): string[] => [...text].filter((c) => !font.codepoints.has(c.codePointAt(0) as number))
+const letters = 'İıŞşĞğÇçÖöÜüâîûéñß“”’…–×';
+const keyboard = Array.from({ length: 95 }, (_, index) => String.fromCharCode(32 + index)).join('');
+const lacking = (font: SfntFont, text: string): string[] => [...text].filter((letter) => !font.codepoints.has(letter.codePointAt(0)!));
 
-test('ilk inen dosyada Türkçe, İngilizce ve Batı Avrupa harfleri tam', async () => {
-  const keyboard = Array.from({ length: 95 }, (_, i) => String.fromCharCode(32 + i)).join('')
-  for (const face of fontFaces) assert.deepEqual(lacking(await open(`${face.file}.woff2`), required + keyboard), [], face.file)
-})
+const { browser, pages: [page] } = await openBrowser();
+after(() => browser.close());
 
-test('ek dosya öteki Latin harflerini taşır', async () => {
-  for (const face of fontFaces) assert.deepEqual(lacking(await open(`${face.file}-ext.woff2`), 'ąćęłńśźżčěřšůžőűățșāēīūģķļņ'), [], face.file)
-})
+for (const id of brandIds()) {
+  const { faces } = readBrand(id).fonts;
+  const folder = join(outputOf(id, 'art'), 'assets/font');
+  const css = readFileSync(join(folder, 'fonts.css'), 'utf8');
+  /** WOFF2 dosyasını, harfleri okunabilsin diye TrueType'a çevirir. */
+  const open = async (file: string): Promise<SfntFont> => readFont(await subsetFont(readFileSync(join(folder, file)), '', { targetFormat: 'sfnt', keepAllGlyphs: true }));
 
-test('native dosyada bütün Latin harfleri var', () => {
-  for (const face of fontFaces) {
-    const bytes = readFileSync(join(folder, 'native', `${face.file}.ttf`))
-    assert.equal(bytes.readUInt32BE(0), 0x00010000, `${face.file} TrueType değil`)
-    assert.deepEqual(lacking(readFont(bytes), required + 'ąćęłńśźżčěřšůžőűățș'), [], face.file)
-  }
-})
+  test(`${id}: ilk inen dosyada Türkçe, İngilizce ve Batı Avrupa harfleri tam`, async () => {
+    for (const { file } of faces) assert.deepEqual(lacking(await open(`${file}.woff2`), letters + keyboard), [], file);
+  });
 
-test('özgün fontta olmayan işaretlerin listesi güncel', { skip: brandAvailable() ? false : 'Marka deposu bu makinede yok.' }, () => {
-  for (const face of fontFaces) {
-    const text = notInSource[face.family] as string
-    assert.deepEqual(lacking(readFont(readKit(face.source)), text), [...text], `${face.family} güncellenmiş; belgeyi de güncelle.`)
-  }
-})
+  test(`${id}: ek dosya öteki Latin harflerini taşır`, async () => {
+    for (const { file } of faces) assert.deepEqual(lacking(await open(`${file}-ext.woff2`), 'ąćęłńśźżčěřšůžőűățșāēīūģķļņ'), [], file);
+  });
 
-test('ağırlık bütçesi: ilk yükleme en çok 55 KB', () => {
-  const size = (file: string): number => statSync(join(folder, file)).size
-  const first = fontFaces.reduce((sum, face) => sum + size(`${face.file}.woff2`), 0)
-  const extra = fontFaces.reduce((sum, face) => sum + size(`${face.file}-ext.woff2`), 0)
-  const native = fontFaces.reduce((sum, face) => sum + size(`native/${face.file}.ttf`), 0)
-  assert.ok(first <= 55_000, `ilk yükleme ${first}`)
-  assert.ok(first + extra <= 65_000, `ek harflerle ${first + extra}`)
-  assert.ok(native <= 200_000, `native ${native}`)
-})
-
-test('fonts.css: her yüz swap ile iner, dosyası yerindedir, harf aralıkları çakışmaz', () => {
-  const blocks = [...css.matchAll(/@font-face \{([^}]+)\}/g)].map(([, body]) => body as string)
-  const web = blocks.filter((block) => block.includes('url('))
-  assert.equal(web.length, 6)
-  for (const block of web) {
-    assert.match(block, /font-display: swap;/)
-    const file = /url\("\.\/([^"]+)"\)/.exec(block)?.[1] as string
-    assert.equal(extname(file), '.woff2')
-    assert.ok(existsSync(join(folder, file)), file)
-  }
-  const codes = (block: string): Set<number> => {
-    const set = new Set<number>()
-    for (const [, first, last] of block.matchAll(/U\+([0-9A-F]+)(?:-([0-9A-F]+))?/g)) {
-      for (let code = parseInt(first as string, 16); code <= parseInt((last ?? first) as string, 16); code += 1) set.add(code)
+  test(`${id}: native dosya TrueType'tır ve bütün Latin harfleri içindedir`, () => {
+    for (const { file } of faces) {
+      const bytes = readFileSync(join(folder, 'native', `${file}.ttf`));
+      assert.equal(bytes.readUInt32BE(0), 0x00010000, `${file} TrueType değil`);
+      assert.deepEqual(lacking(readFont(bytes), `${letters}ąćęłńśźżčěřšůžőűățș`), [], file);
     }
-    return set
-  }
-  for (const face of fontFaces) {
-    const [base, extended] = web.filter((block) => block.includes(`./${face.file}`)).map(codes) as [Set<number>, Set<number>]
-    assert.ok([...required].every((c) => base.has(c.codePointAt(0) as number)), face.file)
-    assert.deepEqual([...extended].filter((code) => base.has(code)), [], face.file)
-    assert.ok(extended.size > 60 && extended.size <= [...extendedCharacters].length)
-  }
-  for (const family of new Set(fontFaces.map((face) => face.family))) {
-    assert.ok(css.includes(`font-family: "${family}";`))
-    assert.ok(css.includes(`font-family: "${fallbackFamily(family)}";`))
-  }
-})
+  });
 
-test('font inince yazının genişliği en çok %4 değişir, satırlar yerinde kalır', async (t) => {
-  const { browser, page } = await openBrowser()
-  t.after(() => browser.close())
-  const sentences = [
-    'Listen once more. Which one is the bus?',
-    'Çocuğun bugün okuduğu ve dinlediği kelimeler burada durur. Hesabını dilediğin zaman silebilirsin.',
-    'New word! Tap the picture and say it. Take your time.',
-    'Ders yaklaşık on dakika sürer. Yeni bir şehir açıldığında sana haber veririz.',
-  ]
-  await page.route('http://art.test/**', async (route) => {
-    const path = new URL(route.request().url()).pathname
-    if (path === '/') return route.fulfill({ contentType: 'text/html', body: '<!doctype html><link rel="stylesheet" href="/fonts.css"><body></body>' })
-    return route.fulfill({ body: readFileSync(join(folder, path)), contentType: path.endsWith('.css') ? 'text/css' : 'font/woff2' })
-  })
-  await page.goto('http://art.test/')
-  const rows = await page.evaluate(
-    async ([faces, texts]) => {
-      const available = await Promise.all(
-        faces.map((face) => document.fonts.load(`${face.weight} 18px "${face.family} Fallback"`).then((list) => list.length > 0, () => false)),
-      )
-      const box = (family: string, weight: number, text: string): { width: number; height: number; line: number } => {
-        const span = document.createElement('span')
-        span.style.cssText = `font:${weight} 18px/normal ${family};white-space:nowrap;display:inline-block`
-        span.textContent = text
-        const block = document.createElement('p')
-        block.style.cssText = `font:${weight} 18px/normal ${family};width:326px;margin:0`
-        block.textContent = text
-        document.body.append(span, block)
-        const result = { width: span.getBoundingClientRect().width, height: block.getBoundingClientRect().height, line: span.getBoundingClientRect().height }
-        span.remove()
-        block.remove()
-        return result
-      }
-      const found = []
-      for (const [i, face] of faces.entries()) {
-        await document.fonts.load(`${face.weight} 18px "${face.family}"`, texts.join(''))
-        for (const text of texts) {
-          found.push({
-            face: face.file,
-            available: available[i] as boolean,
-            text,
-            real: box(`"${face.family}"`, face.weight, text),
-            fallback: box(`"${face.family} Fallback"`, face.weight, text),
-          })
+  test(`${id}: ağırlık bütçesi: ilk yükleme en çok 55 KB`, () => {
+    const total = (nameOf: (file: string) => string): number => faces.reduce((sum, { file }) => sum + statSync(join(folder, nameOf(file))).size, 0);
+    const first = total((file) => `${file}.woff2`);
+    const extended = total((file) => `${file}-ext.woff2`);
+    const native = total((file) => `native/${file}.ttf`);
+    assert.ok(first <= 55_000, `ilk yükleme ${first} bayt`);
+    assert.ok(first + extended <= 65_000, `ek harflerle ${first + extended} bayt`);
+    assert.ok(native <= 200_000, `native ${native} bayt`);
+  });
+
+  test(`${id}: fonts.css: her yüz swap ile iner, dosyası yerindedir, harf aralıkları çakışmaz`, () => {
+    const web = [...css.matchAll(/@font-face \{([^}]+)\}/g)].map(([, body]) => body!).filter((body) => body.includes('url('));
+    const files = web.map((block) => /url\("\.\/([^"]+)"\)/.exec(block)?.[1]);
+    assert.deepEqual(files, faces.flatMap(({ file }) => [`${file}.woff2`, `${file}-ext.woff2`]));
+    for (const block of web) assert.match(block, /font-display: swap;/);
+    const codes = (block: string): Set<number> => {
+      const set = new Set<number>();
+      for (const [, first, last = first] of block.matchAll(/U\+([0-9A-F]+)(?:-([0-9A-F]+))?/g)) for (let code = parseInt(first!, 16); code <= parseInt(last!, 16); code += 1) set.add(code);
+      return set;
+    };
+    faces.forEach(({ file, family }, index) => {
+      const [base, extended] = [codes(web[index * 2]!), codes(web[index * 2 + 1]!)];
+      assert.ok([...letters].every((letter) => base.has(letter.codePointAt(0)!)), file);
+      assert.deepEqual([...extended].filter((code) => base.has(code)), [], file);
+      assert.ok(extended.size > 60 && extended.size <= [...extendedCharacters].length, `${file}: ek dosyada ${extended.size} harf`);
+      for (const name of [family, fallbackFamily(family)]) assert.ok(css.includes(`font-family: "${name}";`), name);
+    });
+  });
+
+  test(`${id}: font inince yazının genişliği en çok %4 değişir, satırlar yerinde kalır`, async (t) => {
+    const sentences = [
+      'Listen once more. Which one is the bus?',
+      'Çocuğun bugün okuduğu ve dinlediği kelimeler burada durur. Hesabını dilediğin zaman silebilirsin.',
+      'New word! Tap the picture and say it. Take your time.',
+      'Ders yaklaşık on dakika sürer. Yeni bir şehir açıldığında sana haber veririz.',
+    ];
+    const site = `http://${id}.test/`;
+    await page.route(`${site}**`, async (route) => {
+      const path = new URL(route.request().url()).pathname;
+      if (path === '/') return route.fulfill({ contentType: 'text/html', body: '<!doctype html><link rel="stylesheet" href="/fonts.css"><body></body>' });
+      return route.fulfill({ body: readFileSync(join(folder, path)), contentType: path.endsWith('.css') ? 'text/css' : 'font/woff2' });
+    });
+    await page.goto(site);
+    const rows = await page.evaluate(
+      async ([list, texts]) => {
+        const box = (family: string, weight: number, text: string): { width: number; height: number; line: number } => {
+          const [span, block] = [document.createElement('span'), document.createElement('p')];
+          span.style.cssText = `font:${weight} 18px/normal "${family}";white-space:nowrap;display:inline-block`;
+          block.style.cssText = `font:${weight} 18px/normal "${family}";width:326px;margin:0`;
+          for (const element of [span, block]) element.textContent = text;
+          document.body.append(span, block);
+          const [one, all] = [span.getBoundingClientRect(), block.getBoundingClientRect()];
+          span.remove();
+          block.remove();
+          return { width: one.width, height: all.height, line: one.height };
+        };
+        const found = [];
+        for (const { file, family, fallback, weight } of list) {
+          const available = await document.fonts.load(`${weight} 18px "${fallback}"`).then((loaded) => loaded.length > 0, () => false);
+          await document.fonts.load(`${weight} 18px "${family}"`, texts.join(''));
+          for (const text of texts) found.push({ file, available, text, real: box(family, weight, text), instead: box(fallback, weight, text) });
         }
-      }
-      return found
-    },
-    [fontFaces.map(({ file, family, weight }) => ({ file, family, weight })), sentences] as const,
-  )
-  if (rows.some((row) => !row.available)) return t.skip('Bu makinede Arial ya da eş ölçülü bir font yok.')
-  for (const { face, text, real, fallback } of rows) {
-    assert.ok(Math.abs(real.line - fallback.line) <= 1, `${face}: satır ${real.line} / ${fallback.line}`)
-    assert.ok(Math.abs(real.width / fallback.width - 1) <= 0.04, `${face}: "${text}" ${real.width} / ${fallback.width}`)
-  }
-  const moved = rows.filter((row) => Math.abs(row.real.height - row.fallback.height) > 2)
-  // Yedek font makineden makineye değişir (Arial, Liberation Sans, Roboto). Satır sonuna tam denk gelen
-  // bir cümle birinde kayabilir; ikincisi kayıyorsa ölçek yanlıştır.
-  assert.ok(moved.length <= 1, moved.map((row) => `${row.face}: ${row.text}`).join('\n'))
-})
+        return found;
+      },
+      [faces.map(({ file, family, weight }) => ({ file, family, weight, fallback: fallbackFamily(family) })), sentences] as const,
+    );
+    if (rows.some((row) => !row.available)) return t.skip('Bu makinede Arial ya da eş ölçülü bir font yok.');
+    for (const { file, text, real, instead } of rows) {
+      assert.ok(Math.abs(real.line - instead.line) <= 1, `${file}: satır ${real.line} / ${instead.line}`);
+      assert.ok(Math.abs(real.width / instead.width - 1) <= 0.04, `${file}: "${text}" ${real.width} / ${instead.width}`);
+    }
+    // Yedek font makineden makineye değişir (Arial, Liberation Sans, Roboto). Satır sonuna tam denk gelen
+    // bir cümle birinde kayabilir; ikincisi kayıyorsa ölçek yanlıştır.
+    const moved = rows.filter(({ real, instead }) => Math.abs(real.height - instead.height) > 2);
+    assert.ok(moved.length <= 1, moved.map(({ file, text }) => `${file}: ${text}`).join('\n'));
+  });
+}

@@ -1,4 +1,4 @@
-import { Card, Divider, Heading, Stack, Text } from '@tofygo/ui';
+import { Card, Divider, Heading, Stack, Text } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 export default {

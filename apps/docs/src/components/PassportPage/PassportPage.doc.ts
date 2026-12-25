@@ -12,11 +12,11 @@ export default {
     story: 'Default',
     args: { newStamp: 'new-york' },
     parts: [
-      { name: 'Başlık', selector: '.tg-passport-page__head', text: 'Sayfanın adı ve damga sayısı.' },
-      { name: 'Damga', selector: '.tg-stamp[data-state="stamped"]', text: 'Bitirilen şehir. Elle basılmış gibi eğik ve biraz kaymış durur.' },
-      { name: 'Ad ve tarih', selector: '.tg-passport-page__label', text: 'Şehrin adı kalın, altında damganın günü.' },
-      { name: 'Yeni damga', selector: '.tg-passport-page__ink', text: 'Az önce kazanılan damganın çevresinde ıslak mürekkep kalır.' },
-      { name: 'Boş yer', selector: '.tg-stamp[data-state="empty"]', text: 'Sıradaki şehrin yeri. Altında şehrin adı yazar.' },
+      { name: 'Başlık', selector: '.ds-passport-page__head', text: 'Sayfanın adı ve damga sayısı.' },
+      { name: 'Damga', selector: '.ds-stamp[data-state="stamped"]', text: 'Bitirilen şehir. Elle basılmış gibi eğik ve biraz kaymış durur.' },
+      { name: 'Ad ve tarih', selector: '.ds-passport-page__label', text: 'Şehrin adı kalın, altında damganın günü.' },
+      { name: 'Yeni damga', selector: '.ds-passport-page__ink', text: 'Az önce kazanılan damganın çevresinde ıslak mürekkep kalır.' },
+      { name: 'Boş yer', selector: '.ds-stamp[data-state="empty"]', text: 'Sıradaki şehrin yeri. Altında şehrin adı yazar.' },
     ],
   },
   rules: [
@@ -25,7 +25,7 @@ export default {
     { id: 'one-press', do: 'Yalnızca yeni damga basılır.', dont: 'Sayfa her açılınca bütün damgalar yeniden basılıyor.', why: 'Damga bir kez kazanılır. Her açılışta oynayan hareket kazanmanın değerini düşürür.' },
   ],
   behavior: [
-    { topic: 'Dar kap', text: 'Telefonda iki damga yan yana durur ve yerinin onda dokuzunu doldurur. Dört damga ilk ekrana sığar.' },
+    { topic: 'Dar kap', text: 'Telefonda iki damga yan yana durur ve yerinin onda dokuzunu doldurur. Dört damga ilk ekrana sığar. Tablette dört damgaya kadar sayfa yine ikişer dizilir, damgalar 240 px’e büyür.' },
     { topic: 'Geniş sayfa', text: 'Damga da büyür: 600 px’te en çok 160, 840 px’te en çok 240 px. En büyük boyda baskının dokusu görünür.' },
     { topic: 'Kâğıt ekranın içinde', text: 'Sayfa kart gibi durmaz. Zemini, köşesi ve iç boşluğu kalkar, yazılar ekranın başlığıyla hizalanır.' },
     { topic: 'Yeni damga', text: '`newStamp` verildikçe mürekkep halkası kalır. Çocuk sayfayı gördükten sonra verilmez.' },

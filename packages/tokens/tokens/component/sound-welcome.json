@@ -1,0 +1,33 @@
+{
+  "$description": "SoundWelcome",
+  "sound-welcome": {
+    "tallest": {
+      "$type": "number",
+      "$value": 0.3,
+      "$description": "Dar kapta karakterin boyu, ekran boyunun en çok bu kadarı: soru ve iki cevap küçük telefonda da ilk ekranda durur"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.lg}",
+      "$description": "Çizim, soru ve cevaplar arası"
+    },
+    "text-gap": {
+      "$type": "dimension",
+      "$value": "{space.xs}",
+      "$description": "Soru ile altındaki cümle arası"
+    },
+    "answer-gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "İki cevap arası"
+    },
+    "column": {
+      "$type": "dimension",
+      "$value": {
+        "value": 360,
+        "unit": "px"
+      },
+      "$description": "Sorunun ve cevapların sütunu"
+    }
+  }
+}

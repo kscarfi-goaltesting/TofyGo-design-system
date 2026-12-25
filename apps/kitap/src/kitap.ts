@@ -49,7 +49,7 @@ export function read(): { pages: Page[]; byPath: Map<string, Page> } {
     const { data, keywords, body } = frontMatter(readFileSync(folder + path, 'utf8'), path);
     const heading = /^\s*# (.*)\n/.exec(body);
     if (!heading) throw new Error(`${path}: ilk satır "# Başlık" olmalı`);
-    return { path, slug: slugFor(path), title, group, parent, description: data.description ?? '', icon: data.icon ?? '', tone: (data.tone ?? 'paper') as Tone, generated: 'uretildi' in data, keywords, source: body.slice(heading[0].length) };
+    return { path, slug: slugFor(path), title, group, parent, description: data.description ?? '', icon: data.icon ?? '', tone: (data.tone ?? 'record') as Tone, generated: 'uretildi' in data, keywords, source: body.slice(heading[0].length) };
   });
   return { pages, byPath: new Map(pages.map((page) => [page.path, page])) };
 }

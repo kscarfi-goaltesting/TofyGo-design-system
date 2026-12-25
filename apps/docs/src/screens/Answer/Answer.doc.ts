@@ -2,7 +2,7 @@ import type { ScreenDoc } from '../../doc.ts';
 
 export default {
   summary: 'Cevap anının iki hâli yan yana: doğru ve henüz değil.',
-  tone: 'mint',
+  tone: 'success',
   device: 'phone',
   views: [
     { story: 'Correct', label: 'Doğru' },

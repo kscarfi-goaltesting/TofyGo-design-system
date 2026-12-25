@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CityWindow, Stack, Text, type CityName } from '@tofygo/ui';
+import { CityWindow, Stack, Text, type CityName } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const meta = {

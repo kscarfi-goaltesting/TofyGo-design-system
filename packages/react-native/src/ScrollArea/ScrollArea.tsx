@@ -1,7 +1,7 @@
 import { ScrollView, StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import type { ScrollAreaProps as CoreScrollAreaProps } from '@tofygo/core';
-import { useTokens } from '../TofyProvider/context.ts';
+import type { ScrollAreaProps as CoreScrollAreaProps } from '@ds/core';
+import { useTokens } from '../AppProvider/context.ts';
 import { RowContext, useRowItem } from '../internal/container.tsx';
 import { useEdges } from '../internal/edges.ts';
 import { transition } from '../internal/motion.ts';

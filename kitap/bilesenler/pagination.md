@@ -1,7 +1,7 @@
 ---
 description: "Uzun bir listeyi sayfalara böler ve sayfalar arasında gezdirir."
 icon: compass
-tone: mint
+tone: success
 keywords:
   - "Pagination"
   - "sayfalama sayfa numarası"
@@ -34,7 +34,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 3 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/pagination--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+[Storybook'ta 4 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/pagination--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
 ## Ne zaman kullanılır
 
@@ -65,7 +65,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/pagination/after-list-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pagination/after-list-yap.webp" alt="Yap: Sayfalar listenin altında."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/pagination/after-list-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pagination/after-list-yap.png" alt="Yap: Sayfalar listenin altında."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Sayfalar listenin altında.
@@ -75,7 +75,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/pagination/after-list-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pagination/after-list-yapma.webp" alt="Yapma: Sayfalar listeden önce geliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/pagination/after-list-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pagination/after-list-yapma.png" alt="Yapma: Sayfalar listeden önce geliyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Sayfalar listeden önce geliyor.
@@ -89,7 +89,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/pagination/not-steps-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pagination/not-steps-yap.webp" alt="Yap: Kurulumda tek bir devam butonu var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/pagination/not-steps-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pagination/not-steps-yap.png" alt="Yap: Kurulumda tek bir devam butonu var."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Kurulumda tek bir devam butonu var.
@@ -99,7 +99,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/pagination/not-steps-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pagination/not-steps-yapma.webp" alt="Yapma: Kurulum adımları sayfa numarasıyla gösteriliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/pagination/not-steps-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pagination/not-steps-yapma.png" alt="Yapma: Kurulum adımları sayfa numarasıyla gösteriliyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Kurulum adımları sayfa numarasıyla gösteriliyor.
@@ -113,7 +113,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/pagination/one-only-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pagination/one-only-yap.webp" alt="Yap: Listenin tek bir sayfa çubuğu var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/pagination/one-only-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pagination/one-only-yap.png" alt="Yap: Listenin tek bir sayfa çubuğu var."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Listenin tek bir sayfa çubuğu var.
@@ -123,7 +123,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/pagination/one-only-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pagination/one-only-yapma.webp" alt="Yapma: Aynı çubuk üstte de altta da duruyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/pagination/one-only-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pagination/one-only-yapma.png" alt="Yapma: Aynı çubuk üstte de altta da duruyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Aynı çubuk üstte de altta da duruyor.
@@ -139,7 +139,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/pagination/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pagination/parcalar.webp" alt="Pagination bileşeninin numaralı parçaları: 1 Önceki, 2 Yer"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/pagination/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pagination/parcalar.png" alt="Pagination bileşeninin numaralı parçaları: 1 Önceki, 2 Yer"></picture></figure>
 
 {% endcolumn %}
 
@@ -174,7 +174,87 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 ## Hareket
 
-Bu bileşen kıpırdamaz. Göz, ekrandaki asıl harekete kalır.
+| Ne zaman | Ne olur | Token'lar |
+| --- | --- | --- |
+| **Sayfa değişince** | Seçili zemin eski numaradan yenisine kayar. | `motion.slide` |
+| **Zemin numaraya varınca** | Numaranın rengi o anda döner: açık sayı boş kâğıtta kalmaz. | `motion.state` `delay.answer` |
+| **Numaraya basınca** | Numara 2 px iner, bırakınca yerine döner. | `motion.press-in` `motion.press-out` |
+| **Azaltılmış harekette** | Zemin kaymaz, yeni yerinde belirir. | `motion.reduced` |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="pagination.css" %}
+```css
+/* Sayfa değişince */
+.pagination__marker {
+  transform: translateX(var(--x));
+  transition: transform var(--tg-motion-slide);
+}
+
+/* Zemin numaraya varınca */
+.pagination__fill {
+  opacity: 0;
+  transition: opacity var(--tg-motion-state);
+}
+
+.pagination[data-selected] .pagination__fill {
+  opacity: 1;
+}
+
+/* Numaraya basınca */
+.pagination {
+  transition: transform var(--tg-motion-press-out);
+}
+
+.pagination:active {
+  transform: translateY(var(--tg-offset-press));
+  transition: transform var(--tg-motion-press-in);
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { transition, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Sayfa değişince
+<Animated.View
+  style={[
+    { transform: [{ translateX: x }] },
+    transition(t.motion.slide, 'transform'),
+  ]}
+/>
+
+// Zemin numaraya varınca
+<Animated.View
+  style={[
+    { opacity: selected ? 1 : 0 },
+    transition(t.motion.state, 'opacity'),
+  ]}
+/>
+
+// Numaraya basınca
+<Animated.View
+  style={[
+    { transform: [{ translateY: pressed ? t.offset.press : 0 }] },
+    transition(pressed ? t.motion.pressIn : t.motion.pressOut, 'transform'),
+  ]}
+/>
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -277,6 +357,7 @@ export default function Example() {
 | `onChange` (zorunlu) | `(page: number) => void` |  | Sayfa değişince numarasıyla çalışır. |
 | `size` | `'xs' \| 'sm' \| 'md'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
 | `disabled` | `boolean` |  | Şimdilik kullanılamaz. Nedeni yakınında yazılır. |
+| `shape` | `'rounded' \| 'pill'` | `markanın seçtiği biçim` | Köşe biçimi. `pill` iki ucu tam yuvarlak olan haptır. Bir ekranda tek biçim kullanılır, grubun içinde hep grubunki geçerlidir. |
 
 <details>
 
@@ -325,7 +406,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `fill.disabled`
+Doğrudan okuduğu anlamsal değerler: `delay.answer` `fill.disabled` `motion.state`
 
 ## Yakın bileşenler
 

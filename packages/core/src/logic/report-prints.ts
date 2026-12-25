@@ -1,7 +1,7 @@
 import { mostPrints } from './lesson-progress.ts';
 
 /**
- * Raporda bir satır kaç pati iziyle çizilir. Sayı küçük ve tamsa her iş bir izdir, bir bakışta sayılır.
+ * Raporda bir satır kaç amblem iziyle çizilir. Sayı küçük ve tamsa her iş bir izdir, bir bakışta sayılır.
  * Büyük ya da kesirli sayıda iz sayılmaz: `null` döner, satır çubukla çizilir.
  */
 export const reportPrints = (values: readonly number[], max?: number): number | null => {

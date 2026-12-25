@@ -1,0 +1,81 @@
+{
+  "$description": "QRCode: beyaz kart, koyu kareler ve altındaki yazı. İkisinin rengi temayla değişmez: ters ya da soluk kodu telefon okumaz",
+  "qrcode": {
+    "size": {
+      "$type": "dimension",
+      "$description": "Kartın kenarı. Kodun çevresindeki dört karelik pay bunun içindedir",
+      "sm": {
+        "$value": {
+          "value": 128,
+          "unit": "px"
+        }
+      },
+      "md": {
+        "$value": {
+          "value": 192,
+          "unit": "px"
+        }
+      },
+      "lg": {
+        "$value": {
+          "value": 240,
+          "unit": "px"
+        }
+      }
+    },
+    "padding": {
+      "$type": "dimension",
+      "$description": "Alt yazının çevresi. Kodun kenar payına yakındır, kartın dört yanı eşit görünür",
+      "sm": {
+        "$value": "{inner.md}"
+      },
+      "md": {
+        "$value": "{inner.lg}"
+      },
+      "lg": {
+        "$value": "{space.md}"
+      }
+    },
+    "type": {
+      "$type": "typography",
+      "$description": "Alt yazı: elle yazılacak kod, uzaktan da okunur",
+      "sm": {
+        "$value": "{type.label}"
+      },
+      "md": {
+        "$value": "{type.number}"
+      },
+      "lg": {
+        "$value": "{type.word}"
+      }
+    },
+    "tracking": {
+      "$type": "dimension",
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      },
+      "$description": "Alt yazının harf arası: kod tek tek okunur"
+    },
+    "fill": {
+      "$type": "color",
+      "$value": "{surface.scan}",
+      "$description": "Her temada beyaz"
+    },
+    "ink": {
+      "$type": "color",
+      "$value": "{text.on-scan}",
+      "$description": "Her temada koyu: kareler ve alt yazı"
+    },
+    "place": {
+      "$type": "color",
+      "$description": "Kod yokken yerini tutan kare",
+      "fill": {
+        "$value": "{fill.neutral.default}"
+      },
+      "text": {
+        "$value": "{text.on-neutral}"
+      }
+    }
+  }
+}

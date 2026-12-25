@@ -1,24 +1,24 @@
-import { Button, Heading, Stack, Surface, Text } from '@tofygo/ui';
+import { Button, Heading, Stack, Surface, Text } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 export default {
   'one-yellow': {
     do: (
       <Stack gap="sm">
-        <Surface tone="street-light" rounded padding="md">
+        <Surface tone="accent" rounded padding="md">
           <Heading level={3}>Ask a grown-up</Heading>
         </Surface>
-        <Surface tone="lilac" rounded padding="md">
+        <Surface tone="calm" rounded padding="md">
           <Text>Settings are for grown-ups.</Text>
         </Surface>
       </Stack>
     ),
     dont: (
       <Stack gap="sm">
-        <Surface tone="street-light" rounded padding="md">
+        <Surface tone="accent" rounded padding="md">
           <Heading level={3}>Ask a grown-up</Heading>
         </Surface>
-        <Surface tone="street-light" rounded padding="md">
+        <Surface tone="accent" rounded padding="md">
           <Text>Settings are for grown-ups.</Text>
         </Surface>
       </Stack>
@@ -26,7 +26,7 @@ export default {
   },
   'one-print': {
     do: (
-      <Surface tone="paper" paw="bottom-right" rounded>
+      <Surface tone="record" emblem="bottom-right" rounded>
         <Stack gap="xl">
           <Heading level={3}>We were here!</Heading>
           <Text>Istanbul</Text>
@@ -34,10 +34,10 @@ export default {
       </Surface>
     ),
     dont: (
-      <Surface tone="paper" paw="bottom-right" rounded>
+      <Surface tone="record" emblem="bottom-right" rounded>
         <Stack gap="sm">
           <Heading level={3}>We were here!</Heading>
-          <Surface tone="mint" paw="top-right" rounded padding="md">
+          <Surface tone="success" emblem="top-right" rounded padding="md">
             <Text>Istanbul</Text>
           </Surface>
         </Stack>
@@ -46,20 +46,20 @@ export default {
   },
   'other-tone': {
     do: (
-      <Surface tone="paper" rounded>
+      <Surface tone="record" rounded>
         <Stack gap="sm">
           <Heading level={3}>We were here!</Heading>
-          <Surface tone="sun" rounded padding="md">
+          <Surface tone="notice" rounded padding="md">
             <Text>Tokyo is next.</Text>
           </Surface>
         </Stack>
       </Surface>
     ),
     dont: (
-      <Surface tone="paper" rounded>
+      <Surface tone="record" rounded>
         <Stack gap="sm">
           <Heading level={3}>We were here!</Heading>
-          <Surface tone="paper" rounded padding="md">
+          <Surface tone="record" rounded padding="md">
             <Text>Tokyo is next.</Text>
           </Surface>
         </Stack>
@@ -68,7 +68,7 @@ export default {
   },
   'let-theme-follow': {
     do: (
-      <Surface tone="night" rounded>
+      <Surface tone="finale" rounded>
         <Stack gap="sm">
           <Heading level={3}>That’s all for today!</Heading>
           <Button variant="secondary">Bye, Tofy</Button>
@@ -77,7 +77,7 @@ export default {
     ),
     dont: (
       <Stack gap="sm">
-        <Surface tone="night" rounded>
+        <Surface tone="finale" rounded>
           <Text>{' '}</Text>
         </Surface>
         <Heading level={3}>That’s all for today!</Heading>

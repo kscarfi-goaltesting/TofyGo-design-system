@@ -1,10 +1,11 @@
 // JavaScript ve TypeScript çıktıları: web için değişken adları, native için hazır nesneler.
 import { audiences, colorModes, type ModeKey, type TokenRecord, type TokenTable } from './load.ts';
 import { hexOf, inCss, keptWhenReduced, type Transition, type Typography } from './css.ts';
+import type { FontLine } from '../../brand/build/sfnt.ts';
 import { cssName, jsKey, jsPath } from './names.ts';
 
 type Tree = { [key: string]: Tree | string };
-const HEADER = '// Elle değiştirilmez: kaynak packages/tokens/tokens, komut `pnpm tokens`.\n';
+const HEADER = '// Elle değiştirilmez: kaynak packages/tokens/tokens, komut `pnpm marka`.\n';
 
 function put(tree: Tree, path: string[], value: string, id: string): void {
   let node = tree;
@@ -34,8 +35,8 @@ export function buildWeb(table: TokenTable): { js: string; dts: string } {
     put(types, jsPath(t.id), `${t.description ? `/** ${t.description} */ ` : ''}'var(${cssName(t.id)})'`, t.id);
   }
   const breakpoints = Object.fromEntries(table.tokens.filter((t) => t.id.startsWith('breakpoint.')).map((t) => [t.id.split('.')[1]!, (t.values['light|child'] as { value: number }).value]));
-  const js = `${HEADER}/** CSS değişkenleri, tipli adlarla: \`vars.fill.primary.default\` */\nexport const vars = ${print(vars)};\n/** Kabın genişliği, px. CSS'te \`tg(breakpoint.lg)\` yazılır. */\nexport const breakpoints = ${JSON.stringify(breakpoints)};\nexport { colorSchemes, audiences, contrasts } from './modes.js';\n`;
-  const dts = `${HEADER}/** CSS değişkenleri, tipli adlarla: \`vars.fill.primary.default\` */\nexport declare const vars: ${printType(types)};\n/** Kabın genişliği, px. CSS'te \`tg(breakpoint.lg)\` yazılır. */\nexport declare const breakpoints: { ${Object.entries(breakpoints).map(([k, v]) => `readonly ${k}: ${v}`).join('; ')} };\nexport { colorSchemes, audiences, contrasts, type ColorScheme, type Audience, type Contrast } from './modes.js';\n`;
+  const js = `${HEADER}/** CSS değişkenleri, tipli adlarla: \`vars.fill.primary.default\` */\nexport const vars = ${print(vars)};\n/** Kabın genişliği, px. CSS'te \`token(breakpoint.lg)\` yazılır. */\nexport const breakpoints = ${JSON.stringify(breakpoints)};\nexport { colorSchemes, audiences, contrasts } from './modes.js';\n`;
+  const dts = `${HEADER}/** CSS değişkenleri, tipli adlarla: \`vars.fill.primary.default\` */\nexport declare const vars: ${printType(types)};\n/** Kabın genişliği, px. CSS'te \`token(breakpoint.lg)\` yazılır. */\nexport declare const breakpoints: { ${Object.entries(breakpoints).map(([k, v]) => `readonly ${k}: ${v}`).join('; ')} };\nexport { colorSchemes, audiences, contrasts, type ColorScheme, type Audience, type Contrast } from './modes.js';\n`;
   return { js, dts };
 }
 
@@ -47,9 +48,19 @@ export function buildModes(): { js: string; dts: string } {
 }
 
 /** Native'de her ağırlık ayrı dosyadır; `fontWeight` verilirse Android yalancı kalın çizer. */
-const nativeFont = (t: Typography): string => (t.fontFamily[0] === 'Baloo 2' ? 'Baloo2-Bold' : t.fontWeight >= 700 ? 'AtkinsonNext-Bold' : 'AtkinsonNext-Regular');
+export interface FontFace {
+  file: string;
+  family: string;
+  weight: number;
+}
+function nativeFont(t: Typography, faces: readonly FontFace[]): string {
+  const family = faces.filter((face) => face.family === t.fontFamily[0]);
+  const face = family.find((one) => one.weight === t.fontWeight);
+  if (!face) throw new Error(`fonts/fonts.json içinde ${t.fontFamily[0]} ${t.fontWeight} yok. Olanlar: ${family.map((one) => one.weight).join(', ') || 'bu aileden hiç yüz yok'}.`);
+  return face.file;
+}
 
-export function nativeValue(token: TokenRecord, key: ModeKey): unknown {
+export function nativeValue(token: TokenRecord, key: ModeKey, faces: readonly FontFace[]): unknown {
   const v = token.values[key];
   switch (token.type) {
     case 'color':
@@ -59,7 +70,7 @@ export function nativeValue(token: TokenRecord, key: ModeKey): unknown {
       return (v as { value: number }).value;
     case 'typography': {
       const t = v as Typography;
-      return { fontFamily: nativeFont(t), fontSize: t.fontSize.value, lineHeight: Math.round(t.fontSize.value * t.lineHeight), ...(t.letterSpacing.value ? { letterSpacing: t.letterSpacing.value } : {}) };
+      return { fontFamily: nativeFont(t, faces), fontSize: t.fontSize.value, lineHeight: Math.round(t.fontSize.value * t.lineHeight), ...(t.letterSpacing.value ? { letterSpacing: t.letterSpacing.value } : {}) };
     }
     case 'transition': {
       const t = v as Transition;
@@ -71,11 +82,12 @@ export function nativeValue(token: TokenRecord, key: ModeKey): unknown {
 }
 const nativeTypes: Record<string, string> = { color: 'string', dimension: 'number', duration: 'number', number: 'number', string: 'string', cubicBezier: 'Bezier', typography: 'TypeStyle', transition: 'Motion' };
 
-export function buildNative(table: TokenTable): { js: string; dts: string } {
+/** `lines`: her yazı yüzünün kendi satırı, font dosyasından okunur. */
+export function buildNative(table: TokenTable, faces: readonly FontFace[], lines: Record<string, FontLine>): { js: string; dts: string } {
   const tokens = table.tokens.filter((t) => t.layer !== 'ref');
   const tree = (list: TokenRecord[], key: ModeKey): Tree => {
     const out: Tree = {};
-    for (const t of list) put(out, jsPath(t.id), JSON.stringify(nativeValue(t, key)), t.id);
+    for (const t of list) put(out, jsPath(t.id), JSON.stringify(nativeValue(t, key, faces)), t.id);
     return out;
   };
   const base = tree(tokens.filter((t) => t.dependsOn === 'none'), 'light|child');
@@ -110,6 +122,8 @@ export const getTokens = ({ theme = 'light', contrast = 'normal', audience: who 
   const mode = contrast === 'high' ? theme + '-high' : theme;
   return (cache[mode + who] ??= merge(merge(base, color[mode]), audience[who]));
 };
+/** Fontun kendi satırı ve bu satırın taban çizgisi altında kalan payı, yazı boyunun katı. Font dosyasında böyle yazar. */
+export const fontLines = ${JSON.stringify(lines, null, 2)};
 const dependents = ${JSON.stringify(dependents, null, 2)};
 const put = (tree, [key, ...rest], value) => ({ ...tree, [key]: rest.length ? put(tree[key], rest, value) : value });
 /** Anlamsal rengi ve onu gösteren bütün bileşen token'larını değiştirir. CSS değişkenini bir kapsamda ezmenin karşılığı. */
@@ -118,10 +132,11 @@ export const overrideColors = (tokens, colors) => {
   for (const name in colors) for (const path of [name, ...(dependents[name] ?? [])]) out = put(out, path.split('.'), colors[name]);
   return out;
 };
-/** Azaltılmış hareket: belirme ve durum rengi dışındaki süreler 0 olur. \`data-motion=reduce\` karşılığı. */
+/** Azaltılmış hareket: belirme ve durum rengi dışındaki süreler ve bütün beklemeler 0 olur. \`data-motion=reduce\` karşılığı. */
 export const reduceMotion = (tokens) => ({
   ...tokens,
   motion: Object.fromEntries(Object.entries(tokens.motion).map(([name, value]) => [name, ${JSON.stringify([...keptWhenReduced].map((id) => jsPath(id).at(-1)))}.includes(name) ? value : { ...value, duration: 0, delay: 0 }])),
+  delay: Object.fromEntries(Object.keys(tokens.delay).map((name) => [name, 0])),
 });
 `;
   const dts = `${HEADER}import type { Audience, ColorScheme, Contrast } from './modes.js';
@@ -132,11 +147,13 @@ export interface TokenModes { theme?: ColorScheme; contrast?: Contrast; audience
 export interface Tokens ${printType(types)}
 /** Üç mod için hazır token nesnesi. Aynı modlar hep aynı nesneyi verir. */
 export declare const getTokens: (modes?: TokenModes) => Tokens;
+/** Fontun kendi satırı ve bu satırın taban çizgisi altında kalan payı, yazı boyunun katı */
+export declare const fontLines: Readonly<Record<string, { readonly line: number; readonly below: number }>>;
 /** Bir kapsamda değiştirilebilen anlamsal renkler. */
 export type ColorName = ${semanticColors.map((t) => `'${jsPath(t.id).join('.')}'`).join(' | ')};
 /** Anlamsal rengi ve onu gösteren bütün bileşen token'larını değiştirir. CSS değişkenini bir kapsamda ezmenin karşılığı. */
 export declare const overrideColors: (tokens: Tokens, colors: Partial<Record<ColorName, string>>) => Tokens;
-/** Azaltılmış hareket: belirme ve durum rengi dışındaki süreler 0 olur. \`data-motion=reduce\` karşılığı. */
+/** Azaltılmış hareket: belirme ve durum rengi dışındaki süreler ve bütün beklemeler 0 olur. \`data-motion=reduce\` karşılığı. */
 export declare const reduceMotion: (tokens: Tokens) => Tokens;
 export type { Audience, ColorScheme, Contrast } from './modes.js';
 `;

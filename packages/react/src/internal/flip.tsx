@@ -35,11 +35,11 @@ export interface FlipProps {
 export function Flip({ front, back, open, turning, onEnd }: FlipProps) {
   const still = useReducedMotion();
   return (
-    <span className="tg-flip" data-open={open || undefined} data-turning={turning || undefined} data-still={still || undefined} onAnimationEnd={(event) => event.animationName === 'tg-wait' && onEnd()}>
-      <span className="tg-flip__side" aria-hidden={open || undefined}>
+    <span className="ds-flip" data-open={open || undefined} data-turning={turning || undefined} data-still={still || undefined} onAnimationEnd={(event) => event.animationName === 'ds-wait' && onEnd()}>
+      <span className="ds-flip__side" aria-hidden={open || undefined}>
         {front}
       </span>
-      <span className="tg-flip__side tg-flip__side--back" aria-hidden={!open || undefined}>
+      <span className="ds-flip__side ds-flip__side--back" aria-hidden={!open || undefined}>
         {back}
       </span>
     </span>

@@ -1,16 +1,13 @@
-// Canlı SVG dosyaları tarayıcıda: açılıyor, kare değişiyor, duruyor, azaltılmış harekette kıpırdamıyor.
+// Canlı SVG dosyaları tarayıcıda: açılıyor, kare değişiyor, duruyor, azaltılmış harekette kıpırdamıyor. Her markanın dosyaları ayrı denenir.
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
 import { after, test } from 'node:test';
+import { pathToFileURL } from 'node:url';
 import type { Page } from 'playwright';
 import { launch } from '../build/lib/browser.ts';
-import { root } from '../build/lib/icons.ts';
-import * as pack from '../src/index.ts';
-import type { IconData } from '../src/types.ts';
-
-const folder = new URL('svg/live/', root);
-const files = readdirSync(folder).sort();
-const live = Object.values(pack).filter((v): v is IconData => typeof v === 'object' && 'paths' in v && v.motion !== undefined);
+import { iconMotions } from '../src/motion.ts';
+import { packs } from './packs.ts';
 
 // Duraklatılan kare ayrı iş parçacığında geç boyanıyor ve ölçümü bozuyor; tek iş parçacığında kare kesindir.
 const browser = await launch(['--disable-threaded-animation']);
@@ -56,50 +53,64 @@ const difference = (page: Page, a: string, b: string) =>
     [a, b],
   );
 
-test('hareketi olan her ikonun canlı dosyası vardır; dosyada betik ve dış bağlantı yoktur', () => {
-  assert.deepEqual(files, live.map((i) => `${i.name}.svg`).sort());
-  for (const f of files)
-    assert.doesNotMatch(readFileSync(new URL(f, folder), 'utf8'), /<script|javascript:|\son\w+=|https?:\/\/(?!www\.w3\.org)/, f);
-});
+/** Rengi dışında aynı olan dosya tarayıcıda bir kez oynatılır: markaların çoğu ikonu ortaktır. */
+const played = new Set<string>();
 
-test('kare değişir, hareket 5 saniyeyi geçmez ve düz çizimle biter', async () => {
-  const page = await browser.newPage({ viewport });
-  const ruler = await browser.newPage();
-  const errors: string[] = [];
-  page.on('pageerror', (e) => errors.push(e.message));
-  page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
-  for (const icon of live) {
-    await page.goto(new URL(`${icon.name}.svg`, folder).href);
-    const end = await page.evaluate(() =>
-      Math.max(...document.getAnimations().map((a) => Number(a.effect!.getComputedTiming().endTime))),
-    );
-    assert.ok(end > 0 && end <= 5000, `${icon.name}: ${end} ms`);
+for (const { name: pack, dir, icons } of packs) {
+  const folder = join(dir, 'svg/live');
+  const text = (file: string) => readFileSync(join(folder, file), 'utf8');
+  const address = (name: string) => pathToFileURL(join(folder, `${name}.svg`)).href;
+  const live = icons.flatMap(([, { name, motion }]) => (motion ? [{ name, motion }] : []));
+  const fresh = live.filter(({ name }) => {
+    const drawing = text(`${name}.svg`).replace(/svg:root\{[^}]*\}/, '');
+    return !played.has(drawing) && played.add(drawing);
+  });
 
-    const { duration } = pack.iconMotions[icon.motion!];
-    const frames = new Set<string>();
-    for (const at of [0.15, 0.35, 0.6]) {
-      await seek(page, duration * at);
-      frames.add(await shot(page));
+  test(`${pack}: hareketi olan her ikonun canlı dosyası vardır; dosyada betik ve dış bağlantı yoktur`, () => {
+    const files = readdirSync(folder).sort();
+    assert.deepEqual(files, live.map(({ name }) => `${name}.svg`).sort());
+    for (const f of files) assert.doesNotMatch(text(f), /<script|javascript:|\son\w+=|https?:\/\/(?!www\.w3\.org)/, f);
+  });
+
+  test(`${pack}: kare değişir, hareket 5 saniyeyi geçmez ve düz çizimle biter`, async () => {
+    const page = await browser.newPage({ viewport });
+    const ruler = await browser.newPage();
+    const errors: string[] = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+    for (const { name, motion } of fresh) {
+      await page.goto(address(name));
+      const end = await page.evaluate(() =>
+        Math.max(...document.getAnimations().map((a) => Number(a.effect!.getComputedTiming().endTime))),
+      );
+      assert.ok(end > 0 && end <= 5000, `${name}: ${end} ms`);
+
+      const { duration } = iconMotions[motion];
+      const frames = new Set<string>();
+      for (const at of [0.15, 0.35, 0.6]) {
+        await seek(page, duration * at);
+        frames.add(await shot(page));
+      }
+      assert.ok(frames.size >= 2, `${name}: kare değişmedi`);
+
+      await seek(page, end);
+      const last = await shot(page);
+      await page.evaluate(() => document.getAnimations().forEach((a) => a.cancel()));
+      const off = await difference(ruler, last, await shot(page));
+      assert.ok(off < 0.05, `${name}: son kare düz çizimden %${off.toFixed(3)} farklı`);
     }
-    assert.ok(frames.size >= 2, `${icon.name}: kare değişmedi`);
+    assert.deepEqual(errors, []);
+    await page.close();
+    await ruler.close();
+  });
 
-    await seek(page, end);
-    const last = await shot(page);
-    await page.evaluate(() => document.getAnimations().forEach((a) => a.cancel()));
-    const off = await difference(ruler, last, await shot(page));
-    assert.ok(off < 0.05, `${icon.name}: son kare düz çizimden %${off.toFixed(3)} farklı`);
-  }
-  assert.deepEqual(errors, []);
-  await page.close();
-  await ruler.close();
-});
-
-test('azaltılmış harekette hiçbir şey canlanmaz', async () => {
-  const context = await browser.newContext({ viewport, reducedMotion: 'reduce' });
-  const page = await context.newPage();
-  for (const f of files) {
-    await page.goto(new URL(f, folder).href);
-    assert.equal(await page.evaluate(() => document.getAnimations().length), 0, f);
-  }
-  await context.close();
-});
+  test(`${pack}: azaltılmış harekette hiçbir şey canlanmaz`, async () => {
+    const context = await browser.newContext({ viewport, reducedMotion: 'reduce' });
+    const page = await context.newPage();
+    for (const { name } of fresh) {
+      await page.goto(address(name));
+      assert.equal(await page.evaluate(() => document.getAnimations().length), 0, name);
+    }
+    await context.close();
+  });
+}

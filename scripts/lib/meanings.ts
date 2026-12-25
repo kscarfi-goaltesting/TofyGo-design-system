@@ -8,7 +8,7 @@ import { components } from './components.ts';
 export interface Meaning { component: string; id: string; prop: string; values: (string | boolean)[]; args: Record<string, string | undefined>; fades: boolean; web: boolean; native: boolean }
 
 /** Bu sözlerden biri seçenekler arasındaysa prop bir anlam taşır: `tone`, `status`, `variant`, `kind`. */
-const words = ['correct', 'not-yet', 'critical'];
+const words = ['correct', 'not-yet', 'danger'];
 /** Matristeki durumun prop adı ayrıysa. */
 const props: Record<string, string> = { 'read-only': 'readOnly', retrying: 'retrying', pulling: 'refreshing' };
 
@@ -17,13 +17,14 @@ const fading = ['disabled', 'readOnly', 'playing'];
 
 /** Bilerek dışarıda kalanlar. Anlamı rengin değil başka bir şeyin taşıdığı yazılır. */
 export const spared: { component: string; prop: string; why: string }[] = [
-  { component: 'TofyStage', prop: 'motion', why: 'Tofy’nin hareketinin adıdır, bir durum söylemez' },
+  { component: 'CharacterStage', prop: 'motion', why: 'Tofy’nin hareketinin adıdır, bir durum söylemez' },
   { component: 'Badge', prop: 'tone', why: 'Rozet hep bir kelime taşır, anlamı o söyler' },
   { component: 'Button', prop: 'variant', why: 'Ne yapacağını butonun kelimesi söyler' },
   { component: 'IconButton', prop: 'variant', why: 'Ne yapacağını ikonun biçimi söyler' },
+  { component: 'Link', prop: 'tone', why: 'Silmeye götüren bağlantının ikonu zorunludur: ikonsuzu geliştirme modunda uyarır (`useDanger`). Ne olacağını yazısı söyler' },
   { component: 'IconButton', prop: 'selected', why: 'Seçilince ikonu `selectedIcon` değiştirir; belgede ikonsuz seçim yanlış örnektir' },
   { component: 'Icon', prop: 'tone', why: 'Anlam ikonun biçimindedir, rengi seçen yanındaki bileşendir' },
-  { component: 'EmptyState', prop: 'tofy', why: 'Tofy’nin hareketinin adıdır, bir durum söylemez' },
+  { component: 'EmptyState', prop: 'character', why: 'Karakterin hareketinin adıdır, bir durum söylemez' },
 ];
 
 export function meanings(): Meaning[] {

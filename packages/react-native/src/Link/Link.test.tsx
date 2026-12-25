@@ -1,5 +1,6 @@
+import { enMessages } from '@ds/core';
 import { userEvent } from '@testing-library/react-native';
-import { getTokens } from '@tofygo/tokens/native';
+import { fontLines, getTokens } from '@ds/tokens/native';
 import { Dimensions, Linking, StyleSheet } from 'react-native';
 import { render } from '../../test/render.tsx';
 import { Text } from '../Text/Text.tsx';
@@ -15,15 +16,14 @@ describe('Link', () => {
 
   it('cümlenin içinde bağlantı olarak okunur, dokununca bir kez haber verir', async () => {
     const onPress = jest.fn();
-    const { getByRole, onSound, onHaptic } = await render(
+    const { getByRole, play } = await render(
       <Text>
         Your stamps live in <Link onPress={onPress}>My Passport</Link>.
       </Text>,
     );
     await user.press(getByRole('link', { name: 'My Passport' }));
     expect(onPress).toHaveBeenCalledTimes(1);
-    expect(onSound).toHaveBeenCalledWith('tap');
-    expect(onHaptic).toHaveBeenCalledWith('tap');
+    expect(play).toHaveBeenCalledWith('tap');
   });
 
   it('altı çizilidir: renk tek başına yetmez', async () => {
@@ -43,7 +43,7 @@ describe('Link', () => {
       </Link>,
       adult,
     );
-    await user.press(getByRole('link', { name: 'Privacy notice, opens outside TofyGo' }));
+    await user.press(getByRole('link', { name: `Privacy notice, ${enMessages.Link.external}` }));
     expect(open).toHaveBeenCalledWith('https://example.com/privacy');
   });
 
@@ -82,16 +82,18 @@ describe('Link', () => {
   });
 
   it('iOS’ta cümlenin içindeki okun altı, taban çizgisinden belirtilen kadar iner', async () => {
-    const { getByRole } = await render(
-      <Text>
+    const { getByRole, getByTestId } = await render(
+      <Text testID="line">
         Read the <Link href="https://example.com/privacy">privacy notice</Link>.
       </Text>,
       adult,
     );
     const arrow = getByRole('link').children.find((child) => typeof child !== 'string')!;
     const { transform } = StyleSheet.flatten(arrow.props.style as object) as { transform: [{ translateY: number }] };
-    // 18/27 yazıda taban çizgisi satırın dibinden 7,49 punto yukarıdadır; iOS oku dibin 2,76 punto üstüne koyar.
-    const placed = 7.49 * Dimensions.get('window').fontScale - 2.76;
+    // Taban çizgisi satırın dibinden, fontun altı ve satırda artan yerin yarısı kadar yukarıdadır; iOS oku dibin 2,76 punto üstüne koyar.
+    const { fontFamily, fontSize, lineHeight } = StyleSheet.flatten(getByTestId('line').props.style as object) as { fontFamily: string; fontSize: number; lineHeight: number };
+    const { line, below } = fontLines[fontFamily]!;
+    const placed = (below * fontSize + Math.max(0, lineHeight - line * fontSize) / 2) * Dimensions.get('window').fontScale - 2.76;
     expect(placed + transform[0].translateY).toBeCloseTo(getTokens({ audience: 'adult' }).link.iconDrop, 1);
   });
 

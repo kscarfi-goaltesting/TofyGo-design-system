@@ -1,5 +1,5 @@
-import { PrinterIcon, SettingsIcon } from '@tofygo/icons';
-import { Button, IconButton, PageHeader, Stack } from '@tofygo/ui';
+import { PrinterIcon, SettingsIcon } from '@ds/icons';
+import { Button, IconButton, PageHeader, Stack } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 const back = () => {};

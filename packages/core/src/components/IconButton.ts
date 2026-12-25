@@ -1,14 +1,15 @@
-import type { IconData } from '@tofygo/icons';
+import type { IconData } from '@ds/icons';
+import type { MomentName } from '../names/moments.ts';
 import type { ButtonVariant } from './Button.ts';
-import type { CommonProps, ControlSize } from './shared.ts';
+import type { CommonProps, ControlSize, ShapedProps } from './shared.ts';
 
-/** Yazısız buton. Çocuk ekranında yalnızca kapat, geri ve dinle içindir. */
-export interface IconButtonProps extends CommonProps {
-  /** `@tofygo/icons` içinden bir ikon: `icon={ListenIcon}`. */
+/** Yazısız buton. Çocuk ekranında yalnızca kapat, geri ve dinle içindir. `shape="pill"` onu daire yapar. */
+export interface IconButtonProps extends CommonProps, ShapedProps {
+  /** `@ds/icons` içinden bir ikon: `icon={ListenIcon}`. */
   icon: IconData;
   /** Butonun adı. Görünmez, ekran okuyucu ve sesle kullanım için zorunludur. */
   label: string;
-  /** Basılınca çalışır. */
+  /** Dokununca, Enter ya da boşlukla çalışır. Kapalıyken ve yüklenirken çalışmaz. */
   onPress?: (() => void) | undefined;
   /** Görünüşü. Çocuk ekranında yazısız ikon yalnızca kapat, geri ve dinle için kullanılır. */
   variant?: ButtonVariant | undefined;
@@ -17,8 +18,6 @@ export interface IconButtonProps extends CommonProps {
    * @default child 'lg', adult 'md'
    */
   size?: ControlSize | undefined;
-  /** Köşe yerine tam yuvarlak. */
-  round?: boolean | undefined;
   /** Verilirse buton açılıp kapanan bir seçim olur. */
   selected?: boolean | undefined;
   /** Seçiliyken görünen ikon. Seçim yalnızca renkle anlatılmaz. */
@@ -27,8 +26,11 @@ export interface IconButtonProps extends CommonProps {
   playing?: boolean | undefined;
   /** İş sürerken `true`. İkonun yerinde bekleme işareti durur, buton basılmaz. */
   loading?: boolean | undefined;
-  /** Dokununca çalan efekt. Bir önceki ekrana dönen butonda `back`. */
-  sound?: 'tap' | 'back' | undefined;
+  /**
+   * Dokununca istenen an. Bir önceki ekrana dönen butonda `back`, duyulacak bir ses başlatan butonda `listen`.
+   * @default 'tap'
+   */
+  moment?: MomentName | undefined;
   /** Şimdilik kullanılamaz. Nedeni yakınında yazılır. */
   disabled?: boolean | undefined;
 }

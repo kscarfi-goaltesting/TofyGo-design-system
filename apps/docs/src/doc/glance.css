@@ -1,0 +1,260 @@
+/* Tek bakışta: çeşit, hâl, boy ve biçim aynı kartta */
+.doc-glance {
+  container: glance / inline-size;
+  position: relative;
+  overflow: clip;
+  border: var(--ds-line-width-divider) solid var(--ds-border-divider);
+  border-radius: var(--ds-radius-card);
+  background-color: var(--ds-surface-canvas);
+}
+
+/* Gösterecek tablosu olmayan bileşende yalnızca ölçülen kopya durur. */
+.doc-section > .doc-glance:not(:has(> .doc-glance__part, > .doc-glance__note)) {
+  block-size: 0;
+  margin: 0;
+  border: 0;
+}
+
+/* Ölçülen kopya yer kaplamaz ve görünmez. */
+.doc-glance__probe {
+  position: absolute;
+  inset-block-start: 0;
+  inline-size: var(--doc-w-3xl);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.doc-glance__probe:not([data-small]) {
+  inline-size: var(--doc-w-lg);
+}
+
+.doc-glance__probe .doc-live {
+  padding: 0;
+}
+
+.doc-glance__probe .doc-live[data-center] {
+  min-block-size: 0;
+}
+
+.doc-glance__part {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ds-space-sm);
+  padding: var(--ds-space-sm);
+}
+
+@container glance (min-width: token(breakpoint.md)) {
+  .doc-glance__part {
+    padding: var(--ds-space-md);
+  }
+
+  .doc-glance__part ~ .doc-glance__note {
+    padding: 0 var(--ds-space-md) var(--ds-space-md);
+  }
+}
+
+.doc-glance__part + .doc-glance__part {
+  border-block-start: var(--ds-line-width-divider) solid var(--ds-border-divider);
+}
+
+.doc-glance__table,
+.doc-glance__table :is(thead, tbody, tr) {
+  display: grid;
+  grid-column: 1 / -1;
+  gap: var(--ds-space-sm);
+}
+
+.doc-glance__table {
+  grid-template-columns: repeat(var(--_across), minmax(0, 1fr));
+  gap: var(--ds-space-md) var(--ds-space-sm);
+}
+
+/* Dar kartta hücreler yaklaşır, satırın adı örneğine yapışır. */
+@container glance not (min-width: token(breakpoint.md)) {
+  .doc-glance__table {
+    gap: var(--ds-space-sm) var(--ds-space-xs);
+  }
+
+  .doc-glance__table :is(thead, tbody, tr) {
+    gap: var(--ds-space-xs);
+  }
+}
+
+.doc-glance__table[data-beside]:not(.doc-glance__sizes) {
+  grid-template-columns: var(--_name) repeat(var(--_across), minmax(0, 1fr));
+}
+
+.doc-glance__table :is(thead, tbody, tr) {
+  grid-template-columns: subgrid;
+  align-items: center;
+}
+
+.doc-glance__table :is(th, td) {
+  min-inline-size: 0;
+  padding: 0;
+  font-weight: 400;
+  text-align: start;
+}
+
+.doc-glance__head {
+  color: var(--ds-text-soft);
+}
+
+.doc-glance__head > th {
+  font: var(--ds-type-helper-strong);
+  text-align: center;
+}
+
+.doc-glance__head :is(code, .doc-code) {
+  font-size: inherit;
+}
+
+/* Adı üstünde duran satır */
+.doc-glance__table[data-named]:not([data-beside]) :is(tr[data-line] > th, .doc-glance__head > td) {
+  grid-column: 1 / -1;
+}
+
+.doc-glance__table[data-named]:not([data-beside]) .doc-glance__head > td {
+  display: none;
+}
+
+.doc-glance__table th[scope='row'] {
+  font: var(--ds-type-helper-strong);
+}
+
+.doc-glance__table th[scope='row'] > code {
+  font-size: inherit;
+}
+
+.doc-glance__table th[scope='row'] > span {
+  display: block;
+  color: var(--ds-text-soft);
+  font: var(--ds-type-helper);
+}
+
+.doc-glance__still {
+  grid-column: span max(1, calc(var(--_across) - 1));
+  color: var(--ds-text-soft);
+  font: var(--ds-type-helper);
+}
+
+.doc-glance__note {
+  margin: 0;
+  padding: 0 var(--ds-space-sm) var(--ds-space-sm);
+  color: var(--ds-text-soft);
+  font: var(--ds-type-helper);
+}
+
+/* Hücredeki donmuş kopya */
+.doc-state {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  min-inline-size: 0;
+}
+
+.doc-state .doc-live {
+  padding: 0;
+}
+
+.doc-state .doc-live[data-center] {
+  min-block-size: 0;
+}
+
+/* Odak halkası ve büyüyen hâl kesilmesin diye yalnızca çok parçalı bileşenin penceresi kırpar. */
+.doc-state[data-close] {
+  align-items: safe center;
+  max-block-size: var(--doc-w-lg);
+  overflow: hidden;
+  border: var(--ds-line-width-divider) solid var(--ds-border-divider);
+  border-radius: var(--ds-radius-inner);
+}
+
+.doc-state[data-close] .doc-live {
+  inline-size: var(--doc-w-3xl);
+}
+
+.doc-state[data-close='wide'] .doc-live {
+  inline-size: var(--doc-w-4xl);
+}
+
+/* Boylar. Dar yerde iki sütun: örnekler, altlarında ölçüler. */
+.doc-glance__sizes {
+  --_columns: 2;
+  grid-template-columns: repeat(var(--_columns), minmax(0, 1fr));
+}
+
+@container doc (min-width: token(breakpoint.md)) {
+  .doc-glance__sizes {
+    --_columns: 4;
+  }
+}
+
+.doc-glance__sizes:not([data-flat]) > thead {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.doc-glance__sizes:not([data-flat]) > tbody > tr {
+  row-gap: calc(var(--ds-space-xs) / 2);
+}
+
+.doc-glance__sizes:not([data-flat]) > tbody > tr + tr {
+  padding-block-start: var(--ds-space-sm);
+  border-block-start: var(--ds-line-width-divider) solid var(--ds-border-divider);
+}
+
+.doc-glance__sizes:not([data-flat]) > tbody th {
+  display: flex;
+  grid-column: 1 / -1;
+  gap: var(--ds-space-xs);
+  align-items: baseline;
+}
+
+.doc-glance__sizes:not([data-flat]) > tbody td:not(.doc-glance__measure) {
+  grid-column: span calc(var(--_columns) / var(--_across));
+}
+
+/* Küçük örnek adının yanında durur, satır kısalır. */
+.doc-glance__sizes[data-beside]:not([data-flat]) > tbody th {
+  display: block;
+  grid-area: 1 / 1;
+}
+
+.doc-glance__sizes[data-beside]:not([data-flat]) > tbody td:not(.doc-glance__measure) {
+  grid-area: 1 / 1 / auto / -1;
+  padding-inline-start: 6rem; /* token-dışı: ad sütunu, `glance.tsx` ile aynı */
+}
+
+.doc-glance__measure {
+  font: var(--ds-type-helper);
+  font-variant-numeric: tabular-nums;
+}
+
+.doc-glance__sizes:not([data-flat]) .doc-glance__measure::before {
+  margin-inline-end: var(--ds-space-xs);
+  color: var(--ds-text-soft);
+  content: attr(data-label);
+}
+
+.doc-glance__sizes[data-flat] {
+  grid-template-columns: 6rem repeat(var(--_across), minmax(var(--_cell), 1fr)) repeat(var(--_measures), minmax(5.5rem, 1fr)); /* token-dışı: ad ve ölçü sütunu, `glance.tsx` ile aynı */
+}
+
+.doc-glance__sizes[data-flat] .doc-glance__head {
+  align-items: end;
+}
+
+.doc-glance__sizes[data-flat] .doc-glance__head > :is(:first-child, .doc-glance__measure) {
+  text-align: start;
+}
+
+.doc-glance__sizes .doc-glance__head .doc-dotted {
+  display: block;
+  padding: 0;
+  background: none;
+  font-weight: 400;
+}

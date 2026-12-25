@@ -1,0 +1,66 @@
+import { createRef } from 'react';
+import { AccessibilityInfo, StyleSheet, type HostInstance, type ViewStyle } from 'react-native';
+import { fireEvent } from '@testing-library/react-native';
+import { resetWarnings } from '@ds/core';
+import { getTokens } from '@ds/tokens/native';
+import { render } from '../../test/render.tsx';
+import { ErrorSummary } from './ErrorSummary.tsx';
+
+const adult = { audience: 'adult' } as const;
+const { errorSummary, size } = getTokens({ audience: 'adult' });
+const errors = [
+  { name: 'name', label: 'Class name', message: 'Write a name.' },
+  { name: 'level', message: 'Pick a level.' },
+];
+const flat = (node: { props: Record<string, unknown> }) => StyleSheet.flatten(node.props['style'] as ViewStyle) as ViewStyle;
+
+describe('ErrorSummary', () => {
+  it('kaç şeyin düzeltileceğini söyler: başlık görünür, kutunun adı odur, tek başınaysa duyurulur', async () => {
+    const say = jest.spyOn(AccessibilityInfo, 'announceForAccessibilityWithOptions').mockClear();
+    const { getByText, getByTestId, update } = await render(<ErrorSummary errors={errors} testID="list" />, adult);
+    getByText('2 things to fix');
+    expect(getByTestId('list').props['aria-label']).toBe('2 things to fix');
+    expect(say.mock.calls).toEqual([['2 things to fix', { queue: true }]]);
+    await update(<ErrorSummary errors={errors.slice(0, 1)} title="Look at this once more" testID="list" />);
+    getByText('Look at this once more');
+  });
+
+  it('satır alanın adını ve cümlesini taşır, basınca alanın adını verir', async () => {
+    const onSelect = jest.fn();
+    const { getByRole, play } = await render(<ErrorSummary errors={errors} onSelect={onSelect} />, adult);
+    await fireEvent.press(getByRole('button', { name: /Class name.*Write a name\./ }));
+    await fireEvent.press(getByRole('button', { name: /Pick a level\./ }));
+    expect(onSelect.mock.calls).toEqual([['name'], ['level']]);
+    expect(play.mock.calls).toEqual([['tap'], ['tap']]);
+  });
+
+  it('götüreceği yer yoksa satır basılmaz, yalnızca okunur', async () => {
+    const { getAllByRole, getByText } = await render(<ErrorSummary errors={[...errors, { name: 'seats', message: 'The class is full.', hasField: false }]} onSelect={() => {}} />, adult);
+    expect(getAllByRole('button')).toHaveLength(2);
+    getByText('The class is full.');
+  });
+
+  it('hata kalmayınca kutu da kalmaz; geldiği yoldan gider', async () => {
+    const ref = createRef<HostInstance>();
+    const { getByTestId, queryByTestId, update } = await render(<ErrorSummary ref={ref} errors={errors} testID="list" />, adult);
+    expect(ref.current).not.toBeNull();
+    expect(getByTestId('list').props['exiting']).toBeDefined();
+    await update(<ErrorSummary errors={[]} testID="list" />);
+    expect(queryByTestId('list')).toBeNull();
+  });
+
+  it('dokunma satırı 48 px, basılı köşe kutunun köşesiyle eş merkezlidir', async () => {
+    const { getByRole } = await render(<ErrorSummary errors={errors} onSelect={() => {}} />, adult);
+    const row = flat(getByRole('button', { name: /Pick a level/ }));
+    expect(row.minHeight).toBe(size.touch);
+    expect(row.borderRadius).toBe(Math.max(0, errorSummary.radius - errorSummary.padding + errorSummary.bleed));
+  });
+
+  it('çocuk ekranında geliştiriciyi uyarır', async () => {
+    resetWarnings();
+    const warn = jest.spyOn(console, 'warn').mockImplementation(() => {});
+    await render(<ErrorSummary errors={errors} />, { audience: 'child' });
+    expect(warn.mock.calls.flat().join('\n')).toContain('ErrorSummary yetişkin içindir');
+    warn.mockRestore();
+  });
+});

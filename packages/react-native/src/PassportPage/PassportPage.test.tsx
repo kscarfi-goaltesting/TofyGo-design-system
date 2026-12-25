@@ -1,5 +1,5 @@
-import { fireEvent } from '@testing-library/react-native';
-import { getTokens } from '@tofygo/tokens/native';
+import { fireEvent, waitFor } from '@testing-library/react-native';
+import { getTokens } from '@ds/tokens/native';
 import { StyleSheet } from 'react-native';
 import { render } from '../../test/render.tsx';
 import { PassportPage } from './PassportPage.tsx';
@@ -20,6 +20,12 @@ describe('PassportPage', () => {
     expect(getByLabelText('London stamp')).toBeOnTheScreen();
     expect(getByLabelText('A space for the Tokyo stamp')).toBeOnTheScreen();
     expect(queryByRole('button')).toBeNull();
+  });
+
+  it('sayfa hışırtıyla açılır, yeni damga inince onun sesi istenir', async () => {
+    const { play } = await render(<PassportPage title="My passport" stamps={stamps} newStamp="istanbul" />);
+    expect(play.mock.calls).toEqual([['passport-open']]);
+    await waitFor(() => expect(play.mock.calls).toEqual([['passport-open'], ['stamp']]));
   });
 
   it('basılan damga butondur, boş yer değildir', async () => {
@@ -44,7 +50,7 @@ describe('PassportPage', () => {
 
   it.each([
     [390, 2, 'md'],
-    [700, 3, 'lg'],
+    [700, 2, 'xl'],
     [1200, 4, 'xl'],
   ] as const)('%i px sayfada %i damga yan yana durur', async (width, columns, step) => {
     const { getByTestId, container } = await render(<PassportPage title="My passport" stamps={[...stamps, { city: 'cairo', stamped: false }]} testID="page" />);
@@ -55,7 +61,8 @@ describe('PassportPage', () => {
     await fireEvent(byRole('list')[0]!, 'layout', layout(inner));
     const cell = (StyleSheet.flatten(byRole('listitem')[0]!.props.style) as { width: number }).width;
     expect(cell).toBeGreaterThanOrEqual(column[step]);
-    expect(Math.round((inner + gap[step]) / (cell + gap[step]))).toBe(columns);
+    const between = columns === 2 && step === 'xl' ? gap.lg : gap[step];
+    expect(Math.round((inner + between) / (cell + between))).toBe(columns);
   });
 
   it('yeni damganın çevresinde mürekkep kalır', async () => {

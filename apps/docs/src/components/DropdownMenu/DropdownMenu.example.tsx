@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { ChevronDownIcon, EditIcon, SendIcon, TrashIcon } from '@tofygo/icons';
-import { Button, DropdownMenu, Stack, Text } from '@tofygo/ui';
+import { ChevronDownIcon, EditIcon, SendIcon, TrashIcon } from '@ds/icons';
+import { Button, DropdownMenu, Stack, Text } from '@ds/ui';
 
 export default function Example() {
   const [last, setLast] = useState('Nothing yet');
@@ -18,7 +18,7 @@ export default function Example() {
           { id: 'rename', label: 'Rename', icon: EditIcon, onPress: () => setLast('Rename') },
           { id: 'send', label: 'Send to parents', icon: SendIcon, onPress: () => setLast('Send to parents') },
           { id: 'names', label: 'Show names', selected: names, onPress: () => setNames(!names) },
-          { id: 'delete', label: 'Delete', icon: TrashIcon, tone: 'critical', onPress: () => setLast('Delete') },
+          { id: 'delete', label: 'Delete this report', icon: TrashIcon, tone: 'danger', onPress: () => setLast('Delete this report') },
         ]}
       />
       <Text tone="soft">Last action: {last}</Text>

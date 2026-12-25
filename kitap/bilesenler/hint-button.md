@@ -1,7 +1,7 @@
 ---
 description: "İkinci denemeden sonra çocuğa bakılacak yeri söyleyen, bedelsiz ipucu."
 icon: circle-question
-tone: passport
+tone: brand
 keywords:
   - "HintButton"
   - "ipucu yardım"
@@ -64,7 +64,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/hint-button/no-answer-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/hint-button/no-answer-yap.webp" alt="Yap: Bakılacak yeri söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/hint-button/no-answer-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/hint-button/no-answer-yap.png" alt="Yap: Bakılacak yeri söylüyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Bakılacak yeri söylüyor.
@@ -74,7 +74,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/hint-button/no-answer-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/hint-button/no-answer-yapma.webp" alt="Yapma: Cevabı söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/hint-button/no-answer-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/hint-button/no-answer-yapma.png" alt="Yapma: Cevabı söylüyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Cevabı söylüyor.
@@ -88,7 +88,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/hint-button/no-price-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/hint-button/no-price-yap.webp" alt="Yap: İpucu her zaman bedelsiz."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/hint-button/no-price-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/hint-button/no-price-yap.png" alt="Yap: İpucu her zaman bedelsiz."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** İpucu her zaman bedelsiz.
@@ -98,7 +98,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/hint-button/no-price-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/hint-button/no-price-yapma.webp" alt="Yapma: Kalan ipucu sayısı yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/hint-button/no-price-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/hint-button/no-price-yapma.png" alt="Yapma: Kalan ipucu sayısı yazıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Kalan ipucu sayısı yazıyor.
@@ -112,7 +112,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/hint-button/quiet-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/hint-button/quiet-yap.webp" alt="Yap: İpucu butonu ikinci planda."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/hint-button/quiet-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/hint-button/quiet-yap.png" alt="Yap: İpucu butonu ikinci planda."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** İpucu butonu ikinci planda.
@@ -122,7 +122,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/hint-button/quiet-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/hint-button/quiet-yapma.webp" alt="Yapma: İki ana buton yan yana."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/hint-button/quiet-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/hint-button/quiet-yapma.png" alt="Yapma: İki ana buton yan yana."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** İki ana buton yan yana.
@@ -138,7 +138,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/hint-button/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/hint-button/parcalar.webp" alt="HintButton bileşeninin numaralı parçaları: 1 Buton, 2 Tofy, 3 Söz"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/hint-button/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/hint-button/parcalar.png" alt="HintButton bileşeninin numaralı parçaları: 1 Buton, 2 Tofy, 3 Söz"></picture></figure>
 
 {% endcolumn %}
 
@@ -401,9 +401,9 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
+| `character-stage.size.md` | 160 px |  |
+| `hint-button.beside` | 24 px | `space.md` |
 | `hint-button.gap` | 16 px | `space.sm` |
-| `hint-button.trim.block` | 16 px |  |
-| `hint-button.trim.inline` | 24 px |  |
 
 </details>
 
@@ -411,4 +411,4 @@ Doğrudan okuduğu anlamsal değerler: `motion.close` `motion.fade`
 
 ## Yakın bileşenler
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>SpeechBubble</strong></td><td>Tofy'nin sözünü taşıyan, kuyruksuz ve sıcak renkli kutu.</td><td><a href="speech-bubble.md">speech-bubble.md</a></td><td></td></tr><tr><td><strong>FeedbackBar</strong></td><td>Cevaptan sonra alttan gelen çubuk: sonucu söyler ve sıradaki işi gösterir.</td><td><a href="feedback-bar.md">feedback-bar.md</a></td><td></td></tr><tr><td><strong>AnswerGroup</strong></td><td>Bir sorunun şıklarını, denemelerini ve sırasını yönetir: yeniden dinle, ipucu, cevap.</td><td><a href="answer-group.md">answer-group.md</a></td><td></td></tr><tr><td><strong>TofyStage</strong></td><td>Tofy’nin sahnesi: on altı hareketinden birini bir kez oynatır ya da onu on bir pozdan birinde tutar.</td><td><a href="tofy-stage.md">tofy-stage.md</a></td><td></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>SpeechBubble</strong></td><td>Tofy'nin sözünü taşıyan, kuyruksuz ve sıcak renkli kutu.</td><td><a href="speech-bubble.md">speech-bubble.md</a></td><td></td></tr><tr><td><strong>FeedbackBar</strong></td><td>Cevaptan sonra alttan gelen çubuk: sonucu söyler ve sıradaki işi gösterir.</td><td><a href="feedback-bar.md">feedback-bar.md</a></td><td></td></tr><tr><td><strong>AnswerGroup</strong></td><td>Bir sorunun şıklarını, denemelerini ve sırasını yönetir: yeniden dinle, ipucu, cevap.</td><td><a href="answer-group.md">answer-group.md</a></td><td></td></tr><tr><td><strong>CharacterStage</strong></td><td>Tofy’nin sahnesi: on altı hareketinden birini bir kez oynatır ya da onu on bir pozdan birinde tutar.</td><td><a href="character-stage.md">character-stage.md</a></td><td></td></tr></tbody></table>

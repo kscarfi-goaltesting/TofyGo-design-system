@@ -1,5 +1,5 @@
 import { fireEvent } from '@testing-library/react-native';
-import { textSizes } from '@tofygo/core';
+import { textSizes } from '@ds/core';
 import { Dimensions, StyleSheet } from 'react-native';
 import { render } from '../../test/render.tsx';
 import { Text } from './Text.tsx';

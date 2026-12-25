@@ -1,30 +1,45 @@
-import { useId, type ReactNode } from 'react';
-import { commonTexts, TextFieldTexts, useMessages, type ControlSize, type FieldProps } from '@tofygo/core';
-import { CheckCircleIcon, NotYetIcon } from '@tofygo/icons';
+import { useId, type ComponentPropsWithRef, type ReactNode, type Ref } from 'react';
+import { commonTexts, TextFieldTexts, useMessages, warnOnce, type ControlSize, type FieldProps, type ShapedProps } from '@ds/core';
+import { CheckCircleIcon, NotYetIcon, WarningIcon } from '@ds/icons';
 import { Icon } from '../Icon/Icon.tsx';
-import { useTofy } from '../TofyProvider/context.ts';
+import { useApp } from '../AppProvider/context.ts';
 import { useAdultOnly } from './adult-only.ts';
 import { cx } from './cx.ts';
+import { moving } from './moving.ts';
+import { usePill } from './pill.ts';
+import { useMergedRef } from './refs.ts';
 
 type FieldText = Pick<FieldProps, 'label' | 'hideLabel' | 'description' | 'message' | 'status' | 'optional'>;
 
 /**
  * Alanın kimlikleri ve ekran okuyucuya söyledikleri. `aria` kutudaki girişe ya da gruba verilir.
- * `aria-invalid` yalnızca yetişkinde: okuyucu onu "geçersiz" diye söyler, çocuğa öyle denmez; sonucu mesajın kendisi anlatır.
+ * `aria-invalid` yalnızca `danger` sonucunda: okuyucu onu "geçersiz" diye söyler, çocuğa öyle denmez; sonucu mesajın kendisi anlatır.
  */
 export function useField(props: FieldText & { id?: string | undefined }, also: { suffix?: boolean; extra?: boolean } = {}) {
   const auto = useId();
-  const { audience } = useTofy();
+  const { status, message } = props;
+  useStatusRules(status, message);
   const id = props.id ?? auto;
   const ids = { control: id, label: `${id}-label`, description: `${id}-description`, suffix: `${id}-suffix`, message: `${id}-message`, extra: `${id}-extra` };
-  const describedBy = [props.description && ids.description, also.suffix && ids.suffix, props.message && ids.message, also.extra && ids.extra].filter(Boolean).join(' ');
+  const describedBy = [props.description && ids.description, also.suffix && ids.suffix, message && ids.message, also.extra && ids.extra].filter(Boolean).join(' ');
   return {
     ids,
     aria: {
       'aria-describedby': describedBy || undefined,
-      'aria-invalid': (props.status === 'not-yet' && audience === 'adult') || undefined,
+      'aria-invalid': status === 'danger' || undefined,
     },
   };
+}
+
+/** Alanın kendi bulduğu hatanın sonucu: yetişkinde kırmızı, çocukta "henüz değil". */
+export const useWrongStatus = () => (useApp().audience === 'adult' ? 'danger' : 'not-yet');
+
+/** Sonucun kuralları: kırmızı yalnızca yetişkinindir ve hiç cümlesiz kalmaz; yetişkinin formunda `not-yet` yazılmaz. */
+export function useStatusRules(status: FieldProps['status'], message: string | undefined): void {
+  const wrong = useWrongStatus();
+  useAdultOnly('danger', status === 'danger');
+  warnOnce(status === 'not-yet' && wrong === 'danger' && 'field:not-yet', 'Yetişkinin formunda hata `status="danger"` ile gösterilir. `not-yet` çocuğun cevabı içindir.');
+  warnOnce(status === 'danger' && !message && 'field:message', 'Kırmızı kenar tek başına bir şey söylemez: `message` ile ne yapılacağını yaz.');
 }
 
 export interface FieldShellProps extends FieldText {
@@ -35,40 +50,59 @@ export interface FieldShellProps extends FieldText {
   aside?: ReactNode;
   className?: string | undefined;
   children: ReactNode;
+  /** Kutunun dışında değişen satırları olan alan `moving` verir. */
+  ref?: Ref<HTMLDivElement> | undefined;
 }
 
-/** Sonucun ikonu. Sonucu olmayan alanın cümlesi ikonsuzdur. */
+const statusIcons = { correct: CheckCircleIcon, 'not-yet': NotYetIcon, danger: WarningIcon };
+
+/** Sonucun ikonu, cümlenin ilk satırının ortasında. Sonucu olmayan alanın cümlesi ikonsuzdur. */
 export function StatusIcon({ status = 'default' }: Pick<FieldProps, 'status'>) {
-  return status !== 'default' && <Icon icon={status === 'correct' ? CheckCircleIcon : NotYetIcon} tone={status} />;
+  return status !== 'default' && <Icon icon={statusIcons[status]} tone={status} className="ds-status-icon" />;
 }
+
+const said = moving('.ds-field__said, .ds-status-icon');
 
 /** Sonuç cümlesi ve ikonu. Boşken de sayfada durur; sonra gelen cümle ancak böyle duyurulur. */
-export function FieldMessage({ id, message, status }: Pick<FieldProps, 'message' | 'status'> & { id: string }) {
+export function FieldMessage({ message, status, className, ref, ...root }: Pick<FieldProps, 'message' | 'status'> & ComponentPropsWithRef<'span'>) {
   return (
-    <span id={id} className="tg-field__message" aria-live="polite">
-      {message && <StatusIcon status={status} />}
-      {message}
+    <span {...root} ref={useMergedRef(said, ref)} className={cx('ds-field__message', className)} aria-live="polite">
+      {message && (
+        <span key={message} className="ds-field__said" data-status={status}>
+          <StatusIcon status={status} />
+          <span className="ds-field__words">{message}</span>
+        </span>
+      )}
     </span>
   );
 }
 
-/** Bütün alanların ortak iskeleti: etiket, açıklama, kutu, sonuç cümlesi. */
-export function FieldShell({ ids, group, label, hideLabel, description, message, status, optional, aside, className, children }: FieldShellProps) {
+/** Alanın adı ve boş bırakılabiliyorsa yanındaki söz. Göstereceği kontrol yoksa `label` değil, adı taşıyan yazıdır. */
+export function FieldLabel({ optional, children, ref, ...label }: ComponentPropsWithRef<'label'> & Pick<FieldProps, 'optional'>) {
   const messages = useMessages(commonTexts);
-  const Label = group ? 'span' : 'label';
+  const Element = label.htmlFor === undefined ? 'span' : 'label';
   return (
-    <div className={cx('tg-field', className)}>
-      <Label id={ids.label} htmlFor={group ? undefined : ids.control} className={hideLabel ? 'tg-hidden' : 'tg-field__label'}>
+    <Element {...label} ref={ref}>
+      {children}
+      {optional && <span className="ds-field__optional"> {messages.optional}</span>}
+    </Element>
+  );
+}
+
+/** Bütün alanların ortak iskeleti: etiket, açıklama, kutu, sonuç cümlesi. */
+export function FieldShell({ ids, group, label, hideLabel, description, message, status, optional, aside, className, children, ref }: FieldShellProps) {
+  return (
+    <div ref={ref} className={cx('ds-field', className)}>
+      <FieldLabel id={ids.label} htmlFor={group ? undefined : ids.control} optional={optional} className={hideLabel ? 'ds-hidden' : 'ds-field__label'}>
         {label}
-        {optional && <span className="tg-field__optional"> {messages.optional}</span>}
-      </Label>
+      </FieldLabel>
       {description && (
-        <span id={ids.description} className="tg-field__description">
+        <span id={ids.description} className="ds-field__description">
           {description}
         </span>
       )}
       {children}
-      <span className="tg-field__foot">
+      <span className="ds-field__foot">
         <FieldMessage id={ids.message} message={message} status={status} />
         {aside}
       </span>
@@ -83,34 +117,38 @@ export function CharactersLeft({ id, left }: { id: string; left: number | undefi
   const text = messages.charactersLeft(left);
   return (
     <>
-      <span id={id} className="tg-field__aside">
+      <span id={id} className="ds-field__aside">
         {text}
       </span>
       {/* Her harfte değil, yalnızca alan dolunca söylenir: yazılan harfin neden gelmediği anlaşılsın. */}
-      <span className="tg-hidden" role="status">
+      <span className="ds-hidden" role="status">
         {left === 0 && text}
       </span>
     </>
   );
 }
 
-export interface FieldBoxProps {
+export interface FieldBoxProps extends ShapedProps {
   size?: ControlSize | undefined;
   status?: FieldProps['status'];
   disabled?: boolean | undefined;
   readOnly?: boolean | undefined;
-  /** Birden çok satır: kutu yazıyla uzar. */
+  /** Birden çok satır: kutu yazıyla uzar, köşesi hep markanın köşe ölçeğindedir. */
   multiline?: boolean | undefined;
   className?: string | undefined;
   children: ReactNode;
 }
 
+const inBox = moving('.ds-field-action, .ds-tag-input__tag');
+
 /** Girişin kutusu. İkona, birime ya da boşluğa basınca da yazı alanı odaklanır; `data-target` bu yüzden bütün kutudur. */
-export function FieldBox({ size = 'md', status = 'default', disabled, readOnly, multiline, className, children }: FieldBoxProps) {
+export function FieldBox({ size = 'md', shape, status = 'default', disabled, readOnly, multiline, className, children }: FieldBoxProps) {
   useAdultOnly('xs', size === 'xs');
+  const pill = usePill(shape);
   return (
     <span
-      className={cx('tg-field__box', className)}
+      ref={inBox}
+      className={cx('ds-field__box', !multiline && pill, className)}
       data-size={size}
       data-status={status}
       data-disabled={disabled || undefined}
@@ -119,7 +157,7 @@ export function FieldBox({ size = 'md', status = 'default', disabled, readOnly, 
       data-target=""
       onMouseDown={(event) => {
         if (event.target instanceof Element && event.target.closest('input, textarea, button, a, [role="button"]')) return;
-        const control = event.currentTarget.querySelector<HTMLElement>('.tg-field__control');
+        const control = event.currentTarget.querySelector<HTMLElement>('.ds-field__control');
         if (!control) return;
         event.preventDefault();
         control.focus();

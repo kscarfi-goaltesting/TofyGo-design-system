@@ -3,23 +3,11 @@ import { use } from 'react';
 import type { ComponentApi, PropApi } from '../../../../scripts/lib/api.ts';
 import type { ComponentDoc, RuleExamples, ScreenDoc } from '../doc.ts';
 import matrix from '../../../../docs/bilesen-matrisi.json';
+import type { TokenMeta } from './links-types.ts';
 
 export type { ComponentApi, PropApi, TypeApi } from '../../../../scripts/lib/api.ts';
 
-/** `packages/tokens/dist/meta.json` içindeki bir satır. */
-export interface TokenMeta {
-  id: string;
-  type: string;
-  layer: 'ref' | 'semantic' | 'component';
-  file: string;
-  description?: string;
-  /** Ham katman ve kırılımlar CSS'e yazılmaz. */
-  css?: string;
-  js: string;
-  dependsOn: string;
-  value: string | Record<string, string>;
-  chain: string[];
-}
+export type { TokenMeta } from './links-types.ts';
 export interface ExampleCode {
   web: { text: string; html: string };
   native: { text: string; html: string };
@@ -42,6 +30,8 @@ export interface ComponentData {
   rules: RuleExamples;
   example: ExampleCode | undefined;
   api: ComponentApi;
+  /** Bileşenlerin yarısından çoğunda aynı cümleyle duran prop mu? (`testID`, `className`, `ref`) */
+  common: (prop: PropApi) => boolean;
   tokens: TokenMeta[];
   row: MatrixRow;
 }
@@ -49,7 +39,18 @@ export type MatrixRow = (typeof matrix.components)[number];
 export const rows = matrix.components;
 
 let tokens: Promise<TokenMeta[]> | undefined;
-export const loadTokens = () => (tokens ??= import('@tofygo/tokens/meta.json').then((m) => m.default as unknown as TokenMeta[]));
+export const loadTokens = () => (tokens ??= import('@ds/tokens/meta.json').then((m) => m.default as unknown as TokenMeta[]));
+
+const sentence = ({ name, text }: PropApi) => `${name}: ${text}`;
+let shared: Set<string> | undefined;
+/** Hangi prop'ların ortak olduğu listeyle değil, sayılarak bulunur. */
+function commonProps(api: Record<string, ComponentApi>): Set<string> {
+  if (shared) return shared;
+  const counts = new Map<string, number>();
+  const all = Object.values(api);
+  for (const { parts } of all) for (const text of new Set(parts.flatMap(({ props }) => props.map(sentence)))) counts.set(text, (counts.get(text) ?? 0) + 1);
+  return (shared = new Set([...counts].flatMap(([text, count]) => (count > all.length / 2 ? [text] : []))));
+}
 
 const cache = new Map<string, Promise<ComponentData | null>>();
 /** Bir bileşenin belgesi için gereken her şey. Belgesi henüz yazılmamışsa `null`. */
@@ -60,8 +61,9 @@ function loadComponent(name: string): Promise<ComponentData | null> {
     const doc = docs[name];
     const row = rows.find((component) => component.name === name);
     if (!doc || !row) return null;
-    const [docData, ruleData, example, api, allTokens] = await Promise.all([doc(), rules[name]?.() ?? {}, examples[name]?.(), import('virtual:tofygo/api').then((m) => m.default), loadTokens()]);
-    return { doc: docData, rules: ruleData, example, api: api[name]!, tokens: allTokens, row };
+    const [docData, ruleData, example, api, allTokens] = await Promise.all([doc(), rules[name]?.() ?? {}, examples[name]?.(), import('virtual:ds/api').then((m) => m.default), loadTokens()]);
+    const usual = commonProps(api);
+    return { doc: docData, rules: ruleData, example, api: api[name]!, common: (prop: PropApi) => usual.has(sentence(prop)), tokens: allTokens, row };
   })();
   cache.set(name, load);
   return load;

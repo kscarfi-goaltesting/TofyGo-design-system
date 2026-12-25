@@ -49,7 +49,7 @@ Birkaç ölçü için iki ayrı değer var. Token tek değer ister.
 
 ## Fontlar
 
-Baloo 2 yalnızca 700, Atkinson Hyperlegible Next 400 ve 700. İngilizce, Türkçe ve Batı Avrupa harfleri, `font-display: swap`. Üç dosya WOFF2 olarak toplam 39,7 KB (ilk deneme, Faz 2'de kesinleşir). Bütçe 55 KB.
+Baloo 2 yalnızca 700, Atkinson Hyperlegible Next 400 ve 700. İngilizce, Türkçe ve Batı Avrupa harfleri, `font-display: swap`. Üç dosya WOFF2 olarak toplam 42,3 KB. Bütçe 55 KB.
 
 Eski Atkinson'da tek parça İ harfi yok. Bu yüzden yalnızca "Next" sürümü kullanılır. Marka kitinin hazır CSS'i kullanılmaz; gerekmeyen ağırlık ve harfleri de yükler.
 

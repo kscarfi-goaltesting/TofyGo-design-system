@@ -1,0 +1,95 @@
+/* Seçim çoğalınca alan uzamaz: ilk ad tek satırda kısalır, kalanın sayısı her zaman görünür. */
+.ds-option-value__text:where([data-line]) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ds-pick-field__count {
+  display: grid;
+  flex: none;
+  place-items: center;
+  min-inline-size: var(--_count);
+  min-block-size: var(--_count);
+  padding-inline: var(--ds-multi-select-count-padding);
+  border-radius: var(--ds-multi-select-count-radius);
+  background-color: var(--ds-multi-select-count-fill);
+  color: var(--ds-multi-select-count-text);
+  font: var(--ds-multi-select-count-type);
+  --_count: var(--ds-multi-select-count-height-md);
+}
+
+.ds-field__box:where([data-size='xs'], [data-size='sm']) .ds-pick-field__count {
+  --_count: var(--ds-multi-select-count-height-sm);
+}
+
+.ds-field__box:where([data-size='lg'], [data-size='xl']) .ds-pick-field__count {
+  --_count: var(--ds-multi-select-count-height-lg);
+}
+
+/* Kapalı alanın zemini ile sayınınki aynı tondadır; sayı yazı olarak kalır. */
+.ds-field__box:where([data-disabled]) .ds-pick-field__count {
+  background-color: transparent;
+  color: inherit;
+}
+
+/* Aramalı ya da çok seçimli listenin içi. Yalnızca satırlar kayar: arama ile alttaki sayı hep görünür. */
+.ds-pick-list {
+  display: flex;
+  flex: 0 1 auto;
+  flex-direction: column;
+  gap: var(--ds-space-xs);
+  min-block-size: 0;
+}
+
+/* Alttan açılan panelde arama, başlık ve butonlarla aynı hizadadır. */
+.ds-overlay:where([data-form='sheet']) .ds-pick-list > .ds-field__box {
+  margin-inline: var(--ds-option-padding-md);
+}
+
+/* En az iki satır görünür; pencere ondan da alçaksa panelin tamamı kayar. */
+.ds-pick-list__rows {
+  flex: 0 1 auto;
+  min-block-size: min(100%, calc(2 * var(--ds-size-touch)));
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+}
+
+/* Yer daralınca satırlar basılmaz, liste kayar. */
+.ds-pick-list__rows > * {
+  flex: none;
+}
+
+/* Satıra sığmayan tek kelime bölünür. */
+.ds-pick-list__rows .ds-option__text {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Seçilemeyen satırın kutusu da soluktur. Renkler Checkbox'ınkilerdir. */
+.ds-pick-list__rows .ds-option:where([data-disabled]) {
+  --_box-fill: var(--ds-choice-fill-disabled);
+  --_box-border: var(--ds-choice-border-disabled);
+  --_box-selected: var(--ds-choice-fill-disabled);
+  --_box-selected-border: var(--ds-choice-border-disabled);
+  --_box-mark: var(--ds-choice-mark-disabled);
+}
+
+@media (hover: hover) {
+  .ds-pick-list__rows .ds-option:where(:hover:not([data-disabled])) {
+    --_box-border: var(--ds-choice-border-hover);
+  }
+}
+
+/* Yazısı satırların yazısıyla aynı hizadadır. */
+.ds-pick-list > .ds-panel-foot {
+  padding-inline: var(--ds-option-padding-md);
+}
+
+.ds-pick-list__limit {
+  color: var(--ds-option-text-soft);
+  font: var(--ds-option-description);
+}
+
+.ds-pick-list__limit:where([data-full]) {
+  color: inherit;
+}

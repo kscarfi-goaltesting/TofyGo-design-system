@@ -1,14 +1,14 @@
 /* Görünen yuvarlak. Basış, basılı ton ve seçim katmanı `internal/press.css` içindedir. */
-.tg-chip {
+.ds-chip {
   position: relative;
   isolation: isolate;
   display: inline-flex;
-  gap: var(--tg-chip-gap);
+  gap: var(--ds-chip-gap);
   align-items: center;
   max-inline-size: 100%;
   min-block-size: var(--_height);
   margin: 0;
-  padding-block: calc(var(--tg-chip-padding-block) - var(--_line));
+  padding-block: calc(var(--ds-chip-padding-block) - var(--_line));
   padding-inline: calc(var(--_start) - var(--_line)) calc(var(--_end) - var(--_line));
   border: var(--_line) solid var(--_border);
   border-radius: var(--_radius);
@@ -17,132 +17,132 @@
   font: var(--_type);
   text-align: start;
   vertical-align: middle;
-  --_height: var(--tg-chip-height-md);
-  --_start: var(--tg-chip-padding-md);
-  --_end: var(--tg-chip-padding-md);
-  --_near: var(--tg-chip-padding-icon-md);
-  --_type: var(--tg-chip-type-md);
+  --_height: var(--ds-chip-height-md);
+  --_start: var(--ds-chip-padding-md);
+  --_end: var(--ds-chip-padding-md);
+  --_near: var(--ds-chip-padding-icon-md);
+  --_type: var(--ds-chip-type-md);
   --_line: 0px;
   --_border: transparent;
-  --_fill: var(--tg-chip-fill-plain);
-  --_text: var(--tg-chip-text-plain);
+  --_fill: var(--ds-chip-fill-plain);
+  --_text: var(--ds-chip-text-plain);
   /* İki satıra inen çipte köşe büyümez, yazıya binmez. */
-  --_radius: min(var(--tg-chip-radius), var(--_height) / 2);
+  --_radius: min(var(--ds-chip-radius), var(--_height) / 2);
 }
 
-.tg-chip:where([data-size='sm']) {
-  --_height: var(--tg-chip-height-sm);
-  --_start: var(--tg-chip-padding-sm);
-  --_end: var(--tg-chip-padding-sm);
-  --_near: var(--tg-chip-padding-icon-sm);
-  --_type: var(--tg-chip-type-sm);
+.ds-chip:where([data-size='sm']) {
+  --_height: var(--ds-chip-height-sm);
+  --_start: var(--ds-chip-padding-sm);
+  --_end: var(--ds-chip-padding-sm);
+  --_near: var(--ds-chip-padding-icon-sm);
+  --_type: var(--ds-chip-type-sm);
 }
 
 /* 48 px'lik dokunma alanı çipten taşıyorsa yerini çip kendi ayırır: yanındaki öğeye hep dizinin boşluğu kadar uzak kalır. */
-.tg-chip:where([data-pressable], [data-removable]) {
-  margin-block: max(0px, (var(--tg-size-touch) - var(--_height)) / 2);
+.ds-chip:where([data-pressable], [data-removable]) {
+  margin-block: max(0px, (var(--ds-size-touch) - var(--_height)) / 2);
 }
 
-.tg-chip:where([data-icon], [data-selectable]) {
+.ds-chip:where([data-icon], [data-selectable]) {
   --_start: var(--_near);
 }
 
 /* Kenar yalnızca dokunulan çipte görünür. */
-.tg-chip:where([data-pressable]) {
-  --_line: var(--tg-line-width-control);
-  --_border: var(--tg-chip-border-default);
-  --_fill: var(--tg-chip-fill-default);
-  --_text: var(--tg-chip-text-default);
-  --_pressed: var(--tg-chip-fill-pressed);
-  --_state-fill: var(--tg-chip-fill-selected);
-  --_state-border: var(--tg-chip-border-selected);
+.ds-chip:where([data-pressable]) {
+  --_line: var(--ds-line-width-control);
+  --_border: var(--ds-chip-border-default);
+  --_fill: var(--ds-chip-fill-default);
+  --_text: var(--ds-chip-text-default);
+  --_pressed: var(--ds-chip-fill-pressed);
+  --_state-fill: var(--ds-chip-fill-selected);
+  --_state-border: var(--ds-chip-border-selected);
 }
 
-.tg-chip:where([data-pressable][data-selected]) {
-  --_pressed: var(--tg-chip-fill-selected-pressed);
+.ds-chip:where([data-pressable][data-selected]) {
+  --_pressed: var(--ds-chip-fill-selected-pressed);
 }
 
-.tg-chip:where([data-disabled]) {
+.ds-chip:where([data-disabled]) {
   --_border: transparent;
-  --_fill: var(--tg-chip-fill-disabled);
-  --_text: var(--tg-chip-text-disabled);
+  --_fill: var(--ds-chip-fill-disabled);
+  --_text: var(--ds-chip-text-disabled);
 }
 
 @media (hover: hover) {
-  .tg-chip:where([data-pressable]:not([data-disabled]):hover) {
-    --_border: var(--tg-chip-border-hover);
+  .ds-chip:where([data-pressable]:not([data-disabled]):hover) {
+    --_border: var(--ds-chip-border-hover);
   }
 }
 
 /* İkon ile onay işareti aynı yerdedir: seçilince biri silinir, öteki gelir, çip genişlemez. */
-.tg-chip__slot {
+.ds-chip__slot {
   display: grid;
   flex: none;
   place-items: center;
 }
 
-.tg-chip__slot > * {
+.ds-chip__slot > * {
   grid-area: 1 / 1;
 }
 
-.tg-chip__icon {
+.ds-chip__icon {
   display: grid;
-  transition: opacity var(--tg-motion-fade);
+  transition: opacity var(--ds-motion-fade);
 }
 
-.tg-chip:where([data-selected]) .tg-chip__icon {
-  opacity: var(--tg-opacity-hidden);
+.ds-chip:where([data-selected]) .ds-chip__icon {
+  opacity: var(--ds-opacity-hidden);
 }
 
-.tg-chip__label {
+.ds-chip__label {
   min-inline-size: 0;
   overflow-wrap: anywhere;
 }
 
 /* İkonsuz çipte işaretin yeri baştan ayrılır. Yazı o zamana kadar ortada durur, işaret gelince yana kayar. */
-.tg-chip:where([data-selectable]:not([data-icon])) .tg-chip__label {
-  transition: transform var(--tg-motion-state);
+.ds-chip:where([data-selectable]:not([data-icon])) .ds-chip__label {
+  transition: transform var(--ds-motion-state);
 }
 
-.tg-chip:where([data-selectable]:not([data-icon], [data-selected])) .tg-chip__label {
-  transform: translateX(calc((var(--_after) - var(--_near) - var(--tg-size-icon-sm) - var(--tg-chip-gap)) / 2));
+.ds-chip:where([data-selectable]:not([data-icon], [data-selected])) .ds-chip__label {
+  transform: translateX(calc((var(--_after) - var(--_near) - var(--ds-size-icon-sm) - var(--ds-chip-gap)) / 2));
   --_after: var(--_end);
 }
 
 /* Hem seçilen hem kaldırılan çip iki ayrı butondur: ilki yazının bütün çevresini kaplar. */
-.tg-chip:where([data-removable]) {
+.ds-chip:where([data-removable]) {
   /* Kaldırma butonunun dokunma alanı çipin sonundan da taşar. */
-  margin-inline-end: max(0px, (var(--tg-size-touch) - var(--tg-chip-remove-size)) / 2 - var(--_end));
-  --_end: var(--tg-chip-padding-remove-md);
+  margin-inline-end: max(0px, (var(--ds-size-touch) - var(--ds-chip-remove-size)) / 2 - var(--_end));
+  --_end: var(--ds-chip-padding-remove-md);
 }
 
-.tg-chip:where([data-removable][data-size='sm']) {
-  --_end: var(--tg-chip-padding-remove-sm);
+.ds-chip:where([data-removable][data-size='sm']) {
+  --_end: var(--ds-chip-padding-remove-sm);
 }
 
 /* Kaldırma butonunun üstünde, altında ve sonunda aynı boşluk kalır: çip kendi boyunu aşmaz. */
-.tg-chip:where([data-removable]:not([data-pressable])) {
+.ds-chip:where([data-removable]:not([data-pressable])) {
   padding-block: var(--_end);
 }
 
-.tg-chip:where([data-pressable][data-removable]) {
+.ds-chip:where([data-pressable][data-removable]) {
   padding-block: 0;
   padding-inline-start: 0;
 }
 
-.tg-chip__main {
+.ds-chip__main {
   display: inline-flex;
   flex: 1 1 auto;
-  gap: var(--tg-chip-gap);
+  gap: var(--ds-chip-gap);
   align-items: center;
   align-self: stretch;
   min-inline-size: 0;
-  min-block-size: calc(var(--_height) - 2 * var(--tg-line-width-control));
+  min-block-size: calc(var(--_height) - 2 * var(--ds-line-width-control));
   margin: 0;
-  padding-block: calc(var(--tg-chip-padding-block) - var(--tg-line-width-control));
-  padding-inline: calc(var(--_start) - var(--tg-line-width-control)) 0;
+  padding-block: calc(var(--ds-chip-padding-block) - var(--ds-line-width-control));
+  padding-inline: calc(var(--_start) - var(--ds-line-width-control)) 0;
   border: 0;
-  border-radius: calc(var(--_radius) - var(--tg-line-width-control));
+  border-radius: calc(var(--_radius) - var(--ds-line-width-control));
   background: none;
   color: inherit;
   font: inherit;
@@ -150,33 +150,33 @@
   --_line: 0px;
 }
 
-.tg-chip__remove {
+.ds-chip__remove {
   display: grid;
   flex: none;
   place-items: center;
-  inline-size: var(--tg-chip-remove-size);
-  block-size: var(--tg-chip-remove-size);
+  inline-size: var(--ds-chip-remove-size);
+  block-size: var(--ds-chip-remove-size);
   margin: 0;
   padding: 0;
   border: 0;
-  border-radius: var(--tg-radius-full);
+  border-radius: var(--ds-radius-full);
   background: none;
   color: inherit;
   --_line: 0px;
-  --_radius: var(--tg-radius-full);
+  --_radius: var(--ds-radius-full);
 }
 
-.tg-chip:where(:not([data-pressable])) .tg-chip__remove {
-  --_pressed: var(--tg-chip-fill-plain-pressed);
+.ds-chip:where(:not([data-pressable])) .ds-chip__remove {
+  --_pressed: var(--ds-chip-fill-plain-pressed);
 }
 
 @media (forced-colors: active) {
-  .tg-chip {
-    outline: var(--tg-line-width-control) solid ButtonBorder;
-    outline-offset: calc(-1 * var(--tg-line-width-control));
+  .ds-chip {
+    outline: var(--ds-line-width-control) solid ButtonBorder;
+    outline-offset: calc(-1 * var(--ds-line-width-control));
   }
 
-  .tg-chip:where([data-disabled]) {
+  .ds-chip:where([data-disabled]) {
     color: GrayText;
     outline-color: GrayText;
   }

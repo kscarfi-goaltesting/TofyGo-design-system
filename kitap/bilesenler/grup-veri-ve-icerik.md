@@ -1,15 +1,15 @@
 ---
 description: "Liste, tablo, görsel ve kart. Bilgiyi okunur hâle getirir."
 icon: table
-tone: sun
+tone: notice
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 ---
 
 # Veri ve içerik
 
-Bu grupta 12 bileşen var. Birini seçin, örneğini ve kurallarını görün.
+Bu grupta 15 bileşen var. Birini seçin, örneğini ve kurallarını görün.
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>ListItem</strong></td><td>Alt alta duran satırlardan biri: adı var, dokununca tek bir iş yapar.</td><td><a href="list-item.md">list-item.md</a></td><td><a href="../.gitbook/assets/kapak/list-item--default-dar.webp">kapak/list-item--default-dar.webp</a></td></tr><tr><td><strong>Table</strong></td><td>Aynı türden kayıtları sütunlarla yan yana gösterir; dar kapta her satır bir kart olur.</td><td><a href="table.md">table.md</a></td><td><a href="../.gitbook/assets/kapak/table--default-dar.webp">kapak/table--default-dar.webp</a></td></tr><tr><td><strong>Accordion</strong></td><td>Başlıkları alt alta duran, istenen bölümü yerinde açılan içerik.</td><td><a href="accordion.md">accordion.md</a></td><td><a href="../.gitbook/assets/kapak/accordion--default-dar.webp">kapak/accordion--default-dar.webp</a></td></tr><tr><td><strong>ProgressBar</strong></td><td>Süren bir işin ne kadarının bittiğini çubuk ve sayıyla gösterir.</td><td><a href="progress-bar.md">progress-bar.md</a></td><td><a href="../.gitbook/assets/kapak/progress-bar--default-dar.webp">kapak/progress-bar--default-dar.webp</a></td></tr><tr><td><strong>Spinner</strong></td><td>Bir şey beklenirken pati izinin dört parmağını sırayla doldurur.</td><td><a href="spinner.md">spinner.md</a></td><td><a href="../.gitbook/assets/kapak/spinner--default-dar.webp">kapak/spinner--default-dar.webp</a></td></tr><tr><td><strong>Skeleton</strong></td><td>İçerik gelene kadar yerini tutan, kıpırdamayan açık lila biçim.</td><td><a href="skeleton.md">skeleton.md</a></td><td><a href="../.gitbook/assets/kapak/skeleton--default-dar.webp">kapak/skeleton--default-dar.webp</a></td></tr><tr><td><strong>EmptyState</strong></td><td>Henüz içerik yokken ne olacağını ve ilk adımı gösteren boş ekran.</td><td><a href="empty-state.md">empty-state.md</a></td><td><a href="../.gitbook/assets/kapak/empty-state--default-dar.webp">kapak/empty-state--default-dar.webp</a></td></tr><tr><td><strong>Collapsible</strong></td><td>İçeriğin devamını yerinde açan tek buton.</td><td><a href="collapsible.md">collapsible.md</a></td><td><a href="../.gitbook/assets/kapak/collapsible--default-dar.webp">kapak/collapsible--default-dar.webp</a></td></tr><tr><td><strong>Carousel</strong></td><td>Aynı türden birkaç kartı yana dizer; parmakla ya da butonla tek tek gezilir.</td><td><a href="carousel.md">carousel.md</a></td><td><a href="../.gitbook/assets/kapak/carousel--default-dar.webp">kapak/carousel--default-dar.webp</a></td></tr><tr><td><strong>DescriptionList</strong></td><td>Bir kaydın bilgilerini ad ve değer çiftleri olarak dizer.</td><td><a href="description-list.md">description-list.md</a></td><td><a href="../.gitbook/assets/kapak/description-list--default-dar.webp">kapak/description-list--default-dar.webp</a></td></tr><tr><td><strong>AudioPlayer</strong></td><td>Hikâye gibi uzun bir sesi çalar ve yazılı hâlini gösterir.</td><td><a href="audio-player.md">audio-player.md</a></td><td><a href="../.gitbook/assets/kapak/audio-player--default-dar.webp">kapak/audio-player--default-dar.webp</a></td></tr><tr><td><strong>VideoPlayer</strong></td><td>Kısa bir anlatım videosunu altyazısıyla oynatır.</td><td><a href="video-player.md">video-player.md</a></td><td><a href="../.gitbook/assets/kapak/video-player--default-dar.webp">kapak/video-player--default-dar.webp</a></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>ListItem</strong></td><td>Alt alta duran satırlardan biri: adı var, dokununca tek bir iş yapar.</td><td><a href="list-item.md">list-item.md</a></td><td><a href="../.gitbook/assets/kapak/list-item--default-dar.png">kapak/list-item--default-dar.png</a></td></tr><tr><td><strong>Table</strong></td><td>Aynı türden kayıtları sütunlarla yan yana gösterir; dar kapta her satır bir kart olur.</td><td><a href="table.md">table.md</a></td><td><a href="../.gitbook/assets/kapak/table--default-dar.png">kapak/table--default-dar.png</a></td></tr><tr><td><strong>Accordion</strong></td><td>Başlıkları alt alta duran, istenen bölümü yerinde açılan içerik.</td><td><a href="accordion.md">accordion.md</a></td><td><a href="../.gitbook/assets/kapak/accordion--default-dar.png">kapak/accordion--default-dar.png</a></td></tr><tr><td><strong>ProgressBar</strong></td><td>Süren bir işin ne kadarının bittiğini çubuk ve sayıyla gösterir.</td><td><a href="progress-bar.md">progress-bar.md</a></td><td><a href="../.gitbook/assets/kapak/progress-bar--default-dar.png">kapak/progress-bar--default-dar.png</a></td></tr><tr><td><strong>Spinner</strong></td><td>Bir şey beklenirken pati izinin dört parmağını sırayla doldurur.</td><td><a href="spinner.md">spinner.md</a></td><td><a href="../.gitbook/assets/kapak/spinner--default-dar.png">kapak/spinner--default-dar.png</a></td></tr><tr><td><strong>Skeleton</strong></td><td>İçerik gelene kadar yerini tutan, kıpırdamayan açık lila biçim.</td><td><a href="skeleton.md">skeleton.md</a></td><td><a href="../.gitbook/assets/kapak/skeleton--default-dar.png">kapak/skeleton--default-dar.png</a></td></tr><tr><td><strong>EmptyState</strong></td><td>Henüz içerik yokken ne olacağını ve ilk adımı gösteren boş ekran.</td><td><a href="empty-state.md">empty-state.md</a></td><td><a href="../.gitbook/assets/kapak/empty-state--default-dar.png">kapak/empty-state--default-dar.png</a></td></tr><tr><td><strong>Collapsible</strong></td><td>İçeriğin devamını yerinde açan tek buton.</td><td><a href="collapsible.md">collapsible.md</a></td><td><a href="../.gitbook/assets/kapak/collapsible--default-dar.png">kapak/collapsible--default-dar.png</a></td></tr><tr><td><strong>Carousel</strong></td><td>Aynı türden birkaç kartı yana dizer; parmakla ya da butonla tek tek gezilir.</td><td><a href="carousel.md">carousel.md</a></td><td><a href="../.gitbook/assets/kapak/carousel--default-dar.png">kapak/carousel--default-dar.png</a></td></tr><tr><td><strong>DescriptionList</strong></td><td>Bir kaydın bilgilerini ad ve değer çiftleri olarak dizer.</td><td><a href="description-list.md">description-list.md</a></td><td><a href="../.gitbook/assets/kapak/description-list--default-dar.png">kapak/description-list--default-dar.png</a></td></tr><tr><td><strong>AudioPlayer</strong></td><td>Hikâye gibi uzun bir sesi çalar ve yazılı hâlini gösterir.</td><td><a href="audio-player.md">audio-player.md</a></td><td><a href="../.gitbook/assets/kapak/audio-player--default-dar.png">kapak/audio-player--default-dar.png</a></td></tr><tr><td><strong>VideoPlayer</strong></td><td>Kısa bir anlatım videosunu altyazısıyla oynatır.</td><td><a href="video-player.md">video-player.md</a></td><td><a href="../.gitbook/assets/kapak/video-player--default-dar.png">kapak/video-player--default-dar.png</a></td></tr><tr><td><strong>Timeline</strong></td><td>Olanları gün gün, en yenisi başta anlatan yol.</td><td><a href="timeline.md">timeline.md</a></td><td><a href="../.gitbook/assets/kapak/timeline--default-dar.png">kapak/timeline--default-dar.png</a></td></tr><tr><td><strong>Timestamp</strong></td><td>Bir anı okuyanın saatine göre yazar ve kendisi tazeler.</td><td><a href="timestamp.md">timestamp.md</a></td><td><a href="../.gitbook/assets/kapak/timestamp--default-dar.png">kapak/timestamp--default-dar.png</a></td></tr><tr><td><strong>QRCode</strong></td><td>Telefonun kamerasıyla okunan kare kod: sınıfa katılmak ya da uygulamayı indirmek için.</td><td><a href="qrcode.md">qrcode.md</a></td><td><a href="../.gitbook/assets/kapak/qrcode--default-dar.png">kapak/qrcode--default-dar.png</a></td></tr></tbody></table>
 
 ## Hangisini seçmeli
 
@@ -30,14 +30,14 @@ Aklınızdaki bileşen soldaysa ve durum buna uyuyorsa sağdakini alın.
 | [Accordion](accordion.md) | Herkes hepsini okuyacaksa | [Heading](heading.md) |
 | [Accordion](accordion.md) | Satıra basınca başka ekrana gidilecekse | [ListItem](list-item.md) |
 | [ProgressBar](progress-bar.md) | Görevin içindeki soru sayısı gösterilecekse | [LessonProgress](lesson-progress.md) |
-| [ProgressBar](progress-bar.md) | Okuma, dinleme, konuşma ve yazma gösterilecekse | [PawProgress](paw-progress.md) |
+| [ProgressBar](progress-bar.md) | Okuma, dinleme, konuşma ve yazma gösterilecekse | [SkillProgress](skill-progress.md) |
 | [ProgressBar](progress-bar.md) | Bekleme kısaysa | [Spinner](spinner.md) |
 | [ProgressBar](progress-bar.md) | Kurulumun adımları gösterilecekse | [Stepper](stepper.md) |
-| [Spinner](spinner.md) | Bütün ekran beklenecekse | [LoadingPaws](loading-paws.md) |
+| [Spinner](spinner.md) | Bütün ekran beklenecekse | [LoadingState](loading-state.md) |
 | [Spinner](spinner.md) | Gelecek içeriğin yeri belliyse | [Skeleton](skeleton.md) |
 | [Spinner](spinner.md) | Ne kadarının bittiği biliniyorsa | [ProgressBar](progress-bar.md) |
 | [Spinner](spinner.md) | Bir butonun işi sürüyorsa | [Button](button.md) |
-| [Skeleton](skeleton.md) | Bütün ekran yükleniyorsa | [LoadingPaws](loading-paws.md) |
+| [Skeleton](skeleton.md) | Bütün ekran yükleniyorsa | [LoadingState](loading-state.md) |
 | [Skeleton](skeleton.md) | Beklenen şey butona basınca başladıysa: butonun kendi `loading` hâli vardır | [Button](button.md) |
 | [Skeleton](skeleton.md) | Ne kadarının bittiği biliniyorsa | [ProgressBar](progress-bar.md) |
 | [Skeleton](skeleton.md) | Hiç içerik yoksa | [EmptyState](empty-state.md) |
@@ -60,7 +60,17 @@ Aklınızdaki bileşen soldaysa ve durum buna uyuyorsa sağdakini alın.
 | [AudioPlayer](audio-player.md) | Yalnızca ne kadar kaldığı gösterilecekse | [ProgressBar](progress-bar.md) |
 | [VideoPlayer](video-player.md) | Yalnızca ses varsa | [AudioPlayer](audio-player.md) |
 | [VideoPlayer](video-player.md) | Tek kare yetiyorsa | [LearningImage](learning-image.md) |
-| [VideoPlayer](video-player.md) | Tofy bir şeye tepki verecekse | [TofyStage](tofy-stage.md) |
+| [VideoPlayer](video-player.md) | Tofy bir şeye tepki verecekse | [CharacterStage](character-stage.md) |
+| [Timeline](timeline.md) | Yapılacak adımlar gösterilecekse | [Stepper](stepper.md) |
+| [Timeline](timeline.md) | Satıra basılıp ayrıntısına gidilecekse | [ActivityRow](activity-row.md) |
+| [Timeline](timeline.md) | Olaylar sütun sütun karşılaştırılacaksa | [Table](table.md) |
+| [Timeline](timeline.md) | Tek bir an yazılacaksa | [Timestamp](timestamp.md) |
+| [Timestamp](timestamp.md) | Olanlar sırasıyla anlatılacaksa | [Timeline](timeline.md) |
+| [Timestamp](timestamp.md) | Gün seçilecekse | [DatePicker](date-picker.md) |
+| [Timestamp](timestamp.md) | Çocuğun geldiği günler gösterilecekse | [VisitedDays](visited-days.md) |
+| [QRCode](qrcode.md) | Kodu okutacak telefon, onu gösteren telefonsa | [Button](button.md) |
+| [QRCode](qrcode.md) | Aynı ekranda başka bir sayfaya gidilecekse | [Link](link.md) |
+| [QRCode](qrcode.md) | Kod yalnızca kopyalanacaksa | [CopyButton](copy-button.md) |
 
 ## Kim için, nerede
 
@@ -78,3 +88,6 @@ Aklınızdaki bileşen soldaysa ve durum buna uyuyorsa sağdakini alın.
 | [DescriptionList](description-list.md) | React ve React Native | Yetişkin | `sm` `md` |
 | [AudioPlayer](audio-player.md) | React ve React Native | Çocuk ve Yetişkin | `md` `lg` |
 | [VideoPlayer](video-player.md) | React ve React Native | Çocuk ve Yetişkin | `md` `full` |
+| [Timeline](timeline.md) | React ve React Native | Yetişkin | `sm` `md` |
+| [Timestamp](timestamp.md) | React ve React Native | Yetişkin | `body` `label` `helper` |
+| [QRCode](qrcode.md) | React ve React Native | Yetişkin | `sm` `md` `lg` |

@@ -5,14 +5,14 @@ export default {
   when: ['Pasaportun ya da ana ekranın üstünde.', 'Gün bitince o günün izi gösterilirken.', 'Ebeveyn haftanın kaç gününde ders yapıldığını görecekse.'],
   whenNot: [
     { text: 'Tarih seçtirilecekse', use: 'Calendar' },
-    { text: 'Şehrin ilerlemesi gösterilecekse', use: 'PawProgress' },
+    { text: 'Şehrin ilerlemesi gösterilecekse', use: 'SkillProgress' },
     { text: 'Toplanan ödül gösterilecekse', use: 'InkCounter' },
   ],
   anatomy: {
     story: 'Today',
     parts: [
-      { name: 'Toplam', selector: '.tg-visited-days__total', text: 'Yolda geçen gün sayısı. Arada boşluk olması sayıyı değiştirmez.' },
-      { name: 'İz', selector: '.tg-visited-days__paw', text: 'Gelinen gün dolu, öbür günler soluktur. Pazartesiyle başlar.' },
+      { name: 'Toplam', selector: '.ds-visited-days__total', text: 'Yolda geçen gün sayısı. Arada boşluk olması sayıyı değiştirmez.' },
+      { name: 'İz', selector: '.ds-visited-days__emblem', text: 'Gelinen gün dolu, öbür günler soluktur. Pazartesiyle başlar.' },
       { name: 'Bugün', selector: '[data-today]', text: 'Adı kalındır. İzi basılana kadar kesik çizgiyle bekler.' },
     ],
   },

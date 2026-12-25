@@ -1,32 +1,37 @@
 /* Buton kutunun kenarıyla birlikte tamamını kaplar: her yerine basılır, liste de kutunun genişliğini ondan alır. */
-.tg-select__button {
+.ds-select__button {
   display: flex;
   align-self: stretch;
-  gap: var(--tg-field-gap);
+  gap: var(--ds-field-gap);
   align-items: center;
   inline-size: auto;
-  margin: calc(-1 * var(--tg-line-width-control));
-  margin-inline: calc(-1 * var(--_padding));
-  padding-inline: var(--_padding);
+  margin: calc(-1 * var(--ds-line-width-control));
+  margin-inline: calc(-1 * (var(--_padding) + var(--_room)));
+  padding-inline: calc(var(--_padding) + var(--_room));
   border-radius: var(--_radius);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
 
-.tg-select__button:where([aria-disabled='true']) {
+.ds-select__button:where([aria-disabled='true']) {
   cursor: not-allowed;
 }
 
-.tg-select__arrow {
+.ds-select__arrow {
   flex: none;
-  color: var(--tg-icon-soft);
-  transition: transform var(--tg-motion-open);
+  color: var(--ds-icon-soft);
+  transition: transform var(--ds-motion-open);
 }
 
-.tg-select__button:where([aria-expanded='true']) .tg-select__arrow {
+/* Hapın ucunda ok, alanların içindeki butonlarla aynı dikey çizgidedir: yarım dairenin merkezi. */
+.ds-pill .ds-select__arrow {
+  margin-inline-end: calc((var(--_height) - var(--ds-size-icon-sm)) / 2 - var(--_padding) - var(--_room));
+}
+
+.ds-select__button:where([aria-expanded='true']) .ds-select__arrow {
   transform: rotate(180deg);
 }
 
-.tg-select__button:where([aria-disabled='true']) .tg-select__arrow {
+.ds-select__button:where([aria-disabled='true']) .ds-select__arrow {
   color: inherit;
 }

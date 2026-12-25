@@ -3,20 +3,20 @@
   inline-size: 100%;
   max-inline-size: none;
   margin: 0;
-  padding: var(--tg-space-lg) var(--tg-space-md);
+  padding: var(--ds-space-lg) var(--ds-space-md);
   border: 0;
-  border-radius: var(--tg-radius-card) var(--tg-radius-card) 0 0;
-  background-color: var(--tg-surface-overlay);
-  color: var(--tg-text-default);
+  border-radius: var(--ds-radius-card) var(--ds-radius-card) 0 0;
+  background-color: var(--ds-surface-overlay);
+  color: var(--ds-text-default);
   opacity: 0;
   transform: translateY(100%);
 
   /* Kapanırken: yerinden kalkar gibi hızla iner. */
   transition:
-    transform var(--tg-motion-close),
-    opacity var(--tg-motion-close),
-    display var(--tg-motion-close) allow-discrete,
-    overlay var(--tg-motion-close) allow-discrete;
+    transform var(--ds-motion-close),
+    opacity var(--ds-motion-close),
+    display var(--ds-motion-close) allow-discrete,
+    overlay var(--ds-motion-close) allow-discrete;
 }
 
 .panel[open] {
@@ -25,10 +25,10 @@
 
   /* Açılırken: alttan akar. */
   transition:
-    transform var(--tg-motion-sheet),
-    opacity var(--tg-motion-fade),
-    display var(--tg-motion-sheet) allow-discrete,
-    overlay var(--tg-motion-sheet) allow-discrete;
+    transform var(--ds-motion-sheet),
+    opacity var(--ds-motion-fade),
+    display var(--ds-motion-sheet) allow-discrete,
+    overlay var(--ds-motion-sheet) allow-discrete;
 
   @starting-style {
     opacity: 0;
@@ -37,5 +37,5 @@
 }
 
 .panel::backdrop {
-  background-color: var(--tg-scrim);
+  background-color: var(--ds-scrim);
 }

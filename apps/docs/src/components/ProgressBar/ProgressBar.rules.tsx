@@ -1,4 +1,4 @@
-import { ProgressBar, Stack } from '@tofygo/ui';
+import { ProgressBar, Stack } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 export default {

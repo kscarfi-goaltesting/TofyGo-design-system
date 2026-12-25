@@ -1,7 +1,7 @@
 import { use } from 'react';
 import { StyleSheet, View, type ViewStyle } from 'react-native';
-import type { StackProps as CoreStackProps } from '@tofygo/core';
-import { useTokens } from '../TofyProvider/context.ts';
+import type { StackProps as CoreStackProps } from '@ds/core';
+import { useTokens } from '../AppProvider/context.ts';
 import { equalPart, RowContext, useAtLeast, useRowItem } from '../internal/container.tsx';
 import type { NativeProps } from '../internal/native-props.ts';
 

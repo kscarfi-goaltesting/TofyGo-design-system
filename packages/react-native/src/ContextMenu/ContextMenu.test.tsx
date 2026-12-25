@@ -1,5 +1,5 @@
 import { fireEvent, userEvent, waitFor } from '@testing-library/react-native';
-import { EditIcon, TrashIcon } from '@tofygo/icons';
+import { EditIcon, TrashIcon } from '@ds/icons';
 import { render } from '../../test/render.tsx';
 import { List, ListItem } from '../ListItem/ListItem.tsx';
 import { ContextMenu } from './ContextMenu.tsx';
@@ -14,7 +14,7 @@ it('uzun basınca ve görünen butonla aynı menü açılır', async () => {
       label="More for Class 4B"
       items={[
         { id: 'rename', label: 'Rename', icon: EditIcon, onPress: rename },
-        { id: 'delete', label: 'Delete', icon: TrashIcon, tone: 'critical', onPress: remove },
+        { id: 'delete', label: 'Delete', icon: TrashIcon, tone: 'danger', onPress: remove },
       ]}
     >
       <List>

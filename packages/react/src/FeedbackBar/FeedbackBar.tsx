@@ -1,11 +1,12 @@
 import { memo, useEffect, useEffectEvent, useRef, useState, type RefObject } from 'react';
-import { answerMoment, feedbackWords, FeedbackBarTexts, timing, useMessages, usePresence, type FeedbackBarProps as CoreFeedbackBarProps } from '@tofygo/core';
-import { CheckCircleIcon, LightbulbIcon, NotYetIcon } from '@tofygo/icons';
+import { hasCharacter } from '@ds/brand';
+import { answerTimeline, feedbackWords, FeedbackBarTexts, PlayerContext, timing, useMessages, usePresence, useMoment, type FeedbackBarProps as CoreFeedbackBarProps } from '@ds/core';
+import { CheckCircleIcon, LightbulbIcon, NotYetIcon } from '@ds/icons';
 import { Button } from '../Button/Button.tsx';
 import { Icon } from '../Icon/Icon.tsx';
-import { useEffects } from '../TofyProvider/context.ts';
-import { TofyStage } from '../TofyStage/TofyStage.tsx';
+import { CharacterStage } from '../CharacterStage/CharacterStage.tsx';
 import { Announce } from '../internal/announce.tsx';
+import { trimOf } from '../internal/character-trim.ts';
 import { cx } from '../internal/cx.ts';
 import { listenAll, useInterrupt } from '../internal/interrupt.ts';
 import { usePinned } from '../internal/pinned.ts';
@@ -23,7 +24,7 @@ const icons = {
   hint: { icon: LightbulbIcon, tone: 'primary' },
 } as const satisfies Record<Kind, object>;
 
-export function FeedbackBar({ testID, className, id, ref, ...content }: FeedbackBarProps) {
+export function FeedbackBar({ keepSpace = false, testID, className, id, ref, ...content }: FeedbackBarProps) {
   const messages = useMessages(FeedbackBarTexts);
   const { kind, playKey } = content;
   const { isMounted, phase, finish } = usePresence(kind !== null, timing.close);
@@ -32,11 +33,11 @@ export function FeedbackBar({ testID, className, id, ref, ...content }: Feedback
   const pressed = useLastPress();
   const text = kind && [feedbackWords(messages, { ...content, kind }).title, content.message].filter(Boolean).join(' ');
   return (
-    <div ref={useMergedRef(bar, ref)} id={id} className={cx('tg-feedback-bar', className)} data-testid={testID}>
+    <div ref={useMergedRef(bar, ref)} id={id} className={cx('ds-feedback-bar', className)} data-space={keepSpace || undefined} data-testid={testID}>
       {/* Her zaman sayfada durur; sonuç ancak böyle duyurulur. Odak butona geçtikten sonra söylenir, sonra silinir: cümle iki kez okunmaz. */}
       <Announce key={playKey} text={text ?? ''} />
       {isMounted && (
-        <div className="tg-feedback-bar__clip" data-covers="" data-phase={phase} inert={phase === 'closing'} onAnimationEnd={(event) => phase === 'closing' && event.animationName === 'tg-fade-out' && finish()}>
+        <div className="ds-feedback-bar__clip" data-covers="" data-phase={phase} inert={phase === 'closing'} onAnimationEnd={(event) => phase === 'closing' && event.animationName === 'ds-fade-out' && finish()}>
           <Panel key={playKey} {...content} pressed={pressed} />
         </div>
       )}
@@ -61,18 +62,23 @@ function useLastPress(): RefObject<Element | null> {
 
 /** Kapanırken son içeriğiyle kalır: `kind` boşalınca yeniden çizilmez. */
 const Panel = memo(
-  function Panel({ kind, onAction, tofy = true, pressed, ...content }: Omit<FeedbackBarProps, 'testID' | 'className' | 'id' | 'ref'> & { pressed: RefObject<Element | null> }) {
+  function Panel({ kind, onAction, character = true, pressed, ...content }: Omit<FeedbackBarProps, 'testID' | 'className' | 'id' | 'ref'> & { pressed: RefObject<Element | null> }) {
     const messages = useMessages(FeedbackBarTexts);
-    const effects = useEffects();
+    const moment = useMoment();
     const reduced = useReducedMotion();
     const panel = useRef<HTMLDivElement>(null);
     const action = useRef<HTMLButtonElement>(null);
     const [settled, setSettled] = useState(false);
 
-    const announce = useEffectEvent((now: Kind) => {
-      effects.sound(now === 'revealed' ? 'hint' : now);
-      effects.haptic(now === 'correct' || now === 'not-yet' ? now : 'tap');
+    const sound = useEffectEvent((now: Kind) => {
+      moment(now === 'revealed' ? 'hint' : now);
     });
+    // Doğrunun iki notası vardır: ilki renkle, güçlü olanı işaretle duyulur. Ötekiler tek vuruştur, işaretle aynı karededir.
+    useEffect(() => {
+      if (!kind) return;
+      const timer = setTimeout(sound, kind === 'correct' ? 0 : timing.answerColor, kind);
+      return () => clearTimeout(timer);
+    }, [kind]);
     /** Basılan şık çubuğun üstünde kalır. Yapışmayan çubuk ise sayfanın sonundadır, sayfa ona iner. */
     const keepInView = useEffectEvent((from: Element | null) => {
       if (!from || from === document.body || !panel.current || panel.current.contains(from)) return;
@@ -81,7 +87,6 @@ const Panel = memo(
     });
     useEffect(() => {
       if (!kind) return;
-      announce(kind);
       // Odak butona geçer, çocuk aramaz. Çubuk kapanınca geldiği şıkka döner.
       const focused = document.activeElement;
       const from = focused === document.body && pressed.current?.isConnected ? pressed.current : focused;
@@ -94,25 +99,28 @@ const Panel = memo(
     useInterrupt(!settled, () => setSettled(true));
 
     if (!kind) return null;
-    const moment = answerMoment(kind).steps.find((step) => step.part === 'tofy');
-    const motion = tofy && (kind === 'correct' || kind === 'not-yet') ? kind : null;
+    const turn = answerTimeline(kind).steps.find((step) => step.part === 'character');
+    const motion = hasCharacter && character && (kind === 'correct' || kind === 'not-yet') ? kind : null;
     const { title, action: label } = feedbackWords(messages, { ...content, kind });
     return (
-      <div ref={panel} className="tg-feedback-bar__panel" data-kind={kind} data-tofy={motion !== null || undefined} data-settled={settled || undefined}>
-        <div className="tg-feedback-bar__row">
-          {motion && moment && (
-            <div className="tg-feedback-bar__tofy">
-              <TofyStage motion={motion} delay={moment.start} alt="" />
+      <div ref={panel} className="ds-feedback-bar__panel" data-kind={kind} data-character={motion !== null || undefined} data-settled={settled || undefined}>
+        <div className="ds-feedback-bar__row">
+          {motion && turn && (
+            <div className="ds-feedback-bar__character" style={trimOf(motion)}>
+              {/* Cevap anında tek ses vardır, sonucunki: karakter susar. */}
+              <PlayerContext value={null}>
+                <CharacterStage motion={motion} delay={turn.start} alt="" />
+              </PlayerContext>
             </div>
           )}
-          <div className="tg-feedback-bar__text">
-            <div className="tg-feedback-bar__title">
+          <div className="ds-feedback-bar__text">
+            <div className="ds-feedback-bar__title">
               <Icon {...icons[kind]} size="md" />
-              <span className="tg-feedback-bar__words">{title}</span>
+              <span className="ds-feedback-bar__words">{title}</span>
             </div>
-            {content.message && <div className="tg-feedback-bar__message">{content.message}</div>}
+            {content.message && <div className="ds-feedback-bar__message">{content.message}</div>}
           </div>
-          <Button ref={action} onPress={onAction} className="tg-feedback-bar__action">
+          <Button ref={action} onPress={onAction} className="ds-feedback-bar__action">
             {label}
           </Button>
         </div>

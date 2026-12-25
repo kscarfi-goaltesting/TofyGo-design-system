@@ -1,0 +1,10 @@
+body {
+  margin: 0;
+}
+
+/* Cihazdaki ekran gibi: kök pencereyi doldurur, içerik uzunsa birlikte uzar. */
+#storybook-root {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 100vh; /* token-dışı: pencerenin kendi boyu */
+}

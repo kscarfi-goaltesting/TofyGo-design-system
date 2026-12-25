@@ -2,9 +2,9 @@ import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import Svg, { Path } from 'react-native-svg';
-import type { IconProps as CoreIconProps } from '@tofygo/core';
-import { iconEasings, motionFor, type IconData, type IconPath } from '@tofygo/icons';
-import { useReducedMotion, useTokens } from '../TofyProvider/context.ts';
+import type { IconProps as CoreIconProps } from '@ds/core';
+import { iconEasings, motionFor, type IconData, type IconPath } from '@ds/icons';
+import { useReducedMotion, useTokens } from '../AppProvider/context.ts';
 import { useInk } from '../internal/ink.ts';
 import { animate, curve, type Keyframes } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
@@ -35,7 +35,7 @@ export function Icon({ icon, size = 'sm', tone = 'default', label, playing = fal
   const draw = (paths: readonly IconPath[]) => (
     <Svg width={px} height={px} viewBox={`0 0 ${icon.grid} ${icon.grid}`}>
       {paths.map((path, index) => (
-        <Path key={index} d={path.d} fill={path.tone === 'ink' ? t.icon.ink : color} fillRule={path.evenOdd ? 'evenodd' : 'nonzero'} clipRule={path.evenOdd ? 'evenodd' : 'nonzero'} />
+        <Path key={index} d={path.d} fill={path.tone === 'reward' ? t.icon.reward : color} fillRule={path.evenOdd ? 'evenodd' : 'nonzero'} clipRule={path.evenOdd ? 'evenodd' : 'nonzero'} />
       ))}
     </Svg>
   );

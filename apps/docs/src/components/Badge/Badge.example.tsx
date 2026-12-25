@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { CheckCircleIcon, StarIcon } from '@tofygo/icons';
-import { Badge, Button, Card, Heading, Stack, Text } from '@tofygo/ui';
+import { CheckCircleIcon, StarIcon } from '@ds/icons';
+import { Badge, Button, Card, Heading, Stack, Text } from '@ds/ui';
 
 export default function Example() {
   const [done, setDone] = useState(false);

@@ -30,12 +30,11 @@ describe('SpellRow', () => {
 
   it('kelime tamamlanınca söyler ve bir kez haber verir', async () => {
     const onCorrect = jest.fn();
-    const { getByRole, getByText, onSound, onHaptic } = await render(<SpellRow word="cat" letters={letters} onCorrect={onCorrect} />);
+    const { getByRole, getByText, play } = await render(<SpellRow word="cat" letters={letters} onCorrect={onCorrect} />);
     for (const letter of 'cat') await user.press(getByRole('button', { name: `Letter ${letter}` }));
     expect(getByText('Yes! That’s the word.')).toBeTruthy();
     expect(onCorrect.mock.calls).toEqual([[1]]);
-    expect(onSound).toHaveBeenLastCalledWith('correct');
-    expect(onHaptic).toHaveBeenLastCalledWith('correct');
+    expect(play).toHaveBeenLastCalledWith('correct');
   });
 
   it('henüz değilse doğru harf kalır, öbürleri tepsiye döner', async () => {

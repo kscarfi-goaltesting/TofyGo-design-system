@@ -23,7 +23,7 @@ describe('SkipLink', () => {
     expect(link.element().getBoundingClientRect().bottom).toBeLessThanOrEqual(0);
     await userEvent.tab();
     await expect.element(link).toHaveFocus();
-    expect(link.element().getBoundingClientRect().top).toBeGreaterThanOrEqual(0);
+    await expect.poll(() => link.element().getBoundingClientRect().top).toBeGreaterThanOrEqual(0);
     await expect.poll(() => getComputedStyle(link.element()).opacity).toBe('1');
     await expectNoAxeProblems(container);
   });

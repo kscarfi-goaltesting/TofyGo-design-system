@@ -1,5 +1,5 @@
-import { imageRatios } from '@tofygo/core';
-import { AspectRatio, Grid, Stack, Surface, Text } from '@tofygo/ui';
+import { imageRatios } from '@ds/core';
+import { AspectRatio, Grid, Stack, Surface, Text } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const meta = {
@@ -8,7 +8,7 @@ const meta = {
   component: AspectRatio,
   args: {
     children: (
-      <Surface tone="lilac" paw="bottom-right" rounded>
+      <Surface tone="calm" emblem="bottom-right" rounded>
         <Text size="word">4:3</Text>
       </Surface>
     ),
@@ -23,7 +23,7 @@ export const LongText: Story = {
   args: {
     ratio: '16:9',
     children: (
-      <Surface tone="morning" rounded>
+      <Surface tone="page" rounded>
         <Text>The train leaves at nine. Deniz has a small suitcase, a map and a warm hat. Tofy has only one thing: a big smile.</Text>
       </Surface>
     ),
@@ -36,7 +36,7 @@ export const Overview: Story = {
       {imageRatios.map((ratio, index) => (
         <Stack key={ratio} gap="xs">
           <AspectRatio ratio={ratio}>
-            <Surface tone={(['lilac', 'sun', 'mint', 'coral'] as const)[index]!} paw="bottom-right" rounded>
+            <Surface tone={(['calm', 'notice', 'success', 'play'] as const)[index]!} emblem="bottom-right" rounded>
               <Text size="word">{ratio}</Text>
             </Surface>
           </AspectRatio>

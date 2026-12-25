@@ -1,14 +1,15 @@
 import { addons } from 'storybook/manager-api';
 import { create } from 'storybook/theming/create';
-import { getTokens } from '@tofygo/tokens/native';
+import { brand } from '@ds/brand';
+import { getTokens } from '@ds/tokens/native';
 import { dressShell } from './shell.ts';
 
-/** Storybook'un kendi arayüzü de TofyGo'nun renk, yazı ve köşeleriyle çizilir. Değerler token'dan okunur. */
+/** Storybook'un kendi arayüzü de markanın renk, yazı ve köşeleriyle çizilir. Değerler token'dan okunur. */
 function themeFor(theme: 'light' | 'dark') {
   const t = getTokens({ theme, audience: 'adult' });
   return create({
     base: theme,
-    brandTitle: 'TofyGo Design System',
+    brandTitle: `${brand.name} Design System`,
     brandUrl: './',
     brandImage: `./marka/${theme === 'dark' ? 'on-dark' : 'primary'}.svg`,
     brandTarget: '_self',
@@ -40,17 +41,19 @@ function themeFor(theme: 'light' | 'dark') {
 }
 
 /** Ağaçtaki ikonlar tek renktir. Türü biçimi söyler: klasör, bileşen, belge, örnek. */
-const paint = (theme: 'light' | 'dark') => document.documentElement.style.setProperty('--tofygo-tree-icon', getTokens({ theme, audience: 'adult' }).icon.primary);
+const paint = (theme: 'light' | 'dark') => document.documentElement.style.setProperty('--doc-tree-icon', getTokens({ theme, audience: 'adult' }).icon.primary);
 
 paint('light');
 addons.setConfig({
   theme: themeFor('light'),
   sidebar: { showRoots: true },
   panelPosition: 'bottom',
+  // Zemini marka, renk görüşünü çubuğun kendi ayarı verir. Aynı işi yapan iki araç gizlenince bütün ayarlar dizüstü ekrana sığar.
+  toolbar: { 'storybook/background': { hidden: true }, 'storybook/a11y/panel': { hidden: true } },
 });
 
 /** Araç çubuğunda koyu tema seçilince çerçeve de koyulaşır. */
-addons.register('tofygo/theme', (api) => {
+addons.register('ds-docs/theme', (api) => {
   api.on('globalsUpdated', ({ globals }: { globals: { theme?: string } }) => {
     const theme = globals.theme === 'dark' ? 'dark' : 'light';
     addons.setConfig({ theme: themeFor(theme) });
@@ -58,4 +61,4 @@ addons.register('tofygo/theme', (api) => {
   });
 });
 
-addons.register('tofygo/kabuk', dressShell);
+addons.register('ds-docs/kabuk', dressShell);

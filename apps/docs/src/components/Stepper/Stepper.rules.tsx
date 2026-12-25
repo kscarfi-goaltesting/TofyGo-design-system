@@ -1,4 +1,4 @@
-import { Stepper } from '@tofygo/ui';
+import { Stepper } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 const steps = (...labels: string[]) => labels.map((label, index) => ({ id: String(index), label }));

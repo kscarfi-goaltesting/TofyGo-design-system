@@ -1,4 +1,4 @@
-import { Stack, Text, VisitedDays } from '@tofygo/ui';
+import { Stack, Text, VisitedDays } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 const today = '2026-12-24';

@@ -5,7 +5,7 @@ export type LogoSize = (typeof logoSizes)[number];
 export const logoKinds = ['wordmark', 'horizontal', 'stacked', 'app-icon'] as const;
 export type LogoKind = (typeof logoKinds)[number];
 
-/** TofyGo logosu. Dosyadan gelir: rengi, oranı ve yazısı değişmez. */
+/** Marka logosu. Dosyadan gelir: rengi, oranı ve yazısı değişmez. */
 export interface LogoProps extends CommonProps {
   /** `wordmark` yalnızca yazı, `horizontal` ve `stacked` uygulama simgesiyle birlikte. Koyu zemine uygun olanı tema seçer. */
   kind?: LogoKind | undefined;

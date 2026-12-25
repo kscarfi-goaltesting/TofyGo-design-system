@@ -1,29 +1,29 @@
 import type { ReactNode } from 'react';
-import { loadWord } from '@tofygo/art';
-import { GameCardTexts, titleLetterWidth, useMessages, warnOnce, type GameCardProps as CoreGameCardProps } from '@tofygo/core';
+import { loadWord } from '@ds/art';
+import { GameCardTexts, titleLetterWidth, useMessages, warnOnce, type GameCardProps as CoreGameCardProps } from '@ds/core';
 import { Icon } from '../Icon/Icon.tsx';
-import { useTofy } from '../TofyProvider/context.ts';
+import { useApp } from '../AppProvider/context.ts';
 import { cx } from '../internal/cx.ts';
 import { isOutside, linkClick } from '../internal/link.ts';
 import { usePress } from '../internal/press.ts';
 import { SvgArt } from '../internal/SvgArt.tsx';
 import type { WebProps } from '../internal/web-props.ts';
 import { Whole } from '../internal/whole.tsx';
-import { FaceBadge, FacePaw } from '../internal/word-face.tsx';
+import { FaceBadge, FaceEmblem } from '../internal/word-face.tsx';
 
 export interface GameCardProps extends CoreGameCardProps, WebProps {}
 
 export function GameCard({ title, description, icon, word, color = 1, done, onPress, href, size = 'md', testID, className, id, ref }: GameCardProps) {
   const messages = useMessages(GameCardTexts);
-  const { audience } = useTofy();
+  const { audience } = useApp();
   const { props, presses } = usePress<HTMLElement>({ onPress, ref, id });
   const blocked = audience === 'child' && isOutside(href);
   if (blocked) warnOnce(`link:${href}`, `Çocuk ekranında dış bağlantı açılmaz, kart basılmaz çizildi: ${href}.`);
   const Tag = href !== undefined && !blocked ? 'a' : onPress ? 'button' : 'div';
   const open = Tag !== 'div';
-  const art: ReactNode = word ? <SvgArt name={word} load={() => loadWord(word)} className="tg-game-card__drawing" /> : icon && <Icon icon={icon} size="lg" tone="inherit" />;
+  const art: ReactNode = word ? <SvgArt name={word} load={() => loadWord(word)} className="ds-game-card__drawing" /> : icon && <Icon icon={icon} size="lg" tone="inherit" />;
   const root = {
-    className: cx('tg-game-card', open && 'tg-press', className),
+    className: cx('ds-game-card', open && 'ds-press', className),
     'data-size': size,
     'data-color': color,
     'data-waiting': !open || undefined,
@@ -33,20 +33,20 @@ export function GameCard({ title, description, icon, word, color = 1, done, onPr
   };
   const inside = (
     <>
-      <span className="tg-game-card__stage" data-art={word ? 'drawing' : icon && 'icon'}>
-        <FacePaw corner={size === 'lg' ? 'bottom' : 'top'} />
+      <span className="ds-game-card__stage" data-art={word ? 'drawing' : icon && 'icon'}>
+        <FaceEmblem corner={size === 'lg' ? 'bottom' : 'top'} />
         {art && (
-          <span className="tg-game-card__art" data-lag={presses > 0 ? (presses % 2) + 1 : undefined}>
+          <span className="ds-game-card__art" data-lag={presses > 0 ? (presses % 2) + 1 : undefined}>
             {art}
           </span>
         )}
       </span>
-      <span className="tg-game-card__text">
-        <span className="tg-game-card__title">
+      <span className="ds-game-card__text">
+        <span className="ds-game-card__title">
           <Whole letter={titleLetterWidth}>{title}</Whole>
         </span>
-        {description && <span className="tg-game-card__description">{description}</span>}
-        {done && <span className="tg-hidden">({messages.done})</span>}
+        {description && <span className="ds-game-card__description">{description}</span>}
+        {done && <span className="ds-hidden">({messages.done})</span>}
       </span>
       <FaceBadge status={done ? 'correct' : null} label={messages.done} />
     </>

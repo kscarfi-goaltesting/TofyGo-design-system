@@ -1,0 +1,119 @@
+{
+  "name": "@ds/player",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Anların sesi ve titreşimi, istenirse müzik: web ve React Native için aynı oynatıcı. Dosyalar markadan üretilir.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "react-native": "./src/index.native.ts",
+      "default": "./src/index.ts"
+    },
+    "./music": {
+      "react-native": "./src/music.native.ts",
+      "default": "./src/music.ts"
+    },
+    "./native": {
+      "react-native": "./src/index.native.ts",
+      "default": "./src/index.ts"
+    },
+    "./native/music": {
+      "react-native": "./src/music.native.ts",
+      "default": "./src/music.ts"
+    },
+    "./recorder": "./src/recorder.ts",
+    "./manifest.json": "./generated/manifest.json",
+    "./sound/*": "./generated/assets/sound/*",
+    "./music/*": "./generated/assets/music/*",
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "exports": {
+      ".": {
+        "react-native": {
+          "types": "./dist/index.native.d.ts",
+          "default": "./dist/index.native.js"
+        },
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "./music": {
+        "react-native": {
+          "types": "./dist/music.native.d.ts",
+          "default": "./dist/music.native.js"
+        },
+        "types": "./dist/music.d.ts",
+        "default": "./dist/music.js"
+      },
+      "./native": {
+        "react-native": {
+          "types": "./dist/index.native.d.ts",
+          "default": "./dist/index.native.js"
+        },
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "./native/music": {
+        "react-native": {
+          "types": "./dist/music.native.d.ts",
+          "default": "./dist/music.native.js"
+        },
+        "types": "./dist/music.d.ts",
+        "default": "./dist/music.js"
+      },
+      "./recorder": {
+        "types": "./dist/recorder.d.ts",
+        "default": "./dist/recorder.js"
+      },
+      "./manifest.json": "./generated/manifest.json",
+      "./sound/*": "./generated/assets/sound/*",
+      "./music/*": "./generated/assets/music/*",
+      "./package.json": "./package.json"
+    }
+  },
+  "files": [
+    "dist",
+    "generated"
+  ],
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "peerDependencies": {
+    "expo-audio": "~58.0.12",
+    "expo-haptics": "~58.0.8",
+    "react": "^19.0.0",
+    "react-native": "0.88.x"
+  },
+  "peerDependenciesMeta": {
+    "expo-audio": {
+      "optional": true
+    },
+    "expo-haptics": {
+      "optional": true
+    },
+    "react-native": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "@ds/brand": "workspace:*",
+    "@ds/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@vitest/browser-playwright": "catalog:",
+    "expo-audio": "catalog:",
+    "expo-haptics": "catalog:",
+    "playwright": "catalog:",
+    "react": "catalog:",
+    "react-native": "catalog:",
+    "tsdown": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

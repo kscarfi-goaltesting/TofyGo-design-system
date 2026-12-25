@@ -10,8 +10,8 @@ export default {
   ],
   anatomy: {
     parts: [
-      { name: 'Liste', selector: '.tg-split-view__list', text: 'Seçili satır işaretlidir. Dar kapta önce bu görünür.' },
-      { name: 'Satır', selector: '.tg-split-view__list [data-visible]', text: 'Hangi kaydın açık olduğunu gösterir.' },
+      { name: 'Liste', selector: '.ds-split-view__list', text: 'Seçili satır işaretlidir. Dar kapta önce bu görünür.' },
+      { name: 'Satır', selector: '.ds-split-view__list [data-visible]', text: 'Hangi kaydın açık olduğunu gösterir.' },
     ],
   },
   rules: [
@@ -28,7 +28,14 @@ export default {
     { topic: 'Uzun metin', text: 'Liste ve ayrıntı ayrı ayrı kayar. Uzun ayrıntı listeyi yerinden oynatmaz.' },
     { topic: 'Hata hâli', text: 'Kendi hata hâli yoktur. Yüklenemeyen kaydın yerine ayrıntıya `Alert` konur, liste kullanılır kalır.' },
   ],
-  motion: { moments: [] },
+  motion: {
+    story: 'Narrow',
+    moments: [
+      { when: 'Dar kapta satıra basınca', what: 'Ayrıntı satırın sonundan kayar ve belirir.', tokens: ['motion.slide', 'motion.fade'] },
+      { when: 'Geri dönünce', what: 'Liste satırın başından kayar ve belirir.', tokens: ['motion.slide', 'motion.fade'] },
+      { when: 'Geniş kapta', what: 'Hareket yoktur; liste de ayrıntı da yerindedir.', tokens: [] },
+    ],
+  },
   writing: {
     rules: ['Listenin adı kayıtların adıdır: "Reports".', 'Ayrıntının adı açık olan kayıttır: "Deniz".'],
     examples: [{ audience: 'adult', good: 'Raporlar', bad: 'Geri dönmek için basın' }],

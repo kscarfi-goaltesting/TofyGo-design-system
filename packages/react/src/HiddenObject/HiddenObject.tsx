@@ -1,12 +1,12 @@
 import { useId, useState, type CSSProperties, type MouseEvent } from 'react';
-import { loadScene, sceneAspectRatio } from '@tofygo/art';
-import { HiddenObjectTexts, sceneHit, useHiddenObjects, useMessages, type HiddenObjectProps as CoreHiddenObjectProps, type HiddenObjectTarget } from '@tofygo/core';
-import { CheckIcon, LightbulbIcon, SearchIcon } from '@tofygo/icons';
+import { loadScene, sceneAspectRatio } from '@ds/art';
+import { hasCharacter } from '@ds/brand';
+import { HiddenObjectTexts, PlayerContext, sceneHit, useHiddenObjects, useMessages, useMoment, type HiddenObjectProps as CoreHiddenObjectProps, type HiddenObjectTarget } from '@ds/core';
+import { CheckIcon, LightbulbIcon, SearchIcon } from '@ds/icons';
 import { Icon } from '../Icon/Icon.tsx';
-import { useEffects } from '../TofyProvider/context.ts';
-import { TofyStage } from '../TofyStage/TofyStage.tsx';
+import { CharacterStage } from '../CharacterStage/CharacterStage.tsx';
 import { cx } from '../internal/cx.ts';
-import { PawGlyph } from '../internal/paw.tsx';
+import { EmblemGlyph } from '../internal/emblem.tsx';
 import { usePress } from '../internal/press.ts';
 import { SvgArt } from '../internal/SvgArt.tsx';
 import { withWord } from '../internal/spoken.tsx';
@@ -24,11 +24,11 @@ interface ItemProps {
 
 function Item({ text, say, status, onPress }: ItemProps) {
   const nameId = useId();
-  const { props } = usePress({ onPress, inactive: status === 'found', sound: status === 'hint' ? null : status === 'target' ? 'hint' : 'select' });
+  const { props } = usePress({ onPress, inactive: status === 'found', moment: status === 'hint' ? null : status === 'target' ? 'hint' : 'select' });
   return (
     <li>
-      <button {...props} type="button" className="tg-hidden-object__item tg-press" data-status={status} data-lit={status === 'hint' || status === 'found' || undefined} lang={say ? undefined : 'en'} aria-labelledby={say && nameId} aria-current={status === 'target' || status === 'hint' || undefined} aria-disabled={status === 'found' || undefined}>
-        <span className="tg-state" data-visible={status === 'hidden' ? undefined : true} />
+      <button {...props} type="button" className="ds-hidden-object__item ds-press" data-status={status} data-lit={status === 'hint' || status === 'found' || undefined} lang={say ? undefined : 'en'} aria-labelledby={say && nameId} aria-current={status === 'target' || status === 'hint' || undefined} aria-disabled={status === 'found' || undefined}>
+        <span className="ds-state" data-visible={status === 'hidden' ? undefined : true} />
         <Icon icon={status === 'found' ? CheckIcon : status === 'hint' ? LightbulbIcon : SearchIcon} tone="inherit" />
         <span lang="en">{text}</span>
       </button>
@@ -49,22 +49,21 @@ const spot = ({ x, y, width, height }: HiddenObjectTarget): CSSProperties => ({ 
 
 export function HiddenObject({ label, scene, source, alt, objects, onFound, onDone, testID, className, id, ref }: HiddenObjectProps) {
   const messages = useMessages(HiddenObjectTexts);
-  const effects = useEffects();
-  /** Az önce bulunan nesne: cümlesi ve Tofy o bitene kadar durur. */
-  const [cheer, setCheer] = useState<string | null>(null);
+  const moment = useMoment();
+  /** Karakter sevinirken cümle değişse de o hareketini bitirir. */
+  const [playing, setPlaying] = useState(false);
   const [trace, setTrace] = useState<{ key: number; x: number; y: number } | null>(null);
   const textOf = (object: string | null) => objects.find((item) => item.id === object)?.text ?? '';
   const game = useHiddenObjects({
     ids: objects.map((object) => object.id),
     onFound: (object) => {
-      effects.sound('object-found');
-      effects.haptic('correct');
-      setCheer(object);
+      moment('object-found');
+      setPlaying(true);
       onFound?.(object);
     },
     onDone,
   });
-  const { target, hinted, done } = game;
+  const { target, hinted, done, cheer } = game;
 
   const touch = (event: MouseEvent<HTMLElement>) => {
     const box = event.currentTarget.getBoundingClientRect();
@@ -79,18 +78,18 @@ export function HiddenObject({ label, scene, source, alt, objects, onFound, onDo
   const about = cheer ?? target;
   const tell = cheer ? messages.found : done ? () => messages.done : hinted === target ? messages.hint : messages.find;
   return (
-    <div ref={ref} id={id} className={cx('tg-hidden-object', className)} role="group" aria-label={label} data-testid={testID}>
+    <div ref={ref} id={id} className={cx('ds-hidden-object', className)} role="group" aria-label={label} data-testid={testID}>
       {/* Sahneye parmakla ve fareyle dokunulur. Klavye ve ekran okuyucu aynı işi alttaki listeden yapar. */}
-      <div className="tg-hidden-object__scene" style={{ aspectRatio: sceneAspectRatio }} onClick={touch}>
-        {source !== undefined ? <img className="tg-hidden-object__picture" src={String(source)} alt={alt} draggable={false} /> : scene && <SvgArt className="tg-hidden-object__picture" name={scene} load={() => loadScene(scene)} label={alt} />}
+      <div className="ds-hidden-object__scene" style={{ aspectRatio: sceneAspectRatio }} onClick={touch}>
+        {source !== undefined ? <img className="ds-hidden-object__picture" src={String(source)} alt={alt} draggable={false} /> : scene && <SvgArt className="ds-hidden-object__picture" name={scene} load={() => loadScene(scene)} label={alt} />}
         {objects.map((object) => {
           const status = game.status(object.id);
           return (
             status !== 'hidden' && (
-              <span key={object.id + status} className="tg-hidden-object__spot" data-status={status} style={spot(object)}>
-                <span className="tg-hidden-object__ring" />
+              <span key={object.id + status} className="ds-hidden-object__spot" data-status={status} style={spot(object)}>
+                <span className="ds-hidden-object__ring" />
                 {status === 'found' && (
-                  <span className="tg-hidden-object__mark">
+                  <span className="ds-hidden-object__mark">
                     <Icon icon={CheckIcon} size="sm" tone="inherit" />
                   </span>
                 )}
@@ -99,21 +98,26 @@ export function HiddenObject({ label, scene, source, alt, objects, onFound, onDo
           );
         })}
         {trace && (
-          <span key={trace.key} className="tg-hidden-object__trace" style={{ left: percent(trace.x), top: percent(trace.y) }}>
-            <PawGlyph flat />
+          <span key={trace.key} className="ds-hidden-object__trace" style={{ left: percent(trace.x), top: percent(trace.y) }}>
+            <EmblemGlyph flat />
           </span>
         )}
       </div>
-      <div className="tg-hidden-object__stage">
-        <div className="tg-hidden-object__words">
-          <p className="tg-hidden-object__line" role="status">
+      <div className="ds-hidden-object__stage">
+        <div className="ds-hidden-object__words">
+          <p className="ds-hidden-object__line" role="status">
             <span key={tell(textOf(about))}>{withWord(tell, textOf(about))}</span>
           </p>
-          {!done && <p className="tg-hidden-object__remaining">{messages.remaining(game.remaining)}</p>}
+          {!done && <p className="ds-hidden-object__remaining">{messages.remaining(game.remaining)}</p>}
         </div>
-        {(cheer !== null || done) && <TofyStage size="sm" motion="found" playKey={game.found.length} alt="" onEnd={() => setCheer(null)} />}
+        {hasCharacter && (playing || cheer !== null || done) && (
+          // Bulunan nesnenin sesi çalar, karakter susar.
+          <PlayerContext value={null}>
+            <CharacterStage size="sm" motion="found" playKey={game.found.length} alt="" onEnd={() => setPlaying(false)} />
+          </PlayerContext>
+        )}
       </div>
-      <ul className="tg-hidden-object__list" role="list" aria-label={messages.list}>
+      <ul className="ds-hidden-object__list" role="list" aria-label={messages.list}>
         {objects.map((object) => {
           const held = game.status(object.id);
           const status = held === 'hidden' && object.id === target ? 'target' : held;

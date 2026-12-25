@@ -3,14 +3,14 @@ export interface IconPath {
   evenOdd?: boolean;
   /** Mikro etkileşimde ayrı canlanan parça */
   part?: string;
-  /** Yalnızca mürekkep damlası gibi rengi sabit parçalar için anlamsal ad */
-  tone?: 'ink';
+  /** Rengi sabit parça: mürekkep damlası her yerde kazanım rengindedir */
+  tone?: 'reward';
 }
 
 export interface IconData {
   /** Küçük harfli, tireli ad: `chevron-left` */
   name: string;
-  /** viewBox kenarı. Marka ikonları 96, Solar ve yeni çizimler 24 */
+  /** viewBox kenarı. Solar ve yeni çizimler 24; markanın kendi ikonu 24 ya da 96 */
   grid: 24 | 96;
   paths: readonly IconPath[];
   motion?: IconMotionName;
@@ -25,7 +25,9 @@ export type IconMotionName =
   | 'favorite'
   | 'toggle'
   | 'select'
-  | 'download';
+  | 'download'
+  | 'thump'
+  | 'vibrate';
 
 export type IconMotionProperty = 'rotate' | 'scale' | 'scaleX' | 'scaleY' | 'translateX' | 'translateY' | 'opacity';
 

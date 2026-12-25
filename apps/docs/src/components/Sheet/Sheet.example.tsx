@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { ListIcon } from '@tofygo/icons';
-import { Button, List, ListItem, Sheet } from '@tofygo/ui';
+import { ListIcon } from '@ds/icons';
+import { Button, List, ListItem, Sheet } from '@ds/ui';
 
 const words = [
   { word: 'suitcase', meaning: 'You put your clothes in it.' },

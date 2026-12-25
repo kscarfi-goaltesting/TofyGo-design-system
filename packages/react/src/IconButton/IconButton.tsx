@@ -1,51 +1,48 @@
-import type { IconButtonProps as CoreIconButtonProps } from '@tofygo/core';
-import { commonTexts, useMessages } from '@tofygo/core';
+import type { IconButtonProps as CoreIconButtonProps } from '@ds/core';
+import { commonTexts, useGroupSize, useMessages } from '@ds/core';
 import { Icon } from '../Icon/Icon.tsx';
 import { Spinner } from '../Spinner/Spinner.tsx';
 import { useAdultOnly } from '../internal/adult-only.ts';
 import { cx } from '../internal/cx.ts';
 import { useDisabled } from '../internal/disabled.ts';
+import { usePill } from '../internal/pill.ts';
 import { usePress } from '../internal/press.ts';
 import type { WebProps } from '../internal/web-props.ts';
 
-export interface IconButtonProps extends CoreIconButtonProps, WebProps<HTMLButtonElement> {
-  /** Formu gönderen buton için `submit`. */
-  type?: 'button' | 'submit' | 'reset' | undefined;
-}
+export interface IconButtonProps extends CoreIconButtonProps, WebProps<HTMLButtonElement> {}
 
 export function IconButton({
   icon,
   label,
   onPress,
   variant = 'quiet',
-  size,
-  round,
+  size: own,
+  shape,
   selected,
   selectedIcon,
   playing,
   loading,
-  sound,
+  moment = 'tap',
   disabled: off,
-  type = 'button',
   testID,
   className,
   id,
   ref,
 }: IconButtonProps) {
   const disabled = useDisabled(off);
+  const size = useGroupSize(own);
   useAdultOnly('xs', size === 'xs');
-  useAdultOnly('critical', variant === 'critical');
+  useAdultOnly('danger', variant === 'danger');
   const messages = useMessages(commonTexts);
-  const { props, presses } = usePress({ onPress, inactive: disabled || loading, sound, ref, id });
+  const { props, presses } = usePress({ onPress, inactive: disabled || loading, moment, ref, id });
   return (
     <>
       <button
         {...props}
-        type={type}
-        className={cx('tg-icon-button tg-press', className)}
+        type="button"
+        className={cx('ds-icon-button ds-press', usePill(shape), className)}
         data-variant={variant}
         data-size={size}
-        data-round={round || undefined}
         data-selected={selected || undefined}
         data-loading={loading || undefined}
         data-disabled={disabled || undefined}
@@ -57,7 +54,7 @@ export function IconButton({
         {loading ? <Spinner size="sm" delayed={false} label="" tone="inherit" /> : <Icon icon={(selected && selectedIcon) || icon} tone="inherit" playing={playing} playKey={presses} />}
       </button>
       {loading !== undefined && (
-        <span className="tg-hidden" role="status">
+        <span className="ds-hidden" role="status">
           {loading ? messages.loading : ''}
         </span>
       )}

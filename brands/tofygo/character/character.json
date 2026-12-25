@@ -1,0 +1,341 @@
+{
+  "name": "Tofy",
+  "motions": {
+    "hello": {
+      "file": "merhaba",
+      "duration": 2200,
+      "loop": false,
+      "fps": 60,
+      "frames": 132,
+      "stillFrame": 46,
+      "cues": [
+        180
+      ],
+      "alt": {
+        "en": "Tofy smiles and waves.",
+        "tr": "Tofy gülümseyerek el sallıyor."
+      },
+      "moment": "character-hello",
+      "use": "Karşılama ekranında ve uygulama açılırken.",
+      "avoid": "Her ekran açılışında yinelenmez."
+    },
+    "peek-in": {
+      "file": "giris",
+      "duration": 2000,
+      "loop": false,
+      "fps": 60,
+      "frames": 120,
+      "stillFrame": 72,
+      "cues": [],
+      "alt": {
+        "en": "Tofy peeks over the edge.",
+        "tr": "Tofy kenardan merakla bakıyor."
+      },
+      "use": "Kartın, hikâyenin ya da boş ekranın kenarında.",
+      "avoid": "Cevap verilmeden önce soru ve şıkların yanında."
+    },
+    "breathe": {
+      "file": "nefes",
+      "duration": 4000,
+      "loop": true,
+      "fps": 60,
+      "frames": 240,
+      "stillFrame": 36,
+      "cues": [],
+      "alt": {
+        "en": "Tofy stands and smiles.",
+        "tr": "Tofy ayakta duruyor, gülümsüyor."
+      },
+      "use": "CharacterStage içinde, iki hareketin arasında.",
+      "avoid": "Okunan ekranda 4 saniyeden uzun sürmez."
+    },
+    "listen": {
+      "file": "dinle",
+      "duration": 2400,
+      "loop": true,
+      "fps": 60,
+      "frames": 144,
+      "stillFrame": 20,
+      "cues": [],
+      "alt": {
+        "en": "Tofy holds a paw to one ear.",
+        "tr": "Tofy patisini kulağına koymuş, dinliyor."
+      },
+      "use": "Ses çalarken, ekranda soru ve şık yokken.",
+      "avoid": "Cevap verilmeden önce soru ve şıkların yanında."
+    },
+    "speak": {
+      "file": "konus",
+      "duration": 2400,
+      "loop": true,
+      "fps": 60,
+      "frames": 144,
+      "stillFrame": 62,
+      "cues": [],
+      "alt": {
+        "en": "Tofy is talking, paws open.",
+        "tr": "Tofy patilerini açmış, konuşuyor."
+      },
+      "use": "Kayıtlı bir İngilizce cümle çalarken.",
+      "avoid": "Sessiz ekranda ya da soru ve şık görünürken."
+    },
+    "point": {
+      "file": "goster",
+      "duration": 1900,
+      "loop": false,
+      "fps": 60,
+      "frames": 114,
+      "stillFrame": 42,
+      "cues": [],
+      "alt": {
+        "en": "Tofy points to one side.",
+        "tr": "Tofy patisiyle yanı gösteriyor."
+      },
+      "use": "Sıradaki adımı ya da ilk kez görülen butonu gösterirken.",
+      "avoid": "Soru ve şık görünürken: cevabı gösterdiği sanılır."
+    },
+    "correct": {
+      "file": "dogru",
+      "duration": 900,
+      "loop": false,
+      "fps": 60,
+      "frames": 54,
+      "stillFrame": 20,
+      "cues": [
+        0
+      ],
+      "alt": {
+        "en": "Tofy smiles with joy.",
+        "tr": "Tofy sevinçle gülümsüyor."
+      },
+      "moment": "character-correct",
+      "use": "Yalnızca FeedbackBar içinde, doğru cevaptan sonra.",
+      "avoid": "Görev ya da şehir bitince. Orada damga, pati çakma ve zıplama var."
+    },
+    "not-yet": {
+      "file": "henuz-degil",
+      "duration": 1500,
+      "loop": false,
+      "fps": 60,
+      "frames": 90,
+      "stillFrame": 48,
+      "cues": [
+        200
+      ],
+      "alt": {
+        "en": "Tofy holds out a paw, smiling.",
+        "tr": "Tofy gülümsüyor ve patisini uzatıyor."
+      },
+      "moment": "character-not-yet",
+      "use": "Yalnızca FeedbackBar içinde, “henüz değil” cevabından sonra.",
+      "avoid": "Hata mesajında ve silme uyarısında."
+    },
+    "think": {
+      "file": "dusun",
+      "duration": 3200,
+      "loop": true,
+      "fps": 60,
+      "frames": 192,
+      "stillFrame": 54,
+      "cues": [
+        0
+      ],
+      "alt": {
+        "en": "Tofy thinks, paw on the chin.",
+        "tr": "Tofy patisi çenesinde, düşünüyor."
+      },
+      "moment": "character-think",
+      "use": "HintButton içinde, ipucu açılırken.",
+      "avoid": "Yükleme ekranında."
+    },
+    "found": {
+      "file": "sasir",
+      "duration": 1500,
+      "loop": false,
+      "fps": 60,
+      "frames": 90,
+      "stillFrame": 14,
+      "cues": [
+        100
+      ],
+      "alt": {
+        "en": "Tofy looks surprised and happy.",
+        "tr": "Tofy şaşırmış ve sevinmiş."
+      },
+      "moment": "character-found",
+      "use": "Yalnızca Hidden Objects oyununda, nesne bulununca.",
+      "avoid": "Sıradan bir doğru cevapta."
+    },
+    "stamp": {
+      "file": "damga",
+      "duration": 1900,
+      "loop": false,
+      "fps": 60,
+      "frames": 114,
+      "stillFrame": 54,
+      "cues": [
+        320
+      ],
+      "alt": {
+        "en": "Tofy presses a yellow paw print.",
+        "tr": "Tofy sarı bir pati izi basıyor."
+      },
+      "moment": "stamp",
+      "use": "Celebration içinde, görev bitince. Pati çakmayla dönüşümlü.",
+      "avoid": "Her soruda."
+    },
+    "high-five": {
+      "file": "cak",
+      "duration": 1900,
+      "loop": false,
+      "fps": 60,
+      "frames": 114,
+      "stillFrame": 72,
+      "cues": [
+        1060
+      ],
+      "alt": {
+        "en": "Tofy holds up a paw to high-five.",
+        "tr": "Tofy pati çakmak için patisini kaldırmış."
+      },
+      "moment": "character-high-five",
+      "use": "Celebration içinde, görev bitince. Damgayla dönüşümlü.",
+      "avoid": "Her soruda."
+    },
+    "jump": {
+      "file": "zipla",
+      "duration": 2200,
+      "loop": false,
+      "fps": 60,
+      "frames": 132,
+      "stillFrame": 36,
+      "cues": [
+        270
+      ],
+      "alt": {
+        "en": "Tofy jumps with both paws up.",
+        "tr": "Tofy iki patisi havada zıplıyor."
+      },
+      "moment": "character-jump",
+      "use": "Yalnızca şehir bitince.",
+      "avoid": "Görev ya da soru bitince."
+    },
+    "walk": {
+      "file": "yuru",
+      "duration": 960,
+      "loop": true,
+      "fps": 62.5,
+      "frames": 60,
+      "stillFrame": 15,
+      "cues": [
+        58,
+        538
+      ],
+      "alt": {
+        "en": "Tofy is walking.",
+        "tr": "Tofy yürüyor."
+      },
+      "moment": "character-walk",
+      "use": "JourneyMap üstünde, yeni şehre yürürken.",
+      "avoid": "Yüklemede. Orada dolan pati var."
+    },
+    "pass-by": {
+      "file": "gecis",
+      "duration": 2400,
+      "loop": false,
+      "fps": 60,
+      "frames": 144,
+      "stillFrame": 75,
+      "cues": [
+        48,
+        448,
+        848,
+        1248,
+        1648,
+        2048
+      ],
+      "alt": {
+        "en": "Tofy walks past, leaving paw prints.",
+        "tr": "Tofy iz bırakarak yürüyüp geçiyor."
+      },
+      "moment": "character-walk",
+      "use": "480 px’ten dar ekranda, yeni şehre geçerken.",
+      "avoid": "Sıradan ekran geçişinde."
+    },
+    "rest": {
+      "file": "mola",
+      "duration": 4000,
+      "loop": true,
+      "fps": 60,
+      "frames": 240,
+      "stillFrame": 84,
+      "cues": [
+        0
+      ],
+      "alt": {
+        "en": "Tofy sits and rests, eyes closed.",
+        "tr": "Tofy oturmuş, gözleri kapalı dinleniyor."
+      },
+      "moment": "character-rest",
+      "use": "DayDone ekranında: gün sonu ve 20 dakikalık mola.",
+      "avoid": "Çocuk çıkarken. Tofy geri çağırmaz."
+    }
+  },
+  "poses": {
+    "passport": {
+      "alt": "Tofy holds out a purple passport.",
+      "altTr": "Tofy mor bir pasaport uzatıyor.",
+      "aspectRatio": 0.6836
+    },
+    "suitcase": {
+      "alt": "Tofy packs a purple suitcase.",
+      "altTr": "Tofy mor bir valiz hazırlıyor.",
+      "aspectRatio": 1.0109
+    },
+    "map": {
+      "alt": "Tofy looks at a map.",
+      "altTr": "Tofy haritaya bakıyor.",
+      "aspectRatio": 0.7137
+    },
+    "waiting": {
+      "alt": "Tofy sits and looks up.",
+      "altTr": "Tofy oturmuş, yukarı bakıyor.",
+      "aspectRatio": 0.7067
+    },
+    "reading": {
+      "alt": "Tofy reads a purple book.",
+      "altTr": "Tofy mor bir kitap okuyor.",
+      "aspectRatio": 0.7312
+    },
+    "writing": {
+      "alt": "Tofy writes with a yellow pencil.",
+      "altTr": "Tofy sarı bir kalemle yazıyor.",
+      "aspectRatio": 0.681
+    },
+    "sign": {
+      "alt": "Tofy holds a blank sign.",
+      "altTr": "Tofy boş bir levha tutuyor.",
+      "aspectRatio": 0.6502
+    },
+    "istanbul": {
+      "alt": "Tofy holds up a simit.",
+      "altTr": "Tofy bir simit kaldırıyor.",
+      "aspectRatio": 0.8334
+    },
+    "london": {
+      "alt": "Tofy holds a purple umbrella.",
+      "altTr": "Tofy mor bir şemsiye tutuyor.",
+      "aspectRatio": 0.6768
+    },
+    "new-york": {
+      "alt": "Tofy holds a basketball.",
+      "altTr": "Tofy bir basketbol topu tutuyor.",
+      "aspectRatio": 0.6851
+    },
+    "tokyo": {
+      "alt": "Tofy holds a wrapped lunch.",
+      "altTr": "Tofy bohçaya sarılı öğle yemeği tutuyor.",
+      "aspectRatio": 0.5748
+    }
+  }
+}

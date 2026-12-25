@@ -1,12 +1,19 @@
+import type { ReactNode } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { renderHook } from 'vitest-browser-react';
 import { configure } from 'vitest-browser-react/pure';
 import {
   createSoundGate,
+  PlayerContext,
+  timing,
+  toSharedAudio,
   useAudioPlayer,
+  useMoment,
   useSpeaking,
   useSpeech,
+  useSpeechHelp,
   type AudioAdapterEvent,
+  type Clock,
   type CreateAudio,
   type CreateSpeech,
   type SpeechAdapterEvent,
@@ -46,6 +53,32 @@ function fakeSpeech() {
   return { made, createSpeech };
 }
 
+/** Elle ilerletilen saat. */
+function fakeClock() {
+  let now = 0;
+  const timers = new Map<number, { at: number; run: () => void }>();
+  let last = 0;
+  const clock = {
+    now: () => now,
+    setTimeout: (run: () => void, ms: number) => {
+      timers.set(++last, { at: now + ms, run });
+      return last;
+    },
+    clearTimeout: (id: number) => void timers.delete(id),
+  } as unknown as Clock;
+  return {
+    clock,
+    pass(ms: number) {
+      now += ms;
+      for (const [id, timer] of [...timers]) {
+        if (timer.at > now) continue;
+        timers.delete(id);
+        timer.run();
+      }
+    },
+  };
+}
+
 describe('useAudioPlayer', () => {
   it('ses ilk dokunuşa kadar kurulmaz; çalarken efekt kapısı kapalıdır', async () => {
     const gate = createSoundGate();
@@ -54,7 +87,7 @@ describe('useAudioPlayer', () => {
     const { result, act } = await renderHook(() => useAudioPlayer({ source: 'cat.mp3', createAudio, onPhaseChange, gate }));
     expect(made).toHaveLength(0);
     await act(() => result.current.play());
-    expect(gate.get()).toBe(true);
+    expect(gate.get()).toBe('word');
     expect(made[0]).toMatchObject({ source: 'cat.mp3', log: ['rate 1', 'play'] });
     await act(() => {
       made[0]?.emit({ type: 'ready', duration: 2 });
@@ -62,7 +95,7 @@ describe('useAudioPlayer', () => {
     });
     expect(result.current).toMatchObject({ phase: 'playing', duration: 2, isBusy: true });
     await act(() => made[0]?.emit({ type: 'ended' }));
-    expect(gate.get()).toBe(false);
+    expect(gate.get()).toBeNull();
     expect(onPhaseChange.mock.calls.flat()).toEqual(['loading', 'playing', 'ended']);
     await act(() => result.current.play());
     expect(made).toHaveLength(1);
@@ -108,12 +141,12 @@ describe('useAudioPlayer', () => {
     await rerender('b.mp3');
     expect(made[0]?.log.at(-1)).toBe('dispose');
     expect(result.current).toMatchObject({ phase: 'idle', position: 0 });
-    expect(gate.get()).toBe(false);
+    expect(gate.get()).toBeNull();
     await act(() => result.current.play());
     expect(made[1]?.source).toBe('b.mp3');
     await unmount();
     expect(made[1]?.log.at(-1)).toBe('dispose');
-    expect(gate.get()).toBe(false);
+    expect(gate.get()).toBeNull();
   });
 
   it('ses gelmezse yeniden denemede yeni çalıcı kurulur, seçilen hız korunur', async () => {
@@ -137,6 +170,25 @@ describe('useAudioPlayer', () => {
     await rerender(1.25);
     expect(result.current.rate).toBe(1.25);
     expect(made[0]?.log.at(-1)).toBe('rate 1.25');
+  });
+
+  it('paylaşılan ses istenen hızda baştan çalar; hız söylenmezse son hızda kalır', async () => {
+    const { made, createAudio } = fakeAudio((emit) => emit({ type: 'playing' }));
+    const { result, act } = await renderHook(() => toSharedAudio(useAudioPlayer({ source: 'cat.mp3', createAudio, shared: true })));
+    const since = (count: number) => made.at(-1)!.log.slice(count);
+    await act(() => result.current.replay('slow'));
+    expect(since(0)).toContain('rate 0.75');
+    expect(since(0)).toContain('play');
+    await act(() => made.at(-1)!.emit({ type: 'ended' }));
+    let before = made.at(-1)!.log.length;
+    await act(() => result.current.replay());
+    expect(since(before).filter((line) => line.startsWith('rate') && line !== 'rate 0.75')).toEqual([]);
+    expect(since(before)).toContain('play');
+    await act(() => made.at(-1)!.emit({ type: 'ended' }));
+    before = made.at(-1)!.log.length;
+    await act(() => result.current.replay('normal'));
+    expect(since(before)).toContain('rate 1');
+    expect(since(before)).toContain('play');
   });
 
   it('hatadan sonra yeni çalıcı kaldığı yerden başlar', async () => {
@@ -214,7 +266,7 @@ describe('useSpeech', () => {
     expect(result.current.speech.phase).toBe('processing');
     await act(() => mic.made[0]?.emit({ type: 'heard', text: 'cat' }));
     expect(onHeard.mock.calls).toEqual([['cat']]);
-    expect(gate.get()).toBe(false);
+    expect(gate.get()).toBeNull();
     expect(mic.made[0]?.log).toEqual(['start', 'stop']);
   });
 
@@ -249,6 +301,167 @@ describe('useSpeech', () => {
     await act(() => result.current.start());
     await unmount();
     expect(mic.made[0]?.log.at(-1)).toBe('dispose');
-    expect(gate.get()).toBe(false);
+    expect(gate.get()).toBeNull();
+  });
+
+  /** Olup biten her şey sırasıyla tek listede: anlar, mikrofonun komutları ve kapının hâli. */
+  async function talk(durations: Partial<Record<string, number>> = {}, speaker?: 'child' | 'adult') {
+    const log: string[] = [];
+    const gate = createSoundGate();
+    const time = fakeClock();
+    let emit: (event: SpeechAdapterEvent) => void = () => {};
+    const createSpeech: CreateSpeech = (next) => {
+      emit = next;
+      return { start: () => log.push('mikrofon açıldı'), stop: () => log.push('mikrofon kapandı'), cancel: () => log.push('vazgeçildi'), dispose: () => {} };
+    };
+    const player = {
+      play: (moment: string) => {
+        log.push(`an ${moment}, kapı ${gate.get()}`);
+        return durations[moment] ?? 0;
+      },
+    };
+    const wrapper = ({ children }: { children: ReactNode }) => <PlayerContext value={player}>{children}</PlayerContext>;
+    const hook = await renderHook(() => ({ speech: useSpeech({ createSpeech, gate, clock: time.clock, speaker }), moment: useMoment(gate) }), { wrapper });
+    return { log, gate, ...hook, send: (event: SpeechAdapterEvent) => hook.act(() => emit(event)), pass: (ms: number) => hook.act(() => time.pass(ms)) };
+  }
+
+  it('"sıra sende" bütünüyle duyulur, kayıt ancak ondan sonra açılır; kayıt kapanınca "kayıt bitti" duyulur', async () => {
+    const { log, gate, result, act, send, pass } = await talk({ 'your-turn': 206 });
+    await act(() => result.current.speech.start());
+    expect(log).toEqual(['an your-turn, kapı null']);
+    await pass(205);
+    expect(log).toHaveLength(1);
+    await pass(1);
+    expect(log.at(-1)).toBe('mikrofon açıldı');
+    expect(gate.get()).toBe('recording');
+    await send({ type: 'listening' });
+    // Kayıt sürerken istenen hiçbir an çalmaz ve hissedilmez.
+    await act(() => void result.current.moment('tap'));
+    await act(() => result.current.speech.stop());
+    expect(log.slice(1)).toEqual(['mikrofon açıldı', 'mikrofon kapandı']);
+    await send({ type: 'processing' });
+    expect(log.at(-1)).toBe('an recorded, kapı null');
+    await send({ type: 'heard', text: 'cat' });
+    expect(log.filter((line) => line.includes('recorded'))).toHaveLength(1);
+  });
+
+  it('söz hemen tanınırsa sonuç "kayıt bitti"nin bitmesini bekler; vazgeçilirse hiç gelmez', async () => {
+    const { log, result, act, send, pass } = await talk({ recorded: 320 });
+    const talkOnce = async () => {
+      await act(() => result.current.speech.start());
+      await send({ type: 'listening' });
+      await act(() => result.current.speech.stop());
+      await send({ type: 'heard', text: 'cat' });
+    };
+    await talkOnce();
+    expect(log.at(-1)).toBe('an recorded, kapı null');
+    expect(result.current.speech.phase).toBe('processing');
+    await pass(319);
+    expect(result.current.speech.phase).toBe('processing');
+    await pass(1);
+    expect(result.current.speech).toMatchObject({ phase: 'heard', text: 'cat' });
+    await talkOnce();
+    await act(() => result.current.speech.cancel());
+    await pass(1000);
+    expect(result.current.speech.phase).toBe('idle');
+  });
+
+  it('ses kapalıysa sonuç hiç beklemez', async () => {
+    const { result, act, send } = await talk();
+    await act(() => result.current.speech.start());
+    await send({ type: 'listening' });
+    await send({ type: 'heard', text: 'cat' });
+    expect(result.current.speech.phase).toBe('heard');
+  });
+
+  it('ses ve titreşim kapalıysa mikrofon dokunuşla birlikte açılır', async () => {
+    const { log, result, act } = await talk();
+    await act(() => result.current.speech.start());
+    expect(log).toEqual(['an your-turn, kapı null', 'mikrofon açıldı']);
+  });
+
+  it('"sıra sende" çalarken vazgeçilirse mikrofon hiç açılmaz ve "kayıt bitti" de duyulmaz', async () => {
+    const { log, result, act, pass } = await talk({ 'your-turn': 206 });
+    await act(() => result.current.speech.start());
+    await act(() => result.current.speech.stop());
+    await pass(1000);
+    expect(result.current.speech.phase).toBe('idle');
+    expect(log).toEqual(['an your-turn, kapı null']);
+  });
+
+  it('izin verilmezse biten bir kayıt yoktur: "kayıt bitti" duyulmaz', async () => {
+    const { log, result, act, send } = await talk();
+    await act(() => result.current.speech.start());
+    await send({ type: 'denied' });
+    expect(log.join()).not.toContain('recorded');
+  });
+
+  it.each([
+    ['child', timing.speechStart, timing.speechPause],
+    ['adult', timing.speechStartAdult, timing.speechPauseAdult],
+  ] as const)('sessizlikte bekler: %s için ilk söze %i ms, duraksamaya %i ms', async (speaker, start, pause) => {
+    const { log, result, act, send, pass } = await talk({}, speaker);
+    await act(() => result.current.speech.start());
+    await send({ type: 'listening' });
+    await send({ type: 'level', level: 0 });
+    await pass(start - 1);
+    expect(log.at(-1)).toBe('mikrofon açıldı');
+    // Söz başlayınca sayaç durur, sonraki sessizlikte daha kısa beklenir.
+    await send({ type: 'level', level: 0.6 });
+    await pass(start);
+    expect(log.at(-1)).toBe('mikrofon açıldı');
+    await send({ type: 'level', level: 0.02 });
+    await pass(pause - 1);
+    expect(log.at(-1)).toBe('mikrofon açıldı');
+    await pass(1);
+    expect(log.at(-1)).toBe('mikrofon kapandı');
+    expect(result.current.speech.phase).toBe('processing');
+  });
+
+  it('çocuk yetişkinden uzun beklenir', () => {
+    expect(timing.speechStart).toBeGreaterThan(timing.speechStartAdult);
+    expect(timing.speechPause).toBeGreaterThan(timing.speechPauseAdult);
+  });
+});
+
+describe('useSpeechHelp', () => {
+  it('duyulmayınca örneği önce olağan, sonra yavaş ister; üçüncüde istemez', async () => {
+    vi.useFakeTimers();
+    try {
+      const onSample = vi.fn();
+      const { result, rerender, act } = await renderHook((props?: { phase: 'idle' | 'asking' | 'not-heard' | 'heard'; misses: number }) => useSpeechHelp({ ...(props ?? { phase: 'idle', misses: 0 }), onSample }), {
+        initialProps: { phase: 'idle', misses: 0 },
+      });
+      const wait = () => act(() => vi.advanceTimersByTimeAsync(timing.characterBreath));
+      expect(result.current).toBe('none');
+      await rerender({ phase: 'not-heard', misses: 1 });
+      expect(onSample).not.toHaveBeenCalled();
+      await wait();
+      expect(onSample.mock.calls).toEqual([['normal']]);
+      await rerender({ phase: 'asking', misses: 1 });
+      await rerender({ phase: 'not-heard', misses: 2 });
+      await wait();
+      expect(result.current).toBe('slow');
+      expect(onSample.mock.calls).toEqual([['normal'], ['slow']]);
+      await rerender({ phase: 'not-heard', misses: 3 });
+      await wait();
+      expect(result.current).toBe('other-way');
+      expect(onSample).toHaveBeenCalledTimes(2);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('çocuk beklemeden yeniden dokunursa örnek çalmaz', async () => {
+    vi.useFakeTimers();
+    try {
+      const onSample = vi.fn();
+      const { rerender, act } = await renderHook((phase?: 'not-heard' | 'asking') => useSpeechHelp({ phase: phase ?? 'asking', misses: 1, onSample }), { initialProps: 'not-heard' });
+      await rerender('asking');
+      await act(() => vi.advanceTimersByTimeAsync(timing.characterBreath * 2));
+      expect(onSample).not.toHaveBeenCalled();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

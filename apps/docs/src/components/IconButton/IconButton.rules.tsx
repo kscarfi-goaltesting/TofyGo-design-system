@@ -1,18 +1,18 @@
-import { BookmarkIcon, ListenIcon, StarIcon, TuningIcon } from '@tofygo/icons';
-import { IconButton, Stack, Text } from '@tofygo/ui';
+import { BookmarkIcon, ListenIcon, StarIcon, TuningIcon } from '@ds/icons';
+import { IconButton, Stack, Text } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 export default {
   'known-icons': {
     do: (
       <Stack direction="horizontal" gap="sm">
-        <IconButton icon={ListenIcon} label="Listen to apple" variant="secondary" round />
+        <IconButton icon={ListenIcon} label="Listen to apple" variant="secondary" shape="pill" />
         <Text strong>apple</Text>
       </Stack>
     ),
     dont: (
       <Stack direction="horizontal" gap="sm">
-        <IconButton icon={TuningIcon} label="Tune" variant="secondary" round />
+        <IconButton icon={TuningIcon} label="Tune" variant="secondary" shape="pill" />
         <Text strong>apple</Text>
       </Stack>
     ),

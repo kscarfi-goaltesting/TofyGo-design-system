@@ -1,11 +1,12 @@
 import { AccessibilityInfo } from 'react-native';
 import { fireEvent, userEvent, waitFor } from '@testing-library/react-native';
+import { enMessages } from '@ds/core';
 import { render } from '../../test/render.tsx';
 import { RevealContext } from '../internal/screen.ts';
 import { HintButton } from './HintButton.tsx';
 
 const hint = 'Look at the sky in the picture.';
-const label = `Tofy says: ${hint}`;
+const label = `${enMessages.SpeechBubble.says} ${hint}`;
 
 describe('HintButton', () => {
   it('basınca ipucu gelir ve duyurulur, yeniden basınca gider', async () => {

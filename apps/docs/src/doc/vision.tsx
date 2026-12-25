@@ -20,7 +20,7 @@ export const visionModes = [
 /** Sayfada bir kez durur; `html[data-vision]` süzgeci buradan okur. */
 export function VisionFilters() {
   return (
-    <svg className="tg-hidden" aria-hidden="true" focusable="false">
+    <svg className="ds-hidden" aria-hidden="true" focusable="false">
       <defs>
         {Object.entries(matrices).map(([name, m]) => (
           <filter key={name} id={`vision-${name}`} colorInterpolationFilters="linearRGB">

@@ -2,7 +2,7 @@
 
 `@tofygo/art`, TofyGo'nun çizimlerini ve üç yazı yüzünü taşır. Hepsi marka kitinden gelir. Hiçbiri yeniden çizilmedi, rengi ve oranı değişmedi.
 
-Bütün çizimler tek sayfada: [kontak sayfası](../packages/art/preview/contact-sheet.png). Her dosyanın kaynağı ve ölçülen farkı: [`sources.json`](../packages/art/sources.json).
+Bütün çizimler tek sayfada: [kontak sayfası](../brands/tofygo/tools/art/contact-sheet.png). Dosyalar marka klasöründedir: [`brands/tofygo`](../brands/tofygo). Her birinin kaynağı ve ölçülen farkı: [`sources.json`](../brands/tofygo/sources.json).
 
 | Aile | Sayı | Web'de bir çizim (sıkıştırılmış) | Native'de bir çizim |
 |---|---:|---:|---:|
@@ -70,12 +70,14 @@ export function CityStamp({ city }: { city: CityName }) {
 | Logo | `logos`, `loadLockup` | `logoSources`, `lockupSources` |
 | Stamp, PassportPage, Celebration | `loadStamp`; 240 px ve üstünde `loadPrintedStamp` | `stampSources`, `printedStampSources` |
 | JourneyMap | `loadScene('world-map')`, `cities[…].map` | `sceneSources['world-map']`, `cities[…].map` |
-| CityWindow | `loadCityView`, `cityViewBox`, `pawWindow` | `cityViewSources`, `cityViewBox`, `pawWindow` |
+| CityWindow | `loadCityView`, `cityViewBox`, `emblemWindow` | `cityViewSources`, `cityViewBox`, `emblemWindow` |
 | WordCard, FlashCard, MemoryTile, MatchPair, AnswerOption, GameCard | `loadWord`, `words` | `wordSources`, `words` |
 | HiddenObject | `loadScene` | `sceneSources` |
 | LearningImage, ProcessFrames | Uygulamanın görseli; örnek için `loadTeachingPicture` | Örnek için `teachingSources` |
-| Surface | `pawShape`, `loadPattern` | `pawShape`, `patternSources` |
-| PawProgress, Spinner, LoadingPaws | `pawShape` | `pawShape` |
+| Surface | `emblemShape`, `loadPattern` | `emblemShape`, `patternSources` |
+| SkillProgress, Spinner, LoadingState | `emblemShape` | `emblemShape` |
+
+`emblemShape`, `emblemWindow` ve `cityViewBox` markanın kendisidir, `@tofygo/brand` içinden gelir.
 
 Tofy bu pakette değildir. Hareketleri ve duran kareleri `@tofygo/motion` içindedir.
 
@@ -133,12 +135,12 @@ Bu seçimi `logoForSurface` yapar.
 Dört parmakta dört şehir görünür. Soldan sağa sabah, öğle, öğleden sonra ve akşam. Bir şehir iki parmağa girmez.
 
 ```tsx
-import { cityViewBox, pawShape, pawWindow } from '@tofygo/art';
+import { cityViewBox, emblemShape, emblemWindow } from '@tofygo/brand';
 
-const toe = pawShape.toes[0];               // reading, listening, speaking, writing
-const rx = toe.rx * pawWindow.toeScale;     // penceredeki parmak 1,08 kat büyür
-const frame = pawWindow.frame;              // Night Train çerçeve, parmağın dışına
-const { x, y, width, height } = cityViewBox(toe); // şehir kesitinin yeri
+const segment = emblemShape.segments[0];             // reading, listening, speaking, writing
+const rx = segment.rx * emblemWindow.segmentScale;   // penceredeki parmak 1,08 kat büyür
+const frame = emblemWindow.frame;                    // Night Train çerçeve, parmağın dışına
+const { x, y, width, height } = cityViewBox(segment); // şehir kesitinin yeri
 ```
 
 - Parmak eğiktir, içindeki şehir dik durur. Bu yüzden döndürme yalnızca kesme biçimine verilir.
@@ -146,11 +148,11 @@ const { x, y, width, height } = cityViewBox(toe); // şehir kesitinin yeri
 - Yastık tek renktir. İçine yalnızca Tofy girer.
 - Bu ölçüler kitteki onaylı pencereden alındı. Parçalardan kurulan pencere testte onunla karşılaştırılır.
 
-Hazır görsel gerekiyorsa `loadPawWindow('empty' | 'tofy' | 'tofy-light-pad')` vardır.
+Hazır görsel gerekiyorsa `loadEmblemWindow('empty' | 'tofy' | 'tofy-light-pad')` vardır.
 
 ## Dev iz
 
-`pawShape` tek kaynaktır: yastığın yolu ve dört parmağın ortası, yarıçapı, açısı. Parmak sırası değişmez.
+`emblemShape` tek kaynaktır: yastığın yolu ve dört parmağın ortası, yarıçapı, açısı. Parmak sırası değişmez.
 
 - Yüzeyin kısa kenarının 1,2 katından büyüktür ve bir köşeden taşar.
 - Zeminin bir ton yanındaki renktedir. Vurgu renginde olmaz.
@@ -175,7 +177,7 @@ Sekiz komşu, şehirlerde yaşayan insanlardır: `loadNeighbour`, `neighbourSour
 
 ## Soru görselleri
 
-Uygulamada soru görseli içerikle birlikte gelir. Paketteki dokuz görsel örnektir: beş tek kare ve dört karelik "Van Gölü nasıl oluştu?" süreci (`lakeVanFrames`).
+Uygulamada soru görseli içerikle birlikte gelir. Paketteki dokuz görsel örnektir: beş tek kare ve dört karelik "Van Gölü nasıl oluştu?" süreci (`teachingSeries['lake-van']`).
 
 - **Rengi sorulan nesnede kelime çizimi kullanma.** Marka çiziminde otobüs mordur. Orada doğal renkli öğretim görseli gerekir.
 - Görselde Tofy bulunmaz ve yazı olmaz. Cümle görselin altında metin olarak durur.
@@ -247,31 +249,31 @@ Küçültme, gözün göremeyeceği ayrıntıyı atar: düz çizgide fazla nokta
 | Kayan piksel | Rengi bir piksel çevrede bulunamayan nokta | %0,05 (şehir kesiti); sahnede %0,005 |
 | Ortalama fark | Kanal başına, 255 üzerinden | 1,3 (şehir kesiti); sahnede 0,4 |
 
-Sınırlar [`build/limits.ts`](../packages/art/build/limits.ts) içindedir. Aşan çizim testte durur.
+Sınırlar [`limits.ts`](../brands/tofygo/tools/art/limits.ts) içindedir. Aşan çizim testte durur.
 
 ## Yeni çizim eklemek
 
-1. Dosya önce marka kitine girer. Bu pakete elle çizim konmaz.
-2. `packages/art/build/brand.ts` listesine kaynağını yaz.
-3. Adını `src/names.ts`, metnini `src/cities.ts` ya da `src/words.ts` içine ekle.
+1. Dosya önce marka kitine girer. Klasöre elle çizim konmaz.
+2. [`kit.ts`](../brands/tofygo/tools/art/kit.ts) listesine kaynağını yaz.
+3. Adını ve metnini `brands/tofygo/pictures/pictures.json` içine ekle; Tofy'nin pozuysa `character/character.json` içine.
 4. Üret, bak, denetle:
 
 ```bash
-pnpm --filter @tofygo/art generate
+pnpm --filter @brand/tofygo-tools generate:art && pnpm marka
 ```
 
 ```bash
-pnpm --filter @tofygo/art preview
+pnpm --filter @brand/tofygo-tools sheet
 ```
 
 ```bash
-pnpm --filter @tofygo/art typecheck && pnpm --filter @tofygo/art test
+pnpm --filter @ds/art test && pnpm --filter @brand/tofygo-tools test
 ```
 
 Üretim marka deposunu bu deponun yanında arar: `../tofygo-branding-website`. Başka yerdeyse `TOFYGO_BRAND` ile göster. Marka deposu yoksa kaynakla karşılaştıran testler atlanır, kalanlar çalışır.
 
-`assets/`, `native/` ve `src/data/` üretilir; elle değiştirme.
+`packages/art/generated` üretilir; elle değiştirme. Başka markanın çizimi eksikse `pnpm marka:ciz <marka>` yalın bir örneğini çizer.
 
 ## Lisans
 
-İki yazı yüzü de SIL Open Font License 1.1 ile gelir. Çizimlerin koşulu ve tam metinler: [`LICENSE-THIRD-PARTY.md`](../packages/art/LICENSE-THIRD-PARTY.md).
+İki yazı yüzü de SIL Open Font License 1.1 ile gelir. Çizimlerin koşulu ve tam metinler: [`LICENSE-THIRD-PARTY.md`](../brands/tofygo/LICENSE-THIRD-PARTY.md).

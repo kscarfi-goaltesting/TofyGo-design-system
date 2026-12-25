@@ -34,6 +34,11 @@
       "$value": 0.9,
       "$description": "Alttan gelen panelin en büyük yüksekliği, ekranın oranı. Üstte sayfadan bir şerit kalır"
     },
+    "scale": {
+      "$type": "number",
+      "$value": "{scale.layer}",
+      "$description": "Panel ve balon bu boydan açılır, kapanırken ona döner. Büyüdüğü nokta butonudur"
+    },
     "handle-width": {
       "$type": "dimension",
       "$value": {

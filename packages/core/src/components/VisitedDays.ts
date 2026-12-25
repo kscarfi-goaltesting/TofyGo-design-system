@@ -8,7 +8,7 @@ export type VisitedDaysSize = (typeof visitedDaysSizes)[number];
 export interface VisitedDaysProps extends CommonProps {
   /** Gelinen günler, `2026-12-23` biçiminde. */
   days: readonly DayString[];
-  /** Bugün. */
+  /** Hangi haftanın çizileceğini belirler, o gün işaretli durur: `2026-12-23`. */
   today: DayString;
   /** Bugüne kadarki toplam gün. Verilmezse `days` sayılır. */
   total?: number | undefined;

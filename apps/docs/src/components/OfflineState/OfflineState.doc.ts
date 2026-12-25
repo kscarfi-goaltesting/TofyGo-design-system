@@ -6,14 +6,14 @@ export default {
   whenNot: [
     { text: 'Ekran çalışıyor, yalnızca bağlantı zayıfsa', use: 'Banner' },
     { text: 'İçerik henüz hiç yoksa', use: 'EmptyState' },
-    { text: 'Cevap hâlâ bekleniyorsa', use: 'LoadingPaws' },
+    { text: 'Cevap hâlâ bekleniyorsa', use: 'LoadingState' },
   ],
   anatomy: {
     story: 'Default',
     parts: [
-      { name: 'Tofy', selector: '.tg-tofy-stage', text: 'Haritasına bakar, kıpırdamaz. Kartta ve yetişkin ekranında yerine bir ikon durur.' },
-      { name: 'Cümle', selector: '.tg-empty-state__text', text: 'Ne olduğu ve bağlantısız neyin hâlâ durduğu.' },
-      { name: 'Buton', selector: '.tg-button', text: '"Try again". Denerken bekler ve ne yaptığını yazar.' },
+      { name: 'Tofy', selector: '.ds-character-stage', text: 'Haritasına bakar, kıpırdamaz. Kartta ve yetişkin ekranında yerine bir ikon durur.' },
+      { name: 'Cümle', selector: '.ds-empty-state__text', text: 'Ne olduğu ve bağlantısız neyin hâlâ durduğu.' },
+      { name: 'Buton', selector: '.ds-button', text: '"Try again". Denerken bekler ve ne yaptığını yazar.' },
     ],
   },
   rules: [
@@ -31,7 +31,14 @@ export default {
     { topic: 'Boş hâl', text: 'Yoktur: bağlantı varsa bileşen çizilmez. Başlık verilmezse hazır cümlesi yazar.' },
     { topic: 'Hata hâli', text: 'Bileşenin işi budur. Yeniden denemek yine olmazsa aynı ekran sessizce kalır.' },
   ],
-  motion: { moments: [] },
+  motion: {
+    story: 'Returning',
+    moments: [
+      { when: 'Bağlantı kesilince', what: 'Çizim ve yazı alttan tek parça gelir. Tofy pozunda durur.', tokens: ['motion.open', 'motion.fade'] },
+      { when: 'Yeniden denenirken', what: 'Yalnızca buton bekler; ekran yerinden oynamaz.', tokens: [] },
+      { when: 'Bağlantı dönünce', what: 'Web’de içerik, hâlin yerinde belirir. Native’de bu geçişi ScreenTransition yapar.', tokens: ['motion.fade'] },
+    ],
+  },
   writing: {
     rules: ['Suçlu, özür ve teknik kelime yok: "server", "error", "timeout" yazılmaz.', '`description` bağlantı olmadan ne yapılabileceğini ya da neyin durduğunu söyler.'],
     examples: [
@@ -45,5 +52,5 @@ export default {
     says: ['No internet right now.', 'Try again, button', 'Looking…'],
     notes: ['Ekran belirince cümle kendiliğinden söylenir.', 'Deneme sonuç vermezse ekran değişmez; cümle bu yüzden yeniden söylenir.'],
   },
-  related: ['EmptyState', 'LoadingPaws', 'Banner', 'Toast'],
+  related: ['EmptyState', 'LoadingState', 'Banner', 'Toast'],
 } satisfies ComponentDoc;

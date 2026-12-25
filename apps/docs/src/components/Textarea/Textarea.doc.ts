@@ -11,9 +11,9 @@ export default {
   anatomy: {
     story: 'WithLimit',
     parts: [
-      { name: 'Etiket', selector: '.tg-field__label', text: 'Ne yazılacağını söyler. Yazmaya başlayınca da yerinde durur.' },
-      { name: 'Kutu', selector: '.tg-field__box', text: 'Üç satırla başlar, yazıyla uzar. Sekiz satırdan sonrası içeride kayar.' },
-      { name: 'Kalan harf', selector: '.tg-field__aside', text: 'Yalnızca sınır varsa görünür. Kalanı yazıyla söyler.' },
+      { name: 'Etiket', selector: '.ds-field__label', text: 'Ne yazılacağını söyler. Yazmaya başlayınca da yerinde durur.' },
+      { name: 'Kutu', selector: '.ds-field__box', text: 'Üç satırla başlar, yazıyla uzar. Sekiz satırdan sonrası içeride kayar.' },
+      { name: 'Kalan harf', selector: '.ds-field__aside', text: 'Yalnızca sınır varsa görünür. Kalanı yazıyla söyler.' },
     ],
   },
   rules: [
@@ -31,9 +31,16 @@ export default {
     { topic: 'Uyarı zamanı', text: '`onBlur` alandan çıkınca çalışır. Uyarıyı orada göster; yazarken çıkan uyarı kişiyi böler.' },
     { topic: 'Dar kap', text: 'Kabının genişliğini doldurur. Satırlar daha çabuk dolar, kutu birlikte uzar.' },
     { topic: 'Boş hâl', text: '`minRows` kadar satır açık durur. `placeholder` örnek gösterir, yazınca kaybolur.' },
-    { topic: 'Hata hâli', text: '`status="not-yet"` ile kenar, ikon ve `message` birlikte gelir. Yazılan silinmez.' },
+    { topic: 'Hata hâli', text: 'Çocuk ekranında `status="not-yet"`, yetişkin ekranında `status="danger"` ile kenar, ikon ve `message` birlikte gelir. Yazılan silinmez.' },
   ],
-  motion: { moments: [] },
+  motion: {
+    story: 'Checking',
+    moments: [
+      { when: 'Sonuç gelince', what: 'Cümle kutunun altından iner ve belirir, ikonu bir kez oturur. Kenarın rengi geçişle değişir.', tokens: ['motion.place', 'motion.fade', 'motion.state'] },
+      { when: 'Düzelince', what: 'Cümle geldiği yere döner ve solar.', tokens: ['motion.close'] },
+      { when: 'Yazı uzayınca', what: 'Hareket yoktur; kutu yazıyla birlikte hemen uzar.', tokens: [] },
+    ],
+  },
   writing: {
     rules: ['Etiket soru ya da fiildir: "What did you see?", "Describe the problem".', 'Açıklama ne kadar yazılacağını söyler, neyin yazılacağını değil.', 'Yer tutucu cümlenin başını verir: "I saw a…".', 'Sonuç cümlesi bir sonraki adımı söyler.'],
     examples: [

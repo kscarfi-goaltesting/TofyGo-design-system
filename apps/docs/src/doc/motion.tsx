@@ -1,18 +1,18 @@
 import { Suspense, useMemo, useRef, useState } from 'react';
-import { Button, SegmentedControl } from '@tofygo/react';
-import { RetryIcon } from '@tofygo/icons';
-import { getTokens, type Bezier, type Motion } from '@tofygo/tokens/native';
+import { Button, SegmentedControl } from '@ds/react';
+import { RetryIcon } from '@ds/icons';
+import { getTokens, type Bezier, type Motion } from '@ds/tokens/native';
 import type { ComponentDoc } from '../doc.ts';
 import { CodeText, CopyButton } from './code.tsx';
 import type { TokenMeta } from './data.ts';
 import { momentCode, nativeSetup, noCode, split } from './motion-code.ts';
 import { RecipeCode } from './recipe.tsx';
-import { usePlatform } from './scope.tsx';
 import { speeds, useSlowMotion } from './slow.ts';
+import { More } from './more.tsx';
 import { Phone } from './stage.tsx';
 import { LiveView, type LiveStory } from './story.tsx';
-import { Dotted } from './tables.tsx';
-import { plainCode } from './tables.tsx';
+import { Dotted, plainCode } from './tables.tsx';
+import { useWide } from './wide.ts';
 
 /** Token adından değer: `motion.press-in` → `{ duration, delay, easing }`. */
 const camel = (name: string) => name.replace(/-(\w)/g, (_, letter: string) => letter.toUpperCase());
@@ -66,12 +66,15 @@ function Timeline({ tokens, scale, meta, audience }: { tokens: string[]; scale: 
   );
 }
 
+/** Zaman çizgilerinin açık geldiği en dar yer. Telefonda anlar alt alta kısa okunur, süreleri açılır. */
+const timelines = 560;
+
 /** Hareket bölümü: oynat, yavaşlat, eğriyi ve süreyi gör, kodu kopyala. */
 export function MotionLab({ component, doc, story, audience, tokens, phone, native = true }: { component: string; doc: ComponentDoc['motion']; story: LiveStory; audience: 'child' | 'adult'; tokens: TokenMeta[]; phone?: boolean | undefined; native?: boolean | undefined }) {
-  const [platform, setPlatform] = usePlatform({ web: !phone, native });
   const [turn, setTurn] = useState(0);
   const [speed, setSpeed] = useState('1');
   const stage = useRef<HTMLDivElement>(null);
+  const wide = useWide(stage, timelines);
   useSlowMotion(stage, Number(speed));
   const meta = useMemo(() => new Map(tokens.map((token) => [token.id, token])), [tokens]);
   const motions = doc.moments.flatMap((moment) => moment.tokens).map((id) => tokenValue(id, audience)).filter(isMotion);
@@ -91,51 +94,54 @@ export function MotionLab({ component, doc, story, audience, tokens, phone, nati
           {phone ? <Phone id={story.id} audience={audience} title={story.key} /> : <LiveView story={story} audience={audience} />}
         </div>
       </div>
-      {!phone && native && (
-        <div className="doc-motion__bar">
-          <h3 className="doc-h4">Kopyalanacak kod</h3>
-          <SegmentedControl
-            label="Kod platformu"
-            hideLabel
-            size="sm"
-            value={platform}
-            onChange={setPlatform}
-            options={[
-              { value: 'web', label: 'Web' },
-              { value: 'native', label: 'Native' },
-            ]}
-          />
-        </div>
-      )}
-      {platform === 'native' && nativeLines && <Snippet title="Bir kez: dosyanın başı" text={nativeSetup(nativeLines)} />}
       <ol className="doc-motion__moments">
-        {doc.moments.map((moment, index) => (
-          <li key={moment.when} className="doc-motion__moment">
-            <h3 className="doc-h4">{plainCode(moment.when)}</h3>
-            <p>{plainCode(moment.what)}</p>
-            <Timeline tokens={moment.tokens} scale={scale} meta={meta} audience={audience} />
-            <MomentLines code={codes[index]!} platform={platform as 'web' | 'native'} none={noCode(moment)} />
-          </li>
-        ))}
+        {doc.moments.map((moment, index) => {
+          const timeline = <Timeline tokens={moment.tokens} scale={scale} meta={meta} audience={audience} />;
+          const code = codes[index] ? <MomentLines code={codes[index]} web={!phone} native={native} /> : null;
+          const none = !code && <p className="doc-timeline__note doc-motion__none">{noCode(moment)}</p>;
+          return (
+            <li key={moment.when} className="doc-motion__moment">
+              <h3 className="doc-h4">{plainCode(moment.when)}</h3>
+              <p>{plainCode(moment.what)}</p>
+              {wide ? (
+                <>
+                  {timeline}
+                  {code ? <More title="Kodu">{code}</More> : none}
+                </>
+              ) : (
+                <More title={code ? 'Süresi ve kodu' : 'Süresi'}>
+                  <div className="doc-stacked">
+                    {timeline}
+                    {code ?? none}
+                  </div>
+                </More>
+              )}
+            </li>
+          );
+        })}
       </ol>
+      {native && nativeLines && (
+        <More title="Native kodunun başı, bir kez">
+          <Snippet title="Dosyanın başı" text={nativeSetup(nativeLines)} />
+        </More>
+      )}
     </div>
   );
 }
 
-/** Anın kopyalanan satırları. Birkaç satıra sığmayan hareketin altında tarifin kodu durur. */
-function MomentLines({ code, platform, none }: { code: ReturnType<typeof momentCode>; platform: 'web' | 'native'; none: string }) {
-  if (!code) return <p className="doc-timeline__note doc-motion__none">{none}</p>;
+/** Anın kopyalanan satırları, bileşenin bulunduğu platformlarda. Birkaç satıra sığmayan hareketin altında tarifin kodu durur. */
+function MomentLines({ code, web, native }: { code: NonNullable<ReturnType<typeof momentCode>>; web: boolean; native: boolean }) {
   const { css, jsx } = split(code.web);
-  const shown = platform === 'native' ? [{ title: 'React Native', text: code.native }] : [{ title: 'CSS', text: css }, { title: 'React', text: jsx }];
+  const shown = [...(web ? [{ title: 'CSS', text: css }, { title: 'React', text: jsx }] : []), ...(native ? [{ title: 'React Native', text: code.native }] : [])];
   return (
-    <>
+    <div className="doc-stacked">
       {shown.map(({ title, text }) => text && <Snippet key={title} title={title} text={text} />)}
       {code.recipe && (
         <Suspense fallback={null}>
-          <RecipeCode id={code.recipe} platform={platform} />
+          <RecipeCode id={code.recipe} web={web} native={native} />
         </Suspense>
       )}
-    </>
+    </div>
   );
 }
 

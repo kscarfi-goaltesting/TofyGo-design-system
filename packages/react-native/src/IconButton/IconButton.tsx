@@ -1,27 +1,30 @@
 import { StyleSheet } from 'react-native';
-import { commonTexts, useMessages, type IconButtonProps as CoreIconButtonProps } from '@tofygo/core';
+import { commonTexts, useGroupSize, useMessages, type IconButtonProps as CoreIconButtonProps } from '@ds/core';
 import { buttonColors } from '../Button/colors.ts';
 import { Icon } from '../Icon/Icon.tsx';
 import { Spinner } from '../Spinner/Spinner.tsx';
-import { useTokens } from '../TofyProvider/context.ts';
+import { useTokens } from '../AppProvider/context.ts';
 import { useAdultOnly } from '../internal/adult-only.ts';
 import { useDisabled } from '../internal/disabled.ts';
 import { InkContext } from '../internal/ink.ts';
 import type { NativeProps } from '../internal/native-props.ts';
+import { usePill } from '../internal/pill.ts';
 import { PressBox, pressedState } from '../internal/press.tsx';
 
 export interface IconButtonProps extends CoreIconButtonProps, NativeProps {}
 
-export function IconButton({ icon, label, onPress, variant = 'quiet', size, round, selected, selectedIcon, playing, loading, sound, disabled: off, testID, style, ref }: IconButtonProps) {
+export function IconButton({ icon, label, onPress, variant = 'quiet', size: own, shape, selected, selectedIcon, playing, loading, moment = 'tap', disabled: off, testID, style, ref }: IconButtonProps) {
   const disabled = useDisabled(off);
+  const size = useGroupSize(own);
   useAdultOnly('xs', size === 'xs');
-  useAdultOnly('critical', variant === 'critical');
+  useAdultOnly('danger', variant === 'danger');
   const messages = useMessages(commonTexts);
   const t = useTokens();
   const key = size ?? 'default';
   const quiet = variant === 'quiet';
   const colors = buttonColors(t, variant);
   const side = t.button.height[key];
+  const { radius } = usePill(shape, side, t.button.radius[key]);
   const ink = disabled ? t.icon.disabled : quiet ? (selected ? t.icon.primary : t.icon.default) : colors.text;
   return (
     <PressBox
@@ -29,9 +32,9 @@ export function IconButton({ icon, label, onPress, variant = 'quiet', size, roun
       testID={testID}
       onPress={onPress}
       inactive={disabled || loading}
-      sound={sound}
+      moment={moment}
       pressedFill={colors.pressed}
-      radius={round ? t.radius.full : t.button.radius[key]}
+      radius={radius}
       touch={{ width: side, height: side }}
       aria-label={loading ? `${label}, ${messages.loading}` : label}
       aria-busy={loading}

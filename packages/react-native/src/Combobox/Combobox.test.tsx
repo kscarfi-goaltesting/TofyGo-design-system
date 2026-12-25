@@ -10,16 +10,16 @@ const hidden = { includeHiddenElements: true };
 describe('Combobox', () => {
   it('basınca aramalı panel açılır; yazdıkça süzer, seçince kapanır', async () => {
     const onChange = jest.fn();
-    const { getByRole, getByLabelText, queryByRole, queryByLabelText, onSound } = await render(<Combobox label="City" options={options} onChange={onChange} />);
+    const { getByRole, getByLabelText, queryByRole, queryByLabelText, play } = await render(<Combobox label="City" options={options} onChange={onChange} />);
     await user.press(getByRole('combobox', { name: 'City' }));
-    expect(onSound).toHaveBeenLastCalledWith('tap');
+    expect(play).toHaveBeenLastCalledWith('tap');
     await waitFor(() => expect(getByRole('searchbox', hidden)).toBeTruthy());
     await user.type(getByRole('searchbox', hidden), 'ank');
     expect(getByLabelText('Ankara', hidden)).toBeTruthy();
     expect(queryByLabelText('Isparta', hidden)).toBeNull();
     await user.press(getByRole('button', { name: 'Ankara', ...hidden }));
     expect(onChange).toHaveBeenCalledWith('Ankara');
-    expect(onSound).toHaveBeenLastCalledWith('select');
+    expect(play).toHaveBeenLastCalledWith('select');
     await waitFor(() => expect(queryByRole('searchbox', hidden)).toBeNull());
     expect(getByRole('combobox')).toHaveAccessibilityValue({ text: 'Ankara' });
   });
@@ -38,7 +38,7 @@ describe('Combobox', () => {
     expect(rows.filter((row) => options.some((option) => option.label === row))).toEqual([name]);
   });
 
-  it.each(['xs', 'sm', 'md', 'lg'] as const)('oka dokunan parmak temizlemez: %s boyda iki dokunma yeri arasında 8 dp var', async (size) => {
+  it.each(['xs', 'sm', 'md', 'lg'] as const)('oka dokunmak temizlemez: %s boyda iki dokunma yeri arasında 8 dp var', async (size) => {
     const { getByRole } = await render(<Combobox label="City" options={options} defaultValue="Ankara" size={size} />);
     const clear = getByRole('button', { name: 'Clear' });
     const holder = clear.parent!;

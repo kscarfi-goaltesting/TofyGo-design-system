@@ -1,4 +1,4 @@
-import { dealLetters, SpellRow, TofyProvider } from '@tofygo/ui';
+import { dealLetters, SpellRow, AppProvider } from '@ds/ui';
 import { pretendAudio } from '../../media/pretend-audio.ts';
 import type { Meta, StoryObj } from '../../story.ts';
 
@@ -14,7 +14,7 @@ const meta = {
   title: 'Bileşenler/Oyun/SpellRow',
   component: SpellRow,
   args: { word: 'bread', letters: deal('bread'), audio: 'bread.mp3' },
-  decorators: [(Story) => <TofyProvider createAudio={pretendAudio}>{Story()}</TofyProvider>],
+  decorators: [(Story) => <AppProvider createAudio={pretendAudio}>{Story()}</AppProvider>],
   parameters: { center: true },
 } satisfies Meta<typeof SpellRow>;
 export default meta;

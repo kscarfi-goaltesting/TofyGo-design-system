@@ -1,0 +1,428 @@
+{
+  "$schema": "../../../packages/brand/schema/haptics.json",
+  "feels": {
+    "tick": {
+      "web": [
+        [
+          0,
+          8
+        ]
+      ],
+      "ios": [
+        [
+          0,
+          "selection"
+        ]
+      ],
+      "android": [
+        [
+          0,
+          "segment-tick"
+        ]
+      ]
+    },
+    "up": {
+      "web": [
+        [
+          0,
+          8
+        ],
+        [
+          90,
+          18
+        ]
+      ],
+      "ios": [
+        [
+          0,
+          "selection"
+        ],
+        [
+          90,
+          "medium"
+        ]
+      ],
+      "android": [
+        [
+          0,
+          "segment-tick"
+        ],
+        [
+          90,
+          "virtual-key"
+        ]
+      ]
+    },
+    "down": {
+      "web": [
+        [
+          0,
+          18
+        ],
+        [
+          90,
+          8
+        ]
+      ],
+      "ios": [
+        [
+          0,
+          "medium"
+        ],
+        [
+          90,
+          "selection"
+        ]
+      ],
+      "android": [
+        [
+          0,
+          "virtual-key"
+        ],
+        [
+          90,
+          "segment-tick"
+        ]
+      ]
+    },
+    "press": {
+      "web": [
+        [
+          0,
+          18
+        ]
+      ],
+      "ios": [
+        [
+          0,
+          "medium"
+        ]
+      ],
+      "android": [
+        [
+          0,
+          "virtual-key"
+        ]
+      ]
+    },
+    "hold": {
+      "web": [
+        [
+          0,
+          24
+        ]
+      ],
+      "ios": [
+        [
+          0,
+          "rigid"
+        ]
+      ],
+      "android": [
+        [
+          0,
+          "confirm"
+        ]
+      ]
+    },
+    "correct": {
+      "web": [
+        [
+          0,
+          12
+        ],
+        [
+          90,
+          12
+        ],
+        [
+          180,
+          24
+        ]
+      ],
+      "ios": [
+        [
+          0,
+          "light"
+        ],
+        [
+          90,
+          "light"
+        ],
+        [
+          180,
+          "rigid"
+        ]
+      ],
+      "android": [
+        [
+          0,
+          "context-click"
+        ],
+        [
+          90,
+          "context-click"
+        ],
+        [
+          180,
+          "confirm"
+        ]
+      ]
+    },
+    "found": {
+      "web": [
+        [
+          0,
+          8
+        ],
+        [
+          46,
+          12
+        ],
+        [
+          136,
+          24
+        ]
+      ],
+      "ios": [
+        [
+          0,
+          "selection"
+        ],
+        [
+          46,
+          "light"
+        ],
+        [
+          136,
+          "rigid"
+        ]
+      ],
+      "android": [
+        [
+          0,
+          "segment-tick"
+        ],
+        [
+          46,
+          "context-click"
+        ],
+        [
+          136,
+          "confirm"
+        ]
+      ]
+    },
+    "not-yet": {
+      "web": [
+        [
+          0,
+          12
+        ]
+      ],
+      "ios": [
+        [
+          0,
+          "light"
+        ]
+      ],
+      "android": [
+        [
+          0,
+          "context-click"
+        ]
+      ]
+    },
+    "segment": {
+      "web": [
+        [
+          200,
+          18
+        ]
+      ],
+      "ios": [
+        [
+          200,
+          "medium"
+        ]
+      ],
+      "android": [
+        [
+          200,
+          "virtual-key"
+        ]
+      ]
+    },
+    "stamp": {
+      "web": [
+        [
+          0,
+          44
+        ]
+      ],
+      "ios": [
+        [
+          0,
+          "heavy"
+        ]
+      ],
+      "android": [
+        [
+          0,
+          "long-press"
+        ]
+      ]
+    },
+    "task-done": {
+      "web": [
+        [
+          0,
+          12
+        ],
+        [
+          160,
+          12
+        ],
+        [
+          320,
+          44
+        ]
+      ],
+      "ios": [
+        [
+          0,
+          "light"
+        ],
+        [
+          160,
+          "light"
+        ],
+        [
+          320,
+          "heavy"
+        ]
+      ],
+      "android": [
+        [
+          0,
+          "context-click"
+        ],
+        [
+          160,
+          "context-click"
+        ],
+        [
+          320,
+          "long-press"
+        ]
+      ]
+    },
+    "city-done": {
+      "web": [
+        [
+          760,
+          44
+        ],
+        [
+          1080,
+          12
+        ],
+        [
+          1232,
+          12
+        ],
+        [
+          1380,
+          12
+        ],
+        [
+          1536,
+          12
+        ],
+        [
+          1700,
+          24
+        ]
+      ],
+      "ios": [
+        [
+          760,
+          "heavy"
+        ],
+        [
+          1080,
+          "light"
+        ],
+        [
+          1232,
+          "light"
+        ],
+        [
+          1380,
+          "light"
+        ],
+        [
+          1536,
+          "light"
+        ],
+        [
+          1700,
+          "rigid"
+        ]
+      ],
+      "android": [
+        [
+          760,
+          "long-press"
+        ],
+        [
+          1080,
+          "context-click"
+        ],
+        [
+          1232,
+          "context-click"
+        ],
+        [
+          1380,
+          "context-click"
+        ],
+        [
+          1536,
+          "context-click"
+        ],
+        [
+          1700,
+          "confirm"
+        ]
+      ]
+    }
+  },
+  "moments": {
+    "tap": "tick",
+    "select": "tick",
+    "back": "tick",
+    "step": "tick",
+    "letter": "tick",
+    "card-flip": "tick",
+    "switch-on": "up",
+    "your-turn": "up",
+    "switch-off": "down",
+    "recorded": "down",
+    "press": "press",
+    "character-high-five": "press",
+    "hold": "hold",
+    "correct": "correct",
+    "match": "correct",
+    "object-found": "found",
+    "not-yet": "not-yet",
+    "skill-reading": "segment",
+    "skill-listening": "segment",
+    "skill-speaking": "segment",
+    "skill-writing": "segment",
+    "stamp": "stamp",
+    "danger": "stamp",
+    "task-done": "task-done",
+    "city-done": "city-done"
+  }
+}

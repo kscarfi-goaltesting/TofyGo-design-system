@@ -1,5 +1,7 @@
-import { textareaSizes } from '@tofygo/core';
-import { Stack, Textarea } from '@tofygo/ui';
+import { useState } from 'react';
+import { textareaSizes } from '@ds/core';
+import { Button, Stack, Textarea } from '@ds/ui';
+import { AdultOnly } from '../../adult-only.tsx';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const meta = {
@@ -25,6 +27,30 @@ export const Long: Story = { args: { defaultValue: long } };
 export const ReadOnly: Story = { args: { readOnly: true, defaultValue: story } };
 export const Disabled: Story = { args: { disabled: true, defaultValue: story } };
 
+/** Butona basınca sonuç kutunun altından iner. Yazı değişince solar. */
+export const Checking: Story = {
+  render: function Render(args) {
+    const [value, setValue] = useState('I saw a tower.');
+    const [checked, setChecked] = useState(false);
+    const sentences = value.split('.').filter((part) => part.trim()).length;
+    const result = sentences > 1 ? ({ status: 'correct', message: 'Your story has two sentences.' } as const) : ({ status: 'not-yet', message: 'Add one more sentence.' } as const);
+    return (
+      <Stack>
+        <Textarea
+          {...args}
+          {...(checked && result)}
+          value={value}
+          onChange={(next) => {
+            setValue(next);
+            setChecked(false);
+          }}
+        />
+        <Button onPress={() => setChecked(true)}>Check</Button>
+      </Stack>
+    );
+  },
+};
+
 /** Boylar ve durumlar. */
 export const Overview: Story = {
   render: () => (
@@ -35,6 +61,9 @@ export const Overview: Story = {
       <Textarea label="One row, then it grows" minRows={1} placeholder="I saw a…" />
       <Textarea label="Filled" description="Two sentences are enough." defaultValue={story} />
       <Textarea label="Not yet" status="not-yet" message="Add one more sentence." defaultValue="I saw a tower." />
+      <AdultOnly>
+        <Textarea label="Note to the class" status="danger" message="Write the note before you send it." />
+      </AdultOnly>
       <Textarea label="Correct" status="correct" message="Your story has two sentences." defaultValue={story} />
       <Textarea label="With a limit" optional maxLength={80} defaultValue="I saw a tall tower." />
       <Textarea label="Read only" readOnly defaultValue={story} />

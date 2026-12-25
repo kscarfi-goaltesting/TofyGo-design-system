@@ -1,6 +1,6 @@
-import type { ToolbarItem } from '@tofygo/core';
-import { CheckIcon, CopyIcon, DownloadIcon, EditIcon, PrinterIcon, ShareIcon, TrashIcon } from '@tofygo/icons';
-import { Button, Toolbar } from '@tofygo/ui';
+import type { ToolbarItem } from '@ds/core';
+import { CheckIcon, CopyIcon, DownloadIcon, EditIcon, PrinterIcon, ShareIcon, TrashIcon } from '@ds/icons';
+import { Button, Toolbar } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 const nothing = () => {};

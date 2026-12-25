@@ -1,0 +1,178 @@
+/* Bileşenin bağları: solda kurulduğu parçalar, ortada kendisi, sağda kullanıldığı yerler */
+.doc-lineage {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ds-space-md);
+  padding: var(--ds-space-md);
+  border-radius: var(--ds-radius-card);
+  background-color: var(--ds-surface-raised);
+}
+
+.doc-threads {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  fill: none;
+  stroke: var(--ds-border-control);
+  stroke-width: 2;
+  pointer-events: none;
+}
+
+.doc-lineage > .doc-threads {
+  display: none;
+}
+
+.doc-lineage__side {
+  position: relative;
+  display: grid;
+  gap: var(--ds-space-sm);
+  align-content: start;
+  min-inline-size: 0;
+}
+
+.doc-lineage__group {
+  min-inline-size: 0;
+  padding: var(--ds-space-sm);
+  border-radius: var(--ds-radius-inner);
+  background-color: var(--ds-surface-sunken);
+}
+
+.doc-lineage__group > span,
+.doc-lineage__none {
+  color: var(--ds-text-soft);
+  font: var(--ds-type-helper);
+}
+
+.doc-lineage__group > ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--ds-space-md);
+}
+
+.doc-lineage__group a,
+.doc-related a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--ds-size-control-sm);
+}
+
+.doc-lineage__group code {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--ds-size-control-sm);
+}
+
+/* Telefonda katmanın adı ve parçaları aynı satırda akar. */
+@container doc not (min-width: token(breakpoint.md)) {
+  .doc-lineage {
+    padding: var(--ds-space-sm);
+  }
+
+  .doc-lineage__side {
+    gap: var(--ds-space-xs);
+  }
+
+  .doc-lineage__group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--ds-space-md);
+    align-items: center;
+    padding-block: var(--ds-space-xs);
+  }
+
+  .doc-lineage__group > ul {
+    display: contents;
+  }
+}
+
+.doc-lineage__self {
+  display: none;
+}
+
+@container doc (min-width: token(breakpoint.lg)) {
+  .doc-lineage {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.4fr);
+    gap: var(--ds-space-xl);
+    align-items: center;
+  }
+
+  .doc-lineage > .doc-threads {
+    display: block;
+  }
+
+  .doc-lineage__self {
+    position: relative;
+    display: block;
+  }
+}
+
+.doc-lineage__self > a {
+  display: grid;
+  gap: calc(var(--ds-space-xs) / 2);
+  padding: var(--ds-space-sm) var(--ds-space-md);
+  border-radius: var(--ds-radius-inner);
+  background-color: var(--ds-fill-primary-default);
+  color: var(--ds-text-on-primary);
+  font: var(--ds-type-helper);
+  text-align: center;
+}
+
+.doc-lineage__self strong {
+  font: var(--ds-type-label);
+}
+
+/* Gerçek ekran. Darda yazısı okunsun diye az küçülür ve yalnızca bileşenin çevresi görünür. */
+.doc-glimpse {
+  --_scale: 0.8; /* token-dışı: telefon ekranının küçültme payı */
+  --_seen: 340; /* token-dışı: görünen kesitin boyu, telefonun kendi ölçüsüyle */
+  --doc-from: clamp(0, var(--_top) + min(var(--_height), var(--_seen)) / 2 - var(--_seen) / 2, 844 - var(--_seen)); /* token-dışı: telefonun boyu 844 */
+  display: grid;
+  gap: var(--ds-space-sm);
+  justify-items: center;
+}
+
+.doc-glimpse__device {
+  box-sizing: content-box !important;
+  inline-size: calc(390px * var(--_scale)); /* token-dışı: telefonun kendi ölçüsü */
+  block-size: calc(1px * var(--_seen) * var(--_scale)); /* token-dışı: telefonun kendi ölçüsü */
+  overflow: clip;
+  border: 8px solid var(--ds-tone-finale-surface); /* token-dışı: telefon çerçevesi */
+  border-radius: 32px; /* token-dışı: telefon çerçevesi */
+  background-color: var(--ds-surface-canvas);
+}
+
+.doc-glimpse__screen {
+  position: relative;
+  /* token-dışı: kesit, telefonun kendi ölçüsüyle kayar */
+  transform: scale(var(--_scale)) translateY(calc(-1px * var(--doc-from)));
+  transform-origin: 0 0;
+}
+
+/* token-dışı: 320 px'lik ekranda telefonun eni sığmaz, biraz daha küçülür */
+@container doc not (min-width: 22rem) {
+  .doc-glimpse {
+    --_scale: 0.65; /* token-dışı: telefon ekranının küçültme payı */
+  }
+}
+
+@container doc (min-width: token(breakpoint.md)) {
+  .doc-glimpse {
+    --_scale: 0.55; /* token-dışı: telefon ekranının küçültme payı */
+    --_seen: 844; /* token-dışı: telefonun tamamı */
+  }
+}
+
+.doc-glimpse__screen > iframe {
+  display: block;
+  max-inline-size: none;
+  border: 0;
+}
+
+.doc-glimpse__mark {
+  position: absolute;
+  border: var(--ds-line-width-focus) solid var(--ds-border-focus);
+  border-radius: var(--ds-radius-inner);
+  outline: var(--ds-line-width-focus) solid var(--ds-surface-raised);
+}

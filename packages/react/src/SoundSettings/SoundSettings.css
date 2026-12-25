@@ -1,0 +1,115 @@
+/*
+ * Satırlar ekrana değil kendi kabına bakar: ayarlar dar bir panelde de, geniş sayfanın ortasında da durur.
+ * `contain: layout`: anahtarın yazı hizasından taşan basılı tonu kaydırma çubuğu açmaz.
+ */
+.ds-sound-settings {
+  container: ds / inline-size;
+  contain: layout;
+  contain-intrinsic-inline-size: var(--ds-size-content-narrow);
+  min-inline-size: 0;
+  max-inline-size: var(--ds-sound-settings-max-width);
+}
+
+.ds-sound-settings__rows {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(2 * var(--ds-sound-settings-row-gap) + var(--ds-divider-thickness)) var(--ds-sound-settings-column-gap);
+}
+
+/*
+ * Alttaki pay, üstte anahtarın kendi payı kadardır: yazı ve buton çizgilerden aynı uzaklıkta durur.
+ * `reading-flow`: klavye gözün gördüğü sırayla gezer. Tanımayan tarayıcıda kaynaktaki sıra kalır: önce dene, sonra aç.
+ */
+.ds-sound-settings__row {
+  position: relative;
+  display: grid;
+  reading-flow: grid-rows;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  row-gap: var(--ds-sound-settings-gap);
+  padding-block-end: var(--ds-choice-padding-block);
+}
+
+/* Süs çizgisi iki satırın tam ortasındadır. En alttaki söz bir ayar değildir, çizgisi yoktur. */
+.ds-sound-settings__row:where(:not(:first-child, :last-child))::before {
+  position: absolute;
+  inset-block-start: calc(-1 * (var(--ds-sound-settings-row-gap) + var(--ds-divider-thickness)));
+  inset-inline: 0;
+  block-size: var(--ds-divider-thickness);
+  border-radius: var(--ds-divider-radius);
+  background-color: var(--ds-divider-fill);
+  content: '';
+}
+
+/* Dar kapta anahtar üsttedir; buton kaynakta ondan önce gelir. */
+.ds-sound-settings__switch {
+  grid-row: 1;
+}
+
+.ds-sound-settings__note {
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--ds-sound-settings-gap);
+  margin: 0;
+  padding-block: var(--ds-choice-padding-block);
+  font: var(--ds-type-helper);
+}
+
+.ds-sound-settings__name {
+  grid-column: 1 / -1;
+  font: var(--ds-choice-type-md);
+}
+
+/* İkon yazının ilk satırıyla ortalanır; yazı uzayınca aşağı kaymaz. */
+.ds-sound-settings__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  block-size: 1lh;
+}
+
+.ds-sound-settings__text {
+  color: var(--ds-text-soft);
+}
+
+/* Geniş kapta buton satırın başına geçer; anahtar sonda, ayarların öbür anahtarlarıyla aynı hizada kalır. */
+@container (min-width: token(breakpoint.sm)) {
+  .ds-sound-settings__rows {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .ds-sound-settings__row {
+    align-items: center;
+    padding-block-end: 0;
+  }
+
+  .ds-sound-settings__switch {
+    grid-column: 2;
+  }
+
+  .ds-sound-settings__note {
+    grid-template-columns: subgrid;
+    align-items: start;
+    gap: 0 var(--ds-sound-settings-column-gap);
+    padding-block: var(--ds-choice-padding-block);
+  }
+
+  .ds-sound-settings__name,
+  .ds-sound-settings__text {
+    grid-column: 2;
+  }
+
+  .ds-sound-settings__name {
+    margin-block-end: var(--ds-choice-text-gap);
+  }
+
+  .ds-sound-settings__name + .ds-sound-settings__icon {
+    grid-area: 1 / 1 / span 2;
+    align-self: center;
+  }
+}
+
+@media (forced-colors: active) {
+  .ds-sound-settings__row:where(:not(:first-child, :last-child))::before {
+    background-color: CanvasText;
+  }
+}

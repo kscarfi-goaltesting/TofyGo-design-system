@@ -1,4 +1,4 @@
-import { ListeningIcon, ReadingIcon, SpeakingIcon, WritingIcon } from '@tofygo/icons';
+import { ListeningIcon, ReadingIcon, SpeakingIcon, WritingIcon } from '@ds/icons';
 import { words } from '../../media/index.ts';
 import type { Meta, StoryObj } from '../../story.ts';
 import { FamilyReport } from './FamilyReport.tsx';
@@ -22,8 +22,9 @@ const meta = {
           { id: 'speaking', label: 'Speaking', value: 3 },
           { id: 'writing', label: 'Writing', value: 2 },
         ],
+        // Ad ile sonuç 360 px telefonda da yan yana sığar. Uzun ad sonucu üçüncü satıra iter.
         tasks: [
-          { id: 'trip', title: 'The school trip', time: 'Wednesday', result: '8 of 10 words', icon: ListeningIcon, words: ['bus', 'ticket', 'museum', 'map'] },
+          { id: 'trip', title: 'The school trip', time: 'Wednesday', result: '8 of 10', detail: '8 of 10 words', icon: ListeningIcon, words: ['bus', 'ticket', 'museum', 'map'] },
           { id: 'boat', title: 'The blue boat', time: 'Tuesday', result: 'Finished', icon: ReadingIcon, words: ['boat', 'island', 'seal'] },
           { id: 'market', title: 'At the market', time: 'Sunday', result: 'Finished', icon: SpeakingIcon, words: ['bread', 'apple', 'please'] },
         ],
@@ -41,8 +42,8 @@ const meta = {
           { id: 'writing', label: 'Writing', value: 2 },
         ],
         tasks: [
-          { id: 'house', title: 'A house in London', time: 'Friday', result: 'Finished', icon: ReadingIcon, words: ['kitchen', 'stairs', 'garden'] },
-          { id: 'card', title: 'A card for Grandma', time: 'Monday', result: 'Finished', icon: WritingIcon, words: ['dear', 'love', 'soon'] },
+          { id: 'house', title: 'In the house', time: 'Friday', result: 'Finished', icon: ReadingIcon, words: ['kitchen', 'stairs', 'garden'] },
+          { id: 'card', title: 'A letter home', time: 'Monday', result: 'Finished', icon: WritingIcon, words: ['dear', 'love', 'soon'] },
         ],
       },
     ],

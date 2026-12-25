@@ -1,7 +1,7 @@
 ---
 description: "Rolünüze göre nereden başlayacağınız."
 icon: flag
-tone: lilac
+tone: calm
 ---
 
 # Başlarken

@@ -1,0 +1,299 @@
+{
+  "cities": {
+    "cairo": {
+      "name": "Cairo",
+      "nameTr": "Kahire",
+      "country": "Egypt",
+      "countryTr": "Mısır",
+      "alt": "A sunny row of houses in Cairo.",
+      "altTr": "Kahire: güneşli bir sokak.",
+      "time": "noon",
+      "ground": "welcome",
+      "focusX": 0.66,
+      "map": {
+        "x": 0.541,
+        "y": 0.446
+      }
+    },
+    "istanbul": {
+      "name": "Istanbul",
+      "nameTr": "İstanbul",
+      "country": "Türkiye",
+      "countryTr": "Türkiye",
+      "alt": "A sunny row of houses in Istanbul.",
+      "altTr": "İstanbul: güneşli bir sokak.",
+      "time": "morning",
+      "ground": "accent",
+      "focusX": 0.479,
+      "map": {
+        "x": 0.536,
+        "y": 0.359
+      }
+    },
+    "lisbon": {
+      "name": "Lisbon",
+      "nameTr": "Lizbon",
+      "country": "Portugal",
+      "countryTr": "Portekiz",
+      "alt": "A sunny row of houses in Lisbon.",
+      "altTr": "Lizbon: güneşli bir sokak.",
+      "time": "morning",
+      "ground": "accent",
+      "focusX": 0.62,
+      "map": {
+        "x": 0.43,
+        "y": 0.386
+      }
+    },
+    "london": {
+      "name": "London",
+      "nameTr": "Londra",
+      "country": "United Kingdom",
+      "countryTr": "Birleşik Krallık",
+      "alt": "A sunny row of houses in London.",
+      "altTr": "Londra: güneşli bir sokak.",
+      "time": "noon",
+      "ground": "welcome",
+      "focusX": 0.5415,
+      "map": {
+        "x": 0.46,
+        "y": 0.297
+      }
+    },
+    "new-york": {
+      "name": "New York",
+      "nameTr": "New York",
+      "country": "United States",
+      "countryTr": "Amerika Birleşik Devletleri",
+      "alt": "A sunny row of houses in New York.",
+      "altTr": "New York: güneşli bir sokak.",
+      "time": "afternoon",
+      "ground": "record",
+      "focusX": 0.392,
+      "map": {
+        "x": 0.253,
+        "y": 0.354
+      }
+    },
+    "rio": {
+      "name": "Rio de Janeiro",
+      "nameTr": "Rio de Janeiro",
+      "country": "Brazil",
+      "countryTr": "Brezilya",
+      "alt": "A sunny row of houses in Rio de Janeiro.",
+      "altTr": "Rio de Janeiro: güneşli bir sokak.",
+      "time": "afternoon",
+      "ground": "record",
+      "focusX": 0.5,
+      "map": {
+        "x": 0.317,
+        "y": 0.744
+      }
+    },
+    "seoul": {
+      "name": "Seoul",
+      "nameTr": "Seul",
+      "country": "South Korea",
+      "countryTr": "Güney Kore",
+      "alt": "A sunny row of houses in Seoul.",
+      "altTr": "Seul: güneşli bir sokak.",
+      "time": "evening",
+      "ground": "finale",
+      "focusX": 0.52,
+      "map": {
+        "x": 0.854,
+        "y": 0.41
+      }
+    },
+    "tokyo": {
+      "name": "Tokyo",
+      "nameTr": "Tokyo",
+      "country": "Japan",
+      "countryTr": "Japonya",
+      "alt": "A sunny row of houses in Tokyo.",
+      "altTr": "Tokyo: güneşli bir sokak.",
+      "time": "evening",
+      "ground": "finale",
+      "focusX": 0.411,
+      "map": {
+        "x": 0.894,
+        "y": 0.418
+      }
+    }
+  },
+  "firstCities": [
+    "istanbul",
+    "london",
+    "new-york",
+    "tokyo"
+  ],
+  "dayTimes": [
+    "morning",
+    "noon",
+    "afternoon",
+    "evening"
+  ],
+  "scenes": {
+    "cairo": {
+      "alt": "A sunny row of houses in Cairo.",
+      "altTr": "Kahire: güneşli bir sokak."
+    },
+    "istanbul": {
+      "alt": "A sunny row of houses in Istanbul.",
+      "altTr": "İstanbul: güneşli bir sokak."
+    },
+    "lisbon": {
+      "alt": "A sunny row of houses in Lisbon.",
+      "altTr": "Lizbon: güneşli bir sokak."
+    },
+    "london": {
+      "alt": "A sunny row of houses in London.",
+      "altTr": "Londra: güneşli bir sokak."
+    },
+    "new-york": {
+      "alt": "A sunny row of houses in New York.",
+      "altTr": "New York: güneşli bir sokak."
+    },
+    "rio": {
+      "alt": "A sunny row of houses in Rio de Janeiro.",
+      "altTr": "Rio de Janeiro: güneşli bir sokak."
+    },
+    "seoul": {
+      "alt": "A sunny row of houses in Seoul.",
+      "altTr": "Seul: güneşli bir sokak."
+    },
+    "tokyo": {
+      "alt": "A sunny row of houses in Tokyo.",
+      "altTr": "Tokyo: güneşli bir sokak."
+    }
+  },
+  "sceneAspectRatio": 1.7777777777777777,
+  "words": {
+    "apple": {
+      "en": "apple",
+      "tr": "elma",
+      "alt": "An apple."
+    },
+    "backpack": {
+      "en": "backpack",
+      "tr": "sırt çantası",
+      "alt": "A backpack."
+    },
+    "ball": {
+      "en": "ball",
+      "tr": "top",
+      "alt": "A ball."
+    },
+    "bench": {
+      "en": "bench",
+      "tr": "bank",
+      "alt": "A bench."
+    },
+    "bicycle": {
+      "en": "bicycle",
+      "tr": "bisiklet",
+      "alt": "A bicycle."
+    },
+    "boots": {
+      "en": "boots",
+      "tr": "çizme",
+      "alt": "A pair of boots."
+    },
+    "bottle": {
+      "en": "bottle",
+      "tr": "matara",
+      "alt": "A bottle."
+    },
+    "bread": {
+      "en": "bread",
+      "tr": "ekmek",
+      "alt": "A bread."
+    },
+    "bus": {
+      "en": "bus",
+      "tr": "otobüs",
+      "alt": "A bus."
+    },
+    "camera": {
+      "en": "camera",
+      "tr": "fotoğraf makinesi",
+      "alt": "A camera."
+    },
+    "cheese": {
+      "en": "cheese",
+      "tr": "peynir",
+      "alt": "A cheese."
+    },
+    "clock": {
+      "en": "clock",
+      "tr": "saat",
+      "alt": "A clock."
+    },
+    "flower": {
+      "en": "flower",
+      "tr": "çiçek",
+      "alt": "A flower."
+    },
+    "hat": {
+      "en": "hat",
+      "tr": "şapka",
+      "alt": "A hat."
+    },
+    "ice-cream": {
+      "en": "ice cream",
+      "tr": "dondurma",
+      "alt": "An ice cream."
+    },
+    "key": {
+      "en": "key",
+      "tr": "anahtar",
+      "alt": "A key."
+    },
+    "lamp": {
+      "en": "lamp",
+      "tr": "sokak lambası",
+      "alt": "A lamp."
+    },
+    "letter": {
+      "en": "letter",
+      "tr": "mektup",
+      "alt": "A letter."
+    },
+    "map": {
+      "en": "map",
+      "tr": "harita",
+      "alt": "A map."
+    },
+    "orange": {
+      "en": "orange",
+      "tr": "portakal",
+      "alt": "An orange."
+    },
+    "suitcase": {
+      "en": "suitcase",
+      "tr": "valiz",
+      "alt": "A suitcase."
+    },
+    "tea": {
+      "en": "tea",
+      "tr": "çay",
+      "alt": "A tea."
+    },
+    "ticket": {
+      "en": "ticket",
+      "tr": "bilet",
+      "alt": "A ticket."
+    },
+    "umbrella": {
+      "en": "umbrella",
+      "tr": "şemsiye",
+      "alt": "An umbrella."
+    }
+  },
+  "wordIcons": {
+    "ball": "basketball",
+    "clock": "clock-circle",
+    "ice-cream": "ice-cream-cone",
+    "tea": "tea-cup"
+  }
+}

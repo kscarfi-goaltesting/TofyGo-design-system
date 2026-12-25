@@ -1,7 +1,7 @@
 ---
 description: "Aynı ekranın bölümleri arasında, ekrandan ayrılmadan geçiş."
 icon: compass
-tone: mint
+tone: success
 keywords:
   - "Tabs"
   - "sekme sekmeler"
@@ -35,7 +35,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 6 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/tabs--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+[Storybook'ta 7 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/tabs--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
 ## Ne zaman kullanılır
 
@@ -67,7 +67,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/tabs/same-level-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tabs/same-level-yap.webp" alt="Yap: Üçü de pasaportun parçası."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/tabs/same-level-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tabs/same-level-yap.png" alt="Yap: Üçü de pasaportun parçası."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Üçü de pasaportun parçası.
@@ -77,7 +77,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/tabs/same-level-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tabs/same-level-yapma.webp" alt="Yapma: Pasaportun yanında ayarlar duruyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/tabs/same-level-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tabs/same-level-yapma.png" alt="Yapma: Pasaportun yanında ayarlar duruyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Pasaportun yanında ayarlar duruyor.
@@ -91,7 +91,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/tabs/short-names-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tabs/short-names-yap.webp" alt="Yap: Sekmeler tek kelime."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/tabs/short-names-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tabs/short-names-yap.png" alt="Yap: Sekmeler tek kelime."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Sekmeler tek kelime.
@@ -101,7 +101,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/tabs/short-names-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tabs/short-names-yapma.webp" alt="Yapma: Sekmeler cümle gibi."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/tabs/short-names-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tabs/short-names-yapma.png" alt="Yapma: Sekmeler cümle gibi."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Sekmeler cümle gibi.
@@ -115,7 +115,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/tabs/no-hidden-work-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tabs/no-hidden-work-yap.webp" alt="Yap: Ana buton panelin altında, her sekmede yerinde."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/tabs/no-hidden-work-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tabs/no-hidden-work-yap.png" alt="Yap: Ana buton panelin altında, her sekmede yerinde."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Ana buton panelin altında, her sekmede yerinde.
@@ -125,7 +125,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/tabs/no-hidden-work-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tabs/no-hidden-work-yapma.webp" alt="Yapma: Yazdır butonu yalnızca son sekmede."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/tabs/no-hidden-work-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tabs/no-hidden-work-yapma.png" alt="Yapma: Yazdır butonu yalnızca son sekmede."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Yazdır butonu yalnızca son sekmede.
@@ -141,7 +141,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/tabs/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tabs/parcalar.webp" alt="Tabs bileşeninin numaralı parçaları: 1 Sekme, 2 İkon, 3 İşaret, 4 Panel"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/tabs/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tabs/parcalar.png" alt="Tabs bileşeninin numaralı parçaları: 1 Sekme, 2 İkon, 3 İşaret, 4 Panel"></picture></figure>
 
 {% endcolumn %}
 
@@ -339,11 +339,12 @@ export default function Example() {
 | Prop | Tip | Varsayılan | Ne yapar |
 | --- | --- | --- | --- |
 | `label` (zorunlu) | `string` |  | Sekmelerin adı: "City skills". |
-| `tabs` (zorunlu) | `readonly TabItem[]` |  | Sekmeler, sırayla. |
+| `tabs` (zorunlu) | `readonly TabItem[]` |  | Adları ve panelleri. İçeriği görülen sekme bellekte kalır, dönünce yeri kaybolmaz. |
 | `value` | `string` |  | Açık sekmenin kimliği. Verilirse siz yönetirsiniz. |
 | `defaultValue` | `string` |  | İlk açılan sekme. Verilmezse birincisi. |
 | `onChange` | `(id: string) => void` |  | Sekme değişince kimliğiyle çalışır. |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
+| `shape` | `'rounded' \| 'pill'` | `markanın seçtiği biçim` | Köşe biçimi. `pill` iki ucu tam yuvarlak olan haptır. Bir ekranda tek biçim kullanılır, grubun içinde hep grubunki geçerlidir. |
 
 ### TabItem
 
@@ -375,7 +376,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>Tabs okur: 23 bileşen token'ı</summary>
+<summary>Tabs okur: 25 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
@@ -394,6 +395,8 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `tabs.padding.md` | 16 px | `space.sm` |
 | `tabs.padding.lg` | 16 px | `space.sm` |
 | `tabs.panel-gap` | 24 px | `space.md` |
+| `tabs.pill.fill` | açık `#e3ddfc`, koyu `#4a3175` | `fill.primary.subtle` |
+| `tabs.pill.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-primary-subtle` |
 | `tabs.pressed` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
 | `tabs.radius` | 12 px | `radius.control.xs` |
 | `tabs.text.default` | açık `#5f5180`, koyu `#d7cbf7` | `text.soft` |
@@ -405,7 +408,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `border.control` `line-width.focus` `motion.fade` `radius.full` `size.touch`
+Doğrudan okuduğu anlamsal değerler: `border.control` `line-width.focus` `line-width.selected` `motion.fade` `radius.full` `size.touch`
 
 ## Yakın bileşenler
 

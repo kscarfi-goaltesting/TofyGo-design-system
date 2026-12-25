@@ -1,56 +1,56 @@
-.tg-passport-page {
+.ds-passport-page {
   inline-size: 100%;
-  max-inline-size: var(--tg-passport-page-max-width);
+  max-inline-size: var(--ds-passport-page-max-width);
 }
 
 /* Sayfanın adı solda, damga sayısı sağda. Sığmazsa sayı alta iner. */
-.tg-passport-page__head {
+.ds-passport-page__head {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--tg-passport-page-head-gap);
+  gap: var(--ds-passport-page-head-gap);
   align-items: baseline;
   justify-content: space-between;
 }
 
 /* Telefonda iki damga yan yana, geniş sayfada sığdığı kadar. */
-.tg-passport-page__stamps {
+.ds-passport-page__stamps {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(var(--_column), calc((100% - var(--_between)) / 2)), 1fr));
-  gap: var(--tg-passport-page-row-gap) var(--_between);
+  gap: var(--ds-passport-page-row-gap) var(--_between);
   margin: 0;
-  margin-block-start: var(--tg-passport-page-row-gap);
+  margin-block-start: var(--ds-passport-page-row-gap);
   padding: 0;
   list-style: none;
-  --_stamp: var(--tg-stamp-size-md);
-  --_line: var(--tg-stamp-line-md);
-  --_column: var(--tg-passport-page-column-md);
-  --_between: var(--tg-passport-page-gap-md);
-  --_gap: var(--tg-passport-page-text-gap-md);
-  --_name: var(--tg-passport-page-name-md);
-  --_note: var(--tg-passport-page-note-md);
+  --_stamp: var(--ds-stamp-size-md);
+  --_line: var(--ds-stamp-line-md);
+  --_column: var(--ds-passport-page-column-md);
+  --_between: var(--ds-passport-page-gap-md);
+  --_gap: var(--ds-passport-page-text-gap-md);
+  --_name: var(--ds-passport-page-name-md);
+  --_note: var(--ds-passport-page-note-md);
 }
 
-.tg-passport-page:where([data-size='lg']) .tg-passport-page__stamps {
-  --_stamp: var(--tg-stamp-size-lg);
-  --_line: var(--tg-stamp-line-lg);
-  --_column: var(--tg-passport-page-column-lg);
-  --_between: var(--tg-passport-page-gap-lg);
-  --_gap: var(--tg-passport-page-text-gap-lg);
-  --_name: var(--tg-passport-page-name-lg);
-  --_note: var(--tg-passport-page-note-lg);
+.ds-passport-page:where([data-size='lg']) .ds-passport-page__stamps {
+  --_stamp: var(--ds-stamp-size-lg);
+  --_line: var(--ds-stamp-line-lg);
+  --_column: var(--ds-passport-page-column-lg);
+  --_between: var(--ds-passport-page-gap-lg);
+  --_gap: var(--ds-passport-page-text-gap-lg);
+  --_name: var(--ds-passport-page-name-lg);
+  --_note: var(--ds-passport-page-note-lg);
 }
 
 /* Elle basılmış gibi: her damga kendi yerinde biraz aşağıda, biraz yanda durur. */
-.tg-passport-page__spot {
+.ds-passport-page__spot {
   inline-size: var(--_side);
   min-inline-size: 0;
   margin-block-start: calc(var(--_drop) * var(--_stamp));
   margin-inline-start: calc((100% - var(--_side)) * var(--_shift));
   /* Kendi yerini tam doldurmaz: kayacak pay kalır. */
-  --_side: min(var(--_stamp), var(--tg-passport-page-fill) * 100%);
+  --_side: min(var(--_stamp), var(--ds-passport-page-fill) * 100%);
 }
 
-.tg-passport-page__print {
+.ds-passport-page__print {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--_gap);
@@ -63,37 +63,37 @@
   border-radius: var(--_radius);
   background: none;
   color: inherit;
-  --_radius: var(--tg-passport-page-radius);
-  --_pressed: var(--tg-passport-page-pressed);
+  --_radius: var(--ds-passport-page-radius);
+  --_pressed: var(--ds-passport-page-pressed);
 }
 
 /* Damganın boyunu sayfa verir: kap genişledikçe `size` değişmeden büyür. */
-.tg-passport-page__stamp {
+.ds-passport-page__stamp {
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   inline-size: 100%;
-  --tg-stamp-size-md: var(--_stamp);
-  --tg-stamp-size-lg: var(--_stamp);
-  --tg-stamp-size-xl: var(--_stamp);
-  --tg-stamp-line-md: var(--_line);
-  --tg-stamp-line-lg: var(--_line);
-  --tg-stamp-line-xl: var(--_line);
+  --ds-stamp-size-md: var(--_stamp);
+  --ds-stamp-size-lg: var(--_stamp);
+  --ds-stamp-size-xl: var(--_stamp);
+  --ds-stamp-line-md: var(--_line);
+  --ds-stamp-line-lg: var(--_line);
+  --ds-stamp-line-xl: var(--_line);
 }
 
 /* Son damganın mürekkebi daha kurumamıştır: çevresinde bir halka kalır. Damga inince belirir. */
-.tg-passport-page__ink {
+.ds-passport-page__ink {
   position: absolute;
   inset: 0;
   overflow: visible;
   fill: none;
-  stroke: var(--tg-passport-page-new);
-  stroke-width: var(--tg-passport-page-new-ring);
-  rotate: calc(var(--_turn) * var(--tg-tilt-stamp) * 1deg);
-  animation: tg-fade var(--tg-motion-stamp-ring) backwards;
+  stroke: var(--ds-passport-page-new);
+  stroke-width: var(--ds-passport-page-new-ring);
+  rotate: calc(var(--_turn) * var(--ds-tilt-stamp) * 1deg);
+  animation: ds-fade var(--ds-motion-stamp-ring) backwards;
 }
 
-.tg-passport-page__label {
+.ds-passport-page__label {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   /* Büyük yazıda ad ve tarih damgadan biraz geniş olabilir: kelime bölünmez, “24 May” iki satıra düşmez. */
@@ -102,59 +102,70 @@
   text-align: center;
   overflow-wrap: break-word;
   /* O pay da yetmezse yazı küçülür. */
-  --tg-inset: -30cqi;
+  --ds-inset: -30cqi;
 }
 
-.tg-passport-page__name {
-  color: var(--tg-text-default);
+.ds-passport-page__name {
+  color: var(--ds-text-default);
   font: var(--_name);
 }
 
-.tg-passport-page__note {
-  color: var(--tg-text-soft);
+.ds-passport-page__note {
+  color: var(--ds-text-soft);
   font: var(--_note);
 }
 
 /* Sayfa genişledikçe damga da büyür: geniş ekranın yarısı boş kalmaz. */
-@container tg (min-width: tg(breakpoint.md)) {
-  .tg-passport-page__stamps {
-    --_stamp: var(--tg-stamp-size-lg);
-    --_line: var(--tg-stamp-line-lg);
-    --_column: var(--tg-passport-page-column-lg);
-    --_between: var(--tg-passport-page-gap-lg);
-    --_gap: var(--tg-passport-page-text-gap-lg);
-    --_name: var(--tg-passport-page-name-lg);
-    --_note: var(--tg-passport-page-note-lg);
+@container ds (min-width: token(breakpoint.md)) {
+  .ds-passport-page__stamps {
+    --_stamp: var(--ds-stamp-size-lg);
+    --_line: var(--ds-stamp-line-lg);
+    --_column: var(--ds-passport-page-column-lg);
+    --_between: var(--ds-passport-page-gap-lg);
+    --_gap: var(--ds-passport-page-text-gap-lg);
+    --_name: var(--ds-passport-page-name-lg);
+    --_note: var(--ds-passport-page-note-lg);
+  }
+
+  .ds-passport-page:where([data-size='lg']) .ds-passport-page__stamps:where([data-few]) {
+    --_stamp: var(--ds-stamp-size-xl);
+    --_line: var(--ds-stamp-line-xl);
+    --_column: 100%;
+    --_between: var(--ds-passport-page-gap-lg);
+    --_gap: var(--ds-passport-page-text-gap-xl);
+    --_name: var(--ds-passport-page-name-xl);
+    --_note: var(--ds-passport-page-note-xl);
   }
 }
 
 /* Eşik `passport-page.wide` ile aynıdır: çizimi seçen kod onu okur. */
-@container tg (min-width: tg(breakpoint.lg)) {
-  .tg-passport-page__stamps,
-  .tg-passport-page:where([data-size='lg']) .tg-passport-page__stamps {
-    --_stamp: var(--tg-stamp-size-xl);
-    --_line: var(--tg-stamp-line-xl);
-    --_column: var(--tg-passport-page-column-xl);
-    --_between: var(--tg-passport-page-gap-xl);
-    --_gap: var(--tg-passport-page-text-gap-xl);
-    --_name: var(--tg-passport-page-name-xl);
-    --_note: var(--tg-passport-page-note-xl);
+@container ds (min-width: token(breakpoint.lg)) {
+  .ds-passport-page__stamps,
+  .ds-passport-page:where([data-size='lg']) .ds-passport-page__stamps,
+  .ds-passport-page:where([data-size='lg']) .ds-passport-page__stamps:where([data-few]) {
+    --_stamp: var(--ds-stamp-size-xl);
+    --_line: var(--ds-stamp-line-xl);
+    --_column: var(--ds-passport-page-column-xl);
+    --_between: var(--ds-passport-page-gap-xl);
+    --_gap: var(--ds-passport-page-text-gap-xl);
+    --_name: var(--ds-passport-page-name-xl);
+    --_note: var(--ds-passport-page-note-xl);
   }
 }
 
 @media (forced-colors: active) {
-  .tg-passport-page__ink {
+  .ds-passport-page__ink {
     stroke: Highlight;
   }
 }
 
 /* Damga basınca sayfa da onunla iner ve döner. */
-.tg-passport-page:where(:has(.tg-stamp[data-playing] .tg-stamp__print[data-ready])) {
-  animation: tg-passport-page-sink var(--tg-motion-stamp-ring);
+.ds-passport-page:where(:has(.ds-stamp[data-playing] .ds-stamp__print[data-ready])) {
+  animation: ds-passport-page-sink var(--ds-motion-stamp-ring);
 }
 
-@keyframes tg-passport-page-sink {
+@keyframes ds-passport-page-sink {
   0% {
-    transform: translateY(var(--tg-offset-press));
+    transform: translateY(var(--ds-offset-press));
   }
 }

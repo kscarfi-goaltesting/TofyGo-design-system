@@ -1,7 +1,7 @@
 ---
 description: "Cevaptan sonra alttan gelen çubuk: sonucu söyler ve sıradaki işi gösterir."
 icon: circle-question
-tone: passport
+tone: brand
 keywords:
   - "FeedbackBar"
   - "geri bildirim doğru cevap henüz değil"
@@ -64,7 +64,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/feedback-bar/say-next-step-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/feedback-bar/say-next-step-yap.webp" alt="Yap: &quot;Not yet. Listen once more.&quot; ve Listen."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/feedback-bar/say-next-step-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/feedback-bar/say-next-step-yap.png" alt="Yap: &quot;Not yet. Listen once more.&quot; ve Listen."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** "Not yet. Listen once more." ve Listen.
@@ -74,7 +74,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/feedback-bar/say-next-step-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/feedback-bar/say-next-step-yapma.webp" alt="Yapma: &quot;Wrong!&quot; ve yalnızca Next."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/feedback-bar/say-next-step-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/feedback-bar/say-next-step-yapma.png" alt="Yapma: &quot;Wrong!&quot; ve yalnızca Next."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** "Wrong!" ve yalnızca Next.
@@ -88,7 +88,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/feedback-bar/quiet-hint-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/feedback-bar/quiet-hint-yap.webp" alt="Yap: İpucu kısa ve cevabı söylemiyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/feedback-bar/quiet-hint-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/feedback-bar/quiet-hint-yap.png" alt="Yap: İpucu kısa ve cevabı söylemiyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** İpucu kısa ve cevabı söylemiyor.
@@ -98,7 +98,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/feedback-bar/quiet-hint-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/feedback-bar/quiet-hint-yapma.webp" alt="Yapma: İpucu cevabın kendisi."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/feedback-bar/quiet-hint-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/feedback-bar/quiet-hint-yapma.png" alt="Yapma: İpucu cevabın kendisi."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** İpucu cevabın kendisi.
@@ -112,7 +112,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/feedback-bar/one-praise-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/feedback-bar/one-praise-yap.webp" alt="Yap: Sade bir &quot;Yes!&quot;."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/feedback-bar/one-praise-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/feedback-bar/one-praise-yap.png" alt="Yap: Sade bir &quot;Yes!&quot;."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Sade bir "Yes!".
@@ -122,7 +122,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/feedback-bar/one-praise-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/feedback-bar/one-praise-yapma.webp" alt="Yapma: Her doğruda büyük övgü."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/feedback-bar/one-praise-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/feedback-bar/one-praise-yapma.png" alt="Yapma: Her doğruda büyük övgü."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Her doğruda büyük övgü.
@@ -138,7 +138,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/feedback-bar/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/feedback-bar/parcalar.webp" alt="FeedbackBar bileşeninin numaralı parçaları: 1 Tofy, 2 Sonuç, 3 Açıklama, 4 Ana buton"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/feedback-bar/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/feedback-bar/parcalar.png" alt="FeedbackBar bileşeninin numaralı parçaları: 1 Tofy, 2 Sonuç, 3 Açıklama, 4 Ana buton"></picture></figure>
 
 {% endcolumn %}
 
@@ -167,7 +167,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Aynı sonuç** | Art arda iki "henüz değil" gelirse `playKey` değiştirilir. Çubuk ve ses baştan başlar. |
 | **Kapanınca** | Aşağı iner. Odak, geldiği şıkka döner. |
 | **Uzun metin** | Söz alt satıra iner ve çubuk uzar. İçerik onun kadar yukarı çıkar. |
-| **Boş hâl** | `kind={null}` iken çubuk çizilmez ve yer kaplamaz. |
+| **Boş hâl** | `kind={null}` iken çubuk çizilmez ve yer kaplamaz. Şıklar ekranın ortasında duruyorsa `keepSpace` verilir: yeri baştan ayrılır, çubuk gelince şıklar kıpırdamaz. |
 | **Hata hâli** | Yanlış cevabın dili budur: “Not yet. Listen once more.” ve bir iş. Suçlayan söz yoktur. |
 
 ## Hareket
@@ -206,7 +206,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% code title="Bileşenle" %}
 ```tsx
-<TofyStage motion="correct" playKey={count} />
+<CharacterStage motion="correct" playKey={count} />
 ```
 {% endcode %}
 
@@ -217,7 +217,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% code title="Reanimated" %}
 ```tsx
 import Animated from 'react-native-reanimated';
-import { TofyStage, animate, fade, slideUp, transitions, useTokens } from '@tofygo/react-native';
+import { CharacterStage, animate, fade, slideUp, transitions, useTokens } from '@tofygo/react-native';
 
 const t = useTokens(); // bileşenin içinde
 
@@ -225,7 +225,7 @@ const t = useTokens(); // bileşenin içinde
 <Animated.View style={animate([slideUp, t.motion.slide, { delay: t.delay.answer }], [fade, t.motion.fade, { delay: t.delay.answer }])} />
 
 // Çubuk durunca
-<TofyStage motion="correct" playKey={count} />
+<CharacterStage motion="correct" playKey={count} />
 
 // Kapanırken
 <Animated.View
@@ -339,7 +339,8 @@ export default function Example() {
 | `actionLabel` | `string` |  | Butonun yazısı. Verilmezse duruma göre "Next", "Listen", "Show a hint" ya da "Try again". |
 | `hasAudio` | `boolean` | `true` | Sorunun sesi var mı? `false` ise "Not yet. Look once more." yazar ve buton "Try again" olur. |
 | `playKey` | `string \| number` |  | Aynı sonuç arka arkaya gelirse değişir: `flow.attempts`. Çubuk ve ses baştan başlar. |
-| `tofy` | `boolean` | `true` | Tofy görünmesin istenirse `false`. |
+| `character` | `boolean` | `true` | Karakter görünmesin istenirse `false`. |
+| `keepSpace` | `boolean` | `false` | Kapalıyken de yerini tutar. Şıklar ekranın ortasında duruyorsa verilir: çubuk gelince yerlerinden oynamazlar. |
 
 <details>
 
@@ -362,23 +363,20 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>FeedbackBar okur: 13 bileşen token'ı</summary>
+<summary>FeedbackBar okur: 10 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
+| `character-stage.size.md` | 160 px |  |
 | `feedback-bar.border` | açık `#d7cbf7`, koyu `#5b4386` | `border.divider` |
+| `feedback-bar.character.rise` | 56 px |  |
+| `feedback-bar.character.room` | 56 px | `size.control.lg` |
 | `feedback-bar.fill` | açık `#ffffff`, koyu `#3a2462` | `surface.raised` |
 | `feedback-bar.gap` | 16 px | `space.sm` |
 | `feedback-bar.padding` | 24 px | `space.md` |
 | `feedback-bar.padding-short` | 16 px | `space.sm` |
 | `feedback-bar.radius` | 24 px | `radius.card` |
 | `feedback-bar.text-width` | 120 px |  |
-| `feedback-bar.tofy.rise` | 56 px |  |
-| `feedback-bar.tofy.room` | 56 px | `size.control.lg` |
-| `feedback-bar.tofy.trim.bottom` | 0.1 |  |
-| `feedback-bar.tofy.trim.end` | 0.25 |  |
-| `feedback-bar.tofy.trim.start` | 0.28 |  |
-| `tofy-stage.size.md` | 160 px |  |
 
 </details>
 
@@ -386,4 +384,4 @@ Doğrudan okuduğu anlamsal değerler: `delay.answer` `layer.sticky` `line-width
 
 ## Yakın bileşenler
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>AnswerGroup</strong></td><td>Bir sorunun şıklarını, denemelerini ve sırasını yönetir: yeniden dinle, ipucu, cevap.</td><td><a href="answer-group.md">answer-group.md</a></td><td></td></tr><tr><td><strong>HintButton</strong></td><td>İkinci denemeden sonra çocuğa bakılacak yeri söyleyen, bedelsiz ipucu.</td><td><a href="hint-button.md">hint-button.md</a></td><td></td></tr><tr><td><strong>Celebration</strong></td><td>Görev ya da şehir bitince bir kez oynayan tam ekran an.</td><td><a href="celebration.md">celebration.md</a></td><td></td></tr><tr><td><strong>TofyStage</strong></td><td>Tofy’nin sahnesi: on altı hareketinden birini bir kez oynatır ya da onu on bir pozdan birinde tutar.</td><td><a href="tofy-stage.md">tofy-stage.md</a></td><td></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>AnswerGroup</strong></td><td>Bir sorunun şıklarını, denemelerini ve sırasını yönetir: yeniden dinle, ipucu, cevap.</td><td><a href="answer-group.md">answer-group.md</a></td><td></td></tr><tr><td><strong>HintButton</strong></td><td>İkinci denemeden sonra çocuğa bakılacak yeri söyleyen, bedelsiz ipucu.</td><td><a href="hint-button.md">hint-button.md</a></td><td></td></tr><tr><td><strong>Celebration</strong></td><td>Görev ya da şehir bitince bir kez oynayan tam ekran an.</td><td><a href="celebration.md">celebration.md</a></td><td></td></tr><tr><td><strong>CharacterStage</strong></td><td>Tofy’nin sahnesi: on altı hareketinden birini bir kez oynatır ya da onu on bir pozdan birinde tutar.</td><td><a href="character-stage.md">character-stage.md</a></td><td></td></tr></tbody></table>

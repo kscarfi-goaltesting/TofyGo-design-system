@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, LessonProgress, Stack } from '@tofygo/ui';
+import { Button, LessonProgress, Stack } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const meta = {
@@ -12,6 +12,8 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
+/** Soru ekranının üst satırı: çarpı içeriğin sol kenarındadır. */
+export const WithClose: Story = { args: { onClose: () => {} } };
 export const Moving: Story = {
   render: function Render(args) {
     const [value, setValue] = useState(3);

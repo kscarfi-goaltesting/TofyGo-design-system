@@ -1,7 +1,7 @@
 ---
 description: "İçeriğin devamını yerinde açan tek buton."
 icon: table
-tone: sun
+tone: notice
 keywords:
   - "Collapsible"
   - "açılıp kapanan bölüm daha fazla göster"
@@ -66,7 +66,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/collapsible/say-what-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/collapsible/say-what-yap.webp" alt="Yap: Buton neyin açılacağını söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/collapsible/say-what-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/collapsible/say-what-yap.png" alt="Yap: Buton neyin açılacağını söylüyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Buton neyin açılacağını söylüyor.
@@ -76,7 +76,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/collapsible/say-what-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/collapsible/say-what-yapma.webp" alt="Yapma: Buton yalnızca &quot;More&quot; diyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/collapsible/say-what-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/collapsible/say-what-yapma.png" alt="Yapma: Buton yalnızca &quot;More&quot; diyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Buton yalnızca "More" diyor.
@@ -90,7 +90,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/collapsible/optional-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/collapsible/optional-yap.webp" alt="Yap: Gizlenen parça isteğe bağlı bir ayrıntı."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/collapsible/optional-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/collapsible/optional-yap.png" alt="Yap: Gizlenen parça isteğe bağlı bir ayrıntı."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Gizlenen parça isteğe bağlı bir ayrıntı.
@@ -100,7 +100,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/collapsible/optional-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/collapsible/optional-yapma.webp" alt="Yapma: Yapılacak iş kapalı parçanın içinde."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/collapsible/optional-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/collapsible/optional-yapma.png" alt="Yapma: Yapılacak iş kapalı parçanın içinde."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Yapılacak iş kapalı parçanın içinde.
@@ -114,7 +114,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/collapsible/one-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/collapsible/one-yap.webp" alt="Yap: Ekranda bir tane var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/collapsible/one-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/collapsible/one-yap.png" alt="Yap: Ekranda bir tane var."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Ekranda bir tane var.
@@ -124,7 +124,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/collapsible/one-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/collapsible/one-yapma.webp" alt="Yapma: Üst üste dört tane var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/collapsible/one-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/collapsible/one-yapma.png" alt="Yapma: Üst üste dört tane var."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Üst üste dört tane var.
@@ -140,7 +140,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/collapsible/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/collapsible/parcalar.webp" alt="Collapsible bileşeninin numaralı parçaları: 1 Buton, 2 Ok, 3 İçerik"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/collapsible/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/collapsible/parcalar.png" alt="Collapsible bileşeninin numaralı parçaları: 1 Buton, 2 Ok, 3 İçerik"></picture></figure>
 
 {% endcolumn %}
 

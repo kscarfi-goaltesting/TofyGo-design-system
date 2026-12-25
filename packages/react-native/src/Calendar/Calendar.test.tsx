@@ -1,6 +1,6 @@
 import { Dimensions, StyleSheet } from 'react-native';
 import { fireEvent, userEvent } from '@testing-library/react-native';
-import { today } from '@tofygo/core';
+import { today } from '@ds/core';
 import { render } from '../../test/render.tsx';
 import { Calendar, type CalendarProps } from './Calendar.tsx';
 
@@ -14,12 +14,12 @@ const show = async (width: number, props: Partial<CalendarProps> = {}) => {
 describe('Calendar', () => {
   it('geniş kapta ay ızgarasıdır, basılan gün seçilir', async () => {
     const onChange = jest.fn();
-    const { getByRole, getByText, queryByRole, onSound } = await show(400, { onChange });
+    const { getByRole, getByText, queryByRole, play } = await show(400, { onChange });
     expect(getByText('Mon', { includeHiddenElements: true })).toBeOnTheScreen();
     expect(queryByRole('radio')).toBeNull();
     await user.press(getByRole('button', { name: 'Monday, December 21, 2026' }));
     expect(onChange).toHaveBeenCalledWith('2026-12-21');
-    expect(onSound).toHaveBeenLastCalledWith('select');
+    expect(play).toHaveBeenLastCalledWith('select');
     expect(getByRole('button', { name: 'Monday, December 21, 2026' })).toBeSelected();
   });
 

@@ -10,8 +10,8 @@ export default {
   ],
   anatomy: {
     parts: [
-      { name: 'Parça', selector: '.tg-icon-button', text: 'Noktanın üstünde durduğu buton, ikon ya da Avatar.' },
-      { name: 'Nokta', selector: '.tg-indicator__dot', text: 'Passport renginde. Parçayla arasında ince bir kâğıt boşluğu kalır.' },
+      { name: 'Parça', selector: '.ds-icon-button', text: 'Noktanın üstünde durduğu buton, ikon ya da Avatar.' },
+      { name: 'Nokta', selector: '.ds-indicator__dot', text: 'Passport renginde. Parçayla arasında ince bir kâğıt boşluğu kalır.' },
     ],
   },
   rules: [
@@ -29,7 +29,13 @@ export default {
     { topic: 'Uzun metin', text: 'Yoktur: noktanın yazısı görünmez. Sayı en fazla “9+” olur.' },
     { topic: 'Hata hâli', text: 'Yoktur: nokta yalnızca yeniyi haber verir. Hata `Alert` ile anlatılır.' },
   ],
-  motion: { moments: [] },
+  motion: {
+    story: 'Counting',
+    moments: [
+      { when: 'Yeni bir şey olunca ve okununca', what: 'Köşesinde küçükten büyüyüp oturur. Okununca son sayısıyla küçülür ve solar.', tokens: ['motion.check', 'motion.fade'] },
+      { when: 'Sayı değişince', what: 'Yalnızca sayı oturur, rozet yerinde kalır.', tokens: ['motion.check'] },
+    ],
+  },
   writing: {
     rules: ['`label` neyin yeni olduğunu söyler: "New stamp".', 'Noktanın kendisini anlatmaz: "Notification" ya da "Red dot" yazılmaz.', 'Çocuğu acele ettirmez.'],
     examples: [

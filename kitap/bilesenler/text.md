@@ -1,7 +1,7 @@
 ---
 description: "Başlık dışındaki her yazı: soru, metin, etiket, yardımcı cümle ve öğretilen kelime."
 icon: align-left
-tone: paper
+tone: record
 keywords:
   - "Text"
   - "yazı metin paragraf gövde"
@@ -67,7 +67,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/text/soft-is-extra-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/text/soft-is-extra-yap.webp" alt="Yap: Yapılacak iş koyu, ek bilgi soluk."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/text/soft-is-extra-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/text/soft-is-extra-yap.png" alt="Yap: Yapılacak iş koyu, ek bilgi soluk."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Yapılacak iş koyu, ek bilgi soluk.
@@ -77,7 +77,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/text/soft-is-extra-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/text/soft-is-extra-yapma.webp" alt="Yapma: Yapılacak iş soluk yazılmış."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/text/soft-is-extra-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/text/soft-is-extra-yapma.png" alt="Yapma: Yapılacak iş soluk yazılmış."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Yapılacak iş soluk yazılmış.
@@ -91,7 +91,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/text/word-stands-out-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/text/word-stands-out-yap.webp" alt="Yap: Öğretilen kelime büyük, örneği altında."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/text/word-stands-out-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/text/word-stands-out-yap.png" alt="Yap: Öğretilen kelime büyük, örneği altında."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Öğretilen kelime büyük, örneği altında.
@@ -101,7 +101,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/text/word-stands-out-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/text/word-stands-out-yapma.webp" alt="Yapma: Öğretilen kelime cümlenin içinde kaybolmuş."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/text/word-stands-out-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/text/word-stands-out-yapma.png" alt="Yapma: Öğretilen kelime cümlenin içinde kaybolmuş."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Öğretilen kelime cümlenin içinde kaybolmuş.
@@ -115,7 +115,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/text/one-idea-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/text/one-idea-yap.webp" alt="Yap: Her cümlede tek iş."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/text/one-idea-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/text/one-idea-yap.png" alt="Yap: Her cümlede tek iş."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Her cümlede tek iş.
@@ -125,7 +125,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/text/one-idea-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/text/one-idea-yapma.webp" alt="Yapma: Üç iş tek cümlede."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/text/one-idea-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/text/one-idea-yapma.png" alt="Yapma: Üç iş tek cümlede."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Üç iş tek cümlede.
@@ -141,7 +141,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/text/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/text/parcalar.webp" alt="Text bileşeninin numaralı parçaları: 1 Yazı"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/text/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/text/parcalar.png" alt="Text bileşeninin numaralı parçaları: 1 Yazı"></picture></figure>
 
 {% endcolumn %}
 
@@ -262,11 +262,11 @@ export default function Example() {
 
 | Prop | Tip | Varsayılan | Ne yapar |
 | --- | --- | --- | --- |
-| `children` (zorunlu) | `ReactNode` |  | Yazı. |
+| `children` (zorunlu) | `ReactNode` |  | Metnin kendisi. Başlık için Heading, form alanının adı için alanın `label` değeri kullanılır. |
 | `size` | `'word' \| 'question' \| 'body' \| 'label' \| 'helper'` | `'body'` | `word` öğretilen kelime, `question` soru cümlesi, `body` metin, `label` alan adı, `helper` yardımcı metin. |
 | `strong` | `boolean` |  | Kalın yazar. `word`, `question` ve `label` zaten kalındır. |
 | `tone` | `'default' \| 'soft'` | `'default'` | `soft` yardımcı bilgidir. Önemli bilgi `soft` yazılmaz. |
-| `align` | `'start' \| 'center' \| 'end'` | `'start'` | Yazının hizası. |
+| `align` | `'start' \| 'center' \| 'end'` | `'start'` | `start` okunan metin, `center` tek başına duran kısa söz, `end` alt alta duran sayılar içindir. |
 | `lang` | `'en' \| 'tr'` |  | Yazının dili sayfanın dilinden farklıysa verilir. Türkçe ekrandaki İngilizce kelimede her zaman verilir. |
 | `maxLines` | `number` |  | Bu kadar satırdan sonrası kesilir. Kesilen yazının tamamı başka bir yerde okunabilmelidir. |
 | `as` | `'p' \| 'span' \| 'div' \| 'strong' \| 'em'` |  | HTML öğesi. Cümlenin içindeki parça için `span`, form etiketi için `label`. Yalnızca React. |

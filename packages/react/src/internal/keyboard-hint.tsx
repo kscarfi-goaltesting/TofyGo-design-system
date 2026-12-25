@@ -1,4 +1,4 @@
-import { useLocale } from '@tofygo/core';
+import { useLocale } from '@ds/core';
 
 export interface KeyboardHintProps {
   id: string;
@@ -12,7 +12,7 @@ export interface KeyboardHintProps {
  * Gözüyle bakan klavye kullanıcısı da görür: odak klavyeyle gruba gelince altında belirir. Kabı `position: relative` olmalıdır.
  */
 export const KeyboardHint = ({ id, quiet, children }: KeyboardHintProps) => (
-  <span id={id} className="tg-keyboard-hint" data-quiet={quiet || undefined} lang={useLocale().tag}>
+  <span id={id} className="ds-keyboard-hint" data-quiet={quiet || undefined} lang={useLocale().tag}>
     {children}
   </span>
 );

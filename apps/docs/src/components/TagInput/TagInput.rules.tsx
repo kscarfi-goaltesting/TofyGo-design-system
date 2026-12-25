@@ -1,4 +1,4 @@
-import { CheckboxGroup, TagInput, TextField } from '@tofygo/ui';
+import { CheckboxGroup, TagInput, TextField } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 const days = ['Monday', 'Wednesday', 'Friday'].map((day) => ({ value: day, label: day }));

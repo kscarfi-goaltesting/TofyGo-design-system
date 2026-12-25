@@ -1,8 +1,9 @@
-import type { ComponentType, ReactNode } from 'react';
+import { useLayoutEffect, useRef, type ComponentType, type ReactNode } from 'react';
 import { composeStory } from '@storybook/react-vite';
-import { TofyProvider } from '@tofygo/react';
+import { AppProvider } from '@ds/react';
 import { kebab } from '../kebab.ts';
 import { useDocGlobals, type DocGlobals } from './scope.tsx';
+import './still.ts';
 
 type Args = Record<string, unknown>;
 
@@ -83,12 +84,17 @@ export interface LiveProps {
 /** Canlı örneğin kapsamı: araç çubuğundaki ayarlar, istenirse başka tema. */
 export function Live({ theme, audience, bleed, center, bare, children }: LiveProps) {
   const globals = useDocGlobals();
+  const box = useRef<HTMLDivElement>(null);
+  // Eni kabından gelen bileşenin kendi genişliği yoktur. Ortalanan bir dizinin içindeyse sıfıra büzülür.
+  useLayoutEffect(() => {
+    if (center) box.current!.toggleAttribute('data-fluid', [...box.current!.querySelectorAll('*')].some((element) => getComputedStyle(element).containerType !== 'normal'));
+  }, [center]);
   return (
-    <TofyProvider theme={theme ?? globals.theme} audience={audience ?? globals.audience} contrast={globals.contrast} motion={globals.motion} locale={globals.locale}>
-      <div className="doc-live" data-bleed={bleed || undefined} data-center={center || undefined} data-bare={bare || undefined} lang={globals.locale}>
+    <AppProvider theme={theme ?? globals.theme} audience={audience ?? globals.audience} contrast={globals.contrast} motion={globals.motion} locale={globals.locale}>
+      <div className="doc-live" ref={box} data-bleed={bleed || undefined} data-center={center || undefined} data-bare={bare || undefined} lang={globals.locale}>
         {children}
       </div>
-    </TofyProvider>
+    </AppProvider>
   );
 }
 

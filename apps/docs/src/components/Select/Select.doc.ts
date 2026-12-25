@@ -12,9 +12,9 @@ export default {
   anatomy: {
     story: 'Chosen',
     parts: [
-      { name: 'Etiket', selector: '.tg-field__label', text: 'Neyin seçildiği. Hep görünür.' },
-      { name: 'Değer', selector: '.tg-option-value', text: 'Seçili olan ya da ne yapılacağını söyleyen yer tutucu.' },
-      { name: 'Ok', selector: '.tg-select__arrow', text: 'Bir liste açılacağını anlatır, açıkken yukarı döner.' },
+      { name: 'Etiket', selector: '.ds-field__label', text: 'Neyin seçildiği. Hep görünür.' },
+      { name: 'Değer', selector: '.ds-option-value', text: 'Seçili olan ya da ne yapılacağını söyleyen yer tutucu.' },
+      { name: 'Ok', selector: '.ds-select__arrow', text: 'Bir liste açılacağını anlatır, açıkken yukarı döner.' },
     ],
   },
   rules: [
@@ -30,12 +30,12 @@ export default {
     { topic: 'Salt okunur', text: 'Değer bir yazı olur: seçilir ve kopyalanır. Ok kalkar, liste açılmaz.' },
     { topic: 'Geri alma', text: 'Seçim boşaltılamaz. Boş kalabilecekse "No class" gibi bir seçenek ekle.' },
     { topic: 'Boş hâl', text: 'Seçim yokken `placeholder` görünür, verilmezse “Pick one” yazar. Seçenek yoksa alan konmaz.' },
-    { topic: 'Hata hâli', text: '`status="not-yet"` ile kenar, ikon ve `message` birlikte gelir. Seçim silinmez.' },
+    { topic: 'Hata hâli', text: 'Çocuk ekranında `status="not-yet"`, yetişkin ekranında `status="danger"` ile kenar, ikon ve `message` birlikte gelir. Seçim silinmez.' },
   ],
   motion: {
     story: 'Default',
     moments: [
-      { when: 'Liste açılınca', what: 'Alanın altından iner, ok yukarı döner.', tokens: ['motion.open', 'motion.fade'] },
+      { when: 'Liste açılınca', what: 'Alandan büyüyerek açılır, ok yukarı döner.', tokens: ['motion.open', 'motion.fade'] },
       { when: 'Dar pencerede', what: 'Panel ekranın altından gelir.', tokens: ['motion.sheet', 'motion.fade'] },
       { when: 'Seçince', what: 'Tik satıra basılır, liste geri çekilir.', tokens: ['motion.check', 'motion.close'] },
     ],

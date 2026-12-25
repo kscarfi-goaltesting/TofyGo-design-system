@@ -1,7 +1,7 @@
 ---
 description: "İçindekini belli bir en boy oranında tutan boş çerçeve."
 icon: align-left
-tone: paper
+tone: record
 keywords:
   - "AspectRatio"
   - "en boy oranı"
@@ -64,7 +64,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/aspect-ratio/one-ratio-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/aspect-ratio/one-ratio-yap.webp" alt="Yap: Yan yana kartlar aynı oranda."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/aspect-ratio/one-ratio-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/aspect-ratio/one-ratio-yap.png" alt="Yap: Yan yana kartlar aynı oranda."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Yan yana kartlar aynı oranda.
@@ -74,7 +74,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/aspect-ratio/one-ratio-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/aspect-ratio/one-ratio-yapma.webp" alt="Yapma: Her kart başka oranda."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/aspect-ratio/one-ratio-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/aspect-ratio/one-ratio-yapma.png" alt="Yapma: Her kart başka oranda."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Her kart başka oranda.
@@ -88,7 +88,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/aspect-ratio/fits-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/aspect-ratio/fits-yap.webp" alt="Yap: Kare çizim kare çerçevede."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/aspect-ratio/fits-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/aspect-ratio/fits-yap.png" alt="Yap: Kare çizim kare çerçevede."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Kare çizim kare çerçevede.
@@ -98,7 +98,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/aspect-ratio/fits-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/aspect-ratio/fits-yapma.webp" alt="Yapma: Kare çizim çok geniş bir çerçevede."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/aspect-ratio/fits-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/aspect-ratio/fits-yapma.png" alt="Yapma: Kare çizim çok geniş bir çerçevede."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Kare çizim çok geniş bir çerçevede.
@@ -112,7 +112,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/aspect-ratio/not-text-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/aspect-ratio/not-text-yap.webp" alt="Yap: Yazı kendi yüksekliğini buluyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/aspect-ratio/not-text-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/aspect-ratio/not-text-yap.png" alt="Yap: Yazı kendi yüksekliğini buluyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Yazı kendi yüksekliğini buluyor.
@@ -122,7 +122,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/aspect-ratio/not-text-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/aspect-ratio/not-text-yapma.webp" alt="Yapma: Yazı oranlı bir kutuya hapsedilmiş."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/aspect-ratio/not-text-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/aspect-ratio/not-text-yapma.png" alt="Yapma: Yazı oranlı bir kutuya hapsedilmiş."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Yazı oranlı bir kutuya hapsedilmiş.
@@ -138,7 +138,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/aspect-ratio/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/aspect-ratio/parcalar.webp" alt="AspectRatio bileşeninin numaralı parçaları: 1 Çerçeve"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/aspect-ratio/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/aspect-ratio/parcalar.png" alt="AspectRatio bileşeninin numaralı parçaları: 1 Çerçeve"></picture></figure>
 
 {% endcolumn %}
 
@@ -196,7 +196,7 @@ export default function Example() {
   return (
     <Stack gap="xs">
       <AspectRatio ratio="16:9">
-        <Surface tone="lilac" paw="bottom-right" rounded>
+        <Surface tone="calm" emblem="bottom-right" rounded>
           <Text size="word">Istanbul</Text>
         </Surface>
       </AspectRatio>
@@ -219,7 +219,7 @@ export default function Example() {
   return (
     <Stack gap="xs">
       <AspectRatio ratio="16:9">
-        <Surface tone="lilac" paw="bottom-right" rounded>
+        <Surface tone="calm" emblem="bottom-right" rounded>
           <Text size="word">Istanbul</Text>
         </Surface>
       </AspectRatio>

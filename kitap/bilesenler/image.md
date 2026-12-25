@@ -1,7 +1,7 @@
 ---
 description: "Yerini baştan ayıran, gelmezse yerine ne olduğunu yazan görsel."
 icon: align-left
-tone: paper
+tone: record
 keywords:
   - "Image"
   - "görsel resim fotoğraf"
@@ -55,7 +55,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 - Görsel sorunun kendisiyse: [LearningImage](learning-image.md)
 - Yan yana dört adım anlatılacaksa: [ProcessFrames](process-frames.md)
-- Tofy gösterilecekse: [TofyStage](tofy-stage.md)
+- Tofy gösterilecekse: [CharacterStage](character-stage.md)
 - Küçük bir işaretse: [Icon](icon.md)
 
 {% endcolumn %}
@@ -66,7 +66,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/image/alt-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/image/alt-yap.webp" alt="Yap: Alt metin görünen şeyi söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/image/alt-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/image/alt-yap.png" alt="Yap: Alt metin görünen şeyi söylüyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Alt metin görünen şeyi söylüyor.
@@ -76,7 +76,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/image/alt-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/image/alt-yapma.webp" alt="Yapma: Alt metin dosyanın adı."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/image/alt-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/image/alt-yapma.png" alt="Yapma: Alt metin dosyanın adı."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Alt metin dosyanın adı.
@@ -90,7 +90,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/image/whole-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/image/whole-yap.webp" alt="Yap: Saydam çizim bütün olarak sığıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/image/whole-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/image/whole-yap.png" alt="Yap: Saydam çizim bütün olarak sığıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Saydam çizim bütün olarak sığıyor.
@@ -100,7 +100,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/image/whole-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/image/whole-yapma.webp" alt="Yapma: Şemsiyenin tepesi kesilmiş."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/image/whole-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/image/whole-yapma.png" alt="Yapma: Şemsiyenin tepesi kesilmiş."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Şemsiyenin tepesi kesilmiş.
@@ -114,7 +114,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/image/no-text-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/image/no-text-yap.webp" alt="Yap: Yazı görselin altında."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/image/no-text-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/image/no-text-yap.png" alt="Yap: Yazı görselin altında."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Yazı görselin altında.
@@ -124,7 +124,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/image/no-text-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/image/no-text-yapma.webp" alt="Yapma: Yazı görselin üstünde."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/image/no-text-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/image/no-text-yapma.png" alt="Yapma: Yazı görselin üstünde."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Yazı görselin üstünde.
@@ -140,7 +140,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/image/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/image/parcalar.webp" alt="Image bileşeninin numaralı parçaları: 1 Çerçeve"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/image/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/image/parcalar.png" alt="Image bileşeninin numaralı parçaları: 1 Çerçeve"></picture></figure>
 
 {% endcolumn %}
 
@@ -287,7 +287,7 @@ export default function Example() {
 | `alt` (zorunlu) | `string` |  | Görselde ne olduğu, bir cümle. Süs görselinde boş dizgi verilir. |
 | `ratio` | `'1:1' \| '4:3' \| '3:2' \| '16:9'` | `'4:3'` | Genişlik ve yükseklik oranı. Yükleme sürerken de bu yer ayrılır. |
 | `fit` | `'cover' \| 'contain'` | `'cover'` | `cover` kırpar, `contain` tamamını gösterir. |
-| `corner` | `'none' \| 'inner' \| 'card'` | `'inner'` | Köşe yuvarlaklığı. |
+| `corner` | `'none' \| 'inner' \| 'card'` | `'inner'` | Kartın içinde `inner`, kart gibi tek başına `card`, ekranın kenarına dayanınca `none`. |
 | `fallback` | `ReactNode` |  | Yüklenemezse görünen parça. Verilmezse açık lila zeminde alt metin yazar. |
 | `priority` | `boolean` |  | Ekranın ilk görünen görseliyse `true`: tarayıcı onu beklemeden ister. |
 | `onLoad` | `() => void` |  | Görsel gelince çalışır. |

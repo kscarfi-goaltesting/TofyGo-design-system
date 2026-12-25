@@ -1,10 +1,10 @@
 import { StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import Svg, { Path } from 'react-native-svg';
-import { TaskStarsTexts, useMessages, type TaskStarsProps as CoreTaskStarsProps } from '@tofygo/core';
-import { StarIcon } from '@tofygo/icons';
-import { useReducedMotion, useTokens } from '../TofyProvider/context.ts';
-import { useMoment } from '../internal/moment.ts';
+import { TaskStarsTexts, useMessages, type TaskStarsProps as CoreTaskStarsProps } from '@ds/core';
+import { StarIcon } from '@ds/icons';
+import { useReducedMotion, useTokens } from '../AppProvider/context.ts';
+import { usePlaying } from '../internal/playing.ts';
 import { animate, fade, settleFrom } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { fromTokens } from '../internal/styles.ts';
@@ -25,8 +25,8 @@ export function TaskStars({ value, size = 'md', animated, testID, style, ref }: 
   const t = useTokens();
   const token = t.taskStars;
   const reduced = useReducedMotion();
-  const turn = reduced ? 0 : t.delay.toe;
-  const { playing } = useMoment(animated ? 'stars' : null, turn * (value - 1) + Math.max(t.motion.place.duration, t.motion.fade.duration));
+  const turn = reduced ? 0 : t.delay.segment;
+  const { playing } = usePlaying(animated ? 'stars' : null, turn * (value - 1) + Math.max(t.motion.place.duration, t.motion.fade.duration));
   const side = token.size[size];
   const rise = token.rise[size];
   return (
@@ -34,7 +34,7 @@ export function TaskStars({ value, size = 'md', animated, testID, style, ref }: 
       {stars.map((star) => {
         const options = { delay: turn * (star - 1) };
         return (
-          // Büyük boyda dört yıldız patinin parmakları gibi dizilir: ortadaki ikisi yukarıda.
+          // Büyük boyda dört yıldız amblemin parçaları gibi dizilir: ortadaki ikisi yukarıda.
           <View key={star} style={[styles.star, { width: side, transform: [{ translateY: star === 2 || star === 3 ? -rise : 0 }] }]}>
             <Star fill={token.empty} />
             {star <= value && (

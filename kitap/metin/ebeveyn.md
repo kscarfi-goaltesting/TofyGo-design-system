@@ -1,14 +1,14 @@
 ---
 description: "En çok on sekiz kelime. Ne olduğunu ve ne yapabileceğini söyler."
 icon: house
-tone: sun
+tone: notice
 ---
 
 # Ebeveyne yazmak
 
 Ebeveyn iki şey sorar: nasıl gidiyor, ben ne yapabilirim? Metin bu iki soruya cevap verir.
 
-<figure><picture><source srcset="../.gitbook/assets/kapak/ekranlar-ebeveyn-raporu--default-dar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/kapak/ekranlar-ebeveyn-raporu--default-dar.webp" alt="Ebeveyn raporu: haftanın özeti ve evde yapılacak tek iş"></picture><figcaption><p>Ekrandaki ad ve veriler örnektir.</p></figcaption></figure>
+<figure><picture><source srcset="../.gitbook/assets/kapak/ekranlar-ebeveyn-raporu--default-dar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/kapak/ekranlar-ebeveyn-raporu--default-dar.png" alt="Ebeveyn raporu: haftanın özeti ve evde yapılacak tek iş"></picture><figcaption><p>Ekrandaki ad ve veriler örnektir.</p></figcaption></figure>
 
 ## Kurallar
 

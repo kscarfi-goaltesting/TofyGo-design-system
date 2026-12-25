@@ -1,69 +1,69 @@
 /* Slider ve RangeSlider'ın şeridi (`internal/slider.tsx`). */
-.tg-slider {
+.ds-slider {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--tg-slider-gap);
+  gap: var(--ds-slider-gap);
   min-inline-size: 0;
-  color: var(--tg-slider-text-label);
-  --_height: var(--tg-slider-height-md);
-  --_track: var(--tg-slider-track-md);
-  --_thumb: var(--tg-slider-thumb-md);
-  --_full: var(--tg-slider-full-default);
-  --_empty: var(--tg-slider-empty-default);
-  --_knob: var(--tg-slider-knob-default);
-  --_notch: var(--tg-slider-notch-empty);
-  --_notch-full: var(--tg-slider-notch-full);
-  --_border: var(--tg-slider-border-default);
+  color: var(--ds-slider-text-label);
+  --_height: var(--ds-slider-height-md);
+  --_track: var(--ds-slider-track-md);
+  --_thumb: var(--ds-slider-thumb-md);
+  --_full: var(--ds-slider-full-default);
+  --_empty: var(--ds-slider-empty-default);
+  --_knob: var(--ds-slider-knob-default);
+  --_notch: var(--ds-slider-notch-empty);
+  --_notch-full: var(--ds-slider-notch-full);
+  --_border: var(--ds-slider-border-default);
 }
 
-.tg-slider:where([data-size='sm']) {
-  --_height: var(--tg-slider-height-sm);
-  --_track: var(--tg-slider-track-sm);
-  --_thumb: var(--tg-slider-thumb-sm);
+.ds-slider:where([data-size='sm']) {
+  --_height: var(--ds-slider-height-sm);
+  --_track: var(--ds-slider-track-sm);
+  --_thumb: var(--ds-slider-thumb-sm);
 }
 
-.tg-slider:where([data-size='lg']) {
-  --_height: var(--tg-slider-height-lg);
-  --_track: var(--tg-slider-track-lg);
-  --_thumb: var(--tg-slider-thumb-lg);
+.ds-slider:where([data-size='lg']) {
+  --_height: var(--ds-slider-height-lg);
+  --_track: var(--ds-slider-track-lg);
+  --_thumb: var(--ds-slider-thumb-lg);
 }
 
-.tg-slider:where([data-disabled]) {
-  color: var(--tg-slider-text-disabled);
-  --_full: var(--tg-slider-full-disabled);
-  --_empty: var(--tg-slider-empty-disabled);
-  --_knob: var(--tg-slider-knob-disabled);
-  --_notch: var(--tg-slider-notch-disabled);
-  --_notch-full: var(--tg-slider-notch-disabled);
-  --_border: var(--tg-slider-border-disabled);
+.ds-slider:where([data-disabled]) {
+  color: var(--ds-slider-text-disabled);
+  --_full: var(--ds-slider-full-disabled);
+  --_empty: var(--ds-slider-empty-disabled);
+  --_knob: var(--ds-slider-knob-disabled);
+  --_notch: var(--ds-slider-notch-disabled);
+  --_notch-full: var(--ds-slider-notch-disabled);
+  --_border: var(--ds-slider-border-disabled);
 }
 
-.tg-slider__head {
+.ds-slider__head {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 var(--tg-space-sm);
+  gap: 0 var(--ds-space-sm);
   align-items: baseline;
   justify-content: space-between;
 }
 
-.tg-slider__label {
+.ds-slider__label {
   min-inline-size: 0;
-  font: var(--tg-slider-label);
+  font: var(--ds-slider-label);
   overflow-wrap: break-word;
 }
 
-.tg-slider__value {
+.ds-slider__value {
   min-inline-size: 0;
-  font: var(--tg-slider-value);
+  font: var(--ds-slider-value);
   font-variant-numeric: tabular-nums;
 }
 
-.tg-slider:where(:not([data-disabled])) .tg-slider__value {
-  color: var(--tg-slider-text-value);
+.ds-slider:where(:not([data-disabled])) .ds-slider__value {
+  color: var(--ds-slider-text-value);
 }
 
 /* Yer oranla verilir, genişlik ölçülmez: `100cqi` şeridin enidir. Dikey kaydırma sayfanındır. Kap daralırken topuz yeni yerine kayar; `contain: layout` o an sayfayı yana kaydırmaz. */
-.tg-slider__lane {
+.ds-slider__lane {
   position: relative;
   isolation: isolate;
   container-type: inline-size;
@@ -75,60 +75,60 @@
 }
 
 /* Görünen şerit kısa olsa da basılan yer 48 px'tir. */
-.tg-slider__lane::before {
+.ds-slider__lane::before {
   position: absolute;
-  inset-block: min(0px, calc((var(--_height) - var(--tg-size-touch)) / 2));
+  inset-block: min(0px, calc((var(--_height) - var(--ds-size-touch)) / 2));
   inset-inline: 0;
   content: '';
 }
 
-.tg-slider:where([data-disabled]) .tg-slider__lane {
+.ds-slider:where([data-disabled]) .ds-slider__lane {
   cursor: default;
 }
 
-.tg-slider__lane:where([data-moving='drag']) {
+.ds-slider__lane:where([data-moving='drag']) {
   cursor: grabbing;
 }
 
-.tg-slider__track {
+.ds-slider__track {
   position: absolute;
   inset-block-start: calc((var(--_height) - var(--_track)) / 2);
   inset-inline: 0;
   block-size: var(--_track);
   overflow: hidden;
-  border-radius: var(--tg-radius-full);
+  border-radius: var(--ds-radius-full);
   background-color: var(--_empty);
 }
 
 /* Dolu kısım son topuzun ortasında biter. Baştaki topuza kadar olan yeri boş renkli ikinci katman örter. */
-.tg-slider__fill,
-.tg-slider__cover {
+.ds-slider__fill,
+.ds-slider__cover {
   position: absolute;
   inset: 0;
   background-color: var(--_full);
   transform: translateX(calc((var(--_end) - 1) * (100% - var(--_thumb)) - var(--_thumb) / 2));
 }
 
-.tg-slider__cover {
+.ds-slider__cover {
   background-color: var(--_empty);
   transform: translateX(calc((var(--_start) - 1) * (100% - var(--_thumb)) - var(--_thumb) / 2));
 }
 
-.tg-slider__notch {
+.ds-slider__notch {
   position: absolute;
-  inset-block-start: calc((var(--_height) - var(--tg-slider-notch-size)) / 2);
-  inset-inline-start: calc(var(--_thumb) / 2 + var(--_at) * (100% - var(--_thumb)) - var(--tg-slider-notch-size) / 2);
-  inline-size: var(--tg-slider-notch-size);
-  block-size: var(--tg-slider-notch-size);
-  border-radius: var(--tg-radius-full);
+  inset-block-start: calc((var(--_height) - var(--ds-slider-notch-size)) / 2);
+  inset-inline-start: calc(var(--_thumb) / 2 + var(--_at) * (100% - var(--_thumb)) - var(--ds-slider-notch-size) / 2);
+  inline-size: var(--ds-slider-notch-size);
+  block-size: var(--ds-slider-notch-size);
+  border-radius: var(--ds-radius-full);
   background-color: var(--_notch);
 }
 
-.tg-slider__notch:where([data-full]) {
+.ds-slider__notch:where([data-full]) {
   background-color: var(--_notch-full);
 }
 
-.tg-slider__rail {
+.ds-slider__rail {
   position: absolute;
   inset-block: 0;
   inset-inline-start: 0;
@@ -139,86 +139,86 @@
   pointer-events: none;
 }
 
-.tg-slider__rail,
-.tg-slider__fill,
-.tg-slider__cover {
-  transition: transform var(--tg-motion-slide);
+.ds-slider__rail,
+.ds-slider__fill,
+.ds-slider__cover {
+  transition: transform var(--ds-motion-slide);
 }
 
-.tg-slider__lane:where([data-moving='drag']) > .tg-slider__rail,
-.tg-slider__lane:where([data-moving='drag']) > .tg-slider__track > * {
+.ds-slider__lane:where([data-moving='drag']) > .ds-slider__rail,
+.ds-slider__lane:where([data-moving='drag']) > .ds-slider__track > * {
   transition: none;
 }
 
-.tg-slider__lane:where([data-moving='settle']) > .tg-slider__rail,
-.tg-slider__lane:where([data-moving='settle']) > .tg-slider__track > * {
-  transition: transform var(--tg-motion-place);
+.ds-slider__lane:where([data-moving='settle']) > .ds-slider__rail,
+.ds-slider__lane:where([data-moving='settle']) > .ds-slider__track > * {
+  transition: transform var(--ds-motion-place);
 }
 
-.tg-slider__rail:where([data-held]) {
+.ds-slider__rail:where([data-held]) {
   z-index: 1;
 }
 
-.tg-slider__thumb {
+.ds-slider__thumb {
   box-sizing: border-box;
   inline-size: var(--_thumb);
   block-size: var(--_thumb);
-  border: var(--tg-slider-line) solid var(--_border);
-  border-radius: var(--tg-radius-full);
+  border: var(--ds-slider-line) solid var(--_border);
+  border-radius: var(--ds-radius-full);
   background-color: var(--_knob);
-  transition: transform var(--tg-motion-press-out);
+  transition: transform var(--ds-motion-press-out);
 }
 
 @media (hover: hover) {
-  .tg-slider:where(:not([data-disabled])) .tg-slider__lane:hover {
-    --_border: var(--tg-slider-border-pressed);
+  .ds-slider:where(:not([data-disabled])) .ds-slider__lane:hover {
+    --_border: var(--ds-slider-border-pressed);
   }
 }
 
-.tg-slider__rail:where([data-held]) > .tg-slider__thumb {
-  border-color: var(--tg-slider-border-pressed);
-  transform: scale(var(--tg-scale-lifted));
-  transition: transform var(--tg-motion-press-in);
+.ds-slider__rail:where([data-held]) > .ds-slider__thumb {
+  border-color: var(--ds-slider-border-pressed);
+  transform: scale(var(--ds-scale-lifted));
+  transition: transform var(--ds-motion-press-in);
 }
 
 /* Gerçek alan topuzun üstünde görünmeden durur: ekran okuyucu parmakla da bulur. Uçlarda şeridin dışına çıkmaz. */
-.tg-slider__input {
+.ds-slider__input {
   position: absolute;
-  inset-block-start: calc((var(--_height) - var(--tg-size-touch)) / 2);
+  inset-block-start: calc((var(--_height) - var(--ds-size-touch)) / 2);
   inset-inline-start: 0;
-  inline-size: var(--tg-size-touch);
-  block-size: var(--tg-size-touch);
+  inline-size: var(--ds-size-touch);
+  block-size: var(--ds-size-touch);
   margin: 0;
   opacity: 0;
-  transform: translateX(calc(var(--_at) * (100cqi - var(--tg-size-touch))));
+  transform: translateX(calc(var(--_at) * (100cqi - var(--ds-size-touch))));
   pointer-events: none;
 }
 
-.tg-slider__input:focus-visible + .tg-slider__rail > .tg-slider__thumb {
-  outline: var(--tg-line-width-focus) solid var(--tg-border-focus);
-  outline-offset: var(--tg-offset-focus);
+.ds-slider__input:focus-visible + .ds-slider__rail > .ds-slider__thumb {
+  outline: var(--ds-line-width-focus) solid var(--ds-border-focus);
+  outline-offset: var(--ds-offset-focus);
 }
 
 @media (forced-colors: active) {
-  .tg-slider__track {
-    border: var(--tg-line-width-control) solid CanvasText;
+  .ds-slider__track {
+    border: var(--ds-line-width-control) solid CanvasText;
   }
 
-  .tg-slider__fill {
+  .ds-slider__fill {
     forced-color-adjust: none;
     background-color: Highlight;
   }
 
-  .tg-slider__cover {
+  .ds-slider__cover {
     forced-color-adjust: none;
     background-color: Canvas;
   }
 
-  .tg-slider__thumb {
+  .ds-slider__thumb {
     border-color: Highlight;
   }
 
-  .tg-slider:where([data-disabled]) .tg-slider__thumb {
+  .ds-slider:where([data-disabled]) .ds-slider__thumb {
     border-color: GrayText;
   }
 }

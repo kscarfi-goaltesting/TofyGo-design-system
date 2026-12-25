@@ -1,7 +1,7 @@
 ---
 description: "Alt alta duran satırlardan biri: adı var, dokununca tek bir iş yapar."
 icon: table
-tone: sun
+tone: notice
 keywords:
   - "ListItem"
   - "liste satırı liste öğesi"
@@ -68,7 +68,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/list-item/one-target-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/list-item/one-target-yap.webp" alt="Yap: Satırın tamamı tek bir yere gidiyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/list-item/one-target-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/list-item/one-target-yap.png" alt="Yap: Satırın tamamı tek bir yere gidiyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Satırın tamamı tek bir yere gidiyor.
@@ -78,7 +78,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/list-item/one-target-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/list-item/one-target-yapma.webp" alt="Yapma: Satırın içinde bir de buton var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/list-item/one-target-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/list-item/one-target-yapma.png" alt="Yapma: Satırın içinde bir de buton var."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Satırın içinde bir de buton var.
@@ -92,7 +92,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/list-item/short-name-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/list-item/short-name-yap.webp" alt="Yap: Ad kısa, ayrıntı açıklamada."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/list-item/short-name-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/list-item/short-name-yap.png" alt="Yap: Ad kısa, ayrıntı açıklamada."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Ad kısa, ayrıntı açıklamada.
@@ -102,7 +102,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/list-item/short-name-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/list-item/short-name-yapma.webp" alt="Yapma: Bütün cümle adın içinde."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/list-item/short-name-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/list-item/short-name-yapma.png" alt="Yapma: Bütün cümle adın içinde."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Bütün cümle adın içinde.
@@ -116,7 +116,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/list-item/value-at-end-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/list-item/value-at-end-yap.webp" alt="Yap: Sonda şu anki değer yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/list-item/value-at-end-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/list-item/value-at-end-yap.png" alt="Yap: Sonda şu anki değer yazıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Sonda şu anki değer yazıyor.
@@ -126,7 +126,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/list-item/value-at-end-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/list-item/value-at-end-yapma.webp" alt="Yapma: Sonda ne yapılacağı yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/list-item/value-at-end-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/list-item/value-at-end-yapma.png" alt="Yapma: Sonda ne yapılacağı yazıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Sonda ne yapılacağı yazıyor.
@@ -140,7 +140,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/list-item/no-ranking-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/list-item/no-ranking-yap.webp" alt="Yap: Satır, yapılan işi anlatıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/list-item/no-ranking-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/list-item/no-ranking-yap.png" alt="Yap: Satır, yapılan işi anlatıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Satır, yapılan işi anlatıyor.
@@ -150,7 +150,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/list-item/no-ranking-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/list-item/no-ranking-yapma.webp" alt="Yapma: Satırlar puana göre sıralanmış."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/list-item/no-ranking-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/list-item/no-ranking-yapma.png" alt="Yapma: Satırlar puana göre sıralanmış."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Satırlar puana göre sıralanmış.
@@ -166,7 +166,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/list-item/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/list-item/parcalar.webp" alt="ListItem bileşeninin numaralı parçaları: 1 Satır, 2 İkon, 3 Ad, 4 Sondaki bilgi, 5 Ok"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/list-item/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/list-item/parcalar.png" alt="ListItem bileşeninin numaralı parçaları: 1 Satır, 2 İkon, 3 Ad, 4 Sondaki bilgi, 5 Ok"></picture></figure>
 
 {% endcolumn %}
 
@@ -402,14 +402,14 @@ Tek satır, tek iş. Satırın tamamı dokunulur.
 
 | Prop | Tip | Varsayılan | Ne yapar |
 | --- | --- | --- | --- |
-| `title` (zorunlu) | `string` |  | Satırın adı. |
-| `description` | `string` |  | Adın altındaki kısa açıklama. |
+| `title` (zorunlu) | `string` |  | Satırda önce okunan söz: bir ad, bir oyun, bir ayar. |
+| `description` | `ReactNode` |  | Adın altındaki kısa açıklama. İçine `Timestamp` konabilir: "Last lesson yesterday, 17:40". |
 | `icon` | `IconData` |  | Satırın başındaki ikon. |
 | `leading` | `ReactNode` |  | İkonun yerine duran parça: Avatar, Image, Stamp. |
 | `trailing` | `ReactNode` |  | Sondaki bilgi: Badge, sayı. Dokunulan satırda ok kendiliğinden gelir. Basılan satır ekran okuyucuda tek öğedir: buraya konan buton ya da Switch'e ulaşılmaz. |
 | `onPress` | `() => void` |  | Verilirse satır buton olur. |
 | `href` | `string` |  | Yalnızca web: satır bağlantı olur. |
-| `selected` | `boolean` |  | Seçili mi? |
+| `selected` | `boolean` |  | Verilirse satır seçilebilir olur. Seçilince zemini dolar, sonunda tik belirir. |
 | `disabled` | `boolean` |  | Şimdilik kullanılamaz. Nedeni yakınında yazılır. |
 | `size` | `'sm' \| 'md' \| 'lg'` | `child 'lg', adult 'md'` | Yükseklik kontrollerle aynıdır: 40, 48, 56 px. Açıklama varsa uzar. |
 
@@ -445,7 +445,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>ListItem okur: 41 bileşen token'ı</summary>
+<summary>ListItem okur: 42 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
@@ -459,6 +459,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `list-item.description.lg` | Atkinson Hyperlegible Next 400, 18/1.5 | `type.body` |
 | `list-item.fill.pressed` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
 | `list-item.fill.selected` | açık `#efe8fb`, koyu `#4a3175` | `surface.selected` |
+| `list-item.fill.selected-pressed` | açık `#e3ddfc`, koyu `#3a2462` | `surface.selected-pressed` |
 | `list-item.fill.tile` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
 | `list-item.gap.default` | çocuk 16 px, yetişkin 12 px | `list-item.gap.lg` |
 | `list-item.gap.sm` | 12 px | `inner.md` |
@@ -493,7 +494,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `icon.default` `icon.ink` `icon.primary` `icon.soft` `line-width.divider` `line-width.selected` `radius.full` `size.touch` `text.soft`
+Doğrudan okuduğu anlamsal değerler: `icon.default` `icon.primary` `icon.reward` `icon.soft` `line-width.divider` `line-width.selected` `radius.full` `size.touch` `text.soft`
 
 ## Yakın bileşenler
 

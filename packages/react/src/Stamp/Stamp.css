@@ -1,4 +1,4 @@
-.tg-stamp {
+.ds-stamp {
   position: relative;
   /* İnen damga ve açılan mürekkep kutusundan taşar, ama sayfayı genişletmez. */
   contain: layout;
@@ -7,111 +7,111 @@
   inline-size: var(--_size);
   max-inline-size: 100%;
   aspect-ratio: 1;
-  --_size: var(--tg-stamp-size-md);
-  --_line: var(--tg-stamp-line-md);
+  --_size: var(--ds-stamp-size-md);
+  --_line: var(--ds-stamp-line-md);
 }
 
-.tg-stamp:where([data-size='lg']) {
-  --_size: var(--tg-stamp-size-lg);
-  --_line: var(--tg-stamp-line-lg);
+.ds-stamp:where([data-size='lg']) {
+  --_size: var(--ds-stamp-size-lg);
+  --_line: var(--ds-stamp-line-lg);
 }
 
-.tg-stamp:where([data-size='xl']) {
-  --_size: var(--tg-stamp-size-xl);
-  --_line: var(--tg-stamp-line-xl);
+.ds-stamp:where([data-size='xl']) {
+  --_size: var(--ds-stamp-size-xl);
+  --_line: var(--ds-stamp-line-xl);
 }
 
 /* Elle basılmış gibi eğik. Boş yer de aynı açıyla bekler, damga tam üstüne iner. */
-.tg-stamp__body {
+.ds-stamp__body {
   position: absolute;
   inset: 0;
   isolation: isolate;
-  rotate: calc(var(--_turn) * var(--tg-tilt-stamp) * 1deg);
+  rotate: calc(var(--_turn) * var(--ds-tilt-stamp) * 1deg);
 }
 
-.tg-stamp__place,
-.tg-stamp__print,
-.tg-stamp__ring {
+.ds-stamp__place,
+.ds-stamp__print,
+.ds-stamp__ring {
   position: absolute;
   inset: 0;
 }
 
-.tg-stamp__place {
+.ds-stamp__place {
   display: grid;
   place-items: center;
-  --_empty: var(--tg-stamp-paw);
+  --_empty: var(--ds-stamp-emblem);
 }
 
-.tg-stamp__place > :where(svg) {
+.ds-stamp__place > :where(svg) {
   grid-area: 1 / 1;
 }
 
-.tg-stamp__place > :where(svg:first-child) {
+.ds-stamp__place > :where(svg:first-child) {
   inline-size: 100%;
   block-size: 100%;
 }
 
-.tg-stamp__place :where(.tg-paw) {
+.ds-stamp__place :where(.ds-emblem) {
   inline-size: 40%;
 }
 
-.tg-stamp__place :where(svg:first-child) path {
+.ds-stamp__place :where(svg:first-child) path {
   fill: none;
-  stroke: var(--tg-stamp-border);
-  stroke-dasharray: var(--tg-stamp-dash) var(--tg-stamp-dash-gap);
+  stroke: var(--ds-stamp-border);
+  stroke-dasharray: var(--ds-stamp-dash) var(--ds-stamp-dash-gap);
   stroke-width: var(--_line);
   vector-effect: non-scaling-stroke;
 }
 
-.tg-stamp__ring {
+.ds-stamp__ring {
   z-index: -1;
   overflow: visible;
   opacity: 0;
 }
 
-.tg-stamp__ring path {
+.ds-stamp__ring path {
   fill: none;
-  stroke: var(--tg-stamp-ink);
-  stroke-width: var(--tg-stamp-ring);
+  stroke: var(--ds-stamp-ink);
+  stroke-width: var(--ds-stamp-ring);
 }
 
 /* Çizim gelince başlar: yukarıda bekler, hızlı basar, mürekkep halkası açılır. */
-.tg-stamp:where([data-playing]) .tg-stamp__print:where([data-ready]) {
+.ds-stamp:where([data-playing]) .ds-stamp__print:where([data-ready]) {
   animation:
-    tg-stamp-press var(--tg-motion-stamp-press) both,
-    tg-fade var(--tg-motion-fade) both;
+    ds-stamp-press var(--ds-motion-stamp-press) both,
+    ds-fade var(--ds-motion-fade) both;
 }
 
 /* Damga inerken boş yer altında silinir, kesik çizgi kenardan taşmaz. */
-.tg-stamp:where([data-playing]) .tg-stamp__place:where(:has(+ [data-ready])) {
-  animation: tg-fade-out var(--tg-motion-stamp-press) both;
+.ds-stamp:where([data-playing]) .ds-stamp__place:where(:has(+ [data-ready])) {
+  animation: ds-fade-out var(--ds-motion-stamp-press) both;
 }
 
-:where(.tg-stamp__print[data-ready]) + .tg-stamp__ring {
-  animation: tg-stamp-ring var(--tg-motion-stamp-ring) both;
+:where(.ds-stamp__print[data-ready]) + .ds-stamp__ring {
+  animation: ds-stamp-ring var(--ds-motion-stamp-ring) both;
 }
 
-/* Zorunlu renkte boş yer yazının rengiyle beklenir: kesik kenar ve ortasında pati. */
+/* Zorunlu renkte boş yer yazının rengiyle beklenir: kesik kenar ve ortasında amblem. */
 @media (forced-colors: active) {
-  .tg-stamp__place {
+  .ds-stamp__place {
     --_empty: currentcolor;
   }
 
-  .tg-stamp__place :where(svg:first-child) path {
+  .ds-stamp__place :where(svg:first-child) path {
     stroke: currentcolor;
   }
 }
 
-@keyframes tg-stamp-press {
+@keyframes ds-stamp-press {
   from {
-    transform: scale(var(--tg-scale-stamp));
+    transform: scale(var(--ds-scale-stamp));
   }
 }
 
-@keyframes tg-stamp-ring {
+@keyframes ds-stamp-ring {
   0% {
     opacity: 0;
-    transform: scale(var(--tg-scale-pressed));
+    transform: scale(var(--ds-scale-pressed));
   }
 
   15% {
@@ -120,6 +120,6 @@
 
   100% {
     opacity: 0;
-    transform: scale(var(--tg-scale-stamp));
+    transform: scale(var(--ds-scale-stamp));
   }
 }

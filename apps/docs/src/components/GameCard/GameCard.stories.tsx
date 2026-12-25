@@ -1,5 +1,5 @@
-import { FlashcardsIcon, HiddenObjectsIcon, MatchTheWordsIcon, MemoryGameIcon, SpellSprintIcon } from '@tofygo/icons';
-import { GameCard, Grid, Stack } from '@tofygo/ui';
+import { FlashcardsIcon, HiddenObjectsIcon, MatchTheWordsIcon, MemoryGameIcon, SpellSprintIcon } from '@ds/icons';
+import { GameCard, Grid, Stack } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const meta = {

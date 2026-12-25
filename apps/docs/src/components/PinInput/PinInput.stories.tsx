@@ -1,5 +1,7 @@
-import { pinInputSizes } from '@tofygo/core';
-import { Grid, PinInput } from '@tofygo/ui';
+import { pinInputSizes } from '@ds/core';
+import { Grid, PinInput } from '@ds/ui';
+import { AdultOnly } from '../../adult-only.tsx';
+import { inPill } from '../../pill.tsx';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const meta = {
@@ -25,6 +27,9 @@ export const Overview: Story = {
       <PinInput label="Letters" kind="letters" length={6} defaultValue="BLUE" />
       <PinInput label="Six digits, big" length={6} size="xl" defaultValue="1204" />
       <PinInput label="Not yet" status="not-yet" message="Not yet. Look once more." defaultValue="1204" />
+      <AdultOnly>
+        <PinInput label="Code from your email" status="danger" message="This is not the code. Look at the last email." defaultValue="1204" />
+      </AdultOnly>
       <PinInput label="Correct" status="correct" message="You are in!" defaultValue="1204" />
       <PinInput label="Secret" secret defaultValue="120" />
       <PinInput label="Read only" readOnly defaultValue="1204" />
@@ -32,3 +37,6 @@ export const Overview: Story = {
     </Grid>
   ),
 };
+
+/** Genel bakışın tamamı hap biçimde. */
+export const Pill: Story = { ...Overview, decorators: inPill };

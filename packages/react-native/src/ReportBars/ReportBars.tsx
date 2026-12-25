@@ -1,14 +1,14 @@
 import { useState } from 'react';
 import { StyleSheet, Text as NativeText, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { clampNumber, formatNumber, ratioOf, reportPrints, ReportBarsTexts, useLocale, useMessages, type ReportBarsProps as CoreReportBarsProps } from '@tofygo/core';
+import { clampNumber, formatNumber, ratioOf, reportPrints, ReportBarsTexts, useLocale, useMessages, type ReportBarsProps as CoreReportBarsProps } from '@ds/core';
 import { Skeleton } from '../Skeleton/Skeleton.tsx';
 import { Text } from '../Text/Text.tsx';
-import { useTokens } from '../TofyProvider/context.ts';
+import { useTokens } from '../AppProvider/context.ts';
 import { useAtLeast, useRowItem } from '../internal/container.tsx';
 import { animate, fade, settleFrom, type Keyframes } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
-import { PawPrint } from '../internal/paw.tsx';
+import { EmblemPrint } from '../internal/emblem.tsx';
 import { fromTokens } from '../internal/styles.ts';
 
 export interface ReportBarsProps extends CoreReportBarsProps, NativeProps {}
@@ -30,15 +30,15 @@ export function ReportBars({ caption, items: given, max, marks = 'bar', loading,
   const longest = Math.max(...items.map((item) => item.value));
   const scale = max ?? longest;
   const prints =
-    marks === 'paw'
+    marks === 'emblem'
       ? reportPrints(
           items.map((item) => item.value),
           max,
         )
       : null;
-  // Dar kapta izler birlikte küçülür, alt satıra inmez.
+  // İzler kendi boyları kadar yer tutar, sayı son izin yanındadır. Dar kapta izler birlikte küçülür, alt satıra inmez.
   const [room, setRoom] = useState(Infinity);
-  const print = prints ? Math.min(token.print.size[size], (room - (prints - 1) * token.print.gap) / prints) : 0;
+  const print = prints ? Math.max(0, Math.min(token.print.size[size], (room - column - token.print.valueGap - (prints - 1) * token.print.gap) / prints)) : 0;
   const ink = { color: t.text.default };
   return (
     <View ref={ref} testID={testID} style={[rowItem, style]}>
@@ -55,22 +55,26 @@ export function ReportBars({ caption, items: given, max, marks = 'bar', loading,
             return (
               <View key={id} accessible aria-label={`${label}, ${text}`} style={wide ? [styles.row, { gap: token.space }] : { gap: token.labelGap }}>
                 <NativeText style={[token.label, ink, wide && styles.label]}>{label}</NativeText>
-                <View style={[styles.row, { gap: token.space }, wide && styles.cell]}>
+                <View
+                  testID="cell"
+                  onLayout={({ nativeEvent }) => setRoom(nativeEvent.layout.width)}
+                  style={[styles.row, { gap: prints ? token.print.valueGap : token.space }, wide && styles.cell]}
+                >
                   {prints ? (
-                    <View style={[styles.row, styles.prints, { gap: token.print.gap }]} onLayout={({ nativeEvent }) => setRoom(nativeEvent.layout.width)}>
+                    <View style={[styles.row, { gap: token.print.gap }]}>
                       {Array.from({ length: prints }, (_, at) => (
                         <Animated.View
                           key={at}
                           testID={at < value ? 'print' : undefined}
                           style={at < value && animate([settle(t), t.motion.place, { delay: t.delay.bar * (index + at) }], [fade, t.motion.fade, { delay: t.delay.bar * (index + at) }])}
                         >
-                          <PawPrint size={print} color={at < value ? token.print.full : token.print.empty} />
+                          <EmblemPrint size={print} color={at < value ? token.print.full : token.print.empty} />
                         </Animated.View>
                       ))}
                     </View>
                   ) : (
                     <View style={[styles.track, { height: token.bar[size] }]}>
-                      {value > 0 ? (
+                      {value > 0 && (
                         <Animated.View
                           testID="bar"
                           style={[
@@ -78,24 +82,16 @@ export function ReportBars({ caption, items: given, max, marks = 'bar', loading,
                             {
                               width: `${ratioOf(value, scale) * 100}%`,
                               minWidth: token.least,
-                              borderWidth: t.lineWidth.control,
                               borderRadius: token.barRadius[size],
-                              borderColor: first ? token.fill.first : token.border,
                               backgroundColor: first ? token.fill.first : token.fill.rest,
                             },
                             animate([grow, t.motion.progress, { delay: t.delay.bar * index }], [fade, t.motion.fade, { delay: t.delay.bar * index }]),
                           ]}
                         />
-                      ) : (
-                        // Sıfırda çubuk yoktur: ölçeğin başladığı yerde ince bir çizgi durur, veri sanılmaz.
-                        <Animated.View
-                          testID="zero"
-                          style={[styles.bar, { width: token.zero.width, backgroundColor: token.zero.fill }, animate([fade, t.motion.fade, { delay: t.delay.bar * index }])]}
-                        />
                       )}
                     </View>
                   )}
-                  <View style={[styles.value, { minWidth: column }]}>
+                  <View style={prints ? styles.beside : [styles.value, { minWidth: column }]}>
                     <NativeText
                       numberOfLines={1}
                       onLayout={(event) => {
@@ -122,8 +118,8 @@ const styles = StyleSheet.create({
   label: { flex: 2, minWidth: 0 },
   cell: { flex: 3, minWidth: 0 },
   track: { flex: 1, minWidth: 0, overflow: 'hidden' },
-  prints: { flex: 1, minWidth: 0 },
   bar: { height: '100%' },
   value: { alignItems: 'flex-end' },
+  beside: { alignItems: 'flex-start' },
   number: { fontVariant: ['tabular-nums'] },
 });

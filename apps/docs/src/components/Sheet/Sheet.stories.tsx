@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { sheetSizes } from '@tofygo/core';
-import { ListIcon } from '@tofygo/icons';
-import { Button, List, ListItem, OverlayPreview, Sheet, Stack, Text } from '@tofygo/ui';
+import { sheetSizes } from '@ds/core';
+import { ListIcon } from '@ds/icons';
+import { Button, List, ListItem, OverlayPreview, Sheet, Stack, Text } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const words = [

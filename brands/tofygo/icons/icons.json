@@ -1,0 +1,114 @@
+{
+  "$description": "Markanın kendi ikonları. Yazılmayan ikon ortak çizimle gelir (packages/icons/source/icons.json, `fallback`). `file` ve `sha256` marka kitindeki dosyadır: çizim değişirse denetim düşer. `tags` arama kelimelerinin yerine geçer.",
+  "icons": {
+    "check": {
+      "file": "TofyGo-ikon-dogru.svg",
+      "sha256": "2e0c13e5a5ced004beb739ca1f05d59f6fe2f6d31136cf3c66d582b10fddc0f6"
+    },
+    "close": {
+      "file": "TofyGo-ikon-kapat.svg",
+      "sha256": "43bdcd87b693e20a7fd0761fb47b110457875c86eab3fa3cd3811a8a0d5e4f19"
+    },
+    "flashcards": {
+      "file": "TofyGo-ikon-flashcards.svg",
+      "sha256": "4c75e9e0e7905964c99d894b94fd9355efef6a3f3349864626662e4d98c8b094"
+    },
+    "hidden-objects": {
+      "file": "TofyGo-ikon-hidden-objects.svg",
+      "sha256": "5ce955dba358d1717f45a8dfbbc8f5e52460a5cc362aa32099787180c805b85f"
+    },
+    "home": {
+      "file": "TofyGo-ikon-home.svg",
+      "sha256": "156a1e4fbd1e6cf2cdeffdd45867c8be96577e408e04f1e103d106c47edbe118"
+    },
+    "ink": {
+      "file": "TofyGo-ikon-xp-murekkep.svg",
+      "sha256": "42f30059e6ff657e9692770e1bf70eede7e7e72c64191cb77a83d762a64969e7"
+    },
+    "listen": {
+      "file": "TofyGo-ikon-dinle.svg",
+      "sha256": "e1783629026246ff174a1c1f84dba70d1bbabc933be5d01b89b0cfb6de2738f4",
+      "parts": [
+        "body",
+        "wave-far",
+        "wave-near"
+      ]
+    },
+    "listening": {
+      "file": "TofyGo-ikon-listening.svg",
+      "sha256": "b3b81f2692e7b47a02779a108bb678e257905fe6ab2b22e5f11042255cd0e6c6"
+    },
+    "match-the-words": {
+      "file": "TofyGo-ikon-match-the-words.svg",
+      "sha256": "b7ec90ef44438b5d8bb9eade19732af6e60d32a081188b633ae1188dd96bfbde"
+    },
+    "memory-game": {
+      "file": "TofyGo-ikon-memory-game.svg",
+      "sha256": "cae0bd1c8dec29e51bcb0f6eb238342ee58412fa9d0749274dda9216005a176d"
+    },
+    "my-journey": {
+      "file": "TofyGo-ikon-my-journey.svg",
+      "sha256": "4bf1d529abaf307d29fc6317be97b1763bba0008bd3619c3a94243893f4d4173"
+    },
+    "passport": {
+      "file": "TofyGo-ikon-passport.svg",
+      "sha256": "f495ef8b4673f25133ab6a2376838d6b0abcdf983d4fff6a9edbe033b61b1c04"
+    },
+    "reading": {
+      "file": "TofyGo-ikon-reading.svg",
+      "sha256": "2990f921192e36249cc42afa4016c895dc8907fc61870e1217a33e75e2512b11"
+    },
+    "retry": {
+      "file": "TofyGo-ikon-yeniden.svg",
+      "sha256": "53a906920fed0c1cc5abf6a9725546644b6f012e5fe242a05ad2e29b74748a39"
+    },
+    "speaking": {
+      "file": "TofyGo-ikon-speaking.svg",
+      "sha256": "0bb1847298c921cb761f25ced7ddaa54955ba3f7eaec4be4629746f9b73a46d9"
+    },
+    "spell-sprint": {
+      "file": "TofyGo-ikon-spell-sprint.svg",
+      "sha256": "2894daf027af7d54b2c28ec82117b8cfaee6fabf330714ef92ee28d91e58665d"
+    },
+    "star": {
+      "file": "TofyGo-ikon-yildiz.svg",
+      "sha256": "d655aefd187597f048c2a9957c12773253956766cba15f6f5b91f7c4b85e24f2"
+    },
+    "word-detective": {
+      "file": "TofyGo-ikon-word-detective.svg",
+      "sha256": "bba0d8bca5db2b00825b6923014991108349ea531dd10656696410e221ffa3cd"
+    },
+    "writing": {
+      "file": "TofyGo-ikon-writing.svg",
+      "sha256": "604caea5f1bf5f6cbc6fc4a8ea1f220f99714a7a4bd2c596a41ba639f3063271"
+    },
+    "emblem": {
+      "tags": {
+        "tr": [
+          "pati",
+          "iz",
+          "gün"
+        ],
+        "en": [
+          "paw",
+          "print",
+          "day"
+        ]
+      }
+    },
+    "emblem-trail": {
+      "tags": {
+        "tr": [
+          "pati izi",
+          "yol",
+          "ilerleme"
+        ],
+        "en": [
+          "paw trail",
+          "path",
+          "progress"
+        ]
+      }
+    }
+  }
+}

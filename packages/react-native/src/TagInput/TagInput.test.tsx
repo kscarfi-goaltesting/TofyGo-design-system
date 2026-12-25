@@ -12,12 +12,11 @@ describe('TagInput', () => {
 
   it('klavyenin bitti tuşu ve virgül ekler, ses verir ve okunur; alan boşalır', async () => {
     const onChange = jest.fn();
-    const { getByLabelText, onSound, onHaptic } = await render(<TagInput label="Subjects" onChange={onChange} />);
+    const { getByLabelText, play } = await render(<TagInput label="Subjects" onChange={onChange} />);
     const field = getByLabelText('Subjects');
     await user.type(field, 'Art', { submitEditing: true });
     expect(onChange).toHaveBeenLastCalledWith(['Art']);
-    expect(onSound).toHaveBeenLastCalledWith('select');
-    expect(onHaptic).toHaveBeenLastCalledWith('tap');
+    expect(play).toHaveBeenLastCalledWith('select');
     expect(spoken).toHaveBeenLastCalledWith('Added: Art', expect.anything());
     await user.type(field, 'Food,');
     expect(onChange).toHaveBeenLastCalledWith(['Art', 'Food']);
@@ -41,11 +40,11 @@ describe('TagInput', () => {
 
   it('kaldırma butonu yalnızca kendi etiketini kaldırır', async () => {
     const onChange = jest.fn();
-    const { getByRole, queryByText, onSound } = await render(<TagInput label="Subjects" defaultValue={['Art', 'Food']} onChange={onChange} />);
+    const { getByRole, queryByText, play } = await render(<TagInput label="Subjects" defaultValue={['Art', 'Food']} onChange={onChange} />);
     await user.press(getByRole('button', { name: 'Remove Art' }));
     expect(onChange).toHaveBeenCalledWith(['Food']);
     expect(queryByText('Art')).toBeNull();
-    expect(onSound.mock.calls).toEqual([['tap']]);
+    expect(play.mock.calls).toEqual([['tap']]);
   });
 
   it('aynı etiket ve sınır eklenmez, nedeni yazar; yazılan kaybolmaz', async () => {

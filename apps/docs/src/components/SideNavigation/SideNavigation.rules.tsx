@@ -1,5 +1,5 @@
-import { ChartIcon, ClassIcon, HomeIcon, PassportIcon, PrinterIcon } from '@tofygo/icons';
-import { Button, Logo, SideNavigation, Stack } from '@tofygo/ui';
+import { ChartIcon, ClassIcon, HomeIcon, PassportIcon, PrinterIcon } from '@ds/icons';
+import { Button, Logo, SideNavigation, Stack } from '@ds/ui';
 import type { ReactNode } from 'react';
 import type { RuleExamples } from '../../doc.ts';
 

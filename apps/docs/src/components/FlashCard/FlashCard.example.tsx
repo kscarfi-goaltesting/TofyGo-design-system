@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, FlashCard, Heading, Stack, type WordName } from '@tofygo/ui';
+import { Button, FlashCard, Heading, Stack, type WordName } from '@ds/ui';
 
 const cards: readonly { word: WordName; back: string }[] = [
   { word: 'umbrella', back: 'It keeps you dry in the rain.' },

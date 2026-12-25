@@ -1,10 +1,10 @@
-import type { FieldProps } from './shared.ts';
+import type { FieldProps, ShapedProps } from './shared.ts';
 
 export const passwordFieldSizes = ['sm', 'md', 'lg'] as const;
 export type PasswordFieldSize = (typeof passwordFieldSizes)[number];
 
 /** Şifre alanı. Yapıştırma ve şifre yöneticisi engellenmez. @adult */
-export interface PasswordFieldProps extends FieldProps {
+export interface PasswordFieldProps extends FieldProps, ShapedProps {
   /** Şimdiki değer. Verilirse siz yönetirsiniz. */
   value?: string | undefined;
   /** İlk değer. Sonrasını bileşen kendisi yönetir. */

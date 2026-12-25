@@ -1,7 +1,9 @@
 import { AccessibilityInfo, StyleSheet } from 'react-native';
 import { userEvent } from '@testing-library/react-native';
-import { checkboxSizes } from '@tofygo/core';
+import { checkboxSizes } from '@ds/core';
+import { getTokens } from '@ds/tokens/native';
 import { render } from '../../test/render.tsx';
+import { styleOf } from '../../test/style-of.ts';
 import { Checkbox } from './Checkbox.tsx';
 
 const user = userEvent.setup();
@@ -43,19 +45,18 @@ describe('Checkbox', () => {
   });
 
   it('seçme sesi ve hafif titreşim ister', async () => {
-    const { getByRole, onSound, onHaptic } = await render(<Checkbox label="Show the words too" />);
+    const { getByRole, play } = await render(<Checkbox label="Show the words too" />);
     await user.press(getByRole('checkbox'));
-    expect(onSound.mock.calls).toEqual([['select']]);
-    expect(onHaptic.mock.calls).toEqual([['tap']]);
+    expect(play.mock.calls).toEqual([['select']]);
   });
 
   it('kapalıyken işaretlenmez ve ses çıkarmaz', async () => {
     const onChange = jest.fn();
-    const { getByRole, onSound } = await render(<Checkbox label="Show the words too" disabled onChange={onChange} />);
+    const { getByRole, play } = await render(<Checkbox label="Show the words too" disabled onChange={onChange} />);
     await user.press(getByRole('checkbox'));
     expect(getByRole('checkbox')).toBeDisabled();
     expect(onChange).not.toHaveBeenCalled();
-    expect(onSound).not.toHaveBeenCalled();
+    expect(play).not.toHaveBeenCalled();
   });
 
   it('sonradan gelen sonuç söylenir, ilk çizimdeki söylenmez', async () => {
@@ -75,6 +76,15 @@ describe('Checkbox', () => {
       </>,
     );
     expect(getAllByRole('checkbox').map((row) => StyleSheet.flatten(row.props.style).minHeight)).toEqual([48, 48, 56]);
+  });
+
+  it('köşesi yuvarlak markada da kutu daireye dönmez', async () => {
+    const { box } = getTokens({ theme: 'light' }).choice;
+    for (const size of checkboxSizes) {
+      const { container } = await render(<Checkbox size={size} label={size} />);
+      const [frame] = container.queryAll((node) => styleOf(node).width === box[size] && styleOf(node).borderRadius !== undefined);
+      expect((styleOf(frame!).borderRadius as number) / box[size]).toBeLessThan(0.35);
+    }
   });
 });
 

@@ -16,9 +16,9 @@ import { Dialog, OverlayTriggerStateContext } from 'react-aria-components/Dialog
 import { I18nProvider } from 'react-aria-components/I18nProvider';
 import { Modal, ModalOverlay } from 'react-aria-components/Modal';
 import { Popover, type PopoverProps } from 'react-aria-components/Popover';
-import { commonTexts, useMessages } from '@tofygo/core';
-import { CloseIcon } from '@tofygo/icons';
-import { breakpoints } from '@tofygo/tokens';
+import { commonTexts, ControlGroupContext, useMessages } from '@ds/core';
+import { CloseIcon } from '@ds/icons';
+import { breakpoints } from '@ds/tokens';
 import { Heading } from '../Heading/Heading.tsx';
 import { IconButton } from '../IconButton/IconButton.tsx';
 import { Text } from '../Text/Text.tsx';
@@ -82,7 +82,7 @@ export function AnchoredLayer({ anchor, title, header = false, stay = false, lis
   const popover = useMergedRef(layer.ref, ref);
   const close = () => (anchor ? anchor.onOpenChange(false) : inherited?.close());
   useKeyboardFocus(anchor?.isOpen ?? false);
-  const root = { ...layer.root, id, 'data-size': size, 'data-list': list || undefined, 'data-testid': testID, 'aria-label': titled ? undefined : title, 'aria-labelledby': titled ? titleId : undefined, className: cx('tg-overlay tg-scope', className) };
+  const root = { ...layer.root, id, 'data-size': size, 'data-list': list || undefined, 'data-testid': testID, 'aria-label': titled ? undefined : title, 'aria-labelledby': titled ? titleId : undefined, className: cx('ds-overlay ds-scope', className) };
   const content = (sheet: boolean) => (
     <Frame title={titled ? title : undefined} titleId={titleId} onClose={close} drag={sheet}>
       {children}
@@ -90,8 +90,8 @@ export function AnchoredLayer({ anchor, title, header = false, stay = false, lis
   );
   if (preview && anchor)
     return anchor.isOpen ? (
-      <div {...root} ref={ref as Ref<HTMLDivElement>} role="group" data-form="anchored" data-preview="" data-entering="">
-        <div className="tg-overlay__panel">{content(false)}</div>
+      <div {...root} ref={ref as Ref<HTMLDivElement>} role="group" data-form="anchored" data-preview="">
+        <div className="ds-overlay__panel">{content(false)}</div>
       </div>
     ) : null;
   return (
@@ -103,11 +103,11 @@ export function AnchoredLayer({ anchor, title, header = false, stay = false, lis
         placement={placement}
         getTargetRect={getTargetRect}
         data-form={narrow ? 'sheet' : 'anchored'}
-        style={{ zIndex: 'var(--tg-layer-overlay)' }}
+        style={{ zIndex: 'var(--ds-layer-overlay)' }}
       >
         <Settle root={layer.ref} />
-        {narrow && <span className="tg-overlay__scrim" />}
-        <div className="tg-overlay__panel">{content(narrow)}</div>
+        {narrow && <span className="ds-overlay__scrim" />}
+        <div className="ds-overlay__panel">{content(narrow)}</div>
       </Popover>
     </I18nProvider>
   );
@@ -122,32 +122,40 @@ export interface ModalLayerProps extends LayerProps {
   description?: string | undefined;
   actions?: ReactNode;
   closeOnOutsidePress?: boolean | undefined;
+  /** İki çıkışı olan pencere: kapatma butonu yoktur, yalnızca alttaki butonlarla ve Esc ile kapanır. */
+  alert?: boolean | undefined;
   /** Açılınca odağın gideceği öğe: yazılacak alan. Verilmezse odak pencerenin kendisindedir, silme penceresinde zararsız butondadır. */
   firstFocus?: string | undefined;
 }
 
 /** Geri alınamayan bir iş varsa odak ondan önceki, zararsız butona gider: hemen basılan Enter hiçbir şeyi silmez. */
-const SAFE_ACTION = ".tg-overlay__actions:has(> [data-variant='critical']) > :not([data-variant='critical'])";
+const SAFE_ACTION = ".ds-overlay__actions:has(> [data-variant='danger']) > :not([data-variant='danger'])";
 
 /** Perdeli pencere. Açılınca odak pencereye geçer, kapanınca geldiği yere döner; arkası okunmaz ve kaymaz. */
-export function ModalLayer({ open, onOpenChange, form, size, title, description, actions, closeOnOutsidePress = true, firstFocus = SAFE_ACTION, className, id, testID, children, ref }: ModalLayerProps) {
+export function ModalLayer({ open, onOpenChange, form, size, title, description, actions, alert = false, closeOnOutsidePress = !alert, firstFocus = SAFE_ACTION, className, id, testID, children, ref }: ModalLayerProps) {
   const layer = useLayer();
   const preview = use(PreviewContext);
   const titleId = useId();
   const descriptionId = useId();
   useKeyboardFocus(open);
+  // Pencere, onu açan öğenin yönünden büyür ve oraya döner. Odakta öğe yoksa ortasından.
+  useLayoutEffect(() => {
+    const from = open && document.querySelector(':focus')?.getBoundingClientRect();
+    const box = layer.ref.current?.querySelector<HTMLElement>('.ds-overlay__panel');
+    if (from && box) box.style.transformOrigin = `${from.x + from.width / 2 - box.offsetLeft}px ${from.y + from.height / 2 - box.offsetTop}px`;
+  }, [open, layer.ref]);
   const labels = { 'aria-labelledby': titleId, 'aria-describedby': description ? descriptionId : undefined };
-  const root = { ...layer.root, className: 'tg-overlay tg-scope', 'data-form': form, 'data-modal': '' };
-  const panel = { id, 'data-size': size, 'data-testid': testID, className: cx('tg-overlay__panel', className) };
+  const root = { ...layer.root, className: 'ds-overlay ds-scope', 'data-form': form, 'data-modal': '' };
+  const panel = { id, 'data-size': size, 'data-testid': testID, className: cx('ds-overlay__panel', className) };
   const content = (
-    <Frame title={title} titleId={titleId} description={description} descriptionId={descriptionId} actions={actions} onClose={() => onOpenChange(false)} drag={form === 'sheet'}>
+    <Frame title={title} titleId={titleId} description={description} descriptionId={descriptionId} actions={actions} onClose={() => onOpenChange(false)} fixed={alert} drag={form === 'sheet'}>
       {children}
     </Frame>
   );
   if (preview)
     return open ? (
-      <div {...root} data-preview="" data-entering="">
-        {form === 'sheet' && <span className="tg-overlay__scrim" />}
+      <div {...root} data-preview="">
+        {form === 'sheet' && <span className="ds-overlay__scrim" />}
         <div {...panel} {...labels} ref={ref as Ref<HTMLDivElement>} role="group">
           {content}
         </div>
@@ -157,9 +165,9 @@ export function ModalLayer({ open, onOpenChange, form, size, title, description,
     <I18nProvider locale={layer.locale}>
       <ModalOverlay {...root} ref={layer.ref as Ref<HTMLDivElement>} isOpen={open} onOpenChange={onOpenChange} isDismissable={closeOnOutsidePress}>
         <Settle root={layer.ref} />
-        <span className="tg-overlay__scrim" />
+        <span className="ds-overlay__scrim" />
         <Modal {...panel} ref={ref as Ref<HTMLDivElement>}>
-          <Dialog {...labels} className="tg-overlay__dialog">
+          <Dialog {...labels} role={alert ? 'alertdialog' : 'dialog'} className="ds-overlay__dialog">
             <FirstFocus root={layer.ref} on={firstFocus} />
             {content}
           </Dialog>
@@ -186,12 +194,21 @@ function useKeyboardFocus(isOpen: boolean) {
   }, [isOpen]);
 }
 
-/** Geliş ya da gidiş sürerken ekrana dokunulursa katman beklemeden son hâline geçer. */
+/**
+ * Açılış sürerken panele dokunulursa ya da içinde tuşa basılırsa panel beklemeden yerine oturur.
+ * Kapatan iş (Escape, dışarıya dokunmak) oturtmaz: panel bulunduğu yerden geri döner.
+ */
 function Settle({ root }: { root: RefObject<HTMLElement | null> }) {
-  useInterrupt(true, () => {
-    const parts = [root.current, ...(root.current?.querySelectorAll(':scope > .tg-overlay__scrim, :scope > .tg-overlay__panel') ?? [])];
-    for (const part of parts) for (const animation of part?.getAnimations() ?? []) if (animation instanceof CSSAnimation) animation.finish();
+  useInterrupt(true, (event) => {
+    const layer = root.current;
+    if (!layer || event.target === layer || !layer.contains(event.target as Node) || (event as KeyboardEvent).key === 'Escape') return;
+    for (const part of [layer, ...layer.children]) for (const animation of part.getAnimations()) animation.finish();
   });
+  // React Aria seçili satıra kaydırırken küçük duran paneli ölçer ve eksik kaydırır. Tarayıcı kendi ölçüsüyle tamamlar.
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => root.current?.querySelector('[data-list] [data-focused]')?.scrollIntoView({ block: 'nearest' }));
+    return () => cancelAnimationFrame(frame);
+  }, [root]);
   return null;
 }
 
@@ -203,46 +220,52 @@ interface FrameProps {
   descriptionId?: string | undefined;
   actions?: ReactNode;
   drag: boolean;
+  /** Başlık satırında kapatma butonu olmasın. */
+  fixed?: boolean | undefined;
   onClose: () => void;
   children: ReactNode;
 }
 
 /** Panelin içi: başlık satırı, kayan içerik, altta sabit butonlar. */
-function Frame({ title, titleId, description, descriptionId, actions, drag, onClose, children }: FrameProps) {
+function Frame({ title, titleId, description, descriptionId, actions, drag, fixed, onClose, children }: FrameProps) {
   const messages = useMessages(commonTexts);
-  const head = useDragAway({ box: '.tg-overlay__panel', scrim: '.tg-overlay__scrim', toward: 'down', onClose });
+  const head = useDragAway({ box: '.ds-overlay__panel', scrim: '.ds-overlay__scrim', toward: 'down', onClose });
   const body = useRef<HTMLDivElement>(null);
   const scrolls = useScrolls(body);
   return (
-    // Dıştaki bir Tooltip'in bağı katmanın içindeki butonlara geçmesin.
+    // Dıştaki bir Tooltip'in bağı ve butonun durduğu grubun biçimi katmanın içindeki butonlara geçmesin.
     <TriggerProvider value={null}>
-      {title !== undefined && (
-        <div className="tg-overlay__head" {...(drag && head)}>
-          {drag && <span className="tg-overlay__handle" aria-hidden="true" />}
-          <Heading level={2} size="card" id={titleId} className="tg-overlay__title">
-            {title}
-          </Heading>
-          <div className="tg-overlay__close">
-            <IconButton icon={CloseIcon} label={messages.close} size="md" onPress={onClose} />
+      <ControlGroupContext value={null}>
+        {title !== undefined && (
+          <div className="ds-overlay__head" {...(drag && head)}>
+            {drag && <span className="ds-overlay__handle" aria-hidden="true" />}
+            <Heading level={2} size="card" id={titleId} className="ds-overlay__title">
+              {title}
+            </Heading>
+            {!fixed && (
+              <div className="ds-overlay__close">
+                <IconButton icon={CloseIcon} label={messages.close} size="md" onPress={onClose} />
+              </div>
+            )}
           </div>
-        </div>
-      )}
-      {(description || children) && (
-        <div ref={body} className="tg-overlay__body" data-titled={title !== undefined || undefined} {...(scrolls && { tabIndex: 0, role: 'region', 'aria-labelledby': title === undefined ? undefined : titleId })}>
-          {description && (
-            <Text id={descriptionId} tone="soft">
-              {description}
-            </Text>
-          )}
-          {/* Panel kendi zeminini çizer. */}
-          <SurfaceContext value={null}>{children}</SurfaceContext>
-        </div>
-      )}
-      {actions && (
-        <div className="tg-overlay__actions" data-scrolls={scrolls || undefined}>
-          {actions}
-        </div>
-      )}
+        )}
+        {(description || children) && (
+          <div ref={body} className="ds-overlay__body" data-titled={title !== undefined || undefined} {...(scrolls && { tabIndex: 0, role: 'region', 'aria-labelledby': title === undefined ? undefined : titleId })}>
+            {description && (
+              <Text id={descriptionId} tone="soft">
+                {description}
+              </Text>
+            )}
+            {/* Panel kendi zeminini çizer. */}
+            <SurfaceContext value={null}>{children}</SurfaceContext>
+          </div>
+        )}
+        {actions && (
+          <div className="ds-overlay__actions" data-scrolls={scrolls || undefined}>
+            {actions}
+          </div>
+        )}
+      </ControlGroupContext>
     </TriggerProvider>
   );
 }

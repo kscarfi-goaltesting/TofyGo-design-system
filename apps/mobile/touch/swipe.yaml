@@ -13,7 +13,10 @@ name: SwipeActions satırı kayar, menüsü açılır
     duration: 400
 - waitForAnimationToEnd
 - takeScreenshot: kaydirma-acik
-- tapOn: Deniz.*
+# Açık satırın adı iPhone'da ekranın solunda kalır, adıyla dokunulamaz: satırın görünen yerine dokunulur.
+- tapOn:
+    point: 20%, 12%
+- waitForAnimationToEnd
 - tapOn: Actions for Deniz
 - assertVisible: Print
 - takeScreenshot: kaydirma-menu

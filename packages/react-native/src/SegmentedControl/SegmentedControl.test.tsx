@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native';
 import { fireEvent, userEvent } from '@testing-library/react-native';
-import { BookIcon } from '@tofygo/icons';
+import { BookIcon } from '@ds/icons';
 import { render } from '../../test/render.tsx';
 import { SegmentedControl } from './SegmentedControl.tsx';
 
@@ -20,14 +20,14 @@ describe('SegmentedControl', () => {
 
   it('dokununca değişir, seçiliye dokunmak bir şey yapmaz', async () => {
     const onChange = jest.fn();
-    const { getByRole, onSound } = await render(<SegmentedControl label="Level" options={levels} onChange={onChange} />);
+    const { getByRole, play } = await render(<SegmentedControl label="Level" options={levels} onChange={onChange} />);
     await user.press(getByRole('radio', { name: 'Easy' }));
     expect(onChange).not.toHaveBeenCalled();
-    expect(onSound).not.toHaveBeenCalled();
+    expect(play).not.toHaveBeenCalled();
     await user.press(getByRole('radio', { name: 'Hard' }));
     expect(getByRole('radio', { name: 'Hard' })).toBeChecked();
     expect(onChange.mock.calls).toEqual([['hard']]);
-    expect(onSound.mock.calls).toEqual([['select']]);
+    expect(play.mock.calls).toEqual([['select']]);
   });
 
   it('denetimli kullanımda değeri ekran belirler', async () => {
@@ -62,7 +62,7 @@ describe('SegmentedControl', () => {
   });
 
   it('yer varsa ikonlar görünür', async () => {
-    const { container, getByText, getByTestId } = await render(<SegmentedControl testID="track" label="Practice" options={levels.map((level) => ({ ...level, icon: BookIcon }))} />);
+    const { container, getByText, getByTestId } = await render(<SegmentedControl testID="track" shape="rounded" label="Practice" options={levels.map((level) => ({ ...level, icon: BookIcon }))} />);
     const resize = (host: Host, width: number) => fireEvent(host, 'layout', { nativeEvent: { layout: { x: 0, y: 0, width, height: 48 } } });
     for (const { label } of levels) await resize(getByText(label), 60);
     await resize(getByTestId('track'), 400);
@@ -70,7 +70,7 @@ describe('SegmentedControl', () => {
   });
 
   it('sığmayınca ikonlar gider, yazının iki yanı ezilmez', async () => {
-    const { container, getByText, getByTestId, getByRole } = await render(<SegmentedControl testID="track" label="Practice" options={levels.map((level) => ({ ...level, icon: BookIcon }))} />);
+    const { container, getByText, getByTestId, getByRole } = await render(<SegmentedControl testID="track" shape="rounded" label="Practice" options={levels.map((level) => ({ ...level, icon: BookIcon }))} />);
     const resize = (host: Host, width: number) => fireEvent(host, 'layout', { nativeEvent: { layout: { x: 0, y: 0, width, height: 48 } } });
     for (const { label } of levels) await resize(getByText(label), 60);
     await resize(getByTestId('track'), 320);

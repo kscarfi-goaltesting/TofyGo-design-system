@@ -1,0 +1,45 @@
+{
+  "$description": "CharacterStage",
+  "character-stage": {
+    "size": {
+      "$type": "dimension",
+      "sm": {
+        "$value": {
+          "value": 96,
+          "unit": "px"
+        },
+        "$description": "Tam figürün en küçük boyu"
+      },
+      "md": {
+        "$value": {
+          "value": 160,
+          "unit": "px"
+        }
+      },
+      "lg": {
+        "$value": {
+          "value": 280,
+          "unit": "px"
+        }
+      },
+      "xl": {
+        "$value": {
+          "value": 480,
+          "unit": "px"
+        },
+        "$description": "Tam ekran anları. Kısa ekranda küçülür"
+      }
+    },
+    "tallest": {
+      "$type": "number",
+      "$description": "Tam ekran karesi ekran boyunun en çok bu kadarı",
+      "narrow": {
+        "$value": 0.6
+      },
+      "wide": {
+        "$value": 0.5,
+        "$description": "Geniş kapta başlık büyüktür ve ekran yatıktır: buton da görünsün diye daha kısadır"
+      }
+    }
+  }
+}

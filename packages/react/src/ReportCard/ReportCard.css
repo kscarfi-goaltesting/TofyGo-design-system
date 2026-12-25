@@ -1,73 +1,74 @@
 /* Rapor kartı bir kaptır: içindeki başlık ve çubuklar kartın genişliğine bakar. */
-.tg-report-card {
+.ds-report-card {
   display: flex;
   flex-direction: column;
-  gap: var(--tg-report-card-gap);
-  container: tg / inline-size;
-  contain-intrinsic-inline-size: var(--tg-card-basis);
+  gap: var(--ds-report-card-gap);
+  container: ds / inline-size;
+  contain-intrinsic-inline-size: var(--ds-card-basis);
   min-inline-size: 0;
   padding: var(--_padding);
-  border-radius: var(--tg-report-card-radius);
-  background-color: var(--tg-report-card-fill);
+  border-radius: var(--ds-report-card-radius);
+  background-color: var(--ds-report-card-fill);
   text-align: start;
-  --_padding: var(--tg-report-card-padding-md);
-  --tg-inset: 0px;
+  --_padding: var(--ds-report-card-padding-md);
+  --ds-inset: 0px;
 }
 
-.tg-report-card:where([data-size='lg']) {
-  --_padding: var(--tg-report-card-padding-lg);
+.ds-report-card:where([data-size='lg']) {
+  --_padding: var(--ds-report-card-padding-lg);
 }
 
-.tg-report-card__head {
+.ds-report-card__head {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--tg-report-card-text-gap);
+  gap: var(--ds-report-card-text-gap);
 }
 
-/* Kart yapılacak tek işle biter. Yan yana dizilen kartlarda hepsinin son satırı aynı hizadadır. */
-.tg-report-card__next {
+/* Başlık yerinde durur; yüklenen özet çubuklarla birlikte belirir. */
+.ds-report-card:where([data-fresh]) .ds-report-card__head > * + * {
+  animation: ds-fade var(--ds-motion-fade);
+}
+
+/*
+ * Kart yapılacak tek işle biter. Yan yana dizilen kartlarda hepsinin son satırı aynı hizadadır.
+ * Buton yazısını bölmeden cümlenin yanına sığıyorsa orada durur, sığmıyorsa altına iner.
+ */
+.ds-report-card__next {
   display: flex;
-  flex-direction: column;
-  gap: var(--tg-report-card-next-gap);
-  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: var(--ds-report-card-next-gap);
+  align-items: center;
   margin-block-start: auto;
-  padding: var(--tg-report-card-next-padding);
-  border-radius: var(--tg-report-card-next-radius);
-  background-color: var(--tg-report-card-next-fill);
-  color: var(--tg-report-card-next-text);
+  padding: var(--ds-report-card-next-padding);
+  border-radius: var(--ds-report-card-next-radius);
+  background-color: var(--ds-report-card-next-fill);
+  color: var(--ds-report-card-next-text);
 }
 
-.tg-report-card__step {
+.ds-report-card__step {
   display: grid;
-  flex: 1 1 auto;
+  flex: 1 1 var(--ds-report-card-next-text-basis);
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--tg-report-card-next-text-gap);
+  gap: var(--ds-report-card-next-text-gap);
   min-inline-size: 0;
 }
 
-.tg-report-card__name {
+.ds-report-card__name {
   margin: 0;
-  font: var(--tg-report-card-next-name);
+  font: var(--ds-report-card-next-name);
 }
 
-.tg-report-card__sentence {
+.ds-report-card__sentence {
   margin: 0;
-  max-inline-size: var(--tg-measure);
+  max-inline-size: var(--ds-measure);
   overflow-wrap: break-word;
   text-wrap: pretty;
-  font: var(--tg-report-card-next-type);
-}
-
-@container (min-width: tg(breakpoint.sm)) {
-  .tg-report-card__next {
-    flex-direction: row;
-    align-items: center;
-  }
+  font: var(--ds-report-card-next-type);
 }
 
 @media (forced-colors: active) {
-  .tg-report-card,
-  .tg-report-card__next {
-    border: var(--tg-line-width-control) solid CanvasText;
+  .ds-report-card,
+  .ds-report-card__next {
+    border: var(--ds-line-width-control) solid CanvasText;
   }
 }

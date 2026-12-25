@@ -1,4 +1,4 @@
-import { Card, Spinner, Stack, Text } from '@tofygo/ui';
+import { Card, Spinner, Stack, Text } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 export default {

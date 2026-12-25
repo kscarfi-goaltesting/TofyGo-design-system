@@ -1,5 +1,5 @@
-import { videoPlayerSizes } from '@tofygo/core';
-import { Stack, VideoPlayer } from '@tofygo/ui';
+import { videoPlayerSizes } from '@ds/core';
+import { Stack, VideoPlayer } from '@ds/ui';
 import type { ReactNode } from 'react';
 import { demoCaptions } from '../../media/demo-video.tsx';
 import { scenes } from '../../media/index.ts';

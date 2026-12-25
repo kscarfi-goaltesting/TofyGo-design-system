@@ -31,11 +31,13 @@ describe('PassportPage', () => {
     await expectNoAxeProblems(container);
   });
 
-  it('yalnızca yeni damga basılır, sayfa onunla iner', async () => {
-    const { container, onSound } = await render(<PassportPage title="My passport" stamps={stamps} newStamp="istanbul" />);
-    expect(container.querySelectorAll('[data-playing]')).toHaveLength(1);
-    await expect.poll(() => getComputedStyle(container.querySelector('section')!).animationName).toBe('tg-passport-page-sink');
-    await expect.poll(() => onSound.mock.calls).toEqual([['stamp']]);
+  it('sayfa hışırtıyla açılır, yalnızca yeni damga basılır, sayfa onunla iner', async () => {
+    const { container, play } = await render(<PassportPage title="My passport" stamps={stamps} newStamp="istanbul" />);
+    // Yeni damga sayfa yatışınca iner; o ana dek yeri boştur.
+    expect(container.querySelectorAll('[data-playing]')).toHaveLength(0);
+    await expect.poll(() => container.querySelectorAll('[data-playing]').length).toBe(1);
+    await expect.poll(() => getComputedStyle(container.querySelector('section')!).animationName).toBe('ds-passport-page-sink');
+    await expect.poll(() => play.mock.calls).toEqual([['passport-open'], ['stamp']]);
     await expect.poll(() => container.querySelector('[data-playing]'), { timeout: 4000 }).toBeNull();
   });
 
@@ -46,12 +48,12 @@ describe('PassportPage', () => {
 
   it('damganın altında şehrin adı ve günü yazar, boş yerde yalnızca ad durur', async () => {
     const { container } = await render(<PassportPage title="My passport" stamps={[...stamps.slice(0, 2), { city: 'tokyo', stamped: false, note: 'Soon' }]} />);
-    expect([...container.querySelectorAll('.tg-passport-page__label')].map((label) => [...label.children].map((line) => line.textContent))).toEqual([['London', '24 May'], ['Istanbul'], ['Tokyo']]);
+    expect([...container.querySelectorAll('.ds-passport-page__label')].map((label) => [...label.children].map((line) => line.textContent))).toEqual([['London', '24 May'], ['Istanbul'], ['Tokyo']]);
   });
 
   it.each([
     [342, 2, 'lg'],
-    [600, 3, 'lg'],
+    [600, 2, 'xl'],
     [1100, 4, 'xl'],
   ] as const)('%i px sayfada %i sütun durur, damga sayfayla büyür', async (width, columns, step) => {
     const four = [...stamps, { city: 'cairo', stamped: false }] as const;
@@ -61,26 +63,26 @@ describe('PassportPage', () => {
       </div>,
     );
     const list = container.querySelector('ul')!;
-    const most = parseFloat(getComputedStyle(list).getPropertyValue(`--tg-stamp-size-${step}`));
+    const most = parseFloat(getComputedStyle(list).getPropertyValue(`--ds-stamp-size-${step}`));
     // Damga en çok kendi boyundadır; sütunu daha darsa onun belli bir payını doldurur, kalanında kayar.
-    const fill = parseFloat(getComputedStyle(list).getPropertyValue('--tg-passport-page-fill'));
+    const fill = parseFloat(getComputedStyle(list).getPropertyValue('--ds-passport-page-fill'));
     const column = parseFloat(getComputedStyle(list).gridTemplateColumns) * fill;
-    await expect.poll(() => Math.round(container.querySelector<HTMLElement>('.tg-stamp')!.offsetWidth)).toBe(Math.round(Math.min(most, column)));
+    await expect.poll(() => Math.round(container.querySelector<HTMLElement>('.ds-stamp')!.offsetWidth)).toBe(Math.round(Math.min(most, column)));
     expect(getComputedStyle(list).gridTemplateColumns.split(' ')).toHaveLength(columns);
-    const page = container.querySelector('.tg-surface')!;
+    const page = container.querySelector('.ds-surface')!;
     expect(page.scrollWidth).toBeLessThanOrEqual(page.clientWidth);
   });
 
   it('yeni damganın çevresinde mürekkep kalır, ötekilerde yoktur', async () => {
     const { container } = await render(<PassportPage title="My passport" stamps={stamps} newStamp="istanbul" />, { motion: 'reduce' });
-    const inks = container.querySelectorAll('.tg-passport-page__ink');
+    const inks = container.querySelectorAll('.ds-passport-page__ink');
     expect(inks).toHaveLength(1);
     expect(inks[0]!.closest('li')!.textContent).toContain('Istanbul');
   });
 
   it('kâğıt ekranın içinde yazılar ekranın başlığıyla aynı yerden başlar', async () => {
     const { container, getByRole } = await render(
-      <Surface tone="paper" padding="none">
+      <Surface tone="record" padding="none">
         <h1>Passport</h1>
         <PassportPage title="My passport" stamps={stamps} />
       </Surface>,

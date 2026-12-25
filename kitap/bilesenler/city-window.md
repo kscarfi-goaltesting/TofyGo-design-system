@@ -1,7 +1,7 @@
 ---
 description: "Dev patinin dört parmağından dört şehrin göründüğü, dokununca içine girilen pencere."
 icon: passport
-tone: night
+tone: finale
 keywords:
   - "CityWindow"
   - "şehir penceresi parmaktan görünen şehir"
@@ -54,7 +54,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 - Şehirler arasından seçim yapılacaksa: [JourneyMap](journey-map.md)
 - Biten şehir gösterilecekse: [Stamp](stamp.md)
-- Becerilerin ilerlemesi gösterilecekse: [PawProgress](paw-progress.md)
+- Becerilerin ilerlemesi gösterilecekse: [SkillProgress](skill-progress.md)
 
 {% endcolumn %}
 {% endcolumns %}
@@ -64,7 +64,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/city-window/one-window-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/city-window/one-window-yap.webp" alt="Yap: Ekranda tek pencere var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/city-window/one-window-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/city-window/one-window-yap.png" alt="Yap: Ekranda tek pencere var."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Ekranda tek pencere var.
@@ -74,7 +74,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/city-window/one-window-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/city-window/one-window-yapma.webp" alt="Yapma: İki pencere üst üste duruyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/city-window/one-window-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/city-window/one-window-yapma.png" alt="Yapma: İki pencere üst üste duruyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** İki pencere üst üste duruyor.
@@ -88,7 +88,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/city-window/open-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/city-window/open-yap.webp" alt="Yap: Zemin düz bir renk."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/city-window/open-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/city-window/open-yap.png" alt="Yap: Zemin düz bir renk."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Zemin düz bir renk.
@@ -98,7 +98,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/city-window/open-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/city-window/open-yapma.webp" alt="Yapma: Pencere bir kartın içinde."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/city-window/open-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/city-window/open-yapma.png" alt="Yapma: Pencere bir kartın içinde."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Pencere bir kartın içinde.
@@ -112,7 +112,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/city-window/label-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/city-window/label-yap.webp" alt="Yap: Butonun adı ne olacağını söyler: &quot;Open London&quot;."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/city-window/label-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/city-window/label-yap.png" alt="Yap: Butonun adı ne olacağını söyler: &quot;Open London&quot;."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Butonun adı ne olacağını söyler: "Open London".
@@ -122,7 +122,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/city-window/label-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/city-window/label-yapma.webp" alt="Yapma: Altında uzun bir açıklama var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/city-window/label-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/city-window/label-yapma.png" alt="Yapma: Altında uzun bir açıklama var."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Altında uzun bir açıklama var.
@@ -138,7 +138,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/city-window/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/city-window/parcalar.webp" alt="CityWindow bileşeninin numaralı parçaları: 1 Şehrin parmağı, 2 Öbür parmaklar, 3 Yastık"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/city-window/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/city-window/parcalar.png" alt="CityWindow bileşeninin numaralı parçaları: 1 Şehrin parmağı, 2 Öbür parmaklar, 3 Yastık"></picture></figure>
 
 {% endcolumn %}
 
@@ -344,14 +344,14 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `city-window.day.afternoon` | açık `#ffc2b7`, koyu `#6b2f49` | `tone.coral.paw` |
-| `city-window.day.evening` | `#4a3175` | `tone.night.paw` |
-| `city-window.day.morning` | `#ffd966` | `tone.street-light.surface` |
-| `city-window.day.noon` | `#b596e9` | `ink.dusk.fill` |
+| `city-window.day.afternoon` | açık `#ffc2b7`, koyu `#3a2462` | `tone.play.emblem` |
+| `city-window.day.evening` | `#4a3175` | `tone.finale.emblem` |
+| `city-window.day.morning` | `#ffd966` | `tone.accent.surface` |
+| `city-window.day.noon` | `#b596e9` | `person.2.fill` |
+| `city-window.emblem` | `#8350da` | `person.1.fill` |
 | `city-window.lift` | 8 px |  |
-| `city-window.paw` | `#8350da` | `ink.passport.fill` |
 | `city-window.radius` | 24 px | `radius.card` |
-| `city-window.text` | `#ffffff` | `ink.passport.text` |
+| `city-window.text` | `#ffffff` | `person.1.text` |
 | `city-window.text-gap` | 8 px | `space.xs` |
 | `city-window.width.lg` | 480 px |  |
 | `city-window.width.xl` | 720 px |  |
@@ -362,4 +362,4 @@ Doğrudan okuduğu anlamsal değerler: `line-width.control` `motion.enter` `moti
 
 ## Yakın bileşenler
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>JourneyMap</strong></td><td>Şehirler arası yol: gezilen şehirler, çocuğun bulunduğu yer ve sıradaki durak.</td><td><a href="journey-map.md">journey-map.md</a></td><td></td></tr><tr><td><strong>Stamp</strong></td><td>Biten bir şehrin damgası ve henüz basılmamış damganın yeri.</td><td><a href="stamp.md">stamp.md</a></td><td></td></tr><tr><td><strong>PawProgress</strong></td><td>Bir şehrin dört becerisini patinin dört parmağıyla gösterir.</td><td><a href="paw-progress.md">paw-progress.md</a></td><td></td></tr><tr><td><strong>TofyStage</strong></td><td>Tofy’nin sahnesi: on altı hareketinden birini bir kez oynatır ya da onu on bir pozdan birinde tutar.</td><td><a href="tofy-stage.md">tofy-stage.md</a></td><td></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>JourneyMap</strong></td><td>Şehirler arası yol: gezilen şehirler, çocuğun bulunduğu yer ve sıradaki durak.</td><td><a href="journey-map.md">journey-map.md</a></td><td></td></tr><tr><td><strong>Stamp</strong></td><td>Biten bir şehrin damgası ve henüz basılmamış damganın yeri.</td><td><a href="stamp.md">stamp.md</a></td><td></td></tr><tr><td><strong>SkillProgress</strong></td><td>Bir şehrin dört becerisini patinin dört parmağıyla gösterir.</td><td><a href="skill-progress.md">skill-progress.md</a></td><td></td></tr><tr><td><strong>CharacterStage</strong></td><td>Tofy’nin sahnesi: on altı hareketinden birini bir kez oynatır ya da onu on bir pozdan birinde tutar.</td><td><a href="character-stage.md">character-stage.md</a></td><td></td></tr></tbody></table>

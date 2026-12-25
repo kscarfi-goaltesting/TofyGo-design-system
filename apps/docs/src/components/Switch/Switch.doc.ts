@@ -11,10 +11,10 @@ export default {
   anatomy: {
     story: 'WithDescription',
     parts: [
-      { name: 'Ad', selector: '.tg-choice__label', text: 'Açılan şeyin adı. Açıkken de kapalıyken de aynıdır.' },
-      { name: 'Açıklama', selector: '.tg-choice__description', text: 'İsteğe bağlı. Açınca ne olacağını söyler.' },
-      { name: 'Anahtar', selector: '.tg-switch', text: 'Kapalıyken yalnızca kenarı var, açıkken dolar.' },
-      { name: 'Topuz', selector: '.tg-switch__knob', text: 'Açılınca sağa geçer ve içine onay gelir.' },
+      { name: 'Ad', selector: '.ds-choice__label', text: 'Açılan şeyin adı. Açıkken de kapalıyken de aynıdır.' },
+      { name: 'Açıklama', selector: '.ds-choice__description', text: 'İsteğe bağlı. Açınca ne olacağını söyler.' },
+      { name: 'Anahtar', selector: '.ds-switch', text: 'Kapalıyken yalnızca kenarı var, açıkken dolar.' },
+      { name: 'Topuz', selector: '.ds-switch__knob', text: 'Açılınca sağa geçer ve içine onay gelir.' },
     ],
   },
   rules: [

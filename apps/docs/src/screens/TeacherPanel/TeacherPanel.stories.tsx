@@ -1,4 +1,4 @@
-import { ToastProvider } from '@tofygo/ui';
+import { ToastProvider } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 import { TeacherPanel } from './TeacherPanel.tsx';
 

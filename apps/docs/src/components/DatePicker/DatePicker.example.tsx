@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Card, DatePicker, Stack } from '@tofygo/ui';
+import { Button, Card, DatePicker, Stack } from '@ds/ui';
 
 export default function Example() {
   const [day, setDay] = useState<string | null>(null);

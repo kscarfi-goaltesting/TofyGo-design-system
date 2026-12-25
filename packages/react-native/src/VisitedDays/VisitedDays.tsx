@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { totalVisitedDays, useLocale, useMessages, VisitedDaysTexts, visitedWeek, weekdayNames, type VisitedDaysProps as CoreVisitedDaysProps } from '@tofygo/core';
-import { useTokens } from '../TofyProvider/context.ts';
+import { totalVisitedDays, useLocale, useMessages, VisitedDaysTexts, visitedWeek, weekdayNames, type VisitedDaysProps as CoreVisitedDaysProps } from '@ds/core';
+import { useTokens } from '../AppProvider/context.ts';
 import { useRowItem } from '../internal/container.tsx';
 import { animate, fade, settleFrom } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
-import { PawPrint, pawRatio } from '../internal/paw.tsx';
+import { EmblemPrint, emblemRatio } from '../internal/emblem.tsx';
 import { fromTokens } from '../internal/styles.ts';
 import { useTextScale } from '../internal/text-scale.ts';
 
@@ -43,18 +43,18 @@ export function VisitedDays({ days, today, total, size = 'md', testID, style, re
           const name = names[weekday]!;
           const said = isToday ? (visited ? messages.todayVisited(name) : messages.today(name)) : visited ? messages.visited(name) : name;
           const waiting = isToday && !visited;
-          const paw = waiting ? inner * 0.6 : Math.min(inner, token.paw[size]);
+          const emblem = waiting ? inner * 0.6 : Math.min(inner, token.emblem[size]);
           const isNew = visited && !known.includes(day);
           return (
             <View key={day} role="listitem" accessible aria-label={said} style={[styles.day, { width: spot, gap: token.textGap }]}>
               {/* Bugünün boş yeri, basılmamış damga gibi kesik çizgiyle bekler. */}
               <View style={[styles.spot, { width: spot, height: spot, borderRadius: spot / 2, borderWidth: t.lineWidth.control, borderColor: waiting ? token.today : 'transparent' }]}>
                 {/* Sol ayak, sağ ayak: izler yürüyen bir yol gibi dizilir. */}
-                <View style={{ width: paw, height: paw / pawRatio, transform: [{ translateY: waiting ? 0 : weekday % 2 ? -sway : sway }] }}>
-                  <PawPrint size={paw} color={token.empty} />
+                <View style={{ width: emblem, height: emblem / emblemRatio, transform: [{ translateY: waiting ? 0 : weekday % 2 ? -sway : sway }] }}>
+                  <EmblemPrint size={emblem} color={token.empty} />
                   {visited && (
                     <Animated.View style={[StyleSheet.absoluteFill, isNew && animate([settle(t), t.motion.place], [fade, t.motion.fade])]}>
-                      <PawPrint size={paw} color={token.full} />
+                      <EmblemPrint size={emblem} color={token.full} />
                     </Animated.View>
                   )}
                 </View>

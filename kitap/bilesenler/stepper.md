@@ -1,7 +1,7 @@
 ---
 description: "Kısa bir kurulumun adımlarını, bulunulan yeri ve kalanını gösteren sıra."
 icon: compass
-tone: mint
+tone: success
 keywords:
   - "Stepper"
   - "adımlar adım göstergesi sihirbaz"
@@ -56,7 +56,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 - Bir dersin soruları ilerliyorsa: [LessonProgress](lesson-progress.md)
 - Yalnızca bir oran gösterilecekse: [ProgressBar](progress-bar.md)
 - Bölümler arasında serbestçe geçilecekse: [Tabs](tabs.md)
-- Dört becerinin ilerlemesiyse: [PawProgress](paw-progress.md)
+- Dört becerinin ilerlemesiyse: [SkillProgress](skill-progress.md)
 
 {% endcolumn %}
 {% endcolumns %}
@@ -66,7 +66,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/stepper/few-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stepper/few-yap.webp" alt="Yap: Üç adım var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/stepper/few-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stepper/few-yap.png" alt="Yap: Üç adım var."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Üç adım var.
@@ -76,7 +76,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/stepper/few-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stepper/few-yapma.webp" alt="Yapma: Sekiz adım var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/stepper/few-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stepper/few-yapma.png" alt="Yapma: Sekiz adım var."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Sekiz adım var.
@@ -90,7 +90,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/stepper/verbs-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stepper/verbs-yap.webp" alt="Yap: Adımlar yapılacak işi söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/stepper/verbs-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stepper/verbs-yap.png" alt="Yap: Adımlar yapılacak işi söylüyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Adımlar yapılacak işi söylüyor.
@@ -100,7 +100,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/stepper/verbs-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stepper/verbs-yapma.webp" alt="Yapma: Adımlar &quot;Step 1&quot;, &quot;Step 2&quot;."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/stepper/verbs-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stepper/verbs-yapma.png" alt="Yapma: Adımlar &quot;Step 1&quot;, &quot;Step 2&quot;."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Adımlar "Step 1", "Step 2".
@@ -114,7 +114,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/stepper/not-a-lesson-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stepper/not-a-lesson-yap.webp" alt="Yap: Kurulum için kullanılıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/stepper/not-a-lesson-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stepper/not-a-lesson-yap.png" alt="Yap: Kurulum için kullanılıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Kurulum için kullanılıyor.
@@ -124,7 +124,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/stepper/not-a-lesson-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stepper/not-a-lesson-yapma.webp" alt="Yapma: Dersin soruları için kullanılıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/stepper/not-a-lesson-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stepper/not-a-lesson-yapma.png" alt="Yapma: Dersin soruları için kullanılıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Dersin soruları için kullanılıyor.
@@ -140,7 +140,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/stepper/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stepper/parcalar.webp" alt="Stepper bileşeninin numaralı parçaları: 1 Biten adım, 2 Bulunulan adım, 3 Çizgi, 4 Adımın adı"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/stepper/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/stepper/parcalar.png" alt="Stepper bileşeninin numaralı parçaları: 1 Biten adım, 2 Bulunulan adım, 3 Çizgi, 4 Adımın adı"></picture></figure>
 
 {% endcolumn %}
 
@@ -395,7 +395,7 @@ export default function Example() {
 | Prop | Tip | Varsayılan | Ne yapar |
 | --- | --- | --- | --- |
 | `label` (zorunlu) | `string` |  | Neyin adımları: "Set up". |
-| `steps` (zorunlu) | `readonly { id: string; label: string; description?: string \| undefined }[]` |  | Adımlar, sırayla. |
+| `steps` (zorunlu) | `readonly { id: string; label: string; description?: string \| undefined }[]` |  | İlkinden sonuncuya. `label` adı, `description` altındaki tek cümle. |
 | `current` (zorunlu) | `string` |  | Bulunulan adımın kimliği. Öncekiler bitmiş sayılır. |
 | `done` | `boolean` |  | Hepsi bittiyse `true`. |
 | `size` | `'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
@@ -456,4 +456,4 @@ Doğrudan okuduğu anlamsal değerler: `line-width.control` `line-width.selected
 
 ## Yakın bileşenler
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>LessonProgress</strong></td><td>Dersin kaçıncı sorusunda olunduğunu çubuk ve sayıyla gösterir.</td><td><a href="lesson-progress.md">lesson-progress.md</a></td><td></td></tr><tr><td><strong>ProgressBar</strong></td><td>Süren bir işin ne kadarının bittiğini çubuk ve sayıyla gösterir.</td><td><a href="progress-bar.md">progress-bar.md</a></td><td></td></tr><tr><td><strong>PawProgress</strong></td><td>Bir şehrin dört becerisini patinin dört parmağıyla gösterir.</td><td><a href="paw-progress.md">paw-progress.md</a></td><td></td></tr><tr><td><strong>Tabs</strong></td><td>Aynı ekranın bölümleri arasında, ekrandan ayrılmadan geçiş.</td><td><a href="tabs.md">tabs.md</a></td><td></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>LessonProgress</strong></td><td>Dersin kaçıncı sorusunda olunduğunu çubuk ve sayıyla gösterir.</td><td><a href="lesson-progress.md">lesson-progress.md</a></td><td></td></tr><tr><td><strong>ProgressBar</strong></td><td>Süren bir işin ne kadarının bittiğini çubuk ve sayıyla gösterir.</td><td><a href="progress-bar.md">progress-bar.md</a></td><td></td></tr><tr><td><strong>SkillProgress</strong></td><td>Bir şehrin dört becerisini patinin dört parmağıyla gösterir.</td><td><a href="skill-progress.md">skill-progress.md</a></td><td></td></tr><tr><td><strong>Tabs</strong></td><td>Aynı ekranın bölümleri arasında, ekrandan ayrılmadan geçiş.</td><td><a href="tabs.md">tabs.md</a></td><td></td></tr></tbody></table>

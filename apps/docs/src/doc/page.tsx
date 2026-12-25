@@ -1,14 +1,19 @@
 import bytes from '../../../../docs/boyutlar.json';
 import { repository } from '../../../../docs/yayin.json';
-import { Suspense, use } from 'react';
-import type { SurfaceTone } from '@tofygo/core';
-import { ArrowRightIcon, CheckCircleIcon, CloseCircleIcon } from '@tofygo/icons';
-import { Icon } from '@tofygo/react';
+import { Suspense, use, useRef } from 'react';
+import type { SurfaceTone } from '@ds/core';
+import { ArrowRightIcon, CheckCircleIcon, CheckIcon, CloseCircleIcon } from '@ds/icons';
+import { Icon } from '@ds/react';
 import { DocsContext, useOf } from '@storybook/addon-docs/blocks';
 import { Anatomy } from './anatomy.tsx';
 import { CodeTabs } from './code.tsx';
 import { kebab, useComponentData, type ComponentData } from './data.ts';
+import { Glance } from './glance.tsx';
 import { DocLink, Hero, Page, Section } from './layout.tsx';
+import { InScreen, Lineage } from './lineage.tsx';
+import { MeasureDrawing } from './measure.tsx';
+import { Moments } from './moments.tsx';
+import { Folded, More, Peek } from './more.tsx';
 import { MotionLab } from './motion.tsx';
 import { Playground } from './playground.tsx';
 import { useDocGlobals } from './scope.tsx';
@@ -16,24 +21,24 @@ import { ScreenPage } from './screen.tsx';
 import { PhoneRule, Stage } from './stage.tsx';
 import { Live, phoneStory, readStories, type LiveStory } from './story.tsx';
 import { sizeTable } from './sizes.ts';
-import { StateStrip } from './state-row.tsx';
-import { plainCode, PropTables, SizesTable, TokenList } from './tables.tsx';
+import { plainCode, PropTables, TokenList } from './tables.tsx';
+import { useWide } from './wide.ts';
 
 /** Her grubun bir rengi var: sayfa açılınca nerede olduğunuz renginden anlaşılır. */
 export const groupTones: Record<string, SurfaceTone> = {
-  'Yazı ve düzen': 'paper',
-  Eylem: 'street-light',
-  Form: 'lilac',
-  Gezinme: 'mint',
-  'Açılır katman': 'dusk',
-  'Veri ve içerik': 'sun',
-  Soru: 'passport',
-  'Ses ve konuşma': 'coral',
-  Oyun: 'mint',
-  Yolculuk: 'night',
-  Tofy: 'lilac',
-  Durum: 'paper',
-  Rapor: 'sun',
+  'Yazı ve düzen': 'record',
+  Eylem: 'accent',
+  Form: 'calm',
+  Gezinme: 'success',
+  'Açılır katman': 'welcome',
+  'Veri ve içerik': 'notice',
+  Soru: 'brand',
+  'Ses ve konuşma': 'play',
+  Oyun: 'success',
+  Yolculuk: 'finale',
+  Tofy: 'calm',
+  Durum: 'record',
+  Rapor: 'notice',
 };
 export const audienceNames = { child: 'Çocuk', adult: 'Yetişkin' } as const;
 const sourceUrl = `${repository}/tree/main/packages`;
@@ -44,7 +49,7 @@ export function AutoPage() {
   return csfFile.meta.parameters?.screen ? <ScreenPage name={csfFile.meta.parameters.screen} /> : <ComponentPage />;
 }
 
-/** Her bileşenin belgesi: görev dosyasının 13. bölümündeki on bir parça, o sırayla. */
+/** Her bileşenin belgesi: aynı bölümler, aynı sırayla. */
 function ComponentPage() {
   const { csfFile } = useOf('meta') as unknown as { csfFile: { meta: { title: string }; moduleExports: object } };
   const name = csfFile.meta.title.split('/').at(-1)!;
@@ -68,12 +73,12 @@ export function PhonePage({ name }: { name: string }) {
 
 function Loaded({ name, stories }: { name: string; stories: LiveStory[] }) {
   const data = useComponentData(name);
-  if (!data) return <Hero tone="paper" title={name} />;
+  if (!data) return <Hero tone="record" title={name} />;
   return <Component name={name} data={data} stories={stories} />;
 }
 
 function Component({ name, data, stories }: { name: string; data: ComponentData; stories: LiveStory[] }) {
-  const { doc, row, api, rules, example, tokens } = data;
+  const { doc, row, api, common, rules, example, tokens } = data;
   const web = row.web !== null;
   const native = row.native !== null;
   // Araç çubuğundaki kitle; bileşen o kitlede yoksa kendi kitlesi.
@@ -89,120 +94,164 @@ function Component({ name, data, stories }: { name: string; data: ComponentData;
   const audiences = row.audience as ('child' | 'adult')[];
   const platforms = { web, native };
   const sizes = sizeTable(name, id, part.props.find((prop) => prop.name === 'size'), tokens, audiences);
+  const pictured = find(doc.anatomy.story);
   return (
     <Page
+      strip
       hero={
-        <Hero tone={groupTones[row.group] ?? 'paper'} group={row.group} title={name}>
+        <Hero compact tone={groupTones[row.group] ?? 'record'} group={`${row.group}, ${audiences.map((value) => audienceNames[value].toLocaleLowerCase('tr')).join(' ve ')} ekranı`} title={name} aside={<When doc={doc} />}>
           <p>{plainCode(doc.summary)}</p>
-          <ul className="doc-facts">
-            {audiences.map((value) => (
-              <li key={value}>{audienceNames[value]} ekranı</li>
-            ))}
-            {web && (
-              <li>
-                <a href={`${sourceUrl}/react/src/${name}`} target="_blank" rel="noreferrer">
-                  React kaynağı
-                </a>
-              </li>
-            )}
-            {native && (
-              <li>
-                <a href={`${sourceUrl}/react-native/src/${name}`} target="_blank" rel="noreferrer">
-                  React Native kaynağı
-                </a>
-              </li>
-            )}
-            {name in bytes.components && <li>Web’de {bytes.components[name as keyof typeof bytes.components].toLocaleString('tr')} KB (gzip)</li>}
-          </ul>
         </Hero>
       }
     >
-      <Section id="ornek" title="Canlı örnek" lead={web ? 'Değiştirin, kenarından tutup daraltın, kodunu alın.' : 'Yalnızca iOS ve Android’de vardır. Burada telefon genişliğinde deneyin.'}>
-        <Playground {...platforms} story={primary} part={part} audience={audience} resizable label={`${name} canlı örneği`} />
+      <Section id="ornek" title="Canlı örnek" short="Örnek" lead={web ? undefined : 'Yalnızca iOS ve Android’de vardır. Burada telefon genişliğinde deneyin.'}>
+        <Playground {...platforms} story={primary} part={part} anatomy={{ ...doc.anatomy, live: pictured }} audience={audience} resizable label={`${name} canlı örneği`} />
       </Section>
 
-      <Section id="ne-zaman" title="Ne zaman kullanılır">
-        <div className="doc-pair">
-          <ul className="doc-when" aria-label="Kullanın">
-            {doc.when.map((text) => (
-              <li key={text}>
-                <Icon icon={CheckCircleIcon} tone="correct" />
-                <span>{plainCode(text)}</span>
-              </li>
-            ))}
-          </ul>
-          <ul className="doc-when" aria-label="Yerine başkasını kullanın">
-            {doc.whenNot.map(({ text, use }) => (
-              <li key={text}>
-                <Icon icon={ArrowRightIcon} tone="soft" />
-                <span>
-                  {plainCode(text)} {use && <DocLink to={`${kebab(use)}--belge`}>{use}</DocLink>}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
+      <Section id="parcalar" title="Parçaları" short="Parçalar">
+        <Anatomy doc={doc.anatomy} story={pictured} audience={audience} phone={!web} />
       </Section>
 
-      <Section id="parcalar" title="Parçaları">
-        <Anatomy doc={doc.anatomy} story={find(doc.anatomy.story)} audience={audience} phone={!web} />
+      <Section id="olculer" title="Ölçüler">
+        <MeasureDrawing name={name} id={id} doc={doc.anatomy} story={pictured} audience={audience} part={part} shapes={!!row.shapes} phone={!web} />
       </Section>
 
-      <Section id="cesitler" title="Çeşit, boy ve durumlar" lead={doc.accessibility.keyboard.length ? 'Hepsi canlıdır: üzerine gelin, basın, klavyeyle gezin.' : 'Hepsi canlıdır: temayı, dili ve yazı boyunu değiştirin.'}>
-        <Stage {...platforms} story={find('Overview')} audience={audience} resizable label={`${name} çeşitleri`} />
-        {sizes && <SizesTable name={name} table={sizes} audience={audience} audiences={audiences} story={primary} />}
-        {web && <StateStrip name={name} part={part} stories={stories} audience={audience} />}
+      <Section id="cesitler" title="Tek bakışta">
+        <Glance name={name} part={part} stories={stories} audience={audience} audiences={audiences} sizes={sizes} shapes={!!row.shapes} web={web}>
+          {(covered) => {
+            const all = <Stage {...platforms} story={find('Overview')} audience={audience} resizable label={`${name} çeşitleri`} />;
+            return covered ? <More title="Bir arada: web, native ve uzun yazılar">{all}</More> : <Peek>{all}</Peek>;
+          }}
+        </Glance>
       </Section>
 
-      <Section id="kurallar" title="Doğru ve yanlış">
+      <Section id="kurallar" title="Doğru ve yanlış" short="Kurallar">
         <Rules doc={doc.rules} examples={rules} audience={audience} small={primary.small} phone={web ? undefined : name} />
       </Section>
 
-      <Section id="davranis" title="Nasıl davranır">
-        <dl className="doc-behavior">
-          {doc.behavior.map(({ topic, text }) => (
-            <div key={topic}>
-              <dt>{plainCode(topic)}</dt>
-              <dd>{plainCode(text)}</dd>
-            </div>
-          ))}
-        </dl>
+      <Section id="davranis" title="Nasıl davranır" short="Davranış">
+        <Folded items={doc.behavior} open={6} title={(rest) => rest.map(({ topic }) => topic.replaceAll('`', '')).join(', ')}>
+          {(behavior) => (
+            <dl className="doc-behavior">
+              {behavior.map(({ topic, text }) => (
+                <div key={topic}>
+                  <dt>{plainCode(topic)}</dt>
+                  <dd>{plainCode(text)}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+        </Folded>
       </Section>
 
-      <Section id="hareket" title="Hareket" lead={!doc.motion.moments.length ? 'Bu bileşen kıpırdamaz.' : web ? 'Yavaşlatın ve bakın: ağır kalkar, hızlı basar, iz bırakır.' : 'Ağır kalkar, hızlı basar, iz bırakır.'}>
+      <Section id="hareket" title="Hareket ve ses" short="Hareket" lead={doc.motion.moments.length ? undefined : 'Bu bileşen kıpırdamaz.'}>
         {doc.motion.moments.length > 0 && <MotionLab component={id} native={native} doc={doc.motion} story={find(doc.motion.story)} audience={audience} tokens={tokens} phone={!web} />}
+        <Moments id={name} />
       </Section>
 
-      <Section id="metin" title="Metin">
-        <Writing doc={doc.writing} />
-      </Section>
+      <div className="doc-side-by-side">
+        <Section id="metin" title="Metin">
+          <Writing doc={doc.writing} />
+        </Section>
 
-      <Section id="erisilebilirlik" title="Erişilebilirlik">
-        <Accessibility doc={doc.accessibility} />
-      </Section>
+        <Section id="erisilebilirlik" title="Erişilebilirlik" short="Erişim">
+          <Accessibility doc={doc.accessibility} />
+        </Section>
+      </div>
 
-      <Section id="kod" title="Kod" lead={web && native ? 'Kopyalayın, yapıştırın. İki platformda yalnızca paket adı değişir.' : 'Kopyalayın, yapıştırın.'}>
+      <Section id="kod" title="Kod" lead={web && native ? 'Kopyalayın, yapıştırın. İki platformda yalnızca işaretli satırlar değişir.' : 'Kopyalayın, yapıştırın.'}>
         {example && <CodeTabs code={example} {...platforms} />}
+        <ul className="doc-facts">
+          {web && (
+            <li>
+              <a href={`${sourceUrl}/react/src/${name}`} target="_blank" rel="noreferrer">
+                React kaynağı
+              </a>
+            </li>
+          )}
+          {native && (
+            <li>
+              <a href={`${sourceUrl}/react-native/src/${name}`} target="_blank" rel="noreferrer">
+                React Native kaynağı
+              </a>
+            </li>
+          )}
+          {name in bytes.components && <li>Web’de {bytes.components[name as keyof typeof bytes.components].toLocaleString('tr')} KB (gzip)</li>}
+        </ul>
       </Section>
 
-      <Section id="proplar" title="Prop ve token tablosu" lead="Koddan okunur, elle yazılmaz.">
-        <PropTables api={api} />
-        {own.length > 0 && <TokenList open title={`${name} token’ları`} tokens={own} />}
+      <Section id="proplar" title="Prop ve token tablosu" short="Prop’lar">
+        <PropTables api={api} common={common} />
+        {own.length > 0 && <TokenList title={`${name} token’ları`} tokens={own} />}
         {shared.length > 0 && <TokenList title="Kullandığı ortak token’lar" tokens={shared} />}
       </Section>
 
-      {doc.related.length > 0 && (
-        <Section id="yakin" title="Yakın bileşenler">
-          <ul className="doc-related">
-            {doc.related.map((other) => (
-              <li key={other}>
-                <DocLink to={`${kebab(other)}--belge`}>{other}</DocLink>
-              </li>
-            ))}
-          </ul>
-        </Section>
-      )}
+      <Section id="baglar" title="Bağları" short="Bağlar">
+        <div className="doc-ties">
+          <Lineage id={name} />
+          {web && <InScreen id={name} selector={`.ds-${id}`} />}
+        </div>
+        {doc.related.length > 0 && (
+          <>
+            <h3 className="doc-h3">Yakın bileşenler</h3>
+            <ul className="doc-related">
+              {doc.related.map((other) => (
+                <li key={other}>
+                  <DocLink to={`${kebab(other)}--belge`}>{other}</DocLink>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+      </Section>
     </Page>
+  );
+}
+
+/** İki listenin yan yana okunduğu en dar kart. */
+const twoLists = 480;
+
+/** Ne zaman kullanılır, ne zaman yerine başkası: kapağın yanındaki kart. Okur önce bunu arar; ilk ekranda görünür. */
+function When({ doc }: { doc: ComponentData['doc'] }) {
+  const box = useRef<HTMLElement>(null);
+  const wide = useWide(box, twoLists);
+  const others = (
+    <ul>
+      {doc.whenNot.map(({ text, use }) => (
+        <li key={text}>
+          <Icon icon={ArrowRightIcon} tone="inherit" />
+          <span>
+            {plainCode(text)} {use && <DocLink to={`${kebab(use)}--belge`}>{use}</DocLink>}
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+  return (
+    <section className="doc-section doc-when" id="ne-zaman" aria-labelledby="ne-zaman-title" data-wide={wide || undefined} ref={box}>
+      <h2 className="ds-hidden" id="ne-zaman-title" tabIndex={-1}>
+        Ne zaman kullanılır
+      </h2>
+      <div>
+        <h3 className="doc-h4">Kullanın</h3>
+        <ul>
+          {doc.when.map((text) => (
+            <li key={text}>
+              <Icon icon={CheckIcon} tone="inherit" />
+              <span>{plainCode(text)}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      {wide ? (
+        <div>
+          <h3 className="doc-h4">Yerine başkası</h3>
+          {others}
+        </div>
+      ) : (
+        <More title="Yerine başkası">{others}</More>
+      )}
+    </section>
   );
 }
 
@@ -213,9 +262,9 @@ const toEnd = (stage: HTMLElement | null) => {
 
 /** `small`: bileşen kendi genişliğinde, ortada durur; öbürleri sahneyi doldurur. `phone`: yalnızca native'de bulunan bileşenin adı. Çizimleri native önizlemeden gelir. */
 export function Rules({ doc, examples, audience, small, phone }: { doc: ComponentData['doc']['rules']; examples: ComponentData['rules']; audience: 'child' | 'adult'; small?: boolean; phone?: string | undefined }) {
-  return (
-    <div className="doc-rules">
-      {doc.map((rule) => {
+  const draw = (rules: typeof doc) => (
+    <div className="doc-rules" data-small={small || undefined}>
+      {rules.map((rule) => {
         const example = examples[rule.id];
         return (
           <article key={rule.id} className="doc-rule" data-wide={rule.wide}>
@@ -240,6 +289,11 @@ export function Rules({ doc, examples, audience, small, phone }: { doc: Componen
         );
       })}
     </div>
+  );
+  return (
+    <Folded items={doc} open={2} title={(rest) => `Kalan ${rest.length} örnek`}>
+      {draw}
+    </Folded>
   );
 }
 

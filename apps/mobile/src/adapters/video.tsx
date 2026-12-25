@@ -1,7 +1,7 @@
 import { createRef } from 'react';
 import { StyleSheet } from 'react-native';
 import { createVideoPlayer, VideoView } from 'expo-video';
-import type { CreateVideo } from '@tofygo/react-native';
+import type { CreateVideo } from '@ds/react-native';
 
 /** Videoyu çalan parça. Kontrolleri `VideoPlayer` çizer, burada yalnızca görüntü durur. */
 export const createVideo: CreateVideo = (source, emit) => {
@@ -18,7 +18,11 @@ export const createVideo: CreateVideo = (source, emit) => {
       if (isPlaying) emit({ type: 'playing' });
     }),
     player.addListener('timeUpdate', ({ currentTime }) => emit({ type: 'time', position: currentTime })),
-    player.addListener('playToEnd', () => emit({ type: 'ended' })),
+    player.addListener('playToEnd', () => {
+      // Android durdurulmayan videoyu, çubuk geri çekilince kendiliğinden sürdürür.
+      player.pause();
+      emit({ type: 'ended' });
+    }),
   ];
   return {
     view: <VideoView ref={view} player={player} nativeControls={false} contentFit="contain" style={StyleSheet.absoluteFill} />,

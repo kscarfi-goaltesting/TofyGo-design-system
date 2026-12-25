@@ -10,7 +10,7 @@ export default {
   ],
   anatomy: {
     story: 'Listening',
-    parts: [{ name: 'Çubuk', selector: '.tg-waveform__bar', text: 'Ses yükseldikçe uzar. Sessizlikte bir noktaya iner.' }],
+    parts: [{ name: 'Çubuk', selector: '.ds-waveform__bar', text: 'Ses yükseldikçe uzar. Sessizlikte bir noktaya iner.' }],
   },
   rules: [
     { id: 'with-word', do: 'Dalganın yanında kelime de var.', dont: 'Ekranda yalnızca dalga var.', why: 'Dalga süstür ve ekran okuyucu onu atlar. Ne olduğunu yazı söyler.' },

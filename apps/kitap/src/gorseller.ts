@@ -2,18 +2,22 @@
 //   node apps/kitap/src/gorseller.ts                          hepsi
 //   node apps/kitap/src/gorseller.ts button temel-renk        yalnızca bunlar
 //   --site dist-site                                          derlenmiş site (önce: node scripts/build-site.ts)
-//   --yalniz kapak|kural|parca|sahne                          yalnızca bir tür
+//   --yalniz kapak|kural|parca|sahne|marka                    yalnızca bir tür
 //   --eksik                                                   yalnızca dosyası olmayanlar
+// Gözle aynı kalan görsel yeniden yazılmaz: depo her çekimde büyümez. Hepsi çekilince artık yazılmayan eski görseller silinir.
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, unlinkSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import type { Browser, Locator, Page } from 'playwright';
+import { PNG } from 'pngjs';
 import { chromium, chromiumOptions } from '../../../scripts/lib/browser.ts';
 import type { ComponentDoc } from '../../docs/src/doc.ts';
 import { components, root } from '../../../scripts/lib/components.ts';
 import { serve } from '../../../scripts/lib/serve.ts';
-import { basePath } from '../../../scripts/lib/site.ts';
+import { basePath, defaultBrand } from '../../../scripts/lib/site.ts';
 import { firstStory, screens } from '../../../scripts/kitap.ts';
+import { brandIds } from '../../../packages/brand/build/read.ts';
+import { png8 } from './png8.ts';
 import { valueOf } from './sema.ts';
 
 const { values: options, positionals: only } = parseArgs({
@@ -27,73 +31,57 @@ const { values: options, positionals: only } = parseArgs({
 const served = await serve(resolve(root, options.site), 0, basePath);
 const books = { web: `${served.url}/storybook`, native: `${served.url}/native` };
 const assets = `${root}kitap/.gitbook/assets/`;
-const limit = 12e6;
+const limit = 24e6;
 const themes = ['light', 'dark'] as const;
 type Theme = (typeof themes)[number];
 /** Koyu temanın görseli aynı adın sonuna `-koyu` alır. */
-const named = (name: string, theme: Theme) => `${name}${theme === 'dark' ? '-koyu' : ''}.webp`;
+const named = (name: string, theme: Theme) => `${name}${theme === 'dark' ? '-koyu' : ''}.png`;
 /** Çizimin çerçevesini site kendisi koyar; görselde kenar ve köşe kalmaz. Sayfanın yapışan içindekiler satırı uzun çizimin üstüne biner, çekerken gizlenir. */
 const frameless = '.doc-rule__side,.doc-rule__stage,.doc-anatomy__stage{border:0!important;border-radius:0!important}.doc-contents{display:none!important}';
 
 let failed = 0;
+/** Rengi en çok sapan görsel, 0-255. */
+let worst = { file: '', error: 0 };
 let written = 0;
+/** Bu koşuda çekilen her görsel. Tam koşudan sonra burada olmayan dosya eskidir. */
+const taken = new Set<string>();
+
+/** İki görsel gözle aynı mı? Yazı kenarındaki küçük fark sayılmaz. */
+function looksSame(old: Buffer, next: Buffer): boolean {
+  if (old.equals(next)) return true;
+  const [a, b] = [PNG.sync.read(old), PNG.sync.read(next)];
+  if (a.width !== b.width || a.height !== b.height) return false;
+  let different = 0;
+  for (let at = 0; at < a.data.length; at += 4) if ([0, 1, 2, 3].some((part) => Math.abs(a.data[at + part]! - b.data[at + part]!) > 12)) different++;
+  return different <= Math.max(20, (a.width * a.height) / 5000);
+}
 
 /** Sayfanın zemini, açık ve koyu. */
 const ground = ['light', 'dark'].map((mode) => valueOf('surface.canvas', mode));
-/** Düz renkli arayüzde 0,2 iki kat yoğunlukta gözle ayırt edilmez. Çizimle dolu ağır görsel bir kademe daha iner. */
-const quality = { normal: 0.2, heavy: 0.1, over: 2.5 * 1024 };
 /**
- * Kayıplı WebP, düz zeminde bileşenin çevresinde gölgeye benzeyen lekeler bırakır. O yüzden zemin saydamlaşır:
- * renk kayıplı, saydamlık kayıpsız sıkışır, ikisi tek dosyada birleşir. Zemini sayfa kendi rengiyle çizer.
+ * Görsel küçük paletli PNG'dir (`png8.ts`): düz renk düz kalır, dosya yine küçüktür.
+ * Zemin saydamlaşır, onu sayfa kendi rengiyle çizer. Zemin, sol üst köşedeki renktir.
  */
 async function save(page: Page, png: Buffer, file: string): Promise<void> {
-  const webp = await page.evaluate(async ([data, level, grounds]) => {
+  const [raw, width, height] = await page.evaluate(async (data) => {
     const bitmap = await createImageBitmap(await (await fetch(`data:image/png;base64,${data}`)).blob());
     // Kesirli yükseklikte son sıra yarım boyanır; kenardan 1 px kırpılır.
-    const [width, height] = [bitmap.width - 2, bitmap.height - 2];
-    const canvas = new OffscreenCanvas(width, height);
+    const canvas = new OffscreenCanvas(bitmap.width - 2, bitmap.height - 2);
     const context = canvas.getContext('2d')!;
     context.drawImage(bitmap, 0, 0);
-    const encode = async (quality: number) => new Uint8Array(await (await canvas.convertToBlob({ type: 'image/webp', quality })).arrayBuffer());
-    const part = (bytes: Uint8Array, name: string) => {
-      const view = new DataView(bytes.buffer);
-      for (let at = 12; at < bytes.length; ) {
-        const length = 8 + view.getUint32(at + 4, true) + (view.getUint32(at + 4, true) & 1);
-        if (String.fromCharCode(...bytes.subarray(at, at + 4)) === name) return bytes.subarray(at, at + length);
-        at += length;
-      }
-      return undefined;
-    };
-    let file = await encode(level.normal);
-    if (file.length > level.over) file = await encode(level.heavy);
-
-    const pixels = new Uint32Array(context.getImageData(0, 0, width, height).data.buffer);
-    const first = `#${[0, 8, 16].map((shift) => ((pixels[0]! >> shift) & 255).toString(16).padStart(2, '0')).join('')}`;
-    if (grounds.includes(first)) {
-      // 4 × 4 piksellik kare bütünüyle zeminse saydamdır: maske görsel başına yaklaşık 160 bayt tutar.
-      const mask = new Uint32Array(pixels.length).fill(0xff000000);
-      const square = (x: number, y: number, each: (at: number) => boolean) => {
-        for (let row = y; row < Math.min(height, y + 4); row++) for (let at = row * width + x; at < row * width + Math.min(width, x + 4); at++) if (!each(at)) return false;
-        return true;
-      };
-      for (let y = 0; y < height; y += 4) for (let x = 0; x < width; x += 4) if (square(x, y, (at) => pixels[at] === pixels[0])) square(x, y, (at) => ((mask[at] = 0), true));
-      context.putImageData(new ImageData(new Uint8ClampedArray(mask.buffer), width, height), 0, 0);
-      const [alpha, color] = [part(await encode(0), 'ALPH'), part(file, 'VP8 ')];
-      if (alpha && color) {
-        const text = (value: string) => [...value].map((letter) => letter.charCodeAt(0));
-        const small = (value: number) => [value & 255, (value >> 8) & 255, value >> 16];
-        const head = new Uint8Array([...text('RIFF'), 0, 0, 0, 0, ...text('WEBPVP8X'), 10, 0, 0, 0, 16, 0, 0, 0, ...small(width - 1), ...small(height - 1)]);
-        file = new Uint8Array(await new Blob([head, alpha.slice(), color.slice()]).arrayBuffer());
-        new DataView(file.buffer).setUint32(4, file.length - 8, true);
-        await createImageBitmap(new Blob([file], { type: 'image/webp' }));
-      }
-    }
+    const bytes = context.getImageData(0, 0, canvas.width, canvas.height).data;
     let text = '';
-    for (const byte of file) text += String.fromCharCode(byte);
-    return btoa(text);
-  }, [png.toString('base64'), quality, ground] as const);
+    for (let at = 0; at < bytes.length; at += 32_768) text += String.fromCharCode(...bytes.subarray(at, at + 32_768));
+    return [btoa(text), canvas.width, canvas.height] as const;
+  }, png.toString('base64'));
+  const bytes = Buffer.from(raw, 'base64');
+  const corner = `#${bytes.toString('hex', 0, 3)}`;
+  const { file: small, error } = png8(new Uint32Array(new Uint8Array(bytes).buffer), width, height, ground.includes(corner));
+  if (error > worst.error) worst = { file, error };
+  taken.add(file);
+  if (existsSync(assets + file) && looksSame(readFileSync(assets + file), small)) return;
   mkdirSync(dirname(assets + file), { recursive: true });
-  writeFileSync(assets + file, Buffer.from(webp, 'base64'));
+  writeFileSync(assets + file, small);
   written++;
 }
 const shoot = async (page: Page, target: Locator, file: string) => save(page, await target.screenshot({ animations: 'disabled' }), file);
@@ -202,6 +190,8 @@ async function poster(page: Page, story: string, theme: Theme, native: boolean, 
       await page.waitForTimeout(200);
       shown = height;
     }
+    // Cevaptan sonra odak butona gider ve klavyede olduğu gibi halkası görünür. Dokunan çocuk o halkayı görmez.
+    if (min === max) await page.evaluate(() => document.activeElement instanceof HTMLElement && document.activeElement.blur());
     await save(page, await page.screenshot({ animations: 'disabled' }), `kapak/${named(`${story}${ending}`, theme)}`);
   }
 }
@@ -209,7 +199,7 @@ async function poster(page: Page, story: string, theme: Theme, native: boolean, 
 /** Temel sayfalardan alınan gerçek bileşenli çizimler. Boş adın çizimi kitapta kullanılmaz. Ölçek ve palet gibi şemalar SVG'dir, onları scripts/kitap.ts çizer. */
 const foundations: Record<string, { selector: string; names: string[]; width: number; press?: string }[]> = {
   // Ekran cevaplanmış hâliyle durur: ilerleme, doğru şık ve çubuktaki Tofy birlikte görünür.
-  baslangic: [{ selector: '.doc-steplist .doc-recipe__stage .tg-safe-area-screen', names: ['ilk-ekran'], width: 390, press: '.doc-steplist .doc-recipe__stage .tg-answer-option:nth-of-type(2)' }],
+  baslangic: [{ selector: '.doc-steplist .doc-recipe__stage .ds-safe-area-screen', names: ['ilk-ekran'], width: 390, press: '.doc-steplist .doc-recipe__stage .ds-answer-option:nth-of-type(2)' }],
   ilkeler: [{ selector: '.doc-rule__stage', names: ['cikis-yap', 'cikis-yapma', 'henuz-degil-yap', 'henuz-degil-yapma', 'damga-yap', 'damga-yapma'], width: 800 }],
   renk: [
     { selector: '.doc-rule__stage', names: ['tek-buton-yap', 'tek-buton-yapma', 'kelime-yap', 'kelime-yapma', 'sari-yap', 'sari-yapma'], width: 800 },
@@ -217,6 +207,7 @@ const foundations: Record<string, { selector: string; names: string[]; width: nu
   ],
   'koyu-mod': [
     { selector: '.doc-compare .doc-live', names: ['ekran-acik', 'ekran-koyu'], width: 390 },
+    { selector: '#isikli .doc-live', names: ['isikli'], width: 560 },
     { selector: '#ic-ice .doc-live', names: ['ic-ice'], width: 390 },
     { selector: '.doc-rule__stage', names: ['elle-renk-yap', 'elle-renk-yapma'], width: 800 },
   ],
@@ -255,6 +246,25 @@ async function foundation(page: Page, id: string, theme: Theme): Promise<void> {
   }
 }
 
+/** Aynı ekran bütün markalarda, yan yana. Her marka kendi derlemesinden çekilir; aralarındaki boşluğu sayfa kendi zeminiyle çizer. */
+async function brandsTogether(page: Page, theme: Theme): Promise<void> {
+  const [width, height, gap] = [390, 760, 24];
+  const shots: string[] = [];
+  await page.setViewportSize({ width, height });
+  for (const id of [defaultBrand.id, ...brandIds().filter((each) => each !== defaultBrand.id)]) {
+    await open(page, id === defaultBrand.id ? books.web : `${served.url}/marka/${id}/storybook`, 'ekranlar-soru--default', 'story', theme);
+    await settle(page);
+    await healthy(page, 'ekranlar-soru--default');
+    shots.push((await page.screenshot({ animations: 'disabled' })).toString('base64'));
+  }
+  const total = shots.length * width + (shots.length - 1) * gap;
+  await page.setViewportSize({ width: total + 2, height: height + 2 });
+  await page.goto('about:blank');
+  await page.setContent(`<style>body{margin:0;padding:1px;display:flex;gap:${gap}px;background:${ground[theme === 'dark' ? 1 : 0]}}img{width:${width}px;height:${height}px;border-radius:28px}</style>${shots.map((data) => `<img src="data:image/png;base64,${data}">`).join('')}`);
+  await page.evaluate(() => Promise.all([...document.images].map((image) => image.decode())));
+  await save(page, await page.screenshot(), `marka/${named('uc-marka', theme)}`);
+}
+
 /** `file` işin yazdığı ilk dosyadır: `--eksik` ona bakar. */
 type Job = { name: string; file: string; native?: boolean; run: (page: Page) => Promise<void> };
 const wanted = (id: string) => only.length === 0 || only.includes(id);
@@ -275,11 +285,13 @@ for (const theme of themes) {
   if (kind('sahne'))
     for (const id of Object.keys(foundations).filter((page) => wanted(`temel-${page}`)))
       jobs.push({ name: `temel-${id} ${theme}`, file: `temel/${id}/${named(foundations[id]!.at(-1)!.names.findLast(Boolean)!, theme)}`, run: (page) => foundation(page, id, theme) });
+  if (kind('marka') && wanted('marka')) jobs.push({ name: `üç marka ${theme}`, file: `marka/${named('uc-marka', theme)}`, run: (page) => brandsTogether(page, theme) });
   if (kind('kapak'))
     for (const screen of screens().filter(({ id }) => wanted(id)))
-      for (const { id: story } of screen.stories) for (const native of [false, true]) cover(story, native, theme, [700, 760]);
+      // Bütün ekranlar aynı telefon boyundadır: yan yana duran kapaklar tek hizada kalır. Uzun ekranın devamı alttaki çubuğun arkasındadır.
+      for (const { id: story } of screen.stories) for (const native of [false, true]) cover(story, native, theme, [760, 760]);
 }
-if (options.eksik) jobs.splice(0, jobs.length, ...jobs.filter(({ file }) => !existsSync(assets + file) && !existsSync(assets + file.replace('-native', '').replace(/(-koyu)?\.webp$/, '-dar$1.webp'))));
+if (options.eksik) jobs.splice(0, jobs.length, ...jobs.filter(({ file }) => !existsSync(assets + file) && !existsSync(assets + file.replace('-native', '').replace(/(-koyu)?\.png$/, '-dar$1.png'))));
 // Bir sekme web'de, öteki native'de başlar: Storybook'lar arasında gidip gelinmez.
 jobs.sort((a, b) => Number(a.native ?? false) - Number(b.native ?? false));
 
@@ -319,7 +331,7 @@ async function dropTwins(page: Page): Promise<void> {
     const share = await page.evaluate(async (pictures) => {
       const [one, two] = await Promise.all(
         pictures.map(async (data) => {
-          const bitmap = await createImageBitmap(await (await fetch(`data:image/webp;base64,${data}`)).blob());
+          const bitmap = await createImageBitmap(await (await fetch(`data:image/png;base64,${data}`)).blob());
           const context = new OffscreenCanvas(bitmap.width, bitmap.height).getContext('2d')!;
           context.drawImage(bitmap, 0, 0);
           return context.getImageData(0, 0, bitmap.width, bitmap.height);
@@ -338,21 +350,26 @@ async function dropTwins(page: Page): Promise<void> {
     }, [read(file), read(twin)]);
     return share < 0.002;
   };
-  const dark = (file: string) => file.replace('.webp', '-koyu.webp');
-  for (const twin of readdirSync(`${assets}kapak`).filter((name) => name.endsWith('-dar.webp')))
+  const dark = (file: string) => file.replace('.png', '-koyu.png');
+  for (const twin of readdirSync(`${assets}kapak`).filter((name) => name.endsWith('-dar.png')))
     for (const file of [twin.replace('-dar', '-native'), twin.replace('-dar', '')])
       if ((await same(file, twin)) && (await same(dark(file), dark(twin)))) for (const name of [file, dark(file)]) unlinkSync(`${assets}kapak/${name}`);
 }
 
 const size = (folder: string): number =>
-  existsSync(folder) ? readdirSync(folder, { withFileTypes: true, recursive: true }).reduce((sum, entry) => sum + (entry.name.endsWith('.webp') ? statSync(`${entry.parentPath}/${entry.name}`).size : 0), 0) : 0;
+  existsSync(folder) ? readdirSync(folder, { withFileTypes: true, recursive: true }).reduce((sum, entry) => sum + (entry.name.endsWith('.png') ? statSync(`${entry.parentPath}/${entry.name}`).size : 0), 0) : 0;
 
 const browser = await chromium.launch(chromiumOptions);
 // Bilgisayarda başka işler de çalışır: aynı anda en çok üç sayfa.
 await Promise.all([worker(browser, () => jobs.shift()), worker(browser, () => jobs.shift()), worker(browser, () => jobs.pop())]);
 await dropTwins(await browser.newPage());
+if (!failed && only.length === 0 && !options.yalniz && !options.eksik)
+  for (const entry of readdirSync(assets, { withFileTypes: true, recursive: true })) {
+    const file = `${entry.parentPath}/${entry.name}`.replaceAll('//', '/');
+    if (entry.isFile() && entry.name.endsWith('.png') && !taken.has(file.slice(assets.length))) unlinkSync(file);
+  }
 await browser.close();
 served.close();
 const total = size(assets);
-console.log(`${written} görsel yazıldı. Çekilen görsellerin toplamı ${(total / 1e6).toFixed(2)} MB, sınır ${limit / 1e6} MB.`);
+console.log(`${written} görsel yazıldı. Çekilen görsellerin toplamı ${(total / 1e6).toFixed(2)} MB, sınır ${limit / 1e6} MB. En çok sapan renk ${worst.error.toFixed(2)}/255: ${worst.file}`);
 if (failed || total > limit) process.exitCode = 1;

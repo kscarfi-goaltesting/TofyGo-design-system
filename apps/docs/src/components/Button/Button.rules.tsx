@@ -1,4 +1,4 @@
-import { Button, Stack, Surface, TextField } from '@tofygo/ui';
+import { Button, Stack, Surface, TextField } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 export default {
@@ -38,12 +38,12 @@ export default {
   },
   'accent-on-dark': {
     do: (
-      <Surface tone="night" rounded>
+      <Surface tone="finale" rounded>
         <Button variant="accent">Press</Button>
       </Surface>
     ),
     dont: (
-      <Surface tone="morning" rounded>
+      <Surface tone="page" rounded>
         <Button variant="accent">Press</Button>
       </Surface>
     ),

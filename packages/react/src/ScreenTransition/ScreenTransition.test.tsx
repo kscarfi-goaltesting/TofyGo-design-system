@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { hasCharacter } from '@ds/brand';
 import { describe, expect, it, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
@@ -12,7 +13,7 @@ const screen = (key: string, extra: Partial<ScreenTransitionProps> = {}) => (
     </ScreenTransition>
   </div>
 );
-const box = (container: Element) => container.querySelector('.tg-screen-transition')!;
+const box = (container: Element) => container.querySelector('.ds-screen-transition')!;
 
 describe('ScreenTransition', () => {
   it('ilk ekran hareketsiz gelir ve odağı almaz', async () => {
@@ -79,7 +80,7 @@ describe('ScreenTransition', () => {
     expect(container.querySelector('[data-leaving]')!.textContent).toContain('Count 1');
   });
 
-  it('dar kapta yeni şehre Tofy ile geçilir, geniş kapta sayfa kayar', async () => {
+  it('dar kapta yeni şehre karakterle geçilir, geniş kapta sayfa kayar', async () => {
     const at = (key: string, width: number) => (
       <div style={{ width }}>
         <ScreenTransition screenKey={key} kind="city">
@@ -89,13 +90,15 @@ describe('ScreenTransition', () => {
     );
     const { container, update } = await render(at('one', 360));
     await update(at('two', 360));
-    expect(container.querySelector('[data-motion-name="pass-by"]')).not.toBeNull();
+    expect(container.querySelector('[data-motion-name="pass-by"]') !== null).toBe(hasCharacter);
+    // Yürüyecek karakter yoksa dar kapta da sayfa kayar.
+    expect(box(container).getAttribute('data-playing')).toBe(hasCharacter ? 'walk' : 'page');
     window.dispatchEvent(new PointerEvent('pointerdown'));
-    await expect.poll(() => container.querySelector('.tg-tofy-stage')).toBeNull();
+    await expect.poll(() => container.querySelector('.ds-character-stage')).toBeNull();
     await update(at('two', 700));
     await new Promise((done) => setTimeout(done, 100));
     await update(at('three', 700));
-    expect(container.querySelector('.tg-tofy-stage')).toBeNull();
+    expect(container.querySelector('.ds-character-stage')).toBeNull();
     expect(box(container).getAttribute('data-playing')).toBe('page');
   });
 });

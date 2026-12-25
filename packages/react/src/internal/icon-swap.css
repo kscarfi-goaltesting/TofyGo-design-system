@@ -1,0 +1,19 @@
+/* Aynı yerde duran iki ikon: biri silinir, öteki damga gibi oturur (`mark.css`). */
+.ds-icon-swap {
+  display: grid;
+  flex: none;
+  place-items: center;
+}
+
+.ds-icon-swap > * {
+  grid-area: 1 / 1;
+}
+
+.ds-icon-swap__first {
+  display: grid;
+  transition: opacity var(--ds-motion-fade);
+}
+
+.ds-icon-swap:where([data-swapped]) .ds-icon-swap__first {
+  opacity: var(--ds-opacity-hidden);
+}

@@ -1,7 +1,7 @@
 ---
 description: "Dokununca dönen büyük kelime kartı: önünde çizim ve kelime, arkasında anlamı ya da örnek cümlesi."
 icon: gamepad
-tone: mint
+tone: success
 keywords:
   - "FlashCard"
   - "dönen kart ezber kartı"
@@ -65,7 +65,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/flash-card/short-back-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/flash-card/short-back-yap.webp" alt="Yap: Arkada tek kısa cümle var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/flash-card/short-back-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/flash-card/short-back-yap.png" alt="Yap: Arkada tek kısa cümle var."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Arkada tek kısa cümle var.
@@ -75,7 +75,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/flash-card/short-back-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/flash-card/short-back-yapma.webp" alt="Yapma: Arkada üç cümlelik bir tanım var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/flash-card/short-back-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/flash-card/short-back-yapma.png" alt="Yapma: Arkada üç cümlelik bir tanım var."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Arkada üç cümlelik bir tanım var.
@@ -89,7 +89,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/flash-card/one-big-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/flash-card/one-big-yap.webp" alt="Yap: Ekranda tek kart var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/flash-card/one-big-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/flash-card/one-big-yap.png" alt="Yap: Ekranda tek kart var."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Ekranda tek kart var.
@@ -99,7 +99,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/flash-card/one-big-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/flash-card/one-big-yapma.webp" alt="Yapma: İki kart yan yana sıkışmış."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/flash-card/one-big-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/flash-card/one-big-yapma.png" alt="Yapma: İki kart yan yana sıkışmış."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** İki kart yan yana sıkışmış.
@@ -113,7 +113,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/flash-card/answer-behind-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/flash-card/answer-behind-yap.webp" alt="Yap: Anlam yalnızca arka yüzde."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/flash-card/answer-behind-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/flash-card/answer-behind-yap.png" alt="Yap: Anlam yalnızca arka yüzde."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Anlam yalnızca arka yüzde.
@@ -123,7 +123,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/flash-card/answer-behind-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/flash-card/answer-behind-yapma.webp" alt="Yapma: Türkçesi ön yüzde kelimeyle birlikte yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/flash-card/answer-behind-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/flash-card/answer-behind-yapma.png" alt="Yapma: Türkçesi ön yüzde kelimeyle birlikte yazıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Türkçesi ön yüzde kelimeyle birlikte yazıyor.
@@ -139,7 +139,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/flash-card/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/flash-card/parcalar.webp" alt="FlashCard bileşeninin numaralı parçaları: 1 Kart, 2 Çizim, 3 Kelime, 4 Dönme işareti, 5 Dinle butonu"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/flash-card/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/flash-card/parcalar.png" alt="FlashCard bileşeninin numaralı parçaları: 1 Kart, 2 Çizim, 3 Kelime, 4 Dönme işareti, 5 Dinle butonu"></picture></figure>
 
 {% endcolumn %}
 
@@ -426,7 +426,7 @@ export default function Example() {
 | --- | --- | --- | --- |
 | `text` (zorunlu) | `string` |  | Ön yüzdeki kelime. |
 | `back` (zorunlu) | `string` |  | Arka yüz: anlam ya da örnek cümle. |
-| `word` | `'apple' \| 'backpack' \| 'ball' \| 'bench' \| 'bicycle' \| 'boots' \| 'bottle' \| 'bread' \| 'bus' \| 'camera' \| 'cheese' \| 'clock' \| 'flower' \| 'hat' \| 'ice-cream' \| 'key' \| 'lamp' \| 'letter' \| 'map' \| 'orange' \| 'suitcase' \| 'tea' \| 'ticket' \| 'umbrella'` |  | TofyGo’nun kelime çizimi. |
+| `word` | `'letter' \| 'suitcase' \| 'map' \| 'apple' \| 'backpack' \| 'ball' \| 'bench' \| 'bicycle' \| 'boots' \| 'bottle' \| 'bread' \| 'bus' \| 'camera' \| 'cheese' \| 'clock' \| 'flower' \| 'hat' \| 'ice-cream' \| 'key' \| 'lamp' \| 'orange' \| 'tea' \| 'ticket' \| 'umbrella'` |  | Markanın hazır çizimi: `apple`. `source` verilirse o görünür. |
 | `source` | `ImageSource` |  | Kendi görseliniz. |
 | `backLang` | `'en' \| 'tr'` | `'en'` | Arka yüz Türkçeyse `tr`. |
 | `audio` | `AudioSource` |  | Kelimenin sesi. Verilirse kartta dinle butonu çıkar. |
@@ -460,11 +460,11 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
 | `audio-button.size.md` | 56 px | `size.control.lg` |
-| `flash-card.back.fill` | açık `#e3ddfc`, koyu `#2f1d52` | `tone.lilac.surface` |
-| `flash-card.back.paw` | açık `#d7cbf7`, koyu `#3a2462` | `tone.lilac.paw` |
+| `flash-card.back.emblem` | açık `#d7cbf7`, koyu `#3a2462` | `tone.calm.emblem` |
+| `flash-card.back.fill` | açık `#e3ddfc`, koyu `#2f1d52` | `tone.calm.surface` |
 | `flash-card.back-type` | Atkinson Hyperlegible Next 700, 28/1.2 | `type.number` |
-| `flash-card.front.fill` | açık `#ffecb3`, koyu `#4f390f` | `tone.sun.surface` |
-| `flash-card.front.paw` | açık `#ffe292`, koyu `#594112` | `tone.sun.paw` |
+| `flash-card.front.emblem` | açık `#ffe292`, koyu `#3a2462` | `tone.notice.emblem` |
+| `flash-card.front.fill` | açık `#ffecb3`, koyu `#2f1d52` | `tone.notice.surface` |
 | `flash-card.gap` | 16 px | `space.sm` |
 | `flash-card.height` | 400 px |  |
 | `flash-card.max-width` | 400 px |  |

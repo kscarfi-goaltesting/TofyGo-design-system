@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { CatIcon, PizzaIcon, RocketIcon } from '@tofygo/icons';
-import { Button, Chip, Stack, Text } from '@tofygo/ui';
+import { CatIcon, PizzaIcon, RocketIcon } from '@ds/icons';
+import { Button, Chip, Stack, Text } from '@ds/ui';
 
 const topics = [
   { id: 'animals', label: 'Animals', icon: CatIcon },

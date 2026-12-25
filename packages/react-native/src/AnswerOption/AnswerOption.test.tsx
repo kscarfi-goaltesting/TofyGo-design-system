@@ -1,7 +1,7 @@
 import { userEvent } from '@testing-library/react-native';
 import { StyleSheet } from 'react-native';
-import { answerOptionStatuses } from '@tofygo/core';
-import { getTokens } from '@tofygo/tokens/native';
+import { answerOptionStatuses } from '@ds/core';
+import { getTokens } from '@ds/tokens/native';
 import { render } from '../../test/render.tsx';
 import { AnswerOption } from './AnswerOption.tsx';
 
@@ -10,10 +10,10 @@ const user = userEvent.setup();
 describe('AnswerOption', () => {
   it('dokunuş cevaptır: kendi değerini haber verir', async () => {
     const onChoose = jest.fn();
-    const { getByRole, onSound } = await render(<AnswerOption value="apple" label="an apple" onChoose={onChoose} />);
+    const { getByRole, play } = await render(<AnswerOption value="apple" label="an apple" onChoose={onChoose} />);
     await user.press(getByRole('radio', { name: 'an apple' }));
     expect(onChoose.mock.calls).toEqual([['apple']]);
-    expect(onSound).toHaveBeenCalledWith('select');
+    expect(play).toHaveBeenCalledWith('select');
   });
 
   it('koyu temada bekleyen şık koyudur, sonuçlanan şıkkın ışığı yanar', async () => {

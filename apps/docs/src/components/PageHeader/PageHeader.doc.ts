@@ -11,10 +11,10 @@ export default {
   anatomy: {
     story: 'WithDescription',
     parts: [
-      { name: 'Geri', selector: '.tg-page-header__back .tg-icon-button', text: '`onBack` verilince çıkar.' },
-      { name: 'Başlık', selector: '.tg-heading', text: 'Sayfanın tek birinci düzey başlığı.' },
-      { name: 'Açıklama', selector: '.tg-page-header__description', text: 'İsteğe bağlı, tek kısa cümle.' },
-      { name: 'Yan iş', selector: '.tg-page-header__action .tg-icon-button', text: 'En fazla bir buton.' },
+      { name: 'Geri', selector: '.ds-page-header__back .ds-icon-button', text: '`onBack` verilince çıkar.' },
+      { name: 'Başlık', selector: '.ds-heading', text: 'Sayfanın tek birinci düzey başlığı.' },
+      { name: 'Açıklama', selector: '.ds-page-header__description', text: 'İsteğe bağlı, tek kısa cümle.' },
+      { name: 'Yan iş', selector: '.ds-page-header__action .ds-icon-button', text: 'En fazla bir buton.' },
     ],
   },
   rules: [

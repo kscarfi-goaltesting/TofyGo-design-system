@@ -1,5 +1,5 @@
 import { capitalize, formatNumber, joinList, plural } from '../logic/locale.ts';
-import { pawSkills, type PawSkill } from '../logic/paw-progress.ts';
+import { skillNames, type Skill } from '../names/skills.ts';
 
 const num = (value: number) => formatNumber(value, 'en');
 const counted = (count: number, one: string, many: string) => `${num(count)} ${plural(count, one, many)}`;
@@ -29,7 +29,8 @@ export const AvatarGroup = {
   more: (count: number) => `${num(count)} more ${plural(count, 'person', 'people')}`,
 };
 
-export const Logo = { alt: 'TofyGo' };
+/** Markanın adı buraya yazılmaz: `brands/<ad>/brand.json` içinden gelir. */
+export const Logo = { alt: 'Logo' };
 
 export const SplitView = {
   back: (list: string) => `Back to ${list}`,
@@ -41,7 +42,7 @@ export const Chip = {
 };
 
 export const Link = {
-  external: 'opens outside TofyGo',
+  external: 'opens outside the app',
   newTab: 'opens in a new tab',
 };
 
@@ -55,6 +56,12 @@ export const PullToRefresh = {
 };
 
 export const Toolbar = { more: 'More actions' };
+
+export const CopyButton = {
+  copied: 'Copied',
+  /** Butonun yanında görünür: yazı elle de alınabilir. */
+  failed: 'It did not copy. Select the text and copy it.',
+};
 
 // Form
 export const TextField = {
@@ -174,6 +181,52 @@ export const ThemeSwitch = { label: 'Theme', light: 'Light', dark: 'Dark', auto:
 
 export const NumberPad = { delete: 'Delete', submit: 'Check', empty: 'Empty' };
 
+export const Form = {
+  saving: 'Saving…',
+  saved: 'Saved.',
+  /** Zorunlu ama boş alan. Tarayıcının kendi cümlesi kişinin diline uymaz. */
+  required: 'Fill this in.',
+  failed: 'Not saved. What you wrote is still here. Try again.',
+};
+
+/** Hata sayısı. Bir hatada özet çizilmez, odak alana gider; yine de tek başına kullanılabilir. */
+export const ErrorSummary = { title: (count: number) => `${counted(count, 'thing', 'things')} to fix` };
+
+export const MultiSelect = {
+  placeholder: 'Pick one or more',
+  /** İlk seçimin yanında: "Reading, 2 more". */
+  more: (first: string, count: number) => `${first}, ${num(count)} more`,
+  selected: (count: number) => `${num(count)} picked`,
+  search: 'Search the list',
+  empty: 'No match. Try fewer letters.',
+  full: (max: number) => `You can pick up to ${num(max)}.`,
+};
+
+export const FilterBar = {
+  /** Dar kaptaki tek buton. */
+  open: (count: number) => (count === 0 ? 'Filters' : `Filters: ${num(count)}`),
+  /** Süzgecin butonu: "Skill: Reading". */
+  chosen: (filter: string, choice: string) => `${filter}: ${choice}`,
+  more: (choice: string, count: number) => `${choice}, ${num(count)} more`,
+  clear: 'Clear all',
+  cleared: 'All filters are clear.',
+};
+
+export const DateRangePicker = {
+  open: 'Open the calendar',
+  clear: 'Clear the dates',
+  start: 'First day',
+  end: 'Last day',
+  value: (start: string, end: string) => `${start} to ${end}`,
+  /** İlk gün seçilince söylenir ve takvimin üstünde yazar. */
+  pickStart: 'Pick the first day.',
+  pickEnd: 'Now pick the last day.',
+  incomplete: 'Pick both days.',
+  reversed: 'The last day comes before the first. Change one of them.',
+  presets: 'Quick picks',
+  days: (count: number) => counted(count, 'day', 'days'),
+};
+
 // Gezinme
 /** Menünün adı. SideNavigation da bunu kullanır. */
 export const NavigationBar = { label: 'Main' };
@@ -209,9 +262,18 @@ export const SkipLink = { content: 'Skip to content' };
 export const Toast = { region: 'Messages' };
 
 /** İkonun okunuşu. Banner ve Toast da bunu kullanır. */
-export const Alert = { info: 'Note', correct: 'Done', 'not-yet': 'Not yet', critical: 'Important' };
+export const Alert = { info: 'Note', correct: 'Done', 'not-yet': 'Not yet', danger: 'Important' };
 
 export const Tooltip = { label: 'More info' };
+
+/** Onay butonunun yazısı hazır değildir: ne yapacağını uygulama yazar. */
+export const AlertDialog = { failed: 'It did not work. Try again.' };
+
+export const CoachMark = {
+  position: (index: number, count: number) => `${index} of ${count}`,
+  next: 'Next',
+  done: 'Got it',
+};
 
 // Veri ve içerik
 export const Carousel = {
@@ -244,6 +306,21 @@ export const Table = {
   loading: 'Loading the table',
   empty: 'No rows yet.',
 };
+
+/** Anın sözü. Timeline da bunu kullanır. */
+export const Timestamp = {
+  now: 'Just now',
+  minutes: (count: number) => `${counted(count, 'minute', 'minutes')} ago`,
+  today: 'Today',
+  yesterday: 'Yesterday',
+  tomorrow: 'Tomorrow',
+  /** Gün ve saat birlikte: "Yesterday, 17:40". */
+  at: (day: string, time: string) => `${day}, ${time}`,
+};
+
+export const Timeline = { empty: 'The first event will show here.' };
+
+export const QRCode = { tooLong: 'This link is too long for a code. Use a shorter one.' };
 
 export const AudioPlayer = {
   play: 'Play',
@@ -339,16 +416,45 @@ export const AudioButton = {
 export const SpeakButton = {
   idle: 'Tap and speak',
   asking: 'One moment…',
-  listening: 'I’m listening.',
+  listening: 'Your turn. I’m listening.',
   processing: 'One moment…',
   heard: 'I heard you.',
   'not-heard': 'Let’s say it once more.',
   denied: 'The microphone is off. Let’s listen instead.',
   unavailable: 'Speaking is not ready here. Let’s listen.',
+  noisy: 'It’s loud here. Let’s find a quiet place.',
+  offline: 'No internet now. Let’s listen instead.',
+  slow: 'Let’s say it slowly.',
+  'other-way': 'That’s okay. Let’s try another way.',
   start: (text: string) => `Tap and say: ${text}`,
   stop: 'Tap when you finish',
   skip: 'Listen instead',
   help: 'A grown-up can turn it on.',
+};
+
+/** Ses ayarlarını hem çocuk hem yetişkin görür. */
+export const SoundSettings = {
+  effects: 'Sound effects',
+  effectsHint: 'Short sounds for taps and answers.',
+  haptics: 'Vibration',
+  hapticsHint: 'Small taps you can feel.',
+  music: 'Music',
+  musicHint: 'Quiet music between lessons.',
+  try: 'Try',
+  /** Dene butonunun okunuşu: "Try: Music". */
+  tryChannel: (channel: string) => `Try: ${channel}`,
+  /** Bu cihazda olmayan kanalın yanında yazar. */
+  unavailable: 'Not on this device.',
+  words: 'Words always play when you tap Listen.',
+};
+
+export const SoundWelcome = {
+  title: 'Do you want sounds?',
+  body: 'Tap to hear one first.',
+  try: 'Hear a sound',
+  on: 'Turn sounds on',
+  off: 'Not now',
+  later: 'You can change this later.',
 };
 
 // Oyun
@@ -406,14 +512,14 @@ export const HiddenObject = {
 export const GameCard = { done: 'Done' };
 
 // Yolculuk
-export const PawProgress = {
+export const SkillProgress = {
   reading: 'Reading',
   listening: 'Listening',
   speaking: 'Speaking',
   writing: 'Writing',
-  /** Dört parmağın tek cümlede okunuşu. */
-  summary: (done: readonly PawSkill[], city?: string) => {
-    const next = pawSkills.filter((skill) => !done.includes(skill));
+  /** Dört parçanın tek cümlede okunuşu. */
+  summary: (done: readonly Skill[], city?: string) => {
+    const next = skillNames.filter((skill) => !done.includes(skill));
     const parts = [done.length > 0 ? `${joinList(done, 'en')} done` : '', next.length > 0 ? `${joinList(next, 'en')} next` : ''];
     return `${city === undefined ? '' : `${city}. `}${capitalize(parts.filter(Boolean).join(', '), 'en')}.`;
   },
@@ -448,9 +554,9 @@ export const VisitedDays = {
   total: (count: number) => (count <= 0 ? 'Ready for day one.' : `${counted(count, 'day', 'days')} on the road`),
   week: 'This week',
   /** Gelinen gün. Gelinmeyen günde yalnızca günün adı okunur. */
-  visited: (day: string) => `${day}, paw print`,
+  visited: (day: string) => `${day}, visited`,
   today: (day: string) => `${day}, today`,
-  todayVisited: (day: string) => `${day}, today, paw print`,
+  todayVisited: (day: string) => `${day}, today, visited`,
 };
 
 export const InkCounter = {
@@ -458,41 +564,41 @@ export const InkCounter = {
   gained: (count: number, total: number) => `${num(count)} more ink ${plural(count, 'drop', 'drops')}. ${num(total)} in all.`,
 };
 
-// Tofy
-/** Tofy'nin duruşu, tek cümle: `[motion]`. */
-export const TofyStage = {
-  hello: 'Tofy smiles and waves.',
-  'peek-in': 'Tofy peeks over the edge.',
-  breathe: 'Tofy stands and smiles.',
-  listen: 'Tofy holds a paw to one ear.',
-  speak: 'Tofy is talking, paws open.',
-  point: 'Tofy points to one side.',
-  correct: 'Tofy smiles with joy.',
-  'not-yet': 'Tofy holds out a paw, smiling.',
-  think: 'Tofy thinks, paw on the chin.',
-  found: 'Tofy looks surprised and happy.',
-  stamp: 'Tofy presses a yellow paw print.',
-  'high-five': 'Tofy holds up a paw to high-five.',
-  jump: 'Tofy jumps with both paws up.',
-  walk: 'Tofy is walking.',
-  'pass-by': 'Tofy walks past, leaving paw prints.',
-  rest: 'Tofy sits and rests, eyes closed.',
-  passport: 'Tofy holds out a purple passport.',
-  suitcase: 'Tofy packs a purple suitcase.',
-  map: 'Tofy looks at a map.',
-  waiting: 'Tofy sits and looks up.',
-  reading: 'Tofy reads a purple book.',
-  writing: 'Tofy writes with a yellow pencil.',
-  sign: 'Tofy holds a blank sign.',
-  istanbul: 'Tofy holds up a simit.',
-  london: 'Tofy holds a purple umbrella.',
-  'new-york': 'Tofy holds a basketball.',
-  tokyo: 'Tofy holds a wrapped lunch.',
-  /** Dokununca selam veren Tofy'nin buton adı. */
-  greet: 'Say hi to Tofy',
+// Karakter
+/** Karakterin duruşu, tek cümle: `[motion]`. Markanın kendi cümleleri `character.json` içindedir. */
+export const CharacterStage = {
+  hello: 'The character smiles and waves.',
+  'peek-in': 'The character peeks over the edge.',
+  breathe: 'The character stands and smiles.',
+  listen: 'The character listens closely.',
+  speak: 'The character is talking.',
+  point: 'The character points to one side.',
+  correct: 'The character smiles with joy.',
+  'not-yet': 'The character reaches out, smiling.',
+  think: 'The character is thinking.',
+  found: 'The character looks surprised and happy.',
+  stamp: 'The character presses a stamp.',
+  'high-five': 'The character offers a high five.',
+  jump: 'The character jumps for joy.',
+  walk: 'The character is walking.',
+  'pass-by': 'The character walks past.',
+  rest: 'The character rests, eyes closed.',
+  passport: 'The character holds out a passport.',
+  suitcase: 'The character packs a suitcase.',
+  map: 'The character looks at a map.',
+  waiting: 'The character waits and looks up.',
+  reading: 'The character reads a book.',
+  writing: 'The character writes with a pencil.',
+  sign: 'The character holds a blank sign.',
+  istanbul: 'The character holds up a simit.',
+  london: 'The character holds an umbrella.',
+  'new-york': 'The character holds a basketball.',
+  tokyo: 'The character holds a wrapped lunch.',
+  /** Dokununca selam veren karakterin buton adı. */
+  greet: 'Say hi',
 };
 
-export const SpeechBubble = { says: 'Tofy says:' };
+export const SpeechBubble = { says: 'Hint:' };
 
 export const Celebration = {
   action: 'Continue',
@@ -500,11 +606,11 @@ export const Celebration = {
 };
 
 // Durum
-export const LoadingPaws = { title: 'Packing…', long: 'Still packing. You can wait or go back.' };
+export const LoadingState = { title: 'Getting ready…', long: 'Still getting ready. You can wait or go back.' };
 
 export const OfflineState = { title: 'No internet right now.', retry: 'Try again', retrying: 'Looking…' };
 
-export const DayDone = { day: 'That’s all for today!', break: 'Time for a break.', action: 'Bye, Tofy' };
+export const DayDone = { day: 'That’s all for today!', break: 'Time for a break.', action: 'Bye for now' };
 
 export const ParentGate = {
   title: 'Ask a grown-up',
@@ -524,16 +630,18 @@ export const ReportBars = { loading: 'Loading the numbers', empty: 'The bars sta
  * Bileşenlerin içinde duran bütün hazır metinler. Kaynak dil İngilizcedir; `tr.ts` aynı anahtarları taşır.
  * Öbek adı bileşenin adıdır, birden çok bileşende geçen sözler `common` içindedir.
  * Duruma göre değişen sözlerin anahtarı durumun adıdır: `messages.AnswerOption[status]`.
+ * Burada marka adı geçmez: markanın kendi sözleri `brands/<ad>/messages` içindedir ve bunların yerine geçer.
  */
-export const enMessages = {
+export const english = {
   common, AvatarGroup, Logo, SplitView, Chip, Link, PullToRefresh, Toolbar, TextField, SearchField, NumberInput, RangeSlider, Select, Combobox,
   Calendar, DatePicker, TimePicker, FileUpload, PasswordField, PinInput, TagInput, LanguageSwitch, ThemeSwitch, NumberPad, NavigationBar,
   SideNavigation, Breadcrumbs, Pagination, Stepper, SkipLink, Toast, Alert, Tooltip, Carousel, ProgressBar, DescriptionList, Table,
   AudioPlayer, VideoPlayer, QuestionHeader, ProcessFrames, AnswerGroup, AnswerOption, FeedbackBar, HintButton, LessonProgress, AudioButton,
-  SpeakButton, WordCard, FlashCard, MemoryTile, MatchPair, LetterTile, SpellRow, HiddenObject, GameCard, PawProgress, TaskStars, Stamp,
-  PassportPage, JourneyMap, VisitedDays, InkCounter, TofyStage, SpeechBubble, Celebration, LoadingPaws, OfflineState, DayDone, ParentGate,
-  ReportCard, ReportBars,
+  SpeakButton, WordCard, FlashCard, MemoryTile, MatchPair, LetterTile, SpellRow, HiddenObject, GameCard, SkillProgress, TaskStars, Stamp,
+  PassportPage, JourneyMap, VisitedDays, InkCounter, CharacterStage, SpeechBubble, Celebration, LoadingState, OfflineState, DayDone, ParentGate,
+  ReportCard, ReportBars, CopyButton, Form, ErrorSummary, MultiSelect, FilterBar, DateRangePicker, AlertDialog, CoachMark, Timestamp, Timeline,
+  QRCode, SoundSettings, SoundWelcome,
 };
 
 /** Hazır metinlerin tipi. Her dil aynı anahtarları taşır. */
-export type Messages = typeof enMessages;
+export type Messages = typeof english;

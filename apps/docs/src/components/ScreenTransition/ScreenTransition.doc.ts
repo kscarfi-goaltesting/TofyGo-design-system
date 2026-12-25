@@ -10,7 +10,7 @@ export default {
   ],
   anatomy: {
     story: 'Default',
-    parts: [{ name: 'Ekran', selector: '.tg-screen-transition__screen', text: 'Kendi zeminiyle gelen bütün sayfa. Geçişte iki tanesi yan yana durur.', frame: true }],
+    parts: [{ name: 'Ekran', selector: '.ds-screen-transition__screen', text: 'Kendi zeminiyle gelen bütün sayfa. Geçişte iki tanesi yan yana durur.', frame: true }],
   },
   rules: [
     { id: 'has-heading', do: 'Her ekranın bir başlığı var.', dont: 'Ekran başlıksız geliyor.', why: 'Odak yeni ekranın ilk başlığına gider. Başlık yoksa okuyucu nerede olduğunu söyleyemez.' },
@@ -52,5 +52,5 @@ export default {
       'Azaltılmış harekette hiçbir şey kaymaz, yeni ekran 150 ms içinde belirir. Tofy yürümez.',
     ],
   },
-  related: ['QuestionHeader', 'CityWindow', 'Celebration', 'TofyStage'],
+  related: ['QuestionHeader', 'CityWindow', 'Celebration', 'CharacterStage'],
 } satisfies ComponentDoc;

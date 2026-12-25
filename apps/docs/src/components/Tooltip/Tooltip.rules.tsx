@@ -1,5 +1,5 @@
-import { PrinterIcon } from '@tofygo/icons';
-import { IconButton, OverlayPreview, Stack, Text, TextField, Tooltip } from '@tofygo/ui';
+import { PrinterIcon } from '@ds/icons';
+import { IconButton, OverlayPreview, Stack, Text, TextField, Tooltip } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 const print = <IconButton icon={PrinterIcon} label="Print" variant="secondary" />;

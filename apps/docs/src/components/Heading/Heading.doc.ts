@@ -9,7 +9,7 @@ export default {
     { text: 'Öğretilen kelimeyse', use: 'WordCard' },
     { text: 'Yalnızca kalın yazılacak bir cümleyse', use: 'Text' },
   ],
-  anatomy: { story: 'Display', parts: [{ name: 'Başlık', selector: '.tg-heading', text: 'Baloo 2, kalın. Markanın sesi burada duyulur, bu yüzden azdır.' }] },
+  anatomy: { story: 'Display', parts: [{ name: 'Başlık', selector: '.ds-heading', text: 'Baloo 2, kalın. Markanın sesi burada duyulur, bu yüzden azdır.' }] },
   rules: [
     { id: 'one-big', do: 'Bir büyük başlık, altında sade yazı.', dont: 'Üst üste iki büyük başlık.', why: 'İkisi de bağırınca göz nereden başlayacağını bilemez.' },
     { id: 'name-not-sentence', do: 'Başlık kısa bir ad.', dont: 'Başlık uzun bir cümle.', why: 'Uzun başlık üç satıra iner, asıl iş ekranın altında kalır.' },

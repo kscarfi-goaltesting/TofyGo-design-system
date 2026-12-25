@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { cityNames } from '@tofygo/art';
-import { stampSizes } from '@tofygo/core';
-import { Button, Stack, Stamp, Surface } from '@tofygo/ui';
+import { cityNames } from '@ds/art';
+import { stampSizes } from '@ds/core';
+import { Button, Stack, Stamp, Surface } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const meta = {
@@ -23,7 +23,7 @@ function PressingDemo() {
   const [turn, setTurn] = useState(0);
   const city = cityNames[turn % cityNames.length]!;
   return (
-    <Surface tone="paper" rounded>
+    <Surface tone="record" rounded>
       <Stack gap="lg" align="center">
         <Stamp key={city} city={city} size="xl" animated />
         <Button variant="secondary" onPress={() => setTurn(turn + 1)}>
@@ -38,7 +38,7 @@ function PressingDemo() {
 export const Overview: Story = {
   render: () => (
     <Stack gap="lg" align="stretch">
-      <Surface tone="paper" rounded>
+      <Surface tone="record" rounded>
         <Stack gap="lg" align="center">
           {stampSizes.map((size) => (
             <Stack key={size} direction="horizontal" gap="lg" align="center" justify="center" wrap>

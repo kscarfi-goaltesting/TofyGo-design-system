@@ -1,7 +1,7 @@
 ---
 description: "Kısa, sıcak, dürüst. Sekiz yaşındaki çocuk da anlar."
 icon: comment
-tone: passport
+tone: brand
 keywords:
   - "çeviri"
   - "locale"
@@ -27,7 +27,7 @@ Her kutu bir kelimedir. Bir cümle bundan uzun olmaz.
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/temel/dil/adim-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/dil/adim-yap.webp" alt="Yap: Ne yapacağını söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/temel/dil/adim-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/dil/adim-yap.png" alt="Yap: Ne yapacağını söylüyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Ne yapacağını söylüyor.
@@ -37,7 +37,7 @@ Her kutu bir kelimedir. Bir cümle bundan uzun olmaz.
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/temel/dil/adim-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/dil/adim-yapma.webp" alt="Yapma: Yanlış olduğunu söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/temel/dil/adim-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/dil/adim-yapma.png" alt="Yapma: Yanlış olduğunu söylüyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Yanlış olduğunu söylüyor.
@@ -51,7 +51,7 @@ Her kutu bir kelimedir. Bir cümle bundan uzun olmaz.
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/temel/dil/buton-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/dil/buton-yap.webp" alt="Yap: Buton ne olacağını yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/temel/dil/buton-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/dil/buton-yap.png" alt="Yap: Buton ne olacağını yazıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Buton ne olacağını yazıyor.
@@ -61,7 +61,7 @@ Her kutu bir kelimedir. Bir cümle bundan uzun olmaz.
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/temel/dil/buton-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/dil/buton-yapma.webp" alt="Yapma: Buton yalnızca onay istiyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/temel/dil/buton-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/dil/buton-yapma.png" alt="Yapma: Buton yalnızca onay istiyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Buton yalnızca onay istiyor.
@@ -75,7 +75,7 @@ Her kutu bir kelimedir. Bir cümle bundan uzun olmaz.
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/temel/dil/mesaj-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/dil/mesaj-yap.webp" alt="Yap: Mesaj nasıl düzeltileceğini söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/temel/dil/mesaj-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/dil/mesaj-yap.png" alt="Yap: Mesaj nasıl düzeltileceğini söylüyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Mesaj nasıl düzeltileceğini söylüyor.
@@ -85,7 +85,7 @@ Her kutu bir kelimedir. Bir cümle bundan uzun olmaz.
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/temel/dil/mesaj-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/dil/mesaj-yapma.webp" alt="Yapma: Mesaj yalnızca hatayı bildiriyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/temel/dil/mesaj-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/dil/mesaj-yapma.png" alt="Yapma: Mesaj yalnızca hatayı bildiriyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Mesaj yalnızca hatayı bildiriyor.
@@ -99,9 +99,9 @@ Her kutu bir kelimedir. Bir cümle bundan uzun olmaz.
 ## Dili seçmek
 
 ```tsx
-<TofyProvider locale="tr">
+<AppProvider locale="tr">
   <App />
-</TofyProvider>
+</AppProvider>
 ```
 
 - Soru, şık ve öğretilen kelime İngilizce kalır; onları siz yazarsınız.

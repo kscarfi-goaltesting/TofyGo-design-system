@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { skeletonShapes } from '@tofygo/core';
+import { skeletonKinds } from '@ds/core';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { ListItem } from '../ListItem/ListItem.tsx';
 import { Text } from '../Text/Text.tsx';
@@ -10,7 +10,7 @@ describe('Skeleton', () => {
     const screen = await render(
       <>
         <Skeleton label="Loading reports" />
-        <Skeleton shape="row" testID="silent" />
+        <Skeleton kind="row" testID="silent" />
       </>,
     );
     const status = screen.getByRole('status');
@@ -26,7 +26,7 @@ describe('Skeleton', () => {
       <div style={{ width: 320 }}>
         <Skeleton count={1} testID="text-place" />
         <Text testID="text">Ready</Text>
-        <Skeleton shape="row" testID="row-place" />
+        <Skeleton kind="row" testID="row-place" />
         <ListItem testID="row" title="Class 4A" description="24 children" />
       </div>,
     );
@@ -38,8 +38,8 @@ describe('Skeleton', () => {
   it('hiçbir biçimi kıpırdamaz', async () => {
     const screen = await render(
       <>
-        {skeletonShapes.map((shape) => (
-          <Skeleton key={shape} shape={shape} />
+        {skeletonKinds.map((kind) => (
+          <Skeleton key={kind} kind={kind} />
         ))}
       </>,
     );

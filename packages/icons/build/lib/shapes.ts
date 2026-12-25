@@ -206,38 +206,6 @@ export function polygon(corners: readonly (readonly [x: number, y: number, r?: n
   return out;
 }
 
-export interface PawOptions {
-  rotate?: number;
-  /** Parmakların boyu. Küçük patide 1,5 birimlik boşluk kalsın diye küçülür; yerleri değişmez */
-  toe?: number;
-}
-
-/**
- * Markanın patisi: dört parmak ve yastık, `site/kit/pati` içindeki yerleriyle.
- * size: genişlik, birim. Dönen dizide önce dört parmak, sonra yastık vardır.
- */
-export function paw(cx: number, cy: number, size: number, { rotate = 0, toe = 1 }: PawOptions = {}): Segment[][] {
-  const k = size / 420; // kaynakta pati 30-450 arasında, 420 birim geniş
-  const m = place(k, rotate, cx, cy);
-  const at = (x: number, y: number, rx: number, ry: number, deg: number) =>
-    transformSegments(ellipse(x - 240, y - 199, rx * toe, ry * toe, deg), m);
-  return [
-    at(76, 160, 46, 54, -24),
-    at(182, 86, 44, 58, -6),
-    at(298, 86, 44, 58, 6),
-    at(404, 160, 46, 54, 24),
-    transformSegments(
-      transformSegments(
-        parsePath(
-          'M240 175c96 0 160 58 160 122 0 48-36 73-84 73-28 0-48-12-76-12s-48 12-76 12c-48 0-84-25-84-73 0-64 64-122 160-122z',
-        ),
-        [1, 0, 0, 1, -240, -199],
-      ),
-      m,
-    ),
-  ];
-}
-
 /** Alt yolların yönünü çevirir. Delik açmak için: içteki yol dıştakinin tersine döner. */
 export function reverse(segments: readonly Segment[]): Segment[] {
   return subpaths(segments).flatMap((sp) => {

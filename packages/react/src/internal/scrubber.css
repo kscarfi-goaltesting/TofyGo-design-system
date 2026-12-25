@@ -1,59 +1,59 @@
 /* İlerleme çubuğu. Topuz ve dolu kısım yalnızca `transform` ile yer değiştirir; gerçek kaydırıcı üstlerinde görünmez durur. */
-.tg-scrubber {
+.ds-scrubber {
   display: grid;
   min-inline-size: 0;
-  --_thumb: var(--tg-player-scrubber-thumb);
+  --_thumb: var(--ds-player-scrubber-thumb);
 }
 
 /* Topuzun rayı şerit kadar geniştir ve sağa kayar; `contain: layout` bu taşmayı sayfanın kaydırmasına çevirmez. */
-.tg-scrubber__lane {
+.ds-scrubber__lane {
   contain: layout;
   position: relative;
   display: grid;
   align-items: center;
-  block-size: var(--tg-player-scrubber-touch);
+  block-size: var(--ds-player-scrubber-touch);
 }
 
-.tg-scrubber__track {
+.ds-scrubber__track {
   grid-area: 1 / 1;
-  block-size: var(--tg-player-scrubber-track);
+  block-size: var(--ds-player-scrubber-track);
   overflow: hidden;
-  border-radius: var(--tg-radius-full);
-  background-color: var(--tg-player-scrubber-empty);
+  border-radius: var(--ds-radius-full);
+  background-color: var(--ds-player-scrubber-empty);
 }
 
 /* Dolu kısım topuzun ortasında biter. */
-.tg-scrubber__fill {
+.ds-scrubber__fill {
   display: block;
   block-size: 100%;
-  background-color: var(--tg-player-scrubber-full);
+  background-color: var(--ds-player-scrubber-full);
   transform: translateX(calc((var(--_ratio) - 1) * (100% - var(--_thumb)) - var(--_thumb) / 2));
 }
 
-.tg-scrubber__rail {
+.ds-scrubber__rail {
   grid-area: 1 / 1;
   transform: translateX(calc(var(--_ratio) * (100% - var(--_thumb))));
   pointer-events: none;
 }
 
-.tg-scrubber__thumb {
+.ds-scrubber__thumb {
   display: block;
   inline-size: var(--_thumb);
   block-size: var(--_thumb);
-  border-radius: var(--tg-radius-full);
-  background-color: var(--tg-player-scrubber-full);
-  transition: transform var(--tg-motion-press-out);
+  border-radius: var(--ds-radius-full);
+  background-color: var(--ds-player-scrubber-full);
+  transition: transform var(--ds-motion-press-out);
 }
 
-.tg-scrubber:where([data-dragging]) .tg-scrubber__thumb {
-  transform: scale(var(--tg-scale-lifted));
+.ds-scrubber:where([data-dragging]) .ds-scrubber__thumb {
+  transform: scale(var(--ds-scale-lifted));
 }
 
-.tg-scrubber:where([data-disabled]) .tg-scrubber__thumb {
-  background-color: var(--tg-player-scrubber-empty);
+.ds-scrubber:where([data-disabled]) .ds-scrubber__thumb {
+  background-color: var(--ds-player-scrubber-empty);
 }
 
-.tg-scrubber__input {
+.ds-scrubber__input {
   position: absolute;
   inset: 0;
   inline-size: 100%;
@@ -65,61 +65,61 @@
   touch-action: pan-y;
 }
 
-.tg-scrubber__input:disabled {
+.ds-scrubber__input:disabled {
   cursor: default;
 }
 
 /* Tarayıcının görünmez topuzu bizimkiyle aynı yerde durur, parmak topuzdan kaymaz. */
-.tg-scrubber__input::-webkit-slider-thumb {
+.ds-scrubber__input::-webkit-slider-thumb {
   inline-size: var(--_thumb);
   block-size: 100%;
   appearance: none;
 }
 
-.tg-scrubber__input::-moz-range-thumb {
+.ds-scrubber__input::-moz-range-thumb {
   inline-size: var(--_thumb);
   block-size: 100%;
   border: 0;
 }
 
-.tg-scrubber__input:focus-visible + .tg-scrubber__rail .tg-scrubber__thumb {
-  outline: var(--tg-line-width-focus) solid var(--tg-border-focus);
-  outline-offset: var(--tg-offset-focus);
+.ds-scrubber__input:focus-visible + .ds-scrubber__rail .ds-scrubber__thumb {
+  outline: var(--ds-line-width-focus) solid var(--ds-border-focus);
+  outline-offset: var(--ds-offset-focus);
 }
 
-.tg-scrubber__times {
+.ds-scrubber__times {
   display: flex;
   justify-content: space-between;
-  color: var(--tg-text-soft);
-  font: var(--tg-player-scrubber-time);
+  color: var(--ds-text-soft);
+  font: var(--ds-player-scrubber-time);
   font-variant-numeric: tabular-nums;
 }
 
-.tg-scrubber:where([data-inline]) {
+.ds-scrubber:where([data-inline]) {
   grid-template-columns: auto minmax(0, 1fr) auto;
-  gap: var(--tg-space-sm);
+  gap: var(--ds-space-sm);
   align-items: center;
 }
 
-.tg-scrubber:where([data-inline]) .tg-scrubber__times {
+.ds-scrubber:where([data-inline]) .ds-scrubber__times {
   display: contents;
 }
 
-.tg-scrubber:where([data-inline]) .tg-scrubber__times :where(span) {
-  color: var(--tg-text-default);
+.ds-scrubber:where([data-inline]) .ds-scrubber__times :where(span) {
+  color: var(--ds-text-default);
 }
 
-.tg-scrubber:where([data-inline]) .tg-scrubber__times :where(span:first-child) {
+.ds-scrubber:where([data-inline]) .ds-scrubber__times :where(span:first-child) {
   order: -1;
 }
 
 @media (forced-colors: active) {
-  .tg-scrubber__track {
-    border: var(--tg-line-width-control) solid CanvasText;
+  .ds-scrubber__track {
+    border: var(--ds-line-width-control) solid CanvasText;
   }
 
-  .tg-scrubber__fill,
-  .tg-scrubber__thumb {
+  .ds-scrubber__fill,
+  .ds-scrubber__thumb {
     forced-color-adjust: none;
     background-color: Highlight;
   }

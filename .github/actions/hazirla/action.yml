@@ -12,10 +12,8 @@ runs:
       with:
         node-version: 22
         cache: pnpm
+    # Kurulum, markaların token, çizim, ikon ve ses çıktılarını da üretir: depoda durmazlar.
     - run: pnpm install --frozen-lockfile
-      shell: bash
-    # Token çıktıları depoda durmaz, kaynaktan üretilir.
-    - run: pnpm tokens
       shell: bash
     - if: inputs.tarayici != ''
       run: pnpm exec playwright install --with-deps $TARAYICI

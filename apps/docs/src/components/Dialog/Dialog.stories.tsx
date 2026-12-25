@@ -1,25 +1,23 @@
 import { useState } from 'react';
-import { dialogSizes } from '@tofygo/core';
-import { TrashIcon } from '@tofygo/icons';
-import { Button, Dialog, OverlayPreview, Stack, Text, TextField } from '@tofygo/ui';
+import { dialogSizes } from '@ds/core';
+import { Button, Dialog, OverlayPreview, Stack, Text, TextField } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const actions = (
   <>
     <Button variant="secondary" size="md">
-      Keep class
+      Cancel
     </Button>
-    <Button variant="critical" size="md" icon={TrashIcon}>
-      Delete class
-    </Button>
+    <Button size="md">Save name</Button>
   </>
 );
+const field = <TextField label="Class name" defaultValue="Class 4B" />;
 
 const meta = {
   id: 'dialog',
   title: 'Bileşenler/Açılır katman/Dialog',
   component: Dialog,
-  args: { open: false, onOpenChange: () => {}, title: 'Delete Class 4B?', description: 'Its reports are deleted too. This cannot be undone.', actions },
+  args: { open: false, onOpenChange: () => {}, title: 'New name for Class 4B', description: 'Children see the new name.', children: field, actions },
   parameters: { center: true, audience: 'adult' },
 } satisfies Meta<typeof Dialog>;
 export default meta;
@@ -32,7 +30,7 @@ export const Default: Story = {
     return (
       <>
         <Button variant="secondary" onPress={() => setOpen(true)}>
-          Delete class
+          Rename class
         </Button>
         <Dialog
           {...args}
@@ -41,10 +39,10 @@ export const Default: Story = {
           actions={
             <>
               <Button variant="secondary" size="md" onPress={() => setOpen(false)}>
-                Keep class
+                Cancel
               </Button>
-              <Button variant="critical" size="md" icon={TrashIcon} onPress={() => setOpen(false)}>
-                Delete class
+              <Button size="md" onPress={() => setOpen(false)}>
+                Save name
               </Button>
             </>
           }
@@ -66,7 +64,7 @@ export const LongContent: Story = {
   },
 };
 
-/** Üç genişlik: karar, form ve açıklama. */
+/** Üç genişlik: kısa bilgi, form ve açıklama. */
 export const Overview: Story = {
   render: () => (
     <OverlayPreview>
@@ -77,11 +75,11 @@ export const Overview: Story = {
             open
             onOpenChange={() => {}}
             size={size}
-            title={size === 'sm' ? 'Delete Class 4B?' : size === 'md' ? 'Rename class' : 'What the report shows'}
-            description={size === 'sm' ? 'Its reports are deleted too. This cannot be undone.' : undefined}
-            actions={size === 'sm' ? actions : <Button size="md">{size === 'md' ? 'Save name' : 'Open report'}</Button>}
+            title={size === 'sm' ? 'Your class code' : size === 'md' ? 'New name for Class 4B' : 'What the report shows'}
+            description={size === 'sm' ? 'Children type RIVER-27 to join Class 4B.' : undefined}
+            actions={size === 'md' ? actions : <Button size="md">{size === 'sm' ? 'Copy code' : 'Open report'}</Button>}
           >
-            {size === 'md' && <TextField label="Class name" defaultValue="Class 4B" />}
+            {size === 'md' && field}
             {size === 'lg' && <Text>The report shows the tasks of this week, one skill at a time. It does not compare children.</Text>}
           </Dialog>
         ))}

@@ -19,7 +19,7 @@
     },
     "rest": {
       "$value": "{ref.opacity.40}",
-      "$description": "Dolmamış parmak: yazının renginde, soluk"
+      "$description": "Dolmamış parça: yazının renginde, soluk"
     }
   },
   "layer": {
@@ -56,14 +56,14 @@
   },
   "tilt": {
     "$type": "number",
-    "$description": "Eğim, derece. CSS'te `calc(var(--tg-tilt-mark) * 1deg)`.",
+    "$description": "Eğim, derece. CSS'te `calc(var(--ds-tilt-mark) * 1deg)`.",
     "stamp": {
       "$value": "{ref.angle.9}",
       "$description": "Damganın en çok döndüğü açı, iki yöne"
     },
-    "paw": {
+    "emblem": {
       "$value": "{ref.angle.16}",
-      "$description": "Dev pati izinin duruşu"
+      "$description": "Dev amblemin duruşu"
     }
   },
   "scale": {
@@ -75,11 +75,11 @@
     },
     "lifted": {
       "$value": "{ref.scale.112}",
-      "$description": "Parmak, damla ya da çizim kalkınca"
+      "$description": "Amblemin parçası, damla ya da çizim kalkınca"
     },
     "pressed": {
       "$value": "{ref.scale.92}",
-      "$description": "Parmak basınca"
+      "$description": "Amblemin parçası basınca"
     },
     "stamp": {
       "$value": "{ref.scale.140}",
@@ -89,9 +89,20 @@
       "$value": "{ref.scale.96}",
       "$description": "Damga basınca sayfa birlikte esner"
     },
+    "layer": {
+      "$value": "{ref.scale.96}",
+      "$description": "Açılır katman bu boyuttan büyür, kapanırken ona döner"
+    },
     "rest": {
       "$value": "{ref.scale.80}",
-      "$description": "Dolmamış parmak bekler"
+      "$description": "Dolmamış parça bekler"
+    }
+  },
+  "pill": {
+    "room": {
+      "$type": "number",
+      "$value": 0.125,
+      "$description": "Hap biçimde iki yana eklenen pay, kontrol boyunun oranı: yuvarlak uç yazıya yaklaşmaz"
     }
   },
   "sound": {
@@ -128,34 +139,6 @@
     "tap": {
       "$value": "{ref.loudness.minus-38}",
       "$description": "Küçük dokunuş"
-    }
-  },
-  "haptic": {
-    "$type": "string",
-    "$description": "Titreşim türü. Varsayılan kapalıdır.",
-    "tap": {
-      "$value": "selection",
-      "$description": "Küçük bir seçimde"
-    },
-    "press": {
-      "$value": "impact-light",
-      "$description": "Ana butona basınca"
-    },
-    "correct": {
-      "$value": "notification-success",
-      "$description": "Doğru cevapta"
-    },
-    "not-yet": {
-      "$value": "impact-light",
-      "$description": "Uyarı titreşimi değil: yanlış cevap cezalandırılmaz"
-    },
-    "stamp": {
-      "$value": "impact-heavy",
-      "$description": "Damga basılınca"
-    },
-    "celebrate": {
-      "$value": "notification-success",
-      "$description": "Görev ya da şehir bitince"
     }
   }
 }

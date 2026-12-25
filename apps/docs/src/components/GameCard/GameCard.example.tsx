@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { FlashcardsIcon, HiddenObjectsIcon, MemoryGameIcon, SpellSprintIcon } from '@tofygo/icons';
-import { GameCard, Grid, Heading, Stack } from '@tofygo/ui';
+import { FlashcardsIcon, HiddenObjectsIcon, MemoryGameIcon, SpellSprintIcon } from '@ds/icons';
+import { GameCard, Grid, Heading, Stack } from '@ds/ui';
 
 const games = [
   { id: 'flashcards', title: 'Flashcards', description: 'Turn a card.', icon: FlashcardsIcon },

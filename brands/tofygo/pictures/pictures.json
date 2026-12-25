@@ -1,0 +1,404 @@
+{
+  "cities": {
+    "cairo": {
+      "name": "Cairo",
+      "nameTr": "Kahire",
+      "country": "Egypt",
+      "countryTr": "Mısır",
+      "alt": "A sailing boat on the river. Two palm trees.",
+      "altTr": "Nehirde bir yelkenli, iki palmiye.",
+      "time": "noon",
+      "ground": "welcome",
+      "focusX": 0.66,
+      "map": {
+        "x": 0.541,
+        "y": 0.446
+      }
+    },
+    "istanbul": {
+      "name": "Istanbul",
+      "nameTr": "İstanbul",
+      "country": "Türkiye",
+      "countryTr": "Türkiye",
+      "alt": "A ferry at the pier. Narrow houses on the hill.",
+      "altTr": "Vapur iskelede, yokuşta dar evler.",
+      "time": "morning",
+      "ground": "accent",
+      "focusX": 0.479,
+      "map": {
+        "x": 0.536,
+        "y": 0.359
+      }
+    },
+    "lisbon": {
+      "name": "Lisbon",
+      "nameTr": "Lizbon",
+      "country": "Portugal",
+      "countryTr": "Portekiz",
+      "alt": "A tram in a narrow street. Flowers on a balcony.",
+      "altTr": "Dar sokakta bir tramvay, balkonda saksı.",
+      "time": "morning",
+      "ground": "accent",
+      "focusX": 0.62,
+      "map": {
+        "x": 0.43,
+        "y": 0.386
+      }
+    },
+    "london": {
+      "name": "London",
+      "nameTr": "Londra",
+      "country": "United Kingdom",
+      "countryTr": "Birleşik Krallık",
+      "alt": "A row of houses in the rain. One umbrella.",
+      "altTr": "Yağmurda sıra evler, bir şemsiye.",
+      "time": "noon",
+      "ground": "welcome",
+      "focusX": 0.5415,
+      "map": {
+        "x": 0.46,
+        "y": 0.297
+      }
+    },
+    "new-york": {
+      "name": "New York",
+      "nameTr": "New York",
+      "country": "United States",
+      "countryTr": "Amerika Birleşik Devletleri",
+      "alt": "A train above brick houses.",
+      "altTr": "Tuğla evlerin üstünden geçen tren.",
+      "time": "afternoon",
+      "ground": "record",
+      "focusX": 0.392,
+      "map": {
+        "x": 0.253,
+        "y": 0.354
+      }
+    },
+    "rio": {
+      "name": "Rio de Janeiro",
+      "nameTr": "Rio de Janeiro",
+      "country": "Brazil",
+      "countryTr": "Brezilya",
+      "alt": "Coconuts on a stand. A hill behind.",
+      "altTr": "Tezgâhta hindistan cevizleri, arkada bir tepe.",
+      "time": "afternoon",
+      "ground": "record",
+      "focusX": 0.5,
+      "map": {
+        "x": 0.317,
+        "y": 0.744
+      }
+    },
+    "seoul": {
+      "name": "Seoul",
+      "nameTr": "Seul",
+      "country": "South Korea",
+      "countryTr": "Güney Kore",
+      "alt": "A food cart under the moon.",
+      "altTr": "Ay ışığında bir yemek arabası.",
+      "time": "evening",
+      "ground": "finale",
+      "focusX": 0.52,
+      "map": {
+        "x": 0.854,
+        "y": 0.41
+      }
+    },
+    "tokyo": {
+      "name": "Tokyo",
+      "nameTr": "Tokyo",
+      "country": "Japan",
+      "countryTr": "Japonya",
+      "alt": "Evening shops. One bicycle.",
+      "altTr": "Akşam dükkânları, bir bisiklet.",
+      "time": "evening",
+      "ground": "finale",
+      "focusX": 0.411,
+      "map": {
+        "x": 0.894,
+        "y": 0.418
+      }
+    }
+  },
+  "firstCities": [
+    "istanbul",
+    "london",
+    "new-york",
+    "tokyo"
+  ],
+  "dayTimes": [
+    "morning",
+    "noon",
+    "afternoon",
+    "evening"
+  ],
+  "scenes": {
+    "cairo": {
+      "alt": "A juice stand in front. A sailing boat on the river.",
+      "altTr": "Meyve suyu tezgâhı önde, nehirde bir yelkenli."
+    },
+    "istanbul": {
+      "alt": "A tea stand in front. A ferry in the middle. A tower far behind.",
+      "altTr": "Çay tezgâhı önde, vapur ortada, kule en arkada."
+    },
+    "lisbon": {
+      "alt": "A pastry stand in front. A tram comes down the street.",
+      "altTr": "Tatlı tezgâhı önde, yokuştan inen tramvay ortada, nehir arkada."
+    },
+    "london": {
+      "alt": "A row of houses in the rain. A red post box.",
+      "altTr": "Yağmurda sıra evler, önde bir posta kutusu ve otobüs."
+    },
+    "new-york": {
+      "alt": "A train above the street. A fruit shop below.",
+      "altTr": "Ufukta binalar, ortada yüksekten geçen tren, önde bir manav."
+    },
+    "rio": {
+      "alt": "A coconut stand in front. A cable car far away.",
+      "altTr": "Kaldırımda bir tezgâh ve iki tabure, uzakta küçük bir teleferik."
+    },
+    "seoul": {
+      "alt": "A food cart in the evening. Towers far behind.",
+      "altTr": "Sokak arabasından buhar yükseliyor, arkada kiremit çatılar ve kuleler."
+    },
+    "tokyo": {
+      "alt": "A small shop at night. Yellow light in every window.",
+      "altTr": "Gece küçük bir dükkân, her pencerede sarı ışık yanıyor."
+    },
+    "night-train": {
+      "alt": "A night train. A city in the window.",
+      "altTr": "Gece treninin içi, pencerede bir şehir."
+    },
+    "world-map": {
+      "alt": "A map of the world.",
+      "altTr": "Sınırsız ve yazısız dünya haritası."
+    }
+  },
+  "sceneAspectRatio": 1.7768331562167907,
+  "stampOutline": "M200 6C332 6 394 68 394 200C394 332 332 394 200 394C68 394 6 332 6 200C6 68 68 6 200 6Z",
+  "words": {
+    "apple": {
+      "en": "apple",
+      "tr": "elma",
+      "alt": "A red apple."
+    },
+    "backpack": {
+      "en": "backpack",
+      "tr": "sırt çantası",
+      "alt": "A purple backpack."
+    },
+    "ball": {
+      "en": "ball",
+      "tr": "top",
+      "alt": "A football."
+    },
+    "bench": {
+      "en": "bench",
+      "tr": "bank",
+      "alt": "A yellow bench."
+    },
+    "bicycle": {
+      "en": "bicycle",
+      "tr": "bisiklet",
+      "alt": "A purple bicycle with a basket."
+    },
+    "boots": {
+      "en": "boots",
+      "tr": "çizme",
+      "alt": "Yellow rain boots."
+    },
+    "bottle": {
+      "en": "bottle",
+      "tr": "matara",
+      "alt": "A water bottle."
+    },
+    "bread": {
+      "en": "bread",
+      "tr": "ekmek",
+      "alt": "A loaf of bread."
+    },
+    "bus": {
+      "en": "bus",
+      "tr": "otobüs",
+      "alt": "A purple bus."
+    },
+    "camera": {
+      "en": "camera",
+      "tr": "fotoğraf makinesi",
+      "alt": "A purple camera."
+    },
+    "cheese": {
+      "en": "cheese",
+      "tr": "peynir",
+      "alt": "A piece of cheese."
+    },
+    "clock": {
+      "en": "clock",
+      "tr": "saat",
+      "alt": "A purple alarm clock."
+    },
+    "flower": {
+      "en": "flower",
+      "tr": "çiçek",
+      "alt": "A flower in a purple pot."
+    },
+    "hat": {
+      "en": "hat",
+      "tr": "şapka",
+      "alt": "A yellow hat with a flower."
+    },
+    "ice-cream": {
+      "en": "ice cream",
+      "tr": "dondurma",
+      "alt": "An ice cream cone."
+    },
+    "key": {
+      "en": "key",
+      "tr": "anahtar",
+      "alt": "A yellow key with a purple tag."
+    },
+    "lamp": {
+      "en": "lamp",
+      "tr": "sokak lambası",
+      "alt": "A street lamp."
+    },
+    "letter": {
+      "en": "letter",
+      "tr": "mektup",
+      "alt": "A letter with a heart."
+    },
+    "map": {
+      "en": "map",
+      "tr": "harita",
+      "alt": "A folded map with a path."
+    },
+    "orange": {
+      "en": "orange",
+      "tr": "portakal",
+      "alt": "Half an orange."
+    },
+    "suitcase": {
+      "en": "suitcase",
+      "tr": "valiz",
+      "alt": "A purple suitcase."
+    },
+    "tea": {
+      "en": "tea",
+      "tr": "çay",
+      "alt": "A cup of hot tea."
+    },
+    "ticket": {
+      "en": "ticket",
+      "tr": "bilet",
+      "alt": "A train ticket."
+    },
+    "umbrella": {
+      "en": "umbrella",
+      "tr": "şemsiye",
+      "alt": "A purple and yellow umbrella."
+    }
+  },
+  "neighbours": {
+    "child-on-bicycle": {
+      "alt": "A child rides a bicycle.",
+      "altTr": "Bisiklete binen bir çocuk."
+    },
+    "father-and-child": {
+      "alt": "A child sits on his father’s shoulders.",
+      "altTr": "Babasının omzunda oturan bir çocuk."
+    },
+    "girl-with-umbrella": {
+      "alt": "A girl in a wheelchair holds an umbrella.",
+      "altTr": "Tekerlekli sandalyede, elinde şemsiye olan bir kız."
+    },
+    "grandfather-reading": {
+      "alt": "A grandfather reads on a bench.",
+      "altTr": "Bankta kitap okuyan bir dede."
+    },
+    "grandmother-with-flowers": {
+      "alt": "A grandmother waters a plant.",
+      "altTr": "Çiçek sulayan bir nine."
+    },
+    "teen-with-ball": {
+      "alt": "A teenager holds a basketball.",
+      "altTr": "Elinde basketbol topu olan bir genç."
+    },
+    "woman-at-market": {
+      "alt": "A woman counts coins at the market.",
+      "altTr": "Pazarda para sayan bir kadın."
+    },
+    "woman-with-bread": {
+      "alt": "A woman carries bread.",
+      "altTr": "Ekmek alan bir kadın."
+    }
+  },
+  "teaching": {
+    "ant-nest": {
+      "alt": "An ant nest under the ground. It has rooms and tunnels.",
+      "altTr": "Toprağın altında odaları ve tünelleri olan bir karınca yuvası."
+    },
+    "greenhouse": {
+      "alt": "A gardener and a girl with plants.",
+      "altTr": "Bir serada bahçıvan ve kız bitkilerin yanında."
+    },
+    "museum": {
+      "alt": "A family in a museum. A large statue.",
+      "altTr": "Müzede bir aile, büyük bir heykelin önünde duruyor."
+    },
+    "station": {
+      "alt": "Five people are on a platform. A green train is behind them.",
+      "altTr": "Peronda beş kişi var, arkada yeşil bir tren duruyor."
+    },
+    "telescope": {
+      "alt": "It is night. A boy is at a telescope. His grandfather is with him.",
+      "altTr": "Gece bir terasta çocuk teleskobun başında, dedesi yanında."
+    },
+    "lake-van-1": {
+      "alt": "A green valley. A mountain and a river.",
+      "altTr": "Yeşil bir vadide bir dağ ve bir nehir.",
+      "caption": "Long ago, a river flowed past a volcano.",
+      "captionTr": "Çok eskiden bir yanardağın yanından bir nehir akıyordu."
+    },
+    "lake-van-2": {
+      "alt": "The same valley. Something orange comes down the mountain.",
+      "altTr": "Aynı vadi. Dağdan turuncu bir şey iniyor.",
+      "caption": "The volcano erupted. Lava blocked the river.",
+      "captionTr": "Yanardağ patladı. Lavlar nehrin önünü kapattı."
+    },
+    "lake-van-3": {
+      "alt": "The same valley. The river stops behind something grey.",
+      "altTr": "Aynı vadi. Nehir gri bir şeyin arkasında duruyor.",
+      "caption": "The lava cooled and became rock. Water collected behind it.",
+      "captionTr": "Lavlar soğuyup taşa dönüştü. Taşın arkasında su birikti."
+    },
+    "lake-van-4": {
+      "alt": "The same valley. The mountain is lower. The water is wide.",
+      "altTr": "Aynı vadi. Dağ alçalmış, su genişlemiş.",
+      "caption": "The top of the volcano fell in. Over time, the water became Lake Van.",
+      "captionTr": "Yanardağın tepesi çöktü. Biriken su, çok uzun zamanda bir göle dönüştü: Van Gölü."
+    }
+  },
+  "teachingSeries": {
+    "lake-van": [
+      "lake-van-1",
+      "lake-van-2",
+      "lake-van-3",
+      "lake-van-4"
+    ]
+  },
+  "patterns": [
+    "day",
+    "night"
+  ],
+  "windows": [
+    "empty",
+    "tofy",
+    "tofy-light-pad"
+  ],
+  "arrows": [
+    "straight",
+    "curved",
+    "short"
+  ]
+}

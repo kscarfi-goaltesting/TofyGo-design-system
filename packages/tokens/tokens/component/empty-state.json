@@ -20,16 +20,10 @@
     "radius": {
       "$type": "dimension",
       "md": {
-        "$value": {
-          "value": 28,
-          "unit": "px"
-        }
+        "$value": "{radius.place.lg}"
       },
       "lg": {
-        "$value": {
-          "value": 40,
-          "unit": "px"
-        }
+        "$value": "{radius.place.2xl}"
       }
     },
     "gap": {
@@ -51,7 +45,7 @@
     },
     "border": {
       "$type": "color",
-      "$value": "{border.empty-stamp}",
+      "$value": "{border.placeholder}",
       "$description": "Kesik çizgi: burası doldurulacak"
     }
   }

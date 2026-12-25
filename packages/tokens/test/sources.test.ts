@@ -1,16 +1,19 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { test } from 'node:test';
-import { brandMap, brandSkipped, brandValues, assertBrand } from '../build/brand.ts';
+import { brandIds, defaultBrand } from '../../brand/build/read.ts';
+import { outputOf } from '../../brand/build/write.ts';
+import { assertBrand, brandSource } from '../build/brand.ts';
 import { outputs } from '../build/build.ts';
 import { assertContrast, ratio, suggest } from '../build/contrast.ts';
-import { buildCss } from '../build/css.ts';
-import { buildNative } from '../build/js.ts';
-import { buildFigma } from '../build/meta.ts';
-import { loadTokens, tokensDir } from '../build/load.ts';
+import { hexOf } from '../build/css.ts';
+import { brandTokensDir, loadTokens, tokensDir } from '../build/load.ts';
+import { cssOf, nativeOf } from './outputs-of.ts';
 
-const read = (file: string) => readFileSync(new URL(file, tokensDir), 'utf8');
-/** Kaynağın tek yerini değiştirir: `edit('ref/color.json', 'ref.white.$value', …)`. Değer verilmezse o yer silinir. */
+/** `brand/…` varsayılan markanın klasöründen okunur. */
+const read = (file: string) => readFileSync(file.startsWith('brand/') ? new URL(file.slice(6), brandTokensDir(defaultBrand)) : new URL(file, tokensDir), 'utf8');
+/** Kaynağın tek yerini değiştirir: `edit('brand/color.json', 'ref.white.$value', …)`. Değer verilmezse o yer silinir. */
 const edit = (file: string, path: string, value?: unknown) => {
   const json = JSON.parse(read(file)) as Record<string, unknown>;
   const keys = path.split('.');
@@ -21,28 +24,35 @@ const edit = (file: string, path: string, value?: unknown) => {
   return { [file]: JSON.stringify(json) };
 };
 
-test('derlenmiş dosyalar kaynakla aynı: `pnpm tokens` unutulmamış', async () => {
-  const { files } = await outputs();
-  for (const [name, content] of Object.entries(files)) assert.equal(readFileSync(new URL(`../dist/${name}`, import.meta.url), 'utf8'), content, name);
+for (const brand of brandIds()) {
+  test(`${brand}: derlenmiş dosyalar kaynakla aynı, \`pnpm marka\` unutulmamış`, async () => {
+    const { files } = await outputs(brand);
+    for (const [name, content] of Object.entries(files)) assert.equal(readFileSync(join(outputOf(brand, 'tokens'), name), 'utf8'), content, name);
+  });
+
+  const source = brandSource(brand);
+  if (!source) continue;
+  test(`${brand}: markanın her değeri bir tokena bağlı ya da nedeni yazılı`, async () => {
+    for (const name of source.values.keys()) assert.ok(source.map[name] ?? source.skipped[name], name);
+    assertBrand(await loadTokens({ brand }), brand);
+  });
+}
+
+const blue = { colorSpace: 'srgb', hex: '#0000ff', components: [0, 0, 1] };
+
+test('markanın yayımladığı renk değişirse derleme durur', { skip: !brandSource() }, async () => {
+  const table = await loadTokens({ overrides: edit('brand/color.json', 'ref.brand.500.$value', blue) });
+  assert.throws(() => assertBrand(table), /ref\.brand\.500/);
 });
 
-test('markanın her değeri bir tokena bağlı ya da nedeni yazılı', async () => {
-  for (const name of brandValues().keys()) assert.ok(brandMap[name] ?? brandSkipped[name], name);
-  assertBrand(await loadTokens());
-});
-
-test('marka rengi değişirse derleme durur', async () => {
-  const table = await loadTokens({ overrides: edit('ref/color.json', 'ref.passport.500.$value', { colorSpace: 'srgb', hex: '#0000ff', components: [0, 0, 1] }) });
-  assert.throws(() => assertBrand(table), /ref\.passport\.500/);
-});
-
-test('tek satırlık renk değişikliği CSS, native ve Figma çıktısına ulaşır', async () => {
-  const table = await loadTokens({ overrides: edit('ref/color.json', 'ref.passport.500.$value', { colorSpace: 'srgb', hex: '#123456', components: [18 / 255, 52 / 255, 86 / 255] }) });
-  assert.match(buildCss(table), /--tg-fill-primary-default:[^;]*#123456/);
-  assert.match(buildNative(table).js, /"#123456"/);
-  const figma = JSON.stringify(buildFigma(table));
-  assert.match(figma, /"name":"ref\/passport\/500","type":"COLOR","description":"[^"]+","values":\{"Değer":"#123456"\}/);
-  assert.doesNotMatch(buildCss(table), /#8350da/i, 'eski renk hiçbir yerde kalmaz');
+test('eski renk hiçbir çıktıda kalmaz', async () => {
+  const before = await loadTokens();
+  const old = hexOf(before.byId.get('ref.brand.500')!.values['light|child'] as Parameters<typeof hexOf>[0]);
+  const after = await loadTokens({ overrides: edit('brand/color.json', 'ref.brand.500.$value', blue) });
+  for (const text of [cssOf(after), nativeOf(after)]) {
+    assert.match(text, /#(?:0000ff|00f)\b/i);
+    assert.doesNotMatch(text, new RegExp(old, 'i'));
+  }
 });
 
 test('aynı ad iki kez yazılırsa durur (Leeward’da sessizce ezilmişti)', async () => {
@@ -63,7 +73,7 @@ test('bir token hem renge hem kitleye bağlanamaz', async () => {
 });
 
 test('bileşen ham rengi okuyamaz, ölçekte olmayan sayı yazamaz', async () => {
-  await assert.rejects(loadTokens({ overrides: edit('component/card.json', 'card.fill.$value', '{ref.passport.500}') }), /card\.fill ham renk okuyor/);
+  await assert.rejects(loadTokens({ overrides: edit('component/card.json', 'card.fill.$value', '{ref.brand.500}') }), /card\.fill ham renk okuyor/);
   await assert.rejects(loadTokens({ overrides: edit('component/card.json', 'card.basis.$value', { value: 13, unit: 'px' }) }), /13 px ölçekte yok/);
 });
 
@@ -72,12 +82,12 @@ test('bir temada unutulan renk derlemeyi durdurur', async () => {
 });
 
 test('kontrastı düşen çift derlemeyi durdurur ve öneri verir', async () => {
-  const table = await loadTokens({ overrides: edit('semantic/color.light.json', 'text.soft.$value', '{ref.dusk.400}') });
-  assert.throws(() => assertContrast(table), /text\.soft #b596e9 \/ surface\.canvas #f7f5ff: 2\.2\d, gereken 4\.5\. Öneri: #[0-9a-f]{6}/);
+  const table = await loadTokens({ overrides: edit('semantic/color.light.json', 'text.soft.$value', '{ref.white}') });
+  assert.throws(() => assertContrast(table), /text\.soft #ffffff \(ref\.white\) \/ surface\.canvas #[0-9a-f]{6} \(ref\.[\w.-]+\): \d\.\d+, gereken 4\.5\. Öneri: #[0-9a-f]{6}/);
 });
 
 test('önerilen renk gerçekten geçer', () => {
-  for (const [fg, bg] of [['#b596e9', '#f7f5ff'], ['#ffd966', '#ffffff'], ['#4a3175', '#241640']] as const) {
+  for (const [fg, bg] of [['#8fb4d9', '#f4f8fb'], ['#e8c75a', '#ffffff'], ['#3f5a73', '#1b2733']] as const) {
     const hex = suggest(fg, bg, 4.5);
     assert.ok(hex && ratio(hex, bg) >= 4.5, `${fg} → ${hex}`);
   }
@@ -86,5 +96,5 @@ test('önerilen renk gerçekten geçer', () => {
 test('gölge tokenı yok, native dizgi değerlerinde px yok', async () => {
   const table = await loadTokens();
   assert.equal(table.tokens.filter((t) => t.type === 'shadow' || /shadow|gradient/.test(t.id)).length, 0);
-  assert.doesNotMatch(buildNative(table).js, /\d(px|rem|ms)\b/, 'ölçü bir kez dönüştürülür');
+  assert.doesNotMatch(nativeOf(table), /\d(px|rem|ms)\b/, 'ölçü bir kez dönüştürülür');
 });

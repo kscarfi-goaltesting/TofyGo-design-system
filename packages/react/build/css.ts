@@ -3,27 +3,34 @@ import { createRequire } from 'node:module';
 import { dirname, resolve } from 'node:path';
 import postcss from 'postcss';
 import { transform } from 'lightningcss';
-import tofygoTokens from '@tofygo/tokens/postcss';
+import dsTokens from '@ds/tokens/postcss';
 
 const require = createRequire(import.meta.url);
-const srcDir = resolve(dirname(new URL(import.meta.url).pathname), '../src');
-const outDir = resolve(dirname(new URL(import.meta.url).pathname), '../dist');
+const srcDir = resolve(import.meta.dirname, '../src');
+const outDir = resolve(import.meta.dirname, '../dist');
 
-/** `@import` satırlarını elle birleştirir: hepsi yerel dosya ya da `@tofygo/tokens`'in derlenmiş CSS'i. */
-function inline(css: string, base: string, seen: Set<string>): string {
+/** `@import` satırlarını elle birleştirir: hepsi yerel dosya ya da `@ds/tokens`'in derlenmiş CSS'i. */
+function inline(css: string, base: string, seen: Set<string>, tokens?: string): string {
   return css.replace(/@import\s+['"]([^'"]+)['"];?/g, (_, spec: string) => {
-    const path = spec.startsWith('.') ? resolve(base, spec) : require.resolve(spec);
+    const path = spec.startsWith('.') ? resolve(base, spec) : (tokens ?? require.resolve(spec));
     if (seen.has(path)) return '';
     seen.add(path);
-    const text = readFileSync(path, 'utf8');
-    return inline(text, dirname(path), seen);
+    return inline(readFileSync(path, 'utf8'), dirname(path), seen, tokens);
   });
 }
 
-const entry = resolve(srcDir, 'styles.css');
-const raw = inline(readFileSync(entry, 'utf8'), srcDir, new Set([entry]));
-const result = await postcss([tofygoTokens()]).process(raw, { from: entry });
-const { code } = transform({ filename: 'styles.css', code: Buffer.from(result.css), minify: true, sourceMap: false });
-mkdirSync(outDir, { recursive: true });
-writeFileSync(resolve(outDir, 'styles.css'), code);
-console.log(`styles.css: ${(code.length / 1024).toFixed(1)} KB`);
+/** Bütün bileşenlerin stili, tek dosya. `tokens`: başka bir markanın `tokens.css` dosyası. */
+export async function buildStyles(tokens?: string): Promise<Uint8Array> {
+  const entry = resolve(srcDir, 'styles.css');
+  const raw = inline(readFileSync(entry, 'utf8'), srcDir, new Set([entry]), tokens);
+  const result = await postcss([dsTokens()]).process(raw, { from: entry });
+  // Hedef verilmezse Safari'nin istediği `-webkit-user-select` silinir ve basılan yazı seçilir. 18 onu ister, başka bir şeyi eskitmez.
+  return transform({ filename: 'styles.css', code: Buffer.from(result.css), minify: true, sourceMap: false, targets: { safari: 18 << 16 } }).code;
+}
+
+if (import.meta.main) {
+  const code = await buildStyles();
+  mkdirSync(outDir, { recursive: true });
+  writeFileSync(resolve(outDir, 'styles.css'), code);
+  console.log(`styles.css: ${(code.length / 1024).toFixed(1)} KB`);
+}

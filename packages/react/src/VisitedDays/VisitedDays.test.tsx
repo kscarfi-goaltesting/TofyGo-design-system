@@ -1,3 +1,4 @@
+import { enMessages } from '@ds/core';
 import { describe, expect, it } from 'vitest';
 import { canForceColors, withForcedColors } from '../../test/forced.ts';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
@@ -10,8 +11,10 @@ describe('VisitedDays', () => {
   it('pazartesiden pazara yedi iz okur, gelinmeyen günü adıyla bırakır', async () => {
     const { container, getByRole } = await render(<VisitedDays days={['2026-12-21', today]} today={today} />);
     await expect.element(getByRole('list', { name: 'This week' })).toBeVisible();
-    const said = [...container.querySelectorAll('li')].map((day) => day.querySelector('.tg-hidden')!.textContent);
-    expect(said).toEqual(['Monday, paw print', 'Tuesday', 'Wednesday, today, paw print', 'Thursday', 'Friday', 'Saturday', 'Sunday']);
+    const said = [...container.querySelectorAll('li')].map((day) => day.querySelector('.ds-hidden')!.textContent);
+    const { visited, todayVisited } = enMessages.VisitedDays;
+    expect(said).toEqual([visited('Monday'), 'Tuesday', todayVisited('Wednesday'), 'Thursday', 'Friday', 'Saturday', 'Sunday']);
+    expect(visited('Monday')).not.toBe('Monday');
     await expectNoAxeProblems(container);
   });
 
@@ -44,15 +47,15 @@ describe('VisitedDays', () => {
   });
 
   it('kesik halka yalnızca daha gelinmemiş bugündedir, yüksek karşıtlıkta da', async () => {
-    const rings = (container: Element) => [...container.querySelectorAll('.tg-visited-days__spot')].map((spot) => getComputedStyle(spot).borderTopStyle === 'dashed');
+    const rings = (container: Element) => [...container.querySelectorAll('.ds-visited-days__spot')].map((spot) => getComputedStyle(spot).borderTopStyle === 'dashed');
     const { container } = await render(<VisitedDays days={['2026-12-21']} today={today} />);
     expect(rings(container)).toEqual([false, false, true, false, false, false, false]);
     if (!canForceColors) return;
     await withForcedColors(async () => {
       expect(rings(container)).toEqual([false, false, true, false, false, false, false]);
-      const [came, not] = container.querySelectorAll('.tg-paw');
-      expect(getComputedStyle(came!.querySelector('.tg-paw__full')!).fill).not.toBe('none');
-      expect(getComputedStyle(not!.querySelector('.tg-paw__toe > :first-child')!).fill).toBe('none');
+      const [came, not] = container.querySelectorAll('.ds-emblem');
+      expect(getComputedStyle(came!.querySelector('.ds-emblem__full')!).fill).not.toBe('none');
+      expect(getComputedStyle(not!.querySelector('.ds-emblem__segment > :first-child')!).fill).toBe('none');
     });
   });
 });

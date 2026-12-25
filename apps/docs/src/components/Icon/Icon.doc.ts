@@ -7,9 +7,9 @@ export default {
     { text: 'Dokununca bir iş yapacaksa', use: 'IconButton' },
     { text: 'Yeni bir şey olduğunu haber verecekse', use: 'Indicator' },
     { text: 'Öğretilen bir nesneyi gösterecekse', use: 'WordCard' },
-    { text: 'Tofy gösterilecekse', use: 'TofyStage' },
+    { text: 'Tofy gösterilecekse', use: 'CharacterStage' },
   ],
-  anatomy: { story: 'WithLabel', parts: [{ name: 'Çizim', selector: '.tg-icon', text: 'Solar Bold ya da TofyGo ikonu. Tek renk, dolu biçim; ince çizgi yok.' }] },
+  anatomy: { story: 'WithLabel', parts: [{ name: 'Çizim', selector: '.ds-icon', text: 'Solar Bold ya da TofyGo ikonu. Tek renk, dolu biçim; ince çizgi yok.' }] },
   rules: [
     { id: 'next-to-word', do: 'İkonun yanında kelimesi var.', dont: 'İkonlar tek başına duruyor.', why: 'Çocuk tanımadığı ikonu tahmin eder. Kelime tahmini kaldırır ve İngilizcesini de öğretir.' },
     { id: 'one-per-line', do: 'Satırda tek ikon.', dont: 'Aynı satırda üç ikon.', why: 'İkonlar kelimeyle yarışır. Göz önce yazıya gitmeli.' },

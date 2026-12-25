@@ -7,8 +7,8 @@ import type { Browser, Page } from 'playwright';
 import type { TokenMeta } from '../build/meta.ts';
 
 const engines = createRequire(new URL('../../../package.json', import.meta.url))('playwright') as typeof import('playwright');
-/** Firefox ve Safari'nin motoru GitHub'da denenir: `TOFYGO_BROWSERS=webkit`. */
-const engine = (process.env.TOFYGO_BROWSERS ?? 'chromium') as 'chromium' | 'firefox' | 'webkit';
+/** Firefox ve Safari'nin motoru GitHub'da denenir: `DS_BROWSERS=webkit`. */
+const engine = (process.env.DS_BROWSERS ?? 'chromium') as 'chromium' | 'firefox' | 'webkit';
 const css = readFileSync(new URL('../dist/tokens.css', import.meta.url), 'utf8');
 const meta = JSON.parse(readFileSync(new URL('../dist/meta.json', import.meta.url), 'utf8')) as TokenMeta[];
 let browser: Browser;
@@ -150,9 +150,9 @@ test('azaltılmış hareket: yer değiştiren hareket durur, belirme kalır', as
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.setContent(`<!doctype html><style>${css}</style><i id="x"></i><p data-motion="reduce"><i id="y"></i></p>`);
   const read = (id: string, name: string) => page.evaluate(([i, n]) => getComputedStyle(document.getElementById(i!)!).getPropertyValue(n!).trim(), [id, name]);
-  assert.equal(await read('x', '--tg-motion-open'), '0ms');
-  assert.match(await read('x', '--tg-motion-fade'), /^150ms/);
+  assert.equal(await read('x', '--ds-motion-open'), '0ms');
+  assert.match(await read('x', '--ds-motion-fade'), /^150ms/);
   await page.emulateMedia({ reducedMotion: 'no-preference' });
-  assert.match(await read('x', '--tg-motion-open'), /^280ms/);
-  assert.equal(await read('y', '--tg-motion-open'), '0ms');
+  assert.match(await read('x', '--ds-motion-open'), /^280ms/);
+  assert.equal(await read('y', '--ds-motion-open'), '0ms');
 });

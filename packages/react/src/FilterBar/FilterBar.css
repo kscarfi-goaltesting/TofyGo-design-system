@@ -1,0 +1,77 @@
+/* Süzgeçler yan yana, sığmayan alt satırda. Dokunma alanları satırlar arasında da birbirine değmez. */
+.ds-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--ds-filter-bar-gap) + max(0px, var(--ds-size-touch) - var(--_bar))) var(--ds-filter-bar-gap);
+  align-items: center;
+  min-inline-size: 0;
+  --_bar: var(--ds-field-height-md);
+}
+
+.ds-filter-bar:where([data-size='sm']) {
+  --_bar: var(--ds-field-height-sm);
+}
+
+.ds-filter-bar__filter {
+  flex: 0 1 auto;
+  min-inline-size: 0;
+}
+
+/* Belgedeki açık hâl: panel sayfanın içindedir, satırı kendine alır. */
+.ds-filter-bar:has([data-preview]) {
+  align-items: flex-start;
+}
+
+.ds-filter-bar__filter:has(> [data-preview]) {
+  flex-basis: 100%;
+}
+
+/* Listesi açıkken seçim uzar ama satır bölünmez: buton yalnızca satırında kalan yere büyür, liste altında yerinde durur. */
+.ds-filter-bar__filter:where([data-open]) {
+  flex-grow: 1;
+  max-inline-size: max-content;
+}
+
+/* Basış `internal/press.css` içindedir. Alanın kendi geçişi kenar rengidir, burada kutu iner. */
+.ds-filter-bar__box {
+  max-inline-size: var(--ds-filter-bar-max-width);
+  transition: transform var(--ds-motion-press-out);
+  cursor: pointer;
+  --_pressed: var(--ds-filter-bar-pressed);
+  --_line: var(--ds-line-width-control);
+}
+
+.ds-filter-bar__filter:where([data-chosen]) > .ds-filter-bar__box {
+  --_fill: var(--ds-filter-bar-chosen-fill);
+  --_border: var(--ds-filter-bar-chosen-border);
+  --_pressed: var(--ds-filter-bar-chosen-pressed);
+}
+
+.ds-filter-bar__outcome {
+  display: flex;
+  gap: var(--ds-filter-bar-result-gap);
+  align-items: center;
+  min-inline-size: 0;
+}
+
+.ds-filter-bar__result {
+  margin-inline-start: calc(var(--ds-filter-bar-result-gap) - var(--ds-filter-bar-gap));
+  color: var(--ds-text-default);
+  font: var(--ds-filter-bar-type);
+}
+
+.ds-filter-bar__clear {
+  opacity: 0;
+  transition: opacity var(--ds-motion-fade);
+}
+
+.ds-filter-bar__clear:where([data-visible]) {
+  opacity: 1;
+}
+
+/* Sonuç yazmıyorsa boş yer bir alt satır açmasın. */
+.ds-filter-bar__clear:where(:not([data-visible]):first-child) {
+  overflow: clip;
+  inline-size: 0;
+  block-size: 0;
+}

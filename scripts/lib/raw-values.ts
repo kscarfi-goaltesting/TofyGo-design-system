@@ -1,6 +1,6 @@
 // Bileşen kaynağında elle yazılmış renk, ölçü, süre ve yasak görünüşü listeler. Kuralların kendisi packages/lint içindedir.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { checkCode } from '@tofygo/lint/check';
+import { checkCode } from '@ds/lint/check';
 import { root } from './components.ts';
 
 const rules = new Set(['no-raw-value', 'no-forbidden-style', 'known-token']);
@@ -12,7 +12,7 @@ const labels: [RegExp, string][] = [
   [/^Raw font/, 'ham yazı tipi'],
   [/^Gradients/, 'gradyan yasak'],
   [/is a raw token/, 'ham token bileşende kullanılmaz'],
-  [/not a TofyGo token/, 'böyle bir token yok'],
+  [/is not a design token/, 'böyle bir token yok'],
   [/./, 'gölge ya da efekt yasak'],
 ];
 

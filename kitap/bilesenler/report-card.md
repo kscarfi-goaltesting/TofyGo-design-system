@@ -1,7 +1,7 @@
 ---
 description: "Ebeveyne ya da öğretmene bir konuyu anlatan ve yapılacak tek işle biten rapor kartı."
 icon: chart-simple
-tone: sun
+tone: notice
 keywords:
   - "ReportCard"
   - "rapor kartı özet"
@@ -64,7 +64,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/report-card/one-step-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/report-card/one-step-yap.webp" alt="Yap: Yapılacak iş tek ve belli."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/report-card/one-step-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/report-card/one-step-yap.png" alt="Yap: Yapılacak iş tek ve belli."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Yapılacak iş tek ve belli.
@@ -74,7 +74,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/report-card/one-step-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/report-card/one-step-yapma.webp" alt="Yapma: Üç öneri birden var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/report-card/one-step-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/report-card/one-step-yapma.png" alt="Yapma: Üç öneri birden var."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Üç öneri birden var.
@@ -88,7 +88,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/report-card/no-loss-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/report-card/no-loss-yap.webp" alt="Yap: Neyin öğrenildiği yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/report-card/no-loss-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/report-card/no-loss-yap.png" alt="Yap: Neyin öğrenildiği yazıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Neyin öğrenildiği yazıyor.
@@ -98,7 +98,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/report-card/no-loss-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/report-card/no-loss-yapma.webp" alt="Yapma: Yüzde kaç düştüğü yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/report-card/no-loss-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/report-card/no-loss-yapma.png" alt="Yapma: Yüzde kaç düştüğü yazıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Yüzde kaç düştüğü yazıyor.
@@ -112,7 +112,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/report-card/no-compare-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/report-card/no-compare-yap.webp" alt="Yap: Kart yalnızca bir çocuğu anlatıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/report-card/no-compare-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/report-card/no-compare-yap.png" alt="Yap: Kart yalnızca bir çocuğu anlatıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Kart yalnızca bir çocuğu anlatıyor.
@@ -122,7 +122,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/report-card/no-compare-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/report-card/no-compare-yapma.webp" alt="Yapma: Çocuk sınıfla karşılaştırılıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/report-card/no-compare-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/report-card/no-compare-yapma.png" alt="Yapma: Çocuk sınıfla karşılaştırılıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Çocuk sınıfla karşılaştırılıyor.
@@ -138,7 +138,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/report-card/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/report-card/parcalar.webp" alt="ReportCard bileşeninin numaralı parçaları: 1 Başlık, 2 Özet, 3 İçerik, 4 Yapılacak iş"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/report-card/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/report-card/parcalar.png" alt="ReportCard bileşeninin numaralı parçaları: 1 Başlık, 2 Özet, 3 İçerik, 4 Yapılacak iş"></picture></figure>
 
 {% endcolumn %}
 
@@ -164,7 +164,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | Durum | Ne olur |
 | --- | --- |
 | **Boylar** | `md` yan yana duran kartlar içindir. `lg` sayfanın ana raporudur, başlığı ve iç boşluğu büyüktür. |
-| **Dar kap** | Buton yapılacak işin altına iner. Kart 480 pikselden genişse yanında durur. |
+| **Dar kap** | Buton yazısını bölmeden cümlenin yanına sığıyorsa orada durur. Sığmıyorsa alt satıra iner. |
 | **Buton** | Sayfada tek rapor kartı varsa butonu ana butondur. Yan yana birkaç kart varsa yalnızca birinde buton olur. |
 | **Yan yana kartlar** | Boyları eşitlenirse yapılacak işler hep en altta, aynı hizada kalır. |
 | **Yüklenirken** | Başlık yazar, içeriğin yerini sabit çizgiler tutar. Yapılacak iş veri gelince görünür. |
@@ -174,7 +174,102 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 ## Hareket
 
-Bu bileşen kıpırdamaz. Göz, ekrandaki asıl harekete kalır.
+| Ne zaman | Ne olur | Token'lar |
+| --- | --- | --- |
+| **İlk görünüşte** | Çubuklar ya da izler 60 ms arayla bir kez dolar. Sayılar baştan yazılıdır, saymaz. | `motion.progress` `delay.bar` |
+| **Rapor yüklenince** | Özet yerinde belirir. Kartın başlığı ve boyu değişmez. | `motion.fade` |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="report-card.css" %}
+```css
+/* Rapor yüklenince */
+.report-card {
+  animation: tg-fade var(--tg-motion-fade) backwards;
+}
+```
+{% endcode %}
+
+{% code title="Çubuğun dolması" %}
+```css
+.bar {
+  overflow: clip;
+  inline-size: 16rem; /* token-dışı: örneğin ölçüsü */
+  block-size: 20px; /* token-dışı: örneğin ölçüsü */
+  border-radius: var(--tg-radius-full);
+  background-color: var(--tg-fill-progress-empty);
+}
+
+.bar__fill {
+  block-size: 100%;
+  border-radius: inherit;
+  background-color: var(--tg-fill-progress-full);
+
+  /* Genişlik değil konum canlanır: sayfa yeniden dizilmez. */
+  transform: translateX(calc((var(--ratio) - 1) * 100%));
+  transition: transform var(--tg-motion-progress);
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { animate, fade, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Rapor yüklenince
+<Animated.View style={animate([fade, t.motion.fade])} />
+```
+{% endcode %}
+
+{% code title="Çubuğun dolması" %}
+```tsx
+import { useState } from 'react';
+import { View } from 'react-native';
+import Animated from 'react-native-reanimated';
+import { Button, Stack, transition, useTokens } from '@tofygo/react-native';
+
+export default function Bar() {
+  const t = useTokens();
+  const [done, setDone] = useState(2);
+
+  return (
+    <Stack gap="sm">
+      <View
+        accessibilityRole="progressbar"
+        accessibilityLabel="Lesson"
+        accessibilityValue={{ min: 0, max: 10, now: done }}
+        // token-dışı: örneğin ölçüsü
+        style={{ width: 256, height: 20, overflow: 'hidden', borderRadius: t.radius.full, backgroundColor: t.fill.progress.empty }}
+      >
+        <Animated.View
+          style={[
+            // Genişlik değil konum canlanır: ekran yeniden dizilmez.
+            { height: '100%', borderRadius: t.radius.full, backgroundColor: t.fill.progress.full, transform: [{ translateX: `${(done / 10 - 1) * 100}%` }] },
+            transition(t.motion.progress, 'transform'),
+          ]}
+        />
+      </View>
+      <Button size="sm" variant="secondary" onPress={() => setDone(done === 10 ? 2 : done + 1)}>
+        Next
+      </Button>
+    </Stack>
+  );
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -283,10 +378,10 @@ export default function Example({ loading, onOpenLesson }: { loading?: boolean; 
 
 | Prop | Tip | Varsayılan | Ne yapar |
 | --- | --- | --- | --- |
-| `title` (zorunlu) | `string` |  | Raporun adı. |
+| `title` (zorunlu) | `string` |  | Kimin neyi: "Deniz’s week". Kartın başlığı olur, ekran okuyucu kartı bununla söyler. |
 | `nextStep` (zorunlu) | `string` |  | Yapılacak tek iş: "Next lesson: listening, 10 minutes." |
 | `summary` | `string` |  | Ne öğrenildiği, bir cümle. |
-| `children` | `ReactNode` |  | ReportBars, PawProgress ya da liste. |
+| `children` | `ReactNode` |  | ReportBars, SkillProgress ya da liste. |
 | `action` | `ReactNode` |  | O işi başlatan buton. |
 | `loading` | `boolean` |  | Veri beklenirken `true`. Yeri baştan ayrılır, sayfa zıplamaz. |
 | `emptyText` | `string` |  | Bilgi yokken görünen cümle. Verilirse `children` yerine yazılır. |
@@ -313,7 +408,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>ReportCard okur: 15 bileşen token'ı</summary>
+<summary>ReportCard okur: 16 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
@@ -326,6 +421,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `report-card.next.padding` | 16 px | `space.sm` |
 | `report-card.next.radius` | 16 px | `radius.inner` |
 | `report-card.next.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-neutral` |
+| `report-card.next.text-basis` | 240 px |  |
 | `report-card.next.text-gap` | 4 px | `inner.xs` |
 | `report-card.next.type` | Atkinson Hyperlegible Next 700, 18/1.5 | `type.body-strong` |
 | `report-card.padding.md` | 24 px | `space.md` |
@@ -335,8 +431,8 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `line-width.control` `measure`
+Doğrudan okuduğu anlamsal değerler: `line-width.control` `measure` `motion.fade`
 
 ## Yakın bileşenler
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>ReportBars</strong></td><td>Birkaç sayıyı yan yana koyup en büyüğünü öne çıkaran yatay çubuklar.</td><td><a href="report-bars.md">report-bars.md</a></td><td></td></tr><tr><td><strong>PawProgress</strong></td><td>Bir şehrin dört becerisini patinin dört parmağıyla gösterir.</td><td><a href="paw-progress.md">paw-progress.md</a></td><td></td></tr><tr><td><strong>ActivityRow</strong></td><td>Yapılmış tek bir işin satırı: ne, ne zaman ve sonucu kelimeyle.</td><td><a href="activity-row.md">activity-row.md</a></td><td></td></tr><tr><td><strong>DescriptionList</strong></td><td>Bir kaydın bilgilerini ad ve değer çiftleri olarak dizer.</td><td><a href="description-list.md">description-list.md</a></td><td></td></tr><tr><td><strong>Card</strong></td><td>İlgili birkaç bilgiyi tek kutuda toplar; istenirse kartın tamamı dokunulur.</td><td><a href="card.md">card.md</a></td><td></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>ReportBars</strong></td><td>Birkaç sayıyı yan yana koyup en büyüğünü öne çıkaran yatay çubuklar.</td><td><a href="report-bars.md">report-bars.md</a></td><td></td></tr><tr><td><strong>SkillProgress</strong></td><td>Bir şehrin dört becerisini patinin dört parmağıyla gösterir.</td><td><a href="skill-progress.md">skill-progress.md</a></td><td></td></tr><tr><td><strong>ActivityRow</strong></td><td>Yapılmış tek bir işin satırı: ne, ne zaman ve sonucu kelimeyle.</td><td><a href="activity-row.md">activity-row.md</a></td><td></td></tr><tr><td><strong>DescriptionList</strong></td><td>Bir kaydın bilgilerini ad ve değer çiftleri olarak dizer.</td><td><a href="description-list.md">description-list.md</a></td><td></td></tr><tr><td><strong>Card</strong></td><td>İlgili birkaç bilgiyi tek kutuda toplar; istenirse kartın tamamı dokunulur.</td><td><a href="card.md">card.md</a></td><td></td></tr></tbody></table>

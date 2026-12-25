@@ -1,4 +1,5 @@
-import { AnswerGroup, Card, LearningImage, QuestionHeader, Stack, TofyProvider } from '@tofygo/ui';
+import { useState } from 'react';
+import { AnswerGroup, Button, Card, LearningImage, QuestionHeader, Stack, AppProvider } from '@ds/ui';
 import { silentAudio } from '../../media/demo-sound.ts';
 import { pictures } from '../../media/index.ts';
 import type { Meta, StoryObj } from '../../story.ts';
@@ -12,9 +13,9 @@ const meta = {
   args: { children: 'What is the talk about?', audio: 'talk.mp3', position: 'Question 6 of 10' },
   decorators: [
     (Story) => (
-      <TofyProvider createAudio={sentence}>
+      <AppProvider createAudio={sentence}>
         <Story />
-      </TofyProvider>
+      </AppProvider>
     ),
   ],
 } satisfies Meta<typeof QuestionHeader>;
@@ -46,6 +47,22 @@ function Question() {
     </Stack>
   );
 }
+
+const questions = ['Where is the family?', 'What do they look at?', 'Who has a red hat?'];
+/** Yeni soru alttan gelir, dinle butonu yerinde kalır. */
+export const NextQuestion: Story = {
+  render: function Render(args) {
+    const [turn, setTurn] = useState(0);
+    return (
+      <Stack>
+        <QuestionHeader {...args} position={`Question ${turn + 1} of 3`}>
+          {questions[turn]!}
+        </QuestionHeader>
+        <Button onPress={() => setTurn((turn + 1) % questions.length)}>Next question</Button>
+      </Stack>
+    );
+  },
+};
 
 /** Sorunun yeri: başlık, görsel, şıklar. */
 export const Overview: Story = {

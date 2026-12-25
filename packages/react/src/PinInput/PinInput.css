@@ -1,28 +1,28 @@
 /* Kutular yalnızca görünüştür. Gerçek giriş hepsinin üstünü kaplar. */
-.tg-pin-input {
+.ds-pin-input {
   position: relative;
   display: grid;
   grid-template-columns: repeat(var(--_count), minmax(0, var(--_width)));
-  gap: var(--tg-pin-input-gap);
+  gap: var(--ds-pin-input-gap);
   inline-size: fit-content;
   max-inline-size: 100%;
   color: var(--_text);
-  font: var(--tg-pin-input-type);
-  --_height: var(--tg-pin-input-height-lg);
-  --_width: var(--tg-pin-input-width-lg);
-  --_radius: var(--tg-pin-input-radius-lg);
-  --_fill: var(--tg-field-fill);
-  --_border: var(--tg-field-border);
-  --_text: var(--tg-field-text);
+  font: var(--ds-pin-input-type);
+  --_height: var(--ds-pin-input-height-lg);
+  --_width: var(--ds-pin-input-width-lg);
+  --_radius: var(--ds-pin-input-radius-lg);
+  --_fill: var(--ds-field-fill);
+  --_border: var(--ds-field-border);
+  --_text: var(--ds-field-text);
 }
 
-.tg-pin-input:where([data-size='xl']) {
-  --_height: var(--tg-pin-input-height-xl);
-  --_width: var(--tg-pin-input-width-xl);
-  --_radius: var(--tg-pin-input-radius-xl);
+.ds-pin-input:where([data-size='xl']) {
+  --_height: var(--ds-pin-input-height-xl);
+  --_width: var(--ds-pin-input-width-xl);
+  --_radius: var(--ds-pin-input-radius-xl);
 }
 
-.tg-pin-input__control {
+.ds-pin-input__control {
   position: absolute;
   z-index: 1;
   inset: 0;
@@ -37,75 +37,79 @@
   appearance: none;
 }
 
-.tg-pin-input__cell {
+.ds-pin-input__cell {
   display: grid;
   place-items: center;
   min-block-size: var(--_height);
-  border: var(--tg-line-width-control) solid var(--_border);
+  border: var(--ds-line-width-control) solid var(--_border);
   border-radius: var(--_radius);
   background-color: var(--_fill);
 }
 
 @media (hover: hover) {
-  .tg-pin-input:where(:hover) {
-    --_border: var(--tg-field-border-hover);
+  .ds-pin-input:where(:hover) {
+    --_border: var(--ds-field-border-hover);
   }
 }
 
-.tg-pin-input:where([data-status='correct']) {
-  --_border: var(--tg-field-correct-border);
+.ds-pin-input:where([data-status='correct']) {
+  --_border: var(--ds-field-correct-border);
 }
 
-.tg-pin-input:where([data-status='not-yet']) {
-  --_border: var(--tg-field-not-yet-border);
+.ds-pin-input:where([data-status='not-yet']) {
+  --_border: var(--ds-field-not-yet-border);
+}
+
+.ds-pin-input:where([data-status='danger']) {
+  --_border: var(--ds-field-danger-border);
 }
 
 /* Halka sıradaki kutuda durur. */
-.tg-pin-input:where(:has(:focus-visible)) .tg-pin-input__cell:where([data-active]) {
-  outline: var(--tg-line-width-focus) solid var(--tg-border-focus);
-  outline-offset: var(--tg-offset-focus);
+.ds-pin-input:where(:has(:focus-visible)) .ds-pin-input__cell:where([data-active]) {
+  outline: var(--ds-line-width-focus) solid var(--ds-border-focus);
+  outline-offset: var(--ds-offset-focus);
 }
 
-.tg-pin-input:where([data-readonly]) {
-  --_fill: var(--tg-field-read-only-fill);
+.ds-pin-input:where([data-readonly]) {
+  --_fill: var(--ds-field-read-only-fill);
 }
 
-.tg-pin-input:where([data-disabled]) {
-  --_fill: var(--tg-field-disabled-fill);
-  --_text: var(--tg-field-disabled-text);
-  --_border: var(--tg-field-disabled-border);
+.ds-pin-input:where([data-disabled]) {
+  --_fill: var(--ds-field-disabled-fill);
+  --_text: var(--ds-field-disabled-text);
+  --_border: var(--ds-field-disabled-border);
 }
 
-.tg-pin-input__control:disabled {
+.ds-pin-input__control:disabled {
   cursor: not-allowed;
 }
 
-.tg-pin-input__character {
+.ds-pin-input__character {
   display: grid;
   place-items: center;
 }
 
 /* Yazılan karakter kutusuna oturur. Alan dolu açıldıysa hareket oynamaz. */
-.tg-pin-input:where(:has(:focus)) .tg-pin-input__character {
+.ds-pin-input:where(:has(:focus)) .ds-pin-input__character {
   animation:
-    tg-settle var(--tg-motion-check) both,
-    tg-fade var(--tg-motion-fade) both;
+    ds-settle var(--ds-motion-check) both,
+    ds-fade var(--ds-motion-fade) both;
 }
 
-.tg-pin-input__dot {
-  inline-size: var(--tg-pin-input-dot);
-  block-size: var(--tg-pin-input-dot);
-  border-radius: var(--tg-radius-full);
+.ds-pin-input__dot {
+  inline-size: var(--ds-pin-input-dot);
+  block-size: var(--ds-pin-input-dot);
+  border-radius: var(--ds-radius-full);
   background-color: currentcolor;
 }
 
 @media (forced-colors: active) {
-  .tg-pin-input:where([data-disabled]) {
+  .ds-pin-input:where([data-disabled]) {
     --_border: GrayText;
     --_text: GrayText;
   }
 
-  .tg-pin-input__dot {
+  .ds-pin-input__dot {
     forced-color-adjust: none;
   }
 }

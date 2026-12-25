@@ -1,7 +1,7 @@
 ---
 description: "Ekranın altındaki tek ana iş; içerik kayarken yerinde kalır."
 icon: compass
-tone: mint
+tone: success
 keywords:
   - "ActionBar"
   - "yapışan çubuk alttaki ana buton"
@@ -35,7 +35,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 6 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/action-bar--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+[Storybook'ta 7 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/action-bar--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
 ## Ne zaman kullanılır
 
@@ -67,7 +67,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/action-bar/one-main-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/action-bar/one-main-yap.webp" alt="Yap: Tek dolu buton, yanındaki sessiz."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/action-bar/one-main-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/action-bar/one-main-yap.png" alt="Yap: Tek dolu buton, yanındaki sessiz."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Tek dolu buton, yanındaki sessiz.
@@ -77,7 +77,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/action-bar/one-main-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/action-bar/one-main-yapma.webp" alt="Yapma: İki dolu buton yan yana."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/action-bar/one-main-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/action-bar/one-main-yapma.png" alt="Yapma: İki dolu buton yan yana."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** İki dolu buton yan yana.
@@ -91,7 +91,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/action-bar/say-the-step-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/action-bar/say-the-step-yap.webp" alt="Yap: Buton olacak işi söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/action-bar/say-the-step-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/action-bar/say-the-step-yap.png" alt="Yap: Buton olacak işi söylüyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Buton olacak işi söylüyor.
@@ -101,7 +101,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/action-bar/say-the-step-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/action-bar/say-the-step-yapma.webp" alt="Yapma: Buton yalnızca onaylıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/action-bar/say-the-step-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/action-bar/say-the-step-yapma.png" alt="Yapma: Buton yalnızca onaylıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Buton yalnızca onaylıyor.
@@ -115,7 +115,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/action-bar/keep-in-place-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/action-bar/keep-in-place-yap.webp" alt="Yap: Ana buton hep sonda."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/action-bar/keep-in-place-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/action-bar/keep-in-place-yap.png" alt="Yap: Ana buton hep sonda."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Ana buton hep sonda.
@@ -125,7 +125,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/action-bar/keep-in-place-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/action-bar/keep-in-place-yapma.webp" alt="Yapma: Ana buton başta, &quot;Skip&quot; sonda."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/action-bar/keep-in-place-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/action-bar/keep-in-place-yapma.png" alt="Yapma: Ana buton başta, &quot;Skip&quot; sonda."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Ana buton başta, "Skip" sonda.
@@ -141,7 +141,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/action-bar/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/action-bar/parcalar.webp" alt="ActionBar bileşeninin numaralı parçaları: 1 Çubuk, 2 İkincil buton, 3 Ana buton"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/action-bar/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/action-bar/parcalar.png" alt="ActionBar bileşeninin numaralı parçaları: 1 Çubuk, 2 İkincil buton, 3 Ana buton"></picture></figure>
 
 {% endcolumn %}
 
@@ -172,7 +172,61 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 | Ne zaman | Ne olur | Token'lar |
 | --- | --- | --- |
-| **Ekran açılınca ve içerik kayınca** | Hareket yoktur; ana iş hep aynı yerdedir. |  |
+| **İş sonradan çıkınca** | Çubuk ekranın altından gelir ve belirir. Sayfayla birlikte gelen çubuk kıpırdamaz. | `motion.open` `motion.fade` |
+| **İş kalmayınca** | Aşağı iner ve solar. O anda basılmaz olur. | `motion.close` |
+| **İçerik kayınca** | Hareket yoktur; ana iş hep aynı yerdedir. |  |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="action-bar.css" %}
+```css
+/* İş sonradan çıkınca */
+.action-bar__panel {
+  animation:
+    tg-rise var(--tg-motion-open) backwards,
+    tg-fade var(--tg-motion-fade) backwards;
+}
+
+/* İş kalmayınca */
+.action-bar[data-closing] {
+  opacity: 0;
+  transform: translateY(var(--tg-offset-enter));
+  transition:
+    transform var(--tg-motion-close),
+    opacity var(--tg-motion-close);
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { animate, fade, rise, transitions, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// İş sonradan çıkınca
+<Animated.View style={animate([rise(t.offset.enter), t.motion.open], [fade, t.motion.fade])} />
+
+// İş kalmayınca
+<Animated.View
+  style={[
+    { opacity: open ? 1 : 0, transform: [{ translateY: open ? 0 : t.offset.enter }] },
+    transitions([t.motion.close, 'transform'], [t.motion.close, 'opacity']),
+  ]}
+/>
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -259,7 +313,7 @@ export default function Example() {
 
 | Prop | Tip | Varsayılan | Ne yapar |
 | --- | --- | --- | --- |
-| `children` (zorunlu) | `ReactNode` |  | Ana buton. Bir tane. |
+| `children` (zorunlu) | `ReactNode` |  | Ana buton. Bir tane. Boşsa çubuk çizilmez; dolunca alttan gelir. |
 | `secondary` | `ReactNode` |  | Ana butondan önce gelen ikincil ya da sessiz buton. |
 | `sticky` | `boolean` | `true` | İçerik kayarken altta kalır. |
 
@@ -295,7 +349,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `layer.sticky` `line-width.divider` `size.content.default`
+Doğrudan okuduğu anlamsal değerler: `layer.sticky` `line-width.divider` `motion.fade` `motion.open` `size.content.default`
 
 ## Yakın bileşenler
 

@@ -1,13 +1,13 @@
 import { useId } from 'react';
-import { FlashCardTexts, useControllableState, useMessages, type FlashCardProps as CoreFlashCardProps } from '@tofygo/core';
-import { FlashcardsIcon } from '@tofygo/icons';
+import { FlashCardTexts, useControllableState, useMessages, type FlashCardProps as CoreFlashCardProps } from '@ds/core';
+import { FlashcardsIcon } from '@ds/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { cx } from '../internal/cx.ts';
 import { Flip, useTurn } from '../internal/flip.tsx';
 import { usePress } from '../internal/press.ts';
 import type { WebProps } from '../internal/web-props.ts';
 import { ListenButton, useWordAudio } from '../internal/word-audio.tsx';
-import { FacePaw, WordFace } from '../internal/word-face.tsx';
+import { FaceEmblem, WordFace } from '../internal/word-face.tsx';
 
 export interface FlashCardProps extends CoreFlashCardProps, WebProps<HTMLButtonElement> {}
 
@@ -18,41 +18,41 @@ export function FlashCard({ text, word, source, back, backLang = 'en', audio, fl
   const side = open ? 'back' : 'front';
   const { turning, from, end } = useTurn(side);
   const sound = useWordAudio(audio);
-  const { props } = usePress({ onPress: () => setOpen(!open), sound: 'card-flip', ref, id });
+  const { props } = usePress({ onPress: () => setOpen(!open), moment: 'card-flip', ref, id });
   const turned = !turning && from !== side;
   // İz yazının altında kalan boşluktadır. Yazı uzadıkça boşluk ve iz birlikte küçülür.
-  const pawRoom = (
-    <span className="tg-flash-card__room">
-      <FacePaw corner="bottom" />
+  const emblemRoom = (
+    <span className="ds-flash-card__room">
+      <FaceEmblem corner="bottom" />
     </span>
   );
   return (
-    <div className={cx('tg-flash-card', className)} data-audio={sound.has || undefined} data-failed={sound.failed || undefined} data-turning={turning || undefined}>
-      <button {...props} type="button" className="tg-flash-card__card tg-press" data-testid={testID} aria-describedby={hintId}>
+    <div className={cx('ds-flash-card', className)} data-audio={sound.has || undefined} data-failed={sound.failed || undefined} data-turning={turning || undefined}>
+      <button {...props} type="button" className="ds-flash-card__card ds-press" data-testid={testID} aria-describedby={hintId}>
         <Flip
           open={open}
           turning={turning}
           onEnd={end}
           front={
-            <span className="tg-flash-card__face" data-lit>
-              <span className="tg-hidden">{messages.front}. </span>
-              <span className="tg-flash-card__room" />
+            <span className="ds-flash-card__face" data-lit>
+              <span className="ds-hidden">{messages.front}. </span>
+              <span className="ds-flash-card__room" />
               <WordFace text={text} word={word} source={source} size="lg" speaking={sound.speaking} />
-              {pawRoom}
-              <span className="tg-flash-card__hint">
+              {emblemRoom}
+              <span className="ds-flash-card__hint">
                 <Icon icon={FlashcardsIcon} size="md" />
               </span>
             </span>
           }
           back={
-            <span className="tg-flash-card__face tg-flash-card__face--back" data-lit>
-              <span className="tg-hidden">{messages.back}. </span>
-              <span className="tg-flash-card__room" />
-              <span className="tg-flash-card__meaning" lang={backLang}>
+            <span className="ds-flash-card__face ds-flash-card__face--back" data-lit>
+              <span className="ds-hidden">{messages.back}. </span>
+              <span className="ds-flash-card__room" />
+              <span className="ds-flash-card__meaning" lang={backLang}>
                 {back}
               </span>
-              {pawRoom}
-              <span className="tg-flash-card__hint">
+              {emblemRoom}
+              <span className="ds-flash-card__hint">
                 <Icon icon={FlashcardsIcon} size="md" />
               </span>
             </span>
@@ -60,14 +60,14 @@ export function FlashCard({ text, word, source, back, backLang = 'en', audio, fl
         />
       </button>
       {sound.has && (
-        <span className="tg-flash-card__audio" data-lit>
+        <span className="ds-flash-card__audio" data-lit>
           <ListenButton audio={sound} text={text} />
         </span>
       )}
       <span id={hintId} hidden>
         {messages.flip}
       </span>
-      <span className="tg-hidden" role="status">
+      <span className="ds-hidden" role="status">
         {turned && <span lang={open ? backLang : 'en'}>{open ? back : text}</span>}
       </span>
     </div>

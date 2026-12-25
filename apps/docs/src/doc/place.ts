@@ -49,9 +49,10 @@ function meet(a: Spot, b: Spot): boolean {
 /**
  * Numaraları bileşenin dışına, dört yanına dizer ve çizgiyle parçasına bağlar.
  * Çizgi başka bir yazının üstünden geçmez, numaralar birbirine değmez; ikisi birden olmuyorsa en az bozanı seçer.
+ * `beside`: yandaki numaranın bileşene uzaklığı. Telefonda numara bileşene yaklaşır, bileşen küçülmez.
  */
-export function placeNumbers(parts: (Part | null)[], body: Box, stage: { width: number; height: number }, allowed: readonly Side[] = sides): (Spot | null)[] {
-  const line: Record<Side, number> = { top: body.y - ring, bottom: body.y + body.height + ring, left: body.x - ring, right: body.x + body.width + ring };
+export function placeNumbers(parts: (Part | null)[], body: Box, stage: { width: number; height: number }, { allowed = sides, beside = ring }: { allowed?: readonly Side[]; beside?: number } = {}): (Spot | null)[] {
+  const line: Record<Side, number> = { top: body.y - ring, bottom: body.y + body.height + ring, left: body.x - beside, right: body.x + body.width + beside };
   const options = parts.map((part) => {
     if (!part) return [];
     const { box, target, avoid, group, reach } = part;

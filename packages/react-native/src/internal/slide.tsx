@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { Platform, StyleSheet, type LayoutChangeEvent, type LayoutRectangle } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { useReducedMotion, useTokens } from '../TofyProvider/context.ts';
+import { useReducedMotion, useTokens } from '../AppProvider/context.ts';
 import { animate, fade, transition } from './motion.ts';
 
 type Boxes = Readonly<Record<string, LayoutRectangle>>;

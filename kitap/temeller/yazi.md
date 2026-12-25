@@ -1,7 +1,7 @@
 ---
 description: "Başlık gülümser, metin okunur."
 icon: font
-tone: paper
+tone: record
 keywords:
   - "font"
   - "yazı tipi"
@@ -42,13 +42,13 @@ Cihazdaki yazı boyu iki katına çıkınca satır sayısı artar. Hiçbir şey 
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/temel/yazi/yuzde-100-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/yazi/yuzde-100.webp" alt="Pick a city kartı, normal yazı boyunda"></picture><figcaption><p>Yüzde 100</p></figcaption></figure>
+<figure><picture><source srcset="../.gitbook/assets/temel/yazi/yuzde-100-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/yazi/yuzde-100.png" alt="Pick a city kartı, normal yazı boyunda"></picture><figcaption><p>Yüzde 100</p></figcaption></figure>
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/temel/yazi/yuzde-200-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/yazi/yuzde-200.webp" alt="Aynı kart, iki kat büyük yazıyla"></picture><figcaption><p>Yüzde 200</p></figcaption></figure>
+<figure><picture><source srcset="../.gitbook/assets/temel/yazi/yuzde-200-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/yazi/yuzde-200.png" alt="Aynı kart, iki kat büyük yazıyla"></picture><figcaption><p>Yüzde 200</p></figcaption></figure>
 
 {% endcolumn %}
 {% endcolumns %}
@@ -58,7 +58,7 @@ Cihazdaki yazı boyu iki katına çıkınca satır sayısı artar. Hiçbir şey 
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/temel/yazi/soru-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/yazi/soru-yap.webp" alt="Yap: Soru Atkinson ile, sola yaslı."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/temel/yazi/soru-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/yazi/soru-yap.png" alt="Yap: Soru Atkinson ile, sola yaslı."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Soru Atkinson ile, sola yaslı.
@@ -68,7 +68,7 @@ Cihazdaki yazı boyu iki katına çıkınca satır sayısı artar. Hiçbir şey 
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/temel/yazi/soru-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/yazi/soru-yapma.webp" alt="Yapma: Soru başlık yazısıyla, ortalı ve büyük harf."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/temel/yazi/soru-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/yazi/soru-yapma.png" alt="Yapma: Soru başlık yazısıyla, ortalı ve büyük harf."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Soru başlık yazısıyla, ortalı ve büyük harf.
@@ -82,7 +82,7 @@ Cihazdaki yazı boyu iki katına çıkınca satır sayısı artar. Hiçbir şey 
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/temel/yazi/uzun-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/yazi/uzun-yap.webp" alt="Yap: Uzun yazı alt satıra iniyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/temel/yazi/uzun-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/yazi/uzun-yap.png" alt="Yap: Uzun yazı alt satıra iniyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Uzun yazı alt satıra iniyor.
@@ -92,7 +92,7 @@ Cihazdaki yazı boyu iki katına çıkınca satır sayısı artar. Hiçbir şey 
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/temel/yazi/uzun-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/yazi/uzun-yapma.webp" alt="Yapma: Uzun yazı üç noktayla kesiliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/temel/yazi/uzun-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/yazi/uzun-yapma.png" alt="Yapma: Uzun yazı üç noktayla kesiliyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Uzun yazı üç noktayla kesiliyor.

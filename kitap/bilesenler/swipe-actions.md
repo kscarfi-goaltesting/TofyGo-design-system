@@ -1,7 +1,7 @@
 ---
 description: "iOS ve Android’de satırı kaydırınca çıkan ve satırdaki menüde de duran en fazla iki iş."
 icon: hand-pointer
-tone: street-light
+tone: accent
 keywords:
   - "SwipeActions"
   - "satırı kaydırma kaydırarak silme"
@@ -59,7 +59,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/swipe-actions/name-the-row-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/swipe-actions/name-the-row-yap.webp" alt="Yap: Menünün adında satırın adı var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/swipe-actions/name-the-row-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/swipe-actions/name-the-row-yap.png" alt="Yap: Menünün adında satırın adı var."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Menünün adında satırın adı var.
@@ -69,7 +69,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/swipe-actions/name-the-row-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/swipe-actions/name-the-row-yapma.webp" alt="Yapma: Her menünün adı &quot;More&quot;."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/swipe-actions/name-the-row-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/swipe-actions/name-the-row-yapma.png" alt="Yapma: Her menünün adı &quot;More&quot;."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Her menünün adı "More".
@@ -83,7 +83,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/swipe-actions/not-the-main-job-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/swipe-actions/not-the-main-job-yap.webp" alt="Yap: Ana iş görünen bir buton."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/swipe-actions/not-the-main-job-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/swipe-actions/not-the-main-job-yap.png" alt="Yap: Ana iş görünen bir buton."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Ana iş görünen bir buton.
@@ -93,7 +93,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/swipe-actions/not-the-main-job-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/swipe-actions/not-the-main-job-yapma.webp" alt="Yapma: Ana iş kaydırmanın arkasında."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/swipe-actions/not-the-main-job-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/swipe-actions/not-the-main-job-yapma.png" alt="Yapma: Ana iş kaydırmanın arkasında."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Ana iş kaydırmanın arkasında.
@@ -107,7 +107,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/swipe-actions/same-in-every-row-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/swipe-actions/same-in-every-row-yap.webp" alt="Yap: Her satırda aynı işler var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/swipe-actions/same-in-every-row-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/swipe-actions/same-in-every-row-yap.png" alt="Yap: Her satırda aynı işler var."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Her satırda aynı işler var.
@@ -117,7 +117,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/swipe-actions/same-in-every-row-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/swipe-actions/same-in-every-row-yapma.webp" alt="Yapma: Yalnızca bir satır kayıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/swipe-actions/same-in-every-row-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/swipe-actions/same-in-every-row-yapma.png" alt="Yapma: Yalnızca bir satır kayıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Yalnızca bir satır kayıyor.
@@ -141,7 +141,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Hızlı itiş** | Yarıyı geçmese de açar ya da kapatır. |
 | **Kapanmak** | İş yapılınca, satıra dokununca ya da başka bir satır açılınca kapanır. |
 | **Kaydırmak silmez** | Satır sonuna kadar çekilse de iş kendiliğinden yapılmaz. Butonuna basmak gerekir. |
-| **Silme** | `critical` iş her zaman en dıştadır ve menüde en sondadır. |
+| **Silme** | `danger` iş her zaman en dıştadır ve menüde en sondadır. |
 | **Dar kap** | Satır kabını doldurur. Kaydırınca açılan butonlar yazılarının genişliğindedir. |
 | **Uzun metin** | Satırdaki yazı alt satıra iner, butonlar satırın yüksekliğini alır. İşlerin adını kısa tutun. |
 | **Boş hâl** | Yoktur: yapılacak iş yoksa satır `SwipeActions` içine konmaz. |
@@ -229,7 +229,7 @@ export default function Example() {
           menuLabel={`Actions for ${name}`}
           actions={[
             { id: 'print', label: 'Print', icon: PrinterIcon, onPress: () => {} },
-            { id: 'delete', label: 'Delete', icon: TrashIcon, tone: 'critical', onPress: () => setNames(names.filter((other) => other !== name)) },
+            { id: 'delete', label: 'Delete', icon: TrashIcon, tone: 'danger', onPress: () => setNames(names.filter((other) => other !== name)) },
           ]}
         >
           <ListItem title={name} />
@@ -260,7 +260,7 @@ export default function Example() {
 | `label` (zorunlu) | `string` |  | Butonun yazısı. |
 | `icon` (zorunlu) | `IconData` |  | `@tofygo/icons` içinden bir ikon: `icon={ListenIcon}`. |
 | `onPress` (zorunlu) | `() => void` |  | Butona basılınca çalışır. Kaydırmak tek başına iş yapmaz. |
-| `tone` | `'default' \| 'critical'` |  | `critical` silme içindir. |
+| `tone` | `'default' \| 'danger'` |  | `danger` silme içindir. |
 
 <details>
 

@@ -1,7 +1,7 @@
-import { createContext, use } from 'react';
+import { createContext, use, type RefObject } from 'react';
 import type { HostInstance, ViewStyle } from 'react-native';
 import { SafeAreaInsetsContext, type EdgeInsets } from 'react-native-safe-area-context';
-import { useTokens } from '../TofyProvider/context.ts';
+import { useTokens } from '../AppProvider/context.ts';
 
 /** SafeAreaScreen bıraktığı payı içeridekine sıfır gösterir. Pencerenin gerçek payı burada kalır. */
 export const WindowInsetsContext = createContext<EdgeInsets | null>(null);
@@ -21,8 +21,14 @@ export interface ScreenRoom {
 
 export const ScreenContext = createContext<ScreenRoom | null>(null);
 
+/** Ekranın içerik eni. Alttaki çubuğun içi de aynı iki kenarda başlar ve biter. Ekranın dışında okunan genişlik geçerlidir. */
+export const BarWidthContext = createContext<number | null>(null);
+
 /** Kayan ekran, sonradan gelen bir parçayı görünür yere kaydırır. Kaymayan ekranda yoktur. */
 export const RevealContext = createContext<((part: HostInstance | null) => void) | null>(null);
+
+/** Kayan ekranda son basılan parça. Alttan çubuk gelince ekran onu bütünüyle görünür tutar. */
+export const PressedPartContext = createContext<RefObject<HostInstance | null> | null>(null);
 
 /**
  * Ekranın içinde kendi kayan kutu ekranın kenarına kadar uzanır: içerik kenar boşluğunda kesilmez, kaydırma çubuğu kenarda durur.

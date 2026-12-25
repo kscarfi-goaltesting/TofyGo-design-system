@@ -10,13 +10,13 @@ export default {
   ],
   anatomy: {
     parts: [
-      { name: 'Dinle butonu', selector: '.tg-audio-button', text: 'Cümleyi okur. Çalarken çevresinde izi açılır. Ses verilmezse çizilmez.' },
-      { name: 'Soru', selector: '.tg-question-header__text', text: 'Ekranın başlığıdır. 20 px, kalın ve Atkinson.' },
+      { name: 'Dinle butonu', selector: '.ds-audio-button', text: 'Cümleyi okur. Çalarken çevresinde izi açılır. Ses verilmezse çizilmez.' },
+      { name: 'Soru', selector: '.ds-question-header__text', text: 'Ekranın başlığıdır, kalın ve Atkinson. Telefonda 20 px, 600 px ve daha geniş kapta 28 px.' },
     ],
   },
   rules: [
     { id: 'short', do: 'Dört kelimelik soru.', dont: 'İki satırı aşan yönerge.', why: 'Çocuk okurken başını unutmaz. Uzun cümle dil değil sabır ölçer.' },
-    { id: 'no-tofy', do: 'Soru tek başına duruyor.', dont: 'Sorunun yanında Tofy var.', why: 'Tofy cevaptan önce görünürse çocuk şıkka değil ona bakar.' },
+    { id: 'no-character', do: 'Soru tek başına duruyor.', dont: 'Sorunun yanında Tofy var.', why: 'Tofy cevaptan önce görünürse çocuk şıkka değil ona bakar.' },
     { id: 'font', do: 'Soru Atkinson ile yazılmış.', dont: 'Soru başlık yazısıyla yazılmış.', why: 'Atkinson birbirine benzeyen harfleri ayırır. Okumayı öğrenen çocuk soruyu bu yazıyla okur.' },
     { id: 'listen-again', do: 'Çocuk istediği kadar dinler.', dont: 'Kalan dinleme sayısı yazıyor.', why: 'Sayaç dinlemeyi pahalı gösterir. Yeniden dinlemek öğrenmenin kendisidir.' },
   ],
@@ -31,7 +31,13 @@ export default {
     { topic: 'Boş hâl', text: 'Ses verilmezse buton çizilmez ve cümle başa gelir. Soru cümlesi her zaman vardır.' },
     { topic: 'Hata hâli', text: 'Ses gelmezse buton bunu söyler ve dokununca yeniden dener. Soru yazıyla okunur kalır.' },
   ],
-  motion: { moments: [] },
+  motion: {
+    story: 'NextQuestion',
+    moments: [
+      { when: 'Yeni soru gelince', what: 'Cümle alttan yükselir ve belirir. Dinle butonu yerinde kalır.', tokens: ['motion.open', 'motion.fade'] },
+      { when: 'Ekranla birlikte gelince', what: 'Ayrıca oynamaz; girişi ScreenTransition yapar.', tokens: [] },
+    ],
+  },
   writing: {
     rules: ['En fazla sekiz kelime ve tek cümle.', 'Soru doğrudan sorulur: "Look and choose" gibi yönergeyle başlamaz.'],
     examples: [

@@ -1,4 +1,5 @@
 import { Dimensions, StyleSheet } from 'react-native';
+import { enMessages } from '@ds/core';
 import { fireEvent } from '@testing-library/react-native';
 import { render } from '../../test/render.tsx';
 import { VisitedDays } from './VisitedDays.tsx';
@@ -9,16 +10,18 @@ const today = '2026-12-23';
 describe('VisitedDays', () => {
   it('yedi günü okur, gelinmeyen günü adıyla bırakır', async () => {
     const { getByLabelText, getAllByRole } = await render(<VisitedDays days={['2026-12-21', today]} today={today} />);
+    const { visited, todayVisited } = enMessages.VisitedDays;
     expect(getByLabelText('This week')).toBeOnTheScreen();
     expect(getAllByRole('listitem').map((day) => day.props['aria-label'] ?? day.props.accessibilityLabel)).toEqual([
-      'Monday, paw print',
+      visited('Monday'),
       'Tuesday',
-      'Wednesday, today, paw print',
+      todayVisited('Wednesday'),
       'Thursday',
       'Friday',
       'Saturday',
       'Sunday',
     ]);
+    expect(visited('Monday')).not.toBe('Monday');
   });
 
   it('toplam günü yazar, zincir saymaz', async () => {

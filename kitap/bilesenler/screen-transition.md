@@ -1,7 +1,7 @@
 ---
 description: "Yeni ekranı pasaport sayfası gibi yana kaydırarak getirir, eskisini gönderir."
-icon: paw
-tone: morning
+icon: emblem
+tone: page
 keywords:
   - "ScreenTransition"
   - "ekran geçişi sayfa geçişi"
@@ -66,7 +66,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/screen-transition/has-heading-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/screen-transition/has-heading-yap.webp" alt="Yap: Her ekranın bir başlığı var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/screen-transition/has-heading-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/screen-transition/has-heading-yap.png" alt="Yap: Her ekranın bir başlığı var."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Her ekranın bir başlığı var.
@@ -76,7 +76,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/screen-transition/has-heading-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/screen-transition/has-heading-yapma.webp" alt="Yapma: Ekran başlıksız geliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/screen-transition/has-heading-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/screen-transition/has-heading-yapma.png" alt="Yapma: Ekran başlıksız geliyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Ekran başlıksız geliyor.
@@ -90,7 +90,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/screen-transition/ready-screen-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/screen-transition/ready-screen-yap.webp" alt="Yap: Hazır ekran geliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/screen-transition/ready-screen-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/screen-transition/ready-screen-yap.png" alt="Yap: Hazır ekran geliyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Hazır ekran geliyor.
@@ -100,7 +100,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/screen-transition/ready-screen-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/screen-transition/ready-screen-yapma.webp" alt="Yapma: Dönen bir işaret kayarak geliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/screen-transition/ready-screen-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/screen-transition/ready-screen-yapma.png" alt="Yapma: Dönen bir işaret kayarak geliyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Dönen bir işaret kayarak geliyor.
@@ -114,7 +114,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/screen-transition/whole-screen-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/screen-transition/whole-screen-yap.webp" alt="Yap: Ekranın bütünü kayıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/screen-transition/whole-screen-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/screen-transition/whole-screen-yap.png" alt="Yap: Ekranın bütünü kayıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Ekranın bütünü kayıyor.
@@ -124,7 +124,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/screen-transition/whole-screen-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/screen-transition/whole-screen-yapma.webp" alt="Yapma: Yalnızca bir buton kayıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/screen-transition/whole-screen-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/screen-transition/whole-screen-yapma.png" alt="Yapma: Yalnızca bir buton kayıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Yalnızca bir buton kayıyor.
@@ -140,7 +140,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/screen-transition/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/screen-transition/parcalar.webp" alt="ScreenTransition bileşeninin numaralı parçaları: 1 Ekran"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/screen-transition/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/screen-transition/parcalar.png" alt="ScreenTransition bileşeninin numaralı parçaları: 1 Ekran"></picture></figure>
 
 {% endcolumn %}
 
@@ -270,7 +270,7 @@ export default function Example() {
   return (
     // Anahtar değişince sayfa kayar. Odak yeni başlığa kendiliğinden gider.
     <ScreenTransition screenKey={String(step)}>
-      <Surface tone="lilac" rounded>
+      <Surface tone="calm" rounded>
         <Stack gap="md">
           <Heading level={2}>{screens[step]}</Heading>
           <Button onPress={() => setStep((step + 1) % screens.length)}>Next</Button>
@@ -298,7 +298,7 @@ export default function Example() {
   return (
     // Anahtar değişince sayfa kayar. Odak yeni başlığa kendiliğinden gider.
     <ScreenTransition screenKey={String(step)}>
-      <Surface tone="lilac" rounded>
+      <Surface tone="calm" rounded>
         <Stack gap="md">
           <Heading level={2}>{screens[step]}</Heading>
           <Button onPress={() => setStep((step + 1) % screens.length)}>Next</Button>
@@ -321,7 +321,7 @@ export default function Example() {
 | `screenKey` (zorunlu) | `string` |  | Değişince geçiş oynar. |
 | `children` (zorunlu) | `ReactNode` |  | Şimdiki ekran. |
 | `direction` | `'forward' \| 'back'` |  | İleri mi, geri mi gidiliyor? |
-| `kind` | `'page' \| 'city'` |  | `city`: yeni şehre geçerken Tofy geçer, 2,4 saniye. |
+| `kind` | `'page' \| 'city'` |  | `city`: yeni şehre geçerken karakter geçer, 2,4 saniye. |
 | `onEnd` | `() => void` |  | Geçiş bitince çalışır. |
 
 <details>
@@ -353,12 +353,12 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `screen-transition.steps.fill` | açık `#8350da`, koyu `#b596e9` | `icon.primary` |
 | `screen-transition.steps.gap` | 16 px | `inner.lg` |
 | `screen-transition.steps.size` | 32 px |  |
-| `screen-transition.walk` | açık `#e3ddfc`, koyu `#2f1d52` | `tone.lilac.surface` |
+| `screen-transition.walk` | açık `#e3ddfc`, koyu `#2f1d52` | `tone.calm.surface` |
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `delay.pair` `layer.raised` `motion.fade` `motion.screen`
+Doğrudan okuduğu anlamsal değerler: `delay.bar` `layer.raised` `motion.fade` `motion.screen`
 
 ## Yakın bileşenler
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>QuestionHeader</strong></td><td>Soru cümlesi ve onu okuyan dinle butonu.</td><td><a href="question-header.md">question-header.md</a></td><td></td></tr><tr><td><strong>CityWindow</strong></td><td>Dev patinin dört parmağından dört şehrin göründüğü, dokununca içine girilen pencere.</td><td><a href="city-window.md">city-window.md</a></td><td></td></tr><tr><td><strong>Celebration</strong></td><td>Görev ya da şehir bitince bir kez oynayan tam ekran an.</td><td><a href="celebration.md">celebration.md</a></td><td></td></tr><tr><td><strong>TofyStage</strong></td><td>Tofy’nin sahnesi: on altı hareketinden birini bir kez oynatır ya da onu on bir pozdan birinde tutar.</td><td><a href="tofy-stage.md">tofy-stage.md</a></td><td></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>QuestionHeader</strong></td><td>Soru cümlesi ve onu okuyan dinle butonu.</td><td><a href="question-header.md">question-header.md</a></td><td></td></tr><tr><td><strong>CityWindow</strong></td><td>Dev patinin dört parmağından dört şehrin göründüğü, dokununca içine girilen pencere.</td><td><a href="city-window.md">city-window.md</a></td><td></td></tr><tr><td><strong>Celebration</strong></td><td>Görev ya da şehir bitince bir kez oynayan tam ekran an.</td><td><a href="celebration.md">celebration.md</a></td><td></td></tr><tr><td><strong>CharacterStage</strong></td><td>Tofy’nin sahnesi: on altı hareketinden birini bir kez oynatır ya da onu on bir pozdan birinde tutar.</td><td><a href="character-stage.md">character-stage.md</a></td><td></td></tr></tbody></table>

@@ -1,32 +1,32 @@
 import { useEffect, useRef, useState, type CSSProperties, type RefObject } from 'react';
-import { pawWindow, type CityName } from '@tofygo/art';
-import { enterScale, timing, useCityName, windowHeight, windowToes, windowWidth, type CityWindowProps as CoreCityWindowProps } from '@tofygo/core';
-import { TofyStage } from '../TofyStage/TofyStage.tsx';
+import type { CityName } from '@ds/art';
+import { emblemWindow, hasCharacter } from '@ds/brand';
+import { enterScale, timing, useCityName, windowHeight, windowLabel, windowSegments, windowWidth, type CityWindowProps as CoreCityWindowProps } from '@ds/core';
+import { CharacterStage } from '../CharacterStage/CharacterStage.tsx';
 import { cx } from '../internal/cx.ts';
 import { useInterrupt } from '../internal/interrupt.ts';
-import { PawGlyph } from '../internal/paw.tsx';
-import { PawWindow } from '../internal/paw-window.tsx';
+import { EmblemGlyph } from '../internal/emblem.tsx';
+import { EmblemWindow } from '../internal/emblem-window.tsx';
 import { usePress } from '../internal/press.ts';
 import { useReducedMotion } from '../internal/reduced-motion.ts';
 import type { WebProps } from '../internal/web-props.ts';
 
 export interface CityWindowProps extends CoreCityWindowProps, WebProps<HTMLButtonElement> {}
 
-/** Yastığın yazıya kalan yüksekliği, pati boyunun oranı. */
-const padRoom = 0.32;
-
 /**
- * Pencere yeterince geniş mi? Dar yerde şehirler seçilmez, düz pati kalır. Ad yastığa sığıyor mu? Büyük yazıda sığmaz.
- * Ad yastıkta hep durur ve orada ölçülür: yazı küçülünce yerine döner. Ölçülene kadar hiçbiri çizilmez.
+ * Pencere yeterince geniş mi? Dar yerde şehirler seçilmez, düz amblem kalır. Ad amblemin gövdesine sığıyor mu? Büyük yazıda sığmaz.
+ * Ad gövdede hep durur ve orada ölçülür: yazı küçülünce yerine döner. Ölçülene kadar hiçbiri çizilmez.
  */
 function useFit(scene: RefObject<HTMLElement | null>, name: RefObject<HTMLElement | null>): { isWide: boolean | null; isInside: boolean } {
-  const [fit, setFit] = useState<{ isWide: boolean | null; isInside: boolean }>({ isWide: null, isInside: true });
+  const [fit, setFit] = useState<{ isWide: boolean | null; isInside: boolean }>({ isWide: null, isInside: windowLabel !== null });
   useEffect(() => {
     const [box, text] = [scene.current, name.current];
     if (!box || !text) return;
     const observer = new ResizeObserver(() => {
-      const isWide = box.offsetWidth >= pawWindow.minWidth;
-      const isInside = text.scrollWidth <= text.clientWidth && text.offsetHeight <= box.offsetHeight * padRoom;
+      // Kapalı sekmede genişlik 0'dır: son karar durur, sekme açılınca şehirler yeniden yüklenmez.
+      if (!box.offsetWidth) return;
+      const isWide = box.offsetWidth >= emblemWindow.minWidth;
+      const isInside = windowLabel !== null && text.scrollWidth <= text.clientWidth && text.offsetHeight <= box.offsetHeight * windowLabel.height;
       setFit((last) => (last.isWide === isWide && last.isInside === isInside ? last : { isWide, isInside }));
     });
     observer.observe(box);
@@ -52,13 +52,14 @@ export function CityWindow({ city, label, onEnter, size = 'lg', testID, classNam
     onEnter();
   };
   const { props } = usePress<HTMLButtonElement>({
-    sound: 'button',
+    moment: 'press',
     ref,
     id,
     // Yürüyen hareketi bitiren dokunuş ikinci kez içeri sokmaz. Aynı şehirde hareket bir daha oynamaz.
     onPress: () => {
       if (phase !== 'idle') return;
-      if (reduced || seen === city) enter();
+      // Dar pencerede şehre karakter yürür; maskotu olmayan markada kapı doğrudan açılır.
+      if (reduced || seen === city || (!hasCharacter && isWide === false)) enter();
       else setPhase('entering');
     },
   });
@@ -70,37 +71,38 @@ export function CityWindow({ city, label, onEnter, size = 'lg', testID, classNam
     return () => clearTimeout(timer);
   }, [phase]);
 
-  const own = windowToes(city).find(({ isOwn }) => isOwn)!;
+  const own = windowSegments(city).find(({ isOwn }) => isOwn)!;
   const goal = {
-    '--_x': own.toe.cx / windowWidth,
-    '--_y': own.toe.cy / windowHeight,
+    '--_x': own.segment.cx / windowWidth,
+    '--_y': own.segment.cy / windowHeight,
     '--_scale': enterScale(own),
+    ...(windowLabel && { '--_label-x': windowLabel.x, '--_label-y': windowLabel.y, '--_label-width': windowLabel.width }),
   } as CSSProperties;
   return (
-    <button {...props} type="button" className={cx('tg-press tg-city-window', className)} aria-label={label} data-size={size} data-phase={phase} data-testid={testID}>
-      <span ref={scene} className="tg-city-window__scene" aria-hidden="true">
+    <button {...props} type="button" className={cx('ds-press ds-city-window', className)} aria-label={label} data-size={size} data-phase={phase} data-testid={testID}>
+      <span ref={scene} className="ds-city-window__scene" aria-hidden="true">
         <span
-          className="tg-city-window__view"
+          className="ds-city-window__view"
           data-lit
           style={goal}
           onAnimationEnd={({ animationName }) => {
-            if (animationName === 'tg-city-window-enter') enter();
+            if (animationName === 'ds-city-window-enter') enter();
           }}
         >
-          {isWide === false && <PawGlyph flat className="tg-city-window__day" />}
-          {isWide && <PawWindow city={city} />}
-          <span ref={nameplate} className="tg-city-window__name" data-visible={(isWide !== null && isInside) || undefined}>
+          {isWide === false && <EmblemGlyph flat className="ds-city-window__day" />}
+          {isWide && <EmblemWindow city={city} />}
+          <span ref={nameplate} className="ds-city-window__name" data-visible={(isWide !== null && isInside) || undefined}>
             {name}
           </span>
         </span>
         {entering && isWide === false && (
-          <span className="tg-city-window__tofy">
-            <TofyStage motion="pass-by" size="lg" alt="" onEnd={enter} />
+          <span className="ds-city-window__character">
+            <CharacterStage motion="pass-by" size="lg" alt="" onEnd={enter} />
           </span>
         )}
       </span>
       {!isInside && (
-        <span className="tg-city-window__below" aria-hidden="true">
+        <span className="ds-city-window__below" aria-hidden="true">
           {name}
         </span>
       )}

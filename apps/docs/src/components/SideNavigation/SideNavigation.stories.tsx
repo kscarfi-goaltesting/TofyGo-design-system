@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { navigationBarSizes } from '@tofygo/core';
-import { ChartIcon, ClassIcon, GamepadIcon, HomeIcon, MyJourneyIcon, PassportIcon, PrinterIcon, SettingsIcon } from '@tofygo/icons';
-import { Avatar, Card, Heading, ListItem, Logo, SideNavigation, Stack, Surface, Text, type SideNavigationProps } from '@tofygo/ui';
+import { navigationBarSizes } from '@ds/core';
+import { ChartIcon, ClassIcon, GamepadIcon, HomeIcon, MyJourneyIcon, PassportIcon, PrinterIcon, SettingsIcon } from '@ds/icons';
+import { Avatar, Card, Heading, ListItem, Logo, SideNavigation, Stack, Surface, Text, type SideNavigationProps } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const items = [
@@ -51,7 +51,7 @@ export const InScreen: Story = {
     <Stack direction="horizontal" align="stretch" gap="none">
       <Live {...args} />
       <Stack grow gap="none">
-        <Surface tone="morning" paw="bottom-right" fill>
+        <Surface tone="page" emblem="bottom-right" fill>
           <Stack gap="lg">
             <Heading level={1}>Hi, Deniz!</Heading>
             <Card>

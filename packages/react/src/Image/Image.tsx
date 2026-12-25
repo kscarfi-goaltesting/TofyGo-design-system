@@ -1,6 +1,6 @@
 import { useCallback, useState, type CSSProperties } from 'react';
-import type { ImageProps as CoreImageProps, ImageSource } from '@tofygo/core';
-import { ImageIcon } from '@tofygo/icons';
+import type { ImageProps as CoreImageProps, ImageSource } from '@ds/core';
+import { ImageIcon } from '@ds/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { Text } from '../Text/Text.tsx';
 import { cx } from '../internal/cx.ts';
@@ -30,7 +30,7 @@ export function Image({ source, alt, ratio = '4:3', fit = 'cover', corner = 'inn
     <div
       ref={ref}
       id={id}
-      className={cx('tg-image', className)}
+      className={cx('ds-image', className)}
       style={{ '--_ratio': ratio.replace(':', '/') } as CSSProperties}
       data-state={state}
       data-fit={fit}
@@ -41,7 +41,7 @@ export function Image({ source, alt, ratio = '4:3', fit = 'cover', corner = 'inn
       <img
         key={source}
         ref={check}
-        className="tg-image__art"
+        className="ds-image__art"
         alt={alt}
         loading={priority ? 'eager' : 'lazy'}
         fetchPriority={priority ? 'high' : undefined}
@@ -57,11 +57,11 @@ export function Image({ source, alt, ratio = '4:3', fit = 'cover', corner = 'inn
           onError?.();
         }}
       />
-      {state === 'empty' && fallback !== undefined && <div className="tg-image__fallback">{fallback}</div>}
+      {state === 'empty' && fallback !== undefined && <div className="ds-image__fallback">{fallback}</div>}
       {/* Adı `img` söylemeyi sürdürür; ekrandaki yazı ikinci kez okunmaz. */}
       {state === 'empty' && fallback === undefined && alt && (
-        <div className="tg-image__fallback" aria-hidden>
-          <div className="tg-image__icon">
+        <div className="ds-image__fallback" aria-hidden>
+          <div className="ds-image__icon">
             <Icon icon={ImageIcon} tone="soft" />
           </div>
           <Text size="helper" align="center">

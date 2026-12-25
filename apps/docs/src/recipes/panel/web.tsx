@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { Button, Stack, Text } from '@tofygo/react';
+import { Button, Stack, Text } from '@ds/react';
 import './web.css';
 
 export default function Panel() {

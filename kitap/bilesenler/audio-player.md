@@ -1,7 +1,7 @@
 ---
 description: "Hikâye gibi uzun bir sesi çalar ve yazılı hâlini gösterir."
 icon: table
-tone: sun
+tone: notice
 keywords:
   - "AudioPlayer"
   - "ses oynatıcı ses çalar hikâye dinleme"
@@ -66,7 +66,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/audio-player/long-only-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/audio-player/long-only-yap.webp" alt="Yap: Tek kelimede yalnızca dinle butonu."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/audio-player/long-only-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/audio-player/long-only-yap.png" alt="Yap: Tek kelimede yalnızca dinle butonu."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Tek kelimede yalnızca dinle butonu.
@@ -76,7 +76,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/audio-player/long-only-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/audio-player/long-only-yapma.webp" alt="Yapma: Tek kelime için koca bir çalıcı."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/audio-player/long-only-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/audio-player/long-only-yapma.png" alt="Yapma: Tek kelime için koca bir çalıcı."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Tek kelime için koca bir çalıcı.
@@ -90,7 +90,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/audio-player/full-text-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/audio-player/full-text-yap.webp" alt="Yap: Metin sesin tamamı."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/audio-player/full-text-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/audio-player/full-text-yap.png" alt="Yap: Metin sesin tamamı."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Metin sesin tamamı.
@@ -100,7 +100,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/audio-player/full-text-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/audio-player/full-text-yapma.webp" alt="Yapma: Metin yalnızca bir özet."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/audio-player/full-text-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/audio-player/full-text-yapma.png" alt="Yapma: Metin yalnızca bir özet."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Metin yalnızca bir özet.
@@ -114,7 +114,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/audio-player/plain-title-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/audio-player/plain-title-yap.webp" alt="Yap: Başlık hikâyenin adı."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/audio-player/plain-title-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/audio-player/plain-title-yap.png" alt="Yap: Başlık hikâyenin adı."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Başlık hikâyenin adı.
@@ -124,7 +124,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/audio-player/plain-title-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/audio-player/plain-title-yapma.webp" alt="Yapma: Başlık dosyanın adı."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/audio-player/plain-title-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/audio-player/plain-title-yapma.png" alt="Yapma: Başlık dosyanın adı."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Başlık dosyanın adı.
@@ -140,7 +140,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/audio-player/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/audio-player/parcalar.webp" alt="AudioPlayer bileşeninin numaralı parçaları: 1 Başlık, 2 Çubuk, 3 Oynat, 4 On saniye, 5 Hız ve metin"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/audio-player/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/audio-player/parcalar.png" alt="AudioPlayer bileşeninin numaralı parçaları: 1 Başlık, 2 Çubuk, 3 Oynat, 4 On saniye, 5 Hız ve metin"></picture></figure>
 
 {% endcolumn %}
 
@@ -171,7 +171,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Başka bir ses başlayınca** | Hikâye durur, yeri kaybolmaz. |
 | **Hata hâli** | Ses gelmezse ne olduğu yazar. Oynat butonu kaldığı yerden yeniden dener, metin yine okunur. |
 | **Dar kap** | Alt butonlar alt satıra iner. Geniş yerde `md` en çok 480, `lg` en çok 640 px olur. |
-| **Native** | Sesi çalan parçayı uygulama `TofyProvider` ile verir. Sürükleme için uygulamanın kökünde Gesture Handler bulunur. |
+| **Native** | Sesi çalan parçayı uygulama `AppProvider` ile verir. Sürükleme için uygulamanın kökünde Gesture Handler bulunur. |
 | **Uzun metin** | Başlık alt satıra iner. Hikâyenin yazısı butonla açılır ve oynatıcının altında uzar. |
 
 ## Hareket
@@ -353,7 +353,7 @@ export default function Example({ onNext }: { onNext?: () => void }) {
 
 | Prop | Tip | Varsayılan | Ne yapar |
 | --- | --- | --- | --- |
-| `title` (zorunlu) | `string` |  | Dinlenenin adı. |
+| `title` (zorunlu) | `string` |  | Hikâyenin ya da şarkının adı: "The little seal". Çaların başlığı olur. |
 | `source` (zorunlu) | `AudioSource` |  | Ses dosyasının yeri. |
 | `transcript` (zorunlu) | `string` |  | Sesin yazılı hâli. Ekranda açılıp okunur; duymayan çocuk için zorunludur. |
 | `speeds` | `readonly number[]` | `audioRates` | Seçilebilen hızlar. |

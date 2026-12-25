@@ -1,0 +1,90 @@
+/* Elle değiştirilmez, yazan: pnpm marka:font. Yazı ailesi sırası:
+   "Fredoka", "Fredoka Fallback"
+   "Nunito", "Nunito Fallback"
+   Yedek yüzler asıl fontla aynı yeri kaplar; font inince satırlar kaymaz. */
+@font-face {
+  font-family: "Fredoka";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./Fredoka-Bold.woff2") format("woff2");
+  unicode-range: U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+178, U+2013-2014, U+2018-201A, U+201C-201E, U+2020-2022, U+2026, U+2030, U+2039-203A, U+20AC, U+2122, U+2212;
+}
+
+@font-face {
+  font-family: "Fredoka";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./Fredoka-Bold-ext.woff2") format("woff2");
+  unicode-range: U+141-142, U+160-161, U+17D-17E;
+}
+
+@font-face {
+  font-family: "Nunito";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./Nunito-Regular.woff2") format("woff2");
+  unicode-range: U+20-7E, U+A0-FF, U+11E-11F, U+130-131, U+152-153, U+15E-15F, U+178, U+1E9E, U+2009-200A, U+2010, U+2013-2014, U+2018-201A, U+201C-201E, U+2020-2022, U+2026, U+2030, U+2032-2033, U+2039-203A, U+20AC, U+20BA, U+2122, U+2212, U+2248, U+2260, U+2264-2265;
+}
+
+@font-face {
+  font-family: "Nunito";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./Nunito-Regular-ext.woff2") format("woff2");
+  unicode-range: U+100-11D, U+120-12F, U+132, U+134-151, U+154-15D, U+160-177, U+179-17E, U+218-21B;
+}
+
+@font-face {
+  font-family: "Nunito";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./Nunito-Bold.woff2") format("woff2");
+  unicode-range: U+20-7E, U+A0-FF, U+11E-11F, U+130-131, U+152-153, U+15E-15F, U+178, U+1E9E, U+2009-200A, U+2010, U+2013-2014, U+2018-201A, U+201C-201E, U+2020-2022, U+2026, U+2030, U+2032-2033, U+2039-203A, U+20AC, U+20BA, U+2122, U+2212, U+2248, U+2260, U+2264-2265;
+}
+
+@font-face {
+  font-family: "Nunito";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./Nunito-Bold-ext.woff2") format("woff2");
+  unicode-range: U+100-11D, U+120-12F, U+132, U+134-151, U+154-15D, U+160-177, U+179-17E, U+218-21B;
+}
+
+@font-face {
+  font-family: "Fredoka Fallback";
+  font-style: normal;
+  font-weight: 700;
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Roboto Bold"), local("Roboto-Bold"), local("Helvetica Neue Bold");
+  size-adjust: 93.65%;
+  ascent-override: 104.01%;
+  descent-override: 25.20%;
+  line-gap-override: 0.00%;
+}
+
+@font-face {
+  font-family: "Nunito Fallback";
+  font-style: normal;
+  font-weight: 400;
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("Roboto"), local("Helvetica Neue");
+  size-adjust: 100.51%;
+  ascent-override: 100.59%;
+  descent-override: 35.12%;
+  line-gap-override: 0.00%;
+}
+
+@font-face {
+  font-family: "Nunito Fallback";
+  font-style: normal;
+  font-weight: 700;
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Roboto Bold"), local("Roboto-Bold"), local("Helvetica Neue Bold");
+  size-adjust: 97.28%;
+  ascent-override: 103.93%;
+  descent-override: 36.29%;
+  line-gap-override: 0.00%;
+}

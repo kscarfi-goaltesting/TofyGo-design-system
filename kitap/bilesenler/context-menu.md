@@ -1,7 +1,7 @@
 ---
 description: "Bir satır ya da kart için sağ tıkla, uzun basarak veya üç noktayla açılan menü."
 icon: layer-group
-tone: dusk
+tone: welcome
 keywords:
   - "ContextMenu"
   - "sağ tık menüsü uzun basma menüsü"
@@ -65,7 +65,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/context-menu/name-it-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/context-menu/name-it-yap.webp" alt="Yap: Butonun adı hangi satır olduğunu söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/context-menu/name-it-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/context-menu/name-it-yap.png" alt="Yap: Butonun adı hangi satır olduğunu söylüyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Butonun adı hangi satır olduğunu söylüyor.
@@ -75,7 +75,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/context-menu/name-it-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/context-menu/name-it-yapma.webp" alt="Yapma: Bütün butonların adı &quot;More&quot;."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/context-menu/name-it-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/context-menu/name-it-yapma.png" alt="Yapma: Bütün butonların adı &quot;More&quot;."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Bütün butonların adı "More".
@@ -89,7 +89,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/context-menu/main-visible-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/context-menu/main-visible-yap.webp" alt="Yap: En çok yapılan iş satırın kendisinde duruyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/context-menu/main-visible-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/context-menu/main-visible-yap.png" alt="Yap: En çok yapılan iş satırın kendisinde duruyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** En çok yapılan iş satırın kendisinde duruyor.
@@ -99,7 +99,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/context-menu/main-visible-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/context-menu/main-visible-yapma.webp" alt="Yapma: Satır basılmıyor, açmak için bile menü gerekiyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/context-menu/main-visible-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/context-menu/main-visible-yapma.png" alt="Yapma: Satır basılmıyor, açmak için bile menü gerekiyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Satır basılmıyor, açmak için bile menü gerekiyor.
@@ -113,7 +113,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/context-menu/same-order-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/context-menu/same-order-yap.webp" alt="Yap: Her satırın menüsü aynı sırada."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/context-menu/same-order-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/context-menu/same-order-yap.png" alt="Yap: Her satırın menüsü aynı sırada."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Her satırın menüsü aynı sırada.
@@ -123,7 +123,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/context-menu/same-order-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/context-menu/same-order-yapma.webp" alt="Yapma: Sıra satırdan satıra değişiyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/context-menu/same-order-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/context-menu/same-order-yapma.png" alt="Yapma: Sıra satırdan satıra değişiyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Sıra satırdan satıra değişiyor.
@@ -139,7 +139,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/context-menu/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/context-menu/parcalar.webp" alt="ContextMenu bileşeninin numaralı parçaları: 1 İçerik, 2 Menü butonu"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/context-menu/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/context-menu/parcalar.png" alt="ContextMenu bileşeninin numaralı parçaları: 1 İçerik, 2 Menü butonu"></picture></figure>
 
 {% endcolumn %}
 
@@ -174,8 +174,8 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 | Ne zaman | Ne olur | Token'lar |
 | --- | --- | --- |
-| **Açılınca** | Menü tıklanan yerden 16 px yol alarak gelir. | `motion.open` `motion.fade` |
-| **Kapanınca** | Geldiği yere daha hızlı döner. | `motion.close` `motion.fade` |
+| **Açılınca** | Sağ tıkta basılan noktadan, uzun basışta ve butonla menü butonundan büyür. | `motion.open` `motion.fade` |
+| **Kapanınca** | Çıktığı yere doğru daha hızlı küçülür. Açılırken kapatılırsa bulunduğu yerden döner. | `motion.close` `motion.fade` |
 
 {% tabs %}
 
@@ -184,10 +184,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% code title="context-menu.css" %}
 ```css
 /* Açılınca */
-.context-menu__panel {
-  animation:
-    tg-rise var(--tg-motion-open) backwards,
-    tg-fade var(--tg-motion-fade) backwards;
+.context-menu__track {
+  transform: translateX(var(--x));
+  transition: transform var(--tg-motion-open);
+}
+
+.context-menu__content {
+  animation: tg-fade var(--tg-motion-fade) backwards;
 }
 
 /* Kapanınca */
@@ -208,12 +211,19 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% code title="Reanimated" %}
 ```tsx
 import Animated from 'react-native-reanimated';
-import { animate, fade, rise, transitions, useTokens } from '@tofygo/react-native';
+import { animate, fade, transition, transitions, useTokens } from '@tofygo/react-native';
 
 const t = useTokens(); // bileşenin içinde
 
 // Açılınca
-<Animated.View style={animate([rise(t.offset.enter), t.motion.open], [fade, t.motion.fade])} />
+<Animated.View
+  style={[
+    { transform: [{ translateX: x }] },
+    transition(t.motion.open, 'transform'),
+  ]}
+/>
+
+<Animated.View style={animate([fade, t.motion.fade])} />
 
 // Kapanınca
 <Animated.View
@@ -281,7 +291,7 @@ export default function Example() {
             label={`More for ${name}`}
             items={[
               { id: 'rename', label: 'Rename', icon: EditIcon, onPress: () => setLast(`Rename ${name}`) },
-              { id: 'delete', label: 'Delete', icon: TrashIcon, tone: 'critical', onPress: () => setClasses(classes.filter((other) => other !== name)) },
+              { id: 'delete', label: 'Delete', icon: TrashIcon, tone: 'danger', onPress: () => setClasses(classes.filter((other) => other !== name)) },
             ]}
           >
             <ListItem title={name} icon={ClassIcon} onPress={() => setLast(`Open ${name}`)} />
@@ -317,7 +327,7 @@ export default function Example() {
             label={`More for ${name}`}
             items={[
               { id: 'rename', label: 'Rename', icon: EditIcon, onPress: () => setLast(`Rename ${name}`) },
-              { id: 'delete', label: 'Delete', icon: TrashIcon, tone: 'critical', onPress: () => setClasses(classes.filter((other) => other !== name)) },
+              { id: 'delete', label: 'Delete', icon: TrashIcon, tone: 'danger', onPress: () => setClasses(classes.filter((other) => other !== name)) },
             ]}
           >
             <ListItem title={name} icon={ClassIcon} onPress={() => setLast(`Open ${name}`)} />

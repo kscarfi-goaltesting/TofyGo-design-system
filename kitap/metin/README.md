@@ -1,7 +1,7 @@
 ---
 description: "Çocuğa, ebeveyne ve öğretmene nasıl konuşuruz."
 icon: pen
-tone: coral
+tone: play
 keywords:
   - "copy"
   - "ton"

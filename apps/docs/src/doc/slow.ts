@@ -15,7 +15,7 @@ export function useSlowMotion(box: RefObject<HTMLElement | null>, speed: number)
         const target = (animation.effect as KeyframeEffect | null)?.target;
         if (target && box.current?.contains(target) && animation.playbackRate !== speed) animation.updatePlaybackRate(speed);
       }
-      // eslint-disable-next-line tofygo/motion-properties -- Döngü bir şeyi oynatmaz, yeni başlayan hareketleri yavaşlatır.
+      // eslint-disable-next-line ds/motion-properties -- Döngü bir şeyi oynatmaz, yeni başlayan hareketleri yavaşlatır.
       if (speed !== 1) frame = requestAnimationFrame(apply);
     };
     apply();

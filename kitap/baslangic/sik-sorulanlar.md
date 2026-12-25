@@ -1,7 +1,7 @@
 ---
 description: "Kısa cevaplar ve gidilecek sayfa."
 icon: circle-question
-tone: lilac
+tone: calm
 keywords:
   - "sss"
   - "faq"
@@ -29,7 +29,7 @@ Hayır. Kodda renk değeri yazılmaz. Uygun bir rol yoksa önce [token](../temel
 
 <summary>Hata için neden kırmızı yok?</summary>
 
-Kırmızı çocuğa ceza gibi okunur. Yanlış cevap `not-yet`, silme işlemi `critical` rolünü kullanır. Ayrıntısı [Renk](../temeller/renk.md) sayfasında.
+Kırmızı çocuğa ceza gibi okunur. Yanlış cevap `not-yet`, silme işlemi `danger` rolünü kullanır. Ayrıntısı [Renk](../temeller/renk.md) sayfasında.
 
 </details>
 
@@ -103,7 +103,7 @@ Evet, `@tofygo/lint`. Elle yazılan rengi, olmayan token’ı ve çocuğa söyle
 
 <summary>Ses çıkmıyor. Neden?</summary>
 
-Telefonda sorunun ve kelimenin sesi için `createAudio` verilir: [Ses, video ve mikrofon](ses-ve-video.md). Efekt ve titreşim ise `onSound` ve `onHaptic` verince başlar: [Ses ve titreşim](../temeller/ses.md).
+Telefonda sorunun ve kelimenin sesi için `createAudio` verilir: [Ses, video ve mikrofon](ses-ve-video.md). Efekt ve titreşim için sağlayıcıya oynatıcı verilir, sonra kullanıcı ayarlardan açar: [Ses ve titreşim](../temeller/ses.md).
 
 </details>
 

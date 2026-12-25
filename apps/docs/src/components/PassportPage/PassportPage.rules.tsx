@@ -1,4 +1,4 @@
-import { Card, Grid, PassportPage, Stamp } from '@tofygo/ui';
+import { Card, Grid, PassportPage, Stamp } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 const two = [

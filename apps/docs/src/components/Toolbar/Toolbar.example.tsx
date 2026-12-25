@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { CopyIcon, PinIcon, ShareIcon, TrashIcon } from '@tofygo/icons';
-import { Toolbar } from '@tofygo/ui';
+import { CopyIcon, PinIcon, ShareIcon, TrashIcon } from '@ds/icons';
+import { Toolbar } from '@ds/ui';
 
 export default function Example() {
   const [pinned, setPinned] = useState(false);

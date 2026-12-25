@@ -1,13 +1,15 @@
 import { useState } from 'react';
 import { StyleSheet, Text, TextInput, View, type TextInputInstance } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { PinInputTexts, useMessages, usePinInput, type PinInputProps as CorePinInputProps } from '@tofygo/core';
-import { useTofy, useTokens } from '../TofyProvider/context.ts';
+import { PinInputTexts, useMessages, usePinInput, type PinInputProps as CorePinInputProps } from '@ds/core';
+import { useApp, useTokens } from '../AppProvider/context.ts';
 import { useDisabled } from '../internal/disabled.ts';
 import { bareInput, useFieldInput } from '../internal/field-input.ts';
-import { FieldShell, useFieldLabel } from '../internal/field.tsx';
+import { FieldShell, statusBorder, useFieldLabel } from '../internal/field.tsx';
+import { useFormProps } from '../internal/form-props.ts';
 import { animate, fade, settleFrom } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
+import { usePill } from '../internal/pill.ts';
 
 export interface PinInputProps extends CorePinInputProps, Omit<NativeProps, 'ref'> {
   /** Yazı alanına ulaşır: `ref.current?.focus()`. */
@@ -15,25 +17,28 @@ export interface PinInputProps extends CorePinInputProps, Omit<NativeProps, 'ref
 }
 
 /** Tek gerçek giriş kutuların üstünde durur, yazısı saydamdır. `opacity: 0` olsaydı iOS onu okumazdı. */
-export function PinInput({ length = 4, value, defaultValue, onChange, onComplete, kind = 'digits', secret, size = 'lg', disabled: off, readOnly, testID, style, ref, ...field }: PinInputProps) {
+export function PinInput({ length = 4, value, defaultValue, onChange, onComplete, kind = 'digits', secret, size = 'lg', shape, disabled: off, readOnly, testID, style, ref, ...given }: PinInputProps) {
   const messages = useMessages(PinInputTexts);
-  const { audience } = useTofy();
+  const { audience } = useApp();
   const t = useTokens();
   const token = t.pinInput;
   const disabled = useDisabled(off);
-  const pin = usePinInput({ length, value, defaultValue, onChange, onComplete, kind });
   const input = useFieldInput({ ref, disabled, readOnly });
+  const field = useFormProps({ ...given, onChange }, input.focus);
+  const pin = usePinInput({ length, value, defaultValue, onChange: field.onChange, onComplete, kind });
   // Kutularda imleç yoktur: dokunulan yer neresi olursa olsun yazı sona eklenir. Seçilen aralık kalır, üstüne yeni kod yapıştırılır.
   const end = pin.value.length;
   const [range, setRange] = useState({ start: end, end });
   const [width, line] = [token.width[size], t.lineWidth.control];
-  const border = disabled ? t.field.disabledBorder : field.status === 'correct' ? t.field.correctBorder : field.status === 'not-yet' ? t.field.notYetBorder : t.field.border;
+  const height = token.height[size];
+  const { radius } = usePill(shape, Math.min(width, height), token.radius[size]);
+  const border = disabled ? t.field.disabledBorder : statusBorder(t, field.status);
   const cell = {
     maxWidth: width,
-    minHeight: token.height[size],
+    minHeight: height,
     borderWidth: line,
     borderColor: border,
-    borderRadius: token.radius[size],
+    borderRadius: radius,
     backgroundColor: disabled ? t.field.disabledFill : readOnly ? t.field.readOnlyFill : t.field.fill,
   };
   const ring = { outlineWidth: t.lineWidth.focus, outlineOffset: t.offset.focus, outlineColor: t.border.focus, outlineStyle: 'solid' as const };

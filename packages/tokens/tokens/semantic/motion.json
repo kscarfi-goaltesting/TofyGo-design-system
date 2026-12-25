@@ -154,23 +154,23 @@
       },
       "$description": "Azaltılmış harekette tek geçiş"
     },
-    "paw-lift": {
+    "emblem-lift": {
       "$value": {
         "duration": "{ref.duration.120}",
         "delay": "{ref.duration.0}",
         "timingFunction": "{ref.easing.lift}"
       },
-      "$description": "Parmak basmadan önce kalkar"
+      "$description": "Amblemin parçası basmadan önce kalkar"
     },
-    "paw-press": {
+    "emblem-press": {
       "$value": {
         "duration": "{ref.duration.80}",
         "delay": "{ref.duration.120}",
         "timingFunction": "{ref.easing.press}"
       },
-      "$description": "Parmak basar. Kalkışın ardından başlar"
+      "$description": "Amblemin parçası basar. Kalkışın ardından başlar"
     },
-    "paw-settle": {
+    "emblem-settle": {
       "$value": {
         "duration": "{ref.duration.140}",
         "delay": "{ref.duration.200}",
@@ -216,7 +216,7 @@
         "delay": "{ref.duration.0}",
         "timingFunction": "{ref.easing.flow}"
       },
-      "$description": "Dört parmak dolar, birlikte silinir, baştan başlar"
+      "$description": "Dört parça dolar, birlikte silinir, baştan başlar"
     },
     "notch": {
       "$value": {
@@ -225,6 +225,22 @@
         "timingFunction": "{ref.easing.lift}"
       },
       "$description": "Çubuk ilerledikten sonra çentik belirir"
+    },
+    "launch-letter": {
+      "$value": {
+        "duration": "{ref.duration.120}",
+        "delay": "{ref.duration.0}",
+        "timingFunction": "{ref.easing.press}"
+      },
+      "$description": "Uygulama açılışında harf yerine iner. Beklemesini `beat.launch-word` ve `beat.launch-end` verir"
+    },
+    "launch-print": {
+      "$value": {
+        "duration": "{ref.duration.280}",
+        "delay": "{ref.duration.200}",
+        "timingFunction": "{ref.easing.flow}"
+      },
+      "$description": "Basan amblem, zemindeki dev izine dönüşür"
     }
   },
   "ease": {
@@ -254,35 +270,57 @@
     },
     "spinner": {
       "$value": "{ref.duration.1000}",
-      "$description": "İlk saniyede bekleme göstergesi çıkmaz"
+      "$description": "İlk saniyede bekleme göstergesi çıkmaz",
+      "$extensions": {
+        "ds.platform": "script"
+      }
     },
     "long": {
       "$value": "{ref.duration.8000}",
-      "$description": "Uzun beklemede ne yapılabileceği söylenir"
+      "$description": "Uzun beklemede ne yapılabileceği söylenir",
+      "$extensions": {
+        "ds.platform": "script"
+      }
     },
     "tooltip": {
       "$value": "{ref.duration.500}",
-      "$description": "Fare durduktan sonra açıklamanın açılması"
+      "$description": "Fare durduktan sonra açıklamanın açılması",
+      "$extensions": {
+        "ds.platform": "script"
+      }
     },
     "toast": {
       "$value": "{ref.duration.6000}",
-      "$description": "Haberin ekranda kaldığı süre"
+      "$description": "Haberin ekranda kaldığı süre",
+      "$extensions": {
+        "ds.platform": "script"
+      }
+    },
+    "passport": {
+      "$value": "{ref.duration.200}",
+      "$description": "Pasaport açılır, kâğıt yatışır; yeni damga bundan sonra iner",
+      "$extensions": {
+        "ds.platform": "script"
+      }
     },
     "breath": {
       "$value": "{ref.duration.400}",
-      "$description": "Tofy’nin iki hareketi arası"
+      "$description": "karakterin iki hareketi arası",
+      "$extensions": {
+        "ds.platform": "script"
+      }
     },
-    "toe": {
+    "segment": {
       "$value": "{ref.duration.110}",
-      "$description": "İki parmak arası"
+      "$description": "İki parça arası"
     },
     "pair": {
-      "$value": "{ref.duration.80}",
-      "$description": "Eşleşen iki kart arası: iki pati arka arkaya basar"
+      "$value": "{ref.duration.40}",
+      "$description": "Eşleşen iki kart arası: iki amblem sesin iki tıkında basar"
     },
     "bar": {
       "$value": "{ref.duration.60}",
-      "$description": "Raporda iki çubuk arası"
+      "$description": "Raporda iki çubuk, ekran geçişinde iki iz arası"
     },
     "letter": {
       "$value": "{ref.duration.40}",
@@ -292,29 +330,137 @@
       "$value": "{ref.duration.170}",
       "$description": "Haritada iki adım arası"
     },
-    "loading-toe": {
+    "loading-segment": {
       "$value": "{ref.duration.480}",
-      "$description": "Beklemede parmak başına"
+      "$description": "Beklemede parça başına"
     },
     "toast-action": {
       "$value": "{ref.duration.10000}",
-      "$description": "Butonu olan haberin ekranda kaldığı süre"
+      "$description": "Butonu olan haberin ekranda kaldığı süre",
+      "$extensions": {
+        "ds.platform": "script"
+      }
     },
     "memory": {
       "$value": "{ref.duration.1200}",
-      "$description": "Eşleşmeyen iki kart bu kadar açık kalır"
+      "$description": "Eşleşmeyen iki kart bu kadar açık kalır",
+      "$extensions": {
+        "ds.platform": "script"
+      }
+    },
+    "copied": {
+      "$value": "{ref.duration.1500}",
+      "$description": "Kopyalama butonunun \"Copied\" sözü bu kadar durur, sonra buton eski yazısına döner",
+      "$extensions": {
+        "ds.platform": "script"
+      }
+    },
+    "found": {
+      "$value": "{ref.duration.1500}",
+      "$description": "Bulunan nesnenin cümlesi bu kadar durur, sonra sıradaki sorulur",
+      "$extensions": {
+        "ds.platform": "script"
+      }
     },
     "ink": {
       "$value": "{ref.duration.600}",
-      "$description": "Arka arkaya gelen damlalar tek sayımda toplanır"
+      "$description": "Arka arkaya gelen damlalar tek sayımda toplanır",
+      "$extensions": {
+        "ds.platform": "script"
+      }
     },
     "video-controls": {
       "$value": "{ref.duration.3000}",
-      "$description": "Oynayan videonun kontrolleri dokunulmazsa çekilir"
+      "$description": "Oynayan videonun kontrolleri dokunulmazsa çekilir",
+      "$extensions": {
+        "ds.platform": "script"
+      }
     },
     "typeahead": {
       "$value": "{ref.duration.1000}",
-      "$description": "Listede yazarak aramada harfler bu süre içinde birleşir"
+      "$description": "Listede yazarak aramada harfler bu süre içinde birleşir",
+      "$extensions": {
+        "ds.platform": "script"
+      }
+    },
+    "speech-start": {
+      "$value": "{ref.duration.10000}",
+      "$description": "Mikrofon açıldı, çocuk daha başlamadı: bu kadar beklenir",
+      "$extensions": {
+        "ds.platform": "script"
+      }
+    },
+    "speech-pause": {
+      "$value": "{ref.duration.3000}",
+      "$description": "Çocuk konuşurken durdu: düşünüyor olabilir, bu kadar beklenir",
+      "$extensions": {
+        "ds.platform": "script"
+      }
+    },
+    "speech-start-adult": {
+      "$value": "{ref.duration.6000}",
+      "$description": "Yetişkin için aynı bekleme",
+      "$extensions": {
+        "ds.platform": "script"
+      }
+    },
+    "speech-pause-adult": {
+      "$value": "{ref.duration.1500}",
+      "$description": "Yetişkin için aynı duraksama",
+      "$extensions": {
+        "ds.platform": "script"
+      }
+    }
+  },
+  "beat": {
+    "$type": "duration",
+    "$description": "Vuruş anı: an istendikten bu kadar sonra ses, titreşim ve görüntü aynı karede vurur. Ses dosyası buna göre kesilir.",
+    "skill": {
+      "$value": "{ref.duration.200}",
+      "$description": "Parça yere değer, becerinin notası duyulur",
+      "$extensions": {
+        "ds.platform": "script"
+      }
+    },
+    "task": {
+      "$value": "{ref.duration.320}",
+      "$description": "Damga kâğıda değer ya da iki pati çakışır, görev ezgisinin son akoru duyulur",
+      "$extensions": {
+        "ds.platform": "script"
+      }
+    },
+    "city": {
+      "$value": "{ref.duration.760}",
+      "$description": "Şehrin damgası kâğıda değer",
+      "$extensions": {
+        "ds.platform": "script"
+      }
+    },
+    "city-rise": {
+      "$value": "{ref.duration.1080}",
+      "$description": "Karakter yerden kalkar, dört notanın ilki duyulur",
+      "$extensions": {
+        "ds.platform": "script"
+      }
+    },
+    "city-land": {
+      "$value": "{ref.duration.1700}",
+      "$description": "Karakter yere basar, son akor duyulur, başlık sayfaya basılır",
+      "$extensions": {
+        "ds.platform": "script"
+      }
+    },
+    "launch": {
+      "$value": "{ref.duration.200}",
+      "$description": "Uygulama açılışında amblemin bastığı an"
+    },
+    "launch-word": {
+      "$value": "{ref.duration.400}",
+      "$description": "İlk harfin yerine oturduğu an"
+    },
+    "launch-end": {
+      "$value": "{ref.duration.860}",
+      "$description": "Son harfin yerine oturduğu an, açılış sesinin son notası"
     }
   },
   "budget": {
@@ -322,31 +468,56 @@
     "$description": "Bir anın en uzun süresi.",
     "press": {
       "$value": "{ref.duration.100}",
-      "$description": "Basış: dokununca hemen görülür"
+      "$description": "Basış: dokununca hemen görülür",
+      "$extensions": {
+        "ds.platform": "script"
+      }
     },
     "screen": {
       "$value": "{ref.duration.280}",
-      "$description": "Ekran değişimi"
+      "$description": "Ekran değişimi",
+      "$extensions": {
+        "ds.platform": "script"
+      }
     },
     "correct": {
       "$value": "{ref.duration.900}",
-      "$description": "Doğru cevap"
+      "$description": "Doğru cevap",
+      "$extensions": {
+        "ds.platform": "script"
+      }
     },
     "not-yet": {
       "$value": "{ref.duration.1500}",
-      "$description": "\"Henüz değil\": ok döner, Tofy düşünür"
+      "$description": "\"Henüz değil\": ok döner, karakter düşünür",
+      "$extensions": {
+        "ds.platform": "script"
+      }
     },
     "task-done": {
       "$value": "{ref.duration.1900}",
-      "$description": "Görev bitti kutlaması"
+      "$description": "Görev bitti kutlaması",
+      "$extensions": {
+        "ds.platform": "script"
+      }
     },
     "city-done": {
       "$value": "{ref.duration.2800}",
-      "$description": "Şehir bitti kutlaması"
+      "$description": "Şehir bitti kutlaması",
+      "$extensions": {
+        "ds.platform": "script"
+      }
     },
     "icon": {
       "$value": "{ref.duration.420}",
-      "$description": "Bir ikonun kendi hareketi"
+      "$description": "Bir ikonun kendi hareketi",
+      "$extensions": {
+        "ds.platform": "script"
+      }
+    },
+    "launch": {
+      "$value": "{ref.duration.1200}",
+      "$description": "Uygulamanın açılışı"
     }
   }
 }

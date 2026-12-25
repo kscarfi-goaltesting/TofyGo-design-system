@@ -11,9 +11,9 @@ export default {
   anatomy: {
     story: 'Correct',
     parts: [
-      { name: 'Yuva', selector: '.tg-letter', text: 'Taşın altındaki çukur. Harf gidince de yerinde kalır.' },
-      { name: 'Taş', selector: '.tg-letter__face', text: 'Harfi taşır ve yuvadan yuvaya uçar.' },
-      { name: 'İşaret', selector: '.tg-face-badge__pill', text: 'Doğru harfte onay, henüz doğru olmayanda ok. Köşeden dışarı taşar, harfe değmez.' },
+      { name: 'Yuva', selector: '.ds-letter', text: 'Taşın altındaki çukur. Harf gidince de yerinde kalır.' },
+      { name: 'Taş', selector: '.ds-letter__face', text: 'Harfi taşır ve yuvadan yuvaya uçar.' },
+      { name: 'İşaret', selector: '.ds-face-badge__pill', text: 'Doğru harfte onay, henüz doğru olmayanda ok. Köşeden dışarı taşar, harfe değmez.' },
     ],
   },
   rules: [

@@ -1,35 +1,46 @@
-.tg-pagination {
-  --_size: var(--tg-pagination-size-md);
-  --_corner: var(--tg-pagination-radius-md);
-  --_type: var(--tg-pagination-type-md);
-  --_gap: var(--tg-pagination-gap-md);
+.ds-pagination {
+  --_height: var(--ds-pagination-size-md);
+  --_radius: var(--ds-pagination-radius-md);
+  --_type: var(--ds-pagination-type-md);
+  --_gap: var(--ds-pagination-gap-md);
 
   container-type: inline-size;
   inline-size: 100%;
 }
 
-.tg-pagination:where([data-size='sm']) {
-  --_size: var(--tg-pagination-size-sm);
-  --_corner: var(--tg-pagination-radius-sm);
-  --_type: var(--tg-pagination-type-sm);
-  --_gap: var(--tg-pagination-gap-sm);
+.ds-pagination:where([data-size='sm']) {
+  --_height: var(--ds-pagination-size-sm);
+  --_radius: var(--ds-pagination-radius-sm);
+  --_type: var(--ds-pagination-type-sm);
+  --_gap: var(--ds-pagination-gap-sm);
 }
 
-.tg-pagination:where([data-size='xs']) {
-  --_size: var(--tg-pagination-size-xs);
-  --_corner: var(--tg-pagination-radius-xs);
-  --_type: var(--tg-pagination-type-xs);
-  --_gap: var(--tg-pagination-gap-xs);
+.ds-pagination:where([data-size='xs']) {
+  --_height: var(--ds-pagination-size-xs);
+  --_radius: var(--ds-pagination-radius-xs);
+  --_type: var(--ds-pagination-type-xs);
+  --_gap: var(--ds-pagination-gap-xs);
 }
 
-.tg-pagination__row {
+/* Geçerli sayfanın zemini numaraların arkasında kayar (`internal/slide.css`). */
+.ds-pagination__row {
+  position: relative;
+  isolation: isolate;
   display: flex;
   gap: var(--_gap);
   align-items: center;
   justify-content: center;
+  --_slide-fill: var(--ds-pagination-current-fill);
+  --_slide-radius: var(--_radius);
+  --_slide-forced: Highlight;
 }
 
-.tg-pagination__pages {
+.ds-pagination__row:where(:has([data-disabled][aria-current])) {
+  --_slide-fill: var(--ds-fill-disabled);
+}
+
+.ds-pagination__row > .ds-slide,
+.ds-pagination__pages {
   display: none;
   gap: var(--_gap);
   margin: 0;
@@ -37,42 +48,41 @@
   list-style: none;
 }
 
-.tg-pagination__short {
-  min-inline-size: var(--tg-pagination-short-width);
-  color: var(--tg-pagination-text);
+.ds-pagination__short {
+  min-inline-size: var(--ds-pagination-short-width);
+  color: var(--ds-pagination-text);
   font: var(--_type);
   text-align: center;
 }
 
 /* Numaralar ancak hepsi tek satıra sığınca görünür. */
-@container (min-width: tg(breakpoint.md)) {
-  .tg-pagination__pages {
+@container (min-width: token(breakpoint.md)) {
+  .ds-pagination__row > .ds-slide,
+  .ds-pagination__pages {
     display: flex;
   }
 
-  .tg-pagination__short {
+  .ds-pagination__short {
     display: none;
   }
 }
 
-.tg-pagination__page,
-.tg-pagination__gap {
+.ds-pagination__page,
+.ds-pagination__gap {
   display: grid;
   place-items: center;
-  min-inline-size: var(--_size);
-  block-size: var(--_size);
-  color: var(--tg-pagination-text);
+  min-inline-size: var(--_height);
+  block-size: var(--_height);
+  color: var(--ds-pagination-text);
   font: var(--_type);
 }
 
-.tg-pagination__gap {
-  color: var(--tg-pagination-soft);
+.ds-pagination__gap {
+  color: var(--ds-pagination-soft);
 }
 
-.tg-pagination__page {
-  --_radius: var(--_corner);
-  --_pressed: var(--tg-pagination-pressed);
-  --_state-fill: var(--tg-pagination-current-fill);
+.ds-pagination__page {
+  --_pressed: var(--ds-pagination-pressed);
 
   padding: 0;
   border: 0;
@@ -80,17 +90,19 @@
   background: none;
 }
 
-.tg-pagination__page:where([aria-current]) {
-  --_pressed: transparent;
+.ds-pagination__number {
+  /* stylelint-disable-next-line ds/motion-properties -- Renk, zemin arkasına gelirken ve giderken değişir: beyaz sayı boş kâğıtta okunmaz. Yalnızca boyanır. */
+  transition: color var(--ds-motion-state) var(--_late, 0s);
+}
 
-  color: var(--tg-pagination-current-text);
+.ds-pagination__page:where([aria-current]) {
+  --_pressed: transparent;
+  --_late: var(--ds-delay-answer);
+
+  color: var(--ds-pagination-current-text);
   cursor: default;
 }
 
-.tg-pagination__page:where([data-disabled]) {
-  color: var(--tg-pagination-disabled);
-}
-
-.tg-pagination__page:where([data-disabled][aria-current]) {
-  --_state-fill: var(--tg-fill-disabled);
+.ds-pagination__page:where([data-disabled]) {
+  color: var(--ds-pagination-disabled);
 }

@@ -1,8 +1,8 @@
 import { useEffect, useEffectEvent, useState, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import type { Motion } from '@tofygo/tokens/native';
-import { useReducedMotion, useTokens } from '../TofyProvider/context.ts';
+import type { Motion } from '@ds/tokens/native';
+import { useReducedMotion, useTokens } from '../AppProvider/context.ts';
 import { useInterrupt } from './interrupt.tsx';
 import { transition } from './motion.ts';
 

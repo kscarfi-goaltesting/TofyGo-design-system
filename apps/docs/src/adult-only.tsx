@@ -1,16 +1,33 @@
 import type { ReactNode } from 'react';
-import { Stack, Text, TofyProvider } from '@tofygo/ui';
+import { Stack, Text, AppProvider } from '@ds/ui';
 
-/** Genel bakıştaki yetişkin parçası: `xs` boy, `critical` çeşit. Çocuk görünümünde de etiketlenir ve yetişkin ekranındaki hâliyle çizilir. */
-export function AdultOnly({ children }: { children: ReactNode }) {
+function Part({ audience, title, children }: { audience: 'adult' | 'child'; title: string; children: ReactNode }) {
   return (
-    <TofyProvider audience="adult">
+    <AppProvider audience={audience}>
       <Stack gap="xs">
         <Text size="helper" tone="soft">
-          Adults only
+          {title}
         </Text>
         {children}
       </Stack>
-    </TofyProvider>
+    </AppProvider>
+  );
+}
+
+/** Genel bakıştaki yetişkin parçası: `xs` boy, kırmızı `danger`. Çocuk görünümünde de etiketlenir ve yetişkin ekranındaki hâliyle çizilir. */
+export function AdultOnly({ children }: { children: ReactNode }) {
+  return (
+    <Part audience="adult" title="Adults only">
+      {children}
+    </Part>
+  );
+}
+
+/** Yetişkin bileşeninin genel bakışındaki çocuk parçası: hata orada sarı `not-yet`tir. */
+export function ChildOnly({ children }: { children: ReactNode }) {
+  return (
+    <Part audience="child" title="On a child's screen">
+      {children}
+    </Part>
   );
 }

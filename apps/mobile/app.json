@@ -7,7 +7,7 @@
     "platforms": ["ios", "android"],
     "orientation": "default",
     "userInterfaceStyle": "automatic",
-    "icon": "../../packages/art/assets/app-icon/icon-512.png",
+    "icon": "../../packages/art/generated/assets/app-icon/icon-512.png",
     "ios": { "bundleIdentifier": "com.tofygo.designsystem", "supportsTablet": true },
     "android": { "package": "com.tofygo.designsystem" },
     "plugins": ["./plugins/localhost.cjs"]

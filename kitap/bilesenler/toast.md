@@ -1,7 +1,7 @@
 ---
 description: "Yapılan işin olduğunu söyleyip kendiliğinden giden kısa haber."
 icon: layer-group
-tone: dusk
+tone: welcome
 keywords:
   - "Toast"
   - "kısa bildirim geçici mesaj"
@@ -35,7 +35,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 10 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/toast--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+[Storybook'ta 11 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/toast--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
 ## Ne zaman kullanılır
 
@@ -67,7 +67,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/toast/short-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toast/short-yap.webp" alt="Yap: Haber bir cümle."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/toast/short-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toast/short-yap.png" alt="Yap: Haber bir cümle."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Haber bir cümle.
@@ -77,7 +77,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/toast/short-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toast/short-yapma.webp" alt="Yapma: Haber bir paragraf."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/toast/short-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toast/short-yapma.png" alt="Yapma: Haber bir paragraf."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Haber bir paragraf.
@@ -91,7 +91,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/toast/not-an-error-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toast/not-an-error-yap.webp" alt="Yap: Sorun kendi alanında yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/toast/not-an-error-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toast/not-an-error-yap.png" alt="Yap: Sorun kendi alanında yazıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Sorun kendi alanında yazıyor.
@@ -101,7 +101,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/toast/not-an-error-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toast/not-an-error-yapma.webp" alt="Yapma: Sorun haberle söyleniyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/toast/not-an-error-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toast/not-an-error-yapma.png" alt="Yapma: Sorun haberle söyleniyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Sorun haberle söyleniyor.
@@ -115,7 +115,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/toast/not-for-answers-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toast/not-for-answers-yap.webp" alt="Yap: Cevabın sonucu alttaki çubukta."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/toast/not-for-answers-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toast/not-for-answers-yap.png" alt="Yap: Cevabın sonucu alttaki çubukta."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Cevabın sonucu alttaki çubukta.
@@ -125,7 +125,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/toast/not-for-answers-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toast/not-for-answers-yapma.webp" alt="Yapma: Cevabın sonucu yukarıdaki haberde."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/toast/not-for-answers-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toast/not-for-answers-yapma.png" alt="Yapma: Cevabın sonucu yukarıdaki haberde."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Cevabın sonucu yukarıdaki haberde.
@@ -141,7 +141,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/toast/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toast/parcalar.webp" alt="Toast bileşeninin numaralı parçaları: 1 Haber, 2 Eylem, 3 Kapat"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/toast/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/toast/parcalar.png" alt="Toast bileşeninin numaralı parçaları: 1 Haber, 2 Eylem, 3 Kapat"></picture></figure>
 
 {% endcolumn %}
 
@@ -169,14 +169,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Dar kap** | Ekranın iki kenarından içeride durur, iş butonu yazının altına iner. |
 | **Uzun metin** | Başlık ve açıklama alt satıra iner, kesilmez. Uzun haber için `Alert` daha uygundur. |
 | **Boş hâl** | Yoktur: haber yokken ekranda hiçbir şey durmaz. Okuyucunun dinlediği bölge görünmez. |
-| **Hata hâli** | Yarıda kalan iş `not-yet` tonuyla ve “Try again” işiyle verilir. Düzeltilmesi gereken hata `Alert` ile kalıcı yazılır. |
+| **Hata hâli** | Yarıda kalan iş yetişkin ekranında `danger` tonuyla ve “Send again” gibi bir işle verilir, okunup kapatılana kadar bekler. Düzeltilmesi gereken hata `Alert` ile kalıcı yazılır. |
 
 ## Hareket
 
 | Ne zaman | Ne olur | Token'lar |
 | --- | --- | --- |
 | **Gelince** | Yukarıdan iner ve belirir. | `motion.open` `motion.fade` |
-| **Gidince** | Yukarı çıkar ve solar. | `motion.close` `motion.fade` |
+| **Gidince** | Yukarı çıkar ve solar. İnerken kapatılırsa bulunduğu yerden döner. | `motion.close` `motion.fade` |
+| **Sırada haber varsa** | Öndeki gidince sıradaki yukarıdan iner. İki haber üst üste durmaz. | `motion.open` `motion.fade` |
 | **Parmakla itince** | Parmağı izler. Üçte biri gittiyse kapanır, yoksa yerine döner. | `motion.open` |
 | **Azaltılmış harekette** | Kaymaz, yerinde belirir ve solar. | `motion.fade` |
 
@@ -205,6 +206,18 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
   transition:
     transform var(--tg-motion-close),
     opacity var(--tg-motion-close);
+}
+
+/* Sırada haber varsa */
+.toast__panel {
+  transition:
+    transform var(--tg-motion-open),
+    opacity var(--tg-motion-fade);
+
+  @starting-style {
+    opacity: 0;
+    transform: translateY(calc(var(--tg-offset-enter) * -1));
+  }
 }
 
 /* Parmakla itince */
@@ -245,6 +258,9 @@ const t = useTokens(); // bileşenin içinde
     transitions([t.motion.close, 'transform'], [t.motion.close, 'opacity']),
   ]}
 />
+
+// Sırada haber varsa
+<Animated.View style={animate([rise(-t.offset.enter), t.motion.open], [fade, t.motion.fade])} />
 
 // Parmakla itince
 <Animated.View
@@ -315,7 +331,7 @@ function SaveReport() {
   );
 }
 
-// ToastProvider uygulamanın kökünde, TofyProvider'ın içinde bir kez durur.
+// ToastProvider uygulamanın kökünde, AppProvider'ın içinde bir kez durur.
 export default function Example() {
   return (
     <ToastProvider>
@@ -344,7 +360,7 @@ function SaveReport() {
   );
 }
 
-// ToastProvider uygulamanın kökünde, TofyProvider'ın içinde bir kez durur.
+// ToastProvider uygulamanın kökünde, AppProvider'ın içinde bir kez durur.
 export default function Example() {
   return (
     <ToastProvider>
@@ -370,17 +386,17 @@ Kısa haber. Aynı anda bir tane görünür; dokunulurken kapanmaz.
 | `title` (zorunlu) | `string` |  | Ne olduğu, bir cümle: "Report saved". |
 | `onClose` | `() => void` |  | Kapatma butonuna basılınca. |
 | `description` | `string` |  | İkinci cümle: ne yapılacağı. |
-| `tone` | `'info' \| 'correct' \| 'not-yet' \| 'neutral'` | `'neutral'` | Anlamı ve rengi. Rengin yanında hep ikon ya da kelime durur. |
+| `tone` | `'info' \| 'correct' \| 'not-yet' \| 'danger' \| 'neutral'` | `'neutral'` | Anlamı ve rengi. Rengin yanında hep ikon ya da kelime durur. `danger` kendiliğinden kapanmaz ve yalnızca yetişkin ekranında görünür. |
 | `icon` | `IconData` |  | Verilmezse tonun kendi ikonu kullanılır. |
 | `action` | `{ label: string; onPress: () => void }` |  | Haberin içindeki iş. Aynı iş ekranda da bulunur. |
 
 ### ToastProvider
 
-Haberlerin çizildiği yer. Uygulamanın kökünde, TofyProvider'ın içinde bir kez durur.
+Haberlerin çizildiği yer. Uygulamanın kökünde, AppProvider'ın içinde bir kez durur.
 
 | Prop | Tip | Varsayılan | Ne yapar |
 | --- | --- | --- | --- |
-| `children` (zorunlu) | `ReactNode` |  | Uygulamanın tamamı. Kökte bir kez, `TofyProvider` içinde durur. |
+| `children` (zorunlu) | `ReactNode` |  | Uygulamanın tamamı. Kökte bir kez, `AppProvider` içinde durur. |
 | `queue` | `ToastQueue<ToastContent>` |  | React dışından da haber göstermek için: `const toasts = createToastQueue<ToastContent>()`. |
 
 ### ToastQueue
@@ -444,7 +460,7 @@ Haber gösterirken verilebilecekler.
 | --- | --- | --- | --- |
 | `title` (zorunlu) | `string` |  | Ne olduğu, bir cümle: "Report saved". |
 | `description` | `string` |  | İkinci cümle: ne yapılacağı. |
-| `tone` | `'info' \| 'correct' \| 'not-yet' \| 'neutral'` |  | Anlamı ve rengi. Rengin yanında hep ikon ya da kelime durur. |
+| `tone` | `'info' \| 'correct' \| 'not-yet' \| 'danger' \| 'neutral'` |  | Anlamı ve rengi. Rengin yanında hep ikon ya da kelime durur. `danger` kendiliğinden kapanmaz ve yalnızca yetişkin ekranında görünür. |
 | `icon` | `IconData` |  | Verilmezse tonun kendi ikonu kullanılır. |
 | `action` | `{ label: string; onPress: () => void }` |  | Haberin içindeki iş. Aynı iş ekranda da bulunur. |
 
@@ -469,11 +485,13 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>Toast okur: 6 bileşen token'ı</summary>
+<summary>Toast okur: 8 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
 | `toast.border` | açık `#8066b4`, koyu `#9c86cc` | `border.overlay` |
+| `toast.danger-border` | açık `#c62838`, koyu `#ff8e93` | `border.danger` |
+| `toast.danger-fill` | açık `#ffe4e3`, koyu `#5e2145` | `fill.danger.subtle` |
 | `toast.fill` | açık `#ffffff`, koyu `#3a2462` | `surface.overlay` |
 | `toast.margin` | 16 px | `space.sm` |
 | `toast.padding` | 16 px | `space.sm` |

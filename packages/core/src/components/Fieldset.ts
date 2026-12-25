@@ -3,6 +3,8 @@ import type { CommonProps, FieldStatus } from './shared.ts';
 
 /** İlgili alanları tek başlıkta toplar. */
 export interface FieldsetProps extends CommonProps {
+  /** Formdaki adı. `Form` grubun hatasını bu ada göre buraya götürür. */
+  name?: string | undefined;
   /** Grubun adı. Her alandan önce okunur. */
   legend: string;
   /** Grubun adının altındaki açıklama. */
@@ -10,7 +12,7 @@ export interface FieldsetProps extends CommonProps {
   /** Birlikte cevaplanan alanlar. */
   children: ReactNode;
   /**
-   * Sonuç. `not-yet` düzeltilecek bir şey olduğunu ikon ve cümleyle söyler.
+   * Sonuç. Düzeltilecek bir şey varsa yetişkinde `danger`, çocukta `not-yet`: ikon ve cümleyle birlikte görünür.
    * @default 'default'
    */
   status?: FieldStatus | undefined;

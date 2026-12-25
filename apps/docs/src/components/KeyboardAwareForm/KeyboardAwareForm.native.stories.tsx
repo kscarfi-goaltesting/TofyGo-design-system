@@ -1,4 +1,4 @@
-import { ActionBar, Button, KeyboardAwareForm, PageHeader, PasswordField, SafeAreaScreen, TextField } from '@tofygo/ui';
+import { ActionBar, Button, KeyboardAwareForm, PageHeader, PasswordField, SafeAreaScreen, TextField } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const save = (label: string) => (

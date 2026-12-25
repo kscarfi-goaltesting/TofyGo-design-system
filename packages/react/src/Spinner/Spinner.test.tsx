@@ -1,4 +1,6 @@
+import { getTokens } from '@ds/tokens/native';
 import { describe, expect, it } from 'vitest';
+import { curveSets, expectSameMotion, segmentFrames } from '../../test/ease.ts';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { Spinner } from './Spinner.tsx';
 
@@ -14,17 +16,33 @@ describe('Spinner', () => {
 
   it('yanında yazısı varsa okuyucu göstergeyi atlar', async () => {
     const { container, getByRole } = await render(<Spinner delayed={false} label="" />);
-    expect(container.querySelector('.tg-spinner')!.getAttribute('aria-hidden')).toBe('true');
+    expect(container.querySelector('.ds-spinner')!.getAttribute('aria-hidden')).toBe('true');
     await expect.element(getByRole('status')).not.toBeInTheDocument();
   });
 
-  it('dört parmak sırayla dolar; azaltılmış harekette dolu durur', async () => {
+  it('dört parça sırayla dolar; azaltılmış harekette dolu durur', async () => {
     const moving = await render(<Spinner delayed={false} />);
-    const delays = [...moving.container.querySelectorAll('.tg-paw__toe')].map((toe) => parseFloat(getComputedStyle(toe).animationDelay));
+    const delays = [...moving.container.querySelectorAll('.ds-emblem__segment')].map((segment) => parseFloat(getComputedStyle(segment).animationDelay));
     expect(delays).toEqual([0, 0.48, 0.96, 1.44]);
     const still = await render(<Spinner delayed={false} />, { motion: 'reduce' });
-    const toes = [...still.container.querySelectorAll('.tg-paw__toe')];
-    expect(toes.map((toe) => parseFloat(getComputedStyle(toe).animationDuration))).toEqual([0, 0, 0, 0]);
-    expect(toes.map((toe) => getComputedStyle(toe.querySelector('.tg-paw__full')!).opacity)).toEqual(['1', '1', '1', '1']);
+    const segments = [...still.container.querySelectorAll('.ds-emblem__segment')];
+    expect(segments.map((segment) => parseFloat(getComputedStyle(segment).animationDuration))).toEqual([0, 0, 0, 0]);
+    expect(segments.map((segment) => getComputedStyle(segment.querySelector('.ds-emblem__full')!).opacity)).toEqual(['1', '1', '1', '1']);
+  });
+
+  it.each(curveSets)('parça %s kalkar, basar ve oturur, sonra durur; üç hareketi tek hareket gibi görünür', async (_, style) => {
+    const { container } = await render(
+      <div style={style}>
+        <Spinner delayed={false} />
+      </div>,
+    );
+    const segments = [...container.querySelectorAll('.ds-emblem__segment')];
+    expect(segments).toHaveLength(4);
+    const { motion, delay } = getTokens();
+    const { duration } = motion.loading;
+    // Son iki an: turun sonunda durur, ikinci turda yeniden basar.
+    segments.forEach((segment, index) =>
+      expectSameMotion(segment, segmentFrames(segment, duration), { duration, delay: index * delay.loadingSegment, iterations: Infinity }, [0, 60, 120, 160, 200, 270, 340, duration - 1, duration + 60]),
+    );
   });
 });

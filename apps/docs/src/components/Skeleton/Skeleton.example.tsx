@@ -1,4 +1,4 @@
-import { Card, Heading, List, ListItem, Skeleton, Stack } from '@tofygo/ui';
+import { Card, Heading, List, ListItem, Skeleton, Stack } from '@ds/ui';
 
 type Book = { id: string; title: string; pages: string };
 
@@ -15,7 +15,7 @@ export default function Example({ books }: { books?: Book[] }) {
             ))}
           </List>
         ) : (
-          <Skeleton shape="row" count={3} label="Loading books" />
+          <Skeleton kind="row" count={3} label="Loading books" />
         )}
       </Stack>
     </Card>

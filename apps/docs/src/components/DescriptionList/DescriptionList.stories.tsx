@@ -1,4 +1,4 @@
-import { Badge, Card, DescriptionList, Heading, Link, Stack } from '@tofygo/ui';
+import { Badge, Card, DescriptionList, Heading, Link, Stack } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const items = [

@@ -1,7 +1,7 @@
 ---
 description: "Kısa bir kodu karakter karakter gösteren tek alan."
 icon: pen-to-square
-tone: lilac
+tone: calm
 keywords:
   - "PinInput"
   - "doğrulama kodu tek kullanımlık kod"
@@ -35,7 +35,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 4 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/pin-input--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+[Storybook'ta 5 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/pin-input--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
 ## Ne zaman kullanılır
 
@@ -65,7 +65,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/pin-input/where-is-it-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pin-input/where-is-it-yap.webp" alt="Yap: Kodun nerede olduğu yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/pin-input/where-is-it-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pin-input/where-is-it-yap.png" alt="Yap: Kodun nerede olduğu yazıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Kodun nerede olduğu yazıyor.
@@ -75,7 +75,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/pin-input/where-is-it-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pin-input/where-is-it-yapma.webp" alt="Yapma: Yalnızca &quot;Code&quot; yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/pin-input/where-is-it-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pin-input/where-is-it-yapma.png" alt="Yapma: Yalnızca &quot;Code&quot; yazıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Yalnızca "Code" yazıyor.
@@ -89,7 +89,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/pin-input/no-button-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pin-input/no-button-yap.webp" alt="Yap: Son karakterden sonra kendiliğinden devam ediyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/pin-input/no-button-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pin-input/no-button-yap.png" alt="Yap: Son karakterden sonra kendiliğinden devam ediyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Son karakterden sonra kendiliğinden devam ediyor.
@@ -99,7 +99,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/pin-input/no-button-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pin-input/no-button-yapma.webp" alt="Yapma: Kod dolunca ayrıca bir butona basılıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/pin-input/no-button-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pin-input/no-button-yapma.png" alt="Yapma: Kod dolunca ayrıca bir butona basılıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Kod dolunca ayrıca bir butona basılıyor.
@@ -113,7 +113,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/pin-input/keep-the-code-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pin-input/keep-the-code-yap.webp" alt="Yap: Yanlış kod yerinde duruyor ve ne yapılacağı yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/pin-input/keep-the-code-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pin-input/keep-the-code-yap.png" alt="Yap: Yanlış kod yerinde duruyor ve ne yapılacağı yazıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Yanlış kod yerinde duruyor ve ne yapılacağı yazıyor.
@@ -123,7 +123,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/pin-input/keep-the-code-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pin-input/keep-the-code-yapma.webp" alt="Yapma: Yanlış kod silinip alan boşalıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/pin-input/keep-the-code-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pin-input/keep-the-code-yapma.png" alt="Yapma: Yanlış kod silinip alan boşalıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Yanlış kod silinip alan boşalıyor.
@@ -139,7 +139,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/pin-input/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pin-input/parcalar.webp" alt="PinInput bileşeninin numaralı parçaları: 1 Etiket, 2 Açıklama, 3 Kutular"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/pin-input/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/pin-input/parcalar.png" alt="PinInput bileşeninin numaralı parçaları: 1 Etiket, 2 Açıklama, 3 Kutular"></picture></figure>
 
 {% endcolumn %}
 
@@ -170,7 +170,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Mesajla gelen kod** | Telefon onu yalnızca yetişkin ekranında önerir. |
 | **Uzun metin** | Yoktur: uzunluğu `length` belirler, fazlası yazılmaz. Etiket ve mesaj alt satıra iner. |
 | **Boş hâl** | Bütün kutular boş çizilir, sıradaki kutu odağı gösterir. |
-| **Hata hâli** | `status="not-yet"` ile kutuların kenarı ve `message` gelir. Kod silinmez, kişi düzeltir. |
+| **Hata hâli** | Çocuk ekranında `status="not-yet"`, yetişkin ekranında `status="danger"` ile kutuların kenarı ve `message` gelir. Kod silinmez, kişi düzeltir. |
 
 ## Hareket
 
@@ -315,13 +315,15 @@ export default function Example({ openClass }: { openClass?: (code: string) => P
 | `kind` | `'digits' \| 'letters'` | `'digits'` | `letters` sınıf kodlarında harf ve rakam kabul eder. |
 | `secret` | `boolean` |  | Karakterleri gizler. |
 | `size` | `'lg' \| 'xl'` | `'lg'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
+| `name` | `string` |  | Formdaki adı. `Form` hatayı bu ada göre alana götürür; web'de gönderilen değerin de adıdır. |
 | `hideLabel` | `boolean` |  | Etiketi görünmez yapar, ekran okuyucuya bırakır. Yalnızca anlamı çevresinden belli olan alanda. |
 | `description` | `string` |  | Etiketin altındaki kısa açıklama. Yazmaya başlamadan önce okunur. |
 | `message` | `string` |  | Alanın altındaki cümle. `status` ile birlikte sonucu ve ne yapılacağını söyler. |
-| `status` | `'default' \| 'correct' \| 'not-yet'` | `'default'` | Alanın sonucu. Kenar rengiyle birlikte ikon da değişir. |
+| `status` | `'default' \| 'correct' \| 'not-yet' \| 'danger'` | `'default'` | Alanın sonucu. Kenar rengiyle birlikte ikon da değişir. Hata yetişkinde `danger`, çocukta `not-yet` olur. |
 | `optional` | `boolean` |  | Boş bırakılabiliyorsa etiketin yanına "optional" yazar. Zorunlu alan yıldızla işaretlenmez. |
 | `disabled` | `boolean` |  | Şu an kullanılamıyor. Yazısı okunur kalır. |
 | `readOnly` | `boolean` |  | Değer okunur ve kopyalanır, değiştirilmez. |
+| `shape` | `'rounded' \| 'pill'` | `markanın seçtiği biçim` | Köşe biçimi. `pill` iki ucu tam yuvarlak olan haptır. Bir ekranda tek biçim kullanılır, grubun içinde hep grubunki geçerlidir. |
 | `name` | `string` |  | Form gönderilince değerin adı. Form sıfırlanınca alan ilk değerine döner. Yalnızca React. |
 | `form` | `string` |  | Bağlı olduğu formun kimliği, form dışındaysa. Yalnızca React. |
 | `required` | `boolean` |  | Tarayıcının zorunlu alan denetimi. Yalnızca React. |
@@ -346,13 +348,14 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>PinInput okur: 19 bileşen token'ı</summary>
+<summary>PinInput okur: 20 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
 | `field.border` | açık `#8066b4`, koyu `#9c86cc` | `border.control` |
 | `field.border-hover` | açık `#7345c4`, koyu `#b596e9` | `border.control-hover` |
 | `field.correct-border` | açık `#2f6b3b`, koyu `#57b269` | `border.correct` |
+| `field.danger-border` | açık `#c62838`, koyu `#ff8e93` | `border.danger` |
 | `field.disabled-border` | açık `#d7cbf7`, koyu `#5b4386` | `border.disabled` |
 | `field.disabled-fill` | açık `#efe8fb`, koyu `#3a2462` | `fill.disabled` |
 | `field.disabled-text` | açık `#5f5180`, koyu `#b596e9` | `text.disabled` |

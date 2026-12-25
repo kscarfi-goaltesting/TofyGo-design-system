@@ -1,4 +1,4 @@
-import { DatePicker, SegmentedControl, TextField } from '@tofygo/ui';
+import { DatePicker, SegmentedControl, TextField } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 export default {
@@ -7,8 +7,8 @@ export default {
     dont: <DatePicker label="Date" defaultValue="2026-12-17" />,
   },
   'say-limit': {
-    do: <DatePicker label="Report day" status="not-yet" message="Choose January 4, 2027 or later." defaultValue="2026-12-17" />,
-    dont: <DatePicker label="Report day" status="not-yet" message="Invalid date." defaultValue="2026-12-17" />,
+    do: <DatePicker label="Report day" status="danger" message="Choose January 4, 2027 or later." defaultValue="2026-12-17" />,
+    dont: <DatePicker label="Report day" status="danger" message="Invalid date." defaultValue="2026-12-17" />,
   },
   'few-choices': {
     do: (

@@ -1,4 +1,4 @@
-import type { SceneName, WordName } from '@tofygo/art';
+import type { SceneName, WordName } from '@ds/art';
 import type { CommonProps, ImageSource } from './shared.ts';
 
 export const processFramesSizes = ['md', 'lg'] as const;
@@ -9,9 +9,9 @@ export interface ProcessFrame {
   id: string;
   /** Kendi görseliniz. */
   source?: ImageSource | undefined;
-  /** TofyGo’nun kelime çizimi. */
+  /** Markanın hazır çizimi: `apple`. `source` verilirse o görünür. */
   word?: WordName | undefined;
-  /** TofyGo’nun şehir sahnesi. */
+  /** Markanın şehir sahnesi. */
   scene?: SceneName | undefined;
   /** Kareyi anlatan cümle. */
   alt: string;

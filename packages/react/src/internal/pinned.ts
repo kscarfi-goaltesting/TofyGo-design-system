@@ -27,8 +27,9 @@ function report(scroller: HTMLElement, bar: HTMLElement, covered: number) {
     return;
   }
   pinned.set(scroller, known);
-  // Hepsi aynı dibe yapışır, üst üste binen çubuklardan en yükseği örter. Odak halkasına da yer kalır.
-  const room = `(${known.base === 'auto' ? '0px' : known.base} + ${Math.max(...known.bars.values())}px + var(--tg-offset-focus) + var(--tg-line-width-focus))`;
+  // Hepsi aynı dibe yapışır, üst üste binen çubuklardan en yükseği örter. Yapışmayan kabın içindeki çubuk örtmez. Odak halkasına da yer kalır.
+  const most = Math.max(...[...known.bars].map(([own, height]) => (own.closest('[data-loose]') ? 0 : height)));
+  const room = `(${known.base === 'auto' ? '0px' : known.base} + ${most}px + var(--ds-offset-focus) + var(--ds-line-width-focus))`;
   scroller.style.scrollPaddingBlockEnd = `calc${room}`;
   // Çubuğun kendi butonu o payın içindedir. Payı geri vermezse tarayıcı ona odaklanınca sayfayı boşuna kaydırır (`base.css`).
   for (const own of known.bars.keys()) own.style.setProperty('--_pinned', `calc(-1 * ${room})`);
@@ -37,7 +38,7 @@ function report(scroller: HTMLElement, bar: HTMLElement, covered: number) {
 /**
  * Alta yapışan çubuk kendi boyunu ölçer ve kayan kutuya bildirir: Tab ile gelinen öğe çubuğun arkasında kalmaz (WCAG 2.4.11).
  * Ekranın yarısından yüksek çubuk (büyük yazı, küçük ekran) yapışmaz, `data-loose` alır ve sayfanın sonunda durur.
- * `[data-covers]`: çubuğun kökünden yukarı taşan bir parçası varsa örtülen boy ondan ölçülür.
+ * `[data-covers]`: çubuğun kökünden yukarı taşan bir parçası varsa taşan boy da örtülür. Birden çok çubuğu taşıyan kap da böyle ölçülür.
  */
 export function usePinned(ref: RefObject<HTMLElement | null>, enabled = true): void {
   useLayoutEffect(() => {
@@ -45,9 +46,10 @@ export function usePinned(ref: RefObject<HTMLElement | null>, enabled = true): v
     if (!bar || !enabled) return;
     const scroller = scrollerOf(bar);
     const measure = () => {
-      const loose = bar.offsetHeight > scroller.clientHeight / 2;
+      const height = bar.offsetHeight;
+      const loose = height > scroller.clientHeight / 2;
       bar.toggleAttribute('data-loose', loose);
-      report(scroller, bar, loose ? 0 : (bar.querySelector<HTMLElement>('[data-covers]') ?? bar).offsetHeight);
+      report(scroller, bar, loose || !height ? 0 : height - Math.min(0, bar.querySelector<HTMLElement>('[data-covers]')?.offsetTop ?? 0));
     };
     measure();
     // Firefox yarısı görünen öğeye odaklanınca kaydırmaz, öğenin altı çubuğun arkasında kalır. Öbürleri kendisi kaydırır: bir kare sonra bakılınca iş kalmamıştır.

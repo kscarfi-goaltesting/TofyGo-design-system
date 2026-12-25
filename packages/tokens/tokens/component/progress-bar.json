@@ -30,6 +30,11 @@
     "value": {
       "$type": "typography",
       "$value": "{type.helper-strong}"
+    },
+    "danger-fill": {
+      "$type": "color",
+      "$value": "{fill.danger.default}",
+      "$description": "İş durunca çubuğun dolu kısmı"
     }
   }
 }

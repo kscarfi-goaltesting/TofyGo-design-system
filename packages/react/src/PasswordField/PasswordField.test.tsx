@@ -47,7 +47,7 @@ describe('PasswordField', () => {
     await expect.element(input).toHaveAccessibleDescription('At least 10 letters , not yet. One number , not yet.');
     await update(<PasswordField label="New password" purpose="new" value="sea-train-9" rules={rulesOf('sea-train-9')} />);
     await expect.element(input).toHaveAccessibleDescription('At least 10 letters , done. One number , done.');
-    expect(container.querySelectorAll('.tg-password-field__rule[data-met]')).toHaveLength(2);
+    expect(container.querySelectorAll('.ds-password-field__rule[data-met]')).toHaveLength(2);
     await expectNoAxeProblems(container);
   });
 

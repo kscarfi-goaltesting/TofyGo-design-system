@@ -1,8 +1,9 @@
 /*
  * Basılan her şeyin ortak davranışı: ağır kalkar, hızlı basar, iz bırakır.
  * Bileşen üç değişken verir: `--_pressed` basılı ton, `--_radius` köşe, `--_line` kenar kalınlığı (yoksa 0).
+ * Seçimin kenarı kutununkinden kalınsa `--_within` verir: basılı ton o kadar içeride durur, kenar basınca da görünür.
  */
-:where(.tg-press) {
+:where(.ds-press) {
   position: relative;
   isolation: isolate;
   cursor: pointer;
@@ -10,57 +11,60 @@
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
   appearance: none;
-  transition: transform var(--tg-motion-press-out);
+  transition: transform var(--ds-motion-press-out);
+  /* Ekrana kaydırılınca odak halkası da görünür. Yapışkan çubuktaki parçanın payı çubuğunkidir (`base.css`). */
+  --_ring: calc(var(--ds-offset-focus) + var(--ds-line-width-focus));
+  scroll-margin-block: var(--_ring) var(--_pinned, var(--_ring));
 }
 
 /* Basılı ton: hemen gelir, parmak kalkınca yavaşça silinir. */
-:where(.tg-press)::before {
+:where(.ds-press)::before {
   position: absolute;
   z-index: -1;
-  inset: 0;
-  border-radius: calc(var(--_radius, 0px) - var(--_line, 0px));
+  inset: var(--_within, 0px);
+  border-radius: calc(var(--_radius, 0px) - var(--_line, 0px) - var(--_within, 0px));
   background-color: var(--_pressed);
   opacity: 0;
   content: '';
-  transition: opacity var(--tg-motion-trace);
+  transition: opacity var(--ds-motion-trace);
 }
 
 /* Dokunma alanı: küçük boylar da en az 48 px'lik alandan basılır. */
-:where(.tg-press)::after {
+:where(.ds-press)::after {
   position: absolute;
   inset-block-start: 50%;
   inset-inline-start: 50%;
-  inline-size: max(100%, var(--tg-size-touch));
-  block-size: max(100%, var(--tg-size-touch));
+  inline-size: max(100%, var(--ds-size-touch));
+  block-size: max(100%, var(--ds-size-touch));
   transform: translate(-50%, -50%);
   content: '';
 }
 
 @media (hover: hover) {
-  :where(.tg-press:hover)::before {
-    opacity: var(--tg-opacity-hover);
+  :where(.ds-press:hover)::before {
+    opacity: var(--ds-opacity-hover);
   }
 }
 
-:where(.tg-press:active, .tg-press[data-pressed]) {
-  transform: translateY(var(--tg-offset-press));
-  transition: transform var(--tg-motion-press-in);
+:where(.ds-press:active, .ds-press[data-pressed]) {
+  transform: translateY(var(--ds-offset-press));
+  transition: transform var(--ds-motion-press-in);
 }
 
-:where(.tg-press:active, .tg-press[data-pressed])::before {
-  opacity: var(--tg-opacity-pressed);
-  transition: opacity var(--tg-motion-press-in);
+:where(.ds-press:active, .ds-press[data-pressed])::before {
+  opacity: var(--ds-opacity-pressed);
+  transition: opacity var(--ds-motion-press-in);
 }
 
-:where(.tg-press[data-disabled], .tg-press[data-loading]) {
+:where(.ds-press[data-disabled], .ds-press[data-loading]) {
   transform: none;
 }
 
-:where(.tg-press[data-disabled]) {
+:where(.ds-press[data-disabled]) {
   cursor: not-allowed;
 }
 
-:where(.tg-press[data-disabled], .tg-press[data-loading])::before {
+:where(.ds-press[data-disabled], .ds-press[data-loading])::before {
   display: none;
 }
 
@@ -68,7 +72,7 @@
  * Durum katmanı: seçili, doğru ya da henüz değil. Rengi ve kenarı öğenin üstüne `opacity` ile gelir.
  * Bileşen `--_state-fill` ve `--_state-border` verir.
  */
-:where(.tg-state) {
+:where(.ds-state) {
   position: absolute;
   z-index: -1;
   inset: calc(-1 * var(--_line, 0px));
@@ -76,16 +80,21 @@
   border-radius: var(--_radius);
   background-color: var(--_state-fill, transparent);
   opacity: 0;
-  transition: opacity var(--tg-motion-state);
+  transition: opacity var(--ds-motion-state);
   pointer-events: none;
 }
 
-:where(.tg-state[data-visible]) {
+:where(.ds-state[data-visible]) {
   opacity: 1;
 }
 
+/* Yeniden basılınca kapanan seçimde basılı ton seçimin de üstünde görünür. */
+:where(.ds-state[data-under]) {
+  z-index: -2;
+}
+
 @media (forced-colors: active) {
-  :where(.tg-state[data-visible]) {
-    border: var(--tg-line-width-selected) solid Highlight;
+  :where(.ds-state[data-visible]) {
+    border: var(--ds-line-width-selected) solid Highlight;
   }
 }

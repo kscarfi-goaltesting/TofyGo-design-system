@@ -1,7 +1,7 @@
 ---
 description: "Kod yazan araçların sistemi doğru kullanması için hazırlanan dosyalar."
 icon: robot
-tone: lilac
+tone: calm
 keywords:
   - "mcp"
   - "ai"

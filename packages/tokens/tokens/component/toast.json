@@ -26,6 +26,16 @@
     "border": {
       "$type": "color",
       "$value": "{border.overlay}"
+    },
+    "danger-fill": {
+      "$type": "color",
+      "$value": "{fill.danger.subtle}",
+      "$description": "Tehlikeli ya da başarısız olanı anlatan haber"
+    },
+    "danger-border": {
+      "$type": "color",
+      "$value": "{border.danger}",
+      "$description": "Açık kırmızı zemin yüzeyden zor ayrılır; kenar ayırır"
     }
   }
 }

@@ -1,5 +1,5 @@
 import { useState, type CSSProperties } from 'react';
-import { Button, Stack } from '@tofygo/react';
+import { Button, Stack } from '@ds/react';
 import './web.css';
 
 export default function Bar() {

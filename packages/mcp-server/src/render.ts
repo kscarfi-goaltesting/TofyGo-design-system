@@ -60,12 +60,12 @@ export function componentPage(component: ComponentInfo, tokens: TokenInfo[], { p
 
 /** Değerin her moddaki hâli ve iki platformdaki yazımı. */
 export const tokenLine = (token: TokenInfo) => {
-  const web = token.css ? `CSS var(${token.css})` : token.id.startsWith('breakpoint.') ? `CSS @container (min-width: tg(${token.id}))` : 'not in CSS';
+  const web = token.css ? `CSS var(${token.css})` : token.id.startsWith('breakpoint.') ? `CSS @container (min-width: token(${token.id}))` : 'not in CSS';
   return `${token.id}: ${valueText(token)}. ${web}, native ${nativePath(token)}${token.text ? `. ${token.text}` : ''}`;
 };
 export const iconLine = ({ name, exportName, category, child, motion }: IconInfo) =>
-  `${exportName} (${category}${child ? '' : ', adult screens only'}${motion ? `, moves: ${motion}` : ''}). Web: import { ${exportName} } from '@tofygo/icons'. Native: import { ${exportName} } from '@tofygo/icons/icons/${name.replace(/(?:^|-)(\w)/g, (_, letter: string) => letter.toUpperCase())}'.`;
-export const motionLine = ({ name, duration, loop, sound, alt, use, avoid }: MotionInfo) => `${name}: ${alt} ${duration} ms${loop ? ', loops' : ', plays once'}${sound ? `, sound ${sound}` : ''}. Where: ${use} Not: ${avoid}`;
+  `${exportName} (${category}${child ? '' : ', adult screens only'}${motion ? `, moves: ${motion}` : ''}). Web: import { ${exportName} } from '@ds/icons'. Native: import { ${exportName} } from '@ds/icons/icons/${name.replace(/(?:^|-)(\w)/g, (_, letter: string) => letter.toUpperCase())}'.`;
+export const motionLine = ({ name, duration, loop, moment, alt, use, avoid }: MotionInfo) => `${name}: ${alt} ${duration} ms${loop ? ', loops' : ', plays once'}${moment ? `, moment ${moment}` : ''}. Where: ${use} Not: ${avoid}`;
 export const recipePage = ({ id, title, text, files }: RecipeInfo, platform?: Platform) =>
   join([`# ${id}: ${title}`, text, ...Object.entries(files).filter(([file]) => !platform || file.startsWith(platform)).flatMap(([file, source]) => [`${file}:`, code(file.endsWith('.css') ? 'css' : 'tsx', source)])]);
 export const screenPage = ({ name, summary, why, components, code: source }: ScreenInfo, platform: Platform = 'web') =>

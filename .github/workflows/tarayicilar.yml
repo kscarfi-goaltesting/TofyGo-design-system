@@ -1,4 +1,4 @@
-# Web bileşenlerinin bütün testleri Firefox'ta ve Safari'nin motoru olan WebKit'te. Chromium her gönderimde `denetim.yml` içinde koşar.
+# Web bileşenlerinin ve oynatıcının bütün testleri Firefox'ta ve Safari'nin motoru olan WebKit'te. Chromium her gönderimde `denetim.yml` içinde koşar.
 name: Öbür tarayıcılar
 on:
   workflow_dispatch:
@@ -6,7 +6,7 @@ on:
     - cron: '23 3 * * 1'
   push:
     branches: [main]
-    paths: ['packages/react/**', 'packages/core/**', 'packages/tokens/**', '.github/workflows/tarayicilar.yml']
+    paths: ['packages/react/**', 'packages/core/**', 'packages/tokens/**', 'packages/player/**', 'brands/*/sounds/**', 'brands/*/music/**', '.github/workflows/tarayicilar.yml']
 permissions:
   contents: read
 concurrency:
@@ -31,10 +31,15 @@ jobs:
         if: matrix.parca == 1
         run: node --test packages/tokens/test/nested-modes.test.ts
         env:
-          TOFYGO_BROWSERS: ${{ matrix.tarayici }}
+          DS_BROWSERS: ${{ matrix.tarayici }}
+      - name: Ses ve müzik dosyaları, oynatıcı
+        if: matrix.parca == 2
+        run: pnpm --filter @ds/player exec vitest run --project "browser*"
+        env:
+          DS_BROWSERS: ${{ matrix.tarayici }}
       - run: node scripts/verify.ts --only web --shard ${{ matrix.parca }}/2
         env:
-          TOFYGO_BROWSERS: ${{ matrix.tarayici }}
+          DS_BROWSERS: ${{ matrix.tarayici }}
       - name: Günlük
         if: failure()
         run: tail -n 400 .gorsel/gunluk/web.txt

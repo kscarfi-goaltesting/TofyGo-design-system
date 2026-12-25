@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { FlashcardsIcon, MemoryGameIcon, SpellSprintIcon } from '@tofygo/icons';
-import { Card, Heading, Icon, Stack, Text } from '@tofygo/ui';
+import { FlashcardsIcon, MemoryGameIcon, SpellSprintIcon } from '@ds/icons';
+import { Card, Heading, Icon, Stack, Text } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const meta = {

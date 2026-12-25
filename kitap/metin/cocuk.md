@@ -1,7 +1,7 @@
 ---
 description: "En çok sekiz kelime. Fiille başlar, ne yapacağını söyler."
 icon: child
-tone: passport
+tone: brand
 ---
 
 # Çocuğa yazmak
@@ -22,7 +22,7 @@ tone: passport
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/temel/dil/adim-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/dil/adim-yap.webp" alt="Yap: Ne yapacağını söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/temel/dil/adim-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/dil/adim-yap.png" alt="Yap: Ne yapacağını söylüyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Ne yapacağını söylüyor.
@@ -32,7 +32,7 @@ tone: passport
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/temel/dil/adim-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/dil/adim-yapma.webp" alt="Yapma: Yanlış olduğunu söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/temel/dil/adim-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/dil/adim-yapma.png" alt="Yapma: Yanlış olduğunu söylüyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Yanlış olduğunu söylüyor.
@@ -59,7 +59,7 @@ tone: passport
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/temel/ilkeler/cikis-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/ilkeler/cikis-yap.webp" alt="Yap: Tek ana iş, sakin bir çıkış."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/temel/ilkeler/cikis-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/ilkeler/cikis-yap.png" alt="Yap: Tek ana iş, sakin bir çıkış."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Tek ana iş, sakin bir çıkış.
@@ -69,7 +69,7 @@ tone: passport
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/temel/ilkeler/cikis-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/ilkeler/cikis-yapma.webp" alt="Yapma: Çıkarken suçlayan soru."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/temel/ilkeler/cikis-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/ilkeler/cikis-yapma.png" alt="Yapma: Çıkarken suçlayan soru."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Çıkarken suçlayan soru.

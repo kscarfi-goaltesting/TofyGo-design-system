@@ -1,0 +1,83 @@
+# Bulgular
+
+Son turun kusur defteri. Her satır önce ölçüldü, sonra düzeltildi. Aynı hata birden çok yerdeyse tek satırda durur ve ortak parçada çözülür.
+
+- **Nerede:** bileşen, sayfa ya da dosya.
+- **Nasıl görülür:** kusuru yeniden görmenin en kısa yolu.
+- **Durum:** `açık`, `düzeltildi` (yanında yakalayan denetim), `bugün yok` (bu tur başlamadan kapanmış).
+
+## Görev dosyasındaki bilinen kusurlar
+
+| No | Nerede | Ne oluyor | Nasıl görülür | Durum |
+|---|---|---|---|---|
+| 1 | `CLAUDE.md`, `docs/BRIEF.md`, matris, kararlar | Faz ve durma noktası kuralı taşıyor, bileşen matrisinde `phase` alanı var | `git grep -nE "DUR [0-9]\|Faz [0-9]\|phase"` | düzeltildi: `CLAUDE.md`, `docs/BRIEF.md`, matris, kararlar, araştırma notları ve kabul listesi. Görev dosyalarının kendisi ve bu satır dışında kalmadı |
+| 2 | `pnpm verify`, `taze` | Üretilen dosyalar eskiydi | `node scripts/verify.ts --only taze` | bugün yok, 25 Aralık'ta geçti |
+| 3 | `pnpm verify`, `tip` | `apps/kitap` kaynağı depoda yoktu | `node scripts/verify.ts --only tip` | bugün yok, kaynak `apps/kitap/src` içinde |
+| 4 | `.github/workflows` | Siteyi yayınlayan iş akışı yoktu | Actions, "Denetim ve yayın" | bugün yok, `denetim.yml` her push'ta yayınlıyor |
+| 5 | Görsel karşılaştırma | Referans görüntüleri yoktu | `gorsel-referans` dalı | bugün yok, 1008 görüntü duruyor; yeni görünümle yenilenecek |
+| 6 | `docs/kabul-listesi.md` | Sonuç sütunu boştu | Dosyanın kendisi | bugün yok; kırmızı ve faz satırları yenilenecek |
+| 7 | Cevap ekranı, web, 375 × 667 px, %200 yazı | Seçilen şıkkın "Not yet" etiketi ekranın üstünden kesiliyor | `ekranlar-cevap--default`, alt sıradan bir şık seç | düzeltildi. Yakalayan: `SafeAreaScreen` testi "basılan şık çubuk gelince bütünüyle görünür kalır" |
+| 8 | Cevap ekranı, native, 375 × 667 px | Alt sıradaki şıkkın kelimesi geri bildirim çubuğunun altında kalıyor, sayfa kaymıyor | Native önizlemede aynı ekran | düzeltildi, aynı test iki platformda. Cihazda henüz bakılmadı |
+| 9 | Yan yana şıklar | Durum yazısı çıkınca kelimeler kayıyordu | Dört şık, 375 ve 390 px, %100 ve %200 yazı | bugün yok, kayma 0 px ölçüldü |
+| 10 | Soru, cevap ve pasaport ekranı, 1280 px | İçerik üstte dar bir sütunda, ekranın yarısı boş | `ekranlar-soru--default`, 1280 × 800 px | düzeltildi: masaüstünde soru solda, şıklar sağda; tablette ikisi de ortada. Dört kart ikişer ya da tek sıra durur ve büyür, pasaportun damgaları tablette 240 px. Bileşen testleri iki platformda; şıkların yerinden oynamadığı yedi ekran boyunda ölçüldü |
+| 11 | "Ses ve titreşim" sayfası | Kopyalanan kodda dosya yolu çıkıyor | Sayfadaki kod örneği | açık |
+| 12 | Aynı sayfa | İlk ses grubunun başlığı görünmüyor | "Tahta" grubu | açık |
+
+## Turun başında bulunanlar
+
+| No | Nerede | Ne oluyor | Nasıl görülür | Durum |
+|---|---|---|---|---|
+| 13 | `packages/` | Bileşen kodu markanın adını, çizimini ve renk adlarını taşıyor | `git grep -il tofy packages/ \| wc -l` | düzeltildi. Yakalayan: `packages/brand/test/neutral.test.ts` ve `leak.test.ts` |
+| 14 | Titreşim | `onHaptic` çağrılıyor, titreşimi çalan kod yok | Uygulama tarafında bağdaştırıcı ara | düzeltildi: `packages/player` sesi ve titreşimi birlikte çalar. Titreşimin hissi gerçek telefonda denenmedi |
+| 15 | Konuşma | `mic-on` ile kayıt aynı anda başlıyor, `mic-off` duyulmuyor | `SpeakButton` zaman çizgisi | düzeltildi, sıra `media.test.tsx` ve `test/moments/speech.test.tsx` içinde. Gerçek mikrofonla denenmedi |
+| 16 | Şehir kutlaması | `city-done` ile `tofy-jump` 20 ms arayla üst üste çalıyor | `Celebration` zaman çizgisi | düzeltildi, sonuç çalarken karakter susar: `test/moments/celebration.test.tsx` |
+| 17 | Görev kutlaması | Damganın kâğıda bastığı anda titreşim yok | `Celebration` zaman çizgisi | düzeltildi, `task-done` damganın indiği karede vurur: `test/moments/celebration.test.tsx` |
+| 18 | Şehir kutlaması, web, 390 px | Damga, başlık kısa olunca küçülüyordu: kutu yazının genişliğini alıyordu | `celebration--city`, iki platform yan yana | düzeltildi, iki platformda aynı boy |
+| 19 | Alanların sonuç satırı, iki platform | Mesaj iki satıra inince ikon satırların ortasında duruyordu | 200 px geniş alan, uzun mesaj | düzeltildi. Yakalayan: `danger.test.tsx`, iki pakette |
+| 20 | Native kutular (Alert, Card, Toast, ActionBar, ReportCard) | Kırılım dış genişliğe bakıyordu, web iç genişliğe bakar: aynı kutuda iki ayrı düzen | Alert, 12 genişlikte yan yana | düzeltildi. Yakalayan: `at-least.test.tsx` |
+| 21 | Native Checkbox | Çocuk ekranında `danger` verilince uyarmıyordu | `danger.test.tsx` | düzeltildi, kural bütün alanlarla ortak parçada |
+| 22 | Native Toast | Uygulama süre verse de hata haberi kapanmıyordu | `Toast.test.tsx` | düzeltildi, web ile aynı kural |
+| 23 | HiddenObject | Son nesne bulununca sıradaki soru gelmiyordu | `machine.test.ts` | düzeltildi |
+| 24 | Word fit | Harf genişlikleri tek fontun sabitiydi, başka fontta kelime taşıyordu | Üç markayla `word-fit` testleri | düzeltildi, genişlikler markanın fontundan ölçülür |
+| 25 | Bileşen belge sayfaları | Marka seçimi eklenince 120 belge sayfası derlemeden sessizce düştü. Yayına çıkmadı | `storybook/index.json` içinde `button--belge` ara | düzeltildi. Yakalayan: `scripts/build-site.ts`, belgesi olmayan bileşende durur |
+| 26 | `scripts/audit.ts` | Denetçi öğeleri ortaya kaydırırken kapalı satırları açıyor, sonra "dört kırmızı buton var" diyordu | `swipe-actions--overview`, native | düzeltildi, renge kaydırmadan önce bakılır |
+| 27 | Izgaranın gözündeki şıklar, native | Şıklar yazıları kadar daralıyordu, sütunun yarısı boş kalıyordu | Soru ekranı, 1280 × 800 px, React Native | düzeltildi, `AnswerGroup.test.tsx` |
+| 28 | Tema değişimi, web | Alan kenarı, sayfa numarası ve avatar yeni temaya solarak geçiyordu, kısa süre iki tema birlikte görünüyordu | `node scripts/every.ts pagination dialog --only tema` | düzeltildi, bütün renkler aynı karede değişir: `AppProvider.test.tsx` |
+| 29 | `useAudio` | Daha hiç çalmamış ses yavaş istenince olağan hızda çalıyordu | `replay('slow')` ilk çağrıda | düzeltildi, `media.test.tsx` |
+| 30 | Konuşma ekranı, native, 390 px | Çubuk gelince mikrofonun altındaki "I heard you." yarım kesiliyordu | `ekranlar-konusma--default`, üçüncü deneme | düzeltildi, `SpeakButton.test.tsx` |
+| 31 | `SpellRow` | Süre gösterilmese de bileşen her saniye baştan çiziliyordu | `node scripts/every.ts spell-row --only bos` | düzeltildi, `scripts/every.ts` |
+| 32 | `Timestamp` ve `Timeline` örnekleri | `Date.now()` sunucuda ve tarayıcıda ayrı değer veriyordu | Örneği sunucuda çizip tarayıcıda canlandır | düzeltildi, `scripts/install-test.ts` |
+| 33 | Marka adı denetimi | `PickerTexts` içindeki harfleri Kerte adı sanıyordu | `neutral.test.ts`, Kerte depodayken | düzeltildi, `neutral.test.ts` |
+| 34 | Karakterin durduğu her yer | Başka oranda bir maskot yazının üstüne biniyor ya da ondan uzak kalıyordu | Pırpır ile `feedback-bar--overview` | düzeltildi, pay çizimden ölçülür: `character.test.ts` |
+| 35 | `CityWindow` | Maskotun geçiş hareketi döngüyse pencere hiç açılmıyordu | Pırpır ile `city-window--overview` | düzeltildi, bitmesi beklenen hareket döngüyse derleme durur: `character.test.ts` |
+| 36 | Hap biçimli `SegmentedControl` | Dar yerde yuvarlak ucun payı kelimeyi ortadan böldürüyordu | Pırpır, 320 px | düzeltildi, dar yerde pay kalkar: `whole.test.tsx` |
+| 37 | Kart ve durum zeminleri | Kerte'de "doğru" kutusu ile sakin zemin aynı renge düşüyordu | Kerte ile `alert--overview`, koyu tema | düzeltildi, karışan zeminde derleme durur: `surfaces.test.ts` |
+| 38 | Seçili çip, satır ve kart, iki platform | Yeniden basınca ton değişmiyordu, dokunuş cevapsız kalıyordu | `chip--overview`, seçili çipe bas | düzeltildi: `surface.selected-pressed`. Derleme basılı tonun seçildiğini her modda ölçer |
+| 39 | `CoachMark`, native | Kaydırılan sayfada balon altındaki parçaların arkasında kalıyordu | `coach-mark--overview`, React Native | düzeltildi, balon katmanı uygulamanın kökünde durur |
+| 40 | `MatchPair`, `MemoryTile` | İkinci kart sesin ikinci tıkından 44 ms sonra basıyordu | `test/moments/answers.test.tsx` | düzeltildi, iki kart arası 40 ms |
+| 41 | Liste biçimindeki şık, web | İşaret sesin ikinci notasını beklemeden beliriyordu | `test/moments/answers.test.tsx` | düzeltildi |
+| 42 | `SpellRow` | "Henüz değil" işaret belirmeden 100 ms önce duyuluyordu | `test/moments/answers.test.tsx` | düzeltildi |
+| 43 | Konuşma | Söz hemen tanınınca "doğru" sesi "kayıt bitti"nin üstüne gelip susuyordu | `test/moments/speech.test.tsx` | düzeltildi, sonuç o sesin bitmesini bekler |
+| 44 | Azaltılmış hareket, 14 bileşen | Süreler sıfırlanıyor, beklemeler kalıyordu: son kare 150 ms'yi aşıyordu | Azaltılmış harekette `alert--overview` | düzeltildi, bütün beklemeler de sıfırlanır |
+| 45 | `AlertDialog` | Uygulama pencereyi kapatıp yeniden açınca eski hata cümlesi görünüyordu | Başarısız silmeden sonra yeniden aç | düzeltildi, `form.test.tsx` |
+| 46 | Bütün kontroller, Safari | Uzun basınca butonun yazısı seçiliyordu: derleme `-webkit-user-select` satırını siliyordu | `packages/react/dist/styles.css` | düzeltildi, dosyada satır yeniden var. Gerçek Safari'de denenmedi |
+| 47 | Seçili satır ve kart, iki platform | Basınca seçim kenarı kayboluyor ya da inceliyordu | `list-item--overview`, seçili satıra bas | düzeltildi, basılı ton kenarın içinde kalır: `ListItem.test.tsx`, `Card.test.tsx` |
+| 48 | Pencere içindeki pasif kontrol, koyu tema | Butonun zemini pencerenin zeminine karışıyordu | `dialog--overview`, koyu tema | düzeltildi, `surfaces.test.ts` |
+| 49 | Mikrofon bağdaştırıcısı, telefon | "Kayıt bitti" mikrofon kapanmadan söyleniyordu; sonraki ses kaydın içinde kalabilirdi | `apps/mobile/test/speech.test.ts` | düzeltildi. Gerçek mikrofonda denenmedi |
+| 50 | `Switch`, `Checkbox`, `RadioGroup` | Sesleri açan anahtarın kendi sesi duyulmuyordu | `sound-settings--overview` | düzeltildi, ses değişiklikten sonra istenir: `Switch.test.tsx` |
+| 51 | Kendi sesi olan yeni marka | Ses görüntüden 28-80 ms ayrı vuruyordu: vuruş yerleri yalnızca TofyGo'nun sesine uyuyordu | Pırpır ile `test/moments` | düzeltildi. Başlığın anı markanın eğrisinden hesaplanır; sesi uymayan markada derleme durur ve hangi milisaniyede nota beklediğini söyler |
+| 52 | `pnpm marka:renk` | Yalnızca ana renk değişince sayfa zemini markanın kâğıt zeminine karışabiliyordu | `new.test.ts`, `#ffcc00` | düzeltildi, yeni renkler yerinde kalan renklere uyar |
+| 53 | Select, Combobox, menü | Uzun tek kelime satırın dışına taşıyordu | `multi-select--overview`, 320 px | düzeltildi |
+| 54 | Checkbox, web | Odak halkası yalnızca kutuyu ve etiketi sarıyor, altındaki cümlenin üstünden geçiyordu | `description` verip Tab ile gel | düzeltildi, `Checkbox.test.tsx` halkanın kutusunu ölçer |
+| 55 | Kelime çizimi, web ve native | Dar kartta resim yalnızca enine küçülüyor, yuvarlak leke elips oluyordu | `memory-tile--overview`, 60 px sütun | düzeltildi, resmin kutusu her ende karedir |
+| 56 | Önizlemeler | Araç çubuğundaki ses ayarı çerçeveli örneğe geçmiyor, native önizlemede hiç oynatıcı yoktu | "Ses açık" seçip telefon çerçevesinde butona bas | düzeltildi, iki Storybook aynı oynatıcıyı kullanır (`apps/docs/src/preview-player.tsx`) |
+| 57 | Temel sayfalar | İlk bölümün adı görünmüyor, giriş cümlesi renkli kapağın kenarına yarı binmiş bir kutuda duruyordu | `temel-ses--belge`, 1280 px | düzeltildi, ad ve cümle kâğıdın içindedir |
+| 58 | Kitap, giriş sayfası | Tofy'nin payı artık üretilmeyen üç değişkene bağlıydı, çizim öteki ikisiyle aynı hizada durmazdı | `npx stylelint apps/kitap/src/site.css` | düzeltildi, pay hareketin kendi kaydından gelir |
+| 59 | Pırpır markası, amblem | Fırıldak ikon boyunda okunmuyordu: kanat araları dar, orta nokta kopuktu | `marka/pirpir/storybook`, Logo ve SkillProgress 24 px | düzeltildi, amblem kalın kanatlarla yeniden çizildi (`brands/pirpir/tools/build.ts`) |
+| 60 | Badge, Calendar, TagInput | %200 yazıda ya da 320 px'te bir kelime ortasından bölünüyordu; Kerte'nin geniş yazısı bunu görünür kıldı | `audit.ts` `word` kuralı, Kerte Storybook'u | düzeltildi: rozet satıra iner, takvimde ay adı dar yerde boşluğunu verir, örnek metin kısaldı |
+| 61 | Panel altı (MultiSelect, FilterBar) | "Clear all" ile "Done" dokunma alanları arasında 4 px vardı | `audit.ts` `gap` kuralı, 360 px | düzeltildi, ara 8 px (`internal/panel-foot.css`) |
+| 62 | Alt alta üç marka | Bir markanın sesi hareketin vurduğu kareden 25 ms'den çok uzaksa kimse söylemiyordu | Pırpır, `object-found` | düzeltildi, derleme durur ve hangi sesin kaç ms kaçtığını yazar (`packages/brand/build/strike.ts`) |
+| 63 | Logo | Harfler tek yoldu: açılışta harf harf oynatmak için logo elle yeniden çizilmek zorundaydı | `AppOpening` | düzeltildi, harfler markanın dosyasından derlemede ayrılır; eğrilerin değişmediğini `glyphs.test.ts` üç markada denetler |
+| 64 | WordCard, FlashCard, web | Uzun çizim kutuyu büyütüyor, arkasındaki yuvarlak leke oval oluyordu | `word-card--overview`, "ice cream" | düzeltildi, kutu kare kalır (`internal/word-face.css`); testi uzun, geniş ve kare çizimle üç boyda ölçer |
+| 65 | Table, native, 320 px | Satırda yalnızca değer daralıyor, "museum" ortasından bölünüyordu | Pırpır Storybook'u, Öğretmen paneli | düzeltildi, sütun adı da daralır |
+| 66 | SoundWelcome, 375 × 667 px | Yuvarlak yazılı markada ikinci cevap ekranın 7 px altında kalıyordu | Pırpır, web testi | düzeltildi, çizim ekranın en çok yüzde 30'u kadar yüksek (`sound-welcome.tallest`) |

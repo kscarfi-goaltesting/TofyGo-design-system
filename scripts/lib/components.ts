@@ -10,6 +10,8 @@ export interface Component {
   native: boolean;
   audience: ('child' | 'adult')[];
   sizes: string[];
+  /** Köşe biçimleri. Yazmayan bileşenin tek köşesi vardır. */
+  shapes?: string[];
   states: string[];
   motion: string;
   note: string;

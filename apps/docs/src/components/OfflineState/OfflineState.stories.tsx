@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Card, OfflineState, Stack } from '@tofygo/ui';
+import { Button, Card, Heading, OfflineState, Stack, Text } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const meta = {
@@ -34,6 +34,36 @@ export const InCard: Story = {
       <OfflineState {...args} />
     </Card>
   ),
+};
+
+/** Bağlantı dönünce içerik, hâlin yerinde belirir. */
+export const Returning: Story = {
+  args: { size: 'md', title: undefined, description: 'The last report is still here.' },
+  parameters: { bleed: false },
+  render: function Render(args) {
+    const [offline, setOffline] = useState(true);
+    const [retrying, setRetrying] = useState(false);
+    const retry = () => {
+      setRetrying(true);
+      setTimeout(() => {
+        setRetrying(false);
+        setOffline(false);
+      }, 1500);
+    };
+    return offline ? (
+      <OfflineState {...args} retrying={retrying} onRetry={retry} />
+    ) : (
+      <Card>
+        <Stack>
+          <Heading level={3}>Weekly report</Heading>
+          <Text>Deniz learned 12 words this week.</Text>
+          <Button variant="secondary" onPress={() => setOffline(true)}>
+            Go offline
+          </Button>
+        </Stack>
+      </Card>
+    );
+  },
 };
 
 /** İki boy, duran ve denenen hâl. */

@@ -1,0 +1,18 @@
+{
+  "$description": "AlertDialog: yalnızca iki çıkışı olan karar penceresi. Kabı overlay.json içindedir",
+  "alert-dialog": {
+    "width": {
+      "$type": "dimension",
+      "$value": {
+        "value": 400,
+        "unit": "px"
+      },
+      "$description": "Bir soru ve iki buton: Dialog'un küçük boyu"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{inner.sm}",
+      "$description": "Hata satırında ikon ile cümle arası"
+    }
+  }
+}

@@ -13,9 +13,9 @@ export default {
     story: 'WithPicture',
     args: { status: 'correct' },
     parts: [
-      { name: 'Çizim', selector: '.tg-answer-option__art', text: 'İsteğe bağlı. Yazısı yine durur.' },
-      { name: 'Yazı', selector: '.tg-answer-option__label', text: 'Atkinson, kalın. Öğretilen dildedir.' },
-      { name: 'Sonuç', selector: '.tg-answer-option__result', text: 'Bir kelime ve bir işaret: "Yes" ve tik.' },
+      { name: 'Çizim', selector: '.ds-answer-option__art', text: 'İsteğe bağlı. Yazısı yine durur.' },
+      { name: 'Yazı', selector: '.ds-answer-option__label', text: 'Atkinson, kalın. Öğretilen dildedir.' },
+      { name: 'Sonuç', selector: '.ds-answer-option__result', text: 'Bir kelime ve bir işaret: "Yes" ve tik.' },
     ],
   },
   rules: [

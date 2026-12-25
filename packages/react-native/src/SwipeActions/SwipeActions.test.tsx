@@ -2,7 +2,7 @@ import { act, fireEvent, userEvent, within } from '@testing-library/react-native
 import { Dimensions, StyleSheet } from 'react-native';
 import { State } from 'react-native-gesture-handler';
 import { fireGestureHandler, getByGestureTestId } from 'react-native-gesture-handler/jest-utils';
-import { PrinterIcon, TrashIcon } from '@tofygo/icons';
+import { PrinterIcon, TrashIcon } from '@ds/icons';
 import { render } from '../../test/render.tsx';
 import { ListItem } from '../ListItem/ListItem.tsx';
 import { SwipeActions } from './SwipeActions.tsx';
@@ -17,7 +17,7 @@ const row = (onPrint: () => void, onDelete: () => void, onOpen = () => {}) => (
   <SwipeActions
     menuLabel="Actions for Deniz"
     actions={[
-      { id: 'delete', label: 'Delete', icon: TrashIcon, tone: 'critical', onPress: onDelete },
+      { id: 'delete', label: 'Delete', icon: TrashIcon, tone: 'danger', onPress: onDelete },
       { id: 'print', label: 'Print', icon: PrinterIcon, onPress: onPrint },
     ]}
   >
@@ -29,9 +29,9 @@ const hidden = { includeHiddenElements: true };
 describe('SwipeActions', () => {
   it('yarıyı geçince açılır ve bir kez titrer; iş yapılınca kapanır', async () => {
     const [onPrint, onDelete] = [jest.fn(), jest.fn()];
-    const { getAllByLabelText, onHaptic } = await render(row(onPrint, onDelete), adult);
+    const { getAllByLabelText, play } = await render(row(onPrint, onDelete), adult);
     await swipe(-140);
-    expect(onHaptic.mock.calls).toEqual([['tap']]);
+    expect(play.mock.calls).toEqual([['step']]);
     // Silme en dıştadır, verildiği sıraya bakılmaz.
     const [print] = getAllByLabelText('Print', hidden);
     await fireEvent.press(print!);
@@ -41,7 +41,7 @@ describe('SwipeActions', () => {
 
   it('büyük yazıda iş genişler, satır ölçülen yer kadar açılır', async () => {
     jest.spyOn(Dimensions, 'get').mockReturnValue({ width: 360, height: 780, scale: 3, fontScale: 2 });
-    const { getAllByLabelText, onHaptic } = await render(row(jest.fn(), jest.fn()), adult);
+    const { getAllByLabelText, play } = await render(row(jest.fn(), jest.fn()), adult);
     const [print] = getAllByLabelText('Print', hidden);
     expect(StyleSheet.flatten(print!.props.style)).toMatchObject({ minWidth: 80, maxWidth: 160 });
     let box = print!.parent!;
@@ -49,14 +49,14 @@ describe('SwipeActions', () => {
     await fireEvent(box, 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 320, height: 72 } } });
     // Yarısı 160: dar yazıda satırı açan 140 burada yetmez.
     await swipe(-140);
-    expect(onHaptic).not.toHaveBeenCalled();
+    expect(play).not.toHaveBeenCalled();
     jest.restoreAllMocks();
   });
 
   it('az kayan satır geri döner, titremez', async () => {
-    const { onHaptic } = await render(row(jest.fn(), jest.fn()), adult);
+    const { play } = await render(row(jest.fn(), jest.fn()), adult);
     await swipe(-60);
-    expect(onHaptic).not.toHaveBeenCalled();
+    expect(play).not.toHaveBeenCalled();
   });
 
   it('aynı işler görünen menüdedir', async () => {

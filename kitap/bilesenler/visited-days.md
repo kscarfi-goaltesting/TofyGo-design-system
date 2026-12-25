@@ -1,7 +1,7 @@
 ---
 description: "Bu haftanın yedi gününü izlerle, bugüne kadarki toplam günü yazıyla gösterir."
 icon: passport
-tone: night
+tone: finale
 keywords:
   - "VisitedDays"
   - "gelinen günler haftanın günleri"
@@ -55,7 +55,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 ### Başkasını seçin
 
 - Tarih seçtirilecekse: [Calendar](calendar.md)
-- Şehrin ilerlemesi gösterilecekse: [PawProgress](paw-progress.md)
+- Şehrin ilerlemesi gösterilecekse: [SkillProgress](skill-progress.md)
 - Toplanan ödül gösterilecekse: [InkCounter](ink-counter.md)
 
 {% endcolumn %}
@@ -66,7 +66,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/visited-days/total-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/visited-days/total-yap.webp" alt="Yap: Toplam gün yazılır."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/visited-days/total-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/visited-days/total-yap.png" alt="Yap: Toplam gün yazılır."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Toplam gün yazılır.
@@ -76,7 +76,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/visited-days/total-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/visited-days/total-yapma.webp" alt="Yapma: &quot;3 day streak&quot; yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/visited-days/total-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/visited-days/total-yapma.png" alt="Yapma: &quot;3 day streak&quot; yazıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** "3 day streak" yazıyor.
@@ -90,7 +90,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/visited-days/quiet-gap-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/visited-days/quiet-gap-yap.webp" alt="Yap: Gelinmeyen gün soluk kalır."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/visited-days/quiet-gap-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/visited-days/quiet-gap-yap.png" alt="Yap: Gelinmeyen gün soluk kalır."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Gelinmeyen gün soluk kalır.
@@ -100,7 +100,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/visited-days/quiet-gap-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/visited-days/quiet-gap-yapma.webp" alt="Yapma: Altında &quot;You missed Tuesday&quot; yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/visited-days/quiet-gap-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/visited-days/quiet-gap-yapma.png" alt="Yapma: Altında &quot;You missed Tuesday&quot; yazıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Altında "You missed Tuesday" yazıyor.
@@ -114,7 +114,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/visited-days/first-task-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/visited-days/first-task-yap.webp" alt="Yap: Bugünün izi ilk görev bitince basılır."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/visited-days/first-task-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/visited-days/first-task-yap.png" alt="Yap: Bugünün izi ilk görev bitince basılır."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Bugünün izi ilk görev bitince basılır.
@@ -124,7 +124,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/visited-days/first-task-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/visited-days/first-task-yapma.webp" alt="Yapma: Bugün gelinmiş ama izi günün sonunu bekliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/visited-days/first-task-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/visited-days/first-task-yapma.png" alt="Yapma: Bugün gelinmiş ama izi günün sonunu bekliyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Bugün gelinmiş ama izi günün sonunu bekliyor.
@@ -140,7 +140,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/visited-days/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/visited-days/parcalar.webp" alt="VisitedDays bileşeninin numaralı parçaları: 1 Toplam, 2 İz, 3 Bugün"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/visited-days/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/visited-days/parcalar.png" alt="VisitedDays bileşeninin numaralı parçaları: 1 Toplam, 2 İz, 3 Bugün"></picture></figure>
 
 {% endcolumn %}
 
@@ -300,7 +300,7 @@ export default function Example() {
 | Prop | Tip | Varsayılan | Ne yapar |
 | --- | --- | --- | --- |
 | `days` (zorunlu) | `readonly DayString[]` |  | Gelinen günler, `2026-12-23` biçiminde. |
-| `today` (zorunlu) | `DayString` |  | Bugün. |
+| `today` (zorunlu) | `DayString` |  | Hangi haftanın çizileceğini belirler, o gün işaretli durur: `2026-12-23`. |
 | `total` | `number` |  | Bugüne kadarki toplam gün. Verilmezse `days` sayılır. |
 | `size` | `'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
 
@@ -329,18 +329,18 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
+| `visited-days.emblem.md` | 28 px |  |
+| `visited-days.emblem.lg` | 40 px |  |
 | `visited-days.empty` | açık `#d7cbf7`, koyu `#5b4386` | `fill.progress.empty` |
 | `visited-days.full` | açık `#8350da`, koyu `#b596e9` | `fill.progress.full` |
 | `visited-days.gap` | 4 px | `inner.xs` |
 | `visited-days.least` | 28 px |  |
-| `visited-days.paw.md` | 28 px |  |
-| `visited-days.paw.lg` | 40 px |  |
 | `visited-days.spot.md` | 40 px |  |
 | `visited-days.spot.lg` | 56 px |  |
 | `visited-days.sway.md` | 4 px |  |
 | `visited-days.sway.lg` | 8 px |  |
 | `visited-days.text-gap` | 8 px | `space.xs` |
-| `visited-days.today` | açık `#8066b4`, koyu `#9c86cc` | `border.empty-stamp` |
+| `visited-days.today` | açık `#8066b4`, koyu `#9c86cc` | `border.placeholder` |
 
 </details>
 

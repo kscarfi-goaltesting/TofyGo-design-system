@@ -3,8 +3,8 @@ import { StyleSheet, Text, View } from 'react-native';
 import { GestureDetector, GestureHandlerRootView, useExclusiveGestures, usePanGesture, useTapGesture } from 'react-native-gesture-handler';
 import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
-import { clampNumber, formatDuration, sliderRatio } from '@tofygo/core';
-import { useTokens } from '../TofyProvider/context.ts';
+import { clampNumber, formatDuration, sliderRatio } from '@ds/core';
+import { useTokens } from '../AppProvider/context.ts';
 import { transition } from './motion.ts';
 
 /** Ekran okuyucunun bir kaydırışta ilerlettiği süre, saniye. */

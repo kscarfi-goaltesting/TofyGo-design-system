@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { avatarInks } from '@tofygo/core';
-import { SuitcaseIcon } from '@tofygo/icons';
+import { avatarColors } from '@ds/core';
+import { SuitcaseIcon } from '@ds/icons';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { Avatar } from './Avatar.tsx';
 
@@ -23,7 +23,7 @@ describe('Avatar', () => {
     await expect.element(screen.getByTestId('avatar')).toHaveAttribute('aria-hidden', 'true');
   });
 
-  it('ad boşsa pati izi çizer ve ekran okuyucuyu meşgul etmez', async () => {
+  it('ad boşsa amblem çizer ve ekran okuyucuyu meşgul etmez', async () => {
     const screen = await render(<Avatar name="" testID="avatar" />);
     expect(screen.getByTestId('avatar').element().querySelector('svg')).not.toBeNull();
     expect(screen.getByRole('img').elements()).toHaveLength(0);
@@ -37,9 +37,10 @@ describe('Avatar', () => {
       </>,
     );
     const stamp = screen.getByTestId('stamp').element();
-    await expect.poll(() => stamp.querySelector('.tg-art[data-ready] svg')).not.toBeNull();
-    expect(getComputedStyle(stamp).backgroundColor).toBe('rgba(0, 0, 0, 0)');
-    expect(screen.getByTestId('item').element().querySelector('.tg-art')).toBeNull();
+    await expect.poll(() => stamp.querySelector('.ds-art[data-ready] svg')).not.toBeNull();
+    await expect.poll(() => getComputedStyle(stamp).backgroundColor).toBe('rgba(0, 0, 0, 0)');
+    expect(getComputedStyle(stamp.querySelector('.ds-avatar__initial')!).opacity).toBe('0');
+    expect(screen.getByTestId('item').element().querySelector('.ds-art')).toBeNull();
   });
 
   it('boylar 32, 48 ve 80 px, her mürekkebin rengi ayrı', async () => {
@@ -48,12 +49,12 @@ describe('Avatar', () => {
         {(['sm', 'md', 'lg'] as const).map((size) => (
           <Avatar key={size} name="Deniz" size={size} testID={size} />
         ))}
-        {avatarInks.map((ink) => (
-          <Avatar key={ink} name="Deniz" ink={ink} testID={ink} />
+        {avatarColors.map((color) => (
+          <Avatar key={color} name="Deniz" color={color} testID={`renk-${color}`} />
         ))}
       </>,
     );
     expect(['sm', 'md', 'lg'].map((size) => screen.getByTestId(size).element().getBoundingClientRect().width)).toEqual([32, 48, 80]);
-    expect(new Set(avatarInks.map((ink) => getComputedStyle(screen.getByTestId(ink).element()).backgroundColor)).size).toBe(5);
+    expect(new Set(avatarColors.map((color) => getComputedStyle(screen.getByTestId(`renk-${color}`).element()).backgroundColor)).size).toBe(5);
   });
 });

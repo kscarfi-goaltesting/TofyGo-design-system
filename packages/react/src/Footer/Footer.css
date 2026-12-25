@@ -1,0 +1,141 @@
+/* Zemin kenardan kenara gider, içerik okunur genişlikte kalır. */
+.ds-footer {
+  min-inline-size: 0;
+}
+
+.ds-footer__body {
+  display: grid;
+  gap: var(--ds-footer-gap);
+  max-inline-size: var(--ds-footer-width);
+  margin-inline: auto;
+  padding: var(--ds-footer-padding-block) var(--ds-footer-padding-inline-narrow);
+}
+
+.ds-footer__logo {
+  justify-self: start;
+}
+
+.ds-footer__groups {
+  --ds-grid-item-sm: var(--ds-footer-group);
+  --ds-link-type: var(--ds-footer-link);
+}
+
+.ds-footer__group {
+  display: grid;
+  gap: var(--ds-footer-title-gap);
+  align-content: start;
+}
+
+.ds-footer__links {
+  display: grid;
+  gap: var(--ds-footer-link-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ds-footer__end {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-md) 0;
+  align-items: flex-end;
+}
+
+/* İzin görünen yeri. Hak satırı yanında durur, sığmazsa üstüne çıkar: yazı izin üstüne binmez. */
+.ds-footer__end:where([data-print])::after {
+  content: '';
+  inline-size: calc(0.8 * var(--ds-footer-print-narrow) - var(--ds-footer-padding-inline-narrow));
+  block-size: calc(0.57 * var(--ds-footer-print-narrow) - var(--ds-footer-padding-block));
+}
+
+.ds-footer__extra {
+  display: flex;
+  flex: 1 1 100%;
+  flex-wrap: wrap;
+  gap: var(--ds-space-sm);
+}
+
+.ds-footer__legal {
+  flex: 1 1 var(--ds-footer-legal-basis);
+  margin: 0;
+  font: var(--ds-footer-legal-type);
+}
+
+/* Köşeden taşan iz: en az iki parça ve gövdenin yarısı görünür. */
+.ds-footer__print {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  overflow: hidden;
+  padding-inline: max(0px, (100% - var(--ds-footer-width)) / 2);
+  pointer-events: none;
+  --_empty: var(--ds-footer-print-color);
+  --_print: var(--ds-footer-print-narrow);
+  --_start: 0;
+  --_end: -0.2;
+  --_turn: -1;
+}
+
+.ds-footer__print :where(.ds-emblem) {
+  flex: none;
+  inline-size: var(--_print);
+  margin-block-end: calc(-0.23 * var(--_print));
+  margin-inline: calc(var(--_start) * var(--_print)) calc(var(--_end) * var(--_print));
+  transform: rotate(calc(var(--ds-tilt-emblem) * var(--_turn) * 1deg));
+}
+
+@container (min-width: token(breakpoint.lg)) {
+  .ds-footer__body {
+    padding-inline: var(--ds-footer-padding-inline-wide);
+  }
+
+  /* Logo ve iz yan sütunda, öbekler ve hak satırı yanında. Bağlantı az olsa da iz logoya değmez. */
+  .ds-footer__body:where([data-beside]) {
+    grid-template: 1fr auto / var(--ds-footer-side) minmax(0, 1fr);
+    min-block-size: calc(2 * var(--ds-footer-padding-block) + var(--ds-logo-height-md) + 0.56 * var(--ds-footer-print-wide));
+  }
+
+  .ds-footer__print:where([data-beside]) {
+    justify-content: flex-start;
+    --_print: var(--ds-footer-print-wide);
+    --_start: -0.2;
+    --_end: 0;
+    --_turn: 1;
+  }
+
+  .ds-footer__groups,
+  .ds-footer__end:where([data-beside]) {
+    grid-column: -2;
+  }
+
+  .ds-footer__end:where([data-beside]) {
+    flex-direction: row-reverse;
+  }
+
+  .ds-footer__end:where([data-beside]:empty) {
+    display: none;
+  }
+
+  .ds-footer__end:where([data-beside])::after {
+    content: none;
+  }
+
+  .ds-footer__end:where([data-beside]) > .ds-footer__extra {
+    flex: 0 1 auto;
+  }
+
+  /* Hak satırı yanındaki seçimin yazısıyla aynı çizgide durur. */
+  .ds-footer__end:where([data-beside]) > .ds-footer__extra + .ds-footer__legal {
+    margin-block-end: calc((var(--ds-size-control-md) - 1lh) / 2);
+  }
+}
+
+/* Zorunlu renkte zemin sistemindir, iz yazının arkasında açık renkli bir leke olarak kalırdı. */
+@media (forced-colors: active) {
+  .ds-footer__print {
+    display: none;
+  }
+}

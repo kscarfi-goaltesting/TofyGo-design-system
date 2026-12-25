@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { NumberPad } from '@tofygo/ui';
+import { NumberPad } from '@ds/ui';
 
 export default function Example({ onAnswer }: { onAnswer?: (count: number) => void }) {
   const [answer, setAnswer] = useState('');

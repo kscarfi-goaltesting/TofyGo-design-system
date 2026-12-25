@@ -1,14 +1,15 @@
 import { useState } from 'react';
 import { StyleSheet, Text, TextInput, View, type TextInputInstance } from 'react-native';
-import { NumberInputTexts, useLocale, useMessages, useNumberInput, type NumberInputProps as CoreNumberInputProps } from '@tofygo/core';
-import { MinusIcon, PlusIcon } from '@tofygo/icons';
-import { useTokens } from '../TofyProvider/context.ts';
+import { NumberInputTexts, useLocale, useMessages, useNumberInput, type NumberInputProps as CoreNumberInputProps } from '@ds/core';
+import { MinusIcon, PlusIcon } from '@ds/icons';
+import { useTokens } from '../AppProvider/context.ts';
 import { useAnnounceChange } from '../internal/announce.ts';
 import { restOfRow } from '../internal/container.tsx';
 import { useDisabled } from '../internal/disabled.ts';
 import { bareInput, useFieldInput } from '../internal/field-input.ts';
 import { FieldAction } from '../internal/field-action.tsx';
 import { FieldBox, FieldShell, useFieldLabel } from '../internal/field.tsx';
+import { useFormProps } from '../internal/form-props.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { useTextScale } from '../internal/text-scale.ts';
 
@@ -17,19 +18,20 @@ export interface NumberInputProps extends CoreNumberInputProps, Omit<NativeProps
   ref?: React.Ref<TextInputInstance> | undefined;
 }
 
-export function NumberInput({ value, defaultValue, onChange, min: least, max: most, step: by, unit, size = 'md', message, disabled: off, readOnly, testID, style, ref, ...field }: NumberInputProps) {
+export function NumberInput({ value, defaultValue, onChange, min: least, max: most, step: by, unit, size = 'md', shape, disabled: off, readOnly, testID, style, ref, ...given }: NumberInputProps) {
   const messages = useMessages(NumberInputTexts);
   const { locale } = useLocale();
   const t = useTokens();
   const disabled = useDisabled(off);
-  const number = useNumberInput({ value, defaultValue, onChange, min: least, max: most, step: by, locale });
+  const input = useFieldInput({ ref, disabled, readOnly });
+  const field = useFormProps({ ...given, onChange }, input.focus);
+  const number = useNumberInput({ value, defaultValue, onChange: field.onChange, min: least, max: most, step: by, locale });
   const { min, max, step } = number;
   const [corrected, setCorrected] = useState(false);
-  const input = useFieldInput({ ref, disabled, readOnly });
   const written = (part: number) => part.toLocaleString(locale);
   const range = min !== undefined && max !== undefined ? messages.between(written(min), written(max)) : min !== undefined ? messages.atLeast(written(min)) : max !== undefined ? messages.atMost(written(max)) : undefined;
   // Sınırın dışında yazılan sayı kendiliğinden değişir. Neden değiştiğini alan söyler.
-  const note = message ?? (corrected ? range : undefined);
+  const note = field.message ?? (corrected ? range : undefined);
   const closed = disabled || readOnly;
   const announceChange = useAnnounceChange(unit ? `${number.text} ${unit}` : number.text);
   const type = t.field.type[size];
@@ -56,7 +58,7 @@ export function NumberInput({ value, defaultValue, onChange, min: least, max: mo
   return (
     <FieldShell {...field} message={note} style={style}>
       <View style={{ maxWidth: t.numberInput.maxWidth * grown }}>
-        <FieldBox size={size} status={field.status} disabled={disabled} readOnly={readOnly} focused={input.focused} onPress={input.focus}>
+        <FieldBox size={size} shape={shape} status={field.status} disabled={disabled} readOnly={readOnly} focused={input.focused} onPress={input.focus}>
           {action('start')}
           <View style={[styles.value, { gap: t.numberInput.gap }]}>
             <View style={styles.size}>

@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { chipSizes } from '@tofygo/core';
-import { BookIcon, CatIcon, ListeningIcon, PizzaIcon, RocketIcon, SpeakingIcon } from '@tofygo/icons';
-import { Card, Chip, Stack, Text } from '@tofygo/ui';
+import { chipSizes } from '@ds/core';
+import { BookIcon, CatIcon, ListeningIcon, PizzaIcon, RocketIcon, SpeakingIcon } from '@ds/icons';
+import { Card, Chip, Stack, Text } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const topics = [

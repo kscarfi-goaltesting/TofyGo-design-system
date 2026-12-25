@@ -1,5 +1,5 @@
 import { createContext } from 'react';
-import type { SurfaceTone } from '@tofygo/core';
+import type { SurfaceTone } from '@ds/core';
 
 /**
  * En yakın zeminin tonu. `Surface` onu yazar ve okur: aynı tondaki yüzeyin içinde ikinci bir kart çizilmez.

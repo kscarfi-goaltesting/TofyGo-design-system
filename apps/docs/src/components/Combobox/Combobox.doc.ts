@@ -12,10 +12,10 @@ export default {
   anatomy: {
     story: 'Chosen',
     parts: [
-      { name: 'Etiket', selector: '.tg-field__label', text: 'Neyin seçildiği. Hep görünür.' },
-      { name: 'Alan', selector: '.tg-field__control', text: 'Yazdıkça liste süzülür. Seçince adı burada durur.' },
-      { name: 'Temizle', selector: '.tg-field-action', text: 'Yalnızca doluyken görünür. İmleç alanda kalır.' },
-      { name: 'Aç', selector: '.tg-combobox__arrow', text: 'Yazmadan bütün listeyi gösterir.' },
+      { name: 'Etiket', selector: '.ds-field__label', text: 'Neyin seçildiği. Hep görünür.' },
+      { name: 'Alan', selector: '.ds-field__control', text: 'Yazdıkça liste süzülür. Seçince adı burada durur.' },
+      { name: 'Temizle', selector: '.ds-field-action', text: 'Yalnızca doluyken görünür. İmleç alanda kalır.' },
+      { name: 'Aç', selector: '.ds-combobox__arrow', text: 'Yazmadan bütün listeyi gösterir.' },
     ],
   },
   rules: [
@@ -33,12 +33,12 @@ export default {
     { topic: 'Dar pencere', text: 'Web’de liste alanın yanında kalır, yazılan yazı görünür. Native’de alttan bir panel gelir, arama panelin içindedir.' },
     { topic: 'Uzun metin', text: 'Listedeki uzun ad alt satıra iner. Alanda tek satırda kalır ve yazdıkça kayar.' },
     { topic: 'Boş hâl', text: 'Eşleşme yoksa “No match. Try fewer letters.” yazar ve okunur. Cümleyi `emptyMessage` değiştirir.' },
-    { topic: 'Hata hâli', text: '`status="not-yet"` ile kenar, ikon ve `message` birlikte gelir. Seçim silinmez.' },
+    { topic: 'Hata hâli', text: '`status="danger"` ile kırmızı kenar, ikon ve `message` birlikte gelir. Çocuk ekranında aynı işi sarı `not-yet` görür. Seçim silinmez.' },
   ],
   motion: {
     story: 'Default',
     moments: [
-      { when: 'Liste açılınca', what: 'Alanın altından iner, ok yukarı döner.', tokens: ['motion.open', 'motion.fade'] },
+      { when: 'Liste açılınca', what: 'Alandan büyüyerek açılır, ok yukarı döner. Native’de panel alttan gelir.', tokens: ['motion.open', 'motion.sheet', 'motion.fade'] },
       { when: 'Bekleme bir saniyeyi geçince', what: 'Okun yerine dolan bir pati gelir.', tokens: ['motion.fade'] },
       { when: 'Seçince', what: 'Tik satıra basılır, liste geri çekilir.', tokens: ['motion.check', 'motion.close'] },
     ],

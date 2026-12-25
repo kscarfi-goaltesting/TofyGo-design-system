@@ -10,11 +10,11 @@ export interface UploadItem {
   name: string;
   /** Bayt. */
   bytes?: number | undefined;
-  /** Yükleniyor, bitti ya da henüz olmadı. */
-  state: 'loading' | 'done' | 'not-yet';
+  /** Yükleniyor, bitti ya da yüklenemedi. */
+  state: 'loading' | 'done' | 'failed';
   /** 0 ile 1 arası. Bilinmiyorsa verilmez. */
   progress?: number | undefined;
-  /** Olmadıysa ne yapılacağı: "This file is over 10 MB. Pick a smaller one." */
+  /** Yüklenemediyse ne yapılacağı: "This file is over 10 MB. Pick a smaller one." */
   message?: string | undefined;
 }
 

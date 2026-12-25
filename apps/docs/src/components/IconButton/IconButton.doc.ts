@@ -12,8 +12,8 @@ export default {
   anatomy: {
     story: 'Listen',
     parts: [
-      { name: 'Zemin', selector: '.tg-icon-button', text: 'Kare ya da tam yuvarlak. Boyu, aynı boydaki butonla aynıdır.' },
-      { name: 'İkon', selector: '.tg-icon', text: 'Tek ikon. Basınca kendi hareketini bir kez oynar.' },
+      { name: 'Zemin', selector: '.ds-icon-button', text: 'Kare ya da tam yuvarlak. Boyu, aynı boydaki butonla aynıdır.' },
+      { name: 'İkon', selector: '.ds-icon', text: 'Tek ikon. Basınca kendi hareketini bir kez oynar.' },
     ],
   },
   rules: [
@@ -25,7 +25,7 @@ export default {
     { topic: 'Dokunma alanı', text: 'Görünen boy 32 px bile olsa dokunma alanı 48 × 48 px’tir.' },
     { topic: 'İş sürerken', text: '`loading` ikonun yerine dört parmağı koyar. Buton küçülmez, ikinci dokunuş sayılmaz.' },
     { topic: 'Kapalıyken', text: 'Klavyeyle gelinir ama basılmaz. Nedeni yakınında yazar.' },
-    { topic: 'Boy', text: 'Verilmezse kitle belirler: çocukta 56 px, yetişkinde 48 px. `xs` ve `critical` yalnızca yetişkin ekranındadır, çocuk ekranında geliştiriciyi uyarır.' },
+    { topic: 'Boy', text: 'Verilmezse kitle belirler: çocukta 56 px, yetişkinde 48 px. `xs` ve `danger` yalnızca yetişkin ekranındadır, çocuk ekranında geliştiriciyi uyarır.' },
     { topic: 'Dar kap', text: 'Boyu değişmez, dar satırda ezilmez.' },
     { topic: 'Uzun metin', text: 'Yoktur: adı görünmez, ekran okuyucu söyler. Uzun ad gerekiyorsa yazılı `Button` kullanılır.' },
     { topic: 'Boş hâl', text: 'Yoktur: ikon ve ad her zaman verilir.' },

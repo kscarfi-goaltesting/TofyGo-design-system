@@ -1,7 +1,7 @@
 ---
 description: "Bağlantı olmadığını kimseyi suçlamadan söyler ve yeniden denetir."
 icon: hourglass-half
-tone: paper
+tone: record
 keywords:
   - "OfflineState"
   - "çevrimdışı internet yok bağlantı yok"
@@ -35,7 +35,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 5 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/offline-state--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+[Storybook'ta 6 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/offline-state--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
 ## Ne zaman kullanılır
 
@@ -55,7 +55,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 - Ekran çalışıyor, yalnızca bağlantı zayıfsa: [Banner](banner.md)
 - İçerik henüz hiç yoksa: [EmptyState](empty-state.md)
-- Cevap hâlâ bekleniyorsa: [LoadingPaws](loading-paws.md)
+- Cevap hâlâ bekleniyorsa: [LoadingState](loading-state.md)
 
 {% endcolumn %}
 {% endcolumns %}
@@ -65,7 +65,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/offline-state/no-blame-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/offline-state/no-blame-yap.webp" alt="Yap: &quot;No internet right now.&quot; yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/offline-state/no-blame-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/offline-state/no-blame-yap.png" alt="Yap: &quot;No internet right now.&quot; yazıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** "No internet right now." yazıyor.
@@ -75,7 +75,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/offline-state/no-blame-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/offline-state/no-blame-yapma.webp" alt="Yapma: &quot;Connection error 503&quot; yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/offline-state/no-blame-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/offline-state/no-blame-yapma.png" alt="Yapma: &quot;Connection error 503&quot; yazıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** "Connection error 503" yazıyor.
@@ -89,7 +89,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/offline-state/what-stays-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/offline-state/what-stays-yap.webp" alt="Yap: Damgaların durduğu yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/offline-state/what-stays-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/offline-state/what-stays-yap.png" alt="Yap: Damgaların durduğu yazıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Damgaların durduğu yazıyor.
@@ -99,7 +99,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/offline-state/what-stays-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/offline-state/what-stays-yapma.webp" alt="Yapma: Neyin kaybolabileceği yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/offline-state/what-stays-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/offline-state/what-stays-yapma.png" alt="Yapma: Neyin kaybolabileceği yazıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Neyin kaybolabileceği yazıyor.
@@ -113,7 +113,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/offline-state/one-button-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/offline-state/one-button-yap.webp" alt="Yap: Denerken aynı buton bekliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/offline-state/one-button-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/offline-state/one-button-yap.png" alt="Yap: Denerken aynı buton bekliyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Denerken aynı buton bekliyor.
@@ -123,7 +123,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/offline-state/one-button-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/offline-state/one-button-yapma.webp" alt="Yapma: Denerken buton kapanıyor, yanına dönen bir gösterge geliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/offline-state/one-button-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/offline-state/one-button-yapma.png" alt="Yapma: Denerken buton kapanıyor, yanına dönen bir gösterge geliyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Denerken buton kapanıyor, yanına dönen bir gösterge geliyor.
@@ -139,7 +139,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/offline-state/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/offline-state/parcalar.webp" alt="OfflineState bileşeninin numaralı parçaları: 1 Tofy, 2 Cümle, 3 Buton"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/offline-state/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/offline-state/parcalar.png" alt="OfflineState bileşeninin numaralı parçaları: 1 Tofy, 2 Cümle, 3 Buton"></picture></figure>
 
 {% endcolumn %}
 
@@ -167,7 +167,54 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 ## Hareket
 
-Bu bileşen kıpırdamaz. Göz, ekrandaki asıl harekete kalır.
+| Ne zaman | Ne olur | Token'lar |
+| --- | --- | --- |
+| **Bağlantı kesilince** | Çizim ve yazı alttan tek parça gelir. Tofy pozunda durur. | `motion.open` `motion.fade` |
+| **Yeniden denenirken** | Yalnızca buton bekler; ekran yerinden oynamaz. |  |
+| **Bağlantı dönünce** | Web’de içerik, hâlin yerinde belirir. Native’de bu geçişi ScreenTransition yapar. | `motion.fade` |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="offline-state.css" %}
+```css
+/* Bağlantı kesilince */
+.offline-state__panel {
+  animation:
+    tg-rise var(--tg-motion-open) backwards,
+    tg-fade var(--tg-motion-fade) backwards;
+}
+
+/* Bağlantı dönünce */
+.offline-state {
+  animation: tg-fade var(--tg-motion-fade) backwards;
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { animate, fade, rise, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Bağlantı kesilince
+<Animated.View style={animate([rise(t.offset.enter), t.motion.open], [fade, t.motion.fade])} />
+
+// Bağlantı dönünce
+<Animated.View style={animate([fade, t.motion.fade])} />
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -281,4 +328,4 @@ Kendi token'ı yoktur. Anlamsal değerleri doğrudan okur.
 
 ## Yakın bileşenler
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>EmptyState</strong></td><td>Henüz içerik yokken ne olacağını ve ilk adımı gösteren boş ekran.</td><td><a href="empty-state.md">empty-state.md</a></td><td></td></tr><tr><td><strong>LoadingPaws</strong></td><td>Ekran gelene kadar sırayla dolan dört parmakla beklendiğini söyler.</td><td><a href="loading-paws.md">loading-paws.md</a></td><td></td></tr><tr><td><strong>Banner</strong></td><td>Ekranın en üstünde, kenardan kenara durur ve bütün ekranı ilgilendiren bir haberi verir.</td><td><a href="banner.md">banner.md</a></td><td></td></tr><tr><td><strong>Toast</strong></td><td>Yapılan işin olduğunu söyleyip kendiliğinden giden kısa haber.</td><td><a href="toast.md">toast.md</a></td><td></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>EmptyState</strong></td><td>Henüz içerik yokken ne olacağını ve ilk adımı gösteren boş ekran.</td><td><a href="empty-state.md">empty-state.md</a></td><td></td></tr><tr><td><strong>LoadingState</strong></td><td>Ekran gelene kadar sırayla dolan dört parmakla beklendiğini söyler.</td><td><a href="loading-state.md">loading-state.md</a></td><td></td></tr><tr><td><strong>Banner</strong></td><td>Ekranın en üstünde, kenardan kenara durur ve bütün ekranı ilgilendiren bir haberi verir.</td><td><a href="banner.md">banner.md</a></td><td></td></tr><tr><td><strong>Toast</strong></td><td>Yapılan işin olduğunu söyleyip kendiliğinden giden kısa haber.</td><td><a href="toast.md">toast.md</a></td><td></td></tr></tbody></table>

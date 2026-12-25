@@ -1,104 +1,96 @@
-import assert from 'node:assert/strict'
-import { createHash } from 'node:crypto'
-import { existsSync, readdirSync, readFileSync } from 'node:fs'
-import { join, relative } from 'node:path'
-import { test } from 'node:test'
-import { arrows, cityNames, firstCities, lakeVanFrames, logos, sceneNames, svgToUrl, wordNames } from '../src/index.ts'
-import {
-  brandAvailable,
-  brandCommit,
-  brandRepository,
-  brandRoot,
-  drawings,
-  iconFiles,
-  packageRoot,
-  pictures,
-} from '../build/brand.ts'
-import { sources } from './sources.ts'
+// Adlar, dosyalar ve paketin verdiği çizimler birbirini tutuyor mu? Her markanın paketi ayrı denetlenir.
+import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
+import { join, relative } from 'node:path';
+import { test } from 'node:test';
+import { appIcons, familiesOf } from '../../brand/build/art.ts';
+import { brandIds, readBrand } from '../../brand/build/read.ts';
+import { loadersOf, packs } from './packs.ts';
 
-const sha256 = (bytes: Uint8Array): string => createHash('sha256').update(bytes).digest('hex')
-const read = (path: string): Buffer => readFileSync(join(packageRoot, path))
-
-const filesIn = (folder: string): string[] =>
-  readdirSync(join(packageRoot, folder), { recursive: true, withFileTypes: true })
+const keys = (record: object | undefined): string[] => Object.keys(record ?? {});
+const filesIn = (dir: string): string[] =>
+  readdirSync(dir, { recursive: true, withFileTypes: true })
     .filter((entry) => entry.isFile())
-    .map((entry) => relative(packageRoot, join(entry.parentPath, entry.name)))
-    .sort()
+    .map((entry) => relative(dir, join(entry.parentPath, entry.name)))
+    .sort();
 
-test('adlar sözleşmedeki gibi', () => {
-  assert.deepEqual([...cityNames], ['cairo', 'istanbul', 'lisbon', 'london', 'new-york', 'rio', 'seoul', 'tokyo'])
-  assert.deepEqual([...firstCities], ['istanbul', 'london', 'new-york', 'tokyo'])
-  assert.deepEqual([...sceneNames], [...cityNames, 'night-train', 'world-map'])
-  assert.equal(wordNames.length, 24)
-  assert.deepEqual([...wordNames], [...wordNames].sort())
-  assert.equal(lakeVanFrames.length, 4)
-})
+for (const { name: pack, brand, dir, web: { art } } of packs) {
+  const { pictures, logo, character, fonts } = brand;
+  const families = familiesOf(brand);
+  const read = (path: string): Buffer => readFileSync(join(dir, path));
 
-test('her adın bir çizimi var, adı olmayan çizim yok', () => {
-  for (const family of new Set([...drawings, ...pictures].map((item) => item.family))) {
-    const names = [...drawings, ...pictures].filter((item) => item.family === family).map((item) => item.name)
-    const extension = family === 'paw-window' || family === 'teaching' ? 'webp' : 'svg'
-    assert.deepEqual(
-      readdirSync(join(packageRoot, 'assets', family)).sort(),
-      names.map((name) => `${name}.${extension}`).sort(),
-      `assets/${family}`,
-    )
-    if (family === 'logo' || family === 'arrow') continue
-    assert.deepEqual(readdirSync(join(packageRoot, 'src/data', family)).sort(), names.map((name) => `${name}.ts`).sort())
-  }
-  assert.deepEqual(readdirSync(join(packageRoot, 'assets/app-icon')).sort(), iconFiles.map(({ file }) => file).sort())
-})
+  test(`${pack}: ad listeleri marka dosyalarındakidir, olmayan parçanınki boştur`, () => {
+    const lists = {
+      cityNames: keys(pictures.cities),
+      firstCities: pictures.firstCities,
+      sceneNames: keys(pictures.scenes),
+      wordNames: keys(pictures.words),
+      logoNames: keys(logo.colors),
+      lockupNames: logo.lockups,
+      neighbourNames: keys(pictures.neighbours),
+      poseNames: keys(character?.poses),
+      patternNames: pictures.patterns ?? [],
+      windowNames: pictures.windows ?? [],
+      arrowNames: pictures.arrows ?? [],
+      teachingNames: keys(pictures.teaching),
+    };
+    for (const [list, names] of Object.entries(lists)) assert.deepEqual(art[list as keyof typeof lists], names, list);
+    const records = { cities: 'cityNames', scenes: 'sceneNames', words: 'wordNames', logos: 'logoNames', neighbours: 'neighbourNames', poses: 'poseNames', arrows: 'arrowNames', teachingPictures: 'teachingNames' } as const;
+    for (const [record, list] of Object.entries(records)) assert.deepEqual(keys(art[record as keyof typeof records]), lists[list], record);
+    for (const frame of Object.values(art.teachingSeries).flat()) assert.ok(lists.teachingNames.includes(frame), frame);
+  });
 
-test('liste dosyası paketteki dosyalarla aynı', () => {
-  assert.equal(sources.repository, brandRepository)
-  assert.ok(sources.commit.startsWith(brandCommit))
-  const listed = sources.files.map((entry) => entry.file).sort()
-  // fonts.css üç fontun ortak dosyasıdır; tek bir kaynağı yoktur.
-  assert.deepEqual(filesIn('assets').filter((file) => file !== 'assets/font/fonts.css'), listed)
-  for (const entry of sources.files) {
-    const bytes = read(entry.file)
-    assert.equal(sha256(bytes), entry.sha256, `${entry.file} elle değişmiş; "pnpm --filter @tofygo/art generate" çalıştır.`)
-    assert.equal(bytes.length, entry.bytes, entry.file)
-  }
-})
+  test(`${pack}: her adın bir çizimi ve veri modülü var, fazladan dosya yok`, () => {
+    const drawn = families.flatMap(({ name: family, names, pixels, inline, webOnly }) =>
+      names.flatMap((name) => [`assets/${family}/${name}.${pixels ? 'webp' : 'svg'}`, ...(pixels || webOnly ? [] : [`assets/native/${family}/${name}.webp`]), ...(inline ? [] : [`data/${family}/${name}.js`])]),
+    );
+    const written = fonts.faces.flatMap(({ file }) => [`assets/font/${file}.woff2`, `assets/font/${file}-ext.woff2`, `assets/font/native/${file}.ttf`]);
+    const icons = appIcons.filter((file) => brand.has('app-icon', file)).map((file) => `assets/app-icon/${file}`);
+    const code = ['files.d.ts', 'files.js', 'index.d.ts', 'index.js', ...['extra.d.ts', 'extra.js', 'extra.web.js', 'index.d.ts', 'index.js', 'web.js'].map((file) => `native/${file}`)];
+    assert.deepEqual(filesIn(dir), [...drawn, ...written, ...icons, ...code, 'LICENSE-THIRD-PARTY.md', 'assets/font/fonts.css'].sort());
+  });
 
-test('kaynak dosyalar marka deposunda değişmemiş', { skip: brandAvailable() ? false : 'Marka deposu bu makinede yok.' }, () => {
-  for (const entry of sources.files) {
-    const path = join(brandRoot, entry.source)
-    assert.ok(existsSync(path), entry.source)
-    assert.equal(sha256(readFileSync(path)), entry.sourceSha256, `${entry.source} marka deposunda değişmiş.`)
-  }
-})
+  test(`${pack}: yüklenen çizim marka klasöründeki dosyadır, çizilmemiş ad hata verir`, async () => {
+    const loaders = loadersOf(art);
+    const later = families.filter(({ inline }) => !inline);
+    assert.deepEqual(later.map((family) => family.name).sort(), keys(loaders).sort());
+    for (const { name: family, from, names, files, pixels } of later) {
+      for (const name of names) {
+        const own = readFileSync(brand.path(from, `${files?.[name] ?? name}.${pixels ? 'webp' : 'svg'}`));
+        const value = await loaders[family]!(name);
+        assert.equal(value, pixels ? `data:image/webp;base64,${own.toString('base64')}` : own.toString('utf8'), `${family}/${name}`);
+        assert.deepEqual(read(`assets/${family}/${name}.${pixels ? 'webp' : 'svg'}`), own, `${family}/${name}`);
+      }
+      await assert.rejects(loaders[family]!('olmayan-ad'), /"olmayan-ad" bu markada çizilmemiş/, family);
+    }
+    for (const [name, svg] of Object.entries(art.arrows)) assert.equal(svg, readFileSync(brand.path('pictures/arrow', `${name}.svg`), 'utf8'), name);
+  });
 
-test('yüklenen çizim, klasördeki dosyanın aynısı', async () => {
-  for (const { family, name } of [...drawings, ...pictures]) {
-    if (family === 'logo' || family === 'arrow') continue
-    const { default: value } = (await import(`../src/data/${family}/${name}.ts`)) as { default: string }
-    if (value.startsWith('data:')) {
-      assert.deepEqual(Buffer.from(value.slice(value.indexOf(',') + 1), 'base64'), read(`assets/${family}/${name}.webp`))
-    } else assert.equal(value, read(`assets/${family}/${name}.svg`).toString('utf8'), `${family}/${name}`)
-  }
-  for (const [name, svg] of Object.entries(arrows)) assert.equal(svg, read(`assets/arrow/${name}.svg`).toString('utf8'))
-})
+  test(`${pack}: logolar marka klasöründeki dosyayla aynı harfler ve renklerdir`, () => {
+    const parts = (svg: string): unknown => ({
+      viewBox: /viewBox="([^"]+)"/.exec(svg)?.[1],
+      paths: [...svg.matchAll(/<path ([^>]+)\/>/g)].map(([, attributes]) => Object.fromEntries([...attributes!.matchAll(/([\w-]+)="([^"]*)"/g)].map(([, name, value]) => [name, value]))),
+    });
+    for (const [name, svg] of Object.entries(art.logos)) assert.deepEqual(parts(svg), parts(readFileSync(brand.path('logo', `${name}.svg`), 'utf8')), name);
+  });
 
-test('logolar klasördeki dosyayla aynı harfler ve renklerdir', () => {
-  const parts = (svg: string): unknown => ({
-    viewBox: /viewBox="([^"]+)"/.exec(svg)?.[1],
-    paths: [...svg.matchAll(/<path ([^>]+)\/>/g)].map((match) => ({
-      d: / d="([^"]+)"/.exec(` ${match[1]}`)?.[1],
-      fill: /fill="([^"]+)"/.exec(match[1] as string)?.[1],
-      rule: /fill-rule="([^"]+)"/.exec(match[1] as string)?.[1],
-    })),
-  })
-  for (const [name, svg] of Object.entries(logos)) {
-    assert.deepEqual(parts(svg), parts(read(`assets/logo/${name}.svg`).toString('utf8')), name)
-  }
-})
+  test(`${pack}: svgToUrl metni kayıpsız taşır`, async () => {
+    const all = [...Object.values(art.logos), ...Object.values(art.arrows), ...(await Promise.all(art.lockupNames.map(art.loadLockup))), ...(await Promise.all(art.cityNames.map((city) => art.loadPrintedStamp(city))))];
+    for (const svg of all) {
+      const url = art.svgToUrl(svg);
+      assert.doesNotMatch(url, /["#<>\n]/);
+      assert.equal(decodeURIComponent(url.slice(url.indexOf(',') + 1)), svg);
+    }
+  });
+}
 
-test('svgToUrl metni kayıpsız taşır', () => {
-  for (const svg of [...Object.values(logos), ...Object.values(arrows)]) {
-    const url = svgToUrl(svg)
-    assert.doesNotMatch(url, /["#<>\n]/)
-    assert.equal(decodeURIComponent(url.slice(url.indexOf(',') + 1)), svg)
-  }
-})
+for (const id of brandIds()) {
+  test(`${id}: marka klasöründe adı olmayan çizim yok`, () => {
+    const brand = readBrand(id);
+    const known = familiesOf(brand).flatMap(({ from, names, files, pixels, webOnly }) =>
+      [...new Set(names.map((name) => files?.[name] ?? name))].flatMap((name) => [...(pixels ? [] : ['svg']), ...(webOnly ? [] : ['webp'])].map((type) => `${from}/${name}.${type}`)),
+    );
+    const found = ['pictures', 'logo', 'character/pose'].flatMap((folder) => (brand.has(folder) ? filesIn(brand.path(folder)).map((file) => `${folder}/${file}`) : []));
+    assert.deepEqual(found.filter((file) => !file.endsWith('.json')).sort(), known.sort());
+  });
+}

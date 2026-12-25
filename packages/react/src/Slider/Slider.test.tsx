@@ -5,9 +5,9 @@ import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { Slider } from './Slider.tsx';
 
 const minutes = (value: number) => `${value} minutes`;
-const lane = () => document.querySelector<HTMLElement>('.tg-slider__lane')!;
+const lane = () => document.querySelector<HTMLElement>('.ds-slider__lane')!;
 const centre = () => {
-  const { left, width } = document.querySelector('.tg-slider__thumb')!.getBoundingClientRect();
+  const { left, width } = document.querySelector('.ds-slider__thumb')!.getBoundingClientRect();
   return left + width / 2;
 };
 /** Uydurma işaretçi tutulamaz; tarayıcının tutma işi gerçek dokunuşta denenir. */
@@ -25,22 +25,21 @@ describe('Slider', () => {
     await expect.element(input).toHaveAttribute('max', '30');
     await expect.element(input).toHaveAttribute('name', 'goal');
     await expect.element(getByText('10 minutes')).toBeVisible();
-    expect(container.querySelectorAll('.tg-slider__notch')).toHaveLength(6);
+    expect(container.querySelectorAll('.ds-slider__notch')).toHaveLength(6);
     await expectNoAxeProblems(container);
   });
 
-  it('klavyeyle adım adım değişir; iş tuş kalkınca bir kez bildirilir', async () => {
+  it('klavyeyle adım adım değişir, her adım hissedilir; iş tuş kalkınca bir kez bildirilir', async () => {
     const onChange = vi.fn();
     const onChangeEnd = vi.fn();
-    const { getByRole, onSound, onHaptic } = await render(<Slider label="Daily goal" min={5} max={30} step={5} defaultValue={10} onChange={onChange} onChangeEnd={onChangeEnd} />);
+    const { getByRole, play } = await render(<Slider label="Daily goal" min={5} max={30} step={5} defaultValue={10} onChange={onChange} onChangeEnd={onChangeEnd} />);
     await userEvent.tab();
     await userEvent.keyboard('{ArrowRight>3/}');
     await userEvent.keyboard('{End}');
     await expect.element(getByRole('slider')).toHaveAttribute('aria-valuetext', '30');
     expect(onChange.mock.calls.map(([value]) => value)).toEqual([15, 20, 25, 30]);
     expect(onChangeEnd.mock.calls).toEqual([[25], [30]]);
-    expect(onHaptic).toHaveBeenCalledTimes(4);
-    expect(onSound.mock.calls).toEqual([['select'], ['select']]);
+    expect(play.mock.calls.flat()).toEqual(['step', 'step', 'step', 'select', 'step', 'select']);
   });
 
   it('şeride basınca topuz oraya gider', async () => {
@@ -54,7 +53,7 @@ describe('Slider', () => {
     await expect.poll(() => Math.abs(centre() - lane().getBoundingClientRect().left - width / 2)).toBeLessThan(2);
   });
 
-  it('topuzdan tutunca sıçramaz, parmağı izler, bırakınca en yakın adıma oturur', async () => {
+  it('topuzdan tutunca sıçramaz, dokunuşu izler, bırakınca en yakın adıma oturur', async () => {
     quiet();
     const onChange = vi.fn();
     const onChangeEnd = vi.fn();
@@ -74,7 +73,7 @@ describe('Slider', () => {
     expect(onChangeEnd.mock.calls).toEqual([[3]]);
   });
 
-  it('sayfayı kaydıran parmak değeri değiştirmez; yarıda kalan sürükleme geri döner', async () => {
+  it('sayfayı kaydıran dokunuş değeri değiştirmez; yarıda kalan sürükleme geri döner', async () => {
     quiet();
     const onChange = vi.fn();
     const onChangeEnd = vi.fn();
@@ -111,7 +110,7 @@ describe('Slider', () => {
       const before = getComputedStyle(lane(), '::before');
       expect(lane().offsetHeight - 2 * parseFloat(before.top)).toBeGreaterThanOrEqual(48);
       expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(innerWidth);
-      expect(container.querySelector<HTMLElement>('.tg-slider__input')!.offsetWidth).toBe(48);
+      expect(container.querySelector<HTMLElement>('.ds-slider__input')!.offsetWidth).toBe(48);
       await unmount();
     }
   });

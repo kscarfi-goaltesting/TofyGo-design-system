@@ -1,9 +1,9 @@
-// Sunucunun bütün bilgisi tek dosyadadır: data/tofygo.json. Dosyayı `node scripts/ai.ts` yazar; sunucu depoyu okumaz.
+// Sunucunun bütün bilgisi tek dosyadadır: generated/data.json. Dosyayı `node scripts/ai.ts` yazar; sunucu depoyu okumaz.
 import { readFileSync } from 'node:fs';
 
 export type Platform = 'web' | 'native';
 export const platformNames: Record<Platform, string> = { web: 'React', native: 'React Native' };
-export const packages: Record<Platform, string> = { web: '@tofygo/react', native: '@tofygo/react-native' };
+export const packages: Record<Platform, string> = { web: '@ds/react', native: '@ds/react-native' };
 
 export interface PropInfo {
   name: string;
@@ -43,7 +43,7 @@ export interface ComponentInfo {
   types: TypeInfo[];
   /** Okuduğu token adları. */
   tokens: string[];
-  /** `@tofygo/ui` yazan örnek; platforma göre paket adı konur. */
+  /** `@ds/ui` yazan örnek; platforma göre paket adı konur. */
   example: string;
 }
 export interface TokenInfo {
@@ -70,7 +70,7 @@ export interface MotionInfo {
   name: string;
   duration: number;
   loop: boolean;
-  sound?: string;
+  moment?: string;
   alt: string;
   use: string;
   avoid: string;
@@ -101,6 +101,8 @@ export interface ScreenInfo {
   code: string;
 }
 export interface Data {
+  /** Sistemin markası: sunucunun adı ve ilk cümlesi */
+  brand: { id: string; name: string; about: string; character?: string };
   components: ComponentInfo[];
   hooks: HookInfo[];
   tokens: TokenInfo[];
@@ -111,5 +113,5 @@ export interface Data {
   screens: ScreenInfo[];
 }
 
-export const dataFile = new URL('../data/tofygo.json', import.meta.url);
+export const dataFile = new URL('../generated/data.json', import.meta.url);
 export const readData = (): Data => JSON.parse(readFileSync(dataFile, 'utf8')) as Data;

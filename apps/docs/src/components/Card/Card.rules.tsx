@@ -1,5 +1,5 @@
-import { FlashcardsIcon } from '@tofygo/icons';
-import { Button, Card, Heading, Icon, Stack, Text } from '@tofygo/ui';
+import { FlashcardsIcon } from '@ds/icons';
+import { Button, Card, Heading, Icon, Stack, Text } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 const press = () => undefined;

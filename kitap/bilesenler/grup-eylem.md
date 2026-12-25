@@ -1,15 +1,15 @@
 ---
 description: "Dokununca bir iş yapan parçalar. Ekranda tek ana iş vardır."
 icon: hand-pointer
-tone: street-light
+tone: accent
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 ---
 
 # Eylem
 
-Bu grupta 7 bileşen var. Birini seçin, örneğini ve kurallarını görün.
+Bu grupta 10 bileşen var. Birini seçin, örneğini ve kurallarını görün.
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>Button</strong></td><td>Dokununca bir iş yapar: sonraki soruya geçer, kaydeder, dinletir.</td><td><a href="button.md">button.md</a></td><td><a href="../.gitbook/assets/kapak/button--primary-dar.webp">kapak/button--primary-dar.webp</a></td></tr><tr><td><strong>IconButton</strong></td><td>Yalnızca ikonu görünen buton; adı ekran okuyucuya söylenir.</td><td><a href="icon-button.md">icon-button.md</a></td><td><a href="../.gitbook/assets/kapak/icon-button--default-dar.webp">kapak/icon-button--default-dar.webp</a></td></tr><tr><td><strong>Link</strong></td><td>Başka bir sayfaya ya da belgeye götürür.</td><td><a href="link.md">link.md</a></td><td><a href="../.gitbook/assets/kapak/link--in-sentence-dar.webp">kapak/link--in-sentence-dar.webp</a></td></tr><tr><td><strong>Chip</strong></td><td>Bir iki kelimelik, tam yuvarlak seçenek: süzgeç, konu seçimi ya da kaldırılabilen etiket.</td><td><a href="chip.md">chip.md</a></td><td><a href="../.gitbook/assets/kapak/chip--default-dar.webp">kapak/chip--default-dar.webp</a></td></tr><tr><td><strong>Toolbar</strong></td><td>Aynı içerik üstünde çalışan ikonlu işler, yalnızca yetişkin ekranında.</td><td><a href="toolbar.md">toolbar.md</a></td><td><a href="../.gitbook/assets/kapak/toolbar--default-dar.webp">kapak/toolbar--default-dar.webp</a></td></tr><tr><td><strong>SwipeActions</strong></td><td>iOS ve Android’de satırı kaydırınca çıkan ve satırdaki menüde de duran en fazla iki iş.</td><td><a href="swipe-actions.md">swipe-actions.md</a></td><td><a href="../.gitbook/assets/kapak/swipe-actions--default-native.webp">kapak/swipe-actions--default-native.webp</a></td></tr><tr><td><strong>PullToRefresh</strong></td><td>iOS ve Android’de listeyi aşağı çekerek ya da butona basarak yenileme.</td><td><a href="pull-to-refresh.md">pull-to-refresh.md</a></td><td><a href="../.gitbook/assets/kapak/pull-to-refresh--default-native.webp">kapak/pull-to-refresh--default-native.webp</a></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>Button</strong></td><td>Dokununca bir iş yapar: sonraki soruya geçer, kaydeder, dinletir.</td><td><a href="button.md">button.md</a></td><td><a href="../.gitbook/assets/kapak/button--primary-dar.png">kapak/button--primary-dar.png</a></td></tr><tr><td><strong>IconButton</strong></td><td>Yalnızca ikonu görünen buton; adı ekran okuyucuya söylenir.</td><td><a href="icon-button.md">icon-button.md</a></td><td><a href="../.gitbook/assets/kapak/icon-button--default-dar.png">kapak/icon-button--default-dar.png</a></td></tr><tr><td><strong>Link</strong></td><td>Başka bir sayfaya ya da belgeye götürür.</td><td><a href="link.md">link.md</a></td><td><a href="../.gitbook/assets/kapak/link--in-sentence-dar.png">kapak/link--in-sentence-dar.png</a></td></tr><tr><td><strong>Chip</strong></td><td>Bir iki kelimelik, tam yuvarlak seçenek: süzgeç, konu seçimi ya da kaldırılabilen etiket.</td><td><a href="chip.md">chip.md</a></td><td><a href="../.gitbook/assets/kapak/chip--default-dar.png">kapak/chip--default-dar.png</a></td></tr><tr><td><strong>Toolbar</strong></td><td>Aynı içerik üstünde çalışan ikonlu işler, yalnızca yetişkin ekranında.</td><td><a href="toolbar.md">toolbar.md</a></td><td><a href="../.gitbook/assets/kapak/toolbar--default-dar.png">kapak/toolbar--default-dar.png</a></td></tr><tr><td><strong>SwipeActions</strong></td><td>iOS ve Android’de satırı kaydırınca çıkan ve satırdaki menüde de duran en fazla iki iş.</td><td><a href="swipe-actions.md">swipe-actions.md</a></td><td><a href="../.gitbook/assets/kapak/swipe-actions--default-native.png">kapak/swipe-actions--default-native.png</a></td></tr><tr><td><strong>PullToRefresh</strong></td><td>iOS ve Android’de listeyi aşağı çekerek ya da butona basarak yenileme.</td><td><a href="pull-to-refresh.md">pull-to-refresh.md</a></td><td><a href="../.gitbook/assets/kapak/pull-to-refresh--default-native.png">kapak/pull-to-refresh--default-native.png</a></td></tr><tr><td><strong>ButtonGroup</strong></td><td>Aynı şey üstünde çalışan butonları bir arada tutar: bitişik ya da aralıklı.</td><td><a href="button-group.md">button-group.md</a></td><td><a href="../.gitbook/assets/kapak/button-group--default-dar.png">kapak/button-group--default-dar.png</a></td></tr><tr><td><strong>ToggleButton</strong></td><td>Basınca açık kalan, yeniden basınca kapanan buton: altyazı, yavaş ses.</td><td><a href="toggle-button.md">toggle-button.md</a></td><td><a href="../.gitbook/assets/kapak/toggle-button--default-dar.png">kapak/toggle-button--default-dar.png</a></td></tr><tr><td><strong>CopyButton</strong></td><td>Kısa bir yazıyı panoya alan buton: sınıf kodu, davet bağlantısı.</td><td><a href="copy-button.md">copy-button.md</a></td><td><a href="../.gitbook/assets/kapak/copy-button--default-dar.png">kapak/copy-button--default-dar.png</a></td></tr></tbody></table>
 
 ## Hangisini seçmeli
 
@@ -41,6 +41,16 @@ Aklınızdaki bileşen soldaysa ve durum buna uyuyorsa sağdakini alın.
 | [SwipeActions](swipe-actions.md) | Çocuk ekranında. Gizli hareket orada kullanılmaz | [Button](button.md) |
 | [PullToRefresh](pull-to-refresh.md) | Sayfa ilk kez yükleniyorsa | [Skeleton](skeleton.md) |
 | [PullToRefresh](pull-to-refresh.md) | Yükleme başarısız olduysa | [Alert](alert.md) |
+| [ButtonGroup](button-group.md) | Seçeneklerden biri seçiliyorsa | [SegmentedControl](segmented-control.md) |
+| [ButtonGroup](button-group.md) | İkonlu işler çoksa ve sığmayanlar bir menüye girecekse | [Toolbar](toolbar.md) |
+| [ButtonGroup](button-group.md) | Ekranın altındaki ana iş ve yanındakiyse | [ActionBar](action-bar.md) |
+| [ToggleButton](toggle-button.md) | Ayarlar ekranında kalıcı bir tercihse | [Switch](switch.md) |
+| [ToggleButton](toggle-button.md) | Seçeneklerden yalnızca biri açık olacaksa | [SegmentedControl](segmented-control.md) |
+| [ToggleButton](toggle-button.md) | Bir listeyi süzüyorsa ya da konu seçtiriyorsa | [Chip](chip.md) |
+| [ToggleButton](toggle-button.md) | Yazıya yer yoksa ve ikon tek başına anlaşılıyorsa | [IconButton](icon-button.md) |
+| [CopyButton](copy-button.md) | Bağlantı başka bir telefonda açılacaksa | [QRCode](qrcode.md) |
+| [CopyButton](copy-button.md) | Bağlantı buradan bir kişiye gönderilecekse | [Button](button.md) |
+| [CopyButton](copy-button.md) | Yazı değiştirilebiliyorsa | [TextField](text-field.md) |
 
 ## Kim için, nerede
 
@@ -53,3 +63,6 @@ Aklınızdaki bileşen soldaysa ve durum buna uyuyorsa sağdakini alın.
 | [Toolbar](toolbar.md) | React ve React Native | Yetişkin | `xs` `sm` `md` |
 | [SwipeActions](swipe-actions.md) | Yalnızca React Native | Yetişkin |  |
 | [PullToRefresh](pull-to-refresh.md) | Yalnızca React Native | Yetişkin |  |
+| [ButtonGroup](button-group.md) | React ve React Native | Çocuk ve Yetişkin | `xs` `sm` `md` `lg` `xl` |
+| [ToggleButton](toggle-button.md) | React ve React Native | Çocuk ve Yetişkin | `xs` `sm` `md` `lg` `xl` |
+| [CopyButton](copy-button.md) | React ve React Native | Yetişkin | `xs` `sm` `md` `lg` `xl` |

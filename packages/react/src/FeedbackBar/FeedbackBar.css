@@ -1,126 +1,135 @@
 /* Çubuk beyaz kalır: renk yalnızca seçilen şıkta ve çubuğun ikonundadır. */
-.tg-feedback-bar {
+.ds-feedback-bar {
   position: sticky;
-  z-index: var(--tg-layer-sticky);
+  z-index: var(--ds-layer-sticky);
   inset-block-end: 0;
-  container: tg / inline-size;
-  contain-intrinsic-inline-size: var(--tg-size-content-narrow);
+  container: ds / inline-size;
+  contain-intrinsic-inline-size: var(--ds-size-content-narrow);
   min-inline-size: 0;
 }
 
+/* Kapalıyken de yerini tutar. Boş duran yer altındaki içeriğe dokunmayı engellemez. */
+.ds-feedback-bar:where([data-space]) {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-block-size: calc(var(--ds-feedback-bar-padding) + var(--ds-feedback-bar-character-room) + max(var(--ds-feedback-bar-padding), env(safe-area-inset-bottom)) + var(--ds-space-md) + var(--ds-line-width-divider));
+  pointer-events: none;
+}
+
 /* Büyük yazıda ekranın yarısını geçen çubuk yapışmaz, sayfanın sonunda durur. */
-.tg-feedback-bar:where([data-loose]) {
+.ds-feedback-bar:where([data-loose]) {
   position: static;
 }
 
 /* Alttan gelen çubuk sayfayı uzatmasın. */
-.tg-feedback-bar__clip {
+.ds-feedback-bar__clip {
   overflow: clip;
   pointer-events: none;
 }
 
-/* Tofy'nin başı çubuğun üst kenarından taşar: kesilen kutu onun kadar yukarı uzanır, dokunuşu geçirir. */
-.tg-feedback-bar__clip:where(:has(> [data-tofy])) {
-  margin-block-start: calc(var(--tg-space-md) - var(--tg-feedback-bar-tofy-rise));
-  padding-block-start: var(--tg-feedback-bar-tofy-rise);
+/* Karakterin başı çubuğun üst kenarından taşar: kesilen kutu onun kadar yukarı uzanır, dokunuşu geçirir. */
+.ds-feedback-bar__clip:where(:has(> [data-character])) {
+  margin-block-start: calc(var(--ds-space-md) - var(--ds-feedback-bar-character-rise));
+  padding-block-start: var(--ds-feedback-bar-character-rise);
 }
 
 /* Renk geldikten 100 ms sonra başlar. */
-.tg-feedback-bar__panel {
+.ds-feedback-bar__panel {
   padding-block: var(--_padding) max(var(--_padding), env(safe-area-inset-bottom));
-  padding-inline: max(var(--tg-feedback-bar-padding), env(safe-area-inset-left)) max(var(--tg-feedback-bar-padding), env(safe-area-inset-right));
-  border-block-start: var(--tg-line-width-divider) solid var(--tg-feedback-bar-border);
-  border-start-start-radius: var(--tg-feedback-bar-radius);
-  border-start-end-radius: var(--tg-feedback-bar-radius);
-  background-color: var(--tg-feedback-bar-fill);
-  color: var(--tg-text-default);
+  padding-inline: max(var(--ds-feedback-bar-padding), env(safe-area-inset-left)) max(var(--ds-feedback-bar-padding), env(safe-area-inset-right));
+  border-block-start: var(--ds-line-width-divider) solid var(--ds-feedback-bar-border);
+  border-start-start-radius: var(--ds-feedback-bar-radius);
+  border-start-end-radius: var(--ds-feedback-bar-radius);
+  background-color: var(--ds-feedback-bar-fill);
+  color: var(--ds-text-default);
   animation:
-    tg-slide-up var(--tg-motion-slide) var(--tg-delay-answer) both,
-    tg-fade var(--tg-motion-fade) var(--tg-delay-answer) both;
+    ds-slide-up var(--ds-motion-slide) var(--ds-delay-answer) both,
+    ds-fade var(--ds-motion-fade) var(--ds-delay-answer) both;
   pointer-events: auto;
-  --_padding: var(--tg-feedback-bar-padding);
+  --_padding: var(--ds-feedback-bar-padding);
 }
 
-.tg-feedback-bar__panel:where([data-settled]) {
+.ds-feedback-bar__panel:where([data-settled]) {
   animation: none;
 }
 
-.tg-feedback-bar__clip:where([data-phase='closing']) .tg-feedback-bar__panel {
+.ds-feedback-bar__clip:where([data-phase='closing']) .ds-feedback-bar__panel {
   animation:
-    tg-slide-down var(--tg-motion-close) both,
-    tg-fade-out var(--tg-motion-fade) both;
+    ds-slide-down var(--ds-motion-close) both,
+    ds-fade-out var(--ds-motion-fade) both;
 }
 
-.tg-feedback-bar__row {
+.ds-feedback-bar__row {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--tg-feedback-bar-gap);
+  gap: var(--ds-feedback-bar-gap);
   align-items: center;
-  max-inline-size: var(--tg-size-content-default);
+  max-inline-size: var(--ds-bar-width, var(--ds-size-content-default));
   margin-inline: auto;
 }
 
 /* Karenin saydam payı kırpılır: ayaklar satıra basar, gövde butonla aynı hizada başlar. Kalan boy yukarı taşar. */
-.tg-feedback-bar__tofy {
+.ds-feedback-bar__character {
   flex: none;
   align-self: flex-end;
-  margin-block: calc(var(--tg-feedback-bar-tofy-room) - var(--_side) * (1 - var(--tg-feedback-bar-tofy-trim-bottom))) calc(var(--_side) * var(--tg-feedback-bar-tofy-trim-bottom) * -1);
-  margin-inline: calc(var(--_side) * var(--tg-feedback-bar-tofy-trim-start) * -1) calc(var(--_side) * var(--tg-feedback-bar-tofy-trim-end) * -1);
+  margin-block: calc(var(--ds-feedback-bar-character-room) - var(--_side) * (1 - var(--_bottom))) calc(var(--_side) * var(--_bottom) * -1);
+  margin-inline: calc(var(--_side) * var(--_start) * -1) calc(var(--_side) * var(--_end) * -1);
   pointer-events: none;
-  --_side: var(--tg-tofy-stage-size-md);
+  --_side: var(--ds-character-stage-size-md);
 }
 
-.tg-feedback-bar__text {
+.ds-feedback-bar__text {
   flex: 1 1 0%;
-  /* token-dışı: sınır yazıyla birlikte büyür, büyük yazıda cümle harf harf inmez, Tofy'nin altına geçer */
-  min-inline-size: min(100%, max(var(--tg-feedback-bar-text-width), 7em));
+  /* token-dışı: sınır yazıyla birlikte büyür, büyük yazıda cümle harf harf inmez, karakterin altına geçer */
+  min-inline-size: min(100%, max(var(--ds-feedback-bar-text-width), 7em));
 }
 
-.tg-feedback-bar__title {
+.ds-feedback-bar__title {
   display: flex;
-  gap: var(--tg-space-xs);
+  gap: var(--ds-space-xs);
   align-items: flex-start;
-  font: var(--tg-type-card-narrow);
+  font: var(--ds-type-card-narrow);
   text-wrap: balance;
 }
 
 /* İkon yazının ilk satırıyla ortalanır. */
-.tg-feedback-bar__words {
+.ds-feedback-bar__words {
   min-inline-size: 0;
-  margin-block-start: max(0px, (var(--tg-size-icon-md) - 1lh) / 2);
+  margin-block-start: max(0px, (var(--ds-size-icon-md) - 1lh) / 2);
 }
 
-.tg-feedback-bar__message {
-  margin-block-start: var(--tg-space-xs);
-  font: var(--tg-type-body);
+.ds-feedback-bar__message {
+  margin-block-start: var(--ds-space-xs);
+  font: var(--ds-type-body);
 }
 
-.tg-feedback-bar__action {
+.ds-feedback-bar__action {
   flex: 1 0 100%;
 }
 
-@container (min-width: tg(breakpoint.md)) {
-  .tg-feedback-bar__row {
+@container (min-width: token(breakpoint.md)) {
+  .ds-feedback-bar__row {
     flex-wrap: nowrap;
   }
 
-  .tg-feedback-bar__action {
+  .ds-feedback-bar__action {
     flex: none;
   }
 }
 
 /* Yatay telefon: çubuk tek satıra iner ve incelir, basılan şık üstünde görünür kalır. */
-/* stylelint-disable-next-line media-query-no-invalid -- `tg(...)` derlemede değerine döner, kural çözülmeden okur. */
-@media (min-width: tg(breakpoint.sm)) and (max-height: tg(breakpoint.sm)) {
-  .tg-feedback-bar__panel {
-    --_padding: var(--tg-feedback-bar-padding-short);
+/* stylelint-disable-next-line media-query-no-invalid -- `token(...)` derlemede değerine döner, kural çözülmeden okur. */
+@media (min-width: token(breakpoint.sm)) and (max-height: token(breakpoint.sm)) {
+  .ds-feedback-bar__panel {
+    --_padding: var(--ds-feedback-bar-padding-short);
   }
 
-  .tg-feedback-bar__row {
+  .ds-feedback-bar__row {
     flex-wrap: nowrap;
   }
 
-  .tg-feedback-bar__action {
+  .ds-feedback-bar__action {
     flex: none;
   }
 }

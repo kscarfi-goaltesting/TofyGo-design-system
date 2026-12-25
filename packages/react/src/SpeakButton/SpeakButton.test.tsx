@@ -1,6 +1,6 @@
 import { userEvent } from 'vitest/browser';
 import { act } from 'react';
-import { createStore, soundGate, speakButtonSizes, speakPhases, useSpeech, type CreateSpeech, type SpeechAdapterEvent } from '@tofygo/core';
+import { createStore, soundGate, speakButtonSizes, speakPhases, useSpeech, type CreateSpeech, type SpeechAdapterEvent } from '@ds/core';
 import { describe, expect, it, vi } from 'vitest';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { SpeakButton } from './SpeakButton.tsx';
@@ -30,7 +30,7 @@ describe('SpeakButton', () => {
     await getByRole('button', { name: 'Tap and say: I like cats.' }).click();
     expect(mic.calls).toEqual(['start']);
     await mic.send({ type: 'listening' });
-    await expect.element(getByRole('status')).toHaveTextContent('I’m listening.');
+    await expect.element(getByRole('status')).toHaveTextContent('Your turn. I’m listening.');
     await getByRole('button', { name: 'Tap when you finish' }).click();
     expect(mic.calls).toEqual(['start', 'stop']);
     await mic.send({ type: 'heard', text: 'I like cats.' });
@@ -73,7 +73,7 @@ describe('SpeakButton', () => {
 
   it('zemin sesle büyür, azaltılmış harekette büyümez', async () => {
     const level = createStore(0);
-    const ring = (container: Element) => container.querySelector('.tg-speak-button__ring')!.getBoundingClientRect().width;
+    const ring = (container: Element) => container.querySelector('.ds-speak-button__ring')!.getBoundingClientRect().width;
     const ui = <SpeakButton text="cat" phase="listening" onStart={nothing} onStop={nothing} level={level} />;
     const { container, unmount } = await render(ui);
     await vi.waitFor(() => expect(ring(container)).toBeCloseTo(120 * 1.12, 0));
@@ -85,7 +85,7 @@ describe('SpeakButton', () => {
   });
 
   it('dinleme başlayınca altındakiler kaymaz', async () => {
-    const at = (container: Element) => container.querySelector('.tg-speak-button')!.getBoundingClientRect().height;
+    const at = (container: Element) => container.querySelector('.ds-speak-button')!.getBoundingClientRect().height;
     const { container, update } = await render(<SpeakButton text="cat" phase="idle" onStart={nothing} onStop={nothing} />);
     const before = at(container);
     for (const phase of ['asking', 'listening', 'processing', 'heard', 'not-heard'] as const) {
@@ -94,18 +94,78 @@ describe('SpeakButton', () => {
     }
   });
 
-  it('dinlemeye başlarken ses ister; dinlerken efektler susar', async () => {
+  it('dinlemeye başlarken "sıra sende", kayıt kapanınca "kayıt bitti" anını ister; dinlerken hiçbir an çalmaz', async () => {
     const mic = fakeSpeech();
-    const { getByRole, onSound, onHaptic } = await render(<Talk createSpeech={mic.createSpeech} />);
+    const { getByRole, play } = await render(<Talk createSpeech={mic.createSpeech} />);
     await getByRole('button').click();
-    expect(onSound.mock.calls).toEqual([['mic-on']]);
-    expect(onHaptic).toHaveBeenCalledWith('tap');
-    expect(soundGate.get()).toBe(true);
+    expect(play.mock.calls).toEqual([['your-turn']]);
+    expect(soundGate.get()).toBe('recording');
     await mic.send({ type: 'listening' });
     await getByRole('button').click();
-    expect(onSound).toHaveBeenCalledTimes(1);
+    expect(play).toHaveBeenCalledTimes(1);
+    await mic.send({ type: 'processing' });
+    expect(soundGate.get()).toBeNull();
+    expect(play.mock.calls).toEqual([['your-turn'], ['recorded']]);
+    // Duyulmadıysa "henüz değil" sesi yoktur: çocuk yanlış yapmadı.
     await mic.send({ type: 'not-heard' });
-    expect(soundGate.get()).toBe(false);
+    expect(play).toHaveBeenCalledTimes(2);
+  });
+
+  it('duyulmayınca basamak basamak yardım eder: örnek, yavaş örnek ve parçalar, sonra başka yol', async () => {
+    const mic = fakeSpeech();
+    const onSample = vi.fn();
+    const onSkip = vi.fn();
+    function Lesson() {
+      const speech = useSpeech({ createSpeech: mic.createSpeech });
+      return <SpeakButton text="umbrella" parts={['um', 'brel', 'la']} phase={speech.phase} misses={speech.misses} onSample={onSample} onStart={speech.start} onStop={speech.stop} onSkip={onSkip} />;
+    }
+    const { container, getByRole, getByText } = await render(<Lesson />);
+    const height = () => container.querySelector('.ds-speak-button__text')!.getBoundingClientRect().height;
+    const miss = async () => {
+      await getByRole('button', { name: 'Tap and say: umbrella' }).click();
+      await mic.send({ type: 'listening' });
+      await mic.send({ type: 'not-heard' });
+    };
+    const before = height();
+    await miss();
+    await expect.element(getByRole('status')).toHaveTextContent('Let’s say it once more.');
+    await vi.waitFor(() => expect(onSample.mock.calls).toEqual([['normal']]));
+    expect(getByText('brel').query()).toBeNull();
+    await miss();
+    await expect.element(getByRole('status')).toHaveTextContent('Let’s say it slowly.');
+    await expect.element(getByText('brel')).toBeVisible();
+    await vi.waitFor(() => expect(onSample.mock.calls).toEqual([['normal'], ['slow']]));
+    expect(height()).toBe(before);
+    expect(getByRole('button', { name: 'Listen instead' }).query()).toBeNull();
+    // Parçalar konuşurken de önündedir.
+    await getByRole('button', { name: 'Tap and say: umbrella' }).click();
+    await mic.send({ type: 'listening' });
+    await expect.element(getByText('brel')).toBeVisible();
+    await mic.send({ type: 'not-heard' });
+    await expect.element(getByRole('status')).toHaveTextContent('That’s okay. Let’s try another way.');
+    await getByRole('button', { name: 'Listen instead' }).click();
+    expect(onSkip).toHaveBeenCalledOnce();
+    // Mikrofon açık kalır: isteyen yeniden dener, duyulunca yardım kalkar.
+    await getByRole('button', { name: 'Tap and say: umbrella' }).click();
+    await mic.send({ type: 'heard', text: 'umbrella' });
+    expect(getByText('brel').query()).toBeNull();
+    expect(getByRole('button', { name: 'Listen instead' }).query()).toBeNull();
+  });
+
+  it('izin, mikrofon, gürültü ve bağlantı ayrı ayrı anlatılır; hepsinden sonra yeniden denenir ya da öbür yola geçilir', async () => {
+    const onStart = vi.fn();
+    const at = (phase: 'denied' | 'unavailable' | 'noisy' | 'offline') => <SpeakButton text="cat" phase={phase} onStart={onStart} onStop={nothing} onSkip={nothing} />;
+    const { getByRole, update } = await render(at('denied'));
+    const said = new Set<string>();
+    for (const phase of ['denied', 'unavailable', 'noisy', 'offline'] as const) {
+      await update(at(phase));
+      said.add(getByRole('status').element().textContent);
+      expect(getByRole('button', { name: 'Listen instead' }).query() !== null).toBe(phase !== 'noisy');
+      onStart.mockClear();
+      (getByRole('button', { name: 'Tap and say: cat' }).element() as HTMLElement).click();
+      expect(onStart).toHaveBeenCalledTimes(phase === 'unavailable' ? 0 : 1);
+    }
+    expect(said.size).toBe(4);
   });
 
   it('kapalıyken, işlerken ve cihaz dinleyemezken basılmaz ama odaklanır', async () => {
@@ -123,7 +183,7 @@ describe('SpeakButton', () => {
 
   it('kayıt cümlesini yalnızca uygulama verirse yazar', async () => {
     const { container, getByText, update } = await render(<SpeakButton text="cat" phase="idle" onStart={nothing} onStop={nothing} />);
-    expect(container.querySelector('.tg-speak-button__note')).toBeNull();
+    expect(container.querySelector('.ds-speak-button__note')).toBeNull();
     await update(<SpeakButton text="cat" phase="idle" onStart={nothing} onStop={nothing} privacyNote="Your voice is not saved." />);
     await expect.element(getByText('Your voice is not saved.')).toBeVisible();
   });

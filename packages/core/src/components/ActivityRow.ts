@@ -1,4 +1,5 @@
-import type { IconData } from '@tofygo/icons';
+import type { ReactNode } from 'react';
+import type { IconData } from '@ds/icons';
 import type { ListItemSize } from './ListItem.ts';
 import type { CommonProps } from './shared.ts';
 
@@ -6,8 +7,8 @@ import type { CommonProps } from './shared.ts';
 export interface ActivityRowProps extends CommonProps {
   /** Ne yapıldı: "Listening in London". */
   title: string;
-  /** Ne zaman: "Today, 17:40". */
-  time: string;
+  /** Ne zaman: `<Timestamp value={at} />` ya da hazır yazı, "Today, 17:40". */
+  time: ReactNode;
   /** Sonuç, kelimeyle: "8 of 10 words". */
   result?: string | undefined;
   /** Etkinliğin türünü gösteren ikon: `ListeningIcon`. */

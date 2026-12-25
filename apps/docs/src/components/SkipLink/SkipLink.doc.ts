@@ -7,7 +7,7 @@ export default {
     { text: 'Uygulamada: ekran okuyucu başlıktan başlığa kendisi atlar', use: 'PageHeader' },
     { text: 'Sayfanın içinde bir bölüme gidilecekse', use: 'Link' },
   ],
-  anatomy: { story: 'Overview', parts: [{ name: 'Bağlantı', selector: '.tg-skip-link', text: 'Ekranın üstünde saklı durur, yalnızca klavyeyle gelince görünür.' }] },
+  anatomy: { story: 'Overview', parts: [{ name: 'Bağlantı', selector: '.ds-skip-link', text: 'Ekranın üstünde saklı durur, yalnızca klavyeyle gelince görünür.' }] },
   rules: [
     { id: 'first', do: 'Sayfadaki ilk Tab durağı.', dont: 'Menüden sonra geliyor.', why: 'Menüden sonra gelen bağlantı atlanacak hiçbir şey bırakmaz.' },
     { id: 'visible', do: 'Odak gelince görünüyor.', dont: 'Odak gelse de görünmüyor.', why: 'Klavye kullanan herkes görmüyor değildir. Görünmeyen durak, odak kayboldu sandırır.' },
@@ -21,7 +21,12 @@ export default {
     { topic: 'Boş hâl', text: 'Yoktur: odak gelene kadar görünmez ve yer kaplamaz.' },
     { topic: 'Hata hâli', text: '`href` sayfada olmayan bir yeri gösterirse odak taşınmaz. Bu yüzden hedef her sayfada bulunmalı.' },
   ],
-  motion: { moments: [] },
+  motion: {
+    story: 'Default',
+    moments: [
+      { when: 'Tab ile gelince ve gidince', what: 'Ekranın üstünden iner ve belirir. Odak gidince aynı yoldan döner.', tokens: ['motion.open', 'motion.fade'] },
+    ],
+  },
   writing: {
     rules: ['Fiille başlar ve varılan yeri söyler.'],
     examples: [

@@ -25,10 +25,10 @@
         "unit": "px"
       },
       "$extensions": {
-        "com.tofygo.with-text": true
+        "ds.with-text": true
       }
     },
-    "paw": {
+    "emblem": {
       "$type": "dimension",
       "md": {
         "$value": {
@@ -78,7 +78,7 @@
     "today": {
       "$type": "color",
       "$description": "Bugünün boş yeri kesik çizgiyle bekler",
-      "$value": "{border.empty-stamp}"
+      "$value": "{border.placeholder}"
     }
   }
 }

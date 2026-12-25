@@ -1,11 +1,15 @@
 // Sunucu, gerçek istemciyle ve stdio üzerinden denenir: araçların göreceği cevap neyse o.
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { after, before, test } from 'node:test';
 import { Client } from '@modelcontextprotocol/client';
 import { StdioClientTransport } from '@modelcontextprotocol/client/stdio';
 
 const client = new Client({ name: 'test', version: '1.0.0' });
 let opening = 0;
+/** Değerler markanındır: sunucunun okuduğu listeden alınır, teste yazılmaz. */
+const { tokens } = JSON.parse(readFileSync(new URL('../generated/data.json', import.meta.url), 'utf8')) as { tokens: { id: string; value: Record<string, string> }[] };
+const valueOf = (id: string, mode = 'light'): string => tokens.find((token) => token.id === id)!.value[mode]!;
 before(async () => {
   const start = performance.now();
   await client.connect(new StdioClientTransport({ command: process.execPath, args: [process.env.SERVER ?? new URL('../src/server.ts', import.meta.url).pathname] }));
@@ -55,7 +59,7 @@ test('list_components süzer', async () => {
 });
 
 test('get_component her bölümü verir, istenirse yalnızca bazılarını', async () => {
-  await says('get_component', { name: 'Button' }, '## When to use', '## Props', '## Rules', '## Behavior', '## Accessibility', '## Writing', "'@tofygo/react'", "'@tofygo/react-native'", '## Tokens it reads');
+  await says('get_component', { name: 'Button' }, '## When to use', '## Props', '## Rules', '## Behavior', '## Accessibility', '## Writing', "'@ds/react'", "'@ds/react-native'", '## Tokens it reads');
   const props = await says('get_component', { name: 'answer-group', platform: 'native', sections: ['props'] }, '# AnswerGroup', '| flow');
   assert.doesNotMatch(props, /## Rules|className/);
   await refuses('get_component', { name: 'Buton' }, 'Button');
@@ -64,20 +68,20 @@ test('get_component her bölümü verir, istenirse yalnızca bazılarını', asy
 });
 
 test('find_token ada, amaca ve ham değere göre bulur', async () => {
-  await says('find_token', { query: 'space.md' }, '24 px', 'var(--tg-space-md)', 't.space.md');
-  await says('find_token', { query: '--tg-surface-canvas' }, 'light #f7f5ff', 'dark #241640', 'light-high', 'dark-high');
+  await says('find_token', { query: 'space.md' }, '24 px', 'var(--ds-space-md)', 't.space.md');
+  await says('find_token', { query: '--ds-surface-canvas' }, `light ${valueOf('surface.canvas')}`, `dark ${valueOf('surface.canvas', 'dark')}`, 'light-high', 'dark-high');
   await says('find_token', { query: 'page background' }, 'surface.canvas');
-  await says('find_token', { query: '#8350DA' }, 'fill.primary.default');
+  await says('find_token', { query: valueOf('fill.primary.default').toUpperCase() }, 'fill.primary.default');
   await says('find_token', { query: '24px' }, 'space.md', 'radius.card');
   await says('find_token', { query: 'error text' }, 'not-yet');
   await refuses('find_token', { query: '#123456' }, 'No token has the value');
   await refuses('find_token', { query: 'surface.defalt' }, 'surface.default');
-  await refuses('find_token', { query: '--tg-surface-canvass' }, '--tg-surface-canvas');
+  await refuses('find_token', { query: '--ds-surface-canvass' }, '--ds-surface-canvas');
   await refuses('find_token', { query: 'card shadow' }, 'surface color');
 });
 
 test('find_icon ve get_motion', async () => {
-  await says('find_icon', { query: 'listen' }, 'ListenIcon', "'@tofygo/icons/icons/Listen'");
+  await says('find_icon', { query: 'listen' }, 'ListenIcon', "'@ds/icons/icons/Listen'");
   await says('find_icon', { query: 'çöp' }, 'Icon');
   await refuses('find_icon', { query: 'qqzzxx' }, 'Do not draw one');
   await says('get_motion', {}, 'hello', 'basis');
@@ -88,18 +92,18 @@ test('find_icon ve get_motion', async () => {
 
 test('get_guide ve örnek ekranlar', async () => {
   const topics = [...(await says('get_guide', {})).matchAll(/^- ([\w-]+):/gm)].map(([, topic]) => topic!);
-  for (const topic of ['brand', 'color', 'type', 'spacing', 'motion', 'sound', 'writing', 'accessibility', 'child-safety', 'tofy', 'setup']) assert.ok(topics.includes(topic), topic);
+  for (const topic of ['brand', 'color', 'type', 'spacing', 'motion', 'sound', 'writing', 'accessibility', 'child-safety', 'character', 'setup']) assert.ok(topics.includes(topic), topic);
   for (const topic of topics) assert.doesNotMatch(await says('get_guide', { topic }, '## '), /tg:begin/);
   await says('get_guide', { topic: 'dark mode' }, '## Color');
   const [name] = /(?<=^- )\w+/.exec(await says('list_screens', {})) ?? [];
-  if (name) await says('get_screen', { name }, '```tsx', "'@tofygo/react'");
+  if (name) await says('get_screen', { name }, '```tsx', "'@ds/react'");
   await refuses('get_screen', { name: 'Nowhere' }, 'list_screens');
 });
 
 test('check_code bozuk ekranı yakalar, temiz ekranı geçirir', async () => {
-  const broken = `import { Button } from '@tofygo/react/src/Button/Button.tsx';
+  const broken = `import { Button } from '@ds/react/src/Button/Button.tsx';
 export const Screen = () => (
-  <div style={{ color: '#ff0000', padding: 13, boxShadow: '0 2px 4px #000', background: 'var(--tg-surface-canvass)' }}>
+  <div style={{ color: '#ff0000', padding: 13, boxShadow: '0 2px 4px #000', background: 'var(--ds-surface-canvass)' }}>
     <p>Wrong! Hurry up!</p>
     <Button>Yes</Button>
     <Button>No</Button>

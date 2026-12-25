@@ -48,15 +48,14 @@ describe('Banner', () => {
 
   it('kapanınca yerini hemen bırakır, uygulamaya hareket bitince bir kez haber verir', async () => {
     const onClose = jest.fn();
-    const { getByRole, getByTestId, queryByTestId, onSound, onHaptic } = await render(<Page onClose={onClose} />);
+    const { getByRole, getByTestId, queryByTestId, play } = await render(<Page onClose={onClose} />);
     await user.press(getByRole('button', { name: 'Close' }));
     // Yer kaplamayan parça ekranın üstünde durur, dokunuş altındaki sayfaya geçer.
     expect(getByTestId('banner').children[0]).toHaveStyle({ position: 'absolute', pointerEvents: 'none' });
     expect(onClose).not.toHaveBeenCalled();
     await waitFor(() => expect(queryByTestId('banner')).toBeNull());
     expect(onClose).toHaveBeenCalledTimes(1);
-    expect(onSound).toHaveBeenCalledWith('tap');
-    expect(onHaptic).toHaveBeenCalledWith('tap');
+    expect(play).toHaveBeenCalledWith('tap');
   });
 
   it('kapanırken ekrana dokunulursa hareket beklenmez', async () => {

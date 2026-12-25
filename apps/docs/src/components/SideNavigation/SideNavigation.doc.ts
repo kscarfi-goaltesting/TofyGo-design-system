@@ -11,10 +11,10 @@ export default {
   anatomy: {
     story: 'Adult',
     parts: [
-      { name: 'Üst bölüm', selector: '.tg-side-navigation__header', text: 'Çoğunlukla logo. Menü daralınca logo uygulama simgesine döner.' },
-      { name: 'Seçili sayfa', selector: '[data-selected] .tg-navigation__pillow', text: 'Kelimenin ve ikonun altındaki yastık.' },
-      { name: 'Alt bölüm', selector: '.tg-side-navigation__end', text: 'Hangi sınıfa ya da çocuğa bakıldığı. Daralınca gizlenir.' },
-      { name: 'Daraltma butonu', selector: '.tg-side-navigation__toggle', text: 'İsteğe bağlı. `onCollapsedChange` verilince çıkar.' },
+      { name: 'Üst bölüm', selector: '.ds-side-navigation__header', text: 'Çoğunlukla logo. Menü daralınca logo uygulama simgesine döner.' },
+      { name: 'Seçili sayfa', selector: '[data-selected] .ds-navigation__pillow', text: 'Kelimenin ve ikonun altındaki yastık.' },
+      { name: 'Alt bölüm', selector: '.ds-side-navigation__end', text: 'Hangi sınıfa ya da çocuğa bakıldığı. Daralınca gizlenir.' },
+      { name: 'Daraltma butonu', selector: '.ds-side-navigation__toggle', text: 'İsteğe bağlı. `onCollapsedChange` verilince çıkar.' },
     ],
   },
   rules: [

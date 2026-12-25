@@ -1,7 +1,7 @@
 ---
 description: "Ekranın en üstünde, kenardan kenara durur ve bütün ekranı ilgilendiren bir haberi verir."
 icon: layer-group
-tone: dusk
+tone: welcome
 keywords:
   - "Banner"
   - "duyuru şeridi bildirim"
@@ -66,7 +66,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/banner/what-works-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/banner/what-works-yap.webp" alt="Yap: Neyin hâlâ çalıştığını söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/banner/what-works-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/banner/what-works-yap.png" alt="Yap: Neyin hâlâ çalıştığını söylüyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Neyin hâlâ çalıştığını söylüyor.
@@ -76,7 +76,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/banner/what-works-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/banner/what-works-yapma.webp" alt="Yapma: Yalnızca bağlantının koptuğunu söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/banner/what-works-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/banner/what-works-yapma.png" alt="Yapma: Yalnızca bağlantının koptuğunu söylüyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Yalnızca bağlantının koptuğunu söylüyor.
@@ -90,7 +90,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/banner/no-selling-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/banner/no-selling-yap.webp" alt="Yap: Kişinin şu an işine yarayan bir haber."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/banner/no-selling-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/banner/no-selling-yap.png" alt="Yap: Kişinin şu an işine yarayan bir haber."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Kişinin şu an işine yarayan bir haber.
@@ -100,7 +100,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/banner/no-selling-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/banner/no-selling-yapma.webp" alt="Yapma: Abonelik duyurusu."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/banner/no-selling-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/banner/no-selling-yapma.png" alt="Yapma: Abonelik duyurusu."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Abonelik duyurusu.
@@ -114,7 +114,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/banner/one-at-a-time-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/banner/one-at-a-time-yap.webp" alt="Yap: Üstte tek şerit, en önemli haber."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/banner/one-at-a-time-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/banner/one-at-a-time-yap.png" alt="Yap: Üstte tek şerit, en önemli haber."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Üstte tek şerit, en önemli haber.
@@ -124,7 +124,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/banner/one-at-a-time-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/banner/one-at-a-time-yapma.webp" alt="Yapma: Üst üste iki şerit."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/banner/one-at-a-time-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/banner/one-at-a-time-yapma.png" alt="Yapma: Üst üste iki şerit."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Üst üste iki şerit.
@@ -140,7 +140,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/banner/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/banner/parcalar.webp" alt="Banner bileşeninin numaralı parçaları: 1 Şerit, 2 İkon yastığı, 3 Başlık, 4 Açıklama, 5 Eylem, 6 Kapatma"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/banner/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/banner/parcalar.png" alt="Banner bileşeninin numaralı parçaları: 1 Şerit, 2 İkon yastığı, 3 Başlık, 4 Açıklama, 5 Eylem, 6 Kapatma"></picture></figure>
 
 {% endcolumn %}
 
@@ -167,7 +167,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Geniş kap** | Zemin kenardan kenara uzar. İçindeki satır 1280 px'i geçmez. |
 | **Uzun metin** | Yazı alt satıra iner, kesilmez. |
 | **Boş hâl** | Yoktur: haber yoksa şerit çizilmez ve sayfa en üstten başlar. |
-| **Hata hâli** | Bütün ekranı ilgilendiren sorunu `not-yet` tonuyla söyler. Tek alanın hatası şeritte yazılmaz. |
+| **Hata hâli** | Bütün ekranı ilgilendiren sorunu çocuk ekranında `not-yet`, yetişkin ekranında `danger` tonuyla söyler. Tek alanın hatası şeritte yazılmaz. |
 
 ## Hareket
 
@@ -242,7 +242,7 @@ const t = useTokens(); // bileşenin içinde
 | <kbd>Tab</kbd> | Önce eyleme, sonra kapatma butonuna gelir. |
 | <kbd>Enter ya da Boşluk</kbd> | Odaktaki butona basar. Şerit kapanınca odak geldiği yere döner. |
 
-- Şerit gelince ekran okuyucu onu kendiliğinden söyler. `critical` olan web'de beklemeden, öbürleri sırası gelince okunur.
+- Şerit gelince ekran okuyucu onu kendiliğinden söyler. `danger` olan web'de beklemeden, öbürleri sırası gelince okunur.
 - Web'de adını başlığından alan bir bölgedir, ekran okuyucuyla bölgeler arasında gezerken bulunur.
 
 ## Kod
@@ -329,7 +329,7 @@ export default function Example() {
 | --- | --- | --- | --- |
 | `title` (zorunlu) | `string` |  | Haber, tek cümle. |
 | `description` | `string` |  | İkinci cümle: ne yapılacağı. |
-| `tone` | `'info' \| 'correct' \| 'not-yet' \| 'critical'` | `'info'` | Anlamı ve rengi. Rengin yanında hep ikon ya da kelime durur. |
+| `tone` | `'info' \| 'correct' \| 'not-yet' \| 'danger'` | `'info'` | Anlamı ve rengi. Rengin yanında hep ikon ya da kelime durur. |
 | `icon` | `IconData` |  | `@tofygo/icons` içinden bir ikon: `icon={ListenIcon}`. |
 | `action` | `ReactNode` |  | Tek buton ya da bağlantı. |
 | `onClose` | `() => void` |  | Verilirse kapatma butonu çıkar. |
@@ -355,11 +355,13 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>Banner okur: 6 bileşen token'ı</summary>
+<summary>Banner okur: 8 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
 | `banner.basis` | 280 px |  |
+| `banner.danger-border` | açık `#c62838`, koyu `#ff8e93` | `border.danger` |
+| `banner.danger-fill` | açık `#ffe4e3`, koyu `#5e2145` | `fill.danger.subtle` |
 | `banner.fill` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
 | `banner.max-width` | 1280 px | `size.content.wide` |
 | `banner.padding.block` | 16 px | `space.sm` |

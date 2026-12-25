@@ -1,0 +1,39 @@
+{
+  "$description": "AppOpening",
+  "app-opening": {
+    "emblem": {
+      "$type": "dimension",
+      "$value": {
+        "value": 160,
+        "unit": "px"
+      },
+      "$description": "Basan amblemin eni"
+    },
+    "word": {
+      "$type": "dimension",
+      "$value": {
+        "value": 280,
+        "unit": "px"
+      },
+      "$description": "Logonun eni"
+    },
+    "print": {
+      "$type": "dimension",
+      "$value": {
+        "value": 720,
+        "unit": "px"
+      },
+      "$description": "Zemindeki dev izin eni. Telefonda kenarlardan taşar"
+    },
+    "print-from": {
+      "$type": "number",
+      "$value": 0.24,
+      "$description": "Dev izin ilk boyu: basan amblemle aynı yerden büyür"
+    },
+    "wait-gap": {
+      "$type": "dimension",
+      "$value": "{space.xl}",
+      "$description": "Logo ile bekleme işareti arası"
+    }
+  }
+}

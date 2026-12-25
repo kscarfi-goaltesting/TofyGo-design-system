@@ -1,150 +1,76 @@
-import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
-import { join } from 'node:path'
-import { after, before, test } from 'node:test'
-import type { Browser, Page } from 'playwright'
-import { brandAvailable, drawings, packageRoot, readKit } from '../build/brand.ts'
-import { compareDrawings, fileUri, openBrowser, sizeOf, svgUri } from '../build/browser.ts'
-import { appearanceLimits } from '../build/limits.ts'
-import { referenceSvg } from '../build/svg.ts'
-import { cities, cityNames, cityViewBox, loadCityView, pawShape, pawWindow, svgToUrl } from '../src/index.ts'
-import { sources, type SourceEntry } from './sources.ts'
+// Çizimler tarayıcıda: her SVG okunuyor mu, telefon resmi web çizimiyle aynı mı? Her marka ayrı denetlenir.
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { after, test } from 'node:test';
+import { pathToFileURL } from 'node:url';
+import { familiesOf, webpSize } from '../../brand/build/art.ts';
+import { brandIds, readBrand } from '../../brand/build/read.ts';
+import { outputOf } from '../../brand/build/write.ts';
+import { compareDrawings, each, fileUri, openBrowser, sizeOf, svgUri } from '../../brand/build/canvas.ts';
+import { drawingsOf } from './drawings.ts';
 
-const read = (path: string): Buffer => readFileSync(join(packageRoot, path))
-const entryOf = (file: string): SourceEntry => {
-  const entry = sources.files.find((item) => item.file === file)
-  assert.ok(entry, file)
-  return entry
+const { browser, pages } = await openBrowser(3);
+after(() => browser.close());
+
+for (const id of brandIds()) {
+  const brand = readBrand(id);
+  const drawings = drawingsOf(brand);
+
+  test(`${id}: her SVG geçerli XML`, async () => {
+    const errors = await pages[0].evaluate(
+      (texts) => texts.map((text) => new DOMParser().parseFromString(text, 'image/svg+xml').querySelector('parsererror')?.textContent ?? null),
+      drawings.map(({ svg }) => svg),
+    );
+    errors.forEach((error, index) => assert.equal(error, null, drawings[index]!.name));
+  });
+
+  test(`${id}: telefon resmi web çizimiyle aynı görünüyor`, async () => {
+    await each(pages, drawings, async (page, { family, name, svg, webp }) => {
+      if (!webp) return;
+      const { width, height } = webpSize(webp);
+      assert.ok(width % 3 === 0 && height % 3 === 0, `${name}: ${width} × ${height} üçe bölünmüyor, uygulamada boyu tam sayı çıkmaz`);
+      const { lost, mean } = await compareDrawings(page, svgUri(svg), fileUri(webp, 'image/webp'), width, height);
+      // Baskı dokusunun taneleri boya göre yeniden çizilir; küçük bir kayma beklenir.
+      const limit = family === 'printed-stamp' ? { lost: 0.02, mean: 3 } : { lost: 0.002, mean: 2 };
+      assert.ok(lost <= limit.lost, `${name}: kayıp %${(lost * 100).toFixed(3)}`);
+      assert.ok(mean <= limit.mean, `${name}: ortalama fark ${mean.toFixed(2)}`);
+    });
+  });
+
+  test(`${id}: damganın dış çizgisi çizimin kenarını izler`, async () => {
+    const { stampOutline } = (await import(pathToFileURL(join(outputOf(id, 'art'), 'index.js')).href)) as { stampOutline: string };
+    assert.match(stampOutline, /^M.+Z$/i, 'dış çizgi kapalı bir yol değil');
+    const outline = svgUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><path d="${stampOutline}"/></svg>`);
+    await each(pages, drawings.filter(({ family }) => family === 'stamp'), async (page, { name, svg }) => {
+      // Damganın gölgesi: içindeki her renk siyaha boyanır, yalnızca dış biçimi kalır.
+      const shape = await page.evaluate(async (uri) => {
+        const context = await art.draw(uri, 400, 400);
+        context.globalCompositeOperation = 'source-in';
+        context.fillRect(0, 0, 400, 400);
+        return context.canvas.toDataURL();
+      }, svgUri(svg));
+      const { lost } = await compareDrawings(page, outline, shape, 400, 400);
+      assert.ok(lost <= 0.002, `${name}: kenarın %${(lost * 100).toFixed(2)} kadarı çizginin dışında`);
+    });
+  });
+
+  test(`${id}: resmin yazılan boyu, tarayıcının gördüğü boydur`, async () => {
+    const pictures = familiesOf(brand).filter(({ webOnly }) => !webOnly).flatMap(({ from, names, files }) => names.map((name) => `${from}/${files?.[name] ?? name}.webp`));
+    await each(pages, pictures, async (page, file) => {
+      const bytes = readFileSync(brand.path(file));
+      assert.deepEqual(webpSize(bytes), await sizeOf(page, fileUri(bytes, 'image/webp')), file);
+    });
+  });
+
+  test(`${id}: JSON içinde yazılan oran çizimin oranıdır`, () => {
+    const same = (name: string, written: number): void => {
+      const { svg } = drawings.find((drawing) => drawing.name === name)!;
+      const [, , width, height] = /viewBox="([^"]+)"/.exec(svg)![1]!.split(' ').map(Number);
+      // Binde beş: tam ekranda bir iki piksel, gözle görülmez.
+      assert.ok(Math.abs(width! / height! / written - 1) < 0.005, `${name}: çizim ${width! / height!}, yazılan ${written}`);
+    };
+    for (const name of Object.keys(brand.pictures.scenes)) same(`scene/${name}`, brand.pictures.sceneAspectRatio);
+    for (const [name, { file = name, aspectRatio }] of Object.entries(brand.character?.poses ?? {})) same(`pose/${file}`, aspectRatio);
+  });
 }
-
-let browser: Browser
-let pages: Page[] = []
-before(async () => {
-  const opened = await openBrowser()
-  browser = opened.browser
-  const more = await Promise.all([opened.another(), opened.another()])
-  pages = [opened.page, ...more]
-})
-after(() => browser.close())
-
-/** İşleri açık sayfalara dağıtır. */
-async function each<T>(items: readonly T[], work: (page: Page, item: T) => Promise<void>): Promise<void> {
-  const queue = [...items]
-  await Promise.all(
-    pages.map(async (page) => {
-      for (let item = queue.shift(); item !== undefined; item = queue.shift()) await work(page, item)
-    }),
-  )
-}
-
-test('her SVG geçerlidir', async () => {
-  const [page] = pages as [Page]
-  const texts = drawings.map(({ family, name }) => read(`assets/${family}/${name}.svg`).toString('utf8'))
-  const errors = await page.evaluate(
-    (all) =>
-      all.map((text) => new DOMParser().parseFromString(text, 'image/svg+xml').querySelector('parsererror')?.textContent ?? null),
-    texts,
-  )
-  errors.forEach((error, i) => assert.equal(error, null, `${drawings[i]?.family}/${drawings[i]?.name}`))
-})
-
-test('küçültme sırasında ölçülen fark sınırın altında', () => {
-  for (const { family, name } of drawings) {
-    const { difference } = entryOf(`assets/${family}/${name}.svg`)
-    assert.ok(difference, `${family}/${name} ölçülmemiş`)
-    assert.ok(difference.lost <= appearanceLimits[family].lost, `${family}/${name} kayıp ${difference.lost}`)
-    assert.ok(difference.mean <= appearanceLimits[family].mean, `${family}/${name} ortalama ${difference.mean}`)
-  }
-})
-
-test(
-  'küçültülmüş çizim özgünüyle aynı görünüyor',
-  { skip: brandAvailable() ? false : 'Marka deposu bu makinede yok; yalnızca kayıtlı ölçüm denetlendi.' },
-  async () => {
-    await each(drawings, async (page, drawing) => {
-      const name = `${drawing.family}/${drawing.name}`
-      const file = `assets/${name}.svg`
-      const { difference: recorded } = entryOf(file)
-      assert.ok(recorded, name)
-      const original = referenceSvg(readKit(drawing.source).toString('utf8'), drawing)
-      const found = await compareDrawings(page, svgUri(original), svgUri(read(file).toString('utf8')), recorded.width, recorded.height)
-      const limit = appearanceLimits[drawing.family]
-      assert.ok(found.lost <= limit.lost, `${name}: piksellerin %${(found.lost * 100).toFixed(3)} kadarı kaymış`)
-      assert.ok(found.mean <= limit.mean, `${name}: ortalama fark ${found.mean.toFixed(2)}`)
-    })
-  },
-)
-
-test('native görsel, web çizimiyle aynı görünüyor', async () => {
-  const withNative = drawings.filter((drawing) => drawing.nativeSize !== undefined)
-  await each(withNative, async (page, { family, name }) => {
-    const webp = fileUri(read(`assets/native/${family}/${name}.webp`), 'image/webp')
-    const { width, height } = await sizeOf(page, webp)
-    assert.ok(width % 3 === 0 && height % 3 === 0, `${family}/${name}: ${width} × ${height} üçe bölünmüyor`)
-    const svg = svgUri(read(`assets/${family}/${name}.svg`).toString('utf8'))
-    const found = await compareDrawings(page, svg, webp, width, height)
-    // Baskı dokusunun taneleri boya göre yeniden çizilir; küçük bir kayma beklenir.
-    const [lost, mean] = family === 'printed-stamp' ? [0.02, 3] : [0.002, 2]
-    assert.ok(found.lost <= lost, `${family}/${name}: kayıp %${(found.lost * 100).toFixed(3)}`)
-    assert.ok(found.mean <= mean, `${family}/${name}: ortalama fark ${found.mean.toFixed(2)}`)
-  })
-})
-
-test('parçalardan kurulan pati penceresi, kitteki onaylı pencereyle aynı', async () => {
-  const [page] = pages as [Page]
-  const cities = ['istanbul', 'london', 'new-york', 'tokyo'] as const
-  const toes = await Promise.all(
-    cities.map(async (city, i) => {
-      const toe = pawShape.toes[i] as (typeof pawShape.toes)[number]
-      const { x, y, width, height } = cityViewBox(toe)
-      const ellipse = (more: number, rest: string): string =>
-        `<ellipse cx="${toe.cx}" cy="${toe.cy}" rx="${toe.rx * pawWindow.toeScale + more}" ry="${toe.ry * pawWindow.toeScale + more}" transform="rotate(${toe.rotate} ${toe.cx} ${toe.cy})" ${rest}/>`
-      return `<clipPath id="t${i}">${ellipse(0, '')}</clipPath>${ellipse(pawWindow.frame, 'fill="#3A2462"')}
-<g clip-path="url(#t${i})"><image href="${svgToUrl(await loadCityView(city)).replaceAll('&', '&amp;')}" x="${x}" y="${y}" width="${width}" height="${height}"/></g>`
-    }),
-  )
-  // Kitteki görselin kutusu: pati genişliği kadar, üstte 16 birim pay.
-  const built = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -16 480 404"><path d="${pawShape.pad}" fill="#8350DA"/>${toes.join('')}</svg>`
-  const approved = fileUri(read('assets/paw-window/empty.webp'), 'image/webp')
-  const found = await compareDrawings(page, svgUri(built), approved, 960, 808, '#FFF4E0')
-  assert.ok(found.lost <= 0.005, `piksellerin %${(found.lost * 100).toFixed(3)} kadarı başka yerde`)
-  assert.ok(found.mean <= 2.5, `ortalama fark ${found.mean.toFixed(2)}`)
-})
-
-test('haritadaki şehir noktaları karaya düşüyor', async () => {
-  const [page] = pages as [Page]
-  const width = 2000
-  const height = Math.round((width * 2823) / 5016)
-  const seaAround = await page.evaluate(
-    async ([url, w, h, points]) => {
-      const image = new Image()
-      image.src = url
-      await image.decode()
-      const canvas = document.createElement('canvas')
-      canvas.width = w
-      canvas.height = h
-      const context = canvas.getContext('2d')
-      if (!context) throw new Error('canvas')
-      context.drawImage(image, 0, 0, w, h)
-      // Noktanın çevresinde 9 × 9 pikselde deniz (Passport #8350DA) sayılır.
-      return points.map(([x, y]) => {
-        const { data } = context.getImageData(Math.round(x * w) - 4, Math.round(y * h) - 4, 9, 9)
-        let sea = 0
-        for (let i = 0; i < data.length; i += 4) {
-          if (Math.abs((data[i] ?? 0) - 0x83) + Math.abs((data[i + 1] ?? 0) - 0x50) + Math.abs((data[i + 2] ?? 0) - 0xda) < 30) sea++
-        }
-        return sea
-      })
-    },
-    [
-      svgUri(read('assets/scene/world-map.svg').toString('utf8')),
-      width,
-      height,
-      cityNames.map((name) => [cities[name].map.x, cities[name].map.y] as [number, number]),
-    ] as const,
-  )
-  assert.deepEqual(
-    cityNames.filter((_, i) => seaAround[i] !== 0),
-    [],
-  )
-})

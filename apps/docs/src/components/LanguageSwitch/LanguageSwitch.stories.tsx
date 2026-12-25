@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { switcherSizes } from '@tofygo/core';
-import { LanguageSwitch, Stack, type LanguageSwitchProps } from '@tofygo/ui';
+import { switcherSizes } from '@ds/core';
+import { LanguageSwitch, Stack, type LanguageSwitchProps } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const two = [

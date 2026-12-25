@@ -1,0 +1,551 @@
+{
+  "tap": {
+    "files": [
+      "dokun"
+    ],
+    "kind": "wood",
+    "level": -38,
+    "gain": 1,
+    "duration": 156,
+    "audible": 22,
+    "beats": [
+      0
+    ],
+    "when": "Her dokunuş"
+  },
+  "press": {
+    "files": [
+      "buton"
+    ],
+    "kind": "wood",
+    "level": -30,
+    "gain": 1,
+    "duration": 230,
+    "audible": 101,
+    "beats": [
+      0
+    ],
+    "when": "Ana buton"
+  },
+  "select": {
+    "files": [
+      "secim"
+    ],
+    "kind": "ink",
+    "level": -31,
+    "gain": 1,
+    "duration": 203,
+    "audible": 65,
+    "beats": [
+      0
+    ],
+    "when": "Şık ya da kart seçimi"
+  },
+  "back": {
+    "files": [
+      "geri"
+    ],
+    "kind": "paper",
+    "level": -33,
+    "gain": 1,
+    "duration": 269,
+    "audible": 161,
+    "beats": [
+      20,
+      80
+    ],
+    "when": "Bir önceki ekran"
+  },
+  "screen-change": {
+    "files": [
+      "gecis"
+    ],
+    "kind": "paper",
+    "level": -31,
+    "gain": 1,
+    "duration": 338,
+    "audible": 258,
+    "when": "Ekran geçişi"
+  },
+  "switch-on": {
+    "files": [
+      "anahtar-acik"
+    ],
+    "kind": "wood",
+    "level": -31,
+    "gain": 1,
+    "duration": 234,
+    "audible": 93,
+    "beats": [
+      0,
+      68
+    ],
+    "when": "Ayar açıldı"
+  },
+  "switch-off": {
+    "files": [
+      "anahtar-kapali"
+    ],
+    "kind": "wood",
+    "level": -31,
+    "gain": 1,
+    "duration": 235,
+    "audible": 98,
+    "beats": [
+      0,
+      68
+    ],
+    "when": "Ayar kapandı"
+  },
+  "your-turn": {
+    "files": [
+      "mikrofon-acik"
+    ],
+    "kind": "ink",
+    "level": -26,
+    "gain": 1,
+    "duration": 354,
+    "audible": 206,
+    "beats": [
+      0,
+      120
+    ],
+    "when": "Sıra sende: bitince mikrofon açılır"
+  },
+  "recorded": {
+    "files": [
+      "mikrofon-kapali"
+    ],
+    "kind": "ink",
+    "level": -26,
+    "gain": 1,
+    "duration": 364,
+    "audible": 202,
+    "beats": [
+      0,
+      120
+    ],
+    "when": "Kayıt bitti"
+  },
+  "correct": {
+    "files": [
+      "dogru-1",
+      "dogru-2",
+      "dogru-3",
+      "dogru-4"
+    ],
+    "kind": "wood",
+    "level": -22,
+    "gain": 1,
+    "duration": 1054,
+    "audible": 421,
+    "beats": [
+      0,
+      116
+    ],
+    "when": "Doğru cevap"
+  },
+  "not-yet": {
+    "files": [
+      "henuz-degil"
+    ],
+    "kind": "wood",
+    "level": -28,
+    "gain": 1,
+    "duration": 561,
+    "audible": 260,
+    "beats": [
+      0
+    ],
+    "when": "Henüz değil"
+  },
+  "hint": {
+    "files": [
+      "ipucu"
+    ],
+    "kind": "wood",
+    "level": -27,
+    "gain": 1,
+    "duration": 1155,
+    "audible": 680,
+    "beats": [
+      0,
+      88,
+      268
+    ],
+    "when": "İpucu açıldı"
+  },
+  "skill-reading": {
+    "files": [
+      "parmak-reading"
+    ],
+    "kind": "wood",
+    "level": -21,
+    "gain": 1,
+    "duration": 1314,
+    "audible": 608,
+    "beats": [
+      200
+    ],
+    "when": "Reading görevi bitti"
+  },
+  "skill-listening": {
+    "files": [
+      "parmak-listening"
+    ],
+    "kind": "wood",
+    "level": -21,
+    "gain": 1,
+    "duration": 1113,
+    "audible": 507,
+    "beats": [
+      200
+    ],
+    "when": "Listening görevi bitti"
+  },
+  "skill-speaking": {
+    "files": [
+      "parmak-speaking"
+    ],
+    "kind": "wood",
+    "level": -21,
+    "gain": 1,
+    "duration": 1085,
+    "audible": 531,
+    "beats": [
+      200
+    ],
+    "when": "Speaking görevi bitti"
+  },
+  "skill-writing": {
+    "files": [
+      "parmak-writing"
+    ],
+    "kind": "wood",
+    "level": -21,
+    "gain": 1,
+    "duration": 1230,
+    "audible": 576,
+    "beats": [
+      200
+    ],
+    "when": "Writing görevi bitti"
+  },
+  "ink": {
+    "files": [
+      "xp-murekkep"
+    ],
+    "kind": "ink",
+    "level": -28,
+    "gain": 1,
+    "duration": 398,
+    "audible": 239,
+    "beats": [
+      0,
+      84,
+      168
+    ],
+    "when": "XP kazanıldı"
+  },
+  "stamp": {
+    "files": [
+      "damga"
+    ],
+    "kind": "wood",
+    "level": -19,
+    "gain": 1,
+    "duration": 861,
+    "audible": 196,
+    "beats": [
+      0
+    ],
+    "when": "Damga basıldı"
+  },
+  "task-done": {
+    "files": [
+      "gorev-bitti"
+    ],
+    "kind": "wood",
+    "level": -18,
+    "gain": 1,
+    "duration": 1408,
+    "audible": 649,
+    "beats": [
+      0,
+      160,
+      320
+    ],
+    "when": "Görev bitti"
+  },
+  "city-done": {
+    "files": [
+      "sehir-bitti"
+    ],
+    "kind": "wood",
+    "level": -15.5,
+    "gain": 1,
+    "duration": 3064,
+    "audible": 1499,
+    "from": 760,
+    "beats": [
+      760,
+      1080,
+      1232,
+      1380,
+      1536,
+      1700
+    ],
+    "when": "Şehir bitti"
+  },
+  "passport-open": {
+    "files": [
+      "pasaport-acilis"
+    ],
+    "kind": "paper",
+    "level": -26,
+    "gain": 1,
+    "duration": 595,
+    "audible": 504,
+    "when": "Pasaport açıldı"
+  },
+  "card-flip": {
+    "files": [
+      "kart-cevir"
+    ],
+    "kind": "paper",
+    "level": -33,
+    "gain": 1,
+    "duration": 208,
+    "audible": 114,
+    "beats": [
+      0,
+      84
+    ],
+    "when": "Kart döndü (Flashcards, Memory Game)"
+  },
+  "match": {
+    "files": [
+      "eslesti"
+    ],
+    "kind": "wood",
+    "level": -23,
+    "gain": 1,
+    "duration": 1028,
+    "audible": 433,
+    "beats": [
+      0,
+      36
+    ],
+    "when": "Çift eşleşti (Match the Words)"
+  },
+  "letter": {
+    "files": [
+      "harf"
+    ],
+    "kind": "wood",
+    "level": -33,
+    "gain": 1,
+    "duration": 179,
+    "audible": 41,
+    "beats": [
+      0
+    ],
+    "when": "Harf yerleşti (Spell Sprint)"
+  },
+  "object-found": {
+    "files": [
+      "nesne-bulundu"
+    ],
+    "kind": "wood",
+    "level": -23,
+    "gain": 1,
+    "duration": 945,
+    "audible": 485,
+    "beats": [
+      0,
+      68,
+      152
+    ],
+    "when": "Nesne bulundu (Hidden Objects)"
+  },
+  "character-hello": {
+    "files": [
+      "tofy-merhaba"
+    ],
+    "kind": "voice",
+    "level": -22,
+    "gain": 1,
+    "duration": 733,
+    "audible": 579,
+    "when": "Tofy el sallıyor"
+  },
+  "character-correct": {
+    "files": [
+      "tofy-evet"
+    ],
+    "kind": "voice",
+    "level": -22,
+    "gain": 1,
+    "duration": 472,
+    "audible": 360,
+    "when": "Tofy evet diyor"
+  },
+  "character-not-yet": {
+    "files": [
+      "tofy-henuz"
+    ],
+    "kind": "voice",
+    "level": -26,
+    "gain": 1,
+    "duration": 659,
+    "audible": 537,
+    "when": "Tofy patisini uzatıyor"
+  },
+  "character-found": {
+    "files": [
+      "tofy-buldum"
+    ],
+    "kind": "voice",
+    "level": -22,
+    "gain": 1,
+    "duration": 545,
+    "audible": 457,
+    "when": "Tofy şaşırıyor"
+  },
+  "character-think": {
+    "files": [
+      "tofy-dusun"
+    ],
+    "kind": "voice",
+    "level": -28,
+    "gain": 1,
+    "duration": 1214,
+    "audible": 1099,
+    "when": "Tofy düşünüyor"
+  },
+  "character-rest": {
+    "files": [
+      "tofy-mola"
+    ],
+    "kind": "voice",
+    "level": -27,
+    "gain": 1,
+    "duration": 2654,
+    "audible": 2251,
+    "when": "Tofy dinleniyor"
+  },
+  "character-jump": {
+    "files": [
+      "tofy-zipla"
+    ],
+    "kind": "wood",
+    "level": -20,
+    "gain": 1,
+    "duration": 1366,
+    "audible": 893,
+    "beats": [
+      0,
+      128,
+      588
+    ],
+    "when": "Tofy şehir bitince zıplıyor"
+  },
+  "character-high-five": {
+    "files": [
+      "tofy-cak"
+    ],
+    "kind": "wood",
+    "level": -20,
+    "gain": 1,
+    "duration": 887,
+    "audible": 280,
+    "beats": [
+      0
+    ],
+    "when": "Tofy pati çakıyor"
+  },
+  "character-walk": {
+    "files": [
+      "tofy-adim-1",
+      "tofy-adim-2",
+      "tofy-adim-3",
+      "tofy-adim-4"
+    ],
+    "kind": "paper",
+    "level": -33,
+    "gain": 1,
+    "duration": 163,
+    "audible": 36,
+    "beats": [
+      0
+    ],
+    "when": "Tofy adım atıyor, 480 ms arayla"
+  },
+  "signature": {
+    "files": [
+      "marka-imza"
+    ],
+    "kind": "wood",
+    "level": -15,
+    "gain": 1,
+    "duration": 2210,
+    "audible": 1325,
+    "beats": [
+      0,
+      240,
+      480,
+      720,
+      960
+    ],
+    "when": "Video sonu ve reklam"
+  },
+  "signature-short": {
+    "files": [
+      "marka-imza-kisa"
+    ],
+    "kind": "wood",
+    "level": -16,
+    "gain": 1,
+    "duration": 1712,
+    "audible": 841,
+    "beats": [
+      0,
+      120,
+      240,
+      360,
+      480
+    ],
+    "when": "Kısa video"
+  },
+  "app-open": {
+    "files": [
+      "uygulama-acilis"
+    ],
+    "kind": "wood",
+    "level": -17,
+    "gain": 1,
+    "duration": 1970,
+    "audible": 1188,
+    "beats": [
+      56,
+      200,
+      400,
+      508,
+      624,
+      708,
+      864
+    ],
+    "when": "Logo açılış hareketi"
+  },
+  "notice": {
+    "files": [
+      "bildirim"
+    ],
+    "kind": "wood",
+    "level": -21,
+    "gain": 1,
+    "duration": 1516,
+    "audible": 1002,
+    "when": "Ebeveynin açtığı bildirim"
+  }
+}

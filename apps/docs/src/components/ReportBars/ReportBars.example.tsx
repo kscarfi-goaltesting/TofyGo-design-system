@@ -1,4 +1,4 @@
-import { Card, ReportBars } from '@tofygo/ui';
+import { Card, ReportBars } from '@ds/ui';
 
 const minutes = { Reading: 25, Listening: 40, Speaking: 10, Writing: 0 };
 

@@ -29,6 +29,10 @@
     "pressed": {
       "$value": "{fill.neutral.default}"
     },
+    "selected-pressed": {
+      "$value": "{surface.selected-pressed}",
+      "$description": "Seçili karta basılınca"
+    },
     "selected-fill": {
       "$value": "{surface.selected}"
     },

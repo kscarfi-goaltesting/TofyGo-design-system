@@ -50,10 +50,12 @@
     },
     "box-radius": {
       "$type": "dimension",
-      "$value": {
-        "value": 8,
-        "unit": "px"
-      }
+      "$value": "{radius.mark}"
+    },
+    "box-roundest": {
+      "$type": "number",
+      "$value": 0.34,
+      "$description": "Köşe kutunun en çok bu payıdır. Markanın köşesi ne kadar yuvarlak olursa olsun kutu daireye dönmez: daire \"yalnızca biri\" demektir"
     },
     "mark-scale": {
       "$type": "number",
@@ -161,6 +163,9 @@
       },
       "not-yet": {
         "$value": "{border.not-yet}"
+      },
+      "danger": {
+        "$value": "{border.danger}"
       },
       "disabled": {
         "$value": "{border.disabled}"

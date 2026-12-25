@@ -1,7 +1,9 @@
-import { act, userEvent } from '@testing-library/react-native';
-import { AccessibilityInfo } from 'react-native';
-import { speakButtonSizes, useSpeech, type CreateSpeech, type SpeechAdapterEvent } from '@tofygo/core';
+import { createRef } from 'react';
+import { act, userEvent, waitFor } from '@testing-library/react-native';
+import { AccessibilityInfo, type HostInstance } from 'react-native';
+import { speakButtonSizes, useSpeech, type CreateSpeech, type SpeechAdapterEvent } from '@ds/core';
 import { render } from '../../test/render.tsx';
+import { PressedPartContext } from '../internal/screen.ts';
 import { SpeakButton } from './SpeakButton.tsx';
 
 const user = userEvent.setup();
@@ -23,21 +25,67 @@ function Talk({ createSpeech, onSkip }: { createSpeech: CreateSpeech; onSkip?: (
 }
 
 describe('SpeakButton', () => {
+  it('çubuk gelince altındaki cümle de görünür kalır: ekrana mikrofon değil bütünü bildirilir', async () => {
+    const pressed = createRef<HostInstance>();
+    const button = createRef<HostInstance>();
+    const start = jest.fn();
+    const { getByRole } = await render(
+      <PressedPartContext value={pressed}>
+        <SpeakButton ref={button} text="cat" phase="idle" onStart={start} onStop={nothing} />
+      </PressedPartContext>,
+    );
+    await user.press(getByRole('button', { name: 'Tap and say: cat' }));
+    expect(start).toHaveBeenCalledTimes(1);
+    expect(button.current).not.toBeNull();
+    expect(pressed.current).not.toBeNull();
+    expect(pressed.current).not.toBe(button.current);
+  });
+
   it('dokunca dinler, yeniden dokununca biter; her hâli söyler', async () => {
     const said = jest.spyOn(AccessibilityInfo, 'announceForAccessibilityWithOptions').mockImplementation(nothing);
     const mic = fakeSpeech();
-    const { getByRole, getByText, onSound } = await render(<Talk createSpeech={mic.createSpeech} />);
+    const { getByRole, getByText, play } = await render(<Talk createSpeech={mic.createSpeech} />);
     await user.press(getByRole('button', { name: 'Tap and say: I like cats.' }));
-    expect(onSound).toHaveBeenCalledWith('mic-on');
+    expect(play.mock.calls).toEqual([['your-turn']]);
     await mic.send({ type: 'listening' });
-    expect(getByText('I’m listening.')).toBeTruthy();
+    expect(getByText('Your turn. I’m listening.')).toBeTruthy();
     await mic.send({ type: 'level', level: 0.6 });
     await user.press(getByRole('button', { name: 'Tap when you finish' }));
     expect(mic.calls).toEqual(['start', 'stop']);
+    expect(play).toHaveBeenCalledTimes(1);
+    await mic.send({ type: 'processing' });
+    expect(play.mock.calls).toEqual([['your-turn'], ['recorded']]);
     await mic.send({ type: 'heard', text: 'I like cats.' });
     expect(getByText('I heard you.')).toBeTruthy();
-    expect(said.mock.calls.map(([sentence]) => sentence)).toEqual(['One moment…', 'I’m listening.', 'One moment…', 'I heard you.']);
+    expect(said.mock.calls.map(([sentence]) => sentence)).toEqual(['One moment…', 'Your turn. I’m listening.', 'One moment…', 'I heard you.']);
     said.mockRestore();
+  });
+
+  it('duyulmayınca basamak basamak yardım eder: örnek, yavaş örnek ve parçalar, sonra başka yol', async () => {
+    const mic = fakeSpeech();
+    const onSample = jest.fn();
+    function Lesson() {
+      const speech = useSpeech({ createSpeech: mic.createSpeech });
+      return <SpeakButton text="umbrella" parts={['um', 'brel', 'la']} phase={speech.phase} misses={speech.misses} onSample={onSample} onStart={speech.start} onStop={speech.stop} onSkip={nothing} />;
+    }
+    const { getByRole, getByText, queryByText, queryByRole } = await render(<Lesson />);
+    const miss = async () => {
+      await user.press(getByRole('button', { name: 'Tap and say: umbrella' }));
+      await mic.send({ type: 'listening' });
+      await mic.send({ type: 'not-heard' });
+    };
+    await miss();
+    expect(getByText('Let’s say it once more.')).toBeTruthy();
+    expect(queryByText('brel', { includeHiddenElements: true })).toBeNull();
+    await waitFor(() => expect(onSample.mock.calls).toEqual([['normal']]));
+    await miss();
+    expect(getByText('Let’s say it slowly.')).toBeTruthy();
+    expect(getByText('brel', { includeHiddenElements: true })).toBeTruthy();
+    await waitFor(() => expect(onSample.mock.calls).toEqual([['normal'], ['slow']]));
+    expect(queryByRole('button', { name: 'Listen instead' })).toBeNull();
+    await miss();
+    expect(getByText('That’s okay. Let’s try another way.')).toBeTruthy();
+    expect(getByRole('button', { name: 'Listen instead' })).toBeTruthy();
   });
 
   it('izin yoksa başka yol önerir, ayar açılınca yeniden denenir', async () => {

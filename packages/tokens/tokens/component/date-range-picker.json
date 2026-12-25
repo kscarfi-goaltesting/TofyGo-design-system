@@ -1,0 +1,49 @@
+{
+  "$description": "DateRangePicker: iki günlük alan ve açılan takvim. Kutusu field.json, gün kutusu calendar.json içindedir",
+  "date-range-picker": {
+    "max-width": {
+      "$type": "dimension",
+      "$value": {
+        "value": 400,
+        "unit": "px"
+      },
+      "$description": "İki tarih ve aradaki söz tek satıra sığar; alan geniş formda uzayıp gitmez"
+    },
+    "end-width": {
+      "$type": "number",
+      "$value": 5.2,
+      "$description": "Elle yazılan bir ucun eni, yazı boyunun katı: “23.12.2026” sığar. İki uç yan yana sığmayınca ikincisi alt satıra iner"
+    },
+    "panel-padding": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Alanın yanında açılan panelin iç boşluğu. Gün kutusunun kendi payı vardır"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.md}",
+      "$description": "Yan yana iki ay ve hazır aralıklar arası"
+    },
+    "presets-width": {
+      "$type": "dimension",
+      "$value": {
+        "value": 160,
+        "unit": "px"
+      },
+      "$description": "Takvimin solundaki hazır aralıkların sütunu. Uzun ad alt satıra iner"
+    },
+    "narrow": {
+      "$type": "dimension",
+      "$value": {
+        "value": 320,
+        "unit": "px"
+      },
+      "$description": "Yedi gün kutusu, iki yandaki taşma payıyla birlikte bundan dar kaba sığmaz: günler sığdığı kadar yan yana durur"
+    },
+    "band": {
+      "$type": "color",
+      "$value": "{surface.selected}",
+      "$description": "Seçilen iki günün arası"
+    }
+  }
+}

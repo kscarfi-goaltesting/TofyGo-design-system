@@ -1,10 +1,10 @@
 import { useState } from 'react';
-import { Button, Carousel, Heading, Stack, Stamp, Surface, type CityName, type SurfaceTone } from '@tofygo/ui';
+import { Button, Carousel, Heading, Stack, Stamp, Surface, type CityName, type SurfaceTone } from '@ds/ui';
 
 const cities: { id: CityName; name: string; tone: SurfaceTone }[] = [
-  { id: 'istanbul', name: 'Istanbul', tone: 'sun' },
-  { id: 'london', name: 'London', tone: 'lilac' },
-  { id: 'tokyo', name: 'Tokyo', tone: 'coral' },
+  { id: 'istanbul', name: 'Istanbul', tone: 'notice' },
+  { id: 'london', name: 'London', tone: 'calm' },
+  { id: 'tokyo', name: 'Tokyo', tone: 'play' },
 ];
 
 export default function Example() {
@@ -22,7 +22,7 @@ export default function Example() {
           id,
           label: name,
           content: (
-            <Surface tone={tone} paw="bottom-right" rounded>
+            <Surface tone={tone} emblem="bottom-right" rounded>
               <Stack gap="sm" align="start">
                 <Stamp city={id} size="lg" decorative />
                 <Heading level={2} size="title">

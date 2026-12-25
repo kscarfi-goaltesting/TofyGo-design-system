@@ -1,4 +1,4 @@
-import { Textarea, TextField } from '@tofygo/ui';
+import { Textarea, TextField } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 export default {
@@ -12,7 +12,7 @@ export default {
   },
   'limit-first': {
     do: <Textarea label="Note to the class" maxLength={80} defaultValue="Bring your passport on Friday." />,
-    dont: <Textarea label="Note to the class" status="not-yet" message="Delete 8 characters." defaultValue="Bring your passport on Friday. We will visit the tower together and draw the old bridge." />,
+    dont: <Textarea label="Note to the class" status="danger" message="Delete 8 characters." defaultValue="Bring your passport on Friday. We will visit the tower together and draw the old bridge." />,
   },
   'label-stays': {
     do: <Textarea label="What did you see?" defaultValue="A white cat" />,

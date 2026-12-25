@@ -31,10 +31,10 @@ export function forbiddenMotion(property, value) {
     if (/^(?:none|inherit|initial|unset|revert)?$/.test(part)) continue;
     const [first = ''] = part.split(/\s+/);
     const named = /^-?[a-z][\w-]*$/i.test(first) && !/^(?:ease|linear|step)/.test(first) ? first : 'all';
-    if (named === 'all') return `Name what moves: "${part}" animates every property. ${why} Write "opacity var(--tg-motion-fade)" or "transform var(--tg-motion-open)".`;
+    if (named === 'all') return `Name what moves: "${part}" animates every property. ${why} Write "opacity var(--ds-motion-fade)" or "transform var(--ds-motion-open)".`;
     if (!allowed.test(named) && !discrete.test(named)) return refuse(named);
     const token = /var\((--[\w-]+)/.exec(part)?.[1];
-    if (property === 'transition' && named === 'opacity' && token && settling.has(token)) return `"${token}" uses the settle curve, which overshoots; opacity would blink. Use var(--tg-motion-fade) for opacity.`;
+    if (property === 'transition' && named === 'opacity' && token && settling.has(token)) return `"${token}" uses the settle curve, which overshoots; opacity would blink. Use var(--ds-motion-fade) for opacity.`;
   }
   return null;
 }

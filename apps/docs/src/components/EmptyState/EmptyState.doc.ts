@@ -11,9 +11,9 @@ export default {
   anatomy: {
     story: 'Default',
     parts: [
-      { name: 'Boş damga yeri', selector: '.tg-empty-state__place', text: 'Kesik çizgi "burası dolacak" der. Çocuk ekranında hafifçe eğiktir.' },
-      { name: 'Cümle', selector: '.tg-empty-state__text', text: 'En çok sekiz kelime. İkinci cümle isteğe bağlı.' },
-      { name: 'İlk adım', selector: '.tg-button', text: 'Bir buton. Çocuğu içeriğin başladığı yere götürür.' },
+      { name: 'Boş damga yeri', selector: '.ds-empty-state__place', text: 'Kesik çizgi "burası dolacak" der. Çocuk ekranında hafifçe eğiktir.' },
+      { name: 'Cümle', selector: '.ds-empty-state__text', text: 'En çok sekiz kelime. İkinci cümle isteğe bağlı.' },
+      { name: 'İlk adım', selector: '.ds-button', text: 'Bir buton. Çocuğu içeriğin başladığı yere götürür.' },
     ],
   },
   rules: [
@@ -23,7 +23,7 @@ export default {
   ],
   behavior: [
     { topic: 'Boylar', text: '`md` kartın içindir. `lg` bütün ekran boşken kullanılır.' },
-    { topic: 'Çizim', text: 'İkon verilmezse pati izi durur. `tofy` verilirse çocuk ekranında ikonun yerine Tofy gelir: bir hareket ya da bir poz.' },
+    { topic: 'Çizim', text: 'İkon verilmezse pati izi durur. `character` verilirse çocuk ekranında ikonun yerine Tofy gelir: bir hareket ya da bir poz.' },
     { topic: 'Butonsuz', text: 'İçerik kendiliğinden gelecekse buton konmaz, ne zaman geleceği yazılır.' },
     { topic: 'Dar kap', text: 'Ortalı durur, yazı kalan yere sarılır. Buton yazısı uzunsa iki satıra iner.' },
     { topic: 'Uzun metin', text: 'Başlık ve açıklama alt satıra iner, kesilmez. Açıklama iki cümleyi geçmez.' },
@@ -32,7 +32,10 @@ export default {
   ],
   motion: {
     story: 'PeekIn',
-    moments: [{ when: 'Tofy bir hareketle açılınca', what: 'Tofy bir kez bakar ve durur. İkonlu ve pozlu hâli kıpırdamaz.', tokens: ['motion.fade'] }],
+    moments: [
+      { when: 'Liste boşalınca', what: 'Çizim, yazı ve buton alttan tek parça gelir.', tokens: ['motion.open', 'motion.fade'] },
+      { when: 'Tofy bir hareketle açılınca', what: 'Yalnızca Tofy oynar: bir kez bakar ve durur. Yazı yerinde belirir.', tokens: ['motion.fade'] },
+    ],
   },
   writing: {
     rules: ['Bir cümle ve bir sonraki adım. Özür dilenmez.', '"No data", "Nothing found", "Empty" yazılmaz.'],
@@ -46,5 +49,5 @@ export default {
     says: ['No stamps yet. Where first?, region', 'Pick a city, button'],
     notes: ['Çizim süstür, okunmaz.'],
   },
-  related: ['OfflineState', 'Skeleton', 'TofyStage', 'PassportPage'],
+  related: ['OfflineState', 'Skeleton', 'CharacterStage', 'PassportPage'],
 } satisfies ComponentDoc;

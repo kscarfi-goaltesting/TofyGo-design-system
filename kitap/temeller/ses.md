@@ -1,74 +1,49 @@
 ---
-description: "Önce kelime duyulur. Efekt onun arkasında kalır."
+description: "Görüntü, ses ve titreşim aynı karede başlar. Önce kelime duyulur."
 icon: volume-high
-tone: sun
+tone: notice
 keywords:
   - "efekt"
+  - "titreşim"
   - "haptic"
   - "sound"
+  - "müzik"
 ---
 
 # Ses ve titreşim
 
-## Dört ses ailesi
+<figure><img src="../.gitbook/assets/sema/ses/an.svg" alt="Şehir kutlaması, tek zaman çizgisinde. Damga vururken ses ve en güçlü titreşim aynı karededir. Ardından beş nota gelir, her biri kendi titreşimiyle."></figure>
 
-<figure><img src="../.gitbook/assets/sema/ses/aileler.svg" alt="Dört ses ailesi ve düzeyleri: tahta, kâğıt, mürekkep, ıslık"></figure>
-
-Her nokta bir sestir. Sağa gittikçe ses yükselir.
+Bileşen ses çalmaz, **ne olduğunu** söyler: "doğru cevap", "damga basıldı". Oynatıcı o anın sesini ve titreşimini birlikte başlatır.
 
 {% content-ref url="ses-listesi.md" %}
 [ses-listesi.md](ses-listesi.md)
 {% endcontent-ref %}
 
-## Kurallar
+## Açmak
 
-- Ses ve titreşim varsayılan olarak kapalıdır. Uygulama açar.
-- İngilizce kelime çalarken hiçbir efekt çalmaz.
-- Her sesin görsel karşılığı vardır. Sesi kapatan çocuk hiçbir şey kaçırmaz.
-- Efektler kelimenin düzeyine göre hazırlandı; ayrıca kısılmaz.
-- Art arda gelen doğru cevapta aynı ses yinelenmez, dört çeşit sırayla çalar.
-
-## Titreşim
-
-| Ne zaman | Token | Cihazda |
-| --- | --- | --- |
-| Dokununca | `haptic.tap` | Seçim |
-| Butona basınca | `haptic.press` | Hafif darbe |
-| Doğru cevapta | `haptic.correct` | Başarı bildirimi |
-| Henüz değilde | `haptic.not-yet` | Hafif darbe |
-| Damga basınca | `haptic.stamp` | Ağır darbe |
-| Kutlamada | `haptic.celebrate` | Başarı bildirimi |
-
-{% hint style="info" %}
-Yanlış cevapta uyarı titreşimi yoktur. Yanlış cevap cezalandırılmaz.
-{% endhint %}
-
-## Kod
-
-Bileşen sesin adını ister, uygulama çalar. Efektler `@tofygo/motion` paketindedir. Telefonda kuruludur, web’e siz eklersiniz.
-
-{% code title="Terminal, yalnızca web" %}
-```bash
-npm install https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v1.0.0/tofygo-motion-1.0.0.tgz
-```
-{% endcode %}
+Oynatıcıyı uygulama açılırken bir kez kurun ve sağlayıcıya verin. Başka kod gerekmez.
 
 {% tabs %}
 
 {% tab title="React" %}
 
+{% code title="Terminal" %}
+```bash
+npm install https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v1.0.0/tofygo-player-1.0.0.tgz
+```
+{% endcode %}
+
 {% code title="Root.tsx" %}
 ```tsx
-import { loadSound } from '@tofygo/motion';
-import { TofyProvider } from '@tofygo/react';
+import { createPlayer } from '@tofygo/player';
+import { AppProvider } from '@tofygo/react';
 
-<TofyProvider
-  onSound={async (name) => {
-    await new Audio(await loadSound(name)).play();
-  }}
->
+const player = createPlayer();
+
+<AppProvider player={player}>
   <App />
-</TofyProvider>;
+</AppProvider>;
 ```
 {% endcode %}
 
@@ -76,17 +51,23 @@ import { TofyProvider } from '@tofygo/react';
 
 {% tab title="React Native" %}
 
+{% code title="Terminal" %}
+```bash
+npm install https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v1.0.0/tofygo-player-1.0.0.tgz
+npx expo install expo-audio expo-haptics
+```
+{% endcode %}
+
 {% code title="Root.tsx" %}
 ```tsx
-import { createAudioPlayer } from 'expo-audio';
-import { soundSources } from '@tofygo/motion/native';
-import { TofyProvider } from '@tofygo/react-native';
+import { createPlayer } from '@tofygo/player/native';
+import { AppProvider } from '@tofygo/react-native';
 
-<TofyProvider
-  onSound={(name) => createAudioPlayer(soundSources[name][0]).play()}
->
+const player = createPlayer();
+
+<AppProvider player={player}>
   <App />
-</TofyProvider>;
+</AppProvider>;
 ```
 {% endcode %}
 
@@ -94,4 +75,51 @@ import { TofyProvider } from '@tofygo/react-native';
 
 {% endtabs %}
 
-Titreşim için `onHaptic` aynı yolla verilir. Öğretilen kelimenin sesi ayrıdır: [Ses, video ve mikrofon](../baslangic/ses-ve-video.md).
+Oynatıcı verilmezse her şey sessiz çalışır, hiçbir şey eksik görünmez.
+
+## Ayarlar
+
+| Kanal | Ne çalar | Başlangıç |
+| --- | --- | --- |
+| Efekt | Dokunuş, sonuç, kutlama | Kapalı |
+| Titreşim | Aynı anların vuruşu | Kapalı |
+| Müzik | Şehirlerin on parçası | Kapalı |
+
+- [SoundWelcome](../bilesenler/sound-welcome.md) ilk açılışta bir kez sorar: önce örnek duyulur, sonra seçilir.
+- [SoundSettings](../bilesenler/sound-settings.md) ayarlar ekranında durur. Her kanalın yanında deneme butonu vardır.
+- Öğretilen kelimenin sesi hiçbir kanala bağlı değildir. Kullanıcı efektleri kapatsa da kelime duyulur.
+
+Seçimi uygulama saklar: `createPlayer({ settings, onSettingsChange })`.
+
+## Kurallar
+
+- Aynı anda tek efekt çalar. Sıra: kelime, çocuğun konuşması, sonuç, kutlama, dokunuş, müzik.
+- İngilizce kelime çalarken ve kayıt sürerken hiçbir efekt duyulmaz, hiçbir şey titremez.
+- Her sesin görsel karşılığı vardır. Sesi kapatan çocuk hiçbir şey kaçırmaz.
+- Sayfa kaydırma ve kendiliğinden olan hiçbir şey titremez.
+- Art arda gelen doğru cevapta aynı ses yinelenmez, dört çeşit sırayla çalar.
+
+## Titreşimin dili
+
+| Anlam | Parmakta |
+| --- | --- |
+| Dokunuş | Tek hafif tık |
+| Henüz değil | Tek yumuşak vuruş, yarım kalmış bir cümle gibi |
+| Doğru | Aynı yerden başlar, ikinci güçlü vuruşla tamamlanır |
+| Damga | Tek ağır vuruş |
+| Görev bitti | İki hafif, damgada bir ağır |
+| Şehir bitti | Damgada ağır, dört hafif, sonda orta |
+
+{% hint style="info" %}
+Yanlış cevapta uyarı titreşimi yoktur. Yanlış cevap cezalandırılmaz.
+{% endhint %}
+
+Tarayıcılardan yalnızca Android'deki Chrome titrer. Öbürlerinde titreşim ayarı hiç görünmez.
+
+## Dört ses ailesi
+
+<figure><img src="../.gitbook/assets/sema/ses/aileler.svg" alt="Dört ses ailesi ve düzeyleri: tahta, kâğıt, mürekkep, ıslık"></figure>
+
+Her nokta bir sestir. Sağa gittikçe ses yükselir.
+
+Öğretilen kelimenin sesi ayrı kurulur: [Ses, video ve mikrofon](../baslangic/ses-ve-video.md).

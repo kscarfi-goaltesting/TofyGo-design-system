@@ -1,4 +1,4 @@
-import { RadioGroup } from '@tofygo/ui';
+import { RadioGroup } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 const times = [

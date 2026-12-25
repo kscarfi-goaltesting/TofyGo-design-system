@@ -1,6 +1,6 @@
 import { Text, View } from 'react-native';
-import type { LearningImageProps as CoreLearningImageProps } from '@tofygo/core';
-import { useTokens } from '../TofyProvider/context.ts';
+import type { LearningImageProps as CoreLearningImageProps } from '@ds/core';
+import { useTokens } from '../AppProvider/context.ts';
 import { useUpTo } from '../internal/container.tsx';
 import { useInk } from '../internal/ink.ts';
 import type { NativeProps } from '../internal/native-props.ts';

@@ -54,7 +54,7 @@ export function useFit(row: RefObject<HTMLElement | null>, forms: readonly strin
       frame = requestAnimationFrame(() => resized());
     });
     // Yazısı kadar duran kutu genişleyen kabını fark etmez; kabı da izlenir. Parçalar fontla birlikte değişir.
-    const field = box.closest('.tg-field') ?? box;
+    const field = box.closest('.ds-field') ?? box;
     for (const part of [box, field.parentElement, ...box.children]) if (part) observer.observe(part);
     return () => {
       cancelAnimationFrame(frame);

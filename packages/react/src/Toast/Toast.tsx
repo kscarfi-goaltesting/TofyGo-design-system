@@ -1,8 +1,7 @@
 import { createContext, use, useEffect, useMemo, useRef, useState, type FocusEvent, type PointerEvent } from 'react';
 import { createPortal } from 'react-dom';
-import { createToastQueue, timing, ToastTexts, useMessages, usePresence, useToastQueue, type ToastActions, type ToastContent, type ToastProps as CoreToastProps, type ToastProviderProps, type ToastQueue } from '@tofygo/core';
+import { createToastQueue, timing, ToastTexts, useMessages, usePresence, useToastQueue, useMoment, type ToastActions, type ToastContent, type ToastProps as CoreToastProps, type ToastProviderProps, type ToastQueue } from '@ds/core';
 import { Button } from '../Button/Button.tsx';
-import { useEffects } from '../TofyProvider/context.ts';
 import { Announce } from '../internal/announce.tsx';
 import { cx } from '../internal/cx.ts';
 import { useDragAway } from '../internal/drag.ts';
@@ -12,13 +11,13 @@ import { Notice, useNoticeText } from '../internal/notice.tsx';
 import { useReducedMotion } from '../internal/reduced-motion.ts';
 import type { WebProps } from '../internal/web-props.ts';
 
-export type { ToastActions, ToastContent, ToastProviderProps } from '@tofygo/core';
+export type { ToastActions, ToastContent, ToastProviderProps } from '@ds/core';
 export interface ToastProps extends CoreToastProps, WebProps<HTMLDivElement> {}
 
 /** Haberin kutusu. Uygulamada `useToast` çizer; belgede ve görsel testte tek başına durur. */
 export function Toast({ title, description, tone = 'neutral', icon, action, onClose, testID, className, id, ref }: ToastProps) {
   return (
-    <div ref={ref} id={id} className={cx('tg-toast', className)} data-testid={testID}>
+    <div ref={ref} id={id} className={cx('ds-toast', className)} data-tone={tone} data-testid={testID}>
       <Notice
         tone={tone}
         icon={icon}
@@ -43,11 +42,11 @@ const ToastContext = createContext<ToastActions | null>(null);
 /** Haber gösterir: `const toast = useToast(); toast.show({ title: 'Report saved' })`. */
 export function useToast(): ToastActions {
   const toast = use(ToastContext);
-  if (!toast) throw new Error('useToast: ekranın üstünde ToastProvider yok. Uygulamanın köküne, TofyProvider’ın içine bir kez koy.');
+  if (!toast) throw new Error('useToast: ekranın üstünde ToastProvider yok. Uygulamanın köküne, AppProvider’ın içine bir kez koy.');
   return toast;
 }
 
-/** Haberlerin çizildiği yer. Uygulamanın kökünde, TofyProvider'ın içinde bir kez durur. */
+/** Haberlerin çizildiği yer. Uygulamanın kökünde, AppProvider'ın içinde bir kez durur. */
 export function ToastProvider({ children, queue: given }: ToastProviderProps) {
   const [own] = useState(() => createToastQueue<ToastContent>());
   const queue = given ?? own;
@@ -83,17 +82,18 @@ function ToastRegion({ queue }: { queue: ToastQueue<ToastContent> }) {
 
 function ToastSpot({ content, isTimed, closing, queue }: { content: ToastContent; isTimed: boolean; closing: boolean; queue: ToastQueue<ToastContent> }) {
   const messages = useMessages(ToastTexts);
-  const effects = useEffects();
+  const moment = useMoment();
   const layer = useLayer();
   const said = useNoticeText(content.tone ?? 'neutral', content.title, content.description);
   const cameFrom = useRef<Element | null>(null);
-  const sound = useRef(effects.sound);
-  useEffect(() => sound.current('notification'), []);
+  const arrived = useRef(moment);
+  useEffect(() => void arrived.current('notice'), []);
 
   // Klavyeyle ve ekran okuyucuyla habere ulaşmak zaman alır: içinde iş olan haber kapatılana kadar durur (WCAG 2.2.1).
   // Uygulama kendi süresini verdiyse o geçerlidir.
-  const { action } = content;
-  const waits = Boolean(action) && !isTimed;
+  // Hata da okunup kapatılmadan gitmez.
+  const { action, tone } = content;
+  const waits = (Boolean(action) || tone === 'danger') && !isTimed;
   useEffect(() => {
     if (!waits) return;
     queue.pause('focus');
@@ -106,7 +106,7 @@ function ToastSpot({ content, isTimed, closing, queue }: { content: ToastContent
     if (root?.contains(document.activeElement)) (cameFrom.current as HTMLElement | null)?.focus({ preventScroll: true });
     queue.dismiss();
   };
-  const drag = useDragAway({ box: '.tg-toasts__hold', toward: 'up', onClose: close });
+  const drag = useDragAway({ box: '.ds-toasts__hold', toward: 'up', onClose: close });
   const touch = (event: PointerEvent, down: boolean) => {
     if (event.pointerType === 'mouse') return;
     if (down) queue.pause('touch');
@@ -118,7 +118,7 @@ function ToastSpot({ content, isTimed, closing, queue }: { content: ToastContent
       ref={layer.ref as React.Ref<HTMLDivElement>}
       role="region"
       aria-label={messages.region}
-      className="tg-toasts tg-scope"
+      className="ds-toasts ds-scope"
       data-exiting={closing || undefined}
       // React Aria'nın açık penceresi haberi de örtülü saymasın, habere dokunmak pencereyi kapatmasın.
       data-react-aria-top-layer="true"
@@ -135,8 +135,8 @@ function ToastSpot({ content, isTimed, closing, queue }: { content: ToastContent
       onBlur={(event: FocusEvent<HTMLElement>) => waits || event.currentTarget.contains(event.relatedTarget) || queue.resume('focus')}
       onKeyDown={(event) => event.key === 'Escape' && close()}
     >
-      <Announce text={said} />
-      <div {...drag} className="tg-toasts__hold">
+      <Announce text={said} urgent={tone === 'danger'} />
+      <div {...drag} className="ds-toasts__hold">
         <Toast
           {...content}
           onClose={close}

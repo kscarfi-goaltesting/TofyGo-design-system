@@ -1,0 +1,93 @@
+{
+  "$description": "Footer: sayfanın sonu",
+  "footer": {
+    "$type": "dimension",
+    "width": {
+      "$value": "{size.content.wide}",
+      "$description": "İçeriğin en geniş hâli. Zemin kenardan kenara gider"
+    },
+    "padding": {
+      "block": {
+        "$value": "{space.xl}"
+      },
+      "inline": {
+        "narrow": {
+          "$value": "{space.md}"
+        },
+        "wide": {
+          "$value": "{space.lg}"
+        }
+      }
+    },
+    "gap": {
+      "$value": "{space.xl}",
+      "$description": "Logo, öbekler ve hak satırı arası"
+    },
+    "group": {
+      "$value": {
+        "value": 200,
+        "unit": "px"
+      },
+      "$description": "Bir öbeğin en küçük genişliği. Yazıyla birlikte büyür: yirmi harfli Türkçe kelime ortadan bölünmez",
+      "$extensions": {
+        "ds.with-text": true
+      }
+    },
+    "title-gap": {
+      "$value": "{inner.xs}",
+      "$description": "Öbeğin başlığı ile ilk bağlantının dokunma alanı arası"
+    },
+    "link-gap": {
+      "$value": "{offset.touch}",
+      "$description": "Alt alta duran iki dokunma alanının arası"
+    },
+    "side": {
+      "$value": {
+        "value": 240,
+        "unit": "px"
+      },
+      "$description": "Geniş kapta logonun ve izin durduğu yan sütun"
+    },
+    "print": {
+      "narrow": {
+        "$value": {
+          "value": 240,
+          "unit": "px"
+        },
+        "$description": "Köşeden taşan izin genişliği. Hak satırının yanında durur"
+      },
+      "wide": {
+        "$value": {
+          "value": 400,
+          "unit": "px"
+        },
+        "$description": "Logonun altındaki izin genişliği"
+      },
+      "color": {
+        "$type": "color",
+        "$value": "{tone.calm.emblem}"
+      }
+    },
+    "link": {
+      "$type": "typography",
+      "$value": "{type.body}",
+      "$description": "Bağlantı öbeğin başlığından ince durur. Kalın olsaydı on bağlantı bir duvar gibi görünürdü"
+    },
+    "legal": {
+      "type": {
+        "$type": "typography",
+        "$value": "{type.helper}"
+      },
+      "basis": {
+        "$value": {
+          "value": 128,
+          "unit": "px"
+        },
+        "$description": "Hak satırının istediği en dar yer. İzin yanına sığmazsa üstüne çıkar",
+        "$extensions": {
+          "ds.with-text": true
+        }
+      }
+    }
+  }
+}

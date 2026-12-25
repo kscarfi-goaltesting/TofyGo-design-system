@@ -1,4 +1,4 @@
-import { AnswerGroup, Card, ScrollArea, Stack, Text } from '@tofygo/ui';
+import { AnswerGroup, Card, ScrollArea, Stack, Text } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 const words = (count: number) => (

@@ -23,14 +23,14 @@ describe('TimePicker', () => {
 
   it('listeden seçilen saat alana yazılır ve panel kapanır', async () => {
     const onChange = jest.fn();
-    const { getByLabelText, getByRole, queryByLabelText, onSound } = await render(<TimePicker label="Reminder" step={60} min="08:00" max="11:00" defaultValue="09:00" onChange={onChange} />, adult);
+    const { getByLabelText, getByRole, queryByLabelText, play } = await render(<TimePicker label="Reminder" step={60} min="08:00" max="11:00" defaultValue="09:00" onChange={onChange} />, adult);
     await user.press(getByRole('button', { name: 'Open the list of times: Reminder' }));
     await waitFor(() => expect(getByLabelText('11:00', hidden)).toBeTruthy());
     expect(queryByLabelText('12:00', hidden)).toBeNull();
     expect(getByLabelText('09:00', hidden)).toBeSelected();
     await user.press(getByLabelText('10:00', hidden));
     expect(onChange).toHaveBeenCalledWith('10:00');
-    expect(onSound).toHaveBeenLastCalledWith('select');
+    expect(play).toHaveBeenLastCalledWith('select');
     await waitFor(() => expect(queryByLabelText('11:00', hidden)).toBeNull());
     expect(getByLabelText('Reminder')).toHaveProp('value', '10:00');
   });

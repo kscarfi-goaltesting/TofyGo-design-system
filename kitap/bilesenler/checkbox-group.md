@@ -1,7 +1,7 @@
 ---
 description: "Aynı soruya birden çok cevap verilebilen kutular."
 icon: pen-to-square
-tone: lilac
+tone: calm
 keywords:
   - "CheckboxGroup"
   - "onay kutuları çoklu seçim"
@@ -66,7 +66,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox-group/ask-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox-group/ask-yap.webp" alt="Yap: Grubun adı bir soru ya da istek."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox-group/ask-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox-group/ask-yap.png" alt="Yap: Grubun adı bir soru ya da istek."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Grubun adı bir soru ya da istek.
@@ -76,7 +76,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox-group/ask-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox-group/ask-yapma.webp" alt="Yapma: Grubun adı yok, kutular ortada duruyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox-group/ask-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox-group/ask-yapma.png" alt="Yapma: Grubun adı yok, kutular ortada duruyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Grubun adı yok, kutular ortada duruyor.
@@ -90,7 +90,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox-group/say-how-many-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox-group/say-how-many-yap.webp" alt="Yap: Kaç tane seçileceği başta yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox-group/say-how-many-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox-group/say-how-many-yap.png" alt="Yap: Kaç tane seçileceği başta yazıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Kaç tane seçileceği başta yazıyor.
@@ -100,7 +100,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox-group/say-how-many-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox-group/say-how-many-yapma.webp" alt="Yapma: Sınır ancak yanlış yapınca söyleniyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox-group/say-how-many-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox-group/say-how-many-yapma.png" alt="Yapma: Sınır ancak yanlış yapınca söyleniyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Sınır ancak yanlış yapınca söyleniyor.
@@ -114,7 +114,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox-group/short-list-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox-group/short-list-yap.webp" alt="Yap: Seçenekler kısa ve benzer uzunlukta."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox-group/short-list-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox-group/short-list-yap.png" alt="Yap: Seçenekler kısa ve benzer uzunlukta."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Seçenekler kısa ve benzer uzunlukta.
@@ -124,7 +124,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox-group/short-list-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox-group/short-list-yapma.webp" alt="Yapma: Bir seçenek iki soruyu birden taşıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox-group/short-list-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox-group/short-list-yapma.png" alt="Yapma: Bir seçenek iki soruyu birden taşıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Bir seçenek iki soruyu birden taşıyor.
@@ -140,7 +140,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox-group/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox-group/parcalar.webp" alt="CheckboxGroup bileşeninin numaralı parçaları: 1 Soru, 2 Kutu, 3 Seçenek"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/checkbox-group/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/checkbox-group/parcalar.png" alt="CheckboxGroup bileşeninin numaralı parçaları: 1 Soru, 2 Kutu, 3 Seçenek"></picture></figure>
 
 {% endcolumn %}
 
@@ -168,7 +168,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Sıra** | `onChange` seçilenleri dokunma sırasıyla değil, listenin sırasıyla verir. |
 | **Listede olmayan seçim** | Süzülen ya da henüz gelmeyen seçenek seçili kalır. `onChange` ve form onu listeden önce verir. |
 | **Dar kap** | Yatay dizi sığarsa tek satırdır, sığmazsa hepsi alt alta iner. Bir satırda iki, altında bir seçenek kalmaz. |
-| **Hata hâli** | `message` grubun altına gelir. `not-yet` seçimin tamamını çerçeveler, `correct` yalnızca seçilenleri yeşile boyar. |
+| **Hata hâli** | `message` grubun altına gelir. `not-yet` ve `danger` seçimin tamamını çerçeveler, `correct` yalnızca seçilenleri yeşile boyar. |
 | **Salt okunur** | Seçim görünür ve okunur, dokunuş değiştirmez. |
 | **Uzun metin** | Seçeneğin adı alt satıra iner. Kutu ilk satırın hizasında kalır. |
 | **Boş hâl** | Hiçbir kutu seçili olmayabilir, `onChange` boş liste verir. Seçenek yoksa grup konmaz. |
@@ -178,6 +178,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | Ne zaman | Ne olur | Token'lar |
 | --- | --- | --- |
 | **Kutu işaretlenince** | Checkbox ile aynı: onay damga gibi oturur. | `motion.state` `motion.check` |
+| **Sonuç gelince** | Cümle kutuların altından iner ve belirir. Düzelince geldiği yere döner. | `motion.place` `motion.fade` |
 
 {% tabs %}
 
@@ -198,6 +199,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 .checkbox-group__mark {
   animation: tg-settle var(--tg-motion-check) backwards;
 }
+
+/* Sonuç gelince */
+.checkbox-group__mark {
+  animation:
+    tg-settle var(--tg-motion-place) backwards,
+    tg-fade var(--tg-motion-fade) backwards;
+}
 ```
 {% endcode %}
 
@@ -208,7 +216,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% code title="Reanimated" %}
 ```tsx
 import Animated from 'react-native-reanimated';
-import { animate, settleFrom, transition, useTokens } from '@tofygo/react-native';
+import { animate, fade, settleFrom, transition, useTokens } from '@tofygo/react-native';
 
 const t = useTokens(); // bileşenin içinde
 
@@ -221,6 +229,9 @@ const t = useTokens(); // bileşenin içinde
 />
 
 <Animated.View style={animate([settleFrom(t.scale.mark), t.motion.check])} />
+
+// Sonuç gelince
+<Animated.View style={animate([settleFrom(t.scale.mark), t.motion.place], [fade, t.motion.fade])} />
 ```
 {% endcode %}
 
@@ -344,10 +355,11 @@ export default function Example({ onSave }: { onSave?: (days: string[]) => void 
 | `onChange` | `(value: string[]) => void` |  | Seçilenler, listedeki sırayla. Listede olmayan seçim silinmez, başta gelir. |
 | `orientation` | `'vertical' \| 'horizontal'` | `'vertical'` | Yatay dizi dar kapta alt alta iner. |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
+| `name` | `string` |  | Formdaki adı. `Form` hatayı bu ada göre alana götürür; web'de gönderilen değerin de adıdır. |
 | `hideLabel` | `boolean` |  | Etiketi görünmez yapar, ekran okuyucuya bırakır. Yalnızca anlamı çevresinden belli olan alanda. |
 | `description` | `string` |  | Etiketin altındaki kısa açıklama. Yazmaya başlamadan önce okunur. |
 | `message` | `string` |  | Alanın altındaki cümle. `status` ile birlikte sonucu ve ne yapılacağını söyler. |
-| `status` | `'default' \| 'correct' \| 'not-yet'` | `'default'` | Alanın sonucu. Kenar rengiyle birlikte ikon da değişir. |
+| `status` | `'default' \| 'correct' \| 'not-yet' \| 'danger'` | `'default'` | Alanın sonucu. Kenar rengiyle birlikte ikon da değişir. Hata yetişkinde `danger`, çocukta `not-yet` olur. |
 | `optional` | `boolean` |  | Boş bırakılabiliyorsa etiketin yanına "optional" yazar. Zorunlu alan yıldızla işaretlenmez. |
 | `disabled` | `boolean` |  | Şu an kullanılamıyor. Yazısı okunur kalır. |
 | `readOnly` | `boolean` |  | Değer okunur ve kopyalanır, değiştirilmez. |

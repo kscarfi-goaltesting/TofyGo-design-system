@@ -1,4 +1,4 @@
-import { PasswordField, Stack } from '@tofygo/ui';
+import { PasswordField, Stack } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 const two = [
@@ -9,7 +9,7 @@ const two = [
 export default {
   'rules-first': {
     do: <PasswordField label="New password" purpose="new" rules={two} />,
-    dont: <PasswordField label="New password" purpose="new" status="not-yet" message="Too short. Use at least 10 letters and a number." />,
+    dont: <PasswordField label="New password" purpose="new" status="danger" message="Too short. Use at least 10 letters and a number." />,
   },
   'one-field': {
     do: <PasswordField label="New password" purpose="new" />,

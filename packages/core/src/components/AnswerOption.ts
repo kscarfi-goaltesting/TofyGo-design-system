@@ -1,4 +1,4 @@
-import type { WordName } from '@tofygo/art';
+import type { WordName } from '@ds/art';
 import type { AnswerFlowOptionStatus } from '../logic/answer-flow.ts';
 import type { CommonProps, ContentLanguage, ImageSource } from './shared.ts';
 
@@ -16,7 +16,7 @@ export interface AnswerOptionProps extends CommonProps {
   status?: AnswerFlowOptionStatus | undefined;
   /** Şıkka basılınca değeriyle çalışır. */
   onChoose?: ((value: string) => void) | undefined;
-  /** TofyGo'nun kelime çizimi. */
+  /** Markanın hazır çizimi: `apple`. `source` verilirse o görünür. */
   word?: WordName | undefined;
   /** Uygulamanın görseli. */
   source?: ImageSource | undefined;

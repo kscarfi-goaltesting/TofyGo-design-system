@@ -1,6 +1,6 @@
 import { userEvent } from '@testing-library/react-native';
 import { AccessibilityInfo } from 'react-native';
-import { offlineStateSizes } from '@tofygo/core';
+import { offlineStateSizes } from '@ds/core';
 import { render } from '../../test/render.tsx';
 import { OfflineState } from './OfflineState.tsx';
 

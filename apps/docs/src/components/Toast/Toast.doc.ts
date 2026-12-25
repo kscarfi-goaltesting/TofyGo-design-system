@@ -13,9 +13,9 @@ export default {
   anatomy: {
     story: 'WithAction',
     parts: [
-      { name: 'Haber', selector: '.tg-notice__title', text: 'Ne olduğunu bir cümleyle söyler.' },
-      { name: 'Eylem', selector: '.tg-notice__action', text: 'İsteğe bağlı tek iş. Aynı iş ekranda da bulunur.' },
-      { name: 'Kapat', selector: '.tg-icon-button', text: 'Süreyi beklemeden kapatır.' },
+      { name: 'Haber', selector: '.ds-notice__title', text: 'Ne olduğunu bir cümleyle söyler.' },
+      { name: 'Eylem', selector: '.ds-notice__action', text: 'İsteğe bağlı tek iş. Aynı iş ekranda da bulunur.' },
+      { name: 'Kapat', selector: '.ds-icon-button', text: 'Süreyi beklemeden kapatır.' },
     ],
   },
   rules: [
@@ -35,13 +35,14 @@ export default {
     { topic: 'Dar kap', text: 'Ekranın iki kenarından içeride durur, iş butonu yazının altına iner.' },
     { topic: 'Uzun metin', text: 'Başlık ve açıklama alt satıra iner, kesilmez. Uzun haber için `Alert` daha uygundur.' },
     { topic: 'Boş hâl', text: 'Yoktur: haber yokken ekranda hiçbir şey durmaz. Okuyucunun dinlediği bölge görünmez.' },
-    { topic: 'Hata hâli', text: 'Yarıda kalan iş `not-yet` tonuyla ve “Try again” işiyle verilir. Düzeltilmesi gereken hata `Alert` ile kalıcı yazılır.' },
+    { topic: 'Hata hâli', text: 'Yarıda kalan iş yetişkin ekranında `danger` tonuyla ve “Send again” gibi bir işle verilir, okunup kapatılana kadar bekler. Düzeltilmesi gereken hata `Alert` ile kalıcı yazılır.' },
   ],
   motion: {
     story: 'Live',
     moments: [
       { when: 'Gelince', what: 'Yukarıdan iner ve belirir.', tokens: ['motion.open', 'motion.fade'] },
-      { when: 'Gidince', what: 'Yukarı çıkar ve solar.', tokens: ['motion.close', 'motion.fade'] },
+      { when: 'Gidince', what: 'Yukarı çıkar ve solar. İnerken kapatılırsa bulunduğu yerden döner.', tokens: ['motion.close', 'motion.fade'] },
+      { when: 'Sırada haber varsa', what: 'Öndeki gidince sıradaki yukarıdan iner. İki haber üst üste durmaz.', tokens: ['motion.open', 'motion.fade'] },
       { when: 'Parmakla itince', what: 'Parmağı izler. Üçte biri gittiyse kapanır, yoksa yerine döner.', tokens: ['motion.open'] },
       { when: 'Azaltılmış harekette', what: 'Kaymaz, yerinde belirir ve solar.', tokens: ['motion.fade'] },
     ],

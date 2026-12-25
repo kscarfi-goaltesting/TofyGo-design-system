@@ -17,7 +17,7 @@ describe('ChildRow', () => {
     );
     await user.press(screen.getByRole('button', { name: /Deniz.*Finished London, yesterday/ }));
     expect(onPress).toHaveBeenCalledTimes(1);
-    expect(screen.onSound).toHaveBeenCalledWith('tap');
+    expect(screen.play).toHaveBeenCalledWith('tap');
   });
 
   it('seçilen satır söylenir, kapalı satır iş yapmaz', async () => {

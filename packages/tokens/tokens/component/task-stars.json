@@ -30,7 +30,7 @@
     },
     "rise": {
       "$type": "dimension",
-      "$description": "Büyük boyda ortadaki iki yıldız kalkar: patinin parmakları gibi",
+      "$description": "Büyük boyda ortadaki iki yıldız kalkar: amblemin parçaları gibi",
       "sm": {
         "$value": {
           "value": 0,

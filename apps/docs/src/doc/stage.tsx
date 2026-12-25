@@ -1,20 +1,49 @@
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
-import { SegmentedControl } from '@tofygo/react';
-import { useDocGlobals, usePlatform, type DocGlobals } from './scope.tsx';
+import { SegmentedControl } from '@ds/react';
+import { useDocGlobals, useOtherBrand, usePlatform, type DocGlobals } from './scope.tsx';
 import { LiveView, type LiveStory } from './story.tsx';
 
-/** Native önizleme yayında aynı adresin `native/` klasöründedir; geliştirirken kendi sunucusundadır. */
-const nativeBase = import.meta.env.DEV ? 'http://127.0.0.1:6007/' : '../native/';
+/** Native önizleme yayında aynı adresin `native/` klasöründedir; geliştirirken kendi sunucusundadır. Öbür markalar `marka/<ad>/` altındadır. */
+const folder = (platform: 'storybook' | 'native', { brand = __BRAND__ }: DocGlobals): string => {
+  if (brand !== __BRAND__) return `../marka/${brand}/${platform}/`;
+  if (platform === 'storybook') return './';
+  return import.meta.env.DEV ? 'http://127.0.0.1:6007/' : '../native/';
+};
+const globalsText = (keys: readonly (keyof DocGlobals)[], globals: DocGlobals): string => keys.filter((key) => globals[key] !== undefined).map((key) => `${key}:${globals[key]}`).join(';');
 
 /** Web hikâyesinin tek başına açılan adresi. Araç çubuğundaki bütün ayarları taşır. */
-export const webUrl = (id: string, globals: DocGlobals): string =>
-  `./iframe.html?id=${id}&viewMode=story&example=1&globals=${(['theme', 'audience', 'contrast', 'motion', 'locale', 'sight', 'text'] as const).map((key) => `${key}:${globals[key]}`).join(';')}`;
+export const webUrl = (id: string, globals: DocGlobals, args: Record<string, unknown> = {}): string =>
+  `${folder('storybook', globals)}iframe.html?id=${id}&viewMode=story&example=1&globals=${globalsText(['theme', 'audience', 'contrast', 'motion', 'locale', 'sight', 'text', 'sound'], globals)}${argsText(args)}`;
 
 const encode = (value: unknown) => (typeof value === 'boolean' ? `!${value}` : encodeURIComponent(String(value)));
-export function nativeUrl(id: string, globals: DocGlobals, args: Record<string, unknown> = {}): string {
+function argsText(args: Record<string, unknown>): string {
   const pairs = Object.entries(args).filter(([, value]) => ['string', 'number', 'boolean'].includes(typeof value));
-  const settings = Object.entries(globals).filter(([key]) => ['theme', 'audience', 'contrast', 'motion', 'locale'].includes(key));
-  return `${nativeBase}iframe.html?id=${id}&viewMode=story&example=1&globals=${settings.map(([key, value]) => `${key}:${value}`).join(';')}${pairs.length ? `&args=${pairs.map(([key, value]) => `${key}:${encode(value)}`).join(';')}` : ''}`;
+  return pairs.length ? `&args=${pairs.map(([key, value]) => `${key}:${encode(value)}`).join(';')}` : '';
+}
+export const nativeUrl = (id: string, globals: DocGlobals, args: Record<string, unknown> = {}): string =>
+  `${folder('native', globals)}iframe.html?id=${id}&viewMode=story&example=1&globals=${globalsText(['theme', 'audience', 'contrast', 'motion', 'locale', 'sound'], globals)}${argsText(args)}`;
+
+/** Başka markanın canlı örneği: kendi derlemesinden gelir, boyu içeriğine uyar. */
+export function OtherBrand({ id, args, theme, audience, title }: { id: string; args?: Record<string, unknown> | undefined; theme?: DocGlobals['theme'] | undefined; audience?: DocGlobals['audience'] | undefined; title: string }) {
+  const globals = useDocGlobals();
+  const [height, setHeight] = useState(240);
+  const watch = useRef<ResizeObserver>(undefined);
+  useEffect(() => () => watch.current?.disconnect(), []);
+  const fit = (frame: HTMLIFrameElement) => {
+    // Hikâye çerçeve yüklendikten sonra çizilir; boyu değiştikçe çerçeve de değişir.
+    const root = frame.contentDocument?.querySelector('#storybook-root');
+    if (!root) return;
+    watch.current?.disconnect();
+    watch.current = new ResizeObserver(() => setHeight(Math.ceil(root.getBoundingClientRect().height) || 240));
+    watch.current.observe(root);
+  };
+  if (import.meta.env.DEV)
+    return (
+      <p className="doc-brand-note">
+        Geliştirirken her marka ayrı açılır: <code className="doc-code">BRAND={globals.brand} pnpm storybook</code>
+      </p>
+    );
+  return <iframe className="doc-brand-frame" style={{ blockSize: `${height}px` } as CSSProperties} src={webUrl(id, { ...globals, theme: theme ?? globals.theme, audience: audience ?? globals.audience }, args)} title={title} loading="lazy" onLoad={(event) => fit(event.currentTarget)} />;
 }
 
 /** React Native bileşeninin önizlemesi, telefon genişliğinde. Görünüşü gösterir; kanıt cihaz görüntüsüdür. */
@@ -49,21 +78,68 @@ export interface StageProps {
   /** Genişliği değiştirilebilen sahne: bileşenin kabına uyduğunu gösterir. */
   resizable?: boolean | undefined;
   audience?: DocGlobals['audience'] | undefined;
+  /** Canlı örneğin üstünü örten katman: token izi. Yalnızca web örneğinde ve ilk temada durur. */
+  cover?: ReactNode;
   /** Sahnenin altındaki parça: prop paneli. */
   children?: ReactNode;
   label: string;
 }
 
+/** Asılı katmanın altında kalan boşluk, px. */
+const breath = 16;
+
 /** Canlı örnek. Platform, tema ve genişlik buradan değişir; sayfanın geri kalanı değişmez. */
-export function Stage({ story, args, native = true, web = true, resizable, audience, children, label }: StageProps) {
+export function Stage({ story, args, native = true, web = true, resizable, audience, cover, children, label }: StageProps) {
   const globals = useDocGlobals();
   const [platform, setPlatform] = usePlatform({ web, native });
+  const other = useOtherBrand();
   const [theme, setTheme] = useState<string>('');
   const [width, setWidth] = useState<number | null>(null);
   const shown = theme || globals.theme;
   const themes = shown === 'both' ? (['light', 'dark'] as const) : ([shown as DocGlobals['theme']] as const);
+  const views = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    // Açık başlayan katman (tanıtım balonu) yer kaplamaz. Altındaki panelin üstüne binmesin diye sahne onun kadar uzar.
+    const hold = () => {
+      for (const live of views.current?.querySelectorAll<HTMLElement>('.doc-live') ?? []) {
+        const held = parseFloat(live.style.getPropertyValue('--doc-hang')) || 0;
+        const ends = [...live.querySelectorAll(':popover-open')].map((layer) => layer.getBoundingClientRect().bottom);
+        const over = Math.ceil(Math.max(0, ...ends) - live.getBoundingClientRect().bottom + held);
+        if (over > held) live.style.setProperty('--doc-hang', `${over + breath}px`);
+      }
+    };
+    const frame = requestAnimationFrame(hold);
+    const late = [400, 1200].map((wait) => window.setTimeout(hold, wait));
+    // Sonradan açılan katman da yer ister. `toggle` köpürmez, yakalanır.
+    const stage = views.current;
+    stage?.addEventListener('toggle', hold, true);
+    return () => {
+      stage?.removeEventListener('toggle', hold, true);
+      cancelAnimationFrame(frame);
+      late.forEach((timer) => window.clearTimeout(timer));
+    };
+  }, [shown, platform]);
   return (
     <figure className="doc-stage" aria-label={label}>
+      <div ref={views} className="doc-stage__views" data-count={themes.length}>
+        {themes.map((name, index) =>
+          platform === 'native' ? (
+            <Phone key={name} id={story.id} args={args} theme={name} audience={story.audience ?? audience} title={`${label}, native`} />
+          ) : other ? (
+            <OtherBrand key={name} id={story.id} args={args} theme={name} audience={story.audience ?? audience} title={`${label}, ${other.name}`} />
+          ) : resizable ? (
+            <Resizable key={name} width={width} onWidth={setWidth}>
+              <LiveView story={story} args={args} theme={name} audience={audience} />
+              {index === 0 && cover}
+            </Resizable>
+          ) : (
+            <div key={name} className="doc-stage__view">
+              <LiveView story={story} args={args} theme={name} audience={audience} />
+              {index === 0 && cover}
+            </div>
+          ),
+        )}
+      </div>
       <div className="doc-stage__bar">
         {web && native && (
           <SegmentedControl
@@ -95,21 +171,6 @@ export function Stage({ story, args, native = true, web = true, resizable, audie
             { value: 'both', label: 'İkisi' },
           ]}
         />
-      </div>
-      <div className="doc-stage__views" data-count={themes.length}>
-        {themes.map((name) =>
-          platform === 'native' ? (
-            <Phone key={name} id={story.id} args={args} theme={name} audience={story.audience ?? audience} title={`${label}, native`} />
-          ) : resizable ? (
-            <Resizable key={name} width={width} onWidth={setWidth}>
-              <LiveView story={story} args={args} theme={name} audience={audience} />
-            </Resizable>
-          ) : (
-            <div key={name} className="doc-stage__view">
-              <LiveView story={story} args={args} theme={name} audience={audience} />
-            </div>
-          ),
-        )}
       </div>
       {children}
     </figure>

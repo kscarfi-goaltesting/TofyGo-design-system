@@ -3,11 +3,11 @@
  * Görselin yerine gelen yazı sığmazsa çerçeve uzar, yazı kesilmez. Oranı bu yüzden içerideki boş parça taşır:
  * Safari `aspect-ratio` verilen kabı içeriğiyle uzatmaz.
  */
-.tg-image {
+.ds-image {
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  container: tg / inline-size;
+  container: ds / inline-size;
   inline-size: 100%;
   overflow: clip;
   border-radius: var(--_radius);
@@ -17,81 +17,81 @@
   --_art: 0;
 }
 
-.tg-image:where([data-corner='inner']) {
-  --_radius: var(--tg-image-radius-inner);
+.ds-image:where([data-corner='inner']) {
+  --_radius: var(--ds-image-radius-inner);
 }
 
-.tg-image:where([data-corner='card']) {
-  --_radius: var(--tg-image-radius-card);
+.ds-image:where([data-corner='card']) {
+  --_radius: var(--ds-image-radius-card);
 }
 
-.tg-image:where([data-fit='contain']) {
+.ds-image:where([data-fit='contain']) {
   --_fit: contain;
 }
 
-.tg-image:where([data-state='ready']) {
+.ds-image:where([data-state='ready']) {
   --_ground: 0;
   --_art: 1;
 }
 
 /* İlk görünen görsel saklanmaz: sunucudan gelen sayfada betik yüklenmeden de görünür. */
-.tg-image:where([data-state='loading'][data-priority]) {
+.ds-image:where([data-state='loading'][data-priority]) {
   --_art: 1;
 }
 
-.tg-image::after {
+.ds-image::after {
   content: '';
   aspect-ratio: var(--_ratio);
 }
 
-.tg-image::after,
-.tg-image__fallback {
+.ds-image::after,
+.ds-image__fallback {
   grid-area: 1 / 1;
 }
 
 /* Beklerken düz bir yüzey. Görsel gelince silinir: saydam çizim kartın kendi zemininde durur. */
-.tg-image::before {
+.ds-image::before {
   content: '';
   position: absolute;
   inset: 0;
-  background-color: var(--tg-image-fill);
+  background-color: var(--ds-image-fill);
   opacity: var(--_ground);
-  transition: opacity var(--tg-motion-fade);
+  transition: opacity var(--ds-motion-fade);
 }
 
-.tg-image__art {
+.ds-image__art {
   position: absolute;
   inset: 0;
   inline-size: 100%;
   block-size: 100%;
   object-fit: var(--_fit);
   opacity: var(--_art);
-  transition: opacity var(--tg-motion-fade);
+  transition: opacity var(--ds-motion-fade);
   /* Uzun basınca tarayıcının "kaydet, paylaş" menüsü çocuğun önüne çıkmaz. */
   -webkit-touch-callout: none;
 }
 
-.tg-image__fallback {
+.ds-image__fallback {
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: var(--tg-image-padding);
-  color: var(--tg-image-text);
-  animation: tg-fade var(--tg-motion-fade) backwards;
+  padding: var(--ds-image-padding);
+  color: var(--ds-image-text);
+  animation: ds-fade var(--ds-motion-fade) backwards;
 }
 
 /* Kap sorgusu bileşenin token'ını okuyamaz. Çerçeve `icon-from`dan darsa bu hesap sıfıra iner, ikonun yeri yazıya kalır. */
-.tg-image__icon {
+.ds-image__icon {
   flex: none;
-  block-size: clamp(0px, (100cqi - var(--tg-image-icon-from)) * 99, var(--tg-size-icon-sm) + var(--tg-image-gap));
+  block-size: clamp(0px, (100cqi - var(--ds-image-icon-from)) * 99, var(--ds-size-icon-sm) + var(--ds-image-gap));
   overflow: hidden;
 }
 
 @media (forced-colors: active) {
-  .tg-image:where([data-state='empty']) {
-    outline: var(--tg-line-width-control) solid CanvasText;
-    outline-offset: calc(-1 * var(--tg-line-width-control));
+  .ds-image:where([data-state='empty']) {
+    outline: var(--ds-line-width-control) solid CanvasText;
+    outline-offset: calc(-1 * var(--ds-line-width-control));
   }
 }

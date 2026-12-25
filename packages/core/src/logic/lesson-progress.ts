@@ -1,5 +1,5 @@
 import { useHighest } from './monotonic.ts';
-import { clampNumber } from './number-input.ts';
+import { clampNumber } from './number.ts';
 
 /** Ders ilerlemesinin görünen hâli. */
 export interface LessonProgressState {

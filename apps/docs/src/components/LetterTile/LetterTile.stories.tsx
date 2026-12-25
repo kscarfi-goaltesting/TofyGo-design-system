@@ -1,5 +1,5 @@
-import { letterTileSizes, letterTileStatuses } from '@tofygo/core';
-import { LetterTile, Stack } from '@tofygo/ui';
+import { letterTileSizes, letterTileStatuses } from '@ds/core';
+import { LetterTile, Stack } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const meta = {

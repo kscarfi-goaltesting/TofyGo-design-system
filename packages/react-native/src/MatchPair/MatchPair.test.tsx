@@ -1,5 +1,5 @@
 import { act, userEvent, within } from '@testing-library/react-native';
-import type { MatchPairItem } from '@tofygo/core';
+import type { MatchPairItem } from '@ds/core';
 import { AccessibilityInfo } from 'react-native';
 import { render } from '../../test/render.tsx';
 import { MatchPair } from './MatchPair.tsx';
@@ -23,13 +23,13 @@ describe('MatchPair', () => {
   it('dokun ve dokun: çiftler yeşil kalır, oyun biter', async () => {
     const onMatch = jest.fn();
     const onDone = jest.fn();
-    const { getByLabelText, getByText, onSound } = await render(<MatchPair label="Match the words" left={left} right={right} onMatch={onMatch} onDone={onDone} />);
+    const { getByLabelText, getByText, play } = await render(<MatchPair label="Match the words" left={left} right={right} onMatch={onMatch} onDone={onDone} />);
     const [l, r] = [within(getByLabelText('Left side')), within(getByLabelText('Right side'))];
     await user.press(l.getByRole('button', { name: 'key' }));
     expect(say).toHaveBeenLastCalledWith('Picked: key. Now pick its pair.', expect.anything());
     await user.press(r.getByRole('button', { name: 'key' }));
     expect(onMatch).toHaveBeenCalledWith('key');
-    expect(onSound.mock.calls.map(([sound]) => sound)).toEqual(['select', 'match']);
+    expect(play.mock.calls.map(([sound]) => sound)).toEqual(['select', 'match']);
     expect(l.getByRole('button', { name: /^key, / })).toBeDisabled();
     await user.press(r.getByRole('button', { name: 'tea' }));
     await user.press(l.getByRole('button', { name: 'tea' }));
@@ -38,7 +38,7 @@ describe('MatchPair', () => {
   });
 
   it('eşleşmeyen ikili sessizce kapanır', async () => {
-    const { getByLabelText, getByText, onSound } = await render(<MatchPair label="Match the words" left={left} right={right} />);
+    const { getByLabelText, getByText, play } = await render(<MatchPair label="Match the words" left={left} right={right} />);
     const [l, r] = [within(getByLabelText('Left side')), within(getByLabelText('Right side'))];
     await user.press(l.getByRole('button', { name: 'key' }));
     await user.press(r.getByRole('button', { name: 'tea' }));
@@ -46,7 +46,7 @@ describe('MatchPair', () => {
     await act(() => jest.advanceTimersByTime(1500));
     expect(l.getByRole('button', { name: 'key' })).toBeTruthy();
     expect(getByText('Not a pair yet.')).toBeTruthy();
-    expect(onSound.mock.calls).toEqual([['select']]);
+    expect(play.mock.calls).toEqual([['select']]);
   });
 
   it('kelimeler İngilizce okunur, sütun klavye ipucunu taşır', async () => {

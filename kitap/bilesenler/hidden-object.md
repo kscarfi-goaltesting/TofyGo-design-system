@@ -1,7 +1,7 @@
 ---
 description: "Gizli nesne oyunu: çocuk adını okuduğu nesneyi şehrin sahnesinde bulur."
 icon: gamepad
-tone: mint
+tone: success
 keywords:
   - "HiddenObject"
   - "gizli nesne bulma"
@@ -64,7 +64,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/hidden-object/clear-things-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/hidden-object/clear-things-yap.webp" alt="Yap: Nesneler sahnede kolayca seçiliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/hidden-object/clear-things-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/hidden-object/clear-things-yap.png" alt="Yap: Nesneler sahnede kolayca seçiliyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Nesneler sahnede kolayca seçiliyor.
@@ -74,7 +74,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/hidden-object/clear-things-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/hidden-object/clear-things-yapma.webp" alt="Yapma: Pencere gibi sahnede defalarca geçen bir şey aranıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/hidden-object/clear-things-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/hidden-object/clear-things-yapma.png" alt="Yapma: Pencere gibi sahnede defalarca geçen bir şey aranıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Pencere gibi sahnede defalarca geçen bir şey aranıyor.
@@ -88,7 +88,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/hidden-object/few-objects-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/hidden-object/few-objects-yap.webp" alt="Yap: Bir sahnede üç dört nesne var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/hidden-object/few-objects-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/hidden-object/few-objects-yap.png" alt="Yap: Bir sahnede üç dört nesne var."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Bir sahnede üç dört nesne var.
@@ -98,7 +98,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/hidden-object/few-objects-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/hidden-object/few-objects-yapma.webp" alt="Yapma: Bir sahnede dokuz nesne var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/hidden-object/few-objects-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/hidden-object/few-objects-yapma.png" alt="Yapma: Bir sahnede dokuz nesne var."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Bir sahnede dokuz nesne var.
@@ -112,7 +112,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/hidden-object/one-word-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/hidden-object/one-word-yap.webp" alt="Yap: Listede tek kelime yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/hidden-object/one-word-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/hidden-object/one-word-yap.png" alt="Yap: Listede tek kelime yazıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Listede tek kelime yazıyor.
@@ -122,7 +122,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/hidden-object/one-word-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/hidden-object/one-word-yapma.webp" alt="Yapma: Listede nesnenin yeri de yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/hidden-object/one-word-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/hidden-object/one-word-yapma.png" alt="Yapma: Listede nesnenin yeri de yazıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Listede nesnenin yeri de yazıyor.
@@ -138,7 +138,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/hidden-object/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/hidden-object/parcalar.webp" alt="HiddenObject bileşeninin numaralı parçaları: 1 Sahne, 2 Cümle, 3 Kalan, 4 Nesne listesi"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/hidden-object/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/hidden-object/parcalar.png" alt="HiddenObject bileşeninin numaralı parçaları: 1 Sahne, 2 Cümle, 3 Kalan, 4 Nesne listesi"></picture></figure>
 
 {% endcolumn %}
 
@@ -341,7 +341,7 @@ export default function Example() {
 | `label` (zorunlu) | `string` |  | Oyunun adı: "Find the objects". |
 | `alt` (zorunlu) | `string` |  | Sahneyi anlatan cümle. |
 | `objects` (zorunlu) | `readonly HiddenObjectTarget[]` |  | Aranan nesneler ve yerleri. |
-| `scene` | `'cairo' \| 'istanbul' \| 'lisbon' \| 'london' \| 'new-york' \| 'rio' \| 'seoul' \| 'tokyo' \| 'night-train' \| 'world-map'` |  | TofyGo'nun sahnesi. |
+| `scene` | `'cairo' \| 'istanbul' \| 'lisbon' \| 'london' \| 'new-york' \| 'rio' \| 'seoul' \| 'tokyo' \| 'night-train' \| 'world-map'` |  | Nesnelerin saklandığı hazır çizim: `istanbul`, `night-train`. |
 | `source` | `ImageSource` |  | Sahne yerine kendi görseliniz. |
 | `onFound` | `(id: string) => void` |  | Bir nesne bulununca kimliğiyle çalışır. |
 | `onDone` | `() => void` |  | Hepsi bulununca çalışır. |
@@ -387,8 +387,8 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `hidden-object.item.border.hint` | açık `#765e04`, koyu `#ffd966` | `border.not-yet` |
 | `hidden-object.item.border.target` | açık `#8350da`, koyu `#b596e9` | `border.selected` |
 | `hidden-object.item.fill.default` | açık `#ffffff`, koyu `#2f1d52` | `surface.default` |
-| `hidden-object.item.fill.found` | açık `#c8f0d0`, koyu `#194829` | `fill.correct.subtle` |
-| `hidden-object.item.fill.hint` | açık `#ffecb3`, koyu `#4f390f` | `fill.not-yet.subtle` |
+| `hidden-object.item.fill.found` | `#c8f0d0` | `fill.correct.subtle` |
+| `hidden-object.item.fill.hint` | `#ffecb3` | `fill.not-yet.subtle` |
 | `hidden-object.item.fill.pressed` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
 | `hidden-object.item.fill.target` | açık `#efe8fb`, koyu `#4a3175` | `surface.selected` |
 | `hidden-object.item.gap` | 8 px | `space.xs` |
@@ -413,9 +413,9 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `hidden-object.ring.radius` | 16 px | `radius.control.md` |
 | `hidden-object.stage-height` | 96 px |  |
 | `hidden-object.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
+| `hidden-object.trace.emblem` | 24 px |  |
 | `hidden-object.trace.fill` | `#241640` | `surface.media` |
 | `hidden-object.trace.ink` | `#ffffff` | `text.on-media` |
-| `hidden-object.trace.paw` | 24 px |  |
 | `hidden-object.trace.size` | 40 px |  |
 
 </details>
@@ -424,4 +424,4 @@ Doğrudan okuduğu anlamsal değerler: `delay.answer` `line-width.control` `line
 
 ## Yakın bileşenler
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>TofyStage</strong></td><td>Tofy’nin sahnesi: on altı hareketinden birini bir kez oynatır ya da onu on bir pozdan birinde tutar.</td><td><a href="tofy-stage.md">tofy-stage.md</a></td><td></td></tr><tr><td><strong>MatchPair</strong></td><td>Eşleme oyunu: çocuk soldaki çizime, sonra sağdaki kelimeye dokunur.</td><td><a href="match-pair.md">match-pair.md</a></td><td></td></tr><tr><td><strong>GameCard</strong></td><td>Oyun seçme kartı: tek renkli büyük yüzey, köşeden taşan pati izi ve oyunun adı.</td><td><a href="game-card.md">game-card.md</a></td><td></td></tr><tr><td><strong>Image</strong></td><td>Yerini baştan ayıran, gelmezse yerine ne olduğunu yazan görsel.</td><td><a href="image.md">image.md</a></td><td></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>CharacterStage</strong></td><td>Tofy’nin sahnesi: on altı hareketinden birini bir kez oynatır ya da onu on bir pozdan birinde tutar.</td><td><a href="character-stage.md">character-stage.md</a></td><td></td></tr><tr><td><strong>MatchPair</strong></td><td>Eşleme oyunu: çocuk soldaki çizime, sonra sağdaki kelimeye dokunur.</td><td><a href="match-pair.md">match-pair.md</a></td><td></td></tr><tr><td><strong>GameCard</strong></td><td>Oyun seçme kartı: tek renkli büyük yüzey, köşeden taşan pati izi ve oyunun adı.</td><td><a href="game-card.md">game-card.md</a></td><td></td></tr><tr><td><strong>Image</strong></td><td>Yerini baştan ayıran, gelmezse yerine ne olduğunu yazan görsel.</td><td><a href="image.md">image.md</a></td><td></td></tr></tbody></table>

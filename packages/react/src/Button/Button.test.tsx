@@ -1,6 +1,6 @@
 import { userEvent } from 'vitest/browser';
-import { controlSizes, resetWarnings } from '@tofygo/core';
-import { ListenIcon } from '@tofygo/icons';
+import { ControlGroupContext, controlSizes, FormContext, resetWarnings, type FormScope } from '@ds/core';
+import { ListenIcon, TrashIcon } from '@ds/icons';
 import { describe, expect, it, vi } from 'vitest';
 import { expectNoAxeProblems, render, touchSize } from '../../test/render.tsx';
 import { Button } from './Button.tsx';
@@ -10,19 +10,18 @@ const heights = { xs: 32, sm: 40, md: 48, lg: 56, xl: 64 };
 describe('Button', () => {
   it('dokunuş, Boşluk ve Enter aynı işi yapar, sesi ve titreşimi ister', async () => {
     const onPress = vi.fn();
-    const { getByRole, onSound, onHaptic } = await render(<Button onPress={onPress}>Continue</Button>);
+    const { getByRole, play } = await render(<Button onPress={onPress}>Continue</Button>);
     await getByRole('button', { name: 'Continue' }).click();
     await userEvent.keyboard(' ');
     await userEvent.keyboard('{Enter}');
     expect(onPress).toHaveBeenCalledTimes(3);
-    expect(onSound.mock.calls).toEqual([['button'], ['button'], ['button']]);
-    expect(onHaptic).toHaveBeenLastCalledWith('press');
+    expect(play.mock.calls).toEqual([['press'], ['press'], ['press']]);
   });
 
   it('ikincil buton hafif ses ister', async () => {
-    const { getByRole, onSound } = await render(<Button variant="secondary">Listen</Button>);
+    const { getByRole, play } = await render(<Button variant="secondary">Listen</Button>);
     await getByRole('button').click();
-    expect(onSound).toHaveBeenCalledExactlyOnceWith('tap');
+    expect(play).toHaveBeenCalledExactlyOnceWith('tap');
   });
 
   it('kapalıyken okunur ve odaklanır ama basılmaz', async () => {
@@ -41,7 +40,7 @@ describe('Button', () => {
     const onSubmit = vi.fn((event: Event) => event.preventDefault());
     const { container, getByRole } = await render(
       <form>
-        <Button type="submit" disabled>
+        <Button submit disabled>
           Send
         </Button>
       </form>,
@@ -49,6 +48,28 @@ describe('Button', () => {
     container.querySelector('form')!.addEventListener('submit', onSubmit);
     await getByRole('button').click({ force: true });
     expect(onSubmit).not.toHaveBeenCalled();
+  });
+
+  it('form kaydederken yalnız gönder butonu bekler', async () => {
+    const scope = { errors: {}, saving: true, submit: () => {}, register: () => () => {}, report: () => () => {}, focus: () => false, changed: () => {} } satisfies FormScope;
+    const { getByRole } = await render(
+      <FormContext value={scope}>
+        <Button submit>Save</Button>
+        <Button variant="quiet">Cancel</Button>
+      </FormContext>,
+    );
+    await expect.element(getByRole('button', { name: 'Save' })).toHaveAttribute('aria-disabled', 'true');
+    await expect.element(getByRole('button', { name: 'Save' })).toHaveAttribute('data-loading');
+    await expect.element(getByRole('button', { name: 'Cancel' })).not.toHaveAttribute('aria-disabled');
+  });
+
+  it('grubun boyu butonun kendi boyunun önüne geçer', async () => {
+    const { getByRole } = await render(
+      <ControlGroupContext value={{ shape: 'rounded', size: 'sm' }}>
+        <Button size="xl">Save</Button>
+      </ControlGroupContext>,
+    );
+    expect(getByRole('button').element().getBoundingClientRect().height).toBe(heights.sm);
   });
 
   it('iş sürerken basılmaz, durumunu söyler', async () => {
@@ -75,7 +96,7 @@ describe('Button', () => {
         <Button variant="secondary">Listen</Button>
         <Button variant="quiet">Skip</Button>
         <Button variant="accent">Press</Button>
-        <Button variant="critical">Delete</Button>
+        <Button variant="danger" icon={TrashIcon}>Delete</Button>
         <Button disabled>Continue</Button>
         <Button loading>Save</Button>
       </>,
@@ -83,14 +104,14 @@ describe('Button', () => {
     await expectNoAxeProblems(container);
   });
 
-  it('çocuk ekranında "xs" ve "critical" geliştiriciyi bir kez uyarır, yetişkin ekranında susar', async () => {
+  it('çocuk ekranında "xs" ve "danger" geliştiriciyi bir kez uyarır, yetişkin ekranında susar', async () => {
     resetWarnings();
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
     const both = (
       <>
         <Button size="xs">Edit</Button>
         <Button size="xs">Copy</Button>
-        <Button variant="critical">Delete</Button>
+        <Button variant="danger" icon={TrashIcon}>Delete</Button>
       </>
     );
     await render(both, { audience: 'adult' });

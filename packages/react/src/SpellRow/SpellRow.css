@@ -1,60 +1,60 @@
-.tg-spell-row {
+.ds-spell-row {
   position: relative;
   isolation: isolate;
   display: flex;
   flex-direction: column;
-  gap: var(--tg-spell-row-gap);
+  gap: var(--ds-spell-row-gap);
   align-items: center;
   inline-size: 100%;
-  max-inline-size: var(--tg-spell-row-max-width);
+  max-inline-size: var(--ds-spell-row-max-width);
   min-inline-size: 0;
-  color: var(--tg-spell-row-text);
+  color: var(--ds-spell-row-text);
 }
 
 /* Süre köşede ve sakindir: ileri sayar, hiçbir şeyi kısıtlamaz. */
-.tg-spell-row__time {
+.ds-spell-row__time {
   display: inline-flex;
-  gap: var(--tg-spell-row-time-gap);
+  gap: var(--ds-spell-row-time-gap);
   align-items: center;
   align-self: flex-end;
-  font: var(--tg-spell-row-time);
+  font: var(--ds-spell-row-time);
   font-variant-numeric: tabular-nums;
 }
 
-.tg-spell-row__word {
+.ds-spell-row__word {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--tg-spell-row-line-gap) var(--tg-spell-row-word-gap);
+  gap: var(--ds-spell-row-line-gap) var(--ds-spell-row-word-gap);
   justify-content: center;
 }
 
-.tg-spell-row__part {
+.ds-spell-row__part {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--tg-spell-row-line-gap) var(--tg-spell-row-letter-gap);
+  gap: var(--ds-spell-row-line-gap) var(--ds-spell-row-letter-gap);
   justify-content: center;
 }
 
-.tg-spell-row__tray {
+.ds-spell-row__tray {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--tg-spell-row-letter-gap);
+  gap: var(--ds-spell-row-letter-gap);
   justify-content: center;
 }
 
 /* Cümlenin yeri hep hazırdır: gelince ekran kaymaz. */
-.tg-spell-row__message {
+.ds-spell-row__message {
   align-self: stretch;
   min-block-size: 1lh;
   margin: 0;
-  font: var(--tg-spell-row-message);
+  font: var(--ds-spell-row-message);
   text-align: center;
   text-wrap: balance;
 }
 
-.tg-spell-row__message > :where(span:not(.tg-hidden)) {
+.ds-spell-row__message > :where(span:not(.ds-hidden)) {
   display: block;
   animation:
-    tg-rise var(--tg-motion-open) both,
-    tg-fade var(--tg-motion-fade) both;
+    ds-rise var(--ds-motion-open) both,
+    ds-fade var(--ds-motion-fade) both;
 }

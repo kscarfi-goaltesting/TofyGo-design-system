@@ -1,5 +1,6 @@
 import { createContext, useContext, useMemo, type ReactNode } from 'react';
 import { localeTag, type Locale } from '../logic/locale.ts';
+import { brandTexts } from './brand.ts';
 import type { Messages } from './en.ts';
 import type { Texts } from './texts.ts';
 
@@ -33,7 +34,7 @@ const written = new WeakMap<object, WeakMap<object, object>>();
 
 /** Bileşenin geçerli dildeki metni, uygulamanın değişiklikleriyle. */
 export function textsFor<Group extends keyof Messages>(texts: Texts<Group>, { locale, overrides }: LocaleValue): Messages[Group] {
-  const base = texts[locale];
+  const base = brandTexts(texts, locale);
   const changes = overrides?.[texts.group];
   if (!changes) return base;
   const known = written.get(changes) ?? new WeakMap<object, object>();

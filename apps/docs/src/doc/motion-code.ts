@@ -21,11 +21,11 @@ export const split = (web: string): { css: string; jsx: string } => {
 export const nativeSetup = (code: string): string => {
   const helpers = ['animate', 'fade', 'fadeOut', 'rise', 'settleFrom', 'slideUp', 'transition', 'transitions'].filter((name) => new RegExp(`\\b${name}\\b`).test(code));
   const keyframes = /\bKeyframes\b/.test(code);
-  const parts = ['Icon', 'ProgressBar', 'Spinner', 'TofyStage'].filter((name) => code.includes(`<${name} `));
+  const parts = ['Icon', 'ProgressBar', 'Spinner', 'CharacterStage'].filter((name) => code.includes(`<${name} `));
   return [
     code.includes('Animated.') && "import Animated from 'react-native-reanimated';",
-    code.includes('{StarIcon}') && "import { StarIcon } from '@tofygo/icons';",
-    `import { ${[...parts, ...helpers, ...(/\bt\./.test(code) ? ['useTokens'] : []), ...(keyframes ? ['type Keyframes'] : [])].join(', ')} } from '@tofygo/react-native';`,
+    code.includes('{StarIcon}') && "import { StarIcon } from '@ds/icons';",
+    `import { ${[...parts, ...helpers, ...(/\bt\./.test(code) ? ['useTokens'] : []), ...(keyframes ? ['type Keyframes'] : [])].join(', ')} } from '@ds/react-native';`,
     /\bt\./.test(code) && '\nconst t = useTokens(); // bileşenin içinde',
   ]
     .filter(Boolean)
@@ -38,12 +38,12 @@ const recipes: [token: RegExp, recipe: string][] = [
   [/^motion\.flip/, 'kart'],
   [/^motion\.progress$/, 'cubuk'],
   [/^motion\.sheet$/, 'panel'],
-  [/^(?:motion\.paw-|delay\.(?:toe|letter|bar)$)/, 'sirayla'],
+  [/^(?:motion\.emblem-|delay\.(?:segment|letter|bar)$)/, 'sirayla'],
 ];
 export const recipeNames: Record<string, string> = { damga: 'Damganın basması', kart: 'Kartın dönmesi', cubuk: 'Çubuğun dolması', panel: 'Alttan gelen panel', sirayla: 'Sırayla gelme' };
 
 const camel = (id: string) => `t.${id.replace(/-(\w)/g, (_, letter: string) => letter.toUpperCase())}`;
-const css = (id: string) => `var(--tg-${id.replace('.', '-')})`;
+const css = (id: string) => `var(--ds-${id.replace('.', '-')})`;
 const block = (selector: string, lines: string[]) => `${selector} {\n${lines.map((line) => line && `  ${line}`).join('\n')}\n}`;
 const view = (...style: string[]) => (style.length === 1 ? `<Animated.View style={${style[0]}} />` : `<Animated.View\n  style={[\n${style.map((line) => `    ${line},`).join('\n')}\n  ]}\n/>`);
 
@@ -64,11 +64,11 @@ export function momentCode(component: string, { what, tokens }: Moment): MomentC
   /** Belirme, aynı öğenin gelişine katılır. */
   const enter = (selector: string, frames: string, from: string, id: string) => {
     used ||= has('motion.fade');
-    web.push(block(selector, has('motion.fade') ? ['animation:', `  ${frames} ${css(id)} backwards,`, `  tg-fade ${css('motion.fade')} backwards;`, ...wait] : [`animation: ${frames} ${css(id)} backwards;`, ...wait]));
+    web.push(block(selector, has('motion.fade') ? ['animation:', `  ${frames} ${css(id)} backwards,`, `  ds-fade ${css('motion.fade')} backwards;`, ...wait] : [`animation: ${frames} ${css(id)} backwards;`, ...wait]));
     native.push(view(`animate([${from}, ${camel(id)}${late}]${has('motion.fade') ? `, [fade, t.motion.fade${late}]` : ''})`));
   };
   const arrive = (selector: string, id: string) => {
-    if (!side) return enter(selector, 'tg-rise', 'rise(t.offset.enter)', id);
+    if (!side) return enter(selector, 'ds-rise', 'rise(t.offset.enter)', id);
     used ||= has('motion.fade');
     const [offset, from] = side === 'X' ? [css('offset.enter'), 't.offset.enter'] : [`calc(${css('offset.enter')} * -1)`, '-t.offset.enter'];
     const fades = has('motion.fade');
@@ -85,7 +85,7 @@ export function momentCode(component: string, { what, tokens }: Moment): MomentC
     const frames = side === 'Y' ? `rise(${from})` : `{ from: { transform: [{ translateX: ${from} }] }, to: { transform: [{ translateX: 0 }] } }`;
     native.push(view(`animate([${frames}, ${camel(id)}]${fades ? ', [fade, t.motion.fade]' : ''})`));
   };
-  const settle = (part: string, id: string) => enter(`${name}__${part}`, 'tg-settle', 'settleFrom(t.scale.mark)', id);
+  const settle = (part: string, id: string) => enter(`${name}__${part}`, 'ds-settle', 'settleFrom(t.scale.mark)', id);
   /** Yeni yer, değişkenle verilir; geçiş yalnızca `transform` üstündedir. */
   const move = (part: string, id: string, axis: 'X' | 'Y' = 'X') => {
     const at = axis.toLowerCase();
@@ -141,7 +141,7 @@ export function momentCode(component: string, { what, tokens }: Moment): MomentC
   if (has('motion.slide')) {
     if (says(/alttan/)) {
       used = has('motion.fade');
-      web.push(block(name, ['animation:', `  tg-slide-up ${css('motion.slide')} backwards,`, `  tg-fade ${css('motion.fade')} backwards;`, ...wait]));
+      web.push(block(name, ['animation:', `  ds-slide-up ${css('motion.slide')} backwards,`, `  ds-fade ${css('motion.fade')} backwards;`, ...wait]));
       native.push(view(`animate([slideUp, t.motion.slide${late}], [fade, t.motion.fade${late}])`));
     } else move('marker', 'motion.slide');
   }
@@ -166,7 +166,7 @@ export function momentCode(component: string, { what, tokens }: Moment): MomentC
     }
   }
   if (has('motion.place') && recipe !== 'sirayla' && recipe !== 'damga') {
-    if (says(/alttan yerine/)) enter(`${name}__value`, 'tg-rise', 'rise(t.offset.enter)', 'motion.place');
+    if (says(/alttan yerine/)) enter(`${name}__value`, 'ds-rise', 'rise(t.offset.enter)', 'motion.place');
     else if (says(/kayar|uçar|adıma oturur|yerlerine|noktalı çizgi|geride kalıp|başa oturur/)) move('item', 'motion.place', says(/adıma|birbirinin/) ? 'X' : 'Y');
     else settle(has('motion.check') ? 'item' : 'mark', 'motion.place');
   }
@@ -177,7 +177,7 @@ export function momentCode(component: string, { what, tokens }: Moment): MomentC
       native.push('// İşaret eğik ve küçük gelir, düz oturur.\nconst press: Keyframes = {\n  from: { transform: [{ rotate: `${-t.tilt.mark}deg` }, { scale: t.scale.mark }] },\n  to: { transform: [{ rotate: \'0deg\' }, { scale: 1 }] },\n};\n\n' + view(`animate([press, t.motion.check${late}])`));
     } else settle('mark', 'motion.check');
   }
-  if (has('motion.notch')) enter(`${name}__notch`, 'tg-fade', 'fade', 'motion.notch');
+  if (has('motion.notch')) enter(`${name}__notch`, 'ds-fade', 'fade', 'motion.notch');
   if (has('motion.icon')) {
     if (says(/tekrar|sırayla/)) {
       web.push('<Icon icon={StarIcon} playing={playing} />');
@@ -207,16 +207,16 @@ export function momentCode(component: string, { what, tokens }: Moment): MomentC
     const both = says(/belirir (?:ve|ya da) (?:silinir|solar)/);
     const gone = both || (says(/silinir|solar/) && !says(/belir|gelir|gelip|oturur/));
     if (!gone || both) {
-      web.push(block(web.length ? `${name}__content` : name, [`animation: tg-fade ${css('motion.fade')} backwards;`]));
+      web.push(block(web.length ? `${name}__content` : name, [`animation: ds-fade ${css('motion.fade')} backwards;`]));
       native.push(view('animate([fade, t.motion.fade])'));
     }
     if (gone) {
-      web.push(block(`${name}${both ? '' : says(/Yazı/) ? '__label' : '__mark'}[data-closing]`, [`animation: tg-fade-out ${css('motion.fade')} forwards;`]));
+      web.push(block(`${name}${both ? '' : says(/Yazı/) ? '__label' : '__mark'}[data-closing]`, [`animation: ds-fade-out ${css('motion.fade')} forwards;`]));
       native.push(view('animate([fadeOut, t.motion.fade])'));
     }
   }
   if (tokens.some((id) => /^budget\.|^delay\.breath$/.test(id))) {
-    const stage = `<TofyStage motion="${component === 'tofy-stage' ? 'hello' : 'correct'}" playKey={count} />`;
+    const stage = `<CharacterStage motion="${component === 'character-stage' ? 'hello' : 'correct'}" playKey={count} />`;
     web.push(stage);
     native.push(stage);
   }

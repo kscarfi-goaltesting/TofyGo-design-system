@@ -1,5 +1,5 @@
 import { StyleSheet, View } from 'react-native';
-import type { AspectRatioProps as CoreAspectRatioProps } from '@tofygo/core';
+import type { AspectRatioProps as CoreAspectRatioProps } from '@ds/core';
 import { RowContext, useRowItem } from '../internal/container.tsx';
 import type { NativeProps } from '../internal/native-props.ts';
 

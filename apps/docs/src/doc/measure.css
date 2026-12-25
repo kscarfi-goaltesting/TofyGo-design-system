@@ -1,0 +1,146 @@
+/* Ölçü ve boşluk çizimi */
+.doc-measure {
+  display: grid;
+  gap: var(--ds-space-md);
+}
+
+.doc-measure__bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-xs) var(--ds-space-sm);
+  justify-content: space-between;
+  padding-block: var(--ds-space-sm) 0;
+}
+
+.doc-measure__stage {
+  position: relative;
+  overflow: clip;
+  padding-inline: var(--ds-space-md);
+  border: var(--ds-line-width-divider) solid var(--ds-border-divider);
+  border-radius: var(--ds-radius-card);
+  background-color: var(--ds-surface-canvas);
+}
+
+/* Telefonda sahnenin payı çizime verilir. */
+@container doc not (min-width: token(breakpoint.md)) {
+  .doc-measure__stage {
+    padding-inline: var(--ds-space-xs);
+  }
+
+  .doc-measure__bar {
+    padding-inline: var(--ds-space-xs);
+  }
+}
+
+.doc-measure__stage[data-measuring] * {
+  transition: none !important;
+}
+
+.doc-measure__body {
+  position: relative;
+  margin-inline: auto;
+}
+
+/* Bileşenin kendi katmanları çizginin üstüne çıkmaz. */
+.doc-measure__live {
+  isolation: isolate;
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  transform-origin: 0 0;
+}
+
+/* Hikâyede yan yana duran örneklerden yalnızca ölçülen görünür. */
+.doc-measure__live:not([data-open]) {
+  visibility: hidden;
+}
+
+.doc-measure__live [data-doc-measured] {
+  visibility: visible;
+}
+
+.doc-measure__drawing {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  inline-size: 100%;
+  block-size: 100%;
+  fill: none;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+.doc-measure__strip {
+  fill: var(--ds-fill-accent-default);
+  opacity: 0.85; /* token-dışı: altındaki bileşen seçilsin */
+}
+
+.doc-measure__frame {
+  stroke: var(--ds-text-default);
+  stroke-width: var(--ds-line-width-control);
+}
+
+.doc-measure__frame[data-dashed] {
+  stroke-dasharray: 6 6;
+}
+
+.doc-measure__line {
+  stroke: var(--ds-text-default);
+  stroke-width: var(--ds-line-width-control);
+}
+
+.doc-measure__halo {
+  stroke: var(--ds-surface-canvas);
+  stroke-width: 5;
+}
+
+.doc-measure__drawing > g,
+.doc-measure__tag,
+.doc-measure__item {
+  transition: opacity var(--ds-motion-state);
+}
+
+.doc-measure [data-quiet] {
+  opacity: 0.25; /* token-dışı: yalnızca üzerinde durulan ölçü öne çıkar */
+}
+
+.doc-measure__tag {
+  position: absolute;
+  display: grid;
+  inline-size: max-content;
+}
+
+.doc-measure__tag[data-flag='end'] {
+  text-align: end;
+}
+
+.doc-measure__kind {
+  color: var(--ds-text-soft);
+  font: var(--ds-type-helper);
+}
+
+.doc-measure__value {
+  font: var(--ds-type-helper);
+}
+
+.doc-measure__stage .doc-measure__number {
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+
+.doc-measure__list {
+  display: grid;
+}
+
+.doc-measure__item {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--ds-space-xs);
+  align-items: center;
+  min-block-size: var(--ds-size-control-sm);
+}
+
+.doc-measure__item > .doc-measure__value {
+  margin-inline-start: auto;
+  text-align: end;
+}

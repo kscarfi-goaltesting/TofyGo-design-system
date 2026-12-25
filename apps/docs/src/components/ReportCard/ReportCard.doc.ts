@@ -11,10 +11,10 @@ export default {
   anatomy: {
     story: 'Default',
     parts: [
-      { name: 'Başlık', selector: '.tg-heading', text: 'Kimin ya da neyin raporu olduğunu söyler.' },
-      { name: 'Özet', selector: '.tg-report-card__head > .tg-text', text: 'Ne öğrenildiği, bir cümle. Rakamlardan önce okunur.' },
-      { name: 'İçerik', selector: '.tg-report-bars', text: 'Çubuklar, beceri patisi ya da kısa bir liste. Kartta bir tane olur.' },
-      { name: 'Yapılacak iş', selector: '.tg-report-card__next', text: 'Kartın sonudur. Tek cümle ve isterse tek buton.' },
+      { name: 'Başlık', selector: '.ds-heading', text: 'Kimin ya da neyin raporu olduğunu söyler.' },
+      { name: 'Özet', selector: '.ds-report-card__head > .ds-text', text: 'Ne öğrenildiği, bir cümle. Rakamlardan önce okunur.' },
+      { name: 'İçerik', selector: '.ds-report-bars', text: 'Çubuklar, beceri patisi ya da kısa bir liste. Kartta bir tane olur.' },
+      { name: 'Yapılacak iş', selector: '.ds-report-card__next', text: 'Kartın sonudur. Tek cümle ve isterse tek buton.' },
     ],
   },
   rules: [
@@ -24,7 +24,7 @@ export default {
   ],
   behavior: [
     { topic: 'Boylar', text: '`md` yan yana duran kartlar içindir. `lg` sayfanın ana raporudur, başlığı ve iç boşluğu büyüktür.' },
-    { topic: 'Dar kap', text: 'Buton yapılacak işin altına iner. Kart 480 pikselden genişse yanında durur.' },
+    { topic: 'Dar kap', text: 'Buton yazısını bölmeden cümlenin yanına sığıyorsa orada durur. Sığmıyorsa alt satıra iner.' },
     { topic: 'Buton', text: 'Sayfada tek rapor kartı varsa butonu ana butondur. Yan yana birkaç kart varsa yalnızca birinde buton olur.' },
     { topic: 'Yan yana kartlar', text: 'Boyları eşitlenirse yapılacak işler hep en altta, aynı hizada kalır.' },
     { topic: 'Yüklenirken', text: 'Başlık yazar, içeriğin yerini sabit çizgiler tutar. Yapılacak iş veri gelince görünür.' },
@@ -32,7 +32,13 @@ export default {
     { topic: 'Uzun metin', text: 'Başlık, özet ve yapılacak iş alt satıra iner. Kart uzar, hiçbir şey kesilmez.' },
     { topic: 'Hata hâli', text: 'Kartın hata hâli yoktur. Rapor gelemezse kartın içine `Alert` konur.' },
   ],
-  motion: { moments: [] },
+  motion: {
+    story: 'Default',
+    moments: [
+      { when: 'İlk görünüşte', what: 'Çubuklar ya da izler 60 ms arayla bir kez dolar. Sayılar baştan yazılıdır, saymaz.', tokens: ['motion.progress', 'delay.bar'] },
+      { when: 'Rapor yüklenince', what: 'Özet yerinde belirir. Kartın başlığı ve boyu değişmez.', tokens: ['motion.fade'] },
+    ],
+  },
   writing: {
     rules: ['Özet yapılan işi anlatır, çocuğu övmez ya da yermez.', 'Yapılacak iş ne olduğunu ve ne kadar süreceğini söyler.', '"Behind", "dropped", "weak" ve düşüş yüzdesi yazılmaz.'],
     examples: [
@@ -45,5 +51,5 @@ export default {
     says: ['Deniz’s week, article', 'Deniz’s week, heading level 2', 'Next step, Speaking with one word at a time, 10 minutes.'],
     notes: ['Başlık ikinci düzeydir: sayfanın kendi başlığı birinci düzey olur.'],
   },
-  related: ['ReportBars', 'PawProgress', 'ActivityRow', 'DescriptionList', 'Card'],
+  related: ['ReportBars', 'SkillProgress', 'ActivityRow', 'DescriptionList', 'Card'],
 } satisfies ComponentDoc;

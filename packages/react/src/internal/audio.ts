@@ -1,4 +1,4 @@
-import type { AudioAdapter, AudioAdapterEvent, CreateAudio } from '@tofygo/core';
+import type { AudioAdapter, AudioAdapterEvent, CreateAudio } from '@ds/core';
 
 /** Tarayıcının ses ya da video öğesini çekirdeğin çalıcı arayüzüne bağlar. */
 export function mediaAdapter(media: HTMLMediaElement, emit: (event: AudioAdapterEvent) => void): AudioAdapter {

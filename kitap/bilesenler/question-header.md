@@ -1,7 +1,7 @@
 ---
 description: "Soru cümlesi ve onu okuyan dinle butonu."
 icon: circle-question
-tone: passport
+tone: brand
 keywords:
   - "QuestionHeader"
   - "soru başlığı soru cümlesi"
@@ -34,7 +34,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 5 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/question-header--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+[Storybook'ta 6 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/question-header--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
 ## Ne zaman kullanılır
 
@@ -64,7 +64,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/question-header/short-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/question-header/short-yap.webp" alt="Yap: Dört kelimelik soru."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/question-header/short-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/question-header/short-yap.png" alt="Yap: Dört kelimelik soru."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Dört kelimelik soru.
@@ -74,7 +74,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/question-header/short-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/question-header/short-yapma.webp" alt="Yapma: İki satırı aşan yönerge."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/question-header/short-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/question-header/short-yapma.png" alt="Yapma: İki satırı aşan yönerge."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** İki satırı aşan yönerge.
@@ -88,7 +88,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/question-header/no-tofy-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/question-header/no-tofy-yap.webp" alt="Yap: Soru tek başına duruyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/question-header/no-character-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/question-header/no-character-yap.png" alt="Yap: Soru tek başına duruyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Soru tek başına duruyor.
@@ -98,7 +98,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/question-header/no-tofy-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/question-header/no-tofy-yapma.webp" alt="Yapma: Sorunun yanında Tofy var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/question-header/no-character-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/question-header/no-character-yapma.png" alt="Yapma: Sorunun yanında Tofy var."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Sorunun yanında Tofy var.
@@ -112,7 +112,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/question-header/font-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/question-header/font-yap.webp" alt="Yap: Soru Atkinson ile yazılmış."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/question-header/font-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/question-header/font-yap.png" alt="Yap: Soru Atkinson ile yazılmış."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Soru Atkinson ile yazılmış.
@@ -122,7 +122,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/question-header/font-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/question-header/font-yapma.webp" alt="Yapma: Soru başlık yazısıyla yazılmış."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/question-header/font-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/question-header/font-yapma.png" alt="Yapma: Soru başlık yazısıyla yazılmış."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Soru başlık yazısıyla yazılmış.
@@ -136,7 +136,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/question-header/listen-again-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/question-header/listen-again-yap.webp" alt="Yap: Çocuk istediği kadar dinler."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/question-header/listen-again-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/question-header/listen-again-yap.png" alt="Yap: Çocuk istediği kadar dinler."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Çocuk istediği kadar dinler.
@@ -146,7 +146,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/question-header/listen-again-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/question-header/listen-again-yapma.webp" alt="Yapma: Kalan dinleme sayısı yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/question-header/listen-again-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/question-header/listen-again-yapma.png" alt="Yapma: Kalan dinleme sayısı yazıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Kalan dinleme sayısı yazıyor.
@@ -162,14 +162,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/question-header/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/question-header/parcalar.webp" alt="QuestionHeader bileşeninin numaralı parçaları: 1 Dinle butonu, 2 Soru"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/question-header/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/question-header/parcalar.png" alt="QuestionHeader bileşeninin numaralı parçaları: 1 Dinle butonu, 2 Soru"></picture></figure>
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
 1. **Dinle butonu.** Cümleyi okur. Çalarken çevresinde izi açılır. Ses verilmezse çizilmez.
-2. **Soru.** Ekranın başlığıdır. 20 px, kalın ve Atkinson.
+2. **Soru.** Ekranın başlığıdır, kalın ve Atkinson. Telefonda 20 px, 600 px ve daha geniş kapta 28 px.
 
 {% endcolumn %}
 {% endcolumns %}
@@ -190,7 +190,45 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 ## Hareket
 
-Bu bileşen kıpırdamaz. Göz, ekrandaki asıl harekete kalır.
+| Ne zaman | Ne olur | Token'lar |
+| --- | --- | --- |
+| **Yeni soru gelince** | Cümle alttan yükselir ve belirir. Dinle butonu yerinde kalır. | `motion.open` `motion.fade` |
+| **Ekranla birlikte gelince** | Ayrıca oynamaz; girişi ScreenTransition yapar. |  |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="question-header.css" %}
+```css
+/* Yeni soru gelince */
+.question-header__panel {
+  animation:
+    tg-rise var(--tg-motion-open) backwards,
+    tg-fade var(--tg-motion-fade) backwards;
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { animate, fade, rise, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Yeni soru gelince
+<Animated.View style={animate([rise(t.offset.enter), t.motion.open], [fade, t.motion.fade])} />
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -305,7 +343,8 @@ export default function Example({ onResult }: { onResult?: (isCorrect: boolean) 
 | `play` (zorunlu) | `() => void` |  | Kaldığı yerden çalar. Bitmişse baştan başlar. |
 | `pause` (zorunlu) | `() => void` |  | Durur, yerini unutmaz. |
 | `toggle` (zorunlu) | `() => void` |  | Çalıyorsa durur, duruyorsa çalar. |
-| `replay` (zorunlu) | `() => void` |  | Baştan çalar. |
+| `replay` (zorunlu) | `(speed?: 'normal' \| 'slow') => void` |  | Baştan çalar. Hız verilirse o hızla: `replay('slow')`. `SpeakButton`'ın `onSample`'ına olduğu gibi verilir. |
+| `setRate` (zorunlu) | `(rate: number) => void` |  | Hızı değiştirir; `audioRates[0]` yavaş dinlemedir. Sesin perdesi değişmez. |
 
 <details>
 
@@ -328,16 +367,17 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>QuestionHeader okur: 2 bileşen token'ı</summary>
+<summary>QuestionHeader okur: 3 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
 | `question-header.gap` | 16 px | `space.sm` |
-| `question-header.type` | çocuk Atkinson Hyperlegible Next 700, 20/1.3, yetişkin Atkinson Hyperlegible Next 700, 18/1.3 | `type.question` |
+| `question-header.type.narrow` | çocuk Atkinson Hyperlegible Next 700, 20/1.3, yetişkin Atkinson Hyperlegible Next 700, 18/1.3 | `type.question` |
+| `question-header.type.wide` | çocuk Atkinson Hyperlegible Next 700, 28/1.2, yetişkin Atkinson Hyperlegible Next 700, 22/1.2 | `type.question-wide` |
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `size.content.narrow` `text.default`
+Doğrudan okuduğu anlamsal değerler: `motion.fade` `motion.open` `size.content.narrow` `text.default`
 
 ## Yakın bileşenler
 

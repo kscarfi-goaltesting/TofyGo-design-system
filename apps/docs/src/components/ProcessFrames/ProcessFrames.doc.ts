@@ -12,9 +12,9 @@ export default {
     story: 'Ordering',
     width: 640,
     parts: [
-      { name: 'Kare', selector: '.tg-process-frames__card', text: 'Bir adım. Beyaz kart, 24 px köşe.' },
-      { name: 'Görsel ve cümle', selector: '.tg-process-frames__grip', text: 'Kartın tutulan yeri. Sürükleme buradan başlar.' },
-      { name: 'Taşıma butonları', selector: '.tg-process-frames__moves', text: 'Kareyi bir yer öne ya da sona alır.' },
+      { name: 'Kare', selector: '.ds-process-frames__card', text: 'Bir adım. Beyaz kart, 24 px köşe.' },
+      { name: 'Görsel ve cümle', selector: '.ds-process-frames__grip', text: 'Kartın tutulan yeri. Sürükleme buradan başlar.' },
+      { name: 'Taşıma butonları', selector: '.ds-process-frames__moves', text: 'Kareyi bir yer öne ya da sona alır.' },
     ],
   },
   rules: [
@@ -39,7 +39,7 @@ export default {
     moments: [
       { when: 'Kare yer değiştirince', what: 'İki kare birbirinin yerine kayar ve oturur.', tokens: ['motion.place'] },
       { when: 'Kare tutulunca', what: 'Kart hafifçe büyür. Boşalan yer kesik çizgiyle bekler.', tokens: ['motion.lift'] },
-      { when: 'Sıra tamamlanınca', what: 'Kareler soldan sağa birer kez basar, süreç oynamış gibi olur.', tokens: ['motion.place', 'delay.toe'] },
+      { when: 'Sıra tamamlanınca', what: 'Kareler soldan sağa birer kez basar, süreç oynamış gibi olur.', tokens: ['motion.place', 'delay.segment'] },
     ],
   },
   writing: {

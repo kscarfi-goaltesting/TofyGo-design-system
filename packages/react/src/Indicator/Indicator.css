@@ -1,4 +1,4 @@
-.tg-indicator {
+.ds-indicator {
   position: relative;
   display: inline-flex;
   flex: none;
@@ -6,21 +6,21 @@
   inline-size: fit-content;
   max-inline-size: 100%;
   vertical-align: middle;
-  --_size: var(--tg-indicator-size-md);
-  --_count: var(--tg-indicator-count-md);
+  --_size: var(--ds-indicator-size-md);
+  --_count: var(--ds-indicator-count-md);
   --_gap: 0px;
 }
 
-.tg-indicator:where([data-size='sm']) {
-  --_size: var(--tg-indicator-size-sm);
-  --_count: var(--tg-indicator-count-sm);
+.ds-indicator:where([data-size='sm']) {
+  --_size: var(--ds-indicator-size-sm);
+  --_count: var(--ds-indicator-count-sm);
 }
 
 /*
  * Noktanın merkezi üstten ve yandan yüksekliğin %13'ü kadar içeridedir: damga çerçevesinin ve yuvarlağın köşesi oradan geçer.
  * Kutunun köşesine konsaydı yuvarlak parçanın dışında havada kalırdı.
  */
-.tg-indicator__corner {
+.ds-indicator__corner {
   position: absolute;
   inset-block-start: 0;
   inset-inline-end: 0;
@@ -31,39 +31,48 @@
   block-size: 26%;
   aspect-ratio: 1;
   pointer-events: none;
-  --_gap: var(--tg-indicator-gap);
+  --_gap: var(--ds-indicator-gap);
 }
 
-.tg-indicator__dot {
+.ds-indicator__dot {
   box-sizing: content-box;
   flex: none;
   inline-size: var(--_size);
   block-size: var(--_size);
-  border: var(--_gap) solid var(--tg-indicator-paper);
-  border-radius: var(--tg-indicator-radius);
-  background-color: var(--tg-indicator-fill);
-  visibility: hidden;
+  border: var(--_gap) solid var(--ds-indicator-paper);
+  border-radius: var(--ds-indicator-radius);
+  background-color: var(--ds-indicator-fill);
+  opacity: 0;
+  transform: scale(var(--ds-scale-mark));
+  transition:
+    transform var(--ds-motion-check),
+    opacity var(--ds-motion-fade);
 }
 
-.tg-indicator:where([data-visible]) .tg-indicator__dot {
-  visibility: visible;
+.ds-indicator:where([data-visible]) .ds-indicator__dot {
+  opacity: 1;
+  transform: none;
 }
 
-.tg-indicator__dot:where([data-count]) {
+.ds-indicator__dot :where([data-fresh]) {
+  animation: ds-settle var(--ds-motion-check);
+}
+
+.ds-indicator__dot:where([data-count]) {
   display: grid;
   place-items: center;
   inline-size: auto;
-  min-inline-size: calc(var(--_count) - 2 * var(--tg-indicator-padding));
+  min-inline-size: calc(var(--_count) - 2 * var(--ds-indicator-padding));
   block-size: auto;
   min-block-size: var(--_count);
-  padding-inline: var(--tg-indicator-padding);
-  color: var(--tg-indicator-text);
-  font: var(--tg-indicator-type);
+  padding-inline: var(--ds-indicator-padding);
+  color: var(--ds-indicator-text);
+  font: var(--ds-indicator-type);
   white-space: nowrap;
 }
 
 @media (forced-colors: active) {
-  .tg-indicator__dot {
+  .ds-indicator__dot {
     border-color: Canvas;
     background-color: CanvasText;
     color: Canvas;

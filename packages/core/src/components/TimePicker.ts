@@ -1,11 +1,11 @@
 import type { TimeString } from '../logic/date-time.ts';
-import type { FieldProps } from './shared.ts';
+import type { FieldProps, ShapedProps } from './shared.ts';
 
 export const timePickerSizes = ['xs', 'sm', 'md', 'lg'] as const;
 export type TimePickerSize = (typeof timePickerSizes)[number];
 
 /** Günün saati, 24 saat biçiminde. Süre için NumberInput kullanılır. @adult */
-export interface TimePickerProps extends FieldProps {
+export interface TimePickerProps extends FieldProps, ShapedProps {
   /** `18:30` biçiminde saat. */
   value?: TimeString | null | undefined;
   /** İlk saat: `16:30`. */

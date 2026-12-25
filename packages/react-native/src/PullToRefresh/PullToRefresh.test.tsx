@@ -22,18 +22,18 @@ const wait = (ms: number) => act(async () => new Promise((done) => setTimeout(do
 describe('PullToRefresh', () => {
   it('yeterince çekip bırakınca yeniler ve eşikte bir kez titrer', async () => {
     const onRefresh = jest.fn();
-    const { onHaptic } = await render(list(false, onRefresh), adult);
+    const { play } = await render(list(false, onRefresh), adult);
     await pull(200);
     expect(onRefresh).toHaveBeenCalledTimes(1);
-    expect(onHaptic.mock.calls).toEqual([['tap']]);
+    expect(play.mock.calls).toEqual([['step']]);
   });
 
   it('az çekince hiçbir şey olmaz', async () => {
     const onRefresh = jest.fn();
-    const { onHaptic } = await render(list(false, onRefresh), adult);
+    const { play } = await render(list(false, onRefresh), adult);
     await pull(100);
     expect(onRefresh).not.toHaveBeenCalled();
-    expect(onHaptic).not.toHaveBeenCalled();
+    expect(play).not.toHaveBeenCalled();
   });
 
   it('yenileme hiç başlamazsa sayfa yerine döner', async () => {

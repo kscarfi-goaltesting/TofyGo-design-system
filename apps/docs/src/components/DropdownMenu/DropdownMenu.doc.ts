@@ -12,13 +12,13 @@ export default {
   anatomy: {
     story: 'Overview',
     parts: [
-      { name: 'Satır', selector: '.tg-option:nth-child(2)', text: 'Bir iş. En az 48 px yüksektir ve tamamına basılır.' },
-      { name: 'İkon', selector: '.tg-option:nth-child(2) .tg-option__icon', text: 'İsteğe bağlıdır. Bir satırda varsa öbür yazılar da aynı hizada başlar.' },
-      { name: 'Bölüm', selector: '.tg-options__group', text: 'İlgili satırlar birlikte durur, bölümler ince bir çizgiyle ayrılır.' },
+      { name: 'Satır', selector: '.ds-option:nth-child(2)', text: 'Bir iş. En az 48 px yüksektir ve tamamına basılır.' },
+      { name: 'İkon', selector: '.ds-option:nth-child(2) .ds-option__icon', text: 'İsteğe bağlıdır. Bir satırda varsa öbür yazılar da aynı hizada başlar.' },
+      { name: 'Bölüm', selector: '.ds-options__group', text: 'İlgili satırlar birlikte durur, bölümler ince bir çizgiyle ayrılır.' },
     ],
   },
   rules: [
-    { id: 'critical-last', do: 'Silme en sonda, ayrı bölümde ve ikonuyla duruyor.', dont: 'Silme, öbür satırların arasında.', why: 'Hızlı basan biri komşu satıra kayabilir. Geri alınamayan iş uzakta durursa kaza azalır.' },
+    { id: 'danger-last', do: 'Silme en sonda, ayrı bölümde ve ikonuyla duruyor.', dont: 'Silme, öbür satırların arasında.', why: 'Hızlı basan biri komşu satıra kayabilir. Geri alınamayan iş uzakta durursa kaza azalır.' },
     { id: 'verbs', do: 'Satırlar işi söylüyor: "Rename", "Print".', dont: 'Satırlar adla başlıyor: "Name", "Printer".', why: 'Menüyü açan kişi bir iş arıyor. Fiille başlayan satır basınca ne olacağını baştan söyler.' },
     { id: 'few', do: 'Menüde yedi ya da daha az satır var.', dont: 'Menü uzun, aynı işin üç hâli ayrı satırda.', why: 'Uzun liste okunmaz, taranır ve aranan iş gözden kaçar. Benzer işleri tek satırda topla, seçimi sonra sor.' },
   ],
@@ -33,8 +33,8 @@ export default {
   motion: {
     story: 'Default',
     moments: [
-      { when: 'Açılınca', what: 'Butonun tarafından 16 px yol alarak gelir ve belirir.', tokens: ['motion.open', 'motion.fade'] },
-      { when: 'Kapanınca', what: 'Geldiği yere daha hızlı döner.', tokens: ['motion.close', 'motion.fade'] },
+      { when: 'Açılınca', what: 'Bağlı olduğu butondan büyür ve belirir.', tokens: ['motion.open', 'motion.fade'] },
+      { when: 'Kapanınca', what: 'Butona doğru daha hızlı küçülür. Açılırken kapatılırsa bulunduğu yerden döner.', tokens: ['motion.close', 'motion.fade'] },
       { when: 'Seçim değişince', what: 'Onay işareti belirir.', tokens: ['motion.check'] },
     ],
   },

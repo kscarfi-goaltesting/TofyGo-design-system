@@ -1,0 +1,44 @@
+{
+  "$description": "Dört eğri: kalkış, basış, yerine oturma, akış.",
+  "ref": {
+    "easing": {
+      "$type": "cubicBezier",
+      "flow": {
+        "$value": [
+          0.4,
+          0,
+          0.2,
+          1
+        ],
+        "$description": "Akış"
+      },
+      "lift": {
+        "$value": [
+          0.2,
+          0,
+          0,
+          1
+        ],
+        "$description": "Kısa kalkış"
+      },
+      "press": {
+        "$value": [
+          0.4,
+          0,
+          1,
+          1
+        ],
+        "$description": "Düz basış"
+      },
+      "settle": {
+        "$value": [
+          0.2,
+          0,
+          0,
+          1
+        ],
+        "$description": "Sekmeden durur"
+      }
+    }
+  }
+}

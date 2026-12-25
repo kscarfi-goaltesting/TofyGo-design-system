@@ -1,12 +1,13 @@
 import { StyleSheet } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { AnswerGroupTexts, useAnswerFlow, useMessages, type AnswerGroupProps as CoreAnswerGroupProps } from '@tofygo/core';
+import { AnswerGroupTexts, useAnswerFlow, useFresh, useMessages, type AnswerGroupProps as CoreAnswerGroupProps } from '@ds/core';
 import { AnswerOption } from '../AnswerOption/AnswerOption.tsx';
-import { useTokens } from '../TofyProvider/context.ts';
-import { useContainer } from '../internal/container.tsx';
+import { useTokens } from '../AppProvider/context.ts';
+import { useContainer, useWideItem } from '../internal/container.tsx';
 import { useInterrupt } from '../internal/interrupt.tsx';
-import { animate, fade } from '../internal/motion.ts';
+import { useMoves } from '../internal/moving.tsx';
 import type { NativeProps } from '../internal/native-props.ts';
+import { PictureContext } from '../internal/picture.ts';
 import { SettledContext } from '../internal/settled.ts';
 import { useTextScale } from '../internal/text-scale.ts';
 
@@ -18,6 +19,11 @@ export function AnswerGroup({ label, lang = 'en', options, flow: shared, onChoos
   const own = useAnswerFlow({ answer, hasHint, hintAfter, revealAfter, onChoose, onResult });
   const flow = shared ?? own;
   const { width, onLayout } = useContainer();
+  // Izgara gözünde ve satırda şıklar yerlerini doldurur, yazıları kadar daralmaz.
+  const wideItem = useWideItem();
+  // Soru değişince şıklar yeniden doğar ve birlikte belirir: önceki sorunun rengi yeni şıkkın üstünde sönmez.
+  const [turn] = useFresh([label, ...options.map((option) => option.value).sort()].join('|'));
+  const { arriving } = useMoves('still');
   useInterrupt(flow.feedback !== null && !flow.settled, flow.settle);
 
   // Kutular eşit genişlikte: sığdığı kadar yan yana, kalanı alt satıra. Son satırdaki kutu uzamaz.
@@ -26,16 +32,23 @@ export function AnswerGroup({ label, lang = 'en', options, flow: shared, onChoos
   // Sütun yazıyla birlikte genişler: büyük yazıda kelime bölünmez, kartlar tek sütuna iner.
   const grown = useTextScale(t.answerOption.type.fontSize);
   const least = t.answerOption.tileMin * Math.max(1, grown);
-  const columns = width === null ? 0 : Math.min(options.length, Math.max(1, Math.floor((width + gap) / (least + gap))));
-  const tile = columns ? { width: Math.floor((width! - gap * (columns - 1)) / columns) } : { flexGrow: 1, flexBasis: least };
+  // Dört kart ya ikişer durur ya tek sıra: üç kartın altında tek başına bir kart kalmaz.
+  const most = options.length === 4 && width !== null && width < t.answerOption.row ? 2 : options.length;
+  const columns = width === null ? 0 : Math.min(most, Math.max(1, Math.floor((width + gap) / (least + gap))));
+  const side = columns ? Math.floor((width! - gap * (columns - 1)) / columns) : null;
+  const tile = side === null ? { flexGrow: 1, flexBasis: least } : { width: side };
+  const { pictureSize, pictureShare, pictureWide, padding } = t.answerOption;
+  const picture = side === null ? null : Math.min(pictureWide, Math.max(pictureSize, Math.round((side - 2 * padding) * pictureShare)));
   return (
     // Şıklar birlikte belirir, teker teker gelmez: hepsi aynı anda okunabilmeli.
-    <Animated.View ref={ref as never} testID={testID} role="radiogroup" aria-label={label} accessibilityLanguage={lang} accessibilityHint={messages.keyboard} onLayout={onLayout} style={[{ gap }, layout === 'grid' && styles.grid, animate([fade, t.motion.fade]), style]}>
+    <Animated.View key={turn} ref={ref as never} testID={testID} role="radiogroup" aria-label={label} accessibilityLanguage={lang} accessibilityHint={messages.keyboard} onLayout={onLayout} style={[{ gap }, layout === 'grid' && styles.grid, wideItem, arriving, style]}>
       <SettledContext value={flow.feedback !== null && flow.settled}>
-        {options.map((option) => {
-          const { status, isOpen } = flow.option(option.value);
-          return <AnswerOption key={option.value} {...option} size={size} layout={layout} status={status} onChoose={isOpen ? flow.choose : undefined} style={layout === 'grid' && tile} />;
-        })}
+        <PictureContext value={picture}>
+          {options.map((option) => {
+            const { status, isOpen } = flow.option(option.value);
+            return <AnswerOption key={option.value} {...option} size={size} layout={layout} status={status} onChoose={isOpen ? flow.choose : undefined} style={layout === 'grid' && tile} />;
+          })}
+        </PictureContext>
       </SettledContext>
     </Animated.View>
   );

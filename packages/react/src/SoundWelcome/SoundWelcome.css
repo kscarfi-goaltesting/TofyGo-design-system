@@ -1,0 +1,87 @@
+.ds-sound-welcome {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+.ds-sound-welcome:where([data-size='full']) {
+  flex: 1 0 auto;
+  /* token-dışı: ekranın kendi boyu. Bir çerçevenin içinde `--ds-screen-height: 100%` verilir */
+  min-block-size: var(--ds-screen-height, 100dvh);
+}
+
+.ds-sound-welcome__body {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: var(--_way);
+  gap: var(--ds-sound-welcome-gap);
+  align-items: center;
+  --_way: column;
+  --_align: center;
+  --_art: 100%;
+}
+
+.ds-sound-welcome__art {
+  display: grid;
+  justify-items: center;
+  inline-size: var(--_art);
+  --ds-character-stage-tallest-narrow: var(--ds-sound-welcome-tallest);
+}
+
+/* Dar kapta cevaplar altta, başparmağın yanında durur. */
+.ds-sound-welcome__side {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  gap: var(--ds-sound-welcome-gap);
+  justify-content: space-between;
+  inline-size: 100%;
+  max-inline-size: var(--ds-sound-welcome-column);
+  text-align: var(--_align);
+}
+
+.ds-sound-welcome__ask,
+.ds-sound-welcome__answers {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: var(--_align);
+}
+
+.ds-sound-welcome__ask {
+  gap: var(--ds-sound-welcome-gap);
+}
+
+.ds-sound-welcome__answers {
+  gap: var(--ds-sound-welcome-answer-gap);
+}
+
+.ds-sound-welcome__text {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ds-sound-welcome-text-gap);
+}
+
+@container (min-width: token(breakpoint.md)) {
+  .ds-sound-welcome__body {
+    justify-content: center;
+  }
+
+  .ds-sound-welcome__side {
+    flex-grow: 0;
+  }
+
+  .ds-sound-welcome:where([data-size='md']) .ds-sound-welcome__body {
+    --_way: row-reverse;
+    --_align: start;
+    --_art: auto;
+  }
+}
+
+/* Geniş ekranda karakter sorunun yanına geçer ve büyür. */
+@container (min-width: token(breakpoint.lg)) {
+  .ds-sound-welcome:where([data-size='full']) .ds-sound-welcome__body {
+    --_way: row-reverse;
+    --_align: start;
+    --_art: var(--ds-character-stage-size-xl);
+  }
+}

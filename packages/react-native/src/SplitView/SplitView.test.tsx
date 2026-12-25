@@ -1,6 +1,7 @@
 import { fireEvent, userEvent } from '@testing-library/react-native';
 import { BackHandler, Platform } from 'react-native';
 import { render } from '../../test/render.tsx';
+import { Grid } from '../Grid/Grid.tsx';
 import { Text } from '../Text/Text.tsx';
 import { SplitView } from './SplitView.tsx';
 
@@ -30,6 +31,11 @@ describe('SplitView', () => {
     expect(getByText('All reports')).toBeVisible();
     expect(getByText('Twelve words')).toBeVisible();
     expect(queryByRole('button', { name: 'Back to Reports' })).toBeNull();
+  });
+
+  it('ızgara gözünü doldurur, içindekinin eninde kalmaz', async () => {
+    const { getByTestId } = await render(<Grid>{view(true)}</Grid>, adult);
+    expect(getByTestId('split')).toHaveStyle({ flex: 1, minWidth: 0 });
   });
 
   it('Android geri tuşu ayrıntıdan listeye döner, listedeyken karışmaz', async () => {

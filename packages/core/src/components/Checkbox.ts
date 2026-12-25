@@ -5,6 +5,8 @@ export type CheckboxSize = (typeof checkboxSizes)[number];
 
 /** Tek bir evet ya da hayır. Kaydedince uygulanır; hemen uygulanan için Switch. */
 export interface CheckboxProps extends CommonProps {
+  /** Formdaki adı. `Form` hatayı bu ada göre alana götürür; web'de gönderilen değerin de adıdır. */
+  name?: string | undefined;
   /** İşaretlenince ne olacağı. Olumsuz cümle kurulmaz. */
   label: string;
   /** Etiketi ekranda gizler, ekran okuyucu yine okur. Yalnızca ne seçildiği yanındaki satırdan belliyse. */
@@ -20,7 +22,7 @@ export interface CheckboxProps extends CommonProps {
   /** Alt seçeneklerin bir kısmı işaretli. */
   indeterminate?: boolean | undefined;
   /**
-   * Sonuç. `not-yet` düzeltilecek bir şey olduğunu ikon ve cümleyle söyler.
+   * Sonuç. Düzeltilecek bir şey varsa yetişkinde `danger`, çocukta `not-yet`: ikon ve cümleyle birlikte görünür.
    * @default 'default'
    */
   status?: FieldStatus | undefined;

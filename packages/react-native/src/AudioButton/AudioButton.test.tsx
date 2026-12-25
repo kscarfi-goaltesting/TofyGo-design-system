@@ -1,5 +1,5 @@
 import { act, userEvent } from '@testing-library/react-native';
-import { audioButtonSizes, soundGate, type AudioAdapterEvent, type CreateAudio } from '@tofygo/core';
+import { audioButtonSizes, soundGate, type AudioAdapterEvent, type CreateAudio } from '@ds/core';
 import { render } from '../../test/render.tsx';
 import { Button } from '../Button/Button.tsx';
 import { AudioButton } from './AudioButton.tsx';
@@ -41,9 +41,9 @@ describe('AudioButton', () => {
     expect(audio.calls).not.toContain('pause');
   });
 
-  it('kendi tıklama sesi yoktur ve çalarken öbür efektler de susar', async () => {
+  it('dokunuş yalnızca hissedilir, sesi kelimenin kendisidir; çalarken öbür anlar da susar', async () => {
     const audio = fakeAudio();
-    const { getByRole, onSound, onHaptic } = await render(
+    const { getByRole, play } = await render(
       <>
         <AudioButton text="cat" source="cat.mp3" />
         <Button>Next</Button>
@@ -51,13 +51,12 @@ describe('AudioButton', () => {
       { createAudio: audio.createAudio },
     );
     await user.press(getByRole('button', { name: 'Listen: cat' }));
-    expect(onHaptic).toHaveBeenCalledWith('tap');
     await user.press(getByRole('button', { name: 'Next' }));
-    expect(onSound).not.toHaveBeenCalled();
+    expect(play.mock.calls).toEqual([['listen']]);
     await audio.send({ type: 'playing' });
     await audio.send({ type: 'ended' });
     await user.press(getByRole('button', { name: 'Next' }));
-    expect(onSound).toHaveBeenCalledTimes(1);
+    expect(play.mock.calls).toEqual([['listen'], ['press']]);
   });
 
   it('yavaş dinleme hızı düşürür ve adında söyler', async () => {
@@ -86,9 +85,9 @@ describe('AudioButton', () => {
     await user.press(getByRole('button'));
     expect(onPress).toHaveBeenCalledTimes(1);
     await update(<AudioButton text="cat" onPress={onPress} playing />);
-    expect(soundGate.get()).toBe(true);
+    expect(soundGate.get()).toBe('word');
     await update(<AudioButton text="cat" onPress={onPress} />);
-    expect(soundGate.get()).toBe(false);
+    expect(soundGate.get()).toBeNull();
   });
 
   it('kapalıyken çalmaz', async () => {

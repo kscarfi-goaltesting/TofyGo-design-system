@@ -1,11 +1,12 @@
-import { use, useRef, useState, type ReactNode, type Ref } from 'react';
+import { createContext, use, useRef, useState, type ReactNode, type Ref } from 'react';
 import { Platform, Pressable, StyleSheet, type AccessibilityProps, type Role, type HostInstance, type StyleProp, type ViewStyle } from 'react-native';
 import Animated from 'react-native-reanimated';
-import type { HapticName, SoundName } from '@tofygo/core';
-import { useEffects, useTokens } from '../TofyProvider/context.ts';
+import { useMoment, type MomentName } from '@ds/core';
+import { useTokens } from '../AppProvider/context.ts';
 import { transition } from './motion.ts';
 import { OpenerContext, rememberPress } from './opener.ts';
 import { useMergedRef } from './refs.ts';
+import { PressedPartContext } from './screen.ts';
 import { useTrigger } from './trigger.tsx';
 
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
@@ -17,14 +18,16 @@ export interface PressBoxProps extends Omit<AccessibilityProps, 'role' | 'aria-d
   onLongPress?: (() => void) | undefined;
   /** Kapalıyken ya da iş sürerken `true`: odak kalır, dokunuş sayılmaz. */
   inactive?: boolean | undefined;
-  sound?: SoundName | null | undefined;
-  haptic?: HapticName | null | undefined;
+  /** Dokunulunca istenen an. Sonucu olan dokunuşta `null`: an sonucundur, dokunuş araya girmez. */
+  moment?: MomentName | null | undefined;
   /** Basılı ton. Zeminin üstüne `opacity` ile gelir, parmak kalkınca yavaşça silinir. */
   pressedFill: string;
   /** Kutunun köşesi. */
   radius: number;
   /** Kenar kalınlığı: basılı ton kenarın içinde kalır. */
   line?: number | undefined;
+  /** Seçimin kenarı kutununkinden kalınsa aradaki fark: basılı ton o kadar içeride durur, kenar basınca da görünür. */
+  within?: number | undefined;
   /** Kutunun görünen boyu. 48 px'ten küçükse dokunma alanı dışarı taşar. Yalnızca yükseklik için `height` verilir. */
   touch?: { width?: number | undefined; height?: number | undefined } | undefined;
   /** Basınca yerinde kalsın mı? Kartın içindeki satır inmez, yalnızca tonu değişir. */
@@ -35,6 +38,24 @@ export interface PressBoxProps extends Omit<AccessibilityProps, 'role' | 'aria-d
   focusable?: boolean | undefined;
   onFocus?: (() => void) | undefined;
   ref?: Ref<HostInstance> | undefined;
+}
+
+/** Butonun bitişik gruptaki yeri: yalnızca grubun dış köşeleri butonun kendi köşesidir, içtekiler `inner` kadardır. */
+export interface Joint {
+  first: boolean;
+  last: boolean;
+  vertical: boolean;
+  inner: number;
+}
+export const JointContext = createContext<Joint | null>(null);
+
+/** Kutunun ve içindeki katmanın köşeleri: bitişik grupta içte kalan köşe küçüktür. */
+export function cornersOf(radius: number, joint: Joint | null, line = 0): ViewStyle {
+  const inside = (corner: number) => Math.max(0, corner - line);
+  if (!joint) return { borderRadius: inside(radius) };
+  const start = inside(joint.first ? radius : joint.inner);
+  const end = inside(joint.last ? radius : joint.inner);
+  return { borderTopStartRadius: start, borderTopEndRadius: joint.vertical ? start : end, borderBottomStartRadius: joint.vertical ? end : start, borderBottomEndRadius: end };
 }
 
 /** Klavyeyle gelen odakta halka. Dokunuşta native zaten odak vermez; web görünümünde tarayıcıya sorulur. */
@@ -51,25 +72,28 @@ export const touchSlop = (touch: number, size: number | undefined): number => (s
  * Basılan her öğenin ortak kutusu: 2 px iner, bir ton koyulaşır, bırakınca döner. Hareket arayüz iş parçacığında oynar.
  * Öğe bir Popover ya da menünün içindeyse onun tetikleyicisi olur.
  */
-export function PressBox({ children, onPress, onLongPress, inactive = false, sound = 'tap', haptic = 'tap', pressedFill, radius, line = 0, touch, still, role = 'button', style, focusable = true, onFocus, ref, ...rest }: PressBoxProps) {
+export function PressBox({ children, onPress, onLongPress, inactive = false, moment: name = 'tap', pressedFill, radius, line = 0, within = 0, touch, still, role = 'button', style, focusable = true, onFocus, ref, ...rest }: PressBoxProps) {
   const t = useTokens();
-  const effects = useEffects();
+  const moment = useMoment();
   const trigger = useTrigger();
   const around = use(OpenerContext);
+  const pressedPart = use(PressedPartContext);
+  const joint = use(JointContext);
   const [pressed, setPressed] = useState(false);
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
   const [presses, setPresses] = useState(0);
   const down = pressed && !inactive;
-  const vertical = touchSlop(t.size.touch, touch?.height);
-  const horizontal = touchSlop(t.size.touch, touch?.width);
+  // Bitişik grupta dokunma alanı komşuya taşmaz.
+  const vertical = joint?.vertical ? 0 : touchSlop(t.size.touch, touch?.height);
+  const horizontal = joint && !joint.vertical ? 0 : touchSlop(t.size.touch, touch?.width);
   const box = useRef<HostInstance>(null);
   const press = () => {
     if (inactive) return;
     if (box.current) rememberPress(box.current, around.current);
+    if (pressedPart) pressedPart.current = box.current;
     setPresses((count) => count + 1);
-    if (sound) effects.sound(sound);
-    if (haptic) effects.haptic(haptic);
+    if (name) moment(name);
     trigger?.onPress?.();
     onPress?.();
   };
@@ -101,7 +125,7 @@ export function PressBox({ children, onPress, onLongPress, inactive = false, sou
       }}
       onBlur={() => setFocused(false)}
       style={[
-        { borderRadius: radius },
+        cornersOf(radius, joint),
         style,
         !still && { transform: [{ translateY: down ? t.offset.press : 0 }], ...transition(down ? t.motion.pressIn : t.motion.pressOut, 'transform') },
         focused && { outlineWidth: t.lineWidth.focus, outlineOffset: t.offset.focus, outlineColor: t.border.focus, outlineStyle: 'solid' },
@@ -109,9 +133,9 @@ export function PressBox({ children, onPress, onLongPress, inactive = false, sou
     >
       <Animated.View
         style={[
-          StyleSheet.absoluteFill,
           styles.tone,
-          { borderRadius: Math.max(0, radius - line), backgroundColor: pressedFill, opacity: down ? t.opacity.pressed : hovered && !inactive ? t.opacity.hover : t.opacity.hidden, ...transition(down ? t.motion.pressIn : t.motion.trace, 'opacity') },
+          cornersOf(radius, joint, line + within),
+          { top: within, bottom: within, left: within, right: within, backgroundColor: pressedFill, opacity: down ? t.opacity.pressed : hovered && !inactive ? t.opacity.hover : t.opacity.hidden, ...transition(down ? t.motion.pressIn : t.motion.trace, 'opacity') },
         ]}
       />
       {typeof children === 'function' ? children(presses) : children}
@@ -119,7 +143,7 @@ export function PressBox({ children, onPress, onLongPress, inactive = false, sou
   );
 }
 
-const styles = StyleSheet.create({ tone: { pointerEvents: 'none' } });
+const styles = StyleSheet.create({ tone: { position: 'absolute', pointerEvents: 'none' } });
 
 /** Açılıp kapanan seçimin durumu. Native `aria-selected` okur, web görünümü `aria-pressed` ister. */
 export const pressedState = (selected: boolean | undefined): AccessibilityProps =>

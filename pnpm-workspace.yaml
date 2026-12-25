@@ -1,6 +1,7 @@
 packages:
   - packages/*
   - apps/*
+  - brands/*/tools
 
 # Sürümler burada bir kez yazılır, paketler "catalog:" ile okur. Neden bu sürümler: docs/decisions/0012.
 catalog:
@@ -33,6 +34,7 @@ catalog:
   '@vitejs/plugin-react': 6.4.0
   '@vitest/browser-playwright': 5.1.2
   axe-core: 4.14.1
+  caniuse-lite: 1.0.30001835
   colorjs.io: 0.7.1
   esbuild: 0.28.2
   eslint: 10.17.0
@@ -40,9 +42,12 @@ catalog:
   expo: 58.1.4
   expo-font: 58.0.12
   expo-audio: 58.0.12
+  expo-haptics: 58.0.8
   expo-video: 58.0.14
   fflate: 0.8.4
+  harfbuzzjs: 1.6.4
   jest: 30.5.2
+  jsqr: 1.4.0
   lightningcss: 1.33.0
   lottie-react-native: 7.5.2
   lottie-web: 5.13.0

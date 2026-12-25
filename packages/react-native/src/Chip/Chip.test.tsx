@@ -1,6 +1,6 @@
 import { userEvent } from '@testing-library/react-native';
 import { StyleSheet } from 'react-native';
-import { StarIcon } from '@tofygo/icons';
+import { StarIcon } from '@ds/icons';
 import { render } from '../../test/render.tsx';
 import { Chip } from './Chip.tsx';
 
@@ -15,13 +15,13 @@ describe('Chip', () => {
 
   it('seçilir ve bırakılır', async () => {
     const onChange = jest.fn();
-    const { getByRole, onSound } = await render(<Chip onChange={onChange}>Animals</Chip>);
+    const { getByRole, play } = await render(<Chip onChange={onChange}>Animals</Chip>);
     expect(getByRole('button', { name: 'Animals' })).not.toBeSelected();
     await user.press(getByRole('button'));
     expect(getByRole('button')).toBeSelected();
     await user.press(getByRole('button'));
     expect(onChange.mock.calls).toEqual([[true], [false]]);
-    expect(onSound.mock.calls).toEqual([['select'], ['select']]);
+    expect(play.mock.calls).toEqual([['select'], ['select']]);
   });
 
   it('kaldırma butonu neyi kaldırdığını söyler, seçimi değiştirmez', async () => {

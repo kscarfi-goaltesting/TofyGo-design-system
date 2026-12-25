@@ -1,7 +1,7 @@
 ---
 description: "Birkaç cümlelik yazı alır ve yazı geldikçe uzar."
 icon: pen-to-square
-tone: lilac
+tone: calm
 keywords:
   - "Textarea"
   - "çok satırlı yazı alanı not mesaj"
@@ -35,7 +35,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 10 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/textarea--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+[Storybook'ta 11 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/textarea--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
 ## Ne zaman kullanılır
 
@@ -66,7 +66,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/textarea/concrete-prompt-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/textarea/concrete-prompt-yap.webp" alt="Yap: Etiket tek bir şey soruyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/textarea/concrete-prompt-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/textarea/concrete-prompt-yap.png" alt="Yap: Etiket tek bir şey soruyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Etiket tek bir şey soruyor.
@@ -76,7 +76,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/textarea/concrete-prompt-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/textarea/concrete-prompt-yapma.webp" alt="Yapma: Etiket yalnızca &quot;yaz&quot; diyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/textarea/concrete-prompt-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/textarea/concrete-prompt-yapma.png" alt="Yapma: Etiket yalnızca &quot;yaz&quot; diyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Etiket yalnızca "yaz" diyor.
@@ -90,7 +90,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/textarea/room-for-answer-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/textarea/room-for-answer-yap.webp" alt="Yap: Kısa cevap tek satırlık alanda."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/textarea/room-for-answer-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/textarea/room-for-answer-yap.png" alt="Yap: Kısa cevap tek satırlık alanda."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Kısa cevap tek satırlık alanda.
@@ -100,7 +100,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/textarea/room-for-answer-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/textarea/room-for-answer-yapma.webp" alt="Yapma: Kısa cevap üç satırlık alanda."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/textarea/room-for-answer-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/textarea/room-for-answer-yapma.png" alt="Yapma: Kısa cevap üç satırlık alanda."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Kısa cevap üç satırlık alanda.
@@ -114,7 +114,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/textarea/limit-first-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/textarea/limit-first-yap.webp" alt="Yap: Kalan harf yazarken görünüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/textarea/limit-first-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/textarea/limit-first-yap.png" alt="Yap: Kalan harf yazarken görünüyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Kalan harf yazarken görünüyor.
@@ -124,7 +124,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/textarea/limit-first-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/textarea/limit-first-yapma.webp" alt="Yapma: Sınır yazı bitince söyleniyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/textarea/limit-first-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/textarea/limit-first-yapma.png" alt="Yapma: Sınır yazı bitince söyleniyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Sınır yazı bitince söyleniyor.
@@ -138,7 +138,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/textarea/label-stays-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/textarea/label-stays-yap.webp" alt="Yap: Soru etikette."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/textarea/label-stays-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/textarea/label-stays-yap.png" alt="Yap: Soru etikette."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Soru etikette.
@@ -148,7 +148,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/textarea/label-stays-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/textarea/label-stays-yapma.webp" alt="Yapma: Soru yer tutucuda."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/textarea/label-stays-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/textarea/label-stays-yapma.png" alt="Yapma: Soru yer tutucuda."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Soru yer tutucuda.
@@ -164,7 +164,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/textarea/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/textarea/parcalar.webp" alt="Textarea bileşeninin numaralı parçaları: 1 Etiket, 2 Kutu, 3 Kalan harf"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/textarea/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/textarea/parcalar.png" alt="Textarea bileşeninin numaralı parçaları: 1 Etiket, 2 Kutu, 3 Kalan harf"></picture></figure>
 
 {% endcolumn %}
 
@@ -196,11 +196,83 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Uyarı zamanı** | `onBlur` alandan çıkınca çalışır. Uyarıyı orada göster; yazarken çıkan uyarı kişiyi böler. |
 | **Dar kap** | Kabının genişliğini doldurur. Satırlar daha çabuk dolar, kutu birlikte uzar. |
 | **Boş hâl** | `minRows` kadar satır açık durur. `placeholder` örnek gösterir, yazınca kaybolur. |
-| **Hata hâli** | `status="not-yet"` ile kenar, ikon ve `message` birlikte gelir. Yazılan silinmez. |
+| **Hata hâli** | Çocuk ekranında `status="not-yet"`, yetişkin ekranında `status="danger"` ile kenar, ikon ve `message` birlikte gelir. Yazılan silinmez. |
 
 ## Hareket
 
-Bu bileşen kıpırdamaz. Göz, ekrandaki asıl harekete kalır.
+| Ne zaman | Ne olur | Token'lar |
+| --- | --- | --- |
+| **Sonuç gelince** | Cümle kutunun altından iner ve belirir, ikonu bir kez oturur. Kenarın rengi geçişle değişir. | `motion.place` `motion.fade` `motion.state` |
+| **Düzelince** | Cümle geldiği yere döner ve solar. | `motion.close` |
+| **Yazı uzayınca** | Hareket yoktur; kutu yazıyla birlikte hemen uzar. |  |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="textarea.css" %}
+```css
+/* Sonuç gelince */
+.textarea__fill {
+  opacity: 0;
+  transition: opacity var(--tg-motion-state);
+}
+
+.textarea[data-selected] .textarea__fill {
+  opacity: 1;
+}
+
+.textarea__mark {
+  animation:
+    tg-settle var(--tg-motion-place) backwards,
+    tg-fade var(--tg-motion-fade) backwards;
+}
+
+/* Düzelince */
+.textarea[data-closing] {
+  opacity: 0;
+  transform: translateY(var(--tg-offset-enter));
+  transition:
+    transform var(--tg-motion-close),
+    opacity var(--tg-motion-close);
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { animate, fade, settleFrom, transition, transitions, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Sonuç gelince
+<Animated.View
+  style={[
+    { opacity: selected ? 1 : 0 },
+    transition(t.motion.state, 'opacity'),
+  ]}
+/>
+
+<Animated.View style={animate([settleFrom(t.scale.mark), t.motion.place], [fade, t.motion.fade])} />
+
+// Düzelince
+<Animated.View
+  style={[
+    { opacity: open ? 1 : 0, transform: [{ translateY: open ? 0 : t.offset.enter }] },
+    transitions([t.motion.close, 'transform'], [t.motion.close, 'opacity']),
+  ]}
+/>
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -339,10 +411,11 @@ export default function Example() {
 | `maxLength` | `number` |  | Sınır varsa kalan karakter yazıyla söylenir. |
 | `lang` | `'en' \| 'tr'` |  | Yazılacak metnin dili. |
 | `size` | `'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
+| `name` | `string` |  | Formdaki adı. `Form` hatayı bu ada göre alana götürür; web'de gönderilen değerin de adıdır. |
 | `hideLabel` | `boolean` |  | Etiketi görünmez yapar, ekran okuyucuya bırakır. Yalnızca anlamı çevresinden belli olan alanda. |
 | `description` | `string` |  | Etiketin altındaki kısa açıklama. Yazmaya başlamadan önce okunur. |
 | `message` | `string` |  | Alanın altındaki cümle. `status` ile birlikte sonucu ve ne yapılacağını söyler. |
-| `status` | `'default' \| 'correct' \| 'not-yet'` | `'default'` | Alanın sonucu. Kenar rengiyle birlikte ikon da değişir. |
+| `status` | `'default' \| 'correct' \| 'not-yet' \| 'danger'` | `'default'` | Alanın sonucu. Kenar rengiyle birlikte ikon da değişir. Hata yetişkinde `danger`, çocukta `not-yet` olur. |
 | `optional` | `boolean` |  | Boş bırakılabiliyorsa etiketin yanına "optional" yazar. Zorunlu alan yıldızla işaretlenmez. |
 | `disabled` | `boolean` |  | Şu an kullanılamıyor. Yazısı okunur kalır. |
 | `readOnly` | `boolean` |  | Değer okunur ve kopyalanır, değiştirilmez. |

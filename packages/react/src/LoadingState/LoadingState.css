@@ -1,0 +1,47 @@
+.ds-loading-state {
+  position: relative;
+  min-inline-size: 0;
+}
+
+.ds-loading-state:where([data-size='lg']) {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  /* token-dışı: ekranın kendi boyu. Bir çerçevenin içinde `--ds-screen-height: 100%` verilir */
+  min-block-size: var(--ds-screen-height, 100dvh);
+  --ds-spinner-size-lg: var(--ds-loading-state-size);
+}
+
+/* İlk saniyeden sonra yüzey ve parçalar birlikte belirir. */
+.ds-loading-state > :where(.ds-state-screen, .ds-loading-state__inside) {
+  animation: ds-fade var(--ds-motion-fade);
+}
+
+.ds-loading-state__inside {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-loading-state-gap);
+  align-items: center;
+  padding-block: var(--ds-loading-state-padding);
+  text-align: center;
+}
+
+/* `visibility` yeri ayırır, ama içindeki buton ne okunur ne odaklanır. */
+.ds-loading-state__help {
+  display: flex;
+  visibility: hidden;
+  flex-direction: column;
+  gap: var(--ds-loading-state-gap);
+  align-items: center;
+  max-inline-size: 100%;
+}
+
+.ds-loading-state__inside > *,
+.ds-loading-state__help > * {
+  max-inline-size: 100%;
+}
+
+.ds-loading-state__help:where([data-visible]) {
+  visibility: visible;
+  animation: ds-fade var(--ds-motion-fade);
+}

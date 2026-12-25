@@ -3,8 +3,8 @@
   "celebration": {
     "stamp": { "$type": "dimension", "$value": { "value": 320, "unit": "px" }, "$description": "Şehir damgasının en büyük boyu" },
     "tallest": { "$type": "number", "$value": 0.38, "$description": "Damga ekran yüksekliğinin bu payını geçmez: başlık ve buton da görünür" },
-    "tofy": { "$type": "number", "$value": 0.78, "$description": "Damganın önündeki Tofy karesinin eni, damganın enine oranı" },
-    "aside": { "$type": "number", "$value": 0.23, "$description": "Tofy karesinin damganın yanından taşan payı" },
-    "below": { "$type": "number", "$value": 0.04, "$description": "Tofy damganın bu kadar altında, bir adım önde durur" }
+    "character": { "$type": "number", "$value": 0.78, "$description": "Damganın önündeki karakter karesinin eni, damganın enine oranı" },
+    "aside": { "$type": "number", "$value": 0.23, "$description": "karakter karesinin damganın yanından taşan payı" },
+    "below": { "$type": "number", "$value": 0.04, "$description": "karakter damganın bu kadar altında, bir adım önde durur" }
   }
 }

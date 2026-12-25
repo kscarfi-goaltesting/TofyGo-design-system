@@ -1,7 +1,7 @@
 ---
 description: "Yazarak eklenen kısa etiketler, yalnızca yetişkin ekranında."
 icon: pen-to-square
-tone: lilac
+tone: calm
 keywords:
   - "TagInput"
   - "etiket ekleme etiket girişi"
@@ -66,7 +66,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/tag-input/short-tags-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tag-input/short-tags-yap.webp" alt="Yap: Etiketler bir iki kelime."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/tag-input/short-tags-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tag-input/short-tags-yap.png" alt="Yap: Etiketler bir iki kelime."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Etiketler bir iki kelime.
@@ -76,7 +76,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/tag-input/short-tags-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tag-input/short-tags-yapma.webp" alt="Yapma: Etiketler cümle uzunluğunda."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/tag-input/short-tags-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tag-input/short-tags-yapma.png" alt="Yapma: Etiketler cümle uzunluğunda."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Etiketler cümle uzunluğunda.
@@ -90,7 +90,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/tag-input/known-list-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tag-input/known-list-yap.webp" alt="Yap: Belli günler işaretleniyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/tag-input/known-list-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tag-input/known-list-yap.png" alt="Yap: Belli günler işaretleniyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Belli günler işaretleniyor.
@@ -100,7 +100,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/tag-input/known-list-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tag-input/known-list-yapma.webp" alt="Yapma: Belli günler elle yazılıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/tag-input/known-list-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tag-input/known-list-yapma.png" alt="Yapma: Belli günler elle yazılıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Belli günler elle yazılıyor.
@@ -114,7 +114,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/tag-input/say-limit-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tag-input/say-limit-yap.webp" alt="Yap: En çok kaç etiket olduğu baştan yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/tag-input/say-limit-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tag-input/say-limit-yap.png" alt="Yap: En çok kaç etiket olduğu baştan yazıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** En çok kaç etiket olduğu baştan yazıyor.
@@ -124,7 +124,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/tag-input/say-limit-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tag-input/say-limit-yapma.webp" alt="Yapma: Sınır ancak aşınca öğreniliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/tag-input/say-limit-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tag-input/say-limit-yapma.png" alt="Yapma: Sınır ancak aşınca öğreniliyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Sınır ancak aşınca öğreniliyor.
@@ -138,7 +138,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/tag-input/many-only-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tag-input/many-only-yap.webp" alt="Yap: Tek değer için TextField."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/tag-input/many-only-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tag-input/many-only-yap.png" alt="Yap: Tek değer için TextField."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Tek değer için TextField.
@@ -148,7 +148,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/tag-input/many-only-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tag-input/many-only-yapma.webp" alt="Yapma: Tek değer için etiket alanı."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/tag-input/many-only-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tag-input/many-only-yapma.png" alt="Yapma: Tek değer için etiket alanı."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Tek değer için etiket alanı.
@@ -164,7 +164,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/tag-input/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tag-input/parcalar.webp" alt="TagInput bileşeninin numaralı parçaları: 1 Etiket, 2 İpucu, 3 Eklenen, 4 Kaldır, 5 Alan"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/tag-input/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/tag-input/parcalar.png" alt="TagInput bileşeninin numaralı parçaları: 1 Etiket, 2 İpucu, 3 Eklenen, 4 Kaldır, 5 Alan"></picture></figure>
 
 {% endcolumn %}
 
@@ -203,8 +203,10 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 | Ne zaman | Ne olur | Token'lar |
 | --- | --- | --- |
-| **Eklenince ya da kaldırılınca** | Hareket yoktur; yazan kişi beklemez. |  |
-| **Öneri çıkınca** | Web’de liste alanın altından iner. | `motion.open` `motion.fade` |
+| **Etiket eklenince ya da geri gelince** | Yerine küçükten büyüyüp oturur. Sonrakiler ona yer açar. | `motion.place` `motion.fade` |
+| **Etiket kaldırılınca** | Yerini hemen boşaltır, küçülür ve solar. | `motion.close` |
+| **Etiketler yer değiştirince** | Kalan etiketler ve yazılan yer, eski yerinden yenisine kayar. Hızlı eklemede hareket yarıda kesilir, zıplamaz. | `motion.slide` |
+| **Öneri çıkınca** | Web’de liste alandan büyüyerek açılır. | `motion.open` `motion.fade` |
 
 {% tabs %}
 
@@ -212,16 +214,33 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% code title="tag-input.css" %}
 ```css
+/* Etiket eklenince ya da geri gelince */
+.tag-input__mark {
+  animation:
+    tg-settle var(--tg-motion-place) backwards,
+    tg-fade var(--tg-motion-fade) backwards;
+}
+
+/* Etiket kaldırılınca */
+.tag-input[data-closing] {
+  opacity: 0;
+  transform: translateY(var(--tg-offset-enter));
+  transition:
+    transform var(--tg-motion-close),
+    opacity var(--tg-motion-close);
+}
+
+/* Etiketler yer değiştirince */
+.tag-input__marker {
+  transform: translateX(var(--x));
+  transition: transform var(--tg-motion-slide);
+}
+
 /* Öneri çıkınca */
 .tag-input__panel {
-  transition:
-    transform var(--tg-motion-open),
-    opacity var(--tg-motion-fade);
-
-  @starting-style {
-    opacity: 0;
-    transform: translateY(calc(var(--tg-offset-enter) * -1));
-  }
+  animation:
+    tg-rise var(--tg-motion-open) backwards,
+    tg-fade var(--tg-motion-fade) backwards;
 }
 ```
 {% endcode %}
@@ -233,12 +252,31 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% code title="Reanimated" %}
 ```tsx
 import Animated from 'react-native-reanimated';
-import { animate, fade, rise, useTokens } from '@tofygo/react-native';
+import { animate, fade, rise, settleFrom, transition, transitions, useTokens } from '@tofygo/react-native';
 
 const t = useTokens(); // bileşenin içinde
 
+// Etiket eklenince ya da geri gelince
+<Animated.View style={animate([settleFrom(t.scale.mark), t.motion.place], [fade, t.motion.fade])} />
+
+// Etiket kaldırılınca
+<Animated.View
+  style={[
+    { opacity: open ? 1 : 0, transform: [{ translateY: open ? 0 : t.offset.enter }] },
+    transitions([t.motion.close, 'transform'], [t.motion.close, 'opacity']),
+  ]}
+/>
+
+// Etiketler yer değiştirince
+<Animated.View
+  style={[
+    { transform: [{ translateX: x }] },
+    transition(t.motion.slide, 'transform'),
+  ]}
+/>
+
 // Öneri çıkınca
-<Animated.View style={animate([rise(-t.offset.enter), t.motion.open], [fade, t.motion.fade])} />
+<Animated.View style={animate([rise(t.offset.enter), t.motion.open], [fade, t.motion.fade])} />
 ```
 {% endcode %}
 
@@ -353,10 +391,11 @@ export default function Example() {
 | `max` | `number` |  | En çok kaç etiket. |
 | `placeholder` | `string` |  | Boş alandaki örnek. Etiketin yerine geçmez. |
 | `size` | `'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
+| `name` | `string` |  | Formdaki adı. `Form` hatayı bu ada göre alana götürür; web'de gönderilen değerin de adıdır. |
 | `hideLabel` | `boolean` |  | Etiketi görünmez yapar, ekran okuyucuya bırakır. Yalnızca anlamı çevresinden belli olan alanda. |
 | `description` | `string` |  | Etiketin altındaki kısa açıklama. Yazmaya başlamadan önce okunur. |
 | `message` | `string` |  | Alanın altındaki cümle. `status` ile birlikte sonucu ve ne yapılacağını söyler. |
-| `status` | `'default' \| 'correct' \| 'not-yet'` | `'default'` | Alanın sonucu. Kenar rengiyle birlikte ikon da değişir. |
+| `status` | `'default' \| 'correct' \| 'not-yet' \| 'danger'` | `'default'` | Alanın sonucu. Kenar rengiyle birlikte ikon da değişir. Hata yetişkinde `danger`, çocukta `not-yet` olur. |
 | `optional` | `boolean` |  | Boş bırakılabiliyorsa etiketin yanına "optional" yazar. Zorunlu alan yıldızla işaretlenmez. |
 | `disabled` | `boolean` |  | Şu an kullanılamıyor. Yazısı okunur kalır. |
 | `readOnly` | `boolean` |  | Değer okunur ve kopyalanır, değiştirilmez. |

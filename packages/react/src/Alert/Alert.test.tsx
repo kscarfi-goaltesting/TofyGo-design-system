@@ -1,5 +1,5 @@
-import { messageTones } from '@tofygo/core';
-import { MicrophoneOffIcon } from '@tofygo/icons';
+import { messageTones } from '@ds/core';
+import { MicrophoneOffIcon } from '@ds/icons';
 import { describe, expect, it, vi } from 'vitest';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { Button } from '../Button/Button.tsx';
@@ -7,7 +7,7 @@ import { Alert } from './Alert.tsx';
 
 describe('Alert', () => {
   it('ne tür bir haber olduğunu renkle değil kelimeyle de söyler', async () => {
-    const words = { info: 'Note', correct: 'Done', 'not-yet': 'Not yet', critical: 'Important' };
+    const words = { info: 'Note', correct: 'Done', 'not-yet': 'Not yet', danger: 'Important' };
     const { getByTestId } = await render(messageTones.map((tone) => <Alert key={tone} tone={tone} testID={tone} title="Report saved" />));
     for (const tone of messageTones) await expect.element(getByTestId(tone)).toHaveTextContent(`${words[tone]}: Report saved`);
   });
@@ -30,7 +30,7 @@ describe('Alert', () => {
   });
 
   it('önemli bilgi beklemeden duyurulur', async () => {
-    const { getByRole } = await render(<Alert live tone="critical" title="Your account closes today" />, { audience: 'adult' });
+    const { getByRole } = await render(<Alert live tone="danger" title="Your account closes today" />, { audience: 'adult' });
     await expect.element(getByRole('alert')).toHaveTextContent('Important: Your account closes today');
   });
 

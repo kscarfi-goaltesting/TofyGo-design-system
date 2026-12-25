@@ -11,10 +11,10 @@ export default {
   anatomy: {
     story: 'Default',
     parts: [
-      { name: 'Etiket', selector: '.tg-slider__label', text: 'Neyin aralığı olduğu.' },
-      { name: 'Aralık', selector: '.tg-slider__value', text: 'İki uç bir arada yazar: "9 to 12".' },
-      { name: 'Baştaki topuz', selector: '.tg-slider__rail .tg-slider__thumb', text: 'Okunan adı "From".' },
-      { name: 'Seçilen kısım', selector: '.tg-slider__track', text: 'İki topuzun arası dolu renktedir.' },
+      { name: 'Etiket', selector: '.ds-slider__label', text: 'Neyin aralığı olduğu.' },
+      { name: 'Aralık', selector: '.ds-slider__value', text: 'İki uç bir arada yazar: "9 to 12".' },
+      { name: 'Baştaki topuz', selector: '.ds-slider__rail .ds-slider__thumb', text: 'Okunan adı "From".' },
+      { name: 'Seçilen kısım', selector: '.ds-slider__track', text: 'İki topuzun arası dolu renktedir.' },
     ],
   },
   rules: [

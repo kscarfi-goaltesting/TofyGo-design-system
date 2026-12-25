@@ -1,4 +1,4 @@
-import { LetterTileTexts, useMessages, type LetterTileProps as CoreLetterTileProps } from '@tofygo/core';
+import { LetterTileTexts, useMessages, type LetterTileProps as CoreLetterTileProps } from '@ds/core';
 import { LetterBox } from '../internal/letter.tsx';
 import type { NativeProps } from '../internal/native-props.ts';
 

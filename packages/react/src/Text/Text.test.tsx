@@ -1,4 +1,4 @@
-import { textSizes } from '@tofygo/core';
+import { textSizes } from '@ds/core';
 import { describe, expect, it } from 'vitest';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { Text } from './Text.tsx';
@@ -9,10 +9,10 @@ describe('Text', () => {
   it('fazla satır kesilir, dili söylenir', async () => {
     const { getByText } = await render(
       <Text lang="en" maxLines={1}>
-        Tofy packs a map, a blue scarf, two apples and a small bell.
+        Ada packs a map, a blue scarf, two apples and a small bell.
       </Text>,
     );
-    const element = getByText(/Tofy packs/).element();
+    const element = getByText(/Ada packs/).element();
     expect(element.getAttribute('lang')).toBe('en');
     expect(element.scrollHeight).toBeGreaterThan(element.clientHeight);
   });

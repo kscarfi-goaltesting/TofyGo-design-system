@@ -1,10 +1,37 @@
-import { defaultOf, type ComponentApi, type PropApi, type TokenMeta, type TypeApi } from './data.ts';
-import { Fragment, useEffect, useRef, useState } from 'react';
+import { Fragment, useRef, type ReactNode } from 'react';
+import { branded } from '@ds/brand';
+import { pageId, setHash } from './anchor.ts';
+import { defaultOf, type ComponentApi, type PropApi, type TokenMeta } from './data.ts';
+import { More } from './more.tsx';
 import { useDocGlobals } from './scope.tsx';
-import { byScale, defaultText, sizeText, type SizeTable } from './sizes.ts';
-import { Live, type LiveStory } from './story.tsx';
+import { byScale } from './sizes.ts';
+import { tokensPage, tokenUrl } from './urls.ts';
+import { useWide } from './wide.ts';
 
-const onlyIn = { web: 'Yalnızca web', native: 'Yalnızca native' };
+const onlyIn = { web: 'web', native: 'native' };
+/** Hücrede yan yana duran seçenek sayısı. Kalanı (yirmi kelime, otuz an) açılır. */
+const few = 9;
+
+function Values({ prop, fallback }: { prop: PropApi; fallback: string | undefined }) {
+  const values = prop.values ?? [prop.type];
+  const chip = (value: string) => (
+    <code key={value} className="doc-code" data-default={value === fallback || undefined}>
+      {value}
+    </code>
+  );
+  return (
+    <>
+      <span className="doc-types">{values.slice(0, few).map(chip)}</span>
+      {values.length > few && (
+        <details className="doc-rest">
+          <summary>{values.length - few} değer daha</summary>
+          <span className="doc-types">{values.slice(few).map(chip)}</span>
+        </details>
+      )}
+      {prop.default && <span className="doc-default">Verilmezse {plainCode(`\`${prop.default}\``)}</span>}
+    </>
+  );
+}
 
 function PropRow({ prop }: { prop: PropApi }) {
   const fallback = defaultOf(prop, useDocGlobals().audience);
@@ -16,10 +43,9 @@ function PropRow({ prop }: { prop: PropApi }) {
         {prop.adult && <span className="doc-tag">yetişkin</span>}
         {prop.only && <span className="doc-tag">{onlyIn[prop.only]}</span>}
       </th>
-      <td>
-        {prop.text && <p>{plainCode(prop.text)}</p>}
-        <span className="doc-types">{(prop.values ?? [prop.type]).map((value) => <code key={value} className="doc-code" data-default={value === fallback || undefined}>{value}</code>)}</span>
-        {prop.default && <span className="doc-default">Verilmezse {plainCode(`\`${prop.default}\``)}</span>}
+      <td>{prop.text && plainCode(branded(prop.text))}</td>
+      <td data-one={(!prop.values && !prop.default) || undefined}>
+        <Values prop={prop} fallback={fallback} />
       </td>
     </tr>
   );
@@ -44,21 +70,40 @@ export function Dotted({ id }: { id: string }) {
   );
 }
 
-function TypeTable({ type }: { type: TypeApi }) {
+export function TokenLink({ id, children }: { id: string; children?: ReactNode }) {
   return (
-    <div className="doc-table" tabIndex={0} role="region" aria-label={`${type.name} tablosu`}>
+    <a
+      className="doc-token-link"
+      href={tokenUrl(id)}
+      target="_top"
+      onClick={(event) => {
+        // Zaten o sayfadaysa yenilenmez, yalnızca seçim değişir.
+        if (pageId() !== tokensPage || event.metaKey || event.ctrlKey || event.shiftKey) return;
+        event.preventDefault();
+        setHash(id);
+      }}
+    >
+      {children ?? <Dotted id={id} />}
+    </a>
+  );
+}
+
+function TypeTable({ name, text, props }: { name: string; text: string; props: PropApi[] }) {
+  return (
+    <div className="doc-table doc-props">
       <table>
         <caption>
-          <code className="doc-code">{type.name}</code> {type.text}
+          <code className="doc-code">{name}</code> {text}
         </caption>
-        <thead className="tg-hidden">
+        <thead className="ds-hidden">
           <tr>
             <th scope="col">Ad</th>
-            <th scope="col">Anlamı ve değerleri</th>
+            <th scope="col">Anlamı</th>
+            <th scope="col">Değerleri</th>
           </tr>
         </thead>
         <tbody>
-          {type.props.map((prop) => (
+          {props.map((prop) => (
             <PropRow key={`${prop.name}-${prop.only ?? ''}`} prop={prop} />
           ))}
         </tbody>
@@ -67,16 +112,44 @@ function TypeTable({ type }: { type: TypeApi }) {
   );
 }
 
-export function PropTables({ api }: { api: ComponentApi }) {
+/** Zorunlu olan önce okunur. */
+const byNeed = (props: PropApi[]) => [...props].sort((a, b) => Number(b.required ?? 0) - Number(a.required ?? 0));
+
+/** Üç sütunun sığdığı en dar yer. */
+const threeColumns = 480;
+/** Dar yerde açık duran satır sayısı. Zorunlular önce geldiği için kalanı ikincildir. */
+const first = 8;
+
+/** Bileşenin prop'ları. `common`: her bileşende aynı olanlar (`testID`, `ref`…); açılır bir satırda durur, bileşenin kendi prop'ları öne çıkar. */
+export function PropTables({ api, common }: { api: ComponentApi; common: (prop: PropApi) => boolean }) {
+  const box = useRef<HTMLDivElement>(null);
+  const wide = useWide(box, threeColumns);
   return (
-    <>
-      {api.parts.map((part) => (
-        <TypeTable key={part.name} type={part} />
+    <div className="doc-stacked" ref={box}>
+      {api.parts.map(({ name, text, props }) => {
+        const [mine, usual] = [props.filter((prop) => !common(prop)), props.filter(common)];
+        const own = byNeed(mine.length ? mine : usual);
+        const shown = wide || own.length <= first + 2 ? own : own.slice(0, first);
+        return (
+          <Fragment key={name}>
+            <TypeTable name={name} text={text} props={shown} />
+            {shown.length < own.length && (
+              <More title={`${name}: kalan ${own.length - shown.length} prop`}>
+                <TypeTable name={name} text="kalan prop’lar" props={own.slice(shown.length)} />
+              </More>
+            )}
+            {mine.length > 0 && usual.length > 0 && (
+              <More title={`Her bileşende olan ${usual.length} prop`}>
+                <TypeTable name={name} text="Bütün bileşenlerde aynı ad ve anlamla bulunurlar." props={usual} />
+              </More>
+            )}
+          </Fragment>
+        );
+      })}
+      {api.types.map(({ name, text, props }) => (
+        <TypeTable key={name} name={name} text={text} props={byNeed(props)} />
       ))}
-      {api.types.map((type) => (
-        <TypeTable key={type.name} type={type} />
-      ))}
-    </>
+    </div>
   );
 }
 
@@ -114,122 +187,22 @@ export function TokenValue({ token }: { token: TokenMeta }) {
   );
 }
 
-export function TokenTable({ tokens, title }: { tokens: TokenMeta[]; title: string }) {
+/** Açılır token listesi: adı, değeri ve bağlandığı token'lar. Ad, Tokenlar sayfasındaki yerine gider. */
+export function TokenList({ tokens, title }: { tokens: TokenMeta[]; title: string }) {
   return (
-    <div className="doc-table doc-table--tokens" tabIndex={0} role="region" aria-label={title}>
-      <table>
-        <caption className="tg-hidden">{title}</caption>
-        <thead className="tg-hidden">
-          <tr>
-            <th scope="col">Token</th>
-            <th scope="col">Değer ve kaynak</th>
-          </tr>
-        </thead>
-        <tbody>
-          {byScale(tokens).map((token) => (
-            <tr key={token.id}>
-              <th scope="row">
-                <Dotted id={token.id} />
-              </th>
-              <td>
-                {token.description && <p>{token.description}</p>}
-                <TokenValue token={token} />
-                <span className="doc-types">
-                  <code className="doc-code">{token.css}</code>
-                  <code className="doc-code">t.{token.js}</code>
-                  {token.chain.length > 0 && <span className="doc-chain">{token.chain.join(' → ')}</span>}
-                </span>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
-}
-
-/** Açılır token listesi. `open`: geniş ekranda açık gelir; telefonda her liste kapalıdır, sayfa kısalır. */
-export function TokenList({ tokens, title, open = false }: { tokens: TokenMeta[]; title: string; open?: boolean }) {
-  const [first] = useState(() => open && window.matchMedia('(min-width: 600px)').matches);
-  return (
-    <details className="doc-more" open={first}>
-      <summary>
-        {title} ({tokens.length})
-      </summary>
-      <TokenTable title={title} tokens={tokens} />
-    </details>
-  );
-}
-
-/** Bundan yüksek örnek satıra sığmaz; o bileşenin boyları genel görünümde durur. */
-const sampled = 96;
-
-/** Bileşenin boyları: satır boy, sütun ölçü, sonunda canlı örnek. */
-export function SizesTable({ name, table, audience, audiences, story }: { name: string; table: SizeTable; audience: 'child' | 'adult'; audiences: ('child' | 'adult')[]; story: LiveStory }) {
-  const lead = table.columns.findIndex(({ label }) => ['Yükseklik', 'Ölçü', 'Satır yüksekliği', 'Kutu', 'Daire', 'Pati'].includes(label));
-  const heights = lead < 0 ? [] : table.rows.map(({ cells }) => Number.parseFloat(String(cells[lead]?.value)));
-  const live = !story.fixed && !story.bleed && lead >= 0 && heights.every((height) => height <= sampled);
-  // Dar sütuna sığmayan örnek (satır, kart, bölmeli seçim) satırın altına iner ve orada kalır.
-  const box = useRef<HTMLDivElement>(null);
-  const [below, setBelow] = useState(false);
-  useEffect(() => {
-    if (!live || below || !box.current) return;
-    const samples = [...box.current.querySelectorAll<HTMLElement>('.doc-size__sample > div')];
-    const look = () => samples.some((sample) => [sample, ...sample.querySelectorAll('*')].some((part) => part.scrollWidth > part.clientWidth + 1 && part.clientWidth > 1)) && setBelow(true);
-    const observer = new ResizeObserver(look);
-    for (const sample of samples) observer.observe(sample);
-    return () => observer.disconnect();
-  }, [live, below]);
-  const sample = (size: string) => (
-    <div inert>
-      <Live bare audience={story.audience ?? audience}>
-        <story.View size={size} />
-      </Live>
-    </div>
-  );
-  return (
-    <>
-      <h3 className="doc-h3">Boylar</h3>
-      <div className="doc-table doc-table--sizes" tabIndex={0} role="region" aria-label={`${name} boyları`} data-below={below || undefined} ref={box}>
-        <table>
-          <caption className="tg-hidden">{name} boyları</caption>
-          <thead>
-            <tr>
-              <th scope="col">Boy</th>
-              {table.columns.map(({ label, token }) => (
-                <th key={label} scope="col">
-                  {label}
-                  <Dotted id={token} />
-                </th>
-              ))}
-              {live && !below && <th scope="col">Örnek</th>}
-            </tr>
-          </thead>
-          <tbody>
-            {table.rows.map(({ size, defaults, cells }) => (
-              <Fragment key={size}>
-              <tr>
-                <th scope="row">
-                  <strong>{size}</strong>
-                  {defaults.length > 0 && <span className="doc-size__default">{defaultText(defaults, audiences)}</span>}
-                </th>
-                {cells.map((cell, index) => (
-                  <td key={table.columns[index]!.label} data-label={table.columns[index]!.label}>
-                    {cell && sizeText(cell)}
-                  </td>
-                ))}
-                {live && !below && <td className="doc-size__sample">{sample(size)}</td>}
-              </tr>
-              {live && below && (
-                <tr className="doc-size__below">
-                  <td colSpan={table.columns.length + 1}>{sample(size)}</td>
-                </tr>
-              )}
-              </Fragment>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </>
+    <More title={`${title} (${tokens.length})`}>
+      <ul className="doc-token-list" aria-label={title}>
+        {byScale(tokens).map((token) => (
+          <li key={token.id}>
+            <span>
+              <TokenLink id={token.id} />
+              {token.description && <span className="doc-default">{token.description}</span>}
+            </span>
+            <TokenValue token={token} />
+            <span className="doc-chain">{token.chain.length > 0 && `→ ${token.chain.join(' → ')}`}</span>
+          </li>
+        ))}
+      </ul>
+    </More>
   );
 }

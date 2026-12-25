@@ -1,28 +1,30 @@
+import { settleTouch } from '@ds/brand';
 import { useEffect } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { render, renderHook } from 'vitest-browser-react';
 import { configure } from 'vitest-browser-react/pure';
 import {
-  celebrationMoments,
-  createTofyStageRegistry,
+  celebrationTimeline,
+  createCharacterStageRegistry,
   resetWarnings,
+  timing,
   useAnswerFlow,
   useBreathLimit,
   useCelebration,
-  useCelebrationMoments,
+  useCelebrationTimeline,
   useDayDone,
   useFrameOrder,
   useInkCounter,
   useJourney,
   useLessonProgress,
   useLoadingDelay,
-  usePawProgress,
+  useSkillProgress,
   useScreens,
   useStopwatch,
-  useTofyStage,
-  type PawSkillSet,
-  type TofyStageOptions,
-  type TofyStageView,
+  useCharacterStage,
+  type SkillSet,
+  type CharacterStageOptions,
+  type CharacterStageView,
 } from '../../src/logic/index.ts';
 import { fakeClock } from '../helpers.ts';
 
@@ -129,9 +131,9 @@ describe('geri gitmeyen değerler', () => {
     expect(result.current.value).toBe(1);
   });
 
-  it('pati dolu kalır, yeni parmaklar arayla dolar, yeni şehirde boşalır', async () => {
-    const initialProps: { skills: PawSkillSet; cityId: string } = { skills: { reading: true }, cityId: 'london' };
-    const { result, rerender } = await renderHook((props?: typeof initialProps) => usePawProgress(props ?? initialProps), { initialProps });
+  it('amblem dolu kalır, yeni parçalar arayla dolar, yeni şehirde boşalır', async () => {
+    const initialProps: { skills: SkillSet; cityId: string } = { skills: { reading: true }, cityId: 'london' };
+    const { result, rerender } = await renderHook((props?: typeof initialProps) => useSkillProgress(props ?? initialProps), { initialProps });
     expect(result.current.filling).toEqual([]);
     await rerender({ skills: { reading: true, speaking: true, writing: true }, cityId: 'london' });
     expect(result.current.filling.map((fill) => fill.delay)).toEqual([0, 110]);
@@ -220,7 +222,7 @@ describe('süre ve bekleme', () => {
 });
 
 describe('useJourney ve useCelebration', () => {
-  it('Tofy yeni durağa yürür ve bir kez varır', async () => {
+  it('karakter yeni durağa yürür ve bir kez varır', async () => {
     const clock = fakeClock();
     const onArrive = vi.fn();
     const { result, rerender, act } = await renderHook((current?: number) => useJourney({ stopCount: 4, current: current ?? 0, onArrive, clock }), { initialProps: 0 });
@@ -261,19 +263,19 @@ describe('useJourney ve useCelebration', () => {
   });
 });
 
-describe('useTofyStage', () => {
-  const views: Record<string, TofyStageView> = {};
-  function Stage({ name, ...options }: { name: string } & TofyStageOptions) {
-    views[name] = useTofyStage(options);
+describe('useCharacterStage', () => {
+  const views: Record<string, CharacterStageView> = {};
+  function Stage({ name, ...options }: { name: string } & CharacterStageOptions) {
+    views[name] = useCharacterStage(options);
     return null;
   }
 
   it('istenen hareketi oynatır, aralara en az 400 ms nefes koyar', async () => {
     const clock = fakeClock();
-    const registry = createTofyStageRegistry();
+    const registry = createCharacterStageRegistry();
     const onEnd = vi.fn();
     const { result, rerender, act } = await renderHook(
-      (motion?: TofyStageOptions['motion']) => useTofyStage({ motion: motion ?? 'breathe', registry, clock, onEnd }),
+      (motion?: CharacterStageOptions['motion']) => useCharacterStage({ motion: motion ?? 'breathe', registry, clock, onEnd }),
       { initialProps: 'hello' },
     );
     expect(result.current).toMatchObject({ phase: 'playing', motion: 'hello', isActive: true });
@@ -292,8 +294,8 @@ describe('useTofyStage', () => {
 
   it('arayüz durana kadar bekler, bekleme bitmeden durdurulursa hiç oynamaz', async () => {
     const clock = fakeClock();
-    const registry = createTofyStageRegistry();
-    const { result, rerender, act } = await renderHook((paused?: boolean) => useTofyStage({ motion: 'correct', delay: 380, paused: paused ?? false, registry, clock }), {
+    const registry = createCharacterStageRegistry();
+    const { result, rerender, act } = await renderHook((paused?: boolean) => useCharacterStage({ motion: 'correct', delay: 380, paused: paused ?? false, registry, clock }), {
       initialProps: false,
     });
     expect(result.current).toMatchObject({ phase: 'still', motion: 'correct' });
@@ -307,8 +309,8 @@ describe('useTofyStage', () => {
 
   it('aynı hareket playKey ile yeniden oynar', async () => {
     const clock = fakeClock();
-    const registry = createTofyStageRegistry();
-    const { result, rerender, act } = await renderHook((playKey?: number) => useTofyStage({ motion: 'correct', playKey, registry, clock }), { initialProps: 1 });
+    const registry = createCharacterStageRegistry();
+    const { result, rerender, act } = await renderHook((playKey?: number) => useCharacterStage({ motion: 'correct', playKey, registry, clock }), { initialProps: 1 });
     await act(() => result.current.end());
     await act(() => clock.advance(5000));
     expect(result.current.phase).toBe('breathing');
@@ -318,7 +320,7 @@ describe('useTofyStage', () => {
 
   it('ikinci sahne açılınca ilki durur, kapanınca ilki sürer', async () => {
     const clock = fakeClock();
-    const registry = createTofyStageRegistry();
+    const registry = createCharacterStageRegistry();
     const both = (second: boolean) => (
       <>
         <Stage name="first" motion="hello" registry={registry} clock={clock} />
@@ -383,16 +385,36 @@ describe('sıralama, ekran geçişi ve kutlamanın anları', () => {
     expect(result.current).toMatchObject({ run: 1, playing: false, leaving: null });
   });
 
-  it('anlar vuruştan sayılır; hareket atlanırsa hemen son kare görünür', async () => {
-    expect(celebrationMoments('stamp', 400, 3)).toEqual({ first: 480, title: 810, ink: 1030 });
-    expect(celebrationMoments('jump', 500, 0)).toEqual({ first: 600, title: 1100, ink: 1320 });
+  it('görev ezgisi son akoru damganın ve patinin vurduğu karede çalacak kadar erken başlar', () => {
+    // Damga 320. ms'de basar: ezgi onunla birlikte başlar. Pati 1060. ms'de çakar: ezgi onu bekler.
+    expect(celebrationTimeline('stamp', 320, 3)).toEqual({ melody: 0, stamp: 0, first: 400, title: 730, ink: 950 });
+    expect(celebrationTimeline('high-five', 1060, 1)).toEqual({ melody: 740, stamp: 740, first: 1140, title: 1250, ink: 1470 });
+    // Karakteri olmayan markada bekleyecek vuruş yoktur.
+    expect(celebrationTimeline('high-five', undefined, 1)).toMatchObject({ melody: 0, first: 400 });
+  });
+
+  it('şehir ezgisinde damga 760, kalkış 1080, iniş ve başlık 1700. ms’de vurur', () => {
+    const { melody, stamp, first, title } = celebrationTimeline('jump', 270, 0);
+    // Başlık yerine oturmadan değer: markanın eğrisi hedefi ilk geçtiği anda vurur.
+    expect([melody, stamp + timing.stampLand, first + 270, Math.round(title + timing.place * settleTouch)]).toEqual([0, 760, 1080, 1700]);
+  });
+
+  it('ezgi vaktinde bir kez istenir; hareket atlanırsa istenmez, son kare hemen görünür', async () => {
     vi.useFakeTimers();
-    const { result, rerender, act } = await renderHook((playing?: boolean) => useCelebrationMoments({ first: 100, title: 200, ink: 300 }, playing ?? true), { initialProps: true });
-    expect(result.current.shown).toBe(0);
-    await act(() => vi.advanceTimersByTime(200));
-    expect(result.current.shown).toBe(2);
+    const onMelody = vi.fn();
+    const timeline = { melody: 150, stamp: 0, first: 100, title: 200, ink: 300 };
+    const { result, rerender, act } = await renderHook((playing?: boolean) => useCelebrationTimeline(timeline, playing ?? true, onMelody), { initialProps: true });
+    expect(result.current('stamp')).toBe(false);
+    await act(() => vi.advanceTimersByTime(100));
+    expect([result.current('stamp'), result.current('first'), result.current('title')]).toEqual([true, true, false]);
+    expect(onMelody).not.toHaveBeenCalled();
     await rerender(false);
-    expect(result.current).toEqual({ reached: 2, shown: 3 });
+    expect(result.current('ink')).toBe(true);
+    await act(() => vi.advanceTimersByTime(400));
+    expect(onMelody).not.toHaveBeenCalled();
+    await rerender(true);
+    await act(() => vi.advanceTimersByTime(400));
+    expect(onMelody).toHaveBeenCalledTimes(1);
     vi.useRealTimers();
   });
 });

@@ -1,6 +1,6 @@
 import { StyleSheet, type ImageStyle, type TextStyle, type ViewStyle } from 'react-native';
-import type { Tokens } from '@tofygo/tokens/native';
-import { useTokens } from '../TofyProvider/context.ts';
+import type { Tokens } from '@ds/tokens/native';
+import { useTokens } from '../AppProvider/context.ts';
 
 type NamedStyles = Record<string, ViewStyle | TextStyle | ImageStyle>;
 

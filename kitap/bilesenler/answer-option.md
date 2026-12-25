@@ -1,7 +1,7 @@
 ---
 description: "Sorunun bir şıkkı; dokunmak cevap vermektir."
 icon: circle-question
-tone: passport
+tone: brand
 keywords:
   - "AnswerOption"
   - "şık seçenek cevap"
@@ -65,7 +65,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/answer-option/similar-length-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/answer-option/similar-length-yap.webp" alt="Yap: Şıklar benzer uzunlukta."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/answer-option/similar-length-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/answer-option/similar-length-yap.png" alt="Yap: Şıklar benzer uzunlukta."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Şıklar benzer uzunlukta.
@@ -75,7 +75,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/answer-option/similar-length-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/answer-option/similar-length-yapma.webp" alt="Yapma: Doğru şık ötekilerden uzun ve ayrıntılı."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/answer-option/similar-length-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/answer-option/similar-length-yapma.png" alt="Yapma: Doğru şık ötekilerden uzun ve ayrıntılı."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Doğru şık ötekilerden uzun ve ayrıntılı.
@@ -89,7 +89,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/answer-option/word-with-picture-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/answer-option/word-with-picture-yap.webp" alt="Yap: Çizimin altında kelimesi var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/answer-option/word-with-picture-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/answer-option/word-with-picture-yap.png" alt="Yap: Çizimin altında kelimesi var."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Çizimin altında kelimesi var.
@@ -99,7 +99,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/answer-option/word-with-picture-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/answer-option/word-with-picture-yapma.webp" alt="Yapma: Şıklarda yalnızca numara var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/answer-option/word-with-picture-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/answer-option/word-with-picture-yapma.png" alt="Yapma: Şıklarda yalnızca numara var."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Şıklarda yalnızca numara var.
@@ -113,7 +113,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/answer-option/no-trick-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/answer-option/no-trick-yap.webp" alt="Yap: Sonuç bir işaret ve &quot;Not yet&quot;."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/answer-option/no-trick-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/answer-option/no-trick-yap.png" alt="Yap: Sonuç bir işaret ve &quot;Not yet&quot;."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Sonuç bir işaret ve "Not yet".
@@ -123,7 +123,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/answer-option/no-trick-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/answer-option/no-trick-yapma.webp" alt="Yapma: Denenmiş şık kapalı ve nedeni yazmıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/answer-option/no-trick-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/answer-option/no-trick-yapma.png" alt="Yapma: Denenmiş şık kapalı ve nedeni yazmıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Denenmiş şık kapalı ve nedeni yazmıyor.
@@ -139,7 +139,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/answer-option/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/answer-option/parcalar.webp" alt="AnswerOption bileşeninin numaralı parçaları: 1 Çizim, 2 Yazı, 3 Sonuç"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/answer-option/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/answer-option/parcalar.png" alt="AnswerOption bileşeninin numaralı parçaları: 1 Çizim, 2 Yazı, 3 Sonuç"></picture></figure>
 
 {% endcolumn %}
 
@@ -166,6 +166,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Dokununca** | Renk 100 ms içinde değişir, sonra işaret gelir. Şık, çizimi ve yazısı yerinden oynamaz. |
 | **Sonucun yeri** | Alt alta dizilen şıkta satırın sağ ucundadır. Izgaradaki şıkta öbür kartlardaki gibi sağ üst köşeye basılır. |
 | **Uzun yazı** | İkinci satıra iner, kutu uzar. Sonuç kelimesi yazının üstüne binmez. |
+| **Koyu tema** | Bekleyen şık koyudur. Sonuçlanan şıkkın ışığı yanar: zemini açık yeşil ya da açık sarı, yazısı koyu olur. |
 | **Denenmiş şık** | Bir daha seçilmez ama okunur. Öbür şıklar açık kalır. |
 | **Boylar** | `lg` 56 px, `xl` 64 px. İkisi de çocuk parmağı içindir. |
 | **Dar kap** | Kabını doldurur. Sonuç kelimesi sığmazsa yazının altına iner, ikon yerinde kalır. |
@@ -329,7 +330,7 @@ export default function Example() {
 | `label` (zorunlu) | `string` |  | Şıkkın yazısı. Görselli şıkta da yazılır. |
 | `status` | `'idle' \| 'selected' \| 'correct' \| 'not-yet' \| 'revealed' \| 'disabled'` | `'idle'` | Durum kenar, ikon ve kelimeyle birlikte görünür. `revealed`: cevap sakince gösterildi. |
 | `onChoose` | `(value: string) => void` |  | Şıkka basılınca değeriyle çalışır. |
-| `word` | `'apple' \| 'backpack' \| 'ball' \| 'bench' \| 'bicycle' \| 'boots' \| 'bottle' \| 'bread' \| 'bus' \| 'camera' \| 'cheese' \| 'clock' \| 'flower' \| 'hat' \| 'ice-cream' \| 'key' \| 'lamp' \| 'letter' \| 'map' \| 'orange' \| 'suitcase' \| 'tea' \| 'ticket' \| 'umbrella'` |  | TofyGo'nun kelime çizimi. |
+| `word` | `'letter' \| 'suitcase' \| 'map' \| 'apple' \| 'backpack' \| 'ball' \| 'bench' \| 'bicycle' \| 'boots' \| 'bottle' \| 'bread' \| 'bus' \| 'camera' \| 'cheese' \| 'clock' \| 'flower' \| 'hat' \| 'ice-cream' \| 'key' \| 'lamp' \| 'orange' \| 'tea' \| 'ticket' \| 'umbrella'` |  | Markanın hazır çizimi: `apple`. `source` verilirse o görünür. |
 | `source` | `ImageSource` |  | Uygulamanın görseli. |
 | `size` | `'lg' \| 'xl'` | `'lg'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
 | `layout` | `'list' \| 'grid'` | `'list'` | `grid` içinde çizim üstte, yazı altta durur. `AnswerGroup` kendisi verir. |
@@ -358,7 +359,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>AnswerOption okur: 22 bileşen token'ı</summary>
+<summary>AnswerOption okur: 24 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
@@ -369,10 +370,10 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `answer-option.border.hover` | açık `#7345c4`, koyu `#b596e9` | `border.control-hover` |
 | `answer-option.border.not-yet` | açık `#765e04`, koyu `#ffd966` | `border.not-yet` |
 | `answer-option.border.selected` | açık `#8350da`, koyu `#b596e9` | `border.selected` |
-| `answer-option.fill.correct` | açık `#c8f0d0`, koyu `#194829` | `fill.correct.subtle` |
+| `answer-option.fill.correct` | `#c8f0d0` | `fill.correct.subtle` |
 | `answer-option.fill.default` | açık `#ffffff`, koyu `#3a2462` | `surface.raised` |
 | `answer-option.fill.disabled` | açık `#efe8fb`, koyu `#3a2462` | `fill.disabled` |
-| `answer-option.fill.not-yet` | açık `#ffecb3`, koyu `#4f390f` | `fill.not-yet.subtle` |
+| `answer-option.fill.not-yet` | `#ffecb3` | `fill.not-yet.subtle` |
 | `answer-option.fill.pressed` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
 | `answer-option.fill.selected` | açık `#efe8fb`, koyu `#4a3175` | `surface.selected` |
 | `answer-option.gap` | 8 px | `space.xs` |
@@ -381,7 +382,9 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `answer-option.padding` | 16 px | `space.sm` |
 | `answer-option.padding-block` | 8 px | `inner.sm` |
 | `answer-option.picture-padding` | 20 px | `inner.xl` |
+| `answer-option.picture-share` | 0.6 |  |
 | `answer-option.picture-size` | 96 px |  |
+| `answer-option.picture-wide` | 160 px |  |
 | `answer-option.radius` | 16 px | `radius.field.lg` |
 | `answer-option.type` | çocuk Atkinson Hyperlegible Next 700, 20/1.3, yetişkin Atkinson Hyperlegible Next 700, 18/1.3 | `type.question` |
 

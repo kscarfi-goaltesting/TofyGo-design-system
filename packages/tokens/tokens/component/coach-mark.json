@@ -1,0 +1,86 @@
+{
+  "$description": "CoachMark: ilk kez gelene tek bir öğeyi gösteren balon",
+  "coach-mark": {
+    "width": {
+      "$type": "dimension",
+      "$value": {
+        "value": 320,
+        "unit": "px"
+      },
+      "$description": "En büyük genişlik. Kısa cümlede balon da kısalır"
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{inner.lg}"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{inner.md}",
+      "$description": "Cümle ile altındaki satır arası"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.control.lg}",
+      "$description": "Karakterin söz balonuyla aynı köşe"
+    },
+    "words-width": {
+      "$type": "dimension",
+      "$value": {
+        "value": 120,
+        "unit": "px"
+      },
+      "$description": "Yazının en dar hâli. Kalan yer bundan azsa yazı karakterin altına iner",
+      "$extensions": {
+        "ds.with-text": true
+      }
+    },
+    "tail": {
+      "$type": "dimension",
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      },
+      "$description": "Kuyruğun tabanı. Boyu bunun yarısıdır"
+    },
+    "halo": {
+      "$type": "dimension",
+      "$value": "{space.xs}",
+      "$description": "Gösterilen öğenin çevresindeki dolgun çerçevenin kalınlığı"
+    },
+    "offset": {
+      "$type": "dimension",
+      "$value": "{space.md}",
+      "$description": "Balon ile öğenin arası. Çerçeve ve kuyruk bu boşlukta durur"
+    },
+    "type": {
+      "$type": "typography",
+      "$value": "{type.label}"
+    },
+    "step-type": {
+      "$type": "typography",
+      "$value": "{type.helper}"
+    },
+    "fill": {
+      "$type": "color",
+      "$value": "{surface.record}",
+      "$description": "Karakterin sözüyle aynı kâğıt"
+    },
+    "text": {
+      "$type": "color",
+      "$value": "{text.default}"
+    },
+    "soft": {
+      "$type": "color",
+      "$value": "{text.soft}"
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{overlay.border}"
+    },
+    "halo-fill": {
+      "$type": "color",
+      "$value": "{tone.welcome.surface}",
+      "$description": "Dolgun ama yumuşak. Sarı değildir: ekranın tek sarı alanı ürünündür"
+    }
+  }
+}

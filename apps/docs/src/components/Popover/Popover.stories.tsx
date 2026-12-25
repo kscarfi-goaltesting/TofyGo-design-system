@@ -1,6 +1,6 @@
-import { popoverSizes } from '@tofygo/core';
-import { InfoIcon } from '@tofygo/icons';
-import { Button, OverlayPreview, Popover, Stack, Text } from '@tofygo/ui';
+import { popoverSizes } from '@ds/core';
+import { InfoIcon } from '@ds/icons';
+import { Button, OverlayPreview, Popover, Stack, Text } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const meta = {

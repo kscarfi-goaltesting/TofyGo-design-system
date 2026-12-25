@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Button, Card, Grid, Image, Stack, Text } from '@tofygo/ui';
+import { Button, Card, Grid, Image, Stack, Text } from '@ds/ui';
 import { words } from '../../media/index.ts';
 import type { RuleExamples } from '../../doc.ts';
 

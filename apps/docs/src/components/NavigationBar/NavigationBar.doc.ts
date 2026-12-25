@@ -12,10 +12,10 @@ export default {
     story: 'WithNotice',
     width: 390,
     parts: [
-      { name: 'Yastık', selector: '[data-selected] .tg-navigation__pillow', text: 'Bulunulan sayfanın altındaki yumuşak zemin.' },
-      { name: 'İkon', selector: '[data-selected] .tg-navigation__icon', text: 'Seçilince bir kez oynar.' },
-      { name: 'Kelime', selector: '.tg-navigation__label', text: 'Her öğede hep görünür.' },
-      { name: 'Nokta', selector: '.tg-indicator[data-visible] .tg-indicator__dot', text: 'Yeni bir şey var. Anlamı ekran okuyucuya söylenir.' },
+      { name: 'Yastık', selector: '[data-selected] .ds-navigation__pillow', text: 'Bulunulan sayfanın altındaki yumuşak zemin.' },
+      { name: 'İkon', selector: '[data-selected] .ds-navigation__icon', text: 'Seçilince bir kez oynar.' },
+      { name: 'Kelime', selector: '.ds-navigation__label', text: 'Her öğede hep görünür.' },
+      { name: 'Nokta', selector: '.ds-indicator[data-visible] .ds-indicator__dot', text: 'Yeni bir şey var. Anlamı ekran okuyucuya söylenir.' },
     ],
   },
   rules: [

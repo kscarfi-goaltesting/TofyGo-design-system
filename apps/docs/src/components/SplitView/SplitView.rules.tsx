@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Button, Card, List, ListItem, SplitView, Stack, Text } from '@tofygo/ui';
+import { Button, Card, List, ListItem, SplitView, Stack, Text } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 const none = () => {};

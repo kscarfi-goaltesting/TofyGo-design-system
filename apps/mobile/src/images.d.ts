@@ -3,3 +3,9 @@ declare module '*.webp' {
   const source: string;
   export default source;
 }
+
+/** Metro ses dosyasına bir numara verir, `expo-audio` onu kaynak olarak alır. */
+declare module '*.m4a' {
+  const source: number;
+  export default source;
+}

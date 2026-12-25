@@ -1,4 +1,4 @@
-import { Button, ToastProvider, useToast } from '@tofygo/ui';
+import { Button, ToastProvider, useToast } from '@ds/ui';
 
 function SaveReport() {
   const toast = useToast();
@@ -10,7 +10,7 @@ function SaveReport() {
   );
 }
 
-// ToastProvider uygulamanın kökünde, TofyProvider'ın içinde bir kez durur.
+// ToastProvider uygulamanın kökünde, AppProvider'ın içinde bir kez durur.
 export default function Example() {
   return (
     <ToastProvider>

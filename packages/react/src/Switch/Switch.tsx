@@ -1,5 +1,5 @@
-import { useControllableState, type SwitchProps as CoreSwitchProps } from '@tofygo/core';
-import { CheckIcon } from '@tofygo/icons';
+import { useControllableState, type SwitchProps as CoreSwitchProps } from '@ds/core';
+import { CheckIcon } from '@ds/icons';
 import { Choice } from '../internal/choice.tsx';
 import { useDisabled } from '../internal/disabled.ts';
 import { useFormField } from '../internal/form-field.ts';
@@ -26,13 +26,13 @@ export function Switch({ label, description, checked, defaultChecked = false, on
       size={size}
       checked={on}
       onChange={setOn}
-      sound={on ? 'switch-off' : 'switch-on'}
+      moment={on ? 'switch-off' : 'switch-on'}
       controlAt="end"
       control={
-        <span className="tg-switch" data-size={size} data-on={on || undefined} aria-hidden="true">
-          <span className="tg-state" data-visible={on || undefined} />
-          <span className="tg-switch__knob">
-            <span className="tg-switch__mark">
+        <span className="ds-switch" data-size={size} data-on={on || undefined} aria-hidden="true">
+          <span className="ds-state" data-visible={on || undefined} />
+          <span className="ds-switch__knob">
+            <span className="ds-switch__mark">
               <Mark icon={CheckIcon} visible={on} />
             </span>
           </span>

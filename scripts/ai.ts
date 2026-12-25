@@ -1,18 +1,21 @@
 // Yapay zekâ araçlarının okuduğu dosyaları gerçek kaynaktan yazar:
 //   node scripts/ai.ts           AGENTS.md ve DESIGN.md içindeki üretilen bloklar, llms.txt, llms-full.txt, MCP verisi
 //   node scripts/ai.ts --check   yazmaz; bayat dosya varsa 1 ile çıkar
-import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { wordLimits } from '@tofygo/lint/words';
-import { iconMeta } from '../packages/icons/src/meta.ts';
+//   node scripts/ai.ts --data    yalnızca MCP verisi (pnpm install bunu koşar)
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname } from 'node:path';
+import { wordLimits } from '@ds/lint/words';
+import { language } from '../packages/lint/src/brand.js';
+import { characterMotionNames, momentNames, silentMoments } from '../packages/brand/src/names.ts';
+import { neutralWith } from '../packages/brand/src/branded.ts';
+import { iconMeta } from '../packages/icons/generated/meta.js';
 import type { ComponentInfo, Data, GuideInfo, HookInfo, ScreenInfo, TokenInfo } from '../packages/mcp-server/src/data.ts';
 import { componentLine, componentPage, iconLine, motionLine, recipePage, screenPage, table, tokenLine, valueText } from '../packages/mcp-server/src/render.ts';
-import { tofyMotionFiles } from '../packages/core/src/names/tofy.ts';
-import { sounds } from '../packages/motion/src/sounds.ts';
 import type { ComponentDoc, ScreenDoc } from '../apps/docs/src/doc.ts';
 import { catalog, familyWords, groupNames, roleWords, rootCode, tokenUse, turkishWords } from './lib/ai-catalog.ts';
 import { readApi } from './lib/api.ts';
 import { components as rows, root } from './lib/components.ts';
-import { release, tarball, type PackageName } from './lib/site.ts';
+import { branded, defaultBrand, release, site as address, tarball, type PackageName } from './lib/site.ts';
 
 const read = (path: string) => readFileSync(root + path, 'utf8');
 const json = (path: string) => JSON.parse(read(path)) as unknown;
@@ -21,7 +24,10 @@ const must = <T>(value: T | undefined, what: string): T => {
   if (value === undefined) throw new Error(`${what} bulunamadı`);
   return value;
 };
-const site = 'https://kscarfi-goaltesting.github.io/TofyGo-design-system/';
+const site = `${address}/`;
+const { name: brandName, character } = language;
+/** Elle yazılan dosyalar yayımlanan adları taşır, sunucunun verisi depodaki adları. Paketleyici ikisini aynı ada getirir. */
+const neutral = neutralWith(defaultBrand);
 
 // ─── Veri ──────────────────────────────────────────────────────────
 
@@ -69,7 +75,7 @@ async function readComponents(): Promise<ComponentInfo[]> {
 /** İki kütüphanenin de dışa açtığı kancalar. Açıklaması `core` içindeki yorumun ilk cümlesidir. */
 function readHooks(): HookInfo[] {
   const source = [...readdirSync(`${root}packages/core/src/logic`).map((file) => `logic/${file}`), 'messages/provider.tsx'].map((file) => read(`packages/core/src/${file}`)).join('\n');
-  const names = (path: string) => [...read(path).matchAll(/export \{([^}]*)\} from '@tofygo\/core'/g)].flatMap(([, list]) => list!.split(',').map((name) => name.trim()));
+  const names = (path: string) => [...read(path).matchAll(/export \{([^}]*)\} from '@ds\/core'/g)].flatMap(([, list]) => list!.split(',').map((name) => name.trim()));
   const native = new Set(names('packages/react-native/src/index.ts'));
   return names('packages/react/src/index.ts')
     .filter((name) => native.has(name) && /^use[A-Z]/.test(name))
@@ -80,11 +86,12 @@ function readHooks(): HookInfo[] {
 }
 
 interface Manifest {
-  motions: { name: string; duration: number; loop: boolean; sound?: string; alt: { en: string }; use: string; avoid: string }[];
+  motions: { name: string; duration: number; loop: boolean; moment?: string; alt: { en: string }; use: string; avoid: string }[];
 }
-const manifest = json('packages/motion/manifest.json') as Manifest;
-/** Uygulamada TofyStage'in oynattıkları. Pati ve damga hareketleri bileşenlerin içindedir. */
-const tofyMotions = manifest.motions.filter(({ name }) => name in tofyMotionFiles);
+const manifest = json('packages/motion/generated/manifest.json') as Manifest;
+const { haptics } = json('packages/player/generated/manifest.json') as { haptics: { moments: Record<string, string> } };
+/** Uygulamada CharacterStage'in oynattıkları. Amblemin ve damganın hareketleri bileşenlerin içindedir. */
+const characterMotions = manifest.motions.filter(({ name }) => (characterMotionNames as readonly string[]).includes(name));
 
 /** Tariflerin başlığı ve cümlesi hareket sayfasındadır: `<Recipe id="…" title="…" text="…">`. */
 const recipeWords: Record<string, string> = {
@@ -131,8 +138,9 @@ const blocks = ({ components, hooks }: Data): Record<string, string> => {
   const peers = (json('packages/react-native/package.json') as { peerDependencies: Record<string, string> }).peerDependencies;
   const install = (...names: PackageName[]) => `\`\`\`bash\nR=${release}\nnpm install ${names.map((name) => `$R/${tarball(name)}`).join(' ')}\n\`\`\``;
   const code = (text: string) => `\`\`\`tsx\n${text}\n\`\`\``;
+  const list = (names: readonly string[]) => names.map((name) => `\`${name}\``).join(', ');
   return {
-    root: ['React:', install('react', 'icons', 'art'), code(rootCode.web), 'React Native:', install('react-native', 'icons', 'art', 'motion'), code(rootCode.native), 'If the app shows messages with `useToast`, put `<ToastProvider>` right inside `TofyProvider`.'].join('\n\n'),
+    root: ['React:', install('react', 'icons', 'art'), code(rootCode.web), 'React Native:', install('react-native', 'icons', 'art', 'motion'), code(rootCode.native), 'If the app shows messages with `useToast`, put `<ToastProvider>` right inside `AppProvider`.', 'Sound and haptics are one more package. Make the player once, outside of any component; everything stays off until the user turns it on.', install('player'), code(`import { createPlayer } from '@ds/player'; // React Native: '@ds/player/native', with expo-audio and expo-haptics\n\nconst player = createPlayer();\n\n<AppProvider player={player}>…</AppProvider>`)].join('\n\n'),
     peers: `The app also installs these native modules: ${Object.entries(peers).map(([name, range]) => `\`${name}\` ${range}`).join(', ')}.`,
     'first-screen': `\`\`\`tsx\n${read('apps/docs/src/recipes/soru/web.tsx').trim()}\n\`\`\``,
     components: `The system has ${components.length} components.\n\n${groups.map((group) => `### ${group}\n\n${components.filter((each) => each.group === group).map((each) => `- ${componentLine(each).replace(/^(\w+)/, '`$1`')}`).join('\n')}`).join('\n\n')}`,
@@ -147,19 +155,19 @@ const blocks = ({ components, hooks }: Data): Record<string, string> => {
     size: values('size', 'measure'),
     shape: values('radius', 'line-width'),
     breakpoint: values('breakpoint'),
-    icons: `There are ${iconMeta.length} icons in \`@tofygo/icons\`. Pass the icon itself, not its name: \`<Icon icon={ListenIcon} />\`.`,
+    icons: `There are ${iconMeta.length} icons in \`@ds/icons\`. Pass the icon itself, not its name: \`<Icon icon={ListenIcon} />\`.`,
     ease: values('ease'),
     motion: values('motion'),
     budget: values('budget'),
-    tofy: table(['Motion', 'Length', 'What he does'], tofyMotions.map(({ name, duration, loop, alt }) => [`\`${name}\``, `${duration} ms${loop ? ', loops' : ''}`, alt.en])),
+    character: table(['Motion', 'Length', 'What he does'], characterMotions.map(({ name, duration, loop, alt }) => [`\`${name}\``, `${duration} ms${loop ? ', loops' : ''}`, alt.en])),
     writing: table(['Reader', 'Longest sentence', 'Tone'], (Object.entries(readers) as [keyof typeof readers, string][]).map(([name, tone]) => [name, `${wordLimits[name]} words`, tone])),
-    sound: `Names given to \`onSound\`: ${Object.keys(sounds).map((name) => `\`${name}\``).join(', ')}.\n\nNames given to \`onHaptic\`: ${tokens.filter(({ id }) => id.startsWith('haptic.')).map(({ id }) => `\`${id.slice(7)}\``).join(', ')}.`,
+    sound: `Names of the moments: ${list(momentNames)}.\n\nThe ones that can also be felt: ${list(Object.keys(haptics.moments))}.\n\nThe ones that have no sound: ${list(silentMoments)}.`,
   };
 };
 
-/** `<!-- tg:begin ad -->` ile `<!-- tg:end -->` arasını yazar. */
+/** `<!-- ds:begin ad -->` ile `<!-- ds:end -->` arasını yazar. */
 function fill(path: string, content: Record<string, string>): string {
-  return read(path).replace(/(<!-- tg:begin ([\w-]+) -->)[\s\S]*?(<!-- tg:end -->)/g, (_, begin: string, name: string, end: string) => `${begin}\n${must(content[name], `${path} içindeki "${name}" bloğu`)}\n${end}`);
+  return read(path).replace(/(<!-- ds:begin ([\w-]+) -->)[\s\S]*?(<!-- ds:end -->)/g, (_, begin: string, name: string, end: string) => `${begin}\n${branded(must(content[name], `${path} içindeki "${name}" bloğu`))}\n${end}`);
 }
 
 // ─── Konular ───────────────────────────────────────────────────────
@@ -178,8 +186,8 @@ const topics: [topic: string, file: 'AGENTS.md' | 'DESIGN.md', headings: string[
   ['surfaces', 'DESIGN.md', ['Surfaces and the paw print'], 'shadow elevation card background yüzey pati'],
   ['icons', 'DESIGN.md', ['Icons'], 'icon ikon'],
   ['motion', 'DESIGN.md', ['Motion'], 'animation transition reduced hareket'],
-  ['tofy', 'DESIGN.md', ['Tofy'], 'mascot bear character ayı'],
-  ['sound', 'DESIGN.md', ['Sound'], 'audio haptic vibration ses titreşim'],
+  ...(character ? [['character', 'DESIGN.md', [character], `mascot bear character ${character} ayı`] as (typeof topics)[number]] : []),
+  ['sound', 'DESIGN.md', ['Sound'], 'audio haptic vibration moment player music ses titreşim an oynatıcı müzik'],
   ['writing', 'DESIGN.md', ['Writing'], 'copy text tone words metin'],
   ['accessibility', 'DESIGN.md', ['Accessibility'], 'a11y wcag screen reader keyboard erişilebilirlik'],
   ['child-safety', 'DESIGN.md', ['Child safety'], 'children privacy lives streak parent gate çocuk güvenliği'],
@@ -190,11 +198,11 @@ function readGuides(files: Record<'AGENTS.md' | 'DESIGN.md', string>): GuideInfo
     topic,
     title: headings.join(', '),
     words,
-    body: headings
+    body: neutral(headings
       .map((heading) => must(new RegExp(`^## ${heading}\\n[\\s\\S]*?(?=^##? |$(?![\\s\\S]))`, 'm').exec(files[file])?.[0], `${file} içinde "${heading}"`))
       .join('\n')
-      .replace(/<!-- tg:\w+[^>]*-->\n?/g, '')
-      .trim(),
+      .replace(/<!-- ds:\w+[^>]*-->\n?/g, '')
+      .trim()),
   }));
 }
 
@@ -216,15 +224,15 @@ const describe = (path: string) => {
 function llms({ components, icons }: Data): string {
   const groups = [...new Set(components.map(({ group }) => group))];
   const semantic = tokens.filter(({ layer }) => layer === 'semantic').length;
-  return `# TofyGo Design System
+  return `# ${brandName} Design System
 
-> The design system of TofyGo, a free English app for children aged 8 and up. ${components.length} components with the same names and props for React and React Native, ${semantic} semantic design tokens, ${icons.length} icons and ${tofyMotions.length} motions of Tofy the bear.
+> The design system of ${brandName}, ${language.about}. ${components.length} components with the same names and props for React and React Native, ${semantic} semantic design tokens, ${icons.length} icons and ${characterMotions.length} motions of Tofy the bear.
 
 The book is written in Turkish; code, props, tokens and child-facing copy are English. Every page below is raw Markdown.
 
 Rules to know before writing anything:
 
-- Colors, sizes, durations and fonts come only from tokens. No shadows, gradients, blur or red.
+- Colors, sizes, durations and fonts come only from tokens. No shadows, gradients or blur. Red is \`danger\`, for adults only.
 - One primary button on a screen, at the bottom.
 - After a miss: "Not yet. Listen once more." Then a hint, then the answer. No lives, countdown, lost streak or ranking.
 - A sentence for a child has at most 8 words.
@@ -244,7 +252,7 @@ ${bookPages().map(({ title, pages }) => `## ${title}\n\n${pages.map((page) => `-
 }
 
 function llmsFull(data: Data, files: Record<'AGENTS.md' | 'DESIGN.md', string>): string {
-  const clean = (text: string) => text.replace(/<!-- tg:\w+[^>]*-->\n?/g, '').trim();
+  const clean = (text: string) => text.replace(/<!-- ds:\w+[^>]*-->\n?/g, '').trim();
   const lines = (items: string[]) => items.map((item) => `- ${item}`).join('\n');
   // Başlıklar bir basamak iner: dosyanın kendi bölümleri `#` kalır.
   const under = (text: string) => text.replace(/```[\s\S]*?```|^#+ /gm, (part) => (part.startsWith('`') ? part : `#${part}`));
@@ -257,7 +265,7 @@ function llmsFull(data: Data, files: Record<'AGENTS.md' | 'DESIGN.md', string>):
     `# Hooks\n\n${lines(data.hooks.map(({ signature, text }) => `\`${signature}\`: ${text}`))}`,
     `# Motion recipes`,
     ...data.recipes.map((recipe) => under(recipePage(recipe))),
-    `# Tofy motions\n\n${lines(data.motions.map(motionLine))}`,
+    ...(character ? [`# ${character} motions\n\n${lines(data.motions.map(motionLine))}`] : []),
     `# Example screens`,
     ...data.screens.map((screen) => under(screenPage(screen))),
     `# Semantic tokens\n\n${lines(data.tokens.filter(({ layer }) => layer === 'semantic').map(tokenLine))}`,
@@ -268,17 +276,21 @@ function llmsFull(data: Data, files: Record<'AGENTS.md' | 'DESIGN.md', string>):
 // ─── Çıktı ─────────────────────────────────────────────────────────
 
 /** Her kayıt bir satır: farkı okunur, dosya küçük kalır. */
-const rowsOf = (data: Data) => `{\n${Object.entries(data).map(([key, list]) => `${JSON.stringify(key)}: [\n${(list as unknown[]).map((item) => JSON.stringify(item)).join(',\n')}\n]`).join(',\n')}\n}\n`;
+const rowsOf = (data: Data) => `{\n${Object.entries(data).map(([key, list]) => `${JSON.stringify(key)}: ${Array.isArray(list) ? `[\n${list.map((item) => JSON.stringify(item)).join(',\n')}\n]` : JSON.stringify(list)}`).join(',\n')}\n}\n`;
+
+/** Sunucunun verisi depoya girmez, kurulumdan sonra yazılır: `pnpm prepare`. */
+const dataPath = 'packages/mcp-server/generated/data.json';
 
 /** Üretilen her dosya: yol → içerik. */
 export async function files(): Promise<Map<string, string>> {
   const components = await readComponents();
   const data: Data = {
+    brand: { id: defaultBrand.id, name: brandName, about: language.about, ...(character ? { character } : {}) },
     components,
     hooks: readHooks(),
     tokens,
     icons: iconMeta.map(({ name, exportName, category, tags, childAllowed, motion }) => ({ name, exportName, category, words: [...tags.en, ...tags.tr].join(', '), child: childAllowed, ...(motion ? { motion } : {}) })),
-    motions: tofyMotions.map(({ name, duration, loop, sound, alt, use, avoid }) => ({ name, duration, loop, ...(sound ? { sound } : {}), alt: alt.en, use, avoid })),
+    motions: characterMotions.map(({ name, duration, loop, moment, alt, use, avoid }) => ({ name, duration, loop, ...(moment ? { moment } : {}), alt: alt.en, use, avoid })),
     recipes,
     guides: [],
     screens: await readScreens(components),
@@ -286,7 +298,7 @@ export async function files(): Promise<Map<string, string>> {
   const content = blocks(data);
   const written = { 'AGENTS.md': fill('AGENTS.md', content), 'DESIGN.md': fill('DESIGN.md', content) };
   data.guides = readGuides(written);
-  return new Map([...Object.entries(written), ['llms.txt', llms(data)], ['llms-full.txt', llmsFull(data, written)], ['packages/mcp-server/data/tofygo.json', rowsOf(data)]]);
+  return new Map([...Object.entries(written), ['llms.txt', branded(llms(data))], ['llms-full.txt', branded(llmsFull(data, written))], [dataPath, rowsOf(data)]]);
 }
 
 /** Diskteki hâli kaynaktan geride kalmış dosyalar. */
@@ -295,12 +307,16 @@ export async function stale(): Promise<string[]> {
 }
 
 if (process.argv[1] === new URL(import.meta.url).pathname) {
-  if (process.argv.includes('--check')) {
+  if (process.argv.includes('--data')) {
+    mkdirSync(dirname(root + dataPath), { recursive: true });
+    writeFileSync(root + dataPath, (await files()).get(dataPath)!);
+  } else if (process.argv.includes('--check')) {
     const found = await stale();
     console.log(found.length ? `Bayat: ${found.join(', ')}. Çözüm: node scripts/ai.ts` : 'Yapay zekâ dosyaları taze.');
     process.exitCode = found.length ? 1 : 0;
   } else {
     for (const [path, content] of await files()) {
+      mkdirSync(dirname(root + path), { recursive: true });
       writeFileSync(root + path, content);
       console.log(`${path}  ${Math.round(Buffer.byteLength(content) / 1024)} KB`);
     }

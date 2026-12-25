@@ -1,5 +1,5 @@
 import { useControllableState } from './controllable.ts';
-import { clampNumber } from './number-input.ts';
+import { clampNumber } from './number.ts';
 
 /** Adımın hâli. */
 export type StepState = 'done' | 'current' | 'ahead';

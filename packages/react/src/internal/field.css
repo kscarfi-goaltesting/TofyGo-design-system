@@ -1,121 +1,133 @@
 /* Etiket, açıklama, kutu ve sonuç cümlesinin ortak iskeleti. */
-.tg-field {
+.ds-field {
   display: flex;
   flex-direction: column;
   align-items: stretch;
   min-inline-size: 0;
 }
 
-.tg-field__label {
-  margin-block-end: var(--tg-field-gap);
-  color: var(--tg-text-default);
-  font: var(--tg-type-label);
+/* Kendi alanını kuran `Label` ve `HintText` kullanır: yazıları burada, hazır alanınkiyle birlikte durur. */
+.ds-field__label,
+.ds-label {
+  color: var(--ds-text-default);
+  font: var(--ds-type-label);
 }
 
-.tg-field__optional {
-  color: var(--tg-text-soft);
-  font: var(--tg-type-helper);
+.ds-field__label {
+  margin-block-end: var(--ds-field-gap);
 }
 
-.tg-field__description {
-  margin-block-end: var(--tg-field-gap);
-  color: var(--tg-text-soft);
-  font: var(--tg-type-helper);
+.ds-field__optional,
+.ds-field__description,
+.ds-hint-text {
+  color: var(--ds-text-soft);
+  font: var(--ds-type-helper);
 }
 
-.tg-field__box {
+.ds-field__description {
+  margin-block-end: var(--ds-field-gap);
+}
+
+.ds-field__box {
   position: relative;
   isolation: isolate;
   display: flex;
   align-items: center;
-  gap: var(--tg-field-gap);
+  gap: var(--ds-field-gap);
   min-block-size: var(--_height);
-  padding-inline: calc(var(--_padding) - var(--tg-line-width-control));
-  border: var(--tg-line-width-control) solid var(--_border);
+  padding-inline: calc(var(--_padding) + var(--_room) - var(--ds-line-width-control));
+  border: var(--ds-line-width-control) solid var(--_border);
   border-radius: var(--_radius);
   background-color: var(--_fill);
   color: var(--_text);
   font: var(--_type);
+  /* stylelint-disable-next-line ds/motion-properties -- Sonuç gelince ve düzelince kenar bir anda atlamasın. Yer değiştirmez, yalnızca boyanır. Odak halkası beklemez. */
+  transition: border-color var(--ds-motion-state);
   cursor: text;
-  --_height: var(--tg-field-height-md);
-  --_radius: var(--tg-field-radius-md);
-  --_padding: var(--tg-field-padding-md);
-  --_type: var(--tg-field-type-md);
-  --_fill: var(--tg-field-fill);
-  --_border: var(--tg-field-border);
-  --_text: var(--tg-field-text);
+  --_height: var(--ds-field-height-md);
+  --_radius: var(--ds-field-radius-md);
+  --_padding: var(--ds-field-padding-md);
+  --_room: 0px;
+  --_type: var(--ds-field-type-md);
+  --_fill: var(--ds-field-fill);
+  --_border: var(--ds-field-border);
+  --_text: var(--ds-field-text);
 }
 
 /* Küçük boylar da en az 48 px'lik alandan odaklanır. */
-.tg-field__box::after {
+.ds-field__box::after {
   position: absolute;
   z-index: -1;
   inset-block-start: 50%;
   inset-inline: 0;
-  block-size: max(100%, var(--tg-size-touch));
+  block-size: max(100%, var(--ds-size-touch));
   transform: translateY(-50%);
   content: '';
 }
 
-.tg-field__box:where([data-size='xs']) {
-  --_height: var(--tg-field-height-xs);
-  --_radius: var(--tg-field-radius-xs);
-  --_padding: var(--tg-field-padding-xs);
-  --_type: var(--tg-field-type-xs);
+.ds-field__box:where([data-size='xs']) {
+  --_height: var(--ds-field-height-xs);
+  --_radius: var(--ds-field-radius-xs);
+  --_padding: var(--ds-field-padding-xs);
+  --_type: var(--ds-field-type-xs);
 }
 
-.tg-field__box:where([data-size='sm']) {
-  --_height: var(--tg-field-height-sm);
-  --_radius: var(--tg-field-radius-sm);
-  --_padding: var(--tg-field-padding-sm);
-  --_type: var(--tg-field-type-sm);
+.ds-field__box:where([data-size='sm']) {
+  --_height: var(--ds-field-height-sm);
+  --_radius: var(--ds-field-radius-sm);
+  --_padding: var(--ds-field-padding-sm);
+  --_type: var(--ds-field-type-sm);
 }
 
-.tg-field__box:where([data-size='lg']) {
-  --_height: var(--tg-field-height-lg);
-  --_radius: var(--tg-field-radius-lg);
-  --_padding: var(--tg-field-padding-lg);
-  --_type: var(--tg-field-type-lg);
+.ds-field__box:where([data-size='lg']) {
+  --_height: var(--ds-field-height-lg);
+  --_radius: var(--ds-field-radius-lg);
+  --_padding: var(--ds-field-padding-lg);
+  --_type: var(--ds-field-type-lg);
 }
 
-.tg-field__box:where([data-size='xl']) {
-  --_height: var(--tg-field-height-xl);
-  --_radius: var(--tg-field-radius-xl);
-  --_padding: var(--tg-field-padding-xl);
-  --_type: var(--tg-field-type-xl);
+.ds-field__box:where([data-size='xl']) {
+  --_height: var(--ds-field-height-xl);
+  --_radius: var(--ds-field-radius-xl);
+  --_padding: var(--ds-field-padding-xl);
+  --_type: var(--ds-field-type-xl);
 }
 
 @media (hover: hover) {
-  .tg-field__box:where(:hover) {
-    --_border: var(--tg-field-border-hover);
+  .ds-field__box:where(:hover) {
+    --_border: var(--ds-field-border-hover);
   }
 }
 
-.tg-field__box:where([data-status='correct']) {
-  --_border: var(--tg-field-correct-border);
+.ds-field__box:where([data-status='correct']) {
+  --_border: var(--ds-field-correct-border);
 }
 
-.tg-field__box:where([data-status='not-yet']) {
-  --_border: var(--tg-field-not-yet-border);
+.ds-field__box:where([data-status='not-yet']) {
+  --_border: var(--ds-field-not-yet-border);
 }
 
-.tg-field__box:where(:has(.tg-field__control:focus-visible)) {
-  outline: var(--tg-line-width-focus) solid var(--tg-border-focus);
-  outline-offset: var(--tg-offset-focus);
+.ds-field__box:where([data-status='danger']) {
+  --_border: var(--ds-field-danger-border);
 }
 
-.tg-field__box:where([data-readonly]) {
-  --_fill: var(--tg-field-read-only-fill);
+.ds-field__box:where(:has(.ds-field__control:focus-visible)) {
+  outline: var(--ds-line-width-focus) solid var(--ds-border-focus);
+  outline-offset: var(--ds-offset-focus);
 }
 
-.tg-field__box:where([data-disabled]) {
+.ds-field__box:where([data-readonly]) {
+  --_fill: var(--ds-field-read-only-fill);
+}
+
+.ds-field__box:where([data-disabled]) {
   cursor: not-allowed;
-  --_fill: var(--tg-field-disabled-fill);
-  --_text: var(--tg-field-disabled-text);
-  --_border: var(--tg-field-disabled-border);
+  --_fill: var(--ds-field-disabled-fill);
+  --_text: var(--ds-field-disabled-text);
+  --_border: var(--ds-field-disabled-border);
 }
 
-.tg-field__control {
+.ds-field__control {
   flex: 1 1 auto;
   min-inline-size: 0;
   inline-size: 100%;
@@ -132,71 +144,83 @@
   appearance: none;
 }
 
-.tg-field__control::placeholder {
-  color: var(--tg-field-placeholder);
+.ds-field__control::placeholder {
+  color: var(--ds-field-placeholder);
   opacity: 1;
 }
 
-.tg-field__control:disabled {
+.ds-field__control:disabled {
   cursor: not-allowed;
   -webkit-text-fill-color: currentcolor;
   opacity: 1;
 }
 
 /* Tarayıcının doldurma rengi kutunun zeminini boyamasın: yalnızca harflerin arkasında kalır, orada da görünmez. */
-.tg-field__control:autofill {
+.ds-field__control:autofill {
   -webkit-text-fill-color: var(--_text);
   background-clip: text;
 }
 
 /* Birim yazıldığı kadar yer alır, daralan giriştir. Yalnızca kutunun yarısını aşan birim alt satıra iner. */
-.tg-field__suffix {
+.ds-field__suffix {
   flex: none;
   max-inline-size: 50%;
-  color: var(--tg-text-soft);
+  color: var(--ds-text-soft);
   overflow-wrap: anywhere;
 }
 
-.tg-field__box:where([data-disabled]) :where(.tg-field__suffix) {
+.ds-field__box:where([data-disabled]) :where(.ds-field__suffix) {
   color: inherit;
 }
 
-.tg-field__foot {
+.ds-field__foot {
   display: flex;
-  gap: var(--tg-field-gap);
+  gap: var(--ds-field-gap);
   align-items: flex-start;
   justify-content: space-between;
-  font: var(--tg-type-helper);
+  font: var(--ds-type-helper);
 }
 
-.tg-field__message {
-  display: flex;
-  gap: var(--tg-field-gap);
-  align-items: center;
+.ds-field__message {
+  position: relative;
   min-inline-size: 0;
-  color: var(--tg-text-default);
+}
+
+/* Kutunun altından iner, düzelince oraya döner (`internal/moving.ts`). */
+.ds-field__said {
+  display: flex;
+  gap: var(--ds-field-gap);
+  align-items: flex-start;
+  margin-block-start: var(--ds-field-gap);
+  color: var(--ds-text-default);
   overflow-wrap: anywhere;
+  --_from: translateY(calc(-1 * var(--ds-field-gap)));
 }
 
-.tg-field__message:not(:empty),
-.tg-field__aside {
-  margin-block-start: var(--tg-field-gap);
+/* Sonucun ikonu ilk satırın ortasındadır; cümle ikinci satıra inince de orada kalır. Satırdan uzunsa iki yandan eşit taşar. */
+.ds-status-icon {
+  margin-block: calc((1lh - var(--_size)) / 2);
 }
 
-.tg-field__aside {
+.ds-field__said:where([data-status='danger']) {
+  color: var(--ds-text-danger);
+}
+
+.ds-field__aside {
   flex: none;
+  margin-block-start: var(--ds-field-gap);
   max-inline-size: 100%;
   margin-inline-start: auto;
-  color: var(--tg-text-soft);
+  color: var(--ds-text-soft);
 }
 
 /* İleti varsa satırı paylaşırlar. */
-.tg-field__message:not(:empty) ~ .tg-field__aside {
+.ds-field__message:not(:empty) ~ .ds-field__aside {
   max-inline-size: 50%;
 }
 
 @media (forced-colors: active) {
-  .tg-field__box:where([data-disabled]) {
+  .ds-field__box:where([data-disabled]) {
     border-color: GrayText;
     color: GrayText;
   }

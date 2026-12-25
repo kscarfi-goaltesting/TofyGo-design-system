@@ -11,8 +11,8 @@ export default {
   anatomy: {
     story: 'External',
     parts: [
-      { name: 'Yazı', selector: '.tg-link', text: 'Nereye gittiğini söyler. Altı hep çizilidir.' },
-      { name: 'Dışarı oku', selector: '.tg-link__icon', text: 'Yalnızca uygulamanın dışına çıkan bağlantıda görünür.' },
+      { name: 'Yazı', selector: '.ds-link', text: 'Nereye gittiğini söyler. Altı hep çizilidir.' },
+      { name: 'Dışarı oku', selector: '.ds-link__icon', text: 'Yalnızca uygulamanın dışına çıkan bağlantıda görünür.' },
     ],
   },
   rules: [
@@ -32,6 +32,7 @@ export default {
     { topic: 'Dar kap', text: 'Cümleyle birlikte alt satıra iner. `standalone` bağlantı da kabından taşmaz.' },
     { topic: 'Uzun metin', text: 'İki satıra bölünür, alt çizgi iki satırda da sürer.' },
     { topic: 'Boş hâl', text: 'Yoktur: bağlantının yazısı gideceği yeri söyler. Yazısız bağlantı olmaz.' },
+    { topic: 'Silme sayfası', text: '`tone="danger"` silme sayfasına götüren bağlantıdır, başında ikonuyla gelir. Silmenin kendisi orada butonla yapılır. Yalnızca yetişkin ekranında durur.' },
     { topic: 'Hata hâli', text: 'Bağlantı hatayı göstermez. Açılmayan sayfanın nedenini gidilen ekran söyler.' },
   ],
   motion: {

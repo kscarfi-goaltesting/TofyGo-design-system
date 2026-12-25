@@ -267,6 +267,9 @@ catalogs:
     axe-core:
       specifier: 4.14.1
       version: 4.14.1
+    caniuse-lite:
+      specifier: 1.0.30001835
+      version: 1.0.30001835
     colorjs.io:
       specifier: 0.7.1
       version: 0.7.1
@@ -288,15 +291,21 @@ catalogs:
     expo-font:
       specifier: 58.0.12
       version: 58.0.12
+    expo-haptics:
+      specifier: 58.0.8
+      version: 58.0.8
     expo-video:
       specifier: 58.0.14
       version: 58.0.14
-    fflate:
-      specifier: 0.8.4
-      version: 0.8.4
+    harfbuzzjs:
+      specifier: 1.6.4
+      version: 1.6.4
     jest:
       specifier: 30.5.2
       version: 30.5.2
+    jsqr:
+      specifier: 1.4.0
+      version: 1.4.0
     lightningcss:
       specifier: 1.33.0
       version: 1.33.0
@@ -410,27 +419,42 @@ importers:
       '@changesets/cli':
         specifier: 'catalog:'
         version: 3.2.0
-      '@tofygo/lint':
+      '@ds/lint':
         specifier: workspace:*
         version: link:packages/lint
-      '@tofygo/tokens':
+      '@ds/player':
+        specifier: workspace:*
+        version: link:packages/player
+      '@ds/tokens':
         specifier: workspace:*
         version: link:packages/tokens
       '@types/node':
         specifier: 'catalog:'
         version: 22.20.8
+      '@types/pngjs':
+        specifier: 'catalog:'
+        version: 6.0.5
       axe-core:
         specifier: 'catalog:'
         version: 4.14.1
+      caniuse-lite:
+        specifier: 'catalog:'
+        version: 1.0.30001835
       eslint:
         specifier: 'catalog:'
         version: 10.17.0(supports-color@8.1.1)
       eslint-plugin-react-hooks:
         specifier: 'catalog:'
         version: 7.1.1(eslint@10.17.0(supports-color@8.1.1))(supports-color@8.1.1)
+      pixelmatch:
+        specifier: 'catalog:'
+        version: 8.0.0
       playwright:
         specifier: 'catalog:'
         version: 1.66.1
+      pngjs:
+        specifier: 'catalog:'
+        version: 7.0.0
       stylelint:
         specifier: 'catalog:'
         version: 18.2.0
@@ -446,25 +470,31 @@ importers:
 
   apps/docs:
     dependencies:
-      '@tofygo/art':
+      '@ds/art':
         specifier: workspace:*
         version: link:../../packages/art
-      '@tofygo/core':
+      '@ds/brand':
+        specifier: workspace:*
+        version: link:../../packages/brand
+      '@ds/core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@tofygo/icons':
+      '@ds/icons':
         specifier: workspace:*
         version: link:../../packages/icons
-      '@tofygo/motion':
+      '@ds/motion':
         specifier: workspace:*
         version: link:../../packages/motion
-      '@tofygo/react':
+      '@ds/player':
+        specifier: workspace:*
+        version: link:../../packages/player
+      '@ds/react':
         specifier: workspace:*
         version: link:../../packages/react
-      '@tofygo/react-native':
+      '@ds/react-native':
         specifier: workspace:*
         version: link:../../packages/react-native
-      '@tofygo/tokens':
+      '@ds/tokens':
         specifier: workspace:*
         version: link:../../packages/tokens
       react:
@@ -498,6 +528,9 @@ importers:
       '@vitejs/plugin-react':
         specifier: 'catalog:'
         version: 6.4.0(babel-plugin-react-compiler@1.0.0)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1))
+      expo-font:
+        specifier: 'catalog:'
+        version: 58.0.12(expo@58.1.4(@babel/core@7.29.21(supports-color@8.1.1))(react-dom@19.3.0(react@19.3.0))(react-native-web@0.21.4(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react-native-worklets@0.13.3(@babel/core@7.29.21(supports-color@8.1.1))(@react-native/metro-config@0.88.2(supports-color@8.1.1))(react-native@0.88.2(@react-native/metro-config@0.88.2(supports-color@8.1.1))(@types/react@19.3.4)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)(supports-color@8.1.1))(react-native@0.88.2(@react-native/metro-config@0.88.2(supports-color@8.1.1))(@types/react@19.3.4)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)(supports-color@8.1.1)(typescript@6.0.3))(react-native@0.88.2(@react-native/metro-config@0.88.2(supports-color@8.1.1))(@types/react@19.3.4)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
       lottie-react-native:
         specifier: 'catalog:'
         version: 7.5.2(react-native@0.88.2(@react-native/metro-config@0.88.2(supports-color@8.1.1))(@types/react@19.3.4)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
@@ -537,22 +570,22 @@ importers:
 
   apps/docs-native:
     dependencies:
-      '@tofygo/art':
+      '@ds/art':
         specifier: workspace:*
         version: link:../../packages/art
-      '@tofygo/core':
+      '@ds/core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@tofygo/icons':
+      '@ds/icons':
         specifier: workspace:*
         version: link:../../packages/icons
-      '@tofygo/motion':
+      '@ds/motion':
         specifier: workspace:*
         version: link:../../packages/motion
-      '@tofygo/react-native':
+      '@ds/react-native':
         specifier: workspace:*
         version: link:../../packages/react-native
-      '@tofygo/tokens':
+      '@ds/tokens':
         specifier: workspace:*
         version: link:../../packages/tokens
       lottie-react-native:
@@ -628,16 +661,22 @@ importers:
 
   apps/kitap:
     dependencies:
-      '@tofygo/art':
+      '@ds/art':
         specifier: workspace:*
         version: link:../../packages/art
-      '@tofygo/icons':
+      '@ds/brand':
+        specifier: workspace:*
+        version: link:../../packages/brand
+      '@ds/core':
+        specifier: workspace:*
+        version: link:../../packages/core
+      '@ds/icons':
         specifier: workspace:*
         version: link:../../packages/icons
-      '@tofygo/motion':
+      '@ds/motion':
         specifier: workspace:*
         version: link:../../packages/motion
-      '@tofygo/tokens':
+      '@ds/tokens':
         specifier: workspace:*
         version: link:../../packages/tokens
     devDependencies:
@@ -662,21 +701,24 @@ importers:
 
   apps/mobile:
     dependencies:
+      '@ds/art':
+        specifier: workspace:*
+        version: link:../../packages/art
+      '@ds/motion':
+        specifier: workspace:*
+        version: link:../../packages/motion
+      '@ds/player':
+        specifier: workspace:*
+        version: link:../../packages/player
+      '@ds/react-native':
+        specifier: workspace:*
+        version: link:../../packages/react-native
       '@gorhom/bottom-sheet':
         specifier: 'catalog:'
         version: 5.2.14(@types/react@19.3.4)(react-native-gesture-handler@3.3.0(react-native@0.88.2(@react-native/metro-config@0.88.2(supports-color@8.1.1))(@types/react@19.3.4)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0))(react-native-reanimated@4.7.1(react-native-worklets@0.13.3(@babel/core@7.29.21(supports-color@8.1.1))(@react-native/metro-config@0.88.2(supports-color@8.1.1))(react-native@0.88.2(@react-native/metro-config@0.88.2(supports-color@8.1.1))(@types/react@19.3.4)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)(supports-color@8.1.1))(react-native@0.88.2(@react-native/metro-config@0.88.2(supports-color@8.1.1))(@types/react@19.3.4)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0))(react-native@0.88.2(@react-native/metro-config@0.88.2(supports-color@8.1.1))(@types/react@19.3.4)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
       '@storybook/react-native':
         specifier: 'catalog:'
         version: 11.0.1(7988f770a4ee0862ca4016f788f1ed6f)
-      '@tofygo/art':
-        specifier: workspace:*
-        version: link:../../packages/art
-      '@tofygo/motion':
-        specifier: workspace:*
-        version: link:../../packages/motion
-      '@tofygo/react-native':
-        specifier: workspace:*
-        version: link:../../packages/react-native
       expo:
         specifier: 'catalog:'
         version: 58.1.4(@babel/core@7.29.21(supports-color@8.1.1))(react-dom@19.3.0(react@19.3.0))(react-native-web@0.21.4(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react-native-worklets@0.13.3(@babel/core@7.29.21(supports-color@8.1.1))(@react-native/metro-config@0.88.2(supports-color@8.1.1))(react-native@0.88.2(@react-native/metro-config@0.88.2(supports-color@8.1.1))(@types/react@19.3.4)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)(supports-color@8.1.1))(react-native@0.88.2(@react-native/metro-config@0.88.2(supports-color@8.1.1))(@types/react@19.3.4)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)(supports-color@8.1.1)(typescript@6.0.3)
@@ -686,6 +728,9 @@ importers:
       expo-font:
         specifier: 'catalog:'
         version: 58.0.12(expo@58.1.4(@babel/core@7.29.21(supports-color@8.1.1))(react-dom@19.3.0(react@19.3.0))(react-native-web@0.21.4(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react-native-worklets@0.13.3(@babel/core@7.29.21(supports-color@8.1.1))(@react-native/metro-config@0.88.2(supports-color@8.1.1))(react-native@0.88.2(@react-native/metro-config@0.88.2(supports-color@8.1.1))(@types/react@19.3.4)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)(supports-color@8.1.1))(react-native@0.88.2(@react-native/metro-config@0.88.2(supports-color@8.1.1))(@types/react@19.3.4)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)(supports-color@8.1.1)(typescript@6.0.3))(react-native@0.88.2(@react-native/metro-config@0.88.2(supports-color@8.1.1))(@types/react@19.3.4)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
+      expo-haptics:
+        specifier: 'catalog:'
+        version: 58.0.8(expo@58.1.4(@babel/core@7.29.21(supports-color@8.1.1))(react-dom@19.3.0(react@19.3.0))(react-native-web@0.21.4(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react-native-worklets@0.13.3(@babel/core@7.29.21(supports-color@8.1.1))(@react-native/metro-config@0.88.2(supports-color@8.1.1))(react-native@0.88.2(@react-native/metro-config@0.88.2(supports-color@8.1.1))(@types/react@19.3.4)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)(supports-color@8.1.1))(react-native@0.88.2(@react-native/metro-config@0.88.2(supports-color@8.1.1))(@types/react@19.3.4)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)(supports-color@8.1.1)(typescript@6.0.3))
       expo-video:
         specifier: 'catalog:'
         version: 58.0.14(expo@58.1.4(@babel/core@7.29.21(supports-color@8.1.1))(react-dom@19.3.0(react@19.3.0))(react-native-web@0.21.4(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react-native-worklets@0.13.3(@babel/core@7.29.21(supports-color@8.1.1))(@react-native/metro-config@0.88.2(supports-color@8.1.1))(react-native@0.88.2(@react-native/metro-config@0.88.2(supports-color@8.1.1))(@types/react@19.3.4)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)(supports-color@8.1.1))(react-native@0.88.2(@react-native/metro-config@0.88.2(supports-color@8.1.1))(@types/react@19.3.4)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)(supports-color@8.1.1)(typescript@6.0.3))(react-native@0.88.2(@react-native/metro-config@0.88.2(supports-color@8.1.1))(@types/react@19.3.4)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
@@ -748,7 +793,19 @@ importers:
         specifier: 'catalog:'
         version: 6.0.3
 
-  packages/art:
+  brands/pirpir/tools:
+    devDependencies:
+      '@types/node':
+        specifier: 'catalog:'
+        version: 22.20.8
+      playwright:
+        specifier: 'catalog:'
+        version: 1.66.1
+      typescript:
+        specifier: 'catalog:'
+        version: 6.0.3
+
+  brands/tofygo/tools:
     devDependencies:
       '@types/node':
         specifier: 'catalog:'
@@ -756,6 +813,52 @@ importers:
       '@types/pngjs':
         specifier: 'catalog:'
         version: 6.0.5
+      lottie-web:
+        specifier: 'catalog:'
+        version: 5.13.0
+      pixelmatch:
+        specifier: 'catalog:'
+        version: 8.0.0
+      playwright:
+        specifier: 'catalog:'
+        version: 1.66.1
+      pngjs:
+        specifier: 'catalog:'
+        version: 7.0.0
+      svgo:
+        specifier: 'catalog:'
+        version: 4.1.0
+      typescript:
+        specifier: 'catalog:'
+        version: 6.0.3
+
+  packages/art:
+    dependencies:
+      '@ds/brand':
+        specifier: workspace:*
+        version: link:../brand
+    devDependencies:
+      '@types/node':
+        specifier: 'catalog:'
+        version: 22.20.8
+      tsdown:
+        specifier: 'catalog:'
+        version: 0.23.11(typescript@6.0.3)
+      typescript:
+        specifier: 'catalog:'
+        version: 6.0.3
+
+  packages/brand:
+    devDependencies:
+      '@types/node':
+        specifier: 'catalog:'
+        version: 22.20.8
+      '@types/pngjs':
+        specifier: 'catalog:'
+        version: 6.0.5
+      harfbuzzjs:
+        specifier: 'catalog:'
+        version: 1.6.4
       playwright:
         specifier: 'catalog:'
         version: 1.66.1
@@ -765,9 +868,6 @@ importers:
       subset-font:
         specifier: 'catalog:'
         version: 2.10.0
-      svgo:
-        specifier: 'catalog:'
-        version: 4.1.0
       tsdown:
         specifier: 'catalog:'
         version: 0.23.11(typescript@6.0.3)
@@ -777,19 +877,31 @@ importers:
 
   packages/core:
     dependencies:
-      '@tofygo/art':
+      '@ds/art':
         specifier: workspace:*
         version: link:../art
-      '@tofygo/icons':
+      '@ds/brand':
+        specifier: workspace:*
+        version: link:../brand
+      '@ds/icons':
         specifier: workspace:*
         version: link:../icons
     devDependencies:
+      '@types/node':
+        specifier: 'catalog:'
+        version: 22.20.8
       '@types/react':
         specifier: 'catalog:'
         version: 19.3.4
+      jsqr:
+        specifier: 'catalog:'
+        version: 1.4.0
       react:
         specifier: 'catalog:'
         version: 19.3.0
+      react-dom:
+        specifier: 'catalog:'
+        version: 19.3.0(react@19.3.0)
       tsdown:
         specifier: 'catalog:'
         version: 0.23.11(typescript@6.0.3)
@@ -799,6 +911,9 @@ importers:
       vitest:
         specifier: 'catalog:'
         version: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@22.20.8)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1))
+      vitest-browser-react:
+        specifier: 'catalog:'
+        version: 2.3.0(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(vitest@5.1.2)
 
   packages/icons:
     devDependencies:
@@ -826,7 +941,10 @@ importers:
 
   packages/lint:
     dependencies:
-      '@tofygo/tokens':
+      '@ds/brand':
+        specifier: workspace:*
+        version: link:../brand
+      '@ds/tokens':
         specifier: workspace:*
         version: link:../tokens
     devDependencies:
@@ -845,12 +963,12 @@ importers:
 
   packages/mcp-server:
     dependencies:
+      '@ds/lint':
+        specifier: workspace:*
+        version: link:../lint
       '@modelcontextprotocol/server':
         specifier: 'catalog:'
         version: 2.6.0
-      '@tofygo/lint':
-        specifier: workspace:*
-        version: link:../lint
       eslint:
         specifier: 'catalog:'
         version: 10.17.0(supports-color@8.1.1)
@@ -876,31 +994,19 @@ importers:
 
   packages/motion:
     dependencies:
-      '@tofygo/core':
+      '@ds/brand':
         specifier: workspace:*
-        version: link:../core
+        version: link:../brand
     devDependencies:
       '@types/node':
         specifier: 'catalog:'
         version: 22.20.8
-      '@types/pngjs':
-        specifier: 'catalog:'
-        version: 6.0.5
-      fflate:
-        specifier: 'catalog:'
-        version: 0.8.4
       lottie-web:
         specifier: 'catalog:'
         version: 5.13.0
-      pixelmatch:
-        specifier: 'catalog:'
-        version: 8.0.0
       playwright:
         specifier: 'catalog:'
         version: 1.66.1
-      pngjs:
-        specifier: 'catalog:'
-        version: 7.0.0
       tsdown:
         specifier: 'catalog:'
         version: 0.23.11(typescript@6.0.3)
@@ -908,21 +1014,67 @@ importers:
         specifier: 'catalog:'
         version: 6.0.3
 
-  packages/react:
+  packages/player:
     dependencies:
-      '@tofygo/art':
+      '@ds/brand':
         specifier: workspace:*
-        version: link:../art
-      '@tofygo/core':
+        version: link:../brand
+      '@ds/core':
         specifier: workspace:*
         version: link:../core
-      '@tofygo/icons':
+    devDependencies:
+      '@types/node':
+        specifier: 'catalog:'
+        version: 22.20.8
+      '@types/react':
+        specifier: 'catalog:'
+        version: 19.3.4
+      '@vitest/browser-playwright':
+        specifier: 'catalog:'
+        version: 5.1.2(playwright@1.66.1)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1))(vitest@5.1.2)
+      expo-audio:
+        specifier: 'catalog:'
+        version: 58.0.12(8bd18d029d523847595d5699edc98775)
+      expo-haptics:
+        specifier: 'catalog:'
+        version: 58.0.8(expo@58.1.4(@babel/core@7.29.21(supports-color@8.1.1))(react-dom@19.3.0(react@19.3.0))(react-native-web@0.21.4(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react-native-worklets@0.13.3(@babel/core@7.29.21(supports-color@8.1.1))(@react-native/metro-config@0.88.2(supports-color@8.1.1))(react-native@0.88.2(@react-native/metro-config@0.88.2(supports-color@8.1.1))(@types/react@19.3.4)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)(supports-color@8.1.1))(react-native@0.88.2(@react-native/metro-config@0.88.2(supports-color@8.1.1))(@types/react@19.3.4)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)(supports-color@8.1.1)(typescript@6.0.3))
+      playwright:
+        specifier: 'catalog:'
+        version: 1.66.1
+      react:
+        specifier: 'catalog:'
+        version: 19.3.0
+      react-native:
+        specifier: 'catalog:'
+        version: 0.88.2(@react-native/metro-config@0.88.2(supports-color@8.1.1))(@types/react@19.3.4)(react@19.3.0)(supports-color@8.1.1)
+      tsdown:
+        specifier: 'catalog:'
+        version: 0.23.11(typescript@6.0.3)
+      typescript:
+        specifier: 'catalog:'
+        version: 6.0.3
+      vitest:
+        specifier: 'catalog:'
+        version: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@22.20.8)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1))
+
+  packages/react:
+    dependencies:
+      '@ds/art':
+        specifier: workspace:*
+        version: link:../art
+      '@ds/brand':
+        specifier: workspace:*
+        version: link:../brand
+      '@ds/core':
+        specifier: workspace:*
+        version: link:../core
+      '@ds/icons':
         specifier: workspace:*
         version: link:../icons
-      '@tofygo/motion':
+      '@ds/motion':
         specifier: workspace:*
         version: link:../motion
-      '@tofygo/tokens':
+      '@ds/tokens':
         specifier: workspace:*
         version: link:../tokens
     devDependencies:
@@ -953,6 +1105,9 @@ importers:
       esbuild:
         specifier: 'catalog:'
         version: 0.28.2
+      jsqr:
+        specifier: 'catalog:'
+        version: 1.4.0
       lightningcss:
         specifier: 'catalog:'
         version: 1.33.0
@@ -998,19 +1153,22 @@ importers:
 
   packages/react-native:
     dependencies:
-      '@tofygo/art':
+      '@ds/art':
         specifier: workspace:*
         version: link:../art
-      '@tofygo/core':
+      '@ds/brand':
+        specifier: workspace:*
+        version: link:../brand
+      '@ds/core':
         specifier: workspace:*
         version: link:../core
-      '@tofygo/icons':
+      '@ds/icons':
         specifier: workspace:*
         version: link:../icons
-      '@tofygo/motion':
+      '@ds/motion':
         specifier: workspace:*
         version: link:../motion
-      '@tofygo/tokens':
+      '@ds/tokens':
         specifier: workspace:*
         version: link:../tokens
     devDependencies:
@@ -4319,6 +4477,11 @@ packages:
       react: '*'
       react-native: '*'
 
+  expo-haptics@58.0.8:
+    resolution: {integrity: sha512-hxW9LoJQhAJ4hRlGx0DZ10ncs2NFqC/0nfKSnGy1PcpH6e8dJ4/oJO9eOcAG/vFg8k5oonbZkWL7RK9G3729Tg==}
+    peerDependencies:
+      expo: '*'
+
   expo-keep-awake@58.0.4:
     resolution: {integrity: sha512-zXJJRBwMpWl2Q2Aj9rksMe1ncz6aphOPqYnG3rTkCFALZiM22xQCqpQqBloDcQ6g4RdGTy++lRnsDX7MWpK1qw==}
     peerDependencies:
@@ -4978,6 +5141,9 @@ packages:
 
   jsonc-parser@3.3.1:
     resolution: {integrity: sha512-HUgH65KyejrUFPvHFPbqOY0rsFip3Bo5wb4ngvdi1EpCYWUQDC5V+Y7mZws+DLkr4M//zQJoanu1SP+87Dv1oQ==}
+
+  jsqr@1.4.0:
+    resolution: {integrity: sha512-dxLob7q65Xg2DvstYkRpkYtmKm2sPJ9oFhrhmudT1dZvNFFTlroai3AWSpLey/w5vMcLBXRgOJsbXpdN9HzU/A==}
 
   keyv@5.6.0:
     resolution: {integrity: sha512-CYDD3SOtsHtyXeEORYRx2qBtpDJFjRTGXUtmNEMGyzYOKj1TE3tycdlho7kA1Ufx9OYWZzg52QFBGALTirzDSw==}
@@ -10269,6 +10435,10 @@ snapshots:
       react: 19.3.0
       react-native: 0.88.2(@react-native/metro-config@0.88.2(supports-color@8.1.1))(@types/react@19.3.4)(react@19.3.0)(supports-color@8.1.1)
 
+  expo-haptics@58.0.8(expo@58.1.4(@babel/core@7.29.21(supports-color@8.1.1))(react-dom@19.3.0(react@19.3.0))(react-native-web@0.21.4(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react-native-worklets@0.13.3(@babel/core@7.29.21(supports-color@8.1.1))(@react-native/metro-config@0.88.2(supports-color@8.1.1))(react-native@0.88.2(@react-native/metro-config@0.88.2(supports-color@8.1.1))(@types/react@19.3.4)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)(supports-color@8.1.1))(react-native@0.88.2(@react-native/metro-config@0.88.2(supports-color@8.1.1))(@types/react@19.3.4)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)(supports-color@8.1.1)(typescript@6.0.3)):
+    dependencies:
+      expo: 58.1.4(@babel/core@7.29.21(supports-color@8.1.1))(react-dom@19.3.0(react@19.3.0))(react-native-web@0.21.4(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react-native-worklets@0.13.3(@babel/core@7.29.21(supports-color@8.1.1))(@react-native/metro-config@0.88.2(supports-color@8.1.1))(react-native@0.88.2(@react-native/metro-config@0.88.2(supports-color@8.1.1))(@types/react@19.3.4)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)(supports-color@8.1.1))(react-native@0.88.2(@react-native/metro-config@0.88.2(supports-color@8.1.1))(@types/react@19.3.4)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)(supports-color@8.1.1)(typescript@6.0.3)
+
   expo-keep-awake@58.0.4(expo@58.1.4(@babel/core@7.29.21(supports-color@8.1.1))(react-dom@19.3.0(react@19.3.0))(react-native-web@0.21.4(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react-native-worklets@0.13.3(@babel/core@7.29.21(supports-color@8.1.1))(@react-native/metro-config@0.88.2(supports-color@8.1.1))(react-native@0.88.2(@react-native/metro-config@0.88.2(supports-color@8.1.1))(@types/react@19.3.4)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)(supports-color@8.1.1))(react-native@0.88.2(@react-native/metro-config@0.88.2(supports-color@8.1.1))(@types/react@19.3.4)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)(supports-color@8.1.1)(typescript@6.0.3))(react@19.3.0):
     dependencies:
       expo: 58.1.4(@babel/core@7.29.21(supports-color@8.1.1))(react-dom@19.3.0(react@19.3.0))(react-native-web@0.21.4(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react-native-worklets@0.13.3(@babel/core@7.29.21(supports-color@8.1.1))(@react-native/metro-config@0.88.2(supports-color@8.1.1))(react-native@0.88.2(@react-native/metro-config@0.88.2(supports-color@8.1.1))(@types/react@19.3.4)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)(supports-color@8.1.1))(react-native@0.88.2(@react-native/metro-config@0.88.2(supports-color@8.1.1))(@types/react@19.3.4)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)(supports-color@8.1.1)(typescript@6.0.3)
@@ -11169,6 +11339,8 @@ snapshots:
   json5@2.2.3: {}
 
   jsonc-parser@3.3.1: {}
+
+  jsqr@1.4.0: {}
 
   keyv@5.6.0:
     dependencies:

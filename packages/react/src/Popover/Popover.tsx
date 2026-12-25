@@ -1,5 +1,5 @@
 import { useId, useRef } from 'react';
-import { useDisclosure, type PopoverProps as CorePopoverProps } from '@tofygo/core';
+import { useDisclosure, type PopoverProps as CorePopoverProps } from '@ds/core';
 import { cx } from '../internal/cx.ts';
 import { AnchoredLayer } from '../internal/overlay.tsx';
 import { TriggerProvider } from '../internal/trigger.tsx';
@@ -16,7 +16,7 @@ export function Popover({ trigger, title, children, open, defaultOpen, onOpenCha
   return (
     <>
       <TriggerProvider value={{ ref: button, onPress: () => setOpen(!isOpen), props: { 'aria-haspopup': 'dialog', 'aria-expanded': isOpen, 'aria-controls': isOpen ? panelId : undefined } }}>{trigger}</TriggerProvider>
-      <AnchoredLayer ref={ref} id={panelId} testID={testID} size={size} className={cx('tg-popover', className)} anchor={{ ref: button, isOpen, onOpenChange: setOpen }} title={title} header placement={placement}>
+      <AnchoredLayer ref={ref} id={panelId} testID={testID} size={size} className={cx('ds-popover', className)} anchor={{ ref: button, isOpen, onOpenChange: setOpen }} title={title} header placement={placement}>
         {children}
       </AnchoredLayer>
     </>

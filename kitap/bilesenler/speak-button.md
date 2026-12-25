@@ -1,7 +1,7 @@
 ---
 description: "Çocuğun konuşmasını dinleyen büyük mikrofon butonu."
 icon: volume-high
-tone: coral
+tone: play
 keywords:
   - "SpeakButton"
   - "konuş mikrofon söyle"
@@ -34,7 +34,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 7 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/speak-button--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+[Storybook'ta 10 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/speak-button--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
 ## Ne zaman kullanılır
 
@@ -64,7 +64,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/speak-button/no-score-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/speak-button/no-score-yap.webp" alt="Yap: Duyduğunu söylüyor: &quot;I heard you.&quot;"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/speak-button/no-score-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/speak-button/no-score-yap.png" alt="Yap: Duyduğunu söylüyor: &quot;I heard you.&quot;"></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Duyduğunu söylüyor: "I heard you."
@@ -74,7 +74,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/speak-button/no-score-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/speak-button/no-score-yapma.webp" alt="Yapma: Yanında söyleyiş puanı yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/speak-button/no-score-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/speak-button/no-score-yapma.png" alt="Yapma: Yanında söyleyiş puanı yazıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Yanında söyleyiş puanı yazıyor.
@@ -88,7 +88,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/speak-button/other-way-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/speak-button/other-way-yap.webp" alt="Yap: İzin yokken &quot;Listen instead&quot; var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/speak-button/other-way-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/speak-button/other-way-yap.png" alt="Yap: İzin yokken &quot;Listen instead&quot; var."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** İzin yokken "Listen instead" var.
@@ -98,7 +98,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/speak-button/other-way-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/speak-button/other-way-yapma.webp" alt="Yapma: İzin yokken çocuk bu ekranda kalıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/speak-button/other-way-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/speak-button/other-way-yapma.png" alt="Yapma: İzin yokken çocuk bu ekranda kalıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** İzin yokken çocuk bu ekranda kalıyor.
@@ -112,7 +112,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/speak-button/sentence-near-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/speak-button/sentence-near-yap.webp" alt="Yap: Söylenecek cümle butonun üstünde."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/speak-button/sentence-near-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/speak-button/sentence-near-yap.png" alt="Yap: Söylenecek cümle butonun üstünde."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Söylenecek cümle butonun üstünde.
@@ -122,7 +122,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/speak-button/sentence-near-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/speak-button/sentence-near-yapma.webp" alt="Yapma: Ekranda yalnızca mikrofon var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/speak-button/sentence-near-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/speak-button/sentence-near-yapma.png" alt="Yapma: Ekranda yalnızca mikrofon var."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Ekranda yalnızca mikrofon var.
@@ -138,7 +138,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/speak-button/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/speak-button/parcalar.webp" alt="SpeakButton bileşeninin numaralı parçaları: 1 Buton, 2 Zemin, 3 Cümle, 4 Yardımcı satır"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/speak-button/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/speak-button/parcalar.png" alt="SpeakButton bileşeninin numaralı parçaları: 1 Buton, 2 Zemin, 3 Cümle, 4 Yardımcı satır"></picture></figure>
 
 {% endcolumn %}
 
@@ -147,7 +147,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 1. **Buton.** 96 ya da 120 px. Bir dokunuş başlatır, bir dokunuş bitirir.
 2. **Zemin.** Dinlerken görünür, sesle birlikte büyür.
 3. **Cümle.** Şu an ne olduğunu söyler.
-4. **Yardımcı satır.** Ne zaman dokunulacağını ya da kimin yardım edeceğini söyler.
+4. **Yardımcı satır.** Ne zaman dokunulacağını ya da kimin yardım edeceğini söyler. Kelime parçalanınca parçalar burada durur.
 
 {% endcolumn %}
 {% endcolumns %}
@@ -164,8 +164,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | Durum | Ne olur |
 | --- | --- |
 | **İzin** | İlk dokunuşta istenir, daha önce değil. |
-| **Dinlerken** | Basılı tutmak gerekmez. Yeniden dokununca söz biter. |
+| **Sıra** | Çalan kelime susar, “sıra sende” sesi biter, kayıt ancak ondan sonra başlar. Kayıt kapanınca “kayıt bitti” duyulur. |
+| **Dinlerken** | Basılı tutmak gerekmez. Yeniden dokununca söz biter. Çocuk düşünürken sessizlikte uzun beklenir. |
+| **Birinci kez duyulmazsa** | Örnek kendiliğinden yeniden çalar. Mikrofon kendiliğinden açılmaz. |
+| **İkinci kez duyulmazsa** | Örnek yavaş çalar ve `parts` verildiyse kelime parçalara ayrılır. |
+| **Üçüncü kez duyulmazsa** | “Listen instead” mikrofonun altında belirir. Mikrofon açık kalır, isteyen yeniden dener. |
 | **Hata hâli** | İzin yoksa cümle suçlamaz ve öbür yolu gösterir. Butona dokununca izin yeniden istenir. |
+| **Gürültü** | Ortam gürültülüyse “It’s loud here.” yazar. Yanlış sayılmaz, deneme artmaz. |
+| **Bağlantı yoksa** | Cümle internetin olmadığını söyler ve dinleyerek devam ettirir. |
 | **Cihaz dinleyemiyorsa** | Buton kapanır, "Listen instead" kalır. |
 | **Kaydın saklanması** | Bileşen bunu bilemez ve kendisi yazmaz. Uygulama doğru cümleyi `privacyNote` ile verir. |
 | **Efektler** | Dinlerken çalan kelime durur ve bütün efektler susar. |
@@ -181,6 +187,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Dinleme başlayınca** | Mikrofonun yerine çubuklar gelir, arkasında zemin açılır. | `motion.check` `motion.fade` |
 | **Konuşunca** | Zemin ve çubuklar sesle büyüyüp küçülür. | `motion.state` |
 | **Söz bitince** | Çubuklar düz bir noktalı çizgiye iner. | `motion.place` |
+| **Kelime parçalanınca** | Parçalar yerlerinde belirir. Altlarındaki hiçbir şey kaymaz. | `motion.fade` |
 
 {% tabs %}
 
@@ -205,6 +212,11 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 .speak-button__item {
   transform: translateY(var(--y));
   transition: transform var(--tg-motion-place);
+}
+
+/* Kelime parçalanınca */
+.speak-button {
+  animation: tg-fade var(--tg-motion-fade) backwards;
 }
 ```
 {% endcode %}
@@ -238,6 +250,9 @@ const t = useTokens(); // bileşenin içinde
     transition(t.motion.place, 'transform'),
   ]}
 />
+
+// Kelime parçalanınca
+<Animated.View style={animate([fade, t.motion.fade])} />
 ```
 {% endcode %}
 
@@ -261,7 +276,7 @@ const t = useTokens(); // bileşenin içinde
 
 > Tap and say: I like cats, button
 >
-> I’m listening.
+> Your turn. I’m listening.
 >
 > Tap when you finish, button
 >
@@ -286,15 +301,39 @@ Olduğu gibi çalışır. Her derlemede denenir.
 
 {% code title="SpeakButtonExample.tsx" %}
 ```tsx
-import { SpeakButton, Stack, Text, useSpeech, type CreateSpeech } from '@tofygo/react';
+import { AudioButton, SpeakButton, Stack, Text, useAudio, useSpeech, type AudioSource, type CreateSpeech } from '@tofygo/react';
 
-/** `createSpeech` mikrofonu dinleyen parçadır; izni o ister. `onSkip` konuşmadan devam eden yoldur. */
-export default function Example({ createSpeech, onHeard, onSkip }: { createSpeech: CreateSpeech; onHeard?: (text: string) => void; onSkip?: () => void }) {
+export interface SayItProps {
+  /** Söylenecek kelimenin sesi. Duyulmayınca buton onu yeniden çalar, ikincide yavaş. */
+  audio?: AudioSource;
+  /** Mikrofonu dinleyen parça. İzni o ister. */
+  createSpeech: CreateSpeech;
+  onHeard?: (text: string) => void;
+  /** Konuşmadan devam eden yol. */
+  onSkip?: () => void;
+}
+
+/** Dinle, sonra söyle. Yardımın basamakları `misses` ile kendiliğinden artar. */
+export default function Example({ audio = '/words/umbrella.mp3', createSpeech, onHeard, onSkip }: SayItProps) {
+  const sample = useAudio(audio);
   const speech = useSpeech({ createSpeech, onHeard });
   return (
-    <Stack gap="md" align="center">
-      <Text size="question">I like cats.</Text>
-      <SpeakButton text="I like cats." phase={speech.phase} level={speech.level} onStart={speech.start} onStop={speech.stop} onSkip={onSkip} />
+    <Stack gap="lg" align="center">
+      <Stack direction="horizontal" gap="sm" align="center">
+        <AudioButton text="umbrella" source={sample} />
+        <Text size="question">umbrella</Text>
+      </Stack>
+      <SpeakButton
+        text="umbrella"
+        parts={['um', 'brel', 'la']}
+        phase={speech.phase}
+        misses={speech.misses}
+        level={speech.level}
+        onSample={sample.replay}
+        onStart={speech.start}
+        onStop={speech.stop}
+        onSkip={onSkip}
+      />
     </Stack>
   );
 }
@@ -307,15 +346,39 @@ export default function Example({ createSpeech, onHeard, onSkip }: { createSpeec
 
 {% code title="SpeakButtonExample.tsx" %}
 ```tsx
-import { SpeakButton, Stack, Text, useSpeech, type CreateSpeech } from '@tofygo/react-native';
+import { AudioButton, SpeakButton, Stack, Text, useAudio, useSpeech, type AudioSource, type CreateSpeech } from '@tofygo/react-native';
 
-/** `createSpeech` mikrofonu dinleyen parçadır; izni o ister. `onSkip` konuşmadan devam eden yoldur. */
-export default function Example({ createSpeech, onHeard, onSkip }: { createSpeech: CreateSpeech; onHeard?: (text: string) => void; onSkip?: () => void }) {
+export interface SayItProps {
+  /** Söylenecek kelimenin sesi. Duyulmayınca buton onu yeniden çalar, ikincide yavaş. */
+  audio?: AudioSource;
+  /** Mikrofonu dinleyen parça. İzni o ister. */
+  createSpeech: CreateSpeech;
+  onHeard?: (text: string) => void;
+  /** Konuşmadan devam eden yol. */
+  onSkip?: () => void;
+}
+
+/** Dinle, sonra söyle. Yardımın basamakları `misses` ile kendiliğinden artar. */
+export default function Example({ audio = require('./words/umbrella.mp3'), createSpeech, onHeard, onSkip }: SayItProps) {
+  const sample = useAudio(audio);
   const speech = useSpeech({ createSpeech, onHeard });
   return (
-    <Stack gap="md" align="center">
-      <Text size="question">I like cats.</Text>
-      <SpeakButton text="I like cats." phase={speech.phase} level={speech.level} onStart={speech.start} onStop={speech.stop} onSkip={onSkip} />
+    <Stack gap="lg" align="center">
+      <Stack direction="horizontal" gap="sm" align="center">
+        <AudioButton text="umbrella" source={sample} />
+        <Text size="question">umbrella</Text>
+      </Stack>
+      <SpeakButton
+        text="umbrella"
+        parts={['um', 'brel', 'la']}
+        phase={speech.phase}
+        misses={speech.misses}
+        level={speech.level}
+        onSample={sample.replay}
+        onStart={speech.start}
+        onStop={speech.stop}
+        onSkip={onSkip}
+      />
     </Stack>
   );
 }
@@ -331,11 +394,14 @@ export default function Example({ createSpeech, onHeard, onSkip }: { createSpeec
 | Prop | Tip | Varsayılan | Ne yapar |
 | --- | --- | --- | --- |
 | `text` (zorunlu) | `string` |  | Söylenecek yazı: "I like cats." |
-| `phase` (zorunlu) | `'idle' \| 'asking' \| 'listening' \| 'processing' \| 'heard' \| 'not-heard' \| 'denied' \| 'unavailable'` |  | Konuşmanın hâli. `denied` ve `unavailable` suçlamadan başka bir yol önerir. |
+| `phase` (zorunlu) | `'idle' \| 'asking' \| 'listening' \| 'processing' \| 'heard' \| 'not-heard' \| 'denied' \| 'unavailable' \| 'noisy' \| 'offline'` |  | Konuşmanın hâli. İzin, mikrofon, gürültü ve bağlantı ayrı ayrı anlatılır; hiçbiri yanlış cevap değildir. |
 | `onStart` (zorunlu) | `() => void` |  | İlk dokunuş: dinlemeye başlar. İzin ancak şimdi istenir. |
 | `onStop` (zorunlu) | `() => void` |  | İkinci dokunuş: söz bitti. |
+| `misses` | `number` |  | Arka arkaya kaç kez duyulmadı. Yardım bununla artar: örnek yeniden çalar, sonra yavaş çalar ve kelime parçalanır, sonra başka bir yol önerilir. |
+| `onSample` | `(speed: 'normal' \| 'slow') => void` |  | Örneği çalar. Duyulmayınca kendiliğinden istenir; ikincide yavaş. |
+| `parts` | `readonly string[]` |  | Kelimenin parçaları: `['um', 'brel', 'la']`. İkinci kez duyulmayınca ayrı ayrı görünür. |
 | `level` | `SoundLevel` | `0` | Sesin yüksekliği, 0 ile 1 arası. Halka bununla büyür. `useSpeech().level` de verilebilir. |
-| `onSkip` | `() => void` |  | İzin yokken ya da cihaz dinleyemezken görünen öbür yol. |
+| `onSkip` | `() => void` |  | Öbür yol. Mikrofon kullanılamıyorken ve üçüncü kez duyulmayınca görünür. |
 | `privacyNote` | `string` |  | Kaydın saklanıp saklanmadığını ebeveyne söyleyen cümle. Doğrusunu uygulama bilir; verilmezse hiçbir şey yazılmaz. |
 | `size` | `'lg' \| 'xl'` | `'xl'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
 | `disabled` | `boolean` |  | Şimdilik kullanılamaz. Nedeni yakınında yazılır. |
@@ -371,7 +437,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>SpeakButton okur: 19 bileşen token'ı</summary>
+<summary>SpeakButton okur: 26 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
@@ -386,6 +452,13 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `speak-button.off.fill` | açık `#e3ddfc`, koyu `#5b4386` | `fill.neutral.pressed` |
 | `speak-button.off.icon` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-secondary` |
 | `speak-button.off.pressed` | açık `#d7cbf7`, koyu `#6b529b` | `fill.secondary.pressed` |
+| `speak-button.part.fill` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
+| `speak-button.part.gap` | 4 px | `inner.xs` |
+| `speak-button.part.height` | 40 px | `size.control.sm` |
+| `speak-button.part.padding` | 8 px | `inner.sm` |
+| `speak-button.part.radius` | 12 px | `radius.control.xs` |
+| `speak-button.part.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
+| `speak-button.part.type` | Atkinson Hyperlegible Next 700, 28/1.2 | `type.number` |
 | `speak-button.pressed` | açık `#7345c4`, koyu `#a98ae0` | `fill.primary.pressed` |
 | `speak-button.ring` | açık `#d7cbf7`, koyu `#6b529b` | `fill.secondary.pressed` |
 | `speak-button.ring-full` | 1.4 |  |

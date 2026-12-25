@@ -1,14 +1,15 @@
 import { use } from 'react';
 import { Image, StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { AnswerOptionTexts, letterWidth, longestWord, useMessages, type AnswerOptionProps as CoreAnswerOptionProps } from '@tofygo/core';
-import { wordSources } from '@tofygo/art/native';
-import { CheckIcon, NotYetIcon } from '@tofygo/icons';
+import { AnswerOptionTexts, letterWidth, longestWord, useMessages, type AnswerOptionProps as CoreAnswerOptionProps } from '@ds/core';
+import { wordSources } from '@ds/art/native';
+import { CheckIcon, NotYetIcon } from '@ds/icons';
 import { imageSource } from '../internal/image-source.ts';
 import { Lit, useLitTokens } from '../internal/lit.tsx';
 import { Mark } from '../internal/Mark.tsx';
 import { animate, fade } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
+import { PictureContext } from '../internal/picture.ts';
 import { PressBox } from '../internal/press.tsx';
 import { SettledContext } from '../internal/settled.ts';
 import { StateLayer } from '../internal/StateLayer.tsx';
@@ -40,7 +41,8 @@ export function AnswerOption({ value, label, status = 'idle', onChoose, word, so
         : { fill: token.fill.correct, border: token.border.correct, line };
   const delay = t.delay.answer;
 
-  const picture = grid ? token.pictureSize : token.artSize;
+  const wide = use(PictureContext);
+  const picture = grid ? (wide ?? token.pictureSize) : token.artSize;
   const image = source !== undefined ? imageSource(source) : word && wordSources[word];
 
   return (
@@ -53,7 +55,7 @@ export function AnswerOption({ value, label, status = 'idle', onChoose, word, so
       accessibilityLanguage={lang}
       onPress={() => onChoose?.(value)}
       inactive={!open}
-      sound="select"
+      moment="select"
       pressedFill={token.fill.pressed}
       radius={token.radius}
       line={line}
@@ -76,7 +78,7 @@ export function AnswerOption({ value, label, status = 'idle', onChoose, word, so
       <Lit on={found || missed}>
         <StateLayer visible={status !== 'idle' && status !== 'disabled'} {...state} radius={token.radius} boxLine={line} settled={settled} />
         {image && (
-          // Bekleyen kart renksizdir: çizim lila bir lekenin üstünde durur, krem parçaları silinmez.
+          // Bekleyen kart renksizdir: çizim renkli bir lekenin üstünde durur, krem parçaları silinmez.
           <View style={[styles.art, source === undefined && !found && !missed && { borderRadius: t.radius.full, backgroundColor: t.surface.picture }]}>
             <Image source={image} style={{ width: picture, height: picture, maxWidth: '100%' }} resizeMode="contain" accessible={false} />
           </View>

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { SegmentedControl, Stack, Text } from '@tofygo/ui';
+import { SegmentedControl, Stack, Text } from '@ds/ui';
 
 const levels = [
   { value: 'easy', label: 'Easy' },

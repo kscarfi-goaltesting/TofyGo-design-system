@@ -1,14 +1,15 @@
 import { use, useRef, useState } from 'react';
 import { TextInput, View, type HostInstance, type TextInputInstance } from 'react-native';
-import { CalendarTexts, DatePickerTexts, formatDay, isDayInRange, parseTypedDay, useLocale, useMessages, useTypedValue, type DatePickerProps as CoreDatePickerProps } from '@tofygo/core';
-import { CalendarIcon } from '@tofygo/icons';
+import { CalendarTexts, DatePickerTexts, formatDay, isDayInRange, parseTypedDay, useLocale, useMessages, useTypedValue, type DatePickerProps as CoreDatePickerProps } from '@ds/core';
+import { CalendarIcon } from '@ds/icons';
 import { Button } from '../Button/Button.tsx';
 import { Calendar } from '../Calendar/Calendar.tsx';
-import { useTokens } from '../TofyProvider/context.ts';
+import { useTokens } from '../AppProvider/context.ts';
 import { useDisabled } from '../internal/disabled.ts';
 import { bareInput, useFieldInput } from '../internal/field-input.ts';
 import { FieldAction } from '../internal/field-action.tsx';
-import { FieldBox, FieldShell, useFieldLabel } from '../internal/field.tsx';
+import { FieldBox, FieldShell, useFieldLabel, useWrongStatus } from '../internal/field.tsx';
+import { useFormProps } from '../internal/form-props.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { AnchoredLayer, PreviewContext } from '../internal/overlay.tsx';
 import { TriggerProvider } from '../internal/trigger.tsx';
@@ -18,7 +19,7 @@ export interface DatePickerProps extends CoreDatePickerProps, Omit<NativeProps, 
   ref?: React.Ref<TextInputInstance> | undefined;
 }
 
-export function DatePicker({ value, defaultValue, onChange, min, max, isUnavailable, size = 'md', disabled: off, readOnly, testID, style, ref, ...given }: DatePickerProps) {
+export function DatePicker({ value, defaultValue, onChange, min, max, isUnavailable, size = 'md', shape, disabled: off, readOnly, testID, style, ref, ...shell }: DatePickerProps) {
   const disabled = useDisabled(off);
   const messages = useMessages(DatePickerTexts);
   const calendarMessages = useMessages(CalendarTexts);
@@ -28,10 +29,13 @@ export function DatePicker({ value, defaultValue, onChange, min, max, isUnavaila
   const button = useRef<HostInstance>(null);
   const box = useRef<HostInstance>(null);
   const input = useFieldInput({ ref, disabled, readOnly });
+  const given = useFormProps({ ...shell, onChange }, input.focus);
   const typed = useTypedValue({
+    name: given.name,
+    wrong: useWrongStatus(),
     value,
     defaultValue,
-    onChange,
+    onChange: given.onChange,
     read: (text) => parseTypedDay(text, locale),
     write: (day) => formatDay(day, locale, 'numeric'),
     refuse: (day) => {
@@ -53,7 +57,7 @@ export function DatePicker({ value, defaultValue, onChange, min, max, isUnavaila
     <>
       <FieldShell {...field} style={style}>
         <View ref={box} style={{ width: t.datePicker.maxWidth, maxWidth: '100%' }}>
-          <FieldBox size={size} status={field.status} disabled={disabled} readOnly={readOnly} focused={input.focused} onPress={input.focus}>
+          <FieldBox size={size} shape={shape} status={field.status} disabled={disabled} readOnly={readOnly} focused={input.focused} onPress={input.focus}>
             <TextInput
               {...input.props}
               {...useFieldLabel(field)}

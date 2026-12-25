@@ -1,11 +1,11 @@
 import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from 'react';
 import { StyleSheet, Text, View, type LayoutChangeEvent } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { AudioButtonTexts, formatDuration, LetterTileTexts, spellGroups, SpellRowTexts, timing, useMessages, useSpell, useStopwatch, type SpellRowProps as CoreSpellRowProps } from '@tofygo/core';
-import { ClockIcon } from '@tofygo/icons';
+import { AudioButtonTexts, formatDuration, LetterTileTexts, spellGroups, SpellRowTexts, timing, useMessages, useSpell, useStopwatch, useMoment, type SpellRowProps as CoreSpellRowProps } from '@ds/core';
+import { ClockIcon } from '@ds/icons';
 import { AudioButton } from '../AudioButton/AudioButton.tsx';
 import { Icon } from '../Icon/Icon.tsx';
-import { useEffects, useTokens } from '../TofyProvider/context.ts';
+import { useTokens } from '../AppProvider/context.ts';
 import { announce } from '../internal/announce.ts';
 import { useUpTo } from '../internal/container.tsx';
 import { LetterBox, type Flight } from '../internal/letter.tsx';
@@ -19,18 +19,30 @@ const wordKey = (first: number) => `word-${first}`;
 const partKey = (first: number) => `part-${first}`;
 const trayKey = (id: string) => `tray-${id}`;
 
+/** İleri sayan süre. Kendi parçasıdır: saniye değişince yalnızca o yeniden çizilir, harfler değil. */
+function Time({ running }: { running: boolean }) {
+  const { time } = useMessages(SpellRowTexts);
+  const { spellRow: token } = useTokens();
+  const shown = formatDuration(useStopwatch({ running }));
+  return (
+    <View accessible role="img" aria-label={time(shown)} style={[styles.time, { gap: token.timeGap }]}>
+      <Icon icon={ClockIcon} size="sm" />
+      <Text style={[token.time, styles.digits, { color: token.text }]}>{shown}</Text>
+    </View>
+  );
+}
+
 export function SpellRow({ word, letters, audio, onCorrect, onNotYet, showTime, testID, style, ref }: SpellRowProps) {
   const messages = useMessages(SpellRowTexts);
   const letterTileMessages = useMessages(LetterTileTexts);
   const audioButtonMessages = useMessages(AudioButtonTexts);
   const words = messages;
   const t = useTokens();
-  const effects = useEffects();
+  const moment = useMoment();
   const token = t.spellRow;
   const upTo = useUpTo(token.maxWidth);
   const spell = useSpell({ word, letters, onCorrect, onNotYet });
   const { slots, phase, isDone, settle } = spell;
-  const seconds = useStopwatch({ running: !isDone });
   const groups = spellGroups(word);
   const order = groups.flat(2);
   const position = (slot: number) => order.indexOf(slot) + 1;
@@ -76,27 +88,21 @@ export function SpellRow({ word, letters, audio, onCorrect, onNotYet, showTime, 
   }, [said, spell.attempts]);
 
   const answered = useEffectEvent((now: 'correct' | 'not-yet') => {
-    effects.sound(now);
-    effects.haptic(now);
+    moment(now);
   });
   const send = useEffectEvent(settle);
   useEffect(() => {
     if (phase === 'filling') return;
-    answered(phase);
-    if (phase === 'correct') return;
-    const timer = setTimeout(send, timing.memoryHold);
-    return () => clearTimeout(timer);
+    if (phase === 'correct') return answered(phase);
+    // İşaret renkten sonra belirir. "Henüz değil"in tek notası onu bekler; "doğru"nun ikinci notası zaten ona düşer.
+    const timers = [setTimeout(answered, timing.answerColor, phase), setTimeout(send, timing.memoryHold)];
+    return () => timers.forEach(clearTimeout);
   }, [phase]);
 
   const lines = { columnGap: token.letterGap, rowGap: token.lineGap };
   return (
     <View ref={ref} testID={testID} style={[upTo, styles.root, { gap: token.gap }, style]}>
-      {showTime && (
-        <View accessible role="img" aria-label={words.time(formatDuration(seconds))} style={[styles.time, { gap: token.timeGap }]}>
-          <Icon icon={ClockIcon} size="sm" />
-          <Text style={[token.time, styles.digits, { color: token.text }]}>{formatDuration(seconds)}</Text>
-        </View>
-      )}
+      {showTime && <Time running={!isDone} />}
       {/* Ad kelimeyi söylemez: çocuk onu dinleyerek bulur. */}
       {audio !== undefined && <AudioButton text={word} label={audioButtonMessages.play} source={audio} style={styles.middle} />}
       <View role="group" aria-label={words.word} onLayout={hold('word')} style={[styles.row, { columnGap: token.wordGap, rowGap: token.lineGap }, rising && styles.above]}>

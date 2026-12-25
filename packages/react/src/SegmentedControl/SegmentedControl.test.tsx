@@ -1,4 +1,4 @@
-import { controlSizes } from '@tofygo/core';
+import { controlSizes } from '@ds/core';
 import { userEvent } from 'vitest/browser';
 import { describe, expect, it, vi } from 'vitest';
 import { expectNoAxeProblems, render, touchSize } from '../../test/render.tsx';
@@ -10,7 +10,7 @@ const levels = [
   { value: 'hard', label: 'Hard' },
 ];
 
-/** Parmağın değdiği yer: yazının bulunduğu bütün parça. */
+/** Dokunulan yer: yazının bulunduğu bütün parça. */
 const segment = (input: { element(): Element }) => input.element().closest('label')!;
 
 describe('SegmentedControl', () => {
@@ -23,11 +23,11 @@ describe('SegmentedControl', () => {
 
   it('dokununca değişir ve haber verir', async () => {
     const onChange = vi.fn();
-    const { getByRole, onSound } = await render(<SegmentedControl label="Level" options={levels} onChange={onChange} />);
+    const { getByRole, play } = await render(<SegmentedControl label="Level" options={levels} onChange={onChange} />);
     await userEvent.click(segment(getByRole('radio', { name: 'Hard' })));
     await expect.element(getByRole('radio', { name: 'Hard' })).toBeChecked();
     expect(onChange.mock.calls).toEqual([['hard']]);
-    expect(onSound.mock.calls).toEqual([['select']]);
+    expect(play.mock.calls).toEqual([['select']]);
   });
 
   it('tek Tab durağıdır, ok tuşları seçer ve kapalı seçeneği atlar', async () => {

@@ -1,7 +1,7 @@
 ---
 description: "İlgili birkaç bilgiyi tek kutuda toplar; istenirse kartın tamamı dokunulur."
 icon: align-left
-tone: paper
+tone: record
 keywords:
   - "Card"
   - "kart kutu"
@@ -67,7 +67,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/card/one-action-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/card/one-action-yap.webp" alt="Yap: Kartın tamamı dokunuluyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/card/one-action-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/card/one-action-yap.png" alt="Yap: Kartın tamamı dokunuluyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Kartın tamamı dokunuluyor.
@@ -77,7 +77,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/card/one-action-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/card/one-action-yapma.webp" alt="Yapma: Dokunulan kartın içinde bir buton daha var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/card/one-action-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/card/one-action-yapma.png" alt="Yapma: Dokunulan kartın içinde bir buton daha var."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Dokunulan kartın içinde bir buton daha var.
@@ -91,7 +91,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/card/one-sentence-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/card/one-sentence-yap.webp" alt="Yap: Bir ad, bir cümle."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/card/one-sentence-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/card/one-sentence-yap.png" alt="Yap: Bir ad, bir cümle."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Bir ad, bir cümle.
@@ -101,7 +101,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/card/one-sentence-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/card/one-sentence-yapma.webp" alt="Yapma: Kartın içi paragraf dolu."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/card/one-sentence-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/card/one-sentence-yapma.png" alt="Yapma: Kartın içi paragraf dolu."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Kartın içi paragraf dolu.
@@ -115,7 +115,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/card/no-card-in-card-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/card/no-card-in-card-yap.webp" alt="Yap: Kartın içinde boşlukla ayrılmış satırlar."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/card/no-card-in-card-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/card/no-card-in-card-yap.png" alt="Yap: Kartın içinde boşlukla ayrılmış satırlar."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Kartın içinde boşlukla ayrılmış satırlar.
@@ -125,7 +125,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/card/no-card-in-card-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/card/no-card-in-card-yapma.webp" alt="Yapma: Kartın içinde kart."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/card/no-card-in-card-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/card/no-card-in-card-yapma.png" alt="Yapma: Kartın içinde kart."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Kartın içinde kart.
@@ -141,7 +141,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/card/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/card/parcalar.webp" alt="Card bileşeninin numaralı parçaları: 1 Kutu, 2 İçerik, 3 Onay işareti"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/card/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/card/parcalar.png" alt="Card bileşeninin numaralı parçaları: 1 Kutu, 2 İçerik, 3 Onay işareti"></picture></figure>
 
 {% endcolumn %}
 
@@ -409,7 +409,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>Card okur: 11 bileşen token'ı</summary>
+<summary>Card okur: 12 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
@@ -424,10 +424,11 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `card.radius` | 24 px | `radius.card` |
 | `card.selected-border` | açık `#8350da`, koyu `#b596e9` | `border.selected` |
 | `card.selected-fill` | açık `#efe8fb`, koyu `#4a3175` | `surface.selected` |
+| `card.selected-pressed` | açık `#e3ddfc`, koyu `#3a2462` | `surface.selected-pressed` |
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `icon.default` `icon.ink` `icon.primary` `line-width.control` `line-width.selected` `size.icon.sm` `space.xs` `space.sm`
+Doğrudan okuduğu anlamsal değerler: `icon.default` `icon.primary` `icon.reward` `line-width.control` `line-width.selected` `size.icon.sm` `space.xs` `space.sm`
 
 ## Yakın bileşenler
 

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { page as view, userEvent } from 'vitest/browser';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { paginationSizes } from '@tofygo/core';
+import { paginationSizes } from '@ds/core';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { Pagination } from './Pagination.tsx';
 

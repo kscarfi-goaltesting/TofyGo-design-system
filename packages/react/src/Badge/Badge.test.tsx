@@ -1,5 +1,5 @@
-import { badgeSizes, badgeTones } from '@tofygo/core';
-import { CheckCircleIcon } from '@tofygo/icons';
+import { badgeSizes, badgeTones } from '@ds/core';
+import { CheckCircleIcon } from '@ds/icons';
 import { describe, expect, it } from 'vitest';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { Stack } from '../Stack/Stack.tsx';

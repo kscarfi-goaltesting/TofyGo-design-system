@@ -1,6 +1,7 @@
+import { branded } from '@ds/brand';
 import { useState, type ReactNode } from 'react';
-import { CheckCircleIcon } from '@tofygo/icons';
-import { Icon } from '@tofygo/react';
+import { CheckCircleIcon } from '@ds/icons';
+import { Icon } from '@ds/react';
 import type { RuleExamples } from '../doc.ts';
 import { Rules } from './page.tsx';
 
@@ -13,7 +14,7 @@ export function CopyTile({ text, label, className, children }: { text: string; l
       className={`doc-tile ${className ?? ''}`}
       aria-label={`${label}, kopyala`}
       onClick={() => {
-        void navigator.clipboard.writeText(text).then(() => {
+        void navigator.clipboard.writeText(branded(text)).then(() => {
           setCopied(true);
           window.setTimeout(() => setCopied(false), 1600);
         });

@@ -1,0 +1,207 @@
+.ds-date-range-picker__box {
+  inline-size: 100%;
+  max-inline-size: var(--ds-date-range-picker-max-width);
+}
+
+/* İki uç yan yanadır; sığmazsa ikincisi alt satıra iner ve kutu uzar. */
+.ds-date-range-picker__ends {
+  container: ds-ends / inline-size;
+  display: flex;
+  flex: 1 1 0%;
+  flex-wrap: wrap;
+  gap: calc(2 * var(--ds-line-width-control)) var(--ds-field-gap);
+  min-inline-size: 0;
+}
+
+.ds-date-range-picker__end {
+  display: flex;
+  flex: 0 1 auto;
+  gap: var(--ds-field-gap);
+  align-items: center;
+  min-inline-size: 0;
+  min-block-size: calc(var(--_height) - 2 * var(--ds-line-width-control));
+}
+
+/* Dar kutuda sondaki söz ("… ile … arası") düşer: iki uç boşken de doluyken de tek satırda kalır. */
+@container ds-ends (max-width: 16em) { /* token-dışı: iki tarihle iki sözün eni, yazının boyuyla büyür */
+  .ds-date-range-picker__end:last-child > span {
+    display: none;
+  }
+}
+
+/* Kutunun sağında kalan boşluk son ucundur: oraya basan son günü yazar. */
+.ds-date-range-picker__end:last-child {
+  flex-grow: 1;
+}
+
+/* Boşken yazılacak biçim de sığsın diye giriş biraz geniştir. Yazıya göre daralabilen tarayıcıda aradaki söz tarihin hemen yanında durur. */
+.ds-date-range-picker__end > .ds-field__control {
+  flex: 0 1 auto;
+  align-self: stretch;
+  inline-size: calc(1.25em * var(--ds-date-range-picker-end-width)); /* token-dışı: yazının boyuyla büyür, katı token'dandır */
+}
+
+@supports (field-sizing: content) {
+  .ds-date-range-picker__end > .ds-field__control {
+    field-sizing: content;
+    inline-size: auto;
+    min-inline-size: calc(1em * var(--ds-date-range-picker-end-width)); /* token-dışı: yazının boyuyla büyür, katı token'dandır */
+  }
+}
+
+.ds-date-range-picker__end > .ds-field__control:last-child {
+  flex-grow: 1;
+}
+
+/* Panel iki ayı ve soldaki hazır aralıkları alacak kadardır. Gün kutusunun kendi payı vardır, panelinki küçülür. */
+.ds-date-range-picker__panel:where([data-form='anchored']) {
+  --_padding: var(--ds-date-range-picker-panel-padding);
+  --_months: calc(7 * var(--ds-calendar-day-md));
+  --_presets: 0px;
+  --_width: calc(var(--_months) + var(--_presets) + 2 * (var(--_padding) + var(--ds-line-width-control)));
+}
+
+.ds-date-range-picker__panel:where(:has([data-months='2'])) {
+  --_months: calc(14 * var(--ds-calendar-day-md) + var(--ds-date-range-picker-gap));
+}
+
+.ds-date-range-picker__panel:where(:has([data-presets='column'])) {
+  --_presets: calc(var(--ds-date-range-picker-presets-width) + var(--ds-date-range-picker-gap));
+}
+
+.ds-date-range-picker__body {
+  display: grid;
+  gap: var(--ds-calendar-section-gap) var(--ds-date-range-picker-gap);
+  min-inline-size: 0;
+}
+
+.ds-date-range-picker__body:where([data-presets='column']) {
+  grid-template-columns: var(--ds-date-range-picker-presets-width) minmax(0, 1fr);
+}
+
+.ds-date-range-picker__body > .ds-panel-foot {
+  grid-column: 1 / -1;
+}
+
+/* Alçak ekranda takvim kayar, sayı ve "Tamam" altta görünür kalır. */
+.ds-overlay:where([data-form='sheet']) .ds-date-range-picker__body > .ds-panel-foot {
+  position: sticky;
+  z-index: 1;
+  inset-block-end: calc(-1 * var(--_padding));
+  margin-block-end: calc(-1 * var(--_padding));
+  padding-block-end: var(--_padding);
+  background-color: var(--ds-overlay-fill);
+}
+
+.ds-date-range-picker__presets {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-xs);
+  align-items: flex-start;
+}
+
+/* Kayan satır, içindeki çipin odak halkasını kesmesin; ilk çip yine başlıkla aynı hizada başlar. */
+.ds-date-range-picker__body > .ds-scroll-area {
+  margin-inline-start: calc(-1 * var(--_ring));
+  --_ring: calc(var(--ds-offset-focus) + var(--ds-line-width-focus));
+}
+
+.ds-scroll-area .ds-date-range-picker__presets {
+  flex-direction: row;
+  padding: var(--_ring);
+}
+
+.ds-date-range-picker__calendar {
+  display: grid;
+  gap: var(--ds-date-range-picker-gap);
+  justify-items: center;
+  min-inline-size: 0;
+}
+
+/* React Aria'nın dokunmatik ekran okuyucu için en sona koyduğu görünmez "sonraki ay" butonu günlerin üstüne binmesin. */
+.ds-date-range-picker__calendar > :not(.ds-calendar) > button {
+  inline-size: 1px; /* token-dışı: yalnızca ekran okuyucu içindir, görünmez */
+  padding: 0;
+  border: 0;
+}
+
+.ds-date-range-picker__body:where([data-months='2']) .ds-date-range-picker__calendar {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* İki ayda her ok kendi yanındadır; ad yine ayının ortasında durur. */
+.ds-date-range-picker__head {
+  grid-template-columns: var(--ds-size-control-md) minmax(0, 1fr) var(--ds-size-control-md);
+}
+
+.ds-date-range-picker__head > .ds-calendar__title {
+  grid-column: 2;
+}
+
+/* İki günün arası: haftada kesintisiz bir şerit, uçları seçili günlerin altına girer. */
+.ds-date-range-picker__band {
+  position: absolute;
+  z-index: -2;
+  inset: var(--ds-calendar-inset) 0;
+  background-color: var(--ds-date-range-picker-band);
+}
+
+.ds-date-range-picker__band:where([data-from='half']) {
+  inset-inline-start: 50%;
+}
+
+.ds-date-range-picker__band:where([data-to='half']) {
+  inset-inline-end: 50%;
+}
+
+.ds-date-range-picker__band:where([data-from='round']) {
+  inset-inline-start: var(--ds-calendar-inset);
+  border-start-start-radius: var(--_radius);
+  border-end-start-radius: var(--_radius);
+}
+
+.ds-date-range-picker__band:where([data-to='round']) {
+  inset-inline-end: var(--ds-calendar-inset);
+  border-start-end-radius: var(--_radius);
+  border-end-end-radius: var(--_radius);
+}
+
+/* Aradaki gün dolu değildir: yazısı kendi rengindedir, bugünün işareti durur. */
+.ds-date-range-picker__calendar .ds-calendar__day:where([data-selected]:not([data-end])) {
+  font: var(--_type);
+  --_ink: inherit;
+  --_soft: var(--ds-calendar-text-soft);
+}
+
+.ds-date-range-picker__calendar .ds-calendar__day:where([data-selected]:not([data-end])) > .ds-calendar__today {
+  border-color: var(--ds-calendar-today);
+}
+
+.ds-date-range-picker__calendar .ds-calendar__day:where([data-selected]:not([data-end])) > .ds-calendar__today::after {
+  background-color: var(--ds-calendar-today);
+}
+
+/* Aralığın içinde kalan seçilemeyen gün silinmiş görünmez, yalnızca soluktur. Şeridin üstünde de okunur. */
+.ds-date-range-picker__calendar .ds-calendar__day:where([data-disabled], [data-unavailable]):has(> .ds-date-range-picker__band) {
+  text-decoration: none;
+  --_ink: var(--ds-calendar-text-soft);
+}
+
+/* Dar kap: hafta satırı yoktur, günler sığdığı kadar yan yana dizilir ve her günün kendi zemini olur. */
+.ds-date-range-picker__calendar .ds-calendar__grid:has(> .ds-calendar__parts) {
+  display: block;
+}
+
+.ds-date-range-picker__calendar .ds-calendar__parts > tr {
+  display: contents;
+}
+
+.ds-date-range-picker__calendar .ds-calendar__grid:has(> .ds-calendar__parts) > thead,
+.ds-date-range-picker__calendar .ds-calendar__parts td:has([data-outside-month]) {
+  display: none;
+}
+
+.ds-calendar__parts .ds-date-range-picker__band {
+  inset: var(--ds-calendar-inset);
+  border-radius: var(--_radius);
+}

@@ -1,4 +1,6 @@
 // Storybook'un belge sayfalarını derlenmiş sitede denetler: hata, kırık bağlantı ve dosya, axe (açık, koyu), taşma (320-1920 px ve %200 yazı).
+// Bağlantının ucundaki yere de bakılır: `#kod` o sayfada var mı, `#fill.primary.default` bir token mı, `#Button` haritada mı?
+// Prop açıklaması adını tekrar ediyorsa o da sorundur: `align`, "Yazının hizası." okura bir şey söylemez.
 // Sayfadaki canlı örnekler `audit.ts` ile hikâye olarak denetlenir; burada atlanır, çünkü "yanlış" örnekler bilerek bozuktur.
 //   node scripts/audit-docs.ts [kimlik…] --base http://127.0.0.1:6020/storybook [--jobs 4]
 import { createRequire } from 'node:module';
@@ -6,6 +8,10 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import type { Page } from 'playwright';
+import { Graph } from '../apps/docs/src/doc/graph.ts';
+import { readLinks } from '../apps/docs/src/doc/links.ts';
+import { mapPage, tokensPage } from '../apps/docs/src/doc/urls.ts';
+import { readApi } from './lib/api.ts';
 import { chromium, chromiumOptions } from './lib/browser.ts';
 import { repository, root } from './lib/site.ts';
 
@@ -23,17 +29,52 @@ const files = new Map<string, Promise<boolean>>();
 /** Sitedeki dosya bir kez sorulur. */
 const reachable = (url: string) => files.get(url) ?? files.set(url, fetch(url, { method: 'HEAD' }).then((response) => response.ok, () => false)).get(url)!;
 
-async function broken(href: string): Promise<string | null> {
-  const [address = '', query = ''] = href.split('?');
-  const page = new URLSearchParams(query).get('path')?.replace(/^\/(?:docs|story)\//, '');
-  if (page) return index.entries[page] ? null : `Storybook'ta "${page}" yok`;
-  const story = new URLSearchParams(query).get('id');
+const tokens = JSON.parse(readFileSync(join(root, 'packages/tokens/dist/meta.json'), 'utf8')) as Parameters<typeof Graph.whole>[1];
+const graph = Graph.whole(await readLinks(process.env.DS_BRAND), tokens);
+/** Sayfaların içindeki yerler: token'lar ve harita adları koddan bilinir, bölümler sayfa açılınca okunur. */
+const places = new Map<string, ReadonlySet<string>>([
+  [tokensPage, new Set(tokens.map(({ id }) => id))],
+  [mapPage, new Set(graph.nodes.map(({ id }) => id))],
+]);
+/** Bir bölüme giden bağlantılar. Gittiği sayfa henüz açılmamış olabilir, sona bırakılır. */
+const pointed: { from: string; page: string; place: string }[] = [];
+
+async function broken(href: string, from: string): Promise<string | null> {
+  const { searchParams, hash } = new URL(href);
+  const [address = ''] = href.split(/[?#]/);
+  const page = searchParams.get('path')?.replace(/^\/(?:docs|story)\//, '');
+  if (page) {
+    if (!index.entries[page]) return `Storybook'ta "${page}" yok`;
+    if (hash) pointed.push({ from, page, place: decodeURIComponent(hash.slice(1)) });
+    return null;
+  }
+  const story = searchParams.get('id');
   if (story && href.startsWith(options.base)) return index.entries[story] ? null : `Storybook'ta "${story}" hikâyesi yok`;
   // Kaynak bağlantısı bu depodadır: dosya burada var mı?
   const source = address.match(/\/(?:blob|tree)\/main\/(.*)$/)?.[1];
-  if (address.startsWith(repository) && source) return existsSync(join(root, decodeURIComponent(source.split('#')[0]!))) ? null : `depoda "${source}" yok`;
+  if (address.startsWith(repository) && source) return existsSync(join(root, decodeURIComponent(source))) ? null : `depoda "${source}" yok`;
   if (address.startsWith(new URL(options.base).origin)) return (await reachable(href.split('#')[0]!)) ? null : 'dosya açılmıyor';
   return null;
+}
+
+/** Prop adlarında geçen kelimelerin Türkçesi, kök hâliyle. */
+const spoken: Record<string, string> = {
+  action: 'iş yapılacak buton', align: 'hiza', caption: 'ad', children: 'içerik yazı öğe parça alan dizil kay', city: 'şehir', color: 'renk', columns: 'sütun sıra sol sağ', corner: 'köşe yuvarlak', days: 'gün',
+  description: 'açıklama', detail: 'ayrıntı seçil', direction: 'yön dizil', disabled: 'kapalı', footer: 'alt', gap: 'boşluk ara parça öğe', header: 'üst', icon: 'ikon', items: 'öğe', justify: 'dağıl dizil yön', label: 'ad etiket yazı',
+  letter: 'harf', list: 'liste sütun', loading: 'yükle', logo: 'logo marka', name: 'ad', open: 'açık', options: 'seçenek', orientation: 'yön kay', padding: 'iç boşluk çevre', page: 'sayfa', press: 'bas', copied: 'kopyala',
+  rows: 'satır', scene: 'sahne marka çizim', selected: 'seçil', size: 'boy ölçü', slow: 'yavaş çal', stars: 'yıldız', status: 'durum', steps: 'adım sıra', tabs: 'sekme sıra', text: 'yazı metin', title: 'ad başlık', today: 'bugün', tone: 'renk zemin ton', value: 'değer', variant: 'görünüş çeşit', word: 'kelime marka çizim',
+};
+const small = new Set('bir ve ya da de mi mı mu mü tek kısa en bu o ile için olan çalışır görünür durur görünsün'.split(' '));
+/** Adının çevirisinden ve sahibinden ("Raporun") başka bir şey söylemeyen açıklamalar. Örnek ya da değer veren açıklama zaten bir şey söylüyordur. */
+function* repeats() {
+  for (const { name: component, parts } of Object.values(readApi()))
+    for (const { props } of parts)
+      for (const { name: prop, text } of props) {
+        if (/[`"\d]/.test(text)) continue;
+        const own = (prop.match(/[A-Z]?[a-z]+/g) ?? []).flatMap((word) => spoken[word.toLowerCase()]?.split(' ') ?? []);
+        const left = (text.toLocaleLowerCase('tr').match(/\p{L}+/gu) ?? []).filter((word) => !small.has(word) && !/[ıiuü]n$/.test(word) && !own.some((stem) => word.startsWith(stem)));
+        if (own.length && !left.length) yield { component, prop, text };
+      }
 }
 
 /** Koyu temada yalnızca renk değişir: öbür kurallara açık temada bir kez bakılır. */
@@ -59,9 +100,9 @@ const headings = (page: Page) =>
 /** Prop panelinde her satırın bir seçilisi olmalı: örneğin o an neyle çizildiği panelden okunur. */
 const unset = (page: Page) =>
   page.evaluate(() => {
-    const rows = [...document.querySelectorAll('.doc-play__props [role="radiogroup"], .doc-play__props .tg-option-value')];
+    const rows = [...document.querySelectorAll('.doc-play__props [role="radiogroup"], .doc-play__props .ds-option-value')];
     const empty = rows.filter((row) => (row.matches('[role="radiogroup"]') ? !row.querySelector('input:checked, [aria-checked="true"]') : row.hasAttribute('data-empty')));
-    const nameOf = (row: Element) => row.closest('.tg-field')?.querySelector('.tg-field__label')?.textContent ?? row.outerHTML.slice(0, 80);
+    const nameOf = (row: Element) => row.closest('.ds-field')?.querySelector('.ds-field__label')?.textContent ?? row.outerHTML.slice(0, 80);
     return empty.length ? `panelde seçilisi olmayan satır: ${empty.map(nameOf).join(', ')}` : null;
   });
 
@@ -111,8 +152,10 @@ await Promise.all(
         for (const found of await runAxe(page)) add('açık', found);
         add('', await headings(page));
         add('', await unset(page));
+        const own = await page.evaluate(() => [...document.querySelectorAll('.doc-section[id]')].map(({ id }) => id));
+        places.set(entry.id, new Set([...(places.get(entry.id) ?? []), ...own]));
         for (const href of new Set(await page.evaluate(() => [...document.querySelectorAll<HTMLAnchorElement>('.doc a[href]')].filter((link) => !link.closest('.doc-live')).map((link) => link.href)))) {
-          const why = await broken(href);
+          const why = await broken(href, entry.id);
           if (why) add('', `kırık bağlantı ${href}: ${why}`);
         }
         for (const [size, scale] of [[320, 100], [390, 100], [600, 100], [840, 100], [1280, 100], [1920, 100], [390, 200], [1280, 200]] as const) {
@@ -136,6 +179,8 @@ await Promise.all(
   }),
 );
 await browser.close();
+for (const { from, page, place } of pointed) if (places.has(page) && !places.get(page)!.has(place)) problems.set(`${from}  kırık bağlantı: "${page}" sayfasında "${place}" yok`, new Set());
+if (!wanted.length) for (const { component, prop, text } of repeats()) problems.set(`${component}  \`${prop}\` açıklaması adını tekrar ediyor: "${text}"`, new Set());
 for (const [line, where] of [...problems].sort()) console.log(`✗ ${line}  [${[...where].filter(Boolean).join(', ')}]`);
 console.log(`${pages.length} belge sayfası denetlendi, ${new Set([...problems.keys()].map((key) => key.split('  ')[0])).size} sayfada ${problems.size} sorun.`);
 process.exitCode = problems.size ? 1 : 0;

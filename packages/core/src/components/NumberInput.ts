@@ -1,10 +1,10 @@
-import type { FieldProps } from './shared.ts';
+import type { FieldProps, ShapedProps } from './shared.ts';
 
 export const numberInputSizes = ['xs', 'sm', 'md', 'lg'] as const;
 export type NumberInputSize = (typeof numberInputSizes)[number];
 
 /** Sayı alanı, azalt ve artır butonlarıyla. @adult */
-export interface NumberInputProps extends FieldProps {
+export interface NumberInputProps extends FieldProps, ShapedProps {
   /** Şimdiki sayı. Boş alan `null`. */
   value?: number | null | undefined;
   /** İlk sayı. */

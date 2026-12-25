@@ -13,10 +13,10 @@ export default {
     story: 'Default',
     width: 360,
     parts: [
-      { name: 'Öndeki kart', selector: '.tg-carousel__slide:not([inert])', text: 'Dokunulan ve okunan kart. Geniş kapta birden çoktur.' },
-      { name: 'Sıradakinin ucu', selector: '.tg-carousel__slide[inert]', text: 'Devamı olduğunu gösterir. Dokunulmaz, okunmaz.' },
-      { name: 'Önceki ve sonraki', selector: '.tg-carousel__controls .tg-icon-button', text: 'Kaydıramayan herkes bunlarla gezer.' },
-      { name: 'Noktalar', selector: '.tg-carousel__dots', text: 'Kaç durak olduğu ve nerede durulduğu. Buton değildir.' },
+      { name: 'Öndeki kart', selector: '.ds-carousel__slide:not([inert])', text: 'Dokunulan ve okunan kart. Geniş kapta birden çoktur.' },
+      { name: 'Sıradakinin ucu', selector: '.ds-carousel__slide[inert]', text: 'Devamı olduğunu gösterir. Dokunulmaz, okunmaz.' },
+      { name: 'Önceki ve sonraki', selector: '.ds-carousel__controls .ds-icon-button', text: 'Kaydıramayan herkes bunlarla gezer.' },
+      { name: 'Noktalar', selector: '.ds-carousel__dots', text: 'Kaç durak olduğu ve nerede durulduğu. Buton değildir.' },
     ],
   },
   rules: [

@@ -1,19 +1,22 @@
 // Yayınlanan sitenin tamamını tek klasöre derler: kitap kökte, web Storybook /storybook/, React Native önizlemesi /native/.
+// Öbür markaların canlı örnekleri /marka/<ad>/ altındadır; Storybook'un araç çubuğu onları oradan açar.
 //   node scripts/build-site.ts [--out dist-site]
 import { execFile, execFileSync } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { availableParallelism } from 'node:os';
 import { join, resolve } from 'node:path';
 import { promisify, parseArgs } from 'node:util';
 import { kebab } from '../apps/docs/src/kebab.ts';
+import { brandList, defaultBrand } from '../packages/brand/build/choose.ts';
 import { root, site } from './lib/site.ts';
 
 const { values } = parseArgs({ options: { out: { type: 'string', default: 'dist-site' } } });
 const out = resolve(root, values.out);
 const exec = promisify(execFile);
-const run = async (what: string, cwd: string, command: string, ...args: string[]) => {
+const run = async (what: string, cwd: string, command: string, args: string[], brand = defaultBrand) => {
   const started = performance.now();
   try {
-    await exec(command, args, { cwd: join(root, cwd), maxBuffer: 1 << 28, env: { ...process.env, STORYBOOK_DISABLE_TELEMETRY: '1' } });
+    await exec(command, args, { cwd: join(root, cwd), maxBuffer: 1 << 28, env: { ...process.env, BRAND: brand, STORYBOOK_DISABLE_TELEMETRY: '1' } });
   } catch (error) {
     const { stdout, stderr } = error as { stdout: string; stderr: string };
     throw new Error(`${what} derlenemedi.\n${`${stdout}\n${stderr}`.split('\n').filter((line) => line.trim() && !/node_modules/.test(line)).slice(-40).join('\n')}`);
@@ -23,21 +26,28 @@ const run = async (what: string, cwd: string, command: string, ...args: string[]
 
 rmSync(out, { recursive: true, force: true });
 // Kitap kendi klasörünü boşaltarak başlar, bu yüzden önce o derlenir.
-await run('Kitap', '.', 'node', 'apps/kitap/src/build.ts', '--cikis', out);
+await run('Kitap', '.', 'node', ['apps/kitap/src/build.ts', '--cikis', out]);
 mkdirSync(out, { recursive: true });
-await Promise.all([
-  run('Web Storybook', 'apps/docs', 'pnpm', 'exec', 'storybook', 'build', '-o', join(out, 'storybook'), '--quiet'),
-  run('React Native önizlemesi', 'apps/docs-native', 'pnpm', 'exec', 'storybook', 'build', '-o', join(out, 'native'), '--quiet'),
-]);
+const storybooks = (folder: string, name: string, brand?: string) => [
+  () => run(`${name}Web Storybook`, 'apps/docs', 'pnpm', ['exec', 'storybook', 'build', '-o', join(out, folder, 'storybook'), '--quiet'], brand),
+  () => run(`${name}React Native önizlemesi`, 'apps/docs-native', 'pnpm', ['exec', 'storybook', 'build', '-o', join(out, folder, 'native'), '--quiet'], brand),
+];
+const others = brandList().filter(({ id }) => id !== defaultBrand);
+const builds = [...storybooks('', ''), ...others.flatMap(({ id, name }) => storybooks(`marka/${id}`, `${name}: `, id))];
+// Her derleme iki çekirdeği doldurur; hepsi birden başlarsa bellek yetmez.
+await Promise.all(Array.from({ length: Math.max(2, Math.floor(availableParallelism() / 2)) }, async () => {
+  for (let build = builds.shift(); build; build = builds.shift()) await build();
+}));
 for (const file of ['AGENTS.md', 'DESIGN.md', 'llms.txt', 'llms-full.txt']) cpSync(join(root, file), join(out, file));
 writeFileSync(join(out, '.nojekyll'), '');
 // Derleme kimliği: yayından sonra `live.ts`, açık sitenin gerçekten bu gönderim olduğuna buradan bakar.
 const commit = process.env.GITHUB_SHA ?? execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root }).toString().trim();
 const home = join(out, 'index.html');
-writeFileSync(home, readFileSync(home, 'utf8').replace('</head>', `<meta name="tofygo-build" content="${commit}"></head>`));
+writeFileSync(home, readFileSync(home, 'utf8').replace('</head>', `<meta name="ds-build" content="${commit}"></head>`));
 
 /** Site bir alt klasörde yayınlanır (`/TofyGo-design-system/`). Kökten başlayan bir adres orada kırılır. */
-const missing = ['index.html', '404.html', 'storybook/index.html', 'storybook/iframe.html', 'storybook/index.json', 'native/iframe.html', 'native/index.json'].filter((file) => !existsSync(join(out, file)));
+const pages = ['storybook/index.html', 'storybook/iframe.html', 'storybook/index.json', 'native/iframe.html', 'native/index.json'];
+const missing = ['index.html', '404.html', ...['', ...others.map(({ id }) => `marka/${id}/`)].flatMap((folder) => pages.map((page) => folder + page))].filter((file) => !existsSync(join(out, file)));
 const files = readdirSync(out, { recursive: true, withFileTypes: true }).filter((entry) => entry.isFile());
 if (!readFileSync(home, 'utf8').includes(commit)) missing.push('ana sayfada derleme kimliği');
 const rooted = ['index.html', 'storybook/index.html', 'storybook/iframe.html', 'native/iframe.html'].filter((file) => existsSync(join(out, file)) && /(?:src|href)="\/(?!\/)/.test(readFileSync(join(out, file), 'utf8')));

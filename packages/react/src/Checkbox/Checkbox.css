@@ -1,30 +1,50 @@
 /* Satırın kendisi `internal/choice.css` içindedir. */
-.tg-checkbox {
+.ds-checkbox {
   min-inline-size: 0;
   contain: layout;
-  --_column: var(--tg-choice-box-md);
+  --_column: var(--ds-choice-box-md);
 }
 
-.tg-checkbox:where([data-size='sm']) {
-  --_column: var(--tg-choice-box-sm);
+.ds-checkbox:where([data-size='sm']) {
+  --_column: var(--ds-choice-box-sm);
 }
 
-.tg-checkbox:where([data-size='lg']) {
-  --_column: var(--tg-choice-box-lg);
+.ds-checkbox:where([data-size='lg']) {
+  --_column: var(--ds-choice-box-lg);
 }
 
-/* Sonucun ikonu kutunun, cümlesi adın altına gelir. */
-.tg-checkbox__message {
+/* Sonucun ikonu kutunun, cümlesi adın altına gelir. Satırın kendi payı vardır, üstüne boşluk eklenmez. */
+.ds-checkbox .ds-field__said {
   display: grid;
   grid-template-columns: var(--_column) minmax(0, 1fr);
-  column-gap: var(--tg-choice-gap);
-  place-items: center;
-  color: var(--tg-text-default);
-  font: var(--tg-type-helper);
+  column-gap: var(--ds-choice-gap);
+  place-items: start center;
+  margin: 0;
+  font: var(--ds-type-helper);
 }
 
-.tg-checkbox__text {
+.ds-checkbox .ds-field__words {
   grid-column: 2;
   justify-self: start;
-  max-inline-size: var(--tg-measure);
+  max-inline-size: var(--ds-measure);
+}
+
+/* Cümlesi olan satırda odak halkası ikisini birlikte sarar: cümle halkanın altında kalmaz. */
+.ds-checkbox:where(:has(.ds-field__said:not(:empty))) {
+  position: relative;
+}
+
+.ds-checkbox:where(:has(.ds-field__said:not(:empty))):where(:has(.ds-choice__input:focus-visible))::after {
+  position: absolute;
+  inset-block: 0;
+  inset-inline: calc(-1 * var(--ds-choice-bleed));
+  border-radius: var(--ds-choice-radius);
+  outline: var(--ds-line-width-focus) solid var(--ds-border-focus);
+  outline-offset: var(--ds-offset-focus);
+  content: '';
+  pointer-events: none;
+}
+
+.ds-checkbox:where(:has(.ds-field__said:not(:empty))) .ds-choice {
+  outline: none;
 }

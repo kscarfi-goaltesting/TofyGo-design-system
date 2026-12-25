@@ -1,0 +1,16 @@
+{
+  "$description": "ToggleButton: ölçüleri ve kapalı hâli button.json içindedir, burada yalnızca açık hâlin renkleri durur",
+  "toggle-button": {
+    "$type": "color",
+    "fill": {
+      "$value": "{fill.secondary.default}",
+      "$description": "Açıkken zemin. Kenarın yerini alır"
+    },
+    "pressed": {
+      "$value": "{fill.secondary.pressed}"
+    },
+    "text": {
+      "$value": "{text.on-secondary}"
+    }
+  }
+}

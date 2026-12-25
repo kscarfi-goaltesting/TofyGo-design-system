@@ -1,5 +1,5 @@
-import { switchSizes } from '@tofygo/core';
-import { Card, Divider, Stack, Switch } from '@tofygo/ui';
+import { switchSizes } from '@ds/core';
+import { Card, Divider, Stack, Switch } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const meta = {

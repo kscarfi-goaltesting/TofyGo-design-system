@@ -9,7 +9,12 @@ name: Select uzun listeyi seçili satırdan açar
       FIRST: Şanlıurfa
 - tapOn: Şanlıurfa
 - assertVisible: Van
-- assertNotVisible: Adana
+# iPhone, kabın dışına kaymış satırı da ekrandaymış gibi bildirir. Orada son satırın görünmesi yeter: kaymasaydı ekrana sığmazdı.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - assertNotVisible: Adana
 - waitForAnimationToEnd
 - takeScreenshot: uzun-liste
 - tapOn: Van

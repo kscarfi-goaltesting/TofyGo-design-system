@@ -1,0 +1,112 @@
+{
+  "$schema": "../../../packages/brand/schema/haptics.json",
+  "feels": {
+    "tick": {
+      "web": [[0, 8]],
+      "ios": [[0, "selection"]],
+      "android": [[0, "clock-tick"]]
+    },
+    "toggle-on": {
+      "web": [[0, 12]],
+      "ios": [[0, "light"]],
+      "android": [[0, "toggle-on"]]
+    },
+    "toggle-off": {
+      "web": [[0, 10]],
+      "ios": [[0, "selection"]],
+      "android": [[0, "toggle-off"]]
+    },
+    "press": {
+      "web": [[0, 14]],
+      "ios": [[0, "rigid"]],
+      "android": [[0, "virtual-key"]]
+    },
+    "hold": {
+      "web": [[0, 24]],
+      "ios": [[0, "medium"]],
+      "android": [[0, "long-press"]]
+    },
+    "turn": {
+      "web": [[0, 18]],
+      "ios": [[0, "light"]],
+      "android": [[0, "gesture-start"]]
+    },
+    "correct": {
+      "web": [[0, 10], [116, 24]],
+      "ios": [[0, "light"], [116, "medium"]],
+      "android": [[0, "context-click"], [116, "confirm"]]
+    },
+    "match": {
+      "web": [[0, 10], [36, 20]],
+      "ios": [[0, "light"], [36, "rigid"]],
+      "android": [[0, "confirm"]]
+    },
+    "found": {
+      "web": [[0, 10], [152, 24]],
+      "ios": [[0, "light"], [152, "medium"]],
+      "android": [[0, "context-click"], [152, "confirm"]]
+    },
+    "not-yet": {
+      "web": [[0, 22]],
+      "ios": [[0, "soft"]],
+      "android": [[0, "gesture-end"]]
+    },
+    "segment": {
+      "web": [[200, 20]],
+      "ios": [[200, "medium"]],
+      "android": [[200, "virtual-key"]]
+    },
+    "high-five": {
+      "web": [[0, 20]],
+      "ios": [[0, "medium"]],
+      "android": [[0, "virtual-key"]]
+    },
+    "stamp": {
+      "web": [[0, 40]],
+      "ios": [[0, "heavy"]],
+      "android": [[0, "long-press"]]
+    },
+    "task-done": {
+      "web": [[0, 10], [160, 10], [320, 40]],
+      "ios": [[0, "light"], [160, "light"], [320, "heavy"]],
+      "android": [[0, "context-click"], [160, "context-click"], [320, "long-press"]]
+    },
+    "city-done": {
+      "web": [[760, 40], [1080, 10], [1232, 10], [1380, 10], [1536, 10], [1700, 28]],
+      "ios": [[760, "heavy"], [1080, "light"], [1232, "light"], [1380, "light"], [1536, "light"], [1700, "medium"]],
+      "android": [[760, "long-press"], [1080, "context-click"], [1232, "context-click"], [1380, "context-click"], [1536, "context-click"], [1700, "confirm"]]
+    },
+    "danger": {
+      "web": [[0, 48]],
+      "ios": [[0, "heavy"]],
+      "android": [[0, "long-press"]]
+    }
+  },
+  "moments": {
+    "tap": "tick",
+    "select": "tick",
+    "back": "tick",
+    "step": "tick",
+    "letter": "tick",
+    "card-flip": "tick",
+    "switch-on": "toggle-on",
+    "switch-off": "toggle-off",
+    "press": "press",
+    "hold": "hold",
+    "danger": "danger",
+    "correct": "correct",
+    "match": "match",
+    "object-found": "found",
+    "not-yet": "not-yet",
+    "your-turn": "turn",
+    "recorded": "turn",
+    "skill-reading": "segment",
+    "skill-listening": "segment",
+    "skill-speaking": "segment",
+    "skill-writing": "segment",
+    "stamp": "stamp",
+    "task-done": "task-done",
+    "city-done": "city-done",
+    "character-high-five": "high-five"
+  }
+}

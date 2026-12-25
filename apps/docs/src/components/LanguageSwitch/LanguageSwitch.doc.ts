@@ -11,9 +11,9 @@ export default {
   anatomy: {
     story: 'Default',
     parts: [
-      { name: 'Etiket', selector: '.tg-field__label', text: 'Verilmezse "Language" yazar.' },
-      { name: 'Dil', selector: '.tg-segmented-control__segment', text: 'Dilin adı, kendi dilinde.' },
-      { name: 'Seçili zemin', selector: '.tg-segmented-control__ground', text: 'Şu an kullanılan dil.' },
+      { name: 'Etiket', selector: '.ds-field__label', text: 'Verilmezse "Language" yazar.' },
+      { name: 'Dil', selector: '.ds-segmented-control__segment', text: 'Dilin adı, kendi dilinde.' },
+      { name: 'Seçili zemin', selector: '.ds-segmented-control__ground', text: 'Şu an kullanılan dil.' },
     ],
   },
   rules: [
@@ -24,7 +24,7 @@ export default {
   ],
   behavior: [
     { topic: 'Kaç dil', text: 'İki ve üç dil SegmentedControl, dört ve fazlası Select olur. Karar kendiliğinden verilir.' },
-    { topic: 'Değer', text: 'Seçimi saklamaz ve uygulamanın dilini kendi değiştirmez. Kodu alıp TofyProvider’a `locale` olarak sen verirsin.' },
+    { topic: 'Değer', text: 'Seçimi saklamaz ve uygulamanın dilini kendi değiştirmez. Kodu alıp AppProvider’a `locale` olarak sen verirsin.' },
     { topic: 'Çocuk ekranı', text: 'Çocuk ekranında ParentGate’in arkasında durur.' },
     { topic: 'Dar kap', text: 'İki ya da üç dil yan yana sığmazsa alt alta iner. Yazı kesilmez.' },
     { topic: 'Uzun metin', text: 'Dilin kendi adı yazılır ve kısadır. Uzun ad alt satıra iner.' },
@@ -52,7 +52,7 @@ export default {
       { keys: 'Enter, Boşluk ya da aşağı ok', does: 'Dört ve üstünde listeyi açar.' },
     ],
     says: ['Language, English, radio button, 1 of 2, selected', 'Language, English, pop-up button'],
-    notes: ['Dil değişince sayfanın dili de değişmelidir: TofyProvider `lang` değerini kendisi yazar.'],
+    notes: ['Dil değişince sayfanın dili de değişmelidir: AppProvider `lang` değerini kendisi yazar.'],
   },
   related: ['ThemeSwitch', 'SegmentedControl', 'Select', 'ParentGate'],
 } satisfies ComponentDoc;

@@ -1,0 +1,296 @@
+{
+  "name": "Fırıl",
+  "reach": 0.05,
+  "motions": {
+    "hello": {
+      "file": "wave",
+      "duration": 2200,
+      "loop": false,
+      "fps": 60,
+      "frames": 132,
+      "stillFrame": 42,
+      "cues": [
+        180
+      ],
+      "alt": {
+        "en": "Fırıl waves hello.",
+        "tr": "Fırıl el sallıyor."
+      },
+      "moment": "character-hello",
+      "use": "Klip: wave.",
+      "avoid": "Cevap verilmeden önce soru ve şıkların yanında."
+    },
+    "peek-in": {
+      "file": "wave",
+      "duration": 2200,
+      "loop": false,
+      "fps": 60,
+      "frames": 132,
+      "stillFrame": 42,
+      "cues": [],
+      "alt": {
+        "en": "Fırıl looks in and waves.",
+        "tr": "Fırıl içeri bakıp el sallıyor."
+      },
+      "use": "Klip: wave.",
+      "avoid": "Cevap verilmeden önce soru ve şıkların yanında."
+    },
+    "breathe": {
+      "file": "breathe",
+      "duration": 4000,
+      "loop": true,
+      "fps": 60,
+      "frames": 240,
+      "stillFrame": 0,
+      "cues": [],
+      "alt": {
+        "en": "Fırıl stands and smiles.",
+        "tr": "Fırıl ayakta duruyor, gülümsüyor."
+      },
+      "use": "Klip: breathe.",
+      "avoid": "Cevap verilmeden önce soru ve şıkların yanında."
+    },
+    "listen": {
+      "file": "breathe",
+      "duration": 4000,
+      "loop": true,
+      "fps": 60,
+      "frames": 240,
+      "stillFrame": 0,
+      "cues": [],
+      "alt": {
+        "en": "Fırıl listens.",
+        "tr": "Fırıl dinliyor."
+      },
+      "use": "Klip: breathe.",
+      "avoid": "Cevap verilmeden önce soru ve şıkların yanında."
+    },
+    "speak": {
+      "file": "breathe",
+      "duration": 4000,
+      "loop": true,
+      "fps": 60,
+      "frames": 240,
+      "stillFrame": 0,
+      "cues": [],
+      "alt": {
+        "en": "Fırıl is talking.",
+        "tr": "Fırıl konuşuyor."
+      },
+      "use": "Klip: breathe.",
+      "avoid": "Cevap verilmeden önce soru ve şıkların yanında."
+    },
+    "point": {
+      "file": "wave",
+      "duration": 2200,
+      "loop": false,
+      "fps": 60,
+      "frames": 132,
+      "stillFrame": 42,
+      "cues": [],
+      "alt": {
+        "en": "Fırıl points with one arm.",
+        "tr": "Fırıl bir koluyla gösteriyor."
+      },
+      "use": "Klip: wave.",
+      "avoid": "Cevap verilmeden önce soru ve şıkların yanında."
+    },
+    "correct": {
+      "file": "cheer",
+      "duration": 900,
+      "loop": false,
+      "fps": 60,
+      "frames": 54,
+      "stillFrame": 25,
+      "cues": [
+        140
+      ],
+      "alt": {
+        "en": "Fırıl jumps with joy.",
+        "tr": "Fırıl sevinçle zıplıyor."
+      },
+      "moment": "character-correct",
+      "use": "Klip: cheer.",
+      "avoid": "Cevap verilmeden önce soru ve şıkların yanında."
+    },
+    "not-yet": {
+      "file": "think",
+      "duration": 1500,
+      "loop": false,
+      "fps": 60,
+      "frames": 90,
+      "stillFrame": 42,
+      "cues": [
+        200
+      ],
+      "alt": {
+        "en": "Fırıl tilts to one side and thinks.",
+        "tr": "Fırıl yana eğilmiş, düşünüyor."
+      },
+      "moment": "character-not-yet",
+      "use": "Klip: think.",
+      "avoid": "Cevap verilmeden önce soru ve şıkların yanında."
+    },
+    "think": {
+      "file": "think",
+      "duration": 1500,
+      "loop": false,
+      "fps": 60,
+      "frames": 90,
+      "stillFrame": 42,
+      "cues": [
+        0
+      ],
+      "alt": {
+        "en": "Fırıl looks up and thinks.",
+        "tr": "Fırıl yukarı bakıp düşünüyor."
+      },
+      "moment": "character-think",
+      "use": "Klip: think.",
+      "avoid": "Cevap verilmeden önce soru ve şıkların yanında."
+    },
+    "found": {
+      "file": "cheer",
+      "duration": 900,
+      "loop": false,
+      "fps": 60,
+      "frames": 54,
+      "stillFrame": 25,
+      "cues": [
+        140
+      ],
+      "alt": {
+        "en": "Fırıl jumps: found it.",
+        "tr": "Fırıl buldu, zıplıyor."
+      },
+      "moment": "character-found",
+      "use": "Klip: cheer.",
+      "avoid": "Cevap verilmeden önce soru ve şıkların yanında."
+    },
+    "stamp": {
+      "file": "cheer",
+      "duration": 900,
+      "loop": false,
+      "fps": 60,
+      "frames": 54,
+      "stillFrame": 25,
+      "cues": [
+        680
+      ],
+      "alt": {
+        "en": "Fırıl jumps to press a stamp.",
+        "tr": "Fırıl damga basmak için zıplıyor."
+      },
+      "moment": "stamp",
+      "use": "Klip: cheer.",
+      "avoid": "Cevap verilmeden önce soru ve şıkların yanında."
+    },
+    "high-five": {
+      "file": "cheer",
+      "duration": 900,
+      "loop": false,
+      "fps": 60,
+      "frames": 54,
+      "stillFrame": 25,
+      "cues": [
+        420
+      ],
+      "alt": {
+        "en": "Fırıl holds both arms up.",
+        "tr": "Fırıl iki kolunu kaldırmış."
+      },
+      "moment": "character-high-five",
+      "use": "Klip: cheer.",
+      "avoid": "Cevap verilmeden önce soru ve şıkların yanında."
+    },
+    "jump": {
+      "file": "cheer",
+      "duration": 900,
+      "loop": false,
+      "fps": 60,
+      "frames": 54,
+      "stillFrame": 25,
+      "cues": [
+        140
+      ],
+      "alt": {
+        "en": "Fırıl jumps with both arms up.",
+        "tr": "Fırıl iki kolu havada zıplıyor."
+      },
+      "moment": "character-jump",
+      "use": "Klip: cheer.",
+      "avoid": "Cevap verilmeden önce soru ve şıkların yanında."
+    },
+    "walk": {
+      "file": "breathe",
+      "duration": 4000,
+      "loop": true,
+      "fps": 60,
+      "frames": 240,
+      "stillFrame": 0,
+      "cues": [],
+      "alt": {
+        "en": "Fırıl is on the way.",
+        "tr": "Fırıl yolda."
+      },
+      "use": "Klip: breathe.",
+      "avoid": "Cevap verilmeden önce soru ve şıkların yanında."
+    },
+    "pass-by": {
+      "file": "cheer",
+      "duration": 900,
+      "loop": false,
+      "fps": 60,
+      "frames": 54,
+      "stillFrame": 25,
+      "cues": [],
+      "alt": {
+        "en": "Fırıl jumps up on the way.",
+        "tr": "Fırıl geçerken zıplıyor."
+      },
+      "use": "Klip: cheer.",
+      "avoid": "Cevap verilmeden önce soru ve şıkların yanında."
+    },
+    "rest": {
+      "file": "breathe",
+      "duration": 4000,
+      "loop": true,
+      "fps": 60,
+      "frames": 240,
+      "stillFrame": 0,
+      "cues": [],
+      "alt": {
+        "en": "Fırıl rests.",
+        "tr": "Fırıl dinleniyor."
+      },
+      "use": "Klip: breathe.",
+      "avoid": "Cevap verilmeden önce soru ve şıkların yanında."
+    }
+  },
+  "poses": {
+    "passport": {
+      "alt": "Fırıl stands and smiles.",
+      "altTr": "Fırıl ayakta, gülümsüyor.",
+      "aspectRatio": 1,
+      "file": "standing"
+    },
+    "suitcase": {
+      "alt": "Fırıl stands and smiles.",
+      "altTr": "Fırıl ayakta, gülümsüyor.",
+      "aspectRatio": 1,
+      "file": "standing"
+    },
+    "map": {
+      "alt": "Fırıl stands and smiles.",
+      "altTr": "Fırıl ayakta, gülümsüyor.",
+      "aspectRatio": 1,
+      "file": "standing"
+    },
+    "waiting": {
+      "alt": "Fırıl stands and smiles.",
+      "altTr": "Fırıl ayakta, gülümsüyor.",
+      "aspectRatio": 1,
+      "file": "standing"
+    }
+  }
+}

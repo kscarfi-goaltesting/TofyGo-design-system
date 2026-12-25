@@ -1,5 +1,5 @@
-import { stepperSizes, useStepper } from '@tofygo/core';
-import { Button, Card, Stack, Stepper, Text } from '@tofygo/ui';
+import { stepperSizes, useStepper } from '@ds/core';
+import { Button, Card, Stack, Stepper, Text } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const steps = [

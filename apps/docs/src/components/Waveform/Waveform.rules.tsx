@@ -1,4 +1,4 @@
-import { Card, Stack, Text, Waveform } from '@tofygo/ui';
+import { Card, Stack, Text, Waveform } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 export default {

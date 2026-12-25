@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react';
-import type { BreakpointName } from '@tofygo/core';
-import { breakpoints } from '@tofygo/tokens';
+import type { BreakpointName } from '@ds/core';
+import { breakpoints } from '@ds/tokens';
 
 const queries = new Map<string, { watch: (notify: () => void) => () => void; read: () => boolean }>();
 function queryFor(name: BreakpointName, side: 'width' | 'height') {

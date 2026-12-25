@@ -1,6 +1,7 @@
-import { indicatorSizes } from '@tofygo/core';
-import { BellIcon, InboxIcon, MyJourneyIcon, PassportIcon } from '@tofygo/icons';
-import { Card, Heading, Icon, IconButton, Indicator, Stack, Text } from '@tofygo/ui';
+import { useState } from 'react';
+import { indicatorSizes } from '@ds/core';
+import { BellIcon, InboxIcon, MyJourneyIcon, PassportIcon } from '@ds/icons';
+import { Button, Card, Heading, Icon, IconButton, Indicator, Stack, Text } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const meta = {
@@ -41,6 +42,31 @@ export const Alone: Story = {
 /** Yeni bir şey yok: nokta gider, yeri kalır. */
 export const Hidden: Story = { args: { visible: false } };
 
+/** Yeni sayı oturur. Hepsi okununca rozet küçülüp gider. */
+export const Counting: Story = {
+  render: function Render() {
+    const [count, setCount] = useState(2);
+    return (
+      <Stack>
+        <Stack direction="horizontal">
+          <Indicator label="New messages" count={count}>
+            <IconButton icon={InboxIcon} label="Inbox" variant="secondary" />
+          </Indicator>
+        </Stack>
+        <Stack direction="horizontal" gap="xs" wrap>
+          <Button size="md" variant="secondary" onPress={() => setCount(count + 1)}>
+            New message
+          </Button>
+          <Button size="md" variant="secondary" onPress={() => setCount(0)}>
+            Read all
+          </Button>
+        </Stack>
+      </Stack>
+    );
+  },
+  parameters: { audience: 'adult' },
+};
+
 /** Bütün boylar ve yerler. */
 export const Overview: Story = {
   render: () => (
@@ -51,7 +77,7 @@ export const Overview: Story = {
             <IconButton icon={PassportIcon} label="Passport" variant="secondary" />
           </Indicator>
           <Indicator label="New stamp" size={size}>
-            <IconButton icon={PassportIcon} label="Passport" variant="primary" round />
+            <IconButton icon={PassportIcon} label="Passport" variant="primary" shape="pill" />
           </Indicator>
           <Indicator label="New city" size={size}>
             <Icon icon={MyJourneyIcon} size="lg" />

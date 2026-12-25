@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react';
-import { Button, Card, Grid, Heading, SafeAreaScreen, ScreenTransition, Stack, Stamp, Text, TofyStage, useAtLeast, type ButtonProps, type CityName } from '@tofygo/ui';
+import { Button, Card, Grid, Heading, SafeAreaScreen, ScreenTransition, Stack, Stamp, Text, CharacterStage, hasCharacter, useAtLeast, type ButtonProps, type CityName } from '@ds/ui';
 
 const cities = [
   { id: 'istanbul', name: 'Istanbul' },
@@ -25,13 +25,13 @@ export function Welcome({ onDone }: WelcomeProps) {
   return (
     <ScreenTransition screenKey={step}>
       {step === 'hello' && (
-        <Scene tone="dusk" title="Hi! I’m Tofy." text="I have a passport for you." action={{ children: 'Open it', onPress: () => setStep('where') }}>
+        <Scene tone="welcome" title="Hi! I’m Tofy." text="I have a passport for you." action={{ children: 'Open it', onPress: () => setStep('where') }}>
           {/* Önce el sallar, sonra pasaportu uzatır. Söz ikisinde de doğrudur: pasaport henüz görünmüyorken “This is” denmez. */}
-          <TofyStage motion="hello" pose="passport" size="xl" />
+          <CharacterStage motion="hello" pose="passport" size="xl" />
         </Scene>
       )}
       {step === 'where' && (
-        <SafeAreaScreen paw="bottom-right" scroll>
+        <SafeAreaScreen emblem="bottom-right" scroll>
           <Stack grow justify={wide ? 'center' : 'start'} gap="lg">
             <Heading level={1} size="display">
               Where first?
@@ -60,13 +60,13 @@ export function Welcome({ onDone }: WelcomeProps) {
       )}
       {step === 'stamp' && (
         <Scene
-          tone="night"
+          tone="finale"
           title={stamped ? `${city.name} is in your passport.` : 'Press your first stamp!'}
           action={stamped ? { children: 'Open passport', onPress: () => onDone(city.id) } : { children: 'Press', variant: 'accent', onPress: () => setStamped(true) }}
         >
           <Stamp city={city.id} size={tall ? 'xl' : 'lg'} state={stamped ? 'stamped' : 'empty'} animated={stamped} />
           {/* Damga oturur, Tofy zıplar, sonra şehrin eşyasıyla durur: simit, şemsiye, top, öğle yemeği. */}
-          <TofyStage motion={stamped ? 'jump' : 'breathe'} pose={stamped ? city.id : undefined} delay={stamped ? 900 : 0} size={tall ? 'lg' : 'md'} alt="" />
+          <CharacterStage motion={stamped ? 'stamp' : 'breathe'} pose={stamped ? city.id : undefined} delay={stamped ? 900 : 0} size={tall ? 'lg' : 'md'} alt="" />
         </Scene>
       )}
     </ScreenTransition>
@@ -74,7 +74,7 @@ export function Welcome({ onDone }: WelcomeProps) {
 }
 
 /** Tek renk ekran: söz üstte, Tofy dev pati izinin üstünde, tek buton altta. Geniş ekranda söz ile buton solda durur, yatay telefonda çizimler yan yana gelir. */
-function Scene({ tone, title, text, action, children }: { tone: 'dusk' | 'night'; title: string; text?: string; action: ButtonProps; children: ReactNode }) {
+function Scene({ tone, title, text, action, children }: { tone: 'welcome' | 'finale'; title: string; text?: string; action: ButtonProps; children: ReactNode }) {
   const wide = useAtLeast('lg');
   const tall = useAtLeast('md', 'height');
   const words = (
@@ -86,7 +86,8 @@ function Scene({ tone, title, text, action, children }: { tone: 'dusk' | 'night'
     </Stack>
   );
   return (
-    <SafeAreaScreen tone={tone} paw="bottom-right" width="wide" scroll>
+    // Maskotu olmayan markada sahneyi şehir penceresi doldurur.
+    <SafeAreaScreen tone={tone} emblem="bottom-right" city={hasCharacter ? undefined : 'istanbul'} width="wide" scroll>
       {wide ? (
         <Stack direction="horizontal" align="center" gap="xl" padding={tall ? 'xl' : 'none'} grow>
           <Stack align="start" gap="lg" grow>

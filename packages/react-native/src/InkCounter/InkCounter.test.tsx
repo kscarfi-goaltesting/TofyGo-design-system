@@ -16,12 +16,12 @@ describe('InkCounter', () => {
     const say = jest.spyOn(AccessibilityInfo, 'announceForAccessibilityWithOptions').mockClear();
     const warn = jest.spyOn(console, 'warn').mockImplementation(() => {});
     jest.useFakeTimers();
-    const { getByLabelText, onSound, update } = await render(<InkCounter value={10} />);
+    const { getByLabelText, play, update } = await render(<InkCounter value={10} />);
     await update(<InkCounter value={12} />);
     await update(<InkCounter value={15} />);
     await act(() => jest.advanceTimersByTimeAsync(1000));
     expect(say.mock.calls.map(([text]) => text)).toEqual(['5 more ink drops. 15 in all.']);
-    expect(onSound).toHaveBeenCalledTimes(2);
+    expect(play).toHaveBeenCalledTimes(2);
     await update(<InkCounter value={3} />);
     expect(getByLabelText('15 ink drops')).toBeOnTheScreen();
     warn.mockRestore();

@@ -1,5 +1,5 @@
-import { logoKinds, logoSizes } from '@tofygo/core';
-import { Logo, Stack, Surface } from '@tofygo/ui';
+import { logoKinds, logoSizes } from '@ds/core';
+import { Logo, Stack, Surface } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const meta = {
@@ -19,7 +19,7 @@ export const Mono: Story = { args: { mono: true } };
 export const OnSurfaces: Story = {
   render: () => (
     <Stack gap="sm">
-      {(['morning', 'paper', 'dusk', 'street-light', 'passport', 'night'] as const).map((tone) => (
+      {(['page', 'record', 'welcome', 'accent', 'brand', 'finale'] as const).map((tone) => (
         <Surface key={tone} tone={tone} rounded>
           <Logo kind="horizontal" size="sm" />
         </Surface>

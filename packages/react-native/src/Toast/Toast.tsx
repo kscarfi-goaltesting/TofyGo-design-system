@@ -3,23 +3,24 @@ import { StyleSheet, View } from 'react-native';
 import { GestureDetector, GestureHandlerRootView, usePanGesture } from 'react-native-gesture-handler';
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
-import { createToastQueue, timing, usePresence, useToastQueue, type ToastActions, type ToastContent, type ToastEntry, type ToastProps as CoreToastProps, type ToastProviderProps, type ToastQueue } from '@tofygo/core';
+import { createToastQueue, timing, usePresence, useToastQueue, useMoment, type ToastActions, type ToastContent, type ToastEntry, type ToastProps as CoreToastProps, type ToastProviderProps, type ToastQueue } from '@ds/core';
 import { Button } from '../Button/Button.tsx';
-import { TokensContext, useEffects, useReducedMotion, useTokens } from '../TofyProvider/context.ts';
+import { TokensContext, useReducedMotion, useTokens } from '../AppProvider/context.ts';
 import { announce } from '../internal/announce.ts';
 import { ContainerProvider, RowContext, useFitItem } from '../internal/container.tsx';
 import { DisabledContext } from '../internal/disabled.ts';
 import { InkContext } from '../internal/ink.ts';
 import { useInterrupt } from '../internal/interrupt.tsx';
-import { animate, fade, fadeOut, type Keyframes } from '../internal/motion.ts';
+import type { Path } from '../internal/motion.ts';
+import { useWay } from '../internal/moving.tsx';
 import type { NativeProps } from '../internal/native-props.ts';
-import { Notice, useNoticeText } from '../internal/notice.tsx';
+import { Notice, noticeBox, useNoticeText } from '../internal/notice.tsx';
 import { useScreenReader } from '../internal/screen-reader.ts';
 import { useWindowInsets } from '../internal/screen.ts';
 import { pickStage, putLayer, ToastStageContext, type StageLayer, type ToastStage } from '../internal/toast-stage.ts';
 import { TriggerProvider } from '../internal/trigger.tsx';
 
-export type { ToastActions, ToastContent, ToastProviderProps } from '@tofygo/core';
+export type { ToastActions, ToastContent, ToastProviderProps } from '@ds/core';
 export interface ToastProps extends CoreToastProps, NativeProps {}
 
 /** Haberin kutusu. Uygulamada `useToast` çizer; belgede ve görsel testte tek başına durur. */
@@ -28,7 +29,7 @@ export function Toast({ title, description, tone = 'neutral', icon, action, onCl
   const token = t.toast;
   const fitItem = useFitItem();
   return (
-    <View ref={ref} testID={testID} style={[fitItem, styles.box, { padding: token.padding, borderWidth: t.lineWidth.control, borderColor: token.border, borderRadius: token.radius, backgroundColor: token.fill }, style]}>
+    <View ref={ref} testID={testID} style={[fitItem, styles.box, { padding: token.padding, borderWidth: t.lineWidth.control, borderColor: token.border, borderRadius: token.radius, backgroundColor: token.fill }, noticeBox(t, tone, token), style]}>
       <View style={{ maxWidth: token.width - 2 * (token.padding + t.lineWidth.control) }}>
         <Notice
           tone={tone}
@@ -56,12 +57,12 @@ const ToastContext = createContext<ToastActions | null>(null);
 /** Haber gösterir: `const toast = useToast(); toast.show({ title: 'Report saved' })`. */
 export function useToast(): ToastActions {
   const toast = use(ToastContext);
-  if (!toast) throw new Error('useToast: ekranın üstünde ToastProvider yok. Uygulamanın köküne, TofyProvider’ın içine bir kez koy.');
+  if (!toast) throw new Error('useToast: ekranın üstünde ToastProvider yok. Uygulamanın köküne, AppProvider’ın içine bir kez koy.');
   return toast;
 }
 
 /**
- * Haberlerin sahibi. Uygulamanın kökünde, TofyProvider'ın içinde bir kez durur.
+ * Haberlerin sahibi. Uygulamanın kökünde, AppProvider'ın içinde bir kez durur.
  * Haberi kök çizer; açık bir katman varsa o katman kendi penceresinde çizer. Süre, ses ve okuyucuya söylenen cümle burada
  * kaldığı için haber yer değiştirince hiçbiri baştan başlamaz.
  */
@@ -98,7 +99,7 @@ export function ToastProvider({ children, queue: given }: ToastProviderProps) {
   return (
     <ToastContext value={actions}>
       <ToastStageContext value={stage}>{children}</ToastStageContext>
-      {held && <ToastVoice key={held.id} content={held.content} queue={queue} onDrawn={() => (drawn.current = held.id)} />}
+      {held && <ToastVoice key={held.id} content={held.content} isTimed={held.isTimed} queue={queue} onDrawn={() => (drawn.current = held.id)} />}
       {place === null && stage.region}
     </ToastContext>
   );
@@ -132,12 +133,12 @@ function OwnScope({ tokens, children }: { tokens: ReturnType<typeof useTokens>; 
 }
 
 /** Haberin sesi, okuyucuya söylenen cümlesi ve süresini durduran hâli. Haber pencere değiştirse de bir kez kurulur. */
-function ToastVoice({ content, queue, onDrawn }: { content: ToastContent; queue: ToastQueue<ToastContent>; onDrawn: () => void }) {
-  const effects = useEffects();
+function ToastVoice({ content, isTimed, queue, onDrawn }: { content: ToastContent; isTimed: boolean; queue: ToastQueue<ToastContent>; onDrawn: () => void }) {
+  const moment = useMoment();
   const said = useNoticeText(content.tone ?? 'neutral', content.title, content.description);
-  const start = useRef({ sound: effects.sound, drawn: onDrawn });
+  const start = useRef({ moment, drawn: onDrawn });
   useEffect(() => {
-    start.current.sound('notification');
+    start.current.moment('notice');
     // Bir kare çizilince görünmüş sayılır. Aynı anda kapanan pencerede başlayan haber hareketini yeni yerinde oynar.
     const frame = requestAnimationFrame(() => start.current.drawn());
     return () => cancelAnimationFrame(frame);
@@ -146,7 +147,8 @@ function ToastVoice({ content, queue, onDrawn }: { content: ToastContent; queue:
 
   // Ekran okuyucuyla butona ulaşmak zaman alır: içinde iş olan haber kendiliğinden kapanmaz.
   const reader = useScreenReader();
-  const waits = reader && Boolean(content.action);
+  // Hata da okunup kapatılmadan gitmez; uygulama kendi süresini verdiyse o geçerlidir.
+  const waits = (reader && Boolean(content.action)) || (content.tone === 'danger' && !isTimed);
   useEffect(() => {
     if (!waits) return;
     queue.pause('focus');
@@ -155,8 +157,8 @@ function ToastVoice({ content, queue, onDrawn }: { content: ToastContent; queue:
   return null;
 }
 
-const arrive: Keyframes = { from: { transform: [{ translateY: '-100%' }] }, to: { transform: [{ translateY: '0%' }] } };
-const leave: Keyframes = { from: { transform: [{ translateY: '0%' }] }, to: { transform: [{ translateY: '-100%' }] } };
+/** Haber üstten iner, oraya döner. */
+const drop: Path = { away: [{ translateY: '-100%' }], home: [{ translateY: '0%' }] };
 /** Bu hızdan (px/sn) çabuk itilen haber, yol kısa da olsa gider. */
 const FLICK = 500;
 
@@ -166,7 +168,7 @@ function ToastSpot({ content, arrives, closing, queue }: { content: ToastContent
   const insets = useWindowInsets();
   const { action } = content;
   // Görünmüş haber yeni pencerede yerinde durur, ikinci kez gelmez.
-  const [moves] = useState(arrives);
+  const way = useWay(t.motion.open, drop, { closing, here: !arrives });
   // Parmak üstündeyken pencere değişirse bırakıldığı haberi buraya gelmez.
   useEffect(() => () => queue.resume('touch'), [queue]);
 
@@ -192,7 +194,7 @@ function ToastSpot({ content, arrives, closing, queue }: { content: ToastContent
   const follow = useAnimatedStyle(() => ({ transform: [{ translateY: offset.value }] }));
   return (
     <GestureHandlerRootView style={[styles.region, { zIndex: t.layer.toast }]}>
-      <ContainerProvider style={[styles.lane, { paddingTop: Math.max(t.toast.margin, insets?.top ?? 0), paddingHorizontal: t.toast.margin }]}>
+      <ContainerProvider sides={t.toast.margin * 2} style={[styles.lane, { paddingTop: Math.max(t.toast.margin, insets?.top ?? 0), paddingHorizontal: t.toast.margin }]}>
         <GestureDetector gesture={pan}>
           <Animated.View
             onAccessibilityEscape={close}
@@ -202,7 +204,7 @@ function ToastSpot({ content, arrives, closing, queue }: { content: ToastContent
             onLayout={({ nativeEvent }) => height.set(nativeEvent.layout.height)}
             style={[styles.hold, follow]}
           >
-            <Animated.View style={[styles.hold, closing ? animate([leave, t.motion.close], [fadeOut, t.motion.fade]) : moves && animate([arrive, t.motion.open], [fade, t.motion.fade])]}>
+            <Animated.View style={[styles.hold, way]}>
               <Toast
                 {...content}
                 onClose={close}

@@ -1,5 +1,5 @@
-import { InboxIcon, PassportIcon } from '@tofygo/icons';
-import { IconButton, Indicator, Stack, Text, TofyProvider } from '@tofygo/ui';
+import { InboxIcon, PassportIcon } from '@ds/icons';
+import { IconButton, Indicator, Stack, Text, AppProvider } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 const City = ({ name, fresh }: { name: string; fresh: boolean }) => (
@@ -30,11 +30,11 @@ export default {
     ),
     // Çocuk ekranında sayı hiç çizilmez; yanlışı göstermek için yetişkin kapsamı açılır.
     dont: (
-      <TofyProvider audience="adult">
+      <AppProvider audience="adult">
         <Indicator label="New messages" count={12}>
           <IconButton icon={InboxIcon} label="Inbox" variant="secondary" size="lg" />
         </Indicator>
-      </TofyProvider>
+      </AppProvider>
     ),
   },
   'few-dots': {

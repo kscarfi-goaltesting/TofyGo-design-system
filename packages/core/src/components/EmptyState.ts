@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
-import type { IconData } from '@tofygo/icons';
-import type { TofyMotion, TofyPose } from '../names/tofy.ts';
+import type { IconData } from '@ds/icons';
+import type { CharacterMotion, CharacterPose } from '../names/character.ts';
 import type { CommonProps } from './shared.ts';
 
 export const emptyStateSizes = ['md', 'lg'] as const;
@@ -14,10 +14,10 @@ export interface EmptyStateProps extends CommonProps {
   description?: string | undefined;
   /** Bir sonraki adım. Bir buton. */
   action?: ReactNode | undefined;
-  /** Boş damga yerinin içindeki ikon. Verilmezse pati izi. */
+  /** Boş damga yerinin içindeki ikon. Verilmezse amblem. */
   icon?: IconData | undefined;
-  /** Yalnızca çocuk ekranında: ikonun yerine Tofy. Bir hareket ya da bir poz; boş ekranda çoğu zaman `waiting`. */
-  tofy?: TofyMotion | TofyPose | undefined;
+  /** Yalnızca çocuk ekranında: ikonun yerine karakter. Bir hareket ya da bir poz; boş ekranda çoğu zaman `waiting`. */
+  character?: CharacterMotion | CharacterPose | undefined;
   /** `lg` bütün ekran boşken. */
   size?: EmptyStateSize | undefined;
 }

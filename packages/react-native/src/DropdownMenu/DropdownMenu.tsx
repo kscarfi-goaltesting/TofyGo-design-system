@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import type { HostInstance } from 'react-native';
-import { useDisclosure, type DropdownMenuProps as CoreDropdownMenuProps } from '@tofygo/core';
+import { useDisclosure, type DropdownMenuProps as CoreDropdownMenuProps } from '@ds/core';
 import { MenuLayer } from '../internal/menu.tsx';
 import type { NativeProps } from '../internal/native-props.ts';
 import { TriggerProvider } from '../internal/trigger.tsx';

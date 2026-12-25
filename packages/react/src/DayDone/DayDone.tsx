@@ -1,9 +1,10 @@
 import { useId } from 'react';
-import { DayDoneTexts, useMessages, type DayDoneProps as CoreDayDoneProps } from '@tofygo/core';
+import { hasCharacter } from '@ds/brand';
+import { DayDoneTexts, useMessages, type DayDoneProps as CoreDayDoneProps } from '@ds/core';
 import { Button } from '../Button/Button.tsx';
 import { Heading } from '../Heading/Heading.tsx';
 import { Text } from '../Text/Text.tsx';
-import { TofyStage } from '../TofyStage/TofyStage.tsx';
+import { CharacterStage } from '../CharacterStage/CharacterStage.tsx';
 import { StateScreen } from '../internal/state-screen.tsx';
 import type { WebProps } from '../internal/web-props.ts';
 
@@ -18,8 +19,8 @@ export function DayDone({ reason = 'day', title, description, actionLabel, onClo
       id={id}
       className={className}
       testID={testID}
-      tone="night"
-      paw="top-right"
+      tone="finale"
+      emblem="top-right"
       labelledBy={titleId}
       action={
         <Button variant="accent" fullWidth onPress={onClose}>
@@ -27,8 +28,8 @@ export function DayDone({ reason = 'day', title, description, actionLabel, onClo
         </Button>
       }
     >
-      <TofyStage motion="rest" size="xl" />
-      <div className="tg-state-screen__text">
+      {hasCharacter && <CharacterStage motion="rest" size="xl" />}
+      <div className="ds-state-screen__text">
         <Heading level={1} align="center" id={titleId}>
           {title ?? messages[reason]}
         </Heading>

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Card, Stack, Stepper, TextField } from '@tofygo/ui';
+import { Button, Card, Stack, Stepper, TextField } from '@ds/ui';
 
 const steps = [
   { id: 'class', label: 'Name your class', description: 'Example: Class 4B' },

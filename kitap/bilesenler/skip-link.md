@@ -1,7 +1,7 @@
 ---
 description: "Klavyeyle gelen kişiyi menüyü atlayıp doğrudan içeriğe götüren, yalnızca web’de bulunan bağlantı."
 icon: compass
-tone: mint
+tone: success
 keywords:
   - "SkipLink"
   - "içeriğe geç atlama bağlantısı"
@@ -58,7 +58,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/skip-link/first-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/skip-link/first-yap.webp" alt="Yap: Sayfadaki ilk Tab durağı."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/skip-link/first-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/skip-link/first-yap.png" alt="Yap: Sayfadaki ilk Tab durağı."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Sayfadaki ilk Tab durağı.
@@ -68,7 +68,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/skip-link/first-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/skip-link/first-yapma.webp" alt="Yapma: Menüden sonra geliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/skip-link/first-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/skip-link/first-yapma.png" alt="Yapma: Menüden sonra geliyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Menüden sonra geliyor.
@@ -82,7 +82,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/skip-link/visible-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/skip-link/visible-yap.webp" alt="Yap: Odak gelince görünüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/skip-link/visible-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/skip-link/visible-yap.png" alt="Yap: Odak gelince görünüyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Odak gelince görünüyor.
@@ -92,7 +92,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/skip-link/visible-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/skip-link/visible-yapma.webp" alt="Yapma: Odak gelse de görünmüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/skip-link/visible-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/skip-link/visible-yapma.png" alt="Yapma: Odak gelse de görünmüyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Odak gelse de görünmüyor.
@@ -106,7 +106,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/skip-link/where-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/skip-link/where-yap.webp" alt="Yap: Nereye gideceğini söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/skip-link/where-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/skip-link/where-yap.png" alt="Yap: Nereye gideceğini söylüyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Nereye gideceğini söylüyor.
@@ -116,7 +116,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/skip-link/where-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/skip-link/where-yapma.webp" alt="Yapma: Yalnızca &quot;Skip&quot; yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/skip-link/where-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/skip-link/where-yapma.png" alt="Yapma: Yalnızca &quot;Skip&quot; yazıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Yalnızca "Skip" yazıyor.
@@ -132,7 +132,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/skip-link/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/skip-link/parcalar.webp" alt="SkipLink bileşeninin numaralı parçaları: 1 Bağlantı"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/skip-link/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/skip-link/parcalar.png" alt="SkipLink bileşeninin numaralı parçaları: 1 Bağlantı"></picture></figure>
 
 {% endcolumn %}
 
@@ -156,7 +156,33 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 ## Hareket
 
-Bu bileşen kıpırdamaz. Göz, ekrandaki asıl harekete kalır.
+| Ne zaman | Ne olur | Token'lar |
+| --- | --- | --- |
+| **Tab ile gelince ve gidince** | Ekranın üstünden iner ve belirir. Odak gidince aynı yoldan döner. | `motion.open` `motion.fade` |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="skip-link.css" %}
+```css
+/* Tab ile gelince ve gidince */
+.skip-link__panel {
+  transition:
+    transform var(--tg-motion-open),
+    opacity var(--tg-motion-fade);
+
+  @starting-style {
+    opacity: 0;
+    transform: translateY(calc(var(--tg-offset-enter) * -1));
+  }
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -250,7 +276,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `layer.skip-link` `line-width.control` `motion.fade`
+Doğrudan okuduğu anlamsal değerler: `layer.skip-link` `line-width.control` `motion.fade` `motion.open`
 
 ## Yakın bileşenler
 

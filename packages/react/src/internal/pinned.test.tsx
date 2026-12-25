@@ -1,6 +1,7 @@
-import { useState } from 'react';
-import type { FeedbackBarProps } from '@tofygo/core';
-import { HomeIcon, PassportIcon } from '@tofygo/icons';
+import { Fragment, useState } from 'react';
+import { hasCharacter } from '@ds/brand';
+import type { FeedbackBarProps } from '@ds/core';
+import { HomeIcon, PassportIcon } from '@ds/icons';
 import { afterEach, describe, expect, it } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import { render } from '../../test/render.tsx';
@@ -54,6 +55,16 @@ describe('alta yapışan çubuk', () => {
     ['NavigationBar', <NavigationBar key="bar" items={pages} value="home" />, 3],
     ['ActionBar', <ActionBar key="bar" secondary={<Button variant="quiet">Skip</Button>} children={<Button>Check</Button>} />, 2],
     ['FeedbackBar', <FeedbackBar key="bar" kind="not-yet" onAction={() => {}} />, 1],
+    [
+      'Üst üste duran ActionBar ve NavigationBar',
+      <Fragment key="bar">
+        <ActionBar>
+          <Button>Check</Button>
+        </ActionBar>
+        <NavigationBar items={pages} value="home" />
+      </Fragment>,
+      4,
+    ],
   ])('%s Tab ve Shift + Tab ile gelen öğeyi örtmez', async (_name, bar, own) => {
     await page.viewport(390, 664);
     await render(<SafeAreaScreen footer={bar}>{rows}</SafeAreaScreen>);
@@ -103,13 +114,13 @@ describe('alta yapışan çubuk', () => {
     expect(pad()).toBe(10);
   });
 
-  it('iki çubuk varsa en yükseği, biri gidince kalanı sayılır', async () => {
+  it('iki çubuk varsa ikisinin boyu, biri gidince kalanı sayılır', async () => {
     const two = (feedback: FeedbackBarProps['kind']) => (
       <SafeAreaScreen
         footer={
           <>
             <NavigationBar items={pages} value="home" testID="menu" />
-            <FeedbackBar kind={feedback} tofy={false} onAction={() => {}} />
+            <FeedbackBar kind={feedback} character={false} onAction={() => {}} />
           </>
         }
       >
@@ -119,10 +130,32 @@ describe('alta yapışan çubuk', () => {
     const { container, getByTestId, update } = await render(two('correct'));
     const pad = () => Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingBlockEnd);
     const menu = getByTestId('menu').element().getBoundingClientRect().height;
-    expect(pad()).toBeGreaterThan(container.querySelector('.tg-feedback-bar__panel')!.getBoundingClientRect().height);
+    expect(pad()).toBeGreaterThanOrEqual(menu + container.querySelector('.ds-feedback-bar__panel')!.getBoundingClientRect().height);
     await update(two(null));
     await expect.poll(pad).toBeLessThan(menu + 16);
     expect(pad()).toBeGreaterThanOrEqual(menu);
+  });
+
+  it('çubuktan yukarı taşan karakter de örtülen boya girer, tek başınayken de menünün üstündeyken de', async () => {
+    const feedback = <FeedbackBar kind="correct" onAction={() => {}} testID="feedback" />;
+    const pad = () => Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingBlockEnd);
+    for (const footer of [
+      feedback,
+      <Fragment key="two">
+        {feedback}
+        <NavigationBar items={pages} value="home" />
+      </Fragment>,
+    ]) {
+      const { container, unmount } = await render(<SafeAreaScreen footer={footer}>{rows}</SafeAreaScreen>);
+      const top = container.querySelector('[data-covers]')!.getBoundingClientRect().top;
+      const bar = page.getByTestId('feedback').element().getBoundingClientRect().top;
+      // Maskotu olmayan markada çubuktan taşan bir şey yoktur.
+      if (hasCharacter) expect(top).toBeLessThan(bar);
+      else expect(top).toBe(bar);
+      expect(pad()).toBeGreaterThanOrEqual(Math.floor(window.innerHeight - top));
+      await unmount();
+      expect(document.documentElement.style.scrollPaddingBlockEnd).toBe('');
+    }
   });
 
   it('ekranın yarısını geçen çubuk yapışmaz, ekran büyüyünce yeniden yapışır', async () => {
@@ -152,7 +185,7 @@ describe('alta yapışan çubuk', () => {
     const option = page.getByRole('radio', { name: 'Option 5' });
     await userEvent.click(option);
     await expect.element(page.getByRole('button', { name: 'Listen' })).toHaveFocus();
-    const panel = container.querySelector('.tg-feedback-bar__panel')!;
+    const panel = container.querySelector('.ds-feedback-bar__panel')!;
     expect(panel.getBoundingClientRect().height).toBeLessThanOrEqual(390 / 4);
     await expect.poll(() => covered(option.element())).toEqual([]);
   });
@@ -161,7 +194,7 @@ describe('alta yapışan çubuk', () => {
     await page.viewport(320, 300);
     const { container } = await render(<Answer options={6} />);
     await userEvent.click(page.getByRole('radio', { name: 'Option 1' }));
-    await expect.poll(() => Math.round(container.querySelector('.tg-feedback-bar__panel')?.getBoundingClientRect().bottom ?? 0)).toBeLessThanOrEqual(300);
-    expect(container.querySelector('.tg-feedback-bar__panel')!.getBoundingClientRect().top).toBeGreaterThanOrEqual(0);
+    await expect.poll(() => Math.round(container.querySelector('.ds-feedback-bar__panel')?.getBoundingClientRect().bottom ?? 0)).toBeLessThanOrEqual(300);
+    expect(container.querySelector('.ds-feedback-bar__panel')!.getBoundingClientRect().top).toBeGreaterThanOrEqual(0);
   });
 });

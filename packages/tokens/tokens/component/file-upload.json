@@ -41,16 +41,10 @@
     "place-radius": {
       "$type": "dimension",
       "md": {
-        "$value": {
-          "value": 16,
-          "unit": "px"
-        }
+        "$value": "{radius.inner}"
       },
       "lg": {
-        "$value": {
-          "value": 24,
-          "unit": "px"
-        }
+        "$value": "{radius.card}"
       }
     },
     "choose-height": {
@@ -109,11 +103,11 @@
       "$value": "{fill.primary.subtlest}"
     },
     "border": {
-      "$value": "{border.empty-stamp}",
+      "$value": "{border.placeholder}",
       "$description": "Kesik çizgi: burası doldurulacak"
     },
-    "not-yet-border": {
-      "$value": "{border.not-yet}"
+    "danger-border": {
+      "$value": "{border.danger}"
     },
     "disabled-border": {
       "$value": "{border.disabled}"

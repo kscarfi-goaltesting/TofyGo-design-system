@@ -1,7 +1,7 @@
 ---
 description: "Kısa bir anlatım videosunu altyazısıyla oynatır."
 icon: table
-tone: sun
+tone: notice
 keywords:
   - "VideoPlayer"
   - "video oynatıcı"
@@ -55,7 +55,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 - Yalnızca ses varsa: [AudioPlayer](audio-player.md)
 - Tek kare yetiyorsa: [LearningImage](learning-image.md)
-- Tofy bir şeye tepki verecekse: [TofyStage](tofy-stage.md)
+- Tofy bir şeye tepki verecekse: [CharacterStage](character-stage.md)
 - Ekran boş kalmasın diye, süs olarak
 
 {% endcolumn %}
@@ -66,7 +66,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/video-player/poster-says-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/video-player/poster-says-yap.webp" alt="Yap: Kapak videonun konusunu gösterir."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/video-player/poster-says-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/video-player/poster-says-yap.png" alt="Yap: Kapak videonun konusunu gösterir."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Kapak videonun konusunu gösterir.
@@ -76,7 +76,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/video-player/poster-says-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/video-player/poster-says-yapma.webp" alt="Yapma: Kapaksız, yalnızca süslü bir zemin."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/video-player/poster-says-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/video-player/poster-says-yapma.png" alt="Yapma: Kapaksız, yalnızca süslü bir zemin."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Kapaksız, yalnızca süslü bir zemin.
@@ -90,7 +90,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/video-player/one-video-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/video-player/one-video-yap.webp" alt="Yap: Ekranda tek video."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/video-player/one-video-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/video-player/one-video-yap.png" alt="Yap: Ekranda tek video."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Ekranda tek video.
@@ -100,7 +100,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/video-player/one-video-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/video-player/one-video-yapma.webp" alt="Yapma: Yan yana iki video."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/video-player/one-video-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/video-player/one-video-yapma.png" alt="Yapma: Yan yana iki video."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Yan yana iki video.
@@ -114,7 +114,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/video-player/title-names-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/video-player/title-names-yap.webp" alt="Yap: Başlık neyi izleyeceğini söyler."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/video-player/title-names-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/video-player/title-names-yap.png" alt="Yap: Başlık neyi izleyeceğini söyler."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Başlık neyi izleyeceğini söyler.
@@ -124,7 +124,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/video-player/title-names-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/video-player/title-names-yapma.webp" alt="Yapma: Başlık yalnızca bir sıra numarası."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/video-player/title-names-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/video-player/title-names-yapma.png" alt="Yapma: Başlık yalnızca bir sıra numarası."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Başlık yalnızca bir sıra numarası.
@@ -140,7 +140,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/video-player/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/video-player/parcalar.webp" alt="VideoPlayer bileşeninin numaralı parçaları: 1 Görüntü, 2 Oynat, 3 Şerit"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/video-player/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/video-player/parcalar.png" alt="VideoPlayer bileşeninin numaralı parçaları: 1 Görüntü, 2 Oynat, 3 Şerit"></picture></figure>
 
 {% endcolumn %}
 
@@ -164,7 +164,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Hata hâli** | Video gelmezse şeritte ne olduğu yazar. Oynat butonu yeniden dener. |
 | **`full`** | Kabını doldurur. Kabın yüksekliğini sen verirsin. |
 | **Tam ekran** | Web'de çerçevenin tamamı büyür, altyazı bizim kalır. iPhone'daki Safari buna izin vermez; orada buton görünmez. |
-| **Native** | Videoyu uygulama oynatır: `TofyProvider`’a `createVideo` verilir. Tam ekran butonu yalnızca uygulama `fullScreen` verirse görünür. |
+| **Native** | Videoyu uygulama oynatır: `AppProvider`’a `createVideo` verilir. Tam ekran butonu yalnızca uygulama `fullScreen` verirse görünür. |
 | **Dar kap** | Çerçeve oranını koruyarak küçülür. Butonların dokunma alanı küçülmez. |
 | **Uzun metin** | Altyazı kutusunda alt satıra iner, kesilmez. Uzun sözü altyazı dosyasında kısa parçalara bölün. |
 | **Boş hâl** | Oynatılana kadar `poster` görünür. Verilmezse gece renginde bir zemin ve pati izi durur. |
@@ -329,7 +329,7 @@ export default function Example({ onNext }: { onNext?: () => void }) {
 
 | Prop | Tip | Varsayılan | Ne yapar |
 | --- | --- | --- | --- |
-| `title` (zorunlu) | `string` |  | Videonun adı. |
+| `title` (zorunlu) | `string` |  | Neyi anlattığı: "How do ants carry food?" Görüntünün altında başlık olarak durur. |
 | `source` (zorunlu) | `string` |  | Videonun adresi. |
 | `captions` (zorunlu) | `readonly { source: string; lang: ContentLanguage; label: string }[]` |  | Altyazı dosyaları (WebVTT). En az biri zorunludur. |
 | `poster` | `ImageSource` |  | Başlamadan önce görünen kare. |
@@ -380,4 +380,4 @@ Doğrudan okuduğu anlamsal değerler: `line-width.control` `motion.fade` `radiu
 
 ## Yakın bileşenler
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>Telefonda sesi bağlamak</strong></td><td>React Native’de oynatıcıyı uygulama verir. Hazır kodu burada.</td><td><a href="../baslangic/ses-ve-video.md">../baslangic/ses-ve-video.md</a></td><td></td></tr><tr><td><strong>AudioPlayer</strong></td><td>Hikâye gibi uzun bir sesi çalar ve yazılı hâlini gösterir.</td><td><a href="audio-player.md">audio-player.md</a></td><td></td></tr><tr><td><strong>LearningImage</strong></td><td>Sorunun ya da metnin büyük görseli ve altındaki tek cümle.</td><td><a href="learning-image.md">learning-image.md</a></td><td></td></tr><tr><td><strong>Image</strong></td><td>Yerini baştan ayıran, gelmezse yerine ne olduğunu yazan görsel.</td><td><a href="image.md">image.md</a></td><td></td></tr><tr><td><strong>TofyStage</strong></td><td>Tofy’nin sahnesi: on altı hareketinden birini bir kez oynatır ya da onu on bir pozdan birinde tutar.</td><td><a href="tofy-stage.md">tofy-stage.md</a></td><td></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>Telefonda sesi bağlamak</strong></td><td>React Native’de oynatıcıyı uygulama verir. Hazır kodu burada.</td><td><a href="../baslangic/ses-ve-video.md">../baslangic/ses-ve-video.md</a></td><td></td></tr><tr><td><strong>AudioPlayer</strong></td><td>Hikâye gibi uzun bir sesi çalar ve yazılı hâlini gösterir.</td><td><a href="audio-player.md">audio-player.md</a></td><td></td></tr><tr><td><strong>LearningImage</strong></td><td>Sorunun ya da metnin büyük görseli ve altındaki tek cümle.</td><td><a href="learning-image.md">learning-image.md</a></td><td></td></tr><tr><td><strong>Image</strong></td><td>Yerini baştan ayıran, gelmezse yerine ne olduğunu yazan görsel.</td><td><a href="image.md">image.md</a></td><td></td></tr><tr><td><strong>CharacterStage</strong></td><td>Tofy’nin sahnesi: on altı hareketinden birini bir kez oynatır ya da onu on bir pozdan birinde tutar.</td><td><a href="character-stage.md">character-stage.md</a></td><td></td></tr></tbody></table>

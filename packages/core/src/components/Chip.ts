@@ -1,4 +1,4 @@
-import type { IconData } from '@tofygo/icons';
+import type { IconData } from '@ds/icons';
 import type { CommonProps, TextContent } from './shared.ts';
 
 export const chipSizes = ['sm', 'md'] as const;
@@ -18,7 +18,7 @@ export interface ChipProps extends CommonProps {
   onPress?: (() => void) | undefined;
   /** Verilirse sonunda kaldırma butonu çıkar. */
   onRemove?: (() => void) | undefined;
-  /** `@tofygo/icons` içinden bir ikon: `icon={ListenIcon}`. */
+  /** `@ds/icons` içinden bir ikon: `icon={ListenIcon}`. */
   icon?: IconData | undefined;
   /** Boy. Aynı ad bütün bileşenlerde aynı basamaktır. */
   size?: ChipSize | undefined;

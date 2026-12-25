@@ -1,7 +1,7 @@
 ---
 description: "Ekranı yürüten işlevler: cevap akışı, ses, ekran genişliği, hazır sözler, oyunlar."
 icon: gears
-tone: dusk
+tone: welcome
 keywords:
   - "hook"
   - "kanca"
@@ -22,7 +22,7 @@ keywords:
   - "useMemoryGame"
   - "useMessages"
   - "usePagination"
-  - "usePawProgress"
+  - "useSkillProgress"
   - "useReducedMotion"
   - "useReorder"
   - "useScope"
@@ -33,7 +33,7 @@ keywords:
   - "useStepper"
   - "useStopwatch"
   - "useToast"
-  - "useTofy"
+  - "useApp"
   - "useTokens"
 ---
 
@@ -136,7 +136,7 @@ Sözlerin tamamı [Hazır metinler](../metin/hazir-metinler.md) sayfasında.
 | `useDayDone` | Oynanan süreyi sayar, görev arasında mola önerir | [DayDone](../bilesenler/day-done.md) |
 | `useCelebration` | Kutlamayı yürütür, dokunuş son hâline getirir | [Celebration](../bilesenler/celebration.md) |
 | `useJourney` | Haritada yürüyüşü yürütür | [JourneyMap](../bilesenler/journey-map.md) |
-| `usePawProgress` | Şehrin dört parmağını yürütür | [PawProgress](../bilesenler/paw-progress.md) |
+| `useSkillProgress` | Şehrin dört parmağını yürütür | [SkillProgress](../bilesenler/skill-progress.md) |
 | `useStepper` | Kurulum adımlarını yürütür | [Stepper](../bilesenler/stepper.md) |
 | `usePagination` | Sayfalar arasında gezdirir | [Pagination](../bilesenler/pagination.md) |
 | `useSelection` | Tek ya da çok seçimi tutar | Kendi listeniz |
@@ -144,8 +144,8 @@ Sözlerin tamamı [Hazır metinler](../metin/hazir-metinler.md) sayfasında.
 | `useDisclosure` | Açılıp kapanan bir parçayı tutar | Kendi parçanız |
 | `useReorder` | Sürükleyip sıralamayı yürütür | Kendi listeniz |
 | `useFileUpload` | Yüklenen dosyaları yürütür | [FileUpload](../bilesenler/file-upload.md) |
-| `useLoadingDelay` | Kısa beklemede göstergeyi göstermez | [LoadingPaws](../bilesenler/loading-paws.md) |
+| `useLoadingDelay` | Kısa beklemede göstergeyi göstermez | [LoadingState](../bilesenler/loading-state.md) |
 | `useReducedMotion` | Hareket azaltılsın mı, söyler | Kendi hareketiniz |
-| `useTofy` | Geçerli tema, kitle, kontrast ve hareket | Kendi parçanız |
+| `useApp` | Geçerli tema, kitle, kontrast ve hareket | Kendi parçanız |
 | `useScope` | Sayfanın dışına çizilen katmana temayı taşır. Yalnızca React | Kendi katmanınız |
 | `useTokens` | Token değerleri. Yalnızca React Native | [Tokenlar](../temeller/tokenlar.md) |

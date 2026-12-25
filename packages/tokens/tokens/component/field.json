@@ -112,6 +112,10 @@
     },
     "not-yet-border": {
       "$value": "{border.not-yet}"
+    },
+    "danger-border": {
+      "$type": "color",
+      "$value": "{border.danger}"
     }
   }
 }

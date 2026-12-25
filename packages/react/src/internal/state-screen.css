@@ -1,65 +1,67 @@
 /* Uygulamanın dış öğelerine boy verilmese de ekranı doldurur. */
-.tg-state-screen {
+.ds-state-screen {
   display: flex;
   flex: 1 0 auto;
   flex-direction: column;
   min-inline-size: 0;
-  /* token-dışı: ekranın kendi boyu. Bir çerçevenin içinde `--tg-screen-height: 100%` verilir */
-  min-block-size: var(--tg-screen-height, 100dvh);
+  /* token-dışı: ekranın kendi boyu. Bir çerçevenin içinde `--ds-screen-height: 100%` verilir */
+  min-block-size: var(--ds-screen-height, 100dvh);
 }
 
-.tg-state-screen__body {
+.ds-state-screen__body {
   display: flex;
   flex: 1 0 auto;
   flex-direction: column;
-  gap: var(--tg-state-screen-action-gap);
+  gap: var(--ds-state-screen-action-gap);
   align-items: center;
   justify-content: center;
-  min-block-size: var(--tg-state-screen-min-height);
+  min-block-size: var(--ds-state-screen-min-height);
 }
 
 /* Dar kapta buton altta, başparmağın yanında durur. Geniş kapta yazının hemen altındadır. */
-.tg-state-screen__main {
+.ds-state-screen__main {
   display: flex;
   flex: 1 0 auto;
   flex-direction: column;
-  gap: var(--tg-state-screen-gap);
+  gap: var(--ds-state-screen-gap);
   align-items: center;
   justify-content: center;
-  max-inline-size: min(100%, var(--tg-size-content-narrow));
+  /* Boyu başlığın uzunluğu değil kap belirler: damga kısa başlıkta küçülmez. */
+  inline-size: 100%;
+  max-inline-size: min(100%, var(--ds-size-content-narrow));
   text-align: center;
 }
 
-.tg-state-screen__main:where([data-width='default']) {
-  max-inline-size: min(100%, var(--tg-size-content-default));
+.ds-state-screen__main:where([data-width='default']) {
+  max-inline-size: min(100%, var(--ds-size-content-default));
 }
 
-.tg-state-screen__main > * {
+.ds-state-screen__main > * {
   max-inline-size: 100%;
 }
 
-.tg-state-screen__text {
+.ds-state-screen__text {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--tg-state-screen-text-gap);
+  gap: var(--ds-state-screen-text-gap);
   justify-items: center;
 }
 
-.tg-state-screen__text > * {
+.ds-state-screen__text > * {
   max-inline-size: 100%;
 }
 
-.tg-state-screen__action {
+.ds-state-screen__action {
   display: flex;
   flex: none;
   flex-direction: column;
   align-items: center;
   inline-size: 100%;
-  max-inline-size: var(--tg-state-screen-action-width);
+  max-inline-size: var(--ds-state-screen-action-width);
 }
 
-@container (min-width: tg(breakpoint.md)) {
-  .tg-state-screen__main {
+@container (min-width: token(breakpoint.md)) {
+  .ds-state-screen__main {
     flex-grow: 0;
   }
 }

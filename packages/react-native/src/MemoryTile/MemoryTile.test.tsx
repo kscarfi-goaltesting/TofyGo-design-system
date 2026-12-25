@@ -15,9 +15,9 @@ describe('MemoryTile', () => {
 
   it('dokununca açılmak ister, açık taş yeniden basılmaz', async () => {
     const onPress = jest.fn();
-    const { getByRole, onSound, update } = await render(tile({ onPress }));
+    const { getByRole, play, update } = await render(tile({ onPress }));
     await user.press(getByRole('button'));
-    expect(onSound).toHaveBeenCalledWith('card-flip');
+    expect(play).toHaveBeenCalledWith('card-flip');
     await update(tile({ onPress, status: 'flipped' }));
     await user.press(getByRole('button', { name: 'key, Card 3 of 8' }));
     expect(onPress).toHaveBeenCalledTimes(1);
@@ -26,18 +26,18 @@ describe('MemoryTile', () => {
 
   it('eşleşince çift bir kez duyurulur', async () => {
     const say = jest.spyOn(AccessibilityInfo, 'announceForAccessibilityWithOptions').mockImplementation(() => {});
-    const { getByRole, onSound, update } = await render(tile({}));
+    const { getByRole, play, update } = await render(tile({}));
     await update(tile({ status: 'matched' }));
     expect(getByRole('button', { name: 'key, pair found' })).toBeTruthy();
-    await waitFor(() => expect(onSound.mock.calls).toEqual([['match']]));
+    await waitFor(() => expect(play.mock.calls).toEqual([['match']]));
     expect(say.mock.calls.map(([text]) => text)).toEqual(['key, pair found']);
     say.mockRestore();
   });
 
   it('önce açılmış olan eş sessizce basar', async () => {
-    const { getByRole, onSound, update } = await render(tile({ status: 'flipped' }));
+    const { getByRole, play, update } = await render(tile({ status: 'flipped' }));
     await update(tile({ status: 'matched' }));
     expect(getByRole('button', { name: 'key, pair found' })).toBeTruthy();
-    expect(onSound).not.toHaveBeenCalled();
+    expect(play).not.toHaveBeenCalled();
   });
 });

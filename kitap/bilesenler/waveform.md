@@ -1,7 +1,7 @@
 ---
 description: "Sesin sürdüğünü gösteren çubuklar."
 icon: volume-high
-tone: coral
+tone: play
 keywords:
   - "Waveform"
   - "ses dalgası"
@@ -66,7 +66,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/waveform/with-word-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/waveform/with-word-yap.webp" alt="Yap: Dalganın yanında kelime de var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/waveform/with-word-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/waveform/with-word-yap.png" alt="Yap: Dalganın yanında kelime de var."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Dalganın yanında kelime de var.
@@ -76,7 +76,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/waveform/with-word-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/waveform/with-word-yapma.webp" alt="Yapma: Ekranda yalnızca dalga var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/waveform/with-word-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/waveform/with-word-yapma.png" alt="Yapma: Ekranda yalnızca dalga var."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Ekranda yalnızca dalga var.
@@ -90,7 +90,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/waveform/not-score-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/waveform/not-score-yap.webp" alt="Yap: Dalga yalnızca &quot;duyuyorum&quot; diyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/waveform/not-score-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/waveform/not-score-yap.png" alt="Yap: Dalga yalnızca &quot;duyuyorum&quot; diyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Dalga yalnızca "duyuyorum" diyor.
@@ -100,7 +100,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/waveform/not-score-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/waveform/not-score-yapma.webp" alt="Yapma: Dalga not gibi kullanılmış."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/waveform/not-score-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/waveform/not-score-yapma.png" alt="Yapma: Dalga not gibi kullanılmış."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Dalga not gibi kullanılmış.
@@ -114,7 +114,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/waveform/one-wave-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/waveform/one-wave-yap.webp" alt="Yap: Ekranda tek dalga."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/waveform/one-wave-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/waveform/one-wave-yap.png" alt="Yap: Ekranda tek dalga."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Ekranda tek dalga.
@@ -124,7 +124,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/waveform/one-wave-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/waveform/one-wave-yapma.webp" alt="Yapma: Her satırda ayrı bir dalga oynuyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/waveform/one-wave-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/waveform/one-wave-yapma.png" alt="Yapma: Her satırda ayrı bir dalga oynuyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Her satırda ayrı bir dalga oynuyor.
@@ -140,7 +140,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/waveform/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/waveform/parcalar.webp" alt="Waveform bileşeninin numaralı parçaları: 1 Çubuk"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/waveform/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/waveform/parcalar.png" alt="Waveform bileşeninin numaralı parçaları: 1 Çubuk"></picture></figure>
 
 {% endcolumn %}
 

@@ -1,15 +1,15 @@
-import { useEffect, useEffectEvent } from 'react';
+import { useEffect, useEffectEvent, useState } from 'react';
 import { Image, StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import Svg, { Path } from 'react-native-svg';
-import { printedStampSources, stampSources } from '@tofygo/art/native';
-import { stampBox, stampOutline, StampTexts, stampTurn, useCityName, useMessages, type StampProps as CoreStampProps } from '@tofygo/core';
-import { useEffects, useTokens } from '../TofyProvider/context.ts';
+import { printedStampSources, stampSources } from '@ds/art/native';
+import { stampBox, stampOutline, StampTexts, stampTurn, useCityName, useMessages, useMoment, type StampProps as CoreStampProps } from '@ds/core';
+import { useTokens } from '../AppProvider/context.ts';
 import { announce } from '../internal/announce.ts';
-import { useMoment } from '../internal/moment.ts';
+import { usePlaying } from '../internal/playing.ts';
 import { animate, fade, fadeOut, settleFrom, type Keyframes } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
-import { PawPrint } from '../internal/paw.tsx';
+import { EmblemPrint } from '../internal/emblem.tsx';
 import { fromTokens } from '../internal/styles.ts';
 
 export interface StampProps extends CoreStampProps, NativeProps {}
@@ -24,17 +24,16 @@ const viewBox = `0 0 ${stampBox} ${stampBox}`;
 
 export function Stamp({ city, state = 'stamped', tilt, size = 'md', animated, decorative, testID, style, ref }: StampProps) {
   const messages = useMessages(StampTexts);
-  const effects = useEffects();
+  const moment = useMoment();
   const t = useTokens();
   const token = t.stamp;
   const name = useCityName()(city);
   const stamped = state === 'stamped';
   const { stampPress, stampRing } = t.motion;
-  const { playing } = useMoment(animated && stamped ? city : null, stampRing.delay + stampRing.duration + t.motion.fade.duration);
+  const { playing } = usePlaying(animated && stamped ? city : null, stampRing.delay + stampRing.duration + t.motion.fade.duration);
 
   const land = useEffectEvent(() => {
-    effects.sound('stamp');
-    effects.haptic('stamp');
+    moment('stamp');
     announce(messages.pressed(name));
   });
   const landsAt = stampPress.delay + stampPress.duration;
@@ -45,10 +44,18 @@ export function Stamp({ city, state = 'stamped', tilt, size = 'md', animated, de
   }, [playing, landsAt]);
 
   const side = token.size[size];
+  // Dar kapta damga boyundan küçük durur; içindeki amblem ve çizgi görünen boya göre çizilir.
+  const [seen, setSeen] = useState(side);
+  const drawn = Math.min(seen, side);
   // Çizgi ve kesik çizimin biriminde yazılır: ekranda her boyda aynı kalınlıkta görünür.
-  const unit = stampBox / side;
+  const unit = stampBox / drawn;
   return (
-    <View ref={ref} testID={testID} style={[{ width: side, maxWidth: '100%' }, style]}>
+    <View
+      ref={ref}
+      testID={testID}
+      onLayout={stamped ? undefined : ({ nativeEvent: { layout } }) => setSeen(layout.width || side)}
+      style={[{ width: side, maxWidth: '100%' }, style]}
+    >
       <View
         style={[styles.square, { transform: [{ rotate: `${stampTurn(city, tilt) * t.tilt.stamp}deg` }] }]}
         {...(decorative ? { 'aria-hidden': true } : { role: 'img', accessible: true, 'aria-label': stamped ? messages.stamped(name) : messages.empty(name) })}
@@ -59,7 +66,7 @@ export function Stamp({ city, state = 'stamped', tilt, size = 'md', animated, de
             <Svg style={StyleSheet.absoluteFill} width="100%" height="100%" viewBox={viewBox}>
               <Path d={stampOutline} fill="none" stroke={token.border} strokeWidth={token.line[size] * unit} strokeDasharray={[token.dash * unit, token.dashGap * unit]} />
             </Svg>
-            <PawPrint size={side * 0.4} color={token.paw} />
+            <EmblemPrint size={drawn * 0.4} color={token.emblem} />
           </Animated.View>
         )}
         {playing && (

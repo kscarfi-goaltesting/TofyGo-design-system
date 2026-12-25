@@ -8,25 +8,26 @@ import { Select } from '../Select/Select.tsx';
 import { TimePicker } from '../TimePicker/TimePicker.tsx';
 
 const options = [{ value: 'van', label: 'Van' }];
-const centers = { sm: 24, md: 28, lg: 28 };
+/** Hap alanda ikon, uçtaki yarım dairenin ortasındadır: kenardan yarım boy. */
+const centers = { rounded: { sm: 24, md: 28, lg: 28 }, pill: { sm: 20, md: 24, lg: 28 } };
 
-describe('alanın sonundaki ikon', () => {
+describe.each(['rounded', 'pill'] as const)('alanın sonundaki ikon, %s', (shape) => {
   it.each(['sm', 'md', 'lg'] as const)('her alanda kenara aynı uzaklıktadır: %s', async (size) => {
     const { container } = await render(
       <div style={{ inlineSize: 320 }}>
-        <Select size={size} label="Select" options={options} defaultValue="van" />
-        <Combobox size={size} label="Combobox" options={options} defaultValue="van" />
-        <SearchField size={size} label="SearchField" defaultValue="van" />
-        <PasswordField size={size} label="PasswordField" defaultValue="van" />
-        <DatePicker size={size} label="DatePicker" defaultValue="2026-10-14" />
-        <TimePicker size={size} label="TimePicker" defaultValue="08:30" />
+        <Select size={size} shape={shape} label="Select" options={options} defaultValue="van" />
+        <Combobox size={size} shape={shape} label="Combobox" options={options} defaultValue="van" />
+        <SearchField size={size} shape={shape} label="SearchField" defaultValue="van" />
+        <PasswordField size={size} shape={shape} label="PasswordField" defaultValue="van" />
+        <DatePicker size={size} shape={shape} label="DatePicker" defaultValue="2026-10-14" />
+        <TimePicker size={size} shape={shape} label="TimePicker" defaultValue="08:30" />
       </div>,
       { audience: 'adult' },
     );
-    const found = [...container.querySelectorAll('.tg-field')].map((field) => {
-      const icon = [...field.querySelectorAll('.tg-field__box .tg-icon')].filter((node) => node.checkVisibility()).at(-1)!.getBoundingClientRect();
-      return [field.querySelector('.tg-field__label')!.textContent, Math.round(field.querySelector('.tg-field__box')!.getBoundingClientRect().right - icon.x - icon.width / 2)];
+    const found = [...container.querySelectorAll('.ds-field')].map((field) => {
+      const icon = [...field.querySelectorAll('.ds-field__box .ds-icon')].filter((node) => node.checkVisibility()).at(-1)!.getBoundingClientRect();
+      return [field.querySelector('.ds-field__label')!.textContent, Math.round(field.querySelector('.ds-field__box')!.getBoundingClientRect().right - icon.x - icon.width / 2)];
     });
-    expect(found).toEqual(['Select', 'Combobox', 'SearchField', 'PasswordField', 'DatePicker', 'TimePicker'].map((name) => [name, centers[size]]));
+    expect(found).toEqual(['Select', 'Combobox', 'SearchField', 'PasswordField', 'DatePicker', 'TimePicker'].map((name) => [name, centers[shape][size]]));
   });
 });

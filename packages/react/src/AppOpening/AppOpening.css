@@ -1,0 +1,128 @@
+/* Uygulamanın dış öğelerine boy verilmese de ekranı doldurur. */
+.ds-app-opening {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  min-inline-size: 0;
+  /* token-dışı: ekranın kendi boyu. Bir çerçevenin içinde `--ds-screen-height: 100%` verilir */
+  min-block-size: var(--ds-screen-height, 100dvh);
+}
+
+.ds-app-opening__stage {
+  position: relative;
+  display: grid;
+  flex: 1 0 auto;
+  place-items: center;
+  overflow: clip;
+}
+
+.ds-app-opening__stage > * {
+  grid-area: 1 / 1;
+}
+
+.ds-app-opening__emblem {
+  inline-size: var(--ds-app-opening-emblem);
+  opacity: 0;
+  --_empty: var(--ds-logo-first);
+}
+
+.ds-app-opening__print {
+  position: absolute;
+  inline-size: var(--ds-app-opening-print);
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  translate: -50% -50%;
+  rotate: calc(var(--ds-tilt-emblem) * 1deg);
+  --_empty: var(--ds-tone-brand-emblem);
+}
+
+.ds-app-opening__word {
+  position: relative;
+  inline-size: var(--ds-app-opening-word);
+  max-inline-size: 80%;
+  block-size: auto;
+  overflow: visible;
+  fill: var(--ds-logo-first);
+}
+
+.ds-app-opening__letter:where([data-part='second']) {
+  fill: var(--ds-logo-second);
+}
+
+/* Yeri ayrılmaz: bekleme işareti gelince logo kıpırdamaz. */
+.ds-app-opening__wait {
+  position: absolute;
+  inset-block-start: calc(50% + var(--ds-app-opening-wait-gap));
+}
+
+.ds-app-opening:where([data-phase='playing']) .ds-app-opening__emblem {
+  animation:
+    ds-app-opening-lift var(--ds-motion-emblem-lift),
+    ds-app-opening-press var(--ds-motion-emblem-press),
+    ds-app-opening-spread var(--ds-motion-launch-print);
+}
+
+.ds-app-opening:where([data-phase='playing']) .ds-app-opening__print {
+  animation: ds-app-opening-print var(--ds-motion-launch-print) both;
+}
+
+.ds-app-opening:where([data-phase='playing']) .ds-app-opening__letter {
+  animation: ds-app-opening-letter var(--ds-motion-launch-letter) both;
+}
+
+.ds-app-opening:where([data-still]) .ds-app-opening__stage {
+  animation: ds-fade var(--ds-motion-reduced) both;
+}
+
+/* Ağır kalkar. */
+@keyframes ds-app-opening-lift {
+  from {
+    opacity: 0;
+    transform: scale(var(--ds-scale-pressed));
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(var(--ds-scale-lifted));
+  }
+}
+
+/* Hızlı basar. */
+@keyframes ds-app-opening-press {
+  from {
+    opacity: 1;
+    transform: scale(var(--ds-scale-lifted));
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(var(--ds-scale-pressed));
+  }
+}
+
+/* İz bırakır: amblem erir, aynı yerden dev izi büyür. */
+@keyframes ds-app-opening-spread {
+  from {
+    opacity: 1;
+    transform: scale(var(--ds-scale-pressed));
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(var(--ds-scale-stamp));
+  }
+}
+
+@keyframes ds-app-opening-print {
+  from {
+    opacity: 0;
+    transform: scale(var(--ds-app-opening-print-from));
+  }
+}
+
+@keyframes ds-app-opening-letter {
+  from {
+    opacity: 0;
+    transform: translateY(-40%);
+  }
+}

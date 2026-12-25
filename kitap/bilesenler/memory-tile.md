@@ -1,7 +1,7 @@
 ---
 description: "Hafıza oyununun taşı: kapalı durur, dokununca döner, eşini bulunca yeşil kalır."
 icon: gamepad
-tone: mint
+tone: success
 keywords:
   - "MemoryTile"
   - "hafıza oyunu eş kart"
@@ -64,7 +64,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/memory-tile/word-and-art-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/memory-tile/word-and-art-yap.webp" alt="Yap: Bir taşta çizim, eşinde kelime var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/memory-tile/word-and-art-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/memory-tile/word-and-art-yap.png" alt="Yap: Bir taşta çizim, eşinde kelime var."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Bir taşta çizim, eşinde kelime var.
@@ -74,7 +74,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/memory-tile/word-and-art-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/memory-tile/word-and-art-yapma.webp" alt="Yapma: İki taşta da aynı çizim var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/memory-tile/word-and-art-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/memory-tile/word-and-art-yapma.png" alt="Yapma: İki taşta da aynı çizim var."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** İki taşta da aynı çizim var.
@@ -88,7 +88,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/memory-tile/stay-open-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/memory-tile/stay-open-yap.webp" alt="Yap: Bulunan çift yeşil olarak yerinde kalıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/memory-tile/stay-open-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/memory-tile/stay-open-yap.png" alt="Yap: Bulunan çift yeşil olarak yerinde kalıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Bulunan çift yeşil olarak yerinde kalıyor.
@@ -98,7 +98,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/memory-tile/stay-open-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/memory-tile/stay-open-yapma.webp" alt="Yapma: Bulunan çift yeniden kapalı gibi duruyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/memory-tile/stay-open-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/memory-tile/stay-open-yapma.png" alt="Yapma: Bulunan çift yeniden kapalı gibi duruyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Bulunan çift yeniden kapalı gibi duruyor.
@@ -112,7 +112,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/memory-tile/few-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/memory-tile/few-yap.webp" alt="Yap: Dört taş var, hepsi parmakla rahat basılıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/memory-tile/few-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/memory-tile/few-yap.png" alt="Yap: Dört taş var, hepsi parmakla rahat basılıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Dört taş var, hepsi parmakla rahat basılıyor.
@@ -122,7 +122,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/memory-tile/few-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/memory-tile/few-yapma.webp" alt="Yapma: Dar yere küçük küçük taşlar sıkışmış."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/memory-tile/few-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/memory-tile/few-yapma.png" alt="Yapma: Dar yere küçük küçük taşlar sıkışmış."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Dar yere küçük küçük taşlar sıkışmış.
@@ -138,7 +138,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/memory-tile/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/memory-tile/parcalar.webp" alt="MemoryTile bileşeninin numaralı parçaları: 1 Taş, 2 Çizim, 3 Kelime, 4 İşaret"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/memory-tile/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/memory-tile/parcalar.png" alt="MemoryTile bileşeninin numaralı parçaları: 1 Taş, 2 Çizim, 3 Kelime, 4 İşaret"></picture></figure>
 
 {% endcolumn %}
 
@@ -420,8 +420,8 @@ export default function Example() {
 | `text` (zorunlu) | `string` |  | Taşın kelimesi. Kapalıyken söylenmez. |
 | `position` (zorunlu) | `string` |  | Taşın yeri: "Card 3 of 8". |
 | `status` (zorunlu) | `'hidden' \| 'flipped' \| 'matched'` |  | Kapalı, açık ya da eşi bulunmuş. |
-| `onPress` (zorunlu) | `() => void` |  | Basılınca çalışır. |
-| `word` | `'apple' \| 'backpack' \| 'ball' \| 'bench' \| 'bicycle' \| 'boots' \| 'bottle' \| 'bread' \| 'bus' \| 'camera' \| 'cheese' \| 'clock' \| 'flower' \| 'hat' \| 'ice-cream' \| 'key' \| 'lamp' \| 'letter' \| 'map' \| 'orange' \| 'suitcase' \| 'tea' \| 'ticket' \| 'umbrella'` |  | Verilirse yüzünde kelime yerine çizim durur. |
+| `onPress` (zorunlu) | `() => void` |  | Kapalı taş çevrilince çalışır. Açık taş yeniden basılmaz. |
+| `word` | `'letter' \| 'suitcase' \| 'map' \| 'apple' \| 'backpack' \| 'ball' \| 'bench' \| 'bicycle' \| 'boots' \| 'bottle' \| 'bread' \| 'bus' \| 'camera' \| 'cheese' \| 'clock' \| 'flower' \| 'hat' \| 'ice-cream' \| 'key' \| 'lamp' \| 'orange' \| 'tea' \| 'ticket' \| 'umbrella'` |  | Verilirse yüzünde kelime yerine çizim durur. |
 | `source` | `ImageSource` |  | Yüzünde duran kendi görseliniz. |
 | `size` | `'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
 
@@ -450,9 +450,9 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `memory-tile.back.fill` | açık `#b596e9`, koyu `#4a3175` | `tone.dusk.surface` |
-| `memory-tile.back.paw` | açık `#a98ae0`, koyu `#5b4386` | `tone.dusk.paw` |
-| `memory-tile.back.pressed` | açık `#a98ae0`, koyu `#5b4386` | `tone.dusk.paw` |
+| `memory-tile.back.emblem` | açık `#a98ae0`, koyu `#5b4386` | `tone.welcome.emblem` |
+| `memory-tile.back.fill` | açık `#b596e9`, koyu `#4a3175` | `tone.welcome.surface` |
+| `memory-tile.back.pressed` | açık `#a98ae0`, koyu `#5b4386` | `tone.welcome.emblem` |
 | `memory-tile.height.md` | 128 px |  |
 | `memory-tile.height.lg` | 192 px |  |
 | `memory-tile.max-width.md` | 160 px |  |
@@ -463,7 +463,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `memory-tile.radius.lg` | 24 px | `radius.card` |
 | `word-face.border.correct` | açık `#2f6b3b`, koyu `#57b269` | `border.correct` |
 | `word-face.border.default` | açık `#8066b4`, koyu `#9c86cc` | `border.control` |
-| `word-face.fill.correct` | açık `#c8f0d0`, koyu `#194829` | `fill.correct.subtle` |
+| `word-face.fill.correct` | `#c8f0d0` | `fill.correct.subtle` |
 | `word-face.fill.default` | açık `#ffffff`, koyu `#2f1d52` | `surface.default` |
 
 </details>

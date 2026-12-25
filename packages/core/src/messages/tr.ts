@@ -1,10 +1,10 @@
 import { capitalize, formatNumber, joinList } from '../logic/locale.ts';
-import { pawSkills, type PawSkill } from '../logic/paw-progress.ts';
+import { skillNames, type Skill } from '../names/skills.ts';
 import type { Messages } from './en.ts';
 
 const num = (value: number) => formatNumber(value, 'tr');
-const skills: Readonly<Record<PawSkill, string>> = { reading: 'okuma', listening: 'dinleme', speaking: 'konuşma', writing: 'yazma' };
-const skillList = (list: readonly PawSkill[]) => joinList(list.map((skill) => skills[skill]), 'tr');
+const skills: Readonly<Record<Skill, string>> = { reading: 'okuma', listening: 'dinleme', speaking: 'konuşma', writing: 'yazma' };
+const skillList = (list: readonly Skill[]) => joinList(list.map((skill) => skills[skill]), 'tr');
 
 export const common: Messages['common'] = {
   close: 'Kapat',
@@ -25,13 +25,13 @@ export const common: Messages['common'] = {
 
 export const AvatarGroup: Messages['AvatarGroup'] = { more: (count) => `${num(count)} kişi daha` };
 
-export const Logo: Messages['Logo'] = { alt: 'TofyGo' };
+export const Logo: Messages['Logo'] = { alt: 'Logo' };
 
 export const SplitView: Messages['SplitView'] = { back: (list) => `Geri: ${list}` };
 
 export const Chip: Messages['Chip'] = { remove: (label) => `Kaldır: ${label}` };
 
-export const Link: Messages['Link'] = { external: 'TofyGo dışında açılır', newTab: 'yeni sekmede açılır' };
+export const Link: Messages['Link'] = { external: 'uygulamanın dışında açılır', newTab: 'yeni sekmede açılır' };
 
 export const PullToRefresh: Messages['PullToRefresh'] = {
   refresh: 'Yenile',
@@ -174,7 +174,7 @@ export const SkipLink: Messages['SkipLink'] = { content: 'İçeriğe geç' };
 
 export const Toast: Messages['Toast'] = { region: 'Bildirimler' };
 
-export const Alert: Messages['Alert'] = { info: 'Bilgi', correct: 'Tamam', 'not-yet': 'Henüz değil', critical: 'Önemli' };
+export const Alert: Messages['Alert'] = { info: 'Bilgi', correct: 'Tamam', 'not-yet': 'Henüz değil', danger: 'Önemli' };
 
 export const Tooltip: Messages['Tooltip'] = { label: 'Daha fazla bilgi' };
 
@@ -281,12 +281,16 @@ export const AudioButton: Messages['AudioButton'] = {
 export const SpeakButton: Messages['SpeakButton'] = {
   idle: 'Dokun ve konuş',
   asking: 'Bir saniye…',
-  listening: 'Seni dinliyorum.',
+  listening: 'Sıra sende. Seni dinliyorum.',
   processing: 'Bir saniye…',
   heard: 'Seni duydum.',
   'not-heard': 'Bir kez daha söyleyelim.',
   denied: 'Mikrofon kapalı. Onun yerine dinleyelim.',
   unavailable: 'Burada konuşma açık değil. Haydi dinleyelim.',
+  noisy: 'Burası gürültülü. Sessiz bir yer bulalım.',
+  offline: 'Şu an internet yok. Onun yerine dinleyelim.',
+  slow: 'Yavaş yavaş söyleyelim.',
+  'other-way': 'Sorun değil. Başka bir yol deneyelim.',
   start: (text) => `Dokun ve söyle: ${text}`,
   stop: 'Bitince dokun',
   skip: 'Onun yerine dinle',
@@ -345,13 +349,13 @@ export const HiddenObject: Messages['HiddenObject'] = {
 
 export const GameCard: Messages['GameCard'] = { done: 'Tamam' };
 
-export const PawProgress: Messages['PawProgress'] = {
+export const SkillProgress: Messages['SkillProgress'] = {
   reading: 'Okuma',
   listening: 'Dinleme',
   speaking: 'Konuşma',
   writing: 'Yazma',
   summary: (done, city) => {
-    const next = pawSkills.filter((skill) => !done.includes(skill));
+    const next = skillNames.filter((skill) => !done.includes(skill));
     const parts = [done.length > 0 ? `${skillList(done)} tamam` : '', next.length > 0 ? `sırada ${skillList(next)}` : ''];
     return `${city === undefined ? '' : `${city}. `}${capitalize(parts.filter(Boolean).join(', '), 'tr')}.`;
   },
@@ -378,9 +382,9 @@ export const JourneyMap: Messages['JourneyMap'] = {
 export const VisitedDays: Messages['VisitedDays'] = {
   total: (count) => (count <= 0 ? 'İlk güne hazırız.' : `Yolda ${num(count)} gün`),
   week: 'Bu hafta',
-  visited: (day) => `${day}, pati izi`,
+  visited: (day) => `${day}, geldin`,
   today: (day) => `${day}, bugün`,
-  todayVisited: (day) => `${day}, bugün, pati izi`,
+  todayVisited: (day) => `${day}, bugün, geldin`,
 };
 
 export const InkCounter: Messages['InkCounter'] = {
@@ -388,46 +392,46 @@ export const InkCounter: Messages['InkCounter'] = {
   gained: (count, total) => `${num(count)} damla daha. Toplam ${num(total)}.`,
 };
 
-export const TofyStage: Messages['TofyStage'] = {
-  hello: 'Tofy gülümseyerek el sallıyor.',
-  'peek-in': 'Tofy kenardan merakla bakıyor.',
-  breathe: 'Tofy ayakta duruyor, gülümsüyor.',
-  listen: 'Tofy patisini kulağına koymuş, dinliyor.',
-  speak: 'Tofy patilerini açmış, konuşuyor.',
-  point: 'Tofy patisiyle yanı gösteriyor.',
-  correct: 'Tofy sevinçle gülümsüyor.',
-  'not-yet': 'Tofy gülümsüyor ve patisini uzatıyor.',
-  think: 'Tofy patisi çenesinde, düşünüyor.',
-  found: 'Tofy şaşırmış ve sevinmiş.',
-  stamp: 'Tofy sarı bir pati izi basıyor.',
-  'high-five': 'Tofy pati çakmak için patisini kaldırmış.',
-  jump: 'Tofy iki patisi havada zıplıyor.',
-  walk: 'Tofy yürüyor.',
-  'pass-by': 'Tofy iz bırakarak yürüyüp geçiyor.',
-  rest: 'Tofy oturmuş, gözleri kapalı dinleniyor.',
-  passport: 'Tofy mor bir pasaport uzatıyor.',
-  suitcase: 'Tofy mor bir valiz hazırlıyor.',
-  map: 'Tofy haritaya bakıyor.',
-  waiting: 'Tofy oturmuş, yukarı bakıyor.',
-  reading: 'Tofy mor bir kitap okuyor.',
-  writing: 'Tofy sarı bir kalemle yazıyor.',
-  sign: 'Tofy boş bir levha tutuyor.',
-  istanbul: 'Tofy bir simit kaldırıyor.',
-  london: 'Tofy mor bir şemsiye tutuyor.',
-  'new-york': 'Tofy bir basketbol topu tutuyor.',
-  tokyo: 'Tofy bohçaya sarılı öğle yemeği tutuyor.',
-  greet: 'Tofy’ye selam ver',
+export const CharacterStage: Messages['CharacterStage'] = {
+  hello: 'Karakter gülümseyerek el sallıyor.',
+  'peek-in': 'Karakter kenardan merakla bakıyor.',
+  breathe: 'Karakter ayakta duruyor, gülümsüyor.',
+  listen: 'Karakter dikkatle dinliyor.',
+  speak: 'Karakter konuşuyor.',
+  point: 'Karakter yanı gösteriyor.',
+  correct: 'Karakter sevinçle gülümsüyor.',
+  'not-yet': 'Karakter gülümseyerek elini uzatıyor.',
+  think: 'Karakter düşünüyor.',
+  found: 'Karakter şaşırmış ve sevinmiş.',
+  stamp: 'Karakter bir damga basıyor.',
+  'high-five': 'Karakter çakmak için elini kaldırmış.',
+  jump: 'Karakter sevinçle zıplıyor.',
+  walk: 'Karakter yürüyor.',
+  'pass-by': 'Karakter yürüyüp geçiyor.',
+  rest: 'Karakter gözleri kapalı dinleniyor.',
+  passport: 'Karakter bir pasaport uzatıyor.',
+  suitcase: 'Karakter valiz hazırlıyor.',
+  map: 'Karakter haritaya bakıyor.',
+  waiting: 'Karakter bekliyor, yukarı bakıyor.',
+  reading: 'Karakter kitap okuyor.',
+  writing: 'Karakter kalemle yazıyor.',
+  sign: 'Karakter boş bir levha tutuyor.',
+  istanbul: 'Karakter bir simit kaldırıyor.',
+  london: 'Karakter bir şemsiye tutuyor.',
+  'new-york': 'Karakter bir basketbol topu tutuyor.',
+  tokyo: 'Karakter bohçaya sarılı yemek tutuyor.',
+  greet: 'Selam ver',
 };
 
-export const SpeechBubble: Messages['SpeechBubble'] = { says: 'Tofy diyor ki:' };
+export const SpeechBubble: Messages['SpeechBubble'] = { says: 'İpucu:' };
 
 export const Celebration: Messages['Celebration'] = { action: 'Devam et', ink: (count) => `${num(count)} mürekkep damlası daha` };
 
-export const LoadingPaws: Messages['LoadingPaws'] = { title: 'Valiz hazırlanıyor…', long: 'Hâlâ hazırlanıyor. Bekleyebilir ya da geri dönebilirsin.' };
+export const LoadingState: Messages['LoadingState'] = { title: 'Hazırlanıyor…', long: 'Hâlâ hazırlanıyor. Bekleyebilir ya da geri dönebilirsin.' };
 
 export const OfflineState: Messages['OfflineState'] = { title: 'Şu an internet yok.', retry: 'Yeniden dene', retrying: 'Aranıyor…' };
 
-export const DayDone: Messages['DayDone'] = { day: 'Bugünlük bu kadar!', break: 'Mola zamanı.', action: 'Hoşça kal, Tofy' };
+export const DayDone: Messages['DayDone'] = { day: 'Bugünlük bu kadar!', break: 'Mola zamanı.', action: 'Hoşça kal' };
 
 export const ParentGate: Messages['ParentGate'] = {
   title: 'Bir büyüğünü çağır',
@@ -441,16 +445,98 @@ export const ReportCard: Messages['ReportCard'] = { nextStep: 'Sıradaki adım',
 
 export const ReportBars: Messages['ReportBars'] = { loading: 'Sayılar yükleniyor', empty: 'Çubuklar ilk dersten sonra dolar.' };
 
+export const CopyButton: Messages['CopyButton'] = { copied: 'Kopyalandı', failed: 'Kopyalanamadı. Yazıyı seçip kopyala.' };
+
+export const Form: Messages['Form'] = {
+  saving: 'Kaydediliyor…',
+  saved: 'Kaydedildi.',
+  required: 'Burayı doldur.',
+  failed: 'Kaydedilemedi. Yazdıkların duruyor. Yeniden dene.',
+};
+
+export const ErrorSummary: Messages['ErrorSummary'] = { title: (count) => `Düzeltilecek ${num(count)} şey var` };
+
+export const MultiSelect: Messages['MultiSelect'] = {
+  placeholder: 'Bir ya da daha çok seç',
+  more: (first, count) => `${first}, ${num(count)} seçim daha`,
+  selected: (count) => `${num(count)} seçili`,
+  search: 'Listede ara',
+  empty: 'Sonuç yok. Daha az harf yaz.',
+  full: (max) => `En çok ${num(max)} seçim yapabilirsin.`,
+};
+
+export const FilterBar: Messages['FilterBar'] = {
+  open: (count) => (count === 0 ? 'Süzgeçler' : `Süzgeçler: ${num(count)}`),
+  chosen: (filter, choice) => `${filter}: ${choice}`,
+  more: (choice, count) => `${choice}, ${num(count)} seçim daha`,
+  clear: 'Hepsini temizle',
+  cleared: 'Bütün süzgeçler temiz.',
+};
+
+export const DateRangePicker: Messages['DateRangePicker'] = {
+  open: 'Takvimi aç',
+  clear: 'Tarihleri temizle',
+  start: 'İlk gün',
+  end: 'Son gün',
+  value: (start, end) => `${start} ile ${end} arası`,
+  pickStart: 'İlk günü seç.',
+  pickEnd: 'Şimdi son günü seç.',
+  incomplete: 'İki günü de seç.',
+  reversed: 'Son gün ilk günden önce. Birini değiştir.',
+  presets: 'Hazır aralıklar',
+  days: (count) => `${num(count)} gün`,
+};
+
+export const AlertDialog: Messages['AlertDialog'] = { failed: 'Olmadı. Yeniden dene.' };
+
+export const CoachMark: Messages['CoachMark'] = { position: (index, count) => `${count} içinden ${index}.`, next: 'Sonraki', done: 'Anladım' };
+
+export const Timestamp: Messages['Timestamp'] = {
+  now: 'Az önce',
+  minutes: (count) => `${num(count)} dakika önce`,
+  today: 'Bugün',
+  yesterday: 'Dün',
+  tomorrow: 'Yarın',
+  at: (day, time) => `${day}, ${time}`,
+};
+
+export const Timeline: Messages['Timeline'] = { empty: 'İlk olay burada görünecek.' };
+
+export const QRCode: Messages['QRCode'] = { tooLong: 'Bu bağlantı koda sığmıyor. Daha kısasını kullan.' };
+
+export const SoundSettings: Messages['SoundSettings'] = {
+  effects: 'Ses efektleri',
+  effectsHint: 'Dokunuş ve cevapların kısa sesleri.',
+  haptics: 'Titreşim',
+  hapticsHint: 'Elinde duyduğun küçük vuruşlar.',
+  music: 'Müzik',
+  musicHint: 'Dersler arasında sakin müzik.',
+  try: 'Dene',
+  tryChannel: (channel) => `Dene: ${channel}`,
+  unavailable: 'Bu cihazda yok.',
+  words: 'Dinle butonuna basınca kelime her zaman çalar.',
+};
+
+export const SoundWelcome: Messages['SoundWelcome'] = {
+  title: 'Sesler açılsın mı?',
+  body: 'Önce birini dinle.',
+  try: 'Bir ses dinle',
+  on: 'Sesleri aç',
+  off: 'Şimdi değil',
+  later: 'Bunu sonra değiştirebilirsin.',
+};
+
 /**
  * Türkçe hazır metinler. Eksik ya da fazla anahtar derlenmez.
  * Değişen ada ek getirilmez: "Kaldır: Deniz" yazılır, "Deniz'i kaldır" yazılmaz; ekin sesi ada göre değişir.
  */
-export const trMessages: Messages = {
+export const turkish: Messages = {
   common, AvatarGroup, Logo, SplitView, Chip, Link, PullToRefresh, Toolbar, TextField, SearchField, NumberInput, RangeSlider, Select, Combobox,
   Calendar, DatePicker, TimePicker, FileUpload, PasswordField, PinInput, TagInput, LanguageSwitch, ThemeSwitch, NumberPad, NavigationBar,
   SideNavigation, Breadcrumbs, Pagination, Stepper, SkipLink, Toast, Alert, Tooltip, Carousel, ProgressBar, DescriptionList, Table,
   AudioPlayer, VideoPlayer, QuestionHeader, ProcessFrames, AnswerGroup, AnswerOption, FeedbackBar, HintButton, LessonProgress, AudioButton,
-  SpeakButton, WordCard, FlashCard, MemoryTile, MatchPair, LetterTile, SpellRow, HiddenObject, GameCard, PawProgress, TaskStars, Stamp,
-  PassportPage, JourneyMap, VisitedDays, InkCounter, TofyStage, SpeechBubble, Celebration, LoadingPaws, OfflineState, DayDone, ParentGate,
-  ReportCard, ReportBars,
+  SpeakButton, WordCard, FlashCard, MemoryTile, MatchPair, LetterTile, SpellRow, HiddenObject, GameCard, SkillProgress, TaskStars, Stamp,
+  PassportPage, JourneyMap, VisitedDays, InkCounter, CharacterStage, SpeechBubble, Celebration, LoadingState, OfflineState, DayDone, ParentGate,
+  ReportCard, ReportBars, CopyButton, Form, ErrorSummary, MultiSelect, FilterBar, DateRangePicker, AlertDialog, CoachMark, Timestamp, Timeline,
+  QRCode, SoundSettings, SoundWelcome,
 };

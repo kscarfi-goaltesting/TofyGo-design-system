@@ -1,0 +1,86 @@
+/* Token izi: canlı örneğin üstündeki örtü ve seçilen parçanın zincirleri */
+:is(.doc-resize__content, .doc-stage__view):has(> .doc-trace__veil) {
+  position: relative;
+}
+
+.doc-trace__veil {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  cursor: crosshair;
+}
+
+.doc-trace__frame {
+  position: absolute;
+  border: var(--ds-line-width-focus) solid var(--ds-border-focus);
+  border-radius: calc(var(--ds-radius-control-xs) / 2);
+  outline: var(--ds-line-width-control) solid var(--ds-surface-raised);
+}
+
+.doc-trace__frame[data-kind='over'] {
+  border-style: dashed;
+}
+
+.doc-trace {
+  display: grid;
+  gap: var(--ds-space-sm);
+  min-inline-size: 0;
+}
+
+/* Parça düğmeleri: yan yana, seçilen dolu. */
+.doc-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-xs);
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.doc-chips legend {
+  float: inline-start;
+  inline-size: 100%;
+  padding: 0;
+  margin-block-end: var(--ds-space-xs);
+  color: var(--ds-text-soft);
+  font: var(--ds-type-helper);
+}
+
+.doc-chips label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  max-inline-size: 100%;
+  min-block-size: var(--ds-size-control-md);
+  padding-inline: var(--ds-space-sm);
+  border: var(--ds-line-width-control) solid var(--ds-border-divider);
+  border-radius: var(--ds-radius-inner);
+  font: var(--ds-type-helper-strong);
+  cursor: pointer;
+}
+
+.doc-chips input {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.doc-chips label:has(:checked) {
+  border-color: var(--ds-border-selected);
+  background-color: var(--ds-surface-selected);
+}
+
+.doc-chips label:has(:focus-visible) {
+  outline: var(--ds-line-width-focus) solid var(--ds-border-focus);
+  outline-offset: var(--ds-offset-focus);
+}
+
+.doc-chips span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

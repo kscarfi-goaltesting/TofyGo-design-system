@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
-import type { IconData } from '@tofygo/icons';
-import type { CommonProps } from './shared.ts';
+import type { IconData } from '@ds/icons';
+import type { CommonProps, ShapedProps } from './shared.ts';
 
 export const tabsSizes = ['sm', 'md', 'lg'] as const;
 export type TabsSize = (typeof tabsSizes)[number];
@@ -19,10 +19,10 @@ export interface TabItem {
 }
 
 /** Aynı ekranda bölümler. Sığmayan sekme kayar, gizlenmez. */
-export interface TabsProps extends CommonProps {
+export interface TabsProps extends CommonProps, ShapedProps {
   /** Sekmelerin adı: "City skills". */
   label: string;
-  /** Sekmeler, sırayla. */
+  /** Adları ve panelleri. İçeriği görülen sekme bellekte kalır, dönünce yeri kaybolmaz. */
   tabs: readonly TabItem[];
   /** Açık sekmenin kimliği. Verilirse siz yönetirsiniz. */
   value?: string | undefined;

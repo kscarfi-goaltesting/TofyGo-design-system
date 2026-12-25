@@ -12,6 +12,7 @@ import { subjects } from '../../docs/src/pages/screen-reader.ts';
 import { rootCode } from '../../../scripts/lib/ai-catalog.ts';
 import { components, root } from '../../../scripts/lib/components.ts';
 import { checkViews, missingTopics } from '../../../scripts/lib/docs-check.ts';
+import { branded } from '../../../scripts/lib/site.ts';
 import { pages } from '../src/sayfalar.ts';
 
 const read = (path: string) => readFileSync(root + path, 'utf8');
@@ -26,18 +27,20 @@ test('hareket kodu yalnızca var olan token, kare ve parçayı anar', () => {
   const entry = globSync('packages/react-native/src/{index,theme/*,internal/*,motion/*}.ts', { cwd: root }).map(read).join('\n') + read('packages/react-native/src/index.ts');
   const known = new Set(meta.map(({ id }) => id));
   const kebab = (path: string) => path.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
+  const imported = codes.flatMap(({ native }) => [...nativeSetup(native).matchAll(/import \{ ([^}]+) \} from '@ds\/react-native'/g)].flatMap(([, names]) => names!.split(', ').map((name) => name.replace('type ', ''))));
+  assert.ok(imported.length > 100);
   collect([
-    ...codes.flatMap(({ web }) => [...web.matchAll(/var\((--tg-[\w-]+)\)/g)].map(([, name]) => name!).filter((name) => !css.includes(`${name}:`))),
-    ...codes.flatMap(({ web }) => [...web.matchAll(/\btg-(?:rise|fade)[\w-]*/g)].map(([name]) => name).filter((name) => !css.includes(`@keyframes ${name}`))),
+    ...codes.flatMap(({ web }) => [...web.matchAll(/var\((--ds-[\w-]+)\)/g)].map(([, name]) => name!).filter((name) => !css.includes(`${name}:`))),
+    ...codes.flatMap(({ web }) => [...web.matchAll(/\bds-(?:rise|fade)[\w-]*/g)].map(([name]) => name).filter((name) => !css.includes(`@keyframes ${name}`))),
     ...codes.flatMap(({ native }) => [...native.matchAll(/\bt\.([\w.]+)/g)].map(([, path]) => kebab(path!)).filter((path) => !known.has(path))),
-    ...codes.flatMap(({ native }) => [...nativeSetup(native).matchAll(/import \{ ([^}]+) \} from '@tofygo\/react-native'/g)].flatMap(([, names]) => names!.split(', ').map((name) => name.replace('type ', ''))).filter((name) => !entry.includes(name))),
+    ...imported.filter((name) => !entry.includes(name)),
     ...codes.flatMap(({ recipe }) => (recipe && !recipeNames[recipe] ? [recipe] : [])),
   ]);
 });
 
 test('hareketi olan her bileşenin kitap sayfasında kod iki platform için durur', async () => {
   const book = await pages();
-  const button = book.get('bilesenler/button.md')!.split('## Hareket')[1]!;
+  const button = branded(book.get('bilesenler/button.md')!).split('## Hareket')[1]!;
   assert.match(button, /title="React"[\s\S]*var\(--tg-motion-/);
   assert.match(button, /title="React Native"[\s\S]*@tofygo\/react-native/);
 });
@@ -55,8 +58,8 @@ test('token’lar ve boylar küçükten büyüğe sıralanır', () => {
 test('boyu olan her bileşenin tablosu, basılan her bileşenin hâl sırası var', () => collect(checkViews(components, meta)));
 
 test('hâl, bileşenin kendi stil kuralından çağrılır', () => {
-  assert.equal(forced('.tg-button:hover'), ".tg-button[data-doc-state='hover']");
-  assert.equal(forced('.tg-card:not(:hover)'), null);
+  assert.equal(forced('.ds-button:hover'), ".ds-button[data-doc-state='hover']");
+  assert.equal(forced('.ds-card:not(:hover)'), null);
   assert.equal(forced('.doc-link:hover'), null);
 });
 
@@ -77,7 +80,7 @@ test('dışa açık her kanca Kancalar sayfasındadır', () => {
 });
 
 test('kök kodu tek kaynaktan gelir ve çalışan kökün parçalarını taşır', async () => {
-  for (const part of ['<SafeAreaProvider', 'useFonts(', '<TofyProvider']) assert.ok(rootCode.native.includes(part), part);
+  for (const part of ['<SafeAreaProvider', 'useFonts(', '<AppProvider']) assert.ok(rootCode.native.includes(part), part);
   const page = (await pages()).get('baslangic/kurulum.md')!;
   assert.ok(page.includes(rootCode.native) && page.includes(rootCode.web));
 });

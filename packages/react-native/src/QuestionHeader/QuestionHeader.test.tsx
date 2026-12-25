@@ -1,5 +1,5 @@
 import { act, userEvent } from '@testing-library/react-native';
-import type { AudioAdapterEvent, CreateAudio } from '@tofygo/core';
+import type { AudioAdapterEvent, CreateAudio } from '@ds/core';
 import { Pressable } from 'react-native';
 import { render } from '../../test/render.tsx';
 import { useAudio } from '../internal/use-audio.ts';
@@ -27,12 +27,12 @@ describe('QuestionHeader', () => {
     expect(queryByRole('button')).toBeNull();
   });
 
-  it('dinle butonu uygulamaya haber verir ve tıklama sesi istemez', async () => {
+  it('dinle butonu uygulamaya haber verir; dokunuş yalnızca hissedilir', async () => {
     const onListen = jest.fn();
-    const { getByRole, onSound } = await render(<QuestionHeader onListen={onListen}>Where is the cat?</QuestionHeader>);
+    const { getByRole, play } = await render(<QuestionHeader onListen={onListen}>Where is the cat?</QuestionHeader>);
     await userEvent.press(getByRole('button', { name: 'Listen to the question' }));
     expect(onListen).toHaveBeenCalledTimes(1);
-    expect(onSound).not.toHaveBeenCalled();
+    expect(play.mock.calls).toEqual([['listen']]);
   });
 
   it('ekranın sesini çubuktaki butonla paylaşır: susturmaz, yeniden dokununca baştan başlatır, gelmezse söyler', async () => {

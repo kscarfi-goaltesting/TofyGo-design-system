@@ -1,6 +1,6 @@
-import { placements } from '@tofygo/core';
-import { PrinterIcon } from '@tofygo/icons';
-import { Grid, IconButton, OverlayPreview, Stack, Text, Tooltip } from '@tofygo/ui';
+import { placements } from '@ds/core';
+import { PrinterIcon } from '@ds/icons';
+import { Grid, IconButton, OverlayPreview, Stack, Text, Tooltip } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const meta = {

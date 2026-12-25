@@ -1,5 +1,5 @@
 import { useEffect, useEffectEvent, useId, useLayoutEffect, useRef, useState } from 'react';
-import { ChevronDownIcon } from '@tofygo/icons';
+import { ChevronDownIcon } from '@ds/icons';
 import { Icon } from '../Icon/Icon.tsx';
 
 /**
@@ -32,4 +32,4 @@ export function useSection(isOpen: boolean, toggle: () => void) {
 }
 
 /** Kapalıyken aşağıyı, açıkken yukarıyı gösteren ok. `aria-expanded` taşıyan butonun içindedir. */
-export const SectionArrow = () => <Icon icon={ChevronDownIcon} tone="inherit" className="tg-section__arrow" />;
+export const SectionArrow = () => <Icon icon={ChevronDownIcon} tone="inherit" className="ds-section__arrow" />;

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Celebration, Stack, Surface } from '@tofygo/ui';
+import { Button, Celebration, Stack, Surface } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const meta = {

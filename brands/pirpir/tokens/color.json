@@ -1,0 +1,568 @@
+{
+  "$description": "Ham renkler. Komutla yazılır: pnpm marka:renk <marka> <ton>=<#rrggbb>. `brand` ana renk, `soft` yumuşak eşi, `ink` metin ve koyu zemin, `accent` vurgu, `green` doğru cevap.",
+  "ref": {
+    "$type": "color",
+    "accent": {
+      "100": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            0.9098,
+            0.7804
+          ],
+          "hex": "#ffe8c7"
+        },
+        "$description": "Okuyan: fill.not-yet.strong, fill.not-yet.subtle, game.1, tone.notice.surface"
+      },
+      "200": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            0.8588,
+            0.651
+          ],
+          "hex": "#ffdba6"
+        },
+        "$description": "Okuyan: tone.notice.emblem"
+      },
+      "400": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            0.7451,
+            0.3608
+          ],
+          "hex": "#ffbe5c"
+        },
+        "$description": "Okuyan: fill.not-yet.default, fill.accent.default, fill.star.full, border.not-yet ve 4 token daha"
+      },
+      "500": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9686,
+            0.6784,
+            0.2353
+          ],
+          "hex": "#f7ad3c"
+        },
+        "$description": "Okuyan: fill.accent.pressed, tone.accent.emblem"
+      },
+      "800": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.4902,
+            0.3216,
+            0
+          ],
+          "hex": "#7d5200"
+        },
+        "$description": "Okuyan: fill.not-yet.strong, border.not-yet, icon.not-yet"
+      },
+      "900": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3686,
+            0.2392,
+            0
+          ],
+          "hex": "#5e3d00"
+        },
+        "$description": "Okuyan: fill.not-yet.strong, border.not-yet, icon.not-yet"
+      }
+    },
+    "brand": {
+      "500": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1843,
+            0.3412,
+            0.8784
+          ],
+          "hex": "#2f57e0"
+        },
+        "$description": "Okuyan: person.1.fill, fill.primary.default, fill.info.default, fill.progress.full ve 8 token daha"
+      },
+      "600": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1412,
+            0.2784,
+            0.7608
+          ],
+          "hex": "#2447c2"
+        },
+        "$description": "Okuyan: tone.brand.surface, text.link, fill.primary.pressed, border.control-hover ve 1 token daha"
+      },
+      "700": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1059,
+            0.2157,
+            0.6078
+          ],
+          "hex": "#1b379b"
+        },
+        "$description": "Okuyan: tone.brand.surface, person.1.fill, tone.brand.emblem, fill.primary.default ve 9 token daha"
+      }
+    },
+    "green": {
+      "100": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.749,
+            0.949,
+            0.8902
+          ],
+          "hex": "#bff2e3"
+        },
+        "$description": "Okuyan: fill.correct.default, border.correct, icon.correct, person.3.fill ve 4 token daha"
+      },
+      "200": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.6275,
+            0.902,
+            0.8235
+          ],
+          "hex": "#a0e6d2"
+        },
+        "$description": "Okuyan: tone.success.emblem"
+      },
+      "500": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1216,
+            0.7098,
+            0.5725
+          ],
+          "hex": "#1fb592"
+        },
+        "$description": "Okuyan: fill.correct.default, border.correct, icon.correct, person.3.fill"
+      },
+      "800": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0431,
+            0.3686,
+            0.2902
+          ],
+          "hex": "#0b5e4a"
+        },
+        "$description": "Okuyan: fill.correct.strong, border.correct, icon.correct"
+      },
+      "900": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0235,
+            0.2745,
+            0.2118
+          ],
+          "hex": "#064636"
+        },
+        "$description": "Okuyan: fill.correct.strong, border.correct, icon.correct"
+      }
+    },
+    "ink": {
+      "500": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.298,
+            0.3451,
+            0.498
+          ],
+          "hex": "#4c587f"
+        },
+        "$description": "Okuyan: text.soft, text.disabled, fill.neutral.strong, icon.soft ve 1 token daha"
+      },
+      "600": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1725,
+            0.2275,
+            0.4196
+          ],
+          "hex": "#2c3a6b"
+        },
+        "$description": "Okuyan: fill.secondary.pressed, tone.brand.emblem, surface.lifted, surface.selected ve 16 token daha"
+      },
+      "700": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0941,
+            0.1412,
+            0.302
+          ],
+          "hex": "#18244d"
+        },
+        "$description": "Okuyan: person.2.text, person.3.text, surface.raised, surface.overlay ve 45 token daha"
+      },
+      "800": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0706,
+            0.1098,
+            0.2471
+          ],
+          "hex": "#121c3f"
+        },
+        "$description": "Okuyan: surface.default, tone.page.emblem, tone.calm.surface, tone.record.surface ve 4 token daha"
+      },
+      "900": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.051,
+            0.0824,
+            0.1922
+          ],
+          "hex": "#0d1531"
+        },
+        "$description": "Okuyan: surface.canvas, surface.sunken, surface.media, tone.page.surface ve 1 token daha"
+      }
+    },
+    "page": {
+      "100": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9569,
+            0.9725,
+            1
+          ],
+          "hex": "#f4f8ff"
+        },
+        "$description": "Okuyan: surface.inverse, text.default, text.on-primary-subtle, text.on-secondary ve 10 token daha"
+      }
+    },
+    "play": {
+      "100": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            0.8392,
+            0.902
+          ],
+          "hex": "#ffd6e6"
+        },
+        "$description": "Okuyan: game.3, tone.play.surface"
+      },
+      "200": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            0.7412,
+            0.8431
+          ],
+          "hex": "#ffbdd7"
+        },
+        "$description": "Okuyan: tone.play.emblem"
+      }
+    },
+    "red": {
+      "100": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            0.8902,
+            0.8784
+          ],
+          "hex": "#ffe3e0"
+        },
+        "$description": "Hata ve silmenin açık zemini. Yüzeyden zor ayrılır, kenarla kullanılır"
+      },
+      "200": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            0.8039,
+            0.7843
+          ],
+          "hex": "#ffcdc8"
+        },
+        "$description": "Koyu temada en güçlü kırmızı: yüksek kontrast"
+      },
+      "300": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            0.6941,
+            0.6667
+          ],
+          "hex": "#ffb1aa"
+        },
+        "$description": "Koyu temada basılan silme butonu"
+      },
+      "400": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            0.5647,
+            0.5294
+          ],
+          "hex": "#ff9087"
+        },
+        "$description": "Koyu temada silme butonu, hata yazısı, kenarı ve ikonu"
+      },
+      "600": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8118,
+            0.1686,
+            0.1686
+          ],
+          "hex": "#cf2b2b"
+        },
+        "$description": "Silme butonu, hatanın kenarı ve ikonu"
+      },
+      "700": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.6588,
+            0.1216,
+            0.1333
+          ],
+          "hex": "#a81f22"
+        },
+        "$description": "Hata yazısı ve basılan silme butonu"
+      },
+      "800": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.4902,
+            0.0784,
+            0.0941
+          ],
+          "hex": "#7d1418"
+        },
+        "$description": "Yüksek kontrastta silme ve hata"
+      },
+      "900": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3294,
+            0.1255,
+            0.2471
+          ],
+          "hex": "#54203f"
+        },
+        "$description": "Koyu temada hatanın sakin zemini"
+      }
+    },
+    "record": {
+      "100": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            0.9412,
+            0.8745
+          ],
+          "hex": "#fff0df"
+        },
+        "$description": "Okuyan: surface.record, tone.record.surface"
+      },
+      "200": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            0.8863,
+            0.7686
+          ],
+          "hex": "#ffe2c4"
+        },
+        "$description": "Okuyan: tone.record.emblem"
+      }
+    },
+    "scrim": {
+      "dark": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.051,
+            0.0824,
+            0.1922
+          ],
+          "alpha": 0.8,
+          "hex": "#0d1531"
+        },
+        "$description": "Okuyan: scrim"
+      },
+      "light": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.051,
+            0.0824,
+            0.1922
+          ],
+          "alpha": 0.6392,
+          "hex": "#0d1531"
+        },
+        "$description": "Okuyan: scrim"
+      }
+    },
+    "soft": {
+      "100": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9098,
+            0.9294,
+            1
+          ],
+          "hex": "#e8edff"
+        },
+        "$description": "Okuyan: surface.sunken, surface.selected, fill.primary.subtlest, fill.neutral.default ve 3 token daha"
+      },
+      "200": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8471,
+            0.8824,
+            1
+          ],
+          "hex": "#d8e1ff"
+        },
+        "$description": "Okuyan: text.soft, text.link, fill.primary.pressed, fill.primary.strong ve 11 token daha"
+      },
+      "300": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.7529,
+            0.8118,
+            1
+          ],
+          "hex": "#c0cfff"
+        },
+        "$description": "Okuyan: text.disabled, fill.primary.default, fill.info.default, fill.progress.full ve 24 token daha"
+      },
+      "400": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.5804,
+            0.6784,
+            1
+          ],
+          "hex": "#94adff"
+        },
+        "$description": "Okuyan: text.disabled, fill.primary.default, fill.info.default, fill.progress.full ve 12 token daha"
+      },
+      "450": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.5176,
+            0.6196,
+            0.949
+          ],
+          "hex": "#849ef2"
+        },
+        "$description": "Okuyan: chart.rest, fill.primary.pressed, tone.welcome.emblem"
+      },
+      "500": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.4706,
+            0.5647,
+            0.8902
+          ],
+          "hex": "#7890e3"
+        },
+        "$description": "Okuyan: border.disabled, border.divider, border.control, border.overlay ve 2 token daha"
+      },
+      "550": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.4,
+            0.4902,
+            0.8039
+          ],
+          "hex": "#667dcd"
+        },
+        "$description": "Okuyan: chart.rest"
+      },
+      "600": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3373,
+            0.4235,
+            0.7294
+          ],
+          "hex": "#566cba"
+        },
+        "$description": "Okuyan: border.disabled, border.divider, chart.rest, border.control ve 2 token daha"
+      },
+      "650": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.2745,
+            0.349,
+            0.6235
+          ],
+          "hex": "#46599f"
+        },
+        "$description": "Okuyan: fill.secondary.pressed"
+      },
+      "700": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.2196,
+            0.2863,
+            0.5216
+          ],
+          "hex": "#384985"
+        },
+        "$description": "Okuyan: fill.secondary.default, fill.neutral.pressed, fill.progress.empty, fill.star.empty ve 3 token daha"
+      }
+    },
+    "white": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "hex": "#ffffff"
+      },
+      "$description": "Okuyan: person.1.text, text.on-media, person.5.text, logo.first ve 13 token daha"
+    }
+  }
+}

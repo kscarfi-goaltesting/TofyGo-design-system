@@ -7,7 +7,7 @@ import { hexOf } from './css.ts';
 type Kind = 'text' | 'large' | 'ui';
 interface Group { what: string; kind: Kind; fg: string[]; on: string[]; scope?: 'light' | 'dark'; only?: ColorMode[] }
 interface ContrastFile { expected: number; minimum: Record<'normal' | 'high', Record<Kind, number>>; groups: Group[] }
-export interface PairResult { what: string; fg: string; bg: string; mode: ColorMode; ratio: number; minimum: number; fgHex: string; bgHex: string; ok: boolean; suggestion?: string }
+export interface PairResult { what: string; fg: string; bg: string; mode: ColorMode; fgMode: ColorMode; ratio: number; minimum: number; fgHex: string; bgHex: string; ok: boolean; suggestion?: string }
 
 const linear = (v: number) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
 export const luminance = (hex: string): number => {
@@ -52,11 +52,19 @@ export function measureContrast(table: TokenTable): { results: PairResult[]; exp
           const [fgHex, bgHex] = [hex(fg, fgMode), hex(bg, mode)];
           const r = ratio(fgHex, bgHex);
           const ok = r >= minimum;
-          results.push({ what: g.what, fg, bg, mode, ratio: r, minimum, fgHex, bgHex, ok, ...(ok ? {} : { suggestion: suggest(fgHex, bgHex, minimum) }) });
+          results.push({ what: g.what, fg, bg, mode, fgMode, ratio: r, minimum, fgHex, bgHex, ok, ...(ok ? {} : { suggestion: suggest(fgHex, bgHex, minimum) }) });
         }
     }
   return { results, expected: file.expected };
 }
+
+/** Token'ın o modda okuduğu ham renk: değişecek değer odur. `accent.400` */
+export function rawOf(table: TokenTable, id: string, mode: ColorMode): string {
+  for (let next: string | undefined = id; next; next = table.byId.get(next)?.alias[`${mode}|child`]) if (next.startsWith('ref.')) return next.slice(4);
+  return '';
+}
+
+const named = (...of: Parameters<typeof rawOf>): string => (rawOf(...of) ? ` (ref.${rawOf(...of)})` : '');
 
 export function assertContrast(table: TokenTable): PairResult[] {
   const { results, expected } = measureContrast(table);
@@ -65,7 +73,7 @@ export function assertContrast(table: TokenTable): PairResult[] {
   if (failed.length > 0)
     throw new Error(
       `Kontrast: ${results.length} ölçümün ${failed.length} tanesi düştü.\n${failed
-        .map((f) => `  ${f.mode.padEnd(10)} ${f.fg} ${f.fgHex} / ${f.bg} ${f.bgHex}: ${f.ratio.toFixed(2)}, gereken ${f.minimum}. Öneri: ${f.suggestion ?? 'bu tonla olmaz, zemini değiştir'}`)
+        .map((f) => `  ${f.mode.padEnd(10)} ${f.fg} ${f.fgHex}${named(table, f.fg, f.fgMode)} / ${f.bg} ${f.bgHex}${named(table, f.bg, f.mode)}: ${f.ratio.toFixed(2)}, gereken ${f.minimum}. Öneri: ${f.suggestion ?? 'bu tonla olmaz, zemini değiştir'}`)
         .join('\n')}`,
     );
   return results;

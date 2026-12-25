@@ -1,7 +1,7 @@
 ---
 description: "Ekranda görünmeyen, yalnızca ekran okuyucunun okuduğu yazı."
 icon: align-left
-tone: paper
+tone: record
 keywords:
   - "VisuallyHidden"
   - "gizli yazı ekran okuyucu"
@@ -66,7 +66,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/visually-hidden/same-news-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/visually-hidden/same-news-yap.webp" alt="Yap: Gören de duyan da üç yıldızı biliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/visually-hidden/same-news-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/visually-hidden/same-news-yap.png" alt="Yap: Gören de duyan da üç yıldızı biliyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Gören de duyan da üç yıldızı biliyor.
@@ -76,7 +76,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/visually-hidden/same-news-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/visually-hidden/same-news-yapma.webp" alt="Yapma: Bilgi yalnızca ekran okuyucuya veriliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/visually-hidden/same-news-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/visually-hidden/same-news-yapma.png" alt="Yapma: Bilgi yalnızca ekran okuyucuya veriliyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Bilgi yalnızca ekran okuyucuya veriliyor.
@@ -90,7 +90,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/visually-hidden/no-repeat-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/visually-hidden/no-repeat-yap.webp" alt="Yap: Ekranda yazanı yinelemiyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/visually-hidden/no-repeat-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/visually-hidden/no-repeat-yap.png" alt="Yap: Ekranda yazanı yinelemiyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Ekranda yazanı yinelemiyor.
@@ -100,7 +100,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/visually-hidden/no-repeat-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/visually-hidden/no-repeat-yapma.webp" alt="Yapma: Ekrandaki yazı bir kez de gizli yazılmış."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/visually-hidden/no-repeat-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/visually-hidden/no-repeat-yapma.png" alt="Yapma: Ekrandaki yazı bir kez de gizli yazılmış."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Ekrandaki yazı bir kez de gizli yazılmış.
@@ -114,7 +114,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/visually-hidden/no-hint-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/visually-hidden/no-hint-yap.webp" alt="Yap: Ne olduğunu söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/visually-hidden/no-hint-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/visually-hidden/no-hint-yap.png" alt="Yap: Ne olduğunu söylüyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Ne olduğunu söylüyor.
@@ -124,7 +124,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/visually-hidden/no-hint-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/visually-hidden/no-hint-yapma.webp" alt="Yapma: Nereye basılacağını anlatıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/visually-hidden/no-hint-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/visually-hidden/no-hint-yapma.png" alt="Yapma: Nereye basılacağını anlatıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Nereye basılacağını anlatıyor.
@@ -140,7 +140,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/visually-hidden/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/visually-hidden/parcalar.webp" alt="VisuallyHidden bileşeninin numaralı parçaları: 1 Yazı"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/visually-hidden/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/visually-hidden/parcalar.png" alt="VisuallyHidden bileşeninin numaralı parçaları: 1 Yazı"></picture></figure>
 
 {% endcolumn %}
 

@@ -1,14 +1,14 @@
 /* Liste açıkken ok yukarıyı gösterir. */
-.tg-combobox__arrow {
-  transition: transform var(--tg-motion-open);
+.ds-combobox__arrow {
+  transition: transform var(--ds-motion-open);
 }
 
-.tg-combobox__open:where([aria-expanded='true'], [data-shown]) .tg-combobox__arrow {
+.ds-combobox__open:where([aria-expanded='true'], [data-shown]) .ds-combobox__arrow {
   transform: rotate(180deg);
 }
 
 /* Liste açıkken React Aria butonu basılı sayar; açık olduğunu ok zaten söyler. */
-.tg-combobox__open:where([aria-expanded='true']):not(:active) {
+.ds-combobox__open:where([aria-expanded='true']):not(:active) {
   transform: none;
   --_pressed: transparent;
 }

@@ -1,7 +1,7 @@
 ---
 description: "Ayın günlerini gösterir ve bir gün seçtirir."
 icon: pen-to-square
-tone: lilac
+tone: calm
 keywords:
   - "Calendar"
   - "takvim ay gün"
@@ -66,7 +66,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/calendar/limits-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/calendar/limits-yap.webp" alt="Yap: Seçilebilecek günler `min` ve `max` ile verilmiş."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/calendar/limits-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/calendar/limits-yap.png" alt="Yap: Seçilebilecek günler `min` ve `max` ile verilmiş."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Seçilebilecek günler `min` ve `max` ile verilmiş.
@@ -76,7 +76,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/calendar/limits-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/calendar/limits-yapma.webp" alt="Yapma: Her gün açık, uymayanı form sonradan söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/calendar/limits-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/calendar/limits-yapma.png" alt="Yapma: Her gün açık, uymayanı form sonradan söylüyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Her gün açık, uymayanı form sonradan söylüyor.
@@ -90,7 +90,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/calendar/form-field-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/calendar/form-field-yap.webp" alt="Yap: Formda tek satırlık DatePicker duruyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/calendar/form-field-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/calendar/form-field-yap.png" alt="Yap: Formda tek satırlık DatePicker duruyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Formda tek satırlık DatePicker duruyor.
@@ -100,7 +100,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/calendar/form-field-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/calendar/form-field-yapma.webp" alt="Yapma: Form satırının yerinde koca bir takvim açık."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/calendar/form-field-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/calendar/form-field-yapma.png" alt="Yapma: Form satırının yerinde koca bir takvim açık."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Form satırının yerinde koca bir takvim açık.
@@ -114,7 +114,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/calendar/clear-label-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/calendar/clear-label-yap.webp" alt="Yap: Ad, günün ne günü olduğunu söylüyor: &quot;Report day&quot;."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/calendar/clear-label-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/calendar/clear-label-yap.png" alt="Yap: Ad, günün ne günü olduğunu söylüyor: &quot;Report day&quot;."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Ad, günün ne günü olduğunu söylüyor: "Report day".
@@ -124,7 +124,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/calendar/clear-label-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/calendar/clear-label-yapma.webp" alt="Yapma: Ad yalnızca &quot;Date&quot;."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/calendar/clear-label-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/calendar/clear-label-yapma.png" alt="Yapma: Ad yalnızca &quot;Date&quot;."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Ad yalnızca "Date".
@@ -140,7 +140,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/calendar/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/calendar/parcalar.webp" alt="Calendar bileşeninin numaralı parçaları: 1 Ay adı, 2 Oklar, 3 Hafta günü, 4 Seçili gün, 5 Bugün"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/calendar/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/calendar/parcalar.png" alt="Calendar bileşeninin numaralı parçaları: 1 Ay adı, 2 Oklar, 3 Hafta günü, 4 Seçili gün, 5 Bugün"></picture></figure>
 
 {% endcolumn %}
 

@@ -1,4 +1,4 @@
-import { Button, OverlayPreview, Popover, Text } from '@tofygo/ui';
+import { Button, OverlayPreview, Popover, Text } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 const trigger = <Button variant="secondary">Suitcase</Button>;

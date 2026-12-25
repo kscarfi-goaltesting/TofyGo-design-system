@@ -1,7 +1,7 @@
 ---
 description: "Bir listeden tek seçim; liste ancak dokununca açılır, ekranda az yer kaplar."
 icon: pen-to-square
-tone: lilac
+tone: calm
 keywords:
   - "Select"
   - "açılır liste seçim kutusu"
@@ -35,7 +35,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 12 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/select--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+[Storybook'ta 14 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/select--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
 ## Ne zaman kullanılır
 
@@ -67,7 +67,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/select/show-few-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/select/show-few-yap.webp" alt="Yap: İki seçenek göz önünde duruyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/select/show-few-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/select/show-few-yap.png" alt="Yap: İki seçenek göz önünde duruyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** İki seçenek göz önünde duruyor.
@@ -77,7 +77,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/select/show-few-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/select/show-few-yapma.webp" alt="Yapma: İki seçenek listenin arkasında."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/select/show-few-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/select/show-few-yapma.png" alt="Yapma: İki seçenek listenin arkasında."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** İki seçenek listenin arkasında.
@@ -91,7 +91,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/select/order-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/select/order-yap.webp" alt="Yap: Sınıflar bilinen sırada."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/select/order-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/select/order-yap.png" alt="Yap: Sınıflar bilinen sırada."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Sınıflar bilinen sırada.
@@ -101,7 +101,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/select/order-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/select/order-yapma.webp" alt="Yapma: Sınıflar eklendikleri sırada."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/select/order-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/select/order-yapma.png" alt="Yapma: Sınıflar eklendikleri sırada."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Sınıflar eklendikleri sırada.
@@ -115,7 +115,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/select/say-next-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/select/say-next-yap.webp" alt="Yap: Yer tutucu ve mesaj ne yapılacağını söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/select/say-next-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/select/say-next-yap.png" alt="Yap: Yer tutucu ve mesaj ne yapılacağını söylüyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Yer tutucu ve mesaj ne yapılacağını söylüyor.
@@ -125,7 +125,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/select/say-next-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/select/say-next-yapma.webp" alt="Yapma: Yer tutucu etiketi yineliyor, mesaj yalnızca eksiği söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/select/say-next-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/select/say-next-yapma.png" alt="Yapma: Yer tutucu etiketi yineliyor, mesaj yalnızca eksiği söylüyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Yer tutucu etiketi yineliyor, mesaj yalnızca eksiği söylüyor.
@@ -139,7 +139,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/select/not-for-answers-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/select/not-for-answers-yap.webp" alt="Yap: Şıklar soruyla birlikte görünüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/select/not-for-answers-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/select/not-for-answers-yap.png" alt="Yap: Şıklar soruyla birlikte görünüyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Şıklar soruyla birlikte görünüyor.
@@ -149,7 +149,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/select/not-for-answers-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/select/not-for-answers-yapma.webp" alt="Yapma: Şıklar açılan listede."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/select/not-for-answers-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/select/not-for-answers-yapma.png" alt="Yapma: Şıklar açılan listede."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Şıklar açılan listede.
@@ -165,7 +165,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/select/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/select/parcalar.webp" alt="Select bileşeninin numaralı parçaları: 1 Etiket, 2 Değer, 3 Ok"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/select/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/select/parcalar.png" alt="Select bileşeninin numaralı parçaları: 1 Etiket, 2 Değer, 3 Ok"></picture></figure>
 
 {% endcolumn %}
 
@@ -198,13 +198,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Salt okunur** | Değer bir yazı olur: seçilir ve kopyalanır. Ok kalkar, liste açılmaz. |
 | **Geri alma** | Seçim boşaltılamaz. Boş kalabilecekse "No class" gibi bir seçenek ekle. |
 | **Boş hâl** | Seçim yokken `placeholder` görünür, verilmezse “Pick one” yazar. Seçenek yoksa alan konmaz. |
-| **Hata hâli** | `status="not-yet"` ile kenar, ikon ve `message` birlikte gelir. Seçim silinmez. |
+| **Hata hâli** | Çocuk ekranında `status="not-yet"`, yetişkin ekranında `status="danger"` ile kenar, ikon ve `message` birlikte gelir. Seçim silinmez. |
 
 ## Hareket
 
 | Ne zaman | Ne olur | Token'lar |
 | --- | --- | --- |
-| **Liste açılınca** | Alanın altından iner, ok yukarı döner. | `motion.open` `motion.fade` |
+| **Liste açılınca** | Alandan büyüyerek açılır, ok yukarı döner. | `motion.open` `motion.fade` |
 | **Dar pencerede** | Panel ekranın altından gelir. | `motion.sheet` `motion.fade` |
 | **Seçince** | Tik satıra basılır, liste geri çekilir. | `motion.check` `motion.close` |
 
@@ -216,14 +216,9 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 ```css
 /* Liste açılınca */
 .select__panel {
-  transition:
-    transform var(--tg-motion-open),
-    opacity var(--tg-motion-fade);
-
-  @starting-style {
-    opacity: 0;
-    transform: translateY(calc(var(--tg-offset-enter) * -1));
-  }
+  animation:
+    tg-rise var(--tg-motion-open) backwards,
+    tg-fade var(--tg-motion-fade) backwards;
 }
 
 .select__arrow {
@@ -307,7 +302,7 @@ import { animate, fade, rise, settleFrom, transition, transitions, useTokens } f
 const t = useTokens(); // bileşenin içinde
 
 // Liste açılınca
-<Animated.View style={animate([rise(-t.offset.enter), t.motion.open], [fade, t.motion.fade])} />
+<Animated.View style={animate([rise(t.offset.enter), t.motion.open], [fade, t.motion.fade])} />
 
 <Animated.View
   style={[
@@ -483,13 +478,15 @@ export default function Example() {
 | `onChange` | `(value: string) => void` |  | Değer değişince yeni değerle çalışır. Boş başlayan seçim web'de form sıfırlanınca boşalır ama burada haber verilmez. Değeri uygulama tutuyorsa onu formun `onReset` olayında boşalt. |
 | `placeholder` | `string` |  | Seçim yokken: "Pick a city". |
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
+| `name` | `string` |  | Formdaki adı. `Form` hatayı bu ada göre alana götürür; web'de gönderilen değerin de adıdır. |
 | `hideLabel` | `boolean` |  | Etiketi görünmez yapar, ekran okuyucuya bırakır. Yalnızca anlamı çevresinden belli olan alanda. |
 | `description` | `string` |  | Etiketin altındaki kısa açıklama. Yazmaya başlamadan önce okunur. |
 | `message` | `string` |  | Alanın altındaki cümle. `status` ile birlikte sonucu ve ne yapılacağını söyler. |
-| `status` | `'default' \| 'correct' \| 'not-yet'` | `'default'` | Alanın sonucu. Kenar rengiyle birlikte ikon da değişir. |
+| `status` | `'default' \| 'correct' \| 'not-yet' \| 'danger'` | `'default'` | Alanın sonucu. Kenar rengiyle birlikte ikon da değişir. Hata yetişkinde `danger`, çocukta `not-yet` olur. |
 | `optional` | `boolean` |  | Boş bırakılabiliyorsa etiketin yanına "optional" yazar. Zorunlu alan yıldızla işaretlenmez. |
 | `disabled` | `boolean` |  | Şu an kullanılamıyor. Yazısı okunur kalır. |
 | `readOnly` | `boolean` |  | Değer okunur ve kopyalanır, değiştirilmez. |
+| `shape` | `'rounded' \| 'pill'` | `markanın seçtiği biçim` | Köşe biçimi. `pill` iki ucu tam yuvarlak olan haptır. Bir ekranda tek biçim kullanılır, grubun içinde hep grubunki geçerlidir. |
 | `name` | `string` |  | Form gönderilince değerin adı. Form sıfırlanınca alan ilk değerine döner. Yalnızca React. |
 | `form` | `string` |  | Bağlı olduğu formun kimliği, form dışındaysa. Yalnızca React. |
 | `required` | `boolean` |  | Tarayıcının zorunlu alan denetimi. Yalnızca React. |
@@ -536,7 +533,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `icon.soft` `line-width.control` `motion.open`
+Doğrudan okuduğu anlamsal değerler: `icon.soft` `line-width.control` `motion.open` `size.icon.sm`
 
 ## Yakın bileşenler
 

@@ -1,6 +1,6 @@
 import { page, userEvent } from 'vitest/browser';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { EditIcon, TrashIcon } from '@tofygo/icons';
+import { EditIcon, TrashIcon } from '@ds/icons';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { List, ListItem } from '../ListItem/ListItem.tsx';
 import { ContextMenu } from './ContextMenu.tsx';
@@ -12,7 +12,7 @@ const row = (
       label="More for Class 4B"
       items={[
         { id: 'rename', label: 'Rename', icon: EditIcon, onPress: press.rename },
-        { id: 'delete', label: 'Delete', icon: TrashIcon, tone: 'critical', onPress: press.remove },
+        { id: 'delete', label: 'Delete', icon: TrashIcon, tone: 'danger', onPress: press.remove },
       ]}
     >
       <ListItem title="Class 4B" onPress={press.open} />
@@ -34,7 +34,7 @@ describe('ContextMenu', () => {
     await userEvent.click(target, { button: 'right', position: { x: 60, y: 20 } });
     const menu = page.getByRole('menu', { name: 'More for Class 4B' });
     await expect.element(menu).toBeVisible();
-    await expect.poll(() => Math.abs(menu.element().closest('.tg-overlay')!.getBoundingClientRect().left - (box.left + 60))).toBeLessThan(4);
+    await expect.poll(() => Math.abs(menu.element().closest('.ds-overlay')!.getBoundingClientRect().left - (box.left + 60))).toBeLessThan(4);
     await userEvent.click(page.getByRole('menuitem', { name: 'Rename' }));
     expect(press.rename).toHaveBeenCalledOnce();
     expect(press.open).not.toHaveBeenCalled();
@@ -86,7 +86,7 @@ describe('ContextMenu', () => {
     await expect.element(page.getByRole('button', { name: 'More for Class 4B' })).toHaveFocus();
   });
 
-  it('parmakla basılı tutunca açılır; satırın kendi işi yapılmaz', async () => {
+  it('dokunup basılı tutunca açılır; satırın kendi işi yapılmaz', async () => {
     await render(row, { audience: 'adult' });
     const { left, top } = target().element().getBoundingClientRect();
     const touch = { bubbles: true, cancelable: true, pointerType: 'touch', pointerId: 5, clientX: left + 40, clientY: top + 20 };

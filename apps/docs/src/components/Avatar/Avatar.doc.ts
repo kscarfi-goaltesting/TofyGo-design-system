@@ -6,13 +6,13 @@ export default {
   whenNot: [
     { text: 'Birden çok kişi yan yana duracaksa', use: 'AvatarGroup' },
     { text: 'Kazanılan bir damga gösterilecekse', use: 'Stamp' },
-    { text: 'Tofy gösterilecekse', use: 'TofyStage' },
+    { text: 'Tofy gösterilecekse', use: 'CharacterStage' },
   ],
   anatomy: {
     story: 'Default',
     parts: [
-      { name: 'Damga çerçevesi', selector: '.tg-avatar', text: 'Rengi `ink` verir. İçindeki ince halka 48 px ve üstünde çizilir.' },
-      { name: 'Baş harf', selector: '.tg-avatar__initial', text: 'Şehir ya da eşya seçilmediyse görünür.' },
+      { name: 'Damga çerçevesi', selector: '.ds-avatar', text: 'Rengi `ink` verir. İçindeki ince halka 48 px ve üstünde çizilir.' },
+      { name: 'Baş harf', selector: '.ds-avatar__initial', text: 'Şehir ya da eşya seçilmediyse görünür.' },
     ],
   },
   rules: [
@@ -29,7 +29,12 @@ export default {
     { topic: 'Uzun metin', text: 'Yoktur: uzun addan da yalnızca baş harf görünür.' },
     { topic: 'Hata hâli', text: 'Damga inemezse yerinde baş harf kalır. Boş yuvarlak görünmez.' },
   ],
-  motion: { moments: [] },
+  motion: {
+    story: 'City',
+    moments: [
+      { when: 'Damga resmi yüklenince', what: 'Web’de resim baş harfin yerinde belirir, zemin onunla çekilir. Native’de resim uygulamanın içindedir, beklemez.', tokens: ['motion.fade'] },
+    ],
+  },
   writing: {
     rules: ['Çocuğun adını ebeveyn yazar, uygulama çocuktan istemez.', 'Yalnızca ilk ad kullanılır. Soyadı yazılmaz.'],
     examples: [

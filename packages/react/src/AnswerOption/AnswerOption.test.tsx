@@ -1,16 +1,18 @@
-import { answerOptionStatuses } from '@tofygo/core';
+import { answerOptionStatuses } from '@ds/core';
+import { getTokens } from '@ds/tokens/native';
 import { userEvent } from 'vitest/browser';
 import { describe, expect, it, vi } from 'vitest';
+import { rgbOf } from '../../test/color.ts';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { AnswerOption } from './AnswerOption.tsx';
 
 describe('AnswerOption', () => {
   it('dokunuş cevaptır: kendi değerini haber verir', async () => {
     const onChoose = vi.fn();
-    const { getByRole, onSound } = await render(<AnswerOption value="apple" label="an apple" onChoose={onChoose} />);
+    const { getByRole, play } = await render(<AnswerOption value="apple" label="an apple" onChoose={onChoose} />);
     await getByRole('radio', { name: 'an apple' }).click();
     expect(onChoose.mock.calls).toEqual([['apple']]);
-    expect(onSound).toHaveBeenCalledExactlyOnceWith('select');
+    expect(play).toHaveBeenCalledExactlyOnceWith('select');
   });
 
   it('klavyeyle de cevap verilir', async () => {
@@ -26,9 +28,9 @@ describe('AnswerOption', () => {
       answerOptionStatuses.map((status) => <AnswerOption key={status} value={status} label={status} status={status} />),
       { theme: 'dark' },
     );
-    const ink = Object.fromEntries([...container.querySelectorAll('.tg-answer-option')].map((option) => [option.querySelector('.tg-answer-option__label')!.textContent, getComputedStyle(option.querySelector('.tg-answer-option__label')!).color]));
-    for (const status of ['correct', 'not-yet', 'revealed']) expect(ink[status]).toBe('rgb(58, 36, 98)');
-    for (const status of ['idle', 'selected']) expect(ink[status]).toBe('rgb(247, 245, 255)');
+    const ink = Object.fromEntries([...container.querySelectorAll('.ds-answer-option')].map((option) => [option.querySelector('.ds-answer-option__label')!.textContent, getComputedStyle(option.querySelector('.ds-answer-option__label')!).color]));
+    for (const status of ['correct', 'not-yet', 'revealed']) expect(ink[status]).toBe(rgbOf(getTokens({ theme: 'light' }).text.default));
+    for (const status of ['idle', 'selected']) expect(ink[status]).toBe(rgbOf(getTokens({ theme: 'dark' }).text.default));
   });
 
   it('sonucu yalnızca renkle değil, kelimeyle de söyler', async () => {
@@ -70,9 +72,9 @@ describe('AnswerOption', () => {
         ))}
       </div>,
     );
-    for (const option of container.querySelectorAll('.tg-answer-option')) {
+    for (const option of container.querySelectorAll('.ds-answer-option')) {
       const edge = option.getBoundingClientRect().right;
-      for (const part of option.querySelectorAll('.tg-answer-option__label, .tg-answer-option__result')) expect(part.getBoundingClientRect().right).toBeLessThan(edge);
+      for (const part of option.querySelectorAll('.ds-answer-option__label, .ds-answer-option__result')) expect(part.getBoundingClientRect().right).toBeLessThan(edge);
     }
     await expect.poll(() => container.getAnimations?.({ subtree: true }).length ?? 0).toBe(0);
     await expectNoAxeProblems(container);
@@ -80,7 +82,7 @@ describe('AnswerOption', () => {
 
   it('sonuç uzun kelimeyi ortadan bölmez: sığmazsa alt satıra iner', async () => {
     const { container, rerender } = await render(<AnswerOption value="a" label="strawberries" />);
-    const line = () => container.querySelector('.tg-answer-option__label')!.getBoundingClientRect();
+    const line = () => container.querySelector('.ds-answer-option__label')!.getBoundingClientRect();
     const alone = line().height;
     await rerender(
       <div style={{ inlineSize: 220 }}>
@@ -88,7 +90,7 @@ describe('AnswerOption', () => {
       </div>,
     );
     expect(line().height).toBe(alone);
-    expect(container.querySelector('.tg-answer-option__result')!.getBoundingClientRect().top).toBeGreaterThanOrEqual(line().bottom);
+    expect(container.querySelector('.ds-answer-option__result')!.getBoundingClientRect().top).toBeGreaterThanOrEqual(line().bottom);
   });
 
   it('uygulamanın açtığı cevap seçili sayılmaz: çocuk onu seçmedi', async () => {
@@ -108,21 +110,21 @@ describe('AnswerOption', () => {
       </div>
     );
     const { container, getByRole, update } = await render(at('idle'));
-    const boxes = () => ['', '__art', '__label'].map((part) => container.querySelector(`.tg-answer-option${part}`)!.getBoundingClientRect()).map(({ x, y, width, height }) => [x, y, width, height].map(Math.round));
+    const boxes = () => ['', '__art', '__label'].map((part) => container.querySelector(`.ds-answer-option${part}`)!.getBoundingClientRect()).map(({ x, y, width, height }) => [x, y, width, height].map(Math.round));
     await vi.waitFor(() => expect(boxes()[1]![3]).toBeGreaterThan(80));
     const before = boxes();
     for (const [status, word] of [['selected', 'Checking…'], ['correct', 'Yes'], ['not-yet', 'Not yet'], ['revealed', 'This one'], ['disabled', 'Tried']] as const) {
       await update(at(status));
       expect(boxes()).toEqual(before);
       await expect.element(getByRole('radio')).toHaveAccessibleName(`an apple ${word}`);
-      const pill = container.querySelector('.tg-face-badge__pill')!;
+      const pill = container.querySelector('.ds-face-badge__pill')!;
       expect(pill.textContent).toBe(word);
       await vi.waitFor(() => {
-        const [card, mark] = [container.querySelector('.tg-answer-option')!.getBoundingClientRect(), pill.getBoundingClientRect()];
+        const [card, mark] = [container.querySelector('.ds-answer-option')!.getBoundingClientRect(), pill.getBoundingClientRect()];
         expect(Math.abs(mark.right - card.right)).toBeLessThan(6);
         expect(mark.top).toBeLessThan(card.top);
       });
     }
-    await vi.waitFor(() => expectNoAxeProblems(container.querySelector('.tg-answer-option__label')!));
+    await vi.waitFor(() => expectNoAxeProblems(container.querySelector('.ds-answer-option__label')!));
   });
 });

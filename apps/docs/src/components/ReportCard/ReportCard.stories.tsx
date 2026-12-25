@@ -1,4 +1,4 @@
-import { Button, Grid, ReportBars, ReportCard, Stack } from '@tofygo/ui';
+import { Button, Grid, ReportBars, ReportCard, Stack } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const week = [
@@ -35,7 +35,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
-/** Yer tutucu sabit durur, parlamaz. */
+/** Yer tutucu özetin yerindedir, kartın boyu değişmez. */
 export const Loading: Story = { args: { loading: true } };
 /** İlk dersten önce: rapor yoktur ama yapılacak iş yazar. */
 export const Empty: Story = { args: { summary: undefined, children: undefined, nextStep: 'The first lesson: listening, 10 minutes.' } };

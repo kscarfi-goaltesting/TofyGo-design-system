@@ -1,13 +1,13 @@
 import { useEffect } from 'react';
-import type { TofyMotion } from '../names/tofy.ts';
+import type { CharacterMotion } from '../names/character.ts';
 import { systemClock, type Clock } from './clock.ts';
 import { useMachine, type MachineSpec } from './machine.ts';
 import { timing } from './timing.ts';
 
-/** Kutlamada Tofy'nin hareketi. */
-export type CelebrationMotion = Extract<TofyMotion, 'stamp' | 'high-five' | 'jump'>;
+/** Kutlamada karakterin hareketi. */
+export type CelebrationMotion = Extract<CharacterMotion, 'stamp' | 'high-five' | 'jump'>;
 
-/** Görevde damga ile pati çak dönüşümlüdür, birinci görev damgayla başlar. Şehirde damga basılır, sonra zıplanır. */
+/** Görevde damga ile amblem çak dönüşümlüdür, birinci görev damgayla başlar. Şehirde damga basılır, sonra zıplanır. */
 export function celebrationMotion(kind: 'task' | 'city', taskNumber = 1): CelebrationMotion {
   if (kind === 'city') return 'jump';
   return taskNumber % 2 === 1 ? 'stamp' : 'high-five';

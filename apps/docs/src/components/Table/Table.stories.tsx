@@ -1,5 +1,5 @@
-import { tableSizes, type TableColumn, type TableProps, type TableSort } from '@tofygo/core';
-import { Badge, Button, EmptyState, Stack, Table } from '@tofygo/ui';
+import { tableSizes, type TableColumn, type TableProps, type TableSort } from '@ds/core';
+import { Badge, Button, EmptyState, Stack, Table } from '@ds/ui';
 import { useState } from 'react';
 import type { Meta, StoryObj } from '../../story.ts';
 
@@ -25,10 +25,10 @@ const columns: TableColumn<WordList>[] = [
 ];
 const base = { caption: 'Word lists', columns, rowId: (row: WordList) => row.id, rowLabel: (row: WordList) => row.name };
 
-const Working = ({ pick, ...props }: Partial<TableProps<WordList>> & { pick?: string[] }) => {
+const Working = ({ pick, rows: given = lists, ...props }: Partial<TableProps<WordList>> & { pick?: string[] }) => {
   const [sort, setSort] = useState<TableSort>({ column: 'name', direction: 'ascending' });
   const [selected, setSelected] = useState(pick ?? []);
-  const rows = [...lists].sort((a, b) => (sort.column === 'words' ? a.words - b.words : a.name.localeCompare(b.name)) * (sort.direction === 'ascending' ? 1 : -1));
+  const rows = [...given].sort((a, b) => (sort.column === 'words' ? a.words - b.words : a.name.localeCompare(b.name)) * (sort.direction === 'ascending' ? 1 : -1));
   return <Table {...base} rows={rows} sort={sort} onSortChange={setSort} {...(pick && { selected, onSelectedChange: setSelected })} {...props} />;
 };
 
@@ -42,7 +42,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = { render: () => <Working /> };
+export const Default: Story = { render: (args) => <Working {...args} /> };
 /** Seçme kutuları ve seçilen satır sayısı. */
 export const Selecting: Story = { render: () => <Working pick={['animals', 'city']} /> };
 /** Satır gelene kadar yer tutucu durur. */

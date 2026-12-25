@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { progressBarSizes } from '@tofygo/core';
-import { Button, ProgressBar, Stack } from '@tofygo/ui';
+import { progressBarSizes } from '@ds/core';
+import { Button, ProgressBar, Stack } from '@ds/ui';
+import { AdultOnly } from '../../adult-only.tsx';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const meta = {
@@ -29,7 +30,12 @@ export const Filling: Story = {
     );
   },
 };
-/** Üç kalınlık, dolmuş çubuk, süresi bilinmeyen iş, gizli ad. */
+/** İş yarıda durdu: çubuk geldiği yerde kalır, cümle ne yapılacağını söyler. */
+export const Danger: Story = {
+  args: { label: 'Uploading class list', value: 6, max: 10, valueLabel: '60%', status: 'danger', message: 'The upload stopped. Check the connection and try again.' },
+  parameters: { audience: 'adult' },
+};
+/** Üç kalınlık, dolmuş çubuk, süresi bilinmeyen iş, gizli ad, duran iş. */
 export const Overview: Story = {
   render: () => (
     <Stack gap="lg" align="stretch">
@@ -39,6 +45,9 @@ export const Overview: Story = {
       <ProgressBar label="Cities on this train" value={4} max={4} />
       <ProgressBar label="Saving your drawing" value={null} />
       <ProgressBar label="Pages" hideLabel value={3} max={12} />
+      <AdultOnly>
+        <ProgressBar label="Uploading class list" value={6} max={10} valueLabel="60%" status="danger" message="The upload stopped. Try again." />
+      </AdultOnly>
     </Stack>
   ),
 };

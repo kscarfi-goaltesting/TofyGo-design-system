@@ -1,11 +1,11 @@
-import type { WordName } from '@tofygo/art';
+import type { WordName } from '@ds/art';
 import type { AudioSource, CommonProps, ImageSource } from './shared.ts';
 
 /** Dokununca dönen kelime kartı. */
 export interface FlashCardProps extends CommonProps {
   /** Ön yüzdeki kelime. */
   text: string;
-  /** TofyGo’nun kelime çizimi. */
+  /** Markanın hazır çizimi: `apple`. `source` verilirse o görünür. */
   word?: WordName | undefined;
   /** Kendi görseliniz. */
   source?: ImageSource | undefined;

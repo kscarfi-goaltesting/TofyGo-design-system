@@ -1,7 +1,7 @@
 ---
 description: "Aynı kutudaki iki grubu ince bir çizgiyle ayırır."
 icon: align-left
-tone: paper
+tone: record
 keywords:
   - "Divider"
   - "ayırıcı çizgi"
@@ -65,7 +65,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/divider/between-groups-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/divider/between-groups-yap.webp" alt="Yap: Çizgi iki grubun arasında, bir kez."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/divider/between-groups-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/divider/between-groups-yap.png" alt="Yap: Çizgi iki grubun arasında, bir kez."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Çizgi iki grubun arasında, bir kez.
@@ -75,7 +75,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/divider/between-groups-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/divider/between-groups-yapma.webp" alt="Yapma: Çizgi her satırın arasında."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/divider/between-groups-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/divider/between-groups-yapma.png" alt="Yapma: Çizgi her satırın arasında."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Çizgi her satırın arasında.
@@ -89,7 +89,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/divider/space-between-cards-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/divider/space-between-cards-yap.webp" alt="Yap: Kartların arasında yalnızca boşluk var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/divider/space-between-cards-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/divider/space-between-cards-yap.png" alt="Yap: Kartların arasında yalnızca boşluk var."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Kartların arasında yalnızca boşluk var.
@@ -99,7 +99,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/divider/space-between-cards-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/divider/space-between-cards-yapma.webp" alt="Yapma: İki kartın arasına çizgi konmuş."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/divider/space-between-cards-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/divider/space-between-cards-yapma.png" alt="Yapma: İki kartın arasına çizgi konmuş."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** İki kartın arasına çizgi konmuş.
@@ -113,7 +113,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/divider/heading-tells-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/divider/heading-tells-yap.webp" alt="Yap: Yeni bölümü başlık söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/divider/heading-tells-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/divider/heading-tells-yap.png" alt="Yap: Yeni bölümü başlık söylüyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Yeni bölümü başlık söylüyor.
@@ -123,7 +123,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/divider/heading-tells-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/divider/heading-tells-yapma.webp" alt="Yapma: Yeni bölümü yalnızca çizgi gösteriyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/divider/heading-tells-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/divider/heading-tells-yapma.png" alt="Yapma: Yeni bölümü yalnızca çizgi gösteriyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Yeni bölümü yalnızca çizgi gösteriyor.
@@ -137,7 +137,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/divider/line-not-sign-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/divider/line-not-sign-yap.webp" alt="Yap: İki bilginin arasında dikey çizgi var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/divider/line-not-sign-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/divider/line-not-sign-yap.png" alt="Yap: İki bilginin arasında dikey çizgi var."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** İki bilginin arasında dikey çizgi var.
@@ -147,7 +147,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/divider/line-not-sign-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/divider/line-not-sign-yapma.webp" alt="Yapma: Araya klavyeden çubuk işareti yazılmış."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/divider/line-not-sign-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/divider/line-not-sign-yapma.png" alt="Yapma: Araya klavyeden çubuk işareti yazılmış."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Araya klavyeden çubuk işareti yazılmış.
@@ -163,7 +163,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/divider/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/divider/parcalar.webp" alt="Divider bileşeninin numaralı parçaları: 1 Çizgi"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/divider/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/divider/parcalar.png" alt="Divider bileşeninin numaralı parçaları: 1 Çizgi"></picture></figure>
 
 {% endcolumn %}
 
@@ -273,7 +273,7 @@ export default function Example() {
 
 | Prop | Tip | Varsayılan | Ne yapar |
 | --- | --- | --- | --- |
-| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | Çizginin yönü. |
+| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | `vertical` yan yana duran parçaların arasına girer, boyunu satırdan alır. |
 
 <details>
 

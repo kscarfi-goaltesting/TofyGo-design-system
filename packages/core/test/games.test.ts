@@ -227,7 +227,7 @@ describe('sıralama', () => {
     expect(state).toEqual(frames.initial);
   });
 
-  it('sürüklerken ikinci parmak ve buton sırayı bozmaz', () => {
+  it('sürüklerken ikinci dokunuş ve buton sırayı bozmaz', () => {
     const state = runMachine(frames, [{ type: 'grab', id: 'a' }]);
     expect(frames.reduce(state, { type: 'grab', id: 'b' })).toBe(state);
     expect(frames.reduce(state, { type: 'move', id: 'b', to: 3 })).toBe(state);

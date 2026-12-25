@@ -1,0 +1,543 @@
+{
+  "tap": {
+    "files": [
+      "tik"
+    ],
+    "kind": "synth",
+    "level": -29.4,
+    "duration": 90,
+    "audible": 49,
+    "gain": 1,
+    "beats": [
+      0
+    ],
+    "when": "Her dokunuş"
+  },
+  "press": {
+    "files": [
+      "pop"
+    ],
+    "kind": "synth",
+    "level": -21.9,
+    "duration": 160,
+    "audible": 135,
+    "gain": 1,
+    "beats": [
+      0
+    ],
+    "when": "Ana buton"
+  },
+  "select": {
+    "files": [
+      "pop"
+    ],
+    "kind": "synth",
+    "level": -21.9,
+    "duration": 160,
+    "audible": 135,
+    "gain": 1,
+    "beats": [
+      0
+    ],
+    "when": "Bir şey seçildi"
+  },
+  "back": {
+    "files": [
+      "esinti"
+    ],
+    "kind": "synth",
+    "level": -34.4,
+    "duration": 260,
+    "audible": 239,
+    "gain": 1,
+    "beats": [
+      0
+    ],
+    "when": "Geri dönüldü"
+  },
+  "screen-change": {
+    "files": [
+      "esinti"
+    ],
+    "kind": "synth",
+    "level": -34.4,
+    "duration": 260,
+    "audible": 239,
+    "gain": 1,
+    "beats": [
+      0
+    ],
+    "when": "Ekran değişti"
+  },
+  "switch-on": {
+    "files": [
+      "yukari"
+    ],
+    "kind": "synth",
+    "level": -22.6,
+    "duration": 300,
+    "audible": 279,
+    "gain": 1,
+    "beats": [
+      0,
+      90
+    ],
+    "when": "Ayar açıldı"
+  },
+  "switch-off": {
+    "files": [
+      "asagi"
+    ],
+    "kind": "synth",
+    "level": -22.7,
+    "duration": 300,
+    "audible": 278,
+    "gain": 1,
+    "beats": [
+      0,
+      90
+    ],
+    "when": "Ayar kapandı"
+  },
+  "your-turn": {
+    "files": [
+      "yukari"
+    ],
+    "kind": "synth",
+    "level": -22.6,
+    "duration": 300,
+    "audible": 279,
+    "gain": 1,
+    "beats": [
+      0,
+      90
+    ],
+    "when": "Sıra sende: bitince mikrofon açılır"
+  },
+  "recorded": {
+    "files": [
+      "asagi"
+    ],
+    "kind": "synth",
+    "level": -22.7,
+    "duration": 300,
+    "audible": 278,
+    "gain": 1,
+    "beats": [
+      0,
+      90
+    ],
+    "when": "Kayıt bitti"
+  },
+  "correct": {
+    "files": [
+      "dogru-1",
+      "dogru-2"
+    ],
+    "kind": "synth",
+    "level": -18.4,
+    "duration": 700,
+    "audible": 684,
+    "gain": 1,
+    "beats": [
+      0,
+      90,
+      180
+    ],
+    "when": "Doğru cevap"
+  },
+  "not-yet": {
+    "files": [
+      "henuz"
+    ],
+    "kind": "synth",
+    "level": -22,
+    "duration": 450,
+    "audible": 436,
+    "gain": 1,
+    "beats": [
+      0,
+      120
+    ],
+    "when": "Henüz değil"
+  },
+  "hint": {
+    "files": [
+      "ipucu"
+    ],
+    "kind": "synth",
+    "level": -22.9,
+    "duration": 700,
+    "audible": 684,
+    "gain": 1,
+    "beats": [
+      0,
+      140,
+      280
+    ],
+    "when": "İpucu açıldı"
+  },
+  "skill-reading": {
+    "files": [
+      "parca-1"
+    ],
+    "kind": "synth",
+    "level": -21.5,
+    "duration": 700,
+    "audible": 678,
+    "gain": 1,
+    "beats": [
+      200
+    ],
+    "when": "Okuma bitti"
+  },
+  "skill-listening": {
+    "files": [
+      "parca-2"
+    ],
+    "kind": "synth",
+    "level": -21.4,
+    "duration": 700,
+    "audible": 680,
+    "gain": 1,
+    "beats": [
+      200
+    ],
+    "when": "Dinleme bitti"
+  },
+  "skill-speaking": {
+    "files": [
+      "parca-3"
+    ],
+    "kind": "synth",
+    "level": -20.8,
+    "duration": 700,
+    "audible": 680,
+    "gain": 1,
+    "beats": [
+      200
+    ],
+    "when": "Konuşma bitti"
+  },
+  "skill-writing": {
+    "files": [
+      "parca-4"
+    ],
+    "kind": "synth",
+    "level": -21.3,
+    "duration": 700,
+    "audible": 680,
+    "gain": 1,
+    "beats": [
+      200
+    ],
+    "when": "Yazma bitti"
+  },
+  "ink": {
+    "files": [
+      "damla"
+    ],
+    "kind": "synth",
+    "level": -22.1,
+    "duration": 500,
+    "audible": 489,
+    "gain": 1,
+    "beats": [
+      0,
+      84,
+      168
+    ],
+    "when": "Kazanç arttı"
+  },
+  "stamp": {
+    "files": [
+      "damga"
+    ],
+    "kind": "synth",
+    "level": -19.4,
+    "duration": 400,
+    "audible": 323,
+    "gain": 1,
+    "beats": [
+      0
+    ],
+    "when": "Damga basıldı"
+  },
+  "task-done": {
+    "files": [
+      "gorev-bitti"
+    ],
+    "kind": "synth",
+    "level": -19.3,
+    "duration": 1400,
+    "audible": 1368,
+    "gain": 1,
+    "beats": [
+      0,
+      160,
+      320
+    ],
+    "when": "Görev bitti"
+  },
+  "city-done": {
+    "files": [
+      "yer-bitti"
+    ],
+    "kind": "synth",
+    "level": -19.9,
+    "duration": 2800,
+    "audible": 2788,
+    "gain": 1,
+    "beats": [
+      760,
+      1080,
+      1232,
+      1380,
+      1536,
+      1700
+    ],
+    "when": "Bölüm bitti"
+  },
+  "passport-open": {
+    "files": [
+      "esinti"
+    ],
+    "kind": "synth",
+    "level": -34.4,
+    "duration": 260,
+    "audible": 239,
+    "gain": 1,
+    "beats": [
+      0
+    ],
+    "when": "Defter açıldı"
+  },
+  "card-flip": {
+    "files": [
+      "esinti"
+    ],
+    "kind": "synth",
+    "level": -34.4,
+    "duration": 260,
+    "audible": 239,
+    "gain": 1,
+    "beats": [
+      0
+    ],
+    "when": "Kart döndü"
+  },
+  "match": {
+    "files": [
+      "dogru-1"
+    ],
+    "kind": "synth",
+    "level": -18.4,
+    "duration": 700,
+    "audible": 684,
+    "gain": 1,
+    "beats": [
+      0,
+      90,
+      180
+    ],
+    "when": "Çift eşleşti"
+  },
+  "letter": {
+    "files": [
+      "tik"
+    ],
+    "kind": "synth",
+    "level": -29.4,
+    "duration": 90,
+    "audible": 49,
+    "gain": 1,
+    "beats": [
+      0
+    ],
+    "when": "Harf yerleşti"
+  },
+  "object-found": {
+    "files": [
+      "bulundu"
+    ],
+    "kind": "synth",
+    "level": -20.3,
+    "duration": 700,
+    "audible": 680,
+    "gain": 1,
+    "beats": [
+      0,
+      46,
+      136
+    ],
+    "when": "Nesne bulundu"
+  },
+  "character-hello": {
+    "files": [
+      "firil-selam"
+    ],
+    "kind": "synth",
+    "level": -23.8,
+    "duration": 600,
+    "audible": 581,
+    "gain": 1,
+    "beats": [
+      0,
+      200
+    ],
+    "when": "Fırıl selam veriyor"
+  },
+  "character-correct": {
+    "files": [
+      "firil-evet"
+    ],
+    "kind": "synth",
+    "level": -25.7,
+    "duration": 400,
+    "audible": 365,
+    "gain": 1,
+    "beats": [
+      0
+    ],
+    "when": "Fırıl seviniyor"
+  },
+  "character-not-yet": {
+    "files": [
+      "firil-hmm"
+    ],
+    "kind": "synth",
+    "level": -24.4,
+    "duration": 600,
+    "audible": 588,
+    "gain": 1,
+    "beats": [
+      0,
+      260
+    ],
+    "when": "Fırıl düşünüyor"
+  },
+  "character-found": {
+    "files": [
+      "firil-evet"
+    ],
+    "kind": "synth",
+    "level": -25.7,
+    "duration": 400,
+    "audible": 365,
+    "gain": 1,
+    "beats": [
+      0
+    ],
+    "when": "Fırıl buldu"
+  },
+  "character-think": {
+    "files": [
+      "firil-hmm"
+    ],
+    "kind": "synth",
+    "level": -24.4,
+    "duration": 600,
+    "audible": 588,
+    "gain": 1,
+    "beats": [
+      0,
+      260
+    ],
+    "when": "Fırıl düşünüyor"
+  },
+  "character-jump": {
+    "files": [
+      "firil-evet"
+    ],
+    "kind": "synth",
+    "level": -25.7,
+    "duration": 400,
+    "audible": 365,
+    "gain": 1,
+    "beats": [
+      0
+    ],
+    "when": "Fırıl zıplıyor"
+  },
+  "character-high-five": {
+    "files": [
+      "pop"
+    ],
+    "kind": "synth",
+    "level": -21.9,
+    "duration": 160,
+    "audible": 135,
+    "gain": 1,
+    "beats": [
+      0
+    ],
+    "when": "Fırıl ellerini kaldırdı"
+  },
+  "signature": {
+    "files": [
+      "imza"
+    ],
+    "kind": "synth",
+    "level": -18.1,
+    "duration": 1600,
+    "audible": 1600,
+    "gain": 1,
+    "beats": [
+      0,
+      160,
+      320,
+      480
+    ],
+    "when": "Tanıtım sonu"
+  },
+  "signature-short": {
+    "files": [
+      "imza"
+    ],
+    "kind": "synth",
+    "level": -18.1,
+    "duration": 1600,
+    "audible": 1600,
+    "gain": 1,
+    "beats": [
+      0,
+      160,
+      320,
+      480
+    ],
+    "when": "Kısa tanıtım"
+  },
+  "app-open": {
+    "files": [
+      "acilis"
+    ],
+    "kind": "synth",
+    "level": -19.5,
+    "duration": 1800,
+    "audible": 1790,
+    "gain": 1,
+    "beats": [
+      200,
+      400,
+      630,
+      860
+    ],
+    "when": "Uygulama açıldı"
+  },
+  "notice": {
+    "files": [
+      "ipucu"
+    ],
+    "kind": "synth",
+    "level": -22.9,
+    "duration": 700,
+    "audible": 684,
+    "gain": 1,
+    "beats": [
+      0,
+      140,
+      280
+    ],
+    "when": "Haber geldi"
+  }
+}

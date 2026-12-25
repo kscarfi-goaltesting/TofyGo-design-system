@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { dealMemoryCards, Grid, MemoryTile, Stack, useMemoryGame, type MemoryCard, type WordName } from '@tofygo/ui';
+import { dealMemoryCards, Grid, MemoryTile, Stack, useMemoryGame, type MemoryCard, type WordName } from '@ds/ui';
 import { words } from '../../media/index.ts';
 import type { Meta, StoryObj } from '../../story.ts';
 

@@ -1,7 +1,7 @@
 ---
 description: "Formda bir gün: elle yazılır ya da takvimden seçilir."
 icon: pen-to-square
-tone: lilac
+tone: calm
 keywords:
   - "DatePicker"
   - "tarih seçici tarih alanı takvim"
@@ -34,7 +34,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 4 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/date-picker--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+[Storybook'ta 5 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/date-picker--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
 ## Ne zaman kullanılır
 
@@ -66,7 +66,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/date-picker/say-what-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/date-picker/say-what-yap.webp" alt="Yap: Ad ve açıklama günün neye yaradığını söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/date-picker/say-what-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/date-picker/say-what-yap.png" alt="Yap: Ad ve açıklama günün neye yaradığını söylüyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Ad ve açıklama günün neye yaradığını söylüyor.
@@ -76,7 +76,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/date-picker/say-what-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/date-picker/say-what-yapma.webp" alt="Yapma: Ad yalnızca &quot;Date&quot;."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/date-picker/say-what-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/date-picker/say-what-yapma.png" alt="Yapma: Ad yalnızca &quot;Date&quot;."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Ad yalnızca "Date".
@@ -90,7 +90,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/date-picker/say-limit-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/date-picker/say-limit-yap.webp" alt="Yap: Cümle hangi günden sonrasının olduğunu yazıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/date-picker/say-limit-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/date-picker/say-limit-yap.png" alt="Yap: Cümle hangi günden sonrasının olduğunu yazıyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Cümle hangi günden sonrasının olduğunu yazıyor.
@@ -100,7 +100,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/date-picker/say-limit-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/date-picker/say-limit-yapma.webp" alt="Yapma: Cümle yalnızca tarihin geçersiz olduğunu söylüyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/date-picker/say-limit-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/date-picker/say-limit-yapma.png" alt="Yapma: Cümle yalnızca tarihin geçersiz olduğunu söylüyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Cümle yalnızca tarihin geçersiz olduğunu söylüyor.
@@ -114,7 +114,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/date-picker/few-choices-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/date-picker/few-choices-yap.webp" alt="Yap: İki hafta arasında parçalı seçim var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/date-picker/few-choices-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/date-picker/few-choices-yap.png" alt="Yap: İki hafta arasında parçalı seçim var."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** İki hafta arasında parçalı seçim var.
@@ -124,7 +124,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/date-picker/few-choices-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/date-picker/few-choices-yapma.webp" alt="Yapma: Hafta seçmek için takvim açılıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/date-picker/few-choices-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/date-picker/few-choices-yapma.png" alt="Yapma: Hafta seçmek için takvim açılıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Hafta seçmek için takvim açılıyor.
@@ -138,7 +138,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/date-picker/no-text-field-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/date-picker/no-text-field-yap.webp" alt="Yap: Tarih kendi alanında duruyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/date-picker/no-text-field-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/date-picker/no-text-field-yap.png" alt="Yap: Tarih kendi alanında duruyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Tarih kendi alanında duruyor.
@@ -148,7 +148,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/date-picker/no-text-field-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/date-picker/no-text-field-yapma.webp" alt="Yapma: Tarih düz yazı alanına yazılıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/date-picker/no-text-field-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/date-picker/no-text-field-yapma.png" alt="Yapma: Tarih düz yazı alanına yazılıyor."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Tarih düz yazı alanına yazılıyor.
@@ -164,7 +164,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/date-picker/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/date-picker/parcalar.webp" alt="DatePicker bileşeninin numaralı parçaları: 1 Ad, 2 Alan, 3 Takvim butonu, 4 Takvim, 5 Sil"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/date-picker/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/date-picker/parcalar.png" alt="DatePicker bileşeninin numaralı parçaları: 1 Ad, 2 Alan, 3 Takvim butonu, 4 Takvim, 5 Sil"></picture></figure>
 
 {% endcolumn %}
 
@@ -207,7 +207,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 | Ne zaman | Ne olur | Token'lar |
 | --- | --- | --- |
-| **Takvim açılınca** | Panel alandan aşağı iner. Dar pencerede alttan gelir. | `motion.open` `motion.sheet` `motion.fade` |
+| **Takvim açılınca** | Panel alandan büyüyerek açılır. Dar pencerede alttan gelir. | `motion.open` `motion.sheet` `motion.fade` |
 | **Gün seçilince** | Panel geldiği yere döner, odak butonda kalır. | `motion.close` |
 | **Azaltılmış harekette** | Panel yerinde belirir. | `motion.reduced` |
 
@@ -219,14 +219,9 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 ```css
 /* Takvim açılınca */
 .date-picker__panel {
-  transition:
-    transform var(--tg-motion-open),
-    opacity var(--tg-motion-fade);
-
-  @starting-style {
-    opacity: 0;
-    transform: translateY(calc(var(--tg-offset-enter) * -1));
-  }
+  animation:
+    tg-rise var(--tg-motion-open) backwards,
+    tg-fade var(--tg-motion-fade) backwards;
 }
 
 /* Gün seçilince */
@@ -298,7 +293,7 @@ import { animate, fade, rise, transitions, useTokens } from '@tofygo/react-nativ
 const t = useTokens(); // bileşenin içinde
 
 // Takvim açılınca
-<Animated.View style={animate([rise(-t.offset.enter), t.motion.open], [fade, t.motion.fade])} />
+<Animated.View style={animate([rise(t.offset.enter), t.motion.open], [fade, t.motion.fade])} />
 
 // Gün seçilince
 <Animated.View
@@ -481,13 +476,15 @@ export default function Example() {
 | `max` | `DayString` |  | Seçilebilen son gün. |
 | `isUnavailable` | `(day: DayString) => boolean` |  | Seçilemeyen günler için `true` döndürür. |
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
+| `name` | `string` |  | Formdaki adı. `Form` hatayı bu ada göre alana götürür; web'de gönderilen değerin de adıdır. |
 | `hideLabel` | `boolean` |  | Etiketi görünmez yapar, ekran okuyucuya bırakır. Yalnızca anlamı çevresinden belli olan alanda. |
 | `description` | `string` |  | Etiketin altındaki kısa açıklama. Yazmaya başlamadan önce okunur. |
 | `message` | `string` |  | Alanın altındaki cümle. `status` ile birlikte sonucu ve ne yapılacağını söyler. |
-| `status` | `'default' \| 'correct' \| 'not-yet'` | `'default'` | Alanın sonucu. Kenar rengiyle birlikte ikon da değişir. |
+| `status` | `'default' \| 'correct' \| 'not-yet' \| 'danger'` | `'default'` | Alanın sonucu. Kenar rengiyle birlikte ikon da değişir. Hata yetişkinde `danger`, çocukta `not-yet` olur. |
 | `optional` | `boolean` |  | Boş bırakılabiliyorsa etiketin yanına "optional" yazar. Zorunlu alan yıldızla işaretlenmez. |
 | `disabled` | `boolean` |  | Şu an kullanılamıyor. Yazısı okunur kalır. |
 | `readOnly` | `boolean` |  | Değer okunur ve kopyalanır, değiştirilmez. |
+| `shape` | `'rounded' \| 'pill'` | `markanın seçtiği biçim` | Köşe biçimi. `pill` iki ucu tam yuvarlak olan haptır. Bir ekranda tek biçim kullanılır, grubun içinde hep grubunki geçerlidir. |
 | `name` | `string` |  | Form gönderilince değerin adı. Form sıfırlanınca alan ilk değerine döner. Yalnızca React. |
 | `form` | `string` |  | Bağlı olduğu formun kimliği, form dışındaysa. Yalnızca React. |
 | `required` | `boolean` |  | Tarayıcının zorunlu alan denetimi. Yalnızca React. |

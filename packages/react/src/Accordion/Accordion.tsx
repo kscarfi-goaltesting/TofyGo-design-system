@@ -1,5 +1,5 @@
 import { createElement } from 'react';
-import { useSections, type AccordionProps as CoreAccordionProps } from '@tofygo/core';
+import { useSections, type AccordionProps as CoreAccordionProps } from '@ds/core';
 import { Icon } from '../Icon/Icon.tsx';
 import { Text } from '../Text/Text.tsx';
 import { cx } from '../internal/cx.ts';
@@ -22,18 +22,18 @@ function Section({ item: { title, content, icon, disabled: off }, level, isOpen,
   const { trigger, panel } = useSection(isOpen, onToggle);
   const { props, presses } = usePress({ onPress: onToggle, inactive: disabled });
   return (
-    <div className="tg-accordion__item">
+    <div className="ds-accordion__item">
       {createElement(
         `h${level}`,
-        { className: 'tg-accordion__heading' },
-        <button {...props} {...trigger} className="tg-accordion__trigger tg-press" aria-disabled={disabled || undefined} data-disabled={disabled || undefined}>
-          {icon && <Icon icon={icon} tone="inherit" playKey={presses} className="tg-accordion__icon" />}
-          <span className="tg-accordion__title">{title}</span>
+        { className: 'ds-accordion__heading' },
+        <button {...props} {...trigger} className="ds-accordion__trigger ds-press" aria-disabled={disabled || undefined} data-disabled={disabled || undefined}>
+          {icon && <Icon icon={icon} tone="inherit" playKey={presses} className="ds-accordion__icon" />}
+          <span className="ds-accordion__title">{title}</span>
           <SectionArrow />
         </button>,
       )}
-      <div {...panel} className="tg-section__panel">
-        <div className="tg-accordion__content">{typeof content === 'string' ? <Text>{content}</Text> : content}</div>
+      <div {...panel} className="ds-section__panel">
+        <div className="ds-accordion__content">{typeof content === 'string' ? <Text>{content}</Text> : content}</div>
       </div>
     </div>
   );
@@ -42,7 +42,7 @@ function Section({ item: { title, content, icon, disabled: off }, level, isOpen,
 export function Accordion({ items, multiple, value, defaultValue, onChange, level = 3, size = 'md', testID, className, id, ref }: AccordionProps) {
   const sections = useSections({ value, defaultValue, onChange, multiple });
   return (
-    <div ref={ref} id={id} className={cx('tg-accordion', className)} data-size={size} data-testid={testID}>
+    <div ref={ref} id={id} className={cx('ds-accordion', className)} data-size={size} data-testid={testID}>
       {items.map((item) => (
         <Section key={item.id} item={item} level={level} isOpen={sections.isOpen(item.id)} onToggle={() => sections.toggle(item.id)} />
       ))}

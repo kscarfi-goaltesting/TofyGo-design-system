@@ -29,9 +29,9 @@ describe('Fieldset', () => {
     );
     await expect.element(getByRole('textbox')).toBeDisabled();
     await expect.element(getByRole('checkbox')).toBeDisabled();
-    expect(container.querySelector('.tg-field__box')).toHaveAttribute('data-disabled');
-    expect(container.querySelector('.tg-button')).toHaveAttribute('data-disabled');
-    await userEvent.click(container.querySelector('.tg-button')!, { force: true });
+    expect(container.querySelector('.ds-field__box')).toHaveAttribute('data-disabled');
+    expect(container.querySelector('.ds-button')).toHaveAttribute('data-disabled');
+    await userEvent.click(container.querySelector('.ds-button')!, { force: true });
     expect(onPress).not.toHaveBeenCalled();
     await expectNoAxeProblems(container);
   });

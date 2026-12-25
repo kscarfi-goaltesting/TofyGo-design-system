@@ -1,0 +1,4 @@
+{
+  "$description": "Varsayılan marka: komutlara ad verilmeyince bu üretilir ve paketlerin içine yazılır.",
+  "default": "tofygo"
+}

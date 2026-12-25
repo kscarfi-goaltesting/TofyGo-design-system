@@ -1,7 +1,7 @@
 ---
 description: "Solda kayıtların listesi, sağda seçilen kaydın ayrıntısı."
 icon: align-left
-tone: paper
+tone: record
 keywords:
   - "SplitView"
   - "bölünmüş görünüm iki sütun liste ayrıntı"
@@ -34,7 +34,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 4 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/split-view--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+[Storybook'ta 5 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/split-view--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
 ## Ne zaman kullanılır
 
@@ -65,7 +65,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/split-view/mark-the-open-one-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/split-view/mark-the-open-one-yap.webp" alt="Yap: Açık olan kayıt listede seçili."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/split-view/mark-the-open-one-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/split-view/mark-the-open-one-yap.png" alt="Yap: Açık olan kayıt listede seçili."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Açık olan kayıt listede seçili.
@@ -75,7 +75,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/split-view/mark-the-open-one-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/split-view/mark-the-open-one-yapma.webp" alt="Yapma: Listede hangisinin açık olduğu belli değil."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/split-view/mark-the-open-one-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/split-view/mark-the-open-one-yapma.png" alt="Yapma: Listede hangisinin açık olduğu belli değil."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Listede hangisinin açık olduğu belli değil.
@@ -89,7 +89,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/split-view/action-with-detail-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/split-view/action-with-detail-yap.webp" alt="Yap: Yazdırma butonu ayrıntının içinde."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/split-view/action-with-detail-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/split-view/action-with-detail-yap.png" alt="Yap: Yazdırma butonu ayrıntının içinde."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Yazdırma butonu ayrıntının içinde.
@@ -99,7 +99,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/split-view/action-with-detail-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/split-view/action-with-detail-yapma.webp" alt="Yapma: Yazdırma butonu listenin altında."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/split-view/action-with-detail-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/split-view/action-with-detail-yapma.png" alt="Yapma: Yazdırma butonu listenin altında."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Yazdırma butonu listenin altında.
@@ -113,7 +113,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/split-view/short-list-name-yap-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/split-view/short-list-name-yap.webp" alt="Yap: Listenin adı kısa: &quot;Class 4B&quot;."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/split-view/short-list-name-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/split-view/short-list-name-yap.png" alt="Yap: Listenin adı kısa: &quot;Class 4B&quot;."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Listenin adı kısa: "Class 4B".
@@ -123,7 +123,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/split-view/short-list-name-yapma-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/split-view/short-list-name-yapma.webp" alt="Yapma: Listenin adı bir cümle."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/split-view/short-list-name-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/split-view/short-list-name-yapma.png" alt="Yapma: Listenin adı bir cümle."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Listenin adı bir cümle.
@@ -139,7 +139,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/split-view/parcalar-koyu.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/split-view/parcalar.webp" alt="SplitView bileşeninin numaralı parçaları: 1 Liste, 2 Satır"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/split-view/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/split-view/parcalar.png" alt="SplitView bileşeninin numaralı parçaları: 1 Liste, 2 Satır"></picture></figure>
 
 {% endcolumn %}
 
@@ -165,7 +165,76 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 ## Hareket
 
-Bu bileşen kıpırdamaz. Göz, ekrandaki asıl harekete kalır.
+| Ne zaman | Ne olur | Token'lar |
+| --- | --- | --- |
+| **Dar kapta satıra basınca** | Ayrıntı satırın sonundan kayar ve belirir. | `motion.slide` `motion.fade` |
+| **Geri dönünce** | Liste satırın başından kayar ve belirir. | `motion.slide` `motion.fade` |
+| **Geniş kapta** | Hareket yoktur; liste de ayrıntı da yerindedir. |  |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="split-view.css" %}
+```css
+/* Dar kapta satıra basınca */
+.split-view__marker {
+  transform: translateX(var(--x));
+  transition: transform var(--tg-motion-slide);
+}
+
+.split-view__content {
+  animation: tg-fade var(--tg-motion-fade) backwards;
+}
+
+/* Geri dönünce */
+.split-view__marker {
+  transform: translateX(var(--x));
+  transition: transform var(--tg-motion-slide);
+}
+
+.split-view__content {
+  animation: tg-fade var(--tg-motion-fade) backwards;
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { animate, fade, transition, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Dar kapta satıra basınca
+<Animated.View
+  style={[
+    { transform: [{ translateX: x }] },
+    transition(t.motion.slide, 'transform'),
+  ]}
+/>
+
+<Animated.View style={animate([fade, t.motion.fade])} />
+
+// Geri dönünce
+<Animated.View
+  style={[
+    { transform: [{ translateX: x }] },
+    transition(t.motion.slide, 'transform'),
+  ]}
+/>
+
+<Animated.View style={animate([fade, t.motion.fade])} />
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -306,8 +375,8 @@ export default function Example() {
 
 | Prop | Tip | Varsayılan | Ne yapar |
 | --- | --- | --- | --- |
-| `list` (zorunlu) | `ReactNode` |  | Liste sütunu. |
-| `detail` (zorunlu) | `ReactNode` |  | Seçilenin ayrıntısı. |
+| `list` (zorunlu) | `ReactNode` |  | Baştaki sütun, çoğunlukla ListItem satırları. Dar kapta tek başına durur. |
+| `detail` (zorunlu) | `ReactNode` |  | Listede seçilen satırın içeriği. Dar kapta listenin yerine geçer, üstünde geri butonu olur. |
 | `listLabel` (zorunlu) | `string` |  | Listenin adı. Ekran okuyucu bölgeyi bununla bulur. |
 | `detailLabel` (zorunlu) | `string` |  | Ayrıntı sütununun adı. Ekran okuyucu okur. |
 | `showDetail` (zorunlu) | `boolean` |  | Dar kapta hangisi görünsün? Geniş kapta ikisi de görünür. |
@@ -346,7 +415,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `size.content.default`
+Doğrudan okuduğu anlamsal değerler: `motion.fade` `motion.slide` `offset.enter` `size.content.default`
 
 ## Yakın bileşenler
 

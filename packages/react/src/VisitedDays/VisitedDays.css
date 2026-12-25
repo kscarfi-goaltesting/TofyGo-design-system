@@ -1,30 +1,30 @@
-.tg-visited-days {
+.ds-visited-days {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--tg-space-sm);
+  gap: var(--ds-space-sm);
   min-inline-size: 0;
-  --_spot: var(--tg-visited-days-spot-md);
-  --_paw: var(--tg-visited-days-paw-md);
-  --_gap: var(--tg-visited-days-gap);
-  --_sway: var(--tg-visited-days-sway-md);
+  --_spot: var(--ds-visited-days-spot-md);
+  --_emblem: var(--ds-visited-days-emblem-md);
+  --_gap: var(--ds-visited-days-gap);
+  --_sway: var(--ds-visited-days-sway-md);
 }
 
-.tg-visited-days:where([data-size='lg']) {
-  --_spot: var(--tg-visited-days-spot-lg);
-  --_paw: var(--tg-visited-days-paw-lg);
-  --_sway: var(--tg-visited-days-sway-lg);
+.ds-visited-days:where([data-size='lg']) {
+  --_spot: var(--ds-visited-days-spot-lg);
+  --_emblem: var(--ds-visited-days-emblem-lg);
+  --_sway: var(--ds-visited-days-sway-lg);
 }
 
-.tg-visited-days__total {
+.ds-visited-days__total {
   margin: 0;
-  color: var(--tg-text-default);
-  font: var(--tg-type-body-strong);
+  color: var(--ds-text-default);
+  font: var(--ds-type-body-strong);
 }
 
-.tg-visited-days__week {
+.ds-visited-days__week {
   display: grid;
   /* Yer yazıyla birlikte büyür; yazı iki katına çıkınca gün adları sığmaz, sıra alta iner */
-  grid-template-columns: repeat(auto-fill, minmax(max(var(--tg-visited-days-least), calc((100% - 6 * var(--_gap)) / 7)), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(max(var(--ds-visited-days-least), calc((100% - 6 * var(--_gap)) / 7)), 1fr));
   gap: var(--_gap);
   max-inline-size: calc(7 * var(--_spot) + 6 * var(--_gap));
   margin: 0;
@@ -32,64 +32,64 @@
   list-style: none;
 }
 
-.tg-visited-days__day {
+.ds-visited-days__day {
   position: relative;
   display: grid;
-  gap: var(--tg-visited-days-text-gap);
+  gap: var(--ds-visited-days-text-gap);
   align-content: start;
   justify-items: center;
   min-inline-size: 0;
-  --_empty: var(--tg-visited-days-empty);
-  --_full: var(--tg-visited-days-full);
+  --_empty: var(--ds-visited-days-empty);
+  --_full: var(--ds-visited-days-full);
 }
 
 /* Kenarın payı her günde ayrılır, kenarın kendisi yalnızca bugünde çizilir. Saydam kenar zorunlu renkte yedi günde de görünürdü. */
-.tg-visited-days__spot {
+.ds-visited-days__spot {
   display: grid;
   place-items: center;
   inline-size: 100%;
-  padding: var(--tg-line-width-control);
+  padding: var(--ds-line-width-control);
   aspect-ratio: 1;
-  border-radius: var(--tg-radius-full);
+  border-radius: var(--ds-radius-full);
 }
 
 /* Bugünün boş yeri, basılmamış damga gibi kesik çizgiyle bekler. */
-.tg-visited-days__day:where([data-today]:not([data-visited])) .tg-visited-days__spot {
+.ds-visited-days__day:where([data-today]:not([data-visited])) .ds-visited-days__spot {
   padding: 0;
-  border: var(--tg-line-width-control) dashed var(--tg-visited-days-today);
+  border: var(--ds-line-width-control) dashed var(--ds-visited-days-today);
 }
 
 /* Sol ayak, sağ ayak: izler yürüyen bir yol gibi dizilir. */
-.tg-visited-days__paw {
-  inline-size: min(100%, var(--_paw));
+.ds-visited-days__emblem {
+  inline-size: min(100%, var(--_emblem));
   transform: translateY(var(--_sway));
 }
 
-.tg-visited-days__day:where(:nth-child(even)) .tg-visited-days__paw {
+.ds-visited-days__day:where(:nth-child(even)) .ds-visited-days__emblem {
   transform: translateY(calc(var(--_sway) * -1));
 }
 
-.tg-visited-days__day:where([data-today]:not([data-visited])) .tg-visited-days__paw {
+.ds-visited-days__day:where([data-today]:not([data-visited])) .ds-visited-days__emblem {
   inline-size: 60%;
   transform: none;
 }
 
-.tg-visited-days__day:where([data-visited]) .tg-paw__full {
+.ds-visited-days__day:where([data-visited]) .ds-emblem__full {
   opacity: 1;
 }
 
-.tg-visited-days__day:where([data-new]) .tg-paw {
+.ds-visited-days__day:where([data-new]) .ds-emblem {
   animation:
-    tg-settle var(--tg-motion-place) both,
-    tg-fade var(--tg-motion-fade) both;
+    ds-settle var(--ds-motion-place) both,
+    ds-fade var(--ds-motion-fade) both;
 }
 
-.tg-visited-days__name {
-  color: var(--tg-text-soft);
-  font: var(--tg-type-helper);
+.ds-visited-days__name {
+  color: var(--ds-text-soft);
+  font: var(--ds-type-helper);
 }
 
-.tg-visited-days__day:where([data-today]) .tg-visited-days__name {
-  color: var(--tg-text-default);
-  font: var(--tg-type-helper-strong);
+.ds-visited-days__day:where([data-today]) .ds-visited-days__name {
+  color: var(--ds-text-default);
+  font: var(--ds-type-helper-strong);
 }

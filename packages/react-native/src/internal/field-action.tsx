@@ -1,9 +1,10 @@
 import { StyleSheet } from 'react-native';
-import type { ControlSize } from '@tofygo/core';
-import type { IconData } from '@tofygo/icons';
+import type { ControlSize } from '@ds/core';
+import type { IconData } from '@ds/icons';
 import { Icon } from '../Icon/Icon.tsx';
-import { useTokens } from '../TofyProvider/context.ts';
+import { useTokens } from '../AppProvider/context.ts';
 import { InkContext } from './ink.ts';
+import { usePill } from './pill.ts';
 import { PressBox } from './press.tsx';
 
 export interface FieldActionProps {
@@ -25,8 +26,9 @@ export function FieldAction({ icon, label, onPress, size, look = 'quiet', at = '
   const { quiet, step, disabled } = t.fieldAction;
   const edge = t.lineWidth.control + t.fieldAction.inset[size];
   const side = t.field.height[size] - edge * 2;
-  // Zemini görünen buton kutunun kenarına eşit payla oturur. Sessiz butonda ikon hizalanır: alt alta duran alanlarda hepsi aynı çizgidedir.
-  const pull = look === 'step' ? edge - t.field.padding[size] : (t.size.icon.sm - side) / 2;
+  const { pill, radius, room } = usePill(undefined, t.field.height[size], t.field.radius[size]);
+  // Zemini görünen buton kutunun kenarına eşit payla oturur; hapın ucunda hepsi öyledir. Köşeli kutuda sessiz butonun ikonu hizalanır: alt alta duran alanlarda ikonlar aynı çizgidedir.
+  const pull = look === 'step' || pill ? edge - t.field.padding[size] - room : (t.size.icon.sm - side) / 2;
   // Arkasından buton geliyorsa 48 px'lik iki dokunma alanının arasında da boşluk kalır.
   const margin = { start: { marginStart: pull }, middle: { marginEnd: t.size.touch - side + t.offset.touch - t.field.gap }, end: { marginEnd: pull } }[at];
   const fill = look === 'quiet' ? 'transparent' : inactive ? disabled.fill : step.fill;
@@ -36,7 +38,7 @@ export function FieldAction({ icon, label, onPress, size, look = 'quiet', at = '
       inactive={inactive}
       aria-label={label}
       pressedFill={look === 'quiet' ? quiet.pressed : step.pressed}
-      radius={t.field.radius[size] - edge}
+      radius={radius - edge}
       touch={{ width: side, height: side }}
       style={[styles.box, { width: side, height: side, backgroundColor: fill }, margin]}
     >

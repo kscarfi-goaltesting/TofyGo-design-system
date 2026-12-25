@@ -1,4 +1,4 @@
-import { createToastQueue, type ToastContent } from '@tofygo/core';
+import { createToastQueue, type ToastContent } from '@ds/core';
 import { act } from 'react';
 import { userEvent } from 'vitest/browser';
 import { describe, expect, it, vi } from 'vitest';
@@ -15,13 +15,13 @@ const settled = () => expect.poll(() => document.getAnimations().length, { timeo
 
 describe('Toast', () => {
   it('gösterilince üstte belirir, okuyucuya söylenir ve ses verir', async () => {
-    const { getByRole, getByText, onSound } = await render(<ToastProvider><Save /></ToastProvider>);
+    const { getByRole, getByText, play } = await render(<ToastProvider><Save /></ToastProvider>);
     await userEvent.click(getByRole('button', { name: 'Save' }));
     await expect.element(getByRole('region', { name: 'Messages' })).toBeVisible();
     await expect.element(getByRole('status')).toHaveTextContent('Done: Report saved');
-    expect(onSound).toHaveBeenCalledWith('notification');
+    expect(play).toHaveBeenCalledWith('notice');
     await settled();
-    expect(getByText('Report saved', { exact: true }).element().closest('.tg-toast')!.getBoundingClientRect().top).toBeLessThan(40);
+    expect(getByText('Report saved', { exact: true }).element().closest('.ds-toast')!.getBoundingClientRect().top).toBeLessThan(40);
     await expectNoAxeProblems(document.body);
   });
 
@@ -44,11 +44,11 @@ describe('Toast', () => {
     await userEvent.click(save);
     const close = getByRole('button', { name: 'Close' });
     await expect.element(close).toBeVisible();
-    expect(document.querySelectorAll('.tg-toast')).toHaveLength(1);
+    expect(document.querySelectorAll('.ds-toast')).toHaveLength(1);
     (close.element() as HTMLElement).focus();
     await userEvent.keyboard('{Escape}');
     await expect.element(save).toHaveFocus();
-    await expect.poll(() => document.querySelector('.tg-toasts[data-exiting]')).toBeNull();
+    await expect.poll(() => document.querySelector('.ds-toasts[data-exiting]')).toBeNull();
     await expect.element(getByText('Report saved', { exact: true })).toBeVisible();
     await userEvent.click(getByRole('button', { name: 'Close' }));
     await expect.element(getByText('Report saved', { exact: true })).not.toBeInTheDocument();
@@ -73,7 +73,7 @@ describe('Toast', () => {
       const content = { title: 'Word taken out', action: { label: 'Bring it back', onPress: () => {} } };
       await render(<ToastProvider queue={queue}><button>page</button></ToastProvider>);
       await act(async () => void queue.show(content));
-      const button = () => [...document.querySelectorAll<HTMLElement>('.tg-toast button')].find((one) => one.textContent === 'Bring it back')!;
+      const button = () => [...document.querySelectorAll<HTMLElement>('.ds-toast button')].find((one) => one.textContent === 'Bring it back')!;
       await act(async () => button().focus());
       await act(async () => button().blur());
       await act(async () => vi.advanceTimersByTime(60_000));
@@ -90,11 +90,28 @@ describe('Toast', () => {
     }
   });
 
+  it('hata okunup kapatılana kadar durur; uygulama süre verdiyse o geçerlidir', async () => {
+    const failed = { title: 'The report was not saved', tone: 'danger' } as const;
+    const queue = createToastQueue<ToastContent>();
+    const pause = vi.spyOn(queue, 'pause');
+    const { getByText } = await render(<ToastProvider queue={queue}>page</ToastProvider>, { audience: 'adult' });
+    await act(async () => void queue.show(failed));
+    await expect.element(getByText(failed.title, { exact: true })).toBeVisible();
+    expect(pause).toHaveBeenCalledWith('focus');
+    await act(async () => queue.clear());
+    await expect.element(getByText(failed.title, { exact: true })).not.toBeInTheDocument();
+    pause.mockClear();
+    await act(async () => void queue.show(failed, { duration: 60_000 }));
+    await expect.element(getByText(failed.title, { exact: true })).toBeVisible();
+    expect(pause).not.toHaveBeenCalled();
+    await act(async () => queue.clear());
+  });
+
   it('yukarı itilince gider', async () => {
     const queue = createToastQueue<ToastContent>();
     await render(<ToastProvider queue={queue}>Page</ToastProvider>);
     queue.show({ title: 'Report saved' }, { duration: null });
-    const box = () => document.querySelector('.tg-toasts__hold')!;
+    const box = () => document.querySelector('.ds-toasts__hold')!;
     await expect.poll(box).not.toBeNull();
     await settled();
     const { left, top } = box().getBoundingClientRect();

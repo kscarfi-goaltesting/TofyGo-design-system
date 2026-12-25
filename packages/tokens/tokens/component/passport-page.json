@@ -11,6 +11,11 @@
       "$description": "Bu genişlikteki sayfada damga en büyük boyundadır",
       "$value": "{breakpoint.lg}"
     },
+    "wide-few": {
+      "$type": "dimension",
+      "$description": "En çok dört damgalı sayfada o genişlik: damgalar ikişer durur ve büyür",
+      "$value": "{breakpoint.md}"
+    },
     "fill": {
       "$type": "number",
       "$description": "Damga kendi yerinin en çok bu kadarını doldurur; kalanında elle basılmış gibi kayar",
@@ -107,7 +112,7 @@
     },
     "pressed": {
       "$type": "color",
-      "$value": "{tone.paper.paw}"
+      "$value": "{tone.record.emblem}"
     },
     "new": {
       "$type": "color",

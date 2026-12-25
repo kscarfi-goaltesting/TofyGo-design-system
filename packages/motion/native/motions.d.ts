@@ -1,15 +1,15 @@
-import type { TofyMotion } from '@tofygo/core';
-import type { PawMotion } from '@tofygo/motion';
+import type { CharacterMotion } from '@ds/brand/names';
+import type { EmblemMotion } from '@ds/motion';
 
 /** `<LottieView source>` içine olduğu gibi konur. Cihazda paketlenmiş dosyanın numarası, web'de adresidir. */
 export type NativeSource = number | { readonly uri: string };
 
 /**
- * Tofy'nin hareketleri, `.lottie`. Metro'nun bu uzantıyı tanıması gerekir: `@tofygo/motion/metro`.
+ * Karakterin hareketleri, `.lottie`. Metro'nun bu uzantıyı tanıması gerekir: `@ds/motion/metro`.
  * Azaltılmış harekette aynı dosya en anlamlı karesinde durur:
- * `<LottieView source={tofyMotionSources[m]} autoPlay={false} progress={info.stillFrame / info.frames} />`
+ * `<LottieView source={characterMotionSources[m]} autoPlay={false} progress={info.stillFrame / info.frames} />`
  */
-export declare const tofyMotionSources: Readonly<Record<TofyMotion, NativeSource>>;
+export declare const characterMotionSources: Readonly<Record<CharacterMotion, NativeSource>>;
 
-/** Dört parmak, bekleme ve damga basışı, `.lottie`. */
-export declare const pawMotionSources: Readonly<Record<PawMotion, NativeSource>>;
+/** Dört parçanın dolması, bekleme ve damga basışı, `.lottie`. */
+export declare const emblemMotionSources: Readonly<Record<EmblemMotion, NativeSource>>;

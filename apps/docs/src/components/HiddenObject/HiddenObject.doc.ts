@@ -11,10 +11,10 @@ export default {
   anatomy: {
     story: 'Default',
     parts: [
-      { name: 'Sahne', selector: '.tg-hidden-object__scene', text: 'Her yerine dokunulur. İmleç nesnenin yerini ele vermez.' },
-      { name: 'Cümle', selector: '.tg-hidden-object__line', text: 'Aranan nesneyi, ipucunu ya da bulunanı söyler.' },
-      { name: 'Kalan', selector: '.tg-hidden-object__remaining', text: 'Bulunacak nesne sayısı.' },
-      { name: 'Nesne listesi', selector: '.tg-hidden-object__list', text: 'Kelimeler. Klavye ve ekran okuyucu oyunu buradan oynar.' },
+      { name: 'Sahne', selector: '.ds-hidden-object__scene', text: 'Her yerine dokunulur. İmleç nesnenin yerini ele vermez.' },
+      { name: 'Cümle', selector: '.ds-hidden-object__line', text: 'Aranan nesneyi, ipucunu ya da bulunanı söyler.' },
+      { name: 'Kalan', selector: '.ds-hidden-object__remaining', text: 'Bulunacak nesne sayısı.' },
+      { name: 'Nesne listesi', selector: '.ds-hidden-object__list', text: 'Kelimeler. Klavye ve ekran okuyucu oyunu buradan oynar.' },
     ],
   },
   rules: [
@@ -56,5 +56,5 @@ export default {
     says: ['A ferry by the sea. A tea stand, image', 'Find the teapot.', 'teapot, button, current', 'Look here for the teapot, button', 'You found the teapot.'],
     notes: ['Sahne fare ve parmak içindir; aynı işin tamamı listeden yapılır.', 'Nesnenin adı İngilizce, çevresindeki cümle arayüzün dilinde okunur. Native’de ad tek dil taşır.', 'Halka koyu ve renkli iki çizgidir, her zeminde görünür.', 'Tofy süstür, ekran okuyucu onu atlar.'],
   },
-  related: ['TofyStage', 'MatchPair', 'GameCard', 'Image'],
+  related: ['CharacterStage', 'MatchPair', 'GameCard', 'Image'],
 } satisfies ComponentDoc;

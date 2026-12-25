@@ -1,4 +1,4 @@
-import { clampNumber, formatNumber, useControllableState, useLocale, sliderLimits, type SliderProps as CoreSliderProps } from '@tofygo/core';
+import { clampNumber, formatNumber, useControllableState, useLocale, sliderLimits, type SliderProps as CoreSliderProps } from '@ds/core';
 import { useDisabled } from '../internal/disabled.ts';
 import { SliderBox } from '../internal/slider.tsx';
 import type { WebFieldProps, WebProps } from '../internal/web-props.ts';

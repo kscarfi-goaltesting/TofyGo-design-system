@@ -1,8 +1,9 @@
 import { Dimensions, StyleSheet } from 'react-native';
 import { fireEvent, userEvent } from '@testing-library/react-native';
-import { useAnswerFlow } from '@tofygo/core';
+import { useAnswerFlow } from '@ds/core';
 import { render } from '../../test/render.tsx';
 import { FeedbackBar } from '../FeedbackBar/FeedbackBar.tsx';
+import { Grid } from '../Grid/Grid.tsx';
 import { AnswerGroup } from './AnswerGroup.tsx';
 
 const user = userEvent.setup();
@@ -30,12 +31,21 @@ function Question({ onNext }: { onNext?: () => void }) {
 }
 
 describe('AnswerGroup', () => {
+  it('ızgaranın gözünde bütün eni kaplar: şıklar yazıları kadar daralmaz', async () => {
+    const { getByLabelText } = await render(
+      <Grid maxColumns={2} itemWidth="sm">
+        <AnswerGroup label="Which one says meow?" options={options} answer="cat" />
+      </Grid>,
+    );
+    expect(getByLabelText('Which one says meow?')).toHaveStyle({ flex: 1, minWidth: 0 });
+  });
+
   it('dokunuş cevaptır; doğru şık işaretlenir ve sonuç söylenir', async () => {
-    const { getByRole, getByText, onSound } = await render(<Question />);
+    const { getByRole, getByText, play } = await render(<Question />);
     await user.press(getByRole('radio', { name: 'a cat' }));
     expect(getByRole('radio', { name: /a cat/ })).toBeChecked();
     expect(getByText('Yes! That’s the one.')).toBeOnTheScreen();
-    expect(onSound).toHaveBeenCalledWith('correct');
+    expect(play).toHaveBeenCalledWith('correct');
   });
 
   it('ilk yanlışta doğru şık açılmaz, denenmiş şık bir daha seçilmez', async () => {
@@ -69,5 +79,26 @@ describe('AnswerGroup', () => {
     }
     expect(widths).toEqual([163, 342]);
     size.mockRestore();
+  });
+
+  it('dört kart ikişer durur, geniş kapta tek sıra olur; çizim kartla birlikte büyür', async () => {
+    const window = jest.spyOn(Dimensions, 'get').mockReturnValue({ width: 1280, height: 800, scale: 2, fontScale: 1 });
+    const four = (['apple', 'ball', 'bus', 'hat'] as const).map((word) => ({ value: word, label: word, word }));
+    const seen: unknown[] = [];
+    for (const [width, choices] of [[342, four], [680, four], [680, four.slice(0, 3)], [1232, four]] as const) {
+      const { getByRole, getByLabelText, unmount } = await render(<AnswerGroup label="Which one can you eat?" options={choices} answer="apple" layout="grid" />);
+      await fireEvent(getByLabelText('Which one can you eat?'), 'layout', { nativeEvent: { layout: { x: 0, y: 0, width, height: 400 } } });
+      const card = getByRole('radio', { name: 'apple' });
+      const art = JSON.stringify(card.toJSON()).match(/"maxWidth":"100%"[^}]*"height":(\d+)|"height":(\d+),"maxWidth":"100%"/);
+      seen.push([Math.round(width / (StyleSheet.flatten(card.props.style).width as number)), Number(art?.[1] ?? art?.[2])]);
+      await unmount();
+    }
+    expect(seen).toEqual([
+      [2, 96],
+      [2, 160],
+      [3, 110],
+      [4, 158],
+    ]);
+    window.mockRestore();
   });
 });

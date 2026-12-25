@@ -8,7 +8,7 @@ Pakette 225 ikon var. Hepsi dolu lekedir, tek renktir ve en küçük boyu 24 px'
 | Solar Bold | 156 | Markada karşılığı olmayan genel işler |
 | Yeni çizim | 49 | Solar'da olmayan ya da ince kalan işaretler: ok, artı, arama, mikrofon, pati izi, pasaport damgası |
 
-Bütün ikonlar tek sayfada: [açık tema](../packages/icons/sheets/ikonlar-acik.png), [koyu tema](../packages/icons/sheets/ikonlar-koyu.png).
+Bütün ikonları açık ve koyu temada tek sayfaya basmak için: `pnpm icons:sheet`.
 
 ## Kullanım
 
@@ -52,7 +52,7 @@ Dokuz hareket var. Hepsi en çok 420 ms sürer ve bir kez oynar. Azaltılmış h
 
 Hareketin verisi `packages/icons/src/motion.ts` içindedir. İki kütüphane de aynı veriyi okur.
 
-60 ikonun kendi başına oynayan dosyası da var: `packages/icons/svg/live/`. İçinde betik yoktur, en çok 5 saniye oynar ve durur. Sayfaya şöyle koy:
+60 ikonun kendi başına oynayan dosyası da var: `packages/icons/generated/svg/live/`. İçinde betik yoktur, en çok 5 saniye oynar ve durur. Sayfaya şöyle koy:
 
 ```html
 <picture>
@@ -74,11 +74,11 @@ pnpm icons:add bell-bing Reminder --kategori device --tr "hatırlatma" --en "rem
 **Yoksa** şablon aç, çiz, denetle:
 
 ```bash
-pnpm icons:new paw-trail --kategori travel --tr "pati izi" --en "paw trail"
+pnpm icons:new emblem-trail --kategori travel --tr "pati izi" --en "paw trail"
 ```
 
 ```bash
-pnpm icons:check paw-trail
+pnpm icons:check emblem-trail
 ```
 
 ```bash
@@ -87,7 +87,7 @@ pnpm icons:build
 
 `icons:new` bir tarif dosyası açar. Tarifte hazır parçalar vardır: Solar'ın köşesi, markanın pati ve damga biçimi, kalın çizgi, yay. Figma'da çizdiysen `--svg` ekle ve açılan dosyanın üstüne yaz.
 
-`icons:check` kuralları denetler, sonra bir görüntü basar. Görüntüde ikonun, en yakın 12 Solar ikonuyla 24 px'te yan yana durur. Örnekler: [pati izi](../packages/icons/sheets/paw-trail.png), [pasaport damgası](../packages/icons/sheets/passport-stamp.png).
+`icons:check` kuralları denetler, sonra bir görüntü basar. Görüntüde ikonun, en yakın 12 Solar ikonuyla 24 px'te yan yana durur. Görüntü `packages/icons/sheets/` klasörüne yazılır.
 
 Testten geçmek yetmez, görüntüye bak: 24 px'te ne olduğu anlaşılıyor mu?
 

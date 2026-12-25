@@ -12,10 +12,10 @@ export default {
   anatomy: {
     story: 'WithDescriptions',
     parts: [
-      { name: 'Soru', selector: '.tg-field__label', text: 'Grubun adıdır.' },
-      { name: 'Yuvarlak', selector: '.tg-choice-box', text: 'Seçilince dolar ve içine nokta gelir.' },
-      { name: 'Seçenek', selector: '.tg-choice__label', text: 'Satırın tamamı basılır.' },
-      { name: 'Açıklama', selector: '.tg-choice__description', text: 'İsteğe bağlı. İki seçeneğin farkını söyler.' },
+      { name: 'Soru', selector: '.ds-field__label', text: 'Grubun adıdır.' },
+      { name: 'Yuvarlak', selector: '.ds-choice-box', text: 'Seçilince dolar ve içine nokta gelir.' },
+      { name: 'Seçenek', selector: '.ds-choice__label', text: 'Satırın tamamı basılır.' },
+      { name: 'Açıklama', selector: '.ds-choice__description', text: 'İsteğe bağlı. İki seçeneğin farkını söyler.' },
     ],
   },
   rules: [
@@ -28,7 +28,7 @@ export default {
     { topic: 'Boş hâl', text: '`value={null}` hiçbirini seçmez. Seçildikten sonra kişi boşaltamaz.' },
     { topic: 'Dar kap', text: 'Yatay dizi sığarsa tek satırdır, sığmazsa hepsi alt alta iner. Bir satırda iki, altında bir seçenek kalmaz.' },
     { topic: 'Uzun metin', text: 'Alt satıra iner. Yuvarlak ilk satırın hizasında kalır.' },
-    { topic: 'Hata hâli', text: '`message` grubun altına gelir. `not-yet` seçimin tamamını çerçeveler, `correct` yalnızca seçileni yeşile boyar. Seçim silinmez.' },
+    { topic: 'Hata hâli', text: '`message` grubun altına gelir. `not-yet` ve `danger` seçimin tamamını çerçeveler, `correct` yalnızca seçileni yeşile boyar. Seçim silinmez.' },
   ],
   motion: {
     story: 'Default',

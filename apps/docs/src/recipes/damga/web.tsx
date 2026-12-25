@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { loadStamp, svgToUrl } from '@tofygo/art';
+import { loadStamp, svgToUrl } from '@ds/art';
 import './web.css';
 
 export default function StampPress() {

@@ -1,4 +1,4 @@
-import { getTokens } from '@tofygo/tokens/native';
+import { getTokens } from '@ds/tokens/native';
 import { StyleSheet, Text } from 'react-native';
 import { render } from '../../test/render.tsx';
 import { Flip } from './flip.tsx';

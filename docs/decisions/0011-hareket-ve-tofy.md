@@ -24,7 +24,7 @@ Marka kitabı hareket konusunda net, ama dört yerde kurallar birbirine sığmı
 
 **Görev dosyasındaki 900 ve 1500 ms, Tofy'nin hareketinin süresi sayılır.** Bu yüzden toplam ondan uzundur. Çocuk beklemez: buton çubukla gelir ve ilk andan başlayarak dokunulur.
 
-İki seçenek daha var: Tofy'nin hareketini kısaltmak ya da çubukla üst üste bindirmek. Üçü DUR 2'de ekranda gösterilecek.
+İki seçenek daha vardı: Tofy'nin hareketini kısaltmak ya da çubukla üst üste bindirmek. İlki markanın çizimini bozar, ikincisi aynı anda iki büyük hareket demektir.
 
 **Cevap dokunuşla, fareyle, Boşluk ya da Enter ile verilir.** Ayrı bir "kontrol et" butonu yoktur.
 
@@ -42,7 +42,7 @@ Marka kitabı hareket konusunda net, ama dört yerde kurallar birbirine sığmı
 
 **Yüklemede Tofy yok, yalnızca dört parmak dolar.** Marka orada yürüyen Tofy'yi de gösteriyor (`tofygo-hareket-ses-tr.md:61`). Ama o hareketin dosyası 123 KB; bekleme göstergesi kendi dosyasını bekletmemeli.
 
-*Ek, 24 Aralık 2026:* Çocuğun tam ekran beklemesinde (`LoadingPaws` `lg`) Tofy valiziyle **durur**. Hareket dosyası değil, tek pozdur; kıpırdayan yalnızca dört parmaktır. Küçük boylarda ve yetişkin ekranında Tofy yoktur.
+*Ek, 24 Aralık 2026:* Çocuğun tam ekran beklemesinde (`LoadingState` `lg`) Tofy valiziyle **durur**. Hareket dosyası değil, tek pozdur; kıpırdayan yalnızca dört parmaktır. Küçük boylarda ve yetişkin ekranında Tofy yoktur.
 
 **Bağlantı kopunca Tofy görünmez.** Bu temkinli olan seçenek: çocuk sorunu ona bağlamasın. Boş ekranda durabilir; kitap buna izin veriyor (`tofygo-marka-tr.md:960`).
 
@@ -52,11 +52,11 @@ Marka kitabı hareket konusunda net, ama dört yerde kurallar birbirine sığmı
 
 **Azaltılmış harekette arayüz son durumuna geçer, Tofy en anlamlı karesine.** Görev dosyası "son kare" diyor. Ama tek seferlik hareketler aynı duruşta bitiyor; son kare "doğru" ile "henüz değil"i aynı gösterirdi. Kitap da "Hareketin en anlamlı karesi" istiyor. İkisi de 150 ms'lik `opacity` ile belirir.
 
-**Nefes durdurulabilir.** Metin okunan ekranda Tofy bir turdan (4 sn) sonra durur. `TofyStage` ayrıca `paused` alır (WCAG 2.2.2).
+**Nefes durdurulabilir.** Metin okunan ekranda Tofy bir turdan (4 sn) sonra durur. `CharacterStage` ayrıca `paused` alır (WCAG 2.2.2).
 
 ## Teknik
 
-- `TofyStage` web'de de Lottie kullanır. Oynatıcı `lottie-web`'in hafif sürümüdür ve paketle gelir; çalışırken dış adresten bir şey indirilmez. Markanın iskelet koduyla karşılaştırması ve sonucu [0013](0013-tofy-oynatici.md) kaydındadır.
+- `CharacterStage` web'de de Lottie kullanır. Oynatıcı `lottie-web`'in hafif sürümüdür ve paketle gelir; çalışırken dış adresten bir şey indirilmez. Markanın iskelet koduyla karşılaştırması ve sonucu [0013](0013-tofy-oynatici.md) kaydındadır.
 - **Dört parmak ve damga Lottie değil, SVG'dir.** Dört parmağın rengi token'dan gelir. Damga marka dosyasındaki çizimdir, rengi değişmez. Native'de ikisini de Reanimated oynatır.
 - Basılı ton ve dolu parmak, ayrı bir katmanın `opacity` değeriyle gelir. Böylece yalnızca `transform` ve `opacity` canlanır.
 - Tofy dosyalarında yol biçimi canlanır. Bu dosyalar yukarıdaki kuralın yazılı istisnasıdır.
@@ -81,7 +81,7 @@ Dosya adı markanınkidir, değişmez. Prop değeri İngilizcedir; eşleme `core
 |---|---|---|
 | `merhaba` | `hello` | Karşılama |
 | `giris` | `peek-in` | Kart, hikâye ve boş ekran kenarı |
-| `nefes` | `breathe` | `TofyStage`, iki hareket arasında en az 400 ms |
+| `nefes` | `breathe` | `CharacterStage`, iki hareket arasında en az 400 ms |
 | `dinle` | `listen` | Ses çalarken; soru ve şık görünmeyen yerde |
 | `konus` | `speak` | Aynı yerlerde; kayıtlı İngilizce cümleyle başlar ve biter |
 | `goster` | `point` | Aynı yerlerde; sıradaki adımı ya da ilk kez görülen butonu gösterir |
@@ -100,7 +100,7 @@ Uzun sessizlikte Tofy gelmez, çünkü cevap henüz verilmemiştir. "Take your t
 
 ## Denetim
 
-- `TofyStage` sahneyi kendisi kilitler. İkinci bir Tofy açılırsa geliştirme modunda uyarı verir ve ilki durur.
+- `CharacterStage` sahneyi kendisi kilitler. İkinci bir Tofy açılırsa geliştirme modunda uyarı verir ve ilki durur.
 - Her soru durumunda dolu sarı zemin sayısı ekran görüntüsünde ölçülür; kenar, ikon ve odak halkası sayılmaz.
 - Yarıda kesme testi: hareketin her karesinde dokununca son durum gelir.
 - Azaltılmış harekette yalnızca 150 ms'lik `opacity` oynar.

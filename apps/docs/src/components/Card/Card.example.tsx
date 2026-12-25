@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { ReadingIcon, SpeakingIcon } from '@tofygo/icons';
-import { Card, Grid, Heading, Icon, Stack, Text } from '@tofygo/ui';
+import { ReadingIcon, SpeakingIcon } from '@ds/icons';
+import { Card, Grid, Heading, Icon, Stack, Text } from '@ds/ui';
 
 const skills = [
   { id: 'reading', name: 'Reading', text: 'Short stories', icon: ReadingIcon },

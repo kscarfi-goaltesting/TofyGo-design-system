@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { passwordFieldSizes } from '@tofygo/core';
-import { Grid, PasswordField } from '@tofygo/ui';
+import { passwordFieldSizes } from '@ds/core';
+import { Grid, PasswordField } from '@ds/ui';
+import { inPill } from '../../pill.tsx';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const rulesOf = (text: string) => [
@@ -13,6 +14,7 @@ const meta = {
   title: 'Bileşenler/Form/PasswordField',
   component: PasswordField,
   args: { label: 'Password', defaultValue: 'example-text' },
+  parameters: { audience: 'adult' },
 } satisfies Meta<typeof PasswordField>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -34,10 +36,13 @@ export const Overview: Story = {
         <PasswordField key={size} label={`Size ${size}`} size={size} defaultValue="example-text" />
       ))}
       <PasswordField label="New password" purpose="new" description="You use it only on the parent page." defaultValue="two trains" rules={rulesOf('two trains')} />
-      <PasswordField label="Not yet" status="not-yet" message="This is not your password. Try again." defaultValue="example" />
+      <PasswordField label="Needs a change" status="danger" message="This is not your password. Try again." defaultValue="example" />
       <PasswordField label="Correct" status="correct" message="Your new password is ready." defaultValue="example-text" />
       <PasswordField label="Read only" readOnly defaultValue="example-text" />
       <PasswordField label="Disabled" disabled defaultValue="example-text" />
     </Grid>
   ),
 };
+
+/** Genel bakışın tamamı hap biçimde. */
+export const Pill: Story = { ...Overview, decorators: inPill };

@@ -1,19 +1,19 @@
 import { flushSync } from 'react-dom';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { describe, expect, it, vi } from 'vitest';
-import { CityIcon } from '@tofygo/icons';
+import { CityIcon } from '@ds/icons';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { Card } from '../Card/Card.tsx';
 import { Icon } from '../Icon/Icon.tsx';
 import { Image, type ImageProps } from './Image.tsx';
 
 const picture = (color: string) => `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="160" height="90"><rect width="160" height="90" fill="${color}"/></svg>`)}`;
-const scene = picture('purple');
+const scene = picture('gray');
 const broken = 'data:,';
 const apple = 'A red apple.';
 
-const frame = (container: Element) => container.querySelector<HTMLElement>('.tg-image')!;
-const art = (container: Element) => container.querySelector<HTMLImageElement>('.tg-image__art')!;
+const frame = (container: Element) => container.querySelector<HTMLElement>('.ds-image')!;
+const art = (container: Element) => container.querySelector<HTMLImageElement>('.ds-image__art')!;
 const state = (container: Element) => expect.element(frame(container));
 /** Yalnızca bu genişlikte bir kap. */
 const Narrow = ({ width, ...props }: { width: number } & ImageProps) => (
@@ -67,7 +67,7 @@ describe('Image', () => {
   });
 
   it('dar çerçevede ikon yer kaplamaz, geniş çerçevede yazının üstündedir', async () => {
-    const icon = (container: Element) => container.querySelector('.tg-image__icon')!.getBoundingClientRect().height;
+    const icon = (container: Element) => container.querySelector('.ds-image__icon')!.getBoundingClientRect().height;
     const { container, update } = await render(<Narrow width={120} source="" alt={apple} />);
     expect(icon(container)).toBe(0);
     await update(<Narrow width={320} source="" alt={apple} />);
@@ -131,7 +131,7 @@ describe('Image', () => {
     const images = [...host.querySelectorAll('img')];
     await expect.poll(() => images.every((image) => image.complete)).toBe(true);
     const root = hydrateRoot(host, page);
-    await expect.poll(() => [...host.querySelectorAll<HTMLElement>('.tg-image')].map((el) => el.dataset.state)).toEqual(['ready', 'empty']);
+    await expect.poll(() => [...host.querySelectorAll<HTMLElement>('.ds-image')].map((el) => el.dataset.state)).toEqual(['ready', 'empty']);
     root.unmount();
     host.remove();
   });

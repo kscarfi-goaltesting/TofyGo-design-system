@@ -1,4 +1,4 @@
-import { NumberInput, TextField } from '@tofygo/ui';
+import { NumberInput, TextField } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 export default {

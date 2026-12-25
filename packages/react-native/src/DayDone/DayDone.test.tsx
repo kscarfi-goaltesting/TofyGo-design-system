@@ -1,3 +1,4 @@
+import { enMessages } from '@ds/core';
 import { userEvent } from '@testing-library/react-native';
 import { render } from '../../test/render.tsx';
 import { DayDone } from './DayDone.tsx';
@@ -11,9 +12,9 @@ describe('DayDone', () => {
     expect(screen.getByRole('heading', { name: 'That’s all for today!' })).toBeOnTheScreen();
     expect(screen.getByText('Istanbul is in your passport.')).toBeOnTheScreen();
     expect(screen.getAllByRole('button')).toHaveLength(1);
-    await user.press(screen.getByRole('button', { name: 'Bye, Tofy' }));
+    await user.press(screen.getByRole('button', { name: enMessages.DayDone.action }));
     expect(onClose).toHaveBeenCalledTimes(1);
-    expect(screen.onSound).toHaveBeenCalledWith('button');
+    expect(screen.play).toHaveBeenCalledWith('press');
   });
 
   it('mola aynı ekranla önerilir, yazılar değiştirilebilir', async () => {

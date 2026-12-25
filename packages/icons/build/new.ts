@@ -1,6 +1,6 @@
 // Yeni ikon şablonu açar.
-// pnpm icons:new paw-trail --kategori travel --tr "pati izi, yol" --en "paw trail, path" [--hareket select] [--yetiskin]
-// pnpm icons:new paw-trail --svg    tarif yerine boş bir SVG açar; Figma'da çizip üzerine yaz
+// pnpm icons:new ticket-stub --kategori travel --tr "bilet, koçan" --en "ticket stub" [--hareket select] [--yetiskin]
+// pnpm icons:new ticket-stub --svg    tarif yerine boş bir SVG açar; Figma'da çizip üzerine yaz
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { write } from './generate.ts';
 import { checkName, entryFrom, guard, help, readArgs } from './lib/entry.ts';
@@ -11,7 +11,7 @@ import { recipe, svg } from './lib/template.ts';
 help(import.meta.url);
 const { values, positionals } = readArgs();
 const manifest = readManifest();
-const name = checkName(positionals[0], manifest, 'pnpm icons:new paw-trail --kategori travel --tr "pati izi" --en "paw trail"');
+const name = checkName(positionals[0], manifest, 'pnpm icons:new ticket-stub --kategori travel --tr "bilet" --en "ticket stub"');
 const entry = entryFrom(values, manifest, { name, source: 'new' });
 
 const file = values.svg ? `source/new/${name}.svg` : `recipes/${name}.ts`;
@@ -27,4 +27,4 @@ Sırada:
   1. Çizimi yap.${entry.tags.tr[0] === 'TODO' ? ' Arama kelimelerini source/icons.json içine yaz.' : ''}
   2. pnpm icons:check ${name}   kuralları denetler, sheets/${name}.png basar. Aç ve bak.
   3. pnpm icons:build           paketi üretir.
-Kullanım: import { ${exportNameOf(name)} } from '@tofygo/icons'`);
+Kullanım: import { ${exportNameOf(name)} } from '@ds/icons'`);

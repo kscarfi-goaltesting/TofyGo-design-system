@@ -7,7 +7,7 @@ export function ContributingPage() {
   return (
     <Page
       hero={
-        <Hero tone="paper" title="Katkı">
+        <Hero tone="record" title="Katkı">
           <p>Yeni bir ize yer var. Önce var olana bakın, sonra ekleyin.</p>
         </Hero>
       }
@@ -27,7 +27,7 @@ export function ContributingPage() {
           {[
             'Adını, kitlesini ve grubunu `docs/bilesen-matrisi.json` dosyasına yazın.',
             'Prop tipini `packages/core/src/components` içinde bir kez yazın. İki kütüphane de onu okur.',
-            'Kendi token dosyasını `packages/tokens/tokens/component` içine açın, `pnpm tokens` çalıştırın.',
+            'Kendi token dosyasını `packages/tokens/tokens/component` içine açın, `pnpm marka` çalıştırın.',
             'Web ve native kodunu birlikte yazın. Prop adları ve varsayılanlar aynı olur.',
             'Hikâye, belge, doğru ve yanlış örneği ile kopyalanacak kodu `apps/docs/src/components` içine ekleyin.',
             '`node scripts/check.ts BileşenAdı` çalıştırın. Tip, test, erişilebilirlik ve taşma birlikte denetlenir.',
@@ -45,10 +45,10 @@ export function ContributingPage() {
           title="Depo kökünde"
           head={['Komut', 'Ne yapar']}
           rows={[
-            ['pnpm install && pnpm tokens', 'Depoyu ilk indirince: bağımlılıkları kurar, token dosyalarını üretir'],
+            ['pnpm install', 'Depoyu ilk indirince: bağımlılıkları kurar, markanın çıktılarını üretir'],
             ['pnpm storybook', 'Bu siteyi yerelde açar'],
             ['pnpm storybook:native', 'React Native bileşenlerinin tarayıcı önizlemesini açar'],
-            ['pnpm tokens', 'Token kaynağından CSS, TypeScript, native ve Figma dosyalarını üretir'],
+            ['pnpm marka', 'Marka ya da token değişince: CSS, TypeScript, native ve Figma dosyalarını, çizimleri ve sesleri yeniden üretir'],
             ['pnpm verify', 'Bütün kalite kapılarını koşar. Göndermeden önce yeşil olmalı'],
           ].map(([command, text]) => [<code key="c" className="doc-code">{command}</code>, text])}
         />
