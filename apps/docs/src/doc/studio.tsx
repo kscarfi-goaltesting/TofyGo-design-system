@@ -1,7 +1,7 @@
 import { useEffect, useEffectEvent, useId, useLayoutEffect, useRef, useState, type ComponentType, type CSSProperties, type KeyboardEvent, type Ref, type RefObject } from 'react';
 import { flushSync } from 'react-dom';
 import { hasCharacter } from '@ds/brand';
-import { PlayerContext, skillNames, timing, useAnswerFlow, useSpeech, type CharacterMotion, type MomentName, type Player } from '@ds/core';
+import { isCharacterPose, PlayerContext, skillNames, timing, useAnswerFlow, useSpeech, type CharacterMotion, type MomentName, type Player } from '@ds/core';
 import { CheckCircleIcon, PlayIcon, SlowIcon, StopIcon } from '@ds/icons';
 import { characterMotions, loadCharacterMotion, loadCharacterStill } from '@ds/motion';
 import manifest from '@ds/player/manifest.json';
@@ -501,7 +501,7 @@ const scenes: Record<MomentName, () => Promise<Scene>> = {
   },
   async 'city-done'() {
     const [{ Celebration }, { loadPose, loadPrintedStamp }] = await Promise.all([import('../../../../packages/react/src/Celebration/Celebration.tsx'), import('@ds/art')]);
-    await Promise.all([loadPrintedStamp('london'), ...(hasCharacter ? [loadCharacterMotion('jump'), loadCharacterMotion('breathe'), loadPose('london')] : [])]);
+    await Promise.all([loadPrintedStamp('london'), ...(hasCharacter ? [loadCharacterMotion('jump'), loadCharacterMotion('breathe'), isCharacterPose('london') && loadPose('london')] : [])]);
     return {
       by: 'Celebration',
       form: 'phone',

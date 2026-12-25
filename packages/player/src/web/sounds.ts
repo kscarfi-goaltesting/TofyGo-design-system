@@ -65,7 +65,7 @@ export function webSounds(): SoundOutput {
       wake();
       return load(file);
     },
-    play(file, gain) {
+    play(file, gain, lead) {
       const buffer = ready.get(file);
       if (!buffer) return void load(file);
       const context = wake();
@@ -75,7 +75,7 @@ export function webSounds(): SoundOutput {
       source.buffer = buffer;
       level.gain.value = gain;
       source.connect(level).connect(context.destination);
-      source.start();
+      source.start(0, lead / 1000);
       if (context.state !== 'running') setTimeout(() => context.state !== 'running' && level.disconnect(), patience);
       const voice: Voice = {
         late: Math.min(longestDelay, 1000 * ((context.baseLatency || 0) + (context.outputLatency || 0))),

@@ -43,6 +43,10 @@
 .ds-speak-button:where([data-phase='listening']) .ds-speak-button__ring {
   opacity: 1;
   transform: scale(calc(var(--ds-speak-button-ring-rest) + var(--_level) * (var(--ds-speak-button-ring-full) - var(--ds-speak-button-ring-rest))));
+}
+
+/* Ses hızlı adımlarla izlenir. Azaltılmış harekette izlenmez: zemin büyümeden, son boyunda belirir. */
+.ds-speak-button:where([data-follows]) .ds-speak-button__ring {
   transition:
     opacity var(--ds-motion-fade),
     transform var(--ds-motion-state);

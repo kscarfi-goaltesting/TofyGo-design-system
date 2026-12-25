@@ -88,6 +88,37 @@ describe.each(['ios', 'android'] as const)('%s: ses', (os) => {
     expect([press.playing, press.volume]).toEqual([true, 1]);
   });
 
+  test('hareket azaltılınca ses ilk vuruşundan başlar, bitince de orada bekler', async () => {
+    const { phone, player } = await open(os);
+    await loaded();
+    const [done, first] = [phone.of(fileOf('city-done')), sounds['city-done']!.first!];
+    const asked = Date.now();
+    player.play('city-done', true);
+    await pass(seekTime);
+    expect([done.playing, done.position]).toEqual([true, first / 1000]);
+    expect(done.starts).toEqual([asked + seekTime]);
+    await pass(sounds['city-done']!.ends);
+    done.finish();
+    await pass(seekTime + 200);
+    // Yeri hazırdır: ikinci kez beklemeden başlar.
+    const again = Date.now();
+    player.play('city-done', true);
+    expect(done.starts.at(-1)).toBe(again);
+  });
+
+  test('sarma sürerken yeri değişen ses yanlış yerden başlamaz', async () => {
+    const { phone, player } = await open(os);
+    await loaded();
+    const [done, first] = [phone.of(fileOf('city-done')), sounds['city-done']!.first!];
+    player.play('city-done');
+    await pass(100);
+    player.stop();
+    await pass(stopFade + seekTime / 2);
+    player.play('city-done', true);
+    await pass(2 * seekTime);
+    expect([done.playing, done.position]).toEqual([true, first / 1000]);
+  });
+
   test('kelime başlayınca süren ses 60 ms içinde söner', async () => {
     const { phone, player, gate } = await open(os);
     await loaded();

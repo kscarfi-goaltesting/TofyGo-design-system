@@ -1,6 +1,6 @@
 import { AccessibilityInfo, StyleSheet, Text as NativeText } from 'react-native';
 import { act, render as renderAlone } from '@testing-library/react-native';
-import type { CreateAudio } from '@ds/core';
+import { useMoment, type CreateAudio } from '@ds/core';
 import { getTokens, overrideColors } from '@ds/tokens/native';
 import { render } from '../../test/render.tsx';
 import { Surface } from '../Surface/Surface.tsx';
@@ -91,6 +91,25 @@ describe('AppProvider', () => {
       </AppProvider>,
     );
     expect([stops[0].mock.calls.length, stops[1].mock.calls.length]).toEqual([1, 0]);
+  });
+
+  it('hareket azaltılınca an, ilk vuruşundan başlasın diye oynatıcıya bunu söyler; içteki sağlayıcı da geçerlidir', async () => {
+    const play = jest.fn(() => 0);
+    const asks: ((moment: 'stamp') => number)[] = [];
+    const Probe = ({ at }: { at: number }) => {
+      asks[at] = useMoment();
+      return null;
+    };
+    await renderAlone(
+      <AppProvider player={{ play }}>
+        <Probe at={0} />
+        <AppProvider motion="reduce">
+          <Probe at={1} />
+        </AppProvider>
+      </AppProvider>,
+    );
+    asks.forEach((ask) => ask('stamp'));
+    expect(play.mock.calls).toEqual([['stamp'], ['stamp', true]]);
   });
 
   it('ezilen anlamsal renk bileşen renklerine de geçer', async () => {

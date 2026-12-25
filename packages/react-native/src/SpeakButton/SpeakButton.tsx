@@ -45,10 +45,12 @@ export function SpeakButton({ text, phase, misses, onSample, parts, onStart, onS
   const colors = shut ? token.off : token;
   const side = token.size[size];
   const { ringRest: rest, ringFull: full } = token;
-  // Dinlemezken zemin butonun arkasına iner. Payı 0 iken boyu `ringRest`, tam seste `ringFull` olur.
-  const hidden = (1 - rest) / (full - rest);
-  const loudness = useLevel(listening && !reduced ? level : 0, listening ? t.motion.state : t.motion.place);
-  const grow = useAnimatedStyle(() => ({ transform: [{ scale: rest + (listening ? loudness.value : hidden) * (full - rest) }] }));
+  const follows = listening && !reduced;
+  const motion = follows ? t.motion.state : t.motion.place;
+  // Dinlemezken zemin butonun boyundadır, arkasında kalır. Dinlerken `ringRest` boyuna çıkar, tam seste `ringFull` olur.
+  const open = useLevel(listening ? 1 : 0, motion);
+  const loudness = useLevel(follows ? level : 0, motion);
+  const grow = useAnimatedStyle(() => ({ transform: [{ scale: 1 + open.value * (rest - 1) + loudness.value * (full - rest) }] }));
   const face: Face = late ? 'wait' : listening || phase === 'processing' ? 'wave' : shut ? 'off' : phase === 'heard' ? 'heard' : 'mic';
   // Önceki yüz yenisi gelirken söner: butonun içi bir an bile boş kalmaz. Sönünce kalkar, görünmeyen bir şey oynamaz.
   const [{ now, last }, setShown] = useState<{ now: Face; last?: Face }>({ now: face });

@@ -49,10 +49,10 @@ export function createRecorder({ clock = systemClock, gate = soundGate, device =
       sound: { open() {}, close() {}, load: () => Promise.resolve(), play: () => ({ late: 0, fade() {} }) },
       haptic: () => () => {},
       feels,
-      watch(moment, length, file, feel) {
+      watch(moment, length, lead, file, feel) {
         const event: RecordedEvent = { at: clock.now() - start, moment, length };
-        if (file) event.sound = { name: file, beats: soundBeats[moment] ?? [] };
-        if (feel) event.haptic = { name: feel, beats: feels[feel]!.map(([at]) => at), how: feels[feel]!.map(([, how]) => how) };
+        if (file) event.sound = { name: file, beats: (soundBeats[moment] ?? []).map((beat) => beat - lead) };
+        if (feel) event.haptic = { name: feel, beats: feels[feel]!.map(([at]) => at - lead), how: feels[feel]!.map(([, how]) => how) };
         events.push(event);
         return () => {
           const now = clock.now() - start;

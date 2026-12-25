@@ -18,8 +18,8 @@ export interface SoundOutput {
   close(): void;
   /** Kanal kapalıyken tek dosyayı yükler. Dokunuşun içinden çağrılır. */
   load(file: string): Promise<unknown>;
-  /** Dosya hazırsa hemen çalar. Değilse beklemez, bir sonraki sefere yükler. */
-  play(file: string, gain: number): Voice | undefined;
+  /** Dosya hazırsa `lead` kadar içeriden hemen çalar (ms). Değilse beklemez, bir sonraki sefere yükler. */
+  play(file: string, gain: number, lead: number): Voice | undefined;
 }
 
 /**
@@ -33,7 +33,7 @@ export interface Parts<How> {
   /** Cihazın kendi vuruşları. */
   feels: Feels<How>;
   /** Başlayan her anı not eder. Dönen işlev an kesilince çağrılır. */
-  watch?: ((moment: MomentName, length: number, file: string | undefined, feel: string | undefined) => () => void) | undefined;
+  watch?: ((moment: MomentName, length: number, lead: number, file: string | undefined, feel: string | undefined) => () => void) | undefined;
 }
 
 interface Running {
@@ -62,13 +62,13 @@ export function createTimeline<How>({ sound, haptic, feels, watch }: Parts<How>,
   };
 
   /** Çeşitler sırayla döner. Yalnızca az önce çalan yüklüyse ses yinelenmez, bu kez susar. */
-  const voiceOf = (moment: MomentName): { file: string; voice: Voice } | undefined => {
+  const voiceOf = (moment: MomentName, lead: number): { file: string; voice: Voice } | undefined => {
     const { files = [], gain = 1 } = sounds[moment] ?? {};
     const last = turns.get(moment) ?? -1;
     for (let step = 1; step <= Math.max(1, last < 0 ? files.length : files.length - 1); step++) {
       const turn = (last + step) % files.length;
       const file = files[turn];
-      const voice = file && sound?.play(file, gain);
+      const voice = file && sound?.play(file, gain, lead);
       if (!voice) continue;
       turns.set(moment, turn);
       return { file, voice };
@@ -77,8 +77,8 @@ export function createTimeline<How>({ sound, haptic, feels, watch }: Parts<How>,
   };
 
   return {
-    /** Anı başlatır, süresini döndürür (ms). Çalmayacaksa süren anı bozmaz ve 0 döndürür. */
-    play(moment: MomentName, on: { effects: boolean; haptics: boolean }): number {
+    /** Anı başlatır, süresini döndürür (ms). Çalmayacaksa süren anı bozmaz ve 0 döndürür. `still`: görüntü ilk karede tamam, an da ilk vuruşundan başlar. */
+    play(moment: MomentName, on: { effects: boolean; haptics: boolean }, still = false): number {
       if (gate.get() !== null) return 0;
       const at = clock.now();
       if (running) {
@@ -87,20 +87,23 @@ export function createTimeline<How>({ sound, haptic, feels, watch }: Parts<How>,
         if (age < holds(running.moment, running.length, moment)) return 0;
       }
       const feel = on.haptics ? feelOf[moment] : undefined;
-      const beats = feel === undefined ? undefined : feels[feel];
+      const own = feel === undefined ? undefined : feels[feel];
+      const { first: note = 0, ends = 0 } = sounds[moment] ?? {};
+      const lead = still ? Math.min(on.effects && sounds[moment] ? note : Infinity, own?.[0]![0] ?? Infinity) : 0;
+      const beats = lead > 0 ? own?.map(([beat, how]) => [beat - lead, how] as const) : own;
       const drop = beats && haptic?.(beats, clock);
-      const heard = on.effects ? voiceOf(moment) : undefined;
+      const heard = on.effects ? voiceOf(moment, lead) : undefined;
       if (!drop && !heard) return 0;
       // Eşit gelen, yerini kendi ilk vuruşunda alır: birlikte dolan dört becerinin dört notası da duyulur ve hissedilir.
-      const first = (heard ? sounds[moment]!.first : beats![0]![0]) ?? 0;
+      const first = heard ? note - lead : beats![0]![0];
       const before = running;
       if (before && first > 0 && rankOf(moment) === rankOf(before.moment)) leaving.set(before, clock.setTimeout(() => end(before, cutFade), first));
       // Ekran geçişinin titreşimi yoktur: onu başlatan butonun tıkı tamamlanır.
       else endAll(cutFade, !drop);
       const [last, how] = (drop && beats?.at(-1)) || [0, 0];
       const felt = drop ? last + (typeof how === 'number' ? how : beatHold) : 0;
-      const length = Math.ceil(Math.max(felt, heard ? sounds[moment]!.ends + heard.voice.late : 0));
-      const cut = watch?.(moment, length, heard?.file, drop && feel);
+      const length = Math.ceil(Math.max(felt, heard ? ends - lead + heard.voice.late : 0));
+      const cut = watch?.(moment, length, lead, heard?.file, drop && feel);
       running = {
         moment,
         at,

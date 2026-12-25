@@ -1,5 +1,6 @@
 import { act, userEvent } from '@testing-library/react-native';
 import type { AudioAdapterEvent, CreateAudio } from '@ds/core';
+import { getTokens } from '@ds/tokens/native';
 import { Pressable } from 'react-native';
 import { render } from '../../test/render.tsx';
 import { useAudio } from '../internal/use-audio.ts';
@@ -20,6 +21,11 @@ describe('QuestionHeader', () => {
   it('soru başlıktır, okuyucu önce sorunun sırasını söyler', async () => {
     const { getByRole } = await render(<QuestionHeader position="Question 6 of 10">What is the talk about?</QuestionHeader>);
     expect(getByRole('heading', { name: 'Question 6 of 10. What is the talk about?' })).toBeOnTheScreen();
+  });
+
+  it('geniş ekranda soru tek uzun satıra yayılmaz', async () => {
+    const { getByRole } = await render(<QuestionHeader>What will the girl do after her music lesson?</QuestionHeader>);
+    expect(getByRole('heading')).toHaveStyle({ maxWidth: getTokens().size.content.narrow });
   });
 
   it('ses yoksa dinle butonu da yoktur', async () => {

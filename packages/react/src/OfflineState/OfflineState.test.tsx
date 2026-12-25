@@ -38,11 +38,13 @@ describe('OfflineState', () => {
   });
 
   it('kablosuz ağ var ama internet yoksa inemeyen çizimin yeri boş kalmaz', async () => {
+    const { opened } = network;
     network.opened = Promise.reject(new Error('internet yok'));
     network.opened.catch(() => {});
     // Dosyanın ikinci kopyası: çizimi baştan ister.
     const copy = './OfflineState.tsx?ikinci';
     const { OfflineState: Second } = (await import(/* @vite-ignore */ copy)) as typeof import('./OfflineState.tsx');
+    network.opened = opened;
     expect(navigator.onLine).toBe(true);
     const { container } = await render(<Second size="full" onRetry={() => {}} />);
     expect(container.querySelector('.ds-empty-state__place')).not.toBeNull();

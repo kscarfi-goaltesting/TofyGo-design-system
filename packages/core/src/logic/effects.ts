@@ -26,8 +26,11 @@ export interface SoundSettingsStore {
 
 /** Anı duyuran ve hissettiren parça. Hazırını `@ds/player` verir; uygulama kendi nesnesini de verebilir. */
 export interface Player {
-  /** Anı başlatır. Dönen sayı, anın ne kadar süreceğidir (ms): duyulan sesin ya da titreşimin sonu. İkisi de olmayacaksa 0. */
-  play(moment: MomentName): number;
+  /**
+   * Anı başlatır. Dönen sayı, anın ne kadar süreceğidir (ms): duyulan sesin ya da titreşimin sonu. İkisi de olmayacaksa 0.
+   * `still`: hareket azaltılmıştır, görüntü ilk karede tamamdır. An da ilk vuruşundan başlar, ses görüntünün gerisinde kalmaz.
+   */
+  play(moment: MomentName, still?: boolean): number;
   /** Bu an şimdi istenirse ne kadar sonra duyulabilir (ms): süren daha önemli an yerini verene kadar. Kutlama bu kadar bekler, sonra görüntüsüyle birlikte başlar. */
   wait?(moment: MomentName): number;
   /** Baştan yüklenmeyen anın sesini hazırlar. */
@@ -42,6 +45,8 @@ export interface Player {
 
 /** Sağlayıcının verdiği oynatıcı. Değeri `null` olan dal sessizdir: kutlamanın içindeki karakter böyle susar. */
 export const PlayerContext = /* @__PURE__ */ createContext<Player | null>(null);
+/** Hareket azaltılmış mı? Sağlayıcı yanıtlar, an istendiği karede sorulur. */
+export const StillContext = /* @__PURE__ */ createContext<() => boolean>(() => false);
 
 /**
  * Ses ve titreşim için tek istek: bir an. Kendi bileşeninizde de bunu kullanın: `const moment = useMoment()`, sonra `moment('correct')`.
@@ -49,12 +54,14 @@ export const PlayerContext = /* @__PURE__ */ createContext<Player | null>(null);
  */
 export function useMoment(gate: Pick<SoundGate, 'get'> = soundGate): (moment: MomentName | null) => number {
   const player = useContext(PlayerContext);
+  const isStill = useContext(StillContext);
   return useCallback(
     (moment) => {
       if (moment === null) player?.stop?.();
-      return moment !== null && player && gate.get() === null ? player.play(moment) : 0;
+      if (moment === null || !player || gate.get() !== null) return 0;
+      return isStill() ? player.play(moment, true) : player.play(moment);
     },
-    [player, gate],
+    [player, gate, isStill],
   );
 }
 

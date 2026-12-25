@@ -52,7 +52,7 @@ describe('MatchPair', () => {
   it('bir yazı alt satıra inince bütün satırlar onun boyuna gelir: iki sütun hizada kalır', async () => {
     const { getAllByRole } = await render(<MatchPair label="Match the words" left={left} right={right} />);
     const pieces = getAllByRole('button');
-    const heights = () => pieces.map((piece) => StyleSheet.flatten(piece.props.style as { minHeight: number }).minHeight);
+    const heights = () => pieces.map((piece) => StyleSheet.flatten(piece.props.style as { minHeight: number })?.minHeight);
     expect(heights()).toEqual([96, 96, 96, 96]);
     const face = pieces[2]!.queryAll((node) => typeof node.props.onLayout === 'function')[0]!;
     await fireEvent(face, 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 100, height: 110 } } });

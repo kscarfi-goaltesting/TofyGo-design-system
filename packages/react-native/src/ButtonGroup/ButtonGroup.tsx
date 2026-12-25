@@ -60,7 +60,7 @@ export function ButtonGroup({ label, children, layout = 'joined', size: own, ori
   const shape = useShape(ownShape);
   const size = useGroupSize(own);
   const rowItem = useRowItem();
-  const { fontScale } = useWindowDimensions();
+  const { width: screen, fontScale } = useWindowDimensions();
   const { room, onLayout } = useRoom();
   const [sizes, setSizes] = useState<Readonly<Record<string, { width: number; room: number }>>>({});
   /** Odaktaki butonun halkası komşusunun altında kalmaz. */
@@ -99,7 +99,9 @@ export function ButtonGroup({ label, children, layout = 'joined', size: own, ori
 
   return (
     <ControlGroupContext value={{ shape, size }}>
-      <View ref={ref} testID={testID} role="group" aria-label={label} onLayout={onLayout} style={[rowItem, fullWidth && styles.full, style]}>
+      <View ref={ref} testID={testID} role="group" aria-label={label} style={[rowItem, fullWidth && styles.full, style]}>
+        {/* Yeri bu kutu ölçer ve pencerenin eni değişince yeniden doğar. Eni aynı kalan kutu ölçü bildirmez: sığmayan grup ikiye bölünmüş kalırdı. */}
+        <View key={screen} onLayout={onLayout} style={styles.probe} />
         <View style={[styles.parts, { gap }, column ? styles.column : [styles.row, !(whole && known) && styles.wrap], fullWidth && styles.stretch]}>
           {parts.map((item, index) => {
             const { key, part, face, icon, side } = item;

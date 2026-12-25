@@ -1,4 +1,5 @@
-import { expect, it } from 'vitest';
+import { useMoment } from '@ds/core';
+import { expect, it, vi } from 'vitest';
 import { render as mount } from 'vitest-browser-react';
 import { TextField } from '../TextField/TextField.tsx';
 import { AppProvider } from './AppProvider.tsx';
@@ -21,6 +22,25 @@ it('kökte dil her zaman yazılır; içteki sağlayıcı yalnızca dil değişin
   // Türkçe sayfanın içindeki tema sağlayıcısı dili İngilizceye çevirmez.
   expect(inner.getAttribute('lang')).toBeNull();
   expect(inner.firstElementChild!.getAttribute('lang')).toBe('en-US');
+});
+
+it('hareket azaltılınca an, ilk vuruşundan başlasın diye oynatıcıya bunu söyler; içteki sağlayıcı da geçerlidir', async () => {
+  const play = vi.fn(() => 0);
+  const asks: ((moment: 'stamp') => number)[] = [];
+  const Probe = ({ at }: { at: number }) => {
+    asks[at] = useMoment();
+    return null;
+  };
+  await mount(
+    <AppProvider player={{ play }}>
+      <Probe at={0} />
+      <AppProvider motion="reduce">
+        <Probe at={1} />
+      </AppProvider>
+    </AppProvider>,
+  );
+  asks.forEach((ask) => ask('stamp'));
+  expect(play.mock.calls).toEqual([['stamp'], ['stamp', true]]);
 });
 
 /** Beş kare boyunca solan renkler. */

@@ -53,7 +53,12 @@ export function WordCard({ text, word, source, onPress, status = 'idle', audio, 
         </View>
       )}
       <Lit on={lit}>
-        <FaceBadge status={mark} label={mark ? messages[mark] : undefined} />
+        {mark && (
+          // İşaretin yeri kenarın içinden ölçülür: basılan kartta da köşeye aynı uzaklıktadır.
+          <View style={[styles.mark, { top: line, bottom: line, start: line, end: line }]}>
+            <FaceBadge status={mark} label={messages[mark]} />
+          </View>
+        )}
         {sound.has && (
           <View style={[styles.audio, { bottom: padding }]}>
             <ListenButton audio={sound} text={text} />
@@ -66,5 +71,6 @@ export function WordCard({ text, word, source, onPress, status = 'idle', audio, 
 
 const styles = StyleSheet.create({
   box: { flexGrow: 1 },
+  mark: { position: 'absolute', pointerEvents: 'none' },
   audio: { position: 'absolute', alignSelf: 'center' },
 });

@@ -84,6 +84,16 @@ describe('SpeakButton', () => {
     await vi.waitFor(() => expect(ring(still.container)).toBeCloseTo(120 * 1.12, 0));
   });
 
+  it('azaltılmış harekette zemin son boyunda belirir: büyümez, yalnızca saydamlığı değişir', async () => {
+    const at = (phase: 'idle' | 'listening') => <SpeakButton text="cat" phase={phase} onStart={nothing} onStop={nothing} />;
+    const { container, update } = await render(at('idle'), { motion: 'reduce' });
+    const ring = container.querySelector('.ds-speak-button__ring')!;
+    expect(getComputedStyle(ring).opacity).toBe('0');
+    await update(at('listening'));
+    const moving = ring.getAnimations() as CSSTransition[];
+    expect(moving.map((motion) => motion.transitionProperty)).toEqual(['opacity']);
+  });
+
   it('önceki yüz yenisi gelirken söner: butonun içi boş kalmaz', async () => {
     const at = (phase: 'idle' | 'listening') => <SpeakButton text="cat" phase={phase} onStart={nothing} onStop={nothing} />;
     const { container, update } = await render(at('idle'));

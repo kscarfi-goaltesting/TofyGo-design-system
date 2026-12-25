@@ -129,8 +129,8 @@ export function buildPlayer<How>(parts: Parts<How>, { settings: saved, onSetting
   };
 
   const player: SoundPlayer = {
-    play(moment) {
-      const length = play(moment, values);
+    play(moment, still) {
+      const length = play(moment, values, still);
       if (length > 0 && moment === 'your-turn') turns.forEach((listener) => listener(length));
       return length;
     },

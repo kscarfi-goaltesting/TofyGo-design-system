@@ -1,6 +1,6 @@
-import { use, useEffect, useMemo } from 'react';
+import { use, useCallback, useEffect, useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { ClipboardContext, LocaleProvider, MessagesProvider, PlayerContext, type AppProviderProps as CoreAppProviderProps } from '@ds/core';
+import { ClipboardContext, LocaleProvider, MessagesProvider, PlayerContext, StillContext, type AppProviderProps as CoreAppProviderProps } from '@ds/core';
 import { ContainerProvider } from '../internal/container.tsx';
 import type { NativeProps } from '../internal/native-props.ts';
 import { InterruptArea } from '../internal/interrupt.tsx';
@@ -31,6 +31,7 @@ export function AppProvider({ children, theme, audience, contrast, motion, local
   );
   const still = value.motion === 'reduce' || device.reducedMotion;
   const tokens = resolveTokens(value, device, still);
+  const isStill = useCallback(() => still, [still]);
   // Oynatıcı değişince eskisi susar: iki ses üst üste binmez.
   useEffect(() => () => player?.stop?.(), [player]);
   const played = player ? <PlayerContext value={player}>{children}</PlayerContext> : children;
@@ -39,7 +40,9 @@ export function AppProvider({ children, theme, audience, contrast, motion, local
   const content = (
     <AppContext value={value}>
       <ReducedMotionContext value={still}>
-        <TokensContext value={tokens}>{locale ? <LocaleProvider locale={locale}>{inside}</LocaleProvider> : inside}</TokensContext>
+        <StillContext value={isStill}>
+          <TokensContext value={tokens}>{locale ? <LocaleProvider locale={locale}>{inside}</LocaleProvider> : inside}</TokensContext>
+        </StillContext>
       </ReducedMotionContext>
     </AppContext>
   );

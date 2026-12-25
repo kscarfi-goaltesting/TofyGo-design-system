@@ -31,7 +31,7 @@ export default {
     { topic: 'İpucu', text: 'Sırası gelince `flow.isHintReady` olur, ekran HintButton’ı şıkların altına koyar.' },
     { topic: 'Acele yok', text: 'Süre, can ve sayaç yoktur. Çocuk istediği kadar bekler.' },
     { topic: 'Dar kap', text: 'Şıklar alt alta durur ve kabı doldurur. Çizimli şıklar ikişer iner.' },
-    { topic: 'Uzun metin', text: 'Uzun şık kendi kutusunu uzatır, öbürleri yerinde kalır.' },
+    { topic: 'Uzun metin', text: 'Uzun şık kendi kutusunu uzatır, öbürleri yerinde kalır. Aynı sıradaki çizimler hizalı kalır.' },
     { topic: 'Boş hâl', text: 'Yoktur: en az iki şık verilir. Soru gelene kadar ekranda `Skeleton` durur.' },
     { topic: 'Hata hâli', text: 'Yanlış şık “Not yet” der, sonra kapanır. Öbürleri açık kalır, puan ve can eksilmez.' },
   ],

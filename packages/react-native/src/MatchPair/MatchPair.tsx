@@ -134,7 +134,7 @@ export function MatchPair({ label, left, right, onMatch, onDone, testID, style, 
       {/* Cümlenin yeri hep hazırdır: gelince ekran kaymaz. */}
       <View style={{ minHeight: token.message.lineHeight }}>
         {line !== '' && (
-          <Animated.Text key={line} style={[token.message, styles.message, { color: token.text }, animate([rise(t.offset.enter), t.motion.open], [fade, t.motion.fade])]}>
+          <Animated.Text key={line} textBreakStrategy="balanced" lineBreakStrategyIOS="push-out" style={[token.message, styles.message, { color: token.text }, animate([rise(t.offset.enter), t.motion.open], [fade, t.motion.fade])]}>
             {line}
           </Animated.Text>
         )}

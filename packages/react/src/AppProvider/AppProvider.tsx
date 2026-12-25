@@ -1,6 +1,7 @@
-import { use, useEffect, useMemo } from 'react';
-import { ClipboardContext, LocaleProvider, localeTag, MessagesProvider, PlayerContext, useLocale, type AppProviderProps as CoreAppProviderProps } from '@ds/core';
+import { use, useCallback, useEffect, useMemo } from 'react';
+import { ClipboardContext, LocaleProvider, localeTag, MessagesProvider, PlayerContext, StillContext, useLocale, type AppProviderProps as CoreAppProviderProps } from '@ds/core';
 import { cx } from '../internal/cx.ts';
+import { devicePrefersLess } from '../internal/reduced-motion.ts';
 import { useSteadyColors } from '../internal/steady-colors.ts';
 import type { WebProps } from '../internal/web-props.ts';
 import { fallback, AppContext, type AppContextValue } from './context.ts';
@@ -25,11 +26,13 @@ export function AppProvider({ children, theme, audience, contrast, motion, local
   useSteadyColors(`${value.theme} ${value.contrast} ${value.audience}`, !parent);
   // İçteki sağlayıcı yalnızca değiştirdiğini yazar; gerisi en yakın üst kapsamdan miras kalır.
   const own = parent ? { theme, contrast, audience, motion } : value;
+  const isStill = useCallback(() => value.motion === 'reduce' || devicePrefersLess(), [value.motion]);
   // Oynatıcı değişince eskisi susar: iki ses üst üste binmez.
   useEffect(() => () => player?.stop?.(), [player]);
   const played = player ? <PlayerContext value={player}>{children}</PlayerContext> : children;
   const copied = clipboard ? <ClipboardContext value={clipboard}>{played}</ClipboardContext> : played;
-  const inside = messages ? <MessagesProvider messages={messages}>{copied}</MessagesProvider> : copied;
+  const worded = messages ? <MessagesProvider messages={messages}>{copied}</MessagesProvider> : copied;
+  const inside = <StillContext value={isStill}>{worded}</StillContext>;
   return (
     <AppContext value={value}>
       <div

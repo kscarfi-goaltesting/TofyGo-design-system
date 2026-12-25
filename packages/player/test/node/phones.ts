@@ -16,7 +16,7 @@ export class FakePlayer {
   removed = false;
   position = 0;
   seeks = 0;
-  /** Sesin baştan başladığı anlar, ms. */
+  /** Sesin durduğu yerden başladığı anlar, ms. */
   readonly starts: number[] = [];
   readonly file: string;
   readonly #phone: 'ios' | 'android';
@@ -40,8 +40,8 @@ export class FakePlayer {
     this.#tell?.({ isLoaded: this.#loaded, didJustFinish: false, ...extra });
   }
   #begin() {
+    if (!this.playing) this.starts.push(Date.now());
     this.playing = true;
-    if (this.position === 0) this.starts.push(Date.now());
   }
   #alive(what: string) {
     if (this.removed) throw new Error(`bırakılmış oynatıcıda "${what}": uygulama kapanır`);
@@ -54,7 +54,7 @@ export class FakePlayer {
     this.#alive('play');
     if (this.#phone === 'ios' && this.#seeking) return;
     this.#wish = true;
-    if (!this.#loaded || this.#seeking || this.position === 1) return;
+    if (!this.#loaded || this.#seeking || this.position === Infinity) return;
     this.#begin();
   }
   pause() {
@@ -80,7 +80,7 @@ export class FakePlayer {
   /** Ses sonuna geldi. */
   finish() {
     this.playing = false;
-    this.position = 1;
+    this.position = Infinity;
     this.#report({ didJustFinish: true });
   }
   /** Sesin yeri değiştikten sonra ulaşan eski bitiş haberi. */

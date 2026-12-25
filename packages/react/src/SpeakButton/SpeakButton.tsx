@@ -24,6 +24,7 @@ export function SpeakButton({ text, phase, misses, onSample, parts, onStart, onS
   const root = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
   const listening = phase === 'listening';
+  const follows = listening && !reduced;
   const waiting = phase === 'asking' || phase === 'processing';
   const help = useSpeechHelp({ phase, misses, onSample });
   const shut = phase === 'denied' || phase === 'unavailable' || phase === 'offline';
@@ -31,7 +32,7 @@ export function SpeakButton({ text, phase, misses, onSample, parts, onStart, onS
   // Kelime parçalandıysa parçalar konuşurken de görünür; "bitince dokun" satırı yerini onlara bırakır.
   const split = parts !== undefined && !shut && phase !== 'heard' && (help === 'slow' || help === 'other-way');
   const late = !['idle', 'waiting'].includes(useLoadingDelay(waiting));
-  useLevel(root, listening && !reduced ? level : 0);
+  useLevel(root, follows ? level : 0);
   const talking = listening || phase === 'asking';
   const { props, presses } = usePress({
     onPress: talking ? onStop : onStart,
@@ -46,7 +47,7 @@ export function SpeakButton({ text, phase, misses, onSample, parts, onStart, onS
   const [{ now, last }, setShown] = useState<{ now: Face; last?: Face }>({ now: face });
   if (now !== face) setShown({ now: face, last: now });
   return (
-    <div ref={root} className={cx('ds-speak-button', className)} data-size={size} data-phase={phase} data-disabled={disabled || undefined}>
+    <div ref={root} className={cx('ds-speak-button', className)} data-size={size} data-phase={phase} data-follows={follows || undefined} data-disabled={disabled || undefined}>
       <span className="ds-speak-button__stage">
         <span className="ds-speak-button__ring" />
         <button

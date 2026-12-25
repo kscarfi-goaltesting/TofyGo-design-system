@@ -49,5 +49,11 @@ it.runIf(sounds.correct)('kelimenin ve kaydın içine taşan anı, erken açıla
   // Gerçek oynatıcı kapıda susar; kuralın yakaladığı şey susmayan bir oynatıcıdır.
   const loud = { at: 100, moment: 'tap', length: 80 } as const;
   expect(problemsIn({ asked: [loud], events: [loud], gates: [{ by: 'word', from: 50, to: 700 }] })).toEqual(['word (50-700) sürerken tap (100-180) sürdü']);
-  expect(play(['your-turn', 0], ['recording+', 100], ['open', 900])).toEqual(['your-turn (0) bitmeden kayıt (100) açıldı']);
+  expect(play(['your-turn', 0], ['recording+', 100], ['open', 900], ['recorded', 900])).toEqual(['your-turn (0) bitmeden kayıt (100) açıldı']);
+});
+
+it.runIf(sounds.correct)('kaydın önünde "sıra sende", ardında "kayıt bitti" arar', () => {
+  expect(play(['press', 0], ['recording+', 400], ['open', 900], ['recorded', 900])).toEqual(['kayıt (400) "sıra sende" duyulmadan açıldı']);
+  expect(play(['your-turn', 0], ['recording+', 400], ['open', 900])).toEqual(['kayıt (900) kapandı, "kayıt bitti" duyulmadı']);
+  expect(play(['your-turn', 0], ['recording+', 400], ['open', 900], ['recorded', 1000])).toEqual(['kayıt (900) kapandı, "kayıt bitti" duyulmadı']);
 });

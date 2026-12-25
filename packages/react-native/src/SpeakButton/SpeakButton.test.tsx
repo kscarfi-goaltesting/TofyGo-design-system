@@ -1,6 +1,7 @@
 import { createRef } from 'react';
 import { act, userEvent, waitFor } from '@testing-library/react-native';
 import { AccessibilityInfo, StyleSheet, type HostInstance } from 'react-native';
+import { getAnimatedStyle } from 'react-native-reanimated';
 import { speakButtonSizes, useSpeech, type CreateSpeech, type SpeechAdapterEvent } from '@ds/core';
 import { getTokens } from '@ds/tokens/native';
 import { render } from '../../test/render.tsx';
@@ -72,6 +73,26 @@ describe('SpeakButton', () => {
     expect(leaving().map(styleOf)).toMatchObject([{ opacity: 0, animationName: [{ from: { opacity: 1 }, to: { opacity: 0 } }] }]);
     // Sönünce kalkar: görünmeyen bir şey oynamaz.
     await waitFor(() => expect(leaving()).toHaveLength(0));
+  });
+
+  it('dinleme bitince zemin bir karede kaybolmaz: butonun arkasına iner', async () => {
+    jest.useFakeTimers();
+    const { ring: color, ringFull } = getTokens().speakButton;
+    const at = (phase: 'idle' | 'listening') => <SpeakButton text="cat" phase={phase} level={1} onStart={nothing} onStop={nothing} />;
+    const { container, update } = await render(at('listening'));
+    const ring = () => {
+      const [node] = container.queryAll((one) => styleOf(one).backgroundColor === color);
+      // Tip kaynağı `void` der ama işlev stili döndürür.
+      return (getAnimatedStyle as unknown as (one: typeof node) => { transform: { scale: number }[] })(node).transform[0]!.scale;
+    };
+    expect(ring()).toBeCloseTo(ringFull);
+    await update(at('idle'));
+    await act(() => jest.advanceTimersByTimeAsync(32));
+    expect(ring()).toBeGreaterThan(1.05);
+    expect(ring()).toBeLessThan(ringFull);
+    await act(() => jest.advanceTimersByTimeAsync(400));
+    expect(ring()).toBeCloseTo(1);
+    jest.useRealTimers();
   });
 
   it('duyulmayınca basamak basamak yardım eder: örnek, yavaş örnek ve parçalar, sonra başka yol', async () => {

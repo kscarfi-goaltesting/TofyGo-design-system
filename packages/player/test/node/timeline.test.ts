@@ -2,6 +2,7 @@
 import { createSoundGate, momentNames, type Clock, type MomentName } from '@ds/core';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { feelOf, soundBeats, sounds, web } from '../../src/data.ts';
+import { createRecorder } from '../../src/recorder.ts';
 import { cutFade, echo, rankOf, said, stopFade } from '../../src/rules.ts';
 import { createTimeline, type SoundOutput } from '../../src/timeline.ts';
 
@@ -17,13 +18,17 @@ function stage({ missing = [] as string[], late = 0, silent = false, still = fal
   const felt: number[] = [];
   const dropped: number[] = [];
   const order: string[] = [];
+  /** Sesin kaç ms içeriden başladığı ve titreşimin vuruşları. */
+  const leads: number[] = [];
+  const beats: number[][] = [];
   const sound: SoundOutput = {
     open() {},
     close() {},
     load: () => Promise.resolve(),
-    play(file) {
+    play(file, _gain, lead) {
       if (missing.includes(file)) return undefined;
       heard.push(file);
+      leads.push(lead);
       order.push('ses');
       return { late, fade: (ms) => void faded.push([file, ms]) };
     },
@@ -35,16 +40,17 @@ function stage({ missing = [] as string[], late = 0, silent = false, still = fal
       feels: web,
       haptic: still
         ? undefined
-        : (beats) => {
+        : (given) => {
             order.push('titreşim');
-            felt.push(beats.length);
-            return () => void dropped.push(beats.length);
+            felt.push(given.length);
+            beats.push(given.map(([at]) => at));
+            return () => void dropped.push(given.length);
           },
     },
     clock,
     gate,
   );
-  return { line, gate, heard, faded, felt, dropped, order };
+  return { line, gate, heard, faded, felt, dropped, order, leads, beats };
 }
 
 describe('öncelik', () => {
@@ -225,6 +231,37 @@ describe('ses ile titreşim', () => {
       vi.advanceTimersByTime(1000);
     }
     expect([heard.length, felt.length]).toEqual([0, 3]);
+  });
+});
+
+describe('hareket azaltılınca', () => {
+  test.each(['web', 'ios', 'android'] as const)('%s: her an ilk vuruşundan başlar, ses ile titreşimin arası değişmez', (device) => {
+    const recorder = createRecorder({ clock, gate: createSoundGate(), device });
+    const record = (moment: MomentName, still?: boolean) => {
+      vi.advanceTimersByTime(10_000);
+      recorder.clear();
+      const length = recorder.play(moment, still);
+      return { length, sound: recorder.events[0]?.sound?.beats, haptic: recorder.events[0]?.haptic?.beats };
+    };
+    const later = (beats: readonly number[] | undefined, lead: number) => beats?.map((beat) => beat - lead);
+    let moved = 0;
+    for (const moment of momentNames) {
+      const [full, still] = [record(moment), record(moment, true)];
+      const lead = full.length - still.length;
+      if (full.sound?.length || full.haptic?.length) expect(Math.min(...(still.sound ?? []), ...(still.haptic ?? [])), moment).toBe(0);
+      expect([still.sound, still.haptic], moment).toEqual([later(full.sound, lead), later(full.haptic, lead)]);
+      if (lead > 0) moved++;
+    }
+    expect(moved).toBeGreaterThan(4);
+  });
+  test('ses kapalıyken titreşim de ilk vuruşundan başlar', () => {
+    const { line, leads, beats } = stage();
+    line.play('city-done', { effects: false, haptics: true }, true);
+    expect([leads, beats[0]![0]]).toEqual([[], 0]);
+    vi.advanceTimersByTime(10_000);
+    line.play('city-done', all, true);
+    expect(leads).toEqual([sounds['city-done']!.first]);
+    expect(beats[1]).toEqual(beats[0]);
   });
 });
 

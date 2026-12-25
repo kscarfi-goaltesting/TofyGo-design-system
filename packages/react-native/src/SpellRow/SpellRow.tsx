@@ -151,7 +151,7 @@ export function SpellRow({ word, letters, audio, onCorrect, onNotYet, showTime, 
       {/* Cümlenin yeri hep hazırdır: gelince ekran kaymaz. */}
       <View style={{ minHeight: token.message.lineHeight }}>
         {outcome && (
-          <Animated.Text key={outcome + spell.attempts} style={[token.message, styles.message, { color: token.text }, animate([rise(t.offset.enter), t.motion.open], [fade, t.motion.fade])]}>
+          <Animated.Text key={outcome + spell.attempts} textBreakStrategy="balanced" lineBreakStrategyIOS="push-out" style={[token.message, styles.message, { color: token.text }, animate([rise(t.offset.enter), t.motion.open], [fade, t.motion.fade])]}>
             {messages[outcome]}
           </Animated.Text>
         )}

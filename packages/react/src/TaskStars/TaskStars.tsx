@@ -24,8 +24,9 @@ export function TaskStars({ value, size = 'md', animated, testID, className, id,
       data-testid={testID}
       role="img"
       aria-label={messages.stars(value)}
-      onAnimationEnd={({ target }) => {
-        if ((target as Element).getAttribute('data-star') === String(value)) end();
+      onAnimationEnd={({ target, animationName }) => {
+        // Son yıldızın iki hareketinden uzun süreni beklenir; ilk bitende kapansaydı yıldız havada kesilirdi.
+        if (animationName === (reduced ? 'ds-fade' : 'ds-settle') && (target as Element).getAttribute('data-star') === String(value)) end();
       }}
     >
       {stars.map((star) => (

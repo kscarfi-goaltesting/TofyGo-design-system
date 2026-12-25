@@ -77,7 +77,7 @@ export function AnswerOption({ value, label, status = 'idle', onChoose, word, so
           borderColor: status === 'disabled' ? token.border.disabled : token.border.default,
           backgroundColor: status === 'disabled' ? token.fill.disabled : token.fill.default,
         },
-        grid && [styles.tile, image && styles.top],
+        grid && [styles.tile, image !== undefined && styles.top],
         wideItem,
         style,
       ]}

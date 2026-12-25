@@ -25,7 +25,7 @@ const fresh = 50;
 interface Slot {
   /** Dosya çalmaya hazır olunca ya da açılamayınca çözülür. */
   ready: Promise<unknown>;
-  play(gain: number): Voice | undefined;
+  play(gain: number, lead: number): Voice | undefined;
   release(): void;
 }
 
@@ -35,6 +35,8 @@ function slotOf(file: string, onBroken: () => void): Slot {
   // Android biten sesi yüklü saymaz; bir kez yüklendiği burada tutulur. Yüklenmemiş seste sarmak iPhone'da uygulamayı kapatır.
   let loaded = false;
   let place: 'start' | 'moving' | 'away' = 'start';
+  /** Durduğu ve bitince döneceği yer, ms. Hareket azaltılınca ses ilk vuruşundan başlar. */
+  let home = 0;
   /** Sarma bitince çalınacaksa en geç ne zaman. */
   let until = 0;
   let started = 0;
@@ -50,17 +52,19 @@ function slotOf(file: string, onBroken: () => void): Slot {
     place = 'away';
     player.play();
   };
-  /** iPhone sarma bitmeden gelen "çal" komutunu yutar: önce yerine varılır. */
+  /** iPhone sarma bitmeden gelen "çal" komutunu yutar: önce yerine varılır. Yer yolda değiştiyse bir daha sarılır. */
   const rewind = () => {
     // Android durdurulmayan sesi, sarınca kendiliğinden çalar.
     player.pause();
     if (place === 'moving') return;
     place = 'moving';
+    const to = home;
     const arrive = () => {
-      place = 'start';
-      if (Date.now() <= until) start();
+      place = to === home ? 'start' : 'away';
+      if (to !== home) rewind();
+      else if (Date.now() <= until) start();
     };
-    player.seekTo(0).then(arrive, arrive);
+    player.seekTo(to / 1000).then(arrive, arrive);
   };
   const still = () => {
     timers.forEach(clearTimeout);
@@ -81,13 +85,14 @@ function slotOf(file: string, onBroken: () => void): Slot {
 
   return {
     ready,
-    play(gain) {
+    play(gain, lead) {
       if (!loaded) return undefined;
       const mine = ++take;
       still();
       player.volume = gain;
-      if (place === 'start') start();
+      if (place === 'start' && home === lead) start();
       else {
+        home = lead;
         until = Date.now() + patience;
         rewind();
       }
@@ -172,9 +177,9 @@ export function nativeSounds(): SoundOutput {
     async load(file) {
       await add(file)?.ready;
     },
-    play(file, gain) {
+    play(file, gain, lead) {
       if (AppState.currentState === 'background') return undefined;
-      const voice = add(file)?.play(gain);
+      const voice = add(file)?.play(gain, lead);
       if (voice) voices = [...voices, voice].slice(-overlapping);
       return voice;
     },

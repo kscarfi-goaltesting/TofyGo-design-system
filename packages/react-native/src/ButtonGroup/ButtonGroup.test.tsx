@@ -1,25 +1,29 @@
 import { Fragment } from 'react';
-import { fireEvent, userEvent } from '@testing-library/react-native';
+import { act, fireEvent, userEvent } from '@testing-library/react-native';
 import { MinusIcon, PlusIcon, SlowIcon, SubtitlesIcon } from '@ds/icons';
 import { getTokens } from '@ds/tokens/native';
-import { StyleSheet, type ViewStyle } from 'react-native';
+import { Dimensions, StyleSheet, type ViewStyle } from 'react-native';
 import { render } from '../../test/render.tsx';
 import { Button } from '../Button/Button.tsx';
 import { IconButton } from '../IconButton/IconButton.tsx';
 import { ToggleButton } from '../ToggleButton/ToggleButton.tsx';
 import { Tooltip } from '../Tooltip/Tooltip.tsx';
+import { RowContext } from '../internal/container.tsx';
 import { ButtonGroup } from './ButtonGroup.tsx';
 
 type Screen = Awaited<ReturnType<typeof render>>;
 type Node = Screen['container'];
 const styleOf = (node: Node): ViewStyle => StyleSheet.flatten(node.props.style as ViewStyle) ?? {};
 const buttonsIn = (screen: Screen) => screen.container.queryAll((node) => node.props.role === 'button');
+const isProbe = (node: Node) => typeof node.props.onLayout === 'function' && styleOf(node).position === 'absolute';
+/** Grubun yerini ölçen kutu. */
+const roomIn = (screen: Screen) => screen.getByTestId('group').queryAll(isProbe).find((node) => node.parent === screen.getByTestId('group'))!;
 /** Butonların yazısı kadar dururken ölçüldüğü kutular. */
-const probesIn = (screen: Screen) => screen.container.queryAll((node) => typeof node.props.onLayout === 'function' && styleOf(node).position === 'absolute');
+const probesIn = (screen: Screen) => screen.container.queryAll((node) => isProbe(node) && node !== roomIn(screen));
 const measure = (node: Node, width: number) => fireEvent(node, 'layout', { nativeEvent: { layout: { x: 0, y: 0, width, height: 56 } } });
 /** Telefonun yaptığı: önce yerin eni, sonra her butonun kendi eni gelir. */
 async function place(screen: Screen, room: number, widths: number[]) {
-  await measure(screen.getByTestId('group'), room);
+  await measure(roomIn(screen), room);
   for (const [index, probe] of probesIn(screen).entries()) await measure(probe, widths[index]!);
 }
 const corners = (node: Node) => {
@@ -80,15 +84,46 @@ describe('ButtonGroup', () => {
     await place(screen, 342, [170, 132]);
     expect(corners(buttonsIn(screen)[0]!)).toEqual(expected('OiiO'));
     await userEvent.setup().press(screen.getByRole('button', { name: 'Captions' }));
-    await measure(screen.getByTestId('group'), 280);
+    await measure(roomIn(screen), 280);
     expect(buttonsIn(screen).map(corners)).toEqual([
       expected('OOii'),
       expected('iiOO'),
     ]);
     // Butonlar yeniden doğmaz: durumları ve odakları yerinde kalır.
     expect(screen.getByRole('button', { name: 'Captions' })).toBeSelected();
-    await measure(screen.getByTestId('group'), 342);
+    await measure(roomIn(screen), 342);
     expect(corners(buttonsIn(screen)[0]!)).toEqual(expected('OiiO'));
+  });
+
+  it('pencerenin eni değişince yer yeniden ölçülür: sığmayan grup ikiye bölünmüş kalmaz', async () => {
+    const [window, device] = [Dimensions.get('window'), Dimensions.get('screen')];
+    const turn = (width: number) => act(async () => Dimensions.set({ window: { ...window, width }, screen: device }));
+    try {
+      await turn(844);
+      const screen = await render(
+        <RowContext value>
+          <ButtonGroup testID="group" label="Reading help" shape="rounded">
+            <ToggleButton icon={SubtitlesIcon}>Captions</ToggleButton>
+            <ToggleButton icon={SlowIcon}>Slow</ToggleButton>
+          </ButtonGroup>
+        </RowContext>,
+      );
+      await place(screen, 304, [170, 132]);
+      await userEvent.setup().press(screen.getByRole('button', { name: 'Captions' }));
+      const before = roomIn(screen);
+      // Telefon önce eski çizimi yeni pencereye yerleştirir. Yeni çizimin eni aynı kaldığı için onu bir daha bildirmez.
+      await measure(before, 280);
+      await turn(390);
+      expect(roomIn(screen)).not.toBe(before);
+      await measure(roomIn(screen), 280);
+      expect(buttonsIn(screen).map(corners)).toEqual([
+        expected('OOii'),
+        expected('iiOO'),
+      ]);
+      expect(screen.getByRole('button', { name: 'Captions' })).toBeSelected();
+    } finally {
+      await turn(window.width);
+    }
   });
 
   it('alt alta duran ikonlar bir sütunda başlar; yan yanayken ve ikonsuz grupta yazı ortadadır', async () => {
@@ -100,7 +135,7 @@ describe('ButtonGroup', () => {
     const sides = () => buttonsIn(screen).map((node) => styleOf(node).alignItems);
     await place(screen, 400, [150, 140]);
     expect(sides()).toEqual(['center', 'center']);
-    await measure(screen.getByTestId('group'), 200);
+    await measure(roomIn(screen), 200);
     expect(sides()).toEqual(['flex-start', 'flex-start']);
     await screen.update(
       <ButtonGroup testID="group" label="Story" orientation="vertical">
@@ -123,7 +158,7 @@ describe('ButtonGroup', () => {
     // Ölçü henüz yerin eniyle birlikte gelmişti: kapalı kalan asıl en bir kez daha sorulur, sonra grup alt alta durur.
     await place(screen, 260, [260, 110]);
     expect(probesIn(screen)).toHaveLength(0);
-    await measure(screen.getByTestId('group'), 600);
+    await measure(roomIn(screen), 600);
     expect(probesIn(screen)).toHaveLength(2);
     await place(screen, 600, [350, 110]);
     expect(probesIn(screen)).toHaveLength(0);

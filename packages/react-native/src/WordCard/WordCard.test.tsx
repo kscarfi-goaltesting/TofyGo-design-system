@@ -63,6 +63,16 @@ describe('WordCard', () => {
     expect(getByText('Not yet', { includeHiddenElements: true })).toBeTruthy();
   });
 
+  it('işaretin yeri kenarın içinden ölçülür: basılan ve basılmayan kartta aynı köşededir', async () => {
+    for (const [onPress, line] of [[() => {}, getTokens().lineWidth.control], [undefined, 0]] as const) {
+      const { getByText, unmount } = await render(<WordCard text="key" word="key" status="selected" onPress={onPress} />);
+      // Sözden dışa doğru: hap, işaretin kabı, kenarın içi.
+      const inside = getByText('Picked', { includeHiddenElements: true }).parent!.parent!.parent!;
+      expect(inside).toHaveStyle({ top: line, end: line, pointerEvents: 'none' });
+      await unmount();
+    }
+  });
+
   it('dinlemek kartı seçmez', async () => {
     const onPress = jest.fn();
     const audio = fakeAudio();
