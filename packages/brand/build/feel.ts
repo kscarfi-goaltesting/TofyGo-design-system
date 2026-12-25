@@ -21,11 +21,17 @@ export const longestWebBeat = 60;
 /** Titreşimin vuruşu ile sesin vuruşu arasındaki en büyük fark, ms. Bundan fazlası iki ayrı olay gibi hissedilir. */
 export const beatTolerance = 25;
 
+/**
+ * Aynı vuruşu paylaşabilen hisler. iPhone'da altı hazır vuruş vardır, anlam daha çoktur: bunlar aynı ekranda art arda gelmez
+ * ya da biri ötekinin devamıdır. Bu listede olmayan yeni bir çift, derlemede uyarı verir.
+ */
+export const alike = [['tick', 'toggle-off'], ['toggle-on', 'turn'], ['hold', 'stamp', 'danger']] as const satisfies readonly (readonly string[])[];
+
 const warnings = ['success', 'warning', 'error', 'reject'];
 type Say = (where: string, message: string) => void;
 
 /** `haptics/haptics.json` denetimi: bilinmeyen an, his ya da stil, sırasız vuruş ve sesinden kopuk vuruş derlemeyi durdurur. */
-export function checkHaptics({ haptics, sounds }: Pick<Brand, 'haptics' | 'sounds'>, error: Say): void {
+export function checkHaptics({ haptics, sounds }: Pick<Brand, 'haptics' | 'sounds'>, error: Say, note: Say = () => {}): void {
   const file = 'haptics/haptics.json';
   const feels = haptics?.feels ?? {};
   const moments = haptics?.moments ?? {};
@@ -48,6 +54,13 @@ export function checkHaptics({ haptics, sounds }: Pick<Brand, 'haptics' | 'sound
         else if (!(known[device] as readonly unknown[]).includes(how)) error(where, `"${String(how)}" diye bir vuruş yok. Olanlar: ${known[device].join(', ')}.`);
       }
     }
+  }
+  for (const device of ['ios', 'android'] as const) {
+    const names = Object.keys(feels);
+    names.forEach((name, index) => {
+      const twin = names.slice(0, index).find((other) => JSON.stringify(feels[other]![device]) === JSON.stringify(feels[name]![device]));
+      if (twin && !alike.some((group: readonly string[]) => group.includes(name) && group.includes(twin))) note(`${file} → feels.${name}.${device}`, `"${twin}" ile aynı vuruş: parmak ikisini ayıramaz. Birini değiştir ya da ikisi aynı ekranda karşılaşmıyorsa bırak.`);
+    });
   }
   for (const [moment, feel] of Object.entries(moments)) {
     const where = `${file} → moments.${moment}`;

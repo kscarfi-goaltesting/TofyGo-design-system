@@ -56,11 +56,6 @@
       "ios": [[200, "medium"]],
       "android": [[200, "virtual-key"]]
     },
-    "high-five": {
-      "web": [[0, 20]],
-      "ios": [[0, "medium"]],
-      "android": [[0, "virtual-key"]]
-    },
     "stamp": {
       "web": [[0, 40]],
       "ios": [[0, "heavy"]],
@@ -106,7 +101,6 @@
     "skill-writing": "segment",
     "stamp": "stamp",
     "task-done": "task-done",
-    "city-done": "city-done",
-    "character-high-five": "high-five"
+    "city-done": "city-done"
   }
 }

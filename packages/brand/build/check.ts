@@ -246,13 +246,18 @@ function sounds(brand: Brand, error: Say, note: Say): void {
       const beats = brand.sounds[name]?.beats;
       if (beats && !beats.some((beat) => Math.abs(beat - at) <= beatTolerance)) error(`sounds/sounds.json → ${name}`, `görüntü ${at} ms'de vuruyor, sesin vuruşları ${beats.join(', ')} ms. Sesi o ana bir nota düşecek biçimde kes, fark en çok ${beatTolerance} ms olur.`);
     }
+  // Kutlama, sonucun sesi 400 ms sürünce yerini alır: geç gelen vuruş duyulmadan kesilirdi.
+  for (const name of ['correct', 'not-yet', 'hint', 'match', 'object-found']) {
+    const last = brand.sounds[name]?.beats?.at(-1) ?? 0;
+    if (last > 300) error(`sounds/sounds.json → ${name}`, `son vuruş ${last} ms'de. Sonucun sesi en geç 300 ms'de söylenir, kalanı yankıdır.`);
+  }
   const silent = soundNames.filter((name) => !brand.sounds?.[name]);
   if (silent.length) note('sounds/sounds.json', `sessiz kalan ${silent.length} an: ${silent.join(', ')}.`);
 }
 
 function haptics(brand: Brand, error: Say, note: Say): void {
   if (!brand.haptics) return note('haptics/haptics.json', 'titreşim dili yok: telefon hiçbir anda titremez.');
-  checkHaptics(brand, error);
+  checkHaptics(brand, error, note);
 }
 
 function music({ music: own, has }: Brand, error: Say, note: Say): void {

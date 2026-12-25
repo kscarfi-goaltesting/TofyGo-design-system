@@ -25,7 +25,9 @@ const told: Readonly<Record<string, readonly MomentName[]>> = {
   Toast: ['notice'],
 };
 /** Uygulamada çalmayan sesler. */
-const outside: Partial<Record<MomentName, string>> = { signature: 'reklam ve video', 'signature-short': 'reklam ve video' };
+const outside: Partial<Record<MomentName, string>> = { signature: 'reklam ve video', 'signature-short': 'uygulama açılışının videosu, kısa video' };
+/** Karakter bu hareketleri sonuç ve kutlama bileşenlerinin içinde de yapar; orada susar, anı o bileşen verir. */
+const quietInside: readonly MomentName[] = ['character-correct', 'character-not-yet', 'character-found', 'character-think', 'character-jump', 'character-high-five'];
 
 /** Açılan ayraçtan kapanışına kadar olan metin. */
 function inside(source: string, from: number): string {
@@ -109,9 +111,11 @@ export function soundTable(present: (path: string) => boolean = () => true): str
   const players = (moment: MomentName): string => {
     const [web, native] = platforms.map((platform) => asked[platform].get(moment)!) as [Set<string>, Set<string>];
     const all = [...new Set([...web, ...native])].sort();
-    return say(all.map((name) => (web.has(name) && native.has(name) ? name : `${name} (${web.has(name) ? 'web' : 'native'})`)));
+    const text = say(all.map((name) => (web.has(name) && native.has(name) ? name : `${name} (${web.has(name) ? 'web' : 'native'})`)));
+    return quietInside.includes(moment) ? `${text}, tek başına kullanılırsa` : text;
   };
-  const plays = (moment: MomentName, platform: Platform) => (asked[platform].get(moment)!.size > 0 ? 'çalar' : 'yok');
+  // Tarayıcı, sayfaya dokunulmadan ses çalmaz; açılış ekranı çoğu zaman ondan önce gelir.
+  const plays = (moment: MomentName, platform: Platform) => (asked[platform].get(moment)!.size === 0 ? 'yok' : moment === 'app-open' && platform === 'react' ? 'sayfaya dokunulduysa' : 'çalar');
   const feelOf = (moment: MomentName) => (moments[moment] ? `\`${moments[moment]}\`` : 'yok');
   const effects = momentNames.flatMap((moment) => {
     const { files = [], when = '' } = sounds[moment] ?? {};

@@ -207,6 +207,8 @@ export const createVideo: CreateVideo = (source, emit) => {
 
 Konuşmayı tanıyan hizmet uygulamadan uygulamaya değişir. O yüzden burada yalnızca bağlantısı hazırdır, `listen` işlevini siz yazarsınız.
 
+Telefonda her kayıttan önce `setAudioModeAsync({ allowsRecording: true, playsInSilentMode: true })` yazın. `expo-audio` verilmeyen alanı kapalı sayar.
+
 {% code title="speech.ts" %}
 ```tsx
 import type { CreateSpeech } from '@tofygo/react-native';

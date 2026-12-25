@@ -25,7 +25,7 @@ const fetchDrawing = () => {
     () => {},
   );
 };
-if (hasCharacter && !globalThis.document) {
+if (hasCharacter && globalThis.document) {
   if (document.readyState === 'complete') fetchDrawing();
   else addEventListener('load', fetchDrawing, { once: true });
 }

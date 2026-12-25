@@ -39,9 +39,12 @@ Bileşen paketleri oynatıcıyı içe aktarmaz. Oynatıcı verilmezse her şey s
 | Görüntünün vurduğu anda bir nota vardır | Vuruşlar arası en çok 25 ms | Vuruş yerleri `packages/brand/build/strike.ts` içindedir. Sesi uymayan markada derleme durur |
 | Eşit ya da yüksek gelen öncekini keser | 40 ms'de söner | Birden kesilen ses "çıt" eder |
 | Düşük gelen çalmaz | Süresi 0 döner | Sonucun üstüne dokunuş sesi binmez |
+| Kutlama sonucu bekler | Sonucun ilk 400 ms'i, görüntü de birlikte bekler | Son doğru cevabın sesi söylenmiş olur, kutlama sessiz kalmaz |
+| Titreşimi olmayan an | Başlamış tek vuruşu kesmez | Ekran geçerken butonun tıkı yarım kalmaz |
 | Aynı an kısa sürede yinelenirse | 60 ms içinde tek sayılır | İki parmak bir dokunuştur |
 | Kelime ya da kayıt başlayınca | Süren ses 60 ms'de söner, bekleyen titreşim gelmez | Öğretilen ses temiz duyulur, kayda efekt girmez |
-| Yüklenmemiş ses | Beklenmez, o an sessiz geçer | Geç gelen ses yanlış yere düşer |
+| Yüklenmemiş ses | Beklenmez, o an sessiz geçer | Geç gelen ses yanlış yere düşer. Telefonda karakterin on iki sesi ilk istekte yüklenir |
+| Kelimeyi uygulama çalarken mikrofona basılırsa | "Sıra sende" kelimenin bitmesini bekler | Kelime kaydın içine girmez |
 | İmza sesleri | Baştan inmez. Önce `player.load('signature')`, sonra `play` | Yalnızca reklam ve videoda çalar |
 | Kulaklık gecikmesi | Titreşim beklemez | Parmak, dokunduğu anı bilir |
 
@@ -65,8 +68,9 @@ Titreşim sesin vuruşuna düşer ve sesi kapalı çocuğa sonucu söyler. Desen
 
 - **Uyarı titreşimi kullanılmaz.** iPhone'un `success`, `warning`, `error` bildirimleri ve Android'in `reject` vuruşu derlemeyi durdurur.
 - **Kendiliğinden olan titremez.** Kaydırma, ekran geçişi, bildirim ve ipucu yalnızca duyulur.
-- **iPhone'da altı hazır vuruş vardır, anlam daha çoktur.** Aynı vuruşu paylaşan çiftler aynı ekranda karşılaşmaz: damga çocuğundur, silme yetişkinin.
-- **Web'de yalnızca Android'deki Chrome titrer.** Safari'de ve masaüstünde titreşim kanalı hiç görünmez.
+- **iPhone'da altı hazır vuruş vardır, anlam daha çoktur.** Üç grup aynı vuruşu paylaşır: seçim ile kapanan ayar, açılan ayar ile "sıra sende", basılı tutma ile damga ve silme. Bunlar aynı ekranda art arda gelmez. Yeni bir çift çıkarsa `pnpm marka` söyler.
+- **Web'de yalnızca Android'deki Chrome titrer.** Safari'de ve masaüstünde titreşimin satırı durur, yanında "Not on this device." yazar. Dokunmatik ekranlı bilgisayarda satır açık görünebilir: tarayıcı motoru olup olmadığını söylemez.
+- **Motoru zayıf Android'de tık bulanık gelebilir.** Telefon bunu uygulamaya bildirmez, o yüzden sessiz kalmayı seçemeyiz. Deneme kartının ilk satırı budur.
 
 ### 5. Core Haptics neden yok
 
@@ -78,20 +82,18 @@ Android'de `impactAsync` 43 ile 60 ms arası düz uğultu verir. Yalnızca `perf
 
 ### 6. Sessiz mod
 
-Efekt ve müzik telefonun sessiz moduna uymalı, kelime uymamalı. `expo-audio` bu ayarı tek oynatıcı için vermez, uygulamanın tamamı için verir. İki yol var:
+Efekt ve müzik telefonun sessiz moduna uyar, kelime uymaz. `expo-audio` bu ayarı tek oynatıcı için vermez, uygulamanın tamamı için verir. Oynatıcı ayarı kelimeden önce açar, kelime bitince kapatır; uygulama hiçbir şey yazmaz.
 
-| Yol | Kelime | Efekt ve müzik |
-|---|---|---|
-| Yalnızca `createPlayer()` | Sessizde de duyulur | Sessizde de duyulur |
-| `createAudio={aloud(createAudio, player)}` | Sessizde de duyulur | Sessize uyar |
-
-`aloud` ayarı kelimeden önce açar, kelime bitince kapatır. **Bilinen sınırı:** müzik açık ve telefon sessizdeyken, kelime süresince müzik 12 dB kısık duyulabilir. Kelime her iki yolda da duyulur.
+- **Kelimeyi uygulama kendi çalıcısıyla çalsa da olur.** Ses kapısı tutulduğu an ayar açılır.
+- **Kayıt sürerken ayara dokunulmaz.** Verilmeyen `allowsRecording` kapalı sayılır, her yazış süren kaydı durdururdu.
+- **Bilinen sınırı:** müzik açık ve telefon sessizdeyken, kelime süresince müzik 12 dB kısık duyulabilir.
 
 ### 7. Müzik
 
 - Ayrı giriştir: `@ds/player/music`. İstemeyen uygulama kodunu da dosyasını da almaz.
 - On parça, her biri 0,6 ile 1,3 MB. Dosya yalnızca `music.start('istanbul')` denince iner.
-- Kelimenin altında 80 ms'de 12 dB iner, 400 ms'de geri gelir. Kayıtta ve arka planda susar.
+- Kelimenin altında 80 ms'de 12 dB iner, 400 ms'de geri gelir. Arka planda susar. Kayıttan önce "sıra sende" sesiyle birlikte söner, sönüşü kayda girmez.
+- Döngünün ek yeri web'de ölçüldü. Telefonda henüz ölçülmedi, deneme kartındadır.
 - Biçimi `.m4a`: iki telefon ve bütün tarayıcılar açar, döngü ek yerini duyurmaz. Ogg beşte bir küçüktür ama eski Safari açmaz.
 
 ## Ölçüm
@@ -106,6 +108,8 @@ Görüntü ile ses arasındaki fark, gerçek saatle, web'de. Eksi değer görün
 | Beşlik, çizim bellekte | 42 ms geç | 4 ms içinde |
 
 Geç inen çizim baştan değil, ezginin bulunduğu yerden başlar. Ses hiçbir zaman çizimi beklemez.
+
+**Azaltılmış harekette eşlik aranmaz.** Görüntü ilk karede tamamdır, ezgi kendi akışında sürer: vuracak bir hareket yoktur.
 
 ## Değerlendirilen seçenekler
 

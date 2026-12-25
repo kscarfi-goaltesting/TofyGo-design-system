@@ -89,13 +89,14 @@ Oynatıcı verilmezse her şey sessiz çalışır, hiçbir şey eksik görünmez
 - [SoundSettings](../bilesenler/sound-settings.md) ayarlar ekranında durur. Her kanalın yanında deneme butonu vardır.
 - Öğretilen kelimenin sesi hiçbir kanala bağlı değildir. Kullanıcı efektleri kapatsa da kelime duyulur.
 
-Seçimi uygulama saklar: `createPlayer({ settings, onSettingsChange })`.
+Seçimi uygulama saklar: `createPlayer({ settings, onSettingsChange })`. Saklama yeri dolu ya da kapalıysa seçim yine geçerlidir, ekran sürer.
 
 ## Kurallar
 
 - Aynı anda tek efekt çalar. Sıra: kelime, çocuğun konuşması, sonuç, kutlama, dokunuş, müzik.
 - İngilizce kelime çalarken ve kayıt sürerken hiçbir efekt duyulmaz, hiçbir şey titremez.
 - Her sesin görsel karşılığı vardır. Sesi kapatan çocuk hiçbir şey kaçırmaz.
+- Telefon sessizdeyken efekt ve müzik susar, öğretilen kelime duyulur.
 - Sayfa kaydırma ve kendiliğinden olan hiçbir şey titremez.
 - Art arda gelen doğru cevapta aynı ses yinelenmez, dört çeşit sırayla çalar.
 
@@ -114,7 +115,7 @@ Seçimi uygulama saklar: `createPlayer({ settings, onSettingsChange })`.
 Yanlış cevapta uyarı titreşimi yoktur. Yanlış cevap cezalandırılmaz.
 {% endhint %}
 
-Tarayıcılardan yalnızca Android'deki Chrome titrer. Öbürlerinde titreşim ayarı hiç görünmez.
+Tarayıcılardan yalnızca Android'deki Chrome titrer. Öbürlerinde titreşimin satırı ayarda durur, yanında "Not on this device." yazar.
 
 ## Dört ses ailesi
 

@@ -42,20 +42,20 @@ Oynatıcının kuralları: [0016](../decisions/0016-an-ve-oynatici.md).
 | harf.m4a | `letter` | LetterTile, SpellRow | Harf yerleşti (Spell Sprint) | `tick` | çalar | çalar |
 | nesne-bulundu.m4a | `object-found` | HiddenObject | Nesne bulundu (Hidden Objects) | `found` | çalar | çalar |
 | tofy-merhaba.m4a | `character-hello` | CharacterStage | Tofy el sallıyor | yok | çalar | çalar |
-| tofy-evet.m4a | `character-correct` | CharacterStage | Tofy evet diyor | yok | çalar | çalar |
-| tofy-henuz.m4a | `character-not-yet` | CharacterStage | Tofy patisini uzatıyor | yok | çalar | çalar |
-| tofy-buldum.m4a | `character-found` | CharacterStage | Tofy şaşırıyor | yok | çalar | çalar |
-| tofy-dusun.m4a | `character-think` | CharacterStage | Tofy düşünüyor | yok | çalar | çalar |
+| tofy-evet.m4a | `character-correct` | CharacterStage, tek başına kullanılırsa | Tofy evet diyor | yok | çalar | çalar |
+| tofy-henuz.m4a | `character-not-yet` | CharacterStage, tek başına kullanılırsa | Tofy patisini uzatıyor | yok | çalar | çalar |
+| tofy-buldum.m4a | `character-found` | CharacterStage, tek başına kullanılırsa | Tofy şaşırıyor | yok | çalar | çalar |
+| tofy-dusun.m4a | `character-think` | CharacterStage, tek başına kullanılırsa | Tofy düşünüyor | yok | çalar | çalar |
 | tofy-mola.m4a | `character-rest` | CharacterStage | Tofy dinleniyor | yok | çalar | çalar |
-| tofy-zipla.m4a | `character-jump` | CharacterStage | Tofy şehir bitince zıplıyor | yok | çalar | çalar |
-| tofy-cak.m4a | `character-high-five` | CharacterStage | Tofy pati çakıyor | `high-five` | çalar | çalar |
+| tofy-zipla.m4a | `character-jump` | CharacterStage, tek başına kullanılırsa | Tofy şehir bitince zıplıyor | yok | çalar | çalar |
+| tofy-cak.m4a | `character-high-five` | CharacterStage, tek başına kullanılırsa | Tofy pati çakıyor | yok | çalar | çalar |
 | tofy-adim-1.m4a | `character-walk` | CharacterStage | Tofy adım atıyor, 480 ms arayla | yok | çalar | çalar |
 | tofy-adim-2.m4a | `character-walk` | CharacterStage | Tofy adım atıyor, 480 ms arayla | yok | çalar | çalar |
 | tofy-adim-3.m4a | `character-walk` | CharacterStage | Tofy adım atıyor, 480 ms arayla | yok | çalar | çalar |
 | tofy-adim-4.m4a | `character-walk` | CharacterStage | Tofy adım atıyor, 480 ms arayla | yok | çalar | çalar |
-| uygulama-acilis.m4a | `app-open` | AppOpening | Logo açılış hareketi | yok | çalar | çalar |
+| uygulama-acilis.m4a | `app-open` | AppOpening | Logo açılış hareketi | yok | sayfaya dokunulduysa | çalar |
 | marka-imza.m4a | `signature` | reklam ve video | Video sonu ve reklam | yok | yok | yok |
-| marka-imza-kisa.m4a | `signature-short` | reklam ve video | Kısa video | yok | yok | yok |
+| marka-imza-kisa.m4a | `signature-short` | uygulama açılışının videosu, kısa video | Kısa video | yok | yok | yok |
 | tema.m4a | `theme` | uygulama, `createMusic()` | Ana ekran, tanıtım | yok | çalar | çalar |
 | tema-sakin.m4a | `calm` | uygulama, `createMusic()` | Okuma ve dinleme arası, mola | yok | çalar | çalar |
 | istanbul.m4a | `istanbul` | uygulama, `createMusic()` | İstanbul görevleri | yok | çalar | çalar |
@@ -84,7 +84,6 @@ Vuruşlar anın başından sayılır: `116: 24`, 116. ms'de 24 ms. Web'de yalnı
 | `found` | 0: 10, 152: 24 | 0: light, 152: medium | 0: context-click, 152: confirm | `object-found` |
 | `not-yet` | 0: 22 | 0: soft | 0: gesture-end | `not-yet` |
 | `segment` | 200: 20 | 200: medium | 200: virtual-key | `skill-reading`, `skill-listening`, `skill-speaking`, `skill-writing` |
-| `high-five` | 0: 20 | 0: medium | 0: virtual-key | `character-high-five` |
 | `stamp` | 0: 40 | 0: heavy | 0: long-press | `stamp` |
 | `task-done` | 0: 10, 160: 10, 320: 40 | 0: light, 160: light, 320: heavy | 0: context-click, 160: context-click, 320: long-press | `task-done` |
 | `city-done` | 760: 40, 1080: 10, 1232: 10, 1380: 10, 1536: 10, 1700: 28 | 760: heavy, 1080: light, 1232: light, 1380: light, 1536: light, 1700: medium | 760: long-press, 1080: context-click, 1232: context-click, 1380: context-click, 1536: context-click, 1700: confirm | `city-done` |
