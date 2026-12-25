@@ -156,7 +156,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 | Boy | Yükseklik | En geniş | Köşe | İç boşluk | Varsayılan |
 | --- | --- | --- | --- | --- | --- |
-| **md** | 128 px | 160 px | 16 px | 12 px | Çocuk |
+| **md** | 128 px | 200 px | 16 px | 12 px | Çocuk |
 | **lg** | 192 px | 240 px | 24 px | 16 px |  |
 
 ## Davranış
@@ -421,7 +421,7 @@ export default function Example() {
 | `position` (zorunlu) | `string` |  | Taşın yeri: "Card 3 of 8". |
 | `status` (zorunlu) | `'hidden' \| 'flipped' \| 'matched'` |  | Kapalı, açık ya da eşi bulunmuş. |
 | `onPress` (zorunlu) | `() => void` |  | Kapalı taş çevrilince çalışır. Açık taş yeniden basılmaz. |
-| `word` | `'letter' \| 'suitcase' \| 'map' \| 'apple' \| 'backpack' \| 'ball' \| 'bench' \| 'bicycle' \| 'boots' \| 'bottle' \| 'bread' \| 'bus' \| 'camera' \| 'cheese' \| 'clock' \| 'flower' \| 'hat' \| 'ice-cream' \| 'key' \| 'lamp' \| 'orange' \| 'tea' \| 'ticket' \| 'umbrella'` |  | Verilirse yüzünde kelime yerine çizim durur. |
+| `word` | `'letter' \| 'apple' \| 'backpack' \| 'ball' \| 'bench' \| 'bicycle' \| 'boots' \| 'bottle' \| 'bread' \| 'bus' \| 'camera' \| 'cheese' \| 'clock' \| 'flower' \| 'hat' \| 'ice-cream' \| 'key' \| 'lamp' \| 'map' \| 'orange' \| 'suitcase' \| 'tea' \| 'ticket' \| 'umbrella'` |  | Verilirse yüzünde kelime yerine çizim durur. |
 | `source` | `ImageSource` |  | Yüzünde duran kendi görseliniz. |
 | `size` | `'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
 
@@ -455,7 +455,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `memory-tile.back.pressed` | açık `#a98ae0`, koyu `#5b4386` | `tone.welcome.emblem` |
 | `memory-tile.height.md` | 128 px |  |
 | `memory-tile.height.lg` | 192 px |  |
-| `memory-tile.max-width.md` | 160 px |  |
+| `memory-tile.max-width.md` | 200 px |  |
 | `memory-tile.max-width.lg` | 240 px |  |
 | `memory-tile.padding.md` | 12 px | `inner.md` |
 | `memory-tile.padding.lg` | 16 px | `space.sm` |

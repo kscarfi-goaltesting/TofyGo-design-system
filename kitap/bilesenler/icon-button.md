@@ -170,7 +170,8 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Dokunma alanı** | Görünen boy 32 px bile olsa dokunma alanı 48 × 48 px’tir. |
 | **İş sürerken** | `loading` ikonun yerine dört parmağı koyar. Buton küçülmez, ikinci dokunuş sayılmaz. |
 | **Kapalıyken** | Klavyeyle gelinir ama basılmaz. Nedeni yakınında yazar. |
-| **Boy** | Verilmezse kitle belirler: çocukta 56 px, yetişkinde 48 px. `xs` ve `danger` yalnızca yetişkin ekranındadır, çocuk ekranında geliştiriciyi uyarır. |
+| **Boy** | Verilmezse kitle belirler: çocukta 56 px, yetişkinde 48 px. `xs` yalnızca yetişkin ekranındadır, çocuk ekranında geliştiriciyi uyarır. |
+| **Silme** | Kırmızı ikon butonu yoktur. Çöp kutusu neyin sileceğini söylemez: iş yazısıyla `Button` olur ya da menüde durur. |
 | **Dar kap** | Boyu değişmez, dar satırda ezilmez. |
 | **Uzun metin** | Yoktur: adı görünmez, ekran okuyucu söyler. Uzun ad gerekiyorsa yazılı `Button` kullanılır. |
 | **Boş hâl** | Yoktur: ikon ve ad her zaman verilir. |
@@ -362,7 +363,7 @@ export default function Example() {
 | `icon` (zorunlu) | `IconData` |  | `@tofygo/icons` içinden bir ikon: `icon={ListenIcon}`. |
 | `label` (zorunlu) | `string` |  | Butonun adı. Görünmez, ekran okuyucu ve sesle kullanım için zorunludur. |
 | `onPress` | `() => void` |  | Dokununca, Enter ya da boşlukla çalışır. Kapalıyken ve yüklenirken çalışmaz. |
-| `variant` | `'primary' \| 'secondary' \| 'quiet' \| 'accent' \| 'danger'` | `'quiet'` | Görünüşü. Çocuk ekranında yazısız ikon yalnızca kapat, geri ve dinle için kullanılır. |
+| `variant` | `'primary' \| 'secondary' \| 'quiet' \| 'accent'` | `'quiet'` | Görünüşü. Kırmızısı yoktur: silen iş neyi sildiğini yazıyla söyler, `Button` ya da menü satırı olur. |
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `child 'lg', adult 'md'` | Yükseklik ve genişlik: 32, 40, 48, 56, 64 px. Dokunma alanı her boyda en az 48 px'tir. |
 | `selected` | `boolean` |  | Verilirse buton açılıp kapanan bir seçim olur. |
 | `selectedIcon` | `IconData` |  | Seçiliyken görünen ikon. Seçim yalnızca renkle anlatılmaz. |
@@ -393,16 +394,13 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>IconButton okur: 26 bileşen token'ı</summary>
+<summary>IconButton okur: 23 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
 | `button.accent.fill` | `#ffd966` | `fill.accent.default` |
 | `button.accent.pressed` | `#f5c94a` | `fill.accent.pressed` |
 | `button.accent.text` | `#3a2462` | `text.on-accent` |
-| `button.danger.fill` | açık `#c62838`, koyu `#ff8e93` | `fill.danger.default` |
-| `button.danger.pressed` | açık `#a31c2f`, koyu `#ffb3b6` | `fill.danger.pressed` |
-| `button.danger.text` | açık `#ffffff`, koyu `#3a2462` | `text.on-danger` |
 | `button.disabled.fill` | açık `#efe8fb`, koyu `#3a2462` | `fill.disabled` |
 | `button.height.default` | çocuk 56 px, yetişkin 48 px | `button.height.lg` |
 | `button.height.xs` | 32 px | `size.control.xs` |

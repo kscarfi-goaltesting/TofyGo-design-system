@@ -45,7 +45,7 @@ Paketlerin sırası da sabittir: `brand`, `tokens`, `icons` → `art`, `motion` 
 | Yazı ailesi ve iki ağırlığı | Yazı boyları, satır aralıkları | Boylar 15 px alt sınırına ve %200 yazıya göre denendi |
 | Köşe ölçeği, kontrol ve kart köşesi | Boşluk ve kontrol yükseklikleri | 48 px dokunma alanı markayla değişmez |
 | Dört hareket eğrisi | Süreler | Çocuğun beklediği süre markayla değişmez |
-| Karakter, amblem, sesler, çizimler | Onların adları ve yeri | Bileşen dosyayı değil, anı ister |
+| Karakter, amblem, sesler, çizimler | Onların adları ve yeri: on altı hareket, dört yer (`welcome`, `loading`, `empty`, `offline`) | Bileşen dosyayı değil, anı ister. Marka bunlara kendi pozlarını ekler |
 
 ## Eksik değer derlemeyi durdurur
 

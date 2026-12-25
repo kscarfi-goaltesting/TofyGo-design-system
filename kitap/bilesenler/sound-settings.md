@@ -381,7 +381,7 @@ Kanalların durumu. Üçü de kapalı başlar; kullanıcı açar.
 | `get` (zorunlu) | `Readonly<Record<SoundChannel, boolean>>` |  |  |
 | `set` (zorunlu) | `void` |  |  |
 | `subscribe` (zorunlu) | `() => void` |  | Değişikliği haber verir. Dönen işlev dinlemeyi bırakır. |
-| `preview` (zorunlu) | `number` |  | Kanal kapalıyken de kısa bir örnek verir. "Dene" butonu bunu çağırır. Dönen sayı örneğin süresidir (ms), çalacak bir şey yoksa 0. |
+| `preview` (zorunlu) | `number \| Promise<number>` |  | Kanal kapalıyken de kısa bir örnek verir. "Dene" butonu bunu çağırır. Dönen sayı örneğin süresidir (ms), çalacak bir şey yoksa 0. Dosya yoldaysa söz döner: ses başlayınca süresiyle biter, araya başka bir istek girerse 0 ile. |
 | `channels` (zorunlu) | `readonly SoundChannel[]` |  | Burada çalışan kanallar. |
 | `missing` | `readonly SoundChannel[]` |  | Uygulamada olup bu cihazın yapamadığı kanallar: Safari titremez. Ayarda adı durur, yanında nedeni yazar. İki listede de olmayan kanalın satırı yoktur. |
 

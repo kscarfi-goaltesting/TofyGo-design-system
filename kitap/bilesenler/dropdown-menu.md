@@ -175,8 +175,8 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 | Ne zaman | Ne olur | Token'lar |
 | --- | --- | --- |
-| **Açılınca** | Bağlı olduğu butondan büyür ve belirir. | `motion.open` `motion.fade` |
-| **Kapanınca** | Butona doğru daha hızlı küçülür. Açılırken kapatılırsa bulunduğu yerden döner. | `motion.close` `motion.fade` |
+| **Açılınca** | Bağlı olduğu butondan büyür ve belirir. Butondaki ok yukarı döner. | `motion.open` `motion.fade` |
+| **Kapanınca** | Butona doğru daha hızlı küçülür, ok aşağı döner. Açılırken kapatılırsa bulunduğu yerden döner. | `motion.close` `motion.fade` |
 | **Seçim değişince** | Onay işareti belirir. | `motion.check` |
 
 {% tabs %}
@@ -206,6 +206,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
     opacity var(--tg-motion-fade);
 }
 
+.dropdown-menu__arrow {
+  transition: transform var(--tg-motion-open);
+}
+
+.dropdown-menu[data-open] .dropdown-menu__arrow {
+  transform: rotate(180deg);
+}
+
 /* Kapanınca */
 .dropdown-menu[data-closing] {
   opacity: 0;
@@ -229,7 +237,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% code title="Reanimated" %}
 ```tsx
 import Animated from 'react-native-reanimated';
-import { animate, settleFrom, transitions, useTokens } from '@tofygo/react-native';
+import { animate, settleFrom, transition, transitions, useTokens } from '@tofygo/react-native';
 
 const t = useTokens(); // bileşenin içinde
 
@@ -238,6 +246,13 @@ const t = useTokens(); // bileşenin içinde
   style={[
     { transformOrigin: origin, opacity: open ? 1 : 0, transform: [{ scale: open ? 1 : t.overlay.scale }] },
     transitions([open ? t.motion.open : t.motion.close, 'transform'], [t.motion.fade, 'opacity']),
+  ]}
+/>
+
+<Animated.View
+  style={[
+    { transform: [{ rotate: open ? '180deg' : '0deg' }] },
+    transition(t.motion.open, 'transform'),
   ]}
 />
 

@@ -81,7 +81,7 @@ export function Welcome({ onDone }: WelcomeProps) {
       {step === 'hello' && (
         <Scene tone="welcome" title="Hi! I’m Tofy." text="I have a passport for you." action={{ children: 'Open it', onPress: () => setStep('where') }}>
           {/* Önce el sallar, sonra pasaportu uzatır. Söz ikisinde de doğrudur: pasaport henüz görünmüyorken “This is” denmez. */}
-          <CharacterStage motion="hello" pose="passport" size="xl" />
+          <CharacterStage motion="hello" pose="welcome" size="xl" />
         </Scene>
       )}
       {step === 'where' && (
@@ -202,7 +202,7 @@ export function Welcome({ onDone }: WelcomeProps) {
       {step === 'hello' && (
         <Scene tone="welcome" title="Hi! I’m Tofy." text="I have a passport for you." action={{ children: 'Open it', onPress: () => setStep('where') }}>
           {/* Önce el sallar, sonra pasaportu uzatır. Söz ikisinde de doğrudur: pasaport henüz görünmüyorken “This is” denmez. */}
-          <CharacterStage motion="hello" pose="passport" size="xl" />
+          <CharacterStage motion="hello" pose="welcome" size="xl" />
         </Scene>
       )}
       {step === 'where' && (

@@ -165,6 +165,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Dar kap** | Ekranı doldurur, buton altta başparmağın yanındadır. |
 | **Geniş kap** | 600 px üstünde buton yazının altına gelir, dev iz küçülüp köşesine çekilir. |
 | **Boş hâl** | `stars` ya da `ink` verilmezse yeri de ayrılmaz. |
+| **Yatay telefon** | Ekran 480 pikselden kısaysa çizim başlığın yanına geçer. Buton ilk ekranda kalır. |
 | **Uzun metin** | Başlık alt satıra iner. Ekran içeriğiyle uzar, buton altında kalır. |
 | **Hata hâli** | Yoktur: kutlama yalnızca biten işte çıkar. Kayıt yarıda kalırsa kutlama beklemez, uygulama sonra yeniden gönderir. |
 
@@ -505,7 +506,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>Celebration okur: 7 bileşen token'ı</summary>
+<summary>Celebration okur: 8 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
@@ -514,6 +515,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `celebration.character` | 0.78 |  |
 | `celebration.stamp` | 320 px |  |
 | `celebration.tallest` | 0.38 |  |
+| `celebration.tallest-short` | 0.66 |  |
 | `character-stage.size.lg` | 280 px |  |
 | `stamp.size.xl` | 240 px |  |
 

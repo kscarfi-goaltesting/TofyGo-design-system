@@ -45,7 +45,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 ### Kullanın
 
 - Bir satırda ya da başlıkta kimin olduğunu göstermek için.
-- Çocuk profilini kendine göre süslesin istendiğinde: şehir, eşya ve mürekkep rengi seçer.
+- Çocuk profilini kendine göre süslesin istendiğinde: şehir, eşya ve renk seçer.
 
 {% endcolumn %}
 
@@ -145,7 +145,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-1. **Damga çerçevesi.** Rengi `ink` verir. İçindeki ince halka 48 px ve üstünde çizilir.
+1. **Damga çerçevesi.** Rengini `color` verir: markanın beş kişi renginden biri. İçindeki ince halka 48 px ve üstünde çizilir.
 2. **Baş harf.** Şehir ya da eşya seçilmediyse görünür.
 
 {% endcolumn %}
@@ -167,6 +167,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Boş hâl** | Ad yazılana kadar pati izi durur ve ekran okuyucu bunu atlar. |
 | **Damga gelirken** | Yerinde baş harf bekler, damga gelince yumuşakça belirir. Boyu değişmez. |
 | **Küçük boy** | 32 px boyda şehir damgası seçilmez: ayrıntısı okunmaz. Harf ya da eşya kullanılır. |
+| **Büyük yazı ayarı** | Baş harf büyür, iç halkaya değmeden durur. Yanındaki ad ayar kadar büyür. |
 | **Dar kap** | Boyu sabittir, dar satırda ezilmez. Yanındaki ad alt satıra iner. |
 | **Uzun metin** | Yoktur: uzun addan da yalnızca baş harf görünür. |
 | **Hata hâli** | Damga inemezse yerinde baş harf kalır. Boş yuvarlak görünmez. |
@@ -226,7 +227,7 @@ const t = useTokens(); // bileşenin içinde
 
 > Deniz, image
 
-- Beş mürekkebin üstündeki harf her temada en az 4,5:1 kontrasttadır.
+- Beş kişi renginin üstündeki harf her temada en az 4,5:1 kontrasttadır.
 - Renk tek başına kişiyi anlatmaz, yanında ad bulunur.
 
 ## Kod
@@ -309,7 +310,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>Avatar okur: 22 bileşen token'ı</summary>
+<summary>Avatar okur: 25 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
@@ -318,6 +319,9 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `avatar.fill.3` | `#57b269` | `person.3.fill` |
 | `avatar.fill.4` | `#ffd966` | `person.4.fill` |
 | `avatar.fill.5` | `#3a2462` | `person.5.fill` |
+| `avatar.initial-most.sm` | 20 px |  |
+| `avatar.initial-most.md` | 28 px |  |
+| `avatar.initial-most.lg` | 48 px |  |
 | `avatar.radius.sm` | 12 px | `radius.place.sm` |
 | `avatar.radius.md` | 20 px | `radius.place.md` |
 | `avatar.radius.lg` | 32 px | `radius.place.xl` |

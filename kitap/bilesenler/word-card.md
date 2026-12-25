@@ -165,7 +165,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | Durum | Ne olur |
 | --- | --- |
 | **Dar kap** | Kart kabını doldurur, çizim onunla küçülür. Geniş kapta `md` 240, `lg` 400 px’te durur. |
-| **Uzun kelime** | Kelime alt satıra iner, kesilmez. |
+| **Uzun kelime** | Kelime alt satıra iner, kesilmez. Aynı sıradaki kartların çizimleri hizalı kalır. |
 | **Boş hâl** | Çizim yoksa kelime kartın ortasında durur. |
 | **Sonuç** | Seçili, doğru ve "henüz değil" işareti sağ üst köşeye basılır. Kartın boyu değişmez. Kart darsa ya da yazı büyükse yalnızca ikonu kalır. |
 | **Hata hâli** | Ses gelmezse butonun altında “No sound right now. Try again.” yazar. Çocuk yeniden dokunur. |
@@ -337,7 +337,7 @@ export default function Example() {
   return (
     <Stack gap="md">
       <Heading level={2}>Pack for the trip</Heading>
-      <Grid itemWidth="xs" maxColumns={2} gap="sm">
+      <Grid itemWidth="xs" maxColumns={4} gap="sm">
         {words.map((word) => (
           <WordCard key={word} text={word} word={word} status={picked === word ? 'selected' : 'idle'} onPress={() => setPicked(word)} />
         ))}
@@ -366,7 +366,7 @@ export default function Example() {
   return (
     <Stack gap="md">
       <Heading level={2}>Pack for the trip</Heading>
-      <Grid itemWidth="xs" maxColumns={2} gap="sm">
+      <Grid itemWidth="xs" maxColumns={4} gap="sm">
         {words.map((word) => (
           <WordCard key={word} text={word} word={word} status={picked === word ? 'selected' : 'idle'} onPress={() => setPicked(word)} />
         ))}
@@ -387,7 +387,7 @@ export default function Example() {
 | Prop | Tip | Varsayılan | Ne yapar |
 | --- | --- | --- | --- |
 | `text` (zorunlu) | `string` |  | İngilizce kelime. |
-| `word` | `'letter' \| 'suitcase' \| 'map' \| 'apple' \| 'backpack' \| 'ball' \| 'bench' \| 'bicycle' \| 'boots' \| 'bottle' \| 'bread' \| 'bus' \| 'camera' \| 'cheese' \| 'clock' \| 'flower' \| 'hat' \| 'ice-cream' \| 'key' \| 'lamp' \| 'orange' \| 'tea' \| 'ticket' \| 'umbrella'` |  | Markanın hazır çizimi: `apple`. `source` verilirse o görünür. |
+| `word` | `'letter' \| 'apple' \| 'backpack' \| 'ball' \| 'bench' \| 'bicycle' \| 'boots' \| 'bottle' \| 'bread' \| 'bus' \| 'camera' \| 'cheese' \| 'clock' \| 'flower' \| 'hat' \| 'ice-cream' \| 'key' \| 'lamp' \| 'map' \| 'orange' \| 'suitcase' \| 'tea' \| 'ticket' \| 'umbrella'` |  | Markanın hazır çizimi: `apple`. `source` verilirse o görünür. |
 | `source` | `ImageSource` |  | Uygulamanın görseli. |
 | `onPress` | `() => void` |  | Verilirse kartın tamamı dokunulur. |
 | `status` | `'idle' \| 'selected' \| 'correct' \| 'not-yet'` | `'idle'` | Kartın durumu: seçili, doğru ya da henüz değil. |

@@ -34,7 +34,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 5 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/split-view--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+[Storybook'ta 6 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/split-view--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
 ## Ne zaman kullanılır
 
@@ -160,7 +160,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Geri dönünce** | Liste bıraktığı yerdedir. Web’de odak son basılan satıra döner. |
 | **Android** | Telefonun geri tuşu da ayrıntıdan listeye döner. |
 | **Boş hâl** | Hiçbir kayıt seçilmediyse ayrıntıya bir `EmptyState` konur. |
-| **Uzun metin** | Liste ve ayrıntı ayrı ayrı kayar. Uzun ayrıntı listeyi yerinden oynatmaz. |
+| **Uzun metin** | Yazı alt satıra iner, sütun uzar. İki sütun sayfayla birlikte kayar, kendi kaydırma çubukları yoktur. |
 | **Hata hâli** | Kendi hata hâli yoktur. Yüklenemeyen kaydın yerine ayrıntıya `Alert` konur, liste kullanılır kalır. |
 
 ## Hareket

@@ -161,7 +161,7 @@ Vermediğiniz parça ekranda boşluk bırakmaz. Bileşen onsuz da tamdır.
 
 | Yoksa | Ne görünür |
 | --- | --- |
-| **Maskot** | Boş ekran, kutlama ve yükleme yalnızca yazı ve biçimle kurulur |
+| **Maskot** | Boş ekranda ikonun yeri, gün sonunda ay durur. Kutlama ve yükleme yazı ve biçimle kurulur |
 | **İmza biçim** | Beceri ilerlemesi dört yalın kareyle çizilir |
 | **Ses** | Uygulama sessizdir. Her anın görsel karşılığı durur |
 | **Titreşim** | Telefon hiçbir anda titremez |

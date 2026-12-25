@@ -185,7 +185,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Satıra basınca** | Odak alana gider, ekran alanı görünür yere getirir. `Form` içinde bunu form yapar; tek başına kullanınca `onSelect` alanın adını verir. |
 | **Sıra** | Satırlar alanların sayfadaki sırasındadır. Alanı olmayan hata başta durur. |
 | **Bir alan düzelince** | Satırı hemen kalkar, başlıktaki sayı azalır. Son hata da düzelince kutu gider. |
-| **Dar kap** | Ad ile cümle sığmazsa cümle adın altına iner. Ok satırın sonunda kalır. |
+| **Dar kap** | Düzen değişmez: ad üstte, cümle altında, ok satırın sonundadır. |
 | **Uzun metin** | Ad ve cümle alt satıra iner, kesilmez. Satırın dokunma yüksekliği 48 pikselden az olmaz. |
 | **Boş hâl** | `errors` boşsa hiçbir şey çizilmez. Koşula bağlaman gerekmez. |
 | **Hata hâli** | Bileşenin kendisi hata hâlidir. Çocuk ekranında kullanılmaz: orada tek alan ve sarı `not-yet` vardır. |
@@ -437,7 +437,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>ErrorSummary okur: 6 bileşen token'ı</summary>
+<summary>ErrorSummary okur: 7 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
@@ -447,10 +447,11 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `error-summary.padding` | 16 px | `space.sm` |
 | `error-summary.pressed` | açık `#ffffff`, koyu `#2f1d52` | `surface.default` |
 | `error-summary.radius` | 16 px | `radius.inner` |
+| `error-summary.row-padding` | 8 px | `inner.sm` |
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `border.danger` `delay.answer` `fill.danger.subtle` `line-width.control` `motion.fade` `motion.open` `offset.enter` `size.touch` `space.md` `text.on-danger-subtle` `type.card.narrow` `type.helper` `type.label`
+Doğrudan okuduğu anlamsal değerler: `border.danger` `delay.answer` `fill.danger.subtle` `line-width.control` `line-width.focus` `motion.fade` `motion.open` `offset.enter` `size.touch` `space.md` `text.on-danger-subtle` `type.card.narrow` `type.helper` `type.label`
 
 ## Yakın bileşenler
 

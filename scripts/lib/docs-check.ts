@@ -52,18 +52,19 @@ export function checkOldNames(): string[] {
   const tables = readFileSync(`${root}kitap/surumler.md`, 'utf8').split('Eski adlar kalktı')[1]!.split('\n## ')[0]!.split(/^`(\w+)` tonları/m);
   const [names = '', owner = '', tones = ''] = tables;
   const cells = (table: string) => [...table.matchAll(/^\| ([^|]*`[^|]+) \|/gm)].map((match) => match[1]!);
-  /** Tek küçük sözcük (`ink`, `paper`) başka bir işin adı da olabilir: yalnızca sahibinin yanında aranır. */
-  const old = [
+  const quoted = (text: string) => [...text.matchAll(/`([^`]+)`/g)].map((match) => match[1]!.replace(/\/\*$/, ''));
+  /** "`Surface` ve `SafeAreaScreen` içinde `paw`": `paw` tek başına başka bir işin adı da olabilir, yalnızca sahibinin yanında aranır. */
+  const old: { name: string; holders?: string[] }[] = [
     ...cells(names).flatMap((cell) => {
-      const [, holder] = /^`(\w+)` içinde/.exec(cell) ?? [];
-      return [...cell.matchAll(/`([^`]+)`/g)].map((match) => match[1]!.replace(/\/\*$/, '')).filter((name) => name !== holder).map((name) => ({ name, holder }));
+      const [before = '', after] = cell.split(/ (?:içinde|dosyasında) /);
+      return after === undefined ? quoted(before).map((name) => ({ name })) : quoted(after).map((name) => ({ name, holders: quoted(before) }));
     }),
-    ...cells(tones).map((cell) => ({ name: cell.replaceAll('`', ''), holder: owner })),
+    ...cells(tones).map((cell) => ({ name: cell.replaceAll('`', ''), holders: [owner] })),
   ];
   const documents = globSync(['*.md', 'docs/bilesen-yazimi.md', 'kitap/**/*.md', 'apps/docs/src/**/*.{ts,tsx}'], { cwd: root }).filter((file) => file !== 'kitap/surumler.md');
   return documents.flatMap((file) =>
     readFileSync(root + file, 'utf8').split('\n').flatMap((line, index) =>
-      old.filter(({ name, holder }) => (holder ? line.includes(`\`${name}\``) && (line.includes(holder) || file.includes(`/${holder}/`)) : /[A-Z/]/.test(name) ? new RegExp(`(?<![\\w-])${name}(?![\\w-])`).test(line) : line.includes(`\`${name}\``))).map(({ name }) => `${file}:${index + 1}: "${name}" eski ad, yenisi kitap/surumler.md içinde`),
+      old.filter(({ name, holders }) => (holders ? line.includes(`\`${name}\``) && holders.some((holder) => line.includes(holder) || file.includes(`/${holder}/`)) : /[A-Z/]/.test(name) ? new RegExp(`(?<![\\w-])${name}(?![\\w-])`).test(line) : line.includes(`\`${name}\``))).map(({ name }) => `${file}:${index + 1}: "${name}" eski ad, yenisi kitap/surumler.md içinde`),
     ),
   );
 }

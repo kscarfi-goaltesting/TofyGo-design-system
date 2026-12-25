@@ -158,7 +158,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-**Neden?** Koyu kenar ve ünlem silme içindir. Çocuk onu görünce yanlış bir şey yaptığını sanır.
+**Neden?** Kırmızı ve ünlem yetişkine hata bildirir. Çocuk onu görünce yanlış bir şey yaptığını sanır.
 
 ## Parçaları
 
@@ -192,7 +192,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Dar kap** | Yan yana dizide daralmaz, yanındaki başlık alt satıra iner. Kabından geniş olamaz. |
 | **Uzun metin** | Kelimeler alt satıra iner, ortadan bölünmez. Köşe büyümez, yazıya binmez. |
 | **Vurgu** | `strong` dolu zemindir. `inverse` hep doludur ve resmin üstü içindir. |
-| **Koyu mod** | Durum zemini koyu kalır. Yeşil ve sarı, kenarda ve ikonda görünür. |
+| **Koyu mod** | Yeşil ve sarı rozet açık kalır, uzaktan da seçilir. Öbür `subtle` zeminler koyulaşır. |
 | **Aynı sarı** | `accent` ile `not-yet` aynı sarıdır. Soru ekranında sarı "henüz değil" demektir, orada `accent` kullanılmaz. |
 | **Boş hâl** | Yoktur: söyleyecek bir durum yoksa etiket konmaz. |
 | **Hata hâli** | Etiket hatayı kendisi anlatmaz. Çocukta `not-yet`, yetişkinde `danger` tonu ikon ve kelimeyle gelir, renk tek başına kalmaz. |

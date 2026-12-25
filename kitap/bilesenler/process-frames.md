@@ -415,7 +415,7 @@ export default function Example() {
 | Prop | Tip | Varsayılan | Ne yapar |
 | --- | --- | --- | --- |
 | `source` | `ImageSource` |  | Kendi görseliniz. |
-| `word` | `'letter' \| 'suitcase' \| 'map' \| 'apple' \| 'backpack' \| 'ball' \| 'bench' \| 'bicycle' \| 'boots' \| 'bottle' \| 'bread' \| 'bus' \| 'camera' \| 'cheese' \| 'clock' \| 'flower' \| 'hat' \| 'ice-cream' \| 'key' \| 'lamp' \| 'orange' \| 'tea' \| 'ticket' \| 'umbrella'` |  | Markanın hazır çizimi: `apple`. `source` verilirse o görünür. |
+| `word` | `'letter' \| 'apple' \| 'backpack' \| 'ball' \| 'bench' \| 'bicycle' \| 'boots' \| 'bottle' \| 'bread' \| 'bus' \| 'camera' \| 'cheese' \| 'clock' \| 'flower' \| 'hat' \| 'ice-cream' \| 'key' \| 'lamp' \| 'map' \| 'orange' \| 'suitcase' \| 'tea' \| 'ticket' \| 'umbrella'` |  | Markanın hazır çizimi: `apple`. `source` verilirse o görünür. |
 | `scene` | `'cairo' \| 'istanbul' \| 'lisbon' \| 'london' \| 'new-york' \| 'rio' \| 'seoul' \| 'tokyo' \| 'night-train' \| 'world-map'` |  | Markanın şehir sahnesi. |
 | `alt` (zorunlu) | `string` |  | Kareyi anlatan cümle. |
 | `caption` | `string` |  | Karenin altındaki cümle. |

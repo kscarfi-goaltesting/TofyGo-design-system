@@ -169,6 +169,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Dar kap** | Yazı kabına sarılır, harfler küçülmez. Çok uzun kelime gerekirse bölünür. Öğretilen kelime (`word`) bölünmez, küçülür. |
 | **Geniş kap** | Satır okunur uzunlukta kalır, ekranın sonuna kadar gitmez. |
 | **Büyük yazı ayarı** | Telefonun ya da tarayıcının yazı boyu büyüyünce yazı da büyür, içinde durduğu kutu uzar. |
+| **Cümlenin içi** | Vurgulanan parça da `Text`tir ve boyunu cümleden alır. Web’de `as="span"` ister. |
 | **Kesilen metin** | `maxLines` fazlasını üç noktayla keser. Tamamı başka bir yerde okunabilmelidir. |
 | **Uzun metin** | Alt satıra iner ve kutusu uzar. Yalnızca `maxLines` verilirse kesilir. |
 | **Boş hâl** | Yoktur: yazı yoksa bileşen de konmaz. |
@@ -269,7 +270,7 @@ export default function Example() {
 | `align` | `'start' \| 'center' \| 'end'` | `'start'` | `start` okunan metin, `center` tek başına duran kısa söz, `end` alt alta duran sayılar içindir. |
 | `lang` | `'en' \| 'tr'` |  | Yazının dili sayfanın dilinden farklıysa verilir. Türkçe ekrandaki İngilizce kelimede her zaman verilir. |
 | `maxLines` | `number` |  | Bu kadar satırdan sonrası kesilir. Kesilen yazının tamamı başka bir yerde okunabilmelidir. |
-| `as` | `'p' \| 'span' \| 'div' \| 'strong' \| 'em'` |  | HTML öğesi. Cümlenin içindeki parça için `span`, form etiketi için `label`. Yalnızca React. |
+| `as` | `'p' \| 'span' \| 'div' \| 'strong' \| 'em'` |  | HTML öğesi. Cümlenin içindeki parça için `span`: boyunu cümleden alır. Yalnızca React. |
 
 <details>
 

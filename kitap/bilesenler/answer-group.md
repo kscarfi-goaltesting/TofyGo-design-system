@@ -171,7 +171,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **İpucu** | Sırası gelince `flow.isHintReady` olur, ekran HintButton’ı şıkların altına koyar. |
 | **Acele yok** | Süre, can ve sayaç yoktur. Çocuk istediği kadar bekler. |
 | **Dar kap** | Şıklar alt alta durur ve kabı doldurur. Çizimli şıklar ikişer iner. |
-| **Uzun metin** | Uzun şık kendi kutusunu uzatır, öbürleri yerinde kalır. |
+| **Uzun metin** | Uzun şık kendi kutusunu uzatır, öbürleri yerinde kalır. Aynı sıradaki çizimler hizalı kalır. |
 | **Boş hâl** | Yoktur: en az iki şık verilir. Soru gelene kadar ekranda `Skeleton` durur. |
 | **Hata hâli** | Yanlış şık “Not yet” der, sonra kapanır. Öbürleri açık kalır, puan ve can eksilmez. |
 

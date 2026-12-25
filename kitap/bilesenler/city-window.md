@@ -167,7 +167,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Şehrin yeri** | Verilen şehir kendi saatinin parmağında durur. Öbür parmaklarda ilk dört şehir görünür. |
 | **Aynı şehir** | Giriş hareketi bir kez oynar. İkinci dokunuşta şehir hemen açılır. |
 | **Boş hâl** | Çizim gelene kadar parmakların içi açık liladır, yeri baştan ayrılır. |
-| **Uzun metin** | Yoktur: şehrin adı pencerede yazmaz, `label` ekran okuyucu içindir. |
+| **Uzun metin** | Pencerede yalnızca şehrin adı yazar; uzun ad da patinin altına iner. `label` ekranda görünmez, ekran okuyucu içindir. |
 | **Hata hâli** | Çizim gelmezse parmaklar açık lila kalır. Dokununca şehir yine açılır. |
 
 ## Hareket
@@ -176,6 +176,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | --- | --- | --- |
 | **Fare gelince** | Şehrin parmağı 8 px kalkar. | `motion.lift` |
 | **Dokununca** | Parmak ortaya gelir ve pencereyi kaplar. 3000 ms sürer. | `ease.flow` |
+| **Dar kapta dokununca** | Tofy pencerenin bir ucundan girer, öbür ucundan çıkar. 2400 ms sürer. |  |
 | **Yeniden dokununca** | Beklemeden şehre girilir. |  |
 
 {% tabs %}

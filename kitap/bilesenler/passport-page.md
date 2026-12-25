@@ -165,7 +165,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 | Durum | Ne olur |
 | --- | --- |
-| **Dar kap** | Telefonda iki damga yan yana durur ve yerinin onda dokuzunu doldurur. Dört damga ilk ekrana sığar. Tablette dört damgaya kadar sayfa yine ikişer dizilir, damgalar 240 px’e büyür. |
+| **Dar kap** | Telefonda iki damga yan yana durur ve yerinin onda dokuzunu doldurur. Dört damga ilk ekrana sığar. Tablette dört damgaya kadar sayfa yine ikişer dizilir, damgalar 240 px’e büyür. İkişer sayfada damgalar daha az kayar, satırların arası açılmaz. |
 | **Geniş sayfa** | Damga da büyür: 600 px’te en çok 160, 840 px’te en çok 240 px. En büyük boyda baskının dokusu görünür. |
 | **Kâğıt ekranın içinde** | Sayfa kart gibi durmaz. Zemini, köşesi ve iç boşluğu kalkar, yazılar ekranın başlığıyla hizalanır. |
 | **Yeni damga** | `newStamp` verildikçe mürekkep halkası kalır. Çocuk sayfayı gördükten sonra verilmez. |
@@ -423,13 +423,15 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>PassportPage okur: 29 bileşen token'ı</summary>
+<summary>PassportPage okur: 31 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
 | `passport-page.column.md` | 128 px |  |
 | `passport-page.column.lg` | 160 px |  |
 | `passport-page.column.xl` | 200 px |  |
+| `passport-page.drop.narrow` | 0.5 |  |
+| `passport-page.drop.wide` | 1 |  |
 | `passport-page.fill` | 0.9 |  |
 | `passport-page.gap.md` | 16 px | `space.sm` |
 | `passport-page.gap.lg` | 24 px | `space.md` |

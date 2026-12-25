@@ -9,7 +9,7 @@ import { useDocGlobals, usePlatform, type DocGlobals } from './scope.tsx';
 import { nativeUrl, webUrl } from './stage.tsx';
 import { plainCode } from './tables.tsx';
 
-const devices = {
+export const devices = {
   phone: { label: 'Telefon', width: 390, height: 844 },
   tablet: { label: 'Tablet', width: 834, height: 1112 },
   desktop: { label: 'Masaüstü', width: 1280, height: 800 },
@@ -137,7 +137,7 @@ function ScreenStage({ views, audience, first }: { views: { id: string; label: s
 }
 
 /** Ekran gerçek cihaz genişliğinde çizilir, sonra yerine sığacak kadar küçültülür. Pencereye bakan bileşenler böyle doğru davranır. */
-function Device({ src, title, width, height }: { src: string; title: string; width: number; height: number }) {
+export function Device({ src, title, width, height }: { src: string; title: string; width: number; height: number }) {
   const box = useRef<HTMLDivElement>(null);
   const [room, setRoom] = useState(0);
   useEffect(() => {

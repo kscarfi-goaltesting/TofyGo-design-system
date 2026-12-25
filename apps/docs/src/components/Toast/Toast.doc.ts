@@ -30,6 +30,7 @@ export default {
     { topic: 'İçinde iş varsa', text: 'Web’de kapatılana kadar durur. Native’de on saniye durur, ekran okuyucu açıkken o da kapanmaz.' },
     { topic: 'Sıra', text: 'Aynı anda tek haber görünür, öbürleri sırada bekler. Aynı kimlikle verilen haber yerinde yenilenir.' },
     { topic: 'Kapatma', text: 'Kapat butonu, Esc ya da yukarı itmek kapatır.' },
+    { topic: 'Kitle', text: 'Haber, onu çağıran ekranın kitlesiyle görünür. Yetişkin ekranından gelen büyük yazılmaz, çocuk ekranında kırmızı haber uyarır.' },
     { topic: 'Pencere açıkken', text: 'Haber en üstteki pencerenin üstünde görünür. Pencere kapanınca süresi baştan başlamadan sayfada kalır.' },
     { topic: 'React dışından', text: '`createToastQueue()` ile açılan sıra `queue` olarak verilir; haber bir servis dosyasından da gösterilir.' },
     { topic: 'Dar kap', text: 'Ekranın iki kenarından içeride durur, iş butonu yazının altına iner.' },

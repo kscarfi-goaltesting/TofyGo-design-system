@@ -37,7 +37,7 @@ Aklınızdaki bileşen soldaysa ve durum buna uyuyorsa sağdakini alın.
 | [Toolbar](toolbar.md) | Seçeneklerden biri seçilecekse | [SegmentedControl](segmented-control.md) |
 | [Toolbar](toolbar.md) | Bölümler arasında geçilecekse | [Tabs](tabs.md) |
 | [SwipeActions](swipe-actions.md) | İkiden çok iş varsa | [DropdownMenu](dropdown-menu.md) |
-| [SwipeActions](swipe-actions.md) | Silmeden önce onay gerekiyorsa menüden açılır | [Dialog](dialog.md) |
+| [SwipeActions](swipe-actions.md) | Silinen geri gelmeyecekse önce sorulur | [AlertDialog](alert-dialog.md) |
 | [SwipeActions](swipe-actions.md) | Çocuk ekranında. Gizli hareket orada kullanılmaz | [Button](button.md) |
 | [PullToRefresh](pull-to-refresh.md) | Sayfa ilk kez yükleniyorsa | [Skeleton](skeleton.md) |
 | [PullToRefresh](pull-to-refresh.md) | Yükleme başarısız olduysa | [Alert](alert.md) |

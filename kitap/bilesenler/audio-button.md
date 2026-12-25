@@ -172,7 +172,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Paylaşılan ses** | Aynı sesi ekrandaki başka bir buton da çalacaksa `source` olarak `useAudio` sonucu verilir. |
 | **Sesi uygulama çalıyorsa** | `source` verilmez. `onPress`, `playing` ve `loading` kullanılır. |
 | **Native** | Sesi çalan parçayı uygulama `AppProvider` ile verir. Web'de verilmezse tarayıcı çalar. |
-| **Dar kap** | Butonun boyu değişmez. Altındaki söz kalan yere sarılır. |
+| **Dar kap** | Butonun boyu değişmez. Altındaki söz iki kısa satırdır: buton parmağın altında kalır, yanındaki soru sıkışmaz. |
 | **Uzun metin** | Kelime butonda görünmez, ekran okuyucu tamamını söyler. Altındaki söz alt satıra iner. |
 
 ## Hareket
@@ -416,7 +416,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `audio-button.halo.xl` | 12 px |  |
 | `audio-button.icon` | açık `#ffffff`, koyu `#3a2462` | `text.on-primary` |
 | `audio-button.message` | Atkinson Hyperlegible Next 400, 15/1.4 | `type.helper` |
-| `audio-button.message-width` | 200 px |  |
+| `audio-button.message-width` | 7 |  |
 | `audio-button.pressed` | açık `#7345c4`, koyu `#a98ae0` | `fill.primary.pressed` |
 | `audio-button.radius.md` | 20 px | `radius.control.lg` |
 | `audio-button.radius.lg` | 28 px | `radius.place.lg` |

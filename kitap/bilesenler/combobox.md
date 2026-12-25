@@ -206,7 +206,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | Ne zaman | Ne olur | Token'lar |
 | --- | --- | --- |
 | **Liste açılınca** | Alandan büyüyerek açılır, ok yukarı döner. Native’de panel alttan gelir. | `motion.open` `motion.sheet` `motion.fade` |
-| **Bekleme bir saniyeyi geçince** | Okun yerine dolan bir pati gelir. | `motion.fade` |
+| **Bekleme bir saniyeyi geçince** | Web’de okun yerine dolan bir pati gelir. Native’de yazı panelde yazılır, pati de oradaki aramanın başındadır. | `motion.fade` |
 | **Seçince** | Tik satıra basılır, liste geri çekilir. | `motion.check` `motion.close` |
 
 {% tabs %}

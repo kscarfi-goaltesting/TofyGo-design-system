@@ -166,7 +166,8 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | Durum | Ne olur |
 | --- | --- |
 | **Uzun başlık** | İki satıra iner, kesilmez. Geri butonu ve yan iş ilk satırın hizasında kalır. |
-| **Dar kap** | Yan iş sığmıyorsa başlığın altına iner. İkon butonu her ekranda yanda kalır. |
+| **Dar kap** | Yazılı yan iş sığmıyorsa başlığın altına iner. İkon butonu yanda kalır. |
+| **Büyük yazı** | Başlığın kelimesi bölünmez. Yer kalmazsa web’de ikon butonu alta iner, native’de yazı sığana kadar küçülür. |
 | **Kenar hizası** | Geri oku ve sağdaki ikon sayfanın içeriğiyle aynı dikey çizgidedir. Basılı tonları kenara taşar. |
 | **Boylar** | `md` çoğu ekran, `lg` yolculuğun büyük anları içindir. İkisi de kap genişledikçe büyür. |
 | **Boş hâl** | Geri butonu ve yan iş verilmezse yeri de kalmaz. Başlık her zaman vardır. |

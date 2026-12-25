@@ -432,7 +432,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `line-width.control` `opacity.hidden` `type.helper`
+Doğrudan okuduğu anlamsal değerler: `line-width.control` `motion.fade` `opacity.hidden` `type.helper`
 
 ## Yakın bileşenler
 

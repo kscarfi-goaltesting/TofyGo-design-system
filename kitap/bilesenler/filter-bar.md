@@ -168,7 +168,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Tek ve çok seçim** | `multiple` verilen süzgeçte liste açık kalır, birden çok satır seçilir. Tek seçimde liste kapanır; seçili satıra yeniden basmak seçimi kaldırır. |
 | **Uzun liste** | On ikiden çok seçenekte listenin üstünde arama durur. |
 | **Dar kap** | Kap 600 pikselden darsa süzgeçler tek butona iner: "Filters: 2". Hepsi aynı panelde, başlıklarının altında durur. |
-| **Uzun metin** | Seçilenin adı 320 pikselden sonra kısalır, sayı görünür kalır. Tam adı listede yazar ve okunur. |
+| **Uzun metin** | Seçilenin adı 320 pikselden sonra kısalır, sayı görünür kalır. Tam adı listede yazar ve okunur. Liste, butonu dar olsa da en az 240 pikseldir: kelime bölünmez. |
 | **Çok süzgeç** | Geniş kapta da iki satırı aşacaksa tek butona iner. |
 | **Boş hâl** | Kayıt kalmazsa listenin yerine ne yapılacağını yazan bir cümle koy. Süzgeçler yerinde kalır. |
 | **Hata hâli** | Kendisinin hatası yoktur. Liste yüklenemediyse listenin yerinde `ErrorState` durur, seçim silinmez. |

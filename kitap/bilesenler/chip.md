@@ -436,7 +436,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `line-width.control` `motion.fade` `motion.state` `opacity.hidden` `radius.full` `size.icon.sm` `size.touch`
+Doğrudan okuduğu anlamsal değerler: `line-width.control` `line-width.focus` `motion.fade` `motion.state` `opacity.hidden` `radius.full` `size.icon.sm` `size.touch`
 
 ## Yakın bileşenler
 

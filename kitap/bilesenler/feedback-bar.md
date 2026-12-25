@@ -161,7 +161,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Dar kap** | Buton sözün altına iner ve satırı doldurur. Geniş kapta sağda durur. |
 | **Yatay telefon** | Ekran 600 pikselden alçaksa çubuk tek satıra iner ve incelir. Basılan şık çubuğun üstünde görünür kalır. |
 | **Örtmemek** | Web’de çubuk kayan kaba kendi boyu kadar pay bırakır. Native’de içerik kısalır, `SafeAreaScreen` basılan yeri görünür tutar. |
-| **Büyük yazı** | Web’de çubuk ekranın yarısını geçerse yapışmaz, sayfanın sonunda durur ve ekran ona kayar. |
+| **Büyük yazı** | Söz Tofy’nin yanına sığmazsa altına iner. Web’de çubuk ekranın yarısını geçerse yapışmaz, sayfanın sonunda durur ve ekran ona kayar. |
 | **İpucu** | İki yol var. İpucu tek cümleyse `message` ile çubukta yazar, buton "Try again" olur. `message` verilmezse buton "Show a hint" der ve ekran HintButton’ı açar. |
 | **Sesi olmayan soru** | `hasAudio={false}` verilir. Çubuk "Not yet. Look once more." yazar, buton "Try again" olur. |
 | **Aynı sonuç** | Art arda iki "henüz değil" gelirse `playKey` değiştirilir. Çubuk ve ses baştan başlar. |
@@ -177,7 +177,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Gelirken** | Çubuk alttan kayar. | `delay.answer` `motion.slide` `motion.fade` |
 | **Çubuk durunca** | Tofy başını sallar ya da patisini uzatır. Bir kez. | `budget.correct` `budget.not-yet` |
 | **Kapanırken** | Belirdiğinden hızlı çekilir. | `motion.close` |
-| **Azaltılmış harekette** | Çubuk kaymadan belirir, Tofy tek karede durur. | `motion.reduced` |
+| **Azaltılmış harekette** | Çubuk kaymadan belirir, Tofy tek karede durur. Ses onlarla birlikte başlar. | `motion.reduced` |
 
 {% tabs %}
 
@@ -376,7 +376,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `feedback-bar.padding` | 24 px | `space.md` |
 | `feedback-bar.padding-short` | 16 px | `space.sm` |
 | `feedback-bar.radius` | 24 px | `radius.card` |
-| `feedback-bar.text-width` | 120 px |  |
+| `feedback-bar.text-width` | 160 px |  |
 
 </details>
 

@@ -4,7 +4,7 @@ Ses, titreşim ve marka artık sistemin parçası. Kırmızı `danger` rolü gel
 |  | Kaç | Ne işe yarar |
 | --- | --- | --- |
 | **Bileşen** | 140 | Butondan oyun kartına. Web ve telefonda aynı ad, aynı prop, aynı boylar |
-| **Token** | 2.135 | Renk, yazı, boşluk, köşe ve süre. CSS, React Native ve Figma çıktısı aynı kaynaktan çıkar |
+| **Token** | 2.136 | Renk, yazı, boşluk, köşe ve süre. CSS, React Native ve Figma çıktısı aynı kaynaktan çıkar |
 | **Kontrast çifti** | 1.162 | Her biri dört modda ölçülür. Biri düşerse derleme durur |
 | **İkon** | 227 | Solar Bold, TofyGo’nun kendi ikonları ve aynı dilde yeni ikon çizen araç |
 | **Hareket** | 19 | Tofy ve pati izi. Lottie ve SVG olarak |
@@ -39,6 +39,8 @@ Eski adlar kalktı. Kodda arayıp değiştirin.
 | `critical` | `danger` |
 | `Surface` ve `SafeAreaScreen` içinde `paw` | `emblem` |
 | `EmptyState` ve `FeedbackBar` içinde `tofy` | `character` |
+| `CharacterStage` içinde `passport` ve `suitcase` pozu | `welcome` ve `loading` |
+| `CharacterStage` içinde `map` ve `waiting` pozu | `offline` ve `empty` |
 | `Avatar` içinde `ink` | `color` |
 | `Skeleton` içinde `shape` | `kind` |
 | `IconButton` içinde `round` | `shape="pill"` |

@@ -167,7 +167,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Dar kap** | Buton yazısını bölmeden cümlenin yanına sığıyorsa orada durur. Sığmıyorsa alt satıra iner. |
 | **Buton** | Sayfada tek rapor kartı varsa butonu ana butondur. Yan yana birkaç kart varsa yalnızca birinde buton olur. |
 | **Yan yana kartlar** | Boyları eşitlenirse yapılacak işler hep en altta, aynı hizada kalır. |
-| **Yüklenirken** | Başlık yazar, içeriğin yerini sabit çizgiler tutar. Yapılacak iş veri gelince görünür. |
+| **Yüklenirken** | Başlık yazar; özetin, içeriğin ve yapılacak işin yerini sabit çizgiler tutar. İçerik uzunsa kart veri gelince uzar. |
 | **Boş hâl** | Özet ve içerik verilmezse raporun ne zaman başlayacağı yazar. Yapılacak iş yine görünür. |
 | **Uzun metin** | Başlık, özet ve yapılacak iş alt satıra iner. Kart uzar, hiçbir şey kesilmez. |
 | **Hata hâli** | Kartın hata hâli yoktur. Rapor gelemezse kartın içine `Alert` konur. |
@@ -177,7 +177,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | Ne zaman | Ne olur | Token'lar |
 | --- | --- | --- |
 | **İlk görünüşte** | Çubuklar ya da izler 60 ms arayla bir kez dolar. Sayılar baştan yazılıdır, saymaz. | `motion.progress` `delay.bar` |
-| **Rapor yüklenince** | Özet yerinde belirir. Kartın başlığı ve boyu değişmez. | `motion.fade` |
+| **Rapor yüklenince** | Özet, içerik ve yapılacak iş belirir, yer tutucu üstlerinden solar. Başlık yerinden oynamaz. | `motion.fade` `motion.close` |
 
 {% tabs %}
 
@@ -186,8 +186,12 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% code title="report-card.css" %}
 ```css
 /* Rapor yüklenince */
-.report-card {
-  animation: tg-fade var(--tg-motion-fade) backwards;
+.report-card[data-closing] {
+  opacity: 0;
+  transform: translateY(var(--tg-offset-enter));
+  transition:
+    transform var(--tg-motion-close),
+    opacity var(--tg-motion-close);
 }
 ```
 {% endcode %}
@@ -221,12 +225,17 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% code title="Reanimated" %}
 ```tsx
 import Animated from 'react-native-reanimated';
-import { animate, fade, useTokens } from '@tofygo/react-native';
+import { transitions, useTokens } from '@tofygo/react-native';
 
 const t = useTokens(); // bileşenin içinde
 
 // Rapor yüklenince
-<Animated.View style={animate([fade, t.motion.fade])} />
+<Animated.View
+  style={[
+    { opacity: open ? 1 : 0, transform: [{ translateY: open ? 0 : t.offset.enter }] },
+    transitions([t.motion.close, 'transform'], [t.motion.close, 'opacity']),
+  ]}
+/>
 ```
 {% endcode %}
 

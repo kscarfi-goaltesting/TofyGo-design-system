@@ -30,6 +30,8 @@ Eski adlar kalktı. Kodda arayıp değiştirin.
 | `critical` | `danger` |
 | `Surface` ve `SafeAreaScreen` içinde `paw` | `emblem` |
 | `EmptyState` ve `FeedbackBar` içinde `tofy` | `character` |
+| `CharacterStage` içinde `passport` ve `suitcase` pozu | `welcome` ve `loading` |
+| `CharacterStage` içinde `map` ve `waiting` pozu | `offline` ve `empty` |
 | `Avatar` içinde `ink` | `color` |
 | `Skeleton` içinde `shape` | `kind` |
 | `IconButton` içinde `round` | `shape="pill"` |

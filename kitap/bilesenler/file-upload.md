@@ -501,7 +501,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>FileUpload okur: 33 bileşen token'ı</summary>
+<summary>FileUpload okur: 35 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
@@ -510,6 +510,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `file-upload.choose-height.md` | 40 px | `size.control.sm` |
 | `file-upload.choose-height.lg` | 48 px | `size.control.md` |
 | `file-upload.choose-padding` | 20 px | `inner.xl` |
+| `file-upload.choose-padding-block` | 8 px | `inner.sm` |
 | `file-upload.choose-radius.md` | 14 px | `radius.control.sm` |
 | `file-upload.choose-radius.lg` | 16 px | `radius.control.md` |
 | `file-upload.choose-text` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-secondary` |
@@ -517,21 +518,22 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `file-upload.choose-type.lg` | Atkinson Hyperlegible Next 700, 18/1.2 | `type.control.md` |
 | `file-upload.danger-border` | açık `#c62838`, koyu `#ff8e93` | `border.danger` |
 | `file-upload.disabled-border` | açık `#d7cbf7`, koyu `#5b4386` | `border.disabled` |
+| `file-upload.disabled-fill` | açık `#efe8fb`, koyu `#3a2462` | `fill.disabled` |
 | `file-upload.disabled-text` | açık `#5f5180`, koyu `#b596e9` | `text.disabled` |
 | `file-upload.drop-fill` | açık `#8350da`, koyu `#b596e9` | `fill.primary.default` |
 | `file-upload.drop-text` | açık `#ffffff`, koyu `#3a2462` | `text.on-primary` |
 | `file-upload.drop-type` | Atkinson Hyperlegible Next 700, 20/1.2 | `type.control.lg` |
-| `file-upload.fill` | açık `#efe8fb`, koyu `#3a2462` | `fill.primary.subtlest` |
+| `file-upload.fill` | açık `#ffffff`, koyu `#3a2462` | `surface.raised` |
 | `file-upload.gap` | 16 px | `space.sm` |
 | `file-upload.name` | Atkinson Hyperlegible Next 700, 18/1.3 | `type.label` |
 | `file-upload.padding.md` | 24 px | `space.md` |
 | `file-upload.padding.lg` | 32 px | `space.lg` |
 | `file-upload.place.md` | 48 px |  |
 | `file-upload.place.lg` | 64 px |  |
-| `file-upload.place-fill` | açık `#ffffff`, koyu `#2f1d52` | `surface.default` |
+| `file-upload.place-fill` | açık `#efe8fb`, koyu `#241640` | `surface.sunken` |
 | `file-upload.place-radius.md` | 16 px | `radius.inner` |
 | `file-upload.place-radius.lg` | 24 px | `radius.card` |
-| `file-upload.pressed` | açık `#e3ddfc`, koyu `#4a3175` | `fill.primary.subtle` |
+| `file-upload.pressed` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
 | `file-upload.radius` | 24 px | `radius.card` |
 | `file-upload.row-fill` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
 | `file-upload.row-gap` | 8 px | `space.xs` |
@@ -541,7 +543,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `border.focus` `fill.disabled` `line-width.control` `line-width.focus` `motion.state` `offset.enter` `offset.focus` `text.danger` `text.default` `text.soft` `type.body` `type.helper`
+Doğrudan okuduğu anlamsal değerler: `border.focus` `line-width.control` `line-width.focus` `motion.state` `offset.enter` `offset.focus` `text.danger` `text.default` `text.soft` `type.body` `type.helper`
 
 ## Yakın bileşenler
 

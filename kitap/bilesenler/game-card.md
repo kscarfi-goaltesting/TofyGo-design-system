@@ -377,7 +377,7 @@ export default function Example() {
 | `title` (zorunlu) | `string` |  | Oyunun adı: "Flashcards". |
 | `description` | `string` |  | Kısa açıklama, en fazla sekiz kelime. |
 | `icon` | `IconData` |  | Oyunun ikonu: `MemoryGameIcon`. |
-| `word` | `'letter' \| 'suitcase' \| 'map' \| 'apple' \| 'backpack' \| 'ball' \| 'bench' \| 'bicycle' \| 'boots' \| 'bottle' \| 'bread' \| 'bus' \| 'camera' \| 'cheese' \| 'clock' \| 'flower' \| 'hat' \| 'ice-cream' \| 'key' \| 'lamp' \| 'orange' \| 'tea' \| 'ticket' \| 'umbrella'` |  | İkonun yerine duran kelime çizimi. |
+| `word` | `'letter' \| 'apple' \| 'backpack' \| 'ball' \| 'bench' \| 'bicycle' \| 'boots' \| 'bottle' \| 'bread' \| 'bus' \| 'camera' \| 'cheese' \| 'clock' \| 'flower' \| 'hat' \| 'ice-cream' \| 'key' \| 'lamp' \| 'map' \| 'orange' \| 'suitcase' \| 'tea' \| 'ticket' \| 'umbrella'` |  | İkonun yerine duran kelime çizimi. |
 | `color` | `1 \| 2 \| 3 \| 4` | `1` | Sırayla dönen dört süs rengi. |
 | `done` | `boolean` |  | Bugün oynandı. Yanında onay işareti ve "Done" yazar. |
 | `onPress` | `() => void` |  | Karta basılınca çalışır. |

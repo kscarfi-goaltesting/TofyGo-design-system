@@ -172,6 +172,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Uzun ad** | Alt satıra iner, kesilmez. Çubuklar yine aynı yerden başlar ve aynı ölçekte kalır. |
 | **Boylar** | `md` kartın içindir. `lg` çubukları ve aralarını büyütür, sayfanın ana raporunda kullanılır. |
 | **Dar kap** | Çubuklar kapla kısalır, oranları korunur. Pati izleri birlikte küçülür. Sayı bölünmez. |
+| **Geniş kap** | 480 px’ten sonra ad 200 px’lik sütunda, çubuk hemen yanında durur. Kap genişledikçe yalnızca çubuk uzar. |
 | **Hata hâli** | Yoktur: yalnızca okunur. Sayılar gelemezse çubukların yerine `Alert` konur. |
 
 ## Hareket
@@ -451,7 +452,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>ReportBars okur: 21 bileşen token'ı</summary>
+<summary>ReportBars okur: 22 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
@@ -466,6 +467,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `report-bars.label` | Atkinson Hyperlegible Next 400, 18/1.5 | `type.body` |
 | `report-bars.label-gap` | 4 px | `inner.xs` |
 | `report-bars.least` | 8 px |  |
+| `report-bars.name` | 200 px |  |
 | `report-bars.print.empty` | açık `#d7cbf7`, koyu `#5b4386` | `fill.progress.empty` |
 | `report-bars.print.full` | açık `#8350da`, koyu `#b596e9` | `fill.progress.full` |
 | `report-bars.print.gap` | 4 px | `inner.xs` |

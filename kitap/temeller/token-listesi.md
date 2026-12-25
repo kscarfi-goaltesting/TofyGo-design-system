@@ -417,7 +417,7 @@ Web’de adın başına `--tg-` gelir, nokta tire olur: `space.md` için `--tg-s
 | `beat.launch-end` | 860 ms | Son harfin yerine oturduğu an, açılış sesinin son notası |
 | `beat.launch-word` | 400 ms | İlk harfin yerine oturduğu an |
 | `beat.skill` | 200 ms | Parça yere değer, becerinin notası duyulur |
-| `beat.task` | 320 ms | Damga kâğıda değer ya da iki pati çakışır, görev ezgisinin son akoru duyulur |
+| `beat.task` | 320 ms | Damga kâğıda değer ya da karakterle el çakılır, görev ezgisinin son akoru duyulur |
 
 ## chart
 
@@ -495,4 +495,4 @@ Web’de adın başına `--tg-` gelir, nokta tire olur: `space.md` için `--tg-s
 
 ## Bileşen token’ları
 
-1589 bileşen token'ı daha var. Her biri kendi bileşeninin sayfasında, en alttadır.
+1609 bileşen token'ı daha var. Her biri kendi bileşeninin sayfasında, en alttadır.

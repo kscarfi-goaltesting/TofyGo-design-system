@@ -174,7 +174,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | Ne zaman | Ne olur | Token'lar |
 | --- | --- | --- |
 | **Sayı artınca** | Damla yukarıdan düşer, yayılır ve toparlanır. Mürekkep sesi gelir. | `motion.icon` `scale.lifted` |
-| **Aynı anda** | Yeni sayı alttan yerine kayar. | `motion.place` `motion.fade` |
+| **Aynı anda** | Eski sayı yukarı kayıp söner, yenisi alttan yerine gelir. Sayaç hiç boş kalmaz. | `motion.place` `motion.fade` |
 
 {% tabs %}
 

@@ -172,6 +172,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Geri** | "You can wait or go back" yazıyorsa ekranda gerçekten bir geri yolu olmalı: `action` ya da üstteki geri butonu. |
 | **`phase`** | Yalnızca belge ve görsel test içindir: saati beklemeden o anı çizer. Ürün ekranında verilmez. |
 | **Dar kap** | Ortalı durur, cümle kalan yere sarılır. Pati küçülmez. |
+| **Yatay telefon** | Ekran 480 pikselden kısaysa çizim başlığın yanına geçer. |
 | **Uzun metin** | Başlık ve yardım cümlesi alt satıra iner, kesilmez. |
 
 ## Hareket

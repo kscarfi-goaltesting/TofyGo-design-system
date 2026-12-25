@@ -304,7 +304,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `line-width.control` `type.helper-strong` `type.label` `type.question`
+Doğrudan okuduğu anlamsal değerler: `line-width.control` `type.helper-strong` `type.label` `type.number`
 
 ## Yakın bileşenler
 

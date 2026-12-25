@@ -194,7 +194,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | --- | --- |
 | **Dar kap** | Genişliği yazısı kadardır ve kabını aşmaz. `fullWidth` verilirse kabı doldurur. |
 | **Uzun metin** | Yazı ikinci satıra iner, kesilmez. Buton yüksekliği birlikte uzar. Yan yana iki butonun dizisine `wrap` verin: büyük yazıda alt alta geçerler. |
-| **İş sürerken** | Yazının yerine dört parmak gelir. Genişlik değişmez, ikinci dokunuş sayılmaz, odak kaybolmaz. |
+| **İş sürerken** | Yazının yerine dört parmak gelir. Butonun eni ve boyu değişmez, ikinci dokunuş sayılmaz, odak kaybolmaz. |
 | **Kapalıyken** | Yazı okunur kalır. Klavyeyle gelinir ama basılmaz. |
 | **Boy** | Verilmezse kitle belirler: çocukta 56 px, yetişkinde 48 px. Dokunma alanı her boyda en az 48 px. `xs` ve `danger` çocuk ekranında geliştiriciyi uyarır. |
 | **Boş hâl** | Yoktur: yazısız buton olmaz. Yalnızca ikon görünecekse `IconButton` kullanılır. |
@@ -206,7 +206,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | --- | --- | --- |
 | **Basınca** | 2 px iner, zemin bir ton koyulaşır. | `motion.press-in` `offset.press` |
 | **Bırakınca** | Yerine döner. Koyu ton biraz geç silinir, iz bırakır. | `motion.press-out` `motion.trace` |
-| **İş başlayınca** | Yazı solar, dört parmak sırayla dolar. | `motion.fade` `motion.loading` |
+| **İş başlayınca** | Yazı yerini dört parmağa bırakır, parmaklar sırayla dolar. | `motion.fade` `motion.loading` |
 
 {% tabs %}
 
@@ -236,8 +236,8 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 }
 
 /* İş başlayınca */
-.button__label[data-closing] {
-  animation: tg-fade-out var(--tg-motion-fade) forwards;
+.button__content {
+  animation: tg-fade var(--tg-motion-fade) backwards;
 }
 ```
 {% endcode %}
@@ -255,7 +255,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% code title="Reanimated" %}
 ```tsx
 import Animated from 'react-native-reanimated';
-import { Spinner, animate, fadeOut, transition, useTokens } from '@tofygo/react-native';
+import { Spinner, animate, fade, transition, useTokens } from '@tofygo/react-native';
 
 const t = useTokens(); // bileşenin içinde
 
@@ -292,7 +292,7 @@ const t = useTokens(); // bileşenin içinde
 // İş başlayınca
 <Spinner label="Loading" />
 
-<Animated.View style={animate([fadeOut, t.motion.fade])} />
+<Animated.View style={animate([fade, t.motion.fade])} />
 ```
 {% endcode %}
 
@@ -418,7 +418,7 @@ export default function Example() {
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `child 'lg', adult 'md'` | Yükseklik: 32, 40, 48, 56, 64 px. `xs` yalnızca yetişkin ekranında. |
 | `icon` | `IconData` |  | `@tofygo/icons` içinden bir ikon: `icon={ListenIcon}`. |
 | `iconPosition` | `'start' \| 'end'` | `'start'` | İkon yazının başında mı, sonunda mı? Sonda yalnızca yön gösteren ok durur. |
-| `loading` | `boolean` |  | İş sürerken `true`. Genişlik değişmez, ikinci dokunuş sayılmaz, odak kaybolmaz. |
+| `loading` | `boolean` |  | İş sürerken `true`. Eni ve boyu değişmez, ikinci dokunuş sayılmaz, odak kaybolmaz. |
 | `loadingLabel` | `string` |  | Sürerken okunan yazı. Verilmezse butonun kendi yazısı kalır. |
 | `moment` | `'tap' \| 'press' \| 'select' \| 'back' \| 'switch-on' \| 'switch-off' \| 'step' \| 'hold' \| 'listen' \| 'danger' \| 'screen-change' \| 'notice' \| 'correct' \| 'not-yet' \| 'hint' \| 'your-turn' \| 'recorded' \| 'skill-reading' \| 'skill-listening' \| 'skill-speaking' \| 'skill-writing' \| 'ink' \| 'stamp' \| 'task-done' \| 'city-done' \| 'passport-open' \| 'card-flip' \| 'match' \| 'letter' \| 'object-found' \| 'character-hello' \| 'character-correct' \| 'character-not-yet' \| 'character-found' \| 'character-think' \| 'character-rest' \| 'character-jump' \| 'character-high-five' \| 'character-walk' \| 'app-open' \| 'signature' \| 'signature-short'` |  | Basınca duyulan ve hissedilen an. Verilmezse ana buton `press`, ötekiler `tap` ister. Geri alınamayan işin onayında `danger`: tek net vuruş, ses yok. |
 | `disabled` | `boolean` |  | Şimdilik kullanılamaz. Nedeni yakınında yazılır. |
@@ -504,7 +504,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `line-width.control` `motion.fade`
+Doğrudan okuduğu anlamsal değerler: `line-width.control` `motion.fade` `motion.open`
 
 ## Yakın bileşenler
 

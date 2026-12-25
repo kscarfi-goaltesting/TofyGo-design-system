@@ -30,6 +30,7 @@ export default {
     { topic: 'Dar kap', text: 'Alanı doldurur, buton altta kalır.' },
     { topic: 'Yatay telefon', text: 'Ekran 480 pikselden kısaysa karakter cümlenin yanına geçer. Buton ilk ekranda kalır.' },
     { topic: 'Uzun metin', text: 'Cümle alt satıra iner, alan içeriğiyle uzar.' },
+    { topic: 'Maskotu olmayan marka', text: 'Maskotun yerinde bir ay durur. Düzen aynıdır.' },
     { topic: 'Boş hâl', text: 'Başlık verilmezse `reason` değerine göre hazır cümlesi yazar.' },
     { topic: 'Hata hâli', text: 'Yoktur: gün her zaman iyi biter. Bitmeyen görev eksik diye anılmaz.' },
   ],

@@ -1,5 +1,6 @@
-import { AccessibilityInfo, StyleSheet, type TextStyle } from 'react-native';
+import { AccessibilityInfo, StyleSheet } from 'react-native';
 import { fireEvent, userEvent } from '@testing-library/react-native';
+import type { TestInstance } from 'test-renderer';
 import { render } from '../../test/render.tsx';
 import { TextField } from './TextField.tsx';
 
@@ -42,7 +43,7 @@ describe('TextField', () => {
 
   it('kapalıyken birim yazıyla birlikte solar', async () => {
     const { getByLabelText, getByText } = await render(<TextField label="Goal" suffix="words" defaultValue="20" disabled />, { theme: 'dark' });
-    const inkOf = (part: { props: { style?: unknown } }) => StyleSheet.flatten(part.props.style as TextStyle).color;
+    const inkOf = (part: TestInstance) => StyleSheet.flatten(part.props.style).color;
     expect(inkOf(getByText('words', { includeHiddenElements: true }))).toBe(inkOf(getByLabelText('Goal')));
   });
 

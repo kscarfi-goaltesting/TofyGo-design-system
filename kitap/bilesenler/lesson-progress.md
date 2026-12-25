@@ -34,7 +34,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 4 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/lesson-progress--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+[Storybook'ta 5 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/lesson-progress--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
 ## Ne zaman kullanılır
 
@@ -162,7 +162,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Pati izleri** | On soruya kadar her biten soru bir iz bırakır. Daha uzun görevde izler sıkışır; o zaman çubuk çentiklere bölünür. |
 | **Yeni ders** | `lessonId` değişince çubuk baştan başlar. |
 | **Kenar hizası** | Çarpı, altındaki içeriğin sol kenarıyla aynı dikey çizgidedir. Basılı tonu kenara taşar. |
-| **Dar kap** | Çubuk kısalır, sayı tam görünür. İki basamaklı sayı gelince çubuk zıplamaz. |
+| **Dar kap** | Çubuk kısalır, izleri onunla küçülür, sayı bütün kalır. Satırda kalan yeri alır ve 48 pikselin altına inmez. İki basamaklı sayı gelince çubuk zıplamaz. |
 | **Uzun metin** | Yoktur: yalnızca sayı yazar. `label` görünmez, ekran okuyucu söyler. |
 | **Boş hâl** | Derse başlarken çubuk boştur ve “0 / 10” yazar. |
 | **Hata hâli** | Yoktur: yanlış cevap çubuğu geri götürmez, rengini değiştirmez. |
@@ -373,10 +373,12 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>LessonProgress okur: 11 bileşen token'ı</summary>
+<summary>LessonProgress okur: 13 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
+| `lesson-progress.least` | 48 px |  |
+| `lesson-progress.print-share` | 0.8 |  |
 | `progress.close-pull` | 16 px |  |
 | `progress.empty` | açık `#d7cbf7`, koyu `#5b4386` | `fill.progress.empty` |
 | `progress.full` | açık `#8350da`, koyu `#b596e9` | `fill.progress.full` |

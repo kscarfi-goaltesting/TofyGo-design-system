@@ -98,6 +98,7 @@ Seçimi uygulama saklar: `createPlayer({ settings, onSettingsChange })`. Saklama
 - Her sesin görsel karşılığı vardır. Sesi kapatan çocuk hiçbir şey kaçırmaz.
 - Telefon sessizdeyken efekt ve müzik susar, öğretilen kelime duyulur.
 - Sayfa kaydırma ve kendiliğinden olan hiçbir şey titremez.
+- Hareket azaltılınca ses ilk vuruşundan başlar: görüntü ilk karede tamamsa kulak da beklemez.
 - Art arda gelen doğru cevapta aynı ses yinelenmez, dört çeşit sırayla çalar.
 
 ## Titreşimin dili

@@ -184,7 +184,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Uzun soru** | Cümle alt satıra iner, buton ortada kalır. Satırlar dengeli bölünür. |
 | **Sorunun sırası** | `position` ekranda görünmez, okuyucu sorudan önce söyler. Görünen sıra LessonProgress içindedir. |
 | **Yeniden dinleme** | Çalarken basınca cümle baştan başlar. Sınırı ve sayacı yoktur. |
-| **Dar kap** | Buton solda kalır, cümle yanındaki yere sarılır. |
+| **Dar kap** | Buton solda kalır, cümle yanındaki yere sarılır. Büyük yazıda o yer yetmezse cümle butonun altına iner. |
 | **Boş hâl** | Ses verilmezse buton çizilmez ve cümle başa gelir. Soru cümlesi her zaman vardır. |
 | **Hata hâli** | Ses gelmezse buton bunu söyler ve dokununca yeniden dener. Soru yazıyla okunur kalır. |
 
@@ -367,11 +367,12 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>QuestionHeader okur: 3 bileşen token'ı</summary>
+<summary>QuestionHeader okur: 4 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
 | `question-header.gap` | 16 px | `space.sm` |
+| `question-header.text-width` | 120 px |  |
 | `question-header.type.narrow` | çocuk Atkinson Hyperlegible Next 700, 20/1.3, yetişkin Atkinson Hyperlegible Next 700, 18/1.3 | `type.question` |
 | `question-header.type.wide` | çocuk Atkinson Hyperlegible Next 700, 28/1.2, yetişkin Atkinson Hyperlegible Next 700, 22/1.2 | `type.question-wide` |
 

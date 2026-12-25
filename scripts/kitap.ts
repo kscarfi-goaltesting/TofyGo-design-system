@@ -22,7 +22,7 @@ function artwork(): Map<string, string> {
   for (const folder of ['stamp', 'word', 'neighbour', 'logo'])
     for (const name of readdirSync(art + folder).filter((file) => file.endsWith('.svg'))) files.set(`cizim/${folder}/${name}`, readFileSync(`${art}${folder}/${name}`, 'utf8'));
   for (const name of ['istanbul', 'night-train', 'world-map']) files.set(`cizim/scene/${name}.svg`, readFileSync(`${art}scene/${name}.svg`, 'utf8'));
-  for (const [name, { file = name }] of Object.entries(readBrand(brandId).character!.poses)) files.set(`tofy/poz/${name}.svg`, readFileSync(`${art}pose/${file}.svg`, 'utf8'));
+  for (const name of Object.keys(readBrand(brandId).character!.poses)) files.set(`tofy/poz/${name}.svg`, readFileSync(`${art}pose/${name}.svg`, 'utf8'));
   for (const { name, files: { still } } of manifest.motions) files.set(`tofy/${name}.svg`, readFileSync(`${root}packages/motion/generated/assets/${still}`, 'utf8'));
   return files;
 }

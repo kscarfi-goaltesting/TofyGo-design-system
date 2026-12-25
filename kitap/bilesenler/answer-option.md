@@ -330,7 +330,7 @@ export default function Example() {
 | `label` (zorunlu) | `string` |  | Şıkkın yazısı. Görselli şıkta da yazılır. |
 | `status` | `'idle' \| 'selected' \| 'correct' \| 'not-yet' \| 'revealed' \| 'disabled'` | `'idle'` | Durum kenar, ikon ve kelimeyle birlikte görünür. `revealed`: cevap sakince gösterildi. |
 | `onChoose` | `(value: string) => void` |  | Şıkka basılınca değeriyle çalışır. |
-| `word` | `'letter' \| 'suitcase' \| 'map' \| 'apple' \| 'backpack' \| 'ball' \| 'bench' \| 'bicycle' \| 'boots' \| 'bottle' \| 'bread' \| 'bus' \| 'camera' \| 'cheese' \| 'clock' \| 'flower' \| 'hat' \| 'ice-cream' \| 'key' \| 'lamp' \| 'orange' \| 'tea' \| 'ticket' \| 'umbrella'` |  | Markanın hazır çizimi: `apple`. `source` verilirse o görünür. |
+| `word` | `'letter' \| 'apple' \| 'backpack' \| 'ball' \| 'bench' \| 'bicycle' \| 'boots' \| 'bottle' \| 'bread' \| 'bus' \| 'camera' \| 'cheese' \| 'clock' \| 'flower' \| 'hat' \| 'ice-cream' \| 'key' \| 'lamp' \| 'map' \| 'orange' \| 'suitcase' \| 'tea' \| 'ticket' \| 'umbrella'` |  | Markanın hazır çizimi: `apple`. `source` verilirse o görünür. |
 | `source` | `ImageSource` |  | Uygulamanın görseli. |
 | `size` | `'lg' \| 'xl'` | `'lg'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
 | `layout` | `'list' \| 'grid'` | `'list'` | `grid` içinde çizim üstte, yazı altta durur. `AnswerGroup` kendisi verir. |
@@ -372,7 +372,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `answer-option.border.selected` | açık `#8350da`, koyu `#b596e9` | `border.selected` |
 | `answer-option.fill.correct` | `#c8f0d0` | `fill.correct.subtle` |
 | `answer-option.fill.default` | açık `#ffffff`, koyu `#3a2462` | `surface.raised` |
-| `answer-option.fill.disabled` | açık `#efe8fb`, koyu `#3a2462` | `fill.disabled` |
+| `answer-option.fill.disabled` | açık `#efe8fb`, koyu `#241640` | `surface.sunken` |
 | `answer-option.fill.not-yet` | `#ffecb3` | `fill.not-yet.subtle` |
 | `answer-option.fill.pressed` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
 | `answer-option.fill.selected` | açık `#efe8fb`, koyu `#4a3175` | `surface.selected` |

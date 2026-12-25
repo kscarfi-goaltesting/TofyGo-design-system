@@ -1,5 +1,6 @@
-import { StyleSheet, type ViewStyle } from 'react-native';
-import { userEvent, type HostElement } from '@testing-library/react-native';
+import { StyleSheet } from 'react-native';
+import { userEvent } from '@testing-library/react-native';
+import type { TestInstance } from 'test-renderer';
 import { render } from '../../test/render.tsx';
 import { Button } from '../Button/Button.tsx';
 import { Checkbox } from '../Checkbox/Checkbox.tsx';
@@ -28,8 +29,8 @@ describe('Fieldset', () => {
         </Fieldset>
       </Grid>,
     );
-    const [field] = getByTestId('fields').children as HostElement[];
-    expect(StyleSheet.flatten(field!.props.style as ViewStyle).flex).toBeUndefined();
+    const [field] = getByTestId('fields').children as TestInstance[];
+    expect(StyleSheet.flatten(field!.props.style).flex).toBeUndefined();
   });
 
   it('kapanınca içindeki alan ve buton da kapanır', async () => {

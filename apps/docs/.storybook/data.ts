@@ -6,9 +6,11 @@ import type { Plugin } from 'vite';
 import { platformCode } from '../../../packages/mcp-server/src/platform-code.ts';
 import { readApi } from '../../../scripts/lib/api.ts';
 import { readLinks } from '../src/doc/links.ts';
+import { brandFacts } from './brand-facts.ts';
 
 const api = 'virtual:ds/api';
 const links = 'virtual:ds/links';
+const brands = 'virtual:ds/brands';
 /** Dosyanın kendi uzantısı adın sonunda kalırsa Vite onu gerçek bir stil dosyası sanar. */
 const shown = '\0ds-kod:';
 const theme = createCssVariablesTheme({ name: 'ds', variablePrefix: '--doc-code-' });
@@ -24,6 +26,7 @@ export async function highlight(code: string, lang: 'tsx' | 'css' | 'bash' | 'js
  * Belge sayfalarının verisi.
  * - `virtual:ds/api`: prop tabloları, tiplerden okunur.
  * - `virtual:ds/links`: hangi bileşen neyle kurulu, hangi token'ı hangi özellikte okuyor. Koddan ve stilden okunur.
+ * - `virtual:ds/brands`: her markanın klasöründe ne var.
  * - `./X.example.tsx?code`: örneğin iki platformdaki hâli, renklendirilmiş.
  * - `./herhangi.css?highlight`: dosyanın kendisi, renklendirilmiş.
  */
@@ -32,7 +35,7 @@ export default function dsData(brand?: string): Plugin {
     name: 'ds-data',
     enforce: 'pre',
     async resolveId(id, importer) {
-      if (id === api || id === links) return `\0${id}`;
+      if ([api, links, brands].includes(id)) return `\0${id}`;
       if (!id.endsWith('?highlight')) return null;
       const file = await this.resolve(id.slice(0, -'?highlight'.length), importer, { skipSelf: true });
       return file && `${shown}${file.id}.js`;
@@ -40,6 +43,7 @@ export default function dsData(brand?: string): Plugin {
     async load(id) {
       if (id === `\0${api}`) return `export default ${JSON.stringify(readApi())};`;
       if (id === `\0${links}`) return `export default ${JSON.stringify(await readLinks(brand))};`;
+      if (id === `\0${brands}`) return `export default ${JSON.stringify(brandFacts())};`;
       if (id.startsWith(shown)) {
         const file = id.slice(shown.length, -'.js'.length);
         this.addWatchFile(file);

@@ -173,7 +173,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 1. **Ad.** Günlerin neyin günleri olduğunu söyler.
 2. **İki uç.** Tek kutuda iki giriş. Aradaki söz dilden gelir: "to", "ile … arası".
 3. **Takvim butonu.** Paneli açar.
-4. **Hazır aralıklar.** Basınca aralık seçilir ve panel kapanır.
+4. **Hazır aralıklar.** Basınca aralık seçilir ve panel kapanır. Dar pencerede yan yanadır, sığmayan alt satıra iner.
 5. **Aylar.** İki uç dolu, araları kesintisiz bir şerittir.
 6. **Durum.** Sırada ne olduğu ya da kaç gün seçildiği. Yanında silme butonu.
 
@@ -201,7 +201,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Hata hâli** | Eksik, okunamayan ya da ters aralık silinmez. Altında ne yapılacağı yazar ve uygulamaya `null` gider. |
 | **Sınırlar** | `min` ve `max` yazılan günde, takvimde ve hazır aralıklarda geçerlidir. Sınırı aşan hazır aralık kapanır. |
 | **Seçilemeyen gün** | Uç olamaz ama aralığın içinde kalabilir. Orada üstü çizilmez, yalnızca soluktur. Basınca nedeni yazar. |
-| **Dar kap** | İki uç yan yana sığmazsa ikincisi alt satıra iner. 600 px altında panel alttan gelir, tek ay ve en altta "Tamam" vardır. Yedi gün sığmazsa günler sığdığı kadar dizilir. |
+| **Dar kap** | Kutu daralınca iki uç küçük yazıyla tek satırda kalır; 264 px’ten darda ikincisi alt satıra iner. 600 px altında panel alttan gelir, tek ay ve en altta "Tamam" vardır. Yedi gün sığmazsa günler sığdığı kadar dizilir. |
 | **Geniş pencere** | İki ay 840 px’ten sonra yan yana durur. Hazır aralık varsa web’de bu 1280 px’tir. Yazısını büyüten kişiye tek ay kalır. |
 | **Uzun metin** | Ad, açıklama ve mesaj alt satıra iner. Tarihler kısalmaz. |
 | **Boş hâl** | Web’de iki ucun biçimi görünür: MM/DD/YYYY. Panelde "Pick the first day." yazar. |
@@ -579,17 +579,17 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `calendar.text.soft` | açık `#5f5180`, koyu `#d7cbf7` | `text.soft` |
 | `calendar.today` | açık `#8350da`, koyu `#b596e9` | `border.selected` |
 | `date-range-picker.band` | açık `#efe8fb`, koyu `#4a3175` | `surface.selected` |
-| `date-range-picker.end-width` | 5.2 |  |
+| `date-range-picker.end-width` | 4.7 |  |
 | `date-range-picker.gap` | 24 px | `space.md` |
 | `date-range-picker.max-width` | 400 px |  |
 | `date-range-picker.panel-padding` | 16 px | `space.sm` |
 | `date-range-picker.presets-width` | 160 px |  |
-| `field.gap` | 8 px | `space.xs` |
+| `field.type.sm` | Atkinson Hyperlegible Next 400, 16/1.2 | `type.field.sm` |
 | `overlay.fill` | açık `#ffffff`, koyu `#3a2462` | `surface.overlay` |
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `line-width.control` `line-width.focus` `offset.focus` `size.control.md` `space.xs`
+Doğrudan okuduğu anlamsal değerler: `line-width.control` `size.control.md` `space.xs`
 
 ## Yakın bileşenler
 

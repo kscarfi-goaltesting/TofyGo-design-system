@@ -146,7 +146,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 1. **Beceri ikonu.** Okuma, dinleme, konuşma ya da yazma. İsteğe bağlıdır.
 2. **Ne yapıldı.** Beceri ve şehir: "Listening in London".
-3. **Ne zaman.** Gün ve saat.
+3. **Ne zaman.** Yakın an sözle, eski gün tarihle yazar.
 4. **Sonuç.** Kelimeyle yazılır. Sığmazsa yazının altına iner.
 
 {% endcolumn %}
@@ -165,7 +165,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | Durum | Ne olur |
 | --- | --- |
 | **Dokunma** | `onPress` verilirse satırın tamamı basılır ve sonda ok görünür. Verilmezse satır yalnızca okunur. |
-| **Zaman** | `time` içine `Timestamp` konur: yakın günlerde "Today" ve "Yesterday" yazar, eski günü ekranın diliyle. |
+| **Zaman** | `time` içine `Timestamp` konur: “12 minutes ago”, “Yesterday, 18:05”, sonra ekranın diliyle tarih. Hazır yazı da verilebilir: “Week 3”. |
 | **Uzun metin** | Kesilmez, alt satıra iner. Başlık ile sonuç tek satıra sığmazsa sonuç her boyda alta geçer. |
 | **Boy** | `sm` sık listelerdedir ve ikonunun zemini yoktur. Verilmezse kitle belirler. |
 | **İkonsuz** | Bir listede ya bütün satırların ikonu olur ya hiçbirinin. Karışırsa yazılar hizadan çıkar. |
@@ -240,7 +240,7 @@ const t = useTokens(); // bileşenin içinde
 
 > Deniz today, list, 3 items
 >
-> Listening in London Today, 17:40 8 of 10 words, button
+> Listening in London 12 minutes ago 8 of 10 words, button
 
 | Tuş | Ne yapar |
 | --- | --- |

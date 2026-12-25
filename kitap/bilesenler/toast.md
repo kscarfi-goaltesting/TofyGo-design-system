@@ -164,6 +164,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **İçinde iş varsa** | Web’de kapatılana kadar durur. Native’de on saniye durur, ekran okuyucu açıkken o da kapanmaz. |
 | **Sıra** | Aynı anda tek haber görünür, öbürleri sırada bekler. Aynı kimlikle verilen haber yerinde yenilenir. |
 | **Kapatma** | Kapat butonu, Esc ya da yukarı itmek kapatır. |
+| **Kitle** | Haber, onu çağıran ekranın kitlesiyle görünür. Yetişkin ekranından gelen büyük yazılmaz, çocuk ekranında kırmızı haber uyarır. |
 | **Pencere açıkken** | Haber en üstteki pencerenin üstünde görünür. Pencere kapanınca süresi baştan başlamadan sayfada kalır. |
 | **React dışından** | `createToastQueue()` ile açılan sıra `queue` olarak verilir; haber bir servis dosyasından da gösterilir. |
 | **Dar kap** | Ekranın iki kenarından içeride durur, iş butonu yazının altına iner. |
@@ -385,10 +386,10 @@ Kısa haber. Aynı anda bir tane görünür; dokunulurken kapanmaz.
 | --- | --- | --- | --- |
 | `title` (zorunlu) | `string` |  | Ne olduğu, bir cümle: "Report saved". |
 | `onClose` | `() => void` |  | Kapatma butonuna basılınca. |
-| `description` | `string` |  | İkinci cümle: ne yapılacağı. |
-| `tone` | `'info' \| 'correct' \| 'not-yet' \| 'danger' \| 'neutral'` | `'neutral'` | Anlamı ve rengi. Rengin yanında hep ikon ya da kelime durur. `danger` kendiliğinden kapanmaz ve yalnızca yetişkin ekranında görünür. |
 | `icon` | `IconData` |  | Verilmezse tonun kendi ikonu kullanılır. |
-| `action` | `{ label: string; onPress: () => void }` |  | Haberin içindeki iş. Aynı iş ekranda da bulunur. |
+| `description` | `string` |  | İkinci cümle: ne yapılacağı. |
+| `tone` | `'correct' \| 'not-yet' \| 'danger' \| 'info' \| 'neutral'` | `'neutral'` | Anlamı ve rengi. Rengin yanında hep ikon ya da kelime durur. `danger` kendiliğinden kapanmaz ve yalnızca yetişkin ekranında görünür. |
+| `action` | `{ label: string; onPress: () => void; }` |  | Haberin içindeki iş. Aynı iş ekranda da bulunur. |
 
 ### ToastProvider
 
@@ -398,6 +399,19 @@ Haberlerin çizildiği yer. Uygulamanın kökünde, AppProvider'ın içinde bir 
 | --- | --- | --- | --- |
 | `children` (zorunlu) | `ReactNode` |  | Uygulamanın tamamı. Kökte bir kez, `AppProvider` içinde durur. |
 | `queue` | `ToastQueue<ToastContent>` |  | React dışından da haber göstermek için: `const toasts = createToastQueue<ToastContent>()`. |
+
+### ToastContent
+
+`useToast().show(...)` ile verilen haber.
+
+| Prop | Tip | Varsayılan | Ne yapar |
+| --- | --- | --- | --- |
+| `title` (zorunlu) | `string` |  | Ne olduğu, bir cümle: "Report saved". |
+| `description` | `string` |  | İkinci cümle: ne yapılacağı. |
+| `tone` | `'info' \| 'correct' \| 'not-yet' \| 'danger' \| 'neutral'` |  | Anlamı ve rengi. Rengin yanında hep ikon ya da kelime durur. `danger` kendiliğinden kapanmaz ve yalnızca yetişkin ekranında görünür. |
+| `icon` | `IconData` |  | Verilmezse tonun kendi ikonu kullanılır. |
+| `action` | `{ label: string; onPress: () => void }` |  | Haberin içindeki iş. Aynı iş ekranda da bulunur. |
+| `audience` | `'child' \| 'adult'` |  | Kime söyleniyor? `useToast`, onu çağıran ekranın kitlesini kendi yazar. React dışından gösterilen haberde uygulamanınki geçerlidir. |
 
 ### ToastQueue
 
@@ -451,18 +465,6 @@ Haber gösterirken verilebilecekler.
 | --- | --- | --- | --- |
 | `duration` | `number \| null` |  |  |
 | `hasAction` | `boolean` |  | İçinde iş olan haber daha uzun kalır. Verilmezse haberin kendi `action` alanına bakılır. |
-
-### ToastContent
-
-`useToast().show(...)` ile verilen haber.
-
-| Prop | Tip | Varsayılan | Ne yapar |
-| --- | --- | --- | --- |
-| `title` (zorunlu) | `string` |  | Ne olduğu, bir cümle: "Report saved". |
-| `description` | `string` |  | İkinci cümle: ne yapılacağı. |
-| `tone` | `'info' \| 'correct' \| 'not-yet' \| 'danger' \| 'neutral'` |  | Anlamı ve rengi. Rengin yanında hep ikon ya da kelime durur. `danger` kendiliğinden kapanmaz ve yalnızca yetişkin ekranında görünür. |
-| `icon` | `IconData` |  | Verilmezse tonun kendi ikonu kullanılır. |
-| `action` | `{ label: string; onPress: () => void }` |  | Haberin içindeki iş. Aynı iş ekranda da bulunur. |
 
 <details>
 

@@ -53,7 +53,7 @@ Aklınızdaki bileşen soldaysa ve durum buna uyuyorsa sağdakini alın.
 | [ContextMenu](context-menu.md) | Menü bir satıra değil sayfaya aitse | [DropdownMenu](dropdown-menu.md) |
 | [ContextMenu](context-menu.md) | Satırın tek işi açılmaksa | [ListItem](list-item.md) |
 | [ContextMenu](context-menu.md) | Telefonda satırı kaydırarak yapılacak tek iş varsa | [SwipeActions](swipe-actions.md) |
-| [AlertDialog](alert-dialog.md) | İş geri alınabiliyorsa sorma: hemen yap, "Undo" butonunu göster | [Toast](toast.md) |
+| [AlertDialog](alert-dialog.md) | İş geri alınabiliyorsa sorma: hemen yap, "Bring it back" butonunu göster | [Toast](toast.md) |
 | [AlertDialog](alert-dialog.md) | Form doldurulacaksa ya da ikiden çok seçenek varsa | [Dialog](dialog.md) |
 | [AlertDialog](alert-dialog.md) | Çocuk bir ekrandan çıkıyorsa soru sorma, doğrudan çıksın | [IconButton](icon-button.md) |
 | [AlertDialog](alert-dialog.md) | Çocuk ayarlara ya da mağazaya gidiyorsa | [ParentGate](parent-gate.md) |

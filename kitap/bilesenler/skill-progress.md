@@ -195,7 +195,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Sıradaki** | `current` biten bir beceriyse yok sayılır: dolu parmak dolu kalır. |
 | **Boylar** | 48 px satırın içinde, 96 px kartta, 160 ve 280 px ekranın ortasında durur. |
 | **İlk açılış** | Önceden biten beceriler hareketsiz ve sessiz gelir. Yalnızca yeni biten parmak oynar. |
-| **Dar kap** | Pati kabın genişliğine küçülür, adlar alt satıra iner. |
+| **Dar kap** | Pati kabın genişliğine küçülür. Adlar tek sıraya sığmazsa ikişer iner, hiçbiri tek kalmaz. |
 | **Uzun metin** | Becerinin adı alt satıra iner. Patinin boyu değişmez. |
 | **Boş hâl** | Hiç beceri bitmemişken dört parmak da açık lila durur. `current` verilirse sıradaki parmak belli olur. |
 | **Hata hâli** | Yoktur: yanlış cevap parmağı boşaltmaz. |
@@ -405,7 +405,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>SkillProgress okur: 17 bileşen token'ı</summary>
+<summary>SkillProgress okur: 18 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
@@ -421,6 +421,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `skill-progress.line.md` | 2 px | `line-width.control` |
 | `skill-progress.line.lg` | 2 px | `line-width.control` |
 | `skill-progress.line.xl` | 3 px | `line-width.selected` |
+| `skill-progress.names-gap` | 12 px | `inner.md` |
 | `skill-progress.next` | açık `#8066b4`, koyu `#9c86cc` | `border.placeholder` |
 | `skill-progress.size.sm` | 48 px |  |
 | `skill-progress.size.md` | 96 px |  |

@@ -58,7 +58,7 @@ export default {
       { keys: 'Esc', does: 'Listeyi kapatır, seçili ad geri gelir.' },
     ],
     says: ['City, combo box, type a city', '5 results', 'İstanbul, 1 of 5', 'No match. Try fewer letters.'],
-    notes: ['Yazarken imleç alandan ayrılmaz; gezilen satır yine okunur.', 'Liste açıkken dışarı dokunmak yalnızca listeyi kapatır, alttaki butona basmaz.'],
+    notes: ['Yazarken imleç alandan ayrılmaz; gezilen satır yine okunur.', 'Liste açıkken dışarı dokunmak yalnızca listeyi kapatır, alttaki butona basmaz.', 'Native’de ok tuşu yoktur: okuyucu satırları sırayla gezer, panel kapatma butonuyla da kapanır.'],
   },
   related: ['Select', 'SearchField', 'TagInput', 'TextField'],
 } satisfies ComponentDoc;

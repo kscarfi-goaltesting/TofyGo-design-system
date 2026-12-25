@@ -85,7 +85,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-**Neden?** Örnek yazı ilk harfte silinir. Çocuk ne yazdığını unutunca geri dönüp bakamaz.
+**Neden?** Örnek yazı ilk harfte silinir. Yazan kişi ne istendiğini unutunca dönüp bakamaz.
 
 {% columns %}
 {% column width="50%" %}

@@ -295,7 +295,7 @@ export default function Example({ onPickCity }: { onPickCity?: () => void }) {
 | `description` | `string` |  | Başlığın yetmediği yerde ikinci bir cümle. |
 | `action` | `ReactNode` |  | Bir sonraki adım. Bir buton. |
 | `icon` | `IconData` | `EmblemIcon` | Boş damga yerinin içindeki ikon. Verilmezse amblem. |
-| `character` | `'istanbul' \| 'london' \| 'new-york' \| 'tokyo' \| 'passport' \| 'suitcase' \| 'map' \| 'waiting' \| 'reading' \| 'writing' \| 'sign' \| 'hello' \| 'peek-in' \| 'breathe' \| 'listen' \| 'speak' \| 'point' \| 'correct' \| 'not-yet' \| 'think' \| 'found' \| 'stamp' \| 'high-five' \| 'jump' \| 'walk' \| 'pass-by' \| 'rest'` |  | Yalnızca çocuk ekranında: ikonun yerine karakter. Bir hareket ya da bir poz; boş ekranda çoğu zaman `waiting`. |
+| `character` | `'istanbul' \| 'london' \| 'new-york' \| 'tokyo' \| 'welcome' \| 'loading' \| 'offline' \| 'empty' \| 'reading' \| 'writing' \| 'sign' \| 'hello' \| 'peek-in' \| 'breathe' \| 'listen' \| 'speak' \| 'point' \| 'correct' \| 'not-yet' \| 'think' \| 'found' \| 'stamp' \| 'high-five' \| 'jump' \| 'walk' \| 'pass-by' \| 'rest'` |  | Yalnızca çocuk ekranında: ikonun yerine karakter. Bir hareket ya da bir poz; boş ekranda çoğu zaman `empty`. |
 | `size` | `'md' \| 'lg'` | `'md'` | `lg` bütün ekran boşken. |
 
 <details>

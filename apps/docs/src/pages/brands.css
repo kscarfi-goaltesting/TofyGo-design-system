@@ -1,0 +1,37 @@
+/* Üç telefon yan yana. Dar yerde parmakla kaydırılır, sıradakinin kenarı hep görünür. */
+.doc-brands {
+  display: grid;
+  grid-auto-columns: minmax(var(--doc-w-xl), 1fr);
+  grid-auto-flow: column;
+  gap: var(--ds-space-xs);
+  overflow-x: auto;
+  padding: var(--ds-space-md) var(--ds-space-sm);
+  background-color: var(--ds-surface-sunken);
+  scroll-snap-type: x proximity;
+}
+
+.doc-brands:focus-visible {
+  outline: var(--ds-line-width-focus) solid var(--ds-border-focus);
+  outline-offset: calc(var(--ds-line-width-focus) * -1);
+}
+
+.doc-brands__one {
+  min-inline-size: 0;
+  scroll-snap-align: center;
+}
+
+.doc-brands__pick {
+  inline-size: var(--doc-w-xl);
+}
+
+.doc-brands__colors {
+  display: inline-flex;
+  gap: var(--ds-space-xs);
+}
+
+.doc-brands__color {
+  inline-size: var(--ds-size-icon-lg);
+  block-size: var(--ds-size-icon-lg);
+  border: var(--ds-line-width-divider) solid var(--ds-border-control);
+  border-radius: var(--ds-radius-full);
+}

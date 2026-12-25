@@ -52,7 +52,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 ### Başkasını seçin
 
-- İş geri alınabiliyorsa sorma: hemen yap, "Undo" butonunu göster: [Toast](toast.md)
+- İş geri alınabiliyorsa sorma: hemen yap, "Bring it back" butonunu göster: [Toast](toast.md)
 - Form doldurulacaksa ya da ikiden çok seçenek varsa: [Dialog](dialog.md)
 - Çocuk bir ekrandan çıkıyorsa soru sorma, doğrudan çıksın: [IconButton](icon-button.md)
 - Çocuk ayarlara ya da mağazaya gidiyorsa: [ParentGate](parent-gate.md)
@@ -137,10 +137,10 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/alert-dialog/undo-first-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/alert-dialog/undo-first-yap.png" alt="Yap: Arşivlenen sınıf hemen gidiyor, altta &quot;Undo&quot; duruyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/alert-dialog/undo-first-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/alert-dialog/undo-first-yap.png" alt="Yap: Arşivlenen sınıf hemen gidiyor, üstteki haber &quot;Bring it back&quot; sunuyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Arşivlenen sınıf hemen gidiyor, altta "Undo" duruyor.
+**Yap.** Arşivlenen sınıf hemen gidiyor, üstteki haber "Bring it back" sunuyor.
 {% endhint %}
 
 {% endcolumn %}

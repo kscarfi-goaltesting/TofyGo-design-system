@@ -376,7 +376,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `size.icon.sm`
+Doğrudan okuduğu anlamsal değerler: `line-width.focus` `size.icon.sm`
 
 ## Yakın bileşenler
 

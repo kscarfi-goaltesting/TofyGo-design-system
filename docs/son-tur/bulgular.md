@@ -20,8 +20,8 @@ Son turun kusur defteri. Her satır önce ölçüldü, sonra düzeltildi. Aynı 
 | 8 | Cevap ekranı, native, 375 × 667 px | Alt sıradaki şıkkın kelimesi geri bildirim çubuğunun altında kalıyor, sayfa kaymıyor | Native önizlemede aynı ekran | düzeltildi, aynı test iki platformda. Cihazda henüz bakılmadı |
 | 9 | Yan yana şıklar | Durum yazısı çıkınca kelimeler kayıyordu | Dört şık, 375 ve 390 px, %100 ve %200 yazı | bugün yok, kayma 0 px ölçüldü |
 | 10 | Soru, cevap ve pasaport ekranı, 1280 px | İçerik üstte dar bir sütunda, ekranın yarısı boş | `ekranlar-soru--default`, 1280 × 800 px | düzeltildi: masaüstünde soru solda, şıklar sağda; tablette ikisi de ortada. Dört kart ikişer ya da tek sıra durur ve büyür, pasaportun damgaları tablette 240 px. Bileşen testleri iki platformda; şıkların yerinden oynamadığı yedi ekran boyunda ölçüldü |
-| 11 | "Ses ve titreşim" sayfası | Kopyalanan kodda dosya yolu çıkıyor | Sayfadaki kod örneği | açık |
-| 12 | Aynı sayfa | İlk ses grubunun başlığı görünmüyor | "Tahta" grubu | açık |
+| 11 | "Ses ve titreşim" sayfası | Kopyalanan kodda dosya yolu çıkıyor | Sayfadaki kod örneği | düzeltildi, sayfa baştan yazıldı; kopyalanan kod uygulamaya yazılacak satırlardır |
+| 12 | Aynı sayfa | İlk ses grubunun başlığı görünmüyor | "Tahta" grubu | düzeltildi, her grup kendi başlığıyla durur; ilk sırada stüdyo vardır (`acceptance.ts --only studyo`) |
 
 ## Turun başında bulunanlar
 
@@ -64,7 +64,7 @@ Son turun kusur defteri. Her satır önce ölçüldü, sonra düzeltildi. Aynı 
 | 47 | Seçili satır ve kart, iki platform | Basınca seçim kenarı kayboluyor ya da inceliyordu | `list-item--overview`, seçili satıra bas | düzeltildi, basılı ton kenarın içinde kalır: `ListItem.test.tsx`, `Card.test.tsx` |
 | 48 | Pencere içindeki pasif kontrol, koyu tema | Butonun zemini pencerenin zeminine karışıyordu | `dialog--overview`, koyu tema | düzeltildi, `surfaces.test.ts` |
 | 49 | Mikrofon bağdaştırıcısı, telefon | "Kayıt bitti" mikrofon kapanmadan söyleniyordu; sonraki ses kaydın içinde kalabilirdi | `apps/mobile/test/speech.test.ts` | düzeltildi. Gerçek mikrofonda denenmedi |
-| 50 | `Switch`, `Checkbox`, `RadioGroup` | Sesleri açan anahtarın kendi sesi duyulmuyordu | `sound-settings--overview` | düzeltildi, ses değişiklikten sonra istenir: `Switch.test.tsx` |
+| 50 | `Switch`, `Checkbox`, `RadioGroup` | Sesleri açan anahtarın kendi sesi duyulmuyordu | `sound-settings--overview` | düzeltildi, ses değişiklikten sonra ve dosya inince istenir: `Switch.test.tsx`, `touch.test.tsx` |
 | 51 | Kendi sesi olan yeni marka | Ses görüntüden 28-80 ms ayrı vuruyordu: vuruş yerleri yalnızca TofyGo'nun sesine uyuyordu | Pırpır ile `test/moments` | düzeltildi. Başlığın anı markanın eğrisinden hesaplanır; sesi uymayan markada derleme durur ve hangi milisaniyede nota beklediğini söyler |
 | 52 | `pnpm marka:renk` | Yalnızca ana renk değişince sayfa zemini markanın kâğıt zeminine karışabiliyordu | `new.test.ts`, `#ffcc00` | düzeltildi, yeni renkler yerinde kalan renklere uyar |
 | 53 | Select, Combobox, menü | Uzun tek kelime satırın dışına taşıyordu | `multi-select--overview`, 320 px | düzeltildi |
@@ -86,3 +86,25 @@ Son turun kusur defteri. Her satır önce ölçüldü, sonra düzeltildi. Aynı 
 | 69 | Kitap, elle yazılan kod | Kancalar sayfası artık olmayan `useEffects`i anlatıyor, dört kancayı anmıyordu. Elle yazılan 76 kod parçası hiçbir yerde derlenmiyordu | `kitap/baslangic/kancalar.md` | düzeltildi, `apps/kitap/test/kod.test.ts` kitaptaki her parçayı iki kütüphanenin tipleriyle denetler |
 | 70 | Native Storybook'un kabuğu | `/native/` Storybook'un pembe hâliyle, İngilizce ve boş araç çubuğuyla açılıyordu. Öbür markaların Storybook'u da TofyGo gibi giyiniyordu | `/native/`, 1280 px | düzeltildi, iki Storybook aynı kabuğu giyer; adı, rengi ve fontu derlendiği markadan okunur (`apps/docs/.storybook/dress.ts`). `build-site.ts` giyinmemiş kabukta durur |
 | 71 | Storybook araç çubuğu, 1280 px | On ayarın sözleri uzundu, ses düğmesi ekranın dışında kalıyordu | web Storybook, Button hikâyesi | düzeltildi, sözler kısaldı |
+| 72 | Kutlama, son doğru cevabın ardından | Kutlamanın sesi sonucun sesini kesiyor ya da hiç duyulmuyordu. Ekran kapanınca ses sürüyordu | Son cevaptan 300 ms sonra "Next" | düzeltildi, kutlama sonucun bitmesini bekler, ekranla birlikte susar: `test/moments/celebration.test.tsx` |
+| 73 | Telefon sessizdeyken | Efekt ve müzik yine çalabiliyordu, susturmak uygulamaya kalıyordu | `packages/player/src/native/mode.ts` | düzeltildi, sessiz mod varsayılandır; öğretilen kelime duyulur. Gerçek telefonda denenmedi |
+| 74 | Konuşma | Müzik kayıt başlarken çalıyordu. Uygulamanın çaldığı kelime bitmeden mikrofon açılabiliyordu | `test/moments/speech.test.tsx` | düzeltildi, müzik "sıra sende" ile susar, mikrofon kelimenin bitmesini bekler |
+| 75 | Azaltılmış hareket, sesli anlar | Görüntü ilk karede tamamken ses 760 ms sonra geliyordu | Azaltılmış harekette şehir kutlaması | düzeltildi, an ilk vuruşundan başlar |
+| 76 | `SoundWelcome` | Sesi açan ilk dokunuşun kendi sesi duyulmuyordu. Hiç sesi olmayan markada da soru soruluyordu | `sound-welcome--overview`, Kerte | düzeltildi, dosya inince çalar; sesi olmayan markada soru çizilmez |
+| 77 | Pırpır, anahtarın sesi | Nota, topuzun karşıya vardığı kareden 46 ms uzaktaydı | Pırpır ile `touch.test.tsx` | düzeltildi, derleme anahtarın vuruşunu da denetler (`strike.ts`) |
+| 78 | Tam ekran durumlar, yatay telefon | Ana buton ekranın dışında kalıyordu: kutlama, gün sonu, bağlantı, uzun yükleme | 844 × 390 ve 667 × 375 px | düzeltildi, çizim ile yazı yan yana durur: iki `internal/state-screen.test.tsx` |
+| 79 | `JourneyMap` | Tofy yolun kıvrımlarında geri geri yürüyordu | `journey-map--going-back`, `long-road` | düzeltildi, yönü attığı adımdan gelir |
+| 80 | `Stamp`, `Avatar` | Markanın çizmediği şehirde damga boş kalıyordu | `stamp--undrawn` | düzeltildi, damgada yerin adı yazar; beş uzunlukta adın çerçeveye sığdığı ölçülür |
+| 81 | `Toast` | Haber, çağıran ekranın değil kökteki sağlayıcının kitlesiyle görünüyordu: çocuk ekranındaki kırmızı haber uyarmıyordu | Yetişkin kökte çocuk ekranı | düzeltildi, `Toast.test.tsx` iki platformda |
+| 82 | Silen örnekler | SwipeActions, ContextMenu ve Toast örnekleri geri almadan ve sormadan siliyordu | `swipe-actions--overview` | düzeltildi, örnek ya geri alma sunar ya onay sorar |
+| 83 | `IconButton`, kırmızı | Yazısız kırmızı ikon neyin silineceğini söylemiyordu | `icon-button--overview` | kaldırıldı, silen iş yazılı butondur; `danger-button` kuralı yakalar |
+| 84 | Kendi pozunu ekleyen marka | Derleme duruyordu. Dört zorunlu poz da TofyGo’nun çizimlerinin adını taşıyordu (bavul, harita) | `packages/brand/test/character.test.ts` | düzeltildi, adlar yeri söyler: `welcome`, `loading`, `empty`, `offline` |
+| 85 | Çizimi olmayan marka | On üç web, dört native testi yalnızca çizimi olan markada geçiyordu; kılavuzla kurulan yalın marka hiç denenmiyordu | `node scripts/verify.ts --only bos-marka` | düzeltildi, bütün bileşen testleri boş klasörden kurulan markayla da koşar |
+| 86 | Karakter çizimleri, iki platform | Poz ile hareket arasında karakter birkaç kare kayboluyor ya da iki kez görünüyordu | `peek-in`, `pass-by`, `jump` kare kare | düzeltildi, her an tek çizim vardır: `CharacterStage.test.tsx` |
+| 87 | Yerine yenisi gelen sayı ve söz | `InkCounter`, `SpeakButton`, `VisitedDays` ve `Button` değişirken birkaç kare boş kalıyor ya da iki söz üst üste okunuyordu | Kare kare çekim | düzeltildi, eskisi yenisi gelirken söner |
+| 88 | Native odak halkası | `Toolbar`, `SwipeActions` ve `Breadcrumbs` halkanın kenarını kesiyordu | Klavyeyle gez | düzeltildi, halka satırın içinde çizilir |
+| 89 | Kayan pencere içeriği | Uzun içerikte başlık ve butonların nerede bittiği görünmüyordu; kapatma butonu uzun başlığa değiyordu | `dialog--long-content`, 390 px | düzeltildi, içerik kayarken iki kenarda çizgi belirir |
+| 90 | Bağlantı gidip gelince | Çizim inerken bağlantı kesilirse karakterin yeri bağlantı gelince de boş kalıyordu | Ağı kapatıp `offline-state--default` | düzeltildi, bağlantı gelince çizim yeniden iner |
+| 91 | `PassportPage`, telefon ve tablet | Damga satırlarının arası açılıyor, alt blok menünün altında kalıyordu | 820 × 1180 ve 360 × 800 px | düzeltildi, `PassportPage.test.tsx` |
+
+Bileşenlerin tek tek düzeltmeleri [bilesen-karnesi.md](bilesen-karnesi.md) içindedir.

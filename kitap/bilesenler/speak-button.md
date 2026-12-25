@@ -184,9 +184,9 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 | Ne zaman | Ne olur | Token'lar |
 | --- | --- | --- |
-| **Dinleme başlayınca** | Mikrofonun yerine çubuklar gelir, arkasında zemin açılır. | `motion.check` `motion.fade` |
+| **Dinleme başlayınca** | Mikrofon sönerken yerine çubuklar gelir, arkasında zemin açılır. Butonun içi hiç boş kalmaz. | `motion.check` `motion.fade` |
 | **Konuşunca** | Zemin ve çubuklar sesle büyüyüp küçülür. | `motion.state` |
-| **Söz bitince** | Çubuklar düz bir noktalı çizgiye iner. | `motion.place` |
+| **Söz bitince** | Çubuklar noktalı çizgiye, zemin butonun arkasına iner. | `motion.place` |
 | **Kelime parçalanınca** | Parçalar yerlerinde belirir. Altlarındaki hiçbir şey kaymaz. | `motion.fade` |
 
 {% tabs %}
@@ -437,7 +437,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>SpeakButton okur: 26 bileşen token'ı</summary>
+<summary>SpeakButton okur: 27 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
@@ -452,6 +452,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `speak-button.off.fill` | açık `#e3ddfc`, koyu `#5b4386` | `fill.neutral.pressed` |
 | `speak-button.off.icon` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-secondary` |
 | `speak-button.off.pressed` | açık `#d7cbf7`, koyu `#6b529b` | `fill.secondary.pressed` |
+| `speak-button.part.above` | 12 px | `inner.md` |
 | `speak-button.part.fill` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
 | `speak-button.part.gap` | 4 px | `inner.xs` |
 | `speak-button.part.height` | 40 px | `size.control.sm` |

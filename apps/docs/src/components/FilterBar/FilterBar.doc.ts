@@ -29,7 +29,7 @@ export default {
     { topic: 'Tek ve çok seçim', text: '`multiple` verilen süzgeçte liste açık kalır, birden çok satır seçilir. Tek seçimde liste kapanır; seçili satıra yeniden basmak seçimi kaldırır.' },
     { topic: 'Uzun liste', text: 'On ikiden çok seçenekte listenin üstünde arama durur.' },
     { topic: 'Dar kap', text: 'Kap 600 pikselden darsa süzgeçler tek butona iner: "Filters: 2". Hepsi aynı panelde, başlıklarının altında durur.' },
-    { topic: 'Uzun metin', text: 'Seçilenin adı 320 pikselden sonra kısalır, sayı görünür kalır. Tam adı listede yazar ve okunur.' },
+    { topic: 'Uzun metin', text: 'Seçilenin adı 320 pikselden sonra kısalır, sayı görünür kalır. Tam adı listede yazar ve okunur. Liste, butonu dar olsa da en az 240 pikseldir: kelime bölünmez.' },
     { topic: 'Çok süzgeç', text: 'Geniş kapta da iki satırı aşacaksa tek butona iner.' },
     { topic: 'Boş hâl', text: 'Kayıt kalmazsa listenin yerine ne yapılacağını yazan bir cümle koy. Süzgeçler yerinde kalır.' },
     { topic: 'Hata hâli', text: 'Kendisinin hatası yoktur. Liste yüklenemediyse listenin yerinde `ErrorState` durur, seçim silinmez.' },

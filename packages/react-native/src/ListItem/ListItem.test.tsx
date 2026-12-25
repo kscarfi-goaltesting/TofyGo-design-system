@@ -1,15 +1,18 @@
 import { fireEvent, userEvent } from '@testing-library/react-native';
 import { listItemSizes } from '@ds/core';
 import { ListenIcon } from '@ds/icons';
-import { StyleSheet, View, type ViewStyle } from 'react-native';
+import { Dimensions, StyleSheet, View, type ViewStyle } from 'react-native';
 import { render } from '../../test/render.tsx';
 import { Timestamp } from '../Timestamp/Timestamp.tsx';
 import { List, ListItem } from './ListItem.tsx';
 
 const user = userEvent.setup();
 const noop = () => {};
+type Host = Parameters<typeof fireEvent>[0];
 
 describe('ListItem', () => {
+  afterEach(() => jest.restoreAllMocks());
+
   it('satırın tamamı tek öğedir: adı, açıklaması ve sondaki bilgi birlikte okunur', async () => {
     const onPress = jest.fn();
     const { getByRole, play } = await render(
@@ -83,18 +86,22 @@ describe('ListItem', () => {
     expect(heights(await render(rows, { audience: 'adult' }))).toEqual([40, 48, 56, 48]);
   });
 
-  it('en uzun kelime ikonun yanına sığmıyorsa yazı ikonun altına inebilir, sığıyorsa düzen değişmez', async () => {
-    const { getByText, getByRole } = await render(<ListItem title="Değerlendirmeler" icon={ListenIcon} onPress={noop} />);
-    const measure = (width: number) => fireEvent(getByText('Değerlendirmeler'), 'layout', { nativeEvent: { layout: { width } } });
-    await measure(0);
-    await measure(280);
-    expect(getByRole('button')).not.toHaveStyle({ flexWrap: 'wrap' });
-    await measure(120);
-    expect(getByRole('button')).toHaveStyle({ flexWrap: 'wrap' });
+  it.each([
+    ['sığan', 1],
+    ['iki kat büyüyüp sığmayan', 2],
+  ])('ikonun yanına %s kelime bölünmez: sığmazsa yazı ikonun altına iner', async (_, fontScale) => {
+    jest.spyOn(Dimensions, 'get').mockReturnValue({ width: 390, height: 844, scale: 3, fontScale });
+    const { getByRole } = await render(<ListItem title="Değerlendirmeler" icon={ListenIcon} onPress={noop} />);
+    const row = () => StyleSheet.flatten(getByRole('button').props.style as ViewStyle);
+    const main = () => getByRole('button').children.at(-1) as Host;
+    // Yerleşmemiş satırın eni sıfırdır, dar sayılmaz.
+    for (const width of [0, 280]) await fireEvent(main(), 'layout', { nativeEvent: { layout: { width } } });
+    if (fontScale === 1) return expect(row().flexWrap).toBeUndefined();
+    expect(row().flexWrap).toBe('wrap');
     // Yoga'nın karşılaştırdığı en, kelimenin ve okun enidir; satırdan geniş olamaz.
-    const main = StyleSheet.flatten((getByRole('button').children.at(-1) as { props: { style: ViewStyle } }).props.style);
-    expect(main).toMatchObject({ flexShrink: 0, maxWidth: '100%' });
-    expect(main.width).toBeGreaterThan(120);
+    const style = StyleSheet.flatten(main().props.style as ViewStyle);
+    expect(style).toMatchObject({ flexShrink: 0, maxWidth: '100%' });
+    expect(style.width).toBeGreaterThan(280);
   });
 
   it('basılan satır en az 48 px yüksek: aralıksız dizide de komşuya basılmaz', async () => {

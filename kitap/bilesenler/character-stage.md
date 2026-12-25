@@ -148,7 +148,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-1. **Duran kare.** Hareket inene kadar ve azaltılmış harekette görünür.
+1. **Duran kare.** Hareket inene kadar onun ilk duruşu, azaltılmış harekette en anlamlı karesi.
 2. **Hareket.** Lottie. Bir kez oynar, sonra Tofy sakince nefes alır.
 
 {% endcolumn %}
@@ -168,9 +168,11 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | Durum | Ne olur |
 | --- | --- |
 | **Tek hareket** | Aynı anda bir Tofy oynar. İkincisi varsa duran karede bekler. |
-| **Dokununca** | Süren hareket son karesine gider. `interactive` ise Tofy el sallar; ödülü ve sayacı yoktur. |
+| **Beklerken** | Çizim inerken ve `delay` süresince Tofy hareketin başladığı duruşta durur. `peek-in` ve `pass-by` kenardan gelir: gelene kadar sahne boştur. |
+| **Bitince** | Tofy bir tur nefes alır. `stamp`, `jump`, `peek-in` ve `pass-by` son karesinde kalır: basılan iz silinmez, Tofy’nin boyu sıçramaz. |
+| **Dokununca** | Süren hareket hemen biter, `onEnd` çağrılır. `interactive` ise Tofy el sallar; ödülü ve sayacı yoktur. |
 | **Okurken** | `paused` verilince durur. Ekrandan çıkınca ve sekme arkada kalınca da durur. |
-| **Hata hâli** | Hareket inemezse duran kare kalır, Tofy hiç kaybolmaz. Yavaş ağda önce 4 KB’lık bu kare çizilir. |
+| **Hata hâli** | Hareket inemezse en anlamlı karesi kalır ve `onEnd` yine çağrılır; uygulama beklemez. Yavaş ağda önce 4 KB’lık duran kare çizilir. |
 | **Poz** | `pose` verilince Tofy elinde eşyasıyla durur: pasaport, kitap, kalem ya da şehrin simidi. `motion` da varsa önce o oynar. |
 | **Boylar** | 96, 160, 280 ve 480 px. `xl` tam ekran içindir: karenin saydam payı yer tutmaz, kısa ekranda küçülür. |
 | **Dar kap** | Kabını aşmaz, oranını koruyarak küçülür. |
@@ -321,7 +323,7 @@ export default function Example() {
 | Prop | Tip | Varsayılan | Ne yapar |
 | --- | --- | --- | --- |
 | `motion` | `'hello' \| 'peek-in' \| 'breathe' \| 'listen' \| 'speak' \| 'point' \| 'correct' \| 'not-yet' \| 'think' \| 'found' \| 'stamp' \| 'high-five' \| 'jump' \| 'walk' \| 'pass-by' \| 'rest'` |  | On altı hareketten biri. Hangisinin nerede kullanıldığı hareket sayfasında yazar. Yalnızca `pose` verilirse gerekmez. |
-| `pose` | `'istanbul' \| 'london' \| 'new-york' \| 'tokyo' \| 'passport' \| 'suitcase' \| 'map' \| 'waiting' \| 'reading' \| 'writing' \| 'sign'` |  | Elinde pasaport, valiz ya da haritayla, ya da oturup beklerken. `motion` da verilirse önce hareket oynar, sonra karakter bu pozda kalır. |
+| `pose` | `'istanbul' \| 'london' \| 'new-york' \| 'tokyo' \| 'welcome' \| 'loading' \| 'offline' \| 'empty' \| 'reading' \| 'writing' \| 'sign'` |  | Elinde pasaport, valiz ya da haritayla, ya da oturup beklerken. `motion` da verilirse önce hareket oynar, sonra karakter bu pozda kalır. |
 | `size` | `'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | 96, 160, 280 ya da 480 px. `xl` tam ekran içindir: saydam pay yer tutmaz, kısa ekranda küçülür. 96 px'ten küçük karakter yoktur. |
 | `playKey` | `string \| number` |  | Aynı hareketi yeniden oynatmak için değiştirilir. |
 | `paused` | `boolean` |  | Çocuk okurken `true`: duran kare görünür. |

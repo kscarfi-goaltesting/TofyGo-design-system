@@ -160,7 +160,9 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Denerken** | `retrying` verilince buton bekler, ikinci dokunuş sayılmaz. Ekranda başka hiçbir şey yerinden oynamaz. |
 | **Bağlantı gelince** | Ekranı uygulama değiştirir. Çocuğun butona basmasını beklemeden içerik açılmalı. |
 | **Kitle** | Çocukta sıcak sarı bir yüzey ve haritalı Tofy vardır. Yetişkinde uygulamanın sakin zemininde bir ikon durur. |
+| **Çizim** | Web’de sayfa yüklenince, bağlantı varken iner. İnmeden bağlantı kesildiyse yerinde bir ikon durur. |
 | **Dar kap** | Kabı doldurur. `full` boyda buton altta, başparmağın yanındadır. |
+| **Yatay telefon** | `full` boyda ekran 480 pikselden kısaysa çizim cümlenin yanına geçer. Buton ilk ekranda kalır. |
 | **Uzun metin** | Başlık ve açıklama alt satıra iner, alan içeriğiyle uzar. |
 | **Boş hâl** | Yoktur: bağlantı varsa bileşen çizilmez. Başlık verilmezse hazır cümlesi yazar. |
 | **Hata hâli** | Bileşenin işi budur. Yeniden denemek yine olmazsa aynı ekran sessizce kalır. |
@@ -325,6 +327,8 @@ export default function Example({ load = () => new Promise<boolean>((done) => se
 ## Token'lar
 
 Kendi token'ı yoktur. Anlamsal değerleri doğrudan okur.
+
+Doğrudan okuduğu anlamsal değerler: `motion.fade` `motion.open` `offset.enter`
 
 ## Yakın bileşenler
 

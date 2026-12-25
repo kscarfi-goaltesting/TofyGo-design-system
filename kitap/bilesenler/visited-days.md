@@ -166,7 +166,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | --- | --- |
 | **Hafta** | Pazartesiden pazara yedi gün. Yeni haftada izler baştan başlar, toplam kalır. |
 | **Toplam verilmezse** | `days` içindeki farklı günler sayılır. |
-| **Dar kap** | Yedi yer birlikte daralır, alt satıra inmez. |
+| **Dar kap** | Yedi yer birlikte daralır. Yalnızca çok büyük yazıda gün adları sığmaz ve hafta iki satıra iner. |
 | **Boş hâl** | Hiç gün yokken “Ready for day one.” yazar. |
 | **Uzun metin** | Toplam cümlesi alt satıra iner. Gün adları birkaç harftir, bölünmez. |
 | **Hata hâli** | Yoktur: gelinmeyen gün boş kalır, eksik diye işaretlenmez. Seri ve ceza yoktur. |

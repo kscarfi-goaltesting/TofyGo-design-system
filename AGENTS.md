@@ -442,7 +442,7 @@ export { recommended as default } from '@tofygo/lint/stylelint';
 | `no-forbidden-copy` | Words children never read, spelling of the name, long dash, emoji, long sentences |
 | `no-deep-import` | Importing a file inside a package |
 | `one-primary-button` | Two primary buttons on one screen |
-| `danger-button` | A red button that has no icon, does not name what it deletes, or is the second one on a screen |
+| `danger-button` | A red button that has no icon, does not name what it deletes, is an icon with no words, or is the second one on a screen |
 | `prefer-component` | Bare HTML or React Native parts that have a TofyGo component (warning) |
 
 If no token fits, write the reason on the same line or the line above: `// token-dışı: width of the map drawing`. An empty reason does not count. Shadows and gradients have no such exception in an app.

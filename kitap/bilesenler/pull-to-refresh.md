@@ -153,7 +153,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | --- | --- | --- |
 | **Çekerken** | Liste ve parmaklar parmağı izler. Süresi yoktur. |  |
 | **Bırakınca** | Liste yenileme yerine ya da başa oturur. | `motion.place` |
-| **Yenilerken** | Dört parmak sırayla dolar ve silinir. | `motion.loading` |
+| **Yenilerken** | Amblem yerinde kalır. Dolu parmaklar solar, sonra sırayla dolar ve silinir. | `motion.fade` `motion.loading` |
 
 {% tabs %}
 
@@ -162,7 +162,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% code title="Reanimated" %}
 ```tsx
 import Animated from 'react-native-reanimated';
-import { Spinner, transition, useTokens } from '@tofygo/react-native';
+import { Spinner, animate, fadeOut, transition, useTokens } from '@tofygo/react-native';
 
 const t = useTokens(); // bileşenin içinde
 
@@ -176,6 +176,8 @@ const t = useTokens(); // bileşenin içinde
 
 // Yenilerken
 <Spinner label="Loading" />
+
+<Animated.View style={animate([fadeOut, t.motion.fade])} />
 ```
 {% endcode %}
 

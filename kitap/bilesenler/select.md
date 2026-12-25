@@ -193,7 +193,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | Durum | Ne olur |
 | --- | --- |
 | **Dar pencere** | Liste ekranın altından gelir. Başlığı ve kapatma butonu vardır, aşağı çekince kapanır. |
-| **Uzun liste** | Liste kayar ve seçili satır görünür açılır. Native’de liste baştan açılır. Elliden çok seçenek `Combobox` ister; geliştirme sırasında konsol bunu söyler. |
+| **Uzun liste** | Liste kayar ve seçili satır görünür açılır. Elliden çok seçenek `Combobox` ister; geliştirme sırasında konsol bunu söyler. |
 | **Uzun ad** | Kesilmez: hem kutuda hem listede alt satıra iner, kutu da onunla uzar. |
 | **Salt okunur** | Değer bir yazı olur: seçilir ve kopyalanır. Ok kalkar, liste açılmaz. |
 | **Geri alma** | Seçim boşaltılamaz. Boş kalabilecekse "No class" gibi bir seçenek ekle. |

@@ -381,6 +381,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
+| `character-stage.size.sm` | 96 px |  |
 | `hidden-object.gap` | 16 px | `space.sm` |
 | `hidden-object.item.border.default` | açık `#8066b4`, koyu `#9c86cc` | `border.control` |
 | `hidden-object.item.border.found` | açık `#2f6b3b`, koyu `#57b269` | `border.correct` |
@@ -411,7 +412,6 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `hidden-object.ring.line` | 4 px |  |
 | `hidden-object.ring.outline` | `#241640` | `surface.media` |
 | `hidden-object.ring.radius` | 16 px | `radius.control.md` |
-| `hidden-object.stage-height` | 96 px |  |
 | `hidden-object.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
 | `hidden-object.trace.emblem` | 24 px |  |
 | `hidden-object.trace.fill` | `#241640` | `surface.media` |

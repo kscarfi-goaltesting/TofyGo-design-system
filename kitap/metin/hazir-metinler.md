@@ -675,10 +675,11 @@ export function CloseButton({ onClose }: { onClose: () => void }) {
 | `walk` | Tofy is walking. | Tofy yürüyor. |
 | `pass-by` | Tofy walks past, leaving paw prints. | Tofy iz bırakarak yürüyüp geçiyor. |
 | `rest` | Tofy sits and rests, eyes closed. | Tofy oturmuş, gözleri kapalı dinleniyor. |
-| `passport` | Tofy holds out a purple passport. | Tofy mor bir pasaport uzatıyor. |
-| `suitcase` | Tofy packs a purple suitcase. | Tofy mor bir valiz hazırlıyor. |
-| `map` | Tofy looks at a map. | Tofy haritaya bakıyor. |
-| `waiting` | Tofy sits and looks up. | Tofy oturmuş, yukarı bakıyor. |
+| `welcome` | Tofy holds out a purple passport. | Tofy mor bir pasaport uzatıyor. |
+| `loading` | Tofy packs a purple suitcase. | Tofy mor bir valiz hazırlıyor. |
+| `empty` | Tofy sits and looks up. | Tofy oturmuş, yukarı bakıyor. |
+| `offline` | Tofy looks at a map. | Tofy haritaya bakıyor. |
+| `greet` | Say hi to Tofy | Tofy’ye selam ver |
 | `reading` | Tofy reads a purple book. | Tofy mor bir kitap okuyor. |
 | `writing` | Tofy writes with a yellow pencil. | Tofy sarı bir kalemle yazıyor. |
 | `sign` | Tofy holds a blank sign. | Tofy boş bir levha tutuyor. |
@@ -686,7 +687,6 @@ export function CloseButton({ onClose }: { onClose: () => void }) {
 | `london` | Tofy holds a purple umbrella. | Tofy mor bir şemsiye tutuyor. |
 | `new-york` | Tofy holds a basketball. | Tofy bir basketbol topu tutuyor. |
 | `tokyo` | Tofy holds a wrapped lunch. | Tofy bohçaya sarılı öğle yemeği tutuyor. |
-| `greet` | Say hi to Tofy | Tofy’ye selam ver |
 
 ## SpeechBubble
 

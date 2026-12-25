@@ -10,7 +10,7 @@ const filters: FilterBarProps['filters'] = [
   { id: 'week', label: 'Week', options: [{ value: 'this', label: 'This week' }, { value: 'last', label: 'Last week' }] },
 ];
 const bar = (props: Partial<FilterBarProps> = {}) => <FilterBar label="Filter reports" filters={filters} testID="bar" {...props} />;
-const { filterBar } = getTokens({ audience: 'adult' });
+const { filterBar, lineWidth } = getTokens({ audience: 'adult' });
 const flat = (node: { props: Record<string, unknown> }) => StyleSheet.flatten(node.props['style'] as ViewStyle) as ViewStyle;
 const wide = (width: number) => jest.spyOn(Dimensions, 'get').mockReturnValue({ width, height: 900, scale: 1, fontScale: 1 });
 
@@ -59,7 +59,9 @@ describe('FilterBar', () => {
     const onChange = jest.fn();
     const { getByRole, getAllByText } = await render(bar({ onChange, defaultValue: { week: ['last'] }, result: '4 reports' }), adult);
     await fireEvent.press(getByRole('button', { name: 'Filters: 1' }));
-    getByRole('heading', { name: 'Class' });
+    // İki süzgecin arasını bir çizgi ayırır.
+    expect(flat(getByRole('heading', { name: 'Class' }).parent!).borderTopWidth).toBeUndefined();
+    expect(flat(getByRole('heading', { name: 'Week' }).parent!).borderTopWidth).toBe(lineWidth.divider);
     await fireEvent.press(getByRole('checkbox', { name: 'Class 3B' }));
     expect(onChange).toHaveBeenLastCalledWith({ week: ['last'], class: ['3B'] });
     expect(getAllByText('4 reports', { includeHiddenElements: true }).length).toBeGreaterThan(0);

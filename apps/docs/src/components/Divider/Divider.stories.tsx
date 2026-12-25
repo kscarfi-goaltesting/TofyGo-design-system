@@ -67,7 +67,7 @@ export const Overview: Story = {
         <Book name="The night bus" about="A bus takes a new road home." city="Cairo" pages="12" />
       </Card>
       <Surface tone="finale" rounded padding="md">
-        <Book name="The morning ferry" about="A ferry meets the sun at sea." city="Istanbul" pages="16" />
+        <Book name="The morning ferry" about="A ferry meets the sun at sea." city="Rio" pages="16" />
       </Surface>
     </Grid>
   ),

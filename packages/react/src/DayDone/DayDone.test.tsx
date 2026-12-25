@@ -1,3 +1,4 @@
+import { hasCharacter } from '@ds/brand';
 import { enMessages } from '@ds/core';
 import { describe, expect, it, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
@@ -15,6 +16,12 @@ describe('DayDone', () => {
     expect(onClose).toHaveBeenCalledOnce();
     expect(screen.play).toHaveBeenCalledWith('press');
     await expectNoAxeProblems(screen.container);
+  });
+
+  it('karakter dinlenir; karakteri olmayan markada yerinde ay durur', async () => {
+    const { container } = await render(<DayDone onClose={() => {}} />);
+    expect(container.querySelector('.ds-character-stage') !== null).toBe(hasCharacter);
+    expect(container.querySelector('.ds-state-screen__art svg.ds-icon, .ds-state-screen__art .ds-icon svg') !== null).toBe(!hasCharacter);
   });
 
   it('buton hareketi beklemez: karakter oynarken de kapatır', async () => {

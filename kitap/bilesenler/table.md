@@ -171,7 +171,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Boylar** | Satır 40, 48 ya da 56 px’tir. İçine konan bir Badge satırı uzatmaz. |
 | **Sıralama** | Geniş kapta başlığa basılır. Dar kapta sütun listeden, yön yanındaki butondan seçilir. Büyük yazıda bu ikisi alt satıra iner. Satırları uygulama sıralar. |
 | **Seçme** | `selected` verilince kutular gelir. Hepsini seçen kutu, satırların kutularıyla aynı sütunda en üsttedir. Başka sayfada seçilen satırlar korunur. |
-| **Yüklenirken** | Satır yoksa dört yer tutucu durur. Satır varsa yenisi gelene kadar yerinde kalır. |
+| **Yüklenirken** | Satır yoksa dört yer tutucu durur, gelecek satır ya da kartla aynı boyda. Satır varsa yenisi gelene kadar yerinde kalır. |
 | **Boş hâl** | Kayıt yoksa `empty` görünür. Verilmezse “No rows yet.” yazar. |
 | **Uzun metin** | Hücredeki yazı alt satıra iner, kesilmez. Tablo yana kaymaz. |
 | **Hata hâli** | Tablonun hata hâli yoktur. Kayıtlar gelemezse tablonun yerine `Alert` ve yeniden deneme butonu konur. |
@@ -462,7 +462,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `line-width.control` `line-width.selected` `size.control.xs` `type.helper`
+Doğrudan okuduğu anlamsal değerler: `layer.raised` `line-width.control` `line-width.selected` `size.control.xs` `type.helper`
 
 ## Yakın bileşenler
 

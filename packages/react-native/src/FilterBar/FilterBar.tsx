@@ -207,11 +207,11 @@ function FilterMenu({ label, filters, value, onPick, onClear, result, size, star
           </PanelFoot>
         }
       >
-        <View style={{ gap: t.space.sm, marginHorizontal: -t.option.padding.md }}>
-          {filters.map((filter) => {
+        <View style={{ marginHorizontal: -t.option.padding.md }}>
+          {filters.map((filter, index) => {
             const picked = value[filter.id] ?? [];
             return (
-              <View key={filter.id}>
+              <View key={filter.id} style={index > 0 && { marginTop: t.option.groupGap, paddingTop: t.option.groupGap, borderTopWidth: t.lineWidth.divider, borderTopColor: t.option.line }}>
                 <Text role="heading" style={[t.option.heading, { color: t.option.text.soft, paddingHorizontal: t.option.padding.md, paddingVertical: t.option.paddingBlock }]}>
                   {filter.label}
                 </Text>

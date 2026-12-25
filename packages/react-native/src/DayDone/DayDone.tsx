@@ -1,12 +1,14 @@
 import { View } from 'react-native';
 import { hasCharacter } from '@ds/brand';
 import { DayDoneTexts, useMessages, type DayDoneProps as CoreDayDoneProps } from '@ds/core';
+import { MoonStarsIcon } from '@ds/icons';
 import { Button } from '../Button/Button.tsx';
 import { Heading } from '../Heading/Heading.tsx';
 import { Text } from '../Text/Text.tsx';
 import { CharacterStage } from '../CharacterStage/CharacterStage.tsx';
 import { useTokens } from '../AppProvider/context.ts';
 import type { NativeProps } from '../internal/native-props.ts';
+import { EmptyArt } from '../internal/empty-art.tsx';
 import { StateScreen } from '../internal/state-screen.tsx';
 
 export interface DayDoneProps extends CoreDayDoneProps, NativeProps {}
@@ -21,7 +23,7 @@ export function DayDone({ reason = 'day', title, description, actionLabel, onClo
       style={style}
       tone="finale"
       emblem="top-right"
-      art={hasCharacter && <CharacterStage motion="rest" size="xl" />}
+      art={hasCharacter ? <CharacterStage motion="rest" size="xl" /> : <EmptyArt icon={MoonStarsIcon} character={undefined} size="lg" />}
       action={
         <Button variant="accent" fullWidth onPress={onClose}>
           {actionLabel ?? messages.action}

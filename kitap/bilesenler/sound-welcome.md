@@ -158,7 +158,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | Boy | Karakter | Varsayılan |
 | --- | --- | --- |
 | **md** | 160 px |  |
-| **full** | 480 px | Çocuk |
+| **full** | 480 px |  |
 
 ## Davranış
 
@@ -166,6 +166,8 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | --- | --- |
 | **İlk hâl** | Üç kanal da kapalıdır. Hiçbir ses kendiliğinden çalmaz; ilk ses çocuğun dokunuşuyladır. |
 | **Seçim** | "Turn sounds on" efektleri ve titreşimi açar, müziğe dokunmaz. "Not now" üçünü de kapatır. İkisi de `onDone` çalıştırır. |
+| **İlk ses** | Sesi açan çocuk anahtarın açılma sesini duyar. Dosyası o anda iner; bir saniyede gelmezse hiç çalmaz. |
+| **Sesi olmayan uygulama** | Oynatıcıda efekt sesi yoksa soru çizilmez, `onDone(false)` hemen çalışır ve geliştirici uyarılır. |
 | **Örnek** | Efekt kapalıyken de bir kez çalar ve ayarı değiştirmez. Yeniden basınca baştan başlar. |
 | **Dar ekran** | Çizim üstte, cevaplar altta, başparmağın yanında durur. 375 × 667 pikselde hepsi ilk ekrandadır. |
 | **Geniş ekran** | 840 pikselden sonra karakter sorunun yanına geçer ve büyür. Kart hâli bunu 600 pikselde yapar. |
@@ -181,7 +183,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | --- | --- | --- |
 | **Ekran açılır** | Karakter bir kez selam verir, sonra nefes alır. |  |
 | **Örnek çalar** | Karakter kulağını uzatır. Butonun çevresinde izi açılır, ses bitince silinir. | `motion.fade` `motion.place` |
-| **Cevaba basılır** | Buton hafif iner. Sesi açan çocuk seçimini o anda duyar. | `motion.press-in` `motion.press-out` |
+| **Cevaba basılır** | Buton hafif iner. Sesi açan çocuk açılma sesini duyar. | `motion.press-in` `motion.press-out` |
 
 {% tabs %}
 
@@ -324,7 +326,7 @@ export default function Example({ onStart = () => {} }: { onStart?: () => void }
 | Prop | Tip | Varsayılan | Ne yapar |
 | --- | --- | --- | --- |
 | `onDone` (zorunlu) | `(on: boolean) => void` |  | Seçimden sonra çalışır. Açıldıysa `true`. |
-| `size` | `'md' \| 'full'` | `'full'` | Yer. `full` bütün ekranı kaplar, `md` başka bir ekranın içinde kart olarak durur. Verilmezse `full`. |
+| `size` | `'md' \| 'full'` |  | Yer. `full` bütün ekranı kaplar, `md` başka bir ekranın içinde kart olarak durur. Verilmezse `full`. |
 | `store` | `SoundSettingsStore` |  | Ayarları tutan yer. Verilmezse `AppProvider`'ın oynatıcısındaki kullanılır. |
 
 ### SoundSettingsStore
@@ -336,7 +338,7 @@ Kanalların durumu. Üçü de kapalı başlar; kullanıcı açar.
 | `get` (zorunlu) | `Readonly<Record<SoundChannel, boolean>>` |  |  |
 | `set` (zorunlu) | `void` |  |  |
 | `subscribe` (zorunlu) | `() => void` |  | Değişikliği haber verir. Dönen işlev dinlemeyi bırakır. |
-| `preview` (zorunlu) | `number` |  | Kanal kapalıyken de kısa bir örnek verir. "Dene" butonu bunu çağırır. Dönen sayı örneğin süresidir (ms), çalacak bir şey yoksa 0. |
+| `preview` (zorunlu) | `number \| Promise<number>` |  | Kanal kapalıyken de kısa bir örnek verir. "Dene" butonu bunu çağırır. Dönen sayı örneğin süresidir (ms), çalacak bir şey yoksa 0. Dosya yoldaysa söz döner: ses başlayınca süresiyle biter, araya başka bir istek girerse 0 ile. |
 | `channels` (zorunlu) | `readonly SoundChannel[]` |  | Burada çalışan kanallar. |
 | `missing` | `readonly SoundChannel[]` |  | Uygulamada olup bu cihazın yapamadığı kanallar: Safari titremez. Ayarda adı durur, yanında nedeni yazar. İki listede de olmayan kanalın satırı yoktur. |
 

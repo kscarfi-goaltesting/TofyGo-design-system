@@ -56,7 +56,7 @@ export default {
       { keys: 'Esc', does: 'Değiştirmeden kapatır.' },
     ],
     says: ['City, Istanbul, pop-up button', 'City, list, London, 2 of 6', 'Istanbul, selected'],
-    notes: ['Liste açıkken arkadaki sayfa okunmaz. Kapanınca imleç alana döner.', 'Web’de `name` verilirse değer formla birlikte gönderilir.'],
+    notes: ['Liste açıkken arkadaki sayfa okunmaz. Kapanınca imleç alana döner.', 'Native’de ok tuşu yoktur: okuyucu satırları sırayla gezer, çift dokununca seçer.', 'Web’de `name` verilirse değer formla birlikte gönderilir.'],
   },
   related: ['Combobox', 'RadioGroup', 'SegmentedControl', 'DropdownMenu'],
 } satisfies ComponentDoc;

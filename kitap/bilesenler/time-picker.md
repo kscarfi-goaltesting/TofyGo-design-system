@@ -169,7 +169,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Yazınca** | Alandan çıkınca ya da Enter ile okur. "18:30", "18.30", "1830" ve "9" okunur. |
 | **Hata hâli** | Okunamayan yazı silinmez, yerinde kalır. Altında örnek bir saat yazar ve uygulamaya `null` gider. |
 | **Form** | Okunamayan saatle form gönderilmez. Tarayıcı altta yazan cümleyi söyler ve odağı alana getirir. |
-| **Liste** | Seçili saat ortada açılır. Seçim yoksa şu ana en yakın saat ortadadır. |
+| **Liste** | Seçili saat ortada açılır. Seçim yoksa şu ana en yakın saat ortadadır. Alttaki satır yarım görünür: liste devam ediyor. |
 | **Aralık** | Liste yarım saatte birdir, `step` değiştirir. Aradaki saat yine yazılabilir. |
 | **Dil** | Her dilde 24 saat biçimindedir. |
 | **Dar pencere** | Liste alttan gelen panelde açılır. |
@@ -471,15 +471,19 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>TimePicker okur: 3 bileşen token'ı</summary>
+<summary>TimePicker okur: 5 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `time-picker.list-height` | 320 px |  |
-| `time-picker.list-width` | 200 px |  |
+| `option.height.md` | 48 px | `size.control.md` |
+| `option.height.lg` | 56 px | `size.control.lg` |
+| `time-picker.list-rows` | 6.5 |  |
+| `time-picker.list-width` | 240 px |  |
 | `time-picker.max-width` | 240 px |  |
 
 </details>
+
+Doğrudan okuduğu anlamsal değerler: `size.touch`
 
 ## Yakın bileşenler
 
